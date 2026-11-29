@@ -32,6 +32,6 @@ generality:
 
 **Verification required.** One moves a single factor by a first noncompact type. The other factors supply fixed nonisotropic vectors on their lowest types.
 
-**Direct dependencies.** [[node:classical_fpp.pair|Algebraic Harish–Chandra modules]], [[node:classical_fpp.compact|Exact compact multiplicities]], [[node:classical_fpp.forms|Invariant Hermitian forms and their restrictions]], [[node:classical_fpp.cohom|Normalized cohomological induction and the good range]].
+**Direct dependencies.** [[node:classical_fpp.pair|Algebraic Harish–Chandra modules]], [[node:classical_fpp.compact|Exact compact multiplicities]], [[node:classical_fpp.forms|Invariant Hermitian forms and their restrictions]], [[node:classical_fpp.cohom|Normalized cohomological induction and weakly good realizations]].
 
 Proposed declaration · `ClassicalFPP.product_externalTensor`. The Lean proof is outstanding.

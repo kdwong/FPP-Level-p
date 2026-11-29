@@ -6,12 +6,13 @@ Each entry below gives the statement, its mathematical prerequisites and the pro
 - [Constant rank and Hermitian inertia](staged/ClassicalFPP.Foundations/matrix.md)
 - [The classical root inequalities](staged/ClassicalFPP.Foundations/roots.md)
 - [Opposite signs on two full isotypic spaces](nodes/ClassicalFPP.Foundations/first_level_core.md) · verified in Lean
+- [Passage from good range to weakly good range](nodes/ClassicalFPP.Foundations/weak_range_core.md) · verified in Lean
 - [Compact multiplicity in the image of an intertwiner](nodes/ClassicalFPP.Foundations/image_core.md) · verified in Lean
 - [Exact compact multiplicities](staged/ClassicalFPP.Foundations/compact.md)
 - [Real infinitesimal character](staged/ClassicalFPP.Foundations/character.md)
 - [Invariant Hermitian forms and their restrictions](staged/ClassicalFPP.Foundations/forms.md)
 - [Finite-dimensional compact tensor and branching rules](staged/ClassicalFPP.Foundations/branching.md)
-- [Normalized cohomological induction and the good range](staged/ClassicalFPP.Foundations/cohom.md)
+- [Normalized cohomological induction and weakly good realizations](staged/ClassicalFPP.Foundations/cohom.md)
 - [Normalized induced modules in the compact picture](staged/ClassicalFPP.Foundations/standard.md)
 - [Classical pairs, compact contents and inducing parameters](staged/ClassicalFPP.Foundations/classical.md)
 - [All lowest types and their first noncompact level](staged/ClassicalFPP.Foundations/level.md)

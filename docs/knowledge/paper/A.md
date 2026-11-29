@@ -6,7 +6,7 @@
 
 ## Corollary A.1 — Spherical orthogonal modules in type B
 
-**Statement.** For $q\ge1$ and $m\ge0$, let $J$ be a spherical irreducible module for $\mathrm{SO}_0(q+2m+1,q)$ with real infinitesimal character outside the fundamental parallelepiped. Its invariant form, positive on the fixed line, has a negative vector on a constituent of $\mathfrak p$. No restriction on good-range induction is required.
+**Statement.** For $q\ge1$ and $m\ge0$, let $J$ be a spherical irreducible module for $\mathrm{SO}_0(q+2m+1,q)$ with real infinitesimal character outside the fundamental parallelepiped. Its invariant form, positive on the fixed line, has a negative vector on a constituent of $\mathfrak p$. The assertion also applies to modules admitting a proper weakly good realization.
 
 **Proof plan.**
 

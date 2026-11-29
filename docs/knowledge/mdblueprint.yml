@@ -21,7 +21,8 @@ sources:
   library:
   - id: classical-fpp-2026
     title: First-level signatures outside the fundamental parallelepiped for classical groups
-    short: Corrected manuscript, 29 November 2026
+    short: Weakly good range revision, 29 November 2026
+    path: ../../paper/FPP_Classical_Corrected_Proofs.pdf
 topics:
 - id: ClassicalFPP.Foundations
   title: Algebraic prerequisites

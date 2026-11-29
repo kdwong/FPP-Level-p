@@ -224,7 +224,7 @@
     "nodes": [
       "classical_fpp.result_3_6"
     ],
-    "note": "The root inequalities prove strict good range. Properness additionally requires an actual root in the nilradical, including when the proposed residual complement is empty.",
+    "note": "The strict inequalities imply the weakly good inequalities for this same realization of the selected constituent. Properness additionally requires an actual root in the nilradical, including when the proposed residual complement is empty.",
     "depends_on": [],
     "foundation_nodes": [
       "classical_fpp.roots",
@@ -305,7 +305,7 @@
     "nodes": [
       "classical_fpp.result_5_1"
     ],
-    "note": "Work with the normalized Zhelobenko parameters and both complex Lie algebra factors. A support statement giving only weak inequalities would not suffice at a singular parameter.",
+    "note": "Work with the normalized Zhelobenko parameters and both complex Lie algebra factors. In the outer stage the strict pairings imply the weak inequalities for the same realization. In a weakly good inner stage, nonvanishing and identification of the irreducible module must also be established.",
     "depends_on": [],
     "foundation_nodes": [
       "classical_fpp.complexinput",
@@ -319,7 +319,7 @@
     "nodes": [
       "classical_fpp.result_5_2"
     ],
-    "note": "Dong–Wong's fully supported result applies to the selected violating factor. The good-range reduction and the ambient tensor-occurrence verification are additional steps for the stated scope.",
+    "note": "Dong–Wong's fully supported result applies to the selected violating factor. Lemma 5.1 supplies the weakly good realization used in the reduction; ambient tensor occurrence is required for the transfer of the negative type.",
     "depends_on": [
       "5.1"
     ],
@@ -522,7 +522,7 @@
     "nodes": [
       "classical_fpp.result_7_5"
     ],
-    "note": "Use Proposition 7.3 directly, since the hypotheses of Theorem 7.4 include exclusion of proper good-range induction.",
+    "note": "Use Proposition 7.3 directly, since the hypotheses of Theorem 7.4 include exclusion of proper weakly good realizations.",
     "depends_on": [
       "7.3"
     ],
@@ -788,7 +788,7 @@
     "nodes": [
       "classical_fpp.result_11_1"
     ],
-    "note": "Prove both directions for each range, including singular weakly good parameters.",
+    "note": "Prove both directions, including equality in the shifted root pairings. Descent and inflation preserve the isomorphism to the specified nonzero induced module.",
     "depends_on": [],
     "foundation_nodes": [
       "classical_fpp.covering",

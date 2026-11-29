@@ -1,2 +1,3 @@
 import ClassicalFPP.FirstLevel
 import ClassicalFPP.Image
+import ClassicalFPP.WeaklyGoodRange

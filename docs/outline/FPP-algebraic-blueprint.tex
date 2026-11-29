@@ -1,0 +1,192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs,tabularx,array}
+\usepackage[margin=23mm,top=21mm,bottom=22mm]{geometry}
+\usepackage{xcolor,enumitem,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 0.4pt minus 0.5pt}
+\setlist{leftmargin=*,topsep=2pt,itemsep=3pt,parsep=0pt}
+\setcounter{secnumdepth}{0}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small First-level signatures for classical groups}
+\fancyhead[R]{\small Algebraic formalization}
+\fancyfoot[C]{\thepage}\setlength{\headheight}{14pt}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\g}{\mathfrak g}\newcommand{\kk}{\mathfrak k}
+\newcommand{\p}{\mathfrak p}\newcommand{\q}{\mathfrak q}
+\newcommand{\LL}{\mathfrak l}\newcommand{\uu}{\mathfrak u}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\FPP}{\mathrm{FPP}}
+\newcommand{\Id}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\rrfile}[2]{\href{https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/#1.lean}{#2}}
+\newcommand{\paper}{\emph{First-level signatures outside the fundamental parallelepiped for classical groups}}
+\begin{document}
+\thispagestyle{plain}
+{\Large\bfseries First-level signatures for classical groups\par}
+{\large A blueprint for algebraic $(\g,K)$-modules\par}
+\smallskip
+{\small Based on the preprint of 29 November 2026 and the
+\href{https://github.com/kdwong/ABPTV/tree/c3863ce916cae85f3bc6f228628ff3afd87627e1}{pinned ABPTV sources} (Lean 4.33.0).}
+
+\section*{1. The statement to formalize}
+Let $G_0$ be a connected linear real group with simple classical real Lie algebra $\g_0$. Fix a Cartan involution $\theta$, a maximal compact subgroup $K_0=G_0^\theta$, its complexification $K$, and the complexified Cartan decomposition $\g=\kk\oplus\p$. Complex groups regarded as real and finite central quotients are included. The initial formal statement uses the corresponding Harish--Chandra pair, its real form, and its compact weight lattice. Section 11 of the preprint identifies the resulting statements with the assertions for the indicated groups.
+
+\textbf{Definition (the space tested).}
+Fix positive compact roots with half-sum $\rho_c$ and the invariant norm of the preprint. For each irreducible rational $K$-type $V_\tau$ and admissible module $X$, put
+\[
+ M_\tau(X)=\Hom_K(V_\tau,X),\qquad
+ X[\tau]=\im\!\left(M_\tau(X)\otimes V_\tau\longrightarrow X\right).
+\]
+Let $L(X)$ comprise all dominant compact highest weights $\mu$ with $M_\mu(X)\ne0$ minimizing $\|\mu+2\rho_c\|^2$. For disconnected compact groups in intermediate Levis, retain the entire irreducible compact representation, including its component-group data. Set
+\[
+ X_{\leq\p}=\sum_{\mu\in L(X)}
+ \left(X[\mu]+\sum_{\Hom_K(V_\tau,V_\mu\otimes\p)\ne0}X[\tau]\right).
+\]
+The inner sums automatically contribute zero for types absent from $X$.
+
+\textbf{Theorem to be formalized (Theorem 1.1).}
+Let $X$ be an irreducible Harish--Chandra module for this pair. Let $H$ be a nondegenerate invariant Hermitian form on $X$, and let $\Lambda$ be the dominant representative of its real infinitesimal character. Suppose that $X$ has no realization by cohomological induction in the weakly good range from a proper $\theta$-stable parabolic. If $\langle\Lambda,\alpha^\vee\rangle>1$ for some simple root $\alpha$ of the full complex root system, then
+\[
+ \exists v,w\in X_{\leq\p},\qquad H(v,v)>0,\quad H(w,w)<0 .
+\]
+Here diagonal values are real. In Lean the comparisons use their real parts.
+
+\textbf{First deliverable.}
+The companion \Id{FirstLevel.lean} defines the two displayed subspaces using ABPTV evaluation, proves vanishing for an absent type, and proves the sign conclusion from a pair of vectors in the specified isotypic spaces. Its type family and norm function are arguments. Identifying them with the compact dual and Vogan norm, and constructing those vectors, are subsequent theorems.
+
+\newpage
+\section*{2. What to take from ABPTV}
+Links in this section identify declarations at revision
+\href{https://github.com/kdwong/ABPTV/tree/c3863ce916cae85f3bc6f228628ff3afd87627e1}{\Id{c3863ce916ca}}. The directory for the representation-theoretic files is
+\texttt{LanglandsLean/RepresentationTheory/RealCoveringGroups/}.
+
+\textbf{Direct algebraic imports.}
+\begin{itemize}
+\raggedright
+\item \rrfile{IsotypicEvaluation}{\Id{IsotypicEvaluation}} defines \Id{multiplicityEvaluation}. Its evaluation map applies to an infinite group and an infinite-dimensional ambient module. Use its range for $X[\tau]$. Admissibility gives finite dimension on each multiplicity space.
+\item \rrfile{InvariantHermitianForms}{\Id{InvariantHermitianForms}} supplies \Id{IsInvariantHermitianForm} for a group action and a real Lie algebra action. \rrfile{InfinitesimalCharacters}{\Id{InfinitesimalCharacters}} supplies \Id{HasInfinitesimalCharacter} and its injective and surjective transport lemmas. This latter predicate asserts scalar action of the actual center of $U(\g)$.
+\item \rrfile{HermitianPositivityConstantRank}{\Id{HermitianPositivityConstantRank}} proves \Id{posSemidef_of_continuous_of_rank_eq}. \rrfile{SphericalFPP/Deformation}{\Id{SphericalFPP.Deformation}} contains \Id{rank_mul_eq_of_isUnit} and \Id{not_posSemidef_of_negative_limit}. The matrix lemmas are independent of spherical representation theory. Positivity transport suffices for the sign conclusion; constancy of both inertia indices needs the argument on page~4.
+\item \rrfile{SphericalFPP/Coordinates}{\Id{SphericalFPP.Coordinates}} treats the numerical type-$B$ terminal inequality. \rrfile{SphericalFPP/Coroots}{\Id{SphericalFPP.Coroots}} proves \Id{one_lt_positive_coroot_pairing_outside_levi} under its root-pairing hypotheses. \href{https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/AlgebraicGroups/RootData/StandardRootSets.lean}{\Id{StandardRootSets}} supplies the coordinate root sets $B,C,D$. Prove the simple-coroot identifications for each chosen pair.
+\end{itemize}
+For these seven modules and \Id{StandardRootSets}, the transitive ABPTV imports contain no \Id{LanglandsLean.AlgebraicGeometry} module. The matrix lemmas use finite-dimensional real or complex analysis.
+
+\textbf{Results to restate over an algebraic pair.}
+\rrfile{JointActionAlgebra}{\Id{jointActionAlgebra}} is the subalgebra generated by the two actions. Its file imports the smooth Harish--Chandra development. Extract the short algebraic submodule criterion into the algebraic foundation. Similarly, obtain the conclusion of \rrfile{TypeAParabolicImageMultiplicity}{\Id{typeACompactMultiplicity_range_composition}} from exactness of $\Hom_K(V_\tau,-)$ for rational $K$-modules. The upstream formulation uses smooth locally finite compact modules.
+
+\textbf{Two distinctions affecting the theorem.}
+ABPTV's \rrfile{CompactTypeLevel}{\Id{HasCompactTypeLevelAtMost}} bounds eigenvalues of specified compact operators. Equation (1.1) uses actual tensor occurrence. ABPTV's \rrfile{SphericalFPP/OriginalSphericalFPP}{\Id{SphericalFPP}} is a spherical unitarity bound; its \rrfile{SphericalFPP/Section13SphericalIntertwiners}{Section 13 realization} declares an intertwiner axiom. Neither supplies Theorem 1.1. The proposed development imports the algebraic and matrix results above individually.
+
+\newpage
+\section*{3. The common algebraic foundations}
+\textbf{Harish--Chandra pairs and modules.}
+Specify a complex reductive group $K$ with compact real form $K_0$, a complex Lie algebra $\g$ with real form $\g_0$ and involution $\theta$, an identification $\operatorname{Lie}(K)=\g^\theta$, and an algebraic action of $K$ on $\g$ extending the adjoint action of $\kk$. For the classical families one may describe rational $K$-modules by finite-dimensional matrix coefficients in the coordinate Hopf algebra of $K$. The differential at the identity is obtained from derivations of that algebra. Root and weight data must record the character lattice of the given group and the finite component groups of Levi factors.
+
+A module $X$ carries a $\g$-action $\pi$ and a locally finite rational $K$-action $\rho$ with
+\[
+  d\rho|_{\kk}=\pi|_{\kk},\qquad
+  \rho(k)\pi(Y)\rho(k)^{-1}=\pi(\operatorname{Ad}(k)Y).
+\]
+Require finite generation over $U(\g)$ and $\dim M_\tau(X)<\infty$ for every $\tau$. Irreducibility means that $X\ne0$ and its only subspaces stable under both actions are $0,X$. Impose Hermitian invariance under $K_0$ and infinitesimal skew-adjointness on $\g_0$. The induced conjugate-linear anti-involution of $U(\g)$ sends $Y\in\g_0$ to $-Y$. This fixes the adjoint in the deformation proof.
+
+\textbf{Compact types and infinitesimal characters.}
+Prove semisimplicity of the locally finite rational compact restriction from complete reducibility, exactness of $M_\tau$, and the isotypic direct sum. Prove nondegeneracy of $H$ on each full isotypic space by orthogonality of inequivalent types. Identify highest-weight labels and prove existence of a minimum using discreteness of the compact weight lattice and finiteness of each bounded norm set. Define $\chi_\Lambda$ by the shifted Harish--Chandra isomorphism and impose \Id{HasInfinitesimalCharacter} for that character. Prove invariance under the full Weyl group and identify the dominant real representative. For a complex group viewed as real, retain both factors of the complexified Lie algebra.
+
+\textbf{The weakly good range and bottom layers (\S2.1).}
+For every $\theta$-stable $\q=\LL+\uu$, write $K_L=K\cap L$ and $S=\dim_\C(\uu\cap\kk)$. Let $R^S_{\q}$ be normalized cohomological induction in degree $S$ for the algebraic pair. Identify its determinant twist by the parameter shift $\lambda_L+\rho(\uu)$ and the lowest compact weight shift $2\rho(\uu\cap\p)$. A proper weakly good realization of $X$ consists of $\q\ne\g$, an irreducible Levi module $Z$ of infinitesimal character $\lambda_L$, and an isomorphism $X\simeq R^S_{\q}(Z)$ such that
+\[
+ \operatorname{Re}\langle\lambda_L+\rho(\uu),\beta^\vee\rangle\ge0
+ \quad\text{for every }\beta\in\Delta(\uu).
+\]
+By Knapp--Vogan, Theorem~0.50, $R^S_{\q}(Z)$ is irreducible or zero under these inequalities. At equality, prove nonvanishing and identify the induced module with $X$. Once $X\simeq R^S_{\q}(Z)$ is established, strict positivity implies the weakly good inequalities. For a selected irreducible subquotient, prove the bottom-layer signature embedding under the stated dominance hypotheses (Salamanca-Riba--Vogan, Theorem~2.13(d), and Wong, Theorem~2.7).
+
+\newpage
+\section*{4. The common proof of Theorem 2.8}
+\textbf{Algebraic standard modules (\S\S2.2--2.3).}
+Take the compact-finite part of normalized parabolic induction. Its compact multiplicity spaces are $\Hom_{K_M}(V_\tau,\sigma)$, where $K_M$ is the compact group in the inducing Levi. Express the Lie action on this compact decomposition by the formula of Lemma 2.2. Prove the bracket relations, normalized parameter convention and equality with the classified standard module. A formula on a finite list of $K$-types alone does not construct this module. State the Langlands classification, long-intertwiner image theorem, rank-one factorization, and tempered splitting in this algebraic category. They can first be explicit external theorem hypotheses, with elimination of each hypothesis a separate task.
+
+\textbf{Proposition (quotient multiplicity, (2.3)).}
+Write $S_v$ for the standard module and $J_v$ for the constituent containing the multiplicity-one lowest type $U$. For the detecting type $\tau$, prove at every $v\ge0$ that the normalized long map on $M_\tau$ has the factorization $A_v=C_v B$, where $B$ is fixed, and $C_v$ is injective on $\im B$. Exactness of $M_\tau$ and the image theorem give
+\[
+       \dim M_\tau(J_v)=\rk A_v=\rk B.
+\]
+The linear algebra only requires injectivity on $\im B$. At a wall first select the tempered summand containing $U$. If the inducing factors are reordered, prove regularity of the comparison and its inverse on $U$ and $\tau$, and compatibility with that summand. These are Lemmas 2.6--2.7 and conditions (D1)--(D5), to be discharged separately in each family.
+
+\textbf{Proposition (transport of the sign, (2.4)--(2.5)).}
+Normalize the form positively on $U$. At a fixed $v_0$ take finitely many projected vectors $P_\tau\pi_v(D_i)u_i$, with $D_i\in U(\g)$ and $u_i\in U$, giving a basis in $J_{v_0}[\tau]$. Such words exist because $U$ generates the selected irreducible quotient of its cyclic submodule in $S_v$. Their Gram entries are
+\[
+ \langle u_i,P_U\pi_v(D_i^\dagger)P_\tau\pi_v(D_j)u_j\rangle_U .
+\]
+They are polynomial in $v$ by the affine compact-picture action. The determinant is nonzero near $v_0$; the preceding dimension identity makes the images a basis there. Finite-dimensional Hermitian inertia is therefore locally constant, hence constant on $[0,\infty)$. Construct the projections on finite compact summands appearing in each word. No continuous choice of bases or of quotient modules over the whole ray is needed.
+
+For a real $Y\in\p_0$ write $\pi_v(Y)=\pi_0(Y)+vM_z(Y)$. Verify self-adjointness of the multiplication term in the positive compact form and exhibit $u\in U$ with $P_\tau M_z(Y)u\ne0$. The leading coefficient of the quadratic norm is $-\|P_\tau M_z(Y)u\|^2$. This provides a negative vector for large $v$, hence at $v=0$. Tensor with the other lowest types and apply the bottom-layer embedding only after proving ambient dominance and tensor occurrence.
+
+\newpage
+\section*{5. Unitary blocks and the type A and C families}
+
+First identify the full simple-coroot inequalities. In type $A$ the successive differences of the decreasing signed coordinates are at most one. In types $B,C,D$ take decreasing absolute coordinates $a_1\ge\cdots\ge a_n$. The terminal inequalities are respectively $2a_n\le1$, $a_n\le1$, and $a_{n-1}+a_n\le1$. In type $D$ the last expression is the larger of the two signed fork pairings, and the remaining successive-difference tests have $i<n-1$. Keep the signed compact highest weights throughout.
+
+\paragraph{Unitary blocks (\S3).}
+Represent a block by its compact row labels, content $\gamma$, and paired exponents $x_i\geq0$. Its signed coordinates are $\gamma\pm x_i$, together with $\gamma$ for an unmatched entry. In Proposition~3.3, distinguish a center inside the open spectral gap $(\ell,h)$ from an endpoint above the gap when every center is at most $\ell$. For each alternative specify the lowest type, the row raised, the row lowered, and the strict inequalities at the boundaries of the chosen interval. Prove the parallelogram case from Lemma~3.2. State Wong's rectangular and semi-spherical results with their hypotheses. Lemmas~3.5--3.7 yield either a proper induced realization with strictly positive pairings, hence in the weakly good range, or a residual factor requiring a signature calculation.
+
+\paragraph{Real type A and complex groups (\S\S4--5).}
+For $\mathrm{GL}(s,\mathbb F)$ set $d=\dim_{\mathbb R}\mathbb F$. Identify the compact multiplicity space of traceless self-adjoint matrices and derive the normalized scalar $(d-u)/(d+u)$ for a simple exchange of exponent difference $u$. Lemma~4.1 requires a negative vector in the spherical quotient when $u>d$. For Proposition~4.2, prove transfer to the prescribed lowest type and verify the ambient tensor product. Under restriction to $\mathrm{SL}(2m,\mathbb R)$, assign the signed types to their irreducible summands. A weakly good realization upstairs restricts to a sum of weakly good inductions; the nonzero summand containing the specified constituent is irreducible by Theorem~0.50. In Lemma~5.1 the outer pairings are strictly positive, and nonvanishing of the composite proves nonvanishing in the inner weakly good range. In Theorem~5.2, check separately that the negative inducing type survives and that its ambient highest weight occurs in the tensor product with the adjoint representation.
+
+\paragraph{Symplectic groups (\S\S6--7).}
+For $\mathrm{Sp}(2n,\mathbb R)$, prove the folded content formula~(6.1) and the horizontal two-box strip condition across the junction of the two rows. Lemma~6.2 selects the moving lines. Proposition~6.4 treats a moving sign character. Proposition~6.6 treats moving trivial characters after the enlargement of Lemma~6.5. In each case evaluate the moving map on the indicated compact type and prove injectivity on every local type contributing to its multiplicity space before applying Theorem~2.8.
+
+For $\mathrm{Sp}(p,q)$, Lemma~7.1 permits unitary transfer above content one. Proposition~7.2 must retain the terminal zero strings and establish multiplicity one of the specified lowest type. For Proposition~7.3 prove the branching inequalities~(7.5), the nonzero contraction or exterior multiplication, and the four rank-one coefficients on page~22. These give Theorem~7.4 after separation. For Corollary~7.5 the spherical lowest type is trivial, the residual group is the entire group, and the detecting type is $E\boxtimes F$, the tensor product of the two compact defining representations. This deduction applies without a parabolic-exclusion hypothesis.
+
+\newpage
+\section*{6. Orthogonal groups and their covers}
+
+\paragraph{Integral orthogonal groups (8.1--8.5).}
+For the residual group $\mathrm{SO}_0(c+d,c)$, write $r$ for the number of inducing two-planes, $l_a\geq2$ for their angular degrees, and $f=c-2r$ for the number of real lines. Derive the residual lowest weight $(0\mid\lambda)$ and its multiplicity from compact restriction. If $j$ lines carry the sign character, the first column of $\lambda$ has height $h=r+j$. Prove that contraction on a moving odd line, or exterior multiplication on a moving even line when all moving lines are even, has nonzero projection to the indicated harmonic Schur module. Complementation replaces $j$ by $f-j$, $h$ by $c-h$, and $h\pm1$ by $c-h\mp1$. At even middle height, exterior multiplication therefore lowers the final small-row entry to zero after duality. At maximal odd height it preserves the small-row weight. Verify dominance and tensor occurrence in each case.
+
+Bound the local rotation degree by $2$ for two lines and by $l_a+1$ for a line and a two-plane of degree $l_a$. The latter fiber also forces degree at least $l_a$. Apply these bounds to every contributing compact summand. In odd split rank retain a zero exponent so that reflection of its large-row axis preserves the positive roots and the selected constituent. Combine the deformation with the positive-block separation of 8.1--8.2 to obtain 8.5.
+
+\paragraph{Genuine spin groups (9.1--9.7).}
+In the minimal case of Lemma~9.1, derive the projected differential action on the spinor bundle for the rank-one end, or prove the normalized intertwiner on its two half-spin types directly. Equal compact Casimir eigenvalues yield threshold zero only after the action hypothesis of Lemma~2.5 has been verified. This precedes the application of Theorem~2.8 in 9.1.
+For even split rank $c$, the character on the group of even subsets has contributions at both the empty and the full subset. Retain the full-subset scalar when selecting the inducing character. Prove the exceptional mixed-signature reduction and the nonzero Clifford projection of 9.3 and 9.7. For two-plane degrees $L\geq k\geq2$, establish the exchange constant $(L-k+2)/2$. At the $\mathrm{Spin}_0(2,2b+1)$ end, $2\leq k\leq2b+1$, derive the transition from even circle weight $k-\tfrac12$ to $k+\tfrac12$ on the odd spin type. Compute the projected action, including each residual-axis contribution, to justify the coefficient $x+k/2$ at exponent $x$. At equal exponents prove that the normalized intertwiners preserve the selected orientation summand.
+
+\paragraph{Quaternionic orthogonal groups (10.1--10.2).}
+On $\mathrm{SO}^*(2n)$ and its cover, treat the residual characters $\det^t$, $t=0,\pm\tfrac12$. For residual dimension $2r+\delta$, $\delta\in\{0,1\}$, prove the exchange threshold $2$ and the end scalar $(a+\varepsilon t-x)/(a+\varepsilon t+x)$, where $a=\tfrac12+\delta$ and $\varepsilon t\leq0$. Verify that the corresponding exterior-square change is dominant at the junction of the folded rows. Appendix A.1 follows from 8.4 with trivial source. Appendix A.2 uses the Dirac-square formula and rank-one endpoint unitarity independently.
+
+\paragraph{Separate rank-one theorem (A.2).}
+For $\mathrm{Spin}_0(2n,1)$ and $\mathrm{SO}_0(2n,1)$ the hypothesis is nonunitarity itself. With positive inducing exponent $\nu$ and $j$ positive entries in the integral compact inducing weight, the relevant eigenvalue of $D^2$ is $(n-j-\tfrac12)^2-\nu^2$; in the half-integral case it is $-\nu^2$. Formalize the occurrence of the chosen spin constituent, the unitary endpoint in the integral case, and the inclusion $D(V_\mu\otimes S)\subseteq(\mathfrak p V_\mu)\otimes S$.
+
+\newpage
+\section*{7. Assembly and order of formalization}
+\textbf{First complete case.} For the spherical Langlands quotient of $\mathrm{SL}(2,\R)$, take $\Lambda=s\rho$, $s>1$, so $\langle\Lambda,\alpha^\vee\rangle=s$. The lowest $\mathrm{SO}(2)$-type has weight zero, and $\p$ has weights $2,-2$. Normalize the intertwiner to act by one on the fixed line. The raising coefficient at weight zero and comparison at $s,-s$ give the scalar $(1-s)/(1+s)$ on weight $2$. Its strict negativity proves both survival in the image and the opposite sign. Include an odd positive integral $s>1$, where the standard module is reducible. This first case exercises genuine central-character evaluation, compact tensor occurrence, formation of the quotient and evaluation of its form.
+
+\textbf{Proposed order of declarations.}
+\begin{enumerate}
+\item \emph{Compact restriction, forms and roots.} Specialize \Id{FirstLevel.lean} to the actual compact dual. Define the proper weakly good realization of page~3, including the isomorphism to the induced module. State Theorem 1.1 now with its full quantifiers.
+\item \emph{Algebraic induction and deformation.} Prove exactness on multiplicities, the rank identity, the local Gram argument and the rank-one example above. Introduce precise external versions of the classification and bottom-layer theorems for subsequent work.
+\item \emph{Non-spin families.} Establish Propositions 3.3, 4.2 and Theorem 5.2, then the two symplectic branches, the integral orthogonal branch and the integral $\mathrm{SO}^*$ branch. Each family supplies a proof of Theorem 1.1 for its own pair. The ordinary FPP unitarity bound does not imply the first-level sign statement.
+\item \emph{Covers and refinements.} Treat the genuine orthogonal branch and the half-integral $\mathrm{SO}^*$ branch with their actual compact lattices. Prove the spherical Corollaries 7.5 and A.1 without the parabolic-exclusion hypothesis. Establish Theorem A.2 independently using its rank-one endpoint theorem and the Dirac-square identity.
+\item \emph{Global forms (\S11).} For a finite central kernel $Z$, identify modules downstairs with the full subcategory upstairs on which $Z$ acts trivially. Prove equality of lowest types and first-level isotypics under inflation and commutation with normalized cohomological induction for every Levi. The nilradical and its determinant twist have trivial $Z$-action, so the inducing central character descends for any nonzero induced realization. Inflation preserves the weak inequalities on every Levi. Apply the classification of maximal linear forms. In Corollary~11.2 a weakly good realization of one factor induces a weakly good realization of the product by tensoring with the other factors.
+\end{enumerate}
+
+\textbf{Proof status.} The companion \Id{FirstLevel.lean} proves the sign implication on page~1. The project's \href{https://github.com/kdwong/FPP-Level-p/blob/main/lean/ClassicalFPP/Image.lean}{\Id{Image.lean}} identifies the multiplicity space of an intertwiner's image for a completely reducible source. Theorem~1.1 remains a formalization target. A theorem depending on a named external classification, signature, intertwiner, or endpoint theorem should state that dependency. For a self-contained formal proof each external theorem requires a checked proof or a proved specialization. Appendix B of the preprint supplies a list of hypotheses to verify for each family; it introduces no additional theorem.
+\newpage
+\section*{8. External theorems and formal proof dependencies}
+The following division allows the family arguments to be formalized before every general classification theorem has been proved in Lean. Each hypothesis is a statement about the named algebraic objects in the earlier chapters.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelindent=0pt,labelwidth=0pt,labelsep=0pt]
+\item[Lowest types and cohomological induction.]
+Use Salamanca-Riba--Vogan, Propositions 2.8, 2.12 and Theorem 2.13, together with the bottom-layer signature and good-range theorems in Knapp--Vogan, Corollary 11.228 and Theorem 0.50. Record separately the existence of the selected constituent, the multiplicity and signature of its bottom-layer image, and the normalization of induction in stages. At equality Theorem~0.50(c) allows zero. Establish the nonzero isomorphism required by Theorem~1.1 for each proposed realization. \href{https://math.mit.edu/~dav/unitAMrev.pdf}{Salamanca-Riba--Vogan}.
+\item[Normalized standard modules.]
+Supply the algebraic realization, tempered constituents at equal real exponents, normalization on $U$, the factorization of the long map, and its Langlands image for standard order. Knapp, Chapter VII, and Vogan's \emph{Representations of Real Reductive Lie Groups} supply the external theory. The restricted interchange at a singular parameter, the rank identity for the chosen $\tau$, and the negative coefficient remain internal proof obligations. Compact Frobenius reciprocity identifies the source of each finite matrix.
+\item[Known first-level and transfer results.]
+Use Wong, Theorems 5.2 and 5.8 and the rectangular formulas, for the specified unitary modules; Vogan, Proposition 10.2(b), for its designated general-linear compact types; and Dong--Wong, Section 4, for the fully supported complex factors. Prove the bridge to the weakly good exclusion in Theorem~1.1 and the required outer inequalities in each application. \href{https://arxiv.org/pdf/2210.08684}{Wong}; \href{https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf}{Vogan}; \href{https://arxiv.org/pdf/2407.16512}{Dong--Wong}.
+\item[Compact branching and the refinements.]
+Prove or explicitly supply the finite-dimensional minuscule, Pieri, orthogonal branching and spin tensor rules with the actual compact lattices. For the quaternionic parameters use the conventions of \href{https://doi.org/10.1016/S0022-1236(02)00079-4}{Li--Paul--Tan--Zhu}. The \rrfile{OrthogonalHodgeOperator}{ABPTV middle exterior-power Hodge operator} supplies useful identities; first-column complementation for harmonic Schur modules requires its own proof. Only Appendix A.2 requires rank-one complementary-series endpoint unitarity together with Parthasarathy's Dirac-square formula. \href{https://arxiv.org/abs/1606.02375}{Okada}; \href{https://arxiv.org/abs/2406.11349}{Arends--Bang-Jensen--Frahm}.
+\end{description}
+\textbf{Suggested Lean organization.}
+Place the pair, the full isotypic spaces, and central characters in \Id{Pair}, \Id{FirstLevel}, and \Id{Character}. Build \Id{CohomologicalInduction} and \Id{StandardModule} independently over these. Let \Id{Deformation} depend on the compact multiplicity and standard-module results, and let \Id{Blocks} provide the common unitary reduction. Give each family its own file importing those results; combine them in \Id{Classical}. Put the rank-one Dirac refinement in a separate file.
+
+\textbf{Verification.}
+For each family theorem record the exact imported mathematical hypotheses beside its declaration and inspect its Lean axiom dependencies. A conditional theorem for arbitrary supplied rank or sign data, or one proved only on the regular open chamber, is an intermediate result. The final theorem has exactly the hypotheses on page~1 and includes all singular parameters.
+\end{document}

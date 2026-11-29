@@ -32,13 +32,13 @@ generality:
 
 # First-level signatures outside the fundamental parallelepiped
 
-**Statement.** Let $G_0$ be a connected linear group with simple classical real Lie algebra, $K_0$ a maximal compact subgroup and $K$ its complexification. Let $X$ be an irreducible algebraic Harish–Chandra $(\mathfrak g,K)$-module, $H$ a nondegenerate invariant Hermitian form on $X$, and $\Lambda$ the dominant representative of its real infinitesimal character. Suppose $X$ admits no realization by good-range cohomological induction from a proper $\theta$-stable parabolic. If $\langle\Lambda,\alpha^\vee\rangle>1$ for some simple root $\alpha$ of the full complex root system, then there exist $v,w\in X_{\leq\mathfrak p}$ with $H(v,v)>0$ and $H(w,w)<0$.
+**Statement.** Let $G_0$ be a connected linear group with simple classical real Lie algebra, $K_0$ a maximal compact subgroup and $K$ its complexification. Let $X$ be an irreducible algebraic Harish–Chandra $(\mathfrak g,K)$-module, $H$ a nondegenerate invariant Hermitian form on $X$, and $\Lambda$ the dominant representative of its real infinitesimal character. Suppose $X$ admits no realization by weakly good cohomological induction from a proper $\theta$-stable parabolic. If $\langle\Lambda,\alpha^\vee\rangle>1$ for some simple root $\alpha$ of the full complex root system, then there exist $v,w\in X_{\leq\mathfrak p}$ with $H(v,v)>0$ and $H(w,w)<0$.
 
 **Proof plan.**
 
-1. Use the classification of the simple classical real Lie algebras and the maximal linear forms. In compact positive rank the no-induction hypothesis contradicts the compact Borel–Weil realization.
+1. Use the classification of the simple classical real Lie algebras and the maximal linear forms. In compact positive rank the compact Borel–Weil realization has strictly positive shifted root pairings and hence is a proper weakly good realization.
 2. Apply [[node:classical_fpp.result_5_2|Theorem 5.2]] for a complex group viewed as real. For the real forms use Theorems 4.3 (type $A$), 6.7 and 7.4 (symplectic), 8.5 and 9.7 (real orthogonal, including genuine spin), and 10.2 (quaternionic orthogonal, including its connected spin form).
-3. Inflate to the maximal linear form. [[node:classical_fpp.result_11_1|Lemma 11.1]] preserves the no-induction hypothesis, the full tested subspace, and both signs. Transport the two vectors back.
+3. Inflate to the maximal linear form. [[node:classical_fpp.result_11_1|Lemma 11.1]] preserves the exclusion of proper weakly good realizations, the full tested subspace, and both signs. Transport the two vectors back.
 
 **Verification required.** Proposed final declaration. The statement quantifies over the actual module and its form. The hypotheses (D1)–(D5), the existence of witnesses and the family conclusions must all be discharged before asserting this theorem in Lean.
 

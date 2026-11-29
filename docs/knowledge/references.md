@@ -1,6 +1,6 @@
 # References
 
-Numbering follows the corrected 43-page manuscript of 29 November 2026, *First-level signatures outside the fundamental parallelepiped for classical groups*. Its SHA-256 digest is `6c06e63070989e59fea15007ac4705a788c9bd648f8d212e0320ebe5fccda951`. [Appendix B](paper/B.md) identifies the uses of the external results.
+Numbering follows the 43-page weakly good range edition of *First-level signatures outside the fundamental parallelepiped for classical groups*, dated 29 November 2026. Its SHA-256 digest is `935f3243a16a69e1cd7ca969a0c9935f7aae2ec6c261fea7033564c25043d349`. Appendix B identifies the uses of the external results. [Revised manuscript](../../paper/FPP_Classical_Corrected_Proofs.pdf) · [Appendix B](paper/B.md)
 
 1. C. Arends, F. Bang-Jensen and J. Frahm, *Explicit Hilbert spaces for the unitary dual of rank one orthogonal groups and applications*, Advances in Mathematics 491 (2026), 110868. [Article](https://doi.org/10.1016/j.aim.2026.110868)
 2. D. Davis and L. Mason-Brown, *The FPP conjecture for real reductive groups*. [Preprint](https://arxiv.org/abs/2411.01372)

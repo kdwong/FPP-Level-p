@@ -31,6 +31,6 @@ generality:
 
 **Verification required.** For every proposed first-level application also prove $V_{\mu+\Delta}\subset V_\mu\otimes\mathfrak p$. The conclusion about signatures concerns the bottom-layer image.
 
-**Direct dependencies.** [[node:classical_fpp.cohom|Normalized cohomological induction and the good range]], [[node:classical_fpp.level|All lowest types and their first noncompact level]], [[node:classical_fpp.forms|Invariant Hermitian forms and their restrictions]].
+**Direct dependencies.** [[node:classical_fpp.cohom|Normalized cohomological induction and weakly good realizations]], [[node:classical_fpp.level|All lowest types and their first noncompact level]], [[node:classical_fpp.forms|Invariant Hermitian forms and their restrictions]].
 
 Proposed declaration · `ClassicalFPP.bottomLayer_signatureEmbedding`. The Lean proof is outstanding.

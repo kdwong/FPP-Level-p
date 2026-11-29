@@ -17,8 +17,9 @@ source:
 generality:
   reviewed: true
   prompt: Which hypotheses and representations enter this assertion?
-  verdict: The root inequalities prove strict good range. Properness additionally requires an actual root in the nilradical,
-    including when the proposed residual complement is empty.
+  verdict: The strict inequalities imply the weakly good inequalities for this same realization of the selected constituent.
+    Properness additionally requires an actual root in the nilradical, including when the proposed residual complement
+    is empty.
 ---
 
 # A separated segment gives good-range induction
@@ -30,9 +31,9 @@ generality:
 1. Enumerate the roots outside the Levi. For $i\in I$, $j\notin I$, the pairings $\lambda_i\pm\lambda_j$ are at least $h-\ell$. For distinct $i,j\in I$, the sum pairing is at least $2h$. In type B the end pairing is $2\lambda_i$, and in type C it is $\lambda_i$.
 2. Identify these coordinates with the shifted inducing infinitesimal character. Apply induction in stages and good-range irreducibility, using the prescribed lowest type to identify the nonzero output with $X$.
 
-**Verification required.** The root inequalities prove strict good range. Properness additionally requires an actual root in the nilradical, including when the proposed residual complement is empty.
+**Verification required.** The strict inequalities imply the weakly good inequalities for this same realization of the selected constituent. Properness additionally requires an actual root in the nilradical, including when the proposed residual complement is empty.
 
-**Direct dependencies.** [[node:classical_fpp.roots|The classical root inequalities]], [[node:classical_fpp.cohom|Normalized cohomological induction and the good range]], [[node:classical_fpp.bottom|Signature on the selected bottom layer]].
+**Direct dependencies.** [[node:classical_fpp.roots|The classical root inequalities]], [[node:classical_fpp.cohom|Normalized cohomological induction and weakly good realizations]], [[node:classical_fpp.bottom|Signature on the selected bottom layer]].
 
 Proposed declaration · `ClassicalFPP.initial_high_segment_good_range`. The Lean proof is outstanding.
 

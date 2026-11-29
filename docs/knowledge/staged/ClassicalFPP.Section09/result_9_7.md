@@ -29,7 +29,7 @@ generality:
 
 # First-level signatures for real spin groups
 
-**Statement.** Let $P,Q\ge1$ and $P+Q\ge3$. An irreducible Hermitian Harish–Chandra module for $\operatorname{Spin}_0(P,Q)$ with real infinitesimal character outside the fundamental parallelepiped and no proper good-range realization has both signs through its first noncompact level.
+**Statement.** Let $P,Q\ge1$ and $P+Q\ge3$. An irreducible Hermitian Harish–Chandra module for $\operatorname{Spin}_0(P,Q)$ with real infinitesimal character outside the fundamental parallelepiped and no proper weakly good realization has both signs through its first noncompact level.
 
 **Proof plan.**
 

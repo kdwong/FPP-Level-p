@@ -17,7 +17,8 @@ source:
 generality:
   reviewed: true
   prompt: Which hypotheses and representations enter this assertion?
-  verdict: The hypothesis excluding proper good-range induction is therefore empty in this case.
+  verdict: The same Borel realization is weakly good, so every irreducible compact module of positive semisimple rank
+    violates the exclusion in Theorem 1.1.
 ---
 
 # The compact classical case
@@ -28,8 +29,8 @@ generality:
 
 1. Realize the module by compact Borel–Weil in the chosen normalized derived-functor convention. The shifted parameter is $\mu+\rho$, which pairs strictly positively with every positive coroot. Verify the inducing character in the weight lattice of the chosen group.
 
-**Verification required.** The hypothesis excluding proper good-range induction is therefore empty in this case.
+**Verification required.** The same Borel realization is weakly good, so every irreducible compact module of positive semisimple rank violates the exclusion in [[node:classical_fpp.result_1_1|Theorem 1.1]].
 
-**Direct dependencies.** [[node:classical_fpp.cohom|Normalized cohomological induction and the good range]], [[node:classical_fpp.roots|The classical root inequalities]], [[node:classical_fpp.classical|Classical pairs, compact contents and inducing parameters]].
+**Direct dependencies.** [[node:classical_fpp.cohom|Normalized cohomological induction and weakly good realizations]], [[node:classical_fpp.roots|The classical root inequalities]], [[node:classical_fpp.classical|Classical pairs, compact contents and inducing parameters]].
 
 Proposed declaration · `ClassicalFPP.compact_hasProperGoodRange`. The Lean proof is outstanding.

@@ -30,6 +30,6 @@ generality:
 
 **Verification required.** The root inequalities alone do not prove descent of an inducing module.
 
-**Direct dependencies.** [[node:classical_fpp.pair|Algebraic Harish–Chandra modules]], [[node:classical_fpp.compact|Exact compact multiplicities]], [[node:classical_fpp.cohom|Normalized cohomological induction and the good range]].
+**Direct dependencies.** [[node:classical_fpp.pair|Algebraic Harish–Chandra modules]], [[node:classical_fpp.compact|Exact compact multiplicities]], [[node:classical_fpp.cohom|Normalized cohomological induction and weakly good realizations]].
 
 Proposed declaration · `ClassicalFPP.centralKernel_descent`. The Lean proof is outstanding.

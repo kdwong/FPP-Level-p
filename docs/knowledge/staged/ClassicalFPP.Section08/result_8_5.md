@@ -28,11 +28,11 @@ generality:
 
 # First-level signatures for real orthogonal groups
 
-**Statement.** For $\mathrm{SO}_0(P,Q)$, $P,Q\ge1$, $P+Q\ge3$, and for a nongenuine representation of its connected spin cover, every irreducible Hermitian Harish–Chandra module of real infinitesimal character outside the fundamental parallelepiped which has no proper good-range realization has both signs at level $\mathfrak p$.
+**Statement.** For $\mathrm{SO}_0(P,Q)$, $P,Q\ge1$, $P+Q\ge3$, and for a nongenuine representation of its connected spin cover, every irreducible Hermitian Harish–Chandra module of real infinitesimal character outside the fundamental parallelepiped which has no proper weakly good realization has both signs at level $\mathfrak p$.
 
 **Proof plan.**
 
-1. At a gap $(\ell,h)$ of length greater than one, positivity and directional transfer force a proper good-range cut or a residual real line above the gap. Choose all high lines. A low plane satisfies $y_a+(l_a-1)/2\le\ell$, so every high line meets the strict line–plane threshold in 8.4.
+1. At a gap $(\ell,h)$ of length greater than one, positivity and directional transfer force a proper good-range cut or a residual real line above the gap. The first alternative realizes the selected module in the weakly good range and is excluded. Choose all high lines in the second alternative. A low plane satisfies $y_a+(l_a-1)/2\le\ell$, so every high line meets the strict line–plane threshold in 8.4.
 2. In odd–odd signature a real Hermitian dominant infinitesimal character has last signed coordinate zero. In even–even signature a terminal violation with no zero forces $d=0$ if a zero tail remains. In mixed parity treat content $1/2$ first; otherwise the remaining zero block has $d=1$ and no discrete-series plane. Apply 8.4 or the positive-chain good-range cut as appropriate. Inflate a nongenuine representation through the central quotient.
 
 **Verification required.** Keep zero-content residual lines with their actual exponents. Prove that each use of 8.4 has a nonempty moving set and retains the mandatory zero in odd split rank.

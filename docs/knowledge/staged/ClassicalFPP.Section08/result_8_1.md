@@ -31,7 +31,7 @@ generality:
 
 **Verification required.** Prove the chamber projection on both lattices, including tied terminal entries and the extra coordinate.
 
-**Direct dependencies.** [[node:classical_fpp.roots|The classical root inequalities]], [[node:classical_fpp.classical|Classical pairs, compact contents and inducing parameters]], [[node:classical_fpp.cohom|Normalized cohomological induction and the good range]].
+**Direct dependencies.** [[node:classical_fpp.roots|The classical root inequalities]], [[node:classical_fpp.classical|Classical pairs, compact contents and inducing parameters]], [[node:classical_fpp.cohom|Normalized cohomological induction and weakly good realizations]].
 
 Proposed declaration · `ClassicalFPP.orthogonalCompactContentProjection`. The Lean proof is outstanding.
 

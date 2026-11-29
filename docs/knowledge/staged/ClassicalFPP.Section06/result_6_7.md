@@ -25,7 +25,7 @@ generality:
 
 # First-level indefiniteness for the split symplectic group
 
-**Statement.** Let $X$ be an irreducible Hermitian Harish--Chandra module of $\mathrm{Sp}(2n,\mathbb R)$ with real infinitesimal character outside the fundamental parallelepiped. If $X$ has no proper good-range cohomological induction realization, its invariant form takes both signs through the first noncompact level.
+**Statement.** Let $X$ be an irreducible Hermitian Harish--Chandra module of $\mathrm{Sp}(2n,\mathbb R)$ with real infinitesimal character outside the fundamental parallelepiped. If $X$ admits no realization by weakly good cohomological induction from a proper $\theta$-stable parabolic, its invariant form takes both signs through the first noncompact level.
 
 **Proof plan.**
 
