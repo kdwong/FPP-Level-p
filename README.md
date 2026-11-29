@@ -1,0 +1,38 @@
+# FPP Level p
+
+An algebraic Lean blueprint for *First-level signatures outside the fundamental parallelepiped for classical groups*, revised 29 November 2026. The paper catalogue follows the numbered-result and supporting-lemma organization of [ABPTV](https://github.com/kdwong/ABPTV/tree/c3863ce916cae85f3bc6f228628ff3afd87627e1/docs/knowledge).
+
+[Main theorem and intended Lean statement](docs/knowledge/paper/01.md#result-1-1) · [Complete paper catalogue](docs/knowledge/topics.md) · [Order of formalization](docs/knowledge/development.md) · [Offline reader](progress.html)
+
+## Main theorem
+
+Let $G_0$ be a connected linear group with simple classical real Lie algebra, let $K$ be the complexification of a maximal compact subgroup, and write $\mathfrak g=\mathfrak k\oplus\mathfrak p$ for the complexified Cartan decomposition. Let $X$ be an irreducible Hermitian Harish–Chandra $(\mathfrak g,K)$-module of real infinitesimal character. Denote its dominant parameter by $\Lambda$ and its nondegenerate invariant Hermitian form by $H$. For an irreducible compact type $\tau$, let $X[\tau]$ be its full isotypic space. Let $L(X)$ be the occurring types minimizing $\|\mu+2\rho_c\|^2$, where $\rho_c$ is the half-sum of positive compact roots. Put
+
+$$
+X_{\leq\mathfrak p}=\sum_{\mu\in L(X)}
+\left(X[\mu]+\sum_{V_\tau\subset V_\mu\otimes\mathfrak p}X[\tau]\right).
+$$
+
+**Theorem 1.1 (formalization target).** Suppose that $X$ admits no realization by good-range cohomological induction from a proper $\theta$-stable parabolic. If $\langle\Lambda,\alpha^\vee\rangle>1$ for some simple root of the full complex root system, then $H$ takes both signs on $X_{\leq\mathfrak p}$.
+
+## Present extent of the proof
+
+The catalogue covers 51 numbered entries, including the three remarks, with 26 supporting entries. Theorem 1.1 and the numbered paper results await Lean proofs. Two supporting assertions have Lean proofs.
+
+- [FirstLevel.lean](lean/ClassicalFPP/FirstLevel.lean) proves that opposite signs on the indicated full isotypic spaces suffice, for a supplied compact-type family and norm.
+- [Image.lean](lean/ClassicalFPP/Image.lean) proves that the image of postcomposition by an intertwiner on a compact multiplicity space is canonically the multiplicity space of its image, for a completely reducible source. The representation-theoretic identification with the irreducible Langlands quotient is a [separate theorem](docs/knowledge/staged/ClassicalFPP.Foundations/image.md).
+
+The proof of [Theorem 2.8](docs/knowledge/paper/02.md#result-2-8) is shared by the residual families. [Appendix B](docs/knowledge/paper/B.md) identifies the singular-face and bottom-layer assertions required in each application. The proposed end calculation for genuine spin representations is recorded in [Lemma 9.1](docs/knowledge/paper/09.md#result-9-1).
+
+## Reading and verification
+
+The [paper chapters](docs/knowledge/topics.md) can be read on GitHub. Download and open [progress.html](progress.html) for a self-contained reader with rendered mathematics and clickable dependencies. The [proof-status register](docs/knowledge/paper/status.json) and [admission register](docs/knowledge/paper/admissions.json) follow the layout of ABPTV.
+
+From the `lean` directory, `lake build` builds the local library with Lean 4.33.0 and the pinned ABPTV dependency. Access to the private ABPTV repository is required. The two local modules and their joint import have been checked against precompiled dependencies at the pinned revision.
+
+The supporting pages and their dependency graph use [mdblueprint](https://github.com/gametheoryinlean/mdblueprint/tree/5a0878ca0c0d9e0d3904c4bd134b6613b023b449). With that version installed, run the following commands from the repository root.
+
+~~~sh
+python -m tools.knowledge.check docs/knowledge --strict-lean-placeholders
+python -m tools.knowledge.publish docs/knowledge site
+~~~

@@ -1,0 +1,51 @@
+site:
+  title: FPP Level p — First-level signatures for classical groups
+  short_title: FPP Level p
+math:
+  macros:
+    \boxtimes: ⊠
+lean:
+  default_repository: fpp
+  repositories:
+  - id: fpp
+    title: ClassicalFPP
+    local_path: ../../lean
+    web_url: https://github.com/kdwong/FPP-Level-p
+    revision: main
+    source_url_template: '{web_url}/blob/{revision}/lean/{path}#L{line}'
+graph:
+  max_visible_nodes: 120
+  max_expand_nodes: 90
+sources:
+  require_source_spans: true
+  library:
+  - id: classical-fpp-2026
+    title: First-level signatures outside the fundamental parallelepiped for classical groups
+    short: Corrected manuscript, 29 November 2026
+topics:
+- id: ClassicalFPP.Foundations
+  title: Algebraic prerequisites
+- id: ClassicalFPP.Section01
+  title: Introduction
+- id: ClassicalFPP.Section02
+  title: Invariant forms and real parabolic induction
+- id: ClassicalFPP.Section03
+  title: Unitary blocks and spectral gaps
+- id: ClassicalFPP.Section04
+  title: Real forms of type A
+- id: ClassicalFPP.Section05
+  title: Complex groups
+- id: ClassicalFPP.Section06
+  title: The split symplectic group
+- id: ClassicalFPP.Section07
+  title: The quaternionic symplectic group
+- id: ClassicalFPP.Section08
+  title: Real orthogonal groups
+- id: ClassicalFPP.Section09
+  title: Genuine representations of real spin groups
+- id: ClassicalFPP.Section10
+  title: Quaternionic orthogonal groups
+- id: ClassicalFPP.Section11
+  title: Central isogenies and the main theorem
+- id: ClassicalFPP.AppendixA
+  title: Spherical and real-rank-one refinements in type B

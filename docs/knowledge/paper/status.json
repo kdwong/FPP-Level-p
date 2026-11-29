@@ -1,0 +1,848 @@
+{
+  "1.1": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_1_1"
+    ],
+    "note": "Proposed final declaration. The statement quantifies over the actual module and its form. The hypotheses (D1)–(D5), the existence of witnesses and the family conclusions must all be discharged before asserting this theorem in Lean.",
+    "depends_on": [
+      "4.3",
+      "5.2",
+      "6.7",
+      "7.4",
+      "8.5",
+      "9.7",
+      "10.2",
+      "11.1"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.compactcase",
+      "classical_fpp.linearforms",
+      "classical_fpp.level"
+    ],
+    "admissions": []
+  },
+  "2.1": {
+    "coverage": "paper-input",
+    "nodes": [
+      "classical_fpp.result_2_1"
+    ],
+    "note": "In the outer cases the assertion requires an isomorphism of the selected irreducible constituent with its twist. Equality of infinitesimal characters alone does not give this isomorphism.",
+    "depends_on": [],
+    "foundation_nodes": [
+      "classical_fpp.pair",
+      "classical_fpp.forms",
+      "classical_fpp.character"
+    ],
+    "admissions": []
+  },
+  "2.2": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_2_2"
+    ],
+    "note": "The algebraic induction construction must supply this evaluation identity with the stated signs of $W_Y$ and $\\rho_P$. With repeated occurrences of $\\tau$ the claim gives nonvanishing, not injectivity.",
+    "depends_on": [],
+    "foundation_nodes": [
+      "classical_fpp.pair",
+      "classical_fpp.compact",
+      "classical_fpp.standard"
+    ],
+    "admissions": []
+  },
+  "2.3": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_2_3"
+    ],
+    "note": "A possible constant sign is immaterial for injectivity. To conclude a sign for a Hermitian form, the Weyl identification and the normalization on $U$ must be fixed explicitly.",
+    "depends_on": [
+      "2.2"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.rankone",
+      "classical_fpp.standard"
+    ],
+    "admissions": []
+  },
+  "2.4": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_2_4"
+    ],
+    "note": "Keep the signed circle weight, the nonnegative angular degree, and the normalization of the split parameter distinct.",
+    "depends_on": [
+      "2.2"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.rankone"
+    ],
+    "admissions": []
+  },
+  "2.5": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_2_5"
+    ],
+    "note": "In an algebraic treatment prove the projected commutator identity in the enveloping algebra or supply it by a proved comparison. The Casimir eigenvalues alone do not show that $P_\\tau M_f|_U$ is nonzero.",
+    "depends_on": [],
+    "foundation_nodes": [
+      "classical_fpp.compact",
+      "classical_fpp.rankone"
+    ],
+    "admissions": []
+  },
+  "2.6": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_2_6"
+    ],
+    "note": "When a Weyl permutation identifies two different inducing presentations, record the induced correspondence of summands. In particular existence of a multiplicity-one source alone does not prove regularity of a sorting operator.",
+    "depends_on": [],
+    "foundation_nodes": [
+      "classical_fpp.compact",
+      "classical_fpp.standard",
+      "classical_fpp.image"
+    ],
+    "admissions": []
+  },
+  "2.7": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_2_7"
+    ],
+    "note": "For a nonsorted presentation the comparison of normalized forms and their radicals on the specified spaces must be justified. Invertibility on the source type by itself does not identify the quotient on $\\tau$.",
+    "depends_on": [
+      "2.6"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.forms",
+      "classical_fpp.image",
+      "classical_fpp.standard",
+      "classical_fpp.matrix"
+    ],
+    "admissions": []
+  },
+  "2.8": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_2_8"
+    ],
+    "note": "For each family prove (D1)–(D5) on the entire ray. In particular the rank identity concerns the irreducible constituent at reducibility parameters. Polynomial dependence, the invariant positive compact metric used for $M_z$, and the normalization on $U$ are required for the sign argument.",
+    "depends_on": [
+      "2.2",
+      "2.7"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.bottom",
+      "classical_fpp.compact",
+      "classical_fpp.forms",
+      "classical_fpp.image",
+      "classical_fpp.matrix"
+    ],
+    "admissions": []
+  },
+  "3.1": {
+    "coverage": "paper-input",
+    "nodes": [
+      "classical_fpp.result_3_1"
+    ],
+    "note": "These are external unitary-group results. A use of (U3) must specify the semi-spherical component and the source lowest type. An undirected nonunitarity assertion cannot substitute for either directional claim.",
+    "depends_on": [],
+    "foundation_nodes": [
+      "classical_fpp.unitary",
+      "classical_fpp.level"
+    ],
+    "admissions": []
+  },
+  "3.2": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_3_2"
+    ],
+    "note": "The restriction to the prescribed diagonal-torus fiber is essential to the list of angular weights. If some fixed exponent is zero, the negative vector must belong to the constituent selected by $\\delta$.",
+    "depends_on": [
+      "2.1",
+      "2.4",
+      "2.6",
+      "2.8"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.rankone",
+      "classical_fpp.unitary"
+    ],
+    "admissions": []
+  },
+  "3.3": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_3_3"
+    ],
+    "note": "Use only permitted switches, which preserve the given irreducible module. The orientation at a trapezoid must match the semi-spherical theorem whenever the component extends beyond the crossing block.",
+    "depends_on": [
+      "3.1",
+      "3.2"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.bottom",
+      "classical_fpp.unitary"
+    ],
+    "admissions": []
+  },
+  "3.4": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_3_4"
+    ],
+    "note": "This illustration explains why the local proof restricts attention to the inward detecting type. It is not a counterexample to the first-level conclusion.",
+    "depends_on": [
+      "2.4",
+      "3.2"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.image"
+    ],
+    "admissions": []
+  },
+  "3.5": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_3_5"
+    ],
+    "note": "Both transfer hypotheses are assumptions of the lemma. Each real form must prove them at its compact boundaries and must separately bound any exceptional block.",
+    "depends_on": [
+      "3.1",
+      "3.3"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.level"
+    ],
+    "admissions": []
+  },
+  "3.6": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_3_6"
+    ],
+    "note": "The root inequalities prove strict good range. Properness additionally requires an actual root in the nilradical, including when the proposed residual complement is empty.",
+    "depends_on": [],
+    "foundation_nodes": [
+      "classical_fpp.roots",
+      "classical_fpp.cohom",
+      "classical_fpp.bottom"
+    ],
+    "admissions": []
+  },
+  "3.7": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_3_7"
+    ],
+    "note": "In type D there must be two distinct indices for the terminal estimate. A zero coordinate is treated separately by the relevant family theorem.",
+    "depends_on": [
+      "3.1"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.roots",
+      "classical_fpp.cohom",
+      "classical_fpp.bottom"
+    ],
+    "admissions": []
+  },
+  "4.1": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_4_1"
+    ],
+    "note": "The threshold is $d$ for positive-real-diagonal exponents. In quaternionic applications an exponent on the reduced norm contributes twice its value on this diagonal.",
+    "depends_on": [],
+    "foundation_nodes": [
+      "classical_fpp.standard",
+      "classical_fpp.image",
+      "classical_fpp.rankone",
+      "classical_fpp.matrix",
+      "classical_fpp.branching"
+    ],
+    "admissions": []
+  },
+  "4.2": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_4_2"
+    ],
+    "note": "Tie the shifted lists, proper compact parabolic, and transferred types to the same original irreducible module. Vogan's signature inequality is stated for his specified relatively small compact types.",
+    "depends_on": [
+      "4.1"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.gltransfer",
+      "classical_fpp.cohom",
+      "classical_fpp.branching",
+      "classical_fpp.roots"
+    ],
+    "admissions": []
+  },
+  "4.3": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_4_3"
+    ],
+    "note": "The restriction argument must locate a negative vector in the chosen $SL(2m,\\mathbb R)$ constituent with its own lowest type. The union of the two orientation summands is insufficient.",
+    "depends_on": [
+      "3.1",
+      "4.2"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.unitary",
+      "classical_fpp.cohom",
+      "classical_fpp.branching",
+      "classical_fpp.classical"
+    ],
+    "admissions": []
+  },
+  "5.1": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_5_1"
+    ],
+    "note": "Work with the normalized Zhelobenko parameters and both complex Lie algebra factors. A support statement giving only weak inequalities would not suffice at a singular parameter.",
+    "depends_on": [],
+    "foundation_nodes": [
+      "classical_fpp.complexinput",
+      "classical_fpp.roots",
+      "classical_fpp.cohom"
+    ],
+    "admissions": []
+  },
+  "5.2": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_5_2"
+    ],
+    "note": "Dong–Wong's fully supported result applies to the selected violating factor. The good-range reduction and the ambient tensor-occurrence verification are additional steps for the stated scope.",
+    "depends_on": [
+      "5.1"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.complexinput",
+      "classical_fpp.roots",
+      "classical_fpp.bottom",
+      "classical_fpp.branching",
+      "classical_fpp.classical"
+    ],
+    "admissions": []
+  },
+  "6.1": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_6_1"
+    ],
+    "note": "Handle empty rows, a zero site, and each permitted reversal of a parallelogram. Prove dominance and the horizontal strip separately; a tensor-product weight alone does not give a sign in the selected module.",
+    "depends_on": [],
+    "foundation_nodes": [
+      "classical_fpp.bottom",
+      "classical_fpp.branching",
+      "classical_fpp.classical"
+    ],
+    "admissions": []
+  },
+  "6.2": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_6_2"
+    ],
+    "note": "Distinguish the auxiliary zero exponents of the folded diagram from the actual zero-block real exponents of the given module.",
+    "depends_on": [
+      "6.1",
+      "3.3",
+      "3.5",
+      "3.6"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.cohom"
+    ],
+    "admissions": []
+  },
+  "6.3": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_6_3"
+    ],
+    "note": "Prove local multiplicity one and nonzero evaluation for each nontrivial transition. Fix the possible constant sign in opposite-parabolic comparisons only where the sign itself is used.",
+    "depends_on": [
+      "2.2",
+      "2.3",
+      "2.4"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.rankone",
+      "classical_fpp.branching"
+    ],
+    "admissions": []
+  },
+  "6.4": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_6_4"
+    ],
+    "note": "The projected action must remain nonzero for a sum of moving axes. Verify the multiplicity-one source, the ambient two-box removal, and injectivity on every local copy at singular parameter values.",
+    "depends_on": [
+      "6.2",
+      "6.3",
+      "2.6",
+      "2.8"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.bottom",
+      "classical_fpp.branching"
+    ],
+    "admissions": []
+  },
+  "6.5": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_6_5"
+    ],
+    "note": "Check the boundary alternatives $X_q=n_0+2p+1$ and an exterior site at $n_0+2p+2$, including tied absolute sites. Completeness is necessary for the intermediate Levi.",
+    "depends_on": [
+      "6.1"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.classical"
+    ],
+    "admissions": []
+  },
+  "6.6": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_6_6"
+    ],
+    "note": "Treat $N=1$, an empty collection of planes, and a tempered equality. The strict bound on the two largest entries excludes two simultaneous raises; the plateau maximality gives ambient dominance of the detected type.",
+    "depends_on": [
+      "6.2",
+      "6.3",
+      "6.5",
+      "2.6",
+      "2.8"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.branching",
+      "classical_fpp.bottom"
+    ],
+    "admissions": []
+  },
+  "6.7": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_6_7"
+    ],
+    "note": "The two alternatives concern the character parities before enlargement. Conclude on the actual irreducible module, including the split rank-one case.",
+    "depends_on": [
+      "6.2",
+      "6.4",
+      "6.6"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.level",
+      "classical_fpp.forms"
+    ],
+    "admissions": []
+  },
+  "7.1": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_7_1"
+    ],
+    "note": "Use strict content greater than one. Both the value one and a double site of content one-half must be retained in the subsequent residual argument.",
+    "depends_on": [],
+    "foundation_nodes": [
+      "classical_fpp.classical",
+      "classical_fpp.bottom",
+      "classical_fpp.branching"
+    ],
+    "admissions": []
+  },
+  "7.2": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_7_2"
+    ],
+    "note": "When $k_i=2m+1$, another compact type can attain the same norm. Only the multiplicity of the specified $U$ must equal one. Omit the residual factor if $a=s=0$.",
+    "depends_on": [
+      "7.1",
+      "2.6"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.standard",
+      "classical_fpp.branching",
+      "classical_fpp.compact"
+    ],
+    "admissions": []
+  },
+  "7.3": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_7_3"
+    ],
+    "note": "Distinguish the spherical and weight-one end actions, including $m=0$. The finite list of active local types must contain every copy that contributes to the chosen global target.",
+    "depends_on": [
+      "7.2",
+      "2.3",
+      "2.5",
+      "2.6",
+      "2.8"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.branching",
+      "classical_fpp.bottom"
+    ],
+    "admissions": []
+  },
+  "7.4": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_7_4"
+    ],
+    "note": "Do not apply the unitary transfer theorem to a terminal zero of content one. In the case $\\ell\\ge1$, a neighboring block used for an in-gap witness must itself have content greater than one.",
+    "depends_on": [
+      "3.3",
+      "3.5",
+      "3.6",
+      "7.1",
+      "7.2",
+      "7.3"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.level"
+    ],
+    "admissions": []
+  },
+  "7.5": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_7_5"
+    ],
+    "note": "Use Proposition 7.3 directly, since the hypotheses of Theorem 7.4 include exclusion of proper good-range induction.",
+    "depends_on": [
+      "7.3"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.level",
+      "classical_fpp.character"
+    ],
+    "admissions": []
+  },
+  "8.1": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_8_1"
+    ],
+    "note": "Prove the chamber projection on both lattices, including tied terminal entries and the extra coordinate.",
+    "depends_on": [],
+    "foundation_nodes": [
+      "classical_fpp.roots",
+      "classical_fpp.classical",
+      "classical_fpp.cohom"
+    ],
+    "admissions": []
+  },
+  "8.2": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_8_2"
+    ],
+    "note": "Check the absent-row case and the unchanged constituent in an odd defining tensor product whenever it is used.",
+    "depends_on": [
+      "8.1",
+      "3.2",
+      "3.3"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.bottom",
+      "classical_fpp.branching"
+    ],
+    "admissions": []
+  },
+  "8.3": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_8_3"
+    ],
+    "note": "Construct the signed middle-degree vectors and prove that the extremal plane weight leaves exactly the claimed exterior-column multiplicity.",
+    "depends_on": [
+      "8.1"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.standard",
+      "classical_fpp.bottom",
+      "classical_fpp.branching"
+    ],
+    "admissions": []
+  },
+  "8.4": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_8_4"
+    ],
+    "note": "Construct the harmonic column map on the actual signed representation. At even middle height explicitly verify dominance for the lowered terminal unit, including the circle case.",
+    "depends_on": [
+      "8.3",
+      "2.8",
+      "6.3"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.branching",
+      "classical_fpp.forms"
+    ],
+    "admissions": []
+  },
+  "8.5": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_8_5"
+    ],
+    "note": "Keep zero-content residual lines with their actual exponents. Prove that each use of 8.4 has a nonempty moving set and retains the mandatory zero in odd split rank.",
+    "depends_on": [
+      "8.1",
+      "8.2",
+      "8.3",
+      "8.4",
+      "3.5",
+      "3.6",
+      "3.7"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.covering"
+    ],
+    "admissions": []
+  },
+  "9.1": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_9_1"
+    ],
+    "note": "Construct the above $K_1$- and $M_1$-maps and identify the chosen positive-root and Weyl conventions with the global normalized end factor. Prove that spectator multiplicities are unchanged by its action. The direct differential calculation supplies the missing step in place of an inference from equal Casimir eigenvalues.",
+    "depends_on": [
+      "2.2",
+      "2.4",
+      "2.8"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.spin",
+      "classical_fpp.standard",
+      "classical_fpp.rankone",
+      "classical_fpp.branching"
+    ],
+    "admissions": []
+  },
+  "9.2": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_9_2"
+    ],
+    "note": "Prove the residual-to-ambient tensor occurrence when a compact row has dimension one, and treat the odd split torus of exponent zero separately.",
+    "depends_on": [
+      "8.1",
+      "9.1",
+      "3.2",
+      "3.3",
+      "3.5",
+      "3.6",
+      "3.7"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.bottom",
+      "classical_fpp.branching"
+    ],
+    "admissions": []
+  },
+  "9.3": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_9_3"
+    ],
+    "note": "Verify the contragredient chain's direction and both outer boundaries, including the top rectangle of content $1/2$ and the even-circle case.",
+    "depends_on": [
+      "9.2",
+      "3.2",
+      "3.3"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.bottom",
+      "classical_fpp.branching",
+      "classical_fpp.spin"
+    ],
+    "admissions": []
+  },
+  "9.4": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_9_4"
+    ],
+    "note": "Justify each fiber projection, including the derived residual-spin term and both orientations. This is the isotropic two-plane end, distinct from the minimal-series one-line end of 9.1.",
+    "depends_on": [
+      "2.2",
+      "2.3",
+      "2.5"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.rankone",
+      "classical_fpp.branching",
+      "classical_fpp.spin"
+    ],
+    "admissions": []
+  },
+  "9.5": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_9_5"
+    ],
+    "note": "Realize the disconnected group through its full Harish–Chandra pair and prove the index-two restriction and product statements for that category.",
+    "depends_on": [],
+    "foundation_nodes": [
+      "classical_fpp.standard",
+      "classical_fpp.gltransfer",
+      "classical_fpp.forms"
+    ],
+    "admissions": []
+  },
+  "9.6": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_9_6"
+    ],
+    "note": "Identify the lift on all connected factors and its compatibility with component actions and with simultaneous equal positive exponents.",
+    "depends_on": [
+      "9.4",
+      "9.5"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.spin",
+      "classical_fpp.covering",
+      "classical_fpp.standard"
+    ],
+    "admissions": []
+  },
+  "9.7": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_9_7"
+    ],
+    "note": "Derive the joint rotation bounds after restricting to every spectator configuration, prove regularity through multiple simultaneous sorting walls, and use the selected quotient at each parameter.",
+    "depends_on": [
+      "8.5",
+      "9.2",
+      "9.3",
+      "9.4",
+      "9.5",
+      "9.6",
+      "2.6",
+      "2.7",
+      "2.8"
+    ],
+    "foundation_nodes": [],
+    "admissions": []
+  },
+  "10.1": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_10_1"
+    ],
+    "note": "Check each allowed direction, in particular the negative direction for $t=1/2$ and the positive direction for $t=-1/2$. Handle spectators, equal exponents, and the possible zero end threshold.",
+    "depends_on": [
+      "4.1",
+      "2.2",
+      "2.3",
+      "2.6",
+      "2.8"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.classical",
+      "classical_fpp.branching"
+    ],
+    "admissions": []
+  },
+  "10.2": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_10_2"
+    ],
+    "note": "An isolated, unpaired integral zero requires its own boundary argument. Prove the residual shift of infinitesimal character vanishes before comparing the two least absolute coordinates; include both dominant signs at the type D fork.",
+    "depends_on": [
+      "3.2",
+      "3.3",
+      "3.5",
+      "3.6",
+      "3.7",
+      "10.1"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.bottom",
+      "classical_fpp.branching",
+      "classical_fpp.level"
+    ],
+    "admissions": []
+  },
+  "11.1": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_11_1"
+    ],
+    "note": "Prove both directions for each range, including singular weakly good parameters.",
+    "depends_on": [],
+    "foundation_nodes": [
+      "classical_fpp.covering",
+      "classical_fpp.level",
+      "classical_fpp.cohom"
+    ],
+    "admissions": []
+  },
+  "11.2": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_11_2"
+    ],
+    "note": "The lowest types of the product are precisely the products of the factor minima; the sign of the product normalization may interchange the two witnesses.",
+    "depends_on": [
+      "1.1",
+      "11.1"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.products"
+    ],
+    "admissions": []
+  },
+  "A.1": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_a_1"
+    ],
+    "note": "Check $q=1$ and $m=0$, and identify the negative local type with a constituent of the actual ambient isotropy representation.",
+    "depends_on": [
+      "8.3",
+      "8.4",
+      "2.1"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.roots"
+    ],
+    "admissions": []
+  },
+  "A.2": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_a_2"
+    ],
+    "note": "Use the diagonal spin cover for the Dirac module, prove that the chosen lowest types survive in the Langlands quotient, and invoke endpoint unitarity only for the integral series.",
+    "depends_on": [],
+    "foundation_nodes": [
+      "classical_fpp.dirac",
+      "classical_fpp.endpoint",
+      "classical_fpp.standard",
+      "classical_fpp.branching",
+      "classical_fpp.forms",
+      "classical_fpp.level"
+    ],
+    "admissions": []
+  }
+}
