@@ -34,7 +34,9 @@ The proof of [Theorem 2.8](docs/knowledge/paper/02.md#result-2-8) is shared by t
 
 ## Reading and verification
 
-The [paper chapters](docs/knowledge/topics.md) can be read on GitHub. Download and open [progress.html](progress.html) for a self-contained reader with rendered mathematics and clickable dependencies. The [proof-status register](docs/knowledge/paper/status.json) and [admission register](docs/knowledge/paper/admissions.json) follow the layout of ABPTV.
+The [offline progress page](progress.html) follows the ABPTV format. Expand a chapter and select a result to read its statement, proof plan, and sources. The dependency graph at the bottom has an arrow from each prerequisite to each result that uses it. Select a result under **Focus** to see its immediate prerequisites and the results that depend on it. Selecting a node opens the corresponding entry. The mathematics and graph are included in the downloaded HTML file.
+
+The [paper chapters](docs/knowledge/topics.md), [proof-status register](docs/knowledge/paper/status.json), and [admission register](docs/knowledge/paper/admissions.json) can also be read on GitHub.
 
 From the `lean` directory, `lake build` builds the local library with Lean 4.33.0 and the pinned ABPTV dependency. Access to the private ABPTV repository is required. The three local modules and their joint import have been checked against precompiled dependencies at the pinned revision.
 
@@ -44,3 +46,5 @@ The supporting pages and their dependency graph use [mdblueprint](https://github
 python -m tools.knowledge.check docs/knowledge --strict-lean-placeholders
 python -m tools.knowledge.publish docs/knowledge site
 ~~~
+
+To regenerate the offline progress page from the same chapters and supporting entries, run `python scripts/update_progress.py` from the repository root. This requires Python 3.10 or later with PyYAML, Graphviz (`dot`), and Node.js with KaTeX (the published page uses 0.16.22). A separate installation of KaTeX may be supplied with `--katex /path/to/katex/dist/katex.js`.
