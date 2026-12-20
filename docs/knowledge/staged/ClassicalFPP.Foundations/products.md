@@ -13,8 +13,8 @@ uses:
 - classical_fpp.cohom
 source:
   spans:
-  - artifact: classical-fpp-2026
-    locator: pp. 38–39
+  - artifact: classical-fpp-revised
+    locator: p. 30, Corollary 10.2, finite central quotients of products
 generality:
   reviewed: true
   prompt: Which hypotheses and representations enter this assertion?
@@ -24,7 +24,12 @@ generality:
 
 # Irreducible modules and signatures on products
 
-**Statement.** An irreducible admissible Harish–Chandra module for a finite direct product is an external tensor product of irreducibles. If it is Hermitian each factor is Hermitian and its form is a real multiple of the product form. Compact types and their multiplicities factor, and the squared lowest-type norm is additive with positive factor weights.
+**Statement.** Let $G=\prod_{i=1}^rG_i$ and let $X$ be an irreducible admissible Hermitian Harish–Chandra module for $G$. There are irreducible Hermitian $G_i$-Harish–Chandra modules $X_i$, invariant Hermitian forms $h_i$ on $X_i$, and $c\in\mathbb R^\times$ such that
+$$
+X\simeq\boxtimes_i X_i,\qquad h_X=c\bigotimes_i h_i,\qquad
+[X:\boxtimes_i\tau_i]=\prod_i[X_i:\tau_i].
+$$
+The squared shifted norm on compact weights is a sum of the squared norms of the factors with positive coefficients. Hence $\mathcal L(X)=\prod_i\mathcal L(X_i)$.
 
 **Proof plan.**
 

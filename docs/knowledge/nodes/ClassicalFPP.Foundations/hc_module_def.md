@@ -1,0 +1,43 @@
+---
+id: classical_fpp.hc_module_def
+title: Rational Harish–Chandra modules and invariant forms
+kind: definition
+status: formalized
+primary_topic: ClassicalFPP.Foundations
+topics:
+- ClassicalFPP.Foundations
+uses:
+- classical_fpp.classical_pair_def
+source:
+  spans:
+  - artifact: classical-fpp-revised
+    locator: p. 2, Theorem 1.1, group, module and infinitesimal character
+lean:
+  repository: fpp
+  modules:
+  - ClassicalFPP.HarishChandra
+  declarations:
+  - ClassicalFPP.HCModule
+  - ClassicalFPP.HCModule.IsIrreducible
+  - ClassicalFPP.HCModule.locallyFinite
+  - ClassicalFPP.HCModule.InvariantHermitianForm
+  - ClassicalFPP.HCModule.InvariantHermitianForm.Nondegenerate
+  - ClassicalFPP.HCModule.InvariantHermitianForm.PositiveDefinite
+  - ClassicalFPP.HCModule.InvariantHermitianForm.nondegenerate_of_positiveDefinite
+  - ClassicalFPP.HCModule.IsUnitarizable
+  - ClassicalFPP.HCModule.HasInfinitesimalCharacter
+verification:
+  definition: accepted
+  proof: not_applicable
+  alignment: aligned
+---
+
+# Rational Harish–Chandra modules and invariant forms
+
+**Statement.** Define an algebraic Harish–Chandra module by a rational compact coaction, a Lie algebra action, their compatibility, finite generation, and admissibility. Define irreducibility, Hermitian invariance, nondegeneracy, unitarizability, and the action of the enveloping-algebra center by a specified character.
+
+**Proof plan.**
+
+1. Use coordinate-algebra comodules for the compact action and identity derivations for its differential. Local finiteness follows from the finite-subcomodule theorem. Evaluate at real points for Hermitian invariance and use the sesquilinear radical for nondegeneracy. A form is positive definite if its real diagonal value is positive at each nonzero vector. This forces both radicals to vanish. Unitarizability is existence of a positive definite invariant Hermitian form.
+
+**Scope.** Lean checks these definitions and proves local finiteness. Isotypic orthogonality, nondegeneracy of the restrictions, and uniqueness of the invariant form have separate entries.

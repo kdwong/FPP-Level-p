@@ -1,47 +1,41 @@
 ---
 id: classical_fpp.result_10_2
-title: Theorem 10.2 — First-level indefiniteness for quaternionic orthogonal groups
+title: Corollary 10.2 — Finite central quotients of products
 kind: theorem
 status: staged
 primary_topic: ClassicalFPP.Section10
 topics:
 - ClassicalFPP.Section10
 uses:
-- classical_fpp.result_3_2
-- classical_fpp.result_3_3
-- classical_fpp.result_3_5
-- classical_fpp.result_3_6
-- classical_fpp.result_3_7
+- classical_fpp.result_1_1
+- classical_fpp.result_2_1
 - classical_fpp.result_10_1
-- classical_fpp.bottom
-- classical_fpp.branching
-- classical_fpp.level
+- classical_fpp.products
+- classical_fpp.first_level_core
 source:
   spans:
-  - artifact: classical-fpp-2026
-    locator: pp. 36–38, Theorem 10.2
+  - artifact: classical-fpp-revised
+    locator: p. 33, Corollary 10.2
 generality:
   reviewed: true
-  prompt: Which hypotheses and representations enter this assertion?
-  verdict: An isolated, unpaired integral zero requires its own boundary argument. Prove the residual shift of infinitesimal
-    character vanishes before comparing the two least absolute coordinates; include both dominant signs at the type
-    D fork.
+  prompt: Which hypotheses and identifications are required?
+  verdict: Identify the factorization of the representations, of their normalized forms and of their lowest
+    types, and tensor the excluded realization with the other factors.
 ---
 
-# First-level indefiniteness for quaternionic orthogonal groups
+# Finite central quotients of products
 
-**Statement.** Let $X$ be an irreducible Hermitian Harish--Chandra module for $\mathrm{SO}^*(2n)$ or its connected spin double cover, with real infinitesimal character outside the fundamental parallelepiped. If $X$ admits no realization by weakly good cohomological induction from a proper $\theta$-stable parabolic, its invariant form is indefinite through the first noncompact level.
+**Statement.** Let $G=(\prod_{i=1}^tG_i)/Z$, where each $G_i$ is a connected linear group with simple classical real Lie algebra and $Z$ is finite and central. Let $X$ be an irreducible Hermitian Harish-Chandra module with dominant real infinitesimal character $\Lambda$, admitting no realization by weakly good cohomological induction from a proper $\theta$-stable parabolic. Write $X_{\leq\mathfrak p}$ for the sum of the full isotypic spaces of the lowest $K$-types $V_\mu$ of $X$ and of the constituents of $V_\mu\otimes\mathfrak p$ occurring in $X$. If a simple coroot pairs with $\Lambda$ by more than one, the invariant form is indefinite on $X_{\leq\mathfrak p}$.
 
 **Proof plan.**
 
-1. For $b_i=\mu_i+n+1-2i$, fold by absolute value. Subtract $(n-1,\ldots,0)$ and average ties to obtain $c(B)=B-n_{<}(B)-(\mathrm{mult}(B)-1)/2$. On the integral lattice take the longest string of pairs $\pm(2j-1+\delta)$, where $\delta$ indicates a zero site; include the zero with a nonempty string. On the half-integral lattice take the maximal alternating string starting at absolute site $1/2$ and containing $3/2$. These complete blocks, when present, give the character datum of [[node:classical_fpp.result_10_1|Lemma 10.1]].
-2. Prove an allowed exterior-square direction survives each exterior inequality. For $t=0$ simultaneous failure would extend the maximal string. For $t=\pm1/2$ failure of the required direction would extend the alternating string. The exterior-square Pieri rule supplies ambient tensor occurrence.
-3. Under first-level positivity, any upper spectral pair in the retained interval forces an ordinary gap or a fork violation in that interval, contrary to [[node:classical_fpp.result_10_1|Lemma 10.1]]. At an isolated zero only one adjacent site of absolute value two can touch the junction; choose its folded row to be raised. Apply the unitary separation lemmas and verify that the resulting parabolic is proper. Its good-range realization of the selected module gives the excluded weakly good realization. For a terminal violation use zero reduction, or the two least retained absolute coordinates when the interval is nonempty; with no interval and no zero apply [[node:classical_fpp.result_3_7|Lemma 3.7]].
+1. Inflate to the product and factor both the module and its invariant form. A proper weakly good realization of the violating factor would induce one on the product.
+2. Write $h=c\bigotimes_j h_j$. For opposite-sign first-level vectors $v_\pm$ in factor $i$, choose fixed nonisotropic lowest-type vectors $w_j$ in all other factors. The resulting tensors $u_\pm$ lie in the first level and satisfy $$h(u_\pm,u_\pm)=c\,h_i(v_\pm,v_\pm)\prod_{j\ne i}h_j(w_j,w_j).$$ The common nonzero factor preserves opposition of signs under descent.
 
-**Verification required.** An isolated, unpaired integral zero requires its own boundary argument. Prove the residual shift of infinitesimal character vanishes before comparing the two least absolute coordinates; include both dominant signs at the type D fork.
+**Verification required.** Identify the factorization of the representations, of their normalized forms and of their lowest types, and tensor the excluded realization with the other factors.
 
-**Direct dependencies.** [[node:classical_fpp.result_3_2|Lemma 3.2]], [[node:classical_fpp.result_3_3|Proposition 3.3]], [[node:classical_fpp.result_3_5|Lemma 3.5]], [[node:classical_fpp.result_3_6|Lemma 3.6]], [[node:classical_fpp.result_3_7|Lemma 3.7]], [[node:classical_fpp.result_10_1|Lemma 10.1]], [[node:classical_fpp.bottom|Signature on the selected bottom layer]], [[node:classical_fpp.branching|Finite-dimensional compact tensor and branching rules]], [[node:classical_fpp.level|All lowest types and their first noncompact level]].
+**Existing declarations.** `ClassicalFPP.indefinite_firstLevel_of_witnesses`.
 
-Proposed declaration · `ClassicalFPP.quaternionicOrthogonal_outsideFPP_indefinite`. The Lean proof is outstanding.
+**Direct dependencies.** [[node:classical_fpp.result_1_1|Theorem 1.1]], [[node:classical_fpp.result_2_1|Definition 2.1]], [[node:classical_fpp.result_10_1|Lemma 10.1]], [[node:classical_fpp.products|Irreducible modules and signatures on products]], [[node:classical_fpp.first_level_core|Opposite signs on two full isotypic spaces]].
 
-Manuscript pp. 36–38. [Paper entry](https://github.com/kdwong/FPP-Level-p/blob/main/docs/knowledge/paper/10.md#result-10-2).
+[Paper, p. 33](../../../../paper/FPP_Classical_Revised.pdf#page=33) · [TeX source, line 1800](../../../../paper/FPP_Classical_Revised.tex#L1800).

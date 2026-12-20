@@ -1,39 +1,36 @@
 ---
 id: classical_fpp.result_7_5
-title: Corollary 7.5 — The spherical first noncompact type for quaternionic symplectic groups
-kind: theorem
+title: Lemma 7.5 — Orientation parity under tempered plane permutations
+kind: lemma
 status: staged
 primary_topic: ClassicalFPP.Section07
 topics:
 - ClassicalFPP.Section07
 uses:
-- classical_fpp.result_7_3
-- classical_fpp.level
-- classical_fpp.character
+- classical_fpp.result_7_4
+- classical_fpp.gltransfer
 source:
   spans:
-  - artifact: classical-fpp-2026
-    locator: pp. 23, Corollary 7.5
+  - artifact: classical-fpp-revised
+    locator: p. 27, Lemma 7.5
 generality:
   reviewed: true
-  prompt: Which hypotheses and representations enter this assertion?
-  verdict: Use Proposition 7.3 directly, since the hypotheses of Theorem 7.4 include exclusion of proper weakly good
-    realizations.
+  prompt: Which hypotheses and identifications are required?
+  verdict: Verify the two inequivalent orientations and their preservation by the normalized plane interchange
+    at equality.
 ---
 
-# The spherical first noncompact type for quaternionic symplectic groups
+# Orientation parity under tempered plane permutations
 
-**Statement.** Let $X$ be an irreducible spherical $\mathrm{Sp}(p,q)$-module with real infinitesimal character outside the fundamental parallelepiped. Its invariant Hermitian form normalized positively on the spherical line has a negative vector on $X[E\boxtimes F]$, where $E,F$ are the compact defining modules. The assertion holds for every such spherical module, including those admitting a proper weakly good realization.
+**Statement.** For $a\geq1$ and $l_i\geq2$, the tempered representation of $\mathrm{GL}(2a,\mathbb R)$ induced from $D_{l_1}\boxtimes\cdots\boxtimes D_{l_a}$ restricts to its positive-determinant subgroup as two inequivalent irreducible representations. They are indexed by the parity of the number of negatively oriented planes. Plane permutations preserve this parity. The assertion holds for products restricted to positive total determinant and for the corresponding spin Levi.
 
 **Proof plan.**
 
-1. Take the whole group as the residual factor. All paired compact weights equal zero. The fixed coordinates $1,\ldots,m$, $m=|p-q|$, together with zero lie below the selected gap. The two absolute coordinates of each pair $x\pm1/2$ differ by at most one and therefore lie on the same side.
-2. Move every upper pair. [[node:classical_fpp.result_7_3|Proposition 7.3]] applies with $U=1$, and $U\otimes\mathfrak p=E\boxtimes F$ has just this one irreducible constituent.
+1. Use irreducibility of the full tempered induction and restriction to the index-two subgroup. The two orientation classes are represented in the inducing fiber.
+2. Show that each plane interchange has determinant one, that the cover splits on the positive general linear subgroup, and that the normalized interchange preserves the chosen summand at equal exponents.
 
-**Verification required.** Use [[node:classical_fpp.result_7_3|Proposition 7.3]] directly, since the hypotheses of [[node:classical_fpp.result_7_4|Theorem 7.4]] include exclusion of proper weakly good realizations.
+**Verification required.** Verify the two inequivalent orientations and their preservation by the normalized plane interchange at equality.
 
-**Direct dependencies.** [[node:classical_fpp.result_7_3|Proposition 7.3]], [[node:classical_fpp.level|All lowest types and their first noncompact level]], [[node:classical_fpp.character|Real infinitesimal character]].
+**Direct dependencies.** [[node:classical_fpp.result_7_4|Lemma 7.4]], [[node:classical_fpp.gltransfer|General linear transfer and tempered irreducibility]].
 
-Proposed declaration · `ClassicalFPP.quaternionicSymplectic_spherical_definingProduct_negative`. The Lean proof is outstanding.
-
-Manuscript pp. 23. [Paper entry](https://github.com/kdwong/FPP-Level-p/blob/main/docs/knowledge/paper/07.md#result-7-5).
+[Paper, p. 27](../../../../paper/FPP_Classical_Revised.pdf#page=27) · [TeX source, line 1475](../../../../paper/FPP_Classical_Revised.tex#L1475).

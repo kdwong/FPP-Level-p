@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.IsotypicEvaluation
 
-/-! The space in equation (1.1), for a supplied family of compact types.
+/-! The space in Definition 2.1, for a supplied family of compact types.
 In the application the labels exhaust the irreducible rational compact types,
 and the cost is the squared Vogan norm. Only the last theorem concerns signs.
 

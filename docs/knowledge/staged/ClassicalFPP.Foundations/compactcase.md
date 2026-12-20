@@ -12,8 +12,8 @@ uses:
 - classical_fpp.classical
 source:
   spans:
-  - artifact: classical-fpp-2026
-    locator: pp. 38
+  - artifact: classical-fpp-revised
+    locator: p. 30, proof of Theorem 1.1 for compact groups and connected linear forms
 generality:
   reviewed: true
   prompt: Which hypotheses and representations enter this assertion?
@@ -23,7 +23,11 @@ generality:
 
 # The compact classical case
 
-**Statement.** For a compact connected group of positive semisimple rank every irreducible module of highest weight $\mu$ is cohomologically induced from the Cartan of a proper Borel in the good range.
+**Statement.** Let $G$ be compact and connected of positive semisimple rank, and let $V_\mu$ be irreducible of dominant highest weight $\mu$. For a Borel $\mathfrak b=\mathfrak t\oplus\mathfrak u$ defining the positive roots, put $\rho=\frac12\sum_{\alpha>0}\alpha$. The Cartan character of weight $\mu$ gives the proper good-range realization
+$$
+V_\mu\simeq\mathcal R_{\mathfrak b}^{\dim_{\mathbb C}\mathfrak u}(\mathbb C_\mu),\qquad
+\langle\mu+\rho,\alpha^\vee\rangle>0\quad(\alpha>0).
+$$
 
 **Proof plan.**
 

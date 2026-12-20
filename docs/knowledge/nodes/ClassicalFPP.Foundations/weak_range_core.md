@@ -9,8 +9,8 @@ topics:
 uses: []
 source:
   spans:
-  - artifact: classical-fpp-2026
-    locator: pp. 2–3
+  - artifact: classical-fpp-revised
+    locator: pp. 2–4, Theorem 1.1 and the range inequalities following Theorem 2.3
 lean:
   repository: fpp
   modules:

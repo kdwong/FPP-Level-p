@@ -1,43 +1,39 @@
 ---
 id: classical_fpp.result_3_2
-title: Lemma 3.2 — An inward witness on a single parallelogram
-kind: lemma
+title: External theorem 3.2 — Parallelogram and boundary witnesses
+kind: theorem
 status: staged
 primary_topic: ClassicalFPP.Section03
 topics:
 - ClassicalFPP.Section03
 uses:
-- classical_fpp.result_2_1
-- classical_fpp.result_2_4
-- classical_fpp.result_2_6
-- classical_fpp.result_2_8
-- classical_fpp.rankone
-- classical_fpp.unitary
+- classical_fpp.result_3_1
+- classical_fpp.external_unitary_statements
 source:
   spans:
-  - artifact: classical-fpp-2026
-    locator: pp. 7–8, Lemma 3.2
+  - artifact: classical-fpp-revised
+    locator: p. 4, External theorem 3.2
 generality:
   reviewed: true
-  prompt: Which hypotheses and representations enter this assertion?
-  verdict: The restriction to the prescribed diagonal-torus fiber is essential to the list of angular weights. If
-    some fixed exponent is zero, the negative vector must belong to the constituent selected by $\delta$.
+  prompt: Which hypotheses and identifications are required?
+  verdict: Section 3 of the manuscript verifies both inward exponent conditions and the exact exterior endpoint.
+    The Lean statement includes the prescribed-direction form used when an orthogonal boundary fixes the raised
+    row.
 ---
 
-# An inward witness on a single parallelogram
+# Parallelogram and boundary witnesses
 
-**Statement.** For a single parallelogram in $U(r,r)$ let the chosen lowest type be $\delta=((a+1)^r\mid a^r)$ and let $x_i\ge0$ be its paired exponents. Suppose all $x_i>1/2$, or suppose that a nonempty set $H$ satisfies $x_i>1$ and $x_i-x_j>1$ for every $i\in H$, $j\notin H$ (the inequality $x_i>1$ applies to each $i\in H$). Then the form positive on $\delta$ takes a negative value on $\tau=((a+1)^{r-1},a\mid a+1,a^{r-1})$.
+**Statement.** For a parallelogram with lowest weight $\delta=((a+1)^r\mid a^r)$ and paired exponents $x_i\geq0$, the inward type $((a+1)^{r-1},a\mid a+1,a^{r-1})$ has a negative vector relative to $\delta$ if all $x_i>1/2$, or if some nonempty set $H$ satisfies $x_i>1$ for $i\in H$ and $x_i-x_j>1$ for $i\in H,j\notin H$. For a fundamental chain avoiding a gap of width greater than one, an interior center gives a witness on that or a neighboring block centered in the gap. If all centers are at most $\ell$ and some block reaches $h$, a witness lies on a semi-spherical subchain beginning at a reaching block and extending toward larger contents. Lower the last entry of the reaching block in the other row and raise the first entry of the constant row. The direction may be prescribed at a reaching block when its smaller-content boundary in the lowered row is strict.
 
 **Proof plan.**
 
-1. Move the indices in $H$ by one common real twist; in the first alternative take $H$ to be the whole index set. The character $\delta$ occurs once and $\delta\otimes\mathfrak p^-=\tau$. Fix the tempered summand at zero by its copy of $\delta$.
-2. Write $\tau\otimes\delta^{-1}=\operatorname{Hom}(\mathbb C^r,\mathbb C^r)$ for the two compact rows. Its multiplicity vectors for the diagonal inducing torus are the diagonal matrix units $E_{ii}$. At a two-line exchange only the trivial and adjoint $SU(2)$-types can contribute. The adjoint scalar has its only positive zero at $x_i\pm x_j=1$. All varying exchanges lie strictly beyond this value.
-3. At a moving end the circle differences are $+1$ and $-1$ on the contributing diagonal units; their transition is invertible for $2(x_i+v)>0$. The linear moving term on $\mathfrak p^-$ is proportional to $\sum_{i\in H}E_{ii}\ne0$. Apply [[node:classical_fpp.result_2_8|Theorem 2.8]]; Hermiticity follows from the inner Cartan involution.
+1. Check the factors on the inward comparisons. In odd rank one the inward scalar is $-1$, including at the outward zero $x=1$. The separated exponent condition is an exterior gap on a single block.
+2. In the exterior case, evaluate the leading term of the compact action on the specified neighbor using a moving pair at the last position in the lowered row. Use the constant rank of the intertwining operator on this type and the strict boundary inequalities.
 
-**Verification required.** The restriction to the prescribed diagonal-torus fiber is essential to the list of angular weights. If some fixed exponent is zero, the negative vector must belong to the constituent selected by $\delta$.
+**Verification required.** Section 3 of the manuscript verifies both inward exponent conditions and the exact exterior endpoint. The Lean statement includes the prescribed-direction form used when an orthogonal boundary fixes the raised row.
 
-**Direct dependencies.** [[node:classical_fpp.result_2_1|Lemma 2.1]], [[node:classical_fpp.result_2_4|Remark 2.4]], [[node:classical_fpp.result_2_6|Lemma 2.6]], [[node:classical_fpp.result_2_8|Theorem 2.8]], [[node:classical_fpp.rankone|Rank-one normalized transitions]], [[node:classical_fpp.unitary|Directional signatures for unitary groups]].
+**Existing declarations.** `ClassicalFPP.StandardUnitaryTheorem32Statement`.
 
-Proposed declaration · `ClassicalFPP.parallelogram_inward_negative_type`. The Lean proof is outstanding.
+**Direct dependencies.** [[node:classical_fpp.result_3_1|External theorem 3.1]], [[node:classical_fpp.external_unitary_statements|The propositions for the external unitary signature theorems]].
 
-Manuscript pp. 7–8. [Paper entry](https://github.com/kdwong/FPP-Level-p/blob/main/docs/knowledge/paper/03.md#result-3-2).
+[Paper, p. 4](../../../../paper/FPP_Classical_Revised.pdf#page=4) · [TeX source, line 222](../../../../paper/FPP_Classical_Revised.tex#L222).

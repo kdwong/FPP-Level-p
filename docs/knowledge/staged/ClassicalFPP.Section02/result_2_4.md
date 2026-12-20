@@ -1,38 +1,37 @@
 ---
 id: classical_fpp.result_2_4
-title: Remark 2.4 — Circle transitions and parity
-kind: concept
+title: External theorem 2.4 — The Hermitian criterion
+kind: theorem
 status: staged
 primary_topic: ClassicalFPP.Section02
 topics:
 - ClassicalFPP.Section02
 uses:
-- classical_fpp.result_2_2
-- classical_fpp.rankone
+- classical_fpp.external_hermitian_statement
 source:
   spans:
-  - artifact: classical-fpp-2026
-    locator: pp. 4, Remark 2.4
+  - artifact: classical-fpp-revised
+    locator: p. 4, External theorem 2.4
 generality:
   reviewed: true
-  prompt: Which hypotheses and representations enter this assertion?
-  verdict: Keep the signed circle weight, the nonnegative angular degree, and the normalization of the split parameter
-    distinct.
+  prompt: Which hypotheses and identifications are required?
+  verdict: The proposition agrees with Davis–Mason-Brown, Lemma 2.4, in the semisimple setting of the Lean
+    Cartan pair. The square of a Cartan-twist isomorphism is a nonzero scalar by Schur's lemma. Rescaling the
+    isomorphism gives the involution in the cited statement.
 ---
 
-# Circle transitions and parity
+# The Hermitian criterion
 
-**Statement.** For the principal series of $SL(2,\mathbb R)$ with split parameter $u$, the coefficient of the raising map from circle weight $j$ to $j+2$ is $(u+j+1)/2$. At an exchange of real characters with exponents $x,y$ take $u=x-y$. Among angular degrees at most two the equal-parity fibers have degrees $0,2$ and threshold $1$, and the opposite-parity fibers have degree $1$. The transition between weights $-1$ and $1$ has threshold zero.
+**Statement.** For an irreducible Harish-Chandra module $X$ with real infinitesimal character, $X$ is Hermitian if and only if $X\simeq X^\theta$. In particular the criterion applies when the Cartan involution is conjugation by an element of $K$.
 
 **Proof plan.**
 
-1. Apply the compact-picture action to the weight vector $e^{ij\vartheta}$; the compact derivative, density factor and real parameter contribute $j$, $1$ and $u$.
-2. Restrict the resulting circle characters to the inducing signs to list the degrees. Compare the appropriate two raising coefficients after $u$ is replaced by $-u$.
+1. Apply [Davis–Mason-Brown, Lemma 2.4](https://arxiv.org/abs/2411.01372) to the specified irreducible module. In the outer case identify the selected representation with its twist throughout the deformation.
 
-**Verification required.** Keep the signed circle weight, the nonnegative angular degree, and the normalization of the split parameter distinct.
+**Verification required.** The proposition agrees with [Davis–Mason-Brown, Lemma 2.4](https://arxiv.org/abs/2411.01372) in the semisimple setting of the Lean Cartan pair. The square of a Cartan-twist isomorphism is a nonzero scalar by Schur's lemma. Rescaling the isomorphism gives the involution in the cited statement.
 
-**Direct dependencies.** [[node:classical_fpp.result_2_2|Lemma 2.2]], [[node:classical_fpp.rankone|Rank-one normalized transitions]].
+**Existing declarations.** `ClassicalFPP.HCModule.HermitianCriterionStatement`.
 
-Proposed intermediate identity · `ClassicalFPP.circle_weight_raising_coefficient`. The Lean proof is outstanding.
+**Direct dependencies.** [[node:classical_fpp.external_hermitian_statement|The proposition for the external Hermitian criterion]].
 
-Manuscript pp. 4. [Paper entry](https://github.com/kdwong/FPP-Level-p/blob/main/docs/knowledge/paper/02.md#result-2-4).
+[Paper, p. 4](../../../../paper/FPP_Classical_Revised.pdf#page=4) · [TeX source, line 189](../../../../paper/FPP_Classical_Revised.tex#L189).

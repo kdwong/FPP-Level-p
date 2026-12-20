@@ -11,17 +11,63 @@ from urllib.parse import urlsplit
 import yaml
 
 
-RESULT = re.compile(r"^## ([\w -]+?) ((?:\d+|[A-Z])\.\d+[a-z]?) — (.+)$", re.M)
+RESULT = re.compile(r"^## ([\w -]+?) (\d+\.(?:\d+[a-z]?|case)) — (.+)$", re.M)
 CONTENT = re.compile(
     r"^\*\*Statement\.\*\*\s*(?P<statement>.*?)"
-    r"^\*\*Proof plan\.\*\*\s*(?P<plan>.*?)"
+    r"^\*\*(?:Construction|Proof plan)\.\*\*\s*(?P<plan>.*?)"
     r"^\*\*(?:Verification required|Scope)\.\*\*[ \t]*(?P<check>.*?)(?:\n\s*\n|\Z)",
     re.M | re.S,
 )
+CONTENT_WITHOUT_CHECK = re.compile(
+    r"^\*\*Statement\.\*\*\s*(?P<statement>.*?)"
+    r"^\*\*(?:Construction|Proof plan)\.\*\*\s*(?P<plan>.*?)(?:\n\s*\n|\Z)",
+    re.M | re.S,
+)
+PROVED_CONTENT = re.compile(CONTENT.pattern.replace("Construction|Proof plan", "Construction|Proof plan|Proof"),
+                            re.M | re.S)
+PROVED_CONTENT_WITHOUT_CHECK = re.compile(
+    CONTENT_WITHOUT_CHECK.pattern.replace("Construction|Proof plan", "Construction|Proof plan|Proof"),
+    re.M | re.S)
+FORMAL_RESULT = re.compile(
+    r"^\*\*(?:Statement|Theorem|Proposition|Lemma|Corollary)(?: \d+(?:\.\d+)*)?"
+    r"(?: \([^\n]*?\))?\.\*\*", re.M
+)
+FORMAL_PROOF = re.compile(r"^\*\*Proof\.\*\*", re.M)
+HYPOTHESIS = re.compile(r"^\*\*Hypothesis\.\*\*\s*(.*?)^\*\*Lean statement\.\*\*\s*"
+                        r"~~~lean\n(.*?)^~~~", re.M | re.S)
 TARGET = re.compile(r"^(?:Proposed declaration|Proposed intermediate identity|Named external input)"
-                    r"\s*·\s*\x60ClassicalFPP\.(\w+)\x60", re.M)
+                    r"\s*·\s*\x60ClassicalFPP\.(\w+(?:\.\w+)*)\x60", re.M)
+EXISTING = re.compile(r"^\*\*Existing declarations\.\*\*\s*(.*?)(?:\n\s*\n|\Z)", re.M | re.S)
 LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\s]+)\)")
 NODE_REF = re.compile(r"\[\[node:([\w.]+)\|([^\]]+)\]\]")
+
+STATUS_LABELS = {
+    "proved": "Proved in Lean",
+    "conditional-proof": "Conditional result checked in Lean",
+    "formalized": "Definition checked in Lean",
+    "hypothesis-stated": "Hypothesis stated in Lean",
+    "statement-checked": "Statement checked · proof outstanding",
+    "external-statement": "Statement formalized",
+    "external-statement-review": "Statement needs review",
+    "not-formalized": "Not formalized",
+    "paper-input": "External result (unproved in Lean)",
+}
+
+
+def result_status(row):
+    if row.get("lean_hypothesis"):
+        return "hypothesis-stated"
+    if row["coverage"] == "conditional-proof" and row["checked"]:
+        return "conditional-proof"
+    if row["checked"]:
+        return "formalized" if row["kind"] == "Definition" else "proved"
+    if row["coverage"] == "paper-input":
+        if row.get("statement_checked"):
+            return ("external-statement" if row.get("statement_alignment") == "aligned"
+                    else "external-statement-review")
+        return "paper-input"
+    return "statement-checked" if row.get("statement_checked") else "not-formalized"
+
 
 # The checked nodes contain several declarations. These are their displayed results.
 PRIMARY = {
@@ -35,25 +81,23 @@ def node_key(node_id):
     prefix, sep, name = node_id.partition(".")
     if prefix != "classical_fpp" or not sep:
         raise ValueError(f"Unknown blueprint node identifier {node_id!r}")
-    numbered = re.fullmatch(r"result_(\d+|[a-z])_(\d+[a-z]?)", name)
+    numbered = re.fullmatch(r"result_(\d+)_(\d+[a-z]?|case)", name)
     if numbered:
-        return numbered[1].upper() + "." + numbered[2]
+        return numbered[1] + "." + numbered[2]
     return name
 
 
 def report_links(text, source, root):
     """Turn a reference to another result into a link within this same file."""
-    text = NODE_REF.sub(lambda m: f"[{m[2]}](#result-{node_key(m[1])})", text)
-
     def link(match):
         label, href = match.groups()
         uri = urlsplit(href)
         if uri.scheme or not uri.path:
             return match[0]
         target = (source.parent / uri.path).resolve()
-        section_ref = re.fullmatch(r"result-([a-z0-9]+)-(\d+[a-z]?)", uri.fragment)
+        section_ref = re.fullmatch(r"result-(\d+)-(\d+[a-z]?|case)", uri.fragment)
         if section_ref and target.parent.name == "paper":
-            return f"[{label}](#result-{section_ref[1].upper()}.{section_ref[2]})"
+            return f"[{label}](#result-{section_ref[1]}.{section_ref[2]})"
         if target.parent.name == "ClassicalFPP.Foundations" and target.suffix == ".md":
             return f"[{label}](#result-{target.stem})"
         href = target.relative_to(root).as_posix()
@@ -61,13 +105,36 @@ def report_links(text, source, root):
             href += "#" + uri.fragment
         return f"[{label}]({href})"
 
-    return LINK.sub(link, text)
+    def node_reference(match):
+        key = node_key(match[1])
+        return f"[{match[2]}](#result-{key})"
+
+    return NODE_REF.sub(node_reference, LINK.sub(link, text))
 
 
 def read_catalogue(root):
     """Return the result rows, chapter titles, and intended main Lean statement."""
     root = Path(root).resolve()
     knowledge = root / "docs" / "knowledge"
+    config = yaml.safe_load((knowledge / "mdblueprint.yml").read_text(encoding="utf-8"))
+    lean_config = config["lean"]
+    artifacts = {s["id"]: s for s in config["sources"]["library"]}
+    repositories = {r["id"]: r for r in lean_config["repositories"]}
+
+    def module_sources(lean):
+        repository = lean.get("repository", lean_config["default_repository"])
+        result = []
+        for module in lean.get("modules", []):
+            path = module.replace(".", "/") + ".lean"
+            if repository == lean_config["default_repository"]:
+                href = "lean/" + path
+            else:
+                repo = repositories[repository]
+                href = repo["source_url_template"].format(
+                    web_url=repo["web_url"], revision=repo["revision"], path=path, line=1)
+            result.append((module, href))
+        return result
+
     paper = knowledge / "paper"
     registry = json.loads((paper / "status.json").read_text(encoding="utf-8"))
     nodes = {}
@@ -87,7 +154,7 @@ def read_catalogue(root):
     entries = {}
     signature = None
     for path in sorted(paper.glob("*.md")):
-        if not re.fullmatch(r"\d+|[A-Z]", path.stem):
+        if not re.fullmatch(r"\d+", path.stem):
             continue
         section = path.stem.lstrip("0")
         text = path.read_text(encoding="utf-8")
@@ -101,21 +168,19 @@ def read_catalogue(root):
             contents = text[heading.end():end]
             entries[key] = (kind, title, contents, path)
             if key == "1.1":
-                match = re.search(r"^~~~lean\n(.*?)^~~~\s*$", contents, re.M | re.S)
+                match = re.search(r"^(~~~|```)lean\s*\n(.*?)^\1\s*$", contents, re.M | re.S)
                 if not match:
                     raise ValueError("The intended Lean statement is missing from Theorem 1.1.")
-                signature = match[1].strip()
+                signature = match[2].strip()
     if entries.keys() != registry.keys() or not signature:
         raise ValueError("The numbered paper results and their status registry disagree.")
 
-    # The foundation index orders prerequisites before the propositions that use them.
-    foundations = (knowledge / "foundations.md").read_text(encoding="utf-8")
-    chapters["foundations"] = foundations.splitlines()[0].removeprefix("# ")
-    foundation_keys = [Path(m[2]).stem for m in LINK.finditer(foundations)
-                       if "ClassicalFPP.Foundations/" in m[2]]
-    order = list(entries) + foundation_keys
+    chapters["foundations"] = "Supporting results used in the proof"
+    foundations = sorted(key for key, (_, _, path) in nodes.items()
+                         if path.parent.name == "ClassicalFPP.Foundations")
+    order = [*entries, *foundations]
     if len(order) != len(nodes) or set(order) != nodes.keys():
-        raise ValueError("The paper chapters and foundations index do not cover every blueprint node.")
+        raise ValueError("The chapters and supporting results do not cover every blueprint node.")
 
     rows = []
     for key in order:
@@ -124,13 +189,38 @@ def read_catalogue(root):
         kind, title, contents, source = entries.get(
             key, (meta["kind"].capitalize(), meta["title"], body, node_path)
         )
-        parts = CONTENT.search(contents)
+        # A checked conditional implication can still await alignment with the paper.
+        checked = meta["status"] in {"formalized", "proved"} or (
+            numbered and registry[key]["coverage"] == "conditional-proof"
+            and meta.get("verification", {}).get("proof") == "accepted")
+        formal_exposition = False
+        lean_hypothesis = None
+        parser = PROVED_CONTENT if numbered and checked else CONTENT
+        parts = parser.search(contents)
         if not parts:
+            fallback = PROVED_CONTENT_WITHOUT_CHECK if numbered and checked else CONTENT_WITHOUT_CHECK
+            parts = fallback.search(contents)
+        if parts:
+            statement = parts["statement"]
+            check = parts.groupdict().get("check") or ""
+            steps = re.split(r"^\d+\.\s+", parts["plan"].strip(), flags=re.M)
+            if len(steps) < 2 or steps[0].strip():
+                raise ValueError(f"Expected numbered proof steps in {source} ({key}).")
+            plan = steps[1:]
+        elif numbered and kind == "Hypothesis" and checked and (hypothesis := HYPOTHESIS.search(contents)):
+            statement, lean_hypothesis = hypothesis[1].strip(), hypothesis[2].strip()
+            plan, check = [], ""
+        elif checked and not numbered and (first := FORMAL_RESULT.search(contents)):
+            formal_exposition = True
+            exposition = re.sub(r"\A# [^\n]+\n+", "", contents.strip())
+            scope = re.search(r"^\*\*Scope\.\*\*\s*", exposition, re.M)
+            statement = exposition[:scope.start()].strip() if scope else exposition
+            check = exposition[scope.end():].strip() if scope else ""
+            if len(FORMAL_RESULT.findall(statement)) != len(FORMAL_PROOF.findall(statement)):
+                raise ValueError(f"Expected a proof for every formal result in {source} ({key}).")
+            plan = []
+        else:
             raise ValueError(f"Expected a statement, proof plan and verification note in {source} ({key}).")
-        steps = re.split(r"^\d+\.\s+", parts["plan"].strip(), flags=re.M)
-        if len(steps) < 2 or steps[0].strip():
-            raise ValueError(f"Expected numbered proof steps in {source} ({key}).")
-        checked = meta["status"] in {"formalized", "proved"}
         lean = meta.get("lean", {})
         declarations = lean.get("declarations", [])
         if checked:
@@ -140,29 +230,64 @@ def read_catalogue(root):
             target = target.removeprefix("ClassicalFPP.")
         else:
             target_match = TARGET.search(contents)
-            if not target_match:
+            if not target_match and not numbered:
                 raise ValueError(f"Could not find the proposed Lean name for {key}.")
-            target = target_match[1]
+            target = target_match[1] if target_match else None
+        existing = []
+        if numbered and (cited := EXISTING.search(contents)):
+            existing = re.findall(r"`([^`\n]+)`", cited[1])
+            if not existing:
+                raise ValueError(f"No Lean declaration is named in the existing-declarations paragraph of {key}.")
         uses = [node_key(s) for s in meta["uses"]]
         if numbered:
             status = registry[key]
             paper_uses = set(status["depends_on"]) | {node_key(s) for s in status["foundation_nodes"]}
             if key not in map(node_key, status["nodes"]) or set(uses) != paper_uses:
                 raise ValueError(f"Paper status and blueprint node dependencies disagree for {key}.")
-        locator = meta["source"]["spans"][0]["locator"]
-        pages = re.match(r"pp?\.\s*([0-9–,\s-]+)", locator)
+        spans = []
+        for span in meta.get("source", {}).get("spans", []):
+            artifact = artifacts[span["artifact"]]
+            locator = span["locator"]
+            first_page = re.match(r"pp?\.\s*(\d+)", locator)
+            href = artifact.get("url")
+            if artifact.get("path"):
+                href = (knowledge / artifact["path"]).resolve().relative_to(root).as_posix()
+                if first_page and href.lower().endswith(".pdf"):
+                    href += "#page=" + first_page[1]
+            spans.append((artifact.get("short") or artifact["title"], locator, href))
         rows.append({
             "key": key, "kind": kind, "title": title, "target": target,
-            "statement": report_links(parts["statement"].strip(), source, root),
-            "plan": [report_links(s.strip(), source, root) for s in steps[1:]],
-            "check": report_links(parts["check"].strip(), source, root), "uses": uses,
-            "pages": pages[1].rstrip(" ,") if pages else locator,
+            "section_title": chapters[key.partition(".")[0]] if numbered else None,
+            "statement": report_links(statement.strip(), source, root),
+            "plan": [report_links(s.strip(), source, root) for s in plan],
+            "check": report_links(check.strip(), source, root), "uses": uses,
+            "formal_exposition": formal_exposition, "lean_hypothesis": lean_hypothesis,
+            "source_spans": spans,
             "checked": checked, "declarations": declarations, "modules": lean.get("modules", []),
+            "existing_declarations": existing,
+            "module_sources": module_sources(lean),
             "coverage": registry[key]["coverage"] if numbered else meta["status"],
+            "conditions": registry[key].get("conditions", []) if numbered else [],
+            "statement_alignment": registry[key].get("statement_alignment") if numbered else None,
             "source": source.relative_to(root).as_posix()
                       + ("#result-" + key.lower().replace(".", "-") if numbered else ""),
             "node_source": node_path.relative_to(root).as_posix(),
         })
+    main_row = next(row for row in rows if row["key"] == "1.1")
+    main_row["manuscript_title"] = artifacts["classical-fpp-revised"]["title"]
+    statement_definitions = {
+        "1.1": "main_statement", "2.3": "external_bottom_layer_statement",
+        "2.4": "external_hermitian_statement",
+        "3.1": "external_unitary_statements", "3.2": "external_unitary_statements",
+    }
+    for row in rows:
+        key = statement_definitions.get(row["key"])
+        definition = nodes.get(key) if key else None
+        row["statement_checked"] = bool(
+            definition and key in row["uses"] and definition[0]["status"] == "formalized")
+        if row["statement_checked"]:
+            row["modules"] = definition[0]["lean"]["modules"]
+            row["module_sources"] = module_sources(definition[0]["lean"])
     for row in rows:
         if missing := set(row["uses"]).difference(nodes):
             raise ValueError(f"Unknown prerequisites for {row['key']}: {sorted(missing)}")
@@ -213,7 +338,8 @@ def mathml_cache(rows, katex_path=None):
     """Typeset each distinct formula once with a local installation of Node KaTeX."""
     formulas = {}
     for row in rows:
-        for passage in (row["title"], row["statement"], *row["plan"], row["check"]):
+        for passage in (row["title"], row["statement"], *row["plan"], row["check"],
+                        *(c["statement"] for c in row.get("conditions", []))):
             for match in MATH.finditer(passage):
                 formulas.setdefault(math_key(match), row["key"])
     if not formulas:

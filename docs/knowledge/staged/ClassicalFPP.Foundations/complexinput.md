@@ -11,24 +11,29 @@ uses:
 - classical_fpp.level
 source:
   spans:
-  - artifact: classical-fpp-2026
-    locator: pp. 12–13
+  - artifact: classical-fpp-revised
+    locator: pp. 2, 30, Theorem 1.1 and its proof
 generality:
   reviewed: true
   prompt: Which hypotheses and representations enter this assertion?
-  verdict: Lemma 5.1 constructs a proper realization with strict inequalities, hence in the weakly good range. Theorem
-    5.2 also requires ambient tensor occurrence.
+  verdict: Identify the infinitesimal character, compact group and first-level convention in the cited complex-group
+    theorem.
 ---
 
 # The complex-group reduction and its detecting compact types
 
-**Statement.** Use the unitary and classical factor reduction for fully supported complex-group parameters, together with the negative compact types specified by Dong–Wong, §§2–4, in their normalization of the parameter.
+**Statement.** Let $G$ be a complex classical group regarded as a real group, and let $X$ be an irreducible Hermitian module of real infinitesimal character with no proper weakly good cohomological realization. For its dominant real infinitesimal character $\Lambda$ and invariant form $h$, the complex case used from Dong–Wong, §§2–4, is
+$$
+\exists\alpha\text{ simple}:\langle\Lambda,\alpha^\vee\rangle>1
+\quad\Longrightarrow\quad
+\exists x_+,x_-\in X_{\le\mathfrak p}:\ h(x_+,x_+)>0>h(x_-,x_-).
+$$
 
 **Proof plan.**
 
 1. Relate $(\lambda_L,\lambda_R)$, the selected dominant representative and the compact diagonal group to the algebraic pair of a complex group regarded as real. Match the hypotheses on each residual factor.
 
-**Verification required.** [[node:classical_fpp.result_5_1|Lemma 5.1]] constructs a proper realization with strict inequalities, hence in the weakly good range. [[node:classical_fpp.result_5_2|Theorem 5.2]] also requires ambient tensor occurrence.
+**Verification required.** Apply Dong–Wong, Sections 2–4, after identifying the dominant parameter, the first noncompact level and the exclusion of a proper weakly good realization for the complex group regarded as real.
 
 **Direct dependencies.** [[node:classical_fpp.cohom|Normalized cohomological induction and weakly good realizations]], [[node:classical_fpp.level|All lowest types and their first noncompact level]].
 

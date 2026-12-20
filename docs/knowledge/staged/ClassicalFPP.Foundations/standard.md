@@ -7,18 +7,18 @@ primary_topic: ClassicalFPP.Foundations
 topics:
 - ClassicalFPP.Foundations
 uses:
-- classical_fpp.pair
-- classical_fpp.compact
-- classical_fpp.character
+- classical_fpp.rational_compact_induction
+- classical_fpp.compact_section_evaluation
+- classical_fpp.parameter_affine
 source:
   spans:
-  - artifact: classical-fpp-2026
-    locator: pp. 3–6
+  - artifact: classical-fpp-revised
+    locator: pp. 6–8, Lemmas 3.6–3.11 and Theorem 3.12
 generality:
   reviewed: true
   prompt: Which hypotheses and representations enter this assertion?
-  verdict: Central real twists affect the noncompact action. Compact multiplicities in the induced module do not determine
-    those of its irreducible quotient.
+  verdict: Central real twists affect the noncompact action. Compact multiplicities in the induced module do
+    not determine those of its irreducible quotient.
 ---
 
 # Normalized induced modules in the compact picture
@@ -27,10 +27,11 @@ generality:
 
 **Proof plan.**
 
-1. Construct the rational compact module by these finite multiplicity spaces, identify the $\mathfrak g$-action with the compact-picture action, and prove bracket relations, transitivity, functoriality and compatibility with the classified standard module. Supply the finite decomposition of the zero-exponent tempered induction.
+1. Identify the inducing datum and the compact realization used in [[node:classical_fpp.result_3_6|Lemma 3.6]]. Apply evaluation on the prescribed compact types and the affine parameter formula for the differentiated action.
+2. At each application of [[node:classical_fpp.result_3_10|Lemma 3.10]] and [[node:classical_fpp.result_3_11|Lemma 3.11]], identify the selected tempered summand and the natural sorting maps on the two relevant isotypic spaces.
 
-**Verification required.** Central real twists affect the noncompact action. Compact multiplicities in the induced module do not determine those of its irreducible quotient.
+**Verification required.** An equality of compact multiplicities concerns the induced module. Transfer to the designated irreducible quotient requires the image comparison and regularity on its compact types. Additional normalization calculations are required only where the projected action uses them.
 
-**Direct dependencies.** [[node:classical_fpp.pair|Algebraic Harish–Chandra modules]], [[node:classical_fpp.compact|Exact compact multiplicities]], [[node:classical_fpp.character|Real infinitesimal character]].
+**Direct dependencies.** [[node:classical_fpp.rational_compact_induction|Rational compact induction]], [[node:classical_fpp.compact_section_evaluation|Evaluation on compact sections]], [[node:classical_fpp.parameter_affine|Affine dependence of the compact action]].
 
-Proposed declaration · `ClassicalFPP.StandardModule`. The Lean proof is outstanding.
+Proposed declaration · `ClassicalFPP.normalizedCompactPicture`.

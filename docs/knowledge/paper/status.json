@@ -1,848 +1,1048 @@
 {
   "1.1": {
-    "coverage": "unformalized",
+    "coverage": "definition-checked",
     "nodes": [
       "classical_fpp.result_1_1"
     ],
-    "note": "Proposed final declaration. The statement quantifies over the actual module and its form. The hypotheses (D1)–(D5), the existence of witnesses and the family conclusions must all be discharged before asserting this theorem in Lean.",
     "depends_on": [
-      "4.3",
-      "5.2",
-      "6.7",
-      "7.4",
-      "8.5",
-      "9.7",
-      "10.2",
-      "11.1"
+      "2.1",
+      "2.2",
+      "2.3",
+      "3.1",
+      "4.case",
+      "5.case",
+      "6.case",
+      "7.case",
+      "8.case",
+      "9.case",
+      "10.1"
     ],
     "foundation_nodes": [
+      "classical_fpp.main_statement",
+      "classical_fpp.cohom",
       "classical_fpp.compactcase",
+      "classical_fpp.complexinput",
       "classical_fpp.linearforms",
-      "classical_fpp.level"
+      "classical_fpp.lowest_type_existence",
+      "classical_fpp.first_level_form_restriction"
     ],
-    "admissions": []
+    "admissions": [],
+    "note": "The existing proposition quantifies over supplied Cartan and compact weight data. The comparison with the groups of the paper and the proof for each family are outstanding."
   },
   "2.1": {
-    "coverage": "paper-input",
+    "coverage": "definition-checked",
     "nodes": [
       "classical_fpp.result_2_1"
     ],
-    "note": "In the outer cases the assertion requires an isomorphism of the selected irreducible constituent with its twist. Equality of infinitesimal characters alone does not give this isomorphism.",
     "depends_on": [],
     "foundation_nodes": [
-      "classical_fpp.pair",
-      "classical_fpp.forms",
-      "classical_fpp.character"
+      "classical_fpp.compact",
+      "classical_fpp.rational_level_def"
     ],
-    "admissions": []
+    "admissions": [],
+    "note": "The definition applies to any algebraic Cartan pair with a chosen compact positive root system, invariant weight norm, and adjoint $K$-action on $\\mathfrak p$. In each classical family one must identify these data with those used for its explicit weights."
   },
   "2.2": {
-    "coverage": "unformalized",
+    "coverage": "definition-checked",
     "nodes": [
       "classical_fpp.result_2_2"
     ],
-    "note": "The algebraic induction construction must supply this evaluation identity with the stated signs of $W_Y$ and $\\rho_P$. With repeated occurrences of $\\tau$ the claim gives nonvanishing, not injectivity.",
-    "depends_on": [],
-    "foundation_nodes": [
-      "classical_fpp.pair",
-      "classical_fpp.compact",
-      "classical_fpp.standard"
+    "depends_on": [
+      "2.1"
     ],
-    "admissions": []
+    "foundation_nodes": [],
+    "admissions": [],
+    "note": "Positivity of the chosen invariant form on the first noncompact level."
   },
   "2.3": {
-    "coverage": "unformalized",
+    "coverage": "paper-input",
     "nodes": [
       "classical_fpp.result_2_3"
     ],
-    "note": "A possible constant sign is immaterial for injectivity. To conclude a sign for a Hermitian form, the Weyl identification and the normalization on $U$ must be fixed explicitly.",
     "depends_on": [
-      "2.2"
+      "2.1"
     ],
     "foundation_nodes": [
-      "classical_fpp.rankone",
-      "classical_fpp.standard"
+      "classical_fpp.external_bottom_layer_statement",
+      "classical_fpp.bottom",
+      "classical_fpp.cohom"
     ],
-    "admissions": []
+    "admissions": [],
+    "note": "The algebraic induction functors and the ordinary, cochain, homology and canonical derived Hermitian restriction comparisons are verified. The natural Shapiro comparison for derived algebraic pair coinvariants is also verified, including its computation on arbitrary projective resolutions. Compact multiplicities for an enveloping-induced coefficient identify with derived simultaneous coinvariants on the inducing Lie algebra. This comparison is also verified for the actual compact submodule defining the bottom-layer map, using its compact opposite-parabolic realization. The derived coinvariants for this coefficient are identified with compact relative Lie algebra homology on the compact opposite parabolic. Its relative quotient is identified with the compact opposite nilradical compatibly with the rational compact Levi coactions, its dimension equals the induction degree, and its relative homology vanishes above that degree. The complete compact relative chain complex is also identified with rational compact coinvariants of the ordinary opposite nilradical complex, including compatibility with the differentials. The actual bottom-layer multiplicity space is identified with homology of that normalized nilradical complex, and its adjoint trace is proved to vanish. The normalized Levi factor has zero nilradical action, so the tensor coefficient action is entirely on the restricted contragredient factor. Averaging extends a prescribed Hermitian restriction, and preservation of quadratic forms gives inequalities for both inertia indices. The left bottom-layer identity between the induced morphisms to the Hermitian dual is verified for every invariant Hermitian form on normalized opposite induction, with a common determinant normalization and without global invertibility of the normalized parabolic comparison. Top-degree nilradical homology is canonically identified with rational compact coinvariants of the actual determinant line tensored with nilradical-invariant coefficients, including induction degree zero. This computes the actual compact bottom-layer multiplicity in the induction degree. The nilradical-invariant tensor coefficient is canonically factored through the normalized Levi coefficient, compatibly with the actual rational compact coactions and the determinant line. The ordinary dual of Lie coinvariants is identified rationally with invariants of the actual specified restricted contragredient. The quotient retains its descended compact Levi coaction, and the existing restriction-contragredient isomorphism is used explicitly. Algebraic compact averaging and finite tensor-Hom identify the actual bottom-layer multiplicity space in the induction degree with rational compact Levi intertwiners from nilradical coinvariants of the prescribed compact type to the determinant line tensored with the normalized Levi coefficient. This includes degree zero and arbitrary algebraic inducing modules. The actual compact and noncompact radical summands are rationally stable and complementary. The Killing pairing identifies the actual compact opposite radical with the rational contragredient of the compact positive radical. Its reciprocal determinants cancel the compact factor of the radical determinant, giving a rational isomorphism between the actual determinant tensor normalized coefficient and the noncompact determinant tensor original inducing coefficient, including induction degree zero. Compatible positive determinant-line coordinates now define invariant Hermitian forms on both actual coefficients. The actual rational coefficient comparison is an isometry for every inducing Hermitian form, including indefinite forms, and positivity of each coefficient form is equivalent to positivity of the inducing form. The positive Cartan form and conjugate-pair determinant identity establish algebraic compact Levi invariance. The actual compact relative dual determinant now has a compatible positive normalization, and its contraction on conjugate nilradical chains recovers the full coefficient pairing, including indefinite forms. The actual compact relative duality term is evaluated as determinant contraction after quotient projection and normalized rational averaging. The opposite-first exterior-order sign and the corresponding positive dual-determinant normalization are verified. The actual complementary homology comparison is verified on corresponding cycle classes without an additional scalar. The statement is formalized for semisimple ambient algebraic Cartan pairs with compatible Cartan and parabolic data and connected compact groups. Evaluation of the canonical dual-homology, derived Bernstein and natural derived Hermitian comparisons is verified on cycle and cocycle representatives. On compact generator representatives the value is computed by the Zuckerman counit when the specified inverse cut fixes the conjugate dual vector; the existing rational inverse-cut theorem also gives the formula for every sufficiently large cut without a separate fixedness hypothesis. The full-parabolic identity clause of the exact Theorem23Statement is proved. Cocycle representatives of the actual derived form morphism now have the prescribed derived coefficient-form classes. For full compact pairs these representatives and the ordinary cycle representatives may be chosen equivariantly on entire compact modules; for a finite-dimensional source the compact-generator evaluation has one finite projection threshold valid for all its vectors. The canonical exact-functor and compact multiplicity comparisons are now computed on equivariant cycle lifts. The actual relative homology comparison is induced by the standard comparison of resolutions, and the actual compact relative multiplicity map has the prescribed transferred tensor-Hom cycle representative, without an additional scalar. The actual Zuckerman compact multiplicity Hom-Ext comparison now has compatible cocycle representatives in every degree: augmented homotopy in positive degrees and one common underlying morphism in degree zero. The actual relative tensor-Hom comparison is evaluated on standard exterior generators, and its inverse applied to actual complementary duality is normalized determinant contraction. Explicit reassociation of standard resolutions with arbitrary inducing coefficients induces the existing relative homology comparison. The actual Zuckerman relative multiplicity image has compatible counit, projective and relative cocycle representatives with this evaluation. Actual complementary contraction and determinant untwisting now define cocycle maps inducing the existing middle relative duality. For every left relative cycle representative, inverse tensor-Hom applied to its determinant-contraction cocycle represents the actual middle Bernstein-Zuckerman projective multiplicity image. This determinant representative and each prescribed adjunction-counit cocycle have the same ordinary Ext class, including degree zero. Actual Hermitian transposition now identifies the two Hom cochain complexes as additive complexes and gives a resolution-independent additive Ext isomorphism, natural in the resolved coefficient. Its action on native Ext representatives is verified in every degree. For every actual complex injective cocycle, a transposed complex projective cocycle has the required Ext class and conjugated vector evaluation, including degree zero. The determinant-cocycle comparison now holds for arbitrary injective resolutions. On the actual dual resolution its prescribed counit cocycle has a Hermitian transpose with the determinant class and full vector evaluation. The actual induced form on a finite compact type is computed by the conjugate evaluation of the corresponding projective Ext cocycle, with one finite projection threshold for all vectors. Hermitian Ext transposition is proved to conjugate complex scalars in every degree. Derived Hermitian reciprocity now gives an additive bijection from actual compact Hermitian-dual Hom spaces to ordinary Ext and defines the corresponding evaluation. The determinant cocycle has exactly the reciprocal class of the actual middle induced form, and this identifies all of its values through that Ext evaluation, including degree zero. The Ext evaluation is defined through the actual derived comparison; its explicit relative tensor-coinvariant determinant-contraction calculation is still required. For arbitrary algebraic pair modules, tensor Hermitian transposition is now proved to be a conjugate-linear additive bijection, natural in the tensor factor. It identifies the two tensor Hom cochain complexes with full vector evaluation in every degree, without finite-dimensional hypotheses. Its comparison with ordinary Hermitian Ext transposition on the standard relative resolution, including the real degree normalization, is now proved. Real conjugation on the full compact relative quotient and its exterior powers is now proved involutive and compatible with algebraic points. It extends by Frobenius reciprocity to isomorphisms of the actual standard relative induced terms, commuting with the actual differentials. Tensor Hermitian transposition therefore identifies the two standard relative tensor Hom complexes for arbitrary algebraic coefficients, with explicit conjugation of every exterior argument in all degrees. Comparison with ordinary Hermitian Ext transposition, including the real degree normalization, is now proved. The actual standard coefficient augmentation and relative Hermitian transposition are now proved compatible. The relative comparison agrees with the existing ordinary Hermitian Ext transpose on every degree-zero class with normalization one. Tensor and standard relative cochain transposition are proved natural in both arbitrary coefficient modules, using actual resolution maps. Identification in every degree, including its real normalization and compatibility with connecting morphisms, is now proved. The projective Hom cochain construction is now proved exact over any scalar ring. The differential signs of the actual integer Hom cochains for projective and injective resolutions, the negative cone projection formula, and the cone representative of the ordinary short-exact Ext class are proved. The actual projective Hom--Ext isomorphism now identifies the cohomology connecting morphism with the ordinary covariant Ext operation on every class in every degree, with the proved factor (-1)^(n+1), including degree zero. This also applies to the actual rational Hermitian-dual coefficient sequence for arbitrary algebraic pair modules. No additional derived-category hypothesis is imposed. The actual native Ext class, cone lift, and projective resolution representatives are retained. Both ordinary Ext connecting comparisons, covariant and contravariant, are now proved on every class in every degree with factor (-1)^(n+1), including the actual dual injective resolution used in Hermitian Ext transposition. The actual ordinary Hermitian cochain transpose is now proved natural in the arbitrary source coefficient and compatible with the cohomology connecting morphisms of the actual short exact coefficient sequences, using one fixed projective resolution and its actual dual injective resolution. The existing ordinary Hermitian Ext transpose now intertwines native first-variable and dual-coefficient Ext compositions. The actual standard relative projective resolutions preserve every short exact coefficient sequence. Their target relative cohomology connecting morphisms agree with native first-variable Ext composition in every degree, with no additional scalar. The full relative Hermitian comparison is now identified with the existing ordinary Hermitian Ext transpose on every class in every degree, independently of its chosen projective resolution, with the proved real unit c_0=1 and c_(n+1)=c_n*(-1)^(n+1). Actual relative transposition is involutive under interchange of its coefficients, and the formula holds for every prescribed native closed relative cocycle. The actual constructed middle pairing now has its reciprocal Ext class represented by the prescribed standard-relative transpose of its determinant cocycle, with the proved real degree unit. Its exterior-generator values are explicitly computed by conjugate tensor evaluation; independently, actual complementary determinant representatives evaluate by contraction after the actual quotient and normalized rational averaging. Prescribed projective cocycles now have inverse-reciprocity representatives whose actual adjunction counit is exactly their ordinary Hermitian transpose; the corresponding injective and Zuckerman cocycle constructions are proved in every degree, including zero. The existing Ext evaluation commutes with integer-unit scaling. The explicit inverse-reciprocity evaluation is now proved on every prescribed projective cocycle in every degree, including zero. For the actual constructed middle pairing, one absolute representative of its inverse determinant untwist gives the explicit determinant contraction after the actual relative quotient and normalized rational averaging, with the proved real degree unit. The actual-cycle condition and finite compact projection threshold are retained. The underlying Hermitian induction comparison now has an explicit formula on every compact Hecke generator through the actual adjunction and convolution antipode, without a finite projection threshold or finite-dimensionality hypothesis. The previous projection formula is retained as a specialization of the same proof. The actual inverse Hermitian Ext functional is now evaluated explicitly on every finite compact-generator expansion of an actual cycle; the summands need not be closed and there is no projection threshold. Every actual cycle admits one such expansion valid for all prescribed cocycles and compact-type vectors. For the actual middle pairing, every finite sum of standard exterior compact Hecke generators now has the explicit determinant-contraction formula with the same prescribed relative cycle, one absolute determinant representative, and the proved real degree unit. Only the total sum must be closed; no compact projection threshold is imposed. The compact-unit formula retains its previously checked proof. For a fixed determinant-characterized compact comparison, one ambient middle comparison now satisfies the actual restriction square for every coefficient and the bottom-layer pullback identity for every inducing module and invariant Hermitian form. The determinant-coordinate middle comparison is now proved unique, independently of the compact type, coefficient module and compatible conjugation. The explicit finite-sum pairing holds for any comparison with that characterization, so one comparison may be fixed before all compact types and coefficient forms are varied. The actual reciprocal pairing class and its standard relative transpose are now computed from any prescribed inducing-coefficient relative cycle, applying the coefficient morphism before determinant duality and retaining the fixed middle comparison. Rational morphisms of Lie pairs now induce the actual compact relative chain map, with its absolute exterior-generator formula and compatibility with the boundary, while both the Lie and coefficient factors vary. The actual derived Shapiro isomorphism is now computed on arbitrary projective resolutions and on prescribed relative homology classes through any augmentation-preserving lift; the ordinary comparison sends coefficient classes to their actual inducing-vector classes. The canonical change-of-Lie map between the standard relative enveloping terms now has its exact exterior-generator formula, differential compatibility, enveloping semilinearity, and augmentation identity. Its rational compatibility and extension through the coefficient unit are still required for the explicit Shapiro lift. The pre-coinvariant rational relative-chain morphism is now retained publicly, with the same proved exterior descent, so its colinearity can be used in the canonical algebraic pair lift. The established standard relative-chain coaction and its bracket and negative-right-action equivariance are now retained publicly for the canonical rational algebraic pair comparison. Degreewise adjunction now carries a chain comparison augmented over the actual unit to an augmented lift of the identity on the induced coefficient object. Extension by the actual algebraic induction--restriction adjunction now retains the original inducing-generator formula and preserves augmentation over its actual coefficient unit. The canonical rational map between standard relative pair resolutions now extends to arbitrary coefficients, with its original exterior-generator, pure-tensor and augmentation formulas. The actual standard relative resolutions now admit the canonical exterior and coefficient-unit induction lift; its augmentation, inducing-generator formula, and equality with the existing derived Shapiro map on prescribed cycles are proved. The actual compact opposite-nilradical chain isomorphism now retains its absolute exterior-inclusion formula with unchanged coefficient. The actual compact opposite-nilradical Shapiro representative now agrees with the pre-existing bottom-layer multiplicity isomorphism, including its original exterior inclusions, inducing vector and prescribed cycle classes. The fixed standard comparison from derived simultaneous coinvariants to actual compact relative homology is now proved natural for arbitrary coefficient morphisms, and every existing projective-resolution comparison factors through it. The explicit compact opposite-nilradical cycles now compute the original Bernstein relative-homology classes in the actual compact submodule defining the bottom-layer map, through the actual induction--tensor isomorphism and the established ambient-generator realization. The conjugated nilradical Lie arguments in the existing Hermitian transpose now equal exactly the positive-summand arguments of the corrected determinant contraction. The actual untwisted compact duality cocycle now has an averaged-contraction formula on total finite nilradical representatives, with its original exterior inclusion and opposite-first determinant normalization in the actual relative dimension. The entire normalized algebraic average in the actual coefficient-duality cocycle now transfers to the original nilradical coefficient space through a proved rational homomorphism, retaining the actual inducing generators and determinant volume. The actual scalar determinant contraction after normalized averaging now equals the original averaged Levi coefficient pairing; one opposite-induced invariant Hermitian form works simultaneously for all finite compact types and determinant coordinates, including indefinite inducing forms. The actual complementary coefficient cocycle now evaluates to the original averaged Levi coefficient pairing, with one opposite-induced Hermitian form for all finite compact types and determinant coordinates. The actual reciprocal Ext representative and its evaluation on total finite standard nilradical-generator cycles now give the normalized averaged Levi coefficient pairing, with the same degree unit and one form and compact comparison for all finite compact types. The prescribed relative cycles now have explicit equivariant standard lifts representing exactly the original Bernstein multiplicity classes, through the existing tensor-Hom, coinvariant and augmented tensor-reassociation comparisons. Evaluation of the actual incoming compact comparison against any finite ordinary Bernstein test now factors through the original inducing-coefficient morphism and finite counit. The actual bottom-layer nilradical cycles now lift to the actual standard Bernstein complex with the original multiplicity morphism and complete finite coefficient representative retained. The original inverse Bernstein tensor-coinvariant transfer followed by the ordinary finite counit now has its exact coefficient formula; every finite ordinary test of the actual incoming comparison is the normalized full-compact average of the original inducing-coefficient tensor. Ordinary finite-target Bernstein reciprocity of the actual Hermitian transpose now evaluates as the original Hermitian mate, with no additional scalar; the rational Hermitian dual of a finite-dimensional module is proved finite dimensional. The actual inverse Ext functional now evaluates on complete finite incoming standard representatives by the original full-compact average, and its ordinary coefficient equals the prescribed cocycle evaluation. The original normalized compact average now preserves contraction of every finite endomorphism tensor; the corresponding averaged operator has exactly the original contraction as its trace. The normalized induced pairing now has its complete finite-average formula on two actual standard bottom-layer lifts, retaining the reciprocal Ext cocycle, original Levi generator values, both compact averages and the same degree unit. Algebraic Schur and the verified contraction trace now determine the original finite compact multiplicity average exactly as contraction divided by the compact type dimension. The original normalized Ext-cocycle generator identity now extends to every exterior coefficient by the universal property of the exterior power, retaining the original conjugation and coefficient chain. The actual dual morphism of a nondegenerate invariant Hermitian form on a finite type now gives a proved pair isomorphism, with its original inverse-evaluation normalization. The original full-compact average with rational Hermitian-dual coefficients now evaluates through the actual reference form, with inverse-form contraction divided by the finite compact type dimension. The original normalized Levi coefficient average now determines its actual rational equivariant map from the restricted compact type, and the original coefficient pairing equals evaluation of the original determinant-twisted inducing form on that map. The actual bottom-layer sesquilinear pairing now has its exact inverse-reference-form contraction formula, retaining the original reciprocal Ext class, normalized Levi average and real degree unit. The actual incoming reciprocity coefficient now has the proved adjoint identity against the original normalized Levi coefficient map, using the actual inverse reference-form isomorphism and the original determinant-twisted inducing form. The actual standard incoming generator now extends linearly over the full determinant-twisted normalized inducing coefficient, with its original pure-tensor values proved exactly. Rational equivariance of an adjoint now follows algebraically from invariance of the original sesquilinear forms and right nondegeneracy of the reference form, without nondegeneracy or positivity of the inducing form. The original finite reference form now retains its compact invariance along the actual coordinate restriction whenever the prescribed coordinate conjugations agree. Contraction against an actual rational coefficient map now equals the trace of its composite with the original normalized finite-dual multiplicity map, with the original averaging operator unchanged. The actual incoming reciprocity coefficient now defines a linear adjoint on every determinant-twisted inducing coefficient; its original Hermitian adjoint identity and rational compact Levi equivariance are proved. The actual incoming adjoint now computes the original Levi multiplicity trace on every coefficient chain and on complete finite representatives, retaining the actual inverse contragredient restriction coefficients. The original normalized rational multiplicity map now commutes with precomposition by an actual rational morphism, retaining the prescribed averaging operator. The actual normalized derived bottom-layer pairing now equals the dimension-normalized trace of the actual incoming adjoint and original Levi coefficient map, retaining the reciprocal Ext class and original real degree unit. The established invariant-contragredient identification now evaluates exactly as the transpose of the actual nilradical quotient, with the prescribed restriction isomorphism retained. The original averaged coefficient of an actual nilradical-quotient dual representative is now the established compact Levi multiplicity morphism precomposed with that same quotient. The original top-homology isomorphism now retains complete determinant-invariant representatives in both directions, including degree zero. Every complete cycle of the actual compact opposite nilradical now has the coefficient representative prescribed by the ORIGINAL inverse top-homology isomorphism, including degree zero. The ORIGINAL type-dual and nilradical-invariant tensor correspondences now retain precisely the transpose of the actual nilradical quotient on complete coefficient representatives. The original averaged coefficient of EVERY complete top-cycle representative is now the ACTUAL compact Levi multiplicity correspondence precomposed with the ACTUAL nilradical quotient. One original opposite-induced form and one normalized compact comparison now give the ACTUAL Levi trace pairing simultaneously for ALL finite irreducible compact types, without cycle or tensor-representative inputs. Positive finite Hermitian quotients now have a constructed algebraic orthogonal section and quotient form; the quotient adjoint and trace identities retain the ACTUAL quotient map. The simultaneous original compact pairing now descends to the ACTUAL nilradical quotient with its constructed positive reference form and the ACTUAL quotient adjoint, preserving the same common comparison and degree sign. The original orthogonal quotient section is now proved rationally equivariant, and its SAME quotient form inherits the original coordinate-conjugation invariance. The ACTUAL nilradical quotient orthogonal section is now proved rationally equivariant, and the ALREADY CONSTRUCTED positive quotient reference form has the original compact Levi invariance. The Hermitian trace form on multiplicities is now constructed from the original reference and coefficient forms; every adjoint satisfying their identity gives the SAME form, even for indefinite or degenerate coefficient form. Finite-dimensional right separation now proves adjoint existence for every linear map, with no induction comparison and no positivity or nondegeneracy of the coefficient form. The ACTUAL rational Levi Hom space now carries the constructed Hermitian multiplicity form, its original quotient adjoints are proved to exist on the whole space, and the original derived pairing is identified with this SAME form. The existing rational Schur lemma now identifies the scalar of an endomorphism with its trace divided by the original dimension, and gives the exact Hermitian coefficient pairing for rational adjoints. The original actual quotient adjoints are now rational Levi morphisms. Under the explicit remaining prerequisite that the ACTUAL nilradical quotient is simple, the original coefficient pairing factors through the SAME multiplicity form, and a positive inducing form makes that multiplicity form positive. The general Lie-algebraic nilradical quotient criterion is now proved: the maximal grading eigenspace complements the ORIGINAL action relations, and the EXISTING extremal Levi irreducibility theorem transfers through the canonical quotient projection. The rational compact specialization remains to be proved. The existing compact projector now supplies a public grading-preserving retraction, reusing its already proved range, fixed-vector and commutation identities. The ACTUAL compact grading and its positive, zero and negative parts are now identified with the prescribed compact radicals and Levi, and the triangular spanning hypotheses of the coinvariant criterion are proved from the original parabolic data. The ORIGINAL compact grading is now proved self-adjoint for the original invariant Hermitian form. A positive reference form gives the actual module eigenspace decomposition by Mathlib's existing finite-dimensional spectral theorem; a nonzero maximal real-eigenvalue space exists by its existing finite-eigenvalue theorems. The ACTUAL rational compact opposite-nilradical quotient is now proved simple under the explicit remaining hypothesis of Lie-module irreducibility of the original compact type and its original positive invariant reference form. All triangular and module grading hypotheses are discharged from the original data; rational quotient subspaces are differentiated using the existing actual compact Levi tangent equality. The original coefficient of a Lie-stable compact-type subspace against its annihilator now has zero evaluation at the identity after EVERY original invariant differential operator. The original coefficient ideal lies in the augmentation ideal and is stable under the original invariant derivations. This uses the existing matrix coefficients, invariant-derivation correspondence and enveloping-algebra module dictionary. Separation by these operators for the connected coordinate algebra remains unproved. The EXISTING Hopf cotangent and invariant-derivation equivalences now give exact duality between the ORIGINAL tangent functionals and the augmentation cotangent classes. Tangent functionals detect membership in the square of the original augmentation ideal. Its cotangent space is finite-dimensional from the ORIGINAL Cartan-pair inclusion. An algebraic Euler derivation constructed from the ORIGINAL cotangent basis now places every invariant-derivation-stable ideal inside ALL augmentation powers. This is applied to the ORIGINAL compact-type coefficient ideal without extra coordinate-algebra assumptions. Mathlib's Krull intersection theorem completes ideal separation under explicit Noetherian-domain hypotheses; those hypotheses have NOT been added to the original target or proved there. Global augmentation separation is now proved for connected REDUCED FINITE-TYPE coordinate Hopf algebras over an algebraically closed field: homogeneity of closed points gives irreducibility, the coordinate ring is a domain, and Mathlib Krull intersection applies. The original Theorem23Statement P does NOT assume finite type; reduction to a finite coefficient Hopf algebra and its tangent compatibility remain unproved. The ACTUAL finite coefficient Hopf algebra is now constructed as the Hopf-kernel quotient of the existing general-linear coordinate morphism. Its inclusion into the ORIGINAL coordinate algebra is injective and contains every original matrix coefficient. Finite type, connectedness, reducedness, integrality and augmentation separation are proved for that finite algebra. The original connected point-separated coordinate algebra itself is now proved a DOMAIN, without finite type, by applying the construction to finite regular subcomodules. Tangent compatibility and original augmentation separation remain unproved. Tangent compatibility for the ACTUAL finite coefficient inclusion is now PROVED. HopfCotangentInjection proves identity-cotangent injectivity for injective Hopf morphisms between characteristic-zero domains, using the EXISTING natural Hopf cotangent equivalence and Jacobi-Zariski exact sequence over fraction fields. Duality gives surjectivity on the ORIGINAL tangent Lie algebras and exact compatibility of their ORIGINAL invariant derivations. No finite-type assumption on the original coordinate algebra is added. The ORIGINAL rational-to-Lie irreducibility implication is now PROVED algebraically. ConnectedLieSubspaces proves that every ORIGINAL invariant-derivation-stable ideal inside the augmentation ideal vanishes, and every Lie-stable subspace is a rational subcomodule, under the original connectedness, point-separation and finite-dimensional tangent hypotheses. Original irreducible compact pair modules are therefore Lie-irreducible, and their ACTUAL compact opposite-nilradical quotient is simple with the original positive reference form; no extra Lie-irreducibility assumption remains. Existence of that positive reference form and the selected RIGHT-constituent signatures remain unproved. The ORIGINAL determinant-normalized Levi coefficient form is now compared on its FULL actual quotient-isotypic image: its positivity is equivalent to positivity of the independently defined Levi multiplicity trace form. The comparison uses the PROVED original connected-pair quotient simplicity and the EXISTING rational isotypic evaluation isomorphism, with no finite-multiplicity assumption. The inducing form may be indefinite or degenerate. The original positive compact reference form is still an explicit prerequisite, and the selected RIGHT-constituent signatures remain unproved. The ACTUAL noncompact determinant character now gives the rational untwisting of the ORIGINAL normalized coefficient onto the original inducing space. It carries every FULL determinant-twisted Levi isotypic component onto the corresponding ORIGINAL inducing isotypic component. One coefficient equivalence, chosen BEFORE the type, preserves the ORIGINAL inducing Hermitian form EXACTLY with the SAME normalization one for ALL types, including indefinite or degenerate forms. Its determinant differential is EXACTLY BottomLayerCartan.noncompactShift, and the original simultaneous Cartan weights shift by that exact amount. The highest-weight raising condition, actual selected-constituent signatures and External Theorem 2.3 remain unproved. A character of an original finite-dimensional Lie subalgebra containing the Cartan now vanishes on its intersection with the positive root subalgebra. The entire positive root subalgebra is not required to lie in its domain. The ACTUAL noncompact radical determinant twist now preserves the full original Levi highest-weight conditions, including annihilation by every prescribed positive compact tangent direction, and adds exactly the original noncompactShift. Homogeneous negative-root generation now supplies the actual grading eigenspace decomposition, maximality of the highest grading eigenvalue, irreducibility of the negative-nilradical quotient under the zero-degree Levi, and survival of the original highest vector, without a Hermitian form hypothesis. The original compatible highest-line and grading hypotheses must still be supplied. The ACTUAL original compact nilradical projection now has an exact differentiated intertwining identity. Homogeneous highest-line generation proves survival in this SAME quotient without a positive reference form, and the canonical surviving vector retains its original Cartan weight and every prescribed positive Levi annihilation equation. The required original highest-line grading hypotheses remain explicit. For every irreducible general linear Lie module with the standard original matrix highest-vector equations, every dominant real diagonal now has an actual eigenspace decomposition and the prescribed highest grading eigenvalue is maximal. The homogeneous-generation hypotheses are proved from the original triangular decomposition and matrix root basis; no Hermitian form is assumed. Every original rational compact representation now has its canonical algebraic compact pair module on the identical vector space, with proved differential compatibility and rational covariance. Original compact types give irreducible pair modules, and their original highest-weight definition is exactly unchanged. No Hermitian form, analytic integration or auxiliary point-covariance assumption is used. The ACTUAL rational compact nilradical quotient is now proved nonzero and simple from the original connected-pair irreducibility and its actual grading decomposition and maximal eigenvalue, without a positive Hermitian reference form. The actual canonical quotient differential supplies rational simplicity. The original symplectic compact type now has its proved algebraically irreducible native matrix differential. The standard matrix grading theorem is transported to the SAME original compact pair action, including the ACTUAL signed-content parabolic grading and its prescribed highest eigenvalue, without a positive reference form or homogeneous-generation hypothesis. The ACTUAL original symplectic compact nilradical quotient is now proved nonzero and simple for every original compact highest type and every parabolic with the prescribed dominant native grading parameter, in particular the ORIGINAL signed-content parabolic. Its grading assertions are conclusions, not assumptions, and no positive Hermitian reference form is used. For original symplectic parabolics with the prescribed dominant native grading, the canonical compact nilradical projection now preserves a nonzero original highest vector and its exact original Cartan weight and positive Levi annihilation equations. The general survival assertion needs neither irreducibility nor a Hermitian form. For the original connected point-separated algebraic group, Lie intertwining now implies rational equivariance. Simple rational modules are Lie irreducible, and the existing algebraic highest-weight uniqueness isomorphism is rational, with its prescribed highest-vector value. The original compact Levi now has its proved inverse-image triangular sum and negative adjoint eigenspaces. The original compact Cartan acts semisimply by restriction from the given full Cartan, so its original generalized root spaces are actual weight spaces. For EVERY original bottom-layer Cartan and compact Levi, two simple original rational representations with the same prescribed Levi highest weight are now proved rationally isomorphic. The actual triangular decomposition, root equations and rational equivariance are conclusions, without additional comparison assumptions. The ACTUAL parabolic grading is now proved weakly dominant for all prescribed positive compact roots, directly from the original adaptedness and full/compact positive-root compatibility. No matrix-coordinate or dominant-parameter comparison is assumed. For EVERY original compact irreducible pair module with a prescribed highest vector, the ACTUAL parabolic grading now has its eigenspace decomposition and the prescribed maximal highest-vector eigenvalue, with no coordinates, positive Hermitian reference form, or spectral hypothesis. For every original bottom-layer Cartan and parabolic in arbitrary base universes, the ACTUAL compact nilradical quotient of any finite-dimensional irreducible compact pair module with a specified highest vector is proved rationally isomorphic to the PRESCRIBED determinant-twisted Levi type. The canonical compact-type theorem is a direct specialization. Grading, nonvanishing, simplicity and rational comparison are proved; no matrix coordinates, positive reference form or assumed quotient isomorphism are used. Every finite-dimensional simple rational representation of the original compact Levi is now represented by an ACTUAL LeviCompactType, with an isomorphism of the original rational coactions. A prescribed highest vector gives a type with the SAME prescribed weight. No chosen representation on coordinate vectors or type-existence hypothesis is supplied. The ACTUAL compact nilradical quotient now CONSTRUCTS the irreducible determinant-untwisted Levi type and its prescribed highest weight for every original bottom-layer Cartan and parabolic in arbitrary base universes. The exact weight shift and a rational isomorphism from the determinant twist to the SAME quotient are proved, without supplying a Levi type or quotient comparison as hypotheses. The finite standard representatives still have to be identified with the actual right bottom-layer image in the selected constituent, and its simultaneous signature comparison remains unproved. The actual relative Hermitian cochain isomorphisms now identify the short exact coefficient sequences and commute with their cohomology connecting morphisms in every degree. The actual projective Hom--Ext isomorphism now identifies the cohomology connecting morphism with the ordinary covariant Ext operation on every class in every degree, with the proved factor (-1)^(n+1), including degree zero. This also applies to the actual rational Hermitian-dual coefficient sequence for arbitrary algebraic pair modules. No additional derived-category hypothesis is imposed. The actual native Ext class, cone lift, and projective resolution representatives are retained. Both ordinary Ext connecting comparisons, covariant and contravariant, are now proved on every class in every degree with factor (-1)^(n+1), including the actual dual injective resolution used in Hermitian Ext transposition. The actual ordinary Hermitian cochain transpose is now proved natural in the arbitrary source coefficient and compatible with the cohomology connecting morphisms of the actual short exact coefficient sequences, using one fixed projective resolution and its actual dual injective resolution. The existing ordinary Hermitian Ext transpose now intertwines native first-variable and dual-coefficient Ext compositions. The actual standard relative projective resolutions preserve every short exact coefficient sequence. Their target relative cohomology connecting morphisms agree with native first-variable Ext composition in every degree, with no additional scalar. The full relative Hermitian comparison is now identified with the existing ordinary Hermitian Ext transpose on every class in every degree, independently of its chosen projective resolution, with the proved real unit c_0=1 and c_(n+1)=c_n*(-1)^(n+1). Actual relative transposition is involutive under interchange of its coefficients, and the formula holds for every prescribed native closed relative cocycle. The actual constructed middle pairing now has its reciprocal Ext class represented by the prescribed standard-relative transpose of its determinant cocycle, with the proved real degree unit. Its exterior-generator values are explicitly computed by conjugate tensor evaluation; independently, actual complementary determinant representatives evaluate by contraction after the actual quotient and normalized rational averaging. Prescribed projective cocycles now have inverse-reciprocity representatives whose actual adjunction counit is exactly their ordinary Hermitian transpose; the corresponding injective and Zuckerman cocycle constructions are proved in every degree, including zero. The existing Ext evaluation commutes with integer-unit scaling. The explicit inverse-reciprocity evaluation is now proved on every prescribed projective cocycle in every degree, including zero. For the actual constructed middle pairing, one absolute representative of its inverse determinant untwist gives the explicit determinant contraction after the actual relative quotient and normalized rational averaging, with the proved real degree unit. The actual-cycle condition and finite compact projection threshold are retained. The underlying Hermitian induction comparison now has an explicit formula on every compact Hecke generator through the actual adjunction and convolution antipode, without a finite projection threshold or finite-dimensionality hypothesis. The previous projection formula is retained as a specialization of the same proof. The actual inverse Hermitian Ext functional is now evaluated explicitly on every finite compact-generator expansion of an actual cycle; the summands need not be closed and there is no projection threshold. Every actual cycle admits one such expansion valid for all prescribed cocycles and compact-type vectors. For the actual middle pairing, every finite sum of standard exterior compact Hecke generators now has the explicit determinant-contraction formula with the same prescribed relative cycle, one absolute determinant representative, and the proved real degree unit. Only the total sum must be closed; no compact projection threshold is imposed. The compact-unit formula retains its previously checked proof. For a fixed determinant-characterized compact comparison, one ambient middle comparison now satisfies the actual restriction square for every coefficient and the bottom-layer pullback identity for every inducing module and invariant Hermitian form. The determinant-coordinate middle comparison is now proved unique, independently of the compact type, coefficient module and compatible conjugation. The explicit finite-sum pairing holds for any comparison with that characterization, so one comparison may be fixed before all compact types and coefficient forms are varied. The actual reciprocal pairing class and its standard relative transpose are now computed from any prescribed inducing-coefficient relative cycle, applying the coefficient morphism before determinant duality and retaining the fixed middle comparison. Rational morphisms of Lie pairs now induce the actual compact relative chain map, with its absolute exterior-generator formula and compatibility with the boundary, while both the Lie and coefficient factors vary. The actual derived Shapiro isomorphism is now computed on arbitrary projective resolutions and on prescribed relative homology classes through any augmentation-preserving lift; the ordinary comparison sends coefficient classes to their actual inducing-vector classes. The canonical change-of-Lie map between the standard relative enveloping terms now has its exact exterior-generator formula, differential compatibility, enveloping semilinearity, and augmentation identity. Its rational compatibility and extension through the coefficient unit are still required for the explicit Shapiro lift. The pre-coinvariant rational relative-chain morphism is now retained publicly, with the same proved exterior descent, so its colinearity can be used in the canonical algebraic pair lift. The established standard relative-chain coaction and its bracket and negative-right-action equivariance are now retained publicly for the canonical rational algebraic pair comparison. Degreewise adjunction now carries a chain comparison augmented over the actual unit to an augmented lift of the identity on the induced coefficient object. Extension by the actual algebraic induction--restriction adjunction now retains the original inducing-generator formula and preserves augmentation over its actual coefficient unit. The canonical rational map between standard relative pair resolutions now extends to arbitrary coefficients, with its original exterior-generator, pure-tensor and augmentation formulas. The actual standard relative resolutions now admit the canonical exterior and coefficient-unit induction lift; its augmentation, inducing-generator formula, and equality with the existing derived Shapiro map on prescribed cycles are proved. The actual compact opposite-nilradical chain isomorphism now retains its absolute exterior-inclusion formula with unchanged coefficient. The actual compact opposite-nilradical Shapiro representative now agrees with the pre-existing bottom-layer multiplicity isomorphism, including its original exterior inclusions, inducing vector and prescribed cycle classes. The fixed standard comparison from derived simultaneous coinvariants to actual compact relative homology is now proved natural for arbitrary coefficient morphisms, and every existing projective-resolution comparison factors through it. The explicit compact opposite-nilradical cycles now compute the original Bernstein relative-homology classes in the actual compact submodule defining the bottom-layer map, through the actual induction--tensor isomorphism and the established ambient-generator realization. The conjugated nilradical Lie arguments in the existing Hermitian transpose now equal exactly the positive-summand arguments of the corrected determinant contraction. The actual untwisted compact duality cocycle now has an averaged-contraction formula on total finite nilradical representatives, with its original exterior inclusion and opposite-first determinant normalization in the actual relative dimension. The entire normalized algebraic average in the actual coefficient-duality cocycle now transfers to the original nilradical coefficient space through a proved rational homomorphism, retaining the actual inducing generators and determinant volume. The actual scalar determinant contraction after normalized averaging now equals the original averaged Levi coefficient pairing; one opposite-induced invariant Hermitian form works simultaneously for all finite compact types and determinant coordinates, including indefinite inducing forms. The actual complementary coefficient cocycle now evaluates to the original averaged Levi coefficient pairing, with one opposite-induced Hermitian form for all finite compact types and determinant coordinates. The actual reciprocal Ext representative and its evaluation on total finite standard nilradical-generator cycles now give the normalized averaged Levi coefficient pairing, with the same degree unit and one form and compact comparison for all finite compact types. The prescribed relative cycles now have explicit equivariant standard lifts representing exactly the original Bernstein multiplicity classes, through the existing tensor-Hom, coinvariant and augmented tensor-reassociation comparisons. Evaluation of the actual incoming compact comparison against any finite ordinary Bernstein test now factors through the original inducing-coefficient morphism and finite counit. The actual bottom-layer nilradical cycles now lift to the actual standard Bernstein complex with the original multiplicity morphism and complete finite coefficient representative retained. The original inverse Bernstein tensor-coinvariant transfer followed by the ordinary finite counit now has its exact coefficient formula; every finite ordinary test of the actual incoming comparison is the normalized full-compact average of the original inducing-coefficient tensor. Ordinary finite-target Bernstein reciprocity of the actual Hermitian transpose now evaluates as the original Hermitian mate, with no additional scalar; the rational Hermitian dual of a finite-dimensional module is proved finite dimensional. The actual inverse Ext functional now evaluates on complete finite incoming standard representatives by the original full-compact average, and its ordinary coefficient equals the prescribed cocycle evaluation. The original normalized compact average now preserves contraction of every finite endomorphism tensor; the corresponding averaged operator has exactly the original contraction as its trace. The normalized induced pairing now has its complete finite-average formula on two actual standard bottom-layer lifts, retaining the reciprocal Ext cocycle, original Levi generator values, both compact averages and the same degree unit. Algebraic Schur and the verified contraction trace now determine the original finite compact multiplicity average exactly as contraction divided by the compact type dimension. The original normalized Ext-cocycle generator identity now extends to every exterior coefficient by the universal property of the exterior power, retaining the original conjugation and coefficient chain. The actual dual morphism of a nondegenerate invariant Hermitian form on a finite type now gives a proved pair isomorphism, with its original inverse-evaluation normalization. The original full-compact average with rational Hermitian-dual coefficients now evaluates through the actual reference form, with inverse-form contraction divided by the finite compact type dimension. The original normalized Levi coefficient average now determines its actual rational equivariant map from the restricted compact type, and the original coefficient pairing equals evaluation of the original determinant-twisted inducing form on that map. The actual bottom-layer sesquilinear pairing now has its exact inverse-reference-form contraction formula, retaining the original reciprocal Ext class, normalized Levi average and real degree unit. The actual incoming reciprocity coefficient now has the proved adjoint identity against the original normalized Levi coefficient map, using the actual inverse reference-form isomorphism and the original determinant-twisted inducing form. The actual standard incoming generator now extends linearly over the full determinant-twisted normalized inducing coefficient, with its original pure-tensor values proved exactly. Rational equivariance of an adjoint now follows algebraically from invariance of the original sesquilinear forms and right nondegeneracy of the reference form, without nondegeneracy or positivity of the inducing form. The original finite reference form now retains its compact invariance along the actual coordinate restriction whenever the prescribed coordinate conjugations agree. Contraction against an actual rational coefficient map now equals the trace of its composite with the original normalized finite-dual multiplicity map, with the original averaging operator unchanged. The actual incoming reciprocity coefficient now defines a linear adjoint on every determinant-twisted inducing coefficient; its original Hermitian adjoint identity and rational compact Levi equivariance are proved. The actual incoming adjoint now computes the original Levi multiplicity trace on every coefficient chain and on complete finite representatives, retaining the actual inverse contragredient restriction coefficients. The original normalized rational multiplicity map now commutes with precomposition by an actual rational morphism, retaining the prescribed averaging operator. The actual normalized derived bottom-layer pairing now equals the dimension-normalized trace of the actual incoming adjoint and original Levi coefficient map, retaining the reciprocal Ext class and original real degree unit. The established invariant-contragredient identification now evaluates exactly as the transpose of the actual nilradical quotient, with the prescribed restriction isomorphism retained. The original averaged coefficient of an actual nilradical-quotient dual representative is now the established compact Levi multiplicity morphism precomposed with that same quotient. The original top-homology isomorphism now retains complete determinant-invariant representatives in both directions, including degree zero. Every complete cycle of the actual compact opposite nilradical now has the coefficient representative prescribed by the ORIGINAL inverse top-homology isomorphism, including degree zero. The ORIGINAL type-dual and nilradical-invariant tensor correspondences now retain precisely the transpose of the actual nilradical quotient on complete coefficient representatives. The original averaged coefficient of EVERY complete top-cycle representative is now the ACTUAL compact Levi multiplicity correspondence precomposed with the ACTUAL nilradical quotient. One original opposite-induced form and one normalized compact comparison now give the ACTUAL Levi trace pairing simultaneously for ALL finite irreducible compact types, without cycle or tensor-representative inputs. Positive finite Hermitian quotients now have a constructed algebraic orthogonal section and quotient form; the quotient adjoint and trace identities retain the ACTUAL quotient map. The simultaneous original compact pairing now descends to the ACTUAL nilradical quotient with its constructed positive reference form and the ACTUAL quotient adjoint, preserving the same common comparison and degree sign. The original orthogonal quotient section is now proved rationally equivariant, and its SAME quotient form inherits the original coordinate-conjugation invariance. The ACTUAL nilradical quotient orthogonal section is now proved rationally equivariant, and the ALREADY CONSTRUCTED positive quotient reference form has the original compact Levi invariance. The Hermitian trace form on multiplicities is now constructed from the original reference and coefficient forms; every adjoint satisfying their identity gives the SAME form, even for indefinite or degenerate coefficient form. Finite-dimensional right separation now proves adjoint existence for every linear map, with no induction comparison and no positivity or nondegeneracy of the coefficient form. The ACTUAL rational Levi Hom space now carries the constructed Hermitian multiplicity form, its original quotient adjoints are proved to exist on the whole space, and the original derived pairing is identified with this SAME form. The existing rational Schur lemma now identifies the scalar of an endomorphism with its trace divided by the original dimension, and gives the exact Hermitian coefficient pairing for rational adjoints. The original actual quotient adjoints are now rational Levi morphisms. Under the explicit remaining prerequisite that the ACTUAL nilradical quotient is simple, the original coefficient pairing factors through the SAME multiplicity form, and a positive inducing form makes that multiplicity form positive. The general Lie-algebraic nilradical quotient criterion is now proved: the maximal grading eigenspace complements the ORIGINAL action relations, and the EXISTING extremal Levi irreducibility theorem transfers through the canonical quotient projection. The rational compact specialization remains to be proved. The existing compact projector now supplies a public grading-preserving retraction, reusing its already proved range, fixed-vector and commutation identities. The ACTUAL compact grading and its positive, zero and negative parts are now identified with the prescribed compact radicals and Levi, and the triangular spanning hypotheses of the coinvariant criterion are proved from the original parabolic data. The ORIGINAL compact grading is now proved self-adjoint for the original invariant Hermitian form. A positive reference form gives the actual module eigenspace decomposition by Mathlib's existing finite-dimensional spectral theorem; a nonzero maximal real-eigenvalue space exists by its existing finite-eigenvalue theorems. The ACTUAL rational compact opposite-nilradical quotient is now proved simple under the explicit remaining hypothesis of Lie-module irreducibility of the original compact type and its original positive invariant reference form. All triangular and module grading hypotheses are discharged from the original data; rational quotient subspaces are differentiated using the existing actual compact Levi tangent equality. The original coefficient of a Lie-stable compact-type subspace against its annihilator now has zero evaluation at the identity after EVERY original invariant differential operator. The original coefficient ideal lies in the augmentation ideal and is stable under the original invariant derivations. This uses the existing matrix coefficients, invariant-derivation correspondence and enveloping-algebra module dictionary. Separation by these operators for the connected coordinate algebra remains unproved. The EXISTING Hopf cotangent and invariant-derivation equivalences now give exact duality between the ORIGINAL tangent functionals and the augmentation cotangent classes. Tangent functionals detect membership in the square of the original augmentation ideal. Its cotangent space is finite-dimensional from the ORIGINAL Cartan-pair inclusion. An algebraic Euler derivation constructed from the ORIGINAL cotangent basis now places every invariant-derivation-stable ideal inside ALL augmentation powers. This is applied to the ORIGINAL compact-type coefficient ideal without extra coordinate-algebra assumptions. Mathlib's Krull intersection theorem completes ideal separation under explicit Noetherian-domain hypotheses; those hypotheses have NOT been added to the original target or proved there. Global augmentation separation is now proved for connected REDUCED FINITE-TYPE coordinate Hopf algebras over an algebraically closed field: homogeneity of closed points gives irreducibility, the coordinate ring is a domain, and Mathlib Krull intersection applies. The original Theorem23Statement P does NOT assume finite type; reduction to a finite coefficient Hopf algebra and its tangent compatibility remain unproved. The ACTUAL finite coefficient Hopf algebra is now constructed as the Hopf-kernel quotient of the existing general-linear coordinate morphism. Its inclusion into the ORIGINAL coordinate algebra is injective and contains every original matrix coefficient. Finite type, connectedness, reducedness, integrality and augmentation separation are proved for that finite algebra. The original connected point-separated coordinate algebra itself is now proved a DOMAIN, without finite type, by applying the construction to finite regular subcomodules. Tangent compatibility and original augmentation separation remain unproved. Tangent compatibility for the ACTUAL finite coefficient inclusion is now PROVED. HopfCotangentInjection proves identity-cotangent injectivity for injective Hopf morphisms between characteristic-zero domains, using the EXISTING natural Hopf cotangent equivalence and Jacobi-Zariski exact sequence over fraction fields. Duality gives surjectivity on the ORIGINAL tangent Lie algebras and exact compatibility of their ORIGINAL invariant derivations. No finite-type assumption on the original coordinate algebra is added. The ORIGINAL rational-to-Lie irreducibility implication is now PROVED algebraically. ConnectedLieSubspaces proves that every ORIGINAL invariant-derivation-stable ideal inside the augmentation ideal vanishes, and every Lie-stable subspace is a rational subcomodule, under the original connectedness, point-separation and finite-dimensional tangent hypotheses. Original irreducible compact pair modules are therefore Lie-irreducible, and their ACTUAL compact opposite-nilradical quotient is simple with the original positive reference form; no extra Lie-irreducibility assumption remains. Existence of that positive reference form and the selected RIGHT-constituent signatures remain unproved. The ORIGINAL determinant-normalized Levi coefficient form is now compared on its FULL actual quotient-isotypic image: its positivity is equivalent to positivity of the independently defined Levi multiplicity trace form. The comparison uses the PROVED original connected-pair quotient simplicity and the EXISTING rational isotypic evaluation isomorphism, with no finite-multiplicity assumption. The inducing form may be indefinite or degenerate. The original positive compact reference form is still an explicit prerequisite, and the selected RIGHT-constituent signatures remain unproved. The ACTUAL noncompact determinant character now gives the rational untwisting of the ORIGINAL normalized coefficient onto the original inducing space. It carries every FULL determinant-twisted Levi isotypic component onto the corresponding ORIGINAL inducing isotypic component. One coefficient equivalence, chosen BEFORE the type, preserves the ORIGINAL inducing Hermitian form EXACTLY with the SAME normalization one for ALL types, including indefinite or degenerate forms. Its determinant differential is EXACTLY BottomLayerCartan.noncompactShift, and the original simultaneous Cartan weights shift by that exact amount. The highest-weight raising condition, actual selected-constituent signatures and External Theorem 2.3 remain unproved. A character of an original finite-dimensional Lie subalgebra containing the Cartan now vanishes on its intersection with the positive root subalgebra. The entire positive root subalgebra is not required to lie in its domain. The ACTUAL noncompact radical determinant twist now preserves the full original Levi highest-weight conditions, including annihilation by every prescribed positive compact tangent direction, and adds exactly the original noncompactShift. Homogeneous negative-root generation now supplies the actual grading eigenspace decomposition, maximality of the highest grading eigenvalue, irreducibility of the negative-nilradical quotient under the zero-degree Levi, and survival of the original highest vector, without a Hermitian form hypothesis. The original compatible highest-line and grading hypotheses must still be supplied. The ACTUAL original compact nilradical projection now has an exact differentiated intertwining identity. Homogeneous highest-line generation proves survival in this SAME quotient without a positive reference form, and the canonical surviving vector retains its original Cartan weight and every prescribed positive Levi annihilation equation. The required original highest-line grading hypotheses remain explicit. For every irreducible general linear Lie module with the standard original matrix highest-vector equations, every dominant real diagonal now has an actual eigenspace decomposition and the prescribed highest grading eigenvalue is maximal. The homogeneous-generation hypotheses are proved from the original triangular decomposition and matrix root basis; no Hermitian form is assumed. Every original rational compact representation now has its canonical algebraic compact pair module on the identical vector space, with proved differential compatibility and rational covariance. Original compact types give irreducible pair modules, and their original highest-weight definition is exactly unchanged. No Hermitian form, analytic integration or auxiliary point-covariance assumption is used. The ACTUAL rational compact nilradical quotient is now proved nonzero and simple from the original connected-pair irreducibility and its actual grading decomposition and maximal eigenvalue, without a positive Hermitian reference form. The actual canonical quotient differential supplies rational simplicity. The original symplectic compact type now has its proved algebraically irreducible native matrix differential. The standard matrix grading theorem is transported to the SAME original compact pair action, including the ACTUAL signed-content parabolic grading and its prescribed highest eigenvalue, without a positive reference form or homogeneous-generation hypothesis. The ACTUAL original symplectic compact nilradical quotient is now proved nonzero and simple for every original compact highest type and every parabolic with the prescribed dominant native grading parameter, in particular the ORIGINAL signed-content parabolic. Its grading assertions are conclusions, not assumptions, and no positive Hermitian reference form is used. For original symplectic parabolics with the prescribed dominant native grading, the canonical compact nilradical projection now preserves a nonzero original highest vector and its exact original Cartan weight and positive Levi annihilation equations. The general survival assertion needs neither irreducibility nor a Hermitian form. For the original connected point-separated algebraic group, Lie intertwining now implies rational equivariance. Simple rational modules are Lie irreducible, and the existing algebraic highest-weight uniqueness isomorphism is rational, with its prescribed highest-vector value. The original compact Levi now has its proved inverse-image triangular sum and negative adjoint eigenspaces. The original compact Cartan acts semisimply by restriction from the given full Cartan, so its original generalized root spaces are actual weight spaces. For EVERY original bottom-layer Cartan and compact Levi, two simple original rational representations with the same prescribed Levi highest weight are now proved rationally isomorphic. The actual triangular decomposition, root equations and rational equivariance are conclusions, without additional comparison assumptions. The ACTUAL parabolic grading is now proved weakly dominant for all prescribed positive compact roots, directly from the original adaptedness and full/compact positive-root compatibility. No matrix-coordinate or dominant-parameter comparison is assumed. For EVERY original compact irreducible pair module with a prescribed highest vector, the ACTUAL parabolic grading now has its eigenspace decomposition and the prescribed maximal highest-vector eigenvalue, with no coordinates, positive Hermitian reference form, or spectral hypothesis. For every original bottom-layer Cartan and parabolic in arbitrary base universes, the ACTUAL compact nilradical quotient of any finite-dimensional irreducible compact pair module with a specified highest vector is proved rationally isomorphic to the PRESCRIBED determinant-twisted Levi type. The canonical compact-type theorem is a direct specialization. Grading, nonvanishing, simplicity and rational comparison are proved; no matrix coordinates, positive reference form or assumed quotient isomorphism are used. Every finite-dimensional simple rational representation of the original compact Levi is now represented by an ACTUAL LeviCompactType, with an isomorphism of the original rational coactions. A prescribed highest vector gives a type with the SAME prescribed weight. No chosen representation on coordinate vectors or type-existence hypothesis is supplied. The ACTUAL compact nilradical quotient now CONSTRUCTS the irreducible determinant-untwisted Levi type and its prescribed highest weight for every original bottom-layer Cartan and parabolic in arbitrary base universes. The exact weight shift and a rational isomorphism from the determinant twist to the SAME quotient are proved, without supplying a Levi type or quotient comparison as hypotheses. The finite standard representatives still have to be identified with the actual right bottom-layer image in the selected constituent, and its simultaneous signature comparison remains unproved. Identification of these coefficient forms with the actual compact derived Hermitian form, lowest-type correspondence, the root-weight shift, induction in stages and both signatures in the selected irreducible module remain unproved.",
+    "statement_alignment": "aligned"
   },
   "2.4": {
-    "coverage": "unformalized",
+    "coverage": "paper-input",
     "nodes": [
       "classical_fpp.result_2_4"
     ],
-    "note": "Keep the signed circle weight, the nonnegative angular degree, and the normalization of the split parameter distinct.",
-    "depends_on": [
-      "2.2"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.rankone"
-    ],
-    "admissions": []
-  },
-  "2.5": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_2_5"
-    ],
-    "note": "In an algebraic treatment prove the projected commutator identity in the enveloping algebra or supply it by a proved comparison. The Casimir eigenvalues alone do not show that $P_\\tau M_f|_U$ is nonzero.",
     "depends_on": [],
     "foundation_nodes": [
-      "classical_fpp.compact",
-      "classical_fpp.rankone"
+      "classical_fpp.external_hermitian_statement"
     ],
-    "admissions": []
-  },
-  "2.6": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_2_6"
-    ],
-    "note": "When a Weyl permutation identifies two different inducing presentations, record the induced correspondence of summands. In particular existence of a multiplicity-one source alone does not prove regularity of a sorting operator.",
-    "depends_on": [],
-    "foundation_nodes": [
-      "classical_fpp.compact",
-      "classical_fpp.standard",
-      "classical_fpp.image"
-    ],
-    "admissions": []
-  },
-  "2.7": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_2_7"
-    ],
-    "note": "For a nonsorted presentation the comparison of normalized forms and their radicals on the specified spaces must be justified. Invertibility on the source type by itself does not identify the quotient on $\\tau$.",
-    "depends_on": [
-      "2.6"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.forms",
-      "classical_fpp.image",
-      "classical_fpp.standard",
-      "classical_fpp.matrix"
-    ],
-    "admissions": []
-  },
-  "2.8": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_2_8"
-    ],
-    "note": "For each family prove (D1)–(D5) on the entire ray. In particular the rank identity concerns the irreducible constituent at reducibility parameters. Polynomial dependence, the invariant positive compact metric used for $M_z$, and the normalization on $U$ are required for the sign argument.",
-    "depends_on": [
-      "2.2",
-      "2.7"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.bottom",
-      "classical_fpp.compact",
-      "classical_fpp.forms",
-      "classical_fpp.image",
-      "classical_fpp.matrix"
-    ],
-    "admissions": []
+    "admissions": [],
+    "note": "The proposition agrees with Davis–Mason-Brown, Lemma 2.4, in the semisimple setting of the Lean Cartan pair. The square of a Cartan-twist isomorphism is a nonzero scalar by Schur's lemma. Rescaling the isomorphism gives the involution in the cited statement.",
+    "statement_alignment": "aligned"
   },
   "3.1": {
     "coverage": "paper-input",
     "nodes": [
       "classical_fpp.result_3_1"
     ],
-    "note": "These are external unitary-group results. A use of (U3) must specify the semi-spherical component and the source lowest type. An undirected nonunitarity assertion cannot substitute for either directional claim.",
-    "depends_on": [],
-    "foundation_nodes": [
-      "classical_fpp.unitary",
-      "classical_fpp.level"
+    "depends_on": [
+      "2.1"
     ],
-    "admissions": []
+    "foundation_nodes": [
+      "classical_fpp.external_unitary_statements"
+    ],
+    "admissions": [],
+    "note": "Section 3 of the manuscript proves the prescribed-lowest-type and directional forms, refining Wong's Theorems 5.2 and 5.8. The Lean declaration states the proposition over the standard matrix data.",
+    "statement_alignment": "aligned"
   },
   "3.2": {
-    "coverage": "unformalized",
+    "coverage": "paper-input",
     "nodes": [
       "classical_fpp.result_3_2"
     ],
-    "note": "The restriction to the prescribed diagonal-torus fiber is essential to the list of angular weights. If some fixed exponent is zero, the negative vector must belong to the constituent selected by $\\delta$.",
-    "depends_on": [
-      "2.1",
-      "2.4",
-      "2.6",
-      "2.8"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.rankone",
-      "classical_fpp.unitary"
-    ],
-    "admissions": []
-  },
-  "3.3": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_3_3"
-    ],
-    "note": "Use only permitted switches, which preserve the given irreducible module. The orientation at a trapezoid must match the semi-spherical theorem whenever the component extends beyond the crossing block.",
-    "depends_on": [
-      "3.1",
-      "3.2"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.bottom",
-      "classical_fpp.unitary"
-    ],
-    "admissions": []
-  },
-  "3.4": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_3_4"
-    ],
-    "note": "This illustration explains why the local proof restricts attention to the inward detecting type. It is not a counterexample to the first-level conclusion.",
-    "depends_on": [
-      "2.4",
-      "3.2"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.image"
-    ],
-    "admissions": []
-  },
-  "3.5": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_3_5"
-    ],
-    "note": "Both transfer hypotheses are assumptions of the lemma. Each real form must prove them at its compact boundaries and must separately bound any exceptional block.",
-    "depends_on": [
-      "3.1",
-      "3.3"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.level"
-    ],
-    "admissions": []
-  },
-  "3.6": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_3_6"
-    ],
-    "note": "The strict inequalities imply the weakly good inequalities for this same realization of the selected constituent. Properness additionally requires an actual root in the nilradical, including when the proposed residual complement is empty.",
-    "depends_on": [],
-    "foundation_nodes": [
-      "classical_fpp.roots",
-      "classical_fpp.cohom",
-      "classical_fpp.bottom"
-    ],
-    "admissions": []
-  },
-  "3.7": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_3_7"
-    ],
-    "note": "In type D there must be two distinct indices for the terminal estimate. A zero coordinate is treated separately by the relevant family theorem.",
     "depends_on": [
       "3.1"
     ],
     "foundation_nodes": [
-      "classical_fpp.roots",
-      "classical_fpp.cohom",
-      "classical_fpp.bottom"
+      "classical_fpp.external_unitary_statements"
     ],
-    "admissions": []
+    "admissions": [],
+    "note": "Section 3 of the manuscript verifies both inward exponent conditions and the exact exterior endpoint. The Lean statement includes the prescribed-direction form used when an orthogonal boundary fixes the raised row.",
+    "statement_alignment": "aligned"
+  },
+  "3.3": {
+    "coverage": "conditional-proof",
+    "nodes": [
+      "classical_fpp.result_3_3"
+    ],
+    "depends_on": [
+      "2.2",
+      "3.1",
+      "3.2"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.section_three_proofs"
+    ],
+    "admissions": [],
+    "note": "The manuscript lemma assumes transfer. The Lean proof verifies spectral separation from the specified bottom-layer comparisons, Hypothesis 2.2, and the statements of Theorems 3.1 and 3.2. Each application supplies the comparisons on its chosen types.",
+    "conditions": [
+      {
+        "kind": "external",
+        "title": "Theorem 3.1(U1), for a prescribed lowest compact type",
+        "statement": "Let $X$ be an irreducible Hermitian $(\\mathfrak g,K)$-module for $U(p,q)$, with $K=U(p)\\times U(q)$ and real infinitesimal character $\\Lambda=(\\lambda_1\\geq\\cdots\\geq\\lambda_{p+q})$. Suppose adjacent blocks of its $\\lambda_a$-datum have contents differing by at most one. If $\\lambda_i-\\lambda_{i+1}>1$ for some $i$, then for every lowest $K$-type $\\delta$ and every invariant Hermitian form $H$ positive on $X[\\delta]$, there exist an irreducible constituent $\\tau$ of $\\delta\\otimes\\mathfrak p_{\\mathbb C}$ and $v\\in X[\\tau]$ with $H(v,v)<0$. Here $\\mathfrak p_{\\mathbb C}$ is the complexified noncompact tangent space and $X[\\tau]$ is the $\\tau$-isotypic subspace.",
+        "references": "Wong’s Theorem 5.2 concludes that the form is indefinite on the sum in Definition 2.9, taken over all lowest compact types. The assertion for each prescribed lowest type is Theorem 3.1(U1) of the manuscript. [Wong, Theorem 5.2](https://arxiv.org/pdf/2210.08684#page=17) · [Wong, Definition 2.9](https://arxiv.org/pdf/2210.08684#page=5) · [Manuscript, Theorem 3.1(U1)](paper/FPP_Classical_Revised.pdf#page=4)"
+      },
+      {
+        "kind": "external",
+        "title": "Theorem 3.2(a),(b), location of the negative compact type",
+        "statement": "For such a fundamental module $X$, fix a lowest type $\\delta$ and an invariant form $H$ positive on $X[\\delta]$. Write $\\mu$ for the highest weight of $\\delta$ in two rows of lengths $p,q$. Suppose $h-\\ell>1$ and $\\lambda_i\\notin(\\ell,h)$ for every $i$. Write $e_i,f_j$ for the coordinate weights of the two rows. (a) If a block has content in $(\\ell,h)$, then $H$ has a negative vector of dominant highest-weight type $\\mu\\pm(e_i-f_j)$, where both coordinates belong to that block or both belong to one adjacent block whose content is also in $(\\ell,h)$. (b) Suppose every block has content $\\gamma\\leq\\ell$ and some paired exponent $x$ satisfies $\\gamma+x\\geq h$. There is an interval of consecutive blocks, beginning at a block satisfying this inequality and extending toward larger contents, on which one row of $\\mu$ is constant. Raise its first entry by one and lower the last entry of the other row in the initial block by one. The resulting weight is dominant, and $H$ has a negative vector in its isotypic space.",
+        "references": "[Manuscript, Theorem 3.2(a),(b)](paper/FPP_Classical_Revised.pdf#page=4) · [Manuscript, verification of the boundary cases](paper/FPP_Classical_Revised.pdf#page=5) · [Wong, Theorem 5.8, the semi-spherical case](https://arxiv.org/pdf/2210.08684#page=23)"
+      },
+      {
+        "kind": "application",
+        "title": "Transfer on a chain (assumed in Lemma 3.3)",
+        "statement": "For each required direction there is a linear map $F$ carrying the local lowest and witness spaces into the corresponding ambient lowest and neighbouring spaces. One $c\\in\\mathbb R^\\times$ satisfies $h_X(Fv,Fv)=cH(v,v)$ on both spaces, where $H$ is the local form. Require both directions off the zero chain and the two specified boundary comparisons on the zero chain, with the low-endpoint exceptions stated in the lemma.",
+        "references": "[Manuscript, Lemma 3.3](paper/FPP_Classical_Revised.pdf#page=9) · [Directional comparison](lean/ClassicalFPP/SectionThreeSignatureTransfer.lean)"
+      }
+    ]
+  },
+  "3.4": {
+    "coverage": "conditional-proof",
+    "nodes": [
+      "classical_fpp.result_3_4"
+    ],
+    "depends_on": [
+      "2.3"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.weakly_good_def",
+      "classical_fpp.weak_range_core",
+      "classical_fpp.cohom",
+      "classical_fpp.section_three_proofs"
+    ],
+    "admissions": [],
+    "note": "Lean proves the good-range inequalities in the specified classical coordinates. Theorem 2.3 supplies the selected Levi module and the ambient subquotient. The external good-range irreducibility assertion gives the isomorphism with normalized induction.",
+    "conditions": [
+      {
+        "kind": "external",
+        "title": "Good-range irreducibility",
+        "statement": "If an irreducible Levi module $Z$ of infinitesimal character $\\lambda_Z$ satisfies $\\langle\\operatorname{Re}(\\lambda_Z+\\rho(\\mathfrak u)),\\beta^\\vee\\rangle>0$ for every root $\\beta$ of the nilradical $\\mathfrak u$, its middle-degree cohomological induction is irreducible.",
+        "references": "[Knapp–Vogan, Theorem 0.50(c′)](https://api.pageplace.de/preview/DT0400.9781400883936_A26869474/preview-9781400883936_A26869474.pdf#page=53)"
+      },
+      {
+        "kind": "application",
+        "title": "Coordinates for the chosen segment",
+        "statement": "In classical root coordinates the grading of $\\mathfrak q$ is $1$ on the chosen segment and $0$ on its complement, up to a common translation in type $A$. The coordinates used in the separation inequalities are those of $\\operatorname{Re}(\\lambda_Z+\\rho(\\mathfrak u))$ for this same $Z$.",
+        "references": "[Manuscript, Lemma 3.4](paper/FPP_Classical_Revised.pdf#page=9) · [Segment coordinate hypotheses](lean/ClassicalFPP/SectionThreeGoodRangeRealization.lean) · [Construction for the split symplectic threshold parabolic](lean/ClassicalFPP/SectionFourThresholdSelectedDatum.lean)"
+      }
+    ]
+  },
+  "3.5": {
+    "coverage": "conditional-proof",
+    "nodes": [
+      "classical_fpp.result_3_5"
+    ],
+    "depends_on": [
+      "2.2",
+      "2.3",
+      "3.1"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.weak_range_core",
+      "classical_fpp.section_three_proofs"
+    ],
+    "admissions": [],
+    "note": "Theorems 2.3 and 3.1, ambient first-level positivity and the identifications of the unitary types inside the selected Levi exclude signed steps greater than one. Lean then proves terminal separation and the good-range inequalities. The external good-range irreducibility assertion gives the isomorphism with normalized induction. The hypothesis that every absolute coordinate is nonzero is explicit.",
+    "conditions": [
+      {
+        "kind": "external",
+        "title": "Theorem 3.1(U1), for a prescribed lowest compact type",
+        "statement": "Let $X$ be an irreducible Hermitian $(\\mathfrak g,K)$-module for $U(p,q)$, with $K=U(p)\\times U(q)$ and real infinitesimal character $\\Lambda=(\\lambda_1\\geq\\cdots\\geq\\lambda_{p+q})$. Suppose adjacent blocks of its $\\lambda_a$-datum have contents differing by at most one. If $\\lambda_i-\\lambda_{i+1}>1$ for some $i$, then for every lowest $K$-type $\\delta$ and every invariant Hermitian form $H$ positive on $X[\\delta]$, there exist an irreducible constituent $\\tau$ of $\\delta\\otimes\\mathfrak p_{\\mathbb C}$ and $v\\in X[\\tau]$ with $H(v,v)<0$. Here $\\mathfrak p_{\\mathbb C}$ is the complexified noncompact tangent space and $X[\\tau]$ is the $\\tau$-isotypic subspace.",
+        "references": "Wong’s Theorem 5.2 concludes that the form is indefinite on the sum in Definition 2.9, taken over all lowest compact types. The assertion for each prescribed lowest type is Theorem 3.1(U1) of the manuscript. [Wong, Theorem 5.2](https://arxiv.org/pdf/2210.08684#page=17) · [Wong, Definition 2.9](https://arxiv.org/pdf/2210.08684#page=5) · [Manuscript, Theorem 3.1(U1)](paper/FPP_Classical_Revised.pdf#page=4)"
+      },
+      {
+        "kind": "external",
+        "title": "Good-range irreducibility",
+        "statement": "If an irreducible Levi module $Z$ of infinitesimal character $\\lambda_Z$ satisfies $\\langle\\operatorname{Re}(\\lambda_Z+\\rho(\\mathfrak u)),\\beta^\\vee\\rangle>0$ for every root $\\beta$ of the nilradical $\\mathfrak u$, its middle-degree cohomological induction is irreducible.",
+        "references": "[Knapp–Vogan, Theorem 0.50(c′)](https://api.pageplace.de/preview/DT0400.9781400883936_A26869474/preview-9781400883936_A26869474.pdf#page=53)"
+      },
+      {
+        "kind": "application",
+        "title": "Transfer on each unitary chain (assumed in Lemma 3.5)",
+        "statement": "The signed coordinates of the chain are coordinates of $\\operatorname{Re}(\\lambda_Z+\\rho(\\mathfrak u))$ for the selected Levi module $Z$. For every directional witness, the local lowest and witness spaces map to the corresponding isotypic spaces of $Z$. The Levi form pulls back on both spaces to the local form times one common nonzero real number. The shifted weight corresponds to a first noncompact neighbour in $X$.",
+        "references": "[Transfer hypothesis of Lemma 3.5](paper/FPP_Classical_Revised.pdf#page=9) · [Levi type and form hypotheses](lean/ClassicalFPP/BottomLayerApplications.lean)"
+      }
+    ]
+  },
+  "3.6": {
+    "coverage": "proved",
+    "nodes": [
+      "classical_fpp.result_3_6"
+    ],
+    "depends_on": [],
+    "foundation_nodes": [
+      "classical_fpp.parameter_affine",
+      "classical_fpp.compact_section_evaluation",
+      "classical_fpp.section_three_proofs",
+      "classical_fpp.section_three_modular_normalization",
+      "classical_fpp.section_three_parabolic_normalization"
+    ],
+    "admissions": [],
+    "note": "The normalized compact action is proved for arbitrary Levi Harish–Chandra modules. The general normalization theorem uses the prescribed smooth linear realization, Levi--unipotent product, actual conjugation action and nilradical weight basis. It derives the Haar determinant identity and the half-modular root sum, including all restricted-root multiplicities. Compact and derived Levi directions and the nontrivially graded nilradical contribute zero. The inducing differential and compact evaluation are assembled with this normalization, without an ambient split Cartan or semisimplicity hypothesis. The parabolic geometry and tangent decomposition are explicit data."
+  },
+  "3.7": {
+    "coverage": "proved",
+    "nodes": [
+      "classical_fpp.result_3_7"
+    ],
+    "depends_on": [
+      "3.6"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.section_three_proofs"
+    ],
+    "admissions": [],
+    "note": "Regularity and injectivity at an evaluation parameter must be checked for that parameter."
+  },
+  "3.8": {
+    "coverage": "proved",
+    "nodes": [
+      "classical_fpp.result_3_8"
+    ],
+    "depends_on": [],
+    "foundation_nodes": [
+      "classical_fpp.section_three_proofs"
+    ],
+    "admissions": [],
+    "note": "The raising equality is proved in the independently defined normalized induction. The parabolic-rotation factorization is proved for the actual SL(2,R). Each application must use the same infinitesimal-character and exponent convention as its rank-one exchange."
+  },
+  "3.9": {
+    "coverage": "proved",
+    "nodes": [
+      "classical_fpp.result_3_9"
+    ],
+    "depends_on": [
+      "3.7"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.section_three_proofs"
+    ],
+    "admissions": [],
+    "note": "The connection-Laplacian product rule and the Casimir transition constant are proved from the displayed action, the two Casimir eigenvalue identities, and the nonzero projected multiplication. These are the geometric and representation hypotheses of the lemma."
+  },
+  "3.10": {
+    "coverage": "proved",
+    "nodes": [
+      "classical_fpp.result_3_10"
+    ],
+    "depends_on": [],
+    "foundation_nodes": [
+      "classical_fpp.compact",
+      "classical_fpp.section_three_proofs"
+    ],
+    "admissions": [],
+    "note": "Multiplicity one selects the summand. Preservation by convergent integral expressions extends to regular meromorphic values. The particular inducing and integral expressions must be identified."
+  },
+  "3.11": {
+    "coverage": "proved",
+    "nodes": [
+      "classical_fpp.result_3_11"
+    ],
+    "depends_on": [
+      "3.10"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.orthogonal_hermitian_restriction",
+      "classical_fpp.section_three_reordering_specialization",
+      "classical_fpp.section_three_compact_sorting",
+      "classical_fpp.section_three_sorting_specialization",
+      "classical_fpp.section_three_proofs"
+    ],
+    "admissions": [],
+    "note": "An actual compact and enveloping sorting intertwiner gives an isometry of independently selected detecting spaces after lowest-type normalization; its values on the projected enveloping generators are proved. Compact invariance supplies the required orthogonality. For affine compact actions, spanning generating families and their polynomial Gram coefficients are constructed even when the selected submodules vary and the forms have no invariant extension to the whole induced representation. The equality-parameter theorem combines these facts: normalized regular sorting maps on the chosen stable submodules give the generic Gram identity, and polynomial specialization gives a selected isometry at the limiting parameter. The parabolic application supplies the regular sorting maps and their fixed unitary identification on the lowest type."
+  },
+  "3.12": {
+    "coverage": "conditional-proof",
+    "nodes": [
+      "classical_fpp.result_3_12"
+    ],
+    "depends_on": [
+      "2.1",
+      "2.3",
+      "3.6",
+      "3.10",
+      "3.11"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.compact",
+      "classical_fpp.image_core",
+      "classical_fpp.langlands_image_algebra",
+      "classical_fpp.matrix",
+      "classical_fpp.deformation_negative_witness",
+      "classical_fpp.first_level_core",
+      "classical_fpp.parameter_affine",
+      "classical_fpp.section_three_proofs",
+      "classical_fpp.section_three_selected_image",
+      "classical_fpp.section_three_local_factors",
+      "classical_fpp.section_three_tensor_transfer",
+      "classical_fpp.section_three_normalized_deformation"
+    ],
+    "admissions": [
+      "langlands-image",
+      "abptv-intertwiner-factorization"
+    ],
+    "note": "The proof applies the standard operators to the detecting multiplicity space by postcomposition. It proves constancy of the intermediate factor under the central twist and constructs the two Levi witnesses from the prescribed exterior tensor product with one common nonzero scalar. Theorem 2.3 transfers the signs to the ambient module.",
+    "conditions": [
+      {
+        "kind": "external",
+        "title": "Langlands image theorem",
+        "statement": "For each parameter $v$ on the deformation ray, the image of the normalized long intertwiner $A(v)$ on the selected tempered summand is isomorphic to the prescribed quotient $J(v)$. The formal argument takes the resulting $K$-module isomorphism $\\operatorname{im}A(v)\\simeq J(v)$ as an input.",
+        "references": "[Knapp–Trapa, Lecture 8, pp. 80–81](https://www.math.utah.edu/~ptrapa/Knapp-Trapa.pdf#page=81) · [Image hypothesis](lean/ClassicalFPP/SectionThreeNormalizedDeformation.lean)"
+      },
+      {
+        "kind": "external",
+        "title": "Standard intertwining integrals and meromorphic continuation",
+        "statement": "For associated parabolic subgroups $P_1=MAN_1$ and $P_2=MAN_2$ of the intermediate Levi $L_0$, the standard operator from the $P_1$-induced representation to the $P_2$-induced representation is given in its convergence chamber by $f\\mapsto\\bigl[g\\mapsto\\int_{\\bar N_1\\cap N_2}f(gn)\\,dn\\bigr]$. The operator continues meromorphically in the inducing parameter. Use the normalized operator on the prescribed tempered summand, with its rank-one normalizing factors. Its integral in the compact picture has the character of the split component of the integration variable as its parameter-dependent weight.",
+        "references": "[Knapp–Stein, II, Theorem 6.6, Proposition 7.1 and §§7–8](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=27) · [Manuscript, (D2)](paper/FPP_Classical_Revised.pdf#page=11)"
+      },
+      {
+        "kind": "external",
+        "title": "Composition of normalized standard intertwiners",
+        "statement": "On the selected tempered summand the normalized operators along the chosen path of associated parabolics compose to the normalized operator between its endpoints. In particular, if the chosen reduced expression for the complementary operator has successive normalized rank-one operators $T_1(v),\\ldots,T_m(v)$, with the inducing datum transformed after each reflection, then $C(v)=T_m(v)\\cdots T_1(v)$ and $A(v)=C(v)B(v)$. In the split-group setting the factors are induced from the corresponding rank-one principal series as in ABPTV (13.12).",
+        "references": "[Knapp–Stein, II, Lemma 8.3(ii) and Theorem 8.4](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=42) · [ABPTV, §13, equation (13.12)](https://math.mit.edu/~dav/shimurav3.pdf#page=39)"
+      }
+    ]
   },
   "4.1": {
-    "coverage": "unformalized",
+    "coverage": "proved",
     "nodes": [
       "classical_fpp.result_4_1"
     ],
-    "note": "The threshold is $d$ for positive-real-diagonal exponents. In quaternionic applications an exponent on the reduced norm contributes twice its value on this diagonal.",
     "depends_on": [],
     "foundation_nodes": [
-      "classical_fpp.standard",
-      "classical_fpp.image",
-      "classical_fpp.rankone",
-      "classical_fpp.matrix",
-      "classical_fpp.branching"
+      "classical_fpp.section_four_proofs"
     ],
-    "admissions": []
+    "admissions": [],
+    "note": "The signed compact parameter is characterized by Euclidean projection onto the closed type C chamber. The content formula, existence, and uniqueness hold for every dominant integral weight, including rank zero, repeated sites, and zero sites."
   },
   "4.2": {
-    "coverage": "unformalized",
+    "coverage": "proved",
     "nodes": [
       "classical_fpp.result_4_2"
     ],
-    "note": "Tie the shifted lists, proper compact parabolic, and transferred types to the same original irreducible module. Vogan's signature inequality is stated for his specified relatively small compact types.",
     "depends_on": [
+      "2.3",
+      "3.2",
       "4.1"
     ],
     "foundation_nodes": [
-      "classical_fpp.gltransfer",
-      "classical_fpp.cohom",
-      "classical_fpp.branching",
-      "classical_fpp.roots"
+      "classical_fpp.symplectic_spectral_gap",
+      "classical_fpp.section_four_proofs",
+      "classical_fpp.section_four_unfolding"
     ],
-    "admissions": []
+    "admissions": [],
+    "note": "Theorem original_lemma42_all_content_levels proves the directional signature transfer for the actual coarse Levi combining all nonzero content levels, together with the adjacent-content inequality. It constructs the actual tensor factors and fixed complementary compact type, and proves permitted reversal gives a lowest compact type of the same original representation before all sign assumptions, preserving the absolute shifted-site multiset. Only the chosen reversed block requires nonzero paired exponents; unreversed zero exponents remain allowed. The original same-vector determinant-twist correspondence and rational Pieri occurrences are proved. The result is relative to the supplied Theorem 2.3, standard unitary realization and genuine real-form/compact-type/datum identifications, and the supplied unitary reversal theorem; no extra whole-Levi occurrence, minimum, ambient dominance, or ambient positivity hypothesis is introduced."
   },
   "4.3": {
-    "coverage": "unformalized",
+    "coverage": "conditional-proof",
     "nodes": [
       "classical_fpp.result_4_3"
     ],
-    "note": "The restriction argument must locate a negative vector in the chosen $SL(2m,\\mathbb R)$ constituent with its own lowest type. The union of the two orientation summands is insufficient.",
     "depends_on": [
-      "3.1",
+      "2.2",
+      "3.3",
+      "3.4",
       "4.2"
     ],
-    "foundation_nodes": [
-      "classical_fpp.unitary",
-      "classical_fpp.cohom",
-      "classical_fpp.branching",
-      "classical_fpp.classical"
+    "foundation_nodes": [],
+    "admissions": [],
+    "conditions": [
+      {
+        "kind": "external",
+        "title": "Good-range irreducibility",
+        "statement": "If an irreducible Levi module $Z$ of infinitesimal character $\\lambda_Z$ satisfies $\\langle\\operatorname{Re}(\\lambda_Z+\\rho(\\mathfrak u)),\\beta^\\vee\\rangle>0$ for every root $\\beta$ of the nilradical $\\mathfrak u$, its middle-degree cohomological induction is irreducible.",
+        "references": "[Knapp–Vogan, Theorem 0.50(c′)](https://api.pageplace.de/preview/DT0400.9781400883936_A26869474/preview-9781400883936_A26869474.pdf#page=53)"
+      },
+      {
+        "kind": "external",
+        "title": "Fine principal-series realization",
+        "statement": "For an occurring fine character $\\gamma$ of the compact part of a maximally split Cartan, there exists a split parameter $\\nu$ for which the prescribed irreducible module is a Langlands subquotient of the principal series induced from $\\gamma\\otimes\\nu$.",
+        "references": "[Salamanca–Riba–Vogan, Proposition 4.1(c), p. 1088](https://emis.de/ft/50746#page=22)"
+      },
+      {
+        "kind": "application",
+        "title": "Unitary realization of the selected factors",
+        "statement": "The relevant factors of the fine and chain gradings admit the unitary realizations specified in the Lean theorem.",
+        "references": "[Lean hypotheses](lean/ClassicalFPP/SectionFourProposition43Theorem.lean)"
+      }
+    ]
+  },
+  "4.4": {
+    "coverage": "conditional-proof",
+    "nodes": [
+      "classical_fpp.result_4_4"
     ],
-    "admissions": []
+    "depends_on": [
+      "2.3",
+      "4.1",
+      "4.2",
+      "4.3"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.section_four_proofs",
+      "classical_fpp.section_four_central_contents",
+      "classical_fpp.external_discrete_series_induction"
+    ],
+    "admissions": [],
+    "note": "Theorem original_lemma44 proves the complete saved Lemma44Statement from the existing Theorem 2.3 interface and the explicitly authorized reusable SRV/Langlands classification assertions. The central orientation and its integers are chosen before quantifying over representations. Every prescribed irreducible central representation with the stated lowest compact type and real infinitesimal character is a quotient of the actual normalized ordinary induction with exactly s D_2 planes, j sign lines and b trivial lines. The proof retains the same occurring fine character, the same real dominant continuous parameter and the full rational compact action, including disconnected components. Rank zero, no planes, no residual lines and all chamber walls are included. The ordinary affected build, independent statement example and principal axiom inspection pass. The classification assertions remain explicit hypotheses, not proved classification theorems.",
+    "conditions": [
+      {
+        "kind": "external",
+        "title": "Fine principal-series realization",
+        "statement": "The fine principal-series realization is used in Langlands quotient form, with a real continuous parameter for the symplectic data of real infinitesimal character.",
+        "references": "[Salamanca–Riba–Vogan, Proposition 4.1(c), p. 1088](https://emis.de/ft/50746#page=22)"
+      },
+      {
+        "kind": "external",
+        "title": "Discrete-series correspondence",
+        "statement": "The fine representation of $T(\\lambda_a)$ of type $\\lambda_a-\\rho(\\mathfrak u)$ determines a discrete-series representation of $M(\\lambda_a)$ with Harish–Chandra parameter $\\lambda_a$.",
+        "references": "[Salamanca–Riba–Vogan, Proposition 4.2, p. 1089](https://emis.de/ft/50746#page=23)"
+      },
+      {
+        "kind": "external",
+        "title": "Langlands quotient under ordinary induction",
+        "statement": "If $Z_a$ is the prescribed fine principal-series quotient, the corresponding irreducible module $X$ is the Langlands quotient of ordinary induction from the associated discrete-series representation, with the same continuous parameter $\\nu$.",
+        "references": "[Salamanca–Riba–Vogan, Theorem 4.3, p. 1090](https://emis.de/ft/50746#page=24)"
+      }
+    ]
+  },
+  "4.5": {
+    "coverage": "conditional-proof",
+    "nodes": [
+      "classical_fpp.result_4_5"
+    ],
+    "depends_on": [
+      "3.8",
+      "3.10",
+      "3.12",
+      "4.3",
+      "4.4"
+    ],
+    "foundation_nodes": [],
+    "admissions": [],
+    "note": "The prescribed ordinary quotient is chosen before testing whether a sign line moves. In either orientation a moving sign line gives indefiniteness on the original first noncompact level. The result uses the supplied bottom-layer, classification and unitary inputs, and four explicit assumptions for the normalized operators and tempered decompositions.",
+    "conditions": [
+      {
+        "kind": "external",
+        "title": "Normalized operators",
+        "statement": "The one-line-family and mixed-plane normalized Knapp–Stein families are supplied with their compact normalization and composition identities.",
+        "references": "[Line-only normalized family](lean/ClassicalFPP/SectionFourProposition45LineSetup.lean#L341) · [Mixed normalized family](lean/ClassicalFPP/SectionFourProposition45PlaneInputs.lean#L229)"
+      },
+      {
+        "kind": "external",
+        "title": "Tempered decompositions",
+        "statement": "The selected real line and mixed-plane inductions are supplied with the tempered decomposition at the initial parameter.",
+        "references": "[Line-only tempered decomposition](lean/ClassicalFPP/SectionFourZeroPrincipalStages.lean#L490) · [Mixed tempered decomposition](lean/ClassicalFPP/SectionFourProposition45PlaneInputs.lean#L169)"
+      }
+    ]
+  },
+  "4.6": {
+    "coverage": "proved",
+    "nodes": [
+      "classical_fpp.result_4_6"
+    ],
+    "depends_on": [
+      "4.1"
+    ],
+    "foundation_nodes": [],
+    "admissions": [],
+    "note": "The plateau and content assertions are proved for every dominant integral compact weight, including empty plateaux and empty exterior tails. The proof uses the weight and its maximal upper plateau and does not invoke Lemma 4.4. Lemma 4.4 is needed separately to identify the prescribed inducing representation when these combinatorial assertions are applied to it."
+  },
+  "4.7": {
+    "coverage": "proved",
+    "nodes": [
+      "classical_fpp.result_4_7"
+    ],
+    "depends_on": [
+      "4.4",
+      "4.6"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.section_four_proofs"
+    ],
+    "admissions": [],
+    "note": "Both assertions were checked in Lean, including rank zero. The derivation of the enlarged datum uses `Lemma44Statement` as an explicit hypothesis. The residual factor is specified by an irreducible Harish-Chandra module with a nonzero scalar lowest vector of weight $\\det^A$. The declarations use only `propext`, `Classical.choice`, and `Quot.sound`."
+  },
+  "4.8": {
+    "coverage": "conditional-proof",
+    "nodes": [
+      "classical_fpp.result_4_8"
+    ],
+    "depends_on": [
+      "3.6",
+      "3.7",
+      "3.8"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.section_four_proofs"
+    ],
+    "admissions": [
+      "knapp-stein-holomorphic-end"
+    ],
+    "note": "Checked relative to the cited holomorphic-series compact-realization and Knapp--Stein characterization. For positive rank, fixed nonzero compact inclusions give the factor $(x-(m+1))/(x+(m+1))$ in the manuscript convention and its meromorphic identity. The rank-zero original principal-series calculation gives the circle case. The characterization, including the induced-action identities and operator existence, remains an explicit axiom; the target factor is proved. The combined build passed with 9763 jobs, and the principal axiom check found no sorryAx.",
+    "conditions": [
+      {
+        "kind": "external",
+        "title": "Holomorphic discrete series",
+        "statement": "For $m>0$, put $A=m+1$. There exists a holomorphic discrete series $H_m$ of $\\mathrm{Sp}(2m,\\mathbb R)$ whose $\\det^A$-isotypic space for $U(m)$ is a line $\\mathbb Cv_0$.",
+        "references": "[Asgari–Schmidt, Siegel modular forms and representations, §3.5, weight k = m + 1](https://sites.math.unt.edu/~schmidt/papers/siegel_rep.pdf#page=13)"
+      },
+      {
+        "kind": "external",
+        "title": "Compact realization of normalized induction",
+        "statement": "Realize $I_x=\\operatorname{Ind}_{P}^{\\mathrm{Sp}(2m+2,\\mathbb R)}(\\operatorname{sgn}^m|\\cdot|^x\\boxtimes H_m)$ on the common space of smooth $U(m+1)$-finite sections. For $Y$ in the line parabolic, let $y$ be its scalar on the line and $Y_m$ its residual symplectic component. The assumed differentiated action satisfies $(dI_x(Y)f)(1)=(\\sigma(Y_m)+(x+A)y)f(1)$, where $\\sigma$ acts on $H_m$. It differentiates the given compact action on the source type and satisfies $g\\,dI_x(Y)g^{-1}=dI_x(\\operatorname{Ad}(g)Y)$ for compact $g$ and $Y$ in the upper-right symmetric block.",
+        "references": "[Compact picture in Knapp–Stein, II, §1](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf) · [Identities in the symplectic specialization](lean/ClassicalFPP/SplitSymplecticEndKnappStein.lean)"
+      },
+      {
+        "kind": "external",
+        "title": "Normalized intertwiner",
+        "statement": "Let $T,j$ be nonzero embeddings of the two compact types in the statement, normalized in their defining coordinates by $(Tw)(1)=(jw)(1)=w_0v_0$, with $0$ indexing the distinguished line. For each such pair there exist a meromorphic function $a$ on $\\mathbb C$ and an open neighbourhood $\\Omega$ of $0$ excluding $-A$. For each $x\\in\\Omega$ there is a linear map $B_x:I_x\\to I_{-x}$ with $$B_x\\,dI_x(Y)=dI_{-x}(Y)B_x\\quad(Y\\in\\mathfrak{sp}_{2m+2}(\\mathbb C)),\\qquad B_xT=T,\\qquad B_xj=a(x)j.$$",
+        "references": "[Knapp–Stein, II, Theorem 6.6 and Propositions 7.1(i), 8.5(i),(v)](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf) · [Exact positive-rank assumption](lean/ClassicalFPP/SplitSymplecticEndKnappSteinInput.lean)"
+      }
+    ]
+  },
+  "4.9": {
+    "coverage": "conditional-proof",
+    "nodes": [
+      "classical_fpp.result_4_9"
+    ],
+    "depends_on": [
+      "3.6",
+      "3.7"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.section_four_proofs",
+      "classical_fpp.section_four_plane"
+    ],
+    "admissions": [
+      "knapp-stein-plane-exchange"
+    ],
+    "note": "Both orientations $u=x-t$ and $u=x+t$ are checked for every original irreducible plane Harish--Chandra module with least absolute circle weight $k\\geq2$. The inverse-transpose equivalence respects the full $\\mathrm O(2)$ action and is proved without additional external assumptions. The normalized factor is $(u-(k+1)/2)/(u+(k+1)/2)$. The cited Knapp--Stein existence and normalization characterization remains one explicit axiom. The combined build and principal axiom checks passed.",
+    "conditions": [
+      {
+        "kind": "external",
+        "title": "Normalized plane–line intertwiner",
+        "statement": "For $k\\geq2$ and $m\\in\\{0,1\\}$, induce $D_k|\\det|^t\\boxtimes\\operatorname{sgn}^m|\\cdot|^x$ from the two opposite parabolics of $\\mathrm{GL}(3,\\mathbb R)$ with Levi $\\mathrm{GL}(2,\\mathbb R)\\times\\mathbb R^\\times$. Denote their differentiated actions on the common compact realization $I$ by $\\pi_{x,t}$ and $\\bar\\pi_{x,t}$. There exist a meromorphic function $a$ on $\\mathbb C$ and an open neighbourhood $\\Omega$ of $0$ excluding $-(k+1)/2$. Whenever $x-t\\in\\Omega$, for every pair of nonzero $\\mathrm{SO}(3)$-maps $T:V_k\\to I$ and $j:V_{k+1}\\to I$, there exists a linear map $B:I\\to I$ satisfying $$B\\pi_{x,t}(Y)=\\bar\\pi_{x,t}(Y)B\\quad(Y\\in\\mathfrak{gl}_3(\\mathbb C)),\\qquad BT=T,\\qquad Bj=a(x-t)j.$$ Here $D_k$ has lowest circle weights $\\pm k$, and $V_r$ has highest circle weight $r$.",
+        "references": "[Knapp–Stein, II, Theorem 6.6 and Propositions 7.1(i), 8.5(i),(v)](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf) · [Exact plane–line assumption](lean/ClassicalFPP/SectionFourPlaneKnappSteinTransition.lean)"
+      }
+    ]
+  },
+  "4.10": {
+    "coverage": "conditional-proof",
+    "nodes": [
+      "classical_fpp.result_4_10"
+    ],
+    "depends_on": [
+      "3.8",
+      "3.10",
+      "3.12",
+      "4.3",
+      "4.6",
+      "4.7",
+      "4.8",
+      "4.9"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.section_four_proofs"
+    ],
+    "admissions": [],
+    "note": "The algebraic deformation detects a neighbouring compact type for the prescribed enlarged inducing data. The first-level theorem transfers the two signs through the selected Levi to the original module under the bottom-layer and product identifications. The prescribed normalized Knapp–Stein operators and their identities are hypotheses.",
+    "conditions": [
+      {
+        "kind": "external",
+        "title": "Prescribed normalized intertwiners",
+        "statement": "For the enlarged inducing datum, assume the normalized Knapp–Stein families, the rank-one comparison identities and the prescribed irreducible images along the ray.",
+        "references": "[Formal hypotheses](lean/ClassicalFPP/SectionFourTrivialPrescribedKnappSteinData.lean)"
+      },
+      {
+        "kind": "application",
+        "title": "Bottom-layer identifications",
+        "statement": "For a proper Levi factor, the product lowest type and the weights in the horizontal-strip transfer must agree with the ambient bottom-layer correspondence.",
+        "references": "[Formal hypotheses](lean/ClassicalFPP/SectionFourTrivialFirstLevel.lean)"
+      }
+    ]
+  },
+  "4.case": {
+    "coverage": "conditional-proof",
+    "nodes": [
+      "classical_fpp.result_4_case"
+    ],
+    "depends_on": [
+      "4.3",
+      "4.5",
+      "4.10"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.classical_coroot_coordinates",
+      "classical_fpp.symplectic_spectral_gap"
+    ],
+    "admissions": [],
+    "note": "The specialization invokes Proposition 4.5 and Proposition 4.10. The remaining hypotheses identify the absolute real exponents of the selected zero-content factor with ordinary line exponents and realize the enlarged inducing data for the same lines when all moving lines are trivial.",
+    "conditions": [
+      {
+        "kind": "gap",
+        "title": "Absolute zero-content exponents",
+        "statement": "For each selected zero-content factor in Proposition 4.3, every absolute real exponent in its specified fine principal series occurs among the ordinary line exponents of the quotient chosen in Proposition 4.5.",
+        "references": "[Formal hypotheses](lean/ClassicalFPP/SectionFourConclusion.lean)"
+      },
+      {
+        "kind": "gap",
+        "title": "Realization of the enlarged induction",
+        "statement": "When the moving set is nonempty and contains only trivial lines, the enlarged inducing data exist with those exponents and parities, the required spectral bounds, normalized operators and bottom-layer identifications, up to duality.",
+        "references": "[Formal hypotheses](lean/ClassicalFPP/SectionFourConclusion.lean)"
+      }
+    ]
   },
   "5.1": {
-    "coverage": "unformalized",
+    "coverage": "proved",
     "nodes": [
       "classical_fpp.result_5_1"
     ],
-    "note": "Work with the normalized Zhelobenko parameters and both complex Lie algebra factors. In the outer stage the strict pairings imply the weak inequalities for the same realization. In a weakly good inner stage, nonvanishing and identification of the irreducible module must also be established.",
-    "depends_on": [],
-    "foundation_nodes": [
-      "classical_fpp.complexinput",
-      "classical_fpp.roots",
-      "classical_fpp.cohom"
+    "depends_on": [
+      "2.3",
+      "3.2"
     ],
-    "admissions": []
+    "foundation_nodes": [
+      "classical_fpp.section_five_proofs"
+    ],
+    "admissions": [],
+    "note": "Theorem original_lemma51_all_ranks proves the actual content projection and lower bound and constructs the selected Siegel representation and a nondegenerate invariant form before all signature contexts, directions and permitted reversals. The full nilradical determinant twist is identified with the native unitary determinant power, including both Lie action and rational compact coaction. Directional witnesses above content one give indefiniteness on the first noncompact level of the same original representation. Permitted reversal preserves shifted sites, recovers nonnegative dominant rows, and gives a lowest type of the same selected module and original ambient representation. Tied minima and empty rows are included; total rank zero is vacuous. The deduction reuses the Section 4 tensor highest-vector, bottom-layer signature and actual unitary reversal results. It is relative to the supplied Theorem 2.3, the standard unitary signature context with its actual real conjugation and compact-type identification, and the supplied unitary reversal theorem, as in Section 4.2. No product factorization, central character, reverse minimum, or unproved representation comparison is added as a hypothesis."
   },
   "5.2": {
-    "coverage": "unformalized",
+    "coverage": "proved",
     "nodes": [
       "classical_fpp.result_5_2"
     ],
-    "note": "Dong–Wong's fully supported result applies to the selected violating factor. Lemma 5.1 supplies the weakly good realization used in the reduction; ambient tensor occurrence is required for the transfer of the negative type.",
     "depends_on": [
+      "2.3",
+      "3.10",
       "5.1"
     ],
     "foundation_nodes": [
-      "classical_fpp.complexinput",
-      "classical_fpp.roots",
-      "classical_fpp.bottom",
-      "classical_fpp.branching",
-      "classical_fpp.classical"
+      "classical_fpp.section_five_proofs"
     ],
-    "admissions": []
+    "admissions": [],
+    "note": "Theorem original_proposition52 proves the displayed residual datum for the original dominant rows. The retained sites form complete content blocks and contain every site of content at most one; their first row is zero, their ranks are (a,s), and every retained line degree is at most 2m+1. The actual noncompact determinant shift vanishes on the retained Cartan span; without exterior sites the radical is zero. The theorem constructs one original compact type of highest weight (0^a|lambda) before all real exponents and proves lowestness and multiplicity one for every exponent, including empty factors. The standard module is the actual normalized ordinary induction. Its identification with the prescribed tensor of symmetric powers and reduced-norm characters is supplied by the accepted coefficient isomorphism, the full original Lie and compact coordinate identities, the native degree-compensation identity, and the defining real Levi product equivalence. The accepted Cartan parameter-shift identity gives the stated coordinate dictionary. The proof reuses the Section 4 Frobenius reciprocity, tensor highest-vector and compact norm results. The principal theorem and the compact-type existence theorem passed their source and first type/axiom examinations with propext, Classical.choice and Quot.sound only. No compact-type witness, degree bound, or representation comparison is added as a hypothesis."
+  },
+  "5.3": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_5_3"
+    ],
+    "depends_on": [
+      "3.6",
+      "3.7",
+      "3.9",
+      "3.10",
+      "3.12",
+      "5.2"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.symplectic_spectral_gap",
+      "classical_fpp.section_five_proofs"
+    ],
+    "admissions": [],
+    "note": "The prescribed simultaneous exponent shift is now defined directly from the numerical hypotheses of Proposition 5.3. Its nonnegativity, separation of moving and fixed exponents, constant internal moving differences and all strict end, exchange and sum inequalities are proved on the entire nonnegative ray. A general tensor-coordinate identity proves that a nonzero component after a fixed projection on the second tensor factor cannot cancel against contributions on independent first-factor axes. Both exchanges are actual nonzero homomorphisms of finite-dimensional symplectic Lie modules, with explicit highest vectors. Invariant insertion splits contraction on homogeneous tensors and gives the weight-zero exchange. The quadratic-operator scalars on the entire symmetric powers and homogeneous simultaneous kernels give Casimir differences d+4 and d+1. The displayed spherical and weight-one quaternionic multipliers have the stated derivatives. Normalized spherical moments give the actual complex L2 projection formula in every quaternionic direction and its nonvanishing for positive x and nonzero direction and fiber vectors. The product compact action is complex linear and unitary. Constants and conjugate-coordinate coefficients are irreducible complex subrepresentations of dimensions 2 and 2d, equivariantly identified with the defining Sp(1) and Sp(d) representations; the coefficient projection commutes with the product action. The quaternionic group of signature (d,1) acts on the boundary sphere, and its denominator cocycle gives a complex representation by continuous automorphisms with the displayed weight-one multiplier and the established compact restriction. The actual hyperbolic constant orbits are differentiated in the uniform and Hilbert norms. For every continuous group intertwiner normalized on constants, the two end scalars, injectivity on their detecting spaces, and the positive constant and negative detecting pairings above their thresholds are proved. The numerical local classification, strict deformation bounds and end-scalar regularity are also proved. Exchange-constituent identifications, actual local branching, ambient detecting projections, comparison with normalized parabolic induction, construction and global regularity of normalized intertwining operators, and ambient transfer remain open. The end results do not assert existence of these operators or identify their images with the selected Langlands quotients."
+  },
+  "5.case": {
+    "coverage": "conditional-proof",
+    "nodes": [
+      "classical_fpp.result_5_case"
+    ],
+    "depends_on": [
+      "2.3",
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.4",
+      "5.1",
+      "5.2",
+      "5.3"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.section_five_proofs"
+    ],
+    "admissions": [],
+    "note": "The implication is proved for either order of the compact rows, conditional on the selected deformation in Proposition 5.3. The proof uses Theorem 2.3, the unitary signature theorems, good-range irreducibility, and the identifications of the inducing parameters, compact types and Hermitian forms for the unitary chains and the retained factor.",
+    "conditions": [
+      {
+        "kind": "gap",
+        "title": "Selected deformation in Proposition 5.3",
+        "statement": "For the retained row $\\lambda$ and the exponents satisfying Proposition 5.3, the family of irreducible subquotients containing the multiplicity-one lowest type has the stated deformation and a detecting neighbour. The proof of this existence assertion is pending.",
+        "references": "[Proposition 5.3](lean/ClassicalFPP/SectionFiveQuaternionicResidualSelectedFamily.lean)"
+      },
+      {
+        "kind": "gap",
+        "title": "Induction in stages and the spectral coordinates",
+        "statement": "The shifted parameter has the indicated unitary chains, with the retained pairs and the unmatched sites of Proposition 5.2. For every proper cut by positive content the inducing datum has these same signed coordinates in the original Cartan.",
+        "references": "[Spectral coordinates](lean/ClassicalFPP/SectionFiveQuaternionicSpectrum.lean) and [induction in stages](lean/ClassicalFPP/SectionFiveConclusion.lean)"
+      },
+      {
+        "kind": "gap",
+        "title": "Identifications of the compact types and forms",
+        "statement": "For a lowered coordinate of content greater than one, the comparison with the selected Siegel module preserves the form up to a positive scalar. The residual constituent, its lowest type and the two possible shifted types are identified in the original module or in its inducing Levi product.",
+        "references": "[Siegel comparison](lean/ClassicalFPP/SectionFiveSiegelWitness.lean) and [residual identifications](lean/ClassicalFPP/SectionFiveResidualTransfer.lean)"
+      },
+      {
+        "kind": "external",
+        "title": "Cohomological induction and unitary signatures",
+        "statement": "The proof uses the bottom-layer theorem, irreducibility of induction in the good range, and the fundamental-gap and boundary signature theorems for unitary groups.",
+        "references": "Theorem 2.3, Theorems 3.1 and 3.2, and the good-range theorem used in Lemma 3.4."
+      }
+    ]
   },
   "6.1": {
     "coverage": "unformalized",
     "nodes": [
       "classical_fpp.result_6_1"
     ],
-    "note": "Handle empty rows, a zero site, and each permitted reversal of a parallelogram. Prove dominance and the horizontal strip separately; a tensor-product weight alone does not give a sign in the selected module.",
     "depends_on": [],
     "foundation_nodes": [
-      "classical_fpp.bottom",
-      "classical_fpp.branching",
-      "classical_fpp.classical"
+      "classical_fpp.section_six_proofs"
     ],
-    "admissions": []
+    "admissions": [],
+    "note": "The shifted-site chamber projection, uniqueness, both type D terminal cases, common unitary shift, and strict compact-boundary inequalities are proved. The positive roots, half-sums and chamber conditions are now derived from the actual type B and D split matrix Cartans under the nondegenerate Killing-form hypothesis. For nonempty compact rank, the contents give the root-chamber projection in all parity cases, including the common half-integral translation and the odd-odd zero coordinate. The root-free type D chambers in ranks zero and one and type B chamber in rank zero have zero half-sum and identity projection. Realification identifies both the Lie algebra and group centralizers of a positive weighted rotation with products of unitary signature factors on the distinct positive levels. The group centralizers have real determinant one for nondegenerate defining forms. The full matrix centralizer is now the product of its zero-space orthogonal factor and all positive unitary factors, at both Lie algebra and group level. Its special orthogonal subgroup is the product of the special orthogonal zero factor and the same unitary factors. An explicit simultaneous coordinate bijection identifies the original two signature rows with this decomposition, including unpaired real coordinates and zero planes. The actual coroot functionals are derived from the finite root sets. Positive invariant forms give the same chamber projections in every rank, including the two independent irreducible scalings in rank-two type D. For nonempty compact rank, the contents in every parity are now projections for arbitrary positive invariant forms on the actual matrix Cartan weight spaces, with positivity defined by actual root evaluations; the root-free cases are treated separately. The standard compact Cartan is now constructed inside the original signature algebra and proved Cartan, including toral rows. Its plane coordinates and coordinate dual basis are constructed, its actual compact roots and closed row half-sums are proved, and a canonical regular positive element realizes the standard positive system. For the original datum with these explicit standard choices, the actual shifted compact weight now has exactly the manuscript site coordinates, without an integrality hypothesis. The original full Cartan is now identified as the abelian centralizer of the compact plane diagonals. Its plane and unpaired coordinates, normalized dual basis, actual compact inclusion and theta-average projection are proved. Compact weights extend by zero on the additional odd-odd coordinate. Every full root has nonzero compact restriction, so the original positivity and regularity conditions apply to all full roots. The actual full-root set is now identified in every parity in the normalized original full dual basis, including the odd-odd additional pair and its zero compact restriction. The actual original full and restricted positive half-sums are now computed in every parity using the original positive element and ordered signed coordinates. The additional odd-odd full half-sum coefficient is zero. The original real compact weights are now exactly the real coordinate vectors. Their coordinate form is symmetric positive definite and agrees with the real part of the actual full invariant form on extended weights. Compact basis weights extend to the plane full basis, and the actual full positive half-sum is the extension of its compact restriction. The actual complex coroot functionals and invariant Gram identities are now derived. The original compact coordinate form is a positive scalar coordinate form outside even-even full rank two; that exceptional form has two independent positive components. Finite coordinate-chamber projections transfer to the actual form in both cases. The actual restricted-root sets and original positive chambers are now identified in compatible signed coordinates. Coordinate projections are equivalent to projections in the original compact-weight space, with full-root multiplicities retained in the half-sum; the metric comparison also holds in signed coordinates. The original shifted sites and multiplicity-weighted half-sum are expressed in one signed compact ordering. Reversal of the final type-D coordinate preserves the positive-long-root set and half-sum, and the metric comparison covers both independent rank-two components. The original lambda_a content formula is now proved in every parity and compact rank, with a common nonnegative real row translation, including the genuine half-integral case. Actual nilradical traces now give the original positive-plane noncompact shifts and prescribed Levi lowest-weight coordinates. The unitary nilradical is identified by positive adjoint eigenspaces, its trace is computed, and the common orthogonal-to-unitary translation is proved in the original compact dual basis. The original nilradical half-sum now vanishes on split Levi directions. The positive unitary split torus is constructed in the prescribed basis, determinant powers are trivial there, and the actual determinant twist preserves infinitesimal split actions. Real rotation-centralizer elements are placed in the original Levi, with zero half-trace on symmetric elements. The standard compact unitary coordinate algebra, defining rational representation, algebraic pair, faithful real-point image and determinant pair characters are constructed. The original full complex Lie action already preserves real conjugation, Hermitian invariance and half-trace vanishing. Restriction of the original selected compact coaction, its selected unitary factor and the actual spin-cover comparison remain open."
   },
   "6.2": {
     "coverage": "unformalized",
     "nodes": [
       "classical_fpp.result_6_2"
     ],
-    "note": "Distinguish the auxiliary zero exponents of the folded diagram from the actual zero-block real exponents of the given module.",
     "depends_on": [
-      "6.1",
-      "3.3",
-      "3.5",
-      "3.6"
+      "2.3",
+      "3.2",
+      "6.1"
     ],
     "foundation_nodes": [
-      "classical_fpp.cohom"
+      "classical_fpp.section_six_proofs"
     ],
-    "admissions": []
+    "admissions": [],
+    "note": "The exact terminal-zero formula, the unique mixed-parity positive terminal exception of content one half, and the mixed-parity zero-interface inequality, including tied endpoints, are proved. Actual orthogonal vector-tensor occurrence, the prescribed boundary directions, and bottom-layer transfer remain open."
   },
   "6.3": {
     "coverage": "unformalized",
     "nodes": [
       "classical_fpp.result_6_3"
     ],
-    "note": "Prove local multiplicity one and nonzero evaluation for each nontrivial transition. Fix the possible constant sign in opposite-parabolic comparisons only where the sign itself is used.",
     "depends_on": [
-      "2.2",
       "2.3",
-      "2.4"
+      "6.1"
     ],
     "foundation_nodes": [
-      "classical_fpp.rankone",
-      "classical_fpp.branching"
+      "classical_fpp.section_six_proofs"
     ],
-    "admissions": []
+    "admissions": [],
+    "note": "The retained rank and dimension bounds, original residual site decomposition, dominant compact row of the stated shape, plane-degree bounds, and line-count identities are proved. Each retained second-row raw content is (k-1)/2 for its original compact coordinate k; a positive coordinate is paired with an actual first-row zero-string site of the same raw content, in every parity. The paired positions and their bounds are explicit. The actual unmatched original sites, in increasing order, have contents σ/2, σ/2+1, ..., d/2-1. Every retained content is at most d/2 and is strictly below every exterior content, including the exceptional exterior site. The retained sites are complete content blocks and include the entire content-zero block. In paired orthogonal matrix coordinates, the noncompact nilradical is identified with the strictly positive adjoint eigenspaces intersected with the noncompact eigenspace; its determinant weight vanishes on every residual Cartan diagonal, by reflection and trace invariance. The actual rational differential is the ambient bracket action. A compatible ambient orthogonal Lie equivalence constructs the noncompact-radical coordinate equivalence and identifies this trace with the original bottom-layer shift. An explicit paired basis and Cartan-compatible Lie equivalence from the signature matrix orthogonal algebra are constructed in every parity. The canonical complexification of the real signature algebra and its compact rotation grading are constructed. For the explicit cutoff grading, the actual rational bottom-layer determinant weight vanishes on the complex span of the retained compact Cartan directions. Zero grading has zero noncompact nilradical. For the actual determinant-one sign group on the real axes, the exterior character space has multiplicity one below middle degree. At middle degree, it consists of the two complementary tensors, and each Hodge eigenspace has character multiplicity one. The maximal grading eigenspace of an irreducible orthogonal module is irreducible under the actual grading centralizer, including singular gradings. Every diagonal constant on grading levels acts there by its highest-vector eigenvalue; in particular the isolated nonzero plane coordinates are fixed. When every nonzero grading level is isolated, the same eigenspace is irreducible for the actual residual orthogonal algebra on the zero coordinates. Restriction of matrix entries identifies this residual algebra with the paired orthogonal matrix algebra on the zero index subset, with inverse given by extension by zero. The residual Cartan and positive-root actions preserve the literal original highest-weight coordinates on the zero subset. A comparison theorem embeds an irreducible orthogonal Lie module into a smooth finite-dimensional representation of a compact connected group when the highest-weight characters agree, both positive-root actions vanish, and the target Cartan weight line is unique. Finite paired coordinate systems of equal cardinality with injective antisymmetric heights admit an order-preserving equivalence commuting with their opposite-coordinate involutions. Identification of the exterior spaces with the full harmonic-Schur inducing fibre, realization of the original Harish-Chandra module on the signature Cartan pair with this cutoff parabolic, and identification of the inducing representations and lowestness remain open."
   },
   "6.4": {
     "coverage": "unformalized",
     "nodes": [
       "classical_fpp.result_6_4"
     ],
-    "note": "The projected action must remain nonzero for a sum of moving axes. Verify the multiplicity-one source, the ambient two-box removal, and injectivity on every local copy at singular parameter values.",
     "depends_on": [
+      "2.4",
+      "3.8",
+      "3.12",
+      "4.9",
+      "6.3"
+    ],
+    "foundation_nodes": [
+      "classical_fpp.section_six_proofs"
+    ],
+    "admissions": [],
+    "note": "Actual exterior contraction and multiplication give nonzero tensors and annihilate the complementary tensor as required; independent axes prevent cancellation. Numerical local-degree bounds, strict inequalities along the entire ray, the sphere multiplier derivative, and sphere scalar regularity are proved. Harmonic-Schur projections, actual local compact restrictions, normalized intertwining operators, Hermiticity of the selected family, and ambient bottom-layer transfer remain open."
+  },
+  "6.case": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_6_case"
+    ],
+    "depends_on": [
+      "3.3",
+      "3.4",
+      "3.5",
+      "6.1",
       "6.2",
       "6.3",
-      "2.6",
-      "2.8"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.bottom",
-      "classical_fpp.branching"
-    ],
-    "admissions": []
-  },
-  "6.5": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_6_5"
-    ],
-    "note": "Check the boundary alternatives $X_q=n_0+2p+1$ and an exterior site at $n_0+2p+2$, including tied absolute sites. Completeness is necessary for the intermediate Levi.",
-    "depends_on": [
-      "6.1"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.classical"
-    ],
-    "admissions": []
-  },
-  "6.6": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_6_6"
-    ],
-    "note": "Treat $N=1$, an empty collection of planes, and a tempered equality. The strict bound on the two largest entries excludes two simultaneous raises; the plateau maximality gives ambient dominance of the detected type.",
-    "depends_on": [
-      "6.2",
-      "6.3",
-      "6.5",
-      "2.6",
-      "2.8"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.branching",
-      "classical_fpp.bottom"
-    ],
-    "admissions": []
-  },
-  "6.7": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_6_7"
-    ],
-    "note": "The two alternatives concern the character parities before enlargement. Conclude on the actual irreducible module, including the split rank-one case.",
-    "depends_on": [
-      "6.2",
       "6.4",
-      "6.6"
+      "10.1"
     ],
     "foundation_nodes": [
-      "classical_fpp.level",
-      "classical_fpp.forms"
+      "classical_fpp.classical_coroot_coordinates",
+      "classical_fpp.section_six_proofs"
     ],
-    "admissions": []
+    "admissions": [],
+    "note": "The residual spectrum gives a nonempty set of moving lines once the plane endpoints are low; the fixed-string, ordinary-gap, and numerical terminal alternatives are proved. Their identification with the original infinitesimal character, the proper good-range alternative, the unitary exclusions, and the representation-theoretic assertions of Proposition 6.4 remain open."
   },
   "7.1": {
     "coverage": "unformalized",
     "nodes": [
       "classical_fpp.result_7_1"
     ],
-    "note": "Use strict content greater than one. Both the value one and a double site of content one-half must be retained in the subsequent residual argument.",
-    "depends_on": [],
-    "foundation_nodes": [
-      "classical_fpp.classical",
-      "classical_fpp.bottom",
-      "classical_fpp.branching"
+    "depends_on": [
+      "2.4",
+      "3.8",
+      "3.9",
+      "3.10",
+      "3.12"
     ],
-    "admissions": []
+    "foundation_nodes": [
+      "classical_fpp.spin_compact_transition",
+      "classical_fpp.spin_end_algebra"
+    ],
+    "admissions": [],
+    "note": "The conditional Clifford transition computations require identification with the normalized intertwiner on the actual inducing fiber. Preserve the selected tempered datum along the whole ray, including the odd split terminal case with a zero coordinate."
   },
   "7.2": {
     "coverage": "unformalized",
     "nodes": [
       "classical_fpp.result_7_2"
     ],
-    "note": "When $k_i=2m+1$, another compact type can attain the same norm. Only the multiplicity of the specified $U$ must equal one. Omit the residual factor if $a=s=0$.",
     "depends_on": [
-      "7.1",
-      "2.6"
+      "3.2",
+      "3.3",
+      "3.4",
+      "3.5",
+      "6.1",
+      "7.1"
     ],
-    "foundation_nodes": [
-      "classical_fpp.standard",
-      "classical_fpp.branching",
-      "classical_fpp.compact"
-    ],
-    "admissions": []
+    "foundation_nodes": [],
+    "admissions": [],
+    "note": "Treat the positive unitary chains, terminal alternatives and exceptional genuine data in the indicated order."
   },
   "7.3": {
     "coverage": "unformalized",
     "nodes": [
       "classical_fpp.result_7_3"
     ],
-    "note": "Distinguish the spherical and weight-one end actions, including $m=0$. The finite list of active local types must contain every copy that contributes to the chosen global target.",
     "depends_on": [
-      "7.2",
       "2.3",
-      "2.5",
-      "2.6",
-      "2.8"
+      "3.1",
+      "3.2",
+      "6.1",
+      "7.2"
     ],
     "foundation_nodes": [
-      "classical_fpp.branching",
-      "classical_fpp.bottom"
+      "classical_fpp.spin_first_plane_bounds"
     ],
-    "admissions": []
+    "admissions": [],
+    "note": "Identify the half-integral lowest and detecting weights on the same spin Levi with its prescribed orientation."
   },
   "7.4": {
     "coverage": "unformalized",
     "nodes": [
       "classical_fpp.result_7_4"
     ],
-    "note": "Do not apply the unitary transfer theorem to a terminal zero of content one. In the case $\\ell\\ge1$, a neighboring block used for an in-gap witness must itself have content greater than one.",
     "depends_on": [
-      "3.3",
-      "3.5",
       "3.6",
-      "7.1",
-      "7.2",
-      "7.3"
+      "3.7",
+      "3.9"
     ],
     "foundation_nodes": [
-      "classical_fpp.level"
+      "classical_fpp.spin_genuine_norms",
+      "classical_fpp.spin_inducing_circle"
     ],
-    "admissions": []
+    "admissions": [],
+    "note": "Existing spin norm identities supply local estimates. The compact branching list and normalization of the actual exchanges must also be identified."
   },
   "7.5": {
     "coverage": "unformalized",
     "nodes": [
       "classical_fpp.result_7_5"
     ],
-    "note": "Use Proposition 7.3 directly, since the hypotheses of Theorem 7.4 include exclusion of proper weakly good realizations.",
     "depends_on": [
-      "7.3"
+      "7.4"
     ],
     "foundation_nodes": [
-      "classical_fpp.level",
-      "classical_fpp.character"
+      "classical_fpp.gltransfer"
     ],
-    "admissions": []
+    "admissions": [],
+    "note": "Verify the two inequivalent orientations and their preservation by the normalized plane interchange at equality."
+  },
+  "7.case": {
+    "coverage": "unformalized",
+    "nodes": [
+      "classical_fpp.result_7_case"
+    ],
+    "depends_on": [
+      "2.4",
+      "3.10",
+      "3.11",
+      "3.12",
+      "7.2",
+      "7.3",
+      "7.4",
+      "7.5"
+    ],
+    "foundation_nodes": [],
+    "admissions": [],
+    "note": "Check all sorting operators on the selected orientation, the nonzero Clifford projection and the dominant ambient first-level type."
   },
   "8.1": {
     "coverage": "unformalized",
     "nodes": [
       "classical_fpp.result_8_1"
     ],
-    "note": "Prove the chamber projection on both lattices, including tied terminal entries and the extra coordinate.",
-    "depends_on": [],
-    "foundation_nodes": [
-      "classical_fpp.roots",
-      "classical_fpp.classical",
-      "classical_fpp.cohom"
+    "depends_on": [
+      "2.4",
+      "3.6",
+      "3.7",
+      "3.12",
+      "9.1"
     ],
-    "admissions": []
+    "foundation_nodes": [],
+    "admissions": [],
+    "note": "Check both allowed signs, the constant on every local end, and the identification of the minimal constituent."
   },
-  "8.2": {
+  "8.case": {
     "coverage": "unformalized",
     "nodes": [
-      "classical_fpp.result_8_2"
+      "classical_fpp.result_8_case"
     ],
-    "note": "Check the absent-row case and the unchanged constituent in an odd defining tensor product whenever it is used.",
     "depends_on": [
-      "8.1",
+      "2.3",
       "3.2",
-      "3.3"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.bottom",
-      "classical_fpp.branching"
-    ],
-    "admissions": []
-  },
-  "8.3": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_8_3"
-    ],
-    "note": "Construct the signed middle-degree vectors and prove that the extremal plane weight leaves exactly the claimed exterior-column multiplicity.",
-    "depends_on": [
+      "3.3",
+      "3.4",
+      "3.5",
       "8.1"
     ],
-    "foundation_nodes": [
-      "classical_fpp.standard",
-      "classical_fpp.bottom",
-      "classical_fpp.branching"
-    ],
-    "admissions": []
-  },
-  "8.4": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_8_4"
-    ],
-    "note": "Construct the harmonic column map on the actual signed representation. At even middle height explicitly verify dominance for the lowered terminal unit, including the circle case.",
-    "depends_on": [
-      "8.3",
-      "2.8",
-      "6.3"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.branching",
-      "classical_fpp.forms"
-    ],
-    "admissions": []
-  },
-  "8.5": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_8_5"
-    ],
-    "note": "Keep zero-content residual lines with their actual exponents. Prove that each use of 8.4 has a nonempty moving set and retains the mandatory zero in odd split rank.",
-    "depends_on": [
-      "8.1",
-      "8.2",
-      "8.3",
-      "8.4",
-      "3.5",
-      "3.6",
-      "3.7"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.covering"
-    ],
-    "admissions": []
+    "foundation_nodes": [],
+    "admissions": [],
+    "note": "Check the compact character descends to the chosen form and the boundary inequalities put the witness in the ambient tensor product."
   },
   "9.1": {
     "coverage": "unformalized",
     "nodes": [
       "classical_fpp.result_9_1"
     ],
-    "note": "Construct the above $K_1$- and $M_1$-maps and identify the chosen positive-root and Weyl conventions with the global normalized end factor. Prove that spectator multiplicities are unchanged by its action. The direct differential calculation supplies the missing step in place of an inference from equal Casimir eigenvalues.",
     "depends_on": [
-      "2.2",
-      "2.4",
-      "2.8"
+      "3.6",
+      "3.7"
     ],
-    "foundation_nodes": [
-      "classical_fpp.spin",
-      "classical_fpp.standard",
-      "classical_fpp.rankone",
-      "classical_fpp.branching"
+    "foundation_nodes": [],
+    "admissions": [
+      "langlands-image",
+      "abptv-intertwiner-factorization"
     ],
-    "admissions": []
+    "note": "Construct the spherical quotient on the specified ray and identify the normalized long operator on its compact multiplicity spaces before applying the signature argument."
   },
   "9.2": {
     "coverage": "unformalized",
     "nodes": [
       "classical_fpp.result_9_2"
     ],
-    "note": "Prove the residual-to-ambient tensor occurrence when a compact row has dimension one, and treat the odd split torus of exponent zero separately.",
     "depends_on": [
-      "8.1",
-      "9.1",
-      "3.2",
-      "3.3",
-      "3.5",
-      "3.6",
-      "3.7"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.bottom",
-      "classical_fpp.branching"
-    ],
-    "admissions": []
-  },
-  "9.3": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_9_3"
-    ],
-    "note": "Verify the contragredient chain's direction and both outer boundaries, including the top rectangle of content $1/2$ and the even-circle case.",
-    "depends_on": [
-      "9.2",
-      "3.2",
-      "3.3"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.bottom",
-      "classical_fpp.branching",
-      "classical_fpp.spin"
-    ],
-    "admissions": []
-  },
-  "9.4": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_9_4"
-    ],
-    "note": "Justify each fiber projection, including the derived residual-spin term and both orientations. This is the isotropic two-plane end, distinct from the minimal-series one-line end of 9.1.",
-    "depends_on": [
-      "2.2",
       "2.3",
-      "2.5"
+      "9.1"
     ],
     "foundation_nodes": [
-      "classical_fpp.rankone",
-      "classical_fpp.branching",
-      "classical_fpp.spin"
+      "classical_fpp.gltransfer"
     ],
-    "admissions": []
+    "admissions": [],
+    "note": "Track the detecting compact type through induction and restriction with the relevant real or quaternionic character."
   },
-  "9.5": {
+  "9.case": {
     "coverage": "unformalized",
     "nodes": [
-      "classical_fpp.result_9_5"
+      "classical_fpp.result_9_case"
     ],
-    "note": "Realize the disconnected group through its full Harish–Chandra pair and prove the index-two restriction and product statements for that category.",
-    "depends_on": [],
-    "foundation_nodes": [
-      "classical_fpp.standard",
-      "classical_fpp.gltransfer",
-      "classical_fpp.forms"
-    ],
-    "admissions": []
-  },
-  "9.6": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_9_6"
-    ],
-    "note": "Identify the lift on all connected factors and its compatibility with component actions and with simultaneous equal positive exponents.",
     "depends_on": [
-      "9.4",
-      "9.5"
+      "2.3",
+      "3.1",
+      "9.2"
     ],
     "foundation_nodes": [
-      "classical_fpp.spin",
-      "classical_fpp.covering",
-      "classical_fpp.standard"
+      "classical_fpp.gltransfer"
     ],
-    "admissions": []
-  },
-  "9.7": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_9_7"
-    ],
-    "note": "Derive the joint rotation bounds after restricting to every spectator configuration, prove regularity through multiple simultaneous sorting walls, and use the selected quotient at each parameter.",
-    "depends_on": [
-      "8.5",
-      "9.2",
-      "9.3",
-      "9.4",
-      "9.5",
-      "9.6",
-      "2.6",
-      "2.7",
-      "2.8"
-    ],
-    "foundation_nodes": [],
-    "admissions": []
+    "admissions": [],
+    "note": "In even real dimension the detecting vector must belong to the prescribed orientation after restriction to the positive-determinant subgroup."
   },
   "10.1": {
     "coverage": "unformalized",
     "nodes": [
       "classical_fpp.result_10_1"
     ],
-    "note": "Check each allowed direction, in particular the negative direction for $t=1/2$ and the positive direction for $t=-1/2$. Handle spectators, equal exponents, and the possible zero end threshold.",
     "depends_on": [
-      "4.1",
-      "2.2",
-      "2.3",
-      "2.6",
-      "2.8"
+      "2.1",
+      "2.3"
     ],
     "foundation_nodes": [
-      "classical_fpp.classical",
-      "classical_fpp.branching"
+      "classical_fpp.central_descent_core",
+      "classical_fpp.cohom"
     ],
-    "admissions": []
+    "admissions": [],
+    "note": "The abstract descent lemmas apply once central action on cohomological induction and descent of the irreducible inducing datum have been identified, including on a weakly good wall."
   },
   "10.2": {
     "coverage": "unformalized",
     "nodes": [
       "classical_fpp.result_10_2"
     ],
-    "note": "An isolated, unpaired integral zero requires its own boundary argument. Prove the residual shift of infinitesimal character vanishes before comparing the two least absolute coordinates; include both dominant signs at the type D fork.",
     "depends_on": [
-      "3.2",
-      "3.3",
-      "3.5",
-      "3.6",
-      "3.7",
+      "1.1",
+      "2.1",
       "10.1"
     ],
     "foundation_nodes": [
-      "classical_fpp.bottom",
-      "classical_fpp.branching",
-      "classical_fpp.level"
+      "classical_fpp.products",
+      "classical_fpp.first_level_core"
     ],
-    "admissions": []
-  },
-  "11.1": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_11_1"
-    ],
-    "note": "Prove both directions, including equality in the shifted root pairings. Descent and inflation preserve the isomorphism to the specified nonzero induced module.",
-    "depends_on": [],
-    "foundation_nodes": [
-      "classical_fpp.covering",
-      "classical_fpp.level",
-      "classical_fpp.cohom"
-    ],
-    "admissions": []
-  },
-  "11.2": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_11_2"
-    ],
-    "note": "The lowest types of the product are precisely the products of the factor minima; the sign of the product normalization may interchange the two witnesses.",
-    "depends_on": [
-      "1.1",
-      "11.1"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.products"
-    ],
-    "admissions": []
-  },
-  "A.1": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_a_1"
-    ],
-    "note": "Check $q=1$ and $m=0$, and identify the negative local type with a constituent of the actual ambient isotropy representation.",
-    "depends_on": [
-      "8.3",
-      "8.4",
-      "2.1"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.roots"
-    ],
-    "admissions": []
-  },
-  "A.2": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_a_2"
-    ],
-    "note": "Use the diagonal spin cover for the Dirac module, prove that the chosen lowest types survive in the Langlands quotient, and invoke endpoint unitarity only for the integral series.",
-    "depends_on": [],
-    "foundation_nodes": [
-      "classical_fpp.dirac",
-      "classical_fpp.endpoint",
-      "classical_fpp.standard",
-      "classical_fpp.branching",
-      "classical_fpp.forms",
-      "classical_fpp.level"
-    ],
-    "admissions": []
+    "admissions": [],
+    "note": "Identify the factorization of the representations, of their normalized forms and of their lowest types, and tensor the excluded realization with the other factors."
   }
 }

@@ -1,42 +1,42 @@
 ---
 id: classical_fpp.result_6_2
-title: Lemma 6.2 — The real character lines above a symplectic gap
-kind: lemma
+title: Proposition 6.2 — Transfer of the integral orthogonal witnesses
+kind: proposition
 status: staged
 primary_topic: ClassicalFPP.Section06
 topics:
 - ClassicalFPP.Section06
 uses:
+- classical_fpp.result_2_3
+- classical_fpp.result_3_2
 - classical_fpp.result_6_1
-- classical_fpp.result_3_3
-- classical_fpp.result_3_5
-- classical_fpp.result_3_6
-- classical_fpp.cohom
+- classical_fpp.section_six_proofs
 source:
   spans:
-  - artifact: classical-fpp-2026
-    locator: pp. 14–15, Lemma 6.2
+  - artifact: classical-fpp-revised
+    locator: p. 21, Proposition 6.2
 generality:
   reviewed: true
-  prompt: Which hypotheses and representations enter this assertion?
-  verdict: Distinguish the auxiliary zero exponents of the folded diagram from the actual zero-block real exponents
-    of the given module.
+  prompt: Which hypotheses and identifications are required?
+  verdict: The exact terminal-zero formula, the unique mixed-parity positive terminal exception of content
+    one half, and the mixed-parity zero-interface inequality, including tied endpoints, are proved. Actual
+    orthogonal vector-tensor occurrence, the prescribed boundary directions, and bottom-layer transfer remain
+    open.
 ---
 
-# The real character lines above a symplectic gap
+# Transfer of the integral orthogonal witnesses
 
-**Statement.** Let $(\ell,h)$ be a consecutive absolute spectral gap of length greater than one, with zero adjoined for the type C terminal inequality. Suppose the split symplectic module has no proper weakly good realization and is positive through the first noncompact level. In the content chain through zero every positive block has all absolute spectral coordinates at most $\ell$, and at least one zero-block exponent is at least $h$.
+**Statement.** Write $P=2a+\epsilon$, $Q=2b+\delta$, $\epsilon,\delta\in\{0,1\}$. For a lowest compact weight $(\alpha\mid\beta)$ of $\mathrm{SO}_0(P,Q)$ or its spin cover, choose nonnegative even-row terminal signs. Put $y_i=\alpha_i+2(a-i)+\epsilon$ and $z_j=\beta_j+2(b-j)+\delta$. Assume the compact weights are integral. The witnesses of [[node:classical_fpp.result_3_2|Theorem 3.2]] on positive blocks transfer to ambient first-level types. At a terminal zero on an odd-dimensional row with positive content, use the direction raising that row.
 
 **Proof plan.**
 
-1. Subtract neighboring site counts to obtain $\mu_i-\mu_{i+1}\ge c_i-c_{i+1}-1$ for the signed contents. At the fold use $\max(0,d(B))\le\max(0,B-1)$. A content gap greater than one therefore gives strict outer inequalities.
-2. Extend the folded unitary diagram by the nonpositive raw contents with exponent zero. For an in-gap center or an upper crossing, use [[node:classical_fpp.result_3_3|Proposition 3.3]] and the allowable direction in [[node:classical_fpp.result_6_1|Lemma 6.1]]. Apply [[node:classical_fpp.result_3_5|Lemma 3.5]] to the chain through zero.
-3. If all zero-block exponents were low, [[node:classical_fpp.result_3_6|Lemma 3.6]] would place an initial upper unitary segment in good range. A double root on this segment makes the parabolic proper. This realization of the selected module is weakly good and contradicts the exclusion.
+1. Analyze the single site one of content $1/2$ in mixed parity. Identify the inward direction on a balanced block and the allowable extension on a crossing block.
+2. Check the exterior inequalities at the zero block and apply the orthogonal vector tensor rule, including both allowed signs at an even end.
 
-**Verification required.** Distinguish the auxiliary zero exponents of the folded diagram from the actual zero-block real exponents of the given module.
+**Verification required.** The exact terminal-zero formula, the unique mixed-parity positive terminal exception of content one half, and the mixed-parity zero-interface inequality, including tied endpoints, are proved. Actual orthogonal vector-tensor occurrence, the prescribed boundary directions, and bottom-layer transfer remain open.
 
-**Direct dependencies.** [[node:classical_fpp.result_6_1|Lemma 6.1]], [[node:classical_fpp.result_3_3|Proposition 3.3]], [[node:classical_fpp.result_3_5|Lemma 3.5]], [[node:classical_fpp.result_3_6|Lemma 3.6]], [[node:classical_fpp.cohom|Normalized cohomological induction and weakly good realizations]].
+**Existing declarations.** `ClassicalFPP.SectionSix.terminal_rawContent`, `ClassicalFPP.SectionSix.terminal_odd_positive`, `ClassicalFPP.SectionSix.rawContent_row_gap`, `ClassicalFPP.SectionSix.content_row_gap`, `ClassicalFPP.SectionSix.mixed_singleton_nonpositive`, `ClassicalFPP.SectionSix.mixed_zero_interface`, `ClassicalFPP.SectionSix.strict_compact_boundary`.
 
-Proposed declaration · `ClassicalFPP.splitSymplectic_gap_forces_highZeroExponent`. The Lean proof is outstanding.
+**Direct dependencies.** [[node:classical_fpp.result_2_3|External theorem 2.3]], [[node:classical_fpp.result_3_2|External theorem 3.2]], [[node:classical_fpp.result_6_1|Lemma 6.1]], [[node:classical_fpp.section_six_proofs|Orthogonal contents, residual compact rows and exterior operations in Section 6]].
 
-Manuscript pp. 14–15. [Paper entry](https://github.com/kdwong/FPP-Level-p/blob/main/docs/knowledge/paper/06.md#result-6-2).
+[Paper, p. 21](../../../../paper/FPP_Classical_Revised.pdf#page=21) · [TeX source, line 1155](../../../../paper/FPP_Classical_Revised.tex#L1155).

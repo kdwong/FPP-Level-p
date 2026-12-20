@@ -1,1 +1,127 @@
-[]
+[
+  {
+    "id": "langlands-image",
+    "title": "Langlands image theorem",
+    "statement": "For the selected irreducible tempered datum in standard order, the image of the normalized long standard intertwiner is isomorphic, as a Harish–Chandra module, to the independently defined irreducible Langlands quotient. Equal real exponents are first grouped into their tempered Levi.",
+    "status": "assumed",
+    "recorded_at": "2026-12-01"
+  },
+  {
+    "id": "abptv-intertwiner-factorization",
+    "title": "ABPTV normalized intertwiner factorization",
+    "statement": "For a reduced Weyl expression, the normalized standard intertwiner is the ordered composition of the corresponding simple-reflection intertwiners, with the inducing datum and parameter transformed by the preceding reflections, as in ABPTV (13.12). The identity holds meromorphically and specializes when all factors are regular.",
+    "source": "ABPTV, Equation (13.12), p. 739",
+    "status": "assumed",
+    "recorded_at": "2026-12-01"
+  },
+  {
+    "id": "srv-selected-bottom-layer",
+    "title": "SR–V Theorem 2.13: selected lowest types and bottom-layer signatures",
+    "statement": "For the proper theta-stable parabolics used in Proposition 4.5, the prescribed lowest type determines the corresponding irreducible Levi module and the selected ambient constituent. Hermiticity is preserved. The bottom-layer isotypic embeddings in that constituent compare the invariant forms with one common nonzero real scalar for all dominant shifts.",
+    "source": "Salamanca-Riba–Vogan, Theorem 2.13(a)–(d); Knapp–Vogan, Corollary 11.228",
+    "source_url": "https://emis.de/ft/50746#page=19",
+    "formalization": "ProperParabolicBottomLayerStatement, used for the original symplectic Cartan pairs in original_proposition45.",
+    "status": "assumed",
+    "scope": "Proper-parabolic case of manuscript Theorem 2.3. The full-parabolic identity case is proved separately.",
+    "recorded_at": "2026-12-11"
+  },
+  {
+    "id": "srv-selected-induction-in-stages",
+    "title": "SR–V Proposition 2.12 and Theorem 2.13(b): lowest-type selection in stages",
+    "statement": "For the nested theta-stable parabolics of Proposition 4.5, the lowest-type correspondence identifies the fine Levi module selected from the original module with the fine Levi module selected from the intermediate Levi module. The algebraic statement records the ambient and relative bijections and their compatibility as subquotient relations in normalized middle-degree induction.",
+    "source": "Salamanca-Riba–Vogan, Proposition 2.12 and Theorem 2.13(b); Knapp–Vogan, Theorem 11.77",
+    "source_url": "https://emis.de/ft/50746#page=18",
+    "formalization": "SectionFour.Theorem23PacketStagesStatement, used for the original symplectic Cartan pairs in original_proposition45.",
+    "status": "assumed",
+    "scope": "Selected-constituent compatibility used to compare the normalized infinitesimal characters in the fine and coarser cuts.",
+    "recorded_at": "2026-12-11"
+  },
+  {
+    "id": "srv-fine-principal-existence",
+    "title": "SR–V Proposition 4.1(c): fine principal-series existence",
+    "statement": "When G(lambda_a)=G, for each prescribed irreducible module X with a lowest compact type delta attached to lambda_a, and each fine representation gamma occurring in delta restricted to the compact part T of a maximally split Cartan TA, there exists a split character nu such that the same X is a Langlands subquotient of normalized induction from gamma tensor nu, with Harish–Chandra parameter (lambda_a,nu).",
+    "source": "Salamanca-Riba–Vogan, Proposition 4.1(c), p. 1088",
+    "source_url": "https://emis.de/ft/50746#page=22",
+    "formalization": "The zero-compact-parameter specialization is an explicit supplied proposition in ExternalOrdinaryInduction.",
+    "status": "assumed",
+    "scope": "Reusable external input, separate from Lemma 4.4.",
+    "recorded_at": "2026-12-05"
+  },
+  {
+    "id": "wong-unitary-block-classification",
+    "title": "Wong: unitary classification with a prescribed lowest compact type",
+    "statement": "An irreducible Hermitian U(p,q) Harish–Chandra module with real infinitesimal character and a prescribed lowest compact type has a valid block datum realizing that same module, with the prescribed lowest weight.",
+    "source": "Wong, Theorem 2.1 and Sections 4.2–4.3",
+    "source_url": "https://arxiv.org/html/2210.08684#S4",
+    "formalization": "SectionFour.ContentLevelUnitaryClassification, the classification field of ContentLevelUnitaryTheorems.",
+    "status": "assumed",
+    "scope": "The selected unitary Levi factors at the original signed contents and after grouping into chains.",
+    "recorded_at": "2026-12-11"
+  },
+  {
+    "id": "wong-unitary-directional-signatures",
+    "title": "Manuscript Theorem 3.1: directional unitary signatures",
+    "statement": "In the stated spectral-gap cases, a fundamental Hermitian unitary-group module or a specified rectangular or semi-spherical component has a negative vector on the prescribed directional first-level compact type, relative to a positive lowest type. The prescribed parallelogram reversal preserves the selected module exactly when its paired exponents are all nonzero.",
+    "source": "Wong, Theorems 5.2 and 5.8, their directional calculations, and Example 4.9; manuscript Theorem 3.1",
+    "source_url": "https://arxiv.org/html/2210.08684#S5",
+    "formalization": "StandardUnitaryTheorem31Statement, the signatures₁ field of ContentLevelUnitaryTheorems.",
+    "status": "assumed",
+    "scope": "The directional and reversal clauses used in Proposition 4.3 to bound the half-content spectrum for Proposition 4.5.",
+    "recorded_at": "2026-12-11"
+  },
+  {
+    "id": "wong-unitary-boundary-signatures",
+    "title": "Manuscript Theorem 3.2: parallelogram and boundary signatures",
+    "statement": "For the stated isolated parallelogram exponent alternatives and the interior or exterior spectral-gap boundary cases, the indicated first-level compact type has a negative vector relative to the positive lowest type. The exterior assertion retains the prescribed direction when the smaller-content boundary is strict.",
+    "source": "Wong, Theorems 5.2 and 5.8 and the cited boundary calculations; manuscript Theorem 3.2",
+    "source_url": "https://arxiv.org/html/2210.08684#S5",
+    "formalization": "StandardUnitaryTheorem32Statement, the signatures₂ field of ContentLevelUnitaryTheorems.",
+    "status": "assumed",
+    "scope": "The inward, interior and prescribed exterior witnesses used in Proposition 4.3 for Proposition 4.5.",
+    "recorded_at": "2026-12-11"
+  },
+  {
+    "id": "srv-discrete-series-correspondence",
+    "title": "SR–V Proposition 4.2: discrete-series correspondence",
+    "statement": "Fine compact-Cartan representations at lambda_a-rho(u) correspond to actual discrete-series representations of M of Harish–Chandra parameter lambda_a. The correspondence tensors with the canonical character formed from nonimaginary theta-pairs of roots, whose differential is rho(u)-rho(m), and then uses compact-Cartan cohomological induction.",
+    "source": "Salamanca-Riba–Vogan, Proposition 4.2, p. 1089",
+    "source_url": "https://emis.de/ft/50746#page=23",
+    "formalization": "The reusable algebraic forward assertion is HalfRootData.Proposition42ForwardStatement in ExternalDiscreteSeriesInduction. It uses the actual root-space determinant character and actual compact-Cartan induction. The separate rank-one specialization is in ExternalRankOneDiscreteSeries. An independent analytic classification of all discrete series is not claimed.",
+    "status": "assumed",
+    "scope": "Reusable external input, separate from Lemma 4.4.",
+    "recorded_at": "2026-12-05"
+  },
+  {
+    "id": "srv-ordinary-induction-compatibility",
+    "title": "SR–V Theorem 4.3: compatibility with ordinary induction",
+    "statement": "Given the fine principal-series Langlands realization of the prescribed module Z_a, normalized middle-degree cohomological induction is isomorphic to normalized ordinary induction from the corresponding actual discrete-series representation. The continuous character nu is unchanged, and the prescribed lowest-type correspondent X is a Langlands quotient, including when continuous coordinates vanish.",
+    "source": "Salamanca-Riba–Vogan, Theorem 4.3, p. 1090",
+    "source_url": "https://emis.de/ft/50746#page=24",
+    "formalization": "The reusable prescribed-quotient conclusion is HalfRootData.Theorem43QuotientStatement in ExternalDiscreteSeriesInduction. It retains the same actual selected X and split character, under the explicit given inner principal-series quotient and genuine geometric hypotheses. The stronger whole-module cohomological isomorphism is not assumed here.",
+    "status": "assumed",
+    "scope": "Reusable external input, separate from Lemma 4.4.",
+    "recorded_at": "2026-12-05"
+  },
+  {
+    "id": "knapp-stein-holomorphic-end",
+    "title": "Holomorphic symplectic series and the Knapp--Stein compact realization",
+    "statement": "For positive symplectic rank, the holomorphic discrete series of Sp(2m,R) with lowest U(m)-type det^(m+1) enters normalized induction to Sp(2m+2,R). Knapp--Stein's compact-picture theorem supplies the meromorphic standard intertwining family and its parabolic-evaluation, compact-differential, compact-covariance, and source-type normalization identities.",
+    "source": "Asgari--Schmidt, Section 3.5; Knapp--Stein, Intertwining Operators for Semisimple Groups, II, Section 1, Theorem 6.6, Proposition 7.1, Lemma 8.3 and Proposition 8.5(v).",
+    "source_url": "https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf",
+    "formalization": "ClassicalFPP.SplitSymplecticEnd.exists_endHolomorphicKnappStein_realization",
+    "status": "assumed",
+    "recorded_at": "2026-12-07",
+    "scope": "Explicit characterization input for Lemma 4.8; its scalar is proved separately."
+  },
+  {
+    "id": "knapp-stein-plane-exchange",
+    "title": "Knapp--Stein existence and normalization for the plane exchange",
+    "statement": "For the discrete-series plane of lowest circle weights +/-k, k>=2, and a real line, Knapp--Stein's standard operator on the compact induced module is regular on a nonempty open parameter set. It intertwines the normalized actions of the parabolic and its opposite, fixes the normalized source-type inclusion, and acts on the fixed target-type inclusion by a meromorphic scalar function.",
+    "source": "Knapp--Stein, Intertwining Operators for Semisimple Groups, II, Theorem 6.6, Proposition 7.1, Lemma 8.3 and Proposition 8.5(v).",
+    "source_url": "https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf",
+    "formalization": "ClassicalFPP.SectionFour.RealPlane.exists_planeKnappStein_normalized_on_lowest",
+    "status": "assumed",
+    "recorded_at": "2026-12-07",
+    "scope": "Explicit characterization input for Lemma 4.9; the scalar and inverse-transpose equivalence are proved separately."
+  }
+]

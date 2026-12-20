@@ -7,14 +7,15 @@ primary_topic: ClassicalFPP.Foundations
 topics:
 - ClassicalFPP.Foundations
 uses:
+- classical_fpp.classical_pair_def
 - classical_fpp.pair
 - classical_fpp.compact
 - classical_fpp.roots
 - classical_fpp.character
 source:
   spans:
-  - artifact: classical-fpp-2026
-    locator: pp. 3, 10–38
+  - artifact: classical-fpp-revised
+    locator: p. 2, Theorem 1.1, group, module and infinitesimal character
 generality:
   reviewed: true
   prompt: Which hypotheses and representations enter this assertion?
@@ -30,8 +31,8 @@ generality:
 
 1. Identify $\mathfrak p$ as a compact representation for each pair. Translate the lowest-type and Cartan parameter dictionaries of Salamanca-Riba–Vogan and, in the quaternionic cases, Li–Paul–Tan–Zhu. Compute the projected compact contents, the discrete inducing planes and the signed or absolute infinitesimal coordinates in each family's lemmas.
 
-**Verification required.** Handle low ranks and accidental isomorphisms by their actual Lie algebras; at the main theorem retain only the simple real Lie algebras.
+**Verification required.** The abstract algebraic Cartan pair is checked. Identify the pairs, compact lattices and parameter formulas for the concrete classical groups, including low ranks and accidental isomorphisms.
 
-**Direct dependencies.** [[node:classical_fpp.pair|Algebraic Harish–Chandra modules]], [[node:classical_fpp.compact|Exact compact multiplicities]], [[node:classical_fpp.roots|The classical root inequalities]], [[node:classical_fpp.character|Real infinitesimal character]].
+**Direct dependencies.** [[node:classical_fpp.classical_pair_def|Classical groups and algebraic Cartan pairs]], [[node:classical_fpp.pair|Algebraic Harish–Chandra modules]], [[node:classical_fpp.compact|Exact compact multiplicities]], [[node:classical_fpp.roots|The classical root inequalities]], [[node:classical_fpp.character|Real infinitesimal character]].
 
 Proposed declaration · `ClassicalFPP.classicalPairData`. The Lean proof is outstanding.

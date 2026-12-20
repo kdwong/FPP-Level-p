@@ -1,43 +1,46 @@
 ---
 id: classical_fpp.result_6_4
-title: Proposition 6.4 — A moving sign character in the split symplectic residual factor
+title: Proposition 6.4 — Deformation of integral orthogonal residual lines
 kind: proposition
 status: staged
 primary_topic: ClassicalFPP.Section06
 topics:
 - ClassicalFPP.Section06
 uses:
-- classical_fpp.result_6_2
+- classical_fpp.result_2_4
+- classical_fpp.result_3_8
+- classical_fpp.result_3_12
+- classical_fpp.result_4_9
 - classical_fpp.result_6_3
-- classical_fpp.result_2_6
-- classical_fpp.result_2_8
-- classical_fpp.bottom
-- classical_fpp.branching
+- classical_fpp.section_six_proofs
 source:
   spans:
-  - artifact: classical-fpp-2026
-    locator: pp. 16–17, Proposition 6.4
+  - artifact: classical-fpp-revised
+    locator: p. 22, Proposition 6.4
 generality:
   reviewed: true
-  prompt: Which hypotheses and representations enter this assertion?
-  verdict: The projected action must remain nonzero for a sum of moving axes. Verify the multiplicity-one source,
-    the ambient two-box removal, and injectivity on every local copy at singular parameter values.
+  prompt: Which hypotheses and identifications are required?
+  verdict: Actual exterior contraction and multiplication give nonzero tensors and annihilate the complementary
+    tensor as required; independent axes prevent cancellation. Numerical local-degree bounds, strict inequalities
+    along the entire ray, the sphere multiplier derivative, and sphere scalar regularity are proved. Harmonic-Schur
+    projections, actual local compact restrictions, normalized intertwining operators, Hermiticity of the selected
+    family, and ambient bottom-layer transfer remain open.
 ---
 
-# A moving sign character in the split symplectic residual factor
+# Deformation of integral orthogonal residual lines
 
-**Statement.** In the central residual factor of §6.2 write its chosen lowest weight as $\mu^0=(1^{s+j},0^b,(-1)^s)$, after duality if necessary. Let $E$ be the character lines of exponent at least $h$ in [[node:classical_fpp.result_6_2|Lemma 6.2]]. If $E$ contains a sign line, the ambient first level is indefinite.
+**Statement.** Take the standard module in [[node:classical_fpp.result_6_3|Lemma 6.3]] with nonnegative exponents and Hermitian selected quotient. Move the exponents $x_i$ of a nonempty set $I$ of real lines by the same $v\geq0$. If $d=0$ and $c$ is odd, leave a zero line fixed. Assume $x_i>d/2$ when $d>0$, $x_i+x_{i'}>1$ for distinct $i,i'\in I$, $x_i-z>1$ for every fixed line exponent $z$, and $x_i-y_a>(l_a+1)/2$ for every discrete series plane. Then [[node:classical_fpp.result_3_12|Theorem 3.12]] applies to an ambient bottom-layer first-level type.
 
 **Proof plan.**
 
-1. Remove the exterior shift $b_0=P-Q$, where $P,Q$ count signed contents greater than $1/2$ and less than $-1/2$. Prove the outer inequalities (6.3). There are $s$ planes of degree two, $j$ sign lines, and $b$ trivial lines. Retain their actual assignments to the exponents.
-2. Take $\tau_-=(1^{s+j-1},0^b,(-1)^{s+1})$. Realize the twisted dual lowest type as the Cartan component of $\bigwedge^{s+b}V_0\otimes\bigwedge^sV_0$. Wedge one vector into each column and symmetrize the two choices. On the nested extremal wedges, distinct moving sign axes give independent nonzero exterior monomials. Pieri identifies the resulting target.
-3. A two-line exchange sees degrees at most two, a plane exchange sees degree two, and an end sees zero or $\pm1$. Moving--fixed differences and sums exceed the relevant thresholds since $x\ge h>\ell+1$ and $|t|+1/2\le\ell$ on a fixed plane. The selected tempered constituent stays fixed. Apply [[node:classical_fpp.result_2_8|Theorem 2.8]] and restore the exterior shift.
+1. Contract at a moving odd axis if present, and otherwise wedge at a moving even axis. Check Hodge duality at middle height and the orthogonal vector rule, including the unchanged odd constituent.
+2. Bound degrees on two real lines, on a line and plane, and at the sphere end; at the end the transition constant is $d/2$. Verify all complementary factors are injective.
+3. Verify Hermiticity of the selected family, using the fixed axis in odd–odd signature.
 
-**Verification required.** The projected action must remain nonzero for a sum of moving axes. Verify the multiplicity-one source, the ambient two-box removal, and injectivity on every local copy at singular parameter values.
+**Verification required.** Actual exterior contraction and multiplication give nonzero tensors and annihilate the complementary tensor as required; independent axes prevent cancellation. Numerical local-degree bounds, strict inequalities along the entire ray, the sphere multiplier derivative, and sphere scalar regularity are proved. Harmonic-Schur projections, actual local compact restrictions, normalized intertwining operators, Hermiticity of the selected family, and ambient bottom-layer transfer remain open.
 
-**Direct dependencies.** [[node:classical_fpp.result_6_2|Lemma 6.2]], [[node:classical_fpp.result_6_3|Lemma 6.3]], [[node:classical_fpp.result_2_6|Lemma 2.6]], [[node:classical_fpp.result_2_8|Theorem 2.8]], [[node:classical_fpp.bottom|Signature on the selected bottom layer]], [[node:classical_fpp.branching|Finite-dimensional compact tensor and branching rules]].
+**Existing declarations.** `ClassicalFPP.SectionSix.exterior_basis_product_ne_zero`, `ClassicalFPP.SectionSix.exterior_insertion_ne_zero`, `ClassicalFPP.SectionSix.exterior_insertion_eq_zero`, `ClassicalFPP.SectionSix.exterior_contraction_eq_zero`, `ClassicalFPP.SectionSix.exterior_contraction_first_ne_zero`, `ClassicalFPP.SectionSix.exterior_operation_on_complementary_sum`, `ClassicalFPP.SectionSix.independent_axes_sum_ne_zero`, `ClassicalFPP.SectionSix.moving_line_bounds`, `ClassicalFPP.SectionSix.moving_sum_bound`, `ClassicalFPP.SectionSix.exchange_bounds_both_signs`, `ClassicalFPP.SectionSix.local_degree_bound`, `ClassicalFPP.SectionSix.two_line_degree_bound`, `ClassicalFPP.SectionSix.line_plane_degree_bound`, `ClassicalFPP.SectionSix.two_line_degrees`, `ClassicalFPP.SectionSix.line_plane_degrees`, `ClassicalFPP.SectionSix.sphereMultiplier_hasDerivAt`, `ClassicalFPP.SectionSix.sphere_end_half_sum`, `ClassicalFPP.SectionSix.sphere_normalized_scalar`, `ClassicalFPP.SectionSix.sphere_end_scalar`, `ClassicalFPP.SectionSix.moving_zero_constraints`, `ClassicalFPP.SectionSix.zero_off_typeD_hyperplanes`.
 
-Proposed declaration · `ClassicalFPP.splitSymplectic_movingSign_firstLevel_negative`. The Lean proof is outstanding.
+**Direct dependencies.** [[node:classical_fpp.result_2_4|External theorem 2.4]], [[node:classical_fpp.result_3_8|Remark 3.8]], [[node:classical_fpp.result_3_12|Theorem 3.12]], [[node:classical_fpp.result_4_9|Lemma 4.9]], [[node:classical_fpp.result_6_3|Lemma 6.3]], [[node:classical_fpp.section_six_proofs|Orthogonal contents, residual compact rows and exterior operations in Section 6]].
 
-Manuscript pp. 16–17. [Paper entry](https://github.com/kdwong/FPP-Level-p/blob/main/docs/knowledge/paper/06.md#result-6-4).
+[Paper, p. 22](../../../../paper/FPP_Classical_Revised.pdf#page=22) · [TeX source, line 1217](../../../../paper/FPP_Classical_Revised.tex#L1217).

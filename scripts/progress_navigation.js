@@ -1,12 +1,27 @@
+const omittedLibraryKeys = new Set(LIBRARY_ALIASES);
+
 // Show the linked result even when its chapter and proof notes are collapsed.
 function revealEntry(hash) {
   if (!hash) return;
   let id;
   try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
-  const target = document.getElementById(id);
+  let target = document.getElementById(id);
+  if (!target && /^(?:(?:details-)?foundation-[a-z][\w-]*|result-[a-z]\w*)$/.test(id)) {
+    const key = id.replace(/^(?:(?:details-)?foundation-|result-)/, "").replaceAll("-", "_");
+    const section = key === "main_statement" ? "paper-result-1-1" :
+      omittedLibraryKeys.has(key) ? "paper-section-foundations" : "paper-section-cohomological-induction";
+    target = document.getElementById(section);
+    history.replaceState(null, "", "#" + target.id);
+  }
   if (!target) return;
   const row = target.closest("[data-entry-key]");
-  if (!row) return;
+  if (!row) {
+    if (target.tagName === "DETAILS") {
+      target.open = true;
+      target.scrollIntoView({block: "start"});
+    }
+    return;
+  }
   for (let parent = target; parent; parent = parent.parentElement) {
     if (parent.tagName === "DETAILS") parent.open = true;
   }

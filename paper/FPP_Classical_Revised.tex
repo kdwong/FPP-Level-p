@@ -1,0 +1,1890 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,mathrsfs,mathtools,array,booktabs,enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\hypersetup{pdftitle={Vogan's fundamental parallelepiped conjecture for classical groups},pdfsubject={A uniform transfer and deformation framework for classical groups}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{external}[theorem]{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\llie}{\mathfrak l}
+\newcommand{\uu}{\mathfrak u}
+\newcommand{\nn}{\mathfrak n}
+\renewcommand{\aa}{\mathfrak a}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\FPP}{\mathrm{FPP}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\Spin}{\operatorname{Spin}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Nrd}{\operatorname{Nrd}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\hw}{\operatorname{hw}}
+\newcommand{\sig}{\operatorname{sig}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\boxt}{\boxtimes}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\half}{\tfrac12}
+\newcommand{\q}{\mathfrak q}
+\numberwithin{equation}{section}
+\title[The FPP conjecture for classical groups]{Vogan's fundamental parallelepiped conjecture\ for classical groups}
+\date{}
+\subjclass[2020]{22E46, 22E47}
+\keywords{Unitary dual, fundamental parallelepiped conjecture, classical group, bottom layer, intertwining operators}
+\begin{document}
+
+\begin{abstract}
+Let $G$ be a connected linear group with simple classical Lie algebra, and let $X$ be an irreducible Hermitian $(\g,K)$-module with real infinitesimal character $\Lambda$. Assume that $X$ is not cohomologically induced in the weakly good range from a proper $\theta$-stable parabolic. We prove that
+\[
+\Lambda\notin\FPP\quad\Longrightarrow\quad
+X\text{ is non-unitary up to level }\pp.
+\]
+The argument uses bottom-layer transfer and a deformation preserving the multiplicity of a specified first-level $K$-type. The unitary and complex cases are quoted from the literature. For the remaining classical groups, we compute the residual compact data, the detecting types, and the local transition constants.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Introduction}
+Let $G$ be a real reductive group, $K$ a maximal compact subgroup, and
+$\g=\kk\oplus\pp$ the complexified Cartan decomposition. Fix a positive system with simple roots $\Pi$. For a dominant real infinitesimal character, put
+\[
+\FPP=\{\Lambda:0\leq\pair{\Lambda}{\alpha^\vee}\leq1\quad(\alpha\in\Pi)\}.
+\]
+Vogan's fundamental parallelepiped conjecture bounds the infinitesimal character of a unitary representation not obtained by proper cohomological induction. The ordinary bound is \cite[Theorem 3.1]{DM}. We prove the following first-level refinement.
+
+\begin{theorem}\label{main}
+Let $G$ be a connected linear group with simple real Lie algebra of classical type. Let $X$ be an irreducible Hermitian $(\g,K)$-module with real infinitesimal character $\Lambda$. Suppose that $X$ is not cohomologically induced in the weakly good range from any proper $\theta$-stable parabolic. If
+\[
+\pair{\Lambda}{\alpha^\vee}>1\qquad\text{for some }\alpha\in\Pi,
+\]
+then the invariant form of $X$ is indefinite on the lowest $K$-types together with the $K$-types occurring in their tensor products with $\pp$.
+\end{theorem}
+
+The $U(p,q)$ and complex cases are \cite[Theorem 5.2 and Section 7]{Wong} and \cite[Sections 2--4]{DongWong}, respectively. We use these results without reproducing their proofs.
+
+\subsection*{Strategy}
+Fix a lowest $K$-type $\mu$ and its $\lambda_a$-datum. The common reduction is
+\[
+\begin{array}{c}
+\Lambda\notin\FPP,\quad X_{\leq\pp}>0\\[2pt]
+\Downarrow\\[2pt]
+\text{proper good-range induction}\quad\text{or}\quad
+\text{a residual deformation }J(v).
+\end{array}
+\]
+The first alternative contradicts the hypothesis. In the second, a specified type $\tau\subset U\otimes\pp_{\mathrm{res}}$ satisfies
+\[
+\begin{gathered}
+A(v)=C(v)B,\qquad C(v)|_\tau\text{ injective},\\
+[J(v):\tau]=\rank B_\tau,\qquad
+\operatorname{inertia}h_v|_{J(v)[\tau]}=\text{constant},\\
+h_v(P_\tau\pi_v(Y)u,P_\tau\pi_v(Y)u)
+=-v^2\norm{P_\tau M_z(Y)u}^2+O(v)<0\quad(v\gg0).
+\end{gathered}
+\]
+Bottom-layer transfer gives the contradiction at $v=0$.
+
+Section~\ref{prelim} fixes the notation. Section~\ref{framework} gives the transfer and deformation framework for an arbitrary real reductive group. The subsequent sections verify its hypotheses for the classical families. The induction hypothesis is the same throughout.
+
+\section{Preliminaries}\label{prelim}
+\subsection{Notation}
+Choose positive compact roots and write $\rho_c$ for their half-sum. A $K$-type $V_\mu$ is lowest when $\norm{\mu+2\rho_c}$ is minimal among the occurring types. Repeated entries are denoted by $(a^r,b^s)$; a scalar added to a weight is added to every entry.
+
+\begin{definition}\label{leveldef}
+Let $\mathcal L(X)$ be the lowest $K$-types and $X[\tau]$ the full $\tau$-isotypic subspace. Put
+\[
+X_{\leq\pp}=\sum_{\mu\in\mathcal L(X)}
+\left(X[\mu]+\sum_{V_\tau\subset V_\mu\otimes\pp}X[\tau]\right).
+\]
+The module $X$ is \emph{non-unitary up to level $\pp$} if its invariant form is indefinite on $X_{\leq\pp}$ \cite[Definition 2.9]{Wong}.
+\end{definition}
+Absent types contribute zero. Orthogonality and nondegeneracy on full isotypic spaces give
+\[
+h|_{X_{\leq\pp}}\text{ not indefinite}
+\quad\Longrightarrow\quad
+ch|_{X_{\leq\pp}}>0\quad\text{for some }c\in\R^\times.
+\]
+\begin{hypothesis}\label{positive}
+The invariant form is normalized so that $h|_{X_{\leq\pp}}>0$.
+\end{hypothesis}
+
+For type $A$, let $a_i$ be the decreasing signed coordinates; for $B,C,D$, the decreasing absolute coordinates. The bounds are
+\[
+\begin{array}{c|c|c}
+&\text{difference bounds}&\text{terminal bound}\\ \hline
+A_{n-1}&a_i-a_{i+1}\leq1\ (i<n)&--\\
+B_n&a_i-a_{i+1}\leq1\ (i<n)&2a_n\leq1\\
+C_n&a_i-a_{i+1}\leq1\ (i<n)&a_n\leq1\\
+D_n&a_i-a_{i+1}\leq1\ (i<n-1)&a_{n-1}+a_n\leq1.
+\end{array}
+\]
+An absolute spectral gap is $(\ell,h)$ with
+\[
+0\leq\ell<h-1,\qquad h\in\{|\Lambda_i|\},\qquad
+(\ell,h)\cap\{|\Lambda_i|\}=\varnothing.
+\]
+For type $C$, adjoin zero. Type-$B$ and type-$D$ terminal violations are treated separately.
+
+The Cartan component is generated by the tensor product of highest vectors. A representation is minuscule when its weights form one Weyl orbit, each with multiplicity one. Primitive symplectic tensors and harmonic orthogonal tensors are killed by the corresponding contractions. We use the finite-dimensional tensor rules of \cite{Kumar,Okada,PRV}.
+
+\subsection{Lowest types and bottom layer}
+For a positive system making $\mu+2\rho_c$ dominant, set
+\[
+\lambda_a(\mu)=\pr_{C^+}(\mu+2\rho_c-\rho),\qquad
+L_a=Z_G(\lambda_a(\mu)),
+\]
+where $\pr_{C^+}$ is orthogonal projection onto the closed chamber. Let $\q_a$ be the corresponding $\theta$-stable parabolic.
+
+\begin{external}[Lowest types and bottom layer]\label{bottom}
+Let $\q=\llie+\uu\supseteq\q_a$. The lowest-type correspondence and induction in stages specify an irreducible Levi module $Z$ corresponding to $X$; Hermiticity is preserved. If $\xi$ is its prescribed lowest weight, then
+\begin{equation}\label{bottomformula}
+\begin{gathered}
+\mu=\xi+2\rho(\uu\cap\pp),\qquad \mu+\Delta\text{ is $K$-dominant}\\
+\Longrightarrow\quad
+\sig_X(\mu+\Delta)\supseteq\sig_Z(\xi+\Delta).
+\end{gathered}
+\end{equation}
+The signature inclusion refers to the bottom-layer image. Lowest inducing types map to lowest ambient types.
+\end{external}
+These are \cite[Propositions 2.8, 2.12 and Theorem 2.13]{SRV}, \cite[Corollary 11.228]{KV}, and \cite[Theorems 2.1, 2.7]{Wong}. The weakly good and good inequalities are, respectively,
+\[
+\pair{\operatorname{Re}(\lambda_L+\rho(\uu))}{\beta^\vee}\geq0,
+\qquad
+\pair{\operatorname{Re}(\lambda_L+\rho(\uu))}{\beta^\vee}>0
+\quad(\beta\in\Delta(\uu)).
+\]
+For irreducible data, induction is irreducible or zero in the weakly good range and irreducible in the good range \cite[Theorem 0.50]{KV}.
+
+\begin{external}[Hermitian criterion; {\cite[Lemma 2.4]{DM}}]\label{hermitian}
+For an irreducible module of real infinitesimal character,
+\[
+X\simeq X^\theta\quad\Longleftrightarrow\quad X\text{ is Hermitian}.
+\]
+In particular, this holds when $\theta=\Ad(k)$ for some $k\in K$.
+\end{external}
+
+\subsection{Real induction}
+Write $I_P(\sigma,\nu)$ for normalized induction from $P=MAN$. We use exactness, the Langlands image theorem, and rank-one factorization of standard operators \cite[Chapter VII]{Knapp}, \cite{VoganRep}. At a tempered wall, the irreducible inducing summand is selected before applying the image theorem.
+
+\section{The common framework}\label{framework}\label{transfersection}\label{deformation}
+\subsection{The unitary inputs}\label{directional}
+A unitary block is read from the two rows of $\mu+2\rho_c$. For a site $B$ of multiplicity $m(B)\in\{1,2\}$, put
+\begin{equation}\label{unitcontent}
+c(B)=B-n_<(B)-\frac{m(B)-1}{2},
+\end{equation}
+up to a common translation. Here $n_<(B)$ counts smaller sites with multiplicity. Rectangles are maximal double-site strings of spacing two; alternating single-site strings are parallelograms when balanced and trapezoids otherwise. A fundamental chain has successive content differences at most one.
+
+\begin{external}[Unitary signatures; \cite{Wong}]\label{unitinputs}
+We use the following statements and the directional witnesses in their proofs.
+\begin{enumerate}[label=(U\arabic*),leftmargin=3em]
+\item For each lowest $K$-type $V_\mu$ of a Hermitian fundamental module with a signed spectral gap greater than one, a form positive on $V_\mu$ is negative on a vector of some type in $V_\mu\otimes\pp$. Compare \cite[Theorem 5.2]{Wong}.
+\item The local module of a rectangular block centered in such a gap has first-level witnesses in both directions \cite[(12)--(13)]{Wong}.
+\item For a semi-spherical chain with contents at most $\ell$ and a terminal block crossing $(\ell,h)$, $h-\ell>1$, a negative type has the form
+\[
+(a^r\mid b_1^{s_1},\ldots,b_t^{s_t})+e_1-f_{s_1+\cdots+s_j}
+\]
+for some $j$, relative to the displayed lowest type; interchange rows for the opposite orientation \cite[Theorem 5.8]{Wong}.
+\end{enumerate}
+A parallelogram can be reversed within the same module precisely when all paired real exponents are nonzero \cite[Example 4.9]{Wong}.
+\end{external}
+
+\begin{external}[Parallelogram and boundary witnesses]\label{parallelogram}\label{boundarydirections}
+For $\delta=((a+1)^r\mid a^r)$, the inward witness is
+\[
+\tau=((a+1)^{r-1},a\mid a+1,a^{r-1}).
+\]
+It has negative signature relative to $\delta$ if either all $x_i>1/2$, or
+\[
+\varnothing\neq H\subseteq\{1,\ldots,r\},\qquad x_i>1\quad(i\in H),\qquad
+x_i-x_j>1\quad(i\in H,\ j\notin H).
+\]
+For a fundamental chain avoiding $(\ell,h)$, $h-\ell>1$, the boundary case analysis has the following consequences.
+\begin{enumerate}[label=(\alph*)]
+\item A center in $(\ell,h)$ gives a witness on that block or a neighboring block centered in the gap.
+\item If all centers are at most $\ell$ and some block reaches $h$, there is a witness on a semi-spherical interval beginning at a reaching block and extending toward larger contents. A one-block interval is allowed. Raise the first coordinate in the constant row of the interval and lower the last coordinate of the other row in its reaching block. If the row to be lowered has a strict smaller-content boundary at a given reaching block, one may prescribe that direction and take the interval within the constant raised row extending from that block toward larger contents.
+\end{enumerate}
+The raised row is strict at the larger-content boundary; the lowered row is strict at the smaller-content boundary. Exterior content gaps greater than one impose no further obstruction.
+\end{external}
+We give the details needed for the prescribed lowest type and the boundary directions. In (b), if $\gamma$ is the content of the moving block, its crossing exponents satisfy
+\begin{equation}\label{unitgapineq}
+x_i\geq h-\gamma>1,\qquad x_j\leq\ell-\gamma,\qquad
+x_i-x_j\geq h-\ell>1.
+\end{equation}
+
+\begin{proof}[Verification of Theorems~\ref{unitinputs} and \ref{boundarydirections}]
+We use the normalized real standard modules of \cite[Proposition 4.2 and Theorem 4.3]{SRV}. Each split pair of content $\gamma$ contributes angular exponent $2\gamma$ and split exponent $x$ (the split differential is $2x$). The contents of the unmatched coordinates give the Harish--Chandra parameter of the remaining compact factor when all the unmatched coordinates are in one row. A standard module at zero split exponents is formed with the tempered summand specified by the lowest type.
+
+\emph{Intertwining operators.} In the compact picture the longest operator maps the split exponents $\mathbf x$ to $-\mathbf x$. Its Hermitian form uses the fixed compact pairing between the two pictures. By compact Frobenius reciprocity, one can test injectivity of a rank-one factor on a compact multiplicity space by restriction to the compact subgroup of the corresponding rank-one Levi. At a zero split exponent we restrict to the selected standard summand. The zero part is a fixed unitary tempered induction and decomposes as an orthogonal direct sum. The normalized change of parabolic in this part is unitary. Induction in stages and naturality of the intertwining integrals give the operator on the selected summand with this change of parabolic. The Langlands image theorem identifies its image with the specified irreducible quotient. We may therefore check injectivity of a complementary factor on the compact types of the full principal series and restrict to the image of the Levi factors on the selected summand. See \cite[Chapter VII]{Knapp} and \cite[\S\S2.5--2.7]{BarbaschReduction}.
+
+Let $H$ index the exponents to be increased. Write the factorization of the longest operator in the compact picture as
+\[
+x_i(t)=x_i+t\one_H(i),\qquad A(t)=B(t)A_L,\qquad t\geq0.
+\]
+The Levi operator $A_L$ reverses the moving entries in their general linear factor and the stationary entries in their unitary factor. Its parameters are independent of $t$. In $B(t)$ each moving exponent passes across the sign-reversed stationary entries, changes sign, and passes back. The exchange parameters are
+\[
+\begin{array}{c|c}
+\text{indices}&\text{parameter}\\ \hline
+i\in H,\ j\notin H& x_i+t+x_j,\quad x_i+t-x_j\\
+i,j\in H & x_i+x_j+2t.
+\end{array}
+\]
+Compare \cite[proofs of Proposition 5.3 and Theorem 5.8]{Wong}.
+
+For an exchange in $\GL(2,\C)$ of two pairs whose angular exponents differ by $2d$ in absolute value, the compact highest-weight differences are $2d,2d+2,\ldots$. With the scalar on the lowest type normalized to $1$, the next scalar is a nonzero constant times $(d+1-s)/(d+1+s)$, where $s$ is the difference of the signed real exponents. This follows from the rank-one principal series formula for $\SL(2,\C)$, with angular parameter of absolute value $2d$ and split differential $2s$ \cite[\S2]{GarrettSL2C}. Thus $s>d+1$ suffices for injectivity on both types.
+
+For a sign change in $U(n,1)$, twist the compact $U(n-1)$ datum $\det^a$ by $\det^{-a}$ and put $m=2\gamma-2a$. Write an isotropic line as $(z,1)$ with $\|z\|=1$. If $c$ is the last entry of $g^{-1}(z,1)$, the action multiplier is $|c|^{-(n+2x)}(c/|c|)^{-m}$. For the real boost $Y_j$ in the $j$-th direction, $c=1-tz_j+O(t^2)$, so
+\[
+\pi_x(Y_j)\one=\tfrac12(n+2x+m)z_j+\tfrac12(n+2x-m)\bar z_j.
+\]
+The two neighbors of the constant section have normalized scalars
+\[
+\frac{n-2x-m}{n+2x-m}\quad\text{in direction }\mathfrak p^+,
+\qquad
+\frac{n-2x+m}{n+2x+m}\quad\text{in direction }\mathfrak p^-.
+\]
+In particular, for $n=1$, $|m|=1$, and $x>0$ the two scalars are
+\[
+a_{\mathrm{in}}(x)=-1,\qquad a_{\mathrm{out}}(x)=\frac{1-x}{1+x}.
+\]
+At $x=1$ the outward type lies in the kernel. In \cite[Proposition 5.3]{Wong} it suffices to retain the inward comparisons. For $r=1$ the inward type is the other lowest type, with opposite sign.
+
+\emph{A test for a specified type.} Let $A(t)$ denote the normalized longest operator, with scalar $1$ on the prescribed lowest type, which in the cases below has multiplicity one in the compact picture. Let $v$ belong to this type. Write $P_\tau$ for the compact projection onto the full isotypic space of a proposed neighboring type. The positive and opposite split differentials have opposite leading terms, so for $Y\in\pp$ one has
+\[
+u_t=P_\tau\pi_{\mathbf x(t)}(Y)v=t w+u_0,\qquad
+A(t)u_t=P_\tau\pi_{-\mathbf x(t)}(Y)v=-t w+u'_0.
+\]
+In the fixed compact picture this gives
+\[
+\langle A(t)u_t,u_t\rangle=-t^2\|w\|^2+O(t).
+\]
+Write $I[\tau]$ for the full $\tau$-isotypic space of the selected standard module. If $B(t)$ is injective on its $\tau$-isotypic source, then
+\[
+\ker\bigl(A(t)|_{I[\tau]}\bigr)=\ker\bigl(A_L|_{I[\tau]}\bigr).
+\]
+The rank is constant, hence so is the inertia by continuity of the Hermitian matrix. If $w\ne0$, the negative index at $t=0$ is positive.
+
+For a constant top row take the type
+\[
+\delta=(a^p\mid\beta),\qquad
+\tau=(a+1,a^{p-1}\mid\beta-f_q).
+\]
+Order the bottom axes with a moving axis last, and let $v$ have bottom highest weight $\beta$. The inducing evaluation $v(1)$ is nonzero on that extremal weight. If $i$ is the top axis paired with $q$, the tensor of $Y=E_{i,p+q}$ with $v$ belongs to $\tau$. Indeed the bottom tensor factor is the highest vector of weight $\beta-f_q$, and the top standard factor can be taken on any axis. For the split generator $H_i$ on this pair, the split projection of $Y$ is $H_i/2$. If $\dot\nu$ is the differential of the moving split character, the projected leading term satisfies
+\[
+w(1)=\tfrac12\dot\nu(H_i)v(1)\ne0.
+\]
+With both rows constant the tensor with either $\mathfrak p^+$ or $\mathfrak p^-$ is irreducible. The same evaluation works in either direction.
+
+\emph{Interior local modules.} If a balanced block has center $\gamma\in(\ell,h)$, each exponent satisfies $x_i\geq\max(h-\gamma,\gamma-\ell)>1/2$. Move all the exponents. For a rectangle the relevant sign-change scalars have $n=1$ and $m=0$ and are nonzero for $x_i+t>1/2$. For a parallelogram, the inward type after removal of the determinant characters has the weights of a tensor product of a standard and a dual standard representation. The angular character on the split pairs requires the two altered coordinates to belong to the same pair in the inducing multiplicity space. The sign changes therefore see weights $1$ and $-1$ on both the lowest and inward types. For either block the relevant $U(2)$ highest-weight differences for an exchange are $0$ and $2$. Indeed a weight with the required angular character can be raised along the exchange root at most once, since the sum on either pair can fall by at most one. The exchange parameter $x_i+x_j+2t$ exceeds one. These observations verify injectivity on the specified compact spaces. The test above proves (U2) and the inward comparison under the first exponent condition. Reversal of an isolated parallelogram with all exponents positive follows from the same factorization on its two determinant types, whose scalars on every factor are nonzero. If some exponents vanish, the normalized sign change at a zero coordinate has eigenvalues $1$ and $-1$ on the two determinant types, by the limit of the rank-one scalars. They lie in different tempered inducing summands, and the two selected quotients cannot contain both types. The lowest-type bijection of Theorem~\ref{bottom} applies to the product of block Levis, giving the reversal criterion in Theorem~\ref{unitinputs}.
+
+\emph{Exterior local modules.} Suppose the top row is constant, every unmatched coordinate is on top, and only the block of smallest content $\gamma$ reaches $h$. Let $c_i$ be the content of the $i$-th paired bottom axis and let $k=p-q$. The lowest-weight formula and compact Frobenius reciprocity give
+\[
+\beta_i=2c_i-a,\qquad
+\sigma|_{U(k)}=\det^a,\qquad
+[I:V_\delta]=\dim V_\beta[\beta]=1,\qquad
+\beta_q=2\gamma-a.
+\]
+Here $\sigma$ is the compact inducing representation and $V_\beta[\beta]$ is the weight space of highest weight $\beta$. The moving pairs all have bottom entry $\beta_q$.
+
+For an exchange involving a moving pair of content $\gamma$ and another pair of content $c\geq\gamma$, put $d=c-\gamma$. The minimum possible sum on the moving pair in the lowest type and the proposed neighbor is $2\gamma-1$. This follows from the minimum top entry $a$ and the minimum bottom entry $\beta_q-1$ among their weights. At the angular weight $(2c,2\gamma)$, a highest weight higher by $j$ exchanges has second entry $2\gamma-j$. Consequently only the compact differences $2d$ and $2d+2$ can contribute. If the other pair is stationary, avoidance of the gap gives
+\[
+x_i-x_j\geq h-\ell+c-\gamma>d+1.
+\]
+The same inequality holds with $x_i+x_j$ in place of $x_i-x_j$. If both pairs move, $d=0$ and $x_i+x_j>2$. Hence every complementary exchange is injective on the specified spaces.
+
+For the sign change in $U(k+1,1)$, restriction of the twisted top standard to $U(k+1)\times U(q-1)$ gives only the determinant and its standard neighbor on $U(k+1)$. With $m=2\gamma-2a$, the endpoint bounds are
+\[
+\begin{array}{ll}
+k>0:\ &\gamma\leq a-(k-1)/2\leq a+(k-1)/2\leq\ell,
+\quad 2x_i\geq 2(h-\gamma)>k+1-m,\\
+k=0:\ &|m|\leq1,\qquad 2x_i>2\geq1+|m|,
+\end{array}
+\]
+In the first line the unmatched parameters are the Harish--Chandra parameters of $\det^a$. In the second line all blocks are balanced, so $a=\gamma$ or $\gamma\pm1/2$. Both sphere multipliers are nonzero. The specified-type test gives the negative vector in $\tau$. For a single trapezoid the opposite direction has the same lower bound $2\gamma-1$ on a moving pair. The top dual standard gives the other sphere multiplier, and the same test applies. Row interchange therefore permits raising the smaller row of an isolated trapezoid.
+
+The second exponent condition for the inward parallelogram comparison is now immediate. If $H$ is the full set, use the first condition. Otherwise take $\ell=\gamma+\max_{j\notin H}x_j$ and $h=\gamma+\min_{i\in H}x_i$, and arrange the raised row on top. The interval consists of the single parallelogram, with the inward direction and the required spectral gap.
+
+\emph{Boundaries.} For a consecutive interval the inducing translation $-\rho(\mathfrak u)$ is constant on its coordinates, and the bottom-layer shift is constant on each row. We translate $\ell,h$ by the inducing translation when working on that interval. The gap width, paired exponents and compact row differences are unchanged. Let $r_c,s_c$ denote row sizes at content $c$, and put $d_c=s_c-r_c$. Write $\epsilon_c\in\{-1/2,0,1/2\}$ for the adjustment on the top row in the lowest-weight formula. For consecutive blocks $c<c'$ both meeting the top row, the difference of their top entries (larger content minus smaller content) is
+\[
+c'-c+(d_c+d_{c'})/2+\epsilon_{c'}-\epsilon_c.
+\]
+Each intervening block without a top entry contributes an additional $1$ to the difference. For the bottom row use $-d_c,-\epsilon_c$. Since $|d_c/2\pm\epsilon_c|\leq1/2$, equality requires consecutive blocks with content difference at most one. At a parallelogram with $\epsilon_c=1/2$, the inward direction lowers the top and raises the bottom. For the nearest relevant row entries at contents $c_-$ and $c_+$, the formula gives
+\[
+\mu_{\rm top}(c)-\mu_{\rm top}(c_-)\geq c-c_->0,\qquad
+\mu_{\rm bot}(c_+)-\mu_{\rm bot}(c)\geq c_+-c>0.
+\]
+An absent boundary imposes no inequality. Row interchange gives the case $\epsilon_c=-1/2$. The same inequalities make the full reversal dominant.
+
+An interior center cannot have an unmatched coordinate. An interior rectangle has a direction available unless its two directions are obstructed. Equality at its boundary must be with the immediate neighbor at distance $1/2$. The obstructions cannot occur on the same side because the sum of the two row differences to a common neighbor is twice the content difference. Thus the two neighbors have centers $\gamma-1/2$ and $\gamma+1/2$. At least one center lies in $(\ell,h)$, since $h-\ell>1$. The neighbor at that center is balanced and cannot be a rectangle, so its inward shift works. This proves (a) using the bottom-layer signature inclusion and the unitary Pieri rule.
+
+For an exterior reaching block, at least one row can be lowered at its smaller-content boundary. If equality occurs in both rows, the same immediate smaller block would have equality in both, contrary to the sum of the two differences. Prescribe such a lowered row and extend along the equal entries in the raised row toward larger contents. Arrange the raised row on top. In this constant row, no larger block meeting the top row can be bottom-heavy, by the difference formula. A bottom-only block cannot intervene between equal top entries. If the starting block is bottom-heavy, no larger top block has equal top entry, and the single-block case applies. Otherwise the interval of blocks meeting the top row has all unmatched coordinates on top. If another block in that interval reaches $h$, take the largest such block as the terminal block of the interval used in the local calculation. The lowered row is strict between two paired blocks with equal top entries, since their bottom difference is twice their content difference. The same calculation permits intervening top-only blocks. The new smaller-content boundary is therefore strict. The choice of the largest block in the raised plateau gives strictness at the larger-content boundary. The adjacent intervals outside these two boundaries are irrelevant to dominance. Transfer the resulting type using Theorem~\ref{bottom}. This proves (b), including the stated choice of row. For (U3), start with the full constant row and apply the same argument, omitting any larger bottom-only blocks, which do not obstruct a top increase or a terminal bottom decrease. The lowered entry is the last of a constant segment in the original second row.
+
+Finally, for a fundamental chain with a gap, either some center is strictly inside the gap or all centers lie on one side, because successive differences are at most one. Apply (a) or (b), using the contragredient if the centers lie above the gap. These arguments begin with the prescribed lowest weight and give (U1).
+\end{proof}
+
+\subsection{Spectral separation}
+Adjoin zero to the positive contents. Let $C$ be its maximal chain with steps at most one.
+
+\begin{lemma}\label{chainseparation}
+Assume Hypothesis~\ref{positive}. If both unitary directions transfer on each chain $I\neq C$, then
+\[
+S_I\subset[h,\infty)\quad\text{or}\quad S_I\subset[-\ell,\ell].
+\]
+On $C$, suppose the witnesses in Theorem~\ref{boundarydirections}(a),(b) transfer, except possibly on designated blocks whose upper endpoints are at most $\ell$. Then every positive block of $C$ has absolute spectrum at most $\ell$.
+\end{lemma}
+\begin{proof}
+By (U1), $S_I$ lies in one component of
+\[
+(-\infty,-h]\cup[-\ell,\ell]\cup[h,\infty).
+\]
+Positive block means exclude the first. On $C$, part (a) excludes centers in the gap. Since $C$ starts at zero and has steps at most one, all its centers are at most $\ell$. Part (b) excludes the remaining upper endpoints. Finally,
+\[
+|\gamma-x|\leq\gamma+x\qquad(\gamma,x\geq0).
+\]
+\end{proof}
+
+\begin{lemma}[Good range]\label{goodrange}
+Suppose a nonempty initial segment of positive blocks has signed coordinates at least $h>0$, and the remaining absolute coordinates are at most $\ell<h$. The Levi with one unitary factor on this segment is in the good range.
+\end{lemma}
+\begin{proof}
+For its index set $I$, the off-Levi pairings satisfy
+\[
+\begin{aligned}
+\lambda_i\pm\lambda_j&\geq h-\ell>0&&(i\in I,\ j\notin I),\\
+\lambda_i+\lambda_j&\geq2h>0&&(i,j\in I,\ i\neq j),\\
+2\lambda_i&\geq2h>0&&\text{(type $B$)},\\
+\lambda_i&\geq h>0&&\text{(type $C$)}.
+\end{aligned}
+\]
+Induction in stages and good-range irreducibility identify the induced module with $X$. The parabolic is proper when its nilradical is nonzero.
+\end{proof}
+
+\begin{lemma}[Terminal separation]\label{terminalseparation}
+Assume all blocks are positive unitary blocks, all absolute coordinates are nonzero, and (U1) transfers on each chain. Under Hypothesis~\ref{positive}, a terminal violation in type $B$ or $D$ gives good-range induction from the full unitary Levi.
+\end{lemma}
+\begin{proof}
+A change of sign in a chain gives consecutive entries $-u<0<v$, with
+\[
+u+v\geq
+\begin{cases}2a_n,&B_n,\\a_{n-1}+a_n,&D_n.\end{cases}
+\]
+Thus (U1) excludes a change of sign. Positive means force every signed coordinate to be positive. All off-Levi sums and short-root pairings are then positive.
+\end{proof}
+
+\subsection{The compact picture}
+Embed a specified $K$-type $U$ by
+\[
+w(k)=\phi(k^{-1}w),\qquad\phi\in\Hom_{K\cap M}(U,\sigma).
+\]
+For $Y\in\pp_0$, write
+\[
+Y=Y_m+Y_a+Z-\theta Z,\qquad W_Y=Z+\theta Z,\qquad Z\in\nn,
+\]
+and extend complex-linearly. Put $T_\Psi(\zeta)(k)=\Psi(k^{-1}\zeta)$.
+
+\begin{lemma}\label{compactaction}
+One has
+\[
+\begin{gathered}
+\pi_\nu(Y)w=T_{\Psi_\nu}(Y\otimes w),\\
+\Psi_\nu(Y\otimes w)=-\phi(W_Yw)+\sigma(Y_m)\phi(w)+(\nu+\rho_P)(Y_a)\phi(w),\\
+P_\tau T_\Psi=T_\Psi P_\tau,\qquad
+P_\tau T_\Psi\neq0\ \Longleftrightarrow\ \Psi P_\tau\neq0.
+\end{gathered}
+\]
+\end{lemma}
+\begin{proof}
+Differentiate normalized equivariance using
+\[
+\exp(-tY)=e^{tW_Y}e^{-tY_m}e^{-tY_a}e^{-2tZ}+O(t^2).
+\]
+The last two assertions follow from $K$-equivariance and $T_\Psi(\zeta)(1)=\Psi(\zeta)$.
+\end{proof}
+
+\begin{lemma}[Transition constant]\label{transition}
+Suppose $U,\tau$ have multiplicity one. On the relevant $\tau$-summand assume
+\[
+\sigma(Y_m)\phi(w)=0,\qquad
+-\phi(W_Yw)+\rho_P(Y_a)\phi(w)=\kappa\Phi(Y\otimes w),\qquad
+\nu(Y_a)\phi(w)=u\Phi(Y\otimes w),
+\]
+where $\Phi\neq0$. The opposite-parabolic operator normalized on $U$ has scalar
+\[
+a_\tau(u)=\frac{u-\kappa}{u+\kappa}.
+\]
+A fixed Weyl identification may multiply this by a constant sign.
+\end{lemma}
+\begin{proof}
+For $\overline P$, $W_Y$ and $\rho_P$ change sign. Hence
+\[
+\Psi_\nu^P=(u+\kappa)\Phi,\quad
+\Psi_\nu^{\overline P}=(u-\kappa)\Phi,\quad
+ a_\tau(u+\kappa)\Phi=(u-\kappa)\Phi.
+\]
+The identity extends meromorphically.
+\end{proof}
+
+\begin{remark}\label{circle}
+For $\SL(2,\R)$,
+\[
+R_uv_j=\frac{u+j+1}{2}v_{j+2}.
+\]
+Thus two real lines give degrees $0,2$ with threshold $1$ for equal parities, and degree $1$ for opposite parities. The end transition $-1\to1$ has threshold zero.
+\end{remark}
+
+\begin{lemma}[Casimir difference]\label{casimir}
+Let $C$ be the compact Casimir, differing from the connection Laplacian by a scalar on the inducing fiber. If the projected action is
+\[
+-b\nabla_{\operatorname{grad}f}+(u+\rho_0)M_f,\qquad
+b\Delta f=2\rho_0f,
+\]
+then $\kappa=b(c_\tau-c_U)/2$, provided $P_\tau M_f|_U\neq0$.
+\end{lemma}
+\begin{proof}
+\[
+[C,M_f]=M_{\Delta f}-2\nabla_{\operatorname{grad}f},\qquad
+ d\pi_u=uM_f+\frac b2[C,M_f].\qedhere
+\]
+\end{proof}
+
+\subsection{Tempered selection and reordering}
+\begin{lemma}\label{selection}
+Suppose $[S:U]=1$ for a specified lowest type. A tempered induction in the inducing data has exactly one irreducible summand contributing $U$. Fixed tempered data give a fixed selection. Natural parabolic operators restrict to the selected induced summand.
+\end{lemma}
+\begin{proof}
+For the finite unitary decomposition $T=\bigoplus_\eta T_\eta$,
+\[
+1=[S:U]=\sum_\eta[I(T_\eta):U].
+\]
+Exactly one nonnegative integer is one. Real twists on other factors do not change compact multiplicities. Naturality holds for the convergent intertwining integrals and then meromorphically.
+\end{proof}
+
+\begin{lemma}\label{reordering}
+Suppose every sorting operator and its inverse are regular and invertible on $U,\tau$, also at equal exponents, and preserve the tempered summand selected by $U$. Normalization on $U$ identifies the quotient multiplicities and signatures on $\tau$ before and after sorting.
+\end{lemma}
+\begin{proof}
+On compact multiplicity spaces,
+\[
+H'=R^*HR,\qquad R,\ R^{-1}\text{ regular}.
+\]
+Continue this identity to equality and pass to the quotients by the radicals.
+\end{proof}
+
+\subsection{Multiplicity and signature}
+Let $Z=Z_{\mathrm{res}}\boxtimes Z_u$ correspond to $X$ on an intermediate $\theta$-stable Levi. On the residual factor put
+\[
+S(v)=I_P(\sigma,\nu_0+vz),\qquad v\geq0.
+\]
+All data below are taken on the selected tempered summands.
+\begin{enumerate}[label=(D\arabic*),leftmargin=3em]
+\item $[S(v):U]=1$ for a fixed lowest type $U$; its irreducible constituent is $J(v)$, with $J(0)=Z_{\mathrm{res}}$.
+\item The long operator factors as $A(v)=C(v)B(v)$ through a Levi $L_0$, with $z|_{[\llie_0,\llie_0]}=0$. The remaining data are fixed. All reorderings satisfy Lemma~\ref{reordering}.
+\item $J(v)$ is Hermitian for every $v\geq0$.
+\item For some $\tau\subset U\otimes\pp_{\mathrm{res}}$,
+\[
+\Phi_zP_\tau\neq0,\qquad \Phi_z(Y\otimes w)=z(Y_a)\phi(w).
+\]
+\item Every rank-one factor of $C(v)$ is regular and injective on every local type contributing to $\tau$.
+\end{enumerate}
+
+\begin{theorem}[Deformation and transfer]\label{residualdeformation}\label{saturation}\label{inertia}\label{leading}
+Under (D1)--(D5), the form positive on $U$ has a negative vector in $J(0)[\tau]$. If
+\begin{equation}\label{ambientcheck}
+\Delta=\hw(\tau)-\hw(U),\qquad
+\mu+\Delta\text{ is $K$-dominant},\qquad
+V_{\mu+\Delta}\subset V_\mu\otimes\pp,
+\end{equation}
+then $X$ is non-unitary up to level $\pp$.
+\end{theorem}
+\begin{proof}
+\emph{Multiplicity.} The compact matrix $B(v)=B$ is fixed, since its moving twist is central. By (D5), the image theorem, and Lemma~\ref{reordering},
+\begin{equation}\label{rankidentity}
+[J(v):\tau]=\rank A_\tau(v)=\rank B_\tau.
+\end{equation}
+Here $A_\tau,B_\tau$ act on the compact multiplicity spaces.
+
+\emph{Signature.} Put $T(v)=U(\llie_{\mathrm{res}})U\subset S(v)$. If $J(v)=N/M$, multiplicity one gives $U\subset N$, $U\cap M=0$, and hence $T(v)\twoheadrightarrow J(v)$. Pull back the form, with $h_v|_U=\langle\ ,\ \rangle_K$. At $v_0$, choose
+\[
+w_i(v)=P_\tau\pi_v(D_i)u_i
+\]
+whose images form a basis of $J(v_0)[\tau]$. For the conjugate-linear anti-involution $Y^\dagger=-Y$ on the real Lie algebra,
+\begin{equation}\label{gram}
+ h_v(w_i(v),w_j(v))
+ =\pair{u_i}{P_U\pi_v(D_i^\dagger)P_\tau\pi_v(D_j)u_j}_K\in\C[v].
+\end{equation}
+The Gram determinant is nonzero at $v_0$. By \eqref{rankidentity}, the same vectors form a basis nearby. Thus the positive and negative indices are locally constant, hence constant on $[0,\infty)$.
+
+\emph{Negativity.} Write $\pi_v(Y)=\pi_0(Y)+vM_z(Y)$. Choose real $Y,u$ with $P_\tau M_z(Y)u\neq0$, using (D4) and Lemma~\ref{compactaction}. Since $M_z(Y)^*=M_z(Y)$,
+\[
+\begin{aligned}
+h_v(P_\tau\pi_v(Y)u,P_\tau\pi_v(Y)u)
+&=-\pair{u}{P_U\pi_v(Y)P_\tau\pi_v(Y)u}_K\\
+&=-v^2\norm{P_\tau M_z(Y)u}_K^2+O(v).
+\end{aligned}
+\]
+The negative index is nonzero for large $v$, hence at zero. Tensor with fixed nonisotropic lowest-type vectors on the other factors and apply \eqref{bottomformula} and \eqref{ambientcheck}.
+\end{proof}
+
+The theorem is independent of the root system. For each family it remains to give the residual datum, a detected type, all its local branching possibilities, and the inequalities excluding the local kernels. The classical cases are assembled in Section~\ref{assembly}.
+
+\section{The split symplectic group}\label{combinatoricssp}\label{splitproof}
+Let $G=\Sp(2n,\R)$, $K=U(n)$, and $V=\C^n$. Then
+\[
+\pp^+=\Sym^2V,\qquad \pp^-=(\Sym^2V)^*.
+\]
+Pieri adds or removes a horizontal strip of two boxes. Conjugation by $\operatorname{diag}(I_n,-I_n)$ exchanges the two directions.
+
+\subsection{The contents and transfer}
+For a lowest weight $\mu$, put $y_i=\mu_i+n+1-2i$. Arrange $|y_i|$ as $b_1\geq\cdots\geq b_n$. Let $N_<(B)$ count smaller absolute sites and $t(B)$ be the multiplicity of $B$ minus one.
+
+\begin{lemma}\label{projectionlemma}
+The compact contents are
+\begin{equation}\label{spcontents}
+g(B)=B-1-N_<(B)-\frac{t(B)}2,\qquad
+c_i=\sgn(y_i)\max(0,g(|y_i|)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The two rows of absolute sites have spacing at least two. Thus
+\[
+b_i-b_{i+2}\geq2.
+\]
+The only inversions of $(b_1-n,b_2-n+1,\ldots,b_n-1)$ are disjoint equal-site pairs. Average each pair and truncate the negative tail. At an untied site $B=b_r$, $N_<(B)=n-r$; at a tie $b_r=b_{r+1}$, $N_<(B)=n-r-1$. Both give \eqref{spcontents}.
+\end{proof}
+
+Let $d=\#\{y_i>0\}$, $e=n-d$. The folded weight and contents are
+\[
+\widehat\mu=((\mu_i+e)_{i\leq d}\mid(-\mu_{n+1-j}+d)_{j\leq e}),
+\qquad c_U(B)=g(B)+\frac{n+1}{2}.
+\]
+The additional roots are $f_i+f_j$, $i\leq j$, where $f_i=e_i$ on the first row and $f_i=-e_i$ on the reversed second row. Their noncompact sums have rows $d+1,e+1$; hence
+\[
+e+(d+1)=d+(e+1)=n+1.
+\]
+The local unitary data differ by the common twist $\det^{n+1}$.
+
+\begin{lemma}\label{spseparation}\label{spjunction}\label{sptransfer}
+A directional unitary witness on positive blocks transfers to $G$ whenever its outer unitary inequalities hold. Moreover,
+\[
+\mu_i-\mu_{i+1}\geq c_i-c_{i+1}-1.
+\]
+\end{lemma}
+\begin{proof}
+In one row, with $D=B-B'$, subtraction in \eqref{spcontents} gives
+\[
+g(B)-g(B')=D-1-\#\{\text{opposite sites in }(B',B)\}
+-\frac{t(B)+t(B')}2\leq D-1.
+\]
+Truncation is monotone and $1$-Lipschitz. At the junction put $B=y_d\geq1$, $E=-y_{d+1}\geq0$. By \eqref{spcontents}, $c_d\leq B-1$ and $-c_{d+1}\leq E$. Thus $c_d-c_{d+1}\leq B+E-1=\mu_d-\mu_{d+1}+1$. Also
+\[
+\begin{array}{c|c|c}
+\mu_d-\mu_{d+1}&(y_d,y_{d+1})&\text{contents}\\ \hline
+0&(1,-1),(2,0)&c_d=c_{d+1}=0\\
+1&(3,0),(2,-1),(1,-2)&c_dc_{d+1}=0.
+\end{array}
+\]
+A positive-block change therefore preserves the junction inequality. Its unfolded change is $\pm(e_i+e_j)$, $i\leq d<j$. For nonadjacent positions, dominance gives
+\[
+\mu_i\geq\mu_{j-1}>\mu_j\quad(+),\qquad
+\mu_i>\mu_{i+1}\geq\mu_j\quad(-).
+\]
+For adjacent positions, the displayed table gives $\mu_i-\mu_j\geq2$. Thus the boxes form a horizontal strip. Apply \eqref{bottomformula}. A permitted reversal preserves the absolute sites and the same inequalities.
+\end{proof}
+
+\begin{proposition}\label{spzeroreduction}\label{reductionsp}
+Under Hypothesis~\ref{positive}, every positive block of the chain $C$ through zero has absolute spectrum at most $\ell$, and some zero-block exponent is at least $h$.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{chainseparation} and the preceding transfer lemma. If the zero-block coordinates were also low, Lemma~\ref{goodrange} would give proper good-range induction. The upper unitary factor is nonempty and its nilradical contains $2f_i$, even when the residual factor is empty.
+\end{proof}
+
+\subsection{The central datum}\label{centralsp}
+Put
+\[
+\begin{gathered}
+P=\#\{c_i>1/2\},\quad Q=\#\{c_i<-1/2\},\quad
+n_0=n-P-Q,\quad \kappa_0=P-Q,\\
+\mu^0=(\mu_{P+1},\ldots,\mu_{n-Q})-\kappa_0.
+\end{gathered}
+\]
+Then $\mu^0_j+n_0+1-2j=y_{P+j}$.
+
+\begin{lemma}\label{centralnormal}\label{spexterior}
+After duality,
+\[
+\mu^0=(1^{s+j},0^b,(-1)^s),\qquad
+\mu_P\geq\kappa_0+1\ (P>0),\quad
+\mu_{n-Q+1}\leq\kappa_0-1\ (Q>0).
+\]
+The real inducing data are $s$ planes $D_2$, $j$ sign lines, and $b$ trivial lines. Here $D_k$ is the real discrete plane representation with lowest circle weights $\pm k$.
+\end{lemma}
+\begin{proof}
+If $\mu^0_1\geq2$, its site is at least $n_0+1$, so its content is at least one, contrary to $|c|\leq1/2$. Reflect for the lower end. Mirrored entries $1,-1$ form content-$1/2$ pairs; the remaining entries have content zero. By \cite[Propositions 4.1--4.2 and Theorem 4.3]{SRV}, each pair has Harish-Chandra parameter $(1/2,-1/2)$ before the real twist, giving $D_2$. On the remaining axes the diagonal sign characters in $\bigwedge^j\C^{j+b}$ are products of $j$ distinct coordinate characters. Finally,
+\[
+\mu_P\leq\kappa_0\ \Longrightarrow\ y_P\leq n_0+1
+\ \Longrightarrow\ c_P\leq1/2,
+\]
+again a contradiction; reflect at the lower boundary.
+\end{proof}
+
+Let $E=\{\iota:x_\iota\geq h\}$ among the zero-block lines. Move
+\[
+x_\iota(v)=x_\iota+v\one_E(\iota),\qquad v\geq0.
+\]
+The moving lines remain above the fixed data. Their common twist is central on the moving general linear factor, and $\theta=\Ad(iI)$. In the compact picture,
+\begin{equation}\label{spmoving}
+\Phi_z(e_ie_j\otimes w)=c\delta_{ij}\one_E(i)\phi(w),\qquad c\neq0,
+\end{equation}
+with the dual formula on $\pp^-$.
+
+\subsection{The sign-character case}\label{signsp}
+\begin{proposition}\label{signnonzero}\label{signsaturation}\label{signambient}\label{signconclusion}
+If $E$ contains a sign line, the type
+\[
+\tau_-=(1^{s+j-1},0^b,(-1)^{s+1})
+\]
+satisfies Theorem~\ref{residualdeformation} and \eqref{ambientcheck}.
+\end{proposition}
+\begin{proof}
+\emph{Nonvanishing.} Up to $\det^{-1}$,
+\[
+V_{\mu^{0*}}=V_{(2^s,1^b)},\qquad V_{\tau_-^*}=V_{(2^{s+1},1^b)}.
+\]
+Realize the source in $\bigwedge^{s+b}V_0\otimes\bigwedge^sV_0$ and use
+\[
+L(uv\otimes\alpha\otimes\beta)
+=(u\wedge\alpha)\otimes(v\wedge\beta)
+ +(v\wedge\alpha)\otimes(u\wedge\beta).
+\]
+Pieri leaves only $V_{(2^{s+1},1^b)}$ in its image. Choose isotropic plane vectors $w_i$ and trivial-axis vectors $t_i$, and put
+\[
+\beta=\bigwedge_iw_i,\qquad\alpha=\beta\wedge\bigwedge_it_i.
+\]
+This extremal fiber occurs once: every plane uses degree two and the line parities fix the remaining monomial. Hence $[S:V_{\mu^0}]=1$, and
+\[
+L\left(\sum_{\iota\in E}e_\iota^2\otimes\alpha\otimes\beta\right)
+=2\sum_{\substack{\iota\in E\\\text{sign line}}}
+(e_\iota\wedge\alpha)\otimes(e_\iota\wedge\beta)\neq0.
+\]
+The summands are independent.
+
+\emph{Local types.} Since every coordinate of $\tau_-$ lies in $[-1,1]$,
+\[
+\begin{array}{c|c|c}
+\text{factor}&\text{possible degrees}&\text{threshold}\\ \hline
+\text{two lines, equal parity}&0,2&1\\
+\text{two lines, opposite parity}&1&--\\
+D_2\text{ and a line}&2&--\\
+\text{end}&0\text{ or }\pm1&0.
+\end{array}
+\]
+The plane requires degree at least two; restriction of a weight of spread at most two gives degree at most two. Moving--fixed parameters exceed one, moving sums exceed one, and the odd end parameter is positive. Thus (D5) holds. Lemma~\ref{selection} fixes the zero-exponent summand.
+
+\emph{Transfer.} The upper boundary decreases, the lowest changed entry is at least $\kappa_0-1$, and the next exterior entry is at most $\kappa_0-1$. The horizontal-strip removal remains global. Apply Theorem~\ref{residualdeformation}.
+\end{proof}
+
+\subsection{The trivial-character case}\label{trivialsp}
+Assume all moving lines are initially trivial. If $P=0$ or $\mu_P\geq\kappa_0+2$, put $p=q=m=0$. Otherwise retain the maximal plateau of $p$ entries $\kappa_0+1$ ending at $P$, together with the negative exterior sites
+\[
+X_1<\cdots<X_q\leq n_0+2p+1,
+\qquad X_i=n_0+2r_i+\epsilon_i,\quad\epsilon_i\in\{0,1\}.
+\]
+Put $m=p-q$, $A=m+1$, and $R=s+q$.
+
+\begin{lemma}[Plateau normal form]\label{plateau}
+The retained positions are complete blocks. The paired contents and unmatched contents are
+\[
+\gamma_i=r_i-i+\frac{1+\epsilon_i}{2},\qquad 1,\ldots,m.
+\]
+\end{lemma}
+\begin{proof}
+Spacing gives $1\leq r_1<\cdots<r_q\leq p$, and
+\[
+N_<(n_0+2r_i)=n_0+r_i+i-2,\qquad
+c(n_0+2r)=r-\#\{i:r_i<r\}
+\]
+at an unmatched site. The latter enumerates $1,\ldots,m$. With $T=n_0+2p$, the next positive site is at least $T+3$. A negative site at $T+2$ excludes $T+1$; otherwise it is at least $T+3$. Formula \eqref{spcontents} gives strictly larger exterior contents. For $p=0$, the cut is at $1/2$.
+\end{proof}
+
+Let $k_i=2$ on the original planes and $k_i=2\gamma_i+1$ on the added pairs, in increasing order. Removing the shift $\kappa_0-m$ gives
+\begin{equation}\label{enlargedweight}
+\eta=(A^{m+R+j},(A-1)^b,A-k_1,\ldots,A-k_R),
+\end{equation}
+with data
+\begin{equation}\label{enlargeddata}
+\boxtimes_iD_{k_i}|\det|^{t_i}\boxtimes
+\boxtimes_\alpha\sgn^A|\cdot|^{y_\alpha}\boxtimes
+\boxtimes_\iota\sgn^{A-1}|\cdot|^{x_\iota}\boxtimes H_m.
+\end{equation}
+Here $H_m$ has lowest type $\det^A$ and holomorphic discrete parameter $(m,\ldots,1)$; $H_0=1$. The lowest-type correspondence gives the specified lowest type \eqref{enlargedweight}. The retained contents form a chain through zero, so
+\[
+m,\quad |t_i|+(k_i-1)/2,\quad y\ \leq\ell
+\]
+for every fixed line exponent $y$. Consequently
+\begin{equation}\label{spstrict}
+x_\iota>A,\qquad x_\iota\pm t_i>(k_i+1)/2,\qquad x_\iota\pm y>1.
+\end{equation}
+
+Put $N=m+2R+j+b$ and
+\[
+\mathcal T^+=\{\tau:V_\tau\subset V_\eta\otimes\Sym^2\C^N,\ \tau_1\leq A+1\}.
+\]
+\begin{lemma}\label{spbranching}
+For $\tau\in\mathcal T^+$, every product fiber meeting \eqref{enlargeddata} differs from the original fiber by exactly one change
+\[
+(A,A-k_i)\mapsto(A+1,A-k_i+1),\qquad
+A-1\mapsto A+1.
+\]
+Also $[S:V_\eta]=1$.
+\end{lemma}
+\begin{proof}
+Pieri gives $\tau_1+\tau_2\leq2A+1$. Thus at most one fiber entry is $A+1$. The possibilities are
+\[
+\begin{array}{c|c}
+D_{k_i}&(A+c_i,A+c_i-k_i-2r_i),\quad c_i\leq1,\ r_i\geq0\\
+\sgn^A&A+2a_\alpha,\quad a_\alpha\leq0\\
+\sgn^{A-1}&A-1+2b_\iota,\quad b_\iota\leq1\\
+H_m&\det^A.
+\end{array}
+\]
+The last row follows because every other $H_m$-type has first entry at least $A+2$. Comparing traces,
+\[
+\sum_i(c_i-r_i)+\sum_\alpha a_\alpha+\sum_\iota b_\iota=1.
+\]
+A positive term requires an entry $A+1$; therefore precisely one term is one and all others vanish. For the source, every entry is at most $A$ and the trace excess is zero. All terms vanish, and the resulting product weight is extremal of multiplicity one.
+\end{proof}
+
+\subsection{The local constants}
+\begin{lemma}[Symplectic end]\label{spend}
+For $\sgn^{A-1}|\cdot|^x\boxtimes H_m$ on $\Sp(2m+2,\R)$,
+\[
+(A^m,A-1)\longrightarrow(A+1,A^m),\qquad \kappa=A=m+1.
+\]
+\end{lemma}
+\begin{proof}
+Index the active line by zero. On an upper-right block $2(s_{ij})$,
+\[
+\Phi_0=s_{00}\phi,\quad W_Y=-s_{00}E_{00}-2\sum_{i>0}s_{0i}E_{i0},\quad
+\rho_P(Y_a)=As_{00}.
+\]
+The derived-Levi term takes the lowest fiber into $\det^A\otimes\Sym^2\C^m$, absent from the target by interlacing. For $\Omega=\sum E_{ij}\otimes E_{ji}$,
+\[
+\Phi_0\Omega=2s_{00}\phi(E_{00}\cdot)+2\sum_{i>0}s_{0i}\phi(E_{i0}\cdot),\qquad
+-\phi(W_Y\cdot)+As_{00}\phi=\Phi_0(\Omega+1).
+\]
+The two Pieri eigenvalues are $2A$ and $A-1$. Hence
+\[
+P_T=\frac{2A-\Omega}{A+1},\qquad
+\Phi_0P_T(e_0^2\otimes w)=\frac{2\phi(w)}{A+1}\neq0,\qquad \kappa=A.
+\]
+Interlacing gives multiplicity one. For $m=0$, use Remark~\ref{circle}.
+\end{proof}
+
+\begin{lemma}[Real plane exchange]\label{realplane}
+For $D_k|\det|^t$ and a real character of exponent $x$,
+\[
+V_k\longrightarrow V_{k+1},\qquad
+u=x\pm t,\qquad \kappa=(k+1)/2\quad(k\geq2).
+\]
+\end{lemma}
+\begin{proof}
+Take $\nn=\langle E_{31},E_{32}\rangle$, $L_{ij}=E_{ij}-E_{ji}$, and
+$\Omega_o=\sum_{i<j}\ad(L_{ij})\otimes L_{ij}$. For traceless symmetric $Y$,
+\[
+\begin{gathered}
+\Phi_0=Y_{33}\phi,\qquad \Phi_0\Omega_o=2\phi(W_Y\cdot),\qquad
+\rho_P(Y_a)=\frac32Y_{33},\\
+\Omega_o|_{V_{k+1}}=\frac{6+k(k+1)-(k+1)(k+2)}2=2-k.
+\end{gathered}
+\]
+The derived plane term has weights $\pm(k+2)$, absent from $V_{k+1}$. Thus
+\[
+\kappa=\frac32-\frac{2-k}{2}=\frac{k+1}{2}.
+\]
+A highest vector combines $(1,k)$ and $(2,k-1)$ with nonzero coefficients; lowering gives a nonzero $(0,k)$ component. The fiber weights $\pm k$ occur once and are exchanged by reflection. Apply Lemma~\ref{transition}.
+\end{proof}
+
+\begin{proposition}\label{spplussaturation}\label{spplusnonzero}\label{spplusambient}\label{trivialconclusion}
+Some $\tau\in\mathcal T^+$ satisfies Theorem~\ref{residualdeformation} and \eqref{ambientcheck}.
+\end{proposition}
+\begin{proof}
+\emph{Local branching.} Let $\epsilon=1$ if the unique raise lies inside the local factor, and zero otherwise. Its largest entry is at most $A+\epsilon$. The local bounds are
+\[
+\begin{array}{c|c|c}
+\text{factor}&\text{trace or interlacing}&\text{possible types}\\ \hline
+\text{equal-parity lines}&2A-2+2\epsilon&0,2\\
+\text{opposite-parity lines}&2A-1+2\epsilon&1\\
+D_k\text{ and a line}&3A-k-1+2\epsilon&k,k+1\\
+\text{end}&(A+r,A^{m-1},A-s)&(A^m,A-1),(A+1,A^m).
+\end{array}
+\]
+For the plane row, $a_1+a_2\leq2A+\epsilon$ bounds the spread by $k+1$. For the end,
+\[
+r-s=-1+2\epsilon,\qquad0\leq r\leq\epsilon.
+\]
+In particular, $\epsilon=0$ forces $r=0$, excluding $(r,s)=(1,2)$. Equations \eqref{spstrict} and the moving-sum bound $x_\iota+x_{\iota'}>1$ exclude every local kernel.
+
+\emph{Detection.} A constituent outside $\mathcal T^+$ is the Cartan component of first entry $A+2$ and tensor-Casimir eigenvalue $2A$. If $\eta_1=A-1$, there is no such constituent. Thus
+\[
+\im(\Omega-2A)\subseteq\bigoplus_{\tau\in\mathcal T^+}V_\tau.
+\]
+For a moving line $\iota$ and a weight vector $w$ of weight $\xi$ with $\phi(w)\neq0$,
+\[
+\Phi_z(\Omega-2A)(e_\iota^2\otimes w)
+=2c(\xi_\iota-A)\phi(w)\neq0,
+\qquad \xi_\iota\equiv A-1\pmod2.
+\]
+
+\emph{Transfer.} Restoring the shift gives
+\[
+\tau_1+\kappa_0-m\leq\kappa_0+2\leq\text{next exterior entry}.
+\]
+The bottom entry only increases; the horizontal strip remains global. The source is multiplicity one by Lemma~\ref{spbranching}; Lemma~\ref{selection} fixes the tempered datum. The remaining hypotheses were verified after \eqref{spmoving}. Apply Theorem~\ref{residualdeformation}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} for $\Sp(2n,\R)$]
+Under Hypothesis~\ref{positive}, Proposition~\ref{spzeroreduction} gives $E\neq\varnothing$. A moving sign line is covered by Proposition~\ref{signconclusion}; otherwise Proposition~\ref{trivialconclusion} applies. Both contradict positivity.
+\end{proof}
+
+\section{The quaternionic symplectic group}\label{quaternionicsp}
+Let $G=\Sp(p,q)$, $K=\Sp(p)\times\Sp(q)$, $N=p+q$, and
+\[
+\pp=E\boxtimes F,\qquad
+\mu=(\alpha\mid\beta),\qquad
+ y_i=\alpha_i+2(p+1-i),\quad z_j=\beta_j+2(q+1-j).
+\]
+The rows $\alpha,\beta$ are decreasing and nonnegative.
+
+\subsection{Contents and transfer}
+\begin{lemma}\label{quattransfer}
+The contents are
+\[
+c(B)=B-1-n_<(B)-t(B)/2\geq1/2.
+\]
+On contents greater than one, the unitary directional witnesses transfer at level $\pp$.
+\end{lemma}
+\begin{proof}
+Subtract $(N,\ldots,1)$ from the decreasing sites and average ties. Two-step spacing is at least two, and the least average is at least $2-1-1/2=1/2$. For
+\[
+\widehat\mu=(\alpha+(p+1)\one_p\mid\beta+(q+1)\one_q),
+\]
+the unitary sites agree, and
+\[
+c_U=c+(N+1)/2,\qquad
+(\widehat\mu-\mu)+(q\one_p\mid p\one_q)
+=((N+1)\one_p\mid(N+1)\one_q).
+\]
+Thus the data differ by a common determinant twist. The additional compact wall is
+\[
+\alpha_p=0\ \Longrightarrow\ y_p=2\ \Longrightarrow\ c(2)\in\{1/2,1\},
+\]
+and similarly for $\beta_q$. A witness above content one cannot lower a terminal zero. The defining representations are minuscule:
+\[
+V_\alpha\otimes E=\bigoplus_{\alpha\pm e_i\text{ dominant}}V_{\alpha\pm e_i}.
+\]
+Apply this in both rows and then \eqref{bottomformula}. Reorientation preserves the sites and the same wall test.
+\end{proof}
+
+\subsection{The residual datum}
+Let $a\geq b$ be the terminal zero lengths. Retain both tails and the additional second-row sites
+\[
+X_1<\cdots<X_R\leq2a+1,\qquad s=b+R,\quad m=a-s.
+\]
+
+\begin{proposition}\label{quatnormal}
+These are complete blocks defining $\Sp(a,s)$, with zero residual shift and
+\begin{equation}\label{quatdata}
+\begin{gathered}
+U=(0^a\mid\lambda),\qquad \lambda=(k_R,\ldots,k_1,0^b),\qquad1\leq k_i\leq2m+1,\\
+S=\Ind\left(\boxtimes_{j=1}^s\sigma_{\lambda_j}\Nrd^{x_j}\boxtimes1_{\Sp(m)}\right),
+\qquad \sigma_k=\Sym^k\C^2,\quad \Nrd(q)=|q|^2.
+\end{gathered}
+\end{equation}
+The type $U$ is lowest and $[S:U]=1$.
+\end{proposition}
+\begin{proof}
+\emph{Sites.} Write $X_i=2b+2r_i+\epsilon_i$. Then
+\[
+i\leq r_i\leq i+m,\qquad
+k_i=2(r_i-i)+\epsilon_i,\qquad\epsilon_i\in\{0,1\}.
+\]
+Counting gives
+\[
+\begin{array}{c|c}
+\text{sites}&\text{contents}\\ \hline
+2h,2h\ (h\leq b)&1/2\\
+X_i,2b+2r_i&(k_i+1)/2\\
+2b+2h\ (h\notin\{r_i\})&h-\#\{i:r_i<h\}.
+\end{array}
+\]
+The last row is $1,\ldots,m$. If the first exterior site is $2a+2$, its content is $m+1$, $m>0$, and $k_i\leq2m$. Otherwise exterior content is at least $m+3/2$. Thus all retained contents are strictly smaller, and all contents at most one are retained. Exterior roots cancel in opposite pairs on residual coordinates. The dictionary is
+\[
+\gamma\longleftrightarrow\sigma_{2\gamma-1}\Nrd^x,
+\quad\text{spectrum }x\pm\gamma;
+\qquad(1,\ldots,m)\longleftrightarrow1_{\Sp(m)}
+\]
+\cite[(2.6), (2.9), (2.11)]{LPTZ}.
+
+\emph{Multiplicity.} On $\Sp(m)\times\Sp(1)^s_{\mathrm{diag}}$, the fiber highest line in $U$ is the one-dimensional extremal weight-$\lambda$ line. Hence $[S:U]=1$.
+
+\emph{Lowestness.} For another occurring type $(\xi\mid\eta)$, put $t_i=\xi_i+\eta_i$. The diagonal-torus weight bound gives
+\begin{equation}\label{quatprefix}
+\sum_{i\leq j}t_i\geq\sum_{i\leq j}\lambda_i\qquad(1\leq j\leq s).
+\end{equation}
+Set
+\[
+H_m(t)=\min_{0\leq u\leq t,\ u\in\Z}\{u^2+(t-u)^2+4mu\}.
+\]
+Its increments are the increasing merge of $1,3,5,\ldots$ and $4m+1,4m+3,\ldots$. Moreover,
+\[
+H_m(k)=k^2\quad(0\leq k\leq2m+1),\qquad
+2u(u+2m-k)\geq0\quad(u\in\Z_{>0}).
+\]
+For decreasing $t_i,\lambda_i$, \eqref{quatprefix} implies
+\[
+\sum_i(t_i-h)_+=\max_j\left(\sum_{i\leq j}t_i-jh\right)
+\geq\sum_i(\lambda_i-h)_+.
+\]
+Expand $H_m$ in $t,(t-h)_+$ and use Abel summation for $4(s+1-i)$. With
+$\Delta(\xi,\eta)=\norm{(\xi\mid\eta)+2\rho_c}^2-\norm{2\rho_c}^2$,
+\[
+\begin{aligned}
+\Delta(\xi,\eta)
+&\geq\sum_{i=1}^s\{H_m(t_i)+4(s+1-i)t_i\}\\
+&\geq\sum_{i=1}^s\{\lambda_i^2+4(s+1-i)\lambda_i\}
+=\Delta(0,\lambda).
+\end{aligned}
+\]
+The omitted tail terms are nonnegative. Lemma~\ref{selection} fixes the tempered summand.
+\end{proof}
+
+\subsection{The deformation}
+\begin{proposition}\label{quatdeformation}
+Take the exponents in \eqref{quatdata} nonnegative and suppose $m\leq\ell$. Move a nonempty set $I$ of lines of compact weights $k=0,1$. Assume
+\[
+y+(l+1)/2\leq\ell\quad\text{on fixed lines},\qquad
+x>\begin{cases}\ell+3/2,&k=0,\\\max(\ell,1/2),&k=1\end{cases}
+\]
+on moving lines. Then Theorem~\ref{residualdeformation} applies to an ambient bottom-layer type.
+\end{proposition}
+\begin{proof}
+\emph{Detecting types.} Permute equal fibers so that the changed index is moving. If a weight-one line moves, take
+\[
+\epsilon=-1,\qquad\tau_-=(1,0^{a-1}\mid\lambda-e_R).
+\]
+Otherwise take
+\[
+\epsilon=1,\qquad\tau_+=(1,0^{a-1}\mid\lambda+e_{R+1}).
+\]
+The changes raise a first zero and lower a last one, or raise first zeros in both rows. Complete tails and zero shift give ambient dominance; the minuscule rule gives occurrence.
+
+Write $h_j=e_1\wedge\cdots\wedge e_j$ and realize
+\[
+u_\lambda=h_R\otimes u'\in
+\bigwedge_0^RF\otimes V_{\lambda-\wt(h_R)}.
+\]
+On the highest fiber,
+\[
+\Phi_z^*w=\sum_{i\in I}
+(e_i^E\otimes f_i^F-f_i^E\otimes e_i^F)\otimes u_\lambda.
+\]
+For $\tau_-$ use $\iota_{f_R}h_R=\pm h_{R-1}$; $u'$ has no $e_R$ contribution since $\lambda_R=1$. For $\tau_+$ use $e_{R+1}\wedge h_R=\pm h_{R+1}$. The Cartan projections are nonzero; independent $E$ axes prevent cancellation.
+
+\emph{Local types.} For an exchange of fibers $k,l$, the local $\Sp(2)$ weight $(A,B)$ satisfies
+\begin{equation}\label{quatlocalbound}
+\begin{gathered}
+k+l\leq A+B\leq k+l+1+\epsilon,\qquad
+|k-l|\leq A-B\leq k+l,\\
+A+B\equiv k+l\pmod2.
+\end{gathered}
+\end{equation}
+The first lower bound and the middle bounds are $\Spin(5)$--$\Spin(4)$ interlacing under
+\[
+(A,B)\mapsto((A+B)/2,(A-B)/2),\quad
+(k,l)\mapsto((k+l)/2,(k-l)/2).
+\]
+The upper bound follows from the small-row degree $|\lambda|+\epsilon$, one large-row box, and the prescribed exterior degrees. At an end the large-row type is trivial or standard; in the latter case
+\[
+b'\in\{k-1,k+1\},\qquad0\leq b'\leq k+\epsilon.
+\]
+Thus only the following additional transitions occur:
+\[
+\begin{array}{c|c|c|c}
+\text{factor, fiber}&U&T&\kappa\\ \hline
+\GL(2,\HH),\ 0,l&(l,0)&(l+1,1)&(l+4)/2\\
+\GL(2,\HH),\ 1,l\geq1&(l,1)&(l+1,0)&(l+1)/2\\
+\Sp(m+1,1),\ 0&(0\mid0)&(1,0^m\mid1)&m+3/2\\
+\Sp(m+1,1),\ 1&(0\mid1)&(1,0^m\mid0)&m.
+\end{array}
+\]
+
+\emph{Exchange constants.} On the unit four-sphere,
+\[
+\Delta f=4f,\quad \rho=2,\quad
+C(A,B)=\tfrac12\{A(A+4)+B(B+2)\},\quad
+2\kappa=C(T)-C(U).
+\]
+The first transition is a nonzero Cartan product. For the second, choose isotropic $a',b'$ on the two planes and $D$ acting by $+1,-1$. Then
+\[
+w'=a'\otimes(b')^l-b'\otimes a'(b')^{l-1}\in(l,1),\qquad
+\operatorname{sym}((D\otimes1)w')=2a'(b')^l\neq0.
+\]
+Both symmetrization and symplectic contraction kill $w'$. The Casimir differences are $l+4,l+1$.
+
+\emph{End constants.} The spherical derivative and scalar are
+\[
+\pi_x(Y)1=(2x+2m+3)f,\qquad
+ a_0(x)=\frac{m+3/2-x}{m+3/2+x}.
+\]
+For weight one, put $d=m+1$, $Q=z^*\zeta$ on the unit sphere in $\HH^d$, and
+$T=\{\zeta\mapsto\zeta^*v\}$. The multiplier
+\[
+|C\zeta+D|^{-2x-2d}(C\zeta+D)^{-1}
+\]
+gives $\pi_x(Y)w=((x+d+1)Q+(x+d)\overline Q)w$. For $z=e_1$,
+\[
+\mathbb E(\zeta_1^2)=-\frac1{2d},\quad
+\mathbb E|\zeta_1|^2=\frac1d,\quad
+P_T(Qw)=-\tfrac12\overline Qw,\quad P_T(\overline Qw)=\overline Qw.
+\]
+Hence
+\[
+P_T\pi_x(Y)w=\frac{x+m}{2}\overline Qw\neq0,\qquad
+ a_1(x)=\frac{m-x}{m+x}.
+\]
+
+\emph{Injectivity.} For active moving--fixed exchanges,
+\[
+x-y\geq x-\ell+(l+1)/2>
+\begin{cases}(l+4)/2,&\epsilon=1,\\(l+1)/2,&\epsilon=-1.\end{cases}
+\]
+Sums are no smaller. If $k=0$, $\epsilon=-1$, only the lowest type occurs. Active moving sums exceed two or one, respectively; moving ends exceed their thresholds since $m\leq\ell$. Moving exponents remain above fixed exponents, internal differences are fixed, and $\theta$ is inner. Proposition~\ref{quatnormal} and Theorem~\ref{residualdeformation} finish the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} for $\Sp(p,q)$]
+Assume Hypothesis~\ref{positive}. If no content-$1/2$ or content-$1$ pair reaches $h$, Lemmas~\ref{quattransfer}, \ref{chainseparation}, and \ref{goodrange} give proper good-range induction; the nilradical contains a double root. Thus such a pair crosses the gap and lies in Proposition~\ref{quatnormal}.
+
+The retained fixed string $0,1,\ldots,m$ gives $m\leq\ell$. On a quaternionic line the Weyl reflection sends $ru$ to $r^{-1}u$ for $r>0$, $u\in\Sp(1)$, preserving its compact type. Take $x_i\geq0$ in \eqref{quatdata} and put
+\[
+I=\{i:\lambda_i\leq1,\ x_i+(\lambda_i+1)/2\geq h\}\neq\varnothing.
+\]
+If $\ell<1$, then $m=0$, so every retained weight is at most one. Otherwise the retained contents lie in $C$; Theorem~\ref{boundarydirections} excludes all in-gap centers and crossing pairs of content greater than one. Therefore
+\[
+y+(l+1)/2\leq\ell\qquad\text{on every fixed line}.
+\]
+For moving lines,
+\[
+\begin{array}{c|c}
+k=0&x-1/2\geq h\ \Longrightarrow\ x>\ell+3/2\\
+k=1&x\geq h-1>\ell.
+\end{array}
+\]
+In the second row, $x\leq1/2$ would give $1-x\in(\ell,h)$. Thus $x>1/2$. Proposition~\ref{quatdeformation} contradicts positivity.
+\end{proof}
+
+\section{Real orthogonal groups}\label{realorth}
+Write $P=2a+\epsilon$, $Q=2b+\delta$, with $\epsilon,\delta\in\{0,1\}$. For $G=\SO_0(P,Q)$,
+\[
+K=\SO(P)\times\SO(Q),\qquad\pp=\C^P\boxtimes\C^Q.
+\]
+An outer reflection makes the last entry of an even compact row nonnegative. For a lowest weight $(\alpha\mid\beta)$, put
+\[
+y_i=\alpha_i+2(a-i)+\epsilon,\qquad
+z_j=\beta_j+2(b-j)+\delta.
+\]
+The formulas below also apply to genuine half-integral rows. In odd--odd signature, $\theta$ changes the last type-$D$ coordinate; Hermiticity gives
+\begin{equation}\label{oddoddzero}
+\Lambda_N=0\qquad(P,Q\text{ odd}).
+\end{equation}
+
+\subsection{Contents and transfer}
+\begin{lemma}\label{orthcontents}
+Counting compact sites only,
+\[
+c(B)=\max(0,d(B)),\qquad
+d(B)=B-(\epsilon+\delta)/2-n_<(B)-t(B)/2.
+\]
+The additional real coordinate in odd--odd signature has content zero. Positive intervals give unitary data up to a common twist; content gaps greater than one give strict compact boundaries.
+\end{lemma}
+\begin{proof}
+Sort the sites, adjoining zero in odd--odd signature, and subtract $\rho$. Two-step spacing is at least two, so averaging ties and truncating gives the projection. At the type-$D$ fork the last unaveraged entry is nonnegative; a negative tied tail projects to zero. In odd--odd signature the extra zero accounts for $(\epsilon+\delta)/2=1$.
+
+The compact translations and extra noncompact shifts satisfy
+\[
+(a-1+\epsilon,b-1+\delta)+(b+\delta,a+\epsilon)
+=(a+b-1+\epsilon+\delta)(1,1).
+\]
+Thus $c_U=d+(a+b-1+\epsilon+\delta)/2$, with unchanged exponents. On the genuine lattice use a half-determinant twist on the unitary cover. Finally,
+\[
+\alpha_i=\alpha_{i+1}\ \Longrightarrow\ y_i-y_{i+1}=2
+\ \Longrightarrow\ c(y_i)-c(y_{i+1})\leq1,
+\]
+and similarly for $\beta$.
+\end{proof}
+
+\begin{proposition}\label{orthtransfer}
+For integral rows, the witnesses of Theorem~\ref{boundarydirections} on positive blocks transfer. At a terminal odd-row zero of positive content, choose the direction raising that row.
+\end{proposition}
+\begin{proof}
+A terminal zero has site zero or one. The only positive-content exception is a single odd site one of content $1/2$ in mixed parity. A balanced block ending there is a parallelogram containing the even site two; its inward direction raises the odd row. An unbalanced block has its center in the spectrum and cannot be centered in the gap. For a crossing block the lower even boundary is free. The prescribed-direction form of Theorem~\ref{boundarydirections}(b) then raises the odd row and extends toward larger contents.
+
+At a zero-block interface in mixed parity, equal compact entries give sites two apart. Single-site raw contents are strictly half-integral; a double endpoint reduces their difference to at most $1/2$. Hence
+\[
+d_{\mathrm{lower}}\leq0\ \Longrightarrow\ d_{\mathrm{upper}}\leq1/2.
+\]
+Every content at least one has a strict boundary against the zero block. The remaining inequalities are unitary. The orthogonal vector tensor rule gives each permitted one-coordinate change, including the two signs at an even end. Apply \eqref{bottomformula}; reversals preserve the site tests.
+\end{proof}
+
+\subsection{The residual datum}
+Use integral rows. Let $u,v$ be the terminal zero lengths, with $2u+\epsilon\geq2v+\delta$. Retain the first zero string and the second-row sites at most $2u+\epsilon-1$. For $s$ retained small-row sites, put
+\[
+c=2s+\delta,\qquad d=2u+\epsilon-c,\qquad\sigma=|\epsilon-\delta|.
+\]
+
+\begin{lemma}\label{orthnormal}
+The retained blocks define $\SO_0(c+d,c)$, with zero residual shift and lowest type
+\[
+U=(0\mid\lambda),\qquad
+\lambda=(l_1,\ldots,l_r,1^j,0^{s-r-j}),\qquad d+1\geq l_1\geq\cdots\geq l_r\geq2.
+\]
+The data are $D_{l_i}|\det|^{y_i}$, $f=c-2r$ real lines with $j$ odd, and $1_{\SO(d)}$. The fixed compact coordinates are
+\[
+\sigma/2,\ \sigma/2+1,\ldots,d/2-1.
+\]
+If $f>0$, then $[S:U]=1$.
+\end{lemma}
+\begin{proof}
+\emph{Sites.} Set $q_0=\max(0,\delta-\epsilon)$, $m=u-s-q_0$, so $d=2m+\sigma$. After the zero tails, write
+\[
+B_t=2(v+q_0+t-1)+\epsilon,\qquad
+X_i=B_{t_i}+e_i,\quad e_i\in\{0,1\},\quad i\leq t_i\leq i+m.
+\]
+Then
+\[
+\begin{aligned}
+k_i&=X_i-2(v+i-1)-\delta=2(t_i-i)+\sigma+e_i\in[1,d+1],\\
+d(X_i)&=d(B_{t_i})=(k_i-1)/2,\\
+d(B_t)&=t-1-\#\{i:t_i<t\}+\sigma/2\qquad(t\notin\{t_i\}).
+\end{aligned}
+\]
+If the first exterior site is $2u+\epsilon$, it is single of content $d/2$, with $d>0$ and $k_i\leq d$. Otherwise exterior content is at least $(d+1)/2$. Thus no block is cut. Opposite exterior roots cancel on residual coordinates.
+
+\emph{Data.} The dictionary \cite[Propositions 4.1--4.2 and Theorem 4.3]{SRV} gives
+\[
+\gamma\longleftrightarrow D_{2\gamma+1},\quad\gamma\pm y;
+\qquad j=\#\{k_i=1\},\quad s=v+r+j,\quad f=2(v+j)+\delta.
+\]
+The unmatched string gives $1_{\SO(d)}$. The compact component condition is
+\[
+\prod_a\det g_a\prod_i s_i=1.
+\]
+Complementing the odd set exchanges the plane orientations, not the multiplicity.
+
+\emph{Multiplicity.} In the harmonic Schur realization of $V_\lambda$, prescribed plane axes require degree $\sum_i l_i$. Equality fixes degree $l_i$ on each axis; the remaining column is the single tensor $u_S$ on $j$ real axes. If $2j<f$, the complementary character needs $f-j>j$ axes and is absent. If $2j=f>0$, Hodge star exchanges $u_S,u_{S^c}$ at height $r+j=c/2$. Each signed constituent contains the fiber once. Compact reciprocity gives $[S:U]=1$; lowestness is given by the residual lowest-type correspondence.
+\end{proof}
+
+\subsection{The deformation}
+\begin{proposition}\label{orthdeformation}
+Take nonnegative exponents and a Hermitian selected quotient in Lemma~\ref{orthnormal}. Let $I\neq\varnothing$ be moving real lines. If $d=0$, $c$ odd, leave a zero line fixed. Assume
+\[
+\begin{aligned}
+x_i&>d/2&&(d>0),\\
+x_i+x_{i'}&>1&&(i\neq i',\ i,i'\in I),\\
+x_i-z&>1&&(z\text{ a fixed line}),\\
+x_i-y_a&>(l_a+1)/2&&(a\text{ a plane}).
+\end{aligned}
+\]
+Then Theorem~\ref{residualdeformation} applies to an ambient bottom-layer type.
+\end{proposition}
+\begin{proof}
+\emph{Signs.} A plane reversal uses two axes. For $d>0$, an unpaired axis compensates a line reversal. For $d=0$, there are no planes. In even split rank use an outer reflection of the large row; in odd split rank use the fixed zero supplied by \eqref{oddoddzero}. Thus all exponents may be taken nonnegative.
+
+\emph{Detection and transfer.} Let $S$ be the $j$ odd axes and $h=r+j$ the first-column height. For paired axes $e_i,f_i$, use
+\[
+\begin{array}{c|c|c}
+&\text{new height}&\text{operation}\\ \hline
+I\cap S\neq\varnothing&h-1&\iota_{f_i},\ i\in I\cap S\\
+I\cap S=\varnothing&h+1&f_i\wedge,\ i\in I.
+\end{array}
+\]
+In the second row $2r+j+1\leq c$, so the harmonic shape $\eta$ is admissible. Adjoint evaluation gives
+\[
+\Phi_z^*w=\sum_{i\in I}b_i e_i\otimes f_i\otimes u_S,\qquad b_i\neq0.
+\]
+Contraction or wedge gives a nonzero harmonic tensor; independent $e_i$ prevent cancellation. At middle height use $u_S+Cu_{S^c}$: the chosen operation kills the complementary term. Hence some $\tau\subset E\boxtimes[\eta]$ is detected.
+
+The change raises a first large-row zero and lowers a last small-row one, or raises a first small-row zero. Complete tails give dominance. At maximal odd height, Hodge duality leaves the small weight unchanged, with positive last entry; this is the unchanged constituent of the odd vector rule. In residual dimension one the defining representation is trivial and any exterior row entries are positive. Thus \eqref{ambientcheck} holds.
+
+\emph{Local degrees.} Include both Hodge extensions by putting
+\[
+j'\in\{j,f-j\},\quad n'=r+j',\quad
+\lambda_0=(l_1,\ldots,l_r,1^{j'}),\quad
+N'=n'+1-\one_{k>0}-\one_{l>0},
+\]
+where $k\in\{0,1\}$ is the moving parity and $l$ a parity or plane degree. The compact weight bound gives
+\[
+\begin{aligned}
+t+|\lambda_0|-k-l
+&\leq1+\sum_{a\leq N'}\eta_a
+\leq1+N'+\sum_a(l_a-1),\\
+t&\leq k+l+2-\one_{k>0}-\one_{l>0}
+\leq\begin{cases}2,&\text{two lines},\\l+1,&\text{line and plane}.
+\end{cases}
+\end{aligned}
+\]
+The estimate also applies to the highest circle weight on three axes. Parity leaves $0,2$ or $1$ on two lines; the plane fiber leaves $l,l+1$. Remark~\ref{circle} and Lemma~\ref{realplane} give the stated thresholds.
+
+At an end only constants and linear functions on $S^d$ occur:
+\[
+\pi_x(Y)1=(x+d/2)f,\qquad a(x)=\frac{d/2-x}{d/2+x}\neq0.
+\]
+There is no end root for $d=0$. A moving zero forces $d=0$, even $c$, no fixed lines, and at most one zero; it lies on no type-$D$ root hyperplane.
+
+\emph{The family.} Internal differences and tempered data are fixed. Lemma~\ref{orthnormal} gives multiplicity one. If either dimension is even, $\theta$ is inner. Otherwise reflect an unpaired large-row axis when $d>0$, or the fixed zero-line axis when $d=0$. The reflection differs from $\theta$ by a compact inner automorphism and fixes the data and $U$. Thus $J(v)\simeq J(v)^\theta$ throughout. Apply Theorem~\ref{residualdeformation}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} for integral orthogonal modules]
+Assume Hypothesis~\ref{positive}.
+
+\emph{Ordinary gap.} Lemma~\ref{orthcontents}, Proposition~\ref{orthtransfer}, and Lemma~\ref{chainseparation} make the positive blocks of $C$ low. If every zero-block line were low, Lemma~\ref{goodrange} would give proper induction; the nilradical contains a short or sum root. Therefore $I=\{i:x_i\geq h\}\neq\varnothing$. The fixed compact string gives $d/2-1\leq\ell$ when present, and
+\[
+\begin{gathered}
+x_i-z\geq h-\ell>1,\qquad
+x_i-y_a\geq h-\ell+(l_a-1)/2>(l_a+1)/2,\\
+x_i>d/2\quad(d>0),\qquad x_i+x_{i'}\geq2h>1.
+\end{gathered}
+\]
+For $d=1$ use $h>1$. Proposition~\ref{orthdeformation} applies.
+
+\emph{Type $D$.} In odd--odd signature, \eqref{oddoddzero} turns the terminal violation into an ordinary gap. In even--even signature, a zero spectral coordinate does the same. Without zero, a nonempty compact zero tail forces $d=0$, since positive even $d$ contributes a fixed zero. The residual data are then all real lines; move all of them. With no zero tail use Lemma~\ref{terminalseparation}.
+
+\emph{Type $B$.} Let $h>1/2$ be the least absolute coordinate. A content-$1/2$ block is balanced, with $x\geq h+1/2$; its inward witness transfers by Theorem~\ref{parallelogram} and Proposition~\ref{orthtransfer}. Otherwise all positive chains transfer. If no zero block remains, use Lemma~\ref{terminalseparation}. If one remains, $d=1$: larger odd $d$ contributes the forbidden fixed coordinate $1/2$. A plane would have degree two and content $1/2$, already excluded. Move all real lines, whose exponents exceed $1/2$, and apply Proposition~\ref{orthdeformation}.
+
+Nongenuine spin modules descend by Lemma~\ref{isogeny}.
+\end{proof}
+
+\section{Genuine spin representations}\label{genuinespin}
+A spin representation is genuine when the kernel of $\Spin_0(P,Q)\to\SO_0(P,Q)$ acts by $-1$. Its two compact rows are half-integral. Let $S_E$ denote spin in odd dimension and one half-spin in even dimension, and write
+\[
+c:E_\C\otimes S_E\longrightarrow S_E'
+\]
+for Clifford multiplication. In dimension one, $S_E$ is the nontrivial character of $\Spin(1)$.
+
+\subsection{The minimal residual factor}
+\begin{lemma}\label{minimalspin}
+Let $G_0=\Spin_0(c+d,c)$, where $d=2a+1\geq1$, $c\geq1$, or $d=0$, $c\geq2$. Let $J$ be the constituent of a genuine minimal principal series containing $U=S_E\boxtimes S_F$, and assume $J$ is Hermitian if $d=0$. If its parameter is outside $\FPP$, a constituent of
+\[
+S_E'\boxtimes(F_\C\otimes S_F)
+\]
+has negative signature relative to $U$.
+\end{lemma}
+\begin{proof}
+\emph{Multiplicity.} Pair the axes $e_i,f_i$, and let $D$ be the group of even subsets of $\{1,\ldots,c\}$. The compact inducing group is $\Spin(d)\times D$ for $d>0$ and $\{\pm1\}\times D$ for $d=0$. The two Clifford-lift signs cancel in the diagonal quotient. On the residual-spin multiplicity space,
+\[
+\chi(A)=\begin{cases}
+|D|\one_{A=\varnothing},&d>0\text{ or }c\text{ odd},\\
+\dfrac{|D|}{2}(\one_{A=\varnothing}+\varepsilon\one_{A=\{1,\ldots,c\}}),&d=0,\ c\text{ even}.
+\end{cases}
+\]
+Here $\varepsilon$ is the full-subset scalar. Odd spin characters vanish at a $\pi$ angle; two half-spin characters vanish on a proper nonempty even subset, which has both zero and $\pi$ angles. Dimensions give the displayed remaining values. Character orthogonality gives multiplicity one for every permitted $D$-character. Entries of absolute value $1/2$ minimize the lowest-type norm.
+
+\emph{Deformation.} Orient $x_1\geq\cdots\geq x_c\geq0$. In odd split rank \eqref{oddoddzero} gives $x_c=0$, so a terminal violation gives the ordinary gap $(0,x_{c-1})$. At an ordinary gap move all high lines. The fixed string $1,\ldots,a$, when present, is low. At a terminal violation with no ordinary gap move all lines. For the moving set $I$, put $\nu(v)=(x_i+v\one_{i\in I})_{i=1}^c$, $v\geq0$. Then
+\[
+\begin{gathered}
+x_i\pm x_j>1\ (i\in I,j\notin I),\qquad
+x_i+x_{i'}>1\ (i\neq i',\ i,i'\in I),\\
+x_i>0\quad(d>0).
+\end{gathered}
+\]
+Internal differences are fixed. The involution is inner except in odd split rank. In that case equal exponents move together and all zeros stay fixed. Thus the vanishing simple roots and their standard parabolic $P$ are fixed. After removing the central twist, the tempered induction on the Levi is fixed, so $U$ selects the same irreducible summand $\eta$ by Lemma~\ref{selection}.
+
+Let $\delta=\Ad(\dot w_0)\circ\theta$, with $\dot w_0\in K$ representing the longest restricted Weyl element. On the dominant chamber $\delta$ changes only the last sign, so it preserves $P$ and fixes $\nu(v)$. By Theorem~\ref{hermitian}, $J(0)^\delta\simeq J(0)$. Uniqueness of the Langlands data for $P$ gives $\eta^\delta\simeq\eta$. Hence $J(v)^\theta\simeq J(v)^\delta\simeq J(v)$ for every $v\geq0$, proving Hermiticity.
+
+\emph{Detection and local types.} Clifford multiplication sends the moving term to
+\[
+\sum_{i\in I}f_i\otimes(c(e_i)\otimes1)w\neq0.
+\]
+Each $c(e_i)$ is invertible and the $f_i$ are independent. Exchange-circle weights are integral and bounded by $1/2+1+1/2=2$; a full simultaneous rotation lifts to the trivial pair $(-1,-1)$. Their only positive threshold is one. At an end, the two half-spins of $\Spin(d+1)$ restrict once to the residual spin and have equal Casimir. Normal Clifford multiplication exchanges them, so Lemma~\ref{casimir} gives threshold zero; for $d=1$ use Remark~\ref{circle}. Apply Theorem~\ref{residualdeformation}.
+\end{proof}
+
+\begin{proposition}\label{spinreduction}
+Under Hypothesis~\ref{positive}, only the following case remains:
+\[
+(P,Q)=(2P',2Q'+1),\quad c(B)>0,\quad
+ a_i-a_{i+1}\leq1,\quad1/2<h=a_n\leq1,
+\]
+with a permitted lowest type ending in $1/2$ on the odd row.
+\end{proposition}
+\begin{proof}
+Let $u,v$ be the terminal $1/2$ lengths, with the even row first in mixed parity, and $r=\min(u,v)$ in equal parity. Lemma~\ref{orthcontents} gives
+\[
+\begin{array}{c|c|c}
+\text{signature}&\text{zero-block sites}&\text{residual signature}\\ \hline
+(2P',2Q'+1),\ u>v&1/2,3/2,\ldots,2v+1/2&(2v+2,2v+1)\\
+(2P',2Q'+1),\ 0<u\leq v&1/2,3/2,\ldots,2u-1/2&(2u,2u+1)\\
+(2a,2b)&1/2,5/2,\ldots,2r-3/2\ \text{doubled}&(2r,2r)\\
+(2a+1,2b+1)&3/2,7/2,\ldots,2r-1/2\ \text{doubled}&(2r+1,2r+1).
+\end{array}
+\]
+For $r=0$, the even--even factor is empty and the odd--odd factor is a split torus with exponent zero. In mixed parity, $u=0$ gives no zero block. Exterior shifts cancel, and $\lambda_a=0$ gives minimal induction \cite[Proposition 4.1]{SRV}. Put $F$ on the fully retained shorter string. On $E$, Clifford multiplication preserves spin or changes the terminal sign; on $F$, the first $1/2$ may increase, since its exterior predecessor is at least $3/2$. Thus Lemma~\ref{minimalspin} is bottom layer.
+
+The only additional positive-block wall is an exposed odd $1/2$, at site $3/2$; an even $1/2$ may decrease to $-1/2$. A single exposed site ends a balanced parallelogram whose inward direction raises the odd row. An unbalanced block has spectral center; a crossing block is treated by choosing the odd increase in Theorem~\ref{boundarydirections}(b).
+
+A positive double site $3/2$ occurs only in mixed parity with $u=0$ and gives a content-$1/2$ rectangle. For a crossing block choose the odd increase. For a center in the gap, if that increase is obstructed, the next odd site is two above the last double site, single, with content one. Its block is balanced, ends in the odd row, and has an inward witness meeting both boundaries.
+
+The preceding tests and Lemmas~\ref{chainseparation}--\ref{goodrange} reduce every ordinary gap to Lemma~\ref{minimalspin}. A terminal violation persists on each nonempty residual factor. With no residual factor, Lemma~\ref{terminalseparation} applies unless the odd wall is exposed. In odd--odd signature use \eqref{oddoddzero}. Finally, $h>1$ puts the exposed center $1/2$ or one inside $(-h,h)$, already treated. This leaves the displayed case.
+\end{proof}
+
+\subsection{The exceptional residual datum}
+Retain the terminal odd sites $Y_t=2t-1/2$, $1\leq t\leq s$, and the even sites
+\[
+X_1<\cdots<X_r\leq2s+1/2,\qquad m=s-r.
+\]
+
+\begin{lemma}\label{spinnormal}
+The residual factor is $\Spin_0(2r,2s+1)$, with zero shift and
+\[
+U=V_\lambda\boxtimes S,\qquad
+\lambda=(l_i-1/2)_{i=1}^r,\qquad2m+3\geq l_1\geq\cdots\geq l_r\geq2.
+\]
+Its data are $D_{l_i}|\det|^{x_i}$, $x_i\geq0$, and spin of $\Spin(2m+1)$. Set
+\[
+\gamma_i=(l_i-1)/2,\quad I=\{i:x_i\geq\gamma_i+h\},\quad
+k_0=\min_{i\in I}l_i.
+\]
+Under Hypothesis~\ref{positive}, $I\neq\varnothing$. If $j$ is the first index of degree $k_0$, then $V_{\lambda+e_j}\boxtimes S$ is ambient bottom layer and occurs at level $\pp$.
+\end{lemma}
+\begin{proof}
+\emph{Sites.} Write $X_i=Y_{t_i}+\epsilon_i$, $\epsilon_i\in\{0,1\}$. Then
+\[
+\begin{gathered}
+l_{r+1-i}=2(t_i-i)+2+\epsilon_i\leq2m+3,\qquad
+c(X_i)=c(Y_{t_i})=(l_{r+1-i}-1)/2,\\
+c(Y_t)=t-\#\{i:t_i<t\}\quad(t\notin\{t_i\}),\qquad
+\{c(Y_t):t\notin\{t_i\}\}=\{1,\ldots,m\}.
+\end{gathered}
+\]
+Exterior contents are at least $m+3/2$, except a single even site $2s+3/2$ of content $m+1$. In that case $2s+1/2$ is absent and $l_i\leq2m+2$. Thus the blocks are complete and shifts cancel. The dictionary is \cite[Proposition 4.2 and Theorem 4.3]{SRV}.
+
+\emph{Moving planes.} A content-$1/2$ rectangle is retained. Its lower endpoints lie below $-h$, so it gives $I\neq\varnothing$. Otherwise all centers are at least $1\geq h$. If all signed coordinates were positive, the full unitary Levi would be good on sums and short roots. Hence some endpoint is negative.
+
+Suppose all negative endpoints were exterior. Reflect the chain of one such pair. Its centers are at most $-h$ and it crosses to $h$. Theorem~\ref{boundarydirections}(b) supplies a witness. If its reflected raised row is odd, the corresponding original plateau starts at an exterior entry at least $3/2$ and cannot cross into the retained $1/2$ string. If that row is even, the original odd change is an increase. Thus every odd lowering is exterior, so the witness transfers. This contradicts positivity and gives $I\neq\varnothing$.
+
+\emph{The upper boundary.} Increasing the first degree-$k_0$ entry is locally dominant. An exterior obstruction requires $j=1$ and equal adjacent compact entries. The site count then leaves
+\[
+\begin{array}{c|c|c}
+X_r&k_0&\text{upper block}\\ \hline
+2s-1/2&2m+2&\text{rectangle, content }m+1/2\\
+2s+1/2&2m+3&\text{balanced, content }m+1.
+\end{array}
+\]
+Both blocks contain the upper end of the odd $1/2$ string, whose increase is free. In the first row with $m=0$, the content-$1/2$ rectangle fills the diagram; its odd-increase witness transfers by (U2).
+
+In the first row with $m>0$, reflect the chain. The free odd increase at the upper end of the original string is a free odd decrease at the smaller-content boundary after reflection. Integral-content blocks through $m$ contain unmatched odd sites: $t_i-i$ counts the unmatched sites below the pair, and $\epsilon_i=1$ joins the next such site. The only exception has degree $2m+3$, excluded in this row. Hence these blocks are unbalanced; the others are rectangles. No switchable parallelogram intervenes. Minimality of $k_0$ excludes a smaller moving content-$1/2$ rectangle, so every reflected center is at most $-h$. Apply the prescribed-direction form of Theorem~\ref{boundarydirections}(b) with the reflected odd decrease. The extension goes toward smaller original contents.
+
+In the second row, the balanced block has inward odd increase; its crossing exponents exceed one and its moving--fixed differences are at least $2h>1$. Use Theorem~\ref{parallelogram}. In both rows every lowered even entry is at least $3/2$. The witness transfers, contradicting positivity. Thus the exterior obstruction is impossible.
+
+Finally, the even vector representation is minuscule and $S\subset F\otimes S$ by Clifford multiplication. This gives \eqref{ambientcheck}.
+\end{proof}
+
+\subsection{Local transitions and orientation}
+\begin{lemma}\label{spinlocal}
+For $L\geq K\geq2$, the exchange of $D_L|\det|^x,D_K|\det|^y$ has transition
+\[
+(L,K)\longrightarrow(L+1,K-1),\qquad
+ u=x-y,\qquad\kappa=(L-K+2)/2.
+\]
+Negating the second coordinates gives the other orientation. On the lowest local type, normalized operators in either order are inverse for every real $u$.
+
+For the isotropic two-plane end in $\Spin_0(2,2b+1)$, with $2\leq k\leq2b+1$,
+\[
+(k-1/2,S)\longrightarrow(k+1/2,S),\qquad u=x,\qquad\kappa=k/2.
+\]
+\end{lemma}
+\begin{proof}
+\emph{Exchange.} The two $\SU(2)$ spins of $(A,B)$ are $(A+B)/2,(A-B)/2$. The displayed types contain only the fiber weight $(L,K)$ among $(L+2i,K+2j)$, and contain it once. The least shifted norm is $(L+2)^2+K^2$; increasing a fiber degree increases it. Thus the normalized lowest maps are inverse.
+
+On the compact Grassmannian use metric $-\tr(AB)/2$ and $f(W)=\tr(\pr_WY)$. At the coordinate plane, $\operatorname{grad}f$ is twice the off-diagonal block. Trace-free diagonal compressions raise a fiber degree by two and vanish on the displayed types. Therefore
+\[
+\Delta f=8f,\qquad
+ d\pi_u=-\tfrac12\nabla_{\operatorname{grad}f}+(u+2)M_f
+=uM_f+\tfrac14[C,M_f],\qquad C(A,B)=A(A+2)+B^2.
+\]
+For $s=(L+K)/2>0$, $t=(L-K)/2$, the multiplication couples $(s,t)$ to $(s,t+1)$: use the nonzero Cartan action on $s$ and the highest-summand projection on $t$. Thus
+\[
+\kappa=\tfrac14\{C(L+1,K-1)-C(L,K)\}=(L-K+2)/2.
+\]
+
+\emph{End.} Plane rotations split $S$ into weights $\pm1/2$, each carrying the residual spin once. Only fiber degree $k$ occurs at the two displayed weights. Put $q=k-1/2$. An occurring odd type with first coordinate $a+1/2$ forces even coordinate at least $\max(q-a,0)$, and its norm excess is at least
+\[
+a(4b-1+a)+\max(q-a,0)^2-q^2\geq0.
+\]
+For integral $a\leq q$ this is at least $2a(a-1)$, since $k\leq2b+1$; for $a>q$ it is positive. Thus the source is lowest, and both types contain the fiber once.
+
+Take $u=(e_1-ie_2)/\sqrt2$, $v=(f_1-if_2)/\sqrt2$, and a spinor $s_-$ with
+\[
+c(\overline v)s_-=0,\qquad c(v)s_-\neq0.
+\]
+For the noncompact matrix $X(u,f)$ with upper block $uf^t$, evaluate
+$\sum_jd\pi_x(X(u,f_j))c(f_j)s_-$ at the identity. The contributions are
+\[
+\begin{array}{c|c}
+\text{paired compact rotations}&q/2-1/4=(k-1)/2\\
+\text{split plane and half-density}&x+b\\
+2b-1\text{ residual axes}&-(2b-1)/2.
+\end{array}
+\]
+Indeed, the paired rotations are $(-iJ/2,iJ/2)$; the nilradical is
+$\R^2\otimes\R^{2b-1}\oplus\bigwedge^2\R^2$; each residual axis contributes $-1/2$ through $c(f_j)^2=-1$. The sum is
+\[
+x+b+(k-1)/2-(2b-1)/2=x+k/2\neq0.
+\]
+Comparison at $x,-x$ gives the end constant. An outer plane reflection gives the other orientation.
+\end{proof}
+
+\begin{lemma}\label{orientation}\label{spinsplitting}
+Tempered induction
+\[
+T=\Ind_{\GL(2,\R)^aN}^{\GL(2a,\R)}
+(D_{l_1}\boxtimes\cdots\boxtimes D_{l_a}),\qquad l_i\geq2,
+\]
+restricts to $\GL(2a,\R)^+$ as two irreducible orientation-parity summands. Plane permutations preserve parity. The same holds for products restricted to the subgroup with positive product of determinants, and in the corresponding spin Levi.
+\end{lemma}
+\begin{proof}
+The full induction is irreducible by \cite[Theorem 17.6]{VoganGL}. Since
+\[
+D_l|_{\GL(2,\R)^+}=D_l^+\oplus D_l^-,
+\]
+the inducing fiber has two nonzero summands indexed by the parity of the number of minus orientations. Even simultaneous reflections preserve each parity. The full parabolic meets both components, so Mackey restriction gives exactly the two induced summands.
+
+For a normal subgroup $H$ of index two, an irreducible unitary representation restricts with at most two irreducible summands: if $W$ is one, then $W+rW$ is invariant under the full group. Complete reducibility follows from unitarity and finite length. Thus both displayed summands are irreducible; they are inequivalent, since otherwise the index-two action could be diagonalized on the multiplicity space. The product assertion follows identically.
+
+A plane swap has determinant $(-1)^{2\cdot2}=1$. A generating compact rotation in the general linear embedding lifts to $(-1,-1)$, trivial in the diagonal spin quotient; hence the cover splits over the positive-determinant subgroup. Natural normalized operators preserve these summands. At equal exponents they are regular tempered operators; on the lowest local types of Lemma~\ref{spinlocal}, both normalized directions are identically one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} for genuine spin modules]
+By Proposition~\ref{spinreduction} and Lemma~\ref{spinnormal}, take
+\[
+U=V_\lambda\boxtimes S,\qquad\tau=V_{\lambda+e_j}\boxtimes S.
+\]
+Permute equal degrees so that $j\in I$, and move $x_i\mapsto x_i+v$ for $i\in I$. Fixed and moving parameters satisfy
+\begin{equation}\label{spinfixed}
+y\leq(l-1)/2-h,\qquad x\geq(k-1)/2+h.
+\end{equation}
+
+\emph{Source and detection.} A fiber weight has $|b_i|=l_i+2a_i$, $a_i\geq0$. On $U$,
+\[
+\sum_i l_i\leq\sum_i|b_i|\leq\sum_i(l_i-1/2)+r/2=\sum_i l_i.
+\]
+Equality forces the even highest line and odd paired weights $(1/2)^r$, up to even sign changes. Thus $[S:U]=1$, selecting its parity. Lowestness is the residual lowest-type correspondence.
+
+On the extremal evaluation vector, odd Clifford multiplication sends the moving term to
+\[
+\sum_{i\in I}(e_i^+\otimes u_\lambda)\otimes c(f_i^-)s_+.
+\]
+The odd weights are distinct. At $i=j$, $P_{\lambda+e_j}(e_j^+\otimes u_\lambda)\neq0$: in a highest vector of the minuscule constituent, a maximal weight in the $V_\lambda$ factor must be killed by every raising operator, hence is $\lambda$, with companion $e_j$. Thus (D4) holds.
+
+\emph{Local bounds.} For every subset $A$ of paired planes,
+\begin{equation}\label{spinpolytope}
+\sum_{i\in A}|b_i|\leq\sum_{a=1}^{|A|}l_a+\one_{|A|\geq j},
+\end{equation}
+with the indicator omitted on $U$. On degrees $L\geq K$, a local exchange type $(a,b)$ satisfies
+\[
+L\leq a,\quad L+K\leq a+|b|\leq L+K+1,\quad
+ a+|b|\equiv L+K\pmod2,\quad a\leq L+\one_{L\leq k_0}.
+\]
+The last bound applies \eqref{spinpolytope} to the first axis and all planes of degree greater than $L$. Therefore the only types are
+\[
+(L,\pm K),\qquad (L+1,\pm(K-1))\quad(L\leq k_0).
+\]
+A complementary factor contains a moving plane, so the additional type requires $L=k_0$. Only the lowest type occurs on $U$. At an end the same bound gives weights $k\pm1/2$, only $k-1/2$ on $U$.
+
+\emph{Injectivity and sorting.} At active exchanges and ends,
+\[
+x+v\pm y\geq(k-l)/2+2h+v>(k-l+2)/2,\qquad x+v>k/2.
+\]
+Active moving sums have both degrees $k_0$ and exceed one. For $L>k_0$, only the normalized lowest type occurs. A sorting inversion requires $l>k$, by \eqref{spinfixed}; hence it sees only that lowest type on both $U,\tau$. Its normalized map and inverse are identically one.
+
+At equal positive exponents remove the common twist and use Lemma~\ref{orientation}. Plane permutations preserve the selected global parity, including simultaneous equalities. At zero the data are fixed and selected by Lemma~\ref{selection}; no moving exponent is zero. Lemma~\ref{reordering} therefore applies on every face.
+
+The internal moving twist is central, and $\theta$ is inner in this residual case. All hypotheses of Theorem~\ref{residualdeformation} hold. The bottom-layer type of Lemma~\ref{spinnormal} contradicts Hypothesis~\ref{positive}.
+\end{proof}
+
+\section{Quaternionic orthogonal groups}\label{quaternionicorth}
+Let $G=\SO^*(2n)$ or its connected spin cover. Then
+\[
+K=U(n)\quad\text{or}\quad
+\widetilde{U(n)}=\{(u,z):z^2=\det u\},\qquad
+\pp^+=\bigwedge^2\C^n,\quad\pp^-=\bigwedge^2(\C^n)^*.
+\]
+The compact weights are integral or simultaneously half-integral; on the cover, $\det^{1/2}(u,z)=z$.
+
+\subsection{Contents and folding}
+Put $b_i=\mu_i+n+1-2i$ and fold the negative sites by reversing order and sign. Then
+\begin{equation}\label{starcontent}
+c(B)=B-n_<(B)-(m(B)-1)/2.
+\end{equation}
+Indeed, subtract $(n-1,\ldots,0)$ from the decreasing absolute sites and average ties. Two-step spacing is at least two. The least average is nonnegative; equality requires a single integral zero. Such a zero excludes original sites $1,-1$. A double half-integral site is at least $3/2$, since $1/2,-1/2$ cannot occur together. This also verifies the fork projection.
+
+For folded row lengths $p,q$, the compact translations and extra noncompact shifts give
+\[
+(q,p)+(p-1,q-1)=(n-1,n-1),\qquad c_U=c+(n-1)/2.
+\]
+Thus the unitary data differ by $\det^{n-1}$, after a half-determinant twist on the cover. A unitary change unfolds to $\pm(e_i+e_j)$, $i\neq j$. Exterior Pieri gives occurrence whenever the new weight is dominant. Only the junction inequality remains.
+
+\subsection{The residual character}
+\begin{lemma}\label{starresidual}
+Let $d=2r+\delta$, $r\geq1$, $\delta\in\{0,1\}$, and $U_t=\det^t$, with $t=0,\pm1/2$. Let $J_t(x)$ be the constituent of minimal induction containing $U_t$, with its compact inducing character and reduced-norm exponents $x_1\geq\cdots\geq x_r\geq0$. If its parameter is outside $\FPP$, then
+\[
+\epsilon t\leq0\quad\Longrightarrow\quad
+J_t(x)[U_t\otimes\pp^\epsilon]\text{ has a negative vector relative to }U_t.
+\]
+\end{lemma}
+\begin{proof}
+\emph{Source.} The compact centralizer is the inverse image of
+\[
+\prod_{i=1}^r\SU(V_i)\times U(\delta),\qquad\dim V_i=2
+\]
+\cite[Section 2]{LPTZ}. Hence $[S:U_t]=1$. Dominance gives $\pair{\mu}{\rho_c}\geq0$, while
+\[
+\norm\mu^2\geq0\quad(\mu\text{ integral}),\qquad
+\norm\mu^2\geq d/4\quad(\mu\text{ half-integral}).
+\]
+The corresponding constant weights attain these minima. Also $\theta=\Ad(iI_d)$, including on the cover.
+
+\emph{Moving set.} The absolute spectrum is
+\begin{equation}\label{starspectrum}
+\bigcup_i\{x_i+1/2,|x_i-1/2|\},\qquad
+\text{with }|t|\text{ if }\delta=1.
+\end{equation}
+At an ordinary gap move all upper pairs. Their two entries differ by at most one, so no pair crosses the gap. Thus
+\begin{equation}\label{stargap}
+x\geq h+1/2>3/2,\qquad y\leq\ell-1/2,\qquad x-y>2.
+\end{equation}
+At a terminal violation move all exponents. A pair with $x_i\leq1/2$ has sum one, so
+\begin{equation}\label{starterminal}
+x_i>1/2,\qquad x_i+x_j>2\ (i\neq j),\qquad
+x_i>3/2-|t|\quad(\delta=1).
+\end{equation}
+For $r=1$, $\delta=0$, the bound is $2x_1>1$.
+
+\emph{Exchanges.} Fix $\tau=U_t\otimes\pp^\epsilon$. Compact reciprocity identifies its multiplicity space with the area forms of the $V_i$, or their duals. On two planes,
+\[
+\bigwedge^2\C^4|_{\Sp(2)}=\one\oplus V_{(1,1)}.
+\]
+Spectator forms are fixed. The real-diagonal exponent difference is $2u$, so the spherical calculation \eqref{generallinearconstant}, with $d_{\mathbb F}=4$, gives
+\[
+a_{(1,1)}(u)=\frac{2-u}{2+u}.
+\]
+All moving differences and sums exceed two by \eqref{stargap}--\eqref{starterminal}.
+
+\emph{End.} In the matrix model $\left(\begin{smallmatrix}Z&B\\C&-Z^t\end{smallmatrix}\right)$, take $E,F$ with active blocks $B=J,C=-J$, where
+\[
+J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad A=E+F,\quad T=[E,F].
+\]
+The vector $T-(E-F)$ has $A$-weight two. Modulo the nilradical,
+\[
+E\equiv(A+T)/2,\quad F\equiv(A-T)/2,\quad
+\rho_P(A)=1+2\delta,\quad\nu(A)=2x,\quad T|_{U_t}=2t.
+\]
+With $c_0=1/2+\delta$, the nonzero area-form transition has coefficient proportional to $x+c_0+\epsilon t$. Therefore
+\begin{equation}\label{starend}
+a_\epsilon(x)=\frac{c_0+\epsilon t-x}{c_0+\epsilon t+x},\qquad
+x>c_0-|t|=c_0+\epsilon t.
+\end{equation}
+For $\delta=0$, $x>1/2$ suffices; the threshold is zero when $t\neq0$.
+
+\emph{Detection.} The sum of moving split generators is real and nonzero, so both its $\pp^\pm$ projections are nonzero. Multiplication on the nonvanishing character section detects $\tau$. The moving twist is central, fixed tempered data remain fixed, and every complementary factor is injective on the full $\tau$-space. Apply Theorem~\ref{residualdeformation}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} for $\SO^*(2n)$ and its cover]
+\emph{Residual interval.} On the integral lattice let $\delta=1$ if zero occurs. Retain the longest paired string $\pm(2j-1+\delta)$, $1\leq j\leq r$, together with zero when present; take $t=0$. On the half-integral lattice retain the longest alternating absolute string beginning at $1/2$, provided $3/2$ occurs. In original order the interval is
+\begin{equation}\label{starinterval}
+d-1+t,\ d-3+t,\ldots,1-d+t,\qquad t=\pm1/2.
+\end{equation}
+All nonzero retained contents are $1/2$. If $u,v$ count exterior positive and negative sites, the retained compact entries are $u-v+t$ and the shift is $u-v$. Thus the residual datum is $U_t$ of Lemma~\ref{starresidual}.
+
+For $t=0$, failure of the positive or negative bottom-layer direction requires an extra site $d+1$ or $-(d+1)$. Both would extend the maximal string. For $t=1/2$, failure of the negative direction requires $-(d+1/2)$; for $t=-1/2$, failure of the positive direction requires $d+1/2$. Either extends the alternating string. Hence some direction with $\epsilon t\leq0$ transfers, and exterior Pieri gives occurrence.
+
+\emph{Ordinary gap.} Under Hypothesis~\ref{positive}, the selected residual factor satisfies its own bound. A high selected pair together with a low selected coordinate gives a residual gap; if all selected coordinates are high, the residual fork bound fails. Thus every selected coordinate is low.
+
+Equal compact entries have sites two apart and contents at most one apart. Therefore content gaps greater than one give strict boundaries. If the selected interval is empty and zero is absent, a junction equality requires $1,-1$ or opposite-sign sites of absolute values $1/2,3/2$, either of which supplies a selected interval. The junction is therefore strict.
+
+For an isolated integral zero, only an absolute site two can touch it through equality, on at most one side. Its block has content one and ends in the touching row. Raise that row. A balanced block uses its inward direction; an unbalanced block cannot be centered in the gap. For a crossing block use Theorem~\ref{boundarydirections}(b): the opposite inner boundary is free, since its first site has absolute value at least three. These tests include a neighboring balanced witness in part (a).
+
+Thus Lemma~\ref{chainseparation}, with the selected blocks exceptional, makes $C$ low. Since $h$ is spectral, a high chain remains. Lemma~\ref{goodrange} gives a proper Levi, whose nilradical contains a sum root, contradicting the hypothesis.
+
+\emph{Terminal bound.} A zero coordinate gives an ordinary gap. Otherwise a nonempty selected interval has at least two coordinates and zero residual infinitesimal-character shift. Its two least absolute coordinates have sum at least the ambient minimum sum, hence greater than one. This contradicts Lemma~\ref{starresidual}. If the interval is empty, the junction is strict and Lemma~\ref{terminalseparation} applies.
+\end{proof}
+
+\section{\texorpdfstring{The remaining real forms of type $A$}{The remaining real forms of type A}}\label{typea}
+For $\mathbb F=\R,\C,\HH$, put $d_{\mathbb F}=\dim_\R\mathbb F$. Let $W_{\mathbb F}(s)$ be the complexified traceless self-adjoint matrices. For $s\geq2$, these are the traceless symmetric square, adjoint representation, and primitive exterior square, respectively.
+
+\subsection{The spherical factors}
+\begin{lemma}\label{sphericalgl}
+Let $J(\nu)$ be a Hermitian spherical quotient of $\GL(s,\mathbb F)$, with real exponents $\nu_1\geq\cdots\geq\nu_s$ on positive real diagonal entries. Then
+\[
+\nu_i-\nu_{i+1}>d_{\mathbb F}
+\quad\Longrightarrow\quad
+J(\nu)[W_{\mathbb F}(s)]\text{ has a negative vector relative to }\one.
+\]
+\end{lemma}
+\begin{proof}
+For $\mathbb F=\C$, use the spherical case of \cite[Section 4]{DongWong}. For $\mathbb F=\R,\HH$, compact reciprocity gives
+\[
+\Hom_K(W_{\mathbb F}(s),I(\nu))\simeq
+W_{\mathbb F}(s)^{K_{\mathbb F}(1)^s}=\aa_{0,\C}.
+\]
+The simple operator fixes $H_i=H_{i+1}$ and acts on $e_i-e_{i+1}$ by
+\begin{equation}\label{generallinearconstant}
+\frac{d_{\mathbb F}-(\nu_i-\nu_{i+1})}
+{d_{\mathbb F}+(\nu_i-\nu_{i+1})}.
+\end{equation}
+Indeed, differentiating a constant gives a nonzero matrix coefficient times $\nu_i-\nu_{i+1}+d_{\mathbb F}$; compare after interchanging the parameters.
+
+Hermiticity gives $\nu_i=-\nu_{s+1-i}$ \cite[Theorem 11.5]{VoganGL}. By symmetry choose a gap of width greater than $d_{\mathbb F}$ with midpoint $h\geq0$. Put
+\[
+z_i=\one_{\nu_i>h}-\one_{\nu_i<-h},\qquad \nu(t)=\nu+tz,\quad t\geq0.
+\]
+Let $A(t):I(\nu(t))\to I(-\nu(t))$ be the long intertwining operator normalized on $\one$. First reverse the constant $z$-blocks internally, then exchange them. On $\aa_{0,\C}$,
+\[
+A(t)=C(t)B,\qquad Bz=z,\qquad B\text{ fixed},\qquad C(t)\text{ invertible}.
+\]
+Each complementary exchange parameter exceeds $d_{\mathbb F}$ and tends to infinity. By \eqref{generallinearconstant} the corresponding operator tends to a reflection. The product of these reflections sends $z$ to $-z$, so
+\[
+\pair{A(t)z}{z}\longrightarrow-\norm z^2<0.
+\]
+The self-adjoint matrix $A(t)$ has constant rank and therefore constant inertia. By the image theorem its negative index at $t=0$ is that of the spherical quotient on the $W_{\mathbb F}(s)$-multiplicity space.
+\end{proof}
+
+\subsection{Transfer to general linear groups}
+\begin{proposition}\label{gltransfer}
+Let $\mathbb F=\R$ or $\HH$. Suppose an irreducible Hermitian $\GL(n,\mathbb F)$-module $X$ has real infinitesimal character and no proper weakly good realization. For a specified lowest type $V_\mu$,
+\[
+\Lambda_i-\Lambda_{i+1}>1
+\quad\Longrightarrow\quad
+X[\tau]\text{ has a negative vector relative to }V_\mu
+\]
+for some $V_\tau\subset V_\mu\otimes W_{\mathbb F}(n)$.
+\end{proposition}
+\begin{proof}
+Use the lowest-type and transfer results of \cite[Sections 5--6, Lemma 7.4, Corollary 9.4, Proposition 10.2(b)]{VoganGL}. Equal real plane degrees $k\geq2$, or equal positive quaternionic entries $k$, give complex general linear factors with angular character $k-1$ or $k+1$. Let $T_k$ be half their real-diagonal exponents. The real residual lists are $S_0,S_1$, indexed by parity; let $S$ be half the quaternionic residual exponents. After the distinguished twists the factors are Hermitian and spherical, with ambient lists
+\begin{equation}\label{glspectra}
+\begin{array}{c|c|c}
+&\text{complex factors}&\text{residual factors}\\ \hline
+\R&T_k\pm(k-1)/2&S_0,S_1\\
+\HH&T_k\pm(k+1)/2&(S+1/2)\cup(S-1/2).
+\end{array}
+\end{equation}
+
+\emph{Separation.} Suppose every factor satisfies Lemma~\ref{sphericalgl}'s bound. Gaps in $T_k,S_\epsilon,S$ are at most $1,1,2$. Interlacing the two shifts of $S$ gives gaps at most $\max(1,a-1)\leq1$ for a gap $a\leq2$ in $S$. Thus every displayed list has gaps at most one.
+
+Choose a gap midpoint $h\geq0$ and set $f(t)=\one_{t>h}-\one_{t<-h}$. It is constant on each list. With $a=k-1$ or $k+1$,
+\[
+f(T_k+a/2)=-f(T_k-a/2),\qquad
+f(S_\epsilon)=f(S\pm1/2)=0.
+\]
+Hence $z=f(\Lambda)$ is compact and noncentral. The angular coordinates defining Vogan's parabolic are the list means \cite[(5.18)--(5.20), (5.29)--(5.31)]{VoganGL}. Monotonicity gives
+\[
+\q_a\subseteq\q_z,\qquad
+z_i>z_j\ \Longrightarrow\ \Lambda(i)>\Lambda(j).
+\]
+These are the outer good-range inequalities. Induction in stages gives proper induction of $X$ \cite[Theorem 6.5, Corollary 6.6, Lemma 6.8]{VoganGL}, \cite[Theorem 0.50]{KV}, a contradiction.
+
+\emph{Witness.} Apply Lemma~\ref{sphericalgl} to a violating factor and restore its twist. The transfer theorem gives $q_X(\tau)\geq q_Y(\omega)>0$, where $q$ is the negative index, and \cite[Lemmas 8.8, 9.1]{VoganGL} gives
+\[
+\begin{array}{c|c}
+\text{factor}&\tau\\ \hline
+\text{complex, equal rows }i,\ldots,j&\mu+e_i-e_j\\
+\text{quaternionic residual, zero rows from }a&\mu+e_a+e_{a+1}\\
+\text{real residual, trivial parity}&(\gamma,2,1^{q_1}).
+\end{array}
+\]
+Over $\HH$, these are dominant extremal changes for $W_{\HH}(n)$; use \cite{Kumar}. Over $\R$, write $\mu=(\gamma,1^{q_1})$. A determinant twist gives $q_0\geq q_1$ for a complex witness, or makes the chosen residual parity trivial, with $q_0\geq2$. In \cite[Corollary 3.3]{Okada}, use intermediate partition $\mu\cap\tau$ or $\mu$, respectively. The horizontal strips total two. At equality in the two-column bound, $q_0=q_1=0$; the partition lengths equal the number of planes and the last intermediate entry is the minimum of the two last entries. The boundary clause applies. Since $\tau\neq\mu$, the type lies in the traceless square.
+\end{proof}
+
+\subsection{Connected groups}
+\begin{proof}[Proof of Theorem~\ref{main} for $\SL(N,\R)$ and $\SU^*(2n)$]
+Positive-scalar extension and Proposition~\ref{gltransfer} treat $\SU^*(2n)$. For odd $N$, use
+\[
+\GL(N,\R)=\R^\times\times\SL(N,\R).
+\]
+For $N=2$, quote the unitary result through $\SL(2,\R)\simeq\SU(1,1)$.
+
+Let $N=2m\geq4$, and extend to $H=\GL(N,\R)^+$ with trivial positive-scalar action; call the extension $Z$. For a reflection $r$, put
+\[
+\widetilde Z=\begin{cases}
+\text{an extension of }Z,&Z^r\simeq Z,\\
+\Ind_H^{\GL(N,\R)}Z,&Z^r\not\simeq Z.
+\end{cases}
+\]
+A proper weakly good realization of $\widetilde Z$ restricts over
+$K^0\backslash K/(K\cap L)$ and irreducible Levi summands. Each induction has the same inequalities and is irreducible or zero. A nonzero summand containing $Z$ would realize it from a proper parabolic. Thus the hypothesis passes to $\widetilde Z$.
+
+\emph{Extension case.} The reflection preserves or negates the normalized form. If it negates it, a lowest-type vector and its reflection have opposite signs. Otherwise Proposition~\ref{gltransfer} restricts directly.
+
+\emph{Induced case.} Give $Z,Z^r$ conjugate forms. Since $\widetilde Z\otimes\det\simeq\widetilde Z$, uniqueness of Langlands data gives $S_0=S_1$. Its lowest partition has length $m$, with signed constituents $\mu^\pm$ occurring once in opposite summands. A real-factor witness has length $m+1$, or $m-1$ after column complementation; its restriction is irreducible and reflection-invariant. Hence each summand receives a negative witness.
+
+For a complex-factor witness, $\tau^+=\mu^++e_i-e_j$ has positive last coordinate, since the plane degree decreased is at least two. Pair equal real characters of opposite parity into limits of weights $\pm1$. Write $\mu^+=(\ell_a)$. The group $S(O(2)^m)$ permits only even sign changes, so the even orientation requires a weight Weyl-conjugate to
+\[
+(\ell_a+2b_a),\qquad b_a\geq0.
+\]
+For $\kappa=\mu^-,\tau^-$, however,
+\[
+\max_{\zeta\in\wt(V_\kappa)}\sum_a\zeta_a
+=\sum_a\kappa_a<\sum_a\ell_a,
+\]
+since $(1,\ldots,1)$ is type-$D_m$ dominant and $\tau_m^+>0$. Thus the opposite orientation is absent; reflect for the other summand. For $\mu^+,\tau^+$ their coordinatewise minimum interlaces both, its strips total two, and its last entry is one of their last entries. Apply the signed Pieri rule \cite[Remark 3.5]{Okada}, then reflect.
+\end{proof}
+
+\section{Central coverings and the main theorem}\label{assembly}
+\begin{lemma}\label{isogeny}
+Let $\pi:G_1\to G_2$ be a finite central covering of connected semisimple groups. Inflation preserves $X_{\leq\pp}$ and its form. A proper weakly good realization exists downstairs if and only if it exists for the inflated module upstairs.
+\end{lemma}
+\begin{proof}
+Let $Z=\ker\pi$. Every inflated $K$-type and $\pp$ are trivial on $Z$. Highest weights, lowest-type norms, tensor constituents, and full isotypic spaces are unchanged.
+
+Parabolics are defined at Lie-algebra level; the Levi upstairs is the inverse image of the Levi downstairs. Since $Z$ acts trivially on the nilradical,
+\[
+\chi_Z(R^S_\q Y)=\chi_Z(Y).
+\]
+A realization of an inflated module therefore has trivial $Z$-character on its irreducible inducing datum, which descends. The induction functors descend as well. Conversely, inflate an inducing datum. Properness and all root inequalities are unchanged, including equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The unitary and complex cases are quoted:
+\[
+\begin{array}{c|c}
+\text{family}&\text{input}\\ \hline
+\SU(p,q)&\text{the }U(p,q)\text{ theorem of \cite[Theorem 5.2, Section 7]{Wong}}\\
+\text{complex classical groups}&\text{\cite[Sections 2--4]{DongWong}}.
+\end{array}
+\]
+For the unitary restriction, extend by a scalar-circle character agreeing on the finite common center; no roots or compact multiplicities change. The remaining real forms are treated in Sections~\ref{combinatoricssp}--\ref{typea}, with the common hypothesis of Theorem~\ref{main}.
+
+For a compact simple group, a highest-weight module is good-range induced from a compact Cartan with shifted parameter $\mu+\rho$. The parabolic is proper, so the hypothesis excludes it.
+
+For an arbitrary connected linear form, lift a faithful finite-dimensional representation to the universal cover. Its differential complexifies and integrates to the simply connected complex group. Hence the kernel of the universal covering map onto the maximal linear real form lies in the kernel of this representation. The given group is a central quotient of that maximal linear form. Its center is finite. The orthogonal maximal linear forms used above are the spin forms. Apply Lemma~\ref{isogeny}.
+\end{proof}
+
+\begin{corollary}\label{productcor}
+The same first-level conclusion, under the same weakly good hypothesis, holds for finite central quotients of products of the groups in Theorem~\ref{main}.
+\end{corollary}
+\begin{proof}
+After inflation,
+\[
+X=\boxtimes_iX_i,\qquad
+h=c\bigotimes_i h_i,\qquad
+\mathcal L(X)=\prod_i\mathcal L(X_i).
+\]
+A violating factor has no proper weakly good realization, since such a realization could be tensored with the other factors. Take its two opposite-sign first-level vectors and tensor both with the same nonisotropic lowest-type vectors on the other factors. Their signs remain opposite. Descend by Lemma~\ref{isogeny}.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{BarbaschReduction}
+D. Barbasch,
+\emph{A reduction theorem for the unitary dual of $U(p,q)$},
+Progr. Math. \textbf{220} (2004), 21--60.
+
+\bibitem{DM}
+D. Davis and L. Mason-Brown,
+\emph{The FPP conjecture for real reductive groups}, arXiv:2411.01372.
+
+\bibitem{DongWong}
+C.-P. Dong and K. D. Wong,
+\emph{Vogan's FPP conjecture for complex Lie groups},
+Trans. Amer. Math. Soc. \textbf{379} (2026), 867--884.
+\href{https://doi.org/10.1090/tran/9626}{doi:10.1090/tran/9626}.
+
+\bibitem{GarrettSL2C}
+P. Garrett,
+\emph{Intertwinings among principal series of $\SL(2,\C)$},
+\href{https://www-users.cse.umn.edu/~garrett/m/v/intertwinings_SL2C.pdf}{notes}, 2014.
+
+\bibitem{Knapp}
+A. W. Knapp,
+\emph{Representation Theory of Semisimple Groups},
+Princeton Mathematical Series, vol. 36, Princeton University Press, Princeton, NJ, 1986.
+
+\bibitem{KV}
+A. W. Knapp and D. A. Vogan, Jr.,
+\emph{Cohomological Induction and Unitary Representations},
+Princeton Mathematical Series, vol. 45, Princeton University Press, Princeton, NJ, 1995.
+
+\bibitem{Kumar}
+S. Kumar,
+\emph{Proof of the Parthasarathy--Ranga Rao--Varadarajan conjecture},
+Invent. Math. \textbf{93} (1988), 117--130.
+\href{https://doi.org/10.1007/BF01393689}{doi:10.1007/BF01393689}.
+
+\bibitem{LPTZ}
+J.-S. Li, A. Paul, E.-C. Tan and C.-B. Zhu,
+\emph{The explicit duality correspondence of $(\Sp(p,q),O^*(2n))$},
+J. Funct. Anal. \textbf{200} (2003), 71--100.
+\href{https://doi.org/10.1016/S0022-1236(02)00079-4}{doi:10.1016/S0022-1236(02)00079-4}.
+
+\bibitem{Okada}
+S. Okada,
+\emph{Pieri rules for classical groups and equinumeration between generalized oscillating tableaux and semistandard tableaux},
+Electron. J. Combin. \textbf{23} (2016), no. 4, Paper 4.43.
+\href{https://doi.org/10.37236/6214}{doi:10.37236/6214}.
+
+\bibitem{PRV}
+K. R. Parthasarathy, R. Ranga Rao and V. S. Varadarajan,
+\emph{Representations of complex semi-simple Lie groups and Lie algebras},
+Ann. of Math. (2) \textbf{85} (1967), 383--429.
+\href{https://doi.org/10.2307/1970351}{doi:10.2307/1970351}.
+
+\bibitem{SRV}
+S. Salamanca-Riba and D. A. Vogan, Jr.,
+\emph{On the classification of unitary representations of reductive Lie groups},
+Ann. of Math. (2) \textbf{148} (1998), 1067--1133.
+
+\bibitem{VoganRep}
+D. A. Vogan, Jr.,
+\emph{Representations of Real Reductive Lie Groups},
+Progress in Mathematics, vol. 15, Birkh\"auser, Boston, 1981.
+
+\bibitem{VoganGL}
+D. A. Vogan, Jr.,
+\emph{The unitary dual of $\GL(n)$ over an archimedean field},
+Invent. Math. \textbf{83} (1986), 449--505.
+\href{https://doi.org/10.1007/BF01394418}{doi:10.1007/BF01394418}.
+
+\bibitem{Wong}
+K. D. Wong,
+\emph{On some conjectures of the unitary dual of $U(p,q)$},
+Adv. Math. \textbf{442} (2024), 109584; arXiv:2210.08684.
+
+\end{thebibliography}
+\end{document}

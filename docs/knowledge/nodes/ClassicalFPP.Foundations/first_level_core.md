@@ -9,8 +9,8 @@ topics:
 uses: []
 source:
   spans:
-  - artifact: classical-fpp-2026
-    locator: pp. 2
+  - artifact: classical-fpp-revised
+    locator: p. 3, Definition 2.1, the sum of full lowest and first-level isotypic spaces
 lean:
   repository: fpp
   modules:
@@ -32,7 +32,11 @@ generality:
 
 # Opposite signs on two full isotypic spaces
 
-**Statement.** For an indexed family of compact representations, a real cost on the indices, and a representation $P$, let the tested subspace be the sum of all minimum-cost occurring types and their tensor neighbours in $P$. A positive vector on a minimum-cost type and a negative vector on one of its neighbours give both signs on this subspace.
+**Statement.** For an indexed family of compact types $V_\tau$, let $X[\tau]$ denote the corresponding isotypic subspace, and let $L$ consist of the occurring types that minimize the chosen real function on the indices. For a compact representation $P$ put
+$$
+X_{\le P}=\sum_{\mu\in L}\left(X[\mu]+\sum_{V_\tau\subset V_\mu\otimes P}X[\tau]\right).
+$$
+If $\mu\in L$, $V_\tau\subset V_\mu\otimes P$, and a Hermitian form $h$ satisfies $h(u,u)>0>h(w,w)$ for some $u\in X[\mu]$, $w\in X[\tau]$, then $h|_{X_{\le P}}$ is indefinite.
 
 **Proof plan.**
 

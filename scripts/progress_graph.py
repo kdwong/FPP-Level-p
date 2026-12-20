@@ -7,6 +7,8 @@ from collections import defaultdict
 from html import escape
 from textwrap import fill
 
+from progress_content import STATUS_LABELS, result_status
+
 
 GRAPH_CSS = """
 #dependency-graph {border-top:1px solid var(--line);margin-top:20px}
@@ -16,6 +18,10 @@ GRAPH_CSS = """
 .graph-swatch {display:inline-block;width:15px;height:11px;border:1.5px solid #c76a26;border-radius:50%}
 .graph-supporting {border-radius:2px;background:#e9edf2;border-color:#607488}
 .graph-proved {border-radius:2px;background:#1cac78;border-color:#248524}
+.graph-conditional-proof {border-radius:2px;background:#e9e3f6;border-color:#644791}
+.graph-definition {border-radius:2px;background:#d7e8fa;border-color:#386b9b}
+.graph-external-statement {background:#dceff1;border-color:#356f79}
+.graph-statement-review {background:#f8e6e7;border-color:#aa545c}
 .graph-controls:not([hidden]) {display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 .graph-controls button,.graph-controls select {font:inherit;background:white;color:var(--ink);
   border:1px solid #b8c0bd;border-radius:4px;padding:4px 10px;cursor:pointer}
@@ -129,6 +135,10 @@ def numbered(row):
 
 
 def entry_name(row):
+    if row["key"].endswith(".case"):
+        section = row["key"].partition(".")[0]
+        title = row.get("section_title", row["title"]).removeprefix(f"Section {section}. ")
+        return f'Section {section} conclusion — {title}'
     if numbered(row):
         return f'{row["kind"]} {row["key"]} — {row["title"]}'
     return row["title"]
@@ -138,7 +148,7 @@ def quote(value):
     return json.dumps(value, ensure_ascii=False)
 
 
-def dot_graph(rows, edges, anchor, checked, focus=None):
+def dot_graph(rows, edges, anchor, focus=None):
     lookup = {r["key"]: r for r in rows}
     direction = "TB" if focus is None else "LR"
     separation = 'ranksep="1.25", nodesep="0.13"' if focus is None else 'ranksep="0.8", nodesep="0.17"'
@@ -154,12 +164,22 @@ def dot_graph(rows, edges, anchor, checked, focus=None):
         key = row["key"]
         shape = "ellipse" if numbered(row) else "box"
         text = key if numbered(row) else fill(row["title"], width=22, break_long_words=False, break_on_hyphens=False)
-        if key in checked:
+        if key.endswith(".case"):
+            text = "§" + key.partition(".")[0] + " conclusion"
+        state = result_status(row)
+        status = STATUS_LABELS[state]
+        if state in {"formalized", "hypothesis-stated"}:
+            style = 'style=filled,color="#386b9b",fillcolor="#d7e8fa"'
+        elif state == "proved":
             style = 'style=filled,color="#248524",fillcolor="#1cac78"'
-            status = "Checked in Lean"
+        elif state == "conditional-proof":
+            style = 'style=filled,color="#644791",fillcolor="#e9e3f6"'
+        elif state == "external-statement":
+            style = 'style=filled,color="#356f79",fillcolor="#dceff1"'
+        elif state == "external-statement-review":
+            style = 'style=filled,color="#aa545c",fillcolor="#f8e6e7"'
         elif numbered(row):
             style = 'color="#c76a26"'
-            status = "Proposed"
         else:
             style = 'style=filled,color="#607488",fillcolor="#e9edf2"'
             status = "Proposed supporting entry"
@@ -174,32 +194,35 @@ def dot_graph(rows, edges, anchor, checked, focus=None):
     return "\n".join(dot)
 
 
-def render_dependency_graph(rows, anchor, checked):
+def render_dependency_graph(rows, anchor):
     """Return the bottom section. Each arrow runs from a prerequisite to a use."""
-    checked = set(checked)
-    index = {row["key"]: row for row in rows}
-    if len(index) != len(rows) or not checked <= set(index):
+    catalogue = {row["key"]: row for row in rows}
+    if len(catalogue) != len(rows):
         raise ValueError("Invalid or duplicate blueprint entry")
-    edges = [(key, row["key"]) for row in rows for key in row["uses"]]
-    if len(set(edges)) != len(edges) or any(u not in index or u == v for u, v in edges):
+    paper_rows = [row for row in rows if numbered(row)]
+    edges = [(key, row["key"]) for row in paper_rows for key in row["uses"]]
+    if len(set(edges)) != len(edges) or any(u not in catalogue or u == v for u, v in edges):
         raise ValueError("Duplicate, unknown, or circular direct dependency")
+    cited = {key for key, _ in edges}
+    rows = [row for row in rows if numbered(row) or row["key"] in cited]
+    index = {row["key"]: row for row in rows}
     neighbors = defaultdict(list)
     for u, v in edges:
         neighbors[u].append((u, v))
         neighbors[v].append((u, v))
-    graphs = [dot_graph(rows, edges, anchor, checked)]
+    graphs = [dot_graph(rows, edges, anchor)]
     for key in index:
         incident = neighbors[key]
         names = {key} | {n for edge in incident for n in edge}
         local = [r for r in rows if r["key"] in names]
-        graphs.append(dot_graph(local, incident, anchor, checked, key))
+        graphs.append(dot_graph(local, incident, anchor, key))
     batch = subprocess.run(["dot", "-Tsvg"], input="\n".join(graphs), encoding="utf-8",
                            capture_output=True, check=True)
     svgs = re.findall(r"<svg\b.*?</svg>", batch.stdout, flags=re.DOTALL)
     if len(svgs) != len(graphs):
         raise ValueError("Graphviz did not render every dependency graph")
     for i, key in enumerate([None, *index]):
-        name = "All blueprint dependencies" if key is None else "Direct dependencies and uses of " + entry_name(index[key])
+        name = "Dependencies of the proof" if key is None else "Dependencies and uses of " + entry_name(index[key])
         # XLink is produced by Graphviz. Supplying the SVG 2 attribute as
         # well makes the same links available to standard HTML link checks.
         svgs[i] = re.sub(r'xlink:href="([^"]+)"', r'href="\1" xlink:href="\1"', svgs[i])
@@ -207,22 +230,23 @@ def render_dependency_graph(rows, anchor, checked):
     templates = "\n".join(f'<template data-focus="{escape(key, quote=True)}">{svg}</template>'
                           for key, svg in zip(index, svgs[1:]))
     groups = []
-    for is_numbered, heading in [(True, "Numbered entries"), (False, "Supporting entries")]:
+    for is_numbered, heading in [(True, "Paper results"), (False, "Cited supporting results")]:
         options = "".join(f'<option value="{escape(r["key"], quote=True)}">{escape(entry_name(r))}</option>'
                           for r in rows if numbered(r) == is_numbered)
         groups.append(f'<optgroup label="{heading}">{options}</optgroup>')
     count = sum(numbered(row) for row in rows)
     return f'''<section id="dependency-graph"><h2>Blueprint dependency graph</h2>
 <div class="graph-tools">
-<p>The graph records {len(edges)} direct mathematical dependencies among the {count} numbered entries
-and {len(rows)-count} supporting entries. Arrows run from prerequisites to the results that use them.
-Select a node to read its statement.</p>
+<p>The graph displays {len(edges)} dependencies of {count} paper entries and includes {len(rows)-count} supporting results. Each arrow points to the result that uses its source. For cohomological induction the arrows pass directly to the principal theorems. Select a node for its statement or open the <a href="#paper-section-foundations">supporting library</a>.</p>
 <details><summary>Legend</summary><ul class="graph-legend">
-<li><span class="graph-swatch" aria-hidden="true"></span> Numbered paper entry</li>
+<li><span class="graph-swatch" aria-hidden="true"></span> Paper result or family conclusion</li>
 <li><span class="graph-swatch graph-supporting" aria-hidden="true"></span> Supporting entry</li>
-<li><span class="graph-swatch graph-proved" aria-hidden="true"></span> Checked in Lean</li>
-</ul><p>Each arrow records a dependency in the blueprint. Green nodes have a checked Lean declaration.
-Hover over a number to see its full title. Choose an entry under “Focus” to display its direct
+<li><span class="graph-swatch graph-definition" aria-hidden="true"></span> Definition or hypothesis stated in Lean</li>
+<li><span class="graph-swatch graph-proved" aria-hidden="true"></span> Proved in Lean</li>
+<li><span class="graph-swatch graph-conditional-proof" aria-hidden="true"></span> Conditional result checked in Lean</li>
+<li><span class="graph-swatch graph-external-statement" aria-hidden="true"></span> External statement formalized</li>
+<li><span class="graph-swatch graph-statement-review" aria-hidden="true"></span> External statement needs review</li>
+</ul><p>Hover over a number to see its full title. Choose an entry under “Focus” to display its
 prerequisites and the entries that use it.</p></details>
 <div class="graph-controls" hidden>
 <button type="button" data-zoom-in>Zoom in</button>

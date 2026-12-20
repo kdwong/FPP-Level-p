@@ -1,38 +1,40 @@
 ---
 id: classical_fpp.result_8_1
-title: Lemma 8.1 — Compact contents for an orthogonal pair
+title: Lemma 8.1 — The residual determinant character for a quaternionic orthogonal group
 kind: lemma
 status: staged
 primary_topic: ClassicalFPP.Section08
 topics:
 - ClassicalFPP.Section08
 uses:
-- classical_fpp.roots
-- classical_fpp.classical
-- classical_fpp.cohom
+- classical_fpp.result_2_4
+- classical_fpp.result_3_6
+- classical_fpp.result_3_7
+- classical_fpp.result_3_12
+- classical_fpp.result_9_1
 source:
   spans:
-  - artifact: classical-fpp-2026
-    locator: pp. 23–24, Lemma 8.1
+  - artifact: classical-fpp-revised
+    locator: p. 29, Lemma 8.1
 generality:
   reviewed: true
-  prompt: Which hypotheses and representations enter this assertion?
-  verdict: Prove the chamber projection on both lattices, including tied terminal entries and the extra coordinate.
+  prompt: Which hypotheses and identifications are required?
+  verdict: Check both allowed signs, the constant on every local end, and the identification of the minimal
+    constituent.
 ---
 
-# Compact contents for an orthogonal pair
+# The residual determinant character for a quaternionic orthogonal group
 
-**Statement.** Write $P=2a+\epsilon$, $Q=2b+\delta$. For dominant compact rows $(\alpha\mid\beta)$, both integral or both half-integral and oriented with nonnegative terminal entries, form the sites $y_i=\alpha_i+2(a-i)+\epsilon$ and $z_j=\beta_j+2(b-j)+\delta$. If $n_<(B)$ counts smaller compact sites with multiplicity and $t(B)$ is the multiplicity of $B$ minus one, the projected content at $B$ is $\max(0,B-(\epsilon+\delta)/2-n_<(B)-t(B)/2)$. The extra real coordinate in odd–odd signature has content zero. Positive intervals give unitary data up to a common twist. Content gaps greater than one force strictness across each compact-row boundary.
+**Statement.** Let $d=2r+\delta$, $r\geq1$, $\delta\in\{0,1\}$, and take $\mathrm{SO}^*(2d)$ or its connected spin cover. For $t\in\{0,\pm1/2\}$ when $\det^t$ exists on the chosen compact group, let $J_t(x)$ be the constituent of minimal induction containing $U_t=\det^t$, with its prescribed compact character and reduced-norm exponents $x_1\geq\cdots\geq x_r\geq0$. Put $\mathfrak p^+=\bigwedge^2\mathbb C^d$, $\mathfrak p^-=(\mathfrak p^+)^*$. If the parameter lies outside the fundamental parallelepiped, then for each $\epsilon=\pm1$ such that $\epsilon t\leq0$, the type $U_t\otimes\mathfrak p^\epsilon$ has a negative vector in $J_t(x)$ relative to $U_t$.
 
 **Proof plan.**
 
-1. Order all sites, append zero in odd–odd signature, subtract the orthogonal $\rho$, and project to the dominant chamber. Show that averaging ties suffices before truncation, also at the type-$D$ fork.
-2. Compare compact half-sums and noncompact shifts with the unitary Levi. Equal consecutive entries in one row have sites two apart and projected contents at distance at most one.
+1. Restrict $U_t$ to the compact centralizer; show it is lowest of multiplicity one. The spectral pairs are $x_i+1/2,|x_i-1/2|$, with the additional coordinate $|t|$ when $\delta=1$.
+2. Move all high pairs at an ordinary gap and all exponents at a terminal violation. On the compact area forms compute the exchange constant two and end constant $1/2+\delta+\epsilon t$.
+3. Detect both noncompact directions by multiplication and exclude complementary kernels for the asserted sign.
 
-**Verification required.** Prove the chamber projection on both lattices, including tied terminal entries and the extra coordinate.
+**Verification required.** Check both allowed signs, the constant on every local end, and the identification of the minimal constituent.
 
-**Direct dependencies.** [[node:classical_fpp.roots|The classical root inequalities]], [[node:classical_fpp.classical|Classical pairs, compact contents and inducing parameters]], [[node:classical_fpp.cohom|Normalized cohomological induction and weakly good realizations]].
+**Direct dependencies.** [[node:classical_fpp.result_2_4|External theorem 2.4]], [[node:classical_fpp.result_3_6|Lemma 3.6]], [[node:classical_fpp.result_3_7|Lemma 3.7]], [[node:classical_fpp.result_3_12|Theorem 3.12]], [[node:classical_fpp.result_9_1|Lemma 9.1]].
 
-Proposed declaration · `ClassicalFPP.orthogonalCompactContentProjection`. The Lean proof is outstanding.
-
-Manuscript pp. 23–24. [Paper entry](https://github.com/kdwong/FPP-Level-p/blob/main/docs/knowledge/paper/08.md#result-8-1).
+[Paper, p. 29](../../../../paper/FPP_Classical_Revised.pdf#page=29) · [TeX source, line 1566](../../../../paper/FPP_Classical_Revised.tex#L1566).

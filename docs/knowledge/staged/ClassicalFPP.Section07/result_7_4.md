@@ -1,44 +1,41 @@
 ---
 id: classical_fpp.result_7_4
-title: Theorem 7.4 — First-level indefiniteness for the quaternionic symplectic group
-kind: theorem
+title: Lemma 7.4 — Plane-exchange and isotropic two-plane end constants
+kind: lemma
 status: staged
 primary_topic: ClassicalFPP.Section07
 topics:
 - ClassicalFPP.Section07
 uses:
-- classical_fpp.result_3_3
-- classical_fpp.result_3_5
 - classical_fpp.result_3_6
-- classical_fpp.result_7_1
-- classical_fpp.result_7_2
-- classical_fpp.result_7_3
-- classical_fpp.level
+- classical_fpp.result_3_7
+- classical_fpp.result_3_9
+- classical_fpp.spin_genuine_norms
+- classical_fpp.spin_inducing_circle
 source:
   spans:
-  - artifact: classical-fpp-2026
-    locator: pp. 23, Theorem 7.4
+  - artifact: classical-fpp-revised
+    locator: p. 26, Lemma 7.4
 generality:
   reviewed: true
-  prompt: Which hypotheses and representations enter this assertion?
-  verdict: Do not apply the unitary transfer theorem to a terminal zero of content one. In the case $\ell\ge1$, a
-    neighboring block used for an in-gap witness must itself have content greater than one.
+  prompt: Which hypotheses and identifications are required?
+  verdict: Existing spin norm identities supply local estimates. The compact branching list and normalization
+    of the actual exchanges must also be identified.
 ---
 
-# First-level indefiniteness for the quaternionic symplectic group
+# Plane-exchange and isotropic two-plane end constants
 
-**Statement.** Let $X$ be an irreducible Hermitian Harish--Chandra module of $\mathrm{Sp}(p,q)$ with real infinitesimal character outside the fundamental parallelepiped. Assume that $X$ admits no realization by weakly good cohomological induction from a proper $\theta$-stable parabolic. Its invariant form takes both signs through the first noncompact level.
+**Statement.** For two real discrete series planes $D_L|\det|^x,D_K|\det|^y$ of lowest circle degrees $L\geq K\geq2$, the transition $(L,K)\to(L+1,K-1)$ has parameter $u=x-y$ and constant $\kappa=(L-K+2)/2$. Negate both second coordinates for the opposite orientation. The operators normalized on the lowest local type in opposite orders are inverse there for all real $u$. For the isotropic two-plane end of $\mathrm{Spin}_0(2,2b+1)$ and $2\leq k\leq2b+1$, the transition $(k-1/2,S)\to(k+1/2,S)$, with $S$ odd spin, has parameter $x$ and constant $k/2$.
 
 **Proof plan.**
 
-1. Choose an absolute gap $(\ell,h)$ of length greater than one after adjoining zero. If all blocks of content $1/2$ or $1$ had upper endpoint at most $\ell$, [[node:classical_fpp.result_7_1|Lemma 7.1]] and the unitary separation argument would give a proper good-range realization of the selected module, hence a weakly good realization contrary to the hypothesis. Hence one of the exceptional pairs reaches $h$.
-2. The fixed compact string from zero to $m$ cannot cross the gap, so $m\le\ell$. In the residual factor move exactly the lines with $k\le1$ and $x+(k+1)/2\ge h$. Show every fixed line satisfies the bound of [[node:classical_fpp.result_7_3|Proposition 7.3]], treating $\ell<1$ separately.
-3. For a moving weight-zero pair both absolute endpoints lie on the upper side, giving $x>\ell+3/2$. At weight one prove $x>\ell$ and exclude $x\le1/2$ since $1-x$ would lie in the open gap. Apply [[node:classical_fpp.result_7_3|Proposition 7.3]].
+1. On the two-plane Grassmannian, compute the projected multiplier using the two $\mathrm{SU}(2)$ weights and evaluate the compact Casimir difference. Prove the multiplication coefficient is nonzero.
+2. Establish lowestness and multiplicity one at the end. In the infinitesimal action sum the paired compact rotations, the split plane with half-density, and all residual axes to obtain $x+k/2$.
 
-**Verification required.** Do not apply the unitary transfer theorem to a terminal zero of content one. In the case $\ell\ge1$, a neighboring block used for an in-gap witness must itself have content greater than one.
+**Verification required.** Existing spin norm identities supply local estimates. The compact branching list and normalization of the actual exchanges must also be identified.
 
-**Direct dependencies.** [[node:classical_fpp.result_3_3|Proposition 3.3]], [[node:classical_fpp.result_3_5|Lemma 3.5]], [[node:classical_fpp.result_3_6|Lemma 3.6]], [[node:classical_fpp.result_7_1|Lemma 7.1]], [[node:classical_fpp.result_7_2|Proposition 7.2]], [[node:classical_fpp.result_7_3|Proposition 7.3]], [[node:classical_fpp.level|All lowest types and their first noncompact level]].
+**Existing declarations.** `ClassicalFPP.SpinClifford.genuine_twoPlane_norm_of_product_occurrence`.
 
-Proposed declaration · `ClassicalFPP.quaternionicSymplectic_outsideFPP_indefinite`. The Lean proof is outstanding.
+**Direct dependencies.** [[node:classical_fpp.result_3_6|Lemma 3.6]], [[node:classical_fpp.result_3_7|Lemma 3.7]], [[node:classical_fpp.result_3_9|Lemma 3.9]], [[node:classical_fpp.spin_genuine_norms|Genuine compact Spin weights and shifted-norm bounds]], [[node:classical_fpp.spin_inducing_circle|The inducing-circle identity from an original compact occurrence]].
 
-Manuscript pp. 23. [Paper entry](https://github.com/kdwong/FPP-Level-p/blob/main/docs/knowledge/paper/07.md#result-7-4).
+[Paper, p. 26](../../../../paper/FPP_Classical_Revised.pdf#page=26) · [TeX source, line 1421](../../../../paper/FPP_Classical_Revised.tex#L1421).

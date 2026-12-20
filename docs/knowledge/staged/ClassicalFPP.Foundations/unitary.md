@@ -11,12 +11,12 @@ uses:
 - classical_fpp.bottom
 source:
   spans:
-  - artifact: classical-fpp-2026
-    locator: pp. 6–10
+  - artifact: classical-fpp-revised
+    locator: pp. 4–5, Theorems 3.1–3.2
 generality:
   reviewed: true
   prompt: Which hypotheses and representations enter this assertion?
-  verdict: Outer boundary inequalities for transfer are the additional conclusion of Proposition 3.3.
+  verdict: For transfer, the raised row must be strict at the larger-content boundary and the lowered row at the smaller-content boundary.
 ---
 
 # Directional signatures for unitary groups
@@ -27,7 +27,7 @@ generality:
 
 1. Match the two row labels, the chosen lowest type, determinant twist, normalization of the Hermitian form and the distinction between $\mathfrak p^+$ and $\mathfrak p^-$. Use Wong, Theorems 5.2 and 5.8 and formulas (5.3)–(5.4).
 
-**Verification required.** Outer boundary inequalities for transfer are the additional conclusion of [[node:classical_fpp.result_3_3|Proposition 3.3]].
+**Verification required.** Outer boundary inequalities for transfer are the additional conclusion of [[node:classical_fpp.result_3_2|Theorem 3.2]].
 
 **Direct dependencies.** [[node:classical_fpp.level|All lowest types and their first noncompact level]], [[node:classical_fpp.bottom|Signature on the selected bottom layer]].
 

@@ -11,8 +11,8 @@ uses:
 - classical_fpp.roots
 source:
   spans:
-  - artifact: classical-fpp-2026
-    locator: pp. 3, 13–38
+  - artifact: classical-fpp-revised
+    locator: pp. 3, 7–8, compact tensor rules and the ambient occurrence required in (3.3)
 generality:
   reviewed: true
   prompt: Which hypotheses and representations enter this assertion?

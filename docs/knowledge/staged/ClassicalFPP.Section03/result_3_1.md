@@ -1,38 +1,38 @@
 ---
 id: classical_fpp.result_3_1
-title: External theorem 3.1 — Fundamental and semi-spherical unitary modules
+title: External theorem 3.1 — Directional unitary signatures
 kind: theorem
 status: staged
 primary_topic: ClassicalFPP.Section03
 topics:
 - ClassicalFPP.Section03
 uses:
-- classical_fpp.unitary
-- classical_fpp.level
+- classical_fpp.result_2_1
+- classical_fpp.external_unitary_statements
 source:
   spans:
-  - artifact: classical-fpp-2026
-    locator: pp. 7, External theorem 3.1
+  - artifact: classical-fpp-revised
+    locator: p. 4, External theorem 3.1
 generality:
   reviewed: true
-  prompt: Which hypotheses and representations enter this assertion?
-  verdict: These are external unitary-group results. A use of (U3) must specify the semi-spherical component and the
-    source lowest type. An undirected nonunitarity assertion cannot substitute for either directional claim.
+  prompt: Which hypotheses and identifications are required?
+  verdict: Section 3 of the manuscript proves the prescribed-lowest-type and directional forms, refining Wong's
+    Theorems 5.2 and 5.8. The Lean declaration states the proposition over the standard matrix data.
 ---
 
-# Fundamental and semi-spherical unitary modules
+# Directional unitary signatures
 
-**Statement.** For a Hermitian $U(r,s)$-module of real infinitesimal character use the following three results. (U1) A fundamental module, whose consecutive block contents differ by at most one, has both signs up to level $\mathfrak p$ if its signed spectrum has a consecutive gap of length greater than one. (U2) A single rectangular block centered in such a gap has opposite-sign first-level witnesses in both unitary directions. (U3) Let a semi-spherical component end in a block crossing above $(\ell,h)$ with $h-\ell>1$ and every component content at most $\ell$. For the specified lowest weight $(a^r\mid b_1^{s_1},\ldots,b_t^{s_t})$, $b_1>\cdots>b_t$, its positive normalization has a negative vector on a type raising the first first-row coordinate and lowering the last coordinate of some displayed second-row plateau. Interchanging the rows yields the reversed orientation.
+**Statement.** For a Hermitian fundamental $U(p,q)$ module with a signed spectral gap greater than one, every lowest type on which the form is positive has a directional neighbor with a negative vector. The local module of a rectangular block centered in the gap has witnesses in both directions. For a semi-spherical chain of contents at most $\ell$ whose terminal block crosses $(\ell,h)$ with $h-\ell>1$, a witness is the lowest weight plus $e_1-f_{s_1+\cdots+s_j}$ for some $j$ in the rows displayed in the manuscript, or its row interchange. A parallelogram may be reversed in the same module precisely when all paired real exponents are nonzero.
 
 **Proof plan.**
 
-1. Identify the signed block parameters and the actual compact isotypic spaces with those of Wong, Theorems 5.2 and 5.8. Use the two explicit rectangular witnesses following [Remark 5.4](https://arxiv.org/abs/2210.08684).
-2. For (U3) verify the component definition and terminal orientation of Wong, [Definition 5.6](https://arxiv.org/abs/2210.08684) and diagram (5.5). In the stated compact character row, tensoring with the standard representation has a unique possible raise. Tensoring the other row by its dual defining representation lowers an end of a plateau.
+1. Use the local rank-one factors on the rectangle and semi-spherical types specified in the manuscript. The interior and exterior boundary arguments give witnesses from the prescribed lowest type, with contragredient duality for a gap below every center.
+2. For reversal, both determinant types survive when all exponents are positive. At a zero exponent a normalized sign change in the tempered induction separates the two determinant types.
 
-**Verification required.** These are external unitary-group results. A use of (U3) must specify the semi-spherical component and the source lowest type. An undirected nonunitarity assertion cannot substitute for either directional claim.
+**Verification required.** Section 3 of the manuscript proves the prescribed-lowest-type and directional forms, refining Wong's Theorems 5.2 and 5.8. The Lean declaration states the proposition over the standard matrix data.
 
-**Direct dependencies.** [[node:classical_fpp.unitary|Directional signatures for unitary groups]], [[node:classical_fpp.level|All lowest types and their first noncompact level]].
+**Existing declarations.** `ClassicalFPP.StandardUnitaryTheorem31Statement`.
 
-Named external input · `ClassicalFPP.unitary_group_directional_signature_inputs`. The Lean proof is outstanding.
+**Direct dependencies.** [[node:classical_fpp.result_2_1|Definition 2.1]], [[node:classical_fpp.external_unitary_statements|The propositions for the external unitary signature theorems]].
 
-Manuscript pp. 7. [Paper entry](https://github.com/kdwong/FPP-Level-p/blob/main/docs/knowledge/paper/03.md#result-3-1).
+[Paper, p. 4](../../../../paper/FPP_Classical_Revised.pdf#page=4) · [TeX source, line 208](../../../../paper/FPP_Classical_Revised.tex#L208).

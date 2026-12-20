@@ -9,8 +9,8 @@ topics:
 uses: []
 source:
   spans:
-  - artifact: classical-fpp-2026
-    locator: pp. 5–6
+  - artifact: classical-fpp-revised
+    locator: pp. 7–8, Theorem 3.12, the selected image and its compact multiplicity in (3.4)
 lean:
   repository: fpp
   modules:
@@ -31,7 +31,13 @@ generality:
 
 # Compact multiplicity in the image of an intertwiner
 
-**Statement.** Let $k$ be a field, $K$ a monoid, $\tau,V,W$ representations over $k$, and $q:V\to W$ an intertwiner. If $V$ is completely reducible, postcomposition induces a linear equivalence $\operatorname{Hom}_K(\tau,\operatorname{im}q)\simeq\operatorname{im}(\operatorname{Hom}_K(\tau,V)\xrightarrow{q\circ-}\operatorname{Hom}_K(\tau,W))$.
+**Statement.** Let $K$ be a monoid, let $\tau,V,W$ be representations over a field $k$, and let $q:V\to W$ be an intertwiner. If $V$ is completely reducible, composition with $\operatorname{im}q\hookrightarrow W$ gives a $k$-linear isomorphism
+$$
+\operatorname{Hom}_K(\tau,\operatorname{im}q)
+\ \xrightarrow{\ \sim\ }\
+\operatorname{im}\!\left(\operatorname{Hom}_K(\tau,V)
+\xrightarrow{\,f\mapsto q\circ f\,}\operatorname{Hom}_K(\tau,W)\right).
+$$
 
 **Proof plan.**
 

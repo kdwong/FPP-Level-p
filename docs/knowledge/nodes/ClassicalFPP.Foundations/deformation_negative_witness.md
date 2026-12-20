@@ -1,0 +1,38 @@
+---
+id: classical_fpp.deformation_negative_witness
+title: A negative vector at zero in a family of forms
+kind: lemma
+status: formalized
+primary_topic: ClassicalFPP.Foundations
+topics:
+- ClassicalFPP.Foundations
+uses:
+- classical_fpp.matrix
+source:
+  spans:
+  - artifact: classical-fpp-revised
+    locator: pp. 7–8, Theorem 3.12, negativity
+lean:
+  repository: fpp
+  modules:
+  - ClassicalFPP.DeformationNegativeWitness
+  declarations:
+  - ClassicalFPP.exists_negative_at_zero_of_polynomial_diagonal
+verification:
+  statement: accepted
+  proof: accepted
+  alignment: aligned
+---
+
+# A negative vector at zero in a family of forms
+
+**Statement.** For $t\ge0$ let $Q_t$ be a real quadratic form on a finite-dimensional real vector space $E_t$, and let $n_-(Q_t)$ denote its negative index. Suppose
+$$
+n_-(Q_t)=n_-(Q_0),\qquad Q_t(w_t)=p(t)\quad(t\ge0)
+$$
+for vectors $w_t\in E_t$ and a real polynomial $p$ of positive degree with negative leading coefficient. Then $n_-(Q_0)>0$, so there is $v\in E_0$ with $Q_0(v)<0$.
+
+**Proof.** For sufficiently large $t$ the polynomial is negative. At such a $t$, the line spanned by $w_t$ is negative definite. The negative index of $Q_t$ is therefore positive, as is the negative index of $Q_0$. Any nonzero vector in a negative definite subspace of $Q_0$ has the required property. $\square$
+
+**Scope.** [Theorem 3.12](../../paper/03.md#result-3-12) must still construct the projected polynomial diagonal, identify its strictly negative leading coefficient, and establish constancy of the index on the selected Hermitian quotient. The bottom-layer comparison is a further step.
+
