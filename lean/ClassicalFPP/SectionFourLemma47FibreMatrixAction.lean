@@ -50,6 +50,6 @@ theorem lemma47SplitFibreDefiningBasis_tangent {I : Type} [Fintype I] [Decidable
       (coefficientMatrix (C := B) b).map (tangentFunctional B D) := by
   dsimp only
   rw [← lemma47SplitFibreDefiningBasis_action w a f]
-  exact PairModule.tangent_actionMatrix (lemma47SplitFibreDefiningModule w a) _ D
+  exact GKModule.tangent_actionMatrix (lemma47SplitFibreDefiningModule w a) _ D
 
 end ClassicalFPP.SectionFour

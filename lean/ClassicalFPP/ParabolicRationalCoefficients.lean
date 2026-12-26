@@ -15,7 +15,7 @@ variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (Z : PairModule.{v} Q.leviPair)
+  (Z : GKModule.{v} Q.leviPair)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "U" => UniversalEnvelopingAlgebra ℂ

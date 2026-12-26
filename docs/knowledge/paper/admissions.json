@@ -4,7 +4,11 @@
     "title": "Langlands image theorem",
     "statement": "For the selected irreducible tempered datum in standard order, the image of the normalized long standard intertwiner is isomorphic, as a Harish–Chandra module, to the independently defined irreducible Langlands quotient. Equal real exponents are first grouped into their tempered Levi.",
     "status": "assumed",
-    "recorded_at": "2026-12-01"
+    "recorded_at": "2026-12-01",
+    "source": "Adams, van Leeuwen, Trapa and Vogan, Unitary representations of real reductive groups, Theorem 6.1, (6.4), Proposition 6.6(2), Proposition 14.2 and (14.3).",
+    "source_url": "https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf",
+    "formalization": "ClassicalFPP.SectionFour.positive_split_intertwiner",
+    "scope": "In Section 4, strict positivity is imposed on the outer radical. On an irreducible tempered summand a nonzero opposite intertwiner has admissible irreducible image. The standard module has lowest compact types, all retained in the image, and every irreducible quotient has the same kernel."
   },
   {
     "id": "abptv-intertwiner-factorization",
@@ -13,17 +17,6 @@
     "source": "ABPTV, Equation (13.12), p. 739",
     "status": "assumed",
     "recorded_at": "2026-12-01"
-  },
-  {
-    "id": "srv-selected-bottom-layer",
-    "title": "SR–V Theorem 2.13: selected lowest types and bottom-layer signatures",
-    "statement": "For the proper theta-stable parabolics used in Proposition 4.5, the prescribed lowest type determines the corresponding irreducible Levi module and the selected ambient constituent. Hermiticity is preserved. The bottom-layer isotypic embeddings in that constituent compare the invariant forms with one common nonzero real scalar for all dominant shifts.",
-    "source": "Salamanca-Riba–Vogan, Theorem 2.13(a)–(d); Knapp–Vogan, Corollary 11.228",
-    "source_url": "https://emis.de/ft/50746#page=19",
-    "formalization": "ProperParabolicBottomLayerStatement, used for the original symplectic Cartan pairs in original_proposition45.",
-    "status": "assumed",
-    "scope": "Proper-parabolic case of manuscript Theorem 2.3. The full-parabolic identity case is proved separately.",
-    "recorded_at": "2026-12-11"
   },
   {
     "id": "srv-selected-induction-in-stages",
@@ -123,5 +116,60 @@
     "status": "assumed",
     "recorded_at": "2026-12-07",
     "scope": "Explicit characterization input for Lemma 4.9; the scalar and inverse-transpose equivalence are proved separately."
+  },
+  {
+    "id": "split-unitary-commutant",
+    "title": "Commuting algebra of unitary parabolic induction",
+    "statement": "Normalized induction inside a split Levi from discrete series modulo the split centre at relative parameter zero has finite-dimensional commuting algebra. Every submodule of the compact-finite representation admits an equivariant retraction.",
+    "source": "Knapp and Stein, Intertwining Operators for Semisimple Groups II, Theorem 13.4(iii,iv). Knapp, Commutativity of intertwining operators for semisimple groups, Main Theorem and Section 1.",
+    "source_url": "https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf",
+    "formalization": "ClassicalFPP.SectionFour.unitary_induction_commutant",
+    "status": "assumed",
+    "recorded_at": "2026-12-21",
+    "scope": "The finite direct sum and its applications to the line, mixed and enlarged inducing representations are proved separately."
+  },
+  {
+    "id": "split-standard-integrals",
+    "title": "Normalized standard integrals for associated parabolics",
+    "statement": "For discrete inducing coefficients and nonnegative real crossed coroots, the regular compact operators satisfy composition and restriction in stages. Only the crossed parameters enter. The unreflected normalization fixes the fine circle weights and the least degree in the three-dimensional exchange. At the opposite flag one can factor off the unitary comparison in the zero Levi and restrict the positive integral to each irreducible summand.",
+    "source": "Knapp and Stein II, Theorem 6.6, Propositions 7.1 and 7.5, Lemma 8.3, Theorem 8.4 and Proposition 8.5. Harish-Chandra's convergence theorem as stated in Wan, Proposition 2.6.1. Arthur, Intertwining operators and residues I, Theorem 2.1 (R2), (R3), (R7). Adams, van Leeuwen, Trapa and Vogan, proof of Proposition 10.7(5) and Proposition 14.2.",
+    "source_url": "https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf",
+    "formalization": "ClassicalFPP.SectionFour.SplitFlagSeries.normalized_standard_integrals",
+    "status": "assumed",
+    "recorded_at": "2026-12-21",
+    "scope": "The character, infinitesimal projection, compact restriction and identifications of the discrete coefficients are specified. Only regular values on the closed forward cones are used. No irreducibility of the full long image is assumed."
+  },
+  {
+    "id": "split-compact-restriction",
+    "title": "Restriction to a compact Levi",
+    "statement": "Every vector of a rational representation of a complexified compact Levi lies in the image of an equivariant map from the restriction of a finite-dimensional representation of the ambient complexified compact group.",
+    "source": "Arzhantsev, Invariant ideals and Matsushima's criterion, Proposition 2.2 and Lemma 2.5(3), applied to the dual of a finite-dimensional subrepresentation.",
+    "source_url": "https://arxiv.org/pdf/math/0506430",
+    "formalization": "ClassicalFPP.SectionFour.split_compact_restriction_quotient",
+    "status": "assumed",
+    "recorded_at": "2026-12-21",
+    "scope": "The subgroup is reductive and closed, including its orthogonal components. The surjectivity of evaluation on normalized induction is deduced using Frobenius reciprocity."
+  },
+  {
+    "id": "relative-lowest-normalization",
+    "title": "Lowest compact types of positive relative operators",
+    "statement": "For strictly positive opposite relative inductions from the same discrete coefficient, a nonzero intertwiner acts on the indicated least compact types of a line exchange, plane exchange or symplectic end by a common nonzero scalar in the unreflected realization.",
+    "source": "Adams, van Leeuwen, Trapa and Vogan, Proposition 14.2 and the proof of Proposition 10.7(5). Knapp and Stein II, Proposition 7.5. Asgari and Schmidt, Siegel modular forms and representations, Section 3.5. Molev, Gelfand–Tsetlin bases for classical Lie algebras, Theorem 2.1.",
+    "source_url": "https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf",
+    "formalization": "ClassicalFPP.SectionFour.positive_relative_lowest_scalar",
+    "status": "assumed",
+    "recorded_at": "2026-12-21",
+    "scope": "The least-degree conditions, identification of the three active blocks, strict relative positivity and rescaling of the wall operators in Proposition 4.10 are verified in Lean."
+  },
+  {
+    "id": "quaternionic-normalized-intertwiners",
+    "title": "Normalized intertwining operators for quaternionic ordinary induction",
+    "statement": "For the standard modules of Proposition 5.2 and arbitrary real parameters, assume the normalized family of intertwiners, its composition law, regularity on the closed forward cones, and dependence in the compact realization on the crossed parameters. The input includes opposite-parameter duality, reordering for associated parabolics, restriction to rank one, the finite tempered decomposition at zero, and the Langlands image theorem with retention of lowest compact types on each selected tempered summand.",
+    "source": "Knapp–Stein, Intertwining Operators for Semisimple Groups II, (1.6), Theorem 6.6, Proposition 7.5, Lemmas 8.1 and 8.3, Theorem 8.4, Proposition 8.5(v) and Theorem 13.4. Adams–van Leeuwen–Trapa–Vogan, Unitary representations of real reductive groups, Theorem 6.1 and Proposition 6.6(2).",
+    "source_url": "https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf",
+    "formalization": "ClassicalFPP.SectionFive.quaternionicOrdinary_normalized_knappStein_family",
+    "status": "assumed",
+    "recorded_at": "2026-12-23",
+    "scope": "The rank-one constants, injectivity on the detecting type, selection of the constituent, and the signs of the invariant form are established in the proof of Proposition 5.3."
   }
 ]

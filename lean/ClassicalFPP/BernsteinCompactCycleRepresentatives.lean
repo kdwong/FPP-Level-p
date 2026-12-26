@@ -5,7 +5,7 @@ import ClassicalFPP.RelativePairCoinvariantCycles
 noncomputable section
 
 open CategoryTheory Opposite TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 
 namespace ClassicalFPP.PairHecke
 
@@ -23,13 +23,13 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g} (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hC : AlgebraicPointsSeparate C) (hfull : Function.Surjective P.inclusion)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V] [EnoughProjectives (PairModule.{u} Q)]
-  (X : PairModule.{u} Q) (R : ProjectiveResolution X) (n : ℕ)
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] [EnoughProjectives (GKModule.{u} Q)]
+  (X : GKModule.{u} Q) (R : ProjectiveResolution X) (n : ℕ)
 
 local notation "Ind" => bernsteinFunctor D hD hDfin S hS hSfin r hP hQ
 local notation "DInd" => bernsteinDerived D hD hDfin S hS hSfin r hP hQ
@@ -121,7 +121,7 @@ theorem exists_bernsteinCompactHomIsoDerivedCoinvariant_cycle
     convert he.trans (congrArg ((Eτ).hom.f n) hi) using 1 <;> rfl
 
 variable [FiniteDimensional ℂ g]
-  (H₀ : LieSubalgebra ℂ g) (L₀ : AlgebraicPair B H₀)
+  (H₀ : LieSubalgebra ℂ g) (L₀ : PairCoordinates B H₀)
   (hi : (H₀.incl.toLinearMap.rTensor B).comp L₀.adjoint.coact = Q.adjoint.coact.comp H₀.incl.toLinearMap)
   (hinc : H₀.incl.comp L₀.inclusion = Q.inclusion)
   (hder : letI := Q.adjoint

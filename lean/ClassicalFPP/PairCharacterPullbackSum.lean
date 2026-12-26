@@ -9,13 +9,13 @@ open scoped TensorProduct
 set_option autoImplicit false
 set_option maxHeartbeats 700000
 
-namespace ClassicalFPP.SectionFour.PairCharacter
+namespace ClassicalFPP.PairCharacter
 
 attribute [local instance] LieRing.ofAssociativeRing
 
 variable {B g h : Type*} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {P : AlgebraicPair B g} {Q : AlgebraicPair B h}
+  {P : PairCoordinates B g} {Q : PairCoordinates B h}
 
 /-- Pullback of a pair character along a rational Lie homomorphism
 preserving the prescribed compact tangent inclusion. -/
@@ -64,4 +64,4 @@ def finiteTrivialSum {J : Type*} [Fintype J] (χ : J → PairCharacter P)
     refine Finset.sum_eq_zero fun j _ ↦ ?_
     exact ((χ j).tangent E).trans ((congrArg (tangentFunctional B E) (hχ j)).trans he)
 
-end ClassicalFPP.SectionFour.PairCharacter
+end ClassicalFPP.PairCharacter

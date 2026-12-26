@@ -30,7 +30,7 @@ set_option backward.isDefEq.respectTransparency.types true
 variable (C : BottomLayerCartan (originalNativeCompactWeightData (n + 1))
     (contentTransformParabolic (n + 1) μ hμ F hmono hodd hs))
   {V : Type} [AddCommGroup V] [Module ℂ V]
-  {X : HCModule (originalSymplecticCartanPair (n + 1)) V}
+  {X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V}
   (I : BottomLayerInput C X)
   (h23 : Theorem23Statement (originalSymplecticCartanPair (n + 1)))
 local notation "Z" => I.selectedLevi h23

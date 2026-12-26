@@ -35,7 +35,7 @@ local notation "SympConj" => originalSymplecticPairConjugation rank
 /-- The detecting compact type and the restored ambient strip, with opposite
 signs for the prescribed residual quotient at the original parameter. -/
 abbrev PrescribedTrivialLineSignConclusion (δ : CompactType C)
-    (Q : Ray → PairModule (P).algebraicPair) (η : Fin rank → ℤ)
+    (Q : Ray → GKModule (P).pairCoordinates) (η : Fin rank → ℤ)
     (μ : Fin n → ℤ) (m p : ℕ) (hlen : (positiveIndices μ).card - p + rank ≤ n) : Prop :=
   ∃ (γ : CompactType C) (τ : Fin rank → ℤ) (ν : Fin n → ℤ)
     (B₀ : (Q zeroRay).InvariantHermitianForm SympConj),
@@ -56,10 +56,10 @@ section AmbientTransfer
 variable {B A₂ g₂ K₂ V : Type} [CommRing B] [HopfAlgebra ℂ B]
     [CommRing A₂] [HopfAlgebra ℝ A₂] [LieRing g₂] [LieAlgebra ℂ g₂] [Group K₂]
     [AddCommGroup V] [Module ℂ V]
-    {P₂ : AlgebraicPair (ℂ ⊗[ℝ] A₂) g₂} {γ₂ : PairConjugation P₂}
+    {P₂ : PairCoordinates (ℂ ⊗[ℝ] A₂) g₂} {γ₂ : PairConjugation P₂}
     {q₀ : ProperThetaStableParabolic (originalSymplecticCartanPair (n + 1)) B}
     {C₀ : BottomLayerCartan (originalNativeCompactWeightData (n + 1)) q₀}
-    {X : HCModule (originalSymplecticCartanPair (n + 1)) V}
+    {X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V}
 
 /-- The residual conclusion of Proposition 4.10 implies first-level
 indefiniteness through the specified Levi product and the bottom-layer
@@ -74,10 +74,10 @@ theorem proposition410_trivialLine_first_level
     (hμ : I₀.weight = originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ)))
     (δ : CompactType C) (η : Fin rank → ℤ)
     (hlen : (positiveIndices μ).card - p + rank ≤ n + 1)
-    (Q : Ray → PairModule (P).algebraicPair)
+    (Q : Ray → GKModule (P).pairCoordinates)
     (hQ : (Q zeroRay).IsIrreducible) (hfin : HasFiniteMultiplicities (Q zeroRay).coaction)
     (hδ : δ.Occurs (Q zeroRay).coaction)
-    (W : PairModule P₂) (hW : W.IsIrreducible)
+    (W : GKModule P₂) (hW : W.IsIrreducible)
     (L : SectionThree.LeviProductPresentation (q₀.leviPairConjugation C₀.realAdjoint)
       SympConj γ₂ (I₀.selectedLevi h23).inducing (Q zeroRay) W)
     (ε₂ : K₂ →* WithConv ((ℂ ⊗[ℝ] A₂) →ₐ[ℂ] ℂ))

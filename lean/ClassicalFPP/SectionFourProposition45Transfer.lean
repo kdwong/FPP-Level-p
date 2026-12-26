@@ -18,7 +18,7 @@ private local instance (r : ℕ) :
 
 /-- Opposite signs on the residual lowest and detecting isotypic spaces. -/
 def MovingSignResidualSigns {r : ℕ}
-    (Y : PairModule.{0} (originalSymplecticCartanPair r).algebraicPair)
+    (Y : GKModule.{0} (originalSymplecticCartanPair r).pairCoordinates)
     (δ τ : CompactType (compactSymplecticCoordinateAlgebra r)) : Prop :=
   ∃ F : Y.InvariantHermitianForm (originalSymplecticPairConjugation r),
     F.toForm.Nondegenerate ∧
@@ -44,15 +44,15 @@ theorem moving_sign_first_level_of_residual_signs
     [MeasurableSpace K₁] [BorelSpace K₁]
     [Group K₂] [TopologicalSpace K₂] [IsTopologicalGroup K₂] [T2Space K₂] [CompactSpace K₂]
     [MeasurableSpace K₂] [BorelSpace K₂]
-    {P₁ : AlgebraicPair (ℂ ⊗[ℝ] A₁) g₁} {P₂ : AlgebraicPair (ℂ ⊗[ℝ] A₂) g₂}
+    {P₁ : PairCoordinates (ℂ ⊗[ℝ] A₁) g₁} {P₂ : PairCoordinates (ℂ ⊗[ℝ] A₂) g₂}
     {γ₁ : PairConjugation P₁} {γ₂ : PairConjugation P₂}
     {Q : ProperThetaStableParabolic (P) B} {C : BottomLayerCartan (D) Q}
-    {X : HCModule (P) V} (I : BottomLayerInput C X) (h23 : Theorem23Statement (P))
+    {X : HarishChandraAction (P) V} (I : BottomLayerInput C X) (h23 : Theorem23Statement (P))
     (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
     (b : (I.selectedLevi h23).LeviForm) (hb : b.toForm.Nondegenerate)
     (μ : Fin (n + 1) → ℤ) (hμ : I.weight = ω (fun i ↦ (μ i : ℂ)))
     {η τ₀ : Fin (centralRank μ) → ℤ} (hAmbient : SignAmbientOccurrence μ η τ₀)
-    (Y : PairModule.{0} P₁) (W : PairModule.{0} P₂)
+    (Y : GKModule.{0} P₁) (W : GKModule.{0} P₂)
     (L : LeviProductPresentation (Q.leviPairConjugation C.realAdjoint)
       γ₁ γ₂ (I.selectedLevi h23).inducing Y W)
     (hY : Y.IsIrreducible) (hYadm : HasFiniteMultiplicities Y.coaction) (hW : W.IsIrreducible)

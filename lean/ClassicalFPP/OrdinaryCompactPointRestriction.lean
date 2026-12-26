@@ -33,7 +33,7 @@ theorem outerRestriction_pointAction
     (p : T →ₐ[ℂ] ℂ) (v : ℂ ⊗[ℝ] g₀) :
     atPoint (p.comp I.cartanRestriction.toAlgHom) P.adjoint v =
       atPoint (p.comp I.data.cartan.compact.coordinate.toAlgHom)
-        (coordinateRestrictedPair P.algebraicPair f).adjoint v := by
+        (coordinateRestrictedPair P.pairCoordinates f).adjoint v := by
   subst f
   change atPoint ((p.comp I.data.cartan.compact.coordinate.toAlgHom).comp
       I.data.outer.parabolicData.compact.coordinate.toAlgHom) P.adjoint v = _

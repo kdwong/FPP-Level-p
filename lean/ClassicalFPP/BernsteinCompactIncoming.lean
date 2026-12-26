@@ -6,21 +6,21 @@ import ClassicalFPP.HomologyComparisonNaturality
 
 noncomputable section
 
-open CategoryTheory ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open CategoryTheory ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {C g ι : Type u} [CommRing C] [HopfAlgebra ℂ C] [LieRing g] [LieAlgebra ℂ g]
-  [DecidableEq ι] {P : AlgebraicPair C g}
+  [DecidableEq ι] {P : PairCoordinates C g}
   (hC : AlgebraicPointsSeparate C) (hfull : Function.Surjective P.inclusion)
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
 
-/-- The compact multiplicity equivalence is natural in the target pair module. -/
+/-- The compact multiplicity equivalence is natural in the target joint module. -/
 def compactCoinvariantHomIso :
     tensorRight (finiteDualModule hC T) hC ⋙ coinvariantFunctor P ≅
     (linearCoyoneda ℂ _).obj (Opposite.op T) :=
@@ -35,7 +35,7 @@ def compactCoinvariantHomIso :
 
 section Precomposition
 
-variable {U U' : PairModule.{u} P} [FiniteDimensional ℂ U.V] [FiniteDimensional ℂ U'.V]
+variable {U U' : GKModule.{u} P} [FiniteDimensional ℂ U.V] [FiniteDimensional ℂ U'.V]
 
 /-- On compact coinvariants, precomposition is tensoring with the transpose of the source map. -/
 def compactCoinvariantPrecomp (f : U ⟶ U') :
@@ -44,7 +44,7 @@ def compactCoinvariantPrecomp (f : U ⟶ U') :
   Functor.whiskerRight (tensorRightFactorNatTrans hC (finiteDualModuleMap hC f)) (coinvariantFunctor P)
 
 /-- The inverse compact multiplicity isomorphism commutes with precomposition. -/
-theorem compactCoinvariantHomIso_inv_precomp (f : U ⟶ U') (V : PairModule.{u} P) :
+theorem compactCoinvariantHomIso_inv_precomp (f : U ⟶ U') (V : GKModule.{u} P) :
     ((linearCoyoneda ℂ _).map f.op).app V ≫
       (compactCoinvariantHomIso hC hfull D hD i₀ h₀ U).inv.app V =
     (compactCoinvariantHomIso hC hfull D hD i₀ h₀ U').inv.app V ≫
@@ -63,7 +63,7 @@ theorem compactCoinvariantHomIso_inv_precomp (f : U ⟶ U') (V : PairModule.{u} 
 
 end Precomposition
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule
 
 namespace ClassicalFPP.PairHecke
 
@@ -77,12 +77,12 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g} (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hC : AlgebraicPointsSeparate C) (hfull : Function.Surjective P.inclusion)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V] [EnoughProjectives (PairModule.{u} Q)]
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] [EnoughProjectives (GKModule.{u} Q)]
 
 local notation "Ind" => bernsteinFunctor D hD hDfin S hS hSfin r hP hQ
 local notation "DInd" => bernsteinDerived D hD hDfin S hS hSfin r hP hQ
@@ -90,7 +90,7 @@ local notation "G" => tensorRight (finiteDualModule hC T) hC ⋙ coinvariantFunc
 
 /-- Compact multiplicities of derived Bernstein induction are computed by taking
 coinvariants of the Bernstein image of a projective resolution, tensored with the dual compact type. -/
-def bernsteinCompactHomIsoCoinvariantHomology (X : PairModule.{u} Q)
+def bernsteinCompactHomIsoCoinvariantHomology (X : GKModule.{u} Q)
     (J : ProjectiveResolution X) (n : ℕ) :
     ModuleCat.of ℂ (T ⟶ (DInd n).obj X) ≅
       (((G).mapHomologicalComplex (.down ℕ)).obj
@@ -106,8 +106,8 @@ def bernsteinCompactHomIsoCoinvariantHomology (X : PairModule.{u} Q)
 set_option maxHeartbeats 480000 in
 /-- The computation of derived Bernstein multiplicities by a projective resolution
 commutes with precomposition in the finite-dimensional compact source. -/
-theorem bernsteinCompactHomIsoCoinvariantHomology_precomp {T' : PairModule.{u} P}
-    [FiniteDimensional ℂ T'.V] (f : T ⟶ T') (X : PairModule.{u} Q)
+theorem bernsteinCompactHomIsoCoinvariantHomology_precomp {T' : GKModule.{u} P}
+    [FiniteDimensional ℂ T'.V] (f : T ⟶ T') (X : GKModule.{u} Q)
     (J : ProjectiveResolution X) (n : ℕ) :
     ((linearCoyoneda ℂ _).map f.op).app ((DInd n).obj X) ≫
       (bernsteinCompactHomIsoCoinvariantHomology D hD hDfin S hS hSfin r hP hQ
@@ -137,7 +137,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The computation by coinvariants commutes with coefficient morphisms and
 their lifts to projective resolutions. -/
 theorem bernsteinCompactHomIsoCoinvariantHomology_naturality
-    {X X' : PairModule.{u} Q} (f : X ⟶ X') (J : ProjectiveResolution X)
+    {X X' : GKModule.{u} Q} (f : X ⟶ X') (J : ProjectiveResolution X)
     (J' : ProjectiveResolution X') (φ : ProjectiveResolution.Hom J J' f) (n : ℕ) :
     ((linearCoyoneda ℂ _).obj (Opposite.op T)).map ((DInd n).map f) ≫
       (bernsteinCompactHomIsoCoinvariantHomology D hD hDfin S hS hSfin r hP hQ

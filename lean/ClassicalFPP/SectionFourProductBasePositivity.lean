@@ -71,8 +71,8 @@ Hermitian forms unchanged. -/
 theorem pairFormRealScale_reciprocal_product
     {A g C h : Type*} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing C] [HopfAlgebra ℂ C] [LieRing g] [LieAlgebra ℂ g]
-    [LieRing h] [LieAlgebra ℂ h] {P : AlgebraicPair A g} {Q : AlgebraicPair C h}
-    {Y : PairModule P} {W : PairModule Q} {γ : PairConjugation P} {δ : PairConjugation Q}
+    [LieRing h] [LieAlgebra ℂ h] {P : PairCoordinates A g} {Q : PairCoordinates C h}
+    {Y : GKModule P} {W : GKModule Q} {γ : PairConjugation P} {δ : PairConjugation Q}
     (HY : Y.InvariantHermitianForm γ) (HW : W.InvariantHermitianForm δ)
     {r : ℝ} (hr : r ≠ 0) (y y' : Y.V) (w w' : W.V) :
     (pairFormRealScale HY r).toForm y y' * (pairFormRealScale HW r⁻¹).toForm w w' =

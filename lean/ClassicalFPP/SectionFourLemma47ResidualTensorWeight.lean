@@ -32,7 +32,7 @@ variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin n)
 
 local notation "w" => lemma47SplitAxis I₀ e d
 local notation "B" => ℂ ⊗[ℝ] lemma47SplitCompactCoordinate w
-local notation "M" => (originalSymplecticCartanPair m).algebraicPair
+local notation "M" => (originalSymplecticCartanPair m).pairCoordinates
 local notation "Levi" => lemma47SplitLeviPair w
 local notation "plane" => (lemma47SplitInducingPlane (n := n) (m := m)
   (R := R) (j := j) (b := b) e d hd he)
@@ -80,7 +80,7 @@ include e d hd he in
 /-- Every residual diagonal character on a nonzero vector of the
 enlarged inducing coefficient occurs on the residual module itself. -/
 theorem lemma47SplitInducingCoefficient_residual_weight (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : PairModule M) (μ : Fin m → ℤ) (v : (indcoef A k hk H).V) (hv : v ≠ 0)
+    (H : GKModule M) (μ : Fin m → ℤ) (v : (indcoef A k hk H).V) (hv : v ≠ 0)
     (h : ∀ z : Fin m → ℂˣ, atPoint (rprobe z) (indcoef A k hk H).coaction v =
       (∏ i, (((z i) ^ μ i : ℂˣ) : ℂ)) • v) :
     ∃ y : H.V, y ≠ 0 ∧ ∀ i, originalCompactMatrixAction m H.coaction (Matrix.single i i (1 : ℂ)) y =
@@ -91,8 +91,8 @@ theorem lemma47SplitInducingCoefficient_residual_weight (A : ℕ) (k : Fin R →
   let xs := List.ofFn (plane k hk)
   let ys := List.ofFn (fun i : Fin j ↦ line A (.inl i))
   let zs := List.ofFn (fun i : Fin b ↦ line A (.inr i))
-  let Q := zs.foldr PairModule.rationalTensorProduct L
-  let T := ys.foldr PairModule.rationalTensorProduct Q
+  let Q := zs.foldr GKModule.rationalTensorProduct L
+  let T := ys.foldr GKModule.rationalTensorProduct Q
   have hxs : ∀ z, ∀ X ∈ xs, atPoint (rprobe z) X.coaction = LinearMap.id := by
     intro z X hX
     obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hX
@@ -119,17 +119,17 @@ include e d hd he in
 /-- A residual diagonal eigenvalue in the inducing coefficient satisfies
 the holomorphic lower bounds and the even trace condition. -/
 theorem lemma47SplitInducingCoefficient_holomorphic_weight (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    {E : Type} [AddCommGroup E] [Module ℂ E] (Y : HCModule (originalSymplecticCartanPair m) E)
+    {E : Type} [AddCommGroup E] [Module ℂ E] (Y : HarishChandraAction (originalSymplecticCartanPair m) E)
     (hY : Y.IsIrreducible) (u : E) (hu : u ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
       originalCompactMatrixAction m Y.compactAction X u = ((A : ℂ) * X.trace) • u)
     (hlower : ∀ X : symmetricMatrices (Fin m), Y.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower X)) u = 0)
-    (μ : Fin m → ℤ) (v : (indcoef A k hk Y.toPairModule).V) (hv : v ≠ 0)
-    (h : ∀ z : Fin m → ℂˣ, atPoint (rprobe z) (indcoef A k hk Y.toPairModule).coaction v =
+    (μ : Fin m → ℤ) (v : (indcoef A k hk Y.toGKModule).V) (hv : v ≠ 0)
+    (h : ∀ z : Fin m → ℂˣ, atPoint (rprobe z) (indcoef A k hk Y.toGKModule).coaction v =
       (∏ i, (((z i) ^ μ i : ℂˣ) : ℂ)) • v) :
     (∀ i, (A : ℤ) ≤ μ i) ∧ ∃ d : ℕ, (∑ i, (μ i - (A : ℤ))) = 2 * (d : ℤ) := by
-  obtain ⟨y, hy, hdiag⟩ := lemma47SplitInducingCoefficient_residual_weight e d hd he A k hk Y.toPairModule μ v hv h
+  obtain ⟨y, hy, hdiag⟩ := lemma47SplitInducingCoefficient_residual_weight e d hd he A k hk Y.toGKModule μ v hv h
   refine original_holomorphic_weight_lower_and_even_trace m Y hY (A : ℤ) u hu ?_ hlower μ y hy ?_
   · simpa only [Int.cast_natCast] using hscalar
   · intro f

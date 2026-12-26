@@ -41,7 +41,7 @@ the difference of the two evaluated actions is the split differential
 times this common evaluation. -/
 theorem outer_exists_matched_compactAction
     (hA : AlgebraicPointsSeparate A) (hspan : (p).toSubmodule ⊔ P.k.toSubmodule = ⊤)
-    (Z : PairModule.{u} J.leviPair) {U : Type u} [AddCommGroup U] [Module ℂ U]
+    (Z : GKModule.{u} J.leviPair) {U : Type u} [AddCommGroup U] [Module ℂ U]
     (c : TauCeti.Comodule ℂ A U) (F : U →ₗ[ℂ] Z.V)
     (hF : F.rTensor O ∘ₗ (corestrictRationalComodule (N).parabolicData.compact.coordinate.toCoalgHom c).coact =
       Z.coact ∘ₗ F)

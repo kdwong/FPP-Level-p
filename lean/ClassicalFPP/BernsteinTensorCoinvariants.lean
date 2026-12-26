@@ -7,7 +7,7 @@ import Mathlib.CategoryTheory.Adjunction.Unique
 
 noncomputable section
 
-open CategoryTheory ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open CategoryTheory ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 
 namespace ClassicalFPP.PairHecke
 
@@ -21,11 +21,11 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g} (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
 
 local notation "Ind" => bernsteinFunctor D hD hDfin S hS hSfin r hP hQ
 local notation "G" => tensorRight (finiteDualModule hC T) hC ⋙ coinvariantFunctor P
@@ -61,7 +61,7 @@ private theorem leftAdjointUniq_homEquiv_comp {A B : Type*} [Category* A] [Categ
 set_option backward.isDefEq.respectTransparency false in
 /-- The transfer of tensor coinvariants induces ordinary Bernstein reciprocity. -/
 theorem bernsteinTensorCoinvariantIso_reciprocity
-    (X : PairModule.{u} Q) (W : ModuleCat.{u} ℂ) :
+    (X : GKModule.{u} Q) (W : ModuleCat.{u} ℂ) :
     letI : FiniteDimensional ℂ (restrictCompact r T).V := inferInstanceAs (FiniteDimensional ℂ T.V)
     let hY := hasCommonCompactUnit_trivialTensor D hD hDfin hP hC T W
       (hasCommonCompactUnit_of_finiteDimensional D hD hDfin hP T)
@@ -86,7 +86,7 @@ theorem bernsteinTensorCoinvariantIso_reciprocity
 set_option maxHeartbeats 950000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The transfer of Bernstein coinvariants commutes with precomposition in the compact type. -/
-theorem bernsteinTensorCoinvariantIso_precomp {T' : PairModule.{u} P}
+theorem bernsteinTensorCoinvariantIso_precomp {T' : GKModule.{u} P}
     [FiniteDimensional ℂ T'.V] (a : T ⟶ T') :
     let _ : FiniteDimensional ℂ (restrictCompact r T).V := inferInstanceAs (FiniteDimensional ℂ T.V)
     let _ : FiniteDimensional ℂ (restrictCompact r T').V := inferInstanceAs (FiniteDimensional ℂ T'.V)

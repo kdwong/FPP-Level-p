@@ -3,14 +3,14 @@ import ClassicalFPP.PairTensorHomComplex
 import ClassicalFPP.LeftDerivedProjection
 
 noncomputable section
-open CategoryTheory ClassicalFPP.RationalComodule ClassicalFPP.PairModule
+open CategoryTheory ClassicalFPP.RationalComodule ClassicalFPP.GKModule
 open scoped TensorProduct
 
 namespace ClassicalFPP.LieCochain
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -19,7 +19,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
     ∀ (d : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       TauCeti.Comodule.coactComponent (tangentFunctional B d) x = ⁅P.inclusion d, x⁆)
   (hQ : Function.Surjective Q.inclusion) (hred : IsLinearlyReductive.{u} B)
-  (T U : PairModule.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
+  (T U : GKModule.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
 
 local instance relativeTensorCoherenceFinite : FiniteDimensional ℂ (tensorProduct T U hB).V :=
   inferInstanceAs (FiniteDimensional ℂ (T.V ⊗[ℂ] U.V))
@@ -45,7 +45,7 @@ set_option maxHeartbeats 900000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- In the relative cochain comparison, successive tensor transpositions agree with transposition
 in the tensor product, after the canonical dual coefficient identification. -/
-theorem relativePairTensorCochainIso_assoc (V : PairModule.{u} P) :
+theorem relativePairTensorCochainIso_assoc (V : GKModule.{u} P) :
     linearYonedaObjPrecomp (R := ℂ) (aK).hom V ≫
         (tensorHomCochainIso hB U (J₁).complex V).hom ≫
         (relativePairTensorCochainIso H P Q hP hi hB hinc hder hQ hred T ((GU).obj V)).hom ≫
@@ -106,8 +106,8 @@ def relativePairTensorResolutionAssocHom :
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The two reassociated projective resolutions induce the same identification with Ext. -/
-theorem relativePairTensorResolutionAssocIso_ext [HasExt.{u} (PairModule.{u} P)]
-    (V : PairModule.{u} P) (n : ℕ) :
+theorem relativePairTensorResolutionAssocIso_ext [HasExt.{u} (GKModule.{u} P)]
+    (V : GKModule.{u} P) (n : ℕ) :
     HomologicalComplex.homologyMap (linearYonedaObjPrecomp (R := ℂ) (aK).hom V) n ≫
         (projectiveHomologyIsoExt ((tensorRight U hB).mapProjectiveResolution (J₁)) V n).hom =
       (projectiveHomologyIsoExt (J₂) V n).hom := by
@@ -123,10 +123,10 @@ theorem relativePairTensorResolutionAssocIso_ext [HasExt.{u} (PairModule.{u} P)]
   exact h.trans ((congrArg (fun f ↦ (projectiveHomologyIsoExt (J₂) V n).hom ≫ f) he).trans
     (Category.comp_id _))
 
-variable [HasExt.{u} (PairModule.{u} P)]
+variable [HasExt.{u} (GKModule.{u} P)]
 
 /-- Tensor transposition gives the Ext adjunction using a tensored relative projective resolution. -/
-def relativePairTensorExtIso (V : PairModule.{u} P) (n : ℕ) :
+def relativePairTensorExtIso (V : GKModule.{u} P) (n : ℕ) :
     ModuleCat.of ℂ (Abelian.Ext (tensorProduct T U hB) V n) ≅
       ModuleCat.of ℂ (Abelian.Ext T ((GU).obj V) n) :=
   (projectiveHomologyIsoExt ((tensorRight U hB).mapProjectiveResolution (J₁)) V n).symm ≪≫
@@ -134,7 +134,7 @@ def relativePairTensorExtIso (V : PairModule.{u} P) (n : ℕ) :
     projectiveHomologyIsoExt (J₁) ((GU).obj V) n
 
 /-- Ext from a finite-dimensional module is computed by relative cohomology with dual coefficients. -/
-def relativePairExtIsoCohomology (V : PairModule.{u} P) (n : ℕ) :
+def relativePairExtIsoCohomology (V : GKModule.{u} P) (n : ℕ) :
     ModuleCat.of ℂ (Abelian.Ext T V n) ≅
       (relativePairCochainComplex H P Q hP hi hB hinc hder ((GT).obj V) hQ).homology n :=
   (projectiveHomologyIsoExt (J₁) V n).symm ≪≫ HomologicalComplex.homologyMapIso
@@ -143,7 +143,7 @@ def relativePairExtIsoCohomology (V : PairModule.{u} P) (n : ℕ) :
 set_option maxHeartbeats 900000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The Ext tensor adjunction agrees with the relative-cohomology tensor transposition. -/
-theorem relativePairTensorExtIso_cohomology (V : PairModule.{u} P) (n : ℕ) :
+theorem relativePairTensorExtIso_cohomology (V : GKModule.{u} P) (n : ℕ) :
     (relativePairTensorExtIso H P Q hP hi hB hinc hder hQ hred T U V n).hom ≫
         (relativePairExtIsoCohomology H P Q hP hi hB hinc hder hQ hred T ((GU).obj V) n).hom ≫
         HomologicalComplex.homologyMap

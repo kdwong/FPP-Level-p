@@ -35,7 +35,7 @@ local notation "K" => ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra r
 variable (J : SRV.InductionGeometry (centralOriginalCartanGeometry s hs hpos η hη hlen hform)
       (ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs)
       (ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs η))
-    (Z : PairModule.{0} J.leviPair)
+    (Z : GKModule.{0} J.leviPair)
     (ν : Module.Dual ℂ (centralOriginalCartanGeometry s hs hpos η hη hlen hform).splitSpace)
     (E : Finset (centralOrdinaryLineIndices (n := r) s)) (v : ℂ)
 

@@ -147,11 +147,11 @@ theorem lemma47SplitCompactGeneric_commutes :
 /-- The original complexified symplectic Lie algebra equipped with the
 rational compact group of the split parabolic. -/
 abbrev lemma47SplitAmbientPair :=
-  coordinateRestrictedPair (Psp).algebraicPair (lemma47SplitCompactComplexRestriction d)
+  coordinateRestrictedPair (Psp).pairCoordinates (lemma47SplitCompactComplexRestriction d)
 
 def lemma47SplitCompactPairRestriction :
-    AlgebraicPair.CompactRestriction (Psp).algebraicPair (lemma47SplitAmbientPair d) :=
-  coordinatePairRestriction (Psp).algebraicPair (lemma47SplitCompactComplexRestriction d)
+    PairCoordinates.CompactRestriction (Psp).pairCoordinates (lemma47SplitAmbientPair d) :=
+  coordinatePairRestriction (Psp).pairCoordinates (lemma47SplitCompactComplexRestriction d)
 
 /-- The full compact group of the split parabolic fixes the split
 element under the original rational adjoint coaction. -/
@@ -189,8 +189,8 @@ theorem lemma47SplitAmbientPair_inclusion_mem_levi (D : AlgebraicGroupLieAlgebra
   let X := (1 : ℂ) ⊗ₜ[ℝ] lemma47OriginalSplitElement d
   let Q := lemma47SplitAmbientPair d
   let Y := Q.inclusion D
-  let Aadj := PairModule.restrictCompact (lemma47SplitCompactPairRestriction d)
-    (PairModule.adjointModule (Psp).algebraicPair (Psp).preservesBracket (Psp).adjoint_differential)
+  let Aadj := GKModule.restrictCompact (lemma47SplitCompactPairRestriction d)
+    (GKModule.adjointModule (Psp).pairCoordinates (Psp).preservesBracket (Psp).adjoint_differential)
   have he := LinearMap.congr_fun (Aadj.differential D) X
   change ⁅Y, X⁆ = LinearMap.tensorComponent (tangentFunctional B D) (Q.adjoint.coact X) at he
   have h1 : tangentFunctional B D 1 = 0 := by

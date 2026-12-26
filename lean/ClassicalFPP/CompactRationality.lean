@@ -2,7 +2,7 @@ import ClassicalFPP.CompactRealPoints
 import ClassicalFPP.RationalRegularTensor
 import ClassicalFPP.RationalComoduleExact
 import ClassicalFPP.RationalComoduleProduct
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactHaarMeasure
+import ClassicalFPP.RetainedCompactHaarMeasure
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Function.LocallyIntegrable

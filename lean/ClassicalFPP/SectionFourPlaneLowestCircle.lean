@@ -1,3 +1,5 @@
+import SharedGK.SmoothRestriction
+import ClassicalFPP.SectionFourPlaneLevi
 import ClassicalFPP.SectionFourPlaneOriginalReflection
 import ClassicalFPP.SectionFourPlaneCircleIntegration
 import ClassicalFPP.SmoothLocallyFiniteInvariant
@@ -33,16 +35,8 @@ local notation "I₂" => 𝓘(ℝ, Matrix (Fin 2) (Fin 2) ℝ)
 variable {D : Type*} [AddCommGroup D] [Module ℂ D]
   [LieRingModule planeLie D] [LieModule ℂ planeLie D]
 
-/-- The positive integer `k` is the least absolute integral circle weight:
-the weight `k` occurs, and every integral weight strictly between `-k` and `k` is absent.
-The original circle differential is `Complex.I` times the action of `planeH`. -/
-def HasLowestPlaneCircleWeight (k : ℕ) : Prop :=
-  (∃ vp : D, vp ≠ 0 ∧ ⁅planeH, vp⁆ = (k : ℂ) • vp) ∧
-    ∀ (a : ℤ), -(k : ℤ) < a → a < (k : ℤ) →
-      ∀ d : D, ⁅planeH, d⁆ = (a : ℂ) • d → d = 0
-
 variable (ρ : Representation ℂ O₂ D)
-  (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ) (O₂).subtype ρ
+  (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ) (O₂).subtype ρ
     ((planeUntwistedAction (D := D)).comp
       (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
 

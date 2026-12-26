@@ -22,7 +22,7 @@ theorem originalContent_corresponding_real_absoluteSpectrum
     (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
     (C : BottomLayerCartan (originalNativeCompactWeightData n) (originalContentParabolic n μ hμ hc))
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HCModule (originalSymplecticCartanPair n) V) (hX : X.IsIrreducible)
+    (X : HarishChandraAction (originalSymplecticCartanPair n) V) (hX : X.IsIrreducible)
     (w α : C.Weight) (Z : CorrespondingLeviDatum C X w α)
     (Λ : Module.Dual ℂ (originalContentParabolic n μ hμ hc).C.h)
     (hχ : X.HasInfinitesimalCharacter ((originalLowestPositiveCartan n μ hμ).centralCharacter Λ))

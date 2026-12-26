@@ -52,7 +52,7 @@ specified inducing coefficient. In particular, they apply to a parameter
 and quotient already chosen by the stages comparison or the image theorem. -/
 theorem centralSign_deformationDetection_of_prescribed_fibre
     (J : OrdinaryInduction.SRV.InductionGeometry (G) O T)
-    (hJ : (I₀).SameCompactRestrictions J) (Z : PairModule.{0} J.leviPair)
+    (hJ : (I₀).SameCompactRestrictions J) (Z : GKModule.{0} J.leviPair)
     (S : Finset Line) (hS : S.card = j)
     (Z₀ : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ ↦ 2)
       (OrdinaryInduction.LinearLeviCoordinates.plane (Fib) (P) (coords))
@@ -103,7 +103,7 @@ ordinary induction, and detection for every moving set meeting the
 prescribed sign lines. -/
 theorem centralSign_deformationDetection_of_planeInducingDatum
     {W : Type} [AddCommGroup W] [Module ℂ W]
-    (Y : HCModule (P₀) W) (hdatum : CentralPlaneInducingDatum hs hpos η hη hlen hform Y)
+    (Y : HarishChandraAction (P₀) W) (hdatum : CentralPlaneInducingDatum hs hpos η hη hlen hform Y)
     (δ τ : CompactType A₀)
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ
       (originalNativeCompactWeight r (fun i ↦ (η i : ℂ))))
@@ -115,14 +115,14 @@ theorem centralSign_deformationDetection_of_planeInducingDatum
     let U := Fin δ.dim → ℂ
     let ρ := (pointRepresentation (B := A) d).tprod (pointRepresentation (B := A) δ.action)
     ∃ (J : OrdinaryInduction.SRV.InductionGeometry (G) O T)
-      (Z : PairModule.{0} J.leviPair) (S : Finset Line) (ν : Module.Dual ℂ (G).splitSpace),
+      (Z : GKModule.{0} J.leviPair) (S : Finset Line) (ν : Module.Dual ℂ (G).splitSpace),
       (I₀).SameCompactRestrictions J ∧ S.card = j ∧ J.IsDominant ν ∧
       (∀ (H : (G).splitSpace) (H₀ : LieAlgebra.Symplectic.sp (Fin r) ℝ),
         H.val.val = (1 : ℂ) ⊗ₜ[ℝ] H₀ → (ν H).im = 0) ∧
       Nonempty (OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ ↦ 2)
         (OrdinaryInduction.LinearLeviCoordinates.plane (Fib) (P) (coords))
         (coords).compact (centralOrdinarySubsetSign s hs S)) ∧
-      OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toPairModule (J.data.ordinaryFrom Z ν) ∧
+      OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule (J.data.ordinaryFrom Z ν) ∧
       J.HasOuterCompactMultiplicityOne Z δ.action ∧
       ∀ (D : Finset Line), (∃ q ∈ D, q ∈ S) →
         ∃ (F : U →ₗ[ℂ] Z.V) (ℓ : Module.Dual ℂ Z.V)

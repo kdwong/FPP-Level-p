@@ -12,16 +12,16 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-rationalresolution
-    locator: line 84, ClassicalFPP.ProperThetaStableParabolic.exists_isCohomologicallyInduced
+    locator: line 105, ClassicalFPP.ProperThetaStableParabolic.exists_isCohomologicallyInduced
 lean:
   repository: fpp
   modules:
   - ClassicalFPP.RationalInjectives
   - ClassicalFPP.RationalResolution
   declarations:
-  - ClassicalFPP.PairModule.isInjective_injectiveModule
-  - ClassicalFPP.PairModule.exists_injective_embedding
-  - ClassicalFPP.PairModule.algebraicInjectiveResolution
+  - ClassicalFPP.GKModule.isInjective_injectiveModule
+  - ClassicalFPP.GKModule.exists_injective_embedding
+  - ClassicalFPP.GKModule.algebraicInjectiveResolution
   - ClassicalFPP.ProperThetaStableParabolic.exists_isCohomologicallyInduced
 verification:
   statement: accepted

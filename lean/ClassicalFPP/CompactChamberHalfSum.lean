@@ -31,7 +31,7 @@ local notation "S" => Finset.univ.filter (fun α : D.h.root ↦ 0 < (α.1 C.comp
 local notation "U" => P.k.comap Q.u.incl
 
 omit [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] in
-private theorem finrank_compactRootSpace (α : D.h.root) : Module.finrank ℂ ((R) α) = 1 := by
+theorem finrank_compactRootSpace (α : D.h.root) : Module.finrank ℂ ((R) α) = 1 := by
   let : HasCentralRadical ℂ P.k := P.compact_hasCentralRadical
   let J := derivedSeries ℂ P.k 1
   let b := D.h.comap J.incl
@@ -60,7 +60,8 @@ private theorem compactGrading_coe :
     (Q.grading : 𝔤) = ((C.compactGrading : P.k) : 𝔤) :=
   (congrArg Subtype.val C.grading_eq).symm.trans (C.include_eq C.compactGrading)
 
-private theorem compactRoot_grading_real (α : D.h.root) : (α.1 C.compactGrading).im = 0 := by
+/-- The fine grading takes real values on the compact roots. -/
+theorem compactRoot_grading_real (α : D.h.root) : (α.1 C.compactGrading).im = 0 := by
   obtain ⟨Y, hY⟩ := Q.imaginary_compact
   obtain ⟨x, hx, hx0⟩ := α.1.exists_ne_zero
   have hg : (Q.grading : 𝔤) ∈ P.k := C.compactGrading_coe.symm ▸ (C.compactGrading : P.k).property
@@ -141,7 +142,7 @@ theorem exists_compactRadicalRootBasis :
   rw [C.include_eq, Module.Basis.map_apply]
   exact congrArg P.k.incl h
 
-private theorem compactRadical_trace_cartan (T : D.h) :
+theorem compactRadical_trace_cartan (T : D.h) :
     Q.compactRadicalTrace C.ambientPoints C.leviPoints (C.tangent T) =
       ∑ α ∈ (S), α.1 T := by
   let _ := Q.compactRadicalComodule C.ambientPoints C.leviPoints

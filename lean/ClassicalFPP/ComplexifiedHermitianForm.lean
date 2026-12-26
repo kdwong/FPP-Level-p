@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexEnvelopingAdjoint
+import ClassicalFPP.RetainedLieResults
 import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 import Mathlib.LinearAlgebra.BilinearForm.TensorProduct
 

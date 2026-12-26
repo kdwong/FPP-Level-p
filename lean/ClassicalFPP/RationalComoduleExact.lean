@@ -1,4 +1,7 @@
-import ClassicalFPP.AlgebraicCohomology
+import ClassicalFPP.ClassicalGroup
+import Mathlib.Algebra.Category.ModuleCat.Basic
+import TauCeti.Algebra.Coalgebra.Comodule.Hom
+import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
 import Mathlib.RingTheory.Flat.Basic
 
 noncomputable section

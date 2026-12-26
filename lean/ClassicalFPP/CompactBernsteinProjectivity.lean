@@ -32,7 +32,7 @@ private def ambientTangentSubcomodule (hB : AlgebraicPointsSeparate B) :
     exact (Q.ambientPair.inclusion_conjugateTangent Q.ambient_preservesBracket
       Q.ambient_adjoint_differential (LieAlgebra.center_eq_bot (R := ℂ) (L := 𝔤)) (toConv p) D).symm)
 
-private def ambientTangentPair (hB : AlgebraicPointsSeparate B) : AlgebraicPair B (𝔪) where
+private def ambientTangentPair (hB : AlgebraicPointsSeparate B) : PairCoordinates B (𝔪) where
   inclusion := Q.ambientPair.inclusion.rangeRestrict
   adjoint :=
     let _ := Q.ambientPair.adjoint
@@ -43,7 +43,7 @@ compact Levi group preserves projective objects. -/
 theorem restrictLeviToCompactLie_preservesProjectiveObjects
     (hC : AlgebraicPointsSeparate Coord) (hB : AlgebraicPointsSeparate B)
     (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1) :
-    (PairModule.restrictLieFunctor P.k.incl
+    (GKModule.restrictLieFunctor P.k.incl
       (Q.compactLieAtLeviGroup_inclusion hC)
       (Q.compactLieAtLeviGroup_adjoint hC)).PreservesProjectiveObjects := by
   let _ := Q.ambientPair.adjoint
@@ -53,5 +53,33 @@ theorem restrictLeviToCompactLie_preservesProjectiveObjects
     Q.ambient_adjoint_differential (𝔪) (Q.ambientTangentPair hB)
     (TauCeti.Subcomodule.subtype (Q.ambientTangentSubcomodule hB)).map_coact
     (LieHom.ext fun _ ↦ rfl) Q.ambientPair.inclusion.surjective_rangeRestrict hB l hl h₁
+
+/-- Lie coinduction at the compact group of an ambient pair is exact on
+epimorphisms when the common compact group admits normalized averaging. -/
+theorem ambientLieCoinduction_preservesEpimorphisms
+    (H : LieSubalgebra ℂ 𝔤) (Hpair : PairCoordinates B H)
+    (hi : (H.incl.toLinearMap.rTensor B).comp Hpair.adjoint.coact =
+      Q.ambientPair.adjoint.coact.comp H.incl.toLinearMap)
+    (hinc : H.incl.comp Hpair.inclusion = Q.ambientPair.inclusion)
+    (hB : AlgebraicPointsSeparate B)
+    (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1) :
+    (RationalCoinduction.lieCoinductionFunctor H Q.ambientPair Hpair
+      Q.ambient_preservesBracket hi hinc).PreservesEpimorphisms := by
+  let _ := Q.ambientPair.adjoint
+  exact RationalCoinduction.lieCoinduction_preservesEpimorphisms H Q.ambientPair Hpair
+    Q.ambient_preservesBracket hi hinc
+    Q.ambient_adjoint_differential (𝔪) (Q.ambientTangentPair hB)
+    (TauCeti.Subcomodule.subtype (Q.ambientTangentSubcomodule hB)).map_coact
+    (LieHom.ext fun _ ↦ rfl) Q.ambientPair.inclusion.surjective_rangeRestrict hB l hl h₁
+
+/-- Rational coinduction from the actual parabolic preserves epimorphisms
+under normalized averaging for the common compact Levi. -/
+theorem parabolicLieCoinduction_preservesEpimorphisms
+    (hB : AlgebraicPointsSeparate B)
+    (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1) :
+    (RationalCoinduction.lieCoinductionFunctor Q.q Q.ambientPair Q.parabolicPair
+      Q.ambient_preservesBracket Q.parabolic_adjoint Q.parabolic_inclusion).PreservesEpimorphisms :=
+  Q.ambientLieCoinduction_preservesEpimorphisms Q.q Q.parabolicPair Q.parabolic_adjoint
+    Q.parabolic_inclusion hB l hl h₁
 
 end ClassicalFPP.ProperThetaStableParabolic

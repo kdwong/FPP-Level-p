@@ -54,7 +54,7 @@ variable {C ι g : Type u} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
-  {P : AlgebraicPair C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  {P : PairCoordinates C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hC : AlgebraicPointsSeparate C)
 
 local notation "ℋ" => algebra D hD hfin P hP
@@ -70,7 +70,7 @@ local notation "π" => tensorQuotient D hD hfin P hP
 local notation "C⋆" => WithConv (C →ₗ[ℂ] ℂ)
 
 /-- Evaluation of the full compact convolution action. -/
-theorem regularCompletionCompactAction_apply (X : PairModule.{u} P)
+theorem regularCompletionCompactAction_apply (X : GKModule.{u} P)
     (f : C⋆) (F : RegularCompletion D hD hfin hP X) (h : ℋ) :
     (regularCompletionCompactAction (P := P) D hD hfin hP X f F).val h =
       F.val (rightCompactQuotient D hD hfin P hP f h) := rfl
@@ -125,7 +125,7 @@ set_option backward.isDefEq.respectTransparency false in
 points implies equivariance for the full convolution dual. -/
 theorem regularCompletion_point_intertwines_convolution
     (r : C →ₗc[ℂ] B) (hB : AlgebraicPointsSeparate B)
-    (X : PairModule.{u} P) (cV : TauCeti.Comodule ℂ B V)
+    (X : GKModule.{u} P) (cV : TauCeti.Comodule ℂ B V)
     (L : V →ₗ[ℂ] RegularCompletion D hD hfin hP X)
     (hpoints : ∀ (p : B →ₐ[ℂ] ℂ) (v : V),
       L (atPoint p cV v) =
@@ -169,4 +169,3 @@ theorem regularCompletion_point_intertwines_convolution
       (CompactHecke.pullback r f) (L v) h).symm)
 
 end ClassicalFPP.PairHecke
-

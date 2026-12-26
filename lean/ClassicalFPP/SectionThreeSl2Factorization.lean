@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2IwasawaCoordinates
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2BruhatCell
+import ClassicalFPP.RetainedSl2BruhatCell
 
 noncomputable section
 

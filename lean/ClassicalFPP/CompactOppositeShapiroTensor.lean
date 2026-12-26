@@ -11,7 +11,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 open ClassicalFPP.RationalInduction ClassicalFPP.LieCochain
 open scoped TensorProduct
 
@@ -26,8 +26,8 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
-  (Z : PairModule.{u} Q.leviPair)
+  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (Z : GKModule.{u} Q.leviPair)
 
 local notation "J" => Q.oppositeParabolic.comap P.k.incl
 local notation "M" => Q.compactLieAtLeviGroup hC
@@ -67,8 +67,8 @@ theorem compactOppositeMultiplicityTensorIso_generator (z : (VZ).V) (t₀ : (TD)
       compactLieInducedGenerator (J) (VZ).action z ⊗ₜ[ℂ] t₀ :=
   pairInducedTensorHom_generator (J) (M) (O) (hM) (hj) (ij) (dM) hB (VZ) (TD) z t₀
 
-variable [EnoughProjectives (PairModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC))]
+variable [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))]
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
 
 local notation "F₀" => Q.compactOppositeNilradicalShapiroChainMap hC hB l hl h₁ (CY)
@@ -126,7 +126,7 @@ local notation "DerRel" => relativePairDerivedCoinvariantIso (N) (M) (NP) (hM) (
 
 /-- The actual Bernstein relative multiplicity comparison factors through
 the same derived simultaneous coinvariants and standard relative normalization. -/
-theorem compactBernsteinHomIsoRelativeHomology_factor (X : PairModule.{u} (Q.compactLieAtLeviGroup hC))
+theorem compactBernsteinHomIsoRelativeHomology_factor (X : GKModule.{u} (Q.compactLieAtLeviGroup hC))
     (R : ProjectiveResolution X) (n : ℕ) :
     BRel X R n = BDer X R n ≪≫ DerRel ((tensorRight (TD) hB).obj X) n := by
   letI := tensorRight_preservesProjectiveObjects hB (TD)
@@ -181,7 +181,7 @@ theorem compactOppositeInduced_compactHomIso_tensorShapiro (n : ℕ) :
     _ = _ := ha.symm
 
 local notation "UC" => Q.oppositeInducedCompactSubmodule hC Z
-local notation "UM" => StableSubmodule.asPairModule (Q.oppositeInducedCompactSubmodule hC Z)
+local notation "UM" => StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z)
 
 private def tensorBottomLayerRealization : (I) ≅ (UM) :=
   Classical.choose (Q.exists_compactOppositeInducedPair_iso hC Z hB)
@@ -312,4 +312,3 @@ theorem exists_compactBottomLayerGeneratorHermitianForm
 end Multiplicities
 
 end ClassicalFPP.ProperThetaStableParabolic
-

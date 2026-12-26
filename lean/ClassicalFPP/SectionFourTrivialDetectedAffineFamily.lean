@@ -35,7 +35,7 @@ local notation "Vec" δ => (Fin (δ).dim → ℂ)
 
 /-- The derivative of the moving action has a nonzero matrix coefficient
 between the indicated compact isotypic subspaces in a real Lie direction. -/
-private def hasRealDetection (Y : PairModule (P).algebraicPair)
+private def hasRealDetection (Y : GKModule (P).pairCoordinates)
     (δ γ : CompactType C) (Δ : g →ₗ[ℂ] Module.End ℂ Y.V)
     (B : Y.V →ₗ⋆[ℂ] Y.V →ₗ[ℂ] ℂ) : Prop :=
   ∃ (X : g₀) (x : isotypic (κ δ.action) (κ Y.coaction))
@@ -44,7 +44,7 @@ private def hasRealDetection (Y : PairModule (P).algebraicPair)
 
 def PrescribedDetectedAffineFamily
     {W : Type} [AddCommGroup W] [Module ℂ W]
-    (Y₀ : PairModule (P).algebraicPair) (Y : ℂ → PairModule (P).algebraicPair)
+    (Y₀ : GKModule (P).pairCoordinates) (Y : ℂ → GKModule (P).pairCoordinates)
     (ev₀ : Y₀.V →ₗ[ℂ] W) (ev : ∀ v, (Y v).V →ₗ[ℂ] W)
     (δ γ : CompactType C) : Prop :=
   ∃ (F : ∀ v : ℂ, Y₀.V ≃ₗ[ℂ] (Y v).V)
@@ -64,7 +64,7 @@ set_option maxHeartbeats 1700000 in
 set_option maxRecDepth 2600 in
 theorem prescribedDetectedAffineFamily_of_reference
     {W : Type} [AddCommGroup W] [Module ℂ W]
-    (Y₀ : PairModule (P).algebraicPair) (Y : ℂ → PairModule (P).algebraicPair)
+    (Y₀ : GKModule (P).pairCoordinates) (Y : ℂ → GKModule (P).pairCoordinates)
     (ev₀ : Y₀.V →ₗ[ℂ] W) (ev : ∀ v, (Y v).V →ₗ[ℂ] W)
     (δ γ : CompactType C)
     (href : HasOriginalCompactReference (n := rank) Y₀ Y ev₀ ev)

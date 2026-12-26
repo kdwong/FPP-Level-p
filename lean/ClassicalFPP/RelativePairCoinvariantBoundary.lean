@@ -5,7 +5,7 @@ import ClassicalFPP.RelativePairComplex
 noncomputable section
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.LieCochain
@@ -14,7 +14,7 @@ universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -22,9 +22,9 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
   (hder : letI := P.adjoint
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
-  (Y : PairModule.{u} P)
+  (Y : GKModule.{u} P)
 
-local notation "Z" => relativeExteriorPairModule H P Q hP hi hB hinc hder
+local notation "Z" => relativeExteriorGKModule H P Q hP hi hB hinc hder
 local notation "I" => relativeInducedPair H P Q hP hi hB hinc hder
 local notation "T" => fun n ↦ tensorProduct (I n) Y hB
 
@@ -140,4 +140,3 @@ theorem relativePairTensorCoinvariantMap_boundary (n : ℕ) (w : Chains g Y.V (n
   exact DFunLike.congr_fun h w
 
 end ClassicalFPP.LieCochain
-

@@ -88,7 +88,6 @@ variable {V g₀ F L : Type*} {K : Type*} [Group K] [AddCommGroup V] [Module ℂ
       0 < (H t (q t ⟨v, hj t v⟩) (q t ⟨v, hj t v⟩)).re)
     {W : Type*} [AddCommGroup W] [Module ℂ W]
     (ω : Representation ℂ K W)
-    [FiniteDimensional ℂ (τ.IntertwiningMap kV)]
     (longOperator : Ray → kV.IntertwiningMap ω)
     (image : ∀ t, (longOperator t).range.toRepresentation.Equiv (κ t))
 
@@ -181,6 +180,8 @@ theorem algebraic_compact_deformation_witnesses_of_constant_dimension
   by_contra hnot
   have hnonneg : 0 ≤ (H zeroRay v v).re := le_of_not_gt hnot
   exact not_lt_of_ge (mul_nonneg (hrpos zeroRay).le hnonneg) hv
+
+variable [FiniteDimensional ℂ (τ.IntertwiningMap kV)]
 
 include hm hs₀ hp₀ hk₀ hsμ hpμ hiμ hsτ hpτ hiτ ha hIr hc hSurj hOccurs hN hq hs hl hH hAdj hpositiveU image in
 /-- The two signs from Theorem 3.12 when the fixed intermediate factor

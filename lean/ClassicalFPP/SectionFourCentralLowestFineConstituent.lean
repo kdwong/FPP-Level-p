@@ -40,20 +40,20 @@ private local instance : (G).cartan.IsCartanSubalgebra := (G).isCartan
 
 /-- The selected lowest compact Levi type with its actual common-Cartan Lie action
 and the full rational common compact group action. -/
-def centralOriginalLowestFinePairModule
+def centralOriginalLowestFineGKModule
     (τ : LeviCompactType (ℂ ⊗[ℝ] compactLeviCoordinateAlgebra n (signedContent μ))) :
-    PairModule (C) :=
-  PairModule.inflate
+    GKModule (C) :=
+  GKModule.inflate
     (centralOriginalLowestCompactLie s hs hpos μ hμ hlen hform)
     (centralOriginalLowestCompactLie_inclusion s hs hpos μ hμ hlen hform)
     (centralOriginalLowestCompactLie_adjoint s hs hpos μ hμ hlen hform)
     (centralOriginalLowestTypeRestricted s hs hpos μ hμ hlen hform τ)
 
-theorem centralOriginalLowestFinePairModule_action
+theorem centralOriginalLowestFineGKModule_action
     (τ : LeviCompactType (ℂ ⊗[ℝ] compactLeviCoordinateAlgebra n (signedContent μ)))
     (H : (G).cartan) (v : Fin τ.dim → ℂ) :
     letI := τ.action
-    (centralOriginalLowestFinePairModule s hs hpos μ hμ hlen hform τ).action H v =
+    (centralOriginalLowestFineGKModule s hs hpos μ hμ hlen hform τ).action H v =
       RationalComodule.lieAction (Fin τ.dim → ℂ)
         (centralOriginalLowestCartanTangent s hs hpos μ hμ hlen hform H) v := by
   letI := τ.action
@@ -78,7 +78,7 @@ theorem centralOriginalSelectedLevi_exists_fine_constituent
     (h42 : (centralOriginalHalfRootData s hs hpos μ hμ hlen hform).Proposition42ForwardStatement)
     (h23 : Theorem23Statement (P))
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HCModule (P) V)
+    (X : HarishChandraAction (P) V)
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible)
     (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)
@@ -87,15 +87,15 @@ theorem centralOriginalSelectedLevi_exists_fine_constituent
     let Z := (originalContentBottomLayerInput n μ hμ
       (central_signedContent_ne_zero s hpos μ hlen hform)
       X δ hX hlow hweight).selectedLevi h23
-    ∃ γ : PairModule (C),
+    ∃ γ : GKModule (C),
       OrdinaryInduction.IsFineAt γ ((G).lambda - (G).rhoU) ∧
       ∃ f : γ.V →ₗ[ℂ] (Fin Z.lowestType.dim → ℂ), f ≠ 0 ∧
         γ.Intertwines
-          (centralOriginalLowestFinePairModule s hs hpos μ hμ hlen hform Z.lowestType) f := by
+          (centralOriginalLowestFineGKModule s hs hpos μ hμ hlen hform Z.lowestType) f := by
   let Z := (originalContentBottomLayerInput n μ hμ
     (central_signedContent_ne_zero s hpos μ hlen hform)
     X δ hX hlow hweight).selectedLevi h23
-  let M := centralOriginalLowestFinePairModule s hs hpos μ hμ hlen hform Z.lowestType
+  let M := centralOriginalLowestFineGKModule s hs hpos μ hμ hlen hform Z.lowestType
   have hfixed : ∀ H : (G).cartan,
       (C).adjoint.coact H = H ⊗ₜ[ℂ] (1 : T) :=
     centralOriginalCommonCartanPair_adjoint_trivial s hs μ hlen hform
@@ -110,7 +110,7 @@ theorem centralOriginalSelectedLevi_exists_fine_constituent
       (OrdinaryInduction.mem_fixedActionWeightSpace M hfixed
         ((G).lambda - (G).rhoU) v).mpr (by
           intro H
-          rw [centralOriginalLowestFinePairModule_action
+          rw [centralOriginalLowestFineGKModule_action
             s hs hpos μ hμ hlen hform Z.lowestType H v]
           exact hweightv H)
     rw [he] at hmem

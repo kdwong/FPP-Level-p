@@ -12,7 +12,7 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-pairtensorhomfunctor
-    locator: line 26, ClassicalFPP.PairModule.tensorRightHomIso_hom_app
+    locator: line 26, ClassicalFPP.GKModule.tensorRightHomIso_hom_app
 lean:
   repository: fpp
   modules:
@@ -31,28 +31,28 @@ lean:
   - ClassicalFPP.RationalComodule.finiteDual
   - ClassicalFPP.RationalComodule.tangentFunctional_comp_antipode
   - ClassicalFPP.RationalComodule.finiteDual_differential
-  - ClassicalFPP.PairModule.finiteDualModule
-  - ClassicalFPP.PairModule.finiteDualModuleMap
-  - ClassicalFPP.PairModule.tensorDualHomLinearEquiv
-  - ClassicalFPP.PairModule.tensorDualHomLinearEquiv_precomp_factor
-  - ClassicalFPP.PairModule.tensorDualAdjunction
-  - ClassicalFPP.PairModule.tensorRight_preservesProjectiveObjects
-  - ClassicalFPP.PairModule.restrictCompactFiniteDualIso
-  - ClassicalFPP.PairModule.restrictCompactTensorDualIso
-  - ClassicalFPP.PairModule.restrictCompactFiniteDualIso_bidual
-  - ClassicalFPP.PairModule.restrictCompactTrivialTensorDual
-  - ClassicalFPP.PairModule.restrictCompactTrivialTensorBidual
-  - ClassicalFPP.PairModule.tensorAssocIso
-  - ClassicalFPP.PairModule.tensorCommIso
-  - ClassicalFPP.PairModule.tensorRightAssocIso
-  - ClassicalFPP.PairModule.tensorDualCompIso
-  - ClassicalFPP.PairModule.tensorDualCompIso_transpose
-  - ClassicalFPP.PairModule.tensorDualFactorIso
-  - ClassicalFPP.PairModule.tensorDualCompIso_hom
-  - ClassicalFPP.PairModule.restrictCompactTensorDualFactor_square
-  - ClassicalFPP.PairModule.tensorHomCochainIso
-  - ClassicalFPP.PairModule.tensorRightHomIso
-  - ClassicalFPP.PairModule.tensorRightHomIso_hom_app
+  - ClassicalFPP.GKModule.finiteDualModule
+  - ClassicalFPP.GKModule.finiteDualModuleMap
+  - ClassicalFPP.GKModule.tensorDualHomLinearEquiv
+  - ClassicalFPP.GKModule.tensorDualHomLinearEquiv_precomp_factor
+  - ClassicalFPP.GKModule.tensorDualAdjunction
+  - ClassicalFPP.GKModule.tensorRight_preservesProjectiveObjects
+  - ClassicalFPP.GKModule.restrictCompactFiniteDualIso
+  - ClassicalFPP.GKModule.restrictCompactTensorDualIso
+  - ClassicalFPP.GKModule.restrictCompactFiniteDualIso_bidual
+  - ClassicalFPP.GKModule.restrictCompactTrivialTensorDual
+  - ClassicalFPP.GKModule.restrictCompactTrivialTensorBidual
+  - ClassicalFPP.GKModule.tensorAssocIso
+  - ClassicalFPP.GKModule.tensorCommIso
+  - ClassicalFPP.GKModule.tensorRightAssocIso
+  - ClassicalFPP.GKModule.tensorDualCompIso
+  - ClassicalFPP.GKModule.tensorDualCompIso_transpose
+  - ClassicalFPP.GKModule.tensorDualFactorIso
+  - ClassicalFPP.GKModule.tensorDualCompIso_hom
+  - ClassicalFPP.GKModule.restrictCompactTensorDualFactor_square
+  - ClassicalFPP.GKModule.tensorHomCochainIso
+  - ClassicalFPP.GKModule.tensorRightHomIso
+  - ClassicalFPP.GKModule.tensorRightHomIso_hom_app
 verification:
   statement: accepted
   proof: accepted

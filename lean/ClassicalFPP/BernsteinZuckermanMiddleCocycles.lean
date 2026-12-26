@@ -6,7 +6,7 @@ import ClassicalFPP.ZuckermanRelativeTensorProjection
 noncomputable section
 
 open CategoryTheory Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.PairHecke ClassicalFPP.RationalComodule
+open ClassicalFPP.GKModule ClassicalFPP.PairHecke ClassicalFPP.RationalComodule
 open ClassicalFPP.LieCochain
 open scoped TensorProduct
 
@@ -52,11 +52,11 @@ local notation "l" => CompactHecke.localUnit S hS (Singleton.singleton j₀)
 local notation "hl" => CompactHecke.integralAtTrivial_left S hS j₀ hj₀
 local notation "h₁" => CompactHecke.integralAtTrivial_one S hS j₀ hj₀
 
-local instance compactInjectives : EnoughInjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+local instance compactInjectives : EnoughInjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
   enoughInjectives hM
 
-variable (T : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
-  (V : PairModule.{u} (Q.compactLieAtLeviGroup hC))
+variable (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (V : GKModule.{u} (Q.compactLieAtLeviGroup hC))
   (I : CategoryTheory.InjectiveResolution V)
   (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (P.k ⧸ LieSubalgebra.toSubmodule (Q.compactLeviTangent hC)))
       (P.k ⧸ LieSubalgebra.toSubmodule (Q.compactLeviTangent hC)))
@@ -93,7 +93,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The actual middle comparison is represented by complementary contraction of
 a left relative cycle, followed by the inverse standard tensor--Hom comparison. -/
 theorem exists_bernsteinZuckermanMiddle_projective_cycle_of_relative_cycle :
-    letI : EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+    letI : EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
       PairHecke.enoughProjectives S hS hSfin hM
     ∀ (f : T ⟶ (BK).obj V) (ξ : (K).cycles Q.degree),
     (b).hom f = (K).homologyπ Q.degree ξ →
@@ -101,7 +101,7 @@ theorem exists_bernsteinZuckermanMiddle_projective_cycle_of_relative_cycle :
       (p).hom ((e).hom f) = (M).homologyπ Q.degree θ ∧
       (M).iCycles Q.degree θ =
         (t).inv.f Q.degree ((L).iCycles Q.degree ((d) ξ)) := by
-  letI : EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+  letI : EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
     PairHecke.enoughProjectives S hS hSfin hM
   intro f ξ hξ
   let γ := (d) ξ
@@ -140,7 +140,7 @@ theorem exists_bernsteinZuckermanMiddle_projective_cycle_of_relative_cycle :
 /-- Every actual middle-comparison image has a projective representative obtained
 from a relative cycle by the specified determinant contraction. -/
 theorem exists_bernsteinZuckermanMiddle_projective_cycle :
-    letI : EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+    letI : EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
       PairHecke.enoughProjectives S hS hSfin hM
     ∀ f : T ⟶ (BK).obj V,
     ∃ (ξ : (K).cycles Q.degree) (θ : (M).cycles Q.degree),
@@ -148,7 +148,7 @@ theorem exists_bernsteinZuckermanMiddle_projective_cycle :
       (p).hom ((e).hom f) = (M).homologyπ Q.degree θ ∧
       (M).iCycles Q.degree θ =
         (t).inv.f Q.degree ((L).iCycles Q.degree ((d) ξ)) := by
-  letI : EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+  letI : EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
     PairHecke.enoughProjectives S hS hSfin hM
   intro f
   obtain ⟨ξ, hξ⟩ := (ModuleCat.epi_iff_surjective ((K).homologyπ Q.degree)).mp inferInstance ((b).hom f)
@@ -160,12 +160,12 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The determinant-contraction representative of the actual middle comparison
 and every prescribed counit representative define the same ordinary Ext class. -/
 theorem exists_bernsteinZuckermanMiddle_counit_ext :
-    letI : EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+    letI : EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
       PairHecke.enoughProjectives S hS hSfin hM
     ∀ f : T ⟶ (BK).obj V,
-    letI : HasExt.{u} (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
-      @hasExt_of_enoughInjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) _ _
-        (inferInstanceAs (LocallySmall.{u} (PairModule.{u} (Q.compactLieAtLeviGroup hC)))) _
+    letI : HasExt.{u} (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+      @hasExt_of_enoughInjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) _ _
+        (inferInstanceAs (LocallySmall.{u} (GKModule.{u} (Q.compactLieAtLeviGroup hC)))) _
     ∀ (β : T ⟶ (IC).cycles Q.degree),
       β ≫ (IC).homologyπ Q.degree =
         ((e).hom f) ≫ ((I).isoRightDerivedObj (Γ) Q.degree).hom →
@@ -177,12 +177,12 @@ theorem exists_bernsteinZuckermanMiddle_counit_ext :
           (restrictCompactZuckermanAdjunction (r) hK).counit.app ((I).cocomplex.X Q.degree) ∧
         (projectiveHomologyIsoExt (R := ℂ) (JT) V Q.degree).hom ((M).homologyπ Q.degree θ) =
           (injectiveHomologyIsoExt (R := ℂ) (I) (Tr) Q.degree).hom ((N).homologyπ Q.degree α) := by
-  letI : EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+  letI : EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
     PairHecke.enoughProjectives S hS hSfin hM
   intro f
-  letI : HasExt.{u} (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
-    @hasExt_of_enoughInjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) _ _
-      (inferInstanceAs (LocallySmall.{u} (PairModule.{u} (Q.compactLieAtLeviGroup hC)))) _
+  letI : HasExt.{u} (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+    @hasExt_of_enoughInjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) _ _
+      (inferInstanceAs (LocallySmall.{u} (GKModule.{u} (Q.compactLieAtLeviGroup hC)))) _
   intro β hβ
   obtain ⟨ξ, θ, hξ, hθ, ht⟩ := Q.exists_bernsteinZuckermanMiddle_projective_cycle
     D hD hDfin S hS hSfin hC hB i₀ h₀ j₀ hj₀ T V I ε f

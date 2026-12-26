@@ -20,7 +20,7 @@ universe u
 
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
   (C : UnitaryMatrixCoordinates F)
 
 /-- The prescribed unitary real conjugation negates the conjugate trace. -/
@@ -76,10 +76,10 @@ theorem unitaryAmbientDeterminantCharacter_unitary (χ : PairCharacter P) (n : �
   · intro p₀
     rw [hpoint, hpoint, map_pow, ← mul_pow, unitaryCompactDeterminant_conjugate_mul C, one_pow]
 
-/-- The constructed determinant twist of the actual defining pair module
+/-- The constructed determinant twist of the actual defining joint module
 is unitary solely from its original defining matrices and prescribed real form. -/
 theorem unitaryDefiningDeterminantCharacter_unitary
-    (E : PairModule.{u} P) [FiniteDimensional ℂ E.V]
+    (E : GKModule.{u} P) [FiniteDimensional ℂ E.V]
     (b : Module.Basis (Fin (p + q)) ℂ E.V)
     (hlie : ∀ x, LinearMap.toMatrix b b (E.action x) = C.lie x)
     (hpoint : ∀ f : (ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ,

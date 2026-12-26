@@ -34,7 +34,7 @@ theorem compactOppositeNilradicalIncl_colinear :
   letI := (O).adjoint
   exact (TauCeti.Subcomodule.subtype (Q.compactOppositeRadicalSubcomodule hC hB)).map_coact
 
-private theorem coefficient_atPoint (Y : PairModule.{u} (Q.compactOppositeParabolicPair hC hB))
+private theorem coefficient_atPoint (Y : GKModule.{u} (Q.compactOppositeParabolicPair hC hB))
     (p : B →ₐ[ℂ] ℂ) (x : N) (v : Y.V) :
     atPoint p Y.coaction (Y.action ((iN) x) v) =
       Y.action ((iN) (atPoint p (cN) x)) (atPoint p Y.coaction v) := by
@@ -43,7 +43,7 @@ private theorem coefficient_atPoint (Y : PairModule.{u} (Q.compactOppositeParabo
   rw [← hi]
   exact Y.atPoint_action p ((iN) x) v
 
-variable (Y : PairModule.{u} (Q.compactOppositeParabolicPair hC hB))
+variable (Y : GKModule.{u} (Q.compactOppositeParabolicPair hC hB))
 
 /-- The Lie coinvariants of the actual compact opposite nilradical. -/
 abbrev CompactOppositeNilradicalCoinvariants : Type u :=
@@ -52,19 +52,19 @@ abbrev CompactOppositeNilradicalCoinvariants : Type u :=
 /-- The actual rational compact Levi coaction on nilradical coinvariants. -/
 abbrev compactOppositeNilradicalCoinvariantCoaction :
     TauCeti.Comodule ℂ B (Q.CompactOppositeNilradicalCoinvariants hC hB Y) :=
-  PairModule.subalgebraCoinvariantComodule hB Y (N) (cN)
+  GKModule.subalgebraCoinvariantComodule hB Y (N) (cN)
     (Q.compactOppositeNilradicalIncl_colinear hC hB)
 
 section FiniteDual
 
 variable [FiniteDimensional ℂ Y.V]
-local notation "Ydual" => PairModule.finiteDualModule hB Y
+local notation "Ydual" => GKModule.finiteDualModule hB Y
 
 /-- The ordinary dual of actual nilradical coinvariants is the actual contragredient invariant space. -/
 def compactOppositeFiniteDualInvariantsEquiv :
     Module.Dual ℂ (Q.CompactOppositeNilradicalCoinvariants hC hB Y) ≃ₗ[ℂ]
       Q.compactOppositeNilradicalInvariants hC hB (Ydual) :=
-  PairModule.finiteDualSubalgebraInvariantsEquiv hB Y (N)
+  GKModule.finiteDualSubalgebraInvariantsEquiv hB Y (N)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The actual nilradical duality respects the rational compact Levi action. -/
@@ -73,7 +73,7 @@ def compactOppositeFiniteDualInvariantsHom :
     letI := Q.compactOppositeNilradicalInvariantCoaction hC hB (Ydual)
     Hom ℂ B (Module.Dual ℂ (Q.CompactOppositeNilradicalCoinvariants hC hB Y))
       (Q.compactOppositeNilradicalInvariants hC hB (Ydual)) :=
-  PairModule.finiteDualSubalgebraInvariantsHom hB Y (N) (cN)
+  GKModule.finiteDualSubalgebraInvariantsHom hB Y (N) (cN)
     (Q.compactOppositeNilradicalIncl_colinear hC hB)
 
 @[simp] theorem compactOppositeFiniteDualInvariantsHom_toLinearMap :
@@ -84,7 +84,7 @@ def compactOppositeFiniteDualInvariantsHom :
 
 end FiniteDual
 
-variable {Y' : PairModule.{u} (Q.compactOppositeParabolicPair hC hB)}
+variable {Y' : GKModule.{u} (Q.compactOppositeParabolicPair hC hB)}
 
 /-- An isomorphism of actual compact opposite-parabolic modules restricts to nilradical invariants. -/
 def compactOppositeNilradicalInvariantsIsoEquiv (e : Y ≅ Y') :
@@ -92,8 +92,8 @@ def compactOppositeNilradicalInvariantsIsoEquiv (e : Y ≅ Y') :
       Q.compactOppositeNilradicalInvariants hC hB Y' :=
   actionInvariantEquiv (Y.action.toLinearMap.comp (iN).toLinearMap)
     (Y'.action.toLinearMap.comp (iN).toLinearMap)
-    (PairModule.forgetLinear.mapIso e).toLinearEquiv
-    (fun x v ↦ (PairModule.morphism_intertwines e.hom).1 ((iN) x) v)
+    (GKModule.forgetLinear.mapIso e).toLinearEquiv
+    (fun x v ↦ (GKModule.morphism_intertwines e.hom).1 ((iN) x) v)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Restriction of an actual module isomorphism to nilradical invariants is colinear. -/
@@ -105,9 +105,9 @@ def compactOppositeNilradicalInvariantsIsoHom (e : Y ≅ Y') :
   actionInvariantEquivHom (Y.action.toLinearMap.comp (iN).toLinearMap)
     (Y'.action.toLinearMap.comp (iN).toLinearMap) (cN) Y.coaction Y'.coaction hB
     (Q.coefficient_atPoint hC hB Y) (Q.coefficient_atPoint hC hB Y')
-    (PairModule.forgetLinear.mapIso e).toLinearEquiv
-    (fun x v ↦ (PairModule.morphism_intertwines e.hom).1 ((iN) x) v)
-    (PairModule.morphism_intertwines e.hom).2.symm
+    (GKModule.forgetLinear.mapIso e).toLinearEquiv
+    (fun x v ↦ (GKModule.morphism_intertwines e.hom).1 ((iN) x) v)
+    (GKModule.morphism_intertwines e.hom).2.symm
 
 @[simp] theorem compactOppositeNilradicalInvariantsIsoHom_toLinearMap (e : Y ≅ Y') :
     letI := Q.compactOppositeNilradicalInvariantCoaction hC hB Y
@@ -117,9 +117,9 @@ def compactOppositeNilradicalInvariantsIsoHom (e : Y ≅ Y') :
 
 section CompactType
 
-variable (T : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
-local notation "TM" => PairModule.restrictCompact (Q.compactLiePairRestriction hC) T
-local notation "ResO" => PairModule.restrictLieFunctor
+variable (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+local notation "TM" => GKModule.restrictCompact (Q.compactLiePairRestriction hC) T
+local notation "ResO" => GKModule.restrictLieFunctor
   (LieSubalgebra.incl (Q.oppositeParabolic.comap P.k.incl))
   (Q.compactOppositeParabolicPair_inclusion hC hB) (Q.compactOppositeParabolicPair_adjoint hC hB)
 
@@ -127,11 +127,11 @@ local instance oppositeCoinvariantCompactTypeFinite : FiniteDimensional ℂ (TM)
   inferInstanceAs (FiniteDimensional ℂ T.V)
 
 /-- The prescribed compact type restricted to the compact opposite parabolic. -/
-abbrev compactOppositeTypeCoefficient : PairModule.{u} (O) := Functor.obj (ResO) (TM)
+abbrev compactOppositeTypeCoefficient : GKModule.{u} (O) := Functor.obj (ResO) (TM)
 
 /-- The restriction of the actual compact contragredient, in the order used by bottom-layer induction. -/
-abbrev compactOppositeTypeDualCoefficient : PairModule.{u} (O) :=
-  Functor.obj (ResO) (PairModule.finiteDualModule hB (TM))
+abbrev compactOppositeTypeDualCoefficient : GKModule.{u} (O) :=
+  Functor.obj (ResO) (GKModule.finiteDualModule hB (TM))
 
 local notation "U" => Q.compactOppositeTypeCoefficient hC hB T
 local notation "Udual" => Q.compactOppositeTypeDualCoefficient hC hB T
@@ -140,8 +140,8 @@ local instance oppositeCoinvariantRestrictedTypeFinite : FiniteDimensional ℂ (
   inferInstanceAs (FiniteDimensional ℂ T.V)
 
 /-- The existing restriction-contragredient isomorphism for the prescribed actual compact type. -/
-def compactOppositeTypeDualIso : (Udual) ≅ PairModule.finiteDualModule hB (U) :=
-  PairModule.restrictLieFiniteDualIso
+def compactOppositeTypeDualIso : (Udual) ≅ GKModule.finiteDualModule hB (U) :=
+  GKModule.restrictLieFiniteDualIso
     (LieSubalgebra.incl (Q.oppositeParabolic.comap P.k.incl))
     (Q.compactOppositeParabolicPair_inclusion hC hB) (Q.compactOppositeParabolicPair_adjoint hC hB)
     hB (TM)
@@ -151,7 +151,7 @@ def compactOppositeTypeCoinvariantDualEquiv :
     Module.Dual ℂ (Q.CompactOppositeNilradicalCoinvariants hC hB (U)) ≃ₗ[ℂ]
       Q.compactOppositeNilradicalInvariants hC hB (Udual) :=
   (Q.compactOppositeFiniteDualInvariantsEquiv hC hB (U)).trans
-    (Q.compactOppositeNilradicalInvariantsIsoEquiv hC hB (PairModule.finiteDualModule hB (U))
+    (Q.compactOppositeNilradicalInvariantsIsoEquiv hC hB (GKModule.finiteDualModule hB (U))
       (Q.compactOppositeTypeDualIso hC hB T).symm)
 
 set_option backward.isDefEq.respectTransparency false in
@@ -162,9 +162,9 @@ def compactOppositeTypeCoinvariantDualHom :
     Hom ℂ B (Module.Dual ℂ (Q.CompactOppositeNilradicalCoinvariants hC hB (U)))
       (Q.compactOppositeNilradicalInvariants hC hB (Udual)) := by
   letI := finiteDual (Q.compactOppositeNilradicalCoinvariantCoaction hC hB (U)) hB
-  letI := Q.compactOppositeNilradicalInvariantCoaction hC hB (PairModule.finiteDualModule hB (U))
+  letI := Q.compactOppositeNilradicalInvariantCoaction hC hB (GKModule.finiteDualModule hB (U))
   letI := Q.compactOppositeNilradicalInvariantCoaction hC hB (Udual)
-  exact (Q.compactOppositeNilradicalInvariantsIsoHom hC hB (PairModule.finiteDualModule hB (U))
+  exact (Q.compactOppositeNilradicalInvariantsIsoHom hC hB (GKModule.finiteDualModule hB (U))
     (Q.compactOppositeTypeDualIso hC hB T).symm).comp
       (Q.compactOppositeFiniteDualInvariantsHom hC hB (U))
 

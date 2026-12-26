@@ -1,5 +1,5 @@
 import ClassicalFPP.CompactInductionMaps
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactInductionNaturality
+import ClassicalFPP.RetainedParabolicCompactInductionNaturality
 
 noncomputable section
 

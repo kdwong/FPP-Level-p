@@ -40,7 +40,7 @@ variable {r s j b : ℕ} (η : Fin r → ℤ) (hη : Antitone η) (hlen : 2 * s 
 
 /-- The chosen inducing datum of Lemma 4.4 equipped with the cut in
 its ordinary exponents. The quotient is the specified central module. -/
-def CentralMovingSignDatum (Y : PairModule.{0} (originalSymplecticCartanPair r).algebraicPair)
+def CentralMovingSignDatum (Y : GKModule.{0} (originalSymplecticCartanPair r).pairCoordinates)
     (ℓ h : ℝ) (start : MovingSignInitialQuotient Y) : Prop :=
   if hp : 0 < s then
     let hs : 2 * s ≤ r := by omega
@@ -50,7 +50,7 @@ def CentralMovingSignDatum (Y : PairModule.{0} (originalSymplecticCartanPair r).
     let Pℓ := centralOriginalOrdinaryLeviPair s hs hp η hη hlen hform
     let F := fun q : Fin (r - s) ↦ {i : Fin r // centralSplitAxis s hs i = q}
     let C := centralLinearLeviCoordinates s hs hp η hη hlen hform
-    ∃ (J : OrdinaryInduction.SRV.InductionGeometry G O T) (Z : PairModule.{0} J.leviPair)
+    ∃ (J : OrdinaryInduction.SRV.InductionGeometry G O T) (Z : GKModule.{0} J.leviPair)
       (S : Finset (centralOrdinaryLineIndices (n := r) s)) (ν : Module.Dual ℂ G.splitSpace),
       (centralOriginalInductionGeometry s hs hp η hη hlen hform).SameCompactRestrictions J ∧
       S.card = j ∧ J.IsDominant ν ∧
@@ -92,7 +92,7 @@ theorem centralMovingSignDatum_of_prescribed_planes
       (ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs)
       (ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs η))
     (hJ : (centralOriginalInductionGeometry s hs hp η hη hlen hform).SameCompactRestrictions J)
-    (Z : PairModule.{0} J.leviPair) (S : Finset (centralOrdinaryLineIndices (n := r) s))
+    (Z : GKModule.{0} J.leviPair) (S : Finset (centralOrdinaryLineIndices (n := r) s))
     (hS : S.card = j)
     (R : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ ↦ 2)
       (OrdinaryInduction.LinearLeviCoordinates.plane
@@ -106,7 +106,7 @@ theorem centralMovingSignDatum_of_prescribed_planes
     (hνreal : ∀ (X : (centralOriginalCartanGeometry s hs hp η hη hlen hform).splitSpace)
       (X₀ : LieAlgebra.Symplectic.sp (Fin r) ℝ),
       X.val.val = (1 : ℂ) ⊗ₜ[ℝ] X₀ → (ν X).im = 0)
-    {Y : PairModule.{0} (originalSymplecticCartanPair r).algebraicPair}
+    {Y : GKModule.{0} (originalSymplecticCartanPair r).pairCoordinates}
     (hq : OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y (J.data.ordinaryFrom Z ν))
     (Λ : Module.Dual ℂ (originalNativeFullCartan r))
     (hΛ : HasInfinitesimalCharacter Y.action
@@ -152,7 +152,7 @@ Use the spectrum of the very same inducing parameter, as in
 centralZero_exists_prescribed_sign_quotient. -/
 theorem centralMovingSignDatum_of_prescribed_lines
     (hs : s = 0)
-    {Y : PairModule.{0} (originalSymplecticCartanPair r).algebraicPair}
+    {Y : GKModule.{0} (originalSymplecticCartanPair r).pairCoordinates}
     (S : Set.powersetCard (Fin r) j) (ν : Module.Dual ℂ (Fin r → ℂ))
     (hdom : OrdinaryInduction.ZeroFinePrincipalData.IsDominant ν)
     (hreal : ∀ k, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν k).im = 0)
@@ -184,14 +184,14 @@ same module. All conditions involving the moving sign are imposed on
 the sign set and parameter of this particular quotient. -/
 def CentralMovingSignInitialDatum
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
     (h23 : Theorem23Statement (originalSymplecticCartanPair r))
     (δ : CompactType (compactSymplecticCoordinateAlgebra r)) (hY : Y.IsIrreducible)
     (hδ : (originalNativeCompactWeightData r).IsLowest Y.compactAction δ)
     (hwt : (originalNativeCompactWeightData r).IsHighestWeight δ
       (originalNativeCompactWeight r (fun i ↦ (η i : ℂ))))
     (Λ : Module.Dual ℂ (originalNativeFullCartan r)) (h : ℝ)
-    (start : MovingSignInitialQuotient Y.toPairModule) : Prop :=
+    (start : MovingSignInitialQuotient Y.toGKModule) : Prop :=
   if hp : 0 < s then
     let hs : 2 * s ≤ r := by omega
     let G := centralOriginalCartanGeometry s hs hp η hη hlen hform
@@ -202,7 +202,7 @@ def CentralMovingSignInitialDatum
     let C := centralLinearLeviCoordinates s hs hp η hη hlen hform
     let B := originalContentBottomLayerInput r η hη
       (central_signedContent_ne_zero s hp η hlen hform) Y δ hY hδ hwt
-    ∃ (J : OrdinaryInduction.SRV.InductionGeometry G O T) (Z : PairModule.{0} J.leviPair)
+    ∃ (J : OrdinaryInduction.SRV.InductionGeometry G O T) (Z : GKModule.{0} J.leviPair)
       (S : Finset (centralOrdinaryLineIndices (n := r) s)) (ν : Module.Dual ℂ G.splitSpace),
       (centralOriginalInductionGeometry s hs hp η hη hlen hform).SameCompactRestrictions J ∧
       S.card = j ∧ J.IsDominant ν ∧
@@ -211,19 +211,19 @@ def CentralMovingSignInitialDatum
       Nonempty (OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ ↦ 2)
         (OrdinaryInduction.LinearLeviCoordinates.plane F Pℓ C) C.compact
         (centralOrdinarySubsetSign s hs S)) ∧
-      ∃ hq : OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toPairModule (J.data.ordinaryFrom Z ν),
+      ∃ hq : OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule (J.data.ordinaryFrom Z ν),
       start = MovingSignInitialQuotient.ofPrescribed hq ∧
       (∀ k, 0 ≤ centralOrdinaryFactorExponent hs hp η hη hlen hform ν k) ∧
       (∃ k ∈ centralSignRayLines hs hp η hη hlen hform ν h, k ∈ S) ∧
-      ∃ γ : PairModule.{0} J.cartanPair,
+      ∃ γ : GKModule.{0} J.cartanPair,
         OrdinaryInduction.IsFineAt γ (G.lambda - G.rhoU) ∧
         ∃ q : J.data.innerPrincipal γ ν ⟶ (B.selectedLevi h23).inducing,
-          Function.Surjective (PairModule.linearMap q)
+          Function.Surjective (GKModule.linearMap q)
   else
     ∃ (S : Set.powersetCard (Fin r) j) (ν : Module.Dual ℂ (Fin r → ℂ)),
       OrdinaryInduction.ZeroFinePrincipalData.IsDominant ν ∧
       (∀ i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).im = 0) ∧
-      ∃ hq : OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toPairModule
+      ∃ hq : OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule
         ((originalZeroFinePrincipalData r).principal (centralSubsetSignModule S.val) ν),
       start = MovingSignInitialQuotient.ofPrescribed hq ∧
       coordinateAbsoluteRealSpectrum (originalNativeFullWeightBasis r) Λ =
@@ -235,7 +235,7 @@ its split infinitesimal character at the same parameter. -/
 theorem centralMovingSignInitialDatum_of_prescribed_line_character
     (hs : s = 0)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
     (h23 : Theorem23Statement (originalSymplecticCartanPair r))
     (δ : CompactType (compactSymplecticCoordinateAlgebra r)) (hY : Y.IsIrreducible)
     (hδ : (originalNativeCompactWeightData r).IsLowest Y.compactAction δ)
@@ -246,7 +246,7 @@ theorem centralMovingSignInitialDatum_of_prescribed_line_character
     (hΛreal : ∀ i, ((originalNativeFullWeightBasis r).repr Λ i).im = 0)
     (S : Set.powersetCard (Fin r) j) (ν : Module.Dual ℂ (Fin r → ℂ))
     (hdom : OrdinaryInduction.ZeroFinePrincipalData.IsDominant ν)
-    (hq : OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toPairModule
+    (hq : OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule
       ((originalZeroFinePrincipalData r).principal (centralSubsetSignModule S.val) ν))
     (hν : Y.HasInfinitesimalCharacter ((originalLowestPositiveCartan r η hη).centralCharacter
       (OrdinaryInduction.ZeroFinePrincipalData.parameterWeight ν)))
@@ -277,7 +277,7 @@ theorem centralMovingSignInitialDatum_of_srv_lines
     (hs : s = 0)
     (hSRV : (originalZeroFinePrincipalData r).Proposition41LanglandsStatement)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
     (h23 : Theorem23Statement (originalSymplecticCartanPair r))
     (δ : CompactType (compactSymplecticCoordinateAlgebra r)) (hY : Y.IsIrreducible)
     (hδ : (originalNativeCompactWeightData r).IsLowest Y.compactAction δ)
@@ -289,7 +289,7 @@ theorem centralMovingSignInitialDatum_of_srv_lines
     ∃ (S : Set.powersetCard (Fin r) j) (ν : Module.Dual ℂ (Fin r → ℂ)),
       OrdinaryInduction.ZeroFinePrincipalData.IsDominant ν ∧
       (∀ i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).im = 0) ∧
-      ∃ hq : OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toPairModule
+      ∃ hq : OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule
         ((originalZeroFinePrincipalData r).principal (centralSubsetSignModule S.val) ν),
       ∀ h, (∃ i ∈ zeroSignRayLines ν h, i ∈ S.val) →
         CentralMovingSignInitialDatum η hη hlen hform Y h23 δ hY hδ hwt Λ h
@@ -321,7 +321,7 @@ theorem centralMovingSignInitialDatum_of_srv_planes
         (O₀ := centralOriginalOrdinaryCompactCoordinateAlgebra s hs)
         (fun q : Fin (r - s) ↦ {i : Fin r // centralSplitAxis s hs i = q}) J)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
     (h23 : Theorem23Statement (originalSymplecticCartanPair r))
     (δ : CompactType (compactSymplecticCoordinateAlgebra r)) (hY : Y.IsIrreducible)
     (hδ : (originalNativeCompactWeightData r).IsLowest Y.compactAction δ)
@@ -334,8 +334,9 @@ theorem centralMovingSignInitialDatum_of_srv_planes
     ∃ (J : OrdinaryInduction.SRV.InductionGeometry G
         (ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs)
         (ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs η))
-      (Z : PairModule.{0} J.leviPair)
+      (Z : GKModule.{0} J.leviPair)
       (S : Finset (centralOrdinaryLineIndices (n := r) s)) (ν : Module.Dual ℂ G.splitSpace),
+      (centralOriginalInductionGeometry s hs hp η hη hlen hform).SameCompactRestrictions J ∧
       J.IsDominant ν ∧ S.card = j ∧
       (∀ (x : G.splitSpace) (x₀ : LieAlgebra.Symplectic.sp (Fin r) ℝ),
         x.val.val = (1 : ℂ) ⊗ₜ[ℝ] x₀ → (ν x).im = 0) ∧
@@ -347,7 +348,7 @@ theorem centralMovingSignInitialDatum_of_srv_planes
           (centralLinearLeviCoordinates s hs hp η hη hlen hform))
         (centralLinearLeviCoordinates s hs hp η hη hlen hform).compact
         (centralOrdinarySubsetSign s hs S)) ∧
-      ∃ hq : OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toPairModule (J.data.ordinaryFrom Z ν),
+      ∃ hq : OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule (J.data.ordinaryFrom Z ν),
       ∀ h,
         (∃ k ∈ centralSignRayLines hs hp η hη hlen hform ν h, k ∈ S) →
         CentralMovingSignInitialDatum η hη hlen hform Y h23 δ hY hδ hwt Λ h
@@ -384,9 +385,9 @@ theorem centralMovingSignInitialDatum_of_srv_planes
     unfold OrdinaryInduction.SRV.InductionGeometry.SameCompactRestrictions at hJ he ⊢
     exact ⟨he.1.trans hJ.1, he.2.1.trans hJ.2.1, he.2.2.1.trans hJ.2.2.1,
       he.2.2.2.1.trans hJ.2.2.2.1, he.2.2.2.2.trans hJ.2.2.2.2⟩
-  have hpres : OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toPairModule
+  have hpres : OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule
       (F.geometry.data.ordinaryFrom Z ν') := ⟨hY', q', hsurj'⟩
-  refine ⟨F.geometry, Z, S, ν', hdom', hcard, hreal', hnonneg, ⟨R⟩, hpres, fun h hmove ↦ ?_⟩
+  refine ⟨F.geometry, Z, S, ν', hJ', hdom', hcard, hreal', hnonneg, ⟨R⟩, hpres, fun h hmove ↦ ?_⟩
   unfold CentralMovingSignInitialDatum
   rw [dif_pos hp]
   exact ⟨F.geometry, Z, S, ν', hJ', hcard, hdom', hreal', ⟨R⟩, hpres, rfl, hnonneg, hmove, γ, hγ, f', hf'⟩
@@ -396,16 +397,17 @@ whether a sign line moves. The split parameter is the nonnegative
 parameter used to start the deformation. -/
 def CentralMovingSignChoice
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V) (h : ℝ)
-    (conclusion : MovingSignInitialQuotient Y.toPairModule → Prop) : Prop :=
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V) (h : ℝ)
+    (conclusion : MovingSignInitialQuotient Y.toGKModule → Prop) : Prop :=
   if hp : 0 < s then
     let hs : 2 * s ≤ r := by omega
     let G := centralOriginalCartanGeometry s hs hp η hη hlen hform
     ∃ (J : OrdinaryInduction.SRV.InductionGeometry G
         (ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs)
         (ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs η))
-      (Z : PairModule.{0} J.leviPair)
+      (Z : GKModule.{0} J.leviPair)
       (S : Finset (centralOrdinaryLineIndices (n := r) s)) (ν : Module.Dual ℂ G.splitSpace),
+      (centralOriginalInductionGeometry s hs hp η hη hlen hform).SameCompactRestrictions J ∧
       J.IsDominant ν ∧ S.card = j ∧
       (∀ (x : G.splitSpace) (x₀ : LieAlgebra.Symplectic.sp (Fin r) ℝ),
         x.val.val = (1 : ℂ) ⊗ₜ[ℝ] x₀ → (ν x).im = 0) ∧
@@ -417,14 +419,14 @@ def CentralMovingSignChoice
           (centralLinearLeviCoordinates s hs hp η hη hlen hform))
         (centralLinearLeviCoordinates s hs hp η hη hlen hform).compact
         (centralOrdinarySubsetSign s hs S)) ∧
-      ∃ hq : OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toPairModule (J.data.ordinaryFrom Z ν),
+      ∃ hq : OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule (J.data.ordinaryFrom Z ν),
         (∃ k ∈ centralSignRayLines hs hp η hη hlen hform ν h, k ∈ S) →
           conclusion (MovingSignInitialQuotient.ofPrescribed hq)
   else
     ∃ (S : Set.powersetCard (Fin r) j) (ν : Module.Dual ℂ (Fin r → ℂ)),
       OrdinaryInduction.ZeroFinePrincipalData.IsDominant ν ∧
       (∀ i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).im = 0) ∧
-      ∃ hq : OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toPairModule
+      ∃ hq : OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule
         ((originalZeroFinePrincipalData r).principal (centralSubsetSignModule S.val) ν),
         (∃ i ∈ zeroSignRayLines ν h, i ∈ S.val) → conclusion (MovingSignInitialQuotient.ofPrescribed hq)
 
@@ -433,7 +435,7 @@ the very quotient on which the moving-sign condition is imposed. -/
 theorem centralMovingSignChoice_of_classification
     (hSRV : OrdinaryInduction.SRV.SymplecticClassificationStatements)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
     (h23 : Theorem23Statement (originalSymplecticCartanPair r))
     (δ : CompactType (compactSymplecticCoordinateAlgebra r)) (hY : Y.IsIrreducible)
     (hδ : (originalNativeCompactWeightData r).IsLowest Y.compactAction δ)
@@ -442,7 +444,7 @@ theorem centralMovingSignChoice_of_classification
     (Λ : Module.Dual ℂ (originalNativeFullCartan r))
     (hΛ : Y.HasInfinitesimalCharacter ((originalLowestPositiveCartan r η hη).centralCharacter Λ))
     (hΛreal : ∀ i, ((originalNativeFullWeightBasis r).repr Λ i).im = 0)
-    (h : ℝ) (conclusion : MovingSignInitialQuotient Y.toPairModule → Prop)
+    (h : ℝ) (conclusion : MovingSignInitialQuotient Y.toGKModule → Prop)
     (detect : ∀ start, CentralMovingSignInitialDatum η hη hlen hform Y h23 δ hY hδ hwt Λ h start →
       conclusion start) :
     CentralMovingSignChoice η hη hlen hform Y h conclusion := by
@@ -454,8 +456,8 @@ theorem centralMovingSignChoice_of_classification
       centralMovingSignInitialDatum_of_srv_planes η hη hlen hform hp hs
         (hSRV.real r s j b hs hp η hη hlen hform) (hSRV.discrete r s j b hs hp η hη hlen hform)
         Y h23 δ hY hδ hwt Λ hΛ hΛreal
-    obtain ⟨J, Z, S, ν, hdom, hcard, hreal, hnonneg, hplanes, hq, hm⟩ := hPlaneChoice
-    exact ⟨J, Z, S, ν, hdom, hcard, hreal, hnonneg, hplanes, hq, fun hmove ↦ detect _ (hm h hmove)⟩
+    obtain ⟨J, Z, S, ν, hJ, hdom, hcard, hreal, hnonneg, hplanes, hq, hm⟩ := hPlaneChoice
+    exact ⟨J, Z, S, ν, hJ, hdom, hcard, hreal, hnonneg, hplanes, hq, fun hmove ↦ detect _ (hm h hmove)⟩
   · rw [dif_neg hp]
     have hLineChoice :=
       centralMovingSignInitialDatum_of_srv_lines η hη hlen hform (by omega) (hSRV.zero r)
@@ -468,7 +470,7 @@ theorem centralMovingSignChoice_of_classification
 fine Levi of the specified central module. -/
 def CentralFineRestoredHalfBound
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
     (h23 : Theorem23Statement (originalSymplecticCartanPair r))
     (δ : CompactType (compactSymplecticCoordinateAlgebra r)) (hY : Y.IsIrreducible)
     (hδ : (originalNativeCompactWeightData r).IsLowest Y.compactAction δ)
@@ -491,7 +493,7 @@ bound on the restored fine character. Both quotient maps remain at the
 same parameter throughout the proof. -/
 theorem centralMovingSignDatum_of_spectral_cut
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
     (h23 : Theorem23Statement (originalSymplecticCartanPair r))
     (δ : CompactType (compactSymplecticCoordinateAlgebra r)) (hY : Y.IsIrreducible)
     (hδ : (originalNativeCompactWeightData r).IsLowest Y.compactAction δ)
@@ -503,10 +505,10 @@ theorem centralMovingSignDatum_of_spectral_cut
     {ℓ h : ℝ}
     (hgap : ∀ k, |((originalNativeFullWeightBasis r).repr Λ k).re| ≤ ℓ ∨
       h ≤ |((originalNativeFullWeightBasis r).repr Λ k).re|)
-    {start : MovingSignInitialQuotient Y.toPairModule}
+    {start : MovingSignInitialQuotient Y.toGKModule}
     (hinit : CentralMovingSignInitialDatum η hη hlen hform Y h23 δ hY hδ hwt Λ h start)
     (hhalf : CentralFineRestoredHalfBound η hη hlen hform Y h23 δ hY hδ hwt ℓ) :
-    CentralMovingSignDatum η hη hlen hform Y.toPairModule ℓ h start := by
+    CentralMovingSignDatum η hη hlen hform Y.toGKModule ℓ h start := by
   unfold CentralMovingSignInitialDatum at hinit
   by_cases hp : 0 < s
   · have hs : 2 * s ≤ r := by omega
@@ -524,7 +526,7 @@ theorem centralMovingSignDatum_of_spectral_cut
       hp η hη hlen hform J γ hγ ν M x hx q hsurj reflectedParameter «hλ» ℓ
       (fun i hi ↦ hlow i hi)
     have hdatum := centralMovingSignDatum_of_prescribed_planes η hη hlen hform hp hs
-      J hJ Z S hS R ν hν hreal (Y := Y.toPairModule) hq Λ hΛ hΛreal
+      J hJ Z S hS R ν hν hreal (Y := Y.toGKModule) hq Λ hΛ hΛreal
       (ℓ := ℓ) (h := h) hgap hn hplane hmove
     exact hdatum
   · rw [dif_neg hp] at hinit

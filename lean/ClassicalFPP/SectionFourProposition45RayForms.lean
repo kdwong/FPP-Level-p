@@ -91,7 +91,7 @@ abbrev signDeformationOrigin : SignDeformationRay :=
 local notation "v₀" => signDeformationOrigin
 
 variable {n : ℕ}
-local notation "Pₙ" rank => CartanPair.algebraicPair (originalSymplecticCartanPair rank)
+local notation "Pₙ" rank => CartanPair.pairCoordinates (originalSymplecticCartanPair rank)
 local notation "A₀ₙ" rank => compactSymplecticCoordinateAlgebra rank
 local notation "Aₙ" rank => ℂ ⊗[ℝ] (A₀ₙ rank)
 
@@ -112,21 +112,21 @@ def signPointComoduleMorphism {K C U V : Type*} [Monoid K] [CommRing C]
   exact f.toLinearMap.intertwiningMap_of_isIntertwiningMap _ _
     (fun k u ↦ (atPoint_natural (κ k).ofConv f.toLinearMap f.map_coact u).symm)
 
-abbrev signMultiplicity (τ : CompactType (A₀ₙ n)) (X : PairModule.{0} (Pₙ n)) :=
+abbrev signMultiplicity (τ : CompactType (A₀ₙ n)) (X : GKModule.{0} (Pₙ n)) :=
   (pointRepresentation τ.action).IntertwiningMap (pointRepresentation X.coaction)
 
-private def signPointMorphism {X Y : PairModule.{0} (Pₙ n)} (f : X ⟶ Y) :
+private def signPointMorphism {X Y : GKModule.{0} (Pₙ n)} (f : X ⟶ Y) :
     (pointRepresentation X.coaction).IntertwiningMap (pointRepresentation Y.coaction) :=
-  ⟨PairModule.linearMap f, fun p ↦ LinearMap.ext fun x ↦
-    (atPoint_natural p.ofConv (PairModule.linearMap f)
-      (PairModule.morphism_intertwines f).2.symm x).symm⟩
+  ⟨GKModule.linearMap f, fun p ↦ LinearMap.ext fun x ↦
+    (atPoint_natural p.ofConv (GKModule.linearMap f)
+      (GKModule.morphism_intertwines f).2.symm x).symm⟩
 
 def signMultiplicityMap (τ : CompactType (A₀ₙ n))
-    {X Y : PairModule.{0} (Pₙ n)} (f : X ⟶ Y) :
+    {X Y : GKModule.{0} (Pₙ n)} (f : X ⟶ Y) :
     signMultiplicity τ X →ₗ[ℂ] signMultiplicity τ Y :=
   Representation.IntertwiningMap.llcomp (pointRepresentation τ.action) _ _ (signPointMorphism f)
 
-def signMultiplicityEquiv (τ : CompactType (A₀ₙ n)) {X Z : PairModule.{0} (Pₙ n)}
+def signMultiplicityEquiv (τ : CompactType (A₀ₙ n)) {X Z : GKModule.{0} (Pₙ n)}
     (d : X.V ≃ₗ[ℂ] Z.V)
     (hd : d.toLinearMap.rTensor (Aₙ n) ∘ₗ X.coact = Z.coact ∘ₗ d.toLinearMap) :
     signMultiplicity τ X ≃ₗ[ℂ] signMultiplicity τ Z := by
@@ -141,7 +141,7 @@ def signMultiplicityEquiv (τ : CompactType (A₀ₙ n)) {X Z : PairModule.{0} (
 /-- The regular compact maps of the sorted gallery. The complementary
 operator is an ordered product of the indicated local factors. -/
 structure MovingSignCompactFactorization
-    (S T : SignDeformationRay → PairModule.{0} (Pₙ n))
+    (S T : SignDeformationRay → GKModule.{0} (Pₙ n))
     (long : ∀ v, S v ⟶ T v) (τ : CompactType (A₀ₙ n)) where
   length : ℕ
   source : Type
@@ -170,21 +170,21 @@ quotients used on the moving-sign ray. The equality at zero specifies
 the original quotient map on the full inducing module. The sorted
 factorization is retained on the actual lowest and detecting multiplicity spaces. -/
 structure MovingSignRayIntertwiners
-    (S T : SignDeformationRay → PairModule.{0} (Pₙ n)) (Y : PairModule.{0} (Pₙ n))
+    (S T : SignDeformationRay → GKModule.{0} (Pₙ n)) (Y : GKModule.{0} (Pₙ n))
     (q₀ : S v₀ ⟶ Y) (δ τ : CompactType (A₀ₙ n)) where
-  selectedSource : SignDeformationRay → PairModule.{0} (Pₙ n)
-  selectedTarget : SignDeformationRay → PairModule.{0} (Pₙ n)
+  selectedSource : SignDeformationRay → GKModule.{0} (Pₙ n)
+  selectedTarget : SignDeformationRay → GKModule.{0} (Pₙ n)
   projection : ∀ v, S v ⟶ selectedSource v
   inclusion : ∀ v, selectedSource v ⟶ S v
   split : ∀ v, inclusion v ≫ projection v = 𝟙 (selectedSource v)
   targetInclusion : ∀ v, selectedTarget v ⟶ T v
-  targetInclusion_injective : ∀ v, Function.Injective (PairModule.linearMap (targetInclusion v))
+  targetInclusion_injective : ∀ v, Function.Injective (GKModule.linearMap (targetInclusion v))
   long : ∀ v, selectedSource v ⟶ selectedTarget v
-  imageIrreducible : ∀ v, (PairModule.intertwinerImage (long v)).IsIrreducible
-  imageAdmissible : ∀ v, HasFiniteMultiplicities (PairModule.intertwinerImage (long v)).coaction
-  imageLowest : ∀ v, δ.Occurs (PairModule.intertwinerImage (long v)).coaction
-  initial : PairModule.intertwinerImage (long v₀) ≅ Y
-  initialMap : projection v₀ ≫ PairModule.intertwinerToImage (long v₀) ≫ initial.hom = q₀
+  imageIrreducible : ∀ v, (GKModule.intertwinerImage (long v)).IsIrreducible
+  imageAdmissible : ∀ v, HasFiniteMultiplicities (GKModule.intertwinerImage (long v)).coaction
+  imageLowest : ∀ v, δ.Occurs (GKModule.intertwinerImage (long v)).coaction
+  initial : GKModule.intertwinerImage (long v₀) ≅ Y
+  initialMap : projection v₀ ≫ GKModule.intertwinerToImage (long v₀) ≫ initial.hom = q₀
   lowestFactorization : MovingSignCompactFactorization selectedSource selectedTarget long δ
   detectingFactorization : MovingSignCompactFactorization selectedSource selectedTarget long τ
 
@@ -194,30 +194,30 @@ set_option maxHeartbeats 1200000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-variable {S T : SignDeformationRay → PairModule.{0} (Pₙ n)} {Y : PairModule.{0} (Pₙ n)}
+variable {S T : SignDeformationRay → GKModule.{0} (Pₙ n)} {Y : GKModule.{0} (Pₙ n)}
   {q₀ : S v₀ ⟶ Y} {δ τ : CompactType (A₀ₙ n)} (D : MovingSignRayIntertwiners S T Y q₀ δ τ)
 
 /-- The quotient morphism defined on the whole induced module. -/
-def quotient (v : SignDeformationRay) : S v ⟶ PairModule.intertwinerImage (D.long v) :=
-  D.projection v ≫ PairModule.intertwinerToImage (D.long v)
+def quotient (v : SignDeformationRay) : S v ⟶ GKModule.intertwinerImage (D.long v) :=
+  D.projection v ≫ GKModule.intertwinerToImage (D.long v)
 
 /-- The selected long morphism extended by zero on the other summands. -/
 def fullLong (v : SignDeformationRay) : S v ⟶ T v :=
   D.projection v ≫ D.long v ≫ D.targetInclusion v
 
 private theorem splitLinear (v : SignDeformationRay) :
-    (PairModule.linearMap (D.projection v)).comp (PairModule.linearMap (D.inclusion v)) =
+    (GKModule.linearMap (D.projection v)).comp (GKModule.linearMap (D.inclusion v)) =
       LinearMap.id := by
-  rw [← PairModule.linearMap_comp, D.split, PairModule.linearMap_id]
+  rw [← GKModule.linearMap_comp, D.split, GKModule.linearMap_id]
 
 theorem quotient_surjective (v : SignDeformationRay) :
-    Function.Surjective (PairModule.linearMap (D.quotient v)) := by
+    Function.Surjective (GKModule.linearMap (D.quotient v)) := by
   intro y
-  obtain ⟨u, hu⟩ := PairModule.intertwinerToImage_surjective (D.long v) y
-  refine ⟨PairModule.linearMap (D.inclusion v) u, ?_⟩
-  have he : PairModule.linearMap (D.projection v) (PairModule.linearMap (D.inclusion v) u) = u :=
+  obtain ⟨u, hu⟩ := GKModule.intertwinerToImage_surjective (D.long v) y
+  refine ⟨GKModule.linearMap (D.inclusion v) u, ?_⟩
+  have he : GKModule.linearMap (D.projection v) (GKModule.linearMap (D.inclusion v) u) = u :=
     LinearMap.congr_fun (D.splitLinear v) u
-  simpa only [quotient, PairModule.linearMap_comp, LinearMap.comp_apply, he] using hu
+  simpa only [quotient, GKModule.linearMap_comp, LinearMap.comp_apply, he] using hu
 
 include D in
 /-- The lowest compact multiplicity of the selected tempered summand
@@ -232,15 +232,15 @@ theorem selectedLowestMultiplicity (v : SignDeformationRay)
   letI := δ.action
   letI := (S v).coaction
   letI := (D.selectedSource v).coaction
-  letI := (PairModule.intertwinerImage (D.long v)).coaction
+  letI := (GKModule.intertwinerImage (D.long v)).coaction
   let F := TauCeti.Comodule.Hom ℂ (Aₙ n) (Fin δ.dim → ℂ) (D.selectedSource v).V
   let E := TauCeti.Comodule.Hom ℂ (Aₙ n) (Fin δ.dim → ℂ) (S v).V
   letI : AddCommGroup F := Module.addCommMonoidToAddCommGroup ℂ
   letI : AddCommGroup E := Module.addCommMonoidToAddCommGroup ℂ
   let i : F →ₗ[ℂ] E := RationalComodule.postcompose
-    (PairModule.toComoduleHom (PairModule.morphism_intertwines (D.inclusion v)))
+    (GKModule.toComoduleHom (GKModule.morphism_intertwines (D.inclusion v)))
   let p : E →ₗ[ℂ] F := RationalComodule.postcompose
-    (PairModule.toComoduleHom (PairModule.morphism_intertwines (D.projection v)))
+    (GKModule.toComoduleHom (GKModule.morphism_intertwines (D.projection v)))
   have hi : Function.Injective i := by
     apply Function.LeftInverse.injective (g := p)
     intro a
@@ -248,10 +248,10 @@ theorem selectedLowestMultiplicity (v : SignDeformationRay)
     intro x
     exact LinearMap.congr_fun (D.splitLinear v) (a x)
   obtain ⟨b, hb⟩ := D.imageLowest v
-  let q := PairModule.intertwinerToImage (D.long v)
-  let u := PairModule.toComoduleHom (PairModule.morphism_intertwines q)
+  let q := GKModule.intertwinerToImage (D.long v)
+  let u := GKModule.toComoduleHom (GKModule.morphism_intertwines q)
   obtain ⟨a, ha⟩ := RationalComodule.postcompose_surjective (originalCompact_isLinearlyReductive n)
-    u (PairModule.intertwinerToImage_surjective (D.long v)) b
+    u (GKModule.intertwinerToImage_surjective (D.long v)) b
   have ha₀ : a ≠ 0 := by
     intro h
     have hb₀ : b = 0 := by simpa only [h, map_zero] using ha.symm
@@ -265,91 +265,91 @@ theorem selectedLowestMultiplicity (v : SignDeformationRay)
   exact ⟨c, hi ((map_smul i c a).trans hc)⟩
 
 theorem fullLong_ker (v : SignDeformationRay) :
-    (PairModule.linearMap (D.fullLong v)).ker = (PairModule.linearMap (D.quotient v)).ker := by
+    (GKModule.linearMap (D.fullLong v)).ker = (GKModule.linearMap (D.quotient v)).ker := by
   have hinj := LinearMap.ker_eq_bot.mpr (D.targetInclusion_injective v)
-  rw [fullLong, ← Category.assoc, PairModule.linearMap_comp,
+  rw [fullLong, ← Category.assoc, GKModule.linearMap_comp,
     LinearMap.ker_comp_of_ker_eq_bot _ hinj]
-  simp only [quotient, PairModule.linearMap_comp, LinearMap.ker_comp,
-    PairModule.ker_intertwinerToImage]
+  simp only [quotient, GKModule.linearMap_comp, LinearMap.ker_comp,
+    GKModule.ker_intertwinerToImage]
 
-private theorem initialLinear_ker : (PairModule.linearMap D.initial.hom).ker = ⊥ :=
-  LinearMap.ker_eq_bot.mpr (PairModule.forgetLinear.mapIso D.initial).toLinearEquiv.injective
+private theorem initialLinear_ker : (GKModule.linearMap D.initial.hom).ker = ⊥ :=
+  LinearMap.ker_eq_bot.mpr (GKModule.forgetLinear.mapIso D.initial).toLinearEquiv.injective
 
 /-- At zero the long operator on the full ordinary source has exactly
 the kernel of the prescribed quotient. -/
 theorem fullLong_ker_at_zero :
-    (PairModule.linearMap (D.fullLong v₀)).ker = (PairModule.linearMap q₀).ker := by
+    (GKModule.linearMap (D.fullLong v₀)).ker = (GKModule.linearMap q₀).ker := by
   have he : D.quotient v₀ ≫ D.initial.hom = q₀ := by
     rw [quotient, Category.assoc]
     exact D.initialMap
   calc
-    _ = (PairModule.linearMap (D.quotient v₀)).ker := D.fullLong_ker v₀
-    _ = (PairModule.linearMap (D.quotient v₀ ≫ D.initial.hom)).ker := by
-      rw [PairModule.linearMap_comp, LinearMap.ker_comp_of_ker_eq_bot _ D.initialLinear_ker]
-    _ = _ := congrArg (fun f : S v₀ ⟶ Y ↦ (PairModule.linearMap f).ker) he
+    _ = (GKModule.linearMap (D.quotient v₀)).ker := D.fullLong_ker v₀
+    _ = (GKModule.linearMap (D.quotient v₀ ≫ D.initial.hom)).ker := by
+      rw [GKModule.linearMap_comp, LinearMap.ker_comp_of_ker_eq_bot _ D.initialLinear_ker]
+    _ = _ := congrArg (fun f : S v₀ ⟶ Y ↦ (GKModule.linearMap f).ker) he
 
 /-- On the selected source the long operator has the kernel of the
 restriction of the same prescribed quotient. -/
 theorem long_ker_at_zero :
-    (PairModule.linearMap (D.long v₀)).ker =
-      (PairModule.linearMap (D.inclusion v₀ ≫ q₀)).ker := by
-  have he : D.inclusion v₀ ≫ q₀ = PairModule.intertwinerToImage (D.long v₀) ≫ D.initial.hom := by
+    (GKModule.linearMap (D.long v₀)).ker =
+      (GKModule.linearMap (D.inclusion v₀ ≫ q₀)).ker := by
+  have he : D.inclusion v₀ ≫ q₀ = GKModule.intertwinerToImage (D.long v₀) ≫ D.initial.hom := by
     calc
       _ = D.inclusion v₀ ≫ (D.projection v₀ ≫
-          PairModule.intertwinerToImage (D.long v₀) ≫ D.initial.hom) :=
+          GKModule.intertwinerToImage (D.long v₀) ≫ D.initial.hom) :=
         congrArg (fun f : S v₀ ⟶ Y ↦ D.inclusion v₀ ≫ f) D.initialMap.symm
       _ = _ := by rw [← Category.assoc, D.split, Category.id_comp]
-  rw [he, PairModule.linearMap_comp, LinearMap.ker_comp_of_ker_eq_bot _ D.initialLinear_ker,
-    PairModule.ker_intertwinerToImage]
+  rw [he, GKModule.linearMap_comp, LinearMap.ker_comp_of_ker_eq_bot _ D.initialLinear_ker,
+    GKModule.ker_intertwinerToImage]
 
 end MovingSignRayIntertwiners
 
 /-- Identify the selected algebraic image at zero with the quotient
 from Lemma 4.4 by the multiplicity-one lowest compact type. -/
-theorem movingSign_initialImageIso {X X' T' Y : PairModule.{0} (Pₙ n)}
+theorem movingSign_initialImageIso {X X' T' Y : GKModule.{0} (Pₙ n)}
     (i : X' ⟶ X) (p : X ⟶ X') (hsplit : i ≫ p = 𝟙 X')
-    (a : X' ⟶ T') (q : X ⟶ Y) (hq : Function.Surjective (PairModule.linearMap q))
-    (hY : Y.IsIrreducible) (hA : (PairModule.intertwinerImage a).IsIrreducible)
+    (a : X' ⟶ T') (q : X ⟶ Y) (hq : Function.Surjective (GKModule.linearMap q))
+    (hY : Y.IsIrreducible) (hA : (GKModule.intertwinerImage a).IsIrreducible)
     (δ : CompactType (A₀ₙ n)) (hδY : δ.Occurs Y.coaction)
-    (hδA : δ.Occurs (PairModule.intertwinerImage a).coaction)
+    (hδA : δ.Occurs (GKModule.intertwinerImage a).coaction)
     (hm : letI := δ.action; letI := X.coaction
       Module.finrank ℂ (TauCeti.Comodule.Hom ℂ (Aₙ n) (Fin δ.dim → ℂ) X.V) = 1) :
-    ∃ e : PairModule.intertwinerImage a ≅ Y,
-      p ≫ PairModule.intertwinerToImage a ≫ e.hom = q := by
-  have hp : Function.Surjective (PairModule.linearMap p) := by
+    ∃ e : GKModule.intertwinerImage a ≅ Y,
+      p ≫ GKModule.intertwinerToImage a ≫ e.hom = q := by
+  have hp : Function.Surjective (GKModule.linearMap p) := by
     intro x
-    exact ⟨PairModule.linearMap i x, LinearMap.congr_fun (congrArg PairModule.linearMap hsplit) x⟩
-  let f := p ≫ PairModule.intertwinerToImage a
-  have hf : Function.Surjective (PairModule.linearMap f) :=
-    (PairModule.intertwinerToImage_surjective a).comp hp
-  obtain ⟨e, he⟩ := PairModule.exists_iso_of_irreducible_quotients_of_compact_multiplicity_one
+    exact ⟨GKModule.linearMap i x, LinearMap.congr_fun (congrArg GKModule.linearMap hsplit) x⟩
+  let f := p ≫ GKModule.intertwinerToImage a
+  have hf : Function.Surjective (GKModule.linearMap f) :=
+    (GKModule.intertwinerToImage_surjective a).comp hp
+  obtain ⟨e, he⟩ := GKModule.exists_iso_of_irreducible_quotients_of_compact_multiplicity_one
     f q hf hq hA hY (originalCompact_isLinearlyReductive n) δ.action hδA hδY hm
   exact ⟨e, by simpa only [f, Category.assoc] using he⟩
 
 /-- The selected Langlands image of the normalized algebraic long
 operator in the two actual ordinary inductions. -/
 structure MovingSignSelectedLong
-    (S T : SignDeformationRay → PairModule.{0} (Pₙ n)) (δ : CompactType (A₀ₙ n)) where
-  source : SignDeformationRay → PairModule.{0} (Pₙ n)
-  target : SignDeformationRay → PairModule.{0} (Pₙ n)
+    (S T : SignDeformationRay → GKModule.{0} (Pₙ n)) (δ : CompactType (A₀ₙ n)) where
+  source : SignDeformationRay → GKModule.{0} (Pₙ n)
+  target : SignDeformationRay → GKModule.{0} (Pₙ n)
   projection : ∀ v, S v ⟶ source v
   inclusion : ∀ v, source v ⟶ S v
   split : ∀ v, inclusion v ≫ projection v = 𝟙 (source v)
   targetInclusion : ∀ v, target v ⟶ T v
-  targetInclusion_injective : ∀ v, Function.Injective (PairModule.linearMap (targetInclusion v))
+  targetInclusion_injective : ∀ v, Function.Injective (GKModule.linearMap (targetInclusion v))
   long : ∀ v, source v ⟶ target v
-  irreducible : ∀ v, (PairModule.intertwinerImage (long v)).IsIrreducible
-  admissible : ∀ v, HasFiniteMultiplicities (PairModule.intertwinerImage (long v)).coaction
-  lowest : ∀ v, δ.Occurs (PairModule.intertwinerImage (long v)).coaction
+  irreducible : ∀ v, (GKModule.intertwinerImage (long v)).IsIrreducible
+  admissible : ∀ v, HasFiniteMultiplicities (GKModule.intertwinerImage (long v)).coaction
+  lowest : ∀ v, δ.Occurs (GKModule.intertwinerImage (long v)).coaction
 
 /-- The same summand of the finite tempered decomposition contains the
 lowest type at every parameter, because its compact restriction is fixed.
 The selection uses the actual prescribed quotient at zero. -/
 theorem movingSign_temperedSummand_fixed
-    {I : Type} [Fintype I] (U : SignDeformationRay → I → PairModule.{0} (Pₙ n))
+    {I : Type} [Fintype I] (U : SignDeformationRay → I → GKModule.{0} (Pₙ n))
     (b : ∀ v, Bicone (U v)) (hb : (b v₀).IsBilimit)
-    {Y : PairModule.{0} (Pₙ n)} (q : (b v₀).pt ⟶ Y)
-    (hq : Function.Surjective (PairModule.linearMap q)) (hY : Y.IsIrreducible)
+    {Y : GKModule.{0} (Pₙ n)} (q : (b v₀).pt ⟶ Y)
+    (hq : Function.Surjective (GKModule.linearMap q)) (hY : Y.IsIrreducible)
     (δ : CompactType (A₀ₙ n)) (hδ : δ.Occurs Y.coaction)
     (hm : letI := δ.action; letI := (b v₀).pt.coaction
       Module.finrank ℂ (TauCeti.Comodule.Hom ℂ (Aₙ n) (Fin δ.dim → ℂ) (b v₀).pt.V) = 1)
@@ -357,21 +357,21 @@ theorem movingSign_temperedSummand_fixed
     ∃ i : I, (∀ v, δ.Occurs (U v i).coaction) ∧
       (∀ v j, δ.Occurs (U v j).coaction → j = i) ∧
       (b v₀).π i ≫ ((b v₀).ι i ≫ q) = q := by
-  obtain ⟨i, hi, huniq, _, hq₀⟩ := PairModule.prescribedQuotient_selects_summand (b v₀) hb q hq hY
+  obtain ⟨i, hi, huniq, _, hq₀⟩ := GKModule.prescribedQuotient_selects_summand (b v₀) hb q hq hY
     (originalCompact_isLinearlyReductive n) δ hδ hm
   exact ⟨i, fun v ↦ (hcompact v i).mpr hi, fun v j hj ↦ huniq j ((hcompact v j).mp hj), hq₀⟩
 
 /-- Restrict the source of the actual long morphism to the chosen
 tempered summand. Its target is the full opposite induction. -/
 def MovingSignSelectedLong.of_temperedSummand
-    {I : Type} [Fintype I] {S T : SignDeformationRay → PairModule.{0} (Pₙ n)}
-    (U : SignDeformationRay → I → PairModule.{0} (Pₙ n))
+    {I : Type} [Fintype I] {S T : SignDeformationRay → GKModule.{0} (Pₙ n)}
+    (U : SignDeformationRay → I → GKModule.{0} (Pₙ n))
     (b : ∀ v, Bicone (U v)) (e : ∀ v, S v ≅ (b v).pt)
     (longOperator : ∀ v, (b v).pt ⟶ T v) (i : I) (δ : CompactType (A₀ₙ n))
     (hImage : ∀ v, let a := (b v).ι i ≫ longOperator v
-      (PairModule.intertwinerImage a).IsIrreducible ∧
-      HasFiniteMultiplicities (PairModule.intertwinerImage a).coaction ∧
-      δ.Occurs (PairModule.intertwinerImage a).coaction) : MovingSignSelectedLong S T δ where
+      (GKModule.intertwinerImage a).IsIrreducible ∧
+      HasFiniteMultiplicities (GKModule.intertwinerImage a).coaction ∧
+      δ.Occurs (GKModule.intertwinerImage a).coaction) : MovingSignSelectedLong S T δ where
   source v := U v i
   target := T
   projection v := (e v).hom ≫ (b v).π i
@@ -389,13 +389,13 @@ summand. The compact identification fixes its lowest type along the ray.
 The Langlands image hypotheses concern the operator on each standard
 summand, before any selection is made. -/
 theorem movingSign_select_positive_long
-    {S T : SignDeformationRay → PairModule.{0} (Pₙ n)} {Y : PairModule.{0} (Pₙ n)}
-    (q : S v₀ ⟶ Y) (hq : Function.Surjective (PairModule.linearMap q))
+    {S T : SignDeformationRay → GKModule.{0} (Pₙ n)} {Y : GKModule.{0} (Pₙ n)}
+    (q : S v₀ ⟶ Y) (hq : Function.Surjective (GKModule.linearMap q))
     (hY : Y.IsIrreducible) (δ : CompactType (A₀ₙ n))
     (hδ : (originalNativeCompactWeightData n).IsLowest Y.coaction δ)
     (hm : letI := δ.action; letI := (S v₀).coaction
       Module.finrank ℂ (TauCeti.Comodule.Hom ℂ (Aₙ n) (Fin δ.dim → ℂ) (S v₀).V) = 1)
-    {d : ℕ} (U : SignDeformationRay → Fin d → PairModule.{0} (Pₙ n))
+    {d : ℕ} (U : SignDeformationRay → Fin d → GKModule.{0} (Pₙ n))
     (b : ∀ v, Bicone (U v)) (hb : (b v₀).IsBilimit) (e : ∀ v, S v ≅ (b v).pt)
     (a : ∀ v, S v ⟶ T v)
     (hc : ∀ v k, letI := (U v₀ k).coaction; letI := (U v k).coaction
@@ -403,18 +403,18 @@ theorem movingSign_select_positive_long
     (hL : ∀ v k, SectionThree.PositiveLanglandsImage (originalNativeCompactWeightData n)
       ((b v).ι k ≫ (e v).inv ≫ a v)) :
     ∃ i : Fin d, ∀ v, let g := (b v).ι i ≫ (e v).inv ≫ a v
-      (PairModule.intertwinerImage g).IsIrreducible ∧
-      HasFiniteMultiplicities (PairModule.intertwinerImage g).coaction ∧
-      δ.Occurs (PairModule.intertwinerImage g).coaction := by
+      (GKModule.intertwinerImage g).IsIrreducible ∧
+      HasFiniteMultiplicities (GKModule.intertwinerImage g).coaction ∧
+      δ.Occurs (GKModule.intertwinerImage g).coaction := by
   let p := (e v₀).inv ≫ q
-  have hp : Function.Surjective (PairModule.linearMap p) := by
+  have hp : Function.Surjective (GKModule.linearMap p) := by
     intro y
     obtain ⟨x, rfl⟩ := hq y
-    refine ⟨PairModule.linearMap (e v₀).hom x, ?_⟩
-    have h := LinearMap.congr_fun (congrArg PairModule.linearMap (e v₀).hom_inv_id) x
-    exact congrArg (PairModule.linearMap q) h
-  have hm' := (PairModule.compactMultiplicity_finrank_eq_of_iso δ (e v₀)).symm.trans hm
-  obtain ⟨i, _, _, hpi, _⟩ := PairModule.prescribedQuotient_selects_summand (b v₀) hb p hp hY
+    refine ⟨GKModule.linearMap (e v₀).hom x, ?_⟩
+    have h := LinearMap.congr_fun (congrArg GKModule.linearMap (e v₀).hom_inv_id) x
+    exact congrArg (GKModule.linearMap q) h
+  have hm' := (GKModule.compactMultiplicity_finrank_eq_of_iso δ (e v₀)).symm.trans hm
+  obtain ⟨i, _, _, hpi, _⟩ := GKModule.prescribedQuotient_selects_summand (b v₀) hb p hp hY
     (originalCompact_isLinearlyReductive n) δ hδ.1 hm'
   have h₀ := (hL v₀ i).sourceLowest_of_quotient ((b v₀).ι i ≫ p) hpi hY
     (originalCompact_isLinearlyReductive n) δ hδ
@@ -427,7 +427,7 @@ theorem movingSign_select_positive_long
 /-- The compact factorization for the long operator on a specified
 tempered summand. -/
 abbrev MovingSignCompactGallery
-    {S T : SignDeformationRay → PairModule.{0} (Pₙ n)} {δ : CompactType (A₀ₙ n)}
+    {S T : SignDeformationRay → GKModule.{0} (Pₙ n)} {δ : CompactType (A₀ₙ n)}
     (D : MovingSignSelectedLong S T δ) (τ : CompactType (A₀ₙ n)) :=
   MovingSignCompactFactorization D.source D.target D.long τ
 
@@ -436,7 +436,7 @@ between the intermediate and opposite parabolics. The two sorting maps
 are isomorphisms by the regular inverse equations. The operator through
 the moving Levi has the fixed compact matrix `B`. -/
 def MovingSignCompactGallery.of_forwardCocycle
-    {S T : SignDeformationRay → PairModule.{0} (Pₙ n)} {δ τ : CompactType (A₀ₙ n)}
+    {S T : SignDeformationRay → GKModule.{0} (Pₙ n)} {δ τ : CompactType (A₀ₙ n)}
     (D : MovingSignSelectedLong S T δ) (l : ℕ) (U : Type) (V : Fin (l + 1) → Type)
     [AddCommGroup U] [Module ℂ U] [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)]
     (R : ∀ v, signMultiplicity τ (D.source v) →ₗ[ℂ] U)
@@ -475,9 +475,9 @@ with its value at zero. The preceding factor is the fixed morphism
 obtained by inducing from the Levi of the moving grading. The source
 inclusion allows the complementary factors to act on full inductions. -/
 def MovingSignCompactGallery.of_algebraicCocycle
-    {S T : SignDeformationRay → PairModule.{0} (Pₙ n)} {δ τ : CompactType (A₀ₙ n)}
+    {S T : SignDeformationRay → GKModule.{0} (Pₙ n)} {δ τ : CompactType (A₀ₙ n)}
     (D : MovingSignSelectedLong S T δ)
-    {I : Type} {X : SignDeformationRay → I → PairModule.{0} (Pₙ n)}
+    {I : Type} {X : SignDeformationRay → I → GKModule.{0} (Pₙ n)}
     (F : AlgebraicKnappSteinFamily X) (l : ℕ) (p : Fin (l + 1) → I)
     (q : I) (hFirst : ∀ v, F.regular v q (p 0))
     (hForward : ∀ v (i j : Fin (l + 1)), i ≤ j → F.regular v (p i) (p j))
@@ -498,13 +498,13 @@ def MovingSignCompactGallery.of_algebraicCocycle
       (signMultiplicityMap τ
         (F.operator v (p i.castSucc) (p i.succ) (hForward v _ _ (Nat.le_succ i.val))))) :
     MovingSignCompactGallery D τ := by
-  let m {Y Z : PairModule.{0} (Pₙ n)} (a : Y ⟶ Z) :=
+  let m {Y Z : GKModule.{0} (Pₙ n)} (a : Y ⟶ Z) :=
     signMultiplicityMap τ a
-  have hm {Y Z W : PairModule.{0} (Pₙ n)} (a : Y ⟶ Z) (b : Z ⟶ W) :
+  have hm {Y Z W : GKModule.{0} (Pₙ n)} (a : Y ⟶ Z) (b : Z ⟶ W) :
       m (a ≫ b) = (m b).comp (m a) := by
     ext g x
     rfl
-  have hmid (Y : PairModule.{0} (Pₙ n)) : m (𝟙 Y) = LinearMap.id := by
+  have hmid (Y : GKModule.{0} (Pₙ n)) : m (𝟙 Y) = LinearMap.id := by
     ext u x
     rfl
   let r (v : SignDeformationRay) := (sq v).toLinearMap
@@ -571,10 +571,10 @@ def MovingSignCompactGallery.of_algebraicCocycle
 operator. Only the isomorphism of the initial image with the prescribed
 quotient requires a choice. -/
 def MovingSignSelectedLong.rayIntertwiners
-    {S T : SignDeformationRay → PairModule.{0} (Pₙ n)} {Y : PairModule.{0} (Pₙ n)}
+    {S T : SignDeformationRay → GKModule.{0} (Pₙ n)} {Y : GKModule.{0} (Pₙ n)}
     {q : S v₀ ⟶ Y} {δ τ : CompactType (A₀ₙ n)} (D : MovingSignSelectedLong S T δ)
     (Gδ : MovingSignCompactGallery D δ) (Gτ : MovingSignCompactGallery D τ)
-    (hq : Function.Surjective (PairModule.linearMap q))
+    (hq : Function.Surjective (GKModule.linearMap q))
     (hY : Y.IsIrreducible) (hδY : δ.Occurs Y.coaction)
     (hm : letI := δ.action; letI := (S v₀).coaction
       Module.finrank ℂ (TauCeti.Comodule.Hom ℂ (Aₙ n) (Fin δ.dim → ℂ) (S v₀).V) = 1) :
@@ -602,10 +602,10 @@ def MovingSignSelectedLong.rayIntertwiners
 surjection. Injectivity of the complementary operator follows from
 injectivity of the successive local factors. -/
 theorem MovingSignSelectedLong.exists_rayIntertwiners
-    {S T : SignDeformationRay → PairModule.{0} (Pₙ n)} {Y : PairModule.{0} (Pₙ n)}
+    {S T : SignDeformationRay → GKModule.{0} (Pₙ n)} {Y : GKModule.{0} (Pₙ n)}
     {q : S v₀ ⟶ Y} {δ τ : CompactType (A₀ₙ n)} (D : MovingSignSelectedLong S T δ)
     (Gδ : MovingSignCompactGallery D δ) (Gτ : MovingSignCompactGallery D τ)
-    (hq : Function.Surjective (PairModule.linearMap q))
+    (hq : Function.Surjective (GKModule.linearMap q))
     (hY : Y.IsIrreducible) (hδY : δ.Occurs Y.coaction)
     (hm : letI := δ.action; letI := (S v₀).coaction
       Module.finrank ℂ (TauCeti.Comodule.Hom ℂ (Aₙ n) (Fin δ.dim → ℂ) (S v₀).V) = 1) :
@@ -614,7 +614,7 @@ theorem MovingSignSelectedLong.exists_rayIntertwiners
 
 namespace MovingSignRayIntertwiners
 
-variable {S T : SignDeformationRay → PairModule.{0} (Pₙ n)} {Y : PairModule.{0} (Pₙ n)}
+variable {S T : SignDeformationRay → GKModule.{0} (Pₙ n)} {Y : GKModule.{0} (Pₙ n)}
   {q₀ : S v₀ ⟶ Y} {δ τ : CompactType (A₀ₙ n)} (D : MovingSignRayIntertwiners S T Y q₀ δ τ)
 
 set_option maxHeartbeats 2600000 in
@@ -641,7 +641,7 @@ theorem normalizedQuotientForm {K : Type*} [Group K] (v : SignDeformationRay)
     [Representation.IsSemisimpleRepresentation ((pointRepresentation (S v).coaction).comp ε)]
     (hm : Module.finrank ℂ ((signPointRestriction ε δ.action).IntertwiningMap
       (signPointRestriction ε (S v).coaction)) = 1) :
-    let Q := PairModule.intertwinerImage (D.long v)
+    let Q := GKModule.intertwinerImage (D.long v)
     let U := isotypic ((pointRepresentation δ.action).comp ε)
       ((pointRepresentation (S v).coaction).comp ε)
     ∃ H : Q.V →ₗ⋆[ℂ] Q.V →ₗ[ℂ] ℂ,
@@ -650,15 +650,15 @@ theorem normalizedQuotientForm {K : Type*} [Group K] (v : SignDeformationRay)
       (∀ x ∈ isotypic ((pointRepresentation δ.action).comp ε)
         ((pointRepresentation Q.coaction).comp ε), x ≠ 0 → 0 < (H x x).re) ∧
       (∀ x y : U,
-        H (PairModule.linearMap (D.quotient v) x) (PairModule.linearMap (D.quotient v) y) = H₀ x y) ∧
+        H (GKModule.linearMap (D.quotient v) x) (GKModule.linearMap (D.quotient v) y) = H₀ x y) ∧
       ∃ c : ℂ, c ≠ 0 ∧ ∀ x y : (S v).V,
-        H (PairModule.linearMap (D.quotient v) x) (PairModule.linearMap (D.quotient v) y) =
-          B (PairModule.linearMap (c • D.fullLong v) x) y := by
-  let Q := PairModule.intertwinerImage (D.long v)
+        H (GKModule.linearMap (D.quotient v) x) (GKModule.linearMap (D.quotient v) y) =
+          B (GKModule.linearMap (c • D.fullLong v) x) y := by
+  let Q := GKModule.intertwinerImage (D.long v)
   let lowestRep := signPointRestriction ε δ.action
   let ρ := signPointRestriction ε (S v).coaction
   let η := signPointRestriction ε Q.coaction
-  let q := PairModule.restrictMorphism ε (D.quotient v)
+  let q := GKModule.restrictMorphism ε (D.quotient v)
   have hsurj : Function.Surjective q := D.quotient_surjective v
   letI := δ.action
   letI := Q.coaction
@@ -687,7 +687,7 @@ theorem normalizedQuotientForm {K : Type*} [Group K] (v : SignDeformationRay)
     change q (i u) ≠ 0
     rw [show q (i u) = e f u from DFunLike.congr_fun hi u]
     exact hu
-  have hA : PairModule.linearMap (D.fullLong v) x ≠ 0 := by
+  have hA : GKModule.linearMap (D.fullLong v) x ≠ 0 := by
     intro hz
     apply hx
     exact LinearMap.mem_ker.mp (D.fullLong_ker v ▸ LinearMap.mem_ker.mpr hz)
@@ -725,17 +725,17 @@ end MovingSignRayIntertwiners
 at every parameter of the selected ray. The image is the actual
 algebraic image, including at the initial parameter. -/
 theorem MovingSignRayIntertwiners.detectingDimension
-    {S T : SignDeformationRay → PairModule.{0} (Pₙ n)} {Y : PairModule.{0} (Pₙ n)}
+    {S T : SignDeformationRay → GKModule.{0} (Pₙ n)} {Y : GKModule.{0} (Pₙ n)}
     {q₀ : S v₀ ⟶ Y} {δ τ : CompactType (A₀ₙ n)} (D : MovingSignRayIntertwiners S T Y q₀ δ τ) :
     ∃ d : ℕ, ∀ v,
-      FiniteDimensional ℂ (τ.isotypic (PairModule.intertwinerImage (D.long v)).coaction) ∧
-      Module.finrank ℂ (τ.isotypic (PairModule.intertwinerImage (D.long v)).coaction) = d := by
+      FiniteDimensional ℂ (τ.isotypic (GKModule.intertwinerImage (D.long v)).coaction) ∧
+      Module.finrank ℂ (τ.isotypic (GKModule.intertwinerImage (D.long v)).coaction) = d := by
   letI : Nontrivial (Fin τ.dim → ℂ) := τ.simple.1
   letI : Representation.IsIrreducible (pointRepresentation τ.action) :=
     pointRepresentation_irreducible (compactCoordinateAlgebraicPointsSeparate n) τ.action τ.simple.2
   let G := D.detectingFactorization
   refine ⟨Module.finrank ℂ G.fixedOperator.range * Module.finrank ℂ (Fin τ.dim → ℂ), fun v ↦ ?_⟩
-  let Q := PairModule.intertwinerImage (D.long v)
+  let Q := GKModule.intertwinerImage (D.long v)
   letI := Q.coaction
   letI := τ.action
   letI : AddCommGroup (TauCeti.Comodule.Hom ℂ (Aₙ n) (Fin τ.dim → ℂ) Q.V) :=
@@ -749,24 +749,24 @@ theorem MovingSignRayIntertwiners.detectingDimension
       (originalCompact_isLinearlyReductive n) (D.selectedSource v).coaction
   let κ : WithConv ((Aₙ n) →ₐ[ℂ] ℂ) →* WithConv ((Aₙ n) →ₐ[ℂ] ℂ) := MonoidHom.id _
   let a := signPointMorphism (D.long v)
-  let e := PairModule.intertwinerImageRestrictEquiv
+  let e := GKModule.intertwinerImageRestrictEquiv
     (K := WithConv ((Aₙ n) →ₐ[ℂ] ℂ)) κ (D.long v)
   have hdim := selected_detecting_dimension_of_sorted_factorization_of_imageFinite
     (K := WithConv ((Aₙ n) →ₐ[ℂ] ℂ))
-    (pointRepresentation τ.action) (pointRepresentation (PairModule.intertwinerImage (D.long v)).coaction)
+    (pointRepresentation τ.action) (pointRepresentation (GKModule.intertwinerImage (D.long v)).coaction)
     (Representation.IntertwiningMap.llcomp (pointRepresentation τ.action) _ _ a)
     G.fixedOperator (SectionThree.multiplicityFactorProduct G.length (G.factors v))
     (G.sortSource v) (G.sortTarget v) (selectedImageMultiplicityEquiv (pointRepresentation τ.action) a e)
     (G.composition v) (SectionThree.multiplicityFactorProduct_injective G.length _ (G.localInjective v)).injOn
   have hiso := compactType_isotypic_eq_point_isotypic κ
     (fun a b hab ↦ compactCoordinateAlgebraicPointsSeparate n a b (fun p ↦ hab (WithConv.toConv p)))
-    τ (PairModule.intertwinerImage (D.long v)).coaction
+    τ (GKModule.intertwinerImage (D.long v)).coaction
   rw [hiso]
   exact hdim
 
 /-- Invariance on the real Lie algebra and the separating real compact
 points gives an invariant form on the algebraic pair. -/
-private def movingSignPairForm (Y : PairModule.{0} (Pₙ n))
+private def movingSignPairForm (Y : GKModule.{0} (Pₙ n))
     (H : Y.V →ₗ⋆[ℂ] Y.V →ₗ[ℂ] ℂ)
     (hH : IsInvariantHermitianForm ((pointRepresentation Y.coaction).comp (complexPointHom (A₀ₙ n)))
       (realLieAction Y.action) H) : Y.InvariantHermitianForm (originalSymplecticPairConjugation n) := by
@@ -802,22 +802,22 @@ set_option maxHeartbeats 1400000 in
 /-- On an admissible module the invariant form identifies each compact
 isotypic space with its Hermitian dual. These spaces exhaust the
 restricted dual. The isomorphism represents the given form. -/
-private theorem movingSign_hermitianDualIso (Q : PairModule.{0} (Pₙ n))
+private theorem movingSign_hermitianDualIso (Q : GKModule.{0} (Pₙ n))
     (H : Q.InvariantHermitianForm (originalSymplecticPairConjugation n))
     (hH : H.toForm.Nondegenerate) (hadm : HasFiniteMultiplicities Q.coaction) :
     let hB := compactCoordinateAlgebraicPointsSeparate n
     let hP := (originalSymplecticCartanPair n).preservesBracket
-    ∃ e : Q ≅ PairModule.restrictedHermitianDual Q (originalSymplecticPairConjugation n) hB hP,
+    ∃ e : Q ≅ GKModule.restrictedHermitianDual Q (originalSymplecticPairConjugation n) hB hP,
       e.hom = H.toDualMorphism hB hP := by
   classical
   let conjugation := originalSymplecticPairConjugation n
   let hB := compactCoordinateAlgebraicPointsSeparate n
   let hP := (originalSymplecticCartanPair n).preservesBracket
-  let D := PairModule.restrictedHermitianDual Q conjugation hB hP
+  let D := GKModule.restrictedHermitianDual Q conjugation hB hP
   let f : Q ⟶ D := H.toDualMorphism hB hP
-  let ev := PairModule.restrictedHermitianEvaluation Q conjugation hB hP
-  have hinj : Function.Injective (PairModule.linearMap f) :=
-    PairModule.formToRestrictedHermitianDual_injective Q conjugation hB hP H.toForm
+  let ev := GKModule.restrictedHermitianEvaluation Q conjugation hB hP
+  have hinj : Function.Injective (GKModule.linearMap f) :=
+    GKModule.formToRestrictedHermitianDual_injective Q conjugation hB hP H.toForm
       H.lieInvariant H.compactInvariant hH
   let K := points ℝ (Spec (CommRingCat.of (A₀ₙ n))) ℝ
   letI : TopologicalSpace K := realPointsTopology (Spec (CommRingCat.of (A₀ₙ n)))
@@ -846,7 +846,7 @@ private theorem movingSign_hermitianDualIso (Q : PairModule.{0} (Pₙ n))
     have h := H.compactInvariant (κ k) v w
     rw [hreal k] at h
     exact h
-  have hsurj : Function.Surjective (PairModule.linearMap f) := by
+  have hsurj : Function.Surjective (GKModule.linearMap f) := by
     apply LinearMap.range_eq_top.mp
     apply top_unique
     rw [← CompactType.iSup_isotypic_eq_top D.coaction (originalCompact_isLinearlyReductive n)]
@@ -874,7 +874,7 @@ private theorem movingSign_hermitianDualIso (Q : PairModule.{0} (Pₙ n))
       have hk : conjugation.coordinate.point ((κ k)⁻¹) = κ k⁻¹ := by
         rw [← map_inv]
         exact hreal k⁻¹
-      rw [PairModule.restrictedHermitianDual_atPoint Q conjugation hB hP]
+      rw [GKModule.restrictedHermitianDual_atPoint Q conjugation hB hP]
       calc
         _ = ev (j y) (ρ k⁻¹ (ρ k x)) :=
           congrArg (fun z : WithConv ((Aₙ n) →ₐ[ℂ] ℂ) ↦
@@ -897,10 +897,10 @@ private theorem movingSign_hermitianDualIso (Q : PairModule.{0} (Pₙ n))
     have hz := intertwiner_eq_zero_of_disjoint_isotypic σ ρ C hC.disjoint.symm (r.comp ιC)
     obtain ⟨a, ha⟩ := exists_finiteHermitianAdjoint (H.toForm.domRestrict₁₂ U U) hU.2 p
       (r.toLinearMap.comp U.subtype)
-    refine ⟨(a u : Q.V), PairModule.restrictedHermitianEvaluation_injective Q conjugation hB hP ?_⟩
+    refine ⟨(a u : Q.V), GKModule.restrictedHermitianEvaluation_injective Q conjugation hB hP ?_⟩
     apply LinearMap.ext
     intro v
-    change ev (PairModule.linearMap (H.toDualMorphism hB hP) (a u)) v = ev (g u) v
+    change ev (GKModule.linearMap (H.toDualMorphism hB hP) (a u)) v = ev (g u) v
     rw [H.toDualMorphism_evaluation]
     change H.toForm v (a u : Q.V) = b v u
     have hv : v ∈ U ⊔ C.toSubmodule := htop ▸ Submodule.mem_top
@@ -912,12 +912,12 @@ private theorem movingSign_hermitianDualIso (Q : PairModule.{0} (Pₙ n))
     have hby : b y u = 0 := by rw [← hRiesz, hry, map_zero, LinearMap.zero_apply]
     have he : H.toForm x (a u : Q.V) = p (r x) u := ha ⟨x, hx⟩ u
     simpa only [map_add, LinearMap.add_apply, hHy, hby, add_zero] using he.trans (hRiesz x u)
-  exact ⟨PairModule.isoOfBijective f ⟨hinj, hsurj⟩, rfl⟩
+  exact ⟨GKModule.isoOfBijective f ⟨hinj, hsurj⟩, rfl⟩
 
 /-- The compact and real Lie invariance furnished by the deformation
 argument give an invariant form on the original algebraic quotient,
 with the same positive and negative vectors. -/
-theorem movingSignResidualSigns_of_realPointForm (Y : PairModule.{0} (Pₙ n))
+theorem movingSignResidualSigns_of_realPointForm (Y : GKModule.{0} (Pₙ n))
     (δ τ : CompactType (A₀ₙ n)) (H : Y.V →ₗ⋆[ℂ] Y.V →ₗ[ℂ] ℂ)
     (hH : IsInvariantHermitianForm ((pointRepresentation Y.coaction).comp (complexPointHom (A₀ₙ n)))
       (realLieAction Y.action) H) (hne : H.Nondegenerate)
@@ -936,26 +936,26 @@ theorem movingSignResidualSigns_of_realPointForm (Y : PairModule.{0} (Pₙ n))
 /-- Transport the two signs from the algebraic image at zero to the
 quotient specified by Lemma 4.4. -/
 theorem MovingSignRayIntertwiners.residualSigns_of_initialImage
-    {S T : SignDeformationRay → PairModule.{0} (Pₙ n)} {Y : PairModule.{0} (Pₙ n)}
+    {S T : SignDeformationRay → GKModule.{0} (Pₙ n)} {Y : GKModule.{0} (Pₙ n)}
     {q₀ : S v₀ ⟶ Y} {δ τ : CompactType (A₀ₙ n)} (D : MovingSignRayIntertwiners S T Y q₀ δ τ)
-    (h : MovingSignResidualSigns (PairModule.intertwinerImage (D.long v₀)) δ τ) :
+    (h : MovingSignResidualSigns (GKModule.intertwinerImage (D.long v₀)) δ τ) :
     MovingSignResidualSigns Y δ τ := by
   obtain ⟨F, hF, ⟨u, hu⟩, ⟨w, hw⟩⟩ := h
-  let Q := PairModule.intertwinerImage (D.long v₀)
-  let e := PairModule.toComoduleHom (PairModule.morphism_intertwines D.initial.hom)
+  let Q := GKModule.intertwinerImage (D.long v₀)
+  let e := GKModule.toComoduleHom (GKModule.morphism_intertwines D.initial.hom)
   let u' : δ.isotypic Y.coaction := ⟨e u,
     rationalCompactType_isotypic_map_le Q.coaction Y.coaction e δ ⟨u, u.property, rfl⟩⟩
   let w' : τ.isotypic Y.coaction := ⟨e w,
     rationalCompactType_isotypic_map_le Q.coaction Y.coaction e τ ⟨w, w.property, rfl⟩⟩
-  have hi (x : Q.V) : PairModule.linearMap D.initial.inv (e x) = x :=
-    LinearMap.congr_fun (congrArg PairModule.linearMap D.initial.hom_inv_id) x
+  have hi (x : Q.V) : GKModule.linearMap D.initial.inv (e x) = x :=
+    LinearMap.congr_fun (congrArg GKModule.linearMap D.initial.hom_inv_id) x
   refine ⟨F.pullback D.initial.inv, invariantForm_pullback_pairIso_nondegenerate D.initial.symm F hF,
     ⟨u', ?_⟩, ⟨w', ?_⟩⟩
-  · change 0 < (F.toForm (PairModule.linearMap D.initial.inv (e u))
-        (PairModule.linearMap D.initial.inv (e u))).re
+  · change 0 < (F.toForm (GKModule.linearMap D.initial.inv (e u))
+        (GKModule.linearMap D.initial.inv (e u))).re
     simpa only [hi] using hu
-  · change (F.toForm (PairModule.linearMap D.initial.inv (e w))
-        (PairModule.linearMap D.initial.inv (e w))).re < 0
+  · change (F.toForm (GKModule.linearMap D.initial.inv (e w))
+        (GKModule.linearMap D.initial.inv (e w))).re < 0
     simpa only [hi] using hw
 
 section Deformation
@@ -966,7 +966,7 @@ local notation "Kᵣ" => WithConv ((A₀ₙ n) →ₐ[ℝ] ℝ)
 local notation "ε" => complexPointHom (A₀ₙ n)
 local notation "gᵣ" => LieAlgebra.Symplectic.sp (Fin n) ℝ
 local notation "g" => ℂ ⊗[ℝ] gᵣ
-local notation "krep" X => signPointRestriction ε (PairModule.coaction X)
+local notation "krep" X => signPointRestriction ε (GKModule.coaction X)
 local notation "rrep" δ => signPointRestriction ε (CompactType.action δ)
 
 set_option maxHeartbeats 2000000 in
@@ -974,7 +974,7 @@ set_option maxHeartbeats 2000000 in
 compact realization. The quotient maps are the restrictions of the
 selected projections followed by the long operators onto their images. -/
 theorem MovingSignRayIntertwiners.residualSigns_of_affineAction
-    {S T : SignDeformationRay → PairModule.{0} (Pₙ n)} {Y : PairModule.{0} (Pₙ n)}
+    {S T : SignDeformationRay → GKModule.{0} (Pₙ n)} {Y : GKModule.{0} (Pₙ n)}
     {q₀ : S v₀ ⟶ Y} {δ τ : CompactType (A₀ₙ n)} (D : MovingSignRayIntertwiners S T Y q₀ δ τ)
     {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (ρ : Representation ℂ Kᵣ V) [IsSemisimpleRepresentation ρ]
@@ -996,13 +996,13 @@ theorem MovingSignRayIntertwiners.residualSigns_of_affineAction
     (Z : gᵣ) (u : isotypic (rrep δ) ρ) (w : isotypic (rrep τ) ρ)
     (hSym : ∀ x y, ⟪moving (1 ⊗ₜ[ℝ] Z) x, y⟫_ℂ = ⟪x, moving (1 ⊗ₜ[ℝ] Z) y⟫_ℂ)
     (hdet : ⟪w.val, moving (1 ⊗ₜ[ℝ] Z) u.val⟫_ℂ ≠ 0) :
-    let Q := fun v ↦ PairModule.intertwinerImage (D.long v)
+    let Q := fun v ↦ GKModule.intertwinerImage (D.long v)
     ∀ H : ∀ v, (Q v).V →ₗ⋆[ℂ] (Q v).V →ₗ[ℂ] ℂ,
     (∀ v, IsInvariantHermitianForm (krep (Q v)) (realLieAction (Q v).action) (H v)) →
     (∀ v, (H v).Nondegenerate) →
     (∀ v (x y : isotypic (rrep δ) ρ),
-      H v (PairModule.linearMap (D.quotient v) (E v x))
-        (PairModule.linearMap (D.quotient v) (E v y)) = ⟪x.val, y.val⟫_ℂ) →
+      H v (GKModule.linearMap (D.quotient v) (E v x))
+        (GKModule.linearMap (D.quotient v) (E v y)) = ⟪x.val, y.val⟫_ℂ) →
     MovingSignResidualSigns Y δ τ := by
   intro Q H hH hnd hNorm
   have hε : SeparatingPointFamily (fun k : Kᵣ ↦ (ε k).ofConv) :=
@@ -1012,7 +1012,7 @@ theorem MovingSignRayIntertwiners.residualSigns_of_affineAction
   letI (v : SignDeformationRay) : IsSemisimpleRepresentation (krep (Q v)) :=
     restriction_semisimple ε hε (originalCompact_isLinearlyReductive n) (Q v).coaction
   let π (v : SignDeformationRay) := (E v).symm.toLinearEquiv.lieConj.toLieHom.comp (S v).action
-  let q (v : SignDeformationRay) := (PairModule.restrictMorphism ε (D.quotient v)).comp (E v).toIntertwiningMap
+  let q (v : SignDeformationRay) := (GKModule.restrictMorphism ε (D.quotient v)).comp (E v).toIntertwiningMap
   let j : N.toRepresentation.IntertwiningMap ρ := ⟨N.toSubmodule.subtype, fun _ ↦ rfl⟩
   have hN (v : SignDeformationRay) (B : UniversalEnvelopingAlgebra ℂ g) (x : V)
       (hx : x ∈ N.toSubmodule) : lift ℂ (π v) B x ∈ N.toSubmodule := by
@@ -1030,9 +1030,9 @@ theorem MovingSignRayIntertwiners.residualSigns_of_affineAction
       simpa only [map_mul, Module.End.mul_apply] using hB _ (hC x hx)
   have hqLie (v : SignDeformationRay) (X : g) (x : V) :
       q v (π v X x) = (Q v).action X (q v x) := by
-    change PairModule.linearMap (D.quotient v) (E v ((E v).symm ((S v).action X (E v x)))) = _
+    change GKModule.linearMap (D.quotient v) (E v ((E v).symm ((S v).action X (E v x)))) = _
     rw [(E v).apply_symm_apply]
-    exact (PairModule.morphism_intertwines (D.quotient v)).1 X (E v x)
+    exact (GKModule.morphism_intertwines (D.quotient v)).1 X (E v x)
   have hqEnv (v : SignDeformationRay) (B : UniversalEnvelopingAlgebra ℂ g) (x : V) :
       q v (lift ℂ (π v) B x) = lift ℂ (Q v).action B (q v x) := by
     induction B using TauCeti.UniversalEnvelopingAlgebra.induction_ι generalizing x with
@@ -1072,8 +1072,8 @@ theorem MovingSignRayIntertwiners.residualSigns_of_affineAction
     | tmul f y => exact ⟨(q v₀).comp f ⊗ₜ[ℂ] y, rfl⟩
   refine D.residualSigns_of_initialImage (movingSignResidualSigns_of_realPointForm (Q v₀) δ τ
     (H v₀) (hH v₀) (hnd v₀) ⟨⟨q v₀ u, hqU u u.property⟩, ?_⟩ ⟨b, hb⟩)
-  change 0 < (H v₀ (PairModule.linearMap (D.quotient v₀) (E v₀ u))
-    (PairModule.linearMap (D.quotient v₀) (E v₀ u))).re
+  change 0 < (H v₀ (GKModule.linearMap (D.quotient v₀) (E v₀ u))
+    (GKModule.linearMap (D.quotient v₀) (E v₀ u))).re
   rw [hNorm v₀ u u]
   simpa only [InnerProductSpace.norm_sq_eq_re_inner (𝕜 := ℂ), RCLike.re_to_complex] using
     sq_pos_of_ne_zero (norm_ne_zero_iff.mpr (fun hz ↦ hu (Subtype.ext hz)))
@@ -1082,9 +1082,9 @@ end Deformation
 
 /-- The dual quotient is obtained from the same normalized ordinary
 module, by transporting the specified initial quotient morphism. -/
-def MovingSignDualInitial {S Y : PairModule.{0} (Pₙ n)} (q : S ⟶ Y) : Prop :=
+def MovingSignDualInitial {S Y : GKModule.{0} (Pₙ n)} (q : S ⟶ Y) : Prop :=
   ∃ (I : (centralDualFunctor n).obj S ≅ S) (q' : S ⟶ (centralDualFunctor n).obj Y),
-    Function.Surjective (PairModule.linearMap q') ∧ I.hom ≫ q' = (centralDualFunctor n).map q
+    Function.Surjective (GKModule.linearMap q') ∧ I.hom ≫ q' = (centralDualFunctor n).map q
 
 namespace MovingSignInstances
 
@@ -1100,7 +1100,7 @@ section AffineDetection
 
 local notation "ε" => complexPointHom (A₀ₙ n)
 local notation "g" => ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ
-local notation "ρ" X => signPointRestriction ε (PairModule.coaction X)
+local notation "ρ" X => signPointRestriction ε (GKModule.coaction X)
 local notation "μ" δ => signPointRestriction ε (CompactType.action δ)
 local notation "α" => signPointRestriction ε (Pₙ n).adjoint
 local notation "𝔭" => (originalNativeCompactWeightData n).noncompact
@@ -1109,9 +1109,9 @@ local notation "𝔭" => (originalNativeCompactWeightData n).noncompact
 in (D3) and (D4). The detecting tensor lies in the noncompact tangent space
 tensored with the lowest compact type and belongs to the detecting
 isotypic space. -/
-structure MovingSignAffineDetectionData {S S' : SignDeformationRay → PairModule.{0} (Pₙ n)}
+structure MovingSignAffineDetectionData {S S' : SignDeformationRay → GKModule.{0} (Pₙ n)}
     (inclusion : ∀ v, S' v ⟶ S v) (δ τ : CompactType (A₀ₙ n)) where
-  reference : PairModule.{0} (Pₙ n)
+  reference : GKModule.{0} (Pₙ n)
   transport : ∀ v, reference.V ≃ₗ[ℂ] (S v).V
   compactTransport : ∀ v,
     (transport v).toLinearMap.rTensor (Aₙ n) ∘ₗ reference.coact = (S v).coact ∘ₗ (transport v).toLinearMap
@@ -1119,8 +1119,8 @@ structure MovingSignAffineDetectionData {S S' : SignDeformationRay → PairModul
   selectedCompactTransport : ∀ v, (selectedTransport v).toLinearMap.rTensor (Aₙ n) ∘ₗ (S' v₀).coact =
     (S' v).coact ∘ₗ (selectedTransport v).toLinearMap
   transport_inclusion : ∀ v x,
-    transport v ((transport v₀).symm (PairModule.linearMap (inclusion v₀) x)) =
-      PairModule.linearMap (inclusion v) (selectedTransport v x)
+    transport v ((transport v₀).symm (GKModule.linearMap (inclusion v₀) x)) =
+      GKModule.linearMap (inclusion v) (selectedTransport v x)
   initialAction : g →ₗ[ℂ] Module.End ℂ reference.V
   direction : g →ₗ[ℂ] Module.End ℂ reference.V
   affine : ∀ v X,
@@ -1142,7 +1142,7 @@ structure MovingSignAffineDetectionData {S S' : SignDeformationRay → PairModul
   detects : ∃ x : isotypic (μ τ) ((α).tprod (μ δ)),
     x.val ∈ LinearMap.range ((𝔭).subtype.toLinearMap.rTensor (Fin δ.dim → ℂ)) ∧
     directionOnLowest x ∈ LinearMap.range
-      ((transport v₀).symm.toLinearMap.comp (PairModule.linearMap (inclusion v₀))) ∧
+      ((transport v₀).symm.toLinearMap.comp (GKModule.linearMap (inclusion v₀))) ∧
     evaluation (directionOnLowest x) ≠ 0
 
 theorem movingSign_noncompactTensor_mem_range
@@ -1160,7 +1160,7 @@ ray. The map at zero is part of the assertion. The quotient forms are
 normalized on the lowest isotypic space by the opposite-induction pairing
 in the construction of this result. -/
 def MovingSignRayConclusion
-    (S T : SignDeformationRay → PairModule.{0} (Pₙ n)) (Y : PairModule.{0} (Pₙ n))
+    (S T : SignDeformationRay → GKModule.{0} (Pₙ n)) (Y : GKModule.{0} (Pₙ n))
     (q₀ : S v₀ ⟶ Y) (δ τ : CompactType (A₀ₙ n)) : Prop :=
   ∃ D : MovingSignRayIntertwiners S T Y q₀ δ τ,
     ((∀ v, letI := δ.action; letI := (S v).coaction
@@ -1168,38 +1168,38 @@ def MovingSignRayConclusion
      (∀ v, letI := δ.action; letI := (D.selectedSource v).coaction
       Module.finrank ℂ (TauCeti.Comodule.Hom ℂ (Aₙ n) (Fin δ.dim → ℂ) (D.selectedSource v).V) = 1)) ∧
     (∃ d : ℕ, ∀ v,
-      FiniteDimensional ℂ (τ.isotypic (PairModule.intertwinerImage (D.long v)).coaction) ∧
-      Module.finrank ℂ (τ.isotypic (PairModule.intertwinerImage (D.long v)).coaction) = d) ∧
-    (∀ v, let Q := PairModule.intertwinerImage (D.long v)
+      FiniteDimensional ℂ (τ.isotypic (GKModule.intertwinerImage (D.long v)).coaction) ∧
+      Module.finrank ℂ (τ.isotypic (GKModule.intertwinerImage (D.long v)).coaction) = d) ∧
+    (∀ v, let Q := GKModule.intertwinerImage (D.long v)
       ∃ (H : Q.InvariantHermitianForm (originalSymplecticPairConjugation n))
         (B : (T v).V →ₗ⋆[ℂ] (S v).V →ₗ[ℂ] ℂ),
         H.toForm.Nondegenerate ∧ B.SeparatingLeft ∧
         (∀ x ∈ δ.isotypic Q.coaction, x ≠ 0 → 0 < (H.toForm x x).re) ∧
         (let hB := compactCoordinateAlgebraicPointsSeparate n
          let hP := (originalSymplecticCartanPair n).preservesBracket
-         ∃ e : Q ≅ PairModule.restrictedHermitianDual Q (originalSymplecticPairConjugation n) hB hP,
+         ∃ e : Q ≅ GKModule.restrictedHermitianDual Q (originalSymplecticPairConjugation n) hB hP,
            e.hom = H.toDualMorphism hB hP) ∧
         ∃ c : ℂ, c ≠ 0 ∧
           (∀ x y : (S v).V,
-            H.toForm (PairModule.linearMap (D.quotient v) x) (PairModule.linearMap (D.quotient v) y) =
-              B (PairModule.linearMap (c • D.fullLong v) x) y) ∧
+            H.toForm (GKModule.linearMap (D.quotient v) x) (GKModule.linearMap (D.quotient v) y) =
+              B (GKModule.linearMap (c • D.fullLong v) x) y) ∧
           (∀ x y : (D.selectedSource v).V,
-            let q := PairModule.linearMap (PairModule.intertwinerToImage (D.long v))
+            let q := GKModule.linearMap (GKModule.intertwinerToImage (D.long v))
             H.toForm (q x) (q y) =
-              B (PairModule.linearMap (D.targetInclusion v) (c • PairModule.linearMap (D.long v) x))
-                (PairModule.linearMap (D.inclusion v) y))) ∧
+              B (GKModule.linearMap (D.targetInclusion v) (c • GKModule.linearMap (D.long v) x))
+                (GKModule.linearMap (D.inclusion v) y))) ∧
     MovingSignDualInitial q₀ ∧ Nonempty (MovingSignAffineDetectionData D.inclusion δ τ) ∧
     MovingSignResidualSigns Y δ τ
 
 /-- The ordinary inducing module and the quotient morphism chosen
 before the deformation parameter is introduced. -/
 structure MovingSignInitialQuotient {n : ℕ}
-    (Y : PairModule.{0} (originalSymplecticCartanPair n).algebraicPair) where
-  source : PairModule.{0} (originalSymplecticCartanPair n).algebraicPair
+    (Y : GKModule.{0} (originalSymplecticCartanPair n).pairCoordinates) where
+  source : GKModule.{0} (originalSymplecticCartanPair n).pairCoordinates
   quotient : source ⟶ Y
 
 def MovingSignInitialQuotient.ofPrescribed {n : ℕ}
-    {Y Z : PairModule.{0} (originalSymplecticCartanPair n).algebraicPair}
+    {Y Z : GKModule.{0} (originalSymplecticCartanPair n).pairCoordinates}
     (hq : OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y Z) :
     MovingSignInitialQuotient Y :=
   ⟨Z, Classical.choose hq.2⟩
@@ -1207,34 +1207,34 @@ def MovingSignInitialQuotient.ofPrescribed {n : ℕ}
 /-- The quotient on the ray at zero agrees with the initially chosen
 ordinary quotient under the identification of their sources. -/
 def MovingSignRayFrom {n : ℕ}
-    {Y : PairModule.{0} (originalSymplecticCartanPair n).algebraicPair}
+    {Y : GKModule.{0} (originalSymplecticCartanPair n).pairCoordinates}
     (start : MovingSignInitialQuotient Y)
     (δ τ : CompactType (compactSymplecticCoordinateAlgebra n)) : Prop :=
-  ∃ (S T : SignDeformationRay → PairModule.{0} (originalSymplecticCartanPair n).algebraicPair)
+  ∃ (S T : SignDeformationRay → GKModule.{0} (originalSymplecticCartanPair n).pairCoordinates)
     (q₀ : S v₀ ⟶ Y),
     (∃ e : start.source ≅ S v₀, e.hom ≫ q₀ = start.quotient) ∧
-    Function.Surjective (PairModule.linearMap q₀) ∧ MovingSignRayConclusion S T Y q₀ δ τ
+    Function.Surjective (GKModule.linearMap q₀) ∧ MovingSignRayConclusion S T Y q₀ δ τ
 
 /-- In the ordinary source originally supplied with the quotient, the
 kernel is the inverse image of the kernel of the normalized long
 operator on the ray at zero. -/
 theorem MovingSignRayFrom.initialKernel {n : ℕ}
-    {Y : PairModule.{0} (originalSymplecticCartanPair n).algebraicPair}
+    {Y : GKModule.{0} (originalSymplecticCartanPair n).pairCoordinates}
     {start : MovingSignInitialQuotient Y} {δ τ : CompactType (compactSymplecticCoordinateAlgebra n)}
     (h : MovingSignRayFrom start δ τ) :
-    ∃ (S T : SignDeformationRay → PairModule.{0} (originalSymplecticCartanPair n).algebraicPair)
+    ∃ (S T : SignDeformationRay → GKModule.{0} (originalSymplecticCartanPair n).pairCoordinates)
       (q₀ : S v₀ ⟶ Y) (D : MovingSignRayIntertwiners S T Y q₀ δ τ)
       (e : start.source ≅ S v₀), e.hom ≫ q₀ = start.quotient ∧
-      (PairModule.linearMap start.quotient).ker =
-        (PairModule.linearMap (D.fullLong v₀)).ker.comap (PairModule.linearMap e.hom) := by
+      (GKModule.linearMap start.quotient).ker =
+        (GKModule.linearMap (D.fullLong v₀)).ker.comap (GKModule.linearMap e.hom) := by
   obtain ⟨S, T, q₀, ⟨e, he⟩, _, D, _⟩ := h
   refine ⟨S, T, q₀, D, e, he, ?_⟩
-  rw [← he, PairModule.linearMap_comp, D.fullLong_ker_at_zero]
+  rw [← he, GKModule.linearMap_comp, D.fullLong_ker_at_zero]
   ext x
   simp only [LinearMap.mem_ker, LinearMap.comp_apply, Submodule.mem_comap]
 
 theorem MovingSignRayFrom.residualSigns {n : ℕ}
-    {Y : PairModule.{0} (originalSymplecticCartanPair n).algebraicPair}
+    {Y : GKModule.{0} (originalSymplecticCartanPair n).pairCoordinates}
     {start : MovingSignInitialQuotient Y} {δ τ : CompactType (compactSymplecticCoordinateAlgebra n)}
     (h : MovingSignRayFrom start δ τ) : MovingSignResidualSigns Y δ τ := by
   obtain ⟨S, T, q₀, _, _, hRay⟩ := h
@@ -1270,8 +1270,8 @@ local notation "κ" => CompactRealPoints.pointHom (A₀ₙ n)
 local notation "ε" => complexPointHom (A₀ₙ n)
 local notation "gᵣ" => LieAlgebra.Symplectic.sp (Fin n) ℝ
 local notation "g" => ℂ ⊗[ℝ] gᵣ
-local notation "ρK" X => signPointRestriction κ (PairModule.coaction X)
-local notation "ρᵣ" X => signPointRestriction ε (PairModule.coaction X)
+local notation "ρK" X => signPointRestriction κ (GKModule.coaction X)
+local notation "ρᵣ" X => signPointRestriction ε (GKModule.coaction X)
 local notation "μ" δ => signPointRestriction ε (CompactType.action δ)
 local notation "α" => signPointRestriction ε (Pₙ n).adjoint
 
@@ -1282,16 +1282,16 @@ compact Haar pairings. The compact transport and detecting tensor are
 those of the specified algebraic ordinary family. -/
 theorem MovingSignRayIntertwiners.conclusion_of_compactHaar
     [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
-    {S T : SignDeformationRay → PairModule.{0} (Pₙ n)} {Y : PairModule.{0} (Pₙ n)}
+    {S T : SignDeformationRay → GKModule.{0} (Pₙ n)} {Y : GKModule.{0} (Pₙ n)}
     {q₀ : S v₀ ⟶ Y} {δ τ : CompactType (A₀ₙ n)} (D : MovingSignRayIntertwiners S T Y q₀ δ τ)
-    (hDual : MovingSignDualInitial q₀) (X₀ : PairModule.{0} (Pₙ n))
+    (hDual : MovingSignDualInitial q₀) (X₀ : GKModule.{0} (Pₙ n))
     (E : ∀ v, X₀.V ≃ₗ[ℂ] (S v).V)
     (hE : ∀ v, (E v).toLinearMap.rTensor (Aₙ n) ∘ₗ X₀.coact = (S v).coact ∘ₗ (E v).toLinearMap)
     (E' : ∀ v, (D.selectedSource v₀).V ≃ₗ[ℂ] (D.selectedSource v).V)
     (hE' : ∀ v, (E' v).toLinearMap.rTensor (Aₙ n) ∘ₗ (D.selectedSource v₀).coact =
       (D.selectedSource v).coact ∘ₗ (E' v).toLinearMap)
-    (hSelected : ∀ v x, E v ((E v₀).symm (PairModule.linearMap (D.inclusion v₀) x)) =
-      PairModule.linearMap (D.inclusion v) (E' v x))
+    (hSelected : ∀ v x, E v ((E v₀).symm (GKModule.linearMap (D.inclusion v₀) x)) =
+      GKModule.linearMap (D.inclusion v) (E' v x))
     (π₀ Δ : g →ₗ[ℂ] Module.End ℂ X₀.V)
     (hAff : ∀ v X, (E v).symm.lieConj ((S v).action X) = π₀ X + (v.val : ℂ) • Δ X)
     (hCov : ∀ (k : K) X x, (ρK X₀) k (Δ X x) = Δ (atPoint (κ k).ofConv (Pₙ n).adjoint X) ((ρK X₀) k x))
@@ -1426,16 +1426,16 @@ theorem MovingSignRayIntertwiners.conclusion_of_compactHaar
   let : NormedAddCommGroup X₀.V := InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℂ)
   let : InnerProductSpace ℂ X₀.V := InnerProductSpace.ofCore inferInstance
   have hFReal (v : SignDeformationRay) :
-      let Q := PairModule.intertwinerImage (D.long v)
+      let Q := GKModule.intertwinerImage (D.long v)
       IsInvariantHermitianForm (ρᵣ Q) (realLieAction Q.action) (F v) := by
-    let Q := PairModule.intertwinerImage (D.long v)
+    let Q := GKModule.intertwinerImage (D.long v)
     refine ⟨(hFi v).1, fun k x y ↦ ?_, (hFi v).2.2⟩
     change F v ((ρᵣ Q) k x) ((ρᵣ Q) k y) = F v x y
     rw [← hκAction Q.coaction k x, ← hκAction Q.coaction k y]
     exact (hFi v).2.1 (φ.symm k) x y
-  let i₀ := PairModule.linearMap (D.inclusion v₀)
+  let i₀ := GKModule.linearMap (D.inclusion v₀)
   let i := (E v₀).symm.toLinearMap.comp i₀
-  let j := PairModule.restrictMorphism ε (D.inclusion v₀)
+  let j := GKModule.restrictMorphism ε (D.inclusion v₀)
   let N := ((Eᵣ v₀).symm.toIntertwiningMap.comp j).range
   let W := N.toSubmodule
   have hStable (v : SignDeformationRay) (X : g) (y : X₀.V) (hy : y ∈ W) :
@@ -1446,7 +1446,7 @@ theorem MovingSignRayIntertwiners.conclusion_of_compactHaar
     change E v (i ((E' v).symm z)) = E v ((E v).symm ((S v).action X (E v (i u))))
     simp only [i, i₀, LinearMap.comp_apply, LinearEquiv.coe_coe,
       hSelected, LinearEquiv.apply_symm_apply]
-    exact (PairModule.morphism_intertwines (D.inclusion v)).1 X (E' v u)
+    exact (GKModule.morphism_intertwines (D.inclusion v)).1 X (E' v u)
   have hΔ (X : g) (y : X₀.V) (hy : y ∈ W) : Δ X y ∈ W := by
     let v₁ : SignDeformationRay := ⟨1, by
       change (0 : ℝ) ≤ 1
@@ -1460,9 +1460,9 @@ theorem MovingSignRayIntertwiners.conclusion_of_compactHaar
       simpa only [hr, v₁, Subtype.coe_mk, Complex.ofReal_one, one_smul] using hStable v₁ X y hy
     simpa only [add_sub_cancel_left] using W.sub_mem h₁ h₀
   have hj : Function.Injective j := by
-    have hleft : Function.LeftInverse (PairModule.linearMap (D.projection v₀)) j := by
+    have hleft : Function.LeftInverse (GKModule.linearMap (D.projection v₀)) j := by
       intro u
-      exact LinearMap.congr_fun (congrArg PairModule.linearMap (D.split v₀)) u
+      exact LinearMap.congr_fun (congrArg GKModule.linearMap (D.split v₀)) u
     exact hleft.injective
   have hdim : Module.finrank ℂ ((μ δ).IntertwiningMap (ρᵣ (D.selectedSource v₀))) = 1 :=
     (restrictionHomEquiv ε hε δ.action (D.selectedSource v₀).coaction).finrank_eq.symm.trans
@@ -1506,7 +1506,7 @@ theorem MovingSignRayIntertwiners.conclusion_of_compactHaar
   refine ⟨D, ⟨hm, fun v ↦ D.selectedLowestMultiplicity v (hm v)⟩,
     D.detectingDimension, ?_, hDual, ?_, ?_⟩
   · intro v
-    let Q := PairModule.intertwinerImage (D.long v)
+    let Q := GKModule.intertwinerImage (D.long v)
     let Hq := movingSignPairForm Q (F v) (hFReal v)
     have hdual := movingSign_hermitianDualIso Q Hq (hFnd v) (D.imageAdmissible v)
     obtain ⟨c, hc, hfull⟩ := hPullback v
@@ -1516,12 +1516,12 @@ theorem MovingSignRayIntertwiners.conclusion_of_compactHaar
       exact hFpos v x hx hx₀
     · intro x y
       have hs (u : (D.selectedSource v).V) :
-          PairModule.linearMap (D.projection v) (PairModule.linearMap (D.inclusion v) u) = u :=
-        LinearMap.congr_fun (congrArg PairModule.linearMap (D.split v)) u
+          GKModule.linearMap (D.projection v) (GKModule.linearMap (D.inclusion v) u) = u :=
+        LinearMap.congr_fun (congrArg GKModule.linearMap (D.split v)) u
       simpa only [Hq, movingSignPairForm, MovingSignRayIntertwiners.quotient,
-        MovingSignRayIntertwiners.fullLong, PairModule.linearMap_smul, PairModule.linearMap_comp,
+        MovingSignRayIntertwiners.fullLong, GKModule.linearMap_smul, GKModule.linearMap_comp,
         LinearMap.comp_apply, LinearMap.smul_apply, hs, map_smul] using
-        hfull (PairModule.linearMap (D.inclusion v) x) (PairModule.linearMap (D.inclusion v) y)
+        hfull (GKModule.linearMap (D.inclusion v) x) (GKModule.linearMap (D.inclusion v) y)
   · refine ⟨{
       reference := X₀
       transport := E

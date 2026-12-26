@@ -14,7 +14,7 @@ namespace ClassicalFPP.LieCochain
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -94,33 +94,34 @@ private theorem quotientAdjoint_differential (D : AlgebraicGroupLieAlgebra ℂ B
   rw [e, hder, show (Q.inclusion D : g) = P.inclusion D from DFunLike.congr_fun hinc D]
 
 /-- The exterior powers of the quotient afford algebraic modules for the smaller pair. -/
-def relativeExteriorPairModule (n : ℕ) : PairModule Q where
+def relativeExteriorGKModule (n : ℕ) : GKModule Q where
   V := ModuleCat.of ℂ (⋀[ℂ]^n Wq)
   action := relativeExteriorAction H n
   coaction := exteriorPowerComodule Cq n
-  differential D := by
-    change exteriorAction (quotientAdjointLieHom H (Q.inclusion D)) n = _
-    rw [quotientAdjoint_differential H P Q hi hB hinc hder]
-    exact (differential_exteriorPower Cq D n).symm
-  covariance := by
-    let _ := Q.adjoint
-    let _ := exteriorPowerComodule Cq n
-    let _ := tensor ℂ B H (⋀[ℂ]^n Wq)
-    let F := TensorProduct.lift (relativeExteriorAction H n).toLinearMap
-    refine ⟨⟨F, ?_⟩, rfl⟩
-    apply colinear_of_algebraicPoints hB
-    intro p t
-    have e : F.comp (atPoint p (tensor ℂ B H (⋀[ℂ]^n Wq))) =
-        (atPoint p (exteriorPowerComodule Cq n)).comp F := by
-      apply TensorProduct.ext'
-      intro x w
-      simp only [LinearMap.comp_apply, atPoint_tensor p Q.adjoint (exteriorPowerComodule Cq n),
-        exteriorPower_atPoint, F, TensorProduct.lift.tmul]
-      change exteriorAction (quotientAdjointLieHom H (atPoint p Q.adjoint x)) n
-          (exteriorPower.map n (atPoint p Cq) w) =
-        exteriorPower.map n (atPoint p Cq) (exteriorAction (quotientAdjointLieHom H x) n w)
-      exact (exteriorAction_natural _ _ _
-        (atPoint_quotientAdjointAction H P Q hP hi hB p x) n w).symm
-    exact LinearMap.congr_fun e t
+  compatible := by
+    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+    · intro D
+      change exteriorAction (quotientAdjointLieHom H (Q.inclusion D)) n = _
+      rw [quotientAdjoint_differential H P Q hi hB hinc hder]
+      exact (differential_exteriorPower Cq D n).symm
+    · let _ := Q.adjoint
+      let _ := exteriorPowerComodule Cq n
+      let _ := tensor ℂ B H (⋀[ℂ]^n Wq)
+      let F := TensorProduct.lift (relativeExteriorAction H n).toLinearMap
+      refine ⟨⟨F, ?_⟩, rfl⟩
+      apply colinear_of_algebraicPoints hB
+      intro p t
+      have e : F.comp (atPoint p (tensor ℂ B H (⋀[ℂ]^n Wq))) =
+          (atPoint p (exteriorPowerComodule Cq n)).comp F := by
+        apply TensorProduct.ext'
+        intro x w
+        simp only [LinearMap.comp_apply, atPoint_tensor p Q.adjoint (exteriorPowerComodule Cq n),
+          exteriorPower_atPoint, F, TensorProduct.lift.tmul]
+        change exteriorAction (quotientAdjointLieHom H (atPoint p Q.adjoint x)) n
+            (exteriorPower.map n (atPoint p Cq) w) =
+          exteriorPower.map n (atPoint p Cq) (exteriorAction (quotientAdjointLieHom H x) n w)
+        exact (exteriorAction_natural _ _ _
+          (atPoint_quotientAdjointAction H P Q hP hi hB p x) n w).symm
+      exact LinearMap.congr_fun e t
 
 end ClassicalFPP.LieCochain

@@ -59,7 +59,7 @@ private theorem gradedLeviTangent_invariant
     (p : WithConv (Bₑ →ₐ[ℂ] ℂ)) (D : AlgebraicGroupLieAlgebra ℂ Bₑ) :
     atPoint p.ofConv (Tₑ).adjoint ((Tₑ).inclusion D) =
       (Tₑ).inclusion (conjugateTangent p D) :=
-  AlgebraicPair.subpair_inclusion_conjugateTangent
+  PairCoordinates.subpair_inclusion_conjugateTangent
     («P» := originalCompactLeviAmbientPair a dₑ) (Q := Tₑ)
     (originalGradedLevi a dₑ).incl Subtype.val_injective (originalGradedLeviPair_inclusion a dₑ)
     (originalGradedLeviPair_adjoint a dₑ)
@@ -76,7 +76,7 @@ private def gradedLeviTangentCoaction :
       rintro p _ ⟨D, rfl⟩
       exact ⟨conjugateTangent (toConv p) D, (gradedLeviTangent_invariant a dₑ (toConv p) D).symm⟩)
 
-private def gradedLeviTangentPair : AlgebraicPair Bₑ (tₑ) where
+private def gradedLeviTangentPair : PairCoordinates Bₑ (tₑ) where
   inclusion := (Tₑ).inclusion.rangeRestrict
   adjoint := letI := (Tₑ).adjoint; (gradedLeviTangentCoaction a dₑ).instComodule
 
@@ -95,7 +95,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1000000
 
 local notation "dₑ" => c ∘ (e).symm ∘ Sum.inr
-local notation "Psp" => (originalSymplecticCartanPair r).algebraicPair
+local notation "Psp" => (originalSymplecticCartanPair r).pairCoordinates
 local notation "Pₑ" => originalGradedLeviPair k dₑ
 local notation "Asp" => compactSymplecticCoordinateAlgebra r
 local notation "A₁" => compactLeviCoordinateAlgebra r (signedContent ν)
@@ -225,15 +225,15 @@ variable (A B D : Type) [CommRing A] [HopfAlgebra ℝ A]
   [CommRing B] [HopfAlgebra ℝ B] [CommRing D] [HopfAlgebra ℝ D]
   {𝔞 𝔟 𝔡 : Type} [LieRing 𝔞] [LieAlgebra ℂ 𝔞]
   [LieRing 𝔟] [LieAlgebra ℂ 𝔟] [LieRing 𝔡] [LieAlgebra ℂ 𝔡]
-  (R : AlgebraicPair (ℂ ⊗[ℝ] A) 𝔞) (F : AlgebraicPair (ℂ ⊗[ℝ] B) 𝔟)
-  (R' : AlgebraicPair (ℂ ⊗[ℝ] D) 𝔡)
+  (R : PairCoordinates (ℂ ⊗[ℝ] A) 𝔞) (F : PairCoordinates (ℂ ⊗[ℝ] B) 𝔟)
+  (R' : PairCoordinates (ℂ ⊗[ℝ] D) 𝔡)
   (z : (ℂ ⊗[ℝ] A) ≃ₐc[ℂ] (ℂ ⊗[ℝ] D)) (u : 𝔡 ≃ₗ⁅ℂ⁆ 𝔞)
 
 local notation "X₁" => (ℂ ⊗[ℝ] (A ⊗[ℝ] B))
 local notation "X₂" => (ℂ ⊗[ℝ] (D ⊗[ℝ] B))
 local notation "u₁" => firstProductLieEquiv («T» := 𝔟) u
-local notation "R₁" => productAlgebraicPair R F
-local notation "R₂" => productAlgebraicPair R' F
+local notation "R₁" => productPairCoordinates R F
+local notation "R₂" => productPairCoordinates R' F
 
 -- Work with an arbitrary equivalence having the two displayed restrictions.
 -- The basis change on the product is instantiated only after the calculation.
@@ -271,14 +271,14 @@ private def centralCut_changeFirst_tensor
     (ha' : ∀ (p : X₂ →ₐ[ℂ] ℂ) (x : 𝔡 × 𝔟),
       (u₁) (atPoint p (R₂).adjoint x) =
         atPoint (p.comp changeMap.toAlgEquiv.toAlgHom) (R₁).adjoint ((u₁) x))
-    (M : PairModule.{0} R) (N : PairModule.{0} F) :
+    (M : GKModule.{0} R) (N : GKModule.{0} F) :
     (pairCoordinateEquivalenceOfIso (B := X₁) (C := X₂) R₁ R₂ h₂ (changeMap) (u₁) hi' ha').functor.obj
         (productPairTensor R F h₁ M N) ≅
       productPairTensor R' F h₂ (pairCoordinateTransport (B := ℂ ⊗[ℝ] A) (C := ℂ ⊗[ℝ] D)
         R R' z.toBialgHom u.toLieHom hi ha hD M) N := by
   let M' := pairCoordinateTransport (B := ℂ ⊗[ℝ] A) (C := ℂ ⊗[ℝ] D)
     R R' z.toBialgHom u.toLieHom hi ha hD M
-  refine PairModule.isoOfLinearEquiv (LinearEquiv.refl ℂ (M.V ⊗[ℂ] N.V)) ⟨?_, ?_⟩
+  refine GKModule.isoOfLinearEquiv (LinearEquiv.refl ℂ (M.V ⊗[ℂ] N.V)) ⟨?_, ?_⟩
   · intro x
     let l : Module.End ℂ (M.V ⊗[ℂ] N.V) := (productPairTensor R F h₁ M N).action ((u₁) x)
     let t : Module.End ℂ (M.V ⊗[ℂ] N.V) := (productPairTensor R' F h₂ M' N).action x
@@ -310,15 +310,15 @@ private theorem centralCut_zero_inr (y : ℂ ⊗[ℝ] Aₑ) :
   DFunLike.congr_fun (productCoordinateCongrLeft_inr Az Aₑ (ZK)) y
 
 private theorem centralCut_zeroProduct_inclusion (D : AlgebraicGroupLieAlgebra ℂ Csp) :
-    (jz) ((productAlgebraicPair Psp Pₑ).inclusion D) =
-      (productAlgebraicPair Kz Pₑ).inclusion ((tz) D) :=
+    (jz) ((productPairCoordinates Psp Pₑ).inclusion D) =
+      (productPairCoordinates Kz Pₑ).inclusion ((tz) D) :=
   centralCut_changeFirst_inclusion Az Aₑ Asp (Kz) (Pₑ) (Psp) (ZK) (ZL)
     (φz) (centralCut_zero_inl μ) (centralCut_zero_inr μ)
     (zeroGradePair_inclusion d₀ (zeroFirstProductAxes_zero_grading c)) D
 
 private theorem centralCut_zeroProduct_adjoint (p : Csp →ₐ[ℂ] ℂ) (x : G₀ × S) :
-    (jz) (atPoint p (productAlgebraicPair Psp Pₑ).adjoint x) =
-      atPoint (p.comp (φz).toBialgHom.toAlgHom) (productAlgebraicPair Kz Pₑ).adjoint ((jz) x) := by
+    (jz) (atPoint p (productPairCoordinates Psp Pₑ).adjoint x) =
+      atPoint (p.comp (φz).toBialgHom.toAlgHom) (productPairCoordinates Kz Pₑ).adjoint ((jz) x) := by
   refine (congrArg (jz) (product_adjoint_atPoint Psp Pₑ p x)).trans
     (Eq.trans ?_ (product_adjoint_atPoint Kz Pₑ (p.comp (φz).toBialgHom.toAlgHom) ((jz) x)).symm)
   apply Prod.ext
@@ -330,13 +330,13 @@ private theorem centralCut_zeroProduct_adjoint (p : Csp →ₐ[ℂ] ℂ) (x : G�
       (centralCut_zeroPoint_inr μ p).symm
 
 def centralCut_zeroProductEquivalence :
-    PairModule.{0} (productAlgebraicPair Kz Pₑ) ≌ PairModule.{0} (productAlgebraicPair Psp Pₑ) :=
+    GKModule.{0} (productPairCoordinates Kz Pₑ) ≌ GKModule.{0} (productPairCoordinates Psp Pₑ) :=
   pairCoordinateEquivalenceOfIso _ _ (centralCut_coarseProduct_separate μ) (φz) (jz)
     (centralCut_zeroProduct_inclusion μ) (centralCut_zeroProduct_adjoint μ)
 
 /-- Transport through the zero-grade identification commutes with
 adjoining the exterior tensor factor. -/
-def centralCut_zeroProductTensorIso (N : PairModule.{0} Pₑ) (M : PairModule.{0} Kz) :
+def centralCut_zeroProductTensorIso (N : GKModule.{0} Pₑ) (M : GKModule.{0} Kz) :
     (centralCut_zeroProductEquivalence μ).functor.obj
       (productPairTensor Kz Pₑ (centralCut_zeroProduct_separate μ) M N) ≅
       productPairTensor Psp Pₑ (centralCut_coarseProduct_separate μ) (zeroGradeModule d₀
@@ -359,9 +359,9 @@ local notation "hE" => originalGradedLevi_preservesBracket k dₑ
 variable (hc : centralContentValue ∘ signedContent μ ≠ (0 : Fin n → ℝ))
 local notation "Rc" => (centralContentIntermediateNestedData μ hμ hc).relative
 local notation "Pc" => originalGradedLeviPair n c
-local notation "Pce" => productAlgebraicPair Psp Pₑ
-local notation "Pfe" => productAlgebraicPair T₁ Pₑ
-local notation "rc" => productAlgebraicPair_restrictFirst Psp Pₑ (Q₀).compactPairRestriction
+local notation "Pce" => productPairCoordinates Psp Pₑ
+local notation "Pfe" => productPairCoordinates T₁ Pₑ
+local notation "rc" => productPairCoordinates_restrictFirst Psp Pₑ (Q₀).compactPairRestriction
 local notation "φc" => (coarseCoordinates).trans (productCoordinateCongrLeft Az Aₑ (ZK))
 
 -- Change just the labels on the two factors of a coordinate equivalence.
@@ -501,7 +501,7 @@ local notation "hmi" => compactSquare_transport_inclusion Pc Pce (φc).toBialgHo
 local notation "hma" => compactSquare_transport_adjoint Pc Pce (φc).toBialgHom (E).toLieHom hca
   (Rc).compact (rc) (φm).toBialgHom hmCoord
 
-def centralCut_fineAmbientEquivalence : PairModule.{0} (Rc).ambientPair ≌ PairModule.{0} Pfe :=
+def centralCut_fineAmbientEquivalence : GKModule.{0} (Rc).ambientPair ≌ GKModule.{0} Pfe :=
   pairCoordinateEquivalenceOfIso _ _ (centralCut_fineProduct_separate μ) φm E hmi hma
 
 theorem centralCut_fineAmbientTransport_inclusion
@@ -516,23 +516,23 @@ theorem centralCut_fineAmbientTransport_adjoint
       atPoint (p.comp (φm).toAlgEquiv.toAlgHom) (Rc).ambientPair.adjoint ((E) x) :=
   hma p x
 
-def centralCut_coarseSymplecticProductEquivalence : PairModule.{0} Pc ≌ PairModule.{0} Pce :=
+def centralCut_coarseSymplecticProductEquivalence : GKModule.{0} Pc ≌ GKModule.{0} Pce :=
   pairCoordinateEquivalenceOfIso _ _ (centralCut_coarseProduct_separate μ) φc E hci hca
 
 /-- The actual relative Zuckerman functor is the canonical product
 Zuckerman functor under the original compact and Lie identifications. -/
 def centralCut_relativeDerivedTransport (q : ℕ) :
-    PairModule.zuckermanDerived (originalGradedLevi_preservesBracket n c) (Rc).ambient_bracket
+    GKModule.zuckermanDerived (originalGradedLevi_preservesBracket n c) (Rc).ambient_bracket
         (Rc).compact.coordinate.toCoalgHom.toLinearMap q ⋙
       (centralCut_coarseSymplecticProductEquivalence μ).functor ≅
-    (centralCut_fineAmbientEquivalence μ hμ h₀ hc).functor ⋙ PairModule.zuckermanDerived
-      (productAlgebraicPair_preservesBracket Psp Pₑ hP hE)
-      (productAlgebraicPair_preservesBracket T₁ Pₑ hQ hE) (rc).coordinate.toCoalgHom.toLinearMap q := by
-  refine PairModule.zuckermanDerivedIsoOfPairEquivalences (Rc).compact (rc)
+    (centralCut_fineAmbientEquivalence μ hμ h₀ hc).functor ⋙ GKModule.zuckermanDerived
+      (productPairCoordinates_preservesBracket Psp Pₑ hP hE)
+      (productPairCoordinates_preservesBracket T₁ Pₑ hQ hE) (rc).coordinate.toCoalgHom.toLinearMap q := by
+  refine GKModule.zuckermanDerivedIsoOfPairEquivalences (Rc).compact (rc)
     (centralCut_coarseSymplecticProductEquivalence μ) (centralCut_fineAmbientEquivalence μ hμ h₀ hc)
     ?_ (originalGradedLevi_preservesBracket n c) (Rc).ambient_bracket
-    (productAlgebraicPair_preservesBracket Psp Pₑ hP hE)
-    (productAlgebraicPair_preservesBracket T₁ Pₑ hQ hE) q
+    (productPairCoordinates_preservesBracket Psp Pₑ hP hE)
+    (productPairCoordinates_preservesBracket T₁ Pₑ hQ hE) q
   exact pairTransportCompactSquare Pc Pce (φc).toBialgHom (E).toLieHom hci hca
     (centralCut_coarseProduct_separate μ) (Rc).compact (rc) (φm).toBialgHom hmCoord
     (centralCut_fineProduct_separate μ) hmi hma
@@ -540,13 +540,13 @@ def centralCut_relativeDerivedTransport (q : ℕ) :
 /-- The derived Zuckerman comparison on the intrinsic central pair and
 the actual unchanged exterior pair, in every degree. -/
 def centralCut_derivedZuckermanProduct
-    (C : PairModule.{0} T₁) (N : PairModule.{0} Pₑ) (hN : HasFiniteMultiplicities N.coaction)
+    (C : GKModule.{0} T₁) (N : GKModule.{0} Pₑ) (hN : HasFiniteMultiplicities N.coaction)
     (q : ℕ) :
     productPairTensor Psp Pₑ (centralCut_coarseProduct_separate μ)
-      ((PairModule.zuckermanDerived hP hQ (Q₀).restriction.toCoalgHom.toLinearMap q).obj C) N ≅
-    (PairModule.zuckermanDerived (productAlgebraicPair_preservesBracket Psp Pₑ hP hE)
-      (productAlgebraicPair_preservesBracket T₁ Pₑ hQ hE)
-      (productAlgebraicPair_restrictFirst Psp Pₑ (Q₀).compactPairRestriction).coordinate.toCoalgHom.toLinearMap q).obj
+      ((GKModule.zuckermanDerived hP hQ (Q₀).restriction.toCoalgHom.toLinearMap q).obj C) N ≅
+    (GKModule.zuckermanDerived (productPairCoordinates_preservesBracket Psp Pₑ hP hE)
+      (productPairCoordinates_preservesBracket T₁ Pₑ hQ hE)
+      (productPairCoordinates_restrictFirst Psp Pₑ (Q₀).compactPairRestriction).coordinate.toCoalgHom.toLinearMap q).obj
         (productPairTensor T₁ Pₑ (centralCut_fineProduct_separate μ) C N) := by
   let K := gradedLeviTangentPair k dₑ
   let i := (Pₑ).inclusion.range.incl
@@ -554,18 +554,18 @@ def centralCut_derivedZuckermanProduct
   let hc := continuous_compactLeviRealPointHom_evaluation k dₑ
   let hsep := compactLeviRealPointHom_separating k dₑ
   let J := CompactHecke.compactIntegral ε hc
-  exact PairModule.zuckermanDerivedProductCompactIsoObj Pₑ (Q₀).compactPairRestriction
+  exact GKModule.zuckermanDerivedProductCompactIsoObj Pₑ (Q₀).compactPairRestriction
     K i rfl (gradedLeviTangentPair_adjoint k dₑ) (centralCut_coarseProduct_separate μ)
     Subtype.val_injective (Pₑ).inclusion.surjective_rangeRestrict
     (compactCoordinateAlgebraicPointsSeparate r) (compactLeviComplexAlgebraicPointsSeparate r (signedContent ν))
     (compactLeviComplexAlgebraicPointsSeparate k dₑ) (centralCut_fineProduct_separate μ)
     (CompactHecke.isLinearlyReductive_of_compactPoints ε hc hsep)
     J (CompactHecke.compactIntegral_isLeftIntegral ε hc hsep) (CompactHecke.compactIntegral_one ε hc)
-    hP hQ (productAlgebraicPair_preservesBracket Psp Pₑ hP hE)
-    (productAlgebraicPair_preservesBracket T₁ Pₑ hQ hE)
-    (productAlgebraicPair_differential_of_factors Psp Pₑ (originalSymplecticCartanPair r).adjoint_differential
+    hP hQ (productPairCoordinates_preservesBracket Psp Pₑ hP hE)
+    (productPairCoordinates_preservesBracket T₁ Pₑ hQ hE)
+    (productPairCoordinates_differential_of_factors Psp Pₑ (originalSymplecticCartanPair r).adjoint_differential
       (originalGradedLevi_adjoint_differential k dₑ))
-    (productAlgebraicPair_differential_of_factors T₁ Pₑ (Q₀).ambient_adjoint_differential
+    (productPairCoordinates_differential_of_factors T₁ Pₑ (Q₀).ambient_adjoint_differential
       (originalGradedLevi_adjoint_differential k dₑ)) N hN C q
 
 end CanonicalProduct

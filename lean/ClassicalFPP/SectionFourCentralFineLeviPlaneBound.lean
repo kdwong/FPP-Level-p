@@ -91,11 +91,11 @@ outer half-density is preserved and is constant on the matrix factor.
 Thus a bound for the restored native row bounds each prescribed plane. -/
 theorem centralFineLevi_plane_bound_of_nativeParameter
     (J : OrdinaryInduction.SRV.InductionGeometry (G) O T)
-    (γ : PairModule.{0} J.cartanPair)
+    (γ : GKModule.{0} J.cartanPair)
     (hγ : OrdinaryInduction.IsFineAt γ ((G).lambda - (G).rhoU))
     (ν : Module.Dual ℂ (G).splitSpace)
-    (X : PairModule.{0} (Q).leviPair) (x : X.V) (hx : x ≠ 0)
-    (u : J.data.innerPrincipal γ ν ⟶ X) (hu : Function.Surjective (PairModule.linearMap u))
+    (X : GKModule.{0} (Q).leviPair) (x : X.V) (hx : x ≠ 0)
+    (u : J.data.innerPrincipal γ ν ⟶ X) (hu : Function.Surjective (GKModule.linearMap u))
     (lam : Module.Dual ℂ (Q).C.h) (hLam : (Q).HasLeviInfinitesimalCharacter X lam)
     (ℓ : ℝ) (hlow : ∀ a : Fin m, |((lam + (Q).rhoU) ((i₀) (matrixDiagonalUnit m a))).re| ≤ ℓ)
     (k : Fin (n - s)) (hk : k.val < s) :
@@ -133,11 +133,11 @@ intrinsic parameter bounds the exponent of each of the prescribed
 discrete planes. The character is that of the stated inner quotient. -/
 theorem centralFineLevi_plane_bound_of_half_content
     (J : OrdinaryInduction.SRV.InductionGeometry (G) O T)
-    (γ : PairModule.{0} J.cartanPair)
+    (γ : GKModule.{0} J.cartanPair)
     (hγ : OrdinaryInduction.IsFineAt γ ((G).lambda - (G).rhoU))
     (ν : Module.Dual ℂ (G).splitSpace)
-    (X : PairModule.{0} (Q).leviPair) (x : X.V) (hx : x ≠ 0)
-    (u : J.data.innerPrincipal γ ν ⟶ X) (hu : Function.Surjective (PairModule.linearMap u))
+    (X : GKModule.{0} (Q).leviPair) (x : X.V) (hx : x ≠ 0)
+    (u : J.data.innerPrincipal γ ν ⟶ X) (hu : Function.Surjective (GKModule.linearMap u))
     (lam : Module.Dual ℂ (Q).C.h) (hLam : (Q).HasLeviInfinitesimalCharacter X lam)
     (ℓ : ℝ)
     (hlow : ∀ a : Fin n, |c a| = 1 / 2 →

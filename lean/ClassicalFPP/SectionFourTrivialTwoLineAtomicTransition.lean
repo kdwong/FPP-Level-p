@@ -78,7 +78,7 @@ theorem twoLineWall_nonzero_of_ordered_row
         w (exchangeSignedAxes s (.inl (e (.inl 1)))))
     (A ε p : ℤ) (hp : p = 0 ∨ p = 1)
     (hrow : TrivialLineWallRowBounds A ε (2 * A - 2 + p) (fun j ↦ μ (g j).val))
-    (X Y : PairModule (lemma47SplitLeviPair y))
+    (X Y : GKModule (lemma47SplitLeviPair y))
     {D : Type} [AddCommGroup D] [Module ℂ D]
     (ev : X.V →ₗ[ℂ] D) (ev' : Y.V →ₗ[ℂ] D)
     (j : WithConv ((ℂ ⊗[ℝ] lemma47SplitCompactCoordinate y) →ₐ[ℂ] ℂ) →* matrixBlockPoints label)
@@ -93,9 +93,9 @@ theorem twoLineWall_nonzero_of_ordered_row
     (hpar : ∀ Z : planeLie, Z.val 1 0 = 0 →
       ev.comp ((X.action.comp (lemma47TwoLineWallLie e s y hc)) Z) = ((z + 1) * Z.val 0 0) • ev)
     (hnorm : ∀ v, X.action (lemma47TwoLineWallLie e s y hc planeH) v = (p : ℂ) • v →
-      ev' (PairModule.linearMap T v) = ev v)
+      ev' (GKModule.linearMap T v) = ev v)
     (hdetect : ∃ v ∈ U.toSubmodule, ev (f v) ≠ 0) :
-    ∃ v ∈ U.toSubmodule, PairModule.linearMap T (f v) ≠ 0 := by
+    ∃ v ∈ U.toSubmodule, GKModule.linearMap T (f v) ≠ 0 := by
   have hweights := twoLineWall_rotation_le_constituent_weightSpaces τ label a ord hord U hU
     g hg μ u hu hμ hupper hspan A ε p hp hrow
   have hweights' :

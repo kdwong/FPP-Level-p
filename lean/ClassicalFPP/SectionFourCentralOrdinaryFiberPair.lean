@@ -81,33 +81,33 @@ def centralOrdinaryComplexFiberCoefficient (q : Fin (n - s)) :
 
 /-- The actual ordinary-Levi algebraic pair in its general linear fiber
 coordinates. Its full rational compact coordinate algebra is retained. -/
-def centralOriginalOrdinaryFiberPair : AlgebraicPair B L where
+def centralOriginalOrdinaryFiberPair : PairCoordinates B L where
   inclusion := (E).symm.toLieHom.comp (P).inclusion
   adjoint := transport (P).adjoint (E).toLinearEquiv
 
 /-- The same representation space and full compact coaction with the
 Lie action expressed in the established split-axis fiber coordinates. -/
-def centralOriginalOrdinaryFiberModule (Z : PairModule (P)) :
-    PairModule (centralOriginalOrdinaryFiberPair s hs hpos μ hμ hlen hform) := by
+def centralOriginalOrdinaryFiberModule (Z : GKModule (P)) :
+    GKModule (centralOriginalOrdinaryFiberPair s hs hpos μ hμ hlen hform) := by
   letI := (P).adjoint
   letI := transport (P).adjoint (E).toLinearEquiv
-  exact PairModule.inflate (E).toLieHom (by
+  exact GKModule.inflate (E).toLieHom (by
     apply DFunLike.ext
     intro D
     exact (E).apply_symm_apply ((P).inclusion D))
     (transportHom (P).adjoint (E).toLinearEquiv).map_coact Z
 
 theorem centralOriginalOrdinaryFiberModule_action
-    (Z : PairModule (P)) (X : L) (v : Z.V) :
+    (Z : GKModule (P)) (X : L) (v : Z.V) :
     (centralOriginalOrdinaryFiberModule s hs hpos μ hμ hlen hform Z).action X v =
       Z.action ((E) X) v := rfl
 
-theorem centralOriginalOrdinaryFiberModule_coaction (Z : PairModule (P)) :
+theorem centralOriginalOrdinaryFiberModule_coaction (Z : GKModule (P)) :
     (centralOriginalOrdinaryFiberModule s hs hpos μ hμ hlen hform Z).coaction =
       Z.coaction := rfl
 
 theorem centralOriginalOrdinaryFiberModule_irreducible
-    (Z : PairModule (P)) (hZ : Z.IsIrreducible) :
+    (Z : GKModule (P)) (hZ : Z.IsIrreducible) :
     (centralOriginalOrdinaryFiberModule s hs hpos μ hμ hlen hform Z).IsIrreducible := by
   refine ⟨hZ.1, ?_⟩
   intro S hS
@@ -117,9 +117,10 @@ theorem centralOriginalOrdinaryFiberModule_irreducible
   exact hS Y v hv
 
 theorem centralOriginalOrdinaryFiberModule_harishChandra
-    (Z : PairModule (P)) (hZ : Z.IsHarishChandra) :
-    (centralOriginalOrdinaryFiberModule s hs hpos μ hμ hlen hform Z).IsHarishChandra :=
-  ⟨finite_enveloping_comp_lieEquiv (E) Z.action hZ.1, hZ.2⟩
+    (Z : GKModule (P)) (hZ : Z.IsHarishChandra) :
+    (centralOriginalOrdinaryFiberModule s hs hpos μ hμ hlen hform Z).IsHarishChandra := by
+  rw [GKModule.isHarishChandra_iff] at hZ ⊢
+  exact ⟨finite_enveloping_comp_lieEquiv (E) Z.action hZ.1, hZ.2⟩
 
 /-- The infinitesimal inclusion of the full compact stabilizer is the
 derivative of its actual original defining matrix. -/
@@ -208,7 +209,7 @@ theorem centralOriginalDiscreteCoefficient_fiber_properties
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hδ : (originalNativeCompactWeightData n).IsHighestWeight δ
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))))
-    (γ : PairModule
+    (γ : GKModule
       (centralOriginalInductionGeometry s hs hpos μ hμ hlen hform).cartanPair)
     (hγ : OrdinaryInduction.IsFineAt γ
       ((centralOriginalCartanGeometry s hs hpos μ hμ hlen hform).lambda -

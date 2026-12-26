@@ -17,15 +17,15 @@ namespace ClassicalFPP.SectionFour
 
 private def LocalShiftEvaluation
     {B g W : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup W] [Module ℂ W] {P : AlgebraicPair B g}
-    {X Y : PairModule P} (evX : X.V →ₗ[ℂ] W) (evY : Y.V →ₗ[ℂ] W)
+    [AddCommGroup W] [Module ℂ W] {P : PairCoordinates B g}
+    {X Y : GKModule P} (evX : X.V →ₗ[ℂ] W) (evY : Y.V →ₗ[ℂ] W)
     (F : (pointRepresentation X.coaction).Equiv (pointRepresentation Y.coaction)) : Prop :=
   ∀ u : X.V, evY (F u) = evX u
 
 private def IntermediateShiftWitness.pointEquiv
     {B g W : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup W] [Module ℂ W] {P : AlgebraicPair B g}
-    {X Y : PairModule P} {χ : PairCharacter P}
+    [AddCommGroup W] [Module ℂ W] {P : PairCoordinates B g}
+    {X Y : GKModule P} {χ : PairCharacter P}
     {evX : X.V →ₗ[ℂ] W} {evY : Y.V →ₗ[ℂ] W}
     (F : IntermediateShiftWitness X Y χ evX evY) :
     (pointRepresentation X.coaction).Equiv (pointRepresentation Y.coaction) :=
@@ -35,16 +35,16 @@ private def IntermediateShiftWitness.pointEquiv
 
 private def IntermediateShiftWitness.twistIso
     {B g W : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup W] [Module ℂ W] {P : AlgebraicPair B g}
-    {X Y : PairModule P} {χ : PairCharacter P}
+    [AddCommGroup W] [Module ℂ W] {P : PairCoordinates B g}
+    {X Y : GKModule P} {χ : PairCharacter P}
     {evX : X.V →ₗ[ℂ] W} {evY : Y.V →ₗ[ℂ] W}
     (F : IntermediateShiftWitness X Y χ evX evY) : pairCharacterTwist χ X ≅ Y :=
-  PairModule.isoOfLinearEquiv (X := pairCharacterTwist χ X) (Y := Y) F.linear F.intertwines
+  GKModule.isoOfLinearEquiv (X := pairCharacterTwist χ X) (Y := Y) F.linear F.intertwines
 
 private theorem IntermediateShiftWitness.evaluation_pointEquiv
     {B g W : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup W] [Module ℂ W] {P : AlgebraicPair B g}
-    {X Y : PairModule P} {χ : PairCharacter P}
+    [AddCommGroup W] [Module ℂ W] {P : PairCoordinates B g}
+    {X Y : GKModule P} {χ : PairCharacter P}
     {evX : X.V →ₗ[ℂ] W} {evY : Y.V →ₗ[ℂ] W}
     (F : IntermediateShiftWitness X Y χ evX evY) :
     LocalShiftEvaluation evX evY F.pointEquiv :=
@@ -84,7 +84,7 @@ variable (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxe
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : PairModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : GKModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
 
 local notation "slen" => (complementaryWallTimes x E).card
 

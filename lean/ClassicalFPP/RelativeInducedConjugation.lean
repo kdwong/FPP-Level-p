@@ -8,14 +8,14 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule
-open ClassicalFPP.PairModule Langlands.RealCoveringGroups
+open ClassicalFPP.GKModule Langlands.RealCoveringGroups
 
 namespace ClassicalFPP.LieCochain
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -25,7 +25,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
   (hQ : Function.Surjective Q.inclusion) (γ : PairConjugation P)
 
-local notation "Z" => relativeExteriorPairModule H P Q hP hi hB hinc hder
+local notation "Z" => relativeExteriorGKModule H P Q hP hi hB hinc hder
 local notation "I" => relativeInducedPair H P Q hP hi hB hinc hder
 local notation "C" => conjugateFunctor γ hB
 local notation "c" => relativeExteriorConjugation H P Q γ hinc hQ
@@ -62,7 +62,7 @@ private theorem conjugateRelativeGenerator_colinear (n : ℕ) :
             ((j n) ((c n) w))).symm)
 
 /-- The real conjugation on the standard relative induced term, as a linear
-morphism to the conjugate pair module. -/
+morphism to the conjugate joint module. -/
 def relativeInducedConjugationMap (n : ℕ) : I n ⟶ (C).obj (I n) := by
   letI := (Z n).coaction
   letI := ((C).obj (I n)).coaction
@@ -103,7 +103,7 @@ theorem relativeInducedConjugationMap_twice (n : ℕ) :
       (relativeExteriorConjugation_involutive H P Q γ hinc hQ n w)
     _ = _ := (conjugatePairDoubleIso_hom_apply γ hB (I n) ((j n) w)).symm
 
-/-- Conjugation identifies each standard relative term with its conjugate pair module. -/
+/-- Conjugation identifies each standard relative term with its conjugate joint module. -/
 def relativeInducedConjugationIso (n : ℕ) : I n ≅ (C).obj (I n) := by
   refine isoOfBijective (F n) ⟨?_, ?_⟩
   · intro a b hab

@@ -15,9 +15,10 @@ namespace ClassicalFPP.SectionFour
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-private theorem algebraicPair_eq_of_fields {A g : Type*} [CommRing A] [Bialgebra ℂ A]
-    [LieRing g] [LieAlgebra ℂ g] (P Q : AlgebraicPair A g)
-    (hi : P.inclusion = Q.inclusion) (hd : P.adjoint = Q.adjoint) : P = Q := by
+private theorem pairCoordinates_eq_of_fields {A g : Type*} [CommRing A] [Bialgebra ℂ A]
+    [LieRing g] [LieAlgebra ℂ g] (P Q : GKCoordinates A g)
+    (hi : P.inclusion = Q.inclusion) (hd : P.adjoint = Q.adjoint) :
+    PairCoordinates.mk P P.realization = PairCoordinates.mk Q Q.realization := by
   cases P
   cases Q
   cases hi
@@ -33,14 +34,15 @@ local notation "PLevi" => originalGradedLeviPair n c
 
 local instance : Module.Free ℂ B := Module.Free.of_divisionRing ℂ B
 local instance : Module.Flat ℂ B := Module.Flat.of_free
-local instance : TauCeti.Comodule ℂ B (originalCompactLeviDefiningPairModule n c).V :=
-  (originalCompactLeviDefiningPairModule n c).coaction
+local instance : TauCeti.Comodule ℂ B (originalCompactLeviDefiningGKModule n c).V :=
+  (originalCompactLeviDefiningGKModule n c).coaction
 
 /-- The Levi pair in the actual parabolic is the original rotation
 centralizer pair used in the unitary factor formulas. -/
 theorem originalGradedLeviPair_eq_rotation :
     (PLevi) = originalRotationLeviPair n c hB := by
-  apply algebraicPair_eq_of_fields
+  refine pairCoordinates_eq_of_fields (PLevi).toGKCoordinates
+    (originalRotationLeviPair n c hB).toGKCoordinates ?_ ?_
   · apply LieHom.ext
     intro D
     apply Subtype.ext
@@ -55,18 +57,18 @@ theorem originalGradedLeviPair_eq_rotation :
 
 /-- The actual original defining representation restricted to the full
 Levi pair in the parabolic. -/
-abbrev originalContentLeviDefiningModule : PairModule (PLevi) :=
-  PairModule.inflate (L).incl (originalGradedLeviPair_inclusion n c)
-    (originalGradedLeviPair_adjoint n c) (originalCompactLeviDefiningPairModule n c)
+abbrev originalContentLeviDefiningModule : GKModule (PLevi) :=
+  GKModule.inflate (L).incl (originalGradedLeviPair_inclusion n c)
+    (originalGradedLeviPair_adjoint n c) (originalCompactLeviDefiningGKModule n c)
 
 local notation "V" => (originalContentLeviDefiningModule n c).V
 local notation "X" => originalContentLeviDefiningModule n c
 
 theorem originalContentLeviDefining_action (Y : L) :
-    (X).action Y = (originalCompactLeviDefiningPairModule n c).action Y.val := rfl
+    (X).action Y = (originalCompactLeviDefiningGKModule n c).action Y.val := rfl
 
 theorem originalContentLeviDefining_coaction :
-    (X).coaction = (originalCompactLeviDefiningPairModule n c).coaction := rfl
+    (X).coaction = (originalCompactLeviDefiningGKModule n c).coaction := rfl
 
 theorem originalContentLeviEigenHom_intertwines (z : ℂ) :
     (X).Intertwines X (originalRotationEigenHom n c hB z).toLinearMap := by
@@ -76,7 +78,7 @@ theorem originalContentLeviEigenHom_intertwines (z : ℂ) :
   · exact (originalRotationEigenHom_intertwines n c hB z).2
 
 def originalContentLeviEigenspace (z : ℂ) : (X).StableSubmodule :=
-  PairModule.stableKernel (originalContentLeviEigenHom_intertwines n c z)
+  GKModule.stableKernel (originalContentLeviEigenHom_intertwines n c z)
 
 set_option backward.isDefEq.respectTransparency false in
 theorem mem_originalContentLeviEigenspace (z : ℂ) (v : V) :
@@ -84,8 +86,8 @@ theorem mem_originalContentLeviEigenspace (z : ℂ) (v : V) :
       originalCompactRotation n c v = z • v := by
   exact mem_originalRotationEigenspace n c hB z v
 
-abbrev originalContentLeviEigenModule (z : ℂ) : PairModule (PLevi) :=
-  (originalContentLeviEigenspace n c z).asPairModule
+abbrev originalContentLeviEigenModule (z : ℂ) : GKModule (PLevi) :=
+  (originalContentLeviEigenspace n c z).asGKModule
 
 instance originalContentLeviEigenModule_finite (z : ℂ) :
     FiniteDimensional ℂ (originalContentLeviEigenModule n c z).V := by
@@ -95,8 +97,8 @@ instance originalContentLeviEigenModule_finite (z : ℂ) :
 /-- The native positive defining module at a real content is the dual
 of the corresponding original positive-rotation eigenspace, inside
 the full actual Levi. -/
-abbrev originalContentLeviNativeModule (a : ℝ) : PairModule (PLevi) :=
-  PairModule.finiteDualModule hB (originalContentLeviEigenModule n c ((a : ℂ) * Complex.I))
+abbrev originalContentLeviNativeModule (a : ℝ) : GKModule (PLevi) :=
+  GKModule.finiteDualModule hB (originalContentLeviEigenModule n c ((a : ℂ) * Complex.I))
 
 instance originalContentLeviNativeModule_finite (a : ℝ) :
     FiniteDimensional ℂ (originalContentLeviNativeModule n c a).V :=

@@ -29,7 +29,7 @@ private local instance reversedBaseComplexKilling :
 
 variable (μ : Fin (n + 1) → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
 variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair (n + 1)) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
   (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
   (hX : X.IsIrreducible)
   (hlowδ : (originalNativeCompactWeightData (n + 1)).IsLowest X.compactAction δ)
@@ -73,7 +73,7 @@ theorem original_lemma42_reversed_base
     (hcompact : ∀ η₀ hη₀, (contentLocalNativeUnitaryCompactCoordinates c a ha).HasHighestWeight
       (F.compactType η₀ hη₀) η₀)
     (hrev : F.ParallelogramReversalStatement)
-    (Y : PairModule.{0} (P₁)) (W : PairModule.{0} (P₂))
+    (Y : GKModule.{0} (P₁)) (W : GKModule.{0} (P₂))
     (E : letI := productRationalTensor Y.coaction W.coaction
       letI := corestrictRationalComodule («C» := Bfull) («D» := Bprod)
         (Φ).toBialgHom.toCoalgHom (T).coaction

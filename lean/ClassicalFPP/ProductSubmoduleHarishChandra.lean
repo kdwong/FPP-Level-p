@@ -18,7 +18,7 @@ section Submodule
 
 variable {C g K : Type*} [CommRing C] [HopfAlgebra ℂ C]
   [LieRing g] [LieAlgebra ℂ g] [Group K]
-  {P : AlgebraicPair C g} (X : PairModule P)
+  {P : PairCoordinates C g} (X : GKModule P)
   (ε : K →* WithConv (C →ₐ[ℂ] ℂ))
   (hε : SeparatingPointFamily fun k => (ε k).ofConv)
 
@@ -37,42 +37,26 @@ variable (N : Submodule J[X, ε] X.V)
     fun Z _ hx => N.smul_mem ⟨X.action Z, Algebra.subset_adjoin (Or.inr ⟨Z, rfl⟩)⟩ hx⟩
 
 /-- The first factor in Corollary 10.2, with the inherited pair actions. -/
-def jointActionSubmodulePairModule : PairModule P where
+def jointActionSubmoduleGKModule : GKModule P where
   V := ModuleCat.of ℂ N
   action := jointActionModuleLieHom ρ[X, ε] X.action N
-  coaction := (jointActionStableSubmodule X ε hε N).asPairModule.coaction
-  differential := (jointActionStableSubmodule X ε hε N).asPairModule.differential
-  covariance := (jointActionStableSubmodule X ε hε N).asPairModule.covariance
+  coaction := (jointActionStableSubmodule X ε hε N).asGKModule.coaction
+  compatible := by
+    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+    · exact (jointActionStableSubmodule X ε hε N).asGKModule.differential
+    · exact (jointActionStableSubmodule X ε hε N).asGKModule.covariance
 
 theorem jointActionSubmodule_atPoint (k : K) (n : N) :
-    N.subtype (atPoint (ε k).ofConv (jointActionSubmodulePairModule X ε hε N).coaction n) =
+    N.subtype (atPoint (ε k).ofConv (jointActionSubmoduleGKModule X ε hε N).coaction n) =
       atPoint (ε k).ofConv X.coaction n := by
   let _ := X.coaction
   let S := jointActionStableSubmodule X ε hε N
   exact (atPoint_natural (ε k).ofConv S.carrier.subtype.toLinearMap
     S.carrier.subtype.map_coact n).symm
 
-theorem jointActionSubmodule_finitelyGenerated [IsSimpleModule J[X, ε] N] :
-    IsFinitelyGeneratedLieAction (jointActionSubmodulePairModule X ε hε N).action := by
-  have hact : (jointActionSubmodulePairModule X ε hε N).action =
-      jointActionModuleLieHom ρ[X, ε] X.action N := rfl
-  rw [hact]
-  apply isFinitelyGeneratedLieAction_jointActionModuleLieHom_of_simple ρ[X, ε] X.action (W := N)
-  · intro k Z
-    exact ⟨atPoint (ε k).ofConv P.adjoint Z,
-      LinearMap.ext fun n => X.atPoint_action (ε k).ofConv Z n⟩
-  · have hloc := rationalRestriction_locallyFinite
-      (jointActionSubmodulePairModule X ε hε N).coaction ε
-    have he : (pointRepresentation (jointActionSubmodulePairModule X ε hε N).coaction).comp ε =
-        algebraActionRepresentation κ[X, ε] N := by
-      apply MonoidHom.ext
-      intro k
-      exact LinearMap.ext fun n => Subtype.ext (jointActionSubmodule_atPoint X ε hε N k n)
-    rwa [he] at hloc
-
 theorem jointActionSubmodule_irreducible [IsSimpleModule J[X, ε] N] :
-    (jointActionSubmodulePairModule X ε hε N).IsIrreducible := by
-  let Y := jointActionSubmodulePairModule X ε hε N
+    (jointActionSubmoduleGKModule X ε hε N).IsIrreducible := by
+  let Y := jointActionSubmoduleGKModule X ε hε N
   let _ := Y.coaction
   let : Nontrivial N := IsSimpleModule.nontrivial J[X, ε] N
   constructor
@@ -98,6 +82,10 @@ theorem jointActionSubmodule_irreducible [IsSimpleModule J[X, ε] N] :
       rw [h]
       rfl
 
+theorem jointActionSubmodule_finitelyGenerated [IsSimpleModule J[X, ε] N] :
+    IsFinitelyGeneratedLieAction (jointActionSubmoduleGKModule X ε hε N).action :=
+  GKModule.finite_of_simple _ ε hε (jointActionSubmodule_irreducible X ε hε N)
+
 end Submodule
 
 section Admissibility
@@ -107,7 +95,7 @@ universe u
 variable {A₀ A₁ G H : Type u} {g : Type*}
   [CommRing A₀] [HopfAlgebra ℝ A₀] [CommRing A₁] [HopfAlgebra ℝ A₁]
   [Group G] [Group H] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₁) g} (X : PairModule.{u} P)
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₁) g} (X : GKModule.{u} P)
   (ε₁ : G →* WithConv ((ℂ ⊗[ℝ] A₁) →ₐ[ℂ] ℂ))
   (hε₁ : SeparatingPointFamily fun k => (ε₁ k).ofConv)
 
@@ -130,9 +118,10 @@ theorem jointActionSubmodule_isHarishChandra
     (σ : Representation ℂ H U)
     (hN : N.restrictScalars ℂ ≤
       isotypic σ (((pointRepresentation c).comp ε).comp (MonoidHom.inr G H))) :
-    (jointActionSubmodulePairModule X ε₁ hε₁ N).IsHarishChandra := by
+    (jointActionSubmoduleGKModule X ε₁ hε₁ N).IsHarishChandra := by
+  rw [GKModule.isHarishChandra_iff]
   refine ⟨jointActionSubmodule_finitelyGenerated X ε₁ hε₁ N, ?_⟩
-  let Y := jointActionSubmodulePairModule X ε₁ hε₁ N
+  let Y := jointActionSubmoduleGKModule X ε₁ hε₁ N
   let _ := Y.coaction
   intro n τ _
   let _ := τ

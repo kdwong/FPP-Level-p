@@ -91,7 +91,7 @@ theorem first_level_indefinite_of_bottom_layer_witnesses
     [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
     [LieAlgebra.IsSemisimple ℝ g₀] [AddCommGroup V] [Module ℂ V]
     [AddCommGroup J] [Module ℂ J] {P : CartanPair A₀ g₀}
-    (X : HCModule P V) (D : CompactWeightData P) (H : X.InvariantHermitianForm)
+    (X : HarishChandraAction P V) (D : CompactWeightData P) (H : X.InvariantHermitianForm)
     (μ τ : CompactType A₀) (hμ : D.IsLowest X.compactAction μ) (hτ : D.IsNeighbor μ τ)
     (b : J →ₗ⋆[ℂ] J →ₗ[ℂ] ℂ) (U T : Submodule ℂ J) (f : J →ₗ[ℂ] V)
     (hu : ∀ v ∈ U, f v ∈ μ.isotypic X.compactAction)

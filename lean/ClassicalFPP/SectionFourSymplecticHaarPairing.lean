@@ -1,9 +1,9 @@
 import ClassicalFPP.OrdinaryCompactHaarPairing
 import ClassicalFPP.SectionFourOriginalCompactSchemeDifferential
 import ClassicalFPP.SectionFourOriginalCompactRationality
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactPreservesUnitarity
+import ClassicalFPP.RetainedParabolicCompactPreservesUnitarity
 
-/-! Compact Haar pairing on algebraic symplectic pair modules. -/
+/-! Compact Haar pairing on algebraic symplectic joint modules. -/
 
 noncomputable section
 
@@ -105,7 +105,7 @@ set_option maxHeartbeats 1000000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Retain the evaluation identity supplied by transport to the compact realization. -/
 private theorem compactAction_of_evaluation
-    (i : C →* K) (σ : Representation ℂ C V) (X : PairModule.{0} (P₀).algebraicPair)
+    (i : C →* K) (σ : Representation ℂ C V) (X : GKModule.{0} (P₀).pairCoordinates)
     (ev : X.V →ₗ[ℂ] V) (a : R → 𝔤₀) (D : R → Module.End ℂ V)
     (hP : ∀ Y v, ev (X.action (1 ⊗ₜ[ℝ] M (a Y)) v) = D Y (ev v)) :
     let π := (pointRepresentation X.coaction).comp κ
@@ -159,13 +159,13 @@ local notation "𝔭₀" => GroupLieAlgebra 𝓘(ℝ, EP) P
 set_option maxHeartbeats 1600000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The mixed trace identity gives the opposite pairing for a family
-of algebraic pair modules with a common compact realization. -/
+of algebraic joint modules with a common compact realization. -/
 theorem symplectic_oppositeHaarPairing_of_evaluation
     (p : P →* (pt ⟶ (SpG).X)) (hp : ContMDiff 𝓘(ℝ, EP) (Chart SpG) ∞ p)
     (hai : Function.Injective (LieGroups.homLieHom p hp))
     (hspan : (LieGroups.homLieHom p hp).toLinearMap.range ⊔ (u).toLinearMap.range = ⊤)
     (i : C →* K) (σ : Representation ℂ C V)
-    (X : Λ → PairModule.{0} (P₀).algebraicPair) (ev : ∀ t, (X t).V →ₗ[ℂ] V)
+    (X : Λ → GKModule.{0} (P₀).pairCoordinates) (ev : ∀ t, (X t).V →ₗ[ℂ] V)
     (ν : Λ) [MeasurableSpace K] [BorelSpace K] [MeasurableMul K]
     («μ» : Measure K) [IsFiniteMeasure «μ»] [Measure.IsOpenPosMeasure «μ»]
     [Measure.IsMulLeftInvariant «μ»] [Measure.IsMulRightInvariant «μ»]

@@ -65,9 +65,9 @@ structure ProperThetaStableParabolic (P : CartanPair A₀ g₀) (B : Type a)
   compact_differential : ∀ D,
     tangentFunctional A (compactInclusion D) =
       (tangentFunctional B D).comp restriction.toCoalgHom.toLinearMap
-  ambientPair : AlgebraicPair B 𝔤
-  parabolicPair : AlgebraicPair B q
-  leviPair : AlgebraicPair B l
+  ambientPair : PairCoordinates B 𝔤
+  parabolicPair : PairCoordinates B q
+  leviPair : PairCoordinates B l
   ambient_inclusion : ambientPair.inclusion = P.inclusion.comp compactInclusion
   ambient_adjoint :
     letI := P.adjoint
@@ -93,6 +93,20 @@ variable {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
 abbrev u := positiveRootSubalgebra Q.C.h Q.grading
 
 abbrev RadicalRoot := {α : Q.C.h.root // 0 < (α.1 Q.grading).re}
+
+/-- If the ambient compact group fixes the grading vector, restriction
+to the compact Levi is an isomorphism of coordinate algebras. -/
+theorem restriction_injective_of_grading_fixed
+    (h : P.adjoint.coact (Q.grading : 𝔤) =
+      (Q.grading : 𝔤) ⊗ₜ[ℂ] (1 : A)) :
+    Function.Injective Q.restriction := by
+  change Function.Injective Q.restriction.toAlgHom.toRingHom
+  rw [RingHom.injective_iff_ker_eq_bot, Q.restriction_kernel]
+  apply le_antisymm _ bot_le
+  apply Ideal.span_le.mpr
+  rintro _ ⟨f, rfl⟩
+  simp only [h, sub_self, map_zero]
+  exact Ideal.zero_mem _
 
 def degree : ℕ := Module.finrank ℂ (Q.u ⊓ P.k : LieSubalgebra ℂ 𝔤)
 
@@ -121,7 +135,7 @@ private def cartanCharacter (lam : Module.Dual ℂ Q.C.h) : Q.C.h →ₗ⁅ℂ�
 /-- The normalized Levi parameter, including its central coordinate.
 The opposite Cartan projection is characterized by the positive-root
 PBW congruence in the Levi enveloping algebra. -/
-def HasLeviInfinitesimalCharacter (Z : PairModule.{w} Q.leviPair)
+def HasLeviInfinitesimalCharacter (Z : GKModule.{w} Q.leviPair)
     (lam : Module.Dual ℂ Q.C.h) : Prop :=
   let U := UniversalEnvelopingAlgebra ℂ Q.l
   let i : UniversalEnvelopingAlgebra ℂ Q.C.h →ₐ[ℂ] U :=
@@ -146,8 +160,8 @@ theorem determinantCharacter_groupLike : IsGroupLikeElem ℂ Q.determinantCharac
 
 /-- Inflation to the parabolic and twisting by its nilradical determinant.
 The differential of the determinant is the trace of the radical action. -/
-def IsNormalizedInflation (Z : PairModule.{w} Q.leviPair)
-    (Zsharp : PairModule.{w} Q.parabolicPair) : Prop :=
+def IsNormalizedInflation (Z : GKModule.{w} Q.leviPair)
+    (Zsharp : GKModule.{w} Q.parabolicPair) : Prop :=
   ∃ e : Z.V ≃ₗ[ℂ] Zsharp.V,
     (∀ Y v, Zsharp.action Y (e v) =
       e (Z.action (Q.projection Y) v + LinearMap.trace ℂ Q.u (Q.radicalAction Y) • v)) ∧
@@ -157,39 +171,18 @@ def IsNormalizedInflation (Z : PairModule.{w} Q.leviPair)
 
 /-- Normalized cohomological induction in degree `j`. The definition
 requires the right adjoints and the derived complex on the actual modules. -/
-def IsCohomologicallyInduced (j : ℕ) (Z : PairModule.{w} Q.leviPair)
-    (X : PairModule.{w} P.algebraicPair) : Prop :=
-  ∃ (Zsharp : PairModule.{w} Q.parabolicPair) (M : PairModule.{w} Q.ambientPair),
+def IsCohomologicallyInduced (j : ℕ) (Z : GKModule.{w} Q.leviPair)
+    (X : GKModule.{w} P.pairCoordinates) : Prop :=
+  ∃ (Zsharp : GKModule.{w} Q.parabolicPair) (M : GKModule.{w} Q.ambientPair),
     Q.IsNormalizedInflation Z Zsharp ∧
-      PairModule.IsCoinduced Q.q.incl Zsharp M ∧
-      PairModule.IsDerivedZuckerman Q.restriction.toCoalgHom.toLinearMap j M X
+      GKModule.IsCoinduced Q.q.incl Zsharp M ∧
+      GKModule.IsDerivedZuckerman Q.restriction.toCoalgHom.toLinearMap j M X
 
 end ProperThetaStableParabolic
 
-namespace PairModule
+namespace HarishChandraAction
 
-variable {D g : Type*} [CommRing D] [Bialgebra ℂ D] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair D g} (X : PairModule.{w} P)
-
-def IsHarishChandra : Prop :=
-  (letI := Module.compHom X.V (UniversalEnvelopingAlgebra.lift ℂ X.action).toRingHom
-   Module.Finite (UniversalEnvelopingAlgebra ℂ g) X.V) ∧
-  (letI := X.coaction
-   ∀ (m : ℕ) (τ : TauCeti.Comodule ℂ D (Fin m → ℂ)),
-     letI := τ
-     (Nontrivial (Fin m → ℂ) ∧ ∀ S : TauCeti.Subcomodule ℂ D (Fin m → ℂ), S = ⊥ ∨ S = ⊤) →
-     Module.Finite ℂ (TauCeti.Comodule.Hom ℂ D (Fin m → ℂ) X.V))
-
-def IsIrreducible : Prop :=
-  letI := X.coaction
-  Nontrivial X.V ∧ ∀ S : TauCeti.Subcomodule ℂ D X.V,
-    (∀ Y v, v ∈ S → X.action Y v ∈ S) → S = ⊥ ∨ S = ⊤
-
-end PairModule
-
-namespace HCModule
-
-variable {P : CartanPair A₀ g₀} {V : Type w} [AddCommGroup V] [Module ℂ V] (X : HCModule P V)
+variable {P : CartanPair A₀ g₀} {V : Type w} [AddCommGroup V] [Module ℂ V] (X : HarishChandraAction P V)
 
 /-- A proper weakly good realization includes an irreducible Harish--Chandra
 module on the Levi and the identification of this very module `X` with the
@@ -199,11 +192,11 @@ private def HasProperRangeRealization
   ∃ (B : Type a) (hB : CommRing B) (hHopf : @HopfAlgebra ℂ B _ hB.toSemiring),
     letI := hB
     letI := hHopf
-    ∃ (Q : ProperThetaStableParabolic P B) (Z : PairModule.{w} Q.leviPair)
+    ∃ (Q : ProperThetaStableParabolic P B) (Z : GKModule.{w} Q.leviPair)
       (lam : Module.Dual ℂ Q.C.h),
       Z.IsHarishChandra ∧ Z.IsIrreducible ∧ Q.HasLeviInfinitesimalCharacter Z lam ∧
       inRange (Q.shiftedPairing lam) ∧
-      Q.IsCohomologicallyInduced Q.degree Z X.toPairModule
+      Q.IsCohomologicallyInduced Q.degree Z X.toGKModule
 
 /-- Weakly good range allows zero shifted coroot pairings. -/
 def HasProperWeaklyGoodRangeRealization : Prop :=
@@ -218,5 +211,5 @@ theorem HasProperGoodRangeRealization.weaklyGood
   obtain ⟨B, hB, hHopf, Q, Z, lam, hHC, hirr, hχ, hpos, hind⟩ := h
   exact ⟨B, hB, hHopf, Q, Z, lam, hHC, hirr, hχ, inWeaklyGoodRange_of_goodRange hpos, hind⟩
 
-end HCModule
+end HarishChandraAction
 end ClassicalFPP

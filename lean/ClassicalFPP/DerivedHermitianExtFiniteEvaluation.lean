@@ -16,7 +16,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory Opposite WithConv
-open ClassicalFPP.CompactHecke ClassicalFPP.RationalComodule ClassicalFPP.PairModule
+open ClassicalFPP.CompactHecke ClassicalFPP.RationalComodule ClassicalFPP.GKModule
 open scoped ComplexConjugate BigOperators TensorProduct
 
 namespace ClassicalFPP.PairHecke
@@ -34,18 +34,18 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g} (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  [EnoughProjectives (PairModule.{u} Q)] [HasExt.{u} (PairModule.{u} Q)]
+  [EnoughProjectives (GKModule.{u} Q)] [HasExt.{u} (GKModule.{u} Q)]
   (γP : PairConjugation P) (hC : AlgebraicPointsSeparate C)
   (γQ : PairConjugation Q) (hB : AlgebraicPointsSeparate B)
   (lC : WithConv (C →ₗ[ℂ] ℂ)) (hlC : IsLeftIntegral lC) (h₁C : lC (1 : C) = 1)
   (lB : WithConv (B →ₗ[ℂ] ℂ)) (hlB : IsLeftIntegral lB) (h₁B : lB (1 : B) = 1)
   (hLie : ∀ x, γP.lie x = γQ.lie x)
   (hCoord : ∀ c, r.coordinate (γP.coordinate.equiv c) = γQ.coordinate.equiv (r.coordinate c))
-  (X : PairModule.{u} Q) (R : ProjectiveResolution X) (n : ℕ)
-  (U : PairModule.{u} P) [Projective U] [FiniteDimensional ℂ U.V]
+  (X : GKModule.{u} Q) (R : ProjectiveResolution X) (n : ℕ)
+  (U : GKModule.{u} P) [Projective U] [FiniteDimensional ℂ U.V]
 
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] bernsteinFunctor
@@ -119,7 +119,7 @@ theorem inverseHermitianExtCocycleCoefficient_evaluation
 /-- Every actual closed standard cycle is evaluated by the same inverse
 Ext representative and its actual Hermitian transpose. -/
 theorem derivedHermitianExtEvaluation_inverse_cocycle :
-    letI : EnoughInjectives (PairModule.{u} Q) := enoughInjectives hQ
+    letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
     ∀ (θ : (MR).cycles n) (β : U ⟶ (KΓ).cycles n),
     β ≫ (KΓ).homologyπ n =
       (rec).symm (χ θ) ≫ (δ).hom.app (op X) ≫ (ires).hom →
@@ -127,7 +127,7 @@ theorem derivedHermitianExtEvaluation_inverse_cocycle :
     (evExt) (χ θ) v (linearMap (a).inv (linearMap ((J).homologyπ n) z)) =
       conj (restrictedHermitianEvaluation U γP hC hP
         (linearMap (test β) (linearMap ((J).iCycles n) z)) v) := by
-  letI : EnoughInjectives (PairModule.{u} Q) := enoughInjectives hQ
+  letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
   intro θ β hβ v z
   let f := (rec).symm (χ θ)
   let Φ : U ⟶ (HP).obj (op ((Ind).obj (R.complex.X n))) :=
@@ -163,7 +163,7 @@ attribute [local irreducible] inverseHermitianExtCocycleTest inverseHermitianExt
 
 variable (hfull : Function.Surjective P.inclusion)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
-  (V : PairModule.{u} P) [FiniteDimensional ℂ V.V]
+  (V : GKModule.{u} P) [FiniteDimensional ℂ V.V]
 
 local instance incomingExtRestrictedFinite : FiniteDimensional ℂ (restrictCompact r V).V :=
   inferInstanceAs (FiniteDimensional ℂ V.V)
@@ -179,7 +179,7 @@ local notation "DU" => Functor.obj (HP) (op U)
 original full-compact average and original coefficient morphism. Only the
 total standard term is required to be closed. -/
 theorem derivedHermitianExtEvaluation_incoming_sum :
-    letI : EnoughInjectives (PairModule.{u} Q) := enoughInjectives hQ
+    letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
     ∀ (θ : (MR).cycles n) (β : U ⟶ (KΓ).cycles n),
     β ≫ (KΓ).homologyπ n =
       (rec).symm (χ θ) ≫ (δ).hom.app (op X) ≫ (ires).hom →
@@ -198,7 +198,7 @@ theorem derivedHermitianExtEvaluation_incoming_sum :
           ((TensorProduct.comm ℂ (DU).V (Module.Dual ℂ V.V))
             (CompactHecke.averageAtTrivial D hD i₀
               (linearMap (coeff β) (x i) ⊗ₜ[ℂ] linearMap (dV).inv (φ i)))) v₀) u₀) := by
-  letI : EnoughInjectives (PairModule.{u} Q) := enoughInjectives hQ
+  letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
   intro θ β hβ ζ α s x φ hζ u₀ v₀
   let ev : (V ⟶ (J).X n) →+ ℂ :=
     { toFun f := conj (restrictedHermitianEvaluation U γP hC hP

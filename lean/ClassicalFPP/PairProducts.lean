@@ -10,14 +10,14 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
 
 variable {A g : Type*} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair A g} (X Y : PairModule.{u} P)
+  {P : PairCoordinates A g} (X Y : GKModule.{u} P)
 
 private def productAction : g →ₗ⁅ℂ⁆ Module.End ℂ (X.V × Y.V) where
   toFun a := (X.action a).prodMap (Y.action a)
@@ -42,43 +42,43 @@ local notation "ι₁" => RationalComodule.productFst X.coaction Y.coaction
 local notation "ι₂" => RationalComodule.productSnd X.coaction Y.coaction
 
 /-- The direct product of two representations of the same pair. -/
-def productPair : PairModule.{u} P where
+def productPair : GKModule.{u} P where
   V := ModuleCat.of ℂ (X.V × Y.V)
   action := productAction X Y
   coaction := ρprod
-  differential := by
-    let _ := X.coaction
-    let _ := Y.coaction
-    let _ := ρprod
-    intro D
-    apply LinearMap.ext
-    intro v
-    apply Prod.ext
-    · change X.action (P.inclusion D) v.1 = _
-      rw [X.differential]
-      exact RationalComodule.differential_natural D ι₁ v
-    · change Y.action (P.inclusion D) v.2 = _
-      rw [Y.differential]
-      exact RationalComodule.differential_natural D ι₂ v
-  covariance := by
-    let _ := P.adjoint
-    let _ := X.coaction
-    let _ := Y.coaction
-    let _ := ρprod
-    let _ := TauCeti.Comodule.tensor ℂ A g X.V
-    let _ := TauCeti.Comodule.tensor ℂ A g Y.V
-    let _ := TauCeti.Comodule.tensor ℂ A g (X.V × Y.V)
-    obtain ⟨f, hf⟩ := X.covariance
-    obtain ⟨h, hh⟩ := Y.covariance
-    let i := TauCeti.Comodule.Hom.id ℂ A g
-    refine ⟨RationalComodule.productLift X.coaction Y.coaction
-      (f.comp (TauCeti.Comodule.Hom.tensorMap i ι₁))
-      (h.comp (TauCeti.Comodule.Hom.tensorMap i ι₂)), ?_⟩
-    apply TensorProduct.ext'
-    intro a v
-    change (f.toLinearMap (a ⊗ₜ[ℂ] v.1), h.toLinearMap (a ⊗ₜ[ℂ] v.2)) = productAction X Y a v
-    rw [hf, hh]
-    rfl
+  compatible := by
+    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+    · let _ := X.coaction
+      let _ := Y.coaction
+      let _ := ρprod
+      intro D
+      apply LinearMap.ext
+      intro v
+      apply Prod.ext
+      · change X.action (P.inclusion D) v.1 = _
+        rw [X.differential]
+        exact RationalComodule.differential_natural D ι₁ v
+      · change Y.action (P.inclusion D) v.2 = _
+        rw [Y.differential]
+        exact RationalComodule.differential_natural D ι₂ v
+    · let _ := P.adjoint
+      let _ := X.coaction
+      let _ := Y.coaction
+      let _ := ρprod
+      let _ := TauCeti.Comodule.tensor ℂ A g X.V
+      let _ := TauCeti.Comodule.tensor ℂ A g Y.V
+      let _ := TauCeti.Comodule.tensor ℂ A g (X.V × Y.V)
+      obtain ⟨f, hf⟩ := X.covariance
+      obtain ⟨h, hh⟩ := Y.covariance
+      let i := TauCeti.Comodule.Hom.id ℂ A g
+      refine ⟨RationalComodule.productLift X.coaction Y.coaction
+        (f.comp (TauCeti.Comodule.Hom.tensorMap i ι₁))
+        (h.comp (TauCeti.Comodule.Hom.tensorMap i ι₂)), ?_⟩
+      apply TensorProduct.ext'
+      intro a v
+      change (f.toLinearMap (a ⊗ₜ[ℂ] v.1), h.toLinearMap (a ⊗ₜ[ℂ] v.2)) = productAction X Y a v
+      rw [hf, hh]
+      rfl
 
 abbrev productFst : productPair X Y ⟶ X := by
   let _ := X.coaction
@@ -90,7 +90,7 @@ abbrev productSnd : productPair X Y ⟶ Y := by
   let _ := ρprod
   exact ofMap (ι₂).toLinearMap ⟨fun _ _ ↦ rfl, (ι₂).map_coact.symm⟩
 
-def productLift {W : PairModule.{u} P} (f : W ⟶ X) (h : W ⟶ Y) : W ⟶ productPair X Y := by
+def productLift {W : GKModule.{u} P} (f : W ⟶ X) (h : W ⟶ Y) : W ⟶ productPair X Y := by
   let _ := W.coaction
   let _ := X.coaction
   let _ := Y.coaction
@@ -110,27 +110,27 @@ private def productPair_isLimit :
       exact Prod.ext (LinearMap.congr_fun (congrArg linearMap hf) v)
         (LinearMap.congr_fun (congrArg linearMap hh) v)
 
-instance : HasBinaryProducts (PairModule.{u} P) :=
-  letI : ∀ {X Y : PairModule.{u} P}, HasLimit (pair X Y) :=
+instance : HasBinaryProducts (GKModule.{u} P) :=
+  letI : ∀ {X Y : GKModule.{u} P}, HasLimit (pair X Y) :=
     fun {X Y} ↦ ⟨⟨_, productPair_isLimit X Y⟩⟩
-  hasBinaryProducts_of_hasLimit_pair (PairModule.{u} P)
+  hasBinaryProducts_of_hasLimit_pair (GKModule.{u} P)
 
-private def zeroPair : PairModule.{u} P where
+private def zeroPair : GKModule.{u} P where
   V := ModuleCat.of ℂ PUnit.{u + 1}
   action := 0
   coaction := TauCeti.Comodule.trivial (R := ℂ) (C := A) (M := PUnit.{u + 1})
-  differential := by
-    intro D
-    apply LinearMap.ext
-    intro v
-    exact Subsingleton.elim _ _
-  covariance := by
-    let _ := P.adjoint
-    let _ := TauCeti.Comodule.trivial (R := ℂ) (C := A) (M := PUnit.{u + 1})
-    let _ := TauCeti.Comodule.tensor ℂ A g PUnit.{u + 1}
-    exact ⟨0, LinearMap.ext fun _ ↦ Subsingleton.elim _ _⟩
+  compatible := by
+    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+    · intro D
+      apply LinearMap.ext
+      intro v
+      exact Subsingleton.elim _ _
+    · let _ := P.adjoint
+      let _ := TauCeti.Comodule.trivial (R := ℂ) (C := A) (M := PUnit.{u + 1})
+      let _ := TauCeti.Comodule.tensor ℂ A g PUnit.{u + 1}
+      exact ⟨0, LinearMap.ext fun _ ↦ Subsingleton.elim _ _⟩
 
-instance : HasZeroObject (PairModule.{u} P) where
+instance : HasZeroObject (GKModule.{u} P) where
   zero := ⟨zeroPair (P := P), by
     rw [IsZero.iff_id_eq_zero]
     apply hom_ext
@@ -139,9 +139,8 @@ instance : HasZeroObject (PairModule.{u} P) where
     change v = (0 : PUnit.{u + 1})
     exact @Subsingleton.elim PUnit.{u + 1} inferInstance v 0⟩
 
-/-- The category of algebraic pair modules is abelian. -/
-instance instAbelian : Abelian (PairModule.{u} P) where
+/-- The category of algebraic joint modules is abelian. -/
+instance instAbelian : Abelian (GKModule.{u} P) where
   has_finite_products := hasFiniteProducts_of_has_binary_and_terminal
 
-end ClassicalFPP.PairModule
-
+end ClassicalFPP.GKModule

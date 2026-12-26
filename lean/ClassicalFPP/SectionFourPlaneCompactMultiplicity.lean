@@ -1,5 +1,5 @@
 import ClassicalFPP.SectionFourPlaneMultiplicity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteDifferential
+import ClassicalFPP.RetainedSmoothLocallyFiniteDifferential
 
 /-! Multiplicity for the original compact-group intertwiners, obtained by
 differentiating their equivariance and using the reflection relation. -/

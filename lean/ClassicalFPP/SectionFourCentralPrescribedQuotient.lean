@@ -37,13 +37,13 @@ theorem centralOriginal_prescribed_quotient_of_srv43
     (h43 : (K).Theorem43QuotientStatement)
     (h23 : Theorem23Statement (P))
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HCModule (P) V)
+    (X : HarishChandraAction (P) V)
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible)
     (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)
     (hweight : (originalNativeCompactWeightData n).IsHighestWeight δ
       (ω (fun i ↦ (μ i : ℂ))))
-    (γ : PairModule (I).cartanPair)
+    (γ : GKModule (I).cartanPair)
     (hγ : OrdinaryInduction.IsFineAt γ ((G).lambda - (G).rhoU))
     (ν : Module.Dual ℂ (G).splitSpace)
     (hν : (I).IsDominant ν)
@@ -52,8 +52,8 @@ theorem centralOriginal_prescribed_quotient_of_srv43
         originalContentBottomLayerInput n μ hμ
           (central_signedContent_ne_zero s hpos μ hlen hform) X δ hX hlow hweight
       ∃ f : (I).data.innerPrincipal γ ν ⟶ (L.selectedLevi h23).inducing,
-        Function.Surjective (PairModule.linearMap f)) :
-    OrdinaryInduction.ComparisonData.IsPrescribedQuotient X.toPairModule
+        Function.Surjective (GKModule.linearMap f)) :
+    OrdinaryInduction.ComparisonData.IsPrescribedQuotient X.toGKModule
       ((I).data.ordinaryFrom
         (centralOriginalDiscreteCoefficient s hs hpos μ hμ hlen hform γ) ν) := by
   let L : BottomLayerInput (C) X :=

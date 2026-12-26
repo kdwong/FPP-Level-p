@@ -22,8 +22,8 @@ section Restriction
 
 variable {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : AlgebraicPair A g} {Q : AlgebraicPair B l}
-    (X X' : PairModule.{0} P) (Y Y' : PairModule.{0} Q)
+    {P : PairCoordinates A g} {Q : PairCoordinates B l}
+    (X X' : GKModule.{0} P) (Y Y' : GKModule.{0} Q)
     (i : WithConv (B →ₐ[ℂ] ℂ) →* WithConv (A →ₐ[ℂ] ℂ))
     (R : IntertwiningMap ((pointRepresentation X.coaction).comp i) (pointRepresentation Y.coaction))
     (R' : IntertwiningMap ((pointRepresentation X'.coaction).comp i) (pointRepresentation Y'.coaction))
@@ -85,36 +85,41 @@ variable (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxe
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : PairModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
 
 section Constancy
 
-local notation:max "T₀" t:arg v:arg => prescribedIntermediateLocalStandard (n := n) (m := m) (R := R) (j := j) (b := b) e d hd he S s href Z false t v
-local notation:max "S₀" t:arg v:arg =>
+local notation:max "T₀" a:arg t:arg v:arg => prescribedIntermediateLocalStandard (n := n) (m := m) (R := R) (j := j) (b := b) e d hd he S s href Z a t v
+local notation:max "S₀" a:arg t:arg v:arg =>
   prescribedComplementaryStandardModule (n := n) (m := m) (R := R) (j := j) (b := b)
-    e d hd he S s href Z t v (prescribedIntermediateSide e d S false)
-local notation:max "R₀" t:arg v:arg => prescribedIntermediateRestriction (n := n) (m := m) (R := R) (j := j) (b := b) e d hd he S s href Z false t v
-local notation:max "F₀" t:arg v:arg => prescribedIntermediateLocalShift (n := n) (m := m) (R := R) (j := j) (b := b) e d hd he S s href Z false t v
-local notation:max "E₀" t:arg v:arg => prescribedIntermediateAmbientShift (n := n) (m := m) (R := R) (j := j) (b := b) e d hd he S s href Z false t v
-local notation:max "evA" t:arg v:arg =>
-  prescribedIntermediateAmbientEvaluation e d hd he S s href Z false t v
-local notation:max "evL" t:arg v:arg =>
-  prescribedIntermediateLocalEvaluation e d hd he S s href Z false t v
+    e d hd he S s href Z t v (prescribedIntermediateSide e d S a)
+local notation:max "R₀" a:arg t:arg v:arg => prescribedIntermediateRestriction (n := n) (m := m) (R := R) (j := j) (b := b) e d hd he S s href Z a t v
+local notation:max "F₀" a:arg t:arg v:arg => prescribedIntermediateLocalShift (n := n) (m := m) (R := R) (j := j) (b := b) e d hd he S s href Z a t v
+local notation:max "E₀" a:arg t:arg v:arg => prescribedIntermediateAmbientShift (n := n) (m := m) (R := R) (j := j) (b := b) e d hd he S s href Z a t v
+local notation:max "evA" a:arg t:arg v:arg =>
+  prescribedIntermediateAmbientEvaluation e d hd he S s href Z a t v
+local notation:max "evL" a:arg t:arg v:arg =>
+  prescribedIntermediateLocalEvaluation e d hd he S s href Z a t v
 
 set_option maxHeartbeats 1000000 in
 /-- Restriction to the moving Levi commutes with the compact
 identifications induced by the common determinant twist. -/
+theorem prescribedIntermediateShift_restriction (side : Bool) (t : J → ℂ) (z : ℂ) :
+    RestrictionCommutes (S₀ side t 0) (S₀ side t z) (T₀ side t 0) (T₀ side t z)
+      (BialgHom.mapDomain (r c)) (R₀ side t 0) (R₀ side t z) (E₀ side t z) (F₀ side t z) :=
+  restrictionCommutes_of_evaluation (S₀ side t 0) (S₀ side t z) (T₀ side t 0) (T₀ side t z)
+    (BialgHom.mapDomain (r c)) (R₀ side t 0) (R₀ side t z) (E₀ side t z) (F₀ side t z)
+    (evA side t 0) (evA side t z) (evL side t 0) (evL side t z)
+    (prescribedIntermediateRestriction_evaluation e d hd he S s href Z side t 0)
+    (prescribedIntermediateRestriction_evaluation e d hd he S s href Z side t z)
+    (prescribedIntermediateAmbientShift_evaluation e d hd he S s href Z side t z)
+    (prescribedIntermediateLocalShift_evaluation e d hd he S s href Z side t z)
+    (prescribedIntermediateLocalEvaluation_separates e d hd he S s href Z side t z)
+
 theorem prescribedIntermediateSourceShift_restriction (t : J → ℂ) (z : ℂ) :
-    RestrictionCommutes (S₀ t 0) (S₀ t z) (T₀ t 0) (T₀ t z)
-      (BialgHom.mapDomain (r c)) (R₀ t 0) (R₀ t z) (E₀ t z) (F₀ t z) :=
-  restrictionCommutes_of_evaluation (S₀ t 0) (S₀ t z) (T₀ t 0) (T₀ t z)
-    (BialgHom.mapDomain (r c)) (R₀ t 0) (R₀ t z) (E₀ t z) (F₀ t z)
-    (evA t 0) (evA t z) (evL t 0) (evL t z)
-    (prescribedIntermediateRestriction_evaluation e d hd he S s href Z false t 0)
-    (prescribedIntermediateRestriction_evaluation e d hd he S s href Z false t z)
-    (prescribedIntermediateAmbientShift_evaluation e d hd he S s href Z false t z)
-    (prescribedIntermediateLocalShift_evaluation e d hd he S s href Z false t z)
-    (prescribedIntermediateLocalEvaluation_separates e d hd he S s href Z false t z)
+    RestrictionCommutes (S₀ false t 0) (S₀ false t z) (T₀ false t 0) (T₀ false t z)
+      (BialgHom.mapDomain (r c)) (R₀ false t 0) (R₀ false t z) (E₀ false t z) (F₀ false t z) :=
+  prescribedIntermediateShift_restriction e d hd he S s href Z false t z
 
 end Constancy
 

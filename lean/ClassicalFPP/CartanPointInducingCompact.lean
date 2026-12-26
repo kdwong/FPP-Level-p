@@ -20,11 +20,11 @@ theorem cartanPoint_fixedInducingCompact
     [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
     [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
     [CommRing B] [HopfAlgebra ℂ B]
-    (P : CartanPair A₀ g₀) {P₁ : AlgebraicPair B (ℂ ⊗[ℝ] g₀)}
-    (r : AlgebraicPair.CompactRestriction P.algebraicPair P₁)
+    (P : CartanPair A₀ g₀) {P₁ : PairCoordinates B (ℂ ⊗[ℝ] g₀)}
+    (r : PairCoordinates.CompactRestriction P.pairCoordinates P₁)
     (e : (ℂ ⊗[ℝ] g₀) ≃ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] g₀))
     (k : WithConv ((ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ)) (hB : AlgebraicPointsSeparate B)
-    (he : ∀ x, e x = atPoint k.ofConv P.algebraicPair.adjoint x)
+    (he : ∀ x, e x = atPoint k.ofConv P.pairCoordinates.adjoint x)
     (hk : ∀ p : B →ₐ[ℂ] ℂ, Commute k (toConv (p.comp r.coordinate.toAlgHom))) :
     OrdinaryInduction.SRV.FixedInducingCompact r e := by
   apply OrdinaryInduction.SRV.fixedInducingCompact_of_point r e k hB he _ hk
@@ -38,7 +38,7 @@ theorem cartanPoint_fixedInducingCompact
     (by intro p; simpa only [BialgHom.id_toAlgHom, AlgHom.comp_id] using (hk p).eq) t
   rw [coordinateTangentMap_id, LieHom.id_apply, ht] at hTan
   rw [r.inclusion_eq, LieHom.comp_apply]
-  have h := P.algebraicPair.inclusion_conjugateTangent P.preservesBracket P.adjoint_differential
+  have h := P.pairCoordinates.inclusion_conjugateTangent P.preservesBracket P.adjoint_differential
     (LieAlgebra.center_eq_bot (R := ℂ) (L := ℂ ⊗[ℝ] g₀)) k (r.tangent t)
   rw [h, ← hTan]
 
@@ -49,12 +49,12 @@ theorem cartanInvolution_fixedInducingCompact
     [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
     [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
     [CommRing B] [HopfAlgebra ℂ B]
-    (P : CartanPair A₀ g₀) {P₁ : AlgebraicPair B (ℂ ⊗[ℝ] g₀)}
-    (r : AlgebraicPair.CompactRestriction P.algebraicPair P₁)
+    (P : CartanPair A₀ g₀) {P₁ : PairCoordinates B (ℂ ⊗[ℝ] g₀)}
+    (r : PairCoordinates.CompactRestriction P.pairCoordinates P₁)
     (k : WithConv ((ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ))
     (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
     (hk : ∀ q, k * q = q * k)
-    (he : ∀ x, atPoint k.ofConv P.algebraicPair.adjoint x = complexificationLieEquiv P.theta x) :
+    (he : ∀ x, atPoint k.ofConv P.pairCoordinates.adjoint x = complexificationLieEquiv P.theta x) :
     OrdinaryInduction.SRV.FixedInducingCompact r (complexificationLieEquiv P.theta) := by
   let e := complexificationLieEquiv P.theta
   refine ⟨?_, ?_⟩
@@ -64,8 +64,8 @@ theorem cartanInvolution_fixedInducingCompact
       apply (congrArg (fun a : LieSubalgebra ℂ (ℂ ⊗[ℝ] g₀) ↦ P₁.inclusion t ∈ a) hrange).mp
       exact ⟨r.tangent t, (DFunLike.congr_fun r.inclusion_eq t).symm⟩
     exact P.complexificationTheta_fixed hx
-  · have hc := centralPoint_colinear hA k hk P.algebraicPair.adjoint
-    have hmap : atPoint k.ofConv P.algebraicPair.adjoint = e.toLinearEquiv.toLinearMap :=
+  · have hc := centralPoint_colinear hA k hk P.pairCoordinates.adjoint
+    have hmap : atPoint k.ofConv P.pairCoordinates.adjoint = e.toLinearEquiv.toLinearMap :=
       LinearMap.ext he
     rw [hmap] at hc
     let f := r.coordinate.toCoalgHom.toLinearMap

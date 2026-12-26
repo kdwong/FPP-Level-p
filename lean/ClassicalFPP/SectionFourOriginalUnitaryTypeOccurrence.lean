@@ -97,7 +97,7 @@ local notation "η" => (fun i : Fin r ↦ originalNativeCompactWeightCoordinates
 type gives an occurring actual original compact Levi type with the
 exact prescribed twisted highest weight. -/
 theorem originalUnitary_type_occurrence
-    (Y : PairModule.{0} (P₁)) (W : PairModule.{0} (P₂))
+    (Y : GKModule.{0} (P₁)) (W : GKModule.{0} (P₂))
     {Z : Type} [AddCommGroup Z] [Module ℂ Z]
     (ρ : RationalRepresentation (compactLeviCoordinateAlgebra n c) Z)
     (E : letI := productRationalTensor Y.coaction W.coaction

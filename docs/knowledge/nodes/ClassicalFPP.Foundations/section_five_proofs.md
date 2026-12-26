@@ -233,6 +233,9 @@ lean:
   - ClassicalFPP.HighestWeightMultiplicity
   - ClassicalFPP.SectionFiveDeformation
   - ClassicalFPP.SectionFiveGap
+  - ClassicalFPP.SectionFiveQuaternionicCompactLeviEvaluation
+  - ClassicalFPP.SectionFiveQuaternionicCompactProductLeviEvaluation
+  - ClassicalFPP.SectionFourPlaneFiberSpectrum
   declarations:
   - ClassicalFPP.realPart_le_of_nonnegative_lowering_weights
   - ClassicalFPP.tensor_sum_eigenvalue_realPart_le
@@ -691,10 +694,10 @@ lean:
   - ClassicalFPP.SectionFive.quaternionicSiegelComplexification_conjugation
   - ClassicalFPP.SectionFive.quaternionicSiegelMatrixCoordinates
   - ClassicalFPP.SectionFive.originalQuaternionicSiegelPair
-  - ClassicalFPP.SectionFive.quaternionicSiegelDefiningPairModule
-  - ClassicalFPP.SectionFive.quaternionicSiegelDefiningPairModule_finite
-  - ClassicalFPP.SectionFive.quaternionicSiegelDefiningPairModule_action
-  - ClassicalFPP.SectionFive.quaternionicSiegelDefiningPairModule_compact
+  - ClassicalFPP.SectionFive.quaternionicSiegelDefiningGKModule
+  - ClassicalFPP.SectionFive.quaternionicSiegelDefiningGKModule_finite
+  - ClassicalFPP.SectionFive.quaternionicSiegelDefiningGKModule_action
+  - ClassicalFPP.SectionFive.quaternionicSiegelDefiningGKModule_compact
   - ClassicalFPP.SectionFive.quaternionicSiegelDeterminantCharacter
   - ClassicalFPP.SectionFive.quaternionicSiegelDeterminantCharacter_differential
   - ClassicalFPP.SectionFive.quaternionicSiegelDeterminantCharacter_point

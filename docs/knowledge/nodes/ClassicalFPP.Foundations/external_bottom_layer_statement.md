@@ -54,4 +54,4 @@ The full parabolic has $S=0$, $Z=X$, and identical types and forms.
 1. Map the compact Cartan into the full Cartan and into the compact Levi. Use the weight of $\det(\mathfrak u\cap\mathfrak p)$ for the compact shift.
 2. Intersect the range of the compact bottom-layer map with the selected submodule and pass to the quotient.
 
-**Scope.** The proposition is stated for semisimple ambient algebraic Cartan pairs with compatible Cartan and parabolic data and connected compact groups. The Levi subgroups may be reductive. Its proof is outstanding. [Salamanca-Riba–Vogan, Propositions 2.8, 2.12 and Theorem 2.13](https://annals.math.princeton.edu/articles/13040).
+**Scope.** The proposition is stated for semisimple ambient algebraic Cartan pairs with compatible Cartan and parabolic data and connected compact groups. The Levi subgroups may be reductive. The proof is given in [Theorem 2.3](../../paper/02.md#result-2-3). [Salamanca-Riba–Vogan, Propositions 2.8, 2.12 and Theorem 2.13](https://annals.math.princeton.edu/articles/13040).

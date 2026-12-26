@@ -380,7 +380,7 @@ local notation "L" => lemma47SplitLeviPair x
 
 variable {B : Type} [Fintype B] (c : B → ℝ) (hc : ∀ b, 0 < c b) (he : Function.Injective c)
   (t : B → ℂ) (i₀ : B) (hi₀ : c i₀ = a)
-  (Z : PairModule.{0} (lemma47SplitLeviPair x))
+  (Z : GKModule.{0} (lemma47SplitLeviPair x))
   (ρ : LieAlgebra.Symplectic.sp {b : I // b ≠ i} ℂ →ₗ⁅ℂ⁆ Module.End ℂ Z.V)
 
 local notation "χ" => (lemma47SplitDeterminantParameters x c t).pullbackAlong

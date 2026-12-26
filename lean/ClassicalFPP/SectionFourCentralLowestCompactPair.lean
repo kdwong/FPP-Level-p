@@ -1,4 +1,4 @@
-import ClassicalFPP.CompactLeviRationalPairModule
+import ClassicalFPP.CompactLeviRationalGKModule
 import ClassicalFPP.SectionFourCentralLowestCommonTangent
 import ClassicalFPP.SectionFourPairCoordinateTransport
 import ClassicalFPP.SectionFourCentralOrdinaryCommonSubspaces
@@ -48,11 +48,11 @@ private local instance : (G).cartan.IsCartanSubalgebra := (G).isCartan
 /-- The actual compact Levi tangent algebra under the entire common
 compact stabilizer, including disconnected components. -/
 def centralOriginalLowestCompactPair :
-    AlgebraicPair T ((R).compactLeviTangent hK) :=
+    PairCoordinates T ((R).compactLeviTangent hK) :=
   coordinateRestrictedPair (Q) (q)
 
 def centralOriginalLowestCompactRestriction :
-    AlgebraicPair.CompactRestriction (Q)
+    PairCoordinates.CompactRestriction (Q)
       (centralOriginalLowestCompactPair s hs hpos μ hμ hlen hform) :=
   coordinatePairRestriction (Q) (q)
 
@@ -191,8 +191,8 @@ theorem centralOriginalLowestCompactLie_adjoint :
 representation of the full common compact stabilizer. -/
 def centralOriginalLowestTypeRestricted
     (τ : LeviCompactType B) :
-    PairModule (centralOriginalLowestCompactPair s hs hpos μ hμ hlen hform) :=
-  PairModule.restrictCompact
+    GKModule (centralOriginalLowestCompactPair s hs hpos μ hμ hlen hform) :=
+  GKModule.restrictCompact
     (centralOriginalLowestCompactRestriction s hs hpos μ hμ hlen hform)
     ((R).compactLeviRationalModule hK hB
       (originalCompactLeviAmbient_inclusion_injective n (signedContent μ))

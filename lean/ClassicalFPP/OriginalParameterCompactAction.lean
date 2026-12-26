@@ -1,6 +1,7 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalParabolicCompactLieAction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedParabolicCompactCompatibility
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.HalfModularCharacter
+import SharedGK.SmoothRestriction
+import ClassicalFPP.RetainedOriginalParabolicCompactLieAction
+import ClassicalFPP.RetainedNormalizedParabolicCompactCompatibility
+import ClassicalFPP.RetainedHalfModularCharacter
 import ClassicalFPP.ParabolicParameterCharacters
 
 noncomputable section
@@ -69,7 +70,7 @@ theorem exists_parameterCompactLieAction
     (k : M →* L) (i : ↥(P ⊓ K) →* M) (hi : ContMDiff (Chart EC) (Chart EM) ∞ i)
     (hcomm : p.comp (inclusionP P K) = k.comp i)
     (ρ : Representation ℂ M V) (σ : (ℂ ⊗[ℝ] 𝔏[EL,L]) →ₗ⁅ℂ⁆ Module.End ℂ V)
-    (h : IsHarishChandraModule (IG := Chart EL) (IK := Chart EM) k ρ σ)
+    (h : SmoothCompactCompatibility (IG := Chart EL) (IK := Chart EM) k ρ σ)
     {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
     (logA : P →* Multiplicative A)
     (hlog : ContMDiff (Chart EP) (Chart A) ∞ (fun x ↦ (logA x).toAdd))

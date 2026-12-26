@@ -38,7 +38,7 @@ The identification is characterized by preserving evaluation at the identity. -/
 theorem outer_exists_compactRealization
     (hA : ClassicalFPP.RationalComodule.AlgebraicPointsSeparate A)
     (hspan : (p).toSubmodule ⊔ P.k.toSubmodule = ⊤)
-    (Z : PairModule.{u} J.leviPair) (ν₀ : νSpace) :
+    (Z : GKModule.{u} J.leviPair) (ν₀ : νSpace) :
     let X (ν : νSpace) := J.data.ordinaryFrom Z ν
     let e (ν : νSpace) := (N).parameterEvaluation P.preservesBracket (J.data.outerSplit.character ν) Z
     ∃ E : ∀ ν : νSpace, (X ν₀).V ≃ₗ[ℂ] (X ν).V,

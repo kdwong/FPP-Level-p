@@ -3,7 +3,7 @@ import ClassicalFPP.CompletedRestrictionTensor
 import ClassicalFPP.PairFiniteDualRestriction
 
 noncomputable section
-open CategoryTheory ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open CategoryTheory ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.PairHecke
@@ -17,14 +17,14 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C]
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
-  (X : PairModule.{u} P)
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+  (X : GKModule.{u} P)
 
 local instance ordinaryCompletedTensorFinite : FiniteDimensional ℂ (restrictCompact r T).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
@@ -59,7 +59,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem ordinaryRestrictionToCompleted_tensor :
     η (Y) ≫ (e).hom =
       (restrictCompactTensorDualIso r hC hB T).hom.app X ≫ (G₀).map (η X) := by
-  apply PairModule.hom_ext
+  apply GKModule.hom_ext
   apply TensorProduct.ext'
   intro x φ
   exact completedRestrictionTensorForward_regular D hD hDfin S hS hSfin r hP hQ

@@ -1,4 +1,4 @@
-import ClassicalFPP.RationalCompactPairModule
+import ClassicalFPP.RationalCompactGKModule
 import ClassicalFPP.ConnectedLieSubspaces
 import ClassicalFPP.MatrixHighestGrading
 import ClassicalFPP.SectionFourOriginalMatrixHighest
@@ -30,7 +30,7 @@ variable (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] compactSymplecticCoordinate
 local notation "P" => originalSymplecticCartanPair (n + 1)
 local notation "A" => ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra (n + 1)
 local notation "F" => originalNativeCompactLieEquiv (n + 1)
-local notation "T" => (P).compactTypePairModule hA δ
+local notation "T" => (P).compactTypeGKModule hA δ
 local notation "M" => Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ
 local notation "ρ" => originalCompactMatrixAction (n + 1) δ.action
 local notation "aK" => (P).compactRationalAction δ.action
@@ -59,7 +59,7 @@ theorem originalCompactType_matrixLieIrreducible_algebraic
   letI := LieModule.compLieHom (Fin δ.dim → ℂ) a
   letI : LieModule.IsIrreducible ℂ (P).k (Fin δ.dim → ℂ) :=
     (P).compactType_lieIrreducible_of_connected hA (T) hconn
-      ((P).compactTypePairModule_irreducible hA δ)
+      ((P).compactTypeGKModule_irreducible hA δ)
   let b : (M) →ₗ⁅ℂ⁆ Module.End ℂ (Fin δ.dim → ℂ) := (ρ)
   letI := LieRingModule.compLieHom (Fin δ.dim → ℂ) b
   letI := LieModule.compLieHom (Fin δ.dim → ℂ) b

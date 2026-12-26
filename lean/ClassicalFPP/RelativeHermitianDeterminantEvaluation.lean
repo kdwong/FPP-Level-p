@@ -7,7 +7,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
-open CategoryTheory ClassicalFPP.RationalComodule ClassicalFPP.PairModule
+open CategoryTheory ClassicalFPP.RationalComodule ClassicalFPP.GKModule
 open Langlands.RealCoveringGroups
 open scoped TensorProduct ComplexConjugate
 
@@ -21,7 +21,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp H.incl.toLinearMap)
@@ -31,13 +31,13 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       TauCeti.Comodule.coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
   (hQ : Function.Surjective Q.inclusion) (hred : IsLinearlyReductive.{u} B)
-  (γ : PairConjugation P) (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
-  (X : PairModule.{u} P)
+  (γ : PairConjugation P) (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+  (X : GKModule.{u} P)
 
 local notation "DX" => restrictedHermitianDual X γ hB hP
 local notation "Y" => Functor.obj (tensorRight (finiteDualModule hB T) hB) (DX)
 local notation "L" => relativePairCochainComplex H P Q hP hi hB hinc hder (Y) hQ
-local notation "Z" => relativeExteriorPairModule H P Q hP hi hB hinc hder
+local notation "Z" => relativeExteriorGKModule H P Q hP hi hB hinc hder
 local notation "κ" => relativePairTensorCochainIso H P Q hP hi hB hinc hder hQ hred T (DX)
 local notation "τ" => relativeTensorHermitianCochainIso H P Q hP hi hB hinc hder hQ γ T X
 
@@ -96,4 +96,3 @@ theorem relativeHermitianTranspose_duality_projection_eval {j k : ℕ} (h : j + 
     (tensorDualEval hB T (DX) w t) x)) hp)
 
 end ClassicalFPP.LieCochain
-

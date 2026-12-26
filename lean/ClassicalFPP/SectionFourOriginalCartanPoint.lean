@@ -61,7 +61,7 @@ private theorem originalCartanCompactPoint_inv_matrix :
 /-- Conjugation by the compact point is the original complexified
 Cartan involution. -/
 theorem originalCartanCompactPoint_adjoint (X : g) :
-    atPoint (originalCartanCompactPoint n).ofConv (P).algebraicPair.adjoint X =
+    atPoint (originalCartanCompactPoint n).ofConv (P).pairCoordinates.adjoint X =
       complexificationLieEquiv (P).theta X := by
   apply (symplecticComplexification (I := Fin n)).injective
   apply Subtype.ext

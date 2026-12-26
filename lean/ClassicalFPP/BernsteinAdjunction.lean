@@ -20,12 +20,12 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g} (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
 
 local notation "ℋ" => algebra D hD hDfin P hP
-local notation "IndObj" => bernsteinPairModule D hD hDfin S hS hSfin r hP hQ
+local notation "IndObj" => bernsteinGKModule D hD hDfin S hS hSfin r hP hQ
 local notation "ResObj" => completedRestriction D hD hDfin S hS hSfin r hP hQ
 local notation "IndMap" => bernsteinMap D hD hDfin S hS hSfin r hP hQ
 
@@ -36,32 +36,32 @@ private def heckeHomEquiv {A I l : Type u} [CommRing A] [HopfAlgebra ℂ A] [Dec
     (T : I → TauCeti.Subcoalgebra ℂ A)
     (hT : DirectSum.IsInternal (fun i ↦ (T i).toSubmodule))
     (hTfin : ∀ i, FiniteDimensional ℂ (T i).toSubmodule)
-    {J : AlgebraicPair A l} (hJ : EnvelopingCoaction.PreservesBracket J.adjoint)
-    (X Y : PairModule.{u} J)
+    {J : PairCoordinates A l} (hJ : EnvelopingCoaction.PreservesBracket J.adjoint)
+    (X Y : GKModule.{u} J)
     (a : algebra T hT hTfin J hJ →ₙₐ[ℂ] Module.End ℂ X.V)
     (b : algebra T hT hTfin J hJ →ₙₐ[ℂ] Module.End ℂ Y.V)
     (ha : action T hT hTfin hJ X = a) (hb : action T hT hTfin hJ Y = b) :
     (X ⟶ Y) ≃ BalancedTensor.intertwiners a b where
-  toFun f := ⟨PairModule.linearMap f, by
+  toFun f := ⟨GKModule.linearMap f, by
     rw [← ha, ← hb]
-    exact (action_intertwines_iff T hT hTfin hJ (X := X) (Y := Y) (PairModule.linearMap f)).mpr
-      (PairModule.morphism_intertwines f)⟩
-  invFun f := PairModule.ofMap f.1 ((action_intertwines_iff T hT hTfin hJ (X := X) (Y := Y) f.1).mp
+    exact (action_intertwines_iff T hT hTfin hJ (X := X) (Y := Y) (GKModule.linearMap f)).mpr
+      (GKModule.morphism_intertwines f)⟩
+  invFun f := GKModule.ofMap f.1 ((action_intertwines_iff T hT hTfin hJ (X := X) (Y := Y) f.1).mp
     (by intro k x; rw [ha, hb]; exact f.2 k x))
   left_inv _ := rfl
   right_inv _ := rfl
 
 attribute [local irreducible] action bernsteinAction completedRestrictionAction
 
-private theorem bernstein_recoveredAction (X : PairModule.{u} Q) :
+private theorem bernstein_recoveredAction (X : GKModule.{u} Q) :
     action D hD hDfin hP (IndObj X) = bernsteinAction D hD hDfin S hS hSfin r hP hQ X :=
-  recoverPairModule_action
+  recoverGKModule_action
     (V := bernsteinCarrier D hD hDfin S hS hSfin r hP hQ X) D hD hDfin hP _
     (bernstein_localUnit D hD hDfin S hS hSfin r hP hQ X)
 
 set_option maxHeartbeats 550000 in
-/-- The adjunction bijection on maps of algebraic pair modules. -/
-def bernsteinCompletedHomEquiv (X : PairModule.{u} Q) (Y : PairModule.{u} P) :
+/-- The adjunction bijection on maps of algebraic joint modules. -/
+def bernsteinCompletedHomEquiv (X : GKModule.{u} Q) (Y : GKModule.{u} P) :
     (IndObj X ⟶ Y) ≃ (X ⟶ ResObj Y) := by
   let outward := heckeHomEquiv D hD hDfin hP (IndObj X) Y _ _
     (bernstein_recoveredAction D hD hDfin S hS hSfin r hP hQ X) rfl
@@ -74,38 +74,38 @@ def bernsteinCompletedHomEquiv (X : PairModule.{u} Q) (Y : PairModule.{u} P) :
 local notation "adjHom" => bernsteinCompletedHomEquiv D hD hDfin S hS hSfin r hP hQ
 
 set_option maxHeartbeats 650000 in
-theorem bernsteinCompletedHomEquiv_apply (X : PairModule.{u} Q) (Y : PairModule.{u} P)
+theorem bernsteinCompletedHomEquiv_apply (X : GKModule.{u} Q) (Y : GKModule.{u} P)
     (F : IndObj X ⟶ Y) (x : X.V) (k : ℋ) :
-    (((PairModule.linearMap (adjHom X Y F)) x).1).1 k =
-      PairModule.linearMap F (bernsteinTmul D hD hDfin S hS hSfin r hP hQ X k x) := by
+    (((GKModule.linearMap (adjHom X Y F)) x).1).1 k =
+      GKModule.linearMap F (bernsteinTmul D hD hDfin S hS hSfin r hP hQ X k x) := by
   let E := heckeHomEquiv D hD hDfin hP (IndObj X) Y _ _
     (bernstein_recoveredAction D hD hDfin S hS hSfin r hP hQ X) rfl
   exact bernsteinCompletedHeckeHomEquiv_apply D hD hDfin S hS hSfin r hP hQ Y X (E F) x k
 
 attribute [local irreducible] bernsteinCompletedHomEquiv
 
-private theorem bernsteinCompletedHomEquiv_natural (X' X : PairModule.{u} Q) (Y : PairModule.{u} P)
+private theorem bernsteinCompletedHomEquiv_natural (X' X : GKModule.{u} Q) (Y : GKModule.{u} P)
     (f : X' ⟶ X) (k : IndObj X ⟶ Y) :
     adjHom X' Y ((Ind).map f ≫ k) = f ≫ adjHom X Y k := by
-  apply PairModule.hom_ext
+  apply GKModule.hom_ext
   apply LinearMap.ext
   intro x
   apply Subtype.ext
   apply Subtype.ext
   apply LinearMap.ext
   intro a
-  change ((PairModule.linearMap (adjHom X' Y ((Ind).map f ≫ k)) x).1).1 a =
-    ((PairModule.linearMap (adjHom X Y k) (PairModule.linearMap f x)).1).1 a
+  change ((GKModule.linearMap (adjHom X' Y ((Ind).map f ≫ k)) x).1).1 a =
+    ((GKModule.linearMap (adjHom X Y k) (GKModule.linearMap f x)).1).1 a
   have h₁ := bernsteinCompletedHomEquiv_apply D hD hDfin S hS hSfin r hP hQ
     X' Y ((Ind).map f ≫ k) x a
   have h₂ := bernsteinCompletedHomEquiv_apply D hD hDfin S hS hSfin r hP hQ
-    X Y k (PairModule.linearMap f x) a
+    X Y k (GKModule.linearMap f x) a
   have h := bernsteinMap_tmul D hD hDfin S hS hSfin r hP hQ X'
-    (PairModule.linearMap f) (PairModule.morphism_intertwines f) a x
-  exact h₁.trans ((congrArg (PairModule.linearMap k) h).trans h₂.symm)
+    (GKModule.linearMap f) (GKModule.morphism_intertwines f) a x
+  exact h₁.trans ((congrArg (GKModule.linearMap k) h).trans h₂.symm)
 
-/-- Completed restriction is a functor on algebraic pair modules. -/
-def completedRestrictionFunctor : PairModule.{u} P ⥤ PairModule.{u} Q :=
+/-- Completed restriction is a functor on algebraic joint modules. -/
+def completedRestrictionFunctor : GKModule.{u} P ⥤ GKModule.{u} Q :=
   Adjunction.rightAdjointOfEquiv (F := Ind) (G_obj := ResObj) adjHom
     (bernsteinCompletedHomEquiv_natural D hD hDfin S hS hSfin r hP hQ)
 
@@ -122,31 +122,30 @@ private theorem adjunctionOfEquivRight_homEquiv_eq
   Adjunction.mkOfHomEquiv_homEquiv _
 
 set_option maxHeartbeats 500000 in
-theorem bernsteinCompletedAdjunction_homEquiv_apply (X : PairModule.{u} Q) (Y : PairModule.{u} P)
+theorem bernsteinCompletedAdjunction_homEquiv_apply (X : GKModule.{u} Q) (Y : GKModule.{u} P)
     (F : IndObj X ⟶ Y) (x : X.V) (k : ℋ) :
-    (((PairModule.linearMap ((bernsteinCompletedAdjunction D hD hDfin S hS hSfin r hP hQ).homEquiv
-      X Y F)) x).val).val k = PairModule.linearMap F (bernsteinTmul D hD hDfin S hS hSfin r hP hQ X k x) := by
+    (((GKModule.linearMap ((bernsteinCompletedAdjunction D hD hDfin S hS hSfin r hP hQ).homEquiv
+      X Y F)) x).val).val k = GKModule.linearMap F (bernsteinTmul D hD hDfin S hS hSfin r hP hQ X k x) := by
   have h : (bernsteinCompletedAdjunction D hD hDfin S hS hSfin r hP hQ).homEquiv = adjHom :=
     adjunctionOfEquivRight_homEquiv_eq (F := Ind) (G := ResObj) adjHom
       (bernsteinCompletedHomEquiv_natural D hD hDfin S hS hSfin r hP hQ)
-  have he := congrArg (fun E ↦ (((PairModule.linearMap (E X Y F)) x).val).val k) h
+  have he := congrArg (fun E ↦ (((GKModule.linearMap (E X Y F)) x).val).val k) h
   exact he.trans (bernsteinCompletedHomEquiv_apply D hD hDfin S hS hSfin r hP hQ X Y F x k)
 
 
 /-- Completed restriction sends a regular-module homomorphism to its postcomposition
 with the given pair homomorphism. -/
-theorem completedRestrictionFunctor_map_apply {Y Y' : PairModule.{u} P} (g : Y ⟶ Y')
+theorem completedRestrictionFunctor_map_apply {Y Y' : GKModule.{u} P} (g : Y ⟶ Y')
     (x : (ResObj Y).V) (k : ℋ) :
-    ((PairModule.linearMap ((completedRestrictionFunctor D hD hDfin S hS hSfin r hP hQ).map g) x).val).val k =
-      PairModule.linearMap g (x.val.val k) := by
+    ((GKModule.linearMap ((completedRestrictionFunctor D hD hDfin S hS hSfin r hP hQ).map g) x).val).val k =
+      GKModule.linearMap g (x.val.val k) := by
   let f := (adjHom (ResObj Y) Y).symm (𝟙 (ResObj Y))
   have h₁ := bernsteinCompletedHomEquiv_apply D hD hDfin S hS hSfin r hP hQ (ResObj Y) Y f x k
   have h₂ := bernsteinCompletedHomEquiv_apply D hD hDfin S hS hSfin r hP hQ (ResObj Y) Y' (f ≫ g) x k
   have hf : adjHom (ResObj Y) Y f = 𝟙 (ResObj Y) := (adjHom (ResObj Y) Y).apply_symm_apply _
-  have hk : PairModule.linearMap f (bernsteinTmul D hD hDfin S hS hSfin r hP hQ (ResObj Y) k x) =
+  have hk : GKModule.linearMap f (bernsteinTmul D hD hDfin S hS hSfin r hP hQ (ResObj Y) k x) =
       x.val.val k :=
-    h₁.symm.trans (congrArg (fun a : ResObj Y ⟶ ResObj Y ↦ ((PairModule.linearMap a x).val).val k) hf)
-  exact h₂.trans (congrArg (PairModule.linearMap g) hk)
+    h₁.symm.trans (congrArg (fun a : ResObj Y ⟶ ResObj Y ↦ ((GKModule.linearMap a x).val).val k) hf)
+  exact h₂.trans (congrArg (GKModule.linearMap g) hk)
 
 end ClassicalFPP.PairHecke
-

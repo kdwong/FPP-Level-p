@@ -36,7 +36,7 @@ local notation "I" => LinearLeviPlaneIndices F
 matrices, and a bijection on points over EVERY real coefficient algebra.
 It therefore specifies the full compact algebraic group, including
 components, rather than only its tangent algebra or complex points. -/
-structure LinearLeviCoordinates (P : AlgebraicPair B g) where
+structure LinearLeviCoordinates (P : PairCoordinates B g) where
   dimensions : ∀ q, Fintype.card (F q) = 1 ∨ Fintype.card (F q) = 2
   planeIndex : ∀ q : I, Fin 2 ≃ F q.val
   lieEquiv : g ≃ₗ⁅ℂ⁆ L
@@ -67,7 +67,7 @@ namespace LinearLeviCoordinates
 
 /-- The genuine traceless projection on a paired general linear factor,
 in the ordered real frame used by the established discrete plane. -/
-def plane (R : AlgebraicPair (ℂ ⊗[ℝ] O) g)
+def plane (R : PairCoordinates (ℂ ⊗[ℝ] O) g)
     (C : LinearLeviCoordinates (O := O) F R) (q : I) : g →ₗ⁅ℂ⁆ planeLie :=
   let e : Fin 2 ≃ F q.val := C.planeIndex q
   let ev : L →ₗ⁅ℂ⁆ Matrix (F q.val) (F q.val) ℂ :=
@@ -80,7 +80,7 @@ def plane (R : AlgebraicPair (ℂ ⊗[ℝ] O) g)
       (ev.comp C.lieEquiv.toLieHom))
 
 /-- The positive compact Cartan coefficient on a paired factor. -/
-def compactParameter (R : AlgebraicPair (ℂ ⊗[ℝ] O) g)
+def compactParameter (R : PairCoordinates (ℂ ⊗[ℝ] O) g)
     (C : LinearLeviCoordinates (O := O) F R) (q : I) : g →ₗ[ℂ] ℂ :=
   ((LinearMap.proj 0).comp ((LinearMap.proj 0).comp planeIsotropicLieMatrix)).comp
     (plane F R C q).toLinearMap

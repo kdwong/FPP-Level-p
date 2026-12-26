@@ -13,15 +13,15 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-harishchandraforms
-    locator: line 93, ClassicalFPP.HCModule.InvariantHermitianForm.isotypic_nondegenerate
+    locator: line 93, ClassicalFPP.HarishChandraAction.InvariantHermitianForm.isotypic_nondegenerate
 lean:
   repository: fpp
   modules:
   - ClassicalFPP.HarishChandraForms
   declarations:
-  - ClassicalFPP.HCModule.InvariantHermitianForm.invariant_separatingLeft_of_irreducible
-  - ClassicalFPP.HCModule.InvariantHermitianForm.nondegenerate_of_irreducible
-  - ClassicalFPP.HCModule.InvariantHermitianForm.isotypic_nondegenerate
+  - ClassicalFPP.HarishChandraAction.InvariantHermitianForm.invariant_separatingLeft_of_irreducible
+  - ClassicalFPP.HarishChandraAction.InvariantHermitianForm.nondegenerate_of_irreducible
+  - ClassicalFPP.HarishChandraAction.InvariantHermitianForm.isotypic_nondegenerate
 verification:
   statement: accepted
   proof: accepted

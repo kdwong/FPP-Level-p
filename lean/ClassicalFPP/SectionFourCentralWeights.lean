@@ -13,9 +13,9 @@ attribute [local instance] LieRing.ofAssociativeRing
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g}
+  {P : PairCoordinates B g}
 
-private theorem simple_type_map_injective (τ : LeviCompactType B) (X : PairModule.{u} P) :
+private theorem simple_type_map_injective (τ : LeviCompactType B) (X : GKModule.{u} P) :
     letI := τ.action
     letI := X.coaction
     ∀ f : Hom ℂ B (Fin τ.dim → ℂ) X.V, f.toLinearMap ≠ 0 → Function.Injective f.toLinearMap := by
@@ -30,7 +30,7 @@ private theorem simple_type_map_injective (τ : LeviCompactType B) (X : PairModu
       simpa only [kernel_toSubmodule, TauCeti.Subcomodule.top_toSubmodule] using
         congrArg TauCeti.Subcomodule.toSubmodule h))).elim
 
-private theorem exists_occurring_tangent_eigenvector (X : PairModule.{u} P)
+private theorem exists_occurring_tangent_eigenvector (X : GKModule.{u} P)
     (τ : LeviCompactType B) (hτ : τ.Occurs X.coaction)
     (T : AlgebraicGroupLieAlgebra ℂ B) (a : ℂ) (u : Fin τ.dim → ℂ) (hu : u ≠ 0)
     (heig : LinearMap.tensorComponent (tangentFunctional B T) (τ.action.coact u) = a • u) :
@@ -48,7 +48,7 @@ private theorem exists_occurring_tangent_eigenvector (X : PairModule.{u} P)
     _ = a • f u := f.toLinearMap.map_smul a u
 
 /-- All occurring compact types have the same eigenvalue at a compact-fixed central tangent. -/
-theorem occurring_central_tangent_weights_eq (X : PairModule.{u} P) (hX : X.IsIrreducible)
+theorem occurring_central_tangent_weights_eq (X : GKModule.{u} P) (hX : X.IsIrreducible)
     (hB : AlgebraicPointsSeparate B) (T : AlgebraicGroupLieAlgebra ℂ B)
     (hz : ∀ Y : g, ⁅P.inclusion T, Y⁆ = 0)
     (hfix : ∀ p : B →ₐ[ℂ] ℂ, atPoint p P.adjoint (P.inclusion T) = P.inclusion T)

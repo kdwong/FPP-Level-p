@@ -75,7 +75,7 @@ local notation:max "X" Z:arg side:arg => prescribedComplementaryStandardModule e
 /-- The lowest rotation normalization of a two-line exchange in
 the original inducing coefficient. -/
 def PrescribedTwoLineLowestNormalization
-    (Z : PairModule (L x)) (T : V Z false ⟶ V Z true)
+    (Z : GKModule (L x)) (T : V Z false ⟶ V Z true)
     (p : Fin b) (q : Fin j ⊕ Fin b) (opposite : Bool) : Prop :=
   ∀ {K : Type} [Fintype K] [DecidableEq K] (f₂ : Fin 2 ⊕ K ≃ Fin r) (sgn : Fin r → Bool),
     f₂ (.inl 0) = prescribedLineAxis e (.inr p) →
@@ -85,7 +85,7 @@ def PrescribedTwoLineLowestNormalization
       w y (exchangeSignedAxes sgn (.inl (f₂ (.inl 1)))),
     ∀ u, (V Z false).action (lemma47TwoLineWallLie f₂ sgn y hco planeH) u =
       (prescribedTwoLineParity q : ℂ) • u →
-    ε Z true (PairModule.linearMap T u) = ε Z false u
+    ε Z true (GKModule.linearMap T u) = ε Z false u
 
 /-- At the prescribed exchange of two line blocks, algebraic compact
 branching and the rank-one recurrence give injectivity on the full
@@ -102,7 +102,7 @@ theorem prescribedTwoLineWall_adjacent_injective
       else t' (.inr (.inr p)) - t' (.inr q)).re)
     (A : ℕ) (hA : 0 < A) (k : Fin R → ℕ) (hk : ∀ l, 0 < k l)
     {U : Type} [AddCommGroup U] [Module ℂ U]
-    (H : HCModule (originalSymplecticCartanPair m) U) (hH : H.IsIrreducible)
+    (H : HarishChandraAction (originalSymplecticCartanPair m) U) (hH : H.IsIrreducible)
     (u₀ : U) (hu₀ : u₀ ≠ 0)
     (hscalar : ∀ M : Matrix (Fin m) (Fin m) ℂ,
       originalCompactMatrixAction m H.compactAction M u₀ = ((A : ℂ) * M.trace) • u₀)
@@ -115,11 +115,11 @@ theorem prescribedTwoLineWall_adjacent_injective
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ (W μ))
     (hτ : (originalNativeCompactWeightData r).IsHighestWeight τ (W ν))
     (hocc : τ.Occurs (compactPieriTensorCoaction δ (lemma47SymmetricSquare r))) :
-    let Z := lemma47SplitInducingCoefficient e d hd he A k hk H.toPairModule
+    let Z := lemma47SplitInducingCoefficient e d hd he A k hk H.toGKModule
     ∀ (F : X Z false ⟶ X Z true) (T : V Z false ⟶ V Z true),
-      (∀ u, Rmap Z true (PairModule.linearMap F u) = PairModule.linearMap T (Rmap Z false u)) →
+      (∀ u, Rmap Z true (GKModule.linearMap F u) = GKModule.linearMap T (Rmap Z false u)) →
       PrescribedTwoLineLowestNormalization e d hd he S s href i t v Z T p q opposite →
-      Function.Injective (PairModule.compactMultiplicityMap κ ((pointRepresentation τ.action).comp κ) F) := by
+      Function.Injective (GKModule.compactMultiplicityMap κ ((pointRepresentation τ.action).comp κ) F) := by
   intro Z F T hKS hnorm
   have hpq' : (.inr (.inr p) : J) ≠ .inr q := fun h ↦ hpq (Sum.inr.inj h)
   let label := ComplementaryRootSignature.exchangeBlockMap (.inr (.inr p) : J) (.inr q) hpq'
@@ -196,7 +196,7 @@ theorem prescribedTwoLineWall_adjacent_injective
         (prescribedWallGrade_lt e d S s i false) hc hwall hlt b c
         (by intro j; fin_cases j <;> cases opposite <;> simp [c])
         (by intro j; fin_cases j <;> cases opposite <;> simp [b,c,hg₀,hg₁])
-        A k hk H.toPairModule t' (D Z).inducing (D Z).equiv (D Z).lie Y hY
+        A k hk H.toGKModule t' (D Z).inducing (D Z).equiv (D Z).lie Y hY
     change (transport.comp ev₀).comp action = scalar z • transport.comp ev₀
     calc
       _ = transport.comp (ev₀.comp action) := LinearMap.comp_assoc action ev₀ transport
@@ -231,7 +231,7 @@ theorem prescribedWall_adjacent_injective_of_end_and_plane
     (A : ℕ) (hA : 0 < A) (k : Fin R → ℕ) (hk : ∀ l, 0 < k l)
     (hz : r₀.activeThreshold m k < (r₀.activeParameter t').re)
     {U : Type} [AddCommGroup U] [Module ℂ U]
-    (H : HCModule (originalSymplecticCartanPair m) U) (hH : H.IsIrreducible)
+    (H : HarishChandraAction (originalSymplecticCartanPair m) U) (hH : H.IsIrreducible)
     (u₀ : U) (hu₀ : u₀ ≠ 0)
     (hscalar : ∀ M : Matrix (Fin m) (Fin m) ℂ,
       originalCompactMatrixAction m H.compactAction M u₀ = ((A : ℂ) * M.trace) • u₀)
@@ -244,10 +244,10 @@ theorem prescribedWall_adjacent_injective_of_end_and_plane
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ (W μ))
     (hτ : (originalNativeCompactWeightData r).IsHighestWeight τ (W ν))
     (hocc : τ.Occurs (compactPieriTensorCoaction δ (lemma47SymmetricSquare r))) :
-    let Z := lemma47SplitInducingCoefficient e d hd he A k hk H.toPairModule
+    let Z := lemma47SplitInducingCoefficient e d hd he A k hk H.toGKModule
     ∀ (F : X Z false ⟶ X Z true) (T : V Z false ⟶ V Z true),
-      (∀ u, Rmap Z true (PairModule.linearMap F u) = PairModule.linearMap T (Rmap Z false u)) →
-      let InjectiveOnType := Function.Injective (PairModule.compactMultiplicityMap κ
+      (∀ u, Rmap Z true (GKModule.linearMap F u) = GKModule.linearMap T (Rmap Z false u)) →
+      let InjectiveOnType := Function.Injective (GKModule.compactMultiplicityMap κ
         ((pointRepresentation τ.action).comp κ) F)
       (∀ p ∈ S, r₀ = .end (.inr (.inr p)) → (m : ℝ) + 1 < (t' (.inr (.inr p))).re → InjectiveOnType) →
       (∀ p ∈ S, ∀ (q : Fin R) (s : Bool), r₀ = prescribedPlaneLineRoot q p s →

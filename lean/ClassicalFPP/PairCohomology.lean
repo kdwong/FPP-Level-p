@@ -3,12 +3,12 @@ import Mathlib.LinearAlgebra.Isomorphisms
 
 noncomputable section
 
-namespace ClassicalFPP.PairModule.Cochain
+namespace ClassicalFPP.GKModule.Cochain
 
 universe u
 
 variable {A g : Type*} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair A g} (J : Cochain.{u} P)
+  {P : PairCoordinates A g} (J : Cochain.{u} P)
 
 /-- Cycles with their induced Lie action and coaction. -/
 def cycles (n : ℕ) : (J.term n).StableSubmodule :=
@@ -16,24 +16,24 @@ def cycles (n : ℕ) : (J.term n).StableSubmodule :=
 
 private def toCycles (n : ℕ) :
     let _ := (J.term n).coaction
-    let _ := (J.cycles (n + 1)).asPairModule.coaction
-    TauCeti.Comodule.Hom ℂ A (J.term n).V (J.cycles (n + 1)).asPairModule.V := by
+    let _ := (J.cycles (n + 1)).asGKModule.coaction
+    TauCeti.Comodule.Hom ℂ A (J.term n).V (J.cycles (n + 1)).asGKModule.V := by
   letI := (J.term n).coaction
   letI := (J.term (n + 1)).coaction
   exact (toComoduleHom (J.intertwines n)).codRestrict (J.cycles (n + 1)).carrier
     (fun v ↦ LinearMap.congr_fun (J.square_zero n) v)
 
 /-- Boundaries as a simultaneous Lie and rational submodule of the cycles. -/
-def boundariesInCycles : (n : ℕ) → (J.cycles n).asPairModule.StableSubmodule
+def boundariesInCycles : (n : ℕ) → (J.cycles n).asGKModule.StableSubmodule
   | 0 => by
-    letI := (J.cycles 0).asPairModule.coaction
+    letI := (J.cycles 0).asGKModule.coaction
     refine ⟨⊥, ?_⟩
     intro Y v hv
     have : v = 0 := TauCeti.Subcomodule.mem_bot.mp hv
     simp [this]
   | n + 1 => by
     letI := (J.term n).coaction
-    letI := (J.cycles (n + 1)).asPairModule.coaction
+    letI := (J.cycles (n + 1)).asGKModule.coaction
     refine ⟨(J.toCycles n).range, ?_⟩
     intro Y v hv
     obtain ⟨w, rfl⟩ := TauCeti.Comodule.Hom.mem_range.mp hv
@@ -41,27 +41,27 @@ def boundariesInCycles : (n : ℕ) → (J.cycles n).asPairModule.StableSubmodule
     refine ⟨(J.term n).action Y w, Subtype.ext ?_⟩
     exact (J.intertwines n).1 Y w
 
-private theorem mem_boundariesInCycles_iff :
-    ∀ (n : ℕ) (v : (J.cycles n).asPairModule.V),
-      let _ := (J.cycles n).asPairModule.coaction
+theorem mem_boundariesInCycles_iff :
+    ∀ (n : ℕ) (v : (J.cycles n).asGKModule.V),
+      let _ := (J.cycles n).asGKModule.coaction
       v ∈ (J.boundariesInCycles n).carrier ↔ (J.cycles n).inclusion v ∈ J.boundaries n
   | 0, v => by
-    let _ := (J.cycles 0).asPairModule.coaction
-    change v ∈ (⊥ : TauCeti.Subcomodule ℂ A (J.cycles 0).asPairModule.V) ↔
+    let _ := (J.cycles 0).asGKModule.coaction
+    change v ∈ (⊥ : TauCeti.Subcomodule ℂ A (J.cycles 0).asGKModule.V) ↔
       (J.cycles 0).inclusion v ∈ (⊥ : Submodule ℂ (J.term 0).V)
     rw [TauCeti.Subcomodule.mem_bot, Submodule.mem_bot]
     exact ⟨fun h ↦ by rw [h, map_zero], fun h ↦ Subtype.ext h⟩
   | n + 1, v => by
     let _ := (J.term n).coaction
-    let _ := (J.cycles (n + 1)).asPairModule.coaction
+    let _ := (J.cycles (n + 1)).asGKModule.coaction
     change v ∈ (J.toCycles n).range ↔ (J.cycles (n + 1)).inclusion v ∈ (J.d n).range
     rw [TauCeti.Comodule.Hom.mem_range, LinearMap.mem_range]
     exact ⟨fun ⟨w, hw⟩ ↦ ⟨w, congrArg ((J.cycles (n + 1)).inclusion) hw⟩,
       fun ⟨w, hw⟩ ↦ ⟨w, Subtype.ext hw⟩⟩
 
-/-- The algebraic pair module of cocycles modulo coboundaries. -/
-def cohomology (n : ℕ) : PairModule.{u} P :=
-  (J.boundariesInCycles n).quotientPairModule
+/-- The algebraic joint module of cocycles modulo coboundaries. -/
+def cohomology (n : ℕ) : GKModule.{u} P :=
+  (J.boundariesInCycles n).quotientGKModule
 
 /-- The explicit quotient realizes the cohomology in the relational definition. -/
 theorem isCohomology_cohomology (n : ℕ) : J.IsCohomology n (J.cohomology n) := by
@@ -69,8 +69,8 @@ theorem isCohomology_cohomology (n : ℕ) : J.IsCohomology n (J.cohomology n) :=
   let B := J.boundariesInCycles n
   let _ := (J.term n).coaction
   let _ := (J.term (n + 1)).coaction
-  let _ := C.asPairModule.coaction
-  refine ⟨C.asPairModule, C.inclusion, B.projection, C.inclusion_intertwines,
+  let _ := C.asGKModule.coaction
+  refine ⟨C.asGKModule, C.inclusion, B.projection, C.inclusion_intertwines,
     B.projection_intertwines, ?_, ?_, B.carrier.carrier.mkQ_surjective, ?_⟩
   · exact Subtype.val_injective
   · ext v
@@ -83,7 +83,7 @@ theorem isCohomology_cohomology (n : ℕ) : J.IsCohomology n (J.cohomology n) :=
 
 /-- Every realization of the cohomology of a fixed complex is isomorphic
 to the explicit cocycle quotient by an equivariant linear equivalence. -/
-theorem equiv_cohomology_of_isCohomology {n : ℕ} {X : PairModule.{u} P} (h : J.IsCohomology n X) :
+theorem equiv_cohomology_of_isCohomology {n : ℕ} {X : GKModule.{u} P} (h : J.IsCohomology n X) :
     ∃ E : X.V ≃ₗ[ℂ] (J.cohomology n).V, X.Intertwines (J.cohomology n) E.toLinearMap := by
   obtain ⟨Z, i, p, hi, hp, _, hir, hps, hpk⟩ := h
   let C := J.cycles n
@@ -91,9 +91,9 @@ theorem equiv_cohomology_of_isCohomology {n : ℕ} {X : PairModule.{u} P} (h : J
   let _ := Z.coaction
   let _ := (J.term n).coaction
   let _ := (J.term (n + 1)).coaction
-  let _ := C.asPairModule.coaction
-  let _ := B.quotientPairModule.coaction
-  let F : TauCeti.Comodule.Hom ℂ A Z.V C.asPairModule.V :=
+  let _ := C.asGKModule.coaction
+  let _ := B.quotientGKModule.coaction
+  let F : TauCeti.Comodule.Hom ℂ A Z.V C.asGKModule.V :=
     (toComoduleHom hi).codRestrict C.carrier (fun v ↦ by
       have hm : i v ∈ i.range := LinearMap.mem_range_self i v
       rw [hir] at hm
@@ -111,7 +111,7 @@ theorem equiv_cohomology_of_isCohomology {n : ℕ} {X : PairModule.{u} P} (h : J
   have ha : Z.Intertwines (J.cohomology n) a := by
     refine ⟨fun Y v ↦ ?_, ((toComoduleHom B.projection_intertwines).comp F).map_coact.symm⟩
     change B.projection (F (Z.action Y v)) =
-      B.projection (C.asPairModule.action Y (F v))
+      B.projection (C.asGKModule.action Y (F v))
     exact congrArg B.projection (Subtype.ext (hi.1 Y v))
   have hker : LinearMap.ker p = LinearMap.ker a := by
     rw [hpk]
@@ -145,4 +145,4 @@ theorem equiv_cohomology_of_isCohomology {n : ℕ} {X : PairModule.{u} P} (h : J
     rw [he, hpv, TensorProduct.map_map, he', LinearMap.id_comp]
     exact hav
 
-end ClassicalFPP.PairModule.Cochain
+end ClassicalFPP.GKModule.Cochain

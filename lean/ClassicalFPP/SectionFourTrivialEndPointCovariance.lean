@@ -172,7 +172,7 @@ theorem endWall_upper_atPoint
 theorem endWall_upper_compactCovariance
     (hz : ∀ u : Fin m ⊕ Fin m, w y (σ (a u)) = 0)
     (hU : ∀ u : U, y (e (.inr u)) ≠ 0)
-    (V : PairModule P) (p : WithConv (B →ₐ[ℂ] ℂ))
+    (V : GKModule P) (p : WithConv (B →ₐ[ℂ] ℂ))
     (X : Dir) (v : V.V) :
     let j := endWallLeviLie e s y hz
     let G := endWallActiveMatrix e y p

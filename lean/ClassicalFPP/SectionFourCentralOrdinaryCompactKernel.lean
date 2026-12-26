@@ -94,7 +94,7 @@ theorem centralOriginalOrdinaryComplexRestriction_kernel :
     RingHom.ker
         (centralOriginalOrdinaryComplexRestriction s hs).toAlgHom.toRingHom =
       OrdinaryInduction.SRV.vectorFixingIdeal
-        ((originalSymplecticCartanPair n).algebraicPair.adjoint)
+        ((originalSymplecticCartanPair n).pairCoordinates.adjoint)
         (centralRegularComplexSplit s hs) := by
   change RingHom.ker
       (centralOriginalOrdinaryComplexRestriction s hs).toAlgHom.toRingHom =

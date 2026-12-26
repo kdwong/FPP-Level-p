@@ -73,7 +73,7 @@ theorem symplecticDefiningPoint_entry {B : Type} [CommRing B] [Algebra ℝ B]
   let e := Matrix.reindexAlgEquiv B B (finSumFinEquiv.symm : Fin (n + n) ≃ Ax)
   have h : e ((GeneralLinear.schemePointsMulEquiv (n + n) B (x ≫ (ρ).hom.hom) :
       Matrix (Fin (n + n)) (Fin (n + n)) B)) = (symplecticMatrixPointEquiv ℝ B n x).val := by
-    rw [← bilinearStabilizerMatrixPointHom_apply, symplecticMatrixPointEquiv_apply_matrix]
+    rw [← bilinearStabilizerMatrixPointHom_apply]
     exact congrArg e (map_bilinearStabilizerGenericMatrix_point B (symplecticFormMatrix ℝ n) x).symm
   exact congrArg (fun M : Matrix Ax Ax B ↦ M i k) h
 

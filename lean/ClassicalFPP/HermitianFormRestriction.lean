@@ -7,12 +7,12 @@ noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule
 open scoped ComplexConjugate
 
-namespace ClassicalFPP.PairModule.InvariantHermitianForm
+namespace ClassicalFPP.GKModule.InvariantHermitianForm
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g} {γ : PairConjugation P}
-  {X Y : PairModule.{u} P}
+  {P : PairCoordinates B g} {γ : PairConjugation P}
+  {X Y : GKModule.{u} P}
 
 /-- The morphism represented by an invariant Hermitian form. -/
 def toDualMorphism (H : X.InvariantHermitianForm γ) (hB : AlgebraicPointsSeparate B)
@@ -68,7 +68,7 @@ theorem toDualMorphism_pullback (H : Y.InvariantHermitianForm γ) (f : X ⟶ Y)
 
 section Restriction
 
-variable {k : Type u} [LieRing k] [LieAlgebra ℂ k] {K : AlgebraicPair B k}
+variable {k : Type u} [LieRing k] [LieAlgebra ℂ k] {K : PairCoordinates B k}
   (i : k →ₗ⁅ℂ⁆ g) (hi : Function.Injective i)
   (ht : i.comp K.inclusion = P.inclusion)
   (ha : (i.toLinearMap.rTensor B).comp K.adjoint.coact = P.adjoint.coact.comp i.toLinearMap)
@@ -112,11 +112,11 @@ theorem toDualMorphism_restrictLie (H : X.InvariantHermitianForm γ)
 
 end Restriction
 
-end ClassicalFPP.PairModule.InvariantHermitianForm
+end ClassicalFPP.GKModule.InvariantHermitianForm
 
 namespace ClassicalFPP.ProperThetaStableParabolic
 
-open Langlands.RealCoveringGroups PairModule
+open Langlands.RealCoveringGroups GKModule
 open scoped TensorProduct
 
 universe u
@@ -124,7 +124,7 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (Z : PairModule.{u} Q.leviPair)
+  (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (Z : GKModule.{u} Q.leviPair)
   (hP : P.AdjointDefinedOverReal)
 
 local notation "I" => Q.oppositeInducedPair (Q.normalizedLevi Z)
@@ -138,7 +138,7 @@ local notation "R" => restrictLieFunctor P.k.incl (ht) (ha)
 
 /-- The opposite invariant form restricted to the compactly generated submodule. -/
 def oppositeInducedCompactHermitianForm (H : (I).InvariantHermitianForm (γA)) :
-    (U).asPairModule.InvariantHermitianForm (γM) :=
+    (U).asGKModule.InvariantHermitianForm (γM) :=
   (H.restrictLie P.k.incl Subtype.val_injective (ht) (ha) P.compactLieConjugation (fun _ ↦ rfl)).pullback
     (ofMap (U).inclusion (U).inclusion_intertwines)
 
@@ -148,7 +148,7 @@ set_option backward.isDefEq.respectTransparency false in
 ambient form, via the evaluation-preserving duality comparison. -/
 theorem oppositeInducedCompactHermitianForm_toDualMorphism
     (hB : AlgebraicPointsSeparate B) (H : (I).InvariantHermitianForm (γA)) :
-    let i : (U).asPairModule ⟶ (R).obj (I) := ofMap (U).inclusion (U).inclusion_intertwines
+    let i : (U).asGKModule ⟶ (R).obj (I) := ofMap (U).inclusion (U).inclusion_intertwines
     let e := restrictedHermitianDual_restrictLieNatIso (γA) P.k.incl Subtype.val_injective
       (ht) (ha) P.compactLieConjugation (fun _ ↦ rfl) hB Q.ambient_preservesBracket (hM)
     (Q.oppositeInducedCompactHermitianForm hC Z hP H).toDualMorphism hB (hM) =

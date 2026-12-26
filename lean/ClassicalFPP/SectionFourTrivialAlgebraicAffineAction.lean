@@ -45,13 +45,13 @@ affine, and the evaluated moving direction on the real Lie algebra is
 the sum of the moving diagonal entries. -/
 theorem plateauTrivialLine_affine_algebraic_action
     (D : Finset (Fin b)) (t : Lemma47SplitBlock R l b → ℂ)
-    (Z : PairModule.{0} (lemma47SplitLeviPair (affineGrading e d))) :
+    (Z : GKModule.{0} (lemma47SplitLeviPair (affineGrading e d))) :
     let t' := fun v ↦ plateauTrivialLineParameters D t v
     let N := lemma47SplitNormalizedData (affineGrading e d)
     let χ := lemma47SplitDeterminantParameters (affineGrading e d) d
     let ψ := fun v ↦ χ (t' v)
     let ζ := zeroMovingLineEvaluation (D.map (plateauTrivialLineAxis e))
-    HasAffineNormalizedFamily («P» := (P).algebraicPair) N (P).preservesBracket Z ψ (χ t) ζ := by
+    HasAffineNormalizedFamily («P» := (P).pairCoordinates) N (P).preservesBracket Z ψ (χ t) ζ := by
   intro t' N χ ψ ζ
   have ht₀ : t' 0 = t := by
     funext i

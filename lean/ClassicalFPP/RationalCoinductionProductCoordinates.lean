@@ -22,10 +22,10 @@ universe u
 variable {B g h I J : Type u} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
   [Finite I] [Finite J] [LinearOrder I] [LinearOrder J] [LinearOrder (I ⊕ J)]
-  (p : LieSubalgebra ℂ (g × h)) {P : AlgebraicPair B (g × h)} {Q : AlgebraicPair B p}
-  (Z : PairModule.{u} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (p : LieSubalgebra ℂ (g × h)) {P : PairCoordinates B (g × h)} {Q : PairCoordinates B p}
+  (Z : GKModule.{u} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
-private abbrev coinducedProductObject : PairModule.{u} P := coinduced.{u,u,u} p Z hP
+private abbrev coinducedProductObject : GKModule.{u} P := coinduced.{u,u,u} p Z hP
 
 local notation "X" => coinducedProductObject p Z hP
 local notation "Umap" => TauCeti.UniversalEnvelopingAlgebra.map ℂ

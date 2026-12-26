@@ -20,9 +20,9 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
   (hP : P.AdjointDefinedOverReal) (hB : AlgebraicPointsSeparate B)
-  (Z : PairModule.{u} Q.leviPair)
+  (Z : GKModule.{u} Q.leviPair)
 
-open PairModule
+open GKModule
 
 local notation "L" => Q.normalizedLevi Z
 local notation "I" => Q.oppositeInducedPair L
@@ -75,7 +75,7 @@ theorem normalizedOppositeHermitianMap_counit
 
 set_option maxHeartbeats 550000 in
 private theorem normalizedLeviHermitianMap_comp_intertwines (b : Z.InvariantHermitianForm γL)
-    (Y : PairModule.{u} Q.ambientPair) (e : Y.V →ₗ[ℂ] (L).V)
+    (Y : GKModule.{u} Q.ambientPair) (e : Y.V →ₗ[ℂ] (L).V)
     (he : IntertwinesRestriction Q.q.incl LinearMap.id Y (Q.inflateParabolic L) e) :
     IntertwinesRestriction Q.q.incl LinearMap.id Y (Q.inflateParabolic Lh)
       ((linearMap (Bmap(b))).comp e) := by
@@ -94,7 +94,7 @@ the morphism given by the opposite Hermitian form. -/
 theorem exists_normalizedOppositeHermitian_factorization
     (b : Z.InvariantHermitianForm γL) (H : (I).InvariantHermitianForm γI)
     (hcoeff : ∀ (v : Z.V) (x : (I).V), H.toForm (j v) x = b.toForm v (q x))
-    (M : PairModule.{u} Q.ambientPair) (e : M.V →ₗ[ℂ] (L).V)
+    (M : GKModule.{u} Q.ambientPair) (e : M.V →ₗ[ℂ] (L).V)
     (he : IntertwinesRestriction Q.q.incl LinearMap.id M (Q.inflateParabolic L) e)
     (F : (I) ⟶ M) (hF : e.comp (linearMap F) = q) :
     ∃ G : M ⟶ Ih, (eH).comp (linearMap G) = (linearMap (Bmap(b))).comp e ∧ F ≫ G = Hmap(H) := by
@@ -112,7 +112,7 @@ theorem exists_normalizedOppositeHermitian_factorization
     (hu _ ⟨morphism_intertwines (Hmap(H)), Q.normalizedOppositeHermitianMap_counit hP hB Z b H hcoeff⟩).symm)
 
 
-private abbrev normalizedCoinducedObject : PairModule.{u} Q.ambientPair :=
+private abbrev normalizedCoinducedObject : GKModule.{u} Q.ambientPair :=
   Q.normalizedCoinduced.{u, u, u} Z
 local notation "C" => normalizedCoinducedObject Q Z
 local notation "ε" => Q.normalizedCoinductionCounit Z

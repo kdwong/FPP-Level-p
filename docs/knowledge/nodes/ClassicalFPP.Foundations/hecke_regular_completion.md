@@ -13,8 +13,8 @@ uses:
 - classical_fpp.compact_restriction_zuckerman
 source:
   spans:
-  - artifact: proof-classicalfpp-compactfinitemultiplicitytests
-    locator: line 171, ClassicalFPP.PairModule.finite_compactHom_of_isHarishChandra
+  - artifact: proof-sharedgk-basic
+    locator: line 135, ClassicalFPP.GKModule.finite_compactHom
 lean:
   repository: fpp
   modules:
@@ -31,7 +31,8 @@ lean:
   - ClassicalFPP.RestrictedDualFiniteSupport
   - ClassicalFPP.CompactRegularDensity
   - ClassicalFPP.CompactFiniteMultiplicityCuts
-  - ClassicalFPP.CompactFiniteMultiplicityTests
+  - SharedGK.FiniteSources
+  - SharedGK.Basic
   declarations:
   - ClassicalFPP.BalancedTensor.regularLocalCompletionEquiv
   - ClassicalFPP.BalancedTensor.exists_regularMap_eq_on_finset
@@ -43,8 +44,8 @@ lean:
   - ClassicalFPP.PairHecke.pairDualHeckeCompletionEquiv
   - ClassicalFPP.PairHecke.pairDualHeckeCompletionEquiv_evaluation
   - ClassicalFPP.PairHecke.pairDualHeckeCompletionEquiv_natural
-  - ClassicalFPP.PairModule.restrictCompactDual
-  - ClassicalFPP.PairModule.restrictCompactDual_injective
+  - ClassicalFPP.GKModule.restrictCompactDual
+  - ClassicalFPP.GKModule.restrictCompactDual_injective
   - ClassicalFPP.PairHecke.rationalDual_action_has_transpose
   - ClassicalFPP.PairHecke.surjective_restrictedDual_of_separating_finiteSupport
   - ClassicalFPP.CompactHecke.convolutionAntipode_mem_compactHecke
@@ -53,8 +54,8 @@ lean:
   - ClassicalFPP.RationalComodule.finite_hom_tensor_of_finiteMultiplicity
   - ClassicalFPP.RationalComodule.finite_hom_conjugate_of_finiteMultiplicity
   - ClassicalFPP.RationalComodule.finite_hom_twist_of_finiteMultiplicity
-  - ClassicalFPP.RationalComodule.finite_hom_of_coordinate_simple_tests
-  - ClassicalFPP.PairModule.finite_compactHom_of_isHarishChandra
+  - ClassicalFPP.RationalComodule.finite_hom_finite_source
+  - ClassicalFPP.GKModule.finite_compactHom
 verification:
   statement: accepted
   proof: accepted

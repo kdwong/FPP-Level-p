@@ -206,7 +206,7 @@ theorem originalContentTwistedWeight_reversed_norm_eq
   exact unitaryParallelogram_reversed_shiftedSites d k hd hk
 
 variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  {X : HCModule (originalSymplecticCartanPair n) V}
+  {X : HarishChandraAction (originalSymplecticCartanPair n) V}
 
 /-- The weight-shift identity supplied by Theorem 2.3 identifies the
 native twisted weight for every original row, including a reversed row. -/

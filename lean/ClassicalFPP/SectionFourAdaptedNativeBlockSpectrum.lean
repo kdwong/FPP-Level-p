@@ -44,9 +44,9 @@ local notation "r" => contentLocalNativeOrderedCartan c a ha μ hμ
 actual chosen factor agree up to an unsigned permutation. The complete
 native Lie-coordinate identification is proved by the native constructor. -/
 theorem originalAdaptedNativeFactor_selected_parameter_permutation
-    (Z : PairModule (Q).leviPair) (param : Module.Dual ℂ (Q).C.h)
+    (Z : GKModule (Q).leviPair) (param : Module.Dual ℂ (Q).C.h)
     (hZ : (Q).HasLeviInfinitesimalCharacter Z param)
-    (Y : PairModule.{0} (P₁)) {W : Type*} [AddCommGroup W] [Module ℂ W]
+    (Y : GKModule.{0} (P₁)) {W : Type*} [AddCommGroup W] [Module ℂ W]
     (T : Y.V ⊗[ℂ] W →ₗ[ℂ] Z.V) (hT : Function.Injective T)
     (hLie : ∀ (x : originalRotationLeviLie m (t)) (y : Y.V) (w : W),
       T (Y.action x y ⊗ₜ[ℂ] w) =
@@ -84,9 +84,9 @@ theorem originalAdaptedNativeFactor_selected_parameter_permutation
 is the real parameter list of the actual selected original factor.
 Every multiplicity and the scalar central coordinate are retained. -/
 theorem originalAdaptedNativeFactor_selected_block_spectrum
-    (Z : PairModule (Q).leviPair) (param : Module.Dual ℂ (Q).C.h)
+    (Z : GKModule (Q).leviPair) (param : Module.Dual ℂ (Q).C.h)
     (hZ : (Q).HasLeviInfinitesimalCharacter Z param)
-    (Y : PairModule.{0} (P₁)) {W : Type*} [AddCommGroup W] [Module ℂ W]
+    (Y : GKModule.{0} (P₁)) {W : Type*} [AddCommGroup W] [Module ℂ W]
     (T : Y.V ⊗[ℂ] W →ₗ[ℂ] Z.V) (hT : Function.Injective T)
     (hLie : ∀ (x : originalRotationLeviLie m (t)) (y : Y.V) (w : W),
       T (Y.action x y ⊗ₜ[ℂ] w) =

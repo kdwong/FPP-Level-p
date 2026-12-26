@@ -21,7 +21,7 @@ local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin (n + 
 
 variable (μ : Fin (n + 1) → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
 variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair (n + 1)) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
   (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
   (hX : X.IsIrreducible)
   (hlowδ : (originalNativeCompactWeightData (n + 1)).IsLowest X.compactAction δ)

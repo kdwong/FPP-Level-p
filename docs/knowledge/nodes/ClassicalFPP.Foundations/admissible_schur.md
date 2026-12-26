@@ -13,15 +13,15 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-admissibleschur
-    locator: line 73, ClassicalFPP.HCModule.endomorphism_scalar
+    locator: line 73, ClassicalFPP.HarishChandraAction.endomorphism_scalar
 lean:
   repository: fpp
   modules:
   - ClassicalFPP.AdmissibleSchur
   declarations:
   - ClassicalFPP.CompactType.map_isotypic_le
-  - ClassicalFPP.HCModule.endomorphism_scalar_of_occurring_type
-  - ClassicalFPP.HCModule.endomorphism_scalar
+  - ClassicalFPP.HarishChandraAction.endomorphism_scalar_of_occurring_type
+  - ClassicalFPP.HarishChandraAction.endomorphism_scalar
 verification:
   statement: accepted
   proof: accepted

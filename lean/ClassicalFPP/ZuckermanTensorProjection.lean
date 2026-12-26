@@ -10,15 +10,15 @@ noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} P)
+  (T : GKModule.{u} P)
 
 local notation "Res" => restrictCompactFunctor r
 local notation "T₀" => restrictCompact r T
@@ -73,14 +73,14 @@ local instance tensorDual_preservesInjectives : (G₀).PreservesInjectiveObjects
 
 /-- Tensoring an injective resolution by the restricted dual coefficient computes
 the right derived functor on the corresponding tensor product. -/
-def zuckermanTensorDualResolution (Y : PairModule.{u} Q) (I : CategoryTheory.InjectiveResolution Y) :
+def zuckermanTensorDualResolution (Y : GKModule.{u} Q) (I : CategoryTheory.InjectiveResolution Y) :
     CategoryTheory.InjectiveResolution ((G₀).obj Y) :=
   RightDerived.mapInjectiveResolution (G₀) I
 
 set_option maxHeartbeats 800000 in
 /-- The projection formula for the right derived Zuckerman functors. -/
 def zuckermanDerivedTensorDualIsoObj (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-    (Y : PairModule.{u} Q) (I : CategoryTheory.InjectiveResolution Y) (n : ℕ) :
+    (Y : GKModule.{u} Q) (I : CategoryTheory.InjectiveResolution Y) (n : ℕ) :
     (G).obj ((zuckermanDerived hP hQ r.coordinate.toCoalgHom.toLinearMap n).obj Y) ≅
       (zuckermanDerived hP hQ r.coordinate.toCoalgHom.toLinearMap n).obj ((G₀).obj Y) := by
   letI := enoughInjectives hQ
@@ -93,4 +93,4 @@ def zuckermanDerivedTensorDualIso (hQ : EnvelopingCoaction.PreservesBracket Q.ad
   letI := enoughInjectives hQ
   exact RightDerived.projectionIso Γ G G₀ (zuckermanTensorDualIso r hC hB T hP) n
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

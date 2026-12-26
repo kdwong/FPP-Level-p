@@ -22,9 +22,9 @@ theorem planeRay_compactMap_eval_zero {A B g l V : Type}
     [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
     [AddCommGroup V] [Module ℂ V] (d : TauCeti.Comodule ℂ A V)
-    {P : AlgebraicPair A g} {Q : AlgebraicPair B l}
+    {P : PairCoordinates A g} {Q : PairCoordinates B l}
     (N : OrdinaryInduction.NormalizedData P Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule.{0} Q)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} Q)
     (hspan : N.parabolicData.parabolic.toSubmodule ⊔ P.inclusion.range.toSubmodule = ⊤) :
     let X := (N.parameterFunctor χ hP).obj Z
     let ev := OrdinaryInduction.NormalizedData.parameterEvaluation.{0}
@@ -49,9 +49,9 @@ theorem planeRay_compactMap_eval_atPoint {A B g l V : Type}
     [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
     [AddCommGroup V] [Module ℂ V] (d : TauCeti.Comodule ℂ A V)
-    {P : AlgebraicPair A g} {Q : AlgebraicPair B l}
+    {P : PairCoordinates A g} {Q : PairCoordinates B l}
     (N : OrdinaryInduction.NormalizedData P Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule.{0} Q)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} Q)
     (hχ : (χ.value : B) = 1) (q : B →ₐ[ℂ] ℂ) :
     let X := (N.parameterFunctor χ hP).obj Z
     let ev := N.parameterEvaluation (A := A) hP χ Z
@@ -86,9 +86,9 @@ theorem planeRay_compactMap_eval_zero_of_surjective {A B g l V : Type}
     [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
     [AddCommGroup V] [Module ℂ V] (d : TauCeti.Comodule ℂ A V)
-    {P : AlgebraicPair A g} {Q : AlgebraicPair B l}
+    {P : PairCoordinates A g} {Q : PairCoordinates B l}
     (N : OrdinaryInduction.NormalizedData P Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule.{0} Q)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} Q)
     (hspan : N.parabolicData.parabolic.toSubmodule ⊔ P.inclusion.range.toSubmodule = ⊤)
     (L : V →ₗ[ℂ] V) (hL : Function.Surjective L) :
     let X := (N.parameterFunctor χ hP).obj Z
@@ -120,7 +120,7 @@ theorem planeRay_transport_weight_vanishing {V W : Type}
 theorem planeRay_planePoint_identity {O g Q : Type} [CommRing O] [HopfAlgebra ℝ O]
     [LieRing g] [LieAlgebra ℂ g] [Fintype Q] [DecidableEq Q]
     (F : Q → Type) [∀ q, Fintype (F q)] [∀ q, DecidableEq (F q)]
-    {P : AlgebraicPair (ℂ ⊗[ℝ] O) g}
+    {P : PairCoordinates (ℂ ⊗[ℝ] O) g}
     (D : OrdinaryInduction.LinearLeviCoordinates F P)
     (k : OrdinaryInduction.LinearLeviPlaneIndices F)
     (b : (ℂ ⊗[ℝ] O) →ₐ[ℂ] ℂ)

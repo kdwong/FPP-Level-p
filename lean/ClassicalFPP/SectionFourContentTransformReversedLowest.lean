@@ -30,7 +30,7 @@ variable (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (F : ℝ → ℝ)
   (C : BottomLayerCartan (originalNativeCompactWeightData n)
     (contentTransformParabolic n μ hμ F hmono hodd hs))
   {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair n) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
   (I : BottomLayerInput C X) (h23 : Theorem23Statement (originalSymplecticCartanPair n))
 
 local notation "s" => F ∘ signedContent μ
@@ -175,4 +175,3 @@ theorem contentTransformSelectedLevi_actual_reversed_base
     C X I h23 hI a ha d k hd hk hlocal (originalContentLocalProductLeviType s a ha θ) ho hh⟩
 
 end ClassicalFPP.SectionFour
-

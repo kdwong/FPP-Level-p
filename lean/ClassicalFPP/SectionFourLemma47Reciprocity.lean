@@ -2,7 +2,7 @@ import ClassicalFPP.SectionFourLemma47Normalization
 import ClassicalFPP.SectionFourLemma47CompactKernel
 import ClassicalFPP.OrdinaryCompactReciprocity
 import ClassicalFPP.SectionFourCompactPointSeparation
-import ClassicalFPP.RationalCompactPairModule
+import ClassicalFPP.RationalCompactGKModule
 
 /-! Frobenius reciprocity for the enlarged split flag parabolic. -/
 
@@ -51,7 +51,7 @@ theorem lemma47SplitParabolic_tangent_intersection (x : (p))
 actual normalized split flag parabolic. -/
 theorem lemma47SplitParameterEvaluation_bijective
     (χ : PairCharacter (N).parabolicData.parabolicPair)
-    (Z : PairModule (M)) {V : Type} [AddCommGroup V] [Module ℂ V]
+    (Z : GKModule (M)) {V : Type} [AddCommGroup V] [Module ℂ V]
     (c : TauCeti.Comodule ℂ A V) :
     Function.Bijective ((N).parameterEvaluationCompactHom (K).preservesBracket χ Z c) := by
   have hs : (p).toSubmodule ⊔ (K).inclusion.range.toSubmodule = ⊤ :=
@@ -73,7 +73,7 @@ stabilizer, the compact multiplicity in normalized induction is the
 dimension of the intertwiner space to the original inducing module. -/
 theorem lemma47SplitParameterEvaluation_finrank
     (χ : PairCharacter (N).parabolicData.parabolicPair) (hχ : (χ.value : B) = 1)
-    (Z : PairModule (M)) {V : Type} [AddCommGroup V] [Module ℂ V]
+    (Z : GKModule (M)) {V : Type} [AddCommGroup V] [Module ℂ V]
     (c : TauCeti.Comodule ℂ A V) :
     letI := c
     letI : TauCeti.Comodule ℂ B V :=

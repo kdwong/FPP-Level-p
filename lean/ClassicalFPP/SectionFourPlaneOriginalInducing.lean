@@ -1,5 +1,5 @@
 import ClassicalFPP.SectionFourPlaneOriginalNormalization
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedParabolicInducingAction
+import ClassicalFPP.RetainedNormalizedParabolicInducingAction
 
 /-! Inflation from the actual plane Levi factor and normalized induction. -/
 

@@ -11,7 +11,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule ClassicalFPP.RationalInduction
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.RationalInduction
 open ClassicalFPP.LieCochain
 open scoped TensorProduct ComplexConjugate BigOperators
 
@@ -75,11 +75,11 @@ theorem compactOppositeNilradicalQuotientHom_toLinearMap :
   change (H).toSubmodule.mkQ.comp ((J).incl.toLinearMap.comp (N).incl.toLinearMap) = (jN)
   exact Q.compactOppositeNilradical_quotient_inclusion hC
 
-variable (Z : PairModule.{u} Q.leviPair)
+variable (Z : GKModule.{u} Q.leviPair)
 
 local notation "VZ" => Q.compactOppositeLeviCoefficient hC hB Z
 local notation "I" => Q.compactOppositeInducedPair hC Z hB
-local notation "UM" => StableSubmodule.asPairModule (Q.oppositeInducedCompactSubmodule hC Z)
+local notation "UM" => StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z)
 
 private def averagingBottomLayerRealization : (I) ≅ (UM) :=
   Classical.choose (Q.exists_compactOppositeInducedPair_iso hC Z hB)
@@ -102,9 +102,9 @@ theorem compactBottomLayerGeneratorComoduleHom_apply (z : (VZ).V) :
     Q.compactBottomLayerGeneratorComoduleHom hC hB Z z =
       linearMap (EU).hom (compactLieInducedGenerator (J) (VZ).action z) := rfl
 
-variable (T : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
-  (Y₀ : PairModule.{u} (Q.compactLieAtLeviGroup hC))
-  (bX : StableSubmodule.asPairModule (Q.oppositeInducedCompactSubmodule hC Z) ⟶ Y₀)
+variable (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (Y₀ : GKModule.{u} (Q.compactLieAtLeviGroup hC))
+  (bX : StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z) ⟶ Y₀)
 
 local instance averagingRestrictedFinite :
     FiniteDimensional ℂ (restrictCompact (Q.compactLiePairRestriction hC) T).V :=
@@ -148,8 +148,8 @@ local notation "tr" => trace_quotientAdjoint_eq_zero_of_normalizedIntegral (H) (
   (CompactHecke.integralAtTrivial_left D hD i₀ h₀)
   (CompactHecke.integralAtTrivial_one D hD i₀ h₀) P.trace_ad_k
 local notation "uY" => Q.compactLeviDeterminantUntwist hC hB (tr) (YX) ε
-local notation "cD" => determinantCoefficientComodule (cW) (PairModule.coaction (YX)) hB (Module.finrank ℂ (W))
-local notation "Yt" => Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (W)) (W)) ⊗[ℂ] (PairModule.V (YX))
+local notation "cD" => determinantCoefficientComodule (cW) (GKModule.coaction (YX)) hB (Module.finrank ℂ (W))
+local notation "Yt" => Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (W)) (W)) ⊗[ℂ] (GKModule.V (YX))
 
 private def averagingUntwistedCoefficientHom :
     letI := (CY).coaction; letI := cD

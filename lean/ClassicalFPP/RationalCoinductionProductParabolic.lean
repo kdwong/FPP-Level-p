@@ -35,14 +35,14 @@ def productParabolicEquiv : (p × q) ≃ₗ⁅ℂ⁆ LieHom.range (jp) :=
     · exact Subtype.ext (congrArg Prod.fst he)
     · exact Subtype.ext (congrArg Prod.snd he))
 
-variable (Pp : AlgebraicPair (ℂ ⊗[ℝ] A) p) (Qq : AlgebraicPair (ℂ ⊗[ℝ] B) q)
+variable (Pp : PairCoordinates (ℂ ⊗[ℝ] A) p) (Qq : PairCoordinates (ℂ ⊗[ℝ] B) q)
 
 local notation "Ep" => productParabolicEquiv p q
-local notation "Qprod" => productAlgebraicPair Pp Qq
+local notation "Qprod" => productPairCoordinates Pp Qq
 
 /-- The compact inclusion and adjoint coaction on the product parabolic,
 transported along its inclusion into the ambient Lie algebra. -/
-def productParabolicPair : AlgebraicPair Cprod (LieHom.range (jp)) where
+def productParabolicPair : PairCoordinates Cprod (LieHom.range (jp)) where
   inclusion := (Ep).toLieHom.comp (Qprod).inclusion
   adjoint := transport (A := Cprod) (Qprod).adjoint (Ep).symm.toLinearEquiv
 
@@ -50,11 +50,11 @@ def productParabolicPair : AlgebraicPair Cprod (LieHom.range (jp)) where
 /-- The compact differential of the transported product parabolic maps
 to the compact differential of the product ambient pair. -/
 theorem productParabolicPair_inclusion
-    (P : AlgebraicPair (ℂ ⊗[ℝ] A) g) (Q : AlgebraicPair (ℂ ⊗[ℝ] B) h)
+    (P : PairCoordinates (ℂ ⊗[ℝ] A) g) (Q : PairCoordinates (ℂ ⊗[ℝ] B) h)
     (hp : p.incl.comp Pp.inclusion = P.inclusion)
     (hq : q.incl.comp Qq.inclusion = Q.inclusion) :
     (LieHom.range (jp)).incl.comp (productParabolicPair p q Pp Qq).inclusion =
-      (productAlgebraicPair P Q).inclusion := by
+      (productPairCoordinates P Q).inclusion := by
   apply LieHom.ext
   intro x
   have hleft : ∀ d, p.incl (Pp.inclusion d) = P.inclusion d := fun d ↦
@@ -68,17 +68,17 @@ theorem productParabolicPair_inclusion
 /-- The compact tangents giving the two gradings combine to a compact
 tangent of the product pair. -/
 theorem exists_product_grading_tangent
-    (P : AlgebraicPair (ℂ ⊗[ℝ] A) g) (Q : AlgebraicPair (ℂ ⊗[ℝ] B) h)
+    (P : PairCoordinates (ℂ ⊗[ℝ] A) g) (Q : PairCoordinates (ℂ ⊗[ℝ] B) h)
     (z : p) (w : q) (d₁ : AlgebraicGroupLieAlgebra ℂ (ℂ ⊗[ℝ] A))
     (d₂ : AlgebraicGroupLieAlgebra ℂ (ℂ ⊗[ℝ] B))
     (h₁ : P.inclusion d₁ = (z : g)) (h₂ : Q.inclusion d₂ = (w : h)) :
     ∃ d : AlgebraicGroupLieAlgebra ℂ Cprod,
-      (productAlgebraicPair P Q).inclusion d = (jp) (z, w) := by
-  let r₁ := productAlgebraicPair_leftRestriction P Q
-  let r₂ := productAlgebraicPair_rightRestriction P Q
-  have he₁ : (productAlgebraicPair P Q).inclusion (r₁.tangent d₁) = (P.inclusion d₁, 0) :=
+      (productPairCoordinates P Q).inclusion d = (jp) (z, w) := by
+  let r₁ := productPairCoordinates_leftRestriction P Q
+  let r₂ := productPairCoordinates_rightRestriction P Q
+  have he₁ : (productPairCoordinates P Q).inclusion (r₁.tangent d₁) = (P.inclusion d₁, 0) :=
     (DFunLike.congr_fun r₁.inclusion_eq d₁).symm
-  have he₂ : (productAlgebraicPair P Q).inclusion (r₂.tangent d₂) = (0, Q.inclusion d₂) :=
+  have he₂ : (productPairCoordinates P Q).inclusion (r₂.tangent d₂) = (0, Q.inclusion d₂) :=
     (DFunLike.congr_fun r₂.inclusion_eq d₂).symm
   refine ⟨r₁.tangent d₁ + r₂.tangent d₂, ?_⟩
   rw [map_add, he₁, he₂, h₁, h₂, LieHom.prodMap_apply]
@@ -92,9 +92,9 @@ private abbrev productCoordinateSeparation (A B : Type u)
 /-- The external tensor product of the inducing modules on the product
 parabolic. -/
 def productParabolicCoefficient (hSep : productCoordinateSeparation A B)
-    (Z : PairModule.{u} Pp) (W : PairModule.{u} Qq) :
-    PairModule.{u} (productParabolicPair p q Pp Qq) := by
-  refine PairModule.inflate (Ep).symm.toLieHom ?_ ?_ (productPairTensor Pp Qq hSep Z W)
+    (Z : GKModule.{u} Pp) (W : GKModule.{u} Qq) :
+    GKModule.{u} (productParabolicPair p q Pp Qq) := by
+  refine GKModule.inflate (Ep).symm.toLieHom ?_ ?_ (productPairTensor Pp Qq hSep Z W)
   · apply LieHom.ext
     intro x
     exact (Ep).symm_apply_apply ((Qprod).inclusion x)
@@ -104,7 +104,7 @@ def productParabolicCoefficient (hSep : productCoordinateSeparation A B)
 
 
 variable (hC : productCoordinateSeparation A B)
-  (Z : PairModule.{u} Pp) (W : PairModule.{u} Qq)
+  (Z : GKModule.{u} Pp) (W : GKModule.{u} Qq)
 
 /-- The sum of the factor compact gradings acts on the product
 inducing coefficient by the sum of their scalar eigenvalues. -/
@@ -123,8 +123,8 @@ theorem productParabolicCoefficient_grading
     rw [productPairTensor_action_tmul, hs, ht, ← TensorProduct.smul_tmul',
       TensorProduct.tmul_smul, add_smul]
 
-variable {P : AlgebraicPair (ℂ ⊗[ℝ] A) g} {Q : AlgebraicPair (ℂ ⊗[ℝ] B) h}
-  (X : PairModule.{u} P) (Y : PairModule.{u} Q)
+variable {P : PairCoordinates (ℂ ⊗[ℝ] A) g} {Q : PairCoordinates (ℂ ⊗[ℝ] B) h}
+  (X : GKModule.{u} P) (Y : GKModule.{u} Q)
 
 local notation "T" => productPairTensor P Q hC X Y
 local notation "S" => productParabolicCoefficient p q Pp Qq hC Z W
@@ -134,9 +134,9 @@ In particular the two coinduction counits give an inducing map on the
 external tensor product of the two rational coinduced modules. -/
 theorem productParabolic_map_intertwines
     (f : X.V →ₗ[ℂ] Z.V) (k : Y.V →ₗ[ℂ] W.V)
-    (hf : PairModule.IntertwinesRestriction p.incl LinearMap.id X Z f)
-    (hk : PairModule.IntertwinesRestriction q.incl LinearMap.id Y W k) :
-    PairModule.IntertwinesRestriction (LieHom.range (jp)).incl LinearMap.id
+    (hf : GKModule.IntertwinesRestriction p.incl LinearMap.id X Z f)
+    (hk : GKModule.IntertwinesRestriction q.incl LinearMap.id Y W k) :
+    GKModule.IntertwinesRestriction (LieHom.range (jp)).incl LinearMap.id
       (T) (S) (TensorProduct.map f k) := by
   let F := TensorProduct.map f k
   refine ⟨?_, ?_⟩
@@ -180,9 +180,9 @@ section RestrictedCounit
 
 local notation "Sp" => productParabolicCoefficient p q Pp Qq hC Z W
 
-variable (R : PairModule.{u} (productAlgebraicPair P Q))
+variable (R : GKModule.{u} (productPairCoordinates P Q))
   (e : R.V →ₗ[ℂ] Z.V ⊗[ℂ] W.V)
-  (he : PairModule.IntertwinesRestriction (LieHom.range (p.incl.prodMap q.incl)).incl
+  (he : GKModule.IntertwinesRestriction (LieHom.range (p.incl.prodMap q.incl)).incl
     LinearMap.id R (productParabolicCoefficient p q Pp Qq hC Z W) e)
 
 include he in
@@ -316,13 +316,13 @@ include he in
 /-- Evaluation for the first compact restriction agrees with evaluation at the inserted point. -/
 theorem productParabolic_leftRestrictedPoint
     (k : (ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ) (v : R.V) :
-    let r := productAlgebraicPair_leftRestriction (A₁ := A) (A₂ := B) P Q
-    let act : R.V →ₗ[ℂ] R.V := atPoint k (PairModule.restrictCompact r R).coaction
+    let r := productPairCoordinates_leftRestriction (A₁ := A) (A₂ := B) P Q
+    let act : R.V →ₗ[ℂ] R.V := atPoint k (GKModule.restrictCompact r R).coaction
     e (act v) = TensorProduct.map (atPoint k Z.coaction) LinearMap.id (e v) := by
   intro r act
-  have hpt := PairModule.restrictCompact_atPoint
+  have hpt := GKModule.restrictCompact_atPoint
     (C := ℂ ⊗[ℝ] (A ⊗[ℝ] B)) (B := ℂ ⊗[ℝ] A) (g := g × h)
-    (P := productAlgebraicPair (A₁ := A) (A₂ := B) P Q)
+    (P := productPairCoordinates (A₁ := A) (A₂ := B) P Q)
     (Q := leftProductPair (h := h) P) r R k v
   exact (congrArg e hpt).trans
     (productParabolic_intertwines_left_compact
@@ -332,13 +332,13 @@ include he in
 /-- Evaluation for the second compact restriction agrees with evaluation at the inserted point. -/
 theorem productParabolic_rightRestrictedPoint
     (k : (ℂ ⊗[ℝ] B) →ₐ[ℂ] ℂ) (v : R.V) :
-    let r := productAlgebraicPair_rightRestriction (A₁ := A) (A₂ := B) P Q
-    let act : R.V →ₗ[ℂ] R.V := atPoint k (PairModule.restrictCompact r R).coaction
+    let r := productPairCoordinates_rightRestriction (A₁ := A) (A₂ := B) P Q
+    let act : R.V →ₗ[ℂ] R.V := atPoint k (GKModule.restrictCompact r R).coaction
     e (act v) = TensorProduct.map LinearMap.id (atPoint k W.coaction) (e v) := by
   intro r act
-  have hpt := PairModule.restrictCompact_atPoint
+  have hpt := GKModule.restrictCompact_atPoint
     (C := ℂ ⊗[ℝ] (A ⊗[ℝ] B)) (B := ℂ ⊗[ℝ] B) (g := g × h)
-    (P := productAlgebraicPair (A₁ := A) (A₂ := B) P Q)
+    (P := productPairCoordinates (A₁ := A) (A₂ := B) P Q)
     (Q := rightProductPair (g := g) Q) r R k v
   exact (congrArg e hpt).trans
     (productParabolic_intertwines_right_compact

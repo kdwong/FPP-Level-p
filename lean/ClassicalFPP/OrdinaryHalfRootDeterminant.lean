@@ -63,7 +63,7 @@ theorem tau_atPoint_eq_prod
   dsimp only [U] at hd
   rw [LinearMap.det_conj] at hd
   have htau : p (K.tau.value : T) = LinearMap.det L := by
-    change p (SectionFour.pairDeterminantCoefficient K.halfModule ^ 1) = _
+    change p (pairDeterminantCoefficient K.halfModule ^ 1) = _
     rw [pow_one]
     exact (det_atPoint p K.halfModule.coaction).symm
   exact htau.trans hd

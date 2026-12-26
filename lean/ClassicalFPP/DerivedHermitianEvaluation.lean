@@ -5,7 +5,7 @@ import ClassicalFPP.HermitianInductionCompactEvaluation
 noncomputable section
 
 open CategoryTheory Opposite WithConv
-open ClassicalFPP.CompactHecke ClassicalFPP.RationalComodule ClassicalFPP.PairModule
+open ClassicalFPP.CompactHecke ClassicalFPP.RationalComodule ClassicalFPP.GKModule
 open scoped ComplexConjugate
 
 namespace ClassicalFPP.PairHecke
@@ -24,10 +24,10 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g} (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  [EnoughProjectives (PairModule.{u} Q)]
+  [EnoughProjectives (GKModule.{u} Q)]
   (γP : PairConjugation P) (hC : AlgebraicPointsSeparate C)
   (γQ : PairConjugation Q) (hB : AlgebraicPointsSeparate B)
   (lC : WithConv (C →ₗ[ℂ] ℂ)) (hlC : IsLeftIntegral lC) (h₁C : lC (1 : C) = 1)
@@ -46,7 +46,7 @@ variable (η : (bernsteinFunctor D hD hDfin S hS hSfin r hP hQ).op ⋙
     restrictedHermitianDualFunctor γP hC hP ≅
       restrictedHermitianDualFunctor γQ hB hQ ⋙
         zuckermanFunctor (Q := Q) hP r.coordinate.toCoalgHom.toLinearMap)
-  (X : PairModule.{u} Q)
+  (X : GKModule.{u} Q)
   (R : ProjectiveResolution X) (n : ℕ)
 
 local notation "J" => Functor.obj (Functor.mapHomologicalComplex (Ind) (ComplexShape.down ℕ)) R.complex
@@ -59,7 +59,7 @@ local notation "U" => bernsteinDerivedHermitianDualIsoCohomology D hD hDfin S hS
 private def dualResolutionDerivedIso :
     (zuckermanDerived hP hQ r.coordinate.toCoalgHom.toLinearMap n).obj ((L).obj (op X)) ≅
       (T).homology n := by
-  letI : EnoughInjectives (PairModule.{u} Q) := enoughInjectives hQ
+  letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
   exact InjectiveResolution.isoRightDerivedObj (I) (Γ) n
 
 local notation "b" => dualResolutionDerivedIso r hP hQ γQ hB lB hlB h₁B X R n

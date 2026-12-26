@@ -10,7 +10,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct BigOperators
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -25,8 +25,8 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [DecidableEq ι] [DecidableEq κ]
   {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
-  (Z : PairModule.{u} Q.leviPair)
+  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (Z : GKModule.{u} Q.leviPair)
   (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
@@ -35,8 +35,8 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
   (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-  [EnoughProjectives (PairModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC))]
+  [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))]
 
 local notation "MP" => Q.compactLieAtLeviGroup hC
 local notation "H" => Q.compactLeviTangent hC
@@ -53,7 +53,7 @@ local notation "hH" => Q.compactLeviTangentPair_full hC hB
 local notation "l" => CompactHecke.localUnit S hS (Singleton.singleton j₀)
 local notation "hl" => CompactHecke.integralAtTrivial_left S hS j₀ hj₀
 local notation "h₁" => CompactHecke.integralAtTrivial_one S hS j₀ hj₀
-local notation "UM" => StableSubmodule.asPairModule (Q.oppositeInducedCompactSubmodule hC Z)
+local notation "UM" => StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z)
 
 local instance bottomCycleRestrictedFinite :
     FiniteDimensional ℂ (restrictCompact (r) T).V := inferInstanceAs (FiniteDimensional ℂ T.V)
@@ -132,7 +132,7 @@ theorem compactBottomLayerStandardCycleLift_sum (n : ℕ) {α : Type u}
       (c).hom.app ((StdC).X n) ((τ).inv.app ((StdJ).complex.X n)
         ((coinvariantRelations (tensorProduct ((StdJ).complex.X n) (TD) hB)).mkQ
           ((compactLieInducedGenerator (H)
-            (relativeExteriorPairModule (H) (MP) (HP) (hM) (hi) hB (hinc) (hder) n).action
+            (relativeExteriorGKModule (H) (MP) (HP) (hM) (hi) hB (hinc) (hder) n).action
               (exteriorPower.map n (LieSubalgebra.toSubmodule (H)).mkQ
                 (exteriorPower.map n (LieSubalgebra.incl (J)).toLinearMap
                   (exteriorPower.map n (LieSubalgebra.incl (N)).toLinearMap (w a)))) ⊗ₜ[ℂ]
@@ -156,4 +156,3 @@ theorem compactBottomLayerStandardCycleLift_sum (n : ℕ) {α : Type u}
   exact (congrArg ((E).inv.f n) ht).trans hp
 
 end ClassicalFPP.ProperThetaStableParabolic
-

@@ -1,10 +1,18 @@
 """Declarations corresponding to the numbered general results of Section 3."""
 
 
-CONDITIONAL_PROOFS = {"3.3", "3.4", "3.5", "3.12"}
+CONDITIONAL_PROOFS = {"3.1", "3.2", "3.3", "3.4", "3.5", "3.12"}
 
 
 PROOFS = {
+    "3.1": {
+        "modules": ["ClassicalFPP.SectionThreeUnitary"],
+        "declarations": ["ClassicalFPP.standardUnitaryTheorem31"],
+    },
+    "3.2": {
+        "modules": ["ClassicalFPP.SectionThreeUnitary"],
+        "declarations": ["ClassicalFPP.standardUnitaryTheorem32"],
+    },
     "3.3": {
         "modules": ["ClassicalFPP.SectionThreeSignatureTransfer"],
         "declarations": [
@@ -14,7 +22,7 @@ PROOFS = {
     },
     "3.4": {
         "modules": ["ClassicalFPP.SectionThreeClassicalRange", "ClassicalFPP.SectionThreeTypeARange",
-                    "ClassicalFPP.BottomLayerApplications"],
+                    "ClassicalFPP.BottomLayerApplications", "ClassicalFPP.SectionThreeSelectedRealization"],
         "declarations": [
             "ClassicalFPP.SectionThree.separated_classical_parabolic_good_range",
             "ClassicalFPP.SectionThree.separated_typeA_parabolic_good_range",
@@ -24,7 +32,7 @@ PROOFS = {
     },
     "3.5": {
         "modules": ["ClassicalFPP.SectionThreeTerminalTransfer", "ClassicalFPP.SectionThreeTerminalRange",
-                    "ClassicalFPP.BottomLayerApplications"],
+                    "ClassicalFPP.BottomLayerApplications", "ClassicalFPP.SectionThreeSelectedRealization"],
         "declarations": [
             "ClassicalFPP.UnitaryMatrixCoordinates.terminal_typeB_positive_of_bottom_layer_transfer",
             "ClassicalFPP.UnitaryMatrixCoordinates.terminal_typeD_positive_of_bottom_layer_transfer",

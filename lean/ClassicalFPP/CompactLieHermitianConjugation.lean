@@ -10,7 +10,7 @@ open scoped TensorProduct ComplexConjugate
 namespace ClassicalFPP.PairConjugation
 
 variable {B g k : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  [LieRing k] [LieAlgebra ℂ k] {P : AlgebraicPair B g} {K : AlgebraicPair B k}
+  [LieRing k] [LieAlgebra ℂ k] {P : PairCoordinates B g} {K : PairCoordinates B k}
 
 /-- Conjugation restricts along a compatible Lie inclusion with unchanged compact group. -/
 def restrictLie (γ : PairConjugation P) (i : k →ₗ⁅ℂ⁆ g) (hi : Function.Injective i)
@@ -37,11 +37,11 @@ def restrictLie (γ : PairConjugation P) (i : k →ₗ⁅ℂ⁆ g) (hi : Functio
 
 end ClassicalFPP.PairConjugation
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 variable {B g k : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  [LieRing k] [LieAlgebra ℂ k] {P : AlgebraicPair B g} {K : AlgebraicPair B k}
+  [LieRing k] [LieAlgebra ℂ k] {P : PairCoordinates B g} {K : PairCoordinates B k}
   (γ : PairConjugation P) (i : k →ₗ⁅ℂ⁆ g) (hi : Function.Injective i)
   (ht : i.comp K.inclusion = P.inclusion)
   (ha : (i.toLinearMap.rTensor B).comp K.adjoint.coact = P.adjoint.coact.comp i.toLinearMap)
@@ -61,7 +61,7 @@ set_option backward.isDefEq.respectTransparency false in
 while retaining the compact group. The comparison preserves evaluation. -/
 def restrictedHermitianDual_restrictLieNatIso :
     HP ⋙ Res ≅ (Res).op ⋙ HK := by
-  let component (X : PairModule.{u} P) :
+  let component (X : GKModule.{u} P) :
       (Res).obj ((HP).obj (Opposite.op X)) ≅ (HK).obj (Opposite.op ((Res).obj X)) := by
     let Y := (Res).obj X
     let A := (Res).obj ((HP).obj (Opposite.op X))
@@ -99,13 +99,13 @@ def restrictedHermitianDual_restrictLieNatIso :
     (restrictedHermitianDualFunctor_evaluation (γK) hB hK ((Res).map f.unop) φ v).symm
 
 theorem restrictedHermitianDual_restrictLieNatIso_evaluation
-    (X : PairModule.{u} P) (f : ((HP).obj (Opposite.op X)).V) (v : X.V) :
+    (X : GKModule.{u} P) (f : ((HP).obj (Opposite.op X)).V) (v : X.V) :
     restrictedHermitianEvaluation ((Res).obj X) (γK) hB hK
       (linearMap ((restrictedHermitianDual_restrictLieNatIso γ i hi ht ha c hc hB hP hK).hom.app
         (Opposite.op X)) f) v =
     restrictedHermitianEvaluation X γ hB hP f v := rfl
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule
 
 namespace ClassicalFPP.CartanPair
 
@@ -146,7 +146,7 @@ variable {A₀ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
 /-- The real structure on the algebraic compact Lie pair. -/
 def compactLiePairConjugation (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
     (hP : P.AdjointDefinedOverReal) : PairConjugation (P.compactLiePair hC) :=
-  (P.algebraicPairConjugation hP).restrictLie P.k.incl Subtype.val_injective
+  (P.pairCoordinatesConjugation hP).restrictLie P.k.incl Subtype.val_injective
     (P.compactLiePair_inclusion hC) (P.compactLiePair_adjoint hC) P.compactLieConjugation (fun _ ↦ rfl)
 
 end ClassicalFPP.CartanPair

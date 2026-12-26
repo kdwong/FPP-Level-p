@@ -19,7 +19,7 @@ universe u
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A]
   [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [LieRing l] [LieAlgebra ℂ l] [FiniteDimensional ℂ g] [FiniteDimensional ℂ l]
-  {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+  {P : PairCoordinates A g} {L : PairCoordinates B l}
 
 /-- The parabolic adjoint trace is the sum of the traces on the radical
 and on the inducing Levi, evaluated at the projected tangent. -/

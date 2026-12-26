@@ -1,3 +1,4 @@
+import ClassicalFPP.SectionFourSymplecticTheorem23
 import ClassicalFPP.SectionFourLeviTensorFactors
 import ClassicalFPP.SectionFourOriginalProductHighestFactors
 import ClassicalFPP.SectionFourOriginalUnitaryTransfer
@@ -29,15 +30,15 @@ attribute [local reducible] originalNativeCompactWeightData
 /-- Equal real conjugations give the same invariant Hermitian forms. -/
 def formOfConjugationEq
     {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair B g}
-    {Y : PairModule P} {γ γ' : PairConjugation P}
+    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
+    {Y : GKModule P} {γ γ' : PairConjugation P}
     (h : γ = γ') (H : Y.InvariantHermitianForm γ') :
     Y.InvariantHermitianForm γ := h.symm ▸ H
 
 theorem formOfConjugationEq_toForm
     {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair B g}
-    {Y : PairModule P} {γ γ' : PairConjugation P}
+    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
+    {Y : GKModule P} {γ γ' : PairConjugation P}
     (h : γ = γ') (H : Y.InvariantHermitianForm γ') :
     (formOfConjugationEq h H).toForm = H.toForm := by
   cases h
@@ -84,7 +85,7 @@ def HasNativeSpectatorWeight {m : ℕ} {U : Type} [AddCommGroup U] [Module ℂ U
 set_option backward.isDefEq.respectTransparency.types true
 
 variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule
+  (X : HarishChandraAction
     (A₀ := (compactSymplecticCoordinateAlgebra (n + 1) : Type))
     (g₀ := LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ)
     (originalSymplecticCartanPair (n + 1)) V)
@@ -155,7 +156,7 @@ theorem original_lemma42_factors_exist
   obtain ⟨b, hb⟩ := originalSelectedLevi_exists_twisted_form μ hμ hc (C) (I) h23 H hH
   have hTirr : (T).IsIrreducible := pairCharacterTwist_irreducible χ (Z).inducing (Z).irreducible
   have hTfin : HasFiniteMultiplicities (T).coaction :=
-    pairCharacterTwist_hasFiniteMultiplicities χ (Z).inducing (Z).harishChandra.2
+    pairCharacterTwist_hasFiniteMultiplicities χ (Z).inducing ((Z).inducing.admissible (Z).harishChandra)
   obtain ⟨K, hK⟩ := exists_originalContentLeviForm (n + 1) μ hμ hc (C).realAdjoint (T) b
   exact LeviTensorFactors.nonempty_of_form c (Axes) (lemma42_local_separated c a ha)
     ((Q).leviPairConjugation (C).realAdjoint) (T) (contentLocalProductAxes_abs_disjoint c a ha)
@@ -256,22 +257,26 @@ theorem original_lemma42
     (H : X.InvariantHermitianForm) (hH : H.Nondegenerate) :
     (∀ s : Fin n, signedContent μ s.castSucc - signedContent μ s.succ ≤
       (μ s.castSucc : ℝ) - μ s.succ + 1) ∧
-    ∃ S : Factors, OriginalLemma42Transfer X μ hμ hc δ hX hlowδ hδ h23 a ha S H := by
+    ∃ S : OriginalLemma42Factors X μ hμ hc δ hX hlowδ hδ (symplecticTheorem23 (n + 1)) a ha,
+      OriginalLemma42Transfer X μ hμ hc δ hX hlowδ hδ (symplecticTheorem23 (n + 1)) a ha S H := by
+  have hsel := symplecticTheorem23 (n + 1)
+  let selected := (I).selectedLevi hsel
+  let twist := pairCharacterTwist χ selected.inducing
   refine ⟨adjacent_content_bound μ hμ, ?_⟩
-  obtain ⟨S⟩ := original_lemma42_factors_exist X μ hμ hc δ hX hlowδ hδ h23 a ha H hH
+  obtain ⟨S⟩ := original_lemma42_factors_exist X μ hμ hc δ hX hlowδ hδ hsel a ha H hH
   obtain ⟨σ, hσ, w, hw⟩ :=
-    original_lemma42_prescribed_spectator X μ hμ hc δ hX hlowδ hδ h23 a ha
+    original_lemma42_prescribed_spectator X μ hμ hc δ hX hlowδ hδ hsel a ha
       S.Y.coaction S.W.coaction S.E S.E_bijective
   dsimp only [originalLemma42_spectatorWeight] at hw
   refine ⟨S, ?_⟩
   intro F hγ hcompact
-  let HYF := originalLemma42_unitaryForm X μ hμ hc δ hX hlowδ hδ h23 a ha S F hγ
+  let HYF := originalLemma42_unitaryForm X μ hμ hc δ hX hlowδ hδ hsel a ha S F hγ
   have hHYF : HYF.toForm = S.HY.toForm :=
-    originalLemma42_unitaryForm_toForm X μ hμ hc δ hX hlowδ hδ h23 a ha S F hγ
+    originalLemma42_unitaryForm_toForm X μ hμ hc δ hX hlowδ hδ hsel a ha S F hγ
   letI := productRationalTensor S.Y.coaction S.W.coaction
   letI := corestrictRationalComodule («C» := Bfull) («D» := Bprod)
     (compactLeviProductComplexHopfEquiv c (Axes) (lemma42_local_separated c a ha)).toBialgHom.toCoalgHom
-    (T).coaction
+    twist.coaction
   have hform : ∀ y w, S.b.toForm (S.E (y ⊗ₜ[ℂ] w)) (S.E (y ⊗ₜ[ℂ] w)) =
       HYF.toForm y y * S.HW.toForm w w := by
     intro y w
@@ -281,7 +286,7 @@ theorem original_lemma42
   constructor
   · intro ε i j hpos hwit hrows
     obtain ⟨hnext, hstrip, _, hindef⟩ :=
-      original_lemma42_actual_unitary_transfer (n := n) (V := V) μ hμ hc X δ hX hlowδ hδ h23 a ha
+      original_lemma42_actual_unitary_transfer (n := n) (V := V) μ hμ hc X δ hX hlowδ hδ hsel a ha
         H hH S.b S.b_nondegenerate F hcompact S.Y S.W HYF S.HW
         S.W_irreducible S.HW_ne_zero S.E hform σ hσ w hw ε i j hpos hwit hrows
     exact ⟨hμ, hnext, (by cases ε <;> simpa using hstrip),
@@ -291,7 +296,7 @@ theorem original_lemma42
     intro hx
     let ν := contentLocalReversedRow c a d k μ
     have hbase := original_lemma42_reversed_base (n := n) (V := V)
-      μ hμ hc X δ hX hlowδ hδ h23 a ha
+      μ hμ hc X δ hX hlowδ hδ hsel a ha
       F M hM hcompact hrev S.Y S.W S.E S.E_bijective σ hσ w hw
       d k hd hk hx hlocal e
     obtain ⟨_, θ, _, hlow, hδ', hsites, hcontents, hν⟩ := hbase
@@ -309,15 +314,15 @@ theorem original_lemma42
     have hout := contentLocalReversedRow_outside_abs_level c a d k ha μ
     have hdirectional := originalUnitary_directional_witness_types (n + 1) μ hμ hc (C) a ha F hcompact
         S.Y S.W HYF S.HW S.W_irreducible S.HW_ne_zero
-        (T).coaction S.E S.b.toForm hform σ hσ w hw ν hout ε i j hposY hwitY
+        twist.coaction S.E S.b.toForm hform σ hσ w hw ν hout ε i j hposY hwitY
     obtain ⟨_, _, θ₀, θ₁, _, _, ho₀, _, hh₀, hh₁, u, v, hu, hv, hs, _⟩ := hdirectional
     let τ₀ := originalContentLocalProductLeviType c a ha θ₀
     let τ₁ := originalContentLocalProductLeviType c a ha θ₁
-    have hlow₀ : (C).IsLeviLowest (T) τ₀ (ζ ν) := ⟨ho₀, hh₀, hlow.2.2⟩
-    have hlow₀' := Eq.mp (congrArg (fun ξ : (C).Weight ↦ (C).IsLeviLowest (T) τ₀ ξ)
-      (originalContentTwistedWeight_selected (n + 1) μ hμ hc (C) (Z) rfl ν)) hlow₀
+    have hlow₀ : (C).IsLeviLowest twist τ₀ (ζ ν) := ⟨ho₀, hh₀, hlow.2.2⟩
+    have hlow₀' := Eq.mp (congrArg (fun ξ : (C).Weight ↦ (C).IsLeviLowest twist τ₀ ξ)
+      (originalContentTwistedWeight_selected (n + 1) μ hμ hc (C) selected rfl ν)) hlow₀
     have hh₁' := Eq.mp (congrArg (fun ξ : (C).Weight ↦ (C).IsLeviHighestWeight τ₁ ξ)
-      (originalContentTwistedWeight_selected (n + 1) μ hμ hc (C) (Z) rfl
+      (originalContentTwistedWeight_selected (n + 1) μ hμ hc (C) selected rfl
         (unfoldedDirectionalWeight ν ε (contentLevelIndex c a i)
           (contentNegativeLevelIndex c a j)))) hh₁
     have hp : 0 < signedContent ν (contentLevelIndex c a i) := by
@@ -327,7 +332,7 @@ theorem original_lemma42
       rw [hcontents, contentNegativeLevelIndex_level c a j]
       exact neg_neg_of_pos ha
     obtain ⟨_, hnext, hstrip, _, hindef⟩ :=
-      original_lemma42_compact_transfer μ hμ hc X δ hX hlowδ hδ h23
+      original_lemma42_compact_transfer μ hμ hc X δ hX hlowδ hδ hsel
         H hH S.b S.b_nondegenerate ν ε (contentLevelIndex c a i)
         (contentNegativeLevelIndex c a j) hp hn hrows τ₀ τ₁
         hlow₀' hh₁' ⟨u, hu⟩ ⟨v, hv⟩ hs

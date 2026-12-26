@@ -96,6 +96,8 @@ FAMILIES = [
            r"$\tau_-=(1^{s+j-1},0^b,(-1)^{s+1})$ satisfies the multiplicity, Hermiticity, detection and injectivity "
            r"hypotheses of Theorem 3.12 and its ambient dominance and occurrence condition (3.3).",
            "3.8 3.10 3.12 4.3 4.4",
+           r"Group equal signed exponents in a Levi. For both line characters and their products with the degree-two discrete planes, decompose the relative induction at zero using the finite commuting algebra and orthogonal splitting.",
+           r"Identify the compact evaluations for associated flags. The crossed coroot inequalities give regularity of the normalized standard operators. Apply the positive image theorem on each tempered summand and use the multiplicity-one compact type to select the quotient.",
            r"On the dual tensor of two exterior powers, wedge the same moving sign axis into each factor. The resulting nonzero summands have distinct axis supports.",
            r"Bound exchange degrees by two and check the end and parity thresholds. Restore the exterior shift and check horizontal-strip removal."),
     result("4.6", "Lemma", "plateau", "Plateau normal form",
@@ -144,19 +146,30 @@ FAMILIES = [
            + r"Move the nonempty set of central lines with $x_i\geq h$. Some constituent $V_\tau$ of "
            r"$V_\eta\otimes\operatorname{Sym}^2\mathbb C^N$ with $\tau_1\leq A+1$ satisfies Theorem 3.12 and (3.3).",
            "3.8 3.10 3.12 4.3 4.6 4.7 4.8 4.9",
+           r"Order the dominant representatives of the real exponents. The separating inequalities preserve the zero Levi for $v\geq 0$. At zero choose the irreducible quotient with lowest type $V_\eta$. The same tempered summand gives its continuation by the positive image theorem.",
+           r"Multiplicity one determines the quotient up to a unique isomorphism commuting with the quotient maps. Reordering equal exponents crosses only roots of parameter zero, so the normalized comparisons in the two directions are inverse to one another.",
+           r"Project to this summand before the first comparison. Twist the initial relative operator by the common determinant character, normalize the successive wall operators on their least compact types and use induction in stages. The long product has the kernel of the selected quotient map.",
            r"Use the single possible change of fiber to bound all local types. For moving exponents verify $x>A$, $x\pm t_i>(k_i+1)/2$, and $x\pm y>1$ on fixed lines.",
            r"Subtract the Cartan-component eigenvalue from the tensor Casimir and evaluate on the square of a moving line. Its parity gives a nonzero result.",
            r"Check that restoring the exterior shift preserves both dominance and horizontal-strip occurrence."),
     family("4.case", "splitproof", r"$G=\mathrm{Sp}(2n,\mathbb R)$", "4.3 4.5 4.10",
-           r"Suppose that the given invariant Hermitian form is semidefinite on the first noncompact level. Rescale it to be positive there. The type C coroot calculation gives an absolute spectral gap $(\ell,h)$ of width greater than one. Choose the ordinary quotient supplied by Proposition 4.5 and let $E$ consist of its lines with exponent at least $h$.",
-           r"If $E$ contains a sign line, apply Proposition 4.5. Otherwise Proposition 4.3 gives an absolute split exponent at least $h$ on the zero-content factor. The assumed comparison of exponents shows $E\ne\varnothing$.",
-           r"Every line in $E$ is then trivial. The assumed realization of the enlarged datum permits the application of Proposition 4.10. The resulting opposite signs on the first noncompact level again contradict positivity.",
+           r"Suppose that the form is semidefinite on $X_{\leq\mathfrak p}$. Normalize it to be positive there. Choose a gap $(\ell,h)$ in the absolute spectral coordinates with $0\leq\ell<h-1$. By Proposition 4.3 and the comparison at the central cut, the ordinary quotient of Proposition 4.5 has a nonempty set $E$ of lines of exponent at least $h$. A sign line in $E$ contradicts positivity by Proposition 4.5.",
+           r"Otherwise orient the lowest weight by reflection if necessary. Restrict the fine parameter to the Levi of the selected plateau. Form a second dominant ordinary presentation of the same central factor. Uniqueness of ordinary cuspidal support identifies the line characters before the shift. Each pair of contents $\pm\gamma$ gives a plane of degree $2\gamma+1$. The unpaired contents $1,\ldots,m$ give the scalar holomorphic factor of lowest weight $\det^{m+1}$, trivial for $m=0$. The shift multiplies every line character by $\operatorname{sgn}^{m}$.",
+           r"Proposition 4.3 bounds the absolute values of the two coordinates $t\pm\gamma$ of each plane and the unpaired contents by $\ell$. The gap bounds every fixed line by $\ell$. Choose a dominant order in which $E$ remains separated along the ray. Group the equal exponents and select an irreducible tempered summand on which the initial quotient map is nonzero. The corresponding long images retain the lowest type and give the prescribed quotient at the initial point.",
+           r"Proposition 4.10 gives opposite signs on the retained factor. For a proper Levi, tensor with the unchanged exterior type and restore the horizontal two-strip. The bottom-layer comparison transfers both signs with one common scalar. Undoing any reflection gives the same contradiction on $X_{\leq\mathfrak p}$.",
            hypotheses=(
-               r"Fix an integral lowest $K$-type $\delta$, use the positive system attached to its highest weight, "
-               r"and assume that the invariant Hermitian form is nondegenerate. "
-               r"Assume the supplied representation-theoretic inputs of Propositions 4.3, 4.5 and 4.10, "
-               r"the comparison of zero-content exponents, and the realization of the enlarged induction stated below. "),
-           reuse=("ClassicalFPP.PositiveCartan.DominantRealParameter.exists_typeC_absoluteSpectralGap",)),
+               r"Fix an integral lowest $K$-type $\delta$ and the positive system attached to its highest weight. "
+               r"Assume that the invariant Hermitian form is nondegenerate. "
+               r"Assume the unitary signature statements of Theorems 3.1 and 3.2 and use the cited results on cohomological induction, unitary groups, the fine and ordinary Langlands classifications, discrete series and normalized intertwining operators. "),
+           reuse=("ClassicalFPP.SectionFour.selectedMovingLines_of_proposition45",
+                  "ClassicalFPP.SectionFour.central_ordinary_presentation",
+                  "ClassicalFPP.SectionFour.selectedLines_parameters",
+                  "ClassicalFPP.SectionFour.fineParameters_chain_bound",
+                  "ClassicalFPP.SectionFour.holomorphic_series",
+                  "ClassicalFPP.SectionFour.enlarged_langlands_family",
+                  "ClassicalFPP.SectionFour.original_proposition410",
+                  "ClassicalFPP.SectionFour.plateau_deformation",
+                  "ClassicalFPP.SectionFour.enlarged_induction")),
 ]
 
 QUAT = (
@@ -209,23 +222,29 @@ FAMILIES += [
                   "ClassicalFPP.AbsoluteSpectralGap.quaternionic_weight_one",
                   "ClassicalFPP.quaternionic_exchange_bounds")),
     family("5.case", "quaternionicsp", r"$G=\mathrm{Sp}(p,q)$", "2.3 3.1 3.2 3.3 3.4 5.1 5.2 5.3",
-           GAP + r"Assume the identifications specified below. Suppose, for the sake of contradiction, that the invariant form is not indefinite on the first level. "
-           r"By Lemma 5.1 a directional witness cannot lower a coordinate of content greater than one.",
-           r"If no pair of content $1/2$ or $1$ reaches $h$, the argument of Lemma 3.3 using Theorem 3.1 and Theorem 3.2 separates the chains at the content cut $h$. "
-           r"The upper segment is nonempty and a double root gives a proper parabolic. Lemma 3.4 contradicts the hypothesis on induction.",
+           GAP + r"Suppose that the invariant Hermitian form is not indefinite on the first level. Normalize it to be positive there. "
+           r"Choose a lowest compact type. On the fine Cartan a pair of content $c$ contributes $c\pm x$ with $x\geq0$. "
+           r"The determinant twist on the Siegel Levi translates the centres by $(p+q+1)/2$. "
+           r"Theorem 2.3 fixes one real normalization on the entire lowest isotypic space. By Lemma 5.1 no negative direction on the unitary Levi can lower a coordinate of content greater than one.",
+           r"Suppose no pair of content at most one reaches $h$. Apply the unitary boundary argument to the consecutive blocks and their contragredients. "
+           r"All coordinates of content below $h$ then have absolute value at most $\ell$, and all coordinates of content at least $h$ are at least $h$. "
+           r"Induction in stages preserves these coordinates after restoration of the half-sum of the nilradical roots. "
+           r"The upper segment is nonempty, and a double root makes the parabolic proper. Lemma 3.4 gives a contradiction.",
            r"Order the rows by their numbers of terminal zeros. For the retained group $\mathrm{Sp}(s+m,s)$ of Proposition 5.2, write "
            r"$\lambda=(\lambda_1,\ldots,\lambda_s)$ for the second row and $x_i\geq0$ for the line exponents. "
-           r"The unmatched string $0,1,\ldots,m$ gives $m\leq\ell$. Put $I=\{i:\lambda_i\leq1,\ x_i+(\lambda_i+1)/2\geq h\}$. "
-           r"Then $I$ is nonempty.",
-           r"If $\ell<1$, then $m=0$ and all retained weights are at most one. Otherwise the boundary estimates of Theorem 3.2 "
+           r"Adjoining $0$ to the unmatched coordinates $1,\ldots,m$ gives $m\leq\ell$. Put $I=\{i:x_i+(\lambda_i+1)/2\geq h\}$. "
+           r"Every pair of content at most one is retained, so $I$ is nonempty.",
+           r"If $\ell<1$, then $m=0$ and $\lambda_i\leq 2m+1=1$. Otherwise the boundary estimates of Theorem 3.2 "
            r"exclude a reaching line of higher weight, since each retained centre is at most $m+1<h$. Hence $x_i+(\lambda_i+1)/2\leq\ell$ for $i\notin I$. "
            r"For $i\in I$ with $\lambda_i=0$, the coordinate $x_i-1/2\geq h-1>\ell$ must be at least $h$, so $x_i>\ell+3/2$. "
            r"If $\lambda_i=1$, then $x_i\geq h-1>\ell$, and $x_i\leq1/2$ would give $\ell<1-x_i<h$.",
-           r"Proposition 5.2 fixes the lowest type $(0^{s+m}\mid\lambda)$ with multiplicity one on the whole ray. "
-           r"By Proposition 5.3 the selected constituent has opposite signs on this type and a neighbour. "
-           r"The neighbour raises the first zero of the first row and either lowers the last one or raises the first zero of the second row. "
-           r"The isotypic identifications and Theorem 2.3 transfer "
-           r"the two signs to the first level of $X$, a contradiction."),
+           r"Restriction to the retained axes gives the compact weight $(0^{s+m}\mid\lambda)$. The noncompact shift vanishes on those axes. "
+           r"For a proper Levi, the tensor product rule identifies the corresponding isotypic space with the exterior compact type held fixed. "
+           r"For the whole group, only the ordering of the rows changes. The same restriction computes both possible signed changes of weight.",
+           r"The ordinary correspondence and reordering of associated parabolics place the retained constituent in the prescribed induction. "
+           r"By Proposition 5.2 the lowest type has multiplicity one, so it selects that constituent at the initial point. "
+           r"Proposition 5.3 gives opposite signs on the lowest type and a neighbour. The neighbour raises the first zero of the first row and either lowers the last one or raises the first zero of the second row. "
+           r"By Theorem 2.3 for a proper Levi, or by transport of the form for the whole group, both signs occur on the first level of $X$, a contradiction."),
     result("6.1", "Lemma", "orthcontents", "Orthogonal contents and strict compact boundaries",
            ORTH + COUNTS + r"Counting only compact sites, one has "
            r"$c(B)=\max(0,B-(\epsilon+\delta)/2-n_<(B)-t(B)/2)$. The extra real coordinate in odd–odd "

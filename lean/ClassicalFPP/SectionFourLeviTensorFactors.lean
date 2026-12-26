@@ -28,16 +28,16 @@ variable {A A₁ A₂ g g₁ g₂ : Type}
 
 /-- Tensor factorization with the coefficient algebras and Lie algebras fixed. -/
 structure HermitianLeviTensorFactors
-    (P : AlgebraicPair (ℂ ⊗[ℝ] A) g)
-    (P₁ : AlgebraicPair (ℂ ⊗[ℝ] A₁) g₁)
-    (P₂ : AlgebraicPair (ℂ ⊗[ℝ] A₂) g₂)
+    (P : PairCoordinates (ℂ ⊗[ℝ] A) g)
+    (P₁ : PairCoordinates (ℂ ⊗[ℝ] A₁) g₁)
+    (P₂ : PairCoordinates (ℂ ⊗[ℝ] A₂) g₂)
     (Γ : PairConjugation P) (Γ₁ : PairConjugation P₁) (Γ₂ : PairConjugation P₂)
     (φ : (ℂ ⊗[ℝ] A) →ₗc[ℂ] (ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂)))
-    (j : g₁ × g₂ →ₗ⁅ℂ⁆ g) (M : PairModule.{0} P) where
+    (j : g₁ × g₂ →ₗ⁅ℂ⁆ g) (M : GKModule.{0} P) where
   b : M.InvariantHermitianForm Γ
   b_nondegenerate : b.toForm.Nondegenerate
-  Y : PairModule.{0} P₁
-  W : PairModule.{0} P₂
+  Y : GKModule.{0} P₁
+  W : GKModule.{0} P₂
   Y_harishChandra : Y.IsHarishChandra
   Y_irreducible : Y.IsIrreducible
   W_harishChandra : W.IsHarishChandra
@@ -80,7 +80,7 @@ section GenericFactors
 variable {m p q : ℕ} (c : Fin m → ℝ) (e : Fin m ≃ Fin p ⊕ Fin q)
   (hsep : ∀ (i : Fin p) (j : Fin q), c (e.symm (.inl i)) ≠ c (e.symm (.inr j)))
   (Γ : PairConjugation (originalGradedLeviPair m c))
-  (M : PairModule.{0} (originalGradedLeviPair m c))
+  (M : GKModule.{0} (originalGradedLeviPair m c))
 
 local notation "c₁" => c ∘ e.symm ∘ Sum.inl
 local notation "c₂" => c ∘ e.symm ∘ Sum.inr

@@ -57,7 +57,7 @@ theorem lemma47_wall_highest_weight_bounds
     {G : Type} [Fintype G] [DecidableEq G] (φ : Option J₀ → G) (a : G)
     (hφ : ∀ {x y}, φ x ≠ a → φ x = φ y → x = y)
     (A : ℕ) (hA : 0 < A) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    {E : Type} [AddCommGroup E] [Module ℂ E] (Y : HCModule (originalSymplecticCartanPair m) E)
+    {E : Type} [AddCommGroup E] [Module ℂ E] (Y : HarishChandraAction (originalSymplecticCartanPair m) E)
     (hY : Y.IsIrreducible) (u₀ : E) (hu₀ : u₀ ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
       originalCompactMatrixAction m Y.compactAction X u₀ = ((A : ℂ) * X.trace) • u₀)
@@ -70,7 +70,7 @@ theorem lemma47_wall_highest_weight_bounds
     (hτ : (D).IsHighestWeight τ (originalNativeCompactWeight (n + 1) (fun i ↦ (ν i : ℂ))))
     (hocc : τ.Occurs (compactPieriTensorCoaction δ (lemma47SymmetricSquare (n + 1))))
     (U : Subrepresentation (matrixBlockPointRepresentation (φ ∘ fine) τ.action)) (hU : IsAtom U) :
-    let Z := indcoef A k hk Y.toPairModule
+    let Z := indcoef A k hk Y.toGKModule
     ∀ (F : (Vec τ) →ₗ[ℂ] Z.V), (∃ v ∈ U.toSubmodule, F (atPoint (a₀).ofConv τ.action v) ≠ 0) →
       (∀ (p : B₀ →ₐ[ℂ] ℂ) (v : Vec τ),
         F (atPoint (p.comp (lemma47SplitCompactComplexRestriction (n := n + 1) w).toAlgHom) τ.action v) =

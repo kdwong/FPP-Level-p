@@ -33,9 +33,9 @@ local instance : Module.Flat ℂ B :=
   @Module.Flat.of_free ℂ B _ _ _ (Module.Free.of_divisionRing ℂ B)
 
 /-- The adjoint representation of the original ambient split pair. -/
-abbrev lemma47SplitAdjointModule : PairModule (Q) :=
-  PairModule.restrictCompact (lemma47SplitCompactPairRestriction d)
-    (PairModule.adjointModule (Psp).algebraicPair (Psp).preservesBracket (Psp).adjoint_differential)
+abbrev lemma47SplitAdjointModule : GKModule (Q) :=
+  GKModule.restrictCompact (lemma47SplitCompactPairRestriction d)
+    (GKModule.adjointModule (Psp).pairCoordinates (Psp).preservesBracket (Psp).adjoint_differential)
 
 private theorem mem_originalSplitLevi_iff_lie_eq_zero (X : g) :
     X ∈ L ↔ ⁅H, X⁆ = 0 := by
@@ -81,7 +81,7 @@ def lemma47SplitLeviSubcomodule :
 
 /-- The actual Levi Lie algebra with the full rational compact
 stabilizer of the split element. -/
-def lemma47SplitLeviPair : AlgebraicPair B L where
+def lemma47SplitLeviPair : PairCoordinates B L where
   inclusion :=
     { toFun := fun D ↦ ⟨(Q).inclusion D, lemma47SplitAmbientPair_inclusion_mem_levi d D⟩
       map_add' D E := Subtype.ext ((Q).inclusion.map_add D E)

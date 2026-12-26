@@ -28,10 +28,10 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 private abbrev ordinaryParameterCompactComparison
     {C E k l : Type} [CommRing C] [HopfAlgebra ℂ C] [CommRing E] [HopfAlgebra ℂ E]
     [LieRing k] [LieAlgebra ℂ k] [LieRing l] [LieAlgebra ℂ l]
-    {M : AlgebraicPair C k} {L : AlgebraicPair E l}
+    {M : PairCoordinates C k} {L : PairCoordinates E l}
     (N : OrdinaryInduction.NormalizedData M L)
     (hM : EnvelopingCoaction.PreservesBracket M.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule.{0} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
     (χ' : PairCharacter N.parabolicData.parabolicPair) : Prop :=
   let U := (N.parameterFunctor χ hM).obj Z
   let V := (N.parameterFunctor χ' hM).obj Z
@@ -40,18 +40,18 @@ private abbrev ordinaryParameterCompactComparison
   ∃ f : Hom ℂ C U.V V.V, Function.Bijective f ∧ ∀ x,
     N.parameterEvaluation hM χ' Z (f x) = N.parameterEvaluation hM χ Z x
 
-/-- An isomorphism of ordinary pair modules preserving the inducing evaluation. -/
+/-- An isomorphism of ordinary joint modules preserving the inducing evaluation. -/
 private abbrev ordinaryParameterEvaluationIso
     {C E k l : Type} [CommRing C] [HopfAlgebra ℂ C] [CommRing E] [HopfAlgebra ℂ E]
     [LieRing k] [LieAlgebra ℂ k] [LieRing l] [LieAlgebra ℂ l]
-    {M : AlgebraicPair C k} {L : AlgebraicPair E l}
+    {M : PairCoordinates C k} {L : PairCoordinates E l}
     (N : OrdinaryInduction.NormalizedData M L)
     (hM : EnvelopingCoaction.PreservesBracket M.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule.{0} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
     (N' : OrdinaryInduction.NormalizedData M L)
     (χ' : PairCharacter N'.parabolicData.parabolicPair) : Prop :=
   ∃ E : (N.parameterFunctor χ hM).obj Z ≅ (N'.parameterFunctor χ' hM).obj Z,
-    (N'.parameterEvaluation hM χ' Z).comp (PairModule.linearMap E.hom) =
+    (N'.parameterEvaluation hM χ' Z).comp (GKModule.linearMap E.hom) =
       N.parameterEvaluation hM χ Z
 
 private local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
@@ -82,7 +82,7 @@ theorem zeroSignFlag_stable (p : B →ₐ[ℂ] ℂ) (X : g) (hX : X ∈ D) :
     zeroSignPointDiagonal n p i * entry * zeroSignPointDiagonal n p j) hz).trans (by simp)
 
 /-- The actual sign coaction on the parabolic of any signed flag. -/
-def zeroSignFlagParabolicPair : AlgebraicPair B D where
+def zeroSignFlagParabolicPair : PairCoordinates B D where
   inclusion := 0
   adjoint :=
     letI := (O).adjoint
@@ -102,13 +102,13 @@ set_option maxHeartbeats 4000000 in
 /-- For a regular flag this is its ordinary normalized inducing datum
 with the original finite sign coefficient and the split spectrum in the
 continuous character. -/
-def zeroSignFlagNormalizedData : OrdinaryInduction.NormalizedData (P).algebraicPair T := by
+def zeroSignFlagNormalizedData : OrdinaryInduction.NormalizedData (P).pairCoordinates T := by
   have hO := zeroSignAmbient_preservesBracket n
   have hQ : EnvelopingCoaction.PreservesBracket (Q).adjoint :=
     EnvelopingCoaction.preservesBracket_of_injective (Q).adjoint (O).adjoint
       hO (D).incl Subtype.val_injective (zeroSignFlagParabolic_adjoint a)
-  let N := relativeDataOfProjection (P).algebraicPair T (O)
-    (coordinatePairRestriction (P).algebraicPair (zeroSignRestriction n)) (D) (Q)
+  let N := relativeDataOfProjection (P).pairCoordinates T (O)
+    (coordinatePairRestriction (P).pairCoordinates (zeroSignRestriction n)) (D) (Q)
     (by ext X; rw [zeroSign_tangent_eq_zero X]; simp)
     (zeroSignFlagParabolic_adjoint a) 0 (by ext X i; exact Fin.elim0 i)
     (by
@@ -212,14 +212,14 @@ def zeroSignFlagParameter (ν : Module.Dual ℂ (Fin n → ℂ)) : PairCharacter
   tangent := by intro signTangent; rw [zeroSign_tangent_eq_zero signTangent]; simp [tangentFunctional]
 
 /-- Normalized algebraic ordinary induction at a regular signed flag. -/
-def zeroSignFlagPrincipal (Z : PairModule.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ)) :
-    PairModule.{0} (P).algebraicPair :=
+def zeroSignFlagPrincipal (Z : GKModule.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ)) :
+    GKModule.{0} (P).pairCoordinates :=
   ((zeroSignFlagNormalizedData a).parameterFunctor (zeroSignFlagParameter a ha ν)
     (P).preservesBracket).obj Z
 
 /-- The ordinary normalized compact fibres of a regular signed flag
 are canonically identified by their evaluations in the sign coefficient. -/
-theorem zeroSignFlagPrincipal_compactEquiv (Z : PairModule.{0} T)
+theorem zeroSignFlagPrincipal_compactEquiv (Z : GKModule.{0} T)
     (ν ν' : Module.Dual ℂ (Fin n → ℂ)) :
     ordinaryParameterCompactComparison (zeroSignFlagNormalizedData a) (P).preservesBracket
       (zeroSignFlagParameter a ha ν) Z (zeroSignFlagParameter a ha ν') := by
@@ -292,9 +292,9 @@ set_option maxHeartbeats 1200000 in
 diagonal inducing character. The isomorphism preserves the actual
 inducing evaluation used in the normalized ordinary construction. -/
 theorem zeroSignFlagPrincipal_exists_iso
-    (N : OrdinaryInduction.NormalizedData (P).algebraicPair T)
+    (N : OrdinaryInduction.NormalizedData (P).pairCoordinates T)
     (χ : PairCharacter N.parabolicData.parabolicPair) (hχ : (χ.value : B) = 1)
-    (Z : PairModule.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ))
+    (Z : GKModule.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ))
     (hD : N.parabolicData.parabolic = D)
     (hr : N.parabolicData.compact.coordinate = zeroSignRestriction n)
     (h₀ : N.parabolicData.projection = 0)
@@ -333,7 +333,7 @@ theorem zeroSignFlagPrincipal_exists_iso
 
 
 /-- The first chamber of the gallery is the original module of Lemma 4.4. -/
-theorem zeroSignFlagPrincipal_initial_iso (Z : PairModule.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ)) :
+theorem zeroSignFlagPrincipal_initial_iso (Z : GKModule.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ)) :
     let x := zeroPrincipalSplitGrading n
     let hx : Function.Injective (OrdinaryInduction.splitDiagonalWeights (R := ℝ) x) :=
       zeroSplitDiagonal_injective n
@@ -351,7 +351,7 @@ theorem zeroSignFlagPrincipal_same_chamber (b : Fin n → ℝ)
     (h : ∀ i j : Fin n ⊕ Fin n, w i < w j ↔
       OrdinaryInduction.splitDiagonalWeights (R := ℝ) b i <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ) b j)
-    (Z : PairModule.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ)) :
+    (Z : GKModule.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ)) :
     ordinaryParameterEvaluationIso (zeroSignFlagNormalizedData a) (P).preservesBracket
       (zeroSignFlagParameter a ha ν) Z (zeroSignFlagNormalizedData b)
       (zeroSignFlagParameter b hb ν) := by

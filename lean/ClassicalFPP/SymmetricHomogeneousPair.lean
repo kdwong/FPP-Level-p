@@ -12,13 +12,13 @@ set_option maxRecDepth 4096
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 attribute [local instance] LieRing.ofAssociativeRing
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair B g} (X : PairModule.{u} P)
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g} (X : GKModule.{u} P)
 
 local notation "S" => SymmetricAlgebra ℂ X.V
 local notation "ι" => SymmetricAlgebra.ι ℂ X.V
@@ -47,7 +47,7 @@ private theorem euler_coaction (a : S) :
   | mul a b ha hb => simp only [Derivation.leibniz, smul_eq_mul, map_add, map_mul, ha, hb]
 
 /-- The Euler derivation is an endomorphism of the symmetric-algebra
-pair module. -/
+joint module. -/
 def symmetricEuler : symmetricAlgebra X ⟶ symmetricAlgebra X := by
   refine ofMap (E).toLinearMap ⟨?_, ?_⟩
   · intro x a
@@ -69,8 +69,8 @@ def symmetricHomogeneousSubmodule (n : ℕ) : (symmetricAlgebra X).StableSubmodu
 
 /-- The degree-$n$ symmetric coefficient inherits both actions of the
 original algebraic pair. -/
-def symmetricHomogeneous (n : ℕ) : PairModule.{u} P :=
-  (symmetricHomogeneousSubmodule X n).asPairModule
+def symmetricHomogeneous (n : ℕ) : GKModule.{u} P :=
+  (symmetricHomogeneousSubmodule X n).asGKModule
 
 theorem mem_symmetricHomogeneousSubmodule (n : ℕ) (a : S) :
     a ∈ (symmetricHomogeneousSubmodule X n).carrier ↔ E a = (n : ℂ) • a := by
@@ -89,5 +89,4 @@ theorem symmetric_generator_pow_mem (n : ℕ) (v : X.V) :
     simp only [Nat.add_one_sub_one, smul_eq_mul, ← pow_succ]
     exact Nat.cast_smul_eq_nsmul ℂ (n + 1) ((ι v) ^ (n + 1)) |>.symm
 
-end ClassicalFPP.PairModule
-
+end ClassicalFPP.GKModule

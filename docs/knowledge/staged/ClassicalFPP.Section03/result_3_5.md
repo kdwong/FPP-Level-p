@@ -29,6 +29,7 @@ lean:
   - ClassicalFPP.SectionThreeTerminalTransfer
   - ClassicalFPP.SectionThreeTerminalRange
   - ClassicalFPP.BottomLayerApplications
+  - ClassicalFPP.SectionThreeSelectedRealization
   declarations:
   - ClassicalFPP.UnitaryMatrixCoordinates.terminal_typeB_positive_of_bottom_layer_transfer
   - ClassicalFPP.UnitaryMatrixCoordinates.terminal_typeD_positive_of_bottom_layer_transfer
@@ -55,6 +56,6 @@ verification:
 
 **Existing declarations.** `ClassicalFPP.SectionThree.terminal_typeB_parabolic_good_range`, `ClassicalFPP.SectionThree.terminal_typeD_parabolic_good_range`, `ClassicalFPP.UnitarySignatureContext.spectral_steps_le_one_of_theorem23`, `ClassicalFPP.UnitaryMatrixCoordinates.terminal_typeB_positive_of_bottom_layer_transfer`, `ClassicalFPP.UnitaryMatrixCoordinates.terminal_typeD_positive_of_bottom_layer_transfer`, `ClassicalFPP.SectionThree.terminal_typeB_realization_of_theorem23`, `ClassicalFPP.SectionThree.terminal_typeD_realization_of_theorem23`, `ClassicalFPP.SectionThree.proper_good_range_realization_of_selected_subquotient`.
 
-**Direct dependencies.** [[node:classical_fpp.result_2_2|Hypothesis 2.2]], [[node:classical_fpp.result_2_3|External theorem 2.3]], [[node:classical_fpp.result_3_1|External theorem 3.1]], [[node:classical_fpp.weak_range_core|Passage from good range to weakly good range]], [[node:classical_fpp.section_three_proofs|General spectral, compact-action, and deformation results of Section 3]].
+**Direct dependencies.** [[node:classical_fpp.result_2_2|Hypothesis 2.2]], [[node:classical_fpp.result_2_3|Theorem 2.3]], [[node:classical_fpp.result_3_1|External theorem 3.1]], [[node:classical_fpp.weak_range_core|Passage from good range to weakly good range]], [[node:classical_fpp.section_three_proofs|General spectral, compact-action, and deformation results of Section 3]].
 
 [Paper, p. 9](../../../../paper/FPP_Classical_Revised.pdf#page=9) · [TeX source, line 392](../../../../paper/FPP_Classical_Revised.tex#L392).

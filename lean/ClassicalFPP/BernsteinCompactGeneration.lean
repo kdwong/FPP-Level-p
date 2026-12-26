@@ -19,10 +19,10 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C]
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g} (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  (X : PairModule.{u} Q)
+  (X : GKModule.{u} Q)
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ g
 local notation "ℛ" => (CompactHecke.algebra D : Type _)
@@ -111,7 +111,7 @@ theorem bernsteinCompactGenerator_surjective :
   exact Function.Surjective.of_comp he
 
 /-- The compact generators are natural in the coefficient module. -/
-theorem bernsteinCompactGenerator_natural {Y : PairModule.{u} Q} (f : X.V →ₗ[ℂ] Y.V)
+theorem bernsteinCompactGenerator_natural {Y : GKModule.{u} Q} (f : X.V →ₗ[ℂ] Y.V)
     (hf : X.Intertwines Y f) :
     (bernsteinMap D hD hDfin S hS hSfin r hP hQ X f hf).comp
         (bernsteinCompactGenerator D hD hDfin S hS hSfin r hP hQ X) =

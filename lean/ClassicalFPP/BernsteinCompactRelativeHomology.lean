@@ -6,7 +6,7 @@ import ClassicalFPP.LeftDerivedProjection
 noncomputable section
 
 open CategoryTheory WithConv TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 
 namespace ClassicalFPP.PairHecke
 
@@ -20,15 +20,15 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g} (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
-  [FiniteDimensional ℂ g] [EnoughProjectives (PairModule.{u} Q)]
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+  [FiniteDimensional ℂ g] [EnoughProjectives (GKModule.{u} Q)]
   (hfull : Function.Surjective P.inclusion)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
-  (H : LieSubalgebra ℂ g) (M : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (M : PairCoordinates B H)
   (hi : (H.incl.toLinearMap.rTensor B).comp M.adjoint.coact = Q.adjoint.coact.comp H.incl.toLinearMap)
   (hinc : H.incl.comp M.inclusion = Q.inclusion)
   (hder : letI := Q.adjoint
@@ -43,7 +43,7 @@ local notation "G" => tensorRight (finiteDualModule hC T) hC ⋙ coinvariantFunc
 
 /-- Compact multiplicities of derived Bernstein induction are computed by compact
 relative Lie algebra homology with the tensor of the inducing coefficient and the restricted contragredient. -/
-def bernsteinCompactHomIsoRelativeHomology (X : PairModule.{u} Q)
+def bernsteinCompactHomIsoRelativeHomology (X : GKModule.{u} Q)
     (J : ProjectiveResolution X) (n : ℕ) :
     letI : FiniteDimensional ℂ (restrictCompact r T).V :=
       inferInstanceAs (FiniteDimensional ℂ T.V)
@@ -67,8 +67,8 @@ set_option maxHeartbeats 1050000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The relative-homology computation of Bernstein multiplicities commutes
 with precomposition in the compact type. -/
-theorem bernsteinCompactHomIsoRelativeHomology_precomp {T' : PairModule.{u} P}
-    [FiniteDimensional ℂ T'.V] (a : T ⟶ T') (X : PairModule.{u} Q)
+theorem bernsteinCompactHomIsoRelativeHomology_precomp {T' : GKModule.{u} P}
+    [FiniteDimensional ℂ T'.V] (a : T ⟶ T') (X : GKModule.{u} Q)
     (J : ProjectiveResolution X) (n : ℕ) :
     let _ : FiniteDimensional ℂ ((restrictCompactFunctor r).obj T).V := inferInstanceAs (FiniteDimensional ℂ T.V)
     let _ : FiniteDimensional ℂ ((restrictCompactFunctor r).obj T').V := inferInstanceAs (FiniteDimensional ℂ T'.V)
@@ -131,7 +131,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The relative-homology calculation commutes with a morphism of inducing
 coefficients and any lift to projective resolutions. -/
 theorem bernsteinCompactHomIsoRelativeHomology_naturality
-    {X X' : PairModule.{u} Q} (f : X ⟶ X') (J : ProjectiveResolution X)
+    {X X' : GKModule.{u} Q} (f : X ⟶ X') (J : ProjectiveResolution X)
     (J' : ProjectiveResolution X') (φ : ProjectiveResolution.Hom J J' f) (n : ℕ) :
     letI : FiniteDimensional ℂ (restrictCompact r T).V :=
       inferInstanceAs (FiniteDimensional ℂ T.V)

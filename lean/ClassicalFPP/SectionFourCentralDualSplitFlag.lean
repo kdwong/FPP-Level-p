@@ -30,7 +30,7 @@ local notation "A" => (ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra r)
 local notation "B" => (ℂ ⊗[ℝ] lemma47SplitCompactCoordinate d)
 local notation "𝔤" => (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin r) ℝ)
 local notation "P₀" => originalSymplecticCartanPair r
-local notation "P" => (P₀).algebraicPair
+local notation "P" => (P₀).pairCoordinates
 local notation "N" => lemma47SplitNormalizedData d
 local notation "ZL" => lemma47SplitLeviPair d
 local notation "Q" => lemma47OriginalSplitParabolicLie r d
@@ -145,8 +145,8 @@ theorem centralDual_splitFlag_restriction :
 omit hcross in
 private theorem fixedProjection_existsIso
     {D l : Type} [CommRing D] [HopfAlgebra ℂ D] [LieRing l] [LieAlgebra ℂ l]
-    {L : AlgebraicPair D l} (M : OrdinaryInduction.NormalizedData P L)
-    (χ : PairCharacter M.parabolicData.parabolicPair) (Z : PairModule.{0} L)
+    {L : PairCoordinates D l} (M : OrdinaryInduction.NormalizedData P L)
+    (χ : PairCharacter M.parabolicData.parabolicPair) (Z : GKModule.{0} L)
     (j : M.parabolicData.parabolic ≃ₗ⁅ℂ⁆ M.parabolicData.parabolic)
     (hD : AlgebraicPointsSeparate D)
     (hj : ∀ X : M.parabolicData.parabolic, J X.val = (j X).val)
@@ -187,7 +187,7 @@ private theorem splitFlag_fixed_differential (φ : ℝ → ℂ) (hφ : ∀ x, φ
 the dual involution. The normalized ordinary isomorphism commutes with
 the identity evaluation on that very inducing module. -/
 theorem centralDual_splitFlag_existsIso (hB : AlgebraicPointsSeparate B)
-    (Z : PairModule.{0} ZL) (φ : ℝ → ℂ) (hφ : ∀ x, φ (-x) = -φ x) :
+    (Z : GKModule.{0} ZL) (φ : ℝ → ℂ) (hφ : ∀ x, φ (-x) = -φ x) :
     OrdinaryTransportEvaluation P (Φ).toBialgHom (J).toLieHom
       (centralDualPair_inclusion r) (centralDualPair_adjoint r) (compactCoordinateAlgebraicPointsSeparate r)
       (P₀).preservesBracket (N) (N) (zeroPrincipalStageParameter d φ) (zeroPrincipalStageParameter d φ) Z :=
@@ -198,26 +198,26 @@ theorem centralDual_splitFlag_existsIso (hB : AlgebraicPointsSeparate B)
 
 omit hcross in
 private theorem quotientAlongFixedFrame {D l : Type} [CommRing D] [Bialgebra ℂ D]
-    [LieRing l] [LieAlgebra ℂ l] {R : AlgebraicPair D l}
-    (u : PairModule.{0} R ≌ PairModule.{0} R)
-    {X Y W : PairModule.{0} R} (q : X ⟶ Y) (hq : Function.Surjective (PairModule.linearMap q))
+    [LieRing l] [LieAlgebra ℂ l] {R : PairCoordinates D l}
+    (u : GKModule.{0} R ≌ GKModule.{0} R)
+    {X Y W : GKModule.{0} R} (q : X ⟶ Y) (hq : Function.Surjective (GKModule.linearMap q))
     (f : X ≅ W) (i : u.functor.obj W ≅ W) :
     ∃ (v : u.functor.obj X ≅ X) (q' : X ⟶ u.functor.obj Y),
-      Function.Surjective (PairModule.linearMap q') ∧ v.hom ≫ q' = u.functor.map q := by
-  letI : Epi q := PairModule.epi_of_surjective q hq
+      Function.Surjective (GKModule.linearMap q') ∧ v.hom ≫ q' = u.functor.map q := by
+  letI : Epi q := GKModule.epi_of_surjective q hq
   let v := ((u.functor.mapIso f).trans i).trans f.symm
-  exact ⟨v, v.inv ≫ u.functor.map q, PairModule.surjective_of_epi _, v.hom_inv_id_assoc _⟩
+  exact ⟨v, v.inv ≫ u.functor.map q, GKModule.surjective_of_epi _, v.hom_inv_id_assoc _⟩
 
 /-- Transfer the diagonal-frame comparison through the given
 mixed-frame isomorphism. The mixed-frame quotient at zero is carried
 as a morphism, with the same target transported by the dual functor. -/
 theorem centralDual_mixedQuotient_of_frame (hB : AlgebraicPointsSeparate B)
-    (Z : PairModule.{0} ZL) (φ : ℝ → ℂ) (hφ : ∀ x, φ (-x) = -φ x)
-    {S Y : PairModule.{0} P} (q : S ⟶ Y)
-    (hq : Function.Surjective (PairModule.linearMap q))
+    (Z : GKModule.{0} ZL) (φ : ℝ → ℂ) (hφ : ∀ x, φ (-x) = -φ x)
+    {S Y : GKModule.{0} P} (q : S ⟶ Y)
+    (hq : Function.Surjective (GKModule.linearMap q))
     (E : S ≅ (((N).parameterFunctor (zeroPrincipalStageParameter d φ) (P₀).preservesBracket).obj Z)) :
     ∃ (I : (F).obj S ≅ S) (q' : S ⟶ (F).obj Y),
-      Function.Surjective (PairModule.linearMap q') ∧ I.hom ≫ q' = (F).map q := by
+      Function.Surjective (GKModule.linearMap q') ∧ I.hom ≫ q' = (F).map q := by
   obtain ⟨I, _⟩ := centralDual_splitFlag_existsIso d hcross hB Z φ hφ
   exact quotientAlongFixedFrame (centralDualEquivalence r) (X := S) (Y := Y) q hq E I
 

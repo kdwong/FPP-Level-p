@@ -14,21 +14,19 @@ open scoped TensorProduct
 namespace ClassicalFPP.RationalComodule
 
 universe u v
-variable {B : Type u} [CommRing B] [HopfAlgebra ℂ B]
+variable {B U V : Type u} [CommRing B] [HopfAlgebra ℂ B]
+  [AddCommGroup U] [Module ℂ U] [AddCommGroup V] [Module ℂ V]
 
-theorem twist_atPoint {V : Type v} [AddCommGroup V] [Module ℂ V]
-    (c : GroupLike ℂ B) (d : TauCeti.Comodule ℂ B V)
-    (p : B →ₐ[ℂ] ℂ) (v : V) :
-    atPoint p (letI := d; twist (V := V) c) v = p (c : B) • atPoint p d v := by
-  change LinearMap.tensorComponent p.toLinearMap (shift V (c : B) (d.coact v)) =
+theorem twist_atPoint {W : Type v} [AddCommGroup W] [Module ℂ W]
+    (c : GroupLike ℂ B) (d : TauCeti.Comodule ℂ B W)
+    (p : B →ₐ[ℂ] ℂ) (v : W) :
+    atPoint p (letI := d; twist (V := W) c) v = p (c : B) • atPoint p d v := by
+  change LinearMap.tensorComponent p.toLinearMap (shift W (c : B) (d.coact v)) =
     p (c : B) • LinearMap.tensorComponent p.toLinearMap (d.coact v)
   induction d.coact v using TensorProduct.induction_on with
   | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy, smul_add]
   | tmul v b => simp [shift, LinearMap.lTensor_tmul, smul_smul]
-
-variable {U V : Type u}
-  [AddCommGroup U] [Module ℂ U] [AddCommGroup V] [Module ℂ V]
 
 private theorem lineTrivialization_twist_colinear (hB : AlgebraicPointsSeparate B)
     (c : TauCeti.Comodule ℂ B U) (d : TauCeti.Comodule ℂ B V)
@@ -162,7 +160,7 @@ theorem noncompactDeterminantTwist_cartanWeight {D : CompactWeightData P}
     change lieAction (B := B) (Fin τ.dim → ℂ) (C.tangent T) v + C.noncompactShift T • v = _
     rw [hv T, LinearMap.add_apply, add_smul])
 
-variable (Z : PairModule.{u} Q.leviPair)
+variable (Z : GKModule.{u} Q.leviPair)
 
 local notation "U" => Q.CompactOppositeDeterminantLeviSpace hC hB Z
 local notation "cU" => Q.compactOppositeDeterminantLeviCoaction hC hB Z
@@ -264,4 +262,3 @@ theorem compactBottomLayerInducingIsotypicEquiv_form
     (Q.compactBottomLayerInducingIsotypicEquiv_untwist hC hB Z φ τ w))
 
 end ClassicalFPP.ProperThetaStableParabolic
-

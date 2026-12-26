@@ -21,7 +21,7 @@ def rationalFirstNoncompactLevel (D : CompactWeightData P)
 
 /-- This is the original first noncompact level when the rational action comes
 from a Harish--Chandra module. -/
-theorem firstNoncompactLevel_eq_rational (X : HCModule P U) (D : CompactWeightData P) :
+theorem firstNoncompactLevel_eq_rational (X : HarishChandraAction P U) (D : CompactWeightData P) :
     X.firstNoncompactLevel D = rationalFirstNoncompactLevel D X.compactAction := rfl
 
 private theorem rational_isotypic_le_first (D : CompactWeightData P)

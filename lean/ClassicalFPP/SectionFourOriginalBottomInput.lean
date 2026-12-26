@@ -86,7 +86,7 @@ theorem originalContentBottomCartan_contains :
 
 /-- The hypotheses of 2.3 for an actual original lowest compact type. -/
 def originalContentBottomLayerInput {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HCModule (P) V) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
+    (X : HarishChandraAction (P) V) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible) (hlow : (D).IsLowest X.compactAction δ)
     (hδ : (D).IsHighestWeight δ (ω (fun i ↦ (μ i : ℂ)))) : BottomLayerInput (C) X where
   lowestType := δ

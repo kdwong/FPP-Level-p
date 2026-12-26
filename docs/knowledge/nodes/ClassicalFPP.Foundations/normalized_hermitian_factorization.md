@@ -151,4 +151,4 @@ $$
 
 **Proof.** Restriction to the compact Lie algebra retains both the pairing and the compact coaction. The comparison $e$ preserves evaluation on the underlying vector space. Precomposition in the rational Hermitian dual then evaluates the displayed composite at $w_1,w_2\in W$ as $H(iw_1,iw_2)$. Injectivity of evaluation gives the equality. $\square$
 
-**Scope.** The usual Harish–Chandra admissibility hypothesis gives the finite compact multiplicities used in the proposition. If the induced module is irreducible, Hermitian transposition yields a nondegenerate invariant Hermitian form. Good-range irreducibility, the isometry statement for the bottom-layer map, and the signature comparison remain open.
+**Scope.** The usual Harish–Chandra admissibility hypothesis gives the finite compact multiplicities used in the proposition. If the induced module is irreducible, Hermitian transposition yields a nondegenerate invariant Hermitian form. The comparison on the selected constituent is proved in [Theorem 2.3](../../paper/02.md#result-2-3). Good-range irreducibility remains a separate hypothesis.

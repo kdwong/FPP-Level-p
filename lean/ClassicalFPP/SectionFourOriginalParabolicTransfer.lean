@@ -30,7 +30,7 @@ variable {A₀ B₀ g₀ U : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [CommRing B₀] [HopfAlgebra ℂ B₀] [AddCommGroup U] [Module ℂ U]
   {P₀ : CartanPair A₀ g₀} {D₀ : CompactWeightData P₀}
   {Q₀ : ProperThetaStableParabolic P₀ B₀} {C₀ : BottomLayerCartan D₀ Q₀}
-  {X₀ : HCModule P₀ U} (I₀ : BottomLayerInput C₀ X₀) (h23₀ : Theorem23Statement P₀)
+  {X₀ : HarishChandraAction P₀ U} (I₀ : BottomLayerInput C₀ X₀) (h23₀ : Theorem23Statement P₀)
 local notation "Z₀" => I₀.selectedLevi h23₀
 
 variable {r : ℕ} (label : (Fin (r + 1) → ℤ) → C₀.Weight)

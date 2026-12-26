@@ -39,7 +39,7 @@ theorem centralLinearLevi_hasLineCharacter_of_residual
     (hmatrix : ∀ q, coordinates.matrix q = centralOrdinaryRealFiberCoefficient s hs q)
     (houter : J.data.outer.parabolicData.compact.coordinate =
       centralOriginalOrdinaryComplexRestriction s hs)
-    (K : OrdinaryInduction.SRV.HalfRootData J) (gamma : PairModule.{0} J.cartanPair)
+    (K : OrdinaryInduction.SRV.HalfRootData J) (gamma : GKModule.{0} J.cartanPair)
     (S : Finset (centralOrdinaryLineIndices (n := n) s))
     (hsign : ∀ p : T →ₐ[ℂ] ℂ,
       (∀ q : Fin (n - s), q.val < s →

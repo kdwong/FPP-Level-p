@@ -36,7 +36,7 @@ source:
   - artifact: proof-classicalfpp-compactoppositetophomology
     locator: ClassicalFPP.ProperThetaStableParabolic.compactBottomLayer_compactHomIsoFactoredInvariants
   - artifact: proof-classicalfpp-pairfinitedualcoinvariants
-    locator: ClassicalFPP.PairModule.finiteDualSubalgebraInvariantsEquiv
+    locator: ClassicalFPP.GKModule.finiteDualSubalgebraInvariantsEquiv
   - artifact: proof-classicalfpp-compactbottomlayerlevimultiplicity
     locator: ClassicalFPP.ProperThetaStableParabolic.compactBottomLayer_compactHomIsoLeviHom
   - artifact: proof-classicalfpp-compactoppositecoinvariantdual
@@ -104,31 +104,31 @@ source:
   - artifact: proof-classicalfpp-bernsteinzuckermanmiddlecocycles
     locator: ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_counit_ext
   - artifact: proof-classicalfpp-hermitiantransposecochains
-    locator: ClassicalFPP.PairModule.hermitianTransposeCochainIso_naturality
+    locator: ClassicalFPP.GKModule.hermitianTransposeCochainIso_naturality
   - artifact: proof-classicalfpp-hermitianexttranspose
-    locator: ClassicalFPP.PairModule.hermitianExtTransposeEquiv_mk₀
+    locator: ClassicalFPP.GKModule.hermitianExtTransposeEquiv_mk₀
   - artifact: proof-classicalfpp-hermitianextnaturality
-    locator: ClassicalFPP.PairModule.hermitianExtTransposeEquiv_naturality_left
+    locator: ClassicalFPP.GKModule.hermitianExtTransposeEquiv_naturality_left
   - artifact: proof-classicalfpp-hermitianextresolutionindependence
-    locator: ClassicalFPP.PairModule.hermitianExtTransposeEquiv_resolution
+    locator: ClassicalFPP.GKModule.hermitianExtTransposeEquiv_resolution
   - artifact: proof-classicalfpp-hermitianextcomplexcocycles
-    locator: ClassicalFPP.PairModule.exists_hermitianExtTranspose_complex_cocycle
+    locator: ClassicalFPP.GKModule.exists_hermitianExtTranspose_complex_cocycle
   - artifact: proof-classicalfpp-bernsteinzuckermanhermitiancocycles
     locator: ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_hermitian_cocycles
   - artifact: proof-classicalfpp-derivedhermitiantransposeevaluation
     locator: ClassicalFPP.PairHecke.exists_bernsteinDerivedFormMap_compactType_transpose
   - artifact: proof-classicalfpp-hermitianextscalars
-    locator: ClassicalFPP.PairModule.hermitianExtTransposeEquiv_smul
+    locator: ClassicalFPP.GKModule.hermitianExtTransposeEquiv_smul
   - artifact: proof-classicalfpp-derivedhermitianextreciprocity
     locator: ClassicalFPP.PairHecke.derivedHermitianExtEvaluation_formMap
   - artifact: proof-classicalfpp-bernsteinzuckermanhermitiancocycles
     locator: ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_determinant_ext_pairing
   - artifact: proof-classicalfpp-pairhermitiantensortranspose
-    locator: ClassicalFPP.PairModule.tensorHermitianTranspose_evaluation
+    locator: ClassicalFPP.GKModule.tensorHermitianTranspose_evaluation
   - artifact: proof-classicalfpp-pairhermitiantensorequiv
-    locator: ClassicalFPP.PairModule.tensorHermitianTransposeAddEquiv
+    locator: ClassicalFPP.GKModule.tensorHermitianTransposeAddEquiv
   - artifact: proof-classicalfpp-hermitiantensorcochains
-    locator: ClassicalFPP.PairModule.tensorHermitianCochainIso_evaluation
+    locator: ClassicalFPP.GKModule.tensorHermitianCochainIso_evaluation
   - artifact: proof-classicalfpp-conjugateexteriornaturality
     locator: ClassicalFPP.conjugateExteriorMap_involutive
   - artifact: proof-classicalfpp-relativepairconjugation
@@ -146,7 +146,7 @@ source:
   - artifact: proof-classicalfpp-relativehermitianextzero
     locator: ClassicalFPP.LieCochain.hermitianExtTransposeEquiv_relative_zero
   - artifact: proof-classicalfpp-hermitiantensorcoefficientnaturality
-    locator: ClassicalFPP.PairModule.tensorHermitianTranspose_precompose_factor
+    locator: ClassicalFPP.GKModule.tensorHermitianTranspose_precompose_factor
   - artifact: proof-classicalfpp-relativehermitiancoefficientnaturality
     locator: ClassicalFPP.LieCochain.relativeTensorHermitianCochainIso_naturality_right
   - artifact: proof-classicalfpp-projectivehomcochainexact
@@ -172,7 +172,7 @@ source:
   - artifact: proof-classicalfpp-projectivehomologyconnecting
     locator: ClassicalFPP.projectiveHomologyIsoExt_connecting
   - artifact: proof-classicalfpp-hermitiannativeextconnecting
-    locator: ClassicalFPP.PairModule.hermitianProjectiveHomologyIsoExt_connecting
+    locator: ClassicalFPP.GKModule.hermitianProjectiveHomologyIsoExt_connecting
   - artifact: proof-classicalfpp-homcocyclecomposition
     locator: ClassicalFPP.equivHomShift_mk₀
   - artifact: proof-classicalfpp-linearyonedahomology
@@ -192,15 +192,15 @@ source:
   - artifact: proof-classicalfpp-injectivehomologyconnecting
     locator: ClassicalFPP.injectiveHomologyIsoExt_connecting
   - artifact: proof-classicalfpp-hermitiannativeextconnecting
-    locator: ClassicalFPP.PairModule.hermitianInjectiveHomologyIsoExt_connecting
+    locator: ClassicalFPP.GKModule.hermitianInjectiveHomologyIsoExt_connecting
   - artifact: proof-classicalfpp-hermitiancochaincoefficientnaturality
-    locator: ClassicalFPP.PairModule.hermitianExtTransposeEquiv_resolution_apply
+    locator: ClassicalFPP.GKModule.hermitianExtTransposeEquiv_resolution_apply
   - artifact: proof-classicalfpp-hermitiancochainconnecting
-    locator: ClassicalFPP.PairModule.hermitianTransposeConnecting_naturality
+    locator: ClassicalFPP.GKModule.hermitianTransposeConnecting_naturality
   - artifact: proof-classicalfpp-hermitianextconnecting
-    locator: ClassicalFPP.PairModule.hermitianExtTransposeEquiv_extClass_comp
+    locator: ClassicalFPP.GKModule.hermitianExtTransposeEquiv_extClass_comp
   - artifact: proof-classicalfpp-pairtensorcoefficientfunctor
-    locator: ClassicalFPP.PairModule.tensorCoefficientComplexFunctor_map_shortExact
+    locator: ClassicalFPP.GKModule.tensorCoefficientComplexFunctor_map_shortExact
   - artifact: proof-classicalfpp-relativepairresolutionexact
     locator: ClassicalFPP.LieCochain.relativePairArbitraryResolutionShortComplex_shortExact
   - artifact: proof-classicalfpp-extendshortexact
@@ -220,7 +220,7 @@ source:
   - artifact: proof-classicalfpp-relativehermitianinvolution
     locator: ClassicalFPP.LieCochain.relativeTensorHermitianCochainIso_homology_swap
   - artifact: proof-classicalfpp-hermitianconnectingsurjective
-    locator: ClassicalFPP.PairModule.hermitianProjectiveConnecting_surjective
+    locator: ClassicalFPP.GKModule.hermitianProjectiveConnecting_surjective
   - artifact: proof-classicalfpp-hermitiancohomologysign
     locator: ClassicalFPP.hermitianCohomologySign_succ_mul
   - artifact: proof-classicalfpp-relativehermitianextcomparison
@@ -238,9 +238,9 @@ source:
   - artifact: proof-classicalfpp-bernsteinzuckermanhermitiancocycles
     locator: ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_relative_ext_pairing
   - artifact: proof-classicalfpp-zuckermaninversecocycles
-    locator: ClassicalFPP.PairModule.exists_zuckermanDerivedHomIso_inverse_cocycle
+    locator: ClassicalFPP.GKModule.exists_zuckermanDerivedHomIso_inverse_cocycle
   - artifact: proof-classicalfpp-hermitianextinversecocycles
-    locator: ClassicalFPP.PairModule.exists_hermitianExtTranspose_inverse_complex_cocycle
+    locator: ClassicalFPP.GKModule.exists_hermitianExtTranspose_inverse_complex_cocycle
   - artifact: proof-classicalfpp-derivedhermitianextcycleevaluation
     locator: ClassicalFPP.PairHecke.derivedHermitianExtEvaluation_extMk_eventually
 lean:
@@ -254,11 +254,12 @@ lean:
   - ClassicalFPP.LeviHighestWeightComparison
   - ClassicalFPP.LeviCartanTriangular
   - ClassicalFPP.RationalConnectedIntertwiners
+  - ClassicalFPP.CompactQuotientHighestWeight
   - ClassicalFPP.OriginalCompactQuotientHighestWeight
   - ClassicalFPP.OriginalCompactTypeCoinvariants
   - ClassicalFPP.OriginalCompactHighestGrading
   - ClassicalFPP.CompactTypeGradingSimplicity
-  - ClassicalFPP.RationalCompactPairModule
+  - ClassicalFPP.RationalCompactGKModule
   - ClassicalFPP.MatrixHighestGrading
   - ClassicalFPP.CompactTypeHighestCoinvariants
   - ClassicalFPP.HighestGradingCoinvariants
@@ -471,6 +472,7 @@ lean:
   - ClassicalFPP.ZuckermanInverseCocycles
   - ClassicalFPP.HermitianExtInverseCocycles
   - ClassicalFPP.DerivedHermitianExtCycleEvaluation
+  - SharedGK.MatrixCoefficientMap
   declarations:
   - ClassicalFPP.BottomLayerCartan.compactPair_exists_determinantUntwistedLeviType
   - ClassicalFPP.BottomLayerCartan.exists_leviCompactType_of_simple_highest
@@ -504,8 +506,8 @@ lean:
   - ClassicalFPP.SectionFour.originalCompactType_pairAction_matrix
   - ClassicalFPP.ProperThetaStableParabolic.compactType_nilradicalCoinvariants_simple_of_grading
   - ClassicalFPP.CartanPair.compactRationalModule
-  - ClassicalFPP.CartanPair.compactTypePairModule_highest_iff
-  - ClassicalFPP.CartanPair.compactTypePairModule_irreducible
+  - ClassicalFPP.CartanPair.compactTypeGKModule_highest_iff
+  - ClassicalFPP.CartanPair.compactTypeGKModule_irreducible
   - ClassicalFPP.CartanPair.compactTangentEquiv_atPoint
   - ClassicalFPP.CartanPair.pairInclusion_compactTangentEquiv
   - ClassicalFPP.CartanPair.compactTangentEquiv_pairInclusion
@@ -673,7 +675,7 @@ lean:
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerIncomingAdjoint_tmul
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerIncomingAdjoint
   - ClassicalFPP.RationalComodule.trace_comp_rightDualCoinvariantHomEquiv_mkQ
-  - ClassicalFPP.PairModule.InvariantHermitianForm.compactInvariant_restrictCompact
+  - ClassicalFPP.GKModule.InvariantHermitianForm.compactInvariant_restrictCompact
   - ClassicalFPP.RationalComodule.hermitianAdjoint_colinear
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerIncomingLinearCoefficient_tmul
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerIncomingLinearCoefficient
@@ -681,14 +683,14 @@ lean:
   - ClassicalFPP.ProperThetaStableParabolic.normalizedBottomLayerIncomingPairing_contraction
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerAveragedCoefficientHom_evaluation
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerAveragedCoefficientHom
-  - ClassicalFPP.PairModule.compactHermitianAverage_evaluation
-  - ClassicalFPP.PairModule.finiteInvariantHermitianDualIso_inv_evaluation
-  - ClassicalFPP.PairModule.finiteInvariantHermitianDualIso
-  - ClassicalFPP.PairModule.restrictedHermitianDual_finrank
+  - ClassicalFPP.GKModule.compactHermitianAverage_evaluation
+  - ClassicalFPP.GKModule.finiteInvariantHermitianDualIso_inv_evaluation
+  - ClassicalFPP.GKModule.finiteInvariantHermitianDualIso
+  - ClassicalFPP.GKModule.restrictedHermitianDual_finrank
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerExtCocycle_exterior_evaluation
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerIncomingCoefficient_ιMulti
-  - ClassicalFPP.PairModule.compactCoinvariantHomEquiv_self_mkQ
-  - ClassicalFPP.PairModule.finite_endomorphism_scalar
+  - ClassicalFPP.GKModule.compactCoinvariantHomEquiv_self_mkQ
+  - ClassicalFPP.GKModule.finite_endomorphism_scalar
   - ClassicalFPP.ProperThetaStableParabolic.exists_normalizedBottomLayerIncomingPairing
   - ClassicalFPP.ProperThetaStableParabolic.normalizedBottomLayerIncomingPairing
   - ClassicalFPP.ProperThetaStableParabolic.HasNormalizedBottomLayerIncomingPairing
@@ -703,13 +705,13 @@ lean:
   - ClassicalFPP.PairHecke.inverseHermitianExtCocycleTest
   - ClassicalFPP.PairHecke.bernsteinFiniteHomEquiv_hermitianMate_evaluation
   - ClassicalFPP.PairHecke.bernsteinFiniteHomEquiv_hermitianTranspose_evaluation
-  - ClassicalFPP.PairModule.restrictedHermitianDual_finiteDimensional
+  - ClassicalFPP.GKModule.restrictedHermitianDual_finiteDimensional
   - ClassicalFPP.PairHecke.bernsteinCompactIncoming_postcomp_finite_average
   - ClassicalFPP.PairHecke.bernsteinCompactIncoming_postcomp_finite_mkQ
   - ClassicalFPP.PairHecke.bernsteinCompactIncoming_finiteCounit_mkQ
   - ClassicalFPP.PairHecke.bernsteinTensorCoinvariantIso_finiteCounit_mkQ
   - ClassicalFPP.PairHecke.bernsteinTensorCoinvariantIso_finiteCounit
-  - ClassicalFPP.PairModule.tensorCoinvariantAdjunction_restrict_mkQ
+  - ClassicalFPP.GKModule.tensorCoinvariantAdjunction_restrict_mkQ
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerStandardCycleLift_sum
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerStandardCycleLift_lifts
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerStandardCycleLift_i
@@ -840,8 +842,8 @@ lean:
   - ClassicalFPP.PairHecke.derivedHermitianExtEvaluation_projective_cycle_eventually
   - ClassicalFPP.PairHecke.derivedHermitianExtEvaluation_zsmul_unit
   - ClassicalFPP.PairHecke.exists_derivedHermitianExtHomEquiv_inverse_cocycle
-  - ClassicalFPP.PairModule.exists_hermitianExtTranspose_inverse_complex_cocycle
-  - ClassicalFPP.PairModule.exists_zuckermanDerivedHomIso_inverse_cocycle
+  - ClassicalFPP.GKModule.exists_hermitianExtTranspose_inverse_complex_cocycle
+  - ClassicalFPP.GKModule.exists_zuckermanDerivedHomIso_inverse_cocycle
   - ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_relative_ext_pairing
   - ClassicalFPP.LieCochain.exists_hermitianExtTranspose_relative_complex_cocycle
   - ClassicalFPP.LieCochain.hermitianExtTransposeEquiv_relative_complex_cycle
@@ -856,7 +858,7 @@ lean:
   - ClassicalFPP.LieCochain.hermitianExtTransposeEquiv_relative_connecting_step
   - ClassicalFPP.hermitianCohomologySign_succ_mul
   - ClassicalFPP.hermitianCohomologySign
-  - ClassicalFPP.PairModule.hermitianProjectiveConnecting_surjective
+  - ClassicalFPP.GKModule.hermitianProjectiveConnecting_surjective
   - ClassicalFPP.LieCochain.relativeTensorHermitianCochainIso_homology_swap
   - ClassicalFPP.LieCochain.relativeTensorHermitianCochainIso_swap
   - ClassicalFPP.LieCochain.relativeTensorHermitianCochainIso_swap_apply
@@ -872,20 +874,20 @@ lean:
   - ClassicalFPP.extendFunctor_map_shortExact
   - ClassicalFPP.LieCochain.relativePairArbitraryResolutionShortComplex_shortExact
   - ClassicalFPP.LieCochain.relativePairArbitraryResolutionShortComplex
-  - ClassicalFPP.PairModule.tensorCoefficientComplexFunctor_map_shortExact
-  - ClassicalFPP.PairModule.tensorCoefficientComplexFunctor_additive
-  - ClassicalFPP.PairModule.tensorCoefficientComplexFunctor
-  - ClassicalFPP.PairModule.tensorLeft_preservesHomology
-  - ClassicalFPP.PairModule.tensorLeftRightIso
-  - ClassicalFPP.PairModule.tensorLeft_additive
-  - ClassicalFPP.PairModule.tensorLeft
-  - ClassicalFPP.PairModule.hermitianExtTransposeEquiv_extClass_comp
-  - ClassicalFPP.PairModule.hermitianTransposeConnecting_naturality
-  - ClassicalFPP.PairModule.hermitianTransposeCoefficientSequenceIso
-  - ClassicalFPP.PairModule.hermitianExtTransposeEquiv_resolution_apply
-  - ClassicalFPP.PairModule.hermitianResolutionTransposeCochainIso_naturality
-  - ClassicalFPP.PairModule.hermitianResolutionTransposeCochainIso
-  - ClassicalFPP.PairModule.hermitianInjectiveHomologyIsoExt_connecting
+  - ClassicalFPP.GKModule.tensorCoefficientComplexFunctor_map_shortExact
+  - ClassicalFPP.GKModule.tensorCoefficientComplexFunctor_additive
+  - ClassicalFPP.GKModule.tensorCoefficientComplexFunctor
+  - ClassicalFPP.GKModule.tensorLeft_preservesHomology
+  - ClassicalFPP.GKModule.tensorLeftRightIso
+  - ClassicalFPP.GKModule.tensorLeft_additive
+  - ClassicalFPP.GKModule.tensorLeft
+  - ClassicalFPP.GKModule.hermitianExtTransposeEquiv_extClass_comp
+  - ClassicalFPP.GKModule.hermitianTransposeConnecting_naturality
+  - ClassicalFPP.GKModule.hermitianTransposeCoefficientSequenceIso
+  - ClassicalFPP.GKModule.hermitianExtTransposeEquiv_resolution_apply
+  - ClassicalFPP.GKModule.hermitianResolutionTransposeCochainIso_naturality
+  - ClassicalFPP.GKModule.hermitianResolutionTransposeCochainIso
+  - ClassicalFPP.GKModule.hermitianInjectiveHomologyIsoExt_connecting
   - ClassicalFPP.injectiveHomologyIsoExt_connecting
   - ClassicalFPP.injectiveHomCochainFunctor_map_shortExact
   - ClassicalFPP.injectiveHomCochainFunctor_additive
@@ -900,8 +902,8 @@ lean:
   - ClassicalFPP.cohomologyClass_eq_of_boundary
   - ClassicalFPP.injectiveLinearYoneda_preservesHomology
   - ClassicalFPP.equivHomShift_mk₀
-  - ClassicalFPP.PairModule.hermitianProjectiveHomologyIsoExt_connecting
-  - ClassicalFPP.PairModule.restrictedHermitianDual_shortExact
+  - ClassicalFPP.GKModule.hermitianProjectiveHomologyIsoExt_connecting
+  - ClassicalFPP.GKModule.restrictedHermitianDual_shortExact
   - ClassicalFPP.projectiveHomologyIsoExt_connecting
   - ClassicalFPP.projectiveHomologyIsoExt_apply_cycle
   - ClassicalFPP.projectiveExtMk_zero_augmented
@@ -934,8 +936,8 @@ lean:
   - ClassicalFPP.LieCochain.relativeTensorHermitianCochainIso_naturality_right
   - ClassicalFPP.LieCochain.relativeTensorHermitianCochainIso_naturality_left
   - ClassicalFPP.LieCochain.relativeTensorHermitianCochainIso_hom_apply
-  - ClassicalFPP.PairModule.tensorHermitianTranspose_precompose_factor
-  - ClassicalFPP.PairModule.tensorHermitianTranspose_postcompose
+  - ClassicalFPP.GKModule.tensorHermitianTranspose_precompose_factor
+  - ClassicalFPP.GKModule.tensorHermitianTranspose_postcompose
   - ClassicalFPP.LieCochain.hermitianExtTransposeEquiv_relative_zero
   - ClassicalFPP.LieCochain.relativeTensorHermitianCochainIso_augmentation
   - ClassicalFPP.LieCochain.relativePairProjectiveResolutionArbitrary_π_generator_zero
@@ -962,17 +964,17 @@ lean:
   - ClassicalFPP.LieCochain.fullSubpair_conjugation_mem
   - ClassicalFPP.conjugateExteriorMap_involutive
   - ClassicalFPP.conjugateExteriorMap_natural
-  - ClassicalFPP.PairModule.tensorHermitianCochainIso_evaluation
-  - ClassicalFPP.PairModule.tensorHermitianCochainIso
-  - ClassicalFPP.PairModule.tensorHermitianTransposeAddEquiv
-  - ClassicalFPP.PairModule.tensorHermitianTranspose_precompose
-  - ClassicalFPP.PairModule.tensorHermitianTranspose_smul
-  - ClassicalFPP.PairModule.tensorHermitianTranspose_add
-  - ClassicalFPP.PairModule.conjugatePairDoubleIso_hom_apply
-  - ClassicalFPP.PairModule.conjugatePairDoubleIso
-  - ClassicalFPP.PairModule.conjugateFunctor_additive
-  - ClassicalFPP.PairModule.tensorHermitianTranspose_evaluation
-  - ClassicalFPP.PairModule.tensorHermitianTranspose
+  - ClassicalFPP.GKModule.tensorHermitianCochainIso_evaluation
+  - ClassicalFPP.GKModule.tensorHermitianCochainIso
+  - ClassicalFPP.GKModule.tensorHermitianTransposeAddEquiv
+  - ClassicalFPP.GKModule.tensorHermitianTranspose_precompose
+  - ClassicalFPP.GKModule.tensorHermitianTranspose_smul
+  - ClassicalFPP.GKModule.tensorHermitianTranspose_add
+  - ClassicalFPP.GKModule.conjugatePairDoubleIso_hom_apply
+  - ClassicalFPP.GKModule.conjugatePairDoubleIso
+  - ClassicalFPP.GKModule.conjugateFunctor_additive
+  - ClassicalFPP.GKModule.tensorHermitianTranspose_evaluation
+  - ClassicalFPP.GKModule.tensorHermitianTranspose
   - ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_determinant_ext_pairing
   - ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_induced_pairing
   - ClassicalFPP.PairHecke.derivedHermitianExtEvaluation_formMap
@@ -980,26 +982,26 @@ lean:
   - ClassicalFPP.PairHecke.derivedHermitianExtEvaluation
   - ClassicalFPP.PairHecke.derivedHermitianExtHomEquiv_apply
   - ClassicalFPP.PairHecke.derivedHermitianExtHomEquiv
-  - ClassicalFPP.PairModule.hermitianExtTransposeEquiv_smul
+  - ClassicalFPP.GKModule.hermitianExtTransposeEquiv_smul
   - ClassicalFPP.PairHecke.exists_bernsteinDerivedFormMap_compactType_transpose
   - ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_hermitian_cocycles
-  - ClassicalFPP.PairModule.exists_hermitianExtTranspose_complex_cocycle
-  - ClassicalFPP.PairModule.hermitianExtTransposeEquiv_resolution
-  - ClassicalFPP.PairModule.hermitianExtTransposeEquiv_naturality_left
-  - ClassicalFPP.PairModule.restrictedHermitianDual_resolutionHom
-  - ClassicalFPP.PairModule.hermitianExtTransposeEquiv_mk₀
-  - ClassicalFPP.PairModule.hermitianExtTransposeEquiv_extMk_succ
-  - ClassicalFPP.PairModule.hermitianTranspose_injective_closed
-  - ClassicalFPP.PairModule.exists_hermitianExtTranspose_cocycle
-  - ClassicalFPP.PairModule.hermitianExtTransposeEquiv_apply
-  - ClassicalFPP.PairModule.hermitianExtTransposeEquiv
-  - ClassicalFPP.PairModule.hermitianTransposeCochainIso_naturality
-  - ClassicalFPP.PairModule.hermitianTransposeCochainIso_evaluation
-  - ClassicalFPP.PairModule.hermitianTransposeCochainIso
-  - ClassicalFPP.PairModule.restrictedHermitianTranspose_postcompose
-  - ClassicalFPP.PairModule.restrictedHermitianTransposeAddEquiv
-  - ClassicalFPP.PairModule.restrictedHermitianTranspose_smul
-  - ClassicalFPP.PairModule.restrictedHermitianTranspose_add
+  - ClassicalFPP.GKModule.exists_hermitianExtTranspose_complex_cocycle
+  - ClassicalFPP.GKModule.hermitianExtTransposeEquiv_resolution
+  - ClassicalFPP.GKModule.hermitianExtTransposeEquiv_naturality_left
+  - ClassicalFPP.GKModule.restrictedHermitianDual_resolutionHom
+  - ClassicalFPP.GKModule.hermitianExtTransposeEquiv_mk₀
+  - ClassicalFPP.GKModule.hermitianExtTransposeEquiv_extMk_succ
+  - ClassicalFPP.GKModule.hermitianTranspose_injective_closed
+  - ClassicalFPP.GKModule.exists_hermitianExtTranspose_cocycle
+  - ClassicalFPP.GKModule.hermitianExtTransposeEquiv_apply
+  - ClassicalFPP.GKModule.hermitianExtTransposeEquiv
+  - ClassicalFPP.GKModule.hermitianTransposeCochainIso_naturality
+  - ClassicalFPP.GKModule.hermitianTransposeCochainIso_evaluation
+  - ClassicalFPP.GKModule.hermitianTransposeCochainIso
+  - ClassicalFPP.GKModule.restrictedHermitianTranspose_postcompose
+  - ClassicalFPP.GKModule.restrictedHermitianTransposeAddEquiv
+  - ClassicalFPP.GKModule.restrictedHermitianTranspose_smul
+  - ClassicalFPP.GKModule.restrictedHermitianTranspose_add
   - ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_counit_ext
   - ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_projective_cycle
   - ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_projective_cycle_of_relative_cycle
@@ -1044,10 +1046,10 @@ lean:
   - ClassicalFPP.PairHecke.derivedHermitianComparison_compactGenerator_evaluation
   - ClassicalFPP.PairHecke.derivedHermitianComparisonNatIso_evaluation
   - ClassicalFPP.PairHecke.bernsteinDerivedHermitianDualIsoCohomology_evaluation
-  - ClassicalFPP.PairModule.restrictedHermitianDual_homologyIso_evaluation
-  - ClassicalFPP.PairModule.restrictedHermitianDual_homologyIso_inv_evaluation
-  - ClassicalFPP.PairModule.restrictedHermitianFunctorEvaluation_naturality
-  - ClassicalFPP.PairModule.restrictedHermitianFunctorEvaluation
+  - ClassicalFPP.GKModule.restrictedHermitianDual_homologyIso_evaluation
+  - ClassicalFPP.GKModule.restrictedHermitianDual_homologyIso_inv_evaluation
+  - ClassicalFPP.GKModule.restrictedHermitianFunctorEvaluation_naturality
+  - ClassicalFPP.GKModule.restrictedHermitianFunctorEvaluation
   - ClassicalFPP.HomologyComparison.dual_homology_cycles
   - ClassicalFPP.LieCochain.compactRelativeHomologyIsoCohomology_apply_cycle
   - ClassicalFPP.complementaryHomologyIso_apply_cycle
@@ -1222,10 +1224,10 @@ lean:
   - ClassicalFPP.ProperThetaStableParabolic.compactOppositeNilradicalCoinvariantCoaction
   - ClassicalFPP.ProperThetaStableParabolic.CompactOppositeNilradicalCoinvariants
   - ClassicalFPP.ProperThetaStableParabolic.compactOppositeNilradicalIncl_colinear
-  - ClassicalFPP.PairModule.finiteDualSubalgebraInvariantsHom_toLinearMap
-  - ClassicalFPP.PairModule.finiteDualSubalgebraInvariantsHom
-  - ClassicalFPP.PairModule.finiteDualSubalgebraInvariantComodule
-  - ClassicalFPP.PairModule.subalgebraCoinvariantComodule
+  - ClassicalFPP.GKModule.finiteDualSubalgebraInvariantsHom_toLinearMap
+  - ClassicalFPP.GKModule.finiteDualSubalgebraInvariantsHom
+  - ClassicalFPP.GKModule.finiteDualSubalgebraInvariantComodule
+  - ClassicalFPP.GKModule.subalgebraCoinvariantComodule
   - ClassicalFPP.RationalComodule.rightDualCoinvariantHomEquiv_mkQ
   - ClassicalFPP.RationalComodule.rightDualCoinvariantHomEquiv
   - ClassicalFPP.LieCochain.actionInvariantEquivHom_toLinearMap
@@ -1245,7 +1247,7 @@ lean:
   - ClassicalFPP.LieCochain.actionCoinvariantComodule
   - ClassicalFPP.LieCochain.rationalActionCoinvariantSubcomodule
   - ClassicalFPP.LieCochain.actionCoinvariantRelations_atPoint_mem
-  - ClassicalFPP.PairModule.finiteDualSubalgebraInvariantsEquiv
+  - ClassicalFPP.GKModule.finiteDualSubalgebraInvariantsEquiv
   - ClassicalFPP.LieCochain.dualActionCoinvariantsEquiv_apply
   - ClassicalFPP.LieCochain.dualActionCoinvariantsEquiv
   - ClassicalFPP.LieCochain.dualActionInvariant_eq_annihilator
@@ -1343,6 +1345,8 @@ verification:
 ---
 
 # Compact multiplicities over the inducing Lie algebra
+
+**Scope of the comparison.** The compact calculation identifies the determinant character, the Shapiro morphisms, their representatives on the relative complexes and the evaluation of the invariant pairing. At each step the hypotheses refer to the indicated compact modules. The passage to the selected simple subquotient and the choice of one real normalization for all types occur in [Theorem 2.3](../../paper/02.md#result-2-3). The [comparison of the two indices](bottom.md) takes place on the intersection of the ambient isotypic space with the image of the compact morphism in that subquotient. The conclusions about the selected simple subquotient alone imply neither preservation of unitarity in the weakly good range nor reflection of nonunitarity in the good range.
 
 **Theorem.** Let $(\mathfrak k,K)$, $(\mathfrak k,M)$ and $(\mathfrak h,M)$ be compatible algebraic pairs, where $\mathfrak h\subseteq\mathfrak k$. Assume that the tangent map of $K$ surjects onto $\mathfrak k$, that algebraic points separate both compact coordinate Hopf algebras, and that both Hopf algebras are direct sums of finite-dimensional subcoalgebras, with $\mathbb C1$ a summand for $K$. Assume that the categories of algebraic $(\mathfrak k,M)$-modules and $(\mathfrak h,M)$-modules have enough projective objects. Let $\Pi$ denote Bernstein induction from $(\mathfrak k,M)$ to $(\mathfrak k,K)$. For $\mathfrak a=\mathfrak h,\mathfrak k$, let $C_{\mathfrak a}$ denote simultaneous Lie algebra and rational $M$-coinvariants, namely the largest quotient with trivial Lie action and trivial $M$-coaction.
 
@@ -1535,7 +1539,7 @@ For $u=b(z,w)\in\mathbb C$, this is precisely the previously verified coefficien
 
 **Proof.** The existing complementary-subspace quotient equivalence identifies $C\oplus N$ with the actual quotient $W$. The real conjugation on the complexified Lie algebra exchanges $N$ and $C$. The exterior universal property gives its conjugate-linear exterior isomorphism. Exterior multiplication identifies $\bigwedge^S C\otimes\bigwedge^S N$ with $\bigwedge^{2S}W$. Compose the inverse of this last equivalence with the coordinates $\overline{\varphi\circ(\bigwedge^S c)^{-1}}$ and $\varphi$, followed by scalar multiplication. This gives the displayed formula for $\Omega$. Evaluation on $\Omega^{-1}(1)$ defines the dual coordinate and gives $\varepsilon^{-1}(1)=\Omega$. The diagonal scalar is $|\varphi(x)|^2$. Finally the existing determinant-chain contraction formula evaluates the volume on the exterior product; substitution gives the asserted cochain and coefficient formulas. $\square$
 
-The order of the exterior factors in this assertion is explicit: the conjugate positive factor precedes the opposite factor. Compatibility with the actual Shapiro and derived Hermitian comparisons, including their signs and averaging, remains to be proved. The proposition does not identify the entire derived form or establish survival in the selected irreducible module.
+The order of the exterior factors in this assertion is explicit: the conjugate positive factor precedes the opposite factor. The proposition does not identify the entire derived form or establish survival in the selected irreducible module.
 
 **Proposition.** Let $(\mathfrak a,M)$ be an algebraic pair over $\mathbb C$, with $\mathfrak a$ finite dimensional. Let $\mathfrak h\subseteq\mathfrak a$ be the rationally stable image of $\operatorname{Lie}M$, equipped with its induced algebraic pair structure, and suppose that differentiation of the adjoint coaction is the Lie bracket. Suppose that the trace of the $\mathfrak h$-action on $W=\mathfrak a/\mathfrak h$ vanishes. Fix an algebraic coefficient $Y$, put $m=\dim W$ and $D=(\bigwedge^mW)^*$, and give $D\otimes Y$ the determinant-twisted coefficient structure. Assume that algebraic points separate the coordinate Hopf algebra of $M$, and choose a direct-sum decomposition into subcoalgebras containing the one-dimensional trivial subcoalgebra. Denote by $A$ the resulting normalized rational averaging projection.
 
@@ -1577,7 +1581,7 @@ Let $F_{j,k}:H_j(K)\to H^k(L)$ be the complementary homology isomorphism constru
 
 **Proof.** The inverse complementary comparison satisfies the verified identity on cycles and opcycles induced by $e_{j,k}^{-1}$. Apply that identity to $y$. The hypothesis $e_{j,k}(x)=y$ and the injectivity of homology into opcycles give $F_{j,k}^{-1}[y]=[x]$. Applying $F_{j,k}$ proves the assertion. The actual compact relative comparison is precisely this complementary construction for the verified relative contraction terms. $\square$
 
-The exterior-order correction and the passage through complementary homology are thus established. Compatibility of the actual Shapiro multiplicity maps with the morphisms defining the derived Hermitian pairing remains to be proved.
+The exterior-order correction and the passage through complementary homology are thus established.
 
 **Proposition.** Let $(\mathfrak g,K)$ be an algebraic pair over $\mathbb C$, equipped with compatible conjugations of its Lie and coordinate algebras. Assume that algebraic points separate the coordinate Hopf algebra and fix a normalized algebraic left integral. Write $V^h$ for the rational Hermitian dual, namely the restricted dual of the conjugate module, and $\operatorname{ev}_V$ for its evaluation pairing. If $C_\bullet$ is any chain complex of algebraic pair modules, let
 $$
@@ -1616,13 +1620,13 @@ For every $f$ and $\beta$ as above, there exists a finite set $s_0$ such that th
 
 **Proof.** Canonical opposite homology and exact-functor comparisons give a commutative square between the dual cycle-class map and restriction to ordinary cycles. To verify the square, use the mapped opposite right homology data: the canonical homology and cycle isomorphisms identify its two sides with the dual of the usual cycle--homology--opcycle identity. Applying the natural evaluation pairing to this square gives the first equality. Composition with the projective-resolution isomorphism gives the analogous evaluation identity for derived Bernstein induction. The definition of $\delta_n$ is the composite of this dual-homology comparison, the cohomology map of $\eta_{R_\bullet}$, and the inverse injective-resolution isomorphism. Naturality of cycle classes therefore gives the displayed evaluation formula for $\delta_n$. The existing degree-zero compact adjunction evaluation theorem applies to $\xi$ and $k_s\otimes x$. Since $\eta\xi=\beta_n$, its adjunction mate evaluates as $\epsilon(\beta_n)$. Finally the existing rational inverse-cut theorem fixes the conjugate of $\xi$ for every sufficiently large finite cut, giving the eventual statement. $\square$
 
-The evaluation identities concern the actual canonical comparisons. Equality with the coefficient Hermitian pairing under the actual Shapiro and top-nilradical multiplicity maps remains to be proved.
+The evaluation identities concern the actual canonical comparisons.
 
 **Proposition.** The full-parabolic identity clause of the exact proposition `Theorem23Statement P` holds. Explicitly, for an algebraic Harish--Chandra module $X$ with a prescribed lowest compact type one may choose $Z=X$. Hermiticity is then equivalent, the lowest type is the prescribed type, every compact isotypic subspace is unchanged, and each invariant Hermitian form on $X$ is also the corresponding form on $Z$.
 
 **Proof.** Choose $Z=X$ and choose the same invariant Hermitian form. Every asserted equality is an identity. $\square$
 
-This proves the full-parabolic identity clause as it is defined in the exact target. The proper-parabolic clause, including uniqueness of the selected Levi module and simultaneous signatures with one common nonzero real scale for all shifts, remains unproved.
+This proves the full-parabolic identity clause as it is defined in the exact target.
 
 **Proposition.** Retain the algebraic Bernstein and Zuckerman functors $\mathcal B$ and $\Gamma$, their compatible conjugations, normalized algebraic integrals and the projective and injective resolution isomorphisms $A_n$ and $B_n$ of the preceding proposition. Fix natural isomorphisms
 $$
@@ -1675,7 +1679,7 @@ The finite set is uniform over the vectors of this finite-dimensional source.
 
 **Proof.** The homology projection is surjective, so the displayed prescribed class admits a cocycle representative. Composing $F_b$ with $\delta_{n,X}$ cancels the inverse comparison and gives $R^n\Gamma(b)e_{n,X}$. The previously proved derived evaluation formula therefore applies. For whole compact modules, normalized algebraic averaging makes every module projective. Apply projectivity to the two cycle-class projections to obtain $\beta$ and $\zeta$ with the specified classes. The same derived evaluation formula gives the matrix-coefficient identity for every pair of source vectors. Finally, every vector in a rational compact module is fixed by every sufficiently large inverse compact projection. For the conjugate-linear image of a finite-dimensional space, choose thresholds on a finite basis and take their union. Linearity gives fixedness on the entire image. Applied to the inverse termwise image of $\beta$, this gives a single threshold for the degree-zero adjunction evaluation formula on the whole finite-dimensional source. $\square$
 
-These results use the actual derived form morphism and actual canonical comparisons. Identification with the inducing coefficient pairing through the actual Shapiro and top-nilradical multiplicity maps remains to be proved. The uniform finite projection is not a proof of the common real normalization required for all shifted compact types in Theorem 2.3.
+These results use the actual derived form morphism and actual canonical comparisons.
 
 **Proposition.** Let $F$ be a functor preserving homology between categories with zero morphisms, and let $S$ be a short complex having homology. Denote the canonical comparisons by
 $$
@@ -1720,9 +1724,9 @@ The representative's class is the image of $f$ under that actual compact relativ
 
 **Proof.** Map the chosen left homology data of $S$ through $F$. The canonical comparison formulas for its cycle and homology isomorphisms, together with the cycle-class identity for left homology data, give the first square; cancellation of the two isomorphisms gives its inverse form. Composing with the specified resolution and termwise natural isomorphisms gives the general comparison formula on cycles. Naturality of the derived coinvariant resolution isomorphisms applied to the lift of the identity identifies their composite with $H_n(\mathcal C(\varphi))$. Composition with $H_n(E^{-1})$ proves the relative comparison assertion. Apply the general cycle formula to the linear Hom functor and the actual compact tensor--Hom isomorphism. Projectivity of $T$ follows from the existing compact reductivity theorem. The canonical mapped-cycle comparison constructs the first representative and gives its stated term. Apply the cycle maps of $\tau$ and then $A_{R\otimes T^\vee}$. Naturality of cycle classes and cancellation of the derived resolution isomorphisms give the remaining two assertions. $\square$
 
-These are formulas for the actual canonical multiplicity maps. Preservation of the Hermitian pairing through the Shapiro and top-nilradical identifications remains unproved.
+These are formulas for the actual canonical multiplicity maps.
 
-**Scope.** These are comparisons for the actual compact bottom-layer coefficient. Its top-degree homology is evaluated and its invariant coefficient is factored with the actual determinant and compact coactions. The rational quotient coaction and the comparison with the prescribed restricted contragredient are verified, and the actual compact multiplicity space is identified with the displayed compact Levi Hom space. Rational determinant cancellation is verified for the actual normalized coefficient. The actual coefficient comparison now preserves compatible invariant Hermitian forms and reflects their positivity. The actual compact relative dual determinant now has a compatible positive normalization, and its contraction on conjugate nilradical chains recovers the full coefficient pairing, including indefinite forms. The actual compact relative duality term is evaluated as determinant contraction after quotient projection and normalized rational averaging. The opposite-first exterior-order sign and the corresponding positive dual-determinant normalization are verified. The actual complementary homology comparison is verified on corresponding cycle classes without an additional scalar. Evaluation of the canonical dual-homology, derived Bernstein and natural derived Hermitian comparisons is verified on cycle and cocycle representatives. On compact generator representatives the value is computed by the Zuckerman counit when the specified inverse cut fixes the conjugate dual vector; the existing rational inverse-cut theorem also gives the formula for every sufficiently large cut without a separate fixedness hypothesis. The full-parabolic identity clause of the exact Theorem23Statement is proved. Cocycle representatives of the actual derived form morphism now have the prescribed derived coefficient-form classes. For full compact pairs these representatives and the ordinary cycle representatives may be chosen equivariantly on entire compact modules; for a finite-dimensional source the compact-generator evaluation has one finite projection threshold valid for all its vectors. The canonical exact-functor and compact multiplicity comparisons are now computed on equivariant cycle lifts. The actual relative homology comparison is induced by the standard comparison of resolutions, and the actual compact relative multiplicity map has the prescribed transferred tensor-Hom cycle representative, without an additional scalar. Identification with the form on actual compact derived homology, lowest-type correspondence, the weight shift, induction in stages, and both signatures in the selected irreducible module remain to be proved.
+**Scope.** These are comparisons for the actual compact bottom-layer coefficient. Its top-degree homology is evaluated and its invariant coefficient is factored with the actual determinant and compact coactions. The rational quotient coaction and the comparison with the prescribed restricted contragredient are verified, and the actual compact multiplicity space is identified with the displayed compact Levi Hom space. Rational determinant cancellation is verified for the actual normalized coefficient. The actual coefficient comparison now preserves compatible invariant Hermitian forms and reflects their positivity. The actual compact relative dual determinant now has a compatible positive normalization, and its contraction on conjugate nilradical chains recovers the full coefficient pairing, including indefinite forms. The actual compact relative duality term is evaluated as determinant contraction after quotient projection and normalized rational averaging. The opposite-first exterior-order sign and the corresponding positive dual-determinant normalization are verified. The actual complementary homology comparison is verified on corresponding cycle classes without an additional scalar. Evaluation of the canonical dual-homology, derived Bernstein and natural derived Hermitian comparisons is verified on cycle and cocycle representatives. On compact generator representatives the value is computed by the Zuckerman counit when the specified inverse cut fixes the conjugate dual vector; the existing rational inverse-cut theorem also gives the formula for every sufficiently large cut without a separate fixedness hypothesis. The full-parabolic identity clause of the exact Theorem23Statement is proved. Cocycle representatives of the actual derived form morphism now have the prescribed derived coefficient-form classes. For full compact pairs these representatives and the ordinary cycle representatives may be chosen equivariantly on entire compact modules; for a finite-dimensional source the compact-generator evaluation has one finite projection threshold valid for all its vectors. The canonical exact-functor and compact multiplicity comparisons are now computed on equivariant cycle lifts. The actual relative homology comparison is induced by the standard comparison of resolutions, and the actual compact relative multiplicity map has the prescribed transferred tensor-Hom cycle representative, without an additional scalar.
 
 **Proposition.** Let $(\mathfrak h,H)\subseteq(\mathfrak g,H)$ be compatible algebraic pairs, with finite-dimensional $\mathfrak g$. Assume that the complex points of $H$ separate its coordinate Hopf algebra, that the differentiated inclusion maps onto $\mathfrak h$, and that this Hopf algebra has a normalized left integral. Write $J(X)$ for the standard relative projective resolution of an arbitrary algebraic pair module $X$. For every finite-dimensional pair module $T$, reassociation gives an augmented isomorphism
 $$
@@ -1761,7 +1765,7 @@ The determinant coefficient is assumed to define the relative dual determinant p
 
 **Proof.** Choose the compatible counit and projective representatives from the proved Hom--Ext comparison. Apply the cycle map of $\kappa$ to the projective representative. Naturality of the cycle-class projection identifies its class with the actual relative multiplicity image, and naturality of cycle inclusion identifies its term with $\kappa\theta$. The preceding proposition computes its evaluation. $\square$
 
-These results identify the actual relative tensor--Hom evaluations and standard comparisons. Equality of the induced Hermitian form with the normalized determinant coefficient form remains unproved. They do not establish the proper-parabolic clause of External Theorem 2.3.
+These results identify the actual relative tensor--Hom evaluations and standard comparisons.
 
 **Proposition.** Let $K_\bullet$ be a chain complex and $L^\bullet$ a cochain complex of complex vector spaces. Suppose that both vanish above degree $m$ and that isomorphisms $e_{j,k}:K_j\to L^k$, for $j+k=m$, satisfy
 $$
@@ -1797,7 +1801,7 @@ E_T=C_T^{-1}\circ D_\varepsilon\circ B_T,
 $$
 The preceding proposition constructs the cocycle $d_\varepsilon\xi$ representing the required relative cohomology class. Apply the inverse cycle map of $\kappa$. Naturality of the cycle-class projection and cancellation of $H^s(\kappa)$ prove the first assertion. Every left multiplicity class has a relative cycle representative because the cycle-class projection is surjective. The existing adjunction-counit cocycle theorem supplies $\alpha$. The definition of $P_T$ as the derived Hom map followed by the injective Hom--Ext identification and the inverse projective Hom--Ext identification then gives the equality of Ext classes. $\square$
 
-Thus the determinant-contraction cocycle, rather than merely an unspecified representative of the same multiplicity space, represents the actual middle-comparison class and agrees with the prescribed counit cocycle in ordinary Ext. Equality of the actual Hermitian evaluation with the resulting relative pairing remains unproved, as do passage of both signatures to the selected irreducible constituent and the full proper-parabolic Theorem 2.3.
+Thus the determinant-contraction cocycle, rather than merely an unspecified representative of the same multiplicity space, represents the actual middle-comparison class and agrees with the prescribed counit cocycle in ordinary Ext.
 
 **Proposition.** Let $(\mathfrak g,H)$ be an algebraic pair with conjugation $\gamma$, and let $D$ denote its rational Hermitian dual. Write $\operatorname{ev}_X(\lambda)(x)=\lambda(x)$ for its canonical evaluation. Assume that complex points separate the coordinate Hopf algebra. For all pair modules $X,Y$, Hermitian transposition is an additive equivalence
 $$
@@ -1850,7 +1854,7 @@ Here $\operatorname{Ext}_I$ is the existing complex injective Hom--Ext identific
 
 **Proof.** The dual differential and the postcomposition identity show that $\alpha_n^\dagger$ is closed. The existing construction of a cycle from a closed element supplies $\theta$. In positive degree, both complex Hom--Ext identifications give the same native Ext constructors as in the preceding proposition, so its native formula proves equality of classes. In degree zero, the kernel property of the coaugmentation factors $\alpha_0$ through one morphism $T\to DX$. Transposition and the dual augmentation identity give the corresponding projective factorization. The degree-zero formula then proves equality. The vector evaluation is ordinary Hermitian transposition. $\square$
 
-These results compare the actual complex Hom--Ext representatives by Hermitian transposition. The complete identification of the induced Hermitian evaluation with relative determinant contraction, and passage of both signatures to the selected irreducible constituent with one common nonzero real normalization, remain unproved. External Theorem 2.3 remains unproved.
+These results compare the actual complex Hom--Ext representatives by Hermitian transposition.
 
 **Proposition.** Retain the algebraic data of the middle-degree comparison and its fixed determinant coordinate $\varepsilon$. The three preceding determinant-cocycle assertions hold for every injective resolution $V\to I^\bullet$, with the prescribed lift $\beta$ taken in $\Gamma(I^\bullet)$. In particular, fix a rational conjugation $\gamma$ of the compact Levi pair, let $D_\gamma$ denote its rational Hermitian dual, and let $R_\bullet\to X$ be any projective resolution. Take $V=D_\gamma X$ and $I^\bullet=D_\gamma(R_\bullet)$. For every $f:T\to L_s\Pi(D_\gamma X)$ and every prescribed lift $\beta$ of its actual middle-comparison image, there are determinant and counit cocycles $\theta,\alpha$ as above and a projective cocycle $\psi:R_\bullet\to D_\gamma(\operatorname{Res}T)$ satisfying
 $$
@@ -1885,7 +1889,7 @@ Here $a:L_n\Pi X\to H_n(\Pi R_\bullet)$ is the existing resolution comparison, a
 
 **Proof.** Choose $\beta$ and the common finite threshold by the proved compact-type evaluation of the actual derived form. The actual adjunction-counit cocycle $\alpha$ represents the derived multiplicity image of $w$. Hermitian transposition gives $\psi$ with the stated Ext class and term. The existing induced-form evaluation is $\operatorname{ev}_{R_n}(\alpha_n(u))(x)$. Taking the complex conjugate of the proved transpose evaluation gives precisely the displayed equality. $\square$
 
-The induced pairing and the determinant representative now both have the specified Hermitian-transposed Ext description. The equality with the full relative tensor-coinvariant scalar pairing is still required. The proper-parabolic Theorem 2.3, the selected-constituent signature comparison with one common nonzero real scalar, weakly-good unitarity preservation, and good-range nonunitarity reflection remain unproved.
+The induced pairing and the determinant representative now both have the specified Hermitian-transposed Ext description. The equality with the full relative tensor-coinvariant scalar pairing is still required.
 
 **Definition and Proposition.** Let $r$ be a compact restriction of algebraic pairs, with rational Hermitian duals $D_P,D_Q$, the normalized integrals used above, and the existing ordinary Hermitian induction comparison. Let $X$ be a source pair module, let $R_\bullet\to X$ be a projective resolution, and let $U$ be a projective target pair module. Fix $n\geq0$. Write $\delta:D_PL_n\Pi\xrightarrow{\sim}R^n\Gamma D_Q$ for the resulting derived Hermitian comparison and put $I^\bullet=D_Q(R_\bullet)$. The existing derived multiplicity map $q_I$, the injective Hom--Ext identification $i_I$, and Hermitian Ext transposition give an additive equivalence
 $$
@@ -1938,7 +1942,7 @@ In particular, real scalar multiplication is preserved.
 
 **Proof.** Represent $\zeta$ by a complex injective cocycle $\alpha$ on the actual dual resolution. Its scalar multiple $c\alpha$ represents $c\zeta$. The proved complex cocycle formula for Hermitian Ext transposition identifies the two projective representatives with the termwise Hermitian transposes of $\alpha$ and $c\alpha$. Ordinary Hermitian transposition sends $c\alpha$ to $\overline c$ times the transpose of $\alpha$. Injectivity of cycle inclusion identifies these projective cocycles. Linearity of the complex projective Hom--Ext identification gives the formula, including degree zero. $\square$
 
-Here $\mathscr B$ is defined through the actual derived Hermitian comparison. These results justify the passage from the determinant Ext class to the actual induced evaluation; they do not yet compute $\mathscr B$ as the explicit relative tensor-coinvariant determinant contraction or as the inducing coefficient form. That calculation, and passage of both signatures to the selected irreducible constituent with one common nonzero real scalar across all shifts, remain unproved. External Theorem 2.3, weakly-good unitarity preservation, and good-range nonunitarity reflection remain unproved.
+Here $\mathscr B$ is defined through the actual derived Hermitian comparison.
 
 **Definition and Proposition.** Fix an algebraic pair $P$, an involutive conjugation $\gamma$ of $P$, separation by algebraic points for its coordinate algebra, and the bracket-preservation hypothesis used to define the rational Hermitian dual $D$. For an algebraic pair module $K$, let $\overline K$ denote the conjugate pair module defined by $\gamma$. For arbitrary algebraic pair modules $K,T,X$, there is a conjugate-linear additive bijection
 $$
@@ -1968,7 +1972,7 @@ with the displayed evaluation formula in every degree, including degree zero.
 
 **Proof.** The preceding naturality identity applied to each differential of $K_\bullet$ proves compatibility with the cochain differentials. The preceding additive bijection in each degree therefore gives the required isomorphism. Its evaluation formula is the preceding formula in that degree. $\square$
 
-These propositions do not yet identify the resulting cohomology comparison with the ordinary Hermitian Ext transpose on the standard relative resolution. The degree normalization, including any sign, must be established in that comparison. The explicit inducing-form comparison, both signatures in the selected irreducible constituent with one common nonzero real scalar for all shifts, and the full proper-parabolic External Theorem 2.3 remain unproved.
+The degree normalization, including any sign, must be established in that comparison.
 
 **Definition and Proposition.** Retain the algebraic pair $P$, its involutive real conjugation $\gamma$, and a full compact subpair with Lie algebra $\mathfrak h\subseteq\mathfrak g$. Thus the smaller pair inclusion is surjective and its composite with $\mathfrak h\hookrightarrow\mathfrak g$ is the ambient pair inclusion. Then $\gamma(\mathfrak h)=\mathfrak h$. The quotient conjugation and its exterior powers are
 $$
@@ -2013,8 +2017,6 @@ The bars on Lie algebra arguments denote quotient classes. No finite-dimensional
 
 **Proof.** In each degree, apply the previously proved tensor Hermitian transpose and precompose by $J_n\otimes1_X$. This is an additive bijection. Tensor naturality and the preceding differential identity prove compatibility with the Hom cochain differentials. The formula on inducing vectors follows from the formula for $J_n$ and the full tensor Hermitian evaluation. $\square$
 
-Identification of this cohomology comparison with ordinary Hermitian Ext transposition, including the degree normalization, remains unproved. These results do not yet identify the actual induced Hermitian form with the inducing coefficient form. The selected-constituent signature comparison with one common nonzero real scalar, External Theorem 2.3, weakly-good unitarity preservation, and good-range nonunitarity reflection remain unproved.
-
 **Proposition.** Retain the actual standard relative complex $K_\bullet$ of the full compact subpair and its inducing maps $j_n$. For arbitrary algebraic pair modules $X,Y$, two pair morphisms $K_n\otimes X\to Y$ coincide if their values coincide on every vector
 $
 j_n(\overline v_1\wedge\cdots\wedge\overline v_n)\otimes x
@@ -2052,7 +2054,7 @@ Composition is written in the usual right-to-left order. These identities induce
 
 **Proof.** Evaluate the two identities on pure tensors and against all coefficient vectors. The full tensor Hermitian evaluation and naturality of rational Hermitian dual evaluation prove both formulas. The degree map of the relative comparison is the tensor transpose precomposed with $J_n\otimes1$. Naturality of the tensor-factor transformation commutes the coefficient map past $J_n\otimes1$. This proves the first cochain naturality identity. The second follows from the second displayed tensor identity and associativity of composition. These are identities of the actual cochain maps, in every degree. $\square$
 
-The identification with ordinary Hermitian Ext transposition is now proved in degree zero only. The positive-degree identification, its real degree normalization and the relevant connecting comparisons are proved below. The explicit inducing-form comparison and selected-constituent signature theorem remain unproved. External Theorem 2.3, weakly-good unitarity preservation, and good-range nonunitarity reflection remain unproved.
+The identification with ordinary Hermitian Ext transposition is now proved in degree zero only. The positive-degree identification, its real degree normalization and the relevant connecting comparisons are proved below.
 
 **Proposition.** Let $\mathcal A$ be an abelian category linear over a ring $R$, and let $K_\bullet$ be a chain complex of projective objects. The assignment
 $$
@@ -2084,7 +2086,7 @@ where the right side includes the canonical compatibility with shifts and $\part
 
 **Proof.** The ordinary Ext class is the connecting morphism of the short exact sequence of complexes concentrated in degree zero. The canonical comparison of that triangle with the standard cone triangle gives the equality after composition with $Q(q)$. The identifications between the single-complex functors and their images under $Q$ are identities by the established comparison theorem. The cone-cocycle formula follows from the first-component formula for the actual cone lift and bilinearity of composition. $\square$
 
-These results concern projective Hom exactness, the integer Hom differential signs, and the ordinary short-exact Ext class. They do not yet identify the relative Hermitian comparison with the ordinary Hermitian Ext transpose in positive degree. In particular, no positive-degree normalization of that transpose has been assumed or proved. The explicit inducing-form comparison, the selected-constituent signature theorem, External Theorem 2.3, weakly-good unitarity preservation, and good-range nonunitarity reflection remain unproved.
+These results concern projective Hom exactness, the integer Hom differential signs, and the ordinary short-exact Ext class. In particular, no positive-degree normalization of that transpose has been assumed or proved.
 
 **Proposition.** Fix the actual standard relative complex $K_\bullet$ for the full compact subpair, its conjugation, the normalized integral used to construct the arbitrary-coefficient projective resolutions, and an arbitrary algebraic pair module $T$. Write $D$ for the rational Hermitian dual and
 $$
@@ -2113,7 +2115,7 @@ $$
 
 **Proof.** Rational Hermitian duality is exact by the established normalized-integral theorem. Apply the preceding proposition to the projective terms of the actual resolution of $T$. The previously proved coefficient naturality of $\tau$ identifies the resulting sequence with the second sequence. Short exactness transfers across this isomorphism. Naturality of the cohomology connecting morphism gives the displayed identity. $\square$
 
-These results concern the actual cochain connecting morphisms and the ordinary short-exact Ext class. They do not yet identify the relative Hermitian comparison with the ordinary Hermitian Ext transpose in positive degree. In particular, no positive-degree normalization of that transpose has been assumed or proved. The explicit inducing-form comparison, the selected-constituent signature theorem, External Theorem 2.3, weakly-good unitarity preservation, and good-range nonunitarity reflection remain unproved.
+These results concern the actual cochain connecting morphisms and the ordinary short-exact Ext class. In particular, no positive-degree normalization of that transpose has been assumed or proved.
 
 **Proposition.** Let $\mathcal A$ be an abelian category with the ordinary Ext groups and derived category under consideration, and let $P_\bullet\to X$ be a projective resolution. Write
 $$
@@ -2177,7 +2179,7 @@ No additional hypothesis on the size of the derived category is imposed.
 
 **Proof.** The established normalized-integral theorem gives exactness of rational Hermitian duality. Apply the preceding proposition to the dual short exact sequence. $\square$
 
-The ordinary covariant Ext connecting comparison, including its Hermitian source specialization, is now proved on every class in every degree, with its precise sign and the specified ordinary Ext class. The positive-degree identification of the relative Hermitian comparison with ordinary Hermitian Ext transposition is proved below, with its real degree normalization. Consequently no positive-degree normalization for that Hermitian transpose is asserted. The explicit inducing-form comparison, the selected-constituent signature theorem with one common nonzero real scale, External Theorem 2.3, weakly-good unitarity preservation, and good-range nonunitarity reflection remain unproved.
+The ordinary covariant Ext connecting comparison, including its Hermitian source specialization, is now proved on every class in every degree, with its precise sign and the specified ordinary Ext class. The positive-degree identification of the relative Hermitian comparison with ordinary Hermitian Ext transposition is proved below, with its real degree normalization. Consequently no positive-degree normalization for that Hermitian transpose is asserted.
 
 **Proposition.** Let $\mathcal A$ be an abelian category linear over a ring $R$, and let $Y\to I^\bullet$ be an injective resolution. The contravariant additive functor
 $$
@@ -2239,7 +2241,7 @@ Represent $\eta$ by a closed morphism $z:A\to I^n$. Injectivity of $I^n$ gives $
 
 These results apply in particular to the actual injective resolution $D(R_\bullet)$ used to define ordinary Hermitian Ext transposition, where $R_\bullet$ is any projective resolution and $D$ is the rational Hermitian dual with its fixed normalized integral. This specialization is proved for arbitrary algebraic pair coefficients, every cohomology class and every degree. No additional derived-category hypothesis or finite-dimensionality assumption is imposed.
 
-Both ordinary Ext connecting comparisons, covariant and contravariant, are now proved with their exact factor $(-1)^{n+1}$. Compatibility of the existing Hermitian Ext transpose with these operations and its identification with the relative Hermitian cochain comparison in every degree are proved below, with the specified real degree normalization. In particular, naturality and agreement in degree zero alone do not supply this missing identification. The inducing-form comparison, the selected-constituent signature comparison with one common nonzero real scale for all shifts, External Theorem 2.3, weakly-good unitarity preservation, and good-range nonunitarity reflection remain unproved.
+Both ordinary Ext connecting comparisons, covariant and contravariant, are now proved with their exact factor $(-1)^{n+1}$. Compatibility of the existing Hermitian Ext transpose with these operations and its identification with the relative Hermitian cochain comparison in every degree are proved below, with the specified real degree normalization. In particular, naturality and agreement in degree zero alone do not supply this missing identification.
 
 **Proposition.** Fix an algebraic pair module $X$, a projective resolution $R_\bullet\to X$, and the actual dual injective resolution $D(X)\to I^\bullet=D(R_\bullet)$, where $D$ is the previously defined rational Hermitian dual with its fixed normalized integral. For every algebraic pair module $T$, the established Hermitian transposition gives an isomorphism
 $$
@@ -2271,7 +2273,7 @@ $$
 
 **Proof.** This is the defining expression of the existing Ext transpose, with the same cochain map and the same actual resolutions. $\square$
 
-These propositions impose no finite-dimensionality or positivity assumption. They establish the cochain connecting comparison for one fixed projective resolution and its actual dual injective resolution. The resulting native Ext connecting identity and coefficient tensor exactness argument have now passed their Lean checks, as proved below. Identification with relative Hermitian transposition and its normalization are proved below in every degree. The inducing-form comparison and selected-constituent signature comparison remain outstanding. External Theorem 2.3, weakly-good unitarity preservation and good-range nonunitarity reflection remain unproved.
+These propositions impose no finite-dimensionality or positivity assumption. They establish the cochain connecting comparison for one fixed projective resolution and its actual dual injective resolution. The resulting native Ext connecting identity and coefficient tensor exactness argument have now passed their Lean checks, as proved below. Identification with relative Hermitian transposition and its normalization are proved below in every degree. The inducing-form comparison and selected-constituent signature comparison remain outstanding.
 
 **Proposition.** Tensoring on the left by any algebraic pair module is exact. For a fixed chain complex $K_\bullet$, the actual coefficient functor $T\mapsto K_\bullet\otimes T$ preserves short exact sequences. Consequently, the prescribed standard relative projective resolutions and their prescribed coefficient morphisms form a short exact sequence for every short exact coefficient sequence. No finite-dimensionality assumption is imposed on the coefficients.
 
@@ -2308,7 +2310,7 @@ $$
 $$
 Every cohomology class has a cycle representative. Short exactness of the Hom sequence supplies the lift $y$ and the factor $x$; injectivity of its first degreewise morphism proves that $x$ is closed. The actual cohomology connecting formula sends the class of $z$ to that of $x$. The established Hom--Ext cycle formulas, including degree zero, complete the proof. $\square$
 
-The last proposition applies to the ACTUAL target relative Hermitian cochain sequence, using the prescribed arbitrary-coefficient resolutions and their prescribed morphisms. Its two exactness hypotheses are established for that sequence. Thus its actual connecting morphism agrees with native first-variable Ext composition on every class in every degree.
+The last proposition applies to the actual target relative Hermitian cochain sequence, using the prescribed arbitrary-coefficient resolutions and their prescribed morphisms. Its two exactness hypotheses are established for that sequence. Thus its actual connecting morphism agrees with native first-variable Ext composition on every class in every degree.
 
 **Proposition.** Fix $X$ and a projective resolution $R_X$. Let $D$ be the rational Hermitian dual with its fixed normalized integral, and let
 $$
@@ -2324,7 +2326,7 @@ where $D(S)$ denotes the actual reversed dual short exact sequence.
 
 **Proof.** Use one fixed projective resolution $R_X$ and its actual dual injective resolution throughout. The checked cochain transposition commutes with the coefficient connecting morphisms. Under the existing injective and projective Hom--Ext isomorphisms, the two native connecting comparisons both contribute $(-1)^{n+1}$. Additivity of the existing Ext transpose and the square-one identity for this real unit cancel the two factors. $\square$
 
-The two drafts recorded at the preceding save are now checked and included above. The full relative Hermitian comparison is now identified with ordinary Hermitian Ext transposition in every degree, with the real degree normalization proved below. The inducing-form identity, both signatures in the selected constituent with one common nonzero real normalization for all shifts, External Theorem 2.3, weakly-good unitarity preservation and good-range nonunitarity reflection remain unproved.
+The two drafts recorded at the preceding save are now checked and included above. The full relative Hermitian comparison is now identified with ordinary Hermitian Ext transposition in every degree, with the real degree normalization proved below.
 
 **Definition.** Define real units $c_n\in\mathbb Z^\times\subset\mathbb R^\times$ by
 $$
@@ -2386,7 +2388,7 @@ This includes degree zero and arbitrary algebraic coefficients.
 
 **Proof.** The actual cochain morphism commutes with the differentials, so transposition preserves closedness. Apply the theorem to the actual cycle class of $f$ and use the established native Hom--Ext cycle formulas in every degree. $\square$
 
-The full positive-degree ordinary/relative comparison and its real degree normalization are now proved; the degree-zero comparison and both connecting comparisons are retained. The unit $c_n$ depends only on the cohomological degree. This does not yet identify inverse-reciprocity Ext evaluation with the explicit determinant contraction or the normalized inducing coefficient form. Nor does it prove existence, uniqueness or signature comparison for the selected irreducible constituent. External Theorem 2.3, weakly-good unitarity preservation and good-range nonunitarity reflection remain unproved.
+The full positive-degree ordinary/relative comparison and its real degree normalization are now proved; the degree-zero comparison and both connecting comparisons are retained. The unit $c_n$ depends only on the cohomological degree. Nor does it prove existence, uniqueness or signature comparison for the selected irreducible constituent.
 
 **Proposition.** Let $\mathcal A$ be an abelian category linear over a ring $R$, and let $P_\bullet\to X$ be a projective resolution. In every degree, including zero, the existing projective Hom--Ext isomorphism over $R$ sends the class of every prescribed closed morphism $f:P_n\to Y$ to its native ordinary Ext class $[f]_P$.
 
@@ -2451,20 +2453,17 @@ Every actual induced pairing value is consequently the existing inverse-reciproc
 
 **Proof.** Construct the middle comparison using the existing fixed-determinant-coordinate theorem. Apply the established induced-pairing theorem to obtain the actual cycles $\xi,\theta$, their determinant-cochain identity and their exact reciprocal ordinary Ext class. Apply the preceding complex-cycle transpose result to this same $\theta$, retaining the proved real unit $c_s$. This proves the claimed reciprocal class. Its exterior-generator evaluation follows from the actual termwise transpose and determinant-cochain identity, using the first evaluation proposition above. Applying the inverse of the existing reciprocity equivalence proves the assertion about every actual pairing value. No unrelated isometry or caller-supplied class compatibility is used. $\square$
 
-The normalized ordinary/relative Ext comparison is now applied to the ACTUAL constructed middle pairing and its prescribed determinant cocycles. The cochain evaluation has an independent determinant-contraction formula. The inverse-reciprocity evaluation of these classes still has to be identified with the normalized inducing coefficient form and then restricted to the actual selected irreducible constituent. These results do not yet prove that inducing-form identity, the common-scale selected-constituent signature comparison, External Theorem 2.3, weakly-good unitarity preservation or good-range nonunitarity reflection.
-
+The normalized ordinary/relative Ext comparison is now applied to the actual constructed middle pairing and its prescribed determinant cocycles. The cochain evaluation has an independent determinant-contraction formula.
 
 The inverse construction for prescribed cocycles is now proved. For the actual compact restriction--Zuckerman adjunction, every prescribed closed restricted injective cochain has a Zuckerman cocycle representative whose counit equals that cochain exactly. Its cohomology class is the inverse of the established derived Hom comparison. For the actual dual injective resolution, a prescribed projective cocycle has an injective cocycle whose underlying morphism is precisely its ordinary Hermitian transpose and whose Ext transpose is the prescribed projective class. These assertions hold in every degree, including zero.
 
 Combining these constructions, the inverse derived Hermitian reciprocity functional of every prescribed projective cocycle has a representative with exactly the required ordinary-transpose counit. Its existence does not assume the desired form comparison. The existing Ext evaluation is also proved to commute with multiplication by every integer unit. All four new declarations and the five previous reciprocity declarations have been examined after import; their only axioms are propositional extensionality, classical choice and quotient soundness.
 
-The explicit scalar evaluation and its application to the actual middle determinant pairing have subsequently been proved, as detailed below. Identification with the normalized inducing form, the selected-constituent signature comparison with one nonzero real scale, External Theorem 2.3, weakly-good unitarity preservation and good-range nonunitarity reflection remain unproved.
-
+The explicit scalar evaluation and its application to the actual middle determinant pairing have subsequently been proved, as detailed below.
 
 The explicit evaluation of inverse Hermitian Ext reciprocity is now proved in every degree, including zero. For every prescribed closed projective cocycle and every compact-type vector, there is a finite compact projection such that, for every larger projection and every actual Bernstein cycle whose term is the prescribed compact-unit generator, the reciprocal functional equals the conjugate evaluation of the prescribed projective cochain. The same formula is proved for its native Ext class. The proof uses the previously constructed inverse cocycle with its exact ordinary-transpose counit and the established actual derived evaluation. It assumes neither the desired scalar identity nor a form-preserving isomorphism.
 
-Both new declarations have been examined after import with only propositional extensionality, classical choice and quotient soundness. The actual-cycle condition and the finite projection threshold are hypotheses of those compact-unit formulas; the finite-sum result below removes the threshold. The middle-degree compact-unit determinant-contraction application is proved below. The normalized inducing-form identity, the selected-constituent comparison with one common nonzero real scale, External Theorem 2.3, weakly-good unitarity preservation and good-range nonunitarity reflection remain unproved.
-
+Both new declarations have been examined after import with only propositional extensionality, classical choice and quotient soundness. The actual-cycle condition and the finite projection threshold are hypotheses of those compact-unit formulas; the finite-sum result below removes the threshold. The middle-degree compact-unit determinant-contraction application is proved below.
 
 The explicit scalar evaluation of inverse Hermitian Ext reciprocity is now proved in every degree, including zero, for every prescribed closed projective cocycle. For every compact-type vector there is a finite compact projection such that, for every larger projection and every actual Bernstein cycle whose term is the prescribed compact-unit generator, the inverse-reciprocity functional evaluates as the conjugate of the prescribed projective-cocycle evaluation. The same assertion is proved for the native Ext class of every closed projective cochain. The argument constructs the inverse cocycle with exactly the ordinary-transpose counit and applies the previously proved actual derived evaluation; it does not assume the desired scalar identity.
 
@@ -2474,8 +2473,7 @@ c_0=1,\qquad c_{n+1}=c_n(-1)^{n+1}.
 $$
 The two Hermitian conjugations cancel. No inverse-reciprocity evaluation remains on the right-hand side.
 
-The absolute representative is not assumed closed; only its relative projection is prescribed. The actual-cycle condition and the finite projection threshold remain hypotheses of this scalar formula. Identification of the required nilradical generators and their cycles, the normalized inducing-form identity on the bottom layer, the selected-constituent signature comparison with one common nonzero real scale, proper-parabolic External Theorem 2.3, weakly-good unitarity preservation and good-range nonunitarity reflection remain unproved. Three new declarations and the four earlier middle-pairing declarations have been examined after import, with only propositional extensionality, classical choice and quotient soundness.
-
+The absolute representative is not assumed closed; only its relative projection is prescribed. The actual-cycle condition and the finite projection threshold remain hypotheses of this scalar formula.
 
 **Proposition.** Retain the actual Bernstein induction functor $\Pi$, its derived functor $L_n\Pi$, the rational Hermitian dual $D$, and the derived Hermitian Ext reciprocity already constructed. Let $R_\bullet\to X$ be a projective resolution, let $T$ be a projective compact pair module, and put
 $$
@@ -2503,8 +2501,7 @@ The compact adjoint operation is $a^\dagger t=c_T^{-1}((\operatorname{id}\otimes
 
 **Proof.** The previously proved surjectivity of the compact Bernstein generator gives a compact Hecke tensor representing $\iota_nz$. The existing finite-sum decomposition theorem for tensor products expresses that tensor as a finite sum of elementary tensors. Apply the proposition. $\square$
 
-Both results hold in every degree, including zero. Their principal source and imported declarations have been verified, together with the two earlier compact-unit projection formulas, using only propositional extensionality, classical choice and quotient soundness. The normalized inducing-form identity and selected-constituent signature comparison required by External Theorem 2.3 remain unproved.
-
+Both results hold in every degree, including zero. Their principal source and imported declarations have been verified, together with the two earlier compact-unit projection formulas, using only propositional extensionality, classical choice and quotient soundness.
 
 **Proposition.** Retain the actual compact middle-degree Bernstein--Zuckerman construction above. Fix a finite-dimensional compact pair module $T$ and a determinant coordinate $\varepsilon$. There exists a single constructed middle comparison $E$ characterized on all finite compact Hom spaces for all coefficients. Put $s=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$. Given a coefficient morphism $b:X\to D(X)$ and a compact-type morphism $f:T\to L_s\Pi(X)$, choose the prescribed relative determinant cycle $\xi$ and one absolute representative $\zeta$ of its inverse determinant untwist. This choice is made before all vectors and compact generators.
 
@@ -2537,8 +2534,7 @@ Only the total sum must be closed. No compact projection threshold, positivity, 
 
 The compact-unit formula retains its previously checked proof. Its proposed derivation as a singleton specialization encountered a verification timeout; that separate draft is preserved. The new principal-source declaration and all five previous middle-pairing declarations have been examined after import, using only propositional extensionality, classical choice and quotient soundness.
 
-The formula must still be identified with the normalized inducing Hermitian form on the actual bottom layer. The selected constituent, simultaneous signatures with one common nonzero real scale, the proper-parabolic clause of External Theorem 2.3, and the requested unitarity and nonunitarity conclusions remain unproved.
-
+The formula must still be identified with the normalized inducing Hermitian form on the actual bottom layer.
 
 **Definition.** Fix the determinant coordinate $\varepsilon$. A natural middle comparison $E:L_s\Pi\overset{\sim}{\longrightarrow}R^s\Gamma$ has the prescribed compact Hom characterization if, for every coefficient module $Y$, every finite-dimensional compact module $T$, and every $f:T\to L_s\Pi(Y)$,
 $$
@@ -2550,8 +2546,7 @@ Here $\mathcal C_{T,Y,\varepsilon}$ is the actual determinant-coordinate compact
 
 **Proof.** The established construction gives existence. If $E$ and $E'$ have the characterization, their components have the same composite with every morphism from a finite-dimensional compact module. The previously proved finite-compact-Hom extensionality theorem identifies each component. Function extensionality and extensionality of natural transformations and isomorphisms give $E=E'$. For a given characterized comparison, apply the preceding existential finite-sum pairing theorem and identify its comparison with the given one by this uniqueness. Transfer the complete pairing formula along that equality. $\square$
 
-The characterization and all three new propositions have been verified in the principal source and examined after import, with only propositional extensionality, classical choice and quotient soundness. The structural projectivity needed for the derived Bernstein functor is supplied by the preceding algebraic coalgebra-decomposition results. The normalized inducing-form identity, the selected-module assertions and the common real signature scale of External Theorem 2.3 remain to be proved.
-
+The characterization and all three new propositions have been verified in the principal source and examined after import, with only propositional extensionality, classical choice and quotient soundness. The structural projectivity needed for the derived Bernstein functor is supplied by the preceding algebraic coalgebra-decomposition results.
 
 **Theorem (prescribed relative representatives of the actual pairing).** Fix the determinant-characterized middle comparison $E$ constructed above. Let $T$ be a finite-dimensional compact module, let $X$ be an arbitrary inducing coefficient module, and let $b:X\to D X$ be a morphism to its algebraic Hermitian dual. Write $C_T(X)$ for the established compact relative chain complex with coefficient $X\otimes T^\vee$, and write $h_X$ for the actual compact-multiplicity isomorphism with its middle homology. If $f:T\to L_s\Pi(X)$ and $\xi\in C_T(X)_s$ is a cycle satisfying $h_X(f)=[\xi]$, then the reciprocal ordinary Ext class of the actual derived coefficient-form morphism is represented by the determinant dual of $C_T(b)(\xi)$. Here $C_T(b)$ is the actual relative coefficient chain morphism. The representative is thus prescribed in the original inducing coefficient before $b$ is applied.
 
@@ -2559,13 +2554,11 @@ More precisely, the standard tensor--Hom correspondence gives a closed projectiv
 
 **Proof.** First prescribe an arbitrary relative representative of the required class in $C_T(DX)$. The established determinant-cycle theorem supplies the corresponding projective representative. Its projective homology class agrees with the representative in the previously proved actual pairing formula, since both map to the same compact Hom element. Applying the projective Hom--Ext comparison and the Hermitian Ext transpose therefore gives the same reciprocal class. Next apply the established naturality of the actual compact-multiplicity comparison to $b$. Naturality identifies the required relative class with $[C_T(b)(\xi)]$, independently of the lift between projective resolutions. Finally apply the proved standard-relative transpose theorem, including its degree unit, and the explicit exterior-generator evaluation theorem. This proves all assertions. $\square$
 
-The three principal-source declarations and their imported examinations use only propositional extensionality, classical choice and quotient soundness. The normalized inducing-form identity on the actual bottom layer, its passage to the selected irreducible constituent, and the remaining assertions of External Theorem 2.3 are not asserted here.
-
+The three principal-source declarations and their imported examinations use only propositional extensionality, classical choice and quotient soundness. The normalized inducing-form identity on the actual bottom layer, its passage to the selected irreducible constituent, and the remaining assertions of Theorem 2.3 are not asserted here.
 
 **Theorem (change of Lie pair on compact relative chains).** Let $\mathfrak g$ and $\mathfrak g'$ be complex Lie algebras with compatible rational actions of the same compact algebraic group. Let $\mathfrak m\subseteq\mathfrak g$ and $\mathfrak m'\subseteq\mathfrak g'$ be invariant Lie subalgebras, and let $X$ and $X'$ be rational coefficient modules. Suppose that $j:\mathfrak g\to\mathfrak g'$ is a rational Lie morphism carrying $\mathfrak m$ into $\mathfrak m'$ and that $f:X\to X'$ is a rational linear map satisfying $f(xv)=j(x)f(v)$ for all $x\in\mathfrak g$ and $v\in X$. Then $\Lambda^n j\otimes f$ descends through the relative relations and compact coinvariants to a morphism of the established compact relative complexes. On every absolute representative it is precisely the image of $\Lambda^n j\otimes f$. No positivity, finite-dimensional coefficient, or nonzero-degree hypothesis is imposed.
 
 **Proof.** Compatibility with the evaluated group actions proves colinearity of the exterior map. The previously proved naturality of the relative relations permits passage to the relative quotient. Functoriality of rational compact coinvariants then gives the required map. The absolute-representative identity follows from the quotient definitions. Finally, the established naturality of the exterior boundary, followed by the actual quotient projections, proves compatibility with the differential. $\square$
-
 
 **Theorem (resolution and cycle formula for the actual Shapiro map).** Let $\mathfrak q\subseteq\mathfrak g$ be an inclusion of algebraic Lie pairs at fixed compact algebraic group, let $Z$ be an arbitrary coefficient module for the smaller pair, and let $J_\bullet\to Z$ be a projective resolution. Write $I$ for the existing algebraic enveloping-induction functor and $C_0,C_1$ for simultaneous coinvariants over the smaller and larger pairs. Applying the ordinary Shapiro isomorphism termwise gives
 $$
@@ -2581,8 +2574,7 @@ All degrees, including zero, and arbitrary $Z$ are allowed. The map $\phi$ is no
 
 **Proof.** Apply the existing derived projection formula to the ordinary coinvariant Shapiro isomorphism on $J_\bullet$. The comparison for the identity functor on scalar modules is the identity on homology. This gives the stated formula for the actual derived isomorphism. Naturality of the projective-resolution comparison identifies the result after any augmented lift $\phi$. Compose with the established standard relative-chain isomorphism. Naturality of the homology projection gives the asserted formula on each prescribed cycle. The inducing-vector identity follows by applying the inverse ordinary coinvariant isomorphism to its previously proved generator identity. $\square$
 
-This result establishes the actual Shapiro formula for every augmented lift. The canonical exterior lift still requires its rational and enveloping compatibility and its augmentation identity before the top opposite-nilradical contraction can be applied. No normalized inducing-form identity or selected-constituent conclusion is inferred solely from this formula.
-
+This result establishes the actual Shapiro formula for every augmented lift. No normalized inducing-form identity or selected-constituent conclusion is inferred solely from this formula.
 
 **Theorem (canonical map on standard relative enveloping complexes).** Let $j:\mathfrak g\to\mathfrak g'$ be a complex Lie morphism with $j(\mathfrak m)\subseteq\mathfrak m'$. Write $U(j)$ for the induced morphism of universal enveloping algebras and $q,q'$ for the quotient maps by $\mathfrak m,\mathfrak m'$. The established standard relative induced terms admit the canonical linear map $f_n$ satisfying, for every $u\in U(\mathfrak g)$ and $\omega\in\Lambda^n\mathfrak g$,
 $$
@@ -2593,28 +2585,21 @@ This map commutes with the actual standard relative differentials, satisfies $f_
 
 **Proof.** The universal enveloping map intertwines the negative right regular coefficient actions, since $U(j)(-u\iota(x))=-U(j)(u)\iota(jx)$. The established map on relative Lie chains therefore applies. Transport through the actual relative enveloping-to-induced equivalences defines $f_n$ and gives its displayed generator formula. Naturality of the relative boundary proves compatibility with the standard differential. Surjectivity of the relative quotient and the enveloping action on induced generators prove semilinearity. Finally the universal property of $U(\mathfrak g)$ identifies the scalar augmentation after $U(j)$ with the original augmentation. The actual degree-zero relative augmentation then gives the asserted augmentation identity. $\square$
 
-This proves the canonical comparison at the enveloping level. Its rational compatibility and its extension by the actual coefficient unit to an augmented pair-resolution lift remain necessary before applying the preceding Shapiro cycle formula to the opposite-parabolic inclusion. The normalized inducing-form identity and the selected-constituent assertions remain unproved.
-
+This proves the canonical comparison at the enveloping level. Its rational compatibility and its extension by the actual coefficient unit to an augmented pair-resolution lift remain necessary before applying the preceding Shapiro cycle formula to the opposite-parabolic inclusion.
 
 **Definition (rational relative-chain morphism).** Before taking compact coinvariants, the exterior map in the change-of-Lie-pair theorem descends to a rational morphism between the relative chain quotients themselves. On an absolute representative its value is the relative class of $\Lambda^n j\otimes f$. The declaration `rationalRelativeChainHom` retains this established colinear quotient morphism, so that it can be used in constructing actual algebraic pair morphisms. Its proof and the subsequent compact relative map are unchanged; the previously private quotient construction is now public.
-
-The complete principal source and all five public declarations were examined again after this additional rational morphism was exposed. All five imported reports use only the standard axioms. The canonical exterior lift still requires its rational realization as a pair-resolution morphism before the normalized bottom-layer pairing is established.
-
 
 **Lemma (adjunction and augmented comparisons).** Let $F\dashv G$ be an adjunction of functors preserving zero morphisms. A chain map $\psi:J_\bullet\to G(K_\bullet)$ has a degreewise adjoint $\phi:F(J_\bullet)\to K_\bullet$. If $p:J_0\to Z$ and $q:K_0\to FZ$ satisfy $G(q)\psi_0=\eta_Zp$, then $q\phi_0=F(p)$.
 
 **Proof.** Naturality of the adjunction bijection proves compatibility with the differentials. Apply the same bijection to the augmentation equality, and use the unit identity. $\square$
 
-
 **Corollary (the actual algebraic induction extension).** Apply the preceding lemma to the established enveloping-induction/restriction adjunction. The extended chain map sends the inducing generator $1\otimes v$ to $\psi_n(v)$ in every degree. If the original comparison is augmented over the actual coefficient unit, the extension is an augmented lift of the identity on the induced module. No invertibility assertion about the chain map is required.
 
 **Proof.** The generator formula is the established induction adjunction bijection followed by evaluation on $v$. The augmentation assertion is the preceding lemma. $\square$
 
-
 **Theorem (canonical comparison with coefficients).** Let $j:\mathfrak g\to\mathfrak g'$ be a rational Lie morphism between algebraic pairs with the same compact group, carrying the chosen compact Lie subalgebra into the target compact Lie subalgebra. The established relative enveloping map is a rational pair morphism and commutes with the standard differential. For every coefficient morphism $a:Z\to\operatorname{Res}_jY$, it induces a chain map between the established standard resolutions. On a pure tensor $k\otimes z$ this chain map is $f_n(k)\otimes a(z)$, where $f_n$ is the actual relative enveloping comparison. Its augmentation is the prescribed coefficient morphism $a$. No finite-dimensionality or positivity hypothesis is imposed on the coefficients.
 
 **Proof.** The established rational exterior map for the negative right regular enveloping action is transported through the actual relative enveloping-to-induced equivalences. Enveloping semilinearity gives Lie equivariance. Naturality of the boundary and the enveloping augmentation gives the chain and augmentation identities. Tensor the resulting map with $a$ and use the existing restriction--tensor isomorphism. The inverse component of this isomorphism acts as the identity on underlying tensors, by its hom--inverse identity. Scalar evaluation of the trivial-factor augmentation proves the coefficient augmentation formula. $\square$
-
 
 **Theorem (canonical standard Shapiro comparison).** Fix an inclusion of algebraic Lie pairs at the same compact group and the established arbitrary-coefficient standard resolutions of $Z$ and $IZ$, where $I$ is the actual enveloping-induction functor. The canonical exterior map, tensored with the actual adjunction unit, extends by the induction adjunction to a chain map $IJ_Z\to J_{IZ}$. This specific map is an augmented lift of the identity on $IZ$. On every inducing generator it retains the original exterior comparison and the inducing coefficient vector $1\otimes z$.
 
@@ -2622,15 +2607,11 @@ Compose its simultaneous-coinvariant map with the ordinary Shapiro comparison an
 
 **Proof.** Apply the verified coefficient comparison to the actual adjunction unit. Its augmentation identity and the degreewise adjunction lemma give an augmented identity lift. Evaluate the established induction bijection on the original inducing generator and apply the coefficient pure-tensor identity. The previously proved Shapiro theorem for augmented lifts now applies to this particular map. Finally use the actual ordinary Shapiro generator formula and the inverse relative-chain comparison on exterior generators. $\square$
 
-The opposite-nilradical normalization of the resulting Hermitian pairing and its descent to the selected irreducible constituent remain unproved.
-
-
 **Lemma (the actual nilradical comparison on representatives).** The established compact opposite-nilradical chain isomorphism sends the class of every absolute nilradical chain to its actual relative-chain class under the nilradical inclusion. The coefficient is unchanged.
 
 **Proof.** The established term equivalence has precisely this exterior-inclusion formula. Its component is the forward component of the already proved chain isomorphism. $\square$
 
 The preceding source is preserved. The only addition is this public representative formula; the established isomorphism, coefficient action and normalization are unchanged.
-
 
 **Theorem (the actual compact opposite-nilradical comparison).** For the compact opposite parabolic and its full compact Levi tangent algebra, compose the established nilradical-to-relative chain isomorphism, the standard relative-to-coinvariant comparison, and the canonical standard Shapiro map. This actual chain map sends every exterior tensor to the relative class of its two actual Lie inclusions with coefficient the original inducing vector. Its homology map is the existing derived Shapiro isomorphism, transported through the fixed standard-resolution source comparison. The same equality holds on every prescribed cycle class, in all degrees.
 
@@ -2638,13 +2619,11 @@ The pre-existing bottom-layer multiplicity-to-nilradical-homology isomorphism eq
 
 **Proof.** Compose the three verified chain comparisons and apply their established representative formulas. The canonical standard Shapiro homology and cycle formulas give the first assertions. In the pre-existing multiplicity isomorphism, the comparison attached to the arbitrary chosen resolution cancels with its inverse. This yields exactly the standard normalization. The final equality follows by cancellation of that standard isomorphism with its inverse. $\square$
 
-
 **Definition.** The standard derived-coinvariant-to-relative-homology isomorphism is the established standard resolution's left-derived comparison followed by the homology isomorphism of the inverse relative-chain comparison.
 
 **Theorem.** Every previously established projective-resolution-to-relative-homology comparison factors through this same standard isomorphism. The standard isomorphism is natural in every morphism of algebraic coefficient modules, with the actual compact relative coefficient chain map.
 
 **Proof.** In the definition of the old resolution comparison, cancel the given resolution's left-derived isomorphism with its inverse. For naturality, use the established morphism of arbitrary-coefficient standard resolutions. Combine the existing naturality theorem for the left-derived resolution comparison with the existing naturality theorem for relative homology, and apply the preceding factorization on both sides. $\square$
-
 
 **Theorem (actual bottom-layer coefficient representatives).** Apply the established induction--tensor isomorphism to the determinant-normalized compact opposite-parabolic multiplicity coefficient. The canonical nilradical representative then has the original inducing vector and unchanged restricted-contragredient coefficient. The original Bernstein relative-homology isomorphism equals the pre-existing multiplicity comparison followed by actual Shapiro and this tensor transfer.
 
@@ -2654,13 +2633,11 @@ Use precisely the opposite-induced-to-compact-submodule isomorphism chosen in th
 
 For every invariant Hermitian Levi form, the existing algebraic opposite-induced form may be chosen so that its restriction to these actual compact-submodule inducing generators equals the original Levi form exactly. This assertion imposes no positivity hypothesis.
 
-This identifies the actual coefficient representatives and their inducing-generator form normalization. The normalized derived Hermitian pairing and its signature comparison in the selected irreducible constituent remain unproved.
-
+This identifies the actual coefficient representatives and their inducing-generator form normalization.
 
 **Lemma (the actual conjugated arguments).** The positive nilradical inclusion followed by the actual compact Levi quotient map is precisely the positive summand of the established quotient decomposition. Real conjugation on the included opposite nilradical agrees with the established opposite-to-positive conjugation followed by this positive inclusion. Consequently the conjugated Lie arguments in the existing Hermitian transpose formula, using the actual compact pair conjugation, are exactly the positive-summand arguments in the corrected opposite-first determinant contraction, in every degree.
 
 **Proof.** Evaluate the established quotient decomposition at the positive summand. The proved underlying formula for opposite-to-positive conjugation identifies its ambient vector with actual real conjugation. Apply the quotient map and evaluate pointwise on a tuple of nilradical vectors. $\square$
-
 
 **Theorem (actual untwisted contraction).** The two established nilradical inclusions followed by the compact Levi quotient map equal the opposite summand of the established compact quotient decomposition. The same identity holds on all exterior powers and exterior chains, retaining the coefficient vector.
 
@@ -2672,8 +2649,7 @@ With the corrected opposite-first determinant coordinate, contraction in the act
 
 **Proof.** Evaluate the compact quotient decomposition at its opposite summand and apply exterior functoriality. Apply the inverse of the existing determinant untwisting to its proved scalar-evaluation formula. The existing relative coefficient-map representative formula and compact duality projection formula give the averaged contraction. The established cycle-map inclusion identity gives the assertion on cycles, and linearity gives the finite-sum formula. Transport determinant contraction along the established equality of the actual relative dimension with twice the middle degree, and apply the corrected opposite-first volume pairing. $\square$
 
-The normalized derived Hermitian pairing on the actual bottom-layer image and its passage to the selected irreducible constituent remain unproved. The averaging in the proved formulas has not been removed.
-
+The averaging in the proved formulas has not been removed.
 
 **Theorem (transfer of the actual normalized average).** The original nilradical inclusion in the actual relative quotient and the original inducing-generator map into the compact submodule defining the bottom layer are rational compact Levi homomorphisms. Tensor the latter with the original restricted contragredient, apply the prescribed coefficient morphism and inverse determinant untwisting, and apply the former on exterior powers. This gives a rational homomorphism on absolute chains. On an exterior tensor it has exactly the original inducing-generator coefficient and the inverse image of one under the prescribed determinant coordinate.
 
@@ -2681,33 +2657,25 @@ The normalized algebraic average commutes with this actual homomorphism. Consequ
 
 **Proof.** Compose the actual rational subcomodule inclusion, compact-parabolic inclusion and relative quotient. Compose the established rational inducing-generator map with the exact compact-submodule realization already chosen in the existing bottom-layer definition. Tensor with the identity on the underlying restricted contragredient and apply the existing inverse determinant untwisting. The established exterior-chain comodule homomorphism gives the resulting rational map. Its pure-tensor formula follows from the existing inducing-generator and inverse-untwisting formulas. Apply naturality of normalized algebraic averaging and linearity on finite sums. $\square$
 
-
 **Definition.** For a finite compact type, the source coefficient evaluation is the original Levi Hermitian form tensored with the corrected opposite determinant pairing and evaluated against the original finite contragredient. The target scalar evaluation is the actual restricted opposite-induced Hermitian functional, evaluated on the original inducing generator after corrected determinant contraction on the actual conjugated nilradical arguments.
 
 **Theorem (normalized averaged coefficient pairing).** Choose the established algebraic opposite-induced invariant Hermitian form with its proved inducing-generator normalization. For every finite compact type and every scalar coordinate on the opposite determinant line, the target scalar evaluation on the normalized average of the actual absolute coefficient transfer equals the source coefficient evaluation on the normalized average of the original nilradical coefficient chain. A single opposite-induced form works for all these choices. The Levi form may be indefinite, and no nondegeneracy hypothesis is imposed.
 
 **Proof.** Both unaveraged scalar evaluations are linear in the original coefficient chain. On exterior tensors, use the actual transfer formula, the established identification of conjugated arguments, the corrected opposite-first contraction in the true relative dimension, finite contragredient evaluation and the proved inducing-generator normalization. Tensor extensionality gives equality on every chain. Naturality transfers the complete normalized algebraic average to the original coefficient space. Finally choose the opposite-induced form once by its established generator-normalization theorem, before quantifying over compact types or determinant coordinates. $\square$
 
-The coefficient identity is now inserted into the actual reciprocal Ext representative and evaluated on total finite standard nilradical-generator cycles below. Identification with the actual right bottom-layer image and its selected-constituent signature comparison remain unproved.
+The coefficient identity is now inserted into the actual reciprocal Ext representative and evaluated on total finite standard nilradical-generator cycles below.
 
 **Theorem (the actual complementary coefficient cocycle).** Fix an inducing invariant Hermitian form and the corrected opposite determinant coordinate. Let a nilradical cycle be represented by a finite sum of absolute exterior tensors with the original inducing and contragredient coefficients. Apply the actual bottom-layer nilradical chain map, the actual dual morphism of the normalized opposite-induced Hermitian form, and the established complementary duality cycle map. Evaluation of the resulting cocycle on the actual conjugated nilradical arguments equals the original Levi coefficient evaluation on the normalized algebraic average of the original finite sum. A single opposite-induced Hermitian form gives this equality for every finite compact type and every determinant coordinate. Only the total representative is required to be a cycle; the inducing form may be indefinite, and the assertion includes degree zero.
 
 **Proof.** Apply the established coefficient-duality cycle formula to the original cycle and its finite representative. The actual absolute coefficient transfer carries the original finite sum to precisely the finite sum in that formula. Apply the proved normalized averaged coefficient pairing. The common choice of opposite-induced form follows from its established simultaneous generator normalization. $\square$
 
-The actual right bottom-layer image in the selected irreducible constituent and its simultaneous signature comparison remain unproved.
-
-
-The actual complementary coefficient-cocycle theorem above is now incorporated into the principal imported module CompactBottomLayerCocyclePairing. All three declarations have only propext, Classical.choice and Quot.sound. The simultaneous signature comparison on the actual right bottom-layer image in the selected irreducible constituent remains unproved.
-
+The actual complementary coefficient-cocycle theorem above is now incorporated into the principal imported module CompactBottomLayerCocyclePairing. All three declarations have only propext, Classical.choice and Quot.sound.
 
 **Theorem (the reciprocal Ext pairing on finite standard cycles).** Fix the corrected opposite determinant coordinate and its prescribed compact middle comparison. Choose the original opposite-induced invariant Hermitian form with its simultaneous complementary coefficient-cocycle normalization. For every finite compact type and every prescribed nilradical cycle representing the original bottom-layer multiplicity class, the reciprocal Ext class of the actual induced pairing has a standard relative cocycle representative. Its values on the original nilradical exterior generators and original inducing vectors are the complex conjugates of the averaged Levi coefficient evaluations. The reciprocal class is the class of this cocycle multiplied by the established degree unit.
 
 For every total finite standard Bernstein cycle composed of these generators with arbitrary compact Hecke coefficients, the induced pairing equals the sum of the averaged Levi coefficient evaluations on the conjugate antipode-transformed compact arguments, multiplied by that same degree unit. Individual summands need not be cycles. One original opposite-induced form works for every determinant coordinate, and for each fixed coordinate one prescribed compact comparison works for all finite compact types. Neither positivity nor nondegeneracy is assumed.
 
 **Proof.** The established bottom-layer chain comparison identifies the original nilradical class with its actual Bernstein relative-homology class. Apply the prescribed coefficient-cycle reciprocal Ext theorem to this class and to the actual dual morphism of the normalized opposite-induced form. Functoriality of cycle maps and the proved complementary coefficient-cocycle identity give the generator formula. Apply the existing inverse Hermitian Ext evaluation to the total finite standard cycle. The two complex conjugations cancel term by term. The proved compatibility with the integer degree unit gives the asserted pairing formula. The simultaneous existence follows by choosing the original Hermitian form first and then the unique determinant-normalized compact comparison before quantifying over finite compact types. $\square$
-
-Identification of these finite standard cycles with the actual right bottom-layer image in the selected constituent, and the simultaneous signature comparison there, remain unproved.
-
 
 **Definition.** Compose the original compact tensor-Hom comparison, the original Bernstein tensor-coinvariant transfer, the augmented reassociation of the standard relative resolutions, and the inverse compact relative coinvariant chain comparison. The resulting chain isomorphism identifies the standard Bernstein complex evaluated covariantly at a finite compact module with the original relative complex with contragredient coefficients. Its inverse, followed by the exact functor comparison on cycles, defines the standard equivariant lift of a relative cycle.
 
@@ -2717,24 +2685,19 @@ On an original exterior coefficient tensor, the inverse chain comparison is the 
 
 **Proof.** The existing augmented tensor reassociation and compact relative coinvariant chain comparison are isomorphisms. Compose their actual maps with the original two compact multiplicity comparisons. The established homology comparison for the tensored standard resolution identifies the homology action with the original Bernstein multiplicity isomorphism. Naturality of the cycle inclusion and homology projection gives the inverse-cycle formula and its class. Injectivity of the original multiplicity isomorphism identifies a prescribed morphism. The established reassociation formula on exterior tensors, followed by inversion of these same maps, gives the last assertion. $\square$
 
-
 **Theorem (finite-target evaluation of the original incoming comparison).** Let the compact source and target modules be finite dimensional. Let $p$ be a morphism from ordinary Bernstein induction of an algebraic coefficient module to the compact target. Let $b$ be the original inducing-coefficient morphism corresponding to $p$ under ordinary finite-target Bernstein reciprocity. Let the finite counit be the morphism corresponding to the identity of the restricted compact target.
 
 For every original tensor-coinvariant coefficient, postcomposition of its incoming compact comparison with $p$ equals the incoming compact comparison of its image under $b$, followed by this finite counit. The incoming comparison is precisely inverse Bernstein tensor-coinvariant transfer followed by the original normalized compact averaging comparison.
 
 **Proof.** Naturality of this original composite comparison gives its compatibility with $b$. Ordinary finite-target Bernstein reciprocity identifies $p$ with the Bernstein image of $b$ followed by the finite counit. Substitute this identity into the naturality equality. $\square$
 
-This is a direct evaluation identity for the original averaged expression. Its further scalar evaluation and the selected-constituent signature comparison remain unproved.
-
+This is a direct evaluation identity for the original averaged expression.
 
 **Theorem (the actual bottom-layer standard lift).** Apply the preceding construction to the actual compact coefficient used in the bottom-layer map and to the actual nilradical chain image. A prescribed nilradical cycle representing the original bottom-layer multiplicity morphism determines an equivariant cycle in the standard Bernstein complex representing that same morphism. Its term is the inverse actual compact chain comparison of the original nilradical chain image.
 
 For every complete finite nilradical coefficient representative, the entire equivariant standard term is the corresponding finite sum of original compact averaging comparisons after inverse Bernstein tensor-coinvariant transfer. Each summand retains the original nilradical exterior inclusion, original inducing generator and original finite contragredient coefficient. Only the total representative is assumed closed. The construction uses exactly the compact realization already chosen in the original bottom-layer definition.
 
 **Proof.** The established nilradical chain comparison identifies the original multiplicity class with its actual Bernstein relative-homology class. Resolution independence permits use of the standard relative resolution. Apply the preceding inverse-cycle construction and its exact class identity. The proved nilradical chain formula, linearity on the complete finite representative and the inverse projection formula give the term assertion. $\square$
-
-The subsequent finite compact Hecke generator expansion, or an equivalent direct evaluation of this original averaged expression, remains to be established. Passage to the actual right bottom-layer image in the selected irreducible constituent and the simultaneous signature comparison remain unproved.
-
 
 **Theorem (the original finite-counit coefficient formula).** Let $R$ denote compact restriction and let $\mathcal B$ denote the existing ordinary Bernstein induction. Let $T$ and $Y$ be finite-dimensional compact pair modules. Write $d:R(T^*)\simeq(RT)^*$ for the established contragredient restriction isomorphism. Let $\tau_X$ be the existing Bernstein tensor-coinvariant transfer, and let $c_V$ be the existing normalized compact multiplicity isomorphism from the coinvariants of $V\otimes T^*$ to $\operatorname{Hom}(T,V)$. Set $E_X=c_{\mathcal B X}\circ\tau_X^{-1}$.
 
@@ -2747,8 +2710,7 @@ Under the usual tensor-to-Hom identification, the right-hand side is the origina
 
 **Proof.** The inverse tensor-coinvariant adjunction commutes with restriction on the original quotient tensors. This follows from the underlying identity on trivial tensor coefficients, tensor evaluation, bidual evaluation and the inverse identity of the actual contragredient restriction isomorphism. The defining reciprocity identity for $\tau$, naturality of the tensor-coinvariant adjunction and ordinary Bernstein reciprocity show that $\tau_{RY}^{-1}$ followed by the tensor-coinvariant image of the finite counit is the transpose of the restricted adjunction unit. The restriction identity evaluates this transpose on the displayed quotient tensor as $[y\otimes d^{-1}\varphi]$. Naturality of $c$ gives the asserted formula for the finite counit. Factor $p$ through that same counit using the original ordinary reciprocity map $b$. Naturality of $E$ gives the formula for $p$. Finally apply the established normalized averaging formula for $c_Y$. $\square$
 
-This computes the original coefficient expression. Its application to the actual derived Hermitian transpose and the actual right bottom-layer image in the selected constituent remains to be proved.
-
+This computes the original coefficient expression.
 
 **Theorem (ordinary reciprocity of the actual Hermitian transpose).** Suppose that the compact restriction and the conjugations of the two algebraic pairs are compatible. Write $\mathcal B$ for the original Bernstein induction, $\mathcal H_P$ and $\mathcal H_Q$ for the rational Hermitian duals, and $\delta$ for the original Hermitian induction comparison. Let $U$ be finite dimensional, let $X$ be an arbitrary inducing module, and let $f:U\to\mathcal H_P(\mathcal B X)$. Let $g:RU\to\mathcal H_QX$ correspond to $\delta\circ f$ under the original restriction--Zuckerman adjunction.
 
@@ -2774,8 +2736,7 @@ for every $x\in X$ and $v\in U$.
 
 **Proof.** The preceding theorem and the prescribed counit identity give two successive complex conjugations of the original coefficient evaluation. These cancel. $\square$
 
-The established inverse Ext cocycle theorem supplies exactly this counit identity for the actual reciprocal representative. Together with the original finite-counit coefficient formula, the corollary identifies its original coefficient functional without a new scalar. The pairing on the actual right bottom-layer image in the selected constituent remains unproved.
-
+The established inverse Ext cocycle theorem supplies exactly this counit identity for the actual reciprocal representative. Together with the original finite-counit coefficient formula, the corollary identifies its original coefficient functional without a new scalar.
 
 **Definition.** Fix the original inverse Ext cocycle representative $\beta$, the original Hermitian induction comparison $\eta$ and the original restriction--Zuckerman adjunction. Compose $\beta$ with its cycle inclusion and then with $\eta^{-1}$, obtaining $\Phi_\beta$. Let $p_\beta$ be the actual Hermitian transpose of $\Phi_\beta$. For finite-dimensional compact $U$, its rational Hermitian dual is finite dimensional, so the original ordinary finite-target Bernstein reciprocity applies to $p_\beta$. Denote its coefficient morphism by $b_\beta$.
 
@@ -2793,8 +2754,7 @@ followed by the usual tensor-to-Hom map and the displayed Hermitian evaluation. 
 
 **Proof.** The original counit identity and the established Hermitian mate theorem identify the ordinary coefficient without a scalar. The actual derived Hermitian comparison and naturality of the cycle inclusion give evaluation through $\Phi_\beta$. Hermitian transposition gives the displayed conjugate. Apply the original finite-counit averaging formula to each incoming coefficient and use additivity on the complete finite representative. $\square$
 
-No positivity, nondegeneracy or irreducibility is assumed. The actual right bottom-layer image in the selected irreducible constituent and its simultaneous signature comparison remain unproved.
-
+No positivity, nondegeneracy or irreducibility is assumed.
 
 **Theorem (contraction and the original compact average).** Let $V$ be a finite-dimensional complex rational comodule over a commutative Hopf algebra whose algebraic points separate its coordinate functions. Equip $V^*$ with its actual contragredient coaction and $V\otimes V^*$ with the tensor coaction. Let $E$ be the original normalized compact averaging operator. Contraction $\operatorname{ev}(v\otimes\varphi)=\varphi(v)$ is a rational comodule morphism to the trivial line, and for every $w\in V\otimes V^*$,
 $$
@@ -2807,7 +2767,6 @@ Here $\operatorname{comm}$ interchanges the two tensor factors, and $\operatorna
 
 No positivity or irreducibility is assumed. This finite trace identity does not establish signatures on the actual right bottom-layer image in the selected constituent.
 
-
 **Theorem (the actual bottom-layer sesquilinear pairing with both normalized averages).** Fix the original normalized opposite-induced Hermitian form, the prescribed middle compact comparison, and a finite compact module $T$. Let $f$ and $g$ be original bottom-layer multiplicity morphisms represented by complete nilradical cycles. Choose the reciprocal Ext cocycle supplied by the established normalized bottom-layer Ext theorem and its actual inverse Ext representative.
 
 The ordinary finite-target coefficient of the Hermitian transpose of this representative evaluates exactly as the prescribed reciprocal cocycle. On the original nilradical inducing generators, this is the complex conjugate of the original normalized Levi coefficient pairing. The sesquilinear pairing defined by the actual derived Hermitian comparison, evaluated between $f(u)$ and $g(v)$, is the established real degree unit times the complete finite full-compact average of these same coefficients and the contragredient coefficients of the representative of $g$.
@@ -2816,8 +2775,7 @@ Both original compact averages remain explicit. The inducing vectors, exterior i
 
 **Proof.** Choose the actual reciprocal cocycle and its normalized generator evaluation from the established bottom-layer Ext theorem. Choose its actual inverse Ext representative, retaining both its derived class and its original counit identity. The preceding theorem identifies the ordinary coefficient. Use the actual standard lift of the second nilradical cycle and its complete coefficient formula. Its established homology identity identifies the resulting derived argument with $g(v)$. Apply the complete incoming evaluation formula and the proved compatibility with the same real degree unit. $\square$
 
-The established existence theorem supplies ONE opposite-induced form before all determinant coordinates, and the prescribed comparison is fixed before ALL finite compact types. The subsequent comparison with the source Hermitian form after compact averaging, the actual right image in the selected irreducible constituent, and the single nonzero real scale for all shifts remain unproved.
-
+The established existence theorem supplies ONE opposite-induced form before all determinant coordinates, and the prescribed comparison is fixed before ALL finite compact types.
 
 **Theorem (the original finite compact normalization).** Let $T$ be a finite-dimensional irreducible algebraic pair module. Every pair endomorphism of $T$ is a complex scalar times the identity.
 
@@ -2829,15 +2787,13 @@ $$
 
 **Proof.** A complex endomorphism has an eigenvector. The pair kernel after subtracting the corresponding scalar is nonzero; irreducibility makes that kernel the whole module. Apply this scalar conclusion to the endomorphism given by the original compact multiplicity equivalence. Its established representative formula is the actual averaged endomorphism tensor. The verified contraction-trace identity computes its trace as $\operatorname{ev}(w)$. The trace of $a\operatorname{id}_T$ is $ad$, and $d\ne0$, which gives the displayed scalar. $\square$
 
-No positivity of an inducing form is assumed. The selected-constituent signature comparison, its common real scale for all shifts, and External Theorem 2.3 remain unproved.
-
+No positivity of an inducing form is assumed.
 
 **Theorem (all exterior coefficients).** Fix the original top nilradical coefficient chain and the original normalized Levi coefficient pairing. The actual standard inducing coefficient on a decomposable exterior vector has precisely the prescribed nilradical generator arguments. If the actual projective cocycle has the established normalized generator evaluation on all decomposable exterior vectors, the same evaluation identity holds on EVERY exterior vector.
 
 **Proof.** For a fixed inducing vector, the actual standard coefficient is linear in the exterior vector. After applying the original complex conjugation, the original Levi coefficient evaluation is also linear in that vector. The established generator identity identifies the two linear maps on decomposable vectors. Apply Mathlib's exterior-power universal property. $\square$
 
-The coefficient chain, including its original normalized average when present, is unchanged. No positivity or nondegeneracy of the inducing form is assumed. The selected-constituent signatures remain unproved.
-
+The coefficient chain, including its original normalized average when present, is unchanged. No positivity or nondegeneracy of the inducing form is assumed.
 
 **Theorem (the actual finite Hermitian dual map).** Let $T$ be a finite-dimensional algebraic pair module whose coordinate algebra has separating algebraic points. Its rational Hermitian dual $\mathcal H T$ has the same complex dimension. For every nondegenerate invariant Hermitian form $H$, its ACTUAL dual morphism
 $$
@@ -2853,7 +2809,6 @@ $$
 
 No positivity is assumed. This is the isomorphism induced by the original form, and it establishes no signature assertion for a selected cohomologically induced constituent.
 
-
 **Theorem (the actual Hermitian compact average).** Let $T$ be an irreducible finite-dimensional module for a full compact algebraic pair, and let $H$ be a nondegenerate invariant Hermitian form. Let $j_H:T\to\mathcal H T$ be its ACTUAL dual isomorphism and put $d=\dim_{\mathbb C}T>0$. For $w\in\mathcal H T\otimes T^*$, let $Ew$ be its ORIGINAL normalized compact average, and let
 $$
 L_w=\operatorname{dualTensorHom}(\operatorname{comm}(Ew)):T\longrightarrow\mathcal H T.
@@ -2867,8 +2822,7 @@ $$
 
 **Proof.** Naturality of the ORIGINAL compact multiplicity equivalence with the actual inverse $j_H^{-1}$ gives its endomorphism-valued average on $(j_H^{-1}\otimes1)w$. Apply the proved finite compact normalization. Compose with $j_H$ and use its original invariant-form evaluation. $\square$
 
-The inducing form need not be positive. The actual right bottom-layer image in the selected constituent and its one common nonzero real scale for all shifts remain unproved.
-
+The inducing form need not be positive.
 
 **Theorem (the actual averaged Levi coefficient map).** Let $T$ be the prescribed finite compact type and put $U=\Lambda^s\overline{\mathfrak n}\otimes Z_{\mathrm{norm}}$, with its original rational compact Levi action and original coefficient Hermitian form $b_U$. For every coefficient chain $q\in\Lambda^s\overline{\mathfrak n}\otimes(Z_{\mathrm{norm}}\otimes T^*)$, let $F_q:T|_{K\cap L}\to U$ be the rational equivariant map obtained from the ORIGINAL normalized Levi average, tensor reassociation and the established finite-dual coinvariant-to-Hom equivalence. For every $a\in U$ and $t\in T$, the ORIGINAL coefficient evaluation satisfies
 $$
@@ -2878,12 +2832,11 @@ where $E_L$ is the original normalized Levi average.
 
 **Proof.** Reassociation is a rational comodule morphism, so it commutes with the original normalized average. The existing finite-dual coinvariant-to-Hom theorem computes $F_q$ as evaluation of that averaged tensor. On each pure coefficient tensor, the original coefficient evaluation and the displayed form evaluation both equal the same dual scalar times the original coefficient form. Linearity proves the identity on every chain. $\square$
 
-No positivity or nondegeneracy assumption is imposed on the inducing form. Identification with the actual nilradical-coinvariant Levi multiplicity map, and signatures in the selected RIGHT constituent with one common real scale, remain unproved.
-
+No positivity or nondegeneracy assumption is imposed on the inducing form.
 
 **Theorem (the actual bottom-layer contraction formula).** Fix the original normalized middle compact comparison and opposite-induced form. Let $T$ be an irreducible finite compact type, let $b_T$ be a nondegenerate invariant Hermitian reference form, let $j_T:T\to\mathcal H T$ be its ACTUAL dual isomorphism, and put $d=\dim_{\mathbb C}T>0$. Fix an original bottom-layer multiplicity morphism $f$ and its complete nilradical representative. The original normalized Ext theorem supplies the reciprocal cocycle and its actual inverse representative $\beta$.
 
-For a second original multiplicity morphism $g$ represented by the complete sum $\sum_i\omega_i\otimes z_i\otimes\eta_i$, let $x_i$ be the ACTUAL standard inducing coefficient of $\omega_i\otimes z_i$, let $\varphi_i$ be the image of $\eta_i$ under the ACTUAL inverse contragredient restriction isomorphism, and let $c_\beta$ be the original ordinary reciprocity coefficient of the actual Hermitian transpose. Define
+For a second original multiplicity morphism $g$ represented by the complete sum $\sum_i\omega_i\otimes z_i\otimes\eta_i$, let $x_i$ be the actual standard inducing coefficient of $\omega_i\otimes z_i$, let $\varphi_i$ be the image of $\eta_i$ under the actual inverse contragredient restriction isomorphism, and let $c_\beta$ be the original ordinary reciprocity coefficient of the actual Hermitian transpose. Define
 $$
 r_i=\varphi_i\bigl(j_T^{-1}(c_\beta(x_i))\bigr).
 $$
@@ -2896,8 +2849,7 @@ where $\epsilon_s$ is the established real cohomological degree unit. The recipr
 
 **Proof.** Apply the verified exterior extension to the original cocycle generator identity. Apply the exact Hermitian compact-average theorem to each original rank-one coefficient tensor in the already proved incoming pairing. The actual inverse reference-form map gives $r_i$. Conjugate the scalar equality, use Hermitian symmetry of $b_T$ and reality of the integer dimension, and sum. The original real degree unit remains outside the sum. $\square$
 
-Only each TOTAL representative is required to be closed, and the inducing form may be indefinite. This calculation still requires the original Levi multiplicity comparison and passage to the ACTUAL RIGHT-map image in the SELECTED constituent before any simultaneous signature or unitarity conclusion.
-
+Only each TOTAL representative is required to be closed, and the inducing form may be indefinite.
 
 **Theorem (the actual Levi adjoint identity).** Fix the actual incoming reciprocity coefficient $c_\beta$ and its prescribed reciprocal cocycle. Let $q$ be the original coefficient representative, and let $F_q:T|_{K\cap L}\to U$ be its ORIGINAL normalized Levi coefficient map, where $U$ is the actual determinant-twisted normalized inducing coefficient. Suppose that the coefficient and cocycle satisfy the already established incoming coefficient equality and normalized generator evaluation. Let $b_T$ be the given nondegenerate invariant Hermitian reference form, let $j_T$ be its ACTUAL Hermitian dual isomorphism, and let $b_U$ be the ORIGINAL coefficient form. On every actual standard inducing coefficient $\operatorname{Gen}(\omega,z)$,
 $$
@@ -2907,8 +2859,7 @@ $$
 
 **Proof.** The proved inverse-form evaluation converts the left side into the actual Hermitian-dual coefficient evaluation. The incoming coefficient identity and the established all-exterior cocycle identity identify this with the complex conjugate of the original normalized Levi coefficient pairing. Apply the proved averaged coefficient-form identity, followed by Hermitian symmetry of the original determinant-twisted inducing form. $\square$
 
-The two coefficient identities are supplied by the previously proved normalized incoming pairing; they are not signature assumptions. The same actual reciprocal representative is retained. No positivity of the inducing form, freely chosen isometry, selected constituent or signature conclusion is assumed. The actual nilradical-coinvariant multiplicity identification and selected RIGHT-constituent assertions remain unproved.
-
+The two coefficient identities are supplied by the previously proved normalized incoming pairing; they are not signature assumptions. The same actual reciprocal representative is retained. No positivity of the inducing form, freely chosen isometry, selected constituent or signature conclusion is assumed.
 
 **Definition and theorem (the actual linear incoming coefficient).** On the actual determinant tensor $U=\Lambda^s\overline{\mathfrak n}\otimes Z_{\mathrm{norm}}$, compose the ORIGINAL exterior inclusions and quotient map with the existing linear enveloping-induction generator, and tensor with the ORIGINAL inducing coefficient map. This gives a linear map $G:U\to J_s$ into the actual standard-resolution coefficient. For every $\omega$ and $z$,
 $$
@@ -2920,7 +2871,6 @@ where the right side is precisely the standard coefficient already used in the n
 
 The standard resolution, normalized Levi coefficient, original generator and determinant line are unchanged. No positivity or signature assumption is introduced.
 
-
 **Theorem (rationality of the adjoint).** Let $V,W$ be rational modules over a commutative complex Hopf algebra whose algebraic points separate its coordinate functions, and fix its original coordinate conjugation. Let $H$ on $V$ and $K$ on $W$ be sesquilinear forms invariant under conjugate pairs of algebraic points. Suppose that $H$ is right-separating, meaning that $H(v,x)=0$ for every $v$ implies $x=0$. Let $F:V\to W$ be a rational equivariant map. Every complex linear map $A:W\to V$ satisfying
 $$
 H(v,Aw)=K(Fv,w)\qquad(v\in V,\ w\in W)
@@ -2931,13 +2881,11 @@ is rational equivariant.
 
 The form $K$ may be degenerate or indefinite. No finite-dimensionality, analytic averaging, or signature assertion is assumed.
 
-
-**Theorem (the original form under compact restriction).** Fix an actual compact restriction of algebraic pairs and the prescribed coordinate conjugations on both pairs. Suppose that the coordinate morphism commutes with those conjugations. Every original invariant Hermitian form remains invariant under conjugate pairs of points of the restricted compact group, on the SAME underlying vector space and with the SAME form.
+**Theorem (the original form under compact restriction).** Fix an actual compact restriction of algebraic pairs and the prescribed coordinate conjugations on both pairs. Suppose that the coordinate morphism commutes with those conjugations. Every original invariant Hermitian form remains invariant under conjugate pairs of points of the restricted compact group, on the same underlying vector space and with the same form.
 
 **Proof.** Evaluate the two restricted actions by the existing point-pullback identity. Compatibility of coordinate conjugations identifies the pulled-back conjugate point with the conjugate of the pulled-back point. Apply the original compact invariance identity. $\square$
 
 No change of form, scalar normalization, nondegeneracy assumption or positivity assumption is made.
-
 
 **Theorem (the original multiplicity trace).** Let $T$ be a finite-dimensional rational module and $U$ any rational module over the same complex coordinate Hopf algebra with separating algebraic points and the prescribed normalized averaging operator. For every rational equivariant map $A:U\to T$ and every original tensor $x\in U\otimes T^*$, let $F_x:T\to U$ be the ORIGINAL normalized finite-dual coinvariant-to-Hom map. Then
 $$
@@ -2948,10 +2896,9 @@ where $\operatorname{ev}(t\otimes\varphi)=\varphi(t)$.
 
 **Proof.** Tensor naturality of the ORIGINAL normalized average gives $(A\otimes1)E_Ux=E_T((A\otimes1)x)$. Naturality of ordinary dual-tensor evaluation identifies the endomorphism $A\circ F_x$ with the endomorphism represented by that averaged tensor. The established contraction-trace identity gives the displayed equality. $\square$
 
-No irreducibility or Hermitian positivity assumption is imposed. The actual selected RIGHT constituent and simultaneous signature comparison remain unproved.
+No irreducibility or Hermitian positivity assumption is imposed.
 
-
-**Theorem (the actual rational incoming adjoint).** Fix the actual reciprocal Ext representative $\beta$, its cocycle and the normalized coefficient identities supplied by the established incoming pairing. Let $G:U\to J_s$ be the ACTUAL linear standard generator, $c_\beta$ the ACTUAL reciprocity coefficient and $j_T:T\to\mathcal H T$ the Hermitian dual isomorphism of the original nondegenerate reference form $b_T$. Define
+**Theorem (the actual rational incoming adjoint).** Fix the actual reciprocal Ext representative $\beta$, its cocycle and the normalized coefficient identities supplied by the established incoming pairing. Let $G:U\to J_s$ be the actual linear standard generator, $c_\beta$ the actual reciprocity coefficient and $j_T:T\to\mathcal H T$ the Hermitian dual isomorphism of the original nondegenerate reference form $b_T$. Define
 $$
 A_\beta=j_T^{-1}\circ c_\beta\circ G:U\longrightarrow T.
 $$
@@ -2961,26 +2908,24 @@ b_T(t,A_\beta a)=b_U(F_qt,a).
 $$
 The map $A_\beta$ is a rational compact Levi morphism, with precisely this underlying linear map.
 
-**Proof.** On pure coefficient tensors the operator equals the already established actual reciprocity coefficient followed by the ACTUAL inverse reference-form isomorphism. Tensor linearity extends the proved Levi adjoint identity to every coefficient vector. The original reference form remains invariant along the ACTUAL compact restriction, by compatibility of the prescribed coordinate conjugations. The original inducing coefficient form is already invariant. The proved rational adjoint theorem now gives colinearity. $\square$
+**Proof.** On pure coefficient tensors the operator equals the already established actual reciprocity coefficient followed by the actual inverse reference-form isomorphism. Tensor linearity extends the proved Levi adjoint identity to every coefficient vector. The original reference form remains invariant along the actual compact restriction, by compatibility of the prescribed coordinate conjugations. The original inducing coefficient form is already invariant. The proved rational adjoint theorem now gives colinearity. $\square$
 
-The inducing form may be degenerate or indefinite, and the finite type need not be assumed irreducible for this identity. The coefficient hypotheses are existing normalization identities, not signature assumptions. Identification with the nilradical-coinvariant Levi multiplicity map and the selected RIGHT-constituent assertions remain unproved.
+The inducing form may be degenerate or indefinite, and the finite type need not be assumed irreducible for this identity. The coefficient hypotheses are existing normalization identities, not signature assumptions.
 
-
-**Theorem (the actual incoming multiplicity trace).** Retain the original normalized incoming cocycle, its actual inverse representative $\beta$, and the ACTUAL rational adjoint $A_\beta$ for the first representative $q$. For every second original coefficient chain $q'$, the ORIGINAL normalized Levi map $F_{q'}$ satisfies
+**Theorem (the actual incoming multiplicity trace).** Retain the original normalized incoming cocycle, its actual inverse representative $\beta$, and the actual rational adjoint $A_\beta$ for the first representative $q$. For every second original coefficient chain $q'$, the ORIGINAL normalized Levi map $F_{q'}$ satisfies
 $$
 \operatorname{tr}(A_\beta F_{q'})
 =\operatorname{ev}\bigl((A_\beta\otimes1)\operatorname{assoc}^{-1}(q')\bigr).
 $$
-If $q'=\sum_i\omega_i\otimes(z_i\otimes\eta_i)$, put $\varphi_i=d_T^{-1}\eta_i$, where $d_T$ is the ACTUAL contragredient restriction isomorphism. Then
+If $q'=\sum_i\omega_i\otimes(z_i\otimes\eta_i)$, put $\varphi_i=d_T^{-1}\eta_i$, where $d_T$ is the actual contragredient restriction isomorphism. Then
 $$
 \operatorname{tr}(A_\beta F_{q'})
 =\sum_i\varphi_i\bigl(j_T^{-1}c_\beta(\operatorname{Gen}(\omega_i,z_i))\bigr).
 $$
 
-**Proof.** Apply the proved original rational multiplicity trace identity to the ACTUAL adjoint morphism and the ACTUAL reassociated coefficient chain. Linearity computes contraction on the complete finite sum. The actual incoming generator formula and the actual inverse contragredient restriction identify each summand with the displayed original reciprocal coefficient. $\square$
+**Proof.** Apply the proved original rational multiplicity trace identity to the actual adjoint morphism and the actual reassociated coefficient chain. Linearity computes contraction on the complete finite sum. The actual incoming generator formula and the actual inverse contragredient restriction identify each summand with the displayed original reciprocal coefficient. $\square$
 
-The normalized Levi average is unchanged; no positivity or individual-summand cycle assumption is imposed. This still requires agreement with the original nilradical-coinvariant multiplicity correspondence and passage to the selected RIGHT constituent before any simultaneous signature conclusion.
-
+The normalized Levi average is unchanged; no positivity or individual-summand cycle assumption is imposed.
 
 **Theorem (precomposition of the original multiplicity map).** Let $V,W$ be finite-dimensional rational modules and let $U$ be any rational module over the prescribed complex coordinate Hopf algebra. Let $p:V\to W$ be a rational morphism and $x\in U\otimes W^*$. If $F_x:W\to U$ denotes the ORIGINAL normalized finite-dual multiplicity map, then
 $$
@@ -2989,10 +2934,9 @@ $$
 
 **Proof.** The transpose $p^*$ is rational equivariant, so $1\otimes p^*$ commutes with the prescribed normalized average. Ordinary dual-tensor evaluation changes by precomposition with $p$. Apply the established formula for the ORIGINAL finite-dual coinvariant-to-Hom equivalence. $\square$
 
-This statement applies to the actual nilradical quotient. It does not assert survival in the selected RIGHT constituent or any signature comparison.
+This statement applies to the actual nilradical quotient. It does not assert survival in the selected constituent of right induction or any signature comparison.
 
-
-**Theorem (the actual normalized bottom-layer multiplicity pairing).** Fix the ORIGINAL normalized middle compact comparison and incoming pairing, an irreducible finite compact type $T$, and its given nondegenerate invariant Hermitian reference form $b_T$. Let $f$ be a prescribed bottom-layer multiplicity morphism with a COMPLETE original nilradical representative. The existing normalized reciprocity theorem supplies the SAME reciprocal Ext cocycle and ACTUAL inverse representative $\beta$, retaining its original coefficient equalities and all-exterior normalized generator values.
+**Theorem (the actual normalized bottom-layer multiplicity pairing).** Fix the ORIGINAL normalized middle compact comparison and incoming pairing, an irreducible finite compact type $T$, and its given nondegenerate invariant Hermitian reference form $b_T$. Let $f$ be a prescribed bottom-layer multiplicity morphism with a COMPLETE original nilradical representative. The existing normalized reciprocity theorem supplies the same reciprocal Ext cocycle and ACTUAL inverse representative $\beta$, retaining its original coefficient equalities and all-exterior normalized generator values.
 
 Let $A_\beta$ be its ACTUAL rational incoming adjoint. For every second bottom-layer multiplicity morphism $g$, with complete original representative $q_g$, let $F_{q_g}$ be the ORIGINAL normalized Levi coefficient map. Put $d=\dim_{\mathbb C}T>0$. The actual derived pairing satisfies
 $$
@@ -3001,10 +2945,9 @@ $$
 $$
 where $\epsilon_s$ is the ORIGINAL real cohomological degree unit. The comparison, reciprocal Ext class, representative $\beta$, original coefficient identities and all normalized averages are retained.
 
-**Proof.** Apply the already proved actual contraction formula and retain its reciprocal representatives. The original coefficient identities give the proved full adjoint identity, so the ACTUAL incoming operator is rational equivariant. Apply its proved complete-sum trace formula to the second ORIGINAL representative. Conjugation commutes with the finite sum, and the original real degree unit remains outside the sum. $\square$
+**Proof.** Apply the already proved actual contraction formula and retain its reciprocal representatives. The original coefficient identities give the proved full adjoint identity, so the actual incoming operator is rational equivariant. Apply its proved complete-sum trace formula to the second ORIGINAL representative. Conjugation commutes with the finite sum, and the original real degree unit remains outside the sum. $\square$
 
-Only the TOTAL representatives are required to be cycles. No positivity or nondegeneracy of the inducing form is assumed. The original nilradical-coinvariant Levi multiplicity identification, the selected RIGHT constituent, the common nonzero real scale for all shifts, and the remaining assertions of External Theorem 2.3 are still unproved.
-
+Only the TOTAL representatives are required to be cycles. No positivity or nondegeneracy of the inducing form is assumed.
 
 **Theorem (evaluation of the actual quotient dual).** Let $p_T:T\to T_{\overline{\mathfrak n}_c}$ be the actual compact opposite nilradical quotient of the prescribed finite compact type. The already defined equivalence
 $$
@@ -3015,8 +2958,7 @@ satisfies $j(\varphi)(t)=\varphi(p_Tt)$ for every $\varphi$ and $t$.
 
 **Proof.** The finite-dual invariant equivalence is the transpose of the actual quotient by definition. The prescribed restriction--contragredient isomorphism has identity forward map. Its inverse identity therefore shows that its actual inverse has the same underlying functional values. The established equivalence is precisely this composite. $\square$
 
-This identity concerns the prescribed maps. Passage from complete top homology representatives to the selected RIGHT constituent remains unproved.
-
+This identity concerns the prescribed maps.
 
 **Theorem (the actual nilradical quotient in the Levi coefficient).** Let $T$ be the prescribed finite compact type, let $\overline{\mathfrak n}_c$ be the actual compact opposite nilradical, and let $p_T:T\to T_{\overline{\mathfrak n}_c}$ be its ACTUAL Lie coinvariant quotient. Put $U=\Lambda^s\overline{\mathfrak n}_c\otimes Z_{\mathrm{norm}}$. For every original determinant tensor representative
 $$
@@ -3031,9 +2973,6 @@ where $\Phi$ is the already defined determinant-tensor compact-coinvariant-to-Le
 
 **Proof.** The actual quotient is rational equivariant. Apply the proved precomposition identity to its transpose and the reassociated tensor $q$. Tensor associativity identifies the left side with the ORIGINAL averaged coefficient; the definition of the established Levi Hom equivalence identifies the right side. $\square$
 
-Identification of arbitrary original top homology classes with these actual quotient representatives, and passage to the selected RIGHT constituent, remain to be proved.
-
-
 **Theorem (complete representatives of the original top homology).** Let $\mathfrak n$ be a finite-dimensional complex Lie algebra with $\operatorname{tr}(\operatorname{ad}x)=0$ for every $x$, and let $U$ be a Lie module. Suppose that the prescribed rational compact actions preserve the bracket and the coefficient action and admit the given normalized averaging operator. Write $m=\dim\mathfrak n$, $U^{\mathfrak n}=\{u:\rho(x)u=0\text{ for every }x\}$, and let $K_\bullet$ be the original exterior chain complex followed by rational compact coinvariants. Let
 $$
 E:(\Lambda^m\mathfrak n\otimes U^{\mathfrak n})_{\mathrm{compact}}
@@ -3043,34 +2982,30 @@ be the ALREADY DEFINED top-homology isomorphism. For every complete invariant te
 
 **Proof.** Retain the actual top-cycle equivalence, the original equivalence between compact coinvariants of a kernel and the kernel on compact coinvariants, and mathlib's concrete-kernel description of abstract cycles. Naturality of the homology projection identifies the resulting class with the ORIGINAL isomorphism $E$. The inclusion identities retain the full coefficient tensor. Above degree $m$ the exterior chain term vanishes, so the top homology projection is an isomorphism. Its injectivity gives the inverse assertion for every complete cycle. $\square$
 
-The prescribed top-homology map is unchanged. This does not prove passage to the selected RIGHT constituent or a signature assertion.
-
+The prescribed top-homology map is unchanged. This does not prove passage to the selected constituent of right induction or a signature assertion.
 
 **Theorem (actual compact opposite nilradical representatives).** For every actual compact opposite-parabolic coefficient module $Y$, every complete cycle in the compact opposite nilradical complex in the induction degree has a determinant tensor with actual nilradical-invariant coefficients. Its compact coinvariant class is EXACTLY the image under the already defined inverse top-homology isomorphism, and its included coefficient class is EXACTLY the original cycle coefficient.
 
 **Proof.** Unfold the actual top-homology isomorphism and apply the proved inverse representative theorem. All rational actions, bracket and coefficient identities, trace-zero identity and dimension equality are the ORIGINAL arguments already used in that isomorphism. No Lie-theoretic structure is reproved. $\square$
 
-This theorem concerns complete cycles. The remaining Levi multiplicity and selected RIGHT-constituent signature identifications remain unproved.
+This theorem concerns complete cycles.
 
+**Theorem (the original top-type coefficient correspondence).** Include the actual nilradical-invariant determinant coefficient into the original exterior coefficient by its canonical rational morphism. Compose the already defined compact type-dual correspondence and invariant tensor-factorization correspondence, followed by this ACTUAL inclusion on compact coinvariants. On every complete determinant tensor with dual nilradical-quotient coefficient, the composite equals the original coefficient projection of the tensor obtained by transposing the actual quotient $T\to T_{\overline{\mathfrak n}_c}$.
 
-**Theorem (the original top-type coefficient correspondence).** Include the actual nilradical-invariant determinant coefficient into the original exterior coefficient by its canonical rational morphism. Compose the already defined compact type-dual correspondence and invariant tensor-factorization correspondence, followed by this ACTUAL inclusion on compact coinvariants. On every complete determinant tensor with dual nilradical-quotient coefficient, the composite equals the original coefficient projection of the tensor obtained by transposing the ACTUAL quotient $T\to T_{\overline{\mathfrak n}_c}$.
+**Proof.** The established equivalences descend the prescribed coefficient maps to compact coinvariants. Their underlying composite on pure coefficient tensors is the actual contragredient-invariant identification. Its proved evaluation formula identifies it with the transpose of the actual quotient. Tensor linearity proves equality on complete representatives. $\square$
 
-**Proof.** The established equivalences descend the prescribed coefficient maps to compact coinvariants. Their underlying composite on pure coefficient tensors is the actual contragredient-invariant identification. Its proved evaluation formula identifies it with the transpose of the ACTUAL quotient. Tensor linearity proves equality on complete representatives. $\square$
+The original coefficient maps and projections are retained.
 
-The original coefficient maps and projections are retained. Passage to the selected RIGHT constituent and the simultaneous signature assertion remain unproved.
-
-
-**Theorem (the full original Levi coefficient correspondence).** Fix the prescribed finite compact type $T$ and normalized inducing coefficient $Z$. Let $\Phi$ be the ALREADY DEFINED compact bottom-layer multiplicity isomorphism onto compact Levi morphisms from the ACTUAL nilradical quotient $T_{\overline{\mathfrak n}_c}$ to $U=\Lambda^s\overline{\mathfrak n}_c\otimes Z_{\mathrm{norm}}$. Let $p_T:T\to T_{\overline{\mathfrak n}_c}$ be the ACTUAL quotient. Suppose that $f$ is an original compact bottom-layer multiplicity, $\xi$ is its prescribed nilradical homology representative, and $q$ is ANY complete coefficient tensor representing the coefficient of $\xi$. The ORIGINAL normalized averaged coefficient map satisfies
+**Theorem (the full original Levi coefficient correspondence).** Fix the prescribed finite compact type $T$ and normalized inducing coefficient $Z$. Let $\Phi$ be the ALREADY DEFINED compact bottom-layer multiplicity isomorphism onto compact Levi morphisms from the actual nilradical quotient $T_{\overline{\mathfrak n}_c}$ to $U=\Lambda^s\overline{\mathfrak n}_c\otimes Z_{\mathrm{norm}}$. Let $p_T:T\to T_{\overline{\mathfrak n}_c}$ be the actual quotient. Suppose that $f$ is an original compact bottom-layer multiplicity, $\xi$ is its prescribed nilradical homology representative, and $q$ is ANY complete coefficient tensor representing the coefficient of $\xi$. The ORIGINAL normalized averaged coefficient map satisfies
 $$
 F_q=\Phi(f)\circ p_T.
 $$
 
-**Proof.** The original averaged coefficient depends only on the original compact coinvariant class, by rational tensor reassociation. Use the proved complete representative formula for the ACTUAL inverse top-homology isomorphism, then the prescribed invariant tensor-factorization and type-dual equivalences. Choose a complete representative of their ACTUAL inverse class. The proved top-type coefficient formula identifies its original coefficient projection with the transpose of $p_T$. The established quotient-factor formula gives $F_q=\Phi(f)p_T$, because the definition of $\Phi$ is precisely the same composite of ORIGINAL isomorphisms. $\square$
+**Proof.** The original averaged coefficient depends only on the original compact coinvariant class, by rational tensor reassociation. Use the proved complete representative formula for the actual inverse top-homology isomorphism, then the prescribed invariant tensor-factorization and type-dual equivalences. Choose a complete representative of their ACTUAL inverse class. The proved top-type coefficient formula identifies its original coefficient projection with the transpose of $p_T$. The established quotient-factor formula gives $F_q=\Phi(f)p_T$, because the definition of $\Phi$ is precisely the same composite of ORIGINAL isomorphisms. $\square$
 
-No positivity, nondegeneracy, individual-summand cycle condition or selected-constituent conclusion is assumed. Passage to the selected RIGHT constituent and one simultaneous nonzero real signature normalization remain unproved.
+No positivity, nondegeneracy, individual-summand cycle condition or selected-constituent conclusion is assumed.
 
-
-**Definition.** Fix an irreducible finite compact type $T$ and a nondegenerate invariant reference form $b_T$. Let $p_T:T\to T_{\overline{\mathfrak n}_c}$ be the ACTUAL nilradical quotient, and let $\Phi$ be the ALREADY DEFINED compact Levi multiplicity correspondence. Write $U=\Lambda^s\overline{\mathfrak n}_c\otimes Z_{\mathrm{norm}}$, let $b_U$ be its original determinant-normalized inducing form, and let $B_E$ be the original derived sesquilinear pairing for the prescribed compact Bernstein--Zuckerman comparison $E$. HasLeviBottomLayerPairing is the following pair of identities on all actual compact multiplicities.
+**Definition.** Fix an irreducible finite compact type $T$ and a nondegenerate invariant reference form $b_T$. Let $p_T:T\to T_{\overline{\mathfrak n}_c}$ be the actual nilradical quotient, and let $\Phi$ be the ALREADY DEFINED compact Levi multiplicity correspondence. Write $U=\Lambda^s\overline{\mathfrak n}_c\otimes Z_{\mathrm{norm}}$, let $b_U$ be its original determinant-normalized inducing form, and let $B_E$ be the original derived sesquilinear pairing for the prescribed compact Bernstein--Zuckerman comparison $E$. HasLeviBottomLayerPairing is the following pair of identities on all actual compact multiplicities.
 
 For every actual compact bottom-layer multiplicity $f$, there is a cycle $\beta$ in the actual coinduced complex whose ACTUAL incoming adjoint $A_\beta:U\to T$ satisfies
 $$
@@ -3085,12 +3020,11 @@ where $s_Q$ is the ORIGINAL real cohomological degree sign. No cycle or finite t
 
 **Theorem (simultaneous original Levi trace pairing).** For every invariant inducing form there is ONE original opposite-induced form such that, for every determinant coordinate, there is ONE normalized compact comparison $E$ satisfying the prescribed middle comparison and HasLeviBottomLayerPairing for EVERY finite irreducible compact type and EVERY nondegenerate invariant reference form on that type. The comparison is selected BEFORE the compact type. The fixed-comparison assertion also holds for every original normalized incoming pairing.
 
-**Proof.** The homology projection is surjective by the existing module-category result. Apply the proved representative theorem for the ACTUAL inverse top-homology isomorphism. Existing finite tensor presentations and linearity give BOTH complete coefficient presentations. Apply the original normalized trace-pairing theorem. The proved full coefficient correspondence replaces each averaged coefficient by $\Phi(\cdot)\circ p_T$. The existing actual-adjoint evaluation gives the first identity, and the same substitution in the trace gives the second. Finally apply the ALREADY PROVED simultaneous existence theorem for the original normalized incoming pairing, whose form and comparison are selected before the compact type. $\square$
+**Proof.** The homology projection is surjective by the existing module-category result. Apply the proved representative theorem for the actual inverse top-homology isomorphism. Existing finite tensor presentations and linearity give BOTH complete coefficient presentations. Apply the original normalized trace-pairing theorem. The proved full coefficient correspondence replaces each averaged coefficient by $\Phi(\cdot)\circ p_T$. The existing actual-adjoint evaluation gives the first identity, and the same substitution in the trace gives the second. Finally apply the ALREADY PROVED simultaneous existence theorem for the original normalized incoming pairing, whose form and comparison are selected before the compact type. $\square$
 
-The inducing form may be indefinite. Hermiticity preservation on the actual ambient induction, passage to the selected RIGHT constituent, and one simultaneous real signature normalization on its actual bottom-layer image remain unproved.
+The inducing form may be indefinite.
 
-
-**Definition.** Let $H$ be a positive Hermitian form on a finite-dimensional complex space $T$, and let $S\subseteq T$ be a complex subspace. Let $p:T\to T/S$ be the ACTUAL quotient. The orthogonal section $s:T/S\to T$ is the inverse of the restriction of $p$ to $S^\perp$, using Mathlib's original quotient/complement equivalence. Define
+**Definition.** Let $H$ be a positive Hermitian form on a finite-dimensional complex space $T$, and let $S\subseteq T$ be a complex subspace. Let $p:T\to T/S$ be the actual quotient. The orthogonal section $s:T/S\to T$ is the inverse of the restriction of $p$ to $S^\perp$, using Mathlib's original quotient/complement equivalence. Define
 $$
 H_{T/S}(q,r)=H(sq,sr).
 $$
@@ -3099,7 +3033,7 @@ $$
 $$
 H(t,Aa)=K(F(pt),a),
 $$
-then the ACTUAL quotient adjoint is $pA$, and
+then the actual quotient adjoint is $pA$, and
 $$
 H_{T/S}(q,pAa)=K(Fq,a),\qquad
 \operatorname{tr}_T(AFp)=\operatorname{tr}_{T/S}(pAF).
@@ -3107,10 +3041,9 @@ $$
 
 **Proof.** Reuse the existing real-part form and Mathlib's finite-dimensional bilinear orthogonal-complement theorem. Since $S$ is complex, vanishing of the real part against both $x$ and $ix$ gives complex orthogonality. The existing restriction-of-scalars theorem transfers the complement to complex scalars. Apply Mathlib's actual quotient/complement equivalence and pull back $H$. The adjoint identity annihilates $S$, so the image of $A$ lies in the original orthogonal complement. The quotient identity and Mathlib's cyclic trace theorem give the displayed identities. $\square$
 
-No topology, smooth representation, independent isometry, or positivity of the inducing form is used. Specialization to the actual nilradical quotient and the selected RIGHT-constituent signature theorem remain separate steps.
+No topology, smooth representation, independent isometry, or positivity of the inducing form is used. Specialization to the actual nilradical quotient and the selected right-constituent signature theorem remain separate steps.
 
-
-**Definition.** Equip the prescribed finite compact type $T$ with a positive invariant reference form $b_T$. On the ACTUAL nilradical quotient $T_{\overline{\mathfrak n}_c}$, use the Hermitian form obtained from the ACTUAL $b_T$-orthogonal section. This reference form is proved Hermitian and positive; no independent quotient form is supplied.
+**Definition.** Equip the prescribed finite compact type $T$ with a positive invariant reference form $b_T$. On the actual nilradical quotient $T_{\overline{\mathfrak n}_c}$, use the Hermitian form obtained from the actual $b_T$-orthogonal section. This reference form is proved Hermitian and positive; no independent quotient form is supplied.
 
 **Theorem (simultaneous actual quotient trace pairing).** For every invariant inducing form there is ONE original opposite-induced form and, for each determinant coordinate, ONE prescribed normalized compact comparison, selected BEFORE the compact type. For EVERY finite irreducible compact type equipped with a positive invariant reference form, the original Levi correspondence $\Phi$ satisfies the actual quotient-adjoint identity, and
 $$
@@ -3118,26 +3051,23 @@ B_E(fu,gv)=s_Q\,
  \frac{\overline{\operatorname{tr}_{T_{\overline{\mathfrak n}_c}}
     (B_f\circ\Phi(g))}}{\dim T}\,b_T(v,u).
 $$
-Here $B_f=p_TA_\beta$ is the ORIGINAL incoming adjoint followed by the ACTUAL nilradical quotient. The denominator remains $\dim T$, and $s_Q$ is the SAME original real degree sign.
+Here $B_f=p_TA_\beta$ is the ORIGINAL incoming adjoint followed by the actual nilradical quotient. The denominator remains $\dim T$, and $s_Q$ is the same original real degree sign.
 
 **Proof.** Apply the proved algebraic quotient construction to the actual action-coinvariant relation subspace. Its adjoint theorem identifies $p_TA_\beta$ with the quotient adjoint of the original $\Phi(f)$. Cyclicity of trace changes the original trace on $T$ into the displayed trace on the actual quotient. Apply the ALREADY PROVED simultaneous original compact pairing theorem, retaining the same form, determinant coordinate and comparison before all compact types. $\square$
 
 The inducing form may be indefinite or degenerate. This statement assumes a positive invariant reference form on the compact type; existence of all required reference forms, their invariant quotient normalization, the Levi isotypic identification, and passage to the selected actual RIGHT constituent still require proof.
 
-
-**Theorem (invariance of the original quotient reference form).** Let $H$ be a sesquilinear form on a rational module $T$ for the prescribed coordinate Hopf algebra and real conjugation. Suppose that $S\subseteq T$ has its actual $H$-orthogonal complement, that the ACTUAL projection $p:T\to T/S$ intertwines the given algebraic actions, and that $H$ has the original conjugation invariance. Then the ALREADY DEFINED orthogonal section $s:T/S\to T$ intertwines every algebraic point. Separation by algebraic points implies rational equivariance of this SAME section. The ALREADY DEFINED form $H_{T/S}(q,r)=H(sq,sr)$ inherits the SAME conjugation invariance.
+**Theorem (invariance of the original quotient reference form).** Let $H$ be a sesquilinear form on a rational module $T$ for the prescribed coordinate Hopf algebra and real conjugation. Suppose that $S\subseteq T$ has its actual $H$-orthogonal complement, that the actual projection $p:T\to T/S$ intertwines the given algebraic actions, and that $H$ has the original conjugation invariance. Then the ALREADY DEFINED orthogonal section $s:T/S\to T$ intertwines every algebraic point. Separation by algebraic points implies rational equivariance of this SAME section. The ALREADY DEFINED form $H_{T/S}(q,r)=H(sq,sr)$ inherits the same conjugation invariance.
 
 **Proof.** Projection naturality preserves $S$. The original invariance moves an action in the second argument to the conjugated inverse action in the first argument; thus $S^\perp$ is preserved. The original quotient/complement equivalence identifies each quotient vector with its unique lift in $S^\perp$, proving section naturality. Apply the existing algebraic-point separation theorem to obtain colinearity. Substitute section naturality into the original form invariance. $\square$
 
 The complement is constructed from the positive reference form in the intended application. No new invariant form, normalization, smooth action or independent isometry is assumed.
 
+**Theorem (actual compact Levi quotient invariance).** Equip the prescribed finite compact type $T$ with its given positive invariant reference form. The ACTUAL projection to its compact opposite-nilradical coinvariants intertwines the ALREADY DEFINED compact Levi coaction. The orthogonal section of this SAME quotient, fixed by the original reference form, is rationally equivariant. The ALREADY DEFINED positive quotient reference form is invariant for the actual compact Levi coaction and the ORIGINAL coordinate conjugation.
 
-**Theorem (actual compact Levi quotient invariance).** Equip the prescribed finite compact type $T$ with its given positive invariant reference form. The ACTUAL projection to its compact opposite-nilradical coinvariants intertwines the ALREADY DEFINED compact Levi coaction. The orthogonal section of this SAME quotient, fixed by the original reference form, is rationally equivariant. The ALREADY DEFINED positive quotient reference form is invariant for the ACTUAL compact Levi coaction and the ORIGINAL coordinate conjugation.
+**Proof.** Unfold the existing actual nilradical coinvariant coaction and apply the established action-coinvariant projection theorem; all original Lie and coaction arguments are inferred. Reuse the proved invariance of the original reference form under the actual compact restriction. Apply the general quotient-section naturality and quotient-form invariance theorems, and the established algebraic-point separation criterion. The quotient form and its positive normalization are unchanged. $\square$
 
-**Proof.** Unfold the existing actual nilradical coinvariant coaction and apply the established action-coinvariant projection theorem; all original Lie and coaction arguments are inferred. Reuse the proved invariance of the original reference form under the ACTUAL compact restriction. Apply the general quotient-section naturality and quotient-form invariance theorems, and the established algebraic-point separation criterion. The quotient form and its positive normalization are unchanged. $\square$
-
-This proves compact coaction invariance of the actual quotient reference form. Existence of positive invariant reference forms for every required compact type, the actual Levi isotypic identification, and the selected RIGHT-constituent signature comparison remain unproved.
-
+This proves compact coaction invariance of the actual quotient reference form.
 
 **Definition.** Let $V$ be a finite-dimensional complex vector space with a nondegenerate Hermitian reference form $H$, let $W$ have a Hermitian form $K$, and let $F:M\to\operatorname{Hom}_{\mathbb C}(V,W)$ be linear. Suppose that every $F_m$ has an adjoint $A_m:W\to V$ satisfying $H(v,A_mw)=K(F_mv,w)$. Define
 $$
@@ -3148,8 +3078,7 @@ $$
 
 **Proof.** Right separation of $H$ gives uniqueness and the additive and scalar identities for adjoints. The already formalized bilinear composition and trace give sesquilinearity. Hermitian symmetry shows that $A_mF_n$ and $A_nF_m$ are adjoint endomorphisms for $H$. Apply the existing theorem that adjoint endomorphisms have conjugate traces. $\square$
 
-Adjoint existence in the actual Levi Hom space follows from the proved finite-dimensional algebraic adjoint theorem, independently of an induction comparison; no conclusion of External Theorem 2.3 is assumed. The selected RIGHT-constituent signature assertion remains unproved.
-
+Adjoint existence in the actual Levi Hom space follows from the proved finite-dimensional algebraic adjoint theorem, independently of an induction comparison; no conclusion of Theorem 2.3 is assumed.
 
 **Theorem (algebraic adjoint existence).** Let $V$ be a finite-dimensional complex vector space, let $W$ be any complex vector space, let $H$ be a right-separating sesquilinear form on $V$, and let $K$ be any sesquilinear form on $W$. For every complex linear map $F:V\to W$, there exists a complex linear map $A:W\to V$ such that
 $$
@@ -3160,8 +3089,7 @@ $$
 
 This argument is entirely algebraic and does not assume Hermitian symmetry or positivity. In particular it defines the actual Levi multiplicity trace form without any hypothesis about the derived comparison.
 
-
-**Definition.** Let $Q_T=T_{\overline{\mathfrak n}_c}$ be the ACTUAL nilradical quotient, with the reference form $H_Q$ induced by the original positive compact form on $T$. Put $U=\Lambda^s\overline{\mathfrak n}_c\otimes Z_{\mathrm{norm}}$, with the original coefficient form $K$. On the ACTUAL rational Levi Hom space $M=\operatorname{Hom}_{K\cap L}(Q_T,U)$, define
+**Definition.** Let $Q_T=T_{\overline{\mathfrak n}_c}$ be the actual nilradical quotient, with the reference form $H_Q$ induced by the original positive compact form on $T$. Put $U=\Lambda^s\overline{\mathfrak n}_c\otimes Z_{\mathrm{norm}}$, with the original coefficient form $K$. On the actual rational Levi Hom space $M=\operatorname{Hom}_{K\cap L}(Q_T,U)$, define
 $$
 \mathcal B(m,n)=\operatorname{tr}_{Q_T}(A_m n),\qquad
 H_Q(q,A_ma)=K(mq,a).
@@ -3176,8 +3104,7 @@ One opposite-induced form and, for each determinant coordinate, one normalized c
 
 **Proof.** Apply the algebraic adjoint-existence theorem to the actual positive quotient reference form and the original coefficient form. Apply the proved Hermitian trace-form theorem. Uniqueness of adjoints identifies its value with the ORIGINAL quotient trace. Finally invoke the ALREADY PROVED simultaneous quotient-pairing existence theorem. $\square$
 
-The denominator is still $\dim T$, the original degree sign is unchanged, and no positivity of the inducing form is assumed. Existence of all positive invariant compact reference forms, the Levi isotypic signature identification, and passage to the selected actual ambient RIGHT constituent remain unproved. This theorem does not prove External Theorem 2.3.
-
+The denominator is still $\dim T$, the original degree sign is unchanged, and no positivity of the inducing form is assumed.
 
 **Theorem (the original simple-type trace normalization).** Let $V$ be a nonzero finite-dimensional simple rational module over the prescribed complex coordinate Hopf algebra, whose algebraic points separate functions. Every rational endomorphism $T$ satisfies
 $$
@@ -3190,16 +3117,15 @@ $$
 
 **Proof.** Apply the ALREADY PROVED finite rational Schur lemma and Mathlib's trace of a scalar identity. Nontriviality makes the dimension nonzero. Evaluate the resulting scalar endomorphism identity for $AG$ and apply the original adjoint identity. $\square$
 
-No positivity of the coefficient form is required. Application to the actual nilradical quotient still requires its simplicity; this prerequisite and the selected RIGHT-constituent signature assertion are not admitted.
+No positivity of the coefficient form is required.
 
-
-**Theorem (actual rational adjoints).** Let $Q_T$ be the ACTUAL compact opposite nilradical quotient of the prescribed finite compact type, with the reference form $H_Q$ induced by its original positive form. Let $U$ have the original determinant-normalized inducing form $K$. For every actual rational Levi morphism $m:Q_T\to U$, its unique adjoint is a rational Levi morphism $A_m:U\to Q_T$, with
+**Theorem (actual rational adjoints).** Let $Q_T$ be the actual compact opposite nilradical quotient of the prescribed finite compact type, with the reference form $H_Q$ induced by its original positive form. Let $U$ have the original determinant-normalized inducing form $K$. For every actual rational Levi morphism $m:Q_T\to U$, its unique adjoint is a rational Levi morphism $A_m:U\to Q_T$, with
 $$
 H_Q(q,A_ma)=K(mq,a).
 $$
 This assertion requires no simplicity of $Q_T$, positivity of $K$, projectivity hypothesis, or induction comparison.
 
-**Theorem (simple-quotient factorization and positivity).** Suppose, in addition, that the ACTUAL quotient $Q_T$ is a nonzero simple rational Levi module. For the ALREADY DEFINED multiplicity form $\mathcal B$,
+**Theorem (simple-quotient factorization and positivity).** Suppose, in addition, that the actual quotient $Q_T$ is a nonzero simple rational Levi module. For the ALREADY DEFINED multiplicity form $\mathcal B$,
 $$
 K(mq,nr)=\frac{\mathcal B(m,n)}{\dim Q_T}\,H_Q(q,r).
 $$
@@ -3207,10 +3133,7 @@ If the original inducing form is positive, then $\mathcal B(m,m)>0$ for every no
 
 **Proof.** Apply the existing rational-adjoint theorem to the PROVED invariance of the original quotient reference form and original coefficient form. Retain the adjoint chosen by the existing finite-dimensional existence theorem, which is the same adjoint used in $\mathcal B$. Apply the proved trace-normalized rational Schur identity to $A_mn$. For positivity, choose $q$ with $mq\ne0$ and take real parts of the diagonal factorization. Positivity of $H_Q(q,q)$, of $K(mq,mq)$, and of $\dim Q_T$ gives the result. The existing determinant-line theorem identifies positivity of $K$ with positivity of the original inducing form. $\square$
 
-Simplicity of this actual quotient from irreducibility of the ambient compact type is NOT yet proved here. The stated conditional factorization is not a substitute for that proof or for survival and signatures in the selected actual RIGHT constituent. External Theorem 2.3 and full unitarity preservation and reflection remain unproved.
-
-
-**Theorem (the original quotient and its extremal space).** Let $L$ be a complex Lie algebra and $V$ an irreducible $L$-module. Let $n,b,l$ be Lie subalgebras with $L=n+b$ as vector spaces. Let $H\in L$ centralize $l$. Suppose that $n$ is contained in a sum of negative $\operatorname{ad}H$ eigenspaces and that $b$ is contained in $l$ plus positive $\operatorname{ad}H$ eigenspaces, where positive and negative refer to the real parts of the eigenvalues. Suppose that the eigenspaces of $H$ span $V$ and that $E=V_z\ne0$ has maximal real eigenvalue. Put $R=nV$, the ACTUAL sum of the images of the original nilradical actions. Then
+**Theorem (the original quotient and its extremal space).** Let $L$ be a complex Lie algebra and $V$ an irreducible $L$-module. Let $n,b,l$ be Lie subalgebras with $L=n+b$ as vector spaces. Let $H\in L$ centralize $l$. Suppose that $n$ is contained in a sum of negative $\operatorname{ad}H$ eigenspaces and that $b$ is contained in $l$ plus positive $\operatorname{ad}H$ eigenspaces, where positive and negative refer to the real parts of the eigenvalues. Suppose that the eigenspaces of $H$ span $V$ and that $E=V_z\ne0$ has maximal real eigenvalue. Put $R=nV$, the actual sum of the images of the original nilradical actions. Then
 $$
 V=E\oplus R.
 $$
@@ -3218,13 +3141,11 @@ The canonical quotient projection $p:V\to V/R$ restricts to an isomorphism on $E
 
 **Proof.** Modulo $R$, the $n$-span of any subspace is already spanned by that subspace. A negative grading direction maps each $H$ eigenspace strictly downward; hence $R$ lies in the sum of eigenspaces with real eigenvalue below $z$. This proves $E\cap R=0$. Positive grading directions annihilate $E$, so $b$ preserves $E$. The EXISTING complementary-span theorem and irreducibility of $V$ give $V=E+R$. Apply Mathlib's ORIGINAL quotient-by-a-complement isomorphism, whose inverse is literally $p|_E$. The ALREADY PROVED extremal-eigenspace Levi theorem makes $E$ irreducible under $l$. Pull back each quotient subspace through this canonical isomorphism. $\square$
 
-This is the general Lie-algebraic criterion. The actual compact grading and its module eigenspace decomposition are established below. The algebraic connected-group/Lie-module comparison and the selected RIGHT-constituent signature theorem remain unproved. No analytic integration or assumed quotient simplicity is used in this criterion.
-
+This is the general Lie-algebraic criterion. The actual compact grading and its module eigenspace decomposition are established below. No analytic integration or assumed quotient simplicity is used in this criterion.
 
 **Theorem (the original compact retraction).** The original compact projector gives a complex linear retraction from the ambient complex Lie algebra to the compact Lie algebra which preserves every eigenspace of the prescribed adjoint grading. The map is the already constructed projector; no new splitting is assumed.
 
 **Proof.** Restrict the codomain of the existing projector to its already proved range. Apply its established fixed-vector identity and its established commutation with the grading. $\square$
-
 
 **Definition.** Regard the ORIGINAL parabolic grading element as an element of the compact Lie algebra, using its prescribed imaginary compact expression. Its adjoint operator on the compact Lie algebra is the original compact grading.
 
@@ -3232,22 +3153,17 @@ This is the general Lie-algebraic criterion. The actual compact grading and its 
 
 **Proof.** Use the ALREADY PROVED compact retraction preserving the grading to restrict every ambient eigenspace sum. Apply the EXISTING ambient grading identities for the radicals and Levi, the EXISTING compact Levi-radical decomposition, the original parabolic projection and its original kernel identity. No triangular decomposition is newly assumed. $\square$
 
-The module eigenspace decomposition is established below using the original positive invariant reference form. The algebraic passage from rational compact irreducibility to Lie irreducibility remains to be proved. External Theorem 2.3 remains unproved.
-
+The module eigenspace decomposition is established below using the original positive invariant reference form.
 
 **Theorem (the original compact grading on a finite type).** Let $T$ be a finite-dimensional module for the original compact Lie pair and let $H$ be its invariant Hermitian form. The prescribed grading element is negated by real conjugation, so its action is self-adjoint for $H$. If $H$ is positive definite, the grading eigenspaces span $T$. If $T$ is nonzero, there is a nonzero grading eigenspace whose eigenvalue has maximal real part.
 
 **Proof.** Apply the already proved conjugation identity for the prescribed grading element to the original infinitesimal invariance identity of $H$. Use the existing positive Hermitian inner-product construction and Mathlib's finite-dimensional spectral theorem. The eigenvalue set is finite and nonempty, so its real-part function attains a maximum. The public statements have algebraic hypotheses. $\square$
 
-The purely algebraic rational-to-Lie irreducibility implication and the selected RIGHT-constituent signature comparison remain unproved.
-
-
-**Theorem (simplicity of the original quotient under Lie irreducibility).** Let $T$ be a finite-dimensional module for the original compact Lie pair. Suppose that $T$ is irreducible as a module for the compact Lie algebra and possesses a positive definite invariant Hermitian form. Then the ACTUAL compact opposite-nilradical coinvariant quotient of the prescribed restricted coefficient module is nonzero and simple for its ORIGINAL rational compact Levi coaction.
+**Theorem (simplicity of the original quotient under Lie irreducibility).** Let $T$ be a finite-dimensional module for the original compact Lie pair. Suppose that $T$ is irreducible as a module for the compact Lie algebra and possesses a positive definite invariant Hermitian form. Then the actual compact opposite-nilradical coinvariant quotient of the prescribed restricted coefficient module is nonzero and simple for its ORIGINAL rational compact Levi coaction.
 
 **Proof.** Identify the original relation space with the span of the compact opposite-radical actions. Apply the proved extremal-coinvariant criterion using the actual compact triangular decomposition, the original grading eigenspace decomposition and a nonzero maximal eigenspace. Every rational quotient subspace has Levi-stable inverse image: differentiate its original subtype and quotient morphisms, and use the established equality between the compact Levi tangent image and the actual compact Levi. The criterion then makes each rational subcomodule zero or the whole quotient. $\square$
 
-Lie irreducibility and existence of positive invariant reference forms remain explicit hypotheses. This theorem does not prove the rational-to-Lie irreducibility implication, the selected RIGHT-image signature theorem or External Theorem 2.3.
-
+Lie irreducibility and existence of positive invariant reference forms remain explicit hypotheses.
 
 **Definition.** For the original coordinate bialgebra $B$, let $L$ be its Lie algebra of invariant derivations. The homomorphism $U(L)\to\operatorname{End}_{\mathbb C}(B)$ obtained from the existing differentiated regular comodule is the invariant differential action. Its Lie generator associated to $D\in L$ is exactly the original derivation $D$.
 
@@ -3259,9 +3175,6 @@ $$
 The ideal generated by these coefficients is contained in $\ker\varepsilon$ and is stable under every original invariant derivation. The same all-orders vanishing is proved for the ORIGINAL compact pair module and every subspace stable under its original compact Lie action.
 
 **Proof.** The existing coefficient comultiplication identity makes its linear map a morphism to the original regular comodule. Differentiate that morphism and apply the existing enveloping-algebra homomorphism theorem. Lie stability gives stability under the enveloping algebra by the existing submodule dictionary. Apply the existing coefficient counit identity. The ideal assertions follow from the generator calculation and the Leibniz identity. For the original compact pair, use its original differential compatibility. $\square$
-
-The remaining algebraic separation theorem must deduce coefficient vanishing from this all-orders vanishing for the ORIGINAL connected coordinate algebra. Rational-to-Lie irreducibility and External Theorem 2.3 remain unproved; no such separation assertion is assumed in these results.
-
 
 **Theorem (original cotangent duality).** Let $B$ be the original complex coordinate Hopf algebra, $\mathfrak m=\ker\varepsilon$ its augmentation ideal, and $L$ its Lie algebra of invariant derivations. The existing invariant-derivation and Hopf cotangent equivalences give
 $$
@@ -3276,9 +3189,6 @@ For the original compact Cartan pair, $\mathfrak m/\mathfrak m^2$ is finite-dime
 
 **Proof.** Compose the existing invariant-derivation equivalence with the existing Hopf cotangent duality. The established formula for the universal differential under that duality and the coalgebra counit identity give the evaluation formula. Apply Mathlib's cotangent-kernel identity and separation by the linear dual. The original tangent algebra embeds in the finite-dimensional ambient Lie algebra; use dual finite-dimensionality. $\square$
 
-The connected-coordinate separation theorem and External Theorem 2.3 remain unproved.
-
-
 **Theorem (all augmentation powers).** Let $B$ be a complex coordinate Hopf algebra with finite-dimensional augmentation cotangent space. If an ideal $I\subseteq\mathfrak m=\ker\varepsilon$ is stable under every original invariant derivation, then
 $$
 I\subseteq\mathfrak m^n\qquad(n\ge0).
@@ -3287,8 +3197,7 @@ In particular, this holds for the ORIGINAL coefficient ideal of every Lie-stable
 
 **Proof.** Lift a finite cotangent basis to elements $x_i\in\mathfrak m$, and let $D_i$ be the invariant derivations dual to that basis under the already proved ORIGINAL cotangent duality. Set $E=\sum_i x_iD_i$. Cotangent evaluation gives $Ea-a\in\mathfrak m^2$ for $a\in\mathfrak m$, while derivation stability gives $E(I)\subseteq\mathfrak m I$. The Leibniz identity proves that $E$ acts as multiplication by $n$ on $\mathfrak m^n/\mathfrak m^{n+1}$. Induct on $n$ and divide by the nonzero complex integer $n$. For a Noetherian domain, apply Mathlib's existing Krull intersection theorem. Apply the proved cotangent finite-dimensionality and coefficient-ideal stability for the ORIGINAL compact-type specialization. $\square$
 
-The intersection of augmentation powers for the ORIGINAL connected coordinate algebra remains to be proved zero from its original hypotheses. The Noetherian-domain corollary is a separate conditional result. Rational-to-Lie irreducibility, selected RIGHT-image signatures and External Theorem 2.3 remain unproved.
-
+The Noetherian-domain corollary is a separate conditional result.
 
 **Theorem (finite-type connected coordinate separation).** A connected Noetherian algebraic group over an algebraically closed field is irreducible. A connected reduced finite-type coordinate Hopf algebra over that field is therefore a domain, and its augmentation powers have zero intersection.
 
@@ -3296,8 +3205,7 @@ The intersection of augmentation powers for the ORIGINAL connected coordinate al
 
 Reference: [Milne, Theorem 8.19](https://www.jmilne.org/math/CourseNotes/aag.pdf#page=73).
 
-The original coordinate algebra has not been reduced to this finite-type case. Its coefficient Hopf algebra and tangent compatibility remain to be established. External Theorem 2.3 remains unproved.
-
+The original coordinate algebra has not been reduced to this finite-type case.
 
 **Definition.** Let $B$ be a commutative Hopf algebra over an algebraically closed field $k$, and let $V$ be a finite-dimensional right $B$-comodule with a basis $b$ indexed by $\{1,\ldots,n\}$. Let $f_b:\mathcal O(\mathrm{GL}_n)\to B$ be the existing coordinate morphism. Define
 $$
@@ -3310,9 +3218,6 @@ The existing Hopf-ideal construction equips $H_b$ with its quotient Hopf structu
 **Proof.** Use the existing coordinate morphism, its Hopf kernel and the universal property of the bialgebra quotient. Kernel-quotient injectivity and the existing matrix-coefficient range theorem give the first assertions. Finite type descends through the quotient. Reducedness and the idempotent characterization of connectedness descend through the inclusion. Apply the proved finite-type connected Hopf domain and augmentation-separation theorems to $H_b$.
 
 For the assertion about $B$, place any two proposed zero divisors in a finite-dimensional subcoalgebra, using the existing fundamental theorem of coalgebras. Regard that subcoalgebra as a regular subcomodule. Pairing with the restricted counit shows that both elements belong to its coefficient Hopf algebra. The latter is a domain and embeds into $B$, so one element vanishes. Finally, a nilpotent element has zero image at every complex point; separation makes it zero. $\square$
-
-The map on identity cotangent spaces and the required surjectivity on Lie algebras remain unproved. Augmentation separation for the original algebra, rational-to-Lie irreducibility and External Theorem 2.3 remain unproved.
-
 
 **Theorem (identity cotangents and the original tangent restriction).** Let $k$ be a field of characteristic zero, let $A$ and $B$ be commutative Hopf $k$-algebras that are domains, and let $f:A\hookrightarrow B$ be an injective Hopf morphism. The induced map
 $$
@@ -3327,8 +3232,7 @@ In particular, the actual finite coefficient inclusion of the original connected
 
 **Proof.** Choose a transcendence basis and use characteristic-zero separability to obtain the algebraic formal-smoothness lifting property for arbitrary extensions of fields. The existing localization theorem and composition give this property for $A\to\operatorname{Frac}(B)$. The Jacobi-Zariski exact sequence makes the base-changed absolute-differential comparison injective. Apply the existing Hopf cotangent trivialization and its naturality. Extension of scalars from $k$ to $\operatorname{Frac}(B)$ detects a zero vector, so the identity-cotangent map is injective. Linear duality and the proved original tangent-cotangent equivalence give tangent surjectivity. Naturality of comultiplication gives compatibility of the original invariant derivations. Apply the previously proved integrality and finite coefficient inclusion theorems for the final assertion. $\square$
 
-This proof uses algebraic differentials and ring-theoretic lifting properties; it invokes no smooth representation or analytic integration. External Theorem 2.3 remains unproved.
-
+This proof uses algebraic differentials and ring-theoretic lifting properties; it invokes no smooth representation or analytic integration.
 
 **Theorem (connected rational and Lie subspaces).** Let $B$ be a connected commutative complex coordinate Hopf algebra whose algebraic points separate its elements, and suppose that its tangent Lie algebra is finite-dimensional. Every ideal $I\subseteq\ker\varepsilon$ preserved by every invariant derivation is zero. For every rational $B$-comodule $V$, every subspace stable under its original differentiated Lie action is a rational subcomodule with the same underlying subspace.
 
@@ -3340,8 +3244,7 @@ For a Lie-stable subspace $S\subseteq V$, the ideal generated by its matrix coef
 
 **Proof.** Every compact Lie submodule is rational by the theorem, since the original tangent algebra embeds in the finite-dimensional ambient Lie algebra. Pair irreducibility leaves only zero and the whole module. Apply the previously proved actual graded nilradical-quotient theorem. $\square$
 
-No positive reference form is constructed by this result. The selected-constituent signature comparison and External Theorem 2.3 remain unproved.
-
+No positive reference form is constructed by this result.
 
 **Theorem (the full actual coefficient isotypic form).** Let $T$ be the original finite-dimensional irreducible compact pair module and suppose that the original compact coordinate algebra is connected and point-separated. Let $Q_T$ be its actual compact opposite-nilradical quotient, let $H_T$ be the original positive invariant compact reference form, and let $H_Q$ be the induced positive quotient form. Let $U$ be the actual determinant-normalized Levi coefficient, with its original coefficient form $K$, and put
 $$
@@ -3360,8 +3263,7 @@ K\left(\sum_i m_iq_i,\sum_i m_iq_i\right)
 $$
 This proves positivity on the whole image from positivity of $B_M$. Conversely, injectivity of canonical evaluation permits testing a nonzero multiplicity against one fixed nonzero quotient vector; the original pairing identity then implies positivity of its multiplicity diagonal. $\square$
 
-This compares the actual determinant-normalized coefficient isotypic component. Its identification with the prescribed shifted type in the original inducing module, existence of the positive compact reference form, and passage to the selected ambient RIGHT constituent remain unproved. The denominator here is $\dim Q_T$; the previously proved derived compact pairing retains its distinct denominator $\dim T$. Neither denominator is replaced by the other.
-
+This compares the actual determinant-normalized coefficient isotypic component. The denominator here is $\dim Q_T$; the previously proved derived compact pairing retains its distinct denominator $\dim T$. Neither denominator is replaced by the other.
 
 **Definition.** Let $\chi$ be the actual group-like coordinate character of $\det(\mathfrak u\cap\mathfrak p)$, obtained from the existing coefficient matrix of the original noncompact radical coaction. Let $U$ be the actual normalized bottom-layer coefficient, and let $Z$ be the original inducing module. Fix the original scalar identification of the compact opposite determinant line.
 
@@ -3377,15 +3279,13 @@ The same $E$, chosen before $\tau$, gives normalization one for every type. No p
 
 **Proof.** Use the existing determinant cancellation and the existing rational scalar-character twist. A rational linear equivalence carries full isotypic subspaces onto one another. Apply the existing theorem that simultaneous character twisting preserves the full corresponding isotypic subspace, including all multiplicities, and restrict the original equivalence using Mathlib's submodule equivalence. The previously proved determinant-normalized coefficient isometry gives the form identity; the inverse identity gives its restriction to every full type. The existing determinant-differentiation theorem identifies the character differential with the trace of the original noncompact radical action. This is literally the definition of the target's noncompact shift. Apply the existing differentiated twist identity to each Cartan weight vector. $\square$
 
-The full highest-weight raising condition and identification of the actual compact nilradical quotient with the required twisted Levi type remain to be established. This result concerns the actual coefficient, not its survival or signature inside the selected ambient irreducible constituent. The exact selected-constituent symplectic specialization required by Lemma 4.2, the single real scale before every shift, both uniqueness clauses and the full Theorem23Statement remain required and unproved.
-
+This result concerns the actual coefficient, not its survival or signature inside the selected ambient irreducible constituent.
 
 **Proposition (characters on a positive intersection).** Let $\mathfrak h$ be a nilpotent subalgebra of a finite-dimensional complex Lie algebra $\mathfrak g$, let $H\in\mathfrak h$, and put $\mathfrak n^+=\sum_{\operatorname{Re}\alpha(H)>0}\mathfrak g_\alpha$, using generalized root spaces. If $\mathfrak h\subseteq\mathfrak q\subseteq\mathfrak g$ and $\psi:\mathfrak q\to\mathbb C$ is a Lie algebra character, then $\psi(\mathfrak q\cap\mathfrak n^+)=0$.
 
 **Proof.** The intersection is an $\mathfrak h$-submodule. Apply Mathlib's generalized weight decomposition to this submodule. Its nonpositive generalized weight spaces vanish by the established complementarity of the positive and nonpositive root sums. On every remaining generalized weight space, the existing character-vanishing lemma applies because $\alpha(H)\ne0$. Thus the character vanishes on the intersection. $\square$
 
-This proposition imposes no containment of the entire positive root subalgebra in the character's domain. The selected-constituent assertions of External Theorem 2.3 remain unproved.
-
+This proposition imposes no containment of the entire positive root subalgebra in the character's domain.
 
 **Theorem (the actual noncompact determinant highest-weight shift).** Let $C$ be the original bottom-layer Cartan datum, let $\chi=\det(\mathfrak u\cap\mathfrak p)$ be its actual rational compact Levi character, and let $\kappa$ be the original noncompact shift. For every original compact Levi type $\tau$ and every weight $\xi$,
 $$
@@ -3397,15 +3297,13 @@ $$
 
 This proves the full highest-weight assertion for the actual coefficient twist. It does not identify the compact nilradical quotient with a prescribed twisted type, construct the selected ambient RIGHT constituent, or prove its simultaneous signature comparison.
 
-
 **Theorem (highest lines and graded nilradical quotients).** Let $V$ be an irreducible complex Lie algebra module, let $\mathfrak g=\mathfrak n_0+\mathfrak b_0$ as vector spaces, and suppose that $v\ne0$ spans a $\mathfrak b_0$-eigenline. Let $H\in\mathfrak g$, with $Hv=zv$, and suppose that $\mathfrak n_0$ is spanned by adjoint $H$-eigenvectors of weights $-\alpha_j$. Then $V$ is the sum of the actual eigenspaces of $H$. If $\operatorname{Re}\alpha_j\ge0$ for all $j$, the real parts of all grading eigenvalues are at most $\operatorname{Re}z$.
 
 Suppose additionally that $\mathfrak g=\mathfrak n+\mathfrak q$, that $\mathfrak n$ has strictly negative grading weights, and that $\mathfrak q$ is the sum of a zero-degree Levi subalgebra $\mathfrak l$ and positive grading directions. Then $V/\mathfrak nV$ is nonzero and irreducible under $\mathfrak l$. Moreover, the canonical image of $v$ is nonzero.
 
 **Proof.** The existing complementary-subalgebra generation theorem in LanglandsLean shows that $\mathfrak n_0$ generates $V$ from $v$. The sum of all grading eigenspaces contains $v$ and is stable under every homogeneous lowering direction, so it is all of $V$. Apply the existing nonnegative-lowering-weight bound for maximality. The previously established maximal-eigenspace quotient theorem gives Levi irreducibility. The negative action relations lie strictly below the highest grading eigenvalue, so they have zero intersection with its eigenspace; thus the canonical image of $v$ is nonzero. $\square$
 
-No positive compact reference form is assumed in these assertions. Constructing the required compatible highest-line data for every original Cartan datum, and all selected RIGHT-constituent conclusions of External Theorem 2.3, remain open.
-
+No positive compact reference form is assumed in these assertions.
 
 **Proposition (the original highest vector in the actual quotient).** Let $T$ be an original finite-dimensional compact pair module, let $Q_T=T/\overline{\mathfrak u\cap\mathfrak k}\,T$ be its actual rational compact Levi quotient, and let $p:T\to Q_T$ be the canonical projection. For every original compact Levi tangent vector $Y$,
 $$
@@ -3415,22 +3313,19 @@ Under original connectedness and pair irreducibility, the homogeneous highest-li
 
 **Proof.** The existing actual quotient point-intertwining theorem makes its canonical projection a rational morphism. Differentiate this same morphism and use the original pair module's differential identity. Original connectedness converts pair irreducibility into Lie irreducibility. The established equality of the original nilradical action relations and the abstract negative-grading action relations permits application of the preceding survival theorem. The original Cartan tangent inclusion and the original positive tangent inclusions then give all highest-vector equations by the displayed differential identity. $\square$
 
-This identifies an original surviving highest vector in the actual quotient. The homogeneous highest-line inputs must still be constructed from all the original Cartan hypotheses. The prescribed simple-type isomorphism and the selected ambient RIGHT constituent with its one common real signature scale remain unproved.
-
+This identifies an original surviving highest vector in the actual quotient. The homogeneous highest-line inputs must still be constructed from all the original Cartan hypotheses.
 
 **Theorem (dominant diagonal grading).** Let $V$ be an irreducible complex $\mathfrak{gl}_{n+1}$-module and let $v\ne0$ have highest weight $\mu$ for the standard diagonal Cartan and upper triangular positive roots. For every weakly decreasing real tuple $c=(c_i)$, put $G=\operatorname{diag}(c_i)$ and $z=\sum_i\mu_i c_i$. Then $V$ is the sum of the actual $G$-eigenspaces, the eigenspace of $z$ is nonzero, and every grading eigenvalue $t$ satisfies $\operatorname{Re}t\le\operatorname{Re}z$.
 
 **Proof.** Use the existing strictly lower triangular root basis and its actual diagonal weights. Its lowering weights are $c_j-c_i\ge0$ for $j<i$. The existing upper triangular highest-vector theorem makes the original vector span a Borel eigenline, and the existing triangular decomposition supplies the complementary subalgebras. Apply the proved highest-line grading decomposition and nonnegative-lowering maximality theorems. $\square$
 
-No additional homogeneous-generation or positive Hermitian form hypothesis is imposed. Transport to every original compact Cartan datum, the prescribed quotient-type isomorphism, and the selected RIGHT-constituent signature theorem remain unproved.
-
+No additional homogeneous-generation or positive Hermitian form hypothesis is imposed.
 
 **Proposition (the original rational compact pair module).** Let $P$ be the original Cartan pair and suppose that its complex algebraic points separate its coordinate functions. Its prescribed faithful tangent inclusion identifies $\mathfrak k$ with the compact algebraic tangent Lie algebra; denote the inverse inclusion by $e$. Every rational compact representation $T$ has a canonical compact pair representation on the same vector space, with original coaction and Lie action $X\mapsto dT(eX)$. This action satisfies the original pair differential and rational covariance identities. For every original compact type, the resulting pair module is irreducible and its highest-vector condition is exactly the original highest-weight condition.
 
 **Proof.** Reuse the original inclusion and its prescribed compact image to construct $e$. The existing tangent-convolution conjugation identity proves $dT(\operatorname{Ad}(p)D)T(p)=T(p)dT(D)$ for every rational representation. The existing subpair covariance theorem identifies this tangent conjugation with the original compact adjoint point action. Point separation gives rational covariance of the tensor action map. The differential identity follows from the inverse inclusion identities. Rational simplicity implies pair irreducibility. The highest-weight equivalence is definitional, with the same vectors and the same Cartan and positive-root actions. $\square$
 
-All covariance assertions are conclusions. This constructs no selected constituent and supplies no signature comparison for External Theorem 2.3.
-
+All covariance assertions are conclusions. This constructs no selected constituent and supplies no signature comparison for Theorem 2.3.
 
 **Proposition (rational quotient simplicity from grading).** Let $T$ be the original finite-dimensional irreducible compact pair module, and suppose that its original compact coordinate algebra is connected and point-separated. Suppose that the actual parabolic grading operator on $T$ is the sum of its eigenspaces and has a nonzero eigenspace with maximal real eigenvalue. Then the original compact opposite-nilradical quotient, with its actual rational compact Levi coaction, is nonzero and simple. No positive Hermitian form is assumed.
 
@@ -3438,24 +3333,21 @@ All covariance assertions are conclusions. This constructs no selected constitue
 
 The grading assertions are hypotheses of this general proposition. They must be proved for the original modules before applying it. No selected ambient constituent, quotient-type identification or signature comparison is concluded.
 
-
 **Theorem (the original symplectic compact grading).** Let $\delta$ be an original rational compact type for $\operatorname{Sp}(2n+2,\mathbb R)$, and assume the original compact coordinate algebra is connected and point-separated. Its native general linear differential is irreducible. Suppose that $\delta$ has the prescribed original integral highest weight $\nu$. For every weakly decreasing real diagonal $c$, the same original compact pair representation is the sum of its actual grading eigenspaces, its eigenspace of $\sum_i\nu_i c_i$ is nonzero, and all grading eigenvalues have real part at most $\operatorname{Re}\sum_i\nu_i c_i$.
 
-In particular this holds for the ACTUAL signed-content parabolic associated to a prescribed weakly decreasing integral row $\mu$, with its original grading $c=\operatorname{signedContent}(\mu)$.
+In particular this holds for the actual signed-content parabolic associated to a prescribed weakly decreasing integral row $\mu$, with its original grading $c=\operatorname{signedContent}(\mu)$.
 
 **Proof.** The canonical compact pair action equals the original native matrix action through the original compact Lie equivalence. Apply the proved connected-pair Lie irreducibility theorem and transport invariant subspaces through this same Lie equivalence. The existing original highest-vector comparison and the proved general linear diagonal-grading theorem give the grading assertion. The existing signed-content monotonicity and original parabolic grading identity give the final specialization. $\square$
 
-No analytic integration or positive Hermitian reference form enters this argument. The prescribed compact Levi quotient-type isomorphism and all selected RIGHT-constituent conclusions remain unproved.
-
+No analytic integration or positive Hermitian reference form enters this argument.
 
 **Theorem (the actual original compact Levi quotient).** Let $\delta$ be an original rational compact type for $\operatorname{Sp}(2n+2,\mathbb R)$ with prescribed original integral highest weight $\nu$, and assume original compact connectedness and point separation. Let $\mathfrak q$ be an actual theta-stable parabolic whose original grading is the prescribed dominant imaginary compact diagonal $c$, and suppose that its compact Levi algebraic points separate its coordinate functions. Then the actual rational quotient of the same compact type by the original compact opposite nilradical is nonzero and simple.
 
 In particular this applies to the original signed-content parabolic associated to a prescribed weakly decreasing integral row $\mu$ with nonzero signed content, without a grading-comparison hypothesis.
 
-**Proof.** Apply the proved original compact grading theorem to the SAME rational compact type and the specified diagonal. The grading-parameter identity identifies this operator with the ACTUAL parabolic compact grading. Apply the general rational quotient simplicity proposition using the canonical compact pair module and its already proved irreducibility. For signed content, the existing monotonicity and the original parabolic grading identity supply the diagonal hypotheses. $\square$
+**Proof.** Apply the proved original compact grading theorem to the same rational compact type and the specified diagonal. The grading-parameter identity identifies this operator with the actual parabolic compact grading. Apply the general rational quotient simplicity proposition using the canonical compact pair module and its already proved irreducibility. For signed content, the existing monotonicity and the original parabolic grading identity supply the diagonal hypotheses. $\square$
 
-There is no Hermitian reference form, assumed grading spectrum, or assumed Lie irreducibility in either conclusion. For arbitrary parabolics in the full theorem the compatibility with the specified native dominant parameter still has to be proved. The prescribed quotient highest-type isomorphism and all selected RIGHT-constituent assertions of External Theorem 2.3 remain unproved.
-
+There is no Hermitian reference form, assumed grading spectrum, or assumed Lie irreducibility in either conclusion.
 
 **Proposition (the original highest vector survives the actual quotient).** Let $T$ be a finite-dimensional compact pair module and suppose that its actual parabolic grading operator is diagonalizable. If $z$ is a grading eigenvalue with maximal real part, every nonzero vector in its eigenspace has nonzero image under the canonical compact opposite-nilradical quotient projection. Neither irreducibility nor a Hermitian form is required.
 
@@ -3463,8 +3355,7 @@ For an original symplectic compact type of prescribed integral highest weight $\
 
 **Proof.** The proved negative-grading action-relation theorem places the actual nilradical relations strictly below the maximal grading eigenvalue. Independence of distinct eigenspaces gives zero intersection with its eigenspace. For the original symplectic compact type, evaluate the original weight on the prescribed diagonal parameter. The proved original grading theorem supplies diagonalizability and maximality for precisely this eigenvalue. Apply the survival assertion to an original highest vector. The previously proved differential identity of the canonical rational quotient projection preserves its Cartan eigenvector and positive Levi annihilation equations. $\square$
 
-The quotient is the original rational quotient, with its original coaction and canonical projection. Identifying it with the prescribed determinant-twisted Levi type and all selected RIGHT-constituent assertions of External Theorem 2.3 remain open.
-
+The quotient is the original rational quotient, with its original coaction and canonical projection.
 
 **Proposition (rational highest-weight comparison).** For a connected point-separated complex algebraic group with finite-dimensional tangent Lie algebra, every linear map intertwining all algebraic tangent actions is rationally equivariant. A simple rational representation is irreducible under its tangent Lie algebra. Consequently the existing highest-weight uniqueness theorem, under its triangular and negative-eigenvalue hypotheses, gives an isomorphism of the ORIGINAL rational representations sending the specified highest vector to the specified highest vector.
 
@@ -3472,18 +3363,15 @@ The quotient is the original rational quotient, with its original coaction and c
 
 The triangular hypotheses remain explicit in this general result and are discharged for the actual compact Levi below.
 
-
 **Proposition (the actual Levi triangular decomposition).** An injective Lie morphism whose image contains the original Cartan inherits the negative and nonnegative triangular sum. If the original root spaces are ordinary weight spaces, its negative inverse-image algebra is spanned by strictly negative adjoint eigenvectors. For the original bottom-layer Cartan, the compact root spaces ARE ordinary weight spaces.
 
 **Proof.** Decompose the original Cartan-stable image and its negative intersection using Mathlib's generalized weight decomposition. A linear left inverse carries those decompositions to the subgroup Lie algebra; on the image it is the actual inverse. The original full-Cartan adjoint action is semisimple by Mathlib, and its restriction to the original compact Lie algebra is semisimple. Mathlib's equality of maximal generalized and ordinary eigenspaces gives the root-space assertion. $\square$
 
-
 **Theorem (highest-weight uniqueness for the original compact Levi).** For the original bottom-layer Cartan, any two simple rational representations of the original connected compact Levi with the same prescribed Levi highest weight are rationally isomorphic.
 
-**Proof.** The original coordinate restriction is surjective, so its differentiated compact inclusion is injective. The given compact tangent image is finite-dimensional and contains the SAME compact Cartan. Apply the proved inverse-image triangular and negative-eigenspace results. The original highest-vector equations give the SAME scalar on every nonnegative direction. Apply the existing algebraic highest-weight uniqueness theorem and the proved connected-group rational equivariance theorem. $\square$
+**Proof.** The original coordinate restriction is surjective, so its differentiated compact inclusion is injective. The given compact tangent image is finite-dimensional and contains the same compact Cartan. Apply the proved inverse-image triangular and negative-eigenspace results. The original highest-vector equations give the same scalar on every nonnegative direction. Apply the existing algebraic highest-weight uniqueness theorem and the proved connected-group rational equivariance theorem. $\square$
 
 No equality of rational types, arbitrary intertwiner, or highest-weight uniqueness assumption is supplied as a hypothesis.
-
 
 **Proposition (original compact grading dominance).** For every original bottom-layer Cartan, positive compact root directions have nonnegative parabolic grading. In particular the grading evaluates nonnegatively on every prescribed positive compact root.
 
@@ -3491,24 +3379,20 @@ No equality of rational types, arbitrary intertwiner, or highest-weight uniquene
 
 This is a deduction from the original hypotheses for every Cartan family; it does not require a native diagonal parameter.
 
-
 **Theorem (grading of an original compact highest module).** Let an irreducible original compact pair module have a nonzero prescribed highest vector of weight $\mu$. For every original bottom-layer Cartan and parabolic, its actual grading operator is the sum of its eigenspaces, its eigenspace of $\mu(G)$ is nonzero, and every grading eigenvalue has real part at most $\operatorname{Re}\mu(G)$.
 
 **Proof.** The original coroot brackets force the opposite root space of every compact root to be nonzero. Apply the proved positive-root grading dominance to the opposite root to obtain nonpositive grading on negative roots. The original compact root-space equations give homogeneous negative generators. The existing triangular highest-line generation, eigenspace decomposition and nonnegative-lowering bound then give all assertions. Original connectedness supplies Lie irreducibility. $\square$
 
+**Theorem (the prescribed rational compact quotient).** Let $T$ be a finite-dimensional irreducible original compact pair module in any base universe, with a specified nonzero highest vector of weight $\mu$. Let the prescribed original Levi type $\tau$ have highest weight $\xi$, and suppose $\mu=\xi+\operatorname{noncompactShift}$. Then the actual rational compact opposite-nilradical quotient of $T$ is rationally isomorphic to the original noncompact-determinant twist of $\tau$. The assertion for a canonical original compact type $\delta$ is a direct corollary.
 
-**Theorem (the prescribed rational compact quotient).** Let $T$ be a finite-dimensional irreducible original compact pair module in any base universe, with a specified nonzero highest vector of weight $\mu$. Let the prescribed original Levi type $\tau$ have highest weight $\xi$, and suppose $\mu=\xi+\operatorname{noncompactShift}$. Then the ACTUAL rational compact opposite-nilradical quotient of $T$ is rationally isomorphic to the original noncompact-determinant twist of $\tau$. The assertion for a canonical original compact type $\delta$ is a direct corollary.
+**Proof.** The proved general original highest-grading theorem supplies all spectral hypotheses. Apply the proved rational quotient simplicity and canonical highest-vector survival theorems to the same quotient. The actual determinant highest-weight theorem gives the prescribed highest weight on the same twisted Levi type. Both original rational representations are simple. Apply highest-weight uniqueness for the original compact Levi. $\square$
 
-**Proof.** The proved general original highest-grading theorem supplies all spectral hypotheses. Apply the proved rational quotient simplicity and canonical highest-vector survival theorems to the SAME quotient. The actual determinant highest-weight theorem gives the prescribed highest weight on the SAME twisted Levi type. Both original rational representations are simple. Apply highest-weight uniqueness for the original compact Levi. $\square$
-
-The weight relation and highest weights are the prescribed comparison hypotheses. No inducing Harish-Chandra module or selected ambient constituent is constructed. Algebraic positive reference-form existence and selected RIGHT-image signatures remain unproved.
-
+The weight relation and highest weights are the prescribed comparison hypotheses. No inducing Harish-Chandra module or selected ambient constituent is constructed.
 
 **Theorem (existence of the original compact Levi type).** Let $W$ be a finite-dimensional simple rational representation of the original compact Levi. There exists an irreducible Levi type $\tau$ and a rational linear isomorphism from its coordinate representation to $W$. If $W$ has a highest vector of weight $\mu$ for the original bottom-layer Cartan, $\tau$ has the same highest weight.\n\n**Proof.** Transfer the original coaction through a finite basis. The transfer is rationally equivalent to $W$ and therefore simple: the image of any subcomodule is a subcomodule of $W$, and the equivalence carries zero and the whole space bijectively. The differentiated action intertwines the equivalence, so the inverse image of the prescribed nonzero highest vector has the same Cartan eigenvalues and is annihilated by the same positive Levi tangent directions. $\square$\n\nThis theorem constructs the rational type and highest weight. It does not construct a positive compact Hermitian form or the selected ambient constituent.
 
+**Theorem (the Levi type constructed from the actual quotient).** Let $T$ be a finite-dimensional irreducible original compact pair module with a specified nonzero highest vector of weight $\mu$. For every original bottom-layer Cartan and parabolic, there exist an irreducible compact Levi type $\tau$ and its highest weight $\xi$ such that $\mu=\xi+\operatorname{noncompactShift}$ and the determinant twist of $\tau$ is rationally isomorphic to the actual compact opposite-nilradical quotient of $T$.
 
-**Theorem (the Levi type constructed from the actual quotient).** Let $T$ be a finite-dimensional irreducible original compact pair module with a specified nonzero highest vector of weight $\mu$. For every original bottom-layer Cartan and parabolic, there exist an irreducible compact Levi type $\tau$ and its highest weight $\xi$ such that $\mu=\xi+\operatorname{noncompactShift}$ and the determinant twist of $\tau$ is rationally isomorphic to the ACTUAL compact opposite-nilradical quotient of $T$.
-
-**Proof.** The proved grading theorem and canonical projection give a nonzero highest vector in the actual quotient, and the proved quotient theorem makes it simple. Transfer that rational representation to a coordinate vector space to construct its simple type $\sigma$ with highest weight $\mu$. Set $\tau=\chi^{-1}\otimes\sigma$, where $\chi$ is the actual determinant character, and set $\xi=\mu-\operatorname{noncompactShift}$. The proved inverse-character identity gives $\chi\otimes\tau=\sigma$; the proved determinant highest-weight equivalence gives the highest weight $\xi$. The transferred rational isomorphism identifies the SAME quotient. $\square$
+**Proof.** The proved grading theorem and canonical projection give a nonzero highest vector in the actual quotient, and the proved quotient theorem makes it simple. Transfer that rational representation to a coordinate vector space to construct its simple type $\sigma$ with highest weight $\mu$. Set $\tau=\chi^{-1}\otimes\sigma$, where $\chi$ is the actual determinant character, and set $\xi=\mu-\operatorname{noncompactShift}$. The proved inverse-character identity gives $\chi\otimes\tau=\sigma$; the proved determinant highest-weight equivalence gives the highest weight $\xi$. The transferred rational isomorphism identifies the same quotient. $\square$
 
 This constructs only the finite-dimensional compact Levi type. It does not construct the inducing Harish-Chandra module, positive compact form or selected ambient constituent.

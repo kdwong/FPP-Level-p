@@ -38,7 +38,7 @@ local notation "b" => originalNativeFullWeightBasis n
 local notation "δ" => contentLevelDelta c a
 
 variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair n) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
   (I : BottomLayerInput (contentTransformBottomLayerCartan n μ hμ F hmono hodd hs) X)
   (h23 : Theorem23Statement (originalSymplecticCartanPair n))
 local notation "Z" => I.selectedLevi h23

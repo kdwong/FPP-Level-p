@@ -68,12 +68,12 @@ local notation "τweight" τ => originalNativeCompactWeight rank (fun i ↦ (τ 
 local notation "SympConj" => originalSymplecticPairConjugation rank
 
 private def lowestMultiplicityOneOnPair (δ : CompactType C)
-    (X : PairModule.{0} (P).algebraicPair) : Prop :=
+    (X : GKModule.{0} (P).pairCoordinates) : Prop :=
   letI := δ.action
   letI := X.coaction
   Module.finrank ℂ (TauCeti.Comodule.Hom ℂ Cℂ (Fin δ.dim → ℂ) X.V) = 1
 
-private def restrictOriginalPointEquiv {X Y : PairModule (P).algebraicPair}
+private def restrictOriginalPointEquiv {X Y : GKModule (P).pairCoordinates}
     (F : (pointRepresentation X.coaction).Equiv (pointRepresentation Y.coaction)) :
     Representation.Equiv (ρ X.coaction) (ρ Y.coaction) :=
   Representation.Equiv.mk F.toLinearEquiv (fun k ↦ F.toIntertwiningMap.isIntertwining' (κ k))
@@ -86,7 +86,7 @@ and the horizontal strip for the same detecting type. -/
 theorem plateauTrivialLine_signs_of_adjacent_injective
     (k : Fin R → ℕ) (hk₂ : ∀ i, 2 ≤ k i)
     {W : Type} [AddCommGroup W] [Module ℂ W]
-    (H : HCModule (originalSymplecticCartanPair m) W) (hH : H.IsIrreducible)
+    (H : HarishChandraAction (originalSymplecticCartanPair m) W) (hH : H.IsIrreducible)
     (hHpos : H.IsUnitarizable)
     (uH : W) (huH : uH ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
@@ -109,17 +109,17 @@ theorem plateauTrivialLine_signs_of_adjacent_injective
     (s : ComplementaryWallSequence x MovingAxes)
     (href : ∀ i j : Fin rank ⊕ Fin rank,
       w (trivialLineMovingGrading MovingAxes) i < w (trivialLineMovingGrading MovingAxes) j → w x i < w x j)
-    (Q : Ray → PairModule (P).algebraicPair)
+    (Q : Ray → GKModule (P).pairCoordinates)
     (hQ : ∀ v, (Q v).IsIrreducible)
     (hlowest : ∀ v, δ.Occurs (Q v).coaction) :
     let hk : ∀ i, 0 < k i := fun i ↦ lt_of_lt_of_le (by decide) (hk₂ i)
-    let Z := lemma47SplitInducingCoefficient e d hd he (m + 1) k hk H.toPairModule
+    let Z := lemma47SplitInducingCoefficient e d hd he (m + 1) k hk H.toGKModule
     ∀ A : PrescribedTrivialLineDeformationData e d hd he S t s href Z δ Q,
     (∀ (γ : CompactType C) (τ : Fin rank → ℤ),
       (originalNativeCompactWeightData rank).IsHighestWeight γ (τweight τ) →
       γ.Occurs (compactPieriTensorCoaction δ (lemma47SymmetricSquare rank)) →
       τ 0 ≤ (m + 1 : ℕ) + 1 → IsHorizontalTwoStrip η τ →
-      ∀ (v : Ray) (i : Fin N), Function.Injective (PairModule.compactMultiplicityMap κ (ρ γ.action)
+      ∀ (v : Ray) (i : Fin N), Function.Injective (GKModule.compactMultiplicityMap κ (ρ γ.action)
         (A.family.operator v (sidx i.castSucc) (sidx i.succ) (A.adjacentRegular v _ _ (Nat.le_succ i.val))))) →
     HasFiniteMultiplicities (Q zeroRay).coaction →
     (∀ i, conj (t i) = t i) → PrescribedTrivialLineSignConclusion δ Q η μ m p hlen := by
@@ -136,7 +136,7 @@ theorem plateauTrivialLine_signs_of_adjacent_injective
   obtain ⟨b₀, hb₀, hp₀, hskew⟩ := exists_lemma47SplitInducingCoefficient_positiveRealForm
     e d hd he (m + 1) k hk H hHpos
   obtain ⟨U, hU, hUc⟩ := exists_lemma47SplitInducingCoefficient_cartanEquiv e d hd he
-    (m + 1) k hk H.toPairModule
+    (m + 1) k hk H.toGKModule
   have hmixed (v : Ray) :=
     exists_prescribedComplementaryMixedPairing e d hd he S s href Z U hU hUc
       b₀ hb₀ hp₀ hskew t (v.val : ℂ) (by
@@ -148,31 +148,31 @@ theorem plateauTrivialLine_signs_of_adjacent_injective
   let hκ := compactOriginalRealPoints_separating_family rank
   let A₀ (v : Ray) := F.operator v none (sidx (Fin.last N)) (hlong v)
   let lowestMultiplicityOne := lowestMultiplicityOneOnPair (r := r) δ
-  have compactMultiplicityOne (Y : PairModule.{0} (P).algebraicPair)
+  have compactMultiplicityOne (Y : GKModule.{0} (P).pairCoordinates)
       (h : lowestMultiplicityOne Y) :
       Module.finrank ℂ (IntertwiningMap (ρ δ.action) (ρ Y.coaction)) = 1 :=
     (restrictionHomEquiv κ hκ δ.action Y.coaction).finrank_eq.symm.trans h
   let Y (z : J → ℂ) :=
     ((lemma47SplitNormalizedData x).parameterFunctor
       (lemma47SplitDeterminantParameters x d z) (P).preservesBracket).obj
-      (lemma47SplitInducingCoefficient e d hd he (m + 1) k hk H.toPairModule)
+      (lemma47SplitInducingCoefficient e d hd he (m + 1) k hk H.toGKModule)
   have hY (z : J → ℂ) : lowestMultiplicityOne (Y z) :=
     lemma47_original_multiplicity e d hd he (m + 1) (Nat.succ_pos m)
       k hk H hH uH huH hscalar hlower δ η e₀ hη hδ z
   have hStd (v : Ray) :=
     prescribedComplementaryStandardModule_original e d hd he S s href
-      (lemma47SplitInducingCoefficient e d hd he (m + 1) k hk H.toPairModule) t (v.val : ℂ)
+      (lemma47SplitInducingCoefficient e d hd he (m + 1) k hk H.toGKModule) t (v.val : ℂ)
   have hm₁ (v : Ray) : lowestMultiplicityOne (Std v none) :=
     (congrArg lowestMultiplicityOne (hStd v)).mpr (hY (plateauTrivialLineParameters S t (v.val : ℂ)))
-  have himage (v : Ray) : ∃ e : PairModule.intertwinerImage (A₀ v) ≅ Q v,
-      PairModule.intertwinerToImage (A₀ v) ≫ e.hom = q v :=
-    PairModule.exists_prescribedQuotientIso_of_longImage (A₀ v) (q v) (hq v) (hQ v)
+  have himage (v : Ray) : ∃ e : GKModule.intertwinerImage (A₀ v) ≅ Q v,
+      GKModule.intertwinerToImage (A₀ v) ≫ e.hom = q v :=
+    GKModule.exists_prescribedQuotientIso_of_longImage (A₀ v) (q v) (hq v) (hQ v)
       (hlongimage v).1 (originalCompact_isLinearlyReductive_algebraic rank)
       δ (hlowest v) (hlongimage v).2 (hm₁ v)
   have hforms (v : Ray) : ∃ B : (Q v).InvariantHermitianForm SympConj,
       B.toForm.Nondegenerate ∧
       ∀ u : δ.isotypic (Std v none).coaction, u ≠ 0 →
-        let z := PairModule.linearMap (q v) u.val
+        let z := GKModule.linearMap (q v) u.val
         0 < (B.toForm z z).re := by
     obtain ⟨E, hE⟩ := himage v
     obtain ⟨B, E₀, H₀, hB, hs₀, hp₀, hE₀, hBK, hBL⟩ := hmixed v
@@ -193,15 +193,15 @@ theorem plateauTrivialLine_signs_of_adjacent_injective
     (prescribedIntermediateAmbientShift e d hd he S s href Z false t (v.val : ℂ))
   let fI (v : Ray) := restrictOriginalPointEquiv
     (prescribedIntermediateAmbientShift e d hd he S s href Z true t (v.val : ℂ))
-  let d₀ := Module.finrank ℂ (PairModule.compactMultiplicityMap κ (ρ γ.action) (A₁ zeroRay)).range
+  let d₀ := Module.finrank ℂ (GKModule.compactMultiplicityMap κ (ρ γ.action) (A₁ zeroRay)).range
   let U₀ (v : Ray) :
-      (PairModule.compactMultiplicityMap κ (ρ γ.action) (A₁ zeroRay)).range ≃ₗ[ℂ]
-        (PairModule.compactMultiplicityMap κ (ρ γ.action) (A₁ v)).range :=
+      (GKModule.compactMultiplicityMap κ (ρ γ.action) (A₁ zeroRay)).range ≃ₗ[ℂ]
+        (GKModule.compactMultiplicityMap κ (ρ γ.action) (A₁ v)).range :=
     AlgebraicKnappSteinFamily.compactMultiplicity_rangeEquiv_of_compact_conjugation κ (ρ γ.action)
       (A₁ zeroRay) (A₁ v) (eI v) (fI v) (hI v)
   let V₀ (v : Ray) :
       IntertwiningMap (ρ γ.action) (ρ (Q v).coaction) ≃ₗ[ℂ]
-        (PairModule.compactMultiplicityMap κ (ρ γ.action) (A₁ zeroRay)).range := by
+        (GKModule.compactMultiplicityMap κ (ρ γ.action) (A₁ zeroRay)).range := by
     letI : IsSemisimpleRepresentation (ρ (Std v none).coaction) :=
       originalCompactRealPointRepresentation_semisimple rank (Std v none).coaction
     exact (F.selected_detectingMultiplicityEquiv_of_adjacent v κ (ρ γ.action) none N Option.some
@@ -212,7 +212,7 @@ theorem plateauTrivialLine_signs_of_adjacent_injective
     letI := (Q zeroRay).coaction
     letI := hfin γ.dim γ.action γ.simple
     exact Module.Finite.equiv (restrictionHomEquiv κ hκ γ.action (Q zeroRay).coaction)
-  letI : FiniteDimensional ℂ (PairModule.compactMultiplicityMap κ (ρ γ.action) (A₁ zeroRay)).range :=
+  letI : FiniteDimensional ℂ (GKModule.compactMultiplicityMap κ (ρ γ.action) (A₁ zeroRay)).range :=
     Module.Finite.equiv (V₀ zeroRay)
   have hdim (v : Ray) : FiniteDimensional ℂ (γ.isotypic (Q v).coaction) ∧
       Module.finrank ℂ (γ.isotypic (Q v).coaction) = d₀ * γ.dim :=

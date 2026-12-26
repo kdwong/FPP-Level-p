@@ -10,7 +10,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 open ClassicalFPP.RationalInduction ClassicalFPP.LieCochain
 open scoped TensorProduct
 
@@ -55,10 +55,10 @@ private theorem oppositeTangent_le_comap :
 
 local notation "hHN" => Q.oppositeTangent_le_comap hC hB
 
-variable [EnoughProjectives (PairModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC))]
+variable [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))]
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  (Y : PairModule.{u} (Q.compactOppositeParabolicPair hC hB))
+  (Y : GKModule.{u} (Q.compactOppositeParabolicPair hC hB))
 
 local notation "Ind" => lieInductionFunctor (J) (M) (O) (hM) (hj) (ij) (dM)
 local notation "R" => relativePairProjectiveResolutionArbitrary (H) (O) (HPair)
@@ -143,8 +143,8 @@ variable {ι κ : Type u} [DecidableEq ι] [DecidableEq κ]
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
-  (T : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
-  (Z : PairModule.{u} Q.leviPair)
+  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (Z : GKModule.{u} Q.leviPair)
 
 local notation "CY" => Q.compactOppositeMultiplicityCoefficient hC hB T Z
 local notation "d" => Q.compactBottomLayer_compactHomIsoDerivedCoinvariant hC hB
@@ -193,4 +193,3 @@ theorem compactBottomLayer_compactHomIsoNilradicalHomology_shapiro (n : ℕ) :
 end Multiplicities
 
 end ClassicalFPP.ProperThetaStableParabolic
-

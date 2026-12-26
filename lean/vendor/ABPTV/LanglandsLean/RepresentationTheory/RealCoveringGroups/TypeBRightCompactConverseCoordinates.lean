@@ -1,0 +1,401 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBRightCompactNormalizer
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBCoveredPlaneDoubleBracket
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBCoveredHalfTurnAnticommutation
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeATwoRowRepresentation
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteTensorRankTwo
+/-! # The converse infinitesimal action on the right compact cover
+
+For $i,j\in J$, put $A_{ij}=E_{ij}-E_{ji}$. An antisymmetric family
+$T_{ij}$ satisfying the same four-term bracket identity has a unique
+extension to the real orthogonal Lie algebra, given by
+$D(X)=\frac12\sum_{i,j}X_{ij}T_{ij}$.
+
+For the converse representation, the intended family is
+$T_{ij}=a_{ij}(s_{ij}-1/2)$, where $a_{ij}$ is the actual represented
+half-turn on the inducing factor and $s_{ij}$ is the coordinate
+transposition on the two-row factor. The diagonal terms are zero. -/
+noncomputable section
+open CliffordAlgebra LieAlgebra Matrix Module Representation
+open Langlands.ClassicalAndExceptionalGroups
+open scoped BigOperators TensorProduct
+namespace Langlands.RealCoveringGroups
+
+set_option maxHeartbeats 2500000
+set_option quotPrecheck false
+set_option Elab.async false
+set_option autoImplicit false
+attribute [local instance] LieRing.ofAssociativeRing
+local instance (priority := 100) rightConverseComplexEndAlgebra
+    (U : Type*) [AddCommGroup U] [Module ℂ U] : Algebra ℝ (Module.End ℂ U) :=
+  Algebra.compHom _ Complex.ofRealHom
+section SkewCoordinates
+variable {J W : Type*} [Fintype J] [DecidableEq J] [AddCommGroup W] [Module ℂ W]
+local notation "Mat" => Matrix J J ℝ
+local notation "so" => LieAlgebra.Orthogonal.so J ℝ
+/-- The elementary skew coordinates have the standard four-term bracket. -/
+theorem typeBRightSkewCoordinate_bracket (i j k l : J) :
+    ⁅typeBRightSkewCoordinate i j, typeBRightSkewCoordinate k l⁆ =
+      (if j = k then typeBRightSkewCoordinate i l else 0) -
+        (if j = l then typeBRightSkewCoordinate i k else 0) -
+        (if i = k then typeBRightSkewCoordinate j l else 0) +
+        (if i = l then typeBRightSkewCoordinate j k else 0) := by
+  by_cases hjk : j = k <;> by_cases hjl : j = l <;>
+    by_cases hik : i = k <;> by_cases hil : i = l
+  all_goals
+    apply Subtype.ext
+    simp_all [typeBRightSkewCoordinate, Ring.lie_def, mul_sub, sub_mul,
+      mul_add, add_mul, mul_neg, neg_mul, eq_comm] <;> abel
+/-- The actual orthogonal Lie algebra is spanned by its elementary skew
+coordinates; the index set includes both orders of each pair. -/
+theorem typeBRightSkewCoordinate_span :
+    Submodule.span ℝ (Set.range (fun p : J × J ↦ typeBRightSkewCoordinate p.1 p.2)) = ⊤ := by
+  exact skewSubmodule_eq_top_of_coordinateSkew _ fun i j _ ↦ Submodule.subset_span ⟨(i, j), rfl⟩
+
+/-- The real-linear extension of an ordered skew-coordinate prescription. -/
+def typeBRightSkewCoordinateLinearMap (T : J → J → Module.End ℂ W) : so →ₗ[ℝ] Module.End ℂ W where
+  toFun X := (1 / 2 : ℝ) • ∑ i : J, ∑ j : J, (X : Mat) i j • T i j
+  map_add' X Y := by
+    change (1 / 2 : ℝ) • ∑ i : J, ∑ j : J, ((X : Mat) i j + (Y : Mat) i j) • T i j = _
+    simp only [add_smul, Finset.sum_add_distrib, smul_add]
+  map_smul' r X := by
+    change (1 / 2 : ℝ) • ∑ i : J, ∑ j : J, (r * (X : Mat) i j) • T i j = _
+    simp_rw [mul_smul, ← Finset.smul_sum]
+    exact smul_comm (1 / 2 : ℝ) r _
+
+theorem typeBRightSkewCoordinateLinearMap_coordinate
+    (T : J → J → Module.End ℂ W) (hneg : ∀ i j, T j i = -T i j) (i j : J) :
+    typeBRightSkewCoordinateLinearMap T (typeBRightSkewCoordinate i j) = T i j := by
+  change (1 / 2 : ℝ) • ∑ k : J, ∑ l : J,
+    ((Matrix.single i j 1 - Matrix.single j i 1 : Mat) k l) • T k l = T i j
+  simp only [Matrix.sub_apply, sub_smul, Finset.sum_sub_distrib]
+  have hsingle (a b : J) : (∑ k : J, ∑ l : J, (Matrix.single a b 1 : Mat) k l • T k l) = T a b := by
+    simp [Matrix.single, ite_smul, ite_and, eq_comm]
+  rw [hsingle, hsingle, hneg]
+  module
+/-- An antisymmetric operator family satisfying the four-term skew-matrix bracket extends uniquely
+to a real Lie algebra homomorphism on the actual matrix orthogonal Lie algebra. -/
+theorem existsUnique_typeBRightSkewCoordinate_lieHom
+    (T : J → J → Module.End ℂ W) (hneg : ∀ i j, T j i = -T i j)
+    (hbracket : ∀ i j k l, ⁅T i j, T k l⁆ =
+      (if j = k then T i l else 0) - (if j = l then T i k else 0) -
+        (if i = k then T j l else 0) + (if i = l then T j k else 0)) :
+    ∃! D : so →ₗ⁅ℝ⁆ Module.End ℂ W, ∀ i j, D (typeBRightSkewCoordinate i j) = T i j := by
+  let D := typeBRightSkewCoordinateLinearMap T
+  have hD (i j : J) : D (typeBRightSkewCoordinate i j) = T i j :=
+    typeBRightSkewCoordinateLinearMap_coordinate T hneg i j
+  let lhs := (LieModule.toEnd ℝ so so).toLinearMap.compr₂ D
+  let rhs := (LieModule.toEnd ℝ (Module.End ℂ W) (Module.End ℂ W)).toLinearMap.compl₁₂ D D
+  have hEq : lhs = rhs := by
+    have hite (p : Prop) [Decidable p] (X : so) :
+        D (if p then X else 0) = if p then D X else 0 := by
+      by_cases h : p <;> simp only [h, if_true, if_false, map_zero]
+    apply LinearMap.ext_on_range typeBRightSkewCoordinate_span; rintro ⟨i, j⟩
+    apply LinearMap.ext_on_range typeBRightSkewCoordinate_span; rintro ⟨k, l⟩
+    change D ⁅typeBRightSkewCoordinate i j, typeBRightSkewCoordinate k l⁆ =
+      ⁅D (typeBRightSkewCoordinate i j), D (typeBRightSkewCoordinate k l)⁆
+    rw [typeBRightSkewCoordinate_bracket]; simp only [map_add, map_sub, hite, hD]
+    exact (hbracket i j k l).symm
+  let L : so →ₗ⁅ℝ⁆ Module.End ℂ W :=
+    { D with map_lie' := by intro X Y; exact LinearMap.congr_fun₂ hEq X Y }
+  refine ⟨L, hD, fun L' hL' ↦ ?_⟩
+  have hlinear : L'.toLinearMap = L.toLinearMap := by
+    apply LinearMap.ext_on_range typeBRightSkewCoordinate_span; rintro ⟨i, j⟩
+    exact (hL' i j).trans (hD i j).symm
+  exact DFunLike.ext _ _ (fun X ↦ LinearMap.congr_fun hlinear X)
+end SkewCoordinates
+section EvenCliffordCoordinates
+variable {J F : Type*} [Fintype J] [DecidableEq J] [AddCommGroup F] [Module ℂ F] [Module ℝ F]
+  [IsScalarTower ℝ ℂ F]
+local instance rightConverseCoordinateOrder : LinearOrder J :=
+  LinearOrder.lift' (Fintype.equivFin J) (Fintype.equivFin J).injective
+local notation "Q₋" => QuadraticMap.weightedSumSquares ℝ (fun _ : J ↦ (-1 : ℝ))
+local notation "Cl" => CliffordAlgebra Q₋
+local notation "Cl₀" => CliffordAlgebra.even Q₋
+local notation "v" => fun i : J ↦ CliffordAlgebra.ι Q₋ (Pi.basisFun ℝ J i)
+/-- The oriented negative coordinate bivector in the actual even Clifford
+algebra, with its diagonal terms set to zero. -/
+def typeBRightEvenCliffordBivector (i j : J) : Cl₀ := if i = j then 0 else
+    -⟨v i * v j, CliffordAlgebra.ι_mul_ι_mem_evenOdd_zero Q₋ _ _⟩
+
+@[simp] theorem typeBRightEvenCliffordBivector_self (i : J) :
+    typeBRightEvenCliffordBivector i i = 0 := by
+  simp [typeBRightEvenCliffordBivector]
+
+theorem typeBRightEvenCliffordBivector_val {i j : J} (hij : i ≠ j) :
+    (typeBRightEvenCliffordBivector i j : Cl) = -(v i * v j) := by
+  simp [typeBRightEvenCliffordBivector, hij]
+
+theorem typeBRightEvenCliffordBivector_reverse (i j : J) :
+    typeBRightEvenCliffordBivector j i = -typeBRightEvenCliffordBivector i j := by
+  by_cases hij : i = j
+  · subst j; simp
+  · apply Subtype.ext; rw [typeBRightEvenCliffordBivector_val (Ne.symm hij)]
+    change -(v j * v i) = -(typeBRightEvenCliffordBivector i j : Cl)
+    rw [typeBRightEvenCliffordBivector_val hij]
+    exact congrArg (fun x : Cl ↦ -x) (CliffordAlgebra.ι_mul_ι_comm_of_isOrtho
+        (typeDCliffordCoordinate_ortho (-1) j i (Ne.symm hij)))
+
+private theorem rightCoordinateVector_sq (i : J) : v i * v i = -1 := by
+  rw [CliffordAlgebra.ι_sq_scalar, typeDCliffordCoordinate_sq]; simp
+
+theorem typeBRightEvenCliffordBivector_sq {i j : J} (hij : i ≠ j) :
+    typeBRightEvenCliffordBivector i j * typeBRightEvenCliffordBivector i j = -1 := by
+  have hcomm : v j * v i = -(v i * v j) := CliffordAlgebra.ι_mul_ι_comm_of_isOrtho
+      (typeDCliffordCoordinate_ortho (-1) j i (Ne.symm hij))
+  apply Subtype.ext
+  change (typeBRightEvenCliffordBivector i j : Cl) * (typeBRightEvenCliffordBivector i j : Cl) = -1
+  rw [typeBRightEvenCliffordBivector_val hij, neg_mul_neg]
+  calc
+    (v i * v j) * (v i * v j) = v i * (v j * v i) * v j := by noncomm_ring
+    _ = -((v i * v i) * (v j * v j)) := by rw [hcomm]; noncomm_ring
+    _ = -1 := by rw [rightCoordinateVector_sq, rightCoordinateVector_sq]; noncomm_ring
+
+theorem typeBRightEvenCliffordBivector_mul_middle
+    {i j k : J} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
+    typeBRightEvenCliffordBivector i j * typeBRightEvenCliffordBivector j k =
+      typeBRightEvenCliffordBivector i k := by
+  apply Subtype.ext
+  change (typeBRightEvenCliffordBivector i j : Cl) *
+    (typeBRightEvenCliffordBivector j k : Cl) = (typeBRightEvenCliffordBivector i k : Cl)
+  rw [typeBRightEvenCliffordBivector_val hij, typeBRightEvenCliffordBivector_val hjk,
+    typeBRightEvenCliffordBivector_val hik, neg_mul_neg]
+  calc
+    (v i * v j) * (v j * v k) = v i * (v j * v j) * v k := by noncomm_ring
+    _ = -(v i * v k) := by rw [rightCoordinateVector_sq]; noncomm_ring
+
+theorem typeBRightEvenCliffordBivector_commute_disjoint {i j k l : J} (hij : i ≠ j) (hkl : k ≠ l)
+    (hik : i ≠ k) (hil : i ≠ l) (hjk : j ≠ k) (hjl : j ≠ l) :
+    Commute (typeBRightEvenCliffordBivector i j) (typeBRightEvenCliffordBivector k l) := by
+  have h₁ : v j * v k = -(v k * v j) :=
+    CliffordAlgebra.ι_mul_ι_comm_of_isOrtho (typeDCliffordCoordinate_ortho (-1) j k hjk)
+  have h₂ : v i * v k = -(v k * v i) :=
+    CliffordAlgebra.ι_mul_ι_comm_of_isOrtho (typeDCliffordCoordinate_ortho (-1) i k hik)
+  have h₃ : v j * v l = -(v l * v j) :=
+    CliffordAlgebra.ι_mul_ι_comm_of_isOrtho (typeDCliffordCoordinate_ortho (-1) j l hjl)
+  have h₄ : v i * v l = -(v l * v i) :=
+    CliffordAlgebra.ι_mul_ι_comm_of_isOrtho (typeDCliffordCoordinate_ortho (-1) i l hil)
+  show typeBRightEvenCliffordBivector i j * typeBRightEvenCliffordBivector k l =
+    typeBRightEvenCliffordBivector k l * typeBRightEvenCliffordBivector i j
+  apply Subtype.ext
+  change (typeBRightEvenCliffordBivector i j : Cl) * (typeBRightEvenCliffordBivector k l : Cl) =
+    (typeBRightEvenCliffordBivector k l : Cl) * (typeBRightEvenCliffordBivector i j : Cl)
+  rw [typeBRightEvenCliffordBivector_val hij, typeBRightEvenCliffordBivector_val hkl]
+  simp only [neg_mul_neg]
+  calc
+    (v i * v j) * (v k * v l) = v i * (v j * v k) * v l := by noncomm_ring
+    _ = -(v i * (v k * v j) * v l) := by rw [h₁]; noncomm_ring
+    _ = (v k * v i) * v j * v l := by
+      simp only [← mul_assoc]; rw [h₂]
+      noncomm_ring
+    _ = v k * (v i * (v j * v l)) := by noncomm_ring
+    _ = -(v k * (v i * (v l * v j))) := by rw [h₃]; noncomm_ring
+    _ = v k * (v l * v i) * v j := by
+      calc
+        _ = -(v k * ((v i * v l) * v j)) := by noncomm_ring
+        _ = _ := by rw [h₄]; noncomm_ring
+    _ = (v k * v l) * (v i * v j) := by noncomm_ring
+
+theorem typeBRightEvenCliffordBivector_mul_middle_reverse
+    {i j k : J} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
+    typeBRightEvenCliffordBivector j k * typeBRightEvenCliffordBivector i j =
+      -typeBRightEvenCliffordBivector i k := by
+  have h := typeBRightEvenCliffordBivector_mul_middle (Ne.symm hjk) (Ne.symm hik) (Ne.symm hij)
+  rw [typeBRightEvenCliffordBivector_reverse j k, typeBRightEvenCliffordBivector_reverse i j,
+    typeBRightEvenCliffordBivector_reverse i k] at h
+  simpa only [neg_mul_neg] using h
+end EvenCliffordCoordinates
+section TensorBracketAlgebra
+
+private theorem rightConverse_scaled_middle_bracket {B : Type*} [Ring B] (a b c s t u : B)
+    (hab : a * b = c) (hba : b * a = -c) (hat : Commute a t) (hbs : Commute b s)
+    (hp : 1 - s - t + s * t + t * s - u = 0) :
+    ⁅a * (2 * s - 1), b * (2 * t - 1)⁆ = 2 * c * (2 * u - 1) := by
+  have hanti : a * b = -(b * a) := by rw [hab, hba, neg_neg]
+  have hav : Commute a (2 * t - 1) :=
+    ((Commute.ofNat_right a 2).mul_right hat).sub_right (Commute.one_right a)
+  have hbu : Commute b (2 * s - 1) :=
+    ((Commute.ofNat_right b 2).mul_right hbs).sub_right (Commute.one_right b)
+  rw [bracket_of_anticommuting_factors a b _ _ hanti hav hbu, hab]
+  have hpol : (2 * s - 1) * (2 * t - 1) + (2 * t - 1) * (2 * s - 1) = 2 * (2 * u - 1) := by
+    calc
+      _ = 4 * (1 - s - t + s * t + t * s - u) + 2 * (2 * u - 1) := by noncomm_ring
+      _ = _ := by rw [hp]; simp
+  rw [hpol]
+  noncomm_ring
+/-- The three-coordinate alternating sum converts the two anticommuting
+Clifford factors into the first-order compact bracket relation. -/
+theorem typeBRightTensor_middle_bracket_of_alternating_sum
+    {B : Type*} [Ring B] [Algebra ℂ B] (a b c s t u : B) (hab : a * b = c) (hba : b * a = -c)
+    (hat : Commute a t) (hbs : Commute b s)
+    (hp : 1 - s - t + s * t + t * s - u = 0) :
+    ⁅a * (s - (1 / 2 : ℂ) • 1), b * (t - (1 / 2 : ℂ) • 1)⁆ = c * (u - (1 / 2 : ℂ) • 1) := by
+  have hscale (x y : B) : x * (y - (1 / 2 : ℂ) • 1) = (1 / 2 : ℂ) • (x * (2 * y - 1)) := by
+    rw [← Algebra.mul_smul_comm, smul_sub, two_mul, ← two_smul ℂ y, smul_smul,
+      show (1 / 2 : ℂ) * 2 = 1 by norm_num, one_smul]
+  have hscaled := rightConverse_scaled_middle_bracket a b c s t u hab hba hat hbs hp
+  have htwo : (2 : B) * c * (2 * u - 1) = (2 : ℂ) • (c * (2 * u - 1)) := by
+    rw [Algebra.smul_def, map_ofNat, mul_assoc]
+  calc
+    _ = ((1 / 2 : ℂ) * (1 / 2)) • ⁅a * (2 * s - 1), b * (2 * t - 1)⁆ := by
+      rw [hscale, hscale, smul_lie, lie_smul, smul_smul]
+    _ = ((1 / 2 : ℂ) * (1 / 2)) • ((2 : ℂ) • (c * (2 * u - 1))) := by rw [hscaled, htwo]
+    _ = (1 / 2 : ℂ) • (c * (2 * u - 1)) := by rw [smul_smul]; norm_num
+    _ = c * (u - (1 / 2 : ℂ) • 1) := (hscale c u).symm
+/-- Antisymmetry, the shared-middle bracket, and disjoint commutation
+imply the complete skew-coordinate bracket formula. -/
+theorem typeBRightCoordinate_bracket_of_middle_and_disjoint
+    {J B : Type*} [DecidableEq J] [LieRing B]
+    (T : J → J → B) (hzero : ∀ i, T i i = 0) (hneg : ∀ i j, T j i = -T i j)
+    (hmiddle : ∀ i j k, i ≠ j → i ≠ k → j ≠ k → ⁅T i j, T j k⁆ = T i k)
+    (hdisjoint : ∀ i j k l, i ≠ j → k ≠ l → i ≠ k → i ≠ l → j ≠ k → j ≠ l → ⁅T i j, T k l⁆ = 0) :
+    ∀ i j k l, ⁅T i j, T k l⁆ = (if j = k then T i l else 0) - (if j = l then T i k else 0) -
+        (if i = k then T j l else 0) + (if i = l then T j k else 0) := by
+  intro i j k l
+  by_cases hij : i = j
+  · subst j; simp only [hzero, zero_lie]; abel
+  by_cases hkl : k = l
+  · subst l; simp only [hzero, lie_zero]; abel
+  by_cases hjk : j = k <;> by_cases hjl : j = l <;>
+    by_cases hik : i = k <;> by_cases hil : i = l
+  all_goals simp only [hjk, hjl, hik, hil, if_true, if_false]; subst_vars
+  all_goals simp (disch := first | assumption | rfl) only
+    [hzero, if_pos, if_neg, zero_lie, lie_zero, lie_self, sub_self,
+      sub_zero, zero_sub, add_zero, zero_add, neg_zero]
+  all_goals grind only [lie_skew, neg_lie, lie_neg, neg_neg,
+    lie_self, zero_lie, lie_zero, neg_zero]
+end TensorBracketAlgebra
+section TwoRowTensorCoordinates
+variable {J V F : Type*} [Fintype J] [DecidableEq J] [AddCommGroup V] [Module ℂ V] [AddCommGroup F]
+  [Module ℂ F] [Module ℝ F] [IsScalarTower ℝ ℂ F]
+local notation "Q₋" => QuadraticMap.weightedSumSquares ℝ (fun _ : J ↦ (-1 : ℝ))
+local notation "Cl₀" => CliffordAlgebra.even Q₋
+local notation "W" => V ⊗[ℂ] F
+
+theorem rightConverse_tensor_commute (a : Module.End ℂ F) (s : Module.End ℂ V) :
+    Commute (a.lTensor V) (s.rTensor F) := by
+  show a.lTensor V * s.rTensor F = s.rTensor F * a.lTensor V
+  apply TensorProduct.ext'; intro v f
+  simp only [Module.End.mul_apply, LinearMap.lTensor_tmul, LinearMap.rTensor_tmul]
+
+private theorem rightConverse_three_swap_conj
+    {i j k : J} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
+    Equiv.swap i j * Equiv.swap j k * Equiv.swap i j = Equiv.swap i k := by
+  ext x
+  by_cases hxi : x = i <;> by_cases hxj : x = j <;> by_cases hxk : x = k <;>
+    simp_all [Equiv.Perm.mul_apply, Equiv.swap_apply_def, eq_comm]
+/-- Three-coordinate sign exclusion gives the six-term alternating sum
+for two transpositions with a common middle coordinate. -/
+theorem typeBRightTensor_three_coordinate_alternating_sum
+    (σ : Representation ℂ (Equiv.Perm J) V) (hσ : ExcludesTripleSign σ)
+    {i j k : J} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
+    1 - σ (Equiv.swap i j) - σ (Equiv.swap j k) + σ (Equiv.swap i j) * σ (Equiv.swap j k) +
+        σ (Equiv.swap j k) * σ (Equiv.swap i j) - σ (Equiv.swap i k) = 0 := by
+  let s := σ (Equiv.swap i j); let t := σ (Equiv.swap j k)
+  have hs : s * s = 1 := by
+    change σ (Equiv.swap i j) * σ (Equiv.swap i j) = 1; rw [← map_mul, Equiv.swap_mul_self, map_one]
+  have ht : t * t = 1 := by
+    change σ (Equiv.swap j k) * σ (Equiv.swap j k) = 1; rw [← map_mul, Equiv.swap_mul_self, map_one]
+  have hstu : s * t * s = σ (Equiv.swap i k) := by
+    simpa only [s, t, map_mul] using congrArg σ (rightConverse_three_swap_conj hij hik hjk)
+  have htst : t * s * t = σ (Equiv.swap i k) := by
+    have h := congrArg σ (rightConverse_three_swap_conj (Ne.symm hjk) (Ne.symm hik) (Ne.symm hij))
+    simpa only [s, t, Equiv.swap_comm k j, Equiv.swap_comm j i,
+      Equiv.swap_comm k i, map_mul] using h
+  have hbraid : s * t * s = t * s * t := hstu.trans htst.symm
+  have hp : 1 - s - t + s * t + t * s - s * t * s = 0 := by
+    apply (rankTwo_alternating_sum_eq_zero_iff s t hs ht hbraid).mpr; intro v hv hw
+    have hv' : σ (Equiv.swap j i) v = -v := by simpa only [s, Equiv.swap_comm j i] using hv
+    exact hσ (Ne.symm hij) hjk hik hv' hw
+  simpa only [s, t, hstu] using hp
+/-- The converse plane operator on the actual tensor of a permutation
+representation and an even Clifford inducing action. -/
+def typeBRightConverseTensorCoordinate (Φ : Cl₀ →ₐ[ℝ] Module.End ℂ F)
+    (σ : Representation ℂ (Equiv.Perm J) V) (i j : J) : Module.End ℂ W :=
+  (Φ (typeBRightEvenCliffordBivector i j)).lTensor V *
+    ((σ (Equiv.swap i j)).rTensor F - (1 / 2 : ℂ) • 1)
+
+@[simp] theorem typeBRightConverseTensorCoordinate_self (Φ : Cl₀ →ₐ[ℝ] Module.End ℂ F)
+    (σ : Representation ℂ (Equiv.Perm J) V) (i : J) :
+    typeBRightConverseTensorCoordinate Φ σ i i = 0 := by
+  simp [typeBRightConverseTensorCoordinate]
+
+theorem typeBRightConverseTensorCoordinate_reverse (Φ : Cl₀ →ₐ[ℝ] Module.End ℂ F)
+    (σ : Representation ℂ (Equiv.Perm J) V) (i j : J) :
+    typeBRightConverseTensorCoordinate Φ σ j i = -typeBRightConverseTensorCoordinate Φ σ i j := by
+  dsimp only [typeBRightConverseTensorCoordinate]
+  rw [typeBRightEvenCliffordBivector_reverse i j, map_neg, Equiv.swap_comm j i]
+  rw [LinearMap.lTensor_neg]
+  exact neg_mul ((Φ (typeBRightEvenCliffordBivector i j)).lTensor V)
+    ((σ (Equiv.swap i j)).rTensor F - (1 / 2 : ℂ) • 1)
+/-- For every permutation representation excluding the three-coordinate sign, the actual Clifford
+tensor prescription has the shared-middle orthogonal Lie bracket. -/
+theorem typeBRightConverseTensorCoordinate_bracket_middle (Φ : Cl₀ →ₐ[ℝ] Module.End ℂ F)
+    (σ : Representation ℂ (Equiv.Perm J) V) (hσ : ExcludesTripleSign σ)
+    {i j k : J} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
+    ⁅typeBRightConverseTensorCoordinate Φ σ i j, typeBRightConverseTensorCoordinate Φ σ j k⁆ =
+        typeBRightConverseTensorCoordinate Φ σ i k := by
+  let TL := (Module.End.lTensorAlgHom ℂ F V).restrictScalars ℝ
+  let TR := Module.End.rTensorAlgHom ℂ V F
+  have hab := congrArg (TL.comp Φ) (typeBRightEvenCliffordBivector_mul_middle hij hik hjk)
+  have hba := congrArg (TL.comp Φ)
+    (typeBRightEvenCliffordBivector_mul_middle_reverse hij hik hjk)
+  have hp := congrArg TR (typeBRightTensor_three_coordinate_alternating_sum σ hσ hij hik hjk)
+  simp only [map_mul, map_neg, map_one, map_sub, map_add, map_zero] at hab hba hp
+  exact typeBRightTensor_middle_bracket_of_alternating_sum _ _ _ _ _ _ hab hba
+    (rightConverse_tensor_commute _ _) (rightConverse_tensor_commute _ _) hp
+/-- The converse tensor operators commute on disjoint coordinate planes. -/
+theorem typeBRightConverseTensorCoordinate_bracket_disjoint (Φ : Cl₀ →ₐ[ℝ] Module.End ℂ F)
+    (σ : Representation ℂ (Equiv.Perm J) V) {i j k l : J} (hij : i ≠ j) (hkl : k ≠ l)
+    (hik : i ≠ k) (hil : i ≠ l) (hjk : j ≠ k) (hjl : j ≠ l) :
+    ⁅typeBRightConverseTensorCoordinate Φ σ i j,
+      typeBRightConverseTensorCoordinate Φ σ k l⁆ = 0 := by
+  let TL := (Module.End.lTensorAlgHom ℂ F V).restrictScalars ℝ
+  let TR := Module.End.rTensorAlgHom ℂ V F
+  have hAB := (typeBRightEvenCliffordBivector_commute_disjoint
+    hij hkl hik hil hjk hjl).map (TL.comp Φ)
+  have hperm : Commute (Equiv.swap i j) (Equiv.swap k l) := by
+    show Equiv.swap i j * Equiv.swap k l = Equiv.swap k l * Equiv.swap i j
+    ext x
+    by_cases hxi : x = i <;> by_cases hxj : x = j <;>
+      by_cases hxk : x = k <;> by_cases hxl : x = l <;>
+      simp_all [Equiv.Perm.mul_apply, Equiv.swap_apply_def, eq_comm]
+  have hST := (hperm.map σ).map TR; let c : Module.End ℂ W := (1 / 2 : ℂ) • 1
+  have hc (x : Module.End ℂ W) : Commute c x := by
+    change c * x = x * c
+    dsimp only [c]
+    simp only [Algebra.smul_mul_assoc, Algebra.mul_smul_comm, one_mul, mul_one]
+  have hAV := (rightConverse_tensor_commute
+    (Φ (typeBRightEvenCliffordBivector i j)) (σ (Equiv.swap k l))).sub_right (hc _).symm
+  have hUB := (rightConverse_tensor_commute
+    (Φ (typeBRightEvenCliffordBivector k l)) (σ (Equiv.swap i j))).symm.sub_left (hc _)
+  have hUV := (hST.sub_left (hc _)).sub_right (hc _).symm
+  exact sub_eq_zero.mpr ((hAB.mul_right hAV).mul_left (hUB.mul_right hUV)).eq
+/-- Three-coordinate sign exclusion supplies every bracket of the actual
+Clifford tensor prescription, including repeated and reversed pairs. -/
+theorem typeBRightConverseTensorCoordinate_bracket (Φ : Cl₀ →ₐ[ℝ] Module.End ℂ F)
+    (σ : Representation ℂ (Equiv.Perm J) V) (hσ : ExcludesTripleSign σ) :
+    ∀ i j k l, ⁅typeBRightConverseTensorCoordinate Φ σ i j,
+        typeBRightConverseTensorCoordinate Φ σ k l⁆ =
+      (if j = k then typeBRightConverseTensorCoordinate Φ σ i l else 0) -
+        (if j = l then typeBRightConverseTensorCoordinate Φ σ i k else 0) -
+        (if i = k then typeBRightConverseTensorCoordinate Φ σ j l else 0) +
+        (if i = l then typeBRightConverseTensorCoordinate Φ σ j k else 0) := by
+  exact typeBRightCoordinate_bracket_of_middle_and_disjoint (typeBRightConverseTensorCoordinate Φ σ)
+    (typeBRightConverseTensorCoordinate_self Φ σ)
+    (typeBRightConverseTensorCoordinate_reverse Φ σ)
+    (fun i j k hij hik hjk ↦
+      typeBRightConverseTensorCoordinate_bracket_middle Φ σ hσ hij hik hjk)
+    (fun i j k l hij hkl hik hil hjk hjl ↦
+      typeBRightConverseTensorCoordinate_bracket_disjoint Φ σ hij hkl hik hil hjk hjl)
+/-- Every specified two-row module, including the trivial module, satisfies
+the exact three-coordinate condition used in the converse Lie action. -/
+theorem typeBRightTwoRow_excludesTripleSign (n k : ℕ) :
+    ExcludesTripleSign (typeATwoRowFDRep n k).ρ := by
+  cases k with
+  | zero =>
+    intro a b c hab hac hbc v hv _; change v = -v at hv
+    have hz : v = 0 := by linear_combination (1 / 2 : ℂ) * hv
+    exact hz
+  | succ k => exact twoRowDeletionKernel_excludesTripleSign k
+end TwoRowTensorCoordinates
+end Langlands.RealCoveringGroups

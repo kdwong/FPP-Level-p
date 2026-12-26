@@ -40,7 +40,7 @@ local notation "ω" => (originalNativeCompactWeight (n + 1) :
 gives a lowest type of the same original representation. The Cartan
 and parabolic are those of the original signed-content parameter. -/
 theorem original_twisted_lowest_has_ambient_lowest
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HCModule (P) V}
+    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (P) V}
     (I : BottomLayerInput (C) X) (h23 : Theorem23Statement (P))
     (hI : I.weight = ω (fun k ↦ (μ k : ℂ)))
     (ν : Fin (n + 1) → ℤ) (σ : LeviCompactType B) :
@@ -69,7 +69,7 @@ theorem original_twisted_lowest_has_ambient_lowest
 twist, belongs to the same original representation. The absolute sites,
 the signed contents and the original compact norm are all retained. -/
 theorem original_reversed_lowest_and_sites
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HCModule (P) V}
+    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (P) V}
     (I : BottomLayerInput (C) X) (h23 : Theorem23Statement (P))
     (hI : I.weight = ω (fun k ↦ (μ k : ℂ)))
     (π : Equiv.Perm (Fin (n + 1)))
@@ -98,7 +98,7 @@ theorem original_reversed_lowest_and_sites
 representation. Its signs are tested against the original contents;
 the equality of contents supplies the reversed signs. -/
 theorem original_reversed_directional_first_level_indefinite
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HCModule (P) V}
+    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (P) V}
     (I : BottomLayerInput (C) X) (h23 : Theorem23Statement (P))
     (hI : I.weight = ω (fun k ↦ (μ k : ℂ)))
     (hPRV : OriginalRationalTensorOccurrenceStatement n)

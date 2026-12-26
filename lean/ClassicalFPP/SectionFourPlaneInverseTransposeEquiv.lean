@@ -1,3 +1,4 @@
+import SharedGK.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneInverseTranspose
 
 /-! Inverse-transpose invariance of the original plane discrete series. -/
@@ -24,7 +25,7 @@ theorem exists_planeOriginalInverseTransposeEquiv
     {D : Type*} [AddCommGroup D] [Module ℂ D]
     [LieRingModule planeLie D] [LieModule ℂ planeLie D]
     (ρ : Representation ℂ planeOriginalPlaneCompact D)
-    (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+    (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       planeOriginalPlaneCompact.subtype ρ
       ((planeUntwistedAction (D := D)).comp
         (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
@@ -63,12 +64,12 @@ theorem exists_planeOriginalInverseTransposeEquiv
     change l (planeInverseTransposeLieEquiv (planeTracelessProjection X)) v =
       l (planeTracelessProjection (negativeTransposeLieEquiv 2 X)) v
     rw [planeTracelessProjection_inverseTranspose]
-  have hHC : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+  have hHC : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       planeOriginalPlaneCompact.subtype ρ
       ((planeUntwistedAction (D := D)).comp
         (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom) := by
     rw [hnew]
-    exact planeOriginalHarishChandra_contragredient ρ σ h
+    exact planeOriginalCompactCompatibility_contragredient ρ σ h
   have hsimple : IsSimpleModule (jointActionAlgebra ρ
       ((planeUntwistedAction (D := D)).comp
         (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom)) D := by

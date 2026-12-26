@@ -1,0 +1,16 @@
+import ClassicalFPP.SectionFourMixedStageAdmissible
+import ClassicalFPP.SectionFourPlaneTensorAdmissible
+import ClassicalFPP.SectionFourFlagCompactComparison
+import ClassicalFPP.SplitFlagOperatorExtension
+import ClassicalFPP.SplitFlagInductionInStages
+import ClassicalFPP.SectionFourRankOneImages
+import ClassicalFPP.SectionFourRankOneOrdinaryOperator
+import ClassicalFPP.SectionFourChosenLongImage
+import ClassicalFPP.SectionFourTrivialQuotientExample
+import ClassicalFPP.SectionFourProposition410Proof
+import ClassicalFPP.SectionFourProposition45LineSetup
+import ClassicalFPP.SectionFourProposition45PlaneInputs
+
+/-! Decomposition, normalized operators and image criteria for Propositions
+4.5 and 4.10. The classical inputs and the quotient condition are described in
+`docs/knowledge/section-four-intertwiners.md`. -/

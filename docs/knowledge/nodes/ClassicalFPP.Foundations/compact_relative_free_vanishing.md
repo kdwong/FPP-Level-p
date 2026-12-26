@@ -40,6 +40,7 @@ lean:
   - ClassicalFPP.OppositeInducedRelativeVanishing
   - ClassicalFPP.CompactRelativeFreeHomology
   - ClassicalFPP.LeftCohomologicalVanishing
+  - ClassicalFPP.CompactFiniteHom
   declarations:
   - ClassicalFPP.ProperThetaStableParabolic.compactMixedLieCochain_differential_colinear
   - ClassicalFPP.ProperThetaStableParabolic.compactMixed_cochains_exact_of_free
@@ -55,7 +56,7 @@ lean:
   - ClassicalFPP.ProperThetaStableParabolic.compactRelativeCochains_exact_of_free
   - ClassicalFPP.ProperThetaStableParabolic.compactRelativeCochain_zero_injective_of_free
   - ClassicalFPP.ProperThetaStableParabolic.compactRelativeCohomology_isZero_of_free
-  - ClassicalFPP.PairModule.isZero_of_finiteCompactHom
+  - ClassicalFPP.GKModule.isZero_of_finiteCompactHom
   - ClassicalFPP.ProperThetaStableParabolic.normalizedOppositeCompactMultiplicity_isZero
   - ClassicalFPP.ProperThetaStableParabolic.normalizedOppositeCompactZuckerman_isZero
   - ClassicalFPP.ProperThetaStableParabolic.normalizedOppositeZuckerman_isZero
@@ -98,4 +99,4 @@ where $\Gamma$ denotes algebraic Zuckerman induction from the compact Levi to $K
 
 **Proof.** The compact relative quotient has dimension $2S$, and its dual determinant line is trivial. Choosing a scalar identification of this line gives untwisted duality between relative homology in degree $j$ and relative cohomology in degree $2S-j$ for $j\le 2S$. Freeness gives vanishing when $S<j\le2S$. In degrees $j>2S$, the relative chain term is zero. Apply these assertions to every finite compact multiplicity coefficient and use the Bernstein multiplicity comparison. Finite compact sources detect zero as in the preceding proof. $\square$
 
-**Relation to External Theorem 2.3.** These are prerequisites for comparing the induced Hermitian forms on the actual bottom-layer image. They do not identify the selected irreducible constituent or prove the asserted signature inclusion.
+**Relation to Theorem 2.3.** These are prerequisites for comparing the induced Hermitian forms on the actual bottom-layer image. They do not identify the selected irreducible constituent or prove the asserted signature inclusion.

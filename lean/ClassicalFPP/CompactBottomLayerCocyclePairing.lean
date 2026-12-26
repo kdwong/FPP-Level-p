@@ -9,7 +9,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct ComplexConjugate BigOperators
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -21,8 +21,8 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (Z : PairModule.{u} Q.leviPair)
-  (T : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (Z : GKModule.{u} Q.leviPair)
+  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
   {ι : Type u} [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ B)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
@@ -32,8 +32,8 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   (bZ : Z.InvariantHermitianForm (Q.leviPairConjugation hreal))
   (HA : (Q.oppositeInducedPair (Q.normalizedLevi Z)).InvariantHermitianForm
     (Q.ambientPairConjugation hreal))
-  [EnoughProjectives (PairModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC))]
+  [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))]
 
 local notation "M" => Q.compactLieAtLeviGroup hC
 local notation "HP" => Q.compactLeviTangentPair hC hB
@@ -57,7 +57,7 @@ local instance cocyclePairingRestrictedFinite :
 
 local notation "TD" => finiteDualModule hB (restrictCompact (Q.compactLiePairRestriction hC) T)
 local notation "CY" => Q.compactOppositeMultiplicityCoefficient hC hB T Z
-local notation "UM" => StableSubmodule.asPairModule (Q.oppositeInducedCompactSubmodule hC Z)
+local notation "UM" => StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z)
 local notation "HU" => Q.oppositeInducedCompactHermitianForm hC Z hreal HA
 local notation "γ" => Q.compactLieAtLeviGroupConjugation hC hreal
 local notation "HD" => restrictedHermitianDual (UM) (γ) hB (hM)
@@ -137,7 +137,7 @@ complementary cocycles for every finite compact type and determinant coordinate.
 theorem exists_normalizedBottomLayerCocyclePairing :
     ∃ HA₀ : (Q.oppositeInducedPair (Q.normalizedLevi Z)).InvariantHermitianForm
         (Q.ambientPairConjugation hreal),
-      ∀ (T₀ : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T₀.V]
+      ∀ (T₀ : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T₀.V]
         (φ₀ : (⋀[ℂ]^Q.degree Q.compactOppositeNilradical) ≃ₗ[ℂ] ℂ),
         Q.HasNormalizedBottomLayerCocyclePairing hC hB Z T₀ D hD i₀ h₀ hreal φ₀ bZ HA₀ := by
   obtain ⟨HA₀, hnorm⟩ := Q.exists_normalizedAveragedBottomLayerCoefficientPairing hC hB Z D hD i₀ h₀ hreal bZ
@@ -147,4 +147,3 @@ theorem exists_normalizedBottomLayerCocyclePairing :
     hreal φ₀ bZ HA₀ (hnorm T₀ φ₀)
 
 end ClassicalFPP.ProperThetaStableParabolic
-

@@ -1,4 +1,4 @@
-import ClassicalFPP.OriginalCompactQuotientHighestWeight
+import ClassicalFPP.ExternalBottomLayer
 import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 
 noncomputable section

@@ -1,6 +1,5 @@
 import ClassicalFPP.SectionFourPlaneOriginalSource
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupAdjointCubic
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedGroupAdjoint
+import ClassicalFPP.RealMatrixAdjoint
 
 /-! Compact covariance in the original defining matrix coordinates. -/
 
@@ -27,19 +26,8 @@ theorem planeCompactGeneralLinear_complexifiedAdjoint
     generalLinearMatrixLieEquiv
         (complexifiedGroupAdjoint (I := Iₘ) planeCompactGeneralLinear g Z) =
       planeCompactMatrix g * generalLinearMatrixLieEquiv Z * (planeCompactMatrix g).transpose := by
-  have hm (A B : MR) : realMatrixLieInclusion (A * B) =
-      realMatrixLieInclusion A * realMatrixLieInclusion B :=
-    map_mul ((Algebra.ofId ℝ ℂ).mapMatrix) A B
-  have hg : realMatrixLieInclusion (planeCompactGeneralLinear g).val = planeCompactMatrix g := rfl
-  have hi : realMatrixLieInclusion ((planeCompactGeneralLinear g)⁻¹).val =
-      (planeCompactMatrix g).transpose := by ext i j; rfl
-  induction Z using TensorProduct.induction_on with
-  | zero => simp
-  | add Z Z' hZ hZ' => simp only [map_add, Matrix.mul_add, Matrix.add_mul, hZ, hZ']
-  | tmul z X =>
-    rw [complexifiedGroupAdjoint_tmul, generalLinearMatrixLieEquiv_tmul,
-      unitsLieAlgebraEquiv_lieAdjoint, generalLinearMatrixLieEquiv_tmul, hm, hm, hg, hi]
-    simp only [Matrix.mul_smul, Matrix.smul_mul]
+  rw [generalLinearMatrixLieEquiv_complexifiedAdjoint]
+  rfl
 
 variable {S : Type*} [AddCommGroup S] [Module ℂ S]
 

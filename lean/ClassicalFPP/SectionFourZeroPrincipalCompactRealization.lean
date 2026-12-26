@@ -45,10 +45,10 @@ private theorem compactPointHom_injective_generic
 private theorem exists_parameterSmoothCompactEquiv
     {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+    {P : PairCoordinates A g} {L : PairCoordinates B l}
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule.{0} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
     {K₀ C E H : Type} [Group K₀] [Group C] [TopologicalSpace K₀]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [ChartedSpace H K₀]
     (I : ModelWithCorners ℝ E H) (i : C →* K₀)
@@ -204,10 +204,10 @@ set_option maxHeartbeats 650000 in
 /-- Evaluation on compact translates identifies the actual minimal
 ordinary induction with the compact sections for its finite sign Cartan. -/
 theorem zeroPrincipal_exists_compactRealization
-    (Z : PairModule.{0} (zeroSignCartanPair n)) (ν : Module.Dual ℂ (Fin n → ℂ)) :
+    (Z : GKModule.{0} (zeroSignCartanPair n)) (ν : Module.Dual ℂ (Fin n → ℂ)) :
     let N : OrdinaryInduction.ZeroFinePrincipalData n (zeroSignCartanPair n) :=
       originalZeroFinePrincipalData n
-    let S : PairModule.{0} (P₀).algebraicPair := N.principal Z ν
+    let S : GKModule.{0} (P₀).pairCoordinates := N.principal Z ν
     let π : Representation ℂ K S.V := (pointRepresentation S.coaction).comp κ
     let σ : Representation ℂ C Z.V := pointRepresentation Z.coaction
     let W := smoothLocallyFinitePart IK (coind (zeroSignCompactRealInclusion n) σ)
@@ -246,7 +246,7 @@ theorem zeroPrincipal_exists_compactRealization
   have comparison := exists_parameterSmoothCompactEquiv
     («A» := (A : Type)) («B» := (B : Type))
     (g := ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) (l := Fin 0 → ℂ)
-    (P := (P₀).algebraicPair) (L := zeroSignCartanPair n) I (P₀).preservesBracket χ Z
+    (P := (P₀).pairCoordinates) (L := zeroSignCartanPair n) I (P₀).preservesBracket χ Z
     (K₀ := K) («C» := C) (E := Fin (realPointsDimension X) → ℝ) (H := Fin (realPointsDimension X) → ℝ)
     IK (zeroSignCompactRealInclusion n) κ (MonoidHom.id C) (zeroSignCompactRealInclusion_evaluation n)
     hκ hC hSmooth (N.split.compact_trivial ν) hF hRat

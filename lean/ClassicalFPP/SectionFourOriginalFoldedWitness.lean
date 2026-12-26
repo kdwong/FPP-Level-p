@@ -32,7 +32,7 @@ variable (C : BottomLayerCartan (originalNativeCompactWeightData (n + 1))
 local notation "κ" => originalCommonDeterminantWeight (n + 1) μ hμ hc C
 
 variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  {X : HCModule (originalSymplecticCartanPair (n + 1)) V}
+  {X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V}
 
 /-- The folded coordinates of any ambient weight variation on the
 nonzero-content axes, with the original Levi and its parabolic fixed. -/

@@ -13,7 +13,7 @@ variable {C ι g V M : Type*} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  (P : AlgebraicPair C g) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (P : PairCoordinates C g) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ g
 local notation "ℛ" => (CompactHecke.algebra D : Type _)
@@ -103,4 +103,3 @@ theorem rightEvaluation_rightEnveloping
   exact weakRightEvaluation_rightEnveloping D hD hfin P hP ρ evalCompact u b x
 
 end ClassicalFPP.PairHecke
-

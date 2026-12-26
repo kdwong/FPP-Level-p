@@ -1,5 +1,5 @@
 import ClassicalFPP.RationalSmoothLocallyFinite
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteDifferential
+import ClassicalFPP.RetainedSmoothLocallyFiniteDifferential
 
 /-! Differentiation of rational compact representations at real points. -/
 

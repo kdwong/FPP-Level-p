@@ -78,7 +78,7 @@ type is supplied by 2.3 itself. The common determinant character on all
 positive-content factors is constructed and its unitarity is proved. -/
 theorem original_directional_first_level_indefinite
     (C : BottomLayerCartan (D) (Q))
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HCModule (P) V}
+    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (P) V}
     (I : BottomLayerInput C X) (h23 : Theorem23Statement (P))
     (hPRV : OriginalRationalTensorOccurrenceStatement n)
     (hI : I.weight = ω (fun k ↦ (μ k : ℂ)))

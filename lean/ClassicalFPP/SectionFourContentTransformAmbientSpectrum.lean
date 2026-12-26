@@ -24,7 +24,7 @@ variable (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (F : ℝ → ℝ)
   (hmono : Monotone F) (hodd : ∀ x, F (-x) = -F x)
   (hs : F ∘ signedContent μ ≠ 0)
   {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair n) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
   (I : BottomLayerInput (contentTransformBottomLayerCartan n μ hμ F hmono hodd hs) X)
   (h23 : Theorem23Statement (originalSymplecticCartanPair n))
 local notation "Q" => contentTransformParabolic n μ hμ F hmono hodd hs

@@ -11,7 +11,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory Langlands.RealCoveringGroups
-open ClassicalFPP.LieCochain ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open ClassicalFPP.LieCochain ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate BigOperators
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -66,7 +66,7 @@ variable {ι : Type u} [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ B)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : B))
-  (Y : PairModule.{u} (Q.compactLieAtLeviGroup hC))
+  (Y : GKModule.{u} (Q.compactLieAtLeviGroup hC))
   (ε : Module.Dual ℂ
     (⋀[ℂ]^(Module.finrank ℂ (P.k ⧸ LieSubalgebra.toSubmodule (Q.compactLeviTangent hC)))
       (P.k ⧸ LieSubalgebra.toSubmodule (Q.compactLeviTangent hC))) ≃ₗ[ℂ] ℂ)
@@ -219,7 +219,7 @@ theorem compactLeviOppositeContraction_relative_apply
 the normalized coefficient pairing, including indefinite inducing forms. -/
 theorem compactLeviOppositeContraction_relative_coefficient
     (φ : (⋀[ℂ]^Q.degree Q.compactOppositeNilradical) ≃ₗ[ℂ] ℂ)
-    (hreal : P.AdjointDefinedOverReal) (Z : PairModule.{u} Q.leviPair)
+    (hreal : P.AdjointDefinedOverReal) (Z : GKModule.{u} Q.leviPair)
     (b : Z.InvariantHermitianForm (Q.leviPairConjugation hreal))
     (x : ⋀[ℂ]^Q.degree (N)) (y : Fin Q.degree → N) (v w : Z.V) :
     determinantChainContraction (Module.finrank ℂ (W)) Q.degree Q.degree
@@ -262,13 +262,13 @@ theorem compactLeviUntwistedDualityCyclesMap_nilradical_sum
 
 section BottomLayer
 
-variable (T : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
-  (Z : PairModule.{u} Q.leviPair)
-  [EnoughProjectives (PairModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC))]
+variable (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (Z : GKModule.{u} Q.leviPair)
+  [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))]
   (ℓ : WithConv (B →ₗ[ℂ] ℂ)) (hℓ : CompactHecke.IsLeftIntegral ℓ) (hℓ₁ : ℓ (1 : B) = 1)
-  (Y₀ : PairModule.{u} (Q.compactLieAtLeviGroup hC))
-  (bX : StableSubmodule.asPairModule (Q.oppositeInducedCompactSubmodule hC Z) ⟶ Y₀)
+  (Y₀ : GKModule.{u} (Q.compactLieAtLeviGroup hC))
+  (bX : StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z) ⟶ Y₀)
 
 local instance contractionRestrictedFinite :
     FiniteDimensional ℂ (restrictCompact (Q.compactLiePairRestriction hC) T).V :=
@@ -277,7 +277,7 @@ local instance contractionRestrictedFinite :
 local notation "TD" => finiteDualModule hB (restrictCompact (Q.compactLiePairRestriction hC) T)
 local notation "VZ" => Q.compactOppositeLeviCoefficient hC hB Z
 local notation "CY" => Q.compactOppositeMultiplicityCoefficient hC hB T Z
-local notation "UM" => StableSubmodule.asPairModule (Q.oppositeInducedCompactSubmodule hC Z)
+local notation "UM" => StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z)
 local notation "I" => Q.compactOppositeInducedPair hC Z hB
 
 private def contractionBottomLayerRealization : (I) ≅ (UM) :=

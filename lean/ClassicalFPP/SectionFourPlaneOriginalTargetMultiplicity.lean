@@ -1,3 +1,4 @@
+import SharedGK.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneOriginalSourceMultiplicity
 import ClassicalFPP.SectionFourPlaneTargetDifferential
 
@@ -34,7 +35,7 @@ variable {V D : Type*} [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V]
   [LieModule.IsIrreducible ℂ compactLie V]
   [AddCommGroup D] [Module ℂ D] [LieRingModule planeLie D] [LieModule ℂ planeLie D]
   (ρ : Representation ℂ O₂ D) (η : Representation ℂ planeCompactGroup V)
-  (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ) (O₂).subtype ρ
+  (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ) (O₂).subtype ρ
     ((planeUntwistedAction (D := D)).comp
       (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
   (hη : IsSmoothFiniteRepresentation (I := Iₖ) inferInstance η)
@@ -102,7 +103,7 @@ variable {U D : Type*} [AddCommGroup U] [Module ℂ U] [Module.Finite ℂ U]
   [LieRingModule compactLie U] [LieModule ℂ compactLie U]
   [AddCommGroup D] [Module ℂ D] [LieRingModule planeLie D] [LieModule ℂ planeLie D]
   (ρ : Representation ℂ O₂ D)
-  (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ) (O₂).subtype ρ
+  (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ) (O₂).subtype ρ
     ((planeUntwistedAction (D := D)).comp
       (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
   (τ : Representation ℂ planeCompactGroup U)

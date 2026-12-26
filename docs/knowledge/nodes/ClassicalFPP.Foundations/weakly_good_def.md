@@ -22,8 +22,8 @@ lean:
   - ClassicalFPP.ProperThetaStableParabolic
   - ClassicalFPP.ProperThetaStableParabolic.determinantCharacter_groupLike
   - ClassicalFPP.ProperThetaStableParabolic.IsCohomologicallyInduced
-  - ClassicalFPP.HCModule.HasProperGoodRangeRealization.weaklyGood
-  - ClassicalFPP.HCModule.HasProperWeaklyGoodRangeRealization
+  - ClassicalFPP.HarishChandraAction.HasProperGoodRangeRealization.weaklyGood
+  - ClassicalFPP.HarishChandraAction.HasProperWeaklyGoodRangeRealization
 verification:
   definition: accepted
   proof: not_applicable

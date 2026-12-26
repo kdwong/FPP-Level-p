@@ -50,20 +50,20 @@ local notation "p₁" => LieSubalgebra.comap Q.l.incl d₁
 
 /-- Both quotient maps are carried by the same change of flag. -/
 def QuarterTurnQuotients (F : OrdinaryFlagConjugacy J)
-    (Z : PairModule.{0} J.leviPair) (γ : PairModule.{0} J.cartanPair)
+    (Z : GKModule.{0} J.leviPair) (γ : GKModule.{0} J.cartanPair)
     (ν : Module.Dual ℂ G.splitSpace)
     : Prop :=
-  ∀ ⦃X : PairModule.{0} P.algebraicPair⦄ ⦃Y : PairModule.{0} Q.leviPair⦄
+  ∀ ⦃X : GKModule.{0} P.pairCoordinates⦄ ⦃Y : GKModule.{0} Q.leviPair⦄
     (q₀ : J.data.ordinaryFrom Z ν ⟶ X) (q₁ : J.data.innerPrincipal γ ν ⟶ Y),
-    Function.Surjective (PairModule.linearMap q₀) →
-    Function.Surjective (PairModule.linearMap q₁) →
+    Function.Surjective (GKModule.linearMap q₀) →
+    Function.Surjective (GKModule.linearMap q₁) →
     ∃ (E₀ : J.data.ordinaryFrom Z ν ≅ F.geometry.data.ordinaryFrom Z (F.parameter ν))
       (E₁ : J.data.innerPrincipal γ ν ≅ F.geometry.data.innerPrincipal γ (F.parameter ν))
       (Q₀ : F.geometry.data.ordinaryFrom Z (F.parameter ν) ⟶ X)
       (Q₁ : F.geometry.data.innerPrincipal γ (F.parameter ν) ⟶ Y),
       E₀.hom ≫ Q₀ = q₀ ∧ E₁.hom ≫ Q₁ = q₁ ∧
-        Function.Surjective (PairModule.linearMap Q₀) ∧
-        Function.Surjective (PairModule.linearMap Q₁)
+        Function.Surjective (GKModule.linearMap Q₀) ∧
+        Function.Surjective (GKModule.linearMap Q₁)
 
 private theorem commute_image_inverse {U V : Type} [Group U] [Group V]
     (f : U →* V) (u : U) (v : V) (h : Commute (f u) v) : Commute (f u⁻¹) v := by
@@ -79,14 +79,14 @@ private theorem commute_coordinate_inverse {A R : Type}
 
 set_option maxHeartbeats 900000 in
 private theorem quarterTurn_quotients_of_conjugacy
-    (Z : PairModule.{0} J.leviPair) (γ : PairModule.{0} J.cartanPair)
+    (Z : GKModule.{0} J.leviPair) (γ : GKModule.{0} J.cartanPair)
     (ν : Module.Dual ℂ G.splitSpace)
     (k₀ : WithConv ((ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ)) (k₁ : WithConv (B →ₐ[ℂ] ℂ))
     (hk₀ : Commute (toConv ((Algebra.ofId ℂ O).comp k₀.ofConv))
       (toConv (outer).parabolicData.compact.coordinate.toAlgHom))
     (hk₁ : Commute (toConv ((Algebra.ofId ℂ T).comp k₁.ofConv))
       (toConv (inner).parabolicData.compact.coordinate.toAlgHom))
-    (ha₀ : ∀ x : d₁, atPoint k₀⁻¹.ofConv P.algebraicPair.adjoint (x : g) = (F.outerChange x : g))
+    (ha₀ : ∀ x : d₁, atPoint k₀⁻¹.ofConv P.pairCoordinates.adjoint (x : g) = (F.outerChange x : g))
     (ha₁ : ∀ x : p₁, atPoint k₁⁻¹.ofConv Q.leviPair.adjoint (x : Q.l) = (F.innerChange x : Q.l))
     (U : Z.V ≃ₗ[ℂ] Z.V)
     (hUZ : Z.coact.comp U.toLinearMap = (U.toLinearMap.rTensor O).comp Z.coact)
@@ -359,7 +359,7 @@ private theorem quarterTurn_fine_adjoint (hQ : (Q).l.map (e).toLieHom = (Q).l)
   refine (atPoint_natural q.ofConv (Q).l.incl.toLinearMap (Q).levi_adjoint z).symm.trans ?_
   change atPoint q.ofConv (Q).ambientPair.adjoint z.val = e z.val
   rw [(Q).ambient_atPoint_restriction, hq]
-  exact (atPointLieEquiv_apply (k).ofConv (P).algebraicPair.adjoint (P).preservesBracket z.val).symm
+  exact (atPointLieEquiv_apply (k).ofConv (P).pairCoordinates.adjoint (P).preservesBracket z.val).symm
 
 private theorem quarterTurn_cartan_tangent
     (out : FixedInducingCompact J.data.outer.parabolicData.compact (e))
@@ -374,8 +374,8 @@ private theorem quarterTurn_cartan_tangent
 
 private theorem restriction_coordinate_tangent {C D L : Type*}
     [CommRing C] [HopfAlgebra ℂ C] [CommRing D] [HopfAlgebra ℂ D]
-    [LieRing L] [LieAlgebra ℂ L] {K : AlgebraicPair C L} {R : AlgebraicPair D L}
-    (r : AlgebraicPair.CompactRestriction K R) :
+    [LieRing L] [LieAlgebra ℂ L] {K : PairCoordinates C L} {R : PairCoordinates D L}
+    (r : PairCoordinates.CompactRestriction K R) :
     coordinateTangentMap r.coordinate = r.tangent := by
   apply LieHom.ext
   intro t
@@ -384,8 +384,8 @@ private theorem restriction_coordinate_tangent {C D L : Type*}
 
 private theorem restriction_adjoint_of_point {C D V : Type*}
     [CommRing C] [HopfAlgebra ℂ C] [CommRing D] [HopfAlgebra ℂ D]
-    [LieRing V] [LieAlgebra ℂ V] {K : AlgebraicPair C V} {L : AlgebraicPair D V}
-    (r : AlgebraicPair.CompactRestriction K L) (a : V ≃ₗ⁅ℂ⁆ V)
+    [LieRing V] [LieAlgebra ℂ V] {K : PairCoordinates C V} {L : PairCoordinates D V}
+    (r : PairCoordinates.CompactRestriction K L) (a : V ≃ₗ⁅ℂ⁆ V)
     (q : WithConv (C →ₐ[ℂ] ℂ))
     (hq : Commute (WithConv.toConv ((Algebra.ofId ℂ D).comp q.ofConv))
       (WithConv.toConv r.coordinate.toAlgHom))
@@ -433,7 +433,7 @@ def centralOrdinaryQuarterTurns_flagConjugacy
       have ht := DFunLike.congr_fun (restriction_coordinate_tangent (Q).compactPairRestriction) D
       exact (DFunLike.congr_fun (Q).levi_inclusion D).trans
         ((DFunLike.congr_fun (Q).ambient_inclusion D).trans (congrArg (P).inclusion ht.symm))
-    have htan := compactSquare_transport_inclusion (P).algebraicPair (Q).leviPair
+    have htan := compactSquare_transport_inclusion (P).pairCoordinates (Q).leviPair
       (Q).restriction (Q).l.incl hi J.data.outer.parabolicData.compact
       J.data.inner.parabolicData.compact J.data.cartan.compact.coordinate J.compact_maps.symm t
     exact Subtype.ext ((congrArg (e) htan).trans ((out.inclusion _).trans htan.symm))
@@ -801,7 +801,7 @@ theorem centralOrdinaryQuarterTurns_plane (hL : (G).levi.map (e).toLieHom = (G).
 
 private theorem quarterTurn_coefficient_equiv
     (hL : (G).levi.map (e).toLieHom = (G).levi)
-    (Z : PairModule.{0} J.leviPair)
+    (Z : GKModule.{0} J.leviPair)
     (S : Finset (centralOrdinaryLineIndices (n := n) s))
     (R : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ ↦ 2)
       (OrdinaryInduction.LinearLeviCoordinates.plane (Fib) L C) (C).compact
@@ -834,12 +834,12 @@ set_option maxHeartbeats 1200000 in
 ordinary and fine principal series at one and the same parameter. -/
 theorem centralOrdinaryQuarterTurns_prescribed
     (hJ : (I).SameCompactRestrictions J)
-    (Z : PairModule.{0} J.leviPair)
+    (Z : GKModule.{0} J.leviPair)
     (S : Finset (centralOrdinaryLineIndices (n := n) s))
     (R : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ ↦ 2)
       (OrdinaryInduction.LinearLeviCoordinates.plane (Fib) L C) (C).compact
       (centralOrdinarySubsetSign s hs S))
-    (γ : PairModule.{0} J.cartanPair) (ν : Module.Dual ℂ (G).splitSpace)
+    (γ : GKModule.{0} J.cartanPair) (ν : Module.Dual ℂ (G).splitSpace)
     (hγ : OrdinaryInduction.IsFineAt γ ((G).lambda - (G).rhoU))
     (hzero : ∀ H : (G).splitSpace, ((G).lambda - (G).rhoU) H.val = 0) :
     let F := centralOrdinaryQuarterTurns_flagConjugacy hs hpos μ hμ hlen hform J x hx hJ

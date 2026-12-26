@@ -54,7 +54,7 @@ private theorem coefficient_localUnit_mul (a : C) (f : ℛ) :
         ((Bialgebra.counitAlgHom ℂ C).map_mul a y))
   simpa only [smul_mul_assoc, one_mul] using h
 
-variable (P : AlgebraicPair C g) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+variable (P : PairCoordinates C g) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "𝕌" => UniversalEnvelopingAlgebra ℂ g
 local notation "ρ" => EnvelopingCoaction.algebraMap P.adjoint hP
@@ -132,4 +132,3 @@ theorem exists_left_localUnit (x : L) :
   exact (map_mul q (θ (1 ⊗ₜ[ℂ] e t)) z).symm.trans (congrArg (fun x : H ↦ q x) (hs t ht))
 
 end ClassicalFPP.PairHecke
-

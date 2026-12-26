@@ -36,7 +36,7 @@ local notation "g" => ℂ ⊗[ℝ] g₀
 /-- A linear variation of the inducing differential gives an affine Lie action in the common compact realization. -/
 theorem splitAffineFamily_of_parameterDifferential
     (w : Fin n → ℝ) {J : Type} [Fintype J] (grades : J → ℝ)
-    (Z : PairModule.{0} (lemma47SplitLeviPair w))
+    (Z : GKModule.{0} (lemma47SplitLeviPair w))
     (t : J → ℂ) (parameters : ℂ → J → ℂ) (h₀ : parameters 0 = t)
     (ζ : Module.Dual ℂ g)
     (hζ : ∀ D : AlgebraicGroupLieAlgebra ℂ A, ζ ((P).inclusion D) = 0)
@@ -45,11 +45,11 @@ theorem splitAffineFamily_of_parameterDifferential
         (lemma47SplitDeterminantParameters w grades t).differential X = v * ζ X.val) :
     let N := lemma47SplitNormalizedData (n := n) w
     let χ := lemma47SplitDeterminantParameters (n := n) w grades
-    HasAffineNormalizedFamily («P» := (P).algebraicPair) («L» := lemma47SplitLeviPair w)
+    HasAffineNormalizedFamily («P» := (P).pairCoordinates) («L» := lemma47SplitLeviPair w)
       N (P).preservesBracket Z (fun v ↦ χ (parameters v)) (χ t) ζ := by
   let N' := lemma47SplitNormalizedData (n := n) w
   let χ' := lemma47SplitDeterminantParameters (n := n) w grades
-  exact affineAction_of_fixedCompactFibre («P» := (P).algebraicPair) («L» := lemma47SplitLeviPair w)
+  exact affineAction_of_fixedCompactFibre («P» := (P).pairCoordinates) («L» := lemma47SplitLeviPair w)
     N' (P).preservesBracket Z (fun v ↦ χ' (parameters v)) (χ' t)
     (congrArg χ' h₀) (by rfl) (fun _ ↦ by rfl)
     (fun _ _ _ c ↦ lemma47SplitParameterEvaluation_bijective w (χ' t) Z c)

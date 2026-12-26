@@ -101,7 +101,7 @@ private theorem centralOrdinary_plane_skew_of_real
 skew-invariant on every projected real tangent. Its compact
 invariance follows at points where the plane forms are invariant. -/
 theorem centralOrdinary_exists_positiveInducingForm
-    (J : SRV.InductionGeometry (G) O T) (Z : PairModule.{0} J.leviPair)
+    (J : SRV.InductionGeometry (G) O T) (Z : GKModule.{0} J.leviPair)
     (S : Finset (centralOrdinaryLineIndices (n := n) s))
     (R : DiscretePlaneTensorRealization Z (fun _ ↦ 2) (plane) (C).compact
       (centralOrdinarySubsetSign s hs S)) :

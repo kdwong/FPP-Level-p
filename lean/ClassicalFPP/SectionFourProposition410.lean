@@ -30,7 +30,7 @@ moving-line sign through equivariance. -/
 theorem plateauTrivialLine_compactDetection {r m R j b : ℕ}
     (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin (r + 1))
     (d : Lemma47SplitBlock R j b → ℝ) (hd : ∀ i, 0 < d i) (he : Function.Injective d)
-    (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : PairModule (originalSymplecticCartanPair m).algebraicPair)
+    (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : GKModule (originalSymplecticCartanPair m).pairCoordinates)
     (δ : CompactType (compactSymplecticCoordinateAlgebra (r + 1))) (η : Fin (r + 1) → ℤ)
     (hδ : (originalNativeCompactWeightData (r + 1)).IsHighestWeight δ
       (originalNativeCompactWeight (r + 1) (fun i ↦ (η i : ℂ))))

@@ -13,14 +13,14 @@ variable {C ι g V : Type*} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  (P : AlgebraicPair C g) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (P : PairCoordinates C g) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "𝕌" => UniversalEnvelopingAlgebra ℂ g
 local notation "ℛ" => (CompactHecke.algebra D : Type _)
 local notation "ℋ" => algebra D hD hfin P hP
 local notation "j" => tensorQuotient D hD hfin P hP
 
-/-- A compact Hecke functional acts on a pair module through its tensor with the enveloping unit. -/
+/-- A compact Hecke functional acts on a joint module through its tensor with the enveloping unit. -/
 def compactInclusion : ℛ →ₙₐ[ℂ] ℋ := by
   let L : ℛ →ₗ[ℂ] ℋ := (j).comp (TensorProduct.mk ℂ 𝕌 ℛ 1)
   exact
@@ -47,4 +47,3 @@ theorem compactCoaction_component (f : ℛ) (v : V) :
   CompactHecke.rationalCoaction_component D hD hfin (a.comp (compactInclusion D hD hfin P hP)) ha f v
 
 end ClassicalFPP.PairHecke
-

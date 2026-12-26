@@ -14,7 +14,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-- Compatible conjugations of the coordinate and Lie algebras of an algebraic real pair. -/
 structure PairConjugation {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing g] [LieAlgebra ℂ g] (P : AlgebraicPair B g) where
+    [LieRing g] [LieAlgebra ℂ g] (P : PairCoordinates B g) where
   coordinate : CoordinateConjugation B
   lie : g ≃ₛₗ[starRingEnd ℂ] g
   involutive : Function.Involutive lie
@@ -24,11 +24,11 @@ structure PairConjugation {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
       atPoint (coordinate.point p).ofConv P.adjoint (lie x)
   inclusion : ∀ D, lie (P.inclusion D) = P.inclusion (coordinate.tangent D)
 
-namespace PairModule
+namespace GKModule
 
 universe b u
 variable {B : Type b} {g : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g} (X : PairModule.{u} P) (γ : PairConjugation P)
+  {P : PairCoordinates B g} (X : GKModule.{u} P) (γ : PairConjugation P)
   (hB : AlgebraicPointsSeparate B)
 
 local notation "Vbar" => ConjugateSpace X.V
@@ -57,50 +57,50 @@ private def conjugateAction : g →ₗ⁅ℂ⁆ Module.End ℂ Vbar where
   rw [(e).symm_apply_apply]
 
 /-- Conjugation of a module for a real algebraic pair. -/
-abbrev conjugateModule : PairModule.{u} P where
+abbrev conjugateModule : GKModule.{u} P where
   V := ModuleCat.of ℂ Vbar
   action := conjugateAction X γ
   coaction := Cbar
-  differential := by
-    intro D
-    apply LinearMap.ext
-    intro z
-    obtain ⟨v, rfl⟩ := (e).surjective z
-    change conjugateAction X γ (P.inclusion D) (e v) =
-      LinearMap.tensorComponent (tangentFunctional B D)
-        (conjugateCoactionMap γ.coordinate X.coaction (e v))
-    rw [conjugateAction_apply, conjugateCoactionMap_component, γ.coordinate.functional_tangent,
-      γ.inclusion]
-    exact congrArg e (LinearMap.congr_fun (X.differential (γ.coordinate.tangent D)) v)
-  covariance := by
-    let _ := Cbar
-    let _ := P.adjoint
-    let _ := tensor ℂ B g Vbar
-    let F := TensorProduct.lift (conjugateAction X γ).toLinearMap
-    refine ⟨⟨F, ?_⟩, rfl⟩
-    apply colinear_of_algebraicPoints hB
-    intro p
-    change ∀ z, F (atPoint p (tensor ℂ B g Vbar) z) = atPoint p Cbar (F z)
-    have he : F.comp (atPoint p (tensor ℂ B g Vbar)) = (atPoint p Cbar).comp F := by
-      apply TensorProduct.ext'
-      intro x z
+  compatible := by
+    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+    · intro D
+      apply LinearMap.ext
+      intro z
       obtain ⟨v, rfl⟩ := (e).surjective z
-      let q : WithConv (B →ₐ[ℂ] ℂ) := toConv p
-      simp only [LinearMap.comp_apply, atPoint_tensor p P.adjoint Cbar, F,
-        TensorProduct.lift.tmul, LieHom.coe_toLinearMap]
-      change conjugateAction X γ (atPoint q.ofConv P.adjoint x) (atPoint q.ofConv Cbar (e v)) =
-        atPoint q.ofConv Cbar (conjugateAction X γ x (e v))
-      rw [conjugateCoaction_atPoint, conjugateAction_apply, γ.adjoint,
-        conjugateAction_apply, conjugateCoaction_atPoint, X.atPoint_action]
-    exact LinearMap.congr_fun he
+      change conjugateAction X γ (P.inclusion D) (e v) =
+        LinearMap.tensorComponent (tangentFunctional B D)
+          (conjugateCoactionMap γ.coordinate X.coaction (e v))
+      rw [conjugateAction_apply, conjugateCoactionMap_component, γ.coordinate.functional_tangent,
+        γ.inclusion]
+      exact congrArg e (LinearMap.congr_fun (X.differential (γ.coordinate.tangent D)) v)
+    · let _ := Cbar
+      let _ := P.adjoint
+      let _ := tensor ℂ B g Vbar
+      let F := TensorProduct.lift (conjugateAction X γ).toLinearMap
+      refine ⟨⟨F, ?_⟩, rfl⟩
+      apply colinear_of_algebraicPoints hB
+      intro p
+      change ∀ z, F (atPoint p (tensor ℂ B g Vbar) z) = atPoint p Cbar (F z)
+      have he : F.comp (atPoint p (tensor ℂ B g Vbar)) = (atPoint p Cbar).comp F := by
+        apply TensorProduct.ext'
+        intro x z
+        obtain ⟨v, rfl⟩ := (e).surjective z
+        let q : WithConv (B →ₐ[ℂ] ℂ) := toConv p
+        simp only [LinearMap.comp_apply, atPoint_tensor p P.adjoint Cbar, F,
+          TensorProduct.lift.tmul, LieHom.coe_toLinearMap]
+        change conjugateAction X γ (atPoint q.ofConv P.adjoint x) (atPoint q.ofConv Cbar (e v)) =
+          atPoint q.ofConv Cbar (conjugateAction X γ x (e v))
+        rw [conjugateCoaction_atPoint, conjugateAction_apply, γ.adjoint,
+          conjugateAction_apply, conjugateCoaction_atPoint, X.atPoint_action]
+      exact LinearMap.congr_fun he
 
 /-- The rational Hermitian dual is the restricted dual of the conjugate module. -/
 def restrictedHermitianDual (hP : EnvelopingCoaction.PreservesBracket P.adjoint) :
-    PairModule.{max b u} P :=
+    GKModule.{max b u} P :=
   restrictedDualModule (conjugateModule X γ hB) hB hP
 
 local notation "E" =>
-  restrictedDualEvaluation (PairModule.coaction (conjugateModule X γ hB)) hB
+  restrictedDualEvaluation (GKModule.coaction (conjugateModule X γ hB)) hB
 
 /-- Evaluation of a rational Hermitian functional as an ordinary conjugate-linear functional. -/
 def restrictedHermitianEvaluation (hP : EnvelopingCoaction.PreservesBracket P.adjoint) :
@@ -190,6 +190,5 @@ theorem restrictedHermitianLift_evaluation (y : Y) (v : X.V) :
 
 end Lift
 
-end PairModule
+end GKModule
 end ClassicalFPP
-

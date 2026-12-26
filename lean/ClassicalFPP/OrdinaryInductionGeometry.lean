@@ -35,8 +35,8 @@ The split projection is the same Killing-orthogonal projection on both
 ordinary parabolics. No representation-theoretic comparison is a field. -/
 structure InductionGeometry (G : CartanGeometry Q D C alpha)
     (O T : Type u) [CommRing O] [HopfAlgebra ℂ O] [CommRing T] [HopfAlgebra ℂ T] where
-  leviPair : AlgebraicPair O G.levi
-  cartanPair : AlgebraicPair T G.cartan
+  leviPair : PairCoordinates O G.levi
+  cartanPair : PairCoordinates T G.cartan
   data : ComparisonData Q leviPair cartanPair G.splitSpace
   ordinaryGrading : G.cartan
   ordinaryGrading_real : ∃ Y : g₀, ordinaryGrading.val = (1 : ℂ) ⊗ₜ[ℝ] Y

@@ -41,9 +41,9 @@ parameter coincide up to permutation on the same actual unitary factor.
 The matrix-coordinate equality is a structural comparison of the full
 Lie equivalences; it is not an assumed infinitesimal-character equality. -/
 theorem originalFactor_selected_parameter_permutation
-    (Z : PairModule (Q).leviPair) (param : Module.Dual ℂ (Q).C.h)
+    (Z : GKModule (Q).leviPair) (param : Module.Dual ℂ (Q).C.h)
     (hZ : (Q).HasLeviInfinitesimalCharacter Z param)
-    (Y : PairModule (P₁)) {W : Type*} [AddCommGroup W] [Module ℂ W]
+    (Y : GKModule (P₁)) {W : Type*} [AddCommGroup W] [Module ℂ W]
     (T : Y.V ⊗[ℂ] W →ₗ[ℂ] Z.V) (hT : Function.Injective T)
     (hLie : ∀ (x : originalRotationLeviLie m (t)) (y : Y.V) (w : W),
       T (Y.action x y ⊗ₜ[ℂ] w) =

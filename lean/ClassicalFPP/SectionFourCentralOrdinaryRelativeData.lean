@@ -33,10 +33,10 @@ private local instance : IsKilling ℂ g :=
 actual Levi projection, and adjoint positive nilradical. -/
 def centralOriginalOrdinaryRelativeData :
     RelativeNormalizedInductionData
-      (originalSymplecticCartanPair n).algebraicPair
+      (originalSymplecticCartanPair n).pairCoordinates
       (centralOriginalOrdinaryLeviPair s hs hpos μ hμ hlen hform) :=
   relativeDataOfProjection
-    (originalSymplecticCartanPair n).algebraicPair
+    (originalSymplecticCartanPair n).pairCoordinates
     (centralOriginalOrdinaryLeviPair s hs hpos μ hμ hlen hform)
     (centralOriginalOrdinaryAmbientPair s hs)
     (centralOriginalOrdinaryCompactPairRestriction s hs)

@@ -40,7 +40,7 @@ lean:
   - ClassicalFPP.CompactLeviRelativeHomologyDuality
   - ClassicalFPP.CompactLeviUntwistedDuality
   - ClassicalFPP.CompactRelativeTangentTrace
-  - ClassicalFPP.FullAlgebraicPairUnimodular
+  - ClassicalFPP.FullPairCoordinatesUnimodular
   - ClassicalFPP.CompactRelativeQuotientTrace
   - ClassicalFPP.ComplementaryHomology
   declarations:
@@ -54,7 +54,7 @@ lean:
   - ClassicalFPP.LieCochain.relativePairCochain_isZero
   - ClassicalFPP.LieCochain.relativePairCochain_finite
   - ClassicalFPP.LieCochain.trace_quotientAdjoint_add
-  - ClassicalFPP.AlgebraicPair.trace_ad_eq_zero_of_normalizedIntegral
+  - ClassicalFPP.PairCoordinates.trace_ad_eq_zero_of_normalizedIntegral
   - ClassicalFPP.LieCochain.trace_quotientAdjoint_eq_zero_of_normalizedIntegral
   - ClassicalFPP.complementaryHomologyIso
   - ClassicalFPP.complementaryHomologyIso_inv_naturality
@@ -117,4 +117,3 @@ For the actual compact Levi of the parabolic, the adjoint action on $\mathfrak k
 8. For an ambient adjoint action of trace zero, choose a rationally equivariant section by normalized averaging. The trace of its projected bracket equals the ambient adjoint trace on lifted vectors, hence the projected bracket has trace zero. Apply the signed identity and the degree bounds to obtain the asserted compact relative duality. For the compact Lie algebra of the Cartan pair, use its adjoint trace vanishing and the dimension formula for the actual compact Levi tangent quotient. $\square$
 
 **Scope.** The compact relative duality gives the comparison on homology in all complementary degrees. If the coefficient has finite compact multiplicities, every relative cochain term is finite-dimensional, since it is the space of equivariant maps from a finite-dimensional exterior power. Compatibility with the full ambient Lie algebra action remains open in general complementary degrees. [Januszewski, §2.2](https://arxiv.org/pdf/1604.04253)
-

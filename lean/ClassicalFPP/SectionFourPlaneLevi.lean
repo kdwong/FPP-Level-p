@@ -121,8 +121,24 @@ theorem planeSymmetricPart_cartan (Y : symmetricTracefree) :
       planeH, Ring.lie_def, Matrix.mul_apply, Matrix.vecMul,
       dotProduct, Fin.sum_univ_succ] <;> ring
 
+/-- The inclusion of traceless matrices splits the projection. -/
+theorem planeTracelessProjection_val (X : planeLie) : planeTracelessProjection X.val = X := by
+  have ht : X.val 0 0 + X.val 1 1 = 0 := by
+    have h : Matrix.trace X.val = 0 := X.property
+    simpa [Matrix.trace, Matrix.diag, Fin.sum_univ_succ] using h
+  have hd : X.val 1 1 = -X.val 0 0 := by linear_combination ht
+  apply Subtype.ext
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [planeTracelessProjection, hd] <;> ring
+
 variable {D : Type*} [AddCommGroup D] [Module ℂ D]
   [LieRingModule planeLie D] [LieModule ℂ planeLie D]
+
+/-- The weight k occurs, and every integral weight of smaller absolute value is absent. -/
+def HasLowestPlaneCircleWeight (k : ℕ) : Prop :=
+  (∃ vp : D, vp ≠ 0 ∧ ⁅planeH, vp⁆ = (k : ℂ) • vp) ∧
+    ∀ (a : ℤ), -(k : ℤ) < a → a < (k : ℤ) →
+      ∀ d : D, ⁅planeH, d⁆ = (a : ℂ) • d → d = 0
 
 /-- The canonical extension with zero infinitesimal central character. -/
 def planeUntwistedAction : Matrix (Fin 2) (Fin 2) ℂ →ₗ⁅ℂ⁆ Module.End ℂ D :=

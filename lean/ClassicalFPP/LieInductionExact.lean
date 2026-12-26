@@ -11,12 +11,12 @@ namespace ClassicalFPP.RationalInduction
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-open PairModule
+open GKModule
 
 universe u
 
 variable {B g : Type u} [CommRing B] [Bialgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp H.incl.toLinearMap)
@@ -84,4 +84,3 @@ theorem restrictLie_preservesInjectiveObjects :
     (lieInductionAdjunction H P Q hP hi hinc hder)
 
 end ClassicalFPP.RationalInduction
-

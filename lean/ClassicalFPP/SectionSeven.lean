@@ -1,0 +1,22 @@
+import ClassicalFPP.SectionSevenComponents
+import ClassicalFPP.SectionSevenEvenSigns
+import ClassicalFPP.SectionSevenExposed
+import ClassicalFPP.SectionSevenExteriorExample
+import ClassicalFPP.SectionSevenGenuineConclusion
+import ClassicalFPP.SectionSevenInducedOrientation
+import ClassicalFPP.SectionSevenLineCoordinates
+import ClassicalFPP.SectionSevenMinimalLowest
+import ClassicalFPP.SectionSevenMovingPlane
+import ClassicalFPP.SectionSevenOddSigns
+import ClassicalFPP.SectionSevenOrientationIntegral
+import ClassicalFPP.SectionSevenPlaneCoordinates
+import ClassicalFPP.SectionSevenSpinRestriction
+import ClassicalFPP.SectionSevenWholePosition
+
+/-!
+# Section 7. Genuine spin representations
+
+The statements for algebraic Harish-Chandra modules are in
+`ClassicalFPP.SectionSeven`. The theorem `genuineSpinConclusion` records the
+remaining representation-theoretic hypotheses of the transfer explicitly.
+-/

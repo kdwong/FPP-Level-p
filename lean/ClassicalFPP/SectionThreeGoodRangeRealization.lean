@@ -21,7 +21,7 @@ variable {A₀ B g₀ V : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
 middle-degree cohomological induction. This is the external range theorem
 used in the paper, not an axiom or a proof of that theorem. -/
 def GoodRangeInductionIrreducibilityStatement (Q : ProperThetaStableParabolic P B) : Prop :=
-  ∀ (Z : PairModule.{u} Q.leviPair) (param : Module.Dual ℂ Q.C.h),
+  ∀ (Z : GKModule.{u} Q.leviPair) (param : Module.Dual ℂ Q.C.h),
     Z.IsHarishChandra → Z.IsIrreducible → Q.HasLeviInfinitesimalCharacter Z param →
       (∀ β, 0 < Q.shiftedPairing param β) →
         (Q.rightCohomologicalInduction Q.degree Z).IsIrreducible
@@ -30,13 +30,13 @@ def GoodRangeInductionIrreducibilityStatement (Q : ProperThetaStableParabolic P 
 Its conclusion needed here is only that the designated module is a
 subquotient of the prescribed middle-degree induction. -/
 structure SelectedCohomologicalDatum (Q : ProperThetaStableParabolic P B)
-    (X : HCModule P V) where
-  inducing : PairModule.{u} Q.leviPair
+    (X : HarishChandraAction P V) where
+  inducing : GKModule.{u} Q.leviPair
   parameter : Module.Dual ℂ Q.C.h
   harishChandra : inducing.IsHarishChandra
   irreducible : inducing.IsIrreducible
   character : Q.HasLeviInfinitesimalCharacter inducing parameter
-  selected : IsPairSubquotient X.toPairModule
+  selected : GKModule.IsSubquotient X.toGKModule
     (Q.rightCohomologicalInduction Q.degree inducing)
 
 /-- The standard root coordinates and the grading defining one unitary
@@ -72,7 +72,7 @@ structure TypeASegmentCoordinates (Q : ProperThetaStableParabolic P B)
 
 namespace SelectedCohomologicalDatum
 
-variable {Q : ProperThetaStableParabolic P B} {X : HCModule P V}
+variable {Q : ProperThetaStableParabolic P B} {X : HarishChandraAction P V}
   (D : SelectedCohomologicalDatum Q X)
 
 /-- The selected constituent is the entire induction in the good range. -/

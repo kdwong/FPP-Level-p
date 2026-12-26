@@ -12,7 +12,7 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-pairproducts
-    locator: line 143, ClassicalFPP.PairModule.instAbelian
+    locator: line 143, ClassicalFPP.GKModule.instAbelian
 lean:
   repository: fpp
   modules:
@@ -20,12 +20,19 @@ lean:
   - ClassicalFPP.RationalComoduleProduct
   - ClassicalFPP.PairKernels
   - ClassicalFPP.PairProducts
+  - SharedGK.Evaluation
+  - SharedGK.Resolutions
+  - SharedGK.Injectives
+  - SharedGK.Projectives
   declarations:
-  - ClassicalFPP.PairModule.kernelInclusion_isLimit
-  - ClassicalFPP.PairModule.cokernelProjection_isColimit
-  - ClassicalFPP.PairModule.injective_of_mono
-  - ClassicalFPP.PairModule.surjective_of_epi
-  - ClassicalFPP.PairModule.instAbelian
+  - ClassicalFPP.GKModule.kernelInclusion_isLimit
+  - ClassicalFPP.GKModule.cokernelProjection_isColimit
+  - ClassicalFPP.GKModule.injective_of_mono
+  - ClassicalFPP.GKModule.surjective_of_epi
+  - ClassicalFPP.GKModule.instAbelian
+  - ClassicalFPP.GKModule.presentation
+  - Langlands.HarishChandra.GK.injectiveResolution
+  - Langlands.HarishChandra.GK.projectiveResolution
 verification:
   statement: accepted
   proof: accepted
@@ -33,6 +40,8 @@ verification:
 ---
 
 # The abelian category of algebraic pair modules
+
+**Identification of categories.** The abelian category of the algebraic pair $H$ is `Langlands.HarishChandra.GK H`. In a presentation by $\mathbb C[K]$, evaluation of the coaction leaves the Lie action and underlying vector space unchanged. A linear map commutes with the coaction if and only if it intertwines all elements of $K$. The inverse correspondence assigns to each rational action its unique coaction. Hence evaluation is an equivalence of categories and preserves kernels and cokernels. The following argument gives their explicit coordinate descriptions.
 
 **Statement.** Fix an algebraic pair $(\mathfrak g,K)$. Its algebraic pair modules and equivariant linear maps form an abelian category. The kernels and cokernels have the underlying vector-space kernel and quotient by the image. A morphism is a monomorphism exactly when its underlying map is injective, and it is an epimorphism exactly when its underlying map is surjective.
 

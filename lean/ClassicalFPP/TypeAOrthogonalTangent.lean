@@ -1,5 +1,5 @@
 import ClassicalFPP.OrthogonalAdjointTrace
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADeterminantKernelAtlas
+import ClassicalFPP.RetainedTypeADeterminantKernelAtlas
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothOneParameterSubgroups
 
 noncomputable section

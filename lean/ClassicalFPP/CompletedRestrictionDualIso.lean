@@ -6,7 +6,7 @@ import ClassicalFPP.BernsteinHermitianDerivedComparison
 
 noncomputable section
 
-open CategoryTheory WithConv ClassicalFPP.RationalComodule ClassicalFPP.PairModule
+open CategoryTheory WithConv ClassicalFPP.RationalComodule ClassicalFPP.GKModule
 
 namespace ClassicalFPP.PairHecke
 
@@ -20,8 +20,8 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
@@ -36,7 +36,7 @@ local notation "ℋ" => algebra D hD hDfin P hP
 
 set_option maxHeartbeats 1500000 in
 set_option backward.isDefEq.respectTransparency false in
-private def dualCompletedRestrictionIsoApp (X : (PairModule.{u} P)ᵒᵖ) :
+private def dualCompletedRestrictionIsoApp (X : (GKModule.{u} P)ᵒᵖ) :
     (G).obj X ≅ (F).obj X := by
   let E : ((G).obj X).V ≃ₗ[ℂ] ((F).obj X).V :=
     localDualCompletionEquiv D hD hDfin S hS hSfin r hP hQ X.unop hC hB
@@ -91,7 +91,7 @@ set_option maxHeartbeats 750000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- On compact Hecke elements, the inverse completed restriction comparison
 is evaluated by the ordinary compact dual action. -/
-theorem completedRestrictionDualIso_inv_compactEvaluation (X : PairModule.{u} P)
+theorem completedRestrictionDualIso_inv_compactEvaluation (X : GKModule.{u} P)
     (t : ((G).obj (Opposite.op X)).V) (f : CompactHecke.algebra D) :
     restrictedDualEvaluation X.coaction hC
       (((linearMap ((completedRestrictionDualIso D hD hDfin S hS hSfin r hP hQ hC hB).inv.app
@@ -118,7 +118,7 @@ set_option maxHeartbeats 1400000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Evaluating the Hermitian comparison on a compact Hecke element uses only
 the compact coaction of the conjugate module. -/
-theorem completedHermitianRestriction_inv_compactEvaluation (X : PairModule.{u} P)
+theorem completedHermitianRestriction_inv_compactEvaluation (X : GKModule.{u} P)
     (t : (restrictedHermitianDual ((Res).obj X) γQ hB hQ).V)
     (f : CompactHecke.algebra D) (v : X.V) :
     restrictedHermitianEvaluation X γP hC hP
@@ -161,7 +161,7 @@ variable (γP : PairConjugation P) (γQ : PairConjugation Q)
   (hCoord : ∀ c, r.coordinate (γP.coordinate.equiv c) = γQ.coordinate.equiv (r.coordinate c))
   (lP : WithConv (C →ₗ[ℂ] ℂ)) (hlP : CompactHecke.IsLeftIntegral lP) (h₁P : lP (1 : C) = 1)
   (lQ : WithConv (B →ₗ[ℂ] ℂ)) (hlQ : CompactHecke.IsLeftIntegral lQ) (h₁Q : lQ (1 : B) = 1)
-  [EnoughProjectives (PairModule.{u} Q)]
+  [EnoughProjectives (GKModule.{u} Q)]
 
 local notation "Ind" => bernsteinFunctor D hD hDfin S hS hSfin r hP hQ
 local notation "LInd" => bernsteinDerived D hD hDfin S hS hSfin r hP hQ
@@ -173,7 +173,7 @@ set_option maxHeartbeats 1850000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Algebraic Hermitian duality exchanges left derived Bernstein induction
 with right derived Zuckerman induction in the same degree. -/
-def bernsteinDerivedHermitianDualIso (X : PairModule.{u} Q) (J : ProjectiveResolution X) (n : ℕ) :
+def bernsteinDerivedHermitianDualIso (X : GKModule.{u} Q) (J : ProjectiveResolution X) (n : ℕ) :
     (HP).obj (Opposite.op (((LInd) n).obj X)) ≅ ((Γ) n).obj ((HQ).obj (Opposite.op X)) :=
   derivedHermitianComparison_of_natIso D hD hDfin S hS hSfin r hP hQ γP hC γQ hB
     lP hlP h₁P lQ hlQ h₁Q

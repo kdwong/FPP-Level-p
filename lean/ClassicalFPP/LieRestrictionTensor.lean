@@ -6,13 +6,13 @@ noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {B g h : Type u} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {P : AlgebraicPair B g} {Q : AlgebraicPair B h}
+  {P : PairCoordinates B g} {Q : PairCoordinates B h}
   (j : h →ₗ⁅ℂ⁆ g) (hj : j.comp Q.inclusion = P.inclusion)
   (ha : (j.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp j.toLinearMap)
@@ -21,7 +21,7 @@ variable {B g h : Type u} [CommRing B] [HopfAlgebra ℂ B]
 local notation "R" => restrictLieFunctor j hj ha
 
 set_option backward.isDefEq.respectTransparency false in
-private def restrictLieTensorIsoApp (X T : PairModule.{u} P) :
+private def restrictLieTensorIsoApp (X T : GKModule.{u} P) :
     (R).obj (tensorProduct X T hB) ≅ tensorProduct ((R).obj X) ((R).obj T) hB := by
   refine isoOfLinearEquiv (LinearEquiv.refl ℂ _) ⟨?_, ?_⟩
   · intro x
@@ -39,12 +39,12 @@ private def restrictLieTensorIsoApp (X T : PairModule.{u} P) :
     rfl
 
 /-- Restriction of a Lie algebra action commutes with tensor products. -/
-def restrictLieTensorIso (T : PairModule.{u} P) :
+def restrictLieTensorIso (T : GKModule.{u} P) :
     tensorRight T hB ⋙ (R) ≅ (R) ⋙ tensorRight ((R).obj T) hB :=
   NatIso.ofComponents (fun X ↦ restrictLieTensorIsoApp j hj ha hB X T)
     (fun _ ↦ hom_ext rfl)
 
-variable (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+variable (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
 
 local instance restrictLieFinite : FiniteDimensional ℂ ((R).obj T).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
@@ -70,4 +70,4 @@ def restrictLieTensorDualIso :
   restrictLieTensorIso j hj ha hB (finiteDualModule hB T) ≪≫
     Functor.isoWhiskerLeft (R) (tensorRightFactorIso hB (restrictLieFiniteDualIso j hj ha hB T))
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

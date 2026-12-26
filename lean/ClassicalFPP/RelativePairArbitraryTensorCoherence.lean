@@ -3,7 +3,7 @@ import ClassicalFPP.RelativePairCoinvariantCycles
 
 noncomputable section
 
-open CategoryTheory ClassicalFPP.RationalComodule ClassicalFPP.PairModule
+open CategoryTheory ClassicalFPP.RationalComodule ClassicalFPP.GKModule
 open Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -12,7 +12,7 @@ universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -22,7 +22,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
       TauCeti.Comodule.coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
   (hQ : Function.Surjective Q.inclusion)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  (X T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+  (X T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
 
 local instance arbitraryTensorProjectives : (tensorRight T hB).PreservesProjectiveObjects :=
   tensorRight_preservesProjectiveObjects hB T
@@ -72,7 +72,7 @@ def relativePairArbitraryTensorResolutionAssocHom :
       (hπ.symm.trans ((Category.comp_id _).symm.trans
         (congrArg (fun f ↦ ((F).mapProjectiveResolution (J₁)).π.f 0 ≫ f) hid.symm)))
 
-variable [EnoughProjectives (PairModule.{u} P)]
+variable [EnoughProjectives (GKModule.{u} P)]
 
 /-- The explicit standard comparison for a coefficient tensored with a finite compact module. -/
 def relativePairTensorCoinvariantAssocComparison :
@@ -89,11 +89,11 @@ theorem relativePairTensorCoinvariantAssocComparison_tmul
     (n : ℕ) (w : ⋀[ℂ]^n g) (x : X.V) (t : T.V) :
     (relativePairTensorCoinvariantAssocComparison H P Q hP hi hB hinc hder hQ l hl h₁ X T).f n
       ((coinvariantRelations (tensorProduct (tensorProduct ((K).X n) X hB) T hB)).mkQ
-        ((compactLieInducedGenerator H (relativeExteriorPairModule H P Q hP hi hB hinc hder n).action
+        ((compactLieInducedGenerator H (relativeExteriorGKModule H P Q hP hi hB hinc hder n).action
           (exteriorPower.map n H.toSubmodule.mkQ w) ⊗ₜ[ℂ] x) ⊗ₜ[ℂ] t)) =
       compactPairRelativeChainProjection H P Q hP hi hB (tensorProduct X T hB) n
         (w ⊗ₜ[ℂ] (x ⊗ₜ[ℂ] t)) := by
-  let u : ((K).X n).V := compactLieInducedGenerator H (relativeExteriorPairModule H P Q hP hi hB hinc hder n).action
+  let u : ((K).X n).V := compactLieInducedGenerator H (relativeExteriorGKModule H P Q hP hi hB hinc hder n).action
     (exteriorPower.map n H.toSubmodule.mkQ w)
   let e₀ := relativePairTensorCoinvariantChainIso H P Q hP hi hB hinc hder hQ (tensorProduct X T hB)
   change e₀.inv.f n

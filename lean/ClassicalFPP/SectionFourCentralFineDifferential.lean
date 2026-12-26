@@ -70,7 +70,7 @@ theorem centralOriginalSelectedLevi_full_fine_differential
     (h42 : (K).Proposition42ForwardStatement)
     (h23 : Theorem23Statement (P))
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HCModule (P) V)
+    (X : HarishChandraAction (P) V)
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible)
     (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)

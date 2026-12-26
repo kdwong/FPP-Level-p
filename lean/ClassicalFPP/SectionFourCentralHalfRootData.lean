@@ -1,6 +1,6 @@
 import ClassicalFPP.SectionFourCentralHalfRootEmbedding
 
-/-! The actual root selection and its full compact pair module for SR--V 4.2. -/
+/-! The actual root selection and its full compact joint module for SR--V 4.2. -/
 
 noncomputable section
 open LieAlgebra Langlands.RealCoveringGroups
@@ -33,8 +33,8 @@ def centralOriginalHalfRootData :
   chosen := centralOriginalHalfRootChoice s hs hpos μ hμ hlen hform
   chosen_mem := centralOriginalHalfRootChoice_mem s hs hpos μ hμ hlen hform
   chosen_exact := centralOriginalHalfRootChoice_exact s hs hpos μ hμ hlen hform
-  halfModule := centralOriginalHalfRootPairModule s hs hpos μ hμ hlen hform
-  finite := centralOriginalHalfRootPairModule_finite s hs hpos μ hμ hlen hform
+  halfModule := centralOriginalHalfRootGKModule s hs hpos μ hμ hlen hform
+  finite := centralOriginalHalfRootGKModule_finite s hs hpos μ hμ hlen hform
   embedding := centralOriginalHalfRootEmbedding s hs hpos μ hμ hlen hform
   embedding_injective :=
     centralOriginalHalfRootEmbedding_injective s hs hpos μ hμ hlen hform

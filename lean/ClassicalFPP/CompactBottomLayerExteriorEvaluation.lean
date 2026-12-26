@@ -9,7 +9,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory Opposite Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.PairHecke
+open ClassicalFPP.GKModule ClassicalFPP.PairHecke
 open ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct ComplexConjugate
 
@@ -24,8 +24,8 @@ variable {A₀ B g₀ κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
   (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-  (Z : PairModule.{u} Q.leviPair)
-  (T : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (Z : GKModule.{u} Q.leviPair)
+  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
   (hreal : P.AdjointDefinedOverReal)
   (φ : (⋀[ℂ]^Q.degree Q.compactOppositeNilradical) ≃ₗ[ℂ] ℂ)
   (bZ : Z.InvariantHermitianForm (Q.leviPairConjugation hreal))
@@ -39,7 +39,7 @@ local instance exteriorEvaluationRestrictedFinite : FiniteDimensional ℂ (Tr).V
   inferInstanceAs (FiniteDimensional ℂ T.V)
 local notation "TD" => finiteDualModule hB (Tr)
 local notation "CY" => Q.compactOppositeMultiplicityCoefficient hC hB T Z
-local notation "UM" => StableSubmodule.asPairModule (Q.oppositeInducedCompactSubmodule hC Z)
+local notation "UM" => StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z)
 local notation "ℓ" => CompactHecke.localUnit S hS (Singleton.singleton j₀)
 local notation "hℓ" => CompactHecke.integralAtTrivial_left S hS j₀ hj₀
 local notation "hℓ₁" => CompactHecke.integralAtTrivial_one S hS j₀ hj₀
@@ -48,7 +48,7 @@ local notation "JX" => relativePairProjectiveResolutionArbitrary
   (Q.compactLeviTangentPair_adjoint hC hB) hB
   (Q.compactLeviTangentPair_inclusion hC hB) (Q.compactLieAtLeviGroup_adjoint_differential hC)
   (Q.compactLeviTangentPair_full hC hB) (UM) (ℓ) (hℓ) (hℓ₁)
-local notation "Zdeg" => relativeExteriorPairModule (H) (MP) (Q.compactLeviTangentPair hC hB)
+local notation "Zdeg" => relativeExteriorGKModule (H) (MP) (Q.compactLeviTangentPair hC hB)
   (hM) (Q.compactLeviTangentPair_adjoint hC hB) hB
   (Q.compactLeviTangentPair_inclusion hC hB) (Q.compactLieAtLeviGroup_adjoint_differential hC) Q.degree
 local notation "gZ" => Q.compactBottomLayerGeneratorComoduleHom hC hB Z
@@ -119,4 +119,3 @@ theorem compactBottomLayerExtCocycle_exterior_evaluation
   exact LinearMap.congr_fun he w
 
 end ClassicalFPP.ProperThetaStableParabolic
-

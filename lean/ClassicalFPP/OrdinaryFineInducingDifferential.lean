@@ -31,7 +31,7 @@ variable {A B O T g₀ : Type u}
 inner parabolic. Its three terms are the fine differential pulled back
 through the Levi retraction, the continuous twist and the half-density. -/
 theorem innerFineCoefficient_action
-    (gamma : PairModule.{u} J.cartanPair) (hgamma : IsFineAt gamma (G.lambda - G.rhoU))
+    (gamma : GKModule.{u} J.cartanPair) (hgamma : IsFineAt gamma (G.lambda - G.rhoU))
     (nu : Module.Dual ℂ G.splitSpace) (X : J.data.inner.parabolicData.parabolic) (v : gamma.V) :
     let N := J.data.inner
     let W := pairCharacterTwist (J.data.innerSplit.character nu) (N.inflationFunctor.obj gamma)
@@ -40,7 +40,7 @@ theorem innerFineCoefficient_action
         (J.data.innerSplit.character nu).differential X + N.halfDensity.differential X) • v := by
   let N := J.data.inner
   let rho := J.data.innerSplit.character nu
-  let M := (PairModule.restrictLieFunctor N.parabolicData.projection
+  let M := (GKModule.restrictLieFunctor N.parabolicData.projection
     N.parabolicData.projection_inclusion N.parabolicData.projection_adjoint).obj gamma
   have hinflate : (N.inflationFunctor.obj gamma).action X v =
       gamma.action (N.parabolicData.projection X) v + N.halfDensity.differential X • v :=
@@ -57,7 +57,7 @@ $\lambda_a-\rho(\mathfrak u)$, the inner twist contributes the same
 split differential as in the outer induction, and normalized induction
 adds the inner half-density. -/
 theorem innerFineCoefficient_action_cartan
-    (gamma : PairModule.{u} J.cartanPair) (hgamma : IsFineAt gamma (G.lambda - G.rhoU))
+    (gamma : GKModule.{u} J.cartanPair) (hgamma : IsFineAt gamma (G.lambda - G.rhoU))
     (nu : Module.Dual ℂ G.splitSpace) (H : G.cartan) (v : gamma.V) :
     let N := J.data.inner
     let W := pairCharacterTwist (J.data.innerSplit.character nu) (N.inflationFunctor.obj gamma)

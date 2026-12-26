@@ -38,13 +38,13 @@ theorem originalCompactType_nilradical_simple_of_parameter
     (ν : Fin (n + 1) → ℤ)
     (hδ : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
       (originalNativeCompactWeight (n + 1) (fun i ↦ (ν i : ℂ)))) :
-    let T := (originalSymplecticCartanPair (n + 1)).compactTypePairModule hA δ
+    let T := (originalSymplecticCartanPair (n + 1)).compactTypeGKModule hA δ
     let OT := Q.compactOppositeTypeCoefficient hA hB T
     let W := Q.CompactOppositeNilradicalCoinvariants hA hB OT
     letI := Q.compactOppositeNilradicalCoinvariantCoaction hA hB OT
     Nontrivial W ∧ ∀ S : TauCeti.Subcomodule ℂ B W, S = ⊥ ∨ S = ⊤ := by
   let P := originalSymplecticCartanPair (n + 1)
-  let T := P.compactTypePairModule hA δ
+  let T := P.compactTypeGKModule hA δ
   letI : FiniteDimensional ℂ T.V := by
     change FiniteDimensional ℂ (Fin δ.dim → ℂ)
     infer_instance
@@ -62,7 +62,7 @@ theorem originalCompactType_nilradical_simple_of_parameter
   have hgrading : assertion (T.action Q.compactGradingElement) :=
     (congrArg assertion he).mpr hs
   exact Q.compactType_nilradicalCoinvariants_simple_of_grading hA hB T hconn
-    (P.compactTypePairModule_irreducible hA δ) z hgrading.1 hgrading.2.2 hgrading.2.1
+    (P.compactTypeGKModule_irreducible hA δ) z hgrading.1 hgrading.2.2 hgrading.2.1
 
 /-- The actual compact nilradical quotient for the original signed-content
 parabolic is nonzero and simple. All grading assertions are proved from
@@ -79,7 +79,7 @@ theorem originalContentCompactType_nilradical_simple
     (hδ : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
       (originalNativeCompactWeight (n + 1) (fun i ↦ (ν i : ℂ)))) :
     let Q := originalContentParabolic (n + 1) μ hμ hc
-    let T := (originalSymplecticCartanPair (n + 1)).compactTypePairModule hA δ
+    let T := (originalSymplecticCartanPair (n + 1)).compactTypeGKModule hA δ
     let OT := Q.compactOppositeTypeCoefficient hA hB T
     let W := Q.CompactOppositeNilradicalCoinvariants hA hB OT
     letI := Q.compactOppositeNilradicalCoinvariantCoaction hA hB OT

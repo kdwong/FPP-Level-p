@@ -20,7 +20,7 @@ variable {A₀ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
 local notation "Coord" => ℂ ⊗[ℝ] A₀
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "κ" => killingForm ℂ 𝔤
-local notation "cK" => AlgebraicPair.adjoint (P.compactLiePair hC)
+local notation "cK" => GKCoordinates.adjoint (PairCoordinates.toGKCoordinates (P.compactLiePair hC))
 
 include hC in
 /-- Every algebraic compact point preserves the noncompact Cartan summand. -/

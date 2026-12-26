@@ -15,32 +15,18 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
 
 /-- A pair character is unitary when its differential and its algebraic
 point values satisfy the two Hermitian invariance identities. -/
-def PairCharacter.IsUnitary (χ : PairCharacter P) (γ : PairConjugation P) : Prop :=
+def _root_.ClassicalFPP.PairCharacter.IsUnitary (χ : PairCharacter P) (γ : PairConjugation P) : Prop :=
   (∀ x, χ.differential (γ.lie x) = -conj (χ.differential x)) ∧
     ∀ p : WithConv (B →ₐ[ℂ] ℂ),
       conj (((γ.coordinate.point p).ofConv) (χ.value : B)) * p.ofConv (χ.value : B) = 1
 
-/-- A character twist multiplies the actual point action by its scalar value. -/
-theorem pairCharacterTwist_atPoint (χ : PairCharacter P) (X : PairModule.{u} P)
-    (p : B →ₐ[ℂ] ℂ) (v : X.V) :
-    atPoint p (pairCharacterTwist χ X).coaction v =
-      p (χ.value : B) • atPoint p X.coaction v := by
-  change LinearMap.tensorComponent p.toLinearMap
-    (shift X.V (χ.value : B) (X.coact v)) =
-      p (χ.value : B) • LinearMap.tensorComponent p.toLinearMap (X.coact v)
-  generalize X.coact v = z
-  induction z using TensorProduct.induction_on with
-  | zero => simp
-  | add z w hz hw => simp only [map_add, hz, hw, smul_add]
-  | tmul v b => simp [shift, LinearMap.lTensor_tmul, smul_smul]
-
 /-- A unitary character twist retains the identical invariant Hermitian form. -/
 def pairCharacterTwistForm (χ : PairCharacter P) (γ : PairConjugation P)
-    (hχ : χ.IsUnitary γ) (X : PairModule.{u} P) (H : X.InvariantHermitianForm γ) :
+    (hχ : χ.IsUnitary γ) (X : GKModule.{u} P) (H : X.InvariantHermitianForm γ) :
     (pairCharacterTwist χ X).InvariantHermitianForm γ where
   toForm := H.toForm
   hermitian := H.hermitian
@@ -64,7 +50,7 @@ def pairCharacterTwistForm (χ : PairCharacter P) (γ : PairConjugation P)
 
 /-- Untwisting a unitary character also retains the identical Hermitian form. -/
 def pairCharacterUntwistForm (χ : PairCharacter P) (γ : PairConjugation P)
-    (hχ : χ.IsUnitary γ) (X : PairModule.{u} P)
+    (hχ : χ.IsUnitary γ) (X : GKModule.{u} P)
     (H : (pairCharacterTwist χ X).InvariantHermitianForm γ) : X.InvariantHermitianForm γ where
   toForm := H.toForm
   hermitian := H.hermitian
@@ -91,7 +77,7 @@ def pairCharacterUntwistForm (χ : PairCharacter P) (γ : PairConjugation P)
 
 /-- Invariant Hermitian forms correspond without any rescaling. -/
 def pairCharacterTwistFormEquiv (χ : PairCharacter P) (γ : PairConjugation P)
-    (hχ : χ.IsUnitary γ) (X : PairModule.{u} P) :
+    (hχ : χ.IsUnitary γ) (X : GKModule.{u} P) :
     X.InvariantHermitianForm γ ≃ (pairCharacterTwist χ X).InvariantHermitianForm γ where
   toFun := pairCharacterTwistForm χ γ hχ X
   invFun := pairCharacterUntwistForm χ γ hχ X
@@ -100,13 +86,13 @@ def pairCharacterTwistFormEquiv (χ : PairCharacter P) (γ : PairConjugation P)
 
 /-- The form correspondence fixes every value, hence every relative sign. -/
 theorem pairCharacterTwistFormEquiv_apply (χ : PairCharacter P) (γ : PairConjugation P)
-    (hχ : χ.IsUnitary γ) (X : PairModule.{u} P) (H : X.InvariantHermitianForm γ)
+    (hχ : χ.IsUnitary γ) (X : GKModule.{u} P) (H : X.InvariantHermitianForm γ)
     (v w : X.V) :
     (pairCharacterTwistFormEquiv χ γ hχ X H).toForm v w = H.toForm v w := rfl
 
 /-- Unitarizability is equivalent in both directions for the actual constituent. -/
 theorem pairCharacterTwist_unitarizable_iff (χ : PairCharacter P) (γ : PairConjugation P)
-    (hχ : χ.IsUnitary γ) (X : PairModule.{u} P) :
+    (hχ : χ.IsUnitary γ) (X : GKModule.{u} P) :
     (pairCharacterTwist χ X).IsUnitarizable γ ↔ X.IsUnitarizable γ := by
   constructor
   · rintro ⟨H, hH⟩

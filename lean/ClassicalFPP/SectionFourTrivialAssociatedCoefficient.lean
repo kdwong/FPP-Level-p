@@ -28,7 +28,7 @@ local notation "B" a => (ℂ ⊗[ℝ] lemma47SplitCompactCoordinate a)
 local notation "r" => lemma47SplitCompactComplexRestriction
 local notation "L" => lemma47SplitLeviPair
 local notation "l" => lemma47OriginalSplitLeviLie n
-local notation "K" => (originalSymplecticCartanPair n).algebraicPair
+local notation "K" => (originalSymplecticCartanPair n).pairCoordinates
 
 /-- The canonical Lie map between the Levis of two associated flags. -/
 def samePartitionLeviHom (source target : Fin n → ℝ)
@@ -43,10 +43,10 @@ theorem exists_lemma47AssociatedInducingCoefficient
     (x y : Fin n → ℝ)
     (hpart : ∀ i j : Fin n ⊕ Fin n, w y i = w y j ↔ w x i = w x j)
     (hBx : AlgebraicPointsSeparate (ℂ ⊗[ℝ] lemma47SplitCompactCoordinate x))
-    (Z : PairModule.{0} (lemma47SplitLeviPair x)) :
+    (Z : GKModule.{0} (lemma47SplitLeviPair x)) :
     ∃ (e : (ℂ ⊗[ℝ] lemma47SplitCompactCoordinate x) ≃ₐc[ℂ]
         (ℂ ⊗[ℝ] lemma47SplitCompactCoordinate y))
-      (Z' : PairModule.{0} (lemma47SplitLeviPair y)),
+      (Z' : GKModule.{0} (lemma47SplitLeviPair y)),
       let q : (ℂ ⊗[ℝ] lemma47SplitCompactCoordinate x) →ₐc[ℂ]
           (ℂ ⊗[ℝ] lemma47SplitCompactCoordinate y) := e
       let j : (lemma47OriginalSplitLeviLie n y) →ₗ⁅ℂ⁆ (lemma47OriginalSplitLeviLie n x) :=

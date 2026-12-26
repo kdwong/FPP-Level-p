@@ -20,10 +20,10 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 private def HasNormalizedEndEvaluation
     {A B g l I : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l] [Fintype I] [DecidableEq I]
-    {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+    {P : PairCoordinates A g} {L : PairCoordinates B l}
     (i : I) (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule L)
     (j : LieAlgebra.Symplectic.sp I ℂ →ₗ⁅ℂ⁆ g)
     (ρ : LieAlgebra.Symplectic.sp {u : I // u ≠ i} ℂ →ₗ⁅ℂ⁆ Module.End ℂ Z.V)
     (t : ℂ) : Prop :=
@@ -106,8 +106,8 @@ local notation "hL" => lemma47SplitWallLevi_preservesBracket y
 local notation "j₀" => endWallLeviLie e ε y hz
 local notation "jR" => endWall_residualFactorLie i f c q
 variable (aNorm : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : PairModule (originalSymplecticCartanPair m).algebraicPair)
-    (Z : PairModule (lemma47SplitLeviPair a))
+    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates)
+    (Z : GKModule (lemma47SplitLeviPair a))
 
 local notation "Z₀" => lemma47SplitInducingCoefficient f c hc hi aNorm k hk H
 local notation "Std" => ((N).parameterFunctor χ hL).obj Z

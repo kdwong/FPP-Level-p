@@ -3,7 +3,7 @@ import ClassicalFPP.BernsteinZuckermanHermitianCocycles
 noncomputable section
 
 open CategoryTheory Opposite Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.PairHecke ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.GKModule ClassicalFPP.PairHecke ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct ComplexConjugate BigOperators
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -47,12 +47,12 @@ local notation "l" => CompactHecke.localUnit S hS (Singleton.singleton j₀)
 local notation "hl" => CompactHecke.integralAtTrivial_left S hS j₀ hj₀
 local notation "h₁" => CompactHecke.integralAtTrivial_one S hS j₀ hj₀
 
-local instance prescribedPairingInjectives : EnoughInjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+local instance prescribedPairingInjectives : EnoughInjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
   enoughInjectives hM
 
-variable (T : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+variable (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
   (γ : PairConjugation (Q.compactLieAtLeviGroup hC))
-  (X : PairModule.{u} (Q.compactLieAtLeviGroup hC)) (R : ProjectiveResolution X)
+  (X : GKModule.{u} (Q.compactLieAtLeviGroup hC)) (R : ProjectiveResolution X)
   (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (P.k ⧸ LieSubalgebra.toSubmodule (Q.compactLeviTangent hC)))
       (P.k ⧸ LieSubalgebra.toSubmodule (Q.compactLeviTangent hC))) ≃ₗ[ℂ] ℂ)
 
@@ -115,15 +115,15 @@ set_option backward.isDefEq.respectTransparency false in
 same reciprocal Ext class of the actual induced pairing. Its projective
 representative is the specified determinant contraction of that cycle. -/
 theorem bernsteinZuckermanMiddle_induced_pairing_of_relative_cycle :
-    letI : EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+    letI : EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
       PairHecke.enoughProjectives S hS hSfin hM
-    letI : HasExt.{u} (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
-      @hasExt_of_enoughInjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) _ _
-        (inferInstanceAs (LocallySmall.{u} (PairModule.{u} (Q.compactLieAtLeviGroup hC)))) _
+    letI : HasExt.{u} (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+      @hasExt_of_enoughInjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) _ _
+        (inferInstanceAs (LocallySmall.{u} (GKModule.{u} (Q.compactLieAtLeviGroup hC)))) _
     letI : Projective T := projective_of_full_compact (P.compactLiePair_full hC) hCred T
     ∀ (E : (BK) ≅ (RK)),
-      (∀ (V₀ : PairModule.{u} (Q.compactLieAtLeviGroup hC))
-        (U : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ U.V]
+      (∀ (V₀ : GKModule.{u} (Q.compactLieAtLeviGroup hC))
+        (U : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ U.V]
         (g : U ⟶ (BK).obj V₀), g ≫ E.hom.app V₀ =
           (Q.bernsteinZuckermanMiddle_compactCoefficientHomIso D hD hDfin S hS hSfin hC hB
             i₀ h₀ j₀ hj₀ U V₀ ε).hom g) →
@@ -134,11 +134,11 @@ theorem bernsteinZuckermanMiddle_induced_pairing_of_relative_cycle :
         (M).iCycles Q.degree θ = (t).inv.f Q.degree ((L).iCycles Q.degree ((d) ξ)) ∧
         (rec) (f ≫ (formMap) E (δ) bX) = hermitianExtTransposeEquiv γ hB hM (l) hl h₁ X (Tr) R Q.degree
           ((projectiveHomologyIsoExt (R := ℂ) (JT) (V) Q.degree).hom ((M).homologyπ Q.degree θ)) := by
-  letI : EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+  letI : EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
     PairHecke.enoughProjectives S hS hSfin hM
-  letI : HasExt.{u} (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
-    @hasExt_of_enoughInjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) _ _
-      (inferInstanceAs (LocallySmall.{u} (PairModule.{u} (Q.compactLieAtLeviGroup hC)))) _
+  letI : HasExt.{u} (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+    @hasExt_of_enoughInjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) _ _
+      (inferInstanceAs (LocallySmall.{u} (GKModule.{u} (Q.compactLieAtLeviGroup hC)))) _
   letI : Projective T := projective_of_full_compact (P.compactLiePair_full hC) hCred T
   intro E hE bX f ξ hξ
   obtain ⟨ξ₀, θ₀, _, hθ₀, _, hr⟩ := Q.exists_bernsteinZuckermanMiddle_induced_pairing
@@ -164,15 +164,15 @@ set_option backward.isDefEq.respectTransparency false in
 before determinant duality. This gives the actual reciprocal pairing class,
 without choosing an unrelated representative in the Hermitian-dual coefficient. -/
 theorem bernsteinZuckermanMiddle_induced_pairing_of_coefficient_cycle :
-    letI : EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+    letI : EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
       PairHecke.enoughProjectives S hS hSfin hM
-    letI : HasExt.{u} (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
-      @hasExt_of_enoughInjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) _ _
-        (inferInstanceAs (LocallySmall.{u} (PairModule.{u} (Q.compactLieAtLeviGroup hC)))) _
+    letI : HasExt.{u} (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+      @hasExt_of_enoughInjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) _ _
+        (inferInstanceAs (LocallySmall.{u} (GKModule.{u} (Q.compactLieAtLeviGroup hC)))) _
     letI : Projective T := projective_of_full_compact (P.compactLiePair_full hC) hCred T
     ∀ (E : (BK) ≅ (RK)),
-      (∀ (V₀ : PairModule.{u} (Q.compactLieAtLeviGroup hC))
-        (U : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ U.V]
+      (∀ (V₀ : GKModule.{u} (Q.compactLieAtLeviGroup hC))
+        (U : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ U.V]
         (g : U ⟶ (BK).obj V₀), g ≫ E.hom.app V₀ =
           (Q.bernsteinZuckermanMiddle_compactCoefficientHomIso D hD hDfin S hS hSfin hC hB
             i₀ h₀ j₀ hj₀ U V₀ ε).hom g) →
@@ -185,11 +185,11 @@ theorem bernsteinZuckermanMiddle_induced_pairing_of_coefficient_cycle :
             ((TX).map bX)) Q.degree ξ))) ∧
         (rec) (f ≫ (formMap) E (δ) bX) = hermitianExtTransposeEquiv γ hB hM (l) hl h₁ X (Tr) R Q.degree
           ((projectiveHomologyIsoExt (R := ℂ) (JT) (V) Q.degree).hom ((M).homologyπ Q.degree θ)) := by
-  letI : EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+  letI : EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
     PairHecke.enoughProjectives S hS hSfin hM
-  letI : HasExt.{u} (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
-    @hasExt_of_enoughInjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) _ _
-      (inferInstanceAs (LocallySmall.{u} (PairModule.{u} (Q.compactLieAtLeviGroup hC)))) _
+  letI : HasExt.{u} (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+    @hasExt_of_enoughInjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) _ _
+      (inferInstanceAs (LocallySmall.{u} (GKModule.{u} (Q.compactLieAtLeviGroup hC)))) _
   letI : Projective T := projective_of_full_compact (P.compactLiePair_full hC) hCred T
   intro E hE bX f ξ hξ
   let c := compactPairRelativeCoefficientChainMap (H) (MPair) (HPair) hM hi hB ((TX).map bX)
@@ -217,7 +217,7 @@ local notation "MXrel" => ChainComplex.linearYonedaObj (ProjectiveResolution.com
   ℂ (Functor.obj (HD) (op (Tr)))
 local notation "τrel" => relativeTensorHermitianCochainIso
   (H) (MPair) (HPair) hM hi hB hinc hder hH γ (Tr) X
-local notation "Zdeg" => relativeExteriorPairModule (H) (MPair) (HPair) hM hi hB hinc hder Q.degree
+local notation "Zdeg" => relativeExteriorGKModule (H) (MPair) (HPair) hM hi hB hinc hder Q.degree
 
 set_option maxHeartbeats 1000000 in
 set_option backward.isDefEq.respectTransparency false in
@@ -227,15 +227,15 @@ set_option backward.defeqAttrib.useBackward true in
 transpose of the actual pairing, including the proved degree unit and every
 exterior-generator evaluation. No positivity or finite coefficient is assumed. -/
 theorem bernsteinZuckermanMiddle_relative_ext_pairing_of_coefficient_cycle :
-    letI : EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+    letI : EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
       PairHecke.enoughProjectives S hS hSfin hM
-    letI : HasExt.{u} (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
-      @hasExt_of_enoughInjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) _ _
-        (inferInstanceAs (LocallySmall.{u} (PairModule.{u} (Q.compactLieAtLeviGroup hC)))) _
+    letI : HasExt.{u} (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+      @hasExt_of_enoughInjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) _ _
+        (inferInstanceAs (LocallySmall.{u} (GKModule.{u} (Q.compactLieAtLeviGroup hC)))) _
     letI : Projective T := projective_of_full_compact (P.compactLiePair_full hC) hCred T
     ∀ (E : (BK) ≅ (RK)),
-      (∀ (V₀ : PairModule.{u} (Q.compactLieAtLeviGroup hC))
-        (U : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ U.V]
+      (∀ (V₀ : GKModule.{u} (Q.compactLieAtLeviGroup hC))
+        (U : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ U.V]
         (g : U ⟶ (BK).obj V₀), g ≫ E.hom.app V₀ =
           (Q.bernsteinZuckermanMiddle_compactCoefficientHomIso D hD hDfin S hS hSfin hC hB
             i₀ h₀ j₀ hj₀ U V₀ ε).hom g) →
@@ -266,11 +266,11 @@ theorem bernsteinZuckermanMiddle_relative_ext_pairing_of_coefficient_cycle :
             (evExt) (hermitianCohomologySign Q.degree •
               (projectiveHomologyIsoExt (R := ℂ) (JX) ((HD).obj (op (Tr))) Q.degree).hom
                 ((MXrel).homologyπ Q.degree ψ)) u₀ y := by
-  letI : EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+  letI : EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
     PairHecke.enoughProjectives S hS hSfin hM
-  letI : HasExt.{u} (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
-    @hasExt_of_enoughInjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) _ _
-      (inferInstanceAs (LocallySmall.{u} (PairModule.{u} (Q.compactLieAtLeviGroup hC)))) _
+  letI : HasExt.{u} (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+    @hasExt_of_enoughInjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) _ _
+      (inferInstanceAs (LocallySmall.{u} (GKModule.{u} (Q.compactLieAtLeviGroup hC)))) _
   letI : Projective T := projective_of_full_compact (P.compactLiePair_full hC) hCred T
   intro E hE bX f ξ hξ
   let ξd := (HomologicalComplex.cyclesMap

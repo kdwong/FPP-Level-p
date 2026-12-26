@@ -1,6 +1,6 @@
 import ClassicalFPP.OrdinaryCompactReciprocity
 import ClassicalFPP.SectionFourMovingSignEvaluation
-import ClassicalFPP.RationalCompactPairModule
+import ClassicalFPP.RationalCompactGKModule
 
 /-! Compact reciprocity for the actual minimal real symplectic parabolic. -/
 
@@ -29,7 +29,7 @@ the compact type to the prescribed finite Cartan representation. -/
 theorem zeroPrincipal_exists_evaluationEquiv {V : Type} [AddCommGroup V] [Module ℂ V]
     {n : ℕ}
     (c : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] (compactSymplecticCoordinateAlgebra n : Type)) V)
-    (Z : PairModule (zeroSignCartanPair n)) (ν : Module.Dual ℂ (Fin n → ℂ)) :
+    (Z : GKModule (zeroSignCartanPair n)) (ν : Module.Dual ℂ (Fin n → ℂ)) :
     let N := originalZeroFinePrincipalData n
     let X := N.principal Z ν
     let _ := c

@@ -15,7 +15,7 @@ variable {C ι g h : Type*} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair C h}
+  {P : PairCoordinates C g} {Q : PairCoordinates C h}
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (j : h →ₗ⁅ℂ⁆ g)
@@ -177,4 +177,3 @@ theorem lieInclusion_rightCompactQuotient (f : WithConv (C →ₗ[ℂ] ℂ))
 
 
 end ClassicalFPP.PairHecke
-

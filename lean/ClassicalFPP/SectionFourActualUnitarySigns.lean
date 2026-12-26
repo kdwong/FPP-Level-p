@@ -13,14 +13,14 @@ universe u
 
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g} {p q : ℕ}
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {p q : ℕ}
   (F : UnitarySignatureContext P p q)
 
 /-- Positivity on the occurring base compact type and an actual
 directional negative witness supply explicit vectors of opposite signs.
 The positive vector is obtained from occurrence of the base type. -/
 theorem actualUnitary_directional_sign_vectors
-    (Y : PairModule.{u} P) (H : Y.InvariantHermitianForm F.conjugation)
+    (Y : GKModule.{u} P) (H : Y.InvariantHermitianForm F.conjugation)
     (μ : UnitaryWeight p q) (ε : UnitaryDirection) (i : Fin p) (j : Fin q)
     (hpos : F.PositiveOnModule Y H μ)
     (hw : F.DirectionalWitnessOnModule Y H μ ε i j) :
@@ -41,7 +41,7 @@ theorem actualUnitary_directional_sign_vectors
 /-- The invariant form on the actual module is indefinite on the sum
 of the full base and directional compact isotypic spaces. -/
 theorem actualUnitary_directional_indefinite_isotypic_sum
-    (Y : PairModule.{u} P) (H : Y.InvariantHermitianForm F.conjugation)
+    (Y : GKModule.{u} P) (H : Y.InvariantHermitianForm F.conjugation)
     (μ : UnitaryWeight p q) (ε : UnitaryDirection) (i : Fin p) (j : Fin q)
     (hpos : F.PositiveOnModule Y H μ)
     (hw : F.DirectionalWitnessOnModule Y H μ ε i j) :

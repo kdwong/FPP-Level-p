@@ -42,7 +42,7 @@ The ordinary parabolic is chosen with this parameter, including parameters
 on walls of its closed positive chamber. -/
 def RealLanglandsRealizationStatement (I : InductionGeometry G O T) : Prop :=
   ∀ (h23 : Theorem23Statement P)
-    (V : Type u) [AddCommGroup V] [Module ℂ V] (X : HCModule P V)
+    (V : Type u) [AddCommGroup V] [Module ℂ V] (X : HarishChandraAction P V)
     (L : BottomLayerInput C X), L.lambdaA = alpha →
     ∀ psi : Module.Dual ℂ Q.C.h,
       X.HasInfinitesimalCharacter (Q.C.centralCharacter psi) →
@@ -51,13 +51,13 @@ def RealLanglandsRealizationStatement (I : InductionGeometry G O T) : Prop :=
         I.SameCompactRestrictions J ∧
         ∃ K : HalfRootData J,
           K.Proposition42ForwardStatement ∧ K.Theorem43QuotientStatement ∧
-          ∃ gamma : PairModule.{u} J.cartanPair,
+          ∃ gamma : GKModule.{u} J.cartanPair,
             IsFineAt gamma (G.lambda - G.rhoU) ∧
             J.FineOccurs gamma (L.selectedLevi h23).lowestType ∧
             ∃ nu : Module.Dual ℂ G.splitSpace, J.IsDominant nu ∧
               (∀ (H : G.splitSpace) (H₀ : g₀),
                 H.val.val = (1 : ℂ) ⊗ₜ[ℝ] H₀ → (nu H).im = 0) ∧
               ∃ f : J.data.innerPrincipal gamma nu ⟶ (L.selectedLevi h23).inducing,
-                Function.Surjective (PairModule.linearMap f)
+                Function.Surjective (GKModule.linearMap f)
 
 end ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry

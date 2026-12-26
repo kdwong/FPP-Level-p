@@ -1,7 +1,7 @@
 import ClassicalFPP.SectionFourTrivialOrdinaryEvaluationSeparation
 import ClassicalFPP.SectionFourTrivialRelativeCompactSpan
 import ClassicalFPP.SectionFourTrivialWallPointSeparation
-import ClassicalFPP.FullTangentRationalPairModule
+import ClassicalFPP.FullTangentRationalGKModule
 import ClassicalFPP.PairCoordinateAdjointTransport
 import ClassicalFPP.OrdinaryInductionAffineAction
 import ClassicalFPP.SectionFourCompactMatrixCovariance
@@ -24,10 +24,10 @@ section Separation
 
 variable {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+    {P : PairCoordinates A g} {L : PairCoordinates B l}
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule.{0} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
 
 private def InducingEvaluationSeparates : Prop :=
   let S := (N.parameterFunctor χ hP).obj Z
@@ -76,7 +76,7 @@ include hφ hBx hxy in
 relative standard module under its algebraic compact group. -/
 theorem lemma47SplitWall_parameterEvaluation_separates
     (χ : PairCharacter (lemma47SplitWallNormalizedData x y φ hφ hBx hxy).parabolicData.parabolicPair)
-    (Z : PairModule.{0} (lemma47SplitLeviPair x)) :
+    (Z : GKModule.{0} (lemma47SplitLeviPair x)) :
     InducingEvaluationSeparates («P» := lemma47SplitLeviPair y) («L» := lemma47SplitLeviPair x)
       (lemma47SplitWallNormalizedData x y φ hφ hBx hxy) (lemma47SplitWallLevi_preservesBracket y) χ Z :=
   inducingEvaluationSeparates_of_compact_span («P» := lemma47SplitLeviPair y)

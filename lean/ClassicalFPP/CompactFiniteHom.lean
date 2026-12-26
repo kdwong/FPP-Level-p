@@ -7,15 +7,15 @@ noncomputable section
 
 open CategoryTheory
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {A g : Type u} [CommRing A] [Bialgebra ℂ A]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair A g}
-  (h : Function.Surjective P.inclusion) {X Y : PairModule.{u} P}
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g}
+  (h : Function.Surjective P.inclusion) {X Y : GKModule.{u} P}
 
-private abbrev CompactSubmodule (X : PairModule.{u} P) :=
+private abbrev CompactSubmodule (X : GKModule.{u} P) :=
   letI := X.coaction
   TauCeti.Subcomodule ℂ A X.V
 
@@ -36,8 +36,8 @@ abbrev stableSubmoduleOfFullCompact
     (S : let _ := X.coaction; TauCeti.Subcomodule ℂ A X.V) : X.StableSubmodule :=
   compactStable h S
 
-private abbrev compactModule (S : CompactSubmodule X) : PairModule.{u} P :=
-  (compactStable h S).asPairModule
+private abbrev compactModule (S : CompactSubmodule X) : GKModule.{u} P :=
+  (compactStable h S).asGKModule
 
 private def compactInclusion (S : CompactSubmodule X) : compactModule h S ⟶ X :=
   ofMap (compactStable h S).inclusion (compactStable h S).inclusion_intertwines
@@ -52,7 +52,7 @@ private theorem compactInclusionOfLE_comp {S U : CompactSubmodule X} (hSU : S �
     compactInclusionOfLE h hSU ≫ compactInclusion h U = compactInclusion h S :=
   hom_ext rfl
 
-private theorem exists_finite_submodule (X : PairModule.{u} P) (v : X.V) :
+private theorem exists_finite_submodule (X : GKModule.{u} P) (v : X.V) :
     letI := X.coaction
     ∃ S : CompactSubmodule X, FiniteDimensional ℂ S.toSubmodule ∧ v ∈ S := by
   let _ := X.coaction
@@ -61,10 +61,10 @@ private theorem exists_finite_submodule (X : PairModule.{u} P) (v : X.V) :
 section FiniteTargets
 
 variable {C k : Type u} [CommRing C] [HopfAlgebra ℂ C] [LieRing k] [LieAlgebra ℂ k]
-  {K : AlgebraicPair C k} (hK : Function.Surjective K.inclusion)
+  {K : PairCoordinates C k} (hK : Function.Surjective K.inclusion)
   (hC : RationalComodule.AlgebraicPointsSeparate C)
   (l : WithConv (C →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : C) = 1)
-  {V W : PairModule.{u} K}
+  {V W : GKModule.{u} K}
 
 include hK hC l hl h₁ in
 set_option maxHeartbeats 600000 in
@@ -72,7 +72,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Morphisms at the full compact Lie algebra are determined by
 postcomposition with morphisms into finite-dimensional modules. -/
 theorem hom_eq_of_finite_postcomp (f g : V ⟶ W)
-    (hfg : ∀ (T : PairModule.{u} K) [FiniteDimensional ℂ T.V] (p : W ⟶ T), f ≫ p = g ≫ p) :
+    (hfg : ∀ (T : GKModule.{u} K) [FiniteDimensional ℂ T.V] (p : W ⟶ T), f ≫ p = g ≫ p) :
     f = g := by
   apply hom_ext
   apply LinearMap.ext
@@ -96,13 +96,13 @@ theorem hom_eq_of_finite_postcomp (f g : V ⟶ W)
 
 end FiniteTargets
 
-variable (e : (T : PairModule.{u} P) → [FiniteDimensional ℂ T.V] → (T ⟶ X) → (T ⟶ Y))
-  (he : ∀ {T U : PairModule.{u} P} [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
+variable (e : (T : GKModule.{u} P) → [FiniteDimensional ℂ T.V] → (T ⟶ X) → (T ⟶ Y))
+  (he : ∀ {T U : GKModule.{u} P} [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
     (a : T ⟶ U) (f : U ⟶ X), e T (a ≫ f) = a ≫ e U f)
 
 include h he in
 private theorem exists_pairMap_of_finiteHom :
-    ∃ F : X ⟶ Y, ∀ (T : PairModule.{u} P) [FiniteDimensional ℂ T.V] (f : T ⟶ X),
+    ∃ F : X ⟶ Y, ∀ (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] (f : T ⟶ X),
       f ≫ F = e T f := by
   let _ := X.coaction
   let _ := Y.coaction
@@ -190,7 +190,7 @@ include h in
 /-- Two compact-module morphisms agree when their composites with all maps from
 finite-dimensional modules agree. -/
 theorem hom_ext_of_finiteCompactTypes {F G : X ⟶ Y}
-    (hFG : ∀ (T : PairModule.{u} P) [FiniteDimensional ℂ T.V] (f : T ⟶ X),
+    (hFG : ∀ (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] (f : T ⟶ X),
       f ≫ F = f ≫ G) : F = G := by
   apply hom_ext
   ext v
@@ -203,7 +203,7 @@ include h in
 /-- A compact module is zero if every morphism from a finite-dimensional
 compact module is zero. -/
 theorem isZero_of_finiteCompactHom
-    (hzero : ∀ (T : PairModule.{u} P) [FiniteDimensional ℂ T.V] (f : T ⟶ X), f = 0) :
+    (hzero : ∀ (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] (f : T ⟶ X), f = 0) :
     CategoryTheory.Limits.IsZero X := by
   apply (CategoryTheory.Limits.IsZero.iff_id_eq_zero X).mpr
   apply hom_ext_of_finiteCompactTypes h
@@ -214,13 +214,13 @@ include h in
 /-- An isomorphism of Hom spaces, natural in all finite-dimensional compact
 sources, is represented by an isomorphism of compact modules. -/
 theorem exists_compactIso_of_finiteHomIso
-    (E : (T : PairModule.{u} P) → [FiniteDimensional ℂ T.V] → (T ⟶ X) ≃ₗ[ℂ] (T ⟶ Y))
-    (hE : ∀ {T U : PairModule.{u} P} [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
+    (E : (T : GKModule.{u} P) → [FiniteDimensional ℂ T.V] → (T ⟶ X) ≃ₗ[ℂ] (T ⟶ Y))
+    (hE : ∀ {T U : GKModule.{u} P} [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
       (a : T ⟶ U) (f : U ⟶ X), E T (a ≫ f) = a ≫ E U f) :
-    ∃ I : X ≅ Y, ∀ (T : PairModule.{u} P) [FiniteDimensional ℂ T.V] (f : T ⟶ X),
+    ∃ I : X ≅ Y, ∀ (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] (f : T ⟶ X),
       f ≫ I.hom = E T f := by
   obtain ⟨F, hF⟩ := exists_pairMap_of_finiteHom h (fun T _ ↦ E T) hE
-  have hInv {T U : PairModule.{u} P} [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
+  have hInv {T U : GKModule.{u} P} [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
       (a : T ⟶ U) (f : U ⟶ Y) : (E T).symm (a ≫ f) = a ≫ (E U).symm f := by
     apply (E T).injective
     rw [hE, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply]
@@ -242,7 +242,7 @@ open scoped TensorProduct
 
 variable {B k g₀ : Type u} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing k] [LieAlgebra ℂ k] [LieRing g₀] [LieAlgebra ℂ g₀]
-  {Pk : AlgebraicPair B k} {P₀ : AlgebraicPair B g₀}
+  {Pk : PairCoordinates B k} {P₀ : PairCoordinates B g₀}
   (hfull : Function.Surjective Pk.inclusion)
   (j : k →ₗ⁅ℂ⁆ g₀) (hj : j.comp Pk.inclusion = P₀.inclusion)
   (ha : (j.toLinearMap.rTensor B).comp Pk.adjoint.coact = P₀.adjoint.coact.comp j.toLinearMap)
@@ -258,7 +258,7 @@ local notation "F" => tensorRight (Functor.obj (Res) (U)) hA
 
 /-- Precompose the ambient Lie action with a map from a compact module,
 viewing the ambient adjoint representation as a compact module. -/
-def compactHom_adjointAction {T : PairModule.{u} Pk} {Z : PairModule.{u} P₀}
+def compactHom_adjointAction {T : GKModule.{u} Pk} {Z : GKModule.{u} P₀}
     (f : T ⟶ (Res).obj Z) : (F).obj T ⟶ (Res).obj Z := by
   let μ := adjointAction P₀ h₀ hder hA Z
   let L : ((F).obj ((Res).obj Z)).V →ₗ[ℂ] ((Res).obj Z).V := linearMap (P := P₀) μ
@@ -266,7 +266,7 @@ def compactHom_adjointAction {T : PairModule.{u} Pk} {Z : PairModule.{u} P₀}
     ofMap L (intertwines_of_full_compact hfull L (morphism_intertwines (P := P₀) μ).2.symm)
   exact (F).map f ≫ μ₀
 
-@[simp] theorem compactHom_adjointAction_apply {T : PairModule.{u} Pk} {Z : PairModule.{u} P₀}
+@[simp] theorem compactHom_adjointAction_apply {T : GKModule.{u} Pk} {Z : GKModule.{u} P₀}
     (f : T ⟶ (Res).obj Z) (v : T.V) (x : g₀) :
     linearMap (compactHom_adjointAction hfull j hj ha h₀ hder hA f) (v ⊗ₜ[ℂ] x) =
       Z.action x (linearMap f v) := rfl
@@ -274,9 +274,9 @@ def compactHom_adjointAction {T : PairModule.{u} Pk} {Z : PairModule.{u} P₀}
 set_option backward.isDefEq.respectTransparency false in
 /-- A compact-module comparison lifts to the full pair when it commutes with
 evaluation of the adjoint action on every finite-dimensional compact source. -/
-theorem exists_ambientIso_of_compactHom_adjointAction {Z W : PairModule.{u} P₀}
+theorem exists_ambientIso_of_compactHom_adjointAction {Z W : GKModule.{u} P₀}
     (e : (Res).obj Z ≅ (Res).obj W)
-    (he : ∀ (T : PairModule.{u} Pk) [FiniteDimensional ℂ T.V] (f : T ⟶ (Res).obj Z),
+    (he : ∀ (T : GKModule.{u} Pk) [FiniteDimensional ℂ T.V] (f : T ⟶ (Res).obj Z),
       compactHom_adjointAction hfull j hj ha h₀ hder hA f ≫ e.hom =
         compactHom_adjointAction hfull j hj ha h₀ hder hA (f ≫ e.hom)) :
     ∃ E : Z ≅ W, (Res).map E.hom = e.hom := by
@@ -294,4 +294,4 @@ theorem exists_ambientIso_of_compactHom_adjointAction {Z W : PairModule.{u} P₀
 
 end AmbientAction
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

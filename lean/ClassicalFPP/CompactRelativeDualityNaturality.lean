@@ -14,7 +14,7 @@ universe u
 
 variable {B g ι : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g] [DecidableEq ι]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -32,11 +32,11 @@ local notation "W" => g ⧸ H.toSubmodule
 local notation "topDegree" => Module.finrank ℂ (W)
 local notation "c" => quotientAdjointComodule H P Q hi hB
 local notation "Det" => compactRelativeDualDeterminant H P Q hP hi hB hinc hder htrace
-local notation "tw" => fun V ↦ PairModule.tensorProduct (Det) V hB
+local notation "tw" => fun V ↦ GKModule.tensorProduct (Det) V hB
 
-variable {Y Y' : PairModule.{u} P} (f : Y ⟶ Y')
+variable {Y Y' : GKModule.{u} P} (f : Y ⟶ Y')
 
-local notation "f₀" => PairModule.toComoduleHom (PairModule.morphism_intertwines f)
+local notation "f₀" => GKModule.toComoduleHom (GKModule.morphism_intertwines f)
 local notation "fDet" => determinantCoefficientHom (c) Y.coaction Y'.coaction hB (topDegree) (f₀)
 
 set_option maxHeartbeats 600000 in
@@ -45,21 +45,21 @@ def compactRelativeDeterminantMap : (tw Y) ⟶ (tw Y') := by
   let _ := determinantCoefficientComodule (c) Y.coaction hB (topDegree)
   let _ := determinantCoefficientComodule (c) Y'.coaction hB (topDegree)
   let F := (fDet)
-  refine PairModule.ofMap F.toLinearMap ⟨?_, F.map_coact.symm⟩
+  refine GKModule.ofMap F.toLinearMap ⟨?_, F.map_coact.symm⟩
   intro x w
   have h : F.toLinearMap.comp ((tw Y).action x) = ((tw Y').action x).comp F.toLinearMap := by
     apply TensorProduct.ext'
     intro ω v
     simp only [LinearMap.comp_apply]
     change F.toLinearMap (0 ⊗ₜ[ℂ] v + ω ⊗ₜ[ℂ] Y.action x v) =
-      0 ⊗ₜ[ℂ] (PairModule.linearMap f v) + ω ⊗ₜ[ℂ] Y'.action x (PairModule.linearMap f v)
+      0 ⊗ₜ[ℂ] (GKModule.linearMap f v) + ω ⊗ₜ[ℂ] Y'.action x (GKModule.linearMap f v)
     simp only [TensorProduct.zero_tmul, zero_add]
-    exact congrArg (fun a : Y'.V ↦ ω ⊗ₜ[ℂ] a) ((PairModule.morphism_intertwines f).1 x v)
+    exact congrArg (fun a : Y'.V ↦ ω ⊗ₜ[ℂ] a) ((GKModule.morphism_intertwines f).1 x v)
   exact LinearMap.congr_fun h w
 
 local notation "ft" => compactRelativeDeterminantMap H P Q hP hi hB hinc hder htrace f
 local notation "E" => fun V ↦ compactPairExteriorEquiv H P Q hP hi hB hinc hder (tw V) hQ
-local notation "F" => fun V ↦ compactDeterminantCochainEquiv (c) (PairModule.coaction V) hB D hD i₀ h₀ (m := topDegree) rfl
+local notation "F" => fun V ↦ compactDeterminantCochainEquiv (c) (GKModule.coaction V) hB D hD i₀ h₀ (m := topDegree) rfl
 local notation "e" => fun V ↦ compactRelativeDualityTerm H P Q hP hi hB hinc hder hQ V htrace D hD i₀ h₀
 local notation "fC" => compactPairRelativeCoefficientChainMap H P Q hP hi hB (ft)
 local notation "fL" => relativePairCoefficientCochainMap H P Q hP hi hB hinc hder hQ f
@@ -86,7 +86,7 @@ theorem compactRelativeDualityTerm_natural {j k : ℕ} (h : j + k = topDegree)
   let _ := Y'.coaction
   let v : Fin k → W := fun i ↦ H.toSubmodule.mkQ (w i)
   change ((F Y' h) (E Y' j (((fC).f j).hom x))).toLinearMap (exteriorPower.ιMulti ℂ k v) =
-    PairModule.linearMap f (((F Y h) (E Y j x)).toLinearMap (exteriorPower.ιMulti ℂ k v))
+    GKModule.linearMap f (((F Y h) (E Y j x)).toLinearMap (exteriorPower.ιMulti ℂ k v))
   rw [he]
   exact compactDeterminantCochainEquiv_natural (c) Y.coaction Y'.coaction hB D hD i₀ h₀
     (f₀) rfl h (E Y j x) v
@@ -127,4 +127,3 @@ theorem compactRelativeHomologyIsoCohomology_inv_naturality {j k : ℕ} (h : j +
 end Homology
 
 end ClassicalFPP.LieCochain
-

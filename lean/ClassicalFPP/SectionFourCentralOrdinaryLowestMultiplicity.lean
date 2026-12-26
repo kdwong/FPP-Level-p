@@ -76,8 +76,8 @@ private local instance exteriorTensorAddCommGroup (a d : ℕ) :
 extremal coefficient need only be tested in degree two for one plane.
 The remaining planes and lines are retained. -/
 theorem centralOrdinaryExteriorInducing_eq_zero_of_planeDegreeTwo
-    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : AlgebraicPair O l}
-    {Z : PairModule P} {π : Fin s → l →ₗ⁅ℂ⁆ RealPlane.planeLie}
+    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates O l}
+    {Z : GKModule P} {π : Fin s → l →ₗ⁅ℂ⁆ RealPlane.planeLie}
     (S : Finset Line)
     (R : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ : Fin s ↦ 2) π
       (γ) (centralOrdinarySubsetSign s hs S))
@@ -180,8 +180,8 @@ theorem centralOrdinaryExterior_singlePlaneSpan
 of the prescribed discrete planes and sign and trivial lines form a
 one-dimensional space. -/
 theorem centralOrdinaryLowestInducing_finrank_eq_one
-    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : AlgebraicPair O l}
-    {Z : PairModule P} {π : Fin s → l →ₗ⁅ℂ⁆ RealPlane.planeLie}
+    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates O l}
+    {Z : GKModule P} {π : Fin s → l →ₗ⁅ℂ⁆ RealPlane.planeLie}
     (S : Finset Line) (L : Fin b ≃ S)
     (Z₀ : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ : Fin s ↦ 2) π
       (γ) (centralOrdinarySubsetSign s hs Sᶜ))

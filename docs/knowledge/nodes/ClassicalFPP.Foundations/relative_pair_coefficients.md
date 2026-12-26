@@ -42,7 +42,7 @@ lean:
   - ClassicalFPP.LieCochain.relativePairTensorExtIso
   - ClassicalFPP.LieCochain.relativePairExtIsoCohomology
   - ClassicalFPP.LieCochain.relativePairTensorExtIso_cohomology
-  - ClassicalFPP.PairModule.tensorHomProjectiveExt_comparison
+  - ClassicalFPP.GKModule.tensorHomProjectiveExt_comparison
   - ClassicalFPP.LieCochain.relativePairTensorExtIso_canonical
   - ClassicalFPP.LieCochain.relativePairExtIsoCohomology_precomp
 verification:

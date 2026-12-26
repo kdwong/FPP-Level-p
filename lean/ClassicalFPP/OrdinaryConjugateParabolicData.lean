@@ -20,7 +20,7 @@ universe u
 
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A]
   [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  [LieRing l] [LieAlgebra ℂ l] {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+  [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
   (N : NormalizedData P L) (D' : LieSubalgebra ℂ g)
 
 local notation "R" => N.parabolicData
@@ -30,7 +30,7 @@ variable (p : (↥D') ≃ₗ⁅ℂ⁆ ↥N.parabolicData.parabolic)
 
 /-- The adjoint coaction and compact tangent on the conjugate parabolic
 are transported by the given parabolic equivalence. -/
-def conjugateParabolicPair : AlgebraicPair B D' where
+def conjugateParabolicPair : PairCoordinates B D' where
   inclusion := (LieEquiv.toLieHom p.symm).comp (R).parabolicPair.inclusion
   adjoint := RationalComodule.transport (R).parabolicPair.adjoint p.toLinearEquiv
 
@@ -78,7 +78,7 @@ def conjugateParabolicWithLevi : NormalizedData P L := by
   let Q := N.conjugateParabolicPair D' p
   let hI := N.conjugateParabolicPair_inclusion D' p
   let hA := N.conjugateParabolicPair_adjoint D' p
-  let F := PairModule.restrictLieFunctor p.toLieHom hI hA
+  let F := GKModule.restrictLieFunctor p.toLieHom hI hA
   let j := e.toLinearEquiv.toLinearMap.comp (R).radicalEmbedding
   have hp' (x : D) : e x.val = (p.symm x).val := by
     have h := congrArg e (he (p.symm x))
@@ -239,10 +239,10 @@ transported split character, with the same inducing object whenever
 the coefficient intertwines the Levi action under conjugation. -/
 theorem exists_conjugateSplitIso {H : Type u} [AddCommGroup H] [Module ℂ H]
     (S : SplitData N H) (t : H ≃ₗ[ℂ] H) (ν : Module.Dual ℂ H)
-    (Z : PairModule.{u} L) (U : Z.V ≃ₗ[ℂ] Z.V)
+    (Z : GKModule.{u} L) (U : Z.V ≃ₗ[ℂ] Z.V)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (k : WithConv (A →ₐ[ℂ] ℂ))
-    (hk : ∀ (X : PairModule.{u} P) v,
+    (hk : ∀ (X : GKModule.{u} P) v,
       TensorProduct.map LinearMap.id (R).compact.coordinate.toCoalgHom.toLinearMap
         (X.coact (atPoint k.ofConv X.coaction v)) =
       TensorProduct.map (atPoint k.ofConv X.coaction) (R).compact.coordinate.toCoalgHom.toLinearMap
@@ -255,7 +255,7 @@ theorem exists_conjugateSplitIso {H : Type u} [AddCommGroup H] [Module ℂ H]
     let χ' := S'.character (ν.comp t.symm.toLinearMap)
     let X := (N.parameterFunctor χ hP).obj Z
     ∃ E : X ≅ ((N').parameterFunctor χ' hP).obj Z,
-      ((N').parameterEvaluation hP χ' Z).comp (PairModule.linearMap E.hom) =
+      ((N').parameterEvaluation hP χ' Z).comp (GKModule.linearMap E.hom) =
         U.toLinearMap.comp ((N.parameterEvaluation hP χ Z).comp (atPoint k.ofConv X.coaction)) := by
   intro S' χ χ' X
   have hd (x : D') : χ.differential (p x) = χ'.differential x := by
@@ -297,7 +297,7 @@ end ChangeSplit
 algebraic induction comparison preserves the inducing coefficient. -/
 theorem exists_parameterIso_conjugate
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter (R).parabolicPair) (Z : PairModule.{u} L)
+    (χ : PairCharacter (R).parabolicPair) (Z : GKModule.{u} L)
     (hA₀ : AlgebraicPointsSeparate A) (k : WithConv (A →ₐ[ℂ] ℂ))
     (hk₀ : ∀ q, k * q = q * k) (hkθ : ∀ x, atPoint k.ofConv P.adjoint x = θ x)
     (hχ : (χ.value : B) = 1) :
@@ -305,7 +305,7 @@ theorem exists_parameterIso_conjugate
     let χ' := N.conjugateParameter D' p χ
     let S := (N.parameterFunctor χ hP).obj Z
     let S' := ((N').parameterFunctor χ' hP).obj Z
-    ∃ E : S ≅ S', ((N').parameterEvaluation hP χ' Z).comp (PairModule.linearMap E.hom) =
+    ∃ E : S ≅ S', ((N').parameterEvaluation hP χ' Z).comp (GKModule.linearMap E.hom) =
       (N.parameterEvaluation hP χ Z).comp (atPoint k.ofConv S.coaction) := by
   intro N' χ' S S'
   have hχ' : (χ'.value : B) = 1 := hχ

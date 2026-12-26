@@ -6,15 +6,15 @@ noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T U : PairModule.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
+  (T U : GKModule.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
 
 local notation "R" => restrictCompactFunctor r
 local notation "T₀" => restrictCompact r T
@@ -78,7 +78,7 @@ def restrictCompactTensorDualCompIso : (GU) ⋙ (GT) ≅ (GTU) :=
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Reversing the restricted source comparison recovers the ordinary tensor dual comparison. -/
-theorem restrictCompactTensorDualCompIso_cancel (X : PairModule.{u} Q) :
+theorem restrictCompactTensorDualCompIso_cancel (X : GKModule.{u} Q) :
     (restrictCompactTensorDualCompIso r hC hB T U).hom.app X ≫
       tensorRightFactorMap hB X (finiteDualModuleMap hB (c).inv) =
     (tensorDualCompIso hB (T₀) (U₀)).hom.app X := by
@@ -114,4 +114,4 @@ theorem restrictCompactTensorDualFactor_square :
     ((tensorDualFactorIso_tmul hC T U ψ φ t u).trans
       (tensorDualFactorIso_tmul hB (T₀) (U₀) ψ φ t u).symm)
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

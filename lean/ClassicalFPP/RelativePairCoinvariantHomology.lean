@@ -4,7 +4,7 @@ import ClassicalFPP.RelativePairCoefficients
 noncomputable section
 
 open CategoryTheory WithConv TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 
 namespace ClassicalFPP.LieCochain
 
@@ -12,7 +12,7 @@ universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -22,10 +22,10 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
   (hQ : Function.Surjective Q.inclusion)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  [EnoughProjectives (PairModule.{u} P)]
+  [EnoughProjectives (GKModule.{u} P)]
 
 /-- The coinvariants of any projective resolution compute compact relative Lie algebra homology. -/
-def relativePairCoinvariantHomologyIso (Y : PairModule.{u} P)
+def relativePairCoinvariantHomologyIso (Y : GKModule.{u} P)
     (J : ProjectiveResolution Y) (n : ℕ) :
     (((coinvariantFunctor P).mapHomologicalComplex (.down ℕ)).obj J.complex).homology n ≅
       (compactPairRelativeChainComplex H P Q hP hi hB Y).homology n := by
@@ -40,7 +40,7 @@ set_option maxHeartbeats 950000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The computation of compact relative homology commutes with coefficient morphisms
 and their lifts to projective resolutions. -/
-theorem relativePairCoinvariantHomologyIso_naturality {Y Y' : PairModule.{u} P}
+theorem relativePairCoinvariantHomologyIso_naturality {Y Y' : GKModule.{u} P}
     (f : Y ⟶ Y') (J : ProjectiveResolution Y) (J' : ProjectiveResolution Y')
     (ψ : ProjectiveResolution.Hom J J' f) (n : ℕ) :
     HomologicalComplex.homologyMap
@@ -57,7 +57,7 @@ theorem relativePairCoinvariantHomologyIso_naturality {Y Y' : PairModule.{u} P}
   let e' := relativePairTensorCoinvariantChainIso H P Q hP hi hB hinc hder hQ Y'
   let a := compactPairRelativeCoefficientChainMap H P Q hP hi hB f
   let b := relativePairTensorCoinvariantChainMap H P Q hP hi hB hinc hder Y f
-  have hψ {U U' : PairModule.{u} P} {v : U ⟶ U'} {A : ProjectiveResolution U}
+  have hψ {U U' : GKModule.{u} P} {v : U ⟶ U'} {A : ProjectiveResolution U}
       {A' : ProjectiveResolution U'} (s : ProjectiveResolution.Hom A A' v) :
       s.hom.f 0 ≫ A'.π.f 0 = A.π.f 0 ≫ v :=
     s.hom_f_zero_comp_π_f_zero.trans

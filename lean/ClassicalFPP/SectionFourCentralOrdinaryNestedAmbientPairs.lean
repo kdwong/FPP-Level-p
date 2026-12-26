@@ -35,27 +35,27 @@ local notation "J" => centralOriginalCartanParabolic s hs hpos μ hμ hlen hform
 
 /-- The original content Levi with the full common compact group,
 obtained by restricting its actual original compact Levi pair. -/
-def centralOriginalCommonContentLeviAmbientPair : AlgebraicPair A (R).l :=
+def centralOriginalCommonContentLeviAmbientPair : PairCoordinates A (R).l :=
   coordinateRestrictedPair (R).leviPair
     (centralOriginalCommonLeviComplexRestriction s hs μ)
 
 /-- The ordinary Levi with the same full common compact group,
 obtained by restricting its actual ordinary compact Levi pair. -/
-def centralOriginalCommonOrdinaryLeviAmbientPair : AlgebraicPair A (G).levi :=
+def centralOriginalCommonOrdinaryLeviAmbientPair : PairCoordinates A (G).levi :=
   coordinateRestrictedPair
     (centralOriginalOrdinaryLeviPair s hs hpos μ hμ hlen hform)
     (centralOriginalCommonOrdinaryComplexRestriction s hs μ)
 
 /-- The original content Levi retains its exact compact restriction. -/
 def centralOriginalCommonContentLeviCompactRestriction :
-    AlgebraicPair.CompactRestriction (R).leviPair
+    PairCoordinates.CompactRestriction (R).leviPair
       (centralOriginalCommonContentLeviAmbientPair s hs hpos μ hμ hlen hform) :=
   coordinatePairRestriction (R).leviPair
     (centralOriginalCommonLeviComplexRestriction s hs μ)
 
 /-- The ordinary Levi retains its exact compact restriction. -/
 def centralOriginalCommonOrdinaryLeviCompactRestriction :
-    AlgebraicPair.CompactRestriction
+    PairCoordinates.CompactRestriction
       (centralOriginalOrdinaryLeviPair s hs hpos μ hμ hlen hform)
       (centralOriginalCommonOrdinaryLeviAmbientPair s hs hpos μ hμ hlen hform) :=
   coordinatePairRestriction
@@ -212,4 +212,3 @@ theorem centralOriginalCommonOrdinaryLevi_adjoint_differential
     (centralOriginalCommonAmbient_adjoint_differential s hs μ) D x
 
 end ClassicalFPP.SectionFour
-

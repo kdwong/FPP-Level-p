@@ -251,7 +251,7 @@ variable {B : Type} [Fintype B] (c : B → ℝ) (hcPos : ∀ b, 0 < c b) (hcInj 
   (ν : B → ℂ) (p₀ ℓ₀ : B)
   (hx : ∀ i : Fin 3, w x (exchangeSignedAxes ε (Sum.inl (e (Sum.inl i)))) =
     if i = 2 then c ℓ₀ else c p₀)
-  (Z : PairModule.{0} (lemma47SplitLeviPair x)) (d : Matrix (Fin 2) (Fin 2) ℂ →ₗ⁅ℂ⁆ Module.End ℂ Z.V)
+  (Z : GKModule.{0} (lemma47SplitLeviPair x)) (d : Matrix (Fin 2) (Fin 2) ℂ →ₗ⁅ℂ⁆ Module.End ℂ Z.V)
 
 local notation "χ" => (lemma47SplitDeterminantParameters x c ν).pullbackAlong
   (lemma47SplitWallParabolicInclusion x y) (lemma47SplitWallParabolicInclusion_tangent x y φ hφ hBx)

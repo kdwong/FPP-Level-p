@@ -2,7 +2,7 @@ import ClassicalFPP.PairDualCompletionRestriction
 
 noncomputable section
 
-open CategoryTheory WithConv ClassicalFPP.RationalComodule ClassicalFPP.PairModule ClassicalFPP.CompactHecke
+open CategoryTheory WithConv ClassicalFPP.RationalComodule ClassicalFPP.GKModule ClassicalFPP.CompactHecke
 open scoped TensorProduct
 
 namespace ClassicalFPP.PairHecke
@@ -10,7 +10,7 @@ namespace ClassicalFPP.PairHecke
 universe u
 
 variable {B g ι : Type u} [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
   (D : ι → TauCeti.Subcoalgebra ℂ B)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
@@ -24,7 +24,7 @@ include hDfin in
 pairing separates the original coefficient and the transposed compact local
 identities have finite-dimensional images. -/
 theorem surjective_restrictedDual_of_separating_finiteSupport
-    {X Y : PairModule.{u} P} (f : X ⟶ restrictedDualModule Y hB hP)
+    {X Y : GKModule.{u} P} (f : X ⟶ restrictedDualModule Y hB hP)
     (hsep : ∀ v : Y.V, (∀ x : X.V, restrictedDualEvaluation Y.coaction hB (linearMap f x) v = 0) → v = 0)
     (hfin : ∀ s : Finset ι, FiniteDimensional ℂ (LinearMap.range (CompactHecke.inverseCut D hD Y.coaction s))) :
     Function.Surjective (linearMap f) := by

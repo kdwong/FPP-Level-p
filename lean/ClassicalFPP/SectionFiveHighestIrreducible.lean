@@ -1,7 +1,7 @@
 import ClassicalFPP.SectionFiveVermaHighestLine
 import ClassicalFPP.SectionFiveVermaCentralCharacter
 import ClassicalFPP.SectionFiveHighestDominance
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PositiveRootHighestWeight
+import ClassicalFPP.RetainedLieResults
 import Mathlib.RingTheory.SimpleModule.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.Module
 

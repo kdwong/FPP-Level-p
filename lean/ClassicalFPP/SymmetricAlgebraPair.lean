@@ -3,7 +3,7 @@ import ClassicalFPP.SymmetricAlgebraDerivation
 import ClassicalFPP.TensorDerivation
 import ClassicalFPP.PairRationalTensor
 
-/-! Symmetric algebras of algebraic-pair modules. -/
+/-! Symmetric algebras of algebraic-joint modules. -/
 
 noncomputable section
 open TauCeti.Comodule ClassicalFPP.RationalComodule
@@ -14,13 +14,13 @@ set_option maxHeartbeats 700000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 attribute [local instance] LieRing.ofAssociativeRing
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair B g} (X : PairModule.{u} P)
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g} (X : GKModule.{u} P)
 
 local notation "S" => SymmetricAlgebra ℂ X.V
 local notation "ι" => SymmetricAlgebra.ι ℂ X.V
@@ -144,28 +144,29 @@ private theorem coefficientDerivation_eq (z : g ⊗[ℂ] B) (w : S ⊗[ℂ] B) :
 
 /-- The symmetric algebra carries the derivation action and the
 multiplicative rational coaction of the original algebraic pair. -/
-def symmetricAlgebra : PairModule.{u} P where
+def symmetricAlgebra : GKModule.{u} P where
   V := ModuleCat.of ℂ S
   action := symmetricAction X
   coaction := SymmetricAlgebraCoaction.comodule X.coaction
-  differential D := LinearMap.ext (symmetric_differential X D)
-  covariance := by
-    let _ := P.adjoint
-    let _ := SymmetricAlgebraCoaction.comodule X.coaction
-    let _ := tensor ℂ B g S
-    let L := TensorProduct.lift (symmetricAction X).toLinearMap
-    refine ⟨⟨L, ?_⟩, rfl⟩
-    apply TensorProduct.ext'
-    intro x a
-    change L.rTensor B ((tensor ℂ B g S).coact (x ⊗ₜ[ℂ] a)) =
-      SymmetricAlgebraCoaction.algebraMap X.coaction (L (x ⊗ₜ[ℂ] a))
-    rw [tensor_coact, tensorCoact_tmul]
-    exact (coefficientDerivation_eq X (P.adjoint.coact x)
-      (SymmetricAlgebraCoaction.algebraMap X.coaction a)).symm.trans
-        (symmetric_coaction_action X x a).symm
+  compatible := by
+    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+    · exact fun D ↦ LinearMap.ext (symmetric_differential X D)
+    · let _ := P.adjoint
+      let _ := SymmetricAlgebraCoaction.comodule X.coaction
+      let _ := tensor ℂ B g S
+      let L := TensorProduct.lift (symmetricAction X).toLinearMap
+      refine ⟨⟨L, ?_⟩, rfl⟩
+      apply TensorProduct.ext'
+      intro x a
+      change L.rTensor B ((tensor ℂ B g S).coact (x ⊗ₜ[ℂ] a)) =
+        SymmetricAlgebraCoaction.algebraMap X.coaction (L (x ⊗ₜ[ℂ] a))
+      rw [tensor_coact, tensorCoact_tmul]
+      exact (coefficientDerivation_eq X (P.adjoint.coact x)
+        (SymmetricAlgebraCoaction.algebraMap X.coaction a)).symm.trans
+          (symmetric_coaction_action X x a).symm
 
 @[simp] theorem symmetricAlgebra_action_ι (x : g) (v : X.V) :
     (symmetricAlgebra X).action x (ι v) = ι (X.action x v) :=
   SymmetricAlgebraDerivation.extension_ι (X.action x) v
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

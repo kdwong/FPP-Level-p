@@ -1,3 +1,4 @@
+import ClassicalFPP.SectionFourSymplecticTheorem23
 import ClassicalFPP.SectionFourLemma44Planes
 import ClassicalFPP.SectionFourLemma44Zero
 import ClassicalFPP.SectionFourCentralDuality
@@ -45,10 +46,9 @@ theorem centralNormalInductionStatement_of_classification
 /-- Lemma 4.4. The oriented central weight is chosen once, before the
 quantification over prescribed representations. The actual normalized
 induction, full compact actions and the same real continuous parameter
-are retained. The hypotheses are the existing Theorem 2.3 interface and
-the separately authorized reusable SR--V classification statements. -/
+are retained. Theorem 2.3 supplies the bottom-layer assertion. The SR--V
+classification hypotheses are explicit. -/
 theorem original_lemma44
-    (h23 : ∀ n : ℕ, Theorem23Statement (originalSymplecticCartanPair n))
     (hSRV : OrdinaryInduction.SRV.SymplecticClassificationStatements) :
     Lemma44Statement := by
   intro n mu hmu
@@ -58,10 +58,10 @@ theorem original_lemma44
   · let hcentral := centralWeight_antitone mu hmu
     exact ⟨s, j, b, centralWeight mu, Or.inl rfl, hcentral, hlen, hform,
       centralNormalInductionStatement_of_classification (centralWeight mu) hcentral hlen hform
-        (h23 (centralRank mu)) hSRV⟩
+        (symplecticTheorem23 (centralRank mu)) hSRV⟩
   · let hdual := dualWeight_antitone (centralWeight mu) (centralWeight_antitone mu hmu)
     exact ⟨s, j, b, dualWeight (centralWeight mu), Or.inr rfl, hdual, hlen, hform,
       centralNormalInductionStatement_of_classification (dualWeight (centralWeight mu)) hdual
-        hlen hform (h23 (centralRank mu)) hSRV⟩
+        hlen hform (symplecticTheorem23 (centralRank mu)) hSRV⟩
 
 end ClassicalFPP.SectionFour

@@ -58,7 +58,7 @@ theorem originalNativeOrdered_hasInfinitesimalCharacter_parameter
 projection and its exact normalized infinitesimal parameter, without an
 additional local character assumption. -/
 theorem originalNativeOrdered_selected_parameter
-    (Z : PairModule (Q).leviPair) (param : Module.Dual ℂ (Q).C.h)
+    (Z : GKModule (Q).leviPair) (param : Module.Dual ℂ (Q).C.h)
     (hZ : (Q).HasLeviInfinitesimalCharacter Z param) :
     ∃ π : Subalgebra.center ℂ (U (Matrix (Fin m) (Fin m) ℂ)) →ₐ[ℂ] U (matrixDiagonalLie m),
       IsMatrixLowerCartanProjection m π ∧

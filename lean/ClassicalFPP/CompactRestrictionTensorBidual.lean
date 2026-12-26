@@ -3,14 +3,14 @@ import ClassicalFPP.PairFiniteDualRestriction
 noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 universe u
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C]
   [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V] (W : ModuleCat.{u} ℂ)
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] (W : ModuleCat.{u} ℂ)
 
 local instance restrictionTensorBidualFinite : FiniteDimensional ℂ (restrictCompact r T).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
@@ -51,4 +51,4 @@ theorem restrictCompactTrivialTensorBidual :
   intro w t
   rfl
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

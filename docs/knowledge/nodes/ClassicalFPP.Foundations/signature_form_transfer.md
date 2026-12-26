@@ -32,4 +32,4 @@ $$
 
 **Proof.** The restriction of $f$ to a positive definite subspace of $V$ is injective: a nonzero vector in its kernel would satisfy $0=H(0)=Q(v)>0$. Its image is positive definite for $H$ and has the same dimension. Apply this to a subspace of dimension $i_+(Q)$. Applying the same argument to $-Q$ and $-H$ proves the negative inequality. $\square$
 
-**Scope.** This is the finite-dimensional implication required after proving the actual bottom-layer form identity in External Theorem 2.3. It does not establish that identity, survival in the selected irreducible subquotient, or the lowest-type correspondence.
+**Scope.** This is the finite-dimensional implication required after proving the actual bottom-layer form identity in Theorem 2.3. It does not establish that identity, survival in the selected irreducible subquotient, or the lowest-type correspondence.

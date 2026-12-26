@@ -50,7 +50,7 @@ def PrescribedPlaneLowestNormalization
     (i : Fin (complementaryWallTimes (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)
       (S.map (plateauTrivialLineAxis e))).card) (t : J → ℂ) (v : ℂ)
     (p : Fin R) (q : Fin b) (sgn : Bool)
-    (Z : PairModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
     (k : ℕ)
     (T : prescribedWallRelativeStandardModule e d hd he S s href Z i false t v ⟶
       prescribedWallRelativeStandardModule e d hd he S s href Z i true t v) : Prop :=
@@ -69,6 +69,6 @@ def PrescribedPlaneLowestNormalization
       (F : U →ₗ[ℂ] V₀.V),
       (∀ (A : compactLie) z, F ⁅A,z⁆ =
         V₀.action (lemma47PlaneLineWallLie frame ε y hc A.val) (F z)) →
-      ∀ z, ev₁ (PairModule.linearMap T (F z)) = ev₀ (F z)
+      ∀ z, ev₁ (GKModule.linearMap T (F z)) = ev₀ (F z)
 
 end ClassicalFPP.SectionFour

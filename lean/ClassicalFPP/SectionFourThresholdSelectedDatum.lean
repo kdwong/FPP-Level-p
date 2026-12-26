@@ -78,7 +78,7 @@ theorem thresholdContentSegment_nonempty (param : Module.Dual ℂ (Q).C.h) :
 
 /-- The actual prescribed original lowest type supplies the input of 2.3. -/
 def thresholdContentBottomLayerInput {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HCModule (P) V) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
+    (X : HarishChandraAction (P) V) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible) (hlow : (D).IsLowest X.compactAction δ)
     (hδ : (D).IsHighestWeight δ (ω (fun i ↦ (μ i : ℂ)))) : BottomLayerInput (C) X :=
   contentTransformBottomLayerInput n μ hμ (F) (hmono) (hodd) (hs) X δ hX hlow hδ
@@ -86,7 +86,7 @@ def thresholdContentBottomLayerInput {V : Type} [AddCommGroup V] [Module ℂ V]
 /-- The selected representation is the genuine one supplied by 2.3
 for the constructed proper threshold parabolic of the same original X. -/
 def thresholdContentSelectedDatum {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HCModule (P) V) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
+    (X : HarishChandraAction (P) V) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible) (hlow : (D).IsLowest X.compactAction δ)
     (hδ : (D).IsHighestWeight δ (ω (fun i ↦ (μ i : ℂ))))
     (h23 : Theorem23Statement (P)) : SectionThree.SelectedCohomologicalDatum (Q) X :=

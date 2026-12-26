@@ -7,17 +7,17 @@ noncomputable section
 open scoped TensorProduct
 open HopfAlgebra
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
 
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g}
+  {P : PairCoordinates B g}
 
 /-- Twisting by a one-dimensional algebraic pair character preserves irreducibility. -/
-theorem isIrreducible_twistCharacter (Z : PairModule.{u} P) (hZ : Z.IsIrreducible)
+theorem isIrreducible_twistCharacter (Z : GKModule.{u} P) (hZ : Z.IsIrreducible)
     (c : GroupLike ℂ B) (a : g →ₗ⁅ℂ⁆ Module.End ℂ Z.V) (t : g →ₗ[ℂ] ℂ)
     (ha : ∀ x v, a x v = Z.action x v + t x • v)
     (ht : ∀ x, t.rTensor B (P.adjoint.coact x) = t x ⊗ₜ[ℂ] (1 : B))
@@ -67,4 +67,4 @@ theorem isIrreducible_twistCharacter (Z : PairModule.{u} P) (hZ : Z.IsIrreducibl
   exact hcar.imp TauCeti.Subcomodule.toSubmodule_eq_bot.mp
     TauCeti.Subcomodule.toSubmodule_eq_top.mp
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

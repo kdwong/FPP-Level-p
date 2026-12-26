@@ -45,7 +45,7 @@ include e d hd he in
 /-- A single compact constituent below the bound detects the change of
 the actual upper action at every nonzero deformation parameter. -/
 theorem plateauTrivialLine_detects_varying_upper_action
-    (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : PairModule (originalSymplecticCartanPair m).algebraicPair)
+    (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : GKModule (originalSymplecticCartanPair m).pairCoordinates)
     (δ : CompactType C) (η : Fin rank → ℤ)
     (hδ : (originalNativeCompactWeightData rank).IsHighestWeight δ
       (originalNativeCompactWeight rank (fun i ↦ (η i : ℂ))))

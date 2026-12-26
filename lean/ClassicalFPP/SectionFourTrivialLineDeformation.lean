@@ -62,7 +62,7 @@ same normalized family, and its long image is the specified quotient. -/
 theorem plateauTrivialLine_algebraic_deformation_and_strip
     (k : Fin R → ℕ) (hk₂ : ∀ i, 2 ≤ k i)
     {W : Type} [AddCommGroup W] [Module ℂ W]
-    (H : HCModule (originalSymplecticCartanPair m) W) (hH : H.IsIrreducible)
+    (H : HarishChandraAction (originalSymplecticCartanPair m) W) (hH : H.IsIrreducible)
     (hHpos : H.IsUnitarizable)
     (uH : W) (huH : uH ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
@@ -92,11 +92,11 @@ theorem plateauTrivialLine_algebraic_deformation_and_strip
         α.Crosses (prescribedWallLabel e u) (prescribedWallLabel e z)) ∧
       ∀ v ≥ (0 : ℝ), α.activeThreshold m k <
         (α.activeParameter (plateauTrivialLineParameters S t (v : ℂ))).re)
-    (Q : Ray → PairModule (P).algebraicPair)
+    (Q : Ray → GKModule (P).pairCoordinates)
     (hQ : ∀ v, (Q v).IsIrreducible)
     (hlowest : ∀ v, δ.Occurs (Q v).coaction) :
     let hk : ∀ i, 0 < k i := fun i ↦ lt_of_lt_of_le (by decide) (hk₂ i)
-    let Z := lemma47SplitInducingCoefficient e d hd he (m + 1) k hk H.toPairModule
+    let Z := lemma47SplitInducingCoefficient e d hd he (m + 1) k hk H.toGKModule
     PrescribedTrivialLineKnappSteinData e d hd he S k t s href Z δ Q →
     HasFiniteMultiplicities (Q zeroRay).coaction →
     (∀ i, conj (t i) = t i) → PrescribedTrivialLineSignConclusion δ Q η μ m p hlen := by
@@ -116,7 +116,7 @@ theorem plateauTrivialLine_algebraic_deformation_and_strip
   have hcap' (j : Fin rank) : τ j ≤ ((m + 1 : ℕ) : ℤ) + 1 :=
     (hτdom (Fin.zero_le j)).trans hbd
   let A := F.operator v (sidx i.castSucc) (sidx i.succ) (hreg v _ _ (Nat.le_succ i.val))
-  change Function.Injective (PairModule.compactMultiplicityMap κ (ρ γ.action) A)
+  change Function.Injective (GKModule.compactMultiplicityMap κ (ρ γ.action) A)
   refine prescribedWall_adjacent_injective_of_end_and_plane e d hd he S s href i t (v.val : ℂ)
     α hα hcross (m + 1) (Nat.succ_pos m) k hk (hgap v.val v.property)
     H hH uH huH hscalar hlower δ γ η τ e₀ hη hηdom hτdom hcap' hδ hτ hocc A T hSquare ?_ ?_ ?_
@@ -142,7 +142,7 @@ this choice of walls. -/
 theorem proposition410_trivialLine_algebraic
     (k : Fin R → ℕ) (hk₂ : ∀ i, 2 ≤ k i)
     {W : Type} [AddCommGroup W] [Module ℂ W]
-    (H : HCModule (originalSymplecticCartanPair m) W) (hH : H.IsIrreducible)
+    (H : HarishChandraAction (originalSymplecticCartanPair m) W) (hH : H.IsIrreducible)
     (hHpos : H.IsUnitarizable)
     (uH : W) (huH : uH ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
@@ -167,7 +167,7 @@ theorem proposition410_trivialLine_algebraic
     (hsign : ∀ i, |(t (.inr (.inl i))).re| ≤ ℓ)
     (hfixed : ∀ i ∉ S, |(t (.inr (.inr i))).re| ≤ ℓ)
     (ht : ∀ i, conj (t i) = t i)
-    (Q : Ray → PairModule (P).algebraicPair)
+    (Q : Ray → GKModule (P).pairCoordinates)
     (hQ : ∀ v, (Q v).IsIrreducible)
     (hlowest : ∀ v, δ.Occurs (Q v).coaction)
     (hfin : HasFiniteMultiplicities (Q zeroRay).coaction)
@@ -178,7 +178,7 @@ theorem proposition410_trivialLine_algebraic
           w (lemma47SplitAxis I e d) i < w (lemma47SplitAxis I e d) j),
       let hk : ∀ i, 0 < k i := fun i ↦ lt_of_lt_of_le (by decide) (hk₂ i)
       Nonempty (PrescribedTrivialLineKnappSteinData e d hd he S k t s href
-        (lemma47SplitInducingCoefficient e d hd he (m + 1) k hk H.toPairModule) δ Q)) :
+        (lemma47SplitInducingCoefficient e d hd he (m + 1) k hk H.toGKModule) δ Q)) :
     PrescribedTrivialLineSignConclusion δ Q η μ m p hlen := by
   have hcap : η 0 ≤ (m + 1 : ℕ) := by
     rw [hη]

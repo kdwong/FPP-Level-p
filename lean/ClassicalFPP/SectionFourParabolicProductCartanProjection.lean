@@ -157,9 +157,9 @@ theorem leviCharacter_of_productFactor
     (hNr : ∀ x : Q.leviPositiveRootSubalgebra,
       (E.symm x.val).1 ∈ Q₁.leviPositiveRootSubalgebra)
     (hρ : ∀ H, Q.rhoL (i H) = Q₁.rhoL H)
-    (Z : PairModule.{w} Q.leviPair) (ψ : Module.Dual ℂ Q.C.h)
+    (Z : GKModule.{w} Q.leviPair) (ψ : Module.Dual ℂ Q.C.h)
     (hZ : Q.HasLeviInfinitesimalCharacter Z ψ)
-    (M : PairModule.{w} Q₁.leviPair) (T : M.V →ₗ[ℂ] Z.V) (hT : Function.Injective T)
+    (M : GKModule.{w} Q₁.leviPair) (T : M.V →ₗ[ℂ] Z.V) (hT : Function.Injective T)
     (hLie : ∀ (x : Q₁.l) (v : M.V), T (M.action x v) = Z.action (E (x, 0)) (T v)) :
     Q₁.HasLeviInfinitesimalCharacter M (ψ.comp i.toLinearMap) := by
   obtain ⟨p, hp, hχ⟩ := hZ

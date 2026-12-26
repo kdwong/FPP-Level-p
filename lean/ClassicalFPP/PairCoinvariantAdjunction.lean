@@ -7,23 +7,23 @@ noncomputable section
 open CategoryTheory TauCeti.Comodule WithConv
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair A g}
+  {P : PairCoordinates A g}
 
 /-- Relations for simultaneous Lie algebra and rational compact coinvariants. -/
-def coinvariantRelations (X : PairModule.{u} P) : Submodule ℂ X.V :=
+def coinvariantRelations (X : GKModule.{u} P) : Submodule ℂ X.V :=
   letI := X.coaction
   CompactHecke.coinvariantRelations A X.V ⊔ ⨆ x : g, LinearMap.range (X.action x)
 
-/-- The simultaneous coinvariant space of an algebraic pair module. -/
-abbrev coinvariantSpace (X : PairModule.{u} P) : ModuleCat.{u} ℂ :=
+/-- The simultaneous coinvariant space of an algebraic joint module. -/
+abbrev coinvariantSpace (X : GKModule.{u} P) : ModuleCat.{u} ℂ :=
   ModuleCat.of ℂ (X.V ⧸ coinvariantRelations X)
 
-private theorem coinvariantRelations_le_ker_iff (X : PairModule.{u} P)
+private theorem coinvariantRelations_le_ker_iff (X : GKModule.{u} P)
     (W : ModuleCat.{u} ℂ) (F : X.V →ₗ[ℂ] W) :
     coinvariantRelations X ≤ LinearMap.ker F ↔ X.Intertwines (trivialCoefficients P W) F := by
   letI := X.coaction
@@ -48,12 +48,12 @@ private theorem coinvariantRelations_le_ker_iff (X : PairModule.{u} P)
       exact LinearMap.mem_ker.mpr (h.1 x v)
 
 /-- The quotient to simultaneous coinvariants is equivariant for the trivial action on the target. -/
-def coinvariantProjection (X : PairModule.{u} P) :
+def coinvariantProjection (X : GKModule.{u} P) :
     X ⟶ trivialCoefficients P (coinvariantSpace X) :=
   ofMap (coinvariantRelations X).mkQ ((coinvariantRelations_le_ker_iff X _ _).mp
     (Submodule.ker_mkQ (coinvariantRelations X)).ge)
 
-private theorem coinvariantSpace_hom_ext (X : PairModule.{u} P) {W : ModuleCat.{u} ℂ}
+private theorem coinvariantSpace_hom_ext (X : GKModule.{u} P) {W : ModuleCat.{u} ℂ}
     {f g : coinvariantSpace X ⟶ W}
     (h : ∀ x, f.hom ((coinvariantRelations X).mkQ x) = g.hom ((coinvariantRelations X).mkQ x)) :
     f = g := by
@@ -64,7 +64,7 @@ private theorem coinvariantSpace_hom_ext (X : PairModule.{u} P) {W : ModuleCat.{
   exact h x
 
 /-- Equivariant maps into a trivial module factor uniquely through simultaneous coinvariants. -/
-def coinvariantHomLinearEquiv (X : PairModule.{u} P) (W : ModuleCat.{u} ℂ) :
+def coinvariantHomLinearEquiv (X : GKModule.{u} P) (W : ModuleCat.{u} ℂ) :
     (X ⟶ trivialCoefficients P W) ≃ₗ[ℂ] (coinvariantSpace X ⟶ W) where
   toFun f := ModuleCat.ofHom ((coinvariantRelations X).liftQ (linearMap f)
     ((coinvariantRelations_le_ker_iff X W _).mpr (morphism_intertwines f)))
@@ -74,28 +74,28 @@ def coinvariantHomLinearEquiv (X : PairModule.{u} P) (W : ModuleCat.{u} ℂ) :
   map_add' _ _ := coinvariantSpace_hom_ext X fun _ ↦ rfl
   map_smul' _ _ := coinvariantSpace_hom_ext X fun _ ↦ rfl
 
-@[simp] theorem coinvariantHomLinearEquiv_mkQ (X : PairModule.{u} P) (W : ModuleCat.{u} ℂ)
+@[simp] theorem coinvariantHomLinearEquiv_mkQ (X : GKModule.{u} P) (W : ModuleCat.{u} ℂ)
     (f : X ⟶ trivialCoefficients P W) (x : X.V) :
     (coinvariantHomLinearEquiv X W f).hom ((coinvariantRelations X).mkQ x) = linearMap f x := rfl
 
 /-- The functor of simultaneous Lie algebra and compact coinvariants. -/
-def coinvariantFunctor (P : AlgebraicPair A g) : PairModule.{u} P ⥤ ModuleCat.{u} ℂ where
+def coinvariantFunctor (P : PairCoordinates A g) : GKModule.{u} P ⥤ ModuleCat.{u} ℂ where
   obj := coinvariantSpace
   map {X Y} f := coinvariantHomLinearEquiv X (coinvariantSpace Y) (f ≫ coinvariantProjection Y)
   map_id X := coinvariantSpace_hom_ext X fun _ ↦ rfl
   map_comp {X Y Z} f g := coinvariantSpace_hom_ext X fun _ ↦ rfl
 
-instance (P : AlgebraicPair A g) : (coinvariantFunctor.{u} P).Additive where
+instance (P : PairCoordinates A g) : (coinvariantFunctor.{u} P).Additive where
   map_add := by
     intro X Y f g
     exact coinvariantSpace_hom_ext X fun _ ↦ rfl
 
-@[simp] theorem coinvariantFunctor_map_mkQ {X Y : PairModule.{u} P} (f : X ⟶ Y) (x : X.V) :
+@[simp] theorem coinvariantFunctor_map_mkQ {X Y : GKModule.{u} P} (f : X ⟶ Y) (x : X.V) :
     ((coinvariantFunctor P).map f).hom ((coinvariantRelations X).mkQ x) =
       (coinvariantRelations Y).mkQ (linearMap f x) := rfl
 
 /-- Simultaneous coinvariants are left adjoint to the trivial coefficient functor. -/
-def coinvariantAdjunction (P : AlgebraicPair A g) :
+def coinvariantAdjunction (P : PairCoordinates A g) :
     coinvariantFunctor.{u} P ⊣ trivialCoefficientsFunctor P :=
   Adjunction.mkOfHomEquiv
     { homEquiv := fun X W ↦ (coinvariantHomLinearEquiv X W).toEquiv.symm
@@ -108,7 +108,7 @@ def coinvariantAdjunction (P : AlgebraicPair A g) :
 
 /-- At the full compact Lie algebra, the Lie relations already follow from the compact ones. -/
 theorem coinvariantRelations_eq_compact
-    (hfull : Function.Surjective P.inclusion) (X : PairModule.{u} P) :
+    (hfull : Function.Surjective P.inclusion) (X : GKModule.{u} P) :
     letI := X.coaction
     coinvariantRelations X = CompactHecke.coinvariantRelations A X.V := by
   letI := X.coaction
@@ -128,5 +128,4 @@ theorem coinvariantRelations_eq_compact
   change CompactHecke.comoduleAction X.V f v - f (1 : A) • v = (X.action (P.inclusion D)) v
   rw [hz, zero_smul, sub_zero, X.differential] <;> rfl
 
-end ClassicalFPP.PairModule
-
+end ClassicalFPP.GKModule

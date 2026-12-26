@@ -35,7 +35,7 @@ theorem tmul_mem_isotypic_externalTensor {v : V} {w : W}
     | tmul g z =>
       refine ⟨externalTensorIntertwiningEquiv τ σ ρ π (f ⊗ₜ[ℂ] g) ⊗ₜ[ℂ]
         (u ⊗ₜ[ℂ] z), ?_⟩
-      simp
+      exact externalTensorIntertwiningEquiv_tmul τ σ ρ π f g u z
 
 end Isotypic
 

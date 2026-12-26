@@ -4,15 +4,15 @@ noncomputable section
 
 open CategoryTheory WithConv ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair A g} (hA : AlgebraicPointsSeparate A)
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+  {P : PairCoordinates A g} (hA : AlgebraicPointsSeparate A)
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
 
-/-- Evaluation identifies a finite-dimensional pair module with its double contragredient. -/
+/-- Evaluation identifies a finite-dimensional joint module with its double contragredient. -/
 def finiteDualModuleBidualIso :
     T ≅ finiteDualModule hA (finiteDualModule hA T) := by
   let U := finiteDualModule hA T
@@ -37,5 +37,4 @@ def finiteDualModuleBidualIso :
     change f (atPoint r.ofConv T.coaction v) = atPoint (r⁻¹).ofConv U.coaction f v
     rw [finiteDualModule_atPoint hA T, inv_inv]
 
-end ClassicalFPP.PairModule
-
+end ClassicalFPP.GKModule

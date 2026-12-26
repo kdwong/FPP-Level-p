@@ -53,7 +53,7 @@ theorem centralOrdinary_realPoint_preserves_planeForm
 /-- The same positive inducing form is invariant under the original
 real compact group and skew-invariant under the projected real Lie action. -/
 theorem centralOrdinary_exists_positiveRealInducingForm
-    (J : SRV.InductionGeometry (G) O T) (Z : PairModule.{0} J.leviPair)
+    (J : SRV.InductionGeometry (G) O T) (Z : GKModule.{0} J.leviPair)
     (S : Finset (centralOrdinaryLineIndices (n := n) s))
     (R : DiscretePlaneTensorRealization Z (fun _ ↦ 2) (plane) (C).compact
       (centralOrdinarySubsetSign s hs S)) :
@@ -76,7 +76,7 @@ theorem centralOrdinary_exists_positiveRealInducingForm
 /-- A single positive, real-compact-invariant inducing form gives the mixed
 parabolic trace identity along the moving-line deformation. -/
 theorem centralOrdinary_exists_positiveRealInducingForm_mixed_trace
-    (J : SRV.InductionGeometry (G) O T) (Z : PairModule.{0} J.leviPair)
+    (J : SRV.InductionGeometry (G) O T) (Z : GKModule.{0} J.leviPair)
     (S : Finset (centralOrdinaryLineIndices (n := n) s))
     (R : DiscretePlaneTensorRealization Z (fun _ ↦ 2) (plane) (C).compact
       (centralOrdinarySubsetSign s hs S))

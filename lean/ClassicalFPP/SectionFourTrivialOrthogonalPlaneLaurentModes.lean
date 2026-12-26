@@ -297,9 +297,9 @@ theorem planeTorusCoordinate_tangent_inclusion :
   rw [diagonalLaurentExponent_monomial]
   norm_num
 
-/-- In an algebraic orthogonal-plane pair module, a Laurent character
+/-- In an algebraic orthogonal-plane joint module, a Laurent character
 space is exactly its eigenspace for the compact Cartan element. -/
-theorem planeTorusWeightSpace_eq_eigenspace (S : PairModule planeRationalPair) (q : ℤ) :
+theorem planeTorusWeightSpace_eq_eigenspace (S : GKModule planeRationalPair) (q : ℤ) :
     planeTorusWeightSpace S.coaction q = (S.action planeH).eigenspace (q : ℂ) := by
   ext v
   let c := corestrictRationalComodule planeTorusCoordinate.toCoalgHom S.coaction
@@ -377,7 +377,7 @@ private theorem planeHalfTurn_distinguishes_parity (a q : ℤ) (ha : a = 0 ∨ a
 parity provides the compact realization for the algebraic rank-one
 transition, with its basis normalized by the inducing evaluation. -/
 theorem exists_planeRankOneCompact_basis
-    (S : PairModule planeRationalPair) (ε : S.V →ₗ[ℂ] ℂ) (R : Module.End ℂ ℂ)
+    (S : GKModule planeRationalPair) (ε : S.V →ₗ[ℂ] ℂ) (R : Module.End ℂ ℂ)
     (hε : ∀ v, (∀ k : G, ε (atPoint k.ofConv S.coaction v) = 0) → v = 0)
     (hR : ∀ v, ε (atPoint planeOrthogonalReflectionPoint S.coaction v) = R (ε v))
     (a : ℤ) (ha : a = 0 ∨ a = 1)
@@ -498,7 +498,7 @@ end ZeroWeight
 sign group produces the normalized basis in all weights of the
 prescribed inducing parity. -/
 theorem exists_planeRankOneCompact_basis_of_compactFrobenius
-    (S : PairModule planeRationalPair) (ε : S.V →ₗ[ℂ] ℂ)
+    (S : GKModule planeRationalPair) (ε : S.V →ₗ[ℂ] ℂ)
     (a : ℤ) (ha : a = 0 ∨ a = 1) (b : Bool)
     (hε : ∀ v, (∀ k : G, ε (atPoint k.ofConv S.coaction v) = 0) → v = 0)
     (hR : ∀ v, ε (atPoint planeOrthogonalReflectionPoint S.coaction v) =

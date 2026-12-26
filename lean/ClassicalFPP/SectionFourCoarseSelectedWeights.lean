@@ -170,7 +170,7 @@ theorem coarseContentTwistedWeight_complement_coordinates (ν : Fin n → ℤ)
 /-- The coarse twisted weight relative to the starting weight of the selected datum. -/
 theorem coarseContentTwistedWeight_shift
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    {X : HCModule (originalSymplecticCartanPair n) V} {weight lambdaA : C.Weight}
+    {X : HarishChandraAction (originalSymplecticCartanPair n) V} {weight lambdaA : C.Weight}
     (Z : CorrespondingLeviDatum C X weight lambdaA)
     (ν : Fin n → ℤ) :
     let wν : C.Weight := originalNativeCompactWeight n (fun i ↦ (ν i : ℂ))
@@ -183,7 +183,7 @@ theorem coarseContentTwistedWeight_shift
 
 theorem coarseContentTwistedWeight_selected
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    {X : HCModule (originalSymplecticCartanPair n) V} {lambdaA : C.Weight}
+    {X : HarishChandraAction (originalSymplecticCartanPair n) V} {lambdaA : C.Weight}
     (Z : CorrespondingLeviDatum C X
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))) lambdaA)
     (ν : Fin n → ℤ) :

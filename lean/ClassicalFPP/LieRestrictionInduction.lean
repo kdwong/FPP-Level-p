@@ -1,3 +1,4 @@
+import Mathlib.CategoryTheory.Adjunction.Additive
 import ClassicalFPP.ParabolicInflation
 import ClassicalFPP.RationalInductionLift
 import ClassicalFPP.PairProducts
@@ -9,7 +10,7 @@ noncomputable section
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -19,13 +20,13 @@ section Restriction
 
 variable {B g h : Type u} [CommRing B] [Bialgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {P : AlgebraicPair B g} {Q : AlgebraicPair B h}
+  {P : PairCoordinates B g} {Q : PairCoordinates B h}
   (j : h →ₗ⁅ℂ⁆ g) (hj : j.comp Q.inclusion = P.inclusion)
   (ha : (j.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp j.toLinearMap)
 
 /-- Restrict the Lie action while retaining the same compact group. -/
-def restrictLieFunctor : PairModule.{u} P ⥤ PairModule.{u} Q where
+def restrictLieFunctor : GKModule.{u} P ⥤ GKModule.{u} Q where
   obj := inflate j hj ha
   map {X Y} f := ofMap (X := inflate j hj ha X) (Y := inflate j hj ha Y)
     (linearMap (X := X) (Y := Y) f)
@@ -55,18 +56,18 @@ instance : (restrictLieFunctor j hj ha).ReflectsIsomorphisms where
 
 end Restriction
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule
 
 namespace ClassicalFPP.RationalInduction
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-open PairModule
+open GKModule
 
 universe u
 
 variable {B g : Type u} [CommRing B] [Bialgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp H.incl.toLinearMap)
@@ -75,19 +76,19 @@ variable {B g : Type u} [CommRing B] [Bialgebra ℂ B] [LieRing g] [LieAlgebra �
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
 
-private abbrev inducedObject (Z : PairModule.{u} Q) : PairModule.{u} P :=
+private abbrev inducedObject (Z : GKModule.{u} Q) : GKModule.{u} P :=
   pairModule H P Q Z hP hi hinc hder
 
 local notation "Ind" => inducedObject H P Q hP hi hinc hder
 local notation "Res" => restrictLieFunctor H.incl hinc hi
 
-private def generator (Z : PairModule.{u} Q) : Z ⟶ (Res).obj (Ind Z) :=
+private def generator (Z : GKModule.{u} Q) : Z ⟶ (Res).obj (Ind Z) :=
   ofMap (compactLieInducedGenerator H Z.action) ⟨
     fun x v ↦ (compactLieInducedGenerator_intertwines H Z.action x v).symm,
     (generator_rational H Z.action P.adjoint hP Q.adjoint Z.coaction hi
       (inducing_covariance H Q Z)).symm⟩
 
-private theorem exists_lift (Z : PairModule.{u} Q) (Y : PairModule.{u} P)
+private theorem exists_lift (Z : GKModule.{u} Q) (Y : GKModule.{u} P)
     (f : Z ⟶ (Res).obj Y) : ∃ F : Ind Z ⟶ Y, generator H P Q hP hi hinc hder Z ≫
       (Res).map F = f := by
   have hf := morphism_intertwines f
@@ -96,7 +97,7 @@ private theorem exists_lift (Z : PairModule.{u} Q) (Y : PairModule.{u} P)
   exact ⟨F, hom_ext (LinearMap.ext hF)⟩
 
 /-- Frobenius reciprocity for algebraic induction at fixed compact group. -/
-def lieInducedHomEquiv (Z : PairModule.{u} Q) (Y : PairModule.{u} P) :
+def lieInducedHomEquiv (Z : GKModule.{u} Q) (Y : GKModule.{u} P) :
     (Ind Z ⟶ Y) ≃ (Z ⟶ (Res).obj Y) where
   toFun F := generator H P Q hP hi hinc hder Z ≫ (Res).map F
   invFun f := (exists_lift H P Q hP hi hinc hder Z Y f).choose
@@ -111,14 +112,14 @@ def lieInducedHomEquiv (Z : PairModule.{u} Q) (Y : PairModule.{u} P) :
 local notation "E" => lieInducedHomEquiv H P Q hP hi hinc hder
 local notation "J" => generator H P Q hP hi hinc hder
 
-private theorem lieInducedHomEquiv_postcomp {Z : PairModule.{u} Q}
-    {Y W : PairModule.{u} P} (f : Ind Z ⟶ Y) (q : Y ⟶ W) :
+private theorem lieInducedHomEquiv_postcomp {Z : GKModule.{u} Q}
+    {Y W : GKModule.{u} P} (f : Ind Z ⟶ Y) (q : Y ⟶ W) :
     E Z W (f ≫ q) = E Z Y f ≫ (Res).map q := by
   change J Z ≫ (Res).map (f ≫ q) = (J Z ≫ (Res).map f) ≫ (Res).map q
   rw [Functor.map_comp, Category.assoc]
 
 /-- Enveloping induction at fixed compact group is functorial. -/
-def lieInductionFunctor : PairModule.{u} Q ⥤ PairModule.{u} P where
+def lieInductionFunctor : GKModule.{u} Q ⥤ GKModule.{u} P where
   obj := Ind
   map {Z W} f := (E Z (Ind W)).symm (f ≫ J W)
   map_id Z := (E Z (Ind Z)).injective (by
@@ -133,7 +134,7 @@ def lieInductionFunctor : PairModule.{u} Q ⥤ PairModule.{u} P where
     exact congrArg (fun k : Y ⟶ (Res).obj (Ind Z) ↦ f ≫ k)
       ((E Y (Ind Z)).apply_symm_apply (q ≫ J Z)).symm)
 
-@[simp] theorem lieInduction_map_generator {Z W : PairModule.{u} Q}
+@[simp] theorem lieInduction_map_generator {Z W : GKModule.{u} Q}
     (f : Z ⟶ W) (v : Z.V) :
     linearMap ((lieInductionFunctor H P Q hP hi hinc hder).map f)
         (compactLieInducedGenerator H Z.action v) =
@@ -156,6 +157,9 @@ def lieInductionAdjunction :
           Category.assoc]
         exact congrArg (fun k : Y ⟶ (Res).obj Z ↦ f ≫ k) ((E Y Z).apply_symm_apply q).symm }
 
+instance : (lieInductionFunctor H P Q hP hi hinc hder).Additive :=
+  (lieInductionAdjunction H P Q hP hi hinc hder).left_adjoint_additive
+
 include hP hder in
 /-- Restriction of the Lie action at fixed compact group is exact. -/
 theorem restrictLie_preservesHomology : (Res).PreservesHomology := by
@@ -163,4 +167,3 @@ theorem restrictLie_preservesHomology : (Res).PreservesHomology := by
   exact (Res).preservesHomology_of_preservesEpis_and_kernels
 
 end ClassicalFPP.RationalInduction
-

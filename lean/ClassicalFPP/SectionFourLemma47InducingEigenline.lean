@@ -33,7 +33,7 @@ variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin n)
 local notation "w" => lemma47SplitAxis I₀ e d
 local notation "B" => ℂ ⊗[ℝ] lemma47SplitCompactCoordinate w
 local notation "Levi" => lemma47SplitLeviPair w
-local notation "M" => (originalSymplecticCartanPair m).algebraicPair
+local notation "M" => (originalSymplecticCartanPair m).pairCoordinates
 local notation "p" => (lemma47SplitRotationPoint (n := n) (m := m)
   (R := R) (j := j) (b := b) e d hd he)
 local notation "pprobe" => (lemma47PlaneDiagonalProbe (n := n) (m := m)
@@ -46,8 +46,8 @@ local notation "indcoef" => (lemma47SplitInducingCoefficient (n := n) (m := m)
   (R := R) (j := j) (b := b) e d hd he)
 local notation "res" => (lemma47SplitResidualModule (n := n) (m := m) (Z := Fin m) (J := J₀)
   I₀ e d hd he (Equiv.refl (Fin m)))
-local notation "lines" => (fun {a : ℕ} (A : ℕ) (f : Fin a → Fin j ⊕ Fin b) (T : PairModule Levi) ↦
-  (List.ofFn (fun i ↦ line A (f i))).foldr PairModule.rationalTensorProduct T)
+local notation "lines" => (fun {a : ℕ} (A : ℕ) (f : Fin a → Fin j ⊕ Fin b) (T : GKModule Levi) ↦
+  (List.ofFn (fun i ↦ line A (f i))).foldr GKModule.rationalTensorProduct T)
 local notation "χ" => (lemma47LowestCompactCharacter (m := m) (j := j) (b := b))
 
 private def planeRotationProbe (i : Fin R) (z : ℂˣ) : Rot :=
@@ -96,7 +96,7 @@ theorem mem_lemma47InducingCharacterSubspace {U : Type} [AddCommGroup U] [Module
 
 include e d hd he in
 private theorem inducingCharacterSpace_finrank (A : ℕ) (k : Fin R → ℕ)
-    {E : Type} [AddCommGroup E] [Module ℂ E] (Y : HCModule (originalSymplecticCartanPair m) E)
+    {E : Type} [AddCommGroup E] [Module ℂ E] (Y : HarishChandraAction (originalSymplecticCartanPair m) E)
     (hY : Y.IsIrreducible) (u : E) (hu : u ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
       originalCompactMatrixAction m Y.compactAction X u = ((A : ℂ) * X.trace) • u)
@@ -174,17 +174,17 @@ include e d hd he in
 /-- The distinguished eigenline is one-dimensional for the restriction
 of the original compact inducing coefficient to the rotation subgroup. -/
 theorem lemma47InducingCharacterSpace (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    {E : Type} [AddCommGroup E] [Module ℂ E] (Y : HCModule (originalSymplecticCartanPair m) E)
+    {E : Type} [AddCommGroup E] [Module ℂ E] (Y : HarishChandraAction (originalSymplecticCartanPair m) E)
     (hY : Y.IsIrreducible) (u : E) (hu : u ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
       originalCompactMatrixAction m Y.compactAction X u = ((A : ℂ) * X.trace) • u)
     (hlower : ∀ X : symmetricMatrices (Fin m), Y.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower X)) u = 0) :
-    let Z := indcoef A k hk Y.toPairModule
+    let Z := indcoef A k hk Y.toGKModule
     Module.finrank ℂ (lemma47InducingCharacterSubspace e d hd he Z.coaction A k) = 1 := by
   intro Z
   obtain ⟨f, hf, heval, hsupp⟩ := lemma47InducingTensorLines (n := n) (m := m) (R := R) (j := j) (b := b)
-    e d hd he A k hk Y.toPairModule
+    e d hd he A k hk Y.toGKModule
   exact inducingCharacterSpace_finrank (n := n) (m := m) (R := R) (j := j) (b := b)
     e d hd he A k Y hY u hu hscalar hlower Z.coaction f hf heval hsupp
 

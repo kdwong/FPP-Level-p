@@ -5,11 +5,13 @@ import ClassicalFPP.SectionFourPairCoordinateTransport
 
 noncomputable section
 
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+
 open CategoryTheory LieAlgebra TauCeti.Comodule ClassicalFPP.RationalComodule
+open ClassicalFPP.GKModule
 
 namespace ClassicalFPP.RationalInduction
-
-open PairModule
 
 universe u
 
@@ -21,7 +23,7 @@ local notation "H" => j.range
 local notation "e" => LieEquiv.ofInjective j hj
 
 /-- The same pair written on the range of its Lie inclusion. -/
-def lieRangePair (S : AlgebraicPair A h) : AlgebraicPair A H where
+def lieRangePair (S : PairCoordinates A h) : PairCoordinates A H where
   inclusion := (e).toLieHom.comp S.inclusion
   adjoint := transport S.adjoint (e).symm.toLinearEquiv
 
@@ -29,7 +31,7 @@ private theorem range_incl_eq (x : H) : (H).incl x = j ((e).symm x) := by
   have he := congrArg Subtype.val ((e).apply_symm_apply x)
   exact he.symm
 
-variable {P : AlgebraicPair A g} {P₀ : AlgebraicPair A h}
+variable {P : PairCoordinates A g} {P₀ : PairCoordinates A h}
 
 theorem lieRangePair_inclusion (hi : j.comp P₀.inclusion = P.inclusion) :
     (H).incl.comp (lieRangePair j hj P₀).inclusion = P.inclusion := by
@@ -44,16 +46,16 @@ theorem lieRangePair_adjoint
   letI := P₀.adjoint
   letI := P.adjoint
   letI := (lieRangePair j hj P₀).adjoint
-  let E : TauCeti.Comodule.Hom ℂ A H h := transportHom P₀.adjoint (e).symm.toLinearEquiv
+  let E := transportHom P₀.adjoint (e).symm.toLinearEquiv
   let J : TauCeti.Comodule.Hom ℂ A h g := ⟨j.toLinearMap, ha⟩
   have hf : (J.comp E).toLinearMap = (H).incl.toLinearMap := by
     ext x
     exact (range_incl_eq j hj x).symm
-  simpa only [LinearMap.rTensor_def, hf] using (J.comp E).map_coact
+  simpa only [hf, LinearMap.rTensor_def] using (J.comp E).map_coact
 
-/-- An equivalence on pair modules over the original coordinate algebra. -/
-def lieRangePairEquivalence (P₀ : AlgebraicPair A h) (hA : AlgebraicPointsSeparate A) :
-    PairModule.{u} (lieRangePair j hj P₀) ≌ PairModule.{u} P₀ := by
+/-- An equivalence on joint modules over the original coordinate algebra. -/
+def lieRangePairEquivalence (P₀ : PairCoordinates A h) (hA : AlgebraicPointsSeparate A) :
+    GKModule.{u} (lieRangePair j hj P₀) ≌ GKModule.{u} P₀ := by
   apply SectionFour.pairCoordinateEquivalenceOfIso _ _ hA (BialgEquiv.refl ℂ A) (e)
   · intro D
     change e (P₀.inclusion D) = e (P₀.inclusion (coordinateTangentMap (BialgHom.id ℂ A) D))
@@ -61,19 +63,21 @@ def lieRangePairEquivalence (P₀ : AlgebraicPair A h) (hA : AlgebraicPointsSepa
   · intro p x
     letI := P₀.adjoint
     letI := (lieRangePair j hj P₀).adjoint
-    let E : TauCeti.Comodule.Hom ℂ A H h := transportHom P₀.adjoint (e).symm.toLinearEquiv
-    have he := (atPoint_natural p E.toLinearMap E.map_coact ((e) x)).symm
-    change (e).symm (atPoint p (lieRangePair j hj P₀).adjoint ((e) x)) =
-      atPoint p P₀.adjoint ((e).symm ((e) x)) at he
+    have he := atPoint_natural p ((e).symm.toLinearEquiv.toLinearMap)
+      (transportHom P₀.adjoint (e).symm.toLinearEquiv).map_coact ((e) x)
+    change atPoint p P₀.adjoint ((e).symm ((e) x)) =
+      (e).symm (atPoint p (lieRangePair j hj P₀).adjoint ((e) x)) at he
     have hh := congrArg (e) he
-    have hp : p.comp (BialgEquiv.refl ℂ A).toAlgEquiv.toAlgHom = p :=
-      AlgHom.ext fun _ ↦ rfl
-    simpa only [hp, LieEquiv.apply_symm_apply, LieEquiv.symm_apply_apply] using hh.symm
+    have hp : p.comp (BialgEquiv.refl ℂ A).toAlgEquiv.toAlgHom = p := by
+      ext a
+      rfl
+    rw [hp]
+    simpa only [LieEquiv.apply_symm_apply, LieEquiv.symm_apply_apply] using hh
 
 /-- The two restrictions agree after the identification with the range. -/
 def restrictLieRangeObjIso (hi : j.comp P₀.inclusion = P.inclusion)
     (ha : (j.toLinearMap.rTensor A).comp P₀.adjoint.coact = P.adjoint.coact.comp j.toLinearMap)
-    (hA : AlgebraicPointsSeparate A) (V : PairModule.{u} P) :
+    (hA : AlgebraicPointsSeparate A) (V : GKModule.{u} P) :
     (restrictLieFunctor (H).incl (lieRangePair_inclusion j hj hi) (lieRangePair_adjoint j hj ha)).obj V ≅
       (lieRangePairEquivalence j hj P₀ hA).inverse.obj ((restrictLieFunctor j hi ha).obj V) := by
   refine isoOfLinearEquiv (LinearEquiv.refl ℂ V.V) ⟨?_, ?_⟩
@@ -83,19 +87,16 @@ def restrictLieRangeObjIso (hi : j.comp P₀.inclusion = P.inclusion)
   · symm
     apply colinear_of_algebraicPoints hA
     intro p v
-    change V.V at v
     change atPoint p V.coaction v =
       atPoint p (corestrictRationalComodule (BialgHom.id ℂ A).toCoalgHom V.coaction) v
-    have hp : p.comp (BialgHom.id ℂ A).toAlgHom = p := AlgHom.ext fun _ ↦ rfl
-    simpa only [hp] using
-      (SectionFour.pairCoordinate_corestrict_atPoint (BialgHom.id ℂ A) V.coaction p v).symm
+    rw [SectionFour.pairCoordinate_corestrict_atPoint] <;> rfl
 
-variable {Q : AlgebraicPair B g} {Q₀ : AlgebraicPair B h}
+variable {Q : PairCoordinates B g} {Q₀ : PairCoordinates B h}
 
 /-- The same compact restriction after replacing the Lie inclusion by
 the inclusion of its range. -/
-def lieRangeCompactRestriction (s : AlgebraicPair.CompactRestriction P₀ Q₀) :
-    AlgebraicPair.CompactRestriction (lieRangePair j hj P₀) (lieRangePair j hj Q₀) where
+def lieRangeCompactRestriction (s : PairCoordinates.CompactRestriction P₀ Q₀) :
+    PairCoordinates.CompactRestriction (lieRangePair j hj P₀) (lieRangePair j hj Q₀) where
   coordinate := s.coordinate
   tangent := s.tangent
   inclusion_eq := by
@@ -112,12 +113,12 @@ def lieRangeCompactRestriction (s : AlgebraicPair.CompactRestriction P₀ Q₀) 
     letI := Q₀.adjoint
     letI := (lieRangePair j hj P₀).adjoint
     letI := (lieRangePair j hj Q₀).adjoint
-    let p : TauCeti.Comodule.Hom ℂ A H h := transportHom P₀.adjoint (e).symm.toLinearEquiv
-    let q : TauCeti.Comodule.Hom ℂ B H h := transportHom Q₀.adjoint (e).symm.toLinearEquiv
-    have hP : f.rTensor A ((lieRangePair j hj P₀).adjoint.coact x) =
-        P₀.adjoint.coact ((e).symm x) := p.map_coact_apply x
-    have hQ : f.rTensor B ((lieRangePair j hj Q₀).adjoint.coact x) =
-        Q₀.adjoint.coact ((e).symm x) := q.map_coact_apply x
+    have hP : f.rTensor A ((lieRangePair j hj P₀).adjoint.coact x) = P₀.adjoint.coact (f x) := by
+      have h := LinearMap.congr_fun (transportHom P₀.adjoint (e).symm.toLinearEquiv).map_coact x
+      exact h
+    have hQ : f.rTensor B ((lieRangePair j hj Q₀).adjoint.coact x) = Q₀.adjoint.coact (f x) := by
+      have h := LinearMap.congr_fun (transportHom Q₀.adjoint (e).symm.toLinearEquiv).map_coact x
+      exact h
     change f.rTensor B ((lieRangePair j hj Q₀).adjoint.coact x) =
       f.rTensor B (s.coordinate.toCoalgHom.toLinearMap.lTensor H
         ((lieRangePair j hj P₀).adjoint.coact x))
@@ -126,7 +127,9 @@ def lieRangeCompactRestriction (s : AlgebraicPair.CompactRestriction P₀ Q₀) 
       apply TensorProduct.ext'
       intro z a
       rfl
-    rw [hQ, ← LinearMap.comp_apply, hc, LinearMap.comp_apply, hP]
+    have hc' := LinearMap.congr_fun hc ((lieRangePair j hj P₀).adjoint.coact x)
+    simp only [LinearMap.comp_apply] at hc'
+    rw [hQ, hc', hP]
     exact LinearMap.congr_fun s.adjoint_eq ((e).symm x)
 
 end ClassicalFPP.RationalInduction

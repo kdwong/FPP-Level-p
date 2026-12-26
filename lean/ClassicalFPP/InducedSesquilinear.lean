@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AdjointHarishChandraTransport
+import ClassicalFPP.RetainedLieResults
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedModule
 import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
 

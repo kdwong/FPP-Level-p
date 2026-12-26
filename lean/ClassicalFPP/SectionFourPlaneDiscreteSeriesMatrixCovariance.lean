@@ -1,7 +1,5 @@
 import ClassicalFPP.SectionFourPlaneDiscreteSeriesCircleCovariance
-import ClassicalFPP.SectionFourPlaneOriginalCovariance
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupAdjointCubic
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedGroupAdjoint
+import ClassicalFPP.RealMatrixAdjoint
 
 /-! Adjoint rotation identities in the original plane matrix coordinates. -/
 
@@ -30,21 +28,7 @@ theorem planeDiscreteCompact_complexifiedAdjoint
       (complexifiedGroupAdjoint (I := I₂) planeOriginalPlaneCompact.subtype g Z) =
       planeDiscreteCompactMatrix g * generalLinearMatrixLieEquiv Z *
         planeDiscreteCompactMatrix g⁻¹ := by
-  have hm (A B : Matrix (Fin 2) (Fin 2) ℝ) :
-      realMatrixLieInclusion (A * B) =
-        realMatrixLieInclusion A * realMatrixLieInclusion B :=
-    map_mul ((Algebra.ofId ℝ ℂ).mapMatrix) A B
-  have hg : realMatrixLieInclusion (planeOriginalPlaneCompact.subtype g).val =
-      planeDiscreteCompactMatrix g := rfl
-  have hi : realMatrixLieInclusion ((planeOriginalPlaneCompact.subtype g)⁻¹).val =
-      planeDiscreteCompactMatrix g⁻¹ := rfl
-  induction Z using TensorProduct.induction_on with
-  | zero => simp
-  | add Z Z' hZ hZ' => simp only [map_add, Matrix.mul_add, Matrix.add_mul, hZ, hZ']
-  | tmul z X =>
-    rw [complexifiedGroupAdjoint_tmul, generalLinearMatrixLieEquiv_tmul,
-      unitsLieAlgebraEquiv_lieAdjoint, generalLinearMatrixLieEquiv_tmul, hm, hm, hg, hi]
-    simp only [Matrix.mul_smul, Matrix.smul_mul]
+  exact generalLinearMatrixLieEquiv_complexifiedAdjoint planeOriginalPlaneCompact.subtype g Z
 
 private def rotationMatrix (t : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   planeDiscreteCompactMatrix (planeDiscreteCircleRotation t)

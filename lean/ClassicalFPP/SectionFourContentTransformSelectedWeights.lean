@@ -148,7 +148,7 @@ theorem contentTransformTwistedWeight_complement_coordinates
 for every ambient integral variation. -/
 theorem contentTransformTwistedWeight_selected
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    {X : HCModule (originalSymplecticCartanPair n) V} {lambdaA : C.Weight}
+    {X : HarishChandraAction (originalSymplecticCartanPair n) V} {lambdaA : C.Weight}
     (Z : CorrespondingLeviDatum C X
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))) lambdaA)
     (ν : Fin n → ℤ) :

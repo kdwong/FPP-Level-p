@@ -66,13 +66,13 @@ def originalNoncompactGradedRadical : Submodule ℂ g :=
 
 private theorem grading_matrix_entry (X : g) (i j : Idx) :
     ((C).lie (originalCompactGradingAction n c X)).val i j =
-      ((symplecticDiagonalCoordinate c i : ℂ) - (symplecticDiagonalCoordinate c j : ℂ)) *
+      ((Langlands.signedDiagonalCoordinate c i : ℂ) - (Langlands.signedDiagonalCoordinate c j : ℂ)) *
         ((C).lie X).val i j := by
   have hH : ((C).lie (originalNativeParameterElement n c)).val =
-      Matrix.diagonal (fun k : Idx ↦ (symplecticDiagonalCoordinate c k : ℂ)) := by
+      Matrix.diagonal (fun k : Idx ↦ (Langlands.signedDiagonalCoordinate c k : ℂ)) := by
     rw [originalNativeParameterElement_coordinates]
     ext (i | i) (j | j) <;>
-      simp [symplecticLevi, symplecticLeviMatrix, symplecticDiagonalCoordinate,
+      simp [symplecticLevi, symplecticLeviMatrix, Langlands.signedDiagonalCoordinate,
         Matrix.fromBlocks, Matrix.diagonal_apply]
   change ((C).lie ⁅originalNativeParameterElement n c, X⁆).val i j = _
   rw [(C).lie.map_lie]
@@ -83,7 +83,7 @@ private theorem grading_matrix_entry (X : g) (i j : Idx) :
 
 /-- Strictly positive grading forces precisely the original matrix support. -/
 theorem originalGradedRadical_matrix_support {X : g} (hX : X ∈ originalGradedRadical n c) :
-    ∀ i j : Idx, ¬ symplecticDiagonalCoordinate c j < symplecticDiagonalCoordinate c i →
+    ∀ i j : Idx, ¬ Langlands.signedDiagonalCoordinate c j < Langlands.signedDiagonalCoordinate c i →
       ((C).lie X).val i j = 0 := by
   have hx : X ∈ originalGradingPart n c {z | 0 < z.re} := by
     rw [← originalGradedRadical_eq_gradingPart]

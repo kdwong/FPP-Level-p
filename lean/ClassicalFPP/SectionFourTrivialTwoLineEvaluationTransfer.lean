@@ -160,10 +160,10 @@ open scoped TensorProduct
 
 variable {B A l g : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-  {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+  {P : PairCoordinates A g} {L : PairCoordinates B l}
   (N : OrdinaryInduction.NormalizedData P L)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-  (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule L)
+  (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule L)
 
 local notation "V" => (N.parameterFunctor χ hP).obj Z
 local notation "ev" => N.parameterEvaluation hP χ Z

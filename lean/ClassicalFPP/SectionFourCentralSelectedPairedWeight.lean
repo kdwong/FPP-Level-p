@@ -37,7 +37,7 @@ representation, rather than the original lowest compact type. -/
 theorem centralOriginalSelectedLevi_paired_lowestWeight
     (h23 : Theorem23Statement (P))
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HCModule (P) V)
+    (X : HarishChandraAction (P) V)
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible)
     (hlow : (D).IsLowest X.compactAction δ)

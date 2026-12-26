@@ -60,6 +60,10 @@ theorem matrix_norm_eq_of_dominant_root_sum
     exact (ne_of_gt hs) he.symm
   simpa only [hempty, List.map_nil, List.sum_nil, sub_eq_zero] using hroot
 
+/-- The $i$-th coefficient of the half sum of the positive coordinate roots. -/
+def typeAPositiveRootHalfSum {J : Type*} [Fintype J] [LinearOrder J] (i : J) : ℝ :=
+  ((∑ j with i < j, (1 : ℝ)) - (∑ j with j < i, (1 : ℝ))) / 2
+
 /-- The half sum of the positive coordinate roots is strictly decreasing. -/
 theorem matrix_halfSum_strictAnti :
     StrictAnti (fun i : Fin n ↦ typeAPositiveRootHalfSum i) := by

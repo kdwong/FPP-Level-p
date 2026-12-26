@@ -29,7 +29,7 @@ local notation "g" => ℂ ⊗[ℝ] g₀
 realization to two ordinary modules. The same positive compact form on
 the source supplies the normalization of the long operator. -/
 theorem exists_ordinaryMixedPairing_of_compactHaar
-    (X_neg X_pos : PairModule.{u} P.algebraicPair)
+    (X_neg X_pos : GKModule.{u} P.pairCoordinates)
     (κ : K →* WithConv (A →ₐ[ℂ] ℂ))
     (ev_neg : X_neg.V →ₗ[ℂ] V) (ev_pos : X_pos.V →ₗ[ℂ] V)
     (i : C →* K) (σ : Representation ℂ C V)

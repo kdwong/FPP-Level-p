@@ -70,7 +70,7 @@ theorem lemma47SplitStandardModule_zero_finrank
     (e : Fin 0 ⊕ Sigma I₀ ≃ Fin 0) (d : J₀ → ℝ) (hd : ∀ x, 0 < d x) (he : Function.Injective d)
     (t : J₀ → ℂ) (c : TauCeti.Comodule ℂ A ℂ) :
     let S := lemma47SplitStandardModule e d hd he 1 (isEmptyElim : Fin 0 → ℕ)
-      (fun i ↦ isEmptyElim i) (PairModule.trivialCoefficients (K₀).algebraicPair (ModuleCat.of ℂ ℂ)) t
+      (fun i ↦ isEmptyElim i) (GKModule.trivialCoefficients (K₀).pairCoordinates (ModuleCat.of ℂ ℂ)) t
     letI := c
     letI := S.coaction
     Module.finrank ℂ (TauCeti.Comodule.Hom ℂ A ℂ S.V) = 1 := by
@@ -78,7 +78,7 @@ theorem lemma47SplitStandardModule_zero_finrank
   let B := ℂ ⊗[ℝ] lemma47SplitCompactCoordinate w
   let f := lemma47SplitCompactComplexRestriction w
   let Z := lemma47SplitInducingCoefficient e d hd he 1 (isEmptyElim : Fin 0 → ℕ)
-    (fun i ↦ isEmptyElim i) (PairModule.trivialCoefficients (K₀).algebraicPair (ModuleCat.of ℂ ℂ))
+    (fun i ↦ isEmptyElim i) (GKModule.trivialCoefficients (K₀).pairCoordinates (ModuleCat.of ℂ ℂ))
   have hb : Function.Surjective (algebraMap ℂ B) := by
     intro b
     obtain ⟨a, rfl⟩ := lemma47SplitCompactComplexRestriction_surjective w b
@@ -86,7 +86,7 @@ theorem lemma47SplitStandardModule_zero_finrank
     exact ⟨x, (f.toAlgHom.commutes x).symm⟩
   dsimp only
   rw [lemma47SplitStandardModule_finrank e d hd he 1 (isEmptyElim : Fin 0 → ℕ)
-    (fun i ↦ isEmptyElim i) (PairModule.trivialCoefficients (K₀).algebraicPair (ModuleCat.of ℂ ℂ)) t c]
+    (fun i ↦ isEmptyElim i) (GKModule.trivialCoefficients (K₀).pairCoordinates (ModuleCat.of ℂ ℂ)) t c]
   let _ : TauCeti.Comodule ℂ B ℂ := by
     let _ := c
     exact Corestrict f.toCoalgHom

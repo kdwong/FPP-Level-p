@@ -16,7 +16,7 @@ namespace ClassicalFPP.SectionFour
 
 universe u
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g}
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g}
   {n : ℕ} (s : Fin (n + 1) → ℝ) (μ : Fin (n + 1) → ℤ)
   (hμ : Antitone μ) (hsign : signContentGrading (signedContent μ) = s)
 local notation "p" => (contentLevelIndexSet s 1).card

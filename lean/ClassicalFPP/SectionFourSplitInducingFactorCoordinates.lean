@@ -24,14 +24,14 @@ variable {n m R j b : ℕ}
 
 local notation "w" => lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d
 local notation "L" => lemma47SplitLeviPair w
-local notation "M" => (originalSymplecticCartanPair m).algebraicPair
+local notation "M" => (originalSymplecticCartanPair m).pairCoordinates
 
 private local instance (r : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin r) ℝ) := isKilling_sp
 
 /-- The inducing factors in their prescribed order are the discrete
 planes, the two families of parity lines, and the residual symplectic module. -/
 def lemma47SplitInducingFactors (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : PairModule M) : Fin (R + j + b + 1) → PairModule L :=
+    (H : GKModule M) : Fin (R + j + b + 1) → GKModule L :=
   Fin.snoc (Fin.append (Fin.append (lemma47SplitInducingPlane e d hd he k hk)
       (fun i : Fin j ↦ lemma47SplitInducingLine e d hd he A (.inl i)))
     (fun i : Fin b ↦ lemma47SplitInducingLine e d hd he A (.inr i)))
@@ -40,7 +40,7 @@ def lemma47SplitInducingFactors (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k
 /-- The indexed tensor retains exactly the full inducing coefficient of
 the enlarged normalized standard module. -/
 theorem lemma47SplitInducingCoefficient_eq_nonemptyPairTensor
-    (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : PairModule M) :
+    (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : GKModule M) :
     lemma47SplitInducingCoefficient e d hd he A k hk H =
       nonemptyPairTensor (lemma47SplitInducingFactors e d hd he A k hk H) := by
   simp only [lemma47SplitInducingCoefficient, lemma47SplitInducingFactors, nonemptyPairTensor,
@@ -50,7 +50,7 @@ theorem lemma47SplitInducingCoefficient_eq_nonemptyPairTensor
 are the product of the compact actions and the sum of the Lie actions in
 the indexed tensor of its prescribed factors. -/
 def lemma47SplitInducingCoefficient_indexedCoordinates
-    (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : PairModule M) :
+    (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : GKModule M) :
     let X := lemma47SplitInducingFactors e d hd he A k hk H
     let Z := lemma47SplitInducingCoefficient e d hd he A k hk H
     { E : Z.V ≃ₗ[ℂ] (⨂[ℂ] i, (X i).V) //

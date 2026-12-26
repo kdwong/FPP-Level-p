@@ -16,15 +16,11 @@ attribute [local instance] LieRing.ofAssociativeRing
 
 private theorem real_root_matrix_support {I : Type*} [Fintype I] [DecidableEq I] (p q s t : I ⊕ I)
     (he : symplecticMatrixRootVector p q s t ≠ 0) (v : I → ℝ) :
-    symplecticDiagonalCoordinate v s - symplecticDiagonalCoordinate v t =
-      symplecticDiagonalCoordinate v p - symplecticDiagonalCoordinate v q := by
-  have h := congrArg (fun E : Matrix (I ⊕ I) (I ⊕ I) ℝ ↦ E s t)
-    (lie_symplecticMatrixRootVector v p q)
-  change ((Matrix.diagonal (symplecticDiagonalCoordinate v) * symplecticMatrixRootVector p q -
-    symplecticMatrixRootVector p q * Matrix.diagonal (symplecticDiagonalCoordinate v)) s t) = _ at h
-  rw [Matrix.sub_apply, Matrix.diagonal_mul, Matrix.mul_diagonal] at h
-  change _ = (_ - _) * symplecticMatrixRootVector p q s t at h
-  exact mul_right_cancel₀ he (by linear_combination h)
+    Langlands.signedDiagonalCoordinate v s - Langlands.signedDiagonalCoordinate v t =
+      Langlands.signedDiagonalCoordinate v p - Langlands.signedDiagonalCoordinate v q := by
+  apply mul_right_cancel₀ he
+  rw [← Langlands.diagonal_lie_apply, lie_symplecticMatrixRootVector]
+  rfl
 
 theorem complex_root_matrix_support {I : Type*} [Fintype I] [DecidableEq I] (p q s t : I ⊕ I)
     (he : symplecticMatrixRootVector p q s t ≠ 0) (v : I → ℂ) :
@@ -34,9 +30,9 @@ theorem complex_root_matrix_support {I : Type*} [Fintype I] [DecidableEq I] (p q
   have hi := real_root_matrix_support p q s t he (fun i ↦ (v i).im)
   apply Complex.ext
   · cases p <;> cases q <;> cases s <;> cases t <;>
-      simpa [nativeSignedDiagonal, symplecticDiagonalCoordinate] using hr
+      simpa [nativeSignedDiagonal, Langlands.signedDiagonalCoordinate] using hr
   · cases p <;> cases q <;> cases s <;> cases t <;>
-      simpa [nativeSignedDiagonal, symplecticDiagonalCoordinate] using hi
+      simpa [nativeSignedDiagonal, Langlands.signedDiagonalCoordinate] using hi
 
 theorem signed_coordinate_functions_injective {I : Type*} [Fintype I] [DecidableEq I] :
     Function.Injective (fun p : I ⊕ I ↦

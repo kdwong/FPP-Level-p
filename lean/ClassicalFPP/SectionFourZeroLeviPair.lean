@@ -22,7 +22,7 @@ private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
 private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   isKilling_complexification
 local notation "g" => ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ
-local notation "P" => (originalSymplecticCartanPair n).algebraicPair
+local notation "P" => (originalSymplecticCartanPair n).pairCoordinates
 local notation "L" => originalGradedLeviPair n (0 : Fin n → ℝ)
 local notation "φ" => compactConstantLevelOriginalEquiv n 0
 
@@ -108,13 +108,13 @@ theorem originalZeroLeviPair_inverse_adjoint
 
 /-- The given residual module, with its same vector space, is transported
 to the actual original symplectic pair by the proved zero-Levi equivalence. -/
-@[instance_reducible] def originalZeroLeviModule (Y : PairModule.{0} (L)) : PairModule.{0} (P) :=
+@[instance_reducible] def originalZeroLeviModule (Y : GKModule.{0} (L)) : GKModule.{0} (P) :=
   pairCoordinateTransport (L) (P) (φ).symm.toBialgHom (originalZeroLeviLieEquiv n).symm.toLieHom
     (originalZeroLeviPair_inverse_inclusion n) (originalZeroLeviPair_inverse_adjoint n)
     (compactCoordinateAlgebraicPointsSeparate n) Y
 
 /-- Irreducibility of the same residual module is retained. -/
-theorem originalZeroLeviModule_irreducible (Y : PairModule.{0} (L)) (hY : Y.IsIrreducible) :
+theorem originalZeroLeviModule_irreducible (Y : GKModule.{0} (L)) (hY : Y.IsIrreducible) :
     (originalZeroLeviModule n Y).IsIrreducible :=
   pairCoordinateTransport_irreducible (L) (P) (φ).symm.toBialgHom
     (originalZeroLeviLieEquiv n).symm.toLieHom

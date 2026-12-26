@@ -11,10 +11,10 @@ attribute [local instance] LieRing.ofAssociativeRing
 
 universe u
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g}
+  {P : PairCoordinates B g}
 
-/-- A compact-fixed central element acts by its eigenvalue on an irreducible pair module. -/
-theorem central_action_eq_of_eigenvector (X : PairModule.{u} P) (hX : X.IsIrreducible)
+/-- A compact-fixed central element acts by its eigenvalue on an irreducible joint module. -/
+theorem central_action_eq_of_eigenvector (X : GKModule.{u} P) (hX : X.IsIrreducible)
     (hB : AlgebraicPointsSeparate B) (z : g)
     (hz : ∀ Y : g, ⁅z, Y⁆ = 0)
     (hfix : ∀ p : B →ₐ[ℂ] ℂ, atPoint p P.adjoint z = z)

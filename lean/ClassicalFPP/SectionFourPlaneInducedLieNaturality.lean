@@ -1,9 +1,10 @@
+import SharedGK.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneInductionCoefficientEquiv
 import ClassicalFPP.CompactInducedLieAction
 import ClassicalFPP.SectionFourPlaneOriginalCompactInduction
 import ClassicalFPP.SectionFourPlaneOriginalActions
 import ClassicalFPP.SectionFourPlaneSignedHarishChandra
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicInducedMaps
+import ClassicalFPP.RetainedParabolicInducedMaps
 
 /-!
 # Naturality of the actual plane-and-line induced Lie action
@@ -136,7 +137,7 @@ theorem planeNormalizedOriginalAction_isPlane
     (ρ : Representation ℂ planeOriginalPlaneCompact D)
     (σ : Matrix (Fin 2) (Fin 2) ℂ →ₗ⁅ℂ⁆ Module.End ℂ D)
     (m : ℕ)
-    (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+    (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       planeOriginalPlaneCompact.subtype
       (planeSignedFibreRepresentation ρ m)
       (σ.comp (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
@@ -252,11 +253,11 @@ theorem planeNormalizedOriginalAction_natural
     (ψ : Matrix (Fin 2) (Fin 2) ℂ →ₗ⁅ℂ⁆ Module.End ℂ E)
     (hσ : ∀ X v, a (σ X v) = ψ X (a v))
     (m : ℕ)
-    (hρ : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+    (hρ : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       planeOriginalPlaneCompact.subtype
       (planeSignedFibreRepresentation ρ m)
       (σ.comp (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
-    (hτ : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+    (hτ : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       planeOriginalPlaneCompact.subtype
       (planeSignedFibreRepresentation τ m)
       (ψ.comp (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom)) :
@@ -285,11 +286,11 @@ theorem planeNormalizedAndOppositeMatrixAction_natural
     (ψ : Matrix (Fin 2) (Fin 2) ℂ →ₗ⁅ℂ⁆ Module.End ℂ E)
     (hσ : ∀ X v, a (σ X v) = ψ X (a v))
     (m : ℕ)
-    (hρ : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+    (hρ : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       planeOriginalPlaneCompact.subtype
       (planeSignedFibreRepresentation ρ m)
       (σ.comp (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
-    (hτ : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+    (hτ : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       planeOriginalPlaneCompact.subtype
       (planeSignedFibreRepresentation τ m)
       (ψ.comp (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom)) :
@@ -319,19 +320,19 @@ theorem planeNormalizedAndOppositeMatrixAction_natural
         (planeOriginalMatrixAction
           (planeContragredientAction
             (planeNormalizedOriginalAction (planeSignedFibreRepresentation ρ m)
-              σ' (planeOriginalHarishChandra_contragredient
+              σ' (planeOriginalCompactCompatibility_contragredient
                 (planeSignedFibreRepresentation ρ m) σ hρ) (-x) (-t))) Y f) =
       planeOriginalMatrixAction
         (planeContragredientAction
           (planeNormalizedOriginalAction (planeSignedFibreRepresentation τ m)
-            ψ' (planeOriginalHarishChandra_contragredient
+            ψ' (planeOriginalCompactCompatibility_contragredient
               (planeSignedFibreRepresentation τ m) ψ hτ) (-x) (-t))) Y
         ((planeOriginalInductionCoefficientEquiv a m) f)
     rw [planeContragredientAction_matrix, planeContragredientAction_matrix]
     exact planeNormalizedOriginalAction_natural a σ' ψ' hσ' m
-      (planeOriginalHarishChandra_contragredient
+      (planeOriginalCompactCompatibility_contragredient
         (planeSignedFibreRepresentation ρ m) σ hρ)
-      (planeOriginalHarishChandra_contragredient
+      (planeOriginalCompactCompatibility_contragredient
         (planeSignedFibreRepresentation τ m) ψ hτ)
       (-x) (-t)
       ((generalLinearMatrixLieEquiv (I := Fin 3)).symm
@@ -345,7 +346,7 @@ theorem exists_planeOriginalInducedLieEquiv_of_lowest_circle
     {D : Type*} [AddCommGroup D] [Module ℂ D]
     [LieRingModule planeLie D] [LieModule ℂ planeLie D]
     (ρ : Representation ℂ planeOriginalPlaneCompact D)
-    (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+    (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       planeOriginalPlaneCompact.subtype ρ
       ((planeUntwistedAction (D := D)).comp
         (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
@@ -406,17 +407,17 @@ theorem exists_planeOriginalInducedLieEquiv_of_lowest_circle
     e.map_lie (planeTracelessProjection X) v
   refine ⟨planeOriginalInductionCoefficientEquiv a₀ m, ?_⟩
   intro x t
-  have h₀ : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+  have h₀ : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       planeOriginalPlaneCompact.subtype
       (planeSignedFibreRepresentation ρ₀ m)
       (σ₀.comp (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom) :=
-    planeSignedFibre_harishChandra ρ₀ σ₀ m
-      (planeDiscreteUntwistedHarishChandra k (by omega : 0 < k))
-  have hD : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+    planeSignedFibre_compactCompatibility ρ₀ σ₀ m
+      (planeDiscreteUntwistedCompactCompatibility k (by omega : 0 < k))
+  have hD : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       planeOriginalPlaneCompact.subtype
       (planeSignedFibreRepresentation ρ m)
       (σ.comp (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom) :=
-    planeSignedFibre_harishChandra ρ σ m h
+    planeSignedFibre_compactCompatibility ρ σ m h
   obtain ⟨Γ₀, h₀c, h₀k, h₀p⟩ :=
     exists_planeOriginalCompactInducedAction
       (planeSignedFibreRepresentation ρ₀ m) σ₀ h₀ x t
@@ -432,5 +433,3 @@ theorem exists_planeOriginalInducedLieEquiv_of_lowest_circle
       m x t Γ₀ Γ hΓ₀ hΓ⟩
 
 end ClassicalFPP.SectionFour.RealPlane
-
-

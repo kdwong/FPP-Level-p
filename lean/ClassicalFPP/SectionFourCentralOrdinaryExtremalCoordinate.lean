@@ -31,8 +31,8 @@ def centralOrdinarySinglePlaneDiagonal (i k : Fin s) : ℂˣ :=
 minus two and two, an intertwiner into the prescribed inducing representation
 is determined by its coefficient at the tensor of positive lowest vectors. -/
 theorem centralOrdinaryInducing_zero_of_positiveCoordinate_zero
-    {l W Q : Type} [LieRing l] [LieAlgebra ℂ l] {P : AlgebraicPair O l}
-    {Z : PairModule P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
+    {l W Q : Type} [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates O l}
+    {Z : GKModule P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
     [AddCommGroup W] [Module ℂ W] (d : TauCeti.Comodule ℂ O W) (B : Basis Q ℂ W)
     (S : Finset Line)
     (R : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ : Fin s ↦ 2) π

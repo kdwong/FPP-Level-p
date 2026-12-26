@@ -1,6 +1,6 @@
 import ClassicalFPP.TypeACompactLeviIntersection
 import ClassicalFPP.TypeAOrthogonalAllCharts
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeATwoBlockLeviCharts
+import ClassicalFPP.RetainedTypeATwoBlockLeviCharts
 
 noncomputable section
 

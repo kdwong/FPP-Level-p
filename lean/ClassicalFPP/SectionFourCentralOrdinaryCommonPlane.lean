@@ -72,24 +72,24 @@ theorem centralOriginalOrdinaryFiberCartan_fixed (H : (G).cartan) :
       (centralOriginalCommonAmbientPair s hs mu).adjoint := by
     change corestrictRationalComodule (r).toCoalgHom
       (corestrictRationalComodule (centralOriginalOrdinaryComplexRestriction s hs).toCoalgHom
-        (originalSymplecticCartanPair n).algebraicPair.adjoint) =
+        (originalSymplecticCartanPair n).pairCoordinates.adjoint) =
       corestrictRationalComodule (centralOriginalCommonComplexRestriction s hs mu).toCoalgHom
-        (originalSymplecticCartanPair n).algebraicPair.adjoint
+        (originalSymplecticCartanPair n).pairCoordinates.adjoint
     have hc : corestrictRationalComodule (r).toCoalgHom
         (corestrictRationalComodule (centralOriginalOrdinaryComplexRestriction s hs).toCoalgHom
-          (originalSymplecticCartanPair n).algebraicPair.adjoint) =
+          (originalSymplecticCartanPair n).pairCoordinates.adjoint) =
         corestrictRationalComodule
           ((r).comp (centralOriginalOrdinaryComplexRestriction s hs)).toCoalgHom
-          (originalSymplecticCartanPair n).algebraicPair.adjoint := by
+          (originalSymplecticCartanPair n).pairCoordinates.adjoint := by
       apply TauCeti.Comodule.ext
-      letI := (originalSymplecticCartanPair n).algebraicPair.adjoint
+      letI := (originalSymplecticCartanPair n).pairCoordinates.adjoint
       exact (corestrictCoact_comp (M := g)
         (centralOriginalOrdinaryComplexRestriction s hs).toCoalgHom (r).toCoalgHom).symm
     have he := centralOriginalCommonOrdinaryComplex_comp s hs mu
     exact hc.trans (congrArg
       (fun f : (ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra n) →ₐc[ℂ] T ↦
         corestrictRationalComodule f.toCoalgHom
-          (originalSymplecticCartanPair n).algebraicPair.adjoint) he)
+          (originalSymplecticCartanPair n).pairCoordinates.adjoint) he)
   apply Module.Flat.rTensor_preserves_injective_linearMap (M := T) i hi
   have hF := LinearMap.congr_fun hcol F
   dsimp only [LinearMap.comp_apply] at hF

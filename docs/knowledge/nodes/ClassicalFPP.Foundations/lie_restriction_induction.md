@@ -37,11 +37,11 @@ lean:
   - ClassicalFPP.ZuckermanLieRestrictionTensor
   - ClassicalFPP.ZuckermanLieRestrictionAdjoint
   declarations:
-  - ClassicalFPP.PairModule.restrictLieFunctor
-  - ClassicalFPP.PairModule.restrictLieTensorIso
-  - ClassicalFPP.PairModule.restrictLieFiniteDualIso
-  - ClassicalFPP.PairModule.restrictLieTensorDualIso
-  - ClassicalFPP.PairModule.restrictLie_transposeTensorEvaluation
+  - ClassicalFPP.GKModule.restrictLieFunctor
+  - ClassicalFPP.GKModule.restrictLieTensorIso
+  - ClassicalFPP.GKModule.restrictLieFiniteDualIso
+  - ClassicalFPP.GKModule.restrictLieTensorDualIso
+  - ClassicalFPP.GKModule.restrictLie_transposeTensorEvaluation
   - ClassicalFPP.RationalInduction.lieInducedHomEquiv
   - ClassicalFPP.RationalInduction.lieInduction_map_generator
   - ClassicalFPP.RationalInduction.lieInductionAdjunction

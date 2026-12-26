@@ -150,7 +150,7 @@ theorem lemma47_wall_row_of_contributing_atom
       (EnlargedCompactWeight.original (A : ℤ) k).row
         ((lemma47ProductAxes.trans e).symm i) else 0) = trace)
     {E : Type} [AddCommGroup E] [Module ℂ E]
-    (Y : HCModule (originalSymplecticCartanPair m) E) (hY : Y.IsIrreducible)
+    (Y : HarishChandraAction (originalSymplecticCartanPair m) E) (hY : Y.IsIrreducible)
     (u₀ : E) (hu₀ : u₀ ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
       originalCompactMatrixAction m Y.compactAction X u₀ = ((A : ℂ) * X.trace) • u₀)
@@ -166,7 +166,7 @@ theorem lemma47_wall_row_of_contributing_atom
     (hocc : τ.Occurs (compactPieriTensorCoaction δ (lemma47SymmetricSquare (r + 1))))
     (U : Subrepresentation (matrixBlockPointRepresentation (label ∘ fine) τ.action)) (hU : IsAtom U) :
     let Z := lemma47SplitInducingCoefficient (n := r + 1) (m := m)
-      (R := R) (j := j) (b := b) e d hd he A k hk Y.toPairModule
+      (R := R) (j := j) (b := b) e d hd he A k hk Y.toGKModule
     ∀ (F : (Vec τ) →ₗ[ℂ] Z.V),
       (∃ v ∈ U.toSubmodule, F (atPoint (framePoint).ofConv τ.action v) ≠ 0) →
       (∀ (p : splitCoord d →ₐ[ℂ] ℂ) (v : Vec τ),
@@ -251,5 +251,3 @@ theorem lemma47_planeLine_wall_spread
   rwa [hdiff, abs_of_nonneg (Int.natCast_nonneg _)] at hbound
 
 end ClassicalFPP.SectionFour
-
-

@@ -162,9 +162,9 @@ theorem centralSignSplitCoordinate_add_movingLineDirection
 use the same sign subset and the same ordinary continuous parameter. -/
 theorem centralPlane_sign_exterior_of_inducingDatum
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
     (hY : CentralPlaneInducingDatum hs hpos η hη hlen hform Y) :
-    ∃ (J : SRV.InductionGeometry (G) (O) (T)) (Z : PairModule.{0} J.leviPair)
+    ∃ (J : SRV.InductionGeometry (G) (O) (T)) (Z : GKModule.{0} J.leviPair)
       (S : Finset L) (ν : Module.Dual ℂ (G).splitSpace),
       (centralOriginalInductionGeometry s hs hpos η hη hlen hform).SameCompactRestrictions J ∧
       S.card = j ∧ J.IsDominant ν ∧
@@ -173,7 +173,7 @@ theorem centralPlane_sign_exterior_of_inducingDatum
         (LinearLeviCoordinates.plane (F) (P) (centralLinearLeviCoordinates s hs hpos η hη hlen hform))
         (centralLinearLeviCoordinates s hs hpos η hη hlen hform).compact
         (centralOrdinarySubsetSign s hs S)) ∧
-      ComparisonData.IsPrescribedQuotient Y.toPairModule (J.data.ordinaryFrom Z ν) ∧
+      ComparisonData.IsPrescribedQuotient Y.toGKModule (J.data.ordinaryFrom Z ν) ∧
       ∀ (h : ℝ) (B : Module.Basis (Fin r) ℂ (Fin r → ℂ)),
         let x := fun q : L ↦ (centralSignSplitCoordinate hs hpos η hη hlen hform ν q.val).re
         (∃ q ∈ S, h ≤ x q) → 0 < j ∧
@@ -235,7 +235,7 @@ theorem zeroPlane_sign_exterior_of_inducingDatum {r j b : ℕ}
     (hform : ∀ i, η i = if i.val < 0 + j then 1 else if i.val < 0 + j + b then 0 else -1)
     (hInd : CentralNormalInductionStatement η hη hlen hform)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
     (δ : CompactType (compactSymplecticCoordinateAlgebra r))
     (hY : Y.IsIrreducible) (hδlow : (originalNativeCompactWeightData r).IsLowest Y.compactAction δ)
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ
@@ -246,7 +246,7 @@ theorem zeroPlane_sign_exterior_of_inducingDatum {r j b : ℕ}
     ∃ (S : Set.powersetCard (Fin r) j) (ν : Module.Dual ℂ (Fin r → ℂ)),
       ZeroFinePrincipalData.IsDominant ν ∧
       (∀ i, (ZeroFinePrincipalData.splitCoordinate ν i).im = 0) ∧
-      ComparisonData.IsPrescribedQuotient Y.toPairModule
+      ComparisonData.IsPrescribedQuotient Y.toGKModule
         ((originalZeroFinePrincipalData r).principal
           (zeroFineSignModule (zeroSignCartanPair r)
             (∏ i ∈ S.val, Multiplicative.ofAdd (Pi.single i 1))) ν) ∧

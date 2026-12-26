@@ -1,3 +1,6 @@
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleMultiplicity
+import ClassicalFPP.SmoothPartIntertwiner
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoinductionExactness
 
 noncomputable section
@@ -29,7 +32,7 @@ def compactInducedMap (ρ : Representation ℂ C V) (τ : Representation ℂ C W
       Representation.IntertwiningMap
         (smoothLocallyFinitePart I (coind i ρ)).toRepresentation
         (smoothLocallyFinitePart I (coind i τ)).toRepresentation where
-  toFun F := smoothLocallyFinitePartMap I (coindMap i F)
+  toFun F := ClassicalFPP.smoothPartIntertwiner I (coindMap i F)
   map_add' _ _ := by ext f k; rfl
   map_smul' _ _ := by ext f k; rfl
 
@@ -39,6 +42,18 @@ theorem compactInducedMap_apply
     (F : Representation.IntertwiningMap ρ τ)
     (f : (smoothLocallyFinitePart I (coind i ρ)).toSubmodule) (k : K) :
     (compactInducedMap (I := I) i ρ τ F f).val.val k = F (f.val.val k) := rfl
+
+/-- A section of the coefficient map induces a section on smooth
+compact-finite functions. Semisimplicity gives such a section. -/
+theorem compactInducedMap_surjective
+    {ρ : Representation ℂ C V} {τ : Representation ℂ C W}
+    (hρ : ρ.IsSemisimpleRepresentation) (q : ρ.IntertwiningMap τ)
+    (hq : Function.Surjective q) :
+    Function.Surjective (compactInducedMap (I := I) i ρ τ q) := by
+  obtain ⟨a, ha⟩ := exists_intertwining_lift_of_semisimple hρ q hq (IntertwiningMap.id τ)
+  intro f
+  refine ⟨compactInducedMap (I := I) i τ ρ a f, ?_⟩
+  exact Subtype.ext (Subtype.ext (funext fun k ↦ ha (f.val.val k)))
 
 @[simp]
 theorem compactInducedMap_id (ρ : Representation ℂ C V) :

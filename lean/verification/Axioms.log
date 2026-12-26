@@ -1,0 +1,167 @@
+'ClassicalFPP.theorem23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.theorem23_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.theorem23_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.theorem23_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.theorem23_harishChandra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.theorem23_harishChandra_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.theorem23_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.rightInductionIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.leftInductionIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.induced_joint_subquotient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.RealCoveringGroups.ComplexifiedPair.compatible_iff_unique_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.ComplexifiedPair.harishChandra_iff_unique_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.ComplexifiedPair.isHarishChandraModule_iff_smoothCompatibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ABPTV.bottomLayerOnGK_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.imageInQuotient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.readSelection_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.corresponds_has_datum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.isLeviForm_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.signatureComparison_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.weightIdentities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.lowestCorrespondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.selected_of_selectedHC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.finite_isotypic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.SignatureComparison.inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.IsLeviForm.real_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.SignatureInclusion.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.BottomLayerFormEmbedding.inertia_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.HermitianSignatureDecomposition.inertia_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.inertia_real_smul_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.BottomLayerFormEmbedding.scalar_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.HarishChandra.comoduleEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.HarishChandra.GK.coaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.HarishChandra.GK.coaction_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.HarishChandra.GK.coaction_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.HarishChandra.GK.coaction_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.HarishChandra.GK.solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.HarishChandra.GK.cofree_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.HarishChandra.GK.instEnoughInjectives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.HarishChandra.GK.instEnoughProjectives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.HarishChandra.GK.inducedPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.HarishChandra.GK.projectiveResolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.HarishChandra.GK.injectiveResolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.HarishChandra.GK.ofHeckeAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.HarishChandra.GK.heckeHomEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.HarishChandra.GK.heckeAction_ofHeckeAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.Stable.induce' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.Stable.coinduce' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.Stable.inductionAdjunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.Stable.coinductionAdjunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.Stable.exact_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.Stable.Projection.normalizedCoinduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.Opposed.normalizedInduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.zuckerman' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.bernstein' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.zuckermanAdjunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.bernsteinAdjunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.rightZuckerman' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.leftBernstein' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.rightZuckermanTwistIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.rightCohomologicalInduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.leftCohomologicalInduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.inductionIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.leftInductionIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.ordinaryZuckermanIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.rightZuckerman_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.leftBernstein_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.rightInduction_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.leftInduction_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.theorem23_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.Stable.induction_preservesMonomorphisms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.Stable.restriction_preservesInjectives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.Stable.intersectionInductionMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.Stable.existsUnique_on_generators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.Stable.exists_coinduction_morphism' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.changeInduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.changeZuckerman' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.changeRightZuckerman' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ABPTV.FullLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.isotypic_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.oppositeComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.oppositeComparison_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.compactComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.bottomLayerOnGK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.imageInQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.HasLeviParameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.WeightIdentities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.SignatureInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.Corresponds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.Selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.comparison_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.compactComparison_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.compactEvaluation_derived_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.bottomLayer_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.isHarishChandraModule_comp_automorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.HarishChandra.GK.isSubquotient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.HarishChandra.HC.simple_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

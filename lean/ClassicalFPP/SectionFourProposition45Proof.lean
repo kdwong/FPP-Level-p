@@ -1,3 +1,4 @@
+import ClassicalFPP.SectionFourLemma44Theorem
 import ClassicalFPP.SectionFourProposition45CentralDatum
 import ClassicalFPP.SectionFourProposition45PlaneRay
 import ClassicalFPP.SectionFourProposition45LineRay
@@ -45,33 +46,33 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 real character of its dual with the same absolute spectrum. -/
 private theorem centralDualHC_real_parameter {r : ℕ} (η : Fin r → ℤ) (hη : Antitone η)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
     (ψ : Module.Dual ℂ (originalNativeFullCartan r))
     (hψ : Y.HasInfinitesimalCharacter ((originalLowestPositiveCartan r η hη).centralCharacter ψ))
     (hreal : ∀ i, ((originalNativeFullWeightBasis r).repr ψ i).im = 0) :
     ∃ χ : Module.Dual ℂ (originalNativeFullCartan r),
-      (centralDualHCModule r Y).HasInfinitesimalCharacter
+      (centralDualHarishChandraAction r Y).HasInfinitesimalCharacter
         ((originalLowestPositiveCartan r (dualWeight η) (dualWeight_antitone η hη)).centralCharacter χ) ∧
       (∀ i, ((originalNativeFullWeightBasis r).repr χ i).im = 0) ∧
       coordinateAbsoluteRealSpectrum (originalNativeFullWeightBasis r) χ =
         coordinateAbsoluteRealSpectrum (originalNativeFullWeightBasis r) ψ := by
   let C := originalLowestPositiveCartan r η hη
   let C' := originalLowestPositiveCartan r (dualWeight η) (dualWeight_antitone η hη)
-  exact centralDual_nativeSpectrum r Y.toPairModule
+  exact centralDual_nativeSpectrum r Y.toGKModule
     C.positiveElement C'.positiveElement C.regular C'.regular ψ hψ hreal
 
 /-- The Weyl orbit of the reflected parameter has the same multiset of
 absolute coordinates. Thus reflection preserves the prescribed spectral gap. -/
 private lemma centralDual_preserves_real_gap {r : ℕ} (η : Fin r → ℤ) (hη : Antitone η)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V) (hY : Y.IsIrreducible)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V) (hY : Y.IsIrreducible)
     (ψ : Module.Dual ℂ (originalNativeFullCartan r))
     (hψ : Y.HasInfinitesimalCharacter ((originalLowestPositiveCartan r η hη).centralCharacter ψ))
     (hreal : ∀ i, ((originalNativeFullWeightBasis r).repr ψ i).im = 0)
     {ℓ h : ℝ} (hgap : ∀ i, |((originalNativeFullWeightBasis r).repr ψ i).re| ≤ ℓ ∨
       h ≤ |((originalNativeFullWeightBasis r).repr ψ i).re|)
     (φ : Module.Dual ℂ (originalNativeFullCartan r))
-    (hφ : (centralDualHCModule r Y).HasInfinitesimalCharacter
+    (hφ : (centralDualHarishChandraAction r Y).HasInfinitesimalCharacter
       ((originalLowestPositiveCartan r (dualWeight η) (dualWeight_antitone η hη)).centralCharacter φ)) :
     (∀ i, ((originalNativeFullWeightBasis r).repr φ i).im = 0) ∧
     (∀ i, |((originalNativeFullWeightBasis r).repr φ i).re| ≤ ℓ ∨
@@ -98,10 +99,10 @@ private lemma centralDual_preserves_real_gap {r : ℕ} (η : Fin r → ℤ) (hη
 /-- Lowest types pass to the dual Harish-Chandra module with its given
 compact action. This comparison is independent of the realization of the module. -/
 private theorem centralDualHC_lowest (t : ℕ) {W : Type} [AddCommGroup W] [Module ℂ W]
-    (M : HCModule (originalSymplecticCartanPair t) W)
+    (M : HarishChandraAction (originalSymplecticCartanPair t) W)
     (κ : CompactType (compactSymplecticCoordinateAlgebra t))
     (hκ : (originalNativeCompactWeightData t).IsLowest M.compactAction κ) :
-    (originalNativeCompactWeightData t).IsLowest (centralDualHCModule t M).compactAction
+    (originalNativeCompactWeightData t).IsLowest (centralDualHarishChandraAction t M).compactAction
       (centralDualCompactType κ) :=
   centralDualCompact_lowest t M.compactAction κ hκ
 
@@ -114,7 +115,7 @@ private theorem dual_half_bound_of_selected_character
     (hform : ∀ i, dualWeight η i =
       if i.val < s + j then 1 else if i.val < s + j + b then 0 else -1)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
     (h23 : Theorem23Statement (originalSymplecticCartanPair r))
     (h23p : Theorem23PacketStagesStatement (originalSymplecticCartanPair r))
     (δ : CompactType (compactSymplecticCoordinateAlgebra r)) (hY : Y.IsIrreducible)
@@ -130,8 +131,8 @@ private theorem dual_half_bound_of_selected_character
           |((originalNativeFullWeightBasis r).repr
             (ξ + (show Module.Dual ℂ (originalNativeFullCartan r) from Q.rhoU)) i).re| ≤ ℓ) :
     CentralFineRestoredHalfBound (dualWeight η) (dualWeight_antitone η hη) hlen hform
-      (centralDualHCModule r Y) h23 (centralDualCompactType δ)
-      (centralDualHCModule_irreducible r Y hY) (centralDualHC_lowest r Y δ hδ)
+      (centralDualHarishChandraAction r Y) h23 (centralDualCompactType δ)
+      (centralDualHarishChandraAction_irreducible r Y hY) (centralDualHC_lowest r Y δ hδ)
       (centralDualCompact_highest_integral r δ η hwt) ℓ := by
   intro hp
   let hf' := central_signedContent_ne_zero s hp (dualWeight η) hlen hform
@@ -156,7 +157,7 @@ variable {r s j b : ℕ} (η : Fin r → ℤ) (hη : Antitone η) (hlen : 2 * s 
 /-- The two ordinary inducing cases give the same residual-sign
 conclusion on the central module of the normal form. -/
 theorem moving_sign_ray_of_central_datum (hj : 0 < j)
-    (Y : PairModule.{0} (originalSymplecticCartanPair r).algebraicPair)
+    (Y : GKModule.{0} (originalSymplecticCartanPair r).pairCoordinates)
     (δ τ : CompactType (compactSymplecticCoordinateAlgebra r))
     (hδLowest : (originalNativeCompactWeightData r).IsLowest Y.coaction δ)
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ
@@ -199,7 +200,7 @@ theorem moving_sign_ray_of_central_datum (hj : 0 < j)
         ℓ h hℓ hgap hfixed hmove
 
 theorem moving_sign_residual_of_central_datum (hj : 0 < j)
-    (Y : PairModule.{0} (originalSymplecticCartanPair r).algebraicPair)
+    (Y : GKModule.{0} (originalSymplecticCartanPair r).pairCoordinates)
     (δ τ : CompactType (compactSymplecticCoordinateAlgebra r))
     (hδLowest : (originalNativeCompactWeightData r).IsLowest Y.coaction δ)
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ
@@ -215,7 +216,7 @@ theorem moving_sign_residual_of_central_datum (hj : 0 < j)
 Harish-Chandra module, before a particular central factor is selected. -/
 private theorem moving_sign_hc_ray
     {W : Type} [AddCommGroup W] [Module ℂ W]
-    (Y : HCModule (originalSymplecticCartanPair r) W)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) W)
     (h23 : Theorem23Statement (originalSymplecticCartanPair r))
     (δ τ : CompactType (compactSymplecticCoordinateAlgebra r)) (hY : Y.IsIrreducible)
     (hδ : (originalNativeCompactWeightData r).IsLowest Y.compactAction δ)
@@ -229,11 +230,11 @@ private theorem moving_sign_hc_ray
     {ℓ h : ℝ} (hℓ : 0 ≤ ℓ) (hwidth : ℓ + 1 < h)
     (hgap : ∀ k, |((originalNativeFullWeightBasis r).repr Λ k).re| ≤ ℓ ∨
       h ≤ |((originalNativeFullWeightBasis r).repr Λ k).re|)
-    {start : MovingSignInitialQuotient Y.toPairModule}
+    {start : MovingSignInitialQuotient Y.toGKModule}
     (hinit : CentralMovingSignInitialDatum η hη hlen hform Y h23 δ hY hδ hwt Λ h start)
     (hhalf : CentralFineRestoredHalfBound η hη hlen hform Y h23 δ hY hδ hwt ℓ) :
     MovingSignRayFrom start δ τ :=
-  moving_sign_ray_of_central_datum η hη hlen hform hj Y.toPairModule δ τ hδ hwt hτ
+  moving_sign_ray_of_central_datum η hη hlen hform hj Y.toGKModule δ τ hδ hwt hτ
     ℓ h hℓ hwidth (centralMovingSignDatum_of_spectral_cut η hη hlen hform Y h23 δ hY hδ hwt
       Λ hΛ hΛreal hgap hinit hhalf)
 
@@ -257,12 +258,12 @@ local notation "hη" => centralContentFactorWeight_antitone μ hμ
 local notation "cz" => c ∘ Equiv.symm (zeroContentProductAxes c) ∘ Sum.inr
 local notation "D₀" => originalNativeCompactWeightData r
 
-variable {V : Type} [AddCommGroup V] [Module ℂ V] {X : HCModule (originalSymplecticCartanPair n) V}
+variable {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (originalSymplecticCartanPair n) V}
 variable (Zc : CorrespondingLeviDatum (centralContentBottomLayerCartan n μ hμ hc) X
   (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ)))
   (originalNativeCompactWeight n (fun i ↦ (signedContent μ i : ℂ)))) (L : CentralContentSelectedFactors μ hμ hc Zc)
 
-local notation "Y" => zeroGradeHCModule cz (zeroContentProductAxes_zero_grading c) L.W L.W_harishChandra
+local notation "Y" => zeroGradeHarishChandraAction cz (zeroContentProductAxes_zero_grading c) L.W L.W_harishChandra
 
 /-- Restrict the character of the original selected fine Levi in
 stages, then apply the half-content estimate of Proposition 4.3 to the
@@ -309,8 +310,8 @@ private theorem reflected_half_bound_of_selected_central_factor
       |((originalNativeFullWeightBasis n).repr
         (Zf.parameter + (originalContentParabolic n μ hμ hf).rhoU) i).re| ≤ ℓ) :
     CentralFineRestoredHalfBound (dualWeight η) (dualWeight_antitone η hη) hlen hform
-      (centralDualHCModule r Y) h23c (centralDualCompactType δ)
-      (centralDualHCModule_irreducible r Y hY) (centralDualHC_lowest r Y δ hδ)
+      (centralDualHarishChandraAction r Y) h23c (centralDualCompactType δ)
+      (centralDualHarishChandraAction_irreducible r Y hY) (centralDualHC_lowest r Y δ hδ)
       (centralDualCompact_highest_integral r δ η hw) ℓ := by
   refine dual_half_bound_of_selected_character η hη hlen hform Y h23c h23cp δ hY hδ hw ℓ ?_
   intro h₀
@@ -344,7 +345,7 @@ theorem moving_sign_ray_of_selected_central_cut
     (hlow : ∀ i, |signedContent μ i| = 1 / 2 →
       |((originalNativeFullWeightBasis n).repr
         (Zf.parameter + (originalContentParabolic n μ hμ hf).rhoU) i).re| ≤ ℓ)
-    {start : MovingSignInitialQuotient (Y).toPairModule}
+    {start : MovingSignInitialQuotient (Y).toGKModule}
     (hinit : CentralMovingSignInitialDatum η hη hlen hform Y h23c δ hY hδ hw
       (zeroFactorFullParameter c (Zf.parameter + (originalContentParabolic n μ hμ hf).rhoU)) h start) :
     MovingSignRayFrom start δ τ := by
@@ -374,8 +375,8 @@ theorem proposition45_moving_sign_without_exterior
     {V K : Type} [AddCommGroup V] [Module ℂ V]
     [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K] [CompactSpace K]
     [MeasurableSpace K] [BorelSpace K]
-    (Y : HCModule P V) (hY : Y.IsIrreducible)
-    (H : Y.toPairModule.InvariantHermitianForm γ) (hH : H.toForm.Nondegenerate)
+    (Y : HarishChandraAction P V) (hY : Y.IsIrreducible)
+    (H : Y.toGKModule.InvariantHermitianForm γ) (hH : H.toForm.Nondegenerate)
     (ε : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
     (hsep : SeparatingPointFamily fun k ↦ (ε k).ofConv)
     (hcont : ∀ a, Continuous fun k ↦ (ε k).ofConv a) (hreal : ∀ k, (γ).coordinate.point (ε k) = ε k)
@@ -392,7 +393,7 @@ theorem proposition45_moving_sign_without_exterior
     {ℓ h : ℝ} (hℓ : 0 ≤ ℓ) (hwidth : ℓ + 1 < h)
     (hgap : ∀ i, |((originalNativeFullWeightBasis r).repr Λ i).re| ≤ ℓ ∨
       h ≤ |((originalNativeFullWeightBasis r).repr Λ i).re|)
-    {start : MovingSignInitialQuotient Y.toPairModule}
+    {start : MovingSignInitialQuotient Y.toGKModule}
     (hinit : CentralMovingSignInitialDatum η hη hlen hform Y h23 δ hY hδ hwt Λ h start)
     (hhalf : CentralFineRestoredHalfBound η hη hlen hform Y h23 δ hY hδ hwt ℓ) :
     (D).IsNeighbor δ τ ∧
@@ -426,7 +427,7 @@ theorem proposition45_moving_sign_without_exterior
     letI : Nontrivial V := hY.1
     obtain ⟨w, hw⟩ := exists_ne (0 : V)
     exact hw (hH.1 w (by simp [hz]))
-  obtain ⟨a, ha, hscale⟩ := PairModule.InvariantHermitianForm.pair_exists_nonzero_real_scalar
+  obtain ⟨a, ha, hscale⟩ := GKModule.InvariantHermitianForm.pair_exists_nonzero_real_scalar
     ε hsep hreal G H hcont hY Y.admissible hGne hHne
   refine SectionThree.indefiniteOn_of_scaled_witnesses G.toForm H.toForm LinearMap.id _ a ha
     (u : V) (v : V) (Y.isotypic_le_firstNoncompactLevel D hδ (Or.inl rfl) u.property)
@@ -453,15 +454,15 @@ theorem moving_sign_ambient_of_residual_witness
     [MeasurableSpace K₁] [BorelSpace K₁]
     [Group K₂] [TopologicalSpace K₂] [IsTopologicalGroup K₂] [T2Space K₂] [CompactSpace K₂]
     [MeasurableSpace K₂] [BorelSpace K₂]
-    {P₂ : AlgebraicPair (ℂ ⊗[ℝ] A₂) g₂} {γ₂ : PairConjugation P₂}
+    {P₂ : PairCoordinates (ℂ ⊗[ℝ] A₂) g₂} {γ₂ : PairConjugation P₂}
     {Q : ProperThetaStableParabolic (P₀) B} {C : BottomLayerCartan (D₀) Q}
-    {X : HCModule (P₀) V} (I : BottomLayerInput C X) (h23 : Theorem23Statement (P₀))
+    {X : HarishChandraAction (P₀) V} (I : BottomLayerInput C X) (h23 : Theorem23Statement (P₀))
     (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
     (b : (I.selectedLevi h23).LeviForm) (hb : b.toForm.Nondegenerate)
     (μ : Fin (m + 1) → ℤ) (hμ : I.weight = ω (fun i ↦ (μ i : ℂ)))
     {η τ₀ : Fin (centralRank μ) → ℤ} (hAmbient : SignAmbientOccurrence μ η τ₀)
-    (Y : PairModule.{0} (originalSymplecticCartanPair (centralRank μ)).algebraicPair)
-    (W : PairModule.{0} P₂)
+    (Y : GKModule.{0} (originalSymplecticCartanPair (centralRank μ)).pairCoordinates)
+    (W : GKModule.{0} P₂)
     (L : LeviProductPresentation (Q.leviPairConjugation C.realAdjoint)
       (originalSymplecticPairConjugation (centralRank μ)) γ₂ (I.selectedLevi h23).inducing Y W)
     (hY : Y.IsIrreducible) (hYadm : HasFiniteMultiplicities Y.coaction) (hW : W.IsIrreducible)
@@ -505,9 +506,9 @@ theorem proposition45_moving_sign
     [MeasurableSpace K₁] [BorelSpace K₁]
     [Group K₂] [TopologicalSpace K₂] [IsTopologicalGroup K₂] [T2Space K₂] [CompactSpace K₂]
     [MeasurableSpace K₂] [BorelSpace K₂]
-    {P₂ : AlgebraicPair (ℂ ⊗[ℝ] A₂) g₂} {γ₂ : PairConjugation P₂}
+    {P₂ : PairCoordinates (ℂ ⊗[ℝ] A₂) g₂} {γ₂ : PairConjugation P₂}
     {Q : ProperThetaStableParabolic (P₀) B} {C : BottomLayerCartan (D₀) Q}
-    {X : HCModule (P₀) V} (I : BottomLayerInput C X) (h23 : Theorem23Statement (P₀))
+    {X : HarishChandraAction (P₀) V} (I : BottomLayerInput C X) (h23 : Theorem23Statement (P₀))
     (h44 : Lemma44Statement) (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
     (F : (I.selectedLevi h23).LeviForm) (hF : F.toForm.Nondegenerate)
     (μ : Fin (m + 1) → ℤ) (hμ : I.weight = ω (fun i ↦ (μ i : ℂ))) (hdom : Antitone μ)
@@ -515,10 +516,10 @@ theorem proposition45_moving_sign
     (horient : η = centralWeight μ ∨ η = dualWeight (centralWeight μ))
     (hlen : 2 * s + j + b = centralRank μ)
     (hform : ∀ i, η i = if i.val < s + j then 1 else if i.val < s + j + b then 0 else -1)
-    (Y : HCModule (originalSymplecticCartanPair (centralRank μ)) V₀)
-    (W : PairModule.{0} P₂)
+    (Y : HarishChandraAction (originalSymplecticCartanPair (centralRank μ)) V₀)
+    (W : GKModule.{0} P₂)
     (L : LeviProductPresentation (Q.leviPairConjugation C.realAdjoint)
-      (originalSymplecticPairConjugation (centralRank μ)) γ₂ (I.selectedLevi h23).inducing Y.toPairModule W)
+      (originalSymplecticPairConjugation (centralRank μ)) γ₂ (I.selectedLevi h23).inducing Y.toGKModule W)
     (hY : Y.IsIrreducible) (hW : W.IsIrreducible)
     (ε₁ : K₁ →* WithConv ((ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra (centralRank μ)) →ₐ[ℂ] ℂ))
     (hsep₁ : SeparatingPointFamily fun k ↦ (ε₁ k).ofConv)
@@ -556,7 +557,7 @@ theorem proposition45_moving_sign
     (hΛreal : ∀ k, ((originalNativeFullWeightBasis (centralRank μ)).repr Λ k).im = 0)
     (hΛgap : ∀ k, |((originalNativeFullWeightBasis (centralRank μ)).repr Λ k).re| ≤ ℓ ∨
       h ≤ |((originalNativeFullWeightBasis (centralRank μ)).repr Λ k).re|)
-    {start : MovingSignInitialQuotient Y.toPairModule}
+    {start : MovingSignInitialQuotient Y.toGKModule}
     (hinit : CentralMovingSignInitialDatum η hη hlen hform Y h23c δ hY hδLowest hδ Λ h start)
     (hhalf : CentralFineRestoredHalfBound η hη hlen hform Y h23c δ hY hδLowest hδ ℓ) :
     IndefiniteOn H.toForm (X.firstNoncompactLevel (D₀)) := by
@@ -564,9 +565,9 @@ theorem proposition45_moving_sign
   have hA := sign_ambient_occurrence μ hdom η hj hlen hform horient hupper hlower
   have hCut := centralMovingSignDatum_of_spectral_cut η hη hlen hform Y h23c δ hY hδLowest hδ
     Λ hΛ hΛreal hΛgap hinit hhalf
-  have hres := moving_sign_residual_of_central_datum η hη hlen hform hj Y.toPairModule δ τ
+  have hres := moving_sign_residual_of_central_datum η hη hlen hform hj Y.toGKModule δ τ
     hδLowest hδ hτ ℓ h hℓ hgap hCut
-  exact moving_sign_ambient_of_residual_witness I h23 H hH F hF μ hμ hA Y.toPairModule W L
+  exact moving_sign_ambient_of_residual_witness I h23 H hH F hF μ hμ hA Y.toGKModule W L
     hY Y.admissible hW
     ε₁ hsep₁ hc₁ hr₁ ε₂ hsep₂ hc₂ hr₂ δ τ σ hσ δp τp hδp hτp δmap hδmap (hτweight hA) hres
 
@@ -604,7 +605,7 @@ local notation "α" => ω (fun i ↦ (signedContent μ i : ℂ))
 local notation "Qf" => originalContentParabolic n μ hμ hf
 local notation "Cf" => originalContentBottomLayerCartan n μ hμ hf
 
-variable {V : Type} [AddCommGroup V] [Module ℂ V] {X : HCModule (originalSymplecticCartanPair (m + 1)) V}
+variable {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (originalSymplecticCartanPair (m + 1)) V}
   (δa : CompactType (compactSymplecticCoordinateAlgebra (m + 1))) (hX : X.IsIrreducible)
   (hδa : (originalNativeCompactWeightData (m + 1)).IsLowest X.compactAction δa) (hμa : (originalNativeCompactWeightData (m + 1)).IsHighestWeight δa
     (originalNativeCompactWeight (m + 1) (fun i ↦ (μ i : ℂ))))
@@ -614,9 +615,9 @@ local notation "Z" => BottomLayerInput.selectedLevi I h23
 variable (S : CentralContentSelectedFactors μ hμ hc
     ((centralContentBottomLayerInput (m + 1) μ hμ hc X δa hX hδa hμa).selectedLevi h23))
   (L : CentralCutLowestProduct μ hμ hc δa hX hδa hμa h23 S)
-local notation "Y" => zeroGradeHCModule d₀ h₀ S.W S.W_harishChandra
+local notation "Y" => zeroGradeHarishChandraAction d₀ h₀ S.W S.W_harishChandra
 local notation "δ" => zeroGradeCompactType d₀ h₀ L.central
-local notation "hY" => zeroGradeHCModule_irreducible d₀ h₀ S.W S.W_harishChandra S.W_irreducible
+local notation "hY" => zeroGradeHarishChandraAction_irreducible d₀ h₀ S.W S.W_harishChandra S.W_irreducible
 
 /-- The moving-sign contradiction for the actual selected central
 factor in the direct orientation. The spectral bounds are supplied in
@@ -639,7 +640,7 @@ theorem proposition45_moving_sign_actual_central_cut
       h ≤ |((originalNativeFullWeightBasis n).repr Λ i).re|)
     (hlow : ∀ i, |signedContent μ i| = 1 / 2 →
       |((originalNativeFullWeightBasis n).repr (Zf.parameter + (Qf).rhoU) i).re| ≤ ℓ)
-    {start : MovingSignInitialQuotient (Y).toPairModule}
+    {start : MovingSignInitialQuotient (Y).toGKModule}
     (hinit : CentralMovingSignInitialDatum η hη hlen hform Y h23c δ hY L.lowestCentral L.highestCentral
       (zeroFactorFullParameter c (Zf.parameter + (Qf).rhoU)) h start) :
     ∃ hA : SignAmbientOccurrence μ (centralWeight μ) (signDetectingWeight s j b),
@@ -670,7 +671,7 @@ theorem proposition45_moving_sign_reflected_transfer
     (τ : CompactType (compactSymplecticCoordinateAlgebra r))
     (hτ : (originalNativeCompactWeightData r).IsHighestWeight τ
       (originalNativeCompactWeight r (fun i ↦ (dualWeight (signDetectingWeight s j b) i : ℂ))))
-    {start : MovingSignInitialQuotient ((centralDualFunctor r).obj (Y).toPairModule)}
+    {start : MovingSignInitialQuotient ((centralDualFunctor r).obj (Y).toGKModule)}
     (hRay : MovingSignRayFrom start (centralDualCompactType δ) (centralDualCompactType τ)) :
     ∃ hA : SignAmbientOccurrence μ (dualWeight (centralWeight μ)) (signDetectingWeight s j b),
       SignAmbientTypeOccurs X μ hA ∧ IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
@@ -691,9 +692,9 @@ theorem proposition45_moving_sign_reflected_transfer
 
 local notation "ηᵈ" => dualWeight η
 local notation "hηᵈ" => dualWeight_antitone η hη
-local notation "Yᵈ" => centralDualHCModule r Y
+local notation "Yᵈ" => centralDualHarishChandraAction r Y
 local notation "δᵈ" => centralDualCompactType δ
-local notation "hYᵈ" => centralDualHCModule_irreducible r Y hY
+local notation "hYᵈ" => centralDualHarishChandraAction_irreducible r Y hY
 local notation "hδᵈ" => centralDualHC_lowest r Y δ L.lowestCentral
 local notation "hwtᵈ" => centralDualCompact_highest_integral r δ η L.highestCentral
 local notation "Dᵣ" => originalNativeCompactWeightData r
@@ -748,7 +749,7 @@ theorem proposition45_moving_sign_actual_reflected_cut
       h ≤ |((originalNativeFullWeightBasis n).repr Λ i).re|)
     (reflectedParameter : Module.Dual ℂ (originalNativeFullCartan r))
     («hλ» : (Yᵈ).HasInfinitesimalCharacter ((originalLowestPositiveCartan r ηᵈ hηᵈ).centralCharacter reflectedParameter))
-    {start : MovingSignInitialQuotient (Yᵈ).toPairModule}
+    {start : MovingSignInitialQuotient (Yᵈ).toGKModule}
     (hinit : CentralMovingSignInitialDatum ηᵈ hηᵈ hlen hform Yᵈ h23c δᵈ hYᵈ hδᵈ hwtᵈ reflectedParameter h start)
     (hlow : ∀ i, |signedContent μ i| = 1 / 2 →
       |((originalNativeFullWeightBasis n).repr (Zf.parameter + (Qf).rhoU) i).re| ≤ ℓ) :
@@ -781,7 +782,7 @@ local notation "n" => m + 1
 local notation "P" => originalSymplecticCartanPair n
 local notation "D" => originalNativeCompactWeightData n
 local notation "A" => compactSymplecticCoordinateAlgebra n
-open PairModule
+open GKModule
 
 private theorem proposition45_exterior_eq_zero (μ : Fin n → ℤ)
     (h : centralContentValue ∘ signedContent μ = 0) :
@@ -858,16 +859,16 @@ private theorem proposition45_whole_ambient_reflected (μ : Fin n → ℤ)
 first noncompact level. The central module and its two compact types
 are fixed before the existential quantifiers over the ray and its maps. -/
 def Proposition45Detection (μ : Fin n → ℤ)
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HCModule P V}
+    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction P V}
     (H : X.InvariantHermitianForm) (η τ₀ : Fin (centralRank μ) → ℤ)
-    {r : ℕ} (Y : PairModule.{0} (originalSymplecticCartanPair r).algebraicPair)
+    {r : ℕ} (Y : GKModule.{0} (originalSymplecticCartanPair r).pairCoordinates)
     (δ τ : CompactType (compactSymplecticCoordinateAlgebra r))
     (start : MovingSignInitialQuotient Y) : Prop :=
   ∃ hA : SignAmbientOccurrence μ η τ₀, MovingSignRayFrom start δ τ ∧
     SignAmbientTypeOccurs X μ hA ∧ IndefiniteOn H.toForm (X.firstNoncompactLevel D)
 
 variable (μ : Fin (m + 1) → ℤ) (hμ : Antitone μ)
-  {V : Type} [addV : AddCommGroup V] [moduleV : Module ℂ V] (X : HCModule (originalSymplecticCartanPair (m + 1)) V)
+  {V : Type} [addV : AddCommGroup V] [moduleV : Module ℂ V] (X : HarishChandraAction (originalSymplecticCartanPair (m + 1)) V)
   (δ : CompactType (compactSymplecticCoordinateAlgebra (m + 1))) (hX : X.IsIrreducible)
   (hδ : (originalNativeCompactWeightData (m + 1)).IsLowest X.compactAction δ)
   (hwt : (originalNativeCompactWeightData (m + 1)).IsHighestWeight δ (originalNativeCompactWeight (m + 1) (fun i ↦ (μ i : ℂ))))
@@ -886,7 +887,7 @@ set_option backward.isDefEq.respectTransparency false in
 private theorem proposition45_half_bound
     {m : ℕ} (μ : Fin (Nat.succ m) → ℤ) (hμ : Antitone μ)
     {V : Type} [addV : AddCommGroup V] [moduleV : Module ℂ V]
-    (X : HCModule (originalSymplecticCartanPair (Nat.succ m)) V)
+    (X : HarishChandraAction (originalSymplecticCartanPair (Nat.succ m)) V)
     (δ : CompactType (compactSymplecticCoordinateAlgebra (Nat.succ m)))
     (hX : X.IsIrreducible)
     (hδ : (originalNativeCompactWeightData (Nat.succ m)).IsLowest X.compactAction δ)
@@ -938,11 +939,11 @@ local notation "η" => centralContentFactorWeight μ
 local notation "hη" => centralContentFactorWeight_antitone μ hμ
 local notation "Dᵣ" => originalNativeCompactWeightData r
 local notation "ωᵣ" => originalNativeCompactWeight r
-local notation "Xᵈ" => centralDualHCModule n X
+local notation "Xᵈ" => centralDualHarishChandraAction n X
 local notation "δᵈ" => centralDualCompactType δ
 local notation "μᵈ" => dualWeight μ
 local notation "hμᵈ" => dualWeight_antitone μ hμ
-local notation "hXᵈ" => centralDualHCModule_irreducible n X hX
+local notation "hXᵈ" => centralDualHarishChandraAction_irreducible n X hX
 local notation "hδᵈ" => centralDualCompact_lowest n X.compactAction δ hδ
 local notation "hwtᵈ" => centralDualCompact_highest_integral n δ μ hwt
 
@@ -973,16 +974,16 @@ open scoped CategoryTheory.MonObj in
 /-- Compare the real invariant form carrying the residual signs with the given form. -/
 private theorem proposition45_whole_signs
     {m : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HCModule (originalSymplecticCartanPair (Nat.succ m)) V)
+    (X : HarishChandraAction (originalSymplecticCartanPair (Nat.succ m)) V)
     (δ : CompactType (compactSymplecticCoordinateAlgebra (Nat.succ m)))
     (hX : X.IsIrreducible)
     (hδ : (originalNativeCompactWeightData (Nat.succ m)).IsLowest X.compactAction δ)
     (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
     (τ : CompactType (compactSymplecticCoordinateAlgebra (Nat.succ m))) (hτ : CompactWeightData.IsNeighbor («P» := (originalSymplecticCartanPair (Nat.succ m))) (originalNativeCompactWeightData (Nat.succ m)) δ τ)
-    (hSigns : let Y := HCModule.toPairModule («P» := (originalSymplecticCartanPair (Nat.succ m))) (W := V) X
+    (hSigns : let Y := HarishChandraAction.toGKModule («P» := (originalSymplecticCartanPair (Nat.succ m))) (W := V) X
       MovingSignResidualSigns («r» := (Nat.succ m)) Y δ τ) :
     τ.Occurs (V := V) X.compactAction ∧
-      IndefiniteOn (X := V) H.toForm (HCModule.firstNoncompactLevel («P» := (originalSymplecticCartanPair (Nat.succ m))) (V := V) X (originalNativeCompactWeightData (Nat.succ m))) := by
+      IndefiniteOn (X := V) H.toForm (HarishChandraAction.firstNoncompactLevel («P» := (originalSymplecticCartanPair (Nat.succ m))) (V := V) X (originalNativeCompactWeightData (Nat.succ m))) := by
   obtain ⟨F, hF, ⟨u, hu⟩, ⟨v, hv⟩⟩ := hSigns
   let form : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ := F.toForm
   have hv₀ : (v : V) ≠ 0 := by
@@ -1026,7 +1027,7 @@ private theorem proposition45_whole_signs
       complexificationConjugation_fixed_realPoint (φ k).ofConv
     let H' := H.toPairForm X (originalSymplecticCartanPair_real (Nat.succ m))
       (compactOriginalRealPoints_separating (Nat.succ m))
-    obtain ⟨a, ha, hscale⟩ := PairModule.InvariantHermitianForm.pair_exists_nonzero_real_scalar
+    obtain ⟨a, ha, hscale⟩ := GKModule.InvariantHermitianForm.pair_exists_nonzero_real_scalar
       ε hsep hreal F H' (CompactRealPoints.continuous_evaluation (compactSymplecticCoordinateAlgebra (Nat.succ m)))
       hX X.admissible hFne hHne
     have humem : (u : V) ∈ X.firstNoncompactLevel (originalNativeCompactWeightData (Nat.succ m)) :=
@@ -1047,19 +1048,19 @@ private theorem proposition45_whole_signs
 /-- The two oriented conclusions for a central factor equal to the whole module. -/
 def Proposition45WholeDetection (s j b : ℕ) :
     (reflected : Bool) →
-      MovingSignInitialQuotient (if reflected then (Xᵈ).toPairModule else X.toPairModule) → Prop
+      MovingSignInitialQuotient (if reflected then (Xᵈ).toGKModule else X.toGKModule) → Prop
   | false, start => ∃ τ : CompactType A,
     (D).IsHighestWeight τ (originalNativeCompactWeight n (fun i ↦ (signDetectingWeight s j b i : ℂ))) ∧
-    Proposition45Detection μ H (centralWeight μ) (signDetectingWeight s j b) X.toPairModule δ τ start
+    Proposition45Detection μ H (centralWeight μ) (signDetectingWeight s j b) X.toGKModule δ τ start
   | true, start => ∃ τ : CompactType A,
     (D).IsHighestWeight τ (originalNativeCompactWeight n (fun i ↦ (dualWeight (signDetectingWeight s j b) i : ℂ))) ∧
     Proposition45Detection μ H (dualWeight (centralWeight μ)) (signDetectingWeight s j b)
-      (Xᵈ).toPairModule δᵈ (centralDualCompactType τ) start
+      (Xᵈ).toGKModule δᵈ (centralDualCompactType τ) start
 
 /-- The chosen oriented ordinary datum when the central factor is the whole module. -/
 def Proposition45ForWhole : Prop :=
   ∀ {s j b : ℕ}, 0 < j → ∀ (hlen : 2 * s + j + b = n) (reflected : Bool)
-    (start : MovingSignInitialQuotient (if reflected then (Xᵈ).toPairModule else X.toPairModule)),
+    (start : MovingSignInitialQuotient (if reflected then (Xᵈ).toGKModule else X.toGKModule)),
     (match reflected, start with
       | false, start =>
         ∃ hform : ∀ i, μ i = if i.val < s + j then 1 else if i.val < s + j + b then 0 else -1,
@@ -1083,7 +1084,7 @@ private theorem proposition45_whole_detection
   have hDetect {ξ τ₀ : Fin (centralRank μ) → ℤ} (hA : SignAmbientOccurrence μ ξ τ₀)
       (τ : CompactType A)
       (ht : (D).IsHighestWeight τ (originalNativeCompactWeight n (fun i ↦ (Classical.choose hA i : ℂ))))
-      (hs : MovingSignResidualSigns X.toPairModule δ τ) :
+      (hs : MovingSignResidualSigns X.toGKModule δ τ) :
       SignAmbientTypeOccurs X μ hA ∧ IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
     have hN := (Classical.choose_spec hA).2.2.2 δ τ hwt ht
     obtain ⟨hocc, hI⟩ := proposition45_whole_signs X δ hX hδ H hH τ hN hs
@@ -1136,18 +1137,18 @@ private theorem proposition45_whole_detection
 
 /-- The two oriented conclusions on the specified factor of a proper cut. -/
 def Proposition45CutDetection {W : Type} [AddCommGroup W] [Module ℂ W]
-    (Y : HCModule (originalSymplecticCartanPair r) W)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) W)
     (δ₀ : CompactType (compactSymplecticCoordinateAlgebra r)) (s j b : ℕ) :
     (reflected : Bool) →
-      MovingSignInitialQuotient (if reflected then (centralDualHCModule r Y).toPairModule else Y.toPairModule) →
+      MovingSignInitialQuotient (if reflected then (centralDualHarishChandraAction r Y).toGKModule else Y.toGKModule) →
       Prop
   | false, start => ∃ τ : CompactType (compactSymplecticCoordinateAlgebra r),
     (Dᵣ).IsHighestWeight τ (ωᵣ (fun i ↦ (signDetectingWeight s j b i : ℂ))) ∧
-    Proposition45Detection μ H (centralWeight μ) (signDetectingWeight s j b) Y.toPairModule δ₀ τ start
+    Proposition45Detection μ H (centralWeight μ) (signDetectingWeight s j b) Y.toGKModule δ₀ τ start
   | true, start => ∃ τ : CompactType (compactSymplecticCoordinateAlgebra r),
     (Dᵣ).IsHighestWeight τ (ωᵣ (fun i ↦ (dualWeight (signDetectingWeight s j b) i : ℂ))) ∧
     Proposition45Detection μ H (dualWeight (centralWeight μ)) (signDetectingWeight s j b)
-      (centralDualHCModule r Y).toPairModule (centralDualCompactType δ₀) (centralDualCompactType τ) start
+      (centralDualHarishChandraAction r Y).toGKModule (centralDualCompactType δ₀) (centralDualCompactType τ) start
 
 /-- All the exterior factors are fixed. The chosen datum is on the
 actual central factor, in its direct or reflected orientation. -/
@@ -1155,13 +1156,13 @@ def Proposition45ForCentralCut (hc : c ≠ 0) : Prop :=
   ∀ (hf : signedContent μ ≠ 0)
     (S : CentralContentSelectedFactors μ hμ hc ((I_c hc).selectedLevi (h23 n)))
     (L : CentralCutLowestProduct μ hμ hc δ hX hδ hwt (h23 n) S),
-    let Y := zeroGradeHCModule d₀ hd₀ S.W S.W_harishChandra
+    let Y := zeroGradeHarishChandraAction d₀ hd₀ S.W S.W_harishChandra
     let δ₀ := zeroGradeCompactType d₀ hd₀ L.central
-    let hY := zeroGradeHCModule_irreducible d₀ hd₀ S.W S.W_harishChandra S.W_irreducible
-    let Y' := centralDualHCModule r Y
+    let hY := zeroGradeHarishChandraAction_irreducible d₀ hd₀ S.W S.W_harishChandra S.W_irreducible
+    let Y' := centralDualHarishChandraAction r Y
     let δ' := centralDualCompactType δ₀
     ∀ {s j b : ℕ}, 0 < j → ∀ (hlen : 2 * s + j + b = r) (reflected : Bool)
-      (start : MovingSignInitialQuotient (if reflected then Y'.toPairModule else Y.toPairModule)),
+      (start : MovingSignInitialQuotient (if reflected then Y'.toGKModule else Y.toGKModule)),
       (match reflected, start with
         | false, start =>
           ∃ hform : ∀ i, η i = if i.val < s + j then 1 else if i.val < s + j + b then 0 else -1,
@@ -1173,7 +1174,7 @@ def Proposition45ForCentralCut (hc : c ≠ 0) : Prop :=
             ∃ reflectedParameter, Y'.HasInfinitesimalCharacter
                 ((originalLowestPositiveCartan r (dualWeight η) (dualWeight_antitone η hη)).centralCharacter reflectedParameter) ∧
               CentralMovingSignInitialDatum (dualWeight η) (dualWeight_antitone η hη) hlen hform Y' (h23 r) δ'
-                (centralDualHCModule_irreducible r Y hY) (centralDualHC_lowest r Y δ₀ L.lowestCentral)
+                (centralDualHarishChandraAction_irreducible r Y hY) (centralDualHC_lowest r Y δ₀ L.lowestCentral)
                 (centralDualCompact_highest_integral r δ₀ η L.highestCentral) reflectedParameter h start) →
       Proposition45CutDetection μ X H Y δ₀ s j b reflected start
 
@@ -1217,7 +1218,7 @@ the oriented ordinary quotient of its central factor. -/
 def Proposition45CentralCutConclusion (hc : c ≠ 0) : Prop :=
   ∃ (S : CentralContentSelectedFactors μ hμ hc ((I_c hc).selectedLevi (h23 n)))
     (L : CentralCutLowestProduct μ hμ hc δ hX hδ hwt (h23 n) S),
-    let Y := zeroGradeHCModule d₀ hd₀ S.W S.W_harishChandra
+    let Y := zeroGradeHarishChandraAction d₀ hd₀ S.W S.W_harishChandra
     let δ₀ := zeroGradeCompactType d₀ hd₀ L.central
     ∃ (s j b : ℕ) (hlen : 2 * s + j + b = r),
       ((∃ hform : ∀ i, η i = if i.val < s + j then 1 else if i.val < s + j + b then 0 else -1,
@@ -1225,21 +1226,21 @@ def Proposition45CentralCutConclusion (hc : c ≠ 0) : Prop :=
       (∃ hform : ∀ i, dualWeight η i =
           if i.val < s + j then 1 else if i.val < s + j + b then 0 else -1,
         CentralMovingSignChoice (dualWeight η) (dualWeight_antitone η hη) hlen hform
-          (centralDualHCModule r Y) h (Proposition45CutDetection μ X H Y δ₀ s j b true)))
+          (centralDualHarishChandraAction r Y) h (Proposition45CutDetection μ X H Y δ₀ s j b true)))
 
 /-- A moving sign in either normalized ordinary datum supplies a sign
 line and hence strictly positive sign count. -/
 private theorem centralMovingSignInitialDatum_sign_count
     {rank s j b : ℕ} (weight : Fin rank → ℤ) (weightAntitone : Antitone weight) (hlen : 2 * s + j + b = rank)
     (hform : ∀ i, weight i = if i.val < s + j then 1 else if i.val < s + j + b then 0 else -1)
-    {W : Type} [AddCommGroup W] [Module ℂ W] (Y : HCModule (originalSymplecticCartanPair rank) W)
+    {W : Type} [AddCommGroup W] [Module ℂ W] (Y : HarishChandraAction (originalSymplecticCartanPair rank) W)
     (h23 : Theorem23Statement (originalSymplecticCartanPair rank))
     (δ : CompactType (compactSymplecticCoordinateAlgebra rank)) (hY : Y.IsIrreducible)
     (hδ : (originalNativeCompactWeightData rank).IsLowest Y.compactAction δ)
     (hwt : (originalNativeCompactWeightData rank).IsHighestWeight δ
       (originalNativeCompactWeight rank (fun i ↦ (weight i : ℂ))))
     (ψ : Module.Dual ℂ (originalNativeFullCartan rank)) (h : ℝ)
-    {start : MovingSignInitialQuotient Y.toPairModule}
+    {start : MovingSignInitialQuotient Y.toGKModule}
     (hinit : CentralMovingSignInitialDatum weight weightAntitone hlen hform Y h23 δ hY hδ hwt ψ h start) :
     0 < j := by
   unfold CentralMovingSignInitialDatum at hinit
@@ -1259,8 +1260,6 @@ include hH hpos Λ hΛ hΛreal hℓ hwidth hgap hpacket in
 constructed from the earlier results. The sign hypothesis is tested
 at the nonnegative parameter of the chosen ordinary quotient. -/
 theorem original_proposition45
-    (hproper : ∀ rank : ℕ, ProperParabolicBottomLayerStatement (originalSymplecticCartanPair rank))
-    (h44 : Lemma44Statement)
     (hSRV : OrdinaryInduction.SRV.SymplecticClassificationStatements)
     (hU : ∀ (content : Fin n → ℝ) (a : ℝ) (ha : 0 < a),
       (∃ i, |content i| = a) → ContentLevelUnitaryTheorems content a ha)
@@ -1268,9 +1267,9 @@ theorem original_proposition45
     (_hocc : h ∈ coordinateAbsoluteRealSpectrum (originalNativeFullWeightBasis n) Λ) :
     (c = 0 → Proposition45WholeConclusion μ hμ X δ H (h := h)) ∧
     (∀ hc : c ≠ 0, Proposition45CentralCutConclusion μ hμ X δ hX hδ hwt
-      (fun rank ↦ theorem23Statement_of_proper (originalSymplecticCartanPair rank) (hproper rank)) H hc (h := h)) := by
-  let h23 : ∀ rank : ℕ, Theorem23Statement (originalSymplecticCartanPair rank) :=
-    fun rank ↦ theorem23Statement_of_proper (originalSymplecticCartanPair rank) (hproper rank)
+      symplecticTheorem23 H hc (h := h)) := by
+  let h23 := symplecticTheorem23
+  have h44 := original_lemma44 hSRV
   have hunitary (hf : signedContent μ ≠ 0) :
       @Proposition43UnitaryInputs (Nat.succ m) μ hμ V addV moduleV X δ hX hδ hwt (h23 n) hf :=
     proposition43UnitaryInputs_of_classification n μ hμ X δ hX hδ hwt (h23 n) hf hU Λ hΛ hΛreal
@@ -1312,9 +1311,9 @@ theorem original_proposition45
     obtain ⟨F, hF⟩ := (BottomLayerInput.selectedLevi_hermiticity I (h23 n)).mp ⟨H, hH⟩
     obtain ⟨S⟩ := centralContentSelectedFactors_exist μ hμ hc Z F hF
     obtain ⟨L⟩ := centralCutLowestProduct_exists μ hμ hc δ hX hδ hwt (h23 n) S
-    let Y := zeroGradeHCModule d₀ hd₀ S.W S.W_harishChandra
+    let Y := zeroGradeHarishChandraAction d₀ hd₀ S.W S.W_harishChandra
     let δ₀ := zeroGradeCompactType d₀ hd₀ L.central
-    let hY := zeroGradeHCModule_irreducible d₀ hd₀ S.W S.W_harishChandra S.W_irreducible
+    let hY := zeroGradeHarishChandraAction_irreducible d₀ hd₀ S.W S.W_harishChandra S.W_irreducible
     have hf : signedContent μ ≠ 0 := by
       intro hz
       apply hc
@@ -1346,9 +1345,9 @@ theorem original_proposition45
         have he : (Fin.cast hr i).rev = Fin.cast hr i.rev := (Fin.cast_rev i hr).symm
         simpa only [hν, dualWeight, η', centralContentFactorWeight, Function.comp_apply, he, Fin.val_cast]
           using hnormal (Fin.cast hr i)
-      let Y' := centralDualHCModule r Y
+      let Y' := centralDualHarishChandraAction r Y
       let δ' := centralDualCompactType δ₀
-      let hY' := centralDualHCModule_irreducible r Y hY
+      let hY' := centralDualHarishChandraAction_irreducible r Y hY
       let hlow := centralDualHC_lowest r Y δ₀ L.lowestCentral
       let hwt' := centralDualCompact_highest_integral r δ₀ η L.highestCentral
       obtain ⟨reflectedParameter, «hλ», «hλreal», _⟩ :=

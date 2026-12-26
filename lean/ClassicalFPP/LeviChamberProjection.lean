@@ -192,10 +192,11 @@ theorem rho_eq_leviRho_add_rhoU {lambdaA : C.Weight}
 set_option maxHeartbeats 700000 in
 /-- A direction pointing into every active chamber inequality has
 nonpositive pairing with the difference from the chamber projection. -/
-theorem weightForm_residual_nonpos_of_active_walls
-    (ν lambdaA v : C.Weight) (hproj : C.IsProjection (fun _ ↦ True) ν lambdaA)
+theorem weightForm_residual_nonpos_of_active_walls_for
+    (roots : Q.C.h.root → Prop)
+    (ν lambdaA v : C.Weight) (hproj : C.IsProjection roots ν lambdaA)
     (hv : C.IsRealWeight v)
-    (hactive : ∀ α, Q.C.rootBase.IsPos α → D.weightForm lambdaA (C.root α) = 0 →
+    (hactive : ∀ α, roots α → Q.C.rootBase.IsPos α → D.weightForm lambdaA (C.root α) = 0 →
       0 ≤ D.weightForm v (C.root α)) :
     D.weightForm (ν - lambdaA) v ≤ 0 := by
   by_contra! hpos
@@ -205,14 +206,14 @@ theorem weightForm_residual_nonpos_of_active_walls
       b (atTime t) (C.root α) = b lambdaA (C.root α) + t * b v (C.root α) := by
     simp only [atTime, map_add, LinearMap.add_apply, map_smul, LinearMap.smul_apply, smul_eq_mul]
   have hwalls : ∀ᶠ t : ℝ in 𝓝[>] 0,
-      ∀ α : {α : Q.C.h.root // Q.C.rootBase.IsPos α ∧ 0 < b lambdaA (C.root α)},
+      ∀ α : {α : Q.C.h.root // roots α ∧ Q.C.rootBase.IsPos α ∧ 0 < b lambdaA (C.root α)},
         0 < b (atTime t) (C.root α.val) := by
     apply eventually_all.mpr
     intro α
     have hc : Continuous (fun t : ℝ ↦ b lambdaA (C.root α.val) + t * b v (C.root α.val)) :=
       continuous_const.add (continuous_id.mul continuous_const)
     have hα : 0 < b lambdaA (C.root α.val) + 0 * b v (C.root α.val) := by
-      simpa only [zero_mul, add_zero] using α.property.2
+      simpa only [zero_mul, add_zero] using α.property.2.2
     have h := Filter.Tendsto.eventually hc.continuousAt (Ioi_mem_nhds hα)
     exact (h.filter_mono nhdsWithin_le_nhds).mono (fun t ht ↦ (hpair α.val t).symm ▸ ht)
   have hsmall : ∀ᶠ t : ℝ in 𝓝[>] 0, t * b v v < 2 * b (ν - lambdaA) v := by
@@ -223,18 +224,18 @@ theorem weightForm_residual_nonpos_of_active_walls
     exact (Filter.Tendsto.eventually hc.continuousAt (Iio_mem_nhds hz)).filter_mono nhdsWithin_le_nhds
   have hpositive : ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < t := self_mem_nhdsWithin
   obtain ⟨t, ht, hsmall', hwall⟩ := (hpositive.and (hsmall.and hwalls)).exists
-  have hdom : C.Dominant (fun _ ↦ True) (atTime t) := by
+  have hdom : C.Dominant roots (atTime t) := by
     refine ⟨?_, ?_⟩
     · intro H Y hY
       change (lambdaA H + (t : ℂ) * v H).im = 0
       simp only [Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
         hproj.1.1 H Y hY, hv H Y hY, mul_zero, zero_mul, add_zero]
-    · intro α _ hα
+    · intro α hr hα
       by_cases hz : b lambdaA (C.root α) = 0
       · rw [hpair, hz, zero_add]
-        exact mul_nonneg ht.le (hactive α hα hz)
-      · have hαpos := lt_of_le_of_ne (hproj.1.2 α trivial hα) (Ne.symm hz)
-        exact (hwall ⟨α, hα, hαpos⟩).le
+        exact mul_nonneg ht.le (hactive α hr hα hz)
+      · have hαpos := lt_of_le_of_ne (hproj.1.2 α hr hα) (Ne.symm hz)
+        exact (hwall ⟨α, hr, hα, hαpos⟩).le
   have hdist := hproj.2 (atTime t) hdom
   let u := ν - lambdaA
   have he : ν - atTime t = u - t • v := by simp only [atTime, u, sub_add_eq_sub_sub]
@@ -246,5 +247,79 @@ theorem weightForm_residual_nonpos_of_active_walls
   have hh : 0 < t * (2 * b u v - t * b v v) := mul_pos ht (sub_pos.mpr hsmall')
   nlinarith only [hdist, hh]
 
+
+/-- The active-wall estimate for the full fixed positive chamber. -/
+theorem weightForm_residual_nonpos_of_active_walls
+    (ν lambdaA v : C.Weight) (hproj : C.IsProjection (fun _ ↦ True) ν lambdaA)
+    (hv : C.IsRealWeight v)
+    (hactive : ∀ α, Q.C.rootBase.IsPos α → D.weightForm lambdaA (C.root α) = 0 →
+      0 ≤ D.weightForm v (C.root α)) :
+    D.weightForm (ν - lambdaA) v ≤ 0 :=
+  C.weightForm_residual_nonpos_of_active_walls_for _ ν lambdaA v hproj hv
+    (fun α _ ↦ hactive α)
+
+/-- A chamber projection preserves the pairing in its own direction
+and increases the pairing with every dominant direction. -/
+theorem projection_weightForm_support
+    (roots : Q.C.h.root → Prop) (x p : C.Weight) (hp : C.IsProjection roots x p) :
+    D.weightForm p x = D.weightForm p p ∧
+      ∀ q : C.Weight, C.Dominant roots q → D.weightForm q x ≤ D.weightForm q p := by
+  have hpp := C.weightForm_residual_nonpos_of_active_walls_for roots x p p hp hp.1.1
+    (fun α hr hpos _ ↦ hp.1.2 α hr hpos)
+  have hm : C.IsRealWeight (-p) := by
+    intro T Y hY
+    rw [LinearMap.neg_apply, Complex.neg_im, hp.1.1 T Y hY, neg_zero]
+  have hmp := C.weightForm_residual_nonpos_of_active_walls_for roots x p (-p) hp hm
+    (fun α _ _ h ↦ by simp only [map_neg, LinearMap.neg_apply, h, neg_zero, le_refl])
+  have hEq : D.weightForm (x - p) p = 0 := by
+    simp only [map_neg, LinearMap.neg_apply, neg_nonpos] at hmp
+    exact le_antisymm hpp hmp
+  have hs (q : C.Weight) (hq : C.Dominant roots q) : D.weightForm q x ≤ D.weightForm q p := by
+    have h := C.weightForm_residual_nonpos_of_active_walls_for roots x p q hp hq.1
+      (fun α hr hpos _ ↦ hq.2 α hr hpos)
+    rw [D.symmetric.eq (x - p) q, map_sub] at h
+    exact sub_nonpos.mp h
+  rw [D.symmetric.eq (x - p) p, map_sub, sub_eq_zero] at hEq
+  exact ⟨hEq, hs⟩
+
+/-- The change in projected squared norm is bounded below by twice the
+original pairing in the prescribed direction plus the squared distance
+between the projections. -/
+theorem projection_norm_difference_ge
+    (roots : Q.C.h.root → Prop) (x y p q : C.Weight)
+    (hp : C.IsProjection roots x p) (hq : C.IsProjection roots y q) :
+    2 * D.weightForm p (y - x) + D.weightForm (q - p) (q - p) ≤
+      D.weightForm q q - D.weightForm p p := by
+  have hx := (C.projection_weightForm_support roots x p hp).1
+  have hy := (C.projection_weightForm_support roots y q hq).2 p hp.1
+  have hnorm : D.weightForm q q - D.weightForm p p =
+      2 * (D.weightForm p q - D.weightForm p p) + D.weightForm (q - p) (q - p) := by
+    simp only [map_sub, LinearMap.sub_apply, D.symmetric.eq p q]
+    ring
+  rw [hnorm, map_sub, hx]
+  linarith
+
+/-- A nonnegative pairing of the highest-weight difference with the
+prescribed parameter gives a projected norm comparison in the Levi
+chamber. Equality determines the other projected parameter. -/
+theorem leviProjectedNorm_le_of_weightForm_nonneg
+    (ξ ζ p q : C.Weight) (hp : C.IsLeviLambdaA ξ p) (hq : C.IsLeviLambdaA ζ q)
+    (hΔ : 0 ≤ D.weightForm (ζ - ξ) p) :
+    D.weightForm p p ≤ D.weightForm q q ∧
+      (D.weightForm q q = D.weightForm p p → q = p) := by
+  let roots : Q.C.h.root → Prop := fun α ↦ (α.1 Q.grading).re = 0
+  let x := ξ + 2 • C.leviRhoCompact - C.rho roots
+  let y := ζ + 2 • C.leviRhoCompact - C.rho roots
+  have h := C.projection_norm_difference_ge roots x y p q hp.2 hq.2
+  have he : y - x = ζ - ξ := by dsimp only [x, y]; abel
+  rw [he, D.symmetric.eq p (ζ - ξ)] at h
+  have hsq : 0 ≤ D.weightForm (q - p) (q - p) := by
+    by_cases hz : q - p = 0
+    · simp [hz]
+    · exact (D.positive _ hz).le
+  refine ⟨by linarith, fun heq ↦ ?_⟩
+  by_contra hne
+  have hpos := D.positive _ (sub_ne_zero.mpr hne)
+  linarith
 
 end ClassicalFPP.BottomLayerCartan

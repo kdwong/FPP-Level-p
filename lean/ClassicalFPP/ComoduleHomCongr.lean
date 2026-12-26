@@ -9,21 +9,6 @@ namespace ClassicalFPP.RationalComodule
 
 variable {R B : Type*} [CommSemiring R] [AddCommMonoid B] [Module R B] [Coalgebra R B]
 
-/-- A bijective colinear map preserving evaluation gives a colinear linear
-equivalence with the same evaluation. -/
-theorem exists_comoduleLinearEquiv_preserving_evaluation {U V W : Type*}
-    [AddCommMonoid U] [Module R U] [c : TauCeti.Comodule R B U]
-    [AddCommMonoid V] [Module R V] [d : TauCeti.Comodule R B V]
-    [AddCommMonoid W] [Module R W]
-    (evU : U →ₗ[R] W) (evV : V →ₗ[R] W)
-    (h : ∃ f : Hom R B U V, Function.Bijective f ∧
-      ∀ x, evV (f x) = evU x) :
-    ∃ e : U ≃ₗ[R] V,
-      e.toLinearMap.rTensor B ∘ₗ coact = coact ∘ₗ e.toLinearMap ∧
-      ∀ x, evV (e x) = evU x := by
-  obtain ⟨f, hf, hev⟩ := h
-  exact ⟨LinearEquiv.ofBijective f.toLinearMap hf, f.map_coact, hev⟩
-
 /-- The inverse of a colinear linear equivalence. -/
 def comoduleInverse {U V : Type*}
     [AddCommMonoid U] [Module R U] [TauCeti.Comodule R B U]

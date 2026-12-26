@@ -1,4 +1,5 @@
 import ClassicalFPP.OrdinaryInductionPositiveSystem
+import ClassicalFPP.OrdinaryInductionGeometry
 import ClassicalFPP.SectionFourPositiveRootTrace
 
 /-! The ordinary half-density on the common Cartan of the chosen parabolic. -/

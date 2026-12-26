@@ -26,9 +26,9 @@ section CofreeEvaluation
 
 variable {A B g l : Type u} [CommRing A] [Bialgebra ℂ A] [CommRing B] [Bialgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-  {P : AlgebraicPair A g} {Q : AlgebraicPair B l}
+  {P : PairCoordinates A g} {Q : PairCoordinates B l}
   {H X : Type u} [AddCommGroup H] [Module ℂ H] [AddCommGroup X] [Module ℂ X]
-  (W : PairModule.{u} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (W : GKModule.{u} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (σ : g →ₗ⁅ℂ⁆ Module.End ℂ H) (e : H →ₗ[ℂ] W.V) (r : A →ₗ[ℂ] B)
 
 local notation "M" => RationalAdjunction.module (P := P) W hP σ e r
@@ -151,10 +151,10 @@ universe u
 
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [LieRing l] [LieAlgebra ℂ l] {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+    [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
     (N : NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule.{u} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{u} L)
 
 local notation "W" => pairCharacterTwist χ (N.inflationFunctor.obj Z)
 local notation "D" => N.parabolicData.parabolic
@@ -242,13 +242,13 @@ theorem parameterEvaluation_compactMap_eq_zero
 and the parabolic Lie algebra, with the actual normalized inducing
 action on the target. -/
 theorem parameterEvaluation_intertwinesRestriction :
-    PairModule.IntertwinesRestriction (D).incl (r) (S) (W) (N.parameterEvaluation hP χ Z) := by
+    GKModule.IntertwinesRestriction (D).incl (r) (S) (W) (N.parameterEvaluation hP χ Z) := by
   let e₁ : (S).V →ₗ[ℂ] (M).V := (M).zuckermanCounit hP (r)
   let e₂ : (M).V →ₗ[ℂ] (W).V := RationalAdjunction.counit (P := P₀) (W) (h₀) (d) (e) LinearMap.id
   have he₁ := ((M).isZuckerman_zuckermanModule (P := P) hP (r)).1
   have he₂ := RationalAdjunction.counit_intertwines (P := P₀) (W) (h₀) (d) (e) LinearMap.id
     (D).incl (EnvelopingCoinduction.counit_intertwines (D) (W).action)
-  change PairModule.IntertwinesRestriction (D).incl (r) (S) (W) (e₂.comp e₁)
+  change GKModule.IntertwinesRestriction (D).incl (r) (S) (W) (e₂.comp e₁)
   constructor
   · intro X x
     change e₂ (e₁ ((S).action X.val x)) = (W).action X (e₂ (e₁ x))

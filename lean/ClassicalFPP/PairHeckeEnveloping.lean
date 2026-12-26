@@ -12,7 +12,7 @@ variable {C ι g V : Type*} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  (P : AlgebraicPair C g) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (P : PairCoordinates C g) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (a : algebra D hD hfin P hP →ₙₐ[ℂ] Module.End ℂ V)
   (ha : ∀ (v : V), ∃ s : Finset ι, ∀ t : Finset ι, s ⊆ t →
     a (tensorQuotient D hD hfin P hP (1 ⊗ₜ[ℂ] CompactHecke.localUnit D hD t)) v = v)
@@ -192,4 +192,3 @@ theorem envelopingRepresentation_natural (F : V →ₗ[ℂ] W)
 
 
 end ClassicalFPP.PairHecke
-

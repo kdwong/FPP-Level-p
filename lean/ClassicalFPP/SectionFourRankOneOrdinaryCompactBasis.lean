@@ -28,12 +28,12 @@ local notation "χ" k => (((rankOneNativeCharacter) ^ k : GroupLike ℂ A) : A)
 local notation "r" => zeroSignRestriction 1
 
 /-- The parity of the inducing character on the original finite Cartan. -/
-abbrev rankOneFineSignModule (a : ℤ) : PairModule.{0} (zeroSignCartanPair 1) :=
+abbrev rankOneFineSignModule (a : ℤ) : GKModule.{0} (zeroSignCartanPair 1) :=
   zeroFineSignModule (zeroSignCartanPair 1) (Multiplicative.ofAdd (fun _ : Fin 1 ↦ (a : ZMod 2)))
 
 theorem rankOneFineSignModule_coact (a : ℤ) (z : ℂ) :
     (rankOneFineSignModule a).coact z = z ⊗ₜ[ℂ] r (χ a) := by
-  rw [squareOnePairModule_coact, rankOneNativeCharacter_restriction]
+  rw [squareOneGKModule_coact, rankOneNativeCharacter_restriction]
 
 private def rankOneCompactLine (k : ℤ) : TauCeti.Comodule ℂ A ℂ :=
   letI : TauCeti.Comodule ℂ A ℂ := TauCeti.Comodule.trivial

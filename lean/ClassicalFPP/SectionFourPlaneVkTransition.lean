@@ -1,3 +1,4 @@
+import SharedGK.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneVk
 import ClassicalFPP.SectionFourPlaneSignedLowestTransition
 
@@ -28,7 +29,7 @@ local notation "I₂" => 𝓘(ℝ, Matrix (Fin 2) (Fin 2) ℝ)
 variable {D : Type*} [AddCommGroup D] [Module ℂ D]
   [LieRingModule planeLie D] [LieModule ℂ planeLie D]
   (ρ : Representation ℂ planeOriginalPlaneCompact D)
-  (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+  (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
     planeOriginalPlaneCompact.subtype ρ
     ((planeUntwistedAction (D := D)).comp
       (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
@@ -67,10 +68,10 @@ theorem real_plane_exchange_fixed_Vk_signed (m k : ℕ) (hk : 2 ≤ k)
           planeOriginalCompactInducedSpace ρₘ),
         (∀ Y, A.comp
           (planeNormalizedMatrixAction ρₘ (planeUntwistedAction (D := D))
-            (planeSignedFibre_harishChandra ρ (planeUntwistedAction (D := D)) m h)
+            (planeSignedFibre_compactCompatibility ρ (planeUntwistedAction (D := D)) m h)
             x t Y) =
           (planeOppositeNormalizedMatrixAction ρₘ (planeUntwistedAction (D := D))
-            (planeSignedFibre_harishChandra ρ (planeUntwistedAction (D := D)) m h)
+            (planeSignedFibre_compactCompatibility ρ (planeUntwistedAction (D := D)) m h)
             x t Y).comp A) →
         A.comp T.toLinearMap = T.toLinearMap →
         x - t + ((k : ℂ) + 1) / 2 ≠ 0 →

@@ -20,11 +20,10 @@ namespace ClassicalFPP.SectionFour
 theorem relativeDeterminant_differential_trace
     {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [LieRing l] [LieAlgebra ℂ l] {P : AlgebraicPair A g} {Q : AlgebraicPair B l}
+    [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {Q : PairCoordinates B l}
     (N : RelativeNormalizedInductionData P Q) (x : N.parabolic) :
     N.determinant.differential x = LinearMap.trace ℂ N.radical.V (N.radical.action x) := by
-  simp [RelativeNormalizedInductionData.determinant, pairDeterminantCharacter]
-  rfl
+  exact pairDeterminantCharacter_one_apply N.radical x
 
 private theorem eq_smul_of_coordinates
     {V I : Type*} [AddCommGroup V] [Module ℂ V]

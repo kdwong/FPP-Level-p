@@ -36,12 +36,12 @@ variable {A₀ g A₁ g₁ V : Type u}
   [CommRing A₁] [HopfAlgebra ℝ A₁] [LieRing g₁] [LieAlgebra ℝ g₁]
   [FiniteDimensional ℝ g₁] [IsSemisimple ℝ g₁]
   [AddCommGroup V] [Module ℂ V]
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g} {P₁ : CartanPair A₁ g₁}
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {P₁ : CartanPair A₁ g₁}
   {p q : ℕ} (F : UnitarySignatureContext P p q)
   (d : UnitaryBlockDatum p q)
   (H : (F.representation d).InvariantHermitianForm F.conjugation)
   (ε : UnitaryDirection) (i : Fin p) (j : Fin q)
-  (X : HCModule P₁ V) (D : CompactWeightData P₁) (HX : X.InvariantHermitianForm)
+  (X : HarishChandraAction P₁ V) (D : CompactWeightData P₁) (HX : X.InvariantHermitianForm)
 
 /-- A bottom-layer comparison on the lowest type and one prescribed
 directional type. The two ambient types belong to the actual first

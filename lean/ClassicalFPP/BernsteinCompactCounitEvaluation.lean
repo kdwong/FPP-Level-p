@@ -10,18 +10,18 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
-  (Y : PairModule.{u} P) (W : ModuleCat.{u} ℂ)
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+  (Y : GKModule.{u} P) (W : ModuleCat.{u} ℂ)
 
 local instance tensorCoinvariantRestrictionFinite : FiniteDimensional ℂ (restrictCompact r T).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
@@ -80,7 +80,7 @@ theorem tensorCoinvariantAdjunction_restrict_mkQ
     rw [hd]
     rfl
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule
 
 namespace ClassicalFPP.PairHecke
 
@@ -96,12 +96,12 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g} (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
-  (Y : PairModule.{u} P) [FiniteDimensional ℂ Y.V]
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+  (Y : GKModule.{u} P) [FiniteDimensional ℂ Y.V]
 
 local instance counitTransferRestrictedFinite : FiniteDimensional ℂ (restrictCompact r T).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
@@ -200,7 +200,7 @@ theorem bernsteinCompactIncoming_finiteCounit_mkQ (y : Y.V) (φ : (TD).V) :
 /-- Every finite ordinary Bernstein test evaluates the original incoming
 coefficient by its original inducing-coefficient morphism and compact average. -/
 theorem bernsteinCompactIncoming_postcomp_finite_mkQ
-    (X : PairModule.{u} Q) (p : (Ind).obj X ⟶ Y) (x : X.V) (φ : (TD).V) :
+    (X : GKModule.{u} Q) (p : (Ind).obj X ⟶ Y) (x : X.V) (φ : (TD).V) :
     ((E).hom.app X
         ((coinvariantRelations (tensorProduct X (TD) hB)).mkQ (x ⊗ₜ[ℂ] φ))) ≫ p =
       compactCoinvariantHomEquiv hC hfull D hD i₀ h₀ T Y
@@ -219,7 +219,7 @@ theorem bernsteinCompactIncoming_postcomp_finite_mkQ
 
 /-- The scalar evaluation retains the actual normalized algebraic average. -/
 theorem bernsteinCompactIncoming_postcomp_finite_average
-    (X : PairModule.{u} Q) (p : (Ind).obj X ⟶ Y) (x : X.V) (φ : (TD).V) :
+    (X : GKModule.{u} Q) (p : (Ind).obj X ⟶ Y) (x : X.V) (φ : (TD).V) :
     letI := (tensorProduct Y (U) hC).coaction
     linearMap (((E).hom.app X
         ((coinvariantRelations (tensorProduct X (TD) hB)).mkQ (x ⊗ₜ[ℂ] φ))) ≫ p) =

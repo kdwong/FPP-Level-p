@@ -7,33 +7,33 @@ open CategoryTheory Langlands.RealCoveringGroups
   ClassicalFPP.LieCochain ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g} (hB : AlgebraicPointsSeparate B)
+  {P : PairCoordinates B g} (hB : AlgebraicPointsSeparate B)
 
 set_option maxHeartbeats 600000 in
-private def trivialLineTensorIso (D Y : PairModule.{u} P) (ε : D.V ≃ₗ[ℂ] ℂ)
+private def trivialLineTensorIso (D Y : GKModule.{u} P) (ε : D.V ≃ₗ[ℂ] ℂ)
     (hLie : ∀ x, D.action x = 0)
     (hD : ∀ (p : B →ₐ[ℂ] ℂ) ω, atPoint p D.coaction ω = ω) :
     tensorProduct D Y hB ≅ Y := by
-  let Yt := PairModule.tensorProduct D Y hB
+  let Yt := GKModule.tensorProduct D Y hB
   let α : Yt.V ≃ₗ[ℂ] Y.V :=
     (TensorProduct.congr ε (LinearEquiv.refl ℂ Y.V)).trans (TensorProduct.lid ℂ Y.V)
   have hα (ω : D.V) (v : Y.V) : α (ω ⊗ₜ[ℂ] v) = ε ω • v := by
     change TensorProduct.lid ℂ Y.V (TensorProduct.congr ε (LinearEquiv.refl ℂ Y.V)
       (ω ⊗ₜ[ℂ] v)) = ε ω • v
     rw [TensorProduct.congr_tmul, TensorProduct.lid_tmul, LinearEquiv.refl_apply]
-  refine PairModule.isoOfLinearEquiv α ⟨?_, ?_⟩
+  refine GKModule.isoOfLinearEquiv α ⟨?_, ?_⟩
   · intro x v
     have h : α.toLinearMap.comp (Yt.action x) = (Y.action x).comp α.toLinearMap := by
       apply TensorProduct.ext'
       intro ω y
-      change α ((PairModule.tensorProduct D Y hB).action x (ω ⊗ₜ[ℂ] y)) =
+      change α ((GKModule.tensorProduct D Y hB).action x (ω ⊗ₜ[ℂ] y)) =
         Y.action x (α (ω ⊗ₜ[ℂ] y))
-      rw [PairModule.tensorProduct_action_tmul]
+      rw [GKModule.tensorProduct_action_tmul]
       rw [hLie, LinearMap.zero_apply, TensorProduct.zero_tmul, zero_add, hα, hα, map_smul]
     exact LinearMap.congr_fun h v
   · symm
@@ -48,7 +48,7 @@ private def trivialLineTensorIso (D Y : PairModule.{u} P) (ε : D.V ≃ₗ[ℂ] 
     exact LinearMap.congr_fun h v
 
 
-private theorem trivialLineTensorIso_hom_tmul (D Y : PairModule.{u} P) (ε : D.V ≃ₗ[ℂ] ℂ)
+private theorem trivialLineTensorIso_hom_tmul (D Y : GKModule.{u} P) (ε : D.V ≃ₗ[ℂ] ℂ)
     (hLie : ∀ x, D.action x = 0)
     (hD : ∀ (p : B →ₐ[ℂ] ℂ) ω, atPoint p D.coaction ω = ω)
     (ω : D.V) (v : Y.V) :
@@ -57,7 +57,7 @@ private theorem trivialLineTensorIso_hom_tmul (D Y : PairModule.{u} P) (ε : D.V
     (TensorProduct.congr ε (LinearEquiv.refl ℂ Y.V) (ω ⊗ₜ[ℂ] v)) = ε ω • v
   rw [TensorProduct.congr_tmul, TensorProduct.lid_tmul, LinearEquiv.refl_apply]
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule
 
 namespace ClassicalFPP.ProperThetaStableParabolic
 
@@ -91,26 +91,25 @@ private theorem compactLeviDeterminant_atPoint
   rw [hd, LinearMap.tensorComponent_tmul, AlgHom.toLinearMap_apply, map_one, one_smul]
 
 /-- A scalar identification of the dual determinant line removes the compact
-determinant twist by an isomorphism of algebraic pair modules. -/
+determinant twist by an isomorphism of algebraic joint modules. -/
 def compactLeviDeterminantUntwist
     (htrace : ∀ x : (H), LinearMap.trace ℂ (W) (quotientAdjointLieHom (H) x) = 0)
-    (Y : PairModule.{u} (Pm))
+    (Y : GKModule.{u} (Pm))
     (ε : Module.Dual ℂ (⋀[ℂ]^(topDegree) (W)) ≃ₗ[ℂ] ℂ) :
-    PairModule.tensorProduct (Line[htrace]) Y hB ≅ Y :=
-  PairModule.trivialLineTensorIso hB (Line[htrace]) Y ε (fun _ ↦ rfl)
+    GKModule.tensorProduct (Line[htrace]) Y hB ≅ Y :=
+  GKModule.trivialLineTensorIso hB (Line[htrace]) Y ε (fun _ ↦ rfl)
     (Q.compactLeviDeterminant_atPoint hC hB htrace)
 
 set_option maxHeartbeats 600000 in
 /-- The untwisting morphism is scalar evaluation on elementary tensors. -/
 theorem compactLeviDeterminantUntwist_hom_tmul
     (htrace : ∀ x : (H), LinearMap.trace ℂ (W) (quotientAdjointLieHom (H) x) = 0)
-    (Y : PairModule.{u} (Pm))
+    (Y : GKModule.{u} (Pm))
     (ε : Module.Dual ℂ (⋀[ℂ]^(topDegree) (W)) ≃ₗ[ℂ] ℂ)
     (ω : Module.Dual ℂ (⋀[ℂ]^(topDegree) (W))) (v : Y.V) :
-    PairModule.linearMap (Q.compactLeviDeterminantUntwist hC hB htrace Y ε).hom
+    GKModule.linearMap (Q.compactLeviDeterminantUntwist hC hB htrace Y ε).hom
       (ω ⊗ₜ[ℂ] v) = ε ω • v := by
-  exact PairModule.trivialLineTensorIso_hom_tmul hB (Line[htrace]) Y ε (fun _ ↦ rfl)
+  exact GKModule.trivialLineTensorIso_hom_tmul hB (Line[htrace]) Y ε (fun _ ↦ rfl)
     (Q.compactLeviDeterminant_atPoint hC hB htrace) ω v
 
 end ClassicalFPP.ProperThetaStableParabolic
-

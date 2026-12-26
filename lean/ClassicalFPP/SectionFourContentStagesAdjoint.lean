@@ -15,7 +15,7 @@ namespace ClassicalFPP.SectionFour
 private theorem inheritedAdjointDifferential {B g h : Type*}
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
     [LieRing h] [LieAlgebra ℂ h]
-    (P : AlgebraicPair B g) (Q : AlgebraicPair B h) (j : h →ₗ⁅ℂ⁆ g)
+    (P : PairCoordinates B g) (Q : PairCoordinates B h) (j : h →ₗ⁅ℂ⁆ g)
     (hj : Function.Injective j) (hi : j.comp Q.inclusion = P.inclusion)
     (hc : (j.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp j.toLinearMap)
     (hd : ∀ D x, LinearMap.tensorComponent (tangentFunctional B D) (P.adjoint.coact x) =

@@ -1,3 +1,4 @@
+import SharedGK.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneDiscreteSeriesActualFiniteGeneration
 
 /-! Identification of the constructed plane action with the untwisted action
@@ -34,14 +35,14 @@ theorem planeDiscreteActualLieAction_eq_untwisted (k : ℕ) :
   intro Z
   rfl
 
-/-- The constructed module satisfies the Harish--Chandra hypotheses in the
+/-- The compact and Lie actions are compatible in the
 untwisted matrix realization used for the plane transition. -/
-theorem planeDiscreteUntwistedHarishChandra (k : ℕ) (hk : 0 < k) :
+theorem planeDiscreteUntwistedCompactCompatibility (k : ℕ) (hk : 0 < k) :
     letI : LieRingModule planeLie planeDiscreteCarrier :=
       LieRingModule.compLieHom planeDiscreteCarrier (planeDiscreteLieAction k)
     letI : LieModule ℂ planeLie planeDiscreteCarrier :=
       LieModule.compLieHom planeDiscreteCarrier (planeDiscreteLieAction k)
-    IsHarishChandraModule
+    SmoothCompactCompatibility
       (IG := 𝓘(ℝ, Matrix (Fin 2) (Fin 2) ℝ))
       (IK := 𝓘(ℝ, planeOriginalPlaneCompactModel))
       planeOriginalPlaneCompact.subtype
@@ -53,6 +54,24 @@ theorem planeDiscreteUntwistedHarishChandra (k : ℕ) (hk : 0 < k) :
   letI : LieModule ℂ planeLie planeDiscreteCarrier :=
     LieModule.compLieHom planeDiscreteCarrier (planeDiscreteLieAction k)
   rw [planeDiscreteActualLieAction_eq_untwisted k]
-  exact planeDiscreteActualHarishChandra k hk
+  exact planeDiscreteActualCompactCompatibility k hk
+
+/-- The same unique algebraic action realizes the untwisted plane module. -/
+theorem planeDiscreteUntwistedHarishChandra
+    (A : ComplexifiedPair
+      (IC := 𝓘(ℝ, planeOriginalPlaneCompactModel))
+      (IG := 𝓘(ℝ, Matrix (Fin 2) (Fin 2) ℝ))
+      planeOriginalPlaneCompact.subtype)
+    (k : ℕ) (hk : 0 < k) :
+    letI : LieRingModule planeLie planeDiscreteCarrier :=
+      LieRingModule.compLieHom planeDiscreteCarrier (planeDiscreteLieAction k)
+    letI : LieModule ℂ planeLie planeDiscreteCarrier :=
+      LieModule.compLieHom planeDiscreteCarrier (planeDiscreteLieAction k)
+    ∃! π : Representation ℂ A.K planeDiscreteCarrier,
+      IsHarishChandraModule A.pair π
+        ((planeUntwistedAction (D := planeDiscreteCarrier)).comp
+          (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom) ∧
+      π.comp A.r = planeDiscreteCompactAction k hk :=
+  planeDiscreteActual_unique_algebraic_action A k hk
 
 end ClassicalFPP.SectionFour.RealPlane

@@ -10,7 +10,7 @@ open scoped ComplexConjugate
 namespace ClassicalFPP.LieCochain
 
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (γ : PairConjugation P)
   (hinc : H.incl.comp Q.inclusion = P.inclusion) (hQ : Function.Surjective Q.inclusion)
 

@@ -3,7 +3,7 @@ import ClassicalFPP.BernsteinDerivedCoinvariantProjection
 
 noncomputable section
 
-open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.PairModule
+open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.GKModule
 open scoped TensorProduct
 
 namespace ClassicalFPP.PairHecke
@@ -18,15 +18,15 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  [FiniteDimensional ℂ g] [EnoughProjectives (PairModule.{u} Q)]
+  [FiniteDimensional ℂ g] [EnoughProjectives (GKModule.{u} Q)]
   (hfull : Function.Surjective P.inclusion)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
-  (H : LieSubalgebra ℂ g) (M : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (M : PairCoordinates B H)
   (hi : (H.incl.toLinearMap.rTensor B).comp M.adjoint.coact = Q.adjoint.coact.comp H.incl.toLinearMap)
   (hinc : H.incl.comp M.inclusion = Q.inclusion)
   (hder : letI := Q.adjoint
@@ -46,7 +46,7 @@ local notation "RF" => LieCochain.compactPairRelativeCoefficientChainMap H Q M h
 
 /-- The simultaneous compact coinvariants of a derived Bernstein module
 are identified with relative Lie algebra homology of its coefficient. -/
-def bernsteinDerivedCoinvariantIsoRelativeHomology (X : PairModule.{u} Q)
+def bernsteinDerivedCoinvariantIsoRelativeHomology (X : GKModule.{u} Q)
     (J : ProjectiveResolution X) (n : ℕ) :
     (C₁).obj (((LInd) n).obj X) ≅ (RC X).homology n :=
   (V) X J n ≪≫ (R) X J n
@@ -59,7 +59,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The relative-homology comparison for Bernstein coinvariants commutes
 with coefficient morphisms and allows arbitrary projective resolutions. -/
 theorem bernsteinDerivedCoinvariantIsoRelativeHomology_naturality
-    {X Y : PairModule.{u} Q} (f : X ⟶ Y) (J : ProjectiveResolution X) (K : ProjectiveResolution Y)
+    {X Y : GKModule.{u} Q} (f : X ⟶ Y) (J : ProjectiveResolution X) (K : ProjectiveResolution Y)
     (n : ℕ) :
     (C₁).map (((LInd) n).map f) ≫ ((VR) Y K n).hom =
       ((VR) X J n).hom ≫ HomologicalComplex.homologyMap ((RF) f) n := by
@@ -85,7 +85,7 @@ theorem bernsteinDerivedCoinvariantIsoRelativeHomology_naturality
     _ = ((V) X J n).hom ≫ (d ≫ ((R) Y K n).hom) := Category.assoc _ _ _
     _ = _ := (congrArg (((V) X J n).hom ≫ ·) hR).trans (Category.assoc _ _ _).symm
 
-variable (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+variable (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
 
 local notation "U" => finiteDualModule hC T
 local notation "U₀" => restrictCompact r (U)
@@ -114,7 +114,7 @@ set_option maxRecDepth 6000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The relative-homology computation of compact multiplicities factors
 through the actual Bernstein tensor projection and the transfer of coinvariants. -/
-theorem bernsteinCompactHomIsoRelativeHomology_projection (X : PairModule.{u} Q)
+theorem bernsteinCompactHomIsoRelativeHomology_projection (X : GKModule.{u} Q)
     (J : ProjectiveResolution X) (n : ℕ) :
     ((m) X J n).hom = (a).inv.app (((LInd) n).obj X) ≫
       (C₁).map (((p) J n).hom ≫ ((LInd) n).map ((k).app X)) ≫

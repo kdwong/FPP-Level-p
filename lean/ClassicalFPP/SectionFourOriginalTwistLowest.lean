@@ -46,7 +46,7 @@ private theorem sign_tangent_eq :
   Subtype.ext (C₀.tangent_eq Hsign)
 
 /-- Every occurring compact Levi highest weight has the same value on the sign-central element. -/
-theorem originalLevi_highestWeights_sign_eq (Z : PairModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
+theorem originalLevi_highestWeights_sign_eq (Z : GKModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
     (τ σ : LeviCompactType B) (ξ η : C₀.Weight)
     (hτ : τ.Occurs Z.coaction) (hσ : σ.Occurs Z.coaction)
     (hξ : C₀.IsLeviHighestWeight τ ξ) (hη : C₀.IsLeviHighestWeight σ η) :
@@ -92,7 +92,7 @@ theorem originalCommonTwistWeight_form (η : W) :
 /-- A lowest type of the common determinant twist untwists to a lowest type
 of the same original irreducible Levi module. -/
 theorem original_commonTwist_lowest_untwist
-    (Z : PairModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
+    (Z : GKModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
     (τ : LeviCompactType B) (ξ : C₀.Weight)
     (hlow : C₀.IsLeviLowest (pairCharacterTwist χ Z)
       (characterTwistLeviType (χ).value τ) (ξ + κ)) :
@@ -115,7 +115,7 @@ theorem original_commonTwist_lowest_untwist
 /-- The common determinant twist identifies the lowest compact types in
 both directions, including equal values of the lowest-type norm. -/
 theorem original_commonTwist_lowest_iff
-    (Z : PairModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
+    (Z : GKModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
     (τ : LeviCompactType B) (ξ : C₀.Weight) :
     C₀.IsLeviLowest (pairCharacterTwist χ Z)
       (characterTwistLeviType (χ).value τ) (ξ + κ) ↔ C₀.IsLeviLowest Z τ ξ := by

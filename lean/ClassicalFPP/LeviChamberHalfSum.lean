@@ -103,7 +103,7 @@ private theorem thetaCartan_grading : C.thetaCartan Q.grading = Q.grading := by
   rw [C.thetaCartan_coe]
   exact SectionSix.parabolic_complexTheta_grading Q
 
-private theorem rhoU_comp_compact_projection :
+theorem rhoU_comp_compact_projection :
     (ω).comp p = Q.rhoU := by
   apply LinearMap.ext
   intro H
@@ -171,7 +171,7 @@ private theorem rhoU_coroot_eq_zero (α : Φ) (hα : (α.1 Q.grading).re = 0) :
     Q.leviRhoUCharacter fL * Q.leviRhoUCharacter eL = 0
   ring
 
-private theorem form_rhoU_root_eq_zero (α : Φ) (hα : (α.1 Q.grading).re = 0) :
+theorem form_rhoU_root_eq_zero (α : Φ) (hα : (α.1 Q.grading).re = 0) :
     C.form.form Q.rhoU ((R).root α) = 0 := by
   have hr : (R).reflection α Q.rhoU = Q.rhoU := by
     rw [RootPairing.reflection_apply]

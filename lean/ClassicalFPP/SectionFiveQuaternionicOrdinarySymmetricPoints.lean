@@ -42,7 +42,7 @@ theorem quaternionicResidualOrdinarySymmetricLineCoordinates_atPoint
     (p : B →ₐ[ℂ] ℂ) (v : (Z).V) :
     (C) (atPoint p (Z).coaction v) =
       symmetricPowerLinearMap ((E).conj (atPoint p (U).coaction)) k ((C) v) :=
-  PairModule.symmetricHomogeneousCoordinatesEquiv_atPoint (P := M) U E k p v
+  GKModule.symmetricHomogeneousCoordinatesEquiv_atPoint (P := M) U E k p v
 
 /-- The compensating continuous parameter disappears at every point
 of the full actual compact inducing group. -/

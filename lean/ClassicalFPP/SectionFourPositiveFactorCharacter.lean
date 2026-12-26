@@ -34,7 +34,7 @@ theorem positiveFactor_hasInfinitesimalCharacter
     (hN : ∀ x : positiveRootSubalgebra C.h C.positiveElement,
       (f) x.val ∈ Q.leviPositiveRootSubalgebra)
     (hρ : ∀ H, Q.rhoL (i H) = C.rho H)
-    (Z : PairModule Q.leviPair) (ψ : Module.Dual ℂ Q.C.h)
+    (Z : GKModule Q.leviPair) (ψ : Module.Dual ℂ Q.C.h)
     (hZ : Q.HasLeviInfinitesimalCharacter Z ψ) :
     HasInfinitesimalCharacter (Z.action.comp (f))
       (C.centralCharacter (ψ.comp i.toLinearMap)) := by

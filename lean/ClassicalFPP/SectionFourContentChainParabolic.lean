@@ -48,7 +48,7 @@ def contentChainBottomLayerCartan := contentTransformBottomLayerCartan n μ hμ 
 
 /-- The original prescribed lowest type supplies the actual input of 2.3. -/
 def contentChainBottomLayerInput {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HCModule (originalSymplecticCartanPair n) V)
+    (X : HarishChandraAction (originalSymplecticCartanPair n) V)
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible) (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)
     (hδ : (originalNativeCompactWeightData n).IsHighestWeight δ

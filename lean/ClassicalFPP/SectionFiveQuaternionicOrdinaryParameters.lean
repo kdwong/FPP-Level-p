@@ -23,25 +23,22 @@ attribute [local instance] LieRing.ofAssociativeRing
 
 private def determinantTraceParameter
     {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    {P : AlgebraicPair B g} (X : PairModule P) [FiniteDimensional ℂ X.V]
-    (hzero : ∀ D, PairModule.actionTrace X (P.inclusion D) = 0) (z : ℂ) : PairCharacter P := by
+    {P : PairCoordinates B g} (X : GKModule P) [FiniteDimensional ℂ X.V]
+    (hzero : ∀ D, GKModule.actionTrace X (P.inclusion D) = 0) (z : ℂ) : PairCharacter P := by
   let χ := pairDeterminantCharacter X 1
-  have hd : χ.differential.toLinearMap = PairModule.actionTrace X := by
+  have hd : χ.differential.toLinearMap = GKModule.actionTrace X := by
     apply LinearMap.ext
     intro y
-    simp only [χ, pairDeterminantCharacter, Nat.cast_one, one_smul]
-    rfl
+    exact pairDeterminantCharacter_one_apply X y
   exact OrdinaryInduction.trivialCompactScale P χ
     (fun D ↦ (LinearMap.congr_fun hd (P.inclusion D)).trans (hzero D)) z
 
 private theorem determinantTraceParameter_differential
     {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    {P : AlgebraicPair B g} (X : PairModule P) [FiniteDimensional ℂ X.V]
-    (hzero : ∀ D, PairModule.actionTrace X (P.inclusion D) = 0) (z : ℂ) (x : g) :
-    (determinantTraceParameter X hzero z).differential x = z * PairModule.actionTrace X x := by
-  simp only [determinantTraceParameter, OrdinaryInduction.trivialCompactScale,
-    pairDeterminantCharacter, Nat.cast_one, one_smul]
-  rfl
+    {P : PairCoordinates B g} (X : GKModule P) [FiniteDimensional ℂ X.V]
+    (hzero : ∀ D, GKModule.actionTrace X (P.inclusion D) = 0) (z : ℂ) (x : g) :
+    (determinantTraceParameter X hzero z).differential x = z * GKModule.actionTrace X x := by
+  exact congrArg (z * ·) (pairDeterminantCharacter_one_apply X x)
 
 attribute [local irreducible] quaternionicLieCentralizerHopfIdeal
 

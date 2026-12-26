@@ -42,11 +42,11 @@ variable {Q₁ : ProperThetaStableParabolic P B₁} {Q₂ : ProperThetaStablePar
 
 /-- The compact source of the original bottom-layer morphism. -/
 def bottomSource (Q : ProperThetaStableParabolic P B₁)
-    (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (Z : PairModule.{u} Q.leviPair) :=
-  (PairModule.zuckermanDerived (P.compactLiePair_preservesBracket hA)
+    (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (Z : GKModule.{u} Q.leviPair) :=
+  (GKModule.zuckermanDerived (P.compactLiePair_preservesBracket hA)
     (Q.compactLieAtLeviGroup_preservesBracket hA)
     Q.restriction.toCoalgHom.toLinearMap Q.degree).obj
-      (Q.oppositeInducedCompactSubmodule hA Z).asPairModule
+      (Q.oppositeInducedCompactSubmodule hA Z).asGKModule
 
 /-- The actual stages isomorphism intertwines the bottom-layer maps through
 an actual morphism of their compact sources. No assertion about a selected
@@ -54,7 +54,7 @@ irreducible constituent is part of this condition. -/
 def BottomLayerCompatible
     (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
     (h₁ : AlgebraicPointsSeparate B₁) (h₂ : AlgebraicPointsSeparate B₂)
-    (Z : PairModule.{u} Q₁.leviPair)
+    (Z : GKModule.{u} Q₁.leviPair)
     (e : Q₁.rightCohomologicalInduction Q₁.degree Z ≅
       Q₂.rightCohomologicalInduction Q₂.degree
         ((N.relative.rightInductionFunctor Q₂.levi_preservesBracket N.relative.degree).obj Z)) : Prop :=
@@ -62,7 +62,7 @@ def BottomLayerCompatible
       ((N.relative.rightInductionFunctor Q₂.levi_preservesBracket N.relative.degree).obj Z),
     b ≫ Q₂.rightCohomologicalInductionBottomLayerMap hA _ h₂ =
       Q₁.rightCohomologicalInductionBottomLayerMap hA Z h₁ ≫
-        (PairModule.restrictLieFunctor P.k.incl (P.compactLiePair_inclusion hA)
+        (GKModule.restrictLieFunctor P.k.incl (P.compactLiePair_inclusion hA)
           (P.compactLiePair_adjoint hA)).map e.hom
 
 /-- The natural middle-degree stages equivalence and compatibility of the
@@ -77,7 +77,7 @@ def StagesStatement : Prop :=
         Q₂.rightCohomologicalInductionFunctor Q₂.degree,
       ∀ (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
         (h₁ : AlgebraicPointsSeparate B₁) (h₂ : AlgebraicPointsSeparate B₂)
-        (Z : PairModule.{u} Q₁.leviPair), N.BottomLayerCompatible hA h₁ h₂ Z (e.app Z)
+        (Z : GKModule.{u} Q₁.leviPair), N.BottomLayerCompatible hA h₁ h₂ Z (e.app Z)
 
 end NestedNormalizedParabolicData
 
@@ -101,7 +101,7 @@ variable {A₀ B g₀ V : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
   {P : CartanPair A₀ g₀} {D : CompactWeightData P}
-  {Q : ProperThetaStableParabolic P B} {C : BottomLayerCartan D Q} {X : HCModule P V}
+  {Q : ProperThetaStableParabolic P B} {C : BottomLayerCartan D Q} {X : HarishChandraAction P V}
 
 /-- Once the staged construction has produced a genuine corresponding
 datum for the fixed threshold parabolic, Theorem 2.3 identifies its actual

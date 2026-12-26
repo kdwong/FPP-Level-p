@@ -34,34 +34,34 @@ lean:
   - ClassicalFPP.ZuckermanAdjointAction
   - ClassicalFPP.RightCohomologicalAdjoint
   declarations:
-  - ClassicalFPP.PairModule.adjointModule
-  - ClassicalFPP.PairModule.adjointActionNatTrans
-  - ClassicalFPP.PairModule.adjointActionCurried
-  - ClassicalFPP.PairModule.restrictCompactTensorIso
-  - ClassicalFPP.PairModule.zuckermanTensorDualIso
-  - ClassicalFPP.PairModule.zuckermanTensorDualIso_reciprocity
-  - ClassicalFPP.PairModule.zuckermanRestrictedTensorHomIso
-  - ClassicalFPP.PairModule.zuckermanTensorHomIso_square
-  - ClassicalFPP.PairModule.zuckermanDerivedTensorHomIso_square
-  - ClassicalFPP.PairModule.zuckermanRestrictedTensorExtIso
-  - ClassicalFPP.PairModule.zuckermanDerivedTensorExtIso_square
-  - ClassicalFPP.PairModule.zuckermanTensorDualIso_counit
+  - ClassicalFPP.GKModule.adjointModule
+  - ClassicalFPP.GKModule.adjointActionNatTrans
+  - ClassicalFPP.GKModule.adjointActionCurried
+  - ClassicalFPP.GKModule.restrictCompactTensorIso
+  - ClassicalFPP.GKModule.zuckermanTensorDualIso
+  - ClassicalFPP.GKModule.zuckermanTensorDualIso_reciprocity
+  - ClassicalFPP.GKModule.zuckermanRestrictedTensorHomIso
+  - ClassicalFPP.GKModule.zuckermanTensorHomIso_square
+  - ClassicalFPP.GKModule.zuckermanDerivedTensorHomIso_square
+  - ClassicalFPP.GKModule.zuckermanRestrictedTensorExtIso
+  - ClassicalFPP.GKModule.zuckermanDerivedTensorExtIso_square
+  - ClassicalFPP.GKModule.zuckermanTensorDualIso_counit
   - ClassicalFPP.preservesHomology_comp
   - ClassicalFPP.mapHomologyIso_comp_hom
   - ClassicalFPP.homologyComparisonIso_comp
   - ClassicalFPP.RightDerived.projectionIso_hom_app_eq
   - ClassicalFPP.RightDerived.projectionIsoObj_comp
   - ClassicalFPP.RightDerived.projectionIsoObj_square
-  - ClassicalFPP.PairModule.zuckermanTensorDualResolution
-  - ClassicalFPP.PairModule.zuckermanDerivedTensorDualIsoObj
-  - ClassicalFPP.PairModule.zuckermanDerivedTensorDualIso
+  - ClassicalFPP.GKModule.zuckermanTensorDualResolution
+  - ClassicalFPP.GKModule.zuckermanDerivedTensorDualIsoObj
+  - ClassicalFPP.GKModule.zuckermanDerivedTensorDualIso
   - ClassicalFPP.RightDerived.projectionIsoObj_naturality
   - ClassicalFPP.rightAdjointProjection_transpose
   - ClassicalFPP.RightDerived.projectionIsoObj_app_compatibility
-  - ClassicalFPP.PairModule.restrictedAdjointAction
-  - ClassicalFPP.PairModule.restrictCompact_adjointAction
-  - ClassicalFPP.PairModule.zuckerman_adjointAction
-  - ClassicalFPP.PairModule.zuckermanDerived_adjointAction
+  - ClassicalFPP.GKModule.restrictedAdjointAction
+  - ClassicalFPP.GKModule.restrictCompact_adjointAction
+  - ClassicalFPP.GKModule.zuckerman_adjointAction
+  - ClassicalFPP.GKModule.zuckermanDerived_adjointAction
   - ClassicalFPP.ProperThetaStableParabolic.rightCohomologicalInduction_adjointAction
 verification:
   statement: accepted

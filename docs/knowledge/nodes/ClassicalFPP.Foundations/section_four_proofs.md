@@ -243,6 +243,7 @@ lean:
   - ClassicalFPP.SectionFourSineFamilyFormula
   - ClassicalFPP.SectionFourCoefficientFamily
   - ClassicalFPP.SectionFourTwoLineFamily
+  - ClassicalFPP.SectionFourTranslatedUnitaryChain
   declarations:
   - ClassicalFPP.SectionFour.originalContent_zeroFactor_lowest
   - ClassicalFPP.SectionFour.originalContentSelectedZero_factors_exist
@@ -300,9 +301,9 @@ lean:
   - ClassicalFPP.SectionFour.zeroGradePair_adjoint
   - ClassicalFPP.SectionFour.zeroGradeModule_irreducible
   - ClassicalFPP.SectionFour.zeroGradeModule_harishChandra
-  - ClassicalFPP.SectionFour.zeroGradeHCModule_irreducible
-  - ClassicalFPP.SectionFour.zeroGradeHCModule_compactAction
-  - ClassicalFPP.SectionFour.zeroGradeHCModule_lieAction
+  - ClassicalFPP.SectionFour.zeroGradeHarishChandraAction_irreducible
+  - ClassicalFPP.SectionFour.zeroGradeHarishChandraAction_compactAction
+  - ClassicalFPP.SectionFour.zeroGradeHarishChandraAction_lieAction
   - ClassicalFPP.SectionFour.gradingSign_sum_counts
   - ClassicalFPP.SectionFour.originalContent_zero_prescribed_coordinates
   - ClassicalFPP.SectionFour.contentChain_signed_row_threshold_bound
@@ -318,7 +319,7 @@ lean:
   - ClassicalFPP.SectionFour.harishChandraOfCoordinateTransport_compactAction
   - ClassicalFPP.SectionFour.harishChandraOfCoordinateTransport_lieAction
   - ClassicalFPP.SectionFour.originalZeroLeviModule_harishChandra
-  - ClassicalFPP.SectionFour.originalZeroLeviHCModule_irreducible
+  - ClassicalFPP.SectionFour.originalZeroLeviHarishChandraAction_irreducible
   - ClassicalFPP.SectionFour.contentLevel_zero_card_partition
   - ClassicalFPP.SectionFour.zeroContentFibreWeight_antitone
   - ClassicalFPP.SectionFour.zeroContentFibreWeight_site
@@ -477,9 +478,9 @@ lean:
   - ClassicalFPP.SectionFour.rawSmallContent_avoids_ambient_gap
   - ClassicalFPP.RightDerived.identityNatTrans_homology
   - ClassicalFPP.RightDerived.rightDerived_preserves_central_annihilator
-  - ClassicalFPP.PairModule.envelopingCentral_fixed_compactRestriction
-  - ClassicalFPP.PairModule.zuckermanFunctor_envelopingCentralMap
-  - ClassicalFPP.PairModule.zuckermanDerived_hasInfinitesimalCharacter
+  - ClassicalFPP.GKModule.envelopingCentral_fixed_compactRestriction
+  - ClassicalFPP.GKModule.zuckermanFunctor_envelopingCentralMap
+  - ClassicalFPP.GKModule.zuckermanDerived_hasInfinitesimalCharacter
   - ClassicalFPP.SectionFour.compactConstantLevelRestriction_bijective
   - ClassicalFPP.SectionFour.rationalTangentFixed_equiv
   - ClassicalFPP.SectionFour.rationalTangentFixed_product
@@ -534,7 +535,7 @@ lean:
   - ClassicalFPP.SectionFour.pairedContent_positive_step_negative_lowerStrict
   - ClassicalFPP.SectionFour.pairedContent_negative_step_positive_raiseStrict
   - ClassicalFPP.SectionFour.splitSymplecticContent_rectangle_next
-  - ClassicalFPP.PairModule.IsCoinduced.stages
+  - ClassicalFPP.GKModule.IsCoinduced.stages
   - ClassicalFPP.SectionFour.compactLeviGenericFullMatrix_preserves_coarserForm
   - ClassicalFPP.SectionFour.compactLeviHopfIdeal_coarsening_le
   - ClassicalFPP.SectionFour.contentCompactStagesRestriction_surjective
@@ -875,7 +876,7 @@ g(B)=\max\left(0,B-1-N_<(B)-\frac{t(B)}2\right),
 \qquad c_i=\operatorname{sgn}(y_i)g(|y_i|).
 $$
 
-**Lemma.** (Lemma 4.1.) Order the absolute sites by a permutation $e$, subtract $(n,n-1,\ldots,1)$, and project orthogonally onto the closed chamber $p_0\geq\cdots\geq p_{n-1}\geq0$. Restoring the original signs and positions gives the unique parameter $(c_i)_i$ defined above. This assertion includes repeated sites, zero sites, and the empty weight.
+**Lemma.** ([Lemma 4.1](../../paper/04.md#result-4-1).) Order the absolute sites by a permutation $e$, subtract $(n,n-1,\ldots,1)$, and project orthogonally onto the closed chamber $p_0\geq\cdots\geq p_{n-1}\geq0$. Restoring the original signs and positions gives the unique parameter $(c_i)_i$ defined above. This assertion includes repeated sites, zero sites, and the empty weight.
 
 **Proof.** Dominance gives spacing at least two in each signed row of sites. Among three sites in decreasing absolute order, two belong to the same row. Thus $b_i-b_{i+2}\geq2$, and the only inversions of $a_i=b_i-n+i$ are disjoint equal-site pairs. Average each such pair and replace negative entries by zero, obtaining $p$. The pair corrections and the truncation give
 $$
@@ -994,9 +995,9 @@ $$
 
 **Proof.** An exterior-algebra homomorphism preserves multiplication. Apply this identity to both factors of a pure tensor; pure tensors span the tensor product. For the last assertion, terms with $i\in S\cup T$ vanish. The remaining terms are nonzero scalar multiples of distinct exterior tensor basis vectors indexed by $(S\cup\{i\},T\cup\{i\})$. At least one such index occurs, so the sum is nonzero. $\square$
 
-The discrete-series correspondence used in Lemma 4.4 is an additional representation-theoretic input. [Salamanca-Riba and Vogan, Proposition 4.2 and Theorem 4.3](https://emis.de/ft/50746#page=23) identify the fine-character correspondence with discrete-series parameters and its compatibility with ordinary parabolic induction. The complete specialization to the prescribed central representation, its $D_2$ planes and its sign lines is now proved by `ClassicalFPP.SectionFour.original_lemma44`, under the existing Theorem 2.3 interface and the authorized reusable classification hypotheses; see [the complete statement](../../lemma44-statement.md).
+The discrete-series correspondence used in [Lemma 4.4](../../paper/04.md#result-4-4) is an additional representation-theoretic input. [Salamanca-Riba and Vogan, Proposition 4.2 and Theorem 4.3](https://emis.de/ft/50746#page=23) identify the fine-character correspondence with discrete-series parameters and its compatibility with ordinary parabolic induction. The complete specialization to the prescribed central representation, its $D_2$ planes and its sign lines is now proved by `ClassicalFPP.SectionFour.original_lemma44`, under the existing [Theorem 2.3](../../paper/02.md#result-2-3) interface and the authorized reusable classification hypotheses; see [the complete statement](../../lemma44-statement.md).
 
-**Scope.** Lemma 4.6 is proved in the separate [plateau normal form](section_four_plateau.md). The complete representation-theoretic statements of Lemmas 4.2 and 4.7–4.9, Propositions 4.3, 4.5 and 4.10, and the split symplectic conclusion remain open. In particular, the compact normal form does not identify an irreducible inducing representation; the verified exterior map and its nonzero value do not establish survival in the selected quotient; and the scalar inequalities do not identify every local constituent or its normalized intertwining action. The [real-plane component](section_four_plane.md) constructs the irreducible highest-weight component from a nonzero inducing-fibre evaluation, proves its weight multiplicities and Casimir scalar, and establishes the explicit parabolic normalization. Under the explicit generation and Cartan hypotheses, the derived plane contribution vanishes and both inducing coefficients are computed. Full group-intertwiner multiplicity one follows from the stated orbit-differential and reflection identities; integration from the actual differentiated action and the resulting transition on induced sections are also proved. Identification of these hypotheses with the original compact-group realization and normalized operator remains open.
+**Scope.** [Lemma 4.6](../../paper/04.md#result-4-6) is proved in the separate [plateau normal form](section_four_plateau.md). The compact normal form, the nonzero exterior map and the scalar inequalities proved here are preliminary results. The [numbered statements](../../paper/04.md) give the representation-theoretic applications. The [real-plane calculation](section_four_plane.md) identifies the detecting component and its transition constant. The [enlarged induction argument](../../section-four-enlarged-induction.md) supplies the comparison of the selected quotients under the indicated classification and signature hypotheses.
 
 **Definition.** Let $K$ be a group, let $r:\mathbb R\to K$, and let $\mu$ and $\mu_0$ be complex representations on a finite-dimensional space $V$ and a complete normed space $W$, respectively. Suppose that $t\mapsto\mu(r(t))$ is continuous. For $s>0$ and $a\in\mathbb R$, set
 $$
@@ -1308,7 +1309,7 @@ which proves the inverse formula. $\square$
 
 **Proof.** The subgroup $C$ consists of the diagonal sign matrices. Conjugation by the quarter rotation interchanges their two diagonal entries. Its square is the half turn in $C$. Rotation weights $1$ and $-1$ both have half-turn action $-1$. Apply the theorem and its inverse formulas. $\square$
 
-The odd action $Q$ need not be scalar when the inducing carrier is reducible. The real two-line assertions construct the normalized principal-series operator, prove full Lie intertwining and multiplicity injectivity above parameter one, and construct its regular coefficient continuations under the stated hypotheses. Identification of the original inducing parity data and detecting type, the comparison on the original principal-series multiplicities, the discrete-series-plane and end realizations, their finite complementary factorization, the fixed zero-exponent summand, and survival in the selected Langlands quotient remain open.
+The odd action $Q$ need not be scalar when the inducing carrier is reducible. The real two-line assertions construct the normalized principal-series operator, prove full Lie intertwining and multiplicity injectivity above parameter one, and construct its regular coefficient continuations under the stated hypotheses. The [argument for the prescribed quotient](../../section-four-intertwiners.md) identifies the inducing characters, factors the operator and selects the tempered summand at zero. Its applications in [Proposition 4.5](../../paper/04.md#result-4-5) and [Proposition 4.10](../../paper/04.md#result-4-10) use the stated external results on induction and compact restriction.
 
 [Lean statements and proofs](../../../../lean/ClassicalFPP/SectionFour.lean).
 

@@ -45,7 +45,7 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hreal : P.AdjointDefinedOverReal)
-  (T : PairModule.{u} (P.compactLiePair hC))
+  (T : GKModule.{u} (P.compactLiePair hC))
 
 /-- The prescribed compact grading element is negated by the original real conjugation. -/
 theorem compactGrading_conjugation :
@@ -79,4 +79,3 @@ theorem compactType_grading_maximalEigenspace [Nontrivial T.V] :
 
 end ProperThetaStableParabolic
 end ClassicalFPP
-

@@ -1,3 +1,4 @@
+import SharedGK.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneDiscreteSeriesReflectedIdentification
 import ClassicalFPP.SectionFourPlaneDiscreteSeriesCompactDifferential
 import ClassicalFPP.SectionFourPlaneCircleIntegrationBoth
@@ -34,7 +35,7 @@ theorem planeAbstractStringMap_group
     {D : Type*} [AddCommGroup D] [Module ℂ D]
     [LieRingModule planeLie D] [LieModule ℂ planeLie D]
     (ρ : Representation ℂ planeOriginalPlaneCompact D)
-    (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+    (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       planeOriginalPlaneCompact.subtype ρ
       ((planeUntwistedAction (D := D)).comp
         (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
@@ -86,7 +87,7 @@ theorem exists_planeDiscreteGroupLieEquiv_of_lowest_circle
     {D : Type*} [AddCommGroup D] [Module ℂ D]
     [LieRingModule planeLie D] [LieModule ℂ planeLie D]
     (ρ : Representation ℂ planeOriginalPlaneCompact D)
-    (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+    (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       planeOriginalPlaneCompact.subtype ρ
       ((planeUntwistedAction (D := D)).comp
         (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))

@@ -7,7 +7,7 @@ namespace ClassicalFPP.LieCochain
 variable {W E : Type*} [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
   [AddCommGroup E] [Module ℂ E] {n : ℕ}
 
-private theorem argumentAction_top (hm : Module.finrank ℂ W = n) (D : Module.End ℂ W)
+theorem argumentAction_top (hm : Module.finrank ℂ W = n) (D : Module.End ℂ W)
     (f : Cochain W E n) : argumentAction D n f = LinearMap.trace ℂ W D • f := by
   let F := exteriorPower.alternatingMapLinearEquiv f
   have h : ∀ x : ⋀[ℂ]^n W, exteriorAction D n x = LinearMap.trace ℂ W D • x := by

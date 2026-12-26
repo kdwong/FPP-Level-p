@@ -1,6 +1,6 @@
 import ClassicalFPP.SectionFourMatrixVermaFinite
 import ClassicalFPP.SectionFourMatrixCasimir
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PositiveRootHighestWeight
+import ClassicalFPP.RetainedLieResults
 
 noncomputable section
 open Matrix LieAlgebra LieModule Langlands.RealCoveringGroups

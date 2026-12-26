@@ -23,7 +23,7 @@ variable {A₁ A₂ g h G K Z : Type u}
   [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K] [CompactSpace K]
   [MeasurableSpace K] [BorelSpace K]
   [AddCommGroup Z] [Module ℂ Z]
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₁) g} {Q : AlgebraicPair (ℂ ⊗[ℝ] A₂) h}
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₁) g} {Q : PairCoordinates (ℂ ⊗[ℝ] A₂) h}
   {p q : ℕ}
 
 /-- A directional witness on the actual unitary factor gives opposite
@@ -31,7 +31,7 @@ signs in two actual product compact types. The prescribed occurring
 compact type of the complementary factor is retained in both products. -/
 theorem actualUnitary_product_directional_witness
     (F : UnitarySignatureContext P p q)
-    (Y : PairModule.{u} P) (W : PairModule.{u} Q)
+    (Y : GKModule.{u} P) (W : GKModule.{u} Q)
     (γ : PairConjugation Q)
     (HY : Y.InvariantHermitianForm F.conjugation)
     (HW : W.InvariantHermitianForm γ)

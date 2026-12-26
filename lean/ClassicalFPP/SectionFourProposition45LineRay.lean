@@ -39,9 +39,9 @@ theorem moving_sign_lines_prescribed_quotient
     (hlen : r = j + b) (S : Set.powersetCard (Fin r) j)
     (ν : Module.Dual ℂ (Fin r → ℂ)) (hν : OrdinaryInduction.ZeroFinePrincipalData.IsDominant ν)
     (hreal : ∀ i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).im = 0)
-    {Y : PairModule.{0} (P₀).algebraicPair}
+    {Y : GKModule.{0} (P₀).pairCoordinates}
     (hY : Y.IsIrreducible)
-    (q : (originalZeroFinePrincipalData r).principal (centralSubsetSignModule S.val) ν ⟶ Y) (hqs : Function.Surjective (PairModule.linearMap q))
+    (q : (originalZeroFinePrincipalData r).principal (centralSubsetSignModule S.val) ν ⟶ Y) (hqs : Function.Surjective (GKModule.linearMap q))
     (δ τ : CompactType (compactSymplecticCoordinateAlgebra r))
     (hδLowest : (originalNativeCompactWeightData r).IsLowest Y.coaction δ)
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ
@@ -55,7 +55,7 @@ theorem moving_sign_lines_prescribed_quotient
     ∃ (q₀ : zeroSignOrdinaryRay S ν h 0 ⟶ Y),
       (∃ e : (originalZeroFinePrincipalData r).principal (centralSubsetSignModule S.val) ν ≅ zeroSignOrdinaryRay S ν h 0,
         e.hom ≫ q₀ = q) ∧
-      Function.Surjective (PairModule.linearMap q₀) ∧
+      Function.Surjective (GKModule.linearMap q₀) ∧
       MovingSignRayConclusion (fun v ↦ zeroSignOrdinaryRay S ν h v.val)
         (fun v ↦ zeroSignOppositeOrdinaryRay S ν h v.val) Y q₀ δ τ := by
   let S_pos := fun v : SignDeformationRay ↦ zeroSignOrdinaryRay S ν h v.val

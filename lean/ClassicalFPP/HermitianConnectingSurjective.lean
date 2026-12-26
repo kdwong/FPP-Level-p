@@ -10,18 +10,18 @@ set_option backward.defeqAttrib.useBackward true
 open CategoryTheory CategoryTheory.Abelian Opposite WithConv
 open ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] projectiveHomologyIsoExt
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  [HasExt.{u} (PairModule.{u} P)] (X : PairModule.{u} P) (R : ProjectiveResolution X)
-  (S : ShortComplex (PairModule.{u} P)) (hS : S.ShortExact) [Projective S.X₂]
+  [HasExt.{u} (GKModule.{u} P)] (X : GKModule.{u} P) (R : ProjectiveResolution X)
+  (S : ShortComplex (GKModule.{u} P)) (hS : S.ShortExact) [Projective S.X₂]
 
 local notation "D" => restrictedHermitianDualFunctor γ hB hP
 local notation "hD" => restrictedHermitianDual_shortExact γ hB hP l hl h₁ S hS
@@ -47,5 +47,4 @@ theorem hermitianProjectiveConnecting_surjective (n : ℕ) :
     congrArg (fun f ↦ f ξ₀) (p ((D).obj (op S.X₁)) n).inv_hom_id
   rw [hi, hξ₀, smul_smul, Int.units_mul_self, one_smul]
 
-end ClassicalFPP.PairModule
-
+end ClassicalFPP.GKModule

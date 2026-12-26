@@ -141,15 +141,15 @@ theorem centralOrdinaryDerivedPlaneProjection_adjoint
 /-- The established discrete plane, restricted to the full compact
 ordinary Levi and pulled back along its derived plane projection. -/
 @[instance_reducible] def centralOrdinaryDiscretePlaneModule
-    (q : Fin (n - s)) (hq : q.val < s) (k : ℕ) (hk : 0 < k) : PairModule (P) := by
+    (q : Fin (n - s)) (hq : q.val < s) (k : ℕ) (hk : 0 < k) : GKModule (P) := by
   let f := centralOrdinaryPlaneIsotropicCoordinate s hs q hq
   let p := centralOrdinaryDerivedPlaneProjection s hs q hq
   have hi : p.comp (P).inclusion = (coordinateRestrictedPair planeRationalPair f).inclusion := by
     apply LieHom.ext
     exact centralOrdinaryDerivedPlaneProjection_inclusion s hs hpos mu hmu hlen hform q hq
-  exact PairModule.inflate p hi
+  exact GKModule.inflate p hi
     (centralOrdinaryDerivedPlaneProjection_adjoint s hs hpos mu hmu hlen hform q hq)
-    (PairModule.restrictCompact (coordinatePairRestriction planeRationalPair f)
+    (GKModule.restrictCompact (coordinatePairRestriction planeRationalPair f)
       (planeDiscreteRationalModule k hk))
 
 theorem centralOrdinaryDiscretePlaneModule_carrier

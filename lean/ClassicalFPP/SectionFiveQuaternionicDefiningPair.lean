@@ -61,33 +61,34 @@ private theorem definingAction_differential (Z : AlgebraicGroupLieAlgebra ℂ B)
     (SectionFour.rationalDefiningDifferentialMatrix_eq D Z)
 
 /-- The defining representation with its original Lie action and rational compact action. -/
-def originalQuaternionicDefiningPairModule : PairModule (P).algebraicPair where
+def originalQuaternionicDefiningGKModule : GKModule (P).pairCoordinates where
   «V» := ModuleCat.of ℂ V
   action := originalQuaternionicDefiningAction p q
   coaction := D
-  differential := definingAction_differential p q
-  covariance := by
-    letI := D
-    letI := (P).adjoint
-    letI := homComodule D D hB
-    letI := tensor ℂ B G V
-    letI := tensor ℂ B (Module.End ℂ V) V
-    let F := (SectionFour.rationalEndomorphismEvaluation D hB).comp
-      (Hom.tensorMap (quaternionicCompactOriginalAdjointInclusion p q) (Hom.id ℂ B V))
-    refine ⟨F, ?_⟩
-    apply TensorProduct.ext'
-    intro X v
-    change (quaternionicCompactOriginalAdjointInclusion p q).toLinearMap X v =
-      originalQuaternionicDefiningAction p q X v
-    rw [definingActionHom_linear]
-    rfl
+  compatible := by
+    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+    · exact definingAction_differential p q
+    · letI := D
+      letI := (P).adjoint
+      letI := homComodule D D hB
+      letI := tensor ℂ B G V
+      letI := tensor ℂ B (Module.End ℂ V) V
+      let F := (SectionFour.rationalEndomorphismEvaluation D hB).comp
+        (Hom.tensorMap (quaternionicCompactOriginalAdjointInclusion p q) (Hom.id ℂ B V))
+      refine ⟨F, ?_⟩
+      apply TensorProduct.ext'
+      intro X v
+      change (quaternionicCompactOriginalAdjointInclusion p q).toLinearMap X v =
+        originalQuaternionicDefiningAction p q X v
+      rw [definingActionHom_linear]
+      rfl
 
-instance originalQuaternionicDefiningPairModule_finite :
-    FiniteDimensional ℂ (originalQuaternionicDefiningPairModule p q).V :=
+instance originalQuaternionicDefiningGKModule_finite :
+    FiniteDimensional ℂ (originalQuaternionicDefiningGKModule p q).V :=
   inferInstanceAs (FiniteDimensional ℂ V)
 
-theorem originalQuaternionicDefiningPairModule_action (X : G) :
-    LinearMap.toMatrixAlgEquiv' ((originalQuaternionicDefiningPairModule p q).action X) =
+theorem originalQuaternionicDefiningGKModule_action (X : G) :
+    LinearMap.toMatrixAlgEquiv' ((originalQuaternionicDefiningGKModule p q).action X) =
       ((E) X).val :=
   AlgEquiv.apply_symm_apply _ _
 

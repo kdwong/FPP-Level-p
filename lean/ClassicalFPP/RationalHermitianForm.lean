@@ -6,12 +6,12 @@ noncomputable section
 open scoped ComplexConjugate
 open CategoryTheory TauCeti.Comodule WithConv ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g} (X : PairModule.{u} P) (γ : PairConjugation P)
+  {P : PairCoordinates B g} (X : GKModule.{u} P) (γ : PairConjugation P)
   (hB : AlgebraicPointsSeparate B) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (b : X.V →ₗ⋆[ℂ] X.V →ₗ[ℂ] ℂ)
 
@@ -83,5 +83,4 @@ theorem formToRestrictedHermitianDual_injective (hb : b.Nondegenerate) :
   intro u
   simpa only [formToRestrictedHermitianDual_evaluation, hermitianDualMap_apply] using congrArg (fun z : (D).V ↦ ev z u) h
 
-end ClassicalFPP.PairModule
-
+end ClassicalFPP.GKModule

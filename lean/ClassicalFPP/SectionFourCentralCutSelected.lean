@@ -47,7 +47,7 @@ local notation "c₂" => c ∘ (ax).symm ∘ Sum.inr
 local notation "h₂" => zeroContentProductAxes_zero_grading c
 
 variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  {X : HCModule (originalSymplecticCartanPair n) V}
+  {X : HarishChandraAction (originalSymplecticCartanPair n) V}
 
 /-- The tensor factor at the central interval of the actual selected
 coarse representation, using its original invariant form. -/
@@ -69,10 +69,10 @@ theorem centralContentSelectedFactors_exist
   originalAdaptedLevi_factors_exist μ hμ c hc
     (originalContentTransform_adapted n μ hμ centralContentValue centralContentValue_monotone
       centralContentValue_odd) (ax) _ (zeroContentProductAxes_abs_disjoint c) (C).realAdjoint
-    Z.inducing Z.irreducible Z.harishChandra.2 b hb
+    Z.inducing Z.irreducible (Z.inducing.admissible Z.harishChandra) b hb
 
 variable (S : CentralContentSelectedFactors μ hμ hc Z)
-local notation "Y₀" => zeroGradeHCModule (c₂) (h₂) S.W S.W_harishChandra
+local notation "Y₀" => zeroGradeHarishChandraAction (c₂) (h₂) S.W S.W_harishChandra
 local notation "C₀" => originalLowestPositiveCartan r (centralContentFactorWeight μ)
   (centralContentFactorWeight_antitone μ hμ)
 
@@ -112,7 +112,7 @@ theorem centralContentSelectedFactor_character
       w ⊗ₜ[ℂ] S.W.action (zeroGradeLieEquiv (c₂) (h₂) x) v) =
         Z.inducing.action (contentLeviProductLieJoin c (ax)
           (0, zeroGradeLieEquiv (c₂) (h₂) x)) (S.E (w ⊗ₜ[ℂ] v)) at he
-    simpa only [htmul, zeroGradeHCModule_lieAction (c₂) (h₂) S.W S.W_harishChandra,
+    simpa only [htmul, zeroGradeHarishChandraAction_lieAction (c₂) (h₂) S.W S.W_harishChandra,
       LieHom.comp_apply, LieEquiv.coe_toLieHom, zeroFactorProductLieEquiv_right c x,
       map_zero, LinearMap.zero_apply, TensorProduct.zero_tmul, zero_add] using he
   letI : Nontrivial S.Y.V := S.Y_irreducible.1

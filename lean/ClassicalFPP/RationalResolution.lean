@@ -5,39 +5,39 @@ noncomputable section
 
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe a g v
 
 variable {A : Type a} {𝔤 : Type g} [CommRing A] [Bialgebra ℂ A]
-  [LieRing 𝔤] [LieAlgebra ℂ 𝔤] {P : AlgebraicPair A 𝔤}
+  [LieRing 𝔤] [LieAlgebra ℂ 𝔤] {P : PairCoordinates A 𝔤}
 
-private structure InjectiveEmbedding (X : PairModule.{max a g v} P) where
-  I : PairModule.{max a g v} P
+private structure InjectiveEmbedding (X : GKModule.{max a g v} P) where
+  I : GKModule.{max a g v} P
   i : X.V →ₗ[ℂ] I.V
   injectiveObject : I.IsInjective
   intertwines : X.Intertwines I i
   injectiveMap : Function.Injective i
 
 private def chosenEmbedding (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (X : PairModule.{max a g v} P) : InjectiveEmbedding X :=
+    (X : GKModule.{max a g v} P) : InjectiveEmbedding X :=
   Classical.choice (by
     obtain ⟨I, i, hI, h, hi⟩ := exists_injective_embedding.{a, g, v} hP X
     exact ⟨⟨I, i, hI, h, hi⟩⟩)
 
-private abbrev InjectiveEmbedding.image {X : PairModule.{max a g v} P} (E : InjectiveEmbedding X) :
+private abbrev InjectiveEmbedding.image {X : GKModule.{max a g v} P} (E : InjectiveEmbedding X) :
     E.I.StableSubmodule :=
   stableImage E.intertwines
 
-private abbrev InjectiveEmbedding.cokernel {X : PairModule.{max a g v} P} (E : InjectiveEmbedding X) :
-    PairModule.{max a g v} P :=
-  E.image.quotientPairModule
+private abbrev InjectiveEmbedding.cokernel {X : GKModule.{max a g v} P} (E : InjectiveEmbedding X) :
+    GKModule.{max a g v} P :=
+  E.image.quotientGKModule
 
 /-- An injective resolution obtained by embedding each successive cokernel
-into an injective pair module. -/
+into an injective joint module. -/
 def algebraicInjectiveResolution (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (X : PairModule.{max a g v} P) : InjectiveResolution X := by
-  let C : ℕ → PairModule.{max a g v} P :=
+    (X : GKModule.{max a g v} P) : InjectiveResolution X := by
+  let C : ℕ → GKModule.{max a g v} P :=
     Nat.rec X (fun _ Y ↦ (chosenEmbedding.{a, g, v} hP Y).cokernel)
   let E (n : ℕ) := chosenEmbedding.{a, g, v} hP (C n)
   let d (n : ℕ) : (E n).I.V →ₗ[ℂ] (E (n + 1)).I.V :=
@@ -65,7 +65,20 @@ def algebraicInjectiveResolution (hP : EnvelopingCoaction.PreservesBracket P.adj
       exact_succ := fun n ↦ (hrange n).trans (hker (n + 1)).symm
       injective := fun n ↦ (E n).injectiveObject }
 
-end ClassicalFPP.PairModule
+/-- The derived Zuckerman object exists for an arbitrary coefficient module.
+The choice of the parabolic plays no role in the construction. -/
+theorem exists_derived_of_resolution {B : Type*} [CommRing B] [Bialgebra ℂ B]
+    {Q : PairCoordinates B 𝔤} {M : GKModule.{max a g v} Q}
+    (hP : EnvelopingCoaction.PreservesBracket P.adjoint) (r : A →ₗ[ℂ] B)
+    (I : InjectiveResolution M) (n : ℕ) :
+    ∃ X : GKModule.{max a g v} P, IsDerivedZuckerman r n M X := by
+  let N (j : ℕ) := (I.term j).zuckermanModule.{a, max g v} hP r
+  let e (j : ℕ) := (I.term j).zuckermanCounit.{a, max g v} hP r
+  have h (j : ℕ) : IsZuckerman r (I.term j) (N j) (e j) :=
+    (I.term j).isZuckerman_zuckermanModule.{a, max g v} hP r
+  exact ⟨_, isDerivedZuckerman_of_resolution I N e h n⟩
+
+end ClassicalFPP.GKModule
 
 namespace ClassicalFPP.ProperThetaStableParabolic
 
@@ -77,14 +90,27 @@ variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (Z : PairModule.{max a g v} Q.leviPair)
+  (Z : GKModule.{max a g v} Q.leviPair)
 
-/-- The normalized cohomologically induced module admits an algebraic
-construction in every degree. -/
+private theorem exists_induced_of_derived (n : ℕ) (T : GKModule.{max a g v} Q.parabolicPair)
+    (M : GKModule.{max a g v} Q.ambientPair) (hT : Q.IsNormalizedInflation Z T)
+    (hM : GKModule.IsCoinduced Q.q.incl T M)
+    (h : ∃ X : GKModule.{max a g v} P.pairCoordinates,
+      GKModule.IsDerivedZuckerman Q.restriction.toCoalgHom.toLinearMap n M X) :
+    ∃ X : GKModule.{max a g v} P.pairCoordinates, Q.IsCohomologicallyInduced n Z X := by
+  obtain ⟨X, hX⟩ := h
+  exact ⟨X, T, M, hT, hM, hX⟩
+
+/-- The normalized cohomologically induced module exists in every degree. -/
 theorem exists_isCohomologicallyInduced (n : ℕ) :
-    ∃ X : PairModule.{max a g v} P.algebraicPair, Q.IsCohomologicallyInduced n Z X :=
-  Q.exists_isCohomologicallyInduced_of_resolution.{a, g, v} Z
-    ((Q.normalizedCoinduced.{a, g, v} Z).algebraicInjectiveResolution.{a, g, v} Q.ambient_preservesBracket) n
+    ∃ X : GKModule.{max a g v} P.pairCoordinates, Q.IsCohomologicallyInduced n Z X :=
+  Q.exists_induced_of_derived.{a, g, v} Z n (Q.normalizedParabolic Z)
+    (Q.normalizedCoinduced.{a, g, v} Z) (Q.normalizedParabolic_isNormalizedInflation Z)
+    (Q.normalizedCoinduced_isCoinduced.{a, g, v} Z)
+    (GKModule.exists_derived_of_resolution.{a, g, v}
+      (P := P.pairCoordinates) (Q := Q.ambientPair) (M := Q.normalizedCoinduced.{a, g, v} Z)
+      P.preservesBracket Q.restriction.toCoalgHom.toLinearMap
+      ((Q.normalizedCoinduced.{a, g, v} Z).algebraicInjectiveResolution.{a, g, v}
+        Q.ambient_preservesBracket) n)
 
 end ClassicalFPP.ProperThetaStableParabolic
-

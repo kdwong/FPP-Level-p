@@ -19,9 +19,9 @@ universe u
 
 variable {A B g h : Type u} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℝ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A) g} {Q : AlgebraicPair (ℂ ⊗[ℝ] B) h}
+  {P : PairCoordinates (ℂ ⊗[ℝ] A) g} {Q : PairCoordinates (ℂ ⊗[ℝ] B) h}
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (A ⊗[ℝ] B)))
-  (X : PairModule.{u} P) (Y : PairModule.{u} Q)
+  (X : GKModule.{u} P) (Y : GKModule.{u} Q)
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ
 local notation "ι" => UniversalEnvelopingAlgebra.ι ℂ

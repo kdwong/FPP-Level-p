@@ -13,7 +13,7 @@ universe u
 
 variable {B g ι : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g] [DecidableEq ι]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -21,7 +21,7 @@ variable {B g ι : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlge
   (hder : letI := P.adjoint
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
-  (hQ : Function.Surjective Q.inclusion) (Y : PairModule.{u} P)
+  (hQ : Function.Surjective Q.inclusion) (Y : GKModule.{u} P)
   (htrace : ∀ x : H, LinearMap.trace ℂ (g ⧸ H.toSubmodule) (quotientAdjointLieHom H x) = 0)
   (D : ι → TauCeti.Subcoalgebra ℂ B)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
@@ -30,7 +30,7 @@ variable {B g ι : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlge
 local notation "W" => g ⧸ H.toSubmodule
 local notation "topDegree" => Module.finrank ℂ (W)
 local notation "Cq" => quotientAdjointComodule H P Q hi hB
-local notation "Yt" => PairModule.tensorProduct
+local notation "Yt" => GKModule.tensorProduct
   (compactRelativeDualDeterminant H P Q hP hi hB hinc hder htrace) Y hB
 local notation "K" => compactPairRelativeChainComplex H P Q hP hi hB (Yt)
 local notation "L" => relativePairCochainComplex H P Q hP hi hB hinc hder Y hQ
@@ -114,4 +114,3 @@ theorem compactRelativeDuality_d (s : (W) →ₗ[ℂ] g) (hs : ∀ a, q (s a) = 
   exact congrArg (fun r : Cochain (W) Y.V (k + 1) ↦ r v) hdet
 
 end ClassicalFPP.LieCochain
-

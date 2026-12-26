@@ -13,7 +13,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.LieCochain
@@ -21,8 +21,8 @@ namespace ClassicalFPP.LieCochain
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 set_option allowUnsafeReducibility true in
-attribute [local reducible] RationalInduction.pairModule relativeExteriorPairModule
-  PairModule.restrictLieFunctor PairModule.inflate relativePairTrivial
+attribute [local reducible] RationalInduction.pairModule relativeExteriorGKModule
+  GKModule.restrictLieFunctor GKModule.inflate relativePairTrivial
 
 local instance pairLieMapChainsAddGroup {W V : Type*}
     [AddCommGroup W] [Module ℂ W] [AddCommGroup V] [Module ℂ V] (n : ℕ) :
@@ -33,16 +33,16 @@ universe u
 variable {B g g' : Type u} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
   [LieRing g'] [LieAlgebra ℂ g'] [FiniteDimensional ℂ g']
-  (P : AlgebraicPair B g) (P' : AlgebraicPair B g')
+  (P : PairCoordinates B g) (P' : PairCoordinates B g')
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hP' : EnvelopingCoaction.PreservesBracket P'.adjoint)
-  (H : LieSubalgebra ℂ g) (L : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (L : PairCoordinates B H)
   (hi : (H.incl.toLinearMap.rTensor B).comp L.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hinc : H.incl.comp L.inclusion = P.inclusion)
   (hder : letI := P.adjoint
     ∀ (d : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B d) x = ⁅P.inclusion d, x⁆)
-  (H' : LieSubalgebra ℂ g') (L' : AlgebraicPair B H')
+  (H' : LieSubalgebra ℂ g') (L' : PairCoordinates B H')
   (hi' : (H'.incl.toLinearMap.rTensor B).comp L'.adjoint.coact = P'.adjoint.coact.comp H'.incl.toLinearMap)
   (hinc' : H'.incl.comp L'.inclusion = P'.inclusion)
   (hder' : letI := P'.adjoint
@@ -177,7 +177,7 @@ theorem relativePairLieMap_augmentation (v : (X 0).V) :
 
 section Coefficients
 
-variable (Z : PairModule.{u} P) (Y : PairModule.{u} P') (a : Z ⟶ (restrictLieFunctor j hjinc hjco).obj Y)
+variable (Z : GKModule.{u} P) (Y : GKModule.{u} P') (a : Z ⟶ (restrictLieFunctor j hjinc hjco).obj Y)
 
 local notation "σ" => ComplexShape.down ℕ
 local notation "Φ" => relativePairLieComplexMap P P' hP hP' H L hi hinc hder

@@ -49,11 +49,11 @@ at conjugate pairs of all complex algebraic points. -/
 theorem originalCompactLeviDefining_compact_form (p : WithConv (B →ₐ[ℂ] ℂ))
     (v w : Idx → ℂ) :
     matrixSesquilinear (1 : N)
-      (atPoint ((γB).point p).ofConv (originalCompactLeviDefiningPairModule r c).coaction v)
-      (atPoint p.ofConv (originalCompactLeviDefiningPairModule r c).coaction w) =
+      (atPoint ((γB).point p).ofConv (originalCompactLeviDefiningGKModule r c).coaction v)
+      (atPoint p.ofConv (originalCompactLeviDefiningGKModule r c).coaction w) =
         matrixSesquilinear (1 : N) v w := by
   have hp (f : B →ₐ[ℂ] ℂ) (v : Idx → ℂ) :
-      atPoint f (originalCompactLeviDefiningPairModule r c).coaction v = (T).map f *ᵥ v := by
+      atPoint f (originalCompactLeviDefiningGKModule r c).coaction v = (T).map f *ᵥ v := by
     rw [originalCompactLeviPoint_defining_action, ← originalCompactLeviPoint_defining_matrix]
   rw [hp, hp, matrixSesquilinear_apply, matrixSesquilinear_apply,
     Matrix.one_mulVec, Matrix.one_mulVec, Matrix.star_mulVec, defining_conjugate_transpose,
@@ -89,7 +89,7 @@ theorem originalPositiveFactorCompactForm_invariant
       (atPoint ((γ).coordinate.point f).ofConv (E).coaction v)
       (atPoint f.ofConv (E).coaction w) = originalPositiveFactorCompactForm p q a ha v w := by
   have hn (f : B →ₐ[ℂ] ℂ) (v : (E).V) :
-      atPoint f (originalCompactLeviDefiningPairModule (p + q) c).coaction v.val =
+      atPoint f (originalCompactLeviDefiningGKModule (p + q) c).coaction v.val =
         (atPoint f (E).coaction v).val := by
     exact atPoint_natural f (S).inclusion (S).inclusion_intertwines.2.symm v
   change matrixSesquilinear (1 : N)

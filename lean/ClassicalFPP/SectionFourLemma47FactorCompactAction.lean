@@ -70,7 +70,7 @@ theorem lemma47SplitPlaneCoordinate_point (j : J) (f : I j ≃ Fin 2) (p : B →
 /-- On compact points the residual module acts through the original
 symplectic compact projection. -/
 theorem lemma47SplitResidualModule_atPoint (f : Z ≃ Fin m)
-    (H : PairModule (originalSymplecticCartanPair m).algebraicPair) (p : B →ₐ[ℂ] ℂ) (v : H.V) :
+    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates) (p : B →ₐ[ℂ] ℂ) (v : H.V) :
     atPoint p (lemma47SplitResidualModule I e d hd he f H).coaction v =
       atPoint (p.comp (lemma47SplitResidualCoordinate I e d hd he f).toAlgHom) H.coaction v :=
   pairCoordinate_corestrict_atPoint (lemma47SplitResidualCoordinate I e d hd he f) H.coaction p v
@@ -79,7 +79,7 @@ theorem lemma47SplitResidualModule_atPoint (f : Z ≃ Fin m)
 theorem lemma47SplitLineParity_atPoint (j : J) [Unique (I j)]
     (a : ℕ) (p : B →ₐ[ℂ] ℂ) (v : ℂ) :
     let X := pairCharacterTwist (lemma47SplitLineParity I e d hd he j a)
-      (PairModule.trivialCoefficients (lemma47SplitLeviPair w) (ModuleCat.of ℂ ℂ))
+      (GKModule.trivialCoefficients (lemma47SplitLeviPair w) (ModuleCat.of ℂ ℂ))
     let s := ((lemma47SplitCompactBlockPointsEquiv I e d hd he p).val.2 j).val default default
     atPoint p X.coaction v = s ^ a • v := by
   let c : B := lemma47SplitLineSign I e d hd he j
@@ -93,7 +93,7 @@ omit [Fintype Z] [DecidableEq Z] [Fintype J] [DecidableEq J]
   [∀ j, Fintype (I j)] [∀ j, DecidableEq (I j)] in
 /-- The evaluated compact action on a pure tensor is the tensor of
 the evaluated actions of the two factors. -/
-theorem lemma47SplitTensorProduct_atPoint (X Y : PairModule (lemma47SplitLeviPair w))
+theorem lemma47SplitTensorProduct_atPoint (X Y : GKModule (lemma47SplitLeviPair w))
     (p : B →ₐ[ℂ] ℂ) (v : X.V) (u : Y.V) :
     atPoint p (X.rationalTensorProduct Y).coaction (v ⊗ₜ[ℂ] u) =
       atPoint p X.coaction v ⊗ₜ[ℂ] atPoint p Y.coaction u :=

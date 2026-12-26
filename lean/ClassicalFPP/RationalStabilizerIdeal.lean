@@ -1,4 +1,4 @@
-import ClassicalFPP.SectionFourOriginalStabilizerCoefficients
+import ClassicalFPP.LeftTensorComponents
 
 /-! The ideal of coefficients expressing that a rational coaction fixes a vector. -/
 

@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAParabolicLeviRetraction
+import ClassicalFPP.RetainedTypeAParabolicLeviRetraction
 import Mathlib.Topology.Algebra.ContinuousMonoidHom
 
 noncomputable section

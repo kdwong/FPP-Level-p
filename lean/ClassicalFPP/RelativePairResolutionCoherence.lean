@@ -11,7 +11,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp H.incl.toLinearMap)
@@ -21,7 +21,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       TauCeti.Comodule.coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
   (hQ : Function.Surjective Q.inclusion) (hred : IsLinearlyReductive.{u} B)
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
 
 /-- For a finite coefficient, the two established standard relative
@@ -32,4 +32,3 @@ theorem relativePairProjectiveResolutionTensor_eq_arbitrary :
   rfl
 
 end ClassicalFPP.LieCochain
-

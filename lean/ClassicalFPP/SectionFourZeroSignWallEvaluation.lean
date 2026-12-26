@@ -1,6 +1,6 @@
 import ClassicalFPP.SectionFourZeroSignWallCircle
 import ClassicalFPP.SectionFourSignAlgebraicRankOne
-import ClassicalFPP.FullTangentRationalPairModule
+import ClassicalFPP.FullTangentRationalGKModule
 import ClassicalFPP.PairCoordinateAdjointTransport
 
 /-! Compact weights and reciprocity on a minimal wall. -/
@@ -29,10 +29,10 @@ private local instance (n : ℕ) :
 private theorem fullTangentCompactEvaluation_bijective
     {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : AlgebraicPair A g} {L : AlgebraicPair B l} (N : OrdinaryInduction.NormalizedData P L)
+    {P : PairCoordinates A g} {L : PairCoordinates B l} (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule.{0} L)
-    (Q : AlgebraicPair A P.inclusion.range)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
+    (Q : PairCoordinates A P.inclusion.range)
     (hinc : P.inclusion.range.incl.comp Q.inclusion = P.inclusion)
     (had : (P.inclusion.range.incl.toLinearMap.rTensor A).comp Q.adjoint.coact =
       P.adjoint.coact.comp P.inclusion.range.incl.toLinearMap)
@@ -46,7 +46,7 @@ private theorem fullTangentCompactEvaluation_bijective
     {V : Type} [AddCommGroup V] [Module ℂ V] (d : TauCeti.Comodule ℂ A V) :
     Function.Bijective (N.parameterEvaluationCompactHom hP χ Z d) := by
   let W := Q.fullTangentRationalModule hfull hA
-    (AlgebraicPair.subpair_inclusion_conjugateTangent (P := P) (Q := Q)
+    (PairCoordinates.subpair_inclusion_conjugateTangent (P := P) (Q := Q)
       P.inclusion.range.incl Subtype.val_injective hinc had hconj) d
   have hs := N.parameterEvaluationCompactHom_surjective_of_tangent_intersection
     hP χ Z P.inclusion.range Q W hinc had hder ht.1 (fun x hx ↦ ⟨0, by
@@ -133,7 +133,7 @@ theorem zeroSignFlagStage_compact_tangent_decomposition :
 include h in
 /-- Compact reciprocity is injective for the actual wall induction. -/
 theorem zeroSignFlagStage_parameterEvaluationCompactHom_injective
-    (ν : Module.Dual ℂ (Fin n → ℂ)) (Z : PairModule.{0} T)
+    (ν : Module.Dual ℂ (Fin n → ℂ)) (Z : GKModule.{0} T)
     {V : Type} [AddCommGroup V] [Module ℂ V] (d : TauCeti.Comodule ℂ C V) :
     Function.Injective ((M).parameterEvaluationCompactHom
       (zeroPrincipalStage_levi_preservesBracket c) (zeroSignFlagStageInnerCharacter a c f hf ha ν) Z d) :=
@@ -146,7 +146,7 @@ private theorem zeroSignFlagWallLevi_adjoint_differential :
     letI := (Q).adjoint
     ∀ (t : AlgebraicGroupLieAlgebra ℂ C) (X : L),
       coactComponent (tangentFunctional C t) X = ⁅(Q).inclusion t, X⁆ :=
-  AlgebraicPair.subpair_adjoint_differential
+  PairCoordinates.subpair_adjoint_differential
     («P» := lemma47SplitAmbientPair c) («Q» := Q) (L).incl Subtype.val_injective
     (lemma47SplitLeviPair_inclusion c) (lemma47SplitLeviPair_adjoint c)
     (fun d Y ↦ (LinearMap.congr_fun ((lemma47SplitAdjointModule c).differential d) Y).symm)
@@ -154,7 +154,7 @@ private theorem zeroSignFlagWallLevi_adjoint_differential :
 private theorem zeroSignFlagWallLevi_inclusion_conjugate
     (p : WithConv (C →ₐ[ℂ] ℂ)) (tangent : AlgebraicGroupLieAlgebra ℂ C) :
     atPoint p.ofConv (Q).adjoint ((Q).inclusion tangent) = (Q).inclusion (conjugateTangent p tangent) :=
-  AlgebraicPair.subpair_inclusion_conjugateTangent
+  PairCoordinates.subpair_inclusion_conjugateTangent
     («P» := lemma47SplitAmbientPair c) («Q» := Q) (L).incl Subtype.val_injective
     (lemma47SplitLeviPair_inclusion c) (lemma47SplitLeviPair_adjoint c)
     ((lemma47SplitAmbientPair c).inclusion_conjugateTangent (lemma47SplitAmbient_preservesBracket c)
@@ -169,7 +169,7 @@ private def zeroSignFlagWallCompactSubcomodule (hC : AlgebraicPointsSeparate C) 
     exact ⟨conjugateTangent (WithConv.toConv p) tangent,
       (zeroSignFlagWallLevi_inclusion_conjugate c (WithConv.toConv p) tangent).symm⟩)
 
-private def zeroSignFlagWallCompactPair (hC : AlgebraicPointsSeparate C) : AlgebraicPair C kQ where
+private def zeroSignFlagWallCompactPair (hC : AlgebraicPointsSeparate C) : PairCoordinates C kQ where
   inclusion := (Q).inclusion.rangeRestrict
   adjoint :=
     letI := (Q).adjoint
@@ -187,7 +187,7 @@ representation can be arbitrary, and evaluation retains the characters
 on the full inducing sign subgroup. -/
 theorem zeroSignFlagStage_parameterEvaluationCompactHom_bijective
     (hC : AlgebraicPointsSeparate C)
-    (ν : Module.Dual ℂ (Fin n → ℂ)) (Z : PairModule.{0} T)
+    (ν : Module.Dual ℂ (Fin n → ℂ)) (Z : GKModule.{0} T)
     {V : Type} [AddCommGroup V] [Module ℂ V] (d : TauCeti.Comodule ℂ C V) :
     Function.Bijective ((M).parameterEvaluationCompactHom
       (zeroPrincipalStage_levi_preservesBracket c) (zeroSignFlagStageInnerCharacter a c f hf ha ν) Z d) := by
@@ -213,7 +213,7 @@ include h in
 preserves its complete compact restriction and inducing evaluation. -/
 theorem zeroSignFlagStage_exists_compactEquiv
     (hC : AlgebraicPointsSeparate C)
-    (ν ν' : Module.Dual ℂ (Fin n → ℂ)) (Z : PairModule.{0} T) :
+    (ν ν' : Module.Dual ℂ (Fin n → ℂ)) (Z : GKModule.{0} T) :
     let ξ := zeroSignFlagStageInnerCharacter a c f hf ha ν
     let ξ' := zeroSignFlagStageInnerCharacter a c f hf ha ν'
     let hQ := zeroPrincipalStage_levi_preservesBracket c
@@ -235,7 +235,7 @@ subgroup and the active circle, evaluation is injective on each circle
 weight space. The statement uses only the algebraic compact action. -/
 theorem zeroSignFlagStage_evaluation_injective_on_circleWeight
     (hC : AlgebraicPointsSeparate C)
-    (ν : Module.Dual ℂ (Fin n → ℂ)) (Z : PairModule.{0} T)
+    (ν : Module.Dual ℂ (Fin n → ℂ)) (Z : GKModule.{0} T)
     (T₁ : ℂˣ →* WithConv (C →ₐ[ℂ] ℂ))
     (hcover : ∀ k : WithConv (C →ₐ[ℂ] ℂ), ∃ (u : B →ₐ[ℂ] ℂ) (z : ℂˣ),
       k = WithConv.toConv (u.comp f.toAlgHom) * T₁ z)
@@ -330,7 +330,7 @@ include h in
 map, preserving its value on a compact weight vector. -/
 theorem zeroSignFlagStage_lift_compactWeight
     (hC : AlgebraicPointsSeparate C)
-    (ν : Module.Dual ℂ (Fin n → ℂ)) (Z : PairModule.{0} T)
+    (ν : Module.Dual ℂ (Fin n → ℂ)) (Z : GKModule.{0} T)
     {V : Type} [AddCommGroup V] [Module ℂ V] (d : TauCeti.Comodule ℂ C V)
     (T₁ : Subgroup (WithConv (C →ₐ[ℂ] ℂ))) (χ : T₁ → ℂ)
     (v : V) (hv : ∀ z : T₁, atPoint z.val.ofConv d v = χ z • v) :

@@ -1,7 +1,7 @@
 import ClassicalFPP.BernsteinCommonHom
 
 noncomputable section
-open CategoryTheory ClassicalFPP.PairModule
+open CategoryTheory ClassicalFPP.GKModule
 
 namespace ClassicalFPP.PairHecke
 universe u v w
@@ -14,8 +14,8 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C]
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
 
@@ -23,13 +23,13 @@ local notation "Ind" => bernsteinFunctor D hD hDfin S hS hSfin r hP hQ
 local notation "Res" => restrictCompactFunctor r
 
 variable {A : Type v} [Category.{w} A]
-  {F : PairModule.{u} P ⥤ A} {R : A ⥤ PairModule.{u} P} (a : F ⊣ R)
+  {F : GKModule.{u} P ⥤ A} {R : A ⥤ GKModule.{u} P} (a : F ⊣ R)
   (hR : ∀ W, HasCommonCompactUnit D hD hDfin hP (R.obj W))
 
 /-- An adjunction whose right adjoint has common compact identities composes with Bernstein
 induction using ordinary compact restriction. -/
 def bernsteinCommonAdjunction : (Ind) ⋙ F ⊣ R ⋙ (Res) := by
-  let E (X : PairModule.{u} Q) (W : A) :=
+  let E (X : GKModule.{u} Q) (W : A) :=
     (bernsteinHomEquivOfCommonUnit D hD hDfin S hS hSfin r hP hQ (R.obj W) (hR W) X).toEquiv
   refine Adjunction.mkOfHomEquiv
     { homEquiv := fun X W ↦ (a.homEquiv ((Ind).obj X) W).trans (E X W)

@@ -20,12 +20,12 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 private theorem transport_infinitesimalCharacter
     {A g : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    (P : AlgebraicPair A g) (φ : A →ₐc[ℂ] A) (j : g ≃ₗ⁅ℂ⁆ g)
+    (P : PairCoordinates A g) (φ : A →ₐc[ℂ] A) (j : g ≃ₗ⁅ℂ⁆ g)
     (hi : ∀ D : AlgebraicGroupLieAlgebra ℂ A,
       j (P.inclusion D) = P.inclusion (coordinateTangentMap φ D))
     (ha : ∀ (k : A →ₐ[ℂ] ℂ) (z : g),
       j (atPoint k P.adjoint z) = atPoint (k.comp φ.toAlgHom) P.adjoint (j z))
-    (hA : AlgebraicPointsSeparate A) (Y : PairModule.{0} P)
+    (hA : AlgebraicPointsSeparate A) (Y : GKModule.{0} P)
     {χ χ' : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g) →ₐ[ℂ] ℂ}
     (hy : HasInfinitesimalCharacter Y.action χ)
     (he : χ' = χ.comp (envelopingCenterMapOfLieEquiv j)) :
@@ -39,7 +39,7 @@ variable (r : ℕ)
 local notation "g₀" => LieAlgebra.Symplectic.sp (Fin r) ℝ
 local notation "g" => ℂ ⊗[ℝ] g₀
 local notation "P₀" => originalSymplecticCartanPair r
-local notation "P" => (P₀).algebraicPair
+local notation "P" => (P₀).pairCoordinates
 local notation "𝔱" => originalNativeFullCartan r
 local notation "B" => originalNativeFullWeightBasis r
 local notation "J" => centralDualLie r
@@ -126,7 +126,7 @@ set_option maxHeartbeats 600000 in
 native chamber, with exactly the same absolute spectrum as the
 original module. -/
 theorem centralDual_nativeSpectrum
-    (Y : PairModule.{0} P)
+    (Y : GKModule.{0} P)
     (H H' : 𝔱) (hH : ∀ α : (𝔱).root, (α.1 H).re ≠ 0)
     (hH' : ∀ α : (𝔱).root, (α.1 H').re ≠ 0)
     (initialParameter : Module.Dual ℂ 𝔱)

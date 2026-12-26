@@ -3,7 +3,7 @@ import ClassicalFPP.PairTrivialCoefficients
 
 noncomputable section
 
-open CategoryTheory ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open CategoryTheory ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.PairHecke
@@ -15,18 +15,18 @@ variable {C ι g : Type u} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  {P : AlgebraicPair C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-  (Y : PairModule.{u} P)
+  {P : PairCoordinates C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (Y : GKModule.{u} P)
 
 local notation "e" => fun t : Finset ι ↦
   tensorQuotient D hD hDfin P hP (1 ⊗ₜ[ℂ] CompactHecke.localUnit D hD t)
 local notation "π" => action D hD hDfin hP
 
-/-- A compact local identity can be chosen uniformly on the pair module. -/
+/-- A compact local identity can be chosen uniformly on the joint module. -/
 abbrev HasCommonCompactUnit : Prop :=
   ∃ s : Finset ι, ∀ y : Y.V, π Y (e s) y = y
 
-/-- One compact local identity fixes every vector in a finite-dimensional pair module. -/
+/-- One compact local identity fixes every vector in a finite-dimensional joint module. -/
 theorem hasCommonCompactUnit_of_finiteDimensional [FiniteDimensional ℂ Y.V] :
     HasCommonCompactUnit D hD hDfin hP Y := by
   classical
@@ -36,7 +36,7 @@ theorem hasCommonCompactUnit_of_finiteDimensional [FiniteDimensional ℂ Y.V] :
   refine ⟨s, LinearMap.congr_fun (show π Y (e s) = LinearMap.id from b.ext fun i ↦ ?_)⟩
   exact ht i s (fun i' hi' ↦ Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ _, hi'⟩)
 
-variable (hC : AlgebraicPointsSeparate C) (T : PairModule.{u} P) (W : ModuleCat.{u} ℂ)
+variable (hC : AlgebraicPointsSeparate C) (T : GKModule.{u} P) (W : ModuleCat.{u} ℂ)
 
 local notation "Z" => tensorProduct (trivialCoefficients P W) T hC
 
@@ -54,4 +54,3 @@ theorem hasCommonCompactUnit_trivialTensor (hT : HasCommonCompactUnit D hD hDfin
   exact ⟨s, DFunLike.congr_fun h⟩
 
 end ClassicalFPP.PairHecke
-

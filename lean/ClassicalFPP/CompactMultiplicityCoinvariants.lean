@@ -8,17 +8,17 @@ noncomputable section
 open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {C g ι : Type u} [CommRing C] [HopfAlgebra ℂ C] [LieRing g] [LieAlgebra ℂ g]
-  [DecidableEq ι] {P : AlgebraicPair C g}
+  [DecidableEq ι] {P : PairCoordinates C g}
   (hC : AlgebraicPointsSeparate C) (hfull : Function.Surjective P.inclusion)
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V] (X : PairModule.{u} P)
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] (X : GKModule.{u} P)
 
 local notation "Tᵛ" => finiteDualModule hC T
 local notation "Y" => tensorProduct X Tᵛ hC
@@ -62,14 +62,14 @@ theorem compactCoinvariantHomEquiv_mkQ (w : (Y).V) :
         ((TensorProduct.comm ℂ X.V (Module.Dual ℂ T.V)) (CompactHecke.averageAtTrivial D hD i₀ w)) :=
   rfl
 
-theorem compactCoinvariantHomEquiv_postcomp {X' : PairModule.{u} P} (a : X ⟶ X')
+theorem compactCoinvariantHomEquiv_postcomp {X' : GKModule.{u} P} (a : X ⟶ X')
     (z : coinvariantSpace Y) :
     let f := (tensorRight (Tᵛ) hC).map a
     compactCoinvariantHomEquiv hC hfull D hD i₀ h₀ T X' ((coinvariantFunctor P).map f z) =
       compactCoinvariantHomEquiv hC hfull D hD i₀ h₀ T X z ≫ a := by
   intro f
   obtain ⟨w, rfl⟩ := (coinvariantRelations Y).mkQ_surjective z
-  apply PairModule.hom_ext
+  apply GKModule.hom_ext
   rw [coinvariantFunctor_map_mkQ, linearMap_comp,
     compactCoinvariantHomEquiv_mkQ, compactCoinvariantHomEquiv_mkQ]
   let _ := (Y).coaction
@@ -94,7 +94,7 @@ theorem compactCoinvariantHomEquiv_postcomp {X' : PairModule.{u} P} (a : X ⟶ X
 
 
 /-- The compact multiplicity equivalence commutes with precomposition in the compact type. -/
-theorem compactCoinvariantHomEquiv_precomp {T' : PairModule.{u} P} [FiniteDimensional ℂ T'.V]
+theorem compactCoinvariantHomEquiv_precomp {T' : GKModule.{u} P} [FiniteDimensional ℂ T'.V]
     (a : T ⟶ T') (z : coinvariantSpace (tensorProduct X (finiteDualModule hC T') hC)) :
     compactCoinvariantHomEquiv hC hfull D hD i₀ h₀ T X
         ((coinvariantFunctor P).map (tensorRightFactorMap hC X (finiteDualModuleMap hC a)) z) =
@@ -103,7 +103,7 @@ theorem compactCoinvariantHomEquiv_precomp {T' : PairModule.{u} P} [FiniteDimens
   let f := tensorRightFactorMap hC X (finiteDualModuleMap hC a)
   change compactCoinvariantHomEquiv hC hfull D hD i₀ h₀ T X ((coinvariantFunctor P).map f z) = _
   obtain ⟨w, rfl⟩ := (coinvariantRelations Y').mkQ_surjective z
-  apply PairModule.hom_ext
+  apply GKModule.hom_ext
   rw [coinvariantFunctor_map_mkQ, linearMap_comp,
     compactCoinvariantHomEquiv_mkQ, compactCoinvariantHomEquiv_mkQ]
   let _ := Y'.coaction
@@ -122,4 +122,4 @@ theorem compactCoinvariantHomEquiv_precomp {T' : PairModule.{u} P} [FiniteDimens
   | add v₁ v₂ h₁ h₂ => simp only [map_add, LinearMap.add_comp, h₁, h₂]
   | tmul x φ => rfl
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

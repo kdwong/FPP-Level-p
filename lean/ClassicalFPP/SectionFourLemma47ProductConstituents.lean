@@ -115,7 +115,7 @@ include e d hd he in
 neighbour has one of the two prescribed raised highest weights. -/
 theorem lemma47_original_product_constituent
     (A : ℕ) (hA : 0 < A) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    {E : Type} [AddCommGroup E] [Module ℂ E] (Y : HCModule (originalSymplecticCartanPair m) E)
+    {E : Type} [AddCommGroup E] [Module ℂ E] (Y : HarishChandraAction (originalSymplecticCartanPair m) E)
     (hY : Y.IsIrreducible) (u₀ : E) (hu₀ : u₀ ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
       originalCompactMatrixAction m Y.compactAction X u₀ = ((A : ℂ) * X.trace) • u₀)
@@ -133,7 +133,7 @@ theorem lemma47_original_product_constituent
     (κ : I → ℤ) (v : U.toSubmodule) (hv : (v : V τ) ≠ 0)
     (hvD : (v : V τ) ∈ weightSpace (V τ) (χ κ))
     (hvE : ∀ i j, label i = label j → pos i < pos j → (ρ τ) (Matrix.single i j (1 : ℂ)) v = 0) :
-    let Z := indcoef A k hk Y.toPairModule
+    let Z := indcoef A k hk Y.toGKModule
     lemma47ProductContributes e d hd he Z.coaction τ U →
       (lemma47ProductWeight e κ).RaisedOnce (A : ℤ) k := by
   intro Z hcon

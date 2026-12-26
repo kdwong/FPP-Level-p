@@ -106,7 +106,7 @@ local notation "jₚ" => associatedPlaneWall_fineLeviInclusion e ε f c p₀ s�
 local notation "hL" => lemma47SplitWallLevi_preservesBracket y
 
 variable (aNorm : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : PairModule (originalSymplecticCartanPair m).algebraicPair) (Z : PairModule (lemma47SplitLeviPair a))
+    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates) (Z : GKModule (lemma47SplitLeviPair a))
 
 local notation "Z₀" => lemma47SplitInducingCoefficient f c hc hi aNorm k hk H
 local notation "Std" => ((N).parameterFunctor χ hL).obj Z

@@ -24,17 +24,17 @@ variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
 `representation` is the selected irreducible Langlands constituent attached
 to the oriented block datum (Wong, Definition 4.7), and the two tangent
 representations are p⁺ and p⁻. No signature assertion is a field of this structure. -/
-structure UnitarySignatureContext (P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g) (p q : ℕ) where
+structure UnitarySignatureContext (P : PairCoordinates (ℂ ⊗[ℝ] A₀) g) (p q : ℕ) where
   conjugation : PairConjugation P
   compactType : (μ : UnitaryWeight p q) → μ.IsDominantIntegral → CompactType A₀
-  representation : UnitaryBlockDatum p q → PairModule.{u} P
+  representation : UnitaryBlockDatum p q → GKModule.{u} P
   harishChandra : ∀ d, d.IsValid → (representation d).IsHarishChandra
   irreducible : ∀ d, d.IsValid → (representation d).IsIrreducible
   tangent : UnitaryDirection → RationalRepresentation A₀ (Fin (p * q) → ℂ)
 
 namespace UnitarySignatureContext
 
-variable {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g} {p q : ℕ}
+variable {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {p q : ℕ}
   (F : UnitarySignatureContext P p q)
 
 /-- Full compact isotypic space; an absent type contributes zero. -/

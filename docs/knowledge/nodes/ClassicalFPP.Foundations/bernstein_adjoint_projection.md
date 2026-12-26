@@ -16,7 +16,7 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-pairtensormatrixcoefficient
-    locator: line 21, ClassicalFPP.PairModule.matrixCoefficient_tensorBasis
+    locator: line 21, ClassicalFPP.GKModule.matrixCoefficient_tensorBasis
 lean:
   repository: fpp
   modules:
@@ -68,7 +68,7 @@ lean:
   - ClassicalFPP.PairHecke.bernsteinDerivedContragredientProjection_comp
   - ClassicalFPP.PairHecke.bernsteinDerivedLieRestrictionContragredient_square
   - ClassicalFPP.PairHecke.bernsteinDerived_adjointAction_curried
-  - ClassicalFPP.PairModule.matrixCoefficient_tensorBasis
+  - ClassicalFPP.GKModule.matrixCoefficient_tensorBasis
 verification:
   statement: accepted
   proof: accepted

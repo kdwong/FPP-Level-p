@@ -32,13 +32,13 @@ actual principal-series subquotient. Only the supplied SR--V 4.1(c) remains
 an external premise. No structural minimal-parabolic datum is assumed. -/
 theorem central_lines_actual_principal_series
     (h41 : (N).Proposition41cStatement)
-    {V : Type} [AddCommGroup V] [Module ℂ V] (Y : HCModule (P) V)
+    {V : Type} [AddCommGroup V] [Module ℂ V] (Y : HarishChandraAction (P) V)
     (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
     (hY : Y.IsIrreducible) (hlow : (D).IsLowest Y.compactAction δ)
     (hδ : (D).IsHighestWeight δ
       (originalNativeCompactWeight (n + 1) (fun i ↦ (mu i : ℂ)))) :
     ∃ ν : Module.Dual ℂ (Fin (n + 1) → ℂ),
-      SectionThree.IsPairSubquotient Y.toPairModule ((N).principal (centralFineCharacter (T) hk) ν) ∧
+      GKModule.IsSubquotient Y.toGKModule ((N).principal (centralFineCharacter (T) hk) ν) ∧
         Y.HasInfinitesimalCharacter
           ((originalLowestPositiveCartan (n + 1) mu (centralLineWeight_antitone (n + 1) k)).centralCharacter
             (ZeroFinePrincipalData.parameterWeight ν)) :=
@@ -49,7 +49,7 @@ exactly the original absolute infinitesimal spectrum. The represented
 subquotient remains the prescribed module, including at zero coordinates. -/
 theorem central_lines_actual_real_spectrum
     (h41 : (N).Proposition41cStatement)
-    {V : Type} [AddCommGroup V] [Module ℂ V] (Y : HCModule (P) V)
+    {V : Type} [AddCommGroup V] [Module ℂ V] (Y : HarishChandraAction (P) V)
     (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
     (hY : Y.IsIrreducible) (hlow : (D).IsLowest Y.compactAction δ)
     (hδ : (D).IsHighestWeight δ
@@ -59,7 +59,7 @@ theorem central_lines_actual_real_spectrum
       ((originalLowestPositiveCartan (n + 1) mu (centralLineWeight_antitone (n + 1) k)).centralCharacter ψ))
     (hreal : ∀ i, ((originalNativeFullWeightBasis (n + 1)).repr ψ i).im = 0) :
     ∃ ν : Module.Dual ℂ (Fin (n + 1) → ℂ),
-      SectionThree.IsPairSubquotient Y.toPairModule ((N).principal (centralFineCharacter (T) hk) ν) ∧
+      GKModule.IsSubquotient Y.toGKModule ((N).principal (centralFineCharacter (T) hk) ν) ∧
       (∀ i, (ZeroFinePrincipalData.splitCoordinate ν i).im = 0) ∧
       coordinateAbsoluteRealSpectrum (originalNativeFullWeightBasis (n + 1)) ψ =
         Finset.univ.val.map (fun i ↦ |(ZeroFinePrincipalData.splitCoordinate ν i).re|) :=

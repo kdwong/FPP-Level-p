@@ -1,3 +1,4 @@
+import SharedGK.MatrixCoefficientMap
 import ClassicalFPP.RationalLieAction
 import ClassicalFPP.RationalTangent
 import ClassicalFPP.CartanCompactLiePairs
@@ -29,11 +30,6 @@ theorem invariantDifferentialAction_ι (D : L) (a : B) :
     (extend_evaluateDerivationAtIdentity ℂ B D.val D.property)
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V] [TauCeti.Comodule ℂ B V]
-
-/-- The existing matrix coefficient map is a morphism to the original regular comodule. -/
-def matrixCoefficientHom (φ : Module.Dual ℂ V) : Hom ℂ B V B :=
-  ⟨matrixCoefficientLinear (C := B) φ,
-    LinearMap.ext fun v ↦ (comul_matrixCoefficient (C := B) φ v).symm⟩
 
 local instance : LieRingModule (L) V := LieRingModule.compLieHom V (lieAction V)
 local instance : LieModule ℂ (L) V := LieModule.compLieHom V (lieAction V)
@@ -118,7 +114,7 @@ universe u
 variable {A₀ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] (P : CartanPair A₀ g₀)
-  (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (T : PairModule.{u} (P.compactLiePair hC))
+  (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (T : GKModule.{u} (P.compactLiePair hC))
 
 /-- The original compact-type coefficients satisfy the algebraic vanishing
 criterion in every order, without assuming rationality of the Lie-stable subspace. -/
@@ -137,4 +133,3 @@ theorem compactType_lieStable_coefficient_differential_counit_eq_zero
   exact hd ▸ hS ((P.compactLiePair hC).inclusion D) w hw
 
 end ClassicalFPP.CartanPair
-

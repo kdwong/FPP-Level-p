@@ -57,7 +57,7 @@ form. Its values on the underlying vector space are unchanged. -/
 theorem exists_originalContentLeviForm
     (r : ℕ) (μ : Fin r → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
     (hP : (originalSymplecticCartanPair r).AdjointDefinedOverReal)
-    (X : PairModule (originalGradedLeviPair r (signedContent μ)))
+    (X : GKModule (originalGradedLeviPair r (signedContent μ)))
     (H : X.InvariantHermitianForm ((originalContentParabolic r μ hμ hc).leviPairConjugation hP)) :
     ∃ K : X.InvariantHermitianForm (originalGradedLeviPairConjugation r (signedContent μ)),
       K.toForm = H.toForm := by

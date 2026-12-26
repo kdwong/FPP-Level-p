@@ -112,7 +112,7 @@ theorem even_degreeTwo_rankOne_regular_ne_zero {u : ℝ} (hu : 0 ≤ u) (hw : u 
     AnalyticAt ℂ (fun z : ℂ ↦ rankOneScalarProduct 1 z 1) (u : ℂ) ∧
       rankOneScalarProduct (1 : ℂ) (u : ℂ) 1 ≠ 0 := by
   have hf : (fun z : ℂ ↦ rankOneScalarProduct 1 z 1) = fun z ↦ (1 - z) / (1 + z) :=
-    funext fun z ↦ (rankOneScalarProduct_initial_values z).2.2.1
+    by funext z; simp [rankOneScalarProduct]
   have hd : (1 : ℂ) + (u : ℂ) ≠ 0 := by
     exact_mod_cast (show 1 + u ≠ 0 by linarith)
   have hn : (1 : ℂ) - (u : ℂ) ≠ 0 := by
@@ -120,6 +120,5 @@ theorem even_degreeTwo_rankOne_regular_ne_zero {u : ℝ} (hu : 0 ≤ u) (hw : u 
   refine ⟨?_, ?_⟩
   · rw [hf]
     exact (analyticAt_const.sub analyticAt_id).div (analyticAt_const.add analyticAt_id) hd
-  · rw [(rankOneScalarProduct_initial_values (u : ℂ)).2.2.1]
-    exact div_ne_zero hn hd
+  · simpa [rankOneScalarProduct] using div_ne_zero hn hd
 end ClassicalFPP

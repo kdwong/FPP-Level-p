@@ -52,11 +52,11 @@ private theorem exists_monomial_product {I : Type*} (n : ℕ) (d : I →₀ ℕ)
 
 end SymmetricPowerAlgebra
 
-namespace PairModule
+namespace GKModule
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair B g} (X : PairModule.{u} P)
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g} (X : GKModule.{u} P)
 local notation "S" => SymmetricAlgebra ℂ X.V
 local notation "ι" => SymmetricAlgebra.ι ℂ X.V
 local notation "E" => SymmetricAlgebraDerivation.extension (LinearMap.id : Module.End ℂ X.V)
@@ -133,5 +133,5 @@ def symmetricPowerHomogeneousEquiv [FiniteDimensional ℂ X.V] (n : ℕ) :
     ⟨symmetricPowerHomogeneousMap_injective X n,
       symmetricPowerHomogeneousMap_surjective X (Module.finBasis ℂ X.V) n⟩
 
-end PairModule
+end GKModule
 end ClassicalFPP

@@ -108,7 +108,7 @@ theorem lemma47_framed_wall_factor_injective
     {G : Type} [Fintype G] [DecidableEq G]
     (label : Option J₀ → G) (w : Fin n → ℝ)
     (hlabel : ∀ i j, |w i| = |w j| → (label ∘ fine) i = (label ∘ fine) j)
-    (τ : CompactType C) (t : J₀ → ℂ) (Z : PairModule (lemma47SplitLeviPair («n» := n) x)) :
+    (τ : CompactType C) (t : J₀ → ℂ) (Z : GKModule (lemma47SplitLeviPair («n» := n) x)) :
     let S := ((Std t).obj Z)
     let π := pointRepresentation S.coaction
     let μ := pointRepresentation τ.action

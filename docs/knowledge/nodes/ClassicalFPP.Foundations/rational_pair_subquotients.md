@@ -11,7 +11,7 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-pairsubquotients
-    locator: line 193, ClassicalFPP.PairModule.StableSubmodule.quotientPairModule
+    locator: line 194, ClassicalFPP.GKModule.StableSubmodule.quotientGKModule
 lean:
   repository: fpp
   modules:
@@ -21,10 +21,10 @@ lean:
   - ClassicalFPP.RationalComodule.kernel
   - ClassicalFPP.RationalComodule.quotient
   - ClassicalFPP.RationalComodule.quotientMap
-  - ClassicalFPP.PairModule.stableKernel
-  - ClassicalFPP.PairModule.stableImage
-  - ClassicalFPP.PairModule.StableSubmodule.asPairModule
-  - ClassicalFPP.PairModule.StableSubmodule.quotientPairModule
+  - ClassicalFPP.GKModule.stableKernel
+  - ClassicalFPP.GKModule.stableImage
+  - ClassicalFPP.GKModule.StableSubmodule.asGKModule
+  - ClassicalFPP.GKModule.StableSubmodule.quotientGKModule
 verification:
   statement: accepted
   proof: accepted

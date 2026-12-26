@@ -88,8 +88,8 @@ variable {C ι g : Type u} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  {P : AlgebraicPair C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-  (X : PairModule.{u} P) (hC : AlgebraicPointsSeparate C)
+  {P : PairCoordinates C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (X : GKModule.{u} P) (hC : AlgebraicPointsSeparate C)
 
 local notation "ℛ" => (CompactHecke.algebra D : Type _)
 local notation "ℋ" => algebra D hD hfin P hP

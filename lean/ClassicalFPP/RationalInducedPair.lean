@@ -1,3 +1,4 @@
+import ClassicalFPP.AlgebraicCohomology
 import ClassicalFPP.RationalInduction
 import ClassicalFPP.RationalTangent
 
@@ -25,8 +26,8 @@ local notation "N" => compactLieInductionRelations k σ
 abbrev action : 𝔤 →ₗ⁅ℂ⁆ Module.End ℂ I :=
   (Algebra.lsmul ℂ ℂ I : U →ₐ[ℂ] Module.End ℂ I).toLieHom.comp ι
 
-variable (P : AlgebraicPair B 𝔤) (Q : AlgebraicPair B k)
-  (Z : PairModule.{v} Q)
+variable (P : PairCoordinates B 𝔤) (Q : PairCoordinates B k)
+  (Z : GKModule.{v} Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (k.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp k.incl.toLinearMap)
@@ -143,11 +144,13 @@ def pairModule
     (hder : letI := P.adjoint
       ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : 𝔤),
         coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆) :
-    PairModule.{max g v} P where
+    GKModule.{max g v} P where
   V := ModuleCat.of ℂ (compactLieInducedModule k Z.action)
   action := action k Z.action
   coaction := pairCoaction k P Q Z hP hi
-  differential := pair_differential k P Q Z hP hi hinc hder
-  covariance := pair_covariance k P Q Z hP hi
+  compatible := by
+    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+    · exact pair_differential k P Q Z hP hi hinc hder
+    · exact pair_covariance k P Q Z hP hi
 
 end ClassicalFPP.RationalInduction

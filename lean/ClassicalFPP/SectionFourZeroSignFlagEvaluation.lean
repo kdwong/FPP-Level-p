@@ -166,7 +166,7 @@ private theorem zeroSignFlagStage_halfDensity_add (X : D) :
 
 /-- The additive splitting of the continuous parameter through a coarse
 flag preserves the two inducing evaluations of normalized induction. -/
-theorem zeroSignFlagStage_exists_iso_of_split_parameter (Z : PairModule.{0} T)
+theorem zeroSignFlagStage_exists_iso_of_split_parameter (Z : GKModule.{0} T)
     (ν ν₀ : Module.Dual ℂ (Fin n → ℂ))
     (χ : PairCharacter (O).parabolicData.parabolicPair) (hχ : (χ.value : C) = 1)
     (hAdd : ∀ X : D, χ.differential (u X) + ν₀ (zeroSignFlagDiagonal a ha X) =
@@ -240,7 +240,7 @@ theorem zeroSignFlagStage_exists_iso_of_split_parameter (Z : PairModule.{0} T)
 include h in
 /-- When the outer continuous parameter is zero, the entire split
 differential is carried by the inner induction. -/
-theorem zeroSignFlagStage_exists_iso (Z : PairModule.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ)) :
+theorem zeroSignFlagStage_exists_iso (Z : GKModule.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ)) :
     let χ := zeroSignFlagStageOuterCharacter c
     let ξ := zeroSignFlagStageInnerCharacter a c f hf ha ν
     let hQ := zeroPrincipalStage_levi_preservesBracket c
@@ -255,7 +255,7 @@ include h in
 /-- For a continuous parameter constant on the signed blocks of the
 coarse flag, the entire parameter belongs to the outer induction.
 The inner induction has zero continuous parameter in every refinement. -/
-theorem zeroSignFlagStage_exists_iso_of_coarse_parameter (Z : PairModule.{0} T)
+theorem zeroSignFlagStage_exists_iso_of_coarse_parameter (Z : GKModule.{0} T)
     (φ : ℝ → ℂ) (hφ : ∀ x, φ (-x) = -φ x)
     (ν : Module.Dual ℂ (Fin n → ℂ)) (hν : ∀ i, ν (Pi.single i 1) = φ (c i)) :
     let χ := zeroPrincipalStageParameter c φ
@@ -283,7 +283,7 @@ theorem zeroSignFlagStage_exists_iso_of_coarse_parameter (Z : PairModule.{0} T)
 include h in
 /-- For the moving grading the determinant twist belongs to the outer
 induction, so the module inducing from the moving Levi is fixed. -/
-theorem zeroSignFlagStage_exists_iso_of_moving_twist (Z : PairModule.{0} T)
+theorem zeroSignFlagStage_exists_iso_of_moving_twist (Z : GKModule.{0} T)
     (ν : Module.Dual ℂ (Fin n → ℂ)) (E : Finset (Fin n))
     (hcE : ∀ i, c i = if i ∈ E then 1 else 0) (v : ℂ) :
     let χ := zeroPrincipalStageParameter c (fun x ↦ v * (x : ℂ))

@@ -9,7 +9,7 @@ import ClassicalFPP.CohomologicalBottomLayerMap
 noncomputable section
 
 open CategoryTheory WithConv Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.PairHecke ClassicalFPP.RationalComodule
+open ClassicalFPP.GKModule ClassicalFPP.PairHecke ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -48,7 +48,7 @@ local notation "h₁" => CompactHecke.integralAtTrivial_one S hS j₀ hj₀
 local notation "W" => P.k ⧸ LieSubalgebra.toSubmodule (H)
 
 private abbrev ambientBernstein (n : ℕ) :
-    PairModule.{u} Q.ambientPair ⥤ PairModule.{u} P.algebraicPair :=
+    GKModule.{u} Q.ambientPair ⥤ GKModule.{u} P.pairCoordinates :=
   let _ := PairHecke.enoughProjectives S hS hSfin Q.ambient_preservesBracket
   bernsteinDerived D hD hDfin S hS hSfin Q.compactPairRestriction
     P.preservesBracket Q.ambient_preservesBracket n
@@ -61,7 +61,7 @@ local notation "ResK" => restrictLieFunctor P.k.incl
 local notation "ResM" => restrictLieFunctor P.k.incl
   (Q.compactLieAtLeviGroup_inclusion hC) (Q.compactLieAtLeviGroup_adjoint hC)
 
-private abbrev compactBernstein (n : ℕ) : PairModule.{u} (MPair) ⥤ PairModule.{u} (KPair) :=
+private abbrev compactBernstein (n : ℕ) : GKModule.{u} (MPair) ⥤ GKModule.{u} (KPair) :=
   let _ := PairHecke.enoughProjectives S hS hSfin hM
   bernsteinDerived D hD hDfin S hS hSfin (r) hK hM n
 
@@ -71,14 +71,14 @@ local notation "RK" => zuckermanDerived hK hM Q.restriction.toCoalgHom.toLinearM
 set_option maxHeartbeats 1000000 in
 /-- Relative duality compares the middle-degree compact Bernstein and Zuckerman
 multiplicity spaces for every compact Lie coefficient. -/
-def bernsteinZuckermanMiddle_compactCoefficientHomIso (T : PairModule.{u} (KPair))
-    [FiniteDimensional ℂ T.V] (V : PairModule.{u} (MPair))
+def bernsteinZuckermanMiddle_compactCoefficientHomIso (T : GKModule.{u} (KPair))
+    [FiniteDimensional ℂ T.V] (V : GKModule.{u} (MPair))
     (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (W)) (W)) ≃ₗ[ℂ] ℂ) :
     ModuleCat.of ℂ (T ⟶ (BK Q.degree).obj V) ≅
       ModuleCat.of ℂ (T ⟶ (RK Q.degree).obj V) := by
-  let _ : EnoughProjectives (PairModule.{u} (MPair)) :=
+  let _ : EnoughProjectives (GKModule.{u} (MPair)) :=
     PairHecke.enoughProjectives S hS hSfin hM
-  let _ : EnoughInjectives (PairModule.{u} (MPair)) := enoughInjectives hM
+  let _ : EnoughInjectives (GKModule.{u} (MPair)) := enoughInjectives hM
   let _ : FiniteDimensional ℂ (restrictCompact (r) T).V :=
     inferInstanceAs (FiniteDimensional ℂ T.V)
   let V' := (tensorRight (finiteDualModule hB (restrictCompact (r) T)) hB).obj V
@@ -101,8 +101,8 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The middle-degree comparison of compact multiplicities commutes with
 precomposition by a morphism of finite-dimensional compact modules. -/
 theorem bernsteinZuckermanMiddle_compactCoefficientHomIso_precomp
-    {T T' : PairModule.{u} (KPair)} [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ T'.V]
-    (f : T ⟶ T') (V : PairModule.{u} (MPair))
+    {T T' : GKModule.{u} (KPair)} [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ T'.V]
+    (f : T ⟶ T') (V : GKModule.{u} (MPair))
     (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (W)) (W)) ≃ₗ[ℂ] ℂ) :
     ((linearCoyoneda ℂ _).map f.op).app ((BK Q.degree).obj V) ≫
       (Q.bernsteinZuckermanMiddle_compactCoefficientHomIso D hD hDfin S hS hSfin hC hB
@@ -110,9 +110,9 @@ theorem bernsteinZuckermanMiddle_compactCoefficientHomIso_precomp
     (Q.bernsteinZuckermanMiddle_compactCoefficientHomIso D hD hDfin S hS hSfin hC hB
       i₀ h₀ j₀ hj₀ T' V ε).hom ≫
       ((linearCoyoneda ℂ _).map f.op).app ((RK Q.degree).obj V) := by
-  let _ : EnoughProjectives (PairModule.{u} (MPair)) :=
+  let _ : EnoughProjectives (GKModule.{u} (MPair)) :=
     PairHecke.enoughProjectives S hS hSfin hM
-  let _ : EnoughInjectives (PairModule.{u} (MPair)) := enoughInjectives hM
+  let _ : EnoughInjectives (GKModule.{u} (MPair)) := enoughInjectives hM
   let J := ProjectiveResolution.of V
   let I := CategoryTheory.InjectiveResolution.of V
   let hCred := CompactHecke.isLinearlyReductive_of_coalgebra_decomposition D hD i₀ h₀ hC
@@ -120,14 +120,14 @@ theorem bernsteinZuckermanMiddle_compactCoefficientHomIso_precomp
   let F₀ := (linearCoyoneda ℂ _).obj (Opposite.op T)
   let F₁ := (linearCoyoneda ℂ _).obj (Opposite.op T')
   let u : F₁ ⟶ F₀ := (linearCoyoneda ℂ _).map f.op
-  let b (U : PairModule.{u} (KPair)) [FiniteDimensional ℂ U.V] :=
+  let b (U : GKModule.{u} (KPair)) [FiniteDimensional ℂ U.V] :=
     bernsteinCompactHomIsoRelativeHomology D hD hDfin S hS hSfin (r)
       hK hM hC hB U (P.compactLiePair_full hC) i₀ h₀ (H) (HPair)
       hi hinc hder hH (l) hl h₁ V J Q.degree
-  let c (U : PairModule.{u} (KPair)) [FiniteDimensional ℂ U.V] :=
+  let c (U : GKModule.{u} (KPair)) [FiniteDimensional ℂ U.V] :=
     LieCochain.zuckermanCompactHomIsoRelativeCohomology (H) (MPair) (HPair)
       hM hi hB hinc hder hH hBred (r) hK (P.compactLiePair_full hC) hCred U V I Q.degree
-  let m (U : PairModule.{u} (KPair)) [FiniteDimensional ℂ U.V] :=
+  let m (U : GKModule.{u} (KPair)) [FiniteDimensional ℂ U.V] :=
     let _ : FiniteDimensional ℂ (restrictCompact (r) U).V :=
       inferInstanceAs (FiniteDimensional ℂ U.V)
     let V' := (tensorRight (finiteDualModule hB (restrictCompact (r) U)) hB).obj V
@@ -167,8 +167,8 @@ set_option maxHeartbeats 1800000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The middle-degree compact comparison is natural in the inducing coefficient. -/
 theorem bernsteinZuckermanMiddle_compactCoefficientHomIso_naturality
-    (T : PairModule.{u} (KPair)) [FiniteDimensional ℂ T.V]
-    {V V' : PairModule.{u} (MPair)} (a : V ⟶ V')
+    (T : GKModule.{u} (KPair)) [FiniteDimensional ℂ T.V]
+    {V V' : GKModule.{u} (MPair)} (a : V ⟶ V')
     (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (W)) (W)) ≃ₗ[ℂ] ℂ) :
     ((linearCoyoneda ℂ _).obj (Opposite.op T)).map ((BK Q.degree).map a) ≫
       (Q.bernsteinZuckermanMiddle_compactCoefficientHomIso D hD hDfin S hS hSfin hC hB
@@ -176,9 +176,9 @@ theorem bernsteinZuckermanMiddle_compactCoefficientHomIso_naturality
     (Q.bernsteinZuckermanMiddle_compactCoefficientHomIso D hD hDfin S hS hSfin hC hB
       i₀ h₀ j₀ hj₀ T V ε).hom ≫
       ((linearCoyoneda ℂ _).obj (Opposite.op T)).map ((RK Q.degree).map a) := by
-  let _ : EnoughProjectives (PairModule.{u} (MPair)) :=
+  let _ : EnoughProjectives (GKModule.{u} (MPair)) :=
     PairHecke.enoughProjectives S hS hSfin hM
-  let _ : EnoughInjectives (PairModule.{u} (MPair)) := enoughInjectives hM
+  let _ : EnoughInjectives (GKModule.{u} (MPair)) := enoughInjectives hM
   let _ : FiniteDimensional ℂ (restrictCompact (r) T).V :=
     inferInstanceAs (FiniteDimensional ℂ T.V)
   let J := ProjectiveResolution.of V
@@ -197,17 +197,17 @@ theorem bernsteinZuckermanMiddle_compactCoefficientHomIso_naturality
           InjectiveResolution.desc_commutes_zero a I' I }
   let hCred := CompactHecke.isLinearlyReductive_of_coalgebra_decomposition D hD i₀ h₀ hC
   let hBred := CompactHecke.isLinearlyReductive_of_coalgebra_decomposition S hS j₀ hj₀ hB
-  let b (Y : PairModule.{u} (MPair)) (JY : ProjectiveResolution Y) :=
+  let b (Y : GKModule.{u} (MPair)) (JY : ProjectiveResolution Y) :=
     bernsteinCompactHomIsoRelativeHomology D hD hDfin S hS hSfin (r)
       hK hM hC hB T (P.compactLiePair_full hC) i₀ h₀ (H) (HPair)
       hi hinc hder hH (l) hl h₁ Y JY Q.degree
-  let c (Y : PairModule.{u} (MPair)) (IY : CategoryTheory.InjectiveResolution Y) :=
+  let c (Y : GKModule.{u} (MPair)) (IY : CategoryTheory.InjectiveResolution Y) :=
     LieCochain.zuckermanCompactHomIsoRelativeCohomology (H) (MPair) (HPair)
       hM hi hB hinc hder hH hBred (r) hK (P.compactLiePair_full hC) hCred T Y IY Q.degree
   let G₀ := tensorRight (finiteDualModule hB (restrictCompact (r) T)) hB
   let LB := bernsteinDerived D hD hDfin S hS hSfin (r) hK hM Q.degree
   let RG := zuckermanDerived hK hM (r).coordinate.toCoalgHom.toLinearMap Q.degree
-  let m (Y : PairModule.{u} (MPair)) :=
+  let m (Y : GKModule.{u} (MPair)) :=
     Q.compactLeviRelativeHomologyIsoCohomologyUntwisted hC hB S hS j₀ hj₀ (G₀.obj Y) ε
   let H_T := (linearCoyoneda ℂ _).obj (Opposite.op T)
   let p := HomologicalComplex.homologyMap
@@ -242,8 +242,8 @@ local notation "C" => Q.bernsteinZuckermanMiddle_compactCoefficientHomIso D hD h
 set_option maxHeartbeats 1000000 in
 /-- The ambient multiplicity comparison is the compact-coefficient comparison
 conjugated by the two isomorphisms for restriction of the Lie algebra. -/
-def bernsteinZuckermanMiddle_compactHomIso (T : PairModule.{u} (KPair))
-    [FiniteDimensional ℂ T.V] (X : PairModule.{u} Q.ambientPair)
+def bernsteinZuckermanMiddle_compactHomIso (T : GKModule.{u} (KPair))
+    [FiniteDimensional ℂ T.V] (X : GKModule.{u} Q.ambientPair)
     (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (W)) (W)) ≃ₗ[ℂ] ℂ) :
     ModuleCat.of ℂ (T ⟶ (ResK).obj ((BΓ Q.degree).obj X)) ≅
       ModuleCat.of ℂ (T ⟶ (ResK).obj ((RΓ Q.degree).obj X)) := by
@@ -255,8 +255,8 @@ def bernsteinZuckermanMiddle_compactHomIso (T : PairModule.{u} (KPair))
 set_option maxHeartbeats 1200000 in
 set_option backward.isDefEq.respectTransparency false in
 theorem bernsteinZuckermanMiddle_compactHomIso_precomp
-    {T T' : PairModule.{u} (KPair)} [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ T'.V]
-    (f : T ⟶ T') (X : PairModule.{u} Q.ambientPair)
+    {T T' : GKModule.{u} (KPair)} [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ T'.V]
+    (f : T ⟶ T') (X : GKModule.{u} Q.ambientPair)
     (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (W)) (W)) ≃ₗ[ℂ] ℂ) :
     ((linearCoyoneda ℂ _).map f.op).app ((ResK).obj ((BΓ Q.degree).obj X)) ≫
       (Q.bernsteinZuckermanMiddle_compactHomIso D hD hDfin S hS hSfin hC hB
@@ -280,8 +280,8 @@ theorem bernsteinZuckermanMiddle_compactHomIso_precomp
 set_option maxHeartbeats 1200000 in
 set_option backward.isDefEq.respectTransparency false in
 theorem bernsteinZuckermanMiddle_compactHomIso_naturality
-    (T : PairModule.{u} (KPair)) [FiniteDimensional ℂ T.V]
-    {X X' : PairModule.{u} Q.ambientPair} (f : X ⟶ X')
+    (T : GKModule.{u} (KPair)) [FiniteDimensional ℂ T.V]
+    {X X' : GKModule.{u} Q.ambientPair} (f : X ⟶ X')
     (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (W)) (W)) ≃ₗ[ℂ] ℂ) :
     ((linearCoyoneda ℂ _).obj (Opposite.op T)).map ((ResK).map ((BΓ Q.degree).map f)) ≫
       (Q.bernsteinZuckermanMiddle_compactHomIso D hD hDfin S hS hSfin hC hB
@@ -305,14 +305,14 @@ set_option maxHeartbeats 1000000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- In the middle degree the multiplicity-space comparisons are induced by a
 single isomorphism after restriction to the compact Lie algebra. -/
-theorem exists_bernsteinZuckermanMiddle_compactIso (X : PairModule.{u} Q.ambientPair)
+theorem exists_bernsteinZuckermanMiddle_compactIso (X : GKModule.{u} Q.ambientPair)
     (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (W)) (W)) ≃ₗ[ℂ] ℂ) :
     ∃ e : (ResK).obj ((BΓ Q.degree).obj X) ≅ (ResK).obj ((RΓ Q.degree).obj X),
-      ∀ (T : PairModule.{u} (KPair)) [FiniteDimensional ℂ T.V]
+      ∀ (T : GKModule.{u} (KPair)) [FiniteDimensional ℂ T.V]
         (f : T ⟶ (ResK).obj ((BΓ Q.degree).obj X)),
         f ≫ e.hom = (Q.bernsteinZuckermanMiddle_compactHomIso D hD hDfin S hS hSfin
           hC hB i₀ h₀ j₀ hj₀ T X ε).hom f := by
-  let E (T : PairModule.{u} (KPair)) [FiniteDimensional ℂ T.V] :=
+  let E (T : GKModule.{u} (KPair)) [FiniteDimensional ℂ T.V] :=
     (Q.bernsteinZuckermanMiddle_compactHomIso D hD hDfin S hS hSfin hC hB
       i₀ h₀ j₀ hj₀ T X ε).toLinearEquiv
   refine exists_compactIso_of_finiteHomIso (P.compactLiePair_full hC) (fun T _ ↦ E T) ?_
@@ -323,15 +323,15 @@ theorem exists_bernsteinZuckermanMiddle_compactIso (X : PairModule.{u} Q.ambient
 
 /-- The compact middle-degree comparison representing the prescribed
 isomorphisms on finite-dimensional multiplicity spaces. -/
-def bernsteinZuckermanMiddle_compactIso (X : PairModule.{u} Q.ambientPair)
+def bernsteinZuckermanMiddle_compactIso (X : GKModule.{u} Q.ambientPair)
     (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (W)) (W)) ≃ₗ[ℂ] ℂ) :
     (ResK).obj ((BΓ Q.degree).obj X) ≅ (ResK).obj ((RΓ Q.degree).obj X) :=
   (Q.exists_bernsteinZuckermanMiddle_compactIso D hD hDfin S hS hSfin hC hB
     i₀ h₀ j₀ hj₀ X ε).choose
 
 theorem bernsteinZuckermanMiddle_compactIso_hom_comp
-    (T : PairModule.{u} (KPair)) [FiniteDimensional ℂ T.V]
-    (X : PairModule.{u} Q.ambientPair) (f : T ⟶ (ResK).obj ((BΓ Q.degree).obj X))
+    (T : GKModule.{u} (KPair)) [FiniteDimensional ℂ T.V]
+    (X : GKModule.{u} Q.ambientPair) (f : T ⟶ (ResK).obj ((BΓ Q.degree).obj X))
     (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (W)) (W)) ≃ₗ[ℂ] ℂ) :
     f ≫ (Q.bernsteinZuckermanMiddle_compactIso D hD hDfin S hS hSfin hC hB
       i₀ h₀ j₀ hj₀ X ε).hom =
@@ -347,7 +347,7 @@ isomorphic after restriction to the compact Lie algebra. -/
 def bernsteinZuckermanMiddle_compactNatIso
     (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (W)) (W)) ≃ₗ[ℂ] ℂ) :
     (BΓ Q.degree) ⋙ (ResK) ≅ (RΓ Q.degree) ⋙ (ResK) := by
-  let e (X : PairModule.{u} Q.ambientPair) :=
+  let e (X : GKModule.{u} Q.ambientPair) :=
     Q.bernsteinZuckermanMiddle_compactIso D hD hDfin S hS hSfin hC hB
       i₀ h₀ j₀ hj₀ X ε
   refine NatIso.ofComponents e (fun {X X'} f ↦ ?_)
@@ -378,11 +378,11 @@ coefficients, including coefficients without an ambient Lie action. -/
 theorem exists_bernsteinZuckermanMiddle_compactCoefficientNatIso
     (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (W)) (W)) ≃ₗ[ℂ] ℂ) :
     ∃ E : (BK Q.degree) ≅ (RK Q.degree),
-      ∀ (V : PairModule.{u} (MPair)) (T : PairModule.{u} (KPair)) [FiniteDimensional ℂ T.V]
+      ∀ (V : GKModule.{u} (MPair)) (T : GKModule.{u} (KPair)) [FiniteDimensional ℂ T.V]
         (f : T ⟶ (BK Q.degree).obj V), f ≫ E.hom.app V = (C T V ε).hom f := by
-  have hex (V : PairModule.{u} (MPair)) :
+  have hex (V : GKModule.{u} (MPair)) :
       ∃ e : (BK Q.degree).obj V ≅ (RK Q.degree).obj V,
-        ∀ (T : PairModule.{u} (KPair)) [FiniteDimensional ℂ T.V]
+        ∀ (T : GKModule.{u} (KPair)) [FiniteDimensional ℂ T.V]
           (f : T ⟶ (BK Q.degree).obj V), f ≫ e.hom = (C T V ε).hom f := by
     refine exists_compactIso_of_finiteHomIso (P.compactLiePair_full hC)
       (fun T _ ↦ (C T V ε).toLinearEquiv) ?_
@@ -406,9 +406,9 @@ as the ambient comparison after restricting the Lie algebra. -/
 theorem bernsteinZuckermanMiddle_compactCoefficient_restriction
     (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (W)) (W)) ≃ₗ[ℂ] ℂ)
     (E : (BK Q.degree) ≅ (RK Q.degree))
-    (hE : ∀ (V : PairModule.{u} (MPair)) (T : PairModule.{u} (KPair)) [FiniteDimensional ℂ T.V]
+    (hE : ∀ (V : GKModule.{u} (MPair)) (T : GKModule.{u} (KPair)) [FiniteDimensional ℂ T.V]
       (f : T ⟶ (BK Q.degree).obj V), f ≫ E.hom.app V = (C T V ε).hom f)
-    (X : PairModule.{u} Q.ambientPair) :
+    (X : GKModule.{u} Q.ambientPair) :
     ((Q.bernsteinDerived_compactLieIso D hD hDfin S hS hSfin hC hB (l) hl h₁ Q.degree).hom.app X) ≫
         E.hom.app ((ResM).obj X) =
       (Q.bernsteinZuckermanMiddle_compactNatIso D hD hDfin S hS hSfin hC hB
@@ -433,13 +433,13 @@ of the compactly generated submodule to the right bottom-layer map. -/
 theorem bernsteinZuckermanMiddle_compactCoefficient_bottomLayer
     (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (W)) (W)) ≃ₗ[ℂ] ℂ)
     (E : (BK Q.degree) ≅ (RK Q.degree))
-    (hE : ∀ (V : PairModule.{u} (MPair)) (T : PairModule.{u} (KPair)) [FiniteDimensional ℂ T.V]
+    (hE : ∀ (V : GKModule.{u} (MPair)) (T : GKModule.{u} (KPair)) [FiniteDimensional ℂ T.V]
       (f : T ⟶ (BK Q.degree).obj V), f ≫ E.hom.app V = (C T V ε).hom f)
-    (Z : PairModule.{u} Q.leviPair) :
+    (Z : GKModule.{u} Q.leviPair) :
     let I := Q.oppositeInducedPair (Q.normalizedLevi Z)
     let U := Q.oppositeInducedCompactSubmodule hC Z
-    let i : U.asPairModule ⟶ (ResM).obj I := ofMap U.inclusion U.inclusion_intertwines
-    E.hom.app U.asPairModule ≫ Q.rightCohomologicalInductionBottomLayerMap hC Z hB =
+    let i : U.asGKModule ⟶ (ResM).obj I := ofMap U.inclusion U.inclusion_intertwines
+    E.hom.app U.asGKModule ≫ Q.rightCohomologicalInductionBottomLayerMap hC Z hB =
       (BK Q.degree).map i ≫
         (Q.bernsteinDerived_compactLieIso D hD hDfin S hS hSfin hC hB (l) hl h₁ Q.degree).inv.app I ≫
         (Q.bernsteinZuckermanMiddle_compactNatIso D hD hDfin S hS hSfin hC hB
@@ -459,12 +459,12 @@ theorem bernsteinZuckermanMiddle_compactCoefficient_bottomLayer
     apply (cancel_epi b.hom).mp
     rw [← Category.assoc, hcomp, Category.assoc, Iso.hom_inv_id, Category.comp_id,
       Iso.hom_inv_id_assoc]
-  have hi' : E.hom.app U.asPairModule ≫ (RK Q.degree).map i =
+  have hi' : E.hom.app U.asGKModule ≫ (RK Q.degree).map i =
       (BK Q.degree).map i ≫ E.hom.app ((ResM).obj I) :=
     (E.hom.naturality i).symm
   have hf : (RK Q.degree).map ((ResM).map f) ≫ (c.app J).inv =
       (c.app I).inv ≫ (ResK).map ((RΓ Q.degree).map f) := c.inv.naturality f
-  change E.hom.app U.asPairModule ≫ ((RK Q.degree).map (i ≫ (ResM).map f) ≫ (c.app J).inv) =
+  change E.hom.app U.asGKModule ≫ ((RK Q.degree).map (i ≫ (ResM).map f) ≫ (c.app J).inv) =
     (BK Q.degree).map i ≫ b.inv ≫ d.hom ≫ (ResK).map ((RΓ Q.degree).map f)
   simp only [Functor.map_comp, Category.assoc]
   rw [(reassoc_of% hi'), hf, (reassoc_of% hC')]

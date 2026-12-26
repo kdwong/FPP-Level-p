@@ -13,7 +13,7 @@ namespace ClassicalFPP.OrdinaryInduction
 
 variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A]
   [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
-  {P : AlgebraicPair A g} (X : PairModule P)
+  {P : PairCoordinates A g} (X : GKModule P)
   (hfixed : ∀ H : g, P.adjoint.coact H = H ⊗ₜ[ℂ] (1 : A))
   (weight : Module.Dual ℂ g)
 

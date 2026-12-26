@@ -69,7 +69,13 @@ theorem isIrreducible_of_cyclic_symplectic_highest
     rw [← hspan]
     apply Submodule.span_mono
     exact Set.singleton_subset_iff.mpr ⟨1, by simp [f]⟩
-  have hsurj := compactLieInduced_lift_surjective_of_span b d f F hF hfspan
+  have hsurj : Function.Surjective F := by
+    apply LinearMap.range_eq_top.mp
+    apply top_unique
+    rw [← hfspan]
+    apply Submodule.span_le.mpr
+    rintro _ ⟨c, rfl⟩
+    exact ⟨compactLieInducedGenerator b d c, hF c⟩
   let e := F.quotKerEquivOfSurjective hsurj
   have he : e (F.ker.mkQ (compactLieInducedGenerator b d 1)) = v := by
     exact (F.quotKerEquivOfSurjective_apply_mk hsurj _).trans (by simpa [f] using hF 1)

@@ -45,31 +45,31 @@ theorem ambient_adjoint_differential (D : AlgebraicGroupLieAlgebra ℂ B) (x : �
       ⁅Q.ambientPair.inclusion D, x⁆ :=
   Q.ambient_differential D x
 
-private theorem opposite_inclusion :
+theorem opposite_inclusion :
     Q.oppositeParabolic.incl.comp Q.oppositePair.inclusion = Q.ambientPair.inclusion := by
   apply LieHom.ext
   intro D
   exact congrArg (fun f : AlgebraicGroupLieAlgebra ℂ B →ₗ⁅ℂ⁆ 𝔤 ↦ f D) Q.levi_inclusion
 
-/-- The algebraic pair module induced from the opposite parabolic. -/
-abbrev oppositeInducedPair (Z : PairModule.{v} Q.leviPair) :
-    PairModule.{max g v} Q.ambientPair :=
+/-- The algebraic joint module induced from the opposite parabolic. -/
+abbrev oppositeInducedPair (Z : GKModule.{v} Q.leviPair) :
+    GKModule.{max g v} Q.ambientPair :=
   RationalInduction.pairModule Q.oppositeParabolic Q.ambientPair Q.oppositePair
     (Q.inflateOpposite Z) Q.ambient_preservesBracket Q.oppositePair_adjoint
     Q.opposite_inclusion Q.ambient_differential
 
-theorem comparisonCounit_intertwines (Z : PairModule.{max g v} Q.leviPair) :
-    PairModule.IntertwinesRestriction Q.q.incl LinearMap.id (Q.oppositeInducedPair Z)
+theorem comparisonCounit_intertwines (Z : GKModule.{max g v} Q.leviPair) :
+    GKModule.IntertwinesRestriction Q.q.incl LinearMap.id (Q.oppositeInducedPair Z)
       (Q.inflateParabolic Z) (Q.comparisonCounit Z) :=
   ⟨Q.comparisonCounit_parabolic Z, (Q.comparisonCounit_rational Z).symm⟩
 
 /-- The coefficient on the balanced quotient gives the induction–coinduction
 comparison by the algebraic adjunction, for any coinduced realization. -/
-theorem existsUnique_rationalComparison (Z : PairModule.{max g v} Q.leviPair)
-    (M : PairModule.{max g v} Q.ambientPair)
-    (hM : PairModule.IsCoinduced Q.q.incl (Q.inflateParabolic Z) M) :
+theorem existsUnique_rationalComparison (Z : GKModule.{max g v} Q.leviPair)
+    (M : GKModule.{max g v} Q.ambientPair)
+    (hM : GKModule.IsCoinduced Q.q.incl (Q.inflateParabolic Z) M) :
     ∃ e : M.V →ₗ[ℂ] Z.V,
-      PairModule.IntertwinesRestriction Q.q.incl LinearMap.id M (Q.inflateParabolic Z) e ∧
+      GKModule.IntertwinesRestriction Q.q.incl LinearMap.id M (Q.inflateParabolic Z) e ∧
       ∃! F : (Q.oppositeInducedPair Z).V →ₗ[ℂ] M.V,
         (Q.oppositeInducedPair Z).Intertwines M F ∧ e.comp F = Q.comparisonCounit Z := by
   obtain ⟨e, h₁, h₂⟩ := hM
@@ -77,7 +77,7 @@ theorem existsUnique_rationalComparison (Z : PairModule.{max g v} Q.leviPair)
 
 /-- The parabolic comparison is injective on the inducing space. -/
 theorem rationalComparison_injective_on_inducingSpace
-    (Z : PairModule.{max g v} Q.leviPair) (M : PairModule.{max g v} Q.ambientPair)
+    (Z : GKModule.{max g v} Q.leviPair) (M : GKModule.{max g v} Q.ambientPair)
     (e : M.V →ₗ[ℂ] Z.V) (F : (Q.oppositeInducedPair Z).V →ₗ[ℂ] M.V)
     (hF : e.comp F = Q.comparisonCounit Z) :
     Function.Injective (fun z : Z.V ↦

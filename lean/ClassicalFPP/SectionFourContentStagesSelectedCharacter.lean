@@ -20,26 +20,26 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
 
 private theorem leviCharacter_of_subquotient
-    (Q : ProperThetaStableParabolic P B) {X Y : PairModule.{u} Q.leviPair}
+    (Q : ProperThetaStableParabolic P B) {X Y : GKModule.{u} Q.leviPair}
     (lam : Module.Dual ℂ Q.C.h) (hY : Q.HasLeviInfinitesimalCharacter Y lam)
-    (hsub : SectionThree.IsPairSubquotient X Y) : Q.HasLeviInfinitesimalCharacter X lam := by
+    (hsub : GKModule.IsSubquotient X Y) : Q.HasLeviInfinitesimalCharacter X lam := by
   obtain ⟨p, hp, hχ⟩ := hY
   obtain ⟨M, i, q, hi, hq⟩ := hsub
   refine ⟨p, hp, ?_⟩
   have hiU (a : UniversalEnvelopingAlgebra ℂ Q.l) (v : M.V) :
-      PairModule.linearMap i ((UniversalEnvelopingAlgebra.lift ℂ M.action) a v) =
-        (UniversalEnvelopingAlgebra.lift ℂ Y.action) a (PairModule.linearMap i v) := by
+      GKModule.linearMap i ((UniversalEnvelopingAlgebra.lift ℂ M.action) a v) =
+        (UniversalEnvelopingAlgebra.lift ℂ Y.action) a (GKModule.linearMap i v) := by
     letI := M.envelopingModule
     letI := Y.envelopingModule
-    exact (PairModule.envelopingLinearMap (PairModule.morphism_intertwines i)).map_smul a v
-  have hM := hχ.of_injective (PairModule.linearMap i) hi hiU
-  refine hM.of_surjective (PairModule.linearMap q) hq (fun a v ↦ ?_)
+    exact (GKModule.envelopingLinearMap (GKModule.morphism_intertwines i)).map_smul a v
+  have hM := hχ.of_injective (GKModule.linearMap i) hi hiU
+  refine hM.of_surjective (GKModule.linearMap q) hq (fun a v ↦ ?_)
   letI := M.envelopingModule
   letI := X.envelopingModule
-  exact (PairModule.envelopingLinearMap (PairModule.morphism_intertwines q)).map_smul a v
+  exact (GKModule.envelopingLinearMap (GKModule.morphism_intertwines q)).map_smul a v
 
 private theorem leviCharacter_parameter_eq
-    (Q : ProperThetaStableParabolic P B) (X : PairModule.{u} Q.leviPair)
+    (Q : ProperThetaStableParabolic P B) (X : GKModule.{u} Q.leviPair)
     (lam nu : Module.Dual ℂ Q.C.h) (he : lam = nu)
     (hX : Q.HasLeviInfinitesimalCharacter X lam) : Q.HasLeviInfinitesimalCharacter X nu :=
   he ▸ hX
@@ -110,7 +110,7 @@ representation. Selection is proved through the packet stages diagram;
 the character is then inherited along the actual subquotient maps. -/
 theorem contentTransform_selected_character_stages
     (h23 : Theorem23PacketStagesStatement (P₀))
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HCModule (P₀) V}
+    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (P₀) V}
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible) (hδ : (D₀).IsLowest X.compactAction δ)
     (hweight : (D₀).IsHighestWeight δ (ωμ))
@@ -128,7 +128,7 @@ theorem contentTransform_selected_character_stages
 character at the selected fine parameter plus the actual relative half-sum. -/
 theorem contentTransform_selected_character_shift
     (h23 : Theorem23PacketStagesStatement (P₀))
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HCModule (P₀) V}
+    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (P₀) V}
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible) (hδ : (D₀).IsLowest X.compactAction δ)
     (hweight : (D₀).IsHighestWeight δ (ωμ))
@@ -146,7 +146,7 @@ theorem contentTransform_selected_character_shift
 and transformed Levi characters, with the respective nilradical shifts. -/
 theorem contentTransform_selected_character_common_ambient
     (h23 : Theorem23PacketStagesStatement (P₀))
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HCModule (P₀) V}
+    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (P₀) V}
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible) (hδ : (D₀).IsLowest X.compactAction δ)
     (hweight : (D₀).IsHighestWeight δ (ωμ))

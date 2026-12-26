@@ -18,12 +18,12 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 private theorem submodule_compact_action
     {C L K : Type*} [CommRing C] [HopfAlgebra ℂ C]
     [LieRing L] [LieAlgebra ℂ L] [Group K]
-    {P : AlgebraicPair C L} (X : PairModule P)
+    {P : PairCoordinates C L} (X : GKModule P)
     (ε : K →* WithConv (C →ₐ[ℂ] ℂ))
     (hε : SeparatingPointFamily fun k => (ε k).ofConv)
     (N : Submodule (jointActionAlgebra ((pointRepresentation X.coaction).comp ε) X.action) X.V)
     (k : K) (n : N) :
-    atPoint (ε k).ofConv (jointActionSubmodulePairModule X ε hε N).coaction n =
+    atPoint (ε k).ofConv (jointActionSubmoduleGKModule X ε hε N).coaction n =
       algebraActionRepresentation
         (jointActionCompactHom ((pointRepresentation X.coaction).comp ε) X.action) N k n :=
   Subtype.ext (jointActionSubmodule_atPoint X ε hε N k n)
@@ -65,11 +65,11 @@ variable {A₀ A₁ A₂ G H g h : Type u}
   [TopologicalSpace H] [IsTopologicalGroup H] [T2Space H] [CompactSpace H]
   [MeasurableSpace H] [BorelSpace H] [BorelSpace (G × H)]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) (g × h)}
-  (Q₁ : AlgebraicPair (ℂ ⊗[ℝ] A₁) g) (Q₂ : AlgebraicPair (ℂ ⊗[ℝ] A₂) h)
-  (r₁ : AlgebraicPair.CompactRestriction P (leftProductPair (h := h) Q₁))
-  (r₂ : AlgebraicPair.CompactRestriction P (rightProductPair (g := g) Q₂))
-  (X : PairModule.{u} P)
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) (g × h)}
+  (Q₁ : PairCoordinates (ℂ ⊗[ℝ] A₁) g) (Q₂ : PairCoordinates (ℂ ⊗[ℝ] A₂) h)
+  (r₁ : PairCoordinates.CompactRestriction P (leftProductPair (h := h) Q₁))
+  (r₂ : PairCoordinates.CompactRestriction P (rightProductPair (g := g) Q₂))
+  (X : GKModule.{u} P)
 
 set_option maxHeartbeats 400000 in
 /-- The Harish-Chandra factorization in Corollary 10.2 for the specified
@@ -87,7 +87,7 @@ theorem product_harishChandra_tensor_decomposition
     (hc₁ : ∀ a, Continuous fun k => (ε₁ k).ofConv a)
     (h₁ : ∀ k, (ε₁ k).ofConv.comp r₁.coordinate.toAlgHom = (ε (k, 1)).ofConv)
     (h₂ : ∀ l, (ε₂ l).ofConv.comp r₂.coordinate.toAlgHom = (ε (1, l)).ofConv) :
-    ∃ (Y₁ : PairModule.{u} Q₁) (Y₂ : PairModule.{u} Q₂),
+    ∃ (Y₁ : GKModule.{u} Q₁) (Y₂ : GKModule.{u} Q₂),
       Y₁.IsHarishChandra ∧ Y₁.IsIrreducible ∧ Y₂.IsHarishChandra ∧ Y₂.IsIrreducible ∧
       ∃ E : Y₁.V ⊗[ℂ] Y₂.V ≃ₗ[ℂ] X.V,
         (∀ k l v w, E (atPoint (ε₁ k).ofConv Y₁.coaction v ⊗ₜ[ℂ]
@@ -103,17 +103,17 @@ theorem product_harishChandra_tensor_decomposition
     intro k
     apply LinearMap.ext
     intro m
-    change atPoint (ε₁ k).ofConv (PairModule.restrictCompact r₁ X).coaction m =
+    change atPoint (ε₁ k).ofConv (GKModule.restrictCompact r₁ X).coaction m =
       atPoint (ε (k, 1)).ofConv X.coaction m
-    rw [PairModule.restrictCompact_atPoint r₁ X, h₁]
+    rw [GKModule.restrictCompact_atPoint r₁ X, h₁]
   have he₂ : (pointRepresentation X₂.coaction).comp ε₂ = ρ.comp (MonoidHom.inr G H) := by
     apply MonoidHom.ext
     intro l
     apply LinearMap.ext
     intro m
-    change atPoint (ε₂ l).ofConv (PairModule.restrictCompact r₂ X).coaction m =
+    change atPoint (ε₂ l).ofConv (GKModule.restrictCompact r₂ X).coaction m =
       atPoint (ε (1, l)).ofConv X.coaction m
-    rw [PairModule.restrictCompact_atPoint r₂ X, h₂]
+    rw [GKModule.restrictCompact_atPoint r₂ X, h₂]
   dsimp only [ρ] at he₁ he₂
   have ha₁ k Y : atPoint (ε (k, 1)).ofConv P.adjoint (0, Y) = (0, Y) := by
     rw [← h₁ k]
@@ -152,7 +152,7 @@ theorem product_harishChandra_tensor_decomposition
     congrArg (fun π : Representation ℂ G X.V => π k m) he₁
   have hk₂ l (m : X.V) : κ₂ l • m = ρ (1, l) m :=
     congrArg (fun π : Representation ℂ H X.V => π l m) he₂
-  let Y₁ := jointActionSubmodulePairModule X₁ ε₁ hε₁ N
+  let Y₁ := jointActionSubmoduleGKModule X₁ ε₁ hε₁ N
   have hHC₁ : Y₁.IsHarishChandra :=
     jointActionSubmodule_isHarishChandra (A₀ := A₀) (A₁ := A₁) X₁ ε₁ hε₁ N X.coaction hadm ε hε hc
       hk₁ ((pointRepresentation σ.action).comp ε₂) (by simpa only [he₂] using hNσ)
@@ -161,7 +161,7 @@ theorem product_harishChandra_tensor_decomposition
   let d₁ : RationalRepresentation A₁ N := Y₁.coaction
   obtain ⟨v, hv, hHC₂, hI₂⟩ := exists_irreducible_harishChandra_multiplicityFactor
     (A := A) (V := N) (A₀ := A₀) (A₁ := A₁) (A₂ := A₂) X₂ ε₂ hε₂ d₁ ε₁ κ₁ hd₁ X.coaction hadm ε hε hc hk₁ hk₂
-  let Y₂ := multiplicityPairModule (A := A) (V := N) X₂ ε₂ hε₂ v hv
+  let Y₂ := multiplicityGKModule (A := A) (V := N) X₂ ε₂ hε₂ v hv
   let d₂ : RationalRepresentation A₂ (N →ₗ[A] X.V) := Y₂.coaction
   have hK (k : G) (l : H) (n : N) (f : N →ₗ[A] X.V) :
       E (atPoint (ε₁ k).ofConv d₁ n ⊗ₜ[ℂ] atPoint (ε₂ l).ofConv d₂ f) =
@@ -171,7 +171,7 @@ theorem product_harishChandra_tensor_decomposition
     change E (algebraActionRepresentation κ₁ N k n ⊗ₜ[ℂ]
       algebraActionRepresentation κ₂ (N →ₗ[A] X.V) l f) = ρ (k, l) (E (n ⊗ₜ[ℂ] f)) at ht
     exact (congrArg₂ (fun n f => E (n ⊗ₜ[ℂ] f)) (hd₁ k n)
-      (multiplicityPairModule_atPoint (A := A) (V := N) X₂ ε₂ hε₂ v hv l f)).trans ht
+      (multiplicityGKModule_atPoint (A := A) (V := N) X₂ ε₂ hε₂ v hv l f)).trans ht
   let α₁ : g →ₗ⁅ℂ⁆ Module.End ℂ N :=
     jointActionModuleLieHom ((pointRepresentation X₁.coaction).comp ε₁) X₁.action N
   let α₂ : h →ₗ⁅ℂ⁆ Module.End ℂ (N →ₗ[A] X.V) :=

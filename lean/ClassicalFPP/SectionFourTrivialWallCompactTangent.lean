@@ -69,7 +69,7 @@ matrix and of the intertwining map. -/
 theorem exists_wallExchange_compactFrame
     {G : Type} [Fintype G] [DecidableEq G] (lab : Fin n → G)
     (e : Fin r ⊕ I ≃ Fin n) (ε : Fin n → Bool) (y : Fin n → ℝ)
-    (V : PairModule (L y)) (τ : CompactType (compactSymplecticCoordinateAlgebra n))
+    (V : GKModule (L y)) (τ : CompactType (compactSymplecticCoordinateAlgebra n))
     (j : WithConv ((B y) →ₐ[ℂ] ℂ) →* matrixBlockPoints lab)
     (Q : Matrix.GeneralLinearGroup (Fin n) ℂ)
     (hQ : Q.val ∈ matrixBlockLie lab) (hQ' : (Q⁻¹).val ∈ matrixBlockLie lab)

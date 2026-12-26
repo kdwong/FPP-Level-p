@@ -223,7 +223,7 @@ include hax hline hs hrev in
 on the end stabilizer is the action of its residual symplectic quotient. -/
 theorem endWall_associated_coefficientAction (hp : sameGrades a)
     (aNorm : ℕ) (k : Fin R → ℕ) (hk : ∀ t, 0 < k t)
-    (H : PairModule (originalSymplecticCartanPair m).algebraicPair)
+    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates)
     (Y : endLineStabilizer i) (hY : endWallLie e ε ⟨Y.val,Y.property.1⟩ ∈ p a) :
     let Z := lemma47SplitInducingCoefficient f c hc hi aNorm k hk H
     Z.action (associatedProjection a hp ⟨endWallLie e ε ⟨Y.val,Y.property.1⟩,hY⟩) = Z.action (jR (endResidualLieHom i Y)) := by

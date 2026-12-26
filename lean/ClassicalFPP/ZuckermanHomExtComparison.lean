@@ -6,7 +6,7 @@ noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] zuckermanFunctor
@@ -14,12 +14,12 @@ attribute [local irreducible] zuckermanFunctor
 universe u
 
 variable {A B g : Type u} [CommRing A] [Bialgebra ℂ A] [CommRing B] [Bialgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair A g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hfull : Function.Surjective P.inclusion) (hred : RationalComodule.IsLinearlyReductive.{u} A)
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V] (V : PairModule.{u} Q)
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] (V : GKModule.{u} Q)
   (I : CategoryTheory.InjectiveResolution V)
   (J : ProjectiveResolution ((restrictCompactFunctor r).obj T)) (n : ℕ)
 
@@ -41,19 +41,19 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The actual projective-resolution multiplicity map and the counit cocycle
 represent the same Ext class, for every prescribed derived cocycle lift. -/
 theorem exists_zuckermanCompactHomIsoProjective_cocycles (f : T ⟶ ((RΓ) n).obj V) :
-    letI : EnoughInjectives (PairModule.{u} Q) := enoughInjectives hQ
-    letI : HasExt.{u} (PairModule.{u} Q) :=
-      @hasExt_of_enoughInjectives (PairModule.{u} Q) _ _
-        (inferInstanceAs (LocallySmall.{u} (PairModule.{u} Q))) _
+    letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
+    letI : HasExt.{u} (GKModule.{u} Q) :=
+      @hasExt_of_enoughInjectives (GKModule.{u} Q) _ _
+        (inferInstanceAs (LocallySmall.{u} (GKModule.{u} Q))) _
     ∀ (β : T ⟶ (K).cycles n), β ≫ (K).homologyπ n = f ≫ (res n).hom →
       ∃ (α : (N).cycles n) (θ : (H).cycles n),
         (proj n).hom f = (H).homologyπ n θ ∧
         (N).iCycles n α = (Res).map (β ≫ (K).iCycles n) ≫ (adj).counit.app (I.cocomplex.X n) ∧
         (p n).hom ((H).homologyπ n θ) = (i n).hom ((N).homologyπ n α) := by
-  letI : EnoughInjectives (PairModule.{u} Q) := enoughInjectives hQ
-  letI : HasExt.{u} (PairModule.{u} Q) :=
-    @hasExt_of_enoughInjectives (PairModule.{u} Q) _ _
-      (inferInstanceAs (LocallySmall.{u} (PairModule.{u} Q))) _
+  letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
+  letI : HasExt.{u} (GKModule.{u} Q) :=
+    @hasExt_of_enoughInjectives (GKModule.{u} Q) _ _
+      (inferInstanceAs (LocallySmall.{u} (GKModule.{u} Q))) _
   letI : Projective T := projective_of_full_compact hfull hred T
   intro β hβ
   obtain ⟨α, hα, hi⟩ := exists_zuckermanDerivedHomIso_cocycle r hP hQ T V I n f β hβ
@@ -73,10 +73,10 @@ set_option backward.isDefEq.respectTransparency false in
 admits a representative homotopic to its prescribed counit representative. -/
 theorem exists_zuckermanCompactHomIsoProjective_homotopy
     (f : T ⟶ ((RΓ) (n + 1)).obj V) :
-    letI : EnoughInjectives (PairModule.{u} Q) := enoughInjectives hQ
-    letI : HasExt.{u} (PairModule.{u} Q) :=
-      @hasExt_of_enoughInjectives (PairModule.{u} Q) _ _
-        (inferInstanceAs (LocallySmall.{u} (PairModule.{u} Q))) _
+    letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
+    letI : HasExt.{u} (GKModule.{u} Q) :=
+      @hasExt_of_enoughInjectives (GKModule.{u} Q) _ _
+        (inferInstanceAs (LocallySmall.{u} (GKModule.{u} Q))) _
     ∀ (β : T ⟶ (K).cycles (n + 1)),
       β ≫ (K).homologyπ (n + 1) = f ≫ (res (n + 1)).hom →
       ∃ (α : (N).cycles (n + 1)) (θ : (H).cycles (n + 1)),
@@ -90,11 +90,11 @@ theorem exists_zuckermanCompactHomIsoProjective_homotopy
               ((H).iCycles (n + 1) θ) hf)) ≫ I.ι'⟦(n + 1 : ℤ)⟧')
             (J.π' ≫ Cocycle.equivHomShift.symm (injectiveResolutionExtCocycle I (n + 1)
               ((N).iCycles (n + 1) α) hg))) := by
-  letI : EnoughInjectives (PairModule.{u} Q) := enoughInjectives hQ
-  letI : HasExt.{u} (PairModule.{u} Q) :=
-    @hasExt_of_enoughInjectives (PairModule.{u} Q) _ _
-      (inferInstanceAs (LocallySmall.{u} (PairModule.{u} Q))) _
-  letI := HasDerivedCategory.standard (PairModule.{u} Q)
+  letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
+  letI : HasExt.{u} (GKModule.{u} Q) :=
+    @hasExt_of_enoughInjectives (GKModule.{u} Q) _ _
+      (inferInstanceAs (LocallySmall.{u} (GKModule.{u} Q))) _
+  letI := HasDerivedCategory.standard (GKModule.{u} Q)
   intro β hβ
   obtain ⟨α, θ, hθ, hi, hc⟩ := exists_zuckermanCompactHomIsoProjective_cocycles r hP hQ hfull hred
     T V I J (n + 1) f β hβ
@@ -117,20 +117,20 @@ set_option backward.isDefEq.respectTransparency false in
 /-- In degree zero the actual projective multiplicity representative and
 the prescribed counit cocycle factor through the same original morphism. -/
 theorem exists_zuckermanCompactHomIsoProjective_zero (f : T ⟶ ((RΓ) 0).obj V) :
-    letI : EnoughInjectives (PairModule.{u} Q) := enoughInjectives hQ
-    letI : HasExt.{u} (PairModule.{u} Q) :=
-      @hasExt_of_enoughInjectives (PairModule.{u} Q) _ _
-        (inferInstanceAs (LocallySmall.{u} (PairModule.{u} Q))) _
+    letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
+    letI : HasExt.{u} (GKModule.{u} Q) :=
+      @hasExt_of_enoughInjectives (GKModule.{u} Q) _ _
+        (inferInstanceAs (LocallySmall.{u} (GKModule.{u} Q))) _
     ∀ (β : T ⟶ (K).cycles 0), β ≫ (K).homologyπ 0 = f ≫ (res 0).hom →
       ∃ (a : (Res).obj T ⟶ V) (θ : (H).cycles 0),
         (proj 0).hom f = (H).homologyπ 0 θ ∧
         (H).iCycles 0 θ = J.π.f 0 ≫ a ∧
         (Res).map (β ≫ (K).iCycles 0) ≫ (adj).counit.app (I.cocomplex.X 0) = a ≫ I.ι.f 0 := by
-  letI : EnoughInjectives (PairModule.{u} Q) := enoughInjectives hQ
-  letI : HasExt.{u} (PairModule.{u} Q) :=
-    @hasExt_of_enoughInjectives (PairModule.{u} Q) _ _
-      (inferInstanceAs (LocallySmall.{u} (PairModule.{u} Q))) _
-  letI := HasDerivedCategory.standard (PairModule.{u} Q)
+  letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
+  letI : HasExt.{u} (GKModule.{u} Q) :=
+    @hasExt_of_enoughInjectives (GKModule.{u} Q) _ _
+      (inferInstanceAs (LocallySmall.{u} (GKModule.{u} Q))) _
+  letI := HasDerivedCategory.standard (GKModule.{u} Q)
   intro β hβ
   obtain ⟨α, θ, hθ, hi, hc⟩ := exists_zuckermanCompactHomIsoProjective_cocycles r hP hQ hfull hred
     T V I J 0 f β hβ
@@ -150,4 +150,4 @@ theorem exists_zuckermanCompactHomIsoProjective_zero (f : T ⟶ ((RΓ) 0).obj V)
   have hab : b = a := (homExt_comparison_eq_iff_zero J I θ α b a hb.symm ha.symm).mp hc
   exact ⟨a, θ, hθ, hb.symm.trans (congrArg (J.π.f 0 ≫ ·) hab), hi.symm.trans ha.symm⟩
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

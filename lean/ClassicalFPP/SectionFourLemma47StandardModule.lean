@@ -48,48 +48,48 @@ local notation "L" => lemma47SplitLeviPair w
 local notation "B" => ℂ ⊗[ℝ] lemma47SplitCompactCoordinate w
 local notation "C" => ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra n
 local notation "K" => originalSymplecticCartanPair n
-local notation "M" => (originalSymplecticCartanPair m).algebraicPair
+local notation "M" => (originalSymplecticCartanPair m).pairCoordinates
 local notation "D" => lemma47SplitNormalizedData w
 
 local instance (r : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin r) ℝ) := isKilling_sp
 local instance : IsKilling ℂ G := isKilling_complexification
 
 /-- The discrete coefficient attached to an individual plane. -/
-abbrev lemma47SplitInducingPlane (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (i : Fin R) : PairModule (L) :=
+abbrev lemma47SplitInducingPlane (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (i : Fin R) : GKModule (L) :=
   lemma47SplitDiscretePlaneModule (@lemma47SplitBlockAxes R j b)
     e d hd he (.inl i) (Equiv.refl (Fin 2)) (k i) (hk i)
 
 /-- The coefficient of a line, with its prescribed parity. -/
-abbrev lemma47SplitInducingLine (A : ℕ) (i : Fin j ⊕ Fin b) : PairModule (L) :=
+abbrev lemma47SplitInducingLine (A : ℕ) (i : Fin j ⊕ Fin b) : GKModule (L) :=
   pairCharacterTwist
     (lemma47SplitLineParity (@lemma47SplitBlockAxes R j b) e d hd he (.inr i)
       (Sum.elim (fun _ ↦ A) (fun _ ↦ A - 1) i))
-    (PairModule.trivialCoefficients (L) (ModuleCat.of ℂ ℂ))
+    (GKModule.trivialCoefficients (L) (ModuleCat.of ℂ ℂ))
 
 /-- Without its continuous determinant parameters, the inducing
 coefficient is the tensor of the discrete planes, parity lines, and
 the residual module. -/
 def lemma47SplitInducingCoefficient (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : PairModule (M)) : PairModule (L) :=
+    (H : GKModule (M)) : GKModule (L) :=
   (List.ofFn (lemma47SplitInducingPlane e d hd he k hk)).foldr
-    PairModule.rationalTensorProduct
+    GKModule.rationalTensorProduct
     ((List.ofFn (fun i : Fin j ↦ lemma47SplitInducingLine e d hd he A (.inl i))).foldr
-      PairModule.rationalTensorProduct
+      GKModule.rationalTensorProduct
       ((List.ofFn (fun i : Fin b ↦ lemma47SplitInducingLine e d hd he A (.inr i))).foldr
-        PairModule.rationalTensorProduct
+        GKModule.rationalTensorProduct
         (lemma47SplitResidualModule (@lemma47SplitBlockAxes R j b) e d hd he (Equiv.refl (Fin m)) H)))
 
 /-- The actual normalized ordinary induction for the enlarged split
 flag, with all continuous determinant parameters. -/
 def lemma47SplitStandardModule (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : PairModule (M)) (t : Lemma47SplitBlock R j b → ℂ) : PairModule (K).algebraicPair :=
+    (H : GKModule (M)) (t : Lemma47SplitBlock R j b → ℂ) : GKModule (K).pairCoordinates :=
   ((D).parameterFunctor (lemma47SplitDeterminantParameters w d t) (K).preservesBracket).obj
     (lemma47SplitInducingCoefficient e d hd he A k hk H)
 
 /-- Frobenius reciprocity for the enlarged inducing coefficient with
 its prescribed plane, line, and residual factors. -/
 theorem lemma47SplitStandardModule_finrank (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : PairModule (M)) (t : Lemma47SplitBlock R j b → ℂ)
+    (H : GKModule (M)) (t : Lemma47SplitBlock R j b → ℂ)
     {V : Type} [AddCommGroup V] [Module ℂ V] (c : TauCeti.Comodule ℂ C V) :
     letI := c
     letI : TauCeti.Comodule ℂ B V :=

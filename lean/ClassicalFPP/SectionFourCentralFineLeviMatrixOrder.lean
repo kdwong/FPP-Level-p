@@ -230,7 +230,7 @@ Permuting the shifted row and undoing the Cartan change preserve the
 character on the entire original matrix enveloping centre. -/
 theorem centralFineLeviNativeMatrixFactor_character
     (J : OrdinaryInduction.SRV.InductionGeometry (G) O T)
-    (X : PairModule.{0} (Q).leviPair) (ψ : Module.Dual ℂ (G).cartan)
+    (X : GKModule.{0} (Q).leviPair) (ψ : Module.Dual ℂ (G).cartan)
     (π : Subalgebra.center ℂ (U (Q).l) →ₐ[ℂ] U (G).cartan)
     (hπ : ∀ z, z.val - TauCeti.UniversalEnvelopingAlgebra.map ℂ (jμ) (π z) ∈
       J.innerRadicalRightIdeal)

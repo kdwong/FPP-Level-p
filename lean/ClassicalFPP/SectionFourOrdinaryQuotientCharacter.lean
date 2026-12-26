@@ -39,14 +39,14 @@ theorem originalSymplectic_envelopingCenter_fixed (z : Center) :
 transfers the infinitesimal character to its actual target. -/
 theorem originalOrdinaryQuotient_hasInfinitesimalCharacter
     {B l : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing l] [LieAlgebra ℂ l]
-    {L : AlgebraicPair B l} (N : OrdinaryInduction.NormalizedData (P).algebraicPair L)
-    (τ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule.{0} L)
+    {L : PairCoordinates B l} (N : OrdinaryInduction.NormalizedData (P).pairCoordinates L)
+    (τ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
     {χ : Center →ₐ[ℂ] ℂ}
     (hχ : HasInfinitesimalCharacter (EnvelopingCoinduction.action N.parabolicData.parabolic
       (pairCharacterTwist τ (N.inflationFunctor.obj Z)).action) χ)
-    {X : PairModule.{0} (P).algebraicPair}
+    {X : GKModule.{0} (P).pairCoordinates}
     (q : (N.parameterFunctor τ (P).preservesBracket).obj Z ⟶ X)
-    (hq : Function.Surjective (PairModule.linearMap q)) :
+    (hq : Function.Surjective (GKModule.linearMap q)) :
     HasInfinitesimalCharacter X.action χ :=
   N.quotient_hasInfinitesimalCharacter τ (P).preservesBracket
     (originalSymplectic_envelopingCenter_fixed n) Z hχ q hq

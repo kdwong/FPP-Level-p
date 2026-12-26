@@ -6,14 +6,14 @@ noncomputable section
 open CategoryTheory
 open scoped TensorProduct
 
-namespace ClassicalFPP.AlgebraicPair.CompactRestriction
+namespace ClassicalFPP.PairCoordinates.CompactRestriction
 
 universe u
 
 variable {A B C g : Type u} [CommRing A] [Bialgebra ℂ A]
   [CommRing B] [Bialgebra ℂ B] [CommRing C] [Bialgebra ℂ C]
   [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair A g} {Q : AlgebraicPair B g} {R : AlgebraicPair C g}
+  {P : PairCoordinates A g} {Q : PairCoordinates B g} {R : PairCoordinates C g}
 
 /-- Composition of the actual compact restrictions at a fixed Lie algebra. -/
 def stages (r : CompactRestriction P Q) (s : CompactRestriction Q R) :
@@ -35,17 +35,17 @@ def stages (r : CompactRestriction P Q) (s : CompactRestriction Q R) :
     rw [TensorProduct.map_map]
     rfl
 
-end ClassicalFPP.AlgebraicPair.CompactRestriction
+end ClassicalFPP.PairCoordinates.CompactRestriction
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {A B C g : Type u} [CommRing A] [Bialgebra ℂ A]
   [CommRing B] [Bialgebra ℂ B] [CommRing C] [Bialgebra ℂ C]
   [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair A g} {Q : AlgebraicPair B g} {R : AlgebraicPair C g}
-  (r : AlgebraicPair.CompactRestriction P Q) (s : AlgebraicPair.CompactRestriction Q R)
+  {P : PairCoordinates A g} {Q : PairCoordinates B g} {R : PairCoordinates C g}
+  (r : PairCoordinates.CompactRestriction P Q) (s : PairCoordinates.CompactRestriction Q R)
 
 /-- Successive restrictions have the same Lie action and rational coaction
 as restriction along the composite compact-group map. -/
@@ -100,4 +100,4 @@ def zuckermanStages_rightDerived
       inv_hom_id := by
         rw [← NatTrans.rightDerived_comp, e.inv_hom_id, NatTrans.rightDerived_id] }
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

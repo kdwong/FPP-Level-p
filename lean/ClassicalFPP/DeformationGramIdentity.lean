@@ -1,6 +1,6 @@
 import Mathlib.Algebra.Polynomial.Module.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexEnvelopingAdjoint
+import ClassicalFPP.RetainedLieResults
 
 noncomputable section
 

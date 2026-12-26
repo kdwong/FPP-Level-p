@@ -58,7 +58,7 @@ theorem zeroSignPrincipal_matched_evaluated_action_detects
       (originalNativeCompactWeight (n + 1) (fun i ↦ (signDetectingWeight 0 k b i : ℂ))))
     (S : Set.powersetCard (Fin (n + 1)) k) (J : Finset (Fin (n + 1)))
     (i : Fin (n + 1)) (hi : i ∈ J) (hiS : i ∈ S.val) :
-    let Z : PairModule.{0} (zeroSignCartanPair (n + 1)) := centralSubsetSignModule S.val
+    let Z : GKModule.{0} (zeroSignCartanPair (n + 1)) := centralSubsetSignModule S.val
     let _ := δ.action
     ∃ d : RationalRepresentation A₀ M₀,
       (∃ F : letI := (P).adjoint; letI := d; letI := (W).noncompact.instComodule
@@ -148,7 +148,7 @@ theorem zeroSignPrincipal_evaluated_action_detects
       (originalNativeCompactWeight (n + 1) (fun i ↦ (signDetectingWeight 0 k b i : ℂ))))
     (S : Set.powersetCard (Fin (n + 1)) k) (J : Finset (Fin (n + 1)))
     (i : Fin (n + 1)) (hi : i ∈ J) (hiS : i ∈ S.val) :
-    let Z : PairModule.{0} (zeroSignCartanPair (n + 1)) := centralSubsetSignModule S.val
+    let Z : GKModule.{0} (zeroSignCartanPair (n + 1)) := centralSubsetSignModule S.val
     let _ := δ.action
     ∃ d : RationalRepresentation A₀ M₀,
       (∃ F : letI := (P).adjoint; letI := d; letI := (W).noncompact.instComodule

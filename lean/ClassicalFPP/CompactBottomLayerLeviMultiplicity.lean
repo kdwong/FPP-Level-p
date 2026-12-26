@@ -20,7 +20,7 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
 
 local notation "N" => Q.compactOppositeNilradical
 private abbrev nilradicalCoaction : TauCeti.Comodule ℂ B (N) := Q.compactOppositeRadicalCoaction hC hB
@@ -36,7 +36,7 @@ local instance bottomLeviTypeCoinvariantAddCommGroup : AddCommGroup (UQ) :=
 local instance bottomLeviRestrictedTypeFinite : FiniteDimensional ℂ (U).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
 
-variable (Z : PairModule.{u} Q.leviPair)
+variable (Z : GKModule.{u} Q.leviPair)
 local notation "VZ" => Q.compactOppositeLeviCoefficient hC hB Z
 
 /-- The actual compact determinant line tensored with the normalized Levi coefficient. -/
@@ -142,7 +142,7 @@ def compactBottomLayer_compactHomIsoLeviHom :
     letI := eM; letI := eO
     letI := cQ
     letI := Q.compactOppositeDeterminantLeviCoaction hC hB Z
-    ModuleCat.of ℂ (T ⟶ ((DB) Q.degree).obj (Q.oppositeInducedCompactSubmodule hC Z).asPairModule) ≅
+    ModuleCat.of ℂ (T ⟶ ((DB) Q.degree).obj (Q.oppositeInducedCompactSubmodule hC Z).asGKModule) ≅
       ModuleCat.of ℂ (Hom ℂ B (UQ) (Q.CompactOppositeDeterminantLeviSpace hC hB Z)) := by
   letI := eM
   letI := eO

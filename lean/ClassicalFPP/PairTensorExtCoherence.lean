@@ -7,16 +7,16 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 section Tensor
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g} (hB : AlgebraicPointsSeparate B)
+  {P : PairCoordinates B g} (hB : AlgebraicPointsSeparate B)
 
-local instance tensorRightExtLinear (T : PairModule.{u} P) : (tensorRight T hB).Linear ℂ where
+local instance tensorRightExtLinear (T : GKModule.{u} P) : (tensorRight T hB).Linear ℂ where
   map_smul := by
     intro X Y f c
     apply hom_ext
@@ -27,20 +27,20 @@ local instance tensorRightExtLinear (T : PairModule.{u} P) : (tensorRight T hB).
     rw [linearMap_smul, LinearMap.rTensor_tmul, LinearMap.rTensor_tmul,
       LinearMap.smul_apply, TensorProduct.smul_tmul']
 
-local instance tensorRightExtFiniteLimits (T : PairModule.{u} P) :
+local instance tensorRightExtFiniteLimits (T : GKModule.{u} P) :
     PreservesFiniteLimits (tensorRight T hB) :=
   Functor.preservesFiniteLimits_of_preservesHomology _
 
-local instance tensorRightExtFiniteColimits (T : PairModule.{u} P) :
+local instance tensorRightExtFiniteColimits (T : GKModule.{u} P) :
     PreservesFiniteColimits (tensorRight T hB) :=
   Functor.preservesFiniteColimits_of_preservesHomology _
 
-local instance tensorRightExtProjective (T : PairModule.{u} P) [FiniteDimensional ℂ T.V] :
+local instance tensorRightExtProjective (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] :
     (tensorRight T hB).PreservesProjectiveObjects :=
   tensorRight_preservesProjectiveObjects hB T
 
-variable [HasExt.{u} (PairModule.{u} P)] (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
-  (X Y : PairModule.{u} P) (n : ℕ)
+variable [HasExt.{u} (GKModule.{u} P)] (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+  (X Y : GKModule.{u} P) (n : ℕ)
 
 local notation "F" => tensorRight T hB
 local notation "G" => tensorRight (finiteDualModule hB T) hB
@@ -83,11 +83,11 @@ attribute [local instance] tensorRightExtLinear tensorRightExtFiniteLimits tenso
 section Restriction
 
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q) (hC : AlgebraicPointsSeparate C)
-  (hB : AlgebraicPointsSeparate B) (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
-  (X : PairModule.{u} P) [HasExt.{u} (PairModule.{u} Q)]
-  (Y : PairModule.{u} Q) (I : CategoryTheory.InjectiveResolution Y) (n : ℕ)
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q) (hC : AlgebraicPointsSeparate C)
+  (hB : AlgebraicPointsSeparate B) (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+  (X : GKModule.{u} P) [HasExt.{u} (GKModule.{u} Q)]
+  (Y : GKModule.{u} Q) (I : CategoryTheory.InjectiveResolution Y) (n : ℕ)
 
 local notation "T₀" => restrictCompact r T
 local notation "X₀" => restrictCompact r X
@@ -129,20 +129,20 @@ theorem zuckermanRestrictedTensorExtIso_canonical :
 
 end Restriction
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule
 
 namespace ClassicalFPP.LieCochain
 
-open PairModule
+open GKModule
 
 universe u
 
-attribute [local instance] PairModule.tensorRightExtLinear PairModule.tensorRightExtFiniteLimits
-  PairModule.tensorRightExtFiniteColimits
+attribute [local instance] GKModule.tensorRightExtLinear GKModule.tensorRightExtFiniteLimits
+  GKModule.tensorRightExtFiniteColimits
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -151,8 +151,8 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
     ∀ (d : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       TauCeti.Comodule.coactComponent (tangentFunctional B d) x = ⁅P.inclusion d, x⁆)
   (hQ : Function.Surjective Q.inclusion) (hred : IsLinearlyReductive.{u} B)
-  (T U : PairModule.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
-  [HasExt.{u} (PairModule.{u} P)]
+  (T U : GKModule.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
+  [HasExt.{u} (GKModule.{u} P)]
 
 local instance relativeTensorExtFinite : FiniteDimensional ℂ (tensorProduct T U hB).V :=
   inferInstanceAs (FiniteDimensional ℂ (T.V ⊗[ℂ] U.V))
@@ -164,7 +164,7 @@ set_option maxHeartbeats 800000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The tensor transposition for the standard relative resolution agrees
 with the Ext map induced by the tensor adjunction. -/
-theorem relativePairTensorExtIso_canonical (V : PairModule.{u} P) (n : ℕ) :
+theorem relativePairTensorExtIso_canonical (V : GKModule.{u} P) (n : ℕ) :
     (relativePairTensorExtIso H P Q hP hi hB hinc hder hQ hred T U V n).hom =
       extAdjunctionMap (R := ℂ) (tensorDualAdjunction hB U) T V n := by
   let J := relativePairProjectiveResolutionTensor H P Q hP hi hB hinc hder hQ hred T
@@ -180,7 +180,7 @@ set_option maxHeartbeats 800000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Precomposition on Ext is carried to the coefficient map given by the
 contragredient in the relative-cohomology comparison. -/
-theorem relativePairExtIsoCohomology_precomp (a : T ⟶ U) (V : PairModule.{u} P) (n : ℕ) :
+theorem relativePairExtIsoCohomology_precomp (a : T ⟶ U) (V : GKModule.{u} P) (n : ℕ) :
     extPrecomposition (R := ℂ) a V n ≫
         (relativePairExtIsoCohomology H P Q hP hi hB hinc hder hQ hred T V n).hom =
       (relativePairExtIsoCohomology H P Q hP hi hB hinc hder hQ hred U V n).hom ≫

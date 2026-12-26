@@ -12,7 +12,7 @@ namespace ClassicalFPP.FullHecke
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {C g : Type*} [CommRing C] [HopfAlgebra ℂ C] [LieRing g] [LieAlgebra ℂ g]
-  (P : AlgebraicPair C g) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (P : PairCoordinates C g) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ g
 local notation "C⋆" => WithConv (C →ₗ[ℂ] ℂ)

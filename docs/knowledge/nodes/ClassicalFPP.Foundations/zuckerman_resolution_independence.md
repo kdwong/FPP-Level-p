@@ -22,11 +22,11 @@ lean:
   - ClassicalFPP.ZuckermanHomotopy
   - ClassicalFPP.NormalizedInductionUnique
   declarations:
-  - ClassicalFPP.PairModule.InjectiveResolution.toCategorical
-  - ClassicalFPP.PairModule.Cochain.nonempty_iso_of_isCohomology
-  - ClassicalFPP.PairModule.zuckermanFunctor
-  - ClassicalFPP.PairModule.Cochain.isoMapZuckerman
-  - ClassicalFPP.PairModule.equiv_of_isDerivedZuckerman_of_iso
+  - ClassicalFPP.GKModule.InjectiveResolution.toCategorical
+  - ClassicalFPP.GKModule.Cochain.nonempty_iso_of_isCohomology
+  - ClassicalFPP.GKModule.zuckermanFunctor
+  - ClassicalFPP.GKModule.Cochain.isoMapZuckerman
+  - ClassicalFPP.GKModule.equiv_of_isDerivedZuckerman_of_iso
   - ClassicalFPP.ProperThetaStableParabolic.equiv_of_isCohomologicallyInduced
 verification:
   statement: accepted

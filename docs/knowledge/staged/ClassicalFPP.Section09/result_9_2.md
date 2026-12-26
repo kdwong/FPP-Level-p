@@ -32,6 +32,6 @@ generality:
 
 **Verification required.** Track the detecting compact type through induction and restriction with the relevant real or quaternionic character.
 
-**Direct dependencies.** [[node:classical_fpp.result_2_3|External theorem 2.3]], [[node:classical_fpp.result_9_1|Lemma 9.1]], [[node:classical_fpp.gltransfer|General linear transfer and tempered irreducibility]].
+**Direct dependencies.** [[node:classical_fpp.result_2_3|Theorem 2.3]], [[node:classical_fpp.result_9_1|Lemma 9.1]], [[node:classical_fpp.gltransfer|General linear transfer and tempered irreducibility]].
 
 [Paper, p. 31](../../../../paper/FPP_Classical_Revised.pdf#page=31) · [TeX source, line 1691](../../../../paper/FPP_Classical_Revised.tex#L1691).

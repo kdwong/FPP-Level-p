@@ -75,7 +75,7 @@ private theorem zeroPrincipal_parameter_real_on_diagonal
 Lie action. The two opposite real parameters therefore give precisely
 the adjoint trace in the mixed invariance identity. -/
 theorem zeroPrincipal_inducingDifferentials_mixed_trace
-    (Z : PairModule.{0} (zeroSignCartanPair n)) (ν : Module.Dual ℂ (Fin n → ℂ))
+    (Z : GKModule.{0} (zeroSignCartanPair n)) (ν : Module.Dual ℂ (Fin n → ℂ))
     (hν : ∀ i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).im = 0)
     (Y : p₀) (b : Z.V →ₗ⋆[ℂ] Z.V →ₗ[ℂ] ℂ) :
     let X : (N).induction.parabolicData.parabolic := zeroPrincipalRealParabolicTangent n Y

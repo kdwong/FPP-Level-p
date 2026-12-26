@@ -1,3 +1,4 @@
+import SharedGK.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneKnappSteinTransport
 import ClassicalFPP.SectionFourPlaneKnappSteinTransition
 
@@ -32,7 +33,7 @@ theorem planeKnappStein_original_transition_of_lowest_circle
     {D : Type*} [AddCommGroup D] [Module ℂ D]
     [LieRingModule planeLie D] [LieModule ℂ planeLie D]
     (ρ : Representation ℂ planeOriginalPlaneCompact D)
-    (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+    (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       planeOriginalPlaneCompact.subtype ρ
       ((planeUntwistedAction (D := D)).comp
         (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
@@ -56,7 +57,7 @@ theorem planeKnappStein_original_transition_of_lowest_circle
       LieModule.compLieHom W.constituent.toSubmodule (planeCompactDifferential τ hτ)
     let ρₘ := planeSignedFibreRepresentation ρ m
     let σ := planeUntwistedAction (D := D)
-    let hρₘ := planeSignedFibre_harishChandra ρ σ m h
+    let hρₘ := planeSignedFibre_compactCompatibility ρ σ m h
     let πₘ := planeOriginalSpecialOrthogonalInduction ρₘ
     ∃ (U : Set ℂ) (T : τ.IntertwiningMap πₘ)
       (j : (planeTargetRepresentation τ hτ
@@ -95,9 +96,9 @@ theorem planeKnappStein_original_transition_of_lowest_circle
   let ρₘ := planeSignedFibreRepresentation ρ m
   let π₀ₘ := planeOriginalSpecialOrthogonalInduction ρ₀ₘ
   let πₘ := planeOriginalSpecialOrthogonalInduction ρₘ
-  let h₀ₘ := planeSignedFibre_harishChandra ρ₀ σ₀ m
-    (planeDiscreteUntwistedHarishChandra k (by omega : 0 < k))
-  let hρₘ := planeSignedFibre_harishChandra ρ σ m h
+  let h₀ₘ := planeSignedFibre_compactCompatibility ρ₀ σ₀ m
+    (planeDiscreteUntwistedCompactCompatibility k (by omega : 0 < k))
+  let hρₘ := planeSignedFibre_compactCompatibility ρ σ m h
   obtain ⟨e₀, he₀⟩ := exists_planeDiscreteGroupLieEquiv_of_lowest_circle ρ h k hk hlow
   let a₀ : Representation.Equiv ρ₀ ρ :=
     Representation.Equiv.mk e₀.toLinearEquiv (by

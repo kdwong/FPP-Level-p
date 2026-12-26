@@ -115,7 +115,7 @@ theorem prescribedEndReflection_native :
 by the prescribed parity of the original trivial line. -/
 theorem prescribedEndReflection_coefficient (a : ℕ)
     (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : PairModule (originalSymplecticCartanPair m).algebraicPair) :
+    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates) :
     let Z := lemma47SplitInducingCoefficient e d hd he a k hk H
     ∀ v : Z.V, atPoint (prescribedEndReflection e d hd he q) Z.coaction v =
       (-1 : ℂ) ^ (a - 1) • v := by

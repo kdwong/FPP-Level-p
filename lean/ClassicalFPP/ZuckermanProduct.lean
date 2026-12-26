@@ -23,7 +23,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1500000
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 attribute [local implicit_reducible] inflate restrictCompact restrictLieFunctor
@@ -33,12 +33,12 @@ universe u
 
 variable {A B C g h : Type u} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℝ B]
   [CommRing C] [HopfAlgebra ℝ C] [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A) g} {Q : AlgebraicPair (ℂ ⊗[ℝ] B) g}
-  (T : AlgebraicPair (ℂ ⊗[ℝ] C) h) (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates (ℂ ⊗[ℝ] A) g} {Q : PairCoordinates (ℂ ⊗[ℝ] B) g}
+  (T : PairCoordinates (ℂ ⊗[ℝ] C) h) (r : PairCoordinates.CompactRestriction P Q)
 
-local notation "PP" => productAlgebraicPair P T
-local notation "QQ" => productAlgebraicPair Q T
-local notation "rr" => productAlgebraicPair_restrictFirst P T r
+local notation "PP" => productPairCoordinates P T
+local notation "QQ" => productPairCoordinates Q T
+local notation "rr" => productPairCoordinates_restrictFirst P T r
 
 private theorem evaluated_point_mul {D V : Type*} [CommRing D] [Bialgebra ℂ D]
     [AddCommGroup V] [Module ℂ V] (c : TauCeti.Comodule ℂ D V)
@@ -51,8 +51,8 @@ private theorem evaluated_point_mul {D V : Type*} [CommRing D] [Bialgebra ℂ D]
   exact LinearMap.congr_fun h v
 
 private theorem evaluated_point_action {D k : Type*} [CommRing D] [Bialgebra ℂ D]
-    [LieRing k] [LieAlgebra ℂ k] {S : AlgebraicPair D k}
-    (Y : PairModule S) (p : D →ₐ[ℂ] ℂ) (x : k) (v : Y.V) :
+    [LieRing k] [LieAlgebra ℂ k] {S : PairCoordinates D k}
+    (Y : GKModule S) (p : D →ₐ[ℂ] ℂ) (x : k) (v : Y.V) :
     atPoint p Y.coaction (Y.action x v) =
       Y.action (atPoint p S.adjoint x) (atPoint p Y.coaction v) := by
   let _ := Y.coaction
@@ -76,22 +76,22 @@ private abbrev productPoint (D C : Type u) [CommRing D] [HopfAlgebra ℝ D]
     (MonoidHom.id (productCoordinatePoints D)) (MonoidHom.id (productCoordinatePoints C))
 
 private abbrev firstAction {D : Type u} [CommRing D] [HopfAlgebra ℝ D]
-    {S : AlgebraicPair (ℂ ⊗[ℝ] D) g} (X : PairModule.{u} (productAlgebraicPair S T)) (a : productCoordinatePoints D) :=
+    {S : PairCoordinates (ℂ ⊗[ℝ] D) g} (X : GKModule.{u} (productPairCoordinates S T)) (a : productCoordinatePoints D) :=
   atPoint ((productPoint D C) (a, 1)).ofConv X.coaction
 
 private abbrev secondAction {D : Type u} [CommRing D] [HopfAlgebra ℝ D]
-    {S : AlgebraicPair (ℂ ⊗[ℝ] D) g} (X : PairModule.{u} (productAlgebraicPair S T)) (a : productCoordinatePoints C) :=
+    {S : PairCoordinates (ℂ ⊗[ℝ] D) g} (X : GKModule.{u} (productPairCoordinates S T)) (a : productCoordinatePoints C) :=
   atPoint ((productPoint D C) (1, a)).ofConv X.coaction
 
 private abbrev leftPart {D : Type u} [CommRing D] [HopfAlgebra ℝ D]
-    {S : AlgebraicPair (ℂ ⊗[ℝ] D) g} (X : PairModule.{u} (productAlgebraicPair S T)) :=
+    {S : PairCoordinates (ℂ ⊗[ℝ] D) g} (X : GKModule.{u} (productPairCoordinates S T)) :=
   @leftProductPairRestriction (ℂ ⊗[ℝ] (D ⊗[ℝ] C)) (ℂ ⊗[ℝ] D) g h
     inferInstance inferInstance inferInstance inferInstance
     inferInstance inferInstance inferInstance inferInstance
-    (productAlgebraicPair S T) S (productAlgebraicPair_leftRestriction S T) X
+    (productPairCoordinates S T) S (productPairCoordinates_leftRestriction S T) X
 
 private theorem leftPart_atPoint {D : Type u} [CommRing D] [HopfAlgebra ℝ D]
-    {S : AlgebraicPair (ℂ ⊗[ℝ] D) g} (X : PairModule.{u} (productAlgebraicPair S T)) (a : productCoordinatePoints D)
+    {S : PairCoordinates (ℂ ⊗[ℝ] D) g} (X : GKModule.{u} (productPairCoordinates S T)) (a : productCoordinatePoints D)
     (v : X.V) : atPoint a.ofConv (leftPart T X).coaction v = firstAction T X a v := by
   change atPoint (B := ℂ ⊗[ℝ] D) a.ofConv (corestrictRationalComodule
     (C := ℂ ⊗[ℝ] (D ⊗[ℝ] C)) (D := ℂ ⊗[ℝ] D)
@@ -110,7 +110,7 @@ private theorem restriction_point (a : productCoordinatePoints B) (b : productCo
   · rw [productPointHom_equiv, productPointEquiv_fst]
     change (((productPoint B C) (a, b)).ofConv.comp
       ((rr).coordinate.comp (productCoordinateInl A C)).toAlgHom) = _
-    rw [productAlgebraicPair_restrictFirst_coordinate, productCoordinateLift_inl]
+    rw [productPairCoordinates_restrictFirst_coordinate, productCoordinateLift_inl]
     change ((((productPoint B C) (a, b)).ofConv.comp (productCoordinateInl B C).toAlgHom).comp
       r.coordinate.toAlgHom) = _
     rw [productPointHom_comp_inl]
@@ -118,12 +118,12 @@ private theorem restriction_point (a : productCoordinatePoints B) (b : productCo
   · rw [productPointHom_equiv, productPointEquiv_snd]
     change ((productPoint B C) (a, b)).ofConv.comp
       ((rr).coordinate.comp (productCoordinateInr A C)).toAlgHom = _
-    rw [productAlgebraicPair_restrictFirst_coordinate, productCoordinateLift_inr, productPointHom_comp_inr]
+    rw [productPairCoordinates_restrictFirst_coordinate, productCoordinateLift_inr, productPointHom_comp_inr]
 
 private theorem atPoint_intertwinesRestriction
     {D D' k : Type u} [CommRing D] [Bialgebra ℂ D] [CommRing D'] [Bialgebra ℂ D']
-    [LieRing k] [LieAlgebra ℂ k] {S : AlgebraicPair D k} {S' : AlgebraicPair D' k}
-    {X : PairModule.{u} S} {Y : PairModule.{u} S'} (p : D →ₐ[ℂ] D')
+    [LieRing k] [LieAlgebra ℂ k] {S : PairCoordinates D k} {S' : PairCoordinates D' k}
+    {X : GKModule.{u} S} {Y : GKModule.{u} S'} (p : D →ₐ[ℂ] D')
     {f : X.V →ₗ[ℂ] Y.V}
     (hf : IntertwinesRestriction LieHom.id p.toLinearMap X Y f) (a : D' →ₐ[ℂ] ℂ) (v : X.V) :
     atPoint a Y.coaction (f v) = f (atPoint (a.comp p) X.coaction v) := by
@@ -132,8 +132,8 @@ private theorem atPoint_intertwinesRestriction
   rfl
 
 private theorem tensor_action_left {D : Type u} [CommRing D] [HopfAlgebra ℝ D]
-    {S : AlgebraicPair (ℂ ⊗[ℝ] D) g} (hD : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (D ⊗[ℝ] C)))
-    (M : PairModule.{u} S) (N : PairModule.{u} T) (x : g) (v : M.V ⊗[ℂ] N.V) :
+    {S : PairCoordinates (ℂ ⊗[ℝ] D) g} (hD : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (D ⊗[ℝ] C)))
+    (M : GKModule.{u} S) (N : GKModule.{u} T) (x : g) (v : M.V ⊗[ℂ] N.V) :
     (productPairTensor S T hD M N).action (x, 0) v = (M.action x).rTensor N.V v := by
   have he : (productPairTensor S T hD M N).action (x, 0) = (M.action x).rTensor N.V := by
     apply TensorProduct.ext'
@@ -147,8 +147,8 @@ private theorem tensor_action_left {D : Type u} [CommRing D] [HopfAlgebra ℝ D]
   exact LinearMap.congr_fun he v
 
 private theorem tensor_action_right {D : Type u} [CommRing D] [HopfAlgebra ℝ D]
-    {S : AlgebraicPair (ℂ ⊗[ℝ] D) g} (hD : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (D ⊗[ℝ] C)))
-    (M : PairModule.{u} S) (N : PairModule.{u} T) (x : h) (v : M.V ⊗[ℂ] N.V) :
+    {S : PairCoordinates (ℂ ⊗[ℝ] D) g} (hD : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (D ⊗[ℝ] C)))
+    (M : GKModule.{u} S) (N : GKModule.{u} T) (x : h) (v : M.V ⊗[ℂ] N.V) :
     (productPairTensor S T hD M N).action (0, x) v = (N.action x).lTensor M.V v := by
   have he : (productPairTensor S T hD M N).action (0, x) = (N.action x).lTensor M.V := by
     apply TensorProduct.ext'
@@ -162,8 +162,8 @@ private theorem tensor_action_right {D : Type u} [CommRing D] [HopfAlgebra ℝ D
   exact LinearMap.congr_fun he v
 
 private theorem tensor_atPoint_first {D : Type u} [CommRing D] [HopfAlgebra ℝ D]
-    {S : AlgebraicPair (ℂ ⊗[ℝ] D) g} (hD : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (D ⊗[ℝ] C)))
-    (M : PairModule.{u} S) (N : PairModule.{u} T) (a : productCoordinatePoints D) (v : M.V ⊗[ℂ] N.V) :
+    {S : PairCoordinates (ℂ ⊗[ℝ] D) g} (hD : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (D ⊗[ℝ] C)))
+    (M : GKModule.{u} S) (N : GKModule.{u} T) (a : productCoordinatePoints D) (v : M.V ⊗[ℂ] N.V) :
     firstAction T (productPairTensor S T hD M N) a v = (atPoint a.ofConv M.coaction).rTensor N.V v := by
   induction v using TensorProduct.induction_on with
   | zero => simp
@@ -173,8 +173,8 @@ private theorem tensor_atPoint_first {D : Type u} [CommRing D] [HopfAlgebra ℝ 
     simp [atPoint_convOne]
 
 private theorem tensor_atPoint_second {D : Type u} [CommRing D] [HopfAlgebra ℝ D]
-    {S : AlgebraicPair (ℂ ⊗[ℝ] D) g} (hD : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (D ⊗[ℝ] C)))
-    (M : PairModule.{u} S) (N : PairModule.{u} T) (a : productCoordinatePoints C) (v : M.V ⊗[ℂ] N.V) :
+    {S : PairCoordinates (ℂ ⊗[ℝ] D) g} (hD : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (D ⊗[ℝ] C)))
+    (M : GKModule.{u} S) (N : GKModule.{u} T) (a : productCoordinatePoints C) (v : M.V ⊗[ℂ] N.V) :
     secondAction T (productPairTensor S T hD M N) a v = (atPoint a.ofConv N.coaction).lTensor M.V v := by
   induction v using TensorProduct.induction_on with
   | zero => simp
@@ -194,7 +194,7 @@ private theorem tensorComponent_right {U V : Type u} [AddCommGroup U] [Module �
   simp only [LinearMap.lTensor_def, LinearMap.tensorComponent_map, LinearMap.id_apply]
 
 private theorem point_action_factor {D : Type u} [CommRing D] [HopfAlgebra ℝ D]
-    {S : AlgebraicPair (ℂ ⊗[ℝ] D) g} (X : PairModule.{u} (productAlgebraicPair S T))
+    {S : PairCoordinates (ℂ ⊗[ℝ] D) g} (X : GKModule.{u} (productPairCoordinates S T))
     (a : productCoordinatePoints D) (b : productCoordinatePoints C) (v : X.V) :
     atPoint ((productPoint D C) (a, b)).ofConv X.coaction v =
       firstAction T X a (secondAction T X b v) := by
@@ -212,7 +212,7 @@ private theorem point_action_factor {D : Type u} [CommRing D] [HopfAlgebra ℝ D
       ((productPoint D C) (a, 1)) ((productPoint D C) (1, b)) v)
 
 private theorem productIntertwinesRestriction_of_factors
-    {X : PairModule.{u} (PP)} {Y : PairModule.{u} (QQ)} (f : X.V →ₗ[ℂ] Y.V)
+    {X : GKModule.{u} (PP)} {Y : GKModule.{u} (QQ)} (f : X.V →ₗ[ℂ] Y.V)
     (hB : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (B ⊗[ℝ] C)))
     (hL : ∀ x v, f (X.action (x, 0) v) = Y.action (x, 0) (f v))
     (hR : ∀ x v, f (X.action (0, x) v) = Y.action (0, x) (f v))
@@ -246,7 +246,7 @@ private theorem productIntertwinesRestriction_of_factors
       point_action_factor T Y a b (f v), hK, hE]
 
 private theorem central_intertwines_of_contractions
-    (X : PairModule.{u} (PP)) (G : PairModule.{u} P) (N : PairModule.{u} T)
+    (X : GKModule.{u} (PP)) (G : GKModule.{u} P) (N : GKModule.{u} T)
     (F : X.V →ₗ[ℂ] G.V ⊗[ℂ] N.V)
     (hF : ∀ l : Module.Dual ℂ N.V, (leftPart T X).Intertwines G ((LinearMap.tensorComponent l).comp F)) :
     (∀ x v, F (X.action (x, 0) v) = (G.action x).rTensor N.V (F v)) ∧
@@ -265,13 +265,13 @@ private theorem central_intertwines_of_contractions
 
 private theorem contractions_of_central_intertwines
     {D : Type u} [CommRing D] [HopfAlgebra ℝ D]
-    {S : AlgebraicPair (ℂ ⊗[ℝ] D) g} (hD : AlgebraicPointsSeparate (ℂ ⊗[ℝ] D))
-    (X : PairModule.{u} (PP)) (G : PairModule.{u} S) (N : PairModule.{u} T)
+    {S : PairCoordinates (ℂ ⊗[ℝ] D) g} (hD : AlgebraicPointsSeparate (ℂ ⊗[ℝ] D))
+    (X : GKModule.{u} (PP)) (G : GKModule.{u} S) (N : GKModule.{u} T)
     (F : X.V →ₗ[ℂ] G.V ⊗[ℂ] N.V) (b : (ℂ ⊗[ℝ] A) →ₐ[ℂ] (ℂ ⊗[ℝ] D))
     (hL : ∀ x v, F (X.action (x, 0) v) = (G.action x).rTensor N.V (F v))
     (hK : ∀ (a : productCoordinatePoints D) v, F (firstAction T X (toConv (a.ofConv.comp b)) v) =
       (atPoint a.ofConv G.coaction).rTensor N.V (F v))
-    (hR : AlgebraicPair.CompactRestriction P S) (he : hR.coordinate.toAlgHom = b) :
+    (hR : PairCoordinates.CompactRestriction P S) (he : hR.coordinate.toAlgHom = b) :
     ∀ l : Module.Dual ℂ N.V, IntertwinesRestriction LieHom.id b.toLinearMap
       (leftPart T X) G ((LinearMap.tensorComponent l).comp F) := by
   intro l
@@ -292,7 +292,7 @@ private theorem contractions_of_central_intertwines
     rfl
 
 private theorem rightLie_intertwines_left (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A))
-    (X : PairModule.{u} (PP)) (y : h) :
+    (X : GKModule.{u} (PP)) (y : h) :
     (leftPart T X).Intertwines (leftPart T X) (X.action (0, y)) := by
   constructor
   · intro x v
@@ -316,7 +316,7 @@ private theorem rightLie_intertwines_left (hA : AlgebraicPointsSeparate (ℂ ⊗
       (evaluated_point_action X ((productPoint A C) (toConv a, 1)).ofConv ((0 : g), y) v).symm
 
 private theorem rightCompact_intertwines_left (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A))
-    (X : PairModule.{u} (PP)) (b : productCoordinatePoints C) :
+    (X : GKModule.{u} (PP)) (b : productCoordinatePoints C) :
     (leftPart T X).Intertwines (leftPart T X) (secondAction T X b) := by
   constructor
   · intro x v
@@ -352,8 +352,8 @@ private theorem rightCompact_intertwines_left (hA : AlgebraicPointsSeparate (ℂ
             ((productPoint A C) (toConv a, 1)) ((productPoint A C) (1, b)) v))
 
 private theorem exterior_intertwines_of_counit
-    (X : PairModule.{u} (PP)) (Y : PairModule.{u} Q)
-    (hP : EnvelopingCoaction.PreservesBracket P.adjoint) (N : PairModule.{u} T)
+    (X : GKModule.{u} (PP)) (Y : GKModule.{u} Q)
+    (hP : EnvelopingCoaction.PreservesBracket P.adjoint) (N : GKModule.{u} T)
     (F : X.V →ₗ[ℂ] (Y.zuckermanModule hP r.coordinate.toCoalgHom.toLinearMap).V ⊗[ℂ] N.V)
     (hF : ∀ l : Module.Dual ℂ N.V,
       (leftPart T X).Intertwines (Y.zuckermanModule hP r.coordinate.toCoalgHom.toLinearMap)
@@ -393,7 +393,7 @@ theorem isZuckerman_productPairTensor
     (hAc : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (A ⊗[ℝ] C)))
     (hBc : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (B ⊗[ℝ] C)))
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (Y : PairModule.{u} Q) (N : PairModule.{u} T) :
+    (Y : GKModule.{u} Q) (N : GKModule.{u} T) :
     IsZuckerman (rr).coordinate.toCoalgHom.toLinearMap
       (productPairTensor Q T hBc Y N)
       (productPairTensor P T hAc (Y.zuckermanModule hP r.coordinate.toCoalgHom.toLinearMap) N)
@@ -499,13 +499,13 @@ theorem isZuckerman_productPairTensor
           rw [hFe]
           exact hh)) v
     have hFX : X.Intertwines W F := by
-      have hh := productIntertwinesRestriction_of_factors T (AlgebraicPair.CompactRestriction.identity P)
+      have hh := productIntertwinesRestriction_of_factors T (PairCoordinates.CompactRestriction.identity P)
         (Y := W) F hAc
         (fun x v ↦ (hcentral.1 x v).trans (tensor_action_left T hAc G N x (F v)).symm)
         (fun x v ↦ (hright x v).trans (tensor_action_right T hAc G N x (F v)).symm)
         (fun a v ↦ (hcentral.2 a v).trans (tensor_atPoint_first T hAc G N a (F v)).symm)
         (fun a v ↦ (hcompact a v).trans (tensor_atPoint_second T hAc G N a (F v)).symm)
-      rwa [productAlgebraicPair_restrictFirst_identity_coordinate] at hh
+      rwa [productPairCoordinates_restrictFirst_identity_coordinate] at hh
     refine ⟨F, ⟨hFX, hFe⟩, ?_⟩
     intro F' hF'
     apply zuckermanTensorLift_unique (leftPart T X) Y hP r.coordinate.toCoalgHom.toLinearMap _ hF
@@ -514,7 +514,7 @@ theorem isZuckerman_productPairTensor
       (fun x v ↦ (hF'.1.1 (x, 0) v).trans (tensor_action_left T hAc G N x (F' v)))
       (fun a v ↦ (atPoint_intertwinesRestriction (AlgHom.id ℂ _) hF'.1
         ((productPoint A C) (a, 1)).ofConv v).symm.trans (tensor_atPoint_first T hAc G N a (F' v)))
-      (AlgebraicPair.CompactRestriction.identity P) rfl
+      (PairCoordinates.CompactRestriction.identity P) rfl
 
 /-- The degree-zero comparison is natural in the module for the first
 pair. It is the comparison over the original inducing counit. -/
@@ -523,12 +523,12 @@ def zuckermanProductIso
     (hAc : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (A ⊗[ℝ] C)))
     (hBc : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (B ⊗[ℝ] C)))
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (hPP : EnvelopingCoaction.PreservesBracket (PP).adjoint) (N : PairModule.{u} T) :
+    (hPP : EnvelopingCoaction.PreservesBracket (PP).adjoint) (N : GKModule.{u} T) :
     zuckermanFunctor.{u, u} hP r.coordinate.toCoalgHom.toLinearMap ⋙ productPairTensorRight P T hAc N ≅
       productPairTensorRight Q T hBc N ⋙
         zuckermanFunctor.{u, u} hPP (rr).coordinate.toCoalgHom.toLinearMap := by
-  let h (Y : PairModule.{u} Q) := isZuckerman_productPairTensor T r hA hB hAc hBc hP Y N
-  let k (Y : PairModule.{u} Q) := isZuckerman_zuckermanModule
+  let h (Y : GKModule.{u} Q) := isZuckerman_productPairTensor T r hA hB hAc hBc hP Y N
+  let k (Y : GKModule.{u} Q) := isZuckerman_zuckermanModule
     (productPairTensor Q T hBc Y N) hPP (rr).coordinate.toCoalgHom.toLinearMap
   refine NatIso.ofComponents (fun Y ↦ (h Y).iso (k Y)) ?_
   intro Y Y' f
@@ -566,14 +566,14 @@ def zuckermanDerivedProductIsoObj
     (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
     (hPP : EnvelopingCoaction.PreservesBracket (PP).adjoint)
     (hQQ : EnvelopingCoaction.PreservesBracket (QQ).adjoint)
-    (N : PairModule.{u} T)
+    (N : GKModule.{u} T)
     {D₀ C₀ : Type*} [Category* D₀] [Abelian D₀] [Category* C₀] [Abelian C₀]
-    (R : PairModule.{u} (PP) ⥤ D₀) (S : PairModule.{u} (QQ) ⥤ C₀) {Γ₀ : C₀ ⥤ D₀}
+    (R : GKModule.{u} (PP) ⥤ D₀) (S : GKModule.{u} (QQ) ⥤ C₀) {Γ₀ : C₀ ⥤ D₀}
     [R.Additive] [S.Additive] [Γ₀.Additive] [R.PreservesHomology] [S.PreservesHomology]
     [R.ReflectsIsomorphisms] [S.PreservesInjectiveObjects]
     [(productPairTensorRight Q T hBc N ⋙ S).PreservesInjectiveObjects]
     (ξ : zuckermanFunctor.{u, u} hPP (rr).coordinate.toCoalgHom.toLinearMap ⋙ R ≅ S ⋙ Γ₀)
-    (Y : PairModule.{u} Q) (n : ℕ) :
+    (Y : GKModule.{u} Q) (n : ℕ) :
     productPairTensor P T hAc ((zuckermanDerived hP hQ r.coordinate.toCoalgHom.toLinearMap n).obj Y) N ≅
       (zuckermanDerived hPP hQQ (rr).coordinate.toCoalgHom.toLinearMap n).obj
         (productPairTensor Q T hBc Y N) := by
@@ -584,13 +584,13 @@ def zuckermanDerivedProductIsoObj
     (InjectiveResolution.of Y) (InjectiveResolution.of (productPairTensor Q T hBc Y N))
     (zuckermanProductIso T r hA hB hAc hBc hP hPP N) ξ n
 
-private abbrev rightPart (X : PairModule.{u} (PP)) :=
+private abbrev rightPart (X : GKModule.{u} (PP)) :=
   @rightProductPairRestriction (ℂ ⊗[ℝ] (A ⊗[ℝ] C)) (ℂ ⊗[ℝ] C) g h
     inferInstance inferInstance inferInstance inferInstance
     inferInstance inferInstance inferInstance inferInstance
-    (PP) T (productAlgebraicPair_rightRestriction P T) X
+    (PP) T (productPairCoordinates_rightRestriction P T) X
 
-private theorem rightPart_atPoint (X : PairModule.{u} (PP)) (b : productCoordinatePoints C) (v : X.V) :
+private theorem rightPart_atPoint (X : GKModule.{u} (PP)) (b : productCoordinatePoints C) (v : X.V) :
     atPoint b.ofConv (rightPart T X).coaction v = secondAction T X b v := by
   change atPoint (B := ℂ ⊗[ℝ] C) b.ofConv (corestrictRationalComodule
     (C := ℂ ⊗[ℝ] (A ⊗[ℝ] C)) (D := ℂ ⊗[ℝ] C)
@@ -601,7 +601,7 @@ private theorem rightPart_atPoint (X : PairModule.{u} (PP)) (b : productCoordina
       (MonoidHom.id (productCoordinatePoints C)) b)
 
 private theorem rightPart_colinear_of_secondAction (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] C))
-    {X Y : PairModule.{u} (PP)} (f : X.V →ₗ[ℂ] Y.V)
+    {X Y : GKModule.{u} (PP)} (f : X.V →ₗ[ℂ] Y.V)
     (hf : ∀ b v, f (secondAction T X b v) = secondAction T Y b (f v)) :
     f.rTensor (ℂ ⊗[ℝ] C) ∘ₗ (rightPart T X).coact = (rightPart T Y).coact ∘ₗ f := by
   apply colinear_of_algebraicPoints (c := (rightPart T X).coaction)
@@ -611,12 +611,12 @@ private theorem rightPart_colinear_of_secondAction (hC : AlgebraicPointsSeparate
     ((hf (toConv b) v).trans (rightPart_atPoint T Y (toConv b) (f v)).symm)
 
 private theorem rightPart_colinear (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] C))
-    {X Y : PairModule.{u} (PP)} (f : X.V →ₗ[ℂ] Y.V) (hf : X.Intertwines Y f) :
+    {X Y : GKModule.{u} (PP)} (f : X.V →ₗ[ℂ] Y.V) (hf : X.Intertwines Y f) :
     f.rTensor (ℂ ⊗[ℝ] C) ∘ₗ (rightPart T X).coact = (rightPart T Y).coact ∘ₗ f := by
-  exact (restrictCompact_map (productAlgebraicPair_rightRestriction P T) hf).2.symm
+  exact (restrictCompact_map (productPairCoordinates_rightRestriction P T) hf).2.symm
 
 private theorem first_second_commute (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A))
-    (X : PairModule.{u} (PP)) (a : productCoordinatePoints A)
+    (X : GKModule.{u} (PP)) (a : productCoordinatePoints A)
     (b : productCoordinatePoints C) (v : X.V) :
     firstAction T X a (secondAction T X b v) =
       secondAction T X b (firstAction T X a v) := by
@@ -633,8 +633,8 @@ theorem isInjective_productPairTensor_of_finiteCompact
     (hAc : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (A ⊗[ℝ] C)))
     (integral : WithConv ((ℂ ⊗[ℝ] C) →ₗ[ℂ] ℂ))
     (hInt : CompactHecke.IsLeftIntegral integral) (hone : integral (1 : ℂ ⊗[ℝ] C) = 1)
-    (hT : Function.Surjective T.inclusion) (I : PairModule.{u} P) (hI : I.IsInjective)
-    (N : PairModule.{u} T) [FiniteDimensional ℂ N.V] :
+    (hT : Function.Surjective T.inclusion) (I : GKModule.{u} P) (hI : I.IsInjective)
+    (N : GKModule.{u} T) [FiniteDimensional ℂ N.V] :
     (productPairTensor P T hAc I N).IsInjective := by
   let W := productPairTensor P T hAc I N
   intro X Y i f hi hiinj hf
@@ -650,7 +650,7 @@ theorem isInjective_productPairTensor_of_finiteCompact
     (fun x v ↦ (hf.1 (x, 0) v).trans (tensor_action_left T hAc I N x (f v)))
     (fun a v ↦ (atPoint_intertwinesRestriction (AlgHom.id ℂ _) hf
       ((productPoint A C) (a, 1)).ofConv v).symm.trans (tensor_atPoint_first T hAc I N a (f v)))
-    (AlgebraicPair.CompactRestriction.identity P) rfl
+    (PairCoordinates.CompactRestriction.identity P) rfl
   have hfc' (l : Module.Dual ℂ N.V) :
       (leftPart T X).Intertwines I ((LinearMap.tensorComponent l).comp f) := hfc l
   obtain ⟨F, hFi, hF⟩ := exists_tensorExtension_of_finite
@@ -674,7 +674,7 @@ theorem isInjective_productPairTensor_of_finiteCompact
     · intro v
       exact (hFc.1 x v).trans (tensor_action_left T hAc I N x (F v)).symm
   have hK (a : productCoordinatePoints A) (v : Y.V) : F₀ (firstAction T Y a v) = firstAction T W a (F₀ v) := by
-    have commutes (Z : PairModule.{u} (PP)) (p : productCoordinatePoints C) (w : Z.V) :
+    have commutes (Z : GKModule.{u} (PP)) (p : productCoordinatePoints C) (w : Z.V) :
         atPoint p.ofConv (rightPart T Z).coaction (firstAction T Z a w) =
           firstAction T Z a (atPoint p.ofConv (rightPart T Z).coaction w) := by
       exact (rightPart_atPoint T Z p (firstAction T Z a w)).trans
@@ -687,9 +687,9 @@ theorem isInjective_productPairTensor_of_finiteCompact
     exact (congrArg F₀ (rightPart_atPoint T Y b v).symm).trans
       ((atPoint_natural b.ofConv F₀ hF₀ v).symm.trans
         (rightPart_atPoint T W b (F₀ v)))
-  have h := productIntertwinesRestriction_of_factors T (AlgebraicPair.CompactRestriction.identity P)
+  have h := productIntertwinesRestriction_of_factors T (PairCoordinates.CompactRestriction.identity P)
     (Y := W) F₀ hAc hL hright.1 hK hE
-  rw [productAlgebraicPair_restrictFirst_identity_coordinate] at h
+  rw [productPairCoordinates_restrictFirst_identity_coordinate] at h
   exact ⟨F₀, h, CompactHecke.averageLinearMap_extend c d (rightPart T X).coaction hC integral hone i f
     (rightPart_colinear T hC i hi) (rightPart_colinear T hC f hf) F hFi⟩
 
@@ -698,7 +698,7 @@ section CompactSummands
 local notation "K" => ℂ ⊗[ℝ] C
 local notation "J" => Quotient (CompactType.isomorphismSetoid C)
 
-private theorem atPoint_mem_isotypic (N : PairModule.{u} T) (τ : CompactType C)
+private theorem atPoint_mem_isotypic (N : GKModule.{u} T) (τ : CompactType C)
     (a : K →ₐ[ℂ] ℂ) {v : N.V} (hv : v ∈ τ.isotypic N.coaction) :
     atPoint a N.coaction v ∈ τ.isotypic N.coaction := by
   letI := N.coaction
@@ -711,7 +711,7 @@ private theorem atPoint_mem_isotypic (N : PairModule.{u} T) (τ : CompactType C)
   simpa only [S, CompactType.isotypicComodule_toSubmodule] using hs
 
 private def compactSummand (hC : AlgebraicPointsSeparate K) (hT : Function.Surjective T.inclusion)
-    (N : PairModule.{u} T) (τ : CompactType C) : N.StableSubmodule := by
+    (N : GKModule.{u} T) (τ : CompactType C) : N.StableSubmodule := by
   letI := N.coaction
   let U := subcomoduleOfAlgebraicPoints hC N.coaction (τ.isotypic N.coaction)
     (fun a v hv ↦ atPoint_mem_isotypic T N τ a hv)
@@ -728,9 +728,9 @@ private def compactSummand (hC : AlgebraicPointsSeparate K) (hT : Function.Surje
 
 private def compactSummandProjection (hC : AlgebraicPointsSeparate K)
     (hred : IsLinearlyReductive.{u} K) (hT : Function.Surjective T.inclusion)
-    (N : PairModule.{u} T) (i : J) : N ⟶ (compactSummand T hC hT N i.out).asPairModule := by
+    (N : GKModule.{u} T) (i : J) : N ⟶ (compactSummand T hC hT N i.out).asGKModule := by
   let U := compactSummand T hC hT N i.out
-  let p : N.V →ₗ[ℂ] U.asPairModule.V := CompactType.isotypicProjection hC hred N.coaction i
+  let p : N.V →ₗ[ℂ] U.asGKModule.V := CompactType.isotypicProjection hC hred N.coaction i
   apply ofMap p
   apply intertwines_of_full_compact (P := T) hT p
   apply colinear_of_algebraicPoints hC
@@ -738,19 +738,19 @@ private def compactSummandProjection (hC : AlgebraicPointsSeparate K)
   apply Subtype.ext
   have e := atPoint_natural a U.inclusion U.inclusion_intertwines.2.symm (p v)
   change U.inclusion (p (atPoint a N.coaction v)) =
-    U.inclusion (atPoint a U.asPairModule.coaction (p v))
+    U.inclusion (atPoint a U.asGKModule.coaction (p v))
   rw [← e]
   exact CompactType.isotypicProjection_of_preserving hC hred (atPoint a N.coaction)
     (fun i v hv ↦ atPoint_mem_isotypic T N i.out a hv) i v
 
-private theorem right_type_point (X : PairModule.{u} (PP)) (τ : CompactType C) (b : productCoordinatePoints C)
+private theorem right_type_point (X : GKModule.{u} (PP)) (τ : CompactType C) (b : productCoordinatePoints C)
     {v : X.V} (hv : v ∈ τ.isotypic (rightPart T X).coaction) :
     secondAction T X b v ∈ τ.isotypic (rightPart T X).coaction := by
   rw [← rightPart_atPoint T X b]
   exact atPoint_mem_isotypic T (rightPart T X) τ b.ofConv hv
 
 private theorem centralLie_preserves_right_type (hC : AlgebraicPointsSeparate K)
-    (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A)) (X : PairModule.{u} (PP))
+    (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A)) (X : GKModule.{u} (PP))
     (τ : CompactType C) (x : g) {v : X.V} (hv : v ∈ τ.isotypic (rightPart T X).coaction) :
     X.action (x, 0) v ∈ τ.isotypic (rightPart T X).coaction := by
   apply CompactType.map_mem_isotypic τ (X.action (x, 0)) _ hv
@@ -762,7 +762,7 @@ private theorem centralLie_preserves_right_type (hC : AlgebraicPointsSeparate K)
   exact he.symm
 
 private theorem centralPoint_preserves_right_type (hC : AlgebraicPointsSeparate K)
-    (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A)) (X : PairModule.{u} (PP))
+    (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A)) (X : GKModule.{u} (PP))
     (τ : CompactType C) (a : productCoordinatePoints A) {v : X.V} (hv : v ∈ τ.isotypic (rightPart T X).coaction) :
     firstAction T X a v ∈ τ.isotypic (rightPart T X).coaction := by
   apply CompactType.map_mem_isotypic τ (firstAction T X a) _ hv
@@ -773,7 +773,7 @@ private theorem centralPoint_preserves_right_type (hC : AlgebraicPointsSeparate 
 private theorem equality_on_rightType (hC : AlgebraicPointsSeparate K)
     (hred : IsLinearlyReductive.{u} K) (hT : Function.Surjective T.inclusion)
     (hAc : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (A ⊗[ℝ] C)))
-    (I : PairModule.{u} P) (N : PairModule.{u} T) (X : PairModule.{u} (PP))
+    (I : GKModule.{u} P) (N : GKModule.{u} T) (X : GKModule.{u} (PP))
     (f : X.V →ₗ[ℂ] I.V ⊗[ℂ] N.V)
     (hf : X.Intertwines (productPairTensor P T hAc I N) f) (i : J)
     (v : i.out.isotypic (rightPart T X).coaction) :
@@ -821,14 +821,14 @@ theorem isInjective_productPairTensor_of_admissibleCompact
     (hred : IsLinearlyReductive.{u} K)
     (integral : WithConv (K →ₗ[ℂ] ℂ))
     (hInt : CompactHecke.IsLeftIntegral integral) (hone : integral (1 : K) = 1)
-    (hT : Function.Surjective T.inclusion) (I : PairModule.{u} P) (hI : I.IsInjective)
-    (N : PairModule.{u} T) (hN : HasFiniteMultiplicities N.coaction) :
+    (hT : Function.Surjective T.inclusion) (I : GKModule.{u} P) (hI : I.IsInjective)
+    (N : GKModule.{u} T) (hN : HasFiniteMultiplicities N.coaction) :
     (productPairTensor P T hAc I N).IsInjective := by
   classical
   let W := productPairTensor P T hAc I N
   intro X Y j f hj hjinj hf
   let S (i : J) := compactSummand T hC hT N i.out
-  let N₀ (i : J) := (S i).asPairModule
+  let N₀ (i : J) := (S i).asGKModule
   let j₀ (i : J) : N₀ i ⟶ N := ofMap (S i).inclusion (S i).inclusion_intertwines
   let p₀ (i : J) := compactSummandProjection T hC hred hT N i
   let W₀ (i : J) := productPairTensor P T hAc I (N₀ i)
@@ -876,9 +876,9 @@ theorem isInjective_productPairTensor_of_admissibleCompact
   have hcol : H.rTensor K ∘ₗ (rightPart T Y).coact = (rightPart T W).coact ∘ₗ H := by
     exact rightPart_colinear_of_secondAction T hC H hE
   have hR := (intertwines_of_full_compact (P := T) (X := rightPart T Y) (Y := rightPart T W) hT H hcol).1
-  have hi := productIntertwinesRestriction_of_factors T (AlgebraicPair.CompactRestriction.identity P)
+  have hi := productIntertwinesRestriction_of_factors T (PairCoordinates.CompactRestriction.identity P)
     (Y := W) H hAc hL hR hK hE
-  rw [productAlgebraicPair_restrictFirst_identity_coordinate] at hi
+  rw [productPairCoordinates_restrictFirst_identity_coordinate] at hi
   refine ⟨H, hi, ?_⟩
   apply CompactType.linearMap_ext_isotypic hC hred (rightPart T X).coaction
   intro i v
@@ -897,7 +897,7 @@ end CompactSummands
 section RestrictExteriorLie
 
 variable {h₀ : Type u} [LieRing h₀] [LieAlgebra ℂ h₀]
-  (T₀ : AlgebraicPair (ℂ ⊗[ℝ] C) h₀) (j : h₀ →ₗ⁅ℂ⁆ h)
+  (T₀ : PairCoordinates (ℂ ⊗[ℝ] C) h₀) (j : h₀ →ₗ⁅ℂ⁆ h)
   (hi : j.comp T₀.inclusion = T.inclusion)
   (ha : (j.toLinearMap.rTensor (ℂ ⊗[ℝ] C)).comp T₀.adjoint.coact =
     T.adjoint.coact.comp j.toLinearMap)
@@ -907,7 +907,7 @@ local notation "jProd" => (LieHom.id : g →ₗ⁅ℂ⁆ g).prodMap j
 
 private theorem restrictExteriorLie_inclusion
     (hi : j.comp T₀.inclusion = T.inclusion) :
-    (jProd).comp (productAlgebraicPair P T₀).inclusion = (PP).inclusion := by
+    (jProd).comp (productPairCoordinates P T₀).inclusion = (PP).inclusion := by
   apply LieHom.ext
   intro D
   apply Prod.ext
@@ -921,13 +921,13 @@ private theorem restrictExteriorLie_adjoint
     (ha : (j.toLinearMap.rTensor (ℂ ⊗[ℝ] C)).comp T₀.adjoint.coact =
       T.adjoint.coact.comp j.toLinearMap)
     (hAc : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (A ⊗[ℝ] C))) :
-    ((jProd).toLinearMap.rTensor (ℂ ⊗[ℝ] (A ⊗[ℝ] C))).comp (productAlgebraicPair P T₀).adjoint.coact =
+    ((jProd).toLinearMap.rTensor (ℂ ⊗[ℝ] (A ⊗[ℝ] C))).comp (productPairCoordinates P T₀).adjoint.coact =
       (PP).adjoint.coact.comp (jProd).toLinearMap := by
-  apply colinear_of_algebraicPoints (c := (productAlgebraicPair P T₀).adjoint)
-    (d := (productAlgebraicPair P T).adjoint) hAc (jProd).toLinearMap
+  apply colinear_of_algebraicPoints (c := (productPairCoordinates P T₀).adjoint)
+    (d := (productPairCoordinates P T).adjoint) hAc (jProd).toLinearMap
   intro p x
-  change (jProd) (atPoint p (productAlgebraicPair P T₀).adjoint x) =
-    atPoint p (productAlgebraicPair P T).adjoint ((jProd) x)
+  change (jProd) (atPoint p (productPairCoordinates P T₀).adjoint x) =
+    atPoint p (productPairCoordinates P T).adjoint ((jProd) x)
   rw [product_adjoint_atPoint P T₀ p x,
     product_adjoint_atPoint P T p ((jProd) x)]
   apply Prod.ext
@@ -936,13 +936,13 @@ private theorem restrictExteriorLie_adjoint
       j.toLinearMap ha x.2).symm
 
 /-- Restrict only the exterior Lie action of a product pair. -/
-def restrictExteriorLie : PairModule.{u} (PP) ⥤ PairModule.{u} (productAlgebraicPair P T₀) :=
+def restrictExteriorLie : GKModule.{u} (PP) ⥤ GKModule.{u} (productPairCoordinates P T₀) :=
   restrictLieFunctor (jProd) (restrictExteriorLie_inclusion T T₀ j hi)
     (restrictExteriorLie_adjoint T T₀ j ha hAc)
 
 attribute [local implicit_reducible] restrictExteriorLie
 
-private def restrictExteriorLie_product_obj_iso (M : PairModule.{u} P) (N : PairModule.{u} T) :
+private def restrictExteriorLie_product_obj_iso (M : GKModule.{u} P) (N : GKModule.{u} T) :
     (restrictExteriorLie T T₀ j hi ha hAc).obj (productPairTensor P T hAc M N) ≅
       productPairTensor P T₀ hAc M ((restrictLieFunctor j hi ha).obj N) := by
   refine isoOfLinearEquiv (LinearEquiv.refl ℂ (M.V ⊗[ℂ] N.V)) ⟨?_, ?_⟩
@@ -977,7 +977,7 @@ theorem productPairTensorRight_restrictExteriorLie_preservesInjectiveObjects
     (hred : IsLinearlyReductive.{u} (ℂ ⊗[ℝ] C))
     (integral : WithConv ((ℂ ⊗[ℝ] C) →ₗ[ℂ] ℂ))
     (hInt : CompactHecke.IsLeftIntegral integral) (hone : integral (1 : ℂ ⊗[ℝ] C) = 1)
-    (hT₀ : Function.Surjective T₀.inclusion) (N : PairModule.{u} T)
+    (hT₀ : Function.Surjective T₀.inclusion) (N : GKModule.{u} T)
     (hN : HasFiniteMultiplicities N.coaction) :
     (productPairTensorRight P T hAc N ⋙ restrictExteriorLie T T₀ j hi ha hAc).PreservesInjectiveObjects := by
   constructor
@@ -1007,8 +1007,8 @@ def zuckermanDerivedProductCompactIsoObj
       LinearMap.tensorComponent (tangentFunctional _ D) ((PP).adjoint.coact x) = ⁅(PP).inclusion D, x⁆)
     (dq : ∀ (D : AlgebraicGroupLieAlgebra ℂ (ℂ ⊗[ℝ] (B ⊗[ℝ] C))) (x : g × h),
       LinearMap.tensorComponent (tangentFunctional _ D) ((QQ).adjoint.coact x) = ⁅(QQ).inclusion D, x⁆)
-    (N : PairModule.{u} T) (hN : HasFiniteMultiplicities N.coaction)
-    (Y : PairModule.{u} Q) (n : ℕ) :
+    (N : GKModule.{u} T) (hN : HasFiniteMultiplicities N.coaction)
+    (Y : GKModule.{u} Q) (n : ℕ) :
     productPairTensor P T hAc ((zuckermanDerived hP hQ r.coordinate.toCoalgHom.toLinearMap n).obj Y) N ≅
       (zuckermanDerived hPP hQQ (rr).coordinate.toCoalgHom.toLinearMap n).obj
         (productPairTensor Q T hBc Y N) := by
@@ -1021,13 +1021,13 @@ def zuckermanDerivedProductCompactIsoObj
     Prod.ext (congrArg (Prod.fst : g × h → g) he)
       (hj (congrArg (Prod.snd : g × h → h) he))
   let H := k.range
-  let P₀ := productAlgebraicPair P T₀
-  let Q₀ := productAlgebraicPair Q T₀
+  let P₀ := productPairCoordinates P T₀
+  let Q₀ := productPairCoordinates Q T₀
   let PH := RationalInduction.lieRangePair (A := ℂ ⊗[ℝ] (A ⊗[ℝ] C)) k hk P₀
   let QH := RationalInduction.lieRangePair (A := ℂ ⊗[ℝ] (B ⊗[ℝ] C)) k hk Q₀
   let s := RationalInduction.lieRangeCompactRestriction
     (A := ℂ ⊗[ℝ] (A ⊗[ℝ] C)) (B := ℂ ⊗[ℝ] (B ⊗[ℝ] C))
-    k hk (productAlgebraicPair_restrictFirst P T₀ r)
+    k hk (productPairCoordinates_restrictFirst P T₀ r)
   have iP := restrictExteriorLie_inclusion (P := P) T T₀ j hi
   have iQ := restrictExteriorLie_inclusion (P := Q) T T₀ j hi
   have aP := restrictExteriorLie_adjoint (P := P) T T₀ j ha hAc
@@ -1043,13 +1043,13 @@ def zuckermanDerivedProductCompactIsoObj
       let (_, goal) ← (← Lean.Elab.Tactic.getMainGoal).note name (Lean.mkApp comparison hypothesisTerm)
       Lean.Elab.Tactic.replaceMainGoal [goal]
     applyRangeProof `ihP
-      "RationalInduction.lieRangePair_inclusion (g := Prod g h) (h := Prod g h₀) (A := TensorProduct Real Complex (TensorProduct Real A C)) (P := productAlgebraicPair P T) (P₀ := P₀) k hk" `iP
+      "RationalInduction.lieRangePair_inclusion (g := Prod g h) (h := Prod g h₀) (A := TensorProduct Real Complex (TensorProduct Real A C)) (P := productPairCoordinates P T) (P₀ := P₀) k hk" `iP
     applyRangeProof `ihQ
-      "RationalInduction.lieRangePair_inclusion (g := Prod g h) (h := Prod g h₀) (A := TensorProduct Real Complex (TensorProduct Real B C)) (P := productAlgebraicPair Q T) (P₀ := Q₀) k hk" `iQ
+      "RationalInduction.lieRangePair_inclusion (g := Prod g h) (h := Prod g h₀) (A := TensorProduct Real Complex (TensorProduct Real B C)) (P := productPairCoordinates Q T) (P₀ := Q₀) k hk" `iQ
     applyRangeProof `ahP
-      "RationalInduction.lieRangePair_adjoint (g := Prod g h) (h := Prod g h₀) (A := TensorProduct Real Complex (TensorProduct Real A C)) (P := productAlgebraicPair P T) (P₀ := P₀) k hk" `aP
+      "RationalInduction.lieRangePair_adjoint (g := Prod g h) (h := Prod g h₀) (A := TensorProduct Real Complex (TensorProduct Real A C)) (P := productPairCoordinates P T) (P₀ := P₀) k hk" `aP
     applyRangeProof `ahQ
-      "RationalInduction.lieRangePair_adjoint (g := Prod g h) (h := Prod g h₀) (A := TensorProduct Real Complex (TensorProduct Real B C)) (P := productAlgebraicPair Q T) (P₀ := Q₀) k hk" `aQ
+      "RationalInduction.lieRangePair_adjoint (g := Prod g h) (h := Prod g h₀) (A := TensorProduct Real Complex (TensorProduct Real B C)) (P := productPairCoordinates Q T) (P₀ := Q₀) k hk" `aQ
   let R := restrictLieFunctor (P := PP) (Q := PH) H.incl ihP ahP
   let S := restrictLieFunctor (P := QQ) (Q := QH) H.incl ihQ ahQ
   have hPH : EnvelopingCoaction.PreservesBracket PH.adjoint :=
@@ -1076,7 +1076,7 @@ def zuckermanDerivedProductCompactIsoObj
       have hE := Functor.PreservesInjectiveObjects.injective_obj (F := E.inverse) hR
       run_tac Lean.Elab.Tactic.withMainContext do
         let prefixSyntax ← match Lean.Parser.runParserCategory (← Lean.getEnv) `term
-            "RationalInduction.restrictLieRangeObjIso (g := Prod g h) (h := Prod g h₀) (A := TensorProduct Real Complex (TensorProduct Real B C)) (P := productAlgebraicPair Q T) (P₀ := Q₀) k hk" with
+            "RationalInduction.restrictLieRangeObjIso (g := Prod g h) (h := Prod g h₀) (A := TensorProduct Real Complex (TensorProduct Real B C)) (P := productPairCoordinates Q T) (P₀ := Q₀) k hk" with
           | .ok stx => pure stx
           | .error message => throwError message
         let comparisonHead ← Lean.Elab.Tactic.elabTerm prefixSyntax none
@@ -1103,15 +1103,15 @@ variable {A B A' B' g g' : Type u}
   [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
   [CommRing A'] [HopfAlgebra ℂ A'] [CommRing B'] [HopfAlgebra ℂ B']
   [LieRing g] [LieAlgebra ℂ g] [LieRing g'] [LieAlgebra ℂ g']
-  {P : AlgebraicPair A g} {Q : AlgebraicPair B g}
-  {P' : AlgebraicPair A' g'} {Q' : AlgebraicPair B' g'}
+  {P : PairCoordinates A g} {Q : PairCoordinates B g}
+  {P' : PairCoordinates A' g'} {Q' : PairCoordinates B' g'}
 
 /-- Changing the coordinates of both pairs in a compact restriction
 square commutes with every right derived Zuckerman functor. -/
 def zuckermanDerivedIsoOfPairEquivalences
-    (r : AlgebraicPair.CompactRestriction P Q) (s : AlgebraicPair.CompactRestriction P' Q')
-    (F : PairModule.{u} P ≌ PairModule.{u} P')
-    (T : PairModule.{u} Q ≌ PairModule.{u} Q')
+    (r : PairCoordinates.CompactRestriction P Q) (s : PairCoordinates.CompactRestriction P' Q')
+    (F : GKModule.{u} P ≌ GKModule.{u} P')
+    (T : GKModule.{u} Q ≌ GKModule.{u} Q')
     (hr : F.functor ⋙ restrictCompactFunctor s ≅ restrictCompactFunctor r ⋙ T.functor)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
@@ -1128,7 +1128,7 @@ def zuckermanDerivedIsoOfPairEquivalences
   let L := restrictCompactFunctor r
   let L' := restrictCompactFunctor s
   let h : F.inverse ⋙ L ≅ L' ⋙ T.inverse := calc
-    F.inverse ⋙ L ≅ (F.inverse ⋙ L) ⋙ 𝟭 (PairModule Q) :=
+    F.inverse ⋙ L ≅ (F.inverse ⋙ L) ⋙ 𝟭 (GKModule Q) :=
       (Functor.rightUnitor (F.inverse ⋙ L)).symm
     _ ≅ (F.inverse ⋙ L) ⋙ (T.functor ⋙ T.inverse) :=
       Functor.isoWhiskerLeft (F.inverse ⋙ L) T.unitIso
@@ -1140,7 +1140,7 @@ def zuckermanDerivedIsoOfPairEquivalences
       Functor.isoWhiskerRight (Functor.isoWhiskerLeft F.inverse hr.symm) T.inverse
     _ ≅ ((F.inverse ⋙ F.functor) ⋙ L') ⋙ T.inverse :=
       Functor.isoWhiskerRight (Functor.associator F.inverse F.functor L').symm T.inverse
-    _ ≅ (𝟭 (PairModule P') ⋙ L') ⋙ T.inverse :=
+    _ ≅ (𝟭 (GKModule P') ⋙ L') ⋙ T.inverse :=
       Functor.isoWhiskerRight (Functor.isoWhiskerRight F.counitIso L') T.inverse
     _ ≅ L' ⋙ T.inverse := Functor.isoWhiskerRight (Functor.leftUnitor L') T.inverse
   let a := F.symm.toAdjunction.comp (restrictCompactZuckermanAdjunction r hP)
@@ -1149,4 +1149,4 @@ def zuckermanDerivedIsoOfPairEquivalences
 
 end CompactPairEquivalence
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

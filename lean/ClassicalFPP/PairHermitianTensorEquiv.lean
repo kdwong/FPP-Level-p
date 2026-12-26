@@ -5,11 +5,11 @@ noncomputable section
 open CategoryTheory WithConv ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
 
 instance conjugateFunctor_additive : (conjugateFunctor γ hB).Additive where
   map_add := by
@@ -26,8 +26,8 @@ instance conjugateFunctor_additive : (conjugateFunctor γ hB).Additive where
     simp only [linearMap_add, LinearMap.add_apply, map_add]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- Double conjugation is canonically the identity on algebraic pair modules. -/
-def conjugatePairDoubleIso (K : PairModule.{u} P) :
+/-- Double conjugation is canonically the identity on algebraic joint modules. -/
+def conjugatePairDoubleIso (K : GKModule.{u} P) :
     K ≅ conjugateModule (conjugateModule K γ hB) γ hB := by
   let c₁ := ConjugateSpace.of K.V
   let c₂ := ConjugateSpace.of (ConjugateSpace K.V)
@@ -58,11 +58,11 @@ def conjugatePairDoubleIso (K : PairModule.{u} P) :
       conjugateCoaction_atPoint γ.coordinate K.coaction hB (γ.coordinate.point q),
       γ.coordinate.point_involutive]
 
-theorem conjugatePairDoubleIso_hom_apply (K : PairModule.{u} P) (k : K.V) :
+theorem conjugatePairDoubleIso_hom_apply (K : GKModule.{u} P) (k : K.V) :
     linearMap (conjugatePairDoubleIso γ hB K).hom k =
       ConjugateSpace.of (ConjugateSpace K.V) (ConjugateSpace.of K.V k) := rfl
 
-variable (hP : EnvelopingCoaction.PreservesBracket P.adjoint) (K T X : PairModule.{u} P)
+variable (hP : EnvelopingCoaction.PreservesBracket P.adjoint) (K T X : GKModule.{u} P)
 local notation "Kb" => conjugateModule K γ hB
 local notation "eK" => ConjugateSpace.of K.V
 local notation "eKb" => ConjugateSpace.of (ConjugateSpace K.V)
@@ -105,7 +105,7 @@ theorem tensorHermitianTranspose_smul (c : ℂ) (f : tensorProduct K T hB ⟶ DX
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Tensor Hermitian transposition commutes with precomposition in the tensor factor. -/
-theorem tensorHermitianTranspose_precompose {K' : PairModule.{u} P} (a : K' ⟶ K)
+theorem tensorHermitianTranspose_precompose {K' : GKModule.{u} P} (a : K' ⟶ K)
     (f : tensorProduct K T hB ⟶ DX) :
     tensorHermitianTranspose γ hB hP K' T X ((tensorRight T hB).map a ≫ f) =
       (tensorRight X hB).map (conjugatePairMap γ hB a) ≫ tr f := by
@@ -126,7 +126,7 @@ theorem tensorHermitianTranspose_precompose {K' : PairModule.{u} P} (a : K' ⟶ 
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The full tensor Hermitian transpose is an additive equivalence, without
-finite-dimensional hypotheses on any of the three pair modules. -/
+finite-dimensional hypotheses on any of the three joint modules. -/
 def tensorHermitianTransposeAddEquiv :
     (tensorProduct K T hB ⟶ DX) ≃+ (tensorProduct (Kb) X hB ⟶ DT) where
   toFun := tr
@@ -156,4 +156,4 @@ def tensorHermitianTransposeAddEquiv :
     rw [tensorHermitianTranspose_evaluation, Complex.conj_conj]
   map_add' := tensorHermitianTranspose_add γ hB hP K T X
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

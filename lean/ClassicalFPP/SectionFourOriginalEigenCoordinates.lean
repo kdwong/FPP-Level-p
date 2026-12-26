@@ -17,21 +17,21 @@ variable (r : ℕ) (c : Fin r → ℝ)
 theorem mem_originalRotationLeviLie_matrix (Y : ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin r) ℝ) :
     Y ∈ originalRotationLeviLie r c ↔
       Commute ((weightedRotation c).map (algebraMap ℝ ℂ)) (symplecticComplexification Y).val := by
-  let e : Module.End ℂ (originalCompactLeviDefiningPairModule r c).V ≃ₐ[ℂ]
+  let e : Module.End ℂ (originalCompactLeviDefiningGKModule r c).V ≃ₐ[ℂ]
       Matrix (Fin r ⊕ Fin r) (Fin r ⊕ Fin r) ℂ := LinearMap.toMatrixAlgEquiv'
-  have he : e ⁅originalCompactRotation r c, (originalCompactLeviDefiningPairModule r c).action Y⁆ =
+  have he : e ⁅originalCompactRotation r c, (originalCompactLeviDefiningGKModule r c).action Y⁆ =
       (weightedRotation c).map (algebraMap ℝ ℂ) * (symplecticComplexification Y).val -
         (symplecticComplexification Y).val * (weightedRotation c).map (algebraMap ℝ ℂ) := by
     change e.toLieEquiv ⁅originalCompactRotation r c,
-      (originalCompactLeviDefiningPairModule r c).action Y⁆ = _
+      (originalCompactLeviDefiningGKModule r c).action Y⁆ = _
     rw [LieEquiv.map_lie]
-    change e (originalCompactRotation r c) * e ((originalCompactLeviDefiningPairModule r c).action Y) -
-      e ((originalCompactLeviDefiningPairModule r c).action Y) * e (originalCompactRotation r c) = _
+    change e (originalCompactRotation r c) * e ((originalCompactLeviDefiningGKModule r c).action Y) -
+      e ((originalCompactLeviDefiningGKModule r c).action Y) * e (originalCompactRotation r c) = _
     rw [show e (originalCompactRotation r c) = (weightedRotation c).map (algebraMap ℝ ℂ) from
       LinearMap.toMatrixAlgEquiv'_toLinAlgEquiv' _,
-      show e ((originalCompactLeviDefiningPairModule r c).action Y) =
-        (symplecticComplexification Y).val from originalCompactLeviDefiningPairModule_action r c Y]
-  change ⁅originalCompactRotation r c, (originalCompactLeviDefiningPairModule r c).action Y⁆ = 0 ↔ _
+      show e ((originalCompactLeviDefiningGKModule r c).action Y) =
+        (symplecticComplexification Y).val from originalCompactLeviDefiningGKModule_action r c Y]
+  change ⁅originalCompactRotation r c, (originalCompactLeviDefiningGKModule r c).action Y⁆ = 0 ↔ _
   constructor
   · intro h
     exact sub_eq_zero.mp (by rw [← he, h, map_zero])

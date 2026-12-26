@@ -1,3 +1,4 @@
+import ClassicalFPP.CompactTypeTransport
 import ClassicalFPP.SectionFourOriginalProductHighestAssembly
 import ClassicalFPP.SectionFourContentLeviProductCoordinates
 import ClassicalFPP.SectionFourReductiveProductWitness
@@ -89,23 +90,6 @@ universe u
 variable {A₀ A₁ A₂ : Type u}
   [CommRing A₀] [HopfAlgebra ℝ A₀] [CommRing A₁] [HopfAlgebra ℝ A₁]
   [CommRing A₂] [HopfAlgebra ℝ A₂]
-
-theorem corestrictRationalComodule_equiv_cancel
-    {B C V : Type*} [CommRing B] [HopfAlgebra ℂ B] [CommRing C] [HopfAlgebra ℂ C]
-    [AddCommGroup V] [Module ℂ V] (φ : B ≃ₐc[ℂ] C) (d : TauCeti.Comodule ℂ B V) :
-    corestrictRationalComodule φ.symm.toBialgHom.toCoalgHom
-      (corestrictRationalComodule φ.toBialgHom.toCoalgHom d) = d := by
-  apply TauCeti.Comodule.ext
-  ext v
-  change TensorProduct.map LinearMap.id φ.symm.toBialgHom.toCoalgHom.toLinearMap
-    (TensorProduct.map LinearMap.id φ.toBialgHom.toCoalgHom.toLinearMap (d.coact v)) = d.coact v
-  rw [TensorProduct.map_map]
-  have he : φ.symm.toBialgHom.toCoalgHom.toLinearMap.comp
-      φ.toBialgHom.toCoalgHom.toLinearMap = LinearMap.id := by
-    apply LinearMap.ext
-    intro a
-    exact φ.symm_apply_apply a
-  rw [he, LinearMap.id_comp, TensorProduct.map_id, LinearMap.id_apply]
 
 /-- Decomposition of the specified original compact type retains an
 actual tensor isomorphism over the original coordinate algebra. -/
@@ -464,5 +448,3 @@ theorem originalContentLocal_prescribed_spectator
 end ActualOriginal
 
 end ClassicalFPP.SectionFour
-
-

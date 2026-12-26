@@ -43,7 +43,7 @@ include e d hd he in
 constituent detects every nonzero displacement in the moving direction. -/
 theorem plateauTrivialLine_detects_prescribed_algebraic_standard
     (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) {E : Type} [AddCommGroup E] [Module ℂ E]
-    (H : HCModule (originalSymplecticCartanPair m) E) (hH : H.IsIrreducible)
+    (H : HarishChandraAction (originalSymplecticCartanPair m) E) (hH : H.IsIrreducible)
     (uH : E) (huH : uH ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
       originalCompactMatrixAction m H.compactAction X uH = (((m + 1 : ℕ) : ℂ) * X.trace) • uH)
@@ -57,7 +57,7 @@ theorem plateauTrivialLine_detects_prescribed_algebraic_standard
     (hcap : η 0 ≤ (m + 1 : ℕ))
     (S : Finset (Fin b)) (a : Fin b) (ha : a ∈ S) (t : J → ℂ) :
     let F := lemma47SplitInducingCoefficient (n := rank) (m := m) (R := R) (j := l) (b := b)
-      e d hd he (m + 1) k hk H.toPairModule
+      e d hd he (m + 1) k hk H.toGKModule
     let Y₀ := ((Std t).obj F)
     let c := lemma47SymmetricSquare rank
     letI := δ.action
@@ -81,7 +81,7 @@ theorem plateauTrivialLine_detects_prescribed_algebraic_standard
     e d hd he (m + 1) (Nat.succ_pos m)
     k hk H hH uH huH hscalar hlower δ η e₀ hη hδ t
   exact plateauTrivialLine_detects_varying_upper_action (r := r) (m := m) (R := R) (l := l) (b := b)
-    e d hd he k hk H.toPairModule
+    e d hd he k hk H.toGKModule
     δ η hδ hcap S a ha t hdim
 
 end ClassicalFPP.SectionFour

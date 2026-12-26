@@ -18,7 +18,7 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g} (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
 
@@ -30,9 +30,9 @@ local notation "rightAct" => restrictionRightLinear D hD hDfin S hS hSfin r hP h
 local notation "π" => action D hD hDfin hP
 local notation "π₀" => action S hS hSfin hQ
 local notation "e" => fun t ↦ j (1 ⊗ₜ[ℂ] CompactHecke.localUnit D hD t)
-variable (Y : PairModule.{u} P)
+variable (Y : GKModule.{u} P)
 
-local notation "Y₀" => PairModule.restrictCompact r Y
+local notation "Y₀" => GKModule.restrictCompact r Y
 
 local notation "L" => NonUnitalAlgHom.lmul ℂ ℋ
 local notation "H" => BalancedTensor.intertwiners L (π Y)

@@ -3,10 +3,9 @@ import ClassicalFPP.RationalIsotypicEvaluation
 import ClassicalFPP.RationalIsotypicExhaustion
 import ClassicalFPP.SeparatingPointRestriction
 
-set_option autoImplicit false
-set_option quotPrecheck false
-
 noncomputable section
+
+set_option Elab.async false
 
 open scoped Classical MonoidAlgebra TensorProduct
 open Representation
@@ -17,20 +16,16 @@ universe u
 
 open RationalComodule
 
-/-- Taking rational intertwiners from a finite-dimensional comodule preserves short exact
-sequences over a linearly reductive coordinate algebra. -/
-theorem compactMultiplicity_exact {A U : Type*} {X Y Z : Type u} [CommRing A] [Bialgebra ℂ A]
+/-- Rational intertwiners from a finite-dimensional comodule preserve
+exactness over a linearly reductive coordinate algebra. -/
+theorem compactMultiplicity_exact_at_middle {A U : Type*} {X Y Z : Type u} [CommRing A] [Bialgebra ℂ A]
     [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U] [TauCeti.Comodule ℂ A U]
     [AddCommGroup X] [Module ℂ X] [TauCeti.Comodule ℂ A X]
     [AddCommGroup Y] [Module ℂ Y] [TauCeti.Comodule ℂ A Y]
     [AddCommGroup Z] [Module ℂ Z] [TauCeti.Comodule ℂ A Z]
     (hA : IsLinearlyReductive.{u} A) (i : TauCeti.Comodule.Hom ℂ A X Y)
-    (q : TauCeti.Comodule.Hom ℂ A Y Z) (hi : Function.Injective i)
-    (h : Function.Exact i q) (hq : Function.Surjective q) :
-    Function.Injective (postcompose (U := U) i) ∧
-    Function.Exact (postcompose (U := U) i) (postcompose (U := U) q) ∧
-    Function.Surjective (postcompose (U := U) q) := by
-  refine ⟨postcompose_injective i hi, ?_, postcompose_surjective hA q hq⟩
+    (q : TauCeti.Comodule.Hom ℂ A Y Z) (h : Function.Exact i q) :
+    Function.Exact (postcompose (U := U) i) (postcompose (U := U) q) := by
   intro f
   constructor
   · intro hf
@@ -45,6 +40,22 @@ theorem compactMultiplicity_exact {A U : Type*} {X Y Z : Type u} [CommRing A] [B
     exact ⟨a, TauCeti.Comodule.Hom.ext fun u ↦ congrArg Subtype.val (DFunLike.congr_fun ha u)⟩
   · rintro ⟨g, rfl⟩
     exact TauCeti.Comodule.Hom.ext fun u ↦ (h _).mpr ⟨g u, rfl⟩
+
+/-- Taking rational intertwiners from a finite-dimensional comodule preserves short exact
+sequences over a linearly reductive coordinate algebra. -/
+theorem compactMultiplicity_exact {A U : Type*} {X Y Z : Type u} [CommRing A] [Bialgebra ℂ A]
+    [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U] [TauCeti.Comodule ℂ A U]
+    [AddCommGroup X] [Module ℂ X] [TauCeti.Comodule ℂ A X]
+    [AddCommGroup Y] [Module ℂ Y] [TauCeti.Comodule ℂ A Y]
+    [AddCommGroup Z] [Module ℂ Z] [TauCeti.Comodule ℂ A Z]
+    (hA : IsLinearlyReductive.{u} A) (i : TauCeti.Comodule.Hom ℂ A X Y)
+    (q : TauCeti.Comodule.Hom ℂ A Y Z) (hi : Function.Injective i)
+    (h : Function.Exact i q) (hq : Function.Surjective q) :
+    Function.Injective (postcompose (U := U) i) ∧
+    Function.Exact (postcompose (U := U) i) (postcompose (U := U) q) ∧
+    Function.Surjective (postcompose (U := U) q) :=
+  ⟨postcompose_injective i hi, compactMultiplicity_exact_at_middle hA i q h,
+    postcompose_surjective hA q hq⟩
 
 namespace CompactType
 
@@ -205,9 +216,7 @@ theorem map_mem_isotypic (τ : CompactType A₀) {c : RationalRepresentation A�
 
 /-- Assemble linear maps defined on the compact isotypic summands.
 The direct sum here is the algebraic direct sum. -/
-def assembleIsotypic
-    (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
-    (hred : IsLinearlyReductive.{u} (ℂ ⊗[ℝ] A₀))
+def assembleIsotypic (hA : AlgebraicPointsSeparate A) (hred : IsLinearlyReductive.{u} A)
     (c : RationalRepresentation A₀ V)
     (f : ∀ i : J, i.out.isotypic c →ₗ[ℂ] U) : V →ₗ[ℂ] U := by
   classical
@@ -216,9 +225,7 @@ def assembleIsotypic
   exact (DirectSum.toModule ℂ J U f).comp E.symm.toLinearMap
 
 @[simp]
-theorem assembleIsotypic_apply_coe
-    (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
-    (hred : IsLinearlyReductive.{u} (ℂ ⊗[ℝ] A₀))
+theorem assembleIsotypic_apply_coe (hA : AlgebraicPointsSeparate A) (hred : IsLinearlyReductive.{u} A)
     (c : RationalRepresentation A₀ V)
     (f : ∀ i : J, i.out.isotypic c →ₗ[ℂ] U) (i : J) (x : i.out.isotypic c) :
     assembleIsotypic hA hred c f x = f i x := by
@@ -228,13 +235,11 @@ theorem assembleIsotypic_apply_coe
   have e : E.symm (x : V) = DirectSum.lof ℂ J (fun i : J ↦ i.out.isotypic c) i x := by
     apply E.injective
     rw [LinearEquiv.apply_symm_apply]
-    exact (DirectSum.coeLinearMap_lof (fun k : J ↦ k.out.isotypic c) i x).symm
+    exact (DirectSum.coeLinearMap_lof (fun i : J ↦ i.out.isotypic c) i x).symm
   change (DirectSum.toModule ℂ J U f) (E.symm (x : V)) = _
   rw [e, DirectSum.toModule_lof]
 
-theorem linearMap_ext_isotypic
-    (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
-    (hred : IsLinearlyReductive.{u} (ℂ ⊗[ℝ] A₀))
+theorem linearMap_ext_isotypic (hA : AlgebraicPointsSeparate A) (hred : IsLinearlyReductive.{u} A)
     (c : RationalRepresentation A₀ V) {f g : V →ₗ[ℂ] U}
     (h : ∀ (i : J) (x : i.out.isotypic c), f x = g x) : f = g := by
   classical
@@ -252,18 +257,14 @@ theorem linearMap_ext_isotypic
 
 /-- The projection onto a full isotypic summand in the algebraic
 decomposition of the rational representation. -/
-def isotypicProjection
-    (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
-    (hred : IsLinearlyReductive.{u} (ℂ ⊗[ℝ] A₀))
+def isotypicProjection (hA : AlgebraicPointsSeparate A) (hred : IsLinearlyReductive.{u} A)
     (c : RationalRepresentation A₀ V) (i : J) : V →ₗ[ℂ] i.out.isotypic c := by
   classical
   let E := LinearEquiv.ofBijective (DirectSum.coeLinearMap (fun j : J ↦ j.out.isotypic c))
     (isotypic_isInternal hA hred c)
   exact (DirectSum.component ℂ J (fun j : J ↦ j.out.isotypic c) i).comp E.symm.toLinearMap
 
-theorem isotypicProjection_restrict
-    (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
-    (hred : IsLinearlyReductive.{u} (ℂ ⊗[ℝ] A₀))
+theorem isotypicProjection_restrict (hA : AlgebraicPointsSeparate A) (hred : IsLinearlyReductive.{u} A)
     (c : RationalRepresentation A₀ V)
     (i j : J) (x : j.out.isotypic c) :
     (isotypicProjection hA hred c i x : V) = if i = j then x else 0 := by
@@ -273,7 +274,7 @@ theorem isotypicProjection_restrict
   have e : E.symm (x : V) = DirectSum.lof ℂ J (fun j : J ↦ j.out.isotypic c) j x := by
     apply E.injective
     rw [LinearEquiv.apply_symm_apply]
-    exact (DirectSum.coeLinearMap_lof (fun k : J ↦ k.out.isotypic c) j x).symm
+    exact (DirectSum.coeLinearMap_lof (fun j : J ↦ j.out.isotypic c) j x).symm
   change ((DirectSum.component ℂ J (fun j : J ↦ j.out.isotypic c) i)
     (E.symm (x : V)) : V) = _
   rw [e]
@@ -283,21 +284,19 @@ theorem isotypicProjection_restrict
   · simp [DirectSum.component.of, hij, Ne.symm hij]
 
 /-- A map preserving each summand commutes with the canonical projections. -/
-theorem isotypicProjection_of_preserving
-    (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
-    (hred : IsLinearlyReductive.{u} (ℂ ⊗[ℝ] A₀))
+theorem isotypicProjection_of_preserving (hA : AlgebraicPointsSeparate A) (hred : IsLinearlyReductive.{u} A)
     {c : RationalRepresentation A₀ V}
     {d : RationalRepresentation A₀ W} (f : V →ₗ[ℂ] W)
     (hf : ∀ (j : J) (v : V), v ∈ j.out.isotypic c → f v ∈ j.out.isotypic d)
     (i : J) (v : V) :
     (isotypicProjection hA hred d i (f v) : W) = f (isotypicProjection hA hred c i v) := by
   classical
-  let p : V →ₗ[ℂ] V :=
-    LinearMap.comp (σ₁₂ := RingHom.id ℂ) (i.out.isotypic c).subtype
-      (isotypicProjection hA hred c i)
-  let q : W →ₗ[ℂ] W :=
-    LinearMap.comp (σ₁₂ := RingHom.id ℂ) (i.out.isotypic d).subtype
-      (isotypicProjection hA hred d i)
+  let pc : (i.out.isotypic c) →ₗ[ℂ] V := (i.out.isotypic c).subtype
+  let pd : (i.out.isotypic d) →ₗ[ℂ] W := (i.out.isotypic d).subtype
+  let ec : V →ₗ[ℂ] i.out.isotypic c := isotypicProjection hA hred c i
+  let ed : W →ₗ[ℂ] i.out.isotypic d := isotypicProjection hA hred d i
+  let p : V →ₗ[ℂ] V := pc.comp ec
+  let q : W →ₗ[ℂ] W := pd.comp ed
   have h : q.comp f = f.comp p := by
     apply linearMap_ext_isotypic hA hred c
     intro j x
@@ -308,9 +307,7 @@ theorem isotypicProjection_of_preserving
   exact LinearMap.congr_fun h v
 
 /-- An intertwiner commutes with the canonical isotypic projections. -/
-theorem isotypicProjection_natural
-    (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
-    (hred : IsLinearlyReductive.{u} (ℂ ⊗[ℝ] A₀))
+theorem isotypicProjection_natural (hA : AlgebraicPointsSeparate A) (hred : IsLinearlyReductive.{u} A)
     {c : RationalRepresentation A₀ V} {d : RationalRepresentation A₀ W}
     (f : V →ₗ[ℂ] W) (hf : f.rTensor A ∘ₗ c.coact = d.coact ∘ₗ f) (i : J) (v : V) :
     (isotypicProjection hA hred d i (f v) : W) = f (isotypicProjection hA hred c i v) :=

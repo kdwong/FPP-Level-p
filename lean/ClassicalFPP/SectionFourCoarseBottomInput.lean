@@ -43,7 +43,7 @@ theorem coarseContentBottomCartan_contains :
 
 /-- The supplied Theorem 2.3 applies directly to the merged unitary Levi. -/
 def coarseContentBottomLayerInput {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HCModule (P) V) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
+    (X : HarishChandraAction (P) V) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible) (hlow : (D).IsLowest X.compactAction δ)
     (hδ : (D).IsHighestWeight δ (ω (fun i ↦ (μ i : ℂ)))) : BottomLayerInput (C) X where
   lowestType := δ

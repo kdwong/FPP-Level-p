@@ -29,7 +29,7 @@ local notation "A" => compactLeviCoordinateAlgebra p (c₁)
 local notation "B" => compactLeviCoordinateAlgebra q (c₂)
 local notation "U" => ℂ ⊗[ℝ] (A ⊗[ℝ] B)
 local notation "P" => originalGradedLeviPair n c
-local notation "Pprod" => productAlgebraicPair (originalGradedLeviPair p (c₁))
+local notation "Pprod" => productPairCoordinates (originalGradedLeviPair p (c₁))
   (originalGradedLeviPair q (c₂))
 local notation "Γ" => originalGradedLeviPairConjugation n c
 local notation "Γ₁" => originalGradedLeviPairConjugation p (c₁)
@@ -96,7 +96,7 @@ set_option maxHeartbeats 800000 in
 /-- The actual product identification retains every value of the
 original invariant Hermitian form. -/
 theorem exists_originalGradedLeviProductForm
-    (X : PairModule.{0} (P)) (H : X.InvariantHermitianForm (Γ)) :
+    (X : GKModule.{0} (P)) (H : X.InvariantHermitianForm (Γ)) :
     ∃ K : (originalGradedLeviProductModule c e hsep X).InvariantHermitianForm
         (originalGradedLeviProductConjugation c e hsep habs), K.toForm = H.toForm := by
   simpa only [originalGradedLeviProductModule, originalGradedLeviProductConjugation] using

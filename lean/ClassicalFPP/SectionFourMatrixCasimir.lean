@@ -1,5 +1,5 @@
 import ClassicalFPP.SectionFourMatrixBorel
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAMatrixCasimirCentral
+import ClassicalFPP.RetainedTypeAMatrixCasimirCentral
 import TauCeti.Algebra.Lie.UniversalEnveloping.Module
 
 noncomputable section

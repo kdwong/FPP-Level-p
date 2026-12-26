@@ -129,7 +129,7 @@ def centralOriginalInductionGeometry :
       (corestrictRationalComodule
         (((centralOriginalCommonOrdinaryComplexRestriction s hs μ).comp
           (centralOriginalOrdinaryComplexRestriction s hs)).toCoalgHom)
-        (P).algebraicPair.adjoint).coact.comp (G).cartan.incl.toLinearMap
+        (P).pairCoordinates.adjoint).coact.comp (G).cartan.incl.toLinearMap
     rw [centralOriginalCommonOrdinaryComplex_comp]
     exact centralOriginalCommonCartanPair_original_adjoint s hs μ hlen hform
 

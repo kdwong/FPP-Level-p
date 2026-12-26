@@ -35,7 +35,7 @@ local notation "L" => lemma47SplitLeviPair (n := n) d
 local notation "N" => lemma47SplitNormalizedData (n := n) d
 local notation:max "χ" t:arg => (lemma47SplitDeterminantParameters (n := n) d l t)
 
-variable (Z : PairModule.{0} (lemma47SplitLeviPair (n := n) d)) (b : Z.V →ₗ⋆[ℂ] Z.V →ₗ[ℂ] ℂ)
+variable (Z : GKModule.{0} (lemma47SplitLeviPair (n := n) d)) (b : Z.V →ₗ⋆[ℂ] Z.V →ₗ[ℂ] ℂ)
 
 local notation:max "rT" Y:arg => lemma47SplitRealParabolicTangent d Y
 
@@ -50,7 +50,7 @@ theorem splitParameterEvaluation_mixedTrace
       b (Z.action ((N).parabolicData.projection (rT Y)) x) y +
         b x (Z.action ((N).parabolicData.projection (rT Y)) y) = 0)
     (Y : q) :
-    HasNormalizedMixedTrace («P» := (P).algebraicPair) («L» := L)
+    HasNormalizedMixedTrace («P» := (P).pairCoordinates) («L» := L)
       (N) (P).preservesBracket Z (χ (-t)) (χ t) b (rT Y)
       (LinearMap.trace ℝ q (LieAlgebra.ad ℝ q Y)) := by
   let Y₀ := rT Y
@@ -64,7 +64,7 @@ theorem splitParameterEvaluation_mixedTrace
   have hskew₀ (x y : Z.V) :
       b (Z.action ((N).parabolicData.projection Y₀) x) y +
         b x (Z.action ((N).parabolicData.projection Y₀) y) = 0 := hskew Y x y
-  refine normalizedEvaluation_mixed_trace («P» := (P).algebraicPair) («L» := L)
+  refine normalizedEvaluation_mixed_trace («P» := (P).pairCoordinates) («L» := L)
     (N) (P).preservesBracket Z (χ (-t)) (χ t) b Y₀ T c hc hDensity hneg rfl ?_
   exact hskew₀
 

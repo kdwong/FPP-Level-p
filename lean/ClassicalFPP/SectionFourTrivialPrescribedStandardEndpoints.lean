@@ -52,7 +52,7 @@ local notation:max "Refines" frame:arg grades:arg lines:arg =>
 include hg hi in
 theorem prescribedComplementaryStandardModule_original
     (s : ComplementaryWallSequence (originalFlag e g) (movingAxes e S))
-    (href : Refines e g S) (Z : PairModule.{0} (L (originalFlag e g)))
+    (href : Refines e g S) (Z : GKModule.{0} (L (originalFlag e g)))
     (t : J → ℂ) (v : ℂ) :
     prescribedComplementaryStandardModule e g hg hi S s href Z t v none =
     ((lemma47SplitNormalizedData (originalFlag e g)).parameterFunctor

@@ -53,7 +53,7 @@ variable
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g) v)
-    (Z : PairModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)))
+    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)))
 
 variable (k : Fin ((complementaryWallTimes (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)
     (S.map (plateauTrivialLineAxis e))).card)) (target : Bool)

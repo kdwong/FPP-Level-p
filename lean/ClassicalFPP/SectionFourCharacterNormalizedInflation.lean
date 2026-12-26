@@ -13,7 +13,7 @@ universe u
 
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
   {C : UnitaryMatrixCoordinates F} {d : UnitaryBlockDatum p q}
   {B D : Type u} [CommRing B] [HopfAlgebra ℂ B] [CommRing D] [HopfAlgebra ℂ D]
 
@@ -25,7 +25,7 @@ theorem unitaryNormalizedInflation_characterTwist
     (χ : PairCharacter Q.leviPair) (ψ : PairCharacter Q.parabolicPair)
     (hvalue : (χ.value : B) = (ψ.value : B))
     (hdifferential : ∀ X : Q.parabolic, χ.differential (Q.projection X) = ψ.differential X)
-    (Z : PairModule.{u} Q.leviPair) (W : PairModule.{u} Q.parabolicPair)
+    (Z : GKModule.{u} Q.leviPair) (W : GKModule.{u} Q.parabolicPair)
     (hW : Q.IsNormalizedInflation Z W) :
     Q.IsNormalizedInflation (pairCharacterTwist χ Z) (pairCharacterTwist ψ W) := by
   obtain ⟨e, ha, he⟩ := hW

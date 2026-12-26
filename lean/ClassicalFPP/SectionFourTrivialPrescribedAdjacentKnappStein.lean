@@ -24,8 +24,8 @@ private local instance (n : ℕ) :
 private def HasNormalizedRestriction
     {B C g l : Type} [CommRing B] [HopfAlgebra ℂ B] [CommRing C] [HopfAlgebra ℂ C]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : AlgebraicPair B g} {Q : AlgebraicPair C l}
-    (X Y : PairModule.{0} P) (U V : PairModule.{0} Q)
+    {P : PairCoordinates B g} {Q : PairCoordinates C l}
+    (X Y : GKModule.{0} P) (U V : GKModule.{0} Q)
     (A : X ⟶ Y) (R : X.V →ₗ[ℂ] U.V) (S : Y.V →ₗ[ℂ] V.V) (N : (U ⟶ V) → Prop) : Prop :=
   ∃ T : U ⟶ V, RestrictsToOperator X Y U V A T R S ∧ N T
 
@@ -71,7 +71,7 @@ def PrescribedAdjacentKnappStein
           (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d) z)
-    (Z : PairModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d)))
+    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d)))
     (F : AlgebraicKnappSteinFamily
       (fun v : Ray ↦ prescribedComplementaryStandardModule e d hd he S s href Z t (v.val : ℂ)))
     (hreg : ∀ (v : Ray) (i j : Fin (N + 1)), i ≤ j → F.regular v (sidx i) (sidx j)) : Prop :=

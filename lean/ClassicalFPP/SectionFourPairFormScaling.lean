@@ -6,8 +6,8 @@ open scoped TensorProduct ComplexConjugate
 namespace ClassicalFPP.SectionFour
 
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair B g}
-  {X : PairModule P} {γ : PairConjugation P}
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
+  {X : GKModule P} {γ : PairConjugation P}
 
 /-- Real rescaling preserves the invariant Hermitian form. -/
 def pairFormRealScale (H : X.InvariantHermitianForm γ) (r : ℝ) :

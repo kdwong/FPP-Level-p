@@ -29,14 +29,14 @@ section AmbientTransport
 variable {A B g l E : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
     [AddCommGroup E] [Module ℂ E]
-    {P : AlgebraicPair A g} {Q : AlgebraicPair B l}
+    {P : PairCoordinates A g} {Q : PairCoordinates B l}
 
-def transportAmbientEvaluation {X X' : PairModule P}
+def transportAmbientEvaluation {X X' : GKModule P}
     (h : X = X') (ε : X'.V →ₗ[ℂ] E) : X.V →ₗ[ℂ] E :=
   h.symm ▸ ε
 
-private theorem transportAmbientRestriction {X X' : PairModule P}
-    (h : X = X') (T : PairModule Q)
+private theorem transportAmbientRestriction {X X' : GKModule P}
+    (h : X = X') (T : GKModule Q)
     (i : WithConv (B →ₐ[ℂ] ℂ) →* WithConv (A →ₐ[ℂ] ℂ))
     (ε : X'.V →ₗ[ℂ] E) (η : T.V →ₗ[ℂ] E)
     (restriction : ∃ F : Representation.IntertwiningMap
@@ -84,7 +84,7 @@ variable (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxe
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : PairModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : GKModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
 
 local notation "slen" => (complementaryWallTimes x E).card
 

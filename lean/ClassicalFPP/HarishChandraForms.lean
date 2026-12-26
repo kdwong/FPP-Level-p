@@ -9,14 +9,14 @@ noncomputable section
 open WithConv
 open scoped TensorProduct
 
-namespace ClassicalFPP.HCModule.InvariantHermitianForm
+namespace ClassicalFPP.HarishChandraAction.InvariantHermitianForm
 
 open RationalComodule
 
 variable {A₀ g₀ V K : Type*} [CommRing A₀] [HopfAlgebra ℝ A₀] [LieRing g₀]
   [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [AddCommGroup V] [Module ℂ V] [Group K]
-  {P : CartanPair A₀ g₀} {X : HCModule P V} (H : X.InvariantHermitianForm)
+  {P : CartanPair A₀ g₀} {X : HarishChandraAction P V} (H : X.InvariantHermitianForm)
   (ε : K →* WithConv ((ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ))
   (hε : SeparatingPointFamily fun k ↦ (ε k).ofConv)
   (κ : K → A₀ →ₐ[ℝ] ℝ) (hκ : ∀ k, (ε k).ofConv = complexPoint A₀ (κ k))
@@ -190,4 +190,4 @@ theorem exists_nonzero_real_scalar (G : X.InvariantHermitianForm)
   simp only [hr, hr0, Complex.ofReal_zero, zero_smul] at hcomplex
   exact hcomplex
 
-end ClassicalFPP.HCModule.InvariantHermitianForm
+end ClassicalFPP.HarishChandraAction.InvariantHermitianForm

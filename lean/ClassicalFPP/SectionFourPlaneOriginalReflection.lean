@@ -1,3 +1,4 @@
+import SharedGK.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneOriginalSourceCartan
 import ClassicalFPP.RealMatrixAdjoint
 
@@ -29,7 +30,7 @@ local notation "I₂" => 𝓘(ℝ, Matrix (Fin 2) (Fin 2) ℝ)
 variable {D : Type*} [AddCommGroup D] [Module ℂ D]
   [LieRingModule planeLie D] [LieModule ℂ planeLie D]
   (ρ : Representation ℂ O₂ D)
-  (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ) (O₂).subtype ρ
+  (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ) (O₂).subtype ρ
     ((planeUntwistedAction (D := D)).comp
       (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
 
@@ -40,7 +41,7 @@ theorem planeOriginalInducing_matrix_covariant (B : O₂)
       planeUntwistedAction
         (realMatrixLieInclusion B.val.val * X * realMatrixLieInclusion B.val.inv) (ρ B d) := by
   let E := generalLinearMatrixLieEquiv (I := Fin 2)
-  have hc := h.2.2.2.2.1 B (E.symm X) d
+  have hc := h.covariance B (E.symm X) d
   change ρ B (planeUntwistedAction (E (E.symm X)) d) =
     planeUntwistedAction (E (complexifiedGroupAdjoint (I := I₂) (O₂).subtype B
       (E.symm X))) (ρ B d) at hc
@@ -54,13 +55,6 @@ private theorem planeReflection_inv_val :
   have hi : planeOriginalPlaneReflection⁻¹ = planeOriginalPlaneReflection :=
     inv_eq_of_mul_eq_one_right planeOriginalPlaneReflection_square
   exact (congrArg (fun B : O₂ ↦ B.val.val) hi).trans planeOriginalPlaneReflection_val
-
-theorem planeTracelessProjection_val (X : planeLie) : planeTracelessProjection X.val = X := by
-  have ht : X.val 0 0 + X.val 1 1 = 0 := by
-    simpa [Matrix.trace, Matrix.diag, Fin.sum_univ_succ] using X.property
-  apply Subtype.ext
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [planeTracelessProjection] <;> linear_combination ht / 2
 
 include h in
 theorem planeOriginalInducing_reflection_root (d : D) :

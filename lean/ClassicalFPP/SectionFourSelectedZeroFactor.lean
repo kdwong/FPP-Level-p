@@ -22,7 +22,7 @@ private local instance (n : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symple
 variable (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
   (C : BottomLayerCartan (originalNativeCompactWeightData n) (originalContentParabolic n μ hμ hc))
   {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair n) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
   (I : BottomLayerInput C X) (h23 : Theorem23Statement (originalSymplecticCartanPair n))
 local notation "Z" => I.selectedLevi h23
 local notation "c" => signedContent μ
@@ -46,7 +46,7 @@ theorem originalContentSelectedZero_factors_exist
   obtain ⟨b, hb⟩ := (BottomLayerInput.selectedLevi_hermiticity I h23).mp ⟨H, hH⟩
   exact originalAdaptedLevi_factors_exist μ hμ c hc (originalContentGrading_adapted n μ hμ)
     (e) _ (zeroContentProductAxes_abs_disjoint c) C.realAdjoint
-    (Z).inducing (Z).irreducible (Z).harishChandra.2 b hb
+    (Z).inducing (Z).irreducible ((Z).inducing.admissible (Z).harishChandra) b hb
 
 /-- The existing prescribed full-Levi minimum determines a lowest type
 of the SAME residual representation, with the exact zero-fibre row.
@@ -55,7 +55,7 @@ theorem originalContentSelectedZero_prescribed_lowest
     (hI : I.weight = originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))) (S : Factors) :
     ∃ δ : CompactType (compactSymplecticCoordinateAlgebra r),
       (originalNativeCompactWeightData r).IsLowest
-        (zeroGradeHCModule (c₀) (zeroContentProductAxes_zero_grading c)
+        (zeroGradeHarishChandraAction (c₀) (zeroContentProductAxes_zero_grading c)
           S.W S.W_harishChandra).compactAction δ ∧
       (originalNativeCompactWeightData r).IsHighestWeight δ
         (originalNativeCompactWeight r (fun i ↦ (zeroContentFibreWeight μ i : ℂ))) := by
@@ -67,7 +67,7 @@ theorem originalContentSelectedZero_prescribed_lowest
   refine ⟨zeroGradeCompactType (c₀) (zeroContentProductAxes_zero_grading c) σ, ?_, ?_⟩
   · exact Eq.mpr (congrArg (fun d ↦ (originalNativeCompactWeightData r).IsLowest d
       (zeroGradeCompactType (c₀) (zeroContentProductAxes_zero_grading c) σ))
-        (zeroGradeHCModule_compactAction (c₀) (zeroContentProductAxes_zero_grading c)
+        (zeroGradeHarishChandraAction_compactAction (c₀) (zeroContentProductAxes_zero_grading c)
           S.W S.W_harishChandra)) hlow
   · have hshift : originalNativeCompactWeight n (fun i ↦ (μ i : ℂ)) =
         (Z).lowestWeight + C.noncompactShift := hI.symm.trans (Z).weight_shift

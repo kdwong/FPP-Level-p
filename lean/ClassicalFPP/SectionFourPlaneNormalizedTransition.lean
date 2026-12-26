@@ -1,3 +1,4 @@
+import SharedGK.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneOriginalActions
 
 /-! The real-plane transition for normalized induction on the actual compact space. -/
@@ -29,7 +30,7 @@ local notation "Iₖ" => 𝓘(ℝ, planeCompactRealModel)
 variable {U D : Type*} [AddCommGroup U] [Module ℂ U] [Module.Finite ℂ U]
   [AddCommGroup D] [Module ℂ D] [LieRingModule planeLie D] [LieModule ℂ planeLie D]
   (ρ : Representation ℂ planeOriginalPlaneCompact D)
-  (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+  (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
     planeOriginalPlaneCompact.subtype ρ
     ((planeUntwistedAction (D := D)).comp
       (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))

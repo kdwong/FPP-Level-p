@@ -49,7 +49,7 @@ structure HalfRootData (I : InductionGeometry G O T) where
   chosen_exact : ∀ beta : G.cartan.root,
     (rootSpace G.cartan (beta.1 : G.cartan → ℂ)).toSubmodule ≤ Q.u.toSubmodule →
       thetaRoot beta ≠ beta → (beta ∈ chosen ↔ thetaRoot beta ∉ chosen)
-  halfModule : PairModule.{u} I.cartanPair
+  halfModule : GKModule.{u} I.cartanPair
   finite : FiniteDimensional ℂ halfModule.V
   embedding : halfModule.V →ₗ[ℂ] g
   embedding_injective : Function.Injective embedding
@@ -96,7 +96,7 @@ def Proposition42ForwardStatement : Prop :=
   (∀ H, K.tau.differential H = G.rhoU H - I.rhoM H) ∧
     ∀ (delta : CompactType A₀) (mu : Module.Dual ℂ D.h),
       D.IsHighestWeight delta mu → C.IsLambdaA mu alpha →
-      ∀ gamma : PairModule.{u} I.cartanPair,
+      ∀ gamma : GKModule.{u} I.cartanPair,
         IsFineAt gamma (G.lambda - G.rhoU) →
         (I.data.discreteCoefficient K.tau gamma).IsHarishChandra ∧
           (I.data.discreteCoefficient K.tau gamma).IsIrreducible ∧
@@ -107,7 +107,7 @@ def Proposition42ForwardStatement : Prop :=
 /-- The fine character after compensation has the exact compact-Cartan
 inducing differential lambda_a-rho_M on the same representation space. -/
 theorem compensated_fine (h42 : K.Proposition42ForwardStatement)
-    (gamma : PairModule.{u} I.cartanPair) (hgamma : IsFineAt gamma (G.lambda - G.rhoU)) :
+    (gamma : GKModule.{u} I.cartanPair) (hgamma : IsFineAt gamma (G.lambda - G.rhoU)) :
     IsFineAt (pairCharacterTwist K.tau gamma) (G.lambda - I.rhoM) := by
   apply fine_twist K.tau (G.lambda - G.rhoU) (G.lambda - I.rhoM) _ gamma hgamma
   intro H
@@ -120,7 +120,7 @@ cohomological induction, with no replacement by an equal character. -/
 theorem discrete_coefficient_properties (h42 : K.Proposition42ForwardStatement)
     (delta : CompactType A₀) (mu : Module.Dual ℂ D.h)
     (hdelta : D.IsHighestWeight delta mu) (hmu : C.IsLambdaA mu alpha)
-    (gamma : PairModule.{u} I.cartanPair) (hgamma : IsFineAt gamma (G.lambda - G.rhoU)) :
+    (gamma : GKModule.{u} I.cartanPair) (hgamma : IsFineAt gamma (G.lambda - G.rhoU)) :
     (I.data.discreteCoefficient K.tau gamma).IsHarishChandra ∧
       (I.data.discreteCoefficient K.tau gamma).IsIrreducible :=
   ⟨(h42.2 delta mu hdelta hmu gamma hgamma).1,
@@ -132,7 +132,7 @@ therefore retained in the separate actual split character. -/
 theorem discrete_coefficient_split_zero (h42 : K.Proposition42ForwardStatement)
     (delta : CompactType A₀) (mu : Module.Dual ℂ D.h)
     (hdelta : D.IsHighestWeight delta mu) (hmu : C.IsLambdaA mu alpha)
-    (gamma : PairModule.{u} I.cartanPair) (hgamma : IsFineAt gamma (G.lambda - G.rhoU))
+    (gamma : GKModule.{u} I.cartanPair) (hgamma : IsFineAt gamma (G.lambda - G.rhoU))
     (H : G.splitSpace) (v : (I.data.discreteCoefficient K.tau gamma).V) :
     (I.data.discreteCoefficient K.tau gamma).action
       (LieSubalgebra.inclusion G.cartan_le_ordinaryLevi H.val) v = 0 :=
@@ -148,28 +148,28 @@ No nonzero-coordinate assumption and no uniqueness at zero are imposed.
 No assertion about a left/right cohomological comparison is added. -/
 def Theorem43QuotientStatement : Prop :=
   ∀ (h23 : Theorem23Statement P)
-    (V : Type u) [AddCommGroup V] [Module ℂ V] (X : HCModule P V)
+    (V : Type u) [AddCommGroup V] [Module ℂ V] (X : HarishChandraAction P V)
     (L : BottomLayerInput C X), L.lambdaA = alpha →
-    ∀ (gamma : PairModule.{u} I.cartanPair), IsFineAt gamma (G.lambda - G.rhoU) →
+    ∀ (gamma : GKModule.{u} I.cartanPair), IsFineAt gamma (G.lambda - G.rhoU) →
     ∀ (nu : Module.Dual ℂ G.splitSpace), I.IsDominant nu →
       (∃ f : I.data.innerPrincipal gamma nu ⟶ (L.selectedLevi h23).inducing,
-        Function.Surjective (PairModule.linearMap f)) →
-      ComparisonData.IsPrescribedQuotient X.toPairModule
+        Function.Surjective (GKModule.linearMap f)) →
+      ComparisonData.IsPrescribedQuotient X.toGKModule
         (I.data.ordinaryFrom (I.data.discreteCoefficient K.tau gamma) nu)
 
 /-- Identification of the actual discrete coefficient preserves the
 prescribed quotient and the unchanged continuous parameter. -/
 theorem prescribed_quotient_of_srv43
     (h43 : K.Theorem43QuotientStatement) (h23 : Theorem23Statement P)
-    {V : Type u} [AddCommGroup V] [Module ℂ V] (X : HCModule P V)
+    {V : Type u} [AddCommGroup V] [Module ℂ V] (X : HarishChandraAction P V)
     (L : BottomLayerInput C X) (halpha : L.lambdaA = alpha)
-    (gamma : PairModule.{u} I.cartanPair) (hgamma : IsFineAt gamma (G.lambda - G.rhoU))
+    (gamma : GKModule.{u} I.cartanPair) (hgamma : IsFineAt gamma (G.lambda - G.rhoU))
     (nu : Module.Dual ℂ G.splitSpace) (hnu : I.IsDominant nu)
     (hselected : ∃ f : I.data.innerPrincipal gamma nu ⟶ (L.selectedLevi h23).inducing,
-      Function.Surjective (PairModule.linearMap f))
-    {Z : PairModule.{u} I.leviPair} (e : I.data.discreteCoefficient K.tau gamma ≅ Z) :
-    ComparisonData.IsPrescribedQuotient X.toPairModule (I.data.ordinaryFrom Z nu) :=
-  I.data.prescribed_quotient_of_coefficient_iso K.tau gamma nu X.toPairModule
+      Function.Surjective (GKModule.linearMap f))
+    {Z : GKModule.{u} I.leviPair} (e : I.data.discreteCoefficient K.tau gamma ≅ Z) :
+    ComparisonData.IsPrescribedQuotient X.toGKModule (I.data.ordinaryFrom Z nu) :=
+  I.data.prescribed_quotient_of_coefficient_iso K.tau gamma nu X.toGKModule
     (h43 h23 V X L halpha gamma hgamma nu hnu hselected) e
 
 end HalfRootData

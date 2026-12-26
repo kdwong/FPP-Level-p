@@ -60,12 +60,12 @@ variable
           (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d) z)
-    (Z : PairModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d)))
+    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d)))
     (i : Fin (complementaryWallTimes (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d)
       (S.map (plateauTrivialLineAxis e))).card) (t : Lemma47SplitBlock R l b → ℂ) (v : ℂ)
 
 private abbrev adjacentRelativeModule (side : Bool) :
-    PairModule.{0} (lemma47SplitLeviPair (s.descendingWall i)) :=
+    GKModule.{0} (lemma47SplitLeviPair (s.descendingWall i)) :=
   prescribedWallRelativeStandardModule (n := rank) (m := m) (R := R) (j := l) (b := b)
     e d hd he S s href Z i side t v
 
@@ -80,7 +80,7 @@ set_option maxHeartbeats 1400000 in
 three possible kinds of complementary wall. -/
 structure PrescribedAdjacentLowestNormalization
     (k : Fin R → ℕ)
-    (T : @Quiver.Hom (PairModule.{0} (lemma47SplitLeviPair (s.descendingWall i)))
+    (T : @Quiver.Hom (GKModule.{0} (lemma47SplitLeviPair (s.descendingWall i)))
       inferInstance (V false) (V true)) : Prop where
   endWall : ∀ p ∈ S, Matches (ComplementaryRootSignature.end (.inr (.inr p) : J)) →
     PrescribedEndLowestNormalization (n := r) (m := m) (R := R) (j := l) (b := b)

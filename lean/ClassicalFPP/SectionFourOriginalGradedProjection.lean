@@ -118,33 +118,31 @@ theorem originalGradedLeviLinear_cartan (c : Fin n → ℝ) (H : 𝔱) (x : g) :
         originalGradedLeviLinear n c x⁆ := by
   let r := originalGradedLeviLinear n c
   let j := LieSubalgebra.inclusion (originalFullCartan_le_gradedLevi n c)
-  let S : LieSubmodule ℂ 𝔱 g := ⨆ χ : LieModule.Weight ℂ 𝔱 g, rootSpace 𝔱 (χ : 𝔱 → ℂ)
+  let S : LieSubmodule ℂ 𝔱 g := ⨆ χ : LieModule.Weight ℂ 𝔱 g, genWeightSpace g χ
   have hS : S = ⊤ := LieModule.iSup_genWeightSpace_eq_top' ℂ 𝔱 g
-  have hx : x ∈ S := by
-    rw [hS]
-    exact LieSubmodule.mem_top x
+  have hx : x ∈ S := hS.symm ▸ LieSubmodule.mem_top x
   change r ⁅H.val, x⁆ = ⁅j H, r x⁆
   induction hx using LieSubmodule.iSup_induction' with
   | zero =>
-    have hzero : ⁅H.val, (0 : g)⁆ = 0 := (LieAlgebra.ad ℂ g H.val).map_zero
-    rw [hzero, map_zero, lie_zero]
+    rw [show ⁅H.val, (0 : g)⁆ = 0 from lie_zero H.val, map_zero, lie_zero]
   | add x y _ _ hx hy =>
-    have hadd : ⁅H.val, x + y⁆ = ⁅H.val, x⁆ + ⁅H.val, y⁆ :=
-      (LieAlgebra.ad ℂ g H.val).map_add x y
-    rw [hadd, map_add, map_add, lie_add, hx, hy]
-  | mem χ x hx =>
+    rw [show ⁅H.val, x + y⁆ = ⁅H.val, x⁆ + ⁅H.val, y⁆ from lie_add H.val x y]
+    rw [map_add, map_add, hx, hy, lie_add]
+  | mem ψ x hx =>
+    let χ : W := ψ.toLinear
+    change x ∈ rootSpace 𝔱 (χ : 𝔱 → ℂ) at hx
     have he : ⁅H.val, x⁆ = χ H • x :=
       IsKilling.lie_eq_smul_of_mem_rootSpace hx H
     by_cases hz : (χ (originalNativeFullCartanParameter n c)).re = 0
     · have hL : x ∈ originalGradedLevi n c := by
         change x ∈ (originalGradedLevi n c).toSubmodule
         rw [originalGradedLevi_zero_root_sum]
-        exact Submodule.mem_iSup_of_mem χ.toLinear (Submodule.mem_iSup_of_mem hz hx)
+        exact Submodule.mem_iSup_of_mem χ (Submodule.mem_iSup_of_mem hz hx)
       have hr : r x = ⟨x, hL⟩ := originalGradedLeviLinear_left n c ⟨x, hL⟩
       rw [he, map_smul, hr]
       exact Subtype.ext he.symm
     · have hn : x ∈ originalNonzeroGradeSubmodule n c :=
-        Submodule.mem_iSup_of_mem χ.toLinear (Submodule.mem_iSup_of_mem hz hx)
+        Submodule.mem_iSup_of_mem χ (Submodule.mem_iSup_of_mem hz hx)
       have hr : r x = 0 := Submodule.projectionOnto_apply_of_mem_right _ hn
       rw [he, map_smul, hr, smul_zero, lie_zero]
 

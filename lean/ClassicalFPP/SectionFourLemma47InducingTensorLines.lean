@@ -32,7 +32,7 @@ variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin n)
 local notation "w" => lemma47SplitAxis I₀ e d
 local notation "B" => ℂ ⊗[ℝ] lemma47SplitCompactCoordinate w
 local notation "Levi" => lemma47SplitLeviPair w
-local notation "M" => (originalSymplecticCartanPair m).algebraicPair
+local notation "M" => (originalSymplecticCartanPair m).pairCoordinates
 local notation "p" => (lemma47SplitRotationPoint (n := n) (m := m)
   (R := R) (j := j) (b := b) e d hd he)
 local notation "pprobe" => (lemma47PlaneDiagonalProbe (n := n) (m := m)
@@ -45,17 +45,17 @@ local notation "indcoef" => (lemma47SplitInducingCoefficient (n := n) (m := m)
   (R := R) (j := j) (b := b) e d hd he)
 local notation "res" => (lemma47SplitResidualModule (n := n) (m := m) (Z := Fin m) (J := J₀)
   I₀ e d hd he (Equiv.refl (Fin m)))
-local notation "lines" => (fun {a : ℕ} (A : ℕ) (f : Fin a → Fin j ⊕ Fin b) (T : PairModule Levi) ↦
-  (List.ofFn (fun i ↦ line A (f i))).foldr PairModule.rationalTensorProduct T)
+local notation "lines" => (fun {a : ℕ} (A : ℕ) (f : Fin a → Fin j ⊕ Fin b) (T : GKModule Levi) ↦
+  (List.ofFn (fun i ↦ line A (f i))).foldr GKModule.rationalTensorProduct T)
 local notation "χ" => (lemma47LowestCompactCharacter (m := m) (j := j) (b := b))
 
 include e d hd he in
-private theorem lineTensorEquiv {a : ℕ} (A : ℕ) (s : Fin a → Fin j ⊕ Fin b) (T : PairModule Levi) :
+private theorem lineTensorEquiv {a : ℕ} (A : ℕ) (s : Fin a → Fin j ⊕ Fin b) (T : GKModule Levi) :
     ∃ f : T.V ≃ₗ[ℂ] (lines A s T).V, ∀ (x : Rot) (y : T.V),
       atPoint (p x).ofConv (lines A s T).coaction (f y) =
         (∏ i, (lemma47RotationSign x (s i) : ℂ) ^
           Sum.elim (fun _ ↦ A) (fun _ ↦ A - 1) (s i)) • f (atPoint (p x).ofConv T.coaction y) := by
-  let X : Fin a → PairModule Levi := fun i ↦ line A (s i)
+  let X : Fin a → GKModule Levi := fun i ↦ line A (s i)
   let v : ∀ i, (X i).V := fun _ ↦ (1 : ℂ)
   let e₀ : ∀ _ : Fin a, PEmpty → B →ₐ[ℂ] ℂ := fun _ z ↦ z.elim
   let a₀ : ∀ _ : Fin a, PEmpty → ℂ := fun _ z ↦ z.elim
@@ -72,11 +72,11 @@ private theorem lineTensorEquiv {a : ℕ} (A : ℕ) (s : Fin a → Fin j ⊕ Fin
     lemma47RotationPoint_line (n := n) (m := m) e d hd he x A (s i) 1) y
 
 include e d hd he in
-private theorem planeTail_probe (A : ℕ) (H : PairModule M) (i : Fin R) (z : ℂˣ) :
+private theorem planeTail_probe (A : ℕ) (H : GKModule M) (i : Fin R) (z : ℂˣ) :
     atPoint (pprobe i z) (lines A Sum.inl (lines A Sum.inr (res H))).coaction = LinearMap.id := by
   let us := List.ofFn (fun l : Fin b ↦ line A (.inr l))
   let vs := List.ofFn (fun l : Fin j ↦ line A (.inl l))
-  have hU : atPoint (pprobe i z) (us.foldr PairModule.rationalTensorProduct (res H)).coaction =
+  have hU : atPoint (pprobe i z) (us.foldr GKModule.rationalTensorProduct (res H)).coaction =
       LinearMap.id := by
     refine pairTensorFold_atPoint_eq_id _ us _ ?_ (lemma47PlaneProbe_residual e d hd he H i z)
     intro X hX
@@ -91,7 +91,7 @@ include e d hd he in
 /-- The vectors of the prescribed least positive degree in every plane
 are obtained by tensoring the positive plane vectors and scalar line
 vectors with a vector of the original residual representation. -/
-theorem lemma47InducingTensorLines (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : PairModule M) :
+theorem lemma47InducingTensorLines (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : GKModule M) :
     ∃ f : H.V →ₗ[ℂ] (indcoef A k hk H).V, Function.Injective f ∧
       (∀ (x : Rot) (y : H.V),
         atPoint (p x).ofConv (indcoef A k hk H).coaction (f y) =

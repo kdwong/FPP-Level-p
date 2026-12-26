@@ -35,7 +35,7 @@ local notation "tr" => trace_quotientAdjoint_eq_zero_of_normalizedIntegral (H) (
 local notation "W" => P.k ⧸ LieSubalgebra.toSubmodule (H)
 local notation "C" => compactPairRelativeCoefficientFunctor (H) (Pm) (Qm) hP hi hB
 
-variable (Y : PairModule.{u} (Q.compactLieAtLeviGroup hC))
+variable (Y : GKModule.{u} (Q.compactLieAtLeviGroup hC))
   (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (P.k ⧸ LieSubalgebra.toSubmodule (Q.compactLeviTangent hC)))
       (P.k ⧸ LieSubalgebra.toSubmodule (Q.compactLeviTangent hC)))
     ≃ₗ[ℂ] ℂ)

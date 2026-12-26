@@ -17,14 +17,14 @@ set_option autoImplicit false
 namespace ClassicalFPP.SectionFour
 
 variable {B l : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing l] [LieAlgebra ℂ l]
-  {L : AlgebraicPair B l} {n : ℕ}
+  {L : PairCoordinates B l} {n : ℕ}
 
 local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
 local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   isKilling_complexification
 
-variable (N : OrdinaryInduction.NormalizedData (originalSymplecticCartanPair n).algebraicPair L)
-  (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule L)
+variable (N : OrdinaryInduction.NormalizedData (originalSymplecticCartanPair n).pairCoordinates L)
+  (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule L)
 
 /-- Evaluation at the identity determines a rational compact intertwiner
 into the normalized induction for the split flag parabolic. -/
@@ -35,7 +35,7 @@ theorem lemma47_original_parameterEvaluation_injective
     Function.Injective (N.parameterEvaluationCompactHom
       (originalSymplecticCartanPair n).preservesBracket χ Z (V := V) dV) := by
   have hspan : N.parabolicData.parabolic.toSubmodule ⊔
-      (originalSymplecticCartanPair n).algebraicPair.inclusion.range.toSubmodule = ⊤ := by
+      (originalSymplecticCartanPair n).pairCoordinates.inclusion.range.toSubmodule = ⊤ := by
     rw [hpar]
     exact lemma47_original_parabolic_compact_tangent_span n d
   exact N.parameterEvaluationCompactHom_injective

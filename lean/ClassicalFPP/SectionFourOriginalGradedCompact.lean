@@ -36,9 +36,9 @@ local notation "PLevi" => originalCompactLeviAmbientPair n c
 local notation "H" => originalNativeParameterElement n c
 
 /-- The original adjoint module restricted to the actual compact Levi. -/
-abbrev originalCompactLeviAdjointModule : PairModule PLevi :=
-  PairModule.restrictCompact (originalCompactLeviRestriction n c)
-    (PairModule.adjointModule (P).algebraicPair (P).preservesBracket
+abbrev originalCompactLeviAdjointModule : GKModule PLevi :=
+  GKModule.restrictCompact (originalCompactLeviRestriction n c)
+    (GKModule.adjointModule (P).pairCoordinates (P).preservesBracket
       (P).adjoint_differential)
 
 local notation "X" => originalCompactLeviAdjointModule n c
@@ -235,7 +235,7 @@ def originalGradedRadicalSubcomodule :
     {z | 0 < z.re} (originalGradedRadical_eq_gradingPart n c)
 
 /-- The original rotation Levi with its actual compact stabilizer action. -/
-def originalGradedLeviPair : AlgebraicPair B (originalGradedLevi n c) where
+def originalGradedLeviPair : PairCoordinates B (originalGradedLevi n c) where
   inclusion :=
     { toFun D := ⟨(PLevi).inclusion D, originalCompactLevi_inclusion_mem_gradedLevi n c D⟩
       map_add' D E := Subtype.ext ((PLevi).inclusion.map_add D E)
@@ -246,7 +246,7 @@ def originalGradedLeviPair : AlgebraicPair B (originalGradedLevi n c) where
     (originalGradedLeviSubcomodule n c).instComodule
 
 /-- The original nonnegative parabolic with the same compact stabilizer. -/
-def originalGradedParabolicPair : AlgebraicPair B (originalGradedParabolic n c) where
+def originalGradedParabolicPair : PairCoordinates B (originalGradedParabolic n c) where
   inclusion := (LieSubalgebra.inclusion (originalGradedLevi_le_parabolic n c)).comp
     (originalGradedLeviPair n c).inclusion
   adjoint :=

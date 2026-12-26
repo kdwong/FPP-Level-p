@@ -72,7 +72,7 @@ conditions. -/
 theorem lemma47_detected_weight_compatible_at {V E : Type} [AddCommGroup V] [Module ℂ V]
     [AddCommGroup E] [Module ℂ E] (A : ℕ) (hA : 0 < A)
     (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (Y : HCModule (originalSymplecticCartanPair m) E) (hY : Y.IsIrreducible)
+    (Y : HarishChandraAction (originalSymplecticCartanPair m) E) (hY : Y.IsIrreducible)
     (u : E) (hu : u ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
       originalCompactMatrixAction m Y.compactAction X u = ((A : ℂ) * X.trace) • u)
@@ -80,21 +80,21 @@ theorem lemma47_detected_weight_compatible_at {V E : Type} [AddCommGroup V] [Mod
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower X)) u = 0)
     (c : RationalRepresentation A₀ V) (β : Fin n → ℤ) (v : V)
     (h : ∀ i, originalCompactMatrixAction n c (Matrix.single i i (1 : ℂ)) v = (β i : ℂ) • v)
-    (f : V →ₗ[ℂ] (indcoef A k hk Y.toPairModule).V)
+    (f : V →ₗ[ℂ] (indcoef A k hk Y.toGKModule).V)
     (hf : let v₀ := atPoint (lemma47NativePointOfMatrix n frame).ofConv c v
       ∀ (p : B →ₐ[ℂ] ℂ), f (atPoint (p.comp (ρ).toAlgHom) c v₀) =
-        atPoint p (indcoef A k hk Y.toPairModule).coaction (f v₀))
+        atPoint p (indcoef A k hk Y.toGKModule).coaction (f v₀))
     (hv : f (atPoint (lemma47NativePointOfMatrix n frame).ofConv c v) ≠ 0)
     (horder : ∀ i, (lemma47ProductWeight e β).lower i ≤ (lemma47ProductWeight e β).upper i) :
     (lemma47ProductWeight e β).Compatible (A : ℤ) k := by
   let rowWeight := lemma47ProductWeight e β
-  let Z := indcoef A k hk Y.toPairModule
+  let Z := indcoef A k hk Y.toGKModule
   let y := f (atPoint (lemma47NativePointOfMatrix n frame).ofConv c v)
   have heigen := lemma47SplitDiagonalProductPoint_intertwiner_at (n := n) (m := m) (R := R) (j := j) (b := b)
     e d hd he c Z.coaction β v h f hf
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro i
-    apply lemma47SplitInducingCoefficient_plane_degree e d hd he A k hk Y.toPairModule i
+    apply lemma47SplitInducingCoefficient_plane_degree e d hd he A k hk Y.toGKModule i
       (rowWeight.upper i - rowWeight.lower i) (sub_nonneg.mpr (horder i)) y hv
     intro z
     have hpoint := heigen (fun _ ↦ 1) (fun l ↦ if l = i then z else 1) (fun _ ↦ 1) (fun _ ↦ one_pow 2)
@@ -114,7 +114,7 @@ theorem lemma47_detected_weight_compatible_at {V E : Type} [AddCommGroup V] [Mod
       Sum.inr_ne_inl, if_false, mul_one] at hpoint
     rw [Finset.prod_eq_single i] at hpoint
     · simp only [ite_true] at hpoint
-      exact lemma47SplitInducingCoefficient_line_parity e d hd he A k hk Y.toPairModule (.inl i) (rowWeight.signLine i) y hv hpoint
+      exact lemma47SplitInducingCoefficient_line_parity e d hd he A k hk Y.toGKModule (.inl i) (rowWeight.signLine i) y hv hpoint
     · intro l _ hl
       simp [hl]
     · simp
@@ -126,7 +126,7 @@ theorem lemma47_detected_weight_compatible_at {V E : Type} [AddCommGroup V] [Mod
       Sum.inl_ne_inr, if_false] at hpoint
     rw [Finset.prod_eq_single i] at hpoint
     · simp only [ite_true] at hpoint
-      have hpar := lemma47SplitInducingCoefficient_line_parity e d hd he A k hk Y.toPairModule
+      have hpar := lemma47SplitInducingCoefficient_line_parity e d hd he A k hk Y.toGKModule
         (.inr i) (rowWeight.trivialLine i) y hv hpoint
       obtain ⟨r, hr⟩ := hpar
       change rowWeight.trivialLine i = ((A - 1 : ℕ) : ℤ) + 2 * r at hr
@@ -146,7 +146,7 @@ include e d hd he in
 theorem lemma47_detected_weight_compatible {V E : Type} [AddCommGroup V] [Module ℂ V]
     [AddCommGroup E] [Module ℂ E] (A : ℕ) (hA : 0 < A)
     (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (Y : HCModule (originalSymplecticCartanPair m) E) (hY : Y.IsIrreducible)
+    (Y : HarishChandraAction (originalSymplecticCartanPair m) E) (hY : Y.IsIrreducible)
     (u : E) (hu : u ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
       originalCompactMatrixAction m Y.compactAction X u = ((A : ℂ) * X.trace) • u)
@@ -154,9 +154,9 @@ theorem lemma47_detected_weight_compatible {V E : Type} [AddCommGroup V] [Module
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower X)) u = 0)
     (c : RationalRepresentation A₀ V) (β : Fin n → ℤ) (v : V)
     (h : ∀ i, originalCompactMatrixAction n c (Matrix.single i i (1 : ℂ)) v = (β i : ℂ) • v)
-    (f : V →ₗ[ℂ] (indcoef A k hk Y.toPairModule).V)
+    (f : V →ₗ[ℂ] (indcoef A k hk Y.toGKModule).V)
     (hf : ∀ (p : B →ₐ[ℂ] ℂ) v, f (atPoint (p.comp (ρ).toAlgHom) c v) =
-      atPoint p (indcoef A k hk Y.toPairModule).coaction (f v))
+      atPoint p (indcoef A k hk Y.toGKModule).coaction (f v))
     (hv : f (atPoint (lemma47NativePointOfMatrix n frame).ofConv c v) ≠ 0)
     (horder : ∀ i, (lemma47ProductWeight e β).lower i ≤ (lemma47ProductWeight e β).upper i) :
     (lemma47ProductWeight e β).Compatible (A : ℤ) k :=

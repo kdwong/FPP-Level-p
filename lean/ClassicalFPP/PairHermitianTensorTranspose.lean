@@ -7,13 +7,13 @@ noncomputable section
 open CategoryTheory WithConv ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-  (K T X : PairModule.{u} P)
+  (K T X : GKModule.{u} P)
 
 local notation "Kb" => conjugateModule K γ hB
 local notation "eK" => ConjugateSpace.of K.V
@@ -73,7 +73,7 @@ private theorem fullTensorHermitianTranspose_tmul (k : K.V) (x : X.V) (t : T.V) 
   change conj (evX (linearMap f ((eK).symm (eK k) ⊗ₜ[ℂ] t)) x) = _
   rw [(eK).symm_apply_apply]
 
-private theorem tensorPoint (A C : PairModule.{u} P) (p : B →ₐ[ℂ] ℂ) (a : A.V) (c : C.V) :
+private theorem tensorPoint (A C : GKModule.{u} P) (p : B →ₐ[ℂ] ℂ) (a : A.V) (c : C.V) :
     atPoint p (tensorProduct A C hB).coaction (a ⊗ₜ[ℂ] c) =
       atPoint p A.coaction a ⊗ₜ[ℂ] atPoint p C.coaction c :=
   atPoint_tensor p A.coaction C.coaction a c
@@ -135,7 +135,7 @@ private theorem tensorHermitian_lie (z : g) (k : K.V) (x : X.V) (t : T.V) :
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Hermitian transposition exchanges the two coefficient factors, conjugating
-the remaining tensor factor. All three algebraic pair modules may be infinite-dimensional. -/
+the remaining tensor factor. All three algebraic joint modules may be infinite-dimensional. -/
 def tensorHermitianTranspose : tensorProduct (conjugateModule K γ hB) X hB ⟶ DT := by
   letI := (S).coaction
   letI := (DT).coaction
@@ -165,4 +165,4 @@ theorem tensorHermitianTranspose_evaluation (k : K.V) (x : X.V) (t : T.V) :
       conj (evX (linearMap f (k ⊗ₜ[ℂ] t)) x) :=
   tensorHermitianLift_evaluation γ hB hP K T X f k x t
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

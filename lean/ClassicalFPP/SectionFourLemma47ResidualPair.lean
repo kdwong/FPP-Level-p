@@ -30,7 +30,7 @@ private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin m) ℝ) :=
 
 local notation "w" => lemma47SplitAxis I e d
 local notation "P" => lemma47SplitLeviPair w
-local notation "Q" => (originalSymplecticCartanPair m).algebraicPair
+local notation "Q" => (originalSymplecticCartanPair m).pairCoordinates
 local notation "B" => ℂ ⊗[ℝ] lemma47SplitCompactCoordinate w
 local notation "C₀" => ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra m
 local notation "L" => lemma47OriginalSplitLeviLie n w
@@ -38,7 +38,7 @@ local notation "O" => ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin m) ℝ
 local notation "φ" => lemma47SplitResidualCoordinate I e d hd he f
 local notation "α" => ((Equiv.sumCongr f f).symm.trans (lemma47ZeroSplitFibreEquiv I e d hd))
 local notation "X" => lemma47SplitFibreDefiningModule w 0
-local notation "Y" => originalSymplecticDefiningPairModule m
+local notation "Y" => originalSymplecticDefiningGKModule m
 local notation "b" => (lemma47SplitFibreDefiningBasis w 0).reindex (α).symm
 local notation "c" => Pi.basisFun ℂ (Fin m ⊕ Fin m)
 
@@ -67,7 +67,7 @@ local notation "p" => lemma47SplitResidualOriginalLieProjection I e d hd f
 
 private theorem residual_target_action (x : O) :
     LinearMap.toMatrix (c) (c) ((Y).action x) = (symplecticComplexification x).val :=
-  originalSymplecticDefiningPairModule_action m x
+  originalSymplecticDefiningGKModule_action m x
 
 omit [Fintype J] [DecidableEq J] in
 private theorem residual_action_matrices :
@@ -107,22 +107,22 @@ private theorem residual_target_faithful :
 
 theorem lemma47SplitResidualOriginalLieProjection_inclusion :
     (p).comp (P).inclusion = (coordinateRestrictedPair (Q) (φ)).inclusion :=
-  PairModule.pairMap_inclusion_of_actionMatrix (X) (Y) (b) (c) (φ) (p)
+  GKModule.pairMap_inclusion_of_actionMatrix (X) (Y) (b) (c) (φ) (p)
     (residual_coefficient_matrices I e d hd he f) (residual_action_matrices I e d hd f)
     (residual_target_faithful (m := m))
 
 theorem lemma47SplitResidualOriginalLieProjection_adjoint :
     ((p).toLinearMap.rTensor B).comp (P).adjoint.coact =
       (coordinateRestrictedPair (Q) (φ)).adjoint.coact.comp (p).toLinearMap :=
-  PairModule.pairMap_adjoint_of_actionMatrix (X) (Y) (b) (c) (φ) (p)
+  GKModule.pairMap_adjoint_of_actionMatrix (X) (Y) (b) (c) (φ) (p)
     (residual_coefficient_matrices I e d hd he f) (residual_action_matrices I e d hd f)
     (residual_target_faithful (m := m))
 
 /-- A module for the original residual symplectic pair, pulled back to
 the actual split Levi. -/
-def lemma47SplitResidualModule (H : PairModule (Q)) : PairModule (P) :=
-  PairModule.inflate (p) (lemma47SplitResidualOriginalLieProjection_inclusion I e d hd he f)
+def lemma47SplitResidualModule (H : GKModule (Q)) : GKModule (P) :=
+  GKModule.inflate (p) (lemma47SplitResidualOriginalLieProjection_inclusion I e d hd he f)
     (lemma47SplitResidualOriginalLieProjection_adjoint I e d hd he f)
-    (PairModule.restrictCompact (coordinatePairRestriction (Q) (φ)) H)
+    (GKModule.restrictCompact (coordinatePairRestriction (Q) (φ)) H)
 
 end ClassicalFPP.SectionFour

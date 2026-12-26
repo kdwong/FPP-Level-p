@@ -160,7 +160,7 @@ theorem lemma47RotationPoint_line (x : D) (A : ℕ) (i : Fin j ⊕ Fin b) (v : �
 
 include e d hd he in
 theorem lemma47RotationPoint_residual (x : D)
-    (H : PairModule (originalSymplecticCartanPair m).algebraicPair) (v : H.V) :
+    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates) (v : H.V) :
     atPoint (p x).ofConv (lemma47SplitResidualModule I₀ e d hd he (Equiv.refl (Fin m)) H).coaction v =
       atPoint x.2.2.ofConv H.coaction v := by
   rw [lemma47SplitRotationPoint_apply]

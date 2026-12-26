@@ -1,3 +1,4 @@
+import ClassicalFPP.SectionFourPlaneCompactTangent
 import ClassicalFPP.SectionFourPlaneDiscreteSeriesFullCovariance
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationProjectionDifferential
 

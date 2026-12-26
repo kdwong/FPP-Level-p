@@ -25,9 +25,9 @@ local notation "B" => ℂ ⊗[ℝ] L
 local notation "Idx" => Fin r ⊕ Fin r
 local notation "spR" => LieAlgebra.Symplectic.sp (Fin r) ℝ
 local notation "g" => ℂ ⊗[ℝ] spR
-local notation "V" => (originalCompactLeviDefiningPairModule r c).V
+local notation "V" => (originalCompactLeviDefiningGKModule r c).V
 local notation "P" => originalCompactLeviAmbientPair r c
-local notation "X" => originalCompactLeviDefiningPairModule r c
+local notation "X" => originalCompactLeviDefiningGKModule r c
 
 local instance : IsKilling ℝ spR := Langlands.RealCoveringGroups.isKilling_sp
 local instance : Module.Free ℂ B := Module.Free.of_divisionRing ℂ B
@@ -43,7 +43,7 @@ theorem originalCompactRotation_compact_commute (f : B →ₐ[ℂ] ℂ) :
   change atPoint f (X).coaction * originalCompactRotation r c =
     originalCompactRotation r c * atPoint f (X).coaction
   apply (LinearMap.toMatrixAlgEquiv' : Module.End ℂ V ≃ₐ[ℂ] Matrix Idx Idx ℂ).injective
-  rw [map_mul, map_mul, originalCompactLeviDefiningPairModule_compact]
+  rw [map_mul, map_mul, originalCompactLeviDefiningGKModule_compact]
   rw [show LinearMap.toMatrixAlgEquiv' (originalCompactRotation r c) =
     (weightedRotation c).map (algebraMap ℝ ℂ) from
       LinearMap.toMatrixAlgEquiv'_toLinAlgEquiv' _]
@@ -125,7 +125,7 @@ def originalRotationLeviSubcomodule :
   subcomoduleOfAlgebraicPoints hB (P).adjoint (originalRotationLeviLie r c).toSubmodule
     (originalRotationLeviLie_atPoint_mem r c)
 
-def originalRotationLeviPair : AlgebraicPair B (originalRotationLeviLie r c) where
+def originalRotationLeviPair : PairCoordinates B (originalRotationLeviLie r c) where
   inclusion :=
     { toFun D := ⟨(P).inclusion D, originalRotationLeviLie_inclusion_mem r c hB D⟩
       map_add' D E := Subtype.ext ((P).inclusion.map_add D E)
@@ -141,8 +141,8 @@ theorem originalRotationLeviPair_adjoint :
   letI := (P).adjoint
   (originalRotationLeviSubcomodule r c hB).subtype.map_coact
 
-abbrev originalRotationLeviDefiningModule : PairModule (originalRotationLeviPair r c hB) :=
-  PairModule.inflate (originalRotationLeviLie r c).incl rfl
+abbrev originalRotationLeviDefiningModule : GKModule (originalRotationLeviPair r c hB) :=
+  GKModule.inflate (originalRotationLeviLie r c).incl rfl
     (originalRotationLeviPair_adjoint r c hB) X
 
 local notation "Y" => originalRotationLeviDefiningModule r c hB
@@ -176,7 +176,7 @@ theorem originalRotationEigenHom_intertwines (z : ℂ) :
   · exact (originalRotationEigenHom r c hB z).map_coact.symm
 
 def originalRotationEigenspace (z : ℂ) : (Y).StableSubmodule :=
-  PairModule.stableKernel (originalRotationEigenHom_intertwines r c hB z)
+  GKModule.stableKernel (originalRotationEigenHom_intertwines r c hB z)
 
 theorem mem_originalRotationEigenspace (z : ℂ) (v : V) :
     v ∈ (originalRotationEigenspace r c hB z).carrier ↔
@@ -185,8 +185,8 @@ theorem mem_originalRotationEigenspace (z : ℂ) (v : V) :
   exact sub_eq_zero
 
 /-- The original positive eigenspace, with both original compatible actions. -/
-abbrev originalRotationEigenspaceModule (z : ℂ) : PairModule (originalRotationLeviPair r c hB) :=
-  (originalRotationEigenspace r c hB z).asPairModule
+abbrev originalRotationEigenspaceModule (z : ℂ) : GKModule (originalRotationLeviPair r c hB) :=
+  (originalRotationEigenspace r c hB z).asGKModule
 
 def originalPositiveFactorDefiningModule (p q : ℕ) (a : ℝ) (ha : 0 < a) :=
   originalRotationEigenspaceModule (p + q) (compactFactorSignedLevel p q a)

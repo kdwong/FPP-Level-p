@@ -1,7 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupAdjointCubic
 import ClassicalFPP.SectionFourSplitFlagSmoothScheme
 import LanglandsLean.AlgebraicGeometry.RealPointsLinearRepresentation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticRealTangentMatrices
+import ClassicalFPP.RetainedSymplecticRealTangentMatrices
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.UnipotentMatrixRepresentation
 
 /-! The infinitesimal flag condition on the smooth symplectic parabolic. -/

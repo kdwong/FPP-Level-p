@@ -66,7 +66,7 @@ variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin (n + 1))
     (hd : ∀ p, 0 < d p) (he : Function.Injective d)
     (A : ℕ) (hA : 0 < A) (k : Fin R → ℕ) (hk : ∀ j, 0 < k j)
     {U : Type} [AddCommGroup U] [Module ℂ U]
-    (H : HCModule (originalSymplecticCartanPair m) U) (hH : H.IsIrreducible)
+    (H : HarishChandraAction (originalSymplecticCartanPair m) U) (hH : H.IsIrreducible)
     (u₀ : U) (hu₀ : u₀ ≠ 0)
     (hscalar : ∀ M : Matrix (Fin m) (Fin m) ℂ,
       originalCompactMatrixAction m H.compactAction M u₀ = ((A : ℂ) * M.trace) • u₀)
@@ -89,8 +89,8 @@ local notation "q₀" => lemma47NativePointOfMatrix r (lemma47CompactIsotropicFr
 local notation "f" => lemma47ProductBlockLabel (n := n) e
 local notation "ord" => lemma47WallOrder e
 
-private def endInducingCoefficient (H₀ : PairModule (originalSymplecticCartanPair m).algebraicPair) :
-    PairModule (lemma47SplitLeviPair x) :=
+private def endInducingCoefficient (H₀ : GKModule (originalSymplecticCartanPair m).pairCoordinates) :
+    GKModule (lemma47SplitLeviPair x) :=
   lemma47SplitInducingCoefficient e d hd he A k hk H₀
 
 include hA hH u₀ hu₀ hscalar hlower δ μ ν e₀ hμ hμdom hνdom hcap hδ hτ hocc in
@@ -102,7 +102,7 @@ theorem prescribedEndWall_contributing_row (q : Fin b) :
     let L : Option J → Option {j : J // j ≠ q₀'} := ComplementaryRootSignature.endBlockMap q₀'
     let lab : Fin r → Option {j : J // j ≠ q₀'} := L ∘ lemma47ProductBlockLabel (n := n) e
     ∀ (D : Subrepresentation (matrixBlockPointRepresentation lab τ.action)), IsAtom D →
-    let Z₀ := endInducingCoefficient e d hd he A k hk H.toPairModule
+    let Z₀ := endInducingCoefficient e d hd he A k hk H.toGKModule
     ∀ (F : (Vec τ) →ₗ[ℂ] Z₀.V),
       (∃ u : Vec τ, u ∈ D.toSubmodule ∧
         F (endConstituentPointAction (n := n) τ (q₀).ofConv u) ≠ (0 : Z₀.V)) →
@@ -140,7 +140,7 @@ theorem prescribedEndWall_contributing_tensor (q : Fin b) :
       Matrix.GeneralLinearGroup {i : Fin r // lab i = j.val} ℂ
     let π : matrixBlockPoints lab →* G × K := (matrixBlockPoints_activeEquiv lab none).toMonoidHom
     ∀ (D : Subrepresentation (matrixBlockPointRepresentation lab τ.action)), IsAtom D →
-    let Z₀ := endInducingCoefficient e d hd he A k hk H.toPairModule
+    let Z₀ := endInducingCoefficient e d hd he A k hk H.toGKModule
     ∀ (F : (Vec τ) →ₗ[ℂ] Z₀.V),
       (∃ u : Vec τ, u ∈ D.toSubmodule ∧
         F (endConstituentPointAction (n := n) τ (q₀).ofConv u) ≠ (0 : Z₀.V)) →
@@ -241,7 +241,7 @@ theorem prescribedEndWall_contributing_tensor_fixedFrame (q : Fin b) :
     let π : matrixBlockPoints lab →* G × K := (matrixBlockPoints_activeEquiv lab none).toMonoidHom
     let E := prescribedEndActiveEquiv e q
     ∀ (D : Subrepresentation (matrixBlockPointRepresentation lab τ.action)), IsAtom D →
-    let Z₀ := endInducingCoefficient e d hd he A k hk H.toPairModule
+    let Z₀ := endInducingCoefficient e d hd he A k hk H.toGKModule
     ∀ (F : (Vec τ) →ₗ[ℂ] Z₀.V),
       (∃ u : Vec τ, u ∈ D.toSubmodule ∧
         F (endConstituentPointAction (n := n) τ (q₀).ofConv u) ≠ (0 : Z₀.V)) →

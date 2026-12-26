@@ -164,13 +164,13 @@ abbrev leviDerived := derivedSeries ℂ Q.l 1
 def leviCenterDerivedEquiv : (Q.leviCenter × Q.leviDerived) ≃ₗ⁅ℂ⁆ Q.l :=
   letI := Q.levi_hasCentralRadical
   (exists_lieEquiv_prod_of_isCompl_ideals Q.leviCenter Q.leviDerived
-    (LieSubmodule.isCompl_toSubmodule.mpr isCompl_center_derivedSeries)).choose
+    (LieSubmodule.isCompl_toSubmodule.mpr (isCompl_center_derivedSeries _ _))).choose
 
 theorem leviCenterDerivedEquiv_apply (z : Q.leviCenter) (x : Q.leviDerived) :
     Q.leviCenterDerivedEquiv (z, x) = (z : Q.l) + (x : Q.l) := by
   let : HasCentralRadical ℂ Q.l := Q.levi_hasCentralRadical
   exact (exists_lieEquiv_prod_of_isCompl_ideals Q.leviCenter Q.leviDerived
-    (LieSubmodule.isCompl_toSubmodule.mpr isCompl_center_derivedSeries)).choose_spec.2 z x
+    (LieSubmodule.isCompl_toSubmodule.mpr (isCompl_center_derivedSeries _ _))).choose_spec.2 z x
 
 abbrev leviDerivedCartan : LieSubalgebra ℂ Q.leviDerived :=
   Q.leviCartan.comap Q.leviDerived.incl

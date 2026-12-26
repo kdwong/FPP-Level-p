@@ -34,7 +34,7 @@ private theorem pairCoordinateTransport_prescribedQuotient
     {B C g h : Type u} [CommRing B] [HopfAlgebra ℂ B]
     [CommRing C] [HopfAlgebra ℂ C]
     [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-    (P : AlgebraicPair B g) (Q : AlgebraicPair C h)
+    (P : PairCoordinates B g) (Q : PairCoordinates C h)
     (φ : B →ₐc[ℂ] C) (j : h →ₗ⁅ℂ⁆ g)
     (hinc : ∀ D : AlgebraicGroupLieAlgebra ℂ C,
       j (Q.inclusion D) = P.inclusion (coordinateTangentMap φ D))
@@ -42,13 +42,13 @@ private theorem pairCoordinateTransport_prescribedQuotient
       j (atPoint k Q.adjoint z) = atPoint (k.comp φ.toAlgHom) P.adjoint (j z))
     (hC : AlgebraicPointsSeparate C)
     (hφ : Function.Injective φ) (hj : Function.Surjective j)
-    {Y S : PairModule.{u} P} (q : S ⟶ Y)
-    (hq : Function.Surjective (PairModule.linearMap q)) (hY : Y.IsIrreducible) :
-    Function.Surjective (PairModule.linearMap
+    {Y S : GKModule.{u} P} (q : S ⟶ Y)
+    (hq : Function.Surjective (GKModule.linearMap q)) (hY : Y.IsIrreducible) :
+    Function.Surjective (GKModule.linearMap
       ((pairCoordinateTransportFunctor P Q φ j hinc hadj hC).map q)) ∧
       ((pairCoordinateTransportFunctor P Q φ j hinc hadj hC).obj Y).IsIrreducible := by
   refine ⟨?_, ?_⟩
-  · change Function.Surjective (PairModule.linearMap q)
+  · change Function.Surjective (GKModule.linearMap q)
     exact hq
   · change (pairCoordinateTransport P Q φ j hinc hadj hC Y).IsIrreducible
     exact pairCoordinateTransport_irreducible P Q φ j hinc hadj hC Y hY hφ hj
@@ -61,7 +61,7 @@ local notation "A" => (ℂ ⊗[ℝ] K)
 local notation "I" => Fin r ⊕ Fin r
 local notation "g₀" => LieAlgebra.Symplectic.sp (Fin r) ℝ
 local notation "g" => ℂ ⊗[ℝ] g₀
-local notation "P" => (originalSymplecticCartanPair r).algebraicPair
+local notation "P" => (originalSymplecticCartanPair r).pairCoordinates
 local notation "Γ" => originalSymplecticPairConjugation r
 
 @[instance_reducible] private def signMatrixInvertible : Invertible D where
@@ -374,12 +374,12 @@ theorem centralDualPair_adjoint (p : A →ₐ[ℂ] ℂ) (z : g) :
 
 /-- The dual orientation on the original algebraic Harish-Chandra
 modules. Its morphisms retain their underlying linear maps. -/
-def centralDualFunctor : PairModule.{0} P ⥤ PairModule.{0} P :=
+def centralDualFunctor : GKModule.{0} P ⥤ GKModule.{0} P :=
   pairCoordinateTransportFunctor P P (centralDualCompactCoordinate r).toBialgHom
     (centralDualLie r).toLieHom (centralDualPair_inclusion r) (centralDualPair_adjoint r)
     (compactCoordinateAlgebraicPointsSeparate r)
 
-def centralDualEquivalence : PairModule.{0} P ≌ PairModule.{0} P :=
+def centralDualEquivalence : GKModule.{0} P ≌ GKModule.{0} P :=
   pairCoordinateEquivalenceOfIso P P (compactCoordinateAlgebraicPointsSeparate r)
     (centralDualCompactCoordinate r) (centralDualLie r)
     (centralDualPair_inclusion r) (centralDualPair_adjoint r)
@@ -451,34 +451,34 @@ theorem centralDualLie_fullCartan (H : originalNativeFullCartan r) :
 set_option maxHeartbeats 600000 in
 /-- The actual surjective morphism at parameter zero is carried by the
 dual equivalence with exactly the same underlying linear map. -/
-theorem centralDual_prescribedQuotient {Y S : PairModule.{0} P}
-    (q : S ⟶ Y) (hq : Function.Surjective (PairModule.linearMap q)) (hY : Y.IsIrreducible) :
-    Function.Surjective (PairModule.linearMap ((centralDualFunctor r).map q)) ∧
+theorem centralDual_prescribedQuotient {Y S : GKModule.{0} P}
+    (q : S ⟶ Y) (hq : Function.Surjective (GKModule.linearMap q)) (hY : Y.IsIrreducible) :
+    Function.Surjective (GKModule.linearMap ((centralDualFunctor r).map q)) ∧
       ((centralDualFunctor r).obj Y).IsIrreducible :=
   pairCoordinateTransport_prescribedQuotient P P (centralDualCompactCoordinate r).toBialgHom
     (centralDualLie r).toLieHom (centralDualPair_inclusion r) (centralDualPair_adjoint r)
     (compactCoordinateAlgebraicPointsSeparate r) (centralDualCompactCoordinate r).injective
     (centralDualLie r).surjective q hq hY
 
-theorem centralDualFunctor_harishChandra (Y : PairModule.{0} P) (hY : Y.IsHarishChandra) :
+theorem centralDualFunctor_harishChandra (Y : GKModule.{0} P) (hY : Y.IsHarishChandra) :
     ((centralDualFunctor r).obj Y).IsHarishChandra :=
   pairCoordinateTransport_harishChandra P P (centralDualCompactCoordinate r) (centralDualLie r)
     (centralDualPair_inclusion r) (centralDualPair_adjoint r)
     (compactCoordinateAlgebraicPointsSeparate r) Y hY
 
-def centralDualHCModule {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V) :
-    HCModule (originalSymplecticCartanPair r) V := by
-  let W := (centralDualFunctor r).obj Y.toPairModule
-  have hW := centralDualFunctor_harishChandra r Y.toPairModule ⟨Y.finitelyGenerated, Y.admissible⟩
-  exact ⟨W.coaction, W.action, hW.2, hW.1, W.differential, W.covariance⟩
+def centralDualHarishChandraAction {V : Type} [AddCommGroup V] [Module ℂ V]
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V) :
+    HarishChandraAction (originalSymplecticCartanPair r) V := by
+  let W := (centralDualFunctor r).obj Y.toGKModule
+  have hW := centralDualFunctor_harishChandra r Y.toGKModule Y.harishChandra
+  exact ⟨W.coaction, W.action, hW⟩
 
-theorem centralDualHCModule_irreducible {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V) (hY : Y.IsIrreducible) :
-    (centralDualHCModule r Y).IsIrreducible :=
+theorem centralDualHarishChandraAction_irreducible {V : Type} [AddCommGroup V] [Module ℂ V]
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V) (hY : Y.IsIrreducible) :
+    (centralDualHarishChandraAction r Y).IsIrreducible :=
   pairCoordinateTransport_irreducible P P (centralDualCompactCoordinate r).toBialgHom
     (centralDualLie r).toLieHom (centralDualPair_inclusion r) (centralDualPair_adjoint r)
-    (compactCoordinateAlgebraicPointsSeparate r) Y.toPairModule hY
+    (compactCoordinateAlgebraicPointsSeparate r) Y.toGKModule hY
     (centralDualCompactCoordinate r).injective (centralDualLie r).surjective
 
 end ClassicalFPP.SectionFour

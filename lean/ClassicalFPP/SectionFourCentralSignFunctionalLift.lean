@@ -42,7 +42,7 @@ and the inducing coefficient. The family of lifts is chosen before the
 parameter and increment are quantified. -/
 theorem outer_exists_matched_tensorAction
     (hA : AlgebraicPointsSeparate A) (hspan : (p).toSubmodule ⊔ P.k.toSubmodule = ⊤)
-    (Z : PairModule.{u} J.leviPair)
+    (Z : GKModule.{u} J.leviPair)
     {U M : Type u} [AddCommGroup U] [Module ℂ U] [AddCommGroup M] [Module ℂ M]
     (c : TauCeti.Comodule ℂ A U) (F : U →ₗ[ℂ] Z.V)
     (hF : F.rTensor O ∘ₗ (corestrictRationalComodule (N).parabolicData.compact.coordinate.toCoalgHom c).coact =
@@ -71,7 +71,7 @@ theorem outer_exists_matched_tensorAction
 increment along the split direction, using one family of compact lifts
 with the prescribed inducing evaluation. -/
 def DetectsByMatchedTensorAction
-    (Z : PairModule.{u} J.leviPair)
+    (Z : GKModule.{u} J.leviPair)
     {U M : Type u} [AddCommGroup U] [Module ℂ U] [AddCommGroup M] [Module ℂ M]
     (c : TauCeti.Comodule ℂ A U) (F : U →ₗ[ℂ] Z.V) (z : νSpace)
     (i : M →ₗ[ℂ] (ℂ ⊗[ℝ] g₀)) (ℓ : Module.Dual ℂ Z.V) (x : M ⊗[ℂ] U) : Prop :=
@@ -88,7 +88,7 @@ def DetectsByMatchedTensorAction
 difference of the actual evaluated actions. -/
 theorem detectsByMatchedTensorAction_of_nonzero
     (hA : AlgebraicPointsSeparate A) (hspan : (p).toSubmodule ⊔ P.k.toSubmodule = ⊤)
-    (Z : PairModule.{u} J.leviPair)
+    (Z : GKModule.{u} J.leviPair)
     {U M : Type u} [AddCommGroup U] [Module ℂ U] [AddCommGroup M] [Module ℂ M]
     (c : TauCeti.Comodule ℂ A U) (F : U →ₗ[ℂ] Z.V)
     (hF : F.rTensor O ∘ₗ (corestrictRationalComodule (N).parabolicData.compact.coordinate.toCoalgHom c).coact =

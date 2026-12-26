@@ -12,7 +12,7 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-pairrestricteddualfunctor
-    locator: line 61, ClassicalFPP.PairModule.restrictedDualFunctor
+    locator: line 61, ClassicalFPP.GKModule.restrictedDualFunctor
 lean:
   repository: fpp
   modules:
@@ -31,10 +31,10 @@ lean:
   - ClassicalFPP.RationalComodule.restrictedDualFiniteEquiv
   - ClassicalFPP.RationalComodule.restrictedDual_component
   - ClassicalFPP.RationalComodule.restrictedDual_differential
-  - ClassicalFPP.PairModule.restrictedDualModule
-  - ClassicalFPP.PairModule.restrictedDualModule_action_apply
-  - ClassicalFPP.PairModule.restrictedDualPairMap_evaluation
-  - ClassicalFPP.PairModule.restrictedDualFunctor
+  - ClassicalFPP.GKModule.restrictedDualModule
+  - ClassicalFPP.GKModule.restrictedDualModule_action_apply
+  - ClassicalFPP.GKModule.restrictedDualPairMap_evaluation
+  - ClassicalFPP.GKModule.restrictedDualFunctor
 verification:
   statement: accepted
   proof: accepted

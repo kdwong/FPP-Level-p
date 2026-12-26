@@ -15,10 +15,10 @@ lean:
     source_url_template: '{web_url}/blob/{revision}/lean/{path}#L{line}'
   - id: abptv
     title: ABPTV
-    local_path: ../../lean/.lake/packages/LanglandsLean/lean
-    web_url: https://github.com/kdwong/ABPTV
-    revision: c3863ce916cae85f3bc6f228628ff3afd87627e1
-    source_url_template: '{web_url}/blob/{revision}/lean/{path}#L{line}'
+    local_path: ../../lean/vendor/ABPTV
+    web_url: https://github.com/kdwong/FPP-Level-p
+    revision: main
+    source_url_template: '{web_url}/blob/{revision}/lean/vendor/ABPTV/{path}#L{line}'
 graph:
   max_visible_nodes: 120
   max_expand_nodes: 90
@@ -275,10 +275,10 @@ sources:
     title: ClassicalFPP.PairHeckeProjectives
     short: Lean proof
     path: ../../lean/ClassicalFPP/PairHeckeProjectives.lean
-  - id: proof-classicalfpp-compactfinitemultiplicitytests
-    title: ClassicalFPP.CompactFiniteMultiplicityTests
+  - id: proof-sharedgk-basic
+    title: SharedGK.Basic
     short: Lean proof
-    path: ../../lean/ClassicalFPP/CompactFiniteMultiplicityTests.lean
+    path: ../../lean/SharedGK/Basic.lean
   - id: proof-classicalfpp-completedrestrictiondualiso
     title: ClassicalFPP.CompletedRestrictionDualIso
     short: Lean proof

@@ -163,12 +163,12 @@ private abbrev OrdinaryQuotientCharacter
     [LieRing l] [LieAlgebra ℂ l] [LieRing k] [LieAlgebra ℂ k]
     [AddCommGroup a] [Module ℂ a]
     {Q : ProperThetaStableParabolic (originalSymplecticCartanPair n) B}
-    {M : AlgebraicPair D l} {K : AlgebraicPair E k}
-    (data : ComparisonData Q M K a) (Z : PairModule.{0} M) (ν : Module.Dual ℂ a)
+    {M : PairCoordinates D l} {K : PairCoordinates E k}
+    (data : ComparisonData Q M K a) (Z : GKModule.{0} M) (ν : Module.Dual ℂ a)
     (χ : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g) →ₐ[ℂ] ℂ)
     : Prop :=
-  ∀ {X : PairModule.{0} (originalSymplecticCartanPair n).algebraicPair}
-    (q : data.ordinaryFrom Z ν ⟶ X), Function.Surjective (PairModule.linearMap q) →
+  ∀ {X : GKModule.{0} (originalSymplecticCartanPair n).pairCoordinates}
+    (q : data.ordinaryFrom Z ν ⟶ X), Function.Surjective (GKModule.linearMap q) →
     HasInfinitesimalCharacter X.action χ
 
 private theorem ordinaryFrom_quotient_character
@@ -177,8 +177,8 @@ private theorem ordinaryFrom_quotient_character
     [LieRing l] [LieAlgebra ℂ l] [LieRing k] [LieAlgebra ℂ k]
     [AddCommGroup a] [Module ℂ a]
     {Q : ProperThetaStableParabolic (originalSymplecticCartanPair n) B}
-    {M : AlgebraicPair D l} {K : AlgebraicPair E k}
-    (data : ComparisonData Q M K a) (Z : PairModule.{0} M) (ν : Module.Dual ℂ a)
+    {M : PairCoordinates D l} {K : PairCoordinates E k}
+    (data : ComparisonData Q M K a) (Z : GKModule.{0} M) (ν : Module.Dual ℂ a)
     (χ : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g) →ₐ[ℂ] ℂ)
     (hind : HasInfinitesimalCharacter (EnvelopingCoinduction.action
       data.outer.parabolicData.parabolic
@@ -193,7 +193,7 @@ have been identified with a single character, the actual prescribed
 quotient has that character. The Cartan eigenvalues, the positive
 root equations, and separation are supplied by the inducing tensor. -/
 theorem centralOrdinaryPlaneQuotient_hasInfinitesimalCharacter
-    {Z : PairModule.{0} J.leviPair} {γ : GroupLike ℂ O}
+    {Z : GKModule.{0} J.leviPair} {γ : GroupLike ℂ O}
     (R : DiscretePlaneTensorRealization Z (fun _ : I ↦ 2)
       (LinearLeviCoordinates.plane (F) (P) (C)) (C).compact γ)
     (ν : Module.Dual ℂ (G).splitSpace)

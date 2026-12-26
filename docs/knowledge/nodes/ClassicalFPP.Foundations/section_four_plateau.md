@@ -46,7 +46,7 @@ $$
 y_i=\mu_i+n-1-2i,\qquad
 c_i=\operatorname{sgn}(y_i)g(|y_i|),
 $$
-where $g$ is the absolute-site content function of Lemma 4.1. Define
+where $g$ is the absolute-site content function of [Lemma 4.1](../../paper/04.md#result-4-1). Define
 $$
 P=\#\{i:c_i>1/2\},\qquad Q=\#\{i:c_i<-1/2\},\qquad
 n_0=n-P-Q,\qquad \kappa=P-Q.
@@ -66,7 +66,7 @@ $$
 $$
 In increasing order of their positions, the unmatched positive plateau sites have contents $1,\ldots,p-q$.
 
-**Proof.** The upper exterior inequality of Lemma 4.4 implies that every positive exterior entry is at least $\kappa+1$. Dominance therefore divides the positive exterior interval into an initial segment with entries at least $\kappa+2$ and a final segment with entries $\kappa+1$. This gives the upper plateau, including the empty case.
+**Proof.** The upper exterior inequality of [Lemma 4.4](../../paper/04.md#result-4-4) implies that every positive exterior entry is at least $\kappa+1$. Dominance therefore divides the positive exterior interval into an initial segment with entries at least $\kappa+2$ and a final segment with entries $\kappa+1$. This gives the upper plateau, including the empty case.
 
 Its positive absolute sites are $n_0+2u$ for $1\leq u\leq p$. Every negative exterior site is at least $n_0+2$, and successive negative sites differ by at least two. Euclidean division of $X_i-n_0$ by two gives the displayed values of $r_i$ and $\epsilon_i$. The negative-row spacing makes the $r_i$ strictly increasing, and $X_i\leq T+1$ gives $r_i\leq p$. Consequently $q\leq p$.
 
@@ -82,6 +82,6 @@ X_i+2(q-i+1)\leq T+2\qquad(1\leq i\leq q).
 $$
 At all other first excluded sites the multiplicity is at most two and the site is at least $T+3$. Substitution in the content formula shows that every excluded content is strictly larger than every $\gamma_i$ and than $p-q$. It is also larger than $1/2$: for a nonempty plateau, use a paired content $\gamma_i\geq1/2$ or a positive unmatched content; for an empty plateau, use the original strict exterior cut. Every original central content is at most $1/2$. Thus every retained content is strictly smaller than every excluded content. Equality of absolute contents cannot cross the retention threshold, proving the complete-block assertion. $\square$
 
-**Scope.** This is the content assertion of Lemma 4.6 for the original dominant integral weight. The theorem does not assert the subsequent representation-theoretic identification of the enlarged inducing datum or the conclusions of Lemma 4.7 and Proposition 4.10.
+**Scope.** This is the content assertion of [Lemma 4.6](../../paper/04.md#result-4-6) for the original dominant integral weight. The theorem does not assert the subsequent representation-theoretic identification of the enlarged inducing datum or the conclusions of [Lemma 4.7](../../paper/04.md#result-4-7) and [Proposition 4.10](../../paper/04.md#result-4-10).
 
 [Lean statement and proof](../../../../lean/ClassicalFPP/SectionFourPlateauBlocks.lean).

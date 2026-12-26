@@ -30,18 +30,18 @@ section AmbientTransport
 variable {A B g l E : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
     [AddCommGroup E] [Module ℂ E]
-    {P : AlgebraicPair A g} {Q : AlgebraicPair B l}
+    {P : PairCoordinates A g} {Q : PairCoordinates B l}
 
-private def AmbientEvaluationSeparates (X : PairModule P)
+private def AmbientEvaluationSeparates (X : GKModule P)
     (ε : X.V →ₗ[ℂ] E) : Prop :=
   ∀ z, (∀ k : WithConv (A →ₐ[ℂ] ℂ), ε (atPoint k.ofConv X.coaction z) = 0) → z = 0
 
 private theorem transportedParameterEvaluation_separates
     (N : OrdinaryInduction.NormalizedData P Q)
-    (hP : EnvelopingCoaction.PreservesBracket P.adjoint) (Z : PairModule Q)
+    (hP : EnvelopingCoaction.PreservesBracket P.adjoint) (Z : GKModule Q)
     (hspan : N.parabolicData.parabolic.toSubmodule ⊔ P.inclusion.range.toSubmodule = ⊤)
     (hA : AlgebraicPointsSeparate A) (χ : PairCharacter N.parabolicData.parabolicPair)
-    {X : PairModule P} (hX : X = (N.parameterFunctor χ hP).obj Z) :
+    {X : GKModule P} (hX : X = (N.parameterFunctor χ hP).obj Z) :
     AmbientEvaluationSeparates X (transportAmbientEvaluation hX (N.parameterEvaluation hP χ Z)) := by
   cases hX
   intro z hz
@@ -85,7 +85,7 @@ variable (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxe
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : PairModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : GKModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
 
 local notation "slen" => (complementaryWallTimes x E).card
 
@@ -128,7 +128,7 @@ theorem prescribedIntermediateLocalEvaluation_separates (t : J → ℂ) (v : ℂ
 theorem prescribedIntermediateAmbientEvaluation_separates (t : J → ℂ) (v : ℂ) :
     AmbientEvaluationSeparates (Std t v)
       (prescribedIntermediateAmbientEvaluation e d hd he S s href Z bside t v) :=
-  transportedParameterEvaluation_separates («P» := (P).algebraicPair)
+  transportedParameterEvaluation_separates («P» := (P).pairCoordinates)
     (Q := lemma47SplitLeviPair a) (lemma47SplitNormalizedData a)
     (P).preservesBracket (D).inducing (lemma47_original_parabolic_compact_tangent_span n a)
     (compactCoordinateAlgebraicPointsSeparate n) (χ t v) (ambientEq t v)

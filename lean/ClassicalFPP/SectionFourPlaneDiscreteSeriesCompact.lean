@@ -1,3 +1,4 @@
+import ClassicalFPP.SectionFourPlaneCompactGroup
 import ClassicalFPP.SectionFourPlaneDiscreteSeriesWeights
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothSymmetricPower
 import Mathlib.LinearAlgebra.Matrix.ToLin

@@ -26,7 +26,7 @@ variable (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (hc : signedContent 
   (C : BottomLayerCartan (originalNativeCompactWeightData n)
     (coarseContentParabolic n μ hμ hc))
   {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair n) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
   (I : BottomLayerInput C X) (h23 : Theorem23Statement (originalSymplecticCartanPair n))
 
 local notation "s" => signContentGrading (signedContent μ)
@@ -72,7 +72,7 @@ theorem coarseFactors_normalize_lowest_products
     n μ hμ hc C X I h23 H hH hpos S.b S.b_nondegenerate) fun α hscale ↦ ?_
   have hα := hscale.1
   have hαpos := hscale.2
-  refine Exists.elim (PairModule.InvariantHermitianForm.pair_occurring_type_has_nonisotropic_vector
+  refine Exists.elim (GKModule.InvariantHermitianForm.pair_occurring_type_has_nonisotropic_vector
     (compactLeviRealPointHom r (c₂)) (compactLeviRealPointHom_separating r (c₂))
     (fun k ↦ compactLeviRealPointHom_fixed r (c₂) k) S.HW
     (continuous_compactLeviRealPointHom_evaluation r (c₂)) S.W_irreducible S.HW_ne_zero σ hσ) fun w hw ↦ ?_

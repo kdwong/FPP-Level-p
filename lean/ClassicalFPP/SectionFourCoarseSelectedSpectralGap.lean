@@ -61,7 +61,7 @@ private local instance (n : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symple
 variable {n : ℕ} (μ : Fin n → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
   (C : BottomLayerCartan (originalNativeCompactWeightData n) (coarseContentParabolic n μ hμ hc))
   {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair n) V) (I : BottomLayerInput C X)
+  (X : HarishChandraAction (originalSymplecticCartanPair n) V) (I : BottomLayerInput C X)
   (h23 : Theorem23Statement (originalSymplecticCartanPair n))
 local notation "s" => signContentGrading (signedContent μ)
 local notation "Q" => coarseContentParabolic n μ hμ hc

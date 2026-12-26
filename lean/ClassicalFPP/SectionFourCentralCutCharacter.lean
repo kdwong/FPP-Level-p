@@ -61,7 +61,7 @@ include hc in
 is obtained by restricting the restored ambient parameter to its Cartan.
 The tensor map must intertwine inclusion of this same central factor. -/
 theorem centralContentFactor_hasInfinitesimalCharacter
-    (Z : PairModule (Q).leviPair) (ψ : Module.Dual ℂ (Q).C.h)
+    (Z : GKModule (Q).leviPair) (ψ : Module.Dual ℂ (Q).C.h)
     (hZ : (Q).HasLeviInfinitesimalCharacter Z ψ)
     {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
     (d : g₀ →ₗ⁅ℂ⁆ Module.End ℂ V)

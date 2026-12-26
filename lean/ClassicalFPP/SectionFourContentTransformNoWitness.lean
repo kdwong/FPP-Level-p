@@ -28,13 +28,13 @@ private theorem positive_excludes_indefinite {V : Type*} [AddCommGroup V] [Modul
 
 universe u
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g}
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g}
 
 /-- One actual factor form excludes witnesses for the prescribed datum and
 all permitted reversals, each with the same original outer row condition. -/
 def UnitaryContentLevelWitnessExclusion {n : ℕ} (s : Fin (n + 1) → ℝ) (a : ℝ)
     (F : UnitarySignatureContext P (contentLevelIndexSet s a).card (contentLevelIndexSet s (-a)).card)
-    (Y : PairModule.{u} P) (B : Y.InvariantHermitianForm F.conjugation)
+    (Y : GKModule.{u} P) (B : Y.InvariantHermitianForm F.conjugation)
     (d : UnitaryBlockDatum (contentLevelIndexSet s a).card (contentLevelIndexSet s (-a)).card)
     (e : F.representation d ≅ Y) (μ : Fin (n + 1) → ℤ) : Prop :=
   UnitaryPrescribedLowestPositivity F Y B d ∧
@@ -51,7 +51,7 @@ def UnitaryContentLevelWitnessExclusion {n : ℕ} (s : Fin (n + 1) → ℝ) (a :
 attribute [local instance] LieRing.ofAssociativeRing
 
 private theorem invariantForm_cast_toForm {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair B g} {Y : PairModule P}
+    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g} {Y : GKModule P}
     {γ γ' : PairConjugation P} (h : γ = γ') (H : Y.InvariantHermitianForm γ') :
     (h.symm ▸ H : Y.InvariantHermitianForm γ).toForm = H.toForm := by cases h; rfl
 
@@ -65,7 +65,7 @@ variable {n : ℕ} (μ : Fin (n + 1) → ℤ) (hμ : Antitone μ)
   (C : BottomLayerCartan (originalNativeCompactWeightData (n + 1))
     (contentTransformParabolic (n + 1) μ hμ F hmono hodd hs))
   {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair (n + 1)) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
   (I : BottomLayerInput C X) (h23 : Theorem23Statement (originalSymplecticCartanPair (n + 1)))
   (a : ℝ) (ha : 0 < a)
 local notation "c" => F ∘ signedContent μ

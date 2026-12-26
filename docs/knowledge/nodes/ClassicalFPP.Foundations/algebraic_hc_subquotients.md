@@ -12,23 +12,24 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-harishchandrasubquotients
-    locator: line 220, ClassicalFPP.HCModule.cokernel
+    locator: line 170, ClassicalFPP.HarishChandraAction.cokernel
 lean:
   repository: fpp
   modules:
   - ClassicalFPP.HarishChandraSubquotients
+  - SharedGK.Multiplicities
   declarations:
   - ClassicalFPP.RationalComodule.IsLinearlyReductive
   - ClassicalFPP.RationalComodule.postcompose_surjective
-  - ClassicalFPP.PairModule.envelopingLinearMap
-  - ClassicalFPP.PairModule.StableSubmodule.exact_inclusion_projection
-  - ClassicalFPP.PairModule.exact_kernel
-  - ClassicalFPP.PairModule.exact_cokernel
-  - ClassicalFPP.HCModule.submodule
-  - ClassicalFPP.HCModule.kernel
-  - ClassicalFPP.HCModule.image
-  - ClassicalFPP.HCModule.quotient
-  - ClassicalFPP.HCModule.cokernel
+  - ClassicalFPP.GKModule.envelopingLinearMap
+  - ClassicalFPP.GKModule.StableSubmodule.exact_inclusion_projection
+  - ClassicalFPP.GKModule.exact_kernel
+  - ClassicalFPP.GKModule.exact_cokernel
+  - ClassicalFPP.HarishChandraAction.submodule
+  - ClassicalFPP.HarishChandraAction.kernel
+  - ClassicalFPP.HarishChandraAction.image
+  - ClassicalFPP.HarishChandraAction.quotient
+  - ClassicalFPP.HarishChandraAction.cokernel
 verification:
   statement: accepted
   proof: accepted

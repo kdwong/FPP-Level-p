@@ -93,7 +93,7 @@ theorem centralContentTwistedWeight_coordinates
 /-- The original lowest type supplies the actual selected Levi datum
 for the central content parabolic. -/
 def centralContentBottomLayerInput {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HCModule (originalSymplecticCartanPair n) V)
+    (X : HarishChandraAction (originalSymplecticCartanPair n) V)
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible) (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)
     (hδ : (originalNativeCompactWeightData n).IsHighestWeight δ
@@ -106,7 +106,7 @@ def centralContentBottomLayerInput {V : Type} [AddCommGroup V] [Module ℂ V]
 of the actual selected inducing representation supplied by Theorem 2.3. -/
 theorem centralSelectedLevi_lowestWeight_coordinates
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HCModule (originalSymplecticCartanPair n) V)
+    (X : HarishChandraAction (originalSymplecticCartanPair n) V)
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible) (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)
     (hδ : (originalNativeCompactWeightData n).IsHighestWeight δ

@@ -2,7 +2,7 @@ import ClassicalFPP.UnitaryBlockCharacters
 import ClassicalFPP.PairComplex
 import TauCeti.Algebra.Lie.UniversalEnveloping.Functoriality
 
-/-! The supplied matrix character on the same actual pair module under isomorphism. -/
+/-! The supplied matrix character on the same actual joint module under isomorphism. -/
 
 noncomputable section
 open CategoryTheory Langlands.RealCoveringGroups UniversalEnvelopingAlgebra
@@ -18,20 +18,20 @@ attribute [local instance] LieRing.ofAssociativeRing
 
 universe u
 
-/-- A genuine isomorphism of pair modules preserves the matrix
+/-- A genuine isomorphism of joint modules preserves the matrix
 infinitesimal character with its exact highest-weight normalization. -/
 theorem unitaryMatrixInfinitesimalCharacter_pairIso
     {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
     [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-    {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
-    (M : UnitaryMatrixCoordinates F) {Y Y' : PairModule.{u} P} (e : Y ≅ Y')
+    {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+    (M : UnitaryMatrixCoordinates F) {Y Y' : GKModule.{u} P} (e : Y ≅ Y')
     (Λ : Fin (p + q) → ℝ) (h : M.HasMatrixInfinitesimalCharacter Y Λ) :
     M.HasMatrixInfinitesimalCharacter Y' Λ := by
-  let T := PairModule.linearMap e.hom
-  have hT : Function.Surjective T := PairModule.surjective_of_epi e.hom
+  let T := GKModule.linearMap e.hom
+  have hT : Function.Surjective T := GKModule.surjective_of_epi e.hom
   have hLie (x : UnitaryMatrixLie p q) (v : Y.V) :
       T (M.matrixAction Y x v) = M.matrixAction Y' x (T v) :=
-    (PairModule.morphism_intertwines e.hom).1 (M.lie.symm x) v
+    (GKModule.morphism_intertwines e.hom).1 (M.lie.symm x) v
   have hU (a : UniversalEnvelopingAlgebra ℂ (UnitaryMatrixLie p q)) (v : Y.V) :
       T (lift ℂ (M.matrixAction Y) a v) = lift ℂ (M.matrixAction Y') a (T v) := by
     induction a using TauCeti.UniversalEnvelopingAlgebra.induction_ι generalizing v with
@@ -47,13 +47,13 @@ theorem unitaryMatrixInfinitesimalCharacter_pairIso
   rw [← hU, hcz, map_smul]
 
 /-- The standard block character belongs to every genuinely isomorphic
-actual pair module, with its full signed coordinate list unchanged. -/
+actual joint module, with its full signed coordinate list unchanged. -/
 theorem unitaryMatrixRealizesBlockData_actualModule
     {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
     [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-    {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+    {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
     (M : UnitaryMatrixCoordinates F) (hM : M.RealizesBlockData)
-    (d : UnitaryBlockDatum p q) (hd : d.IsValid) (Y : PairModule.{u} P)
+    (d : UnitaryBlockDatum p q) (hd : d.IsValid) (Y : GKModule.{u} P)
     (e : F.representation d ≅ Y) :
     ∃ Λ : Fin (p + q) → ℝ, (List.ofFn Λ).Perm d.signedCoordinateList ∧
       M.HasMatrixInfinitesimalCharacter Y Λ := by

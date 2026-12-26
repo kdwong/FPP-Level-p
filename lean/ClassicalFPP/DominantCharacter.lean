@@ -158,6 +158,52 @@ theorem exists_weyl_of_real_coroots [P.IsRootSystem] (x : M) (q : M →ₗ[ℂ] 
   have hp : 0 ≤ (P.coroot' i (w • x)).re * (q (P.root i)).re := by linarith
   exact nonneg_of_mul_nonneg_left hp (hq i hi)
 
+
+/-- A real dominant weight maximizes every weakly dominant linear evaluation
+on its Weyl orbit. The second evaluation selects a dominant maximizer
+when the first vanishes on a simple root. -/
+theorem evaluation_re_weyl_le_of_dominant [P.IsRootSystem] (x : M)
+    (q r : M →ₗ[ℂ] ℂ)
+    (hq : ∀ i ∈ b.support, 0 ≤ (q (P.root i)).re)
+    (hr : ∀ i ∈ b.support, 0 < (r (P.root i)).re)
+    (hx : ∀ i ∈ b.support, 0 ≤ (P.coroot' i x).re)
+    (hreal : ∀ i, (P.coroot' i x).im = 0) (w : P.weylGroup) :
+    (q (w • x)).re ≤ (q x).re := by
+  classical
+  letI : Finite P.weylGroup := RootPairing.finite_weylGroup P
+  letI : Fintype P.weylGroup := Fintype.ofFinite _
+  let A := Finset.univ.filter (fun g : P.weylGroup ↦ (q (w • x)).re ≤ (q (g • x)).re)
+  have hw : w ∈ A := Finset.mem_filter.mpr ⟨Finset.mem_univ _, le_rfl⟩
+  obtain ⟨g, hg, hmax⟩ := Finset.exists_max_image A (fun v ↦ (r (v • x)).re) ⟨w, hw⟩
+  have hgdom : ∀ i ∈ b.support, 0 ≤ (P.coroot' i (g • x)).re := by
+    intro i hi
+    by_contra! hn
+    let s := RootPairing.weylGroup.ofIdx P i
+    have hc : (P.coroot' i (g • x)).im = 0 := by
+      have he := pairing_weyl P g ((P.weylGroupToPerm g).symm i) x
+      change P.coroot' (P.weylGroupToPerm g ((P.weylGroupToPerm g).symm i)) (g • x) = _ at he
+      rw [Equiv.apply_symm_apply] at he
+      rw [he]
+      exact hreal _
+    have hstep (f : M →ₗ[ℂ] ℂ) :
+        (f ((s * g) • x)).re =
+          (f (g • x)).re - (P.coroot' i (g • x)).re * (f (P.root i)).re := by
+      rw [mul_smul, RootPairing.weylGroup.ofIdx_smul, RootPairing.Equiv.reflection_smul,
+        P.reflection_apply, map_sub, f.map_smul (P.coroot' i (g • x)), smul_eq_mul,
+        Complex.sub_re, Complex.mul_re,
+        hc, zero_mul, sub_zero]
+    have hs : s * g ∈ A := Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
+      have hq' := (Finset.mem_filter.mp hg).2
+      rw [hstep q]
+      linarith only [hq', mul_nonpos_of_nonpos_of_nonneg hn.le (hq i hi)]⟩
+    have hcontra := hmax (s * g) hs
+    change (r ((s * g) • x)).re ≤ (r (g • x)).re at hcontra
+    rw [hstep r] at hcontra
+    linarith only [hcontra, mul_neg_of_neg_of_pos hn (hr i hi)]
+  have he : x = g • x := eq_of_weyl_of_dominant P b hx (fun i _ ↦ hreal i) hgdom g rfl
+  simpa only [← he] using (Finset.mem_filter.mp hg).2
+
+
 /-- A nonidentity Weyl element carries a strictly dominant weight outside
 the closed dominant chamber. -/
 theorem weyl_eq_one_of_strictly_dominant_translate {x : M}

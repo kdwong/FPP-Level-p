@@ -58,9 +58,9 @@ theorem originalGradedLevi_inclusion_definingMatrix (D : AlgebraicGroupLieAlgebr
   exact LinearMap.congr_fun (coordinateTangentMap_functional
     (compactLeviComplexRestriction r s) D) _
 
-private def actualLeviDefiningPair : PairModule (Q) :=
-  PairModule.inflate (originalGradedLevi r s).incl rfl
-    (originalGradedLeviPair_adjoint r s) (originalCompactLeviDefiningPairModule r s)
+private def actualLeviDefiningPair : GKModule (Q) :=
+  GKModule.inflate (originalGradedLevi r s).incl rfl
+    (originalGradedLeviPair_adjoint r s) (originalCompactLeviDefiningGKModule r s)
 
 /-- On the original defining representation, the compact adjoint action
 is conjugation by the corresponding invertible defining matrix. -/
@@ -83,17 +83,17 @@ theorem originalGradedLevi_adjoint_definingMatrix (k : WithConv (B₀ →ₐ[ℂ
   rw [map_mul, map_mul] at h'
   have hA (Z : originalGradedLevi r s) :
       E (Y.action Z) = (symplecticComplexification Z.val).val :=
-    originalCompactLeviDefiningPairModule_action r s Z.val
+    originalCompactLeviDefiningGKModule_action r s Z.val
   have hK (f : B₀ →ₐ[ℂ] ℂ) :
       E (atPoint f Y.coaction) = (compactLeviComplexDefiningMatrix r s).map f :=
-    originalCompactLeviDefiningPairModule_compact r s f
+    originalCompactLeviDefiningGKModule_compact r s f
   rw [hA, hA, hK, hK] at h'
   exact h'.symm
 
 local notation "P" => originalGradedLeviPair n c
 local notation "P₁" => originalGradedLeviPair p (c₁)
 local notation "P₂" => originalGradedLeviPair q (c₂)
-local notation "Pprod" => productAlgebraicPair (P₁) (P₂)
+local notation "Pprod" => productPairCoordinates (P₁) (P₂)
 
 include hsep
 
@@ -193,10 +193,10 @@ omit hsep in
 private theorem product_adjoint_atPoint
     {R S g h : Type u} [CommRing R] [HopfAlgebra ℝ R] [CommRing S] [HopfAlgebra ℝ S]
     [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-    (Qleft : AlgebraicPair (ℂ ⊗[ℝ] R) g) (Qright : AlgebraicPair (ℂ ⊗[ℝ] S) h)
+    (Qleft : PairCoordinates (ℂ ⊗[ℝ] R) g) (Qright : PairCoordinates (ℂ ⊗[ℝ] S) h)
     (f : (ℂ ⊗[ℝ] (R ⊗[ℝ] S)) →ₐ[ℂ] ℂ) (Z : g × h) :
     @atPoint (ℂ ⊗[ℝ] (R ⊗[ℝ] S)) (g × h) _ _ _ _ f
-      (productAlgebraicPair (A₁ := R) (A₂ := S) Qleft Qright).adjoint Z =
+      (productPairCoordinates (A₁ := R) (A₂ := S) Qleft Qright).adjoint Z =
       (atPoint (f.comp (productCoordinateInl R S).toAlgHom) Qleft.adjoint Z.1,
         atPoint (f.comp (productCoordinateInr R S).toAlgHom) Qright.adjoint Z.2) := by
   let co₁ : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] (R ⊗[ℝ] S)) g :=

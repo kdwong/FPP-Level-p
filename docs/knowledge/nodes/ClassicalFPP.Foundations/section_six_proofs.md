@@ -218,10 +218,10 @@ lean:
   - ClassicalFPP.SectionSix.signatureCentralizerOriginalLeviComplexification_ambient
   - ClassicalFPP.SectionSix.signatureCentralizerRealInclusion_injective
   - ClassicalFPP.SectionSix.unitaryCoordinateDeterminantCharacter
-  - ClassicalFPP.SectionSix.unitaryCoordinateDefiningPairModule
+  - ClassicalFPP.SectionSix.unitaryCoordinateDefiningGKModule
   - ClassicalFPP.SectionSix.unitaryCoordinateDeterminantCharacter_point
   - ClassicalFPP.SectionSix.unitaryCoordinateDeterminantCharacter_differential
-  - ClassicalFPP.SectionSix.unitaryCoordinateDefiningPairModule_action
+  - ClassicalFPP.SectionSix.unitaryCoordinateDefiningGKModule_action
   - ClassicalFPP.SectionSix.unitaryCoordinateDefiningRepresentation_tangent
   - ClassicalFPP.SectionSix.unitaryCoordinateDefiningRepresentation_point
   - ClassicalFPP.SectionSix.unitaryCoordinateDefiningRepresentation_coefficients
@@ -519,8 +519,8 @@ lean:
   - ClassicalFPP.SectionSix.compactUnitaryDefiningRepresentation_real_point
   - ClassicalFPP.SectionSix.compactUnitaryDefiningRepresentation_realification
   - ClassicalFPP.SectionSix.compactUnitaryFactor_pointsSeparate
-  - ClassicalFPP.SectionSix.compactUnitaryDefiningPairModule_action
-  - ClassicalFPP.SectionSix.compactUnitaryDefiningPairModule_compact
+  - ClassicalFPP.SectionSix.compactUnitaryDefiningGKModule_action
+  - ClassicalFPP.SectionSix.compactUnitaryDefiningGKModule_compact
   - ClassicalFPP.SectionSix.compactUnitaryDeterminant_differential
   - ClassicalFPP.SectionSix.compactUnitaryDeterminant_point
   - ClassicalFPP.SectionSix.compactUnitaryPointMatrix_unitary

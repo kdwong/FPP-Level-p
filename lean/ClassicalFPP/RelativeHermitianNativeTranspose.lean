@@ -8,7 +8,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory Opposite WithConv
-open ClassicalFPP.RationalComodule ClassicalFPP.PairModule
+open ClassicalFPP.RationalComodule ClassicalFPP.GKModule
 
 namespace ClassicalFPP.LieCochain
 
@@ -21,7 +21,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp H.incl.toLinearMap)
@@ -32,7 +32,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
       TauCeti.Comodule.coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
   (hQ : Function.Surjective Q.inclusion) (γ : PairConjugation P)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  (T X : PairModule.{u} P)
+  (T X : GKModule.{u} P)
 
 local notation "J" => relativePairProjectiveResolutionArbitrary H P Q hP hi hB hinc hder hQ
 local notation "RT" => J T l hl h₁
@@ -57,7 +57,7 @@ theorem relativeTensorHermitianCochainIso_closed (n : ℕ)
     _ = (τ).hom.f (n + 1) 0 := congrArg ((τ).hom.f (n + 1)) hf
     _ = 0 := map_zero _
 
-variable [HasExt.{u} (PairModule.{u} P)]
+variable [HasExt.{u} (GKModule.{u} P)]
 
 set_option maxHeartbeats 800000 in
 /-- The existing ordinary Hermitian Ext transpose of every prescribed
@@ -87,4 +87,3 @@ theorem hermitianExtTransposeEquiv_relative_extMk (R : ProjectiveResolution X) (
   exact h
 
 end ClassicalFPP.LieCochain
-

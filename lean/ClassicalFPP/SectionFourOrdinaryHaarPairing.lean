@@ -54,9 +54,9 @@ local notation "i₀" => centralOrdinaryCompactRealInclusion hs
 and the positive reference form, expressed using a common evaluation. -/
 def OrdinaryOppositeHaarForms
     {Λ A l : Type} [Neg Λ] [CommRing A] [HopfAlgebra ℂ A]
-    [LieRing l] [LieAlgebra ℂ l] {L : AlgebraicPair A l}
-    (N : OrdinaryInduction.NormalizedData (P₀).algebraicPair L)
-    (χ : Λ → PairCharacter N.parabolicData.parabolicPair) (Z : PairModule.{0} L)
+    [LieRing l] [LieAlgebra ℂ l] {L : PairCoordinates A l}
+    (N : OrdinaryInduction.NormalizedData (P₀).pairCoordinates L)
+    (χ : Λ → PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
     (ν : Λ) [MeasurableSpace K] («μ» : Measure K) (B₀ : Z.V →ₗ⋆[ℂ] Z.V →ₗ[ℂ] ℂ) : Prop :=
     let X (t : Λ) := (N.parameterFunctor (χ t) (P₀).preservesBracket).obj Z
     let ev (t : Λ) := N.parameterEvaluation (P₀).preservesBracket (χ t) Z
@@ -113,9 +113,9 @@ set_option backward.isDefEq.respectTransparency true in
 /-- Normalized evaluation supplies the differential identity for any inducing module. -/
 private theorem haarForms_of_inducing_trace
     {A l : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing l] [LieAlgebra ℂ l]
-    {L : AlgebraicPair A l}
-    (N : OrdinaryInduction.NormalizedData (P₀).algebraicPair L)
-    (χ : Λ → PairCharacter N.parabolicData.parabolicPair) (Z : PairModule.{0} L)
+    {L : PairCoordinates A l}
+    (N : OrdinaryInduction.NormalizedData (P₀).pairCoordinates L)
+    (χ : Λ → PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
     (ν : Λ) («μ» : Measure K) [IsFiniteMeasure «μ»] [Measure.IsOpenPosMeasure «μ»]
     [Measure.IsMulLeftInvariant «μ»] [Measure.IsMulRightInvariant «μ»]
     (B₀ : Z.V →ₗ⋆[ℂ] Z.V →ₗ[ℂ] ℂ) (hs₀ : B₀.IsSymm) (hp₀ : ∀ v ≠ 0, 0 < (B₀ v v).re)
@@ -177,7 +177,7 @@ theorem centralOrdinary_exists_oppositeHaarPairing
     (hJ : (centralOriginalInductionGeometry s hs hpos «η» hη hlen hform).SameCompactRestrictions J)
     (x : centralSplitFunctions s hs)
     (hx : J.ordinaryGrading.val = (1 : ℂ) ⊗ₜ[ℝ] centralRealSplitLinear s hs x)
-    (F : SplitFlagSmoothScheme x.val) (Z : PairModule.{0} J.leviPair)
+    (F : SplitFlagSmoothScheme x.val) (Z : GKModule.{0} J.leviPair)
     (ν : Module.Dual ℂ (G).splitSpace)
     («μ» : Measure K) [IsFiniteMeasure «μ»] [Measure.IsOpenPosMeasure «μ»]
     [Measure.IsMulLeftInvariant «μ»] [Measure.IsMulRightInvariant «μ»]

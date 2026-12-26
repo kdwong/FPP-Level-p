@@ -13,7 +13,7 @@ universe u
 
 variable {B g ι : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g] [DecidableEq ι]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -21,7 +21,7 @@ variable {B g ι : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlge
   (hder : letI := P.adjoint
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
-  (hQ : Function.Surjective Q.inclusion) (Y : PairModule.{u} P)
+  (hQ : Function.Surjective Q.inclusion) (Y : GKModule.{u} P)
 
 local notation "W" => g ⧸ H.toSubmodule
 local notation "m" => Module.finrank ℂ (W)
@@ -61,7 +61,7 @@ theorem compactPairRelativeChain_isZero (n : ℕ) (hn : m < n) :
 /-- Relative cochains vanish above the dimension of the Lie algebra quotient. -/
 theorem relativePairCochain_isZero (n : ℕ) (hn : m < n) :
     IsZero ((relativePairCochainComplex H P Q hP hi hB hinc hder Y hQ).X n) := by
-  let _ := (relativeExteriorPairModule H P Q hP hi hB hinc hder n).coaction
+  let _ := (relativeExteriorGKModule H P Q hP hi hB hinc hder n).coaction
   let _ := Y.coaction
   let _ := subsingletonExteriorOfGt H n hn
   apply ModuleCat.isZero_iff_subsingleton.mpr
@@ -83,7 +83,7 @@ theorem relativePairCochain_finite
       letI := Y.coaction
       Module.Finite ℂ (Hom ℂ B T Y.V))
     (n : ℕ) : FiniteDimensional ℂ ((relativePairCochainComplex H P Q hP hi hB hinc hder Y hQ).X n) := by
-  let Z := relativeExteriorPairModule H P Q hP hi hB hinc hder n
+  let Z := relativeExteriorGKModule H P Q hP hi hB hinc hder n
   let _ := Z.coaction
   let _ := Y.coaction
   let _ : FiniteDimensional ℂ Z.V := Module.Finite.of_basis ((Module.finBasis ℂ (W)).exteriorPower n)
@@ -93,4 +93,3 @@ theorem relativePairCochain_finite
   exact Module.Finite.of_surjective E.toLinearMap E.surjective
 
 end ClassicalFPP.LieCochain
-

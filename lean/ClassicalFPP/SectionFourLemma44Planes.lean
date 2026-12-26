@@ -42,7 +42,7 @@ theorem centralPlaneInducingDatum_and_fineLevi_of_srv
     (hclass : ∀ J : OrdinaryInduction.SRV.InductionGeometry (G) (O) (T),
       OrdinaryInduction.SRV.InductionGeometry.LinearDiscreteSeriesClassificationStatement
         (O₀ := centralOriginalOrdinaryCompactCoordinateAlgebra s hs) (Fib) J)
-    {V : Type} [AddCommGroup V] [Module ℂ V] (X : HCModule (P) V)
+    {V : Type} [AddCommGroup V] [Module ℂ V] (X : HarishChandraAction (P) V)
     (delta : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible)
     (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction delta)
@@ -56,7 +56,7 @@ theorem centralPlaneInducingDatum_and_fineLevi_of_srv
       (central_signedContent_ne_zero s hpos mu hlen hform) X delta hX hlow hdelta
     ∃ J : OrdinaryInduction.SRV.InductionGeometry (G) (O) (T),
       (I).SameCompactRestrictions J ∧
-      ∃ (Z : PairModule.{0} J.leviPair)
+      ∃ (Z : GKModule.{0} J.leviPair)
         (S : Finset (centralOrdinaryLineIndices (n := n) s))
         (nu : Module.Dual ℂ (G).splitSpace),
         S.card = j ∧ J.IsDominant nu ∧
@@ -65,14 +65,14 @@ theorem centralPlaneInducingDatum_and_fineLevi_of_srv
         Nonempty (OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ ↦ 2)
           (OrdinaryInduction.LinearLeviCoordinates.plane (Fib) (PL) (C0))
           (C0).compact (centralOrdinarySubsetSign s hs S)) ∧
-        OrdinaryInduction.ComparisonData.IsPrescribedQuotient X.toPairModule
+        OrdinaryInduction.ComparisonData.IsPrescribedQuotient X.toGKModule
           (J.data.ordinaryFrom Z nu) ∧
         (∀ H : (G).splitSpace, ((G).lambda - (G).rhoU) H.val = 0) ∧
-        ∃ gamma : PairModule.{0} J.cartanPair,
+        ∃ gamma : GKModule.{0} J.cartanPair,
           OrdinaryInduction.IsFineAt gamma ((G).lambda - (G).rhoU) ∧
           J.FineOccurs gamma (L.selectedLevi h23).lowestType ∧
           ∃ q : J.data.innerPrincipal gamma nu ⟶ (L.selectedLevi h23).inducing,
-            Function.Surjective (PairModule.linearMap q) := by
+            Function.Surjective (GKModule.linearMap q) := by
   obtain ⟨J, hJ, K, h42, h43, gamma, hg, hocc, nu, hnu, hnureal, hinner, hquot⟩ :=
     centralOriginal_exists_real_srv_ordinary_quotient s hs hpos mu hmu hlen hform
       hSRV h23 X delta hX hlow hdelta psi hpsi hreal
@@ -103,7 +103,7 @@ theorem centralPlaneInducingDatum_of_srv
     (hclass : ∀ J : OrdinaryInduction.SRV.InductionGeometry (G) (O) (T),
       OrdinaryInduction.SRV.InductionGeometry.LinearDiscreteSeriesClassificationStatement
         (O₀ := centralOriginalOrdinaryCompactCoordinateAlgebra s hs) (Fib) J)
-    {V : Type} [AddCommGroup V] [Module ℂ V] (X : HCModule (P) V)
+    {V : Type} [AddCommGroup V] [Module ℂ V] (X : HarishChandraAction (P) V)
     (delta : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible)
     (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction delta)

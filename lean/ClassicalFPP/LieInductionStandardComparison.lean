@@ -10,7 +10,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct
 
 namespace ClassicalFPP.RationalInduction
@@ -19,7 +19,7 @@ universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hinc : H.incl.comp Q.inclusion = P.inclusion)
@@ -30,18 +30,18 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
   (hQder : letI := Q.adjoint
     ∀ (d : AlgebraicGroupLieAlgebra ℂ B) (x : H),
       coactComponent (tangentFunctional B d) x = ⁅Q.inclusion d, x⁆)
-  (M : LieSubalgebra ℂ H) (L : AlgebraicPair B M)
+  (M : LieSubalgebra ℂ H) (L : PairCoordinates B M)
   (hM : (M.incl.toLinearMap.rTensor B).comp L.adjoint.coact = Q.adjoint.coact.comp M.incl.toLinearMap)
   (hMinc : M.incl.comp L.inclusion = Q.inclusion)
   (hL : Function.Surjective L.inclusion)
-  (N : LieSubalgebra ℂ g) (L' : AlgebraicPair B N)
+  (N : LieSubalgebra ℂ g) (L' : PairCoordinates B N)
   (hN : (N.incl.toLinearMap.rTensor B).comp L'.adjoint.coact = P.adjoint.coact.comp N.incl.toLinearMap)
   (hNinc : N.incl.comp L'.inclusion = P.inclusion)
   (hL' : Function.Surjective L'.inclusion)
   (hMN : M.toSubmodule ≤ N.toSubmodule.comap H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  (Z : PairModule.{u} Q)
+  (Z : GKModule.{u} Q)
 
 local notation "Ind" => lieInductionFunctor H P Q hP hi hinc hder
 local notation "adj" => lieInductionAdjunction H P Q hP hi hinc hder
@@ -116,7 +116,7 @@ theorem lieInductionStandardComparison_generator (n : ℕ)
           M L hM hMinc hQder N L' hN hNinc hder hB H.incl hinc hi hMN n) k ⊗ₜ[ℂ] v)
           (inductionUnit_apply H P Q hP hi hinc hder Z z))
 
-variable [EnoughProjectives (PairModule.{u} Q)] [EnoughProjectives (PairModule.{u} P)]
+variable [EnoughProjectives (GKModule.{u} Q)] [EnoughProjectives (GKModule.{u} P)]
 
 local notation "C₀" => coinvariantFunctor Q
 local notation "C₁" => coinvariantFunctor P
@@ -159,12 +159,12 @@ theorem lieInductionStandardRelativeMap_apply_cycle (n : ℕ) (ξ : (CQJ).cycles
 generator to its actual exterior inclusion with the original inducing vector. -/
 theorem lieInductionStandardRelativeMap_generator (n : ℕ) (w : ⋀[ℂ]^n H) (z : Z.V) :
     (χ).f n ((coinvariantRelations ((J).complex.X n)).mkQ
-      (compactLieInducedGenerator M (relativeExteriorPairModule M Q L hQ hM hB hMinc hQder n).action
+      (compactLieInducedGenerator M (relativeExteriorGKModule M Q L hQ hM hB hMinc hQder n).action
         (exteriorPower.map n M.toSubmodule.mkQ w) ⊗ₜ[ℂ] z)) =
       compactPairRelativeChainProjection N P L' hP hN hB ((Ind).obj Z) n
         (exteriorPower.map n H.incl.toLinearMap w ⊗ₜ[ℂ] compactLieInducedGenerator H Z.action z) := by
   let k : ((relativePairComplex M Q L hQ hM hB hMinc hQder).X n).V :=
-    compactLieInducedGenerator M (relativeExteriorPairModule M Q L hQ hM hB hMinc hQder n).action
+    compactLieInducedGenerator M (relativeExteriorGKModule M Q L hQ hM hB hMinc hQder n).action
       (exteriorPower.map n M.toSubmodule.mkQ w)
   let v : ((J).complex.X n).V := k ⊗ₜ[ℂ] z
   let u := compactLieInducedGenerator H ((J).complex.X n).action v
@@ -173,7 +173,7 @@ theorem lieInductionStandardRelativeMap_generator (n : ℕ) (w : ⋀[ℂ]^n H) (
   let f := relativePairLieMap Q P hQ hP M L hM hMinc hQder
     N L' hN hNinc hder hB H.incl hinc hi hMN n
   let k' : ((relativePairComplex N P L' hP hN hB hNinc hder).X n).V :=
-    compactLieInducedGenerator N (relativeExteriorPairModule N P L' hP hN hB hNinc hder n).action
+    compactLieInducedGenerator N (relativeExteriorGKModule N P L' hP hN hB hNinc hder n).action
       (exteriorPower.map n N.toSubmodule.mkQ (exteriorPower.map n H.incl.toLinearMap w))
   have ho := lieInductionCoinvariantComplexIso_generator H P Q hP hi hinc hder Z (J) n v
   have hc := coinvariantFunctor_map_mkQ ((φ).f n) u
@@ -194,4 +194,3 @@ theorem lieInductionStandardRelativeMap_generator (n : ℕ) (w : ⋀[ℂ]^n H) (
       ((Ind).obj Z) n (exteriorPower.map n H.incl.toLinearMap w) t
 
 end ClassicalFPP.RationalInduction
-

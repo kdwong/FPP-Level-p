@@ -27,15 +27,15 @@ private local instance (m : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symple
 
 private def unitaryNormalizationFormCast
     {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair B g}
-    {Y : PairModule P} {γ γ' : PairConjugation P}
+    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
+    {Y : GKModule P} {γ γ' : PairConjugation P}
     (h : γ = γ') (H : Y.InvariantHermitianForm γ') :
     Y.InvariantHermitianForm γ := h.symm ▸ H
 
 private theorem unitaryNormalizationFormCast_toForm
     {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair B g}
-    {Y : PairModule P} {γ γ' : PairConjugation P}
+    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
+    {Y : GKModule P} {γ γ' : PairConjugation P}
     (h : γ = γ') (H : Y.InvariantHermitianForm γ') :
     (unitaryNormalizationFormCast h H).toForm = H.toForm := by
   cases h
@@ -46,7 +46,7 @@ variable (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (F : ℝ → ℝ)
   (C : BottomLayerCartan (originalNativeCompactWeightData n)
     (contentTransformParabolic n μ hμ F hmono hodd hs))
   {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair n) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
   (I : BottomLayerInput C X) (h23 : Theorem23Statement (originalSymplecticCartanPair n))
   (a : ℝ) (ha : 0 < a)
 local notation "c" => F ∘ signedContent μ
@@ -271,7 +271,7 @@ theorem contentTransformSelectedLevi_unitary_positive_normalization
   let HY := contentTransformUnitaryFactorForm n μ hμ F hmono hodd hs C X I h23 a ha Spos U hγ
   have hform : HY.toForm = Spos.HY.toForm :=
     contentTransformUnitaryFactorForm_toForm n μ hμ F hmono hodd hs C X I h23 a ha Spos U hγ
-  have hnd₀ := PairModule.InvariantHermitianForm.pair_nondegenerate_of_irreducible
+  have hnd₀ := GKModule.InvariantHermitianForm.pair_nondegenerate_of_irreducible
     (compactLeviRealPointHom (p + q) (c₁)) (compactLeviRealPointHom_separating (p + q) (c₁))
     (fun k ↦ compactLeviRealPointHom_fixed (p + q) (c₁) k)
     Spos.HY Spos.Y_irreducible Spos.HY_ne_zero

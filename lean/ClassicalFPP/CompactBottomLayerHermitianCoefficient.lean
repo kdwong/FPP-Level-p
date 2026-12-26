@@ -40,7 +40,7 @@ theorem compactOppositeDeterminantScalarEquiv_nonempty :
   rw [exteriorPower.finrank_eq, Q.finrank_compactOppositeNilradical hC hB,
     Nat.choose_self, Module.finrank_self]
 
-variable (Z : PairModule.{u} Q.leviPair)
+variable (Z : GKModule.{u} Q.leviPair)
   (φ : (⋀[ℂ]^Q.degree Q.compactOppositeNilradical) ≃ₗ[ℂ] ℂ)
   (b : Z.InvariantHermitianForm (Q.leviPairConjugation hP))
 

@@ -29,16 +29,16 @@ private theorem projectionIsoObj_hom_eq
 
 end ClassicalFPP.RightDerived
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 universe u
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  (X : PairModule.{u} P) [Projective X] [Projective (tensorProduct X T hC)]
+  (X : GKModule.{u} P) [Projective X] [Projective (tensorProduct X T hC)]
 
 local notation "Res" => restrictCompactFunctor r
 local notation "Γ" => zuckermanFunctor (Q := Q) hP r.coordinate.toCoalgHom.toLinearMap
@@ -65,7 +65,7 @@ set_option maxHeartbeats 1300000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Transposition and the derived Zuckerman tensor projection agree with termwise
 transposition on the injective-resolution computation of multiplicities. -/
-theorem zuckermanDerivedTensorHomIso_square (Y : PairModule.{u} Q)
+theorem zuckermanDerivedTensorHomIso_square (Y : GKModule.{u} Q)
     (I : CategoryTheory.InjectiveResolution Y) (n : ℕ) :
     (u₀).hom.app ((RΓ n).obj Y) ≫
         (F).map (zuckermanDerivedTensorDualIsoObj r hC hB T hP hQ Y I n).hom ≫
@@ -88,7 +88,7 @@ theorem zuckermanDerivedTensorHomIso_square (Y : PairModule.{u} Q)
           (homologyComparisonIso I₀.cocomplex n e' τ).hom =
         (homologyComparisonIso I.cocomplex n e η).hom :=
     homologyComparisonIso_comp I.cocomplex n e e' (p) τ
-  have hs (V : PairModule.{u} Q) :
+  have hs (V : GKModule.{u} Q) :
       (u₀).hom.app ((Γ).obj V) ≫ η.hom.app V = τ'.hom.app V ≫ (q).hom.app V := by
     simpa [η, τ, τ'] using zuckermanTensorHomIso_square r hC hB T hP X V
   have hn : (u₀).hom.app ((RΓ n).obj Y) ≫ (homologyComparisonIso I.cocomplex n e η).hom =
@@ -114,11 +114,11 @@ theorem zuckermanDerivedTensorHomIso_square (Y : PairModule.{u} Q)
   refine hLeft.trans ?_
   exact hn.trans hRight.symm
 
-variable [HasExt.{u} (PairModule.{u} Q)]
+variable [HasExt.{u} (GKModule.{u} Q)]
 
 omit [Projective X] [Projective (tensorProduct X T hC)] in
 /-- The Ext tensor transposition obtained by applying equivariant Hom to an injective resolution. -/
-def zuckermanRestrictedTensorExtIso (Y : PairModule.{u} Q)
+def zuckermanRestrictedTensorExtIso (Y : GKModule.{u} Q)
     (I : CategoryTheory.InjectiveResolution Y) (n : ℕ) :
     ModuleCat.of ℂ (Abelian.Ext (restrictCompact r (XT)) Y n) ≅
       ModuleCat.of ℂ (Abelian.Ext (X₀) ((G₀).obj Y) n) :=
@@ -129,7 +129,7 @@ def zuckermanRestrictedTensorExtIso (Y : PairModule.{u} Q)
 set_option maxHeartbeats 650000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The derived Zuckerman multiplicity comparison intertwines injective Ext transposition. -/
-theorem zuckermanDerivedTensorExtIso_square (Y : PairModule.{u} Q)
+theorem zuckermanDerivedTensorExtIso_square (Y : GKModule.{u} Q)
     (I : CategoryTheory.InjectiveResolution Y) (n : ℕ) :
     (u₀).hom.app ((RΓ n).obj Y) ≫
         (F).map (zuckermanDerivedTensorDualIsoObj r hC hB T hP hQ Y I n).hom ≫
@@ -152,4 +152,4 @@ theorem zuckermanDerivedTensorExtIso_square (Y : PairModule.{u} Q)
     zuckermanDerivedTensorHomIso_square r hC hB T hP hQ X Y I n
   simpa only [Category.assoc, Iso.hom_inv_id_assoc] using congrArg (· ≫ E₀.hom) h
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

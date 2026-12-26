@@ -34,7 +34,7 @@ local notation "L" => lemma47SplitLeviPair (n := n) d
 local notation "N" => lemma47SplitNormalizedData (n := n) d
 local notation:max "χ" t:arg => (lemma47SplitDeterminantParameters (n := n) d l t)
 
-variable (Z : PairModule.{0} (lemma47SplitLeviPair (n := n) d)) (b : Z.V →ₗ⋆[ℂ] Z.V →ₗ[ℂ] ℂ)
+variable (Z : GKModule.{0} (lemma47SplitLeviPair (n := n) d)) (b : Z.V →ₗ⋆[ℂ] Z.V →ₗ[ℂ] ℂ)
 
 local notation:max "S" t:arg => splitMixedStandard d l Z t
 local notation:max "ev" t:arg => splitMixedEvaluation d l Z t

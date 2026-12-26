@@ -1,6 +1,6 @@
 import ClassicalFPP.HeckeTensorOrder
 import ClassicalFPP.PairHeckeMultipliers
-import ClassicalFPP.PairHeckeRestriction
+import SharedGK.PairRestrictionData
 import Mathlib.Algebra.Algebra.Opposite
 import Mathlib.Algebra.Module.Equiv.Opposite
 
@@ -19,7 +19,7 @@ variable {C B ι κ g : Type*} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [Ho
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g} (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
 
@@ -249,4 +249,3 @@ theorem restrictionRightAction_rightTensorQuotient (u : 𝕌) (f : 𝓑) (x : �
 
 
 end ClassicalFPP.PairHecke
-

@@ -58,7 +58,7 @@ variable (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxe
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : PairModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
 
 section Constancy
 
@@ -133,12 +133,12 @@ theorem prescribedIntermediateFactor_constant_of_initial_operator (t : J → ℂ
       (prescribedIntermediateLocalEvaluation_separates e d hd he S s href Z side t 0)
       (prescribedIntermediateLocalShift e d hd he S s href Z side t 0)
       (prescribedIntermediateLocalShift_evaluation e d hd he S s href Z side t 0) u
-  have hm (u : (T₀ t 0).V) : PairModule.linearMap (M' zeroRay) u = PairModule.linearMap M u := by
-    change PairModule.linearMap (prescribedIntermediateTwistedOperator e d hd he S s href Z t M 0) u =
-      PairModule.linearMap M u
+  have hm (u : (T₀ t 0).V) : GKModule.linearMap (M' zeroRay) u = GKModule.linearMap M u := by
+    change GKModule.linearMap (prescribedIntermediateTwistedOperator e d hd he S s href Z t M 0) u =
+      GKModule.linearMap M u
     have h := prescribedIntermediateTwistedOperator_apply_shift e d hd he S s href Z t M 0 u
-    exact (congrArg (PairModule.linearMap (prescribedIntermediateTwistedOperator e d hd he S s href Z t M 0))
-      (hzero false u).symm).trans (h.trans (hzero true (PairModule.linearMap M u)))
+    exact (congrArg (GKModule.linearMap (prescribedIntermediateTwistedOperator e d hd he S s href Z t M 0))
+      (hzero false u).symm).trans (h.trans (hzero true (GKModule.linearMap M u)))
   refine prescribedIntermediateFactor_constant e d hd he S s href Z t A M' hKS ?_
   intro v u
   exact (prescribedIntermediateTwistedOperator_apply_shift e d hd he S s href Z t M ((v).val : ℂ) u).trans

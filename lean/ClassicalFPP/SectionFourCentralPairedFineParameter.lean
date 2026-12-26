@@ -74,7 +74,7 @@ the fine differential prescribed by SR--V Proposition 4.1. -/
 theorem centralOriginalSelectedLevi_paired_fine_differential
     (h23 : Theorem23Statement (originalSymplecticCartanPair n))
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HCModule (originalSymplecticCartanPair n) V)
+    (X : HarishChandraAction (originalSymplecticCartanPair n) V)
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible)
     (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)

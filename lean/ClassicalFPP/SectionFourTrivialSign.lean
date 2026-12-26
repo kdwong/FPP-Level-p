@@ -120,7 +120,7 @@ enlarged inducing coefficient. -/
 theorem plateauTrivialLine_evaluation_sign
     {U : Type} [AddCommGroup U] [Module ℂ U]
     (c : RationalRepresentation (compactSymplecticCoordinateAlgebra n) U)
-    (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : PairModule (originalSymplecticCartanPair m).algebraicPair)
+    (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : GKModule (originalSymplecticCartanPair m).pairCoordinates)
     (φ : U →ₗ[ℂ] (coef (m + 1) k hk H).V)
     (hφ : ∀ (p : (ℂ ⊗[ℝ] lemma47SplitCompactCoordinate w) →ₐ[ℂ] ℂ) u,
       φ (atPoint (p.comp (lemma47SplitCompactComplexRestriction (n := n) w).toAlgHom) c u) =

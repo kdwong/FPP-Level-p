@@ -14,7 +14,7 @@ attribute [local instance] LieRing.ofAssociativeRing
 
 section Products
 variable {B g κ : Type*} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
 
 private theorem tangent_groupLike_product (s : Finset κ) (f : κ → GroupLike ℂ B)
     (D : AlgebraicGroupLieAlgebra ℂ B) :

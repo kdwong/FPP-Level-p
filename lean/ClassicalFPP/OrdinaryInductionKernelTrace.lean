@@ -19,7 +19,7 @@ universe u
 
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-  {P : AlgebraicPair A g} {L : AlgebraicPair B l} (N : NormalizedData P L)
+  {P : PairCoordinates A g} {L : PairCoordinates B l} (N : NormalizedData P L)
 
 /-- The adjoint action on the kernel of the ordinary Levi projection. -/
 def kernelAdjoint (X : N.parabolicData.parabolic) :

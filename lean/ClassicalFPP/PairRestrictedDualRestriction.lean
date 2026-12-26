@@ -6,13 +6,13 @@ noncomputable section
 open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g} (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
 
 local notation "Points" => WithConv (B →ₐ[ℂ] ℂ)
 local notation "Points'" => WithConv (C →ₐ[ℂ] ℂ)
@@ -32,7 +32,7 @@ private def pullPoint : Points →* Points' where
 abbrev restrictCompactPoints : Points →* Points' := pullPoint r
 
 /-- Ordinary restriction evaluates points by pulling them back along the coordinate map. -/
-theorem restrictCompact_atPoint (Y : PairModule.{u} P) (p : B →ₐ[ℂ] ℂ) (v : Y.V) :
+theorem restrictCompact_atPoint (Y : GKModule.{u} P) (p : B →ₐ[ℂ] ℂ) (v : Y.V) :
     atPoint p (restrictCompact r Y).coaction v =
       atPoint (p.comp r.coordinate.toAlgHom) Y.coaction v := by
   change LinearMap.tensorComponent p.toLinearMap
@@ -40,7 +40,7 @@ theorem restrictCompact_atPoint (Y : PairModule.{u} P) (p : B →ₐ[ℂ] ℂ) (
   rw [LinearMap.tensorComponent_map, LinearMap.id_apply]
   rfl
 
-variable (X : PairModule.{u} P) (hC : AlgebraicPointsSeparate C)
+variable (X : GKModule.{u} P) (hC : AlgebraicPointsSeparate C)
   (hB : AlgebraicPointsSeparate B) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
 
@@ -49,7 +49,7 @@ local notation "W" => restrictedDualModule X hC hP
 local notation "W₀" => restrictCompact r W
 local notation "T" => restrictedDualModule V₀ hB hQ
 local notation "evW" => restrictedDualEvaluation X.coaction hC
-local notation "evT" => restrictedDualEvaluation (PairModule.coaction V₀) hB
+local notation "evT" => restrictedDualEvaluation (GKModule.coaction V₀) hB
 
 private theorem evaluation_restrictCompact_point (p : Points)
     (f : RestrictedDual X.coaction hC) (v : X.V) :
@@ -107,7 +107,4 @@ theorem restrictCompactDual_injective :
   exact (restrictCompactDual_evaluation r X hC hB hP hQ f v).symm.trans
     ((congrArg (fun z ↦ evT z v) h).trans (restrictCompactDual_evaluation r X hC hB hP hQ f' v))
 
-end ClassicalFPP.PairModule
-
-
-
+end ClassicalFPP.GKModule

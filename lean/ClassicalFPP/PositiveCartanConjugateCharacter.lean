@@ -1,6 +1,6 @@
 import ClassicalFPP.CentralShiftPolynomial
 import ClassicalFPP.PositiveRootSubalgebraSigns
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.InfinitesimalCharacterCovariance
+import ClassicalFPP.RetainedInfinitesimalCharacterCovariance
 
 /-! Transport of Harish--Chandra characters between complex Cartans. -/
 

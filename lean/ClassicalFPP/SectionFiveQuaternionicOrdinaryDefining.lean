@@ -39,11 +39,11 @@ private local instance : Module.Flat ℂ B := by
   exact Module.Flat.of_free
 
 /-- The original defining pair representation restricted to the actual ordinary Levi. -/
-def quaternionicResidualOrdinaryLeviDefiningModule : PairModule M :=
-  PairModule.inflate (L).incl (quaternionicResidualOrdinaryLeviPair_inclusion s m d)
+def quaternionicResidualOrdinaryLeviDefiningModule : GKModule M :=
+  GKModule.inflate (L).incl (quaternionicResidualOrdinaryLeviPair_inclusion s m d)
     (quaternionicResidualOrdinaryLeviPair_adjoint s m d)
-    (PairModule.restrictCompact (quaternionicLieCentralizerRestrictionPair (s + m) s H)
-      (originalQuaternionicDefiningPairModule (s + m) s))
+    (GKModule.restrictCompact (quaternionicLieCentralizerRestrictionPair (s + m) s H)
+      (originalQuaternionicDefiningGKModule (s + m) s))
 
 instance quaternionicResidualOrdinaryLeviDefiningModule_finite :
     FiniteDimensional ℂ (quaternionicResidualOrdinaryLeviDefiningModule s m d).V := by
@@ -74,16 +74,16 @@ theorem quaternionicResidualOrdinaryLeviSplitElement_fixed :
 
 /-- The defining representation on an eigenspace of the original split element,
 with both the original Lie action and the full rational compact action. -/
-def quaternionicResidualOrdinaryFibreDefiningModule (a : ℝ) : PairModule M :=
-  (PairModule.centralActionEigenspace (quaternionicResidualOrdinaryLeviDefiningModule s m d)
+def quaternionicResidualOrdinaryFibreDefiningModule (a : ℝ) : GKModule M :=
+  (GKModule.centralActionEigenspace (quaternionicResidualOrdinaryLeviDefiningModule s m d)
     (quaternionicResidualOrdinaryLeviSplitElement s m d)
     (quaternionicResidualOrdinaryLeviSplitElement_central s m d)
-    (quaternionicResidualOrdinaryLeviSplitElement_fixed s m d) (a : ℂ)).asPairModule
+    (quaternionicResidualOrdinaryLeviSplitElement_fixed s m d) (a : ℂ)).asGKModule
 
 instance quaternionicResidualOrdinaryFibreDefiningModule_finite (a : ℝ) :
     FiniteDimensional ℂ (quaternionicResidualOrdinaryFibreDefiningModule s m d a).V :=
   FiniteDimensional.of_injective
-    (PairModule.centralActionEigenspace (quaternionicResidualOrdinaryLeviDefiningModule s m d)
+    (GKModule.centralActionEigenspace (quaternionicResidualOrdinaryLeviDefiningModule s m d)
       (quaternionicResidualOrdinaryLeviSplitElement s m d)
       (quaternionicResidualOrdinaryLeviSplitElement_central s m d)
       (quaternionicResidualOrdinaryLeviSplitElement_fixed s m d) (a : ℂ)).inclusion

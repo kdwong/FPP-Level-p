@@ -7,21 +7,21 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits
 open ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g} (hB : AlgebraicPointsSeparate B)
+  {P : PairCoordinates B g} (hB : AlgebraicPointsSeparate B)
 
-/-- Tensoring on the left by a fixed algebraic pair module, using the
+/-- Tensoring on the left by a fixed algebraic joint module, using the
 established coefficient morphisms on the right factor. -/
-def tensorLeft (K : PairModule.{u} P) : PairModule.{u} P ⥤ PairModule.{u} P where
+def tensorLeft (K : GKModule.{u} P) : GKModule.{u} P ⥤ GKModule.{u} P where
   obj T := tensorProduct K T hB
   map a := tensorRightFactorMap hB K a
   map_id T := hom_ext (TensorProduct.ext' fun _ _ ↦ rfl)
   map_comp a b := hom_ext (TensorProduct.ext' fun _ _ ↦ rfl)
 
-instance tensorLeft_additive (K : PairModule.{u} P) : (tensorLeft hB K).Additive where
+instance tensorLeft_additive (K : GKModule.{u} P) : (tensorLeft hB K).Additive where
   map_add := by
     intro T U a b
     apply hom_ext
@@ -33,12 +33,12 @@ instance tensorLeft_additive (K : PairModule.{u} P) : (tensorLeft hB K).Additive
 
 /-- The actual tensor commutativity isomorphism is natural in the variable
 coefficient and identifies the two tensor functors. -/
-def tensorLeftRightIso (K : PairModule.{u} P) :
+def tensorLeftRightIso (K : GKModule.{u} P) :
     tensorLeft hB K ≅ tensorRight K hB :=
   NatIso.ofComponents (fun T ↦ tensorCommIso hB K T)
     (fun a ↦ hom_ext (TensorProduct.ext' fun _ _ ↦ rfl))
 
-instance tensorLeft_preservesHomology (K : PairModule.{u} P) :
+instance tensorLeft_preservesHomology (K : GKModule.{u} P) :
     (tensorLeft hB K).PreservesHomology where
   preservesKernels _ _ a := by
     letI := Functor.PreservesHomology.preservesKernel (tensorRight K hB) a
@@ -49,8 +49,8 @@ instance tensorLeft_preservesHomology (K : PairModule.{u} P) :
 
 /-- The coefficient functor of an actual fixed tensor complex, with the
 existing natural coefficient maps in every degree. -/
-def tensorCoefficientComplexFunctor (K : ChainComplex (PairModule.{u} P) ℕ) :
-    PairModule.{u} P ⥤ ChainComplex (PairModule.{u} P) ℕ where
+def tensorCoefficientComplexFunctor (K : ChainComplex (GKModule.{u} P) ℕ) :
+    GKModule.{u} P ⥤ ChainComplex (GKModule.{u} P) ℕ where
   obj T := ((tensorRight T hB).mapHomologicalComplex (.down ℕ)).obj K
   map a := (NatTrans.mapHomologicalComplex (tensorRightFactorNatTrans hB a) (.down ℕ)).app K
   map_id T := by
@@ -63,7 +63,7 @@ def tensorCoefficientComplexFunctor (K : ChainComplex (PairModule.{u} P) ℕ) :
     exact hom_ext (TensorProduct.ext' fun _ _ ↦ rfl)
 
 instance tensorCoefficientComplexFunctor_additive
-    (K : ChainComplex (PairModule.{u} P) ℕ) :
+    (K : ChainComplex (GKModule.{u} P) ℕ) :
     (tensorCoefficientComplexFunctor hB K).Additive where
   map_add := by
     intro T U a b
@@ -74,8 +74,8 @@ instance tensorCoefficientComplexFunctor_additive
 /-- Tensoring the entire fixed complex with an arbitrary coefficient short
 exact sequence gives the actual short exact sequence of tensor complexes. -/
 theorem tensorCoefficientComplexFunctor_map_shortExact
-    (K : ChainComplex (PairModule.{u} P) ℕ)
-    (S : ShortComplex (PairModule.{u} P)) (hS : S.ShortExact) :
+    (K : ChainComplex (GKModule.{u} P) ℕ)
+    (S : ShortComplex (GKModule.{u} P)) (hS : S.ShortExact) :
     (S.map (tensorCoefficientComplexFunctor hB K)).ShortExact := by
   apply HomologicalComplex.shortExact_of_degreewise_shortExact
   intro n
@@ -85,4 +85,4 @@ theorem tensorCoefficientComplexFunctor_map_shortExact
   change (S.map F).ShortExact
   exact hS.map_of_exact F
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

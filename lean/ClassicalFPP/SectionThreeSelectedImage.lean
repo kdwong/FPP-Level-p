@@ -196,7 +196,7 @@ private theorem selected_kernel_le_of_multiplicity_one
   exact DFunLike.congr_fun hq (⟨v, hv⟩ : N.toSubmodule)
 
 include μ π j hm hfj hgj hf hg in
-/-- Two irreducible images of a common pair module that retain its
+/-- Two irreducible images of a common joint module that retain its
 multiplicity-one compact type are identified by the original quotient maps. -/
 theorem selected_quotients_equiv_of_multiplicity_one
     [IsSimpleModule (jointActionAlgebra η α) X] [IsSimpleModule (jointActionAlgebra ω β) Y] :

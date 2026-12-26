@@ -136,7 +136,7 @@ def planeOrthogonalCompactInclusion : AlgebraicGroupLieAlgebra ℂ O →ₗ⁅�
     rw [tangentCoefficient_lie]
     simp only [zero_smul, smul_lie, lie_smul, lie_self, smul_zero]
 
-def planeRationalPair : AlgebraicPair O planeLie where
+def planeRationalPair : PairCoordinates O planeLie where
   inclusion := planeOrthogonalCompactInclusion
   adjoint := planeOrthogonalAdjoint
 

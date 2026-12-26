@@ -1,3 +1,4 @@
+import ClassicalFPP.InvariantPairCoordinates
 import ClassicalFPP.SectionFourContentStagesAmbient
 import ClassicalFPP.SectionFourContentStagesLie
 import ClassicalFPP.ParabolicDeterminantTwist
@@ -13,30 +14,6 @@ set_option backward.isDefEq.respectTransparency.types true
 namespace ClassicalFPP.SectionFour
 
 attribute [local instance] LieRing.ofAssociativeRing
-
-private def invariantSubalgebraPair {A g : Type*} [CommRing A] [HopfAlgebra ℂ A]
-    [LieRing g] [LieAlgebra ℂ g] (P : AlgebraicPair A g) (S : LieSubalgebra ℂ g)
-    (hA : AlgebraicPointsSeparate A) (hinc : ∀ D, P.inclusion D ∈ S)
-    (hS : ∀ p x, x ∈ S → atPoint p P.adjoint x ∈ S) : AlgebraicPair A S where
-  inclusion :=
-    { toFun D := ⟨P.inclusion D, hinc D⟩
-      map_add' D E := Subtype.ext (P.inclusion.map_add D E)
-      map_smul' a D := Subtype.ext (P.inclusion.map_smul a D)
-      map_lie' := Subtype.ext (P.inclusion.map_lie _ _) }
-  adjoint :=
-    letI := P.adjoint
-    (subcomoduleOfAlgebraicPoints hA P.adjoint S.toSubmodule hS).instComodule
-
-private theorem invariantSubalgebraPair_adjoint {A g : Type*}
-    [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    (P : AlgebraicPair A g) (S : LieSubalgebra ℂ g)
-    (hA : AlgebraicPointsSeparate A) (hinc : ∀ D, P.inclusion D ∈ S)
-    (hS : ∀ p x, x ∈ S → atPoint p P.adjoint x ∈ S) :
-    (S.incl.toLinearMap.rTensor A).comp
-      (invariantSubalgebraPair P S hA hinc hS).adjoint.coact =
-      P.adjoint.coact.comp S.incl.toLinearMap :=
-  letI := P.adjoint
-  (subcomoduleOfAlgebraicPoints hA P.adjoint S.toSubmodule hS).subtype.map_coact
 
 variable (n : ℕ) (c : Fin n → ℝ) (F : ℝ → ℝ)
 private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
@@ -72,7 +49,7 @@ private theorem relative_parabolic_stable (p : B →ₐ[ℂ] ℂ) (x : L) (hx : 
 
 /-- The actual relative parabolic carries the restricted original fine
 compact action, with no additional rationality assumption. -/
-def contentStagesParabolicPair : AlgebraicPair B S :=
+def contentStagesParabolicPair : PairCoordinates B S :=
   invariantSubalgebraPair (A) (S) (compactLeviComplexAlgebraicPointsSeparate n c)
     (relative_compact_inclusion n c F) (relative_parabolic_stable n c F)
 

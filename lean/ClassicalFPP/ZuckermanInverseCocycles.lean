@@ -8,19 +8,19 @@ set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory Opposite
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] zuckermanFunctor zuckermanDerivedHomIso
 
 universe u
 variable {A B g : Type u} [CommRing A] [Bialgebra ℂ A] [CommRing B] [Bialgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair A g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  (T : PairModule.{u} P) [Projective T]
-  (V : PairModule.{u} Q) (I : CategoryTheory.InjectiveResolution V) (n : ℕ)
+  (T : GKModule.{u} P) [Projective T]
+  (V : GKModule.{u} Q) (I : CategoryTheory.InjectiveResolution V) (n : ℕ)
 
 local notation "Res" => restrictCompactFunctor r
 local notation "Γ" => zuckermanFunctor (Q := Q) hP r.coordinate.toCoalgHom.toLinearMap
@@ -40,12 +40,12 @@ set_option maxHeartbeats 600000 in
 cocycle with exactly the prescribed counit, representing the inverse of
 the existing derived Hom comparison. -/
 theorem exists_zuckermanDerivedHomIso_inverse_cocycle (α : (N).cycles n) :
-    letI : EnoughInjectives (PairModule.{u} Q) := enoughInjectives hQ
+    letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
     ∃ β : T ⟶ (K).cycles n,
       β ≫ (K).homologyπ n = ((e).inv ((N).homologyπ n α)) ≫ (res).hom ∧
       (Res).map (β ≫ (K).iCycles n) ≫ (adj).counit.app (I.cocomplex.X n) =
         (N).iCycles n α := by
-  letI : EnoughInjectives (PairModule.{u} Q) := enoughInjectives hQ
+  letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
   letI : (F).PreservesHomology := projective_linearCoyoneda_preservesHomology T
   let θ := HomologicalComplex.cyclesMap (E).inv n α
   let β := (((K).sc n).mapCyclesIso (F)).hom θ
@@ -76,5 +76,4 @@ theorem exists_zuckermanDerivedHomIso_inverse_cocycle (α : (N).cycles n) :
     (congrArg (fun g ↦ g f) (e).hom_inv_id).symm.trans (congrArg (e).inv hα')
   exact ⟨β, hlift.trans (congrArg (· ≫ (res).hom) hf), hc⟩
 
-end ClassicalFPP.PairModule
-
+end ClassicalFPP.GKModule

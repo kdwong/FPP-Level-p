@@ -14,7 +14,7 @@ universe u
 
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
   {C : UnitaryMatrixCoordinates F} {d : UnitaryBlockDatum p q}
   {B D : Type u} [CommRing B] [HopfAlgebra ℂ B] [CommRing D] [HopfAlgebra ℂ D]
 
@@ -23,7 +23,7 @@ module. Its matrix action identifies the complete translated Borel inducing
 module, with no assumed character multiplier or nonvanishing assertion. -/
 theorem unitaryDefiningDeterminant_hasInducingCharacter
     (Q : C.BlockInductionCoordinates d B D) (hd : d.IsValid)
-    (E : PairModule.{u} Q.borelPair) [FiniteDimensional ℂ E.V]
+    (E : GKModule.{u} Q.borelPair) [FiniteDimensional ℂ E.V]
     (b : Module.Basis (Fin (p + q)) ℂ E.V)
     (hlie : ∀ X : Q.borel, LinearMap.toMatrix b b (E.action X) =
       (Q.splitBasis⁻¹ : UnitaryMatrixLie p q) * C.lie (X : g) *
@@ -31,7 +31,7 @@ theorem unitaryDefiningDeterminant_hasInducingCharacter
     (hpoint : ∀ k : D →ₐ[ℂ] ℂ, LinearMap.toMatrix b b (atPoint k E.coaction) =
       (C.splitCompactMatrix Q.splitBasis).map
         (k.comp (Q.cartanRestriction.comp Q.restriction).toAlgHom))
-    (W : PairModule.{u} Q.borelPair) (hW : Q.HasInducingCharacter W) (n : ℕ) :
+    (W : GKModule.{u} Q.borelPair) (hW : Q.HasInducingCharacter W) (n : ℕ) :
     (translateUnitaryInductionCoordinates Q (n : ℤ)).HasInducingCharacter
       (pairCharacterTwist (pairDeterminantCharacter E n) W) := by
   apply translateUnitaryInduction_hasInducingCharacter Q (n : ℤ) W hW

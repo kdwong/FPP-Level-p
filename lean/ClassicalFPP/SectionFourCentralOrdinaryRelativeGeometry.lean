@@ -55,7 +55,7 @@ theorem centralOriginalOrdinaryRelative_compact_kernel :
     RingHom.ker
         (N s hs hpos μ hμ hlen hform).compact.coordinate.toAlgHom.toRingHom =
       OrdinaryInduction.SRV.vectorFixingIdeal
-        ((originalSymplecticCartanPair n).algebraicPair.adjoint)
+        ((originalSymplecticCartanPair n).pairCoordinates.adjoint)
         ((1 : ℂ) ⊗ₜ[ℝ] (G s hs hpos μ hμ hlen hform).realSplit) := by
   exact centralOriginalOrdinaryComplexRestriction_kernel s hs
 

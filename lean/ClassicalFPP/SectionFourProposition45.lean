@@ -201,7 +201,7 @@ local notation "ω" => originalNativeCompactWeight (n + 1)
 /-- The bottom-layer compact type of the prescribed ambient weight
 occurs in the original Harish--Chandra module. -/
 def SignAmbientTypeOccurs {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HCModule P V) (μ : Fin (n + 1) → ℤ)
+    (X : HarishChandraAction P V) (μ : Fin (n + 1) → ℤ)
     {η τ₀ : Fin (centralRank μ) → ℤ} (hAmbient : SignAmbientOccurrence μ η τ₀) : Prop :=
   ∃ τ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)),
     (D).IsHighestWeight τ (ω (fun a ↦ (Classical.choose hAmbient a : ℂ))) ∧
@@ -215,7 +215,7 @@ calculation. -/
 theorem moving_sign_ambient_detection_of_selected_signs
     {B V : Type} [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
     {Q : ProperThetaStableParabolic (P) B} {C : BottomLayerCartan (D) Q}
-    {X : HCModule (P) V} (I : BottomLayerInput C X) (h23 : Theorem23Statement (P))
+    {X : HarishChandraAction (P) V} (I : BottomLayerInput C X) (h23 : Theorem23Statement (P))
     (μ : Fin (n + 1) → ℤ) (hμ : I.weight = ω (fun a ↦ (μ a : ℂ)))
     {η τ₀ : Fin (centralRank μ) → ℤ} (hAmbient : SignAmbientOccurrence μ η τ₀)
     (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
@@ -245,7 +245,7 @@ theorem moving_sign_ambient_detection_of_selected_signs
 theorem moving_sign_first_level_of_selected_signs
     {B V : Type} [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
     {Q : ProperThetaStableParabolic (P) B} {C : BottomLayerCartan (D) Q}
-    {X : HCModule (P) V} (I : BottomLayerInput C X) (h23 : Theorem23Statement (P))
+    {X : HarishChandraAction (P) V} (I : BottomLayerInput C X) (h23 : Theorem23Statement (P))
     (μ : Fin (n + 1) → ℤ) (hμ : I.weight = ω (fun a ↦ (μ a : ℂ)))
     {η τ₀ : Fin (centralRank μ) → ℤ} (hAmbient : SignAmbientOccurrence μ η τ₀)
     (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)

@@ -26,14 +26,14 @@ local notation "g" => ℂ ⊗[ℝ] spR
 local instance : IsKilling ℝ spR := Langlands.RealCoveringGroups.isKilling_sp
 
 /-- The original ambient symplectic Lie algebra with its actual compact Levi group. -/
-def originalCompactLeviAmbientPair : AlgebraicPair B g where
+def originalCompactLeviAmbientPair : PairCoordinates B g where
   inclusion := (originalSymplecticCartanPair r).inclusion.comp
     (coordinateTangentMap (compactLeviComplexRestriction r c))
   adjoint := letI := compactOriginalAdjoint r
     Corestrict (M := g) (compactLeviComplexRestriction r c).toCoalgHom
 
-def originalCompactLeviRestriction : AlgebraicPair.CompactRestriction
-    (originalSymplecticCartanPair r).algebraicPair (originalCompactLeviAmbientPair r c) where
+def originalCompactLeviRestriction : PairCoordinates.CompactRestriction
+    (originalSymplecticCartanPair r).pairCoordinates (originalCompactLeviAmbientPair r c) where
   coordinate := compactLeviComplexRestriction r c
   tangent := coordinateTangentMap (compactLeviComplexRestriction r c)
   inclusion_eq := rfl
@@ -41,33 +41,33 @@ def originalCompactLeviRestriction : AlgebraicPair.CompactRestriction
   adjoint_eq := rfl
 
 /-- The original defining representation restricted to the original compact Levi. -/
-def originalCompactLeviDefiningPairModule : PairModule (originalCompactLeviAmbientPair r c) :=
-  PairModule.restrictCompact (originalCompactLeviRestriction r c)
-    (originalSymplecticDefiningPairModule r)
+def originalCompactLeviDefiningGKModule : GKModule (originalCompactLeviAmbientPair r c) :=
+  GKModule.restrictCompact (originalCompactLeviRestriction r c)
+    (originalSymplecticDefiningGKModule r)
 
-instance originalCompactLeviDefiningPairModule_finite :
-    FiniteDimensional ℂ (originalCompactLeviDefiningPairModule r c).V :=
+instance originalCompactLeviDefiningGKModule_finite :
+    FiniteDimensional ℂ (originalCompactLeviDefiningGKModule r c).V :=
   inferInstanceAs (FiniteDimensional ℂ (Idx → ℂ))
 
-theorem originalCompactLeviDefiningPairModule_action (X : g) :
-    LinearMap.toMatrixAlgEquiv' ((originalCompactLeviDefiningPairModule r c).action X) =
+theorem originalCompactLeviDefiningGKModule_action (X : g) :
+    LinearMap.toMatrixAlgEquiv' ((originalCompactLeviDefiningGKModule r c).action X) =
       (symplecticComplexification X).val :=
-  originalSymplecticDefiningPairModule_action r X
+  originalSymplecticDefiningGKModule_action r X
 
-theorem originalCompactLeviDefiningPairModule_compact (f : B →ₐ[ℂ] ℂ) :
-    LinearMap.toMatrixAlgEquiv' (atPoint f (originalCompactLeviDefiningPairModule r c).coaction) =
+theorem originalCompactLeviDefiningGKModule_compact (f : B →ₐ[ℂ] ℂ) :
+    LinearMap.toMatrixAlgEquiv' (atPoint f (originalCompactLeviDefiningGKModule r c).coaction) =
       (compactLeviComplexDefiningMatrix r c).map f := by
-  have he : atPoint f (originalCompactLeviDefiningPairModule r c).coaction =
+  have he : atPoint f (originalCompactLeviDefiningGKModule r c).coaction =
       atPoint (f.comp (compactLeviComplexRestriction r c).toAlgHom)
-        (originalSymplecticDefiningPairModule r).coaction := by
+        (originalSymplecticDefiningGKModule r).coaction := by
     apply LinearMap.ext
     intro v
     change LinearMap.tensorComponent f.toLinearMap
       (TensorProduct.map LinearMap.id (compactLeviComplexRestriction r c).toCoalgHom.toLinearMap
-        ((originalSymplecticDefiningPairModule r).coaction.coact v)) = _
+        ((originalSymplecticDefiningGKModule r).coaction.coact v)) = _
     rw [LinearMap.tensorComponent_map, LinearMap.id_apply]
     rfl
-  rw [he, originalSymplecticDefiningPairModule_compact,
+  rw [he, originalSymplecticDefiningGKModule_compact,
     compactLeviComplexDefiningMatrix_restriction, Matrix.map_map]
   rfl
 

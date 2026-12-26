@@ -8,7 +8,7 @@ import ClassicalFPP.ZuckermanTensorProjection
 
 noncomputable section
 
-open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.PairModule
+open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.GKModule
 open scoped TensorProduct
 
 namespace ClassicalFPP.PairHecke
@@ -23,13 +23,13 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T U : PairModule.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
+  (T U : GKModule.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
 
 local notation "T₀" => restrictCompact r T
 local notation "U₀" => restrictCompact r U
@@ -63,7 +63,7 @@ local notation "a₀" => bernsteinTensorCoefficientAssoc r hC hB T U
 set_option backward.isDefEq.respectTransparency false in
 omit [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V] in
 private theorem bernsteinTensorCoefficientAssoc_tmul
-    (X : PairModule.{u} Q) (x : X.V) (t : T.V) (u : U.V) :
+    (X : GKModule.{u} Q) (x : X.V) (t : T.V) (u : U.V) :
     linearMap ((a₀).hom.app X) ((x ⊗ₜ[ℂ] t) ⊗ₜ[ℂ] u) = x ⊗ₜ[ℂ] (t ⊗ₜ[ℂ] u) := by
   let c := restrictCompactTensorIso r hC hB U
   have h : linearMap (c.inv.app T) (t ⊗ₜ[ℂ] u) = t ⊗ₜ[ℂ] u :=
@@ -79,7 +79,7 @@ set_option maxRecDepth 6500 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Two successive Bernstein tensor projections agree with the tensor product
 projection under reassociation of the two factors. -/
-theorem bernsteinTensorProjection_comp (X : PairModule.{u} Q) :
+theorem bernsteinTensorProjection_comp (X : GKModule.{u} Q) :
     (FU).map (((p) T).hom.app X) ≫ ((p) U).hom.app ((FT₀).obj X) ≫
       (Ind).map ((a₀).hom.app X) =
     (a).hom.app ((Ind).obj X) ≫ ((p) (TU)).hom.app X := by
@@ -159,7 +159,7 @@ theorem bernsteinTensorProjection_comp (X : PairModule.{u} Q) :
 
 section Derived
 
-variable [EnoughProjectives (PairModule.{u} Q)]
+variable [EnoughProjectives (GKModule.{u} Q)]
 
 local notation "LInd" => bernsteinDerived D hD hDfin S hS hSfin r hP hQ
 local notation "pD" => bernsteinDerivedTensorIsoObj D hD hDfin S hS hSfin r hP hQ i₀ h₀ hC hB
@@ -181,7 +181,7 @@ set_option maxHeartbeats 2100000 in
 set_option maxRecDepth 6000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The tensor composition identity holds in each left derived degree. -/
-theorem bernsteinDerivedTensorProjection_comp {X : PairModule.{u} Q}
+theorem bernsteinDerivedTensorProjection_comp {X : GKModule.{u} Q}
     (P' : ProjectiveResolution X) (n : ℕ) :
     (FU).map (((pD) T P' n).hom) ≫ ((pD) U ((FT₀).mapProjectiveResolution P') n).hom ≫
       ((LInd) n).map ((a₀).hom.app X) =

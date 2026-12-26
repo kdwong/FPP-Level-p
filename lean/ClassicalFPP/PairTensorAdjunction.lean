@@ -7,21 +7,21 @@ noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule WithConv
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
 
 variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair A g} (hA : AlgebraicPointsSeparate A)
+  {P : PairCoordinates A g} (hA : AlgebraicPointsSeparate A)
 
-private theorem tensorProduct_atPoint (X Y : PairModule.{u} P) (p : A →ₐ[ℂ] ℂ) (x : X.V) (y : Y.V) :
+private theorem tensorProduct_atPoint (X Y : GKModule.{u} P) (p : A →ₐ[ℂ] ℂ) (x : X.V) (y : Y.V) :
     atPoint p (tensorProduct X Y hA).coaction (x ⊗ₜ[ℂ] y) =
       atPoint p X.coaction x ⊗ₜ[ℂ] atPoint p Y.coaction y :=
   atPoint_tensor p X.coaction Y.coaction x y
 
-variable (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+variable (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
 
 local notation "Tᵛ" => finiteDualModule hA T
 local notation "F" => tensorRight T hA
@@ -29,18 +29,18 @@ local notation "G" => tensorRight Tᵛ hA
 local notation "Points" => WithConv (A →ₐ[ℂ] ℂ)
 
 /-- Evaluation of a tensor with the finite contragredient. -/
-def tensorDualEval (Y : PairModule.{u} P) :
+def tensorDualEval (Y : GKModule.{u} P) :
     ((G).obj Y).V ≃ₗ[ℂ] (T.V →ₗ[ℂ] Y.V) :=
   (TensorProduct.comm ℂ Y.V (Module.Dual ℂ T.V)).trans (dualTensorHomEquiv ℂ T.V Y.V)
 
 local notation "E" => tensorDualEval hA T
 
-theorem tensorDualEval_tmul (Y : PairModule.{u} P) (y : Y.V) (f : Module.Dual ℂ T.V) (t : T.V) :
+theorem tensorDualEval_tmul (Y : GKModule.{u} P) (y : Y.V) (f : Module.Dual ℂ T.V) (t : T.V) :
     E Y (y ⊗ₜ[ℂ] f) t = f t • y := by
   change dualTensorHom ℂ T.V Y.V (TensorProduct.comm ℂ _ _ (y ⊗ₜ[ℂ] f)) t = _
   rw [TensorProduct.comm_tmul, dualTensorHom_apply]
 
-theorem tensorDualEval_action (Y : PairModule.{u} P) (x : g) (z : ((G).obj Y).V) (t : T.V) :
+theorem tensorDualEval_action (Y : GKModule.{u} P) (x : g) (z : ((G).obj Y).V) (t : T.V) :
     E Y (((G).obj Y).action x z) t = Y.action x (E Y z t) - E Y z (T.action x t) := by
   induction z using TensorProduct.induction_on with
   | zero => simp
@@ -51,7 +51,7 @@ theorem tensorDualEval_action (Y : PairModule.{u} P) (x : g) (z : ((G).obj Y).V)
     rw [tensorProduct_action_tmul Y Tᵛ hA x y f, map_add, LinearMap.add_apply]
     simp only [tensorDualEval_tmul hA T Y, finiteDualModule_action_apply hA T, map_smul, neg_smul, sub_eq_add_neg]
 
-theorem tensorDualEval_atPoint (Y : PairModule.{u} P) (p : Points)
+theorem tensorDualEval_atPoint (Y : GKModule.{u} P) (p : Points)
     (z : ((G).obj Y).V) (t : T.V) :
     E Y (atPoint p.ofConv ((G).obj Y).coaction z) t =
       atPoint p.ofConv Y.coaction (E Y z (atPoint (p⁻¹).ofConv T.coaction t)) := by
@@ -63,7 +63,8 @@ theorem tensorDualEval_atPoint (Y : PairModule.{u} P) (p : Points)
     rw [tensorProduct_atPoint hA Y Tᵛ p.ofConv y f]
     simp only [tensorDualEval_tmul hA T Y, finiteDualModule_atPoint hA T, map_smul]
 
-private theorem tensorDualEval_map {Y Z : PairModule.{u} P} (f : Y ⟶ Z)
+/-- Evaluation commutes with a morphism of the coefficient module. -/
+theorem tensorDualEval_map {Y Z : GKModule.{u} P} (f : Y ⟶ Z)
     (z : ((G).obj Y).V) (t : T.V) :
     E Z (linearMap ((G).map f) z) t = linearMap f (E Y z t) := by
   induction z using TensorProduct.induction_on with
@@ -73,7 +74,7 @@ private theorem tensorDualEval_map {Y Z : PairModule.{u} P} (f : Y ⟶ Z)
     change E Z (((linearMap f).rTensor (Module.Dual ℂ T.V)) (y ⊗ₜ[ℂ] φ)) t = _
     rw [LinearMap.rTensor_tmul, tensorDualEval_tmul hA T Z, tensorDualEval_tmul hA T Y, map_smul]
 
-variable {X Y : PairModule.{u} P}
+variable {X Y : GKModule.{u} P}
 
 private def transposeLinear (f : (F).obj X ⟶ Y) : X.V →ₗ[ℂ] ((G).obj Y).V :=
   (E Y).symm.toLinearMap.comp (TensorProduct.curry (linearMap f))
@@ -143,7 +144,7 @@ private def tensorUntranspose (f : X ⟶ (G).obj Y) : (F).obj X ⟶ Y := by
       rfl
     exact LinearMap.congr_fun h z
 
-private def tensorDualHomEquiv (X Y : PairModule.{u} P) : ((F).obj X ⟶ Y) ≃ (X ⟶ (G).obj Y) where
+private def tensorDualHomEquiv (X Y : GKModule.{u} P) : ((F).obj X ⟶ Y) ≃ (X ⟶ (G).obj Y) where
   toFun := tensorTranspose hA T
   invFun := tensorUntranspose hA T
   left_inv f := hom_ext (by
@@ -158,7 +159,7 @@ private def tensorDualHomEquiv (X Y : PairModule.{u} P) : ((F).obj X ⟶ Y) ≃ 
     exact transposeLinear_eval hA T (tensorUntranspose hA T f) v t)
 
 /-- The tensor–Hom correspondence is complex linear on equivariant maps. -/
-def tensorDualHomLinearEquiv (X Y : PairModule.{u} P) :
+def tensorDualHomLinearEquiv (X Y : GKModule.{u} P) :
     ((F).obj X ⟶ Y) ≃ₗ[ℂ] (X ⟶ (G).obj Y) where
   toEquiv := tensorDualHomEquiv hA T X Y
   map_add' f g := hom_ext (by
@@ -187,7 +188,7 @@ theorem tensorDualHomLinearEquiv_apply_eval (f : (F).obj X ⟶ Y) (v : X.V) (t :
       linearMap f (v ⊗ₜ[ℂ] t) :=
   transposeLinear_eval hA T f v t
 
-theorem tensorDualHomLinearEquiv_precomp {X' X Y : PairModule.{u} P} (a : X' ⟶ X) (f : (F).obj X ⟶ Y) :
+theorem tensorDualHomLinearEquiv_precomp {X' X Y : GKModule.{u} P} (a : X' ⟶ X) (f : (F).obj X ⟶ Y) :
     tensorDualHomLinearEquiv hA T X' Y ((F).map a ≫ f) =
       a ≫ tensorDualHomLinearEquiv hA T X Y f := by
   apply hom_ext
@@ -202,7 +203,7 @@ theorem tensorDualHomLinearEquiv_precomp {X' X Y : PairModule.{u} P} (a : X' ⟶
   change linearMap f (((linearMap a).rTensor T.V) (v ⊗ₜ[ℂ] t)) = _
   rw [LinearMap.rTensor_tmul]
 
-/-- Tensoring with a finite-dimensional pair module is left adjoint to tensoring with its dual. -/
+/-- Tensoring with a finite-dimensional joint module is left adjoint to tensoring with its dual. -/
 def tensorDualAdjunction : F ⊣ G :=
   Adjunction.mkOfHomEquiv
     { homEquiv := tensorDualHomEquiv hA T
@@ -229,10 +230,10 @@ def tensorDualAdjunction : F ⊣ G :=
         rw [tensorDualEval_map, transposeLinear_eval, transposeLinear_eval, linearMap_comp]
         rfl }
 
-/-- Tensoring a projective pair module with a finite-dimensional pair module preserves projectivity. -/
+/-- Tensoring a projective joint module with a finite-dimensional joint module preserves projectivity. -/
 theorem tensorRight_preservesProjectiveObjects : (F).PreservesProjectiveObjects := by
   let _ : (G).PreservesEpimorphisms :=
     ⟨fun f _ ↦ epi_of_surjective _ (LinearMap.rTensor_surjective _ (surjective_of_epi f))⟩
   exact Functor.preservesProjectiveObjects_of_adjunction_of_preservesEpimorphisms (tensorDualAdjunction hA T)
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

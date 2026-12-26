@@ -24,11 +24,11 @@ variable {A₁ A₂ B g₁ g₂ g : Type u}
   [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g₁] [LieAlgebra ℂ g₁] [LieRing g₂] [LieAlgebra ℂ g₂]
   [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g}
-  {P₁ : AlgebraicPair (ℂ ⊗[ℝ] A₁) g₁} {P₂ : AlgebraicPair (ℂ ⊗[ℝ] A₂) g₂}
+  {P : PairCoordinates B g}
+  {P₁ : PairCoordinates (ℂ ⊗[ℝ] A₁) g₁} {P₂ : PairCoordinates (ℂ ⊗[ℝ] A₂) g₂}
 
 local notation "Bprod" => ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂)
-local notation "Pprod" => productAlgebraicPair P₁ P₂
+local notation "Pprod" => productPairCoordinates P₁ P₂
 
 /-- The compact type of a product, viewed in the original Levi coordinates. -/
 def productLeviCompactType (Φ : B ≃ₐc[ℂ] Bprod)
@@ -45,7 +45,7 @@ def productLeviCompactType (Φ : B ≃ₐc[ℂ] Bprod)
     · exact Or.inr ((e.apply_symm_apply S).symm.trans ((congrArg e h).trans e.map_top))
 
 theorem productLeviCompactType_isotypic (Φ : B ≃ₐc[ℂ] Bprod)
-    (θ : CompactType (A₁ ⊗[ℝ] A₂)) (Z : PairModule.{u} P) :
+    (θ : CompactType (A₁ ⊗[ℝ] A₂)) (Z : GKModule.{u} P) :
     (productLeviCompactType Φ θ).isotypic Z.coaction =
       θ.isotypic (corestrictRationalComodule («C» := B) («D» := Bprod)
         Φ.toBialgHom.toCoalgHom Z.coaction) := by
@@ -71,7 +71,7 @@ theorem productLeviCompactType_isotypic (Φ : B ≃ₐc[ℂ] Bprod)
 /-- A surjection from one compact type to another lets every copy of the
 target type be read as an image of the source type. -/
 theorem leviCompactType_isotypic_le_of_type_surjection
-    (S T : LeviCompactType B) (Z : PairModule.{u} P)
+    (S T : LeviCompactType B) (Z : GKModule.{u} P)
     (f : letI := S.action; letI := T.action; Hom ℂ B (Fin S.dim → ℂ) (Fin T.dim → ℂ))
     (hf : Function.Surjective f) :
     T.isotypic Z.coaction ≤ S.isotypic Z.coaction := by
@@ -92,7 +92,7 @@ The pair coordinates and the tensor isomorphism retain the compact and
 Lie actions and identify their real conjugations. -/
 structure LeviProductPresentation
     (Γ : PairConjugation P) (γ₁ : PairConjugation P₁) (γ₂ : PairConjugation P₂)
-    (Z : PairModule.{u} P) (J : PairModule.{u} P₁) (W : PairModule.{u} P₂) where
+    (Z : GKModule.{u} P) (J : GKModule.{u} P₁) (W : GKModule.{u} P₂) where
   coordinates : B ≃ₐc[ℂ] Bprod
   lie : (g₁ × g₂) ≃ₗ⁅ℂ⁆ g
   conjugation : PairConjugation (B := Bprod) (g := g₁ × g₂) Pprod
@@ -100,7 +100,7 @@ structure LeviProductPresentation
   compact_conjugation : ∀ z, coordinates (Γ.coordinate.equiv z) =
     conjugation.coordinate.equiv (coordinates z)
   product_conjugation : ProductConjugationCompatibility γ₁ γ₂ conjugation
-  productModule : PairModule.{u} Pprod
+  productModule : GKModule.{u} Pprod
   intoOriginal : letI := productModule.coaction
     letI := corestrictRationalComodule («C» := B) («D» := Bprod)
       coordinates.toBialgHom.toCoalgHom Z.coaction
@@ -122,7 +122,7 @@ structure LeviProductPresentation
 /-- The prescribed tensor isomorphism with values in the original Levi. -/
 def LeviProductPresentation.tensorMap
     {Γ : PairConjugation P} {γ₁ : PairConjugation P₁} {γ₂ : PairConjugation P₂}
-    {Z : PairModule.{u} P} {J : PairModule.{u} P₁} {W : PairModule.{u} P₂}
+    {Z : GKModule.{u} P} {J : GKModule.{u} P₁} {W : GKModule.{u} P₂}
     (L : LeviProductPresentation Γ γ₁ γ₂ Z J W) : (J.V ⊗[ℂ] W.V) →ₗ[ℂ] Z.V := by
   letI := productRationalTensor J.coaction W.coaction
   letI := L.productModule.coaction
@@ -135,7 +135,7 @@ module. The isomorphism with the prescribed external product is used
 simultaneously for the form and for every compact type. -/
 theorem LeviProductPresentation.spectator_slice_of_scalar
     {Γ : PairConjugation P} {γ₁ : PairConjugation P₁} {γ₂ : PairConjugation P₂}
-    {Z : PairModule.{u} P} {J : PairModule.{u} P₁} {W : PairModule.{u} P₂}
+    {Z : GKModule.{u} P} {J : GKModule.{u} P₁} {W : GKModule.{u} P₂}
     (L : LeviProductPresentation Γ γ₁ γ₂ Z J W) (b : Z.InvariantHermitianForm Γ) (hb : b.toForm ≠ 0)
     (hscalar : ∀ H G : J.InvariantHermitianForm γ₁,
       H.toForm ≠ 0 → G.toForm ≠ 0 → ∃ r : ℝ, r ≠ 0 ∧ G.toForm = (r : ℂ) • H.toForm)
@@ -215,7 +215,7 @@ module. The isomorphism with the prescribed external product is used
 simultaneously for the form and for every compact type. -/
 theorem LeviProductPresentation.spectator_slice
     {Γ : PairConjugation P} {γ₁ : PairConjugation P₁} {γ₂ : PairConjugation P₂}
-    {Z : PairModule.{u} P} {J : PairModule.{u} P₁} {W : PairModule.{u} P₂}
+    {Z : GKModule.{u} P} {J : GKModule.{u} P₁} {W : GKModule.{u} P₂}
     (L : LeviProductPresentation Γ γ₁ γ₂ Z J W) (b : Z.InvariantHermitianForm Γ) (hb : b.toForm ≠ 0)
     (hJ : J.IsIrreducible) (hadm : HasFiniteMultiplicities J.coaction) (hW : W.IsIrreducible)
     (ε₁ : K₁ →* WithConv ((ℂ ⊗[ℝ] A₁) →ₐ[ℂ] ℂ))
@@ -234,10 +234,10 @@ theorem LeviProductPresentation.spectator_slice
         IsRationalProductCompactType τ σ θ → ∀ x ∈ τ.isotypic J.coaction,
           L.tensorMap (x ⊗ₜ[ℂ] w) ∈ (productLeviCompactType L.coordinates θ).isotypic Z.coaction :=
   L.spectator_slice_of_scalar b hb
-    (fun H G hH hG ↦ PairModule.InvariantHermitianForm.pair_exists_nonzero_real_scalar
+    (fun H G hH hG ↦ GKModule.InvariantHermitianForm.pair_exists_nonzero_real_scalar
       ε₁ hε₁ hr₁ H G hc₁ hJ hadm hH hG)
     ε₁ hε₁ ε₂ hε₂ h₀ hh₀ σ
-    (fun H hH ↦ PairModule.InvariantHermitianForm.pair_occurring_type_has_nonisotropic_vector
+    (fun H hH ↦ GKModule.InvariantHermitianForm.pair_occurring_type_has_nonisotropic_vector
       ε₂ hε₂ hr₂ H hc₂ hW hH σ hσ)
 
 end ClassicalFPP.SectionThree

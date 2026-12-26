@@ -39,7 +39,7 @@ theorem centralOriginalSelectedLevi_exists_discrete_coefficient
     (h42 : (K).Proposition42ForwardStatement)
     (h23 : Theorem23Statement (P))
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HCModule (P) V)
+    (X : HarishChandraAction (P) V)
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible)
     (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)
@@ -48,11 +48,11 @@ theorem centralOriginalSelectedLevi_exists_discrete_coefficient
     let Z := (originalContentBottomLayerInput n μ hμ
       (central_signedContent_ne_zero s hpos μ hlen hform)
       X δ hX hlow hweight).selectedLevi h23
-    ∃ γ : PairModule (C),
+    ∃ γ : GKModule (C),
       OrdinaryInduction.IsFineAt γ ((G).lambda - (G).rhoU) ∧
       (∃ f : γ.V →ₗ[ℂ] (Fin Z.lowestType.dim → ℂ), f ≠ 0 ∧
         γ.Intertwines
-          (centralOriginalLowestFinePairModule s hs hpos μ hμ hlen hform Z.lowestType) f) ∧
+          (centralOriginalLowestFineGKModule s hs hpos μ hμ hlen hform Z.lowestType) f) ∧
       (centralOriginalDiscreteCoefficient s hs hpos μ hμ hlen hform γ).IsHarishChandra ∧
       (centralOriginalDiscreteCoefficient s hs hpos μ hμ hlen hform γ).IsIrreducible ∧
       (∀ (H : (G).splitSpace)

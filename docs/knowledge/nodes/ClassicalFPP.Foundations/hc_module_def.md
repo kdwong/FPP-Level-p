@@ -16,16 +16,22 @@ lean:
   repository: fpp
   modules:
   - ClassicalFPP.HarishChandra
+  - SharedGK.Basic
+  - SharedGK.Evaluation
+  - SharedGK.Representations
   declarations:
-  - ClassicalFPP.HCModule
-  - ClassicalFPP.HCModule.IsIrreducible
-  - ClassicalFPP.HCModule.locallyFinite
-  - ClassicalFPP.HCModule.InvariantHermitianForm
-  - ClassicalFPP.HCModule.InvariantHermitianForm.Nondegenerate
-  - ClassicalFPP.HCModule.InvariantHermitianForm.PositiveDefinite
-  - ClassicalFPP.HCModule.InvariantHermitianForm.nondegenerate_of_positiveDefinite
-  - ClassicalFPP.HCModule.IsUnitarizable
-  - ClassicalFPP.HCModule.HasInfinitesimalCharacter
+  - ClassicalFPP.HarishChandraAction
+  - ClassicalFPP.HarishChandraAction.IsIrreducible
+  - ClassicalFPP.HarishChandraAction.locallyFinite
+  - ClassicalFPP.HarishChandraAction.InvariantHermitianForm
+  - ClassicalFPP.HarishChandraAction.InvariantHermitianForm.Nondegenerate
+  - ClassicalFPP.HarishChandraAction.InvariantHermitianForm.PositiveDefinite
+  - ClassicalFPP.HarishChandraAction.InvariantHermitianForm.nondegenerate_of_positiveDefinite
+  - ClassicalFPP.HarishChandraAction.IsUnitarizable
+  - ClassicalFPP.HarishChandraAction.HasInfinitesimalCharacter
+  - ClassicalFPP.PairCoordinates.harishChandra_iff_isHarishChandraModule
+  - ClassicalFPP.GKModule.realize_hc
+  - Langlands.HarishChandra.GK.isHC_iff
 verification:
   definition: accepted
   proof: not_applicable
@@ -33,6 +39,8 @@ verification:
 ---
 
 # Rational Harish–Chandra modules and invariant forms
+
+**Definition.** Let $H=(\mathfrak g,K)$ be a complex algebraic Harish–Chandra pair. In the category `Langlands.HarishChandra.GK` of ABPTV, an object has a rational $K$-action and a Lie algebra action compatible with conjugation and with the differential of the $K$-action. The full subcategory `Langlands.HarishChandra.HC` consists of the objects finitely generated over $U(\mathfrak g)$ with finite multiplicities for the entire group $K$. A rational action corresponds to a unique $\mathbb C[K]$-coaction by `Langlands.HarishChandra.comoduleEquivalence`. Under this correspondence the condition on the two actions is precisely `IsHarishChandraModule`.
 
 **Statement.** Define an algebraic Harish–Chandra module by a rational compact coaction, a Lie algebra action, their compatibility, finite generation, and admissibility. Define irreducibility, Hermitian invariance, nondegeneracy, unitarizability, and the action of the enveloping-algebra center by a specified character.
 

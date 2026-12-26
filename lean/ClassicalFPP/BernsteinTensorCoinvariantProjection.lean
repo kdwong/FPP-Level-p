@@ -4,7 +4,7 @@ import ClassicalFPP.BernsteinOrdinaryTensorReciprocity
 import ClassicalFPP.CompactRestrictionTensorBidual
 
 noncomputable section
-open CategoryTheory ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open CategoryTheory ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 
 namespace ClassicalFPP.PairHecke
 universe u
@@ -17,13 +17,13 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C]
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
 
 local notation "Ind" => bernsteinFunctor D hD hDfin S hS hSfin r hP hQ
 local notation "Res" => restrictCompactFunctor r
@@ -45,7 +45,7 @@ local notation "E" => bernsteinHomEquivOfCommonUnit D hD hDfin S hS hSfin r hP h
 set_option maxHeartbeats 1600000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The tensor coinvariant transfer is the tensor projection followed by ordinary coinvariant transfer. -/
-theorem bernsteinTensorCoinvariantIso_projection (X : PairModule.{u} Q) :
+theorem bernsteinTensorCoinvariantIso_projection (X : GKModule.{u} Q) :
     (qT).hom.app X = (coinvariantFunctor P).map ((p).hom.app X) ≫
       (q).hom.app ((H).obj X) ≫
         (coinvariantFunctor Q).map (tensorRightFactorMap hB X (d).hom) := by
@@ -161,7 +161,7 @@ theorem bernsteinTensorCoinvariantIso_projection (X : PairModule.{u} Q) :
 set_option backward.isDefEq.respectTransparency false in
 /-- The tensor coinvariant factorization holds termwise as an equality of maps of complexes. -/
 theorem bernsteinTensorCoinvariantIso_projection_chain
-    (J : ChainComplex (PairModule.{u} Q) ℕ) :
+    (J : ChainComplex (GKModule.{u} Q) ℕ) :
     ((Functor.mapHomologicalComplexCompIso (qT) (ComplexShape.down ℕ)).app J).hom =
       ((coinvariantFunctor P).mapHomologicalComplex (ComplexShape.down ℕ)).map
           ((NatTrans.mapHomologicalComplex (p).hom (ComplexShape.down ℕ)).app J) ≫

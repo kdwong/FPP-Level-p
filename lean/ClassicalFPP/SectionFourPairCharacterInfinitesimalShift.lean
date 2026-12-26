@@ -29,7 +29,7 @@ def pairCharacterCartanShift (χ : PairCharacter Q.leviPair) : Module.Dual ℂ Q
 its actual differential on the original full Cartan. The assertion
 retains the Harish--Chandra projection witness, including the center. -/
 theorem pairCharacterTwist_hasLeviInfinitesimalCharacter
-    (χ : PairCharacter Q.leviPair) (Z : PairModule.{v} Q.leviPair)
+    (χ : PairCharacter Q.leviPair) (Z : GKModule.{v} Q.leviPair)
     (lam : Module.Dual ℂ Q.C.h) (hZ : Q.HasLeviInfinitesimalCharacter Z lam) :
     Q.HasLeviInfinitesimalCharacter (pairCharacterTwist χ Z)
       (lam + pairCharacterCartanShift Q χ) := by

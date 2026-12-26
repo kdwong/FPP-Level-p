@@ -74,18 +74,18 @@ lean:
   - ClassicalFPP.PairHecke.hermitianInductionComparison_compactEvaluation_of_fixedCut
   - ClassicalFPP.CompactHecke.exists_colinear_generalized_inverse
   - ClassicalFPP.RationalComodule.restrictedDualTranspose_exact
-  - ClassicalFPP.PairModule.restrictedHermitianDualFunctor_evaluation
-  - ClassicalFPP.PairModule.restrictedHermitianDualFunctor_map_exact
-  - ClassicalFPP.PairModule.restrictedHermitianTransposeEquiv
-  - ClassicalFPP.PairModule.restrictedHermitianDual_homologyIso
-  - ClassicalFPP.PairModule.restrictedHermitianDual_homologyIso_naturality
-  - ClassicalFPP.PairModule.restrictedHermitianDual_injectiveResolution_ι_zero
-  - ClassicalFPP.PairModule.restrictedHermitianDual_injectiveResolution_restrict_ι_zero
-  - ClassicalFPP.PairModule.restrictedHermitianDual_homologyIso_restriction
+  - ClassicalFPP.GKModule.restrictedHermitianDualFunctor_evaluation
+  - ClassicalFPP.GKModule.restrictedHermitianDualFunctor_map_exact
+  - ClassicalFPP.GKModule.restrictedHermitianTransposeEquiv
+  - ClassicalFPP.GKModule.restrictedHermitianDual_homologyIso
+  - ClassicalFPP.GKModule.restrictedHermitianDual_homologyIso_naturality
+  - ClassicalFPP.GKModule.restrictedHermitianDual_injectiveResolution_ι_zero
+  - ClassicalFPP.GKModule.restrictedHermitianDual_injectiveResolution_restrict_ι_zero
+  - ClassicalFPP.GKModule.restrictedHermitianDual_homologyIso_restriction
   - ClassicalFPP.PairHecke.bernsteinDerivedHermitianDualIsoCohomology
-  - ClassicalFPP.PairModule.restrictedHermitianDualAdjunction
-  - ClassicalFPP.PairModule.restrictedHermitianDual_injective_of_projective
-  - ClassicalFPP.PairModule.restrictedHermitianDual_injectiveResolution
+  - ClassicalFPP.GKModule.restrictedHermitianDualAdjunction
+  - ClassicalFPP.GKModule.restrictedHermitianDual_injective_of_projective
+  - ClassicalFPP.GKModule.restrictedHermitianDual_injectiveResolution
   - ClassicalFPP.PairHecke.derivedHermitianComparison_of_natIso
   - ClassicalFPP.PairHecke.derivedHermitianComparison_naturality
   - ClassicalFPP.PairHecke.derivedHermitianComparisonNatIso_hom_app_resolution
@@ -93,15 +93,15 @@ lean:
   - ClassicalFPP.PairHecke.bernsteinDerivedFormMap_pullback
   - ClassicalFPP.dualInductionComparison
   - ClassicalFPP.dualInductionComparison_transpose
-  - ClassicalFPP.PairModule.conjugateCompactRestrictionIso
-  - ClassicalFPP.PairModule.hermitianInductionComparison
+  - ClassicalFPP.GKModule.conjugateCompactRestrictionIso
+  - ClassicalFPP.GKModule.hermitianInductionComparison
   - ClassicalFPP.PairHecke.completedRestrictionDualIso
   - ClassicalFPP.PairHecke.hermitianInductionComparison_compactEvaluation
   - ClassicalFPP.PairHecke.bernsteinDerivedHermitianDualIso
   - ClassicalFPP.CartanPair.compactLiePairConjugation
   - ClassicalFPP.ProperThetaStableParabolic.compactLieAtLeviGroupConjugation
-  - ClassicalFPP.PairModule.restrictedHermitianDual_restrictLieNatIso
-  - ClassicalFPP.PairModule.restrictedHermitianDual_restrictLieNatIso_evaluation
+  - ClassicalFPP.GKModule.restrictedHermitianDual_restrictLieNatIso
+  - ClassicalFPP.GKModule.restrictedHermitianDual_restrictLieNatIso_evaluation
   - ClassicalFPP.HomologyComparison.mapHomologyIso_op_hom
   - ClassicalFPP.HomologyComparison.dual_homology_restriction
   - ClassicalFPP.HomologyComparison.dual_comparison_transport
@@ -179,7 +179,7 @@ The class $[a\otimes x]$ is the image of the compact Hecke tensor under the actu
 
 **Proof.** Transpose $F$ and $g_F$ using the established Hermitian dual adjunctions. The existing comparison-of-mates identity identifies their actual Bernstein adjoint morphisms through the completed restriction comparison. Apply the already proved Bernstein adjunction evaluation on the compact Hecke generator and the completed Hermitian restriction evaluation. The two Hermitian transposes give the displayed equality. $\square$
 
-The former compact-projection formula is now a specialization of this one proof, with $T=D(\Pi X)$, $F$ the identity and $a$ a compact local identity. Its signature and the fixed-projection corollary are unchanged. The new general declaration and the two existing declarations have been examined after import, using only propositional extensionality, classical choice and quotient soundness. The derived formula for arbitrary finite sums of compact generators is established in the Bernstein--Shapiro evaluation results; the normalized inducing-form identity and selected-constituent comparison remain required. This proposition does not yet prove the normalized inducing-form identity, the selected-constituent signatures or External Theorem 2.3.
+The former compact-projection formula is now a specialization of this one proof, with $T=D(\Pi X)$, $F$ the identity and $a$ a compact local identity. Its signature and the fixed-projection corollary are unchanged. The new general declaration and the two existing declarations have been examined after import, using only propositional extensionality, classical choice and quotient soundness. The derived formula for arbitrary finite sums of compact generators is established in the Bernstein--Shapiro evaluation results. The normalized comparison on the selected constituent occurs in [Theorem 2.3](../../paper/02.md#result-2-3).
 
 
 **Theorem.** Fix a determinant coordinate $\varepsilon$ and a compact middle comparison $E_0$ with the prescribed finite-compact-Hom characterization. There exists one ambient middle comparison $E$ such that the canonical derived restriction square commutes for every ambient coefficient module $Y$:

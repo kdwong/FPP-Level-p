@@ -105,7 +105,7 @@ theorem finrank_compactOppositeLeviQuotient :
 /-- Relative homology on the actual compact opposite parabolic vanishes
 above the cohomological induction degree. -/
 theorem compactOppositeRelativeHomology_isZero_above_degree
-    (Y : PairModule.{u} (Q.compactOppositeParabolicPair hC hB))
+    (Y : GKModule.{u} (Q.compactOppositeParabolicPair hC hB))
     (n : ℕ) (hn : Q.degree < n) :
     IsZero ((LieCochain.compactPairRelativeChainComplex (H)
       (Q.compactOppositeParabolicPair hC hB) (Q.compactOppositeLeviTangentPair hC hB)

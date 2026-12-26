@@ -26,7 +26,7 @@ attribute [local instance] LieRing.ofAssociativeRing
 
 variable {B g I : Type*} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [Fintype I] [DecidableEq I]
-  {P : AlgebraicPair B g} {X : PairModule P} {k : I → ℕ}
+  {P : PairCoordinates B g} {X : GKModule P} {k : I → ℕ}
   {plane : I → g →ₗ⁅ℂ⁆ planeLie}
   {compact : I → planeOrthogonalCoordinateAlgebra →ₐc[ℂ] B}
   {chi : GroupLike ℂ B}

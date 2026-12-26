@@ -89,7 +89,7 @@ theorem centralOriginalOrdinaryComplexSplit_matrix :
 /-- The actual restricted rational adjoint coaction fixes the chosen
 central real split element. -/
 theorem centralOriginalOrdinaryAdjoint_fixes_split :
-    (coordinateRestrictedPair (originalSymplecticCartanPair n).algebraicPair
+    (coordinateRestrictedPair (originalSymplecticCartanPair n).pairCoordinates
       (centralOriginalOrdinaryComplexRestriction s hs)).adjoint.coact
         (centralRegularComplexSplit s hs) =
       centralRegularComplexSplit s hs ⊗ₜ[ℂ] (1 : B) := by
@@ -107,7 +107,7 @@ theorem centralOriginalOrdinaryAdjoint_fixes_split :
 fixing equations of the selected split element. -/
 theorem centralOriginalOrdinaryVectorFixingIdeal_le_kernel :
     OrdinaryInduction.SRV.vectorFixingIdeal
-        ((originalSymplecticCartanPair n).algebraicPair.adjoint)
+        ((originalSymplecticCartanPair n).pairCoordinates.adjoint)
         (centralRegularComplexSplit s hs) ≤
       RingHom.ker
         (centralOriginalOrdinaryComplexRestriction s hs).toAlgHom.toRingHom := by
@@ -121,22 +121,22 @@ theorem centralOriginalOrdinaryVectorFixingIdeal_le_kernel :
 
 /-- The original ambient symplectic Lie algebra with the full compact
 stabilizer of the central real split element. -/
-abbrev centralOriginalOrdinaryAmbientPair : AlgebraicPair B g :=
-  coordinateRestrictedPair (originalSymplecticCartanPair n).algebraicPair
+abbrev centralOriginalOrdinaryAmbientPair : PairCoordinates B g :=
+  coordinateRestrictedPair (originalSymplecticCartanPair n).pairCoordinates
     (centralOriginalOrdinaryComplexRestriction s hs)
 
 def centralOriginalOrdinaryCompactPairRestriction :
-    AlgebraicPair.CompactRestriction
-      (originalSymplecticCartanPair n).algebraicPair
+    PairCoordinates.CompactRestriction
+      (originalSymplecticCartanPair n).pairCoordinates
       (centralOriginalOrdinaryAmbientPair s hs) :=
-  coordinatePairRestriction (originalSymplecticCartanPair n).algebraicPair
+  coordinatePairRestriction (originalSymplecticCartanPair n).pairCoordinates
     (centralOriginalOrdinaryComplexRestriction s hs)
 
 abbrev centralOriginalOrdinaryAdjointModule :
-    PairModule (centralOriginalOrdinaryAmbientPair s hs) :=
-  PairModule.restrictCompact (centralOriginalOrdinaryCompactPairRestriction s hs)
-    (PairModule.adjointModule
-      (originalSymplecticCartanPair n).algebraicPair
+    GKModule (centralOriginalOrdinaryAmbientPair s hs) :=
+  GKModule.restrictCompact (centralOriginalOrdinaryCompactPairRestriction s hs)
+    (GKModule.adjointModule
+      (originalSymplecticCartanPair n).pairCoordinates
       (originalSymplecticCartanPair n).preservesBracket
       (originalSymplecticCartanPair n).adjoint_differential)
 

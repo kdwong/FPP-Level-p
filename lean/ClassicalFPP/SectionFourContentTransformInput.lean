@@ -68,7 +68,7 @@ theorem contentTransformBottomCartan_contains :
 /-- The supplied Theorem 2.3 applies to this constructed original parabolic
 without an induction-in-stages or a selected-constituent identification hypothesis. -/
 def contentTransformBottomLayerInput {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HCModule (P) V) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
+    (X : HarishChandraAction (P) V) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible) (hlow : (D).IsLowest X.compactAction δ)
     (hδ : (D).IsHighestWeight δ (ω (fun i ↦ (μ i : ℂ)))) : BottomLayerInput (C) X where
   lowestType := δ

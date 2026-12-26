@@ -1,3 +1,4 @@
+import ClassicalFPP.SectionFourSymplecticTheorem23
 import ClassicalFPP.SectionFourCoarseBottomInput
 import ClassicalFPP.SectionFourCoarseCompactTransfer
 import ClassicalFPP.SectionFourCoarseFactors
@@ -26,7 +27,7 @@ private local instance (m : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symple
   isKilling_complexification
 
 variable {n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair (n + 1)) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
   (μ : Fin (n + 1) → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
   (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
   (hX : X.IsIrreducible)
@@ -176,9 +177,11 @@ is constructed, and no whole-Levi occurrence or reversed minimum is assumed. -/
 theorem original_lemma42_all_content_levels (H : X.InvariantHermitianForm) (hH : H.Nondegenerate) :
     (∀ a : Fin n, signedContent μ a.castSucc - signedContent μ a.succ ≤
       (μ a.castSucc : ℝ) - μ a.succ + 1) ∧
-    ∃ S : Factors, CoarseLemma42Transfer X μ hμ hc δ hX hlowδ hδ h23 S H := by
+    ∃ S : CoarseSelectedLeviFactors (n + 1) μ hμ hc (C) X (I) (symplecticTheorem23 (n + 1)),
+      CoarseLemma42Transfer X μ hμ hc δ hX hlowδ hδ (symplecticTheorem23 (n + 1)) S H := by
+  have hsel := symplecticTheorem23 (n + 1)
   refine ⟨adjacent_content_bound μ hμ, ?_⟩
-  obtain ⟨S⟩ := coarseSelectedLevi_factors_exist (n + 1) μ hμ hc (C) X (I) h23 H hH
-  exact ⟨S, coarse_lemma42_transfer_factors X μ hμ hc δ hX hlowδ hδ h23 H hH S⟩
+  obtain ⟨S⟩ := coarseSelectedLevi_factors_exist (n + 1) μ hμ hc (C) X (I) hsel H hH
+  exact ⟨S, coarse_lemma42_transfer_factors X μ hμ hc δ hX hlowδ hδ hsel H hH S⟩
 
 end ClassicalFPP.SectionFour

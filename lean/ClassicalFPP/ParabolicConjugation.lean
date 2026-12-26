@@ -1,5 +1,5 @@
 import ClassicalFPP.ParabolicDeterminantTwist
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexEnvelopingAdjoint
+import ClassicalFPP.RetainedLieResults
 
 noncomputable section
 

@@ -21,7 +21,7 @@ lean:
   modules:
   - ClassicalFPP.RationalFirstLevel
   declarations:
-  - ClassicalFPP.HCModule.InvariantHermitianForm.PositiveOnFirstNoncompactLevel
+  - ClassicalFPP.HarishChandraAction.InvariantHermitianForm.PositiveOnFirstNoncompactLevel
 verification:
   definition: accepted
   proof: not_applicable
@@ -35,7 +35,7 @@ verification:
 **Lean statement.**
 
 ~~~lean
-def InvariantHermitianForm.PositiveOnFirstNoncompactLevel {X : HCModule P V}
+def InvariantHermitianForm.PositiveOnFirstNoncompactLevel {X : HarishChandraAction P V}
     (H : X.InvariantHermitianForm) (D : CompactWeightData P) : Prop :=
   ∀ v ∈ X.firstNoncompactLevel D, v ≠ 0 → 0 < (H.toForm v v).re
 ~~~

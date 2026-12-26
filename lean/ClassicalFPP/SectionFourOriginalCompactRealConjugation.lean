@@ -70,7 +70,7 @@ theorem originalSymplecticCartanPair_real :
   exact h.symm
 
 def originalSymplecticPairConjugation :
-    PairConjugation (originalSymplecticCartanPair r).algebraicPair :=
-  (originalSymplecticCartanPair r).algebraicPairConjugation (originalSymplecticCartanPair_real r)
+    PairConjugation (originalSymplecticCartanPair r).pairCoordinates :=
+  (originalSymplecticCartanPair r).pairCoordinatesConjugation (originalSymplecticCartanPair_real r)
 
 end ClassicalFPP.SectionFour

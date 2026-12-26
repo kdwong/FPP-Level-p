@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import ClassicalFPP.RationalFiniteDual
 import ClassicalFPP.RationalTangent
 import ClassicalFPP.ProductCoordinateTangent
@@ -152,12 +153,12 @@ theorem coordinateTangentMap_conjugateInclusion
   ext x
   exact congrArg (tangentFunctional E D) (AlgHom.congr_fun he x)
 
-namespace AlgebraicPair
+namespace PairCoordinates
 
 open TauCeti.Comodule RationalComodule
 
 variable {g : Type*} [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
-  (P : AlgebraicPair B g) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (P : PairCoordinates B g) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hder : letI := P.adjoint
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
@@ -204,7 +205,6 @@ theorem inclusion_conjugateTangent (p : WithConv (B →ₐ[ℂ] ℂ)) (D : Algeb
     _ = ⁅P.inclusion (conjugateTangent p D), atPoint p.ofConv P.adjoint y⁆ := (he y).symm
     _ = _ := congrArg (fun z ↦ ⁅P.inclusion (conjugateTangent p D), z⁆) (hE y).symm
 
-end AlgebraicPair
+end PairCoordinates
 
 end ClassicalFPP
-

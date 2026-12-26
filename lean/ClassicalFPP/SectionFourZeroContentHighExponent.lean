@@ -23,7 +23,7 @@ theorem zeroContent_original_high_split_exponent
     (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (hc : signedContent μ = 0)
     (h41 : (originalZeroFinePrincipalData n).Proposition41cStatement)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HCModule (originalSymplecticCartanPair n) V)
+    (X : HarishChandraAction (originalSymplecticCartanPair n) V)
     (δ : CompactType (compactSymplecticCoordinateAlgebra n)) (hX : X.IsIrreducible)
     (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)
     (hδ : (originalNativeCompactWeightData n).IsHighestWeight δ
@@ -32,10 +32,10 @@ theorem zeroContent_original_high_split_exponent
     (hΛ : X.HasInfinitesimalCharacter ((originalLowestPositiveCartan n μ hμ).centralCharacter Λ))
     (hreal : ∀ i, ((originalNativeFullWeightBasis n).repr Λ i).im = 0)
     (h : ℝ) (hh : h ∈ coordinateAbsoluteRealSpectrum (originalNativeFullWeightBasis n) Λ) :
-    ∃ (γ : PairModule.{0} (zeroSignCartanPair n)) (ν : Module.Dual ℂ (Fin n → ℂ)) (i : Fin n),
+    ∃ (γ : GKModule.{0} (zeroSignCartanPair n)) (ν : Module.Dual ℂ (Fin n → ℂ)) (i : Fin n),
       OrdinaryInduction.IsFineAt γ 0 ∧ Module.finrank ℂ γ.V = 1 ∧
       (originalZeroFinePrincipalData n).FineOccurs γ δ ∧
-      SectionThree.IsPairSubquotient X.toPairModule ((originalZeroFinePrincipalData n).principal γ ν) ∧
+      GKModule.IsSubquotient X.toGKModule ((originalZeroFinePrincipalData n).principal γ ν) ∧
       (∀ j, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν j).im = 0) ∧
       h ≤ |(OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).re| := by
   have hz : IsCompactParameter μ 0 := (compactParameter_iff_signedContent μ hμ 0).mpr hc.symm

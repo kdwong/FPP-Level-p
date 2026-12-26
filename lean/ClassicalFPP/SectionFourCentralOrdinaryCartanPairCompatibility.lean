@@ -53,7 +53,7 @@ theorem centralOriginalCommonCartanPair_adjoint :
 tangent inclusion after restriction to the full common stabilizer. -/
 theorem centralOriginalCommonCartanPair_original_inclusion :
     (H).incl.comp (C).inclusion =
-      (originalSymplecticCartanPair n).algebraicPair.inclusion.comp
+      (originalSymplecticCartanPair n).pairCoordinates.inclusion.comp
         (coordinateTangentMap (centralOriginalCommonComplexRestriction s hs μ)) :=
   centralOriginalCommonCartanPair_inclusion s hs μ hlen hform
 
@@ -63,7 +63,7 @@ theorem centralOriginalCommonCartanPair_original_adjoint :
     ((H).incl.toLinearMap.rTensor B).comp (C).adjoint.coact =
       (corestrictRationalComodule
         (centralOriginalCommonComplexRestriction s hs μ).toCoalgHom
-        (originalSymplecticCartanPair n).algebraicPair.adjoint).coact.comp
+        (originalSymplecticCartanPair n).pairCoordinates.adjoint).coact.comp
           (H).incl.toLinearMap :=
   centralOriginalCommonCartanPair_adjoint s hs μ hlen hform
 

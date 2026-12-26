@@ -126,7 +126,7 @@ theorem prescribedPlaneLineWall_raised_nonzero
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) w)
-    (Z : PairModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
     (i : Fin (complementaryWallTimes (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)
       (S.map (plateauTrivialLineAxis e))).card) (t : J → ℂ) (v : ℂ)
     (p : Fin R) (q : Fin b) (sgn : Bool)
@@ -331,7 +331,7 @@ theorem prescribedPlaneLineWall_raised_nonzero
     exact hAct.trans (congrArg (fun A ↦ (V Z false).action A (π g z))
       (hLie.trans (congrArg (j₀ hc) hMatrix.symm)))
   have hT (Y : Mat) (z : (V Z false).V) : T₀ (Γ Y z) = Γ' Y (T₀ z) :=
-    (PairModule.morphism_intertwines (X := V Z false) (Y := V Z true) T).1 (j₀ hc Y) z
+    (GKModule.morphism_intertwines (X := V Z false) (Y := V Z true) T).1 (j₀ hc Y) z
   have hRaised : Function.Injective (IntertwiningMap.llcomp (τ'.tprod ω) π π' T₀) := by
     have hWall := prescribedPlaneLineWall_raised_after_fine_comparison (n := n)
       e d hd he S s href i t v p q sgn Z hc G hG (W₀ := W₀) ω jNew hjNew ω₀ hω

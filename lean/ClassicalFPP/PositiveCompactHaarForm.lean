@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactInductionHaarHermitianForm
+import ClassicalFPP.RetainedCompactInductionHaarHermitianForm
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 
 noncomputable section

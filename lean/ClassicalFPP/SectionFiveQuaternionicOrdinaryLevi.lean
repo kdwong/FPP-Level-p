@@ -96,7 +96,7 @@ def quaternionicResidualOrdinaryLeviSubcomodule :
   exact fun _ hv ↦ U.coact_mem hv
 
 /-- The actual ordinary Levi with its prescribed compact tangent inclusion. -/
-def quaternionicResidualOrdinaryLeviPair : AlgebraicPair B L where
+def quaternionicResidualOrdinaryLeviPair : PairCoordinates B L where
   inclusion :=
     { toFun D := ⟨(K).inclusion D, quaternionicResidualOrdinaryCompact_inclusion_commutes s m d D⟩
       map_add' D E := Subtype.ext ((K).inclusion.map_add D E)

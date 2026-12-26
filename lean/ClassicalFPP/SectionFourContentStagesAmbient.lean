@@ -43,10 +43,10 @@ local notation "B" => ℂ ⊗[ℝ] compactLeviCoordinateAlgebra n c
 
 /-- The actual outer Levi Lie algebra with the original finer compact
 Levi, obtained by the original real compact restriction. -/
-def contentStagesAmbientPair : AlgebraicPair B L :=
+def contentStagesAmbientPair : PairCoordinates B L :=
   coordinateRestrictedPair (originalGradedLeviPair n d) (φ)
 
-def contentStagesCompactRestriction : AlgebraicPair.CompactRestriction
+def contentStagesCompactRestriction : PairCoordinates.CompactRestriction
     (originalGradedLeviPair n d) (contentStagesAmbientPair n c d hcd) :=
   coordinatePairRestriction (originalGradedLeviPair n d) (φ)
 

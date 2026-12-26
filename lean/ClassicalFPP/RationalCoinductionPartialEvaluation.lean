@@ -37,13 +37,13 @@ private theorem enveloping_lift_comp {V : Type u} [AddCommGroup V] [Module ℂ V
     UniversalEnvelopingAlgebra.lift_ι_apply] <;> rfl
 
 private abbrev factorCoinduced (p : LieSubalgebra ℂ g)
-    {T : AlgebraicPair D g} {Q : AlgebraicPair D p}
-    (Z : PairModule.{u} Q) (hT : EnvelopingCoaction.PreservesBracket T.adjoint) :
-    PairModule.{u} T := coinduced.{u,u,u} p Z hT
+    {T : PairCoordinates D g} {Q : PairCoordinates D p}
+    (Z : GKModule.{u} Q) (hT : EnvelopingCoaction.PreservesBracket T.adjoint) :
+    GKModule.{u} T := coinduced.{u,u,u} p Z hT
 
 private theorem exists_partial_evaluation
-    {T : AlgebraicPair D g} (Y : PairModule.{u} T) (hD : AlgebraicPointsSeparate D)
-    (p : LieSubalgebra ℂ g) {Q : AlgebraicPair D p} (Z : PairModule.{u} Q)
+    {T : PairCoordinates D g} (Y : GKModule.{u} T) (hD : AlgebraicPointsSeparate D)
+    (p : LieSubalgebra ℂ g) {Q : PairCoordinates D p} (Z : GKModule.{u} Q)
     (hT : EnvelopingCoaction.PreservesBracket T.adjoint)
     (ε : Y.V →ₗ[ℂ] (Z.V ⊗[ℂ] W))
     (hLie : ∀ (z : p) v, ε (Y.action (p.incl z) v) =
@@ -55,7 +55,7 @@ private theorem exists_partial_evaluation
       ∀ (a : U g) v, toEnveloping p Z hT (F v) a =
         LinearMap.tensorComponent φ (ε (B (ρ Y.action a v))) := by
   let f := (LinearMap.tensorComponent φ).comp (ε.comp B)
-  have hf : PairModule.IntertwinesRestriction p.incl LinearMap.id Y Z f := by
+  have hf : GKModule.IntertwinesRestriction p.incl LinearMap.id Y Z f := by
     refine ⟨?_, ?_⟩
     · intro z v
       change LinearMap.tensorComponent φ (ε (B (Y.action (p.incl z) v))) =
@@ -73,14 +73,14 @@ private theorem exists_partial_evaluation
       rw [← hBk, hCompact, LinearMap.tensorComponent_map, LinearMap.comp_id]
   exact exists_lift_with_enveloping_evaluation p Z hT Y f hf
 
-variable {P : AlgebraicPair C (g × h)} (X : PairModule.{u} P)
+variable {P : PairCoordinates C (g × h)} (X : GKModule.{u} P)
 
 section First
 
-variable (T : AlgebraicPair D g)
-  (r : AlgebraicPair.CompactRestriction P (leftProductPair (h := h) T))
-  (hD : AlgebraicPointsSeparate D) (p : LieSubalgebra ℂ g) {Q : AlgebraicPair D p}
-  (Z : PairModule.{u} Q) (hT : EnvelopingCoaction.PreservesBracket T.adjoint)
+variable (T : PairCoordinates D g)
+  (r : PairCoordinates.CompactRestriction P (leftProductPair (h := h) T))
+  (hD : AlgebraicPointsSeparate D) (p : LieSubalgebra ℂ g) {Q : PairCoordinates D p}
+  (Z : GKModule.{u} Q) (hT : EnvelopingCoaction.PreservesBracket T.adjoint)
 
 local notation "Y" => leftProductPairRestriction T r X
 
@@ -111,10 +111,10 @@ end First
 
 section Second
 
-variable (T : AlgebraicPair D h)
-  (r : AlgebraicPair.CompactRestriction P (rightProductPair (g := g) T))
-  (hD : AlgebraicPointsSeparate D) (p : LieSubalgebra ℂ h) {Q : AlgebraicPair D p}
-  (Z : PairModule.{u} Q) (hT : EnvelopingCoaction.PreservesBracket T.adjoint)
+variable (T : PairCoordinates D h)
+  (r : PairCoordinates.CompactRestriction P (rightProductPair (g := g) T))
+  (hD : AlgebraicPointsSeparate D) (p : LieSubalgebra ℂ h) {Q : PairCoordinates D p}
+  (Z : GKModule.{u} Q) (hT : EnvelopingCoaction.PreservesBracket T.adjoint)
 
 local notation "Y" => rightProductPairRestriction T r X
 
@@ -151,13 +151,13 @@ variable {D' I J : Type u} [CommRing D'] [HopfAlgebra ℂ D']
 the tensor product of the two rational coinduced modules. The chosen
 enveloping elements specify the evaluation coordinates of each factor. -/
 theorem exists_joint_evaluation_tensor
-    (T₁ : AlgebraicPair D g) (T₂ : AlgebraicPair D' h)
-    (r₁ : AlgebraicPair.CompactRestriction P (leftProductPair (h := h) T₁))
-    (r₂ : AlgebraicPair.CompactRestriction P (rightProductPair (g := g) T₂))
+    (T₁ : PairCoordinates D g) (T₂ : PairCoordinates D' h)
+    (r₁ : PairCoordinates.CompactRestriction P (leftProductPair (h := h) T₁))
+    (r₂ : PairCoordinates.CompactRestriction P (rightProductPair (g := g) T₂))
     (hD : AlgebraicPointsSeparate D) (hD' : AlgebraicPointsSeparate D')
     (p₁ : LieSubalgebra ℂ g) (p₂ : LieSubalgebra ℂ h)
-    {Q₁ : AlgebraicPair D p₁} {Q₂ : AlgebraicPair D' p₂}
-    (Z₁ : PairModule.{u} Q₁) (Z₂ : PairModule.{u} Q₂)
+    {Q₁ : PairCoordinates D p₁} {Q₂ : PairCoordinates D' p₂}
+    (Z₁ : GKModule.{u} Q₁) (Z₂ : GKModule.{u} Q₂)
     (h₁ : EnvelopingCoaction.PreservesBracket T₁.adjoint)
     (h₂ : EnvelopingCoaction.PreservesBracket T₂.adjoint)
     (ε : X.V →ₗ[ℂ] (Z₁.V ⊗[ℂ] Z₂.V))

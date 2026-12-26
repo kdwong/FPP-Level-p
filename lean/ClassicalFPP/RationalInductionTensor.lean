@@ -4,7 +4,7 @@ import ClassicalFPP.PairTensor
 noncomputable section
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.RationalInduction
@@ -14,16 +14,16 @@ set_option maxHeartbeats 900000
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hinc : H.incl.comp Q.inclusion = P.inclusion)
   (hder : letI := P.adjoint
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
-  (hB : AlgebraicPointsSeparate B) (Z : PairModule.{u} Q) (X : PairModule.{u} P)
+  (hB : AlgebraicPointsSeparate B) (Z : GKModule.{u} Q) (X : GKModule.{u} P)
 
-private abbrev restrictedX : PairModule.{u} Q := (restrictLieFunctor H.incl hinc hi).obj X
+private abbrev restrictedX : GKModule.{u} Q := (restrictLieFunctor H.incl hinc hi).obj X
 
 local notation "Xᵣ" => restrictedX H P Q hi hinc X
 local notation "Zₓ" => tensorProduct Z Xᵣ hB
@@ -83,4 +83,3 @@ def pairInducedTensorHom : Iₓ ⟶ Y :=
   (exists_pairInducedTensorHom H P Q hP hi hinc hder hB Z X).choose_spec (z ⊗ₜ[ℂ] v)
 
 end ClassicalFPP.RationalInduction
-

@@ -49,7 +49,7 @@ private theorem nilradicalBracket_atPoint (p : B →ₐ[ℂ] ℂ) (x y : N) :
     (Q.compactOppositeParabolicPair_preservesBracket hC hB)).map_lie ((iN) x) ((iN) y)
   simpa only [atPointLieEquiv_apply, Q.nilradicalInclusion_atPoint hC hB] using he
 
-variable (Y : PairModule.{u} (Q.compactOppositeParabolicPair hC hB))
+variable (Y : GKModule.{u} (Q.compactOppositeParabolicPair hC hB))
 local notation "ρN" => Y.action.toLinearMap.comp (LieHom.toLinearMap (LieSubalgebra.incl (Q.compactOppositeNilradical)))
 
 private theorem nilradicalCoefficient_atPoint (p : B →ₐ[ℂ] ℂ) (x : N) (v : Y.V) :
@@ -85,9 +85,9 @@ theorem compactOppositeNilradicalInvariants_colinear :
 
 section TensorInvariants
 
-variable (Z : PairModule.{u} Q.leviPair)
+variable (Z : GKModule.{u} Q.leviPair)
 local notation "VZ" => Q.compactOppositeLeviCoefficient hC hB Z
-local notation "ZY" => PairModule.tensorProduct (VZ) Y hB
+local notation "ZY" => GKModule.tensorProduct (VZ) Y hB
 local notation "IY" => Q.compactOppositeNilradicalInvariants hC hB Y
 local notation "cIY" => Q.compactOppositeNilradicalInvariantCoaction hC hB Y
 
@@ -152,11 +152,11 @@ abbrev compactOppositeTopInvariantCoinvariants : Type u :=
 set_option maxHeartbeats 900000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The actual determinant coefficient factorization descends to compact coinvariants. -/
-def compactOppositeTopInvariantTensorEquiv (Z : PairModule.{u} Q.leviPair) :
+def compactOppositeTopInvariantTensorEquiv (Z : GKModule.{u} Q.leviPair) :
     Q.compactOppositeFactoredTopInvariantCoinvariants hC hB Y Z ≃ₗ[ℂ]
       Q.compactOppositeTopInvariantCoinvariants hC hB
-        (PairModule.tensorProduct (Q.compactOppositeLeviCoefficient hC hB Z) Y hB) := by
-  let V := PairModule.tensorProduct (Q.compactOppositeLeviCoefficient hC hB Z) Y hB
+        (GKModule.tensorProduct (Q.compactOppositeLeviCoefficient hC hB Z) Y hB) := by
+  let V := GKModule.tensorProduct (Q.compactOppositeLeviCoefficient hC hB Z) Y hB
   let d₁ := Q.compactOppositeTensorInvariantCoaction hC hB Y Z
   let d₂ := Q.compactOppositeNilradicalInvariantCoaction hC hB V
   letI := d₁
@@ -195,7 +195,7 @@ variable (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀)) [DecidableEq 
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
-  (T : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
 
 local notation "eM" => PairHecke.enoughProjectives S hS hSfin (Q.compactLieAtLeviGroup_preservesBracket hC)
@@ -208,9 +208,9 @@ set_option maxHeartbeats 1500000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Actual bottom-layer multiplicity in the induction degree is computed by
 the actual determinant line and nilradical-invariant normalized tensor coefficient. -/
-def compactBottomLayer_compactHomIsoTopInvariants (Z : PairModule.{u} Q.leviPair) :
+def compactBottomLayer_compactHomIsoTopInvariants (Z : GKModule.{u} Q.leviPair) :
     letI := eM; letI := eO
-    ModuleCat.of ℂ (T ⟶ ((DB) Q.degree).obj (Q.oppositeInducedCompactSubmodule hC Z).asPairModule) ≅
+    ModuleCat.of ℂ (T ⟶ ((DB) Q.degree).obj (Q.oppositeInducedCompactSubmodule hC Z).asGKModule) ≅
       ModuleCat.of ℂ (Q.compactOppositeTopInvariantCoinvariants hC hB
         (Q.compactOppositeMultiplicityCoefficient hC hB T Z)) := by
   letI := eM
@@ -221,24 +221,24 @@ def compactBottomLayer_compactHomIsoTopInvariants (Z : PairModule.{u} Q.leviPair
     (Q.compactOppositeTopHomologyIso hC hB V S hS j₀ hj₀).symm
 
 local instance compactTopRestrictedTypeFinite :
-    FiniteDimensional ℂ (PairModule.restrictCompact (Q.compactLiePairRestriction hC) T).V :=
+    FiniteDimensional ℂ (GKModule.restrictCompact (Q.compactLiePairRestriction hC) T).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
 
-local notation "ResO" => PairModule.restrictLieFunctor
+local notation "ResO" => GKModule.restrictLieFunctor
   (LieSubalgebra.incl (Q.oppositeParabolic.comap P.k.incl))
   (Q.compactOppositeParabolicPair_inclusion hC hB)
   (Q.compactOppositeParabolicPair_adjoint hC hB)
 local notation "TD" => Functor.obj (ResO)
-    (PairModule.finiteDualModule hB (PairModule.restrictCompact (Q.compactLiePairRestriction hC) T))
+    (GKModule.finiteDualModule hB (GKModule.restrictCompact (Q.compactLiePairRestriction hC) T))
 
 set_option maxHeartbeats 1500000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The actual compact bottom-layer multiplicity is the compact coinvariant
 space of the determinant, the normalized Levi coefficient and the nilradical
 invariants of the restricted contragredient. -/
-def compactBottomLayer_compactHomIsoFactoredInvariants (Z : PairModule.{u} Q.leviPair) :
+def compactBottomLayer_compactHomIsoFactoredInvariants (Z : GKModule.{u} Q.leviPair) :
     letI := eM; letI := eO
-    ModuleCat.of ℂ (T ⟶ ((DB) Q.degree).obj (Q.oppositeInducedCompactSubmodule hC Z).asPairModule) ≅
+    ModuleCat.of ℂ (T ⟶ ((DB) Q.degree).obj (Q.oppositeInducedCompactSubmodule hC Z).asGKModule) ≅
       ModuleCat.of ℂ (Q.compactOppositeFactoredTopInvariantCoinvariants hC hB (TD) Z) := by
   letI := eM
   letI := eO

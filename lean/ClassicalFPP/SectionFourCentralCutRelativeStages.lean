@@ -362,7 +362,7 @@ theorem centralContentIntermediate_coarseAdjoint (q : Bprod →ₐ[ℂ] ℂ) (x 
     (fun i j hij ↦ zeroFirstProductAxes_abs_disjoint c i j (congrArg abs hij))
     (toConv q) ((Z) x, 0)
   change contentLeviProductLieJoin c (e)
-        (atPoint q (productAlgebraicPair (P₀K) (PₑK)).adjoint ((Z) x, 0)) =
+        (atPoint q (productPairCoordinates (P₀K) (PₑK)).adjoint ((Z) x, 0)) =
       atPoint (q.comp (coarseCoordinates).toAlgEquiv.toAlgHom) (originalGradedLeviPair n c).adjoint
         ((E) (x, 0)) at h
   rw [product_adjoint_atPoint (P₀K) (PₑK), map_zero] at h
@@ -414,9 +414,9 @@ theorem centralIntermediateCompact_separation (i : Fin r) (j : Fin k) :
   exact centralIntermediateGrade_disjoint μ i j (congrArg abs h)
 
 private def centralContentIntermediate_admissibleEquivalence :
-    Subtype fun Ueq : (PairModule.{0} (originalGradedLeviPair n m) ≌
-      PairModule.{0} (productAlgebraicPair (originalGradedLeviPair r (signedContent ν)) (PₑK))) ↦
-      ∀ Y : PairModule.{0} (productAlgebraicPair (originalGradedLeviPair r (signedContent ν)) (PₑK)),
+    Subtype fun Ueq : (GKModule.{0} (originalGradedLeviPair n m) ≌
+      GKModule.{0} (productPairCoordinates (originalGradedLeviPair r (signedContent ν)) (PₑK))) ↦
+      ∀ Y : GKModule.{0} (productPairCoordinates (originalGradedLeviPair r (signedContent ν)) (PₑK)),
         Y.IsHarishChandra → Y.IsIrreducible →
         (Ueq.inverse.obj Y).IsHarishChandra ∧ (Ueq.inverse.obj Y).IsIrreducible := by
   exact originalGradedLeviProductAdmissibleEquivalenceOn m (e) (centralIntermediateCompact_separation μ)
@@ -426,14 +426,14 @@ private def centralContentIntermediate_admissibleEquivalence :
 /-- The actual intermediate Levi has the central fine pair and the
 unchanged exterior pair as its factors. -/
 def centralContentIntermediate_productEquivalence :
-    PairModule.{0} (originalGradedLeviPair n m) ≌
-      PairModule.{0} (productAlgebraicPair (originalGradedLeviPair r (signedContent ν)) (PₑK)) :=
+    GKModule.{0} (originalGradedLeviPair n m) ≌
+      GKModule.{0} (productPairCoordinates (originalGradedLeviPair r (signedContent ν)) (PₑK)) :=
   (centralContentIntermediate_admissibleEquivalence μ hμ).val
 
 theorem centralContentIntermediate_productEquivalence_inverse_admissibility
-    (Y : PairModule.{0} (productAlgebraicPair (originalGradedLeviPair r (signedContent ν)) (PₑK)))
+    (Y : GKModule.{0} (productPairCoordinates (originalGradedLeviPair r (signedContent ν)) (PₑK)))
     (hY : Y.IsHarishChandra) (hI : Y.IsIrreducible) :
-    let W : PairModule.{0} (originalGradedLeviPair n m) :=
+    let W : GKModule.{0} (originalGradedLeviPair n m) :=
       (centralContentIntermediate_productEquivalence μ hμ).inverse.obj Y
     W.IsHarishChandra ∧ W.IsIrreducible :=
   (centralContentIntermediate_admissibleEquivalence μ hμ).property Y hY hI
@@ -441,8 +441,8 @@ theorem centralContentIntermediate_productEquivalence_inverse_admissibility
 /-- The actual coarse Levi has the central symplectic pair, written at
 zero grading, and the very same exterior pair as factors. -/
 def centralContentCoarse_productEquivalence :
-    PairModule.{0} (originalGradedLeviPair n c) ≌
-      PairModule.{0} (productAlgebraicPair (P₀K) (PₑK)) :=
+    GKModule.{0} (originalGradedLeviPair n c) ≌
+      GKModule.{0} (productPairCoordinates (P₀K) (PₑK)) :=
   originalGradedLeviProductEquivalence c (e)
     (fun i j hij ↦ zeroFirstProductAxes_abs_disjoint c i j (congrArg abs hij))
     (zeroFirstProductAxes_abs_disjoint c)
@@ -604,7 +604,7 @@ theorem centralContentIntermediate_actualRadical_central_atPoint
     let b := p.comp ((Im).comp (compactLeviComplexRestriction r m₀)).toAlgHom
     let U := centralContentIntermediate_actualRadicalEquiv μ hμ hc
     (U (atPoint p (R).radical.coaction v)).val =
-      atPoint b (originalSymplecticCartanPair r).algebraicPair.adjoint (U v).val := by
+      atPoint b (originalSymplecticCartanPair r).pairCoordinates.adjoint (U v).val := by
   intro b U
   let q₀ := ((p.comp (R).compact.coordinate.toAlgHom).comp
     (coarseCoordinates).symm.toAlgEquiv.toAlgHom).comp (productCoordinateInl A₀ Aₑ).toAlgHom
@@ -709,10 +709,10 @@ private theorem gradedRadical_inclusion_atPoint {u : ℕ} (a : Fin u → ℝ)
     (b : (ℂ ⊗[ℝ] compactLeviCoordinateAlgebra u a) →ₐ[ℂ] ℂ)
     (z : originalGradedRadical u a) :
     atPoint (b.comp (compactLeviComplexRestriction u a).toAlgHom)
-      (originalSymplecticCartanPair u).algebraicPair.adjoint z.val =
+      (originalSymplecticCartanPair u).pairCoordinates.adjoint z.val =
       (atPoint b (originalGradedRadicalCoaction u a) z).val := by
   exact (pairCoordinate_corestrict_atPoint (compactLeviComplexRestriction u a)
-    (originalSymplecticCartanPair u).algebraicPair.adjoint b z.val).symm.trans
+    (originalSymplecticCartanPair u).pairCoordinates.adjoint b z.val).symm.trans
     (atPoint_natural b (originalGradedRadical u a).incl.toLinearMap
       (originalGradedRadicalCoaction_adjoint u a) z)
 
@@ -726,7 +726,7 @@ theorem centralContentIntermediate_actualRadical_fine_atPoint
   have hb := castIntermediateCompactMap_restriction μ
     (centralContentIntermediate_central μ hμ) (Im)
   have hp := congrArg (fun f : K₀ →ₐc[ℂ] Bm ↦ atPoint (p.comp f.toAlgHom)
-    (originalSymplecticCartanPair r).algebraicPair.adjoint ((U₀) v).val) hb.symm
+    (originalSymplecticCartanPair r).pairCoordinates.adjoint ((U₀) v).val) hb.symm
   exact Subtype.ext ((centralContentIntermediate_actualRadical_central_atPoint μ hμ hc p v).trans
     (hp.trans (gradedRadical_inclusion_atPoint (signedContent ν) (p.comp (I₀).toAlgHom) ((U₀) v))))
 
@@ -875,12 +875,12 @@ theorem centralContentIntermediate_determinant_normalization (h₀ : signedConte
 action by the intrinsic central determinant. -/
 theorem centralContentIntermediate_normalizedInflation_atPoint
     (h₀ : signedContent ν ≠ 0)
-    (W : PairModule.{0} (originalGradedLeviPair n m)) (p : Bm →ₐ[ℂ] ℂ) (v : W.V) :
+    (W : GKModule.{0} (originalGradedLeviPair n m)) (p : Bm →ₐ[ℂ] ℂ) (v : W.V) :
     let Q₀ := originalContentParabolic r ν (centralContentFactorWeight_antitone μ hμ) h₀
     atPoint p ((R).normalizedInflationFunctor.obj W).coaction v =
       (p.comp (I₀).toAlgHom) Q₀.determinantCharacter • atPoint p W.coaction v := by
   intro Q₀
-  let F := PairModule.restrictLieFunctor (R).projection (R).projection_inclusion (R).projection_adjoint
+  let F := GKModule.restrictLieFunctor (R).projection (R).projection_inclusion (R).projection_adjoint
   exact (pairCharacterTwist_atPoint (R).determinant (F.obj W) p v).trans
     (congrArg (fun a : Bm ↦ p a • atPoint p W.coaction v)
       (centralContentIntermediate_determinant_normalization μ hμ hc h₀).1)

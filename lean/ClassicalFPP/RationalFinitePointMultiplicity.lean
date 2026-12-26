@@ -1,6 +1,6 @@
 import ClassicalFPP.SeparatingPointRestriction
 import ClassicalFPP.RationalComoduleProduct
-import ClassicalFPP.CompactFiniteMultiplicityTests
+import SharedGK.FiniteSources
 
 noncomputable section
 

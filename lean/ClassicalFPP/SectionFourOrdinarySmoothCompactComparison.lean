@@ -71,8 +71,8 @@ prescribed central datum with its smooth locally finite compact sections. -/
 theorem centralOrdinary_exists_smoothCompactEquiv
     (J : OrdinaryInduction.SRV.InductionGeometry (G) (O) (TC))
     (hJ : (centralOriginalInductionGeometry s hs hpos weight hweight hlen hform).SameCompactRestrictions J)
-    (Z : PairModule.{0} J.leviPair) (ν : Module.Dual ℂ (G).splitSpace) :
-    let N : OrdinaryInduction.NormalizedData (P₀).algebraicPair J.leviPair := J.data.outer
+    (Z : GKModule.{0} J.leviPair) (ν : Module.Dual ℂ (G).splitSpace) :
+    let N : OrdinaryInduction.NormalizedData (P₀).pairCoordinates J.leviPair := J.data.outer
     let χ : PairCharacter N.parabolicData.parabolicPair := J.data.outerSplit.character ν
     let S := ((N.parameterFunctor χ (P₀).preservesBracket).obj Z)
     let π : Representation ℂ K S.V := (pointRepresentation S.coaction).comp ε
@@ -119,7 +119,7 @@ theorem centralOrdinary_exists_smoothCompactEquiv
   refine exists_bijective_of_surjective_under hRat ?_
   set_option backward.isDefEq.respectTransparency true in
     exact OrdinaryInduction.NormalizedData.exists_parameterSmoothCompactComparison
-      (P := (P₀).algebraicPair) (L := J.leviPair) N (P₀).preservesBracket χ Z
+      (P := (P₀).pairCoordinates) (L := J.leviPair) N (P₀).preservesBracket χ Z
       (K₀ := K) (C := C₀) (E := Fin (realPointsDimension X) → ℝ) (H := Fin (realPointsDimension X) → ℝ)
       chartK i₀ ε ξ hcompat hε hξ hSmooth hχ hF
 

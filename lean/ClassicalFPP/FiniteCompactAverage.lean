@@ -8,13 +8,13 @@ open CategoryTheory TauCeti.Comodule
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {C g : Type u} [CommRing C] [HopfAlgebra ℂ C]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair C g}
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates C g}
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
 
 /-- Every endomorphism of a finite-dimensional irreducible algebraic pair
 module is scalar. -/
@@ -66,5 +66,4 @@ theorem compactCoinvariantHomEquiv_self_mkQ (hT : T.IsIrreducible) (w : (TT).V) 
   exact ha.trans (congrArg (fun z : ℂ ↦ z • (LinearMap.id : T.V →ₗ[ℂ] T.V))
     ((eq_div_iff hdim).2 hs))
 
-end ClassicalFPP.PairModule
-
+end ClassicalFPP.GKModule

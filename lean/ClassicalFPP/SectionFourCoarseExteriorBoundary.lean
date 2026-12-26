@@ -107,7 +107,7 @@ section Exterior
 
 universe u
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g}
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g}
   (F : UnitarySignatureContext P
     (contentLevelIndexSet (signContentGrading (signedContent μ)) 1).card
     (contentLevelIndexSet (signContentGrading (signedContent μ)) (-1)).card)

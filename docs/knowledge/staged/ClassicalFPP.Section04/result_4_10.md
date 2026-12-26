@@ -2,7 +2,7 @@
 id: classical_fpp.result_4_10
 title: Proposition 4.10 — Detection when all moving lines are trivial
 kind: proposition
-status: proved
+status: staged
 primary_topic: ClassicalFPP.Section04
 topics:
 - ClassicalFPP.Section04
@@ -23,22 +23,25 @@ source:
 generality:
   reviewed: true
   prompt: Which hypotheses and identifications are required?
-  verdict: The algebraic deformation detects a neighbouring compact type for the prescribed enlarged inducing
-    data. The first-level theorem transfers the two signs through the selected Levi to the original module
-    under the bottom-layer and product identifications. The prescribed normalized Knapp–Stein operators and
-    their identities are hypotheses.
+  verdict: The initial representation is an irreducible quotient of the enlarged standard module in dominant
+    order with the specified lowest compact type. Such a quotient exists when the type is lowest in the standard
+    module. The same quotient family admits the prescribed normalized operators for every compatible order
+    on the closed ray. Multiplicity one determines each quotient up to unique isomorphism over its standard
+    module. Transfer to the ambient module uses the stated product and bottom-layer identifications.
 lean:
   repository: fpp
   modules:
-  - ClassicalFPP.SectionFourTrivialLineDeformation
+  - ClassicalFPP.SectionFourProposition410Proof
   - ClassicalFPP.SectionFourTrivialFirstLevel
   declarations:
-  - ClassicalFPP.SectionFour.proposition410_trivialLine_algebraic
+  - ClassicalFPP.SectionFour.original_proposition410
+  - ClassicalFPP.SectionFour.proposition410_prescribed_family
+  - ClassicalFPP.SectionFour.exists_proposition410_on_lowest
   - ClassicalFPP.SectionFour.proposition410_trivialLine_first_level
 verification:
   statement: accepted
   proof: accepted
-  alignment: aligned
+  alignment: pending
 ---
 
 # Detection when all moving lines are trivial
@@ -47,13 +50,16 @@ verification:
 
 **Proof.**
 
-1. Use the single possible change of fiber to bound all local types. For moving exponents verify $x>A$, $x\pm t_i>(k_i+1)/2$, and $x\pm y>1$ on fixed lines.
-2. Subtract the Cartan-component eigenvalue from the tensor Casimir and evaluate on the square of a moving line. Its parity gives a nonzero result.
-3. Check that restoring the exterior shift preserves both dominance and horizontal-strip occurrence. $\square$
+1. Order the dominant representatives of the real exponents. The separating inequalities preserve the zero Levi for $v\geq 0$. At zero choose the irreducible quotient with lowest type $V_\eta$. The same tempered summand gives its continuation by the positive image theorem.
+2. Multiplicity one determines the quotient up to a unique isomorphism commuting with the quotient maps. Reordering equal exponents crosses only roots of parameter zero, so the normalized comparisons in the two directions are inverse to one another.
+3. Project to this summand before the first comparison. Twist the initial relative operator by the common determinant character, normalize the successive wall operators on their least compact types and use induction in stages. The long product has the kernel of the selected quotient map.
+4. Use the single possible change of fiber to bound all local types. For moving exponents verify $x>A$, $x\pm t_i>(k_i+1)/2$, and $x\pm y>1$ on fixed lines.
+5. Subtract the Cartan-component eigenvalue from the tensor Casimir and evaluate on the square of a moving line. Its parity gives a nonzero result.
+6. Check that restoring the exterior shift preserves both dominance and horizontal-strip occurrence. $\square$
 
-**Scope.** The algebraic deformation detects a neighbouring compact type for the prescribed enlarged inducing data. The first-level theorem transfers the two signs through the selected Levi to the original module under the bottom-layer and product identifications. The prescribed normalized Knapp–Stein operators and their identities are hypotheses.
+**Scope.** The initial representation is an irreducible quotient of the enlarged standard module in dominant order with the specified lowest compact type. Such a quotient exists when the type is lowest in the standard module. The same quotient family admits the prescribed normalized operators for every compatible order on the closed ray. Multiplicity one determines each quotient up to unique isomorphism over its standard module. Transfer to the ambient module uses the stated product and bottom-layer identifications.
 
-**Existing declarations.** `ClassicalFPP.SectionFour.moving_trivial_line_bounds`, `ClassicalFPP.SectionFour.moving_line_sum_gt_one`, `ClassicalFPP.SectionFour.transition_scalar_regular_ne_zero`, `ClassicalFPP.SectionFour.trivial_line_detection_coefficient_ne_zero`, `ClassicalFPP.SectionFour.exists_detected_summand`, `ClassicalFPP.splitSymplectic_local_line_degrees`, `ClassicalFPP.splitSymplectic_local_plane_line_spread`, `ClassicalFPP.splitSymplectic_local_end_interlacing`.
+**Existing declarations.** `ClassicalFPP.SectionFour.OrderedPlateauFlag.descending`, `ClassicalFPP.SectionFour.prescribed_twisted_initial`, `ClassicalFPP.SectionFour.prescribed_enlarged_normalization`, `ClassicalFPP.SectionFour.prescribed_long_selected_projection`, `ClassicalFPP.SectionFour.enlarged_initial_quotient`, `ClassicalFPP.SectionFour.enlarged_prescribed_intertwiners`, `ClassicalFPP.SectionFour.enlarged_langlands_family`, `ClassicalFPP.SectionFour.ordered_standard_equivalence`, `ClassicalFPP.SectionFour.enlarged_all_ordered_intertwiners`, `ClassicalFPP.SectionFour.moving_trivial_line_bounds`, `ClassicalFPP.SectionFour.moving_line_sum_gt_one`, `ClassicalFPP.SectionFour.transition_scalar_regular_ne_zero`, `ClassicalFPP.SectionFour.trivial_line_detection_coefficient_ne_zero`, `ClassicalFPP.SectionFour.exists_detected_summand`, `ClassicalFPP.splitSymplectic_local_line_degrees`, `ClassicalFPP.splitSymplectic_local_plane_line_spread`, `ClassicalFPP.splitSymplectic_local_end_interlacing`.
 
 **Direct dependencies.** [[node:classical_fpp.result_3_8|Remark 3.8]], [[node:classical_fpp.result_3_10|Lemma 3.10]], [[node:classical_fpp.result_3_12|Theorem 3.12]], [[node:classical_fpp.result_4_3|Proposition 4.3]], [[node:classical_fpp.result_4_6|Lemma 4.6]], [[node:classical_fpp.result_4_7|Lemma 4.7]], [[node:classical_fpp.result_4_8|Lemma 4.8]], [[node:classical_fpp.result_4_9|Lemma 4.9]], [[node:classical_fpp.section_four_proofs|Signed contents, central weights and local constants in Section 4]].
 

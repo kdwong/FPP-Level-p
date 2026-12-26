@@ -41,7 +41,7 @@ irreducible Harish--Chandra module. No inner quotient premise remains. -/
 theorem centralOriginal_exists_srv_ordinary_quotient
     (hSRV : (I).LanglandsRealizationStatement)
     (h23 : Theorem23Statement (P))
-    {V : Type} [AddCommGroup V] [Module ℂ V] (X : HCModule (P) V)
+    {V : Type} [AddCommGroup V] [Module ℂ V] (X : HarishChandraAction (P) V)
     (delta : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible)
     (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction delta)
@@ -51,15 +51,15 @@ theorem centralOriginal_exists_srv_ordinary_quotient
       (central_signedContent_ne_zero s hpos mu hlen hform) X delta hX hlow hdelta
     ∃ J : OrdinaryInduction.SRV.InductionGeometry (G) (O) (T),
       (I).SameCompactRestrictions J ∧
-      ∃ (K : OrdinaryInduction.SRV.HalfRootData J) (gamma : PairModule J.cartanPair),
+      ∃ (K : OrdinaryInduction.SRV.HalfRootData J) (gamma : GKModule J.cartanPair),
         OrdinaryInduction.IsFineAt gamma ((G).lambda - (G).rhoU) ∧
         J.FineOccurs gamma (L.selectedLevi h23).lowestType ∧
         (J.data.discreteCoefficient K.tau gamma).IsHarishChandra ∧
         (J.data.discreteCoefficient K.tau gamma).IsIrreducible ∧
         ∃ nu : Module.Dual ℂ (G).splitSpace, J.IsDominant nu ∧
           (∃ f : J.data.innerPrincipal gamma nu ⟶ (L.selectedLevi h23).inducing,
-            Function.Surjective (PairModule.linearMap f)) ∧
-          OrdinaryInduction.ComparisonData.IsPrescribedQuotient X.toPairModule
+            Function.Surjective (GKModule.linearMap f)) ∧
+          OrdinaryInduction.ComparisonData.IsPrescribedQuotient X.toGKModule
             (J.data.ordinaryFrom (J.data.discreteCoefficient K.tau gamma) nu) := by
   exact (I).exists_prescribed_quotient_of_srv hSRV h23 X
     (originalContentBottomLayerInput n mu hmu

@@ -13,7 +13,7 @@ attribute [local instance] LieRing.ofAssociativeRing
 universe u v
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-  {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+  {P : PairCoordinates A g} {L : PairCoordinates B l}
   {h : Type v} [LieRing h] [LieAlgebra ℂ h]
 
 /-- Half the trace on the actual relative nilradical along a specified
@@ -34,9 +34,9 @@ theorem relativeDeterminant_fullCartan (N : RelativeNormalizedInductionData P L)
     N.determinant.differential.toLinearMap.comp i.toLinearMap = 2 • relativeFullCartanRho N i := by
   letI := N.radical_finite
   ext H
-  dsimp only [RelativeNormalizedInductionData.determinant, pairDeterminantCharacter,
-    relativeFullCartanRho, LinearMap.comp_apply, LinearMap.smul_apply]
-  simp only [Nat.cast_one, one_smul, smul_eq_mul]
+  change N.determinant.differential (i H) = _
+  rw [RelativeNormalizedInductionData.determinant, pairDeterminantCharacter_one_apply,
+    LinearMap.smul_apply, relativeFullCartanRho_apply]
   ring
 
 end ClassicalFPP.SectionFour

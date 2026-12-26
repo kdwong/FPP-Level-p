@@ -85,7 +85,7 @@ private theorem splitPlaneLieProjection_adjoint_matrix (x : L) :
   dsimp only
   let A := splitPlaneCoefficients I e d hd he j f
   have ha := mul_eq_one_comm.mp (splitPlaneCoefficients_orthogonal I e d hd he j f)
-  have h := PairModule.adjoint_actionMatrix_mul (D) (b) x
+  have h := GKModule.adjoint_actionMatrix_mul (D) (b) x
   dsimp only at h
   rw [splitPlaneCoefficients_basis I e d hd he j f] at h
   have hM : (LinearMap.toMatrix (b) (b)).toLinearMap.comp (D).action.toLinearMap =
@@ -223,7 +223,7 @@ theorem lemma47SplitDerivedPlaneProjection_inclusion :
     · exact hd
   change planeTracelessProjection (splitPlaneLieProjection I e d hd he j f ((P).inclusion E)) =
     a • planeH
-  have ht := PairModule.tangent_actionMatrix (D) (b) E
+  have ht := GKModule.tangent_actionMatrix (D) (b) E
   dsimp only at ht
   rw [splitPlaneLieProjection_basis, splitPlaneCoefficients_basis] at ht
   rw [ht]
@@ -231,11 +231,11 @@ theorem lemma47SplitDerivedPlaneProjection_inclusion :
 
 /-- The original discrete series on a split plane as a module for the
 actual Levi pair, including the action of the compact reflection. -/
-def lemma47SplitDiscretePlaneModule (k : ℕ) (hk : 0 < k) : PairModule (P) :=
-  PairModule.inflate (lemma47SplitDerivedPlaneProjection I e d hd he j f)
+def lemma47SplitDiscretePlaneModule (k : ℕ) (hk : 0 < k) : GKModule (P) :=
+  GKModule.inflate (lemma47SplitDerivedPlaneProjection I e d hd he j f)
     (lemma47SplitDerivedPlaneProjection_inclusion I e d hd he j f)
     (lemma47SplitDerivedPlaneProjection_adjoint I e d hd he j f)
-    (PairModule.restrictCompact
+    (GKModule.restrictCompact
       (coordinatePairRestriction planeRationalPair (lemma47SplitPlaneCoordinate I e d hd he j f))
       (planeDiscreteRationalModule k hk))
 

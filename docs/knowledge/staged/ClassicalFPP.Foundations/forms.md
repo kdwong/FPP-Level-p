@@ -42,6 +42,6 @@ generality:
 
 **Direct dependencies.** [[node:classical_fpp.hc_module_def|Rational Harish–Chandra modules and invariant forms]], [[node:classical_fpp.pair|Algebraic Harish–Chandra modules]], [[node:classical_fpp.compact|Exact compact multiplicities]].
 
-Checked restriction theorem · `ClassicalFPP.CompactType.isotypic_nondegenerate_of_compactPoints`. Checked uniqueness theorem · `ClassicalFPP.HCModule.InvariantHermitianForm.exists_nonzero_real_scalar`. The concrete compact-point hypotheses remain outstanding.
+Checked restriction theorem · `ClassicalFPP.CompactType.isotypic_nondegenerate_of_compactPoints`. Checked uniqueness theorem · `ClassicalFPP.HarishChandraAction.InvariantHermitianForm.exists_nonzero_real_scalar`. The concrete compact-point hypotheses remain outstanding.
 
 Proposed declaration · `ClassicalFPP.compact_isotypic_nondegenerate`.

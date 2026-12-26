@@ -36,10 +36,10 @@ Levi's compact adjoint coaction fixes its full enveloping centre. -/
 theorem centralOriginalInnerFineQuotient_character
     {O T : Type} [CommRing O] [HopfAlgebra ℂ O] [CommRing T] [HopfAlgebra ℂ T]
     (J : SRV.InductionGeometry (G) O T)
-    (γ : PairModule.{0} J.cartanPair) (hγ : IsFineAt γ ((G).lambda - (G).rhoU))
+    (γ : GKModule.{0} J.cartanPair) (hγ : IsFineAt γ ((G).lambda - (G).rhoU))
     (ν : Module.Dual ℂ (G).splitSpace)
-    {X : PairModule.{0} (Q).leviPair} (q : J.data.innerPrincipal γ ν ⟶ X)
-    (hq : Function.Surjective (PairModule.linearMap q)) :
+    {X : GKModule.{0} (Q).leviPair} (q : J.data.innerPrincipal γ ν ⟶ X)
+    (hq : Function.Surjective (GKModule.linearMap q)) :
     ∃ π : Subalgebra.center ℂ (U (Q).l) →ₐ[ℂ] U (G).cartan,
       (∀ z : Subalgebra.center ℂ (U (Q).l),
         z.val - TauCeti.UniversalEnvelopingAlgebra.map ℂ

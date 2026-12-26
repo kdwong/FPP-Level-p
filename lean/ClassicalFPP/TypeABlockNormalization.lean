@@ -1,7 +1,7 @@
 import ClassicalFPP.RealMatrixLogDet
 import ClassicalFPP.ParabolicParameterDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeATwoBlockParabolicModular
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeATwoBlockLeviCharts
+import ClassicalFPP.RetainedTypeATwoBlockParabolicModular
+import ClassicalFPP.RetainedTypeATwoBlockLeviCharts
 
 noncomputable section
 

@@ -15,13 +15,13 @@ universe u
 variable {A B g l a : Type u} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
     [LieRing l] [LieAlgebra ℂ l] [AddCommGroup a] [Module ℂ a]
-    {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+    {P : PairCoordinates A g} {L : PairCoordinates B l}
 
 /-- The two ordinary inducing differentials at opposite real parameters
 are adjoint up to the modular trace. The trace is the adjoint trace on
 the radical of the projection to the inducing Levi. -/
 theorem inducingDifferentials_mixed_trace
-    (N : NormalizedData P L) (S : SplitData N a) (Z : PairModule.{u} L)
+    (N : NormalizedData P L) (S : SplitData N a) (Z : GKModule.{u} L)
     (ν : Module.Dual ℂ a) (X : N.parabolicData.parabolic)
     (b : Z.V →ₗ⋆[ℂ] Z.V →ₗ[ℂ] ℂ)
     (hskew : ∀ v w, b (Z.action (N.parabolicData.projection X) v) w +
@@ -48,7 +48,7 @@ theorem inducingDifferentials_mixed_trace
 /-- Evaluation at the identity gives the mixed trace identity for the
 two actual ordinary induced modules at opposite real parameters. -/
 theorem parameterEvaluation_mixed_trace
-    (N : NormalizedData P L) (S : SplitData N a) (Z : PairModule.{u} L)
+    (N : NormalizedData P L) (S : SplitData N a) (Z : GKModule.{u} L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (ν : Module.Dual ℂ a) (X : N.parabolicData.parabolic)
     (b : Z.V →ₗ⋆[ℂ] Z.V →ₗ[ℂ] ℂ)

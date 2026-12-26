@@ -89,7 +89,7 @@ original normalized standard module and each compact product
 constituent contributing to the upper first level, respectively. -/
 theorem lemma47_positive_rank
     (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    {E : Type} [AddCommGroup E] [Module ℂ E] (Y : HCModule (originalSymplecticCartanPair m) E)
+    {E : Type} [AddCommGroup E] [Module ℂ E] (Y : HarishChandraAction (originalSymplecticCartanPair m) E)
     (hY : Y.IsIrreducible) (u : E) (hu : u ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ, originalCompactMatrixAction m Y.compactAction X u =
       ((A : ℂ) * X.trace) • u)
@@ -100,8 +100,8 @@ theorem lemma47_positive_rank
     (hμdom : Antitone μ)
     (hδ : (D).IsHighestWeight δ (originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ))))
     (t : Lemma47SplitBlock R j b → ℂ) :
-    let S := std A k hk Y.toPairModule t
-    let Z := indcoef A k hk Y.toPairModule
+    let S := std A k hk Y.toGKModule t
+    let Z := indcoef A k hk Y.toGKModule
     (letI := S.coaction
      letI := δ.action
      Module.finrank ℂ (TauCeti.Comodule.Hom ℂ C (V δ) S.V) = 1) ∧

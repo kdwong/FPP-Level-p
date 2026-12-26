@@ -9,7 +9,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule ClassicalFPP.RationalInduction
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.RationalInduction
 open ClassicalFPP.LieCochain
 open scoped TensorProduct ComplexConjugate BigOperators
 
@@ -44,15 +44,15 @@ local notation "cW" => quotientAdjointComodule (H) (M) (HP) (hi) hB
 local notation "jN" => LinearMap.comp (LinearEquiv.toLinearMap (Q.compactLeviQuotientSplit hC))
   (LinearMap.inr ℂ (C) (N))
 
-variable (Z : PairModule.{u} Q.leviPair)
-  (T : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+variable (Z : GKModule.{u} Q.leviPair)
+  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
 
 local instance coefficientPairingRestrictedFinite :
     FiniteDimensional ℂ (restrictCompact (Q.compactLiePairRestriction hC) T).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
 
 local notation "VZ" => Q.compactOppositeLeviCoefficient hC hB Z
-local notation "UM" => StableSubmodule.asPairModule (Q.oppositeInducedCompactSubmodule hC Z)
+local notation "UM" => StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z)
 local notation "TD" => finiteDualModule hB (restrictCompact (Q.compactLiePairRestriction hC) T)
 local notation "CY" => Q.compactOppositeMultiplicityCoefficient hC hB T Z
 
@@ -234,11 +234,11 @@ theorem hasNormalizedAveragedCoefficientPairing_of_generator
 /-- One actual opposite-induced form works simultaneously for every finite
 compact type and every determinant coordinate. The inducing form may be indefinite. -/
 theorem exists_normalizedAveragedBottomLayerCoefficientPairing
-    [EnoughProjectives (PairModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-    [EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC))] :
+    [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
+    [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))] :
     ∃ HA₀ : (Q.oppositeInducedPair (Q.normalizedLevi Z)).InvariantHermitianForm
         (Q.ambientPairConjugation hreal),
-      ∀ (T₀ : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T₀.V]
+      ∀ (T₀ : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T₀.V]
         (φ₀ : (⋀[ℂ]^Q.degree Q.compactOppositeNilradical) ≃ₗ[ℂ] ℂ),
         Q.HasNormalizedAveragedCoefficientPairing hC hB Z T₀ D hD i₀ h₀ hreal φ₀ bZ HA₀ := by
   obtain ⟨HA₀, hbase⟩ := Q.exists_compactBottomLayerGeneratorHermitianForm hC hB Z hreal bZ

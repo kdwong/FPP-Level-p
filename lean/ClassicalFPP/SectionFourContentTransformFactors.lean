@@ -52,7 +52,7 @@ theorem contentTransformCommonDeterminant_unitary
 variable (C : BottomLayerCartan (originalNativeCompactWeightData n)
   (contentTransformParabolic n μ hμ F hmono hodd hs))
   {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair n) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
   (I : BottomLayerInput C X) (h23 : Theorem23Statement (originalSymplecticCartanPair n))
   (a : ℝ) (ha : 0 < a)
 local notation "Z" => I.selectedLevi h23
@@ -90,7 +90,7 @@ theorem contentTransformSelectedLevi_factors_exist
     (originalContentTransform_adapted n μ hμ F hmono hodd) (Axes) _
     (contentLocalProductAxes_abs_disjoint c a ha) C.realAdjoint (T)
     (pairCharacterTwist_irreducible χ (Z).inducing (Z).irreducible)
-    (pairCharacterTwist_hasFiniteMultiplicities χ (Z).inducing (Z).harishChandra.2) b hb
+    (pairCharacterTwist_hasFiniteMultiplicities χ (Z).inducing ((Z).inducing.admissible (Z).harishChandra)) b hb
 
 /-- The fixed spectator comes from the prescribed full-Levi lowest type;
 both its occurrence and its precise highest vector are conclusions. -/

@@ -20,8 +20,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 private def PlaneWallEvaluationIntertwines
     {B g T W : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup W] [Module ℂ W] {P : AlgebraicPair B g}
-    (V : PairModule P) (ev : V.V →ₗ[ℂ] W)
+    [AddCommGroup W] [Module ℂ W] {P : PairCoordinates B g}
+    (V : GKModule P) (ev : V.V →ₗ[ℂ] W)
     (j : T → g) (d : T → Module.End ℂ W) : Prop :=
   ∀ u z, ev (V.action (j u) z) = d u (ev z)
 
@@ -109,7 +109,7 @@ theorem prescribedPlaneLineWall_relativeEvaluations
     (hcross : ∀ u z : Ax, (w (a false) u < w (a false) z ∧ w y u = w y z) ↔
       (prescribedPlaneLineRoot p q sumWall).Crosses (prescribedWallLabel e u) (prescribedWallLabel e z))
     (A : ℕ) (k : Fin R → ℕ) (hk : ∀ j, 0 < k j)
-    (H : PairModule (originalSymplecticCartanPair m).algebraicPair) :
+    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates) :
     let Z := lemma47SplitInducingCoefficient e d hd he A k hk H
     let coeff := Z.action.comp ι
     let x₀ := t' (.inr (.inr q))

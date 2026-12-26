@@ -26,7 +26,7 @@ variable (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (F : ℝ → ℝ)
   (C : BottomLayerCartan (originalNativeCompactWeightData n)
     (contentTransformParabolic n μ hμ F hmono hodd hs))
   {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair n) V) (I : BottomLayerInput C X)
+  (X : HarishChandraAction (originalSymplecticCartanPair n) V) (I : BottomLayerInput C X)
   (h23 : Theorem23Statement (originalSymplecticCartanPair n))
 local notation "c" => F ∘ signedContent μ
 local notation "Q" => contentTransformParabolic n μ hμ F hmono hodd hs

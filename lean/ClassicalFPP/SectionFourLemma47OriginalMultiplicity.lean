@@ -182,7 +182,7 @@ include e d hd he in
 ordinary standard module with the prescribed inducing coefficient. -/
 theorem lemma47_original_multiplicity
     (A : ℕ) (hA : 0 < A) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    {E : Type} [AddCommGroup E] [Module ℂ E] (Y : HCModule (originalSymplecticCartanPair m) E)
+    {E : Type} [AddCommGroup E] [Module ℂ E] (Y : HarishChandraAction (originalSymplecticCartanPair m) E)
     (hY : Y.IsIrreducible) (u : E) (hu : u ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ, originalCompactMatrixAction m Y.compactAction X u =
       ((A : ℂ) * X.trace) • u)
@@ -193,19 +193,19 @@ theorem lemma47_original_multiplicity
     (hδ : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
       (originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ))))
     (t : Lemma47SplitBlock R j b → ℂ) :
-    let S := std A k hk Y.toPairModule t
+    let S := std A k hk Y.toGKModule t
     letI := S.coaction
     letI := δ.action
     Module.finrank ℂ (TauCeti.Comodule.Hom ℂ C (V δ) S.V) = 1 := by
   intro S
   let c := corestrictRationalComodule (r).toCoalgHom δ.action
-  let Z := indcoef A k hk Y.toPairModule
+  let Z := indcoef A k hk Y.toGKModule
   let ρc : Representation ℂ (WithConv (B →ₐ[ℂ] ℂ)) (V δ) := pointRepresentation c
   let σ : Representation ℂ (WithConv (B →ₐ[ℂ] ℂ)) Z.V := pointRepresentation Z.coaction
   let E₁ := pointHomEquiv
     (lemma47SplitCompactAlgebraicPointsSeparate (R := R) (j := j) (b := b) (m := m) e d hd he)
     c Z.coaction
-  refine (lemma47SplitStandardModule_finrank e d hd he A k hk Y.toPairModule t δ.action).trans
+  refine (lemma47SplitStandardModule_finrank e d hd he A k hk Y.toGKModule t δ.action).trans
     (E₁.finrank_eq.trans ?_)
   change Module.finrank ℂ (ρc.IntertwiningMap σ) = 1
   refine original_multiplicity_point_picture (n := n) (m := m) (R := R) (j := j) (b := b) e d hd he

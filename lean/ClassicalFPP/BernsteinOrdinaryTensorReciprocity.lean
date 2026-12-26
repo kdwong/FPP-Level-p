@@ -2,7 +2,7 @@ import ClassicalFPP.BernsteinTensorReciprocity
 import ClassicalFPP.OrdinaryCompletedTensor
 
 noncomputable section
-open CategoryTheory ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open CategoryTheory ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 
 namespace ClassicalFPP.PairHecke
 universe u
@@ -15,13 +15,13 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C]
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
 
 local instance ordinaryBernsteinReciprocityFinite : FiniteDimensional ℂ (restrictCompact r T).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
@@ -41,7 +41,7 @@ set_option maxHeartbeats 900000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- On common-identity targets, ordinary Bernstein reciprocity commutes with tensor transposition. -/
 theorem bernsteinHomEquivOfCommonUnit_tensor
-    (X : PairModule.{u} Q) (Y : PairModule.{u} P)
+    (X : GKModule.{u} Q) (Y : GKModule.{u} P)
     (hY : HasCommonCompactUnit D hD hDfin hP Y)
     (hGY : HasCommonCompactUnit D hD hDfin hP ((G).obj Y))
     (f : (Ind).obj ((F₀).obj X) ⟶ Y) :
@@ -51,7 +51,7 @@ theorem bernsteinHomEquivOfCommonUnit_tensor
   let a := bernsteinCompletedAdjunction D hD hDfin S hS hSfin r hP hQ
   let ft := (b).homEquiv ((Ind).obj X) Y ((p).hom.app X ≫ f)
   let e := completedRestrictionTensorDualNatIso D hD hDfin S hS hSfin r hP hQ i₀ h₀ hC hB T
-  have ha (U : PairModule.{u} Q) (V : PairModule.{u} P) (k : (Ind).obj U ⟶ V) :
+  have ha (U : GKModule.{u} Q) (V : GKModule.{u} P) (k : (Ind).obj U ⟶ V) :
       a.homEquiv U V k = Ec U V k := by
     simp only [a, bernsteinCompletedAdjunction, Adjunction.adjunctionOfEquivRight,
       Adjunction.mkOfHomEquiv_homEquiv]

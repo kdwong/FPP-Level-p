@@ -4,7 +4,7 @@ import ClassicalFPP.RationalActionCoinvariantDual
 
 noncomputable section
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 open LieCochain RationalComodule
 
@@ -13,10 +13,10 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 
 variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair A g} (hA : AlgebraicPointsSeparate A)
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V] (L : LieSubalgebra ℂ g)
+  {P : PairCoordinates A g} (hA : AlgebraicPointsSeparate A)
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] (L : LieSubalgebra ℂ g)
 
-/-- For an actual finite-dimensional algebraic pair module, invariants of its
+/-- For an actual finite-dimensional algebraic joint module, invariants of its
 ordinary contragredient under a Lie subalgebra are the dual of its coinvariants. -/
 def finiteDualSubalgebraInvariantsEquiv :
     Module.Dual ℂ (ActionCoinvariants (T.action.toLinearMap.comp L.incl.toLinearMap)) ≃ₗ[ℂ]
@@ -54,7 +54,7 @@ abbrev finiteDualSubalgebraInvariantComodule :
     ((finiteDualModule hA T).action.toLinearMap.comp L.incl.toLinearMap)
     (fun x φ v ↦ finiteDualModule_action_apply hA T (L.incl x) φ v)
 
-/-- For actual algebraic pair modules, the dual-coinvariant identification is rationally equivariant. -/
+/-- For actual algebraic joint modules, the dual-coinvariant identification is rationally equivariant. -/
 def finiteDualSubalgebraInvariantsHom :
     letI := finiteDual (subalgebraCoinvariantComodule hA T L cL hL) hA
     letI := finiteDualSubalgebraInvariantComodule hA T L cL hL
@@ -72,4 +72,4 @@ def finiteDualSubalgebraInvariantsHom :
     (finiteDualSubalgebraInvariantsHom hA T L cL hL).toLinearMap =
       (finiteDualSubalgebraInvariantsEquiv hA T L).toLinearMap := rfl
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

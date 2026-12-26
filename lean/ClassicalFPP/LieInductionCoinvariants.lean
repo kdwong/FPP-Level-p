@@ -5,7 +5,7 @@ import Mathlib.CategoryTheory.Adjunction.Unique
 noncomputable section
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule
+open ClassicalFPP.GKModule
 open scoped TensorProduct
 
 namespace ClassicalFPP.RationalInduction
@@ -13,7 +13,7 @@ namespace ClassicalFPP.RationalInduction
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hinc : H.incl.comp Q.inclusion = P.inclusion)
@@ -35,13 +35,13 @@ private def inducedCoinvariantAdjunction :
   ((lieInductionAdjunction H P Q hP hi hinc hder).comp (coinvariantAdjunction P)).ofNatIsoRight
     (restrictLieTrivialIso H P Q hi hinc)
 
-/-- Simultaneous coinvariants of an enveloping induced pair module are those of its inducing
+/-- Simultaneous coinvariants of an enveloping induced joint module are those of its inducing
 coefficient. The comparison is natural in the coefficient. -/
 def lieInductionCoinvariantIso : Ind ⋙ coinvariantFunctor P ≅ coinvariantFunctor Q :=
   (inducedCoinvariantAdjunction H P Q hP hi hinc hder).leftAdjointUniq (coinvariantAdjunction Q)
 
 /-- On inducing vectors, the coinvariant comparison is the quotient map of the coefficient. -/
-theorem lieInductionCoinvariantIso_generator (Z : PairModule.{u} Q) (v : Z.V) :
+theorem lieInductionCoinvariantIso_generator (Z : GKModule.{u} Q) (v : Z.V) :
     ((lieInductionCoinvariantIso H P Q hP hi hinc hder).hom.app Z).hom
       ((coinvariantRelations ((Ind).obj Z)).mkQ (compactLieInducedGenerator H Z.action v)) =
     (coinvariantRelations Z).mkQ v := by
@@ -51,4 +51,3 @@ theorem lieInductionCoinvariantIso_generator (Z : PairModule.{u} Q) (v : Z.V) :
   exact DFunLike.congr_fun (congrArg linearMap h) v
 
 end ClassicalFPP.RationalInduction
-

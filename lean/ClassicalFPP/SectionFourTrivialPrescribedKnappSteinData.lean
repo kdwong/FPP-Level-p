@@ -63,12 +63,12 @@ variable (k : Fin R → ℕ) (t : Lemma47SplitBlock R l b → ℂ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d) v)
-    (Z : PairModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d)))
+    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d)))
 
 /-- The same normalized family satisfies the rank-one restriction
 identity and lowest compact normalizations at every adjacent wall. -/
 structure PrescribedTrivialLineKnappSteinData (δ : CompactType C)
-    (Q : Ray → PairModule.{0} (P).algebraicPair) where
+    (Q : Ray → GKModule.{0} (P).pairCoordinates) where
   deformation : PrescribedTrivialLineDeformationData e d hd he S t s href Z δ Q
   adjacent : PrescribedAdjacentKnappStein e d hd he S k t s href Z
     deformation.family deformation.adjacentRegular

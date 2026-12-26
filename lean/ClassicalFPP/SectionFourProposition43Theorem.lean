@@ -1,3 +1,4 @@
+import ClassicalFPP.SectionFourSymplecticTheorem23
 import ClassicalFPP.SectionFourSelectedZeroPrincipalData
 import ClassicalFPP.SectionFourContentChainThresholdBounds
 import ClassicalFPP.SectionFourThresholdGoodRangeContradiction
@@ -28,18 +29,18 @@ containing the same prescribed representation. Its line exponents are
 the absolute values of the split differentials; zero differentials are allowed. -/
 def HasActualZeroPrincipalExponentAtLeast
     (m : ℕ) {T : Type} [AddCommGroup T] [Module ℂ T]
-    (Y : HCModule (originalSymplecticCartanPair m) T)
+    (Y : HarishChandraAction (originalSymplecticCartanPair m) T)
     (δ : CompactType (compactSymplecticCoordinateAlgebra m)) (h : ℝ) : Prop :=
-  ∃ (γ : PairModule.{0} (zeroSignCartanPair m)) (ν : Module.Dual ℂ (Fin m → ℂ)) (i : Fin m),
+  ∃ (γ : GKModule.{0} (zeroSignCartanPair m)) (ν : Module.Dual ℂ (Fin m → ℂ)) (i : Fin m),
     OrdinaryInduction.IsFineAt γ 0 ∧ Module.finrank ℂ γ.V = 1 ∧
     (originalZeroFinePrincipalData m).FineOccurs γ δ ∧
-    SectionThree.IsPairSubquotient Y.toPairModule ((originalZeroFinePrincipalData m).principal γ ν) ∧
+    GKModule.IsSubquotient Y.toGKModule ((originalZeroFinePrincipalData m).principal γ ν) ∧
     (∀ j, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν j).im = 0) ∧
     h ≤ |(OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).re|
 
 variable (m : ℕ) (μ : Fin m → ℤ) (hμ : Antitone μ)
   {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair m) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair m) V)
   (δ : CompactType (compactSymplecticCoordinateAlgebra m)) (hX : X.IsIrreducible)
   (hlow : (originalNativeCompactWeightData m).IsLowest X.compactAction δ)
   (hweight : (originalNativeCompactWeightData m).IsHighestWeight δ
@@ -119,11 +120,11 @@ def Proposition43NonzeroConclusion (hc : signedContent μ ≠ 0) (ℓ h : ℝ) :
   ∃ S : OriginalContentSelectedZeroFactors m μ hμ hc Cfine X I₀ h23,
     ∃ δ₀ : CompactType (compactSymplecticCoordinateAlgebra r),
       (originalNativeCompactWeightData r).IsLowest
-        (zeroGradeHCModule c₂ (zeroContentProductAxes_zero_grading c) S.W S.W_harishChandra).compactAction δ₀ ∧
+        (zeroGradeHarishChandraAction c₂ (zeroContentProductAxes_zero_grading c) S.W S.W_harishChandra).compactAction δ₀ ∧
       (originalNativeCompactWeightData r).IsHighestWeight δ₀
         (originalNativeCompactWeight r (fun j ↦ (zeroContentFibreWeight μ j : ℂ))) ∧
       HasActualZeroPrincipalExponentAtLeast r
-        (zeroGradeHCModule c₂ (zeroContentProductAxes_zero_grading c) S.W S.W_harishChandra) δ₀ h
+        (zeroGradeHarishChandraAction c₂ (zeroContentProductAxes_zero_grading c) S.W S.W_harishChandra) δ₀ h
 
 /-- The full conclusion includes the all-zero grading. In that case
 there are no positive blocks and the original representation itself is
@@ -141,7 +142,7 @@ of the genuine residual exponent and of every good-range inequality. -/
 theorem original_proposition43_nonzero
     (μ : Fin (n + 1) → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
     {T : Type} [AddCommGroup T] [Module ℂ T]
-    (X : HCModule (originalSymplecticCartanPair (n + 1)) T)
+    (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) T)
     (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1))) (hX : X.IsIrreducible)
     (hlow : (originalNativeCompactWeightData (n + 1)).IsLowest X.compactAction δ)
     (hweight : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
@@ -256,7 +257,7 @@ theorem original_proposition43
       SectionThree.GoodRangeInductionIrreducibilityStatement Q)
     (h41 : ∀ r : ℕ, (originalZeroFinePrincipalData r).Proposition41cStatement)
     (hunitary : ∀ hc : signedContent μ ≠ 0,
-      Proposition43UnitaryInputs m μ hμ X δ hX hlow hweight h23 hc)
+      Proposition43UnitaryInputs m μ hμ X δ hX hlow hweight (symplecticTheorem23 m) hc)
     (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
     (hpos : ∀ v ∈ X.firstNoncompactLevel (originalNativeCompactWeightData m), v ≠ 0 → 0 < (H.toForm v v).re)
     (hno : ¬ X.HasProperWeaklyGoodRangeRealization)
@@ -267,7 +268,7 @@ theorem original_proposition43
     (hgap : ∀ i, |((originalNativeFullWeightBasis m).repr Λ i).re| ≤ ℓ ∨
       h ≤ |((originalNativeFullWeightBasis m).repr Λ i).re|)
     (hocc : h ∈ coordinateAbsoluteRealSpectrum (originalNativeFullWeightBasis m) Λ) :
-    Proposition43Conclusion m μ hμ X δ hX hlow hweight h23 ℓ h := by
+    Proposition43Conclusion m μ hμ X δ hX hlow hweight (symplecticTheorem23 m) ℓ h := by
   constructor
   · intro hz
     exact zeroContent_original_high_split_exponent m μ hμ hz (h41 m) X δ hX hlow hweight Λ hχ hΛ h hocc
@@ -275,7 +276,7 @@ theorem original_proposition43
     cases m with
     | zero => exact False.elim (hc (funext fun i ↦ Fin.elim0 i))
     | succ n =>
-      exact original_proposition43_nonzero μ hμ hc X δ hX hlow hweight h23 hpacket hIrred h41
+      exact original_proposition43_nonzero μ hμ hc X δ hX hlow hweight (symplecticTheorem23 (n + 1)) hpacket hIrred h41
         (hunitary hc) H hH hpos hno Λ hχ hΛ hℓ hwidth hgap hocc
 
 end ClassicalFPP.SectionFour

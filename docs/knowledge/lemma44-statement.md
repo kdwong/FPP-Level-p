@@ -36,16 +36,15 @@ The quantification over every such prescribed $Y$ applies, in particular, to the
 
 **Lean declaration.** `ClassicalFPP.SectionFour.Lemma44Statement`, in [SectionFourLemma44Statement.lean](../../lean/ClassicalFPP/SectionFourLemma44Statement.lean). The definitions `CentralNormalInductionStatement` and `CentralPlaneInducingDatum` in the same file specify the inducing assertion using the existing actual parabolics, normalized induction and full rational compact representations.
 
-**Theorem.** The complete proposition is proved by `ClassicalFPP.SectionFour.original_lemma44`, in [SectionFourLemma44Theorem.lean](../../lean/ClassicalFPP/SectionFourLemma44Theorem.lean). Its explicit hypotheses are the existing Theorem 2.3 interface and the authorized SR–V/Langlands classification assertions, collected in `ClassicalFPP.OrdinaryInduction.SRV.SymplecticClassificationStatements`. These reusable external assertions are defined in [ExternalSymplecticClassification.lean](../../lean/ClassicalFPP/ExternalSymplecticClassification.lean), separately from Lemma 4.4. They are assumptions; their classification proofs are not asserted here.
+**Theorem.** The complete proposition is proved by `ClassicalFPP.SectionFour.original_lemma44`, in [SectionFourLemma44Theorem.lean](../../lean/ClassicalFPP/SectionFourLemma44Theorem.lean). The proof uses [Theorem 2.3](paper/02.md#result-2-3). The remaining classification hypotheses are collected in `ClassicalFPP.OrdinaryInduction.SRV.SymplecticClassificationStatements`. These reusable external assertions are defined in [ExternalSymplecticClassification.lean](../../lean/ClassicalFPP/ExternalSymplecticClassification.lean), separately from Lemma 4.4.
 
 ```lean
 import ClassicalFPP.SectionFourLemma44Theorem
 
 -- In namespace ClassicalFPP.SectionFour:
 #check original_lemma44
--- (h23 : ∀ n : ℕ, Theorem23Statement (originalSymplecticCartanPair n))
 -- (hSRV : OrdinaryInduction.SRV.SymplecticClassificationStatements) :
 -- Lemma44Statement
 ```
 
-**Verification.** The ordinary build of the theorem and its affected dependencies passed. An independent example proves the unchanged saved `Lemma44Statement` by this declaration. Inspection of the principal theorem finds only `propext`, `Classical.choice` and `Quot.sound`; the displayed classification inputs remain explicit hypotheses. Subsequent propositions may continue to take `h44 : ClassicalFPP.SectionFour.Lemma44Statement` as a hypothesis, or obtain it from `original_lemma44 h23 hSRV`.
+**Application.** The conclusion follows from `original_lemma44 hSRV`. In particular, the proof of Proposition 4.5 can apply this result to the same classification hypotheses.

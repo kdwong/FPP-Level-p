@@ -126,10 +126,10 @@ theorem oppositeEnvelopingInduced_hasInfinitesimalCharacter
   · intro b x _ hx
     rw [← mul_smul, ← Subalgebra.mem_center_iff.mp z.property b, mul_smul, hx, smul_comm b]
 
-/-- The normalized opposite induced algebraic pair module has ambient
+/-- The normalized opposite induced algebraic joint module has ambient
 infinitesimal-character parameter shifted by the nilradical half-sum. -/
 theorem normalizedOppositeInduced_hasInfinitesimalCharacter
-    (Z : PairModule.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
+    (Z : GKModule.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
     (hZ : Q.HasLeviInfinitesimalCharacter Z lam) :
     HasInfinitesimalCharacter (Q.oppositeInducedPair (Q.normalizedLevi Z)).action
       (Q.C.centralCharacter (lam + Q.rhoU)) := by
@@ -140,7 +140,7 @@ theorem normalizedOppositeInduced_hasInfinitesimalCharacter
 /-- Along the scalar half-trace deformation, normalized opposite induction
 has ambient parameter `lam + (t + 1) • rhoU`. -/
 theorem oppositeRhoDeformation_hasInfinitesimalCharacter
-    (Z : PairModule.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
+    (Z : GKModule.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
     (hZ : Q.HasLeviInfinitesimalCharacter Z lam) (t : ℂ) :
     HasInfinitesimalCharacter (RationalInduction.action Q.oppositeParabolic
       ((characterTwistAt Z.V (Q.leviDeterminantTwist Z.action) Q.leviRhoUCharacter t).comp

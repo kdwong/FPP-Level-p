@@ -14,7 +14,7 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-relativeexteriorpair
-    locator: line 97, ClassicalFPP.LieCochain.relativeExteriorPairModule
+    locator: line 97, ClassicalFPP.LieCochain.relativeExteriorGKModule
 lean:
   repository: fpp
   modules:
@@ -26,7 +26,7 @@ lean:
   - ClassicalFPP.RationalComodule.differential_exteriorPower
   - ClassicalFPP.LieCochain.exteriorAction_natural
   - ClassicalFPP.LieCochain.quotientAdjointComodule
-  - ClassicalFPP.LieCochain.relativeExteriorPairModule
+  - ClassicalFPP.LieCochain.relativeExteriorGKModule
 verification:
   statement: accepted
   proof: accepted

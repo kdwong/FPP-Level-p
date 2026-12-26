@@ -49,7 +49,7 @@ private theorem compact_determinant_atPoint (p : B →ₐ[ℂ] ℂ) (ξ : ⋀[�
   topExterior_atPoint_of_finrank_eq (W := N) (cN) Q.degree
     (Q.finrank_compactOppositeNilradical hC hB) p ξ
 
-variable (Z : PairModule.{u} Q.leviPair)
+variable (Z : GKModule.{u} Q.leviPair)
 local notation "VZ" => Q.compactOppositeLeviCoefficient hC hB Z
 
 private abbrev normalizedCoefficientCoaction : TauCeti.Comodule ℂ B Z.V := (VZ).coaction

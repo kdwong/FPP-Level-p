@@ -7,14 +7,14 @@ noncomputable section
 open LieAlgebra Langlands.RealCoveringGroups ClassicalFPP.RationalComodule WithConv
 open scoped TensorProduct
 
-namespace ClassicalFPP.HCModule
+namespace ClassicalFPP.HarishChandraAction
 
 universe u
 
 variable {A₀ g₀ V : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [AddCommGroup V] [Module ℂ V]
-  {P : CartanPair A₀ g₀} (X : HCModule P V)
+  {P : CartanPair A₀ g₀} (X : HarishChandraAction P V)
 
 /-- Infinitesimal invariance over the real Lie algebra extends by complex
 linearity to the conjugate complex Lie algebra. -/
@@ -50,7 +50,7 @@ def InvariantHermitianForm.toPairForm
     (hP : P.AdjointDefinedOverReal)
     (hsep : SeparatingPointFamily (fun k : A₀ →ₐ[ℝ] ℝ ↦ complexPoint A₀ k))
     (H : X.InvariantHermitianForm) :
-    X.toPairModule.InvariantHermitianForm (P.algebraicPairConjugation hP) where
+    X.toGKModule.InvariantHermitianForm (P.pairCoordinatesConjugation hP) where
   toForm := H.toForm
   hermitian := H.property.1
   lieInvariant := H.complexLieInvariant X
@@ -69,7 +69,7 @@ def InvariantHermitianForm.toPairForm
 preserves an invariant Hermitian form. -/
 def InvariantHermitianForm.ofPairForm
     (hP : P.AdjointDefinedOverReal)
-    (H : X.toPairModule.InvariantHermitianForm (P.algebraicPairConjugation hP)) :
+    (H : X.toGKModule.InvariantHermitianForm (P.pairCoordinatesConjugation hP)) :
     X.InvariantHermitianForm := by
   refine ⟨H.toForm, H.hermitian, ?_, ?_⟩
   · intro k v w
@@ -105,8 +105,8 @@ theorem InvariantHermitianForm.scalar_of_finiteMultiplicity
   have hB : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀) :=
     fun a b hab => hsep a b (fun k => hab (complexPoint A₀ k))
   exact X.pair_forms_scalar_of_finiteMultiplicity
-    (P.algebraicPairConjugation hP) hB P.preservesBracket
+    (P.pairCoordinatesConjugation hP) hB P.preservesBracket
     D hD hDfin i₀ h₀ hX
     (H.toPairForm X hP hsep) (G.toPairForm X hP hsep) hH hG
 
-end ClassicalFPP.HCModule
+end ClassicalFPP.HarishChandraAction

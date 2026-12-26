@@ -38,21 +38,21 @@ theorem centralLineWeight_compactParameter {r k : ℕ} (hk : k ≤ r) :
     (central_normal_signedContent _ hlen hform i).symm
 
 theorem centralFineCharacter_fine {r k : ℕ} {t : Type} [LieRing t] [LieAlgebra ℂ t]
-    (T : AlgebraicPair (ZeroSignCoordinateAlgebra r) t) (hk : k ≤ r) :
+    (T : PairCoordinates (ZeroSignCoordinateAlgebra r) t) (hk : k ≤ r) :
     IsFineAt (centralFineCharacter T hk) 0 := by
-  refine ⟨?_, squareOnePairModule_irreducible _ _ _, ?_⟩
+  refine ⟨?_, squareOneGKModule_irreducible _ _ _, ?_⟩
   · change Module.Finite ℂ ℂ
     infer_instance
   · intro x v
     change (centralFineCharacter T hk).action x v = (0 : ℂ) • v
-    rw [squareOnePairModule_action, zero_smul]
+    rw [squareOneGKModule_action, zero_smul]
 
 private local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
 private local instance (n : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   isKilling_complexification
 
 variable {n k : ℕ} {t : Type} [LieRing t] [LieAlgebra ℂ t]
-    (T : AlgebraicPair (ZeroSignCoordinateAlgebra (n + 1)) t)
+    (T : PairCoordinates (ZeroSignCoordinateAlgebra (n + 1)) t)
     (N : ZeroFinePrincipalData (n + 1) T)
     (hcompact : N.induction.parabolicData.compact.coordinate = zeroSignRestriction (n + 1))
     (hk : k ≤ n + 1)
@@ -76,7 +76,7 @@ theorem centralFineCharacter_occurs
     change TensorProduct.map LinearMap.id N.induction.parabolicData.compact.coordinate.toLinearMap
         (δ.action.coact (z • v)) =
       f.rTensor (ZeroSignCoordinateAlgebra (n + 1)) ((centralFineCharacter T hk).coact z)
-    rw [hcompact, squareOnePairModule_coact, LinearMap.rTensor_tmul]
+    rw [hcompact, squareOneGKModule_coact, LinearMap.rTensor_tmul]
     simpa only [map_smul, hco, f, LinearMap.toSpanSingleton_apply, TensorProduct.smul_tmul']
 
 include hcompact in
@@ -86,13 +86,13 @@ are conclusions of the preceding results, rather than additional hypotheses. -/
 theorem central_fine_principal_series
     (h41 : N.Proposition41cStatement)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair (n + 1)) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
     (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
     (hY : Y.IsIrreducible) (hlow : (originalNativeCompactWeightData (n + 1)).IsLowest Y.compactAction δ)
     (hδ : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
       (originalNativeCompactWeight (n + 1) (fun i ↦ (centralLineWeight (n + 1) k i : ℂ)))) :
     ∃ ν : Module.Dual ℂ (Fin (n + 1) → ℂ),
-      SectionThree.IsPairSubquotient Y.toPairModule (N.principal (centralFineCharacter T hk) ν) ∧
+      GKModule.IsSubquotient Y.toGKModule (N.principal (centralFineCharacter T hk) ν) ∧
         Y.HasInfinitesimalCharacter
           ((originalLowestPositiveCartan (n + 1) (centralLineWeight (n + 1) k)
             (centralLineWeight_antitone (n + 1) k)).centralCharacter
@@ -111,7 +111,7 @@ subquotient remains the prescribed module, including at zero coordinates. -/
 theorem central_fine_principal_series_real_spectrum
     (h41 : N.Proposition41cStatement)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair (n + 1)) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
     (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
     (hY : Y.IsIrreducible) (hlow : (originalNativeCompactWeightData (n + 1)).IsLowest Y.compactAction δ)
     (hδ : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
@@ -122,7 +122,7 @@ theorem central_fine_principal_series_real_spectrum
         (centralLineWeight_antitone (n + 1) k)).centralCharacter ψ))
     (hreal : ∀ i, ((originalNativeFullWeightBasis (n + 1)).repr ψ i).im = 0) :
     ∃ ν : Module.Dual ℂ (Fin (n + 1) → ℂ),
-      SectionThree.IsPairSubquotient Y.toPairModule (N.principal (centralFineCharacter T hk) ν) ∧
+      GKModule.IsSubquotient Y.toGKModule (N.principal (centralFineCharacter T hk) ν) ∧
       (∀ i, (ZeroFinePrincipalData.splitCoordinate ν i).im = 0) ∧
       coordinateAbsoluteRealSpectrum (originalNativeFullWeightBasis (n + 1)) ψ =
         Finset.univ.val.map (fun i ↦ |(ZeroFinePrincipalData.splitCoordinate ν i).re|) := by

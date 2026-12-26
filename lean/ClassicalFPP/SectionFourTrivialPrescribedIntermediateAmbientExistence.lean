@@ -23,21 +23,21 @@ section AmbientTransport
 variable {A B g l E : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
     [AddCommGroup E] [Module ℂ E]
-    {P : AlgebraicPair A g} {Q : AlgebraicPair B l}
+    {P : PairCoordinates A g} {Q : PairCoordinates B l}
 
-def HasAmbientEvaluationShift (X Y : PairModule P)
+def HasAmbientEvaluationShift (X Y : GKModule P)
     (εX : X.V →ₗ[ℂ] E) (εY : Y.V →ₗ[ℂ] E) : Prop :=
   ∃ F : (pointRepresentation X.coaction).Equiv (pointRepresentation Y.coaction),
     ∀ z, εY (F z) = εX z
 
-def HasAmbientEvaluationShift.witness {X Y : PairModule P}
+def HasAmbientEvaluationShift.witness {X Y : GKModule P}
     {εX : X.V →ₗ[ℂ] E} {εY : Y.V →ₗ[ℂ] E}
     (h : HasAmbientEvaluationShift X Y εX εY) :
     {F : (pointRepresentation X.coaction).Equiv (pointRepresentation Y.coaction) //
       ∀ u : X.V, εY (F u) = εX u} :=
   ⟨Classical.choose h, Classical.choose_spec h⟩
 
-private theorem hasAmbientEvaluationShift_of_colinear {X Y : PairModule P}
+private theorem hasAmbientEvaluationShift_of_colinear {X Y : GKModule P}
     (εX : X.V →ₗ[ℂ] E) (εY : Y.V →ₗ[ℂ] E)
     (F : X.V →ₗ[ℂ] Y.V) (hF : Function.Bijective F)
     (hcoact : (F.rTensor A).comp X.coact = Y.coact.comp F)
@@ -46,7 +46,7 @@ private theorem hasAmbientEvaluationShift_of_colinear {X Y : PairModule P}
   ⟨Representation.Equiv.mk (LinearEquiv.ofBijective F hF)
     (fun k ↦ LinearMap.ext fun u ↦ (atPoint_natural k.ofConv F hcoact u).symm), heval⟩
 
-private theorem transportAmbientEvaluation_shift {X Y X' Y' : PairModule P}
+private theorem transportAmbientEvaluation_shift {X Y X' Y' : GKModule P}
     (hX : X = X') (hY : Y = Y') (εX : X'.V →ₗ[ℂ] E) (εY : Y'.V →ₗ[ℂ] E)
     (shift : HasAmbientEvaluationShift X' Y' εX εY) :
     HasAmbientEvaluationShift X Y (transportAmbientEvaluation hX εX)
@@ -91,7 +91,7 @@ variable (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxe
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : PairModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : GKModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
 
 local notation "slen" => (complementaryWallTimes x E).card
 

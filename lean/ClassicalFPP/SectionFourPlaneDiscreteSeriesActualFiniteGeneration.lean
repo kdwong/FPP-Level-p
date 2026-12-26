@@ -1,3 +1,5 @@
+import SharedGK.RealPoints
+import SharedGK.LiePullback
 import ClassicalFPP.SectionFourPlaneDiscreteSeriesCompactDifferential
 import ClassicalFPP.SectionFourPlaneDiscreteSeriesFiniteGeneration
 import ClassicalFPP.SectionFourPlaneDiscreteSeriesCompactAdmissibility
@@ -24,91 +26,26 @@ local notation "𝔤₂" =>
 the actual complexified plane Lie algebra. -/
 theorem planeDiscreteActualLieAction_finitelyGenerated (k : ℕ) :
     IsFinitelyGeneratedLieAction (planeDiscreteActualLieAction k) := by
-  letI : LieRingModule (ℂ ⊗[ℝ] 𝔤₂) planeDiscreteCarrier :=
-    LieRingModule.compLieHom planeDiscreteCarrier (planeDiscreteActualLieAction k)
-  letI : LieModule ℂ (ℂ ⊗[ℝ] 𝔤₂) planeDiscreteCarrier :=
-    LieModule.compLieHom planeDiscreteCarrier (planeDiscreteActualLieAction k)
-  let U := UniversalEnvelopingAlgebra ℂ (ℂ ⊗[ℝ] 𝔤₂)
-  letI : Module U planeDiscreteCarrier :=
-    TauCeti.UniversalEnvelopingAlgebra.asModule ℂ (ℂ ⊗[ℝ] 𝔤₂)
-      planeDiscreteCarrier
-  letI : IsScalarTower ℂ U planeDiscreteCarrier :=
-    TauCeti.UniversalEnvelopingAlgebra.isScalarTower_asModule
-      ℂ (ℂ ⊗[ℝ] 𝔤₂) planeDiscreteCarrier
-  let S : Set planeDiscreteCarrier :=
-    {planeDiscreteBasis true 0, planeDiscreteBasis false 0}
-  let N := LieSubmodule.lieSpan ℂ (ℂ ⊗[ℝ] 𝔤₂) S
-  have hact (X : ℂ ⊗[ℝ] 𝔤₂) (v : planeDiscreteCarrier) :
-      ⁅X, v⁆ = planeDiscreteActualLieAction k X v := by
-    rw [LieRingModule.compLieHom_apply, Module.End.lie_apply]
-  have hp (n : ℕ) : planeDiscreteBasis true n ∈ N := by
-    induction n with
-    | zero => exact LieSubmodule.subset_lieSpan (Set.mem_insert _ _)
-    | succ n ih =>
-        have he : ⁅planeDiscreteActualE, planeDiscreteBasis true n⁆ ∈ N :=
-          N.lie_mem ih
-        simpa [hact] using he
-  have hm (n : ℕ) : planeDiscreteBasis false n ∈ N := by
-    induction n with
-    | zero =>
-        exact LieSubmodule.subset_lieSpan
-          (Set.mem_insert_of_mem _ (Set.mem_singleton _))
-    | succ n ih =>
-        have hf : ⁅planeDiscreteActualF, planeDiscreteBasis false n⁆ ∈ N :=
-          N.lie_mem ih
-        simpa [hact] using hf
-  have htop : N = ⊤ := by
-    have hall (v : planeDiscreteCarrier) : v ∈ N := by
-      induction v using Finsupp.induction_linear with
-      | zero => exact N.zero_mem
-      | add v w hv hw => exact N.add_mem hv hw
-      | single i c =>
-          rcases i with ⟨s, n⟩
-          have hb : planeDiscreteBasis s n ∈ N := by
-            cases s with
-            | false => exact hm n
-            | true => exact hp n
-          simpa [planeDiscreteBasis] using N.smul_mem c hb
-    exact top_unique (fun v _ => hall v)
-  have hcompat (X : ℂ ⊗[ℝ] 𝔤₂) (v : planeDiscreteCarrier) :
-      (UniversalEnvelopingAlgebra.ι ℂ X : U) • v = ⁅X, v⁆ :=
-    TauCeti.UniversalEnvelopingAlgebra.asModule_ι_smul
-      ℂ (ℂ ⊗[ℝ] 𝔤₂) planeDiscreteCarrier X v
-  have hspan : Submodule.span U S = ⊤ := by
-    rw [← TauCeti.UniversalEnvelopingAlgebra.lieSubmoduleOrderIso_lieSpan
-      hcompat S]
-    change (TauCeti.UniversalEnvelopingAlgebra.lieSubmoduleOrderIso hcompat) N = ⊤
-    rw [htop]
-    exact (TauCeti.UniversalEnvelopingAlgebra.lieSubmoduleOrderIso
-      hcompat).map_top
-  have hfinite : Module.Finite U (Submodule.span U S) :=
-    Module.Finite.span_of_finite U (by simp [S])
-  rw [hspan] at hfinite
-  letI := hfinite
-  have hV : Module.Finite U planeDiscreteCarrier :=
-    Module.Finite.of_surjective (⊤ : Submodule U planeDiscreteCarrier).subtype
-      (fun v => ⟨⟨v, Submodule.mem_top⟩, rfl⟩)
-  change Module.Finite U planeDiscreteCarrier
-  exact hV
+  let e := generalLinearMatrixLieEquiv (I := Fin 2)
+  let s : planeLie →ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] 𝔤₂) := e.symm.toLieHom.comp planeLie.subtype
+  refine isFinitelyGeneratedLieAction_comp_split (planeDiscreteLieAction k)
+    (planeTracelessProjection.comp e.toLieHom) s ?_
+    (planeDiscreteLieAction_finitelyGenerated k)
+  intro X
+  change planeTracelessProjection (e (e.symm X.val)) = X
+  rw [e.apply_symm_apply, planeTracelessProjection_val]
 
-/-- The two-string action is a Harish--Chandra module for the original
+/-- The two-string action has the prescribed compact differential for the
 orthogonal plane inside the real general linear group. -/
-theorem planeDiscreteActualHarishChandra (k : ℕ) (hk : 0 < k) :
-    IsHarishChandraModule
+theorem planeDiscreteActualCompactCompatibility (k : ℕ) (hk : 0 < k) :
+    SmoothCompactCompatibility
       (IG := 𝓘(ℝ, Matrix (Fin 2) (Fin 2) ℝ))
       (IK := 𝓘(ℝ, planeOriginalPlaneCompactModel))
       planeOriginalPlaneCompact.subtype
       (planeDiscreteCompactAction k hk)
       (planeDiscreteActualLieAction k) := by
-  refine ⟨contMDiff_typeAOrthogonal_subtype 0, ?_,
-    planeDiscreteCompactAction_smoothLocallyFinite k hk,
-    planeDiscreteCompactAction_admissible k hk, ?_, ?_,
-    planeDiscreteActualLieAction_finitelyGenerated k⟩
-  · have hi : Function.Injective
-        (planeOriginalPlaneCompact.subtype : planeOriginalPlaneCompact →
-          Matrix.GeneralLinearGroup (Fin 2) ℝ) := Subtype.val_injective
-    rw [planeOriginalPlaneCompact.subtype.ker_eq_bot_iff.mpr hi]
-    infer_instance
+  refine ⟨contMDiff_typeAOrthogonal_subtype 0,
+    planeDiscreteCompactAction_smoothLocallyFinite k hk, ?_, ?_⟩
   · intro g Z v
     let A : (ℂ ⊗[ℝ] 𝔤₂) →ₗ[ℝ] (ℂ ⊗[ℝ] 𝔤₂) :=
       TensorProduct.map (LinearMap.id : ℂ →ₗ[ℝ] ℂ)
@@ -134,5 +71,21 @@ theorem planeDiscreteActualHarishChandra (k : ℕ) (hk : 0 < k) :
       simp only [LinearMap.comp_apply, A] <;> rfl
   · intro S hS hs v X
     exact planeDiscreteCompactDifferential_finiteSubrepresentation k hk S hS hs v X
+
+/-- For any fixed complexification of the inclusion of the orthogonal
+plane group, the two-string module has a unique algebraic compact action
+extending its orthogonal action and making it a Harish–Chandra module. -/
+theorem planeDiscreteActual_unique_algebraic_action
+    (A : ComplexifiedPair
+      (IC := 𝓘(ℝ, planeOriginalPlaneCompactModel))
+      (IG := 𝓘(ℝ, Matrix (Fin 2) (Fin 2) ℝ))
+      planeOriginalPlaneCompact.subtype)
+    (k : ℕ) (hk : 0 < k) :
+    ∃! π : Representation ℂ A.K planeDiscreteCarrier,
+      IsHarishChandraModule A.pair π (planeDiscreteActualLieAction k) ∧
+      π.comp A.r = planeDiscreteCompactAction k hk :=
+  A.harishChandra_iff_unique_action.mp
+    ⟨planeDiscreteActualCompactCompatibility k hk, planeDiscreteCompactAction_admissible k hk,
+      planeDiscreteActualLieAction_finitelyGenerated k⟩
 
 end ClassicalFPP.SectionFour.RealPlane

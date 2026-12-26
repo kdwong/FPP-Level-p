@@ -5,20 +5,20 @@ noncomputable section
 
 open CategoryTheory
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 section Maps
 
 universe u
 
 variable {A B g : Type*} [CommRing A] [Bialgebra ℂ A] [CommRing B] [Bialgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair A g} {Q : AlgebraicPair B g}
-  {r : A →ₗ[ℂ] B} {M M' : PairModule.{u} Q} {N N' T : PairModule.{u} P}
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g} {Q : PairCoordinates B g}
+  {r : A →ₗ[ℂ] B} {M M' : GKModule.{u} Q} {N N' T : GKModule.{u} P}
   {e : N.V →ₗ[ℂ] M.V} {e' : N'.V →ₗ[ℂ] M'.V}
 
 theorem IsZuckerman.hom_ext (h : IsZuckerman r M N e) {f k : T ⟶ N}
     (he : e.comp (linearMap f) = e.comp (linearMap k)) : f = k :=
-  PairModule.hom_ext (h.map_ext (morphism_intertwines f) (morphism_intertwines k) he)
+  GKModule.hom_ext (h.map_ext (morphism_intertwines f) (morphism_intertwines k) he)
 
 /-- The morphism of Zuckerman objects determined by the two counits. -/
 def IsZuckerman.map (h : IsZuckerman r M N e) (h' : IsZuckerman r M' N' e') (f : M ⟶ M') :
@@ -43,7 +43,7 @@ def IsZuckerman.iso {e₀ : N'.V →ₗ[ℂ] M.V} (h : IsZuckerman r M N e)
     (h' : IsZuckerman r M N' e₀) : e₀.comp (linearMap (h.iso h').hom) = e := by
   simp [iso]
 
-theorem IsZuckerman.map_comp {M'' : PairModule.{u} Q} {N'' : PairModule.{u} P}
+theorem IsZuckerman.map_comp {M'' : GKModule.{u} Q} {N'' : GKModule.{u} P}
     {e'' : N''.V →ₗ[ℂ] M''.V} (h : IsZuckerman r M N e) (h' : IsZuckerman r M' N' e')
     (h'' : IsZuckerman r M'' N'' e'') (f : M ⟶ M') (g : M' ⟶ M'') :
     h.map h'' (f ≫ g) = h.map h' f ≫ h'.map h'' g := by
@@ -63,23 +63,23 @@ section Functor
 universe a v
 
 variable {A : Type a} {B g : Type*} [CommRing A] [Bialgebra ℂ A] [CommRing B] [Bialgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair A g} {Q : AlgebraicPair B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g} {Q : PairCoordinates B g}
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint) (r : A →ₗ[ℂ] B)
 
 /-- The additive Zuckerman functor constructed from the algebraic right adjoints. -/
-def zuckermanFunctor : PairModule.{max a v} Q ⥤ PairModule.{max a v} P where
+def zuckermanFunctor : GKModule.{max a v} Q ⥤ GKModule.{max a v} P where
   obj M := M.zuckermanModule.{a, v} hP r
-  map {M N} f := (PairModule.isZuckerman_zuckermanModule.{a, v} M hP r).map (PairModule.isZuckerman_zuckermanModule.{a, v} N hP r) f
-  map_id M := (PairModule.isZuckerman_zuckermanModule.{a, v} M hP r).hom_ext (by simp)
+  map {M N} f := (GKModule.isZuckerman_zuckermanModule.{a, v} M hP r).map (GKModule.isZuckerman_zuckermanModule.{a, v} N hP r) f
+  map_id M := (GKModule.isZuckerman_zuckermanModule.{a, v} M hP r).hom_ext (by simp)
   map_comp {X Y Z} f g := IsZuckerman.map_comp
-    (PairModule.isZuckerman_zuckermanModule.{a, v} X hP r)
-    (PairModule.isZuckerman_zuckermanModule.{a, v} Y hP r)
-    (PairModule.isZuckerman_zuckermanModule.{a, v} Z hP r) f g
+    (GKModule.isZuckerman_zuckermanModule.{a, v} X hP r)
+    (GKModule.isZuckerman_zuckermanModule.{a, v} Y hP r)
+    (GKModule.isZuckerman_zuckermanModule.{a, v} Z hP r) f g
 
 instance : (zuckermanFunctor.{a, v} (Q := Q) hP r).Additive where
   map_add {X Y f g} := IsZuckerman.map_add
-    (PairModule.isZuckerman_zuckermanModule.{a, v} X hP r)
-    (PairModule.isZuckerman_zuckermanModule.{a, v} Y hP r) f g
+    (GKModule.isZuckerman_zuckermanModule.{a, v} X hP r)
+    (GKModule.isZuckerman_zuckermanModule.{a, v} Y hP r) f g
 
 namespace Cochain
 
@@ -93,7 +93,7 @@ include h he in
 applied to the complex, up to isomorphism over its terms. -/
 def isoMapZuckerman : J.toCategorical ≅
     ((zuckermanFunctor.{a, v} (Q := Q) hP r).mapHomologicalComplex (.up ℕ)).obj I.toCategorical := by
-  let h₀ (n : ℕ) := PairModule.isZuckerman_zuckermanModule.{a, v} (I.term n) hP r
+  let h₀ (n : ℕ) := GKModule.isZuckerman_zuckermanModule.{a, v} (I.term n) hP r
   let E (n : ℕ) : J.term n ≅ (I.term n).zuckermanModule.{a, v} hP r := (h n).iso (h₀ n)
   refine HomologicalComplex.Hom.isoOfComponents E fun i j hij ↦ ?_
   change i + 1 = j at hij
@@ -117,8 +117,8 @@ end Cochain
 include hP in
 /-- The right-derived Zuckerman module is independent of the injective resolution
 and the termwise right-adjoint realizations. -/
-theorem equiv_of_isDerivedZuckerman_of_iso {M M' : PairModule.{max a v} Q}
-    {X Y : PairModule.{max a v} P} {n : ℕ} (i : M ≅ M')
+theorem equiv_of_isDerivedZuckerman_of_iso {M M' : GKModule.{max a v} Q}
+    {X Y : GKModule.{max a v} P} {n : ℕ} (i : M ≅ M')
     (hX : IsDerivedZuckerman r n M X) (hY : IsDerivedZuckerman r n M' Y) :
     ∃ E : X.V ≃ₗ[ℂ] Y.V, X.Intertwines Y E.toLinearMap := by
   obtain ⟨I, J, e, h, he, hx⟩ := hX
@@ -132,12 +132,11 @@ theorem equiv_of_isDerivedZuckerman_of_iso {M M' : PairModule.{max a v} Q}
   let L := F.mapHomotopyEquiv (CategoryTheory.InjectiveResolution.homotopyEquiv I.toCategorical I'₀)
   obtain ⟨EX⟩ := J.nonempty_iso_of_isCohomology hx
   obtain ⟨EY⟩ := J'.nonempty_iso_of_isCohomology hy
-  let H := HomologicalComplex.homologyFunctor (PairModule.{max a v} P) (.up ℕ) n
+  let H := HomologicalComplex.homologyFunctor (GKModule.{max a v} P) (.up ℕ) n
   let E : X ≅ Y := EX ≪≫ H.mapIso (Cochain.isoMapZuckerman.{a, v} hP r e h he) ≪≫
     L.toHomologyIso n ≪≫ (H.mapIso (Cochain.isoMapZuckerman.{a, v} hP r e' h' he')).symm ≪≫ EY.symm
   exact ⟨(forgetLinear.mapIso E).toLinearEquiv, morphism_intertwines E.hom⟩
 
 end Functor
 
-end ClassicalFPP.PairModule
-
+end ClassicalFPP.GKModule

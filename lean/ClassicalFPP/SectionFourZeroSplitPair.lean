@@ -85,7 +85,7 @@ theorem zeroSplitParabolic_sign_stable (p : B →ₐ[ℂ] ℂ) (X : g) (hX : X �
     mul_zero, zero_mul]
 
 /-- The actual minimal real parabolic carries the restricted original finite sign action. -/
-def zeroSplitParabolicPair : AlgebraicPair B S where
+def zeroSplitParabolicPair : PairCoordinates B S where
   inclusion := 0
   adjoint :=
     letI := (P).adjoint

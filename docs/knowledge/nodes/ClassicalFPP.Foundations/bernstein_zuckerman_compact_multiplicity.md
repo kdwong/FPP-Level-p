@@ -41,14 +41,14 @@ lean:
   - ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_compactCoefficientNatIso
   - ClassicalFPP.ProperThetaStableParabolic.bernsteinZuckermanMiddle_compactCoefficient_restriction
   - ClassicalFPP.ProperThetaStableParabolic.bernsteinZuckermanMiddle_compactCoefficient_bottomLayer
-  - ClassicalFPP.PairModule.exists_compactIso_of_finiteHomIso
-  - ClassicalFPP.PairModule.compactHom_adjointAction_apply
-  - ClassicalFPP.PairModule.exists_ambientIso_of_compactHom_adjointAction
-  - ClassicalFPP.PairModule.exists_ambientNatIso_of_compactHom_adjointAction
-  - ClassicalFPP.PairModule.compactHomAdjointAction
-  - ClassicalFPP.PairModule.compactHomAdjointAction_app
-  - ClassicalFPP.PairModule.compactHomAdjointAction_transpose
-  - ClassicalFPP.PairModule.compactHomAdjointAction_transport
+  - ClassicalFPP.GKModule.exists_compactIso_of_finiteHomIso
+  - ClassicalFPP.GKModule.compactHom_adjointAction_apply
+  - ClassicalFPP.GKModule.exists_ambientIso_of_compactHom_adjointAction
+  - ClassicalFPP.GKModule.exists_ambientNatIso_of_compactHom_adjointAction
+  - ClassicalFPP.GKModule.compactHomAdjointAction
+  - ClassicalFPP.GKModule.compactHomAdjointAction_app
+  - ClassicalFPP.GKModule.compactHomAdjointAction_transpose
+  - ClassicalFPP.GKModule.compactHomAdjointAction_transport
   - ClassicalFPP.ProperThetaStableParabolic.cohomologicalCompactAdjointCoefficient
   - ClassicalFPP.ProperThetaStableParabolic.bernsteinCompactLie_adjointAction
   - ClassicalFPP.ProperThetaStableParabolic.zuckermanCompactLie_adjointAction

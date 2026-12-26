@@ -7,7 +7,7 @@ import ClassicalFPP.LeftDerivedCoherence
 
 noncomputable section
 
-open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.PairModule
+open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.GKModule
 open scoped TensorProduct
 
 namespace ClassicalFPP.PairHecke
@@ -22,13 +22,13 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
 
 local notation "T₀" => restrictCompact r T
 local notation "Tᵛ" => finiteDualModule hC T
@@ -58,7 +58,7 @@ set_option maxHeartbeats 1600000 in
 set_option backward.isDefEq.respectTransparency false in
 private theorem bernsteinTensorContragredientProjection_generator
     {J : Type*} [Fintype J] [DecidableEq J] (b : Module.Basis J ℂ (Tᵛ).V)
-    (X : PairModule.{u} Q) (z : C) (x : X.V) (φ : (Tᵛ).V) :
+    (X : GKModule.{u} Q) (z : C) (x : X.V) (φ : (Tᵛ).V) :
     let _ := (Tᵛ).coaction
     linearMap ((q).hom.app X) ((M) X ((ρ) ((ξ) z)) x ⊗ₜ[ℂ] φ) =
       ∑ j, (M) ((G₀).obj X) ((ρ) ((ξ) (z * matrixCoefficient (C := C) (b.coord j) φ)))
@@ -77,8 +77,8 @@ private theorem bernsteinTensorContragredientProjection_generator
     (morphism_intertwines f) ((ρ) ((ξ) (z * matrixCoefficient (C := C) (b.coord j) φ)))
     (x ⊗ₜ[ℂ] b j)
 
-variable (μ : tensorRight T hC ⟶ 𝟭 (PairModule.{u} P))
-  (ν : tensorRight (restrictCompact r T) hB ⟶ 𝟭 (PairModule.{u} Q))
+variable (μ : tensorRight T hC ⟶ 𝟭 (GKModule.{u} P))
+  (ν : tensorRight (restrictCompact r T) hB ⟶ 𝟭 (GKModule.{u} Q))
 
 local notation "μᵛ" => transposeTensorEvaluation hC T μ
 local notation "νᵛ" => transposeTensorEvaluation hB (T₀) ν
@@ -90,7 +90,7 @@ set_option backward.isDefEq.respectTransparency false in
 compatibility with the transpose of evaluation. -/
 theorem bernsteinTensorProjection_transpose
     (h : ∀ X, ((p) T).hom.app X ≫ (Ind).map (ν.app X) = μ.app ((Ind).obj X))
-    (X : PairModule.{u} Q) :
+    (X : GKModule.{u} Q) :
     (μᵛ).app ((Ind).obj X) ≫ (q).hom.app X = (Ind).map ((νᵛ).app X) := by
   let Y := (G₀).obj X
   let f := (μᵛ).app ((Ind).obj X) ≫ (q).hom.app X
@@ -164,7 +164,7 @@ theorem bernsteinTensorProjection_transpose
 
 section Derived
 
-variable [EnoughProjectives (PairModule.{u} Q)]
+variable [EnoughProjectives (GKModule.{u} Q)]
 
 local instance contragredientPreservesProjectives : (G₀).PreservesProjectiveObjects :=
   tensorRight_preservesProjectiveObjects hB (T₀ᵛ)
@@ -172,7 +172,7 @@ local instance contragredientPreservesProjectives : (G₀).PreservesProjectiveOb
 local notation "LInd" => bernsteinDerived D hD hDfin S hS hSfin r hP hQ
 
 /-- The contragredient Bernstein projection on a given projective resolution. -/
-def bernsteinDerivedContragredientProjectionObj {X : PairModule.{u} Q}
+def bernsteinDerivedContragredientProjectionObj {X : GKModule.{u} Q}
     (J : ProjectiveResolution X) (n : ℕ) :
     (G).obj (((LInd) n).obj X) ≅ ((LInd) n).obj ((G₀).obj X) :=
   LeftDerived.projectionIsoObj (Ind) (G) (G₀) (q) n J
@@ -181,7 +181,7 @@ set_option maxHeartbeats 1400000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Derived projection with the contragredient coefficient is the ordinary derived
 tensor projection followed by the derived restriction isomorphism on the coefficient. -/
-theorem bernsteinDerivedContragredientProjectionObj_hom {X : PairModule.{u} Q}
+theorem bernsteinDerivedContragredientProjectionObj_hom {X : GKModule.{u} Q}
     (J : ProjectiveResolution X) (n : ℕ) :
     (bernsteinDerivedContragredientProjectionObj D hD hDfin S hS hSfin r hP hQ
       i₀ h₀ hC hB T J n).hom =
@@ -205,7 +205,7 @@ set_option backward.isDefEq.respectTransparency false in
 on the induced module to the derived map of the inducing transpose. -/
 theorem bernsteinDerivedTensorProjection_transpose
     (h : ∀ X, ((p) T).hom.app X ≫ (Ind).map (ν.app X) = μ.app ((Ind).obj X))
-    {X : PairModule.{u} Q}
+    {X : GKModule.{u} Q}
     (J : ProjectiveResolution X) (n : ℕ) :
     (μᵛ).app (((LInd) n).obj X) ≫
       (bernsteinDerivedContragredientProjectionObj D hD hDfin S hS hSfin r hP hQ

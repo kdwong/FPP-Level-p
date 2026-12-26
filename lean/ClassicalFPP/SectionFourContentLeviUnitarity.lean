@@ -110,7 +110,7 @@ private theorem contentCompactForm_invariant
       (atPoint k.ofConv (E).coaction w) = contentCompactForm n c a v w := by
   let S := originalContentLeviEigenspace n c ((a : ℂ) * Complex.I)
   have hn (f : B →ₐ[ℂ] ℂ) (v : (E).V) :
-      atPoint f (originalCompactLeviDefiningPairModule n c).coaction v.val =
+      atPoint f (originalCompactLeviDefiningGKModule n c).coaction v.val =
         (atPoint f (E).coaction v).val :=
     atPoint_natural f S.inclusion S.inclusion_intertwines.2.symm v
   change matrixSesquilinear (1 : N)

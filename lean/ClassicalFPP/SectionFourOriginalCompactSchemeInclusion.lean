@@ -88,7 +88,7 @@ theorem originalSymplecticCompactInclusion_matrix (k : pt ⟶ (K).X) :
       _ = _ := congrArg (fun y : pt ⟶ (K).X ↦
         y ≫ (originalSymplecticCompactInclusion n).hom.hom)
           ((Spec.mapMulEquiv (R := ℝ) (S := A₀) (T := ℝ)).apply_symm_apply k)
-  rw [← h, symplecticMatrixPointEquiv_apply_matrix]
+  rw [← h]
   change (symplecticGenericBlockMatrix ℝ n).map
     ((Spec.mapMulEquiv (R := ℝ) (S := symplecticCoordinateAlgebra ℝ n) (T := ℝ)).symm
       (Spec.mapMulEquiv (BialgHom.mapDomain q.hom p))).ofConv = _

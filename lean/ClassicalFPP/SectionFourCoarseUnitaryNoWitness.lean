@@ -28,7 +28,7 @@ private theorem positive_excludes_indefinite {V : Type*} [AddCommGroup V] [Modul
 
 universe u
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g}
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g}
 
 /-- No directional negative type satisfying the original outer row inequalities. -/
 def UnitaryNoWitnessOnOuterRows {p q n : ℕ} (F : UnitarySignatureContext P p q)
@@ -41,7 +41,7 @@ def UnitaryNoWitnessOnOuterRows {p q n : ℕ} (F : UnitarySignatureContext P p q
 all permitted reversals, each with the same original outer row condition. -/
 def UnitaryOuterWitnessExclusion {n : ℕ} (s : Fin (n + 1) → ℝ)
     (F : UnitarySignatureContext P (contentLevelIndexSet s 1).card (contentLevelIndexSet s (-1)).card)
-    (Y : PairModule.{u} P) (B : Y.InvariantHermitianForm F.conjugation)
+    (Y : GKModule.{u} P) (B : Y.InvariantHermitianForm F.conjugation)
     (d : UnitaryBlockDatum (contentLevelIndexSet s 1).card (contentLevelIndexSet s (-1)).card)
     (e : F.representation d ≅ Y) (μ : Fin (n + 1) → ℤ) : Prop :=
   UnitaryPrescribedLowestPositivity F Y B d ∧
@@ -62,7 +62,7 @@ private local instance (m : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symple
 
 set_option backward.isDefEq.respectTransparency.types false
 variable {n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair (n + 1)) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
   (μ : Fin (n + 1) → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
   (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
   (hX : X.IsIrreducible)

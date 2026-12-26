@@ -47,14 +47,14 @@ set_option maxRecDepth 2800 in
 The sources are identified in a fixed compact realization by the
 given evaluation-preserving isomorphisms. -/
 theorem algebraic_standardQuotient_signs
-    {P : AlgebraicPair A g} (ε : K →* WithConv (A →ₐ[ℂ] ℂ))
+    {P : PairCoordinates A g} (ε : K →* WithConv (A →ₐ[ℂ] ℂ))
     {γ : PairConjugation P} : ∀
     (hε : SeparatingPointFamily fun k ↦ (ε k).ofConv)
     (hreal : ∀ k, γ.coordinate.point (ε k) = ε k)
     (hconj : ∀ Y : g₀, γ.lie ((1 : ℂ) ⊗ₜ[ℝ] Y) = (1 : ℂ) ⊗ₜ[ℝ] Y)
     (hred : IsLinearlyReductive.{u} A)
-    (S₀ : @ClassicalFPP.PairModule.{u} A g _ _ _ _ P)
-    (S J : Ray → @ClassicalFPP.PairModule.{u} A g _ _ _ _ P)
+    (S₀ : @ClassicalFPP.GKModule.{u} A g _ _ _ _ P)
+    (S J : Ray → @ClassicalFPP.GKModule.{u} A g _ _ _ _ P)
     (F : ∀ t, S₀.V ≃ₗ[ℂ] (S t).V)
     (hF : ∀ t, (S t).coact.comp (F t).toLinearMap =
       ((F t).toLinearMap.rTensor A).comp S₀.coact)
@@ -62,7 +62,7 @@ theorem algebraic_standardQuotient_signs
     (ha : ∀ t Y v, (S t).action Y (F t v) =
       F t (S₀.action Y v + (t.val : ℂ) • Δ Y v))
     (q : ∀ t, S t ⟶ J t)
-    (hq : ∀ t, Function.Surjective (PairModule.linearMap (q t)))
+    (hq : ∀ t, Function.Surjective (GKModule.linearMap (q t)))
     (hJ : ∀ t, (J t).IsIrreducible)
     (μ τ : CompactType A₀) (hμ : ∀ t, μ.Occurs (J t).coaction)
     (hm : Module.finrank ℂ (IntertwiningMap (p ε μ.action) (p ε S₀.coaction)) = 1)
@@ -77,7 +77,7 @@ theorem algebraic_standardQuotient_signs
     (hiτ : ∀ k x y, bτ ((p ε τ.action) k x) ((p ε τ.action) k y) = bτ x y)
     (H : ∀ t, (J t).InvariantHermitianForm γ) (hH : ∀ t, (H t).toForm.Nondegenerate)
     (hpos : ∀ t (u : μ.isotypic S₀.coaction), u ≠ 0 →
-      let v := PairModule.linearMap (q t) (F t u.val)
+      let v := GKModule.linearMap (q t) (F t u.val)
       0 < ((H t).toForm v v).re)
     (Y : g₀) (u : μ.isotypic S₀.coaction) (v : τ.isotypic S₀.coaction)
     (hSym : ∀ x y, H₀ (Δ ((1 : ℂ) ⊗ₜ[ℝ] Y) x) y = H₀ x (Δ ((1 : ℂ) ⊗ₜ[ℝ] Y) y))
@@ -110,7 +110,7 @@ theorem algebraic_standardQuotient_signs
   let f (t : Ray) : kV.IntertwiningMap (p ε (S t).coaction) :=
     ⟨(F t).toLinearMap, fun k ↦ LinearMap.ext fun x ↦
       (atPoint_natural (ε k).ofConv (F t).toLinearMap (hF t).symm x).symm⟩
-  let q₀ (t : Ray) := (PairModule.restrictMorphism ε (q t)).comp (f t)
+  let q₀ (t : Ray) := (GKModule.restrictMorphism ε (q t)).comp (f t)
   let N : Ray → Subrepresentation kV := fun _ ↦ ⊤
   let q₁ (t : Ray) : (N t).toRepresentation.IntertwiningMap (κ t) :=
     ⟨(q₀ t).toLinearMap.comp (N t).toSubmodule.subtype, fun k ↦
@@ -119,15 +119,15 @@ theorem algebraic_standardQuotient_signs
     intro y
     obtain ⟨x, rfl⟩ := hq t y
     exact ⟨⟨(F t).symm x, Submodule.mem_top⟩, by
-      change PairModule.linearMap (q t) (F t ((F t).symm x)) = _
+      change GKModule.linearMap (q t) (F t ((F t).symm x)) = _
       rw [LinearEquiv.apply_symm_apply]⟩
   have hocc (t : Ray) : Occurs δ (κ t) :=
     (compactType_occurs_iff_point_occurs ε hε μ (J t).coaction).mp (hμ t)
   have hLie (t : Ray) (X : g) (x : S₀.V) :
       q₀ t (α t X x) = (J t).action X (q₀ t x) := by
-    change PairModule.linearMap (q t) (F t ((F t).symm ((S t).action X (F t x)))) = _
+    change GKModule.linearMap (q t) (F t ((F t).symm ((S t).action X (F t x)))) = _
     rw [LinearEquiv.apply_symm_apply]
-    exact (PairModule.morphism_intertwines (q t)).1 X (F t x)
+    exact (GKModule.morphism_intertwines (q t)).1 X (F t x)
   have hEnv (t : Ray) (D : UniversalEnvelopingAlgebra ℂ g) (x : S₀.V) :
       q₀ t (ρ t D x) = lift ℂ (J t).action D (q₀ t x) :=
     intertwines_enveloping_lift (α t) (J t).action (q₀ t).toLinearMap (hLie t) D x

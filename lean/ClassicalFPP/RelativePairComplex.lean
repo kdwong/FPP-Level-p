@@ -20,7 +20,7 @@ universe u
 
 variable {B : Type*} {g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -107,10 +107,10 @@ private abbrev relBoundary (n : ℕ) :=
     (fun x y ↦ (lie_skew y x).symm) envelopingChainAction_compatible (fun x y z ↦ leibniz_lie x y z) n
 
 local notation "E" => relativeEnvelopingInducedEquiv H
-local notation "Z" => relativeExteriorPairModule H P Q hP hi hB hinc hder
+local notation "Z" => relativeExteriorGKModule H P Q hP hi hB hinc hder
 
 /-- The standard relative term with its compatible algebraic pair actions. -/
-abbrev relativeInducedPair (n : ℕ) : PairModule P :=
+abbrev relativeInducedPair (n : ℕ) : GKModule P :=
   RationalInduction.pairModule H P Q (Z n) hP hi hinc hder
 
 local notation "X" => relativeInducedPair H P Q hP hi hB hinc hder
@@ -192,9 +192,9 @@ private theorem relativeInducedBoundary_colinear (n : ℕ) :
   refine (congrArg (E n) hδ.symm).trans ?_
   exact hout.symm.trans (congrArg b (relativeInductionBoundary_inducedEquiv H n z).symm)
 
-/-- The standard relative differential is a morphism of algebraic pair modules. -/
+/-- The standard relative differential is a morphism of algebraic joint modules. -/
 def relativePairBoundary (n : ℕ) : X (n + 1) ⟶ X n :=
-  PairModule.ofMap (inducedD H n) (by
+  GKModule.ofMap (inducedD H n) (by
     refine ⟨?_, ?_⟩
     · intro x v
       exact (relativeInductionBoundary H n).map_smul (iU x) v
@@ -204,12 +204,12 @@ def relativePairBoundary (n : ℕ) : X (n + 1) ⟶ X n :=
 private theorem relativePairBoundary_square_zero (n : ℕ) :
     relativePairBoundary H P Q hP hi hB hinc hder (n + 1) ≫
       relativePairBoundary H P Q hP hi hB hinc hder n = 0 := by
-  apply PairModule.hom_ext
+  apply GKModule.hom_ext
   have h : Function.Exact (inducedD H (n + 1)) (inducedD H n) := relativeInductionBoundary_exact H n
   exact h.linearMap_comp_eq_zero
 
-/-- The standard relative complex in the category of algebraic pair modules. -/
-def relativePairComplex : ChainComplex (PairModule P) ℕ :=
+/-- The standard relative complex in the category of algebraic joint modules. -/
+def relativePairComplex : ChainComplex (GKModule P) ℕ :=
   ChainComplex.of X (relativePairBoundary H P Q hP hi hB hinc hder)
     (relativePairBoundary_square_zero H P Q hP hi hB hinc hder)
 
@@ -217,14 +217,14 @@ def relativePairComplex : ChainComplex (PairModule P) ℕ :=
 theorem relativePairComplex_exactAt_succ (n : ℕ) :
     (relativePairComplex H P Q hP hi hB hinc hder).ExactAt (n + 1) := by
   rw [HomologicalComplex.exactAt_iff' _ (n + 2) (n + 1) n (by simp) (by simp)]
-  apply PairModule.shortComplex_exact_of_range
+  apply GKModule.shortComplex_exact_of_range
   have h : Function.Exact (inducedD H (n + 1)) (inducedD H n) := relativeInductionBoundary_exact H n
   let K := relativePairComplex H P Q hP hi hB hinc hder
   let d := relativePairBoundary H P Q hP hi hB hinc hder
   have hd₁ : K.d (n + 2) (n + 1) = d (n + 1) := ChainComplex.of_d X d (n + 1)
   have hd₀ : K.d (n + 1) n = d n := ChainComplex.of_d X d n
-  change LinearMap.range (PairModule.linearMap (K.d (n + 2) (n + 1))) =
-    LinearMap.ker (PairModule.linearMap (K.d (n + 1) n))
+  change LinearMap.range (GKModule.linearMap (K.d (n + 2) (n + 1))) =
+    LinearMap.ker (GKModule.linearMap (K.d (n + 1) n))
   rw [hd₁, hd₀]
   exact h.linearMap_ker_eq.symm
 
@@ -239,10 +239,10 @@ private theorem inducedEquiv_smul_mk (n : ℕ) (z : ⋀[ℂ]^n g) (a u : U) :
 
 section Coefficients
 
-variable {Y : PairModule.{u} P}
+variable {Y : GKModule.{u} P}
 
 private abbrev relativePairChainMap {n : ℕ} (F : X n ⟶ Y) : Chains g U n →ₗ[ℂ] Y.V :=
-  (PairModule.linearMap F).comp ((E n).toLinearMap.comp (qChain H n))
+  (GKModule.linearMap F).comp ((E n).toLinearMap.comp (qChain H n))
 
 local notation "L" => relativePairChainMap H P Q hP hi hB hinc hder
 local notation "ev₁" => LinearMap.applyₗ (R := ℂ) (1 : U)
@@ -254,9 +254,9 @@ def relativePairCochain {n : ℕ} (F : X n ⟶ Y) : Cochain g Y.V n :=
 
 @[simp] theorem relativePairCochain_apply {n : ℕ} (F : X n ⟶ Y) (v : Fin n → g) :
     relativePairCochain H P Q hP hi hB hinc hder F v =
-      PairModule.linearMap F (compactLieInducedGenerator H (Z n).action
+      GKModule.linearMap F (compactLieInducedGenerator H (Z n).action
         (exteriorPower.ιMulti ℂ n (fun i ↦ H.toSubmodule.mkQ (v i)))) := by
-  change PairModule.linearMap F (E n (qChain H n (exteriorPower.ιMulti ℂ n v ⊗ₜ[ℂ] (1 : U)))) = _
+  change GKModule.linearMap F (E n (qChain H n (exteriorPower.ιMulti ℂ n v ⊗ₜ[ℂ] (1 : U)))) = _
   rw [relativeEnvelopingInducedEquiv_mkQ, exteriorPower.map_apply_ιMulti]
   rfl
 
@@ -270,9 +270,9 @@ theorem relativePairCochain_boundary {n : ℕ} (F : X n ⟶ Y) :
       (L F).comp (boundary envelopingChainAction envBracket n) := by
     apply LinearMap.ext
     intro t
-    change PairModule.linearMap F (inducedD H n (E (n + 1) (qChain H (n + 1) t))) =
-      PairModule.linearMap F (E n (qChain H n (boundary envelopingChainAction envBracket n t)))
-    exact congrArg (PairModule.linearMap F)
+    change GKModule.linearMap F (inducedD H n (E (n + 1) (qChain H (n + 1) t))) =
+      GKModule.linearMap F (E n (qChain H n (boundary envelopingChainAction envBracket n t)))
+    exact congrArg (GKModule.linearMap F)
       (relativeInductionBoundary_inducedEquiv H n (qChain H (n + 1) t))
   simp only [relativePairCochain, hL]
   rw [cochainOfMap_boundary envelopingChainAction envBracket (fun x y ↦ (lie_skew y x).symm)]
@@ -288,10 +288,10 @@ theorem relativePairCochain_boundary {n : ℕ} (F : X n ⟶ Y) :
       let w := exteriorPower.ιMulti ℂ n v
       have hw := inducedEquiv_smul_mk H n w (iU x) (1 : U)
       rw [mul_one] at hw
-      change PairModule.linearMap F (E n (qChain H n (w ⊗ₜ[ℂ] iU x))) =
-        Y.action x (PairModule.linearMap F (E n (qChain H n (w ⊗ₜ[ℂ] (1 : U)))))
+      change GKModule.linearMap F (E n (qChain H n (w ⊗ₜ[ℂ] iU x))) =
+        Y.action x (GKModule.linearMap F (E n (qChain H n (w ⊗ₜ[ℂ] (1 : U)))))
       rw [← hw]
-      exact (PairModule.morphism_intertwines F).1 x _)
+      exact (GKModule.morphism_intertwines F).1 x _)
   simpa only [AlternatingMap.compLinearMap_id] using h
 
 end Coefficients
@@ -299,24 +299,24 @@ end Coefficients
 section Augmentation
 
 /-- The trivial one-dimensional module for an algebraic pair. -/
-abbrev relativePairTrivial : PairModule.{u} P where
+abbrev relativePairTrivial : GKModule.{u} P where
   V := ModuleCat.of ℂ (ULift.{u} ℂ)
   action := 0
   coaction := TauCeti.Comodule.trivial
-  differential := by
-    intro D
-    apply LinearMap.ext
-    intro z
-    change 0 = LinearMap.tensorComponent (tangentFunctional B D) (z ⊗ₜ[ℂ] (1 : B))
-    have h : tangentFunctional B D 1 = 0 := by
-      change Coalgebra.counit (D.val 1) = 0
-      simp
-    rw [LinearMap.tensorComponent_tmul, h, zero_smul]
-  covariance := by
-    refine ⟨0, ?_⟩
-    apply TensorProduct.ext'
-    intro x z
-    rfl
+  compatible := by
+    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+    · intro D
+      apply LinearMap.ext
+      intro z
+      change 0 = LinearMap.tensorComponent (tangentFunctional B D) (z ⊗ₜ[ℂ] (1 : B))
+      have h : tangentFunctional B D 1 = 0 := by
+        change Coalgebra.counit (D.val 1) = 0
+        simp
+      rw [LinearMap.tensorComponent_tmul, h, zero_smul]
+    · refine ⟨0, ?_⟩
+      apply TensorProduct.ext'
+      intro x z
+      rfl
 
 local notation "εI" => relativeInductionAugmentation H
 local notation "ε" => envelopingAugmentation (g := g)
@@ -345,7 +345,7 @@ private theorem envelopingAugmentation_atPoint (p : B →ₐ[ℂ] ℂ) (u : U) :
 
 /-- The augmentation to the trivial module intertwines both pair actions. -/
 def relativePairAugmentation : X 0 ⟶ relativePairTrivial P :=
-  PairModule.ofMap (augLift H) (by
+  GKModule.ofMap (augLift H) (by
     refine ⟨?_, ?_⟩
     · intro x y
       obtain ⟨z, rfl⟩ := (E 0).surjective y
@@ -389,7 +389,7 @@ def relativePairAugmentation : X 0 ⟶ relativePairTrivial P :=
 /-- The augmentation is an epimorphism in the category of algebraic pairs. -/
 theorem relativePairAugmentation_epi :
     Epi (relativePairAugmentation H P Q hP hi hB hinc hder) :=
-  PairModule.epi_of_surjective _ (scalarLift.surjective.comp (relativeInductionAugmentation_surjective H))
+  GKModule.epi_of_surjective _ (scalarLift.surjective.comp (relativeInductionAugmentation_surjective H))
 
 omit [FiniteDimensional ℂ g] in
 private theorem augLift_exact : Function.Exact (inducedD H 0) (augLift H) := by
@@ -404,13 +404,13 @@ private theorem augLift_exact : Function.Exact (inducedD H 0) (augLift H) := by
 /-- The augmentation annihilates the degree-one boundary. -/
 theorem relativePairAugmentation_zero :
     relativePairBoundary H P Q hP hi hB hinc hder 0 ≫ relativePairAugmentation H P Q hP hi hB hinc hder = 0 := by
-  apply PairModule.hom_ext
+  apply GKModule.hom_ext
   exact (augLift_exact H).linearMap_comp_eq_zero
 
 /-- The augmented relative complex is exact at its degree-zero term in the pair category. -/
 theorem relativePairAugmentation_exact :
     (ShortComplex.mk _ _ (relativePairAugmentation_zero H P Q hP hi hB hinc hder)).Exact := by
-  apply PairModule.shortComplex_exact_of_range
+  apply GKModule.shortComplex_exact_of_range
   exact (augLift_exact H).linearMap_ker_eq.symm
 
 end Augmentation

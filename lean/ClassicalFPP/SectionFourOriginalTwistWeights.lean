@@ -135,7 +135,7 @@ theorem originalCommonDeterminantWeight_coordinates (C : BottomLayerCartan (D) (
 is exactly the folded inducing weight on every positive-content axis. -/
 theorem originalSelectedLevi_twisted_folded_coordinates
     {W : Type} [AddCommGroup W] [Module ℂ W]
-    (X : HCModule (P) W) (C : BottomLayerCartan (D) (Q)) (lambdaA : C.Weight)
+    (X : HarishChandraAction (P) W) (C : BottomLayerCartan (D) (Q)) (lambdaA : C.Weight)
     (Z : CorrespondingLeviDatum C X
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))) lambdaA)
     (i : Fin n) (hi : signedContent μ i ≠ 0) :

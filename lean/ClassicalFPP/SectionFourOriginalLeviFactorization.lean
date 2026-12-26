@@ -27,8 +27,8 @@ multiplicity; the assertion concerns all simple rational compact types. -/
 theorem pairCharacterTwist_hasFiniteMultiplicities
     {A g : Type u} [CommRing A] [HopfAlgebra ℝ A]
     [LieRing g] [LieAlgebra ℂ g]
-    {P : AlgebraicPair (ℂ ⊗[ℝ] A) g}
-    (χ : PairCharacter P) (X : PairModule.{u} P) (h : HasFiniteMultiplicities X.coaction) :
+    {P : PairCoordinates (ℂ ⊗[ℝ] A) g}
+    (χ : PairCharacter P) (X : GKModule.{u} P) (h : HasFiniteMultiplicities X.coaction) :
     HasFiniteMultiplicities (pairCharacterTwist χ X).coaction := by
   intro m τ hs
   exact characterTwist_finiteMultiplicities χ.value X.coaction
@@ -63,10 +63,10 @@ of irreducible factors, and its actual invariant Hermitian form is the
 tensor product of the two factor forms. All compact point conditions
 follow from the original real compact groups. -/
 theorem originalGradedLevi_hermitian_tensor_factorization
-    (X : PairModule.{0} (P)) (hX : X.IsIrreducible) (hfin : HasFiniteMultiplicities X.coaction)
+    (X : GKModule.{0} (P)) (hX : X.IsIrreducible) (hfin : HasFiniteMultiplicities X.coaction)
     (H : X.InvariantHermitianForm (Γ)) (hH : H.toForm ≠ 0) :
     let T := originalGradedLeviProductModule c e hsep X
-    ∃ (Y : PairModule.{0} (P₁)) (W : PairModule.{0} (P₂)),
+    ∃ (Y : GKModule.{0} (P₁)) (W : GKModule.{0} (P₂)),
       Y.IsHarishChandra ∧ Y.IsIrreducible ∧ W.IsHarishChandra ∧ W.IsIrreducible ∧
       ∃ (HY : Y.InvariantHermitianForm (Γ₁)) (HW : W.InvariantHermitianForm (Γ₂)),
         HY.toForm ≠ 0 ∧ HW.toForm ≠ 0 ∧

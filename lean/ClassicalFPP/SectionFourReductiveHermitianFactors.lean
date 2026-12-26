@@ -14,13 +14,13 @@ set_option maxRecDepth 2048
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace ClassicalFPP.PairModule.InvariantHermitianForm
+namespace ClassicalFPP.GKModule.InvariantHermitianForm
 
 universe u
 
 variable {A₀ g K : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] [Group K]
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g} {X : PairModule.{u} P}
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {X : GKModule.{u} P}
   {γ : PairConjugation P}
   (ε : K →* WithConv ((ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ))
   (hε : SeparatingPointFamily fun k ↦ (ε k).ofConv)
@@ -72,7 +72,7 @@ private theorem compact_fixed_invariance (H : X.InvariantHermitianForm γ)
   simpa only [hreal] using H.compactInvariant (ε k) v w
 
 include hε hreal in
-/-- Every nonzero invariant Hermitian form on an irreducible pair module
+/-- Every nonzero invariant Hermitian form on an irreducible joint module
 is nondegenerate, including when its Lie algebra has a center. -/
 theorem pair_nondegenerate_of_irreducible (H : X.InvariantHermitianForm γ)
     (hX : X.IsIrreducible) (hne : H.toForm ≠ 0) : H.toForm.Nondegenerate := by
@@ -83,7 +83,7 @@ theorem pair_nondegenerate_of_irreducible (H : X.InvariantHermitianForm γ)
 include hε hreal in
 /-- An occurring finite-dimensional compact type with a positive reference
 form determines the scalar between two invariant forms on an irreducible
-admissible algebraic pair module. -/
+admissible algebraic joint module. -/
 theorem pair_forms_scalar_of_positive_compact_type
     (H G : X.InvariantHermitianForm γ)
     (hX : X.IsIrreducible) (hadm : HasFiniteMultiplicities X.coaction)
@@ -230,7 +230,7 @@ theorem pair_isotypic_nondegenerate (H : X.InvariantHermitianForm γ)
 
 include hε hreal in
 /-- Every occurring compact type contains a nonisotropic vector for a
-nonzero invariant Hermitian form on an irreducible pair module. -/
+nonzero invariant Hermitian form on an irreducible joint module. -/
 theorem pair_occurring_type_has_nonisotropic_vector (H : X.InvariantHermitianForm γ)
     (hc : ∀ a : ℂ ⊗[ℝ] A₀, Continuous fun k ↦ (ε k).ofConv a)
     (hX : X.IsIrreducible) (hH : H.toForm ≠ 0)
@@ -242,7 +242,7 @@ theorem pair_occurring_type_has_nonisotropic_vector (H : X.InvariantHermitianFor
 
 include hε hreal in
 /-- Two nonzero invariant Hermitian forms on an irreducible admissible
-pair module differ by a nonzero real scalar. -/
+joint module differ by a nonzero real scalar. -/
 theorem pair_exists_nonzero_real_scalar
     (H G : X.InvariantHermitianForm γ)
     (hc : ∀ a : ℂ ⊗[ℝ] A₀, Continuous fun k ↦ (ε k).ofConv a)
@@ -257,17 +257,17 @@ theorem pair_exists_nonzero_real_scalar
     (restriction_semisimple ε hε (CompactHecke.isLinearlyReductive_of_compactPoints ε hc hε)
       X.coaction) τ hτ p hp hpinv hpos
 
-end ClassicalFPP.PairModule.InvariantHermitianForm
+end ClassicalFPP.GKModule.InvariantHermitianForm
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {A₁ A₂ g h : Type u}
   [CommRing A₁] [HopfAlgebra ℝ A₁] [CommRing A₂] [HopfAlgebra ℝ A₂]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₁) g} {Q : AlgebraicPair (ℂ ⊗[ℝ] A₂) h}
-  (X : PairModule.{u} P) (Y : PairModule.{u} Q)
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₁) g} {Q : PairCoordinates (ℂ ⊗[ℝ] A₂) h}
+  (X : GKModule.{u} P) (Y : GKModule.{u} Q)
   (γ₁ : PairConjugation P) (γ₂ : PairConjugation Q)
 
 /-- Factorization of an invariant form through the algebraic scalar uniqueness
@@ -345,7 +345,7 @@ variable {K : Type u} [Group K] [TopologicalSpace K] [IsTopologicalGroup K]
 
 include ε hε hreal hc in
 /-- A nonzero invariant Hermitian form on the tensor product factors
-when the first algebraic pair module is irreducible and admissible.
+when the first algebraic joint module is irreducible and admissible.
 The two pair Lie algebras may be reductive, with arbitrary centers. -/
 theorem pair_factor_invariantHermitianForm
     (hX : X.IsIrreducible) (hadm : HasFiniteMultiplicities X.coaction)
@@ -370,4 +370,4 @@ theorem pair_factor_invariantHermitianForm
     (fun H G hH hG ↦ InvariantHermitianForm.pair_exists_nonzero_real_scalar
       ε hε hreal H G hc hX hadm hH hG) b hb hne hK₁ hL₁ hK₂ hL₂
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

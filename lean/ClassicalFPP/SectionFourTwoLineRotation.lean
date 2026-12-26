@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGeneralLinearPlaneDifferential
+import ClassicalFPP.RetainedTypeAGeneralLinearPlaneDifferential
 
 /-! The actual rotation in the real orthogonal two-line group. -/
 

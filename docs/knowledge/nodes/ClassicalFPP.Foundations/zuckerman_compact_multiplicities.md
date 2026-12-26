@@ -13,17 +13,17 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-compactzuckermancomputation
-    locator: line 140, ClassicalFPP.PairModule.zuckermanCompactHomIsoProjective_naturality
+    locator: line 140, ClassicalFPP.GKModule.zuckermanCompactHomIsoProjective_naturality
   - artifact: proof-classicalfpp-projectiveinjectiveextcomparison
     locator: ClassicalFPP.exists_projective_cocycle_of_injective
   - artifact: proof-classicalfpp-zuckermancocyclerepresentatives
-    locator: ClassicalFPP.PairModule.exists_zuckermanDerivedHomIso_cocycle
+    locator: ClassicalFPP.GKModule.exists_zuckermanDerivedHomIso_cocycle
   - artifact: proof-classicalfpp-resolutionext
     locator: ClassicalFPP.projectiveHomologyIsoExt_apply_cycle_zero
   - artifact: proof-classicalfpp-homextcocyclecomparison
     locator: ClassicalFPP.homExt_comparison_eq_iff_zero
   - artifact: proof-classicalfpp-zuckermanhomextcomparison
-    locator: ClassicalFPP.PairModule.exists_zuckermanCompactHomIsoProjective_zero
+    locator: ClassicalFPP.GKModule.exists_zuckermanCompactHomIsoProjective_zero
 lean:
   repository: fpp
   modules:
@@ -38,9 +38,9 @@ lean:
   - ClassicalFPP.HomExtCocycleComparison
   - ClassicalFPP.ZuckermanHomExtComparison
   declarations:
-  - ClassicalFPP.PairModule.exists_zuckermanCompactHomIsoProjective_zero
-  - ClassicalFPP.PairModule.exists_zuckermanCompactHomIsoProjective_homotopy
-  - ClassicalFPP.PairModule.exists_zuckermanCompactHomIsoProjective_cocycles
+  - ClassicalFPP.GKModule.exists_zuckermanCompactHomIsoProjective_zero
+  - ClassicalFPP.GKModule.exists_zuckermanCompactHomIsoProjective_homotopy
+  - ClassicalFPP.GKModule.exists_zuckermanCompactHomIsoProjective_cocycles
   - ClassicalFPP.homExt_comparison_eq_iff_zero
   - ClassicalFPP.homExt_comparison_eq_iff_homotopy_succ
   - ClassicalFPP.injectiveResolutionExtCocycle
@@ -49,8 +49,8 @@ lean:
   - ClassicalFPP.injectiveHomologyIsoExt_apply_cycle_zero
   - ClassicalFPP.projectiveHomologyIsoExt_apply_cycle_succ
   - ClassicalFPP.injectiveHomologyIsoExt_apply_cycle_succ
-  - ClassicalFPP.PairModule.exists_zuckermanDerivedHomIso_cocycle
-  - ClassicalFPP.PairModule.zuckermanHomIso_hom_apply
+  - ClassicalFPP.GKModule.exists_zuckermanDerivedHomIso_cocycle
+  - ClassicalFPP.GKModule.zuckermanHomIso_hom_apply
   - ClassicalFPP.exists_projective_cocycle_of_injective
   - ClassicalFPP.projective_injective_ext_eq_iff_homotopy
   - ClassicalFPP.projective_injective_ext_eq_iff
@@ -69,12 +69,12 @@ lean:
   - ClassicalFPP.extAdjunctionMap
   - ClassicalFPP.injectiveHomologyIsoExt_adjunction
   - ClassicalFPP.projectiveHomologyIsoExt_adjunction
-  - ClassicalFPP.PairModule.fullCompactHomEquiv
-  - ClassicalFPP.PairModule.projective_of_full_compact
-  - ClassicalFPP.PairModule.zuckermanCompactHomIsoExt
-  - ClassicalFPP.PairModule.zuckermanCompactHomIsoProjective
-  - ClassicalFPP.PairModule.zuckermanCompactHomIsoProjective_precomp
-  - ClassicalFPP.PairModule.zuckermanCompactHomIsoProjective_naturality
+  - ClassicalFPP.GKModule.fullCompactHomEquiv
+  - ClassicalFPP.GKModule.projective_of_full_compact
+  - ClassicalFPP.GKModule.zuckermanCompactHomIsoExt
+  - ClassicalFPP.GKModule.zuckermanCompactHomIsoProjective
+  - ClassicalFPP.GKModule.zuckermanCompactHomIsoProjective_precomp
+  - ClassicalFPP.GKModule.zuckermanCompactHomIsoProjective_naturality
 verification:
   statement: accepted
   proof: accepted
@@ -151,4 +151,3 @@ These statements concern the actual isomorphism $\Psi_n$ and the prescribed cocy
 **Proof.** Full compact projectivity follows from the existing algebraic reductivity result. The canonical exact-functor cycle comparison and the Zuckerman Hom adjunction therefore construct a cocycle representing the actual derived Hom image of $f$. Termwise adjunction is restriction followed by the counit, giving the displayed formula for $\alpha_n$. Choose $\theta$ representing the actual class $\Psi_n(f)$ using surjectivity of the cycle-class projection. By definition, $\Psi_n$ is the derived Hom comparison followed by the injective Hom--Ext isomorphism and the inverse projective Hom--Ext isomorphism. Cancelling the latter comparison proves equality of the two Ext images. The preceding proposition gives the homotopy in positive degree. In degree zero, the kernel property of the injective coaugmentation and the cokernel property of the projective augmentation factor the two representatives through morphisms $\operatorname{Res}T\to V$. Their equality follows from the degree-zero Hom--Ext criterion. $\square$
 
 The Hom--Ext representative compatibility in the actual compact multiplicity map is thus verified, including degree zero. Preservation of the Hermitian pairing through the relative tensor--Hom, determinant-contraction and Shapiro identifications remains unproved.
-

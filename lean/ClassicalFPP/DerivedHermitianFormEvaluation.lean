@@ -3,7 +3,7 @@ import ClassicalFPP.DerivedHermitianEvaluation
 noncomputable section
 
 open CategoryTheory Opposite WithConv
-open ClassicalFPP.CompactHecke ClassicalFPP.RationalComodule ClassicalFPP.PairModule
+open ClassicalFPP.CompactHecke ClassicalFPP.RationalComodule ClassicalFPP.GKModule
 
 namespace ClassicalFPP.PairHecke
 
@@ -21,10 +21,10 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g} (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  [EnoughProjectives (PairModule.{u} Q)]
+  [EnoughProjectives (GKModule.{u} Q)]
   (γP : PairConjugation P) (hC : AlgebraicPointsSeparate C)
   (γQ : PairConjugation Q) (hB : AlgebraicPointsSeparate B)
   (lC : WithConv (C →ₗ[ℂ] ℂ)) (hlC : IsLeftIntegral lC) (h₁C : lC (1 : C) = 1)
@@ -42,7 +42,7 @@ variable (η : (bernsteinFunctor D hD hDfin S hS hSfin r hP hQ).op ⋙
     restrictedHermitianDualFunctor γP hC hP ≅
       restrictedHermitianDualFunctor γQ hB hQ ⋙
         zuckermanFunctor (Q := Q) hP r.coordinate.toCoalgHom.toLinearMap)
-  (X : PairModule.{u} Q) (R : ProjectiveResolution X) (n : ℕ)
+  (X : GKModule.{u} Q) (R : ProjectiveResolution X) (n : ℕ)
 
 local notation "J" => Functor.obj (Functor.mapHomologicalComplex (Ind) (ComplexShape.down ℕ)) R.complex
 local notation "Jh" => Functor.obj (Functor.mapHomologicalComplex (H) (ComplexShape.up ℕ)) (HomologicalComplex.op (J))
@@ -66,7 +66,7 @@ set_option backward.isDefEq.respectTransparency false in
 representative with the prescribed derived coefficient-form class. -/
 theorem exists_bernsteinDerivedFormMap_cocycle
     (e : (DInd) n ≅ (RΓ) n) (b : X ⟶ (L).obj (op X)) (x : (((DInd) n).obj X).V) :
-    letI : EnoughInjectives (PairModule.{u} Q) := enoughInjectives hQ
+    letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
     ∃ β : ((T).cycles n).V,
       linearMap ((T).homologyπ n) β =
         linearMap (res).hom (linearMap (((RΓ) n).map b) (linearMap (e.hom.app X) x)) ∧
@@ -76,7 +76,7 @@ theorem exists_bernsteinDerivedFormMap_cocycle
           restrictedHermitianFunctorEvaluation ((J).X n) γP hC hP
             (linearMap ((Jh).iCycles n) (linearMap (HomologicalComplex.cyclesMap (E).inv n) β))
             (linearMap ((J).iCycles n) z) := by
-  letI : EnoughInjectives (PairModule.{u} Q) := enoughInjectives hQ
+  letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
   obtain ⟨β, hβ⟩ := surjective_of_epi ((T).homologyπ n)
     (linearMap (res).hom (linearMap (((RΓ) n).map b) (linearMap (e.hom.app X) x)))
   refine ⟨β, hβ, ?_⟩
@@ -112,7 +112,7 @@ set_option backward.isDefEq.respectTransparency false in
 cocycle representatives and every sufficiently large compact generator. -/
 theorem exists_bernsteinDerivedFormMap_compactGenerator_evaluation
     (e : (DInd) n ≅ (RΓ) n) (b : X ⟶ (L).obj (op X)) (x : (((DInd) n).obj X).V) :
-    letI : EnoughInjectives (PairModule.{u} Q) := enoughInjectives hQ
+    letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
     ∃ β : ((T).cycles n).V,
       linearMap ((T).homologyπ n) β =
         linearMap (res).hom (linearMap (((RΓ) n).map b) (linearMap (e.hom.app X) x)) ∧
@@ -125,7 +125,7 @@ theorem exists_bernsteinDerivedFormMap_compactGenerator_evaluation
           restrictedHermitianFunctorEvaluation (R.complex.X n) γQ hB hQ
             (linearMap ((adj).counit.app ((L).obj (op (R.complex.X n))))
               (linearMap ((T).iCycles n) β)) v := by
-  letI : EnoughInjectives (PairModule.{u} Q) := enoughInjectives hQ
+  letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
   obtain ⟨β, hβ, _⟩ := exists_bernsteinDerivedFormMap_cocycle D hD hDfin S hS hSfin r hP hQ
     γP hC γQ hB lC hlC h₁C lB hlB h₁B (η₀) X R n e b x
   have hx : linearMap ((δ₀).hom.app (op X)) (linearMap ((formMap) e (δ₀) b) x) =

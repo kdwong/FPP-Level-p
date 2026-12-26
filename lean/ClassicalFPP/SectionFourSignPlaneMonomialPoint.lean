@@ -12,7 +12,7 @@ set_option autoImplicit false
 namespace ClassicalFPP.OrdinaryInduction.DiscretePlaneTensorRealization
 
 variable {B g I : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [Fintype I] [DecidableEq I] {P : AlgebraicPair B g} {Z : PairModule P}
+    [Fintype I] [DecidableEq I] {P : PairCoordinates B g} {Z : GKModule P}
     {plane : I → g →ₗ⁅ℂ⁆ planeLie}
     {compact : I → planeOrthogonalCoordinateAlgebra →ₐc[ℂ] B}
     {χ : GroupLike ℂ B}

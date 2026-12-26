@@ -31,7 +31,7 @@ private theorem compactLie_atPoint_mem (p : Coord →ₐ[ℂ] ℂ) {x : 𝔤} (h
     atPoint p P.adjoint x ∈ P.k := by
   have hx' : x ∈ P.inclusion.range := P.range_eq_fixed.symm ▸ hx
   obtain ⟨D, rfl⟩ := hx'
-  have he := P.algebraicPair.inclusion_conjugateTangent P.preservesBracket P.adjoint_differential
+  have he := P.pairCoordinates.inclusion_conjugateTangent P.preservesBracket P.adjoint_differential
     (LieAlgebra.center_eq_bot (R := ℂ) (L := 𝔤)) (toConv p) D
   have h : P.inclusion (conjugateTangent (toConv p) D) ∈ P.inclusion.range :=
     P.inclusion.mem_range_self _
@@ -47,7 +47,7 @@ private def compactAdjointSubcomodule (hC : AlgebraicPointsSeparate Coord) :
     (fun p _ hx ↦ P.compactLie_atPoint_mem p hx)
 
 /-- The compact Lie algebra and the original compact group form an algebraic pair. -/
-def compactLiePair (hC : AlgebraicPointsSeparate Coord) : AlgebraicPair Coord P.k where
+def compactLiePair (hC : AlgebraicPointsSeparate Coord) : PairCoordinates Coord P.k where
   inclusion := P.compactTangentInclusion
   adjoint :=
     let _ := P.adjoint
@@ -66,7 +66,7 @@ theorem compactLiePair_full (hC : AlgebraicPointsSeparate Coord) :
 
 theorem compactLiePair_adjoint (hC : AlgebraicPointsSeparate Coord) :
     (P.k.incl.toLinearMap.rTensor Coord).comp (P.compactLiePair hC).adjoint.coact =
-      P.algebraicPair.adjoint.coact.comp P.k.incl.toLinearMap :=
+      P.pairCoordinates.adjoint.coact.comp P.k.incl.toLinearMap :=
   let _ := P.adjoint
   (TauCeti.Subcomodule.subtype (P.compactAdjointSubcomodule hC)).map_coact
 
@@ -93,7 +93,7 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
 local notation "Coord" => ℂ ⊗[ℝ] A₀
 
 /-- The ambient compact Lie algebra with the compact Levi group. -/
-def compactLieAtLeviGroup (hC : AlgebraicPointsSeparate Coord) : AlgebraicPair B P.k where
+def compactLieAtLeviGroup (hC : AlgebraicPointsSeparate Coord) : PairCoordinates B P.k where
   inclusion := (P.compactLiePair hC).inclusion.comp Q.compactInclusion
   adjoint :=
     let _ := (P.compactLiePair hC).adjoint
@@ -101,7 +101,7 @@ def compactLieAtLeviGroup (hC : AlgebraicPointsSeparate Coord) : AlgebraicPair B
 
 /-- Changing the compact group commutes with passing to the ambient compact Lie algebra. -/
 def compactLiePairRestriction (hC : AlgebraicPointsSeparate Coord) :
-    AlgebraicPair.CompactRestriction (P.compactLiePair hC) (Q.compactLieAtLeviGroup hC) where
+    PairCoordinates.CompactRestriction (P.compactLiePair hC) (Q.compactLieAtLeviGroup hC) where
   coordinate := Q.restriction
   tangent := Q.compactInclusion
   inclusion_eq := rfl
@@ -137,20 +137,20 @@ theorem compactLieAtLeviGroup_preservesBracket (hC : AlgebraicPointsSeparate Coo
   EnvelopingCoaction.preservesBracket_of_injective _ _ Q.ambient_preservesBracket P.k.incl
     Subtype.val_injective (Q.compactLieAtLeviGroup_adjoint hC)
 
-open PairModule
+open GKModule
 
 private abbrev restrictAmbToCompactLie (P : CartanPair A₀ g₀)
     (hC : AlgebraicPointsSeparate Coord) :
-    PairModule.{u} P.algebraicPair ⥤ PairModule.{u} (P.compactLiePair hC) :=
+    GKModule.{u} P.pairCoordinates ⥤ GKModule.{u} (P.compactLiePair hC) :=
   restrictLieFunctor P.k.incl (P.compactLiePair_inclusion hC) (P.compactLiePair_adjoint hC)
 
 private abbrev restrictLeviToCompactLie (hC : AlgebraicPointsSeparate Coord) :
-    PairModule.{u} Q.ambientPair ⥤ PairModule.{u} (Q.compactLieAtLeviGroup hC) :=
+    GKModule.{u} Q.ambientPair ⥤ GKModule.{u} (Q.compactLieAtLeviGroup hC) :=
   restrictLieFunctor P.k.incl (Q.compactLieAtLeviGroup_inclusion hC)
     (Q.compactLieAtLeviGroup_adjoint hC)
 
 private abbrev derivedZuckermanAtCompactLie (hC : AlgebraicPointsSeparate Coord) (n : ℕ) :
-    PairModule.{u} (Q.compactLieAtLeviGroup hC) ⥤ PairModule.{u} (P.compactLiePair hC) :=
+    GKModule.{u} (Q.compactLieAtLeviGroup hC) ⥤ GKModule.{u} (P.compactLiePair hC) :=
   zuckermanDerived (P.compactLiePair_preservesBracket hC)
     (Q.compactLieAtLeviGroup_preservesBracket hC) Q.restriction.toCoalgHom.toLinearMap n
 
@@ -170,18 +170,17 @@ def zuckermanDerived_compactLieIso (hC : AlgebraicPointsSeparate Coord)
     P.adjoint_differential Q.ambient_adjoint_differential
     (P.compactLiePair_preservesBracket hC) (Q.compactLieAtLeviGroup_preservesBracket hC) n
 
-private abbrev normalizedCoefficient (Z : PairModule.{u} Q.leviPair) : PairModule.{u} Q.ambientPair :=
+private abbrev normalizedCoefficient (Z : GKModule.{u} Q.leviPair) : GKModule.{u} Q.ambientPair :=
   Q.normalizedCoinduced.{u, u, u} Z
 
 set_option maxHeartbeats 600000 in
 /-- The compact Lie restriction of normalized right cohomological induction
 is derived Zuckerman induction for the compact Lie algebra. -/
 def rightCohomologicalInduction_compactLieIso (hC : AlgebraicPointsSeparate Coord)
-    (hB : AlgebraicPointsSeparate B) (n : ℕ) (Z : PairModule.{u} Q.leviPair) :
+    (hB : AlgebraicPointsSeparate B) (n : ℕ) (Z : GKModule.{u} Q.leviPair) :
     (restrictAmbToCompactLie P hC).obj (Q.rightCohomologicalInduction n Z) ≅
       (derivedZuckermanAtCompactLie Q hC n).obj
         ((restrictLeviToCompactLie Q hC).obj (normalizedCoefficient Q Z)) :=
   (Q.zuckermanDerived_compactLieIso hC hB n).app (normalizedCoefficient Q Z)
 
 end ClassicalFPP.ProperThetaStableParabolic
-

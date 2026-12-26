@@ -1,3 +1,4 @@
+import SharedGK.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneInverseTransposeEquiv
 
 /-! The reflected plane-and-line exchange for the fixed inducing datum,
@@ -24,7 +25,7 @@ theorem planeKnappStein_original_reflected_transition_of_lowest_circle
     {D : Type*} [AddCommGroup D] [Module ℂ D]
     [LieRingModule planeLie D] [LieModule ℂ planeLie D]
     (ρ : Representation ℂ planeOriginalPlaneCompact D)
-    (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+    (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       planeOriginalPlaneCompact.subtype ρ
       ((planeUntwistedAction (D := D)).comp
         (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
@@ -49,8 +50,8 @@ theorem planeKnappStein_original_reflected_transition_of_lowest_circle
     let ρₘ := planeSignedFibreRepresentation ρ m
     let σ := planeUntwistedAction (D := D)
     let σθ := σ.comp (negativeTransposeLieEquiv 2).toLieHom
-    let hρₘ := planeSignedFibre_harishChandra ρ σθ m
-      (planeOriginalHarishChandra_contragredient ρ σ h)
+    let hρₘ := planeSignedFibre_compactCompatibility ρ σθ m
+      (planeOriginalCompactCompatibility_contragredient ρ σ h)
     let πₘ := planeOriginalSpecialOrthogonalInduction ρₘ
     ∃ (U : Set ℂ) (T : τ.IntertwiningMap πₘ)
       (j : (planeTargetRepresentation τ hτ
@@ -81,9 +82,9 @@ theorem planeKnappStein_original_reflected_transition_of_lowest_circle
   let ρₘ := planeSignedFibreRepresentation ρ m
   let σ := planeUntwistedAction (D := D)
   let σθ := σ.comp (negativeTransposeLieEquiv 2).toLieHom
-  let hρₘ := planeSignedFibre_harishChandra ρ σ m h
-  let hθρₘ := planeSignedFibre_harishChandra ρ σθ m
-    (planeOriginalHarishChandra_contragredient ρ σ h)
+  let hρₘ := planeSignedFibre_compactCompatibility ρ σ m h
+  let hθρₘ := planeSignedFibre_compactCompatibility ρ σθ m
+    (planeOriginalCompactCompatibility_contragredient ρ σ h)
   let πₘ := planeOriginalSpecialOrthogonalInduction ρₘ
   obtain ⟨e, he⟩ := exists_planeOriginalInverseTransposeEquiv ρ h k hk hlow
   let E := planeOriginalInductionCoefficientEquiv e m

@@ -18,9 +18,9 @@ lean:
   modules:
   - ClassicalFPP.ExternalHermitianCriterion
   declarations:
-  - ClassicalFPP.HCModule.IsHermitian
-  - ClassicalFPP.HCModule.IsIsomorphicToCartanTwist
-  - ClassicalFPP.HCModule.HermitianCriterionStatement
+  - ClassicalFPP.HarishChandraAction.IsHermitian
+  - ClassicalFPP.HarishChandraAction.IsIsomorphicToCartanTwist
+  - ClassicalFPP.HarishChandraAction.HermitianCriterionStatement
 verification:
   definition: accepted
   proof: not_applicable

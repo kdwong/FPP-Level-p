@@ -1,0 +1,95 @@
+import ClassicalFPP.SectionSevenVermaCharacter
+import ClassicalFPP.SectionFiveHighestEquivalence
+import ClassicalFPP.SectionFiveLowestRootPowers
+
+/-! Irreducibility of a finite cyclic highest-weight module for
+the semisimple derived Lie algebra, including the zero algebra. -/
+
+noncomputable section
+open LieAlgebra LieModule Langlands.RealCoveringGroups ClassicalFPP.SectionFive
+open scoped Classical TensorProduct
+set_option autoImplicit false
+set_option quotPrecheck false
+set_option maxRecDepth 2500
+set_option maxHeartbeats 1300000
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+namespace ClassicalFPP.SectionSeven
+
+attribute [local instance 100] LieRing.ofAssociativeRing
+
+variable {g : Type} [LieRing g] [LieAlgebra ℂ g] [Module.Finite ℂ g] [IsKilling ℂ g]
+    (C : PositiveCartan g)
+local notation "U" => UniversalEnvelopingAlgebra ℂ g
+local notation "ι" => UniversalEnvelopingAlgebra.ι ℂ
+local notation "P" => positiveRootSubalgebra C.h C.positiveElement
+local notation "B" => nonnegativeRootSubalgebra C.h C.positiveElement
+local notation "N" => positiveRootSubalgebra C.h (-C.positiveElement)
+
+open TauCeti.UniversalEnvelopingAlgebra
+open private ClassicalFPP.SectionFive.highest_vector_borel_eigen
+  from ClassicalFPP.SectionFiveHighestWeightComparison
+
+theorem finite_verma_simple
+    (χ : Module.Dual ℂ C.h) (hb : C.h ≤ B) (hp : (P) ≤ B)
+    (d : (B) →ₗ⁅ℂ⁆ Module.End ℂ ℂ)
+    (hd : ∀ Y : C.h, d (C.h.inclusion hb Y) 1 = χ Y)
+    (hdp : ∀ X : P, d ((P).inclusion hp X) 1 = 0)
+    (J : Submodule (U) (compactLieInducedModule (B) d))
+    (hfin : Module.Finite ℂ (compactLieInducedModule (B) d ⧸ J))
+    (hv : J.mkQ (compactLieInducedGenerator (B) d 1) ≠ 0) :
+    IsSimpleModule (U) (compactLieInducedModule (B) d ⧸ J) := by
+  have hc : IsCompl (N).toSubmodule (B).toSubmodule := by
+    simpa only [neg_neg] using isCompl_positive_nonpositive_rootSubalgebra C.h (-C.positiveElement)
+  refine isSimpleModule_verma_quotient_of_comparison C.h (B) hb C.positiveElement hp hc
+    d χ hd hdp ?_ J hfin hv
+  intro V _ _ _ _ _ _ v hv hvc hvp ζ hζ ψ x hx hxc hxp
+  exact highest_character_unique C χ ψ v x hv hx hvc hxc hvp hxp ζ hζ
+
+variable {M : Type} [AddCommGroup M] [Module ℂ M] [Module.Finite ℂ M]
+  [LieRingModule g M] [LieModule ℂ g M]
+
+theorem cyclic_simple (χ : Module.Dual ℂ C.h) (v : M)
+    (hv : IsHighestWeightVector C.h (P) χ v)
+    (hgen : LieSubmodule.lieSpan ℂ g {v} = ⊤) : LieModule.IsIrreducible ℂ g M := by
+  obtain ⟨_, hb, hp, d, hd, hdp⟩ := exists_nonnegativeRootSubalgebra_inducing_action
+    C.h C.positiveElement C.regular χ
+  let _ : Module (U) M := asModule ℂ g M
+  let _ := isScalarTower_asModule ℂ g M
+  let _ : SMulCommClass (U) ℂ M :=
+    ⟨fun u c x ↦ (representation ℂ g M u).map_smul c x⟩
+  have hc (Y : C.h) : d (C.h.inclusion hb Y) 1 = χ Y := by simpa using hd Y 1
+  have hn (X : P) : d ((P).inclusion hp X) 1 = 0 := hdp X 1
+  have he := ClassicalFPP.SectionFive.highest_vector_borel_eigen C.h (P) (B) hb hp (borel_sum C) d χ hc hn v
+    (fun Y ↦ (asModule_ι_smul ℂ g M _ _).trans ((LieModule.mem_weightSpace _ _).mp hv.2.1 Y))
+    (fun X ↦ (asModule_ι_smul ℂ g M _ _).trans (hv.2.2 _ X.property))
+  let f := LinearMap.toSpanSingleton ℂ M v
+  have hf (X : B) (c : ℂ) : f (d X c) = ι (X : g) • f c := by
+    have heq : d X c = c • d X 1 := by simpa using (d X).map_smul c (1 : ℂ)
+    change d X c • v = ι (X : g) • (c • v)
+    rw [heq, smul_comm (ι (X : g)), he, smul_smul, smul_eq_mul]
+  obtain ⟨F, hF, _⟩ := existsUnique_compactLieInduced_lift (B) d f hf
+  have hspan : Submodule.span (U) {v} = ⊤ := by
+    rw [← lieSubmoduleOrderIso_lieSpan (asModule_ι_smul ℂ g M), hgen, map_top]
+  have hfspan : Submodule.span (U) (Set.range f) = ⊤ :=
+    top_unique (hspan ▸ (Submodule.span_mono
+      (show ({v} : Set M) ⊆ Set.range f from Set.singleton_subset_iff.mpr ⟨1, by simp [f]⟩)))
+  have surj : Function.Surjective F := by
+    apply LinearMap.range_eq_top.mp
+    apply top_unique
+    rw [← hfspan]
+    apply Submodule.span_le.mpr
+    rintro _ ⟨c, rfl⟩
+    exact ⟨compactLieInducedGenerator (B) d c, hF c⟩
+  let e := F.quotKerEquivOfSurjective surj
+  have heq : e (F.ker.mkQ (compactLieInducedGenerator (B) d 1)) = v :=
+    (F.quotKerEquivOfSurjective_apply_mk surj _).trans (by simpa [f] using hF 1)
+  have hfin := Module.Finite.of_injective (e.restrictScalars ℂ).toLinearMap e.injective
+  have hne : F.ker.mkQ (compactLieInducedGenerator (B) d 1) ≠ 0 := by
+    intro hz
+    exact hv.1 (heq.symm.trans (by rw [hz, map_zero]))
+  let _ := finite_verma_simple C χ hb hp d hc hn F.ker hfin hne
+  let _ : IsSimpleModule (U) M := IsSimpleModule.congr e.symm
+  exact (lieSubmoduleOrderIso (asModule_ι_smul ℂ g M)).isSimpleOrder
+
+end ClassicalFPP.SectionSeven

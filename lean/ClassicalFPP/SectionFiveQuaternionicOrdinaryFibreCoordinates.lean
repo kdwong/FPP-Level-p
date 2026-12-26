@@ -41,7 +41,7 @@ private local instance : HopfAlgebra ℂ B := inferInstance
 /-- The defining split eigenspace underlying the actual rational ordinary coefficient. -/
 abbrev quaternionicResidualOrdinaryFibreSpace (a : ℝ) : Submodule ℂ (X).V :=
   letI := (X).coaction
-  (PairModule.centralActionEigenspace (P := M) (X) T
+  (GKModule.centralActionEigenspace (P := M) (X) T
     (quaternionicResidualOrdinaryLeviSplitElement_central s m d)
     (quaternionicResidualOrdinaryLeviSplitElement_fixed s m d) (a : ℂ)).carrier.toSubmodule
 

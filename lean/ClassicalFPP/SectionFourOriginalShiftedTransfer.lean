@@ -35,7 +35,7 @@ determinant twist transfers to the first noncompact level of the same
 ambient module. In particular, the initial lowest type need not be the
 one used to select the Levi datum in Theorem 2.3. -/
 theorem original_shifted_directional_first_level_indefinite
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HCModule (P) V}
+    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (P) V}
     (I : BottomLayerInput (C) X) (h23 : Theorem23Statement (P))
     (hPRV : OriginalRationalTensorOccurrenceStatement n)
     (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)

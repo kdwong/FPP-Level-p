@@ -10,7 +10,7 @@ universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : RationalComodule.AlgebraicPointsSeparate B)
@@ -18,7 +18,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
   (hder : letI := P.adjoint
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
-  (hQ : Function.Surjective Q.inclusion) {Y Y' : PairModule.{u} P} (f : Y ⟶ Y')
+  (hQ : Function.Surjective Q.inclusion) {Y Y' : GKModule.{u} P} (f : Y ⟶ Y')
 
 local notation "Rel" => relativePairCochains H P Q hP hi hB hinc hder
 local notation "e" => fun V ↦ relativePairCochainEquiv H P Q hP hi hB hinc hder V hQ
@@ -36,12 +36,12 @@ def relativePairCoefficientMap (n : ℕ) : Rel Y n →ₗ[ℂ] Rel Y' n where
 local notation "F" => relativePairCoefficientMap H P Q hP hi hB hinc hder hQ f
 
 theorem relativePairCoefficientMap_apply (n : ℕ) (a : Rel Y n) (v : Fin n → g) :
-    (F n a).val v = PairModule.linearMap f (a.val v) := by
+    (F n a).val v = GKModule.linearMap f (a.val v) := by
   obtain ⟨A, rfl⟩ := ((e Y) n).surjective a
   change (((e Y') n (((e Y) n).symm ((e Y) n A) ≫ f)).val v) =
-    PairModule.linearMap f (((e Y) n A).val v)
+    GKModule.linearMap f (((e Y) n A).val v)
   rw [LinearEquiv.symm_apply_apply, relativePairCochainEquiv_val, relativePairCochainEquiv_val,
-    relativePairCochain_apply, relativePairCochain_apply, PairModule.linearMap_comp]
+    relativePairCochain_apply, relativePairCochain_apply, GKModule.linearMap_comp]
   rfl
 
 /-- The relative cochain complexes are functorial in the coefficient module. -/
@@ -54,7 +54,7 @@ def relativePairCoefficientCochainMap : (L Y) ⟶ (L Y') where
     intro a
     change ((L Y').d i (i + 1)).hom (F i a) =
       F (i + 1) (((L Y).d i (i + 1)).hom a)
-    have hd (V : PairModule.{u} P) : (L V).d i (i + 1) = ModuleCat.ofHom ((d V) i) :=
+    have hd (V : GKModule.{u} P) : (L V).d i (i + 1) = ModuleCat.ofHom ((d V) i) :=
       CochainComplex.of_d (fun n ↦ ModuleCat.of ℂ (Rel V n)) (fun n ↦ ModuleCat.ofHom ((d V) n)) i
     rw [hd Y', hd Y]
     obtain ⟨A, rfl⟩ := ((e Y) i).surjective a
@@ -67,7 +67,7 @@ set_option backward.isDefEq.respectTransparency false in
 omit f in
 /-- Relative cochains form a functor of the coefficient module. -/
 def relativePairCoefficientCochainFunctor :
-    PairModule.{u} P ⥤ CochainComplex (ModuleCat.{u} ℂ) ℕ where
+    GKModule.{u} P ⥤ CochainComplex (ModuleCat.{u} ℂ) ℕ where
   obj := L
   map f := relativePairCoefficientCochainMap H P Q hP hi hB hinc hder hQ f
   map_id Y := by
@@ -92,4 +92,3 @@ def relativePairCoefficientCochainFunctor :
     rw [LinearEquiv.symm_apply_apply, Category.assoc]
 
 end ClassicalFPP.LieCochain
-

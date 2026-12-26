@@ -1,6 +1,6 @@
 """Results and supporting assertions for Section 5."""
 
-CONDITIONAL_PROOFS = {"5.case"}
+CONDITIONAL_PROOFS = {"5.3", "5.case"}
 PREFIX = "ClassicalFPP.SectionFive."
 SUPPORTING = {key: tuple(PREFIX + name for name in names.split()) for key, names in {
     "5.1": "content_ge_half content_projection terminal_content folded_sites lowering_nonnegative_above_one "
@@ -171,10 +171,10 @@ SUPPORTING = {key: tuple(PREFIX + name for name in names.split()) for key, names
            "quaternionicSiegelComplexification_conjugation "
            "quaternionicSiegelMatrixCoordinates "
            "originalQuaternionicSiegelPair "
-           "quaternionicSiegelDefiningPairModule "
-           "quaternionicSiegelDefiningPairModule_finite "
-           "quaternionicSiegelDefiningPairModule_action "
-           "quaternionicSiegelDefiningPairModule_compact "
+           "quaternionicSiegelDefiningGKModule "
+           "quaternionicSiegelDefiningGKModule_finite "
+           "quaternionicSiegelDefiningGKModule_action "
+           "quaternionicSiegelDefiningGKModule_compact "
            "quaternionicSiegelDeterminantCharacter "
            "quaternionicSiegelDeterminantCharacter_differential "
            "quaternionicSiegelDeterminantCharacter_point "
@@ -436,8 +436,8 @@ SUPPORTING = {key: tuple(PREFIX + name for name in names.split()) for key, names
            "quaternionicResidualOrdinaryRadical_conjugation "
            "quaternionicResidualOrdinaryNormalizedData "
            "originalQuaternionicDefiningAction "
-           "originalQuaternionicDefiningPairModule "
-           "originalQuaternionicDefiningPairModule_action "
+           "originalQuaternionicDefiningGKModule "
+           "originalQuaternionicDefiningGKModule_action "
            "quaternionicResidualOrdinaryLeviDefiningModule "
            "quaternionicResidualOrdinaryLeviSplitElement "
            "quaternionicResidualOrdinaryLeviSplitElement_central "
@@ -557,13 +557,15 @@ SUPPORTING = {key: tuple(PREFIX + name for name in names.split()) for key, names
            "endQuaternionSphericalIntertwiner_firstSpace_negative "
            "weight_zero_exchange_types weight_one_exchange_types end_types "
            "moving_weight_zero_bounds moving_weight_one_bounds moving_sums end_scalar",
-    "5.case": "fixed_string_bound exists_moving_line fixed_line_bound moving_line_bound "
-              "exists_lowest_rows TailOrder.exists_order selected_absolute_gap selected_segments "
-              "no_separated_segment paired_block_strict_direction UnitaryChain.separation "
-              "retained_content QuaternionicSpectrum.fixed_coordinates QuaternionicSpectrum.deformation "
-              "excludes_large_of_comparison selected_residual_signs ResidualPosition.indefinite "
-              "retained_first_level",
+    "5.case": "exists_lowest_rows selected_absolute_gap fine_coordinates parameter_stages selected_segments "
+              "no_separated_segment siegel_normalization CartanData.Describes.boundary siegel_boundary "
+              "CartanData.Spectrum.small_crossing TailOrder.exists_order retained_lines CartanData.moving_lines "
+              "TailOrder.axes_range TailOrder.base TailOrder.change ZeroFactor.positions retained_parameters "
+              "original_proposition52 quaternionicResidualSelectedFamily retained_first_level "
+              "quaternionic_proposition53_first_level",
 }.items()}
+
+SUPPORTING["5.case"] += ("ClassicalFPP.UnitarySignatureContext.two_sided_boundary",)
 
 SUPPORTING["5.2"] += (
     "ClassicalFPP.CartanPair.split_adjoint_real_eigenspaces_eq_top",
@@ -573,13 +575,13 @@ SUPPORTING["5.2"] += (
 )
 
 SUPPORTING["5.2"] += (
-    "ClassicalFPP.PairModule.symmetricAlgebra",
-    "ClassicalFPP.PairModule.symmetricAlgebra_action_ι",
-    "ClassicalFPP.PairModule.symmetricEuler",
-    "ClassicalFPP.PairModule.symmetricHomogeneous",
-    "ClassicalFPP.PairModule.mem_symmetricHomogeneousSubmodule",
-    "ClassicalFPP.PairModule.symmetricHomogeneous_finite",
-    "ClassicalFPP.PairModule.symmetricEuler_coordinates",
+    "ClassicalFPP.GKModule.symmetricAlgebra",
+    "ClassicalFPP.GKModule.symmetricAlgebra_action_ι",
+    "ClassicalFPP.GKModule.symmetricEuler",
+    "ClassicalFPP.GKModule.symmetricHomogeneous",
+    "ClassicalFPP.GKModule.mem_symmetricHomogeneousSubmodule",
+    "ClassicalFPP.GKModule.symmetricHomogeneous_finite",
+    "ClassicalFPP.GKModule.symmetricEuler_coordinates",
     "ClassicalFPP.PolynomialEuler.euler_eq_smul_iff",
     "ClassicalFPP.SectionFive.quaternionicResidualOrdinarySymmetricLine",
     "ClassicalFPP.SectionFive.quaternionicResidualOrdinarySymmetricCoefficient",
@@ -590,11 +592,11 @@ SUPPORTING["5.2"] += (
 SUPPORTING["5.2"] += (
     "ClassicalFPP.SectionFive.quaternionicResidualOrdinaryParameterEvaluation_bijective",
     "ClassicalFPP.SymmetricPowerAlgebra.inclusion_injective",
-    "ClassicalFPP.PairModule.symmetricPowerHomogeneousEquiv",
-    "ClassicalFPP.PairModule.symmetricPowerHomogeneousMap_atPoint",
-    "ClassicalFPP.PairModule.symmetricHomogeneousCoordinatesEquiv_atPoint",
-    "ClassicalFPP.PairModule.symmetricHomogeneous_twist_action_scalar",
-    "ClassicalFPP.PairModule.centralActionEigenspace_self_action",
+    "ClassicalFPP.GKModule.symmetricPowerHomogeneousEquiv",
+    "ClassicalFPP.GKModule.symmetricPowerHomogeneousMap_atPoint",
+    "ClassicalFPP.GKModule.symmetricHomogeneousCoordinatesEquiv_atPoint",
+    "ClassicalFPP.GKModule.symmetricHomogeneous_twist_action_scalar",
+    "ClassicalFPP.GKModule.centralActionEigenspace_self_action",
     "ClassicalFPP.OrdinaryInduction.NormalizedData.parameterEvaluation_finrank",
     "ClassicalFPP.SectionFive.quaternionicResidualOrdinaryFibre_split_action",
     "ClassicalFPP.SectionFive.quaternionicResidualOrdinaryNormalizedSymmetricLine_split_action",
@@ -828,8 +830,8 @@ SUPPORTING["5.2"] += (
     "ClassicalFPP.CompactType.occurs_iff_finrank_pos",
     "ClassicalFPP.OrdinaryInduction.NormalizedData.parameterEvaluation_nonzero_iff",
     "ClassicalFPP.SectionFive.quaternionicResidualOrdinaryNormalizedData_compact_coordinate",
-    "ClassicalFPP.PairModule.actionTrace_sub_half",
-    "ClassicalFPP.PairModule.symmetricHomogeneous_twist_action_trace_compensation",
+    "ClassicalFPP.GKModule.actionTrace_sub_half",
+    "ClassicalFPP.GKModule.symmetricHomogeneous_twist_action_trace_compensation",
     "ClassicalFPP.SectionFive.quaternionicResidualOrdinaryFibre_tracefree",
     "ClassicalFPP.SectionFive.quaternionicResidualOrdinaryNormalizedSymmetricLine_action",
     "ClassicalFPP.pairedSplitEigenCoordinates",
@@ -862,9 +864,15 @@ SUPPORTING["5.2"] += (
 )
 
 PROOFS = {
+    "5.3": {
+        "modules": ["ClassicalFPP.SectionFiveQuaternionicProposition53",
+                    "ClassicalFPP.SectionFiveQuaternionicProposition53Transfer"],
+        "declarations": ["ClassicalFPP.SectionFive.quaternionic_proposition53_deformation",
+                         "ClassicalFPP.SectionFive.quaternionic_proposition53_first_level"],
+    },
     "5.case": {
-        "modules": ["ClassicalFPP.SectionFiveConclusion"],
-        "declarations": ["ClassicalFPP.SectionFive.sectionFiveConclusion"],
+        "modules": ["ClassicalFPP.SectionFiveOriginalConclusion"],
+        "declarations": ["ClassicalFPP.SectionFive.original_sectionFiveConclusion"],
     },
     "5.1": {
         "modules": ["ClassicalFPP.SectionFiveQuaternionicLemma51"],
@@ -958,8 +966,8 @@ SUPPORTING["5.2"] += (
     "ClassicalFPP.symmetricPowerDerivation_tprod",
     "ClassicalFPP.symmetricPowerDerivation_inclusion",
     "ClassicalFPP.symmetricPowerDerivation_natural",
-    "ClassicalFPP.PairModule.symmetricPowerHomogeneousMap_action",
-    "ClassicalFPP.PairModule.symmetricHomogeneousCoordinatesEquiv_action",
+    "ClassicalFPP.GKModule.symmetricPowerHomogeneousMap_action",
+    "ClassicalFPP.GKModule.symmetricHomogeneousCoordinatesEquiv_action",
     "ClassicalFPP.SectionFive.quaternionicResidualRegularFibreCoordinates_levi_action",
     "ClassicalFPP.SectionFive.quaternionicResidualOrdinaryPositiveLineMatrix",
     "ClassicalFPP.SectionFive.quaternionicResidualRegularFibreLieHom_canonical",
@@ -971,7 +979,7 @@ SUPPORTING["5.2"] += (
 )
 
 SUPPORTING["5.2"] += (
-    "ClassicalFPP.PairModule.symmetricHomogeneousCoordinatesEquiv_twist_action",
+    "ClassicalFPP.GKModule.symmetricHomogeneousCoordinatesEquiv_twist_action",
     "ClassicalFPP.SectionFive.quaternionicResidualRegularFibre_conj_action",
     "ClassicalFPP.SectionFive.quaternionicResidualOrdinaryNormalizedSymmetricLineCoordinates_action",
     "ClassicalFPP.SectionFive.quaternionicLineComplexInducing_degree_compensation",
@@ -2330,4 +2338,145 @@ SUPPORTING["5.3"] += (
     "ClassicalFPP.SectionFive.identity_colinear_of_coaction_eq",
     "ClassicalFPP.SectionFive.parameterIso_of_coefficientShift",
     "ClassicalFPP.SectionFive.compactImageDimension",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.coinduced_intertwiner_eq_of_counit",
+    "ClassicalFPP.SectionFive.dominantRow_eq_zero_or_single_of_sum",
+    "ClassicalFPP.SectionFive.symplecticRankOne_symmetricPowerEquiv",
+    "ClassicalFPP.SectionFive.lineIntertwiner_nonzero_on_first_vector",
+    "ClassicalFPP.SectionFive.quaternionicEnd_scalar_smul_eq_zero",
+    "ClassicalFPP.SectionFive.quaternionicEnd_residual_difference",
+    "ClassicalFPP.SectionFive.quaternionicEnd_first_difference",
+    "ClassicalFPP.SectionFive.surjective_of_stable_range_of_irreducible",
+    "ClassicalFPP.SectionFive.tensorEvaluation_map_left",
+    "ClassicalFPP.SectionFive.tensorEvaluation_map_right",
+    "ClassicalFPP.SectionFive.symplecticDefiningHom_evaluation_left",
+    "ClassicalFPP.SectionFive.symplecticDefiningHom_evaluation_right",
+    "ClassicalFPP.SectionFive.splitAdjointEigenvector_entry_eq_zero",
+    "ClassicalFPP.SectionFive.nonnegativeAdjoint_mem_iff_splitParabolicMatrix",
+    "ClassicalFPP.SectionFive.hom_inv_id_of_restriction",
+    "ClassicalFPP.SectionFive.coordinateLieRestriction_map_injective",
+    "ClassicalFPP.SectionFive.normalizedEvaluation_reciprocity",
+    "ClassicalFPP.SectionFive.trace_eq_of_linearEquiv_intertwines",
+    "ClassicalFPP.SectionFive.normalizedFibre_action_eq",
+    "ClassicalFPP.SectionFive.corestricted_evaluation_colinear",
+    "ClassicalFPP.SectionFive.normalizedEvaluation_lift_after_restriction",
+    "ClassicalFPP.SectionFive.normalizedInduction_endomorphism_eq_id",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.quaternionicOrdinary_exists_coarse_character",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.rationalMultiplicity_injective_of_regular_gallery",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.quaternionicOrdinary_exists_inner_induction",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.quaternionicOrdinary_exists_relative_stage",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.quaternionicChamber_positive_induction_in_stages",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.inverseCoordinateRestrictionIso",
+    "ClassicalFPP.SectionFive.coordinateRestriction_lift_iso",
+    "ClassicalFPP.SectionFive.coordinateRestriction_irreducible",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.add_cartan_degrees",
+    "ClassicalFPP.SectionFive.minuscule_total_spectral_bounds",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.tensorEquivariance_comp_congr",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.normalizedCoordinateRestriction_iso",
+    "ClassicalFPP.SectionFive.coarseStage_zero_iso",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.exchangeTraceCoefficient_eigen",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.exchangeLowestCoefficient_lift",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.exchangeReturnCoefficient",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.CoarseZeroTransport",
+    "ClassicalFPP.SectionFive.coarseStage_zero_transport",
+    "ClassicalFPP.SectionFive.quaternionicCoarseZeroTransport",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.coordinateTransportLinear",
+    "ClassicalFPP.SectionFive.coordinateTransportLinear_colinear",
+    "ClassicalFPP.SectionFive.coordinateTransportLinear_projector",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.coarseZeroTransport_composite",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.normalizedEvaluation_compact_injective",
+    "ClassicalFPP.SectionFive.stagedEvaluation_colinear",
+    "ClassicalFPP.SectionFive.stagedEvaluation_projector",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.quaternionicChamber_transport_composite",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.quaternionicCoarseZeroTransport_evaluation",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.CompactEvaluationDetermines",
+    "ClassicalFPP.SectionFive.quaternionicCoarseZeroEvaluation_determines",
+    "ClassicalFPP.SectionFive.quaternionicChamberEvaluation_determines",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.compactEvaluation_intertwines_projectors",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.quaternionicChamber_positive_summands",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.quaternionicResidualSelectedFamily_of_chamberInjectivity",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.quaternionicChamber_detecting_injective",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.quaternionicResidualSelectedFamily",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.quaternionic_proposition53_first_level",
+)
+
+SUPPORTING["5.3"] += (
+    "ClassicalFPP.SectionFive.quaternionic_proposition53_deformation",
 )

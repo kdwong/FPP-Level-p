@@ -17,14 +17,14 @@ namespace ClassicalFPP.SectionFour
 
 private theorem linearMap_twistedTransport_apply
     {B g : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    {P : AlgebraicPair B g} (χ : PairCharacter P) {X Y X' Y' : PairModule P}
+    {P : PairCoordinates B g} (χ : PairCharacter P) {X Y X' Y' : GKModule P}
     (e : pairCharacterTwist χ X ≅ X') (f : pairCharacterTwist χ Y ≅ Y') (M : X ⟶ Y)
     (u : X.V) :
-    PairModule.linearMap (e.inv ≫ (OrdinaryInduction.characterTwistFunctor χ).map M ≫ f.hom)
-        (PairModule.linearMap e.hom u) = PairModule.linearMap f.hom (PairModule.linearMap M u) := by
-  let M' := (OrdinaryInduction.characterTwistFunctor χ).map M
-  change PairModule.linearMap (e.hom ≫ e.inv ≫ M' ≫ f.hom) u =
-    PairModule.linearMap (M' ≫ f.hom) u
+    GKModule.linearMap (e.inv ≫ (characterTwistFunctor χ).map M ≫ f.hom)
+        (GKModule.linearMap e.hom u) = GKModule.linearMap f.hom (GKModule.linearMap M u) := by
+  let M' := (characterTwistFunctor χ).map M
+  change GKModule.linearMap (e.hom ≫ e.inv ≫ M' ≫ f.hom) u =
+    GKModule.linearMap (M' ≫ f.hom) u
   rw [← Category.assoc e.hom e.inv, e.hom_inv_id, Category.id_comp] <;> rfl
 
 variable {n m R j b : ℕ}
@@ -50,7 +50,7 @@ variable (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxe
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : PairModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : GKModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
 
 local notation:max "T₀" t:arg v:arg => prescribedIntermediateLocalStandard e d hd he S s href Z false t v
 local notation:max "T₁" t:arg v:arg => prescribedIntermediateLocalStandard e d hd he S s href Z true t v
@@ -62,19 +62,19 @@ on the two local modules at the initial parameter. -/
 def prescribedIntermediateTwistedOperator (t : J → ℂ)
     (M : T₀ t 0 ⟶ T₁ t 0) (v : ℂ) : T₀ t v ⟶ T₁ t v :=
   (prescribedIntermediateLocalTwistIso e d hd he S s href Z false t v).inv ≫
-    (OrdinaryInduction.characterTwistFunctor (trivialLineMovingLeviCharacter E v)).map M ≫
+    (characterTwistFunctor (trivialLineMovingLeviCharacter E v)).map M ≫
     (prescribedIntermediateLocalTwistIso e d hd he S s href Z true t v).hom
 
 set_option maxHeartbeats 800000 in
 theorem prescribedIntermediateTwistedOperator_apply_shift (t : J → ℂ)
     (M : T₀ t 0 ⟶ T₁ t 0) (v : ℂ) (u : (T₀ t 0).V) :
-    PairModule.linearMap (prescribedIntermediateTwistedOperator e d hd he S s href Z t M v)
-        (F₀ t v u) = F₁ t v (PairModule.linearMap M u) := by
+    GKModule.linearMap (prescribedIntermediateTwistedOperator e d hd he S s href Z t M v)
+        (F₀ t v u) = F₁ t v (GKModule.linearMap M u) := by
   let e₀ := prescribedIntermediateLocalTwistIso e d hd he S s href Z false t v
   let e₁ := prescribedIntermediateLocalTwistIso e d hd he S s href Z true t v
-  have hSource : PairModule.linearMap e₀.hom u = F₀ t v u := rfl
-  have hTarget : PairModule.linearMap e₁.hom (PairModule.linearMap M u) =
-      F₁ t v (PairModule.linearMap M u) := rfl
+  have hSource : GKModule.linearMap e₀.hom u = F₀ t v u := rfl
+  have hTarget : GKModule.linearMap e₁.hom (GKModule.linearMap M u) =
+      F₁ t v (GKModule.linearMap M u) := rfl
   rw [← hSource, ← hTarget]
   exact linearMap_twistedTransport_apply (trivialLineMovingLeviCharacter E v) e₀ e₁ M u
 

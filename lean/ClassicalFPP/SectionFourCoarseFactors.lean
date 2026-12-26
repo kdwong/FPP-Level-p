@@ -26,7 +26,7 @@ variable (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (hc : signedContent 
   (C : BottomLayerCartan (originalNativeCompactWeightData n)
     (coarseContentParabolic n μ hμ hc))
   {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair n) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
   (I : BottomLayerInput C X) (h23 : Theorem23Statement (originalSymplecticCartanPair n))
 
 local notation "s" => signContentGrading (signedContent μ)
@@ -73,7 +73,7 @@ theorem coarseSelectedLevi_factors_exist
     (originalCoarseContentGrading_adapted n μ hμ) (Axes) _
     (contentLocalProductAxes_abs_disjoint s 1 zero_lt_one) C.realAdjoint (T)
     (pairCharacterTwist_irreducible χ (Z).inducing (Z).irreducible)
-    (pairCharacterTwist_hasFiniteMultiplicities χ (Z).inducing (Z).harishChandra.2) b hb
+    (pairCharacterTwist_hasFiniteMultiplicities χ (Z).inducing ((Z).inducing.admissible (Z).harishChandra)) b hb
 
 /-- The determinant twist takes the prescribed lowest compact type to a lowest type. -/
 theorem coarseSelectedLevi_twisted_lowest

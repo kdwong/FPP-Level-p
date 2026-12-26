@@ -9,12 +9,12 @@ noncomputable section
 open CategoryTheory WithConv ClassicalFPP.RationalComodule
 open scoped ComplexConjugate
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g} (X : PairModule.{u} P) (γ : PairConjugation P)
+  {P : PairCoordinates B g} (X : GKModule.{u} P) (γ : PairConjugation P)
   (hB : AlgebraicPointsSeparate B) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "D" => restrictedHermitianDual X γ hB hP
@@ -48,7 +48,7 @@ specified quotient if the two maps have the same kernel and its
 normalization on a generating compact isotypic space is Hermitian.
 Generation is required only modulo the quotient kernel. -/
 theorem exists_descendedForm_of_dualMap_of_lowest_normalization
-    {Y : PairModule.{u} P} (q : X ⟶ Y) (hq : Function.Surjective (linearMap q))
+    {Y : GKModule.{u} P} (q : X ⟶ Y) (hq : Function.Surjective (linearMap q))
     (f : X ⟶ D)
     (hf : ∀ x, linearMap f x = 0 ↔ linearMap q x = 0)
     {U : Type u} [AddCommGroup U] [Module ℂ U]
@@ -159,7 +159,7 @@ private theorem dualPairing_nondegenerate (hX : X.IsIrreducible)
       exact hw
   exact ⟨fun v hv ↦ hright v fun w ↦ hb.eq_iff.mp (hv w), hright⟩
 
-/-- A nonzero map from an irreducible algebraic pair module to its rational
+/-- A nonzero map from an irreducible algebraic joint module to its rational
 Hermitian dual yields a nondegenerate invariant Hermitian form. -/
 theorem exists_invariantHermitianForm_of_dualMap (hX : X.IsIrreducible) (f : X ⟶ D) (hf : f ≠ 0) :
     ∃ H : X.InvariantHermitianForm γ, H.toForm.Nondegenerate := by
@@ -167,7 +167,7 @@ theorem exists_invariantHermitianForm_of_dualMap (hX : X.IsIrreducible) (f : X �
   exact ⟨invariantHermitianFormOfFixedDualMap X γ hB hP k ht,
     dualPairing_nondegenerate X γ hB hP hX k hk ht⟩
 
-/-- An irreducible algebraic pair module is Hermitian if it is isomorphic to its
+/-- An irreducible algebraic joint module is Hermitian if it is isomorphic to its
 rational Hermitian dual. -/
 theorem exists_invariantHermitianForm_of_dualIso (hX : X.IsIrreducible) (i : X ≅ D) :
     ∃ H : X.InvariantHermitianForm γ, H.toForm.Nondegenerate := by
@@ -224,4 +224,4 @@ theorem exists_invariantHermitianForm_real_diagonal (f : X ⟶ D) :
   rw [hz]
   exact Complex.ofReal_re z.re
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

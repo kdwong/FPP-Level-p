@@ -7,7 +7,7 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory CategoryTheory.Limits TauCeti.Comodule ClassicalFPP.RationalComodule
-open ClassicalFPP.PairModule Langlands.RealCoveringGroups
+open ClassicalFPP.GKModule Langlands.RealCoveringGroups
 open scoped TensorProduct ComplexConjugate
 
 namespace ClassicalFPP.LieCochain
@@ -15,7 +15,7 @@ namespace ClassicalFPP.LieCochain
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -25,7 +25,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
   (hQ : Function.Surjective Q.inclusion) (γ : PairConjugation P)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  (T X : PairModule.{u} P)
+  (T X : GKModule.{u} P)
 
 local notation "RT" => relativePairProjectiveResolutionArbitrary H P Q hP hi hB hinc hder hQ T l hl h₁
 local notation "RX" => relativePairProjectiveResolutionArbitrary H P Q hP hi hB hinc hder hQ X l hl h₁
@@ -50,18 +50,18 @@ theorem relativeTensorHermitianCochainIso_augmentation (f : T ⟶ DX) :
   have hx := relativePairProjectiveResolutionArbitrary_π_generator_zero H P Q hP hi hB hinc hder
     hQ l hl h₁ X v x
   have hf : linearMap ((RT).π.f 0 ≫ f)
-      (compactLieInducedGenerator H (relativeExteriorPairModule H P Q hP hi hB hinc hder 0).action
+      (compactLieInducedGenerator H (relativeExteriorGKModule H P Q hP hi hB hinc hder 0).action
         (exteriorPower.ιMulti ℂ 0 (fun i ↦ H.toSubmodule.mkQ (γ.lie (v i)))) ⊗ₜ[ℂ] t) =
         linearMap f t := congrArg (linearMap f) ht
   have hx' : linearMap ((RX).π.f 0 ≫ tr f)
-      (compactLieInducedGenerator H (relativeExteriorPairModule H P Q hP hi hB hinc hder 0).action
+      (compactLieInducedGenerator H (relativeExteriorGKModule H P Q hP hi hB hinc hder 0).action
         (exteriorPower.ιMulti ℂ 0 (fun i ↦ H.toSubmodule.mkQ (v i))) ⊗ₜ[ℂ] x) =
         linearMap (tr f) x := congrArg (linearMap (tr f)) hx
   exact h.trans ((congrArg (fun z ↦ conj (restrictedHermitianEvaluation X γ hB hP z x)) hf).trans
     ((restrictedHermitianTranspose_evaluation γ hB hP f x t).symm.trans
       (congrArg (fun z ↦ restrictedHermitianEvaluation T γ hB hP z t) hx').symm))
 
-variable [HasExt.{u} (PairModule.{u} P)]
+variable [HasExt.{u} (GKModule.{u} P)]
 
 local notation "K" => relativePairComplex H P Q hP hi hB hinc hder
 local notation "MT" => ChainComplex.linearYonedaObj (Functor.obj

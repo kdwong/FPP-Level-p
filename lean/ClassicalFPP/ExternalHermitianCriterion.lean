@@ -7,12 +7,12 @@ noncomputable section
 open LieAlgebra
 open scoped TensorProduct
 
-namespace ClassicalFPP.HCModule
+namespace ClassicalFPP.HarishChandraAction
 
 variable {A₀ g₀ V : Type*} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [AddCommGroup V] [Module ℂ V] {P : CartanPair A₀ g₀} (X : HCModule P V)
+  [AddCommGroup V] [Module ℂ V] {P : CartanPair A₀ g₀} (X : HarishChandraAction P V)
 
 /-- Hermiticity means existence of a nondegenerate invariant Hermitian form. -/
 def IsHermitian : Prop :=
@@ -34,8 +34,8 @@ defined by the action of the center of the enveloping algebra.
 Reference: Davis--Mason-Brown, Lemma 2.4, arXiv:2411.01372. -/
 def HermitianCriterionStatement (P : CartanPair A₀ g₀) : Prop :=
   ∀ (W : Type*) [AddCommGroup W] [Module ℂ W]
-    (M : HCModule P W) (C : PositiveCartan (ℂ ⊗[ℝ] g₀)),
+    (M : HarishChandraAction P W) (C : PositiveCartan (ℂ ⊗[ℝ] g₀)),
     M.IsIrreducible → C.HasRealInfinitesimalCharacter M.lieAction →
       (M.IsIsomorphicToCartanTwist ↔ M.IsHermitian)
 
-end ClassicalFPP.HCModule
+end ClassicalFPP.HarishChandraAction

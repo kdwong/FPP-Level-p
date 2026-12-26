@@ -139,7 +139,7 @@ theorem compactLeviOppositeContraction_apply
 /-- In the opposite-first order, the actual contraction recovers the inducing
 coefficient form with the tested determinant vector in the first Hermitian argument. -/
 theorem compactLeviOppositeContraction_coefficient (hP : P.AdjointDefinedOverReal)
-    (Z : PairModule.{u} Q.leviPair) (b : Z.InvariantHermitianForm (Q.leviPairConjugation hP))
+    (Z : GKModule.{u} Q.leviPair) (b : Z.InvariantHermitianForm (Q.leviPairConjugation hP))
     (x : ⋀[ℂ]^Q.degree (N)) (y : Fin Q.degree → N) (v w : Z.V) :
     LieCochain.determinantChainContraction (Q.degree + Q.degree) Q.degree Q.degree
         (exteriorPower.map Q.degree (jN) x ⊗ₜ[ℂ]

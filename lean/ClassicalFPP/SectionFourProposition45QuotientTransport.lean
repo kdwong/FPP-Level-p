@@ -12,15 +12,15 @@ namespace ClassicalFPP.SectionFour
 preserves any conclusion established for the transported surjection. -/
 theorem prescribedQuotient_transport {A g : Type}
     [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    {P : AlgebraicPair A g} {S T Y : PairModule.{0} P}
-    (e : S ≅ T) (q : S ⟶ Y) (hq : Function.Surjective (PairModule.linearMap q))
+    {P : PairCoordinates A g} {S T Y : GKModule.{0} P}
+    (e : S ≅ T) (q : S ⟶ Y) (hq : Function.Surjective (GKModule.linearMap q))
     (F : (T ⟶ Y) → Prop)
-    (hF : ∀ u, Function.Surjective (PairModule.linearMap u) → F u) :
+    (hF : ∀ u, Function.Surjective (GKModule.linearMap u) → F u) :
     ∃ u : T ⟶ Y, (∃ e' : S ≅ T, e'.hom ≫ u = q) ∧
-      Function.Surjective (PairModule.linearMap u) ∧ F u := by
+      Function.Surjective (GKModule.linearMap u) ∧ F u := by
   let u := e.inv ≫ q
-  have hu : Function.Surjective (PairModule.linearMap u) :=
-    hq.comp (PairModule.surjective_of_epi e.inv)
+  have hu : Function.Surjective (GKModule.linearMap u) :=
+    hq.comp (GKModule.surjective_of_epi e.inv)
   exact ⟨u, ⟨e, e.hom_inv_id_assoc q⟩, hu, hF u hu⟩
 
 end ClassicalFPP.SectionFour

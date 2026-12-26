@@ -18,7 +18,7 @@ lean:
   modules:
   - ClassicalFPP.CompactFullProjectivity
   declarations:
-  - ClassicalFPP.PairModule.projective_of_full_compact_of_integral
+  - ClassicalFPP.GKModule.projective_of_full_compact_of_integral
   - ClassicalFPP.RationalInduction.pairInduced_projective_of_integral
 verification:
   statement: accepted

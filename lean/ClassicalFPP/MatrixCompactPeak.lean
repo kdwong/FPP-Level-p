@@ -1,6 +1,6 @@
 import ClassicalFPP.TypeAOrthogonalAllCharts
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactFaithfulPeak
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactHaarMeasure
+import ClassicalFPP.RetainedCompactFaithfulPeak
+import ClassicalFPP.RetainedCompactHaarMeasure
 import Mathlib.LinearAlgebra.Matrix.ToLin
 
 noncomputable section

@@ -57,14 +57,14 @@ def centralSignRayLines (ν : Module.Dual ℂ (G).splitSpace) (h : ℝ) : Finset
 /-- Ordinary induction for the actual fixed parabolic and fibre, with
 the common real increment on the moving lines. -/
 def centralSignOrdinaryRay
-    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) (Z : PairModule.{0} J.leviPair)
-    (ν : Module.Dual ℂ (G).splitSpace) (h : ℝ) (v : ℝ) : PairModule.{0} (P).algebraicPair :=
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) (Z : GKModule.{0} J.leviPair)
+    (ν : Module.Dual ℂ (G).splitSpace) (h : ℝ) (v : ℝ) : GKModule.{0} (P).pairCoordinates :=
   J.data.ordinaryFrom Z
     (ν + (v : ℂ) • centralMovingLineDirection hs hp η hη hlen hform
       (centralSignRayLines hs hp η hη hlen hform ν h))
 
 @[simp] theorem centralSignOrdinaryRay_zero
-    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) (Z : PairModule.{0} J.leviPair)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) (Z : GKModule.{0} J.leviPair)
     (ν : Module.Dual ℂ (G).splitSpace) (h : ℝ) :
     centralSignOrdinaryRay hs hp η hη hlen hform J Z ν h 0 = J.data.ordinaryFrom Z ν := by
   simp [centralSignOrdinaryRay]
@@ -72,8 +72,8 @@ def centralSignOrdinaryRay
 /-- The ordinary induced partner at the opposite real parameter, in the
 same parabolic realization as the normalized invariant pairing. -/
 def centralSignOppositeOrdinaryRay
-    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) (Z : PairModule.{0} J.leviPair)
-    (ν : Module.Dual ℂ (G).splitSpace) (h v : ℝ) : PairModule.{0} (P).algebraicPair :=
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) (Z : GKModule.{0} J.leviPair)
+    (ν : Module.Dual ℂ (G).splitSpace) (h v : ℝ) : GKModule.{0} (P).pairCoordinates :=
   J.data.ordinaryFrom Z
     (-(ν + (v : ℂ) • centralMovingLineDirection hs hp η hη hlen hform
       (centralSignRayLines hs hp η hη hlen hform ν h)))
@@ -81,7 +81,7 @@ def centralSignOppositeOrdinaryRay
 /-- Source and target of the algebraic long operator after transport to
 the ordinary realization of the opposite-parameter partner. -/
 abbrev CentralSignLongIntertwiner
-    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) (Z : PairModule.{0} J.leviPair)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) (Z : GKModule.{0} J.leviPair)
     (ν : Module.Dual ℂ (G).splitSpace) (h v : ℝ) :=
   centralSignOrdinaryRay hs hp η hη hlen hform J Z ν h v ⟶
     centralSignOppositeOrdinaryRay hs hp η hη hlen hform J Z ν h v
@@ -188,7 +188,7 @@ def zeroSignRayLines (ν : Module.Dual ℂ (Fin r → ℂ)) (h : ℝ) : Finset (
 
 def zeroSignOrdinaryRay (S : Set.powersetCard (Fin r) j)
     (ν : Module.Dual ℂ (Fin r → ℂ)) (h : ℝ) (v : ℝ) :
-    PairModule.{0} (originalSymplecticCartanPair r).algebraicPair :=
+    GKModule.{0} (originalSymplecticCartanPair r).pairCoordinates :=
   (originalZeroFinePrincipalData r).principal (centralSubsetSignModule S.val)
     (ν + (v : ℂ) • zeroMovingLineDirection (zeroSignRayLines ν h))
 
@@ -202,7 +202,7 @@ def zeroSignOrdinaryRay (S : Set.powersetCard (Fin r) j)
 discrete planes. -/
 def zeroSignOppositeOrdinaryRay (S : Set.powersetCard (Fin r) j)
     (ν : Module.Dual ℂ (Fin r → ℂ)) (h v : ℝ) :
-    PairModule.{0} (originalSymplecticCartanPair r).algebraicPair :=
+    GKModule.{0} (originalSymplecticCartanPair r).pairCoordinates :=
   (originalZeroFinePrincipalData r).principal (centralSubsetSignModule S.val)
     (-(ν + (v : ℂ) • zeroMovingLineDirection (zeroSignRayLines ν h)))
 
@@ -362,24 +362,6 @@ theorem zeroPrincipal_signed_order_refines
     have hs : i < j := lt_of_not_ge (fun h ↦ (not_lt_of_ge (hν.1 h)) (neg_lt_neg_iff.mp hij))
     change -((r : ℝ) - (i.val : ℝ)) < -((r : ℝ) - (j.val : ℝ))
     exact neg_lt_neg (sub_lt_sub_left (by exact_mod_cast hs) _)
-
-/-- The original minimal flag has no repeated signed diagonal entries. -/
-theorem zeroPrincipalSplitGrading_signed_injective :
-    Function.Injective (OrdinaryInduction.splitDiagonalWeights (R := ℝ) (zeroPrincipalSplitGrading r)) := by
-  intro i j h
-  rcases i with i | i <;> rcases j with j | j
-  · change (r : ℝ) - i.val = (r : ℝ) - j.val at h
-    exact congrArg Sum.inl (Fin.ext (by exact_mod_cast (show (i.val : ℝ) = j.val by linarith)))
-  · change (r : ℝ) - i.val = -((r : ℝ) - j.val) at h
-    have hi : (i.val : ℝ) < r := by exact_mod_cast i.isLt
-    have hj : (j.val : ℝ) < r := by exact_mod_cast j.isLt
-    linarith
-  · change -((r : ℝ) - i.val) = (r : ℝ) - j.val at h
-    have hi : (i.val : ℝ) < r := by exact_mod_cast i.isLt
-    have hj : (j.val : ℝ) < r := by exact_mod_cast j.isLt
-    linarith
-  · change -((r : ℝ) - i.val) = -((r : ℝ) - j.val) at h
-    exact congrArg Sum.inr (Fin.ext (by exact_mod_cast (show (i.val : ℝ) = j.val by linarith)))
 
 /-- The original minimal symplectic parabolic refines the flag of a
 dominant ordinary parameter, including at its zero and equality walls. -/

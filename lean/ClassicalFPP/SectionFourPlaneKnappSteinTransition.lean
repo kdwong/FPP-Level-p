@@ -43,7 +43,7 @@ axiom exists_planeKnappStein_normalized_on_lowest
     letI : LieModule ℂ planeLie planeDiscreteCarrier :=
       LieModule.compLieHom planeDiscreteCarrier (planeDiscreteLieAction k)
     let ρ := planeDiscreteCompactAction k (by omega : 0 < k)
-    let h := planeDiscreteUntwistedHarishChandra k (by omega : 0 < k)
+    let h := planeDiscreteUntwistedCompactCompatibility k (by omega : 0 < k)
     let W := planeVkWitness k
     letI : AddCommGroup W.constituent.toSubmodule :=
       { (Submodule.addCommGroup W.constituent.toSubmodule) with
@@ -71,11 +71,11 @@ axiom exists_planeKnappStein_normalized_on_lowest
           (∀ Y, A.comp
             (planeNormalizedMatrixAction ρₘ
               (planeUntwistedAction (D := planeDiscreteCarrier))
-              (planeSignedFibre_harishChandra ρ
+              (planeSignedFibre_compactCompatibility ρ
                 (planeUntwistedAction (D := planeDiscreteCarrier)) m h) x t Y) =
             (planeOppositeNormalizedMatrixAction ρₘ
               (planeUntwistedAction (D := planeDiscreteCarrier))
-              (planeSignedFibre_harishChandra ρ
+              (planeSignedFibre_compactCompatibility ρ
                 (planeUntwistedAction (D := planeDiscreteCarrier)) m h) x t Y).comp A) ∧
           A.comp T.toLinearMap = T.toLinearMap ∧
           A.comp j.toLinearMap = a (x - t) • j.toLinearMap

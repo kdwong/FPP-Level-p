@@ -16,16 +16,16 @@ universe u
 
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
   {C : UnitaryMatrixCoordinates F} {d : UnitaryBlockDatum p q}
   {B D : Type u} [CommRing B] [HopfAlgebra ℂ B] [CommRing D] [HopfAlgebra ℂ D]
 
 private theorem normalizedInflation_of_iso (Q : C.BlockInductionCoordinates d B D)
-    {Z Z' : PairModule.{u} Q.leviPair} {W : PairModule.{u} Q.parabolicPair}
+    {Z Z' : GKModule.{u} Q.leviPair} {W : GKModule.{u} Q.parabolicPair}
     (E : Z ≅ Z') (hW : Q.IsNormalizedInflation Z' W) : Q.IsNormalizedInflation Z W := by
   obtain ⟨e, ha, hc⟩ := hW
-  let f : Z.V ≃ₗ[ℂ] Z'.V := (PairModule.forgetLinear.mapIso E).toLinearEquiv
-  have hf : Z.Intertwines Z' f.toLinearMap := PairModule.morphism_intertwines E.hom
+  let f : Z.V ≃ₗ[ℂ] Z'.V := (GKModule.forgetLinear.mapIso E).toLinearEquiv
+  have hf : Z.Intertwines Z' f.toLinearMap := GKModule.morphism_intertwines E.hom
   refine ⟨f.trans e, ?_, ?_⟩
   · intro X v
     change W.action X (e (f v)) = e (f (Z.action (Q.projection X) v +
@@ -41,7 +41,7 @@ private theorem normalizedInflation_of_iso (Q : C.BlockInductionCoordinates d B 
       ← LinearMap.comp_assoc, ← TensorProduct.map_comp, LinearMap.comp_id]
 
 private theorem normalizedInflation_same_iso (Q : C.BlockInductionCoordinates d B D)
-    {Z : PairModule.{u} Q.leviPair} {W W' : PairModule.{u} Q.parabolicPair}
+    {Z : GKModule.{u} Q.leviPair} {W W' : GKModule.{u} Q.parabolicPair}
     (hW : Q.IsNormalizedInflation Z W) (hW' : Q.IsNormalizedInflation Z W') :
     Nonempty (W ≅ W') := by
   obtain ⟨e, he, ce⟩ := hW
@@ -49,7 +49,7 @@ private theorem normalizedInflation_same_iso (Q : C.BlockInductionCoordinates d 
   let E := e.symm.trans e'
   have hE (v : Z.V) : E (e v) = e' v := by simp [E]
   have hEL : E.toLinearMap.comp e.toLinearMap = e'.toLinearMap := LinearMap.ext hE
-  refine ⟨PairModule.isoOfLinearEquiv E ⟨?_, ?_⟩⟩
+  refine ⟨GKModule.isoOfLinearEquiv E ⟨?_, ?_⟩⟩
   · intro Y w
     obtain ⟨v, rfl⟩ := e.surjective w
     change E (W.action Y (e v)) = W'.action Y (E (e v))
@@ -67,16 +67,16 @@ private theorem normalizedInflation_same_iso (Q : C.BlockInductionCoordinates d 
 isomorphism class of its full inducing module. -/
 theorem unitaryCohomologicalInduction_nonempty_iso
     (Q : C.BlockInductionCoordinates d B D) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    {Z Z' : PairModule.{u} Q.leviPair} {Y Y' : PairModule.{u} P}
+    {Z Z' : GKModule.{u} Q.leviPair} {Y Y' : GKModule.{u} P}
     (E : Z ≅ Z') (hY : Q.IsCohomologicallyInduced Z Y)
     (hY' : Q.IsCohomologicallyInduced Z' Y') : Nonempty (Y ≅ Y') := by
   obtain ⟨W, M, hW, hM, hy⟩ := hY
   obtain ⟨W', M', hW', hM', hy'⟩ := hY'
   obtain ⟨H⟩ := normalizedInflation_same_iso Q hW (normalizedInflation_of_iso Q E hW')
-  obtain ⟨K⟩ := PairModule.IsCoinduced.nonempty_iso hM hM' H
-  obtain ⟨e, he⟩ := PairModule.equiv_of_isDerivedZuckerman_of_iso.{u, 0}
+  obtain ⟨K⟩ := GKModule.IsCoinduced.nonempty_iso hM hM' H
+  obtain ⟨e, he⟩ := GKModule.equiv_of_isDerivedZuckerman_of_iso.{u, 0}
     hP Q.restriction.toCoalgHom.toLinearMap K hy hy'
-  exact ⟨PairModule.isoOfLinearEquiv e he⟩
+  exact ⟨GKModule.isoOfLinearEquiv e he⟩
 
 /-- The independently specified complete translated induction is the
 determinant twist of the original normalized induction. The proof uses
@@ -88,7 +88,7 @@ theorem unitaryTranslatedCohomologicalInduction_nonempty_iso
     (htrace : ∀ x, χ.differential x = (n : ℂ) * (C.lie x).trace)
     (hpoint : ∀ k : (ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ,
       k (χ.value : ℂ ⊗[ℝ] A₀) = (C.compactCoordinateMatrix.map k).det ^ n)
-    (Z Z' : PairModule.{u} Q.leviPair) (Y Y' : PairModule.{u} P)
+    (Z Z' : GKModule.{u} Q.leviPair) (Y Y' : GKModule.{u} P)
     (hZ : Q.IsPrincipalSeries Z)
     (hZ' : (translateUnitaryInductionCoordinates Q (n : ℤ)).IsPrincipalSeries Z')
     (hY : Q.IsCohomologicallyInduced Z Y)
@@ -111,16 +111,16 @@ theorem unitaryTranslatedConstituent_nonempty_iso
     (htrace : ∀ x, χ.differential x = (n : ℂ) * (C.lie x).trace)
     (hpoint : ∀ k : (ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ,
       k (χ.value : ℂ ⊗[ℝ] A₀) = (C.compactCoordinateMatrix.map k).det ^ n)
-    (Z Z' : PairModule.{u} Q.leviPair) (Y Y' X X' : PairModule.{u} P)
+    (Z Z' : GKModule.{u} Q.leviPair) (Y Y' X X' : GKModule.{u} P)
     (hZ : Q.IsPrincipalSeries Z)
     (hZ' : (translateUnitaryInductionCoordinates Q (n : ℤ)).IsPrincipalSeries Z')
     (hY : Q.IsCohomologicallyInduced Z Y)
     (hY' : (translateUnitaryInductionCoordinates Q (n : ℤ)).IsCohomologicallyInduced Z' Y')
     (τ : LeviCompactType (ℂ ⊗[ℝ] A₀))
-    (hX : X.IsIrreducible) (hsub : SectionThree.IsPairSubquotient X Y)
+    (hX : X.IsIrreducible) (hsub : GKModule.IsSubquotient X Y)
     (hτ : τ.Occurs X.coaction)
-    (hunique : ∀ T : PairModule.{u} P, T.IsIrreducible →
-      SectionThree.IsPairSubquotient T Y' →
+    (hunique : ∀ T : GKModule.{u} P, T.IsIrreducible →
+      GKModule.IsSubquotient T Y' →
       (characterTwistLeviType χ.value τ).Occurs T.coaction → Nonempty (X' ≅ T)) :
     Nonempty (X' ≅ pairCharacterTwist χ X) := by
   obtain ⟨E⟩ := unitaryTranslatedCohomologicalInduction_nonempty_iso Q hd hD hP
@@ -128,19 +128,19 @@ theorem unitaryTranslatedConstituent_nonempty_iso
   obtain ⟨N, i, q, hi, hq⟩ := hsub
   let Nχ := pairCharacterTwist χ N
   let Xχ := pairCharacterTwist χ X
-  let il : N.V →ₗ[ℂ] Y.V := PairModule.linearMap i
-  let ql : N.V →ₗ[ℂ] X.V := PairModule.linearMap q
+  let il : N.V →ₗ[ℂ] Y.V := GKModule.linearMap i
+  let ql : N.V →ₗ[ℂ] X.V := GKModule.linearMap q
   let iχ : Nχ ⟶ pairCharacterTwist χ Y :=
-    PairModule.ofMap (X := Nχ) (Y := pairCharacterTwist χ Y) il
+    GKModule.ofMap (X := Nχ) (Y := pairCharacterTwist χ Y) il
       ((pairCharacterTwist_intertwines_iff χ N Y il).mpr
-        (PairModule.morphism_intertwines i))
+        (GKModule.morphism_intertwines i))
   let qχ : Nχ ⟶ Xχ :=
-    PairModule.ofMap (X := Nχ) (Y := Xχ) ql
+    GKModule.ofMap (X := Nχ) (Y := Xχ) ql
       ((pairCharacterTwist_intertwines_iff χ N X ql).mpr
-        (PairModule.morphism_intertwines q))
-  have hE : Function.Injective (PairModule.linearMap E.inv) :=
-    (PairModule.forgetLinear.mapIso E.symm).toLinearEquiv.injective
-  have hsubχ : SectionThree.IsPairSubquotient Xχ Y' :=
+        (GKModule.morphism_intertwines q))
+  have hE : Function.Injective (GKModule.linearMap E.inv) :=
+    (GKModule.forgetLinear.mapIso E.symm).toLinearEquiv.injective
+  have hsubχ : GKModule.IsSubquotient Xχ Y' :=
     ⟨Nχ, iχ ≫ E.inv, qχ, hE.comp hi, hq⟩
   have hτχ : (characterTwistLeviType χ.value τ).Occurs Xχ.coaction :=
     (characterTwistLeviType_occurs_iff χ.value τ X.coaction).mpr hτ

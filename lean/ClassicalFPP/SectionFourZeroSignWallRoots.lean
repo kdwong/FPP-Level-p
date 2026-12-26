@@ -30,10 +30,10 @@ action after evaluation is scalar, with the normalized differential. -/
 private theorem normalizedEvaluation_kernel
     {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [LieRing l] [LieAlgebra ℂ l] {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+    [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule.{0} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
     (Y : N.parabolicData.parabolic) (y : g) (hy : y = Y.val)
     (hY : N.parabolicData.projection Y = 0) (t : ℂ)
     (ht : N.halfDensity.differential Y + χ.differential Y = t) :
@@ -187,13 +187,13 @@ namespace ZeroSignWallAux
 theorem wallRoot_nonzero_weight (b : Fin n → ℝ) {q p i j : Idx}
     (h : symplecticMatrixRootVector q p i j ≠ 0) :
     w b i - w b j = w b q - w b p := by
-  have hw : w b = symplecticDiagonalCoordinate b := by
+  have hw : w b = Langlands.signedDiagonalCoordinate b := by
     funext a
-    cases a <;> simp [OrdinaryInduction.splitDiagonalWeights, symplecticDiagonalCoordinate]
+    cases a <;> simp [OrdinaryInduction.splitDiagonalWeights, Langlands.signedDiagonalCoordinate]
   rw [hw]
   have he := congrArg (fun X : Matrix Idx Idx ℝ ↦ X i j)
     (lie_symplecticMatrixRootVector b q p)
-  simp only [symplectic_diagonal_bracket_entry, Matrix.smul_apply, smul_eq_mul] at he
+  simp only [Langlands.diagonal_lie_apply, Matrix.smul_apply, smul_eq_mul] at he
   exact mul_right_cancel₀ h he
 
 def wallRealRootVector (q p : Idx) : LieAlgebra.Symplectic.sp (Fin n) ℝ :=
@@ -711,7 +711,7 @@ theorem zeroSignFlagStageInner_upperTriangular_evaluation {p q : Idx}
     (hs : ∀ u v : Idx, u ≠ v → w c u = w c v →
       ∀ k : Fin n, (k = Sum.elim id id p ∨ k = Sum.elim id id q) ↔
         (k = Sum.elim id id u ∨ k = Sum.elim id id v))
-    (ν : Module.Dual ℂ (Fin n → ℂ)) (Z : PairModule.{0} T)
+    (ν : Module.Dual ℂ (Fin n → ℂ)) (Z : GKModule.{0} T)
     (hne : p ≠ q) (Y : LieAlgebra.SpecialLinear.sl (Fin 2) ℂ) (hY : Y.val 1 0 = 0) :
     let ξ := zeroSignFlagStageInnerCharacter a c f hf ha ν
     let hQ := zeroPrincipalStage_levi_preservesBracket c

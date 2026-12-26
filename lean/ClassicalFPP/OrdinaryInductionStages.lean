@@ -22,12 +22,12 @@ universe u
 variable {A B C g h l : Type u}
   [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B] [CommRing C] [HopfAlgebra ℂ C]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h] [LieRing l] [LieAlgebra ℂ l]
-  {P : AlgebraicPair A g} {Q : AlgebraicPair C h} {L : AlgebraicPair B l}
+  {P : PairCoordinates A g} {Q : PairCoordinates C h} {L : PairCoordinates B l}
   (O : NormalizedData P Q) (M : NormalizedData Q L)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (χ : PairCharacter O.parabolicData.parabolicPair)
-  (ξ : PairCharacter M.parabolicData.parabolicPair) (Z : PairModule.{u} L)
+  (ξ : PairCharacter M.parabolicData.parabolicPair) (Z : GKModule.{u} L)
 
 local notation "T" => (M.parameterFunctor ξ hQ).obj Z
 local notation "S" => (O.parameterFunctor χ hP).obj (T)
@@ -135,40 +135,40 @@ theorem outerEvaluation_transport_eq
     (χ₀ : PairCharacter O.parabolicData.parabolicPair)
     (hχ₀ : (χ₀.value : C) = 1) (hχ : (χ.value : C) = 1)
     (hM : (pM).toSubmodule ⊔ Q.inclusion.range.toSubmodule = ⊤)
-    {X₀ X : PairModule.{u} P}
+    {X₀ X : GKModule.{u} P}
     (E₀ : X₀ ≅ (O.parameterFunctor χ₀ hP).obj (T)) (E : X ≅ S)
     (d₀ : X₀.V →ₗ[ℂ] Z.V) (d : X.V →ₗ[ℂ] Z.V)
-    (he₀ : (e₁).comp ((O.parameterEvaluation hP χ₀ (T)).comp (PairModule.linearMap E₀.hom)) = d₀)
-    (he : (e₁).comp ((e₂).comp (PairModule.linearMap E.hom)) = d) :
+    (he₀ : (e₁).comp ((O.parameterEvaluation hP χ₀ (T)).comp (GKModule.linearMap E₀.hom)) = d₀)
+    (he : (e₁).comp ((e₂).comp (GKModule.linearMap E.hom)) = d) :
     letI := X₀.coaction
     letI := X.coaction
     ∀ j : Hom ℂ A X₀.V X.V, (∀ x, d (j x) = d₀ x) →
-      ∀ x, (e₂) (PairModule.linearMap E.hom (j x)) =
-        O.parameterEvaluation hP χ₀ (T) (PairModule.linearMap E₀.hom x) := by
+      ∀ x, (e₂) (GKModule.linearMap E.hom (j x)) =
+        O.parameterEvaluation hP χ₀ (T) (GKModule.linearMap E₀.hom x) := by
   intro j hj x
   letI := X₀.coaction
   letI := X.coaction
   let S₁ := (O.parameterFunctor χ₀ hP).obj (T)
   letI := S₁.coaction
   letI := (S).coaction
-  let i : Hom ℂ A S₁.V X₀.V := PairModule.toComoduleHom (PairModule.morphism_intertwines E₀.inv)
-  let o : Hom ℂ A X.V (S).V := PairModule.toComoduleHom (PairModule.morphism_intertwines E.hom)
+  let i : Hom ℂ A S₁.V X₀.V := GKModule.toComoduleHom (GKModule.morphism_intertwines E₀.inv)
+  let o : Hom ℂ A X.V (S).V := GKModule.toComoduleHom (GKModule.morphism_intertwines E.hom)
   let J : Hom ℂ A S₁.V (S).V := o.comp (j.comp i)
   have hi (u : ((O.parameterFunctor χ₀ hP).obj (T)).V) :
-      PairModule.linearMap E₀.hom (i u) = u :=
-    LinearMap.congr_fun (congrArg PairModule.linearMap E₀.inv_hom_id) u
+      GKModule.linearMap E₀.hom (i u) = u :=
+    LinearMap.congr_fun (congrArg GKModule.linearMap E₀.inv_hom_id) u
   have hJ := O.outerEvaluation_eq_of_composite M hP hQ χ ξ Z χ₀ hχ₀ hχ hM J (fun u ↦ by
-    change (e₁) ((e₂) (PairModule.linearMap E.hom (j (i u)))) = _
+    change (e₁) ((e₂) (GKModule.linearMap E.hom (j (i u)))) = _
     calc
       _ = d (j (i u)) := LinearMap.congr_fun he _
       _ = d₀ (i u) := hj _
-      _ = (e₁) (O.parameterEvaluation hP χ₀ (T) (PairModule.linearMap E₀.hom (i u))) :=
+      _ = (e₁) (O.parameterEvaluation hP χ₀ (T) (GKModule.linearMap E₀.hom (i u))) :=
         (LinearMap.congr_fun he₀ _).symm
       _ = _ := by rw [hi])
-  have h := hJ (PairModule.linearMap E₀.hom x)
-  change (e₂) (PairModule.linearMap E.hom (j (PairModule.linearMap E₀.inv (PairModule.linearMap E₀.hom x)))) = _ at h
-  have hx : PairModule.linearMap E₀.inv (PairModule.linearMap E₀.hom x) = x :=
-    LinearMap.congr_fun (congrArg PairModule.linearMap E₀.hom_inv_id) x
+  have h := hJ (GKModule.linearMap E₀.hom x)
+  change (e₂) (GKModule.linearMap E.hom (j (GKModule.linearMap E₀.inv (GKModule.linearMap E₀.hom x)))) = _ at h
+  have hx : GKModule.linearMap E₀.inv (GKModule.linearMap E₀.hom x) = x :=
+    LinearMap.congr_fun (congrArg GKModule.linearMap E₀.hom_inv_id) x
   rwa [hx] at h
 
 set_option maxHeartbeats 2200000 in
@@ -196,11 +196,11 @@ theorem exists_stagesIso_preserving_evaluation
     (hν : (ν.value : B) = 1) (hξ : (ξ.value : B) = 1) (hχ : (χ.value : C) = 1)
     (hO : (pO).toSubmodule ⊔ P.inclusion.range.toSubmodule = ⊤)
     (hM : (pM).toSubmodule ⊔ Q.inclusion.range.toSubmodule = ⊤) :
-    ∃ E : S₀ ≅ S, ((e₁).comp (e₂)).comp (PairModule.linearMap E.hom) = e₀ := by
+    ∃ E : S₀ ≅ S, ((e₁).comp (e₂)).comp (GKModule.linearMap E.hom) = e₀ := by
   let j := (pO).incl.comp sectionO
   let r := O.parabolicData.compact
-  let V := PairModule.restrictCompact r S₀
-  let V₁ := (PairModule.restrictLieFunctor j hj hja).obj V
+  let V := GKModule.restrictCompact r S₀
+  let V₁ := (GKModule.restrictLieFunctor j hj hja).obj V
   have hbc (w : pM) : b (c w) = w := by
     apply Subtype.ext
     have h := DFunLike.congr_fun hb (c w)
@@ -292,7 +292,7 @@ theorem exists_stagesIso_preserving_evaluation
       _ = F (m (D.radicalEmbedding y ⊗ₜ[ℂ] x)) :=
         congrArg (fun z : (S₀).V ↦ F z) (hmApply y x).symm
       _ = 0 := he
-  have hOuter : PairModule.IntertwinesRestriction (pO).incl (rO) S₀
+  have hOuter : GKModule.IntertwinesRestriction (pO).incl (rO) S₀
       (pairCharacterTwist χ (O.inflationFunctor.obj (T))) F := by
     refine ⟨?_, ?_⟩
     · intro u x
@@ -339,7 +339,7 @@ theorem exists_stagesIso_preserving_evaluation
     LinearMap.ext fun x ↦
       (congrArg (fun z : (T).V ↦ (e₁) z) (LinearMap.congr_fun hfe x)).trans
         (LinearMap.congr_fun hFe x)
-  have hDirect : PairModule.IntertwinesRestriction (pN).incl (rN) S
+  have hDirect : GKModule.IntertwinesRestriction (pN).incl (rN) S
       (pairCharacterTwist ν (N.inflationFunctor.obj Z)) ev := by
     refine ⟨?_, ?_⟩
     · intro w x
@@ -375,8 +375,8 @@ theorem exists_stagesIso_preserving_evaluation
   have h₀ : f'.comp f = LinearMap.id := by
     obtain ⟨_, _, unique⟩ := N.parameterEvaluation_existsUnique_lift hP ν Z S₀ e₀
       (N.parameterEvaluation_intertwinesRestriction hP ν Z)
-    refine (unique _ ⟨PairModule.intertwines_comp hf' hf, ?_⟩).trans
-      (unique _ ⟨PairModule.intertwines_id S₀, LinearMap.comp_id _⟩).symm
+    refine (unique _ ⟨GKModule.intertwines_comp hf' hf, ?_⟩).trans
+      (unique _ ⟨GKModule.intertwines_id S₀, LinearMap.comp_id _⟩).symm
     apply LinearMap.ext
     intro x
     exact (LinearMap.congr_fun hfe'₂ (f x)).trans (LinearMap.congr_fun hfe' x)
@@ -385,7 +385,7 @@ theorem exists_stagesIso_preserving_evaluation
       LinearMap.ext fun x ↦ (LinearMap.congr_fun hfe' (f' x)).trans (LinearMap.congr_fun hfe'₂ x)
     letI := (S).coaction
     let j : Hom ℂ A (S).V (S).V :=
-      PairModule.toComoduleHom (PairModule.intertwines_comp hf hf')
+      GKModule.toComoduleHom (GKModule.intertwines_comp hf hf')
     have hj := O.outerEvaluation_eq_of_composite M hP hQ χ ξ Z χ hχ hχ hM j
       (fun x ↦ LinearMap.congr_fun hEval x)
     let d := j + (-1 : ℂ) • Hom.id ℂ A (S).V
@@ -400,7 +400,7 @@ theorem exists_stagesIso_preserving_evaluation
     exact sub_eq_zero.mp hx
   let E : (S₀).V ≃ₗ[ℂ] (S).V :=
     LinearEquiv.ofLinearMap (re₁₂ := RingHomInvPair.ids) (re₂₁ := RingHomInvPair.ids) f f' h₁ h₀
-  refine ⟨PairModule.isoOfLinearEquiv E hf, ?_⟩
+  refine ⟨GKModule.isoOfLinearEquiv E hf, ?_⟩
   change ev.comp f = e₀
   exact hfe'
 

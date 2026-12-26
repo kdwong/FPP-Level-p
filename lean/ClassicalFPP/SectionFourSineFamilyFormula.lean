@@ -150,7 +150,7 @@ private theorem normalized_even_moments {s : ℝ} (hs : 0 < s) :
   have hp := realSineKernelFourierMoment_outward hs (k := 0) (by norm_num) 1
   have hm := realSineKernelFourierMoment_negative_outward hs (k := 0) (by norm_num) 1
   norm_num only [Nat.cast_one, mul_one, zero_add, add_zero, neg_zero, Complex.ofReal_one] at hp hm
-  rw [(rankOneScalarProduct_initial_values (s : ℂ)).2.2.1] at hp hm
+  simp [rankOneScalarProduct] at hp hm
   refine ⟨by rw [hc, inv_mul_cancel₀ h0], ?_, ?_⟩
   · rw [hc, hp]
     calc

@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicNormalizationDeterminant
+import ClassicalFPP.RetainedParabolicNormalizationDeterminant
 import Mathlib.Analysis.Calculus.Deriv.Star
 
 noncomputable section

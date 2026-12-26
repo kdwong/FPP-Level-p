@@ -61,8 +61,8 @@ include hg hi in
 standard modules on the actual prescribed flags. -/
 def prescribedComplementaryStandardModule
     (s : ComplementaryWallSequence (originalFlag e g) (movingAxes e S))
-    (href : Refines e g S) (Z : PairModule.{0} (L (originalFlag e g)))
-    (t : J → ℂ) (v : ℂ) (p : stageIndex e g S) : PairModule.{0} (P).algebraicPair :=
+    (href : Refines e g S) (Z : GKModule.{0} (L (originalFlag e g)))
+    (t : J → ℂ) (v : ℂ) (p : stageIndex e g S) : GKModule.{0} (P).pairCoordinates :=
   let y := prescribedComplementaryFlags e g S s p
   let t' := plateauTrivialLineParameters S t v
   let V := (prescribedFineCoefficient e g hg hi S s href Z p).inducing
@@ -74,7 +74,7 @@ include hg hi in
 inducing coefficient. -/
 def prescribedComplementaryNativeEvaluation
     (s : ComplementaryWallSequence (originalFlag e g) (movingAxes e S))
-    (href : Refines e g S) (Z : PairModule.{0} (L (originalFlag e g)))
+    (href : Refines e g S) (Z : GKModule.{0} (L (originalFlag e g)))
     (t : J → ℂ) (v : ℂ) (p : stageIndex e g S) :
     (prescribedComplementaryStandardModule e g hg hi S s href Z t v p).V →ₗ[ℂ]
       (prescribedFineCoefficient e g hg hi S s href Z p).inducing.V :=

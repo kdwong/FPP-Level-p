@@ -19,11 +19,11 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C]
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  (X : PairModule.{u} P)
+  (X : GKModule.{u} P)
 
 attribute [local irreducible] action regularCompletionCompactAction completedHomAction
   regularCompletionEnvelopingAction
@@ -165,4 +165,3 @@ theorem completedRestrictionInclusion_lie (x : g) (v : (RX).V) :
       (regularCompletionEnvelopingAction_apply D hD hDfin hP X u (ιR v) h).symm)
 
 end ClassicalFPP.PairHecke
-

@@ -40,7 +40,7 @@ variable (I : InductionGeometry G O T)
 
 /-- Occurrence in the actual restriction of a prescribed compact Levi
 type to the common compact Cartan, with all finite components retained. -/
-def FineOccurs (gamma : PairModule.{u} I.cartanPair) (delta : LeviCompactType B) : Prop :=
+def FineOccurs (gamma : GKModule.{u} I.cartanPair) (delta : LeviCompactType B) : Prop :=
   ∃ f : gamma.V →ₗ[ℂ] (Fin delta.dim → ℂ), f ≠ 0 ∧
     (corestrictRationalComodule I.data.inner.parabolicData.compact.coordinate.toCoalgHom
       delta.action).coact.comp f = (f.rTensor T).comp gamma.coact
@@ -63,18 +63,18 @@ The fine character is chosen in the prescribed lowest compact type.
 There is no regularity or nonzero-coordinate hypothesis. -/
 def LanglandsRealizationStatement : Prop :=
   ∀ (h23 : Theorem23Statement P)
-    (V : Type u) [AddCommGroup V] [Module ℂ V] (X : HCModule P V)
+    (V : Type u) [AddCommGroup V] [Module ℂ V] (X : HarishChandraAction P V)
     (L : BottomLayerInput C X), L.lambdaA = alpha →
     ∃ J : InductionGeometry G O T,
       I.SameCompactRestrictions J ∧
       ∃ K : HalfRootData J,
         K.Proposition42ForwardStatement ∧ K.Theorem43QuotientStatement ∧
-        ∃ gamma : PairModule.{u} J.cartanPair,
+        ∃ gamma : GKModule.{u} J.cartanPair,
           IsFineAt gamma (G.lambda - G.rhoU) ∧
           J.FineOccurs gamma (L.selectedLevi h23).lowestType ∧
           ∃ nu : Module.Dual ℂ G.splitSpace, J.IsDominant nu ∧
             ∃ f : J.data.innerPrincipal gamma nu ⟶ (L.selectedLevi h23).inducing,
-              Function.Surjective (PairModule.linearMap f)
+              Function.Surjective (GKModule.linearMap f)
 
 /-- The authorized SR--V statements give an actual ordinary-induction
 quotient onto the given X. No quotient realization of its selected Levi
@@ -83,19 +83,19 @@ the discrete coefficient and the continuous parameter are retained. -/
 theorem exists_prescribed_quotient_of_srv
     (hSRV : I.LanglandsRealizationStatement)
     (h23 : Theorem23Statement P)
-    {V : Type u} [AddCommGroup V] [Module ℂ V] (X : HCModule P V)
+    {V : Type u} [AddCommGroup V] [Module ℂ V] (X : HarishChandraAction P V)
     (L : BottomLayerInput C X) (halpha : L.lambdaA = alpha) :
     ∃ J : InductionGeometry G O T,
       I.SameCompactRestrictions J ∧
-      ∃ (K : HalfRootData J) (gamma : PairModule.{u} J.cartanPair),
+      ∃ (K : HalfRootData J) (gamma : GKModule.{u} J.cartanPair),
         IsFineAt gamma (G.lambda - G.rhoU) ∧
         J.FineOccurs gamma (L.selectedLevi h23).lowestType ∧
         (J.data.discreteCoefficient K.tau gamma).IsHarishChandra ∧
         (J.data.discreteCoefficient K.tau gamma).IsIrreducible ∧
         ∃ nu : Module.Dual ℂ G.splitSpace, J.IsDominant nu ∧
           (∃ f : J.data.innerPrincipal gamma nu ⟶ (L.selectedLevi h23).inducing,
-            Function.Surjective (PairModule.linearMap f)) ∧
-          ComparisonData.IsPrescribedQuotient X.toPairModule
+            Function.Surjective (GKModule.linearMap f)) ∧
+          ComparisonData.IsPrescribedQuotient X.toGKModule
             (J.data.ordinaryFrom (J.data.discreteCoefficient K.tau gamma) nu) := by
   obtain ⟨J, hcompact, K, h42, h43, gamma, hgamma, hocc, nu, hnu, f, hf⟩ :=
     hSRV h23 V X L halpha
@@ -114,7 +114,7 @@ namespace ClassicalFPP.OrdinaryInduction.ZeroFinePrincipalData
 open SectionFour Langlands.RealCoveringGroups
 
 variable {r : ℕ} {B₀ t : Type} [CommRing B₀] [HopfAlgebra ℂ B₀]
-  [LieRing t] [LieAlgebra ℂ t] {T : AlgebraicPair B₀ t}
+  [LieRing t] [LieAlgebra ℂ t] {T : PairCoordinates B₀ t}
   (N : ZeroFinePrincipalData r T)
 
 private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin r) ℝ) := isKilling_sp
@@ -131,7 +131,7 @@ actual lowest compact type, quotient map and Harish--Chandra parameter.
 It also applies in rank zero and on every wall of the closed chamber. -/
 def Proposition41LanglandsStatement : Prop :=
   ∀ (V : Type) [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
     (mu : Fin r → ℤ) (hmu : Antitone mu)
     (delta : CompactType (compactSymplecticCoordinateAlgebra r)),
     Y.IsIrreducible →
@@ -139,11 +139,11 @@ def Proposition41LanglandsStatement : Prop :=
     (originalNativeCompactWeightData r).IsHighestWeight delta
       (originalNativeCompactWeight r (fun i ↦ (mu i : ℂ))) →
     IsCompactParameter mu 0 →
-    ∃ gamma : PairModule.{0} T, IsFineAt gamma 0 ∧
+    ∃ gamma : GKModule.{0} T, IsFineAt gamma 0 ∧
       Module.finrank ℂ gamma.V = 1 ∧ N.FineOccurs gamma delta ∧
       ∃ nu : Module.Dual ℂ (Fin r → ℂ), IsDominant nu ∧
-        (∃ f : N.principal gamma nu ⟶ Y.toPairModule,
-          Function.Surjective (PairModule.linearMap f)) ∧
+        (∃ f : N.principal gamma nu ⟶ Y.toGKModule,
+          Function.Surjective (GKModule.linearMap f)) ∧
         Y.HasInfinitesimalCharacter
           ((originalLowestPositiveCartan r mu hmu).centralCharacter (parameterWeight nu))
 
@@ -154,7 +154,7 @@ spectrum; no spectral value is assigned to a substitute representation. -/
 theorem exists_quotient_real_spectrum
     (hSRV : N.Proposition41LanglandsStatement)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
     (mu : Fin r → ℤ) (hmu : Antitone mu)
     (delta : CompactType (compactSymplecticCoordinateAlgebra r))
     (hY : Y.IsIrreducible)
@@ -166,11 +166,11 @@ theorem exists_quotient_real_spectrum
     (hpsi : Y.HasInfinitesimalCharacter
       ((originalLowestPositiveCartan r mu hmu).centralCharacter psi))
     (hreal : ∀ i, ((originalNativeFullWeightBasis r).repr psi i).im = 0) :
-    ∃ (gamma : PairModule.{0} T) (nu : Module.Dual ℂ (Fin r → ℂ)),
+    ∃ (gamma : GKModule.{0} T) (nu : Module.Dual ℂ (Fin r → ℂ)),
       IsFineAt gamma 0 ∧ Module.finrank ℂ gamma.V = 1 ∧ N.FineOccurs gamma delta ∧
       IsDominant nu ∧
-      (∃ f : N.principal gamma nu ⟶ Y.toPairModule,
-        Function.Surjective (PairModule.linearMap f)) ∧
+      (∃ f : N.principal gamma nu ⟶ Y.toGKModule,
+        Function.Surjective (GKModule.linearMap f)) ∧
       (∀ i, (splitCoordinate nu i).im = 0) ∧
       coordinateAbsoluteRealSpectrum (originalNativeFullWeightBasis r) psi =
         Finset.univ.val.map (fun i ↦ (splitCoordinate nu i).re) := by

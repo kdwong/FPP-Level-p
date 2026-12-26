@@ -3,7 +3,7 @@ import ClassicalFPP.InfinitesimalCharacter
 import ClassicalFPP.FirstLevel
 import ClassicalFPP.RationalLieAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootTriangularDecomposition
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PositiveRootHighestWeight
+import ClassicalFPP.RetainedLieResults
 
 noncomputable section
 
@@ -139,9 +139,9 @@ def IsNeighbor (τ σ : CompactType A₀) : Prop :=
 
 end CompactWeightData
 
-namespace HCModule
+namespace HarishChandraAction
 
-variable {P : CartanPair A₀ g₀} (X : HCModule P V) (D : CompactWeightData P)
+variable {P : CartanPair A₀ g₀} (X : HarishChandraAction P V) (D : CompactWeightData P)
 
 /-- The full isotypic spaces of the lowest types and their tensor-product
 neighbors in the ambient representation. -/
@@ -150,7 +150,7 @@ def firstNoncompactLevel : Submodule ℂ V :=
     (σ = τ ∨ D.IsNeighbor τ σ)), σ.isotypic X.compactAction
 
 /-- Hypothesis 2.2: the invariant Hermitian form is positive on the first noncompact level. -/
-def InvariantHermitianForm.PositiveOnFirstNoncompactLevel {X : HCModule P V}
+def InvariantHermitianForm.PositiveOnFirstNoncompactLevel {X : HarishChandraAction P V}
     (H : X.InvariantHermitianForm) (D : CompactWeightData P) : Prop :=
   ∀ v ∈ X.firstNoncompactLevel D, v ≠ 0 → 0 < (H.toForm v v).re
 
@@ -159,7 +159,7 @@ theorem isotypic_le_firstNoncompactLevel {τ σ : CompactType A₀}
     σ.isotypic X.compactAction ≤ X.firstNoncompactLevel D :=
   le_iSup_of_le σ (le_iSup_of_le ⟨τ, hτ, hσ⟩ le_rfl)
 
-end HCModule
+end HarishChandraAction
 
 namespace PositiveCartan.DominantRealParameter
 

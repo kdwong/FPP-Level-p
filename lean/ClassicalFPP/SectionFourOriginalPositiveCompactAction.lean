@@ -42,9 +42,9 @@ theorem originalCompactLeviPoint_defining_matrix (f : B →ₐ[ℂ] ℂ) :
 
 theorem originalCompactLeviPoint_defining_action (f : B →ₐ[ℂ] ℂ)
     (v : Fin r ⊕ Fin r → ℂ) :
-    atPoint f (originalCompactLeviDefiningPairModule r c).coaction v =
+    atPoint f (originalCompactLeviDefiningGKModule r c).coaction v =
       scalarCompactInverseMatrix (originalCompactLeviPointUnit r c f) *ᵥ v := by
-  have hm := (originalCompactLeviDefiningPairModule_compact r c f).trans
+  have hm := (originalCompactLeviDefiningGKModule_compact r c f).trans
     (originalCompactLeviPoint_defining_matrix r c f)
   have hl := congrArg (fun M : N ↦ Matrix.toLinAlgEquiv' M) hm
   rw [Matrix.toLinAlgEquiv'_toMatrixAlgEquiv'] at hl
@@ -64,7 +64,7 @@ theorem originalSignedEigenEquiv_compact (f : B →ₐ[ℂ] ℂ) (x : Fin r → 
   funext i
   change (atPoint f (E).coaction (eig x)).val (.inl i) = _
   have hi := congrArg (fun v : Fin r ⊕ Fin r → ℂ ↦ v (.inl i)) hn
-  change (atPoint f (originalCompactLeviDefiningPairModule r c).coaction
+  change (atPoint f (originalCompactLeviDefiningGKModule r c).coaction
       (signedRotationEigenEmbedding r ε x)) (.inl i) =
     (atPoint f (E).coaction (eig x)).val (.inl i) at hi
   rw [← hi, originalCompactLeviPoint_defining_action]

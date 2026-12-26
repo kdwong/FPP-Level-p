@@ -16,7 +16,7 @@ variable {C ι g : Type u} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
-  {P : AlgebraicPair C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  {P : PairCoordinates C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hC : AlgebraicPointsSeparate C)
 
 local notation "ℋ" => algebra D hD hfin P hP
@@ -26,7 +26,7 @@ local notation "E" => CompactHecke.regularDensityEquiv D hD hfin i₀ h₀
 
 
 /-- The full convolution dual acts on regular completion by right multipliers. -/
-noncomputable def regularCompletionCompactAction (X : PairModule.{u} P) :
+noncomputable def regularCompletionCompactAction (X : GKModule.{u} P) :
     WithConv (C →ₗ[ℂ] ℂ) →ₙₐ[ℂ] Module.End ℂ (RegularCompletion D hD hfin hP X) :=
   BalancedTensor.homAction (rightCompactQuotientLinear D hD hfin P hP)
     (NonUnitalAlgHom.lmul ℂ ℋ) (action D hD hfin hP X)
@@ -34,16 +34,16 @@ noncomputable def regularCompletionCompactAction (X : PairModule.{u} P) :
     (fun f k b ↦ (rightCompactQuotient_mul D hD hfin P hP f k b).symm)
 
 /-- Compact point translation is evaluation of the full convolution action. -/
-noncomputable def regularCompletionAtPoint (X : PairModule.{u} P) (p : WithConv (C →ₐ[ℂ] ℂ)) :
+noncomputable def regularCompletionAtPoint (X : GKModule.{u} P) (p : WithConv (C →ₐ[ℂ] ℂ)) :
     Module.End ℂ (RegularCompletion D hD hfin hP X) :=
   regularCompletionCompactAction D hD hfin hP X (toConv p.ofConv.toLinearMap)
 
-@[simp] theorem regularCompletionAtPoint_apply (X : PairModule.{u} P)
+@[simp] theorem regularCompletionAtPoint_apply (X : GKModule.{u} P)
     (p : WithConv (C →ₐ[ℂ] ℂ)) (F : RegularCompletion D hD hfin hP X) (a : ℋ) :
     (regularCompletionAtPoint D hD hfin hP X p F).val a =
       F.val (rightCompactQuotient D hD hfin P hP (toConv p.ofConv.toLinearMap) a) := rfl
 
-@[simp] theorem regularCompletionCoordinateHomEquiv_apply (X : PairModule.{u} P)
+@[simp] theorem regularCompletionCoordinateHomEquiv_apply (X : GKModule.{u} P)
     (F : RegularCompletion D hD hfin hP X) (a : C) :
     letI := cr
     letI := X.coaction
@@ -58,7 +58,7 @@ set_option maxHeartbeats 1000000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The coordinate description identifies compact translation with
 precomposition by left translation of regular functions. -/
-theorem regularCompletionCoordinateHomEquiv_atPoint (X : PairModule.{u} P)
+theorem regularCompletionCoordinateHomEquiv_atPoint (X : GKModule.{u} P)
     (p : WithConv (C →ₐ[ℂ] ℂ)) (F : RegularCompletion D hD hfin hP X) :
     letI := cr
     letI := X.coaction
@@ -89,10 +89,10 @@ theorem regularCompletionCoordinateHomEquiv_atPoint (X : PairModule.{u} P)
         (leftTranslation p a)).symm)
 
 
-variable (T : PairModule.{u} P) [FiniteDimensional ℂ T.V] (X : PairModule.{u} P)
+variable (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] (X : GKModule.{u} P)
 
 local notation "Y" => CategoryTheory.Functor.obj
-  (PairModule.tensorRight (PairModule.finiteDualModule hC T) hC) X
+  (GKModule.tensorRight (GKModule.finiteDualModule hC T) hC) X
 local notation "dX" => regularCompletionCoordinateHomEquiv D hD hfin i₀ h₀ hP hC X
 local notation "dY" => regularCompletionCoordinateHomEquiv D hD hfin i₀ h₀ hP hC (Y)
 local notation "Θ" => regularCompletionTensorDualEquiv D hD hfin i₀ h₀ hP hC T X
@@ -105,11 +105,11 @@ theorem regularCompletionTensorDualEquiv_symm_coordinate_tmul
     (F : RegularCompletion D hD hfin hP X) (φ : Module.Dual ℂ T.V) :
     letI := cr
     letI := X.coaction
-    letI := PairModule.coaction (Y)
+    letI := GKModule.coaction (Y)
     (dY) ((Θ).symm (F ⊗ₜ[ℂ] φ)) = (I).symm ((dX) F ⊗ₜ[ℂ] φ) := by
   let _ := cr
   let _ := X.coaction
-  let _ := PairModule.coaction (Y)
+  let _ := GKModule.coaction (Y)
   change (dY) ((dY).symm ((I).symm ((dX) F ⊗ₜ[ℂ] φ))) =
     (I).symm ((dX) F ⊗ₜ[ℂ] φ)
   exact (dY).apply_symm_apply _
@@ -128,7 +128,7 @@ theorem regularCompletionTensorDualEquiv_symm_atPoint (p : WithConv (C →ₐ[�
       regularCompletionAtPoint D hD hfin hP (Y) p ((Θ).symm z) := by
   let _ := cr
   let _ := X.coaction
-  let _ := PairModule.coaction (Y)
+  let _ := GKModule.coaction (Y)
   induction z using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | add z w hz hw => simp only [map_add, hz, hw]
@@ -161,5 +161,3 @@ theorem regularCompletionTensorDualEquiv_symm_atPoint (p : WithConv (C →ₐ[�
       (h₃.trans ((congrArg (regularHomAtPoint s hC p) h₂.symm).trans h₄.symm)))
 
 end ClassicalFPP.PairHecke
-
-

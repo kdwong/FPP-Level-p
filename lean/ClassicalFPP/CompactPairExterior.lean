@@ -15,7 +15,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -23,7 +23,7 @@ variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra 
   (hder : letI := P.adjoint
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
-  (Y : PairModule P)
+  (Y : GKModule P)
 
 local notation "Aq" => g ⧸ H.toSubmodule
 local notation "q" => H.toSubmodule.mkQ
@@ -56,7 +56,7 @@ private theorem quotientDiagonal_from_tangent (n : ℕ) (D : AlgebraicGroupLieAl
     letI := δA n
     quotientDiagonalAction H.toSubmodule n Y.action.toLinearMap b (pairBracket_closed H) (Q.inclusion D) =
       CompactHecke.comoduleAction (Chains Aq Y.V n) (toConv (tangentFunctional B D)) := by
-  let E := relativeExteriorPairModule H P Q hP hi hB hinc hder n
+  let E := relativeExteriorGKModule H P Q hP hi hB hinc hder n
   let _ : TauCeti.Comodule ℂ B (⋀[ℂ]^n Aq) := exteriorPowerComodule (Cq) n
   let _ : TauCeti.Comodule ℂ B Y.V := Y.coaction
   let _ : TauCeti.Comodule ℂ B (Chains Aq Y.V n) := δA n
@@ -187,19 +187,19 @@ section Coefficients
 
 universe v
 
-variable {X X' : PairModule.{v} P} (f : X ⟶ X')
+variable {X X' : GKModule.{v} P} (f : X ⟶ X')
 
-local notation "f₀" => PairModule.toComoduleHom (PairModule.morphism_intertwines f)
+local notation "f₀" => GKModule.toComoduleHom (GKModule.morphism_intertwines f)
 
 set_option maxHeartbeats 700000 in
-/-- The relative compact chain map induced by a morphism of pair modules. -/
+/-- The relative compact chain map induced by a morphism of joint modules. -/
 def compactPairRelativeCoefficientChainMap :
     compactPairRelativeChainComplex H P Q hP hi hB X ⟶
       compactPairRelativeChainComplex H P Q hP hi hB X' :=
   compactRelativeCoefficientChainMap P.adjoint X.coaction X'.coaction
     X.action.toLinearMap X'.action.toLinearMap b H.toSubmodule hB (pairBracket_atPoint P hP)
     X.atPoint_action X'.atPoint_action (atPoint_subpair_stable H P Q hi) (f₀)
-    (PairModule.morphism_intertwines f).1 (fun x y ↦ (lie_skew y x).symm)
+    (GKModule.morphism_intertwines f).1 (fun x y ↦ (lie_skew y x).symm)
     (pairChainAction_compatible P X) (pairChainAction_compatible P X') (fun x y z ↦ leibniz_lie x y z)
 
 set_option maxHeartbeats 700000 in
@@ -207,15 +207,12 @@ theorem compactPairRelativeCoefficientChainMap_projection (n : ℕ) (w : Chains 
     ((compactPairRelativeCoefficientChainMap H P Q hP hi hB f).f n).hom
       (compactPairRelativeChainProjection H P Q hP hi hB X n w) =
     compactPairRelativeChainProjection H P Q hP hi hB X' n
-      (exteriorChainMap LinearMap.id (PairModule.linearMap f) n w) :=
+      (exteriorChainMap LinearMap.id (GKModule.linearMap f) n w) :=
   compactRelativeCoefficientMap_projection P.adjoint X.coaction X'.coaction
     X.action.toLinearMap X'.action.toLinearMap b H.toSubmodule hB (pairBracket_atPoint P hP)
     X.atPoint_action X'.atPoint_action (atPoint_subpair_stable H P Q hi) (f₀)
-    (PairModule.morphism_intertwines f).1 n w
+    (GKModule.morphism_intertwines f).1 n w
 
 end Coefficients
 
 end ClassicalFPP.LieCochain
-
-
-

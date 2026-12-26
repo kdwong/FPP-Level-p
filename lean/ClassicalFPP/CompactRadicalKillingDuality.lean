@@ -22,7 +22,7 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "U" => Q.compactRadicalSubspace
 local notation "O" => Q.compactOppositeRadicalSubspace
-local notation "cK" => AlgebraicPair.adjoint (Q.compactLieAtLeviGroup hC)
+local notation "cK" => GKCoordinates.adjoint (PairCoordinates.toGKCoordinates (Q.compactLieAtLeviGroup hC))
 
 /-- The actual compact positive nilradical inside the compact Lie algebra has its restricted rational coaction. -/
 abbrev compactPositiveRadicalCoaction : TauCeti.Comodule ℂ B (U) :=

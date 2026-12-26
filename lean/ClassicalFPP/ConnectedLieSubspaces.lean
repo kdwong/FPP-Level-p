@@ -112,14 +112,14 @@ theorem lieStableSubcomoduleOfConnected_toSubmodule
 
 end ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 open ClassicalFPP.RationalComodule
 
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
   [FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ B)]
-  (T : PairModule P)
+  (T : GKModule P)
 
 local instance : LieRingModule g T.V := LieRingModule.compLieHom T.V T.action
 local instance : LieModule ℂ g T.V := LieModule.compLieHom T.V T.action
@@ -152,7 +152,7 @@ theorem lieIrreducible_of_connected (hB : AlgebraicPointsSeparate B)
   · exact LieSubmodule.toSubmodule_injective
       (hN.symm.trans (TauCeti.Subcomodule.toSubmodule_eq_top.mpr htop))
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule
 
 namespace ClassicalFPP.CartanPair
 
@@ -162,7 +162,7 @@ universe u
 variable {A₀ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] (P : CartanPair A₀ g₀)
-  (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (T : PairModule.{u} (P.compactLiePair hC))
+  (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (T : GKModule.{u} (P.compactLiePair hC))
 
 local instance : LieRingModule P.k T.V := LieRingModule.compLieHom T.V T.action
 local instance : LieModule ℂ P.k T.V := LieModule.compLieHom T.V T.action
@@ -189,7 +189,7 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
 
 local notation "OT" => Q.compactOppositeTypeCoefficient hC hB T
 local notation "QT" => Q.CompactOppositeNilradicalCoinvariants hC hB (OT)
@@ -210,4 +210,3 @@ theorem compactType_nilradicalCoinvariants_simple_of_connected
   exact Q.compactType_nilradicalCoinvariants_simple_of_lieIrreducible hC hB T hreal H hp
 
 end ClassicalFPP.ProperThetaStableParabolic
-

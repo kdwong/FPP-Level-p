@@ -12,12 +12,12 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 
 variable {B g : Type u} [CommRing B] [Bialgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {H : LieSubalgebra ℂ g} {P : AlgebraicPair B g} {Q : AlgebraicPair B H}
+  {H : LieSubalgebra ℂ g} {P : PairCoordinates B g} {Q : PairCoordinates B H}
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hder : letI := P.adjoint
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
-  (V : PairModule.{u} P) (Z : PairModule.{u} Q)
+  (V : GKModule.{u} P) (Z : GKModule.{u} Q)
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ g
 local notation "i" => UniversalEnvelopingAlgebra.ι ℂ

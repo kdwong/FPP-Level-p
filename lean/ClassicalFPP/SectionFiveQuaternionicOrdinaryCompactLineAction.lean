@@ -91,7 +91,7 @@ local notation "E" => quaternionicResidualRegularFibreCoordinates s m i
 its corresponding rank-one symplectic matrix. -/
 theorem quaternionicResidualRegularFibreCoordinates_atProductPoint (v : (U).V) :
     (E) (atPoint p (U).coaction v) = symplecticLinePairAction (g.1 i).val ((E) v) := by
-  let S := PairModule.centralActionEigenspace X
+  let S := GKModule.centralActionEigenspace X
     (quaternionicResidualOrdinaryLeviSplitElement s m d)
     (quaternionicResidualOrdinaryLeviSplitElement_central s m d)
     (quaternionicResidualOrdinaryLeviSplitElement_fixed s m d) (d i : ℂ)

@@ -23,11 +23,11 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
 
 local notation "OT" => Q.compactOppositeTypeCoefficient hC hB T
 local notation "RT" => actionCoinvariantRelations
-  (LinearMap.comp (LieHom.toLinearMap (PairModule.action (OT)))
+  (LinearMap.comp (LieHom.toLinearMap (GKModule.action (OT)))
     (LieHom.toLinearMap (LieSubalgebra.incl (Q.compactOppositeNilradical))))
 local notation "QT" => Q.CompactOppositeNilradicalCoinvariants hC hB (OT)
 local notation "cQT" => Q.compactOppositeNilradicalCoinvariantCoaction hC hB (OT)
@@ -113,7 +113,7 @@ theorem compactType_nilradicalCoinvariants_simple_of_lieIrreducible
       rw [Q.compactLeviTangent_toSubmodule hC]
       exact hX
     obtain ⟨D, rfl⟩ := hx
-    let TM := PairModule.restrictCompact (Q.compactLiePairRestriction hC) T
+    let TM := GKModule.restrictCompact (Q.compactLiePairRestriction hC) T
     have hd := LinearMap.congr_fun (TM.differential D) v
     have he := RationalComodule.differential_natural D p v
     have hs := RationalComodule.differential_natural D S.subtype (⟨(RT).mkQ v, hv⟩ : S)
@@ -128,4 +128,3 @@ theorem compactType_nilradicalCoinvariants_simple_of_lieIrreducible
   · right; exact TauCeti.Subcomodule.toSubmodule_eq_top.mp hS
 
 end ClassicalFPP.ProperThetaStableParabolic
-

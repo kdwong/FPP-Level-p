@@ -1,3 +1,4 @@
+import SharedGK.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneOriginalHarishChandra
 
 /-! The two normalized ambient actions on the same original compact representation. -/
@@ -32,7 +33,7 @@ local notation "𝔤" => GroupLieAlgebra Iₘ (Matrix.GeneralLinearGroup (Fin 3)
 variable {D : Type*} [AddCommGroup D] [Module ℂ D]
   (ρ : Representation ℂ planeOriginalPlaneCompact D)
   (σ : Matrix (Fin 2) (Fin 2) ℂ →ₗ⁅ℂ⁆ Module.End ℂ D)
-  (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+  (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
     planeOriginalPlaneCompact.subtype ρ
     (σ.comp (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
 
@@ -73,7 +74,7 @@ def planeOppositeNormalizedOriginalAction (x t : ℂ) :
     (ℂ ⊗[ℝ] 𝔤) →ₗ⁅ℂ⁆ Module.End ℂ W :=
   planeContragredientAction (planeNormalizedOriginalAction ρ
     (σ.comp (negativeTransposeLieEquiv 2).toLieHom)
-    (planeOriginalHarishChandra_contragredient ρ σ h) (-x) (-t))
+    (planeOriginalCompactCompatibility_contragredient ρ σ h) (-x) (-t))
 
 def planeNormalizedMatrixAction (x t : ℂ) : Mat →ₗ⁅ℂ⁆ Module.End ℂ W :=
   planeOriginalMatrixAction (planeNormalizedOriginalAction ρ σ h x t)
@@ -97,7 +98,7 @@ theorem planeOppositeNormalizedMatrixAction_evaluation (x t : ℂ)
   planeOriginalMatrixAction_opposite_evaluation _ ε σ x t
     (planeNormalizedOriginalAction_evaluation ρ
       (σ.comp (negativeTransposeLieEquiv 2).toLieHom)
-      (planeOriginalHarishChandra_contragredient ρ σ h) (-x) (-t)) Y f
+      (planeOriginalCompactCompatibility_contragredient ρ σ h) (-x) (-t)) Y f
 
 theorem planeNormalizedMatrixAction_covariant (x t : ℂ)
     (g : planeCompactGroup) (Y : symmetricTracefree) (f : W) :
@@ -115,7 +116,7 @@ theorem planeOppositeNormalizedMatrixAction_covariant (x t : ℂ)
     (planeContragredientAction_covariant _ π
       (planeNormalizedOriginalAction_covariant ρ
         (σ.comp (negativeTransposeLieEquiv 2).toLieHom)
-        (planeOriginalHarishChandra_contragredient ρ σ h) (-x) (-t))) g Y f
+        (planeOriginalCompactCompatibility_contragredient ρ σ h) (-x) (-t))) g Y f
 
 theorem planeNormalizedMatrixAction_source
     {U : Type*} [AddCommGroup U] [Module ℂ U] [Module.Finite ℂ U]
@@ -140,6 +141,6 @@ theorem planeOppositeNormalizedMatrixAction_source
   rw [planeContragredientAction_compact]
   exact planeNormalizedMatrixAction_source ρ
     (σ.comp (negativeTransposeLieEquiv 2).toLieHom)
-    (planeOriginalHarishChandra_contragredient ρ σ h) τ hτ T (-x) (-t) X u
+    (planeOriginalCompactCompatibility_contragredient ρ σ h) τ hτ T (-x) (-t) X u
 
 end ClassicalFPP.SectionFour.RealPlane

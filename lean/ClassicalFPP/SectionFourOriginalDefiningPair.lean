@@ -73,40 +73,41 @@ theorem originalSymplecticDefiningAction_differential (D : AlgebraicGroupLieAlge
 
 /-- The original finite-dimensional symplectic defining representation,
 with its actual Lie action, original compact coaction and full pair compatibility. -/
-def originalSymplecticDefiningPairModule : PairModule (originalSymplecticCartanPair r).algebraicPair where
+def originalSymplecticDefiningGKModule : GKModule (originalSymplecticCartanPair r).pairCoordinates where
   «V» := ModuleCat.of ℂ V
   action := originalSymplecticDefiningAction r
   coaction := compactSymplecticDefiningRepresentation r
-  differential := originalSymplecticDefiningAction_differential r
-  covariance := by
-    let E := compactSymplecticDefiningRepresentation r
-    let c := homComodule E E (compactCoordinateAlgebraicPointsSeparate r)
-    letI := E
-    letI := compactOriginalAdjoint r
-    letI := c
-    letI := tensor ℂ A (Module.End ℂ V) V
-    letI := tensor ℂ A g V
-    let F := (rationalEndomorphismEvaluation E (compactCoordinateAlgebraicPointsSeparate r)).comp
-      (Hom.tensorMap (originalSymplecticDefiningActionHom r) (Hom.id ℂ A V))
-    refine ⟨F, ?_⟩
-    apply TensorProduct.ext'
-    intro X v
-    change (originalSymplecticDefiningActionHom r).toLinearMap X v =
-      originalSymplecticDefiningAction r X v
-    rw [originalSymplecticDefiningActionHom_linear]
-    rfl
+  compatible := by
+    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+    · exact originalSymplecticDefiningAction_differential r
+    · let E := compactSymplecticDefiningRepresentation r
+      let c := homComodule E E (compactCoordinateAlgebraicPointsSeparate r)
+      letI := E
+      letI := compactOriginalAdjoint r
+      letI := c
+      letI := tensor ℂ A (Module.End ℂ V) V
+      letI := tensor ℂ A g V
+      let F := (rationalEndomorphismEvaluation E (compactCoordinateAlgebraicPointsSeparate r)).comp
+        (Hom.tensorMap (originalSymplecticDefiningActionHom r) (Hom.id ℂ A V))
+      refine ⟨F, ?_⟩
+      apply TensorProduct.ext'
+      intro X v
+      change (originalSymplecticDefiningActionHom r).toLinearMap X v =
+        originalSymplecticDefiningAction r X v
+      rw [originalSymplecticDefiningActionHom_linear]
+      rfl
 
-instance originalSymplecticDefiningPairModule_finite :
-    FiniteDimensional ℂ (originalSymplecticDefiningPairModule r).V :=
+instance originalSymplecticDefiningGKModule_finite :
+    FiniteDimensional ℂ (originalSymplecticDefiningGKModule r).V :=
   inferInstanceAs (FiniteDimensional ℂ V)
 
-theorem originalSymplecticDefiningPairModule_action (X : g) :
-    LinearMap.toMatrixAlgEquiv' ((originalSymplecticDefiningPairModule r).action X) =
+theorem originalSymplecticDefiningGKModule_action (X : g) :
+    LinearMap.toMatrixAlgEquiv' ((originalSymplecticDefiningGKModule r).action X) =
       (symplecticComplexification X).val :=
   LinearMap.toMatrixAlgEquiv'_toLinAlgEquiv' _
 
-theorem originalSymplecticDefiningPairModule_compact (f : A →ₐ[ℂ] ℂ) :
-    LinearMap.toMatrixAlgEquiv' (atPoint f (originalSymplecticDefiningPairModule r).coaction) =
+theorem originalSymplecticDefiningGKModule_compact (f : A →ₐ[ℂ] ℂ) :
+    LinearMap.toMatrixAlgEquiv' (atPoint f (originalSymplecticDefiningGKModule r).coaction) =
       (compactComplexDefiningMatrix r).map f := by
   have h := rationalDefiningPointMatrix_eq (compactSymplecticDefiningRepresentation r) (WithConv.toConv f)
   rw [compactSymplecticDefiningRepresentation_coefficients] at h

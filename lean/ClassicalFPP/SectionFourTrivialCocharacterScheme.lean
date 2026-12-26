@@ -1,7 +1,7 @@
 import ClassicalFPP.SectionFourTrivialParabolicGroup
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticRealTangentMatrices
+import ClassicalFPP.RetainedSymplecticRealTangentMatrices
 import ClassicalFPP.SectionFourTrivialIntegralGrading
-import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SymplecticDiagonalTorus
+import ClassicalFPP.RetainedSymplecticDiagonalTorus
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationKernelGeometry
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicTorusRestriction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicImaginaryCentralizer
@@ -48,7 +48,7 @@ private theorem symplectic_definingRepresentation_blocks_over
     (Matrix.reindexAlgEquiv R R finSumFinEquiv.symm)
       ((GeneralLinear.schemePointsMulEquiv r₀ R (p ≫ (j₀).hom.hom) : Matrix (Fin r₀) (Fin r₀) R)) =
       (symplecticMatrixPointEquiv ℝ R n p).val := by
-  rw [← bilinearStabilizerMatrixPointHom_apply, symplecticMatrixPointEquiv_apply_matrix]
+  rw [← bilinearStabilizerMatrixPointHom_apply]
   exact congrArg (Matrix.reindexAlgEquiv R R finSumFinEquiv.symm)
     (map_bilinearStabilizerGenericMatrix_point R J₀ p).symm
 

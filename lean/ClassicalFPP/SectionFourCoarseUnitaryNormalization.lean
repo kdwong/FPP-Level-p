@@ -36,8 +36,8 @@ universe u
 and every permitted single-block reversal, for one fixed form. -/
 def UnitaryPrescribedLowestPositivity
     {A g : Type u} [CommRing A] [HopfAlgebra ℝ A]
-    [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair (ℂ ⊗[ℝ] A) g} {p q : ℕ}
-    (F : UnitarySignatureContext P p q) (Y : PairModule.{u} P)
+    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates (ℂ ⊗[ℝ] A) g} {p q : ℕ}
+    (F : UnitarySignatureContext P p q) (Y : GKModule.{u} P)
     (H : Y.InvariantHermitianForm F.conjugation) (d : UnitaryBlockDatum p q) : Prop :=
   H.toForm.Nondegenerate ∧ F.PositiveOnModule Y H d.lowestWeight ∧
     ∀ k : Fin d.length, (d.block k).IsParallelogram →
@@ -49,7 +49,7 @@ variable (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (hc : signedContent 
   (C : BottomLayerCartan (originalNativeCompactWeightData n)
     (coarseContentParabolic n μ hμ hc))
   {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair n) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
   (I : BottomLayerInput C X) (h23 : Theorem23Statement (originalSymplecticCartanPair n))
 
 local notation "s" => signContentGrading (signedContent μ)
@@ -127,7 +127,7 @@ theorem coarseSelectedLevi_unitary_positive_normalization
   let HY := coarseUnitaryFactorForm n μ hμ hc C X I h23 Spos F hγ
   have hform : HY.toForm = Spos.HY.toForm :=
     coarseUnitaryFactorForm_toForm n μ hμ hc C X I h23 Spos F hγ
-  have hnd₀ := PairModule.InvariantHermitianForm.pair_nondegenerate_of_irreducible
+  have hnd₀ := GKModule.InvariantHermitianForm.pair_nondegenerate_of_irreducible
     (compactLeviRealPointHom (p + q) (c₁)) (compactLeviRealPointHom_separating (p + q) (c₁))
     (fun k ↦ compactLeviRealPointHom_fixed (p + q) (c₁) k)
     Spos.HY Spos.Y_irreducible Spos.HY_ne_zero

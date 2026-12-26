@@ -130,7 +130,7 @@ theorem prescribedPlaneLineWall_raised_after_fine_comparison
     (i : Fin (complementaryWallTimes (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)
       (S.map (plateauTrivialLineAxis e))).card) (t : J → ℂ) (v : ℂ)
     (p : Fin R) (q : Fin b) (sgn : Bool)
-    (Z : PairModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
     (hc : ∀ j l : Fin 3, signedWeight wallSplit (planeAxis j) = signedWeight wallSplit (planeAxis l))
     (G : K →* O) (hG : ∀ g, (G g).val.val = planeWallActiveMatrix planeFrame wallSplit ε g)
     {W₀ : Type} [AddCommGroup W₀] [Module ℂ W₀] (ω : Representation ℂ K W₀)

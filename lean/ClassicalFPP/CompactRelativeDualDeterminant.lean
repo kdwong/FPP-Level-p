@@ -16,7 +16,7 @@ universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -34,39 +34,41 @@ local notation "c" => quotientAdjointComodule H P Q hi hB
 with its rational compact coaction extends to the larger pair with zero Lie algebra action. -/
 abbrev compactRelativeDualDeterminant
     (htrace : ∀ x : H, LinearMap.trace ℂ (W) (quotientAdjointLieHom H x) = 0) :
-    PairModule.{u} P where
+    GKModule.{u} P where
   V := ModuleCat.of ℂ (Det)
   action := 0
   coaction := exteriorPowerDualComodule (c) hB (m)
-  differential D := by
-    let E := relativeExteriorPairModule H P Q hP hi hB hinc hder (m)
-    let _ : FiniteDimensional ℂ E.V :=
-      Module.Finite.of_basis ((Module.finBasis ℂ (W)).exteriorPower (m))
-    let E' := PairModule.finiteDualModule hB E
-    have hz : E'.action (Q.inclusion D) = 0 := by
-      apply LinearMap.ext
-      intro f
-      apply LinearMap.ext
-      intro w
-      change E'.action (Q.inclusion D) f w = 0
-      rw [PairModule.finiteDualModule_action_apply hB E]
-      let z : ⋀[ℂ]^(m) (W) := w
-      let α : Det := f
-      have he : exteriorAction (quotientAdjointLieHom H (Q.inclusion D)) (m) z = 0 :=
-        (topExteriorAction_eq_trace (quotientAdjointLieHom H (Q.inclusion D)) z).trans
-          ((congrArg (fun t : ℂ ↦ t • z) (htrace (Q.inclusion D))).trans (zero_smul ℂ z))
-      change -α (exteriorAction (quotientAdjointLieHom H (Q.inclusion D)) (m) z) = 0
-      exact (congrArg (fun t ↦ -α t) he).trans (by simp)
-    exact hz.symm.trans (E'.differential D)
-  covariance := ⟨0, by
-    apply TensorProduct.ext'
-    intro x f
-    rfl⟩
+  compatible := by
+    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+    · intro D
+      let E := relativeExteriorGKModule H P Q hP hi hB hinc hder (m)
+      let _ : FiniteDimensional ℂ E.V :=
+        Module.Finite.of_basis ((Module.finBasis ℂ (W)).exteriorPower (m))
+      let E' := GKModule.finiteDualModule hB E
+      have hz : E'.action (Q.inclusion D) = 0 := by
+        apply LinearMap.ext
+        intro f
+        apply LinearMap.ext
+        intro w
+        change E'.action (Q.inclusion D) f w = 0
+        rw [GKModule.finiteDualModule_action_apply hB E]
+        let z : ⋀[ℂ]^(m) (W) := w
+        let α : Det := f
+        have he : exteriorAction (quotientAdjointLieHom H (Q.inclusion D)) (m) z = 0 :=
+          (topExteriorAction_eq_trace (quotientAdjointLieHom H (Q.inclusion D)) z).trans
+            ((congrArg (fun t : ℂ ↦ t • z) (htrace (Q.inclusion D))).trans (zero_smul ℂ z))
+        change -α (exteriorAction (quotientAdjointLieHom H (Q.inclusion D)) (m) z) = 0
+        exact (congrArg (fun t ↦ -α t) he).trans (by simp)
+      exact hz.symm.trans (E'.differential D)
+    · exact ⟨0, by
+      apply TensorProduct.ext'
+      intro x f
+      rfl⟩
 
-variable (Y : PairModule.{u} P)
+variable (Y : GKModule.{u} P)
   (htrace : ∀ x : H, LinearMap.trace ℂ (g ⧸ H.toSubmodule) (quotientAdjointLieHom H x) = 0)
 
-local notation "Yt" => PairModule.tensorProduct
+local notation "Yt" => GKModule.tensorProduct
   (compactRelativeDualDeterminant H P Q hP hi hB hinc hder htrace) Y hB
 
 private abbrev bracket : g →ₗ[ℂ] g →ₗ[ℂ] g := (LieAlgebra.ad ℂ g).toLinearMap
@@ -81,7 +83,7 @@ theorem compactRelativeDualDeterminant_projectedAction
       ω ⊗ₜ[ℂ] ((Y.action.toLinearMap.comp s -
         determinantCoefficientAction (E := Y.V) (projectedBracket H.toSubmodule.mkQ s bracket)) a v) := by
   let L := compactRelativeDualDeterminant H P Q hP hi hB hinc hder htrace
-  have h := PairModule.tensorProduct_action_tmul L Y hB (s a) (show L.V from ω) v
+  have h := GKModule.tensorProduct_action_tmul L Y hB (s a) (show L.V from ω) v
   refine h.trans ?_
   change 0 ⊗ₜ[ℂ] v + ω ⊗ₜ[ℂ] Y.action (s a) v = _
   have hz : determinantCoefficientAction (E := Y.V) (projectedBracket H.toSubmodule.mkQ s bracket) a = 0 := by
@@ -90,4 +92,3 @@ theorem compactRelativeDualDeterminant_projectedAction
   rfl
 
 end ClassicalFPP.LieCochain
-

@@ -64,10 +64,10 @@ local notation:max "θ" A:arg side:arg => ρ (endNativeCompactType A side)
 active compact multiplicity. It is stated on the inducing evaluations
 and concerns only the algebraic relative standard modules. -/
 def PrescribedEndLowestNormalization
-    (Z : PairModule P₀) (A : ℕ) (T : V Z false ⟶ V Z true) : Prop :=
+    (Z : GKModule P₀) (A : ℕ) (T : V Z false ⟶ V Z true) : Prop :=
   ∀ (c : (B y) →ₐc[ℂ] C₁)
     (_ : c.comp (lemma47SplitCompactComplexRestriction y) = lemma47NativeBlockCoordinate axes)
     (l : (θ A false).IntertwiningMap ((ρ (V Z false).coaction).comp (BialgHom.mapDomain c))),
-      ∀ u, ev Z true (PairModule.linearMap T (l u)) = ev Z false (l u)
+      ∀ u, ev Z true (GKModule.linearMap T (l u)) = ev Z false (l u)
 
 end ClassicalFPP.SectionFour

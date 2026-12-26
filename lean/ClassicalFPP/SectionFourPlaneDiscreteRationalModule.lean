@@ -99,15 +99,16 @@ def planeDiscreteRationalActionHom (k : ℕ) (hk : 0 < k) :
 /-- The full rational plane discrete-series module. The vector space,
 Cartan operator and ladder operators are exactly the existing ones. -/
 def planeDiscreteRationalModule (k : ℕ) (hk : 0 < k) :
-    PairModule planeRationalPair where
+    GKModule planeRationalPair where
   «V» := ModuleCat.of ℂ V
   action := planeDiscreteLieAction k
   coaction := planeDiscreteRationalCompact k hk
-  differential := by
-    intro D
-    change planeDiscreteLieAction k (planeOrthogonalTangentCoefficient D • planeH) = _
-    rw [map_smul, planeDiscreteLieAction_H]
-    exact (planeDiscreteRationalCompact_differential k hk D).symm
-  covariance := ⟨planeDiscreteRationalActionHom k hk, rfl⟩
+  compatible := by
+    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+    · intro D
+      change planeDiscreteLieAction k (planeOrthogonalTangentCoefficient D • planeH) = _
+      rw [map_smul, planeDiscreteLieAction_H]
+      exact (planeDiscreteRationalCompact_differential k hk D).symm
+    · exact ⟨planeDiscreteRationalActionHom k hk, rfl⟩
 
 end ClassicalFPP.SectionFour.RealPlane

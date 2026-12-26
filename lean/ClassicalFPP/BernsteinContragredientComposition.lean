@@ -5,7 +5,7 @@ import ClassicalFPP.PairTensorDualRestrictionComparison
 
 noncomputable section
 
-open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.PairModule
+open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.GKModule
 open scoped TensorProduct
 
 namespace ClassicalFPP.PairHecke
@@ -20,13 +20,13 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T U : PairModule.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
+  (T U : GKModule.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
 
 local notation "R" => restrictCompactFunctor r
 local notation "T₀" => restrictCompact r T
@@ -80,7 +80,7 @@ local notation "a" => tensorDualCompIso hC T U
 set_option maxHeartbeats 1950000 in
 set_option maxRecDepth 6000 in
 set_option backward.isDefEq.respectTransparency false in
-private theorem bernsteinContragredientCoefficientComp_compare (X : PairModule.{u} Q) :
+private theorem bernsteinContragredientCoefficientComp_compare (X : GKModule.{u} Q) :
     (b).hom.app X ≫ (aR).app X ≫ (aTU).app X =
       (RT).map ((aU).app X) ≫ (aT).app ((GU₀).obj X) ≫ (k).hom.app X := by
   let U₁ := (UᵛR)
@@ -136,7 +136,7 @@ set_option maxRecDepth 6500 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Two contragredient Bernstein projections agree with the single projection
 for the dual of the tensor product. -/
-theorem bernsteinTensorContragredientProjection_comp (X : PairModule.{u} Q) :
+theorem bernsteinTensorContragredientProjection_comp (X : GKModule.{u} Q) :
     (GT).map (((q) U).hom.app X) ≫ ((q) T).hom.app ((GU₀).obj X) ≫ (Ind).map ((k).hom.app X) =
       (a).hom.app ((Ind).obj X) ≫ ((q) (TU)).hom.app X := by
   let pU := (p) (Uᵛ)
@@ -175,7 +175,7 @@ theorem bernsteinTensorContragredientProjection_comp (X : PairModule.{u} Q) :
 
 section Derived
 
-variable [EnoughProjectives (PairModule.{u} Q)]
+variable [EnoughProjectives (GKModule.{u} Q)]
 
 local notation "LInd" => bernsteinDerived D hD hDfin S hS hSfin r hP hQ
 local notation "qD" => bernsteinDerivedContragredientProjectionObj D hD hDfin S hS hSfin r hP hQ i₀ h₀ hC hB
@@ -192,7 +192,7 @@ set_option maxRecDepth 6000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Successive projections with contragredient coefficients agree with the
 single projection in every left derived degree. -/
-theorem bernsteinDerivedContragredientProjection_comp {X : PairModule.{u} Q}
+theorem bernsteinDerivedContragredientProjection_comp {X : GKModule.{u} Q}
     (J : ProjectiveResolution X) (n : ℕ) :
     (GT).map (((qD) U J n).hom) ≫ ((qD) T ((GU₀).mapProjectiveResolution J) n).hom ≫
       ((LInd) n).map ((k).hom.app X) =

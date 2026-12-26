@@ -10,12 +10,12 @@ open scoped TensorProduct
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 variable {A B B' g d d' : Type} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [CommRing B'] [HopfAlgebra ℂ B']
     [LieRing g] [LieAlgebra ℂ g] [LieRing d] [LieAlgebra ℂ d] [LieRing d'] [LieAlgebra ℂ d']
-    {P : AlgebraicPair A g} {L : AlgebraicPair B d} {L' : AlgebraicPair B' d'}
+    {P : PairCoordinates A g} {L : PairCoordinates B d} {L' : PairCoordinates B' d'}
 
 /-- Conjugation of parabolic evaluation with the compact coordinate
 algebra transported by the specified map. -/
@@ -25,7 +25,7 @@ theorem intertwinesRestriction_translate_along
     {j : d →ₗ⁅ℂ⁆ g} {j' : d' →ₗ⁅ℂ⁆ g} {r : A →ₗ[ℂ] B} {r' : A →ₗ[ℂ] B'}
     (q : B →ₗ[ℂ] B') (hr : q.comp r = r')
     (p : d' →ₗ⁅ℂ⁆ d) (hp : ∀ x, atPoint k.ofConv P.adjoint (j' x) = j (p x))
-    {X : PairModule P} {W : PairModule L} {W' : PairModule L'}
+    {X : GKModule P} {W : GKModule L} {W' : GKModule L'}
     (U : W.V →ₗ[ℂ] W'.V)
     (hU : ∀ x w, U (W.action (p x) w) = W'.action x (U w))
     (hUc : W'.coact.comp U = (TensorProduct.map U q).comp W.coact)
@@ -49,20 +49,20 @@ theorem intertwinesRestriction_translate_along
     rw [h₁, h₂, h₃]
     simp only [TensorProduct.map_map, LinearMap.comp_id, LinearMap.comp_assoc, hr]
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule
 
 namespace ClassicalFPP.OrdinaryInduction.NormalizedData
 
-open PairModule ClassicalFPP.SectionFour
+open GKModule ClassicalFPP.SectionFour
 
 variable {A B B' g l l' : Type} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [CommRing B'] [HopfAlgebra ℂ B']
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l] [LieRing l'] [LieAlgebra ℂ l']
-    {P : AlgebraicPair A g} {L : AlgebraicPair B l} {L' : AlgebraicPair B' l'}
+    {P : PairCoordinates A g} {L : PairCoordinates B l} {L' : PairCoordinates B' l'}
     (N : NormalizedData P L) (N' : NormalizedData P L')
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule L)
-    (χ' : PairCharacter N'.parabolicData.parabolicPair) (Z' : PairModule L')
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule L)
+    (χ' : PairCharacter N'.parabolicData.parabolicPair) (Z' : GKModule L')
 
 local notation "D" => N.parabolicData.parabolic
 local notation "D'" => N'.parabolicData.parabolic

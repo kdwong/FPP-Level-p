@@ -23,13 +23,13 @@ universe u
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
     [LieRing l] [LieAlgebra ℂ l]
-    {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+    {P : PairCoordinates A g} {L : PairCoordinates B l}
     (N : NormalizedData P L)
     (τ : PairCharacter N.parabolicData.parabolicPair)
     (hp : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hcentre : ∀ z : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g),
       (EnvelopingCoaction.comodule P.adjoint hp).coact z.val = z.val ⊗ₜ[ℂ] (1 : A))
-    (Z : PairModule.{u} L)
+    (Z : GKModule.{u} L)
     {χ : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g) →ₐ[ℂ] ℂ}
 
 local notation "W" => pairCharacterTwist τ (N.inflationFunctor.obj Z)
@@ -42,16 +42,16 @@ theorem parameterFunctor_hasInfinitesimalCharacter
     (hχ : HasInfinitesimalCharacter
       (EnvelopingCoinduction.action N.parabolicData.parabolic (W).action) χ) :
     HasInfinitesimalCharacter ((N.parameterFunctor τ hp).obj Z).action χ := by
-  let Y : PairModule.{u} N.parabolicData.ambientPair :=
+  let Y : GKModule.{u} N.parabolicData.ambientPair :=
     RationalCoinduction.coinduced.{u, u, u} N.parabolicData.parabolic W
       N.parabolicData.ambient_bracket
   have hY : HasInfinitesimalCharacter Y.action χ :=
     RationalCoinduction.hasInfinitesimalCharacter_of_enveloping N.parabolicData.parabolic W
       N.parabolicData.ambient_bracket hχ
   change HasInfinitesimalCharacter
-    ((PairModule.zuckermanFunctor (P := P) (Q := N.parabolicData.ambientPair) hp
+    ((GKModule.zuckermanFunctor (P := P) (Q := N.parabolicData.ambientPair) hp
       N.parabolicData.compact.coordinate.toCoalgHom.toLinearMap).obj Y).action χ
-  exact PairModule.zuckermanFunctor_hasInfinitesimalCharacter N.parabolicData.compact hp
+  exact GKModule.zuckermanFunctor_hasInfinitesimalCharacter N.parabolicData.compact hp
     hcentre Y χ hY
 
 /-- The specified quotient of the ordinary induced representation inherits
@@ -59,14 +59,14 @@ the infinitesimal character computed on the full enveloping coinduction. -/
 theorem quotient_hasInfinitesimalCharacter
     (hχ : HasInfinitesimalCharacter
       (EnvelopingCoinduction.action N.parabolicData.parabolic (W).action) χ)
-    {X : PairModule.{u} P} (q : (N.parameterFunctor τ hp).obj Z ⟶ X)
-    (hq : Function.Surjective (PairModule.linearMap q)) :
+    {X : GKModule.{u} P} (q : (N.parameterFunctor τ hp).obj Z ⟶ X)
+    (hq : Function.Surjective (GKModule.linearMap q)) :
     HasInfinitesimalCharacter X.action χ := by
   let Y := (N.parameterFunctor τ hp).obj Z
   refine (N.parameterFunctor_hasInfinitesimalCharacter τ hp hcentre Z hχ).of_surjective
-    (PairModule.linearMap q) hq (fun a v ↦ ?_)
+    (GKModule.linearMap q) hq (fun a v ↦ ?_)
   letI := Y.envelopingModule
   letI := X.envelopingModule
-  exact (PairModule.envelopingLinearMap (PairModule.morphism_intertwines q)).map_smul a v
+  exact (GKModule.envelopingLinearMap (GKModule.morphism_intertwines q)).map_smul a v
 
 end ClassicalFPP.OrdinaryInduction.NormalizedData

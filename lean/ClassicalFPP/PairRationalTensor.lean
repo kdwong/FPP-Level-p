@@ -14,14 +14,14 @@ set_option maxHeartbeats 900000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 attribute [local instance] LieRing.ofAssociativeRing
 
 universe u
 
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℂ A]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair A g}
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g}
 
 private def swapComodule {V W : Type u} [AddCommGroup V] [Module ℂ V]
     [AddCommGroup W] [Module ℂ W] [TauCeti.Comodule ℂ A V] [TauCeti.Comodule ℂ A W] :
@@ -40,7 +40,7 @@ private def swapComodule {V W : Type u} [AddCommGroup V] [Module ℂ V]
   exact tensorCombine_comm (TauCeti.Comodule.coact (R := ℂ) (C := A) v)
     (TauCeti.Comodule.coact (R := ℂ) (C := A) w)
 
-variable (X Y : PairModule.{u} P)
+variable (X Y : GKModule.{u} P)
 
 private def rationalTensorAction : g →ₗ⁅ℂ⁆ Module.End ℂ (X.V ⊗[ℂ] Y.V) :=
   letI := LieRingModule.compLieHom X.V X.action
@@ -54,13 +54,13 @@ private theorem rationalTensorAction_tmul (x : g) (v : X.V) (w : Y.V) :
       X.action x v ⊗ₜ[ℂ] w + v ⊗ₜ[ℂ] Y.action x w := rfl
 
 include X Y in
-/-- The tensor product of pair modules with diagonal Lie action and
+/-- The tensor product of joint modules with diagonal Lie action and
 the tensor product of their rational compact coactions. -/
-@[instance_reducible] def rationalTensorProduct : PairModule.{u} P := by
+@[instance_reducible] def rationalTensorProduct : GKModule.{u} P := by
   let _ := X.coaction
   let _ := Y.coaction
   let _ := tensor ℂ A X.V Y.V
-  refine ⟨ModuleCat.of ℂ (X.V ⊗[ℂ] Y.V), rationalTensorAction X Y, tensor ℂ A X.V Y.V, ?_, ?_⟩
+  refine ⟨ModuleCat.of ℂ (X.V ⊗[ℂ] Y.V), rationalTensorAction X Y, tensor ℂ A X.V Y.V, (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩⟩
   · intro D
     apply TensorProduct.ext'
     intro v w
@@ -94,4 +94,4 @@ the tensor product of their rational compact coactions. -/
       X.action x v ⊗ₜ[ℂ] w + v ⊗ₜ[ℂ] Y.action x w :=
   rationalTensorAction_tmul X Y x v w
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

@@ -6,7 +6,7 @@ import ClassicalFPP.RelativePairCoinvariantBoundary
 noncomputable section
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.LieCochain
@@ -15,7 +15,7 @@ universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -23,10 +23,10 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
   (hder : letI := P.adjoint
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
-  (hQ : Function.Surjective Q.inclusion) (Y : PairModule.{u} P)
+  (hQ : Function.Surjective Q.inclusion) (Y : GKModule.{u} P)
 
 set_option allowUnsafeReducibility true in
-attribute [local reducible] PairModule.restrictLieFunctor PairModule.inflate
+attribute [local reducible] GKModule.restrictLieFunctor GKModule.inflate
 
 local notation "C" => compactPairRelativeChainComplex H P Q hP hi hB Y
 local notation "R" => relativePairTensorCoinvariantComplex H P Q hP hi hB hinc hder Y
@@ -86,7 +86,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem relativePairTensorCoinvariantChainIso_inv_tmul (n : ℕ) (w : ⋀[ℂ]^n g) (y : Y.V) :
     (relativePairTensorCoinvariantChainIso H P Q hP hi hB hinc hder hQ Y).inv.f n
         ((coinvariantRelations (tensorProduct ((relativePairComplex H P Q hP hi hB hinc hder).X n) Y hB)).mkQ
-          (compactLieInducedGenerator H (relativeExteriorPairModule H P Q hP hi hB hinc hder n).action
+          (compactLieInducedGenerator H (relativeExteriorGKModule H P Q hP hi hB hinc hder n).action
             (exteriorPower.map n H.toSubmodule.mkQ w) ⊗ₜ[ℂ] y)) =
       compactPairRelativeChainProjection H P Q hP hi hB Y n (w ⊗ₜ[ℂ] y) := by
   let e₀ := relativePairTensorCoinvariantChainIso H P Q hP hi hB hinc hder hQ Y
@@ -96,7 +96,7 @@ theorem relativePairTensorCoinvariantChainIso_inv_tmul (n : ℕ) (w : ⋀[ℂ]^n
     (congrArg (fun f ↦ f (compactPairRelativeChainProjection H P Q hP hi hB Y n (w ⊗ₜ[ℂ] y)))
       (HomologicalComplex.congr_hom e₀.hom_inv_id n))
 
-variable {Y' : PairModule.{u} P} (f : Y ⟶ Y')
+variable {Y' : GKModule.{u} P} (f : Y ⟶ Y')
 
 local notation "K" => relativePairComplex H P Q hP hi hB hinc hder
 local notation "R'" => relativePairTensorCoinvariantComplex H P Q hP hi hB hinc hder Y'
@@ -136,7 +136,7 @@ theorem relativePairTensorCoinvariantChainIso_naturality :
       rw [exteriorPower.map_id, TensorProduct.map_tmul, LinearMap.id_apply]
     simp only [LinearMap.comp_apply, he]
     let I := (K).X n
-    let Z := relativeExteriorPairModule H P Q hP hi hB hinc hder n
+    let Z := relativeExteriorGKModule H P Q hP hi hB hinc hder n
     let u : I.V := compactLieInducedGenerator H Z.action (exteriorPower.map n H.toSubmodule.mkQ z)
     let a := tensorRightFactorMap hB I f
     change (coinvariantRelations (tensorProduct I Y' hB)).mkQ (u ⊗ₜ[ℂ] linearMap f v) =

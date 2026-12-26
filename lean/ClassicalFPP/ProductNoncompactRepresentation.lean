@@ -97,7 +97,7 @@ private theorem exists_noncompact_subcomodule :
       S.toSubmodule = (productCartanPair P Q).p := by
   let _ := P.adjoint
   let _ := Q.adjoint
-  let R := productAlgebraicPair P.algebraicPair Q.algebraicPair
+  let R := productPairCoordinates P.pairCoordinates Q.pairCoordinates
   let E := productComplexificationLieEquiv g h
   have hf := exists_corestricted_product_map
     (C₁ := ℂ ⊗[ℝ] A₁) (C₂ := ℂ ⊗[ℝ] A₂) (C := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))

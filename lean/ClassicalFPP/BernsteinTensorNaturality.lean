@@ -6,7 +6,7 @@ import ClassicalFPP.LeftDerivedCoherence
 
 noncomputable section
 
-open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.PairModule
+open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.GKModule
 open scoped TensorProduct
 
 namespace ClassicalFPP.PairHecke
@@ -21,13 +21,13 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  {T U : PairModule.{u} P} [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
+  {T U : GKModule.{u} P} [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
   (e : T ≅ U)
 
 local notation "Ind" => bernsteinFunctor D hD hDfin S hS hSfin r hP hQ
@@ -37,9 +37,9 @@ local notation "F'" => tensorRight U hC
 local notation "F₀" => tensorRight (restrictCompact r T) hB
 local notation "F₀'" => tensorRight (restrictCompact r U) hB
 local notation "p" => bernsteinTensorProjectionIso D hD hDfin S hS hSfin r hP hQ i₀ h₀ hC hB
-local notation "uT" => tensorRightFactorNatTrans hC (@Iso.hom (PairModule P) _ T U e)
+local notation "uT" => tensorRightFactorNatTrans hC (@Iso.hom (GKModule P) _ T U e)
 local notation "u₀" => tensorRightFactorNatTrans hB
-  (CategoryTheory.Functor.map (R) (@Iso.hom (PairModule P) _ T U e))
+  (CategoryTheory.Functor.map (R) (@Iso.hom (GKModule P) _ T U e))
 local notation "ξ" => CompactHecke.regularDensityEquiv D hD hDfin i₀ h₀
 local notation "ρ" => compactTensorQuotient D hD hDfin P hP
 local notation "M" => bernsteinTmul D hD hDfin S hS hSfin r hP hQ
@@ -49,7 +49,7 @@ set_option maxRecDepth 6000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Changing the finite tensor factor by a pair isomorphism commutes with
 the ordinary Bernstein tensor projection. -/
-theorem bernsteinTensorProjection_factorIso (X : PairModule.{u} Q) :
+theorem bernsteinTensorProjection_factorIso (X : GKModule.{u} Q) :
     (uT).app ((Ind).obj X) ≫ ((p) U).hom.app X =
       ((p) T).hom.app X ≫ (Ind).map ((u₀).app X) := by
   let Y := (F₀).obj X
@@ -112,7 +112,7 @@ theorem bernsteinTensorProjection_factorIso (X : PairModule.{u} Q) :
 
 section Derived
 
-variable [EnoughProjectives (PairModule.{u} Q)]
+variable [EnoughProjectives (GKModule.{u} Q)]
 
 local notation "LInd" => bernsteinDerived D hD hDfin S hS hSfin r hP hQ
 local notation "pD" => bernsteinDerivedTensorIsoObj D hD hDfin S hS hSfin r hP hQ i₀ h₀ hC hB
@@ -130,7 +130,7 @@ set_option maxHeartbeats 1000000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Changing the finite tensor factor commutes with the Bernstein tensor
 projection in each left derived degree. -/
-theorem bernsteinDerivedTensorProjection_factorIso {X : PairModule.{u} Q}
+theorem bernsteinDerivedTensorProjection_factorIso {X : GKModule.{u} Q}
     (P' : ProjectiveResolution X) (n : ℕ) :
     (uT).app (((LInd) n).obj X) ≫ ((pD) U P' n).hom =
       ((pD) T P' n).hom ≫ ((LInd) n).map ((u₀).app X) :=

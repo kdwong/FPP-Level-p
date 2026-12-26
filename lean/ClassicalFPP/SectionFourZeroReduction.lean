@@ -50,7 +50,7 @@ variable {A₀ B g₀ V : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B} {X : HCModule P V}
+  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B} {X : HarishChandraAction P V}
 
 /-- The last contradiction in Proposition 4.3 uses an actual selected
 constituent and gives a proper cohomological realization if every zero-block

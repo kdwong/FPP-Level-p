@@ -10,7 +10,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -23,8 +23,8 @@ variable {A₀ B g₀ κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   [DecidableEq κ] {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (Z : PairModule.{u} Q.leviPair)
-  (T : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (Z : GKModule.{u} Q.leviPair)
+  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
@@ -46,7 +46,7 @@ local instance topCoefficientTargetAddCommGroup : AddCommGroup (U) := TensorProd
 local notation "OT" => Q.compactOppositeTypeCoefficient hC hB T
 local notation "OTD" => Q.compactOppositeTypeDualCoefficient hC hB T
 local notation "QT" => Q.CompactOppositeNilradicalCoinvariants hC hB (OT)
-local notation "ρT" => LinearMap.comp (LieHom.toLinearMap (PairModule.action (OT)))
+local notation "ρT" => LinearMap.comp (LieHom.toLinearMap (GKModule.action (OT)))
   (LieHom.toLinearMap (LieSubalgebra.incl (Q.compactOppositeNilradical)))
 local notation "pT" => Submodule.mkQ (actionCoinvariantRelations (ρT))
 local notation "ICY" => Q.compactOppositeNilradicalInvariants hC hB (CY)
@@ -58,7 +58,7 @@ local instance topCoefficientTypeFinite : FiniteDimensional ℂ (OT).V :=
 
 /-- Inclusion of the actual nilradical-invariant determinant coefficient
 into the original complete exterior coefficient is rational equivariant. -/
-def compactOppositeTopInvariantInclusion (Y : PairModule.{u} (Q.compactOppositeParabolicPair hC hB)) :
+def compactOppositeTopInvariantInclusion (Y : GKModule.{u} (Q.compactOppositeParabolicPair hC hB)) :
     letI := rationalChainComodule (cN) (Q.compactOppositeNilradicalInvariantCoaction hC hB Y) Q.degree
     letI := rationalChainComodule (cN) Y.coaction Q.degree
     Hom ℂ B (Chains (N) (Q.compactOppositeNilradicalInvariants hC hB Y) Q.degree)
@@ -132,4 +132,3 @@ theorem compactOppositeTopTypeDual_projection :
 
 
 end ClassicalFPP.ProperThetaStableParabolic
-

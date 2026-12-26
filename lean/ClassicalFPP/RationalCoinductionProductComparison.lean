@@ -25,22 +25,22 @@ universe u
 variable {A B g h : Type u} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℝ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
   (p : LieSubalgebra ℂ g) (q : LieSubalgebra ℂ h)
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A) g} {Q : AlgebraicPair (ℂ ⊗[ℝ] B) h}
-  {Pp : AlgebraicPair (ℂ ⊗[ℝ] A) p} {Qq : AlgebraicPair (ℂ ⊗[ℝ] B) q}
-  (Z : PairModule.{u} Pp) (W : PairModule.{u} Qq)
+  {P : PairCoordinates (ℂ ⊗[ℝ] A) g} {Q : PairCoordinates (ℂ ⊗[ℝ] B) h}
+  {Pp : PairCoordinates (ℂ ⊗[ℝ] A) p} {Qq : PairCoordinates (ℂ ⊗[ℝ] B) q}
+  (Z : GKModule.{u} Pp) (W : GKModule.{u} Qq)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (A ⊗[ℝ] B)))
-  (hR : EnvelopingCoaction.PreservesBracket (productAlgebraicPair P Q).adjoint)
+  (hR : EnvelopingCoaction.PreservesBracket (productPairCoordinates P Q).adjoint)
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ
 local notation "ρ" => UniversalEnvelopingAlgebra.lift ℂ
 local notation "Umap" => TauCeti.UniversalEnvelopingAlgebra.map ℂ
 private abbrev productComparisonCoinduced {D k : Type u} [CommRing D] [HopfAlgebra ℂ D]
     [LieRing k] [LieAlgebra ℂ k] (s : LieSubalgebra ℂ k)
-    {L : AlgebraicPair D k} {M : AlgebraicPair D s}
-    (A : PairModule.{u} M) (hL : EnvelopingCoaction.PreservesBracket L.adjoint) :
-    PairModule.{u} L := coinduced.{u,u,u} s A hL
+    {L : PairCoordinates D k} {M : PairCoordinates D s}
+    (A : GKModule.{u} M) (hL : EnvelopingCoaction.PreservesBracket L.adjoint) :
+    GKModule.{u} L := coinduced.{u,u,u} s A hL
 
 local notation "X" => productComparisonCoinduced (D := ℂ ⊗[ℝ] A) (L := P) p Z hP
 local notation "Y" => productComparisonCoinduced (D := ℂ ⊗[ℝ] B) (L := Q) q W hQ
@@ -53,7 +53,7 @@ local notation "ZW" =>
   productParabolicCoefficient (A := A) (B := B) (g := g) (h := h) p q Pp Qq hC Z W
 local notation "Cp" => ℂ ⊗[ℝ] (A ⊗[ℝ] B)
 local notation "Pprod" =>
-  productAlgebraicPair (A₁ := A) (A₂ := B) (g := g) (h := h) P Q
+  productPairCoordinates (A₁ := A) (A₂ := B) (g := g) (h := h) P Q
 local notation "R" =>
   productComparisonCoinduced (D := Cp) (k := g × h) (L := (Pprod))
     (M := productParabolicPair (A := A) (B := B) (g := g) (h := h) p q Pp Qq) (pq) (ZW) hR
@@ -69,18 +69,18 @@ local notation "Ev" =>
 /-- The two counit identities, before specializing to a product parabolic. -/
 private theorem exists_coinduction_counit {D l : Type u} [CommRing D] [HopfAlgebra ℂ D]
     [LieRing l] [LieAlgebra ℂ l] (r : LieSubalgebra ℂ l)
-    {L : AlgebraicPair D l} {M : AlgebraicPair D r}
-    (V : PairModule.{u} M) (hL : EnvelopingCoaction.PreservesBracket L.adjoint) :
-    let S : PairModule.{u} L := productComparisonCoinduced (L := L) r V hL
+    {L : PairCoordinates D l} {M : PairCoordinates D r}
+    (V : GKModule.{u} M) (hL : EnvelopingCoaction.PreservesBracket L.adjoint) :
+    let S : GKModule.{u} L := productComparisonCoinduced (L := L) r V hL
     ∃ e : S.V →ₗ[ℂ] V.V,
-      PairModule.IntertwinesRestriction r.incl LinearMap.id S V e ∧
+      GKModule.IntertwinesRestriction r.incl LinearMap.id S V e ∧
       ∀ (a : U l) (v : S.V), e (ρ S.action a v) = toEnveloping r (P := L) V hL v a :=
   ⟨inducingEvaluation r (P := L) V hL, inducingEvaluation_intertwines r (P := L) V hL,
     inducingEvaluation_enveloping_action r (P := L) V hL⟩
 
 private theorem exists_productCoinduction_lift :
-    let S₀ : PairModule.{u} (Pprod) := (T)
-    let S₁ : PairModule.{u} (Pprod) := (R)
+    let S₀ : GKModule.{u} (Pprod) := (T)
+    let S₁ : GKModule.{u} (Pprod) := (R)
     let ev : S₁.V → U (g × h) → Z.V ⊗[ℂ] W.V := (Ev)
     ∃ F : S₀.V →ₗ[ℂ] S₁.V, S₀.Intertwines S₁ F ∧
       ∀ (a : U (g × h)) (v : S₀.V), ev (F.toFun v) a =
@@ -98,8 +98,8 @@ private theorem exists_productCoinduction_lift :
 /-- The canonical intertwining map to product rational coinduction,
 specified on every product enveloping element. -/
 theorem exists_productCoinduction_map :
-    let S₀ : PairModule.{u} (Pprod) := (T)
-    let S₁ : PairModule.{u} (Pprod) := (R)
+    let S₀ : GKModule.{u} (Pprod) := (T)
+    let S₁ : GKModule.{u} (Pprod) := (R)
     let ev : S₁.V → U (g × h) → Z.V ⊗[ℂ] W.V := (Ev)
     let tmul : (X).V ⊗[ℂ] (Y).V ≃ₗ[ℂ] S₀.V := (eT)
 
@@ -167,8 +167,8 @@ set_option backward.isDefEq.respectTransparency.types false in
 /-- For any module over the product pair, a parabolic intertwiner gives
 the four equivariance identities required for partial evaluation. -/
 private theorem product_coordinates_mem_range
-    (S : PairModule.{u} (Pprod)) (e : S.V →ₗ[ℂ] Z.V ⊗[ℂ] W.V)
-    (he : PairModule.IntertwinesRestriction (pq).incl LinearMap.id S (ZW) e)
+    (S : GKModule.{u} (Pprod)) (e : S.V →ₗ[ℂ] Z.V ⊗[ℂ] W.V)
+    (he : GKModule.IntertwinesRestriction (pq).incl LinearMap.id S (ZW) e)
     (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A))
     (hB : AlgebraicPointsSeparate (ℂ ⊗[ℝ] B))
     (m : I → U g) (n : J → U h)
@@ -183,8 +183,8 @@ private theorem product_coordinates_mem_range
     ∃ z, finsuppTensorFinsupp ℂ ℂ Z.V W.V I J (TensorProduct.map f k z) = y :=
   exists_joint_evaluation_tensor (C := Cp) (D := ℂ ⊗[ℝ] A) (D' := ℂ ⊗[ℝ] B)
     (g := g) (h := h) (I := I) (J := J) (P := (Pprod)) S P Q
-    (productAlgebraicPair_leftRestriction (A₁ := A) (A₂ := B) P Q)
-    (productAlgebraicPair_rightRestriction (A₁ := A) (A₂ := B) P Q)
+    (productPairCoordinates_leftRestriction (A₁ := A) (A₂ := B) P Q)
+    (productPairCoordinates_rightRestriction (A₁ := A) (A₂ := B) P Q)
     hA hB p q (Q₁ := Pp) (Q₂ := Qq) Z W hP hQ e
     (productParabolic_intertwines_left_lie (A := A) (B := B) p q Pp Qq hC Z W S e he)
     (productParabolic_intertwines_right_lie (A := A) (B := B) p q Pp Qq hC Z W S e he)
@@ -206,8 +206,8 @@ theorem exists_productCoinduction_equiv_of_evaluations
     (hf : Function.Injective f) (hk : Function.Injective k) (hE : Function.Injective E)
     (hf' : ∀ x i, f x i = toEnveloping p (P := P) Z hP x (m i))
     (hk' : ∀ y j, k y j = toEnveloping q (P := Q) W hQ y (n j)) :
-    let S₀ : PairModule.{u} (Pprod) := (T)
-    let S₁ : PairModule.{u} (Pprod) := (R)
+    let S₀ : GKModule.{u} (Pprod) := (T)
+    let S₁ : GKModule.{u} (Pprod) := (R)
     let ev : S₁.V → U (g × h) → Z.V ⊗[ℂ] W.V := (Ev)
     let tmul : (X).V ⊗[ℂ] (Y).V ≃ₗ[ℂ] S₀.V := (eT)
 
@@ -283,8 +283,8 @@ theorem exists_productCoinduction_equiv
     (d₂ : AlgebraicGroupLieAlgebra ℂ (ℂ ⊗[ℝ] B))
     (hd₁ : P.inclusion d₁ = (z : g)) (hd₂ : Q.inclusion d₂ = (w : h))
     (s₁ s₂ : ℂ) (hs₁ : ∀ u, Z.action z u = s₁ • u) (hs₂ : ∀ v, W.action w v = s₂ • v) :
-    let S₀ : PairModule.{u} (Pprod) := (T)
-    let S₁ : PairModule.{u} (Pprod) := (R)
+    let S₀ : GKModule.{u} (Pprod) := (T)
+    let S₁ : GKModule.{u} (Pprod) := (R)
     let ev : S₁.V → U (g × h) → Z.V ⊗[ℂ] W.V := (Ev)
     let tmul : (X).V ⊗[ℂ] (Y).V ≃ₗ[ℂ] S₀.V := (eT)
 
@@ -337,7 +337,7 @@ theorem exists_productCoinduction_equiv_of_whole_second
     (hi : (q.incl.toLinearMap.rTensor (ℂ ⊗[ℝ] B)).comp Qq.adjoint.coact =
       Q.adjoint.coact.comp q.incl.toLinearMap)
     (hq : q.incl.comp Qq.inclusion = Q.inclusion)
-    (hs : Function.Surjective q.incl) (N : PairModule.{u} Q)
+    (hs : Function.Surjective q.incl) (N : GKModule.{u} Q)
     {N₁ : Submodule ℂ g} (h₁ : IsCompl N₁ p.toSubmodule)
     (b₁ : Module.Basis I ℂ N₁) (wt₁ : I → ℂ) (z : p)
     (hb₁ : ∀ i, ⁅(z : g), (b₁ i : g)⁆ = wt₁ i • (b₁ i : g))
@@ -345,12 +345,12 @@ theorem exists_productCoinduction_equiv_of_whole_second
     (d₁ : AlgebraicGroupLieAlgebra ℂ (ℂ ⊗[ℝ] A))
     (hd₁ : P.inclusion d₁ = (z : g))
     (s₁ : ℂ) (hs₁ : ∀ u, Z.action z u = s₁ • u) :
-    let W₀ := (PairModule.restrictLieFunctor q.incl hq hi).obj N
+    let W₀ := (GKModule.restrictLieFunctor q.incl hq hi).obj N
     let V₀ := productParabolicCoefficient p q Pp Qq hC Z W₀
     Nonempty (productPairTensor P Q hC (X) N ≅
       productComparisonCoinduced (D := Cp) (k := g × h) (L := (Pprod))
         (M := productParabolicPair p q Pp Qq) (pq) V₀ hR) := by
-  let W₀ := (PairModule.restrictLieFunctor q.incl hq hi).obj N
+  let W₀ := (GKModule.restrictLieFunctor q.incl hq hi).obj N
   have hqtop : q.toSubmodule = ⊤ := by
     apply top_unique
     intro x _
@@ -367,7 +367,7 @@ theorem exists_productCoinduction_equiv_of_whole_second
     h₁ h₂ b₁ b₂ wt₁ (fun _ ↦ 0) z 0 hb₁ (fun i ↦ nomatch i) hn₁ (fun i ↦ nomatch i)
     d₁ 0 hd₁ (by simp) s₁ 0 hs₁ (by simp)
   obtain ⟨f, hf, _⟩ := hproduct
-  let ef := PairModule.isoOfLinearEquiv f hf
+  let ef := GKModule.isoOfLinearEquiv f hf
   let eN := evaluationIsoOfSurjectiveInclusion q Q Qq hQ hi hq hs N
   exact ⟨productPairTensorIso P Q hC (Iso.refl (X)) eN.symm ≪≫ ef⟩
 

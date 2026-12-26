@@ -1,3 +1,4 @@
+import SharedGK.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneOriginalSourceCartan
 import ClassicalFPP.SectionFourPlaneCircleIntegration
 import ClassicalFPP.SectionFourPlaneSourceMap
@@ -32,7 +33,7 @@ local notation "I₂" => 𝓘(ℝ, Matrix (Fin 2) (Fin 2) ℝ)
 variable {U D : Type*} [AddCommGroup U] [Module ℂ U] [Module.Finite ℂ U]
   [AddCommGroup D] [Module ℂ D] [LieRingModule planeLie D] [LieModule ℂ planeLie D]
   (ρ : Representation ℂ O₂ D)
-  (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ) (O₂).subtype ρ
+  (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ) (O₂).subtype ρ
     ((planeUntwistedAction (D := D)).comp
       (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
   (τ : Representation ℂ planeCompactGroup U)

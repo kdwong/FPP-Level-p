@@ -22,8 +22,8 @@ lean:
   - ClassicalFPP.HarishChandraForms
   declarations:
   - ClassicalFPP.CompactType.isotypic_sum_nondegenerate_of_compactPoints
-  - ClassicalFPP.HCModule.InvariantHermitianForm.firstNoncompactLevel_nondegenerate
-  - ClassicalFPP.HCModule.InvariantHermitianForm.firstNoncompactLevel_positive_after_rescaling
+  - ClassicalFPP.HarishChandraAction.InvariantHermitianForm.firstNoncompactLevel_nondegenerate
+  - ClassicalFPP.HarishChandraAction.InvariantHermitianForm.firstNoncompactLevel_positive_after_rescaling
 verification:
   statement: accepted
   proof: accepted

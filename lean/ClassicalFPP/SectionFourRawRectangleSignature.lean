@@ -13,7 +13,7 @@ namespace ClassicalFPP.SectionFour
 
 universe u
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g}
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g}
 
 /-- If an interior half-content rectangle has no directional witness
 satisfying the original row inequalities, an original unit-content

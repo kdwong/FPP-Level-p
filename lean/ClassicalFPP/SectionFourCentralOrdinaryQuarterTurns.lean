@@ -181,7 +181,7 @@ theorem centralOrdinaryQuarterTurns_realSplit_grade (i : Fin n) :
 /-- Conjugation by the quarter turns on the actual complexified Lie
 algebra, with the identical real split coordinate change. -/
 theorem centralOrdinaryQuarterTurns_adjoint_split (y : centralSplitFunctions s hs) :
-    atPoint (k).ofConv (P).algebraicPair.adjoint ((1 : ℂ) ⊗ₜ[ℝ] centralRealSplitLinear s hs y) =
+    atPoint (k).ofConv (P).pairCoordinates.adjoint ((1 : ℂ) ⊗ₜ[ℝ] centralRealSplitLinear s hs y) =
       (1 : ℂ) ⊗ₜ[ℝ] centralRealSplitLinear s hs (centralOrdinaryQuarterTurns_realSplit hs x y) := by
   let z := centralOrdinaryQuarterTurns_realSplit hs x y
   let F := centralRealCartanChange s hs
@@ -386,13 +386,13 @@ theorem centralOrdinaryQuarterTurns_commutes_ordinary (b : O →ₐ[ℂ] ℂ) :
 
 /-- The ambient compact adjoint equivalence used for the normalization. -/
 def centralOrdinaryQuarterTurns_lieEquiv : g ≃ₗ⁅ℂ⁆ g :=
-  atPointLieEquiv (k).ofConv (P).algebraicPair.adjoint (P).preservesBracket
+  atPointLieEquiv (k).ofConv (P).pairCoordinates.adjoint (P).preservesBracket
 
 theorem centralOrdinaryQuarterTurns_symm_apply (z : g) :
     (centralOrdinaryQuarterTurns_lieEquiv hs x).symm z =
-      atPoint k⁻¹.ofConv (P).algebraicPair.adjoint z := by
+      atPoint k⁻¹.ofConv (P).pairCoordinates.adjoint z := by
   let F := centralOrdinaryQuarterTurns_lieEquiv hs x
-  have h : F (atPoint k⁻¹.ofConv (P).algebraicPair.adjoint z) = z := by
+  have h : F (atPoint k⁻¹.ofConv (P).pairCoordinates.adjoint z) = z := by
     dsimp only [F, centralOrdinaryQuarterTurns_lieEquiv]
     rw [atPointLieEquiv_apply, ← atPoint_convMul, mul_inv_cancel, atPoint_convOne]
   exact F.injective ((F.apply_symm_apply z).trans h.symm)
@@ -403,7 +403,7 @@ set_option backward.isDefEq.respectTransparency.types true
 /-- The derivative and the adjoint coaction of the actual ordinary
 compact stabilizer are fixed under the same quarter turns. -/
 theorem centralOrdinaryQuarterTurns_outer_compact
-    {P₁ : AlgebraicPair O g} (r : AlgebraicPair.CompactRestriction (P).algebraicPair P₁)
+    {P₁ : PairCoordinates O g} (r : PairCoordinates.CompactRestriction (P).pairCoordinates P₁)
     (hr : r.coordinate = rO) :
     OrdinaryInduction.SRV.FixedInducingCompact
       («A» := ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra n) («B» := O) (h := g)

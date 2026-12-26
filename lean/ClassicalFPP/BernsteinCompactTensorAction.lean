@@ -5,7 +5,7 @@ import ClassicalFPP.CompactRelativeCoefficientFunctor
 
 noncomputable section
 
-open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.PairModule
+open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.GKModule
 open scoped TensorProduct
 
 namespace ClassicalFPP.PairHecke
@@ -20,15 +20,15 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  [FiniteDimensional ℂ g] [EnoughProjectives (PairModule.{u} Q)]
+  [FiniteDimensional ℂ g] [EnoughProjectives (GKModule.{u} Q)]
   (hfull : Function.Surjective P.inclusion)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
-  (H : LieSubalgebra ℂ g) (M : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (M : PairCoordinates B H)
   (hi : (H.incl.toLinearMap.rTensor B).comp M.adjoint.coact = Q.adjoint.coact.comp H.incl.toLinearMap)
   (hinc : H.incl.comp M.inclusion = Q.inclusion)
   (hder : letI := Q.adjoint
@@ -36,7 +36,7 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
       coactComponent (tangentFunctional B d) x = ⁅Q.inclusion d, x⁆)
   (hM : Function.Surjective M.inclusion)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  (T U : PairModule.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
+  (T U : GKModule.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
 
 local notation "DInd" => bernsteinDerived D hD hDfin S hS hSfin r hP hQ
 local notation "C₁" => coinvariantFunctor P
@@ -84,7 +84,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The Bernstein multiplicity comparison with relative homology is
 independent of the chosen projective resolution. -/
 theorem bernsteinCompactHomIsoRelativeHomology_resolution
-    (X : PairModule.{u} Q) (J J' : ProjectiveResolution X) (n : ℕ) :
+    (X : GKModule.{u} Q) (J J' : ProjectiveResolution X) (n : ℕ) :
     ((b T) X J n).hom = ((b T) X J' n).hom := by
   let φ : ProjectiveResolution.Hom J' J (𝟙 X) :=
     { hom := ProjectiveResolution.lift (𝟙 X) J' J
@@ -102,7 +102,7 @@ set_option maxHeartbeats 2200000 in
 set_option maxRecDepth 6000 in
 set_option backward.isDefEq.respectTransparency false in
 private theorem bernsteinCompactHomIsoRelativeHomology_contragredient
-    (W : PairModule.{u} P) [FiniteDimensional ℂ W.V] (X : PairModule.{u} Q)
+    (W : GKModule.{u} P) [FiniteDimensional ℂ W.V] (X : GKModule.{u} Q)
     (J : ProjectiveResolution X) (n : ℕ) :
     let _ : FiniteDimensional ℂ (restrictCompact r W).V := inferInstanceAs (FiniteDimensional ℂ W.V)
     let GW₀ := tensorRight (finiteDualModule hB (restrictCompact r W)) hB
@@ -123,7 +123,7 @@ set_option maxRecDepth 6000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Transposition on compact Bernstein multiplicities is transported by the
 relative-homology calculation to the canonical tensor map on coefficients. -/
-theorem bernsteinCompactHomIsoRelativeHomology_tensor (X : PairModule.{u} Q)
+theorem bernsteinCompactHomIsoRelativeHomology_tensor (X : GKModule.{u} Q)
     (J : ProjectiveResolution X) (n : ℕ) :
     (t).hom.app (((DInd) n).obj X) ≫ (F).map (((q) U J n).hom) ≫
       ((b T) ((GU₀).obj X) ((GU₀).mapProjectiveResolution J) n).hom ≫ (RH n).map ((k).hom.app X) =
@@ -173,7 +173,7 @@ set_option maxRecDepth 6000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- A morphism into a tensor coefficient acts on Bernstein multiplicities
 through its corresponding morphism of relative homology coefficients. -/
-theorem bernsteinCompactHomIsoRelativeHomology_tensorCoefficient (X : PairModule.{u} Q)
+theorem bernsteinCompactHomIsoRelativeHomology_tensorCoefficient (X : GKModule.{u} Q)
     (f : X ⟶ (GU₀).obj X) (J : ProjectiveResolution X) (n : ℕ) :
     (F).map (((DInd) n).map f ≫ ((q) U J n).inv) ≫
       (t).inv.app (((DInd) n).obj X) ≫ ((b (TU)) X J n).hom =

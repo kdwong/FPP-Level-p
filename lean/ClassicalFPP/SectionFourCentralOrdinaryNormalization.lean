@@ -61,7 +61,7 @@ has the normalized ordinary half-density, trivial on its compact part. -/
 def centralOriginalOrdinaryNormalizedData
     (htrace : CentralOrdinaryCompactTraceZero s hs hpos μ hμ hlen hform) :
     OrdinaryInduction.NormalizedData
-      (originalSymplecticCartanPair n).algebraicPair
+      (originalSymplecticCartanPair n).pairCoordinates
       (centralOriginalOrdinaryLeviPair s hs hpos μ hμ hlen hform) :=
   OrdinaryInduction.normalizedDataOfTraceZero (N) (by
     intro D

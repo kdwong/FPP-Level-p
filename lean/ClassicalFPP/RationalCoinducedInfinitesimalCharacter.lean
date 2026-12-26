@@ -14,8 +14,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (p : LieSubalgebra ℂ g) {P : AlgebraicPair B g} {Q : AlgebraicPair B p}
-  (Z : PairModule.{u} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (p : LieSubalgebra ℂ g) {P : PairCoordinates B g} {Q : PairCoordinates B p}
+  (Z : GKModule.{u} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ g
 local notation "ρ" => UniversalEnvelopingAlgebra.lift ℂ
@@ -71,7 +71,7 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
 /-- The actual rational normalized right inducing module has ambient
 infinitesimal character shifted by the half-sum of the nilradical roots. -/
 theorem normalizedCoinduced_hasInfinitesimalCharacter
-    (Z : PairModule.{u} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
+    (Z : GKModule.{u} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
     (hZ : Q.HasLeviInfinitesimalCharacter Z lam) :
     HasInfinitesimalCharacter (Q.normalizedCoinduced.{u, u, u} Z).action
       (Q.C.centralCharacter (lam + Q.rhoU)) :=
@@ -80,4 +80,3 @@ theorem normalizedCoinduced_hasInfinitesimalCharacter
     (Q.normalizedEnvelopingCoinduced_hasInfinitesimalCharacter Z lam hZ)
 
 end ClassicalFPP.ProperThetaStableParabolic
-

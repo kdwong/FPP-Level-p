@@ -15,7 +15,7 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-rationalcoinduction
-    locator: line 105, ClassicalFPP.ProperThetaStableParabolic.exists_isCohomologicallyInduced_of_resolution
+    locator: line 102, ClassicalFPP.ProperThetaStableParabolic.normalizedCoinduced_isCoinduced
 lean:
   repository: fpp
   modules:
@@ -24,6 +24,7 @@ lean:
   - ClassicalFPP.RationalPairCore
   - ClassicalFPP.RationalAdjunction
   - ClassicalFPP.RationalCoinduction
+  - ClassicalFPP.RationalResolution
   - ClassicalFPP.HopfCoactionCancellation
   - ClassicalFPP.RationalAdjunctionEmbedding
   - ClassicalFPP.RationalCoinducedInfinitesimalCharacter
@@ -33,9 +34,10 @@ lean:
   - ClassicalFPP.RationalComodule.extendCoaction_antipode_coact
   - ClassicalFPP.RationalAdjunction.coefficientMap_injective
   - ClassicalFPP.RationalCoinduction.toEnveloping_injective
-  - ClassicalFPP.PairModule.isZuckerman_zuckermanModule
+  - ClassicalFPP.GKModule.isZuckerman_zuckermanModule
   - ClassicalFPP.ProperThetaStableParabolic.normalizedCoinduced_isCoinduced
-  - ClassicalFPP.ProperThetaStableParabolic.exists_isCohomologicallyInduced_of_resolution
+  - ClassicalFPP.GKModule.exists_derived_of_resolution
+  - ClassicalFPP.ProperThetaStableParabolic.exists_isCohomologicallyInduced
 verification:
   statement: accepted
   proof: accepted
@@ -55,4 +57,3 @@ verification:
 4. If a rational coinduced vector evaluates to zero, all its enveloping translates evaluate to zero. The defining coaction identity then implies that their inducing evaluations vanish as coefficient tensors. The Hopf antipode identity untwists the extended coaction. Consequently every ordinary enveloping evaluation annihilates the coefficient tensor. The full enveloping Hom space has separating evaluations, so the tensor is zero. $\square$
 
 **Scope.** The two right adjoints and the normalized comparison are established for algebraic pair modules in the indicated universes. The construction from an injective resolution asserts existence of the cohomology module for that resolution.
-

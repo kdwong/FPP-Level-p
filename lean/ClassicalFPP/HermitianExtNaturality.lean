@@ -6,7 +6,7 @@ noncomputable section
 
 open CategoryTheory Opposite WithConv ClassicalFPP.RationalComodule ClassicalFPP.CompactHecke
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] projectiveHomologyIsoExt injectiveHomologyIsoExt
@@ -15,7 +15,7 @@ attribute [local irreducible] projectiveHomologyIsoExt injectiveHomologyIsoExt
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : IsLeftIntegral l) (h₁ : l (1 : B) = 1)
 
@@ -24,12 +24,12 @@ local notation "I" => restrictedHermitianDual_injectiveResolution γ hB hP l hl 
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A morphism of projective resolutions dualizes to a morphism of the actual injective resolutions. -/
-def restrictedHermitianDual_resolutionHom {X Y : PairModule.{u} P}
+def restrictedHermitianDual_resolutionHom {X Y : GKModule.{u} P}
     (R : ProjectiveResolution X) (S : ProjectiveResolution Y) (a : X ⟶ Y)
     (φ : ProjectiveResolution.Hom R S a) :
     CategoryTheory.InjectiveResolution.Hom (I Y S) (I X R) ((D).map a.op) where
   hom := ((D).mapHomologicalComplex (ComplexShape.up ℕ)).map
-    ((HomologicalComplex.opFunctor (PairModule.{u} P) (ComplexShape.down ℕ)).map φ.hom.op)
+    ((HomologicalComplex.opFunctor (GKModule.{u} P) (ComplexShape.down ℕ)).map φ.hom.op)
   ι_f_zero_comp_hom_f_zero := by
     rw [CochainComplex.single₀_map_f_zero,
       restrictedHermitianDual_injectiveResolution_ι_zero,
@@ -43,12 +43,12 @@ def restrictedHermitianDual_resolutionHom {X Y : PairModule.{u} P}
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] restrictedHermitianDual_injectiveResolution
 
-variable [HasExt.{u} (PairModule.{u} P)] (X T : PairModule.{u} P) (R : ProjectiveResolution X)
+variable [HasExt.{u} (GKModule.{u} P)] (X T : GKModule.{u} P) (R : ProjectiveResolution X)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The actual Hermitian Ext transpose is natural in the resolved coefficient,
 using any augmented lift of the coefficient morphism. -/
-theorem hermitianExtTransposeEquiv_naturality_left {Y : PairModule.{u} P}
+theorem hermitianExtTransposeEquiv_naturality_left {Y : GKModule.{u} P}
     (S : ProjectiveResolution Y) (a : X ⟶ Y) (φ : ProjectiveResolution.Hom R S a)
     (n : ℕ) (ξ : Abelian.Ext T ((D).obj (op Y)) n) :
     hermitianExtTransposeEquiv γ hB hP l hl h₁ X T R n
@@ -107,4 +107,4 @@ theorem hermitianExtTransposeEquiv_naturality_left {Y : PairModule.{u} P}
   unfold restrictedHermitianDual_injectiveResolution at h ⊢
   exact h
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

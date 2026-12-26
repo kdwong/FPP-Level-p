@@ -100,7 +100,7 @@ along the moving-line deformation satisfy the trace identity for the
 invariant Haar pairing. -/
 theorem centralOrdinary_inducingDifferentials_mixed_real_trace
     (J : OrdinaryInduction.SRV.InductionGeometry (G) O T)
-    (Z : PairModule.{0} J.leviPair) (ν : Module.Dual ℂ (G).splitSpace)
+    (Z : GKModule.{0} J.leviPair) (ν : Module.Dual ℂ (G).splitSpace)
     (hν : ∀ (H : (G).splitSpace) (H₀ : LieAlgebra.Symplectic.sp (Fin n) ℝ),
       H.val.val = (1 : ℂ) ⊗ₜ[ℝ] H₀ → (ν H).im = 0)
     (E : Finset (centralOrdinaryLineIndices (n := n) s)) (t : ℝ)

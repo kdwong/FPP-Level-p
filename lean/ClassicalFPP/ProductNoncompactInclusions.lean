@@ -90,7 +90,7 @@ def productNoncompactInl :
   let _ := Q.adjoint
   let _ := D₁.noncompact.instComodule
   let _ := Corestrict (M := D₁.noncompact) (productCoordinateInl A₁ A₂).toCoalgHom
-  let R := productAlgebraicPair P.algebraicPair Q.algebraicPair
+  let R := productPairCoordinates P.pairCoordinates Q.pairCoordinates
   let E := productComplexificationLieEquiv g h
   let _ := R.adjoint
   let _ := (productCartanPair P Q).adjoint
@@ -122,7 +122,7 @@ def productNoncompactInr :
   let _ := Q.adjoint
   let _ := D₂.noncompact.instComodule
   let _ := Corestrict (M := D₂.noncompact) (productCoordinateInr A₁ A₂).toCoalgHom
-  let R := productAlgebraicPair P.algebraicPair Q.algebraicPair
+  let R := productPairCoordinates P.pairCoordinates Q.pairCoordinates
   let E := productComplexificationLieEquiv g h
   let _ := R.adjoint
   let _ := (productCartanPair P Q).adjoint

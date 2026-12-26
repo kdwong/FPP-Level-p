@@ -1,6 +1,7 @@
 import ClassicalFPP.ExternalBottomLayer
 import ClassicalFPP.CompactTypeDescent
 import ClassicalFPP.OppositeInducedPrimitive
+import ClassicalFPP.ParabolicLeviDerivedCharacter
 
 noncomputable section
 
@@ -26,39 +27,69 @@ theorem levi_inclusion_tangent_compactGrading :
   exact (C.tangent_eq C.compactGrading).trans
     ((C.include_eq C.compactGrading).symm.trans (congrArg Subtype.val C.grading_eq))
 
-/-- An occurring compact Levi type identifies the scalar of the Levi
-grading with the value of its highest weight on the compact grading. -/
-theorem grading_scalar_eq_of_leviHighestWeight
-    (Z : PairModule.{u} Q.leviPair) (τ : LeviCompactType B) (ξ : C.Weight)
-    (hξ : C.IsLeviHighestWeight τ ξ) (hocc : τ.Occurs Z.coaction)
-    (s : ℂ) (hs : ∀ v, Z.action Q.gradingInLevi v = s • v) :
-    s = ξ C.compactGrading := by
-  let _ := τ.action
-  let _ := Z.coaction
+/-- An occurrence of a compact Levi type supplies a nonzero vector of
+the prescribed weight for the compact Cartan inside the Levi. -/
+theorem exists_leviWeightVector_of_occurs
+    (Z : GKModule.{u} Q.leviPair) (τ : LeviCompactType B) (ξ : C.Weight)
+    (hξ : C.IsLeviHighestWeight τ ξ) (hocc : τ.Occurs Z.coaction) :
+    ∃ v : Z.V, v ≠ 0 ∧ ∀ T : D.h,
+      Z.action (LieSubalgebra.inclusion Q.cartan_le_levi (C.includeCompact T)) v = ξ T • v := by
+  letI := τ.action
+  letI := Z.coaction
   obtain ⟨v, hv, hcart, _⟩ := hξ
   obtain ⟨F, hF⟩ := hocc
   have hinj := simple_hom_injective τ.action Z.coaction τ.simple.2 F hF
-  have hFv : F v ≠ 0 := fun h ↦ hv (hinj (h.trans (map_zero F.toLinearMap).symm))
-  let H := C.tangent C.compactGrading
+  refine ⟨F v, fun h ↦ hv (hinj (h.trans (map_zero F.toLinearMap).symm)), fun T ↦ ?_⟩
+  let H := C.tangent T
+  have hT : Q.leviPair.inclusion H = LieSubalgebra.inclusion Q.cartan_le_levi (C.includeCompact T) :=
+    Subtype.ext ((C.tangent_eq T).trans (C.include_eq T).symm)
   have e := differential_natural H F v
   change TauCeti.Comodule.coactComponent (tangentFunctional B H) (F v) =
     F (RationalComodule.lieAction (B := B) (Fin τ.dim → ℂ) H v) at e
-  have e' := LinearMap.congr_fun (Z.differential H) (F v)
-  have h := e.symm.trans e'.symm
-  change F (RationalComodule.lieAction (B := B) (Fin τ.dim → ℂ) H v) =
-    Z.action (Q.leviPair.inclusion H) (F v) at h
-  have ht : Q.leviPair.inclusion H = Q.gradingInLevi := C.levi_inclusion_tangent_compactGrading
-  have hcart' : RationalComodule.lieAction (B := B) (Fin τ.dim → ℂ) H v =
-      ξ C.compactGrading • v := hcart C.compactGrading
-  rw [ht, hs, hcart', map_smul] at h
+  have hd := LinearMap.congr_fun (Z.differential H) (F v)
+  change Z.action (Q.leviPair.inclusion H) (F v) =
+    TauCeti.Comodule.coactComponent (tangentFunctional B H) (F v) at hd
+  rw [← hT, hd, e, hcart T, map_smul]
+
+/-- An occurring compact Levi type identifies the scalar of the Levi
+grading with the value of its highest weight on the compact grading. -/
+theorem grading_scalar_eq_of_leviHighestWeight
+    (Z : GKModule.{u} Q.leviPair) (τ : LeviCompactType B) (ξ : C.Weight)
+    (hξ : C.IsLeviHighestWeight τ ξ) (hocc : τ.Occurs Z.coaction)
+    (s : ℂ) (hs : ∀ v, Z.action Q.gradingInLevi v = s • v) :
+    s = ξ C.compactGrading := by
+  obtain ⟨v, hv, he⟩ := C.exists_leviWeightVector_of_occurs Z τ ξ hξ hocc
+  have h := he C.compactGrading
+  rw [C.grading_eq] at h
+  change Z.action Q.gradingInLevi v = _ at h
+  rw [hs] at h
   apply sub_eq_zero.mp
-  apply (smul_eq_zero.mp ?_).resolve_right hFv
+  apply (smul_eq_zero.mp ?_).resolve_right hv
   rw [sub_smul, h, sub_self]
+
+/-- In every compact Cartan direction central in the Levi, an occurring
+compact highest weight determines the scalar action on the whole module. -/
+theorem leviCenter_action_of_occurringHighestWeight
+    (Z : GKModule.{u} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
+    (hχ : Q.HasLeviInfinitesimalCharacter Z lam)
+    (τ : LeviCompactType B) (ξ : C.Weight)
+    (hξ : C.IsLeviHighestWeight τ ξ) (hocc : τ.Occurs Z.coaction)
+    (T : D.h) (hT : Q.leviPair.inclusion (C.tangent T) ∈ Q.leviCenter) (y : Z.V) :
+    Z.action (Q.leviPair.inclusion (C.tangent T)) y = ξ T • y := by
+  let c : Q.leviCenter := ⟨Q.leviPair.inclusion (C.tangent T), hT⟩
+  have hs := (Q.hasLeviInfinitesimalCharacter_restrictions Z lam hχ).2 c
+  obtain ⟨x, hx, hξx⟩ := C.exists_leviWeightVector_of_occurs Z τ ξ hξ hocc
+  have he : (c : Q.l) = LieSubalgebra.inclusion Q.cartan_le_levi (C.includeCompact T) :=
+    Subtype.ext ((C.tangent_eq T).trans (C.include_eq T).symm)
+  have h : lam (Q.leviCenterCartanInclusion c) • x = ξ T • x :=
+    (hs x).symm.trans (by rw [he]; exact hξx T)
+  have hz : lam (Q.leviCenterCartanInclusion c) = ξ T := (smul_left_injective ℂ hx) h
+  exact (hs y).trans (congrArg (fun k : ℂ ↦ k • y) hz)
 
 /-- The grading of the determinant-normalized inducing module is the
 original highest-weight value plus the determinant trace. -/
 theorem normalizedLevi_grading_of_occurring_highestWeight
-    (Z : PairModule.{u} Q.leviPair) (param : Module.Dual ℂ Q.C.h)
+    (Z : GKModule.{u} Q.leviPair) (param : Module.Dual ℂ Q.C.h)
     (hχ : Q.HasLeviInfinitesimalCharacter Z param)
     (τ : LeviCompactType B) (ξ : C.Weight)
     (hξ : C.IsLeviHighestWeight τ ξ) (hocc : τ.Occurs Z.coaction) (v : Z.V) :

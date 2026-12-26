@@ -11,7 +11,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory Opposite TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 
 namespace ClassicalFPP.PairHecke
 
@@ -27,14 +27,14 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g} (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
   (hfull : Function.Surjective P.inclusion)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
-  (H : LieSubalgebra ℂ g) (M : AlgebraicPair B H)
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+  (H : LieSubalgebra ℂ g) (M : PairCoordinates B H)
   (hi : (H.incl.toLinearMap.rTensor B).comp M.adjoint.coact = Q.adjoint.coact.comp H.incl.toLinearMap)
   (hinc : H.incl.comp M.inclusion = Q.inclusion)
   (hder : letI := Q.adjoint
@@ -42,7 +42,7 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
       coactComponent (tangentFunctional B d) x = ⁅Q.inclusion d, x⁆)
   (hM : Function.Surjective M.inclusion)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  [EnoughProjectives (PairModule.{u} Q)] (X : PairModule.{u} Q)
+  [EnoughProjectives (GKModule.{u} Q)] (X : GKModule.{u} Q)
 
 local instance standardLiftRestrictedFinite : FiniteDimensional ℂ (restrictCompact r T).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
@@ -211,11 +211,11 @@ theorem bernsteinCompactStandardChainIso_inv_projection (n : ℕ)
       (c).hom.app ((K).X n) ((τ).inv.app ((J).complex.X n)
         ((coinvariantRelations (tensorProduct ((J).complex.X n) (TD) hB)).mkQ
           ((compactLieInducedGenerator H
-            (relativeExteriorPairModule H Q M hQ hi hB hinc hder n).action
+            (relativeExteriorGKModule H Q M hQ hi hB hinc hder n).action
               (exteriorPower.map n H.toSubmodule.mkQ w) ⊗ₜ[ℂ] x) ⊗ₜ[ℂ] t))) := by
   let u := (coinvariantRelations (tensorProduct ((J).complex.X n) (TD) hB)).mkQ
     ((compactLieInducedGenerator H
-      (relativeExteriorPairModule H Q M hQ hi hB hinc hder n).action
+      (relativeExteriorGKModule H Q M hQ hi hB hinc hder n).action
         (exteriorPower.map n H.toSubmodule.mkQ w) ⊗ₜ[ℂ] x) ⊗ₜ[ℂ] t)
   let L := (Eη) ≪≫ (Eτ)
   let f := Ra
@@ -240,4 +240,3 @@ theorem bernsteinCompactStandardChainIso_inv_projection (n : ℕ)
 
 
 end ClassicalFPP.PairHecke
-

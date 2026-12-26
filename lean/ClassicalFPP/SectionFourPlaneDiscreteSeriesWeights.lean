@@ -1,5 +1,4 @@
 import ClassicalFPP.SectionFourPlaneLevi
-import ClassicalFPP.SectionFourPlaneLowestCircle
 import TauCeti.Algebra.Lie.Sl2.Basic
 
 /-! The algebraic weight strings of the real-plane discrete series.

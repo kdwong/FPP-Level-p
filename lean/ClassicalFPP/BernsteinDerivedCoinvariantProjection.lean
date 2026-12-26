@@ -7,24 +7,24 @@ noncomputable section
 
 open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {C g ι : Type u} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair C g}
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates C g}
   (hfull : Function.Surjective P.inclusion)
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
 
-private def compactCoinvariantQuotient (X : PairModule.{u} P) :
+private def compactCoinvariantQuotient (X : GKModule.{u} P) :
     let _ := X.coaction
     coinvariantSpace X ≃ₗ[ℂ] (X.V ⧸ CompactHecke.coinvariantRelations C X.V) :=
   let _ := X.coaction
   Submodule.quotEquivOfEq _ _ (coinvariantRelations_eq_compact hfull X)
 
-private theorem compactCoinvariantQuotient_naturality {X Y : PairModule.{u} P} (f : X ⟶ Y)
+private theorem compactCoinvariantQuotient_naturality {X Y : GKModule.{u} P} (f : X ⟶ Y)
     (z : coinvariantSpace X) :
     let _ := X.coaction
     let _ := Y.coaction
@@ -62,7 +62,7 @@ theorem compactCoinvariant_preservesHomology : (coinvariantFunctor.{u} P).Preser
   exact (compactCoinvariantQuotient_naturality hfull S.f (e₁.symm w)).trans
     ((congrArg (CompactHecke.coinvariantMap f) (e₁.apply_symm_apply w)).trans hw)
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule
 
 namespace ClassicalFPP.LeftDerived
 
@@ -90,7 +90,7 @@ end ClassicalFPP.LeftDerived
 
 namespace ClassicalFPP.PairHecke
 
-open PairModule
+open GKModule
 
 universe u
 
@@ -102,14 +102,14 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hfull : Function.Surjective P.inclusion)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  [EnoughProjectives (PairModule.{u} Q)]
+  [EnoughProjectives (GKModule.{u} Q)]
 
 local notation "Ind" => bernsteinFunctor D hD hDfin S hS hSfin r hP hQ
 local notation "LInd" => bernsteinDerived D hD hDfin S hS hSfin r hP hQ
@@ -122,7 +122,7 @@ local notation "q" => bernsteinCoinvariantIso D hD hDfin S hS hSfin r hP hQ hB
 coinvariants are computed by the coinvariants of the inducing resolution. -/
 def bernsteinDerivedCoinvariantIso (hf : Function.Surjective P.inclusion)
     (i : ι) (hi : (D i).toSubmodule = ℂ ∙ (1 : C))
-    (X : PairModule.{u} Q) (J : ProjectiveResolution X) (n : ℕ) :
+    (X : GKModule.{u} Q) (J : ProjectiveResolution X) (n : ℕ) :
     (C₁).obj ((LInd n).obj X) ≅ (((C₀).mapHomologicalComplex (σ)).obj J.complex).homology n := by
   let _ : (coinvariantFunctor.{u} P).PreservesHomology :=
     compactCoinvariant_preservesHomology hf D hD i hi
@@ -135,7 +135,7 @@ set_option backward.isDefEq.respectTransparency false in
 and lifts to projective resolutions. -/
 theorem bernsteinDerivedCoinvariantIso_naturality
     (hf : Function.Surjective P.inclusion) (i : ι) (hi : (D i).toSubmodule = ℂ ∙ (1 : C))
-    {X Y : PairModule.{u} Q} (f : X ⟶ Y)
+    {X Y : GKModule.{u} Q} (f : X ⟶ Y)
     (J : ProjectiveResolution X) (K : ProjectiveResolution Y)
     (φ : ProjectiveResolution.Hom J K f) (n : ℕ) :
     (C₁).map ((LInd n).map f) ≫
@@ -151,7 +151,7 @@ theorem bernsteinDerivedCoinvariantIso_naturality
   exact homologyComparisonIso_map φ.hom n ((LInd n).map f) e e' (q)
     (ProjectiveResolution.isoLeftDerivedObj_hom_naturality f J K φ.hom hφ (Ind) n)
 
-variable (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+variable (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
 
 local notation "T₀" => restrictCompact r T
 local notation "U" => finiteDualModule hC T
@@ -181,7 +181,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Computing a Bernstein multiplicity by coinvariants of the tensored
 resolution agrees with the actual Bernstein tensor projection. -/
 theorem bernsteinCompactHomIsoCoinvariantHomology_projection
-    (X : PairModule.{u} Q) (J : ProjectiveResolution X) (n : ℕ) :
+    (X : GKModule.{u} Q) (J : ProjectiveResolution X) (n : ℕ) :
     (bernsteinCompactHomIsoCoinvariantHomology D hD hDfin S hS hSfin r hP hQ
         hC hfull i₀ h₀ T X J n).hom ≫
       HomologicalComplex.homologyMap
@@ -208,7 +208,7 @@ theorem bernsteinCompactHomIsoCoinvariantHomology_projection
     Functor.isoWhiskerLeft (B₀) (q)
   let δ := ((C₀).mapHomologicalComplex (σ)).map
     ((NatTrans.mapHomologicalComplex (tensorRightFactorNatTrans hB (d).hom) (σ)).app J.complex)
-  have hη (V : PairModule.{u} Q) :
+  have hη (V : GKModule.{u} Q) :
       (a).inv.app ((Ind).obj V) ≫ η.hom.app V = ρ.hom.app V ≫ η.hom.app V := rfl
   have hn := homologyComparisonIso_naturality J.complex n e η ρ (a).inv η.hom hη
   have hc := homologyComparisonIso_comp J.complex n e e₀ (p) (q)

@@ -71,7 +71,7 @@ private theorem chain_le_of_initial {m : ℕ} (c : Fin (m + 1) → ℝ) {a b : �
 universe u
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g} {p q : ℕ}
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {p q : ℕ}
   (F : UnitarySignatureContext P p q)
 
 /-- The unitary boundary theorems control a chain starting at an arbitrary

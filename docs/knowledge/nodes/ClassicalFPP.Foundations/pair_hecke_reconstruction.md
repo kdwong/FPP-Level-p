@@ -21,13 +21,14 @@ lean:
   - ClassicalFPP.PairHeckeModule
   - ClassicalFPP.PairHeckeLieRestriction
   - ClassicalFPP.PairHeckeEquivariant
+  - SharedGK.HeckeRecovery
   declarations:
   - ClassicalFPP.PairHecke.quotient_mul_tmul
   - ClassicalFPP.PairHecke.reconstructed_covariance
-  - ClassicalFPP.PairHecke.recoverPairModule
-  - ClassicalFPP.PairHecke.recoverPairModule_intertwines
-  - ClassicalFPP.PairHecke.recoverPairModule_intertwines_lieInclusion
-  - ClassicalFPP.PairHecke.recoverPairModule_action
+  - ClassicalFPP.PairHecke.recoverGKModule
+  - ClassicalFPP.PairHecke.recoverGKModule_intertwines
+  - ClassicalFPP.PairHecke.recoverGKModule_intertwines_lieInclusion
+  - ClassicalFPP.PairHecke.recoverGKModule_action
   - ClassicalFPP.PairHecke.action_intertwines_iff
 verification:
   statement: accepted

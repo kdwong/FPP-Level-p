@@ -31,7 +31,7 @@ local notation "ωμ" => originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))
 local notation "α" => originalNativeCompactWeight n (fun i ↦ (signedContent μ i : ℂ))
 
 variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair n) V) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
+  (X : HarishChandraAction (originalSymplecticCartanPair n) V) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
   (hX : X.IsIrreducible) (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)
   (hweight : (originalNativeCompactWeightData n).IsHighestWeight δ
     (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))))

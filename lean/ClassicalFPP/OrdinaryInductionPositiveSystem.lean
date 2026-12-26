@@ -1,4 +1,5 @@
-import ClassicalFPP.OrdinaryInductionGeometry
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootTriangularDecomposition
+import Mathlib.Algebra.Lie.Weights.Killing
 import Mathlib.Data.Finset.DenselyOrdered
 
 /-! Positive systems refining the ordinary parabolic grading. -/

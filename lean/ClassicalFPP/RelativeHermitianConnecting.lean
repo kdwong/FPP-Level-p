@@ -6,7 +6,7 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory CategoryTheory.Limits Opposite WithConv
-open ClassicalFPP.RationalComodule ClassicalFPP.PairModule
+open ClassicalFPP.RationalComodule ClassicalFPP.GKModule
 
 namespace ClassicalFPP.LieCochain
 
@@ -16,7 +16,7 @@ attribute [local irreducible] relativeTensorHermitianCochainIso
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -26,7 +26,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
       TauCeti.Comodule.coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
   (hQ : Function.Surjective Q.inclusion) (γ : PairConjugation P)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  (T : PairModule.{u} P)
+  (T : GKModule.{u} P)
 
 local notation "RT" => relativePairProjectiveResolutionArbitrary H P Q hP hi hB hinc hder hQ T l hl h₁
 local notation "K" => relativePairComplex H P Q hP hi hB hinc hder
@@ -39,7 +39,7 @@ local notation "r" => relativePairArbitraryResolutionHom H P Q hP hi hB hinc hde
 
 /-- The actual relative Hom cochain sequence obtained by Hermitian-dualizing
 a coefficient sequence and applying Hom from the fixed projective resolution. -/
-def relativeHermitianSourceSequence (S : ShortComplex (PairModule.{u} P)) :
+def relativeHermitianSourceSequence (S : ShortComplex (GKModule.{u} P)) :
     ShortComplex (CochainComplex (ModuleCat.{u} ℤ) ℕ) :=
   (S.op.map (D)).map (homCochainFunctor ℤ (KT))
 
@@ -47,7 +47,7 @@ local notation "A" => relativeHermitianSourceSequence H P Q hP hi hB hinc hder �
 
 include hQ l hl h₁ in
 /-- A coefficient short exact sequence gives a short exact source cochain sequence. -/
-theorem relativeHermitianSourceSequence_shortExact (S : ShortComplex (PairModule.{u} P))
+theorem relativeHermitianSourceSequence_shortExact (S : ShortComplex (GKModule.{u} P))
     (hS : S.ShortExact) : (A S).ShortExact := by
   letI : (D).PreservesHomology := restrictedHermitianDualFunctor_preservesHomology γ hB hP l hl h₁
   letI : PreservesFiniteLimits (D) := Functor.preservesFiniteLimits_of_preservesHomology (D)
@@ -55,7 +55,7 @@ theorem relativeHermitianSourceSequence_shortExact (S : ShortComplex (PairModule
   exact projectiveHomCochainFunctor_map_shortExact ℤ (KT) (RT).projective
     (S.op.map (D)) (hS.op.map_of_exact (D))
 
-private theorem targetSequence_zero (S : ShortComplex (PairModule.{u} P)) :
+private theorem targetSequence_zero (S : ShortComplex (GKModule.{u} P)) :
     linearYonedaObjPrecomp (R := ℤ) (r S.X₂ S.g l hl h₁).hom (DT) ≫
       linearYonedaObjPrecomp (R := ℤ) (r S.X₁ S.f l hl h₁).hom (DT) = 0 := by
   apply HomologicalComplex.hom_ext
@@ -65,7 +65,7 @@ private theorem targetSequence_zero (S : ShortComplex (PairModule.{u} P)) :
   intro f
   change tensorRightFactorMap hB ((K).X n) S.f ≫
     (tensorRightFactorMap hB ((K).X n) S.g ≫ f) = 0
-  apply PairModule.hom_ext
+  apply GKModule.hom_ext
   apply TensorProduct.ext'
   intro k x
   change linearMap f (k ⊗ₜ[ℂ] linearMap S.g (linearMap S.f x)) = 0
@@ -74,7 +74,7 @@ private theorem targetSequence_zero (S : ShortComplex (PairModule.{u} P)) :
 
 /-- The actual contravariant relative cochain sequence, using the prescribed
 maps of the arbitrary-coefficient standard resolutions. -/
-def relativeHermitianTargetSequence (S : ShortComplex (PairModule.{u} P)) :
+def relativeHermitianTargetSequence (S : ShortComplex (GKModule.{u} P)) :
     ShortComplex (CochainComplex (ModuleCat.{u} ℤ) ℕ) :=
   ShortComplex.mk
     (linearYonedaObjPrecomp (R := ℤ) (r S.X₂ S.g l hl h₁).hom (DT))
@@ -85,7 +85,7 @@ local notation "BSeq" => relativeHermitianTargetSequence H P Q hP hi hB hinc hde
 
 set_option maxHeartbeats 800000 in
 /-- The relative Hermitian cochain isomorphisms identify the entire coefficient sequence. -/
-def relativeHermitianSequenceIso (S : ShortComplex (PairModule.{u} P)) : A S ≅ BSeq S := by
+def relativeHermitianSequenceIso (S : ShortComplex (GKModule.{u} P)) : A S ≅ BSeq S := by
   refine ShortComplex.isoMk (τ S.X₃) (τ S.X₂) (τ S.X₁) ?_ ?_
   · change (τ S.X₃).hom ≫ linearYonedaObjPrecomp (R := ℤ) (r S.X₂ S.g l hl h₁).hom (DT) =
       linearYonedaObjPostcomp (R := ℤ) (KT) ((D).map S.g.op) ≫ (τ S.X₂).hom
@@ -97,7 +97,7 @@ def relativeHermitianSequenceIso (S : ShortComplex (PairModule.{u} P)) : A S ≅
       H P Q hP hi hB hinc hder hQ γ T S.X₂ l hl h₁ S.f).symm
 
 /-- The target relative cochain sequence is short exact for arbitrary coefficients. -/
-theorem relativeHermitianTargetSequence_shortExact (S : ShortComplex (PairModule.{u} P))
+theorem relativeHermitianTargetSequence_shortExact (S : ShortComplex (GKModule.{u} P))
     (hS : S.ShortExact) : (BSeq S).ShortExact :=
   (ShortComplex.shortExact_iff_of_iso
     (relativeHermitianSequenceIso H P Q hP hi hB hinc hder hQ γ l hl h₁ T S)).mp
@@ -106,7 +106,7 @@ theorem relativeHermitianTargetSequence_shortExact (S : ShortComplex (PairModule
 set_option maxHeartbeats 800000 in
 /-- Relative Hermitian transposition commutes with the actual cohomology
 connecting morphisms in every degree. -/
-theorem relativeHermitianConnecting_naturality (S : ShortComplex (PairModule.{u} P))
+theorem relativeHermitianConnecting_naturality (S : ShortComplex (GKModule.{u} P))
     (hS : S.ShortExact) (n : ℕ) :
     ShortComplex.ShortExact.δ
       (relativeHermitianSourceSequence_shortExact H P Q hP hi hB hinc hder hQ γ l hl h₁ T S hS)

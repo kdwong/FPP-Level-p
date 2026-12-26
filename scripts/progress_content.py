@@ -1,5 +1,6 @@
 """Read the FPP paper catalogue and typeset its mathematics for the offline report."""
 
+from graphlib import TopologicalSorter
 from html import escape
 import json
 from pathlib import Path
@@ -42,7 +43,7 @@ LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\s]+)\)")
 NODE_REF = re.compile(r"\[\[node:([\w.]+)\|([^\]]+)\]\]")
 
 STATUS_LABELS = {
-    "proved": "Proved in Lean",
+    "verified": "Verified in Lean",
     "conditional-proof": "Conditional result checked in Lean",
     "formalized": "Definition checked in Lean",
     "hypothesis-stated": "Hypothesis stated in Lean",
@@ -54,13 +55,37 @@ STATUS_LABELS = {
 }
 
 
+LOCATOR = re.compile(
+    r"\b(?:theorems?|thms?\.?|propositions?|props?\.?|lemmas?|corollary|corollaries|"
+    r"equations?|formulas?)\s+\(?\d", re.I)
+
+
+def cited_external(condition):
+    """Look for a named source and a numbered result, including print citations."""
+    if condition["kind"] != "external":
+        return False
+    refs = LINK.sub(lambda m: m[1] if urlsplit(m[2]).netloc else "", condition.get("references", ""))
+    for ref in refs.split("·"):
+        if match := LOCATOR.search(ref):
+            source = ref[:match.start()].strip(" ,.")
+            if source and source.casefold() != "manuscript":
+                return True
+    return False
+
+
 def result_status(row):
     if row.get("lean_hypothesis"):
         return "hypothesis-stated"
+    if row["checked"] and row.get("unproved_dependencies"):
+        return "conditional-proof"
     if row["coverage"] == "conditional-proof" and row["checked"]:
+        conditions = row.get("conditions", [])
+        if (row.get("statement_alignment") in {None, "aligned"} and conditions
+                and all(c["kind"] in {"hypothesis", "dependency"} or cited_external(c) for c in conditions)):
+            return "verified"
         return "conditional-proof"
     if row["checked"]:
-        return "formalized" if row["kind"] == "Definition" else "proved"
+        return "formalized" if row["kind"] == "Definition" else "verified"
     if row["coverage"] == "paper-input":
         if row.get("statement_checked"):
             return ("external-statement" if row.get("statement_alignment") == "aligned"
@@ -69,8 +94,24 @@ def result_status(row):
     return "statement-checked" if row.get("statement_checked") else "not-formalized"
 
 
+def classify_dependencies(rows):
+    """Propagate open internal prerequisites through the numbered results."""
+    paper = {r["key"]: r for r in rows if "." in r["key"]}
+    deps = {k: [d for d in r["uses"] if d in paper] for k, r in paper.items()}
+    for key in TopologicalSorter(deps).static_order():
+        row = paper[key]
+        for c in row["conditions"]:
+            if c["kind"] == "dependency" and c["key"] not in deps[key]:
+                raise ValueError(f"Unregistered dependency of {key}: {c['key']}")
+        row["unproved_dependencies"] = [
+            d for d in deps[key] if paper[d]["coverage"] != "paper-input"
+            and result_status(paper[d]) not in {"verified", "formalized", "hypothesis-stated"}
+        ]
+
+
 # The checked nodes contain several declarations. These are their displayed results.
 PRIMARY = {
+    "2.3": "ClassicalFPP.theorem23_harishChandra",
     "first_level_core": "ClassicalFPP.indefinite_firstLevel_of_witnesses",
     "image_core": "ClassicalFPP.imageMultiplicityEquivOfSemisimple",
     "weak_range_core": "ClassicalFPP.inWeaklyGoodRange_of_goodRange",
@@ -137,6 +178,8 @@ def read_catalogue(root):
 
     paper = knowledge / "paper"
     registry = json.loads((paper / "status.json").read_text(encoding="utf-8"))
+    report = Path("checkpoints/section-four-verification-20261221/verification.json")
+    verified = json.loads((root / report).read_text(encoding="utf-8"))["registered_results"] if (root / report).is_file() else {}
     nodes = {}
     for directory in ["nodes", "staged"]:
         for path in sorted((knowledge / directory).rglob("*.md")):
@@ -193,6 +236,8 @@ def read_catalogue(root):
         checked = meta["status"] in {"formalized", "proved"} or (
             numbered and registry[key]["coverage"] == "conditional-proof"
             and meta.get("verification", {}).get("proof") == "accepted")
+        if checked and kind == "External theorem":
+            kind = "Theorem"
         formal_exposition = False
         lean_hypothesis = None
         parser = PROVED_CONTENT if numbered and checked else CONTENT
@@ -223,6 +268,7 @@ def read_catalogue(root):
             raise ValueError(f"Expected a statement, proof plan and verification note in {source} ({key}).")
         lean = meta.get("lean", {})
         declarations = lean.get("declarations", [])
+        recorded = checked and key in verified and declarations == [d["name"] for d in verified[key]]
         if checked:
             target = PRIMARY.get(key, declarations[-1])
             if target not in declarations:
@@ -248,6 +294,8 @@ def read_catalogue(root):
         for span in meta.get("source", {}).get("spans", []):
             artifact = artifacts[span["artifact"]]
             locator = span["locator"]
+            if kind == "Theorem":
+                locator = locator.replace("External theorem ", "Theorem ")
             first_page = re.match(r"pp?\.\s*(\d+)", locator)
             href = artifact.get("url")
             if artifact.get("path"):
@@ -263,6 +311,8 @@ def read_catalogue(root):
             "check": report_links(check.strip(), source, root), "uses": uses,
             "formal_exposition": formal_exposition, "lean_hypothesis": lean_hypothesis,
             "source_spans": spans,
+            "verification_report": ("lean/verification/README.md" if checked and key == "2.3"
+                                    else report.with_suffix(".md").as_posix() if recorded else None),
             "checked": checked, "declarations": declarations, "modules": lean.get("modules", []),
             "existing_declarations": existing,
             "module_sources": module_sources(lean),
@@ -286,11 +336,14 @@ def read_catalogue(root):
         row["statement_checked"] = bool(
             definition and key in row["uses"] and definition[0]["status"] == "formalized")
         if row["statement_checked"]:
-            row["modules"] = definition[0]["lean"]["modules"]
-            row["module_sources"] = module_sources(definition[0]["lean"])
+            # Retain the proof alongside a separately formalized statement.
+            statement = definition[0]["lean"]
+            row["modules"] = list(dict.fromkeys(row["modules"] + statement["modules"]))
+            row["module_sources"] = list(dict.fromkeys(row["module_sources"] + module_sources(statement)))
     for row in rows:
         if missing := set(row["uses"]).difference(nodes):
             raise ValueError(f"Unknown prerequisites for {row['key']}: {sorted(missing)}")
+    classify_dependencies(rows)
     return rows, chapters, signature
 
 
@@ -339,7 +392,7 @@ def mathml_cache(rows, katex_path=None):
     formulas = {}
     for row in rows:
         for passage in (row["title"], row["statement"], *row["plan"], row["check"],
-                        *(c["statement"] for c in row.get("conditions", []))):
+                        *(c[field] for c in row.get("conditions", []) for field in ("statement", "references"))):
             for match in MATH.finditer(passage):
                 formulas.setdefault(math_key(match), row["key"])
     if not formulas:

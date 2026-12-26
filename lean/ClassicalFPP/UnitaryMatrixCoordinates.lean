@@ -92,7 +92,7 @@ variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
 The inclusion of the compact Lie algebra is fixed by differentiating the
 coordinate entries, and the two conjugations define its prescribed real form. -/
 structure UnitaryMatrixCoordinates {p q : ℕ}
-    {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g} (F : UnitarySignatureContext P p q) where
+    {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} (F : UnitarySignatureContext P p q) where
   compact : UnitaryCompactCoordinates A₀ p q
   lie : g ≃ₗ⁅ℂ⁆ UnitaryMatrixLie p q
   inclusion : ∀ D, lie (P.inclusion D) = unitaryBlockDiagonal
@@ -113,7 +113,7 @@ structure UnitaryMatrixCoordinates {p q : ℕ}
 
 namespace UnitaryMatrixCoordinates
 
-variable {p q : ℕ} {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g}
+variable {p q : ℕ} {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g}
   {F : UnitarySignatureContext P p q} (C : UnitaryMatrixCoordinates F)
 
 /-- A comodule isomorphism identifies two compact types independently of

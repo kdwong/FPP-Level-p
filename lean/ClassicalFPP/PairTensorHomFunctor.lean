@@ -4,11 +4,11 @@ import Mathlib.CategoryTheory.Linear.Yoneda
 noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 universe u
 variable {C g : Type u} [CommRing C] [HopfAlgebra ℂ C] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair C g} (hC : AlgebraicPointsSeparate C)
-  (X T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+  {P : PairCoordinates C g} (hC : AlgebraicPointsSeparate C)
+  (X T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
 
 /-- Tensor transposition is natural in the target of equivariant Hom. -/
 def tensorRightHomIso :
@@ -23,9 +23,9 @@ def tensorRightHomIso :
     rw [tensorDualAdjunction, Adjunction.mkOfHomEquiv_homEquiv] at h
     exact h)
 
-theorem tensorRightHomIso_hom_app (Y : PairModule.{u} P) (f : tensorProduct X T hC ⟶ Y) :
+theorem tensorRightHomIso_hom_app (Y : GKModule.{u} P) (f : tensorProduct X T hC ⟶ Y) :
     ((tensorRightHomIso hC X T).hom.app Y).hom f = (tensorDualAdjunction hC T).homEquiv X Y f := by
   rw [tensorDualAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
   rfl
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

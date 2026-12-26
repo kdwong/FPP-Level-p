@@ -6,10 +6,10 @@ noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule WithConv
 open scoped ComplexConjugate
 
-namespace ClassicalFPP.PairModule.InvariantHermitianForm
+namespace ClassicalFPP.GKModule.InvariantHermitianForm
 
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g} {γ : PairConjugation P} {X Y : PairModule P}
+  {P : PairCoordinates B g} {γ : PairConjugation P} {X Y : GKModule P}
 
 /-- An invariant Hermitian form descends along a surjective pair morphism
 whose kernel lies in its radical. If the kernel equals the radical,
@@ -64,4 +64,4 @@ theorem exists_descendedForm (H : X.InvariantHermitianForm γ) (q : X ⟶ Y)
     rw [← H.hermitian.eq z x, ← hb]
     exact (congrArg star (hu (linearMap q z))).trans (star_zero ℂ)
 
-end ClassicalFPP.PairModule.InvariantHermitianForm
+end ClassicalFPP.GKModule.InvariantHermitianForm

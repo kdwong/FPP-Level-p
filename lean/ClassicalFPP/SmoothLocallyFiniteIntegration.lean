@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationIrreducibility
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteDifferential
+import ClassicalFPP.RetainedSmoothLocallyFiniteDifferential
 
 /-! Integration of an intertwining map into a smooth locally finite representation. -/
 

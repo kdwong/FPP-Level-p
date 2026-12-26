@@ -5,14 +5,14 @@ noncomputable section
 open CategoryTheory
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {B g h : Type*} [CommRing B] [Bialgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {P : AlgebraicPair B g} {Q : AlgebraicPair B h} {j : h →ₗ⁅ℂ⁆ g}
-  {M M' : PairModule.{u} P} {Z Z' : PairModule.{u} Q}
+  {P : PairCoordinates B g} {Q : PairCoordinates B h} {j : h →ₗ⁅ℂ⁆ g}
+  {M M' : GKModule.{u} P} {Z Z' : GKModule.{u} Q}
 
 /-- Isomorphic coinducing coefficients give isomorphic coinduced modules,
 with the isomorphism characterized by the specified counits. -/
@@ -20,15 +20,15 @@ theorem exists_coinduced_iso_with_counit
     (e : M.V →ₗ[ℂ] Z.V) (e' : M'.V →ₗ[ℂ] Z'.V)
     (he : IntertwinesRestriction j LinearMap.id M Z e)
     (he' : IntertwinesRestriction j LinearMap.id M' Z' e')
-    (U : ∀ (Y : PairModule.{u} P) (f : Y.V →ₗ[ℂ] Z.V),
+    (U : ∀ (Y : GKModule.{u} P) (f : Y.V →ₗ[ℂ] Z.V),
       IntertwinesRestriction j LinearMap.id Y Z f →
         ∃! F : Y.V →ₗ[ℂ] M.V, Y.Intertwines M F ∧ e.comp F = f)
-    (U' : ∀ (Y : PairModule.{u} P) (f : Y.V →ₗ[ℂ] Z'.V),
+    (U' : ∀ (Y : GKModule.{u} P) (f : Y.V →ₗ[ℂ] Z'.V),
       IntertwinesRestriction j LinearMap.id Y Z' f →
         ∃! F : Y.V →ₗ[ℂ] M'.V, Y.Intertwines M' F ∧ e'.comp F = f)
     (E : Z ≅ Z') :
     ∃ J : M ≅ M', e'.comp (linearMap J.hom) = (linearMap E.hom).comp e := by
-  have compRestriction {N : PairModule.{u} P} {W W' : PairModule.{u} Q}
+  have compRestriction {N : GKModule.{u} P} {W W' : GKModule.{u} Q}
       {f : N.V →ₗ[ℂ] W.V} {k : W.V →ₗ[ℂ] W'.V}
       (hf : IntertwinesRestriction j LinearMap.id N W f) (hk : W.Intertwines W' k) :
       IntertwinesRestriction j LinearMap.id N W' (k.comp f) := by
@@ -59,7 +59,7 @@ theorem IsCoinduced.nonempty_iso (h : IsCoinduced j Z M) (h' : IsCoinduced j Z' 
   obtain ⟨J, _⟩ := exists_coinduced_iso_with_counit e e' he he' U U' E
   exact ⟨J⟩
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule
 
 namespace ClassicalFPP.ProperThetaStableParabolic
 
@@ -72,8 +72,8 @@ variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
 
-theorem normalizedInflation_nonempty_iso {Z : PairModule.{v} Q.leviPair}
-    {W W' : PairModule.{v} Q.parabolicPair}
+theorem normalizedInflation_nonempty_iso {Z : GKModule.{v} Q.leviPair}
+    {W W' : GKModule.{v} Q.parabolicPair}
     (h : Q.IsNormalizedInflation Z W) (h' : Q.IsNormalizedInflation Z W') :
     Nonempty (W ≅ W') := by
   obtain ⟨e, he, ce⟩ := h
@@ -81,7 +81,7 @@ theorem normalizedInflation_nonempty_iso {Z : PairModule.{v} Q.leviPair}
   let E := e.symm.trans e'
   have hE (v : Z.V) : E (e v) = e' v := by simp [E]
   have hEL : E.toLinearMap.comp e.toLinearMap = e'.toLinearMap := LinearMap.ext hE
-  refine ⟨PairModule.isoOfLinearEquiv E ⟨?_, ?_⟩⟩
+  refine ⟨GKModule.isoOfLinearEquiv E ⟨?_, ?_⟩⟩
   · intro Y w
     obtain ⟨v, rfl⟩ := e.surjective w
     change E (W.action Y (e v)) = W'.action Y (E (e v))
@@ -97,14 +97,14 @@ theorem normalizedInflation_nonempty_iso {Z : PairModule.{v} Q.leviPair}
 
 /-- Independence of the normalized inflation, the coinduced realization, and the resolution. -/
 theorem equiv_of_isCohomologicallyInduced
-    {Z : PairModule.{max a g v} Q.leviPair} {X Y : PairModule.{max a g v} P.algebraicPair}
+    {Z : GKModule.{max a g v} Q.leviPair} {X Y : GKModule.{max a g v} P.pairCoordinates}
     {n : ℕ} (hX : Q.IsCohomologicallyInduced n Z X) (hY : Q.IsCohomologicallyInduced n Z Y) :
     ∃ E : X.V ≃ₗ[ℂ] Y.V, X.Intertwines Y E.toLinearMap := by
   obtain ⟨W, M, hw, hm, hx⟩ := hX
   obtain ⟨W', M', hw', hm', hy⟩ := hY
   obtain ⟨E⟩ := Q.normalizedInflation_nonempty_iso hw hw'
-  obtain ⟨F⟩ := PairModule.IsCoinduced.nonempty_iso hm hm' E
-  exact PairModule.equiv_of_isDerivedZuckerman_of_iso.{a, max g v}
+  obtain ⟨F⟩ := GKModule.IsCoinduced.nonempty_iso hm hm' E
+  exact GKModule.equiv_of_isDerivedZuckerman_of_iso.{a, max g v}
     P.preservesBracket Q.restriction.toCoalgHom.toLinearMap F hx hy
 
 end ClassicalFPP.ProperThetaStableParabolic

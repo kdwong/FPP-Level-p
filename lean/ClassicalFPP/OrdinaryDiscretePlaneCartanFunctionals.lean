@@ -24,7 +24,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 namespace DiscretePlaneTensorRealization
 
 variable {B g I : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [Fintype I] [DecidableEq I] {P : AlgebraicPair B g} {Z : PairModule P}
+    [Fintype I] [DecidableEq I] {P : PairCoordinates B g} {Z : GKModule P}
     {k : I → ℕ} {plane : I → g →ₗ⁅ℂ⁆ planeLie}
     {compact : I → planeOrthogonalCoordinateAlgebra →ₐc[ℂ] B} {chi : GroupLike ℂ B}
     (R : DiscretePlaneTensorRealization Z k plane compact chi)
@@ -221,7 +221,7 @@ universe u
 variable {O g Q : Type u} [CommRing O] [HopfAlgebra ℝ O]
     [LieRing g] [LieAlgebra ℂ g] [Fintype Q] [DecidableEq Q]
     (F : Q → Type u) [∀ q, Fintype (F q)] [∀ q, DecidableEq (F q)]
-    {P : AlgebraicPair (ℂ ⊗[ℝ] O) g} (D : LinearLeviCoordinates F P)
+    {P : PairCoordinates (ℂ ⊗[ℝ] O) g} (D : LinearLeviCoordinates F P)
 
 /-- Each traceless plane operator has a lift supported in its own
 actual ordinary Levi factor. -/
@@ -245,4 +245,3 @@ theorem exists_isolated_plane (i : LinearLeviPlaneIndices F) (a : planeLie) :
 end LinearLeviCoordinates
 
 end ClassicalFPP.OrdinaryInduction
-

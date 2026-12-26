@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import ClassicalFPP.ClassicalGroup
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.InfinitesimalCharacters
 import Mathlib.LinearAlgebra.SesquilinearForm.Basic
@@ -26,39 +27,51 @@ abbrev RationalRepresentation (A₀ : Type*) [CommRing A₀] [HopfAlgebra ℝ A�
     (V : Type*) [AddCommGroup V] [Module ℂ V] :=
   TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) V
 
-/-- Admissibility tests the multiplicity of each finite-dimensional simple
-rational representation, written on a coordinate vector space. -/
-def HasFiniteMultiplicities (ρ : RationalRepresentation A₀ V) : Prop :=
-  letI := ρ
-  ∀ (n : ℕ) (τ : RationalRepresentation A₀ (Fin n → ℂ)),
-    letI := τ
-    (Nontrivial (Fin n → ℂ) ∧
-      ∀ S : TauCeti.Subcomodule ℂ A (Fin n → ℂ), S = ⊥ ∨ S = ⊤) →
-    Module.Finite ℂ (TauCeti.Comodule.Hom ℂ A (Fin n → ℂ) V)
+/-- Coordinates of the ambient algebraic Harish–Chandra pair. -/
+abbrev CartanPair.pairCoordinates (P : CartanPair A₀ g₀) :
+    PairCoordinates (ℂ ⊗[ℝ] A₀) (ℂ ⊗[ℝ] g₀) where
+  inclusion := P.inclusion
+  adjoint := P.adjoint
 
-/-- An algebraic Harish–Chandra module. The covariance condition says that
-the Lie action `𝔤 ⊗ V → V` is a morphism of rational representations. -/
-structure HCModule (P : CartanPair A₀ g₀) (V : Type*) [AddCommGroup V] [Module ℂ V] where
+abbrev HasFiniteMultiplicities (ρ : RationalRepresentation A₀ V) : Prop :=
+  FiniteTypeMultiplicities ρ
+
+/-- A Harish–Chandra action on a specified complex vector space. -/
+structure HarishChandraAction (P : CartanPair A₀ g₀) (V : Type*) [AddCommGroup V] [Module ℂ V] where
   compactAction : RationalRepresentation A₀ V
   lieAction : 𝔤 →ₗ⁅ℂ⁆ Module.End ℂ V
-  admissible : HasFiniteMultiplicities compactAction
-  finitelyGenerated :
-    letI := Module.compHom V (UniversalEnvelopingAlgebra.lift ℂ lieAction).toRingHom
-    Module.Finite (UniversalEnvelopingAlgebra ℂ 𝔤) V
-  agreesOnLieK :
-    letI := compactAction
-    ∀ D : 𝔨, lieAction (P.inclusion D) =
-      TauCeti.Comodule.coactComponent (tangentFunctional A D)
-  adjointCompatible :
+  harishChandra : P.pairCoordinates.HarishChandra compactAction lieAction
+
+namespace HarishChandraAction
+
+variable {P : CartanPair A₀ g₀} (X : HarishChandraAction P V)
+
+abbrev toGKModule : GKModule P.pairCoordinates where
+  V := ModuleCat.of ℂ V
+  action := X.lieAction
+  coaction := X.compactAction
+  compatible := ((P.pairCoordinates.harishChandra_iff _ _).mp X.harishChandra).1
+
+theorem admissible : HasFiniteMultiplicities X.compactAction :=
+  ((P.pairCoordinates.harishChandra_iff _ _).mp X.harishChandra).2.1
+
+theorem finitelyGenerated :
+    Langlands.RealCoveringGroups.IsFinitelyGeneratedLieAction X.lieAction :=
+  ((P.pairCoordinates.harishChandra_iff _ _).mp X.harishChandra).2.2
+
+theorem agreesOnLieK :
+    letI := X.compactAction
+    ∀ D : 𝔨, X.lieAction (P.inclusion D) =
+      TauCeti.Comodule.coactComponent (tangentFunctional A D) :=
+  X.toGKModule.differential
+
+theorem adjointCompatible :
     letI := P.adjoint
-    letI := compactAction
-    letI := TauCeti.Comodule.tensor (R := ℂ) (C := A) (M := 𝔤) (N := V)
+    letI := X.compactAction
+    letI := TauCeti.Comodule.tensor ℂ A 𝔤 V
     ∃ f : TauCeti.Comodule.Hom ℂ A (𝔤 ⊗[ℂ] V) V,
-      f.toLinearMap = TensorProduct.lift lieAction.toLinearMap
-
-namespace HCModule
-
-variable {P : CartanPair A₀ g₀} (X : HCModule P V)
+      f.toLinearMap = TensorProduct.lift X.lieAction.toLinearMap :=
+  X.toGKModule.covariance
 
 /-- Every vector belongs to a finite-dimensional rational compact
 subrepresentation by the finiteness theorem for comodules over a field. -/
@@ -70,10 +83,7 @@ theorem locallyFinite (v : V) :
 
 /-- Irreducibility is simultaneous stability under the coaction and the
 Lie algebra action. -/
-def IsIrreducible : Prop :=
-  letI := X.compactAction
-  Nontrivial V ∧ ∀ S : TauCeti.Subcomodule ℂ A V,
-    (∀ Y v, v ∈ S → X.lieAction Y v ∈ S) → S = ⊥ ∨ S = ⊤
+abbrev IsIrreducible : Prop := X.toGKModule.IsIrreducible
 
 /-- Evaluation of the coaction at a real point of the compact algebraic group. -/
 def actAtRealPoint (k : A₀ →ₐ[ℝ] ℝ) : V →ₗ[ℂ] V :=
@@ -120,5 +130,5 @@ abbrev HasInfinitesimalCharacter
     (χ : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ 𝔤) →ₐ[ℂ] ℂ) : Prop :=
   Langlands.RealCoveringGroups.HasInfinitesimalCharacter X.lieAction χ
 
-end HCModule
+end HarishChandraAction
 end ClassicalFPP

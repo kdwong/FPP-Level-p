@@ -16,7 +16,7 @@ universe u
 
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℂ A]
   [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
-  {P : AlgebraicPair A g} (X : PairModule.{u} P)
+  {P : PairCoordinates A g} (X : GKModule.{u} P)
   (hfixed : ∀ H : g, P.adjoint.coact H = H ⊗ₜ[ℂ] (1 : A))
   (weight : Module.Dual ℂ g)
 
@@ -62,7 +62,7 @@ subrepresentation. Its inclusion retains the original rational coaction. -/
 theorem exists_fine_constituent_of_weightSpace
     (hnonzero : letI := X.coaction;
       fixedActionWeightSpace X hfixed weight ≠ ⊥) :
-    ∃ γ : PairModule.{u} P, IsFineAt γ weight ∧
+    ∃ γ : GKModule.{u} P, IsFineAt γ weight ∧
       ∃ f : γ.V →ₗ[ℂ] X.V, f ≠ 0 ∧ γ.Intertwines X f := by
   letI := X.coaction
   let W := fixedActionWeightSpace X hfixed weight
@@ -76,7 +76,7 @@ theorem exists_fine_constituent_of_weightSpace
       have hw := (mem_fixedActionWeightSpace X hfixed weight v).mp (hle hv) H
       rw [hw]
       exact S.carrier.smul_mem _ hv⟩
-  let γ := M.asPairModule
+  let γ := M.asGKModule
   have hγ : IsFineAt γ weight := by
     refine ⟨?_, ?_, ?_⟩
     · change Module.Finite ℂ S

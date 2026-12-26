@@ -28,6 +28,7 @@ lean:
   - ClassicalFPP.SectionThreeClassicalRange
   - ClassicalFPP.SectionThreeTypeARange
   - ClassicalFPP.BottomLayerApplications
+  - ClassicalFPP.SectionThreeSelectedRealization
   declarations:
   - ClassicalFPP.SectionThree.separated_classical_parabolic_good_range
   - ClassicalFPP.SectionThree.separated_typeA_parabolic_good_range
@@ -52,6 +53,6 @@ verification:
 
 **Existing declarations.** `ClassicalFPP.inWeaklyGoodRange_of_goodRange`, `ClassicalFPP.SectionThree.separated_classical_parabolic_good_range`, `ClassicalFPP.SectionThree.separated_typeA_parabolic_good_range`, `ClassicalFPP.SectionThree.separated_classical_realization_of_theorem23`, `ClassicalFPP.SectionThree.separated_typeA_realization_of_theorem23`, `ClassicalFPP.SectionThree.proper_good_range_realization_of_selected_subquotient`.
 
-**Direct dependencies.** [[node:classical_fpp.result_2_3|External theorem 2.3]], [[node:classical_fpp.weakly_good_def|The proper weakly good realization predicate]], [[node:classical_fpp.weak_range_core|Passage from good range to weakly good range]], [[node:classical_fpp.cohom|Normalized cohomological induction and weakly good realizations]], [[node:classical_fpp.section_three_proofs|General spectral, compact-action, and deformation results of Section 3]].
+**Direct dependencies.** [[node:classical_fpp.result_2_3|Theorem 2.3]], [[node:classical_fpp.weakly_good_def|The proper weakly good realization predicate]], [[node:classical_fpp.weak_range_core|Passage from good range to weakly good range]], [[node:classical_fpp.cohom|Normalized cohomological induction and weakly good realizations]], [[node:classical_fpp.section_three_proofs|General spectral, compact-action, and deformation results of Section 3]].
 
 [Paper, p. 9](../../../../paper/FPP_Classical_Revised.pdf#page=9) · [TeX source, line 376](../../../../paper/FPP_Classical_Revised.tex#L376).

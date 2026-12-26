@@ -7,14 +7,14 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory Opposite TauCeti.Comodule ClassicalFPP.RationalComodule
-open ClassicalFPP.PairModule
+open ClassicalFPP.GKModule
 
 namespace ClassicalFPP.LieCochain
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -23,7 +23,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
   (hQ : Function.Surjective Q.inclusion) (γ : PairConjugation P)
-  (T X : PairModule.{u} P)
+  (T X : GKModule.{u} P)
 
 local notation "K" => relativePairComplex H P Q hP hi hB hinc hder
 local notation "I" => relativeInducedPair H P Q hP hi hB hinc hder
@@ -48,7 +48,7 @@ local notation "RX" => relativePairProjectiveResolutionArbitrary H P Q hP hi hB 
 
 /-- The relative Hermitian cochain comparison is contravariantly natural in
 the arbitrary resolved coefficient, using the actual standard resolution maps. -/
-theorem relativeTensorHermitianCochainIso_naturality_left {X' : PairModule.{u} P} (a : X' ⟶ X) :
+theorem relativeTensorHermitianCochainIso_naturality_left {X' : GKModule.{u} P} (a : X' ⟶ X) :
     linearYonedaObjPostcomp (R := ℤ) (RT).complex ((D).map a.op) ≫ ((τ) T X').hom =
       ((τ) T X).hom ≫ linearYonedaObjPrecomp (R := ℤ)
         (relativePairArbitraryResolutionHom H P Q hP hi hB hinc hder hQ X' a l hl h₁).hom
@@ -80,7 +80,7 @@ theorem relativeTensorHermitianCochainIso_naturality_left {X' : PairModule.{u} P
 
 /-- The relative Hermitian comparison is contravariantly natural in the first
 coefficient, with its rational Hermitian dual on the target. -/
-theorem relativeTensorHermitianCochainIso_naturality_right {T' : PairModule.{u} P} (a : T' ⟶ T) :
+theorem relativeTensorHermitianCochainIso_naturality_right {T' : GKModule.{u} P} (a : T' ⟶ T) :
     linearYonedaObjPrecomp (R := ℤ)
         (relativePairArbitraryResolutionHom H P Q hP hi hB hinc hder hQ T' a l hl h₁).hom
           ((D).obj (op X)) ≫ ((τ) T' X).hom =

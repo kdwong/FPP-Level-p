@@ -20,17 +20,17 @@ universe u
 
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g} {p q : ℕ}
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {p q : ℕ}
   (F : UnitarySignatureContext P p q)
 
 private def unitaryLeviType (τ : CompactType A₀) : LeviCompactType (ℂ ⊗[ℝ] A₀) :=
   ⟨τ.dim, τ.action, τ.simple⟩
 
-theorem isLowestOnModule_pairIso_iff {Y Y' : PairModule.{u} P} (e : Y ≅ Y')
+theorem isLowestOnModule_pairIso_iff {Y Y' : GKModule.{u} P} (e : Y ≅ Y')
     (μ : UnitaryWeight p q) : F.IsLowestOnModule Y μ ↔ F.IsLowestOnModule Y' μ := by
   exact actualUnitary_lowest_pairIso_iff F e μ
 
-theorem positiveOnModule_pullback_pairIso_iff {Y Y' : PairModule.{u} P} (e : Y ≅ Y')
+theorem positiveOnModule_pullback_pairIso_iff {Y Y' : GKModule.{u} P} (e : Y ≅ Y')
     (H : Y'.InvariantHermitianForm F.conjugation) (μ : UnitaryWeight p q) :
     F.PositiveOnModule Y (H.pullback e.hom) μ ↔ F.PositiveOnModule Y' H μ := by
   constructor
@@ -56,7 +56,7 @@ theorem positiveOnModule_pullback_pairIso_iff {Y Y' : PairModule.{u} P} (e : Y �
     have hv : E u' ≠ 0 := fun h ↦ hu' (E.injective (h.trans (map_zero E).symm))
     exact hpos (E u') (E u').property (fun h ↦ hv (Subtype.ext h))
 
-theorem negativeOnModule_pullback_pairIso_iff {Y Y' : PairModule.{u} P} (e : Y ≅ Y')
+theorem negativeOnModule_pullback_pairIso_iff {Y Y' : GKModule.{u} P} (e : Y ≅ Y')
     (H : Y'.InvariantHermitianForm F.conjugation) (μ : UnitaryWeight p q) :
     F.NegativeOnModule Y (H.pullback e.hom) μ ↔ F.NegativeOnModule Y' H μ := by
   constructor
@@ -73,7 +73,7 @@ theorem negativeOnModule_pullback_pairIso_iff {Y Y' : PairModule.{u} P} (e : Y �
     change (H.toForm (E u : Y'.V) (E u : Y'.V)).re < 0
     rwa [show E u = v' from E.apply_symm_apply v']
 
-theorem directionalWitnessOnModule_pullback_pairIso_iff {Y Y' : PairModule.{u} P}
+theorem directionalWitnessOnModule_pullback_pairIso_iff {Y Y' : GKModule.{u} P}
     (e : Y ≅ Y') (H : Y'.InvariantHermitianForm F.conjugation) (μ : UnitaryWeight p q)
     (ε : UnitaryDirection) (i : Fin p) (j : Fin q) :
     F.DirectionalWitnessOnModule Y (H.pullback e.hom) μ ε i j ↔
@@ -82,7 +82,7 @@ theorem directionalWitnessOnModule_pullback_pairIso_iff {Y Y' : PairModule.{u} P
 
 /-- The selected module with the reversed prescribed datum is isomorphic
 to the actual factor exactly when all paired exponents on that block are nonzero. -/
-theorem actualModule_reversal_pairIso_iff (Y : PairModule.{u} P)
+theorem actualModule_reversal_pairIso_iff (Y : GKModule.{u} P)
     (hrev : F.ParallelogramReversalStatement) (d : UnitaryBlockDatum p q) (k : Fin d.length)
     (hd : d.IsValid) (hk : (d.block k).IsParallelogram) (e : F.representation d ≅ Y) :
     Nonempty (F.representation (d.reversed k) ≅ Y) ↔ ∀ i, (d.block k).exponent i ≠ 0 := by
@@ -95,7 +95,7 @@ theorem actualModule_reversal_pairIso_iff (Y : PairModule.{u} P)
 
 /-- The reversed prescribed lowest type occurs in the actual factor.
 Positivity and each directional witness transport with the full isotypic spaces. -/
-theorem actualModule_permitted_reversal (Y : PairModule.{u} P)
+theorem actualModule_permitted_reversal (Y : GKModule.{u} P)
     (H : Y.InvariantHermitianForm F.conjugation) (M : UnitaryMatrixCoordinates F)
     (hM : M.RealizesBlockData) (hrev : F.ParallelogramReversalStatement)
     (d : UnitaryBlockDatum p q) (k : Fin d.length) (hd : d.IsValid)

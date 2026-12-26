@@ -38,7 +38,7 @@ theorem outer_exists_affineAction
     (hA : AlgebraicPointsSeparate A) (hspan : (p).toSubmodule ⊔ P.k.toSubmodule = ⊤)
     {K : Type*} [Group K] (κ : K →* WithConv (A →ₐ[ℂ] ℂ))
     (hκ : SeparatingPointFamily fun k ↦ (κ k).ofConv)
-    (Z : PairModule.{u} J.leviPair) (ν z : Module.Dual ℂ G.splitSpace) :
+    (Z : GKModule.{u} J.leviPair) (ν z : Module.Dual ℂ G.splitSpace) :
     let χ (t : ℂ) := (S).character (ν + t • z)
     let X (t : ℂ) := J.data.ordinaryFrom Z (ν + t • z)
     let ev (t : ℂ) := (N).parameterEvaluation P.preservesBracket (χ t) Z
@@ -51,7 +51,7 @@ theorem outer_exists_affineAction
         (∀ t Y x, π t Y x = π 0 Y x + t • (π 1 Y x - π 0 Y x)) ∧
         ∀ t Y x, ev 0 (π t Y x - π 0 Y x) = (t * ζ Y) • ev 0 x := by
   intro χ X ev
-  have hspan' : (p).toSubmodule ⊔ P.algebraicPair.inclusion.range.toSubmodule = ⊤ := by
+  have hspan' : (p).toSubmodule ⊔ P.pairCoordinates.inclusion.range.toSubmodule = ⊤ := by
     change (p).toSubmodule ⊔ P.inclusion.range.toSubmodule = ⊤
     rw [P.range_eq_fixed]
     exact hspan
@@ -63,7 +63,7 @@ theorem outer_exists_affineAction
       (X t).coact ∘ₗ (E t).toLinearMap := hM (ν + t • z)
   have he (t : ℂ) (x : (X 0).V) : ev t (E t x) = ev 0 x :=
     LinearMap.congr_fun (hMe (ν + t • z)) x
-  have hI (Y : p) (hY : Y.val ∈ P.algebraicPair.inclusion.range) :
+  have hI (Y : p) (hY : Y.val ∈ P.pairCoordinates.inclusion.range) :
       Y ∈ (N).parabolicData.parabolicPair.inclusion.range := by
     apply J.outer_tangent_intersection
     change Y.val ∈ P.inclusion.range at hY

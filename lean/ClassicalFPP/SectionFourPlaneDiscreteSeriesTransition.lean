@@ -1,3 +1,4 @@
+import SharedGK.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneDiscreteSeriesJointSimplicity
 import ClassicalFPP.SectionFourPlaneVkTransition
 
@@ -27,7 +28,7 @@ private def fixedVkTransitionOfInvariant
     {D : Type*} [AddCommGroup D] [Module ℂ D] [Nontrivial D]
     [LieRingModule planeLie D] [LieModule ℂ planeLie D]
     (ρ : Representation ℂ planeOriginalPlaneCompact D)
-    (h : IsHarishChandraModule
+    (h : SmoothCompactCompatibility
       (IG := 𝓘(ℝ, Matrix (Fin 2) (Fin 2) ℝ))
       (IK := 𝓘(ℝ, planeOriginalPlaneCompactModel))
       planeOriginalPlaneCompact.subtype ρ
@@ -59,7 +60,7 @@ theorem planeDiscrete_fixedVk_transition (m k : ℕ) (hk : 2 ≤ k) :
     letI : LieModule ℂ planeLie planeDiscreteCarrier :=
       LieModule.compLieHom planeDiscreteCarrier (planeDiscreteLieAction k)
     let ρ := planeDiscreteCompactAction k (by omega : 0 < k)
-    let h := planeDiscreteUntwistedHarishChandra k (by omega : 0 < k)
+    let h := planeDiscreteUntwistedCompactCompatibility k (by omega : 0 < k)
     let W := planeVkWitness k
     letI : AddCommGroup W.constituent.toSubmodule :=
       { (Submodule.addCommGroup W.constituent.toSubmodule) with
@@ -87,11 +88,11 @@ theorem planeDiscrete_fixedVk_transition (m k : ℕ) (hk : 2 ≤ k) :
           planeOriginalCompactInducedSpace ρₘ),
         (∀ Y, A.comp
           (planeNormalizedMatrixAction ρₘ (planeUntwistedAction (D := planeDiscreteCarrier))
-            (planeSignedFibre_harishChandra ρ
+            (planeSignedFibre_compactCompatibility ρ
               (planeUntwistedAction (D := planeDiscreteCarrier)) m h) x t Y) =
           (planeOppositeNormalizedMatrixAction ρₘ
             (planeUntwistedAction (D := planeDiscreteCarrier))
-            (planeSignedFibre_harishChandra ρ
+            (planeSignedFibre_compactCompatibility ρ
               (planeUntwistedAction (D := planeDiscreteCarrier)) m h) x t Y).comp A) →
         A.comp T.toLinearMap = T.toLinearMap →
         x - t + ((k : ℂ) + 1) / 2 ≠ 0 →
@@ -116,7 +117,7 @@ theorem planeDiscrete_fixedVk_transition (m k : ℕ) (hk : 2 ≤ k) :
     exact hLie Z v hv
   exact fixedVkTransitionOfInvariant
     (planeDiscreteCompactAction k hkpos)
-    (planeDiscreteUntwistedHarishChandra k hkpos)
+    (planeDiscreteUntwistedCompactCompatibility k hkpos)
     hirr m k hk (planeDiscrete_hasLowestPlaneCircleWeight k)
 
 end ClassicalFPP.SectionFour.RealPlane

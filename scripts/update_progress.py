@@ -43,7 +43,14 @@ def entry_link(row):
             f'title="{escape(LABELS[status])}">{escape(label(row))}</a>')
 
 
-def result_entry(row, by_key, cache, signature):
+def paper_uses(keys, by_key):
+    if not keys:
+        return ""
+    links = " · ".join(f'<a href="#{anchor(k)}">{escape(label(by_key[k]))}</a>' for k in keys)
+    return f'<p class="support-uses"><span>Used in</span> {links}</p>'
+
+
+def result_entry(row, by_key, cache, signature, cited_by=()):
     key = row["key"]
     numbered = "." in key
     status = state(row)
@@ -68,26 +75,58 @@ def result_entry(row, by_key, cache, signature):
         notes = [f'<p class="math-text">{"<strong>Theorem.</strong> " if i == 0 else ""}'
                  f'{rich(paragraph, cache)}</p>' for i, paragraph in enumerate(paragraphs)]
         if key == "normalized_hermitian_factorization":
-            notes.append('<p>The signature comparison in Theorem 2.3 remains to be formalized.</p>')
+            notes.append('<p>The signature comparison in <a href="#paper-result-2-3">Theorem 2.3</a> '
+                         'uses a single normalization for all the indicated compact types. Both indices compare already on the intersection with the bottom-layer image.</p>')
     elif row.get("formal_exposition"):
         notes = ["".join(f'<p class="math-text">{rich(paragraph, cache)}</p>'
                          for paragraph in re.split(r"\n\s*\n", row["statement"]) if paragraph.strip())]
-    if numbered and status == "proved" and row["check"]:
+    if numbered and row["checked"] and row["coverage"] == "proved" and row["check"]:
         notes.append(f'<p class="math-text"><strong>Scope.</strong> {rich(row["check"], cache)}</p>')
+    if key == "2.3":
+        if row["checked"]:
+            notes.append('<p>The proper-parabolic proof is '
+                         '<a href="lean/AlgebraicFPP.lean"><code>ClassicalFPP.theorem23_harishChandra</code></a>. '
+                         'The common normalization and isometric embeddings are given in '
+                         '<a href="lean/AlgebraicFPP.lean"><code>ClassicalFPP.theorem23_signature</code></a>. '
+                         'For the full parabolic, '
+                         '<a href="lean/SharedGK/FullSignatures.lean"><code>ClassicalFPP.theorem23_identity</code></a> '
+                         'identifies the isotypic subspaces and preserves the two signature indices.</p>')
+        notes.append('<p><strong>References.</strong> Salamanca-Riba and Vogan, Propositions 2.8, 2.12 '
+                     'and Theorem 2.13, Knapp and Vogan, Corollary 11.228, and Wong, Theorems 2.1 and 2.7. '
+                     '<a href="paper/FPP_Classical_Revised.tex#L180">References in the paper</a></p>')
+    if key == "2.4":
+        notes.append('<p><strong>Reference.</strong> Davis and Mason-Brown, '
+                     '<em>The FPP conjecture for real reductive groups</em>, Lemma 2.4. '
+                     '<a href="paper/FPP_Classical_Revised.tex#L189">Reference in the paper</a></p>')
+    if key in {"4.2", "5.1"}:
+        notes.append('<p>The bottom-layer comparison is supplied by '
+                     '<a href="#paper-result-2-3">Theorem 2.3</a>. The reversal criterion is proved '
+                     'in <a href="#paper-result-3-1">Theorem 3.1</a> under its stated hypotheses.</p>')
     if key == "4.4" and row["checked"]:
         notes.append('<p><strong>Proved declaration.</strong> '
                      '<a href="lean/ClassicalFPP/SectionFourLemma44Theorem.lean">'
                      '<code>ClassicalFPP.SectionFour.original_lemma44</code></a>. '
                      '<a href="docs/knowledge/lemma44-statement.md">Complete statement and hypotheses</a>.</p>')
-    if status == "conditional-proof":
+    if row["checked"] and row.get("unproved_dependencies"):
+        missing = " · ".join(entry_link(by_key[k]) for k in row["unproved_dependencies"])
+        notes.append(f'<p class="proof-gaps"><strong>Unproved prerequisites in the paper</strong> {missing}</p>')
+    if row["checked"] and row["coverage"] == "conditional-proof":
         if not row["conditions"]:
             raise ValueError(f"Missing conditions for {key}")
         for kind, heading in (("gap", "Steps in the manuscript proof still assumed in Lean"),
+                              ("hypothesis", "Hypotheses in the manuscript"),
+                              ("dependency", "Results used from this paper"),
                               ("application", "Hypotheses of the lemma and their use"),
                               ("external", "External results assumed")):
-            items = [f'<li><b>{escape(c["title"])}.</b> {rich(c["statement"], cache)} '
-                     f'<small>{rich(c["references"], cache)}</small></li>'
-                     for c in row["conditions"] if c["kind"] == kind]
+            items = []
+            for c in row["conditions"]:
+                if c["kind"] != kind:
+                    continue
+                title_text = escape(c["title"])
+                if kind == "dependency":
+                    title_text = f'<a href="#{anchor(c["key"])}">{title_text}</a>'
+                items.append(f'<li><b>{title_text}.</b> {rich(c["statement"], cache)} '
+                             f'<small>{rich(c["references"], cache)}</small></li>')
             if items:
                 if kind == "application":
                     notes.append(f'<details class="theorem-premises"><summary>{heading}</summary><ul>'
@@ -104,6 +143,8 @@ def result_entry(row, by_key, cache, signature):
     if not row["checked"] and row["target"]:
         notes.append(f'<p><strong>Proposed Lean declaration</strong> <code>ClassicalFPP.{escape(row["target"])}</code></p>')
     sources = [source_link(row["node_source"], "Blueprint entry")]
+    if row.get("verification_report"):
+        sources.append(source_link(row["verification_report"], "Lean verification and assumptions"))
     for proof_title, href in row.get("principal_proofs", []):
         sources.append(source_link(href, proof_title))
     if numbered:
@@ -115,12 +156,13 @@ def result_entry(row, by_key, cache, signature):
         sources.append(source_link(href, reference) if href else escape(reference))
     notes.append('<ul class="source-list">'+"".join(f"<li>{link}</li>" for link in sources)+"</ul>")
     principal = row.get("principal_induction")
-    disclosure = "Statement and sources"
+    disclosure = ("Statement, assumptions and sources" if row.get("conditions") or
+                  (row["checked"] and row.get("unproved_dependencies")) else "Statement and sources")
     return (f'<li id="{ident}" {meta} data-entry-key="{escape(key)}">'
             f'<span id="result-{escape(key)}" class="previous-anchor" aria-hidden="true"></span>'
             f'<div class="result-heading"><a class="result-name" href="#{note}">{escape(label(row))}</a> '
             f'<span class="paper-badge paper-status-{status}">{LABELS[status]}</span></div>{title}'
-            f'{"" if principal else prerequisite_line}'
+            f'{prerequisite_line}{paper_uses(cited_by, by_key)}'
             f'<details id="{note}" class="result-notes"{" open" if principal else ""}><summary>{disclosure}</summary>'
             +"\n".join(notes)+"</details></li>")
 
@@ -148,13 +190,12 @@ def supporting_entry(row, uses, by_key, cache, root):
             if path.is_file() and declaration.search(path.read_text(encoding="utf-8")):
                 sources.append(f'<a href="{escape(href, quote=True)}"><code>{escape(name)}</code></a>')
                 break
-    cited = " · ".join(f'<a href="#{anchor(use)}">{escape(label(by_key[use]))}</a>' for use in uses)
     return (f'<li id="{ident}" data-entry-key="{key}" data-foundation="{key}" data-foundation-status="{status}">'
             f'<span id="result-{key}" class="previous-anchor" aria-hidden="true"></span>'
             f'<details id="details-{ident}" class="result-notes"><summary><span class="result-name">'
             f'{escape(row["title"])}</span> <span class="paper-badge paper-status-{status}">'
             f'{LABELS[status]}</span></summary>{paragraphs}<p>{" · ".join(sources)}</p></details>'
-            f'<p class="support-uses"><span>Used in</span> {cited}</p></li>')
+            f'{paper_uses(uses, by_key)}</li>')
 
 
 def chapter(key, title, entries):
@@ -169,8 +210,7 @@ def project_milestones(by_key):
          ["main_statement", "classical_pair_def", "hc_module_def", "real_parameter_def",
           "rational_level_def", "first_level_core", "image_core"]),
         ("M1", "Cohomological induction, the lowest-type correspondence and bottom-layer signature transfer.",
-         ["algebraic_injective_resolutions", "zuckerman_resolution_independence",
-          "normalized_hermitian_factorization", "2.3"]),
+         [*PRINCIPAL, "2.3"]),
         ("M2", "Spectral separation, selection of tempered summands and deformation of the invariant form.",
          [key for key in by_key if key.startswith("3.")]),
         ("M3", "The real classical families of Sections 4–9.",
@@ -178,14 +218,14 @@ def project_milestones(by_key):
         ("M4", "The main theorem, central coverings and products.", ["1.1", "10.1", "10.2"]),
     ]
     items = []
-    complete = {"proved", "formalized", "hypothesis-stated"}
+    complete = {"verified", "formalized", "hypothesis-stated"}
     conditional = {"conditional-proof", "external-statement"}
     for code, text, keys in groups:
         states = {state(by_key[k]) for k in keys}
         if states <= complete:
             level, mark, desc = "complete", "✓", "Complete"
         elif "conditional-proof" in states and states <= complete | conditional:
-            level, mark, desc = "conditional", "◐", "Checked relative to external inputs"
+            level, mark, desc = "conditional", "◐", "Conditional results remain"
         else:
             level, mark, desc = "open", "□", "Open"
         items.append(f'<li data-milestone="{code}" data-milestone-status="{level}" '
@@ -195,14 +235,26 @@ def project_milestones(by_key):
             +"".join(items)+"</ul></details>")
 
 
-def admissions_note(admissions):
+def admissions_note(admissions, by_key):
     if not admissions:
         content = "<p>The project records no Lean admissions.</p>"
     else:
-        content = ('<p>The <a href="docs/knowledge/paper/admissions.md">register</a> describes the '
-                   'supplied hypotheses and the explicit Lean axioms used in the formalization.</p><ol>')+"".join(f'<li><strong>{escape(a["title"])}</strong> '
-                                 f'{escape(a["statement"])}</li>' for a in admissions)+"</ol>"
-    return f'<details id="admitted-results"><summary>Assumed representation-theoretic inputs</summary>{content}</details>'
+        internal = {"wong-unitary-directional-signatures": "3.1", "wong-unitary-boundary-signatures": "3.2"}
+        items = []
+        for a in admissions:
+            if a["id"] in internal:
+                continue
+            ref = escape(a["source"])
+            if a.get("source_url"):
+                ref = f'<a href="{escape(a["source_url"], quote=True)}">{ref}</a>'
+            items.append(f'<li><strong>{escape(a["title"])}</strong> {escape(a["statement"])} '
+                         f'<small class="admission-uses">{ref}</small></li>')
+        results = " and ".join(entry_link(by_key[k]) for k in internal.values())
+        content = ('<p>The <a href="docs/knowledge/paper/admissions.md">register</a> records the '
+                   'hypotheses used in the proofs. The unitary signature results supplied to Section 4 '
+                   f'are {results}. Their entries give the hypotheses of their proofs.</p>'
+                   '<p><strong>External results assumed</strong></p><ol>' + "".join(items) + "</ol>")
+    return f'<details id="admitted-results"><summary>Representation-theoretic inputs</summary>{content}</details>'
 
 
 def render_page(root, katex_path, updated):
@@ -222,7 +274,7 @@ def render_page(root, katex_path, updated):
     foundations = chapter("foundations", sections["foundations"],
                           [supporting_entry(by_key[k], uses[k], by_key, cache, root) for k in library])
     induction = chapter("cohomological-induction", "Principal theorems of cohomological induction",
-                        [result_entry(by_key[key], by_key, cache, signature) for key in PRINCIPAL])
+                        [result_entry(by_key[key], by_key, cache, signature, uses.get(key)) for key in PRINCIPAL])
     chapters = "\n".join(chapter(k, sections[k], group) for k, group in contents.items())
     admissions = json.loads((root/"docs/knowledge/paper/admissions.json").read_text(encoding="utf-8"))
     numbered = sum("." in key for key in by_key)
@@ -251,9 +303,10 @@ def render_page(root, katex_path, updated):
 <p class="source-status">{main_status}</p>
 <div class="updated"><a href="docs/outline/FPP-algebraic-blueprint.pdf">Printable blueprint</a> · <a href="#dependency-graph">Dependency graph</a> · <a href="#paper-section-foundations">Supporting library</a> · <a href="#{anchor('compact')}">Exact compact multiplicities</a></div></header>
 {project_milestones({r["key"]: r for r in catalogue})}
-{admissions_note(admissions)}
+{admissions_note(admissions, by_key)}
 <p>The <a href="#paper-section-cohomological-induction">principal theorems of cohomological induction</a> include <a href="#{anchor('algebraic_injective_resolutions')}">existence</a>, <a href="#{anchor('zuckerman_resolution_independence')}">independence of the realization</a> and the <a href="#{anchor('bernstein_zuckerman_compact_multiplicity')}">middle-degree comparison</a>. Its application to first-level signatures uses <a href="#{anchor('2.3')}">Theorem 2.3</a>.</p>
 <section id="paper-results"><h2>Results of the paper</h2>
+<p class="paper-status-help">“Verified in Lean” means that Lean checked the proof under the stated hypotheses, allowing cited results from the literature. “Conditional result checked in Lean” means that the proof still requires an unproved result or construction specific to this paper. “Statement formalized” records only the statement of an external result.</p>
 {chapters}</section>
 {induction}
 {foundations}

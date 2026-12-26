@@ -1,4 +1,5 @@
 import ClassicalFPP.LeviCartanTriangular
+import ClassicalFPP.CompactQuotientHighestWeight
 import ClassicalFPP.RationalConnectedIntertwiners
 
 noncomputable section

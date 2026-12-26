@@ -52,7 +52,7 @@ private local instance : Module.Flat ℂ C := Module.Flat.of_free
 
 /-- Continuous twists on an arbitrary split flag have the same
 ordinary compact fibre, with the identification specified by evaluation. -/
-theorem splitFlag_compactEquiv (Z : PairModule.{0} Kf)
+theorem splitFlag_compactEquiv (Z : GKModule.{0} Kf)
     (χ χ' : PairCharacter (lemma47SplitNormalizedData d).parabolicData.parabolicPair)
     (hχ : (χ.value : B) = 1) (hχ' : (χ'.value : B) = 1) :
     let P := originalSymplecticCartanPair n
@@ -176,7 +176,7 @@ private theorem splitStageSubmodule_stable (p : B →ₐ[ℂ] ℂ) (X : Lc)
 
 /-- The actual relative parabolic with the full fine inducing compact
 group and its tangent inclusion. -/
-def splitStagePair : AlgebraicPair B S where
+def splitStagePair : PairCoordinates B S where
   inclusion :=
     { toLinearMap := (Q).inclusion.toLinearMap.codRestrict (S).toSubmodule (fun D ↦ by
         change ((Q).inclusion D).val ∈ Df
@@ -416,7 +416,7 @@ of the two evaluations at the identity. -/
 def SplitStageEvaluation
     (χ : PairCharacter (O).parabolicData.parabolicPair)
     (ν ξ : PairCharacter (F).parabolicData.parabolicPair)
-    (Z : PairModule.{0} Kf) : Prop :=
+    (Z : GKModule.{0} Kf) : Prop :=
     let hP := (originalSymplecticCartanPair n).preservesBracket
     let hQ := splitStage_levi_preservesBracket c
     let μ := splitStageInnerParameter d c f hf hB ξ
@@ -436,7 +436,7 @@ theorem splitStage_exists_iso
     (ν ξ : PairCharacter (F).parabolicData.parabolicPair)
     (hχ : (χ.value : C) = 1) (hν : (ν.value : B) = 1) (hξ : (ξ.value : B) = 1)
     (hAdd : ∀ X : Df, ν.differential X = χ.differential (a X) + ξ.differential (toFine (b X)))
-    (Z : PairModule.{0} Kf) :
+    (Z : GKModule.{0} Kf) :
     SplitStageEvaluation d c f hf hB χ ν ξ Z := by
   unfold SplitStageEvaluation
   intro hP hQ μ
@@ -503,7 +503,7 @@ through oddness of each of the three block functions. -/
 theorem splitStage_exists_iso_of_exponents
     (φ ψ ω : ℝ → ℂ)
     (hφ : ∀ t, φ (-t) = -φ t) (hψ : ∀ t, ψ (-t) = -ψ t) (hω : ∀ t, ω (-t) = -ω t)
-    (hAdd : ∀ i, φ (d i) = ψ (c i) + ω (d i)) (Z : PairModule.{0} Kf) :
+    (hAdd : ∀ i, φ (d i) = ψ (c i) + ω (d i)) (Z : GKModule.{0} Kf) :
     SplitStageEvaluation d c f hf hB (zeroPrincipalStageParameter c ψ)
       (zeroPrincipalStageParameter d φ) (zeroPrincipalStageParameter d ω) Z := by
   have hd (X : Df) : (zeroPrincipalStageParameter d φ).differential X =
@@ -527,7 +527,7 @@ theorem splitStage_exists_iso_for_central_twist {Λ : Type*}
     (φ ψ : Λ → ℝ → ℂ) (ω : ℝ → ℂ)
     (hφ : ∀ v t, φ v (-t) = -φ v t) (hψ : ∀ v t, ψ v (-t) = -ψ v t)
     (hω : ∀ t, ω (-t) = -ω t)
-    (hAdd : ∀ v i, φ v (d i) = ψ v (c i) + ω (d i)) (Z : PairModule.{0} Kf) :
+    (hAdd : ∀ v i, φ v (d i) = ψ v (c i) + ω (d i)) (Z : GKModule.{0} Kf) :
     ∃ (f₀ : C →ₐc[ℂ] B) (hf₀ : f₀.comp rc = rf),
       ∀ v, SplitStageEvaluation d c f₀ hf₀ hB (zeroPrincipalStageParameter c (ψ v))
         (zeroPrincipalStageParameter d (φ v)) (zeroPrincipalStageParameter d ω) Z := by

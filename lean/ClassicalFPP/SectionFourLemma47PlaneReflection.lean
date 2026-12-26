@@ -1,6 +1,6 @@
 import ClassicalFPP.SectionFourLemma47Reflection
 import ClassicalFPP.SectionFourPlaneOriginalCircle
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADeterminantKernelAtlas
+import ClassicalFPP.RetainedTypeADeterminantKernelAtlas
 
 /-! The determinant-one subgroup and the reflection complement in the
 original orthogonal plane. -/
@@ -95,4 +95,3 @@ theorem lemma47_product_complement {J : Type*} {G : J → Type*} [∀ j, Group (
       fun j ↦ (b j : G j), (Subgroup.mem_pi _).mpr (fun j _ ↦ (b j).property), funext hab⟩
 
 end ClassicalFPP.SectionFour
-

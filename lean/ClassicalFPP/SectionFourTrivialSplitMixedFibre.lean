@@ -25,19 +25,19 @@ variable {n : ℕ} {J : Type} [Fintype J]
 local notation "P" => originalSymplecticCartanPair n
 
 private def splitMixedFibre
-    (w : Fin n → ℝ) (grades : J → ℝ) (Y : PairModule.{0} (lemma47SplitLeviPair w))
-    (t : J → ℂ) : Σ S : PairModule.{0} (P).algebraicPair, S.V →ₗ[ℂ] Y.V :=
-  evaluatedNormalizedInduction («P» := (P).algebraicPair) («L» := lemma47SplitLeviPair w)
+    (w : Fin n → ℝ) (grades : J → ℝ) (Y : GKModule.{0} (lemma47SplitLeviPair w))
+    (t : J → ℂ) : Σ S : GKModule.{0} (P).pairCoordinates, S.V →ₗ[ℂ] Y.V :=
+  evaluatedNormalizedInduction («P» := (P).pairCoordinates) («L» := lemma47SplitLeviPair w)
     (lemma47SplitNormalizedData (n := n) w) (P).preservesBracket
     (lemma47SplitDeterminantParameters (n := n) w grades t) Y
 
 abbrev splitMixedStandard
-    (w : Fin n → ℝ) (grades : J → ℝ) (Y : PairModule.{0} (lemma47SplitLeviPair w))
-    (t : J → ℂ) : PairModule.{0} (P).algebraicPair :=
+    (w : Fin n → ℝ) (grades : J → ℝ) (Y : GKModule.{0} (lemma47SplitLeviPair w))
+    (t : J → ℂ) : GKModule.{0} (P).pairCoordinates :=
   (splitMixedFibre w grades Y t).1
 
 abbrev splitMixedEvaluation
-    (w : Fin n → ℝ) (grades : J → ℝ) (Y : PairModule.{0} (lemma47SplitLeviPair w))
+    (w : Fin n → ℝ) (grades : J → ℝ) (Y : GKModule.{0} (lemma47SplitLeviPair w))
     (t : J → ℂ) : (splitMixedStandard w grades Y t).V →ₗ[ℂ] Y.V :=
   (splitMixedFibre w grades Y t).2
 

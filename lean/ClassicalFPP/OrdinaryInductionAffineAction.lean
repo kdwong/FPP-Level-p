@@ -22,9 +22,9 @@ universe u
 
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [LieRing l] [LieAlgebra ℂ l] {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+    [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
     (N : NormalizedData P L) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (Z : PairModule.{u} L)
+    (Z : GKModule.{u} L)
 
 local notation "p" => N.parabolicData.parabolic
 local notation "I" χ:max => ((N.parameterFunctor χ hP).obj Z)
@@ -174,7 +174,7 @@ theorem parameterEvaluation_compactTransport_twist
     atPoint_natural (κ k).ofConv E.toLinearMap hE w
   change (ev χ₁) (atPoint (κ k).ofConv (I χ₁).coaction
     (E ((I χ₀).action X x) + ψ.differential X • E x - (I χ₁).action X (E x))) = 0
-  simp only [map_sub, map_add, map_smul, hNatural, PairModule.atPoint_action, he]
+  simp only [map_sub, map_add, map_smul, hNatural, GKModule.atPoint_action, he]
   have h := hEval Y u
   change (ev χ₁) ((I χ₁).action Y (E u)) - (ev χ₀) ((I χ₀).action Y u) =
     ψ.differential Y • (ev χ₀) u at h

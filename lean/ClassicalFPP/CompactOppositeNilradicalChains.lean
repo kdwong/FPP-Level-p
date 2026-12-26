@@ -61,7 +61,7 @@ private theorem nilradicalBracket_atPoint (p : B →ₐ[ℂ] ℂ) (x y : N) :
     (Q.compactOppositeParabolicPair_preservesBracket hC hB)).map_lie ((iN) x) ((iN) y)
   simpa only [atPointLieEquiv_apply, Q.nilradicalInclusion_atPoint hC hB] using he
 
-variable (Y : PairModule.{u} (Q.compactOppositeParabolicPair hC hB))
+variable (Y : GKModule.{u} (Q.compactOppositeParabolicPair hC hB))
 
 local notation "ρN" => Y.action.toLinearMap.comp (LieHom.toLinearMap (LieSubalgebra.incl (Q.compactOppositeNilradical)))
 

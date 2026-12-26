@@ -1,5 +1,5 @@
 import ClassicalFPP.SectionFourPlaneDefiningDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymmetricPowerDifferential
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymmetricPowerAdjointFixed
 
 /-! The original compact differential on symmetric powers. -/
 

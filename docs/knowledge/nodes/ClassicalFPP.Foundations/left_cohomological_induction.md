@@ -14,15 +14,23 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-bernsteinderived
-    locator: line 66, ClassicalFPP.ProperThetaStableParabolic.leftCohomologicalInduction
+    locator: line 78, ClassicalFPP.ProperThetaStableParabolic.leftCohomologicalInduction
 lean:
   repository: fpp
   modules:
   - ClassicalFPP.BernsteinDerived
+  - SharedGK.Derived
+  - SharedGK.CanonicalLeft
+  - SharedGK.FullLeft
+  - SharedGK.FixedCompactGroup
   declarations:
+  - Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.leftInduction_succ
   - ClassicalFPP.PairHecke.bernsteinDerived
   - ClassicalFPP.PairHecke.bernsteinDerived_isoResolution
   - ClassicalFPP.ProperThetaStableParabolic.leftCohomologicalInduction
+  - Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.leftCohomologicalInduction
+  - ClassicalFPP.ABPTV.leftInductionIdentity
+  - Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.leftInductionIso
 verification:
   statement: accepted
   proof: accepted
@@ -30,6 +38,8 @@ verification:
 ---
 
 # Left derived Bernstein functors and normalized cohomological induction
+
+**Normalization.** For $\mathfrak q=\mathfrak l\oplus\mathfrak u$ with opposed parabolic $\overline{\mathfrak q}$, tensor the Levi module with $\bigwedge^{\dim\mathfrak u}\mathfrak u$, inflate along $\overline{\mathfrak q}\to\mathfrak l$ and apply Lie induction followed by the left derived Bernstein functor in `Langlands.HarishChandra.GK`. The natural isomorphism `leftInductionIdentity` identifies its value in each degree with the coordinate construction. In the full-parabolic case evaluation on the regular Hecke bimodule gives the natural isomorphism with the identity in degree zero.
 
 **Statement.** Let $(\mathfrak g,K)$ and $(\mathfrak g,H)$ be algebraic pairs satisfying the compact restriction and coalgebra decomposition hypotheses of Bernstein induction, and let $\Pi$ denote the Bernstein functor. For each integer $j\ge0$ let $\mathsf L_j\Pi$ be its $j$th left derived functor. If $V$ is an algebraic module of the smaller pair and $P_\bullet\to V$ is a projective resolution, then $\mathsf L_j\Pi(V)$ is naturally isomorphic to $H_j(\Pi P_\bullet)$.
 
@@ -47,3 +57,6 @@ $$
 
 **Scope.** This gives the normalized left-derived construction. Its comparison with the right-derived Zuckerman construction and the transfer and positivity of the induced Hermitian form are outstanding. [Knapp–Vogan, Introduction, §5](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf)
 
+**Corollary.** If the compact homomorphism is the identity, the normalized functor vanishes in every positive degree. This also applies to a proper Lie subalgebra.
+
+**Proof.** The corresponding ordinary compact functor is naturally isomorphic to the identity. Consequently the ordinary compact functor preserves exactness in positive degrees of the chosen resolution. Its homology in those degrees vanishes. $\square$

@@ -83,16 +83,16 @@ theorem determinantTrace_tangent (D : AlgebraicGroupLieAlgebra ℂ B) :
   rw [h]
 
 /-- The rational Levi module twisted by the determinant of the nilradical. -/
-def normalizedLevi (Z : PairModule.{v} Q.leviPair) : PairModule.{v} Q.leviPair :=
+def normalizedLevi (Z : GKModule.{v} Q.leviPair) : GKModule.{v} Q.leviPair :=
   Z.twistCharacter ⟨Q.determinantCharacter, Q.determinantCharacter_groupLike⟩
     (Q.leviDeterminantTwist Z.action) Q.determinantTrace
     (Q.leviDeterminantTwist_apply Z.action) Q.determinantTrace_rational Q.determinantTrace_tangent
 
 /-- Inflation of the determinant-twisted module to the parabolic. -/
-abbrev normalizedParabolic (Z : PairModule.{v} Q.leviPair) : PairModule.{v} Q.parabolicPair :=
+abbrev normalizedParabolic (Z : GKModule.{v} Q.leviPair) : GKModule.{v} Q.parabolicPair :=
   Q.inflateParabolic (Q.normalizedLevi Z)
 
-theorem normalizedParabolic_isNormalizedInflation (Z : PairModule.{v} Q.leviPair) :
+theorem normalizedParabolic_isNormalizedInflation (Z : GKModule.{v} Q.leviPair) :
     Q.IsNormalizedInflation Z (Q.normalizedParabolic Z) := by
   refine ⟨LinearEquiv.refl ℂ Z.V, ?_, ?_⟩
   · intro Y v
@@ -103,4 +103,3 @@ theorem normalizedParabolic_isNormalizedInflation (Z : PairModule.{v} Q.leviPair
     rfl
 
 end ClassicalFPP.ProperThetaStableParabolic
-

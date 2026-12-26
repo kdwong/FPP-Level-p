@@ -114,7 +114,7 @@ theorem compactLeviNormalizedDualDeterminant_positive (x : ⋀[ℂ]^Q.degree (N)
 /-- This very same middle-duality normalization recovers the previously defined
 actual Hermitian coefficient form on elementary determinant tensors. -/
 theorem compactLeviNormalizedDualDeterminant_coefficient (hP : P.AdjointDefinedOverReal)
-    (Z : PairModule.{u} Q.leviPair) (b : Z.InvariantHermitianForm (Q.leviPairConjugation hP))
+    (Z : GKModule.{u} Q.leviPair) (b : Z.InvariantHermitianForm (Q.leviPairConjugation hP))
     (x y : ⋀[ℂ]^Q.degree (N)) (v w : Z.V) :
     ((Q.compactLeviNormalizedDualDeterminant hC hB φ).symm 1)
         (Q.compactLeviPairedTopExterior hC x y) * b.toForm v w =

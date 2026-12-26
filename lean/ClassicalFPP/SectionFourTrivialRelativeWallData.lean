@@ -88,7 +88,7 @@ private theorem splitWallRestrictedLevi_preservesBracket :
 
 theorem splitAdjoint_differential_of_inclusion
     {M : Type} [LieRing M] [LieAlgebra ℂ M]
-    (P₁ : AlgebraicPair (B x) M) (f : M →ₗ⁅ℂ⁆ g) (hf : Function.Injective f)
+    (P₁ : PairCoordinates (B x) M) (f : M →ₗ⁅ℂ⁆ g) (hf : Function.Injective f)
     (ht : f.comp P₁.inclusion = (P₀ x).inclusion)
     (hc : (f.toLinearMap.rTensor (B x)).comp P₁.adjoint.coact =
       (P₀ x).adjoint.coact.comp f.toLinearMap)

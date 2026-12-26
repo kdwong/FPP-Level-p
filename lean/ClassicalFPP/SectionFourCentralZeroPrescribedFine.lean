@@ -62,7 +62,7 @@ theorem centralFineCharacter_zeroPrincipal_occurs
       change ℂ at z
       change d.coact (z • v) =
         (f.rTensor (ZeroSignCoordinateAlgebra 0)) ((centralFineCharacter T hk).coact z)
-      rw [map_smul, hvc, squareOnePairModule_coact, LinearMap.rTensor_tmul]
+      rw [map_smul, hvc, squareOneGKModule_coact, LinearMap.rTensor_tmul]
       rfl
   | succ n =>
     exact centralFineCharacter_occurs T N rfl hk δ hδ
@@ -73,7 +73,7 @@ The conclusion is the authorized subquotient realization. -/
 theorem centralZero_prescribed_sign_principal_parameter
     (h41 : (originalZeroFinePrincipalData r).Proposition41cStatement)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
     (μ : Fin r → ℤ) (hμ : Antitone μ)
     (hform : ∀ i, μ i = if i.val < k then 1 else 0)
     (δ : CompactType (compactSymplecticCoordinateAlgebra r))
@@ -82,7 +82,7 @@ theorem centralZero_prescribed_sign_principal_parameter
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ
       (originalNativeCompactWeight r (fun i ↦ (μ i : ℂ)))) :
     ∃ ν : Module.Dual ℂ (Fin r → ℂ),
-      SectionThree.IsPairSubquotient Y.toPairModule
+      GKModule.IsSubquotient Y.toGKModule
         ((originalZeroFinePrincipalData r).principal
           (centralFineCharacter (zeroSignCartanPair r) hk) ν) ∧
       Y.HasInfinitesimalCharacter
@@ -105,7 +105,7 @@ No replacement of the selected module by its numerical invariants occurs. -/
 theorem centralZero_prescribed_sign_principal_real_spectrum
     (h41 : (originalZeroFinePrincipalData r).Proposition41cStatement)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
     (μ : Fin r → ℤ) (hμ : Antitone μ)
     (hform : ∀ i, μ i = if i.val < k then 1 else 0)
     (δ : CompactType (compactSymplecticCoordinateAlgebra r))
@@ -118,7 +118,7 @@ theorem centralZero_prescribed_sign_principal_real_spectrum
       ((originalLowestPositiveCartan r μ hμ).centralCharacter ψ))
     (hreal : ∀ i, ((originalNativeFullWeightBasis r).repr ψ i).im = 0) :
     ∃ ν : Module.Dual ℂ (Fin r → ℂ),
-      SectionThree.IsPairSubquotient Y.toPairModule
+      GKModule.IsSubquotient Y.toGKModule
         ((originalZeroFinePrincipalData r).principal
           (centralFineCharacter (zeroSignCartanPair r) hk) ν) ∧
       (∀ i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).im = 0) ∧

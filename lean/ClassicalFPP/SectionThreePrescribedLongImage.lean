@@ -7,19 +7,19 @@ noncomputable section
 open CategoryTheory TauCeti.Comodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {A₀ : Type*} [CommRing A₀] [HopfAlgebra ℝ A₀]
   {g : Type*} [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g}
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g}
 
 local notation "A" => ℂ ⊗[ℝ] A₀
 
 /-- The long-operator image and the prescribed irreducible quotient are
 identified by an isomorphism commuting with the original quotient map. -/
-theorem exists_prescribedQuotientIso_of_longImage {X W J : PairModule.{u} P}
+theorem exists_prescribedQuotientIso_of_longImage {X W J : GKModule.{u} P}
     (a : X ⟶ W) (q : X ⟶ J) (hq : Function.Surjective (linearMap q))
     (hJ : J.IsIrreducible) (ha : (intertwinerImage a).IsIrreducible)
     (hred : RationalComodule.IsLinearlyReductive.{u} A) (δ : CompactType A₀)
@@ -30,4 +30,4 @@ theorem exists_prescribedQuotientIso_of_longImage {X W J : PairModule.{u} P}
   exists_iso_of_irreducible_quotients_of_compact_multiplicity_one
     (intertwinerToImage a) q (intertwinerToImage_surjective a) hq ha hJ hred δ.action hδa hδJ hm
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

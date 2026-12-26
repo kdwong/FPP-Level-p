@@ -15,22 +15,22 @@ namespace ClassicalFPP.AlgebraicKnappSteinFamily
 universe u
 
 variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    {P : AlgebraicPair A g} {Λ ι : Type*} {S : Λ → ι → PairModule.{u} P}
+    {P : PairCoordinates A g} {Λ ι : Type*} {S : Λ → ι → GKModule.{u} P}
 
 private def compactEquivOfPairIso {K : Type*} [Group K]
     (κ : K →* WithConv (A →ₐ[ℂ] ℂ))
-    {X Y : PairModule.{u} P} (E : X ≅ Y) :
+    {X Y : GKModule.{u} P} (E : X ≅ Y) :
     Representation.Equiv ((pointRepresentation X.coaction).comp κ)
       ((pointRepresentation Y.coaction).comp κ) := by
-  let f := PairModule.restrictMorphism κ E.hom
-  let f' := PairModule.restrictMorphism κ E.inv
+  let f := GKModule.restrictMorphism κ E.hom
+  let f' := GKModule.restrictMorphism κ E.inv
   have hleft (x : X.V) : f' (f x) = x := by
-    have h := congrArg (fun u ↦ PairModule.restrictMorphism κ u) E.hom_inv_id
-    rw [PairModule.restrictMorphism_comp, PairModule.restrictMorphism_id] at h
+    have h := congrArg (fun u ↦ GKModule.restrictMorphism κ u) E.hom_inv_id
+    rw [GKModule.restrictMorphism_comp, GKModule.restrictMorphism_id] at h
     exact DFunLike.congr_fun h x
   have hright (y : Y.V) : f (f' y) = y := by
-    have h := congrArg (fun u ↦ PairModule.restrictMorphism κ u) E.inv_hom_id
-    rw [PairModule.restrictMorphism_comp, PairModule.restrictMorphism_id] at h
+    have h := congrArg (fun u ↦ GKModule.restrictMorphism κ u) E.inv_hom_id
+    rw [GKModule.restrictMorphism_comp, GKModule.restrictMorphism_id] at h
     exact DFunLike.congr_fun h y
   exact Representation.Equiv.mk
     { f.toLinearMap with invFun := f', left_inv := hleft, right_inv := hright }
@@ -41,11 +41,11 @@ injectivity of an operator on a specified compact multiplicity. -/
 theorem compactMultiplicity_injective_of_all_points
     {K U : Type*} [Group K] [AddCommGroup U] [Module ℂ U]
     (κ : K →* WithConv (A →ₐ[ℂ] ℂ)) (hκ : SeparatingPointFamily (fun k ↦ (κ k).ofConv))
-    (τ : TauCeti.Comodule ℂ A U) {X Y : PairModule.{u} P} (f : X ⟶ Y)
+    (τ : TauCeti.Comodule ℂ A U) {X Y : GKModule.{u} P} (f : X ⟶ Y)
     (hf : Function.Injective (IntertwiningMap.llcomp (pointRepresentation τ)
       (pointRepresentation X.coaction) (pointRepresentation Y.coaction)
-      (PairModule.restrictMorphism (MonoidHom.id _) f))) :
-    Function.Injective (PairModule.compactMultiplicityMap κ ((pointRepresentation τ).comp κ) f) := by
+      (GKModule.restrictMorphism (MonoidHom.id _) f))) :
+    Function.Injective (GKModule.compactMultiplicityMap κ ((pointRepresentation τ).comp κ) f) := by
   let e := (restrictionHomEquiv κ hκ τ X.coaction).symm.trans
     (pointHomEquiv (fun a b hab ↦ hκ a b (fun k ↦ hab (κ k).ofConv)) τ X.coaction)
   intro x y h
@@ -59,18 +59,18 @@ on the specified compact multiplicity spaces. -/
 def compactMultiplicity_rangeEquiv_of_compact_conjugation
     {K U : Type*} [Group K] [AddCommGroup U] [Module ℂ U]
     (κ : K →* WithConv (A →ₐ[ℂ] ℂ)) (τ : Representation ℂ K U)
-    {X X' Y Y' : PairModule.{u} P} (b : X ⟶ Y) (b' : X' ⟶ Y')
+    {X X' Y Y' : GKModule.{u} P} (b : X ⟶ Y) (b' : X' ⟶ Y')
     (e : Representation.Equiv ((pointRepresentation X.coaction).comp κ)
       ((pointRepresentation X'.coaction).comp κ))
     (f : Representation.Equiv ((pointRepresentation Y.coaction).comp κ)
       ((pointRepresentation Y'.coaction).comp κ))
-    (h : ∀ x, PairModule.linearMap b' (e x) = f (PairModule.linearMap b x)) :
-    (PairModule.compactMultiplicityMap κ τ b).range ≃ₗ[ℂ]
-      (PairModule.compactMultiplicityMap κ τ b').range := by
+    (h : ∀ x, GKModule.linearMap b' (e x) = f (GKModule.linearMap b x)) :
+    (GKModule.compactMultiplicityMap κ τ b).range ≃ₗ[ℂ]
+      (GKModule.compactMultiplicityMap κ τ b').range := by
   let E := multiplicityPostEquiv τ e
   let F := multiplicityPostEquiv τ f
-  let B := PairModule.compactMultiplicityMap κ τ b
-  let B' := PairModule.compactMultiplicityMap κ τ b'
+  let B := GKModule.compactMultiplicityMap κ τ b
+  let B' := GKModule.compactMultiplicityMap κ τ b'
   have hc (m : τ.IntertwiningMap ((pointRepresentation X.coaction).comp κ)) :
       B' (E m) = F (B m) := by
     ext u
@@ -92,14 +92,14 @@ constant rank on each compact multiplicity space. -/
 theorem compactMultiplicity_rank_eq_of_compact_conjugation
     {K U : Type*} [Group K] [AddCommGroup U] [Module ℂ U]
     (κ : K →* WithConv (A →ₐ[ℂ] ℂ)) (τ : Representation ℂ K U)
-    {X X' Y Y' : PairModule.{u} P} (b : X ⟶ Y) (b' : X' ⟶ Y')
+    {X X' Y Y' : GKModule.{u} P} (b : X ⟶ Y) (b' : X' ⟶ Y')
     (e : Representation.Equiv ((pointRepresentation X.coaction).comp κ)
       ((pointRepresentation X'.coaction).comp κ))
     (f : Representation.Equiv ((pointRepresentation Y.coaction).comp κ)
       ((pointRepresentation Y'.coaction).comp κ))
-    (h : ∀ x, PairModule.linearMap b' (e x) = f (PairModule.linearMap b x)) :
-    Module.finrank ℂ (PairModule.compactMultiplicityMap κ τ b').range =
-      Module.finrank ℂ (PairModule.compactMultiplicityMap κ τ b).range :=
+    (h : ∀ x, GKModule.linearMap b' (e x) = f (GKModule.linearMap b x)) :
+    Module.finrank ℂ (GKModule.compactMultiplicityMap κ τ b').range =
+      Module.finrank ℂ (GKModule.compactMultiplicityMap κ τ b).range :=
   (compactMultiplicity_rangeEquiv_of_compact_conjugation κ τ b b' e f h).finrank_eq.symm
 
 /-- On a sequence of associated parabolics the regular forward
@@ -112,12 +112,12 @@ theorem compactMultiplicity_injective_of_adjacent
     (n : ℕ) (i : Fin (n + 1) → ι)
     (hreg : ∀ j k, j ≤ k → F.regular z (i j) (i k))
     (hinj : ∀ j : Fin n, Function.Injective
-      (PairModule.compactMultiplicityMap κ τ
+      (GKModule.compactMultiplicityMap κ τ
         (F.operator z (i j.castSucc) (i j.succ) (hreg _ _ (Nat.le_succ j.val))))) :
-    Function.Injective (PairModule.compactMultiplicityMap κ τ
+    Function.Injective (GKModule.compactMultiplicityMap κ τ
       (F.operator z (i 0) (i (Fin.last n)) (hreg _ _ (Fin.zero_le _)))) := by
   let A (j k : Fin (n + 1)) (hjk : j ≤ k) :=
-    PairModule.compactMultiplicityMap κ τ (F.operator z (i j) (i k) (hreg j k hjk))
+    GKModule.compactMultiplicityMap κ τ (F.operator z (i j) (i k) (hreg j k hjk))
   change Function.Injective (A 0 (Fin.last n) (Fin.zero_le _))
   apply SectionThree.multiplicityFactor_injective_of_forward_cocycle n A
   · intro j
@@ -132,7 +132,7 @@ theorem compactMultiplicity_injective_of_adjacent
   · intro j k l hjk hkl
     dsimp only [A]
     rw [F.cocycle z (i j) (i k) (i l) (hreg j k hjk) (hreg k l hkl),
-      PairModule.compactMultiplicityMap_comp]
+      GKModule.compactMultiplicityMap_comp]
   · exact hinj
 
 /-- The detecting isotypic dimension of a specified Langlands quotient
@@ -148,26 +148,26 @@ theorem selected_detectingDimension_of_adjacent
     (hfront : F.regular z o (i 0)) (hlong : F.regular z o (i (Fin.last n)))
     (hreg : ∀ j k, j ≤ k → F.regular z (i j) (i k))
     (hinj : ∀ j : Fin n, Function.Injective
-      (PairModule.compactMultiplicityMap κ τ
+      (GKModule.compactMultiplicityMap κ τ
         (F.operator z (i j.castSucc) (i j.succ) (hreg _ _ (Nat.le_succ j.val)))))
-    (J : PairModule.{u} P) (hJ : F.HasLanglandsImage z o (i (Fin.last n)) hlong J) :
+    (J : GKModule.{u} P) (hJ : F.HasLanglandsImage z o (i (Fin.last n)) hlong J) :
     let η := (pointRepresentation J.coaction).comp κ
     FiniteDimensional ℂ (isotypic τ η) ∧
       Module.finrank ℂ (isotypic τ η) =
         Module.finrank ℂ
-          (PairModule.compactMultiplicityMap κ τ (F.operator z o (i 0) hfront)).range *
+          (GKModule.compactMultiplicityMap κ τ (F.operator z o (i 0) hfront)).range *
           Module.finrank ℂ W := by
   obtain ⟨E⟩ := hJ
   let a := F.operator z o (i (Fin.last n)) hlong
   let b := F.operator z o (i 0) hfront
   let c := F.operator z (i 0) (i (Fin.last n)) (hreg _ _ (Fin.zero_le _))
   have hc := F.compactMultiplicity_injective_of_adjacent z κ τ n i hreg hinj
-  let e := (PairModule.intertwinerImageRestrictEquiv κ a).trans (compactEquivOfPairIso κ E)
+  let e := (GKModule.intertwinerImageRestrictEquiv κ a).trans (compactEquivOfPairIso κ E)
   refine selected_detecting_dimension_of_factorization τ
-    (PairModule.restrictMorphism κ a) (PairModule.restrictMorphism κ b)
-    (PairModule.restrictMorphism κ c) e ?_ hc.injOn
+    (GKModule.restrictMorphism κ a) (GKModule.restrictMorphism κ b)
+    (GKModule.restrictMorphism κ c) e ?_ hc.injOn
   rw [show a = b ≫ c from F.cocycle z o (i 0) (i (Fin.last n)) hfront _ hlong,
-    PairModule.restrictMorphism_comp]
+    GKModule.restrictMorphism_comp]
 
 /-- The full detecting multiplicity of the long image is linearly
 isomorphic to the range of the first factor. No finiteness of the
@@ -181,25 +181,25 @@ def selected_detectingMultiplicityEquiv_of_adjacent
     (hfront : F.regular z o (i 0)) (hlong : F.regular z o (i (Fin.last n)))
     (hreg : ∀ j k, j ≤ k → F.regular z (i j) (i k))
     (hinj : ∀ j : Fin n, Function.Injective
-      (PairModule.compactMultiplicityMap κ τ
+      (GKModule.compactMultiplicityMap κ τ
         (F.operator z (i j.castSucc) (i j.succ) (hreg _ _ (Nat.le_succ j.val)))))
-    (J : PairModule.{u} P) (hJ : F.HasLanglandsImage z o (i (Fin.last n)) hlong J) :
+    (J : GKModule.{u} P) (hJ : F.HasLanglandsImage z o (i (Fin.last n)) hlong J) :
     (τ.IntertwiningMap ((pointRepresentation J.coaction).comp κ)) ≃ₗ[ℂ]
-      (PairModule.compactMultiplicityMap κ τ (F.operator z o (i 0) hfront)).range := by
+      (GKModule.compactMultiplicityMap κ τ (F.operator z o (i 0) hfront)).range := by
   let E := Classical.choice hJ
   let a := F.operator z o (i (Fin.last n)) hlong
   let b := F.operator z o (i 0) hfront
   let c := F.operator z (i 0) (i (Fin.last n)) (hreg _ _ (Fin.zero_le _))
-  let M := PairModule.compactMultiplicityMap κ τ a
-  let M₁ := PairModule.compactMultiplicityMap κ τ b
-  let M₂ := PairModule.compactMultiplicityMap κ τ c
+  let M := GKModule.compactMultiplicityMap κ τ a
+  let M₁ := GKModule.compactMultiplicityMap κ τ b
+  let M₂ := GKModule.compactMultiplicityMap κ τ c
   have ha : M = M₂.comp M₁ := by
-    change PairModule.compactMultiplicityMap κ τ a = _
+    change GKModule.compactMultiplicityMap κ τ a = _
     rw [show a = b ≫ c from F.cocycle z o (i 0) (i (Fin.last n)) hfront _ hlong]
     ext f x
     rfl
-  let e := (PairModule.intertwinerImageRestrictEquiv κ a).trans (compactEquivOfPairIso κ E)
-  let f := selectedImageMultiplicityEquiv τ (PairModule.restrictMorphism κ a) e
+  let e := (GKModule.intertwinerImageRestrictEquiv κ a).trans (compactEquivOfPairIso κ E)
+  let f := selectedImageMultiplicityEquiv τ (GKModule.restrictMorphism κ a) e
   refine f.trans (sortedFactorizationRangeEquiv M M₁ M₂ (LinearEquiv.refl ℂ _)
     (LinearEquiv.refl ℂ _) ?_ ?_).symm
   · simpa only [LinearEquiv.refl_toLinearMap, LinearMap.id_comp, LinearMap.comp_id] using ha

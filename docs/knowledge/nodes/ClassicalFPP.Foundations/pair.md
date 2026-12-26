@@ -21,9 +21,9 @@ lean:
   - ClassicalFPP.PairSubquotients
   - ClassicalFPP.HarishChandraSubquotients
   declarations:
-  - ClassicalFPP.PairModule.StableSubmodule
-  - ClassicalFPP.HCModule.IsIrreducible
-  - ClassicalFPP.HCModule
+  - ClassicalFPP.GKModule.StableSubmodule
+  - ClassicalFPP.HarishChandraAction.IsIrreducible
+  - ClassicalFPP.HarishChandraAction
 verification:
   definition: accepted
   proof: not_applicable

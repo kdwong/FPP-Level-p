@@ -120,10 +120,10 @@ private theorem eigen_point_val (f : B →ₐ[ℂ] ℂ) (v : (E).V) :
       (compactLeviComplexDefiningMatrix n c).map f *ᵥ v.val := by
   let S := originalContentLeviEigenspace n c ((a : ℂ) * Complex.I)
   have hn := atPoint_natural f S.inclusion S.inclusion_intertwines.2.symm v
-  change atPoint f (originalCompactLeviDefiningPairModule n c).coaction v.val =
+  change atPoint f (originalCompactLeviDefiningGKModule n c).coaction v.val =
     (atPoint f (E).coaction v).val at hn
   have hm := congrArg (fun M : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ ↦
-    Matrix.toLinAlgEquiv' M) (originalCompactLeviDefiningPairModule_compact n c f)
+    Matrix.toLinAlgEquiv' M) (originalCompactLeviDefiningGKModule_compact n c f)
   rw [Matrix.toLinAlgEquiv'_toMatrixAlgEquiv'] at hm
   exact hn.symm.trans (LinearMap.congr_fun hm v.val)
 
@@ -154,7 +154,7 @@ theorem originalContentLeviFactorCompact_matrix (k : WithConv (B →ₐ[ℂ] ℂ
     intro f
     apply LinearMap.ext
     intro v
-    exact PairModule.finiteDualModule_atPoint (compactLeviComplexAlgebraicPointsSeparate n c)
+    exact GKModule.finiteDualModule_atPoint (compactLeviComplexAlgebraicPointsSeparate n c)
       E k f v
   change LinearMap.toMatrix (b).dualBasis (b).dualBasis (atPoint k.ofConv (F).coaction) = _
   rw [hf, LinearMap.toMatrix_transpose]

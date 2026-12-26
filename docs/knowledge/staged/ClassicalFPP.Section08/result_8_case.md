@@ -36,6 +36,6 @@ generality:
 
 **Verification required.** Check the compact character descends to the chosen form and the boundary inequalities put the witness in the ambient tensor product.
 
-**Direct dependencies.** [[node:classical_fpp.result_2_3|External theorem 2.3]], [[node:classical_fpp.result_3_2|External theorem 3.2]], [[node:classical_fpp.result_3_3|Lemma 3.3]], [[node:classical_fpp.result_3_4|Lemma 3.4]], [[node:classical_fpp.result_3_5|Lemma 3.5]], [[node:classical_fpp.result_8_1|Lemma 8.1]].
+**Direct dependencies.** [[node:classical_fpp.result_2_3|Theorem 2.3]], [[node:classical_fpp.result_3_2|External theorem 3.2]], [[node:classical_fpp.result_3_3|Lemma 3.3]], [[node:classical_fpp.result_3_4|Lemma 3.4]], [[node:classical_fpp.result_3_5|Lemma 3.5]], [[node:classical_fpp.result_8_1|Lemma 8.1]].
 
 [Paper, p. 30](../../../../paper/FPP_Classical_Revised.pdf#page=30) · [TeX source, line 1630](../../../../paper/FPP_Classical_Revised.tex#L1630).

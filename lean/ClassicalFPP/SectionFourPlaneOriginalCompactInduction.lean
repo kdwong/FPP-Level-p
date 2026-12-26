@@ -1,3 +1,5 @@
+import SharedGK.SmoothRestriction
+import ClassicalFPP.SectionFourPlaneCompactGroup
 import ClassicalFPP.SectionFourPlaneOriginalCompactIntersection
 import ClassicalFPP.SectionFourPlaneOriginalTangentSum
 import ClassicalFPP.OriginalParameterCompactAction
@@ -34,27 +36,7 @@ local notation "Iₖ" => 𝓘(ℝ, planeCompactRealModel)
 local notation "I𝚌" => 𝓘(ℝ, planeOriginalIntersectionModel)
 local notation "C" => ↥planeOriginalCompactIntersection
 
-abbrev planeOriginalPlaneCompact := typeAGeneralLinearOrthogonalSubgroup (Fin 2)
-abbrev planeOriginalPlaneCompactModel :=
-  ↥(LieSubalgebra.toSubmodule (LieAlgebra.Orthogonal.so (Fin 2) ℝ))
-
 local notation "Iₒ" => 𝓘(ℝ, planeOriginalPlaneCompactModel)
-
-instance planeOriginalPlaneCompactChart :
-    ChartedSpace planeOriginalPlaneCompactModel planeOriginalPlaneCompact :=
-  typeAOrthogonalChartedSpace 0
-
-instance planeOriginalPlaneCompactLie : LieGroup Iₒ ∞ planeOriginalPlaneCompact :=
-  lieGroup_typeAOrthogonal 0
-
-instance planeOriginalPlaneCompactLieRegularity :
-    LieGroup Iₒ (minSmoothness ℝ 3) planeOriginalPlaneCompact :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
-
-instance planeOriginalPlaneCompactSpace : CompactSpace planeOriginalPlaneCompact :=
-  compactSpace_typeAGeneralLinearOrthogonalSubgroup 0
 
 private abbrev inclusionP : C →* planeRealParabolicGroup :=
   Subgroup.inclusion (show planeOriginalCompactIntersection ≤ planeRealParabolicGroup
@@ -123,7 +105,7 @@ compact differential, compact covariance, and parabolic evaluation. -/
 theorem exists_planeOriginalCompactInducedAction
     (ρ : Representation ℂ planeOriginalPlaneCompact D)
     (σ : Matrix (Fin 2) (Fin 2) ℂ →ₗ⁅ℂ⁆ Module.End ℂ D)
-    (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+    (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       planeOriginalPlaneCompact.subtype ρ
       (σ.comp (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
     (x t : ℂ) :
@@ -187,7 +169,7 @@ hold after identifying the original compact subgroup with SO(3). -/
 theorem exists_planeOriginalSpecialOrthogonalAction
     (ρ : Representation ℂ planeOriginalPlaneCompact D)
     (σ : Matrix (Fin 2) (Fin 2) ℂ →ₗ⁅ℂ⁆ Module.End ℂ D)
-    (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+    (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       planeOriginalPlaneCompact.subtype ρ
       (σ.comp (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
     (x t : ℂ) :
@@ -237,4 +219,3 @@ theorem planeOriginalCompactEvaluation_separates
   simpa only [one_mul] using hg
 
 end ClassicalFPP.SectionFour.RealPlane
-

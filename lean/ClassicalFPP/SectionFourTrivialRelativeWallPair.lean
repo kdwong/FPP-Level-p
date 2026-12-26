@@ -58,7 +58,7 @@ action. Under its inducing evaluation it is the original evaluation
 on the fine standard module. -/
 theorem lemma47SplitWall_exists_standardRestriction_pointMap
     (χ : PairCharacter (P x)) (hχ : (χ.value : B x) = 1)
-    (Z : PairModule (L x)) :
+    (Z : GKModule (L x)) :
     let ξ := χ.pullbackAlong inc (lemma47SplitWallParabolicInclusion_tangent x y φ hφ hBx)
       (lemma47SplitWallParabolicInclusion_adjoint x y φ hφ hBx)
     let hL := lemma47SplitWallLevi_preservesBracket y

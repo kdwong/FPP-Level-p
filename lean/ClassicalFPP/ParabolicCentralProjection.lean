@@ -1,7 +1,7 @@
 import ClassicalFPP.ParabolicComparison
 import ClassicalFPP.ParabolicDeterminantTwist
 import ClassicalFPP.ParabolicConjugation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AdjointHarishChandraTransport
+import ClassicalFPP.RetainedLieResults
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OneSidedHarishChandraProjection
 
 noncomputable section
@@ -41,12 +41,12 @@ private theorem pbwMonomial_lie_eigen
       · rw [← (UniversalEnvelopingAlgebra.ι ℂ).map_lie, he, map_smul]
       · exact ih
 
-private theorem basis_coordinate_zero_of_commute
+private theorem basis_coordinate_zero_of_eigenvalue
     {A I : Type*} [Ring A] [Algebra ℂ A]
     (b : Module.Basis I ℂ A) (H : A) (a : I → ℂ)
     (hb : ∀ i, ⁅H, b i⁆ = a i • b i)
-    (z : A) (hz : Commute H z) (i : I) (hi : a i ≠ 0) :
-    b.repr z i = 0 := by
+    (v : A) (z : ℂ) (hz : ⁅H, v⁆ = z • v) (i : I) (hi : a i ≠ z) :
+    b.repr v i = 0 := by
   classical
   let D : A →ₗ[ℂ] A := LieAlgebra.ad ℂ A H
   have heq : (b.coord i).comp D = a i • b.coord i := by
@@ -58,11 +58,41 @@ private theorem basis_coordinate_zero_of_commute
     · subst j
       rfl
     · simp [Module.Basis.repr_self, Ne.symm hij]
-  have he := LinearMap.congr_fun heq z
-  change b.repr ⁅H, z⁆ i = a i * b.repr z i at he
-  have hz0 : ⁅H, z⁆ = 0 := sub_eq_zero.mpr hz.eq
-  rw [hz0, map_zero, Finsupp.zero_apply] at he
-  exact (mul_eq_zero.mp he.symm).resolve_left hi
+  have he := LinearMap.congr_fun heq v
+  change b.repr ⁅H, v⁆ i = a i * b.repr v i at he
+  rw [hz, map_smul, Finsupp.smul_apply, smul_eq_mul] at he
+  have hzero : (a i - z) * b.repr v i = 0 := by
+    rw [sub_mul, he, sub_self]
+  exact (mul_eq_zero.mp hzero).resolve_left (sub_ne_zero.mpr hi)
+
+/-- Every nonzero eigenvector in a finite PBW step has eigenvalue equal to a
+sum of at most that many eigenvalues on the original Lie algebra. -/
+theorem pbwFiltration_eigenvalue_eq_sum
+    {g I : Type*} [LieRing g] [LieAlgebra ℂ g] [LinearOrder I]
+    (H : g) (b : Module.Basis I ℂ g) (a : I → ℂ)
+    (hb : ∀ i, ⁅H, b i⁆ = a i • b i) {k : ℕ}
+    (v : UniversalEnvelopingAlgebra ℂ g) (hv : v ∈ pbwFiltration ℂ g k)
+    (hv₀ : v ≠ 0) (z : ℂ) (hz : ⁅UniversalEnvelopingAlgebra.ι ℂ H, v⁆ = z • v) :
+    ∃ word : List I, word.length ≤ k ∧ z = (word.map a).sum := by
+  classical
+  let word (m : I →₀ ℕ) := m.toMultiset.sort (· ≤ ·)
+  let degree (m : I →₀ ℕ) := ((word m).map a).sum
+  have hB (m : I →₀ ℕ) : ⁅UniversalEnvelopingAlgebra.ι ℂ H, b.pbwBasis m⁆ =
+      degree m • b.pbwBasis m := by
+    rw [Module.Basis.pbwBasis_apply]
+    exact pbwMonomial_lie_eigen H b a hb _
+  have hs : (b.pbwBasis.repr v).support.Nonempty := by
+    by_contra hs
+    exact hv₀ (b.pbwBasis.repr.injective (by
+      rw [map_zero]
+      exact Finsupp.support_eq_empty.mp (Finset.not_nonempty_iff_eq_empty.mp hs)))
+  obtain ⟨m, hm⟩ := hs
+  have hdegree := b.mem_pbwFiltration_iff_pbwBasis_repr.mp hv m hm
+  refine ⟨word m, ?_, ?_⟩
+  · simpa only [word, Multiset.length_sort, Finsupp.card_toMultiset_eq_degree] using hdegree
+  · by_contra hn
+    exact (Finsupp.mem_support_iff.mp hm)
+      (basis_coordinate_zero_of_eigenvalue b.pbwBasis _ degree hB v z hz m (Ne.symm hn))
 
 /-- Root vectors span a Lie subalgebra which is a sum of root spaces. -/
 theorem root_vectors_span_subalgebra
@@ -141,7 +171,7 @@ private theorem pbwMonomial_mem_enveloping_range
         rfl
       · exact ih fun j hj ↦ he j (by simp [hj])
 
-theorem central_mem_levi_sup_positive_of_weighted_bases
+theorem gradingCentralizer_mem_levi_sup_positive_of_weighted_bases
     {g I J : Type*} [LieRing g] [LieAlgebra ℂ g] [LinearOrder I] [LinearOrder J]
     (p C h : LieSubalgebra ℂ g) (hc : IsCompl p.toSubmodule C.toSubmodule)
     (bp : Module.Basis I ℂ p) (bc : Module.Basis J ℂ C)
@@ -150,7 +180,8 @@ theorem central_mem_levi_sup_positive_of_weighted_bases
     (hC : ∀ j, ⁅H, (bc j : g)⁆ = ac j • (bc j : g))
     (hCre : ∀ j, (ac j).re ≤ 0)
     (hCzero : ∀ j, (ac j).re = 0 → (bc j : g) ∈ h)
-    (z : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g)) :
+    (z : UniversalEnvelopingAlgebra ℂ g)
+    (hz : Commute (UniversalEnvelopingAlgebra.ι ℂ H) z) :
     let i := UniversalEnvelopingAlgebra.lift ℂ
       ((UniversalEnvelopingAlgebra.ι ℂ).comp h.incl)
     let P := Submodule.span ℂ {u : UniversalEnvelopingAlgebra ℂ g |
@@ -171,8 +202,6 @@ theorem central_mem_levi_sup_positive_of_weighted_bases
     exact commutator_mul_eigen _ _ _ _ _
       (pbwMonomial_lie_eigen H (fun i ↦ (bp i : g)) ap hp _)
       (pbwMonomial_lie_eigen H (fun j ↦ (bc j : g)) ac hC _)
-  have hz : Commute (UniversalEnvelopingAlgebra.ι ℂ H) (z : UniversalEnvelopingAlgebra ℂ g) :=
-    Subalgebra.mem_center_iff.mp z.property _
   rw [← B.linearCombination_repr (z : UniversalEnvelopingAlgebra ℂ g),
     Finsupp.linearCombination_apply, Finsupp.sum]
   apply Submodule.sum_mem
@@ -182,7 +211,8 @@ theorem central_mem_levi_sup_positive_of_weighted_bases
   apply Submodule.smul_mem
   have hat : a t = 0 := by
     by_contra ha
-    exact hcoef (basis_coordinate_zero_of_commute B _ a hB z hz t ha)
+    exact hcoef (basis_coordinate_zero_of_eigenvalue B _ a hB z 0
+      (by rw [Ring.lie_def, hz.eq, sub_self, zero_smul]) t ha)
   rcases t with ⟨α, β⟩
   by_cases hα : α = 0
   · have hsum : (((β.toMultiset.sort (· ≤ ·)).map ac).sum).re = 0 := by
@@ -213,12 +243,33 @@ theorem central_mem_levi_sup_positive_of_weighted_bases
     rw [LieSubalgebra.relativePBWBasis_apply, hw, pbwMonomial_cons, mul_assoc]
     exact ⟨bp j, _, rfl⟩
 
-private theorem central_mem_levi_sup_positive
+/-- The central-element case of the weighted PBW calculation. -/
+theorem central_mem_levi_sup_positive_of_weighted_bases
+    {g I J : Type*} [LieRing g] [LieAlgebra ℂ g] [LinearOrder I] [LinearOrder J]
+    (p C h : LieSubalgebra ℂ g) (hc : IsCompl p.toSubmodule C.toSubmodule)
+    (bp : Module.Basis I ℂ p) (bc : Module.Basis J ℂ C)
+    (H : g) (ap : I → ℂ) (ac : J → ℂ)
+    (hp : ∀ i, ⁅H, (bp i : g)⁆ = ap i • (bp i : g))
+    (hC : ∀ j, ⁅H, (bc j : g)⁆ = ac j • (bc j : g))
+    (hCre : ∀ j, (ac j).re ≤ 0)
+    (hCzero : ∀ j, (ac j).re = 0 → (bc j : g) ∈ h)
+    (z : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g)) :
+    let i := UniversalEnvelopingAlgebra.lift ℂ
+      ((UniversalEnvelopingAlgebra.ι ℂ).comp h.incl)
+    let P := Submodule.span ℂ {u : UniversalEnvelopingAlgebra ℂ g |
+      ∃ (X : p) (v : UniversalEnvelopingAlgebra ℂ g),
+        u = UniversalEnvelopingAlgebra.ι ℂ (X : g) * v};
+    (z : UniversalEnvelopingAlgebra ℂ g) ∈ i.toLinearMap.range ⊔ P :=
+  gradingCentralizer_mem_levi_sup_positive_of_weighted_bases p C h hc bp bc H ap ac
+    hp hC hCre hCzero z.val (Subalgebra.mem_center_iff.mp z.property _)
+
+private theorem gradingCentralizer_mem_levi_sup_positive
     {g : Type*} [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g] [IsKilling ℂ g]
     (h : LieSubalgebra ℂ g) [h.IsCartanSubalgebra] (H : h) (l : LieSubalgebra ℂ g)
     (hlevi : ∀ a : Module.Dual ℂ h, (a H).re = 0 →
       (rootSpace h (a : h → ℂ)).toSubmodule ≤ l.toSubmodule)
-    (z : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g)) :
+    (z : UniversalEnvelopingAlgebra ℂ g)
+    (hz : Commute (UniversalEnvelopingAlgebra.ι ℂ (H : g)) z) :
     let i := UniversalEnvelopingAlgebra.lift ℂ
       ((UniversalEnvelopingAlgebra.ι ℂ).comp l.incl)
     let P := Submodule.span ℂ {u : UniversalEnvelopingAlgebra ℂ g |
@@ -260,9 +311,9 @@ private theorem central_mem_levi_sup_positive
     LieAlgebra.IsKilling.lie_eq_smul_of_mem_rootSpace (hbc j) H
   have hCzero (j : J) (hj : (ac j H).re = 0) : (bc j : g) ∈ l :=
     hlevi (ac j) hj (hbc j)
-  exact central_mem_levi_sup_positive_of_weighted_bases p C l
+  exact gradingCentralizer_mem_levi_sup_positive_of_weighted_bases p C l
     (isCompl_positive_nonpositive_rootSubalgebra h H) bp bc (H : g)
-      (fun i ↦ ap i H) (fun j ↦ ac j H) hp hC hac hCzero z
+      (fun i ↦ ap i H) (fun j ↦ ac j H) hp hC hac hCzero z hz
 
 section Parabolic
 
@@ -307,7 +358,8 @@ right ideal generated by the positive nilradical. -/
 theorem center_mem_levi_sup_radical (z : Z) :
     (z : U 𝔤) ∈ (inc Q.l.incl).toLinearMap.range ⊔
       Submodule.span ℂ {v : U 𝔤 | ∃ (x : Q.u) (w : U 𝔤), v = ι (x : 𝔤) * w} :=
-  central_mem_levi_sup_positive Q.C.h Q.grading Q.l (zeroGrade_rootSpace_le_levi Q) z
+  gradingCentralizer_mem_levi_sup_positive Q.C.h Q.grading Q.l (zeroGrade_rootSpace_le_levi Q)
+    z.val (Subalgebra.mem_center_iff.mp z.property _)
 
 /-- The right ideal generated by the image of the positive nilradical. -/
 abbrev radicalRightIdeal : Submodule ℂ (U 𝔤) :=
@@ -357,18 +409,52 @@ private theorem projection_left_levi (a : U Q.l) (w : U 𝔤) :
   rw [← DFunLike.congr_fun hi a, AlgHom.comp_apply, projection_left]
   exact congrArg (fun z : U Q.l ↦ z * Q.envelopingProjection w) (DFunLike.congr_fun hr a)
 
-/-- On central elements the relative projection gives a representative modulo
-the right ideal generated by the positive nilradical. -/
-theorem central_projection_congruence (z : Z) :
-    (z : U 𝔤) - inc Q.l.incl (Q.envelopingProjection z.val) ∈ radicalRightIdeal Q := by
-  obtain ⟨a, ⟨u, rfl⟩, v, hv, hz⟩ := Submodule.mem_sup.mp (center_mem_levi_sup_radical Q z)
-  change inc Q.l.incl u + v = z.val at hz
+/-- The relative PBW projection restricts to the identity on the
+enveloping algebra of the Levi. -/
+theorem envelopingProjection_levi_inclusion (a : U Q.l) :
+    Q.envelopingProjection (inc Q.l.incl a) = a := by
+  simpa only [mul_one, projection_one] using projection_left_levi Q a 1
+
+/-- On the grading centralizer the relative projection gives a representative
+modulo the right ideal generated by the positive nilradical. -/
+theorem gradingCentralizer_projection_congruence (z : U 𝔤)
+    (hz₀ : Commute (ι (Q.grading : 𝔤)) z) :
+    z - inc Q.l.incl (Q.envelopingProjection z) ∈ radicalRightIdeal Q := by
+  have hz' := gradingCentralizer_mem_levi_sup_positive Q.C.h Q.grading Q.l
+    (zeroGrade_rootSpace_le_levi Q) z hz₀
+  obtain ⟨a, ⟨u, rfl⟩, v, hv, hz⟩ := Submodule.mem_sup.mp hz'
+  change inc Q.l.incl u + v = z at hz
   have ha : Q.envelopingProjection (inc Q.l.incl u) = u := by
     simpa only [mul_one, projection_one] using projection_left_levi Q u 1
-  have he : Q.envelopingProjection z.val = u := by
+  have he : Q.envelopingProjection z = u := by
     rw [← hz, map_add, ha, projection_kills_radicalRightIdeal Q hv, add_zero]
   rw [he, ← hz, add_sub_cancel_left]
   exact hv
+
+/-- The relative projection on the ambient enveloping centre. -/
+theorem central_projection_congruence (z : Z) :
+    (z : U 𝔤) - inc Q.l.incl (Q.envelopingProjection z.val) ∈ radicalRightIdeal Q :=
+  gradingCentralizer_projection_congruence Q z.val (Subalgebra.mem_center_iff.mp z.property _)
+
+/-- The relative projection is multiplicative on the grading centralizer. -/
+theorem gradingCentralizer_projection_mul (z w : U 𝔤)
+    (hz : Commute (ι (Q.grading : 𝔤)) z) :
+    Q.envelopingProjection (z * w) = Q.envelopingProjection z * Q.envelopingProjection w := by
+  have h := projection_kills_radicalRightIdeal Q
+    (radicalRightIdeal_mul Q (gradingCentralizer_projection_congruence Q z hz) w)
+  rw [sub_mul, map_sub, projection_left_levi, sub_eq_zero] at h
+  exact h
+
+/-- The relative projection commutes with the Levi adjoint action. -/
+theorem projection_commutator_levi (x : Q.l) (z : U 𝔤) :
+    Q.envelopingProjection (ι (x : 𝔤) * z - z * ι (x : 𝔤)) =
+      ι x * Q.envelopingProjection z - Q.envelopingProjection z * ι x := by
+  rw [map_sub, projection_right_levi Q.isCompl_parabolic_oppositeRadical Q.projection
+    Q.levi_le_parabolic Q.projection_levis Q.lie_mem_oppositeRadical]
+  have hl := projection_left_levi Q (ι x) z
+  rw [TauCeti.UniversalEnvelopingAlgebra.map_ι] at hl
+  change Q.envelopingProjection (ι (x : 𝔤) * z) - Q.envelopingProjection z * ι x = _
+  exact congrArg (fun w ↦ w - Q.envelopingProjection z * ι x) hl
 
 private theorem central_projection_mem_center (z : Z) :
     Q.envelopingProjection z.val ∈ Subalgebra.center ℂ (U Q.l) := by
@@ -467,7 +553,9 @@ private theorem projection_kills_oppositeRadicalLeftIdeal {v : U 𝔤}
 left ideal generated by the opposite nilradical. -/
 theorem central_projection_opposite_congruence (z : Z) :
     (z : U 𝔤) - j (Q.envelopingProjection z.val) ∈ oppositeRadicalLeftIdeal Q := by
-  let z' := complexEnvelopingCenterAdjoint g₀ z
+  let z' : Z := ⟨adj z.val, Subalgebra.mem_center_iff.mpr fun x ↦ by
+    have h := congrArg adj ((Subalgebra.mem_center_iff.mp z.property) (adj x))
+    simpa only [complexEnvelopingAdjoint_mul, complexEnvelopingAdjoint_involutive] using h.symm⟩
   obtain ⟨a, ⟨u, rfl⟩, b, hb, he⟩ := Submodule.mem_sup.mp (center_mem_levi_sup_radical Q z')
   change j u + b = adj z.val at he
   have he' := congrArg adj he

@@ -49,7 +49,7 @@ include e d hd he in
 varying actions on matched compact maps differ by the moving diagonal
 functional. On the upper symmetric square its scalar is `v I / 4`. -/
 theorem plateauTrivialLine_upper_action_sub (S : Finset (Fin b)) (t : J → ℂ) (v : ℂ)
-    (Z : PairModule (lemma47SplitLeviPair (n := n) w)) {U : Type} [AddCommGroup U] [Module ℂ U]
+    (Z : GKModule (lemma47SplitLeviPair (n := n) w)) {U : Type} [AddCommGroup U] [Module ℂ U]
     [TauCeti.Comodule ℂ (ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra n) U]
     (j₀ : letI := ((Std t).obj Z).coaction
       Hom ℂ (ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra n) U ((Std t).obj Z).V)

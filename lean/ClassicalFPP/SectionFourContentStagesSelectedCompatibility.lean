@@ -16,13 +16,13 @@ namespace ClassicalFPP.SectionFour
 
 private theorem subquotient_transport_inducing_iso
     {A g : Type*} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    {P : AlgebraicPair A g} {Y U V : PairModule.{0} P} (e : U ≅ V)
-    (h : SectionThree.IsPairSubquotient Y V) : SectionThree.IsPairSubquotient Y U := by
+    {P : PairCoordinates A g} {Y U V : GKModule.{0} P} (e : U ≅ V)
+    (h : GKModule.IsSubquotient Y V) : GKModule.IsSubquotient Y U := by
   obtain ⟨M, i, q, hi, hq⟩ := h
   refine ⟨M, i ≫ e.inv, q, ?_, hq⟩
-  have he : Function.LeftInverse (PairModule.linearMap e.hom) (PairModule.linearMap e.inv) := by
+  have he : Function.LeftInverse (GKModule.linearMap e.hom) (GKModule.linearMap e.inv) := by
     intro v
-    exact LinearMap.congr_fun (congrArg (fun f ↦ PairModule.linearMap f) e.inv_hom_id) v
+    exact LinearMap.congr_fun (congrArg (fun f ↦ GKModule.linearMap f) e.inv_hom_id) v
   exact he.injective.comp hi
 
 variable (n : ℕ)
@@ -53,7 +53,7 @@ supplied universal packet correspondence and its stages diagram, together
 with the proved actual relative half-sum identity. -/
 theorem contentTransform_selected_relative_compatibility
     (h23 : Theorem23PacketStagesStatement (P))
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HCModule (P) V}
+    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (P) V}
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible) (hδ : (D).IsLowest X.compactAction δ)
     (hweight : (D).IsHighestWeight δ (ωμ))

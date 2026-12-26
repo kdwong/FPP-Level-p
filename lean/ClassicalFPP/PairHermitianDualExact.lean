@@ -7,20 +7,20 @@ noncomputable section
 
 open CategoryTheory TauCeti.Comodule WithConv ClassicalFPP.RationalComodule ClassicalFPP.CompactHecke
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "C" => fun X ↦ conjugateModule X γ hB
-local notation "e" => fun X ↦ ConjugateSpace.of (PairModule.V X)
+local notation "e" => fun X ↦ ConjugateSpace.of (GKModule.V X)
 local notation "D" => restrictedHermitianDualFunctor γ hB hP
 local notation "ev" => fun X ↦ restrictedHermitianEvaluation X γ hB hP
 
-@[simp] theorem restrictedHermitianDualFunctor_evaluation {X Y : PairModule.{u} P}
+@[simp] theorem restrictedHermitianDualFunctor_evaluation {X Y : GKModule.{u} P}
     (f : X ⟶ Y) (t : ((D).obj (Opposite.op Y)).V) (v : X.V) :
     ev X (linearMap ((D).map f.op) t) v = ev Y t (linearMap f v) := by
   let R := restrictedDualEvaluation (C Y).coaction hB t
@@ -49,7 +49,7 @@ instance restrictedHermitianDualFunctor_additive : (D).Additive where
           (restrictedHermitianDualFunctor_evaluation γ hB hP g.unop t v).symm
       _ = _ := (LinearMap.congr_fun ((ev Y.unop).map_add s₁ s₂) v).symm
 
-private theorem conjugatePairMap_exact (S : ShortComplex (PairModule.{u} P)) (hS : S.Exact) :
+private theorem conjugatePairMap_exact (S : ShortComplex (GKModule.{u} P)) (hS : S.Exact) :
     Function.Exact (linearMap (conjugatePairMap γ hB S.f)) (linearMap (conjugatePairMap γ hB S.g)) := by
   have he := LinearMap.exact_iff.mpr ((shortComplex_exact_iff_range S).mp hS).symm
   intro z
@@ -70,7 +70,7 @@ private theorem conjugatePairMap_exact (S : ShortComplex (PairModule.{u} P)) (hS
 /-- A normalized left integral gives exactness of rational Hermitian duality. -/
 theorem restrictedHermitianDualFunctor_map_exact
     (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-    (S : ShortComplex (PairModule.{u} P)ᵒᵖ) (hS : S.Exact) : (S.map D).Exact := by
+    (S : ShortComplex (GKModule.{u} P)ᵒᵖ) (hS : S.Exact) : (S.map D).Exact := by
   let T := S.unop
   have hT : T.Exact := (S.exact_unop_iff).mpr hS
   let X := C T.X₁
@@ -91,5 +91,4 @@ theorem restrictedHermitianDualFunctor_preservesHomology
     (D).PreservesHomology :=
   Functor.preservesHomology_of_map_exact D (restrictedHermitianDualFunctor_map_exact γ hB hP l hl h₁)
 
-end ClassicalFPP.PairModule
-
+end ClassicalFPP.GKModule

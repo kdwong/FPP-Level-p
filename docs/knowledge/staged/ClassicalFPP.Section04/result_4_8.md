@@ -2,7 +2,7 @@
 id: classical_fpp.result_4_8
 title: Lemma 4.8 — The symplectic end transition
 kind: lemma
-status: proved
+status: staged
 primary_topic: ClassicalFPP.Section04
 topics:
 - ClassicalFPP.Section04
@@ -35,7 +35,7 @@ lean:
 verification:
   statement: accepted
   proof: accepted
-  alignment: aligned
+  alignment: pending
 ---
 
 # The symplectic end transition

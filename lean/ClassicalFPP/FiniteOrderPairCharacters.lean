@@ -24,7 +24,7 @@ theorem tangentFunctional_square_one (c : GroupLike ℂ B) (hc : (c : B) ^ 2 = 1
   exact h
 
 /-- A compact character of order two extends to the pair with zero Lie action. -/
-def squareOnePairCharacter (P : AlgebraicPair B g) (c : GroupLike ℂ B)
+def squareOnePairCharacter (P : PairCoordinates B g) (c : GroupLike ℂ B)
     (hc : (c : B) ^ 2 = 1) : PairCharacter P where
   value := c
   differential := 0
@@ -35,31 +35,31 @@ def squareOnePairCharacter (P : AlgebraicPair B g) (c : GroupLike ℂ B)
   tangent := by intro D; exact (tangentFunctional_square_one c hc D).symm
 
 /-- The actual one-dimensional representation of the algebraic pair. -/
-abbrev squareOnePairModule (P : AlgebraicPair B g) (c : GroupLike ℂ B)
-    (hc : (c : B) ^ 2 = 1) : PairModule.{0} P :=
+abbrev squareOneGKModule (P : PairCoordinates B g) (c : GroupLike ℂ B)
+    (hc : (c : B) ^ 2 = 1) : GKModule.{0} P :=
   pairCharacterTwist (squareOnePairCharacter P c hc)
-    (PairModule.trivialCoefficients P (ModuleCat.of ℂ ℂ))
+    (GKModule.trivialCoefficients P (ModuleCat.of ℂ ℂ))
 
-theorem squareOnePairModule_coact (P : AlgebraicPair B g) (c : GroupLike ℂ B)
+theorem squareOneGKModule_coact (P : PairCoordinates B g) (c : GroupLike ℂ B)
     (hc : (c : B) ^ 2 = 1) (z : ℂ) :
-    (squareOnePairModule P c hc).coact z = z ⊗ₜ[ℂ] (c : B) := by
+    (squareOneGKModule P c hc).coact z = z ⊗ₜ[ℂ] (c : B) := by
   change z ⊗ₜ[ℂ] ((1 : B) * (c : B)) = _
   rw [one_mul]
 
-theorem squareOnePairModule_action (P : AlgebraicPair B g) (c : GroupLike ℂ B)
+theorem squareOneGKModule_action (P : PairCoordinates B g) (c : GroupLike ℂ B)
     (hc : (c : B) ^ 2 = 1) (x : g) (z : ℂ) :
-    (squareOnePairModule P c hc).action x z = 0 := by
+    (squareOneGKModule P c hc).action x z = 0 := by
   change (pairCharacterTwist (squareOnePairCharacter P c hc)
-    (PairModule.trivialCoefficients P (ModuleCat.of ℂ ℂ))).action x z = 0
+    (GKModule.trivialCoefficients P (ModuleCat.of ℂ ℂ))).action x z = 0
   rw [pairCharacterTwist_action]
   change (0 : ℂ) + (0 : ℂ) • z = 0
   simp
 
-theorem squareOnePairModule_irreducible (P : AlgebraicPair B g) (c : GroupLike ℂ B)
-    (hc : (c : B) ^ 2 = 1) : (squareOnePairModule P c hc).IsIrreducible := by
-  letI := (squareOnePairModule P c hc).coaction
-  letI : Nontrivial (squareOnePairModule P c hc).V := by change Nontrivial ℂ; infer_instance
-  letI : IsSimpleModule ℂ (squareOnePairModule P c hc).V := by
+theorem squareOneGKModule_irreducible (P : PairCoordinates B g) (c : GroupLike ℂ B)
+    (hc : (c : B) ^ 2 = 1) : (squareOneGKModule P c hc).IsIrreducible := by
+  letI := (squareOneGKModule P c hc).coaction
+  letI : Nontrivial (squareOneGKModule P c hc).V := by change Nontrivial ℂ; infer_instance
+  letI : IsSimpleModule ℂ (squareOneGKModule P c hc).V := by
     change IsSimpleModule ℂ ℂ
     infer_instance
   refine ⟨inferInstance, ?_⟩

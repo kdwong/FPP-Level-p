@@ -1,6 +1,6 @@
 import ClassicalFPP.SectionFourOriginalContentGrading
 import ClassicalFPP.SectionFourOriginalDeterminantUnitarity
-import ClassicalFPP.SectionFourInversePairCharacter
+import ClassicalFPP.SectionFourPairDeterminantCharacter
 import ClassicalFPP.PairFiniteDual
 import Mathlib.LinearAlgebra.Matrix.Dual
 
@@ -19,12 +19,12 @@ namespace ClassicalFPP.SectionFour
 attribute [local instance] LieRing.ofAssociativeRing
 
 private theorem finite_dual_action_matrix {A g : Type*} [CommRing A] [HopfAlgebra ℂ A]
-    [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair A g}
-    (hA : AlgebraicPointsSeparate A) (T : PairModule P) [FiniteDimensional ℂ T.V]
+    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g}
+    (hA : AlgebraicPointsSeparate A) (T : GKModule P) [FiniteDimensional ℂ T.V]
     {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι ℂ T.V) (Y : g) :
-    LinearMap.toMatrix b.dualBasis b.dualBasis ((PairModule.finiteDualModule hA T).action Y) =
+    LinearMap.toMatrix b.dualBasis b.dualBasis ((GKModule.finiteDualModule hA T).action Y) =
       -(LinearMap.toMatrix b b (T.action Y)).transpose := by
-  have he : (PairModule.finiteDualModule hA T).action Y =
+  have he : (GKModule.finiteDualModule hA T).action Y =
       -(Module.Dual.transpose (T.action Y)) := by
     apply LinearMap.ext
     intro f
@@ -34,27 +34,27 @@ private theorem finite_dual_action_matrix {A g : Type*} [CommRing A] [HopfAlgebr
   rw [he, map_neg, LinearMap.toMatrix_transpose]
 
 private theorem finite_dual_point_matrix {A g : Type*} [CommRing A] [HopfAlgebra ℂ A]
-    [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair A g}
-    (hA : AlgebraicPointsSeparate A) (T : PairModule P) [FiniteDimensional ℂ T.V]
+    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g}
+    (hA : AlgebraicPointsSeparate A) (T : GKModule P) [FiniteDimensional ℂ T.V]
     {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι ℂ T.V)
     (k : WithConv (A →ₐ[ℂ] ℂ)) :
     LinearMap.toMatrix b.dualBasis b.dualBasis
-      (atPoint k.ofConv (PairModule.finiteDualModule hA T).coaction) =
+      (atPoint k.ofConv (GKModule.finiteDualModule hA T).coaction) =
         (LinearMap.toMatrix b b (atPoint (k⁻¹).ofConv T.coaction)).transpose := by
-  have he : atPoint k.ofConv (PairModule.finiteDualModule hA T).coaction =
+  have he : atPoint k.ofConv (GKModule.finiteDualModule hA T).coaction =
       Module.Dual.transpose (atPoint (k⁻¹).ofConv T.coaction) := by
     apply LinearMap.ext
     intro f
     apply LinearMap.ext
     intro v
-    exact PairModule.finiteDualModule_atPoint hA T k f v
+    exact GKModule.finiteDualModule_atPoint hA T k f v
   rw [he, LinearMap.toMatrix_transpose]
 
 private theorem finite_dual_scalar_action {A g : Type*} [CommRing A] [HopfAlgebra ℂ A]
-    [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair A g}
-    (hA : AlgebraicPointsSeparate A) (T : PairModule P) [FiniteDimensional ℂ T.V]
+    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g}
+    (hA : AlgebraicPointsSeparate A) (T : GKModule P) [FiniteDimensional ℂ T.V]
     (Y : g) (z : ℂ) (hY : T.action Y = (-z) • LinearMap.id) :
-    (PairModule.finiteDualModule hA T).action Y = z • LinearMap.id := by
+    (GKModule.finiteDualModule hA T).action Y = z • LinearMap.id := by
   apply LinearMap.ext
   intro f
   apply LinearMap.ext
@@ -75,7 +75,7 @@ local notation "γ" => originalRotationLeviPairConjugation (p + q) c hB
 /-- The defining module for the positive native grading is the
 contragredient of the auxiliary positive-rotation eigenspace. -/
 abbrev originalNativePositiveDefiningModule :=
-  PairModule.finiteDualModule hB E
+  GKModule.finiteDualModule hB E
 
 local notation "F" => originalNativePositiveDefiningModule p q a ha
 
@@ -108,7 +108,7 @@ private theorem native_point_transpose (k : WithConv (B →ₐ[ℂ] ℂ)) :
   intro f
   apply LinearMap.ext
   intro v
-  exact PairModule.finiteDualModule_atPoint hB E k f v
+  exact GKModule.finiteDualModule_atPoint hB E k f v
 
 theorem originalNativePositiveDefining_action_matrix (Y : L) :
     LinearMap.toMatrix (originalNativePositiveDefiningBasis p q a ha)

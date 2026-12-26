@@ -1,7 +1,8 @@
+import ClassicalFPP.AlgebraicCohomology
 import ClassicalFPP.RationalComoduleExact
 import ClassicalFPP.RationalComoduleProduct
 
-/-! Eigenspaces of fixed Lie actions in algebraic-pair modules. -/
+/-! Eigenspaces of fixed Lie actions in algebraic-joint modules. -/
 
 noncomputable section
 open LieAlgebra TauCeti.Comodule
@@ -17,8 +18,8 @@ open ClassicalFPP.RationalComodule
 attribute [local instance] LieRing.ofAssociativeRing
 
 variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair A g}
-  (X : PairModule P) (H : g)
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g}
+  (X : GKModule P) (H : g)
   (hH : P.adjoint.coact H = H ⊗ₜ[ℂ] (1 : A))
 
 /-- The action of a rationally fixed Lie-algebra element commutes with

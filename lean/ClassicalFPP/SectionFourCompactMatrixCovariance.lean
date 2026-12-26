@@ -1,5 +1,5 @@
 import ClassicalFPP.SectionFourLemma47DiagonalConjugation
-import ClassicalFPP.RationalCompactPairModule
+import ClassicalFPP.RationalCompactGKModule
 
 /-! Covariance of the original compact differential in its native matrix coordinates. -/
 
@@ -49,7 +49,7 @@ theorem originalCompactMatrixAction_conjugate_atPoint
   have hEY' : E Y' = conjugateTangent q D := E.apply_symm_apply _
   have hY' : (P).inclusion (conjugateTangent q D) = Y'.val :=
     (congrArg (P).inclusion hEY').symm.trans (originalCompactTangentEquiv_inclusion n Y')
-  have hc := (P).algebraicPair.inclusion_conjugateTangent (P).preservesBracket
+  have hc := (P).pairCoordinates.inclusion_conjugateTangent (P).preservesBracket
     (P).adjoint_differential (LieAlgebra.center_eq_bot (R := ℂ) (L := g)) q D
   rw [hY, hY'] at hc
   have hMat := C.adjoint q Y.val
@@ -74,4 +74,3 @@ theorem originalCompactMatrixAction_conjugate_atPoint
   exact lieAction_conjugate_atPoint c q D v
 
 end ClassicalFPP.SectionFour
-

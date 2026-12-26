@@ -39,9 +39,9 @@ local notation "Det" => compactRelativeDualDeterminant (H) (Pm) (Qm) hP hi hB hi
 set_option maxHeartbeats 550000 in
 /-- In degree \(S\), the relative compact homology with the dual determinant twist
 is isomorphic to the relative compact cohomology for the compact Levi pair. -/
-def compactLeviRelativeHomologyIsoCohomology (Y : PairModule.{u} (Pm)) :
+def compactLeviRelativeHomologyIsoCohomology (Y : GKModule.{u} (Pm)) :
     (compactPairRelativeChainComplex (H) (Pm) (Qm) hP hi hB
-      (PairModule.tensorProduct (Det) Y hB)).homology Q.degree ≅
+      (GKModule.tensorProduct (Det) Y hB)).homology Q.degree ≅
     (relativePairCochainComplex (H) (Pm) (Qm) hP hi hB hinc hder Y hQ).homology Q.degree := by
   have h : Q.degree + Q.degree = Module.finrank ℂ (P.k ⧸ (H).toSubmodule) := by
     rw [Q.finrank_compactLeviTangentQuotient hC, two_mul]
@@ -49,4 +49,3 @@ def compactLeviRelativeHomologyIsoCohomology (Y : PairModule.{u} (Pm)) :
     D hD i₀ h₀ P.trace_ad_k _ _ h
 
 end ClassicalFPP.ProperThetaStableParabolic
-

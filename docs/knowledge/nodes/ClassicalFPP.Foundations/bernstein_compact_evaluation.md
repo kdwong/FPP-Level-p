@@ -24,7 +24,7 @@ lean:
   - ClassicalFPP.BernsteinCompactDerived
   declarations:
   - ClassicalFPP.linearYonedaHomologyIso
-  - ClassicalFPP.PairModule.injective_of_full_compact
+  - ClassicalFPP.GKModule.injective_of_full_compact
   - ClassicalFPP.PairHecke.bernsteinDerivedHomIsoCochain
   - ClassicalFPP.PairHecke.bernsteinCompactHomIsoCochain
   - ClassicalFPP.PairHecke.bernsteinDerivedFiniteHomIso

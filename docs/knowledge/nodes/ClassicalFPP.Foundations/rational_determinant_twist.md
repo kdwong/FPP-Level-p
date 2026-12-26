@@ -23,7 +23,7 @@ lean:
   declarations:
   - ClassicalFPP.RationalComodule.trace_rational
   - ClassicalFPP.RationalComodule.differential_twist
-  - ClassicalFPP.PairModule.twistCharacter
+  - ClassicalFPP.GKModule.twistCharacter
   - ClassicalFPP.ProperThetaStableParabolic.determinantTrace_rational
   - ClassicalFPP.ProperThetaStableParabolic.normalizedLevi
   - ClassicalFPP.ProperThetaStableParabolic.normalizedParabolic_isNormalizedInflation
@@ -44,4 +44,3 @@ verification:
 3. The Levi projections are equivariant and compatible with the inclusion of the compact Lie algebra. The trace of the nilradical action vanishes on the nilradical, so inflation of the Levi twist has the prescribed parabolic action.
 
 **Scope.** The normalized module and its opposite induction are constructed for every algebraic Levi pair module. The derived comparison and positivity require further results.
-

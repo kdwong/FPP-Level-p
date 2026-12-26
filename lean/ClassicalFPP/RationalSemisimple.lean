@@ -1,6 +1,7 @@
+import Mathlib.RingTheory.SimpleModule.Isotypic
 import ClassicalFPP.PointRepresentation
-import ClassicalFPP.SeparatingPointRestriction
-import ClassicalFPP.HarishChandraSubquotients
+import SharedGK.SeparatingPoints
+import SharedGK.Multiplicities
 import Mathlib.RepresentationTheory.Semisimple
 import Mathlib.Algebra.DirectSum.Module
 

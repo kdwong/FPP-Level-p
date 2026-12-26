@@ -30,7 +30,7 @@ local notation "Q" => contentTransformParabolic (n + 1) μ hμ (F) (hm) (ho) (hs
 local notation "C" => contentTransformBottomLayerCartan (n + 1) μ hμ (F) (hm) (ho) (hs)
 
 variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair (n + 1)) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
   (I : BottomLayerInput
     (contentTransformBottomLayerCartan (n + 1) μ hμ
       (contentChainGrading (signedContent μ)) (contentChainGrading_monotone (signedContent μ))

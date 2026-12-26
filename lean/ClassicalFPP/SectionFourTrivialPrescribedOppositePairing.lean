@@ -58,7 +58,7 @@ variable
           (trivialLineMovingGrading (S.map (plateauTrivialLineAxis e))) v →
       OrdinaryInduction.splitDiagonalWeights (R := ℝ) (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ) (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : PairModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : GKModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
 
 local notation:max "T" t:arg => ((N x).parameterFunctor (χ t) (P).preservesBracket).obj Z
 local notation:max "Std" t:arg v:arg a:arg =>
@@ -76,19 +76,19 @@ variable (U : Z.V ≃ₗ[ℂ] Z.V)
 section PairingTransport
 
 variable {A g K gReal : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing g]
-    [LieAlgebra ℂ g] [Group K] {AP : AlgebraicPair A g}
+    [LieAlgebra ℂ g] [Group K] {AP : PairCoordinates A g}
     (points : K →* WithConv (A →ₐ[ℂ] ℂ))
 
 local notation:max "ρ₀" action:arg => ((pointRepresentation action).comp points)
 
-private def compactPointEquivOfPairIso {X Y : PairModule AP} (D : X ≅ Y) :
+private def compactPointEquivOfPairIso {X Y : GKModule AP} (D : X ≅ Y) :
     Representation.Equiv (ρ₀ X.coaction) (ρ₀ Y.coaction) := by
-  let f := PairModule.restrictMorphism points D.hom
-  let g := PairModule.restrictMorphism points D.inv
+  let f := GKModule.restrictMorphism points D.hom
+  let g := GKModule.restrictMorphism points D.inv
   have hfg : g.comp f = IntertwiningMap.id _ := by
-    rw [← PairModule.restrictMorphism_comp, D.hom_inv_id, PairModule.restrictMorphism_id]
+    rw [← GKModule.restrictMorphism_comp, D.hom_inv_id, GKModule.restrictMorphism_id]
   have hgf : f.comp g = IntertwiningMap.id _ := by
-    rw [← PairModule.restrictMorphism_comp, D.inv_hom_id, PairModule.restrictMorphism_id]
+    rw [← GKModule.restrictMorphism_comp, D.inv_hom_id, GKModule.restrictMorphism_id]
   let F : X.V ≃ₗ[ℂ] Y.V :=
     { f.toLinearMap with
       invFun := g
@@ -97,7 +97,7 @@ private def compactPointEquivOfPairIso {X Y : PairModule AP} (D : X ≅ Y) :
   exact Representation.Equiv.mk F f.isIntertwining'
 
 private theorem exists_mixedPairing_of_oppositeIso
-    (ι : gReal → g) {X W Y : PairModule AP}
+    (ι : gReal → g) {X W Y : GKModule AP}
     (D : W ≅ Y) (A : W.V →ₗ⋆[ℂ] X.V →ₗ[ℂ] ℂ)
     (f : Representation.Equiv (ρ₀ X.coaction) (ρ₀ W.coaction))
     (H : X.V →ₗ⋆[ℂ] X.V →ₗ[ℂ] ℂ)
@@ -130,7 +130,7 @@ private theorem exists_mixedPairing_of_oppositeIso
   · intro a y u
     let a₀ := ι a
     have hF : F.symm (Y.action a₀ y) = W.action a₀ (F.symm y) :=
-      (PairModule.morphism_intertwines D.inv).1 a₀ y
+      (GKModule.morphism_intertwines D.inv).1 a₀ y
     change A (F.symm (Y.action a₀ y)) u + A (F.symm y) (X.action a₀ u) = 0
     rw [hF]
     exact hL a (F.symm y) u

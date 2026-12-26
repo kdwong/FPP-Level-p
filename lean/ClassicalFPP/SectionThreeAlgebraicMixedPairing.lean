@@ -169,12 +169,12 @@ theorem mixedEvaluationCoefficient_positive
 
 end ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.AlgebraicPair
+namespace ClassicalFPP.PairCoordinates
 
 open ClassicalFPP.RationalComodule
 
 variable {B g E : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup E] [Module ℂ E] {P : AlgebraicPair B g} (X Y : PairModule P)
+    [AddCommGroup E] [Module ℂ E] {P : PairCoordinates B g} (X Y : GKModule P)
     (γ : CoordinateConjugation B) (hB : AlgebraicPointsSeparate B)
     (evX : X.V →ₗ[ℂ] E) (evY : Y.V →ₗ[ℂ] E)
     (b : E →ₗ⋆[ℂ] E →ₗ[ℂ] ℂ) (Λ : B →ₗ[ℂ] ℂ)
@@ -327,4 +327,4 @@ theorem algebraicMixedEvaluationForm_lieInvariant
   rw [← map_add, he, map_sum]
   exact Finset.sum_eq_zero fun i _ ↦ compactLeftDifferential_functional_zero Λ hΛ (D i) _
 
-end ClassicalFPP.AlgebraicPair
+end ClassicalFPP.PairCoordinates

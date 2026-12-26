@@ -212,12 +212,12 @@ set_option maxHeartbeats 600000 in
 is represented by the split parameter with the prescribed
 half-differences on the discrete planes. -/
 theorem centralOrdinaryPlaneQuotient_infinitesimalParameter
-    {Z : PairModule.{0} J.leviPair} {γ : GroupLike ℂ O}
+    {Z : GKModule.{0} J.leviPair} {γ : GroupLike ℂ O}
     (R : DiscretePlaneTensorRealization Z (fun _ : I ↦ 2)
       (LinearLeviCoordinates.plane (Fib) (P) (C)) (C).compact γ)
     (ν : Module.Dual ℂ (G).splitSpace)
-    {X : PairModule.{0} (originalSymplecticCartanPair n).algebraicPair}
-    (q : J.data.ordinaryFrom Z ν ⟶ X) (hq : Function.Surjective (PairModule.linearMap q)) :
+    {X : GKModule.{0} (originalSymplecticCartanPair n).pairCoordinates}
+    (q : J.data.ordinaryFrom Z ν ⟶ X) (hq : Function.Surjective (GKModule.linearMap q)) :
     ∃ (H : h) (hreg : ∀ (β : (h).root), (β.1 H).re ≠ 0),
       HasInfinitesimalCharacter X.action ((PositiveCartan.mk h H hreg).centralCharacter
         (centralOrdinaryPlaneInfinitesimalParameter hs hpos η hη hlen hform J ν s₀)) := by
@@ -234,12 +234,12 @@ theorem centralOrdinaryPlaneQuotient_infinitesimalParameter
 in the native Cartan. On every line the native weight coordinate is the
 original real inducing exponent. -/
 theorem centralOrdinaryPlaneQuotient_nativeParameter
-    {Z : PairModule.{0} J.leviPair} {γ : GroupLike ℂ O}
+    {Z : GKModule.{0} J.leviPair} {γ : GroupLike ℂ O}
     (R : DiscretePlaneTensorRealization Z (fun _ : I ↦ 2)
       (LinearLeviCoordinates.plane (Fib) (P) (C)) (C).compact γ)
     (ν : Module.Dual ℂ (G).splitSpace)
-    {X : PairModule.{0} (originalSymplecticCartanPair n).algebraicPair}
-    (q : J.data.ordinaryFrom Z ν ⟶ X) (hq : Function.Surjective (PairModule.linearMap q)) :
+    {X : GKModule.{0} (originalSymplecticCartanPair n).pairCoordinates}
+    (q : J.data.ordinaryFrom Z ν ⟶ X) (hq : Function.Surjective (GKModule.linearMap q)) :
     let lam := (centralOrdinaryPlaneInfinitesimalParameter hs hpos η hη hlen hform J ν s₀).comp
       (centralNativeFullCartanEquiv s hs).toLinearMap
     ∃ (H : originalNativeFullCartan n)
@@ -263,12 +263,12 @@ theorem centralOrdinaryPlaneQuotient_nativeParameter
 of its real absolute infinitesimal spectrum. This applies with the
 native positive system attached to its lowest type. -/
 theorem centralOrdinaryPlaneQuotient_line_gap
-    {Z : PairModule.{0} J.leviPair} {γ : GroupLike ℂ O}
+    {Z : GKModule.{0} J.leviPair} {γ : GroupLike ℂ O}
     (R : DiscretePlaneTensorRealization Z (fun _ : I ↦ 2)
       (LinearLeviCoordinates.plane (Fib) (P) (C)) (C).compact γ)
     (ν : Module.Dual ℂ (G).splitSpace)
-    {X : PairModule.{0} (originalSymplecticCartanPair n).algebraicPair}
-    (q : J.data.ordinaryFrom Z ν ⟶ X) (hq : Function.Surjective (PairModule.linearMap q))
+    {X : GKModule.{0} (originalSymplecticCartanPair n).pairCoordinates}
+    (q : J.data.ordinaryFrom Z ν ⟶ X) (hq : Function.Surjective (GKModule.linearMap q))
     (v : X.V) (hv : v ≠ 0)
     (Λ : Module.Dual ℂ (originalNativeFullCartan n))
     (hΛ : HasInfinitesimalCharacter X.action

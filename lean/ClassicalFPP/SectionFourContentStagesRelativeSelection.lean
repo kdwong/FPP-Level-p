@@ -40,14 +40,14 @@ the outer representation is its selected relative-induction subquotient.
 No original fine inducing representation is identified by invariants. -/
 theorem contentTransform_selected_outer_relative_inducing
     (hrel : Theorem23ReductiveLowestTypeStatement (P))
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HCModule (P) V}
+    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (P) V}
     (Z₂ : CorrespondingLeviDatum (C₂) X
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ)))
       (originalNativeCompactWeight n (fun i ↦ (signedContent μ i : ℂ)))) :
-    ∃ Z₁ : PairModule.{0} (Q₁).leviPair,
+    ∃ Z₁ : GKModule.{0} (Q₁).leviPair,
       InLeviAdmissiblePacket (C₁) ((α₂) - relativeCartanRho (N) (C₁)) Z₁ ∧
         RelativePacketSubquotient (N) (C₂) (α₂) Z₁ Z₂.inducing ∧
-        ∀ Z₁' : PairModule.{0} (Q₁).leviPair,
+        ∀ Z₁' : GKModule.{0} (Q₁).leviPair,
           InLeviAdmissiblePacket (C₁) ((α₂) - relativeCartanRho (N) (C₁)) Z₁' →
           RelativePacketSubquotient (N) (C₂) (α₂) Z₁' Z₂.inducing → Nonempty (Z₁ ≅ Z₁') := by
   have hparameter : IsLeviPacketParameter (C₂) (α₂) :=

@@ -13,15 +13,15 @@ namespace ClassicalFPP.RationalInduction
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-open PairModule
+open GKModule
 
 universe u
 
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g]
-  (H : LieSubalgebra ℂ g) {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  {P₀ : AlgebraicPair C H} {Q₀ : AlgebraicPair B H}
-  (r : AlgebraicPair.CompactRestriction P Q) (s : AlgebraicPair.CompactRestriction P₀ Q₀)
+  (H : LieSubalgebra ℂ g) {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  {P₀ : PairCoordinates C H} {Q₀ : PairCoordinates B H}
+  (r : PairCoordinates.CompactRestriction P Q) (s : PairCoordinates.CompactRestriction P₀ Q₀)
   (hrs : r.coordinate.toAlgHom = s.coordinate.toAlgHom)
   (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
@@ -59,7 +59,7 @@ private theorem envelopingCompact_atPoint (p : B →ₐ[ℂ] ℂ) (a : U) :
 
 include hrs in
 set_option maxHeartbeats 850000 in
-private theorem induction_restriction_atPoint (Z : PairModule.{u} P₀)
+private theorem induction_restriction_atPoint (Z : GKModule.{u} P₀)
     (p : B →ₐ[ℂ] ℂ) (x : ((I ⋙ R).obj Z).V) :
     atPoint p ((I ⋙ R).obj Z).coaction x = atPoint p ((R₀ ⋙ I₀).obj Z).coaction x := by
   let Z₀ := restrictCompact s Z
@@ -108,7 +108,7 @@ private theorem induction_restriction_atPoint (Z : PairModule.{u} P₀)
   exact LinearMap.congr_fun h w
 
 set_option maxHeartbeats 700000 in
-private def inductionCompactRestrictionIsoApp (Z : PairModule.{u} P₀) :
+private def inductionCompactRestrictionIsoApp (Z : GKModule.{u} P₀) :
     (I ⋙ R).obj Z ≅ (R₀ ⋙ I₀).obj Z := by
   let X := (I ⋙ R).obj Z
   let Y := (R₀ ⋙ I₀).obj Z
@@ -169,7 +169,7 @@ set_option maxRecDepth 5000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The ordinary Lie-restriction comparison carries the compact Zuckerman
 counit to the ambient counit on the common underlying vector spaces. -/
-theorem zuckermanLieRestrictionIso_counit (Y : PairModule.{u} Q) (v : ((Γ).obj Y).V) :
+theorem zuckermanLieRestrictionIso_counit (Y : GKModule.{u} Q) (v : ((Γ).obj Y).V) :
     linearMap ((restrictCompactZuckermanAdjunction s hP₀).counit.app ((L₀).obj Y))
         (linearMap ((zuckermanLieRestrictionIso H r s hrs hB hP hQ hp hq ip iq dp dq hP₀).hom.app Y) v) =
       linearMap ((restrictCompactZuckermanAdjunction r hP).counit.app Y) v := by
@@ -224,7 +224,7 @@ set_option maxHeartbeats 400000 in
 /-- Under the ordinary Lie-restriction comparison, the compact adjunction
 evaluates to the ambient adjunction on the common underlying vector spaces. -/
 theorem zuckermanLieRestrictionIso_homEquiv_symm
-    (W : PairModule.{u} P) (Y : PairModule.{u} Q) (f : W ⟶ (Γ).obj Y) :
+    (W : GKModule.{u} P) (Y : GKModule.{u} Q) (f : W ⟶ (Γ).obj Y) :
     linearMap (((restrictCompactZuckermanAdjunction s hP₀).homEquiv ((L).obj W) ((L₀).obj Y)).symm
       ((L).map f ≫ (zuckermanLieRestrictionIso H r s hrs hB hP hQ hp hq ip iq dp dq hP₀).hom.app Y)) =
     linearMap (((restrictCompactZuckermanAdjunction r hP).homEquiv W Y).symm f) := by
@@ -240,8 +240,8 @@ def zuckermanDerivedLieRestrictionIso
     (hQ₀ : EnvelopingCoaction.PreservesBracket Q₀.adjoint) (n : ℕ) :
     zuckermanDerived hP hQ r.coordinate.toCoalgHom.toLinearMap n ⋙ L ≅
       L₀ ⋙ zuckermanDerived hP₀ hQ₀ s.coordinate.toCoalgHom.toLinearMap n := by
-  letI : EnoughInjectives (PairModule.{u} Q) := enoughInjectives hQ
-  letI : EnoughInjectives (PairModule.{u} Q₀) := enoughInjectives hQ₀
+  letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
+  letI : EnoughInjectives (GKModule.{u} Q₀) := enoughInjectives hQ₀
   letI : (L).PreservesHomology := restrictLie_preservesHomology H P P₀ hP hp ip dp
   letI : (L₀).PreservesHomology := restrictLie_preservesHomology H Q Q₀ hQ hq iq dq
   letI : (L₀).PreservesInjectiveObjects := restrictLie_preservesInjectiveObjects H Q Q₀ hQ hq iq dq
@@ -249,4 +249,3 @@ def zuckermanDerivedLieRestrictionIso
     (zuckermanLieRestrictionIso H r s hrs hB hP hQ hp hq ip iq dp dq hP₀) n
 
 end ClassicalFPP.RationalInduction
-

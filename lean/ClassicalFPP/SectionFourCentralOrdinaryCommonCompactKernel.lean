@@ -89,10 +89,10 @@ theorem centralOriginalCommonComplexRestriction_kernel
     {n : ℕ} (s : ℕ) (hs : 2 * s ≤ n) (μ : Fin n → ℤ) :
     RingHom.ker (centralOriginalCommonComplexRestriction s hs μ).toAlgHom.toRingHom =
       OrdinaryInduction.SRV.vectorFixingIdeal
-          ((originalSymplecticCartanPair n).algebraicPair.adjoint)
+          ((originalSymplecticCartanPair n).pairCoordinates.adjoint)
           (centralRegularComplexSplit s hs) ⊔
         OrdinaryInduction.SRV.vectorFixingIdeal
-          ((originalSymplecticCartanPair n).algebraicPair.adjoint)
+          ((originalSymplecticCartanPair n).pairCoordinates.adjoint)
           (originalNativeParameterElement n (signedContent μ)) := by
   have hc := complexified_ker_as_image
     (centralOriginalCommonCompactRestriction s hs μ).hom
@@ -113,5 +113,3 @@ theorem centralOriginalCommonComplexRestriction_kernel
   exact hc
 
 end ClassicalFPP.SectionFour
-
-

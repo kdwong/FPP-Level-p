@@ -7,6 +7,9 @@ import ClassicalFPP.SectionFourProposition45OppositeRay
 import ClassicalFPP.SectionFourOrdinaryHaarPairing
 import ClassicalFPP.SectionFourZeroSignFlagStages
 import ClassicalFPP.SectionFourCentralDualSplitFlag
+import ClassicalFPP.SectionFourPlaneDiscreteFrame
+import ClassicalFPP.SplitKnappSteinLongImage
+import ClassicalFPP.SectionFourFramePlaneRotation
 
 /-! Algebraic intertwining and tempered decomposition for the mixed sign deformation. -/
 
@@ -59,7 +62,7 @@ the equality of the normalizing factors. The general case follows by
 composing adjacent changes inside the common Levi. -/
 private def splitFlagKnappSteinLiftsInStages {V I W : Type}
     [AddCommGroup W] [Module ℂ W]
-    (d : I → Fin r → ℝ) (Z : ∀ a, PairModule.{0} (lemma47SplitLeviPair (d a)))
+    (d : I → Fin r → ℝ) (Z : ∀ a, GKModule.{0} (lemma47SplitLeviPair (d a)))
     (fibre : ∀ a, (Z a).V ≃ₗ[ℂ] W)
     (frame : ∀ a, ((ℂ ⊗[ℝ] lemma47SplitCompactCoordinate (d a)) →ₐ[ℂ] ℂ) →
       (O →ₐ[ℂ] ℂ))
@@ -99,10 +102,10 @@ private def splitFlagKnappSteinLiftsInStages {V I W : Type}
       let outerData := lemma47SplitNormalizedData c
       let χ := zeroPrincipalStageParameter c ψ
       let outerInduction := outerData.parameterFunctor χ hP
-      let eO (coefficient : PairModule.{0} (lemma47SplitLeviPair c)) := outerData.parameterEvaluation hP χ coefficient
+      let eO (coefficient : GKModule.{0} (lemma47SplitLeviPair c)) := outerData.parameterEvaluation hP χ coefficient
       ∀ (j₁ : X v a ≅ outerInduction.obj T₁) (j₂ : X v b ≅ outerInduction.obj T₂),
-        (e₁.comp (eO T₁)).comp (PairModule.linearMap j₁.hom) = E v a →
-        (e₂.comp (eO T₂)).comp (PairModule.linearMap j₂.hom) = E v b →
+        (e₁.comp (eO T₁)).comp (GKModule.linearMap j₁.hom) = E v a →
+        (e₂.comp (eO T₂)).comp (GKModule.linearMap j₂.hom) = E v b →
         ∃ stageOperator : T₁ ⟶ T₂,
           F.operator v a b h ≫ j₂.hom = j₁.hom ≫ outerInduction.map stageOperator ∧
           (∀ (p q : Fin r ⊕ Fin r) (hpq : w (d a) p < w (d a) q) (hc : w c p = w c q),
@@ -120,7 +123,7 @@ private def splitFlagKnappSteinLiftsInStages {V I W : Type}
               (∀ z, atPoint b₁ (Z a).coaction z = (-1 : ℂ) ^ ε • z) →
               ∃ α : ℂ, α ≠ 0 ∧
                 ∀ x ∈ (T₁.action (J RealPlane.planeH)).eigenspace (ε : ℂ),
-                  fibre b (e₂ (PairModule.linearMap stageOperator x)) = α • fibre a (e₁ x)) ∧
+                  fibre b (e₂ (GKModule.linearMap stageOperator x)) = α • fibre a (e₁ x)) ∧
           -- The normalized GL(3) restriction on the lowest SO(3)-type.
           -- The O(2) torus point has parameter 2 in the discrete plane
           -- and is the identity on every other ordinary block.
@@ -155,10 +158,14 @@ private def splitFlagKnappSteinLiftsInStages {V I W : Type}
                   ∃ α : ℂ, α ≠ 0 ∧
                     ∀ (f : TauCeti.Comodule.Hom ℂ C (Fin n → ℂ) T₁.V) u,
                       atPoint x D u = (4 : ℂ) • u →
-                      fibre b (e₂ (PairModule.linearMap stageOperator (f u))) = α • fibre a (e₁ (f u))
+                      fibre b (e₂ (GKModule.linearMap stageOperator (f u))) = α • fibre a (e₁ (f u))
 
 section FramedInducingCoefficient
 
+-- The compatibility of the frame with ambient compact points is retained
+-- for the common statement with the intertwining theorem. Only its
+-- isomorphisms on the Levi are needed for the finite sum.
+set_option linter.unusedVariables false in
 /-- The finite direct-sum consequence of the Knapp--Stein commuting
 algebra theorem (Intertwining Operators II, Theorem 13.4), applied at
 zero continuous parameter in the coarse split Levi. The fine
@@ -166,9 +173,9 @@ coefficient is the prescribed tensor of degree-two discrete planes and
 line characters, transported by the specified compact frame and the
 identity of the associated fine Levis. All modules are algebraic
 Harish--Chandra modules. -/
-axiom mixedSplitStage_tempered_decomposition
+theorem mixedSplitStage_tempered_decomposition
     (J : OrdinaryInduction.SRV.InductionGeometry (G) O T)
-    (hJ : (I₀).SameCompactRestrictions J) (Z : PairModule.{0} J.leviPair)
+    (hJ : (I₀).SameCompactRestrictions J) (Z : GKModule.{0} J.leviPair)
     (S : Finset L)
     (R : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ ↦ 2)
       (OrdinaryInduction.LinearLeviCoordinates.plane (Fib) (Pℓ) (coords))
@@ -210,13 +217,19 @@ axiom mixedSplitStage_tempered_decomposition
     let M := splitStageNormalizedData d c f hf hB
     let ξ := splitStageInnerParameter d c f hf hB (zeroPrincipalStageParameter d (fun _ ↦ 0))
     let U₀ := (M.parameterFunctor ξ (splitStage_levi_preservesBracket c)).obj Zd
-    ∃ (k : ℕ) (U : Fin k → PairModule.{0} (lemma47SplitLeviPair c)) (b : Bicone U),
-      Nonempty b.IsBilimit ∧ (∀ i, (U i).IsIrreducible) ∧ Nonempty (U₀ ≅ b.pt)
+    ∃ (k : ℕ) (U : Fin k → GKModule.{0} (lemma47SplitLeviPair c)) (b : Bicone U),
+      Nonempty b.IsBilimit ∧ (∀ i, (U i).IsIrreducible) ∧ Nonempty (U₀ ≅ b.pt) := by
+  exact linearDiscreteStage_decomposition d c href f hf hB _
+    (centralOrdinaryFrame_discrete hs hp η hη hlen hform J hJ Z S R x hx e jₓ hjₓ
+      hinc hadj hBX d hd eD heD)
 
 set_option allowUnsafeReducibility true in
 attribute [local reducible] lemma47AssociatedLeviTransport lemma47AssociatedParabolicInduction
 
-set_option maxHeartbeats 1100000 in
+set_option maxRecDepth 4200 in
+set_option maxHeartbeats 2400000 in
+set_option backward.isDefEq.respectTransparency true in
+set_option backward.isDefEq.respectTransparency.types true in
 /-- The normalized Knapp--Stein family on the associated split flags
 of the given discrete-plane and line coefficient. The common real
 parameter is written in the fixed split coordinates. Each signed
@@ -226,9 +239,9 @@ parameters on all crossed roots. It uses a normalization regular in
 the positive direction and Knapp--Stein II, Proposition 8.5, for the
 roots of parameter zero. The meromorphic identity specializes to the
 regular cocycle of Theorem 8.4. -/
-axiom mixedSplitFlag_normalized_knappStein_family
+theorem mixedSplitFlag_normalized_knappStein_family
     (J : OrdinaryInduction.SRV.InductionGeometry (G) O T)
-    (hJ : (I₀).SameCompactRestrictions J) (Z : PairModule.{0} J.leviPair)
+    (hJ : (I₀).SameCompactRestrictions J) (Z : GKModule.{0} J.leviPair)
     (S : Finset L)
     (R : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ ↦ 2)
       (OrdinaryInduction.LinearLeviCoordinates.plane (Fib) (Pℓ) (coords))
@@ -306,12 +319,54 @@ axiom mixedSplitFlag_normalized_knappStein_family
           ∀ (e : X v a ≅ outerInduction.obj U),
             ((M.parameterEvaluation hQ ξ Z).comp
               (N.parameterEvaluation (P₀).preservesBracket χ U)).comp
-                (PairModule.linearMap e.hom) = ev v a →
-            ∀ {k : ℕ} {summands : Fin k → PairModule.{0} (lemma47SplitLeviPair c)}
+                (GKModule.linearMap e.hom) = ev v a →
+            ∀ {k : ℕ} {summands : Fin k → GKModule.{0} (lemma47SplitLeviPair c)}
               (B : Bicone summands), B.IsBilimit → (∀ t, (summands t).IsIrreducible) →
               ∀ (eT : U ≅ B.pt) (t : Fin k),
                 SectionThree.PositiveLanglandsImage (originalNativeCompactWeightData r)
-                  (outerInduction.map (B.ι t ≫ eT.inv) ≫ e.inv ≫ F.operator v a b hab)
+                  (outerInduction.map (B.ι t ≫ eT.inv) ≫ e.inv ≫ F.operator v a b hab) := by
+  intro Zfr w X ev
+  let A := associatedSplitSeries x.val Zfr d hd eD heD u φ hφodd hφaxis
+  have ha : ∀ a : I, DiscreteSplitFibre (d a) (A.coeff a).pair (A.coeff a).compact
+      (A.coeff a).projection (A.coeff a).module :=
+    fun a ↦ DiscreteSplitFibre.linear _ (centralOrdinaryFrame_discrete hs hp η hη hlen hform
+      J hJ Z S R x hx e jₓ hjₓ hinc hadj hBX (d a) (hd a) (eD a) (heD a))
+  have hdis : ∀ a, (A.coeff a).Discrete :=
+    fun a ↦ SplitFibre.Discrete.direct (C := A.coeff a) (ha a)
+  let K : A.NormalizedValues := Classical.choice (SplitFlagSeries.normalized_standard_integrals A
+    (lemma47SplitCompactComplexRestriction_surjective x.val) hdis)
+  refine ⟨K.family, K.trans, K.forward, K.compactInvariant, ?_, ?_⟩
+  · intro v a t h c ha' ht' f₁ hf₁ B₁ f₂ hf₂ B₂ ψ ω₁ ω₂ _ _
+    intro _ _ _ _ _ _ _ _ _ _ _ _ _ i₁ i₂ hi₁ hi₂
+    let M := splitDeterminantStage (d a) c f₁ hf₁ B₁ ha' (A.coeff a).module ω₁
+    let M' := splitDeterminantStage (d t) c f₂ hf₂ B₂ ht' (A.coeff t).module ω₂
+    have hst := K.in_stages (v := v) (a := a) (t := t) h c M M'
+      (zeroPrincipalStageParameter c ψ) rfl i₁ i₂ hi₁ hi₂
+    refine ⟨hst.choose, hst.choose_spec.1, ?_, ?_⟩
+    · intro p q hpq hc ht hl hr heq _ _ _ y ε hy hε hsign
+      have hw := RealSplitWall.of_crossings hpq ht hc hl hr heq
+      have hb : |ε| ≤ 1 := hε.elim (fun e ↦ e.symm ▸ (by norm_num : |(0:ℤ)| ≤ 1))
+        (fun e ↦ e.symm ▸ (by norm_num : |(1:ℤ)| ≤ 1))
+      refine ⟨1, one_ne_zero, ?_⟩
+      intro z hz
+      exact (hst.choose_spec.2.1 hw ε ⟨hb, y, hy, hsign⟩ z hz).trans (one_smul _ _).symm
+    · intro axis p q hpq ht hc hblock hdim hchange k hk y hrot _ _ hother
+      intro _ _ n D hdD
+      have hw : ThreeSpaceExchange (d a) (d t) c (centralSplitAxis s hs)
+          p q (centralOrdinaryPairedAxis s hs k) :=
+        ⟨centralOrdinaryFrame_blocks hs hp η hη hlen hform J x hx (d a) (hd a),
+          hpq, ht, hc, hblock, hdim, hchange, hk⟩
+      have hy := centralOrdinaryFrame_rotation hs hp η hη hlen hform J hJ x e he
+        (d a) (eD a) (heD a) k y hrot hother
+      refine ⟨1, one_ne_zero, ?_⟩
+      intro f z _
+      exact (hst.choose_spec.2.2 _ p q _ hw y hy D hdD f z).trans (one_smul _ _).symm
+  · intro v a t h c hr hopp hpos f hf hB ψ hψ hu
+    intro Z₁ _ _ _ _ _ _ _ i hi k U B _ hir eT j
+    exact SplitFlagSeries.NormalizedValues.long_image A K (ha a) (v := v) (a := a) (t := t)
+      h hopp (splitDeterminantStage (d a) c f hf hB hr Z₁ (fun _ ↦ 0))
+      (splitDeterminantStage_zero (d a) c f hf hB hr Z₁) hpos ψ hψ
+      (fun q ↦ (add_zero _).symm.trans ((hu q).symm.trans (hφaxis v a q))) i hi B hir eT j
 
 end FramedInducingCoefficient
 

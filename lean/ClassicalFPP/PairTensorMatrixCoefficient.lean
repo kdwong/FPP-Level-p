@@ -8,12 +8,12 @@ noncomputable section
 open WithConv TauCeti.Comodule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {C g : Type u} [CommRing C] [HopfAlgebra ℂ C] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair C g} (hC : AlgebraicPointsSeparate C) (T U : PairModule.{u} P)
+  {P : PairCoordinates C g} (hC : AlgebraicPointsSeparate C) (T U : GKModule.{u} P)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A tensor coordinate has matrix coefficient equal to the product of the matrix
@@ -81,4 +81,4 @@ theorem matrixCoefficient_dual_inverse {J : Type*} [Fintype J] [DecidableEq J]
         (mul_comm _ _).trans (map_smul L (b.coord i t) (b i)).symm)).trans h
     _ = _ := by rw [h₁, map_smul, map_one, smul_eq_mul, mul_one]
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

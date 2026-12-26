@@ -73,7 +73,7 @@ theorem lemma47Split_relative_compact_span :
   have hZ₀ : Z₀ ∈ (L).inclusion.range := by
     have hskew : -(Q Z).val.transpose = (Q Z).val := by rw [hcompact, neg_neg]
     obtain ⟨D, hD⟩ := (compactDefiningSymplecticLieHom_mem_range_iff n (Q Z)).mpr hskew
-    have hc : Z₀.val ∈ (originalSymplecticCartanPair n).algebraicPair.inclusion.range := by
+    have hc : Z₀.val ∈ (originalSymplecticCartanPair n).pairCoordinates.inclusion.range := by
       exact ⟨D, congrArg (F).symm hD⟩
     have hrel : Z₀.val ∈ (lemma47SplitAmbientPair y).inclusion.range := by
       rw [lemma47SplitCompactTangent_range]

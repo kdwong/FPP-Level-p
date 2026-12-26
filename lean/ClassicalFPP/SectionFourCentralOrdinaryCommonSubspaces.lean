@@ -37,10 +37,10 @@ theorem centralOriginalCommonAdjoint_eq_corestrict_ordinary :
       (centralOriginalCommonOrdinaryComplexRestriction s hs μ).toCoalgHom
       (corestrictRationalComodule
         (centralOriginalOrdinaryComplexRestriction s hs).toCoalgHom
-        (originalSymplecticCartanPair n).algebraicPair.adjoint) =
+        (originalSymplecticCartanPair n).pairCoordinates.adjoint) =
     corestrictRationalComodule
       (centralOriginalCommonComplexRestriction s hs μ).toCoalgHom
-      (originalSymplecticCartanPair n).algebraicPair.adjoint
+      (originalSymplecticCartanPair n).pairCoordinates.adjoint
   rw [corestrictRationalComodule_comp,
     centralOriginalCommonOrdinaryComplex_comp]
 
@@ -54,10 +54,10 @@ theorem centralOriginalCommonAdjoint_eq_corestrict_contentLevi :
       (centralOriginalCommonLeviComplexRestriction s hs μ).toCoalgHom
       (corestrictRationalComodule
         (compactLeviComplexRestriction n (signedContent μ)).toCoalgHom
-        (originalSymplecticCartanPair n).algebraicPair.adjoint) =
+        (originalSymplecticCartanPair n).pairCoordinates.adjoint) =
     corestrictRationalComodule
       (centralOriginalCommonComplexRestriction s hs μ).toCoalgHom
-      (originalSymplecticCartanPair n).algebraicPair.adjoint
+      (originalSymplecticCartanPair n).pairCoordinates.adjoint
   rw [corestrictRationalComodule_comp,
     centralOriginalCommonLeviComplex_comp]
 

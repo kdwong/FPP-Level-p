@@ -19,11 +19,11 @@ lean:
   - ClassicalFPP.PairCohomology
   - ClassicalFPP.ZuckermanComplex
   declarations:
-  - ClassicalFPP.PairModule.Cochain.cohomology
-  - ClassicalFPP.PairModule.Cochain.isCohomology_cohomology
-  - ClassicalFPP.PairModule.Cochain.equiv_cohomology_of_isCohomology
-  - ClassicalFPP.PairModule.Cochain.zuckerman
-  - ClassicalFPP.PairModule.isDerivedZuckerman_of_resolution
+  - ClassicalFPP.GKModule.Cochain.cohomology
+  - ClassicalFPP.GKModule.Cochain.isCohomology_cohomology
+  - ClassicalFPP.GKModule.Cochain.equiv_cohomology_of_isCohomology
+  - ClassicalFPP.GKModule.Cochain.zuckerman
+  - ClassicalFPP.GKModule.isDerivedZuckerman_of_resolution
   - ClassicalFPP.ProperThetaStableParabolic.isCohomologicallyInduced_of_resolution
 verification:
   statement: accepted
@@ -41,4 +41,3 @@ verification:
 2. Lift each differential by the right-adjoint property. After composing a consecutive pair with the Zuckerman counit the result is zero, so uniqueness in the adjunction proves that the new differentials compose to zero.
 
 **Scope.** The construction uses an injective resolution and right-adjoint objects in its terms. The [rational right adjoints](rational_right_adjoints.md) supply the termwise objects. [Injective resolutions](algebraic_injective_resolutions.md) are also constructed. [Independence of resolution](zuckerman_resolution_independence.md) follows from comparing them as cochain complexes in the abelian category of pair modules. The result applies before imposing Harish–Chandra finiteness conditions.
-

@@ -61,7 +61,7 @@ infinitesimal spectrum. No remaining-coordinate assignment is assumed. -/
 theorem originalZero_exists_actual_principal_parameter
     (h41 : (originalZeroFinePrincipalData r).Proposition41cStatement)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
     (μ : Fin r → ℤ) (hμ : Antitone μ)
     (δ : CompactType (compactSymplecticCoordinateAlgebra r))
     (hY : Y.IsIrreducible)
@@ -72,10 +72,10 @@ theorem originalZero_exists_actual_principal_parameter
     (ψ : Module.Dual ℂ (originalNativeFullCartan r))
     (hψ : Y.HasInfinitesimalCharacter ((originalLowestPositiveCartan r μ hμ).centralCharacter ψ))
     (hreal : ∀ i, ((originalNativeFullWeightBasis r).repr ψ i).im = 0) :
-    ∃ (γ : PairModule.{0} (zeroSignCartanPair r)) (ν : Module.Dual ℂ (Fin r → ℂ)),
+    ∃ (γ : GKModule.{0} (zeroSignCartanPair r)) (ν : Module.Dual ℂ (Fin r → ℂ)),
       OrdinaryInduction.IsFineAt γ 0 ∧ Module.finrank ℂ γ.V = 1 ∧
       (originalZeroFinePrincipalData r).FineOccurs γ δ ∧
-      SectionThree.IsPairSubquotient Y.toPairModule ((originalZeroFinePrincipalData r).principal γ ν) ∧
+      GKModule.IsSubquotient Y.toGKModule ((originalZeroFinePrincipalData r).principal γ ν) ∧
       (∀ i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).im = 0) ∧
       coordinateAbsoluteRealSpectrum (originalNativeFullWeightBasis r) ψ =
         Finset.univ.val.map (fun i ↦ |(OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).re|) := by
@@ -92,7 +92,7 @@ same given residual module. This includes the all-zero compact grading. -/
 theorem originalZero_principal_high_coordinate
     (h41 : (originalZeroFinePrincipalData r).Proposition41cStatement)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
     (μ : Fin r → ℤ) (hμ : Antitone μ)
     (δ : CompactType (compactSymplecticCoordinateAlgebra r))
     (hY : Y.IsIrreducible)
@@ -104,8 +104,8 @@ theorem originalZero_principal_high_coordinate
     (hψ : Y.HasInfinitesimalCharacter ((originalLowestPositiveCartan r μ hμ).centralCharacter ψ))
     (hreal : ∀ i, ((originalNativeFullWeightBasis r).repr ψ i).im = 0)
     (h : ℝ) (hh : h ∈ coordinateAbsoluteRealSpectrum (originalNativeFullWeightBasis r) ψ) :
-    ∃ (γ : PairModule.{0} (zeroSignCartanPair r)) (ν : Module.Dual ℂ (Fin r → ℂ)) (i : Fin r),
-      SectionThree.IsPairSubquotient Y.toPairModule ((originalZeroFinePrincipalData r).principal γ ν) ∧
+    ∃ (γ : GKModule.{0} (zeroSignCartanPair r)) (ν : Module.Dual ℂ (Fin r → ℂ)) (i : Fin r),
+      GKModule.IsSubquotient Y.toGKModule ((originalZeroFinePrincipalData r).principal γ ν) ∧
       h = |(OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).re| := by
   obtain ⟨γ, ν, _, _, _, hselected, _, hspectrum⟩ :=
     originalZero_exists_actual_principal_parameter r h41 Y μ hμ δ hY hlow hδ hzero ψ hψ hreal

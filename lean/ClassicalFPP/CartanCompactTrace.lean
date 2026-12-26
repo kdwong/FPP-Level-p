@@ -1,5 +1,5 @@
 import ClassicalFPP.ClassicalGroup
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactOrthogonalSplit
+import ClassicalFPP.RetainedLieResults
 import Mathlib.Algebra.Lie.BaseChange
 import Mathlib.RingTheory.Flat.Basic
 

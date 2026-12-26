@@ -31,54 +31,54 @@ variable {A₀ B C E g₀ m h a : Type u}
 families occurring in the comparison. The split space is shared, so the
 same continuous differential occurs on both ordinary inductions. -/
 structure ComparisonData (Q : ProperThetaStableParabolic P B)
-    (M : AlgebraicPair C m) (H : AlgebraicPair E h) (a : Type u)
+    (M : PairCoordinates C m) (H : PairCoordinates E h) (a : Type u)
     [AddCommGroup a] [Module ℂ a] where
   inner : NormalizedData Q.leviPair H
   innerSplit : SplitData inner a
   cartan : RelativeNormalizedInductionData M H
-  outer : NormalizedData P.algebraicPair M
+  outer : NormalizedData P.pairCoordinates M
   outerSplit : SplitData outer a
   leviBracket : EnvelopingCoaction.PreservesBracket M.adjoint
 
 namespace ComparisonData
 
-variable {Q : ProperThetaStableParabolic P B} {M : AlgebraicPair C m}
-  {H : AlgebraicPair E h} (D : ComparisonData Q M H a)
+variable {Q : ProperThetaStableParabolic P B} {M : PairCoordinates C m}
+  {H : PairCoordinates E h} (D : ComparisonData Q M H a)
 
 /-- The genuine normalized inner fine principal series. -/
-def innerPrincipal (γ : PairModule.{u} H) (ν : Module.Dual ℂ a) : PairModule.{u} Q.leviPair :=
+def innerPrincipal (γ : GKModule.{u} H) (ν : Module.Dual ℂ a) : GKModule.{u} Q.leviPair :=
   (D.inner.parameterFunctor (D.innerSplit.character ν) Q.levi_preservesBracket).obj γ
 
 /-- Compact-Cartan cohomological induction of the actual character twist. -/
-def discreteCoefficient (τ : PairCharacter H) (γ : PairModule.{u} H) : PairModule.{u} M :=
+def discreteCoefficient (τ : PairCharacter H) (γ : GKModule.{u} H) : GKModule.{u} M :=
   (D.cartan.rightInductionFunctor D.leviBracket D.cartan.degree).obj (pairCharacterTwist τ γ)
 
 /-- Ordinary induction of a specified actual Levi coefficient, with the
 unchanged split differential. The full Levi may include its split center. -/
-def ordinaryFrom (Z : PairModule.{u} M) (ν : Module.Dual ℂ a) : PairModule.{u} P.algebraicPair :=
+def ordinaryFrom (Z : GKModule.{u} M) (ν : Module.Dual ℂ a) : GKModule.{u} P.pairCoordinates :=
   (D.outer.parameterFunctor (D.outerSplit.character ν) P.preservesBracket).obj Z
 
 /-- An actual surjective morphism from the specified induced module to
 the prescribed irreducible representation. -/
-def IsPrescribedQuotient (X Z : PairModule.{u} P.algebraicPair) : Prop :=
-  X.IsIrreducible ∧ ∃ f : Z ⟶ X, Function.Surjective (PairModule.linearMap f)
+def IsPrescribedQuotient (X Z : GKModule.{u} P.pairCoordinates) : Prop :=
+  X.IsIrreducible ∧ ∃ f : Z ⟶ X, Function.Surjective (GKModule.linearMap f)
 
 /-- The same actual X remains a quotient after identifying the actual
 Levi coefficient. This requires a representation isomorphism, not just
 agreement of compact weights or infinitesimal characters. -/
 theorem prescribed_quotient_of_coefficient_iso
-    (τ : PairCharacter H) (γ : PairModule.{u} H) (ν : Module.Dual ℂ a)
-    (X : PairModule.{u} P.algebraicPair)
+    (τ : PairCharacter H) (γ : GKModule.{u} H) (ν : Module.Dual ℂ a)
+    (X : GKModule.{u} P.pairCoordinates)
     (hq : IsPrescribedQuotient X (D.ordinaryFrom (D.discreteCoefficient τ γ) ν))
-    {Z : PairModule.{u} M} (e : D.discreteCoefficient τ γ ≅ Z) :
+    {Z : GKModule.{u} M} (e : D.discreteCoefficient τ γ ≅ Z) :
     IsPrescribedQuotient X (D.ordinaryFrom Z ν) := by
   obtain ⟨hirr, f, hf⟩ := hq
   let eI := (D.outer.parameterFunctor (D.outerSplit.character ν) P.preservesBracket).mapIso e
   refine ⟨hirr, eI.inv ≫ f, ?_⟩
-  have he : Function.Surjective (PairModule.linearMap eI.inv) := by
+  have he : Function.Surjective (GKModule.linearMap eI.inv) := by
     intro v
-    refine ⟨PairModule.linearMap eI.hom v, ?_⟩
-    exact LinearMap.congr_fun (congrArg PairModule.linearMap eI.hom_inv_id) v
+    refine ⟨GKModule.linearMap eI.hom v, ?_⟩
+    exact LinearMap.congr_fun (congrArg GKModule.linearMap eI.hom_inv_id) v
   exact hf.comp he
 
 end ComparisonData

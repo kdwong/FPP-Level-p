@@ -52,7 +52,7 @@ set_option maxHeartbeats 600000 in
 /-- Middle-degree compact relative duality without a determinant coefficient,
 using a scalar identification of the dual determinant line. -/
 def compactLeviRelativeHomologyIsoCohomologyUntwisted
-    (Y : PairModule.{u} (Pm))
+    (Y : GKModule.{u} (Pm))
     (ε : Module.Dual ℂ (⋀[ℂ]^(topDegree) (W)) ≃ₗ[ℂ] ℂ) :
     (compactPairRelativeChainComplex (H) (Pm) (Qm) hP hi hB Y).homology Q.degree ≅
       (relativePairCochainComplex (H) (Pm) (Qm) hP hi hB hinc hder Y hQ).homology Q.degree :=
@@ -64,20 +64,20 @@ set_option maxHeartbeats 750000 in
 /-- Untwisting the compact dual determinant commutes with morphisms of coefficients. -/
 theorem compactLeviDeterminantUntwist_hom_naturality
     (htrace : ∀ x : (H), LinearMap.trace ℂ (W) (quotientAdjointLieHom (H) x) = 0)
-    {X Y : PairModule.{u} (Pm)} (f : X ⟶ Y)
+    {X Y : GKModule.{u} (Pm)} (f : X ⟶ Y)
     (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (W)) (W)) ≃ₗ[ℂ] ℂ) :
     compactRelativeDeterminantMap (H) (Pm) (Qm) hP hi hB hinc hder htrace f ≫
       (Q.compactLeviDeterminantUntwist hC hB htrace Y ε).hom =
         (Q.compactLeviDeterminantUntwist hC hB htrace X ε).hom ≫ f := by
-  apply PairModule.hom_ext
+  apply GKModule.hom_ext
   apply TensorProduct.ext'
   intro ω v
-  rw [PairModule.linearMap_comp, PairModule.linearMap_comp]
+  rw [GKModule.linearMap_comp, GKModule.linearMap_comp]
   change
-    PairModule.linearMap (Q.compactLeviDeterminantUntwist hC hB htrace Y ε).hom
-      (ω ⊗ₜ[ℂ] PairModule.linearMap f v) =
-    PairModule.linearMap f
-      (PairModule.linearMap (Q.compactLeviDeterminantUntwist hC hB htrace X ε).hom (ω ⊗ₜ[ℂ] v))
+    GKModule.linearMap (Q.compactLeviDeterminantUntwist hC hB htrace Y ε).hom
+      (ω ⊗ₜ[ℂ] GKModule.linearMap f v) =
+    GKModule.linearMap f
+      (GKModule.linearMap (Q.compactLeviDeterminantUntwist hC hB htrace X ε).hom (ω ⊗ₜ[ℂ] v))
   rw [Q.compactLeviDeterminantUntwist_hom_tmul, Q.compactLeviDeterminantUntwist_hom_tmul, map_smul]
 
 local notation "J" => Q.compactLeviRelativeHomologyIsoCohomology hC hB D hD i₀ h₀
@@ -89,7 +89,7 @@ local notation "G" =>
 set_option maxHeartbeats 1400000 in
 /-- The inverse untwisted compact relative duality is natural in the coefficient
 module for a fixed scalar identification of the determinant line. -/
-theorem compactLeviUntwistedDuality_inv_naturality {X Y : PairModule.{u} (Pm)} (f : X ⟶ Y)
+theorem compactLeviUntwistedDuality_inv_naturality {X Y : GKModule.{u} (Pm)} (f : X ⟶ Y)
     (ε : Module.Dual ℂ (⋀[ℂ]^(topDegree) (W)) ≃ₗ[ℂ] ℂ) :
     (I X ε).inv ≫ (G).map f =
       HomologicalComplex.homologyMap ((F) f) Q.degree ≫ (I Y ε).inv := by

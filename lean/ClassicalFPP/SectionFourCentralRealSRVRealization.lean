@@ -36,7 +36,7 @@ are retained for the subsequent discrete-plane identification. -/
 theorem centralOriginal_exists_real_srv_ordinary_quotient
     (hSRV : (I).RealLanglandsRealizationStatement)
     (h23 : Theorem23Statement (P))
-    {V : Type} [AddCommGroup V] [Module ℂ V] (X : HCModule (P) V)
+    {V : Type} [AddCommGroup V] [Module ℂ V] (X : HarishChandraAction (P) V)
     (delta : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible)
     (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction delta)
@@ -52,15 +52,15 @@ theorem centralOriginal_exists_real_srv_ordinary_quotient
       (I).SameCompactRestrictions J ∧
       ∃ K : OrdinaryInduction.SRV.HalfRootData J,
         K.Proposition42ForwardStatement ∧ K.Theorem43QuotientStatement ∧
-        ∃ gamma : PairModule.{0} J.cartanPair,
+        ∃ gamma : GKModule.{0} J.cartanPair,
           OrdinaryInduction.IsFineAt gamma ((G).lambda - (G).rhoU) ∧
           J.FineOccurs gamma (L.selectedLevi h23).lowestType ∧
           ∃ nu : Module.Dual ℂ (G).splitSpace, J.IsDominant nu ∧
             (∀ (H : (G).splitSpace) (H₀ : LieAlgebra.Symplectic.sp (Fin n) ℝ),
               H.val.val = (1 : ℂ) ⊗ₜ[ℝ] H₀ → (nu H).im = 0) ∧
             (∃ f : J.data.innerPrincipal gamma nu ⟶ (L.selectedLevi h23).inducing,
-              Function.Surjective (PairModule.linearMap f)) ∧
-            OrdinaryInduction.ComparisonData.IsPrescribedQuotient X.toPairModule
+              Function.Surjective (GKModule.linearMap f)) ∧
+            OrdinaryInduction.ComparisonData.IsPrescribedQuotient X.toGKModule
               (J.data.ordinaryFrom (J.data.discreteCoefficient K.tau gamma) nu) := by
   let L := originalContentBottomLayerInput n mu hmu
     (central_signedContent_ne_zero s hpos mu hlen hform) X delta hX hlow hdelta

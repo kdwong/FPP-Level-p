@@ -147,7 +147,7 @@ def IsLeviHighestWeight (τ : LeviCompactType B) (ξ : C.Weight) : Prop :=
       Q.ambientPair.inclusion Y ∈
         (positiveRootSubalgebra D.h D.positiveElement).map P.k.incl → act Y v = 0
 
-def IsLeviLowest (Z : PairModule.{u} Q.leviPair) (τ : LeviCompactType B)
+def IsLeviLowest (Z : GKModule.{u} Q.leviPair) (τ : LeviCompactType B)
     (ξ : C.Weight) : Prop :=
   τ.Occurs Z.coaction ∧ C.IsLeviHighestWeight τ ξ ∧
     ∀ (σ : LeviCompactType B) η, σ.Occurs Z.coaction → C.IsLeviHighestWeight σ η →
@@ -168,29 +168,29 @@ structure BottomLayerFormEmbedding {W : Type u} [AddCommGroup W] [Module ℂ W]
 /-- A realization of the selected constituent by a submodule and a quotient
 of normalized middle-degree cohomological induction. -/
 structure BottomLayerSubquotient (Q : ProperThetaStableParabolic P B)
-    (Z : PairModule.{u} Q.leviPair) (X : HCModule P V) where
-  source : PairModule.{u} P.algebraicPair
+    (Z : GKModule.{u} Q.leviPair) (X : HarishChandraAction P V) where
+  source : GKModule.{u} P.pairCoordinates
   inclusion : source ⟶ Q.rightCohomologicalInduction Q.degree Z
-  quotient : source ⟶ X.toPairModule
-  injective : Function.Injective (PairModule.linearMap inclusion)
-  surjective : Function.Surjective (PairModule.linearMap quotient)
+  quotient : source ⟶ X.toGKModule
+  injective : Function.Injective (GKModule.linearMap inclusion)
+  surjective : Function.Surjective (GKModule.linearMap quotient)
 
 /-- The image of the actual compact bottom-layer map in the selected
 constituent, obtained by intersecting its range with the selected submodule
 before passing to the quotient. -/
 def BottomLayerSubquotient.bottomLayerImage {Q : ProperThetaStableParabolic P B}
-    {Z : PairModule.{u} Q.leviPair} {X : HCModule P V} (S : BottomLayerSubquotient Q Z X)
+    {Z : GKModule.{u} Q.leviPair} {X : HarishChandraAction P V} (S : BottomLayerSubquotient Q Z X)
     (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B) : Submodule ℂ V :=
-  let f := PairModule.linearMap (Q.rightCohomologicalInductionBottomLayerMap hC Z hB)
-  ((LinearMap.range f).comap (PairModule.linearMap S.inclusion)).map
-    (PairModule.linearMap S.quotient)
+  let f := GKModule.linearMap (Q.rightCohomologicalInductionBottomLayerMap hC Z hB)
+  ((LinearMap.range f).comap (GKModule.linearMap S.inclusion)).map
+    (GKModule.linearMap S.quotient)
 
 /-- The actual selected Levi datum and its lowest-type correspondence.
 The infinitesimal-character clause fixes the normalization of the inducing
 parameter when applying the good-range inequalities. -/
 structure CorrespondingLeviDatum {D : CompactWeightData P}
     {Q : ProperThetaStableParabolic P B} (C : BottomLayerCartan D Q)
-    (X : HCModule P V) (μ lambdaA : C.Weight) extends SectionThree.SelectedCohomologicalDatum Q X where
+    (X : HarishChandraAction P V) (μ lambdaA : C.Weight) extends SectionThree.SelectedCohomologicalDatum Q X where
   realization : BottomLayerSubquotient Q inducing X
   lowestType : LeviCompactType B
   lowestWeight : C.Weight
@@ -209,7 +209,7 @@ structure CorrespondingLeviDatum {D : CompactWeightData P}
 namespace CorrespondingLeviDatum
 
 variable {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B}
-  {C : BottomLayerCartan D Q} {X : HCModule P V} {μ lambdaA : C.Weight}
+  {C : BottomLayerCartan D Q} {X : HarishChandraAction P V} {μ lambdaA : C.Weight}
   (Z : CorrespondingLeviDatum C X μ lambdaA)
 
 abbrev LeviForm := Z.inducing.InvariantHermitianForm (Q.leviPairConjugation C.realAdjoint)
@@ -235,9 +235,9 @@ end CorrespondingLeviDatum
 /-- In the full-parabolic case the normalized induction in degree zero is
 the identity, the shift vanishes, and the two isotypic forms coincide. -/
 def FullParabolicBottomLayerStatement (P : CartanPair A₀ g₀) : Prop :=
-  ∀ (W : Type u) [AddCommGroup W] [Module ℂ W] (X : HCModule P W)
+  ∀ (W : Type u) [AddCommGroup W] [Module ℂ W] (X : HarishChandraAction P W)
     (D : CompactWeightData P) (δ : CompactType A₀), D.IsLowest X.compactAction δ →
-      ∃ Z : HCModule P W, Z = X ∧ (X.IsHermitian ↔ Z.IsHermitian) ∧
+      ∃ Z : HarishChandraAction P W, Z = X ∧ (X.IsHermitian ↔ Z.IsHermitian) ∧
         D.IsLowest Z.compactAction δ ∧
         (∀ τ : CompactType A₀, τ.isotypic Z.compactAction = τ.isotypic X.compactAction) ∧
         ∀ H : X.InvariantHermitianForm, ∃ b : Z.InvariantHermitianForm, b.toForm = H.toForm
@@ -245,7 +245,7 @@ def FullParabolicBottomLayerStatement (P : CartanPair A₀ g₀) : Prop :=
 /-- The proper-parabolic clause of the bottom-layer theorem. -/
 def ProperParabolicBottomLayerStatement (P : CartanPair A₀ g₀) : Prop :=
   ∀ (L : Type u) [CommRing L] [HopfAlgebra ℂ L]
-      (W : Type u) [AddCommGroup W] [Module ℂ W] (X : HCModule P W)
+      (W : Type u) [AddCommGroup W] [Module ℂ W] (X : HarishChandraAction P W)
       (D : CompactWeightData P) (Q : ProperThetaStableParabolic P L)
       (C : BottomLayerCartan D Q) (δ : CompactType A₀) (μ lambdaA : C.Weight),
       X.IsIrreducible → D.IsLowest X.compactAction δ → D.IsHighestWeight δ μ →
@@ -253,9 +253,9 @@ def ProperParabolicBottomLayerStatement (P : CartanPair A₀ g₀) : Prop :=
         ∃ Z : CorrespondingLeviDatum C X μ lambdaA,
           Z.HermiticityPreserved ∧ Z.HasBottomLayerSignatures ∧
           (∀ Z' : CorrespondingLeviDatum C X μ lambdaA, Nonempty (Z.inducing ≅ Z'.inducing)) ∧
-          ∀ Y : PairModule.{u} P.algebraicPair, Y.IsIrreducible →
-            SectionThree.IsPairSubquotient Y (Q.rightCohomologicalInduction Q.degree Z.inducing) →
-            δ.Occurs Y.coaction → Nonempty (X.toPairModule ≅ Y)
+          ∀ Y : GKModule.{u} P.pairCoordinates, Y.IsIrreducible →
+            GKModule.IsSubquotient Y (Q.rightCohomologicalInduction Q.degree Z.inducing) →
+            δ.Occurs Y.coaction → Nonempty (X.toGKModule ≅ Y)
 
 /-- The statement of Theorem 2.3 for the algebraic Cartan pairs of the
 paper. For a proper parabolic containing `𝔮ₐ`, the two irreducible

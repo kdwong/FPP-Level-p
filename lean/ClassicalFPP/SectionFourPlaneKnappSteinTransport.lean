@@ -1,3 +1,4 @@
+import SharedGK.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneInducedLieNaturality
 
 /-! Transport of the normalized plane Knapp--Stein relation under an
@@ -35,11 +36,11 @@ theorem planeKnappStein_conjugate
     (ψ : Matrix (Fin 2) (Fin 2) ℂ →ₗ⁅ℂ⁆ Module.End ℂ E)
     (hσ : ∀ X v, a (σ X v) = ψ X (a v))
     (m : ℕ)
-    (hρ : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+    (hρ : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       planeOriginalPlaneCompact.subtype
       (planeSignedFibreRepresentation ρ m)
       (σ.comp (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
-    (hτ : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+    (hτ : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       planeOriginalPlaneCompact.subtype
       (planeSignedFibreRepresentation τ m)
       (ψ.comp (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))

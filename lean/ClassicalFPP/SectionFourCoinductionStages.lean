@@ -4,18 +4,18 @@ noncomputable section
 
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {B g h k : Type u} [CommRing B] [Bialgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
   [LieRing k] [LieAlgebra ℂ k]
-  {P : AlgebraicPair B g} {Q : AlgebraicPair B h} {R : AlgebraicPair B k}
+  {P : PairCoordinates B g} {Q : PairCoordinates B h} {R : PairCoordinates B k}
 
 private theorem intertwinesRestriction_comp_sameCompact
     {j : h →ₗ⁅ℂ⁆ g} {l : k →ₗ⁅ℂ⁆ h}
-    {X : PairModule.{u} P} {Y : PairModule.{u} Q} {Z : PairModule.{u} R}
+    {X : GKModule.{u} P} {Y : GKModule.{u} Q} {Z : GKModule.{u} R}
     {f : X.V →ₗ[ℂ] Y.V} {a : Y.V →ₗ[ℂ] Z.V}
     (hf : IntertwinesRestriction j LinearMap.id X Y f)
     (ha : IntertwinesRestriction l LinearMap.id Y Z a) :
@@ -30,7 +30,7 @@ theorem IsCoinduced.stages
     (j : h →ₗ⁅ℂ⁆ g) (hj : j.comp Q.inclusion = P.inclusion)
     (ha : (j.toLinearMap.rTensor B).comp Q.adjoint.coact =
       P.adjoint.coact.comp j.toLinearMap) (l : k →ₗ⁅ℂ⁆ h)
-    {M : PairModule.{u} P} {N : PairModule.{u} Q} {Z : PairModule.{u} R}
+    {M : GKModule.{u} P} {N : GKModule.{u} Q} {Z : GKModule.{u} R}
     (hM : IsCoinduced j N M) (hN : IsCoinduced l Z N) :
     IsCoinduced (j.comp l) Z M := by
   obtain ⟨e, he, hU⟩ := hM
@@ -53,4 +53,4 @@ theorem IsCoinduced.stages
     have hGeb : e.comp G = b := ub _ ⟨hGe, hG.2⟩
     exact uF G ⟨hG.1, hGeb⟩
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

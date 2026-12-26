@@ -3,7 +3,7 @@ import ClassicalFPP.BernsteinAdjunction
 import ClassicalFPP.RegularCompletionRestriction
 
 noncomputable section
-open CategoryTheory ClassicalFPP.PairModule
+open CategoryTheory ClassicalFPP.GKModule
 open scoped TensorProduct
 
 namespace ClassicalFPP.PairHecke
@@ -17,11 +17,11 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C]
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  (Y : PairModule.{u} P)
+  (Y : GKModule.{u} P)
 
 local notation "ℋ" => algebra D hD hDfin P hP
 local notation "ℋ₀" => algebra S hS hSfin Q hQ
@@ -61,7 +61,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The natural map from ordinary restriction to completed restriction. -/
 def ordinaryRestrictionToCompleted : (OrdY) ⟶ (CompY) := by
   let f := ordinaryRestrictionToCompletedLinear D hD hDfin S hS hSfin r hP hQ Y
-  refine PairModule.ofMap f ((action_intertwines_iff S hS hSfin hQ f).mp ?_)
+  refine GKModule.ofMap f ((action_intertwines_iff S hS hSfin hQ f).mp ?_)
   intro k y
   apply completedRestrictionInclusion_injective D hD hDfin S hS hSfin r hP hQ Y
   exact (regularMap_restrictionAction D hD hDfin S hS hSfin r hP hQ Y k y).symm.trans
@@ -87,7 +87,7 @@ def ordinaryCompletedRestrictionIso (hY : HasCommonCompactUnit D hD hDfin hP Y) 
     apply completedRestrictionInclusion_injective D hD hDfin S hS hSfin r hP hQ Y
     exact hy
 
-variable {Y' : PairModule.{u} P}
+variable {Y' : GKModule.{u} P}
 
 /-- Ordinary regular vectors are natural under coefficient morphisms. -/
 theorem ordinaryRestrictionToCompleted_naturality (f : Y ⟶ Y') :
@@ -95,7 +95,7 @@ theorem ordinaryRestrictionToCompleted_naturality (f : Y ⟶ Y') :
         ordinaryRestrictionToCompleted D hD hDfin S hS hSfin r hP hQ Y' =
       ordinaryRestrictionToCompleted D hD hDfin S hS hSfin r hP hQ Y ≫
         (completedRestrictionFunctor D hD hDfin S hS hSfin r hP hQ).map f := by
-  apply PairModule.hom_ext
+  apply GKModule.hom_ext
   apply LinearMap.ext
   intro y
   apply completedRestrictionInclusion_injective D hD hDfin S hS hSfin r hP hQ Y'
@@ -108,12 +108,12 @@ theorem ordinaryRestrictionToCompleted_naturality (f : Y ⟶ Y') :
 
 /-- The two Bernstein reciprocity correspondences agree through the regular map. -/
 theorem bernsteinHomEquivOfCommonUnit_comp_regular
-    (hY : HasCommonCompactUnit D hD hDfin hP Y) (X : PairModule.{u} Q)
+    (hY : HasCommonCompactUnit D hD hDfin hP Y) (X : GKModule.{u} Q)
     (f : (bernsteinFunctor D hD hDfin S hS hSfin r hP hQ).obj X ⟶ Y) :
     bernsteinHomEquivOfCommonUnit D hD hDfin S hS hSfin r hP hQ Y hY X f ≫
         ordinaryRestrictionToCompleted D hD hDfin S hS hSfin r hP hQ Y =
       bernsteinCompletedHomEquiv D hD hDfin S hS hSfin r hP hQ X Y f := by
-  apply PairModule.hom_ext
+  apply GKModule.hom_ext
   apply LinearMap.ext
   intro x
   apply completedRestrictionInclusion_injective D hD hDfin S hS hSfin r hP hQ Y

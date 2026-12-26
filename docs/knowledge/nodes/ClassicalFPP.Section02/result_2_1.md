@@ -24,7 +24,7 @@ lean:
   modules:
   - ClassicalFPP.RationalFirstLevel
   declarations:
-  - ClassicalFPP.HCModule.firstNoncompactLevel
+  - ClassicalFPP.HarishChandraAction.firstNoncompactLevel
 verification:
   definition: accepted
   proof: not_applicable

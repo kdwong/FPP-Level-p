@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAUpperTriangularLogDifferential
+import ClassicalFPP.RetainedTypeAUpperTriangularLogDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRankOneAdjointRotation
 
 /-! The actual triangular tangent space for the real two-line factor,

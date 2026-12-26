@@ -2,7 +2,7 @@ import ClassicalFPP.CompactOppositeCoinvariantDual
 
 noncomputable section
 
-open CategoryTheory Langlands.RealCoveringGroups ClassicalFPP.PairModule ClassicalFPP.LieCochain
+open CategoryTheory Langlands.RealCoveringGroups ClassicalFPP.GKModule ClassicalFPP.LieCochain
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
@@ -17,11 +17,11 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
 
 local notation "OT" => Q.compactOppositeTypeCoefficient hC hB T
 local notation "QT" => Q.CompactOppositeNilradicalCoinvariants hC hB (OT)
-local notation "ρT" => LinearMap.comp (LieHom.toLinearMap (PairModule.action (OT)))
+local notation "ρT" => LinearMap.comp (LieHom.toLinearMap (GKModule.action (OT)))
   (LieHom.toLinearMap (LieSubalgebra.incl (Q.compactOppositeNilradical)))
 local notation "pT" => Submodule.mkQ (actionCoinvariantRelations (ρT))
 
@@ -49,4 +49,3 @@ theorem compactOppositeTypeCoinvariantDualEquiv_evaluation
   exact (congrArg (Module.Dual.eval ℂ T.V t) (hvalue.trans hident)).trans (by rfl)
 
 end ClassicalFPP.ProperThetaStableParabolic
-

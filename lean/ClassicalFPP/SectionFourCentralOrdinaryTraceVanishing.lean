@@ -62,7 +62,7 @@ trivial on the full compact stabilizer and with differential equal to
 half the trace of its positive nilradical. -/
 def centralOriginalOrdinaryNormalizedData_actual :
     OrdinaryInduction.NormalizedData
-      (originalSymplecticCartanPair n).algebraicPair
+      (originalSymplecticCartanPair n).pairCoordinates
       (centralOriginalOrdinaryLeviPair s hs hpos μ hμ hlen hform) :=
   centralOriginalOrdinaryNormalizedData s hs hpos μ hμ hlen hform
     (centralOriginalOrdinaryCompactTraceZero_actual s hs hpos μ hμ hlen hform)

@@ -4,15 +4,15 @@ import ClassicalFPP.PairTensorHomFunctor
 noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 universe u
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-  (X : PairModule.{u} P)
+  (X : GKModule.{u} P)
 
 local notation "Res" => restrictCompactFunctor r
 local notation "Γ" => zuckermanFunctor (Q := Q) hP r.coordinate.toCoalgHom.toLinearMap
@@ -35,7 +35,7 @@ def zuckermanRestrictedTensorHomIso : (L') ≅ (G₀) ⋙ (L) :=
 set_option maxHeartbeats 800000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The tensor projection commutes with the Zuckerman Hom isomorphism as a square of functors. -/
-theorem zuckermanTensorHomIso_square (Y : PairModule.{u} Q) :
+theorem zuckermanTensorHomIso_square (Y : GKModule.{u} Q) :
     (tensorRightHomIso hC X T).hom.app ((Γ).obj Y) ≫
         (F).map ((p).hom.app Y) ≫ (zuckermanHomIso r hP X).hom.app ((G₀).obj Y) =
       (zuckermanHomIso r hP (XT)).hom.app Y ≫ (zuckermanRestrictedTensorHomIso r hC hB T X).hom.app Y := by
@@ -50,4 +50,4 @@ theorem zuckermanTensorHomIso_square (Y : PairModule.{u} Q) :
   rw [tensorRightHomIso_hom_app, tensorRightHomIso_hom_app]
   exact zuckermanTensorDualIso_reciprocity r hC hB T hP X Y f
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

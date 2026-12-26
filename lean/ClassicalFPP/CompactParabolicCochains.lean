@@ -43,7 +43,7 @@ private abbrev compactRadicalInCompactLie : N →ₗ[ℂ] P.k :=
 
 local notation "i" => compactRadicalInCompactLie Q
 
-variable (Y : PairModule.{u} (Q.compactLieAtLeviGroup hC))
+variable (Y : GKModule.{u} (Q.compactLieAtLeviGroup hC))
 
 local notation "C" => relativePairCochains H MPair HPair hbr hadj hB hinc hder Y
 local notation "d" => relativePairCochainDifferential H MPair HPair hbr hadj hB hinc hder Y hfull

@@ -51,7 +51,7 @@ set_option maxHeartbeats 6500000 in
 /-- The compact Haar pairing and detecting tensor on the selected quotient. -/
 theorem moving_sign_planes_conclusion_of_selected_fibre
     (J : OrdinaryInduction.SRV.InductionGeometry (G) O T)
-    (hJ : (I₀).SameCompactRestrictions J) (Z : PairModule.{0} J.leviPair)
+    (hJ : (I₀).SameCompactRestrictions J) (Z : GKModule.{0} J.leviPair)
     (S : Finset L) (hS : S.card = j)
     (Z₀ : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ ↦ 2)
       (OrdinaryInduction.LinearLeviCoordinates.plane (Fib) (Pℓ) (coords))
@@ -59,7 +59,7 @@ theorem moving_sign_planes_conclusion_of_selected_fibre
     (ν : Module.Dual ℂ (G).splitSpace) (h : ℝ)
     (hreal : ∀ (X : (G).splitSpace) (X₀ : LieAlgebra.Symplectic.sp (Fin r) ℝ),
       X.val.val = (1 : ℂ) ⊗ₜ[ℝ] X₀ → (ν X).im = 0)
-    {Y : PairModule.{0} (P₀).algebraicPair}
+    {Y : GKModule.{0} (P₀).pairCoordinates}
     (δ τ : CompactType (compactSymplecticCoordinateAlgebra r))
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ
       (originalNativeCompactWeight r (fun i ↦ (η i : ℂ))))
@@ -86,8 +86,8 @@ theorem moving_sign_planes_conclusion_of_selected_fibre
       ∀ (E : ∀ t, (X 0).V ≃ₗ[ℂ] (X t).V),
         (∀ t, (E t).toLinearMap.rTensor C ∘ₗ (X 0).coact = (X t).coact ∘ₗ (E t).toLinearMap) →
         (∀ t u, ev t (E t u) = ev 0 u) →
-        ∀ (v : SignDeformationRay) u, E (v.val : ℂ) ((E 0).symm (PairModule.linearMap (D.inclusion v₀) u)) =
-          PairModule.linearMap (D.inclusion v) (E' v u)) :
+        ∀ (v : SignDeformationRay) u, E (v.val : ℂ) ((E 0).symm (GKModule.linearMap (D.inclusion v₀) u)) =
+          GKModule.linearMap (D.inclusion v) (E' v u)) :
       MovingSignRayConclusion
         (fun v ↦ centralSignOrdinaryRay hs hp η hη hlen hform J Z ν h v.val)
         (fun v ↦ centralSignOppositeOrdinaryRay hs hp η hη hlen hform J Z ν h v.val)
@@ -155,12 +155,12 @@ theorem moving_sign_planes_conclusion_of_selected_fibre
   let α := signPointRestriction ε (P₀).adjoint
   let μ := signPointRestriction ε δ.action
   let θ := signPointRestriction ε τ.action
-  have hspan' : I.parabolicData.parabolic.toSubmodule ⊔ (P₀).algebraicPair.inclusion.range.toSubmodule = ⊤ := by
+  have hspan' : I.parabolicData.parabolic.toSubmodule ⊔ (P₀).pairCoordinates.inclusion.range.toSubmodule = ⊤ := by
     change I.parabolicData.parabolic.toSubmodule ⊔ (P₀).inclusion.range.toSubmodule = ⊤
     rw [(P₀).range_eq_fixed]
     exact hspan
   have hζ : ζ = z.comp J.splitProjection := by
-    have hI (U : I.parabolicData.parabolic) (hU : U.val ∈ (P₀).algebraicPair.inclusion.range) :
+    have hI (U : I.parabolicData.parabolic) (hU : U.val ∈ (P₀).pairCoordinates.inclusion.range) :
         U ∈ I.parabolicData.parabolicPair.inclusion.range := by
       apply J.outer_tangent_intersection
       change U.val ∈ (P₀).inclusion.range at hU

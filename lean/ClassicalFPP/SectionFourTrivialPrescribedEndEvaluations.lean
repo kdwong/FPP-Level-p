@@ -19,8 +19,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 private def EndWallEvaluationIntertwines
     {B g T W : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup W] [Module ℂ W] {P : AlgebraicPair B g}
-    (V : PairModule P) (ev : V.V →ₗ[ℂ] W)
+    [AddCommGroup W] [Module ℂ W] {P : PairCoordinates B g}
+    (V : GKModule P) (ev : V.V →ₗ[ℂ] W)
     (j : T → g) (d : T → Module.End ℂ W) : Prop :=
   ∀ Y z, ev (V.action (j Y) z) = d Y (ev z)
 
@@ -94,7 +94,7 @@ theorem prescribedEndWall_relativeEvaluations
       (ComplementaryRootSignature.end (.inr (.inr q) : J)).Crosses
         (prescribedWallLabel e u) (prescribedWallLabel e z))
     (A : ℕ) (k : Fin R → ℕ) (hk : ∀ j, 0 < k j)
-    (H : PairModule (originalSymplecticCartanPair m).algebraicPair) :
+    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates) :
     let Z := lemma47SplitInducingCoefficient e d hd he A k hk H
     let coeff := Z.action.comp (endWall_residualFactorLie i₀ e d (prescribedEndResidualAxes m))
     ∃ h₀ : ∀ (side : Bool) (j : Fin (m + 1) ⊕ Fin (m + 1)), w y (σ side (endAxis j)) = 0,

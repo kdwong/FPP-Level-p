@@ -61,7 +61,7 @@ theorem coefficientMap_mul (f g : ℛ) (a : C) :
 
 section Enveloping
 
-variable {g : Type*} [LieRing g] [LieAlgebra ℂ g] (P : AlgebraicPair C g)
+variable {g : Type*} [LieRing g] [LieAlgebra ℂ g] (P : PairCoordinates C g)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "𝕌" => UniversalEnvelopingAlgebra ℂ g
@@ -157,4 +157,3 @@ theorem exists_right_localUnit (x : weakAlgebra D hD hfin P hP) :
 end Enveloping
 
 end ClassicalFPP.PairHecke
-

@@ -32,16 +32,16 @@ The tangent equality is the differential of the pointwise commutation
 on that subgroup. -/
 structure FixedInducingCompact
     {A B h : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing h] [LieAlgebra ℂ h] {K : AlgebraicPair A h} {K' : AlgebraicPair B h}
-    (r : AlgebraicPair.CompactRestriction K K') (e : h ≃ₗ⁅ℂ⁆ h) : Prop where
+    [LieRing h] [LieAlgebra ℂ h] {K : PairCoordinates A h} {K' : PairCoordinates B h}
+    (r : PairCoordinates.CompactRestriction K K') (e : h ≃ₗ⁅ℂ⁆ h) : Prop where
   inclusion : ∀ t, e (K'.inclusion t) = K'.inclusion t
   adjoint : (e.toLinearEquiv.toLinearMap.rTensor B).comp K'.adjoint.coact =
     K'.adjoint.coact.comp e.toLinearEquiv.toLinearMap
 
 theorem fixedInducingCompact_of_point
     {A B h : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing h] [LieAlgebra ℂ h] {K : AlgebraicPair A h} {K' : AlgebraicPair B h}
-    (r : AlgebraicPair.CompactRestriction K K') (e : h ≃ₗ⁅ℂ⁆ h)
+    [LieRing h] [LieAlgebra ℂ h] {K : PairCoordinates A h} {K' : PairCoordinates B h}
+    (r : PairCoordinates.CompactRestriction K K') (e : h ≃ₗ⁅ℂ⁆ h)
     (k : WithConv (A →ₐ[ℂ] ℂ)) (hB : AlgebraicPointsSeparate B)
     (he : ∀ x, e x = atPoint k.ofConv K.adjoint x)
     (hinc : ∀ t, e (K'.inclusion t) = K'.inclusion t)
@@ -118,7 +118,7 @@ theorem outerChange_val (x : d₁) :
 theorem innerChange_val (x : p₁) :
     F.inFineLevi.symm (x : Q.l) = (F.innerChange x : Q.l) := rfl
 
-def outerNormalized : NormalizedData P.algebraicPair J.leviPair :=
+def outerNormalized : NormalizedData P.pairCoordinates J.leviPair :=
   (outer).conjugateParabolicWithLevi d₁ F.outerChange F.ambient F.inOrdinaryLevi
     F.outerChange_val F.outer_compact.inclusion F.outer_compact.adjoint F.levi_inclusion F.levi_adjoint
 
@@ -322,11 +322,11 @@ theorem fineWeight_invariant
 
 set_option maxHeartbeats 1600000 in
 private theorem ordinaryIso
-    (Z : PairModule.{u} J.leviPair) (ν : Module.Dual ℂ G.splitSpace)
+    (Z : GKModule.{u} J.leviPair) (ν : Module.Dual ℂ G.splitSpace)
     (k : WithConv ((ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ))
     (hk : Commute (toConv ((Algebra.ofId ℂ O).comp k.ofConv))
       (toConv (outer).parabolicData.compact.coordinate.toAlgHom))
-    (ha : ∀ x : d₁, atPoint k.ofConv P.algebraicPair.adjoint (x : g) = (F.outerChange x : g))
+    (ha : ∀ x : d₁, atPoint k.ofConv P.pairCoordinates.adjoint (x : g) = (F.outerChange x : g))
     (U : Z.V ≃ₗ[ℂ] Z.V)
     (hUZ : Z.coact.comp U.toLinearMap = (U.toLinearMap.rTensor O).comp Z.coact)
     (hUL : ∀ x z, U (Z.action x z) = Z.action (F.inOrdinaryLevi x) (U z)) :
@@ -341,7 +341,7 @@ private theorem ordinaryIso
 
 set_option maxHeartbeats 1600000 in
 private theorem innerPrincipalIso
-    (γ : PairModule.{u} J.cartanPair) (ν : Module.Dual ℂ G.splitSpace)
+    (γ : GKModule.{u} J.cartanPair) (ν : Module.Dual ℂ G.splitSpace)
     (k : WithConv (B →ₐ[ℂ] ℂ))
     (hk : Commute (toConv ((Algebra.ofId ℂ T).comp k.ofConv))
       (toConv (inner).parabolicData.compact.coordinate.toAlgHom))
@@ -365,30 +365,30 @@ private theorem innerPrincipalIso
   exact ⟨E⟩
 
 private theorem quotientAlongIso {A m : Type u} [CommRing A] [Bialgebra ℂ A]
-    [LieRing m] [LieAlgebra ℂ m] {K : AlgebraicPair A m}
-    {M N V : PairModule.{u} K} (e : M ≅ N) (q : M ⟶ V)
-    (hq : Function.Surjective (PairModule.linearMap q)) :
-    e.hom ≫ (e.inv ≫ q) = q ∧ Function.Surjective (PairModule.linearMap (e.inv ≫ q)) := by
+    [LieRing m] [LieAlgebra ℂ m] {K : PairCoordinates A m}
+    {M N V : GKModule.{u} K} (e : M ≅ N) (q : M ⟶ V)
+    (hq : Function.Surjective (GKModule.linearMap q)) :
+    e.hom ≫ (e.inv ≫ q) = q ∧ Function.Surjective (GKModule.linearMap (e.inv ≫ q)) := by
   refine ⟨by simp, ?_⟩
-  have he : Function.Surjective (PairModule.linearMap e.inv) := fun x ↦
-    ⟨PairModule.linearMap e.hom x, LinearMap.congr_fun (congrArg PairModule.linearMap e.hom_inv_id) x⟩
+  have he : Function.Surjective (GKModule.linearMap e.inv) := fun x ↦
+    ⟨GKModule.linearMap e.hom x, LinearMap.congr_fun (congrArg GKModule.linearMap e.hom_inv_id) x⟩
   exact hq.comp he
 
 /-- Both prescribed quotient maps transport through the normalized
 induction isomorphisms for the same parameter. The identifications
 commute with the two original quotient maps. -/
 theorem transportPrescribedQuotients
-    (Z : PairModule.{u} J.leviPair) (γ : PairModule.{u} J.cartanPair)
+    (Z : GKModule.{u} J.leviPair) (γ : GKModule.{u} J.cartanPair)
     (ν : Module.Dual ℂ G.splitSpace)
-    {X : PairModule.{u} P.algebraicPair} {Y : PairModule.{u} Q.leviPair}
-    (q₀ : J.data.ordinaryFrom Z ν ⟶ X) (h₀ : Function.Surjective (PairModule.linearMap q₀))
-    (q₁ : J.data.innerPrincipal γ ν ⟶ Y) (h₁ : Function.Surjective (PairModule.linearMap q₁))
+    {X : GKModule.{u} P.pairCoordinates} {Y : GKModule.{u} Q.leviPair}
+    (q₀ : J.data.ordinaryFrom Z ν ⟶ X) (h₀ : Function.Surjective (GKModule.linearMap q₀))
+    (q₁ : J.data.innerPrincipal γ ν ⟶ Y) (h₁ : Function.Surjective (GKModule.linearMap q₁))
     (k₀ : WithConv ((ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ)) (k₁ : WithConv (B →ₐ[ℂ] ℂ))
     (hk₀ : Commute (toConv ((Algebra.ofId ℂ O).comp k₀.ofConv))
       (toConv (outer).parabolicData.compact.coordinate.toAlgHom))
     (hk₁ : Commute (toConv ((Algebra.ofId ℂ T).comp k₁.ofConv))
       (toConv (inner).parabolicData.compact.coordinate.toAlgHom))
-    (ha₀ : ∀ x : d₁, atPoint k₀.ofConv P.algebraicPair.adjoint (x : g) = (F.outerChange x : g))
+    (ha₀ : ∀ x : d₁, atPoint k₀.ofConv P.pairCoordinates.adjoint (x : g) = (F.outerChange x : g))
     (ha₁ : ∀ x : p₁, atPoint k₁.ofConv Q.leviPair.adjoint (x : Q.l) = (F.innerChange x : Q.l))
     (U : Z.V ≃ₗ[ℂ] Z.V)
     (hUZ : Z.coact.comp U.toLinearMap = (U.toLinearMap.rTensor O).comp Z.coact)
@@ -400,8 +400,8 @@ theorem transportPrescribedQuotients
       (Q₀ : F.geometry.data.ordinaryFrom Z (F.parameter ν) ⟶ X)
       (Q₁ : F.geometry.data.innerPrincipal γ (F.parameter ν) ⟶ Y),
       E₀.hom ≫ Q₀ = q₀ ∧ E₁.hom ≫ Q₁ = q₁ ∧
-        Function.Surjective (PairModule.linearMap Q₀) ∧
-        Function.Surjective (PairModule.linearMap Q₁) := by
+        Function.Surjective (GKModule.linearMap Q₀) ∧
+        Function.Surjective (GKModule.linearMap Q₁) := by
   obtain ⟨E₀⟩ := F.ordinaryIso Z ν k₀ hk₀ ha₀ U hUZ hUL
   obtain ⟨E₁⟩ := F.innerPrincipalIso γ ν k₁ hk₁ ha₁ hγ hγweight
   obtain ⟨hc₀, hs₀⟩ := quotientAlongIso E₀ q₀ h₀

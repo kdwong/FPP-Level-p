@@ -23,12 +23,12 @@ private local instance (n : ℕ) :
 
 section TransportSigns
 
-section AlgebraicPair
+section PairCoordinates
 
 variable {D g : Type} [CommRing D] [HopfAlgebra ℝ D] [LieRing g] [LieAlgebra ℂ g]
-  (P : AlgebraicPair (ℂ ⊗[ℝ] D) g) (γ : PairConjugation P)
+  (P : PairCoordinates (ℂ ⊗[ℝ] D) g) (γ : PairConjugation P)
 
-private abbrev pairResidualSigns (Y : PairModule.{0} P) (δ τ : CompactType D) : Prop :=
+private abbrev pairResidualSigns (Y : GKModule.{0} P) (δ τ : CompactType D) : Prop :=
   ∃ F : Y.InvariantHermitianForm γ, F.toForm.Nondegenerate ∧
     (∃ u : δ.isotypic Y.coaction, 0 < (F.toForm u u).re) ∧
     ∃ v : τ.isotypic Y.coaction, (F.toForm v v).re < 0
@@ -42,7 +42,7 @@ private theorem pairResidualSigns_transport_iff
       j (atPoint k P.adjoint z) = atPoint (k.comp φ.toBialgHom.toAlgHom) P.adjoint (j z))
     (hκ : ∀ z, j (γ.lie z) = γ.lie (j z))
     (hφ : ∀ x, φ (γ.coordinate.equiv x) = γ.coordinate.equiv (φ x))
-    (hD : AlgebraicPointsSeparate (ℂ ⊗[ℝ] D)) (Y : PairModule.{0} P) (δ τ : CompactType D) :
+    (hD : AlgebraicPointsSeparate (ℂ ⊗[ℝ] D)) (Y : GKModule.{0} P) (δ τ : CompactType D) :
     pairResidualSigns P γ Y δ τ ↔ pairResidualSigns P γ
       (pairCoordinateTransport P P φ.toBialgHom j.toLieHom hinc hadj hD Y)
       (corestrictCompactType φ.toBialgHom.toCoalgHom φ.injective δ)
@@ -106,11 +106,11 @@ private theorem pairResidualSigns_transport_iff
       exact v.property
     exact ⟨F, hG, ⟨⟨u.val, hu₁⟩, hu⟩, ⟨v.val, hv₁⟩, hv⟩
 
-end AlgebraicPair
+end PairCoordinates
 
 variable {t : ℕ}
 local notation "A" => (ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra t)
-local notation "P" => (originalSymplecticCartanPair t).algebraicPair
+local notation "P" => (originalSymplecticCartanPair t).pairCoordinates
 local notation "Γ" => originalSymplecticPairConjugation t
 
 /-- Transport both signs of a central quotient by the same real
@@ -126,7 +126,7 @@ theorem MovingSignResidualSigns.of_pairCoordinateTransport
       j (atPoint k (P).adjoint z) = atPoint (k.comp φ.toAlgEquiv.toAlgHom) (P).adjoint (j z))
     (hκ : ∀ z, j ((Γ).lie z) = (Γ).lie (j z))
     (hφ : ∀ x, φ ((Γ).coordinate.equiv x) = (Γ).coordinate.equiv (φ x))
-    {Y : PairModule.{0} P} {δ τ : CompactType (compactSymplecticCoordinateAlgebra t)}
+    {Y : GKModule.{0} P} {δ τ : CompactType (compactSymplecticCoordinateAlgebra t)}
     (h : MovingSignResidualSigns Y δ τ) :
     MovingSignResidualSigns
       (pairCoordinateTransport P P φ.toBialgHom j.toLieHom hinc hadj
@@ -140,7 +140,7 @@ theorem MovingSignResidualSigns.of_pairCoordinateTransport
 types of the original quotient. The vector space and the diagonal
 values of the invariant form are identical. -/
 theorem centralDual_reflectedSigns
-    {Y : PairModule.{0} P} {δ τ : CompactType (compactSymplecticCoordinateAlgebra t)}
+    {Y : GKModule.{0} P} {δ τ : CompactType (compactSymplecticCoordinateAlgebra t)}
     (h : MovingSignResidualSigns ((centralDualFunctor t).obj Y)
       (centralDualCompactType δ) (centralDualCompactType τ)) :
     MovingSignResidualSigns Y δ τ :=
@@ -257,7 +257,7 @@ local notation "ε₀" => compactLeviRealPointHom r d₀
 local notation "hεₑ" => compactLeviRealPointHom_separating k dₑ
 local notation "hε₀" => compactLeviRealPointHom_separating r d₀
 
-variable {V : Type} [AddCommGroup V] [Module ℂ V] {X : HCModule (originalSymplecticCartanPair (m + 1)) V}
+variable {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (originalSymplecticCartanPair (m + 1)) V}
   (δa : CompactType (compactSymplecticCoordinateAlgebra (m + 1))) (hX : X.IsIrreducible)
   (hδa : (originalNativeCompactWeightData (m + 1)).IsLowest X.compactAction δa)
   (hμa : (originalNativeCompactWeightData (m + 1)).IsHighestWeight δa
@@ -268,7 +268,7 @@ local notation "I" => centralContentBottomLayerInput n μ hμ hc X δa hX hδa h
 local notation "Z" => (I).selectedLevi h23
 variable (S : CentralContentSelectedFactors μ hμ hc
   ((centralContentBottomLayerInput (m + 1) μ hμ hc X δa hX hδa hμa).selectedLevi h23))
-local notation "Y" => zeroGradeHCModule d₀ h₀ S.W S.W_harishChandra
+local notation "Y" => zeroGradeHarishChandraAction d₀ h₀ S.W S.W_harishChandra
 local notation "θ₀" => (⟨(Z).lowestType.dim, (Z).lowestType.action, (Z).lowestType.simple⟩ :
   CompactType (compactLeviCoordinateAlgebra n c))
 
@@ -327,7 +327,7 @@ theorem centralCutLowestProduct_exists : Nonempty (L) := by
     τ σ hτ hσ v w hv hw
   refine ⟨⟨τ, σ, hprod, hτ, ⟨v, hv⟩, ?_, ?_⟩⟩
   · exact Eq.mpr (congrArg (fun d ↦ (D₀).IsLowest d (zeroGradeCompactType d₀ h₀ σ))
-      (zeroGradeHCModule_compactAction d₀ h₀ S.W S.W_harishChandra)) hlow
+      (zeroGradeHarishChandraAction_compactAction d₀ h₀ S.W S.W_harishChandra)) hlow
   · have hrow : originalNativeCompactWeightCoordinates n (Z).lowestWeight ∘ (a).symm ∘ Sum.inr =
         fun i : Fin r ↦ (centralContentFactorWeight μ i : ℂ) :=
       funext (centralCut_restrict_weight μ hμ (originalNativeCompactWeightCoordinates n (Z).lowestWeight)
@@ -452,7 +452,7 @@ private theorem centralCut_residual_descend {R R' g h K : Type}
     [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
     [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K]
     [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
-    (P₁ : AlgebraicPair (ℂ ⊗[ℝ] R) g) (P₂ : AlgebraicPair (ℂ ⊗[ℝ] R') h)
+    (P₁ : PairCoordinates (ℂ ⊗[ℝ] R) g) (P₂ : PairCoordinates (ℂ ⊗[ℝ] R') h)
     (e : (ℂ ⊗[ℝ] R) ≃ₐc[ℂ] (ℂ ⊗[ℝ] R')) (j : h ≃ₗ⁅ℂ⁆ g)
     (Γ₁ : PairConjugation P₁) (Γ₂ : PairConjugation P₂)
     (hi : ∀ z, j (P₂.inclusion z) = P₁.inclusion (coordinateTangentMap e.toBialgHom z))
@@ -463,7 +463,7 @@ private theorem centralCut_residual_descend {R R' g h K : Type}
     (hε : SeparatingPointFamily fun l ↦ (ε l).ofConv)
     (hfix : ∀ l, Γ₁.coordinate.point (ε l) = ε l)
     (hcont : ∀ x, Continuous fun l ↦ (ε l).ofConv x)
-    (W : PairModule.{0} P₁) (hW : W.IsIrreducible) (hHC : W.IsHarishChandra)
+    (W : GKModule.{0} P₁) (hW : W.IsIrreducible) (hHC : W.IsHarishChandra)
     (HW : W.InvariantHermitianForm Γ₁) (hHW : HW.toForm ≠ 0)
     (δ : CompactType R) (τ : CompactType R')
     (hdesc : ∀ G, HasDescendedForm P₁ P₂ e j Γ₁ Γ₂ hi ha hsep W G)
@@ -478,13 +478,13 @@ private theorem centralCut_residual_descend {R R' g h K : Type}
     HW.toForm G.toForm δ τ ?_ hp hn
   intro hG
   obtain ⟨G₁, hG₁⟩ := hdesc G
-  obtain ⟨b, hb, heq⟩ := PairModule.InvariantHermitianForm.pair_exists_nonzero_real_scalar
-    ε hε hfix G₁ HW hcont hW hHC.2 (fun hz ↦ hG (hG₁.symm.trans hz)) hHW
+  obtain ⟨b, hb, heq⟩ := GKModule.InvariantHermitianForm.pair_exists_nonzero_real_scalar
+    ε hε hfix G₁ HW hcont hW (W.admissible hHC) (fun hz ↦ hG (hG₁.symm.trans hz)) hHW
   exact ⟨b, hb, heq.trans (congrArg (fun J ↦ (b : ℂ) • J) hG₁)⟩
 
 set_option maxHeartbeats 750000 in
 private theorem centralCut_residual_signs {t : ℕ} (d : Fin t → ℝ) (hd : d = 0)
-    (W : PairModule.{0} (originalGradedLeviPair t d))
+    (W : GKModule.{0} (originalGradedLeviPair t d))
     (hW : W.IsIrreducible) (hHC : W.IsHarishChandra)
     (HW : W.InvariantHermitianForm (originalGradedLeviPairConjugation t d))
     (hHW : HW.toForm ≠ 0) (δ : CompactType (compactLeviCoordinateAlgebra t d))
@@ -496,7 +496,7 @@ private theorem centralCut_residual_signs {t : ℕ} (d : Fin t → ℝ) (hd : d 
       (HW.toForm u u).re * (HW.toForm v v).re < 0 :=
   centralCut_residual_descend (R := compactLeviCoordinateAlgebra t d)
     (R' := compactSymplecticCoordinateAlgebra t)
-    (originalGradedLeviPair t d) (originalSymplecticCartanPair t).algebraicPair
+    (originalGradedLeviPair t d) (originalSymplecticCartanPair t).pairCoordinates
     (zeroGradeCoordinateEquiv d hd) (zeroGradeLieEquiv d hd)
     (originalGradedLeviPairConjugation t d) (originalSymplecticPairConjugation t)
     (zeroGradePair_inclusion d hd) (zeroGradePair_adjoint d hd)
@@ -518,10 +518,10 @@ private theorem centralCut_tensor_signs {R R₁ R₂ g g₁ g₂ K₁ K₂ : Typ
     [LieRing g] [LieAlgebra ℂ g] [LieRing g₁] [LieAlgebra ℂ g₁] [LieRing g₂] [LieAlgebra ℂ g₂]
     [Group K₁] [TopologicalSpace K₁] [IsTopologicalGroup K₁] [T2Space K₁]
     [CompactSpace K₁] [MeasurableSpace K₁] [BorelSpace K₁] [Group K₂]
-    {P' : AlgebraicPair (ℂ ⊗[ℝ] R) g}
-    {P₁ : AlgebraicPair (ℂ ⊗[ℝ] R₁) g₁} {P₂ : AlgebraicPair (ℂ ⊗[ℝ] R₂) g₂}
+    {P' : PairCoordinates (ℂ ⊗[ℝ] R) g}
+    {P₁ : PairCoordinates (ℂ ⊗[ℝ] R₁) g₁} {P₂ : PairCoordinates (ℂ ⊗[ℝ] R₂) g₂}
     {γ : PairConjugation P'} {γ₁ : PairConjugation P₁} {γ₂ : PairConjugation P₂}
-    {j : g₁ × g₂ →ₗ⁅ℂ⁆ g} {M : PairModule.{0} P'}
+    {j : g₁ × g₂ →ₗ⁅ℂ⁆ g} {M : GKModule.{0} P'}
     (e : (ℂ ⊗[ℝ] R) ≃ₐc[ℂ] (ℂ ⊗[ℝ] (R₁ ⊗[ℝ] R₂)))
     (F : HermitianLeviTensorFactors P' P₁ P₂ γ γ₁ γ₂ e.toBialgHom.toCoalgHom j M)
     (ε₁ : K₁ →* WithConv ((ℂ ⊗[ℝ] R₁) →ₐ[ℂ] ℂ))
@@ -542,7 +542,7 @@ private theorem centralCut_tensor_signs {R R₁ R₂ g g₁ g₂ K₁ K₂ : Typ
       ∃ u : θ.isotypic M.coaction, ∃ v : (productLeviCompactType e π).isotypic M.coaction,
         (F.b.toForm u u).re * (F.b.toForm v v).re < 0 := by
   obtain ⟨u, hu, v, hv, hop⟩ := hs
-  obtain ⟨w, hw, hw₀⟩ := PairModule.InvariantHermitianForm.pair_occurring_type_has_nonisotropic_vector
+  obtain ⟨w, hw, hw₀⟩ := GKModule.InvariantHermitianForm.pair_occurring_type_has_nonisotropic_vector
     ε₁ hε₁ hfix F.HY hcont F.Y_irreducible F.HY_ne_zero δ hδ
   have him : (F.HY.toForm w w).im = 0 := Complex.conj_eq_iff_im.mp (F.HY.hermitian.eq w w)
   have hre : (F.HY.toForm w w).re ≠ 0 := fun h ↦ hw₀ (Complex.ext h him)
@@ -585,7 +585,7 @@ theorem moving_sign_first_level_of_actual_central_factor
     (τ : CompactType (compactSymplecticCoordinateAlgebra r))
     (hτ : (D₀).IsHighestWeight τ (ω₀ (fun i ↦ (centralContentFactorWeight μ i : ℂ) +
       (Classical.choose hA ((a).symm (.inr i)) : ℂ) - (μ ((a).symm (.inr i)) : ℂ))))
-    (hres : MovingSignResidualSigns (Y).toPairModule (zeroGradeCompactType d₀ h₀ L₀.central) τ) :
+    (hres : MovingSignResidualSigns (Y).toGKModule (zeroGradeCompactType d₀ h₀ L₀.central) τ) :
     SignAmbientTypeOccurs X μ hA ∧ IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
   let ν := Classical.choose hA
   let Δ := Sub.sub (α := (C).Weight) (ω (fun i ↦ (ν i : ℂ))) (I).weight

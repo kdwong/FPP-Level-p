@@ -7,7 +7,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
-open CategoryTheory ClassicalFPP.RationalComodule ClassicalFPP.PairModule
+open CategoryTheory ClassicalFPP.RationalComodule ClassicalFPP.GKModule
 open scoped ComplexConjugate
 
 namespace ClassicalFPP.LieCochain
@@ -18,7 +18,7 @@ attribute [local irreducible] relativeTensorHermitianCochainIso
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp H.incl.toLinearMap)
@@ -28,7 +28,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       TauCeti.Comodule.coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
   (hQ : Function.Surjective Q.inclusion) (γ : PairConjugation P)
-  (T X : PairModule.{u} P)
+  (T X : GKModule.{u} P)
 
 local notation "K" => relativePairComplex H P Q hP hi hB hinc hder
 local notation "KT" => Functor.obj (Functor.mapHomologicalComplex
@@ -85,4 +85,3 @@ theorem relativeTensorHermitianCochainIso_homology_swap (n : ℕ)
   exact congrArg (fun f ↦ f η) (HomologicalComplex.homologyMapIso (τ) n).hom_inv_id
 
 end ClassicalFPP.LieCochain
-

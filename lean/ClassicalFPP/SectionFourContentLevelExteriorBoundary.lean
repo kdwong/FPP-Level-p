@@ -129,7 +129,7 @@ variable (d : UnitaryBlockDatum
   (hd : d.IsValid) (hweight : contentLocalTwistedWeight
     (contentChainGrading (signedContent μ) ∘ signedContent μ) a μ = d.lowestWeight)
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g}
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g}
   (U : UnitarySignatureContext P
     (contentLevelIndexSet (contentChainGrading (signedContent μ) ∘ signedContent μ) a).card
     (contentLevelIndexSet (contentChainGrading (signedContent μ) ∘ signedContent μ) (-a)).card)
@@ -182,4 +182,3 @@ theorem contentChain_no_reaching_of_prescribed_exterior
     exact hno .plus i j (unitary_plus_outer_rows_of_content_chain μ hμ a ha i j hfree hdom) hw
 end Exterior
 end ClassicalFPP.SectionFour
-

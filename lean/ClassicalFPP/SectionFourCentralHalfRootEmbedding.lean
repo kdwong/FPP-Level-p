@@ -1,4 +1,4 @@
-import ClassicalFPP.SectionFourCentralHalfRootPairModule
+import ClassicalFPP.SectionFourCentralHalfRootGKModule
 import ClassicalFPP.ExternalDiscreteSeriesInduction
 
 /-! The literal embedding of the selected root-space module in the original Lie algebra. -/
@@ -33,7 +33,7 @@ private local instance : (G).cartan.IsCartanSubalgebra := (G).isCartan
 
 /-- Inclusion of the selected root-space module in the original complex Lie algebra. -/
 abbrev centralOriginalHalfRootEmbedding :
-    (centralOriginalHalfRootPairModule s hs hpos μ hμ hlen hform).V →ₗ[ℂ] g :=
+    (centralOriginalHalfRootGKModule s hs hpos μ hμ hlen hform).V →ₗ[ℂ] g :=
   (S).inclusion
 
 local notation "E" => centralOriginalHalfRootEmbedding s hs hpos μ hμ hlen hform
@@ -55,11 +55,11 @@ theorem centralOriginalHalfRootEmbedding_range :
 
 theorem centralOriginalHalfRootEmbedding_action
     (H : (G).cartan)
-    (v : (centralOriginalHalfRootPairModule s hs hpos μ hμ hlen hform).V) :
-    E ((centralOriginalHalfRootPairModule s hs hpos μ hμ hlen hform).action H v) =
+    (v : (centralOriginalHalfRootGKModule s hs hpos μ hμ hlen hform).V) :
+    E ((centralOriginalHalfRootGKModule s hs hpos μ hμ hlen hform).action H v) =
       ⁅(1 / 2 : ℂ) • (H.val + ((G).thetaCartan H).val), E v⁆ := by
   have h := (S).inclusion_intertwines.1 H v
-  change E ((centralOriginalHalfRootPairModule s hs hpos μ hμ hlen hform).action H v) =
+  change E ((centralOriginalHalfRootGKModule s hs hpos μ hμ hlen hform).action H v) =
     ⁅centralOriginalCompactAverageLie s hs hpos μ hμ hlen hform H, E v⁆ at h
   rw [centralOriginalCompactAverageLie_apply] at h
   exact h
@@ -68,10 +68,10 @@ theorem centralOriginalHalfRootEmbedding_action
 original compact adjoint action to the entire common stabilizer. -/
 theorem centralOriginalHalfRootEmbedding_coaction :
     ((E).rTensor B).comp
-        (centralOriginalHalfRootPairModule s hs hpos μ hμ hlen hform).coact =
+        (centralOriginalHalfRootGKModule s hs hpos μ hμ hlen hform).coact =
       (corestrictRationalComodule
         (centralOriginalInductionGeometry s hs hpos μ hμ hlen hform).cartanRestriction.toCoalgHom
-        (originalSymplecticCartanPair n).algebraicPair.adjoint).coact.comp (E) := by
+        (originalSymplecticCartanPair n).pairCoordinates.adjoint).coact.comp (E) := by
   have hc :
       (centralOriginalInductionGeometry s hs hpos μ hμ hlen hform).cartanRestriction =
         centralOriginalCommonComplexRestriction s hs μ := by
@@ -82,9 +82,9 @@ theorem centralOriginalHalfRootEmbedding_coaction :
   have he := (S).inclusion_intertwines.2
   change (corestrictRationalComodule
     (centralOriginalCommonComplexRestriction s hs μ).toCoalgHom
-    (originalSymplecticCartanPair n).algebraicPair.adjoint).coact.comp (E) =
+    (originalSymplecticCartanPair n).pairCoordinates.adjoint).coact.comp (E) =
       ((E).rTensor B).comp
-        (centralOriginalHalfRootPairModule s hs hpos μ hμ hlen hform).coact at he
+        (centralOriginalHalfRootGKModule s hs hpos μ hμ hlen hform).coact at he
   exact he.symm
 
 end ClassicalFPP.SectionFour

@@ -44,7 +44,7 @@ local notation "α" => originalNativeCompactWeight (n + 1) (fun i ↦ (signedCon
 local notation "b" => originalNativeFullWeightBasis (n + 1)
 
 variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair (n + 1)) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
   (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
   (hX : X.IsIrreducible)
   (hlow : (originalNativeCompactWeightData (n + 1)).IsLowest X.compactAction δ)

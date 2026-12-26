@@ -1,72 +1,25 @@
 import ClassicalFPP.PairSubquotients
 import ClassicalFPP.CompactMultiplicity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.EnvelopingNoetherian
+import LanglandsLean.RepresentationTheory.HarishChandra.Noetherian
 import TauCeti.Algebra.Lie.UniversalEnveloping.Module
 
 noncomputable section
 
 open scoped TensorProduct
 
-namespace ClassicalFPP.RationalComodule
-
-universe u
-
-/-- An algebraic group is linearly reductive if surjections between its
-finite-dimensional rational representations admit rational sections. -/
-def IsLinearlyReductive (A : Type*) [CommRing A] [Bialgebra ℂ A] : Prop :=
-  ∀ (V W : Type u) [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
-    [TauCeti.Comodule ℂ A V] [TauCeti.Comodule ℂ A W] [FiniteDimensional ℂ V]
-    (q : TauCeti.Comodule.Hom ℂ A V W), Function.Surjective q →
-      ∃ s : TauCeti.Comodule.Hom ℂ A W V, ∀ w, q (s w) = w
-
-variable {A U : Type*} {V W : Type u} [CommRing A] [Bialgebra ℂ A]
-  [AddCommGroup U] [Module ℂ U] [AddCommGroup V] [Module ℂ V]
-  [AddCommGroup W] [Module ℂ W]
-  [TauCeti.Comodule ℂ A U] [TauCeti.Comodule ℂ A V] [TauCeti.Comodule ℂ A W]
-
-local notation "Hom" => TauCeti.Comodule.Hom ℂ A
-
-/-- Postcomposition as a linear map of rational multiplicity spaces. -/
-def postcompose (q : Hom V W) : Hom U V →ₗ[ℂ] Hom U W where
-  toFun f := q.comp f
-  map_add' f g := TauCeti.Comodule.Hom.comp_add q f g
-  map_smul' c f := TauCeti.Comodule.Hom.comp_smul c q f
-
-theorem postcompose_injective (q : Hom V W) (hq : Function.Injective q) :
-    Function.Injective (postcompose (U := U) q) := by
-  intro f g h
-  exact TauCeti.Comodule.Hom.ext fun u ↦ hq (DFunLike.congr_fun h u)
-
-theorem postcompose_surjective [FiniteDimensional ℂ U] (hA : IsLinearlyReductive.{u} A)
-    (q : Hom V W) (hq : Function.Surjective q) :
-    Function.Surjective (postcompose (U := U) q) := by
-  apply postcomp_surjective_of_finite_splittings q hq
-  intro S hS
-  let p := q.comp S.subtype
-  let p' := p.codRestrict p.range p.mem_range_self
-  let _ : Module.Finite ℂ S := hS
-  have hp' : Function.Surjective p' := by
-    intro x
-    obtain ⟨v, hv⟩ := TauCeti.Comodule.Hom.mem_range.mp x.property
-    exact ⟨v, Subtype.ext hv⟩
-  obtain ⟨s, hs⟩ := hA _ _ p' hp'
-  exact ⟨s, fun x ↦ congrArg Subtype.val (hs x)⟩
-
-end ClassicalFPP.RationalComodule
-
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 variable {A g : Type*} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair A g}
+  {P : PairCoordinates A g}
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ g
 
-abbrev envelopingModule (X : PairModule P) : Module U X.V :=
+abbrev envelopingModule (X : GKModule P) : Module U X.V :=
   Module.compHom X.V (UniversalEnvelopingAlgebra.lift ℂ X.action).toRingHom
 
-private theorem envelopingTower (X : PairModule P) :
+private theorem envelopingTower (X : GKModule P) :
     letI := X.envelopingModule
     IsScalarTower ℂ U X.V := by
   let _ := X.envelopingModule
@@ -77,8 +30,8 @@ private theorem envelopingTower (X : PairModule P) :
   rw [map_smul]
   rfl
 
-/-- A morphism of pair modules commutes with the enveloping-algebra action. -/
-def envelopingLinearMap {X Y : PairModule P} {f : X.V →ₗ[ℂ] Y.V} (hf : X.Intertwines Y f) :
+/-- A morphism of joint modules commutes with the enveloping-algebra action. -/
+def envelopingLinearMap {X Y : GKModule P} {f : X.V →ₗ[ℂ] Y.V} (hf : X.Intertwines Y f) :
     letI := X.envelopingModule
     letI := Y.envelopingModule
     X.V →ₗ[U] Y.V := by
@@ -97,7 +50,7 @@ def envelopingLinearMap {X Y : PairModule P} {f : X.V →ₗ[ℂ] Y.V} (hf : X.I
 
 namespace StableSubmodule
 
-variable {X : PairModule P} (S : X.StableSubmodule)
+variable {X : GKModule P} (S : X.StableSubmodule)
 
 theorem exact_inclusion_projection : Function.Exact S.inclusion S.projection := by
   let _ := X.coaction
@@ -110,7 +63,7 @@ theorem exact_inclusion_projection : Function.Exact S.inclusion S.projection := 
 
 end StableSubmodule
 
-theorem exact_kernel {X Y : PairModule P} {f : X.V →ₗ[ℂ] Y.V} (hf : X.Intertwines Y f) :
+theorem exact_kernel {X Y : GKModule P} {f : X.V →ₗ[ℂ] Y.V} (hf : X.Intertwines Y f) :
     Function.Exact (stableKernel hf).inclusion f := by
   let _ := X.coaction
   let _ := Y.coaction
@@ -120,7 +73,7 @@ theorem exact_kernel {X Y : PairModule P} {f : X.V →ₗ[ℂ] Y.V} (hf : X.Inte
     rintro ⟨w, rfl⟩
     exact w.property⟩
 
-theorem exact_cokernel {X Y : PairModule P} {f : X.V →ₗ[ℂ] Y.V} (hf : X.Intertwines Y f) :
+theorem exact_cokernel {X Y : GKModule P} {f : X.V →ₗ[ℂ] Y.V} (hf : X.Intertwines Y f) :
     Function.Exact f (stableImage hf).projection := by
   let _ := X.coaction
   let _ := Y.coaction
@@ -129,9 +82,9 @@ theorem exact_cokernel {X Y : PairModule P} {f : X.V →ₗ[ℂ] Y.V} (hf : X.In
   rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
   exact TauCeti.Comodule.Hom.mem_range
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule
 
-namespace ClassicalFPP.HCModule
+namespace ClassicalFPP.HarishChandraAction
 
 universe u
 
@@ -143,84 +96,81 @@ local notation "A" => ℂ ⊗[ℝ] A₀
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "U" => UniversalEnvelopingAlgebra ℂ 𝔤
 
-private def ofPairModule (Y : PairModule.{u} P.algebraicPair)
+private def ofGKModule (Y : GKModule.{u} P.pairCoordinates)
     (ha : HasFiniteMultiplicities Y.coaction)
-    (hf : letI := Y.envelopingModule; Module.Finite U Y.V) : HCModule P Y.V :=
-  ⟨Y.coaction, Y.action, ha, hf, Y.differential, Y.covariance⟩
+    (hf : letI := Y.envelopingModule; Module.Finite U Y.V) : HarishChandraAction P Y.V :=
+  ⟨Y.coaction, Y.action, Y.isHarishChandra_iff.mpr ⟨hf, ha⟩⟩
 
 variable {V W : Type u} [AddCommGroup V] [Module ℂ V]
-  [AddCommGroup W] [Module ℂ W] (X : HCModule P V)
+  [AddCommGroup W] [Module ℂ W] (X : HarishChandraAction P V)
 
 /-- The algebraic Harish–Chandra structure on a simultaneously stable subspace. -/
-def submodule (S : X.toPairModule.StableSubmodule) : HCModule P S.asPairModule.V := by
-  refine ofPairModule S.asPairModule ?_ ?_
+def submodule (S : X.toGKModule.StableSubmodule) : HarishChandraAction P S.asGKModule.V := by
+  refine ofGKModule S.asGKModule ?_ ?_
   · let _ := X.compactAction
-    let _ := S.asPairModule.coaction
+    let _ := S.asGKModule.coaction
     intro n τ hτ
     let _ := τ
-    let _ := X.admissible n τ hτ
-    have _ : IsNoetherian ℂ (TauCeti.Comodule.Hom ℂ A (Fin n → ℂ) X.toPairModule.V) := by
-      obtain ⟨_, f, hf⟩ := Module.Finite.exists_fin' ℂ
-        (TauCeti.Comodule.Hom ℂ A (Fin n → ℂ) X.toPairModule.V)
-      exact isNoetherian_of_surjective f (LinearMap.range_eq_top.mpr hf)
-    let i := PairModule.toComoduleHom S.inclusion_intertwines
-    have hi : Function.Injective i := by
-      intro v w h
-      exact Subtype.ext h
+    let _ : AddCommGroup (TauCeti.Comodule.Hom ℂ A (Fin n → ℂ) X.toGKModule.V) :=
+      Module.addCommMonoidToAddCommGroup ℂ
+    let _ : Module.Finite ℂ (TauCeti.Comodule.Hom ℂ A (Fin n → ℂ) X.toGKModule.V) :=
+      X.admissible n τ hτ
+    let i := GKModule.toComoduleHom S.inclusion_intertwines
+    have hi : Function.Injective i := fun _ _ h ↦ Subtype.ext h
     exact Module.Finite.of_injective (RationalComodule.postcompose i)
       (RationalComodule.postcompose_injective i hi)
-  · let _ := X.toPairModule.envelopingModule
-    let _ := S.asPairModule.envelopingModule
-    let _ : Module.Finite U X.toPairModule.V := X.finitelyGenerated
+  · let _ := X.toGKModule.envelopingModule
+    let _ := S.asGKModule.envelopingModule
+    let _ : Module.Finite U X.toGKModule.V := X.finitelyGenerated
     let _ : IsNoetherianRing U :=
-      Langlands.RealCoveringGroups.isNoetherianRing_universalEnvelopingAlgebra
-    let i := PairModule.envelopingLinearMap S.inclusion_intertwines
+      Langlands.HarishChandra.enveloping_noetherian 𝔤
+    let i := GKModule.envelopingLinearMap S.inclusion_intertwines
     exact Module.Finite.of_injective i (fun v w h ↦ Subtype.ext h)
 
 /-- Kernels of morphisms of Harish–Chandra modules are Harish–Chandra modules. -/
-def kernel {Y : HCModule P W} {f : V →ₗ[ℂ] W}
-    (hf : X.toPairModule.Intertwines Y.toPairModule f) :
-    HCModule P (PairModule.stableKernel hf).asPairModule.V :=
-  X.submodule (PairModule.stableKernel hf)
+def kernel {Y : HarishChandraAction P W} {f : V →ₗ[ℂ] W}
+    (hf : X.toGKModule.Intertwines Y.toGKModule f) :
+    HarishChandraAction P (GKModule.stableKernel hf).asGKModule.V :=
+  X.submodule (GKModule.stableKernel hf)
 
 /-- Images of morphisms of Harish–Chandra modules are Harish–Chandra modules. -/
-def image {Y : HCModule P W} {f : V →ₗ[ℂ] W}
-    (hf : X.toPairModule.Intertwines Y.toPairModule f) :
-    HCModule P (PairModule.stableImage hf).asPairModule.V :=
-  Y.submodule (PairModule.stableImage hf)
+def image {Y : HarishChandraAction P W} {f : V →ₗ[ℂ] W}
+    (hf : X.toGKModule.Intertwines Y.toGKModule f) :
+    HarishChandraAction P (GKModule.stableImage hf).asGKModule.V :=
+  Y.submodule (GKModule.stableImage hf)
 
 /-- Quotients retain admissibility for a linearly reductive compact group
 and retain finite generation by surjectivity of the projection. -/
-def quotient (S : X.toPairModule.StableSubmodule)
-    (hK : RationalComodule.IsLinearlyReductive.{u} A) : HCModule P S.quotientPairModule.V := by
-  refine ofPairModule S.quotientPairModule ?_ ?_
+def quotient (S : X.toGKModule.StableSubmodule)
+    (hK : RationalComodule.IsLinearlyReductive.{u} A) : HarishChandraAction P S.quotientGKModule.V := by
+  refine ofGKModule S.quotientGKModule ?_ ?_
   · let _ := X.compactAction
-    let _ := S.quotientPairModule.coaction
+    let _ := S.quotientGKModule.coaction
     intro n τ hτ
     let _ := τ
     let _ := X.admissible n τ hτ
-    let q := PairModule.toComoduleHom S.projection_intertwines
+    let q := GKModule.toComoduleHom S.projection_intertwines
     have hq : Function.Surjective q := by
-      let _ := X.toPairModule.coaction
+      let _ := X.toGKModule.coaction
       exact S.carrier.carrier.mkQ_surjective
     exact Module.Finite.of_surjective (RationalComodule.postcompose q)
       (RationalComodule.postcompose_surjective hK q hq)
-  · let _ := X.toPairModule.envelopingModule
-    let _ := S.quotientPairModule.envelopingModule
-    let _ : Module.Finite U X.toPairModule.V := X.finitelyGenerated
-    let q := PairModule.envelopingLinearMap S.projection_intertwines
+  · let _ := X.toGKModule.envelopingModule
+    let _ := S.quotientGKModule.envelopingModule
+    let _ : Module.Finite U X.toGKModule.V := X.finitelyGenerated
+    let q := GKModule.envelopingLinearMap S.projection_intertwines
     have hq : Function.Surjective q := by
-      let _ := X.toPairModule.coaction
+      let _ := X.toGKModule.coaction
       exact S.carrier.carrier.mkQ_surjective
     exact Module.Finite.of_surjective q hq
 
 
 /-- The cokernel of a morphism is an algebraic Harish–Chandra module for
 a linearly reductive compact group. -/
-def cokernel {Y : HCModule P W} {f : V →ₗ[ℂ] W}
-    (hf : X.toPairModule.Intertwines Y.toPairModule f)
+def cokernel {Y : HarishChandraAction P W} {f : V →ₗ[ℂ] W}
+    (hf : X.toGKModule.Intertwines Y.toGKModule f)
     (hK : RationalComodule.IsLinearlyReductive.{u} A) :
-    HCModule P (PairModule.stableImage hf).quotientPairModule.V :=
-  Y.quotient (PairModule.stableImage hf) hK
+    HarishChandraAction P (GKModule.stableImage hf).quotientGKModule.V :=
+  Y.quotient (GKModule.stableImage hf) hK
 
-end ClassicalFPP.HCModule
+end ClassicalFPP.HarishChandraAction

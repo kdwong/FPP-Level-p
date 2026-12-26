@@ -4,7 +4,7 @@ import ClassicalFPP.RelativePairCoinvariantCycles
 noncomputable section
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.RationalInduction
@@ -12,7 +12,7 @@ namespace ClassicalFPP.RationalInduction
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hinc : H.incl.comp Q.inclusion = P.inclusion)
@@ -32,8 +32,8 @@ local instance shapiroCycleIndHomology : (Ind).PreservesHomology :=
 local instance shapiroCycleIndProjectives : (Ind).PreservesProjectiveObjects :=
   lieInduction_preservesProjectiveObjects H P Q hP hi hinc hder
 
-variable [EnoughProjectives (PairModule.{u} Q)] [EnoughProjectives (PairModule.{u} P)]
-  (Z : PairModule.{u} Q) (J : ProjectiveResolution Z)
+variable [EnoughProjectives (GKModule.{u} Q)] [EnoughProjectives (GKModule.{u} P)]
+  (Z : GKModule.{u} Q) (J : ProjectiveResolution Z)
 
 local notation "IJ" => Functor.mapProjectiveResolution (Ind) J
 local notation "CQJ" => Functor.obj (Functor.mapHomologicalComplex (C₀) (σ)) J.complex
@@ -111,7 +111,7 @@ theorem lieInductionDerivedCoinvariantIso_homology_of_lift
 section Relative
 
 variable [FiniteDimensional ℂ g]
-  (M : LieSubalgebra ℂ g) (L : AlgebraicPair B M)
+  (M : LieSubalgebra ℂ g) (L : PairCoordinates B M)
   (hMP : (M.incl.toLinearMap.rTensor B).comp L.adjoint.coact = P.adjoint.coact.comp M.incl.toLinearMap)
   (hMinc : M.incl.comp L.inclusion = P.inclusion)
   (hL : Function.Surjective L.inclusion) (hB : AlgebraicPointsSeparate B)

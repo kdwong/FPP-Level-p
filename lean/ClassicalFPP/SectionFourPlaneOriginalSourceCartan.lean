@@ -1,3 +1,4 @@
+import SharedGK.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneOriginalCircleDifferential
 import ClassicalFPP.SectionFourPlaneOriginalHarishChandra
 
@@ -44,7 +45,7 @@ theorem planeOriginalSource_cartan {U : Type*} [AddCommGroup U] [Module ℂ U]
 variable {D : Type*} [AddCommGroup D] [Module ℂ D]
   [LieRingModule planeLie D] [LieModule ℂ planeLie D]
   (ρ : Representation ℂ O₂ D)
-  (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ) (O₂).subtype ρ
+  (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ) (O₂).subtype ρ
     ((planeUntwistedAction (D := D)).comp
       (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
 

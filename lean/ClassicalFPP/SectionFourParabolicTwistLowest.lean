@@ -32,7 +32,7 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [CommRing B] [HopfAlgebra ℂ B]
   {P : CartanPair A₀ g₀} {D : CompactWeightData P}
   {Q : ProperThetaStableParabolic P B} (C : BottomLayerCartan D Q)
-  (χ : PairCharacter Q.leviPair) (Z : PairModule.{u} Q.leviPair)
+  (χ : PairCharacter Q.leviPair) (Z : GKModule.{u} Q.leviPair)
 
 local notation "κ" => parabolicCharacterWeight C χ
 

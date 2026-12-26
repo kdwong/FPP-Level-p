@@ -15,7 +15,7 @@ open scoped DirectSum TensorProduct RingTheory.LinearMap
 namespace ClassicalFPP.PairHecke
 
 set_option allowUnsafeReducibility true in
-attribute [local reducible] PairModule.inflate
+attribute [local reducible] GKModule.inflate
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
@@ -28,9 +28,9 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  (H : LieSubalgebra ℂ g) {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  {P₀ : AlgebraicPair C H} {Q₀ : AlgebraicPair B H}
-  (r₀ : AlgebraicPair.CompactRestriction P₀ Q₀)
+  (H : LieSubalgebra ℂ g) {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  {P₀ : PairCoordinates C H} {Q₀ : PairCoordinates B H}
+  (r₀ : PairCoordinates.CompactRestriction P₀ Q₀)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hP₀ : EnvelopingCoaction.PreservesBracket P₀.adjoint)
   (hQ₀ : EnvelopingCoaction.PreservesBracket Q₀.adjoint)
@@ -40,13 +40,13 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
     Q.adjoint.coact.comp H.incl.toLinearMap)
   (ip : H.incl.comp P₀.inclusion = P.inclusion)
   (iq : H.incl.comp Q₀.inclusion = Q.inclusion)
-  (X : PairModule.{u} Q)
+  (X : GKModule.{u} Q)
 
-local notation "Z" => PairModule.inflate H.incl iq hq X
+local notation "Z" => GKModule.inflate H.incl iq hq X
 local notation "𝕌" => UniversalEnvelopingAlgebra ℂ H
 local notation "ℛ" => (CompactHecke.algebra D : Type _)
 local notation "ρ" => UniversalEnvelopingAlgebra.lift ℂ X.action
-local notation "ρ₀" => UniversalEnvelopingAlgebra.lift ℂ (PairModule.action (PairModule.inflate H.incl iq hq X))
+local notation "ρ₀" => UniversalEnvelopingAlgebra.lift ℂ (GKModule.action (GKModule.inflate H.incl iq hq X))
 local notation "Uincl" => TauCeti.UniversalEnvelopingAlgebra.map ℂ H.incl
 local notation "G₀" => bernsteinCompactGenerator D hD hDfin S hS hSfin r₀ hP₀ hQ₀ Z
 local notation "T₀" => bernsteinTmul D hD hDfin S hS hSfin r₀ hP₀ hQ₀ Z
@@ -172,7 +172,7 @@ private theorem eval_lieInclusion (a : A₀) (x : X.V) :
   exact ((hs.forall (p := fun b : A₀ ↦ ev (ιK b) x = T₀ b x)).mpr he) a
 
 
-variable (r : AlgebraicPair.CompactRestriction P Q)
+variable (r : PairCoordinates.CompactRestriction P Q)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hrs : r.coordinate.toAlgHom = r₀.coordinate.toAlgHom)
 
@@ -343,48 +343,48 @@ private theorem fromCompactLieBernstein_intertwinesHecke (k : A₀) (v : B₀) :
   exact LinearMap.congr_fun ((LinearMap.cancel_right
     (bernsteinCompactGenerator_surjective D hD hDfin S hS hSfin r₀ hP₀ hQ₀ Z)).mp h) v
 
-local notation "BG" => bernsteinPairModule D hD hDfin S hS hSfin r hP hQ X
-local notation "BK" => bernsteinPairModule D hD hDfin S hS hSfin r₀ hP₀ hQ₀ Z
+local notation "BG" => bernsteinGKModule D hD hDfin S hS hSfin r hP hQ X
+local notation "BK" => bernsteinGKModule D hD hDfin S hS hSfin r₀ hP₀ hQ₀ Z
 local notation "equivK" => compactLieBernsteinLinearEquiv D hD hDfin S hS hSfin H r₀ hP hP₀ hQ₀ hp hq ip iq X hC hder hconj r hQ hrs
 
 set_option maxHeartbeats 1000000 in
 /-- Ordinary Bernstein induction at the ambient Lie algebra restricts to ordinary
 Bernstein induction at the compact Lie algebra. -/
-def compactLieBernsteinPairIso : PairModule.inflate H.incl ip hp BG ≅ BK := by
-  have hf : (BK).Intertwines (PairModule.inflate H.incl ip hp BG) fromK :=
-    recoverPairModule_intertwines_lieInclusion D hD hDfin hP hP₀ H.incl hp ip a₀ a
+def compactLieBernsteinPairIso : GKModule.inflate H.incl ip hp BG ≅ BK := by
+  have hf : (BK).Intertwines (GKModule.inflate H.incl ip hp BG) fromK :=
+    recoverGKModule_intertwines_lieInclusion D hD hDfin hP hP₀ H.incl hp ip a₀ a
       (bernstein_localUnit D hD hDfin S hS hSfin r₀ hP₀ hQ₀ Z)
       (bernstein_localUnit D hD hDfin S hS hSfin r hP hQ X) fromK
       (fromCompactLieBernstein_intertwinesHecke D hD hDfin S hS hSfin H r₀
         hP hP₀ hQ₀ hp hq ip iq X r hQ hrs)
-  exact (PairModule.isoOfLinearEquiv (equivK).symm hf).symm
+  exact (GKModule.isoOfLinearEquiv (equivK).symm hf).symm
 
 
 
 local notation "Ind" => bernsteinFunctor D hD hDfin S hS hSfin r hP hQ
 local notation "Ind₀" => bernsteinFunctor D hD hDfin S hS hSfin r₀ hP₀ hQ₀
-local notation "Res" => PairModule.restrictLieFunctor H.incl ip hp
-local notation "Res₀" => PairModule.restrictLieFunctor H.incl iq hq
+local notation "Res" => GKModule.restrictLieFunctor H.incl ip hp
+local notation "Res₀" => GKModule.restrictLieFunctor H.incl iq hq
 
 set_option maxHeartbeats 1250000 in
 /-- Ordinary Bernstein induction commutes with restriction of the Lie algebra. -/
 def bernsteinLieRestrictionIso : Ind ⋙ Res ≅ Res₀ ⋙ Ind₀ := by
-  let E (Y : PairModule.{u} Q) :=
+  let E (Y : GKModule.{u} Q) :=
     compactLieBernsteinPairIso D hD hDfin S hS hSfin H r₀ hP hP₀ hQ₀
       hp hq ip iq Y hC hder hconj r hQ hrs
-  let F (Y : PairModule.{u} Q) :=
+  let F (Y : GKModule.{u} Q) :=
     fromCompactLieBernstein D hD hDfin S hS hSfin H r₀ hP hP₀ hQ₀ hp hq ip iq Y r hQ hrs
   refine (NatIso.ofComponents (F := Res₀ ⋙ Ind₀) (G := Ind ⋙ Res)
     (fun Y ↦ (E Y).symm) ?_).symm
   intro X Y f
-  apply PairModule.hom_ext
+  apply GKModule.hom_ext
   let X₀ := (Res₀).obj X
   let Y₀ := (Res₀).obj Y
   let f₀ := (Res₀).map f
-  let α := PairModule.linearMap f
-  let α₀ := PairModule.linearMap f₀
-  let Bg := bernsteinMap D hD hDfin S hS hSfin r hP hQ X α (PairModule.morphism_intertwines f)
-  let Bk := bernsteinMap D hD hDfin S hS hSfin r₀ hP₀ hQ₀ X₀ α₀ (PairModule.morphism_intertwines f₀)
+  let α := GKModule.linearMap f
+  let α₀ := GKModule.linearMap f₀
+  let Bg := bernsteinMap D hD hDfin S hS hSfin r hP hQ X α (GKModule.morphism_intertwines f)
+  let Bk := bernsteinMap D hD hDfin S hS hSfin r₀ hP₀ hQ₀ X₀ α₀ (GKModule.morphism_intertwines f₀)
   change (F Y).comp Bk = Bg.comp (F X)
   apply (LinearMap.cancel_right
     (bernsteinCompactGenerator_surjective D hD hDfin S hS hSfin r₀ hP₀ hQ₀ X₀)).mp
@@ -398,17 +398,17 @@ def bernsteinLieRestrictionIso : Ind ⋙ Res ≅ Res₀ ⋙ Ind₀ := by
   change F Y (Bk (TkX k₀ x)) = Bg (F X (TkX k₀ x))
   calc
     _ = F Y (TkY k₀ (α₀ x)) := congrArg (F Y)
-      (bernsteinMap_tmul D hD hDfin S hS hSfin r₀ hP₀ hQ₀ X₀ α₀ (PairModule.morphism_intertwines f₀) k₀ x)
+      (bernsteinMap_tmul D hD hDfin S hS hSfin r₀ hP₀ hQ₀ X₀ α₀ (GKModule.morphism_intertwines f₀) k₀ x)
     _ = TgY (ιK k₀) (α x) := rfl
     _ = Bg (TgX (ιK k₀) x) :=
-      (bernsteinMap_tmul D hD hDfin S hS hSfin r hP hQ X α (PairModule.morphism_intertwines f) (ιK k₀) x).symm
+      (bernsteinMap_tmul D hD hDfin S hS hSfin r hP hQ X α (GKModule.morphism_intertwines f) (ιK k₀) x).symm
     _ = _ := rfl
 
 set_option maxHeartbeats 700000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The inverse Bernstein Lie-restriction comparison preserves the compact generators. -/
 theorem bernsteinLieRestrictionIso_inv_compactGenerator (f : ℛ) (x : X.V) :
-    PairModule.linearMap ((bernsteinLieRestrictionIso D hD hDfin S hS hSfin H r₀
+    GKModule.linearMap ((bernsteinLieRestrictionIso D hD hDfin S hS hSfin H r₀
         hP hP₀ hQ₀ hp hq ip iq hC hder hconj r hQ hrs).inv.app X) (T₀ (θ₀ f) x) =
       T (θ f) x := by
   change T (ιK (θ₀ f)) x = T (θ f) x
@@ -418,7 +418,7 @@ theorem bernsteinLieRestrictionIso_inv_compactGenerator (f : ℛ) (x : X.V) :
 set_option maxHeartbeats 750000 in
 /-- The Bernstein comparison passes to every left derived degree. -/
 def bernsteinDerivedLieRestrictionIso (n : ℕ)
-    [EnoughProjectives (PairModule.{u} Q)] [EnoughProjectives (PairModule.{u} Q₀)]
+    [EnoughProjectives (GKModule.{u} Q)] [EnoughProjectives (GKModule.{u} Q₀)]
     [(Res).PreservesHomology] [(Res₀).PreservesHomology]
     [(Res₀).PreservesProjectiveObjects] :
     bernsteinDerived D hD hDfin S hS hSfin r hP hQ n ⋙ Res ≅
@@ -429,4 +429,3 @@ def bernsteinDerivedLieRestrictionIso (n : ℕ)
 
 
 end ClassicalFPP.PairHecke
-

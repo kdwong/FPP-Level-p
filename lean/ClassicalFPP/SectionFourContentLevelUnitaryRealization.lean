@@ -27,7 +27,7 @@ Signature theorems are supplied at their stated scope; occurrence,
 positivity and spectral comparisons are not fields of this structure. -/
 structure ContentLevelUnitaryRealization {n : ℕ} (c : Fin n → ℝ)
     (a : ℝ) (ha : 0 < a) (μ : Fin n → ℤ)
-    (Y : PairModule.{0} (originalGradedLeviPair
+    (Y : GKModule.{0} (originalGradedLeviPair
       ((contentLevelIndexSet c a).card + (contentLevelIndexSet c (-a)).card)
       (c ∘ (contentLocalProductAxes c a ha).symm ∘ Sum.inl))) where
   unitary : UnitarySignatureContext (originalGradedLeviPair
@@ -49,7 +49,7 @@ structure ContentLevelUnitaryRealization {n : ℕ} (c : Fin n → ℝ)
 genuine realization, without an independent nonemptiness premise. -/
 theorem ContentLevelUnitaryRealization.block_nonempty {n : ℕ}
     {c : Fin n → ℝ} {a : ℝ} {ha : 0 < a} {μ : Fin n → ℤ}
-    {Y : PairModule.{0} (originalGradedLeviPair
+    {Y : GKModule.{0} (originalGradedLeviPair
       ((contentLevelIndexSet c a).card + (contentLevelIndexSet c (-a)).card)
       (c ∘ (contentLocalProductAxes c a ha).symm ∘ Sum.inl))}
     (R : ContentLevelUnitaryRealization c a ha μ Y) (x : Fin n) (hx : |c x| = a) :
@@ -79,7 +79,7 @@ structure ContentLevelUnitaryClassification where
   conjugation_eq : unitary.conjugation = Γ
   standard : (contentLocalNativeUnitaryMatrixCoordinates c a ha unitary conjugation_eq).IsStandard
   classify :
-    ∀ (Y : PairModule.{0} P), Y.IsHarishChandra → Y.IsIrreducible →
+    ∀ (Y : GKModule.{0} P), Y.IsHarishChandra → Y.IsIrreducible →
       (∃ H : Y.InvariantHermitianForm Γ, H.toForm.Nondegenerate) →
       (∃ (π : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ (Matrix (Fin m) (Fin m) ℂ)) →ₐ[ℂ]
             UniversalEnvelopingAlgebra ℂ (matrixDiagonalLie m)) (row : Fin m → ℝ),
@@ -132,7 +132,7 @@ theorem contentLevelUnitaryRealization_of_classification
     (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (F : ℝ → ℝ)
     (hmono : Monotone F) (hodd : ∀ x, F (-x) = -F x) (hs : F ∘ signedContent μ ≠ 0)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HCModule (originalSymplecticCartanPair n) V)
+    (X : HarishChandraAction (originalSymplecticCartanPair n) V)
     (bottomInput : BottomLayerInput (contentTransformBottomLayerCartan n μ hμ F hmono hodd hs) X)
     (h23 : Theorem23Statement (originalSymplecticCartanPair n)) (a : ℝ) (ha : 0 < a)
     (hI : BottomLayerInput.weight (C := contentTransformBottomLayerCartan n μ hμ F hmono hodd hs)
@@ -160,7 +160,7 @@ theorem contentLevelUnitaryRealization_of_classification
   have hY := contentTransformSelectedFactor_real_matrix_character
     n μ hμ F hmono hodd hs a ha X bottomInput h23 Λ hχ hΛ S
   obtain ⟨π, row, hπ, hχY, _⟩ := hY
-  have hH := PairModule.InvariantHermitianForm.pair_nondegenerate_of_irreducible
+  have hH := GKModule.InvariantHermitianForm.pair_nondegenerate_of_irreducible
     (compactLeviRealPointHom (p + q) t) (compactLeviRealPointHom_separating (p + q) t)
     (fun k ↦ compactLeviRealPointHom_fixed (p + q) t k) S.HY S.Y_irreducible S.HY_ne_zero
   obtain ⟨d, hd, hweight, ⟨e⟩⟩ := U.classify S.Y S.Y_harishChandra S.Y_irreducible

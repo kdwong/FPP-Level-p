@@ -6,7 +6,7 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule
-open ClassicalFPP.PairModule Langlands.RealCoveringGroups
+open ClassicalFPP.GKModule Langlands.RealCoveringGroups
 open scoped TensorProduct ComplexConjugate
 
 namespace ClassicalFPP.LieCochain
@@ -14,7 +14,7 @@ namespace ClassicalFPP.LieCochain
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -23,7 +23,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
   (hQ : Function.Surjective Q.inclusion) (γ : PairConjugation P)
-  (T X : PairModule.{u} P)
+  (T X : GKModule.{u} P)
 
 local notation "K" => relativePairComplex H P Q hP hi hB hinc hder
 local notation "I" => relativeInducedPair H P Q hP hi hB hinc hder
@@ -87,7 +87,7 @@ def relativeTensorHermitianCochainIso :
 the Lie algebra arguments as well as the scalar evaluation. -/
 theorem relativeTensorHermitianCochainIso_evaluation (n : ℕ)
     (f : (KT).X n ⟶ DX) (v : Fin n → g) (x : X.V) (t : T.V) :
-    let Z := relativeExteriorPairModule H P Q hP hi hB hinc hder n
+    let Z := relativeExteriorGKModule H P Q hP hi hB hinc hder n
     restrictedHermitianEvaluation T γ hB hP
       (linearMap ((relativeTensorHermitianCochainIso H P Q hP hi hB hinc hder hQ γ T X).hom.f n f)
         (compactLieInducedGenerator H Z.action
@@ -95,7 +95,7 @@ theorem relativeTensorHermitianCochainIso_evaluation (n : ℕ)
       conj (restrictedHermitianEvaluation X γ hB hP
         (linearMap f (compactLieInducedGenerator H Z.action
           (exteriorPower.ιMulti ℂ n (fun i ↦ H.toSubmodule.mkQ (γ.lie (v i)))) ⊗ₜ[ℂ] t)) x) := by
-  let Z := relativeExteriorPairModule H P Q hP hi hB hinc hder n
+  let Z := relativeExteriorGKModule H P Q hP hi hB hinc hder n
   let w := exteriorPower.ιMulti ℂ n (fun i ↦ H.toSubmodule.mkQ (v i))
   change restrictedHermitianEvaluation T γ hB hP
     (linearMap (relativeTensorTransposeAddEquiv H P Q hP hi hB hinc hder hQ γ T X n f)

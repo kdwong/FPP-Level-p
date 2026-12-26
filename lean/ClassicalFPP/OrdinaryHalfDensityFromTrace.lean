@@ -19,7 +19,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
 
 /-- A rationally invariant differential that vanishes on the compact
 Lie algebra defines a character with trivial compact value. -/
-def trivialCompactScale (P : AlgebraicPair B g) (χ : PairCharacter P)
+def trivialCompactScale (P : PairCoordinates B g) (χ : PairCharacter P)
     (hzero : ∀ D : AlgebraicGroupLieAlgebra ℂ B,
       χ.differential (P.inclusion D) = 0) (z : ℂ) : PairCharacter P where
   value := 1
@@ -50,7 +50,7 @@ variable {A l : Type u} [CommRing A] [HopfAlgebra ℂ A]
 
 /-- The ordinary half-density is the half adjoint trace on the actual
 radical, provided that trace vanishes on the compact tangent algebra. -/
-def normalizedDataOfTraceZero {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+def normalizedDataOfTraceZero {P : PairCoordinates A g} {L : PairCoordinates B l}
     (N : RelativeNormalizedInductionData P L)
     (htrace : ∀ D : AlgebraicGroupLieAlgebra ℂ B,
       LinearMap.trace ℂ N.radical.V
@@ -59,10 +59,7 @@ def normalizedDataOfTraceZero {P : AlgebraicPair A g} {L : AlgebraicPair B l}
   let χ := N.determinant
   have hdet (x : N.parabolic) : χ.differential x =
       LinearMap.trace ℂ N.radical.V (N.radical.action x) := by
-    simp only [χ, RelativeNormalizedInductionData.determinant,
-      pairDeterminantCharacter, LinearMap.smul_apply, LinearMap.comp_apply,
-      Nat.cast_one, one_smul]
-    rfl
+    exact pairDeterminantCharacter_one_apply N.radical x
   have hzero : ∀ D : AlgebraicGroupLieAlgebra ℂ B,
       χ.differential (N.parabolicPair.inclusion D) = 0 := by
     intro D
@@ -82,7 +79,7 @@ def normalizedDataOfTraceZero {P : AlgebraicPair A g} {L : AlgebraicPair B l}
 appearing in the normalized datum identifies with the whole parabolic.
 Its half-density is therefore half the adjoint trace on the parabolic. -/
 theorem NormalizedData.halfTrace_eq_adjoint_of_projection_zero
-    {P : AlgebraicPair A g} {L : AlgebraicPair B l} (N : NormalizedData P L)
+    {P : PairCoordinates A g} {L : PairCoordinates B l} (N : NormalizedData P L)
     (hzero : N.parabolicData.projection = 0) (X : N.parabolicData.parabolic) :
     N.halfDensity.differential X = (1 / 2 : ℂ) *
       LinearMap.trace ℂ N.parabolicData.parabolic (LieAlgebra.ad ℂ N.parabolicData.parabolic X) := by
@@ -112,7 +109,7 @@ theorem NormalizedData.halfTrace_eq_adjoint_of_projection_zero
 /-- The adjoint trace of the radical vanishes on the derived Lie algebra
 of every relative parabolic. -/
 theorem radicalTrace_zero_of_mem_derived
-    {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+    {P : PairCoordinates A g} {L : PairCoordinates B l}
     (N : RelativeNormalizedInductionData P L) (x : N.parabolic)
     (hx : x ∈ LieAlgebra.derivedSeries ℂ N.parabolic 1) :
     LinearMap.trace ℂ N.radical.V (N.radical.action x) = 0 := by

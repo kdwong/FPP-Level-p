@@ -15,10 +15,10 @@ variable {C B ι κ g : Type*} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [Ho
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g} (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  (X : PairModule Q)
+  (X : GKModule Q)
 
 /-- The Bernstein tensor product with its rational compact action. -/
 @[instance_reducible] def bernsteinCoaction :
@@ -27,17 +27,17 @@ variable {C B ι κ g : Type*} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [Ho
     (bernstein_localUnit D hD hDfin S hS hSfin r hP hQ X)
 
 /-- Bernstein induction as a module for the larger algebraic pair. -/
-def bernsteinPairModule : PairModule P :=
-  recoverPairModule D hD hDfin P hP (bernsteinAction D hD hDfin S hS hSfin r hP hQ X)
+def bernsteinGKModule : GKModule P :=
+  recoverGKModule D hD hDfin P hP (bernsteinAction D hD hDfin S hS hSfin r hP hQ X)
     (bernstein_localUnit D hD hDfin S hS hSfin r hP hQ X)
 
-variable {Y : PairModule Q}
+variable {Y : GKModule Q}
 
 theorem bernsteinMap_pairIntertwines (f : X.V →ₗ[ℂ] Y.V) (hf : X.Intertwines Y f) :
-    (bernsteinPairModule D hD hDfin S hS hSfin r hP hQ X).Intertwines
-      (bernsteinPairModule D hD hDfin S hS hSfin r hP hQ Y)
+    (bernsteinGKModule D hD hDfin S hS hSfin r hP hQ X).Intertwines
+      (bernsteinGKModule D hD hDfin S hS hSfin r hP hQ Y)
       (bernsteinMap D hD hDfin S hS hSfin r hP hQ X f hf) :=
-  recoverPairModule_intertwines D hD hDfin P hP
+  recoverGKModule_intertwines D hD hDfin P hP
     (bernsteinAction D hD hDfin S hS hSfin r hP hQ X)
     (bernstein_localUnit D hD hDfin S hS hSfin r hP hQ X)
     (bernsteinAction D hD hDfin S hS hSfin r hP hQ Y)
@@ -47,4 +47,3 @@ theorem bernsteinMap_pairIntertwines (f : X.V →ₗ[ℂ] Y.V) (hf : X.Intertwin
 
 
 end ClassicalFPP.PairHecke
-

@@ -1,3 +1,4 @@
+import SharedGK.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneSignedHarishChandra
 import ClassicalFPP.SectionFourPlaneSignedJointAction
 import ClassicalFPP.SectionFourPlaneLowestCircleTransition
@@ -39,7 +40,7 @@ local notation "I₂" => 𝓘(ℝ, Matrix (Fin 2) (Fin 2) ℝ)
 variable {U D : Type*} [AddCommGroup U] [Module ℂ U] [Module.Finite ℂ U]
   [AddCommGroup D] [Module ℂ D] [LieRingModule planeLie D] [LieModule ℂ planeLie D]
   (ρ : Representation ℂ planeOriginalPlaneCompact D)
-  (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+  (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
     planeOriginalPlaneCompact.subtype ρ
     ((planeUntwistedAction (D := D)).comp
       (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
@@ -51,7 +52,7 @@ variable {U D : Type*} [AddCommGroup U] [Module ℂ U] [Module.Finite ℂ U]
   (m : ℕ)
 
 local notation "ρₘ" => planeSignedFibreRepresentation ρ m
-local notation "hₘ" => planeSignedFibre_harishChandra ρ (planeUntwistedAction (D := D)) m h
+local notation "hₘ" => planeSignedFibre_compactCompatibility ρ (planeUntwistedAction (D := D)) m h
 local notation "πₘ" => planeOriginalSpecialOrthogonalInduction ρₘ
 local notation "Wₘ" => planeOriginalCompactInducedSpace ρₘ
 local notation "εₘ" => planeOriginalCompactEvaluation ρₘ

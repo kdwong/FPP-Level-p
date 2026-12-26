@@ -36,6 +36,6 @@ generality:
 
 **Verification required.** Identify the half-integral lowest and detecting weights on the same spin Levi with its prescribed orientation.
 
-**Direct dependencies.** [[node:classical_fpp.result_2_3|External theorem 2.3]], [[node:classical_fpp.result_3_1|External theorem 3.1]], [[node:classical_fpp.result_3_2|External theorem 3.2]], [[node:classical_fpp.result_6_1|Lemma 6.1]], [[node:classical_fpp.result_7_2|Proposition 7.2]], [[node:classical_fpp.spin_first_plane_bounds|The first compact plane spectrum and inducing-fibre detection]].
+**Direct dependencies.** [[node:classical_fpp.result_2_3|Theorem 2.3]], [[node:classical_fpp.result_3_1|External theorem 3.1]], [[node:classical_fpp.result_3_2|External theorem 3.2]], [[node:classical_fpp.result_6_1|Lemma 6.1]], [[node:classical_fpp.result_7_2|Proposition 7.2]], [[node:classical_fpp.spin_first_plane_bounds|The first compact plane spectrum and inducing-fibre detection]].
 
 [Paper, p. 25](../../../../paper/FPP_Classical_Revised.pdf#page=25) · [TeX source, line 1374](../../../../paper/FPP_Classical_Revised.tex#L1374).

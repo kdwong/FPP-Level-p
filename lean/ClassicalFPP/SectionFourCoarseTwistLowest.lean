@@ -50,7 +50,7 @@ local notation "κ" => parabolicCharacterWeight C (χ)
 /-- Every occurring compact highest weight of the actual irreducible
 coarse Levi representation has the same value on its grading. -/
 theorem coarseContentLevi_highestWeights_grading_eq
-    (Z : PairModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
+    (Z : GKModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
     (τ σ : LeviCompactType B) (ξ η : C.Weight)
     (hτ : τ.Occurs Z.coaction) (hσ : σ.Occurs Z.coaction)
     (hξ : C.IsLeviHighestWeight τ ξ) (hη : C.IsLeviHighestWeight σ η) :
@@ -74,7 +74,7 @@ theorem coarseContentLevi_highestWeights_grading_eq
 /-- The determinant cross term is constant on all occurring compact
 highest weights of the actual irreducible coarse Levi representation. -/
 theorem coarseContentTwist_cross
-    (Z : PairModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
+    (Z : GKModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
     (τ σ : LeviCompactType B) (ξ η : C.Weight)
     (hτ : τ.Occurs Z.coaction) (hσ : σ.Occurs Z.coaction)
     (hξ : C.IsLeviHighestWeight τ ξ) (hη : C.IsLeviHighestWeight σ η) :
@@ -90,7 +90,7 @@ theorem coarseContentTwist_cross
 /-- The actual integral determinant twist identifies all lowest compact
 types of the coarse Levi in both directions, including every tied minimum. -/
 theorem coarseContentTwist_lowest_iff
-    (Z : PairModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
+    (Z : GKModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
     (τ : LeviCompactType B) (ξ : C.Weight) :
     C.IsLeviLowest (pairCharacterTwist (χ) Z)
       (characterTwistLeviType (χ).value τ) (ξ + κ) ↔ C.IsLeviLowest Z τ ξ :=

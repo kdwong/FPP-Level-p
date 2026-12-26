@@ -38,31 +38,31 @@ attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
 private theorem planeRay_stage_evaluation
     {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : AlgebraicPair A g} {Q : AlgebraicPair B l}
+    {P : PairCoordinates A g} {Q : PairCoordinates B l}
     (N : OrdinaryInduction.NormalizedData P Q)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (χ : PairCharacter N.parabolicData.parabolicPair)
-    {W V : PairModule.{0} Q} {X : PairModule.{0} P}
+    {W V : GKModule.{0} Q} {X : GKModule.{0} P}
     (f : W ⟶ V) (E : X ≅ (N.parameterFunctor χ hP).obj V)
     (a : (N.parameterFunctor χ hP).obj W ⟶ X)
     (ha : a = (N.parameterFunctor χ hP).map f ≫ E.inv)
     {Z : Type} [AddCommGroup Z] [Module ℂ Z]
     (e : V.V →ₗ[ℂ] Z) (p : X.V →ₗ[ℂ] Z)
-    (he : (e.comp (N.parameterEvaluation hP χ V)).comp (PairModule.linearMap E.hom) = p)
+    (he : (e.comp (N.parameterEvaluation hP χ V)).comp (GKModule.linearMap E.hom) = p)
     (u : ((N.parameterFunctor χ hP).obj W).V) :
-    p (PairModule.linearMap a u) = e (PairModule.linearMap f (N.parameterEvaluation hP χ W u)) := by
+    p (GKModule.linearMap a u) = e (GKModule.linearMap f (N.parameterEvaluation hP χ W u)) := by
   subst a
-  let z := PairModule.linearMap ((N.parameterFunctor χ hP).map f) u
-  have hinv : PairModule.linearMap E.hom (PairModule.linearMap E.inv z) = z :=
-    LinearMap.congr_fun (congrArg PairModule.linearMap E.inv_hom_id) z
-  exact (LinearMap.congr_fun he (PairModule.linearMap E.inv z)).symm.trans
+  let z := GKModule.linearMap ((N.parameterFunctor χ hP).map f) u
+  have hinv : GKModule.linearMap E.hom (GKModule.linearMap E.inv z) = z :=
+    LinearMap.congr_fun (congrArg GKModule.linearMap E.inv_hom_id) z
+  exact (LinearMap.congr_fun he (GKModule.linearMap E.inv z)).symm.trans
     ((congrArg (e.comp (N.parameterEvaluation hP χ V)) hinv).trans
       (congrArg e (LinearMap.congr_fun (N.parameterEvaluation_map hP χ W f) u)))
 
 /-- Compatibility of evaluation determines the compact intertwiner. -/
 private theorem planeRay_compact_square
     {A g : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    {P : AlgebraicPair A g} {W₀ W X₀ X : PairModule.{0} P}
+    {P : PairCoordinates A g} {W₀ W X₀ X : GKModule.{0} P}
     (a₀ : W₀ ⟶ X₀) (a : W ⟶ X)
     {Z V : Type} [AddCommGroup Z] [Module ℂ Z] [AddCommGroup V] [Module ℂ V]
     (p₀ : X₀.V →ₗ[ℂ] Z) (p : X.V →ₗ[ℂ] Z)
@@ -74,29 +74,29 @@ private theorem planeRay_compact_square
     ∀ (d : TauCeti.Comodule.Hom ℂ A W₀.V W.V) (j : TauCeti.Comodule.Hom ℂ A X.V X₀.V),
       (∀ f g : TauCeti.Comodule.Hom ℂ A W₀.V X₀.V, (∀ u, p₀ (f u) = p₀ (g u)) → f = g) →
       (∀ x, p₀ (j x) = p x) → (∀ u, q (d u) = q₀ u) →
-      (∀ u, p (PairModule.linearMap a u) = e (q u)) →
-      (∀ u, p₀ (PairModule.linearMap a₀ u) = e (q₀ u)) →
-      ∀ u, j (PairModule.linearMap a (d u)) = PairModule.linearMap a₀ u := by
+      (∀ u, p (GKModule.linearMap a u) = e (q u)) →
+      (∀ u, p₀ (GKModule.linearMap a₀ u) = e (q₀ u)) →
+      ∀ u, j (GKModule.linearMap a (d u)) = GKModule.linearMap a₀ u := by
   letI := W₀.coaction
   letI := W.coaction
   letI := X₀.coaction
   letI := X.coaction
   intro d j cancel hj hd ha ha₀ u
-  let i := PairModule.toComoduleHom (PairModule.morphism_intertwines a)
-  let i₀ := PairModule.toComoduleHom (PairModule.morphism_intertwines a₀)
+  let i := GKModule.toComoduleHom (GKModule.morphism_intertwines a)
+  let i₀ := GKModule.toComoduleHom (GKModule.morphism_intertwines a₀)
   have h := cancel (TauCeti.Comodule.Hom.comp j (TauCeti.Comodule.Hom.comp i d)) i₀
-    (fun x ↦ (hj (PairModule.linearMap a (d x))).trans
+    (fun x ↦ (hj (GKModule.linearMap a (d x))).trans
       ((ha (d x)).trans ((congrArg e (hd x)).trans (ha₀ x).symm)))
   exact DFunLike.congr_fun h u
 
 private abbrev planeRay_frameFibre
     {B C g l : Type} [CommRing B] [HopfAlgebra ℂ B] [CommRing C] [HopfAlgebra ℂ C]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    (P : AlgebraicPair B g) (Q : AlgebraicPair C l) (φ : B →ₐc[ℂ] C) (j : l →ₗ⁅ℂ⁆ g)
+    (P : PairCoordinates B g) (Q : PairCoordinates C l) (φ : B →ₐc[ℂ] C) (j : l →ₗ⁅ℂ⁆ g)
     (hi : ∀ D : AlgebraicGroupLieAlgebra ℂ C, j (Q.inclusion D) = P.inclusion (coordinateTangentMap φ D))
     (ha : ∀ (k : C →ₐ[ℂ] ℂ) (y : l),
       j (atPoint k Q.adjoint y) = atPoint (k.comp φ.toAlgHom) P.adjoint (j y))
-    (hC : AlgebraicPointsSeparate C) (X : PairModule.{0} P) :
+    (hC : AlgebraicPointsSeparate C) (X : GKModule.{0} P) :
     X.V ≃ₗ[ℂ] (pairCoordinateTransport P Q φ j hi ha hC X).V :=
   LinearEquiv.refl ℂ X.V
 
@@ -104,11 +104,11 @@ private abbrev planeRay_frameFibre
 private theorem planeRay_frame_atPoint
     {B C g l : Type} [CommRing B] [HopfAlgebra ℂ B] [CommRing C] [HopfAlgebra ℂ C]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    (P : AlgebraicPair B g) (Q : AlgebraicPair C l) (φ : B →ₐc[ℂ] C) (j : l →ₗ⁅ℂ⁆ g)
+    (P : PairCoordinates B g) (Q : PairCoordinates C l) (φ : B →ₐc[ℂ] C) (j : l →ₗ⁅ℂ⁆ g)
     (hi : ∀ D : AlgebraicGroupLieAlgebra ℂ C, j (Q.inclusion D) = P.inclusion (coordinateTangentMap φ D))
     (ha : ∀ (k : C →ₐ[ℂ] ℂ) (y : l),
       j (atPoint k Q.adjoint y) = atPoint (k.comp φ.toAlgHom) P.adjoint (j y))
-    (hC : AlgebraicPointsSeparate C) (X : PairModule.{0} P)
+    (hC : AlgebraicPointsSeparate C) (X : GKModule.{0} P)
     (k : C →ₐ[ℂ] ℂ) (z : X.V) :
     planeRay_frameFibre P Q φ j hi ha hC X (atPoint (k.comp φ.toAlgHom) X.coaction z) =
       atPoint k (pairCoordinateTransport P Q φ j hi ha hC X).coaction
@@ -239,7 +239,7 @@ attribute [local reducible] originalNativeCompactWeightData
 set_option maxHeartbeats 15000000 in
 private theorem moving_sign_planes_conclusion_for_quotient
     (J : OrdinaryInduction.SRV.InductionGeometry (G) O T)
-    (hJ : (I₀).SameCompactRestrictions J) (Z : PairModule.{0} J.leviPair)
+    (hJ : (I₀).SameCompactRestrictions J) (Z : GKModule.{0} J.leviPair)
     (S : Finset L) (hS : S.card = j)
     (Z₀ : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ ↦ 2)
       (OrdinaryInduction.LinearLeviCoordinates.plane (Fib) (Pℓ) (coords))
@@ -247,7 +247,7 @@ private theorem moving_sign_planes_conclusion_for_quotient
     (ν : Module.Dual ℂ (G).splitSpace) (hν : J.IsDominant ν)
     (hreal : ∀ (X : (G).splitSpace) (X₀ : LieAlgebra.Symplectic.sp (Fin r) ℝ),
       X.val.val = (1 : ℂ) ⊗ₜ[ℝ] X₀ → (ν X).im = 0)
-    {Y : PairModule.{0} (P₀).algebraicPair}
+    {Y : GKModule.{0} (P₀).pairCoordinates}
     (hY : Y.IsIrreducible)
     (δ τ : CompactType (compactSymplecticCoordinateAlgebra r))
     (hδLowest : (originalNativeCompactWeightData r).IsLowest Y.coaction δ)
@@ -265,7 +265,7 @@ private theorem moving_sign_planes_conclusion_for_quotient
         centralOrdinaryFactorExponent hs hp η hη hlen hform ν i ≤ ℓ)
     (hmoving : ∃ i ∈ centralSignRayLines hs hp η hη hlen hform ν h, i ∈ S) 
     (q₀ : centralSignOrdinaryRay hs hp η hη hlen hform J Z ν h 0 ⟶ Y)
-    (hq₀ : Function.Surjective (PairModule.linearMap q₀)) :
+    (hq₀ : Function.Surjective (GKModule.linearMap q₀)) :
       MovingSignRayConclusion
         (fun v ↦ centralSignOrdinaryRay hs hp η hη hlen hform J Z ν h v.val)
         (fun v ↦ centralSignOppositeOrdinaryRay hs hp η hη hlen hform J Z ν h v.val)
@@ -572,7 +572,7 @@ private theorem moving_sign_planes_conclusion_for_quotient
       tangentFunctional_injective ((J.data.outer.parabolicData.compact.tangent_eq D₀).symm.trans
         (coordinateTangentMap_functional r₀ D₀).symm)
     have ht := coordinateTangentMap_conjugateInclusion hBₓ k r₀ rₓ eFrame.toBialgHom hConj D
-    have hk := (P₀).algebraicPair.inclusion_conjugateTangent (P₀).preservesBracket
+    have hk := (P₀).pairCoordinates.inclusion_conjugateTangent (P₀).preservesBracket
       (P₀).adjoint_differential
       (LieAlgebra.center_eq_bot (R := ℂ) («L» := ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin r) ℝ))
       k (coordinateTangentMap rₓ D)
@@ -972,7 +972,7 @@ private theorem moving_sign_planes_conclusion_for_quotient
       (lemma47SplitCompactComplexRestriction (wall i)).toCoalgHom τ.action
     letI := (WILeft v i).coaction
     ∀ f g : TauCeti.Comodule.Hom ℂ C (Fin τ.dim → ℂ) (WILeft v i).V,
-      (∀ x, PairModule.linearMap F (f x) = PairModule.linearMap F (g x)) → f = g
+      (∀ x, GKModule.linearMap F (f x) = GKModule.linearMap F (g x)) → f = g
   proof_checkpoint "hWallLocal"
   have hWallLocal (τ : CompactType (compactSymplecticCoordinateAlgebra r))
       (hτ : ExteriorTensorDetInverseEmbedding τ) (v : SignDeformationRay) (i : Fin l) :
@@ -1315,10 +1315,10 @@ private theorem moving_sign_planes_conclusion_for_quotient
             atPoint q dτ x) (zeroSignWallCircleCoordinate_evaluation (wall i) hWallEq hWallDistinct z)).symm.trans
             (hCircleWeights.2 k x hx z)
         · intro x hx
-          have hNorm : eR (PairModule.linearMap Fwall x) = scalar • ec x := by
+          have hNorm : eR (GKModule.linearMap Fwall x) = scalar • ec x := by
             apply fL.injective
             exact (fL.apply_symm_apply _).trans ((hScalar.2 x hx).trans (fL.map_smul scalar (ec x)).symm)
-          change scalar⁻¹ • eR (PairModule.linearMap Fwall x) = ec x
+          change scalar⁻¹ • eR (GKModule.linearMap Fwall x) = ec x
           rw [hNorm, smul_smul, inv_mul_cancel₀ hScalar.1, one_smul]
     · have hThree : Fintype.card (lemma47SplitFibre (wall i) (wₓ (wall i) p)) = 3 := by
         rw [hActiveCard]
@@ -1469,7 +1469,7 @@ private theorem moving_sign_planes_conclusion_for_quotient
           ∃ a : ℂ, a ≠ 0 ∧
             ∀ (f : TauCeti.Comodule.Hom ℂ Cw (Fin τ.dim → ℂ) X.V) u,
               atPoint xWall dτ u = (4 : ℂ) • u →
-                flagFibre (path i.succ) (ec' (PairModule.linearMap Fwall (f u))) =
+                flagFibre (path i.succ) (ec' (GKModule.linearMap Fwall (f u))) =
                   a • flagFibre (path i.castSucc) (ec (f u)) := by
         checked_auxiliary =>
           exact hNormalizingPlane p q hLeft hRight hn hActiveClass hThree
@@ -1482,7 +1482,7 @@ private theorem moving_sign_planes_conclusion_for_quotient
         have hNormalize := hScalar.2
         unfold injectiveOnType wallInjective
         change ∀ f g : TauCeti.Comodule.Hom ℂ Cw (Fin τ.dim → ℂ) X.V,
-          (∀ u, PairModule.linearMap Fwall (f u) = PairModule.linearMap Fwall (g u)) → f = g
+          (∀ u, GKModule.linearMap Fwall (f u) = GKModule.linearMap Fwall (g u)) → f = g
         intro f g hfg
         let fg : TauCeti.Comodule.Hom ℂ Cw (Fin τ.dim → ℂ) X.V :=
           ⟨f.toLinearMap - g.toLinearMap, by
@@ -1518,15 +1518,15 @@ private theorem moving_sign_planes_conclusion_for_quotient
       have hLift := hF.1
       have hin := hF.2
       have hEval : (WOut i).parameterEvaluation (P₀).preservesBracket (Wχ i) (WIRight v i) ∘ₗ
-          PairModule.linearMap (adjacent v i ≫ (eWR v i).hom) =
-          PairModule.linearMap F ∘ₗ ((WOut i).parameterEvaluation (P₀).preservesBracket (Wχ i)
-            (WILeft v i) ∘ₗ PairModule.linearMap (eWL v i).hom) := by
+          GKModule.linearMap (adjacent v i ≫ (eWR v i).hom) =
+          GKModule.linearMap F ∘ₗ ((WOut i).parameterEvaluation (P₀).preservesBracket (Wχ i)
+            (WILeft v i) ∘ₗ GKModule.linearMap (eWL v i).hom) := by
         apply LinearMap.ext
         intro z
-        have he := LinearMap.congr_fun (congrArg PairModule.linearMap hLift) z
+        have he := LinearMap.congr_fun (congrArg GKModule.linearMap hLift) z
         have hn := (WOut i).parameterEvaluation_map (P₀).preservesBracket (Wχ i) (WILeft v i) F
         exact (congrArg ((WOut i).parameterEvaluation (P₀).preservesBracket (Wχ i) (WIRight v i)) he).trans
-          (LinearMap.congr_fun hn (PairModule.linearMap (eWL v i).hom z))
+          (LinearMap.congr_fun hn (GKModule.linearMap (eWL v i).hom z))
       have hpost := (WOut i).parameterEvaluation_staged_multiplicity_injective
         (P₀).preservesBracket (Wχ i) (WILeft v i)
         (lemma47_original_parabolic_compact_tangent_span r (wall i)) rfl (eWL v i) (eWR v i)
@@ -1556,7 +1556,7 @@ private theorem moving_sign_planes_conclusion_for_quotient
   let U (v : SignDeformationRay) (i : Fin nFactors) := (FL v).obj (temperedFactors i)
   have inducedLimit (v : SignDeformationRay) :=
     NL.parameterFunctor_tempered_bilimit (χL v) (P₀).preservesBracket bL (Classical.choice hbL)
-  let diagram {W : Fin nFactors → PairModule.{0} (P₀).algebraicPair} {B : Bicone W} (_ : B.IsBilimit) := B
+  let diagram {W : Fin nFactors → GKModule.{0} (P₀).pairCoordinates} {B : Bicone W} (_ : B.IsBilimit) := B
   let B (v : SignDeformationRay) : Bicone (U v) := diagram (inducedLimit v)
   let eStage (v : SignDeformationRay) : S_pos v ≅ (B v).pt :=
     eStart v ≪≫ eL v ≪≫ (FL v).mapIso eT
@@ -1594,7 +1594,7 @@ private theorem moving_sign_planes_conclusion_for_quotient
       SectionThree.PositiveLanglandsImage (originalNativeCompactWeightData r)
         ((B v).ι i ≫ (eStage v).inv ≫ a v) := by
     let j := (eEnd v).inv
-    have hj := PairModule.injective_of_mono (eEnd v).inv
+    have hj := GKModule.injective_of_mono (eEnd v).inv
     have h := hKSPositive v first (path (Fin.last l)) (hLong v) cL
       hRefineL hFineOpposite (fun p q ↦ (horder v p q).symm)
       fL hfL (hBFlag first) (φL v)
@@ -1607,7 +1607,7 @@ private theorem moving_sign_planes_conclusion_for_quotient
       SectionThree.PositiveLanglandsImage (originalNativeCompactWeightData r) f) he)
         (h.comp_injective j hj)
   let mult (κ : CompactType (compactSymplecticCoordinateAlgebra r))
-      {X Y : PairModule.{0} (P₀).algebraicPair} (f : X ⟶ Y) :=
+      {X Y : GKModule.{0} (P₀).pairCoordinates} (f : X ⟶ Y) :=
     signMultiplicityMap κ f
   let evFlag (v : SignDeformationRay) (c : Flag) :=
     (NFlag c).parameterEvaluation (P₀).preservesBracket
@@ -1616,27 +1616,27 @@ private theorem moving_sign_planes_conclusion_for_quotient
     splitFlag_compactEquiv (grading c) (ZFlag c)
       (zeroPrincipalStageParameter (grading c) (φ v c))
       (zeroPrincipalStageParameter (grading c) (φ v₀ c)) rfl rfl
-  let fibreHom (A B : PairModule.{0} (P₀).algebraicPair) :=
+  let fibreHom (A B : GKModule.{0} (P₀).pairCoordinates) :=
     letI := A.coaction
     letI := B.coaction
     TauCeti.Comodule.Hom ℂ (ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra r) A.V B.V
-  let fibreComp (A B C : PairModule.{0} (P₀).algebraicPair)
+  let fibreComp (A B C : GKModule.{0} (P₀).pairCoordinates)
       (g : fibreHom B C) (f : fibreHom A B) : fibreHom A C :=
     letI := A.coaction
     letI := B.coaction
     letI := C.coaction
     TauCeti.Comodule.Hom.comp g f
-  let fibreLinear (A B : PairModule.{0} (P₀).algebraicPair)
+  let fibreLinear (A B : GKModule.{0} (P₀).pairCoordinates)
       (f : fibreHom A B) : A.V →ₗ[ℂ] B.V :=
     letI := A.coaction
     letI := B.coaction
     TauCeti.Comodule.Hom.toLinearMap f
-  have fibreNatural (A B : PairModule.{0} (P₀).algebraicPair) (f : fibreHom A B) :
+  have fibreNatural (A B : GKModule.{0} (P₀).pairCoordinates) (f : fibreHom A B) :
       (fibreLinear A B f).rTensor _ ∘ₗ A.coact = B.coact ∘ₗ fibreLinear A B f := by
     letI := A.coaction
     letI := B.coaction
     exact TauCeti.Comodule.Hom.map_coact f
-  have hCancelFlag (W : PairModule.{0} (P₀).algebraicPair) :
+  have hCancelFlag (W : GKModule.{0} (P₀).pairCoordinates) :
       letI := W.coaction
       letI := (XFlag v₀ first).coaction
       ∀ f g : TauCeti.Comodule.Hom ℂ (ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra r)
@@ -1653,8 +1653,8 @@ private theorem moving_sign_planes_conclusion_for_quotient
         (∀ v, Function.Bijective (dS v)) ∧
         (∀ v, D₀.long v ≫ (eDest v).hom =
           (D₀.inclusion v ≫ (eStart v).hom) ≫ KS.operator v first (path (Fin.last l)) (hLong v)) ∧
-        (∀ v u, jFlag v first (PairModule.linearMap (D₀.inclusion v ≫ (eStart v).hom) (dS v u)) =
-          PairModule.linearMap (D₀.inclusion v₀ ≫ (eStart v₀).hom) u) := by
+        (∀ v u, jFlag v first (GKModule.linearMap (D₀.inclusion v ≫ (eStart v).hom) (dS v u)) =
+          GKModule.linearMap (D₀.inclusion v₀ ≫ (eStart v₀).hom) u) := by
     refine Exists.elim (movingSign_select_positive_long (S := S_pos) («T» := S_neg)
       q₀ hq₀ hY δ hδLowest hm₀ U B hB eStage a hFibre hPositive) fun iSel hImage ↦ ?_
     proof_checkpoint "hSelectedLong"
@@ -1666,19 +1666,19 @@ private theorem moving_sign_planes_conclusion_for_quotient
     let evOuter (v : SignDeformationRay) :=
       NL.parameterEvaluation (P₀).preservesBracket (χL v) (temperedFactors iSel)
     have hEvalInc (v : SignDeformationRay) (u : (U v iSel).V) :
-        evFlag v first (PairModule.linearMap (inc v) u) =
-          evInner (PairModule.linearMap iT (evOuter v u)) :=
+        evFlag v first (GKModule.linearMap (inc v) u) =
+          evInner (GKModule.linearMap iT (evOuter v u)) :=
       planeRay_stage_evaluation NL (P₀).preservesBracket (χL v)
         (W := temperedFactors iSel) (V := TL) (X := XFlag v first)
         iT (eL v) (inc v) (hSummand v iSel).2.2 evInner (evFlag v first) (heL v) u
     proof_checkpoint "hIncNaturality"
     have hIncNaturality (v : SignDeformationRay) (u : (U v₀ iSel).V) :
-        jFlag v first (PairModule.linearMap (inc v) (dFibre v iSel u)) =
-          PairModule.linearMap (inc v₀) u :=
+        jFlag v first (GKModule.linearMap (inc v) (dFibre v iSel u)) =
+          GKModule.linearMap (inc v₀) u :=
       planeRay_compact_square (W₀ := U v₀ iSel) (W := U v iSel)
         (X₀ := XFlag v₀ first) (X := XFlag v first)
         (inc v₀) (inc v) (evFlag v₀ first) (evFlag v first) (evOuter v₀) (evOuter v)
-        (evInner.comp (PairModule.linearMap iT)) (dFibre v iSel) (jFlag v first)
+        (evInner.comp (GKModule.linearMap iT)) (dFibre v iSel) (jFlag v first)
         (hCancelFlag (U v₀ iSel)) (heFlag v first) (heFibre v iSel)
         (hEvalInc v) (hEvalInc v₀) u
     let D₀ := MovingSignSelectedLong.of_temperedSummand (S := S_pos) («T» := S_neg) U B eStage
@@ -1720,8 +1720,8 @@ private theorem moving_sign_planes_conclusion_for_quotient
     rw [hShift, hShift, hShift, hShift, hEq]
     ring
   have hMoveCompact (v : SignDeformationRay) (z : (XFlag v first).V) :
-      PairModule.linearMap (BMoveRay v₀) (jFlag v first z) =
-        jFlag v (path 0) (PairModule.linearMap (BMoveRay v) z) :=
+      GKModule.linearMap (BMoveRay v₀) (jFlag v first z) =
+        jFlag v (path 0) (GKModule.linearMap (BMoveRay v) z) :=
     hKSCompact v v₀ first (path 0) (hFirst v) (hFirst v₀)
       (hMoveEqual v) (jFlag v first) (jFlag v (path 0))
       (fun x ↦ congrArg (flagFibre first) (heFlag v first x))
@@ -1735,12 +1735,12 @@ private theorem moving_sign_planes_conclusion_for_quotient
     apply DFunLike.ext
     intro u
     have hu : dS v (sq κ v t u) = t u := (fibreEquiv v).apply_symm_apply (t u)
-    have hinc := (congrArg (fun z ↦ jFlag v first (PairModule.linearMap (inc v) z)) hu.symm).trans
+    have hinc := (congrArg (fun z ↦ jFlag v first (GKModule.linearMap (inc v) z)) hu.symm).trans
       (hIncNaturality v (sq κ v t u))
-    change jFlag v (path 0) (PairModule.linearMap (BMoveRay v) (PairModule.linearMap (inc v) (t u))) =
-      PairModule.linearMap (BMoveRay v₀) (PairModule.linearMap (inc v₀) (sq κ v t u))
-    exact (hMoveCompact v (PairModule.linearMap (inc v) (t u))).symm.trans
-      (congrArg (PairModule.linearMap (BMoveRay v₀)) hinc)
+    change jFlag v (path 0) (GKModule.linearMap (BMoveRay v) (GKModule.linearMap (inc v) (t u))) =
+      GKModule.linearMap (BMoveRay v₀) (GKModule.linearMap (inc v₀) (sq κ v t u))
+    exact (hMoveCompact v (GKModule.linearMap (inc v) (t u))).symm.trans
+      (congrArg (GKModule.linearMap (BMoveRay v₀)) hinc)
   have hjSign : 0 < j :=
     Exists.elim hmoving fun k hk ↦ (Finset.card_pos.mpr ⟨k, hk.2⟩).trans_eq hS
   have hδExterior : ExteriorTensorDetInverseEmbedding δ := by
@@ -1771,17 +1771,17 @@ private theorem moving_sign_planes_conclusion_for_quotient
   intro C M₁ z parameter I χ X ev E hE he
   proof_checkpoint "hFlagE"
   have hFlagE (v : SignDeformationRay) (z : (X 0).V) :
-      jFlag v first (PairModule.linearMap (eStart v).hom (E (v.val : ℂ) z)) =
-        PairModule.linearMap (eStart v₀).hom (E 0 z) := by
+      jFlag v first (GKModule.linearMap (eStart v).hom (E (v.val : ℂ) z)) =
+        GKModule.linearMap (eStart v₀).hom (E 0 z) := by
     let e (w : SignDeformationRay) : fibreHom (X 0) (S_pos w) :=
       @TauCeti.Comodule.Hom.mk ℂ (ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra r)
         (X 0).V (S_pos w).V _ _ _ _ _ _ (X 0).coaction _ _ (S_pos w).coaction
         (E (w.val : ℂ)).toLinearMap (hE (w.val : ℂ))
     let f (w : SignDeformationRay) :=
       fibreComp (X 0) (S_pos w) (XFlag w first)
-        (PairModule.toComoduleHom (PairModule.morphism_intertwines (eStart w).hom)) (e w)
+        (GKModule.toComoduleHom (GKModule.morphism_intertwines (eStart w).hom)) (e w)
     have hStartEval (w : SignDeformationRay) (y : (X 0).V) :
-        evFlag w first (PairModule.linearMap (eStart w).hom (E (w.val : ℂ) y)) =
+        evFlag w first (GKModule.linearMap (eStart w).hom (E (w.val : ℂ) y)) =
           ev 0 (atPoint k.ofConv (X 0).coaction y) := by
       calc
         _ = ev (w.val : ℂ) (atPoint k.ofConv (S_pos w).coaction (E (w.val : ℂ) y)) :=
@@ -1797,12 +1797,12 @@ private theorem moving_sign_planes_conclusion_for_quotient
     exact DFunLike.congr_fun hf z
   proof_checkpoint "hSelected"
   have hSelected (v : SignDeformationRay) (u : (D.selectedSource v₀).V) :
-      E (v.val : ℂ) ((E 0).symm (PairModule.linearMap (D.inclusion v₀) u)) =
-        PairModule.linearMap (D.inclusion v) (E' v u) := by
-    apply PairModule.injective_of_mono (eStart v).hom
+      E (v.val : ℂ) ((E 0).symm (GKModule.linearMap (D.inclusion v₀) u)) =
+        GKModule.linearMap (D.inclusion v) (E' v u) := by
+    apply GKModule.injective_of_mono (eStart v).hom
     apply (hjFlag v first).1
-    let w := PairModule.linearMap (D.inclusion v₀) u
-    have hw := congrArg (PairModule.linearMap (eStart v₀).hom) ((E 0).apply_symm_apply w)
+    let w := GKModule.linearMap (D.inclusion v₀) u
+    have hw := congrArg (GKModule.linearMap (eStart v₀).hom) ((E 0).apply_symm_apply w)
     exact (hFlagE v ((E 0).symm w)).trans (hw.trans (hIncNaturality v u).symm)
   proof_checkpoint "hSelected complete"
   exact hSelected
@@ -1811,7 +1811,7 @@ private theorem moving_sign_planes_conclusion_for_quotient
 /-- Proposition 4.5 on the prescribed quotient with discrete planes. -/
 theorem moving_sign_planes_prescribed_quotient
     (J : OrdinaryInduction.SRV.InductionGeometry (G) O T)
-    (hJ : (I₀).SameCompactRestrictions J) (Z : PairModule.{0} J.leviPair)
+    (hJ : (I₀).SameCompactRestrictions J) (Z : GKModule.{0} J.leviPair)
     (S : Finset L) (hS : S.card = j)
     (Z₀ : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ ↦ 2)
       (OrdinaryInduction.LinearLeviCoordinates.plane (Fib) (Pℓ) (coords))
@@ -1819,9 +1819,9 @@ theorem moving_sign_planes_prescribed_quotient
     (ν : Module.Dual ℂ (G).splitSpace) (hν : J.IsDominant ν)
     (hreal : ∀ (X : (G).splitSpace) (X₀ : LieAlgebra.Symplectic.sp (Fin r) ℝ),
       X.val.val = (1 : ℂ) ⊗ₜ[ℝ] X₀ → (ν X).im = 0)
-    {Y : PairModule.{0} (P₀).algebraicPair}
+    {Y : GKModule.{0} (P₀).pairCoordinates}
     (hY : Y.IsIrreducible)
-    (q : J.data.ordinaryFrom Z ν ⟶ Y) (hqs : Function.Surjective (PairModule.linearMap q))
+    (q : J.data.ordinaryFrom Z ν ⟶ Y) (hqs : Function.Surjective (GKModule.linearMap q))
     (δ τ : CompactType (compactSymplecticCoordinateAlgebra r))
     (hδLowest : (originalNativeCompactWeightData r).IsLowest Y.coaction δ)
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ
@@ -1840,7 +1840,7 @@ theorem moving_sign_planes_prescribed_quotient
     ∃ (q₀ : centralSignOrdinaryRay hs hp η hη hlen hform J Z ν h 0 ⟶ Y),
       (∃ e : J.data.ordinaryFrom Z ν ≅ centralSignOrdinaryRay hs hp η hη hlen hform J Z ν h 0,
         e.hom ≫ q₀ = q) ∧
-      Function.Surjective (PairModule.linearMap q₀) ∧
+      Function.Surjective (GKModule.linearMap q₀) ∧
       MovingSignRayConclusion
         (fun v ↦ centralSignOrdinaryRay hs hp η hη hlen hform J Z ν h v.val)
         (fun v ↦ centralSignOppositeOrdinaryRay hs hp η hη hlen hform J Z ν h v.val)

@@ -30,7 +30,7 @@ variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin n)
 
 local notation "w" => lemma47SplitAxis I₀ e d
 local notation "B" => ℂ ⊗[ℝ] lemma47SplitCompactCoordinate w
-local notation "M" => (originalSymplecticCartanPair m).algebraicPair
+local notation "M" => (originalSymplecticCartanPair m).pairCoordinates
 local notation "Levi" => lemma47SplitLeviPair w
 local notation "probe" => (lemma47SplitCompactProductPoint (n := n) (m := m)
   (R := R) (j := j) (b := b) e d hd he)
@@ -75,7 +75,7 @@ theorem lemma47PlaneProbe_line (A : ℕ) (i : Fin R) (z : ℂˣ) (l : Fin j ⊕ 
   exact h.trans (by rw [one_pow, one_smul])
 
 include e d hd he in
-theorem lemma47PlaneProbe_residual (H : PairModule M) (i : Fin R) (z : ℂˣ) :
+theorem lemma47PlaneProbe_residual (H : GKModule M) (i : Fin R) (z : ℂˣ) :
     atPoint (pprobe i z)
       (lemma47SplitResidualModule I₀ e d hd he (Equiv.refl (Fin m)) H).coaction = LinearMap.id := by
   apply LinearMap.ext
@@ -89,14 +89,14 @@ include e d hd he in
 /-- A nonnegative character degree occurring in one plane of the
 enlarged inducing coefficient is a discrete-series degree. -/
 theorem lemma47SplitInducingCoefficient_plane_degree (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : PairModule M) (i : Fin R) (a : ℤ) (ha : 0 ≤ a) (v : (indcoef A k hk H).V) (hv : v ≠ 0)
+    (H : GKModule M) (i : Fin R) (a : ℤ) (ha : 0 ≤ a) (v : (indcoef A k hk H).V) (hv : v ≠ 0)
     (h : ∀ z : ℂˣ, atPoint (pprobe i z) (indcoef A k hk H).coaction v = ((z ^ a).val : ℂ) • v) :
     ∃ r : ℕ, a = (k i : ℤ) + 2 * (r : ℤ) := by
   let L := lemma47SplitResidualModule I₀ e d hd he (Equiv.refl (Fin m)) H
   let ys := List.ofFn (fun i : Fin j ↦ line A (.inl i))
   let zs := List.ofFn (fun i : Fin b ↦ line A (.inr i))
-  let Q := zs.foldr PairModule.rationalTensorProduct L
-  let T := ys.foldr PairModule.rationalTensorProduct Q
+  let Q := zs.foldr GKModule.rationalTensorProduct L
+  let T := ys.foldr GKModule.rationalTensorProduct Q
   have hQ (z : ℂˣ) : atPoint (pprobe i z) Q.coaction = LinearMap.id := by
     refine pairTensorFold_atPoint_eq_id _ zs L ?_ (lemma47PlaneProbe_residual e d hd he H i z)
     intro X hX

@@ -274,7 +274,7 @@ theorem trivialLine_first_level_of_selected_signs {n : ℕ}
     {B V : Type} [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
     {Q : ProperThetaStableParabolic (originalSymplecticCartanPair (n + 1)) B}
     {C : BottomLayerCartan (originalNativeCompactWeightData (n + 1)) Q}
-    {X : HCModule (originalSymplecticCartanPair (n + 1)) V}
+    {X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V}
     (I : BottomLayerInput C X) (h23 : Theorem23Statement (originalSymplecticCartanPair (n + 1)))
     {μ ν : Fin (n + 1) → ℤ} (hstrip : IsHorizontalTwoStrip μ ν)
     (hμ : I.weight = originalNativeCompactWeight (n + 1) (fun a ↦ (μ a : ℂ)))

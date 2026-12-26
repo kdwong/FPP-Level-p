@@ -1,3 +1,4 @@
+import SharedGK.Points
 import ClassicalFPP.ProductCoordinateTensor
 import ClassicalFPP.ComplexPointHom
 
@@ -7,19 +8,6 @@ open WithConv
 open scoped TensorProduct
 
 namespace ClassicalFPP
-
-private def pointPullback {C D : Type*} [CommRing C] [Bialgebra ℂ C]
-    [CommRing D] [Bialgebra ℂ D] (f : C →ₐc[ℂ] D) :
-    WithConv (D →ₐ[ℂ] ℂ) →* WithConv (C →ₐ[ℂ] ℂ) where
-  toFun p := toConv (p.ofConv.comp f.toAlgHom)
-  map_one' := by
-    apply WithConv.ext
-    ext a
-    change (1 : WithConv (D →ₐ[ℂ] ℂ)) (f a) = (1 : WithConv (C →ₐ[ℂ] ℂ)) a
-    rw [AlgHom.convOne_apply, AlgHom.convOne_apply, CoalgHomClass.counit_comp_apply f]
-  map_mul' p q := by
-    apply WithConv.ofConv_injective
-    exact AlgHom.convMul_comp_bialgHom_distrib p q f
 
 variable (A₁ A₂ : Type*) [CommRing A₁] [HopfAlgebra ℝ A₁]
   [CommRing A₂] [HopfAlgebra ℝ A₂]
@@ -31,9 +19,9 @@ instance productPointGroup : Group (WithConv ((ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂)
 private def productPointRestriction :
     WithConv ((ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂)) →ₐ[ℂ] ℂ) →*
       (WithConv ((ℂ ⊗[ℝ] A₁) →ₐ[ℂ] ℂ) × WithConv ((ℂ ⊗[ℝ] A₂) →ₐ[ℂ] ℂ)) :=
-  (pointPullback (C := ℂ ⊗[ℝ] A₁) (D := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
+  (pointPullback (k := ℂ) (F := ℂ) (C := ℂ ⊗[ℝ] A₁) (D := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
     (productCoordinateInl A₁ A₂)).prod
-    (pointPullback (C := ℂ ⊗[ℝ] A₂) (D := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
+    (pointPullback (k := ℂ) (F := ℂ) (C := ℂ ⊗[ℝ] A₂) (D := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
       (productCoordinateInr A₁ A₂))
 
 private theorem productPointRestriction_bijective :

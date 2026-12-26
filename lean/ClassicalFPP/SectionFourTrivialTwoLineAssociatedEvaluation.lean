@@ -22,10 +22,10 @@ attribute [local instance] LieRing.ofAssociativeRing
 private def HasAssociatedTwoLineEvaluation
     {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+    {P : PairCoordinates A g} {L : PairCoordinates B l}
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule L)
     (j : planeLie →ₗ⁅ℂ⁆ g) (u : ℂ) : Prop :=
   let V := (N.parameterFunctor χ hP).obj Z
   let ev := N.parameterEvaluation hP χ Z
@@ -110,9 +110,9 @@ theorem lemma47AssociatedTwoLineWall_prescribedEvaluation
     (hsgn : ∀ i, sgn i = 1 ∨ sgn i = -1)
     (hgrade : ∀ i, w x (u i) = (sgn i : ℝ) * g (.inr (lines i)))
     (aNorm : ℕ) (k : Fin R → ℕ) (hk : ∀ j, 0 < k j)
-    (H : PairModule (originalSymplecticCartanPair m).algebraicPair)
+    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates)
     (t : Lemma47SplitBlock R j b → ℂ)
-    (Z : PairModule (L a))
+    (Z : GKModule (L a))
     (E : (lemma47SplitInducingCoefficient f g hg hi aNorm k hk H).V ≃ₗ[ℂ] Z.V)
     (hE : ∀ X v, E ((lemma47SplitInducingCoefficient f g hg hi aNorm k hk H).action
         (samePartitionLeviHom x a hp X) v) = Z.action X (E v)) :

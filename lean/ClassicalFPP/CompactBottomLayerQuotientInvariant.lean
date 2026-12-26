@@ -10,7 +10,7 @@ set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct ComplexConjugate
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -26,7 +26,7 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
 
 /-- The ACTUAL nilradical quotient map intertwines the original rational action. -/
 theorem compactOppositeNilradicalCoinvariant_atPoint_mkQ
-    (Y : PairModule.{u} (Q.compactOppositeParabolicPair hC hB))
+    (Y : GKModule.{u} (Q.compactOppositeParabolicPair hC hB))
     (p : B →ₐ[ℂ] ℂ) (v : Y.V) :
     atPoint p (Q.compactOppositeNilradicalCoinvariantCoaction hC hB Y)
         ((actionCoinvariantRelations (Y.action.toLinearMap.comp
@@ -34,15 +34,15 @@ theorem compactOppositeNilradicalCoinvariant_atPoint_mkQ
       (actionCoinvariantRelations (Y.action.toLinearMap.comp
         (LieHom.toLinearMap (LieSubalgebra.incl (Q.compactOppositeNilradical))))).mkQ
           (atPoint p Y.coaction v) := by
-  unfold compactOppositeNilradicalCoinvariantCoaction PairModule.subalgebraCoinvariantComodule
+  unfold compactOppositeNilradicalCoinvariantCoaction GKModule.subalgebraCoinvariantComodule
   apply actionCoinvariant_atPoint_mkQ
 
-variable (T : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+variable (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
   (hreal : P.AdjointDefinedOverReal)
 
 local notation "OT" => Q.compactOppositeTypeCoefficient hC hB T
 local notation "RT" => actionCoinvariantRelations
-  (LinearMap.comp (LieHom.toLinearMap (PairModule.action (OT)))
+  (LinearMap.comp (LieHom.toLinearMap (GKModule.action (OT)))
     (LieHom.toLinearMap (LieSubalgebra.incl (Q.compactOppositeNilradical))))
 local notation "QT" => Q.CompactOppositeNilradicalCoinvariants hC hB (OT)
 local notation "cQT" => Q.compactOppositeNilradicalCoinvariantCoaction hC hB (OT)
@@ -108,4 +108,3 @@ theorem compactBottomLayerQuotientReferenceForm_compactInvariant
     (Q.compactReference_invariant hC hB T hreal bT) p q s
 
 end ClassicalFPP.ProperThetaStableParabolic
-

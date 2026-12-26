@@ -41,7 +41,7 @@ reference form for which the Lie action in every real moving direction
 has symmetric linear part. -/
 theorem plateauTrivialLine_algebraic_compact_reference
     (D : Finset (Fin b)) (t : Lemma47SplitBlock R l b → ℂ)
-    (Z : PairModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d))) :
+    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d))) :
     let w := lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d
     let N := lemma47SplitNormalizedData w
     let χ := lemma47SplitDeterminantParameters w d

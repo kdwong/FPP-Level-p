@@ -22,7 +22,7 @@ theorem algebraicPointsSeparate_algEquiv
 variable {B C g h : Type u} [CommRing B] [HopfAlgebra ℂ B]
   [CommRing C] [HopfAlgebra ℂ C]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  (P : AlgebraicPair B g) (Q : AlgebraicPair C h)
+  (P : PairCoordinates B g) (Q : PairCoordinates C h)
   (φ : B →ₐc[ℂ] C) (j : h →ₗ⁅ℂ⁆ g) (hj : Function.Injective j)
   (Γ : PairConjugation P) (γ : CoordinateConjugation C)
   (κ : h ≃ₛₗ[starRingEnd ℂ] h)
@@ -60,7 +60,7 @@ def pairCoordinateConjugation : PairConjugation Q where
 /-- The transported representation retains every value of the original
 invariant Hermitian form. -/
 theorem exists_pairCoordinateTransport_form
-    (hC : AlgebraicPointsSeparate C) (X : PairModule.{u} P)
+    (hC : AlgebraicPointsSeparate C) (X : GKModule.{u} P)
     (H : X.InvariantHermitianForm Γ) :
     ∃ K : (pairCoordinateTransport P Q φ j hinc hadj hC X).InvariantHermitianForm
         (pairCoordinateConjugation P Q φ j hj Γ γ κ hκ hφ hinc hadj),

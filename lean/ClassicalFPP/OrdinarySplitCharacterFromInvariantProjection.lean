@@ -18,7 +18,7 @@ universe u
 variable {A B g l a : Type u} [CommRing A] [HopfAlgebra ℂ A]
   [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [LieRing l] [LieAlgebra ℂ l] [AddCommGroup a] [Module ℂ a]
-  {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+  {P : PairCoordinates A g} {L : PairCoordinates B l}
   (N : NormalizedData P L)
 
 /-- A surjective projection that annihilates brackets and is fixed by the

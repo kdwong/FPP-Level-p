@@ -1,6 +1,6 @@
 import ClassicalFPP.ExternalTensorInvariants
 import ClassicalFPP.FirstLevel
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedProduct
+import ClassicalFPP.RetainedCoinducedProduct
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoinductionExactness
 import Mathlib.LinearAlgebra.Contraction
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic

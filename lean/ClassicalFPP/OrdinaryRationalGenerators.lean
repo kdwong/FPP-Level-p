@@ -88,9 +88,9 @@ end EnvelopingGeneration
 section RationalExtension
 
 variable {A p : Type u} [CommRing A] [Bialgebra ℂ A] [LieRing p] [LieAlgebra ℂ p]
-  {P : AlgebraicPair A p} (X Y : PairModule.{u} P)
+  {P : PairCoordinates A p} (X Y : GKModule.{u} P)
 
-private theorem action_coaction (Z : PairModule.{u} P) (x : p) (v : Z.V) :
+private theorem action_coaction (Z : GKModule.{u} P) (x : p) (v : Z.V) :
     Z.coact (Z.action x v) = (TensorProduct.lift Z.action.toLinearMap).rTensor A
       (tensorCombine (P.adjoint.coact x ⊗ₜ[ℂ] Z.coact v)) := by
   let _ := P.adjoint
@@ -103,7 +103,7 @@ private theorem action_coaction (Z : PairModule.{u} P) (x : p) (v : Z.V) :
   rw [hF, tensor_coact, tensorCoact_tmul] at h
   exact h.symm
 
-/-- A Lie intertwiner between rational pair modules is colinear if it
+/-- A Lie intertwiner between rational joint modules is colinear if it
 is colinear on a rational generating subspace. -/
 theorem colinear_of_lie_generators
     {V : Type u} [AddCommGroup V] [Module ℂ V]

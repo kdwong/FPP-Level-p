@@ -31,7 +31,7 @@ variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin n)
   (d : Lemma47SplitBlock R j b → ℝ) (hd : ∀ i, 0 < d i) (he : Function.Injective d)
 
 local notation "S" => ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra m
-local notation "M" => (originalSymplecticCartanPair m).algebraicPair
+local notation "M" => (originalSymplecticCartanPair m).pairCoordinates
 local notation "B" => ℂ ⊗[ℝ] lemma47SplitCompactCoordinate (lemma47SplitAxis I₀ e d)
 local notation "O" => planeOrthogonalCoordinateAlgebra
 local notation "probe" => (lemma47SplitCompactProductPoint (n := n) (m := m)
@@ -84,7 +84,7 @@ theorem lemma47InducingResidual_atProductPoint
     (q : (ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra m) →ₐ[ℂ] ℂ)
     (p : Fin R → planeOrthogonalCoordinateAlgebra →ₐ[ℂ] ℂ)
     (s : Fin j ⊕ Fin b → ℂ) (hs : ∀ i, s i ^ 2 = 1)
-    (H : PairModule M) (v : H.V) :
+    (H : GKModule M) (v : H.V) :
     atPoint (probe q p s hs)
       (lemma47SplitResidualModule I₀ e d hd he (Equiv.refl (Fin m)) H).coaction v = atPoint q H.coaction v := by
   let x : B →ₐ[ℂ] ℂ := probe q p s hs

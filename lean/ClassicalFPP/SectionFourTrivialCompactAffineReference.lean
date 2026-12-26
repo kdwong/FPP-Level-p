@@ -103,7 +103,7 @@ private theorem exists_originalCompactReferenceForm_of_scalarEvaluation
 /-- An affine family with a positive compact form whose real linear term is symmetric. -/
 def HasOriginalCompactReference
     {E : Type} [AddCommGroup E] [Module ℂ E]
-    (S : PairModule.{0} (P).algebraicPair) (Y : ℂ → PairModule.{0} (P).algebraicPair)
+    (S : GKModule.{0} (P).pairCoordinates) (Y : ℂ → GKModule.{0} (P).pairCoordinates)
     (ε₀ : S.V →ₗ[ℂ] E) (ε : ∀ v, (Y v).V →ₗ[ℂ] E) : Prop :=
   ∃ (F : ∀ v : ℂ, S.V ≃ₗ[ℂ] (Y v).V)
     (Δ : g →ₗ[ℂ] Module.End ℂ S.V) (H : S.V →ₗ⋆[ℂ] S.V →ₗ[ℂ] ℂ),
@@ -122,7 +122,7 @@ def HasOriginalCompactReference
 
 theorem hasOriginalCompactReference_of_affine
     {E : Type} [AddCommGroup E] [Module ℂ E]
-    (S : PairModule.{0} (P).algebraicPair) (Y : ℂ → PairModule.{0} (P).algebraicPair)
+    (S : GKModule.{0} (P).pairCoordinates) (Y : ℂ → GKModule.{0} (P).pairCoordinates)
     (ε₀ : S.V →ₗ[ℂ] E) (ε : ∀ v, (Y v).V →ₗ[ℂ] E) (D : Finset (Fin n))
     (hAffine : HasAffineAlgebraicAction S Y ε₀ ε (zeroMovingLineEvaluation D))
     (hsep : ∀ v, (∀ k : K, ε₀ (atPoint (s k).ofConv S.coaction v) = 0) → v = 0) :

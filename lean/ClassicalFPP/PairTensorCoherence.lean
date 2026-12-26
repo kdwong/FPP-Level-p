@@ -8,10 +8,10 @@ noncomputable section
 open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 universe u
 variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair A g} (hA : AlgebraicPointsSeparate A) (X Y Z : PairModule.{u} P)
+  {P : PairCoordinates A g} (hA : AlgebraicPointsSeparate A) (X Y Z : GKModule.{u} P)
 
 /-- Inverse reassociation of the diagonal algebraic pair actions. -/
 def tensorAssocInvIso :
@@ -105,7 +105,7 @@ def tensorDualCompIso :
       (tensorDualAdjunction hA (tensorProduct Y Z hA))
 
 /-- Successive transposition is transposition in the tensor product after reassociation. -/
-theorem tensorDualCompIso_transpose (V : PairModule.{u} P)
+theorem tensorDualCompIso_transpose (V : GKModule.{u} P)
     (f : tensorProduct X (tensorProduct Y Z hA) hA ⟶ V) :
     (((tensorDualAdjunction hA Y).comp (tensorDualAdjunction hA Z)).homEquiv X V
         ((tensorRightAssocIso hA Y Z).hom.app X ≫ f)) ≫
@@ -122,4 +122,4 @@ theorem tensorDualCompIso_transpose (V : PairModule.{u} P)
   exact h
 
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

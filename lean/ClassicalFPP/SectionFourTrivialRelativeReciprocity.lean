@@ -1,6 +1,6 @@
 import ClassicalFPP.SectionFourTrivialRelativeCompactSpan
 import ClassicalFPP.SectionFourTrivialWallPointSeparation
-import ClassicalFPP.FullTangentRationalPairModule
+import ClassicalFPP.FullTangentRationalGKModule
 import ClassicalFPP.PairCoordinateAdjointTransport
 import ClassicalFPP.OrdinaryInductionAffineAction
 import ClassicalFPP.SectionFourCompactMatrixCovariance
@@ -24,17 +24,17 @@ section Reciprocity
 
 variable {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+    {P : PairCoordinates A g} {L : PairCoordinates B l}
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule.{0} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
 
 private def RelativeEvaluationBijective
     {V : Type} [AddCommGroup V] [Module ℂ V] (c : TauCeti.Comodule ℂ A V) : Prop :=
   Function.Bijective (N.parameterEvaluationCompactHom hP χ Z c)
 
 private theorem relativeEvaluationBijective_of_tangent_intersection
-    (Q : AlgebraicPair A P.inclusion.range) (V : PairModule.{0} Q)
+    (Q : PairCoordinates A P.inclusion.range) (V : GKModule.{0} Q)
     (hinc : P.inclusion.range.incl.comp Q.inclusion = P.inclusion)
     (hco : (P.inclusion.range.incl.toLinearMap.rTensor A).comp Q.adjoint.coact =
       P.adjoint.coact.comp P.inclusion.range.incl.toLinearMap)
@@ -91,7 +91,7 @@ private def splitLeviCompactSubcomodule (hBy : AlgebraicPointsSeparate (B y)) :
     exact ⟨conjugateTangent (toConv a) D, (splitLevi_tangent_conjugation y (toConv a) D).symm⟩)
 
 private def splitLeviCompactPair (hBy : AlgebraicPointsSeparate (B y)) :
-    AlgebraicPair (B y) (k) where
+    PairCoordinates (B y) (k) where
   inclusion := (L y).inclusion.rangeRestrict
   adjoint :=
     let _ := (L y).adjoint
@@ -150,7 +150,7 @@ set_option maxHeartbeats 550000 in
 module. Its isomorphism is given by the original inducing evaluation. -/
 theorem lemma47SplitWall_parameterEvaluation_bijective
     (χ : PairCharacter (lemma47SplitWallNormalizedData x y φ hφ hBx hxy).parabolicData.parabolicPair)
-    (Z : PairModule.{0} (lemma47SplitLeviPair x))
+    (Z : GKModule.{0} (lemma47SplitLeviPair x))
     {V : Type} [AddCommGroup V] [Module ℂ V] (c : TauCeti.Comodule ℂ (B y) V) :
     RelativeEvaluationBijective («P» := lemma47SplitLeviPair y) («L» := lemma47SplitLeviPair x)
       (lemma47SplitWallNormalizedData x y φ hφ hBx hxy) (lemma47SplitWallLevi_preservesBracket y) χ Z c := by
@@ -166,7 +166,7 @@ theorem lemma47SplitWall_parameterEvaluation_bijective
     (lemma47Split_relative_compact_span x y) ?_
   intro X hX
   obtain ⟨D, hD⟩ := hX
-  have hc : X.val.val ∈ (originalSymplecticCartanPair n).algebraicPair.inclusion.range :=
+  have hc : X.val.val ∈ (originalSymplecticCartanPair n).pairCoordinates.inclusion.range :=
     ⟨coordinateTangentMap (r y) D, congrArg Subtype.val hD⟩
   have hp : X.val.val ∈ (A x).inclusion.range := by
     rw [lemma47SplitCompactTangent_range]

@@ -111,7 +111,7 @@ theorem prescribedEndWall_adjacent_injective
     (hx : (m : ℝ) + 1 < (t' Jend).re)
     (k : Fin R → ℕ) (hk : ∀ j, 0 < k j)
     {U : Type} [AddCommGroup U] [Module ℂ U]
-    (H : HCModule (originalSymplecticCartanPair m) U) (hH : H.IsIrreducible)
+    (H : HarishChandraAction (originalSymplecticCartanPair m) U) (hH : H.IsIrreducible)
     (u₀ : U) (hu₀ : u₀ ≠ 0)
     (hscalar : ∀ M : Matrix (Fin m) (Fin m) ℂ,
       originalCompactMatrixAction m H.compactAction M u₀ = ((m + 1 : ℕ) * M.trace) • u₀)
@@ -124,14 +124,14 @@ theorem prescribedEndWall_adjacent_injective
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ (W μ))
     (hτ : (originalNativeCompactWeightData r).IsHighestWeight τ (W ν))
     (hocc : τ.Occurs (compactPieriTensorCoaction δ (lemma47SymmetricSquare r))) :
-    let Z := lemma47SplitInducingCoefficient e d hd he (m + 1) k hk H.toPairModule
-    ∀ (A : @Quiver.Hom (PairModule.{0} (originalSymplecticCartanPair r).algebraicPair)
+    let Z := lemma47SplitInducingCoefficient e d hd he (m + 1) k hk H.toGKModule
+    ∀ (A : @Quiver.Hom (GKModule.{0} (originalSymplecticCartanPair r).pairCoordinates)
         inferInstance (X Z false) (X Z true))
-      (T : @Quiver.Hom (PairModule.{0} P) inferInstance (V Z false) (V Z true)),
+      (T : @Quiver.Hom (GKModule.{0} P) inferInstance (V Z false) (V Z true)),
       (∀ u : (X Z false).V,
-        Rmap Z true (PairModule.linearMap A u) = PairModule.linearMap T (Rmap Z false u)) →
+        Rmap Z true (GKModule.linearMap A u) = GKModule.linearMap T (Rmap Z false u)) →
       PrescribedEndLowestNormalization e d hd he S s href i t v q Z (m + 1) T →
-      Function.Injective (PairModule.compactMultiplicityMap κ ((ρ τ.action).comp κ) A) := by
+      Function.Injective (GKModule.compactMultiplicityMap κ ((ρ τ.action).comp κ) A) := by
   classical
   intro Z A T hKS hnorm
   let aNorm := m + 1
@@ -140,7 +140,7 @@ theorem prescribedEndWall_adjacent_injective
   let π₁ := ρ (V Z true).coaction
   have habs := prescribedWall_abs_eq_iff_endBlockMap e d S hd he s href i Jend hcross
   let hEvaluations := prescribedEndWall_relativeEvaluations (n := r) (m := m) (R := R)
-    (j := j) (b := b) e d hd he S s href i t v q hcross aNorm k hk H.toPairModule
+    (j := j) (b := b) e d hd he S s href i t v q hcross aNorm k hk H.toGKModule
   let hzero := Classical.choose hEvaluations
   have hP := Classical.choose_spec hEvaluations
   have hActiveFrame (u : I₁) : axes (.inl u) = f (.inl u) := by
@@ -238,7 +238,7 @@ theorem prescribedEndWall_adjacent_injective
   have hFromMultiplicity {W' : Type} [AddCommGroup W'] [Module ℂ W']
       (σ : Representation ℂ K W') (equiv : σ.Equiv (D.toRepresentation.comp f₀))
       (h : Function.Injective (IntertwiningMap.llcomp σ π₀ π₁ iKS)) :
-      ∃ z ∈ D.toSubmodule, PairModule.linearMap T (g z) ≠ 0 := by
+      ∃ z ∈ D.toSubmodule, GKModule.linearMap T (g z) ≠ 0 := by
     let gPoint : Representation.IntertwiningMap (θWall.comp f₀) π₀ :=
       ⟨g.toLinearMap, fun p ↦ LinearMap.ext fun z ↦ g.isIntertwining _ _ p z⟩
     let inc : Representation.IntertwiningMap (D.toRepresentation.comp f₀) (θWall.comp f₀) :=
@@ -248,7 +248,7 @@ theorem prescribedEndWall_adjacent_injective
     have hComp : IntertwiningMap.llcomp σ π₀ π₁ iKS lift = 0 := by
       ext v
       have hv : (equiv v).val ∈ D.toSubmodule := (equiv v).property
-      have hT : PairModule.linearMap T (g (equiv v).val) = 0 := by
+      have hT : GKModule.linearMap T (g (equiv v).val) = 0 := by
         by_contra hT
         exact hZero ⟨(equiv v).val, hv, hT⟩
       change iKS (g (equiv v).val) = 0
@@ -441,7 +441,7 @@ theorem prescribedEndWall_adjacent_injective
       exact (show (-1 : ℂ) ≠ 1 by norm_num) (mul_left_cancel₀ hn (h.trans (mul_one _).symm))
     let ρZ : Representation ℂ K₀ Z.V := pointRepresentation («B» := B x) Z.coaction
     have hρℓ (z : Z.V) : ρZ pℓ z = (-1 : ℂ) ^ (aNorm - 1) • z :=
-      prescribedEndReflection_coefficient e d hd he q aNorm k hk H.toPairModule z
+      prescribedEndReflection_coefficient e d hd he q aNorm k hk H.toGKModule z
     have hReflection₀ (u : I₁ → ℂ) (hu : u i₀ = 0) :
         θ₀ (σ₀ pℓ) u = (-1 : ℂ) ^ aNorm • u :=
       endNativeCompactType_reflection_axisKernel aNorm false i₀ (G₀ (σ₀ pℓ)) hℓ u hu

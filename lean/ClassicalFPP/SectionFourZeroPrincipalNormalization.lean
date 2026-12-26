@@ -17,14 +17,6 @@ namespace ClassicalFPP.SectionFour
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-private theorem determinant_character_differential_one
-    {A h : Type*} [CommRing A] [HopfAlgebra ℂ A] [LieRing h] [LieAlgebra ℂ h]
-    {P : AlgebraicPair A h} (E : PairModule.{0} P) [FiniteDimensional ℂ E.V] (x : h) :
-    (pairDeterminantCharacter E 1).differential x = LinearMap.trace ℂ E.V (E.action x) := by
-  simp only [pairDeterminantCharacter, LinearMap.smul_apply, LinearMap.comp_apply,
-    Nat.cast_one, one_smul]
-  rfl
-
 variable (r : ℕ)
 private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin r) ℝ) :=
   Langlands.RealCoveringGroups.isKilling_sp
@@ -32,15 +24,15 @@ private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (F
   Langlands.RealCoveringGroups.isKilling_complexification
 local notation "B" => ZeroSignCoordinateAlgebra r
 local notation "g" => ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin r) ℝ
-local notation "P₀" => (originalSymplecticCartanPair r).algebraicPair
+local notation "P₀" => (originalSymplecticCartanPair r).pairCoordinates
 local notation "P" => zeroSignAmbientPair r
 local notation "S" => zeroSplitParabolic r
 local notation "Q" => zeroSplitParabolicPair r
 local notation "T" => zeroSignCartanPair r
 
-private abbrev signAdjointModule : PairModule (P) :=
-  PairModule.restrictCompact (coordinatePairRestriction (P₀) (zeroSignRestriction r))
-    (PairModule.adjointModule (P₀) (originalSymplecticCartanPair r).preservesBracket
+private abbrev signAdjointModule : GKModule (P) :=
+  GKModule.restrictCompact (coordinatePairRestriction (P₀) (zeroSignRestriction r))
+    (GKModule.adjointModule (P₀) (originalSymplecticCartanPair r).preservesBracket
       (originalSymplecticCartanPair r).adjoint_differential)
 
 theorem zeroSignAmbient_preservesBracket : EnvelopingCoaction.PreservesBracket (P).adjoint := by
@@ -70,8 +62,8 @@ private theorem split_adjoint_differential (D : AlgebraicGroupLieAlgebra ℂ B) 
 
 /-- The actual adjoint module of `A N`, the kernel of the projection
 from the minimal real parabolic to its finite compact inducing Cartan. -/
-def zeroSplitAdjointModule : PairModule.{0} (Q) :=
-  PairModule.adjointModule (Q) (zeroSplitParabolic_preservesBracket r) (split_adjoint_differential r)
+def zeroSplitAdjointModule : GKModule.{0} (Q) :=
+  GKModule.adjointModule (Q) (zeroSplitParabolic_preservesBracket r) (split_adjoint_differential r)
 
 private local instance : FiniteDimensional ℂ (zeroSplitAdjointModule r).V :=
   inferInstanceAs (FiniteDimensional ℂ S)
@@ -123,6 +115,6 @@ def zeroOrdinaryNormalizedData : OrdinaryInduction.NormalizedData (P₀) (T) whe
       (pairDeterminantCharacter (zeroSplitAdjointModule r) 1) (1 / 2)).differential x = _
     rw [pairCharacterDifferentialScale_differential]
     congr 1
-    exact determinant_character_differential_one (zeroSplitAdjointModule r) x
+    exact pairDeterminantCharacter_one_apply (zeroSplitAdjointModule r) x
 
 end ClassicalFPP.SectionFour

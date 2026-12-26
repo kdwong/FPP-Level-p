@@ -43,7 +43,7 @@ theorem prescribedEndReflection_relativeEvaluation
         OrdinaryInduction.splitDiagonalWeights (R := ℝ) x v)
     (i : Fin (complementaryWallTimes x (M.map (plateauTrivialLineAxis e))).card)
     (side : Bool) (a : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : PairModule (originalSymplecticCartanPair m).algebraicPair)
+    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates)
     (t : J → ℂ) (v : ℂ) :
     let Z := lemma47SplitInducingCoefficient e d hd he a k hk H
     let V := prescribedWallRelativeStandardModule e d hd he M s href Z i side t v

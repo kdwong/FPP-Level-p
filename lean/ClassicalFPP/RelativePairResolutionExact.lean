@@ -17,7 +17,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp H.incl.toLinearMap)
@@ -31,13 +31,13 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
 
 local notation "J" => relativePairProjectiveResolutionArbitrary H P Q hP hi hB hinc hder hQ
 local notation "j" => relativePairArbitraryResolutionHom H P Q hP hi hB hinc hder hQ
-local notation "F" => PairModule.tensorCoefficientComplexFunctor hB
+local notation "F" => GKModule.tensorCoefficientComplexFunctor hB
   (relativePairComplex H P Q hP hi hB hinc hder)
 
 /-- The actual standard resolutions and their prescribed coefficient maps
 form a short complex for every coefficient short complex. -/
-def relativePairArbitraryResolutionShortComplex (S : ShortComplex (PairModule.{u} P)) :
-    ShortComplex (ChainComplex (PairModule.{u} P) ℕ) :=
+def relativePairArbitraryResolutionShortComplex (S : ShortComplex (GKModule.{u} P)) :
+    ShortComplex (ChainComplex (GKModule.{u} P) ℕ) :=
   ShortComplex.mk (j S.X₁ S.f l hl h₁).hom (j S.X₂ S.g l hl h₁).hom (by
     change (F).map S.f ≫ (F).map S.g = 0
     rw [← Functor.map_comp, S.zero, Functor.map_zero])
@@ -45,10 +45,9 @@ def relativePairArbitraryResolutionShortComplex (S : ShortComplex (PairModule.{u
 /-- The actual standard relative projective resolutions preserve short
 exact coefficient sequences, without finite-dimensional coefficient hypotheses. -/
 theorem relativePairArbitraryResolutionShortComplex_shortExact
-    (S : ShortComplex (PairModule.{u} P)) (hS : S.ShortExact) :
+    (S : ShortComplex (GKModule.{u} P)) (hS : S.ShortExact) :
     (relativePairArbitraryResolutionShortComplex H P Q hP hi hB hinc hder hQ l hl h₁ S).ShortExact := by
   change (S.map (F)).ShortExact
-  exact PairModule.tensorCoefficientComplexFunctor_map_shortExact hB _ S hS
+  exact GKModule.tensorCoefficientComplexFunctor_map_shortExact hB _ S hS
 
 end ClassicalFPP.LieCochain
-

@@ -118,7 +118,7 @@ theorem planeDiscrete_isUnitarizableHarishChandra (k : ℕ) (hk : 0 < k) :
       planeOriginalPlaneCompact.subtype
       (planeDiscreteCompactAction k hk)
       (planeDiscreteActualLieAction k) :=
-  ⟨planeDiscreteActualHarishChandra k hk,
+  ⟨planeDiscreteActualCompactCompatibility k hk,
     planeDiscrete_isUnitarizable k hk⟩
 
 end ClassicalFPP.SectionFour.RealPlane

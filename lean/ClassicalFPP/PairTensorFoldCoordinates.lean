@@ -2,7 +2,7 @@ import ClassicalFPP.PairTensorFactorAction
 import ClassicalFPP.PairTrivialCoefficients
 import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 
-/-! Prescribed coordinates on a finite tensor product of algebraic pair modules. -/
+/-! Prescribed coordinates on a finite tensor product of algebraic joint modules. -/
 
 noncomputable section
 open scoped TensorProduct
@@ -62,18 +62,18 @@ theorem piTensorHeadTail_map {r : ℕ} (V : Fin (r + 1) → Type)
     piTensorHeadTail_tprod, TensorProduct.map_tmul]
 
 variable {B g : Type} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
 
-private def tensorFoldCoordinatesData {r : ℕ} (X : Fin r → PairModule.{0} P)
+private def tensorFoldCoordinatesData {r : ℕ} (X : Fin r → GKModule.{0} P)
     (V : Fin r → Type) [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)]
     (e : ∀ i, (X i).V ≃ₗ[ℂ] V i) :
-    { E : ((List.ofFn X).foldr PairModule.rationalTensorProduct
-        (PairModule.trivialCoefficients P (ModuleCat.of ℂ ℂ))).V ≃ₗ[ℂ] (⨂[ℂ] i, V i) //
+    { E : ((List.ofFn X).foldr GKModule.rationalTensorProduct
+        (GKModule.trivialCoefficients P (ModuleCat.of ℂ ℂ))).V ≃ₗ[ℂ] (⨂[ℂ] i, V i) //
       ∀ (p : B →ₐ[ℂ] ℂ) (f : ∀ i, Module.End ℂ (V i)),
         (∀ i v, e i (atPoint p (X i).coaction v) = f i (e i v)) →
         E.toLinearMap.comp
-          (atPoint p ((List.ofFn X).foldr PairModule.rationalTensorProduct
-            (PairModule.trivialCoefficients P (ModuleCat.of ℂ ℂ))).coaction) =
+          (atPoint p ((List.ofFn X).foldr GKModule.rationalTensorProduct
+            (GKModule.trivialCoefficients P (ModuleCat.of ℂ ℂ))).coaction) =
           (PiTensorProduct.map f).comp E.toLinearMap } := by
   induction r with
   | zero =>
@@ -84,8 +84,8 @@ private def tensorFoldCoordinatesData {r : ℕ} (X : Fin r → PairModule.{0} P)
     apply LinearMap.ext
     intro z
     change (PiTensorProduct.isEmptyEquiv (Fin 0)).symm
-      (atPoint p (PairModule.trivialCoefficients P (ModuleCat.of ℂ ℂ)).coaction z) = _
-    rw [PairModule.trivialCoefficients_atPoint]
+      (atPoint p (GKModule.trivialCoefficients P (ModuleCat.of ℂ ℂ)).coaction z) = _
+    rw [GKModule.trivialCoefficients_atPoint]
     rfl
   | succ r ih =>
     letI : ∀ i : Fin r, AddCommGroup (V i.succ) := fun i ↦ inferInstance
@@ -109,23 +109,23 @@ private def tensorFoldCoordinatesData {r : ℕ} (X : Fin r → PairModule.{0} P)
 
 /-- Applying each prescribed equivalence identifies the ordered finite
  tensor coefficient with the corresponding indexed tensor product. -/
-def pairTensorFoldCoordinates {r : ℕ} (X : Fin r → PairModule.{0} P)
+def pairTensorFoldCoordinates {r : ℕ} (X : Fin r → GKModule.{0} P)
     (V : Fin r → Type) [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)]
     (e : ∀ i, (X i).V ≃ₗ[ℂ] V i) :
-    ((List.ofFn X).foldr PairModule.rationalTensorProduct
-      (PairModule.trivialCoefficients P (ModuleCat.of ℂ ℂ))).V ≃ₗ[ℂ] (⨂[ℂ] i, V i) :=
+    ((List.ofFn X).foldr GKModule.rationalTensorProduct
+      (GKModule.trivialCoefficients P (ModuleCat.of ℂ ℂ))).V ≃ₗ[ℂ] (⨂[ℂ] i, V i) :=
   (tensorFoldCoordinatesData X V e).val
 
 /-- Factorwise point identities imply the full finite tensor identity
 in the prescribed coordinates. -/
-theorem pairTensorFoldCoordinates_atPoint {r : ℕ} (X : Fin r → PairModule.{0} P)
+theorem pairTensorFoldCoordinates_atPoint {r : ℕ} (X : Fin r → GKModule.{0} P)
     (V : Fin r → Type) [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)]
     (e : ∀ i, (X i).V ≃ₗ[ℂ] V i) (p : B →ₐ[ℂ] ℂ)
     (f : ∀ i, Module.End ℂ (V i))
     (h : ∀ i v, e i (atPoint p (X i).coaction v) = f i (e i v)) :
     (pairTensorFoldCoordinates X V e).toLinearMap.comp
-      (atPoint p ((List.ofFn X).foldr PairModule.rationalTensorProduct
-        (PairModule.trivialCoefficients P (ModuleCat.of ℂ ℂ))).coaction) =
+      (atPoint p ((List.ofFn X).foldr GKModule.rationalTensorProduct
+        (GKModule.trivialCoefficients P (ModuleCat.of ℂ ℂ))).coaction) =
       (PiTensorProduct.map f).comp (pairTensorFoldCoordinates X V e).toLinearMap :=
   (tensorFoldCoordinatesData X V e).property p f h
 

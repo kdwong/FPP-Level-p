@@ -1,8 +1,8 @@
 import ClassicalFPP.SectionFourTwoLineBorel
 import ClassicalFPP.SectionFourSignLieIntegral
 import ClassicalFPP.SectionFourTwoLineRotation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeATriangularOrthogonalTangent
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeATriangularOrthogonalIntersection
+import ClassicalFPP.RetainedTypeATriangularOrthogonalTangent
+import ClassicalFPP.RetainedTypeATriangularOrthogonalIntersection
 
 /-! The actual real two-line principal series: coordinate interchange,
 odd or even normalization, and full complex Lie intertwining. -/

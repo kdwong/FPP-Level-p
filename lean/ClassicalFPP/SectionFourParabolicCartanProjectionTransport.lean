@@ -126,7 +126,7 @@ positive subalgebra to the prescribed one gives the native infinitesimal
 character with the corresponding half-sum shift. -/
 theorem leviCharacter_of_innerCartanComparison
     {h : Type*} [LieRing h] [LieAlgebra ℂ h] [LieModule.IsTrivial h h]
-    (X : PairModule.{w} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
+    (X : GKModule.{w} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
     (i : h →ₗ⁅ℂ⁆ Q.l) (N : LieSubalgebra ℂ Q.l)
     (e : Q.l →ₗ⁅ℂ⁆ Q.l) (c : h →ₗ⁅ℂ⁆ Q.C.h)
     (hc : e.comp i = (j).comp c)

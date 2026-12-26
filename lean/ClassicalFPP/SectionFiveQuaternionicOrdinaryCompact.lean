@@ -58,8 +58,8 @@ local notation "hH" => quaternionicLieCentralizerAmbientPair_fixes (s + m) s H
 
 /-- The original adjoint representation restricted to the full compact
 split-element centralizer. -/
-abbrev quaternionicResidualOrdinaryAdjointModule : PairModule K :=
-  PairModule.restrictedAdjoint (P).algebraicPair K r
+abbrev quaternionicResidualOrdinaryAdjointModule : GKModule K :=
+  GKModule.restrictedAdjoint (P).pairCoordinates K r
     (P).preservesBracket (P).adjoint_differential
 
 local notation "X" => quaternionicResidualOrdinaryAdjointModule s m d
@@ -121,7 +121,7 @@ def quaternionicResidualOrdinaryParabolicSubcomodule :
   exact fun _ hx ↦ U.coact_mem hx
 
 /-- The ordinary parabolic with the full actual rational compact stabilizer. -/
-def quaternionicResidualOrdinaryParabolicPair : AlgebraicPair B q where
+def quaternionicResidualOrdinaryParabolicPair : PairCoordinates B q where
   inclusion :=
     { toFun D := ⟨(K).inclusion D, ordinaryCompact_inclusion_mem s m d D⟩
       map_add' D E := Subtype.ext ((K).inclusion.map_add D E)

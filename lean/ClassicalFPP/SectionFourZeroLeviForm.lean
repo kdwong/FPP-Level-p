@@ -34,12 +34,12 @@ section Transport
 
 variable {A B g h : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-    (P : AlgebraicPair A g) (Q : AlgebraicPair B h)
+    (P : PairCoordinates A g) (Q : PairCoordinates B h)
     (φ : A ≃ₐc[ℂ] B) (j : h ≃ₗ⁅ℂ⁆ g) (Γ : PairConjugation P) (γ : PairConjugation Q)
     (hinc : ∀ D, j (Q.inclusion D) = P.inclusion (coordinateTangentMap φ.toBialgHom D))
     (hadj : ∀ (k : B →ₐ[ℂ] ℂ) (z : h),
       j (atPoint k Q.adjoint z) = atPoint (k.comp φ.toBialgHom.toAlgHom) P.adjoint (j z))
-    (hB : AlgebraicPointsSeparate B) (X : PairModule.{0} P)
+    (hB : AlgebraicPointsSeparate B) (X : GKModule.{0} P)
 
 local notation "T₀" => pairCoordinateTransport P Q φ.toBialgHom j.toLieHom hinc hadj hB X
 
@@ -134,12 +134,12 @@ theorem originalZeroLeviCoordinate_conjugation
 
 /-- The actual invariant form on the residual factor retains all its
 values when the factor is viewed as an original symplectic representation. -/
-theorem exists_originalZeroLeviModule_form (Y : PairModule.{0} (L))
+theorem exists_originalZeroLeviModule_form (Y : GKModule.{0} (L))
     (H : Y.InvariantHermitianForm (ΓL)) :
-    HasTransportedForm (L) (originalSymplecticCartanPair n).algebraicPair (φ).symm (originalZeroLeviLieEquiv n).symm (ΓL) (Γ)
+    HasTransportedForm (L) (originalSymplecticCartanPair n).pairCoordinates (φ).symm (originalZeroLeviLieEquiv n).symm (ΓL) (Γ)
       (originalZeroLeviPair_inverse_inclusion n) (originalZeroLeviPair_inverse_adjoint n)
       (compactCoordinateAlgebraicPointsSeparate n) Y H :=
-  transportForm (L) (originalSymplecticCartanPair n).algebraicPair (φ).symm (originalZeroLeviLieEquiv n).symm (ΓL) (Γ)
+  transportForm (L) (originalSymplecticCartanPair n).pairCoordinates (φ).symm (originalZeroLeviLieEquiv n).symm (ΓL) (Γ)
     (originalZeroLeviPair_inverse_inclusion n) (originalZeroLeviPair_inverse_adjoint n)
     (compactCoordinateAlgebraicPointsSeparate n) Y
     (originalZeroLeviLieEquiv_conjugation n) (originalZeroLeviCoordinate_conjugation n) H
@@ -147,13 +147,13 @@ theorem exists_originalZeroLeviModule_form (Y : PairModule.{0} (L))
 /-- An invariant form on the original residual symplectic module has
 the same values when regarded on the actual zero-graded factor. -/
 theorem exists_zeroGradeModule_form_inverse (c : Fin n → ℝ) (hc : c = 0)
-    (Y : PairModule.{0} (originalGradedLeviPair n c))
+    (Y : GKModule.{0} (originalGradedLeviPair n c))
     (H : (zeroGradeModule c hc Y).InvariantHermitianForm (Γ)) :
-    HasDescendedForm (originalGradedLeviPair n c) (originalSymplecticCartanPair n).algebraicPair (zeroGradeCoordinateEquiv c hc)
+    HasDescendedForm (originalGradedLeviPair n c) (originalSymplecticCartanPair n).pairCoordinates (zeroGradeCoordinateEquiv c hc)
       (zeroGradeLieEquiv c hc) (originalGradedLeviPairConjugation n c) (Γ)
       (zeroGradePair_inclusion c hc) (zeroGradePair_adjoint c hc)
       (compactCoordinateAlgebraicPointsSeparate n) Y H := by
-  refine descendForm (originalGradedLeviPair n c) (originalSymplecticCartanPair n).algebraicPair (zeroGradeCoordinateEquiv c hc)
+  refine descendForm (originalGradedLeviPair n c) (originalSymplecticCartanPair n).pairCoordinates (zeroGradeCoordinateEquiv c hc)
     (zeroGradeLieEquiv c hc) (originalGradedLeviPairConjugation n c) (Γ)
     (zeroGradePair_inclusion c hc) (zeroGradePair_adjoint c hc)
     (compactCoordinateAlgebraicPointsSeparate n) Y ?_ ?_ H

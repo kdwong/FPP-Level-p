@@ -1,7 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixCartan
 import ClassicalFPP.SectionFourTrivialParabolicComparison
 import ClassicalFPP.OrdinaryParabolicAdjointTrace
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactOrthogonalSplit
+import ClassicalFPP.RetainedParabolicCompactOrthogonalSplit
 
 /-! The algebraic half-density on the real split parabolic. -/
 
@@ -201,9 +201,9 @@ real split parabolic. -/
 theorem lemma47SplitRadical_exists_surjective_ad :
     ∃ H : p₀, Function.Surjective (lemma47SplitRadicalAdjoint c H) := by
   let w := OrdinaryInduction.splitDiagonalWeights (R := ℝ) c
-  have hw : w = symplecticDiagonalCoordinate c := by
+  have hw : w = Langlands.signedDiagonalCoordinate c := by
     funext i
-    cases i <;> simp [w, OrdinaryInduction.splitDiagonalWeights, symplecticDiagonalCoordinate]
+    cases i <;> simp [w, OrdinaryInduction.splitDiagonalWeights, Langlands.signedDiagonalCoordinate]
   let H : p₀ := ⟨⟨Matrix.diagonal w, hw.symm ▸ diagonal_symplectic_mem c⟩,
     Matrix.blockTriangular_diagonal w⟩
   refine ⟨H, LinearMap.surjective_of_injective ?_⟩
@@ -218,7 +218,7 @@ theorem lemma47SplitRadical_exists_surjective_ad :
   · exact (lemma47SplitLeviProjection_ker c Y.val).mp Y.property i k he.le
   · have hz := congrArg (fun Z : u₀ ↦ Z.val.val.val i k) hY
     change ⁅Matrix.diagonal w, Y.val.val.val⁆ i k = 0 at hz
-    rw [symplectic_diagonal_bracket_entry] at hz
+    rw [Langlands.diagonal_lie_apply] at hz
     exact (mul_eq_zero.mp hz).resolve_left (sub_ne_zero.mpr he)
 
 /-- The algebraic half-density on a real split parabolic tangent is

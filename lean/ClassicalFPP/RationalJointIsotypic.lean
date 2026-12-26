@@ -35,7 +35,7 @@ theorem finite_jointIsotypic_of_rational_admissible
   have hf (T : Type u) [AddCommGroup T] [Module ℂ T] [FiniteDimensional ℂ T]
       (d : TauCeti.Comodule ℂ C T) : letI := d; letI := c;
         Module.Finite ℂ (Hom ℂ C T M) :=
-    finite_hom_of_coordinate_simple_tests c hadm hC l hl h1 T d
+    finite_hom_finite_source c hadm T d
   let : Module.Finite ℂ
       (IntertwiningMap (jointActionQuotient τ σ) ((pointRepresentation c).comp ε)) :=
     finite_pointHom_of_rational_finiteMultiplicity c ε hε hf _ (jointActionQuotient τ σ)

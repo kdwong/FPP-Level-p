@@ -68,8 +68,8 @@ theorem splitWallLevi_atPoint (f : B x →ₐ[ℂ] ℂ) (X : l y) :
   have hcorestrict :
       corestrictRationalComodule φ.toCoalgHom (P₀ y).adjoint = (P₀ x).adjoint := by
     change corestrictRationalComodule φ.toCoalgHom
-        (corestrictRationalComodule (r y).toCoalgHom (K).algebraicPair.adjoint) =
-      corestrictRationalComodule (r x).toCoalgHom (K).algebraicPair.adjoint
+        (corestrictRationalComodule (r y).toCoalgHom (K).pairCoordinates.adjoint) =
+      corestrictRationalComodule (r x).toCoalgHom (K).pairCoordinates.adjoint
     rw [corestrictRationalComodule_comp, hφ]
   exact (pairCoordinate_corestrict_atPoint φ (P₀ y).adjoint f X.val).symm.trans
     (congrArg (fun c : TauCeti.Comodule ℂ (B x) g ↦ atPoint f c X.val) hcorestrict)
@@ -91,8 +91,8 @@ include hφ in
 theorem splitWallLevi_tangent (T : AlgebraicGroupLieAlgebra ℂ (B x)) :
     ((O).inclusion T : g) = (P₀ x).inclusion T := by
   change ((L y).inclusion (coordinateTangentMap φ T) : g) = _
-  change (K).algebraicPair.inclusion (coordinateTangentMap (r y) (coordinateTangentMap φ T)) =
-    (K).algebraicPair.inclusion (coordinateTangentMap (r x) T)
+  change (K).pairCoordinates.inclusion (coordinateTangentMap (r y) (coordinateTangentMap φ T)) =
+    (K).pairCoordinates.inclusion (coordinateTangentMap (r x) T)
   rw [← show coordinateTangentMap (φ.comp (r y)) T =
     coordinateTangentMap (r y) (coordinateTangentMap φ T) from
       DFunLike.congr_fun (coordinateTangentMap_comp (r y) φ) T, hφ]
@@ -100,7 +100,7 @@ theorem splitWallLevi_tangent (T : AlgebraicGroupLieAlgebra ℂ (B x)) :
 include hφ hBx in
 /-- The actual relative parabolic in the wall Levi, with its inherited
 fine rational compact group and tangent inclusion. -/
-def lemma47SplitWallParabolicPair : AlgebraicPair (B x) D where
+def lemma47SplitWallParabolicPair : PairCoordinates (B x) D where
   inclusion :=
     { toLinearMap := (O).inclusion.toLinearMap.codRestrict (D).toSubmodule (fun T ↦ by
         change ((O).inclusion T : g) ∈ p x

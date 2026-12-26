@@ -15,21 +15,21 @@ namespace ClassicalFPP.SectionFour
 attribute [local instance] LieRing.ofAssociativeRing
 
 variable {r : ℕ} {t : Type} [LieRing t] [LieAlgebra ℂ t]
-  (T : AlgebraicPair (ZeroSignCoordinateAlgebra r) t)
+  (T : PairCoordinates (ZeroSignCoordinateAlgebra r) t)
 
 /-- The one-dimensional fine representation belonging to a literal
 character of the finite diagonal sign Cartan. -/
-abbrev zeroFineSignModule (g : ZeroSignCharacters r) : PairModule.{0} T :=
-  squareOnePairModule T
+abbrev zeroFineSignModule (g : ZeroSignCharacters r) : GKModule.{0} T :=
+  squareOneGKModule T
     ⟨MonoidAlgebra.of ℂ (ZeroSignCharacters r) g, MonoidAlgebra.isGroupLikeElem_of g⟩
     (by rw [pow_two, ← map_mul, zeroSignCharacter_mul_self, map_one])
 
 theorem zeroFineSignModule_fine (g : ZeroSignCharacters r) :
     OrdinaryInduction.IsFineAt (zeroFineSignModule T g) 0 := by
-  refine ⟨(show Module.Finite ℂ ℂ from inferInstance), squareOnePairModule_irreducible _ _ _, ?_⟩
+  refine ⟨(show Module.Finite ℂ ℂ from inferInstance), squareOneGKModule_irreducible _ _ _, ?_⟩
   change ∀ x (v : ℂ), _
   intro x v
-  simpa only [LinearMap.zero_apply, zero_smul] using squareOnePairModule_action T _ _ x v
+  simpa only [LinearMap.zero_apply, zero_smul] using squareOneGKModule_action T _ _ x v
 
 /-- Every nonzero rational representation of the actual finite sign
 Cartan contains an actual one-dimensional fine representation. -/
@@ -52,7 +52,7 @@ theorem zeroFineSignModule_exists
     change ℂ at z
     change d.coact (z • v) =
       (f.rTensor (ZeroSignCoordinateAlgebra r)) ((zeroFineSignModule T g).coact z)
-    rw [map_smul, hd, squareOnePairModule_coact, LinearMap.rTensor_tmul]
+    rw [map_smul, hd, squareOneGKModule_coact, LinearMap.rTensor_tmul]
     rfl
 
 section Original
@@ -66,10 +66,10 @@ private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (F
 /-- Fine-character occurrence in the prescribed original compact type
 is derived from its actual restriction, without an occurrence hypothesis. -/
 theorem zeroPrincipal_fine_occurs
-    (T : AlgebraicPair (ZeroSignCoordinateAlgebra r) t)
+    (T : PairCoordinates (ZeroSignCoordinateAlgebra r) t)
     (N : OrdinaryInduction.ZeroFinePrincipalData r T)
     (δ : CompactType (compactSymplecticCoordinateAlgebra r)) :
-    ∃ γ : PairModule.{0} T, OrdinaryInduction.IsFineAt γ 0 ∧
+    ∃ γ : GKModule.{0} T, OrdinaryInduction.IsFineAt γ 0 ∧
       Module.finrank ℂ γ.V = 1 ∧ N.FineOccurs γ δ := by
   let d := corestrictRationalComodule N.induction.parabolicData.compact.coordinate.toCoalgHom
     δ.action

@@ -57,7 +57,7 @@ def contentStagesNormalizedParameter (lam : Wgt) : Wgt :=
 /-- The complete infinitesimal character of actual normalized rational
 relative coinduction, with its actual outer-Levi Cartan projection. -/
 theorem contentStages_normalizedCoinduction_cartanCharacter
-    (Z : PairModule.{0} (Q₁).leviPair) (lam : Module.Dual ℂ (originalNativeFullCartan n))
+    (Z : GKModule.{0} (Q₁).leviPair) (lam : Module.Dual ℂ (originalNativeFullCartan n))
     (hZ : (Q₁).HasLeviInfinitesimalCharacter Z lam) :
     ∃ p : Subalgebra.center ℂ (U (Q₂).l) →ₐ[ℂ] U (Q₂).C.h,
       (∀ z : Subalgebra.center ℂ (U (Q₂).l), z.val -
@@ -112,7 +112,7 @@ theorem contentStages_normalizedCoinduction_cartanCharacter
 character. The displayed parameter records both Cartan normalizations
 and the actual determinant differential. -/
 theorem contentStages_rightInduction_hasLeviInfinitesimalCharacter
-    (Z : PairModule.{0} (Q₁).leviPair) (lam : Module.Dual ℂ (originalNativeFullCartan n))
+    (Z : GKModule.{0} (Q₁).leviPair) (lam : Module.Dual ℂ (originalNativeFullCartan n))
     (hZ : (Q₁).HasLeviInfinitesimalCharacter Z lam) (k : ℕ) :
     (Q₂).HasLeviInfinitesimalCharacter
       (((N).relative.rightInductionFunctor (Q₂).levi_preservesBracket k).obj Z)

@@ -126,10 +126,14 @@ private theorem prescribedWallLabel_crossingForm
 /-- For every wall in the complementary sequence, the exact
 comparisons lost in passing to the coarser parabolic are described by
 one complementary root. -/
-theorem exists_prescribedWallSequence
-    (e : Fin m ⊕ Sigma I ≃ Fin n) (S : Finset (Fin b)) (hS : S.Nonempty) :
+theorem exists_prescribedWallSequence_preserving_order
+    (e : Fin m ⊕ Sigma I ≃ Fin n) (S : Finset (Fin b)) (hS : S.Nonempty)
+    (g₀ : J → ℝ) (hg₀ : ∀ i, 0 < g₀ i) (hi₀ : Function.Injective g₀)
+    (hr₀ : ∀ i j : Ax, w (slopes e S) i < w (slopes e S) j →
+      w (lemma47SplitAxis I e g₀) i < w (lemma47SplitAxis I e g₀) j) :
     ∃ g : J → ℝ,
       (∀ i, 0 < g i) ∧ Function.Injective g ∧
+      (∀ i j, g₀ i < g₀ j → g i < g j) ∧
       (∀ i j : Ax, w (slopes e S) i < w (slopes e S) j → w (lemma47SplitAxis I e g) i < w (lemma47SplitAxis I e g) j) ∧
       Nonempty (let x := lemma47SplitAxis I e g
         { s : ComplementaryWallSequence x (axes e S) //
@@ -140,10 +144,11 @@ theorem exists_prescribedWallSequence
               w (complementaryWallLine x (axes e S) (s.wall k)) i = w (complementaryWallLine x (axes e S) (s.wall k)) j) ↔
               r.Crosses (prescribedWallLabel e i) (prescribedWallLabel e j) }) := by
   classical
-  obtain ⟨g,hg,hi,href,hsep⟩ := exists_plateauTrivialLine_separated_wallTimes e S
+  obtain ⟨g,hg,hi,hord,href,hsep⟩ :=
+    exists_plateauTrivialLine_separated_wallTimes_preserving_order e S g₀ hg₀ hi₀ hr₀
   let x := lemma47SplitAxis I e g
   obtain ⟨s⟩ := exists_complementaryWallSequence x (axes e S) hS.map href
-  refine ⟨g,hg,hi,href,⟨⟨s,?_⟩⟩⟩
+  refine ⟨g,hg,hi,hord,href,⟨⟨s,?_⟩⟩⟩
   intro k
   have hm : s.wall k ∈ complementaryWallTimes x (axes e S) := by
     have hk : s.wall k ∈ Set.range s.wall := ⟨k,rfl⟩
@@ -172,5 +177,25 @@ theorem exists_prescribedWallSequence
     have hTime := congrArg (fun F : Module.Dual ℝ (J → ℝ) ↦ F g) hForm
     rw [complementaryWallTimeForm_apply, complementaryWallTimeForm_apply, hwall] at hTime
     exact ⟨hij,hTime⟩
+
+/-- A sequence with separated wall times, with no prescribed
+ordering of the fixed blocks. -/
+theorem exists_prescribedWallSequence
+    (e : Fin m ⊕ Sigma I ≃ Fin n) (S : Finset (Fin b)) (hS : S.Nonempty) :
+    ∃ g : J → ℝ,
+      (∀ i, 0 < g i) ∧ Function.Injective g ∧
+      (∀ i j : Ax, w (slopes e S) i < w (slopes e S) j → w (lemma47SplitAxis I e g) i < w (lemma47SplitAxis I e g) j) ∧
+      Nonempty (let x := lemma47SplitAxis I e g
+        { s : ComplementaryWallSequence x (axes e S) //
+          ∀ k : Fin (complementaryWallTimes x (axes e S)).card,
+          ∃ r : ComplementaryRootSignature J, r.Valid (movingBlocks S) ∧ ∀ i j : Ax,
+            (w (complementaryWallLine x (axes e S) (s.chamber k.succ)) i <
+              w (complementaryWallLine x (axes e S) (s.chamber k.succ)) j ∧
+              w (complementaryWallLine x (axes e S) (s.wall k)) i = w (complementaryWallLine x (axes e S) (s.wall k)) j) ↔
+              r.Crosses (prescribedWallLabel e i) (prescribedWallLabel e j) }) := by
+  obtain ⟨g₀,hg₀,hi₀,hr₀⟩ := exists_plateauTrivialLine_refining_splitGrading e S
+  obtain ⟨g,hg,hi,_,href,hs⟩ :=
+    exists_prescribedWallSequence_preserving_order e S hS g₀ hg₀ hi₀ hr₀
+  exact ⟨g,hg,hi,href,hs⟩
 
 end ClassicalFPP.SectionFour

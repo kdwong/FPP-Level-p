@@ -18,7 +18,7 @@ variable {A₀ B g₀ V : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
   {P : CartanPair A₀ g₀} {D : CompactWeightData P}
   {Q : ProperThetaStableParabolic P B} {C : BottomLayerCartan D Q}
-  {X : HCModule P V} (I : BottomLayerInput C X) (h23 : Theorem23Statement P)
+  {X : HarishChandraAction P V} (I : BottomLayerInput C X) (h23 : Theorem23Statement P)
 
 local notation "Z" => I.selectedLevi h23
 

@@ -12,11 +12,11 @@ set_option maxHeartbeats 600000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair B g} (X : PairModule.{u} P)
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g} (X : GKModule.{u} P)
   {I : Type*} [Fintype I] [DecidableEq I] (b : Module.Basis I ℂ X.V)
 
 local notation "S" => SymmetricAlgebra ℂ X.V
@@ -62,7 +62,7 @@ theorem symmetricHomogeneousCoordinates_injective (n : ℕ) :
   exact congrArg (fun z : homogeneousSubmodule I ℂ n ↦ z.val) h
 
 /-- Every homogeneous symmetric coefficient of a finite-dimensional
-pair module is finite-dimensional. -/
+joint module is finite-dimensional. -/
 instance symmetricHomogeneous_finite [FiniteDimensional ℂ X.V] (n : ℕ) :
     FiniteDimensional ℂ (symmetricHomogeneous X n).V := by
   let b := Module.finBasis ℂ X.V
@@ -71,4 +71,4 @@ instance symmetricHomogeneous_finite [FiniteDimensional ℂ X.V] (n : ℕ) :
   exact Module.Finite.of_injective (symmetricHomogeneousCoordinates X b n)
     (symmetricHomogeneousCoordinates_injective X b n)
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

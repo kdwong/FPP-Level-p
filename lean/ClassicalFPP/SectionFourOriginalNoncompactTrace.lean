@@ -170,7 +170,7 @@ theorem originalContent_noncompactShift
 /-- Coordinates of the actual Levi lowest weight supplied by Theorem 2.3. -/
 theorem originalSelectedLevi_lowest_coordinates
     {W : Type} [AddCommGroup W] [Module ℂ W]
-    (X : HCModule (originalSymplecticCartanPair n) W)
+    (X : HarishChandraAction (originalSymplecticCartanPair n) W)
     (C₀ : BottomLayerCartan (D₀) (Q)) (lambdaA : C₀.Weight)
     (Z : CorrespondingLeviDatum C₀ X
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))) lambdaA) :
@@ -205,7 +205,7 @@ theorem originalSelectedLevi_lowest_coordinates
 actual selected Levi representation translated by n+1. -/
 theorem originalSelectedLevi_folded_weight_translation
     {W : Type} [AddCommGroup W] [Module ℂ W]
-    (X : HCModule (originalSymplecticCartanPair n) W)
+    (X : HarishChandraAction (originalSymplecticCartanPair n) W)
     (C₀ : BottomLayerCartan (D₀) (Q)) (lambdaA : C₀.Weight)
     (Z : CorrespondingLeviDatum C₀ X
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))) lambdaA)

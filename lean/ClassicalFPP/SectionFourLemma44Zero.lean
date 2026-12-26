@@ -41,7 +41,7 @@ theorem centralNormalInductionStatement_zero
     (show ∃ (S : Set.powersetCard (Fin n) j) (nu : Module.Dual ℂ (Fin n → ℂ)),
       OrdinaryInduction.ZeroFinePrincipalData.IsDominant nu ∧
       (∀ i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate nu i).im = 0) ∧
-      OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toPairModule
+      OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule
         ((originalZeroFinePrincipalData n).principal (centralSubsetSignModule S.val) nu)
       from ⟨S, nu, hdom, hnureal, hquotient⟩)
 

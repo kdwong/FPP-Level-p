@@ -67,7 +67,7 @@ theorem determinantCharacter_unitary (hP : P.AdjointReal) {p : B →ₐ[ℂ] ℂ
   have h := conj_det_mul_det_eq_one Q.radicalKillingPairing Q.radicalKillingPairing_separating T hi
   rwa [show T.det = p Q.determinantCharacter from det_atPoint p Q.radicalCoaction] at h
 
-variable (Z : PairModule.{v} Q.leviPair)
+variable (Z : GKModule.{v} Q.leviPair)
 
 private theorem normalizedLevi_atPoint (p : B →ₐ[ℂ] ℂ) (x : Z.V) :
     atPoint p (Q.normalizedLevi Z).coaction x = p Q.determinantCharacter • atPoint p Z.coaction x := by

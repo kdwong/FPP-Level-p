@@ -35,6 +35,6 @@ generality:
 
 **Existing declarations.** `ClassicalFPP.centralKernel_descent`, `ClassicalFPP.invariant_subspace_inflation_iff`, `ClassicalFPP.hermitian_invariance_inflation_iff`.
 
-**Direct dependencies.** [[node:classical_fpp.result_2_1|Definition 2.1]], [[node:classical_fpp.result_2_3|External theorem 2.3]], [[node:classical_fpp.central_descent_core|Descent of representations and intertwining maps through a quotient]], [[node:classical_fpp.cohom|Normalized cohomological induction and weakly good realizations]].
+**Direct dependencies.** [[node:classical_fpp.result_2_1|Definition 2.1]], [[node:classical_fpp.result_2_3|Theorem 2.3]], [[node:classical_fpp.central_descent_core|Descent of representations and intertwining maps through a quotient]], [[node:classical_fpp.cohom|Normalized cohomological induction and weakly good realizations]].
 
 [Paper, p. 33](../../../../paper/FPP_Classical_Revised.pdf#page=33) · [TeX source, line 1771](../../../../paper/FPP_Classical_Revised.tex#L1771).

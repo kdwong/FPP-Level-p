@@ -14,14 +14,14 @@ universe u
 
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
   {C : UnitaryMatrixCoordinates F} {d : UnitaryBlockDatum p q}
   {B D : Type u} [CommRing B] [HopfAlgebra ℂ B] [CommRing D] [HopfAlgebra ℂ D]
 
 /-- The character constructed from the original defining representation
 has the exact trace differential and full determinant at every point. -/
 theorem unitaryDefiningDeterminant_character
-    (E : PairModule.{u} P) [FiniteDimensional ℂ E.V]
+    (E : GKModule.{u} P) [FiniteDimensional ℂ E.V]
     (b : Module.Basis (Fin (p + q)) ℂ E.V)
     (hlie : ∀ x, LinearMap.toMatrix b b (E.action x) = C.lie x)
     (hpoint : ∀ f : (ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ,
@@ -48,12 +48,12 @@ selects the twist of the original designated constituent, through the same
 principal-series and normalized cohomological induction maps. -/
 theorem unitaryDefiningDeterminant_selectedConstituent
     (Q : C.BlockInductionCoordinates d B D) (hd : d.IsValid)
-    (E : PairModule.{u} P) [FiniteDimensional ℂ E.V]
+    (E : GKModule.{u} P) [FiniteDimensional ℂ E.V]
     (b : Module.Basis (Fin (p + q)) ℂ E.V)
     (hlie : ∀ x, LinearMap.toMatrix b b (E.action x) = C.lie x)
     (hpoint : ∀ f : (ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ,
       LinearMap.toMatrix b b (atPoint f E.coaction) = C.compactCoordinateMatrix.map f)
-    (X : PairModule.{u} P) (hX : Q.Selects X) (n : ℕ) :
+    (X : GKModule.{u} P) (hX : Q.Selects X) (n : ℕ) :
     (translateUnitaryInductionCoordinates Q (n : ℤ)).Selects
       (pairCharacterTwist (pairDeterminantCharacter E n) X) := by
   obtain ⟨ht, hp⟩ := unitaryDefiningDeterminant_character E b hlie hpoint n

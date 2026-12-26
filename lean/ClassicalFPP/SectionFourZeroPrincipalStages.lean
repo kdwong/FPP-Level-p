@@ -1,5 +1,6 @@
 import Lean.Elab.Tactic.ElabTerm
 import Lean.Meta.AppBuilder
+import ClassicalFPP.SplitTemperedInduction
 import ClassicalFPP.SectionFourZeroPrincipalHaarTrace
 import ClassicalFPP.SectionFourLemma47Normalization
 import ClassicalFPP.SectionFourLemma47SplitDeterminantParameter
@@ -34,6 +35,24 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 private local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
 private local instance (n : ℕ) :
     IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_complexification
+
+/-- The original minimal flag has no repeated signed diagonal entries. -/
+theorem zeroPrincipalSplitGrading_signed_injective {r : ℕ} :
+    Function.Injective (OrdinaryInduction.splitDiagonalWeights (R := ℝ) (zeroPrincipalSplitGrading r)) := by
+  intro i j h
+  rcases i with i | i <;> rcases j with j | j
+  · change (r : ℝ) - i.val = (r : ℝ) - j.val at h
+    exact congrArg Sum.inl (Fin.ext (by exact_mod_cast (show (i.val : ℝ) = j.val by linarith)))
+  · change (r : ℝ) - i.val = -((r : ℝ) - j.val) at h
+    have hi : (i.val : ℝ) < r := by exact_mod_cast i.isLt
+    have hj : (j.val : ℝ) < r := by exact_mod_cast j.isLt
+    linarith
+  · change -((r : ℝ) - i.val) = (r : ℝ) - j.val at h
+    have hi : (i.val : ℝ) < r := by exact_mod_cast i.isLt
+    have hj : (j.val : ℝ) < r := by exact_mod_cast j.isLt
+    linarith
+  · change -((r : ℝ) - i.val) = -((r : ℝ) - j.val) at h
+    exact congrArg Sum.inr (Fin.ext (by exact_mod_cast (show (i.val : ℝ) = j.val by linarith)))
 
 variable {n : ℕ} (c : Fin n → ℝ)
 
@@ -118,7 +137,7 @@ private theorem zeroSignStageParabolic_stable
 
 /-- The parabolic inside the split Levi, with the full original finite
 sign action. The compact tangent is zero. -/
-def zeroSignStageParabolicPair : AlgebraicPair B S' where
+def zeroSignStageParabolicPair : PairCoordinates B S' where
   inclusion := 0
   adjoint :=
     letI := (O).adjoint
@@ -174,7 +193,7 @@ def zeroSignStageNormalizedData : OrdinaryInduction.NormalizedData P (zeroSignCa
 
 end InnerFlag
 
-abbrev zeroPrincipalStageParabolicPair : AlgebraicPair B S :=
+abbrev zeroPrincipalStageParabolicPair : PairCoordinates B S :=
   zeroSignStageParabolicPair c f hf (zeroSplitParabolic n) (zeroSplitParabolic_sign_stable n)
 
 local notation "Q" => zeroPrincipalStageParabolicPair c f hf
@@ -478,21 +497,39 @@ def zeroPrincipalStageZeroCharacter : PairCharacter (Q) :=
     (fun D ↦ by rw [zeroSign_tangent_eq_zero D]; simp) 0
 
 /-- The fixed intermediate coefficient for the original finite sign datum. -/
-abbrev zeroPrincipalStageCoefficient (Z : PairModule.{0} (zeroSignCartanPair n)) : PairModule.{0} P :=
+abbrev zeroPrincipalStageCoefficient (Z : GKModule.{0} (zeroSignCartanPair n)) : GKModule.{0} P :=
   ((M).parameterFunctor (zeroPrincipalStageZeroCharacter c f hf)
     (zeroPrincipalStage_levi_preservesBracket c)).obj Z
 
+set_option backward.isDefEq.respectTransparency true in
+set_option backward.isDefEq.respectTransparency.types true in
+set_option maxHeartbeats 800000 in
 /-- Knapp--Stein tempered decomposition in the line-only inducing
 case. The intermediate Levi is the split centralizer of `c`, and the
 coefficient is its minimal ordinary induction of the indicated sign
 character at continuous exponent zero. This is the finite direct-sum
 consequence of Knapp--Stein II, Theorem 13.4, and Knapp (1982), §1. -/
-axiom zeroPrincipalStage_tempered_decomposition («S» : Finset (Fin n))
+theorem zeroPrincipalStage_tempered_decomposition («S» : Finset (Fin n))
     (h : ∀ (i j : Fin n ⊕ Fin n), w c i < w c j →
       w (zeroPrincipalSplitGrading n) i < w (zeroPrincipalSplitGrading n) j) :
-    ∃ (d : ℕ) (U : Fin d → PairModule.{0} P) (b : Limits.Bicone U),
+    ∃ (d : ℕ) (U : Fin d → GKModule.{0} P) (b : Limits.Bicone U),
       Nonempty b.IsBilimit ∧ (∀ i, (U i).IsIrreducible) ∧
-      Nonempty (zeroPrincipalStageCoefficient c f hf (centralSubsetSignModule «S») ≅ b.pt)
+      Nonempty (zeroPrincipalStageCoefficient c f hf (centralSubsetSignModule «S») ≅ b.pt) := by
+  refine RelativeSplitInduction.decomposition (d := zeroPrincipalSplitGrading n)
+    («M» := M) (χ := zeroPrincipalStageZeroCharacter c f hf) (Z := centralSubsetSignModule «S»)
+    (zeroPrincipalStage_levi_preservesBracket c) ?_
+  refine ⟨h, ?_, ⟨0, ?_, ?_⟩, rfl, ?_⟩
+  · change (zeroSplitParabolic n).comap (L).incl = _
+    rw [zeroPrincipal_parabolic_eq_splitFlag]
+  · change DiscreteSplitFibre (zeroPrincipalSplitGrading n) (zeroSignCartanPair n)
+      (f.comp r) 0 (centralSubsetSignModule «S»)
+    rw [hf]
+    exact DiscreteSplitFibre.minimal zeroPrincipalSplitGrading_signed_injective _
+  · intro Y X _
+    exact funext fun i ↦ Fin.elim0 i
+  · intro Y
+    change (0 : ℂ) * (M).halfDensity.differential Y = 0
+    exact zero_mul _
 
 set_option maxHeartbeats 1200000 in
 /-- Normalized algebraic induction through the actual coarse split
@@ -503,7 +540,7 @@ theorem zeroPrincipalStage_existsIso
       w (zeroPrincipalSplitGrading n) i < w (zeroPrincipalSplitGrading n) j)
     (φ : ℝ → ℂ) (hφ : ∀ x, φ (-x) = -φ x)
     (ν : Module.Dual ℂ (Fin n → ℂ)) (hν : ∀ i, ν (Pi.single i 1) = φ (c i))
-    (Z : PairModule.{0} (zeroSignCartanPair n)) :
+    (Z : GKModule.{0} (zeroSignCartanPair n)) :
     let χ := zeroPrincipalStageParameter c φ
     let ξ := zeroPrincipalStageZeroCharacter c f hf
     let U := zeroPrincipalStageCoefficient c f hf Z
@@ -512,7 +549,7 @@ theorem zeroPrincipalStage_existsIso
     let Y := ((F).parameterFunctor χ (K).preservesBracket).obj U
     ∃ E : X ≅ Y,
       (((M).parameterEvaluation (zeroPrincipalStage_levi_preservesBracket c) ξ Z).comp
-        ((F).parameterEvaluation (K).preservesBracket χ U)).comp (PairModule.linearMap E.hom) =
+        ((F).parameterEvaluation (K).preservesBracket χ U)).comp (GKModule.linearMap E.hom) =
         (N).parameterEvaluation (K).preservesBracket χ₀ Z := by
   intro χ ξ U χ₀ X Y
   let j : L →ₗ⁅ℂ⁆ p := LieSubalgebra.inclusion (lemma47OriginalSplitLevi_le_parabolic n c)

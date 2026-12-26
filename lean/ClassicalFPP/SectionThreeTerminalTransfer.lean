@@ -15,12 +15,12 @@ variable {A₀ g A₁ g₁ V : Type u}
   [CommRing A₁] [HopfAlgebra ℝ A₁] [LieRing g₁] [LieAlgebra ℝ g₁]
   [FiniteDimensional ℝ g₁] [IsSemisimple ℝ g₁]
   [AddCommGroup V] [Module ℂ V]
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g} {P₁ : CartanPair A₁ g₁}
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {P₁ : CartanPair A₁ g₁}
   {p q : ℕ} {F : UnitarySignatureContext P p q}
   (C : UnitaryMatrixCoordinates F)
   {d : UnitaryBlockDatum p q}
   {H : (F.representation d).InvariantHermitianForm F.conjugation}
-  {X : HCModule P₁ V} {D : CompactWeightData P₁} {HX : X.InvariantHermitianForm}
+  {X : HarishChandraAction P₁ V} {D : CompactWeightData P₁} {HX : X.InvariantHermitianForm}
 
 /-- Hypothesis 2.2 and the transferred fundamental-gap assertion bound
 the adjacent differences in the actual sorted signed spectrum. -/

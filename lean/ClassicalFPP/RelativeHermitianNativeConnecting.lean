@@ -9,7 +9,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory WithConv
-open ClassicalFPP.RationalComodule ClassicalFPP.PairModule
+open ClassicalFPP.RationalComodule ClassicalFPP.GKModule
 
 namespace ClassicalFPP.LieCochain
 
@@ -18,7 +18,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp H.incl.toLinearMap)
@@ -29,7 +29,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
       TauCeti.Comodule.coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
   (hQ : Function.Surjective Q.inclusion) (γ : PairConjugation P)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  [HasExt.{u} (PairModule.{u} P)] (T : PairModule.{u} P)
+  [HasExt.{u} (GKModule.{u} P)] (T : GKModule.{u} P)
 
 local notation "J" => relativePairProjectiveResolutionArbitrary H P Q hP hi hB hinc hder hQ
 local notation "j" => relativePairArbitraryResolutionHom H P Q hP hi hB hinc hder hQ
@@ -40,7 +40,7 @@ local notation "BSeq" => relativeHermitianTargetSequence H P Q hP hi hB hinc hde
 /-- The actual target relative connecting morphism is native Ext composition
 under the actual standard Hom--Ext isomorphisms, in every degree. -/
 theorem relativeHermitianTargetHomologyIsoExt_connecting
-    (S : ShortComplex (PairModule.{u} P)) (hS : S.ShortExact) (n : ℕ)
+    (S : ShortComplex (GKModule.{u} P)) (hS : S.ShortExact) (n : ℕ)
     (η : ((J S.X₁ l hl h₁).complex.linearYonedaObj ℤ (DT)).homology n) :
     (projectiveHomologyIsoExt (R := ℤ) (J S.X₃ l hl h₁) (DT) (n + 1)).hom
       (ShortComplex.ShortExact.δ
@@ -55,4 +55,3 @@ theorem relativeHermitianTargetHomologyIsoExt_connecting
     (relativeHermitianTargetSequence_shortExact H P Q hP hi hB hinc hder hQ γ l hl h₁ T S hS) n η
 
 end ClassicalFPP.LieCochain
-

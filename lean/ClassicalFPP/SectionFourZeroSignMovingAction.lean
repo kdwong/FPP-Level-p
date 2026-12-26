@@ -35,8 +35,8 @@ set_option backward.isDefEq.respectTransparency.types false
 section GenericEvaluation
 
 variable {r : ℕ} {B l : Type} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing l] [LieAlgebra ℂ l] {T : AlgebraicPair B l}
-  (N : OrdinaryInduction.ZeroFinePrincipalData r T) (Z : PairModule.{0} T)
+  [LieRing l] [LieAlgebra ℂ l] {T : PairCoordinates B l}
+  (N : OrdinaryInduction.ZeroFinePrincipalData r T) (Z : GKModule.{0} T)
   (ν : Module.Dual ℂ (Fin r → ℂ))
 
 /-- Evaluation of the specified normalized principal module at the identity. -/
@@ -56,7 +56,7 @@ private theorem exists_moving_family_of_fixed_coordinates
     [LieRing g] [LieAlgebra ℂ g]
     [AddCommGroup U] [Module ℂ U] [AddCommGroup W] [Module ℂ W]
     [dU : TauCeti.Comodule ℂ A U] [dW : TauCeti.Comodule ℂ A W]
-    {P : AlgebraicPair A g} (J : T → PairModule.{0} P)
+    {P : PairCoordinates A g} (J : T → GKModule.{0} P)
     (ev : ∀ t, (J t).V →ₗ[ℂ] ℂ) (shift : T → E → ℂ → T)
     (a : E → g → ℂ) (q : W →ₗ[ℂ] ℂ)
     (hcoord : ∃ I : Hom ℂ A U W, Function.Bijective I ∧
@@ -101,9 +101,9 @@ theorem zeroExterior_exists_moving_evaluated_action_sub {n k : ℕ} (hk : k ≤ 
     (S : Set.powersetCard (Fin (n + 1)) k) :
     let N : OrdinaryInduction.ZeroFinePrincipalData (n + 1) (zeroSignCartanPair (n + 1)) :=
       originalZeroFinePrincipalData (n + 1)
-    let Z : PairModule.{0} (zeroSignCartanPair (n + 1)) := centralSubsetSignModule S.val
+    let Z : GKModule.{0} (zeroSignCartanPair (n + 1)) := centralSubsetSignModule S.val
     let J : Module.Dual ℂ (Fin (n + 1) → ℂ) →
-        PairModule.{0} (originalSymplecticCartanPair (n + 1)).algebraicPair :=
+        GKModule.{0} (originalSymplecticCartanPair (n + 1)).pairCoordinates :=
       fun ν ↦ N.principal (r := n + 1) (T := zeroSignCartanPair (n + 1)) Z ν
     let ev : ∀ ν : Module.Dual ℂ (Fin (n + 1) → ℂ), (J ν).V →ₗ[ℂ] Z.V :=
       fun ν ↦ zeroPrincipalEvaluation (r := n + 1) (T := zeroSignCartanPair (n + 1)) N Z ν

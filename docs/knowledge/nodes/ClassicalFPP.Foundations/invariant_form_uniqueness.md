@@ -14,7 +14,7 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-harishchandraforms
-    locator: line 125, ClassicalFPP.HCModule.InvariantHermitianForm.exists_nonzero_real_scalar
+    locator: line 125, ClassicalFPP.HarishChandraAction.InvariantHermitianForm.exists_nonzero_real_scalar
 lean:
   repository: fpp
   modules:
@@ -25,7 +25,7 @@ lean:
   - ClassicalFPP.sesquilinearRiesz
   - ClassicalFPP.exists_sesquilinear_scalar_kernel
   - ClassicalFPP.scalar_real_of_hermitian
-  - ClassicalFPP.HCModule.InvariantHermitianForm.exists_nonzero_real_scalar
+  - ClassicalFPP.HarishChandraAction.InvariantHermitianForm.exists_nonzero_real_scalar
 verification:
   statement: accepted
   proof: accepted

@@ -106,7 +106,7 @@ private theorem dualLevi_pair_character
       a.symm.toLieHom.comp (LieSubalgebra.inclusion R.cartan_le_levi))
     (hn : ∀ x : R.leviPositiveRootSubalgebra, a.symm x.val ∈ S.leviPositiveRootSubalgebra)
     (hz : ucenter a = ucenter t) (hr : R.rhoL.comp e.toLinearMap = S.rhoL)
-    (Z : PairModule.{0} R.leviPair) (Y : PairModule.{0} S.leviPair)
+    (Z : GKModule.{0} R.leviPair) (Y : GKModule.{0} S.leviPair)
     (hy : ∀ χ, HasInfinitesimalCharacter (Z.action.comp t.toLieHom) χ →
       HasInfinitesimalCharacter Y.action χ)
     (ν : Module.Dual ℂ R.C.h) (hχ : R.HasLeviInfinitesimalCharacter Z ν) :
@@ -123,9 +123,9 @@ private theorem dualLevi_equivalence_action
     {B₁ B₂ 𝔤₁ 𝔤₂ : Type}
     [CommRing B₁] [HopfAlgebra ℂ B₁] [CommRing B₂] [HopfAlgebra ℂ B₂]
     [LieRing 𝔤₁] [LieAlgebra ℂ 𝔤₁] [LieRing 𝔤₂] [LieAlgebra ℂ 𝔤₂]
-    (R : AlgebraicPair B₁ 𝔤₁) (S : AlgebraicPair B₂ 𝔤₂)
+    (R : PairCoordinates B₁ 𝔤₁) (S : PairCoordinates B₂ 𝔤₂)
     (hsep : AlgebraicPointsSeparate B₂) (φ : B₁ ≃ₐc[ℂ] B₂) (t : 𝔤₂ ≃ₗ⁅ℂ⁆ 𝔤₁)
-    (Z : PairModule.{0} R)
+    (Z : GKModule.{0} R)
     (hi : ∀ z, t (S.inclusion z) = R.inclusion (coordinateTangentMap φ.toBialgHom z))
     (ha : ∀ (p : B₂ →ₐ[ℂ] ℂ) (x : 𝔤₂),
       t (atPoint p S.adjoint x) = atPoint (p.comp φ.toAlgEquiv.toAlgHom) R.adjoint (t x)) :
@@ -144,7 +144,7 @@ theorem centralDualFine_character_of_chamber
       a.symm x.val ∈ (Q').leviPositiveRootSubalgebra)
     (hCentre : ucenter a = ucenter T)
     (hRho : (Q).rhoL.comp e.toLinearMap = (Q').rhoL)
-    (Z : PairModule.{0} (Q).leviPair) (initialParameter : Module.Dual ℂ H)
+    (Z : GKModule.{0} (Q).leviPair) (initialParameter : Module.Dual ℂ H)
     (hχ : (Q).HasLeviInfinitesimalCharacter Z initialParameter) :
     (Q').HasLeviInfinitesimalCharacter ((F).obj Z) (initialParameter.comp e.toLinearMap) := by
   refine dualLevi_pair_character Q Q' a T e hCartan hPositive hCentre hRho
@@ -264,7 +264,7 @@ The grading labels and the absolute restored coordinates have the same
 permutation. -/
 theorem centralDualFine_restored_character
     (X : CentralDualFineChamber r μ hμ hc hc')
-    (Z : PairModule.{0} (Q).leviPair) (initialParameter : Module.Dual ℂ H)
+    (Z : GKModule.{0} (Q).leviPair) (initialParameter : Module.Dual ℂ H)
     (hχ : (Q).HasLeviInfinitesimalCharacter Z initialParameter) :
     ∃ (initialParameter' : Module.Dual ℂ H) (σ : Equiv.Perm (Fin r)),
       (Q').HasLeviInfinitesimalCharacter ((F).obj Z) initialParameter' ∧

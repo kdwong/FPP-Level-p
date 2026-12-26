@@ -1,5 +1,5 @@
 import ClassicalFPP.SectionFiveMinusculeHalfSum
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PositiveRootHighestWeight
+import ClassicalFPP.RetainedLieResults
 
 /-! Highest weights in finite-dimensional symplectic modules are dominant compact rows. -/
 

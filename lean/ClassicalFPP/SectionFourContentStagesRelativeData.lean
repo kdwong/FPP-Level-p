@@ -1,3 +1,4 @@
+import ClassicalFPP.RelativeProjectionData
 import ClassicalFPP.SectionFourContentStagesAdjoint
 import ClassicalFPP.SectionFourRelativeNormalizedInduction
 import ClassicalFPP.PairSubquotients
@@ -15,78 +16,6 @@ namespace ClassicalFPP.SectionFour
 
 attribute [local instance] LieRing.ofAssociativeRing
 universe u
-
-private theorem stableKernel_inclusion_range
-    {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    {P : AlgebraicPair B g} {X Y : PairModule P} {f : X.V →ₗ[ℂ] Y.V}
-    (hf : X.Intertwines Y f) :
-    LinearMap.range (PairModule.stableKernel hf).inclusion = LinearMap.ker f := by
-  ext x
-  constructor
-  · rintro ⟨v, rfl⟩
-    exact v.property
-  · intro hx
-    exact ⟨⟨x, hx⟩, rfl⟩
-
-/-- Construct normalized relative induction from a rational Levi retraction
-and its adjoint kernel, with the inherited compact action. -/
-def relativeDataOfProjection {A B g l : Type u}
-    [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
-    [LieRing l] [LieAlgebra ℂ l]
-    (P : AlgebraicPair A g) (K : AlgebraicPair B l)
-    (O : AlgebraicPair B g) (r : AlgebraicPair.CompactRestriction P O)
-    (S : LieSubalgebra ℂ g) (Q : AlgebraicPair B S)
-    (hi : S.incl.comp Q.inclusion = O.inclusion)
-    (ha : (S.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
-      O.adjoint.coact.comp S.incl.toLinearMap)
-    (p : S →ₗ⁅ℂ⁆ l) (hpi : p.comp Q.inclusion = K.inclusion)
-    (hpa : (p.toLinearMap.rTensor B).comp Q.adjoint.coact =
-      K.adjoint.coact.comp p.toLinearMap)
-    (ho : EnvelopingCoaction.PreservesBracket O.adjoint)
-    (hq : EnvelopingCoaction.PreservesBracket Q.adjoint)
-    (hdq : ∀ D x, LinearMap.tensorComponent (tangentFunctional B D) (Q.adjoint.coact x) =
-      ⁅Q.inclusion D, x⁆)
-    (hk : EnvelopingCoaction.PreservesBracket K.adjoint)
-    (hdk : ∀ D x, LinearMap.tensorComponent (tangentFunctional B D) (K.adjoint.coact x) =
-      ⁅K.inclusion D, x⁆) : RelativeNormalizedInductionData P K := by
-  let X := PairModule.adjointModule Q hq hdq
-  letI : FiniteDimensional ℂ X.V := inferInstanceAs (FiniteDimensional ℂ S)
-  let Y := PairModule.inflate p hpi hpa (PairModule.adjointModule K hk hdk)
-  have hf : X.Intertwines Y p.toLinearMap := ⟨fun x v ↦ p.map_lie x v, hpa.symm⟩
-  let N := PairModule.stableKernel hf
-  let R := N.asPairModule
-  let j : R.V →ₗ[ℂ] g := S.incl.toLinearMap.comp N.inclusion
-  refine
-    { parabolic := S
-      ambientPair := O
-      compact := r
-      parabolicPair := Q
-      parabolic_inclusion := hi
-      parabolic_adjoint := ha
-      projection := p
-      projection_inclusion := hpi
-      projection_adjoint := hpa
-      radical := R
-      radical_finite := ?_
-      radicalEmbedding := j
-      radical_injective := fun _ _ h ↦ Subtype.val_injective (Subtype.val_injective h)
-      radical_range := ?_
-      radical_adjoint := ?_
-      radical_action := ?_
-      ambient_bracket := ho }
-  · exact FiniteDimensional.of_injective N.inclusion Subtype.val_injective
-  · change LinearMap.range (S.incl.toLinearMap.comp N.inclusion) = _
-    rw [LinearMap.range_comp, stableKernel_inclusion_range hf]
-    rfl
-  · letI := R.coaction
-    letI := Q.adjoint
-    letI := O.adjoint
-    let f := PairModule.toComoduleHom N.inclusion_intertwines
-    let k : TauCeti.Comodule.Hom ℂ B S g := ⟨S.incl.toLinearMap, ha⟩
-    exact (k.comp f).map_coact
-  · intro x v
-    exact congrArg (fun y : S ↦ (y : g)) (N.inclusion_intertwines.1 x v)
 
 variable (n : ℕ)
 private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) :=

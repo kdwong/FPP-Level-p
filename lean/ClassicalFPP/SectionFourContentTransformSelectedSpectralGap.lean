@@ -44,9 +44,9 @@ local notation "δ" => contentLevelDelta c a
 /-- The actual twisted factor's signed block coordinates are the signed
 ambient parameter coordinates plus the proved exterior-level translation. -/
 theorem contentTransformFactor_signed_ambient_spectrum
-    (Z : PairModule (Q).leviPair) (lam : Module.Dual ℂ (Q).C.h)
+    (Z : GKModule (Q).leviPair) (lam : Module.Dual ℂ (Q).C.h)
     (hZ : (Q).HasLeviInfinitesimalCharacter Z lam)
-    (Y : PairModule.{0} (P₁)) {W : Type*} [AddCommGroup W] [Module ℂ W]
+    (Y : GKModule.{0} (P₁)) {W : Type*} [AddCommGroup W] [Module ℂ W]
     (T : Y.V ⊗[ℂ] W →ₗ[ℂ] (pairCharacterTwist χ Z).V) (hT : Function.Injective T)
     (hLie : ∀ (x : originalRotationLeviLie m (t)) (y : Y.V) (w : W),
       T (Y.action x y ⊗ₜ[ℂ] w) =
@@ -72,7 +72,7 @@ theorem contentTransformFactor_signed_ambient_spectrum
   exact eq_sub_of_add_eq hi
 
 variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair n) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
   (I : BottomLayerInput (contentTransformBottomLayerCartan n μ hμ F hmono hodd hs) X)
   (h23 : Theorem23Statement (originalSymplecticCartanPair n))
 local notation "Z" => I.selectedLevi h23

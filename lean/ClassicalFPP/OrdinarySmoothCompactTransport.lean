@@ -1,7 +1,7 @@
 import ClassicalFPP.ClassicalGroup
 import ClassicalFPP.PairTensor
 import ClassicalFPP.CompactInductionMaps
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteDifferential
+import ClassicalFPP.RetainedSmoothLocallyFiniteDifferential
 import ClassicalFPP.OrdinarySmoothQuotientTransport
 
 /-! Transport of the algebraic action onto the smooth compact realization. -/
@@ -42,7 +42,7 @@ differential, the smooth compact realization carries the corresponding Lie actio
 Its parabolic evaluation, compact differential, and covariance are preserved by
 this identification, as is each prescribed quotient. -/
 theorem exists_smoothCompactLieAction
-    (X : PairModule.{u} P.algebraicPair)
+    (X : GKModule.{u} P.pairCoordinates)
     (iK : C →* K) (ρ : Representation ℂ C V)
     (κ : K →* WithConv (A →ₐ[ℂ] ℂ)) (ev : X.V →ₗ[ℂ] V)
     (b : GroupLieAlgebra IK K →ₗ[ℝ] g₀)
@@ -58,16 +58,16 @@ theorem exists_smoothCompactLieAction
       ∃ Γ : g →ₗ⁅ℂ⁆ Module.End ℂ W.toSubmodule,
         (∀ Y x, e (X.action Y x) = Γ Y (e x)) ∧
         (∀ k Y w, W.toRepresentation k (Γ Y w) =
-          Γ (atPoint (κ k).ofConv P.algebraicPair.adjoint Y) (W.toRepresentation k w)) ∧
+          Γ (atPoint (κ k).ofConv P.pairCoordinates.adjoint Y) (W.toRepresentation k w)) ∧
         (∀ Y w, Γ (1 ⊗ₜ[ℝ] b Y) w =
           smoothLocallyFiniteDifferential
             (isSmoothLocallyFinite_smoothLocallyFinitePart (I := IK) (coind iK ρ)) Y w) ∧
         (∀ Y w, (Γ (1 ⊗ₜ[ℝ] a Y) w).val.val 1 = δ Y (w.val.val 1)) ∧
-        ∀ (Q : PairModule P.algebraicPair) (q : X ⟶ Q)
-          (_ : Function.Surjective (PairModule.linearMap q)),
+        ∀ (Q : GKModule P.pairCoordinates) (q : X ⟶ Q)
+          (_ : Function.Surjective (GKModule.linearMap q)),
           ∃ q' : W.toRepresentation.IntertwiningMap ((pointRepresentation Q.coaction).comp κ),
             Function.Surjective q' ∧ (∀ Y w, q' (Γ Y w) = Q.action Y (q' w)) ∧
-              ∀ x, q' (e x) = PairModule.linearMap q x := by
+              ∀ x, q' (e x) = GKModule.linearMap q x := by
   intro π W _ hπ hK e he
   let Γ := e.toLinearEquiv.lieConj.toLieHom.comp X.action
   have hΓ (Y : g) (x : X.V) : e (X.action Y x) = Γ Y (e x) := by
@@ -78,7 +78,7 @@ theorem exists_smoothCompactLieAction
   refine ⟨Γ, hΓ, ?_, ?_, ?_, ?_⟩
   · intro k Y w
     obtain ⟨x, rfl⟩ := e.toLinearEquiv.surjective w
-    let z := atPoint (κ k).ofConv P.algebraicPair.adjoint Y
+    let z := atPoint (κ k).ofConv P.pairCoordinates.adjoint Y
     calc
       _ = W.toRepresentation k (e (X.action Y x)) := congrArg _ (hΓ Y x).symm
       _ = e (π k (X.action Y x)) := hcov k _
@@ -103,4 +103,3 @@ theorem exists_smoothCompactLieAction
     exact prescribedQuotient_through_smoothComparison X Q κ W.toRepresentation Γ.toLinearMap e hΓ q hq
 
 end ClassicalFPP.OrdinaryInduction
-

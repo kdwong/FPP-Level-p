@@ -120,7 +120,7 @@ set_option maxHeartbeats 350000 in
 /-- The detected upper compact constituent yields the real matrix
 coefficient of the moving action on the prescribed standard module. -/
 theorem plateauTrivialLine_real_detection_of_affine_action
-    (Y₀ Y₁ : PairModule (P).algebraicPair)
+    (Y₀ Y₁ : GKModule (P).pairCoordinates)
     (F : Y₀.V ≃ₗ[ℂ] Y₁.V)
     (D : g →ₗ[ℂ] Module.End ℂ Y₀.V)
     (hAction : ∀ X x, Y₁.action X (F x) = F (Y₀.action X x + D X x))

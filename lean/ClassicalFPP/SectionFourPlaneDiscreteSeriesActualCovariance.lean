@@ -27,27 +27,6 @@ def planeDiscreteActualLieAction (k : ℕ) :
     (planeTracelessProjection.comp
       (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom)
 
-private theorem planeTracelessProjection_H :
-    planeTracelessProjection planeH.val = planeH := by
-  apply Subtype.ext
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [planeTracelessProjection, planeH]
-
-private theorem planeTracelessProjection_E :
-    planeTracelessProjection planeE.val = planeE := by
-  apply Subtype.ext
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [planeTracelessProjection, planeE] <;> ring_nf
-
-private theorem planeTracelessProjection_F :
-    planeTracelessProjection planeF.val = planeF := by
-  apply Subtype.ext
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [planeTracelessProjection, planeF] <;> ring_nf
-
 /-- The actual complexified matrices corresponding to the standard
 trace-zero plane triple. -/
 def planeDiscreteActualH : ℂ ⊗[ℝ] 𝔤₂ :=
@@ -78,17 +57,17 @@ def planeDiscreteActualInclusion : planeLie →ₗ[ℂ] (ℂ ⊗[ℝ] 𝔤₂) w
 @[simp] theorem planeDiscreteActualLieAction_H (k : ℕ) :
     planeDiscreteActualLieAction k planeDiscreteActualH = planeDiscreteH k := by
   simp [planeDiscreteActualLieAction, planeDiscreteActualH,
-    planeTracelessProjection_H]
+    planeTracelessProjection_val]
 
 @[simp] theorem planeDiscreteActualLieAction_E (k : ℕ) :
     planeDiscreteActualLieAction k planeDiscreteActualE = planeDiscreteE k := by
   simp [planeDiscreteActualLieAction, planeDiscreteActualE,
-    planeTracelessProjection_E]
+    planeTracelessProjection_val]
 
 @[simp] theorem planeDiscreteActualLieAction_F (k : ℕ) :
     planeDiscreteActualLieAction k planeDiscreteActualF = planeDiscreteF k := by
   simp [planeDiscreteActualLieAction, planeDiscreteActualF,
-    planeTracelessProjection_F]
+    planeTracelessProjection_val]
 
 theorem planeDiscreteCircleRotation_actualAdjoint_H (t : ℝ) :
     complexifiedGroupAdjoint (I := I₂) planeOriginalPlaneCompact.subtype

@@ -102,7 +102,7 @@ private theorem atPoint_of_conjugate {V : Type} [AddCommGroup V] [Module ℂ V]
 /-- Conjugating a transported pair by an algebraic compact point acts on
 every module by the action of that point. -/
 private def coordinateConjugateIso {l : Type} [LieRing l] [LieAlgebra ℂ l]
-    (P : AlgebraicPair A l) (hA : AlgebraicPointsSeparate A)
+    (P : PairCoordinates A l) (hA : AlgebraicPointsSeparate A)
     (a b : A ≃ₐc[ℂ] A) (j k : l ≃ₗ⁅ℂ⁆ l)
     (hi : ∀ t, j (P.inclusion t) = P.inclusion (coordinateTangentMap a.toBialgHom t))
     (ha : ∀ (p : A →ₐ[ℂ] ℂ) (x : l),
@@ -113,11 +113,11 @@ private def coordinateConjugateIso {l : Type} [LieRing l] [LieAlgebra ℂ l]
     (p : WithConv (A →ₐ[ℂ] ℂ)) (hk : ∀ x, k x = atPoint p.ofConv P.adjoint (j x))
     (hb : ∀ q : WithConv (A →ₐ[ℂ] ℂ), toConv (q.ofConv.comp b.toAlgEquiv.toAlgHom) =
       p * toConv (q.ofConv.comp a.toAlgEquiv.toAlgHom) * p⁻¹)
-    (Y : PairModule.{0} P) :
+    (Y : GKModule.{0} P) :
     (pairCoordinateTransportFunctor P P a.toBialgHom j.toLieHom hi ha hA).obj Y ≅
       (pairCoordinateEquivalenceOfIso P P hA b k hi' ha').functor.obj Y := by
   let f := atPoint p.ofConv Y.coaction
-  refine PairModule.isoOfBijective (PairModule.ofMap f ⟨?_, ?_⟩)
+  refine GKModule.isoOfBijective (GKModule.ofMap f ⟨?_, ?_⟩)
     ((pointRepresentation Y.coaction).apply_bijective p)
   · intro x v
     change f (Y.action (j x) v) = Y.action (k x) (f v)
@@ -137,7 +137,7 @@ variable (r : ℕ)
 local notation "A₀" => compactSymplecticCoordinateAlgebra r
 local notation "A" => (ℂ ⊗[ℝ] A₀)
 local notation "P₀" => originalSymplecticCartanPair r
-local notation "P" => (P₀).algebraicPair
+local notation "P" => (P₀).pairCoordinates
 local notation "g₀" => LieAlgebra.Symplectic.sp (Fin r) ℝ
 local notation "g" => ℂ ⊗[ℝ] g₀
 local notation "R" => centralReverseCompactPoint r
@@ -185,13 +185,13 @@ theorem centralDualOrderedPair_adjoint (q : A →ₐ[ℂ] ℂ) (z : g) :
   rw [centralDualPair_adjoint]
   exact atPoint_of_conjugate (P).adjoint (centralDualOrdered_point r (toConv q)) (centralDualLie r z)
 
-def centralDualOrderedEquivalence : PairModule.{0} P ≌ PairModule.{0} P :=
+def centralDualOrderedEquivalence : GKModule.{0} P ≌ GKModule.{0} P :=
   pairCoordinateEquivalenceOfIso P P hA Ψ T
     (centralDualOrderedPair_inclusion r) (centralDualOrderedPair_adjoint r)
 
 /-- Ordering the dual coordinates by the reversing compact point
 does not change the isomorphism class of the dual module. -/
-def centralDualOrderedModuleIso (Y : PairModule.{0} P) :
+def centralDualOrderedModuleIso (Y : GKModule.{0} P) :
     (centralDualFunctor r).obj Y ≅ (centralDualOrderedEquivalence r).functor.obj Y :=
   coordinateConjugateIso P hA Φ Ψ (centralDualLie r) T
     (centralDualPair_inclusion r) (centralDualPair_adjoint r)
@@ -359,7 +359,7 @@ theorem centralDualFineAmbient_adjoint (p : Bᵈ →ₐ[ℂ] ℂ) (x : g) :
     (originalCompactLeviRestriction r c) (originalCompactLeviRestriction r cᵈ)
     (E).toBialgHom (centralDualFineCoordinate_restriction r μ) p x
 
-def centralDualFineAmbientEquivalence : PairModule.{0} P₁ ≌ PairModule.{0} P₂ :=
+def centralDualFineAmbientEquivalence : GKModule.{0} P₁ ≌ GKModule.{0} P₂ :=
   pairCoordinateEquivalenceOfIso P₁ P₂ hB₂ E T
     (centralDualFineAmbient_inclusion r μ) (centralDualFineAmbient_adjoint r μ)
 
@@ -383,7 +383,7 @@ def centralDualFineRadicalLie :
   (T).ofSubalgebras _ _ (centralDualFineSubalgebras r μ).2.2
 
 private theorem centralDualFineSubalgebra_inclusion
-    {L M : LieSubalgebra ℂ g} {U : AlgebraicPair B L} {W : AlgebraicPair Bᵈ M}
+    {L M : LieSubalgebra ℂ g} {U : PairCoordinates B L} {W : PairCoordinates Bᵈ M}
     (j : M ≃ₗ⁅ℂ⁆ L)
     (hj : ∀ x, (j x : g) = T (x : g))
     (hU : (L).incl.comp (U).inclusion = (P₁).inclusion)
@@ -397,7 +397,7 @@ private theorem centralDualFineSubalgebra_inclusion
       (DFunLike.congr_fun hU (coordinateTangentMap (E).toBialgHom D)).symm)
 
 private theorem centralDualFineSubalgebra_adjoint
-    {L M : LieSubalgebra ℂ g} {U : AlgebraicPair B L} {W : AlgebraicPair Bᵈ M}
+    {L M : LieSubalgebra ℂ g} {U : PairCoordinates B L} {W : PairCoordinates Bᵈ M}
     (j : M ≃ₗ⁅ℂ⁆ L)
     (hj : ∀ x, (j x : g) = T (x : g))
     (hU : ((L).incl.toLinearMap.rTensor B).comp (U).adjoint.coact =
@@ -417,7 +417,7 @@ private theorem centralDualFineSubalgebra_adjoint
   exact centralDualFineAmbient_adjoint r μ p (x : g)
 
 def centralDualFineLeviEquivalence :
-    PairModule.{0} (originalGradedLeviPair r c) ≌ PairModule.{0} (originalGradedLeviPair r cᵈ) :=
+    GKModule.{0} (originalGradedLeviPair r c) ≌ GKModule.{0} (originalGradedLeviPair r cᵈ) :=
   pairCoordinateEquivalenceOfIso _ _ hB₂ E (centralDualFineLeviLie r μ)
     (centralDualFineSubalgebra_inclusion r μ _ (fun _ ↦ rfl)
       (originalGradedLeviPair_inclusion r c) (originalGradedLeviPair_inclusion r cᵈ))
@@ -425,8 +425,8 @@ def centralDualFineLeviEquivalence :
       (originalGradedLeviPair_adjoint r c) (originalGradedLeviPair_adjoint r cᵈ))
 
 def centralDualFineParabolicEquivalence :
-    PairModule.{0} (originalGradedParabolicPair r c) ≌
-      PairModule.{0} (originalGradedParabolicPair r cᵈ) :=
+    GKModule.{0} (originalGradedParabolicPair r c) ≌
+      GKModule.{0} (originalGradedParabolicPair r cᵈ) :=
   pairCoordinateEquivalenceOfIso _ _ hB₂ E (centralDualFineParabolicLie r μ)
     (centralDualFineSubalgebra_inclusion r μ _ (fun _ ↦ rfl)
       (originalGradedParabolicPair_inclusion r c) (originalGradedParabolicPair_inclusion r cᵈ))
@@ -461,12 +461,12 @@ theorem centralDualFine_radicalTrace (X : (Q₂).q) :
 /-- Naturality of derived compact induction for the actual fine compact
 restriction square, in every degree. -/
 def centralDualFineDerivedIso (k : ℕ) :
-    PairModule.zuckermanDerived (P₀).preservesBracket (Q₁).ambient_preservesBracket
+    GKModule.zuckermanDerived (P₀).preservesBracket (Q₁).ambient_preservesBracket
         (b).toCoalgHom.toLinearMap k ⋙ (centralDualOrderedEquivalence r).functor ≅
       (centralDualFineAmbientEquivalence r μ).functor ⋙
-        PairModule.zuckermanDerived (P₀).preservesBracket (Q₂).ambient_preservesBracket
+        GKModule.zuckermanDerived (P₀).preservesBracket (Q₂).ambient_preservesBracket
           (bᵈ).toCoalgHom.toLinearMap k :=
-  PairModule.zuckermanDerivedIsoOfPairEquivalences
+  GKModule.zuckermanDerivedIsoOfPairEquivalences
     (originalCompactLeviRestriction r c) (originalCompactLeviRestriction r cᵈ)
     (centralDualOrderedEquivalence r) (centralDualFineAmbientEquivalence r μ)
     (pairTransportCompactSquare P P (Ψ).toBialgHom (T).toLieHom
@@ -561,7 +561,7 @@ private theorem dualFine_normalized_action {D D' 𝔰 : Type}
     [CommRing D] [HopfAlgebra ℝ D] [CommRing D'] [HopfAlgebra ℂ D']
     [LieRing 𝔰] [LieAlgebra ℝ 𝔰] [FiniteDimensional ℝ 𝔰] [IsSemisimple ℝ 𝔰]
     [IsKilling ℂ (ℂ ⊗[ℝ] 𝔰)] {J : CartanPair D 𝔰} (Q : ProperThetaStableParabolic J D')
-    (Z : PairModule.{0} Q.leviPair) (x : Q.q) (v : Z.V) :
+    (Z : GKModule.{0} Q.leviPair) (x : Q.q) (v : Z.V) :
     (Q.normalizedParabolic Z).action x v =
       Z.action (Q.projection x) v + LinearMap.trace ℂ Q.u (Q.radicalAction x) • v := by
   change Q.leviDeterminantTwist Z.action (Q.projection x) v = _
@@ -573,15 +573,15 @@ variable {D D' 𝔤 𝔥 : Type} [CommRing D] [HopfAlgebra ℂ D]
   [CommRing D'] [HopfAlgebra ℂ D'] [LieRing 𝔤] [LieAlgebra ℂ 𝔤]
   [LieRing 𝔥] [LieAlgebra ℂ 𝔥]
 
-private abbrev dualFine_compatible (M : AlgebraicPair D 𝔤) (N : AlgebraicPair D' 𝔥)
+private abbrev dualFine_compatible (M : PairCoordinates D 𝔤) (N : PairCoordinates D' 𝔥)
     (φ : D ≃ₐc[ℂ] D') (j : 𝔥 ≃ₗ⁅ℂ⁆ 𝔤) : Prop :=
   (∀ x, j (N.inclusion x) = M.inclusion (coordinateTangentMap φ.toBialgHom x)) ∧
   ∀ (p : D' →ₐ[ℂ] ℂ) x, j (atPoint p N.adjoint x) =
     atPoint (p.comp φ.toAlgEquiv.toAlgHom) M.adjoint (j x)
 
-private abbrev dualFine_transport {M : AlgebraicPair D 𝔤} {N : AlgebraicPair D' 𝔥}
+private abbrev dualFine_transport {M : PairCoordinates D 𝔤} {N : PairCoordinates D' 𝔥}
     {φ : D ≃ₐc[ℂ] D'} {j : 𝔥 ≃ₗ⁅ℂ⁆ 𝔤} (hs : AlgebraicPointsSeparate D')
-    (hj : dualFine_compatible M N φ j) : PairModule.{0} M ⥤ PairModule.{0} N :=
+    (hj : dualFine_compatible M N φ j) : GKModule.{0} M ⥤ GKModule.{0} N :=
   (pairCoordinateEquivalenceOfIso M N hs φ j hj.1 hj.2).functor
 
 end CoordinateSquare
@@ -598,14 +598,14 @@ variable {D D' D₀ 𝔰 : Type} [CommRing D₀] [HopfAlgebra ℝ D₀]
 
 private def dualFine_normalizedParabolicIso (k : H'.l ≃ₗ⁅ℂ⁆ H.l)
     (hk : dualFine_compatible H.leviPair H'.leviPair φ k)
-    (hdet : φ H.determinantCharacter = H'.determinantCharacter) (Z : PairModule.{0} H.leviPair)
+    (hdet : φ H.determinantCharacter = H'.determinantCharacter) (Z : GKModule.{0} H.leviPair)
     (hproj : ∀ x : H'.q, k (H'.projection x) = H.projection (j x))
     (htrace : ∀ x : H'.q, LinearMap.trace ℂ H'.u (H'.radicalAction x) =
       LinearMap.trace ℂ H.u (H.radicalAction (j x))) :
     (dualFine_transport hs hj).obj (H.normalizedParabolic Z) ≅
       H'.normalizedParabolic ((dualFine_transport hs hk).obj Z) :=
   by
-    refine PairModule.isoOfLinearEquiv (LinearEquiv.refl ℂ Z.V)
+    refine GKModule.isoOfLinearEquiv (LinearEquiv.refl ℂ Z.V)
       ⟨?_, dualFine_shift_map (V := Z.V) φ hdet Z.coact⟩
     intro x v
     refine (dualFine_normalized_action H Z (j x) v).trans
@@ -617,14 +617,14 @@ private def dualFine_normalizedParabolicIso (k : H'.l ≃ₗ⁅ℂ⁆ H.l)
 private def dualFine_lieRestrictionSquare (t : (ℂ ⊗[ℝ] 𝔰) ≃ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] 𝔰))
     (ht : dualFine_compatible H.ambientPair H'.ambientPair φ t)
     (htj : ∀ x : H'.q, t x.val = (j x).val) :
-    dualFine_transport hs ht ⋙ PairModule.restrictLieFunctor H'.q.incl
+    dualFine_transport hs ht ⋙ GKModule.restrictLieFunctor H'.q.incl
       H'.parabolic_inclusion H'.parabolic_adjoint ≅
-    PairModule.restrictLieFunctor H.q.incl H.parabolic_inclusion H.parabolic_adjoint ⋙
+    GKModule.restrictLieFunctor H.q.incl H.parabolic_inclusion H.parabolic_adjoint ⋙
       dualFine_transport hs hj :=
-  NatIso.ofComponents (fun X ↦ PairModule.isoOfLinearEquiv (LinearEquiv.refl ℂ X.V)
+  NatIso.ofComponents (fun X ↦ GKModule.isoOfLinearEquiv (LinearEquiv.refl ℂ X.V)
     ⟨fun x v ↦ congrArg (fun z : ℂ ⊗[ℝ] 𝔰 ↦ X.action z v) (htj x),
-      (PairModule.intertwines_id ((dualFine_transport hs ht).obj X)).2⟩)
-    (fun _ ↦ PairModule.hom_ext rfl)
+      (GKModule.intertwines_id ((dualFine_transport hs ht).obj X)).2⟩)
+    (fun _ ↦ GKModule.hom_ext rfl)
 
 end ParabolicSquare
 
@@ -636,7 +636,7 @@ private theorem centralDualFine_parabolic_compatible :
     centralDualFineSubalgebra_adjoint r μ _ (fun _ ↦ rfl)
       (originalGradedParabolicPair_adjoint r c) (originalGradedParabolicPair_adjoint r cᵈ)⟩
 
-private def centralDualFine_normalizedParabolicIso (Z : PairModule.{0} (Q₁).leviPair) :
+private def centralDualFine_normalizedParabolicIso (Z : GKModule.{0} (Q₁).leviPair) :
     (U).functor.obj ((Q₁).normalizedParabolic Z) ≅ (Q₂).normalizedParabolic ((L).functor.obj Z) :=
   dualFine_normalizedParabolicIso Q₁ Q₂ hB₂ E (centralDualFineParabolicLie r μ)
     (centralDualFine_parabolic_compatible r μ) (centralDualFineLeviLie r μ)
@@ -648,8 +648,8 @@ private def centralDualFine_normalizedParabolicIso (Z : PairModule.{0} (Q₁).le
     (centralDualFine_projection r μ) (centralDualFine_radicalTrace r μ hμ hc hcDual)
 
 private def centralDualFine_lieRestrictionSquare :
-    (G).functor ⋙ PairModule.restrictLieFunctor (Q₂).q.incl (Q₂).parabolic_inclusion (Q₂).parabolic_adjoint ≅
-      PairModule.restrictLieFunctor (Q₁).q.incl (Q₁).parabolic_inclusion (Q₁).parabolic_adjoint ⋙
+    (G).functor ⋙ GKModule.restrictLieFunctor (Q₂).q.incl (Q₂).parabolic_inclusion (Q₂).parabolic_adjoint ≅
+      GKModule.restrictLieFunctor (Q₁).q.incl (Q₁).parabolic_inclusion (Q₁).parabolic_adjoint ⋙
         (U).functor :=
   dualFine_lieRestrictionSquare Q₁ Q₂ hB₂ E (centralDualFineParabolicLie r μ)
     (centralDualFine_parabolic_compatible r μ) T
@@ -681,7 +681,7 @@ private def centralDualFine_lieCoinductionIso :
     (centralDualFine_lieRestrictionSquare r μ hμ hc hcDual)
 
 set_option maxHeartbeats 800000 in
-private def centralDualFine_normalizedCoinducedIso (Z : PairModule.{0} (Q₁).leviPair) :
+private def centralDualFine_normalizedCoinducedIso (Z : GKModule.{0} (Q₁).leviPair) :
     (G).functor.obj ((Q₁).normalizedCoinduced Z) ≅
       (Q₂).normalizedCoinduced ((L).functor.obj Z) := by
   let C := RationalCoinduction.lieCoinductionFunctor (Q₂).q (Q₂).ambientPair (Q₂).parabolicPair
@@ -693,12 +693,12 @@ private def centralDualFine_normalizedCoinducedIso (Z : PairModule.{0} (Q₁).le
 set_option maxHeartbeats 900000 in
 /-- Transport of normalized middle-degree cohomological induction
 through the ordered dual algebraic pair. -/
-def centralDualFine_cohomologicalInductionIso (Z : PairModule.{0} (Q₁).leviPair) :
+def centralDualFine_cohomologicalInductionIso (Z : GKModule.{0} (Q₁).leviPair) :
     (F).obj ((Q₁).rightCohomologicalInduction (Q₁).degree Z) ≅
       (Q₂).rightCohomologicalInduction (Q₂).degree ((L).functor.obj Z) := by
   rw [centralDualFine_degree r μ hμ hc hcDual]
   let k := (Q₁).degree
-  let Γ := PairModule.zuckermanDerived (P₀).preservesBracket (Q₂).ambient_preservesBracket
+  let Γ := GKModule.zuckermanDerived (P₀).preservesBracket (Q₂).ambient_preservesBracket
     (bᵈ).toCoalgHom.toLinearMap k
   let e₁ := (centralDualFineDerivedIso r μ hμ hc hcDual k).app ((Q₁).normalizedCoinduced Z)
   let e₂ := Γ.mapIso (centralDualFine_normalizedCoinducedIso r μ hμ hc hcDual Z)
@@ -709,19 +709,19 @@ def centralDualFine_cohomologicalInductionIso (Z : PairModule.{0} (Q₁).leviPai
 inclusion and quotient maps of a subquotient. -/
 private theorem dualFine_subquotient_transport {D 𝔤 : Type}
     [CommRing D] [Bialgebra ℂ D] [LieRing 𝔤] [LieAlgebra ℂ 𝔤]
-    {R₁ : AlgebraicPair D 𝔤} (u : PairModule.{0} R₁ ≌ PairModule.{0} R₁)
-    {X Y X' Y' : PairModule.{0} R₁} (he : u.functor.obj X ≅ X') (hf : Y' ≅ u.functor.obj Y)
-    (h : SectionThree.IsPairSubquotient Y X) : SectionThree.IsPairSubquotient Y' X' := by
+    {R₁ : PairCoordinates D 𝔤} (u : GKModule.{0} R₁ ≌ GKModule.{0} R₁)
+    {X Y X' Y' : GKModule.{0} R₁} (he : u.functor.obj X ≅ X') (hf : Y' ≅ u.functor.obj Y)
+    (h : GKModule.IsSubquotient Y X) : GKModule.IsSubquotient Y' X' := by
   obtain ⟨N, i, q, hi, hq⟩ := h
-  letI : Mono i := PairModule.mono_of_injective i hi
-  letI : Epi q := PairModule.epi_of_surjective q hq
+  letI : Mono i := GKModule.mono_of_injective i hi
+  letI : Epi q := GKModule.epi_of_surjective q hq
   exact ⟨u.functor.obj N, u.functor.map i ≫ he.hom, u.functor.map q ≫ hf.inv,
-    PairModule.injective_of_mono _, PairModule.surjective_of_epi _⟩
+    GKModule.injective_of_mono _, GKModule.surjective_of_epi _⟩
 
 /-- Transport the actual selected subquotient, keeping its defining
 maps and using the ordered-dual comparison only on the target. -/
-theorem centralDualFine_globalSubquotient (Z : PairModule.{0} (Q₁).leviPair)
-    (Y : PairModule.{0} P) (hY : GlobalInductionSubquotient Q₁ Z Y) :
+theorem centralDualFine_globalSubquotient (Z : GKModule.{0} (Q₁).leviPair)
+    (Y : GKModule.{0} P) (hY : GlobalInductionSubquotient Q₁ Z Y) :
     GlobalInductionSubquotient Q₂ ((L).functor.obj Z) ((centralDualFunctor r).obj Y) := by
   exact dualFine_subquotient_transport (centralDualOrderedEquivalence r)
     (centralDualFine_cohomologicalInductionIso r μ hμ hc hcDual Z) (centralDualOrderedModuleIso r Y) hY
@@ -731,15 +731,15 @@ with the inducing module selected from the original reflected module. -/
 theorem centralDualFine_selectedLeviIso (h23 : Theorem23Statement P₀)
     (h23p : Theorem23PacketStagesStatement P₀)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule P₀ V) (δ : CompactType A₀) (hY : Y.IsIrreducible)
+    (Y : HarishChandraAction P₀ V) (δ : CompactType A₀) (hY : Y.IsIrreducible)
     (hδ : (originalNativeCompactWeightData r).IsLowest Y.compactAction δ)
     (hwt : (originalNativeCompactWeightData r).IsHighestWeight δ
       (originalNativeCompactWeight r (fun i ↦ (μ i : ℂ)))) :
     let I := originalContentBottomLayerInput r μ hμ hc Y δ hY hδ hwt
-    let Y' := centralDualHCModule r Y
+    let Y' := centralDualHarishChandraAction r Y
     let δ' := centralDualCompactType δ
     let I' := originalContentBottomLayerInput r (dualWeight μ) (dualWeight_antitone μ hμ) hcDual
-      Y' δ' (centralDualHCModule_irreducible r Y hY)
+      Y' δ' (centralDualHarishChandraAction_irreducible r Y hY)
       (centralDualCompact_lowest r Y.compactAction δ hδ)
       (centralDualCompact_highest_integral r δ μ hwt)
     let C' := originalContentBottomLayerCartan r (dualWeight μ) (dualWeight_antitone μ hμ) hcDual
@@ -749,44 +749,44 @@ theorem centralDualFine_selectedLeviIso (h23 : Theorem23Statement P₀)
   intro I Y' δ' I' C' M hM
   let W := I'.selectedLevi h23
   have hp : IsAmbientPacketParameter C' I'.lambdaA := ⟨δ', I'.weight, I'.highest, I'.projection⟩
-  have hU : InAmbientAdmissiblePacket C' I'.lambdaA Y'.toPairModule :=
-    ⟨⟨Y'.finitelyGenerated, Y'.admissible⟩, I'.irreducible, δ', I'.weight,
+  have hU : InAmbientAdmissiblePacket C' I'.lambdaA Y'.toGKModule :=
+    ⟨Y'.harishChandra, I'.irreducible, δ', I'.weight,
       I'.lowest, I'.highest, I'.projection⟩
   have hglobal := h23p.1 Bᵈ (originalNativeCompactWeightData r) Q₂ C' I'.lambdaA hp I'.contains
   exact globalLowestType_inducing_iso hglobal hU (correspondingLeviDatum_mem_packet W) hM
     W.selected (centralDualFine_globalSubquotient r μ hμ hc hcDual
-      (I.selectedLevi h23).inducing Y.toPairModule (I.selectedLevi h23).selected)
+      (I.selectedLevi h23).inducing Y.toGKModule (I.selectedLevi h23).selected)
 
 
 private theorem dualFine_leviCharacter_of_iso {D D' 𝔰 : Type}
     [CommRing D] [HopfAlgebra ℝ D] [CommRing D'] [HopfAlgebra ℂ D']
     [LieRing 𝔰] [LieAlgebra ℝ 𝔰] [FiniteDimensional ℝ 𝔰] [IsSemisimple ℝ 𝔰]
     [IsKilling ℂ (ℂ ⊗[ℝ] 𝔰)] {J : CartanPair D 𝔰} (Q : ProperThetaStableParabolic J D')
-    {X Y : PairModule.{0} Q.leviPair} (e : X ≅ Y) (lam : Module.Dual ℂ Q.C.h)
+    {X Y : GKModule.{0} Q.leviPair} (e : X ≅ Y) (lam : Module.Dual ℂ Q.C.h)
     (hY : Q.HasLeviInfinitesimalCharacter Y lam) : Q.HasLeviInfinitesimalCharacter X lam := by
   obtain ⟨p, hp, hχ⟩ := hY
-  refine ⟨p, hp, hχ.of_injective (PairModule.linearMap e.hom)
-    (PairModule.injective_of_mono e.hom) ?_⟩
+  refine ⟨p, hp, hχ.of_injective (GKModule.linearMap e.hom)
+    (GKModule.injective_of_mono e.hom) ?_⟩
   intro a v
   letI := X.envelopingModule
   letI := Y.envelopingModule
-  exact (PairModule.envelopingLinearMap (PairModule.morphism_intertwines e.hom)).map_smul a v
+  exact (GKModule.envelopingLinearMap (GKModule.morphism_intertwines e.hom)).map_smul a v
 
 /-- An infinitesimal character of the transported inducing module is
 the character of the selected reflected inducing module. -/
 theorem centralDualFine_selected_character (h23 : Theorem23Statement P₀)
     (h23p : Theorem23PacketStagesStatement P₀)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule P₀ V) (δ : CompactType A₀) (hY : Y.IsIrreducible)
+    (Y : HarishChandraAction P₀ V) (δ : CompactType A₀) (hY : Y.IsIrreducible)
     (hδ : (originalNativeCompactWeightData r).IsLowest Y.compactAction δ)
     (hwt : (originalNativeCompactWeightData r).IsHighestWeight δ
       (originalNativeCompactWeight r (fun i ↦ (μ i : ℂ))))
     («λ» : Module.Dual ℂ (originalNativeFullCartan r)) :
     let I := originalContentBottomLayerInput r μ hμ hc Y δ hY hδ hwt
-    let Y' := centralDualHCModule r Y
+    let Y' := centralDualHarishChandraAction r Y
     let δ' := centralDualCompactType δ
     let I' := originalContentBottomLayerInput r (dualWeight μ) (dualWeight_antitone μ hμ) hcDual
-      Y' δ' (centralDualHCModule_irreducible r Y hY)
+      Y' δ' (centralDualHarishChandraAction_irreducible r Y hY)
       (centralDualCompact_lowest r Y.compactAction δ hδ)
       (centralDualCompact_highest_integral r δ μ hwt)
     let C' := originalContentBottomLayerCartan r (dualWeight μ) (dualWeight_antitone μ hμ) hcDual
@@ -803,7 +803,7 @@ the restored character bound to the selected reflected inducing module. -/
 theorem centralDualFine_selected_half_bound (h23 : Theorem23Statement P₀)
     (h23p : Theorem23PacketStagesStatement P₀)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule P₀ V) (δ : CompactType A₀) (hY : Y.IsIrreducible)
+    (Y : HarishChandraAction P₀ V) (δ : CompactType A₀) (hY : Y.IsIrreducible)
     (hδ : (originalNativeCompactWeightData r).IsLowest Y.compactAction δ)
     (hwt : (originalNativeCompactWeightData r).IsHighestWeight δ
       (originalNativeCompactWeight r (fun i ↦ (μ i : ℂ))))
@@ -811,10 +811,10 @@ theorem centralDualFine_selected_half_bound (h23 : Theorem23Statement P₀)
     (hlow : ∀ i, |c i| = 1 / 2 →
       |((originalNativeFullWeightBasis r).repr («λ» + (show Module.Dual ℂ (originalNativeFullCartan r) from (Q₁).rhoU)) i).re| ≤ ℓ) :
     let I := originalContentBottomLayerInput r μ hμ hc Y δ hY hδ hwt
-    let Y' := centralDualHCModule r Y
+    let Y' := centralDualHarishChandraAction r Y
     let δ' := centralDualCompactType δ
     let I' := originalContentBottomLayerInput r (dualWeight μ) (dualWeight_antitone μ hμ) hcDual
-      Y' δ' (centralDualHCModule_irreducible r Y hY)
+      Y' δ' (centralDualHarishChandraAction_irreducible r Y hY)
       (centralDualCompact_lowest r Y.compactAction δ hδ)
       (centralDualCompact_highest_integral r δ μ hwt)
     let C' := originalContentBottomLayerCartan r (dualWeight μ) (dualWeight_antitone μ hμ) hcDual

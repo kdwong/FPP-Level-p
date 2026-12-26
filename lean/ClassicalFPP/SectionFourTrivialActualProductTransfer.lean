@@ -26,11 +26,11 @@ variable {A₁ A₂ B V g₁ g₂ K₁ K₂ : Type}
     [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
     [LieRing g₁] [LieAlgebra ℂ g₁] [LieRing g₂] [LieAlgebra ℂ g₂]
     [Group K₁] [Group K₂]
-    {P₁ : AlgebraicPair (ℂ ⊗[ℝ] A₁) g₁} {P₂ : AlgebraicPair (ℂ ⊗[ℝ] A₂) g₂}
+    {P₁ : PairCoordinates (ℂ ⊗[ℝ] A₁) g₁} {P₂ : PairCoordinates (ℂ ⊗[ℝ] A₂) g₂}
 
 variable {Q : ProperThetaStableParabolic (originalSymplecticCartanPair (n + 1)) B}
     {C : BottomLayerCartan (originalNativeCompactWeightData (n + 1)) Q}
-    {X : HCModule (originalSymplecticCartanPair (n + 1)) V}
+    {X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V}
     (I : BottomLayerInput C X) (h23 : Theorem23Statement (originalSymplecticCartanPair (n + 1)))
 
 local notation "Z" => (I.selectedLevi h23).inducing
@@ -42,7 +42,7 @@ strip. The two Levi vectors use the same spectator vector. -/
 theorem trivialLine_first_level_of_prescribed_product
     (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
     (b : (I.selectedLevi h23).LeviForm) (hb : b.toForm.Nondegenerate)
-    {J : PairModule P₁} {W : PairModule P₂}
+    {J : GKModule P₁} {W : GKModule P₂}
     {γ₁ : PairConjugation P₁} {γ₂ : PairConjugation P₂}
     (L : LeviProductPresentation Γ γ₁ γ₂ Z J W)
     (hJ : J.IsIrreducible) (hadm : HasFiniteMultiplicities J.coaction) (hW : W.IsIrreducible)
@@ -92,10 +92,10 @@ theorem trivialLine_first_level_of_prescribed_product
     rw [he] at hsigns
     simpa only [LinearMap.zero_apply, Complex.zero_re, zero_mul, lt_self_iff_false] using hsigns
   obtain ⟨w, _, c, hc, hform, htype⟩ := L.spectator_slice_of_scalar b hbnz
-    (fun H G hH hG ↦ PairModule.InvariantHermitianForm.pair_forms_scalar_of_positive_compact_type
+    (fun H G hH hG ↦ GKModule.InvariantHermitianForm.pair_forms_scalar_of_positive_compact_type
       ε₁ hε₁ hr₁ H G hJ hadm hH hG hss₁ δ hδ p₁ hp₁ hinv₁ hpos₁)
     ε₁ hε₁ ε₂ hε₂ h hhnz σ
-    (fun H hH ↦ PairModule.InvariantHermitianForm.pair_occurring_type_nonisotropic_of_positive_compact_type
+    (fun H hH ↦ GKModule.InvariantHermitianForm.pair_occurring_type_nonisotropic_of_positive_compact_type
       ε₂ hε₂ hr₂ H hW hH hss₂ σ hσ p₂ hp₂ hinv₂ hpos₂)
   let T := productLeviCompactType L.coordinates τP
   let uZ : (I.selectedLevi h23).lowestType.isotypic (Z).coaction :=

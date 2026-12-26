@@ -7,7 +7,7 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule
-open ClassicalFPP.PairModule Langlands.RealCoveringGroups
+open ClassicalFPP.GKModule Langlands.RealCoveringGroups
 
 namespace ClassicalFPP.LieCochain
 
@@ -16,7 +16,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -35,7 +35,7 @@ local notation "a" => relativePairCochain H P Q hP hi hB hinc hder
 private theorem relativeConjugateCochain (n : ℕ) (v : Fin n → g) :
     (a) (F n) v = ConjugateSpace.of (I n).V ((a) (𝟙 (I n)) (fun i ↦ γ.lie (v i))) := by
   rw [relativePairCochain_apply, relativePairCochain_apply]
-  let Z := relativeExteriorPairModule H P Q hP hi hB hinc hder n
+  let Z := relativeExteriorGKModule H P Q hP hi hB hinc hder n
   let j := compactLieInducedGenerator H Z.action
   let e := ConjugateSpace.of (I n).V
   change linearMap (F n) (j (exteriorPower.ιMulti ℂ n (fun i ↦ H.toSubmodule.mkQ (v i)))) =
@@ -67,7 +67,7 @@ theorem relativeInducedConjugationMap_boundary (n : ℕ) :
   have hv' := hd.trans hv
   rw [relativePairCochain_apply] at hv'
   rw [relativePairCochain_apply]
-  let Z := relativeExteriorPairModule H P Q hP hi hB hinc hder (n + 1)
+  let Z := relativeExteriorGKModule H P Q hP hi hB hinc hder (n + 1)
   let j := compactLieInducedGenerator H Z.action
   let w := exteriorPower.ιMulti ℂ (n + 1) (fun i ↦ H.toSubmodule.mkQ (v i))
   let c := relativeExteriorConjugation H P Q γ hinc hQ (n + 1)

@@ -103,7 +103,7 @@ compact restriction of the inducing representation. -/
 theorem outer_exists_evaluationEquiv
     (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
     (hspan : (N).parabolic.toSubmodule ⊔ P.k.toSubmodule = ⊤)
-    (Z : PairModule.{u} J.leviPair) (ν : Module.Dual ℂ G.splitSpace)
+    (Z : GKModule.{u} J.leviPair) (ν : Module.Dual ℂ G.splitSpace)
     {U : Type u} [AddCommGroup U] [Module ℂ U]
     (c : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) U) :
     let S := J.data.ordinaryFrom Z ν
@@ -137,7 +137,7 @@ evaluation at the identity prescribed. -/
 theorem outer_exists_compactLift
     (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
     (hspan : (N).parabolic.toSubmodule ⊔ P.k.toSubmodule = ⊤)
-    (Z : PairModule.{u} J.leviPair) (ν : Module.Dual ℂ G.splitSpace)
+    (Z : GKModule.{u} J.leviPair) (ν : Module.Dual ℂ G.splitSpace)
     {U : Type u} [AddCommGroup U] [Module ℂ U]
     (c : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) U) (F : U →ₗ[ℂ] Z.V)
     (hF : F.rTensor O ∘ₗ (corestrictRationalComodule (N).compact.coordinate.toCoalgHom c).coact =
@@ -163,7 +163,7 @@ theorem outer_compactMultiplicity_eq
     (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
     (hspan : (N).parabolic.toSubmodule ⊔ P.k.toSubmodule = ⊤)
     (β : (ℂ ⊗[ℝ] A₀) →ₐc[ℂ] O) (hβ : (N).compact.coordinate = β)
-    (Z : PairModule.{u} J.leviPair) (ν : Module.Dual ℂ G.splitSpace)
+    (Z : GKModule.{u} J.leviPair) (ν : Module.Dual ℂ G.splitSpace)
     {U : Type u} [AddCommGroup U] [Module ℂ U]
     (c : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) U) :
     let S := J.data.ordinaryFrom Z ν
@@ -181,7 +181,7 @@ theorem outer_compactMultiplicity_eq
 /-- The specified compact representation has multiplicity one in the
 outer ordinary induction at every continuous parameter. -/
 def HasOuterCompactMultiplicityOne
-    (Z : PairModule.{u} J.leviPair) {U : Type u} [AddCommGroup U] [Module ℂ U]
+    (Z : GKModule.{u} J.leviPair) {U : Type u} [AddCommGroup U] [Module ℂ U]
     (c : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) U) : Prop :=
   ∀ ν : Module.Dual ℂ G.splitSpace,
     let S := J.data.ordinaryFrom Z ν
@@ -195,7 +195,7 @@ theorem hasOuterCompactMultiplicityOne_of_inducing
     (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
     (hspan : (N).parabolic.toSubmodule ⊔ P.k.toSubmodule = ⊤)
     (β : (ℂ ⊗[ℝ] A₀) →ₐc[ℂ] O) (hβ : (N).compact.coordinate = β)
-    (Z : PairModule.{u} J.leviPair) {U : Type u} [AddCommGroup U] [Module ℂ U]
+    (Z : GKModule.{u} J.leviPair) {U : Type u} [AddCommGroup U] [Module ℂ U]
     (c : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) U)
     (h : letI := corestrictRationalComodule β.toCoalgHom c
          letI := Z.coaction

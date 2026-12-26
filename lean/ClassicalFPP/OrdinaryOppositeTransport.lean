@@ -137,14 +137,14 @@ def bialgEquivOfPointMultiplication {B C : Type*} [CommRing B] [HopfAlgebra ℂ 
 
 end ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {A B g d d' : Type*} [CommRing A] [HopfAlgebra ℂ A]
   [CommRing B] [Bialgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [LieRing d] [LieAlgebra ℂ d] [LieRing d'] [LieAlgebra ℂ d']
-  {P : AlgebraicPair A g} {L : AlgebraicPair B d} {L' : AlgebraicPair B d'}
+  {P : PairCoordinates A g} {L : PairCoordinates B d} {L' : PairCoordinates B d'}
 
 local notation "Points" => WithConv (A →ₐ[ℂ] ℂ)
 
@@ -152,7 +152,7 @@ local notation "Points" => WithConv (A →ₐ[ℂ] ℂ)
 of points of the inducing compact subgroup. -/
 theorem intertwinesRestriction_iff_inducingPoints
     (hB : AlgebraicPointsSeparate B) (r : A →ₐc[ℂ] B) (j : d →ₗ⁅ℂ⁆ g)
-    {X : PairModule.{u} P} {W : PairModule.{u} L} (f : X.V →ₗ[ℂ] W.V) :
+    {X : GKModule.{u} P} {W : GKModule.{u} L} (f : X.V →ₗ[ℂ] W.V) :
     IntertwinesRestriction j r.toLinearMap X W f ↔
       (∀ x v, f (X.action (j x) v) = W.action x (f v)) ∧
       ∀ (q : B →ₐ[ℂ] ℂ) v,
@@ -179,7 +179,7 @@ theorem intertwinesRestriction_iff_inducingPoints
 conjugate parabolic. The new compact subgroup is compared with the old
 one by conjugation, and the compact point need not be central. -/
 theorem intertwinesRestriction_translate_conjugate
-    {B' : Type*} [CommRing B'] [Bialgebra ℂ B'] {L₁ : AlgebraicPair B' d'}
+    {B' : Type*} [CommRing B'] [Bialgebra ℂ B'] {L₁ : PairCoordinates B' d'}
     (hB : AlgebraicPointsSeparate B) (hB' : AlgebraicPointsSeparate B')
     (k : Points) {j : d →ₗ⁅ℂ⁆ g} {j' : d' →ₗ⁅ℂ⁆ g}
     (r : A →ₐc[ℂ] B) (r' : A →ₐc[ℂ] B')
@@ -187,7 +187,7 @@ theorem intertwinesRestriction_translate_conjugate
     (κ : (B' →ₐ[ℂ] ℂ) → (B →ₐ[ℂ] ℂ))
     (hκ : ∀ q, k * WithConv.toConv (q.comp r'.toAlgHom) =
       WithConv.toConv ((κ q).comp r.toAlgHom) * k)
-    {X : PairModule.{u} P} {W : PairModule.{u} L} {W' : PairModule.{u} L₁}
+    {X : GKModule.{u} P} {W : GKModule.{u} L} {W' : GKModule.{u} L₁}
     (U : W.V →ₗ[ℂ] W'.V)
     (hU : ∀ x z, U (W.action (p x) z) = W'.action x (U z))
     (hUk : ∀ q z, U (atPoint (κ q) W.coaction z) = atPoint q W'.coaction (U z))
@@ -212,7 +212,7 @@ theorem intertwinesRestriction_translate_corestrict
     (k : Points)
     {j : d →ₗ⁅ℂ⁆ g} {j' : d' →ₗ⁅ℂ⁆ g} {r : A →ₗ[ℂ] B}
     (p : d' →ₗ⁅ℂ⁆ d) (hp : ∀ x, atPoint k.ofConv P.adjoint (j' x) = j (p x))
-    {X : PairModule.{u} P} {W : PairModule.{u} L} {W' : PairModule.{u} L'}
+    {X : GKModule.{u} P} {W : GKModule.{u} L} {W' : GKModule.{u} L'}
     (U : W.V →ₗ[ℂ] W'.V)
     (hU : ∀ x w, U (W.action (p x) w) = W'.action x (U w))
     (hUc : W'.coact.comp U = (U.rTensor B).comp W.coact)
@@ -239,7 +239,7 @@ theorem intertwinesRestriction_translate_corestrict
 
 /-- A pair morphism commutes with compact translation, so two translated
 evaluation identities, taken in inverse directions, cancel on composition. -/
-theorem comp_evaluation_of_inverse_translations {X Y : PairModule.{u} P} {V W : Type*}
+theorem comp_evaluation_of_inverse_translations {X Y : GKModule.{u} P} {V W : Type*}
     [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
     (k : Points) (U : V ≃ₗ[ℂ] W) (F : X ⟶ Y) (G : Y ⟶ X)
     (e : X.V →ₗ[ℂ] V) (e' : Y.V →ₗ[ℂ] W)
@@ -259,23 +259,23 @@ theorem comp_evaluation_of_inverse_translations {X Y : PairModule.{u} P} {V W : 
       congrArg U.symm (LinearMap.congr_fun hF (atPoint k⁻¹.ofConv X.coaction v))
     _ = e v := by rw [U.symm_apply_apply, ← atPoint_convMul, mul_inv_cancel, atPoint_convOne]
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule
 
 namespace ClassicalFPP.OrdinaryInduction.NormalizedData
 
 open ClassicalFPP.SectionFour
-open PairModule
+open GKModule
 
 universe u
 
 variable {A B g l l' : Type u} [CommRing A] [HopfAlgebra ℂ A]
   [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [LieRing l] [LieAlgebra ℂ l] [LieRing l'] [LieAlgebra ℂ l']
-  {P : AlgebraicPair A g} {L : AlgebraicPair B l} {L' : AlgebraicPair B l'}
+  {P : PairCoordinates A g} {L : PairCoordinates B l} {L' : PairCoordinates B l'}
   (N : NormalizedData P L) (N' : NormalizedData P L')
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-  (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule.{u} L)
-  (χ' : PairCharacter N'.parabolicData.parabolicPair) (Z' : PairModule.{u} L')
+  (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{u} L)
+  (χ' : PairCharacter N'.parabolicData.parabolicPair) (Z' : GKModule.{u} L')
 
 local notation "D" => N.parabolicData.parabolic
 local notation "D'" => N'.parabolicData.parabolic
@@ -292,7 +292,7 @@ local notation "r'" => N'.parabolicData.compact.coordinate.toCoalgHom.toLinearMa
 parabolic and its Levi projection kernel. -/
 theorem halfDensity_eq_of_conjugate_kernel
     {B₁ l₁ : Type u} [CommRing B₁] [HopfAlgebra ℂ B₁] [LieRing l₁] [LieAlgebra ℂ l₁]
-    {L₁ : AlgebraicPair B₁ l₁} (N₁ : NormalizedData P L₁)
+    {L₁ : PairCoordinates B₁ l₁} (N₁ : NormalizedData P L₁)
     (θ : g ≃ₗ⁅ℂ⁆ g) (p : N₁.parabolicData.parabolic ≃ₗ⁅ℂ⁆ D)
     (hp : ∀ x, θ x.val = (p x).val)
     (hker : ∀ x, N.parabolicData.projection (p x) = 0 ↔ N₁.parabolicData.projection x = 0)
@@ -342,8 +342,8 @@ parabolic evaluation, including for conjugate compact subgroups with
 different coordinate algebras. -/
 theorem exists_parameterIso_of_compact_conjugacy
     {B₁ l₁ : Type u} [CommRing B₁] [HopfAlgebra ℂ B₁] [LieRing l₁] [LieAlgebra ℂ l₁]
-    {L₁ : AlgebraicPair B₁ l₁} (N₁ : NormalizedData P L₁)
-    (χ₁ : PairCharacter N₁.parabolicData.parabolicPair) (Z₁ : PairModule.{u} L₁)
+    {L₁ : PairCoordinates B₁ l₁} (N₁ : NormalizedData P L₁)
+    (χ₁ : PairCharacter N₁.parabolicData.parabolicPair) (Z₁ : GKModule.{u} L₁)
     (hB : AlgebraicPointsSeparate B) (hB₁ : AlgebraicPointsSeparate B₁)
     (k : WithConv (A →ₐ[ℂ] ℂ)) (p : N₁.parabolicData.parabolic ≃ₗ⁅ℂ⁆ D)
     (hp : ∀ x, atPoint k.ofConv P.adjoint x.val = (p x).val)
@@ -414,8 +414,8 @@ and equality of the two continuous differentials. The normalized
 half-densities agree by conjugacy of the radicals. -/
 theorem exists_parameterIso_of_compact_conjugacy_normalized
     {B₁ l₁ : Type u} [CommRing B₁] [HopfAlgebra ℂ B₁] [LieRing l₁] [LieAlgebra ℂ l₁]
-    {L₁ : AlgebraicPair B₁ l₁} (N₁ : NormalizedData P L₁)
-    (χ₁ : PairCharacter N₁.parabolicData.parabolicPair) (Z₁ : PairModule.{u} L₁)
+    {L₁ : PairCoordinates B₁ l₁} (N₁ : NormalizedData P L₁)
+    (χ₁ : PairCharacter N₁.parabolicData.parabolicPair) (Z₁ : GKModule.{u} L₁)
     (hB : AlgebraicPointsSeparate B) (hB₁ : AlgebraicPointsSeparate B₁)
     (k : WithConv (A →ₐ[ℂ] ℂ)) (p : N₁.parabolicData.parabolic ≃ₗ⁅ℂ⁆ D)
     (hp : ∀ x, atPoint k.ofConv P.adjoint x.val = (p x).val)
@@ -471,7 +471,7 @@ theorem exists_parameterIso_of_compact_conjugacy_normalized
       _ = _ := congrArg (fun c ↦ atPoint q c (U z)) ht.symm
 
 /-- Ordinary algebraic induction carries conjugate normalized data to
-isomorphic pair modules. For opposite symplectic parabolics, the compact
+isomorphic joint modules. For opposite symplectic parabolics, the compact
 point is the symplectic matrix `J`, and `p` is the restriction of its
 adjoint action. The displayed equation specifies the actual comparison
 on parabolic evaluations. -/
@@ -481,12 +481,12 @@ theorem exists_parameterIso_of_restricted_conjugacy
     (U : (W).V ≃ₗ[ℂ] (W').V)
     (hU : ∀ x w, U ((W).action (p x) w) = (W').action x (U w))
     (hUc : (W').coact.comp U.toLinearMap = (U.toLinearMap.rTensor B).comp (W).coact)
-    (hk : ∀ (X : PairModule.{u} P) v,
+    (hk : ∀ (X : GKModule.{u} P) v,
       TensorProduct.map LinearMap.id r (X.coact (atPoint k.ofConv X.coaction v)) =
       TensorProduct.map (atPoint k.ofConv X.coaction) r (X.coact v)) :
     ∃ E : (S) ≅ (S'), (ev').comp (linearMap E.hom) =
       U.toLinearMap.comp ((ev).comp (atPoint k.ofConv (S).coaction)) := by
-  have hk' (X : PairModule.{u} P) (v : X.V) :
+  have hk' (X : GKModule.{u} P) (v : X.V) :
       TensorProduct.map LinearMap.id r (X.coact (atPoint k⁻¹.ofConv X.coaction v)) =
       TensorProduct.map (atPoint k⁻¹.ofConv X.coaction) r (X.coact v) := by
     let a := atPoint k.ofConv X.coaction

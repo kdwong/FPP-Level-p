@@ -12,7 +12,7 @@ universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : RationalComodule.AlgebraicPointsSeparate B)
@@ -26,7 +26,7 @@ local notation "boundary" => relativePairBoundary H P Q hP hi hB hinc hder
 local notation "aug" => relativePairAugmentation H P Q hP hi hB hinc hder
 local notation "triv" => relativePairTrivial P
 
-/-- The standard relative complex is a projective resolution of the trivial algebraic pair module. -/
+/-- The standard relative complex is a projective resolution of the trivial algebraic joint module. -/
 def relativePairProjectiveResolution (hQ : Function.Surjective Q.inclusion)
     (hred : RationalComodule.IsLinearlyReductive.{u} B) : ProjectiveResolution triv := by
   have hd : (K).d 1 0 = boundary 0 :=
@@ -40,7 +40,7 @@ def relativePairProjectiveResolution (hQ : Function.Surjective Q.inclusion)
            π := π
            quasiIso := ⟨?_⟩ }
   · intro n
-    let Z := relativeExteriorPairModule H P Q hP hi hB hinc hder n
+    let Z := relativeExteriorGKModule H P Q hP hi hB hinc hder n
     let _ : FiniteDimensional ℂ Z.V := inferInstanceAs (FiniteDimensional ℂ (⋀[ℂ]^n (g ⧸ H.toSubmodule)))
     exact RationalInduction.pairInduced_projective H P Q Z hP hi hinc hder hQ hred
   · intro j

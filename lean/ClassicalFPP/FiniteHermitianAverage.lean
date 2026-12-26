@@ -7,12 +7,12 @@ open CategoryTheory
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 variable {C g ι : Type u} [CommRing C] [HopfAlgebra ℂ C]
-  [LieRing g] [LieAlgebra ℂ g] [DecidableEq ι] {P : AlgebraicPair C g}
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+  [LieRing g] [LieAlgebra ℂ g] [DecidableEq ι] {P : PairCoordinates C g}
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
   (γ : PairConjugation P) (hC : AlgebraicPointsSeparate C)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hfull : Function.Surjective P.inclusion)
@@ -79,5 +79,4 @@ theorem compactHermitianAverage_evaluation (hT : T.IsIrreducible)
     (compactCoinvariantHomEquiv_mkQ hC hfull D hD i₀ h₀ T (DH) w)
   exact hm.symm.trans hh'
 
-end ClassicalFPP.PairModule
-
+end ClassicalFPP.GKModule

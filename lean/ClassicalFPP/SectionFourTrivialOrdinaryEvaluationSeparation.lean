@@ -23,9 +23,9 @@ universe u
 variable {A B g l : Type u}
   [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-  {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+  {P : PairCoordinates A g} {L : PairCoordinates B l}
   (N : NormalizedData P L) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-  (Z : PairModule.{u} L) (χ : PairCharacter N.parabolicData.parabolicPair)
+  (Z : GKModule.{u} L) (χ : PairCharacter N.parabolicData.parabolicPair)
 
 local notation "S" => (N.parameterFunctor χ hP).obj Z
 

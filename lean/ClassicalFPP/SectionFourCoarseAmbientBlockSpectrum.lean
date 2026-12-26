@@ -38,9 +38,9 @@ local notation "order" => contentLocalNativeHeightOrder s 1 zero_lt_one μ hμ
 the exact common constant, is the corresponding signed ambient parameter
 row. The actual pair-character shift and Cartan coordinates are derived. -/
 theorem coarseFactor_signed_ambient_spectrum
-    (Z : PairModule (Q).leviPair) (lam : Module.Dual ℂ (Q).C.h)
+    (Z : GKModule (Q).leviPair) (lam : Module.Dual ℂ (Q).C.h)
     (hZ : (Q).HasLeviInfinitesimalCharacter Z lam)
-    (Y : PairModule.{0} (P₁)) {W : Type*} [AddCommGroup W] [Module ℂ W]
+    (Y : GKModule.{0} (P₁)) {W : Type*} [AddCommGroup W] [Module ℂ W]
     (T : Y.V ⊗[ℂ] W →ₗ[ℂ] (pairCharacterTwist χ Z).V) (hT : Function.Injective T)
     (hLie : ∀ (x : originalRotationLeviLie m (t)) (y : Y.V) (w : W),
       T (Y.action x y ⊗ₜ[ℂ] w) =
@@ -69,7 +69,7 @@ theorem coarseFactor_signed_ambient_spectrum
 variable (C : BottomLayerCartan (originalNativeCompactWeightData n)
     (coarseContentParabolic n μ hμ hc))
   {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair n) V) (I : BottomLayerInput C X)
+  (X : HarishChandraAction (originalSymplecticCartanPair n) V) (I : BottomLayerInput C X)
   (h23 : Theorem23Statement (originalSymplecticCartanPair n))
 local notation "Z" => I.selectedLevi h23
 

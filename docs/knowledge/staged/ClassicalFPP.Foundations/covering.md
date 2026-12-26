@@ -35,4 +35,4 @@ generality:
 
 Checked group assertion · `ClassicalFPP.centralKernel_descent`. Its algebraic-pair specialization remains outstanding.
 
-Proposed declaration · `ClassicalFPP.algebraicPair_centralKernel_descent`.
+Proposed declaration · `ClassicalFPP.pairCoordinates_centralKernel_descent`.

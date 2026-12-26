@@ -9,14 +9,14 @@ noncomputable section
 open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
 
 variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair A g} (X Y : PairModule.{u} P)
+  {P : PairCoordinates A g} (X Y : GKModule.{u} P)
 
 private def tensorAction : g →ₗ⁅ℂ⁆ Module.End ℂ (X.V ⊗[ℂ] Y.V) :=
   letI := LieRingModule.compLieHom X.V X.action
@@ -50,47 +50,47 @@ local notation "CX" => X.coaction
 local notation "CY" => Y.coaction
 local notation "CT" => tensor ℂ A X.V Y.V
 
-/-- The tensor product of two algebraic pair modules, with the diagonal actions. -/
-abbrev tensorProduct : PairModule.{u} P :=
+/-- The tensor product of two algebraic joint modules, with the diagonal actions. -/
+abbrev tensorProduct : GKModule.{u} P :=
   letI := CX
   letI := CY
   { V := ModuleCat.of ℂ (X.V ⊗[ℂ] Y.V)
     action := tensorAction X Y
     coaction := CT
-    differential := by
-      intro D
-      apply TensorProduct.ext'
-      intro v w
-      rw [tensorAction_tmul, differential_tensor D, X.differential, Y.differential]
-    covariance := by
-      let _ := CT
-      let _ := P.adjoint
-      let _ := tensor ℂ A g (X.V ⊗[ℂ] Y.V)
-      let F := TensorProduct.lift (tensorAction X Y).toLinearMap
-      refine ⟨⟨F, ?_⟩, rfl⟩
-      apply colinear_of_algebraicPoints hA
-      intro p z
-      have hz : F.comp (atPoint p (tensor ℂ A g (X.V ⊗[ℂ] Y.V))) = (atPoint p CT).comp F := by
+    compatible := by
+      refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+      · intro D
         apply TensorProduct.ext'
-        intro x t
-        have ht :
-            (tensorAction X Y (atPoint p P.adjoint x)).comp (atPoint p CT) =
-              (atPoint p CT).comp (tensorAction X Y x) := by
+        intro v w
+        rw [tensorAction_tmul, differential_tensor D, X.differential, Y.differential]
+      · let _ := CT
+        let _ := P.adjoint
+        let _ := tensor ℂ A g (X.V ⊗[ℂ] Y.V)
+        let F := TensorProduct.lift (tensorAction X Y).toLinearMap
+        refine ⟨⟨F, ?_⟩, rfl⟩
+        apply colinear_of_algebraicPoints hA
+        intro p z
+        have hz : F.comp (atPoint p (tensor ℂ A g (X.V ⊗[ℂ] Y.V))) = (atPoint p CT).comp F := by
           apply TensorProduct.ext'
-          intro v w
-          simp only [LinearMap.comp_apply, atPoint_tensor p CX CY, tensorAction_tmul, map_add,
-            atPoint_action]
-        simpa only [LinearMap.comp_apply, atPoint_tensor p P.adjoint CT,
-          F, TensorProduct.lift.tmul, LieHom.coe_toLinearMap] using LinearMap.congr_fun ht t
-      exact LinearMap.congr_fun hz z }
+          intro x t
+          have ht :
+              (tensorAction X Y (atPoint p P.adjoint x)).comp (atPoint p CT) =
+                (atPoint p CT).comp (tensorAction X Y x) := by
+            apply TensorProduct.ext'
+            intro v w
+            simp only [LinearMap.comp_apply, atPoint_tensor p CX CY, tensorAction_tmul, map_add,
+              atPoint_action]
+          simpa only [LinearMap.comp_apply, atPoint_tensor p P.adjoint CT,
+            F, TensorProduct.lift.tmul, LieHom.coe_toLinearMap] using LinearMap.congr_fun ht t
+        exact LinearMap.congr_fun hz z }
 
 @[simp] theorem tensorProduct_action_tmul (x : g) (v : X.V) (w : Y.V) :
     (tensorProduct X Y hA).action x (v ⊗ₜ[ℂ] w) =
       X.action x v ⊗ₜ[ℂ] w + v ⊗ₜ[ℂ] Y.action x w :=
   tensorAction_tmul X Y x v w
 
-/-- Tensoring on the right with a fixed pair module is functorial. -/
-abbrev tensorRight : PairModule.{u} P ⥤ PairModule.{u} P where
+/-- Tensoring on the right with a fixed joint module is functorial. -/
+abbrev tensorRight : GKModule.{u} P ⥤ GKModule.{u} P where
   obj X := tensorProduct X Y hA
   map {X X'} f := ofMap ((linearMap f).rTensor Y.V) (by
     refine ⟨fun x z ↦ ?_, ?_⟩
@@ -141,4 +141,4 @@ instance : (tensorRight Y hA).PreservesMonomorphisms where
   preserves f _ :=
     mono_of_injective _ (Module.Flat.rTensor_preserves_injective_linearMap (linearMap f) (injective_of_mono f))
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

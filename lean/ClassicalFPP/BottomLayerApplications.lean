@@ -18,7 +18,7 @@ variable {A₀ B g₀ V : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
 
 /-- The ambient lowest type and the hypotheses for applying Theorem 2.3.
 All representation-theoretic conclusions are supplied by the theorem. -/
-structure BottomLayerInput (C : BottomLayerCartan D Q) (X : HCModule P V) where
+structure BottomLayerInput (C : BottomLayerCartan D Q) (X : HarishChandraAction P V) where
   lowestType : CompactType A₀
   weight : C.Weight
   lambdaA : C.Weight
@@ -31,7 +31,7 @@ structure BottomLayerInput (C : BottomLayerCartan D Q) (X : HCModule P V) where
 
 namespace BottomLayerInput
 
-variable {C : BottomLayerCartan D Q} {X : HCModule P V}
+variable {C : BottomLayerCartan D Q} {X : HarishChandraAction P V}
   (I : BottomLayerInput C X) (h23 : Theorem23Statement P)
 
 /-- The Levi datum supplied by the lowest-type correspondence. -/
@@ -94,7 +94,7 @@ end BottomLayerInput
 /-- A lowest space and a specified shifted space in a Levi factor,
 identified with subspaces of the Levi representation selected by
 Theorem 2.3. The two restrictions of the Levi form have a common scale. -/
-structure LeviFactorRestriction {C : BottomLayerCartan D Q} {X : HCModule P V}
+structure LeviFactorRestriction {C : BottomLayerCartan D Q} {X : HarishChandraAction P V}
     (I : BottomLayerInput C X) (h23 : Theorem23Statement P)
     (b : (I.selectedLevi h23).LeviForm) {W : Type w} [AddCommGroup W] [Module ℂ W]
     (H : W →ₗ⋆[ℂ] W →ₗ[ℂ] ℂ) (U T : Submodule ℂ W) where
@@ -114,7 +114,7 @@ structure LeviFactorRestriction {C : BottomLayerCartan D Q} {X : HCModule P V}
   shiftedForm : ∀ v : T, (b.toForm (shiftedMap v) (shiftedMap v)).re = scale * (H v v).re
 
 theorem LeviFactorRestriction.first_level_indefinite
-    {C : BottomLayerCartan D Q} {X : HCModule P V} {I : BottomLayerInput C X}
+    {C : BottomLayerCartan D Q} {X : HarishChandraAction P V} {I : BottomLayerInput C X}
     {h23 : Theorem23Statement P} {b : (I.selectedLevi h23).LeviForm}
     {W : Type w} [AddCommGroup W] [Module ℂ W] {H : W →ₗ⋆[ℂ] W →ₗ[ℂ] ℂ}
     {U T : Submodule ℂ W} (R : LeviFactorRestriction I h23 b H U T)
@@ -129,8 +129,8 @@ theorem LeviFactorRestriction.first_level_indefinite
 namespace UnitarySignatureContext
 
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℂ g]
-  {P' : AlgebraicPair (ℂ ⊗[ℝ] A) g} {p q : ℕ} (F : UnitarySignatureContext P' p q)
-  {C : BottomLayerCartan D Q} {X : HCModule P V} (I : BottomLayerInput C X)
+  {P' : PairCoordinates (ℂ ⊗[ℝ] A) g} {p q : ℕ} (F : UnitarySignatureContext P' p q)
+  {C : BottomLayerCartan D Q} {X : HarishChandraAction P V} (I : BottomLayerInput C X)
   (h23 : Theorem23Statement P) (b : (I.selectedLevi h23).LeviForm)
 
 /-- First-level positivity excludes each unitary directional witness
@@ -184,7 +184,7 @@ end UnitarySignatureContext
 
 namespace SectionThree
 
-variable {C : BottomLayerCartan D Q} {X : HCModule P V}
+variable {C : BottomLayerCartan D Q} {X : HarishChandraAction P V}
   (I : BottomLayerInput C X) (h23 : Theorem23Statement P)
 
 /-- A fundamental unitary chain in the chosen Levi, with a sorted
@@ -198,7 +198,7 @@ structure TerminalUnitaryChain (b : (I.selectedLevi h23).LeviForm)
   lie : Type u
   [lieRing : LieRing lie]
   [lieAlgebra : LieAlgebra ℂ lie]
-  pair : AlgebraicPair (ℂ ⊗[ℝ] coord) lie
+  pair : PairCoordinates (ℂ ⊗[ℝ] coord) lie
   p : ℕ
   q : ℕ
   context : UnitarySignatureContext pair p q
@@ -229,79 +229,6 @@ theorem TerminalUnitaryChain.steps_le_one {b : (I.selectedLevi h23).LeviForm} {n
   exact T.context.spectral_steps_le_one_of_theorem23 I h23 b T.coordinates T.standard T.theorems
     T.datum T.form T.valid T.fundamental T.nondegenerate HX hHX hb T.positive hXpos
     T.restriction s T.sorted T.spectrum
-
-/-- The selected good-range realization obtained from Theorem 2.3. -/
-theorem good_range_realization_of_theorem23
-    (hIrred : GoodRangeInductionIrreducibilityStatement Q)
-    (hgood : ∀ β, 0 < Q.shiftedPairing (I.selectedLevi h23).parameter β) :
-    X.HasProperGoodRangeRealization ∧ X.HasProperWeaklyGoodRangeRealization :=
-  (I.selectedLevi h23).toSelectedCohomologicalDatum.good_range_realization I.irreducible hIrred hgood
-
-/-- Lemma 3.4 in types B, C and D, using the Levi selected by Theorem 2.3. -/
-theorem separated_classical_realization_of_theorem23 {κ : Type w} [Fintype κ]
-    (S : ClassicalSegmentCoordinates Q (I.selectedLevi h23).parameter κ)
-    (hIrred : GoodRangeInductionIrreducibilityStatement Q)
-    (hsegment : S.segment.Nonempty) {ℓ h : ℝ} (hh : 0 < h) (hlh : ℓ < h)
-    (hhigh : ∀ i ∈ S.segment, h ≤ (S.basis.repr ((I.selectedLevi h23).parameter + Q.rhoU) i).re)
-    (hlow : ∀ j ∉ S.segment, |(S.basis.repr ((I.selectedLevi h23).parameter + Q.rhoU) j).re| ≤ ℓ) :
-    X.HasProperGoodRangeRealization ∧ X.HasProperWeaklyGoodRangeRealization :=
-  (I.selectedLevi h23).toSelectedCohomologicalDatum.separated_classical_realization S I.irreducible hIrred
-    hsegment hh hlh hhigh hlow
-
-/-- Lemma 3.4 in type A, using the Levi selected by Theorem 2.3. -/
-theorem separated_typeA_realization_of_theorem23 {κ : Type w} [Fintype κ]
-    (S : TypeASegmentCoordinates Q (I.selectedLevi h23).parameter κ)
-    (hIrred : GoodRangeInductionIrreducibilityStatement Q)
-    (hsegment : S.segment.Nonempty) {ℓ h : ℝ} (hlh : ℓ < h)
-    (hhigh : ∀ i ∈ S.segment, h ≤ (S.weight i).re)
-    (hlow : ∀ j ∉ S.segment, (S.weight j).re ≤ ℓ) :
-    X.HasProperGoodRangeRealization ∧ X.HasProperWeaklyGoodRangeRealization :=
-  (I.selectedLevi h23).toSelectedCohomologicalDatum.separated_typeA_realization S I.irreducible hIrred
-    hsegment hlh hhigh hlow
-
-/-- The type B realization in Lemma 3.5 from Theorem 2.3 and the
-signed steps supplied by the unitary transfer. -/
-theorem terminal_typeB_realization_of_theorem23 {r : ℕ}
-    (S : ClassicalSegmentCoordinates Q (I.selectedLevi h23).parameter (Fin (r + 1)))
-    (hfull : S.segment = Set.univ) (hIrred : GoodRangeInductionIrreducibilityStatement Q)
-    (HX : X.InvariantHermitianForm) (hHX : HX.Nondegenerate)
-    (b : (I.selectedLevi h23).LeviForm) (hb : b.toForm.Nondegenerate)
-    (hXpos : HX.PositiveOnFirstNoncompactLevel D)
-    (a : Fin (r + 1) → ℝ) (ha : Antitone a) (hterminal : 1 < 2 * a (Fin.last r))
-    {ι : Type*} (size : ι → ℕ) (s : ∀ i, Fin (size i + 1) → ℝ)
-    (coordinate : ∀ i, Fin (size i + 1) → Fin (r + 1))
-    (hcover : ∀ k, ∃ i j, coordinate i j = k)
-    (hsigned : ∀ i j, s i j = (S.basis.repr ((I.selectedLevi h23).parameter + Q.rhoU) (coordinate i j)).re)
-    (habs : ∀ i j, |s i j| = a (coordinate i j))
-    (hmean : ∀ i, 0 < ∑ j, s i j)
-    (chain : ∀ i, TerminalUnitaryChain I h23 b (s i)) :
-    X.HasProperGoodRangeRealization ∧ X.HasProperWeaklyGoodRangeRealization :=
-  (I.selectedLevi h23).toSelectedCohomologicalDatum.terminal_typeB_realization S hfull I.irreducible hIrred
-    a ha hterminal size s coordinate hcover hsigned habs hmean
-    (fun i ↦ (chain i).steps_le_one I h23 HX hHX hb hXpos)
-
-/-- The type D realization in Lemma 3.5 from Theorem 2.3 and the
-signed steps supplied by the unitary transfer. -/
-theorem terminal_typeD_realization_of_theorem23 {r : ℕ}
-    (S : ClassicalSegmentCoordinates Q (I.selectedLevi h23).parameter (Fin (r + 2)))
-    (hfull : S.segment = Set.univ) (hIrred : GoodRangeInductionIrreducibilityStatement Q)
-    (HX : X.InvariantHermitianForm) (hHX : HX.Nondegenerate)
-    (b : (I.selectedLevi h23).LeviForm) (hb : b.toForm.Nondegenerate)
-    (hXpos : HX.PositiveOnFirstNoncompactLevel D)
-    (a : Fin (r + 2) → ℝ) (ha : Antitone a) (hnonzero : ∀ k, 0 < a k)
-    (hterminal : 1 < a (Fin.last r).castSucc + a (Fin.last (r + 1)))
-    {ι : Type*} (size : ι → ℕ) (s : ∀ i, Fin (size i + 1) → ℝ)
-    (coordinate : ∀ i, Fin (size i + 1) → Fin (r + 2))
-    (hcoordinate : ∀ i, Function.Injective (coordinate i))
-    (hcover : ∀ k, ∃ i j, coordinate i j = k)
-    (hsigned : ∀ i j, s i j = (S.basis.repr ((I.selectedLevi h23).parameter + Q.rhoU) (coordinate i j)).re)
-    (habs : ∀ i j, |s i j| = a (coordinate i j))
-    (hmean : ∀ i, 0 < ∑ j, s i j)
-    (chain : ∀ i, TerminalUnitaryChain I h23 b (s i)) :
-    X.HasProperGoodRangeRealization ∧ X.HasProperWeaklyGoodRangeRealization :=
-  (I.selectedLevi h23).toSelectedCohomologicalDatum.terminal_typeD_realization S hfull I.irreducible hIrred
-    a ha hnonzero hterminal size s coordinate hcoordinate hcover hsigned habs hmean
-    (fun i ↦ (chain i).steps_le_one I h23 HX hHX hb hXpos)
 
 end SectionThree
 end ClassicalFPP

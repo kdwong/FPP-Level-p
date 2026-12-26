@@ -66,7 +66,7 @@ private theorem splitStage_root_projection_zero {p q : Idx}
 private theorem halfDensity_of_root_coordinate
     {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+    {P : PairCoordinates A g} {L : PairCoordinates B l}
     (N : OrdinaryInduction.NormalizedData P L)
     (b : N.parabolicData.parabolic →ₗ[ℂ] ℂ)
     (E : N.parabolicData.parabolic) (hE : N.parabolicData.projection E = 0) (hb : b E = 1)
@@ -223,10 +223,10 @@ theorem splitStageInnerParameter_coroot_signed_difference
 private theorem normalizedEvaluation_of_trivial_action
     {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+    {P : PairCoordinates A g} {L : PairCoordinates B l}
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule.{0} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
     (U : N.parabolicData.parabolic) (y : g) (hy : y = U.val)
     (hZ : ∀ x, Z.action (N.parabolicData.projection U) x = 0)
     (t : ℂ) (ht : N.halfDensity.differential U + χ.differential U = t) :
@@ -254,7 +254,7 @@ theorem splitStage_upperTriangular_evaluation_singleRoot
     {p q : Idx} (hpq : w a p < w a q) (hc : w c p = w c q)
     (hroot : ∀ i j : Idx, w c i = w c j → w a i < w a j →
       (i = p ∧ j = q) ∨ (i = opp q ∧ j = opp p))
-    (φ : ℝ → ℂ) (Z : PairModule.{0} (lemma47SplitLeviPair a))
+    (φ : ℝ → ℂ) (Z : GKModule.{0} (lemma47SplitLeviPair a))
     (u : ℂ) :
     let stageData := splitStageNormalizedData a c f₀ hf₀ hB
     let hQ := splitStage_levi_preservesBracket c

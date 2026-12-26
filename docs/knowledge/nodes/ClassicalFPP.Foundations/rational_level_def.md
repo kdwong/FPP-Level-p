@@ -20,8 +20,8 @@ lean:
   - ClassicalFPP.CompactType
   - ClassicalFPP.CompactWeightData
   - ClassicalFPP.CompactType.isotypic_eq_bot_of_absent
-  - ClassicalFPP.HCModule.isotypic_le_firstNoncompactLevel
-  - ClassicalFPP.HCModule.firstNoncompactLevel
+  - ClassicalFPP.HarishChandraAction.isotypic_le_firstNoncompactLevel
+  - ClassicalFPP.HarishChandraAction.firstNoncompactLevel
 verification:
   definition: accepted
   proof: not_applicable

@@ -8,19 +8,19 @@ noncomputable section
 
 open CategoryTheory TauCeti.Comodule
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
 
 variable {A B g : Type u} [CommRing A] [Bialgebra ℂ A] [CommRing B] [Bialgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair A g} {Q : AlgebraicPair B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g} {Q : PairCoordinates B g}
 
 /-- When the differentiated compact algebra is the entire Lie algebra, an intertwiner
 for the rational compact actions also intertwines the Lie algebra actions. -/
 theorem intertwines_of_full_compact (h : Function.Surjective P.inclusion)
-    {X Y : PairModule.{u} P} (f : X.V →ₗ[ℂ] Y.V)
+    {X Y : GKModule.{u} P} (f : X.V →ₗ[ℂ] Y.V)
     (hf : f.rTensor A ∘ₗ X.coact = Y.coact ∘ₗ f) : X.Intertwines Y f := by
   refine ⟨fun x v ↦ ?_, hf.symm⟩
   obtain ⟨D, rfl⟩ := h x
@@ -31,7 +31,7 @@ theorem intertwines_of_full_compact (h : Function.Surjective P.inclusion)
     (e.trans (LinearMap.congr_fun (Y.differential D) (f v)).symm)
 
 /-- The morphisms for a compact pair are the intertwiners for the rational compact actions. -/
-def fullCompactHomEquiv (h : Function.Surjective P.inclusion) (X Y : PairModule.{u} P) :
+def fullCompactHomEquiv (h : Function.Surjective P.inclusion) (X Y : GKModule.{u} P) :
     letI := X.coaction
     letI := Y.coaction
     (X ⟶ Y) ≃ₗ[ℂ] Hom ℂ A X.V Y.V := by
@@ -47,7 +47,7 @@ def fullCompactHomEquiv (h : Function.Surjective P.inclusion) (X Y : PairModule.
 
 /-- A finite-dimensional module for a linearly reductive compact pair is projective. -/
 theorem projective_of_full_compact (h : Function.Surjective P.inclusion)
-    (hred : RationalComodule.IsLinearlyReductive.{u} A) (X : PairModule.{u} P)
+    (hred : RationalComodule.IsLinearlyReductive.{u} A) (X : GKModule.{u} P)
     [FiniteDimensional ℂ X.V] : Projective X := by
   constructor
   intro Y Z f p _
@@ -61,16 +61,16 @@ theorem projective_of_full_compact (h : Function.Surjective P.inclusion)
   exact LinearMap.ext fun x ↦ DFunLike.congr_fun hs x
 
 variable (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-  (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint) (c : AlgebraicPair.CompactRestriction P Q)
+  (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint) (c : PairCoordinates.CompactRestriction P Q)
 
 local notation "Res" => restrictCompactFunctor c
 local notation "RΓ" => zuckermanDerived hP hQ c.coordinate.toCoalgHom.toLinearMap
 
 /-- The multiplicity space associated with a finite-dimensional compact type in a derived
 Zuckerman module is Ext from the restricted type. -/
-def zuckermanCompactHomIsoExt [HasExt.{u} (PairModule.{u} Q)]
+def zuckermanCompactHomIsoExt [HasExt.{u} (GKModule.{u} Q)]
     (h : Function.Surjective P.inclusion) (hred : RationalComodule.IsLinearlyReductive.{u} A)
-    (T : PairModule.{u} P) [FiniteDimensional ℂ T.V] (V : PairModule.{u} Q)
+    (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] (V : GKModule.{u} Q)
     (I : CategoryTheory.InjectiveResolution V) (n : ℕ) :
     ModuleCat.of ℂ (T ⟶ (RΓ n).obj V) ≅
       ModuleCat.of ℂ (Abelian.Ext ((Res).obj T) V n) := by
@@ -81,14 +81,14 @@ def zuckermanCompactHomIsoExt [HasExt.{u} (PairModule.{u} Q)]
 projective resolution of the restricted compact type. -/
 def zuckermanCompactHomIsoProjective
     (h : Function.Surjective P.inclusion) (hred : RationalComodule.IsLinearlyReductive.{u} A)
-    (T : PairModule.{u} P) [FiniteDimensional ℂ T.V] (V : PairModule.{u} Q)
+    (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] (V : GKModule.{u} Q)
     (I : CategoryTheory.InjectiveResolution V) (J : ProjectiveResolution ((Res).obj T)) (n : ℕ) :
     ModuleCat.of ℂ (T ⟶ (RΓ n).obj V) ≅
       (J.complex.linearYonedaObj ℂ V).homology n := by
   letI := enoughInjectives hQ
-  letI : HasExt.{u} (PairModule.{u} Q) :=
-    @hasExt_of_enoughInjectives (PairModule.{u} Q) _ _
-      (inferInstanceAs (LocallySmall.{u} (PairModule.{u} Q))) _
+  letI : HasExt.{u} (GKModule.{u} Q) :=
+    @hasExt_of_enoughInjectives (GKModule.{u} Q) _ _
+      (inferInstanceAs (LocallySmall.{u} (GKModule.{u} Q))) _
   exact zuckermanCompactHomIsoExt hP hQ c h hred T V I n ≪≫ (projectiveHomologyIsoExt J V n).symm
 
 
@@ -98,8 +98,8 @@ set_option backward.isDefEq.respectTransparency false in
 precomposition through a lift of the restricted morphism. -/
 theorem zuckermanCompactHomIsoProjective_precomp
     (h : Function.Surjective P.inclusion) (hred : RationalComodule.IsLinearlyReductive.{u} A)
-    {T T' : PairModule.{u} P} [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ T'.V] (f : T ⟶ T')
-    (V : PairModule.{u} Q) (I : CategoryTheory.InjectiveResolution V)
+    {T T' : GKModule.{u} P} [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ T'.V] (f : T ⟶ T')
+    (V : GKModule.{u} Q) (I : CategoryTheory.InjectiveResolution V)
     (J : ProjectiveResolution ((Res).obj T)) (J' : ProjectiveResolution ((Res).obj T'))
     (ψ : ProjectiveResolution.Hom J J' ((Res).map f)) (n : ℕ) :
     ((linearCoyoneda ℂ _).map f.op).app ((RΓ n).obj V) ≫
@@ -107,9 +107,9 @@ theorem zuckermanCompactHomIsoProjective_precomp
     (zuckermanCompactHomIsoProjective hP hQ c h hred T' V I J' n).hom ≫
       HomologicalComplex.homologyMap (linearYonedaObjPrecomp (R := ℂ) ψ.hom V) n := by
   let _ := enoughInjectives hQ
-  let _ : HasExt.{u} (PairModule.{u} Q) :=
-    @hasExt_of_enoughInjectives (PairModule.{u} Q) _ _
-      (inferInstanceAs (LocallySmall.{u} (PairModule.{u} Q))) _
+  let _ : HasExt.{u} (GKModule.{u} Q) :=
+    @hasExt_of_enoughInjectives (GKModule.{u} Q) _ _
+      (inferInstanceAs (LocallySmall.{u} (GKModule.{u} Q))) _
   let _ := projective_of_full_compact h hred T
   let _ := projective_of_full_compact h hred T'
   let a := (Res).map f
@@ -139,7 +139,7 @@ set_option backward.isDefEq.respectTransparency false in
 is natural in the inducing coefficient. -/
 theorem zuckermanCompactHomIsoProjective_naturality
     (h : Function.Surjective P.inclusion) (hred : RationalComodule.IsLinearlyReductive.{u} A)
-    (T : PairModule.{u} P) [FiniteDimensional ℂ T.V] {V V' : PairModule.{u} Q} (f : V ⟶ V')
+    (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] {V V' : GKModule.{u} Q} (f : V ⟶ V')
     (I : CategoryTheory.InjectiveResolution V) (I' : CategoryTheory.InjectiveResolution V')
     (ψ : InjectiveResolution.Hom I I' f) (J : ProjectiveResolution ((Res).obj T)) (n : ℕ) :
     ((linearCoyoneda ℂ _).obj (Opposite.op T)).map ((RΓ n).map f) ≫
@@ -147,9 +147,9 @@ theorem zuckermanCompactHomIsoProjective_naturality
     (zuckermanCompactHomIsoProjective hP hQ c h hred T V I J n).hom ≫
       HomologicalComplex.homologyMap (linearYonedaObjPostcomp (R := ℂ) J.complex f) n := by
   let _ := enoughInjectives hQ
-  let _ : HasExt.{u} (PairModule.{u} Q) :=
-    @hasExt_of_enoughInjectives (PairModule.{u} Q) _ _
-      (inferInstanceAs (LocallySmall.{u} (PairModule.{u} Q))) _
+  let _ : HasExt.{u} (GKModule.{u} Q) :=
+    @hasExt_of_enoughInjectives (GKModule.{u} Q) _ _
+      (inferInstanceAs (LocallySmall.{u} (GKModule.{u} Q))) _
   let _ := projective_of_full_compact h hred T
   let p := ((linearCoyoneda ℂ _).obj (Opposite.op T)).map ((RΓ n).map f)
   let β := HomologicalComplex.homologyMap
@@ -176,4 +176,4 @@ theorem zuckermanCompactHomIsoProjective_naturality
     ((CommSq.mk hA).vert_comp ((CommSq.mk hB).vert_comp (CommSq.mk hCinv))).w
 
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

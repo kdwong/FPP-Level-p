@@ -1,6 +1,6 @@
 import ClassicalFPP.RationalInducedPair
 import ClassicalFPP.EnvelopingActionCoaction
-import ClassicalFPP.HarishChandraSubquotients
+import SharedGK.Multiplicities
 import ClassicalFPP.PairKernels
 import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 
@@ -16,8 +16,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 
 variable {B g : Type u} [CommRing B] [Bialgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
-  (Z : PairModule.{u} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (Z : GKModule.{u} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hinc : H.incl.comp Q.inclusion = P.inclusion)
   (hder : letI := P.adjoint
@@ -42,13 +42,13 @@ private theorem quotient_tmul (u : U) (z : Z.V) :
   change (Rel).mkQ (u ⊗ₜ[ℂ] z) = u • (Rel).mkQ ((1 : U) ⊗ₜ[ℂ] z)
   rw [← (Rel).mkQ.map_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
 
-variable (Y : PairModule.{u} P)
+variable (Y : GKModule.{u} P)
 
-/-- An equivariant map from the inducing module extends to the induced algebraic pair module. -/
+/-- An equivariant map from the inducing module extends to the induced algebraic joint module. -/
 theorem exists_pairInducedLift (f : Z.V →ₗ[ℂ] Y.V)
     (hLie : ∀ (x : H) (v : Z.V), f (Z.action x v) = Y.action (x : g) (f v))
     (hRat : f.rTensor B ∘ₗ Z.coact = Y.coact ∘ₗ f) :
-    ∃ F : Ind ⟶ Y, ∀ v, PairModule.linearMap F (jZ v) = f v := by
+    ∃ F : Ind ⟶ Y, ∀ v, GKModule.linearMap F (jZ v) = f v := by
   let ρ := UniversalEnvelopingAlgebra.lift ℂ Y.action
   let J : U ⊗[ℂ] Z.V →ₗ[ℂ] Y.V := (TensorProduct.lift ρ.toLinearMap).comp (TensorProduct.map LinearMap.id f)
   have hJ (u : U) (z : Z.V) : J (u ⊗ₜ[ℂ] z) = ρ u (f z) := rfl
@@ -99,7 +99,7 @@ theorem exists_pairInducedLift (f : Z.V →ₗ[ℂ] Y.V)
     | tmul u z =>
       rw [TensorProduct.smul_tmul', smul_eq_mul, hJ, hJ, map_mul, Module.End.mul_apply,
         UniversalEnvelopingAlgebra.lift_ι_apply]
-  let F : Ind ⟶ Y := PairModule.ofMap (X := Ind) (Y := Y) L (by
+  let F : Ind ⟶ Y := GKModule.ofMap (X := Ind) (Y := Y) L (by
     refine ⟨hLieL, ?_⟩
     change Y.coact ∘ₗ L = (L.rTensor B) ∘ₗ (Ind).coact
     exact hRatL.symm)
@@ -125,15 +125,15 @@ section Projectivity
 
 /-- A morphism out of algebraic induction is determined on the inducing vectors. -/
 theorem pairInduced_hom_ext {F G : Ind ⟶ Y}
-    (h : ∀ v, PairModule.linearMap F (jZ v) = PairModule.linearMap G (jZ v)) : F = G := by
+    (h : ∀ v, GKModule.linearMap F (jZ v) = GKModule.linearMap G (jZ v)) : F = G := by
   let ρ := UniversalEnvelopingAlgebra.lift ℂ Y.action
-  let LM (M : Ind ⟶ Y) : compactLieInducedModule H Z.action →ₗ[ℂ] Y.V := PairModule.linearMap M
+  let LM (M : Ind ⟶ Y) : compactLieInducedModule H Z.action →ₗ[ℂ] Y.V := GKModule.linearMap M
   have env (M : Ind ⟶ Y) (a : U) (x : compactLieInducedModule H Z.action) :
       LM M (a • x) = ρ a (LM M x) := by
     induction a using TauCeti.UniversalEnvelopingAlgebra.induction_ι generalizing x with
     | «ι» t =>
       rw [UniversalEnvelopingAlgebra.lift_ι_apply]
-      exact (PairModule.morphism_intertwines M).1 t x
+      exact (GKModule.morphism_intertwines M).1 t x
     | algebraMap k =>
       rw [IsScalarTower.algebraMap_smul, ρ.commutes, Algebra.algebraMap_eq_smul_one,
         LinearMap.smul_apply, Module.End.one_apply, map_smul]
@@ -142,12 +142,12 @@ theorem pairInduced_hom_ext {F G : Ind ⟶ Y}
     | mul a b ha hb =>
       rw [mul_smul, ha, hb, map_mul, Module.End.mul_apply]
   let q := quotient H P Q Z hP hi hinc hder
-  have he : (PairModule.linearMap F).comp q = (PairModule.linearMap G).comp q := by
+  have he : (GKModule.linearMap F).comp q = (GKModule.linearMap G).comp q := by
     apply TensorProduct.ext'
     intro u v
     simp only [LinearMap.comp_apply, q, quotient_tmul]
     exact (env F u (jZ v)).trans ((congrArg (ρ u) (h v)).trans (env G u (jZ v)).symm)
-  apply PairModule.hom_ext
+  apply GKModule.hom_ext
   apply LinearMap.ext
   intro x
   obtain ⟨w, rfl⟩ := (Rel).mkQ_surjective x
@@ -164,7 +164,7 @@ def pairInducedHomEquiv (hQ : Function.Surjective Q.inclusion) :
   let j : Hom ℂ B Z.V (Ind).V := ⟨jZ, generator_colinear H P Q Z hP hi hinc hder⟩
   let L : (Ind ⟶ Y) →ₗ[ℂ] Hom ℂ B Z.V Y.V :=
     { toFun := fun F ↦
-        (⟨PairModule.linearMap F, (PairModule.morphism_intertwines F).2.symm⟩ :
+        (⟨GKModule.linearMap F, (GKModule.morphism_intertwines F).2.symm⟩ :
           Hom ℂ B (Ind).V Y.V).comp j
       map_add' := fun _ _ ↦ Hom.ext fun _ ↦ rfl
       map_smul' := fun _ _ ↦ Hom.ext fun _ ↦ rfl }
@@ -179,11 +179,11 @@ def pairInducedHomEquiv (hQ : Function.Surjective Q.inclusion) :
 @[simp] theorem pairInducedHomEquiv_apply (hQ : Function.Surjective Q.inclusion)
     (F : Ind ⟶ Y) (w : Z.V) :
     (pairInducedHomEquiv H P Q Z hP hi hinc hder Y hQ F) w =
-      PairModule.linearMap F (jZ w) := rfl
+      GKModule.linearMap F (jZ w) := rfl
 
 omit Y in
 /-- Induction from the full compact Lie algebra takes a finite-dimensional rational module
-to a projective algebraic pair module when the compact group is linearly reductive. -/
+to a projective algebraic joint module when the compact group is linearly reductive. -/
 theorem pairInduced_projective (hQ : Function.Surjective Q.inclusion)
     (hred : RationalComodule.IsLinearlyReductive.{u} B) [FiniteDimensional ℂ Z.V] :
     Projective Ind := by
@@ -194,15 +194,15 @@ theorem pairInduced_projective (hQ : Function.Surjective Q.inclusion)
   let _ := W.coaction
   let _ := (Ind).coaction
   let j : Hom ℂ B Z.V (Ind).V := ⟨jZ, generator_colinear H P Q Z hP hi hinc hder⟩
-  let f : Hom ℂ B (Ind).V W.V := ⟨PairModule.linearMap F, (PairModule.morphism_intertwines F).2.symm⟩
-  let e : Hom ℂ B Y.V W.V := ⟨PairModule.linearMap p, (PairModule.morphism_intertwines p).2.symm⟩
+  let f : Hom ℂ B (Ind).V W.V := ⟨GKModule.linearMap F, (GKModule.morphism_intertwines F).2.symm⟩
+  let e : Hom ℂ B Y.V W.V := ⟨GKModule.linearMap p, (GKModule.morphism_intertwines p).2.symm⟩
   obtain ⟨ℓ, hℓ⟩ := RationalComodule.postcompose_surjective hred e
-    (PairModule.surjective_of_epi p) (f.comp j)
+    (GKModule.surjective_of_epi p) (f.comp j)
   obtain ⟨L, hL⟩ := exists_pairInducedLift H P Q Z hP hi hinc hder Y ℓ.toLinearMap
     (inducingLieIntertwines_of_colinear H P Q Z hinc Y hQ ℓ.toLinearMap ℓ.map_coact) ℓ.map_coact
   refine ⟨L, pairInduced_hom_ext H P Q Z hP hi hinc hder W ?_⟩
   intro v
-  change PairModule.linearMap p (PairModule.linearMap L (jZ v)) = PairModule.linearMap F (jZ v)
+  change GKModule.linearMap p (GKModule.linearMap L (jZ v)) = GKModule.linearMap F (jZ v)
   rw [hL]
   exact DFunLike.congr_fun hℓ v
 

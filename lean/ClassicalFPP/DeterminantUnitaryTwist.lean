@@ -69,7 +69,7 @@ theorem determinantCharacter_conjugate_mul (p : WithConv (B →ₐ[ℂ] ℂ)) :
     ← show T.det = p.ofConv Q.determinantCharacter from det_atPoint p.ofConv Q.radicalCoaction,
     ← hdet, ← LinearMap.det_comp, hid, LinearMap.det_id]
 
-variable (Z : PairModule.{v} Q.leviPair)
+variable (Z : GKModule.{v} Q.leviPair)
 
 private theorem determinantPower_tangent (D : AlgebraicGroupLieAlgebra ℂ B) (n : ℕ) :
     tangentFunctional B D (Q.determinantCharacter ^ n) =
@@ -95,8 +95,8 @@ private theorem determinantTrace_eq_halfTrace (n : ℕ) (x : Q.l) :
   ring
 
 /-- The real half-trace deformation at parameter twice a nonnegative integer
-is a genuine algebraic pair module, obtained by the corresponding determinant power. -/
-def determinantPowerLevi (n : ℕ) : PairModule.{v} Q.leviPair :=
+is a genuine algebraic joint module, obtained by the corresponding determinant power. -/
+def determinantPowerLevi (n : ℕ) : GKModule.{v} Q.leviPair :=
   Z.twistCharacter ⟨Q.determinantCharacter ^ n, Q.determinantCharacter_groupLike.pow⟩
     (characterTwistAt Z.V Z.action Q.leviRhoUCharacter (2 * (n : ℂ)))
     ((n : ℂ) • Q.determinantTrace)
@@ -169,4 +169,3 @@ theorem determinantPowerLevi_isUnitarizable (hZ : Z.IsUnitarizable γ) (n : ℕ)
   exact ⟨Q.determinantPowerLeviInvariantHermitianForm hP Z n H, hH⟩
 
 end ClassicalFPP.ProperThetaStableParabolic
-

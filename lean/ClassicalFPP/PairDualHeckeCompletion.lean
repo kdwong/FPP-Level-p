@@ -19,7 +19,7 @@ variable {C ι g : Type u} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  {P : AlgebraicPair C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  {P : PairCoordinates C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "R" => (CompactHecke.algebra D : Type _)
 local notation "A" => algebra D hD hfin P hP
@@ -34,7 +34,7 @@ theorem compactInclusion_rightUnit (k : A) :
   refine ⟨s, fun t ht ↦ ?_⟩
   exact (hs t ht).symm.trans (rightEnvelopingQuotient_one D hD hfin P hP k)
 
-theorem action_compactInclusion (X : PairModule.{u} P) :
+theorem action_compactInclusion (X : GKModule.{u} P) :
     (a X).comp i = CompactHecke.compactComoduleAction D X.coaction := by
   apply NonUnitalAlgHom.ext
   intro f
@@ -42,11 +42,11 @@ theorem action_compactInclusion (X : PairModule.{u} P) :
   intro v
   exact pairAction_compact_apply D hD hfin hP X f v
 
-variable (X : PairModule.{u} P)
+variable (X : GKModule.{u} P)
 
 local notation "RHomA" => BalancedTensor.intertwiners (X := A) (Y := X.V) (NonUnitalAlgHom.lmul ℂ A) (a X)
 local notation "RHomR" => BalancedTensor.intertwiners (X := R) (Y := X.V) (NonUnitalAlgHom.lmul ℂ R)
-  (CompactHecke.compactComoduleAction D (PairModule.coaction X))
+  (CompactHecke.compactComoduleAction D (GKModule.coaction X))
 
 private abbrev rawCompactRestrictionEquiv := BalancedTensor.regularRestrictionEquiv
   (a X) i e (CompactHecke.localUnit_mul_of_subset D hD)
@@ -83,11 +83,11 @@ def regularCompactRestrictionEquiv : RHomA ≃ₗ[ℂ] RHomR :=
 
 variable (hC : AlgebraicPointsSeparate C)
 
-local notation "Xdual" => PairModule.restrictedDualModule X hC hP
+local notation "Xdual" => GKModule.restrictedDualModule X hC hP
 local notation "aDual" => a Xdual
-local notation "FHom" => BalancedTensor.intertwiners (X := A) (Y := PairModule.V Xdual) (NonUnitalAlgHom.lmul ℂ A) aDual
+local notation "FHom" => BalancedTensor.intertwiners (X := A) (Y := GKModule.V Xdual) (NonUnitalAlgHom.lmul ℂ A) aDual
 
-/-- The regular-module completion of the rational dual of an algebraic pair module
+/-- The regular-module completion of the rational dual of an algebraic joint module
 has the full linear dual as its underlying vector space. -/
 def pairDualHeckeCompletionEquiv : Module.Dual ℂ X.V ≃ₗ[ℂ] FHom :=
   (CompactHecke.compactDualCompletionEquiv D hD hfin X.coaction hC).trans
@@ -103,4 +103,3 @@ def pairDualHeckeCompletionEquiv : Module.Dual ℂ X.V ≃ₗ[ℂ] FHom :=
     (CompactHecke.compactDualCompletionEquiv_evaluation D hD hfin X.coaction hC φ f)
 
 end ClassicalFPP.PairHecke
-

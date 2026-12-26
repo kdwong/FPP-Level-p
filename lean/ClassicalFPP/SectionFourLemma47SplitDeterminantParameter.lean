@@ -55,10 +55,7 @@ theorem lemma47SplitFibreTrace_adjoint (a : ℝ) (x : L) :
   have h : χ.differential.toLinearMap = lemma47SplitFibreTrace d a := by
     apply LinearMap.ext
     intro y
-    change χ.differential y = _
-    simp only [χ, pairDeterminantCharacter,
-      Nat.cast_one, one_smul]
-    exact splitFibreDefining_trace d a y
+    exact (pairDeterminantCharacter_one_apply U y).trans (splitFibreDefining_trace d a y)
   have he := χ.adjoint x
   change χ.differential.toLinearMap.rTensor B ((M).adjoint.coact x) =
     χ.differential.toLinearMap x ⊗ₜ[ℂ] (1 : B) at he

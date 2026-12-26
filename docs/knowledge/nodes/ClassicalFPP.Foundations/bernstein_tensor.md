@@ -27,6 +27,7 @@ lean:
   - ClassicalFPP.BernsteinLieComparison
   - ClassicalFPP.BernsteinCompact
   - ClassicalFPP.BernsteinFunctor
+  - SharedGK.HeckeRightAction
   declarations:
   - ClassicalFPP.PairHecke.restrictionRightLinear_left
   - ClassicalFPP.PairHecke.bernsteinCarrier
@@ -34,7 +35,7 @@ lean:
   - ClassicalFPP.PairHecke.bernstein_localUnit
   - ClassicalFPP.PairHecke.bernsteinMap_intertwines
   - ClassicalFPP.PairHecke.bernsteinCoaction
-  - ClassicalFPP.PairHecke.bernsteinPairModule
+  - ClassicalFPP.PairHecke.bernsteinGKModule
   - ClassicalFPP.PairHecke.bernsteinMap_pairIntertwines
   - ClassicalFPP.PairHecke.bernsteinMap_id
   - ClassicalFPP.PairHecke.bernsteinMap_comp

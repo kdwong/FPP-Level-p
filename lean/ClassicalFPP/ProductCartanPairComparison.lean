@@ -60,7 +60,7 @@ real product Lie algebra in Corollary 10.2. -/
 def productCartanInclusion :
     AlgebraicGroupLieAlgebra ℂ (ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂)) →ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] (g × h)) :=
   (productComplexificationLieEquiv g h).symm.toLieHom.comp
-    (productAlgebraicPair P.algebraicPair Q.algebraicPair).inclusion
+    (productPairCoordinates P.pairCoordinates Q.pairCoordinates).inclusion
 
 theorem productCartanInclusion_components
     (D : AlgebraicGroupLieAlgebra ℂ (ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))) :
@@ -69,12 +69,12 @@ theorem productCartanInclusion_components
         Q.inclusion (productCoordinateTangentEquiv A₁ A₂ D).2) := by
   change productComplexificationLieEquiv g h
     ((productComplexificationLieEquiv g h).symm
-      ((productAlgebraicPair P.algebraicPair Q.algebraicPair).inclusion D)) = _
+      ((productPairCoordinates P.pairCoordinates Q.pairCoordinates).inclusion D)) = _
   rw [LieEquiv.apply_symm_apply]
   rfl
 
 theorem productCartanInclusion_injective : Function.Injective (productCartanInclusion P Q) := by
-  have hi : Function.Injective (productAlgebraicPair P.algebraicPair Q.algebraicPair).inclusion := by
+  have hi : Function.Injective (productPairCoordinates P.pairCoordinates Q.pairCoordinates).inclusion := by
     intro D E he
     apply (productCoordinateTangentEquiv A₁ A₂).injective
     apply Prod.ext

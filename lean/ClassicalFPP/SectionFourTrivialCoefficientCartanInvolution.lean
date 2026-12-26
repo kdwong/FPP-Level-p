@@ -41,11 +41,11 @@ local notation "B" => ℂ ⊗[ℝ] lemma47SplitCompactCoordinate x
 section Tensor
 
 variable {C h : Type} [CommRing C] [HopfAlgebra ℂ C]
-    [LieRing h] [LieAlgebra ℂ h] {Q : AlgebraicPair C h}
+    [LieRing h] [LieAlgebra ℂ h] {Q : PairCoordinates C h}
 
 /-- A compact-colinear linear automorphism which exchanges the Lie actions
 of pairs related by `r`. -/
-private def ImplementsCartan (r : h → h → Prop) (Z : PairModule.{0} Q) : Prop :=
+private def ImplementsCartan (r : h → h → Prop) (Z : GKModule.{0} Q) : Prop :=
   ∃ U : Z.V ≃ₗ[ℂ] Z.V,
     (∀ (X Y : h) v, r X Y → U (Z.action X v) = Z.action Y (U v)) ∧
     Z.coact.comp U.toLinearMap = (U.toLinearMap.rTensor C).comp Z.coact
@@ -53,33 +53,33 @@ private def ImplementsCartan (r : h → h → Prop) (Z : PairModule.{0} Q) : Pro
 variable (r : h → h → Prop)
 
 private theorem implementsCartan_tensor
-    {V W : PairModule.{0} Q} (hB : AlgebraicPointsSeparate C)
+    {V W : GKModule.{0} Q} (hB : AlgebraicPointsSeparate C)
     (hV : ImplementsCartan (Q := Q) r V) (hW : ImplementsCartan (Q := Q) r W) :
-    ImplementsCartan (Q := Q) r (PairModule.rationalTensorProduct V W) := by
+    ImplementsCartan (Q := Q) r (GKModule.rationalTensorProduct V W) := by
   obtain ⟨F, hF, hFC⟩ := hV
   obtain ⟨E, hE, hEC⟩ := hW
   refine ⟨TensorProduct.congr F E, ?_, ?_⟩
   · intro X Y z hXY
     have h :
         (TensorProduct.congr F E).toLinearMap.comp
-          ((PairModule.rationalTensorProduct V W).action X) =
-        ((PairModule.rationalTensorProduct V W).action Y).comp
+          ((GKModule.rationalTensorProduct V W).action X) =
+        ((GKModule.rationalTensorProduct V W).action Y).comp
           (TensorProduct.congr F E).toLinearMap := by
       apply TensorProduct.ext'
       intro v w
       change (TensorProduct.congr F E) ((V.rationalTensorProduct W).action X (v ⊗ₜ[ℂ] w)) =
         (V.rationalTensorProduct W).action Y ((TensorProduct.congr F E) (v ⊗ₜ[ℂ] w))
-      rw [PairModule.rationalTensorProduct_action_tmul V W X v w]
+      rw [GKModule.rationalTensorProduct_action_tmul V W X v w]
       simp only [map_add, TensorProduct.congr_tmul]
-      rw [PairModule.rationalTensorProduct_action_tmul V W Y (F v) (E w), hF X Y v hXY, hE X Y w hXY]
+      rw [GKModule.rationalTensorProduct_action_tmul V W Y (F v) (E w), hF X Y v hXY, hE X Y w hXY]
     exact DFunLike.congr_fun h z
   · symm
     apply colinear_of_algebraicPoints hB
     intro p z
     have h :
         (TensorProduct.congr F E).toLinearMap.comp
-          (atPoint p (PairModule.rationalTensorProduct V W).coaction) =
-        (atPoint p (PairModule.rationalTensorProduct V W).coaction).comp
+          (atPoint p (GKModule.rationalTensorProduct V W).coaction) =
+        (atPoint p (GKModule.rationalTensorProduct V W).coaction).comp
           (TensorProduct.congr F E).toLinearMap := by
       apply TensorProduct.ext'
       intro v w
@@ -94,9 +94,9 @@ private theorem implementsCartan_tensor
     exact DFunLike.congr_fun h z
 
 private theorem implementsCartan_fold (hB : AlgebraicPointsSeparate C)
-    (xs : List (PairModule.{0} Q)) (Z : PairModule.{0} Q)
+    (xs : List (GKModule.{0} Q)) (Z : GKModule.{0} Q)
     (hZ : ImplementsCartan (Q := Q) r Z) (hxs : ∀ X ∈ xs, ImplementsCartan (Q := Q) r X) :
-    ImplementsCartan (Q := Q) r (xs.foldr PairModule.rationalTensorProduct Z) := by
+    ImplementsCartan (Q := Q) r (xs.foldr GKModule.rationalTensorProduct Z) := by
   induction xs with
   | nil => exact hZ
   | cons X xs ih =>
@@ -112,7 +112,7 @@ private def originalLeviCartanRelation (y : Fin n → ℝ)
 private def ImplementsOnLevi
     (frame : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin n)
     (grades : Lemma47SplitBlock R j b → ℝ)
-    (Z : PairModule.{0} (lemma47SplitLeviPair
+    (Z : GKModule.{0} (lemma47SplitLeviPair
       (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) frame grades))) : Prop :=
   let w := lemma47SplitAxis (@lemma47SplitBlockAxes R j b) frame grades
   ImplementsCartan (Q := lemma47SplitLeviPair w) (originalLeviCartanRelation w) Z
@@ -159,7 +159,7 @@ private theorem implementsCartan_line (A : ℕ) (i : Fin j ⊕ Fin b) :
   simp only [LinearEquiv.refl_toLinearMap, LinearMap.comp_id, LinearMap.rTensor_id, LinearMap.id_comp]
 
 set_option maxHeartbeats 400000 in
-private theorem implementsCartan_residual (H : PairModule.{0} (originalSymplecticCartanPair m).algebraicPair) :
+private theorem implementsCartan_residual (H : GKModule.{0} (originalSymplecticCartanPair m).pairCoordinates) :
     ImplementsOnLevi e d (lemma47SplitResidualModule I e d hd he (Equiv.refl (Fin m)) H) := by
   let a := lemma47SplitResidualCoordinate I e d hd he (Equiv.refl (Fin m))
   let g := lemma47SplitResidualOriginalLieProjection I e d hd (Equiv.refl (Fin m))
@@ -214,7 +214,7 @@ by the tensor product of the plane sign maps, the identity on the
 parity characters, and the compact Cartan point on the residual factor. -/
 theorem exists_lemma47SplitInducingCoefficient_cartanEquiv
     (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : PairModule.{0} (originalSymplecticCartanPair m).algebraicPair) :
+    (H : GKModule.{0} (originalSymplecticCartanPair m).pairCoordinates) :
     let Z := lemma47SplitInducingCoefficient e d hd he A k hk H
     ImplementsOnLevi e d Z := by
   change ImplementsOnLevi e d (lemma47SplitInducingCoefficient e d hd he A k hk H)

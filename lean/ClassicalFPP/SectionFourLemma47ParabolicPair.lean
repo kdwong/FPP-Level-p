@@ -148,7 +148,7 @@ def lemma47SplitParabolicSubcomodule :
 
 /-- The split flag parabolic with the rational compact group used in
 ordinary induction. -/
-def lemma47SplitParabolicPair : AlgebraicPair B p where
+def lemma47SplitParabolicPair : PairCoordinates B p where
   inclusion := (LieSubalgebra.inclusion (lemma47OriginalSplitLevi_le_parabolic n d)).comp
     (lemma47SplitLeviPair d).inclusion
   adjoint :=

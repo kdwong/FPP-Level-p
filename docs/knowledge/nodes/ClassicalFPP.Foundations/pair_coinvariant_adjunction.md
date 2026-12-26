@@ -16,7 +16,7 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-pairtensorcoinvariantadjunction
-    locator: line 122, ClassicalFPP.PairModule.tensorCoinvariantAdjunction_homEquiv_factor
+    locator: line 122, ClassicalFPP.GKModule.tensorCoinvariantAdjunction_homEquiv_factor
 lean:
   repository: fpp
   modules:
@@ -25,19 +25,19 @@ lean:
   - ClassicalFPP.PairFiniteBidual
   - ClassicalFPP.PairTensorCoinvariantAdjunction
   declarations:
-  - ClassicalFPP.PairModule.coinvariantSpace
-  - ClassicalFPP.PairModule.coinvariantHomLinearEquiv
-  - ClassicalFPP.PairModule.coinvariantAdjunction
-  - ClassicalFPP.PairModule.coinvariantRelations_eq_compact
-  - ClassicalFPP.PairModule.compactCoinvariantHomEquiv
-  - ClassicalFPP.PairModule.compactCoinvariantHomEquiv_postcomp
-  - ClassicalFPP.PairModule.compactCoinvariantHomEquiv_precomp
-  - ClassicalFPP.PairModule.finiteDualModuleBidualIso
-  - ClassicalFPP.PairModule.tensorCoinvariantAdjunction
-  - ClassicalFPP.PairModule.restrictCompactTrivialTensorIso
-  - ClassicalFPP.PairModule.restrictCompactTrivialNatIso
-  - ClassicalFPP.PairModule.restrictCompactTrivialTensorIso_factor
-  - ClassicalFPP.PairModule.tensorCoinvariantAdjunction_homEquiv_factor
+  - ClassicalFPP.GKModule.coinvariantSpace
+  - ClassicalFPP.GKModule.coinvariantHomLinearEquiv
+  - ClassicalFPP.GKModule.coinvariantAdjunction
+  - ClassicalFPP.GKModule.coinvariantRelations_eq_compact
+  - ClassicalFPP.GKModule.compactCoinvariantHomEquiv
+  - ClassicalFPP.GKModule.compactCoinvariantHomEquiv_postcomp
+  - ClassicalFPP.GKModule.compactCoinvariantHomEquiv_precomp
+  - ClassicalFPP.GKModule.finiteDualModuleBidualIso
+  - ClassicalFPP.GKModule.tensorCoinvariantAdjunction
+  - ClassicalFPP.GKModule.restrictCompactTrivialTensorIso
+  - ClassicalFPP.GKModule.restrictCompactTrivialNatIso
+  - ClassicalFPP.GKModule.restrictCompactTrivialTensorIso_factor
+  - ClassicalFPP.GKModule.tensorCoinvariantAdjunction_homEquiv_factor
 verification:
   statement: accepted
   proof: accepted

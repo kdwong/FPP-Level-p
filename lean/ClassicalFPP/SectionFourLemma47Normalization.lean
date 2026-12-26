@@ -45,7 +45,7 @@ theorem lemma47SplitAmbient_preservesBracket :
 /-- The differential on a rational Lie subalgebra of a split compact
 restriction is the bracket with its compact tangent. -/
 theorem split_adjoint_differential {s : LieSubalgebra ℂ g}
-    (S : AlgebraicPair B s) (hS : s.incl.comp S.inclusion = (Q).inclusion)
+    (S : PairCoordinates B s) (hS : s.incl.comp S.inclusion = (Q).inclusion)
     (hS' : (s.incl.toLinearMap.rTensor B).comp S.adjoint.coact =
       (Q).adjoint.coact.comp s.incl.toLinearMap)
     (D : AlgebraicGroupLieAlgebra ℂ B) (x : s) :
@@ -62,15 +62,15 @@ theorem split_adjoint_differential {s : LieSubalgebra ℂ g}
     ((congrArg (fun y : g ↦ ⁅y, (x : g)⁆) hinc).symm.trans
       (LieHom.map_lie s.incl _ _).symm))
 
-private def splitParabolicAdjoint : PairModule (Pp) :=
-  PairModule.adjointModule (Pp)
+private def splitParabolicAdjoint : GKModule (Pp) :=
+  GKModule.adjointModule (Pp)
     (EnvelopingCoaction.preservesBracket_of_injective _ _ (lemma47SplitAmbient_preservesBracket d)
       (p).incl Subtype.val_injective (lemma47SplitParabolicPair_adjoint d))
     (split_adjoint_differential d (Pp) (lemma47SplitParabolicPair_inclusion d)
       (lemma47SplitParabolicPair_adjoint d))
 
-private def splitLeviAdjoint : PairModule (M) :=
-  PairModule.adjointModule (M)
+private def splitLeviAdjoint : GKModule (M) :=
+  GKModule.adjointModule (M)
     (EnvelopingCoaction.preservesBracket_of_injective _ _ (lemma47SplitAmbient_preservesBracket d)
       (L).incl Subtype.val_injective (lemma47SplitLeviPair_adjoint d))
     (split_adjoint_differential d (M) (lemma47SplitLeviPair_inclusion d)
@@ -83,16 +83,16 @@ private theorem splitProjection_inclusion : (π).comp (Pp).inclusion = (M).inclu
 
 private def splitRadicalSubmodule : (splitParabolicAdjoint d).StableSubmodule := by
   let X := splitParabolicAdjoint d
-  let Y := PairModule.inflate (π) (splitProjection_inclusion d)
+  let Y := GKModule.inflate (π) (splitProjection_inclusion d)
     (lemma47SplitParabolicProjection_adjoint d) (splitLeviAdjoint d)
   have hf : X.Intertwines Y (π).toLinearMap :=
     ⟨fun x v ↦ (π).map_lie x v, (lemma47SplitParabolicProjection_adjoint d).symm⟩
-  exact PairModule.stableKernel hf
+  exact GKModule.stableKernel hf
 
 /-- The radical is the kernel of the split parabolic projection, with
 its original adjoint action. -/
 def lemma47SplitRelativeData :
-    RelativeNormalizedInductionData (K).algebraicPair (M) := by
+    RelativeNormalizedInductionData (K).pairCoordinates (M) := by
   let U := splitRadicalSubmodule d
   let j := (p).incl.toLinearMap
   let i := j.comp U.inclusion
@@ -107,7 +107,7 @@ def lemma47SplitRelativeData :
       projection := (π)
       projection_inclusion := splitProjection_inclusion d
       projection_adjoint := lemma47SplitParabolicProjection_adjoint d
-      radical := U.asPairModule
+      radical := U.asGKModule
       radical_finite := FiniteDimensional.of_injective i hi
       radicalEmbedding := i
       radical_injective := hi
@@ -122,9 +122,9 @@ def lemma47SplitRelativeData :
     · rintro ⟨u, hu, rfl⟩
       exact ⟨⟨u, hu⟩, rfl⟩
   · have he := U.inclusion_intertwines.2.symm
-    change (U.inclusion.rTensor B).comp U.asPairModule.coact =
+    change (U.inclusion.rTensor B).comp U.asGKModule.coact =
       (Pp).adjoint.coact.comp U.inclusion at he
-    change ((j.comp U.inclusion).rTensor B).comp U.asPairModule.coact =
+    change ((j.comp U.inclusion).rTensor B).comp U.asGKModule.coact =
       (Q).adjoint.coact.comp (j.comp U.inclusion)
     rw [LinearMap.rTensor_comp, LinearMap.comp_assoc, he, ← LinearMap.comp_assoc,
       lemma47SplitParabolicPair_adjoint d, LinearMap.comp_assoc]
@@ -179,7 +179,7 @@ theorem lemma47SplitRadical_conjugation (v : g)
   exact (congrArg (starRingEnd ℂ) hy').trans (map_zero _)
 
 /-- The ordinary half-density of the actual split flag parabolic. -/
-def lemma47SplitNormalizedData : OrdinaryInduction.NormalizedData (K).algebraicPair (M) := by
+def lemma47SplitNormalizedData : OrdinaryInduction.NormalizedData (K).pairCoordinates (M) := by
   let N := lemma47SplitRelativeData d
   apply OrdinaryInduction.normalizedDataOfTraceZero N
   intro D

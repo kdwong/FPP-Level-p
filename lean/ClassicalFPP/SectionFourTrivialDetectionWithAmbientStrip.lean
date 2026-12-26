@@ -53,7 +53,7 @@ direction with a nonzero coefficient from the lowest type to a
 detecting compact type, and this same type gives the ambient strip. -/
 theorem plateauTrivialLine_detecting_real_direction_and_ambient_strip
     (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) {E : Type} [AddCommGroup E] [Module ℂ E]
-    (H : HCModule (originalSymplecticCartanPair m) E) (hH : H.IsIrreducible)
+    (H : HarishChandraAction (originalSymplecticCartanPair m) E) (hH : H.IsIrreducible)
     (uH : E) (huH : uH ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
       originalCompactMatrixAction m H.compactAction X uH = (((m + 1 : ℕ) : ℂ) * X.trace) • uH)
@@ -74,7 +74,7 @@ theorem plateauTrivialLine_detecting_real_direction_and_ambient_strip
         (((positiveIndices μ).card : ℤ) - (negativeIndices μ).card -
           (p - retainedNegativeCount μ p : ℕ))) :
     let Z := lemma47SplitInducingCoefficient (n := rank) (m := m) (R := R) (j := l) (b := b)
-      e d hd he (m + 1) k hk H.toPairModule
+      e d hd he (m + 1) k hk H.toGKModule
     let Y₀ := ((Std t).obj Z)
     let t' := fun v ↦ plateauTrivialLineParameters S t v
     let Y := fun v ↦ ((Std (t' v)).obj Z)

@@ -1,3 +1,4 @@
+import SharedGK.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneOriginalSourceMultiplicity
 import ClassicalFPP.SectionFourPlaneVk
 import ClassicalFPP.SectionFourPlaneLowestCircle
@@ -105,7 +106,7 @@ theorem signPlaneCartanWeights_of_surjective
 variable {U D : Type*} [AddCommGroup U] [Module ℂ U] [Module.Finite ℂ U]
   [AddCommGroup D] [Module ℂ D] [LieRingModule planeLie D] [LieModule ℂ planeLie D]
   (ρ : Representation ℂ O₂ D)
-  (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ) (O₂).subtype ρ
+  (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ) (O₂).subtype ρ
     ((planeUntwistedAction (D := D)).comp
       (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
   (τ : Representation ℂ planeCompactGroup U)

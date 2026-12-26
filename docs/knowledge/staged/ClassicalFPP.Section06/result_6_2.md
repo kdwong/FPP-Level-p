@@ -37,6 +37,6 @@ generality:
 
 **Existing declarations.** `ClassicalFPP.SectionSix.terminal_rawContent`, `ClassicalFPP.SectionSix.terminal_odd_positive`, `ClassicalFPP.SectionSix.rawContent_row_gap`, `ClassicalFPP.SectionSix.content_row_gap`, `ClassicalFPP.SectionSix.mixed_singleton_nonpositive`, `ClassicalFPP.SectionSix.mixed_zero_interface`, `ClassicalFPP.SectionSix.strict_compact_boundary`.
 
-**Direct dependencies.** [[node:classical_fpp.result_2_3|External theorem 2.3]], [[node:classical_fpp.result_3_2|External theorem 3.2]], [[node:classical_fpp.result_6_1|Lemma 6.1]], [[node:classical_fpp.section_six_proofs|Orthogonal contents, residual compact rows and exterior operations in Section 6]].
+**Direct dependencies.** [[node:classical_fpp.result_2_3|Theorem 2.3]], [[node:classical_fpp.result_3_2|External theorem 3.2]], [[node:classical_fpp.result_6_1|Lemma 6.1]], [[node:classical_fpp.section_six_proofs|Orthogonal contents, residual compact rows and exterior operations in Section 6]].
 
 [Paper, p. 21](../../../../paper/FPP_Classical_Revised.pdf#page=21) · [TeX source, line 1155](../../../../paper/FPP_Classical_Revised.tex#L1155).

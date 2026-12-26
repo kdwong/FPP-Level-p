@@ -1,5 +1,5 @@
 import ClassicalFPP.OrdinaryCompactReciprocity
-import ClassicalFPP.RationalCompactPairModule
+import ClassicalFPP.RationalCompactGKModule
 
 /-! Compact Frobenius reciprocity from the two Lie hypotheses used in Section 4. -/
 
@@ -25,12 +25,12 @@ variable {A₀ B g₀ l : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
 Frobenius reciprocity whenever the compact and parabolic tangent algebras
 span and their intersection is the actual compact inducing tangent. -/
 theorem ordinaryParameterEvaluation_bijective (P : CartanPair A₀ g₀)
-    (M : AlgebraicPair B l) (N : OrdinaryInduction.NormalizedData P.algebraicPair M)
+    (M : PairCoordinates B l) (N : OrdinaryInduction.NormalizedData P.pairCoordinates M)
     (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
     (hspan : N.parabolicData.parabolic.toSubmodule ⊔ P.k.toSubmodule = ⊤)
     (hinter : ∀ x : N.parabolicData.parabolic, x.val ∈ P.k →
       x ∈ N.parabolicData.parabolicPair.inclusion.range)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule M)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule M)
     {V : Type u} [AddCommGroup V] [Module ℂ V]
     (c : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) V) :
     Function.Bijective (N.parameterEvaluationCompactHom P.preservesBracket χ Z c) := by

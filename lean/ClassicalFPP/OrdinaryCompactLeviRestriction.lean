@@ -26,13 +26,13 @@ variable {A B C g h l : Type u}
     [CommRing C] [HopfAlgebra ℂ C]
     [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
     [LieRing l] [LieAlgebra ℂ l]
-    {P : AlgebraicPair A g} {Q₀ : AlgebraicPair C g} {Q : AlgebraicPair C h}
-    {L : AlgebraicPair B l}
+    {P : PairCoordinates A g} {Q₀ : PairCoordinates C g} {Q : PairCoordinates C h}
+    {L : PairCoordinates B l}
     (N : NormalizedData P L) (M : NormalizedData Q L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
     (χ : PairCharacter N.parabolicData.parabolicPair)
-    (ξ : PairCharacter M.parabolicData.parabolicPair) (Z : PairModule.{u} L)
+    (ξ : PairCharacter M.parabolicData.parabolicPair) (Z : GKModule.{u} L)
 
 local notation "S" => (N.parameterFunctor χ hP).obj Z
 local notation "T" => (M.parameterFunctor ξ hQ).obj Z
@@ -118,7 +118,7 @@ has a unique morphism to the local normalized standard module preserving
 the inducing evaluation. The root half-density and continuous parameters
 enter through the stated equality of inducing differentials. -/
 theorem existsUnique_parameterEvaluation_restriction
-    (r : AlgebraicPair.CompactRestriction P Q₀) (j : h →ₗ⁅ℂ⁆ g)
+    (r : PairCoordinates.CompactRestriction P Q₀) (j : h →ₗ⁅ℂ⁆ g)
     (hj : j.comp Q.inclusion = Q₀.inclusion)
     (hja : (j.toLinearMap.rTensor C).comp Q.adjoint.coact =
       Q₀.adjoint.coact.comp j.toLinearMap)
@@ -130,7 +130,7 @@ theorem existsUnique_parameterEvaluation_restriction
     (hχ : (χ.value : B) = 1) (hξ : (ξ.value : B) = 1)
     (hdiff : ∀ X : Qp, M.halfDensity.differential X + ξ.differential X =
       N.halfDensity.differential (a X) + χ.differential (a X) + ψ.differential X.val) :
-    let X₀ := (PairModule.restrictLieFunctor j hj hja).obj (PairModule.restrictCompact r (S))
+    let X₀ := (GKModule.restrictLieFunctor j hj hja).obj (GKModule.restrictCompact r (S))
     let X := pairCharacterTwist ψ X₀
     ∃! F : X.V →ₗ[ℂ] (T).V, X.Intertwines (T) F ∧ (ε₁).comp F = (ε) := by
   intro X₀ X
@@ -145,7 +145,7 @@ theorem existsUnique_parameterEvaluation_restriction
     have hpr : N.parabolicData.projection (a Y) = M.parabolicData.projection Y :=
       DFunLike.congr_fun hproj Y
     rw [map_add, map_smul, hY, N.parameterEvaluation_action, hpr]
-    let Z₀ := (PairModule.restrictLieFunctor M.parabolicData.projection
+    let Z₀ := (GKModule.restrictLieFunctor M.parabolicData.projection
       M.parabolicData.projection_inclusion M.parabolicData.projection_adjoint).obj Z
     have hbase (z : Z.V) : (show Z.V from (κ₁).action Y z) =
         Z.action (M.parabolicData.projection Y) z + M.halfDensity.differential Y • z :=

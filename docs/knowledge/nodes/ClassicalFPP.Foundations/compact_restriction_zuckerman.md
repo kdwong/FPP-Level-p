@@ -12,15 +12,15 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-compactrestrictionfunctor
-    locator: line 151, ClassicalFPP.PairModule.restrictCompactZuckermanAdjunction
+    locator: line 151, ClassicalFPP.GKModule.restrictCompactZuckermanAdjunction
 lean:
   repository: fpp
   modules:
   - ClassicalFPP.CompactRestrictionFunctor
   declarations:
-  - ClassicalFPP.PairModule.restrictCompact
-  - ClassicalFPP.PairModule.restrictCompactFunctor
-  - ClassicalFPP.PairModule.restrictCompactZuckermanAdjunction
+  - ClassicalFPP.GKModule.restrictCompact
+  - ClassicalFPP.GKModule.restrictCompactFunctor
+  - ClassicalFPP.GKModule.restrictCompactZuckermanAdjunction
 verification:
   statement: accepted
   proof: accepted
@@ -41,4 +41,3 @@ $$
 2. The Zuckerman universal property gives the bijection. Its inverse composes the restricted morphism with the counit, which gives naturality in both variables. $\square$
 
 **Scope.** The adjunction is defined on all algebraic pair modules satisfying these hypotheses. [Knapp–Vogan, Introduction, §5](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf)
-

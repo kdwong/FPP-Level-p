@@ -17,9 +17,10 @@ GRAPH_CSS = """
 .graph-legend > li {display:inline-flex;align-items:center;gap:6px}
 .graph-swatch {display:inline-block;width:15px;height:11px;border:1.5px solid #c76a26;border-radius:50%}
 .graph-supporting {border-radius:2px;background:#e9edf2;border-color:#607488}
-.graph-proved {border-radius:2px;background:#1cac78;border-color:#248524}
-.graph-conditional-proof {border-radius:2px;background:#e9e3f6;border-color:#644791}
-.graph-definition {border-radius:2px;background:#d7e8fa;border-color:#386b9b}
+.graph-verified {background:#d4f1e5;border-color:#247357}
+.graph-conditional-proof {background:#e9e3f6;border-color:#644791}
+.graph-definition {background:#d7e8fa;border-color:#386b9b}
+.graph-statement-checked {background:#fff4da;border-color:#a6751a}
 .graph-external-statement {background:#dceff1;border-color:#356f79}
 .graph-statement-review {background:#f8e6e7;border-color:#aa545c}
 .graph-controls:not([hidden]) {display:flex;flex-wrap:wrap;align-items:center;gap:4px}
@@ -170,10 +171,12 @@ def dot_graph(rows, edges, anchor, focus=None):
         status = STATUS_LABELS[state]
         if state in {"formalized", "hypothesis-stated"}:
             style = 'style=filled,color="#386b9b",fillcolor="#d7e8fa"'
-        elif state == "proved":
-            style = 'style=filled,color="#248524",fillcolor="#1cac78"'
+        elif state == "verified":
+            style = 'style=filled,color="#247357",fillcolor="#d4f1e5"'
         elif state == "conditional-proof":
             style = 'style=filled,color="#644791",fillcolor="#e9e3f6"'
+        elif state == "statement-checked":
+            style = 'style=filled,color="#a6751a",fillcolor="#fff4da"'
         elif state == "external-statement":
             style = 'style=filled,color="#356f79",fillcolor="#dceff1"'
         elif state == "external-statement-review":
@@ -182,7 +185,6 @@ def dot_graph(rows, edges, anchor, focus=None):
             style = 'color="#c76a26"'
         else:
             style = 'style=filled,color="#607488",fillcolor="#e9edf2"'
-            status = "Proposed supporting entry"
         emphasis = ",penwidth=3" if key == focus else ""
         tip = f"{entry_name(row)} · {status}"
         dot.append(f'{quote(key)} [shape={shape},{style}{emphasis},label={quote(text)},'
@@ -196,16 +198,13 @@ def dot_graph(rows, edges, anchor, focus=None):
 
 def render_dependency_graph(rows, anchor):
     """Return the bottom section. Each arrow runs from a prerequisite to a use."""
-    catalogue = {row["key"]: row for row in rows}
-    if len(catalogue) != len(rows):
-        raise ValueError("Invalid or duplicate blueprint entry")
-    paper_rows = [row for row in rows if numbered(row)]
-    edges = [(key, row["key"]) for row in paper_rows for key in row["uses"]]
-    if len(set(edges)) != len(edges) or any(u not in catalogue or u == v for u, v in edges):
-        raise ValueError("Duplicate, unknown, or circular direct dependency")
-    cited = {key for key, _ in edges}
-    rows = [row for row in rows if numbered(row) or row["key"] in cited]
     index = {row["key"]: row for row in rows}
+    if len(index) != len(rows):
+        raise ValueError("Invalid or duplicate blueprint entry")
+    edges = [(key, row["key"]) for row in rows if numbered(row) or row.get("principal_induction")
+             for key in row["uses"]]
+    if len(set(edges)) != len(edges) or any(u not in index or u == v for u, v in edges):
+        raise ValueError("Duplicate, unknown, or circular direct dependency")
     neighbors = defaultdict(list)
     for u, v in edges:
         neighbors[u].append((u, v))
@@ -230,23 +229,24 @@ def render_dependency_graph(rows, anchor):
     templates = "\n".join(f'<template data-focus="{escape(key, quote=True)}">{svg}</template>'
                           for key, svg in zip(index, svgs[1:]))
     groups = []
-    for is_numbered, heading in [(True, "Paper results"), (False, "Cited supporting results")]:
+    for is_numbered, heading in [(True, "Paper results"), (False, "Supporting results")]:
         options = "".join(f'<option value="{escape(r["key"], quote=True)}">{escape(entry_name(r))}</option>'
                           for r in rows if numbered(r) == is_numbered)
         groups.append(f'<optgroup label="{heading}">{options}</optgroup>')
     count = sum(numbered(row) for row in rows)
     return f'''<section id="dependency-graph"><h2>Blueprint dependency graph</h2>
 <div class="graph-tools">
-<p>The graph displays {len(edges)} dependencies of {count} paper entries and includes {len(rows)-count} supporting results. Each arrow points to the result that uses its source. For cohomological induction the arrows pass directly to the principal theorems. Select a node for its statement or open the <a href="#paper-section-foundations">supporting library</a>.</p>
+<p>The graph displays {len(edges)} dependencies among {count} paper entries and {len(rows)-count} supporting results, including the principal theorems of cohomological induction. Each arrow points from a prerequisite to the result that uses it. Select a node for its statement or open the <a href="#paper-section-foundations">supporting library</a>.</p>
 <details><summary>Legend</summary><ul class="graph-legend">
-<li><span class="graph-swatch" aria-hidden="true"></span> Paper result or family conclusion</li>
-<li><span class="graph-swatch graph-supporting" aria-hidden="true"></span> Supporting entry</li>
+<li><span class="graph-swatch" aria-hidden="true"></span> Paper result awaiting formalization</li>
+<li><span class="graph-swatch graph-supporting" aria-hidden="true"></span> Supporting result awaiting formalization</li>
 <li><span class="graph-swatch graph-definition" aria-hidden="true"></span> Definition or hypothesis stated in Lean</li>
-<li><span class="graph-swatch graph-proved" aria-hidden="true"></span> Proved in Lean</li>
+<li><span class="graph-swatch graph-statement-checked" aria-hidden="true"></span> {STATUS_LABELS["statement-checked"]}</li>
+<li><span class="graph-swatch graph-verified" aria-hidden="true"></span> Verified in Lean</li>
 <li><span class="graph-swatch graph-conditional-proof" aria-hidden="true"></span> Conditional result checked in Lean</li>
 <li><span class="graph-swatch graph-external-statement" aria-hidden="true"></span> External statement formalized</li>
 <li><span class="graph-swatch graph-statement-review" aria-hidden="true"></span> External statement needs review</li>
-</ul><p>Hover over a number to see its full title. Choose an entry under “Focus” to display its
+</ul><p>Ellipses represent paper entries and rectangles represent supporting results. Hover over a number to see its full title. Choose an entry under “Focus” to display its
 prerequisites and the entries that use it.</p></details>
 <div class="graph-controls" hidden>
 <button type="button" data-zoom-in>Zoom in</button>

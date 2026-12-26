@@ -65,7 +65,7 @@ local notation "E" => centralContentIntermediateLieEquiv μ hμ
 local notation "ωμ" => originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))
 local notation "α" => originalNativeCompactWeight n (fun i ↦ (signedContent μ i : ℂ))
 
-variable {V : Type} [AddCommGroup V] [Module ℂ V] {X : HCModule (originalSymplecticCartanPair n) V}
+variable {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (originalSymplecticCartanPair n) V}
 variable (Zc : CorrespondingLeviDatum (centralContentBottomLayerCartan n μ hμ hc) X
   (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ)))
   (originalNativeCompactWeight n (fun i ↦ (signedContent μ i : ℂ))))
@@ -73,15 +73,15 @@ variable (L : CentralContentSelectedFactors μ hμ hc Zc)
 
 local notation "axes" => zeroContentProductAxes c
 local notation "cz" => c ∘ (axes).symm ∘ Sum.inr
-local notation "Y" => zeroGradeHCModule cz (zeroContentProductAxes_zero_grading c) L.W L.W_harishChandra
+local notation "Y" => zeroGradeHarishChandraAction cz (zeroContentProductAxes_zero_grading c) L.W L.W_harishChandra
 local notation "k" => (nonzeroContentIndexSet c).card
 local notation "Pₑ" => originalGradedLeviPair k (c ∘ (zeroFirstProductAxes c).symm ∘ Sum.inr)
 local notation "intermediateProductEquiv" => centralContentIntermediate_productEquivalence μ hμ
 
 
 set_option allowUnsafeReducibility true in
-attribute [local irreducible] RationalAdjunction.module PairModule.zuckermanFunctor
-  PairModule.zuckermanDerived
+attribute [local irreducible] RationalAdjunction.module GKModule.zuckermanFunctor
+  GKModule.zuckermanDerived
 
 section InducingProduct
 
@@ -113,8 +113,8 @@ private theorem centralCut_transport_coinduction {A B g h : Type}
     [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
     (p : LieSubalgebra ℂ g) (q : LieSubalgebra ℂ h)
-    (P₁ : AlgebraicPair A g) (P₂ : AlgebraicPair B h)
-    (K₁ : AlgebraicPair A p) (K₂ : AlgebraicPair B q)
+    (P₁ : PairCoordinates A g) (P₂ : PairCoordinates B h)
+    (K₁ : PairCoordinates A p) (K₂ : PairCoordinates B q)
     (hb₁ : EnvelopingCoaction.PreservesBracket P₁.adjoint)
     (hb₂ : EnvelopingCoaction.PreservesBracket P₂.adjoint)
     (ha₁ : (p.incl.toLinearMap.rTensor A).comp K₁.adjoint.coact =
@@ -127,7 +127,7 @@ private theorem centralCut_transport_coinduction {A B g h : Type}
     (ha : ∀ (b : B →ₐ[ℂ] ℂ) (x : h), e (atPoint b P₂.adjoint x) =
       atPoint (b.comp φ.toAlgEquiv.toAlgHom) P₁.adjoint (e x))
     (j : q ≃ₗ⁅ℂ⁆ p) (hj : ∀ x, p.incl (j x) = e (q.incl x))
-    (U : PairModule.{0} K₁) (Z : PairModule.{0} K₂) (T : Z.V ≃ₗ[ℂ] U.V)
+    (U : GKModule.{0} K₁) (Z : GKModule.{0} K₂) (T : Z.V ≃ₗ[ℂ] U.V)
     (hLie : ∀ x v, T (Z.action x v) = U.action (j x) (T v))
     (hPoint : ∀ (b : B →ₐ[ℂ] ℂ) v, T (atPoint b Z.coaction v) =
       atPoint (b.comp φ.toBialgHom.toAlgHom) U.coaction (T v)) :
@@ -149,11 +149,11 @@ private theorem centralCut_transport_coinduction {A B g h : Type}
           (atPoint_natural _ p.incl.toLinearMap ha₁ (j x)))))
   let F := pairCoordinateEquivalenceOfIso P₁ P₂ hB φ e hi ha
   let J := pairCoordinateEquivalenceOfIso K₁ K₂ hB φ j ht hk
-  let L₁ := PairModule.restrictLieFunctor p.incl hi₁ ha₁
-  let L₂ := PairModule.restrictLieFunctor q.incl hi₂ ha₂
+  let L₁ := GKModule.restrictLieFunctor p.incl hi₁ ha₁
+  let L₂ := GKModule.restrictLieFunctor q.incl hi₂ ha₂
   have hL : F.inverse ⋙ L₁ ≅ L₂ ⋙ J.inverse := by
     refine NatIso.ofComponents (fun X ↦ ?_) ?_
-    · refine PairModule.isoOfLinearEquiv (LinearEquiv.refl ℂ X.V) ⟨?_, ?_⟩
+    · refine GKModule.isoOfLinearEquiv (LinearEquiv.refl ℂ X.V) ⟨?_, ?_⟩
       · intro x v
         change X.action (e.symm (p.incl x)) v = X.action (q.incl (j.symm x)) v
         have he := hj (j.symm x)
@@ -162,9 +162,9 @@ private theorem centralCut_transport_coinduction {A B g h : Type}
       · exact centralCut_identity_coaction
           (corestrictRationalComodule φ.symm.toBialgHom.toCoalgHom X.coaction)
     · intro X₁ X₂ f
-      exact PairModule.hom_ext rfl
+      exact GKModule.hom_ext rfl
   have hZ : Z ≅ J.functor.obj U := by
-    refine PairModule.isoOfLinearEquiv T ⟨hLie, ?_⟩
+    refine GKModule.isoOfLinearEquiv T ⟨hLie, ?_⟩
     symm
     refine colinear_of_algebraicPoints hB («c» := Z.coaction)
       (d := (J.functor.obj U).coaction) T.toLinearMap ?_
@@ -200,19 +200,19 @@ private def centralCut_regradeParabolic {g : Type} [LieRing g] [LieAlgebra ℂ g
 -- Only the action of the grading element is needed from the selected module.
 set_option maxHeartbeats 3200000 in
 private theorem centralCut_whole_second
-    (M : PairModule.{0} (Qᵢ).leviPair) (Vₑ : PairModule.{0} Pₑ) (s₁ : ℂ)
+    (M : GKModule.{0} (Qᵢ).leviPair) (Vₑ : GKModule.{0} Pₑ) (s₁ : ℂ)
     (hs₁ : ∀ v : M.V, ((Qᵢ).normalizedParabolic M).action
       (LieSubalgebra.inclusion (Qᵢ).levi_le_parabolic (Qᵢ).gradingInLevi) v = s₁ • v)
     (qₑ : LieSubalgebra ℂ (originalGradedLevi k (c ∘ (zeroFirstProductAxes c).symm ∘ Sum.inr)))
-    (Qₑ : AlgebraicPair (ℂ ⊗[ℝ] compactLeviCoordinateAlgebra k
+    (Qₑ : PairCoordinates (ℂ ⊗[ℝ] compactLeviCoordinateAlgebra k
       (c ∘ (zeroFirstProductAxes c).symm ∘ Sum.inr)) qₑ)
     (hiₑ : qₑ.incl.comp Qₑ.inclusion = (Pₑ).inclusion)
     (haₑ : (qₑ.incl.toLinearMap.rTensor _).comp Qₑ.adjoint.coact =
       (Pₑ).adjoint.coact.comp qₑ.incl.toLinearMap)
     (hsₑ : Function.Surjective qₑ.incl)
-    (hQe : EnvelopingCoaction.PreservesBracket (productAlgebraicPair (Qᵢ).ambientPair Pₑ).adjoint) :
-    let Q₁ := productAlgebraicPair (Qᵢ).ambientPair Pₑ
-    let Wₑ := (PairModule.restrictLieFunctor qₑ.incl hiₑ haₑ).obj Vₑ
+    (hQe : EnvelopingCoaction.PreservesBracket (productPairCoordinates (Qᵢ).ambientPair Pₑ).adjoint) :
+    let Q₁ := productPairCoordinates (Qᵢ).ambientPair Pₑ
+    let Wₑ := (GKModule.restrictLieFunctor qₑ.incl hiₑ haₑ).obj Vₑ
     let Z₁ := productParabolicCoefficient (Qᵢ).q qₑ (Qᵢ).parabolicPair Qₑ
       (centralCut_fineProduct_separate μ) ((Qᵢ).normalizedParabolic M) Wₑ
     let q₁ := ((Qᵢ).q.incl.prodMap qₑ.incl).range
@@ -252,9 +252,9 @@ private theorem centralCut_lie_test
     [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
     [AddCommGroup D] [Module ℂ D]
     (p : LieSubalgebra ℂ g) (q : LieSubalgebra ℂ h)
-    (P₁ : AlgebraicPair (ℂ ⊗[ℝ] A) p) (P₂ : AlgebraicPair (ℂ ⊗[ℝ] B) q)
+    (P₁ : PairCoordinates (ℂ ⊗[ℝ] A) p) (P₂ : PairCoordinates (ℂ ⊗[ℝ] B) q)
     (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (A ⊗[ℝ] B)))
-    (Z : PairModule.{0} P₁) (W : PairModule.{0} P₂) (T : Z.V ⊗[ℂ] W.V ≃ₗ[ℂ] D)
+    (Z : GKModule.{0} P₁) (W : GKModule.{0} P₂) (T : Z.V ⊗[ℂ] W.V ≃ₗ[ℂ] D)
     (ρ : (p.incl.prodMap q.incl).range → Module.End ℂ D)
     (hρ : ∀ (x : p) (y : q) (v : Z.V) (w : W.V),
       T (Z.action x v ⊗ₜ[ℂ] w + v ⊗ₜ[ℂ] W.action y w) =
@@ -297,7 +297,7 @@ private theorem centralCut_projection_and_trace
 
 set_option maxHeartbeats 3200000 in
 private theorem centralCut_product_coinduced
-    (M : PairModule.{0} (Qᵢ).leviPair) (Vₑ : PairModule.{0} Pₑ) (s₁ : ℂ)
+    (M : GKModule.{0} (Qᵢ).leviPair) (Vₑ : GKModule.{0} Pₑ) (s₁ : ℂ)
     (hs₁ : ∀ v : M.V, ((Qᵢ).normalizedParabolic M).action
       (LieSubalgebra.inclusion (Qᵢ).levi_le_parabolic (Qᵢ).gradingInLevi) v = s₁ • v) :
     let W := centralCut_intermediateTensor μ hμ hcentral hc M Vₑ
@@ -319,9 +319,9 @@ private theorem centralCut_product_coinduced
       (centralCut_identity_coaction (Pₑ).adjoint).symm
   have hsₑ : Function.Surjective (qₑ).incl := fun x ↦ ⟨⟨x, x, rfl⟩, rfl⟩
   have hE := originalGradedLevi_preservesBracket k (c ∘ (zeroFirstProductAxes c).symm ∘ Sum.inr)
-  have hQe := productAlgebraicPair_preservesBracket (Qᵢ).ambientPair Pₑ (Qᵢ).ambient_preservesBracket hE
-  let Q₁ := productAlgebraicPair (Qᵢ).ambientPair Pₑ
-  let Wₑ := (PairModule.restrictLieFunctor qₑ.incl hiₑ haₑ).obj Vₑ
+  have hQe := productPairCoordinates_preservesBracket (Qᵢ).ambientPair Pₑ (Qᵢ).ambient_preservesBracket hE
+  let Q₁ := productPairCoordinates (Qᵢ).ambientPair Pₑ
+  let Wₑ := (GKModule.restrictLieFunctor qₑ.incl hiₑ haₑ).obj Vₑ
   let Z₁ := productParabolicCoefficient (Qᵢ).q qₑ (Qᵢ).parabolicPair Qₑ
     (centralCut_fineProduct_separate μ) ((Qᵢ).normalizedParabolic M) Wₑ
   let q₁ := ((Qᵢ).q.incl.prodMap qₑ.incl).range
@@ -376,7 +376,7 @@ private theorem centralCut_product_coinduced
       let z := j₁ (Eb (x, y))
       have hz : R'.parabolic.incl z = E₀ (x.val, y.val) := hj _
       have hz' := centralCut_projection_and_trace μ hμ hcentral hc x y.val z hz
-      let W' := (PairModule.restrictLieFunctor R'.projection
+      let W' := (GKModule.restrictLieFunctor R'.projection
         R'.projection_inclusion R'.projection_adjoint).obj W
       have hw := (hT ((Qᵢ).projection x) y.val v w).trans
         (congrArg (fun t ↦ W.action t (T (v ⊗ₜ[ℂ] w))) hz'.1.symm)
@@ -419,19 +419,19 @@ set_option maxHeartbeats 1500000 in
 private def centralCut_pair_component {A B g h : Type}
     [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-    (K : AlgebraicPair A g) (K' : AlgebraicPair B h)
-    {F G : PairModule.{0} K ⥤ PairModule.{0} K'} (e : F ≅ G) (x : PairModule.{0} K) :
+    (K : PairCoordinates A g) (K' : PairCoordinates B h)
+    {F G : GKModule.{0} K ⥤ GKModule.{0} K'} (e : F ≅ G) (x : GKModule.{0} K) :
     G.obj x ≅ F.obj x :=
   centralCut_inverse_component e x
 
 set_option maxHeartbeats 1050000 in
-private def centralCut_relative_component (W : PairModule.{0} (Am).leviPair) :
+private def centralCut_relative_component (W : GKModule.{0} (Am).leviPair) :
     let R' := (Nmc).relative
-    let r' := productAlgebraicPair_restrictFirst (P).algebraicPair Pₑ (Qᵢ).compactPairRestriction
+    let r' := productPairCoordinates_restrictFirst (P).pairCoordinates Pₑ (Qᵢ).compactPairRestriction
     let hE := originalGradedLevi_preservesBracket k (c ∘ (zeroFirstProductAxes c).symm ∘ Sum.inr)
-    let Γ' := PairModule.zuckermanDerived
-      (productAlgebraicPair_preservesBracket (P).algebraicPair Pₑ (P).preservesBracket hE)
-      (productAlgebraicPair_preservesBracket (Qᵢ).ambientPair Pₑ (Qᵢ).ambient_preservesBracket hE)
+    let Γ' := GKModule.zuckermanDerived
+      (productPairCoordinates_preservesBracket (P).pairCoordinates Pₑ (P).preservesBracket hE)
+      (productPairCoordinates_preservesBracket (Qᵢ).ambientPair Pₑ (Qᵢ).ambient_preservesBracket hE)
       r'.coordinate.toCoalgHom.toLinearMap (Qᵢ).degree
     Γ'.obj ((centralCut_fineAmbientEquivalence μ hμ hcentral hc).functor.obj
       (R'.normalizedCoinductionFunctor.obj W)) ≅
@@ -448,7 +448,7 @@ private def centralCut_relative_component (W : PairModule.{0} (Am).leviPair) :
     _ _ _ _
     (LieSubalgebra.lieRing ℂ _ (originalGradedLevi n c))
     (LieSubalgebra.lieAlgebra ℂ _ (originalGradedLevi n c)) _ _
-    R'.ambientPair (productAlgebraicPair (P).algebraicPair Pₑ) _ _ eD
+    R'.ambientPair (productPairCoordinates (P).pairCoordinates Pₑ) _ _ eD
     (R'.normalizedCoinductionFunctor.obj W)
   have hdegree : R'.degree = (Qᵢ).degree := centralContentIntermediate_relative_degree μ hμ hc hcentral
   rw [hdegree]
@@ -464,11 +464,11 @@ private theorem centralCut_induced_product
     let M := (B.selectedLevi h23).inducing
     let W := centralCut_intermediateTensor μ hμ hcentral hc M L.Y
     let U := ((Nmc).relative.rightInductionFunctor (Ac).levi_preservesBracket (Nmc).relative.degree).obj W
-    Nonempty (productPairTensor (P).algebraicPair Pₑ (centralCut_coarseProduct_separate μ)
+    Nonempty (productPairTensor (P).pairCoordinates Pₑ (centralCut_coarseProduct_separate μ)
       ((Qᵢ).rightCohomologicalInduction (Qᵢ).degree M) L.Y ≅
       (centralCut_coarseSymplecticProductEquivalence μ).functor.obj U) := by
   intro B M W U
-  let Vₑ : PairModule.{0} Pₑ := L.Y
+  let Vₑ : GKModule.{0} Pₑ := L.Y
   let z : (Qᵢ).q := LieSubalgebra.inclusion (Qᵢ).levi_le_parabolic (Qᵢ).gradingInLevi
   let C₁ := originalContentBottomLayerCartan r η hη hcentral
   let Z := B.selectedLevi h23
@@ -480,12 +480,12 @@ private theorem centralCut_induced_product
       Z.lowestType Z.lowestWeight Z.lowest.2.1 Z.lowest.1 v
   have eC := centralCut_product_coinduced μ hμ hcentral hc M Vₑ s₁ hs₁
   have hE := originalGradedLevi_preservesBracket k (c ∘ (zeroFirstProductAxes c).symm ∘ Sum.inr)
-  have hQe := productAlgebraicPair_preservesBracket (Qᵢ).ambientPair Pₑ (Qᵢ).ambient_preservesBracket hE
+  have hQe := productPairCoordinates_preservesBracket (Qᵢ).ambientPair Pₑ (Qᵢ).ambient_preservesBracket hE
   have eΓ := centralCut_derivedZuckermanProduct μ hμ hcentral ((Qᵢ).normalizedCoinduced M) Vₑ
     L.Y_harishChandra.2 (Qᵢ).degree
-  let r' := productAlgebraicPair_restrictFirst (P).algebraicPair Pₑ (Qᵢ).compactPairRestriction
-  let Γ' := PairModule.zuckermanDerived
-    (productAlgebraicPair_preservesBracket (P).algebraicPair Pₑ (P).preservesBracket hE) hQe
+  let r' := productPairCoordinates_restrictFirst (P).pairCoordinates Pₑ (Qᵢ).compactPairRestriction
+  let Γ' := GKModule.zuckermanDerived
+    (productPairCoordinates_preservesBracket (P).pairCoordinates Pₑ (P).preservesBracket hE) hQe
       r'.coordinate.toCoalgHom.toLinearMap (Qᵢ).degree
   let eMiddle := centralCut_relative_component μ hμ hcentral hc W
   exact ⟨eΓ ≪≫ Γ'.mapIso (Classical.choice eC) ≪≫ eMiddle⟩
@@ -509,10 +509,10 @@ private theorem centralCut_compose_coactions {A B C U : Type}
   rw [TensorProduct.map_id, LinearMap.id_comp, LinearMap.comp_id]
 
 private def centralCut_pairIso_of_transport {C h : Type} [CommRing C] [HopfAlgebra ℂ C]
-    [LieRing h] [LieAlgebra ℂ h] (K : AlgebraicPair C h) (X Z : PairModule.{0} K)
+    [LieRing h] [LieAlgebra ℂ h] (K : PairCoordinates C h) (X Z : GKModule.{0} K)
     (f : X.V ≃ₗ[ℂ] Z.V) (ha : ∀ x v, f (X.action x v) = Z.action x (f v))
     (he : X.coaction = RationalComodule.transport Z.coaction f) : X ≅ Z := by
-  refine PairModule.isoOfLinearEquiv f ⟨ha, ?_⟩
+  refine GKModule.isoOfLinearEquiv f ⟨ha, ?_⟩
   change Z.coaction.coact.comp f.toLinearMap =
     (f.toLinearMap.rTensor C).comp X.coaction.coact
   rw [he]
@@ -521,7 +521,7 @@ private def centralCut_pairIso_of_transport {C h : Type} [CommRing C] [HopfAlgeb
   exact (RationalComodule.transportHom Z.coaction f).map_coact.symm
 
 set_option maxHeartbeats 1250000 in
-private def centralCut_compose_zero (U : PairModule.{0} (originalGradedLeviPair n c)) :
+private def centralCut_compose_zero (U : GKModule.{0} (originalGradedLeviPair n c)) :
     (centralCut_zeroProductEquivalence μ).functor.obj
       ((centralContentCoarse_productEquivalence μ).functor.obj U) ≅
     (centralCut_coarseSymplecticProductEquivalence μ).functor.obj U := by
@@ -538,7 +538,7 @@ private def centralCut_compose_zero (U : PairModule.{0} (originalGradedLeviPair 
   have he := centralCut_compose_coactions (A := ℂ ⊗[ℝ] compactLeviCoordinateAlgebra n c)
     (B := ℂ ⊗[ℝ] (A₀ ⊗[ℝ] Aₑ)) (C := ℂ ⊗[ℝ] (Asp ⊗[ℝ] Aₑ)) (U := U.V) Φ Ψ U.coaction
   exact centralCut_pairIso_of_transport (C := ℂ ⊗[ℝ] (Asp ⊗[ℝ] Aₑ))
-    (productAlgebraicPair (P).algebraicPair Pₑ)
+    (productPairCoordinates (P).pairCoordinates Pₑ)
     ((centralCut_zeroProductEquivalence μ).functor.obj
       ((centralContentCoarse_productEquivalence μ).functor.obj U))
     ((centralCut_coarseSymplecticProductEquivalence μ).functor.obj U)
@@ -608,9 +608,9 @@ private theorem centralCut_swap_coaction {A B C U V Z : Type}
 -- It is enough to change zero-grade coordinates on the selected constituent.
 set_option maxHeartbeats 1500000 in
 private theorem centralCut_coarse_product :
-    Nonempty (productPairTensor (P).algebraicPair Pₑ (centralCut_coarseProduct_separate μ)
-      (Y).toPairModule L.Y ≅ (centralCut_coarseSymplecticProductEquivalence μ).functor.obj Zc.inducing) := by
-  let Vₑ : PairModule.{0} Pₑ := L.Y
+    Nonempty (productPairTensor (P).pairCoordinates Pₑ (centralCut_coarseProduct_separate μ)
+      (Y).toGKModule L.Y ≅ (centralCut_coarseSymplecticProductEquivalence μ).functor.obj Zc.inducing) := by
+  let Vₑ : GKModule.{0} Pₑ := L.Y
   let F := centralContentCoarse_productEquivalence μ
   let d₀ := c ∘ (zeroFirstProductAxes c).symm ∘ Sum.inl
   let K₀ := originalGradedLeviPair r d₀
@@ -674,7 +674,7 @@ private theorem centralCut_coarse_product :
         (C := ℂ ⊗[ℝ] compactLeviCoordinateAlgebra n c)
         (U := L.W.V) (V := L.Y.V) (Z := Zc.inducing.V)
         L.W.coaction Vₑ.coaction Zc.inducing.coaction Φ Ψ hleft hright j hj hprod
-  let eD := PairModule.isoOfBijective (PairModule.ofMap D hD)
+  let eD := GKModule.isoOfBijective (GKModule.ofMap D hD)
     (L.E_bijective.comp (TensorProduct.comm ℂ L.W.V Vₑ.V).bijective)
   let G := centralCut_zeroProductEquivalence μ
   exact ⟨(centralCut_zeroProductTensorIso μ Vₑ L.W).symm ≪≫
@@ -694,13 +694,13 @@ private theorem centralCut_intermediate_inducing_product
     (hwt : (centralWeights).IsHighestWeight δ (originalNativeCompactWeight r (fun i ↦ (η i : ℂ)))) :
     let B := originalContentBottomLayerInput r η hη hcentral Y δ hY hδ hwt
     let M := (B.selectedLevi h23).inducing
-    ∃ (W : PairModule.{0} (Am).leviPair) (T : M.V →ₗ[ℂ] W.V),
+    ∃ (W : GKModule.{0} (Am).leviPair) (T : M.V →ₗ[ℂ] W.V),
       Function.Injective T ∧
       (∀ (x : (Qᵢ).l) v, T (M.action x v) = W.action (E (x, 0)) (T v)) ∧
       InLeviAdmissiblePacket Cm (@Sub.sub (Module.Dual ℂ (originalNativeCompactCartan n)) inferInstance α ((Am).rhoU.comp (Cm).includeCompact)) W ∧
       RelativePacketSubquotient Nmc Cc (@Sub.sub (Module.Dual ℂ (originalNativeCompactCartan n)) inferInstance α ((Ac).rhoU.comp (Cc).includeCompact)) W Zc.inducing := by
   intro B M
-  let Vₑ : PairModule.{0} Pₑ := L.Y
+  let Vₑ : GKModule.{0} Pₑ := L.Y
   let W := centralCut_intermediateTensor μ hμ hcentral hc M Vₑ
   have hTensor := centralCut_intermediate_actions μ hμ hcentral hc M Vₑ
   let T := Classical.choose hTensor
@@ -718,11 +718,11 @@ private theorem centralCut_intermediate_inducing_product
   let eI := Classical.choice (centralCut_induced_product μ hμ hcentral hc Zc L h23 δ hY hδ hwt)
   let eC := Classical.choice (centralCut_coarse_product μ hμ hc Zc L)
   let R := (B.selectedLevi h23).realization
-  have h₁ : SectionThree.IsPairSubquotient (Y).toPairModule A :=
+  have h₁ : GKModule.IsSubquotient (Y).toGKModule A :=
     ⟨R.source, R.inclusion, R.quotient, R.injective, R.surjective⟩
-  have h₂ : SectionThree.IsPairSubquotient Vₑ Vₑ :=
-    ⟨Vₑ, 𝟙 Vₑ, 𝟙 Vₑ, PairModule.injective_of_mono (𝟙 Vₑ), PairModule.surjective_of_epi (𝟙 Vₑ)⟩
-  exact productPairTensor_isPairSubquotient_of_equiv (P).algebraicPair Pₑ
+  have h₂ : GKModule.IsSubquotient Vₑ Vₑ :=
+    ⟨Vₑ, 𝟙 Vₑ, 𝟙 Vₑ, GKModule.injective_of_mono (𝟙 Vₑ), GKModule.surjective_of_epi (𝟙 Vₑ)⟩
+  exact productPairTensor_isPairSubquotient_of_equiv (P).pairCoordinates Pₑ
     (centralCut_coarseProduct_separate μ) F.symm
     (F.inverse.mapIso eC ≪≫ (F.unitIso.app Zc.inducing).symm)
     (F.inverse.mapIso eI ≪≫ (F.unitIso.app U).symm) h₁ h₂
@@ -767,12 +767,12 @@ theorem centralCut_selected_fine_character
     (contentTransformBottomCartan_contains n μ hμ centralContentValue centralContentValue_monotone
       centralContentValue_odd hc) Zm Zc W hW hSub
   obtain ⟨e⟩ := hRelativeInducing
-  let R := PairModule.linearMap e.inv
-  have hR : Function.Injective R := PairModule.injective_of_mono e.inv
+  let R := GKModule.linearMap e.inv
+  have hR : Function.Injective R := GKModule.injective_of_mono e.inv
   let U := R.comp T
   have hU (x : (Qᵢ).l) (v : M.V) : U (M.action x v) = Zm.inducing.action (E (x, 0)) (U v) := by
     exact (congrArg R (hLie x v)).trans
-      ((PairModule.morphism_intertwines e.inv).1 (E (x, 0)) (T v))
+      ((GKModule.morphism_intertwines e.inv).1 (E (x, 0)) (T v))
   let ψ := @Sub.sub (Module.Dual ℂ (originalNativeFullCartan n)) inferInstance
     (@Add.add (Module.Dual ℂ (originalNativeFullCartan n)) inferInstance Zf.parameter (Af).rhoU)
     (Am).rhoU
@@ -804,11 +804,11 @@ ambient half-content bounds then give the bound on every prescribed plane. -/
 theorem centralCut_plane_bound_of_normalized_character
     (hf : signedContent μ ≠ 0)
     (J : OrdinaryInduction.SRV.InductionGeometry (centralGeometry) (O) (commonCompact))
-    (γ : PairModule.{0} J.cartanPair)
+    (γ : GKModule.{0} J.cartanPair)
     (hγ : OrdinaryInduction.IsFineAt γ ((centralGeometry).lambda - (centralGeometry).rhoU))
     (ν : Module.Dual ℂ (centralGeometry).splitSpace)
-    (M : PairModule.{0} (Q).leviPair) (x : M.V) (hx : x ≠ 0)
-    (q : J.data.innerPrincipal γ ν ⟶ M) (hq : Function.Surjective (PairModule.linearMap q))
+    (M : GKModule.{0} (Q).leviPair) (x : M.V) (hx : x ≠ 0)
+    (q : J.data.innerPrincipal γ ν ⟶ M) (hq : Function.Surjective (GKModule.linearMap q))
     (fineParameter : Module.Dual ℂ (originalNativeFullCartan n))
     (hchar : (Q).HasLeviInfinitesimalCharacter M (zeroFactorFullParameter c fineParameter))
     {ℓ : ℝ}
@@ -839,7 +839,7 @@ theorem centralCut_bounded_plane_datum_of_srv
     (hclass : ∀ J : OrdinaryInduction.SRV.InductionGeometry (centralGeometry) (O) (commonCompact),
       OrdinaryInduction.SRV.InductionGeometry.LinearDiscreteSeriesClassificationStatement
         (O₀ := centralOriginalOrdinaryCompactCoordinateAlgebra s hs) (Fib) J)
-    {V : Type} [AddCommGroup V] [Module ℂ V] (Y : HCModule (P) V)
+    {V : Type} [AddCommGroup V] [Module ℂ V] (Y : HarishChandraAction (P) V)
     (δ : CompactType (compactSymplecticCoordinateAlgebra r)) (hY : Y.IsIrreducible)
     (hδ : (centralWeights).IsLowest Y.compactAction δ)
     (hwt : (centralWeights).IsHighestWeight δ (originalNativeCompactWeight r (fun i ↦ ((η) i : ℂ))))
@@ -857,7 +857,7 @@ theorem centralCut_bounded_plane_datum_of_srv
             (originalContentParabolic n μ hμ hf).rhoU)) i).re| ≤ ℓ) :
     ∃ J : OrdinaryInduction.SRV.InductionGeometry (centralGeometry) (O) (commonCompact),
       (I).SameCompactRestrictions J ∧
-      ∃ (Z : PairModule.{0} J.leviPair) (S : Finset (centralOrdinaryLineIndices (n := r) s))
+      ∃ (Z : GKModule.{0} J.leviPair) (S : Finset (centralOrdinaryLineIndices (n := r) s))
         (ν : Module.Dual ℂ (centralGeometry).splitSpace),
         S.card = j ∧ J.IsDominant ν ∧
         (∀ (H : (centralGeometry).splitSpace) (H₀ : LieAlgebra.Symplectic.sp (Fin r) ℝ),
@@ -865,7 +865,7 @@ theorem centralCut_bounded_plane_datum_of_srv
         Nonempty (OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ ↦ 2)
           (OrdinaryInduction.LinearLeviCoordinates.plane (Fib) (PL) (C₀))
           (C₀).compact (centralOrdinarySubsetSign s hs S)) ∧
-        OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toPairModule
+        OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule
           (J.data.ordinaryFrom Z ν) ∧
         ∀ (k : Fin (r - s)), k.val < s →
           |(centralSignSplitCoordinate hs hp (η) (hη) hlen hηform ν k).re / 2| + 1 / 2 ≤ ℓ := by
@@ -886,8 +886,8 @@ theorem centralCut_bounded_plane_datum_of_srv
   intro hInner
   refine Exists.elim hInner.2 fun γ hγ ↦ Exists.elim hγ.2.2 fun q hq ↦ ?_
   -- Infer the target directly from the inner quotient map.
-  have bound {U : PairModule.{0} (Q).leviPair}
-      (p : J.data.innerPrincipal γ ν ⟶ U) (hp' : Function.Surjective (PairModule.linearMap p))
+  have bound {U : GKModule.{0} (Q).leviPair}
+      (p : J.data.innerPrincipal γ ν ⟶ U) (hp' : Function.Surjective (GKModule.linearMap p))
       (hu : Nontrivial U.V)
       (hχ : (Q).HasLeviInfinitesimalCharacter U (zeroFactorFullParameter c fineParameter)) :=
     let _ : Nontrivial U.V := hu

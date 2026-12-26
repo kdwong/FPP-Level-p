@@ -1,3 +1,4 @@
+import SharedGK.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneOriginalSourceOccurrence
 import ClassicalFPP.SectionFourPlaneSourceMultiplicity
 import ClassicalFPP.SectionFourPlaneNormalizedTransition
@@ -83,7 +84,7 @@ theorem planeOriginalFibreRestriction_injective : Function.Injective (planeOrigi
 
 variable [Module.Finite ℂ U]
   [LieRingModule planeLie D] [LieModule ℂ planeLie D]
-  (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ) (O₂).subtype ρ
+  (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ) (O₂).subtype ρ
     ((planeUntwistedAction (D := D)).comp
       (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom))
   (hτ : IsSmoothFiniteRepresentation (I := Iₖ) inferInstance τ)

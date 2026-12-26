@@ -8,17 +8,17 @@ noncomputable section
 open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 section TensorCoefficient
 
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g} (hB : AlgebraicPointsSeparate B)
+  {P : PairCoordinates B g} (hB : AlgebraicPointsSeparate B)
 
 /-- Apply a morphism to the right tensor factor. -/
-def tensorRightFactorMap (X : PairModule.{u} P) {Y Y' : PairModule.{u} P}
+def tensorRightFactorMap (X : GKModule.{u} P) {Y Y' : GKModule.{u} P}
     (f : Y ⟶ Y') : tensorProduct X Y hB ⟶ tensorProduct X Y' hB :=
   ofMap ((linearMap f).lTensor X.V) (by
     refine ⟨fun x z ↦ ?_, ?_⟩
@@ -45,13 +45,13 @@ def tensorRightFactorMap (X : PairModule.{u} P) {Y Y' : PairModule.{u} P}
       exact (Hom.tensorMap (Hom.id ℂ B X.V) F).map_coact.symm)
 
 /-- A morphism of right tensor factors gives a natural transformation of tensor functors. -/
-def tensorRightFactorNatTrans {Y Y' : PairModule.{u} P} (f : Y ⟶ Y') :
+def tensorRightFactorNatTrans {Y Y' : GKModule.{u} P} (f : Y ⟶ Y') :
     tensorRight Y hB ⟶ tensorRight Y' hB where
   app X := tensorRightFactorMap hB X f
   naturality _ _ _ := hom_ext (TensorProduct.ext' fun _ _ ↦ rfl)
 
 /-- An isomorphism of the fixed tensor coefficient induces a natural isomorphism of tensor functors. -/
-def tensorRightFactorIso {Y Y' : PairModule.{u} P} (e : Y ≅ Y') :
+def tensorRightFactorIso {Y Y' : GKModule.{u} P} (e : Y ≅ Y') :
     tensorRight Y hB ≅ tensorRight Y' hB :=
   NatIso.ofComponents (fun X ↦
     { hom := tensorRightFactorMap hB X e.hom
@@ -75,9 +75,9 @@ def tensorRightFactorIso {Y Y' : PairModule.{u} P} (e : Y ≅ Y') :
 
 /-- Tensor–Hom transposition carries precomposition in the tensor factor to
 postcomposition with its contragredient map. -/
-theorem tensorDualHomLinearEquiv_precomp_factor {T T' : PairModule.{u} P}
+theorem tensorDualHomLinearEquiv_precomp_factor {T T' : GKModule.{u} P}
     [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ T'.V]
-    (a : T ⟶ T') {X Y : PairModule.{u} P} (f : (tensorRight T' hB).obj X ⟶ Y) :
+    (a : T ⟶ T') {X Y : GKModule.{u} P} (f : (tensorRight T' hB).obj X ⟶ Y) :
     tensorDualHomLinearEquiv hB T X Y (tensorRightFactorMap hB X a ≫ f) =
       tensorDualHomLinearEquiv hB T' X Y f ≫
         tensorRightFactorMap hB Y (finiteDualModuleMap hB a) := by
@@ -103,7 +103,7 @@ theorem tensorDualHomLinearEquiv_precomp_factor {T T' : PairModule.{u} P}
   rw [tensorDualHomLinearEquiv_apply_eval, he, tensorDualHomLinearEquiv_apply_eval]
   rfl
 
-variable (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+variable (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
 
 /-- The coinvariants of a tensor with the contragredient are left adjoint to tensoring
 the trivial coefficient module with the original finite-dimensional module. -/
@@ -119,8 +119,8 @@ set_option maxHeartbeats 650000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- In the tensor–coinvariant adjunction, precomposition with the contragredient
 of a tensor-factor map corresponds to postcomposition with the original map. -/
-theorem tensorCoinvariantAdjunction_homEquiv_factor {T' : PairModule.{u} P}
-    [FiniteDimensional ℂ T'.V] (a : T ⟶ T') (X : PairModule.{u} P) (W : ModuleCat.{u} ℂ)
+theorem tensorCoinvariantAdjunction_homEquiv_factor {T' : GKModule.{u} P}
+    [FiniteDimensional ℂ T'.V] (a : T ⟶ T') (X : GKModule.{u} P) (W : ModuleCat.{u} ℂ)
     (f : coinvariantSpace (tensorProduct X (finiteDualModule hB T) hB) ⟶ W) :
     (tensorCoinvariantAdjunction hB T').homEquiv X W
         ((coinvariantFunctor P).map (tensorRightFactorMap hB X (finiteDualModuleMap hB a)) ≫ f) =
@@ -183,8 +183,8 @@ end TensorCoefficient
 section CompactRestriction
 
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hB : AlgebraicPointsSeparate B)
 
 private def restrictCompactTrivialIso :
@@ -205,7 +205,7 @@ def restrictCompactTrivialNatIso :
     trivialCoefficientsFunctor.{u} P ⋙ restrictCompactFunctor r ≅ trivialCoefficientsFunctor.{u} Q :=
   restrictCompactTrivialIso r hB
 
-variable (hC : AlgebraicPointsSeparate C) (T : PairModule.{u} P)
+variable (hC : AlgebraicPointsSeparate C) (T : GKModule.{u} P)
 
 /-- Compact restriction of a tensor with a trivial coefficient is the tensor of
 the restricted module with the same trivial coefficient. -/
@@ -218,7 +218,7 @@ def restrictCompactTrivialTensorIso :
 
 
 /-- The trivial-tensor restriction comparison commutes with maps in the tensor factor. -/
-theorem restrictCompactTrivialTensorIso_factor {T' : PairModule.{u} P} (a : T ⟶ T')
+theorem restrictCompactTrivialTensorIso_factor {T' : GKModule.{u} P} (a : T ⟶ T')
     (W : ModuleCat.{u} ℂ) :
     (restrictCompactFunctor r).map (tensorRightFactorMap hC (trivialCoefficients P W) a) ≫
         (restrictCompactTrivialTensorIso r hB hC T').hom.app W =
@@ -231,4 +231,4 @@ theorem restrictCompactTrivialTensorIso_factor {T' : PairModule.{u} P} (a : T �
 
 end CompactRestriction
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

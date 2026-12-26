@@ -60,7 +60,7 @@ element, on the full original compact group. -/
 theorem centralOriginalOrdinaryComparison_outer_kernel :
     RingHom.ker (N).parabolicData.compact.coordinate.toAlgHom.toRingHom =
       OrdinaryInduction.SRV.vectorFixingIdeal
-        ((originalSymplecticCartanPair n).algebraicPair.adjoint)
+        ((originalSymplecticCartanPair n).pairCoordinates.adjoint)
         ((1 : ℂ) ⊗ₜ[ℝ] (G).realSplit) :=
   centralOriginalOrdinaryRelative_compact_kernel s hs hpos μ hμ hlen hform
 
@@ -71,19 +71,19 @@ theorem centralOriginalOrdinaryComparison_cartan_kernel :
         ((centralOriginalCommonOrdinaryComplexRestriction s hs μ).comp
           (N).parabolicData.compact.coordinate).toAlgHom.toRingHom =
       OrdinaryInduction.SRV.vectorFixingIdeal
-          ((originalSymplecticCartanPair n).algebraicPair.adjoint)
+          ((originalSymplecticCartanPair n).pairCoordinates.adjoint)
           ((1 : ℂ) ⊗ₜ[ℝ] (G).realSplit) ⊔
         OrdinaryInduction.SRV.vectorFixingIdeal
-          ((originalSymplecticCartanPair n).algebraicPair.adjoint)
+          ((originalSymplecticCartanPair n).pairCoordinates.adjoint)
           ((Q).grading : ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) := by
   change RingHom.ker
       ((centralOriginalCommonOrdinaryComplexRestriction s hs μ).comp
         (centralOriginalOrdinaryComplexRestriction s hs)).toAlgHom.toRingHom =
     OrdinaryInduction.SRV.vectorFixingIdeal
-        ((originalSymplecticCartanPair n).algebraicPair.adjoint)
+        ((originalSymplecticCartanPair n).pairCoordinates.adjoint)
         (centralRegularComplexSplit s hs) ⊔
       OrdinaryInduction.SRV.vectorFixingIdeal
-        ((originalSymplecticCartanPair n).algebraicPair.adjoint)
+        ((originalSymplecticCartanPair n).pairCoordinates.adjoint)
         (originalNativeParameterElement n (signedContent μ))
   rw [centralOriginalCommonOrdinaryComplex_comp]
   exact centralOriginalCommonComplexRestriction_kernel s hs μ

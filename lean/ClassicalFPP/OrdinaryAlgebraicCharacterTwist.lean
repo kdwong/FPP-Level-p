@@ -1,5 +1,5 @@
 import ClassicalFPP.OrdinaryCompactReciprocity
-import ClassicalFPP.SectionFourCharacterInductionAdjunction
+import SharedGK.CharacterAdjunction
 
 /-! Character twisting of algebraic induction with its specified counit. -/
 
@@ -15,41 +15,41 @@ universe u
 
 variable {A B g h : Type u} [CommRing A] [HopfAlgebra ℂ A]
   [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  [LieRing h] [LieAlgebra ℂ h] {P : AlgebraicPair A g} {Q : AlgebraicPair B h}
+  [LieRing h] [LieAlgebra ℂ h] {P : PairCoordinates A g} {Q : PairCoordinates B h}
 
 private theorem equiv_of_inducing_evaluations
     (j : h →ₗ⁅ℂ⁆ g) (r : A →ₗ[ℂ] B)
-    (S T : PairModule.{u} P) (W Z : PairModule.{u} Q)
+    (S T : GKModule.{u} P) (W Z : GKModule.{u} Q)
     (ε : S.V →ₗ[ℂ] W.V) (η : T.V →ₗ[ℂ] Z.V)
-    (he : PairModule.IntertwinesRestriction j r S W ε)
-    (hη : PairModule.IntertwinesRestriction j r T Z η)
-    (hS : ∀ (X : PairModule.{u} P) (f : X.V →ₗ[ℂ] W.V),
-      PairModule.IntertwinesRestriction j r X W f →
+    (he : GKModule.IntertwinesRestriction j r S W ε)
+    (hη : GKModule.IntertwinesRestriction j r T Z η)
+    (hS : ∀ (X : GKModule.{u} P) (f : X.V →ₗ[ℂ] W.V),
+      GKModule.IntertwinesRestriction j r X W f →
       ∃! F : X.V →ₗ[ℂ] S.V, X.Intertwines S F ∧ ε.comp F = f)
-    (hT : ∀ (X : PairModule.{u} P) (f : X.V →ₗ[ℂ] Z.V),
-      PairModule.IntertwinesRestriction j r X Z f →
+    (hT : ∀ (X : GKModule.{u} P) (f : X.V →ₗ[ℂ] Z.V),
+      GKModule.IntertwinesRestriction j r X Z f →
       ∃! F : X.V →ₗ[ℂ] T.V, X.Intertwines T F ∧ η.comp F = f)
     (e : W ≅ Z) :
     ∃ F : S.V ≃ₗ[ℂ] T.V, S.Intertwines T F.toLinearMap ∧
-      η.comp F.toLinearMap = (PairModule.linearMap e.hom).comp ε := by
-  let a := PairModule.linearMap e.hom
-  let b := PairModule.linearMap e.inv
-  have hba : b.comp a = LinearMap.id := congrArg PairModule.linearMap e.hom_inv_id
-  have hab : a.comp b = LinearMap.id := congrArg PairModule.linearMap e.inv_hom_id
+      η.comp F.toLinearMap = (GKModule.linearMap e.hom).comp ε := by
+  let a := GKModule.linearMap e.hom
+  let b := GKModule.linearMap e.inv
+  have hba : b.comp a = LinearMap.id := congrArg GKModule.linearMap e.hom_inv_id
+  have hab : a.comp b = LinearMap.id := congrArg GKModule.linearMap e.inv_hom_id
   obtain ⟨F, ⟨hF, hf⟩, _⟩ :=
-    hT S (a.comp ε) (pairRestriction_comp_target j r (PairModule.morphism_intertwines e.hom) he)
+    hT S (a.comp ε) (pairRestriction_comp_target j r (GKModule.morphism_intertwines e.hom) he)
   obtain ⟨G, ⟨hG, hg⟩, _⟩ :=
-    hS T (b.comp η) (pairRestriction_comp_target j r (PairModule.morphism_intertwines e.inv) hη)
+    hS T (b.comp η) (pairRestriction_comp_target j r (GKModule.morphism_intertwines e.inv) hη)
   have hGF : G.comp F = LinearMap.id := by
     obtain ⟨_, _, hu⟩ := hS S ε he
-    refine (hu _ ⟨PairModule.intertwines_comp hG hF, ?_⟩).trans
-      (hu _ ⟨PairModule.intertwines_id S, LinearMap.comp_id _⟩).symm
+    refine (hu _ ⟨GKModule.intertwines_comp hG hF, ?_⟩).trans
+      (hu _ ⟨GKModule.intertwines_id S, LinearMap.comp_id _⟩).symm
     rw [← LinearMap.comp_assoc, hg, LinearMap.comp_assoc, hf, ← LinearMap.comp_assoc, hba,
       LinearMap.id_comp]
   have hFG : F.comp G = LinearMap.id := by
     obtain ⟨_, _, hu⟩ := hT T η hη
-    refine (hu _ ⟨PairModule.intertwines_comp hF hG, ?_⟩).trans
-      (hu _ ⟨PairModule.intertwines_id T, LinearMap.comp_id _⟩).symm
+    refine (hu _ ⟨GKModule.intertwines_comp hF hG, ?_⟩).trans
+      (hu _ ⟨GKModule.intertwines_id T, LinearMap.comp_id _⟩).symm
     rw [← LinearMap.comp_assoc, hf, LinearMap.comp_assoc, hg, ← LinearMap.comp_assoc, hab,
       LinearMap.id_comp]
   exact ⟨LinearEquiv.ofLinearMap F G hFG hGF, hF, hf⟩
@@ -61,19 +61,19 @@ theorem equiv_of_twisted_inducing_evaluations
     (j : h →ₗ⁅ℂ⁆ g) (r : A →ₐ[ℂ] B)
     (ζ : PairCharacter P) (ζ₀ : PairCharacter Q)
     (hc : PairCharactersCompatible ζ ζ₀ j r)
-    (S T : PairModule.{u} P) (W Z : PairModule.{u} Q)
+    (S T : GKModule.{u} P) (W Z : GKModule.{u} Q)
     (ε : S.V →ₗ[ℂ] W.V) (η : T.V →ₗ[ℂ] Z.V)
-    (he : PairModule.IntertwinesRestriction j r.toLinearMap S W ε)
-    (hη : PairModule.IntertwinesRestriction j r.toLinearMap T Z η)
-    (hS : ∀ (X : PairModule.{u} P) (f : X.V →ₗ[ℂ] W.V),
-      PairModule.IntertwinesRestriction j r.toLinearMap X W f →
+    (he : GKModule.IntertwinesRestriction j r.toLinearMap S W ε)
+    (hη : GKModule.IntertwinesRestriction j r.toLinearMap T Z η)
+    (hS : ∀ (X : GKModule.{u} P) (f : X.V →ₗ[ℂ] W.V),
+      GKModule.IntertwinesRestriction j r.toLinearMap X W f →
       ∃! F : X.V →ₗ[ℂ] S.V, X.Intertwines S F ∧ ε.comp F = f)
-    (hT : ∀ (X : PairModule.{u} P) (f : X.V →ₗ[ℂ] Z.V),
-      PairModule.IntertwinesRestriction j r.toLinearMap X Z f →
+    (hT : ∀ (X : GKModule.{u} P) (f : X.V →ₗ[ℂ] Z.V),
+      GKModule.IntertwinesRestriction j r.toLinearMap X Z f →
       ∃! F : X.V →ₗ[ℂ] T.V, X.Intertwines T F ∧ η.comp F = f)
     (e : pairCharacterTwist ζ₀ W ≅ Z) :
     ∃ F : S.V ≃ₗ[ℂ] T.V, (pairCharacterTwist ζ S).Intertwines T F.toLinearMap ∧
-      η.comp F.toLinearMap = (PairModule.linearMap e.hom).comp ε := by
+      η.comp F.toLinearMap = (GKModule.linearMap e.hom).comp ε := by
   refine equiv_of_inducing_evaluations j r.toLinearMap (pairCharacterTwist ζ S) T
     (pairCharacterTwist ζ₀ W) Z ε η
     ((pairCharacterTwist_restriction_iff ζ ζ₀ j r hc S W ε).mpr he) hη ?_ hT e
@@ -102,12 +102,12 @@ universe u
 
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [LieRing l] [LieAlgebra ℂ l] {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+    [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
 
 /-- A character trivial on the compact group preserves the compact coaction. -/
 theorem twist_coaction_of_compact_value_one {C k : Type u}
     [CommRing C] [HopfAlgebra ℂ C] [LieRing k] [LieAlgebra ℂ k]
-    {Q : AlgebraicPair C k} (ζ : PairCharacter Q) (X : PairModule.{u} Q)
+    {Q : PairCoordinates C k} (ζ : PairCharacter Q) (X : GKModule.{u} Q)
     (hζ : (ζ.value : C) = 1) :
     (pairCharacterTwist ζ X).coaction = X.coaction := by
   have hshift : RationalComodule.shift X.V (1 : C) = LinearMap.id := by
@@ -121,7 +121,7 @@ theorem twist_coaction_of_compact_value_one {C k : Type u}
 
 variable (N : NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ χ' : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule.{u} L)
+    (χ χ' : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{u} L)
 
 local notation "B₀" => N.parabolicData.parabolicPair
 local notation "j" => N.parabolicData.parabolic.incl
@@ -171,7 +171,7 @@ theorem parameterEvaluation_equiv_of_parameter_shift
     change α.comp LinearMap.id = (TensorProduct.map LinearMap.id LinearMap.id).comp β
     rw [LinearMap.comp_id, TensorProduct.map_id, LinearMap.id_comp]
     exact hcol.symm
-  let e : W₀ ≅ (W') := PairModule.isoOfLinearEquiv (LinearEquiv.refl ℂ Z.V) hid₀
+  let e : W₀ ≅ (W') := GKModule.isoOfLinearEquiv (LinearEquiv.refl ℂ Z.V) hid₀
   obtain ⟨F, hF, hε⟩ := equiv_of_twisted_inducing_evaluations (j) (r) ζ ζ₀ hc
     (S) (S') (W) (W') (N.parameterEvaluation hP χ Z) (N.parameterEvaluation hP χ' Z)
     (N.parameterEvaluation_intertwinesRestriction hP χ Z)
@@ -217,7 +217,3 @@ theorem parameterCompactMap_intertwines_of_parameter_shift
   exact hFG.symm ▸ hG
 
 end ClassicalFPP.OrdinaryInduction.NormalizedData
-
-
-
-

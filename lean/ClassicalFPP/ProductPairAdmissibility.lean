@@ -25,7 +25,7 @@ universe u
 section OnePair
 
 variable {A g G : Type u} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℂ g] [Group G]
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A) g} (M : PairModule.{u} P)
+  {P : PairCoordinates (ℂ ⊗[ℝ] A) g} (M : GKModule.{u} P)
   (ε : G →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
   (hε : SeparatingPointFamily fun k ↦ (ε k).ofConv)
 
@@ -80,8 +80,8 @@ section Product
 
 variable {A B g h G H : Type u} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℝ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h] [Group G] [Group H]
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A) g} {Q : AlgebraicPair (ℂ ⊗[ℝ] B) h}
-  (M : PairModule.{u} P) (N : PairModule.{u} Q)
+  {P : PairCoordinates (ℂ ⊗[ℝ] A) g} {Q : PairCoordinates (ℂ ⊗[ℝ] B) h}
+  (M : GKModule.{u} P) (N : GKModule.{u} Q)
   (ε₁ : G →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
   (ε₂ : H →* WithConv ((ℂ ⊗[ℝ] B) →ₐ[ℂ] ℂ))
   (h₁ : SeparatingPointFamily fun k ↦ (ε₁ k).ofConv)
@@ -248,8 +248,10 @@ modules is again an irreducible Harish-Chandra module. -/
 theorem productPairTensor_harishChandra (hM : M.IsIrreducible) (hN : N.IsIrreducible)
     (hf : M.IsHarishChandra) (hg : N.IsHarishChandra) :
     (T).IsHarishChandra ∧ (T).IsIrreducible := by
-  have hT := productPairTensor_irreducible M N ε₁ ε₂ h₁ h₂ hC hM hN hf.2
-  refine ⟨⟨?_, productPairTensor_finiteMultiplicities M N ε₁ ε₂ h₁ h₂ hC hf.2 hg.2⟩, hT⟩
+  have ha := M.admissible hf
+  have hT := productPairTensor_irreducible M N ε₁ ε₂ h₁ h₂ hC hM hN ha
+  refine ⟨(T).isHarishChandra_iff.mpr ⟨?_,
+    productPairTensor_finiteMultiplicities M N ε₁ ε₂ h₁ h₂ hC ha (N.admissible hg)⟩, hT⟩
   exact pair_finiteGeneration_of_irreducible (T) (ε)
     (productPointHom_separating A B ε₁ ε₂ h₁ h₂) hT
 

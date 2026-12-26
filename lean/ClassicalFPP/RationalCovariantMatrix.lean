@@ -76,13 +76,13 @@ theorem covariantMatrix_mul_coefficients (b : Module.Basis I ℂ V)
 
 end ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 attribute [local instance] LieRing.ofAssociativeRing
 
 variable {B g I : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g} [Fintype I] [DecidableEq I]
-  (X : PairModule P) (b : Module.Basis I ℂ X.V)
+  {P : PairCoordinates B g} [Fintype I] [DecidableEq I]
+  (X : GKModule P) (b : Module.Basis I ℂ X.V)
 
 /-- The differential of the coefficient matrix in a basis. -/
 theorem tangent_actionMatrix (D : AlgebraicGroupLieAlgebra ℂ B) :
@@ -114,4 +114,4 @@ theorem adjoint_actionMatrix_mul (x : g) :
   rw [hf, tensor_coact, tensorCoact_tmul, TensorProduct.lift.tmul] at h
   exact h.symm
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

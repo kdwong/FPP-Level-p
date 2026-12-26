@@ -4,7 +4,7 @@ import ClassicalFPP.BernsteinDerived
 import Mathlib.CategoryTheory.Adjunction.Unique
 
 noncomputable section
-open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.PairModule
+open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.GKModule
 
 namespace ClassicalFPP.PairHecke
 universe u
@@ -17,13 +17,13 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C]
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
 
 local instance bernsteinTensorRestrictedFinite : FiniteDimensional ℂ (restrictCompact r T).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
@@ -35,7 +35,7 @@ attribute [local irreducible] completedRestrictionFunctor bernsteinFunctor
 set_option maxHeartbeats 900000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Bernstein induction commutes with tensoring by a finite-dimensional
-ambient pair module, restricted on the inducing side. -/
+ambient joint module, restricted on the inducing side. -/
 def bernsteinTensorProjectionIso : (Ind) ⋙ (F) ≅ (F₀) ⋙ (Ind) := by
   let a := tensorDualAdjunction hC T
   let b := tensorDualAdjunction hB (restrictCompact r T)
@@ -43,14 +43,14 @@ def bernsteinTensorProjectionIso : (Ind) ⋙ (F) ≅ (F₀) ⋙ (Ind) := by
   let e := completedRestrictionTensorDualNatIso D hD hDfin S hS hSfin r hP hQ i₀ h₀ hC hB T
   exact (Adjunction.ofNatIsoRight (adj.comp a) e).leftAdjointUniq (b.comp adj)
 
-variable [EnoughProjectives (PairModule.{u} Q)]
+variable [EnoughProjectives (GKModule.{u} Q)]
 local instance bernsteinTensor_preservesProjectives : (F₀).PreservesProjectiveObjects :=
   tensorRight_preservesProjectiveObjects hB (restrictCompact r T)
 local notation "LInd" => bernsteinDerived D hD hDfin S hS hSfin r hP hQ
 
 /-- The tensor projection in every derived degree, computed with any
 projective resolution of the inducing module. -/
-def bernsteinDerivedTensorIsoObj {X : PairModule.{u} Q} (J : ProjectiveResolution X) (n : ℕ) :
+def bernsteinDerivedTensorIsoObj {X : GKModule.{u} Q} (J : ProjectiveResolution X) (n : ℕ) :
     (F).obj ((LInd n).obj X) ≅ (LInd n).obj ((F₀).obj X) :=
   LeftDerived.projectionIsoObj (Ind) (F) (F₀)
     (bernsteinTensorProjectionIso D hD hDfin S hS hSfin r hP hQ i₀ h₀ hC hB T) n J

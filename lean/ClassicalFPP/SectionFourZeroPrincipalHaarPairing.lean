@@ -51,7 +51,7 @@ set_option backward.isDefEq.respectTransparency false in
 opposite real parameters have the invariant normalized compact Haar
 pairing and the corresponding positive compact reference form. -/
 theorem zeroPrincipal_exists_oppositeHaarPairing
-    (Z : PairModule.{0} (zeroSignCartanPair n)) (ν : Module.Dual ℂ (Fin n → ℂ))
+    (Z : GKModule.{0} (zeroSignCartanPair n)) (ν : Module.Dual ℂ (Fin n → ℂ))
     (hν : ∀ i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).im = 0)
     («μ» : Measure K) [IsFiniteMeasure «μ»] [Measure.IsOpenPosMeasure «μ»]
     [Measure.IsMulLeftInvariant «μ»] [Measure.IsMulRightInvariant «μ»]

@@ -5,23 +5,23 @@ noncomputable section
 
 open CategoryTheory WithConv ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
 
 local notation "C" => fun X ↦ conjugateModule X γ hB
-local notation "e" => fun X ↦ ConjugateSpace.of (PairModule.V X)
+local notation "e" => fun X ↦ ConjugateSpace.of (GKModule.V X)
 
-theorem conjugateModule_action_apply (X : PairModule.{u} P) (x : g) (v : X.V) :
+theorem conjugateModule_action_apply (X : GKModule.{u} P) (x : g) (v : X.V) :
     (C X).action x (e X v) = e X (X.action (γ.lie x) v) := by
   change e X (X.action (γ.lie x) ((e X).symm (e X v))) = _
   rw [(e X).symm_apply_apply]
 
 /-- Scalar conjugation transports algebraic pair homomorphisms. -/
-def conjugatePairMap {X Y : PairModule.{u} P} (f : X ⟶ Y) : C X ⟶ C Y := by
+def conjugatePairMap {X Y : GKModule.{u} P} (f : X ⟶ Y) : C X ⟶ C Y := by
   let F : (C X).V →ₗ[ℂ] (C Y).V :=
     (e Y).toLinearMap.comp ((linearMap f).comp (e X).symm.toLinearMap)
   have he (v : X.V) : F (e X v) = e Y (linearMap f v) := by
@@ -43,7 +43,7 @@ def conjugatePairMap {X Y : PairModule.{u} P} (f : X ⟶ Y) : C X ⟶ C Y := by
     intro p z
     obtain ⟨v, rfl⟩ := (e X).surjective z
     let q : WithConv (B →ₐ[ℂ] ℂ) := toConv p
-    have hc (X : PairModule.{u} P) (v : X.V) :
+    have hc (X : GKModule.{u} P) (v : X.V) :
         atPoint p (C X).coaction (e X v) = e X (atPoint (γ.coordinate.point q).ofConv X.coaction v) :=
       conjugateCoaction_atPoint γ.coordinate X.coaction hB q v
     have hf : ((linearMap f).rTensor B).comp X.coact = Y.coact.comp (linearMap f) :=
@@ -56,13 +56,13 @@ def conjugatePairMap {X Y : PairModule.{u} P} (f : X ⟶ Y) : C X ⟶ C Y := by
         congrArg (e Y) (atPoint_natural (γ.coordinate.point q).ofConv _ hf v).symm
       _ = _ := (hc Y (linearMap f v)).symm.trans (congrArg (atPoint p (C Y).coaction) (he v).symm)
 
-@[simp] theorem conjugatePairMap_apply {X Y : PairModule.{u} P} (f : X ⟶ Y) (v : X.V) :
+@[simp] theorem conjugatePairMap_apply {X Y : GKModule.{u} P} (f : X ⟶ Y) (v : X.V) :
     linearMap (conjugatePairMap γ hB f) (e X v) = e Y (linearMap f v) := by
   change e Y (linearMap f ((e X).symm (e X v))) = _
   rw [(e X).symm_apply_apply]
 
 /-- Complex conjugation is a functor on modules for a real algebraic pair. -/
-def conjugateFunctor : PairModule.{u} P ⥤ PairModule.{u} P where
+def conjugateFunctor : GKModule.{u} P ⥤ GKModule.{u} P where
   obj X := C X
   map f := conjugatePairMap γ hB f
   map_id X := by
@@ -83,9 +83,8 @@ def conjugateFunctor : PairModule.{u} P ⥤ PairModule.{u} P where
 
 variable (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
-/-- Rational Hermitian duality is contravariant on algebraic pair modules. -/
-def restrictedHermitianDualFunctor : (PairModule.{u} P)ᵒᵖ ⥤ PairModule.{u} P :=
+/-- Rational Hermitian duality is contravariant on algebraic joint modules. -/
+def restrictedHermitianDualFunctor : (GKModule.{u} P)ᵒᵖ ⥤ GKModule.{u} P :=
   (conjugateFunctor γ hB).op ⋙ restrictedDualFunctor hB hP
 
-end ClassicalFPP.PairModule
-
+end ClassicalFPP.GKModule

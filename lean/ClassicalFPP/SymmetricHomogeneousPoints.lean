@@ -12,11 +12,11 @@ set_option maxHeartbeats 600000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair B g} (X : PairModule.{u} P)
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g} (X : GKModule.{u} P)
 local notation "S" => SymmetricAlgebra ℂ X.V
 local notation "ι" => SymmetricAlgebra.ι ℂ X.V
 
@@ -85,4 +85,4 @@ theorem symmetricPowerHomogeneousEquiv_symm_atPoint [FiniteDimensional ℂ X.V]
       (congrArg (atPoint p (symmetricHomogeneous X n).coaction)
         ((symmetricPowerHomogeneousEquiv X n).apply_symm_apply a))).symm
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

@@ -30,7 +30,7 @@ of a compact map and the opposite parity contributes zero. Apply the
 rank-one criterion with the coefficient space still arbitrary. -/
 private theorem rankOne_of_circleEvaluation
     {A g : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    {P : AlgebraicPair A g} (X : PairModule.{0} P)
+    {P : PairCoordinates A g} (X : GKModule.{0} P)
     {W : Type} [AddCommGroup W] [Module ℂ W] (ε : X.V →ₗ[ℂ] W)
     (j : RealPlane.planeLie →ₗ⁅ℂ⁆ g) (d : AlgebraicGroupLieAlgebra ℂ A)
     (b : ℤ) (hb : b = 0 ∨ b = 1) (u : ℝ) (hu : 1 < u) {s : ℂ} (hs : s = (u : ℂ))
@@ -48,13 +48,13 @@ private theorem rankOne_of_circleEvaluation
     (⨆ k : ℤ, ⨆ _ : -2 ≤ k ∧ k ≤ 2, E.eigenspace (k : ℂ)) = ⊤ →
     (∀ (k : ℤ) (v : V), v ∈ E.eigenspace (k : ℂ) → ∀ z : ℂˣ,
       atPoint (point z) c v = ((z : ℂ) ^ k) • v) →
-    ∀ {Y : PairModule.{0} P} (F : X ⟶ Y) (ε' : Y.V →ₗ[ℂ] W),
+    ∀ {Y : GKModule.{0} P} (F : X ⟶ Y) (ε' : Y.V →ₗ[ℂ] W),
       (∀ x ∈ (X.action (j RealPlane.planeH)).eigenspace (b : ℂ),
-        ε' (PairModule.linearMap F x) = ε x) →
+        ε' (GKModule.linearMap F x) = ε x) →
       letI := c
       letI := X.coaction
       ∀ G G' : TauCeti.Comodule.Hom ℂ A V X.V,
-        (∀ v, PairModule.linearMap F (G v) = PairModule.linearMap F (G' v)) → G = G' := by
+        (∀ v, GKModule.linearMap F (G v) = GKModule.linearMap F (G' v)) → G = G' := by
   subst s
   intro E hd hspan hcharacters Y F ε' hnorm
   refine signRankOne_compactMultiplicity_injective_of_sourceEvaluation
@@ -146,13 +146,13 @@ theorem zeroSignFlagStage_rankOneFactor_injective {p q : Idx}
     (⨆ k : ℤ, ⨆ _ : -2 ≤ k ∧ k ≤ 2, E.eigenspace (k : ℂ)) = ⊤ →
     (∀ (k : ℤ) (v : V), v ∈ E.eigenspace (k : ℂ) → ∀ z : ℂˣ,
       atPoint (zeroSignWallCirclePoint c hc hn z) dV v = ((z : ℂ) ^ k) • v) →
-    ∀ {Y : PairModule.{0} Q} (F : X ⟶ Y) (ε' : Y.V →ₗ[ℂ] ℂ),
+    ∀ {Y : GKModule.{0} Q} (F : X ⟶ Y) (ε' : Y.V →ₗ[ℂ] ℂ),
       (∀ x ∈ (X.action (rankOne RealPlane.planeH)).eigenspace (b : ℂ),
-        ε' (PairModule.linearMap F x) = ε x) →
+        ε' (GKModule.linearMap F x) = ε x) →
       letI := dV
       letI := X.coaction
       ∀ g g' : TauCeti.Comodule.Hom ℂ C V X.V,
-        (∀ v, PairModule.linearMap F (g v) = PairModule.linearMap F (g' v)) → g = g' := by
+        (∀ v, GKModule.linearMap F (g v) = GKModule.linearMap F (g' v)) → g = g' := by
   intro Z ξ hQ X ε hn rankOne b
   have hb := wallParity_cases _ (zeroSignWallParity_lt_two U p q)
   have hsource := zeroSignFlagStageInner_upperTriangular_evaluation a c f hf ha
@@ -187,13 +187,13 @@ theorem zeroSignFlagStage_rankOneFactor_injective_of_pointTwo {p q : Idx}
     (∀ (k : ℤ) (v : V), v ≠ 0 →
       atPoint (zeroSignWallCirclePoint c hc hn (Units.mk0 2 (by norm_num))) dV v =
         ((2 : ℂ) ^ k) • v → -2 ≤ k ∧ k ≤ 2) →
-    ∀ {Y : PairModule.{0} Q} (F : X ⟶ Y) (ε' : Y.V →ₗ[ℂ] ℂ),
+    ∀ {Y : GKModule.{0} Q} (F : X ⟶ Y) (ε' : Y.V →ₗ[ℂ] ℂ),
       (∀ x ∈ (X.action (rankOne RealPlane.planeH)).eigenspace (b : ℂ),
-        ε' (PairModule.linearMap F x) = ε x) →
+        ε' (GKModule.linearMap F x) = ε x) →
       letI := dV
       letI := X.coaction
       ∀ g g' : TauCeti.Comodule.Hom ℂ C V X.V,
-        (∀ v, PairModule.linearMap F (g v) = PairModule.linearMap F (g' v)) → g = g' := by
+        (∀ v, GKModule.linearMap F (g v) = GKModule.linearMap F (g' v)) → g = g' := by
   intro Z ξ hQ X ε hn rankOne b hbound
   let φ := zeroSignWallCircleCoordinate c hc hn
   let d := coordinateTangentMap φ (diagonalLaurentTangent (0 : Fin 1))

@@ -79,7 +79,7 @@ theorem complexificationTheta_atPoint (p : Coord →ₐ[ℂ] ℂ) (x : 𝔤) :
   obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.mp hsum
   have hka : atPoint p P.adjoint a ∈ P.k := by
     have he := atPoint_natural p P.k.incl.toLinearMap (P.compactLiePair_adjoint hC) (⟨a, ha⟩ : P.k)
-    change atPoint p P.adjoint a = (atPoint p (AlgebraicPair.adjoint (P.compactLiePair hC)) ⟨a, ha⟩ : 𝔤) at he
+    change atPoint p P.adjoint a = (atPoint p ((P.compactLiePair hC).adjoint) ⟨a, ha⟩ : 𝔤) at he
     rw [he]
     exact Subtype.property _
   have hpb := P.noncompact_atPoint_mem hC p hb
@@ -87,7 +87,7 @@ theorem complexificationTheta_atPoint (p : Coord →ₐ[ℂ] ℂ) (x : 𝔤) :
     P.complexificationTheta_fixed hka, P.complexificationTheta_neg hpb, map_neg]
 
 variable (hP : P.AdjointDefinedOverReal)
-local notation "γ" => P.algebraicPairConjugation hP
+local notation "γ" => P.pairCoordinatesConjugation hP
 
 include hC hP in
 /-- The positive Cartan form is invariant under the algebraic compact real form,

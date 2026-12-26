@@ -107,7 +107,7 @@ theorem leviCentralCharacter_comp_centralProjection
 /-- The normalized Levi character pulls back to the ambient character
 with the nilradical half-sum shift. -/
 theorem exists_normalizedLevi_centralCharacter
-    (Z : PairModule.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
+    (Z : GKModule.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
     (hZ : Q.HasLeviInfinitesimalCharacter Z lam) :
     ∃ χ : Subalgebra.center ℂ (U Q.l) →ₐ[ℂ] ℂ,
       HasInfinitesimalCharacter (Q.leviDeterminantTwist Z.action) χ ∧
@@ -139,7 +139,7 @@ theorem exists_normalizedLevi_centralCharacter
 /-- The full normalized enveloping coinduction has the ambient
 infinitesimal character shifted by the nilradical half-sum. -/
 theorem normalizedEnvelopingCoinduced_hasInfinitesimalCharacter
-    (Z : PairModule.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
+    (Z : GKModule.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
     (hZ : Q.HasLeviInfinitesimalCharacter Z lam) :
     HasInfinitesimalCharacter (EnvelopingCoinduction.action Q.q (Q.normalizedParabolic Z).action)
       (Q.C.centralCharacter (lam + Q.rhoU)) := by
@@ -148,4 +148,3 @@ theorem normalizedEnvelopingCoinduced_hasInfinitesimalCharacter
   exact Q.envelopingCoinduced_hasInfinitesimalCharacter _ χ hχ
 
 end ClassicalFPP.ProperThetaStableParabolic
-

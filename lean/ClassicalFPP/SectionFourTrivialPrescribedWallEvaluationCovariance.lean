@@ -24,10 +24,10 @@ variable {A B B₀ g l U₀ : Type}
     [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [CommRing B₀] [HopfAlgebra ℂ B₀] [LieRing g] [LieAlgebra ℂ g]
     [LieRing l] [LieAlgebra ℂ l] [AddCommGroup U₀] [Module ℂ U₀]
-    {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+    {P : PairCoordinates A g} {L : PairCoordinates B l}
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule.{0} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
     (c₀ : TauCeti.Comodule ℂ B₀ U₀) (E : U₀ ≃ₗ[ℂ] Z.V) (C : B₀ ≃ₐc[ℂ] B)
     (hE : ∀ (q : B →ₐ[ℂ] ℂ) u, atPoint q Z.coaction (E u) =
       E (atPoint (q.comp C.toBialgHom.toAlgHom) c₀ u))
@@ -87,7 +87,7 @@ variable
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g) v)
-    (Z : PairModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)))
+    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)))
 
 variable (k : Fin ((complementaryWallTimes (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)
     (S.map (plateauTrivialLineAxis e))).card)) (target : Bool)

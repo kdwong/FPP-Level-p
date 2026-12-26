@@ -49,7 +49,7 @@ theorem finite_support_of_scalar_coordinates
     refine sub_eq_zero.mp ((smul_eq_zero.mp ?_).resolve_right hj)
     rw [sub_smul, ← he, sub_self]
 
-private theorem finite_opposite_monomial_weight [Finite J]
+theorem finite_opposite_monomial_weight [Finite J]
     (wt : J → ℂ) (hwt : ∀ j, (wt j).re < 0) (s z : ℂ) :
     {a : List J | s - (a.map wt).sum = z}.Finite := by
   classical
@@ -100,3 +100,4 @@ theorem finite_support_of_opposite_monomial_coordinates [Finite J]
     (finite_opposite_monomial_weight wt hwt s) v
 
 end ClassicalFPP.RationalComodule
+

@@ -35,7 +35,7 @@ variable {A₀ B₁ B₂ g₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
 when occurring highest types are carried in both directions. -/
 private theorem lowest_of_weight_transport
     (C₁ : BottomLayerCartan D Q₁) (C₂ : BottomLayerCartan D Q₂)
-    (X : PairModule.{0} Q₁.leviPair) (Y : PairModule.{0} Q₂.leviPair)
+    (X : GKModule.{0} Q₁.leviPair) (Y : GKModule.{0} Q₂.leviPair)
     (w : C₁.Weight → C₁.Weight) (hw : ∀ ξ, w (w ξ) = ξ)
     (f : LeviCompactType B₁ → LeviCompactType B₂)
     (g : LeviCompactType B₂ → LeviCompactType B₁)
@@ -56,7 +56,7 @@ private theorem lowest_of_weight_transport
     ((h.2.2 (g σ) (w ζ) (hg σ hσ) (hg' σ ζ hζ)).trans he.ge)
 
 private theorem packet_of_lowest_shift
-    (C : BottomLayerCartan D Q₁) (Y : PairModule.{0} Q₁.leviPair)
+    (C : BottomLayerCartan D Q₁) (Y : GKModule.{0} Q₁.leviPair)
     (hY : Y.IsHarishChandra ∧ Y.IsIrreducible)
     (τ : LeviCompactType B₁) (ξ μ Λ : C.Weight) (hτ : C.IsLeviLowest Y τ ξ)
     (hΛ : C.IsLambdaA μ Λ) (hQ : C.ContainsLambdaAParabolic Λ)
@@ -312,12 +312,12 @@ section CoordinateEquivalence
 variable {A A' 𝔩 𝔩' : Type}
   [CommRing A] [HopfAlgebra ℝ A] [CommRing A'] [HopfAlgebra ℝ A']
   [LieRing 𝔩] [LieAlgebra ℂ 𝔩] [LieRing 𝔩'] [LieAlgebra ℂ 𝔩']
-  (R : AlgebraicPair (ℂ ⊗[ℝ] A) 𝔩) (R' : AlgebraicPair (ℂ ⊗[ℝ] A') 𝔩')
+  (R : PairCoordinates (ℂ ⊗[ℝ] A) 𝔩) (R' : PairCoordinates (ℂ ⊗[ℝ] A') 𝔩')
 
 private def PreservesLeviTypes
     (φ : (ℂ ⊗[ℝ] A) ≃ₐc[ℂ] (ℂ ⊗[ℝ] A'))
-    (F : PairModule.{0} R ≌ PairModule.{0} R') : Prop :=
-  ∀ X : PairModule.{0} R,
+    (F : GKModule.{0} R ≌ GKModule.{0} R') : Prop :=
+  ∀ X : GKModule.{0} R,
     (X.IsHarishChandra → X.IsIrreducible →
       (F.functor.obj X).IsHarishChandra ∧ (F.functor.obj X).IsIrreducible) ∧
     ∀ σ : LeviCompactType (ℂ ⊗[ℝ] A'), σ.Occurs (F.functor.obj X).coaction ↔
@@ -344,8 +344,8 @@ private theorem fineDual_transport :
   simp only [centralDualFineLeviEquivalence, coordinateEquivalence_preservesLeviTypes]
 
 private theorem fineDual_lowest
-    (X : PairModule.{0} (originalGradedLeviPair r c))
-    (M : PairModule.{0} (originalGradedLeviPair r c'))
+    (X : GKModule.{0} (originalGradedLeviPair r c))
+    (M : GKModule.{0} (originalGradedLeviPair r c'))
     (hM : ∀ σ : LeviCompactType B', σ.Occurs M.coaction ↔
       σ.Occurs (corestrictRationalComodule (E).toBialgHom.toCoalgHom X.coaction))
     (τ : LeviCompactType B) (ξ : (C).Weight) (hX : (C).IsLeviLowest X τ ξ) :
@@ -362,7 +362,7 @@ private theorem fineDual_lowest
 the original compact lowest-weight criterion in both directions. -/
 theorem centralDualFine_compactPacket
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule P V)
+    (Y : HarishChandraAction P V)
     (Z : CorrespondingLeviDatum C Y (ω (fun i ↦ (μ i : ℂ)))
       (ω (fun i ↦ (c i : ℂ)))) :
     let M := (centralDualFineLeviEquivalence r μ).functor.obj Z.inducing

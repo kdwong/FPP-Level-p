@@ -91,7 +91,7 @@ private theorem product_bracket_hom (d : TauCeti.Comodule ℂ C g)
   rw [hF, hG]
   rfl
 
-private theorem corestrict_differential (P : AlgebraicPair C g)
+private theorem corestrict_differential (P : PairCoordinates C g)
     (hP : letI := P.adjoint
       ∀ (T : AlgebraicGroupLieAlgebra ℂ C) (x : g),
         coactComponent (tangentFunctional C T) x = ⁅P.inclusion T, x⁆)
@@ -144,7 +144,7 @@ private theorem transport_bracket_hom (d : TauCeti.Comodule ℂ C g)
     (preserves_bracket_of_hom d hd) E.toLieHom E.injective
     (transportHom d E.toLinearEquiv).map_coact)
 
-private theorem transport_differential (R : AlgebraicPair C g)
+private theorem transport_differential (R : PairCoordinates C g)
     (hR : letI := R.adjoint
       ∀ (T : AlgebraicGroupLieAlgebra ℂ C) (x : g),
         coactComponent (tangentFunctional C T) x = ⁅R.inclusion T, x⁆)
@@ -171,15 +171,15 @@ set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The adjoint coaction of a product algebraic pair preserves the
 Lie bracket when the two factor coactions preserve it. -/
-theorem productAlgebraicPair_preservesBracket
+theorem productPairCoordinates_preservesBracket
     {A B g h : Type u} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℝ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-    (P : AlgebraicPair (ℂ ⊗[ℝ] A) g) (Q : AlgebraicPair (ℂ ⊗[ℝ] B) h)
+    (P : PairCoordinates (ℂ ⊗[ℝ] A) g) (Q : PairCoordinates (ℂ ⊗[ℝ] B) h)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint) :
-    EnvelopingCoaction.PreservesBracket (productAlgebraicPair P Q).adjoint := by
+    EnvelopingCoaction.PreservesBracket (productPairCoordinates P Q).adjoint := by
   refine preserves_bracket_of_hom (C := ℂ ⊗[ℝ] (A ⊗[ℝ] B))
-    (productAlgebraicPair P Q).adjoint ?_
+    (productPairCoordinates P Q).adjoint ?_
   have hp := corestrict_preserves_bracket (C := ℂ ⊗[ℝ] A) (D := ℂ ⊗[ℝ] (A ⊗[ℝ] B))
     P.adjoint hP (productCoordinateInl A B)
   have hq := corestrict_preserves_bracket (C := ℂ ⊗[ℝ] B) (D := ℂ ⊗[ℝ] (A ⊗[ℝ] B))
@@ -196,8 +196,8 @@ variable {A₁ A₂ g h : Type u} [CommRing A₁] [HopfAlgebra ℝ A₁]
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The adjoint action of the original product pair preserves the bracket. -/
-theorem productAlgebraicPair_adjoint_bracket :
-    let R := productAlgebraicPair P.algebraicPair Q.algebraicPair
+theorem productPairCoordinates_adjoint_bracket :
+    let R := productPairCoordinates P.pairCoordinates Q.pairCoordinates
     letI := R.adjoint
     letI := tensor ℂ (ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
       ((ℂ ⊗[ℝ] g) × (ℂ ⊗[ℝ] h)) ((ℂ ⊗[ℝ] g) × (ℂ ⊗[ℝ] h))
@@ -215,68 +215,70 @@ theorem productAlgebraicPair_adjoint_bracket :
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency.types false in
 /-- Differentiation of the product adjoint action gives the product Lie bracket. -/
-theorem productAlgebraicPair_adjoint_differential :
-    let R := productAlgebraicPair P.algebraicPair Q.algebraicPair
+theorem productPairCoordinates_adjoint_differential :
+    let R := productPairCoordinates P.pairCoordinates Q.pairCoordinates
     letI := R.adjoint
     ∀ (T : AlgebraicGroupLieAlgebra ℂ (ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂)))
       (x : (ℂ ⊗[ℝ] g) × (ℂ ⊗[ℝ] h)),
       coactComponent (tangentFunctional (ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂)) T) x = ⁅R.inclusion T, x⁆ := by
   have hp := corestrict_differential (C := ℂ ⊗[ℝ] A₁) (D := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
-    P.algebraicPair P.adjoint_differential
+    P.pairCoordinates P.adjoint_differential
     (productCoordinateInl A₁ A₂)
   have hq := corestrict_differential (C := ℂ ⊗[ℝ] A₂) (D := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
-    Q.algebraicPair Q.adjoint_differential
+    Q.pairCoordinates Q.adjoint_differential
     (productCoordinateInr A₁ A₂)
   exact product_differential (C := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂)) _ _ _ _ hp hq
 
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency.types false in
-set_option maxHeartbeats 600000 in
+set_option maxHeartbeats 3000000 in
 /-- Differentiation for a product of algebraic pairs, including pairs
 whose Lie algebra is a reductive Levi. -/
-theorem productAlgebraicPair_differential_of_factors
+theorem productPairCoordinates_differential_of_factors
     {A B G H : Type u} [CommRing A] [HopfAlgebra ℝ A]
     [CommRing B] [HopfAlgebra ℝ B] [LieRing G] [LieAlgebra ℂ G]
     [LieRing H] [LieAlgebra ℂ H]
-    (R : AlgebraicPair (ℂ ⊗[ℝ] A) G) (S : AlgebraicPair (ℂ ⊗[ℝ] B) H)
+    (R : PairCoordinates (ℂ ⊗[ℝ] A) G) (S : PairCoordinates (ℂ ⊗[ℝ] B) H)
     (hR : ∀ D x, LinearMap.tensorComponent (tangentFunctional _ D) (R.adjoint.coact x) =
       ⁅R.inclusion D, x⁆)
     (hS : ∀ D x, LinearMap.tensorComponent (tangentFunctional _ D) (S.adjoint.coact x) =
       ⁅S.inclusion D, x⁆)
     (D : AlgebraicGroupLieAlgebra ℂ (ℂ ⊗[ℝ] (A ⊗[ℝ] B))) (x : G × H) :
-    LinearMap.tensorComponent (tangentFunctional _ D) ((productAlgebraicPair R S).adjoint.coact x) =
-      ⁅(productAlgebraicPair R S).inclusion D, x⁆ := by
+    LinearMap.tensorComponent (tangentFunctional _ D) ((productPairCoordinates R S).adjoint.coact x) =
+      ⁅(productPairCoordinates R S).inclusion D, x⁆ := by
+  have h₁ := corestrict_differential (C := ℂ ⊗[ℝ] A) (D := ℂ ⊗[ℝ] (A ⊗[ℝ] B))
+    R hR (productCoordinateInl A B)
+  have h₂ := corestrict_differential (C := ℂ ⊗[ℝ] B) (D := ℂ ⊗[ℝ] (A ⊗[ℝ] B))
+    S hS (productCoordinateInr A B)
   let C := ℂ ⊗[ℝ] (A ⊗[ℝ] B)
-  let f₁ : ℂ ⊗[ℝ] A →ₐc[ℂ] C := productCoordinateInl A B
-  let f₂ : ℂ ⊗[ℝ] B →ₐc[ℂ] C := productCoordinateInr A B
-  let d₁ : TauCeti.Comodule ℂ C G :=
-    letI := R.adjoint
-    Corestrict (M := G) f₁.toCoalgHom
-  let d₂ : TauCeti.Comodule ℂ C H :=
-    letI := S.adjoint
-    Corestrict (M := H) f₂.toCoalgHom
-  let i₁ := R.inclusion.comp (coordinateTangentMap (A := ℂ ⊗[ℝ] A) (B := C) f₁)
-  let i₂ := S.inclusion.comp (coordinateTangentMap (A := ℂ ⊗[ℝ] B) (B := C) f₂)
-  have h₁ := corestrict_differential (C := ℂ ⊗[ℝ] A) (D := C) R hR f₁
-  have h₂ := corestrict_differential (C := ℂ ⊗[ℝ] B) (D := C) S hS f₂
-  have hp := product_differential (C := C) (g := G) (h := H) d₁ d₂ i₁ i₂ h₁ h₂ D x
-  change LinearMap.tensorComponent (tangentFunctional C D) ((product d₁ d₂).coact x) =
-    ⁅(i₁.prod i₂) D, x⁆
-  simpa only [coactComponent_apply] using hp
+  let f := productCoordinateInl A B
+  let k := productCoordinateInr A B
+  let d : TauCeti.Comodule ℂ C G := letI := R.adjoint; Corestrict f.toCoalgHom
+  let e : TauCeti.Comodule ℂ C H := letI := S.adjoint; Corestrict k.toCoalgHom
+  let i : AlgebraicGroupLieAlgebra ℂ C →ₗ⁅ℂ⁆ G :=
+    R.inclusion.comp (coordinateTangentMap (A := ℂ ⊗[ℝ] A) (B := C) f)
+  let j : AlgebraicGroupLieAlgebra ℂ C →ₗ⁅ℂ⁆ H :=
+    S.inclusion.comp (coordinateTangentMap (A := ℂ ⊗[ℝ] B) (B := C) k)
+  have hd (T : AlgebraicGroupLieAlgebra ℂ C) (y : G) :
+      LinearMap.tensorComponent (tangentFunctional C T) (d.coact y) = ⁅i T, y⁆ := h₁ T y
+  have he (T : AlgebraicGroupLieAlgebra ℂ C) (y : H) :
+      LinearMap.tensorComponent (tangentFunctional C T) (e.coact y) = ⁅j T, y⁆ := h₂ T y
+  have h := product_differential (C := C) d e i j hd he D x
+  exact h
 
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The Cartan pair of the original real product in Corollary 10.2. -/
 def productCartanPair : CartanPair (A₁ ⊗[ℝ] A₂) (g × h) := by
-  let R := productAlgebraicPair P.algebraicPair Q.algebraicPair
+  let R := productPairCoordinates P.pairCoordinates Q.pairCoordinates
   let E := productComplexificationLieEquiv g h
   have hb := transport_bracket_hom (C := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
     (h := ℂ ⊗[ℝ] (g × h)) R.adjoint
-  have hb := hb (productAlgebraicPair_adjoint_bracket P Q)
+  have hb := hb (productPairCoordinates_adjoint_bracket P Q)
   have hb := hb E
   have hd := transport_differential (C := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
     (h := ℂ ⊗[ℝ] (g × h)) R
-  have hd := hd (productAlgebraicPair_adjoint_differential P Q)
+  have hd := hd (productPairCoordinates_adjoint_differential P Q)
   have hd := hd E
   exact
     { theta := productCartanTheta P.theta Q.theta

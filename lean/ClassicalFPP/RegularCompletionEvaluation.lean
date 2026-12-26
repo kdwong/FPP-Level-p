@@ -92,7 +92,7 @@ variable {C ι g : Type u} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
-  {P : AlgebraicPair C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  {P : PairCoordinates C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hC : AlgebraicPointsSeparate C)
 
 local notation "ℋ" => algebra D hD hfin P hP
@@ -117,10 +117,10 @@ private theorem regularDensity_multiplyCoefficient (a b : C) :
       HopfAlgebra.antipode ℂ a * HopfAlgebra.antipode ℂ b from
     map_mul (HopfAlgebra.antipodeAlgHom ℂ C) a b, mul_assoc]
 
-variable (T : PairModule.{u} P) [FiniteDimensional ℂ T.V] (X : PairModule.{u} P)
+variable (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] (X : GKModule.{u} P)
 
 local notation "Y" => CategoryTheory.Functor.obj
-  (PairModule.tensorRight (PairModule.finiteDualModule hC T) hC) X
+  (GKModule.tensorRight (GKModule.finiteDualModule hC T) hC) X
 local notation "dX" => regularCompletionCoordinateHomEquiv D hD hfin i₀ h₀ hP hC X
 local notation "dY" => regularCompletionCoordinateHomEquiv D hD hfin i₀ h₀ hP hC (Y)
 local notation "Θ" => regularCompletionTensorDualEquiv D hD hfin i₀ h₀ hP hC T X
@@ -141,18 +141,18 @@ theorem regularCompletionTensorDualEquiv_symm_tmul_eval
       F.val (compactInclusion D hD hfin P hP ((E) (a * matrixCoefficient (C := C) φ u))) := by
   let _ := cr
   let _ := X.coaction
-  let _ := PairModule.coaction (Y)
+  let _ := GKModule.coaction (Y)
   let _ := T.coaction
   have h := regularCompletionTensorDualEquiv_symm_coordinate_tmul
     D hD hfin i₀ h₀ hP hC T X F φ
   have he := regularCompletionCoordinateHomEquiv_apply D hD hfin i₀ h₀ hP hC (Y)
     ((Θ).symm (F ⊗ₜ[ℂ] φ)) a
-  have h₁ := congrArg (fun J : Hom ℂ C C (PairModule.V (Y)) ↦ (ev) (J a) u) h
+  have h₁ := congrArg (fun J : Hom ℂ C C (GKModule.V (Y)) ↦ (ev) (J a) u) h
   have h₂ := regularHomTensorDualEquiv_symm_tmul_eval T.coaction X.coaction hC
     ((dX) F) φ a u
   have h₃ := regularCompletionCoordinateHomEquiv_apply D hD hfin i₀ h₀ hP hC X F
     (a * matrixCoefficient (C := C) φ u)
-  exact (congrArg (fun y : PairModule.V (Y) ↦ (ev) y u) he).symm.trans
+  exact (congrArg (fun y : GKModule.V (Y) ↦ (ev) y u) he).symm.trans
     (h₁.trans (h₂.trans h₃))
 
 
@@ -169,7 +169,7 @@ theorem regularCompletionTensorDualEquiv_symm_regularMap_tmul
     (Θ).symm ((regX) x ⊗ₜ[ℂ] φ) = (regY) (x ⊗ₜ[ℂ] φ) := by
   let _ := cr
   let _ := X.coaction
-  let _ := PairModule.coaction (Y)
+  let _ := GKModule.coaction (Y)
   let _ := T.coaction
   apply (dY).injective
   apply Hom.ext
@@ -188,24 +188,23 @@ theorem regularCompletionTensorDualEquiv_symm_regularMap_tmul
       pairAction_compact_apply D hD hfin hP X _ x
     have hy : ((regY) (x ⊗ₜ[ℂ] φ)).val
         (compactInclusion D hD hfin P hP ((E) a)) =
-        CompactHecke.comoduleAction (PairModule.V (Y))
+        CompactHecke.comoduleAction (GKModule.V (Y))
           ((E) a : WithConv (C →ₗ[ℂ] ℂ)) (x ⊗ₜ[ℂ] φ) :=
       pairAction_compact_apply D hD hfin hP (Y) _ (x ⊗ₜ[ℂ] φ)
     have ht := finiteDual_tensorAction_eval (c := T.coaction) (e := X.coaction) (hC := hC)
       ((E) a : WithConv (C →ₗ[ℂ] ℂ)) x φ u
     have hcoef := regularDensity_multiplyCoefficient D hD hfin i₀ h₀ a
       (matrixCoefficient (C := C) φ u)
-    have ht' : (ev) (CompactHecke.comoduleAction (PairModule.V (Y))
+    have ht' : (ev) (CompactHecke.comoduleAction (GKModule.V (Y))
         ((E) a : WithConv (C →ₗ[ℂ] ℂ)) (x ⊗ₜ[ℂ] φ)) u =
         CompactHecke.comoduleAction X.V
           ((E) (a * matrixCoefficient (C := C) φ u) : WithConv (C →ₗ[ℂ] ℂ)) x :=
       ht.trans (congrArg (fun f ↦ CompactHecke.comoduleAction X.V f x) hcoef)
     exact h₁.trans (hc.trans (ht'.symm.trans
-      (congrArg (fun v : PairModule.V (Y) ↦ (ev) v u) hy.symm)))
+      (congrArg (fun v : GKModule.V (Y) ↦ (ev) v u) hy.symm)))
   exact (regularCompletionCoordinateHomEquiv_apply D hD hfin i₀ h₀ hP hC (Y)
     ((Θ).symm ((regX) x ⊗ₜ[ℂ] φ)) a).trans
     (hv.trans (regularCompletionCoordinateHomEquiv_apply D hD hfin i₀ h₀ hP hC (Y)
       ((regY) (x ⊗ₜ[ℂ] φ)) a).symm)
 
 end ClassicalFPP.PairHecke
-

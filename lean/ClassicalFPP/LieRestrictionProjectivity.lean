@@ -19,7 +19,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp H.incl.toLinearMap)
@@ -49,7 +49,7 @@ private theorem representationSmulComm {S V : Type*} [Ring S] [Algebra ℂ S]
   let _ := Module.compHom V ρ.toRingHom
   exact ⟨fun c r v ↦ ((ρ r).map_smul c v).symm⟩
 
-variable (V : PairModule.{u} P)
+variable (V : GKModule.{u} P)
 local notation "T" => U ⊗[ℂ] V.V
 private abbrev freeTensorCoaction : TauCeti.Comodule ℂ B T :=
   letI := CU
@@ -92,11 +92,11 @@ set_option maxHeartbeats 1450000 in
 private theorem exists_averaged_tensorLift
     (hB : AlgebraicPointsSeparate B) (l : WithConv (B →ₗ[ℂ] ℂ))
     (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-    {X Z : PairModule.{u} Q} (p : X ⟶ Z) (hp : Function.Surjective (PairModule.linearMap p))
+    {X Z : GKModule.{u} Q} (p : X ⟶ Z) (hp : Function.Surjective (GKModule.linearMap p))
     (F : T →ₗ[ℂ] Z.V)
     (hcol : (F.rTensor B).comp (CT).coact = Z.coact.comp F)
     (hF : ∀ (x : H) (w : T), F (leftTensorAction H P V x w) = Z.action x (F w)) :
-    ∃ G : T →ₗ[ℂ] X.V, (PairModule.linearMap p).comp G = F ∧
+    ∃ G : T →ₗ[ℂ] X.V, (GKModule.linearMap p).comp G = F ∧
       (G.rTensor B).comp (CT).coact = X.coact.comp G ∧
       ∀ (x : H) (w : T), G (leftTensorAction H P V x w) = X.action x (G w) := by
   let _ : Module R U := Module.compHom U (inc).toRingHom
@@ -114,13 +114,13 @@ private theorem exists_averaged_tensorLift
   let _ := representationSmulComm ρX
   let _ := representationSmulComm ρZ
   let π : X.V →ₗ[R] Z.V :=
-    { toFun := PairModule.linearMap p
-      map_add' := (PairModule.linearMap p).map_add
+    { toFun := GKModule.linearMap p
+      map_add' := (GKModule.linearMap p).map_add
       map_smul' := fun r v ↦ TauCeti.UniversalEnvelopingAlgebra.map_smul_of_map_ι_smul
-        (PairModule.linearMap p) (fun x y ↦ by
-          change PairModule.linearMap p (ρX (ι x) y) = ρZ (ι x) (PairModule.linearMap p y)
+        (GKModule.linearMap p) (fun x y ↦ by
+          change GKModule.linearMap p (ρX (ι x) y) = ρZ (ι x) (GKModule.linearMap p y)
           rw [UniversalEnvelopingAlgebra.lift_ι_apply, UniversalEnvelopingAlgebra.lift_ι_apply]
-          exact (PairModule.morphism_intertwines p).1 x y) r v }
+          exact (GKModule.morphism_intertwines p).1 x y) r v }
   have hF' (r : R) (u : U) (v : V.V) : F ((r • u) ⊗ₜ[ℂ] v) = r • F (u ⊗ₜ[ℂ] v) := by
     apply TauCeti.UniversalEnvelopingAlgebra.map_smul_of_map_ι_smul
       (F.comp ((TensorProduct.mk ℂ U V.V).flip v)) (fun x u ↦ ?_) r u
@@ -140,7 +140,7 @@ private theorem exists_averaged_tensorLift
   refine ⟨CompactHecke.averageLinearMap (CT) X.coaction l G, ?_,
     CompactHecke.averageLinearMap_colinear (CT) X.coaction hB l hl G, ?_⟩
   · exact CompactHecke.averageLinearMap_lift (CT) X.coaction Z.coaction hB l h₁
-      (PairModule.linearMap p) F (PairModule.morphism_intertwines p).2.symm hcol G hG
+      (GKModule.linearMap p) F (GKModule.morphism_intertwines p).2.symm hcol G hG
   · exact CompactHecke.averageLinearMap_intertwines (CT) X.coaction Q.adjoint
       (leftTensorAction H P V) X.action.toLinearMap
       (fun p ↦ leftTensorAction_point H P Q hP hi V p.ofConv)
@@ -149,7 +149,7 @@ private theorem exists_averaged_tensorLift
 variable (hder : letI := P.adjoint
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
-  (J : LieSubalgebra ℂ g) (PJ : AlgebraicPair B J)
+  (J : LieSubalgebra ℂ g) (PJ : PairCoordinates B J)
   (hJi : (J.incl.toLinearMap.rTensor B).comp PJ.adjoint.coact =
     P.adjoint.coact.comp J.incl.toLinearMap)
   (hJinc : J.incl.comp PJ.inclusion = P.inclusion)
@@ -157,7 +157,7 @@ variable (hder : letI := P.adjoint
   (hB : AlgebraicPointsSeparate B) (l : WithConv (B →ₗ[ℂ] ℂ))
   (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
 
-local notation "Res" => PairModule.restrictLieFunctor H.incl hinc hi
+local notation "Res" => GKModule.restrictLieFunctor H.incl hinc hi
 local notation "Coind" => lieCoinductionFunctor H P Q hP hi hinc
 local notation "Adj" => lieCoinductionAdjunction H P Q hP hi hinc
 
@@ -169,9 +169,9 @@ theorem lieCoinduction_preservesEpimorphisms : (Coind).PreservesEpimorphisms := 
   constructor
   intro X Z p hp
   let _ := hp
-  apply PairModule.epi_of_surjective
+  apply GKModule.epi_of_surjective
   let Y := (Coind).obj Z
-  let YJ := (PairModule.restrictLieFunctor J.incl hJinc hJi).obj Y
+  let YJ := (GKModule.restrictLieFunctor J.incl hJinc hJi).obj Y
   let I := RationalInduction.pairModule J P PJ YJ hP hJi hJinc hder
   obtain ⟨b, hb⟩ := RationalInduction.exists_pairInducedLift J P PJ YJ hP hJi hJinc hder
     Y LinearMap.id (fun _ _ ↦ rfl) (by
@@ -193,15 +193,15 @@ theorem lieCoinduction_preservesEpimorphisms : (Coind).PreservesEpimorphisms := 
   have hq_surj : Function.Surjective q := N.mkQ_surjective
   have hq (x : g) (w : U ⊗[ℂ] Y.V) : q (ι x • w) = I.action x (q w) :=
     N.mkQ.map_smul (ι x) w
-  let fRat : Hom ℂ B I.V Z.V := ⟨PairModule.linearMap f, (PairModule.morphism_intertwines f).2.symm⟩
+  let fRat : Hom ℂ B I.V Z.V := ⟨GKModule.linearMap f, (GKModule.morphism_intertwines f).2.symm⟩
   let F := (fRat.comp q).toLinearMap
   have hF (x : H) (w : U ⊗[ℂ] Y.V) :
       F (leftTensorAction H P Y x w) = Z.action x (F w) := by
-    change PairModule.linearMap f (q (ι (x : g) • w)) = Z.action x (PairModule.linearMap f (q w))
+    change GKModule.linearMap f (q (ι (x : g) • w)) = Z.action x (GKModule.linearMap f (q w))
     rw [hq]
-    exact (PairModule.morphism_intertwines f).1 x (q w)
+    exact (GKModule.morphism_intertwines f).1 x (q w)
   obtain ⟨G, hG, hGcol, hGLie⟩ := exists_averaged_tensorLift H P Q hP hi Y hB l hl h₁ p
-    (PairModule.surjective_of_epi p) F (fRat.comp q).map_coact hF
+    (GKModule.surjective_of_epi p) F (fRat.comp q).map_coact hF
   have hN : N.restrictScalars ℂ ≤ LinearMap.ker G := by
     apply RationalInduction.relations_le_ker_of_balanced
     intro u x v
@@ -221,7 +221,7 @@ theorem lieCoinduction_preservesEpimorphisms : (Coind).PreservesEpimorphisms := 
     exact RationalInduction.balances_tangent_of_colinear (P := P) (Q := Q) hP hder Y X G hGcol hleft D u v
   let L : I.V →ₗ[ℂ] X.V := (N.restrictScalars ℂ).liftQ G hN
   have hL (w : U ⊗[ℂ] Y.V) : L (q w) = G w := rfl
-  let k : (Res).obj I ⟶ X := PairModule.ofMap L (by
+  let k : (Res).obj I ⟶ X := GKModule.ofMap L (by
     constructor
     · intro x v
       obtain ⟨w, rfl⟩ := hq_surj v
@@ -238,11 +238,11 @@ theorem lieCoinduction_preservesEpimorphisms : (Coind).PreservesEpimorphisms := 
       rw [← LinearMap.rTensor_comp_apply, show L.comp q.toLinearMap = G from LinearMap.ext hL]
       exact (LinearMap.congr_fun hGcol w).symm)
   have hk : k ≫ p = f := by
-    apply PairModule.hom_ext
+    apply GKModule.hom_ext
     apply LinearMap.ext
     intro v
     obtain ⟨w, rfl⟩ := hq_surj v
-    change PairModule.linearMap p (L (q w)) = F w
+    change GKModule.linearMap p (L (q w)) = F w
     rw [hL]
     exact LinearMap.congr_fun hG w
   let a := (Adj).homEquiv I X k
@@ -253,8 +253,8 @@ theorem lieCoinduction_preservesEpimorphisms : (Coind).PreservesEpimorphisms := 
     rw [Equiv.symm_apply_apply, hk]
   intro v
   let gen := compactLieInducedGenerator J YJ.action v
-  refine ⟨PairModule.linearMap a gen, ?_⟩
-  exact (LinearMap.congr_fun (congrArg PairModule.linearMap ha) gen).trans (hb v)
+  refine ⟨GKModule.linearMap a gen, ?_⟩
+  exact (LinearMap.congr_fun (congrArg GKModule.linearMap ha) gen).trans (hb v)
 
 include hP hder hJi hJinc hJfull hB hl h₁ in
 /-- Lie restriction at fixed compact group preserves projective objects. -/

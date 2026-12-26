@@ -7,7 +7,7 @@ import Mathlib.CategoryTheory.Adjunction.Additive
 noncomputable section
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule
+open ClassicalFPP.GKModule
 open scoped TensorProduct
 
 namespace ClassicalFPP.RationalInduction
@@ -15,7 +15,7 @@ namespace ClassicalFPP.RationalInduction
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp H.incl.toLinearMap)
@@ -52,7 +52,7 @@ private def coinvariantShapiroComparison :
     (C₀) ⋙ 𝟭 (ModuleCat.{u} ℂ) ≅ (Ind) ⋙ (C₁) :=
   Functor.rightUnitor (C₀) ≪≫ (lieInductionCoinvariantIso H P Q hP hi hinc hder).symm
 
-variable [EnoughProjectives (PairModule.{u} Q)] [EnoughProjectives (PairModule.{u} P)]
+variable [EnoughProjectives (GKModule.{u} Q)] [EnoughProjectives (GKModule.{u} P)]
 
 set_option maxHeartbeats 400000 in
 /-- The relative Shapiro comparison for simultaneous Lie and compact coinvariants.
@@ -68,7 +68,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The Shapiro comparison is computed by applying the ordinary coinvariant
 comparison to any projective resolution of the inducing coefficient. -/
 theorem lieInductionDerivedCoinvariantIso_hom_app_resolution
-    (Z : PairModule.{u} Q) (J : ProjectiveResolution Z) (n : ℕ) :
+    (Z : GKModule.{u} Q) (J : ProjectiveResolution Z) (n : ℕ) :
     (lieInductionDerivedCoinvariantIso H P Q hP hi hinc hder n).hom.app Z =
       (LeftDerived.projectionIsoObj (C₀) (𝟭 (ModuleCat.{u} ℂ)) (Ind)
         (coinvariantShapiroComparison H P Q hP hi hinc hder) n J).hom := by

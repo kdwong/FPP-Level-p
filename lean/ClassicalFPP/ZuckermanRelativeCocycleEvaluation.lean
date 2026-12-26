@@ -3,7 +3,7 @@ import ClassicalFPP.ZuckermanHomExtComparison
 
 noncomputable section
 
-open CategoryTheory ClassicalFPP.RationalComodule ClassicalFPP.PairModule
+open CategoryTheory ClassicalFPP.RationalComodule ClassicalFPP.GKModule
 open Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -16,7 +16,7 @@ universe u
 
 variable {A B g : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -25,10 +25,10 @@ variable {A B g : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlg
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       TauCeti.Comodule.coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
   (hQ : Function.Surjective Q.inclusion) (hred : IsLinearlyReductive.{u} B)
-  {P' : AlgebraicPair A g} (r : AlgebraicPair.CompactRestriction P' P)
+  {P' : PairCoordinates A g} (r : PairCoordinates.CompactRestriction P' P)
   (hP' : EnvelopingCoaction.PreservesBracket P'.adjoint)
   (hfull : Function.Surjective P'.inclusion) (hAred : IsLinearlyReductive.{u} A)
-  (T : PairModule.{u} P') [FiniteDimensional ℂ T.V] (V : PairModule.{u} P)
+  (T : GKModule.{u} P') [FiniteDimensional ℂ T.V] (V : GKModule.{u} P)
   (I : CategoryTheory.InjectiveResolution V) (n : ℕ)
 
 local notation "Tr" => Functor.obj (restrictCompactFunctor r) T
@@ -52,10 +52,10 @@ set_option backward.isDefEq.respectTransparency false in
 standard projective representative of the prescribed adjunction-counit Ext class. -/
 theorem exists_zuckermanCompactHomIsoRelativeCohomology_cocycles
     (f : T ⟶ ((RΓ) n).obj V) :
-    letI : EnoughInjectives (PairModule.{u} P) := enoughInjectives hP
-    letI : HasExt.{u} (PairModule.{u} P) :=
-      @hasExt_of_enoughInjectives (PairModule.{u} P) _ _
-        (inferInstanceAs (LocallySmall.{u} (PairModule.{u} P))) _
+    letI : EnoughInjectives (GKModule.{u} P) := enoughInjectives hP
+    letI : HasExt.{u} (GKModule.{u} P) :=
+      @hasExt_of_enoughInjectives (GKModule.{u} P) _ _
+        (inferInstanceAs (LocallySmall.{u} (GKModule.{u} P))) _
     ∀ (β : T ⟶ (K).cycles n),
       β ≫ (K).homologyπ n = f ≫ (I.isoRightDerivedObj (Γ) n).hom →
       ∃ (α : (N).cycles n) (θ : (M).cycles n) (γ : (L).cycles n),
@@ -68,12 +68,12 @@ theorem exists_zuckermanCompactHomIsoRelativeCohomology_cocycles
         ∀ (v : Fin n → g) (t : (Tr).V),
           tensorDualEval hB (Tr) V (((L).iCycles n γ).val v) t =
             linearMap ((M).iCycles n θ)
-              (compactLieInducedGenerator H (relativeExteriorPairModule H P Q hP hi hB hinc hder n).action
+              (compactLieInducedGenerator H (relativeExteriorGKModule H P Q hP hi hB hinc hder n).action
                 (exteriorPower.ιMulti ℂ n (fun i ↦ H.toSubmodule.mkQ (v i))) ⊗ₜ[ℂ] t) := by
-  letI : EnoughInjectives (PairModule.{u} P) := enoughInjectives hP
-  letI : HasExt.{u} (PairModule.{u} P) :=
-    @hasExt_of_enoughInjectives (PairModule.{u} P) _ _
-      (inferInstanceAs (LocallySmall.{u} (PairModule.{u} P))) _
+  letI : EnoughInjectives (GKModule.{u} P) := enoughInjectives hP
+  letI : HasExt.{u} (GKModule.{u} P) :=
+    @hasExt_of_enoughInjectives (GKModule.{u} P) _ _
+      (inferInstanceAs (LocallySmall.{u} (GKModule.{u} P))) _
   intro β hβ
   obtain ⟨α, θ, hθ, hα, hc⟩ := exists_zuckermanCompactHomIsoProjective_cocycles
     r hP' hP hfull hAred T V I (J) n f β hβ

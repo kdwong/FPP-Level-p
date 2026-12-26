@@ -77,8 +77,8 @@ theorem endNativeBlockCoordinate_eq_of_zeroExtensions
 
 theorem pointMorphism_apply_eq_linearMap
     {A g : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    {P : AlgebraicPair A g} {X Y : PairModule.{0} P} (T : X ⟶ Y) (z : X.V) :
-    restrictMorphismToAllPoints T z = PairModule.linearMap T z :=
+    {P : PairCoordinates A g} {X Y : GKModule.{0} P} (T : X ⟶ Y) (z : X.V) :
+    restrictMorphismToAllPoints T z = GKModule.linearMap T z :=
   rfl
 
 private theorem endRestriction_irreducible_of_section

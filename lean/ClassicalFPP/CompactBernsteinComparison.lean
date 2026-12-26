@@ -30,29 +30,29 @@ local notation "Coord" => ℂ ⊗[ℝ] A₀
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 
 private abbrev restrictAmbient :=
-  PairModule.restrictLieFunctor P.k.incl (P.compactLiePair_inclusion hC) (P.compactLiePair_adjoint hC)
+  GKModule.restrictLieFunctor P.k.incl (P.compactLiePair_inclusion hC) (P.compactLiePair_adjoint hC)
 
 private abbrev restrictCoefficient :=
-  PairModule.restrictLieFunctor P.k.incl (Q.compactLieAtLeviGroup_inclusion hC) (Q.compactLieAtLeviGroup_adjoint hC)
+  GKModule.restrictLieFunctor P.k.incl (Q.compactLieAtLeviGroup_inclusion hC) (Q.compactLieAtLeviGroup_adjoint hC)
 
 set_option maxHeartbeats 1000000 in
 /-- The derived Bernstein functors for a parabolic commute with compact Lie restriction. -/
 def bernsteinDerived_compactLieIso (n : ℕ) :
-    letI : EnoughProjectives (PairModule.{u} Q.ambientPair) :=
+    letI : EnoughProjectives (GKModule.{u} Q.ambientPair) :=
       PairHecke.enoughProjectives S hS hSfin Q.ambient_preservesBracket
-    letI : EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+    letI : EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
       PairHecke.enoughProjectives S hS hSfin (Q.compactLieAtLeviGroup_preservesBracket hC)
     bernsteinDerived D hD hDfin S hS hSfin Q.compactPairRestriction
       P.preservesBracket Q.ambient_preservesBracket n ⋙ restrictAmbient (P := P) hC ≅
     restrictCoefficient Q hC ⋙ bernsteinDerived D hD hDfin S hS hSfin
       (Q.compactLiePairRestriction hC) (P.compactLiePair_preservesBracket hC)
       (Q.compactLieAtLeviGroup_preservesBracket hC) n := by
-  letI : EnoughProjectives (PairModule.{u} Q.ambientPair) :=
+  letI : EnoughProjectives (GKModule.{u} Q.ambientPair) :=
     PairHecke.enoughProjectives S hS hSfin Q.ambient_preservesBracket
-  letI : EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+  letI : EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
     PairHecke.enoughProjectives S hS hSfin (Q.compactLieAtLeviGroup_preservesBracket hC)
   letI : (restrictAmbient (P := P) hC).PreservesHomology :=
-    RationalInduction.restrictLie_preservesHomology P.k P.algebraicPair (P.compactLiePair hC)
+    RationalInduction.restrictLie_preservesHomology P.k P.pairCoordinates (P.compactLiePair hC)
       P.preservesBracket (P.compactLiePair_adjoint hC) (P.compactLiePair_inclusion hC) P.adjoint_differential
   letI : (restrictCoefficient Q hC).PreservesHomology :=
     RationalInduction.restrictLie_preservesHomology P.k Q.ambientPair (Q.compactLieAtLeviGroup hC)
@@ -65,15 +65,15 @@ def bernsteinDerived_compactLieIso (n : ℕ) :
     (Q.compactLieAtLeviGroup_preservesBracket hC)
     (P.compactLiePair_adjoint hC) (Q.compactLieAtLeviGroup_adjoint hC)
     (P.compactLiePair_inclusion hC) (Q.compactLieAtLeviGroup_inclusion hC) hC P.adjoint_differential
-    (P.algebraicPair.inclusion_conjugateTangent P.preservesBracket P.adjoint_differential
+    (P.pairCoordinates.inclusion_conjugateTangent P.preservesBracket P.adjoint_differential
       (LieAlgebra.center_eq_bot (R := ℂ) (L := 𝔤)))
     Q.compactPairRestriction Q.ambient_preservesBracket rfl n
 
 set_option maxHeartbeats 650000 in
 /-- The compact Lie restriction of normalized left cohomological induction
 is derived Bernstein induction for the compact Lie algebra. -/
-def leftCohomologicalInduction_compactLieIso (n : ℕ) (Z : PairModule.{u} Q.leviPair) :
-    letI : EnoughProjectives (PairModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+def leftCohomologicalInduction_compactLieIso (n : ℕ) (Z : GKModule.{u} Q.leviPair) :
+    letI : EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
       PairHecke.enoughProjectives S hS hSfin (Q.compactLieAtLeviGroup_preservesBracket hC)
     (restrictAmbient (P := P) hC).obj (Q.leftCohomologicalInduction D hD hDfin S hS hSfin n Z) ≅
       (bernsteinDerived D hD hDfin S hS hSfin (Q.compactLiePairRestriction hC)
@@ -82,5 +82,3 @@ def leftCohomologicalInduction_compactLieIso (n : ℕ) (Z : PairModule.{u} Q.lev
   (Q.bernsteinDerived_compactLieIso D hD hDfin S hS hSfin hC hB l hl h₁ n).app _
 
 end ClassicalFPP.ProperThetaStableParabolic
-
-

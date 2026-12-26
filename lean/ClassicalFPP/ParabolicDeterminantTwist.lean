@@ -149,7 +149,7 @@ theorem leviDeterminantTwist_apply (σ : Q.l →ₗ⁅ℂ⁆ Module.End ℂ V) (
   ring
 
 theorem IsNormalizedInflation.exists_intertwines_leviDeterminantTwist
-    {Z : PairModule.{v} Q.leviPair} {Zsharp : PairModule.{v} Q.parabolicPair}
+    {Z : GKModule.{v} Q.leviPair} {Zsharp : GKModule.{v} Q.parabolicPair}
     (h : Q.IsNormalizedInflation Z Zsharp) :
     ∃ e : Z.V ≃ₗ[ℂ] Zsharp.V, ∀ Y v,
       Zsharp.action Y (e v) = e (Q.leviDeterminantTwist Z.action (Q.projection Y) v) := by

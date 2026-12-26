@@ -22,13 +22,13 @@ variable {A B C g h l : Type u}
     [CommRing C] [HopfAlgebra ℂ C]
     [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
     [LieRing l] [LieAlgebra ℂ l]
-    {P : AlgebraicPair A g} {Q₀ : AlgebraicPair C g} {Q : AlgebraicPair C h}
-    {L : AlgebraicPair B l}
+    {P : PairCoordinates A g} {Q₀ : PairCoordinates C g} {Q : PairCoordinates C h}
+    {L : PairCoordinates B l}
     (N : NormalizedData P L) (M : NormalizedData Q L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
     (χ : PairCharacter N.parabolicData.parabolicPair)
-    (ξ : PairCharacter M.parabolicData.parabolicPair) (Z : PairModule.{u} L)
+    (ξ : PairCharacter M.parabolicData.parabolicPair) (Z : GKModule.{u} L)
 
 local notation "S" => (N.parameterFunctor χ hP).obj Z
 local notation "T" => (M.parameterFunctor ξ hQ).obj Z
@@ -40,7 +40,7 @@ local notation "ε₁" => M.parameterEvaluation hQ ξ Z
 /-- Evaluating the normalized restriction on compact algebraic points
 retains the inducing evaluation and the twisted Lie action. -/
 theorem exists_parameterEvaluation_restriction_pointMap
-    (r : AlgebraicPair.CompactRestriction P Q₀) (j : h →ₗ⁅ℂ⁆ g)
+    (r : PairCoordinates.CompactRestriction P Q₀) (j : h →ₗ⁅ℂ⁆ g)
     (hj : j.comp Q.inclusion = Q₀.inclusion)
     (hja : (j.toLinearMap.rTensor C).comp Q.adjoint.coact =
       Q₀.adjoint.coact.comp j.toLinearMap)
@@ -59,7 +59,7 @@ theorem exists_parameterEvaluation_restriction_pointMap
       (ε₁).comp F.toLinearMap = (ε) ∧
       ∀ (X : h) (v : (S).V), F ((S).action (j X) v + ψ.differential X • v) =
         (T).action X (F v) := by
-  let S₀ := (PairModule.restrictLieFunctor j hj hja).obj (PairModule.restrictCompact r (S))
+  let S₀ := (GKModule.restrictLieFunctor j hj hja).obj (GKModule.restrictCompact r (S))
   let S₁ := pairCharacterTwist ψ S₀
   obtain ⟨F, ⟨hF, hE⟩, _⟩ := N.existsUnique_parameterEvaluation_restriction M hP hQ χ ξ Z
     r j hj hja a hinc hproj hcoord ψ hψ hχ hξ hdiff

@@ -23,7 +23,7 @@ variable {A₀ B g₀ V : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
   {P : CartanPair A₀ g₀} {D : CompactWeightData P}
   {Q : ProperThetaStableParabolic P B} {C : BottomLayerCartan D Q}
-  {X : HCModule P V} (I : BottomLayerInput C X) (h23 : Theorem23Statement P)
+  {X : HarishChandraAction P V} (I : BottomLayerInput C X) (h23 : Theorem23Statement P)
 
 local notation "Z" => I.selectedLevi h23
 
@@ -65,7 +65,7 @@ private local instance (m : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symple
 
 variable {n : ℕ} (μ : Fin (n + 1) → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
   {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair (n + 1)) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
   (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1))) (hX : X.IsIrreducible)
   (hlowδ : (originalNativeCompactWeightData (n + 1)).IsLowest X.compactAction δ)
   (hδ : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ

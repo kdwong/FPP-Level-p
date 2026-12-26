@@ -6,7 +6,7 @@ noncomputable section
 
 open CategoryTheory Opposite TauCeti.Comodule Langlands.RealCoveringGroups
 open scoped TensorProduct
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule ClassicalFPP.RationalInduction
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.RationalInduction
 
 namespace ClassicalFPP.ProperThetaStableParabolic
 
@@ -33,7 +33,7 @@ theorem compactOppositeParabolicPair_preservesBracket :
     (Q.compactOppositeParabolicPair_adjoint hC hB)
 
 /-- The normalized Levi coefficient restricted to the compact opposite parabolic. -/
-abbrev compactOppositeLeviCoefficient (Z : PairModule.{u} Q.leviPair) : PairModule.{u} (O) :=
+abbrev compactOppositeLeviCoefficient (Z : GKModule.{u} Q.leviPair) : GKModule.{u} (O) :=
   (restrictLieFunctor (compactIntersectionIncl (P := P) Q.oppositeParabolic)
     (Q.compactOppositeParabolicPair_intoOpposite_inclusion hC hB)
     (Q.compactOppositeParabolicPair_intoOpposite_adjoint hC hB)).obj
@@ -51,7 +51,7 @@ local notation "eM" => PairHecke.enoughProjectives S hS hSfin (Q.compactLieAtLev
 
 local notation "eO" => PairHecke.enoughProjectives S hS hSfin (Q.compactOppositeParabolicPair_preservesBracket hC hB)
 
-variable (T : PairModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+variable (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
 
 local instance : FiniteDimensional ℂ (restrictCompact (P := P.compactLiePair hC) (Q := Q.compactLieAtLeviGroup hC) (r) T).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
@@ -63,7 +63,7 @@ local notation "DB" => PairHecke.bernsteinDerived D hD hDfin S hS hSfin (r)
   (P.compactLiePair_preservesBracket hC) (Q.compactLieAtLeviGroup_preservesBracket hC)
 
 /-- The coefficient whose derived coinvariants compute the compact bottom-layer multiplicity. -/
-abbrev compactOppositeMultiplicityCoefficient (Z : PairModule.{u} Q.leviPair) : PairModule.{u} (O) :=
+abbrev compactOppositeMultiplicityCoefficient (Z : GKModule.{u} Q.leviPair) : GKModule.{u} (O) :=
   tensorProduct (Q.compactOppositeLeviCoefficient hC hB Z) ((ResO).obj (Tᵛ)) hB
 
 set_option maxHeartbeats 1500000 in
@@ -71,7 +71,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Compact multiplicities of the actual compact opposite induction are computed
 by derived coinvariants of its normalized coefficient on the compact opposite parabolic. -/
 def compactOppositeInduced_compactHomIsoDerivedCoinvariant
-    (Z : PairModule.{u} Q.leviPair) (n : ℕ) :
+    (Z : GKModule.{u} Q.leviPair) (n : ℕ) :
     letI := eM; letI := eO
     ModuleCat.of ℂ (T ⟶ ((DB) n).obj (Q.compactOppositeInducedPair hC Z hB)) ≅
       ((coinvariantFunctor (O)).leftDerived n).obj
@@ -91,9 +91,9 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The same computation applies to the actual compact submodule defining
 the bottom-layer map, using its verified opposite-parabolic realization. -/
 def compactBottomLayer_compactHomIsoDerivedCoinvariant
-    (Z : PairModule.{u} Q.leviPair) (n : ℕ) :
+    (Z : GKModule.{u} Q.leviPair) (n : ℕ) :
     letI := eM; letI := eO
-    ModuleCat.of ℂ (T ⟶ ((DB) n).obj (Q.oppositeInducedCompactSubmodule hC Z).asPairModule) ≅
+    ModuleCat.of ℂ (T ⟶ ((DB) n).obj (Q.oppositeInducedCompactSubmodule hC Z).asGKModule) ≅
       ((coinvariantFunctor (O)).leftDerived n).obj
         (Q.compactOppositeMultiplicityCoefficient hC hB T Z) := by
   letI := eM

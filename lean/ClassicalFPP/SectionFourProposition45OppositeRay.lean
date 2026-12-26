@@ -254,7 +254,7 @@ theorem exists_centralOrdinaryFrameCompactEquiv (a : Fin r → ℝ)
 split frame of the discrete-plane datum. -/
 theorem centralOrdinaryFramePoint_adjoint (X : g) :
     centralRealSplitCoordinates s hs
-      (atPoint (centralOrdinaryFramePoint hs).ofConv (P).algebraicPair.adjoint X) = e X := by
+      (atPoint (centralOrdinaryFramePoint hs).ofConv (P).pairCoordinates.adjoint X) = e X := by
   apply Subtype.ext
   rw [centralRealSplitCoordinates_matrix]
   change _ * (e (atPoint (centralOrdinaryFramePoint hs).ofConv (compactOriginalAdjoint r) X)).val * _ = _
@@ -307,7 +307,7 @@ def centralOrdinaryFrameParabolicEquiv (a : Fin r → ℝ) :
 theorem centralOrdinaryFrameParabolicEquiv_val (a : Fin r → ℝ)
     (X : lemma47OriginalSplitParabolicLie r a) :
     (centralOrdinaryFrameParabolicEquiv hs a X).val =
-      atPoint (centralOrdinaryFramePoint hs).ofConv (P).algebraicPair.adjoint X.val := by
+      atPoint (centralOrdinaryFramePoint hs).ofConv (P).pairCoordinates.adjoint X.val := by
   apply (centralRealSplitCoordinates s hs).injective
   exact ((centralRealSplitCoordinates s hs).apply_symm_apply (e X.val)).trans
     (centralOrdinaryFramePoint_adjoint hs X.val).symm
@@ -318,11 +318,11 @@ end Frame
 private def oppositeInductionIso
     {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+    {P : PairCoordinates A g} {L : PairCoordinates B l}
     {N N' : OrdinaryInduction.NormalizedData P L}
     {hP : EnvelopingCoaction.PreservesBracket P.adjoint}
     {χ : PairCharacter N.parabolicData.parabolicPair}
-    {χ' : PairCharacter N'.parabolicData.parabolicPair} {Z : PairModule.{0} L}
+    {χ' : PairCharacter N'.parabolicData.parabolicPair} {Z : GKModule.{0} L}
     {k : WithConv (A →ₐ[ℂ] ℂ)} (h : OppositeInductionComparison N N' hP χ χ' Z k) :
     (N.parameterFunctor χ hP).obj Z ≅ (N'.parameterFunctor χ' hP).obj Z :=
   Classical.choose h
@@ -341,7 +341,7 @@ local notation "P" => originalSymplecticCartanPair r
 variable (J : OrdinaryInduction.SRV.InductionGeometry
     (centralOriginalCartanGeometry s hs hp η hη hlen hform)
     (ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs)
-    (ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs η)) (Z : PairModule.{0} J.leviPair)
+    (ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs η)) (Z : GKModule.{0} J.leviPair)
 
 private theorem centralSignOrdinaryGrading_theta :
     complexificationLieEquiv (P).theta J.ordinaryGrading.val = -J.ordinaryGrading.val := by
@@ -418,7 +418,7 @@ theorem centralSignOppositeProjection_exists
 /-- The genuine opposite-parabolic module with coefficient and parameter
 obtained by Cartan transport from the negative ordinary parameter. -/
 def centralSignOppositeParabolicRay (ν : Module.Dual ℂ (G).splitSpace) (a v : ℝ) :
-    PairModule.{0} (P).algebraicPair :=
+    GKModule.{0} (P).pairCoordinates :=
   let oppositeParameter := -(ν + (v : ℂ) • centralMovingLineDirection hs hp η hη hlen hform
     (centralSignRayLines hs hp η hη hlen hform ν a))
   ((originalOrdinaryOppositeData r N H ht hD).parameterFunctor
@@ -480,7 +480,7 @@ local notation "hD" => zeroSignOrdinaryParabolic_eq_nonnegativeAdjoint (r := r)
 
 /-- Opposite-parabolic target for the line-only ray. -/
 def zeroSignOppositeParabolicRay (S : Set.powersetCard (Fin r) j)
-    (ν : Module.Dual ℂ (Fin r → ℂ)) (a v : ℝ) : PairModule.{0} (P).algebraicPair :=
+    (ν : Module.Dual ℂ (Fin r → ℂ)) (a v : ℝ) : GKModule.{0} (P).pairCoordinates :=
   let oppositeParameter := -(ν + (v : ℂ) • zeroMovingLineDirection (zeroSignRayLines ν a))
   ((originalOrdinaryOppositeData r (N).induction H ht hD).parameterFunctor
     (originalOrdinaryOppositeParameter r (N).induction H ht hD ((N).split.character oppositeParameter))
@@ -525,16 +525,16 @@ private theorem oppositeSplitParameter_diagonal
 
 private theorem oppositeFlagComparison
     (b : Fin r → ℝ) (hb : Function.Injective (OrdinaryInduction.splitDiagonalWeights (R := ℝ) b))
-    (M : OrdinaryInduction.NormalizedData (P).algebraicPair (zeroSignCartanPair r))
+    (M : OrdinaryInduction.NormalizedData (P).pairCoordinates (zeroSignCartanPair r))
     (χ : PairCharacter M.parabolicData.parabolicPair) (hχ : (χ.value : ZeroSignCoordinateAlgebra r) = 1)
-    (Z : PairModule.{0} (zeroSignCartanPair r)) (ν : Module.Dual ℂ (Fin r → ℂ))
+    (Z : GKModule.{0} (zeroSignCartanPair r)) (ν : Module.Dual ℂ (Fin r → ℂ))
     (hF : M.parabolicData.parabolic = lemma47OriginalSplitParabolicLie r b)
     (hr : M.parabolicData.compact.coordinate = zeroSignRestriction r)
     (hπ : M.parabolicData.projection = 0) (hd : ∀ X : M.parabolicData.parabolic,
       χ.differential X = ν (fun i ↦ (symplecticComplexification X.val).val (.inl i) (.inl i))) :
     ∃ E : (M.parameterFunctor χ (P).preservesBracket).obj Z ≅ zeroSignFlagPrincipal b hb Z ν,
       ((zeroSignFlagNormalizedData b).parameterEvaluation (P).preservesBracket
-        (zeroSignFlagParameter b hb ν) Z).comp (PairModule.linearMap E.hom) =
+        (zeroSignFlagParameter b hb ν) Z).comp (GKModule.linearMap E.hom) =
           M.parameterEvaluation (P).preservesBracket χ Z :=
   zeroSignFlagPrincipal_exists_iso b hb M χ hχ Z ν hF hr hπ hd
 
@@ -564,7 +564,7 @@ theorem zeroSignOppositeParabolicRay_exists_flagIso (S : Set.powersetCard (Fin r
     ∃ E : (M.parameterFunctor χ (P).preservesBracket).obj Z ≅
         zeroSignFlagPrincipal (-x) hOpp Z oppositeParameter,
       ((zeroSignFlagNormalizedData (-x)).parameterEvaluation (P).preservesBracket
-        (zeroSignFlagParameter (-x) hOpp oppositeParameter) Z).comp (PairModule.linearMap E.hom) =
+        (zeroSignFlagParameter (-x) hOpp oppositeParameter) Z).comp (GKModule.linearMap E.hom) =
           M.parameterEvaluation (P).preservesBracket χ Z := by
   intro x hx hOpp oppositeParameter M χ Z
   have hneg : lemma47OriginalSplitElement (-x) = -lemma47OriginalSplitElement x := by

@@ -23,7 +23,7 @@ private local instance (n : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symple
 variable {n : ℕ} (μ : Fin n → ℤ) (hμ : Antitone μ)
   (hc : centralContentValue ∘ signedContent μ ≠ 0)
   {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair n) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
   (τ : CompactType (compactSymplecticCoordinateAlgebra n)) (hX : X.IsIrreducible)
   (hτ : (originalNativeCompactWeightData n).IsLowest X.compactAction τ)
   (hwt : (originalNativeCompactWeightData n).IsHighestWeight τ
@@ -43,7 +43,7 @@ local notation "D₀" => originalNativeCompactWeightData r
 variable (S : CentralContentSelectedFactors μ hμ hc
   ((centralContentBottomLayerInput n μ hμ hc X τ hX hτ hwt).selectedLevi h23))
 
-local notation "Y₀" => zeroGradeHCModule (c₂) (h₂) S.W S.W_harishChandra
+local notation "Y₀" => zeroGradeHarishChandraAction (c₂) (h₂) S.W S.W_harishChandra
 
 /-- The actual selected central factor is irreducible and has a lowest
 compact type of the prescribed central weight on the original zero axes. -/
@@ -57,10 +57,10 @@ theorem centralContentSelectedFactor_prescribed_lowest :
       centralContentValue_odd) (C) S.Y.coaction S.W.coaction (Z).inducing S.E S.E_bijective
     (Z).lowestType (Z).lowestWeight (Z).lowest
   obtain ⟨σ, _, hlow, hhighest⟩ := hmin
-  refine ⟨zeroGradeHCModule_irreducible (c₂) (h₂) S.W S.W_harishChandra S.W_irreducible,
+  refine ⟨zeroGradeHarishChandraAction_irreducible (c₂) (h₂) S.W S.W_harishChandra S.W_irreducible,
     zeroGradeCompactType (c₂) (h₂) σ, ?_, ?_⟩
   · exact Eq.mpr (congrArg (fun d ↦ (D₀).IsLowest d (zeroGradeCompactType (c₂) (h₂) σ))
-      (zeroGradeHCModule_compactAction (c₂) (h₂) S.W S.W_harishChandra)) hlow
+      (zeroGradeHarishChandraAction_compactAction (c₂) (h₂) S.W S.W_harishChandra)) hlow
   · have hw : originalNativeCompactWeightCoordinates n (Z).lowestWeight ∘ (e).symm ∘ Sum.inr =
         (fun i : Fin r ↦ (centralContentFactorWeight μ i : ℂ)) := by
       funext i

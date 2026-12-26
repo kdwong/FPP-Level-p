@@ -24,13 +24,13 @@ private local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin 
 local notation "I" => (@lemma47SplitBlockAxes R j b)
 local notation "w" => lemma47SplitAxis I e d
 local notation "L" => lemma47SplitLeviPair w
-local notation "M" => (originalSymplecticCartanPair m).algebraicPair
+local notation "M" => (originalSymplecticCartanPair m).pairCoordinates
 local notation "l" => lemma47OriginalSplitLeviLie n w
 
 /-- The Lie action on the inducing coefficient is determined by the
 residual projection and the derived projections on the discrete planes. -/
 theorem lemma47SplitInducingCoefficient_action_eq_of_derivedProjections
-    (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : PairModule M) (X Y : l)
+    (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : GKModule M) (X Y : l)
     (hplane : ∀ i : Fin R,
       lemma47SplitDerivedPlaneProjection I e d hd he (.inl i) (Equiv.refl (Fin 2)) X =
       lemma47SplitDerivedPlaneProjection I e d hd he (.inl i) (Equiv.refl (Fin 2)) Y)
@@ -62,7 +62,7 @@ theorem lemma47SplitInducingCoefficient_action_eq_of_derivedProjections
       H.action (lemma47SplitResidualOriginalLieProjection I e d hd (Equiv.refl (Fin m)) Y)
     unfold lemma47SplitResidualOriginalLieProjection
     simp only [LieHom.comp_apply, h]
-  let SameAction (D : PairModule L) : Prop := D.action X = D.action Y
+  let SameAction (D : GKModule L) : Prop := D.action X = D.action Y
   have hT : ∀ i, (T i).action X = (T i).action Y := by
     change ∀ i, SameAction (T i)
     intro i
@@ -103,7 +103,7 @@ theorem lemma47SplitInducingCoefficient_action_eq_of_derivedProjections
 fine split Levi whose matrix projections on the residual and discrete
 plane factors vanish. Its parity characters have zero Lie action. -/
 theorem lemma47SplitInducingCoefficient_action_eq_zero
-    (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : PairModule M)
+    (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : GKModule M)
     (X : l)
     (hplane : ∀ i : Fin R, lemma47SplitFibreLieHom w (d (.inl i)) X = 0)
     (hres : lemma47SplitFibreLieHom w 0 X = 0) :

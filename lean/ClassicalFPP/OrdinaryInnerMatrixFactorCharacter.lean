@@ -105,7 +105,7 @@ theorem innerCartanCharacter_matrixFactor
     (hπM : IsMatrixLowerCartanProjection m πM)
     (π : Subalgebra.center ℂ (U Q.l) →ₐ[ℂ] U G.cartan)
     (hπ : ∀ z, z.val - inc j (π z) ∈ J.innerRadicalRightIdeal)
-    (X : PairModule.{u} Q.leviPair) (η : Module.Dual ℂ G.cartan)
+    (X : GKModule.{u} Q.leviPair) (η : Module.Dual ℂ G.cartan)
     (hX : HasInfinitesimalCharacter X.action ((cartanEnvelopingEvaluation η).comp π)) :
     HasInfinitesimalCharacter
       (X.action.comp (e.toLieHom.comp (LieHom.inl ℂ (Matrix (Fin m) (Fin m) ℂ) S)))

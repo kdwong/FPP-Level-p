@@ -1,6 +1,6 @@
 import ClassicalFPP.SectionSixUnitaryRealForm
 import ClassicalFPP.SectionSixSignatureLevels
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexEnvelopingAdjoint
+import ClassicalFPP.RetainedComplexEnvelopingAdjoint
 
 /-! The full matrix Lie algebra as the actual complexification of the unitary factor. -/
 

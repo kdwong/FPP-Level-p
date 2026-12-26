@@ -20,7 +20,7 @@ variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀
 
 section Comparison
 
-variable (V : PairModule.{max g v} Q.leviPair) (M : PairModule.{max g v} Q.ambientPair)
+variable (V : GKModule.{max g v} Q.leviPair) (M : GKModule.{max g v} Q.ambientPair)
 
 local notation "I" => Q.oppositeInducedPair V
 local notation "j" => compactLieInducedGenerator Q.oppositeParabolic (V.action.comp Q.oppositeLeviProjection)
@@ -31,7 +31,7 @@ theorem rationalComparison_injective [Nontrivial V.V] (hI : (I).IsIrreducible)
     (e : M.V →ₗ[ℂ] V.V) (F : (I).V →ₗ[ℂ] M.V) (hf : (I).Intertwines M F)
     (hF : e.comp F = Q.comparisonCounit V) : Function.Injective F := by
   let _ := (I).coaction
-  let S := PairModule.stableKernel hf
+  let S := GKModule.stableKernel hf
   rcases hI.2 S.carrier S.stable with hS | hS
   · refine (LinearMap.ker_eq_bot).mp ((Submodule.eq_bot_iff _).mpr fun x hx ↦ ?_)
     have hm : x ∈ S.carrier := LinearMap.mem_ker.mp hx
@@ -52,7 +52,7 @@ set_option maxHeartbeats 450000 in
 /-- For an irreducible weakly good inducing module, the normalized comparison
 obtained from the parabolic coinduction adjunction is injective. -/
 theorem exists_injective_normalizedRationalComparison
-    (Z : PairModule.{max a g v} Q.leviPair) (hZ : Z.IsIrreducible)
+    (Z : GKModule.{max a g v} Q.leviPair) (hZ : Z.IsIrreducible)
     (lam : Module.Dual ℂ Q.C.h) (hgood : InWeaklyGoodRange (Q.shiftedPairing lam))
     (hχ : Q.HasLeviInfinitesimalCharacter Z lam) :
     let V := Q.normalizedLevi Z
@@ -62,7 +62,7 @@ theorem exists_injective_normalizedRationalComparison
       e.comp F = Q.comparisonCounit V ∧ Function.Injective F := by
   let V := Q.normalizedLevi Z
   let M := Q.normalizedCoinduced.{a, g, v} Z
-  have hM : PairModule.IsCoinduced Q.q.incl (Q.inflateParabolic V) M :=
+  have hM : GKModule.IsCoinduced Q.q.incl (Q.inflateParabolic V) M :=
     Q.normalizedCoinduced_isCoinduced.{a, g, v} Z
   obtain ⟨e, _, F, ⟨hf, hF⟩, _⟩ := Q.existsUnique_rationalComparison.{a, g, max a v} V M hM
   let : Nontrivial V.V := hZ.1

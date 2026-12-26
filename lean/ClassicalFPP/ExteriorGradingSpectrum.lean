@@ -58,6 +58,38 @@ theorem eigenspace_eq_bot_of_lt_eigenbasis_bound {c : ℝ}
   obtain ⟨i, hi⟩ := (hasEigenvalue_toLin_diagonal_iff d b).mp hA
   exact (not_lt_of_ge (hi ▸ hc i)) hz
 
+include hd in
+/-- A basis weight attained at exactly one index has a one-dimensional eigenspace. -/
+theorem eigenspace_eq_span_of_unique_eigenbasis_weight (j₀ : J)
+    (hunique : ∀ j, d j = d j₀ → j = j₀) :
+    A.eigenspace (d j₀) = ℂ ∙ b j₀ := by
+  classical
+  apply le_antisymm
+  · intro x hx
+    have hcoord (j : J) : (b.coord j).comp A = d j • b.coord j := by
+      apply b.ext
+      intro k
+      rw [LinearMap.comp_apply, hd, map_smul, LinearMap.smul_apply]
+      by_cases h : k = j
+      · subst k
+        simp [Module.Basis.coord_apply]
+      · simp [Module.Basis.coord_apply, Finsupp.single_apply, h]
+    have hz (j : J) (hj : j ≠ j₀) : b.coord j x = 0 := by
+      have hp := LinearMap.congr_fun (hcoord j) x
+      rw [LinearMap.comp_apply, mem_eigenspace_iff.mp hx, map_smul,
+        LinearMap.smul_apply] at hp
+      by_contra hn
+      exact hj (hunique j (smul_left_injective ℂ hn hp.symm))
+    refine Submodule.mem_span_singleton.mpr ⟨b.coord j₀ x, ?_⟩
+    apply b.repr.injective
+    ext j
+    by_cases hj : j = j₀
+    · subst j
+      simp [Module.Basis.coord_apply]
+    · simpa [Finsupp.single_apply, Ne.symm hj, Module.Basis.coord_apply] using (hz j hj).symm
+  · exact Submodule.span_le.mpr (Set.singleton_subset_iff.mpr
+      (mem_eigenspace_iff.mpr (hd j₀)))
+
 end Diagonal
 
 section Exterior
@@ -83,6 +115,53 @@ theorem exteriorAction_eigenbasis (n : ℕ) (S : Set.powersetCard J n) :
     simpa only [f, Set.powersetCard.ofFinEmbEquiv_apply, Set.powersetCard.val_ofFinEmb] using h
   rw [← hS, Finset.sum_map]
   rfl
+
+include hd in
+/-- The exterior tensor containing every positive basis weight is the
+unique highest real grading line when all basis weights have nonzero real part. -/
+theorem exteriorAction_eigenspace_eq_pos_span {n : ℕ} (S : Set.powersetCard J n)
+    (hzero : ∀ i, (d i).re ≠ 0)
+    (hS : S.val = Finset.univ.filter (fun i ↦ 0 < (d i).re)) :
+    (exteriorAction A n).eigenspace (∑ i ∈ S.val, d i) = ℂ ∙ b.exteriorPower n S := by
+  classical
+  let w (T : Set.powersetCard J n) : ℂ := ∑ i ∈ T.val, d i
+  apply eigenspace_eq_span_of_unique_eigenbasis_weight (exteriorAction A n) (b.exteriorPower n) w
+    (exteriorAction_eigenbasis A b d hd n) S
+  intro T he
+  let f (i : J) : ℝ := (if i ∈ S.val then (d i).re else 0) -
+    (if i ∈ T.val then (d i).re else 0)
+  have hsum : (∑ i, f i) = 0 := by
+    have hr := congrArg Complex.re he
+    change (∑ i ∈ T.val, d i).re = (∑ i ∈ S.val, d i).re at hr
+    rw [Complex.re_sum, Complex.re_sum] at hr
+    unfold f
+    rw [Finset.sum_sub_distrib]
+    simp only [← Finset.sum_filter]
+    simpa using sub_eq_zero.mpr hr.symm
+  have hn (i : J) : 0 ≤ f i := by
+    have hmem : i ∈ S.val ↔ 0 < (d i).re := by simp [hS]
+    unfold f
+    by_cases hs : i ∈ S.val
+    · rw [if_pos hs]
+      split_ifs
+      · simp
+      · exact sub_nonneg.mpr (hmem.mp hs).le
+    · rw [if_neg hs]
+      split_ifs
+      · exact sub_nonneg.mpr (le_of_not_gt (fun hi ↦ hs (hmem.mpr hi)))
+      · simp
+  apply Subtype.ext
+  ext i
+  have hz : f i = 0 := le_antisymm
+    ((Finset.single_le_sum (fun j _ ↦ hn j) (Finset.mem_univ i)).trans_eq hsum) (hn i)
+  unfold f at hz
+  by_cases ht : i ∈ T.val <;> by_cases hs : i ∈ S.val
+  · exact iff_of_true ht hs
+  · exfalso
+    exact hzero i (by simpa only [if_neg hs, if_pos ht, zero_sub, neg_eq_zero] using hz)
+  · exfalso
+    exact hzero i (by simpa only [if_pos hs, if_neg ht, sub_zero] using hz)
+  · exact iff_of_false ht hs
 
 include hd in
 /-- Every infinitesimal exterior weight is bounded below by the sum of

@@ -7,24 +7,24 @@ set_option backward.isDefEq.respectTransparency false
 open CategoryTheory Opposite WithConv
 open ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "D" => restrictedHermitianDualFunctor γ hB hP
 local notation "tr" => restrictedHermitianTranspose γ hB hP
 
 variable (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  (X : PairModule.{u} P) (R : ProjectiveResolution X)
+  (X : GKModule.{u} P) (R : ProjectiveResolution X)
 
 local notation "I" => restrictedHermitianDual_injectiveResolution γ hB hP l hl h₁ X R
 
 /-- The established cochain transpose, with its source expressed using
 the actual dual injective resolution. -/
-def hermitianResolutionTransposeCochainIso (T : PairModule.{u} P) :
+def hermitianResolutionTransposeCochainIso (T : GKModule.{u} P) :
     injectiveExtCochains (R := ℤ) (I) T ≅
       R.complex.linearYonedaObj ℤ ((D).obj (op T)) := by
   unfold injectiveExtCochains restrictedHermitianDual_injectiveResolution
@@ -33,7 +33,7 @@ def hermitianResolutionTransposeCochainIso (T : PairModule.{u} P) :
 local notation "τ" => hermitianResolutionTransposeCochainIso γ hB hP l hl h₁ X R
 
 /-- The actual resolution cochain transpose is natural in the source coefficient. -/
-theorem hermitianResolutionTransposeCochainIso_naturality {T₁ T₂ : PairModule.{u} P}
+theorem hermitianResolutionTransposeCochainIso_naturality {T₁ T₂ : GKModule.{u} P}
     (a : T₁ ⟶ T₂) :
     injectiveExtCochainPrecomp (R := ℤ) (I) a ≫ (τ T₁).hom =
       (τ T₂).hom ≫ linearYonedaObjPostcomp (R := ℤ) R.complex ((D).map a.op) := by
@@ -45,15 +45,15 @@ theorem hermitianResolutionTransposeCochainIso_naturality {T₁ T₂ : PairModul
   change tr (a ≫ f) = tr f ≫ (D).map a.op
   exact restrictedHermitianTranspose_precompose γ hB hP a f
 
-variable [HasExt.{u} (PairModule.{u} P)]
+variable [HasExt.{u} (GKModule.{u} P)]
 
 /-- The existing ordinary Ext transpose retains its exact defining formula
 under the actual resolution cochain isomorphism. -/
-theorem hermitianExtTransposeEquiv_resolution_apply (T : PairModule.{u} P) (n : ℕ)
+theorem hermitianExtTransposeEquiv_resolution_apply (T : GKModule.{u} P) (n : ℕ)
     (ξ : Abelian.Ext T ((D).obj (op X)) n) :
     hermitianExtTransposeEquiv γ hB hP l hl h₁ X T R n ξ =
       (projectiveHomologyIsoExt (R := ℤ) R ((D).obj (op T)) n).hom
         (HomologicalComplex.homologyMap (τ T).hom n
           ((injectiveHomologyIsoExt (R := ℤ) (I) T n).inv ξ)) := rfl
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

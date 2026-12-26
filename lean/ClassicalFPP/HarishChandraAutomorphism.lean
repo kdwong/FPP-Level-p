@@ -1,8 +1,9 @@
-import ClassicalFPP.HarishChandraLieEquiv
+import SharedGK.RealPoints
+import SharedGK.LiePullback
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
 import LieGroups.HomomorphismLieAlgebra
 
-/-! Pullback of a Harish-Chandra module through a smooth automorphism
+/-! Pullback of the compact differential through a smooth automorphism
 fixing the compact group pointwise. -/
 
 noncomputable section
@@ -33,16 +34,15 @@ variable {E F G K V : Type*}
 local notation "Iₘ" => 𝓘(ℝ, E)
 local notation "Iₖ" => 𝓘(ℝ, F)
 
-/-- Pullback through a smooth automorphism fixing the prescribed compact
-inclusion preserves every Harish-Chandra-module condition, including finite
-generation over the universal enveloping algebra. -/
-theorem isHarishChandraModule_comp_automorphism
+/-- Pullback through an automorphism fixing the compact factor preserves
+covariance and the differential on every finite-dimensional invariant subspace. -/
+theorem smoothCompactCompatibility_comp_automorphism
     (i : K →* G) (ρ : Representation ℂ K V)
     (σ : (ℂ ⊗[ℝ] GroupLieAlgebra Iₘ G) →ₗ⁅ℂ⁆ Module.End ℂ V)
-    (h : IsHarishChandraModule (IG := Iₘ) (IK := Iₖ) i ρ σ)
+    (h : SmoothCompactCompatibility (IG := Iₘ) (IK := Iₖ) i ρ σ)
     (θ : MulAut G) (hθ : ContMDiff Iₘ Iₘ ∞ θ)
     (hθi : ContMDiff Iₘ Iₘ ∞ θ.symm) (hfix : θ.toMonoidHom.comp i = i) :
-    IsHarishChandraModule (IG := Iₘ) (IK := Iₖ) i ρ
+    SmoothCompactCompatibility (IG := Iₘ) (IK := Iₖ) i ρ
       (σ.comp (complexificationLieEquiv
         (LieGroups.equivLieEquiv θ hθ hθi)).toLieHom) := by
   let dθ := LieGroups.homLieDifferential (I := Iₘ) (J := Iₘ) θ.toMonoidHom
@@ -50,11 +50,10 @@ theorem isHarishChandraModule_comp_automorphism
   have hcompact (X : GroupLieAlgebra Iₖ K) :
       dθ (LieGroups.homLieDifferential (I := Iₖ) (J := Iₘ) i X) =
         LieGroups.homLieDifferential (I := Iₖ) (J := Iₘ) i X := by
-    have hd := LieGroups.homLieDifferential_comp i θ.toMonoidHom h.1 hθ
+    have hd := LieGroups.homLieDifferential_comp i θ.toMonoidHom h.smooth hθ
     rw [hfix] at hd
     exact (DFunLike.congr_fun hd X).symm
-  refine ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, ?_, ?_,
-    isFinitelyGeneratedLieAction_comp_lieEquiv σ Dθ h.2.2.2.2.2.2⟩
+  refine ⟨h.smooth, h.isSmoothLocallyFinite, ?_, ?_⟩
   · intro k Z v
     induction Z using TensorProduct.induction_on with
     | zero => simp
@@ -68,11 +67,28 @@ theorem isHarishChandraModule_comp_automorphism
       change dθ (LieGroups.lieAdjoint (I := Iₘ) (i k) X) =
         LieGroups.lieAdjoint (I := Iₘ) (i k) (dθ X) at hd
       rw [hd]
-      exact h.2.2.2.2.1 k (z ⊗ₜ[ℝ] dθ X) v
+      exact h.covariance k (z ⊗ₜ[ℝ] dθ X) v
   · intro S hS hs v X
     change S.toSubmodule.subtype (finiteOrbitDerivative (I := Iₖ) hS S.toRepresentation v X) =
       σ (1 ⊗ₜ[ℝ] dθ (LieGroups.homLieDifferential (I := Iₖ) (J := Iₘ) i X)) v.val
     rw [hcompact]
-    exact h.2.2.2.2.2.1 S hS hs v X
+    exact h.differential S hS hs v X
+
+/-- Pullback along a smooth automorphism fixing the real compact group
+preserves the given algebraic compact action. -/
+theorem isHarishChandraModule_comp_automorphism
+    {i : K →* G} (A : ComplexifiedPair (IC := Iₖ) (IG := Iₘ) i)
+    (π : Representation ℂ A.K V)
+    (σ : (ℂ ⊗[ℝ] GroupLieAlgebra Iₘ G) →ₗ⁅ℂ⁆ Module.End ℂ V)
+    (h : IsHarishChandraModule A.pair π σ)
+    (θ : MulAut G) (hθ : ContMDiff Iₘ Iₘ ∞ θ)
+    (hθi : ContMDiff Iₘ Iₘ ∞ θ.symm) (hfix : θ.toMonoidHom.comp i = i) :
+    IsHarishChandraModule A.pair π
+      (σ.comp (complexificationLieEquiv
+        (LieGroups.equivLieEquiv θ hθ hθi)).toLieHom) :=
+  ⟨(A.isGKModule_iff_smoothCompatibility h.1.1).mpr
+     (smoothCompactCompatibility_comp_automorphism i _ σ
+       (A.smoothCompatibility h.1) θ hθ hθi hfix),
+   h.2.1, isFinitelyGeneratedLieAction_comp_lieEquiv σ _ h.2.2⟩
 
 end ClassicalFPP

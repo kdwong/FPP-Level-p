@@ -18,11 +18,11 @@ section ShiftData
 
 variable {A g D : Type} [CommRing A] [HopfAlgebra ℂ A]
     [LieRing g] [LieAlgebra ℂ g] [AddCommGroup D] [Module ℂ D]
-    {P : AlgebraicPair A g}
+    {P : PairCoordinates A g}
 
 /-- A local change of parameter preserves the inducing evaluation and
 intertwines the twisted Lie action and the original compact coactions. -/
-structure IntermediateShiftWitness (X Y : PairModule P) (χ : PairCharacter P)
+structure IntermediateShiftWitness (X Y : GKModule P) (χ : PairCharacter P)
     (evX : X.V →ₗ[ℂ] D) (evY : Y.V →ₗ[ℂ] D) where
   linear : X.V ≃ₗ[ℂ] Y.V
   intertwines : (pairCharacterTwist χ X).Intertwines Y linear.toLinearMap
@@ -35,11 +35,11 @@ section NormalizedShift
 
 variable {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [LieRing l] [LieAlgebra ℂ l] {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+    [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
 
 variable (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ χ' : PairCharacter N.parabolicData.parabolicPair) (Z : PairModule.{0} L)
+    (χ χ' : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
     (ζ : PairCharacter P)
 
 private def HasEvaluationPreservingShift : Prop :=
@@ -103,14 +103,14 @@ include x y φ hφ hBx hxy in
 /-- The compact equivalence between the two local inductions preserves evaluation
 and intertwines the Lie actions after twisting by the indicated character. -/
 def HasWallEvaluationPreservingShift
-    (χ χ' : PairCharacter (P x)) (Z : PairModule.{0} (L x)) (ζ : PairCharacter (L y)) : Prop :=
+    (χ χ' : PairCharacter (P x)) (Z : GKModule.{0} (L x)) (ζ : PairCharacter (L y)) : Prop :=
   let M := lemma47SplitWallNormalizedData x y φ hφ hBx hxy
   HasEvaluationPreservingShift («P» := L y) («L» := L x) M
     (lemma47SplitWallLevi_preservesBracket y) (χᵣ χ) (χᵣ χ') Z ζ
 
 set_option maxHeartbeats 650000 in
 def HasWallEvaluationPreservingShift.witness
-    (χ χ' : PairCharacter (P x)) (Z : PairModule.{0} (L x)) (ζ : PairCharacter (L y))
+    (χ χ' : PairCharacter (P x)) (Z : GKModule.{0} (L x)) (ζ : PairCharacter (L y))
     (h : HasWallEvaluationPreservingShift x y φ hφ hBx hxy χ χ' Z ζ) :
     IntermediateShiftWitness (((N).parameterFunctor (χᵣ χ) hL).obj Z)
       (((N).parameterFunctor (χᵣ χ') hL).obj Z) ζ
@@ -123,7 +123,7 @@ def HasWallEvaluationPreservingShift.witness
 set_option maxHeartbeats 450000 in
 include x y φ hφ hBx hxy in
 private theorem hasWallEvaluationPreservingShift_of_differentials
-    (χ χ' : PairCharacter (P x)) (Z : PairModule.{0} (L x))
+    (χ χ' : PairCharacter (P x)) (Z : GKModule.{0} (L x))
     (ζ : PairCharacter (L y)) (ζ₀ : PairCharacter (P x))
     (hζ : (ζ.value : B y) = 1) (hζ₀ : (ζ₀.value : B x) = 1)
     (hχ : (χ.value : B x) = 1) (hχ' : (χ'.value : B x) = 1)
@@ -166,7 +166,7 @@ identification preserves the original inducing evaluation. -/
 theorem exists_trivialLineMoving_parameterShift
     (hs : ∀ i ∈ E, ∀ a : Ax, w x a = w x (.inl i) → a = .inl i)
     (χ χ' : PairCharacter (P x)) (hχ : (χ.value : B x) = 1) (hχ' : (χ'.value : B x) = 1)
-    (Z : PairModule.{0} (L x)) (v : ℂ)
+    (Z : GKModule.{0} (L x)) (v : ℂ)
     (hpar : ∀ X : lemma47OriginalSplitParabolicLie n x,
       χ'.differential X = χ.differential X + (trivialLineStageCharacter x E v).differential X) :
     HasWallEvaluationPreservingShift x d φ hφ hBx href χ χ' Z

@@ -24,14 +24,14 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 /-- The actual finite-Cartan character with sign on S and trivial
 character on its complement. -/
 abbrev centralSubsetSignModule {r : ℕ} (S : Finset (Fin r)) :
-    PairModule (zeroSignCartanPair r) :=
+    GKModule (zeroSignCartanPair r) :=
   zeroFineSignModule (zeroSignCartanPair r)
     (∏ i ∈ S, Multiplicative.ofAdd (Pi.single i 1))
 
 theorem centralSubsetSignModule_coact {r : ℕ} (S : Finset (Fin r)) (z : ℂ) :
     (centralSubsetSignModule S).coact z =
       z ⊗ₜ[ℂ] ∏ i ∈ S, zeroSignCoordinate r i := by
-  rw [squareOnePairModule_coact]
+  rw [squareOneGKModule_coact]
   congr 1
   simp only [map_prod, zeroSignCoordinate]
 
@@ -111,7 +111,7 @@ theorem centralZero_fine_occurrence_sign_subset {r k : ℕ} (hk : k ≤ r)
     (delta : CompactType (compactSymplecticCoordinateAlgebra r))
     (hdelta : (originalNativeCompactWeightData r).IsHighestWeight delta
       (originalNativeCompactWeight r (fun i ↦ ((if i.val < k then 1 else 0 : ℤ) : ℂ))))
-    (gamma : PairModule (zeroSignCartanPair r))
+    (gamma : GKModule (zeroSignCartanPair r))
     (hgamma : OrdinaryInduction.IsFineAt gamma 0)
     (hdim : Module.finrank ℂ gamma.V = 1)
     (hocc : (originalZeroFinePrincipalData r).FineOccurs gamma delta) :
@@ -179,10 +179,10 @@ theorem centralZero_fine_occurrence_sign_subset {r k : ℕ} (hk : k ≤ r)
         l.rTensor (ZeroSignCoordinateAlgebra r) ((centralSubsetSignModule S.val).coact z)
       rw [map_smul, hgv, centralSubsetSignModule_coact, LinearMap.rTensor_tmul]
       rfl
-  let F := PairModule.ofMap l hl
+  let F := GKModule.ofMap l hl
   have hF : F ≠ 0 := by
     intro h
-    have hz := LinearMap.congr_fun (congrArg PairModule.linearMap h) (1 : ℂ)
+    have hz := LinearMap.congr_fun (congrArg GKModule.linearMap h) (1 : ℂ)
     change (1 : ℂ) • v = 0 at hz
     apply hv
     exact (one_smul ℂ v).symm.trans hz
@@ -195,7 +195,7 @@ nonnegative, with the original absolute infinitesimal spectrum. -/
 theorem centralZero_exists_prescribed_sign_quotient {r k : ℕ} (hk : k ≤ r)
     (hSRV : (originalZeroFinePrincipalData r).Proposition41LanglandsStatement)
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair r) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
     (mu : Fin r → ℤ) (hmu : Antitone mu)
     (hform : ∀ i, mu i = if i.val < k then 1 else 0)
     (delta : CompactType (compactSymplecticCoordinateAlgebra r))
@@ -213,7 +213,7 @@ theorem centralZero_exists_prescribed_sign_quotient {r k : ℕ} (hk : k ≤ r)
       coordinateAbsoluteRealSpectrum (originalNativeFullWeightBasis r) psi =
         Finset.univ.val.map
           (fun i ↦ (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate nu i).re) ∧
-      OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toPairModule
+      OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule
         ((originalZeroFinePrincipalData r).principal (centralSubsetSignModule S.val) nu) := by
   obtain ⟨gamma, nu, hgamma, hdim, hocc, hdom, hquot, hnureal, hspectrum⟩ :=
     (originalZeroFinePrincipalData r).exists_quotient_real_spectrum hSRV Y mu hmu
@@ -233,10 +233,10 @@ theorem centralZero_exists_prescribed_sign_quotient {r k : ℕ} (hk : k ≤ r)
       (originalSymplecticCartanPair r).preservesBracket).mapIso e
   obtain ⟨q, hq⟩ := hquot
   refine ⟨S, nu, hdom, hnureal, hspectrum, hY, eI.hom ≫ q, ?_⟩
-  have heI : Function.Surjective (PairModule.linearMap eI.hom) := by
+  have heI : Function.Surjective (GKModule.linearMap eI.hom) := by
     intro v
-    refine ⟨PairModule.linearMap eI.inv v, ?_⟩
-    exact LinearMap.congr_fun (congrArg PairModule.linearMap eI.inv_hom_id) v
+    refine ⟨GKModule.linearMap eI.inv v, ?_⟩
+    exact LinearMap.congr_fun (congrArg GKModule.linearMap eI.inv_hom_id) v
   exact hq.comp heI
 
 end ClassicalFPP.SectionFour

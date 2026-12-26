@@ -29,8 +29,8 @@ private theorem coactComponent_matrix {A V I : Type*} [CommRing A] [HopfAlgebra 
 
 private theorem pairModule_point_adjoint_matrix
     {A G I : Type*} [CommRing A] [HopfAlgebra ℂ A]
-    [LieRing G] [LieAlgebra ℂ G] {P : AlgebraicPair A G}
-    (X : PairModule P) [Fintype I] [DecidableEq I] (b : Module.Basis I ℂ X.V)
+    [LieRing G] [LieAlgebra ℂ G] {P : PairCoordinates A G}
+    (X : GKModule P) [Fintype I] [DecidableEq I] (b : Module.Basis I ℂ X.V)
     (k : WithConv (A →ₐ[ℂ] ℂ)) (Y : G) :
     LinearMap.toMatrix b b (X.action (atPoint k.ofConv P.adjoint Y)) =
       LinearMap.toMatrix b b (atPoint k.ofConv X.coaction) * LinearMap.toMatrix b b (X.action Y) *

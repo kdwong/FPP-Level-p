@@ -132,12 +132,12 @@ section Unitary
 universe u
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
 
 /-- The supplied matrix infinitesimal character has exactly the Cartan
 projection character at Λ−ρ for the standard upper Borel. -/
 theorem unitaryMatrixInfinitesimalCharacter_projection
-    (C : UnitaryMatrixCoordinates F) (X : PairModule.{u} P) (Λ : Fin (p + q) → ℝ)
+    (C : UnitaryMatrixCoordinates F) (X : GKModule.{u} P) (Λ : Fin (p + q) → ℝ)
     (π : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ (UnitaryMatrixLie p q)) →ₐ[ℂ]
       UniversalEnvelopingAlgebra ℂ (matrixDiagonalLie (p + q)))
     (hπ : IsMatrixLowerCartanProjection (p + q) π)

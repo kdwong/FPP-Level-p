@@ -52,7 +52,7 @@ variable
           (lemma47SplitAxis (@lemma47SplitBlockAxes R₀ j₀ b₀) e₀ g₀) a <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R₀ j₀ b₀) e₀ g₀) b)
-    (Z₀ : PairModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R₀ j₀ b₀) e₀ g₀)))
+    (Z₀ : GKModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R₀ j₀ b₀) e₀ g₀)))
     (k₀ : Fin (complementaryWallTimes (lemma47SplitAxis (@lemma47SplitBlockAxes R₀ j₀ b₀) e₀ g₀)
       (S₀.map (plateauTrivialLineAxis e₀))).card)
     (t : Lemma47SplitBlock R₀ j₀ b₀ → ℂ) (v : ℂ)
@@ -74,7 +74,7 @@ theorem prescribedWall_adjacent_injective
       (label ∘ lemma47ProductBlockLabel (n := r₀) e₀) a =
         (label ∘ lemma47ProductBlockLabel (n := r₀) e₀) b)
     (τ : CompactType C₀) (A : (X false) ⟶ (X true)) (T : (V₀ false) ⟶ (V₀ true))
-    (hKS : ∀ u, R₀' true (PairModule.linearMap A u) = PairModule.linearMap T (R₀' false u))
+    (hKS : ∀ u, R₀' true (GKModule.linearMap A u) = GKModule.linearMap T (R₀' false u))
     (hLocal :
       let θ := matrixBlockPointRepresentation (label ∘ lemma47ProductBlockLabel (n := r₀) e₀) τ.action
       ∀ (j : WithConv ((B y₀) →ₐ[ℂ] ℂ) →* matrixBlockPoints
@@ -94,9 +94,9 @@ theorem prescribedWall_adjacent_injective
           (∀ u, ε (f u) = F ((ρ τ.action)
             (lemma47NativePointOfMatrix n₀ (lemma47CompactIsotropicFrame e₀)) u)) →
           (∃ u : Fin τ.dim → ℂ, u ∈ D.toSubmodule ∧ ε (f u) ≠ 0) →
-          ∃ u : Fin τ.dim → ℂ, u ∈ D.toSubmodule ∧ PairModule.linearMap T (f u) ≠ 0) :
-    Function.Injective (PairModule.compactMultiplicityMap
-      (P := (originalSymplecticCartanPair n₀).algebraicPair)
+          ∃ u : Fin τ.dim → ℂ, u ∈ D.toSubmodule ∧ GKModule.linearMap T (f u) ≠ 0) :
+    Function.Injective (GKModule.compactMultiplicityMap
+      (P := (originalSymplecticCartanPair n₀).pairCoordinates)
       κ ((ρ τ.action).comp κ) («X» := X false) (Y := X true) A) := by
   let p := Option.some (complementaryFineIndex e₀ g₀ S₀ k₀ false)
   let a := prescribedComplementaryFlags e₀ g₀ S₀ s₀ p

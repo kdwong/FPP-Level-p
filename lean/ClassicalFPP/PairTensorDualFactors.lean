@@ -5,13 +5,13 @@ noncomputable section
 open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {C g : Type u} [CommRing C] [HopfAlgebra ℂ C] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair C g} (hC : AlgebraicPointsSeparate C)
-  (T U : PairModule.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
+  {P : PairCoordinates C g} (hC : AlgebraicPointsSeparate C)
+  (T U : GKModule.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
 
 local notation "Tᵛ" => finiteDualModule hC T
 local notation "Uᵛ" => finiteDualModule hC U
@@ -137,4 +137,4 @@ theorem tensorDualCompIso_hom :
   change φ t • tensorDualEval hC U V (v ⊗ₜ[ℂ] ψ) u = _
   rw [tensorDualEval_tmul, smul_smul]
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

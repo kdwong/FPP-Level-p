@@ -63,10 +63,10 @@ the dominant real continuous parameter. The Lie maps and full compact
 maps are those of the actual central ordinary Levi. -/
 def CentralPlaneInducingDatum
     {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair n) V) : Prop :=
+    (Y : HarishChandraAction (originalSymplecticCartanPair n) V) : Prop :=
   ∃ J : OrdinaryInduction.SRV.InductionGeometry (G) (O) (T),
     (I).SameCompactRestrictions J ∧
-    ∃ (Z : PairModule.{0} J.leviPair)
+    ∃ (Z : GKModule.{0} J.leviPair)
       (S : Finset (centralOrdinaryLineIndices (n := n) s))
       (nu : Module.Dual ℂ (G).splitSpace),
       S.card = j ∧ J.IsDominant nu ∧
@@ -75,7 +75,7 @@ def CentralPlaneInducingDatum
       Nonempty (OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ ↦ 2)
         (OrdinaryInduction.LinearLeviCoordinates.plane (F) (P) (coordinates))
         (coordinates).compact (centralOrdinarySubsetSign s hs S)) ∧
-      OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toPairModule
+      OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule
         (J.data.ordinaryFrom Z nu)
 
 end Planes
@@ -90,7 +90,7 @@ def CentralNormalInductionStatement
     (hform : ∀ i, mu i =
       if i.val < s + j then 1 else if i.val < s + j + b then 0 else -1) : Prop :=
   ∀ (V : Type) [AddCommGroup V] [Module ℂ V]
-    (Y : HCModule (originalSymplecticCartanPair n) V)
+    (Y : HarishChandraAction (originalSymplecticCartanPair n) V)
     (delta : CompactType (compactSymplecticCoordinateAlgebra n)),
     Y.IsIrreducible →
     (originalNativeCompactWeightData n).IsLowest Y.compactAction delta →
@@ -106,7 +106,7 @@ def CentralNormalInductionStatement
         ∃ (S : Set.powersetCard (Fin n) j) (nu : Module.Dual ℂ (Fin n → ℂ)),
           OrdinaryInduction.ZeroFinePrincipalData.IsDominant nu ∧
           (∀ i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate nu i).im = 0) ∧
-          OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toPairModule
+          OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule
             ((originalZeroFinePrincipalData n).principal
               (zeroFineSignModule (zeroSignCartanPair n)
                 (∏ i ∈ S.val, Multiplicative.ofAdd (Pi.single i 1))) nu)

@@ -4,18 +4,18 @@ noncomputable section
 
 open CategoryTheory Opposite WithConv ClassicalFPP.RationalComodule ClassicalFPP.CompactHecke
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] hermitianExtTransposeEquiv
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  [HasExt.{u} (PairModule.{u} P)]
-  (X T : PairModule.{u} P) (R S : ProjectiveResolution X)
+  [HasExt.{u} (GKModule.{u} P)]
+  (X T : GKModule.{u} P) (R S : ProjectiveResolution X)
 
 local notation "D" => restrictedHermitianDualFunctor γ hB hP
 
@@ -42,4 +42,4 @@ theorem hermitianExtTransposeEquiv_resolution (n : ℕ) :
   rw [hd, hp, hq] at h
   exact h
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

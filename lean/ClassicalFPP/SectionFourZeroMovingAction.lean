@@ -34,7 +34,7 @@ local notation "g₀" => ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ
 algebra action is the moving diagonal functional times the common
 evaluation of the two compact intertwiners. -/
 theorem zeroPrincipal_moving_evaluated_action_sub
-    (Z : PairModule (zeroSignCartanPair n))
+    (Z : GKModule (zeroSignCartanPair n))
     (c : TauCeti.Comodule ℂ (A₀) U)
     (ν : Module.Dual ℂ (Fin n → ℂ)) (E : Finset (Fin n)) (v : ℂ)
     (f₁ : let _ := c; let _ := ((N₀).principal Z ν).coaction; Hom ℂ A₀ U ((N₀).principal Z ν).V)

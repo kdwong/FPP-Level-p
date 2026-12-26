@@ -45,7 +45,7 @@ private def compactOppositeAdjointSubcomodule :
 set_option backward.isDefEq.respectTransparency false in
 /-- The intersection of the opposite parabolic with the compact Lie algebra,
 with the adjoint coaction and the tangent inclusion of the compact Levi group. -/
-def compactOppositeParabolicPair : AlgebraicPair B J where
+def compactOppositeParabolicPair : PairCoordinates B J where
   inclusion :=
     { toFun := fun D ↦ ⟨(M).inclusion D, by
         change P.k.incl ((M).inclusion D) ∈ Q.oppositeParabolic

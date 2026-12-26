@@ -1,13 +1,14 @@
+import SharedGK.RealPoints
 import ClassicalFPP.SectionFourPlaneSignedProperties
 import ClassicalFPP.SectionFourPlaneOriginalCompactInduction
 
 /-!
-# The Harish--Chandra condition under the plane determinant twist
+# Compact compatibility under the plane determinant twist
 
 The determinant sign is smooth and locally equal to one near the identity.
 Its scalar twist preserves smooth local finiteness, admissibility, compact
 covariance, the compact differential, and finite generation under the
-unchanged Lie action. Thus it preserves the actual Harish--Chandra condition.
+unchanged Lie action.
 -/
 
 noncomputable section
@@ -37,22 +38,21 @@ local notation "I₂" => 𝓘(ℝ, Matrix (Fin 2) (Fin 2) ℝ)
 variable {D : Type*} [AddCommGroup D] [Module ℂ D]
 
 /-- The determinant twist of the actual orthogonal-plane representation
-preserves its Harish--Chandra condition for the same Lie action. -/
-theorem planeSignedFibre_harishChandra
+preserves compact compatibility for the same Lie action. -/
+theorem planeSignedFibre_compactCompatibility
     (ρ : Representation ℂ O₂ D)
     (σ : Matrix (Fin 2) (Fin 2) ℂ →ₗ⁅ℂ⁆ Module.End ℂ D)
     (m : ℕ)
-    (h : IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+    (h : SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       (O₂).subtype ρ
       (σ.comp (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom)) :
-    IsHarishChandraModule (IG := I₂) (IK := Iₒ)
+    SmoothCompactCompatibility (IG := I₂) (IK := Iₒ)
       (O₂).subtype (planeSignedFibreRepresentation ρ m)
       (σ.comp (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom) := by
   let χ := planePlaneDetSign ^ m
   let σ' := σ.comp (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom
-  rcases h with ⟨hi, hker, hsmooth, hadm, hcov, hdiff, hfg⟩
-  refine ⟨hi, hker, planeSignedFibre_smoothLocallyFinite ρ m hsmooth,
-    planeSignedFibre_admissible ρ m hadm, ?_, ?_, hfg⟩
+  rcases h with ⟨hi, hsmooth, hcov, hdiff⟩
+  refine ⟨hi, planeSignedFibre_smoothLocallyFinite ρ m hsmooth, ?_, ?_⟩
   · intro k X v
     change (χ k : ℂ) • ρ k (σ' X v) =
       σ' (TensorProduct.map (LinearMap.id : ℂ →ₗ[ℝ] ℂ)
@@ -103,5 +103,21 @@ theorem planeSignedFibre_harishChandra
     have hold := hdiff T hS htw v X
     rw [← hderiv] at hold
     exact hold
+
+/-- The determinant-sign twist of the restriction extends uniquely to
+an algebraic Harish–Chandra module with unchanged Lie action. -/
+theorem planeSignedFibre_harishChandra
+    (A : ComplexifiedPair (IG := I₂) (IC := Iₒ) (O₂).subtype)
+    (π : Representation ℂ A.K D)
+    (σ : Matrix (Fin 2) (Fin 2) ℂ →ₗ⁅ℂ⁆ Module.End ℂ D) (m : ℕ)
+    (h : IsHarishChandraModule A.pair π
+      (σ.comp (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom)) :
+    ∃! τ : Representation ℂ A.K D,
+      IsHarishChandraModule A.pair τ
+        (σ.comp (generalLinearMatrixLieEquiv (I := Fin 2)).toLieHom) ∧
+      τ.comp A.r = planeSignedFibreRepresentation (π.comp A.r) m := by
+  obtain ⟨hc, ha, hf⟩ := (A.isHarishChandraModule_iff_smoothCompatibility h.1.1).mp h
+  exact A.harishChandra_iff_unique_action.mp
+    ⟨planeSignedFibre_compactCompatibility _ σ m hc, planeSignedFibre_admissible _ m ha, hf⟩
 
 end ClassicalFPP.SectionFour.RealPlane

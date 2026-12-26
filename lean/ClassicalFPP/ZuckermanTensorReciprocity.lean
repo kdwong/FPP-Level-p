@@ -3,13 +3,13 @@ import ClassicalFPP.ZuckermanTensorProjection
 noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 universe u
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair C g} {Q : AlgebraicPair B g}
-  (r : AlgebraicPair.CompactRestriction P Q)
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates C g} {Q : PairCoordinates B g}
+  (r : PairCoordinates.CompactRestriction P Q)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T : PairModule.{u} P) [FiniteDimensional ℂ T.V]
+  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "Res" => restrictCompactFunctor r
@@ -28,7 +28,7 @@ local notation "e" => restrictCompactTensorIso r hC hB T
 set_option maxHeartbeats 900000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Zuckerman reciprocity carries the tensor projection to tensor transposition after restriction. -/
-theorem zuckermanTensorDualIso_reciprocity (X : PairModule.{u} P) (Y : PairModule.{u} Q)
+theorem zuckermanTensorDualIso_reciprocity (X : GKModule.{u} P) (Y : GKModule.{u} Q)
     (f : (F).obj X ⟶ (Γ).obj Y) :
     ((a).homEquiv X ((G₀).obj Y)).symm
         ((b).homEquiv X ((Γ).obj Y) f ≫ (p).hom.app Y) =
@@ -52,4 +52,4 @@ theorem zuckermanTensorDualIso_reciprocity (X : PairModule.{u} P) (Y : PairModul
   rw [Equiv.symm_apply_apply] at h
   exact ((c).homEquiv ((Res).obj X) Y).symm_apply_eq.mp h
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule

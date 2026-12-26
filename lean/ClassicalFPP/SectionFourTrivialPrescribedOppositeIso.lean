@@ -59,7 +59,7 @@ variable
           (trivialLineMovingGrading (S.map (plateauTrivialLineAxis e))) v →
       OrdinaryInduction.splitDiagonalWeights (R := ℝ) (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ) (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : PairModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : GKModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
 
 local notation:max "T" t:arg => ((N x).parameterFunctor (χ t) (P).preservesBracket).obj Z
 local notation:max "Std" t:arg v:arg a:arg =>
@@ -79,8 +79,8 @@ private theorem exists_associatedOppositeIso (y : Fin n → ℝ)
     (hpart : ∀ i j : Ax, w y i = w y j ↔ w x i = w x j)
     (D : AssociatedFineCoefficient (n := n) (m := m) (R := R) (j := j) (b := b) e d y hpart Z)
     (hy : y = -x) (t' : J → ℂ) :
-    let V : PairModule.{0} (P).algebraicPair := T (-t')
-    let W : PairModule.{0} (P).algebraicPair :=
+    let V : GKModule.{0} (P).pairCoordinates := T (-t')
+    let W : GKModule.{0} (P).pairCoordinates :=
       ((N y).parameterFunctor (lemma47AssociatedDeterminantParameters e y t')
         (P).preservesBracket).obj D.inducing
     Nonempty (V ≅ W) := by

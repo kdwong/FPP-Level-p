@@ -30,7 +30,7 @@ generality:
 
 **Verification required.** The proposition agrees with [Davis–Mason-Brown, Lemma 2.4](https://arxiv.org/abs/2411.01372) in the semisimple setting of the Lean Cartan pair. The square of a Cartan-twist isomorphism is a nonzero scalar by Schur's lemma. Rescaling the isomorphism gives the involution in the cited statement.
 
-**Existing declarations.** `ClassicalFPP.HCModule.HermitianCriterionStatement`.
+**Existing declarations.** `ClassicalFPP.HarishChandraAction.HermitianCriterionStatement`.
 
 **Direct dependencies.** [[node:classical_fpp.external_hermitian_statement|The proposition for the external Hermitian criterion]].
 

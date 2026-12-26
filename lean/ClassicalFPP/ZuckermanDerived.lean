@@ -11,16 +11,16 @@ noncomputable section
 open CategoryTheory
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 universe u
 
 variable {A B g : Type u} [CommRing A] [Bialgebra ℂ A] [CommRing B] [Bialgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : AlgebraicPair A g} {Q : AlgebraicPair B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g} {Q : PairCoordinates B g}
 
 /-- Pair modules admit injective presentations by rational algebraic modules. -/
 theorem enoughInjectives (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint) :
-    EnoughInjectives (PairModule.{u} Q) := by
+    EnoughInjectives (GKModule.{u} Q) := by
   constructor
   intro X
   obtain ⟨I, i, hI, hi, hinj⟩ := exists_injective_embedding.{u, u, u} hQ X
@@ -29,27 +29,27 @@ theorem enoughInjectives (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint) :
 variable (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint) (r : A →ₗ[ℂ] B)
 
-/-- The right derived Zuckerman functors on algebraic pair modules. -/
-def zuckermanDerived (n : ℕ) : PairModule.{u} Q ⥤ PairModule.{u} P :=
+/-- The right derived Zuckerman functors on algebraic joint modules. -/
+def zuckermanDerived (n : ℕ) : GKModule.{u} Q ⥤ GKModule.{u} P :=
   let _ := enoughInjectives hQ
   (zuckermanFunctor.{u, u} (Q := Q) hP r).rightDerived n
 
 /-- Any algebraic realization of right-derived Zuckerman induction computes the categorical functor. -/
-theorem isDerivedZuckerman_nonempty_iso {n : ℕ} {M : PairModule.{u} Q} {X : PairModule.{u} P}
+theorem isDerivedZuckerman_nonempty_iso {n : ℕ} {M : GKModule.{u} Q} {X : GKModule.{u} P}
     (hX : IsDerivedZuckerman r n M X) :
     Nonempty (X ≅ (zuckermanDerived hP hQ r n).obj M) := by
   let _ := enoughInjectives hQ
   obtain ⟨I, J, e, h, he, hx⟩ := hX
   let F := zuckermanFunctor.{u, u} (Q := Q) hP r
   obtain ⟨E⟩ := J.nonempty_iso_of_isCohomology hx
-  exact ⟨E ≪≫ (HomologicalComplex.homologyFunctor (PairModule.{u} P) (.up ℕ) n).mapIso
+  exact ⟨E ≪≫ (HomologicalComplex.homologyFunctor (GKModule.{u} P) (.up ℕ) n).mapIso
     (Cochain.isoMapZuckerman.{u, u} hP r e h he) ≪≫ (I.toCategorical.isoRightDerivedObj F n).symm⟩
 
 section Multiplicities
 
 open Limits
 
-private theorem preservesHomology_linearCoyoneda (X : PairModule.{u} P) [hX : Projective X] :
+private theorem preservesHomology_linearCoyoneda (X : GKModule.{u} P) [hX : Projective X] :
     ((linearCoyoneda ℂ _).obj (Opposite.op X)).PreservesHomology := by
   let F := (linearCoyoneda ℂ _).obj (Opposite.op X)
   let U := forget (ModuleCat.{u} ℂ)
@@ -61,16 +61,16 @@ private theorem preservesHomology_linearCoyoneda (X : PairModule.{u} P) [hX : Pr
   have : PreservesLimitsOfShape WalkingParallelPair F := preservesLimitsOfShape_of_reflects_of_preserves F U
   exact F.preservesHomology_of_preservesEpis_and_kernels
 
-/-- Linear Hom out of a projective pair module is exact. -/
-theorem projective_linearCoyoneda_preservesHomology (X : PairModule.{u} P) [Projective X] :
+/-- Linear Hom out of a projective joint module is exact. -/
+theorem projective_linearCoyoneda_preservesHomology (X : GKModule.{u} P) [Projective X] :
     ((linearCoyoneda ℂ _).obj (Opposite.op X)).PreservesHomology :=
   preservesHomology_linearCoyoneda X
 
 /-- Evaluation at a projective target object commutes with the right derived Zuckerman functors.
 The resulting cohomology is computed by the equivariant maps from the restricted object
 to an injective resolution. -/
-def zuckermanDerivedHomIso (c : AlgebraicPair.CompactRestriction P Q)
-    (X : PairModule.{u} P) [Projective X] (Y : PairModule.{u} Q)
+def zuckermanDerivedHomIso (c : PairCoordinates.CompactRestriction P Q)
+    (X : GKModule.{u} P) [Projective X] (Y : GKModule.{u} Q)
     (I : CategoryTheory.InjectiveResolution Y) (n : ℕ) :
     ModuleCat.of ℂ (X ⟶ (zuckermanDerived hP hQ c.coordinate.toCoalgHom.toLinearMap n).obj Y) ≅
       ((((linearCoyoneda ℂ _).obj (Opposite.op ((restrictCompactFunctor c).obj X))).mapHomologicalComplex
@@ -84,9 +84,9 @@ def zuckermanDerivedHomIso (c : AlgebraicPair.CompactRestriction P Q)
 set_option maxHeartbeats 370000 in
 /-- The computation of derived Zuckerman multiplicities by an injective resolution
 commutes with precomposition in the projective compact source. -/
-theorem zuckermanDerivedHomIso_precomp (c : AlgebraicPair.CompactRestriction P Q)
-    {X X' : PairModule.{u} P} [Projective X] [Projective X'] (f : X ⟶ X')
-    (Y : PairModule.{u} Q) (I : CategoryTheory.InjectiveResolution Y) (n : ℕ) :
+theorem zuckermanDerivedHomIso_precomp (c : PairCoordinates.CompactRestriction P Q)
+    {X X' : GKModule.{u} P} [Projective X] [Projective X'] (f : X ⟶ X')
+    (Y : GKModule.{u} Q) (I : CategoryTheory.InjectiveResolution Y) (n : ℕ) :
     ((linearCoyoneda ℂ _).map f.op).app
         ((zuckermanDerived hP hQ c.coordinate.toCoalgHom.toLinearMap n).obj Y) ≫
       (zuckermanDerivedHomIso hP hQ c X Y I n).hom =
@@ -115,8 +115,8 @@ set_option maxHeartbeats 500000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Derived Zuckerman multiplicities commute with a morphism of coefficients
 and any lift to injective resolutions. -/
-theorem zuckermanDerivedHomIso_naturality (c : AlgebraicPair.CompactRestriction P Q)
-    (X : PairModule.{u} P) [Projective X] {Y Y' : PairModule.{u} Q} (f : Y ⟶ Y')
+theorem zuckermanDerivedHomIso_naturality (c : PairCoordinates.CompactRestriction P Q)
+    (X : GKModule.{u} P) [Projective X] {Y Y' : GKModule.{u} Q} (f : Y ⟶ Y')
     (I : CategoryTheory.InjectiveResolution Y) (I' : CategoryTheory.InjectiveResolution Y')
     (ψ : InjectiveResolution.Hom I I' f) (n : ℕ) :
     ((linearCoyoneda ℂ _).obj (Opposite.op X)).map
@@ -141,7 +141,7 @@ theorem zuckermanDerivedHomIso_naturality (c : AlgebraicPair.CompactRestriction 
 
 end Multiplicities
 
-theorem Cochain.IsCohomology.of_iso {J : Cochain.{u} P} {n : ℕ} {X Y : PairModule.{u} P}
+theorem Cochain.IsCohomology.of_iso {J : Cochain.{u} P} {n : ℕ} {X Y : GKModule.{u} P}
     (h : J.IsCohomology n X) (E : X ≅ Y) : J.IsCohomology n Y := by
   obtain ⟨Z, i, p, hi, hp, hinj, hrange, hsurj, hker⟩ := h
   let F : X.V ≃ₗ[ℂ] Y.V := (forgetLinear.mapIso E).toLinearEquiv
@@ -151,7 +151,7 @@ theorem Cochain.IsCohomology.of_iso {J : Cochain.{u} P} {n : ℕ} {X Y : PairMod
     exact intertwines_comp (morphism_intertwines E.hom) hp
   · exact (LinearMap.ker_comp_of_ker_eq_bot _ (LinearMap.ker_eq_bot.mpr F.injective)).trans hker
 
-end ClassicalFPP.PairModule
+end ClassicalFPP.GKModule
 
 namespace ClassicalFPP.ProperThetaStableParabolic
 
@@ -165,24 +165,24 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
 
 /-- The normalized right-derived construction uses the normalized parabolic coinduced module. -/
-def rightCohomologicalInduction (n : ℕ) (Z : PairModule.{u} Q.leviPair) :
-    PairModule.{u} P.algebraicPair :=
-  (PairModule.zuckermanDerived P.preservesBracket Q.ambient_preservesBracket
+def rightCohomologicalInduction (n : ℕ) (Z : GKModule.{u} Q.leviPair) :
+    GKModule.{u} P.pairCoordinates :=
+  (GKModule.zuckermanDerived P.preservesBracket Q.ambient_preservesBracket
     Q.restriction.toCoalgHom.toLinearMap n).obj (Q.normalizedCoinduced.{u, u, u} Z)
 
 /-- The right-derived object represents the previously defined algebraic induction relation. -/
-theorem isCohomologicallyInduced_iff_nonempty_iso_right (n : ℕ) (Z : PairModule.{u} Q.leviPair)
-    (X : PairModule.{u} P.algebraicPair) :
+theorem isCohomologicallyInduced_iff_nonempty_iso_right (n : ℕ) (Z : GKModule.{u} Q.leviPair)
+    (X : GKModule.{u} P.pairCoordinates) :
     Q.IsCohomologicallyInduced n Z X ↔ Nonempty (X ≅ Q.rightCohomologicalInduction n Z) := by
-  have forward (Y : PairModule.{u} P.algebraicPair) (h : Q.IsCohomologicallyInduced n Z Y) :
+  have forward (Y : GKModule.{u} P.pairCoordinates) (h : Q.IsCohomologicallyInduced n Z Y) :
       Nonempty (Y ≅ Q.rightCohomologicalInduction n Z) := by
     obtain ⟨W, M, hw, hm, hy⟩ := h
     obtain ⟨E⟩ := Q.normalizedInflation_nonempty_iso hw (Q.normalizedParabolic_isNormalizedInflation Z)
-    obtain ⟨F⟩ := PairModule.IsCoinduced.nonempty_iso hm (Q.normalizedCoinduced_isCoinduced.{u, u, u} Z) E
+    obtain ⟨F⟩ := GKModule.IsCoinduced.nonempty_iso hm (Q.normalizedCoinduced_isCoinduced.{u, u, u} Z) E
     let r := Q.restriction.toCoalgHom.toLinearMap
-    obtain ⟨G⟩ := PairModule.isDerivedZuckerman_nonempty_iso
+    obtain ⟨G⟩ := GKModule.isDerivedZuckerman_nonempty_iso
       P.preservesBracket Q.ambient_preservesBracket r hy
-    exact ⟨G ≪≫ (PairModule.zuckermanDerived P.preservesBracket Q.ambient_preservesBracket r n).mapIso F⟩
+    exact ⟨G ≪≫ (GKModule.zuckermanDerived P.preservesBracket Q.ambient_preservesBracket r n).mapIso F⟩
   refine ⟨forward X, ?_⟩
   rintro ⟨E⟩
   obtain ⟨Y, hY⟩ := Q.exists_isCohomologicallyInduced.{u, u, u} Z n

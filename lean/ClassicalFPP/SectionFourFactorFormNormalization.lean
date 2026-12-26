@@ -22,7 +22,7 @@ private local instance (m : ℕ) :
 variable {m p q : ℕ} {c : Fin m → ℝ} {e : Fin m ≃ Fin p ⊕ Fin q}
   {hsep : ∀ (i : Fin p) (j : Fin q), c (e.symm (.inl i)) ≠ c (e.symm (.inr j))}
   {Γ : PairConjugation (originalGradedLeviPair m c)}
-  {M : PairModule.{0} (originalGradedLeviPair m c)}
+  {M : GKModule.{0} (originalGradedLeviPair m c)}
 
 /-- Reciprocal rescaling changes the factor forms and preserves the
 given form on the full Levi module and its specified tensor isomorphism. -/

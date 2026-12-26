@@ -35,7 +35,7 @@ local notation "C₀" => originalLowestPositiveCartan r (ν) (zeroContentFibreWe
 injective tensor realization gives the full character of the same zero
 factor, without an additional local parameter assertion. -/
 theorem originalContent_zeroFactor_hasInfinitesimalCharacter
-    (Z : PairModule (Q).leviPair) (ψ : Module.Dual ℂ (Q).C.h)
+    (Z : GKModule (Q).leviPair) (ψ : Module.Dual ℂ (Q).C.h)
     (hZ : (Q).HasLeviInfinitesimalCharacter Z ψ)
     {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
     (d : g₀ →ₗ⁅ℂ⁆ Module.End ℂ V)

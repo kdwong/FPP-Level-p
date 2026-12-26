@@ -3,7 +3,7 @@ import ClassicalFPP.RelativePairCoinvariantHomology
 noncomputable section
 
 open CategoryTheory WithConv TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 
 namespace ClassicalFPP.LieCochain
 
@@ -11,7 +11,7 @@ universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -21,8 +21,8 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
   (hQ : Function.Surjective Q.inclusion)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  [EnoughProjectives (PairModule.{u} P)]
-  (Y : PairModule.{u} P) (J : ProjectiveResolution Y)
+  [EnoughProjectives (GKModule.{u} P)]
+  (Y : GKModule.{u} P) (J : ProjectiveResolution Y)
 
 local notation "F" => coinvariantFunctor P
 local notation "Fc" => Functor.mapHomologicalComplex (F) (ComplexShape.down ℕ)

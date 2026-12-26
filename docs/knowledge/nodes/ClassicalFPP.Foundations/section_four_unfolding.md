@@ -100,6 +100,7 @@ lean:
   - ClassicalFPP.SectionFourOriginalLeviFactorization
   - ClassicalFPP.SectionFourOriginalUnitaryReversedBase
   - ClassicalFPP.SectionFourOriginalProductHighestFactors
+  - ClassicalFPP.CompactTypeTransport
   - ClassicalFPP.SectionFourPairCoordinateTransport
   - ClassicalFPP.SectionFourTangentEquivalenceNaturality
   - ClassicalFPP.SectionFourCorestrictFiniteMultiplicities
@@ -213,9 +214,9 @@ lean:
   - ClassicalFPP.SectionFourUnitarySplitReflection
   - ClassicalFPP.SectionFourUnitaryCartanDeterminant
   - ClassicalFPP.SectionFourUnitaryDeterminantInduction
-  - ClassicalFPP.SectionFourInversePairCharacter
-  - ClassicalFPP.SectionFourCharacterRestriction
-  - ClassicalFPP.SectionFourCharacterInductionAdjunction
+  - SharedGK.Characters
+  - SharedGK.CharacterRestriction
+  - SharedGK.CharacterAdjunction
   - ClassicalFPP.SectionFourCharacterDerivedInduction
   - ClassicalFPP.SectionFourCharacterNormalizedInflation
   - ClassicalFPP.SectionFourCharacterSuccessiveInduction
@@ -282,6 +283,7 @@ lean:
   - ClassicalFPP.SectionFourInducingCoefficientComparison
   - ClassicalFPP.SectionFourFoldedInductionComparison
   - ClassicalFPP.SectionFourOriginalFoldedTypes
+  - ClassicalFPP.LeftTensorComponents
   - ClassicalFPP.SectionFourOriginalStabilizerCoefficients
   - ClassicalFPP.SectionFourOriginalCompactStabilizer
   - ClassicalFPP.SectionFourOriginalGradedCompact
@@ -340,6 +342,32 @@ lean:
   - ClassicalFPP.SectionFourMatrixTensorOccurrence
   - ClassicalFPP.SectionFourOriginalPieriTheorem
   - ClassicalFPP.SectionFourOriginalLemma42Transfer
+  - ClassicalFPP.SectionFourOriginalCartanComparison
+  - ClassicalFPP.SectionFourOriginalCompactCartan
+  - ClassicalFPP.SectionFourOriginalCompactCoroots
+  - ClassicalFPP.SectionFourOriginalCompactRho
+  - ClassicalFPP.SectionFourOriginalCompactRoots
+  - ClassicalFPP.SectionFourOriginalCompactWeightData
+  - ClassicalFPP.SectionFourOriginalContentProjection
+  - ClassicalFPP.SectionFourOriginalDominantCone
+  - ClassicalFPP.SectionFourOriginalFullCartan
+  - ClassicalFPP.SectionFourOriginalFullRho
+  - ClassicalFPP.SectionFourOriginalFullRootSet
+  - ClassicalFPP.SectionFourOriginalFullRoots
+  - ClassicalFPP.SectionFourOriginalGradedLevi
+  - ClassicalFPP.SectionFourOriginalGradedProjection
+  - ClassicalFPP.SectionFourOriginalLowestCartan
+  - ClassicalFPP.SectionFourOriginalLowestRho
+  - ClassicalFPP.SectionFourOriginalParabolicGeometry
+  - ClassicalFPP.SectionFourOriginalProjectionUniqueness
+  - ClassicalFPP.SectionFourOriginalRealWeights
+  - ClassicalFPP.SectionFourOriginalRhoCoordinates
+  - ClassicalFPP.SectionFourOriginalShiftedDominance
+  - ClassicalFPP.SectionFourOriginalSignedRho
+  - ClassicalFPP.SectionFourOriginalWeightProjection
+  - SharedGK.CharacterData
+  - SharedGK.InverseCharacter
+  - ClassicalFPP.ComplexifiedFixedAlgebra
   declarations:
   - ClassicalFPP.SectionFour.matrixLowerCartanAction_basis
   - ClassicalFPP.SectionFour.matrixLowerCartanAction_val
@@ -570,7 +598,7 @@ lean:
   - ClassicalFPP.SectionFour.originalGradedLevi_hermitian_tensor_factorization
   - ClassicalFPP.SectionFour.original_lemma42_reversed_base
   - ClassicalFPP.SectionFour.compactType_occurs_bijective_rationalHom_iff
-  - ClassicalFPP.SectionFour.corestrictRationalComodule_equiv_cancel
+  - ClassicalFPP.corestrictRationalComodule_equiv_cancel
   - ClassicalFPP.SectionFour.originalCompactType_product_decomposition
   - ClassicalFPP.SectionFour.originalCompactType_product_factor_occurrences
   - ClassicalFPP.SectionFour.originalLeviNativeTangentMatrix_entry_eq_zero
@@ -818,13 +846,13 @@ lean:
   - ClassicalFPP.SectionFour.full_axis_multiset_eq_of_level_and_complement
   - ClassicalFPP.SectionFour.translated_multiset_eq_iff
   - ClassicalFPP.SectionFour.full_axis_multiset_eq_of_translated_level
-  - ClassicalFPP.PairModule.InvariantHermitianForm.pair_invariant_separatingLeft
-  - ClassicalFPP.PairModule.InvariantHermitianForm.pair_nondegenerate_of_irreducible
-  - ClassicalFPP.PairModule.InvariantHermitianForm.pair_isotypic_nondegenerate
-  - ClassicalFPP.PairModule.InvariantHermitianForm.pair_occurring_type_has_nonisotropic_vector
-  - ClassicalFPP.PairModule.InvariantHermitianForm.pair_exists_nonzero_real_scalar
-  - ClassicalFPP.PairModule.pair_factor_invariantHermitianForm
-  - ClassicalFPP.SectionFour.leviType_occurs_pairIso_iff
+  - ClassicalFPP.GKModule.InvariantHermitianForm.pair_invariant_separatingLeft
+  - ClassicalFPP.GKModule.InvariantHermitianForm.pair_nondegenerate_of_irreducible
+  - ClassicalFPP.GKModule.InvariantHermitianForm.pair_isotypic_nondegenerate
+  - ClassicalFPP.GKModule.InvariantHermitianForm.pair_occurring_type_has_nonisotropic_vector
+  - ClassicalFPP.GKModule.InvariantHermitianForm.pair_exists_nonzero_real_scalar
+  - ClassicalFPP.GKModule.pair_factor_invariantHermitianForm
+  - ClassicalFPP.leviType_occurs_pairIso_iff
   - ClassicalFPP.SectionFour.leviType_isotypic_map_le
   - ClassicalFPP.SectionFour.leviType_isotypic_pairIso
   - ClassicalFPP.SectionFour.leviType_opposite_signs_pairIso_iff
@@ -1043,18 +1071,18 @@ lean:
   - ClassicalFPP.SectionFour.algebraicTangent_ext
   - ClassicalFPP.SectionFour.compactDefiningMatrixLieHom_injective
   - ClassicalFPP.SectionFour.compactOriginalTangentInclusion_injective
-  - ClassicalFPP.SectionFour.characterTwist_colinear_iff
-  - ClassicalFPP.SectionFour.pairCharacterTwist_action
-  - ClassicalFPP.SectionFour.pairCharacterTwist_intertwines_iff
+  - ClassicalFPP.characterTwist_colinear_iff
+  - ClassicalFPP.pairCharacterTwist_action
+  - ClassicalFPP.pairCharacterTwist_intertwines_iff
   - ClassicalFPP.SectionFour.pairCharacterTwist_irreducible
   - ClassicalFPP.SectionFour.pairCharacterTwist_subquotient
   - ClassicalFPP.SectionFour.characterTwist_simple
   - ClassicalFPP.SectionFour.characterTwistLeviType_occurs_iff
   - ClassicalFPP.SectionFour.characterTwistLeviType_isotypic
-  - ClassicalFPP.SectionFour.pairCharacterTwist_atPoint
+  - ClassicalFPP.pairCharacterTwist_atPoint
   - ClassicalFPP.SectionFour.pairCharacterTwistFormEquiv_apply
   - ClassicalFPP.SectionFour.pairCharacterTwist_unitarizable_iff
-  - ClassicalFPP.SectionFour.tangentFunctional_groupLike_pow
+  - ClassicalFPP.tangentFunctional_groupLike_pow
   - ClassicalFPP.SectionFour.pairDeterminantCharacter_unitary
   - ClassicalFPP.SectionFour.first_level_indefinite_of_selected_character_twist
   - ClassicalFPP.SectionFour.translateUnitaryBlock_content
@@ -1089,19 +1117,19 @@ lean:
   - ClassicalFPP.SectionFour.unitaryInducingCartanCoordinate_reflection
   - ClassicalFPP.SectionFour.unitaryCompactTranslationCharacter_eq_det
   - ClassicalFPP.SectionFour.unitaryDefiningDeterminant_hasInducingCharacter
-  - ClassicalFPP.SectionFour.inversePairCharacter_differential
-  - ClassicalFPP.SectionFour.pairCharacterTwist_cancel_intertwines
-  - ClassicalFPP.SectionFour.pairCharacterTwist_inverse_intertwines
-  - ClassicalFPP.SectionFour.pairCharacterTwist_reverse_inverse_intertwines
-  - ClassicalFPP.SectionFour.pairCharactersCompatible_inverse
-  - ClassicalFPP.SectionFour.pairCharacterTwist_restriction_iff
-  - ClassicalFPP.SectionFour.pairRestriction_comp_source
-  - ClassicalFPP.SectionFour.pairRestriction_comp_target
-  - ClassicalFPP.SectionFour.pairCharacterTwist_move_right_restriction
-  - ClassicalFPP.SectionFour.pairCharacterTwist_move_right
-  - ClassicalFPP.SectionFour.pairCharacterTwist_injective
-  - ClassicalFPP.SectionFour.pairCharacterTwist_coinduced
-  - ClassicalFPP.SectionFour.pairCharacterTwist_zuckerman
+  - ClassicalFPP.inversePairCharacter_differential
+  - ClassicalFPP.pairCharacterTwist_cancel_intertwines
+  - ClassicalFPP.pairCharacterTwist_inverse_intertwines
+  - ClassicalFPP.pairCharacterTwist_reverse_inverse_intertwines
+  - ClassicalFPP.pairCharactersCompatible_inverse
+  - ClassicalFPP.pairCharacterTwist_restriction_iff
+  - ClassicalFPP.pairRestriction_comp_source
+  - ClassicalFPP.pairRestriction_comp_target
+  - ClassicalFPP.pairCharacterTwist_move_right_restriction
+  - ClassicalFPP.pairCharacterTwist_move_right
+  - ClassicalFPP.pairCharacterTwist_injective
+  - ClassicalFPP.pairCharacterTwist_coinduced
+  - ClassicalFPP.pairCharacterTwist_zuckerman
   - ClassicalFPP.SectionFour.pairCharacterTwist_cohomology
   - ClassicalFPP.SectionFour.pairCharacterTwist_derivedZuckerman
   - ClassicalFPP.SectionFour.unitaryNormalizedInflation_characterTwist
@@ -1272,10 +1300,10 @@ lean:
   - ClassicalFPP.SectionFour.originalFoldedUnitaryCompactCoordinates_bottom
   - ClassicalFPP.SectionFour.originalSymplecticDefiningActionHom_linear
   - ClassicalFPP.SectionFour.originalSymplecticDefiningAction_differential
-  - ClassicalFPP.SectionFour.originalSymplecticDefiningPairModule_action
-  - ClassicalFPP.SectionFour.originalSymplecticDefiningPairModule_compact
-  - ClassicalFPP.SectionFour.originalCompactLeviDefiningPairModule_action
-  - ClassicalFPP.SectionFour.originalCompactLeviDefiningPairModule_compact
+  - ClassicalFPP.SectionFour.originalSymplecticDefiningGKModule_action
+  - ClassicalFPP.SectionFour.originalSymplecticDefiningGKModule_compact
+  - ClassicalFPP.SectionFour.originalCompactLeviDefiningGKModule_action
+  - ClassicalFPP.SectionFour.originalCompactLeviDefiningGKModule_compact
   - ClassicalFPP.SectionFour.compactUnitaryProductAlgebraicPointsSeparate
   - ClassicalFPP.SectionFour.compactFactorAlgebraicPointsSeparate
   - ClassicalFPP.SectionFour.originalCompactRotation_compact_commute
@@ -1802,19 +1830,19 @@ verification:
   alignment: aligned
 generality:
   reviewed: true
-  verdict: "The full general matrix tensor-occurrence theorem is proved from the actual dual simple-root-power presentation and the highest-vector intertwiner. The original rational compact comparison is proved; the exact OriginalRationalTensorOccurrenceStatement and the original raised, lowered and directional neighbours now follow with no additional multiplicity or equivariance hypothesis. The signature and lowest-type correspondence are the supplied Theorem 2.3. Full 4.2 still requires transfer of a witness on the actual unitary factor Y of the selected determinant twist to its full original Levi via the constructed pair product, and the permitted reversal application. A newly assumed isomorphism with an independently selected standard representation cannot replace that actual factor step. Only full numbered 4.1 and 4.6 are complete."
+  verdict: "The full general matrix tensor-occurrence theorem is proved from the actual dual simple-root-power presentation and the highest-vector intertwiner. The original rational compact comparison is proved; the exact OriginalRationalTensorOccurrenceStatement and the original raised, lowered and directional neighbours now follow with no additional multiplicity or equivariance hypothesis. The signature and lowest-type correspondence are Theorem 2.3. Full 4.2 still requires transfer of a witness on the actual unitary factor Y of the selected determinant twist to its full original Levi via the constructed pair product, and the permitted reversal application. A newly assumed isomorphism with an independently selected standard representation cannot replace that actual factor step. Only full numbered 4.1 and 4.6 are complete."
 ---
 
-**Current scope.** Theorem original_lemma42_all_content_levels proves the directional signature transfer for the actual coarse Levi combining all nonzero content levels, together with the adjacent-content inequality. It constructs the actual tensor factors and fixed complementary compact type, and proves permitted reversal gives a lowest compact type of the same original representation before all sign assumptions, preserving the absolute shifted-site multiset. Only the chosen reversed block requires nonzero paired exponents; unreversed zero exponents remain allowed. The original same-vector determinant-twist correspondence and rational Pieri occurrences are proved. The result is relative to the supplied Theorem 2.3, standard unitary realization and genuine real-form/compact-type/datum identifications, and the supplied unitary reversal theorem; no extra whole-Levi occurrence, minimum, ambient dominance, or ambient positivity hypothesis is introduced.
+**Current scope.** Theorem original_lemma42_all_content_levels proves the directional signature transfer for the actual coarse Levi combining all nonzero content levels, together with the adjacent-content inequality. It constructs the actual tensor factors and fixed complementary compact type, and proves permitted reversal gives a lowest compact type of the same original representation before all sign assumptions, preserving the absolute shifted-site multiset. Only the chosen reversed block requires nonzero paired exponents; unreversed zero exponents remain allowed. The original same-vector determinant-twist correspondence and rational Pieri occurrences are proved. The proof applies [Theorem 2.3](../../paper/02.md#result-2-3). It assumes the standard unitary realization and genuine real-form/compact-type/datum identifications, and the supplied unitary reversal theorem; no extra whole-Levi occurrence, minimum, ambient dominance, or ambient positivity hypothesis is introduced.
 
 
-# Directional unfolding in Lemma 4.2
+# Directional unfolding in [Lemma 4.2](../../paper/04.md#result-4-2)
 
 Let $n\geq0$, let $\mu=(\mu_0,\ldots,\mu_{n-1})\in\mathbb Z^n$ be weakly decreasing, and put
 $$
 y_a=\mu_a+n-1-2a\qquad(0\leq a<n).
 $$
-Let $c_a$ be its signed contents, as defined in Lemma 4.1. Put
+Let $c_a$ be its signed contents, as defined in [Lemma 4.1](../../paper/04.md#result-4-1). Put
 $$
 d=\#\{a:y_a>0\},\qquad e=n-d.
 $$
@@ -2043,7 +2071,7 @@ Suppose $m=0$. In the addition case, dominance of $\mu^+$ implies that a change 
 
 In the removal case, dominance of $\mu^-$ similarly implies that a change in row $a$ must be accompanied by a change in row $a+1$. The same contradiction shows that row $a$ is unchanged. Since $\check T_{e_a}=-T_{E_{a+1,a}}$, it follows that $\check T_{e_a}Q_{ij}=0$. This proves all the defining conditions of the two multiplicity spaces. The external theorem gives a nonzero homomorphism in each case, and irreducibility of its source implies injectivity. $\square$
 
-In the situation of Lemma 4.2, the first proposition supplies dominance of $\mu^\pm$ and the strict inequality $\mu_i>\mu_j$ from the outer row inequalities. Thus neither ambient dominance nor the strict strip inequality is an additional hypothesis in the resulting two tensor-embedding assertions.
+In the situation of [Lemma 4.2](../../paper/04.md#result-4-2), the first proposition supplies dominance of $\mu^\pm$ and the strict inequality $\mu_i>\mu_j$ from the outer row inequalities. Thus neither ambient dominance nor the strict strip inequality is an additional hypothesis in the resulting two tensor-embedding assertions.
 
 **Lemma.** Let $B$ be a commutative complex Hopf algebra, let $K$ be a connected real Lie group, and let $\varepsilon:K\to\operatorname{Spec}(B)(\mathbb C)$ be a group homomorphism whose evaluations separate elements of $B$. Let $T$ and $F$ be finite-dimensional right $B$-comodules with coactions $d_T$ and $d_F$, and suppose that the induced representations of $K$ are smooth. Fix an isomorphism from the complexified Lie algebra of $K$ to $\mathfrak{gl}_r(\mathbb C)$, under which the actual differentiated actions agree with the source and tensor actions used above. Then every intertwining map $f:T\to F$ for these matrix Lie algebra actions is a rational intertwining map, namely
 $$
@@ -2056,7 +2084,7 @@ In particular, a nonzero such map from an irreducible rational compact type prov
 **Definition.** Write $S_r$ for the complex vector space of symmetric $r\times r$ matrices, and put
 $$
 \mathfrak p_{\mathrm{mat}}=
-\left\{\begin{pmatrix}0&B\\C&0\end{pmatrix}:B,C\in S_r\right\}
+\left\{\begin{pmatrix}0&B\\ C&0\end{pmatrix}:B,C\in S_r\right\}
 \subset\mathfrak{sp}_{2r}(\mathbb C).
 $$
 For $g\in\operatorname{GL}_r(\mathbb C)$, set
@@ -2065,7 +2093,7 @@ D(g)=\begin{pmatrix}g&0\\0&g^{-t}\end{pmatrix},
 \qquad
 q_+(B)=\begin{pmatrix}0&B\\0&0\end{pmatrix},
 \qquad
-q_-(C)=\begin{pmatrix}0&0\\C&0\end{pmatrix}.
+q_-(C)=\begin{pmatrix}0&0\\ C&0\end{pmatrix}.
 $$
 
 **Proposition.** The map $(B,C)\mapsto q_+(B)+q_-(C)$ is a linear isomorphism $S_r\oplus S_r\simeq\mathfrak p_{\mathrm{mat}}$. Conjugation by $D(g)$ acts on the two summands by
@@ -2140,7 +2168,7 @@ R=\begin{pmatrix}\frac12 I_r&\frac{\mathrm i}{2}I_r\\\mathrm i I_r&I_r\end{pmatr
 \qquad
 H=\begin{pmatrix}I_r&0\\0&-I_r\end{pmatrix}.
 $$
-Write $J=\begin{pmatrix}0&-I_r\\I_r&0\end{pmatrix}$ for the matrix of the standard symplectic form.
+Write $J=\begin{pmatrix}0&-I_r\\ I_r&0\end{pmatrix}$ for the matrix of the standard symplectic form.
 
 **Proposition.** One has $LR=RL=I_{2r}$, $L^tJL=J$, and $RJL=\mathrm iH$. Consequently,
 $$
@@ -2226,7 +2254,7 @@ K_{\mathbb R}=\operatorname{Sp}_{2r}(\mathbb R)\cap\operatorname O_{2r}(\mathbb 
 $$
 Regard each element of $K_{\mathbb R}$ as an element of $K_{\mathbb C}$ by extending its matrix entries to $\mathbb C$. Every $g\in K_{\mathbb R}$ has a unique expression
 $$
-g=\begin{pmatrix}A&-B\\B&A\end{pmatrix},\qquad A,B\in M_r(\mathbb R).
+g=\begin{pmatrix}A&-B\\ B&A\end{pmatrix},\qquad A,B\in M_r(\mathbb R).
 $$
 Define $u(g)=A+\mathrm iB$ and $q(g)=A-\mathrm iB$. The representation $q$ is the conjugate defining representation used for the coordinate phase weights.
 
@@ -2250,7 +2278,7 @@ $$
 
 **Proof.** Since $gJ=Jg$, comparison of the four blocks gives the asserted expression for $g$. Direct multiplication by the fixed matrices $R$ and $L$ gives
 $$
-R\begin{pmatrix}A&-B\\B&A\end{pmatrix}L
+R\begin{pmatrix}A&-B\\ B&A\end{pmatrix}L
 =\begin{pmatrix}A+\mathrm iB&0\\0&A-\mathrm iB\end{pmatrix}.
 $$
 The preceding group isomorphism therefore gives $\beta(g)=A+\mathrm iB$ and $\beta(g)^{-t}=A-\mathrm iB=q(g)$. Substitute these equalities in the two preceding conjugation formulas. The coordinate-rotation formula follows by taking $A=\operatorname{diag}(\cos t_j)$ and $B=\operatorname{diag}(\sin t_j)$. This completes the proof. $\square$
@@ -2592,7 +2620,7 @@ Suppose that $h_r(Z)=h_r(W)$. Then $p_Z$ and $p_W$ agree on every entry of $T_{\
 
 A left-invariant derivation is uniquely determined by its value at the identity: after the canonical identification $\mathscr K_{r,\mathbb C}\otimes_{\mathbb C}\mathbb C\simeq\mathscr K_{r,\mathbb C}$, it is recovered by $(\mathrm{id}\otimes\partial_Z)\Delta$. Hence $Z=W$, proving injectivity of $h_r$. Since $c_r$ is an isomorphism, $j_r=c_r^{-1}h_r$ is also injective. $\square$
 
-**Scope.** The cut, unfolding, dominance, horizontal-strip, determinant-character, root-operator and trace-duality assertions are proved. The two tensor embeddings retain the general input `MatrixTensorOccurrenceStatement`; the PRV theorem itself is not proved there. The complexification, original algebraic compact tangent isomorphism, differentiated adjoint actions, concrete complex matrix-group isomorphism and both group conjugation formulas are proved. The full complexified canonical compact coordinate Hopf algebra is explicitly isomorphic to the general-linear coordinate algebra. Its original defining point map is bijective, and complex algebraic points separate the entire coordinate algebra. The original rational noncompact subrepresentations are constructed from the explicitly specified rational defining representation and original adjoint identification above. The canonical original rational adjoint coaction, its rational bracket morphism, its faithful compact tangent homomorphism and its exact bracket differential are now constructed. The full tangent image and original real Cartan pair are proved below. The selected-Levi defining representation, complete folded inducing constituent, analytic compatibility and original permitted-reversal application remain open. The full signature-transfer statement of Lemma 4.2 is not yet proved.
+**Scope.** The cut, unfolding, dominance, horizontal-strip, determinant-character, root-operator and trace-duality assertions are proved. The two tensor embeddings retain the general input `MatrixTensorOccurrenceStatement`; the PRV theorem itself is not proved there. The complexification, original algebraic compact tangent isomorphism, differentiated adjoint actions, concrete complex matrix-group isomorphism and both group conjugation formulas are proved. The full complexified canonical compact coordinate Hopf algebra is explicitly isomorphic to the general-linear coordinate algebra. Its original defining point map is bijective, and complex algebraic points separate the entire coordinate algebra. The original rational noncompact subrepresentations are constructed from the explicitly specified rational defining representation and original adjoint identification above. The canonical original rational adjoint coaction, its rational bracket morphism, its faithful compact tangent homomorphism and its exact bracket differential are now constructed. The full tangent image and original real Cartan pair are proved below. The [transfer in Lemma 4.2](../../../../lean/ClassicalFPP/SectionFourCoarseLemma42.lean#L176) uses the actual selected Levi representation and its determinant twist under the hypotheses stated above.
 
 [Folded weights](../../../../lean/ClassicalFPP/SectionFourFoldedWeight.lean), [trace calculation](../../../../lean/ClassicalFPP/SectionFourSymmetricTrace.lean), and [symplectic Lie algebra action](../../../../lean/ClassicalFPP/SectionFourSymplecticRadical.lean).
 [Determinant character](../../../../lean/ClassicalFPP/SectionFourSymmetricDeterminant.lean) and [symplectic group action](../../../../lean/ClassicalFPP/SectionFourSymplecticGroupCharacter.lean).
@@ -2643,7 +2671,7 @@ because $\det A\neq0$. Taking powers proves unitarity. Differentiation of the de
 
 **Proof.** Untwist the two complete isotypic spaces and the identical Hermitian form. The bottom-layer theorem transfers both spaces to $X$ with a common nonzero real normalization. Multiplication of the two diagonal form values therefore introduces the square of that normalization and preserves their negative product. The assumed tensor occurrence places the second type in the first noncompact level. $\square$
 
-The corollary is proved by `first_level_indefinite_of_selected_character_twist`. It takes the bottom-layer theorem as the explicitly quoted input `Theorem23Statement`; it introduces no assertion of that input. The remaining original representation-theoretic obligation in Lemma 4.2 is to identify its folded unitary representation with the determinant twist of the actual selected Levi factor, with its complete inducing character and its prescribed singular constituent. Agreement of infinitesimal characters alone is insufficient for that identification.
+The corollary is proved by `first_level_indefinite_of_selected_character_twist`. It takes `Theorem23Statement` as a hypothesis. In the application this hypothesis follows from `ClassicalFPP.theorem23`. The representation-theoretic comparison needed in [Lemma 4.2](../../paper/04.md#result-4-2) identifies its folded unitary representation with the determinant twist of the actual selected Levi factor, with its complete inducing character and its prescribed singular constituent. Agreement of infinitesimal characters alone is insufficient for that identification.
 
 
 ## Complete compact inducing characters
@@ -2696,13 +2724,13 @@ An exact equivalence preserves injective objects. Twist an injective resolution 
 
 The compatible characters in this corollary are constructed by restriction from the original ambient trace character; they are not additional representation-identification hypotheses. In `unitaryDefiningDeterminant_selectedConstituent`, an actual finite-dimensional defining pair module, with its specified original Lie and compact-point matrices, constructs the ambient determinant character and proves the full translated selected-constituent assertion. In `unitaryDefiningDeterminantCharacter_unitary`, the prescribed unitary real conjugations prove its unitarity directly. Hence the earlier identity correspondence on invariant Hermitian forms applies without an auxiliary form on the defining module.
 
-For the original symplectic application, the remaining obligation is to construct or identify these unitary coordinates and this defining representation on the actual positive-block Levi selected from $X$, and to match the folded datum and prescribed lowest type with that original constituent. The full canonical symplectic tangent image and original real Cartan pair are now constructed. The analytic comparison, original selected positive-block Levi application and permitted-reversal application remain open. These results do not certify the full transfer assertion of Lemma 4.2.
+For [Lemma 4.2](../../paper/04.md#result-4-2) one uses the unitary coordinates of the positive-block factor selected from $X$. The folded weight is the highest weight of its prescribed determinant twist. The signature transfer requires the given directional witness on this factor.
 
-## The mathematical comparison required for Lemma 4.2
+## The mathematical comparison required for [Lemma 4.2](../../paper/04.md#result-4-2)
 
 The following argument specifies the representation-theoretic comparison which must still be established in Lean. The numbered lemma remains formally incomplete. In particular, equality of infinitesimal characters alone is not the assertion below.
 
-**Definition.** Let $X$ be an irreducible Hermitian $(\mathfrak{sp}_{2n}(\mathbb C),U(n))$-module with a prescribed lowest highest weight $\mu=(\mu_1,\ldots,\mu_n)$. Put $y_i=\mu_i+n+1-2i$ and $c_i=\operatorname{sgn}(y_i)\max\{0,g(|y_i|)\}$, with $g$ as in Lemma 4.1. Write $d=\#\{i:y_i>0\}$ and $e=n-d$. The signed coordinates $f_i$ are $e_i$ on the first row and $-e_i$ on the reversed second row. Here $e_1,\ldots,e_n$ denote the standard compact weights. Write $S\mu$ for the weight expressed in the $f_i$ coordinates. Thus
+**Definition.** Let $X$ be an irreducible Hermitian $(\mathfrak{sp}_{2n}(\mathbb C),U(n))$-module with a prescribed lowest highest weight $\mu=(\mu_1,\ldots,\mu_n)$. Put $y_i=\mu_i+n+1-2i$ and $c_i=\operatorname{sgn}(y_i)\max\{0,g(|y_i|)\}$, with $g$ as in [Lemma 4.1](../../paper/04.md#result-4-1). Write $d=\#\{i:y_i>0\}$ and $e=n-d$. The signed coordinates $f_i$ are $e_i$ on the first row and $-e_i$ on the reversed second row. Here $e_1,\ldots,e_n$ denote the standard compact weights. Write $S\mu$ for the weight expressed in the $f_i$ coordinates. Thus
 $$
 \widehat\mu=S\mu+(e\mathbf 1_d\mid d\mathbf 1_e).
 $$
@@ -2757,7 +2785,7 @@ Together with $\theta(X)=-X^t$ on $\mathfrak{sp}_{2r}(\mathbb R)$ and the origin
 
 **Proof.** If $H$ lies in the displayed subalgebra, then $1+\epsilon H$ is simultaneously symplectic and orthogonal over $\mathbb C[\epsilon]/(\epsilon^2)$. Evaluation at this matrix gives a point whose constant part is the identity and whose tangent is $H$. This proves surjectivity onto the fixed subalgebra. Faithfulness of the defining tangent was proved above. Complexification carries the real fixed subalgebra onto the entire complex fixed subalgebra: the real positive and negative eigenspaces of an involution are complementary, and their scalar extensions remain complementary. Finally, the faithful symplectic matrix representation proves positivity of the Cartan form for negative transpose. The already constructed original rational adjoint action preserves brackets and has differential $[H,-]$. These are all the defining properties of the Cartan pair. $\square$
 
-The theorem `compactOriginalTangentInclusion_range` proves the full range equality without assuming an existing Cartan pair. The definition `originalSymplecticCartanPair` assembles all these original objects. The selected positive-block unitary Levi and its full folded inducing datum remain the required application for full Lemma 4.2.
+The theorem `compactOriginalTangentInclusion_range` proves the full range equality without assuming an existing Cartan pair. The definition `originalSymplecticCartanPair` assembles all these original objects. The selected positive-block unitary Levi and its full folded inducing datum remain the required application for full [Lemma 4.2](../../paper/04.md#result-4-2).
 
 
 ## Original symplectic centralizers at positive levels
@@ -2766,7 +2794,7 @@ The theorem `compactOriginalTangentInclusion_range` proves the full range equali
 $$
 D=\operatorname{diag}(\varepsilon_i),\quad
 P=\begin{pmatrix}I&0\\0&D\end{pmatrix},\quad
-J=\begin{pmatrix}0&-I\\I&0\end{pmatrix},\quad
+J=\begin{pmatrix}0&-I\\ I&0\end{pmatrix},\quad
 H=\begin{pmatrix}0&-\operatorname{diag}(\varepsilon_i c_i)\\
 \operatorname{diag}(\varepsilon_i c_i)&0\end{pmatrix}.
 $$
@@ -2791,7 +2819,7 @@ The defining matrices satisfy $\iota_\varepsilon(X^*)=\iota_\varepsilon(X)^t$. F
 
 **Proof.** The equalities $P^t=P$ and $P^2=I$ make conjugation by $P$ an involutive real algebra automorphism. Moreover,
 $$
-PJP=\begin{pmatrix}0&-D\\D&0\end{pmatrix}
+PJP=\begin{pmatrix}0&-D\\ D&0\end{pmatrix}
 =\operatorname{diag}(D,D)J.
 $$
 Realification is an injective real algebra homomorphism, carries conjugate transpose to transpose, and has image exactly the real matrices commuting with $J$. A matrix commuting with a rotation whose levels are all positive also commutes with $J$. This follows directly from the four block commutation equations: the sums $c_i+c_j$ are nonzero, so the lower diagonal block equals the upper diagonal block and the upper off-diagonal block is the negative of the lower off-diagonal block. Conjugation by $P$ transforms $H$ to this positive rotation. Thus every matrix in the original centralizer has unique signed realification coordinates.
@@ -2843,7 +2871,7 @@ H_I^{-1}=\begin{pmatrix}0&\operatorname{diag}(a_i^{-1})\\
 $$
 Write a matrix commuting with $\operatorname{diag}(0,H_I)$ in two-by-two blocks. Its off-diagonal blocks satisfy $B H_I=0$ and $H_I C=0$. Multiplication by the displayed inverse gives $B=C=0$. The remaining commutation equation is exactly commutation of the lower diagonal block with $H_I$. The group form equation for $\operatorname{diag}(J_Z,J_I)$ is consequently equivalent to the two separate symplectic form equations, and the Lie form equation separates in the same way. These assertions apply to the original matrices and their original inverses. Apply the previously proved positive-level group and Lie algebra identifications to the second block. Reindex back by $s^{-1}$. The matrix formulas follow from these same constructions. $\square$
 
-The complete isomorphisms are `fullSymplecticLeviGroupEquiv` and `fullSymplecticLeviLieEquiv`. Their matrix theorems retain the original ambient standard symplectic order. The general direct-sum assertions from `SectionSixZeroCentralizer` apply to arbitrary bilinear defining forms, so they apply to the alternating forms $J_Z,J_I$ as used here. This completes the zero-eigenspace comparison for the displayed original signed Cartan coordinates. The remaining application must identify the algebraic compact coordinate maps and the full selected inducing datum attached to the prescribed original lowest type; full Lemma 4.2 is not asserted.
+The complete isomorphisms are `fullSymplecticLeviGroupEquiv` and `fullSymplecticLeviLieEquiv`. Their matrix theorems retain the original ambient standard symplectic order. The general direct-sum assertions from `SectionSixZeroCentralizer` apply to arbitrary bilinear defining forms, so they apply to the alternating forms $J_Z,J_I$ as used here. This completes the zero-eigenspace comparison for the displayed original signed Cartan coordinates. The remaining application must identify the algebraic compact coordinate maps and the full selected inducing datum attached to the prescribed original lowest type; full [Lemma 4.2](../../paper/04.md#result-4-2) is not asserted.
 
 
 ## The original algebraic compact Levi and its complexification
@@ -2892,7 +2920,7 @@ $$
 $$
 For $c_i\ne c_j$, the image of the nonzero real scalar $c_j-c_i$ is a unit in every coefficient algebra, including the coordinate algebra itself. Thus $A_{ij}=0$. This completes the proof. $\square$
 
-The assertions are proved by the nine compact-Levi sources. In particular, `compactLeviGeneralLinearPoints_mem_range_iff` retains the original real matrix equations, and `compactLeviBlockPoints_mem_range_iff` identifies the full complexified block centralizer over every complex coefficient algebra. The factorwise compact coordinates and negative-axis contragredient convention are proved below. Their application to the original selected defining pair module and complete folded inducing constituent remains open for full Lemma 4.2.
+The assertions are proved by the nine compact-Levi sources. In particular, `compactLeviGeneralLinearPoints_mem_range_iff` retains the original real matrix equations, and `compactLeviBlockPoints_mem_range_iff` identifies the full complexified block centralizer over every complex coefficient algebra. The factorwise compact coordinates and negative-axis contragredient convention are proved below. [Lemma 4.2](../../paper/04.md#result-4-2) applies these comparisons to the selected factor.
 
 
 ## The compact factor and the negative folded coordinates
@@ -2923,7 +2951,7 @@ $$
 $$
 This operation commutes with every homomorphism of commutative coefficient rings. Evaluation of the full general-linear coordinate algebra at the inverse transpose of its generic matrix therefore defines an involutive algebra automorphism. The preceding multiplication identity, applied to the universal comultiplication equation, proves preservation of comultiplication; evaluation at the identity proves preservation of counit. Tensor the identity on the first factor with this Hopf-algebra automorphism on the second, and compose with the first isomorphism. The generic matrices then map to $A$ and $(D^{-1})^t$, as asserted. This completes the proof. $\square$
 
-The original and folded isomorphisms are `compactFactorHopfEquiv` and `compactFoldedFactorHopfEquiv`. The latter's top and bottom matrix identities retain the literal original positive block and the inverse transpose of the literal original negative block. Their actual selected-Levi specialization uses the prescribed $\lambda_a(\mu)$ index partition and defining pair module. The independent inducing-character comparison is separate from transfer of a witness on the actual factor. These results do not assert full Lemma 4.2.
+The original and folded isomorphisms are `compactFactorHopfEquiv` and `compactFoldedFactorHopfEquiv`. The latter's top and bottom matrix identities retain the literal original positive block and the inverse transpose of the literal original negative block. Their actual selected-Levi specialization uses the prescribed $\lambda_a(\mu)$ index partition and defining pair module. The independent inducing-character comparison is separate from transfer of a witness on the actual factor. These results do not assert full [Lemma 4.2](../../paper/04.md#result-4-2).
 
 **Corollary.** The folded Hopf-algebra isomorphism induces an explicit multiplicative equivalence between the complex algebraic points of the original real compact factor and $\operatorname{GL}_p(\mathbb C)\times\operatorname{GL}_q(\mathbb C)$. The positive generic coordinate entries are the entries of $A$, and the negative generic coordinate entries are the entries of $(D^{-1})^t$.
 
@@ -2962,7 +2990,7 @@ H_cj_\varepsilon(x)=ia\,j_\varepsilon(x).
 $$
 Conversely, if $(u,v)\in E_{ia}$, the lower coordinate equation gives $a\varepsilon_i u_i=ia v_i$ for every $i$. Since $a\ne0$, this implies $v_i=-i\varepsilon_i u_i$. Projection onto the first $r$ coordinates is therefore the inverse of $j_\varepsilon$. The dimension assertion follows. This completes the proof. $\square$
 
-The constructions are `originalSymplecticDefiningPairModule`, `originalCompactLeviDefiningPairModule`, `originalRotationLeviPair` and `originalPositiveFactorDefiningModule`. The equivalence `originalPositiveFactorDefiningEquiv` supplies the displayed original eigenbasis. Its full Lie and compact matrix comparison is proved below. The original real conjugation and native phase, the original $\lambda_a(\mu)$ index partition and the complete selected inducing constituent comparison remain necessary for full Lemma 4.2.
+The constructions are `originalSymplecticDefiningGKModule`, `originalCompactLeviDefiningGKModule`, `originalRotationLeviPair` and `originalPositiveFactorDefiningModule`. The equivalence `originalPositiveFactorDefiningEquiv` supplies the displayed original eigenbasis. Its full Lie and compact matrix comparison is proved below. The original real conjugation and native phase, the original $\lambda_a(\mu)$ index partition and the complete selected inducing constituent comparison remain necessary for full [Lemma 4.2](../../paper/04.md#result-4-2).
 
 
 ## The full defining matrices on the original positive eigenspace
@@ -2973,7 +3001,7 @@ Q_\varepsilon=
 \begin{pmatrix}I&-iD/2\\-iD&I/2\end{pmatrix},
 \qquad
 R_\varepsilon=
-\begin{pmatrix}I/2&iD/2\\iD&I\end{pmatrix}.
+\begin{pmatrix}I/2&iD/2\\ iD&I\end{pmatrix}.
 $$
 For $Y\in\mathfrak l_c$, let $A(Y)$ denote the upper-left block of $R_\varepsilon YQ_\varepsilon$.
 
@@ -3019,7 +3047,7 @@ Both formulas refer to the original defining pair representation.
 
 **Proof.** Apply the determinant construction to the already constructed finite-dimensional original positive eigenspace representation. Differentiation of the determinant gives the trace of its Lie action. Evaluation at a compact point gives the determinant of its compact action. Apply the two matrix identities of the theorem and take the power $n+1$. This completes the proof. $\square$
 
-The principal declarations are `originalPositiveFactorLieEquiv`, `originalPositiveFactorDefining_action_matrix`, `originalPositiveFactorDefining_compact_matrix`, `originalPositiveFactorDeterminant_differential` and `originalPositiveFactorDeterminant_compact`. These construct the original complex defining matrix comparison. Its real conjugation and native-phase application, the original $\lambda_a(\mu)$ partition and the full inducing-character and prescribed-constituent comparison remain necessary for full Lemma 4.2. No unrestricted reversal at a zero split exponent is asserted.
+The principal declarations are `originalPositiveFactorLieEquiv`, `originalPositiveFactorDefining_action_matrix`, `originalPositiveFactorDefining_compact_matrix`, `originalPositiveFactorDeterminant_differential` and `originalPositiveFactorDeterminant_compact`. These construct the original complex defining matrix comparison. Its real conjugation and native-phase application, the original $\lambda_a(\mu)$ partition and the full inducing-character and prescribed-constituent comparison remain necessary for full [Lemma 4.2](../../paper/04.md#result-4-2). No unrestricted reversal at a zero split exponent is asserted.
 
 
 ## The original real conjugation and the unitary determinant character
@@ -3063,12 +3091,12 @@ The upper symmetric summand becomes the negative of the lower symmetric summand,
 
 **Proof.** Use the original defining compact points and the verified original adjoint formula to construct $(\Phi,\alpha)$. The previously proved native-phase transport applies to this actual coordinate pair and gives both displayed identities and both symmetric-summand identities. This completes the proof. $\square$
 
-Application of these native coordinates to the original $\lambda_a(\mu)$ index partition, and the complete inducing-character and prescribed-constituent comparison, remain necessary for full Lemma 4.2.
+Application of these native coordinates to the original $\lambda_a(\mu)$ index partition, and the complete inducing-character and prescribed-constituent comparison, remain necessary for full [Lemma 4.2](../../paper/04.md#result-4-2).
 
 
 ## The original content grading and its complete Levi
 
-**Definition.** Let $n\geq0$, let $\mu=(\mu_1,\ldots,\mu_n)$ be an integral weight, and let $c_i$ be its signed contents as defined in Lemma 4.1. Put
+**Definition.** Let $n\geq0$, let $\mu=(\mu_1,\ldots,\mu_n)$ be an integral weight, and let $c_i$ be its signed contents as defined in [Lemma 4.1](../../paper/04.md#result-4-1). Put
 $$
 Z=\{i:c_i=0\},\qquad
 \mathcal A=\{a>0:\exists i,\ |c_i|=a\},\qquad
@@ -3076,7 +3104,7 @@ I_a=\{i:|c_i|=a\}.
 $$
 For $a\in\mathcal A$, put $I_a^+=\{i:c_i=a\}$, $I_a^-=\{i:c_i=-a\}$, $p_a=|I_a^+|$, and $q_a=|I_a^-|$. Define $\varepsilon_i=1$ if $c_i>0$ and $\varepsilon_i=-1$ if $c_i<0$. Finally, for a real diagonal matrix $D_c=\operatorname{diag}(c_i)$, put
 $$
-W_c=\begin{pmatrix}0&-D_c\\D_c&0\end{pmatrix},
+W_c=\begin{pmatrix}0&-D_c\\ D_c&0\end{pmatrix},
 \qquad H_c=i\otimes W_c.
 $$
 
@@ -3099,7 +3127,7 @@ Z_{\mathfrak{sp}_{2n}(\mathbb R)}(W_c)
 $$
 The equivalences retain the original defining matrices: the same index permutation carries the original symplectic form to the standard symplectic form and $W_c$ to the zero extension of all signed positive-level rotations. On each fibre, the explicit enumeration of $I_a^+\sqcup I_a^-$ carries its signature matrix and rotation to the canonical matrices of signature $(p_a,q_a)$.
 
-**Proof.** The native phase sends $iW_c$ to $\operatorname{diag}(D_c,-D_c^t)$. Since $i\ne0$, multiplication by $i$ does not change the centralizer. The identification with the signed compact parameter follows from the existence and uniqueness assertion of Lemma 4.1.
+**Proof.** The native phase sends $iW_c$ to $\operatorname{diag}(D_c,-D_c^t)$. Since $i\ne0$, multiplication by $i$ does not change the centralizer. The identification with the signed compact parameter follows from the existence and uniqueness assertion of [Lemma 4.1](../../paper/04.md#result-4-1).
 
 Each nonzero content has one positive absolute value and one sign. This proves that the displayed partition is exhaustive and disjoint. Reindexing both halves of the defining symplectic space by this partition preserves the standard alternating matrix. It carries $W_c$ to the full zero-extended rotation with values $\varepsilon_i a$. Apply the established full symplectic centralizer equivalences. Within $I_a$, the positive and negative subsets are disjoint and exhaustive because $a>0$; enumeration of these two subsets gives the stated canonical signature coordinates. This completes the proof. $\square$
 
@@ -3160,10 +3188,10 @@ The same original highest vector gives the translated highest weight.
 
 **Proof.** The contragredient matrix is the transpose of the matrix at the inverse point. The original compact action identifies the latter with the inverse original matrix. This gives the native universal blocks $(A^{-1})^t$ and $D$, and their full determinant point character. On the compact diagonal torus, multiplication by this character adds $n+1$ to each integer exponent. The character is one on both standard upper unipotent groups, so the original highest vector remains fixed. This completes the proof. $\square$
 
-**Scope.** The independent coefficient and induction comparisons retain the supplied full unitary induction coordinates and the stated point-separation hypothesis. The native compact action and highest-weight translation are proved for the original canonical factor. Their original symplectic application to an independently specified diagram retains its full inducing datum. This is separate from transfer of a witness on the actual unitary factor. The condition called Selects supplies a subquotient presentation; it does not by itself supply irreducibility, a prescribed compact type or uniqueness. The actual-factor transfer in Lemma 4.2 does not infer these assertions from a shared lowest weight or infinitesimal character.
+**Scope.** The independent coefficient and induction comparisons retain the supplied full unitary induction coordinates and the stated point-separation hypothesis. The native compact action and highest-weight translation are proved for the original canonical factor. Their original symplectic application to an independently specified diagram retains its full inducing datum. This is separate from transfer of a witness on the actual unitary factor. The condition called Selects supplies a subquotient presentation; it does not by itself supply irreducibility, a prescribed compact type or uniqueness. The actual-factor transfer in [Lemma 4.2](../../paper/04.md#result-4-2) does not infer these assertions from a shared lowest weight or infinitesimal character.
 
 
-**Proposition (prescribed irreducible constituent).** Let $Y$ and $\widehat Y$ be the independently specified normalized inductions in the preceding theorem, and let $\chi=\det^m$. Let $X$ be an irreducible subquotient of $Y$ containing a prescribed irreducible compact type $\tau$. Suppose that the lowest-type correspondence of Theorem 2.3 singles out $\widehat X$ in $\widehat Y$: every irreducible subquotient of $\widehat Y$ containing $\tau\otimes\chi|_K$ is isomorphic to $\widehat X$. Then
+**Proposition (prescribed irreducible constituent).** Let $Y$ and $\widehat Y$ be the independently specified normalized inductions in the preceding theorem, and let $\chi=\det^m$. Let $X$ be an irreducible subquotient of $Y$ containing a prescribed irreducible compact type $\tau$. Suppose that the lowest-type correspondence of [Theorem 2.3](../../paper/02.md#result-2-3) singles out $\widehat X$ in $\widehat Y$: every irreducible subquotient of $\widehat Y$ containing $\tau\otimes\chi|_K$ is isomorphic to $\widehat X$. Then
 $$
 \widehat X\simeq X\otimes\chi.
 $$
@@ -3171,7 +3199,7 @@ No nonzero split-parameter hypothesis is required.
 
 **Proof.** The preceding theorem identifies $\widehat Y$ with $Y\otimes\chi$. Twist the submodule and quotient maps defining $X$ as a subquotient of $Y$, and compose the twisted inclusion with this isomorphism. Thus $X\otimes\chi$ is an irreducible subquotient of $\widehat Y$. The nonzero compact intertwining map from $\tau$ to $X$ remains a nonzero intertwining map from $\tau\otimes\chi|_K$ to $X\otimes\chi$. The stated uniqueness clause therefore gives the asserted isomorphism. This completes the proof. $\square$
 
-**Remaining application to Lemma 4.2.** Theorem 2.3 is an explicit input. The proposition does not by itself identify the inducing coordinates of the original symplectic Levi representation with the full folded datum, nor does it instantiate the uniqueness clause for that datum. These identifications and the original compact Cartan, root and factor restrictions remain necessary before applying the established bottom-layer signature comparison.
+**Application to [Lemma 4.2](../../paper/04.md#result-4-2).** [Theorem 2.3](../../paper/02.md#result-2-3) supplies the selected datum. The proposition does not by itself identify the inducing coordinates of the original symplectic Levi representation with the full folded datum, nor does it instantiate the uniqueness clause for that datum. These identifications and the original compact Cartan, root and factor restrictions remain necessary before applying the established bottom-layer signature comparison.
 
 
 **Theorem (compact weight datum of the original symplectic pair).** For every integer $n\geq0$, the original Cartan pair of $\mathrm{Sp}(2n,\mathbb R)$ admits the following compact weight datum. The compact Cartan is the inverse image of the diagonal matrices under its native compact Lie isomorphism with $\mathfrak{gl}_n(\mathbb C)$. Its roots are precisely $e_i-e_j$ for $i\ne j$, and each root space maps to $\mathbb C E_{ij}$. The coroot of $e_i-e_j$ maps to $E_{ii}-E_{jj}$ and is the bracket of the corresponding opposite root vectors. Here $E_{ij}$ denotes the matrix with entry one in position $(i,j)$ and all other entries zero, and $e_i$ is evaluation on the $i$th diagonal entry.
@@ -3186,7 +3214,7 @@ It is positive definite and invariant under every compact root reflection. The n
 
 The coordinate evaluations of weights are injective because the diagonal matrix units form a basis of the Cartan. Hence the displayed sum of squared absolute values is strictly positive for every nonzero weight. Reflection in $e_i-e_j$ exchanges the $i$th and $j$th coordinates, proving invariance. The original compact adjoint coaction preserves the noncompact summand, supplying the required rational subrepresentation. Finally, the established native grading formula identifies $iW_c$ with the diagonal matrix with entries $c_i$. This completes the proof. $\square$
 
-This constructs the compact weight datum itself. The full parabolic Cartan and its root restrictions, the original lowest-weight comparison, the actual Levi-factor restriction and the prescribed folded inducing datum remain necessary for the complete application of Lemma 4.2.
+This constructs the compact weight datum itself. The full parabolic Cartan and its root restrictions, the original lowest-weight comparison, the actual Levi-factor restriction and the prescribed folded inducing datum remain necessary for the complete application of [Lemma 4.2](../../paper/04.md#result-4-2).
 
 
 **Theorem (full original Cartan).** Let $\Phi$ be the established native complex Lie isomorphism from the complexification of the original real symplectic Lie algebra to $\mathfrak{sp}_{2n}(\mathbb C)$. Put
@@ -3209,7 +3237,7 @@ In particular, $\alpha(H_c)$ is real for every real $c$. If the $2n$ signed coor
 
 For a root vector, bracket with a Cartan element multiplies its $(p,q)$ entry by $\zeta_p(z)-\zeta_q(z)$. The same statement for generalized weight spaces follows by taking powers of the shifted adjoint operator. A nonzero root vector has a nonzero entry; if that entry were diagonal, its weight would vanish. Thus a nonzero off-diagonal entry gives the displayed root functional. Evaluating at real $c$ proves reality. Pairwise distinct signed entries of $b$ give nonzero root values, hence regularity. This completes the proof. $\square$
 
-The specific parabolic for the original $\lambda_a$, its compact Levi quotient and tangent, the root and invariant-form comparison, the original lowest-weight and factor restrictions, and the full folded inducing datum remain necessary for Lemma 4.2. No new general cohomological-induction theorem is required by these remaining assertions.
+The specific parabolic for the original $\lambda_a$, its compact Levi quotient and tangent, the root and invariant-form comparison, the original lowest-weight and factor restrictions, and the full folded inducing datum remain necessary for [Lemma 4.2](../../paper/04.md#result-4-2). No new general cohomological-induction theorem is required by these remaining assertions.
 
 
 **Definition.** Let $\mu\in\mathbb Z^n$ satisfy $\mu_i\geq\mu_j$ for $i<j$. Put
@@ -3239,7 +3267,7 @@ The actual positive compact roots are in bijection with the pairs $i<j$. The coe
 
 Every full root is a difference of signed diagonal coordinates. Its value at $H_b$ is $m+t$, where $m=\alpha(H_y)$ is an integer and $-1<t<1$. Positivity implies $m\geq0$, proving dominance by the pairing identity. Finally, the original compact Cartan basis consists of $H_{e_i}$, and real conjugation sends each $H_{e_i}$ to $-H_{e_i}$. Comparison of coefficients shows that imaginary real compact Cartan elements have real native coordinates. Therefore weights with real native coordinates, including $\lambda_y$, take real values on these elements. This completes the proof. $\square$
 
-The full $\lambda_a$ projection and graded parabolic, actual compact Levi quotient and tangent, full invariant-form and half-sum comparisons, and complete original folded inducing datum and prescribed constituent remain necessary for full Lemma 4.2.
+The full $\lambda_a$ projection and graded parabolic, actual compact Levi quotient and tangent, full invariant-form and half-sum comparisons, and complete original folded inducing datum and prescribed constituent remain necessary for full [Lemma 4.2](../../paper/04.md#result-4-2).
 
 
 **Definition.** On the original full Cartan $\mathfrak h$, write $e_i(H)=z_i(H)$ for the native diagonal coordinates. For a position $p$ in the two signed copies of $\{0,\ldots,n-1\}$, put $\zeta_{\mathrm{inl}(i)}=e_i$ and $\zeta_{\mathrm{inr}(i)}=-e_i$. Let
@@ -3271,7 +3299,7 @@ $$
 $$
 Together with $2e_i$, the coefficient at $e_i$ in the full positive-root sum is $2(n-i)$. Division by two proves the formula. The definition of the actual positive Cartan half-sum uses exactly these actual roots and this positivity condition, so the two half-sums agree. This completes the proof. $\square$
 
-For Lemma 4.2, this formula must still be transported to the signed chamber selected by the original lowest weight. The original $\lambda_a$ projection, its specific parabolic and the remaining inducing-representation identifications are not supplied by the ordered-chamber formula.
+For [Lemma 4.2](../../paper/04.md#result-4-2), this formula must still be transported to the signed chamber selected by the original lowest weight. The original $\lambda_a$ projection, its specific parabolic and the remaining inducing-representation identifications are not supplied by the ordered-chamber formula.
 
 
 **Definition.** Let $b\in\mathbb R^n$ have pairwise distinct signed coordinates $(b,-b)$. Choose a permutation $\sigma$ such that $|b_{\sigma(0)}|>\cdots>|b_{\sigma(n-1)}|$. Set $\epsilon_i=1$ if $b_{\sigma(i)}>0$ and $\epsilon_i=-1$ otherwise. Define
@@ -3305,7 +3333,7 @@ $$
 r_{\sigma(i)}=\epsilon_i(n-i),\qquad
 \bigl(S(y-r)\bigr)_i=|y_{\sigma(i)}|-n+i.
 $$
-Thus the actual original weight $\mu+2\rho_c-\rho_b$, restricted along the actual compact Cartan inclusion, has exactly the coordinates entering Lemma 4.1.
+Thus the actual original weight $\mu+2\rho_c-\rho_b$, restricted along the actual compact Cartan inclusion, has exactly the coordinates entering [Lemma 4.1](../../paper/04.md#result-4-1).
 
 For all real vectors $v,w$,
 $$
@@ -3350,7 +3378,7 @@ $$
 c_i=\operatorname{sgn}(y_i)\max\left\{0,\,
 |y_i|-1-N_<(|y_i|)-\frac{N_=(|y_i|)-1}{2}\right\}.
 $$
-This is the signed-content vector of Lemma 4.1.
+This is the signed-content vector of [Lemma 4.1](../../paper/04.md#result-4-1).
 
 **Theorem (the original chamber projection).** The actual shifted weight $\lambda_\mu+2\rho_c$ belongs to $\mathcal D_\mu$. Set
 $$
@@ -3375,7 +3403,7 @@ $$
 $$
 and minimality at $m$ force $\|u-v\|^2=0$. Positivity gives $u=v$. The reality and dominance of the actual shifted weight were established earlier. This completes the proof. $\square$
 
-The original graded parabolic, compact Levi stabilizer quotient and tangent remain necessary before the application of Theorem 2.3. The full invariant-form comparison and complete folded inducing representation with its prescribed irreducible constituent also remain open in Lemma 4.2.
+The application of [Theorem 2.3](../../paper/02.md#result-2-3) in [Lemma 4.2](../../paper/04.md#result-4-2) uses the graded parabolic, the compact Levi quotient and its tangent space. The comparison of the Hermitian forms concerns the selected factor with the specified compact type.
 
 
 **Definition.** For $c\in\mathbb R^n$, let $H_c=i\otimes W_c$ be the original imaginary compact grading in the original full Cartan $\mathfrak h$. Write $\mathfrak g_{\mathbb C}$ for the original complexified symplectic Lie algebra and $\mathfrak g_\alpha$ for its generalized root space of weight $\alpha$. Define
@@ -3423,7 +3451,7 @@ $$
 \widehat\nu_a=\nu_a,\qquad
 \widehat\sigma_a\simeq\sigma_a\otimes\det^{\,n+1}|_{M_a},
 $$
-and agreement of the prescribed constituents, including at zero split parameters. The determinant is trivial on $A_a$, so the split exponents are retained. These original representation identifications remain open in full Lemma 4.2.
+and agreement of the prescribed constituents, including at zero split parameters. The determinant is trivial on $A_a$, so the split exponents are retained. The proof of [Lemma 4.2](../../paper/04.md#result-4-2) uses the selected factor itself. Identifying an independently prescribed constituent would require the additional comparison just described.
 
 
 **Theorem (the original compact stabilizer and proper parabolic).**
@@ -3580,7 +3608,7 @@ basis, and extend complex linearly. Equality with the original
 inclusion holds on that basis and therefore on the entire Cartan.
 This completes the proof. $\square$
 
-Theorem 2.3 supplies the lowest-type correspondence and the comparison
+[Theorem 2.3](../../paper/02.md#result-2-3) supplies the lowest-type correspondence and the comparison
 of signatures on corresponding compact types under cohomological
 induction. These conclusions are used as inputs and will not be proved
 in Section 4. The original unitary-factor restriction and the actual
@@ -3647,8 +3675,8 @@ power gives both character formulas. This completes the proof. $\square$
 **Remark.** This theorem identifies the actual defining action and its
 determinant character on the full original Levi. It does not identify
 the independently prescribed irreducible Harish--Chandra factor with
-the factor supplied by Theorem 2.3. That identification remains
-necessary for Lemma 4.2. In particular, uniqueness for induction from
+the factor supplied by [Theorem 2.3](../../paper/02.md#result-2-3). That identification remains
+necessary for [Lemma 4.2](../../paper/04.md#result-4-2). In particular, uniqueness for induction from
 the selected irreducible Levi representation must not be applied
 without justification to induction from a larger principal series.
 
@@ -3664,7 +3692,7 @@ s_i=\operatorname{sgn}(c_i)+
        \sum_{j=1}^n\operatorname{sgn}(c_i+c_j),\qquad
 t_i=\sum_{\{j:r_j\ne r_i\}}\operatorname{sgn}(c_i+c_j).
 $$
-For the Levi representation supplied by Theorem 2.3 for the original
+For the Levi representation supplied by [Theorem 2.3](../../paper/02.md#result-2-3) for the original
 signed-content parabolic, let $\xi_i$ be its lowest-weight coordinates
 on the original compact Cartan. Then
 $$
@@ -3687,20 +3715,20 @@ $$
 symmetric block supported where $c_i+c_j>0$ and a lower symmetric
 block supported where $c_i+c_j<0$. Its Cartan trace has coefficient
 $s_i$; the additional diagonal term records the long root $2e_i$.
-The weight-shift formula in Theorem 2.3 therefore gives
+The weight-shift formula in [Theorem 2.3](../../paper/02.md#result-2-3) therefore gives
 $\xi_i=\mu_i-s_i$. If $c_i>0$, all same-row sums are positive, so
 $s_i-t_i=d+1$. If $c_i<0$, all same-row sums are negative, so
 $s_i-t_i=-(e+1)$. Substitution into the definition of
 $\widehat\xi_i$, using $d+e=n$, proves the assertion. $\square$
 
-**Proof boundary for Lemma 4.2.** The transfer uses the unitary
+**Proof boundary for [Lemma 4.2](../../paper/04.md#result-4-2).** The transfer uses the unitary
 determinant twist of the actual selected Levi representation. A separate
 identification with an arbitrarily prescribed principal-series
 constituent is not required for this formulation. The existing outer
 dominance and horizontal-strip results supply the combinatorial step;
 the original compact-type and tensor-occurrence identifications are
 joined to the supplied signature comparison in the complete theorem
-below. Theorem 2.3 remains a stated external input.
+below. [Theorem 2.3](../../paper/02.md#result-2-3) is applied to the given symplectic Cartan pair.
 
 
 **Proposition (original directional signature transfer).**
@@ -3708,7 +3736,7 @@ Let $\mu\in\mathbb Z^n$ be dominant, and let $i<j$ satisfy $c_i>0>c_j$.
 Put $\nu=\mu+\epsilon_i+\epsilon_j$ or
 $\nu=\mu-\epsilon_i-\epsilon_j$, and assume that $\nu$ is dominant
 within each of the two rows of signed sites. Let $Z$ be the actual
-Levi representation supplied by Theorem 2.3 for the original
+Levi representation supplied by [Theorem 2.3](../../paper/02.md#result-2-3) for the original
 signed-content parabolic. Let $\chi$ be the product of the
 $(n+1)$st powers of the actual native defining determinants over
 all positive-content factors. Suppose that an invariant
@@ -3724,7 +3752,7 @@ indefinite on the first noncompact level.
 dominant and that the two changed rows form a horizontal strip.
 The symmetric-square and dual symmetric-square occurrences are
 occurrences in the original rational noncompact representation.
-Untwist the Hermitian form by $\chi$. Theorem 2.3 supplies the
+Untwist the Hermitian form by $\chi$. [Theorem 2.3](../../paper/02.md#result-2-3) supplies the
 ambient compact type of highest weight $\nu$ and compares both
 isotypic forms with a common nonzero real factor. Their opposite
 signs therefore persist in the original first noncompact level.
@@ -3749,7 +3777,7 @@ $$
 $$
 where the product ranges over the distinct positive absolute contents.
 Each $\chi_a$, and hence $\chi$, is unitary for the original real
-conjugation used in Theorem 2.3. Other positive levels and the zero
+conjugation used in [Theorem 2.3](../../paper/02.md#result-2-3). Other positive levels and the zero
 level are retained.
 
 **Proof.** Write the original ambient matrix of a Levi element as
@@ -3813,7 +3841,7 @@ invariant complex bilinear form $B$ on the actual full weight space such
 that $B(e_i,e_j)=\delta_{ij}$. For real compact weights its real part
 equals the original compact weight form. Together with the actual tangent
 map and the chosen compatible positive systems, this gives the Cartan
-required by Theorem 2.3. The signed-content weight satisfies its
+required by [Theorem 2.3](../../paper/02.md#result-2-3). The signed-content weight satisfies its
 $\lambda_a$ projection and parabolic-containment conditions.
 
 **Proof.** The previously determined full roots are the differences of
@@ -4281,7 +4309,7 @@ For the constructed original Cartan and signed-content parabolic, every
 opposite-sign directional witness on two actual compact types of the common
 determinant twist transfers to the first noncompact level of the same original
 representation. The base type may be any lowest type of that twist. Its ambient
-row is dominant by the supplied Theorem 2.3. The outer-row inequalities imply
+row is dominant by [Theorem 2.3](../../paper/02.md#result-2-3). The outer-row inequalities imply
 ambient dominance and the horizontal strip, and the original adjacent-content
 inequality holds. No additional tensor-occurrence hypothesis is required.
 
@@ -4289,7 +4317,7 @@ inequality holds. No additional tensor-occurrence hypothesis is required.
 correspondence to obtain a lowest compact type of the same original
 representation; its highest row is therefore dominant. Apply the proved
 original rational neighbour theorem and the signature inclusion supplied by
-Theorem 2.3. The horizontal-strip and adjacent-content assertions are the
+[Theorem 2.3](../../paper/02.md#result-2-3). The horizontal-strip and adjacent-content assertions are the
 previously proved inequalities. This completes the proof. $\square$
 
 **Definition (a directional witness on the actual unitary module).**
@@ -4358,7 +4386,7 @@ nonzero and therefore proves occurrence of its compact type. This completes
 the proof. $\square$
 
 This is `reductiveProduct_opposite_sign_witnesses`. It asserts no
-lowestness. For Lemma 4.2 the spectator is chosen from the decomposition
+lowestness. For [Lemma 4.2](../../paper/04.md#result-4-2) the spectator is chosen from the decomposition
 of the existing prescribed full-Levi lowest type and then held fixed.
 
 **Proposition (differentiation on the same highest-weight vector).**

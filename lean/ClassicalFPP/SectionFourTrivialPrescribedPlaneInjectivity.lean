@@ -105,7 +105,7 @@ theorem prescribedPlaneLineWall_adjacent_injective
     (A : ℕ) (hA : 0 < A) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (hk₂ : 2 ≤ k p)
     (hgap : ((k p : ℝ) + 1) / 2 < ((prescribedPlaneLineRoot p q sgn).activeParameter t').re)
     {U : Type} [AddCommGroup U] [Module ℂ U]
-    (H : HCModule (originalSymplecticCartanPair m) U) (hH : H.IsIrreducible)
+    (H : HarishChandraAction (originalSymplecticCartanPair m) U) (hH : H.IsIrreducible)
     (u₀ : U) (hu₀ : u₀ ≠ 0)
     (hscalar : ∀ M : Matrix (Fin m) (Fin m) ℂ,
       originalCompactMatrixAction m H.compactAction M u₀ = ((A : ℂ) * M.trace) • u₀)
@@ -118,16 +118,16 @@ theorem prescribedPlaneLineWall_adjacent_injective
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ (W μ))
     (hτ : (originalNativeCompactWeightData r).IsHighestWeight τ (W ν))
     (hocc : τ.Occurs (compactPieriTensorCoaction δ (lemma47SymmetricSquare r))) :
-    let Z := lemma47SplitInducingCoefficient e d hd he A k hk H.toPairModule
+    let Z := lemma47SplitInducingCoefficient e d hd he A k hk H.toGKModule
     ∀ (F : Std Z false ⟶ Std Z true) (T : V Z false ⟶ V Z true),
-      (∀ u, Rmap Z true (PairModule.linearMap F u) = PairModule.linearMap T (Rmap Z false u)) →
+      (∀ u, Rmap Z true (GKModule.linearMap F u) = GKModule.linearMap T (Rmap Z false u)) →
       PrescribedPlaneLowestNormalization e d hd he S s href i t v p q sgn Z (k p) T →
-      Function.Injective (PairModule.compactMultiplicityMap κ ((ρ τ.action).comp κ) F) := by
+      Function.Injective (GKModule.compactMultiplicityMap κ ((ρ τ.action).comp κ) F) := by
   classical
   intro Z F T hKS hnorm
   obtain ⟨hc,hEvals⟩ :=
     prescribedPlaneLineWall_relativeEvaluations e d hd he S s href i t v p q sgn hcross
-      A k hk H.toPairModule
+      A k hk H.toGKModule
   have hP := hEvals.1
   have hP' := hEvals.2.1
   have hGrades := prescribedPlaneLineWall_grade e d hd he S s href i p q sgn hcross hc
@@ -391,7 +391,7 @@ theorem prescribedPlaneLineWall_adjacent_injective
   have hZ := lemma47AssociatedPlaneWall_circle f ε e d hd he p (.inr q) sgn false
     (prescribedPlaneLineFrame_plane e p q) (prescribedPlaneLineFrame_line e p q)
     (prescribedPlaneLineSign_plane e p q sgn) (prescribedPlaneLineSign_line e p q sgn)
-    A k hk H.toPairModule
+    A k hk H.toGKModule
   have hZadj (g : WithConv ((B x) →ₐ[ℂ] ℂ)) z :
       ⁅planeH,(ρ Z.coaction) g z⁆ =
       (planeOrthogonalGenericMatrix.map ((prescribedPlaneFineProjection e d hd he p) g).ofConv).det •

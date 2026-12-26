@@ -37,13 +37,13 @@ theorem zeroSign_algebraicPointsSeparate : AlgebraicPointsSeparate B := by
   exact algebraicPointsSeparate_of_reduced_finiteType B
 
 /-- The finite compact inducing Cartan, with its actual zero Lie algebra. -/
-def zeroSignCartanPair : AlgebraicPair B (Fin 0 → ℂ) where
+def zeroSignCartanPair : PairCoordinates B (Fin 0 → ℂ) where
   inclusion := 0
   adjoint := TauCeti.Comodule.trivial
 
 /-- The original ambient pair restricted to its literal finite sign subgroup. -/
-def zeroSignAmbientPair : AlgebraicPair B g :=
-  coordinateRestrictedPair (originalSymplecticCartanPair r).algebraicPair (zeroSignRestriction r)
+def zeroSignAmbientPair : PairCoordinates B g :=
+  coordinateRestrictedPair (originalSymplecticCartanPair r).pairCoordinates (zeroSignRestriction r)
 
 /-- A regular real split grading, in the original real matrix frame. -/
 def zeroSplitDiagonal : Idx → ℝ :=

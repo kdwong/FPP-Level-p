@@ -11,7 +11,7 @@ universe u
 
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair (ℂ ⊗[ℝ] A₀) g} {p q : ℕ}
+  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {p q : ℕ}
   {F : UnitarySignatureContext P p q} (C : UnitaryMatrixCoordinates F)
 
 /-- The noncentral-chain assertion of Lemma 3.3, using the external

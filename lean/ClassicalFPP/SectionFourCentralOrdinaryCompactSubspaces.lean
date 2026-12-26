@@ -216,7 +216,7 @@ theorem centralOriginalOrdinaryCompact_inclusion_mem_levi
     _ = 0 := by rw [hd, neg_zero]
 
 /-- The actual ordinary Levi with the full compact stabilizer action. -/
-def centralOriginalOrdinaryLeviPair : AlgebraicPair B (G).levi where
+def centralOriginalOrdinaryLeviPair : PairCoordinates B (G).levi where
   inclusion :=
     { toFun D := ⟨(P).inclusion D,
         centralOriginalOrdinaryCompact_inclusion_mem_levi
@@ -231,7 +231,7 @@ def centralOriginalOrdinaryLeviPair : AlgebraicPair B (G).levi where
 /-- The actual central ordinary parabolic, with the same full compact
 stabilizer. -/
 def centralOriginalOrdinaryParabolicPair :
-    AlgebraicPair B
+    PairCoordinates B
       (centralOriginalOrdinaryParabolic s hs hpos μ hμ hlen hform) where
   inclusion :=
     (LieSubalgebra.inclusion

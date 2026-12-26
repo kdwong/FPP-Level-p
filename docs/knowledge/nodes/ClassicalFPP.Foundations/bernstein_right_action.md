@@ -19,8 +19,9 @@ lean:
   modules:
   - ClassicalFPP.PairHeckeRestriction
   - ClassicalFPP.BernsteinRightAction
+  - SharedGK.PairRestrictionData
   declarations:
-  - ClassicalFPP.AlgebraicPair.CompactRestriction.enveloping_adjoint
+  - ClassicalFPP.PairCoordinates.CompactRestriction.enveloping_adjoint
   - ClassicalFPP.ProperThetaStableParabolic.compactPairRestriction
   - ClassicalFPP.PairHecke.restrictionRightAction_tmul
   - ClassicalFPP.PairHecke.restrictionRightAction_rightTensorQuotient

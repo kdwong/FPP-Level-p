@@ -128,8 +128,8 @@ theorem centralOriginalCommonLeviComplex_comp :
   | add x y hx hy => simp only [map_add, hx, hy]
 
 /-- The original Lie algebra with the full compact stabilizer of both grading elements. -/
-abbrev centralOriginalCommonAmbientPair : AlgebraicPair B g :=
-  coordinateRestrictedPair (originalSymplecticCartanPair n).algebraicPair
+abbrev centralOriginalCommonAmbientPair : PairCoordinates B g :=
+  coordinateRestrictedPair (originalSymplecticCartanPair n).pairCoordinates
     (centralOriginalCommonComplexRestriction s hs μ)
 
 private theorem common_corestrict_comp_of_eq
@@ -227,10 +227,10 @@ theorem centralOriginalCommonAdjoint_fixes_grading :
 compact stabilizer. -/
 theorem centralOriginalCommonVectorFixingIdeals_le_kernel :
     OrdinaryInduction.SRV.vectorFixingIdeal
-        ((originalSymplecticCartanPair n).algebraicPair.adjoint)
+        ((originalSymplecticCartanPair n).pairCoordinates.adjoint)
         (centralRegularComplexSplit s hs) ⊔
       OrdinaryInduction.SRV.vectorFixingIdeal
-        ((originalSymplecticCartanPair n).algebraicPair.adjoint)
+        ((originalSymplecticCartanPair n).pairCoordinates.adjoint)
         (originalNativeParameterElement n (signedContent μ)) ≤
     RingHom.ker (centralOriginalCommonComplexRestriction s hs μ).toAlgHom.toRingHom := by
   apply sup_le
@@ -246,19 +246,19 @@ theorem centralOriginalCommonVectorFixingIdeals_le_kernel :
       (centralOriginalCommonComplexRestriction s hs μ).toAlgHom).mpr
     exact centralOriginalCommonAdjoint_fixes_grading s hs μ
 
-/-- Restriction of the original adjoint pair module to the full common stabilizer. -/
+/-- Restriction of the original adjoint joint module to the full common stabilizer. -/
 def centralOriginalCommonCompactPairRestriction :
-    AlgebraicPair.CompactRestriction
-      (originalSymplecticCartanPair n).algebraicPair
+    PairCoordinates.CompactRestriction
+      (originalSymplecticCartanPair n).pairCoordinates
       (centralOriginalCommonAmbientPair s hs μ) :=
-  coordinatePairRestriction (originalSymplecticCartanPair n).algebraicPair
+  coordinatePairRestriction (originalSymplecticCartanPair n).pairCoordinates
     (centralOriginalCommonComplexRestriction s hs μ)
 
 abbrev centralOriginalCommonAdjointModule :
-    PairModule (centralOriginalCommonAmbientPair s hs μ) :=
-  PairModule.restrictCompact (centralOriginalCommonCompactPairRestriction s hs μ)
-    (PairModule.adjointModule
-      (originalSymplecticCartanPair n).algebraicPair
+    GKModule (centralOriginalCommonAmbientPair s hs μ) :=
+  GKModule.restrictCompact (centralOriginalCommonCompactPairRestriction s hs μ)
+    (GKModule.adjointModule
+      (originalSymplecticCartanPair n).pairCoordinates
       (originalSymplecticCartanPair n).preservesBracket
       (originalSymplecticCartanPair n).adjoint_differential)
 

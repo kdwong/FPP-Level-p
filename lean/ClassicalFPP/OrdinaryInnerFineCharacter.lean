@@ -100,7 +100,7 @@ private theorem innerRadical_annihilated_of_brackets
   have hxy : y = x := Subtype.ext (Subtype.ext he)
   exact LinearMap.mem_ker.mp (hxy ▸ hy : x ∈ F.ker)
 
-variable (gamma : PairModule.{u} J.cartanPair) (hgamma : IsFineAt gamma (G.lambda - G.rhoU))
+variable (gamma : GKModule.{u} J.cartanPair) (hgamma : IsFineAt gamma (G.lambda - G.rhoU))
   (nu : Module.Dual ℂ G.splitSpace)
 
 local notation "W" => pairCharacterTwist (J.data.innerSplit.character nu) ((N).inflationFunctor.obj gamma)
@@ -130,8 +130,8 @@ theorem innerFineQuotient_hasInfinitesimalCharacter
     (hcentre : ∀ z : Subalgebra.center ℂ (U Q.l),
       (EnvelopingCoaction.comodule Q.leviPair.adjoint Q.levi_preservesBracket).coact z.val =
         z.val ⊗ₜ[ℂ] (1 : B))
-    {X : PairModule.{u} Q.leviPair} (q : J.data.innerPrincipal gamma nu ⟶ X)
-    (hq : Function.Surjective (PairModule.linearMap q)) :
+    {X : GKModule.{u} Q.leviPair} (q : J.data.innerPrincipal gamma nu ⟶ X)
+    (hq : Function.Surjective (GKModule.linearMap q)) :
     ∃ π : Subalgebra.center ℂ (U Q.l) →ₐ[ℂ] U h,
       (∀ z : Subalgebra.center ℂ (U Q.l),
         z.val - inc (LieSubalgebra.inclusion G.cartan_le_levi) (π z) ∈

@@ -46,8 +46,8 @@ private theorem affineAction_of_transport
 /-- An evaluation-preserving compact identification with affine Lie action. -/
 abbrev HasAffineAlgebraicAction
     {A g W : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup W] [Module ℂ W] {P : AlgebraicPair A g}
-    (S : PairModule.{0} P) (Y : ℂ → PairModule.{0} P)
+    [AddCommGroup W] [Module ℂ W] {P : PairCoordinates A g}
+    (S : GKModule.{0} P) (Y : ℂ → GKModule.{0} P)
     (ε₀ : S.V →ₗ[ℂ] W) (ε : ∀ v, (Y v).V →ₗ[ℂ] W)
     (ζ : Module.Dual ℂ g) : Prop :=
   let ρ := pointRepresentation S.coaction
@@ -64,9 +64,9 @@ section NormalizedAffine
 
 variable {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : AlgebraicPair A g} {L : AlgebraicPair B l}
+    {P : PairCoordinates A g} {L : PairCoordinates B l}
     (N : OrdinaryInduction.NormalizedData P L) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (Z : PairModule.{0} L) (ψ : ℂ → PairCharacter N.parabolicData.parabolicPair)
+    (Z : GKModule.{0} L) (ψ : ℂ → PairCharacter N.parabolicData.parabolicPair)
 
 local notation:max "Standard" v:arg => ((N.parameterFunctor (ψ v) hP).obj Z)
 local notation:max "Evaluate" v:arg => (N.parameterEvaluation hP (ψ v) Z)

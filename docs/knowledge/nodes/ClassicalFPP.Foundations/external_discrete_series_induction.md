@@ -61,7 +61,7 @@ $$
 $$
 Then this actual cohomologically induced module is an irreducible Harish–Chandra module, extended trivially over the connected split center of $MA$. Moreover $\gamma_q\otimes\tau$ has differential $\lambda_a-\rho_M$. These are the algebraic forward conclusions of the discrete-series correspondence used here; an independent analytic classification of every discrete-series representation is not claimed in Lean.
 
-**External assertion (SR–V 4.3, prescribed-quotient form).** Fix an irreducible $(\mathfrak g,K)$-module $X$ and its actual selected Levi correspondent $Z_a$ under the supplied Theorem 2.3. Let $\gamma_q$ be fine of weight $\lambda_a-\rho_U$. Choose a real parabolic $P=MAN$ such that $\operatorname{Re}\nu$ is dominant for its split positive roots, and put $N_q=N\cap L$. Suppose that the fine principal-series Langlands realization is given by a surjective morphism
+**External assertion (SR–V 4.3, prescribed-quotient form).** Fix an irreducible $(\mathfrak g,K)$-module $X$ and its actual selected Levi correspondent $Z_a$ under Theorem 2.3. Let $\gamma_q$ be fine of weight $\lambda_a-\rho_U$. Choose a real parabolic $P=MAN$ such that $\operatorname{Re}\nu$ is dominant for its split positive roots, and put $N_q=N\cap L$. Suppose that the fine principal-series Langlands realization is given by a surjective morphism
 $$
 \operatorname{Ind}_{TAN_q}^{L}(\gamma_q\otimes\nu)\longrightarrow Z_a.
 $$

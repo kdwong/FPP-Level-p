@@ -41,12 +41,12 @@ theorem minusculeCartan_eq_levi (H : 𝔥) :
   apply Complex.ext
   · have h := congrArg (fun A ↦ A p q) hr
     cases p <;> cases q <;> rename_i i j <;> by_cases hij : i = j <;>
-      simpa [SectionFour.symplecticComplexPart, symplecticDiagonalCoordinate,
+      simpa [SectionFour.symplecticComplexPart, Langlands.signedDiagonalCoordinate,
         SectionFour.symplecticLevi, SectionFour.symplecticLeviMatrix,
         Matrix.diagonal_transpose, Matrix.fromBlocks, Matrix.diagonal, hij, eq_comm] using h
   · have h := congrArg (fun A ↦ A p q) hi
     cases p <;> cases q <;> rename_i i j <;> by_cases hij : i = j <;>
-      simpa [SectionFour.symplecticComplexPart, symplecticDiagonalCoordinate,
+      simpa [SectionFour.symplecticComplexPart, Langlands.signedDiagonalCoordinate,
         SectionFour.symplecticLevi, SectionFour.symplecticLeviMatrix,
         Matrix.diagonal_transpose, Matrix.fromBlocks, Matrix.diagonal, hij, eq_comm] using h
 

@@ -54,7 +54,7 @@ variable (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxe
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : PairModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : GKModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
 
 local notation "slen" => (complementaryWallTimes x E).card
 
@@ -78,13 +78,13 @@ local notation:max "ξ" t:arg v:arg => (χ t v).pullbackAlong inc
 local notation:max "Std" t:arg v:arg => prescribedComplementaryStandardModule e d hd he S s href Z t v idx
 
 private def prescribedIntermediateEvaluatedStandard (t : J → ℂ) (v : ℂ) :
-    Σ M : PairModule.{0} (L c), M.V →ₗ[ℂ] (D).inducing.V :=
+    Σ M : GKModule.{0} (L c), M.V →ₗ[ℂ] (D).inducing.V :=
   evaluatedNormalizedInduction («P» := L c) («L» := L a)
     (N) hL (ξ t v) (D).inducing
 
 /-- The restriction of either prescribed standard module to its
 parabolic in the moving Levi, with its relative normalization. -/
-abbrev prescribedIntermediateLocalStandard (t : J → ℂ) (v : ℂ) : PairModule.{0} (L c) :=
+abbrev prescribedIntermediateLocalStandard (t : J → ℂ) (v : ℂ) : GKModule.{0} (L c) :=
   (prescribedIntermediateEvaluatedStandard e d hd he S s href Z bside t v).1
 
 local notation:max "T" t:arg v:arg => prescribedIntermediateLocalStandard e d hd he S s href Z bside t v

@@ -44,7 +44,7 @@ theorem moving_sign_lines_conclusion_for_quotient
     (hlen : r = j + b) (S : Set.powersetCard (Fin r) j)
     (ν : Module.Dual ℂ (Fin r → ℂ)) (hν : OrdinaryInduction.ZeroFinePrincipalData.IsDominant ν)
     (hreal : ∀ i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).im = 0)
-    {Y : PairModule.{0} (P₀).algebraicPair}
+    {Y : GKModule.{0} (P₀).pairCoordinates}
     (hY : Y.IsIrreducible)
     (δ τ : CompactType (compactSymplecticCoordinateAlgebra r))
     (hδLowest : (originalNativeCompactWeightData r).IsLowest Y.coaction δ)
@@ -57,7 +57,7 @@ theorem moving_sign_lines_conclusion_for_quotient
       0 ≤ x ∧ (x ≤ ℓ ∨ h ≤ x))
     (hmoving : ∃ i ∈ zeroSignRayLines ν h, i ∈ S.val) 
     (q₀ : zeroSignOrdinaryRay S ν h 0 ⟶ Y)
-    (hq₀ : Function.Surjective (PairModule.linearMap q₀)) :
+    (hq₀ : Function.Surjective (GKModule.linearMap q₀)) :
       MovingSignRayConclusion (fun v ↦ zeroSignOrdinaryRay S ν h v.val)
         (fun v ↦ zeroSignOppositeOrdinaryRay S ν h v.val) Y q₀ δ τ := by
   classical
@@ -122,7 +122,7 @@ theorem moving_sign_lines_conclusion_for_quotient
   have hb_pos (v : SignDeformationRay) :=
     OL.parameterFunctor_tempered_bilimit (χL v) (P₀).preservesBracket bicone hBicone
   let b_pos (v : SignDeformationRay) :=
-    let diagram {W : Fin l → PairModule.{0} (P₀).algebraicPair} {B : Bicone W} (_ : B.IsBilimit) := B
+    let diagram {W : Fin l → GKModule.{0} (P₀).pairCoordinates} {B : Bicone W} (_ : B.IsBilimit) := B
     diagram (hb_pos v)
   let e_pos (v : SignDeformationRay) : S_pos v ≅ (b_pos v).pt := eStage v ≪≫ (F_pos v).mapIso eU
   let Upos (v : SignDeformationRay) (k : Fin l) := (F_pos v).obj (U k)
@@ -155,18 +155,18 @@ theorem moving_sign_lines_conclusion_for_quotient
     let e := (eStart v).symm ≪≫ eStage v
     let eFine := (zeroSignFlagNormalizedData x).parameterEvaluation (P₀).preservesBracket
       (zeroSignFlagParameter x hx (rayParameter v)) Z₀
-    have he : (eIn.comp (evOut v)).comp (PairModule.linearMap e.hom) = eFine := by
+    have he : (eIn.comp (evOut v)).comp (GKModule.linearMap e.hom) = eFine := by
       apply LinearMap.ext
       intro z
-      let u := PairModule.linearMap (eStart v).inv z
-      have hi : PairModule.linearMap (eStart v).hom u = z :=
-        LinearMap.congr_fun (congrArg PairModule.linearMap (eStart v).inv_hom_id) z
+      let u := GKModule.linearMap (eStart v).inv z
+      have hi : GKModule.linearMap (eStart v).hom u = z :=
+        LinearMap.congr_fun (congrArg GKModule.linearMap (eStart v).inv_hom_id) z
       exact (LinearMap.congr_fun (heStage v) u).trans
         ((LinearMap.congr_fun (heInitial v) u).symm.trans (congrArg eFine hi))
     have h := hKSPositive v last (hLong v) c hRefine hFineOpposite
       (fun p q ↦ (horder v p q).symm) f hf (φ v) (hφ v) (hφcoord v)
       e he bicone hBicone hU eU i
-    have hj := PairModule.injective_of_mono (eEnd v).inv
+    have hj := GKModule.injective_of_mono (eEnd v).inv
     have hStageMap {D₁ D₂ : Type 1} [Category.{0} D₁] [Category.{0} D₂]
         (R : D₁ ⥤ D₂) {W₀ W₁ W₂ : D₁} (f : W₀ ⟶ W₂) (t : W₁ ≅ W₂)
         {A₁ A₂ A₃ A₄ : D₂} (s : A₁ ≅ R.obj W₁) (p : A₁ ≅ A₂)
@@ -192,11 +192,11 @@ theorem moving_sign_lines_conclusion_for_quotient
   have hFlagFibre (v : SignDeformationRay) (a : Flag) :=
     zeroSignFlagPrincipal_compactEquiv a.val a.property Z₀ (rayParameter v) (rayParameter v₀)
   choose jFlag hjFlag heFlag using hFlagFibre
-  let fibreHom (A B : PairModule.{0} (P₀).algebraicPair) :=
+  let fibreHom (A B : GKModule.{0} (P₀).pairCoordinates) :=
     letI := A.coaction
     letI := B.coaction
     TauCeti.Comodule.Hom ℂ (ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra r) A.V B.V
-  let fibreComp (A B C : PairModule.{0} (P₀).algebraicPair)
+  let fibreComp (A B C : GKModule.{0} (P₀).pairCoordinates)
       (g : fibreHom B C) (f : fibreHom A B) : fibreHom A C :=
     letI := A.coaction
     letI := B.coaction
@@ -212,8 +212,8 @@ theorem moving_sign_lines_conclusion_for_quotient
         (∀ v, Function.Bijective (dFibre v)) ∧
         (∀ v, D₀.long v ≫ (eDest v).hom =
           (D₀.inclusion v ≫ (eStart v).hom) ≫ KS.operator v first last (hLong v)) ∧
-        (∀ v u, jFlag v first (PairModule.linearMap (D₀.inclusion v ≫ (eStart v).hom) (dFibre v u)) =
-            PairModule.linearMap (D₀.inclusion v₀ ≫ (eStart v₀).hom) u) := by
+        (∀ v u, jFlag v first (GKModule.linearMap (D₀.inclusion v ≫ (eStart v).hom) (dFibre v u)) =
+            GKModule.linearMap (D₀.inclusion v₀ ≫ (eStart v₀).hom) u) := by
     have hLongImage := movingSign_select_positive_long q₀ hq₀ hY δ hδLowest
       hm₀ Upos b_pos (hb_pos v₀) e_pos A hCompact hPositive
     obtain ⟨i, hAImage⟩ := hLongImage
@@ -231,28 +231,28 @@ theorem moving_sign_lines_conclusion_for_quotient
       simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id]
     let inc (v : SignDeformationRay) := D₀.inclusion v ≫ (eStart v).hom
     have hEvalInc (v : SignDeformationRay) (u : (D₀.source v).V) :
-        evFlag v first (PairModule.linearMap (inc v) u) = eIn (PairModule.linearMap iU (evSel v u)) := by
+        evFlag v first (GKModule.linearMap (inc v) u) = eIn (GKModule.linearMap iU (evSel v u)) := by
       have hmap : D₀.inclusion v ≫ (eStage v).hom = (F_pos v).map iU :=
         lineStage_inclusion_comp (F_pos v) (bicone.ι i) eU (eStage v)
-      let z := PairModule.linearMap (D₀.inclusion v) u
-      have hz := LinearMap.congr_fun (congrArg PairModule.linearMap hmap) u
+      let z := GKModule.linearMap (D₀.inclusion v) u
+      have hz := LinearMap.congr_fun (congrArg GKModule.linearMap hmap) u
       have hev := LinearMap.congr_fun
         (OL.parameterEvaluation_map (P₀).preservesBracket (χL v) (U i) iU) u
       exact (LinearMap.congr_fun (heInitial v) z).trans
         ((LinearMap.congr_fun (heStage v) z).symm.trans
           (congrArg eIn ((congrArg (evOut v) hz).trans hev)))
     have hIncNaturality (v : SignDeformationRay) (u : (D₀.source v₀).V) :
-        jFlag v first (PairModule.linearMap (inc v) (dFibre v u)) = PairModule.linearMap (inc v₀) u := by
-      let a := PairModule.toComoduleHom (PairModule.morphism_intertwines (inc v))
-      let a₀ := PairModule.toComoduleHom (PairModule.morphism_intertwines (inc v₀))
+        jFlag v first (GKModule.linearMap (inc v) (dFibre v u)) = GKModule.linearMap (inc v₀) u := by
+      let a := GKModule.toComoduleHom (GKModule.morphism_intertwines (inc v))
+      let a₀ := GKModule.toComoduleHom (GKModule.morphism_intertwines (inc v₀))
       let g := fibreComp (D₀.source v₀) (XFlag v first) (XFlag v₀ first) (jFlag v first)
         (fibreComp (D₀.source v₀) (D₀.source v) (XFlag v first) a (dFibre v))
       have hEq := (zeroSignFlagNormalizedData x).innerEvaluation_cancel_compact
         (P₀).preservesBracket (zeroSignFlagParameter x hx (rayParameter v₀)) Z₀
         (lemma47_original_parabolic_compact_tangent_span r x) (D₀.source v₀).coaction g a₀
-        (fun y ↦ (heFlag v first (PairModule.linearMap (inc v) (dFibre v y))).trans
+        (fun y ↦ (heFlag v first (GKModule.linearMap (inc v) (dFibre v y))).trans
           ((hEvalInc v (dFibre v y)).trans
-            ((congrArg (fun z : (U i).V ↦ eIn (PairModule.linearMap iU z))
+            ((congrArg (fun z : (U i).V ↦ eIn (GKModule.linearMap iU z))
               (hFibreEvaluation v y)).trans (hEvalInc v₀ y).symm)))
       exact DFunLike.congr_fun hEq u
     exact ⟨D₀, dFibre, eEnd, hFibreBijective, hFineLong, hIncNaturality⟩
@@ -274,10 +274,10 @@ theorem moving_sign_lines_conclusion_for_quotient
   let inc (v : SignDeformationRay) := D₀.inclusion v ≫ (eStart v).hom
   have hInc (κ : CompactType (compactSymplecticCoordinateAlgebra r)) (v : SignDeformationRay)
       (t : signMultiplicity κ (D₀.source v)) (u : Fin κ.dim → ℂ) :
-      jFlag v first (PairModule.linearMap (inc v) (t u)) =
-        PairModule.linearMap (inc v₀) (sq κ v t u) := by
+      jFlag v first (GKModule.linearMap (inc v) (t u)) =
+        GKModule.linearMap (inc v₀) (sq κ v t u) := by
     have hu : dFibre v (sq κ v t u) = t u := (eFibre v).apply_symm_apply (t u)
-    exact (congrArg (fun z ↦ jFlag v first (PairModule.linearMap (inc v) z)) hu.symm).trans
+    exact (congrArg (fun z ↦ jFlag v first (GKModule.linearMap (inc v) z)) hu.symm).trans
       (hIncNaturality v (sq κ v t u))
   have hGallery := moving_sign_lines_compact_gallery S ν hν hreal ℓ h hℓ hgap hfixed
     D₀ hxopp KS hRegularComp hRegCone hKSCompact hKSWall hStartDominant hLong inc eDest hFineLong

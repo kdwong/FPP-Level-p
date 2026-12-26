@@ -28,7 +28,7 @@ private abbrev selectedZeroFullParameterSpace (m : ℕ) :=
 
 variable (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
   {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HCModule (originalSymplecticCartanPair n) V)
+  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
   (δ : CompactType (compactSymplecticCoordinateAlgebra n)) (hX : X.IsIrreducible)
   (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)
   (hweight : (originalNativeCompactWeightData n).IsHighestWeight δ
@@ -58,7 +58,7 @@ variable
   (hχ : X.HasInfinitesimalCharacter ((originalLowestPositiveCartan n μ hμ).centralCharacter Λ))
   (hΛ : ∀ i : Fin n, ((originalNativeFullWeightBasis n).repr Λ i).im = 0)
 
-local notation "Y₀" => zeroGradeHCModule (c₂) (hc₂) S.W S.W_harishChandra
+local notation "Y₀" => zeroGradeHarishChandraAction (c₂) (hc₂) S.W S.W_harishChandra
 
 include n μ hμ hc X δ hX hlow hweight h23 S Λ hχ hΛ in
 /-- The actual selected residual representation is a subquotient of an
@@ -72,10 +72,10 @@ theorem originalContentSelectedZero_actual_principal_data
       (originalNativeCompactWeightData r).IsLowest (Y₀).compactAction δ₀ ∧
       (originalNativeCompactWeightData r).IsHighestWeight δ₀
         (originalNativeCompactWeight r (fun j ↦ (μ₀ j : ℂ))) ∧
-      ∃ (γ : PairModule.{0} (zeroSignCartanPair r)) (ν : Module.Dual ℂ (Fin r → ℂ)),
+      ∃ (γ : GKModule.{0} (zeroSignCartanPair r)) (ν : Module.Dual ℂ (Fin r → ℂ)),
         OrdinaryInduction.IsFineAt γ 0 ∧ Module.finrank ℂ γ.V = 1 ∧
         (originalZeroFinePrincipalData r).FineOccurs γ δ₀ ∧
-        SectionThree.IsPairSubquotient (Y₀).toPairModule
+        GKModule.IsSubquotient (Y₀).toGKModule
           ((originalZeroFinePrincipalData r).principal γ ν) ∧
         (∀ j, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν j).im = 0) ∧
         Finset.univ.val.map (fun j : Fin r ↦ |((b).repr (Ψ)
@@ -84,7 +84,7 @@ theorem originalContentSelectedZero_actual_principal_data
             |(OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν j).re|) := by
   obtain ⟨δ₀, hδ₀, hw₀⟩ := originalContentSelectedZero_prescribed_lowest n μ hμ hc
     (Cfine) X (I₀) h23 rfl S
-  have hY₀ := zeroGradeHCModule_irreducible (c₂) (hc₂) S.W
+  have hY₀ := zeroGradeHarishChandraAction_irreducible (c₂) (hc₂) S.W
     S.W_harishChandra S.W_irreducible
   let ψ₀ : selectedZeroFullParameterSpace r := zeroFactorFullParameter c (Zfine).parameter
   letI := productRationalTensor S.Y.coaction S.W.coaction
@@ -109,7 +109,7 @@ theorem originalContentSelectedZero_actual_principal_data
       w ⊗ₜ[ℂ] S.W.action (zeroGradeLieEquiv (c₂) (hc₂) x) v) =
         (Zfine).inducing.action (contentLeviProductLieJoin c (zeroContentProductAxes c)
           (0, zeroGradeLieEquiv (c₂) (hc₂) x)) (S.E (w ⊗ₜ[ℂ] v)) at he
-    simpa only [hT_tmul, zeroGradeHCModule_lieAction (c₂) (hc₂) S.W S.W_harishChandra,
+    simpa only [hT_tmul, zeroGradeHarishChandraAction_lieAction (c₂) (hc₂) S.W S.W_harishChandra,
       LieHom.comp_apply, LieEquiv.coe_toLieHom, zeroFactorProductLieEquiv_right c x,
       map_zero, LinearMap.zero_apply,
       TensorProduct.zero_tmul, zero_add] using he

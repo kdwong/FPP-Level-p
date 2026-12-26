@@ -32,7 +32,7 @@ def IsLeviPacketParameter {B : Type u} [CommRing B] [HopfAlgebra ℂ B]
 Levi lowest-type parameter, in the sense of SRV, Definition 2.5. -/
 def HasLeviPacketType {B : Type u} [CommRing B] [HopfAlgebra ℂ B]
     {Q : ProperThetaStableParabolic P B} (C : BottomLayerCartan D Q)
-    (α : C.Weight) (Z : PairModule.{u} Q.leviPair) : Prop :=
+    (α : C.Weight) (Z : GKModule.{u} Q.leviPair) : Prop :=
   ∃ (τ : LeviCompactType B) (ξ : C.Weight), τ.Occurs Z.coaction ∧
     C.IsLeviHighestWeight τ ξ ∧ C.IsLeviLambdaA ξ α
 
@@ -40,7 +40,7 @@ def HasLeviPacketType {B : Type u} [CommRing B] [HopfAlgebra ℂ B]
 having a lowest compact type with the prescribed Levi parameter. -/
 def InLeviAdmissiblePacket {B : Type u} [CommRing B] [HopfAlgebra ℂ B]
     {Q : ProperThetaStableParabolic P B} (C : BottomLayerCartan D Q)
-    (α : C.Weight) (Z : PairModule.{u} Q.leviPair) : Prop :=
+    (α : C.Weight) (Z : GKModule.{u} Q.leviPair) : Prop :=
   Z.IsHarishChandra ∧ Z.IsIrreducible ∧
     ∃ (τ : LeviCompactType B) (ξ : C.Weight), C.IsLeviLowest Z τ ξ ∧ C.IsLeviLambdaA ξ α
 
@@ -68,8 +68,8 @@ Its compact-type condition concerns the whole occurring compact type,
 with the prescribed highest weight and Levi parameter. -/
 def RelativePacketSubquotient (N : NestedNormalizedParabolicData Q₁ Q₂)
     (C₂ : BottomLayerCartan D Q₂) (α : C₂.Weight)
-    (Z : PairModule.{u} Q₁.leviPair) (Y : PairModule.{u} Q₂.leviPair) : Prop :=
-  SectionThree.IsPairSubquotient Y
+    (Z : GKModule.{u} Q₁.leviPair) (Y : GKModule.{u} Q₂.leviPair) : Prop :=
+  GKModule.IsSubquotient Y
     ((N.relative.rightInductionFunctor Q₂.levi_preservesBracket N.relative.degree).obj Z) ∧
       HasLeviPacketType C₂ α Y
 
@@ -77,20 +77,20 @@ def RelativePacketSubquotient (N : NestedNormalizedParabolicData Q₁ Q₂)
 the minimal-parabolic case of Theorem 2.13(b)), for the actual reductive
 outer Levi. This statement introduces no original ambient module.
 Both the forward and inverse uniqueness assertions are up to actual
-isomorphism of algebraic-pair modules. -/
+isomorphism of algebraic-joint modules. -/
 def RelativeLowestTypeCorrespondence (N : NestedNormalizedParabolicData Q₁ Q₂)
     (C₁ : BottomLayerCartan D Q₁) (C₂ : BottomLayerCartan D Q₂) (α : C₂.Weight) : Prop :=
-  (∀ Z : PairModule.{u} Q₁.leviPair,
+  (∀ Z : GKModule.{u} Q₁.leviPair,
     InLeviAdmissiblePacket C₁ (α - relativeCartanRho N C₁) Z →
-      ∃ Y : PairModule.{u} Q₂.leviPair, InLeviAdmissiblePacket C₂ α Y ∧
+      ∃ Y : GKModule.{u} Q₂.leviPair, InLeviAdmissiblePacket C₂ α Y ∧
         RelativePacketSubquotient N C₂ α Z Y ∧
-        ∀ Y' : PairModule.{u} Q₂.leviPair, Y'.IsHarishChandra → Y'.IsIrreducible →
+        ∀ Y' : GKModule.{u} Q₂.leviPair, Y'.IsHarishChandra → Y'.IsIrreducible →
           RelativePacketSubquotient N C₂ α Z Y' → Nonempty (Y ≅ Y')) ∧
-  (∀ Y : PairModule.{u} Q₂.leviPair, InLeviAdmissiblePacket C₂ α Y →
-    ∃ Z : PairModule.{u} Q₁.leviPair,
+  (∀ Y : GKModule.{u} Q₂.leviPair, InLeviAdmissiblePacket C₂ α Y →
+    ∃ Z : GKModule.{u} Q₁.leviPair,
       InLeviAdmissiblePacket C₁ (α - relativeCartanRho N C₁) Z ∧
         RelativePacketSubquotient N C₂ α Z Y ∧
-        ∀ Z' : PairModule.{u} Q₁.leviPair,
+        ∀ Z' : GKModule.{u} Q₁.leviPair,
           InLeviAdmissiblePacket C₁ (α - relativeCartanRho N C₁) Z' →
           RelativePacketSubquotient N C₂ α Z' Y → Nonempty (Z ≅ Z'))
 
@@ -112,7 +112,7 @@ packet prescribed in the supplied lowest-type correspondence. -/
 theorem correspondingLeviDatum_mem_packet
     {B V : Type u} [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
     {Q : ProperThetaStableParabolic P B} {C : BottomLayerCartan D Q}
-    {X : HCModule P V} {μ lambdaA : C.Weight} (Z : CorrespondingLeviDatum C X μ lambdaA) :
+    {X : HarishChandraAction P V} {μ lambdaA : C.Weight} (Z : CorrespondingLeviDatum C X μ lambdaA) :
     InLeviAdmissiblePacket C (lambdaA - Q.rhoU.comp C.includeCompact) Z.inducing :=
   ⟨Z.harishChandra, Z.irreducible, Z.lowestType, Z.lowestWeight, Z.lowest, Z.levi_lambda⟩
 

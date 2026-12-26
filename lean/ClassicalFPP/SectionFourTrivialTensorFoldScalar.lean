@@ -16,13 +16,13 @@ namespace ClassicalFPP.SectionFour
 by their product on the ordered tensor of the factors. -/
 theorem tensorFold_scalar
     {C g J' : Type} [CommRing C] [HopfAlgebra ℂ C] [LieRing g] [LieAlgebra ℂ g]
-    {Q : AlgebraicPair C g} (p : C →ₐ[ℂ] ℂ)
-    (L : List J') (F : J' → PairModule Q) (Z : PairModule Q)
+    {Q : PairCoordinates C g} (p : C →ₐ[ℂ] ℂ)
+    (L : List J') (F : J' → GKModule Q) (Z : GKModule Q)
     (c : J' → ℂ) (s : ℂ)
-    (factors : List (PairModule Q)) (hfactors : factors = L.map F)
+    (factors : List (GKModule Q)) (hfactors : factors = L.map F)
     (hL : ∀ j ∈ L, ∀ v : (F j).V, atPoint p (F j).coaction v = c j • v)
     (hZ : ∀ v : Z.V, atPoint p Z.coaction v = s • v) :
-    let Y := factors.foldr PairModule.rationalTensorProduct Z
+    let Y := factors.foldr GKModule.rationalTensorProduct Z
     ∀ v : Y.V, atPoint p Y.coaction v = ((L.map c).prod * s) • v := by
   subst factors
   induction L with
@@ -32,7 +32,7 @@ theorem tensorFold_scalar
     exact hZ
   | cons i L ih =>
     dsimp only [List.map_cons,List.foldr_cons,List.prod_cons]
-    let Y := (L.map F).foldr PairModule.rationalTensorProduct Z
+    let Y := (L.map F).foldr GKModule.rationalTensorProduct Z
     have hy := ih (fun t ht ↦ hL t (List.mem_cons_of_mem i ht))
     suffices h : atPoint p ((F i).rationalTensorProduct Y).coaction =
         ((c i * (L.map c).prod) * s) • LinearMap.id by

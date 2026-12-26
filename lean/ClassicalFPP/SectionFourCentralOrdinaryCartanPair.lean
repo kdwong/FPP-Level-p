@@ -102,7 +102,7 @@ def centralOriginalCommonCartanPair {j b : ℕ}
     (hlen : 2 * s + j + b = n)
     (hform : ∀ i, μ i =
       if i.val < s + j then 1 else if i.val < s + j + b then 0 else -1) :
-    AlgebraicPair B (centralCommonCartan s hs) where
+    PairCoordinates B (centralCommonCartan s hs) where
   inclusion :=
     { toFun D := ⟨(P).inclusion D,
         centralOriginalCommonCompact_inclusion_mem_cartan s hs μ hlen hform D⟩

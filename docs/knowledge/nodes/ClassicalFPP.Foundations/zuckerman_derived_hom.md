@@ -13,7 +13,7 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-rightderivedprojection
-    locator: line 30, ClassicalFPP.homologyComparisonIso_naturality
+    locator: line 35, ClassicalFPP.homologyComparisonIso_naturality
 lean:
   repository: fpp
   modules:
@@ -22,11 +22,11 @@ lean:
   - ClassicalFPP.HomologyComparisonNaturality
   - ClassicalFPP.ZuckermanDerived
   declarations:
-  - ClassicalFPP.PairModule.zuckermanHomIso
-  - ClassicalFPP.PairModule.zuckermanHomIso_precomp
-  - ClassicalFPP.PairModule.zuckermanDerivedHomIso
-  - ClassicalFPP.PairModule.zuckermanDerivedHomIso_precomp
-  - ClassicalFPP.PairModule.zuckermanDerivedHomIso_naturality
+  - ClassicalFPP.GKModule.zuckermanHomIso
+  - ClassicalFPP.GKModule.zuckermanHomIso_precomp
+  - ClassicalFPP.GKModule.zuckermanDerivedHomIso
+  - ClassicalFPP.GKModule.zuckermanDerivedHomIso_precomp
+  - ClassicalFPP.GKModule.zuckermanDerivedHomIso_naturality
   - ClassicalFPP.homologyComparisonIso_map
   - ClassicalFPP.homologyComparisonIso_naturality
 verification:

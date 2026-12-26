@@ -94,7 +94,7 @@ verification:
   alignment: aligned
 generality:
   reviewed: true
-  verdict: The target component, its evaluation, irreducibility, weights, Casimir scalar, and both parabolic normalizations are proved. The two inducing evaluations, full group-intertwiner multiplicity, integration from actual orbit differentials, and transition on sections are proved under the explicit generation, differential, reflection and evaluation hypotheses. Their identification with the original D_k realization and normalized intertwining operator remains open.
+  verdict: The target component, its evaluation, irreducibility, weights, Casimir scalar, and both parabolic normalizations are proved. The two inducing evaluations, full group-intertwiner multiplicity, integration from actual orbit differentials, and transition on sections are proved under the explicit generation, differential, reflection and evaluation hypotheses. For the discrete series plane the two orientations are proved separately under the stated existence and normalization hypothesis for the intertwining family.
 ---
 
 # The real-plane component
@@ -147,7 +147,7 @@ Since $m+N+2>0$, it follows that $m=N$. The first assertion implies $w\in\mathbb
 
 Fix a positive integer $k$, a finite-dimensional irreducible $\mathfrak g$-representation $W$ with highest vector $v$ of weight $2k$, a complex vector space $D$, and a linear map $\phi:W\to D$ such that $\phi(v)\ne0$. Put
 $$
-v_2=\begin{pmatrix}1&i&0\\i&-1&0\\0&0&0\end{pmatrix}\in S,
+v_2=\begin{pmatrix}1&i&0\\ i&-1&0\\0&0&0\end{pmatrix}\in S,
 \qquad
 \Phi_0(Y\otimes w)=Y_{22}\phi(w),
 $$
@@ -232,7 +232,7 @@ $$
 \frac12\operatorname{tr}(\operatorname{ad}(a_Y)|_{\mathfrak n})=\frac32Y_{22},
 $$
 $$
-\delta_{x,t}(a_Y)=\sigma\!\begin{pmatrix}Y_{00}&Y_{01}\\Y_{10}&Y_{11}\end{pmatrix}
+\delta_{x,t}(a_Y)=\sigma\!\begin{pmatrix}Y_{00}&Y_{01}\\ Y_{10}&Y_{11}\end{pmatrix}
 +\left(x-t+\frac32\right)Y_{22}\,1_D.
 $$
 Replacing $t$ by $-t$ gives the relative parameter $x+t$.
@@ -243,8 +243,8 @@ The upper left block of $a_Y$ equals that of $Y$, its last diagonal entry is $Y_
 
 Suppose, in addition, that $D$ is a representation $\rho_D$ of $\mathfrak{sl}_2(\mathbb C)$. Define
 $$
-h=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\qquad
-e=\frac12\begin{pmatrix}1&i\\i&-1\end{pmatrix},\qquad
+h=\begin{pmatrix}0&-i\\ i&0\end{pmatrix},\qquad
+e=\frac12\begin{pmatrix}1&i\\ i&-1\end{pmatrix},\qquad
 f=\frac12\begin{pmatrix}1&-i\\-i&-1\end{pmatrix},
 $$
 and write $hd,ed,fd$ for their actions on $d\in D$. Assume that $D$ is generated as a Lie algebra representation by nonzero vectors $d_+,d_-$ satisfying
@@ -259,7 +259,7 @@ $$
 For $Y\in S$, define
 $$
 \Delta(Y)=\begin{pmatrix}
-(Y_{00}-Y_{11})/2&Y_{01}\\Y_{10}&(Y_{11}-Y_{00})/2
+(Y_{00}-Y_{11})/2&Y_{01}\\ Y_{10}&(Y_{11}-Y_{00})/2
 \end{pmatrix}\in\mathfrak{sl}_2(\mathbb C),
 $$
 and define the linear map $B:S\otimes W\to D$ by
@@ -478,6 +478,6 @@ Pure tensors span $S\otimes W$, so linearity gives the first assertion. Restrict
 
 For $k\geq2$, let $D_k$ denote the discrete-series representation of $GL(2,\mathbb R)$ with zero infinitesimal central character and minimal positive $SO(2)$-weight $k$, as in the manuscript.
 
-**Scope.** Both full normalized inducing evaluations, the Cartan–reflection multiplicity assertion, the full group-intertwiner multiplicity assertion under the stated differential hypotheses, and the transition on induced sections are proved. The generation and differential hypotheses, the reflection element, and the constructed Lie subrepresentation must still be identified with the original compact-group realization of $D_k$ and its detecting type. The inducing evaluation identities and normalization must also be established for the original induced action and intertwining operator before Lemma 4.9 can be marked proved.
+**Scope.** The preceding calculations establish both normalized inducing evaluations, multiplicity one under the stated differential and reflection hypotheses, and the transition on induced sections. For the discrete series plane $D_k$ with $k\geq2$, [Lemma 4.9](../../paper/04.md#result-4-9) is proved for the parameters [$x-t$](../../../../lean/ClassicalFPP/SectionFourPlaneOriginalKnappStein.lean#L31) and [$x+t$](../../../../lean/ClassicalFPP/SectionFourPlaneReflectedKnappStein.lean#L23). Both use the [existence of the normalized operator near zero](../../../../lean/ClassicalFPP/SectionFourPlaneKnappSteinTransition.lean#L39). The scalar on the target is deduced on the stated regular set.
 
 [Lean statements and proofs](../../../../lean/ClassicalFPP/SectionFourPlaneTransition.lean).

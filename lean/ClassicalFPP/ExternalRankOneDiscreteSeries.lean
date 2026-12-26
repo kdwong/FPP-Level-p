@@ -29,7 +29,7 @@ local notation "D" => originalNativeCompactWeightData 1
 /-- The actual algebraic conclusions of the compact-Cartan discrete-series
 correspondence in rank one: irreducibility, the Harish--Chandra condition,
 the prescribed lowest circle weight, and the specified infinitesimal character. -/
-def RankOneDiscreteSeriesConclusion (Z : PairModule.{0} (P).algebraicPair)
+def RankOneDiscreteSeriesConclusion (Z : GKModule.{0} (P).pairCoordinates)
     (k : ℤ) (lambda : ℂ) : Prop :=
   Z.IsHarishChandra ∧ Z.IsIrreducible ∧
     (∃ δ : CompactType (compactSymplecticCoordinateAlgebra 1),

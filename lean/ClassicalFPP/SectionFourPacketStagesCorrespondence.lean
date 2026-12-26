@@ -24,35 +24,35 @@ def IsAmbientPacketParameter (C : BottomLayerCartan D Q) (α : C.Weight) : Prop 
   ∃ (δ : CompactType A₀) (μ : C.Weight), D.IsHighestWeight δ μ ∧ C.IsLambdaA μ α
 
 def HasAmbientPacketType (C : BottomLayerCartan D Q) (α : C.Weight)
-    (X : PairModule.{u} P.algebraicPair) : Prop :=
+    (X : GKModule.{u} P.pairCoordinates) : Prop :=
   ∃ (δ : CompactType A₀) (μ : C.Weight), δ.Occurs X.coaction ∧
     D.IsHighestWeight δ μ ∧ C.IsLambdaA μ α
 
 def InAmbientAdmissiblePacket (C : BottomLayerCartan D Q) (α : C.Weight)
-    (X : PairModule.{u} P.algebraicPair) : Prop :=
+    (X : GKModule.{u} P.pairCoordinates) : Prop :=
   X.IsHarishChandra ∧ X.IsIrreducible ∧
     ∃ (δ : CompactType A₀) (μ : C.Weight), D.IsLowest X.coaction δ ∧
       D.IsHighestWeight δ μ ∧ C.IsLambdaA μ α
 
 /-- The actual normalized middle-degree induction subquotient relation. -/
 def GlobalInductionSubquotient (Q : ProperThetaStableParabolic P B)
-    (Z : PairModule.{u} Q.leviPair) (X : PairModule.{u} P.algebraicPair) : Prop :=
-  SectionThree.IsPairSubquotient X (Q.rightCohomologicalInduction Q.degree Z)
+    (Z : GKModule.{u} Q.leviPair) (X : GKModule.{u} P.pairCoordinates) : Prop :=
+  GKModule.IsSubquotient X (Q.rightCohomologicalInduction Q.degree Z)
 
 /-- The global packet bijection of SRV, Theorem 2.13(b), characterized
 in both directions by actual normalized-induction subquotients. -/
 def GlobalLowestTypeCorrespondence (C : BottomLayerCartan D Q) (α : C.Weight) : Prop :=
-  (∀ Z : PairModule.{u} Q.leviPair,
+  (∀ Z : GKModule.{u} Q.leviPair,
     InLeviAdmissiblePacket C (α - Q.rhoU.comp C.includeCompact) Z →
-      ∃ X : PairModule.{u} P.algebraicPair, InAmbientAdmissiblePacket C α X ∧
+      ∃ X : GKModule.{u} P.pairCoordinates, InAmbientAdmissiblePacket C α X ∧
         GlobalInductionSubquotient Q Z X ∧
-        ∀ X' : PairModule.{u} P.algebraicPair, X'.IsHarishChandra → X'.IsIrreducible →
+        ∀ X' : GKModule.{u} P.pairCoordinates, X'.IsHarishChandra → X'.IsIrreducible →
           HasAmbientPacketType C α X' → GlobalInductionSubquotient Q Z X' → Nonempty (X ≅ X')) ∧
-  (∀ X : PairModule.{u} P.algebraicPair, InAmbientAdmissiblePacket C α X →
-    ∃ Z : PairModule.{u} Q.leviPair,
+  (∀ X : GKModule.{u} P.pairCoordinates, InAmbientAdmissiblePacket C α X →
+    ∃ Z : GKModule.{u} Q.leviPair,
       InLeviAdmissiblePacket C (α - Q.rhoU.comp C.includeCompact) Z ∧
         GlobalInductionSubquotient Q Z X ∧
-        ∀ Z' : PairModule.{u} Q.leviPair,
+        ∀ Z' : GKModule.{u} Q.leviPair,
           InLeviAdmissiblePacket C (α - Q.rhoU.comp C.includeCompact) Z' →
           GlobalInductionSubquotient Q Z' X → Nonempty (Z ≅ Z'))
 
@@ -75,8 +75,8 @@ def Theorem23PacketStagesStatement (P : CartanPair A₀ g₀) : Prop :=
     (C₁ : BottomLayerCartan D Q₁) (C₂ : BottomLayerCartan D Q₂)
     (N : NestedNormalizedParabolicData Q₁ Q₂) (α : C₁.Weight),
     C₁.ContainsLambdaAParabolic α → C₂.ContainsLambdaAParabolic α →
-    ∀ (Z₁ : PairModule.{u} Q₁.leviPair) (Z₂ : PairModule.{u} Q₂.leviPair)
-      (X : PairModule.{u} P.algebraicPair),
+    ∀ (Z₁ : GKModule.{u} Q₁.leviPair) (Z₂ : GKModule.{u} Q₂.leviPair)
+      (X : GKModule.{u} P.pairCoordinates),
       InLeviAdmissiblePacket C₁ (α - Q₁.rhoU.comp C₁.includeCompact) Z₁ →
       InLeviAdmissiblePacket C₂ (α - Q₂.rhoU.comp C₂.includeCompact) Z₂ →
       InAmbientAdmissiblePacket C₁ α X →
@@ -86,8 +86,8 @@ def Theorem23PacketStagesStatement (P : CartanPair A₀ g₀) : Prop :=
 theorem globalLowestType_inducing_iso
     {C : BottomLayerCartan D Q} {α : C.Weight}
     (h : GlobalLowestTypeCorrespondence C α)
-    {X : PairModule.{u} P.algebraicPair} (hX : InAmbientAdmissiblePacket C α X)
-    {Z Z' : PairModule.{u} Q.leviPair}
+    {X : GKModule.{u} P.pairCoordinates} (hX : InAmbientAdmissiblePacket C α X)
+    {Z Z' : GKModule.{u} Q.leviPair}
     (hZ : InLeviAdmissiblePacket C (α - Q.rhoU.comp C.includeCompact) Z)
     (hZ' : InLeviAdmissiblePacket C (α - Q.rhoU.comp C.includeCompact) Z')
     (hs : GlobalInductionSubquotient Q Z X) (hs' : GlobalInductionSubquotient Q Z' X) :
@@ -108,22 +108,22 @@ actual selected-subquotient relations and packet injectivity. -/
 theorem selectedFine_iso_relative_inducing
     (h23 : Theorem23PacketStagesStatement P)
     (N : NestedNormalizedParabolicData Q₁ Q₂)
-    {V : Type u} [AddCommGroup V] [Module ℂ V] {X : HCModule P V}
+    {V : Type u} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction P V}
     {μ α : C₁.Weight} (δ : CompactType A₀) (hX : X.IsIrreducible)
     (hδ : D.IsLowest X.compactAction δ) (hμ : D.IsHighestWeight δ μ)
     (ha : C₁.IsLambdaA μ α)
     (hc₁ : C₁.ContainsLambdaAParabolic α) (hc₂ : C₂.ContainsLambdaAParabolic α)
     (Z₁ : CorrespondingLeviDatum C₁ X μ α) (Z₂ : CorrespondingLeviDatum C₂ X μ α)
-    (W : PairModule.{u} Q₁.leviPair)
+    (W : GKModule.{u} Q₁.leviPair)
     (hW : InLeviAdmissiblePacket C₁ (α - Q₁.rhoU.comp C₁.includeCompact) W)
     (hs : RelativePacketSubquotient N C₂ (α - Q₂.rhoU.comp C₂.includeCompact) W Z₂.inducing) :
     Nonempty (Z₁.inducing ≅ W) := by
   have hp : IsAmbientPacketParameter C₁ α := ⟨δ, μ, hμ, ha⟩
-  have hpacket : InAmbientAdmissiblePacket C₁ α X.toPairModule :=
-    ⟨⟨X.finitelyGenerated, X.admissible⟩, hX, δ, μ, hδ, hμ, ha⟩
+  have hpacket : InAmbientAdmissiblePacket C₁ α X.toGKModule :=
+    ⟨X.harishChandra, hX, δ, μ, hδ, hμ, ha⟩
   have hglobal := h23.1 B₁ D Q₁ C₁ α hp hc₁
-  have hWglobal : GlobalInductionSubquotient Q₁ W X.toPairModule :=
-    (h23.2.2 B₁ B₂ D Q₁ Q₂ C₁ C₂ N α hc₁ hc₂ W Z₂.inducing X.toPairModule
+  have hWglobal : GlobalInductionSubquotient Q₁ W X.toGKModule :=
+    (h23.2.2 B₁ B₂ D Q₁ Q₂ C₁ C₂ N α hc₁ hc₂ W Z₂.inducing X.toGKModule
       hW (correspondingLeviDatum_mem_packet Z₂) hpacket hs).mpr Z₂.selected
   exact globalLowestType_inducing_iso hglobal hpacket (correspondingLeviDatum_mem_packet Z₁)
     hW Z₁.selected hWglobal

@@ -9,7 +9,7 @@ noncomputable section
 open CategoryTheory LieAlgebra TauCeti.Comodule Langlands.RealCoveringGroups
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairModule
+namespace ClassicalFPP.GKModule
 
 attribute [local instance] LieRing.ofAssociativeRing
 
@@ -17,7 +17,7 @@ universe u
 
 variable {A B g : Type u} [CommRing A] [HopfAlgebra ℂ A]
   [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : AlgebraicPair A g} {Q : AlgebraicPair B g}
+  {P : PairCoordinates A g} {Q : PairCoordinates B g}
 
 private theorem intertwiner_enveloping {V W : Type*} [AddCommGroup V] [Module ℂ V]
     [AddCommGroup W] [Module ℂ W] (d : g →ₗ⁅ℂ⁆ Module.End ℂ V)
@@ -39,7 +39,7 @@ variable (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 /-- A central element fixed by the actual compact adjoint coaction acts
 as an endomorphism of every algebraic-pair representation. -/
-def envelopingCentralMap (X : PairModule.{u} P) : X ⟶ X := by
+def envelopingCentralMap (X : GKModule.{u} P) : X ⟶ X := by
   let d := UniversalEnvelopingAlgebra.lift ℂ X.action
   refine ofMap (d z.val) ⟨?_, ?_⟩
   · intro x v
@@ -80,8 +80,8 @@ def envelopingCentralMap (X : PairModule.{u} P) : X ⟶ X := by
     rw [hfixed] at h
     exact ((ht (X.coact v)).symm.trans h).symm
 
-/-- The original enveloping-central action is natural in the pair module. -/
-def envelopingCentralNatTrans : 𝟭 (PairModule.{u} P) ⟶ 𝟭 (PairModule.{u} P) where
+/-- The original enveloping-central action is natural in the joint module. -/
+def envelopingCentralNatTrans : 𝟭 (GKModule.{u} P) ⟶ 𝟭 (GKModule.{u} P) where
   app := envelopingCentralMap hP z hfixed
   naturality {X Y} f := by
     apply hom_ext
@@ -93,7 +93,7 @@ def envelopingCentralNatTrans : 𝟭 (PairModule.{u} P) ⟶ 𝟭 (PairModule.{u}
 /-- Fixedness of the original enveloping-central element is retained under
 the actual compact-group restriction. -/
 theorem envelopingCentral_fixed_compactRestriction
-    (r : AlgebraicPair.CompactRestriction P Q)
+    (r : PairCoordinates.CompactRestriction P Q)
     (hp : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hq : EnvelopingCoaction.PreservesBracket Q.adjoint)
     (a : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g))
@@ -110,12 +110,12 @@ theorem envelopingCentral_fixed_compactRestriction
 /-- The original Zuckerman counit intertwines the actual central action;
 its universal property identifies that action on the Zuckerman module. -/
 theorem zuckermanFunctor_envelopingCentralMap
-    (r : AlgebraicPair.CompactRestriction P Q)
+    (r : PairCoordinates.CompactRestriction P Q)
     (hp : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hq : EnvelopingCoaction.PreservesBracket Q.adjoint)
     (a : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g))
     (ha : (EnvelopingCoaction.comodule P.adjoint hp).coact a.val = a.val ⊗ₜ[ℂ] (1 : A))
-    (Y : PairModule.{u} Q) :
+    (Y : GKModule.{u} Q) :
     (zuckermanFunctor (Q := Q) hp r.coordinate.toCoalgHom.toLinearMap).map
       (envelopingCentralMap hq a (envelopingCentral_fixed_compactRestriction r hp hq a ha) Y) =
     envelopingCentralMap hp a ha
@@ -132,11 +132,11 @@ theorem zuckermanFunctor_envelopingCentralMap
 /-- The ordinary Zuckerman functor preserves the infinitesimal character.
 The compact adjoint coaction fixes the enveloping centre. -/
 theorem zuckermanFunctor_hasInfinitesimalCharacter
-    (r : AlgebraicPair.CompactRestriction P Q)
+    (r : PairCoordinates.CompactRestriction P Q)
     (hp : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hcentre : ∀ a : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g),
       (EnvelopingCoaction.comodule P.adjoint hp).coact a.val = a.val ⊗ₜ[ℂ] (1 : A))
-    (Y : PairModule.{u} Q)
+    (Y : GKModule.{u} Q)
     (χ : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g) →ₐ[ℂ] ℂ)
     (hχ : HasInfinitesimalCharacter Y.action χ) :
     HasInfinitesimalCharacter
@@ -154,25 +154,23 @@ theorem zuckermanFunctor_hasInfinitesimalCharacter
       ((hχ a (e w)).trans (e.map_smul (χ a) w).symm)
   exact LinearMap.congr_fun (congrArg linearMap h) v
 
-/-- Derived Zuckerman induction preserves the full infinitesimal
-character when the actual compact adjoint coaction fixes the enveloping
-centre. No injective resolution is assumed to remain in one character
-subcategory. -/
-theorem zuckermanDerived_hasInfinitesimalCharacter
-    (r : AlgebraicPair.CompactRestriction P Q)
+/-- A fixed central element retains its scalar under right derived
+Zuckerman induction in every degree. -/
+theorem zuckermanDerived_envelopingCentral_scalar
+    (r : PairCoordinates.CompactRestriction P Q)
     (hp : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hq : EnvelopingCoaction.PreservesBracket Q.adjoint)
     (hcentre : ∀ a : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g),
       (EnvelopingCoaction.comodule P.adjoint hp).coact a.val = a.val ⊗ₜ[ℂ] (1 : A))
-    (X : PairModule.{u} Q)
-    (χ : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g) →ₐ[ℂ] ℂ)
-    (hχ : HasInfinitesimalCharacter X.action χ) (n : ℕ) :
-    HasInfinitesimalCharacter
-      ((zuckermanDerived hp hq r.coordinate.toCoalgHom.toLinearMap n).obj X).action χ := by
+    (X : GKModule.{u} Q)
+    (z : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g)) (c : ℂ)
+    (hs : ∀ v, UniversalEnvelopingAlgebra.lift ℂ X.action z.val v = c • v) (n : ℕ)
+    (v : ((zuckermanDerived hp hq r.coordinate.toCoalgHom.toLinearMap n).obj X).V) :
+    UniversalEnvelopingAlgebra.lift ℂ
+      ((zuckermanDerived hp hq r.coordinate.toCoalgHom.toLinearMap n).obj X).action z.val v = c • v := by
   letI := enoughInjectives hq
   let Γ := zuckermanFunctor (Q := Q) hp r.coordinate.toCoalgHom.toLinearMap
-  intro z v
-  let a : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g) := z - algebraMap ℂ _ (χ z)
+  let a : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g) := z - algebraMap ℂ _ c
   let η := envelopingCentralNatTrans hq a
     (envelopingCentral_fixed_compactRestriction r hp hq a (hcentre a))
   let θ := envelopingCentralNatTrans hp a (hcentre a)
@@ -181,17 +179,34 @@ theorem zuckermanDerived_hasInfinitesimalCharacter
     apply LinearMap.ext
     intro w
     change UniversalEnvelopingAlgebra.lift ℂ X.action
-      (z.val - algebraMap ℂ _ (χ z)) w = 0
+      (z.val - algebraMap ℂ _ c) w = 0
     rw [map_sub, AlgHom.commutes, LinearMap.sub_apply, Algebra.algebraMap_eq_smul_one,
-      LinearMap.smul_apply, Module.End.one_apply, hχ z w, sub_self]
+      LinearMap.smul_apply, Module.End.one_apply, hs w, sub_self]
   have h := ClassicalFPP.RightDerived.rightDerived_preserves_central_annihilator Γ η θ
     (fun Y ↦ zuckermanFunctor_envelopingCentralMap r hp hq a (hcentre a) Y) X hz n
   have hv := LinearMap.congr_fun (congrArg linearMap h) v
   change UniversalEnvelopingAlgebra.lift ℂ
     ((zuckermanDerived hp hq r.coordinate.toCoalgHom.toLinearMap n).obj X).action
-      (z.val - algebraMap ℂ _ (χ z)) v = 0 at hv
+      (z.val - algebraMap ℂ _ c) v = 0 at hv
   rw [map_sub, AlgHom.commutes, LinearMap.sub_apply, Algebra.algebraMap_eq_smul_one,
     LinearMap.smul_apply, Module.End.one_apply] at hv
   exact sub_eq_zero.mp hv
 
-end ClassicalFPP.PairModule
+/-- Derived Zuckerman induction preserves the full infinitesimal
+character when the actual compact adjoint coaction fixes the enveloping
+centre. No injective resolution is assumed to remain in one character
+subcategory. -/
+theorem zuckermanDerived_hasInfinitesimalCharacter
+    (r : PairCoordinates.CompactRestriction P Q)
+    (hp : EnvelopingCoaction.PreservesBracket P.adjoint)
+    (hq : EnvelopingCoaction.PreservesBracket Q.adjoint)
+    (hcentre : ∀ a : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g),
+      (EnvelopingCoaction.comodule P.adjoint hp).coact a.val = a.val ⊗ₜ[ℂ] (1 : A))
+    (X : GKModule.{u} Q)
+    (χ : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g) →ₐ[ℂ] ℂ)
+    (hχ : HasInfinitesimalCharacter X.action χ) (n : ℕ) :
+    HasInfinitesimalCharacter
+      ((zuckermanDerived hp hq r.coordinate.toCoalgHom.toLinearMap n).obj X).action χ :=
+  fun z v ↦ zuckermanDerived_envelopingCentral_scalar r hp hq hcentre X z (χ z) (hχ z) n v
+
+end ClassicalFPP.GKModule

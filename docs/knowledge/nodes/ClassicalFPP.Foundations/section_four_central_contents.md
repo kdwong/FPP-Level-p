@@ -76,7 +76,7 @@ verification:
   alignment: aligned
 generality:
   reviewed: true
-  verdict: The signed contents, content-factor ranks, original compact exterior realization, rational fine-character occurrence, and actual real split subalgebra of dimension s+j+b are proved. The selected inducing weight uses the supplied Theorem 2.3. The actual minimal real parabolic is constructed for the zero-content symplectic factor, and the prescribed representation has a canonical fine principal-series subquotient realization with the same absolute real spectrum, using the supplied SR–V Proposition 4.1(c). The paired compact circle normalization is proved. The rank-one algebraic discrete-series properties use an explicitly supplied rank-one specialization of SR–V Proposition 4.2. The full disconnected plane datum and the prescribed ordinary-induction quotient are proved in SectionFourLemma44Theorem under the existing Theorem 2.3 interface and the authorized reusable SRV/Langlands classification hypotheses.
+  verdict: The signed contents, content-factor ranks, original compact exterior realization, rational fine-character occurrence, and actual real split subalgebra of dimension s+j+b are proved. The selected inducing weight uses Theorem 2.3. The actual minimal real parabolic is constructed for the zero-content symplectic factor, and the prescribed representation has a canonical fine principal-series subquotient realization with the same absolute real spectrum, using the supplied SR–V Proposition 4.1(c). The paired compact circle normalization is proved. The rank-one algebraic discrete-series properties use an explicitly supplied rank-one specialization of SR–V Proposition 4.2. The full disconnected plane datum and the prescribed ordinary-induction quotient are proved in SectionFourLemma44Theorem under the existing Theorem 2.3 interface and the authorized reusable SRV/Langlands classification hypotheses.
 ---
 
 # Signed contents and characters of the central datum
@@ -99,7 +99,7 @@ c_i=\begin{cases}
 -\frac12,&n-s\leq i<n.
 \end{cases}
 $$
-For every dominant integral weight, restriction to the central interval of Lemma 4.4 preserves its signed contents. Consequently, the displayed formula applies to the central weight after the same choice of duality that gives its compact normal form.
+For every dominant integral weight, restriction to the central interval of [Lemma 4.4](../../paper/04.md#result-4-4) preserves its signed contents. Consequently, the displayed formula applies to the central weight after the same choice of duality that gives its compact normal form.
 
 **Proof.** If $i<s$, then $y_i=n-2i$ and $y_{n-1-i}=-y_i$. Precisely the $n-2i-2$ indices strictly between $i$ and $n-1-i$ have smaller absolute sites. Exactly two indices have absolute site $n-2i$. Therefore
 $$
@@ -114,7 +114,7 @@ For a general central interval, its shifted sites agree with the original shifte
 
 **Proof.** Count the three intervals in the signed-content formula. $\square$
 
-**Proposition.** Suppose that the original compact weight has at least one signed content of absolute value greater than $1/2$. Let $P$ and $Q$ denote the numbers of contents greater than $1/2$ and less than $-1/2$, respectively. Apply the supplied Theorem 2.3 to the original parabolic whose grading is $1$, $0$, or $-1$ according as the signed content belongs to the positive exterior, central, or negative exterior interval. Let $\zeta$ be the lowest compact weight of the resulting selected inducing representation. On the retained original indices,
+**Proposition.** Suppose that the original compact weight has at least one signed content of absolute value greater than $1/2$. Let $P$ and $Q$ denote the numbers of contents greater than $1/2$ and less than $-1/2$, respectively. Apply [Theorem 2.3](../../paper/02.md#result-2-3) to the original parabolic whose grading is $1$, $0$, or $-1$ according as the signed content belongs to the positive exterior, central, or negative exterior interval. Let $\zeta$ be the lowest compact weight of the resulting selected inducing representation. On the retained original indices,
 $$
 \zeta_{P+i}=\mu_{P+i}-(P-Q)=\mu_i^0.
 $$
@@ -148,11 +148,11 @@ $$
 
 **Proof.** Restriction sends the native defining compact matrix to $\operatorname{diag}(c_1,\ldots,c_r)$. The coaction on a wedge of character vectors has the product character. Apply this identity to the first $j$ defining basis vectors, and use the injective rational exterior map and its nonzero highest-vector preimage. Injectivity is retained after tensoring over $\mathbb C$, so the resulting coaction identity holds in the original compact type. $\square$
 
-**Corollary.** Suppose that $r=j+b>0$ and that $Y$ is an irreducible original $\operatorname{Sp}(2r,\mathbb R)$ Harish–Chandra module with the prescribed lowest compact type $\delta$ of highest weight $(1^j,0^b)$. Assume the separately stated SR–V Proposition 4.1(c). Then there is an actual split parameter $\nu$ such that the same $Y$ is a subquotient of normalized ordinary induction from $\prod_{i=1}^{j}c_i\otimes\nu$ along the actual minimal real parabolic, with Harish–Chandra parameter $(0,\nu)$. If the infinitesimal character of $Y$ is real, the split coordinates may be taken real and their absolute multiset equals the absolute multiset of the prescribed infinitesimal parameter.
+**Corollary.** Suppose that $r=j+b>0$ and that $Y$ is an irreducible original $\operatorname{Sp}(2r,\mathbb R)$ Harish–Chandra module with the prescribed lowest compact type $\delta$ of highest weight $(1^j,0^b)$. Assume the separately stated SR–V [Proposition 4.1(c)](https://arxiv.org/pdf/math/9811189#page=22). Then there is an actual split parameter $\nu$ such that the same $Y$ is a subquotient of normalized ordinary induction from $\prod_{i=1}^{j}c_i\otimes\nu$ along the actual minimal real parabolic, with Harish–Chandra parameter $(0,\nu)$. If the infinitesimal character of $Y$ is real, the split coordinates may be taken real and their absolute multiset equals the absolute multiset of the prescribed infinitesimal parameter.
 
 **Proof.** The signed-content formula with $s=0$ gives $\lambda_a(1^j,0^b)=0$. The preceding proposition proves occurrence of the required character. Its square is one, so its infinitesimal differential vanishes. It therefore defines a one-dimensional fine representation of the compact inducing Cartan. The original minimal real parabolic, its finite compact subgroup, the modular half-density, and the split character family are constructed in the zero-factor results. Their compact restriction is the preceding diagonal sign restriction. Apply the supplied principal-series existence assertion to this character and this same $Y$. The real-spectrum conclusion follows from the symplectic central-character comparison. $\square$
 
-The minimal-parabolic structural data in this corollary are constructed. The corollary supplies neither the $D_2$ planes nor the full assertion of Lemma 4.4.
+The minimal-parabolic structural data in this corollary are constructed. The corollary supplies neither the $D_2$ planes nor the full assertion of [Lemma 4.4](../../paper/04.md#result-4-4).
 
 **Proposition.** In the central normal form, let $H_i$ denote the original compact Cartan direction with coordinate $1$ at $i$, coordinate $-1$ at the mirrored position $n-1-i$, and zero elsewhere. For every $0\leq i<s$,
 $$
@@ -184,7 +184,7 @@ $$
 
 **Proof.** The original native compact Cartan coordinates send its two basis directions to the two corresponding diagonal matrix units. Their difference is therefore the native parameter with coefficients $L_i$. The definition of that parameter is $\sqrt{-1}$ times the original real rotation $J_{L_i}$. The conjugation formula follows by block multiplication from $BL_i=-L_iB$. $\square$
 
-The positive and negative normalized compact-Cartan cohomological inductions for $\operatorname{Sp}(2,\mathbb R)$ are defined as actual representations. The separately supplied rank-one specialization of SR–V Proposition 4.2 gives their irreducibility, Harish–Chandra properties, infinitesimal parameters $1$ and $-1$, and lowest circle weights $2$ and $-2$. The full disconnected $\operatorname{GL}(2,\mathbb R)$ plane representation and its prescribed ordinary-induction comparison are established in the complete proof [of Lemma 4.4](../../lemma44-statement.md), using the explicitly authorized linear discrete-series classification.
+The positive and negative normalized compact-Cartan cohomological inductions for $\operatorname{Sp}(2,\mathbb R)$ are defined as actual representations. The separately supplied rank-one specialization of SR–V [Proposition 4.2](https://arxiv.org/pdf/math/9811189#page=23) gives their irreducibility, Harish–Chandra properties, infinitesimal parameters $1$ and $-1$, and lowest circle weights $2$ and $-2$. The full disconnected $\operatorname{GL}(2,\mathbb R)$ plane representation and its prescribed ordinary-induction comparison are established in the complete proof [of Lemma 4.4](../../lemma44-statement.md), using the explicitly authorized linear discrete-series classification.
 
 **Proposition.** There is a positive diagonal $D_0$ constant on each paired set whose full real matrix centralizer equals the common centralizer of every $\operatorname{diag}(D,-D)$ with $D$ constant on the paired sets. Its positive joint eigenspaces have dimension two on the $s$ paired sets and dimension one on the remaining $j+b$ axes.
 
@@ -209,4 +209,4 @@ where $E_q$ is the actual $q$-th positive joint eigenspace. No nonvanishing cond
 
 **Proof.** The functions defining the $H_q$ form a basis of the real split subspace. On $E_q$, the diagonal action is scalar and its trace is twice that scalar when $q<s$, and once that scalar otherwise. Expanding $D$ in this basis proves the identity. $\square$
 
-The Lean checks and axiom declarations are recorded in `tmp/lemma-4-4/`. The only axioms are `propext`, `Classical.choice`, and `Quot.sound`; the supplied Theorem 2.3 and SR–V Propositions 4.1(c) and 4.2 occur as explicit hypotheses of their applications.
+The proof invokes [Theorem 2.3](../../paper/02.md#result-2-3). The classification assertions of SR–V Propositions 4.1(c) and 4.2 remain hypotheses.

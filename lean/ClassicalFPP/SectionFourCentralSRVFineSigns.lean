@@ -42,7 +42,7 @@ compensated character on exactly j actual ordinary line factors. The
 proof uses the prescribed compact Levi type of the selected correspondent. -/
 theorem centralOriginal_fine_hasLineCharacter
     (h23 : Theorem23Statement (P))
-    {V : Type} [AddCommGroup V] [Module ℂ V] (X : HCModule (P) V)
+    {V : Type} [AddCommGroup V] [Module ℂ V] (X : HarishChandraAction (P) V)
     (delta : CompactType (compactSymplecticCoordinateAlgebra n))
     (hX : X.IsIrreducible)
     (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction delta)
@@ -50,7 +50,7 @@ theorem centralOriginal_fine_hasLineCharacter
       (originalNativeCompactWeight n (fun i ↦ (mu i : ℂ))))
     (J : OrdinaryInduction.SRV.InductionGeometry (G) (O) (T))
     (hcompact : (I).SameCompactRestrictions J)
-    (K : OrdinaryInduction.SRV.HalfRootData J) (gamma : PairModule.{0} J.cartanPair)
+    (K : OrdinaryInduction.SRV.HalfRootData J) (gamma : GKModule.{0} J.cartanPair)
     (hgamma : OrdinaryInduction.IsFineAt gamma ((G).lambda - (G).rhoU))
     (hocc : let L := originalContentBottomLayerInput n mu hmu (hc) X delta hX hlow hdelta
       J.FineOccurs gamma (L.selectedLevi h23).lowestType) :

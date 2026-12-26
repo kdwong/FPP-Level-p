@@ -8,14 +8,14 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.PairModule ClassicalFPP.RationalComodule
+open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
 
 namespace ClassicalFPP.RationalInduction
 
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (H : LieSubalgebra ℂ g) (P : AlgebraicPair B g) (Q : AlgebraicPair B H)
+  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hinc : H.incl.comp Q.inclusion = P.inclusion)
@@ -30,7 +30,7 @@ local notation "σ" => ComplexShape.down ℕ
 
 local instance : (Ind).Additive := (adj).left_adjoint_additive
 
-variable (J : ChainComplex (PairModule.{u} Q) ℕ) (K : ChainComplex (PairModule.{u} P) ℕ)
+variable (J : ChainComplex (GKModule.{u} Q) ℕ) (K : ChainComplex (GKModule.{u} P) ℕ)
   (ψ : J ⟶ ((restrictLieFunctor H.incl hinc hi).mapHomologicalComplex (ComplexShape.down ℕ)).obj K)
 
 /-- Extend the prescribed chain comparison by the actual algebraic
@@ -56,11 +56,10 @@ theorem lieInductionResolutionMap_generator (n : ℕ) (v : (J.X n).V) :
 
 /-- Augmentation over the actual coefficient unit gives a lift of the
 identity on the induced module. -/
-theorem lieInductionResolutionMap_augmentation {Z : PairModule.{u} Q}
+theorem lieInductionResolutionMap_augmentation {Z : GKModule.{u} Q}
     (p : J.X 0 ⟶ Z) (q : K.X 0 ⟶ (Ind).obj Z)
     (hψ : ψ.f 0 ≫ (Res).map q = p ≫ (adj).unit.app Z) :
     (φ).f 0 ≫ q = (Ind).map p :=
   adjointChainMap_augmentation (adj) J K ψ p q hψ
 
 end ClassicalFPP.RationalInduction
-
