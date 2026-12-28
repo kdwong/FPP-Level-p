@@ -1,0 +1,356 @@
+{
+  "scope": {
+    "numbered_results": 44,
+    "source": "paper/FPP_Classical.pdf",
+    "formal_proof_paths": "Theorem 2.3 only. Each path starts at a checked declaration and proceeds to a constant used in its statement or proof.",
+    "record": "lean/verification/Theorem23.json"
+  },
+  "witnesses": {
+    "1.1": [
+      "ClassicalFPP.ABPTV.Theorem11",
+      "ClassicalFPP.FirstLevelIndefinitenessStatement"
+    ],
+    "2.1": [
+      "ClassicalFPP.ABPTV.firstLevel"
+    ],
+    "2.2": [
+      "ClassicalFPP.ABPTV.InvariantHermitianForm.PositiveOnFirstNoncompactLevel"
+    ],
+    "2.3": [
+      "ClassicalFPP.theorem23_left_multiplicities",
+      "ClassicalFPP.theorem23_multiplicity_signature",
+      "ClassicalFPP.theorem23_identity_multiplicities",
+      "ClassicalFPP.theorem23_algebraic"
+    ],
+    "2.4": [
+      "ClassicalFPP.ABPTV.HermitianCriterionStatement"
+    ],
+    "3.1": [
+      "ClassicalFPP.standardUnitaryTheorem31"
+    ],
+    "3.2": [
+      "ClassicalFPP.standardUnitaryTheorem32"
+    ],
+    "3.3": [
+      "ClassicalFPP.UnitaryMatrixCoordinates.signed_spectral_separation_of_bottom_layer_transfer",
+      "ClassicalFPP.UnitaryMatrixCoordinates.zero_chain_absolute_bound_of_bottom_layer_transfer"
+    ],
+    "3.4": [
+      "ClassicalFPP.SectionThree.separated_classical_parabolic_good_range",
+      "ClassicalFPP.SectionThree.separated_typeA_parabolic_good_range",
+      "ClassicalFPP.SectionThree.separated_classical_realization_of_theorem23",
+      "ClassicalFPP.SectionThree.separated_typeA_realization_of_theorem23"
+    ],
+    "3.5": [
+      "ClassicalFPP.UnitaryMatrixCoordinates.terminal_typeB_positive_of_bottom_layer_transfer",
+      "ClassicalFPP.UnitaryMatrixCoordinates.terminal_typeD_positive_of_bottom_layer_transfer",
+      "ClassicalFPP.SectionThree.terminal_typeB_parabolic_good_range",
+      "ClassicalFPP.SectionThree.terminal_typeD_parabolic_good_range",
+      "ClassicalFPP.SectionThree.terminal_typeB_realization_of_theorem23",
+      "ClassicalFPP.SectionThree.terminal_typeD_realization_of_theorem23"
+    ],
+    "3.6": [
+      "ClassicalFPP.NormalizedParabolic.exists_parameterCompactLieAction_with_evaluation",
+      "ClassicalFPP.NormalizedParabolic.halfModularCharacter_differential_of_parabolic_decomposition",
+      "ClassicalFPP.NormalizedParabolic.normalized_inducing_apply_of_nilradical_weights",
+      "ClassicalFPP.NormalizedParabolic.compact_picture_evaluation_of_nilradical_weights",
+      "ClassicalFPP.CompactSections.compactInducedLieAction_section_formula",
+      "ClassicalFPP.hermitian_isotypic_projection_natural",
+      "ClassicalFPP.SectionThree.compact_isotypic_nonvanishing_iff"
+    ],
+    "3.7": [
+      "ClassicalFPP.SectionThree.transition_of_projected_actions",
+      "ClassicalFPP.compact_transition_meromorphic"
+    ],
+    "3.8": [
+      "ClassicalFPP.SectionThree.normalized_principal_series_raising_vector",
+      "ClassicalFPP.SectionThree.sl2_upperTriangular_rotation_factorization",
+      "ClassicalFPP.SectionThree.real_line_pair_degrees"
+    ],
+    "3.9": [
+      "ClassicalFPP.SectionThree.connection_laplacian_product_rule",
+      "ClassicalFPP.compact_casimir_transition_constant"
+    ],
+    "3.10": [
+      "ClassicalFPP.SectionThree.selected_tempered_index_fixed",
+      "ClassicalFPP.SectionThree.meromorphic_naturality_of_convergent_integrals"
+    ],
+    "3.11": [
+      "ClassicalFPP.SectionThree.selected_sorting_isotypic_isometry",
+      "ClassicalFPP.SectionThree.selected_sorting_at_equality_of_affine_compact_families"
+    ],
+    "3.12": [
+      "ClassicalFPP.SectionThree.standardIntertwiner_on_multiplicity_constant_of_central_integral",
+      "ClassicalFPP.SectionThree.StandardIntertwinerFactorization.multiplicity_injective_of_local",
+      "ClassicalFPP.SectionThree.LeviProductPresentation.spectator_slice",
+      "ClassicalFPP.SectionThree.normalized_compact_deformation_and_transfer_of_levi_product"
+    ],
+    "4.1": [
+      "ClassicalFPP.SectionFour.compactParameter_iff_signedContent",
+      "ClassicalFPP.SectionFour.existsUnique_compactParameter"
+    ],
+    "4.2": [
+      "ClassicalFPP.SectionFour.original_lemma42_all_content_levels"
+    ],
+    "4.3": [
+      "ClassicalFPP.SectionFour.original_proposition43"
+    ],
+    "4.4": [
+      "ClassicalFPP.SectionFour.original_lemma44"
+    ],
+    "4.5": [
+      "ClassicalFPP.SectionFour.original_proposition45"
+    ],
+    "4.6": [
+      "ClassicalFPP.SectionFour.plateau_normal_form",
+      "ClassicalFPP.SectionFour.exists_plateau_normal_form"
+    ],
+    "4.7": [
+      "ClassicalFPP.SectionFour.lemma47_enlarged_data",
+      "ClassicalFPP.SectionFour.lemma47SplitStandardModule_zero_finrank",
+      "ClassicalFPP.SectionFour.lemma47_zero_no_upper_neighbours",
+      "ClassicalFPP.SectionFour.lemma47_positive_rank"
+    ],
+    "4.8": [
+      "ClassicalFPP.SplitSymplecticEnd.symplectic_end_original_knappStein_transition",
+      "ClassicalFPP.SplitSymplecticEnd.realEndRankZero_weightTwo_scalar_of_normalized_intertwiner"
+    ],
+    "4.9": [
+      "ClassicalFPP.SectionFour.RealPlane.planeKnappStein_original_transition_of_lowest_circle",
+      "ClassicalFPP.SectionFour.RealPlane.planeKnappStein_original_reflected_transition_of_lowest_circle",
+      "ClassicalFPP.SectionFour.RealPlane.exists_planeOriginalInverseTransposeEquiv"
+    ],
+    "4.10": [
+      "ClassicalFPP.SectionFour.original_proposition410",
+      "ClassicalFPP.SectionFour.proposition410_prescribed_family",
+      "ClassicalFPP.SectionFour.exists_proposition410_on_lowest",
+      "ClassicalFPP.SectionFour.proposition410_trivialLine_first_level"
+    ],
+    "5.1": [
+      "ClassicalFPP.SectionFive.original_lemma51_all_ranks"
+    ],
+    "5.2": [
+      "ClassicalFPP.SectionFive.original_proposition52"
+    ],
+    "5.3": [
+      "ClassicalFPP.SectionFive.quaternionic_proposition53_deformation",
+      "ClassicalFPP.SectionFive.quaternionic_proposition53_first_level"
+    ],
+    "6.1": [
+      "ClassicalFPP.SectionSix.lemma61_contents"
+    ],
+    "6.2": [
+      "ClassicalFPP.SectionSix.proposition62"
+    ],
+    "6.3": [
+      "ClassicalFPP.SectionSix.lemma63_coordinates",
+      "ClassicalFPP.SectionSix.lemma63_multiplicity"
+    ],
+    "6.4": [
+      "ClassicalFPP.SectionSix.proposition64"
+    ],
+    "7.1": [
+      "ClassicalFPP.SectionSeven.lemma71"
+    ],
+    "7.2": [
+      "ClassicalFPP.SectionSeven.proposition72",
+      "ClassicalFPP.SectionSeven.proposition72_signature"
+    ],
+    "7.3": [
+      "ClassicalFPP.SectionSeven.lemma73",
+      "ClassicalFPP.SectionSeven.lemma73_ambient"
+    ],
+    "7.4": [
+      "ClassicalFPP.SpinClifford.evaluationFibreEquiv"
+    ],
+    "7.5": [
+      "ClassicalFPP.SectionSeven.lemma75"
+    ],
+    "8.1": [],
+    "9.1": [
+      "ClassicalFPP.imageMultiplicityEquivOfLift"
+    ],
+    "9.2": [],
+    "10.1": [
+      "ClassicalFPP.centralKernel_descent"
+    ],
+    "10.2": []
+  },
+  "lean_files": {
+    "ClassicalFPP.ABPTV.Theorem11": "lean/AlgebraicFPP/Main.lean",
+    "ClassicalFPP.FirstLevelIndefinitenessStatement": "lean/ClassicalFPP/MainStatement.lean",
+    "ClassicalFPP.ABPTV.firstLevel": "lean/AlgebraicFPP/HCFirstLevel.lean",
+    "ClassicalFPP.ABPTV.InvariantHermitianForm.PositiveOnFirstNoncompactLevel": "lean/AlgebraicFPP/Symplectic/Form.lean",
+    "ClassicalFPP.theorem23_left_multiplicities": "lean/AlgebraicFPP.lean",
+    "ClassicalFPP.theorem23_multiplicity_signature": "lean/AlgebraicFPP.lean",
+    "ClassicalFPP.theorem23_identity_multiplicities": "lean/SharedGK/MultiplicitySpaces.lean",
+    "ClassicalFPP.theorem23_algebraic": "lean/AlgebraicFPP.lean",
+    "ClassicalFPP.ABPTV.HermitianCriterionStatement": "lean/AlgebraicFPP/HCHermitianCriterion.lean",
+    "ClassicalFPP.standardUnitaryTheorem31": "lean/ClassicalFPP/SectionThreeUnitary.lean",
+    "ClassicalFPP.standardUnitaryTheorem32": "lean/ClassicalFPP/SectionThreeUnitary.lean",
+    "ClassicalFPP.UnitaryMatrixCoordinates.signed_spectral_separation_of_bottom_layer_transfer": "lean/ClassicalFPP/SectionThreeSignatureTransfer.lean",
+    "ClassicalFPP.UnitaryMatrixCoordinates.zero_chain_absolute_bound_of_bottom_layer_transfer": "lean/ClassicalFPP/SectionThreeSignatureTransfer.lean",
+    "ClassicalFPP.SectionThree.separated_classical_parabolic_good_range": "lean/ClassicalFPP/SectionThreeClassicalRange.lean",
+    "ClassicalFPP.SectionThree.separated_typeA_parabolic_good_range": "lean/ClassicalFPP/SectionThreeTypeARange.lean",
+    "ClassicalFPP.SectionThree.separated_classical_realization_of_theorem23": "lean/ClassicalFPP/SectionThreeSelectedRealization.lean",
+    "ClassicalFPP.SectionThree.separated_typeA_realization_of_theorem23": "lean/ClassicalFPP/SectionThreeSelectedRealization.lean",
+    "ClassicalFPP.UnitaryMatrixCoordinates.terminal_typeB_positive_of_bottom_layer_transfer": "lean/ClassicalFPP/SectionThreeTerminalTransfer.lean",
+    "ClassicalFPP.UnitaryMatrixCoordinates.terminal_typeD_positive_of_bottom_layer_transfer": "lean/ClassicalFPP/SectionThreeTerminalTransfer.lean",
+    "ClassicalFPP.SectionThree.terminal_typeB_parabolic_good_range": "lean/ClassicalFPP/SectionThreeTerminalRange.lean",
+    "ClassicalFPP.SectionThree.terminal_typeD_parabolic_good_range": "lean/ClassicalFPP/SectionThreeTerminalRange.lean",
+    "ClassicalFPP.SectionThree.terminal_typeB_realization_of_theorem23": "lean/ClassicalFPP/SectionThreeSelectedRealization.lean",
+    "ClassicalFPP.SectionThree.terminal_typeD_realization_of_theorem23": "lean/ClassicalFPP/SectionThreeSelectedRealization.lean",
+    "ClassicalFPP.NormalizedParabolic.exists_parameterCompactLieAction_with_evaluation": "lean/ClassicalFPP/SectionThreeOriginalCompactPicture.lean",
+    "ClassicalFPP.NormalizedParabolic.halfModularCharacter_differential_of_parabolic_decomposition": "lean/ClassicalFPP/SectionThreeParabolicNormalization.lean",
+    "ClassicalFPP.NormalizedParabolic.normalized_inducing_apply_of_nilradical_weights": "lean/ClassicalFPP/SectionThreeParabolicNormalization.lean",
+    "ClassicalFPP.NormalizedParabolic.compact_picture_evaluation_of_nilradical_weights": "lean/ClassicalFPP/SectionThreeParabolicNormalization.lean",
+    "ClassicalFPP.CompactSections.compactInducedLieAction_section_formula": "lean/ClassicalFPP/CompactInducedLieAction.lean",
+    "ClassicalFPP.hermitian_isotypic_projection_natural": "lean/ClassicalFPP/IsotypicProjection.lean",
+    "ClassicalFPP.SectionThree.compact_isotypic_nonvanishing_iff": "lean/ClassicalFPP/SectionThreeCompactProjection.lean",
+    "ClassicalFPP.SectionThree.transition_of_projected_actions": "lean/ClassicalFPP/SectionThreeTransition.lean",
+    "ClassicalFPP.compact_transition_meromorphic": "lean/ClassicalFPP/CompactTransition.lean",
+    "ClassicalFPP.SectionThree.normalized_principal_series_raising_vector": "lean/ClassicalFPP/SectionThreeRankOneAction.lean",
+    "ClassicalFPP.SectionThree.sl2_upperTriangular_rotation_factorization": "lean/ClassicalFPP/SectionThreeSl2Factorization.lean",
+    "ClassicalFPP.SectionThree.real_line_pair_degrees": "lean/ClassicalFPP/SectionThreeCircle.lean",
+    "ClassicalFPP.SectionThree.connection_laplacian_product_rule": "lean/ClassicalFPP/SectionThreeCasimir.lean",
+    "ClassicalFPP.compact_casimir_transition_constant": "lean/ClassicalFPP/CompactCasimirTransition.lean",
+    "ClassicalFPP.SectionThree.selected_tempered_index_fixed": "lean/ClassicalFPP/SectionThreeSelection.lean",
+    "ClassicalFPP.SectionThree.meromorphic_naturality_of_convergent_integrals": "lean/ClassicalFPP/SectionThreeIntegralNaturality.lean",
+    "ClassicalFPP.SectionThree.selected_sorting_isotypic_isometry": "lean/ClassicalFPP/SectionThreeSelectedSorting.lean",
+    "ClassicalFPP.SectionThree.selected_sorting_at_equality_of_affine_compact_families": "lean/ClassicalFPP/SectionThreeSortingSpecialization.lean",
+    "ClassicalFPP.SectionThree.standardIntertwiner_on_multiplicity_constant_of_central_integral": "lean/ClassicalFPP/SectionThreeCentralFactor.lean",
+    "ClassicalFPP.SectionThree.StandardIntertwinerFactorization.multiplicity_injective_of_local": "lean/ClassicalFPP/SectionThreeLocalFactors.lean",
+    "ClassicalFPP.SectionThree.LeviProductPresentation.spectator_slice": "lean/ClassicalFPP/SectionThreeLeviProductTransfer.lean",
+    "ClassicalFPP.SectionThree.normalized_compact_deformation_and_transfer_of_levi_product": "lean/ClassicalFPP/SectionThreeNormalizedDeformation.lean",
+    "ClassicalFPP.SectionFour.compactParameter_iff_signedContent": "lean/ClassicalFPP/SectionFourContents.lean",
+    "ClassicalFPP.SectionFour.existsUnique_compactParameter": "lean/ClassicalFPP/SectionFourContents.lean",
+    "ClassicalFPP.SectionFour.original_lemma42_all_content_levels": "lean/ClassicalFPP/SectionFourCoarseLemma42.lean",
+    "ClassicalFPP.SectionFour.original_proposition43": "lean/ClassicalFPP/SectionFourProposition43Theorem.lean",
+    "ClassicalFPP.SectionFour.original_lemma44": "lean/ClassicalFPP/SectionFourLemma44Theorem.lean",
+    "ClassicalFPP.SectionFour.original_proposition45": "lean/ClassicalFPP/SectionFourProposition45Proof.lean",
+    "ClassicalFPP.SectionFour.plateau_normal_form": "lean/ClassicalFPP/SectionFourPlateauBlocks.lean",
+    "ClassicalFPP.SectionFour.exists_plateau_normal_form": "lean/ClassicalFPP/SectionFourPlateauBlocks.lean",
+    "ClassicalFPP.SectionFour.lemma47_enlarged_data": "lean/ClassicalFPP/SectionFourLemma47.lean",
+    "ClassicalFPP.SectionFour.lemma47SplitStandardModule_zero_finrank": "lean/ClassicalFPP/SectionFourLemma47RankZero.lean",
+    "ClassicalFPP.SectionFour.lemma47_zero_no_upper_neighbours": "lean/ClassicalFPP/SectionFourLemma47Formalization.lean",
+    "ClassicalFPP.SectionFour.lemma47_positive_rank": "lean/ClassicalFPP/SectionFourLemma47Formalization.lean",
+    "ClassicalFPP.SplitSymplecticEnd.symplectic_end_original_knappStein_transition": "lean/ClassicalFPP/SplitSymplecticEndOriginalKnappStein.lean",
+    "ClassicalFPP.SplitSymplecticEnd.realEndRankZero_weightTwo_scalar_of_normalized_intertwiner": "lean/ClassicalFPP/SplitSymplecticEndRankZeroOriginalSeries.lean",
+    "ClassicalFPP.SectionFour.RealPlane.planeKnappStein_original_transition_of_lowest_circle": "lean/ClassicalFPP/SectionFourPlaneOriginalKnappStein.lean",
+    "ClassicalFPP.SectionFour.RealPlane.planeKnappStein_original_reflected_transition_of_lowest_circle": "lean/ClassicalFPP/SectionFourPlaneReflectedKnappStein.lean",
+    "ClassicalFPP.SectionFour.RealPlane.exists_planeOriginalInverseTransposeEquiv": "lean/ClassicalFPP/SectionFourPlaneInverseTransposeEquiv.lean",
+    "ClassicalFPP.SectionFour.original_proposition410": "lean/ClassicalFPP/SectionFourProposition410Proof.lean",
+    "ClassicalFPP.SectionFour.proposition410_prescribed_family": "lean/ClassicalFPP/SectionFourProposition410Proof.lean",
+    "ClassicalFPP.SectionFour.exists_proposition410_on_lowest": "lean/ClassicalFPP/SectionFourProposition410Proof.lean",
+    "ClassicalFPP.SectionFour.proposition410_trivialLine_first_level": "lean/ClassicalFPP/SectionFourTrivialFirstLevel.lean",
+    "ClassicalFPP.SectionFive.original_lemma51_all_ranks": "lean/ClassicalFPP/SectionFiveQuaternionicLemma51.lean",
+    "ClassicalFPP.SectionFive.original_proposition52": "lean/ClassicalFPP/SectionFiveQuaternionicProposition52.lean",
+    "ClassicalFPP.SectionFive.quaternionic_proposition53_deformation": "lean/ClassicalFPP/SectionFiveQuaternionicProposition53.lean",
+    "ClassicalFPP.SectionFive.quaternionic_proposition53_first_level": "lean/ClassicalFPP/SectionFiveQuaternionicProposition53Transfer.lean",
+    "ClassicalFPP.SectionSix.lemma61_contents": "lean/ClassicalFPP/SectionSixLemma61.lean",
+    "ClassicalFPP.SectionSix.proposition62": "lean/ClassicalFPP/SectionSixProposition62.lean",
+    "ClassicalFPP.SectionSix.lemma63_coordinates": "lean/ClassicalFPP/SectionSixLemma63.lean",
+    "ClassicalFPP.SectionSix.lemma63_multiplicity": "lean/ClassicalFPP/SectionSixCompactReciprocity.lean",
+    "ClassicalFPP.SectionSix.proposition64": "lean/ClassicalFPP/SectionSixProposition64.lean",
+    "ClassicalFPP.SectionSeven.lemma71": "lean/ClassicalFPP/SectionSevenDeformation.lean",
+    "ClassicalFPP.SectionSeven.proposition72": "lean/ClassicalFPP/SectionSevenCases.lean",
+    "ClassicalFPP.SectionSeven.proposition72_signature": "lean/ClassicalFPP/SectionSevenExposed.lean",
+    "ClassicalFPP.SectionSeven.lemma73": "lean/ClassicalFPP/SectionSevenCases.lean",
+    "ClassicalFPP.SectionSeven.lemma73_ambient": "lean/ClassicalFPP/SectionSevenMovingPlane.lean",
+    "ClassicalFPP.SpinClifford.evaluationFibreEquiv": "lean/ClassicalFPP/SpinCompactTransition.lean",
+    "ClassicalFPP.SectionSeven.lemma75": "lean/ClassicalFPP/SectionSevenAlgebraicOrientation.lean",
+    "ClassicalFPP.imageMultiplicityEquivOfLift": "lean/ClassicalFPP/Image.lean",
+    "ClassicalFPP.centralKernel_descent": "lean/ClassicalFPP/CentralDescent.lean"
+  },
+  "theorem23": {
+    "ClassicalFPP.ABPTV.IsMultiplicityForm": [
+      "ClassicalFPP.theorem23_multiplicity_signature",
+      "ClassicalFPP.ABPTV.MultiplicityInequalities",
+      "ClassicalFPP.ABPTV.IsMultiplicityForm"
+    ],
+    "Langlands.HarishChandra.GK": [
+      "ClassicalFPP.theorem23_proper",
+      "Langlands.HarishChandra.GK"
+    ],
+    "Langlands.HarishChandra.comoduleEquivalence": [
+      "ClassicalFPP.theorem23_signature",
+      "ClassicalFPP.GKCoordinates.Presentation.action",
+      "ClassicalFPP.ABPTV.action",
+      "ClassicalFPP.ABPTV.evaluated",
+      "Langlands.HarishChandra.comoduleEquivalence"
+    ],
+    "Langlands.RealCoveringGroups.HarishChandraPair": [
+      "ClassicalFPP.theorem23_harishChandra_full",
+      "Langlands.RealCoveringGroups.HarishChandraPair"
+    ],
+    "Langlands.RealCoveringGroups.IsGKModule": [
+      "ClassicalFPP.theorem23_proper",
+      "Langlands.HarishChandra.algebraic",
+      "Langlands.RealCoveringGroups.IsGKModule"
+    ],
+    "Langlands.RealCoveringGroups.IsHarishChandraModule": [
+      "ClassicalFPP.theorem23_proper",
+      "ClassicalFPP.ABPTV.SelectedConstituent",
+      "Langlands.RealCoveringGroups.IsHarishChandraModule"
+    ],
+    "Langlands.HarishChandra.GK.instEnoughInjectives": [
+      "ClassicalFPP.theorem23_harishChandra_full",
+      "Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.inductionIso",
+      "Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.zuckermanIso",
+      "Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.zuckermanIso._proof_2",
+      "Langlands.HarishChandra.GK.instEnoughInjectives"
+    ],
+    "Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.rightCohomologicalInduction": [
+      "ClassicalFPP.theorem23_harishChandra_full",
+      "Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.rightCohomologicalInduction"
+    ],
+    "Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.zuckermanAdjunction": [
+      "ClassicalFPP.theorem23_harishChandra_full",
+      "Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.inductionIso",
+      "Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.zuckermanIso",
+      "Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.zuckermanAdjunction"
+    ],
+    "Langlands.RealCoveringGroups.HarishChandraPair.Stable.coinductionAdjunction": [
+      "ClassicalFPP.theorem23_harishChandra_full",
+      "Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.inductionIso",
+      "Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.lieIso",
+      "Langlands.RealCoveringGroups.HarishChandraPair.Stable.coinductionAdjunction"
+    ],
+    "Langlands.RealCoveringGroups.HarishChandraPair.Stable.inductionAdjunction": [
+      "ClassicalFPP.theorem23_harishChandra_full",
+      "Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.leftInductionIso",
+      "Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.leftLieIso",
+      "Langlands.RealCoveringGroups.HarishChandraPair.Stable.inductionAdjunction"
+    ],
+    "Langlands.HarishChandra.GK.instEnoughProjectives": [
+      "ClassicalFPP.theorem23_harishChandra_full",
+      "Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.leftCohomologicalInduction",
+      "Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.leftBernstein",
+      "Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.leftBernstein._proof_2",
+      "Langlands.HarishChandra.GK.instEnoughProjectives"
+    ],
+    "Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.leftCohomologicalInduction": [
+      "ClassicalFPP.theorem23_harishChandra_full",
+      "Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.leftCohomologicalInduction"
+    ],
+    "ClassicalFPP.ABPTV.comparesBottomLayers": [
+      "ClassicalFPP.theorem23_left",
+      "ClassicalFPP.ABPTV.selectedLeft_of_selected",
+      "ClassicalFPP.ABPTV.comparesBottomLayers"
+    ],
+    "ClassicalFPP.ABPTV.leftBottomLayerMap": [
+      "ClassicalFPP.theorem23_left_signature",
+      "ClassicalFPP.ABPTV.leftImageInQuotient",
+      "ClassicalFPP.ABPTV.leftBottomLayerMap"
+    ],
+    "ClassicalFPP.ABPTV.exists_left_image": [
+      "ClassicalFPP.theorem23_left_multiplicities",
+      "ClassicalFPP.ABPTV.selectedLeftWithMultiplicities",
+      "ClassicalFPP.ABPTV.exists_left_image"
+    ],
+    "ClassicalFPP.ABPTV.selectedLeftWithMultiplicities": [
+      "ClassicalFPP.theorem23_left_multiplicities",
+      "ClassicalFPP.ABPTV.selectedLeftWithMultiplicities"
+    ]
+  }
+}

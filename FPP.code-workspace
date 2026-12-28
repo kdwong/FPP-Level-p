@@ -1,0 +1,17 @@
+{
+  "folders": [
+    {
+      "path": "."
+    },
+    {
+      "name": "Lean",
+      "path": "lean"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.lake": true,
+      "**/__pycache__": true
+    }
+  }
+}

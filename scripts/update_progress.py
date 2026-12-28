@@ -1,328 +1,332 @@
-"""Build the FPP offline report from the paper chapters and their supporting entries."""
+#!/usr/bin/env python3
+"""Write a self-contained progress page from the mathematical entries."""
+
+from __future__ import annotations
 
 import argparse
-import re
+from collections import Counter
 from datetime import datetime, timedelta, timezone
+from hashlib import sha256
 from html import escape
 import json
+import os
 from pathlib import Path
+import re
 from urllib.parse import quote
 
-from progress_content import STATUS_LABELS as LABELS, mathml_cache, read_catalogue, result_status as state, rich
-from progress_graph import GRAPH_CSS, render_dependency_graph
-from progress_visibility import PRINCIPAL, direct_paper_uses, induction_auxiliaries, page_rows
+import yaml
+
+if __package__:
+    from .progress_graph import GRAPH_CSS, render_dependency_graph, result_anchor
+    from .paper_status import (LABELS, STATUS_CSS, admission_links, admissions_list,
+                               proved_parts, read_admissions, read_paper_results, status_badge)
+else:
+    from progress_graph import GRAPH_CSS, render_dependency_graph, result_anchor
+    from paper_status import (LABELS, STATUS_CSS, admission_links, admissions_list,
+                              proved_parts, read_admissions, read_paper_results, status_badge)
+
+REPOSITORY = Path(__file__).resolve().parents[1]
+TOPIC = "RepresentationTheory.ClassicalFPP"
+HC_TOPIC = "RepresentationTheory.CohomologicalInduction"
+HONG_KONG = timezone(timedelta(hours=8), "HKT")
+def section_key(folder: str) -> str:
+    """Group supporting entries by paper number, independently of folder names."""
+    match = re.match(r"^(\d{2})_", folder)
+    return str(int(match[1])) if match else folder
 
 
-ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "scripts"
-def anchor(key):
-    prefix = "paper-result-" if "." in key else "foundation-"
-    return prefix + key.lower().replace(".", "-").replace("_", "-")
-
-
-def section(key):
-    return key.split(".", 1)[0] if "." in key else "foundations"
-
-
-def label(row):
-    if row["key"].endswith(".case"):
-        return f'Section {section(row["key"])} conclusion'
-    if "." in row["key"]:
-        return f'{row["kind"]} {row["key"]}'
-    return row["title"]
-
-
-def source_link(path, text):
-    url = quote(str(path).replace("\\", "/"), safe="/._-#=:")
-    return f'<a href="{escape(url, quote=True)}">{escape(text)}</a>'
-
-
-def entry_link(row):
-    status = state(row)
-    return (f'<a class="dependency dependency-{status}" href="#{anchor(row["key"])}" '
-            f'title="{escape(LABELS[status])}">{escape(label(row))}</a>')
-
-
-def paper_uses(keys, by_key):
-    if not keys:
-        return ""
-    links = " · ".join(f'<a href="#{anchor(k)}">{escape(label(by_key[k]))}</a>' for k in keys)
-    return f'<p class="support-uses"><span>Used in</span> {links}</p>'
-
-
-def result_entry(row, by_key, cache, signature, cited_by=()):
-    key = row["key"]
-    numbered = "." in key
-    status = state(row)
-    ident = anchor(key)
-    note = f'details-{ident}'
-    visible = [by_key[k] for k in row["uses"] if not numbered or "." in k]
-    heading = "Dependencies in the paper" if numbered else "Prerequisites"
-    dependencies = " · ".join(entry_link(r) for r in visible)
-    prerequisite_line = (f'<p class="dependencies"><strong>{heading}</strong> {dependencies}</p>'
-                         if dependencies else "")
-    meta = (f'data-paper-result="{escape(key)}" data-paper-status="{status}"' if numbered else
-            f'data-foundation="{escape(key)}" data-foundation-status="{status}"')
-    title = f'<div class="result-title">{rich(row["title"], cache)}</div>' if numbered else ""
-    notes = [
-        f'<p class="math-text"><strong>Statement.</strong> {rich(row["statement"], cache)}</p>',
-    ]
-    if row.get("lean_hypothesis"):
-        notes = [f'<p class="math-text"><strong>Hypothesis.</strong> {rich(row["statement"], cache)}</p>',
-                 f'<pre><code>{escape(row["lean_hypothesis"])}</code></pre>']
-    elif row.get("principal_induction"):
-        paragraphs = re.split(r"\n\s*\n", row["statement"])
-        notes = [f'<p class="math-text">{"<strong>Theorem.</strong> " if i == 0 else ""}'
-                 f'{rich(paragraph, cache)}</p>' for i, paragraph in enumerate(paragraphs)]
-        if key == "normalized_hermitian_factorization":
-            notes.append('<p>The signature comparison in <a href="#paper-result-2-3">Theorem 2.3</a> '
-                         'uses a single normalization for all the indicated compact types. Both indices compare already on the intersection with the bottom-layer image.</p>')
-    elif row.get("formal_exposition"):
-        notes = ["".join(f'<p class="math-text">{rich(paragraph, cache)}</p>'
-                         for paragraph in re.split(r"\n\s*\n", row["statement"]) if paragraph.strip())]
-    if numbered and row["checked"] and row["coverage"] == "proved" and row["check"]:
-        notes.append(f'<p class="math-text"><strong>Scope.</strong> {rich(row["check"], cache)}</p>')
-    if key == "2.3":
-        if row["checked"]:
-            notes.append('<p>The left derived statement is '
-                         '<a href="lean/AlgebraicFPP.lean"><code>ClassicalFPP.theorem23_left_multiplicities</code></a>. '
-                         'The two inequalities of equation (1) on compact multiplicity spaces are stated in '
-                         '<a href="lean/AlgebraicFPP.lean"><code>ClassicalFPP.theorem23_multiplicity_signature</code></a>. '
-                         'One normalization of the inducing form applies to all the indicated shifts. '
-                         'For the full parabolic, '
-                         '<a href="lean/SharedGK/MultiplicitySpaces.lean"><code>ClassicalFPP.theorem23_identity_multiplicities</code></a> '
-                         'identifies the two multiplicity forms and their positive and negative indices.</p>')
-        notes.append('<p><strong>References.</strong> Salamanca-Riba and Vogan, Propositions 2.8, 2.12 '
-                     'and Theorem 2.13, Knapp and Vogan, Corollary 11.228, and Wong, Theorems 2.1 and 2.7. '
-                     '<a href="paper/FPP_Classical_Revised.tex#L180">References in the earlier edition</a></p>')
-    if key == "2.4":
-        notes.append('<p><strong>Reference.</strong> Davis and Mason-Brown, '
-                     '<em>The FPP conjecture for real reductive groups</em>, Lemma 2.4. '
-                     '<a href="paper/FPP_Classical_Revised.tex#L189">Reference in the paper</a></p>')
-    if key in {"4.2", "5.1"}:
-        notes.append('<p>The bottom-layer comparison is supplied by '
-                     '<a href="#paper-result-2-3">Theorem 2.3</a>. The reversal criterion is proved '
-                     'in <a href="#paper-result-3-1">Theorem 3.1</a> under its stated hypotheses.</p>')
-    if key == "4.4" and row["checked"]:
-        notes.append('<p><strong>Proved declaration.</strong> '
-                     '<a href="lean/ClassicalFPP/SectionFourLemma44Theorem.lean">'
-                     '<code>ClassicalFPP.SectionFour.original_lemma44</code></a>. '
-                     '<a href="docs/knowledge/lemma44-statement.md">Complete statement and hypotheses</a>.</p>')
-    if row["checked"] and row.get("unproved_dependencies"):
-        missing = " · ".join(entry_link(by_key[k]) for k in row["unproved_dependencies"])
-        notes.append(f'<p class="proof-gaps"><strong>Unproved prerequisites in the paper</strong> {missing}</p>')
-    if row["checked"] and row["coverage"] == "conditional-proof":
-        if not row["conditions"]:
-            raise ValueError(f"Missing conditions for {key}")
-        for kind, heading in (("gap", "Steps in the manuscript proof still assumed in Lean"),
-                              ("hypothesis", "Hypotheses in the manuscript"),
-                              ("dependency", "Results used from this paper"),
-                              ("application", "Hypotheses of the lemma and their use"),
-                              ("external", "External results assumed")):
-            items = []
-            for c in row["conditions"]:
-                if c["kind"] != kind:
-                    continue
-                title_text = escape(c["title"])
-                if kind == "dependency":
-                    title_text = f'<a href="#{anchor(c["key"])}">{title_text}</a>'
-                items.append(f'<li><b>{title_text}.</b> {rich(c["statement"], cache)} '
-                             f'<small>{rich(c["references"], cache)}</small></li>')
-            if items:
-                if kind == "application":
-                    notes.append(f'<details class="theorem-premises"><summary>{heading}</summary><ul>'
-                                 + "".join(items) + "</ul></details>")
-                elif kind == "gap":
-                    notes.append(f'<div class="proof-gaps"><strong>{heading}</strong><ul>'
-                                 + "".join(items) + "</ul></div>")
-                else:
-                    notes.append(f'<div class="condition-block"><strong>{heading}</strong><ul>'
-                                 + "".join(items) + "</ul></div>")
-    if key == "1.1" and not row["checked"]:
-        signature_heading = "Checked Lean proposition" if row.get("statement_checked") else "Proposed Lean statement"
-        notes.append(f"<p><strong>{signature_heading}</strong></p><pre><code>{escape(signature)}</code></pre>")
-    if not row["checked"] and row["target"]:
-        notes.append(f'<p><strong>Proposed Lean declaration</strong> <code>ClassicalFPP.{escape(row["target"])}</code></p>')
-    sources = [source_link(row["node_source"], "Blueprint entry")]
-    if row.get("verification_report"):
-        sources.append(source_link(row["verification_report"], "Lean verification and assumptions"))
-    for proof_title, href in row.get("principal_proofs", []):
-        sources.append(source_link(href, proof_title))
-    if numbered:
-        sources.insert(0, source_link(row["source"], "Paper chapter"))
-    for module, href in row["module_sources"]:
-        sources.append(source_link(href, module+".lean"))
-    for edition, locator, href in row["source_spans"]:
-        reference = f"{edition}, {locator}"
-        sources.append(source_link(href, reference) if href else escape(reference))
-    notes.append('<ul class="source-list">'+"".join(f"<li>{link}</li>" for link in sources)+"</ul>")
-    principal = row.get("principal_induction")
-    disclosure = ("Statement, assumptions and sources" if row.get("conditions") or
-                  (row["checked"] and row.get("unproved_dependencies")) else "Statement and sources")
-    return (f'<li id="{ident}" {meta} data-entry-key="{escape(key)}">'
-            f'<span id="result-{escape(key)}" class="previous-anchor" aria-hidden="true"></span>'
-            f'<div class="result-heading"><a class="result-name" href="#{note}">{escape(label(row))}</a> '
-            f'<span class="paper-badge paper-status-{status}">{LABELS[status]}</span></div>{title}'
-            f'{prerequisite_line}{paper_uses(cited_by, by_key)}'
-            f'<details id="{note}" class="result-notes"{" open" if principal else ""}><summary>{disclosure}</summary>'
-            +"\n".join(notes)+"</details></li>")
-
-
-def supporting_entry(row, uses, by_key, cache, root):
-    key = row["key"]
-    ident = anchor(key)
-    status = state(row)
-    text = row["statement"]
-    if row["formal_exposition"]:
-        statements = re.findall(r"^(\*\*(?:Statement|Proposition|Theorem|Lemma|Corollary)"
-                                r"(?: \d+(?:\.\d+)*)?(?: \([^\n]*?\))?\.\*\*\s*.*?)"
-                                r"(?=^\*\*Proof\.\*\*)", text, re.M | re.S)
-        text = "\n\n".join(statements)
-    paragraphs = "".join(f'<p class="math-text">{rich(p, cache)}</p>' for p in re.split(r"\n\s*\n", text)
-                         if p.strip())
-    sources = [source_link(row["node_source"], "Statement and proof" if row["checked"] else "Proof obligation")]
-    if row["checked"]:
-        name = "ClassicalFPP." + row["target"]
-        short = re.escape(name.rsplit(".", 1)[-1])
-        declaration = re.compile(r"(?:^|\s)(?:theorem|lemma|def|abbrev|structure|class|inductive)\s+"
-                                 r"(?:[\w.']+\.)?" + short + r"(?=\s|[:(])", re.M)
-        for module, href in row["module_sources"]:
-            path = root / href
-            if path.is_file() and declaration.search(path.read_text(encoding="utf-8")):
-                sources.append(f'<a href="{escape(href, quote=True)}"><code>{escape(name)}</code></a>')
-                break
-    return (f'<li id="{ident}" data-entry-key="{key}" data-foundation="{key}" data-foundation-status="{status}">'
-            f'<span id="result-{key}" class="previous-anchor" aria-hidden="true"></span>'
-            f'<details id="details-{ident}" class="result-notes"><summary><span class="result-name">'
-            f'{escape(row["title"])}</span> <span class="paper-badge paper-status-{status}">'
-            f'{LABELS[status]}</span></summary>{paragraphs}<p>{" · ".join(sources)}</p></details>'
-            f'{paper_uses(uses, by_key)}</li>')
-
-
-def chapter(key, title, entries):
-    return (f'<details class="paper-section" id="paper-section-{escape(key)}">'
-            f'<summary>{escape(title)}</summary><ul class="paper-entries">'
-            +"\n".join(entries)+"</ul></details>")
-
-
-def project_milestones(by_key):
-    groups = [
-        ("M0", "Algebraic definitions, the main proposition, and basic lemmas on signs, multiplicities, and ranges.",
-         ["main_statement", "classical_pair_def", "hc_module_def", "real_parameter_def",
-          "rational_level_def", "first_level_core", "image_core"]),
-        ("M1", "Cohomological induction, the lowest-type correspondence and bottom-layer signature transfer.",
-         [*PRINCIPAL, "2.3"]),
-        ("M2", "Spectral separation, selection of tempered summands and deformation of the invariant form.",
-         [key for key in by_key if key.startswith("3.")]),
-        ("M3", "The real classical families of Sections 4–9.",
-         [f"{i}.case" for i in range(4, 10)]),
-        ("M4", "The main theorem, central coverings and products.", ["1.1", "10.1", "10.2"]),
-    ]
-    items = []
-    complete = {"verified", "formalized", "hypothesis-stated"}
-    conditional = {"conditional-proof", "external-statement"}
-    for code, text, keys in groups:
-        states = {state(by_key[k]) for k in keys}
-        if states <= complete:
-            level, mark, desc = "complete", "✓", "Complete"
-        elif "conditional-proof" in states and states <= complete | conditional:
-            level, mark, desc = "conditional", "◐", "Conditional results remain"
-        else:
-            level, mark, desc = "open", "□", "Open"
-        items.append(f'<li data-milestone="{code}" data-milestone-status="{level}" '
-                     f'data-complete="{str(level == "complete").lower()}"><span aria-hidden="true">{mark}</span>'
-                     f'<span><strong>{desc}</strong>. {escape(text)}</span></li>')
-    return ('<details id="milestones"><summary>Project milestones</summary><ul class="milestones">'
-            +"".join(items)+"</ul></details>")
-
-
-def admissions_note(admissions, by_key):
-    if not admissions:
-        content = "<p>The project records no Lean admissions.</p>"
-    else:
-        internal = {"wong-unitary-directional-signatures": "3.1", "wong-unitary-boundary-signatures": "3.2"}
-        items = []
-        for a in admissions:
-            if a["id"] in internal:
+def read_entries(root: Path) -> tuple[list[dict], dict[str, str], str]:
+    """Read exact recorded statuses, rejecting missing or duplicate identities."""
+    knowledge = root / "docs" / "knowledge"
+    sections = {}
+    for path in sorted((knowledge / "nodes" / TOPIC).glob("*/topics.md")):
+        heading = path.read_text(encoding="utf-8-sig").splitlines()[0]
+        sections[section_key(path.parent.name)] = heading.lstrip("# ").strip()
+    for path in sorted((knowledge / "paper").glob("[0-9][0-9].md")):
+        heading = path.read_text(encoding="utf-8-sig").splitlines()[0]
+        sections[str(int(path.stem))] = heading.lstrip("# ").strip()
+    sections["0"] = "General prerequisites (this catalogue only)"
+    entries, identities, digest = [], set(), sha256()
+    for area in ("nodes", "staged"):
+        # The Knapp–Vogan library is indexed independently of the paper.
+        paths = list((knowledge / area / TOPIC).rglob("*.md"))
+        paths.extend((knowledge / area / HC_TOPIC).glob("[0-9][0-9]_*/**/*.md"))
+        for path in sorted(paths):
+            if path.name == "topics.md":
                 continue
-            ref = escape(a["source"])
-            if a.get("source_url"):
-                ref = f'<a href="{escape(a["source_url"], quote=True)}">{ref}</a>'
-            items.append(f'<li><strong>{escape(a["title"])}</strong> {escape(a["statement"])} '
-                         f'<small class="admission-uses">{ref}</small></li>')
-        results = " and ".join(entry_link(by_key[k]) for k in internal.values())
-        content = ('<p>The <a href="docs/knowledge/paper/admissions.md">register</a> records the '
-                   'hypotheses used in the proofs. The unitary signature results supplied to Section 4 '
-                   f'are {results}. Their entries give the hypotheses of their proofs.</p>'
-                   '<p><strong>External results assumed</strong></p><ol>' + "".join(items) + "</ol>")
-    return f'<details id="admitted-results"><summary>Representation-theoretic inputs</summary>{content}</details>'
+            raw = path.read_bytes()
+            text = raw.decode("utf-8-sig").replace("\r\n", "\n")
+            parts = text.split("\n---\n", 1)
+            if not text.startswith("---\n") or len(parts) != 2:
+                raise ValueError(f"Missing YAML frontmatter: {path}")
+            metadata = yaml.safe_load(parts[0][4:])
+            for field in ("id", "title", "status"):
+                if not isinstance(metadata.get(field), str) or not metadata[field].strip():
+                    raise ValueError(f"Missing {field}: {path}")
+            if metadata["id"] in identities:
+                raise ValueError(f"Duplicate mathematical identity: {metadata['id']}")
+            identities.add(metadata["id"])
+            _, *folders, _ = path.relative_to(knowledge / area).parts
+            folder_name = folders[0] if folders else "other"
+            section = section_key(folder_name) if TOPIC in path.parts else "library"
+            sections.setdefault("library", "Knapp–Vogan cohomological induction")
+            sections.setdefault(section, "Other entries" if section == "other" else
+                                folder_name.replace("_", " "))
+            source = path.relative_to(root).as_posix()
+            digest.update(source.encode("utf-8") + b"\0" + raw + b"\0")
+            entries.append({"id": metadata["id"], "title": metadata["title"],
+                            "status": metadata["status"], "section": section,
+                            "kind": metadata.get("kind"),
+                            "source": source,
+                            "declarations": (metadata.get("lean") or {}).get("declarations", [])})
+    for path in sorted((knowledge / "paper").glob("*")):
+        if path.suffix in {".md", ".json"}:
+            digest.update(path.relative_to(root).as_posix().encode("utf-8") + b"\0" +
+                          path.read_bytes() + b"\0")
+    entries.sort(key=lambda item: (item["section"], item["title"].casefold(), item["id"]))
+    return entries, dict(sorted(sections.items(), key=lambda pair:
+                                (0, int(pair[0])) if pair[0].isdigit() else (1, pair[0]))), digest.hexdigest()
 
 
-def render_page(root, katex_path, updated):
-    catalogue, sections, signature = read_catalogue(root)
-    auxiliary = induction_auxiliaries(catalogue)
-    rows = page_rows(catalogue, auxiliary)
-    uses = direct_paper_uses(rows)
-    by_key = {row["key"]:row for row in rows}
-    checked = {row["key"] for row in rows if row["checked"]}
-    cache = mathml_cache(rows, katex_path)
-    contents = {}
-    for row in rows:
-        if "." in row["key"]:
-            group = section(row["key"])
-            contents.setdefault(group, []).append(result_entry(row, by_key, cache, signature))
-    library = [key for key in uses if key not in PRINCIPAL]
-    foundations = chapter("foundations", sections["foundations"],
-                          [supporting_entry(by_key[k], uses[k], by_key, cache, root) for k in library])
-    induction = chapter("cohomological-induction", "Principal theorems of cohomological induction",
-                        [result_entry(by_key[key], by_key, cache, signature, uses.get(key)) for key in PRINCIPAL])
-    chapters = "\n".join(chapter(k, sections[k], group) for k, group in contents.items())
-    admissions = json.loads((root/"docs/knowledge/paper/admissions.json").read_text(encoding="utf-8"))
-    numbered = sum("." in key for key in by_key)
-    if "1.1" in checked:
-        main_status = "Theorem 1.1 has a checked Lean proof."
-    elif by_key["1.1"].get("statement_checked"):
-        main_status = "The proposition for Theorem 1.1 is checked. Its proof remains open."
+def milestone_rows(record: dict, paper: list[dict]) -> list[dict]:
+    """Read shared milestones; mathematical completion follows the numbered results."""
+    by_number = {item["number"]: item for item in paper}
+    rows = []
+    for milestone in record.get("milestones", []):
+        numbers = set(milestone.get("results", []))
+        for section in milestone.get("sections", []):
+            selected = {item["number"] for item in paper if item["section"] == section}
+            if not selected:
+                raise ValueError(f"Unknown milestone section: {section}")
+            numbers.update(selected)
+        missing = numbers - by_number.keys()
+        if missing:
+            raise ValueError(f"Unknown milestone results: {sorted(missing)}")
+        completed_statuses = {"proved", "proved-with-admissions", "formalized"}
+        if milestone.get("accepts_admitted_results", False):
+            completed_statuses.add("paper-input")
+        complete = (all(by_number[number]["status"] in completed_statuses
+                        for number in numbers) if numbers else milestone.get("complete", False))
+        rows.append({**milestone, "complete": complete})
+    return rows
+
+
+def update_readme(root: Path, record: dict, paper: list[dict] | None = None) -> None:
+    """Keep the README checklist consistent with the offline report."""
+    path = root / "README.md"
+    if not path.exists():
+        return
+    text = path.read_text(encoding="utf-8-sig")
+    start, end = "<!-- BEGIN FPP MILESTONES -->", "<!-- END FPP MILESTONES -->"
+    if start not in text and end not in text:
+        return
+    if text.count(start) != 1 or text.count(end) != 1 or text.index(start) > text.index(end):
+        raise ValueError("Invalid README milestone markers")
+    if paper is None:
+        entries, _, _ = read_entries(root)
+        paper = read_paper_results(root / "docs" / "knowledge", {item["id"]: item for item in entries})
+    checklist = "\n".join(f'- [{"x" if item["complete"] else " "}] **{item["id"]}** '
+                          f'{item["title"]}' for item in milestone_rows(record, paper))
+    updated = text.split(start)[0] + start + "\n\n" + checklist + "\n\n" + end + text.split(end)[1]
+    if updated != text:
+        path.write_text(updated, encoding="utf-8", newline="\n")
+
+
+def render_page(root: Path, output: Path, record: dict, *, updated: str,
+                report: tuple | None = None) -> str:
+    if report is None:
+        entries, sections, digest = read_entries(root)
+        paper = read_paper_results(root / "docs" / "knowledge",
+                                  {entry["id"]: entry for entry in entries})
     else:
-        main_status = "Theorem 1.1 remains a proposed Lean declaration."
-    graph = render_dependency_graph(rows, anchor)
-    manuscript = by_key["1.1"]["source_spans"][0][2].split("#")[0]
-    manuscript_title = escape(by_key["1.1"]["manuscript_title"])
-    style = (SCRIPTS/"progress.css").read_text(encoding="utf-8")
-    navigation = (SCRIPTS/"progress_navigation.js").read_text(encoding="utf-8")
-    library_aliases = sorted(r["key"] for r in catalogue if r["key"] not in by_key and r["key"] not in auxiliary)
-    navigation = navigation.replace("LIBRARY_ALIASES", json.dumps(library_aliases))
-    return f"""<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The classical first-level signature theorem, proof status and mathematical prerequisites.">
-<meta name="dcterms.modified" content="{escape(updated, quote=True)}">
-<title>{manuscript_title}</title><style>{style}
-{GRAPH_CSS}</style></head><body><main>
-<header><h1>{manuscript_title}</h1>
-<p class="goal"><a href="#{anchor('1.1')}">Theorem 1.1 and its formalization</a> · {source_link(manuscript+'#page=33', 'Proof in the paper (p. 33)')}</p>
-<p class="source-status">{main_status}</p>
-<div class="updated"><a href="docs/outline/FPP-algebraic-blueprint.pdf">Printable blueprint</a> · <a href="#dependency-graph">Dependency graph</a> · <a href="#paper-section-foundations">Supporting library</a> · <a href="#{anchor('compact')}">Exact compact multiplicities</a></div></header>
-{project_milestones({r["key"]: r for r in catalogue})}
-{admissions_note(admissions, by_key)}
-<p>The <a href="#paper-section-cohomological-induction">principal theorems of cohomological induction</a> include <a href="#{anchor('algebraic_injective_resolutions')}">existence</a>, <a href="#{anchor('zuckerman_resolution_independence')}">independence of the realization</a> and the <a href="#{anchor('bernstein_zuckerman_compact_multiplicity')}">middle-degree comparison</a>. Its application to first-level signatures uses <a href="#{anchor('2.3')}">Theorem 2.3</a>.</p>
-<section id="paper-results"><h2>Results of the paper</h2>
-<p class="paper-status-help">“Verified in Lean” means that Lean checked the proof under the stated hypotheses, allowing cited results from the literature. “Conditional result checked in Lean” means that the proof still requires an unproved result or construction specific to this paper. “Statement formalized” records only the statement of an external result.</p>
-{chapters}</section>
-{induction}
-{foundations}
+        entries, sections, digest, paper = report
+    by_number = {item["number"]: item for item in paper}
+    admissions = read_admissions(root / "docs" / "knowledge")
+    dependency_record = root / "docs" / "knowledge" / "paper" / "lean-dependencies.json"
+    dependency_audit = (json.loads(dependency_record.read_text(encoding="utf-8"))
+                        if dependency_record.exists() else None)
+
+    source_base_url = record.get("source_base_url")
+
+    def source_link(source: str | Path) -> str:
+        if source_base_url:
+            path = (root / source).relative_to(root).as_posix()
+            return escape(f"{source_base_url.rstrip('/')}/{quote(path, safe='/._-')}", quote=True)
+        target = os.path.relpath(root / source, output.parent).replace("\\", "/")
+        return quote(target, safe="/._-")
+
+    def dependency_link(dependency) -> str:
+        number = dependency if isinstance(dependency, str) else dependency["number"]
+        target = by_number[number]
+        part = "" if isinstance(dependency, str) else dependency.get("part", "")
+        label = target["name"] + (f" ({part})" if part else "")
+        state = {"partial": "partial", "not-formalized": "not formalized",
+                 "paper-input": "unproved input", "conjecture": "conjecture"}.get(target["status"])
+        if state:
+            label += f" — {'full result ' if part else ''}{state}"
+        return (f'<a class="dependency dependency-{target["status"]}" href="#{result_anchor(number)}" '
+                f'title="{escape(LABELS[target["status"]], quote=True)}">{escape(label)}</a>')
+
+    paper_sections = []
+    for section in dict.fromkeys(item["section"] for item in paper):
+        selected = [item for item in paper if item["section"] == section]
+        rows = []
+        for item in selected:
+            dependencies = " · ".join(dependency_link(dep) for dep in item["dependencies"])
+            if not dependencies:
+                dependencies = ("Supporting theory; see formal sources." if item["dependencies_reviewed"]
+                                else "Dependency assessment pending.")
+            sources = ''.join(f'<li><a href="{source_link(node["source"])}">'
+                              f'{escape(node["title"])}</a> <span class="source-status">'
+                              f'({escape(node["status"])})</span></li>' for node in item["nodes"])
+            extra = (f'<p>{escape(item["dependency_note"])}</p>' if item["dependency_note"] else '')
+            rows.append(
+                f'<li id="{result_anchor(item["number"])}" data-paper-result="{item["number"]}" '
+                f'data-paper-status="{item["status"]}">'
+                f'<div class="result-heading"><a class="result-name" href="{source_link(item["source"])}#L{item["line"]}">'
+                f'{escape(item["name"])}</a>{status_badge(item)}</div>'
+                f'<div class="result-title">{escape(item["title"])} · <a href="{source_link("paper/FPP_Classical.pdf")}#page={item["page"]}">p. {item["page"]}</a></div>'
+                f'<p class="dependencies"><strong>Paper prerequisites</strong> {dependencies}</p>'
+                f'{admission_links(item, admissions, lambda identity: "#admission-" + identity)}'
+                f'{proved_parts(item, admissions, lambda identity: "#admission-" + identity)}'
+                '<details class="result-notes"><summary>Scope and formal sources</summary>'
+                f'<p>{escape(item["note"])}</p>{extra}'
+                f'<ul class="source-list">{sources}</ul></details></li>')
+        paper_sections.append(
+            f'<details class="paper-section" id="paper-section-{section}">'
+            f'<summary>{escape(selected[0]["section_title"])}</summary>'
+            f'<ul class="paper-entries">{"".join(rows)}</ul></details>')
+
+    milestones = milestone_rows(record, paper)
+    checklist = ''.join(
+        f'<li data-milestone="{escape(item["id"], quote=True)}" '
+        f'data-complete="{str(item["complete"]).lower()}">'
+        f'<span aria-label="{"Complete" if item["complete"] else "Incomplete"}">'
+        f'{"✓" if item["complete"] else "□"}</span> '
+        f'<span><strong>{escape(item["id"])}</strong> {escape(item["title"])}</span></li>'
+        for item in milestones)
+    milestone_section = (
+        '<details id="milestones"><summary>Project milestones</summary>'
+        f'<ul class="milestones">{checklist}</ul></details>' if milestones else '')
+    verification_record = record.get("verification_record")
+    verification_link = (
+        f'<p><a href="{source_link(verification_record)}">Verification record</a></p>'
+        if verification_record else '')
+    title = escape(record.get("title", "FPP progress"))
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FPP paper statements, formalization status, and mathematical prerequisites.">
+<meta name="source-digest" content="{digest}">
+<title>{title}</title>
+<style>
+{STATUS_CSS}
+:root {{color-scheme:light; --ink:#252c32; --muted:#626d75; --paper:#fbfaf7; --line:#dddcd5; --accent:#28564f}}
+* {{box-sizing:border-box}}
+body {{margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 Georgia,"Times New Roman",serif}}
+main {{max-width:1080px; margin:auto; padding:32px 28px 48px}}
+a {{color:var(--accent); text-underline-offset:3px; overflow-wrap:anywhere}}
+h1 {{font-weight:normal; font-size:2.6rem; line-height:1.1; margin:0 0 10px}}
+h2 {{font-weight:normal; font-size:1.6rem; margin:22px 0 10px}}
+header {{padding-bottom:16px; border-bottom:2px solid var(--ink); margin-bottom:8px}}
+.goal {{margin:0 0 6px}}
+.updated,.dependencies,.source-status,.result-notes,.verification {{font: .85rem/1.6 Arial,Helvetica,sans-serif}}
+.updated,.source-status {{color:var(--muted)}}
+summary {{cursor:pointer; padding:11px 0}}
+.paper-section {{border-bottom:1px solid var(--line); scroll-margin-top:18px}}
+.paper-section > summary {{font-size:1.05rem; font-weight:600}}
+.paper-entries,.milestones {{list-style:none; padding:0; margin:0}}
+.paper-entries > li {{padding:15px 16px; border-top:1px solid var(--line); scroll-margin-top:20px}}
+.paper-entries > li:target {{background:#f4efdb; border-left:3px solid #a78b3c}}
+.result-heading {{display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 14px}}
+.result-name {{font-weight:bold}}
+.paper-badge {{margin-left:0}}
+.result-title {{margin-top:3px}}
+.dependencies {{margin:7px 0 0}}
+.dependency-partial,.dependency-not-formalized,.dependency-paper-input {{color:#805914}}
+.dependency-conjecture {{color:#694386}}
+.result-notes {{color:#495764}}
+.result-notes > summary {{padding:4px 0; color:var(--muted); font-size:.79rem}}
+.result-notes p {{margin:7px 0}}
+.admissions {{padding-left:23px; font-size:.92rem}}
+.admissions li {{margin:10px 0; scroll-margin-top:18px}}
+.admission-uses {{display:block; font:.82rem/1.6 Arial,Helvetica,sans-serif; color:var(--muted)}}
+.proved-part {{margin-top:10px; padding-left:12px; border-left:2px solid #a8cbb6; font:.85rem/1.6 Arial,Helvetica,sans-serif}}
+.proved-part p {{margin:5px 0}}
+.source-list {{padding-left:19px; margin:8px 0}}
+.source-list li {{margin:3px 0}}
+.milestones li {{display:flex; gap:9px; padding:5px 0; font-size:.92rem}}
+[data-complete="true"] > span:first-child {{color:var(--accent)}}
+#verification {{margin-top:22px; border-top:1px solid var(--line)}}
+.verification p {{margin:8px 0}}
+{GRAPH_CSS}
+@media(max-width:600px) {{main {{padding:24px 17px 36px}} h1 {{font-size:2.2rem}} .paper-entries > li {{padding:13px 5px}}}}
+@media print {{body {{background:white}} main {{max-width:none; padding:0}} .paper-entries > li {{break-inside:avoid}}}}
+</style>
+</head>
+<body><main>
+<header><h1>{title}</h1>
+<p class="goal">{escape(record.get("project_goal", "Formalize the whole FPP paper, including its required foundations."))}</p>
+<div class="updated">Updated <time datetime="{escape(updated, quote=True)}">{escape(updated)}</time></div>
+</header>
+<p class="dependencies"><a href="{source_link('FPP.md')}">Paper blueprint</a> · <a href="{source_link('MAIN_THEOREM_PRESERVATION.md')}">Statement catalogue</a> · <a href="{source_link('lean/CohomologicalInduction.md')}">Knapp–Vogan library</a> · <a href="#dependency-graph">Dependency graph</a></p>
+{milestone_section}
+{admissions_list(admissions, paper, lambda number: "#" + result_anchor(number))}
+<section id="paper-results"><h2>Numbered paper results</h2>
+{"".join(paper_sections)}
+</section>
 <details id="verification" class="verification"><summary>Dependency and verification notes</summary>
-<p>The {numbered} paper entries include the six family conclusions. The library lists {len(library)} direct supporting results. The four principal cohomological-induction results appear separately.</p>
-<p><a href="docs/knowledge/development.md">Order of formalization</a> · <a href="docs/knowledge/paper/status.json">Verification record</a> · {source_link(manuscript, 'Paper')}</p></details>
-{graph}
-</main><script>{navigation}</script></body></html>
-"""
+<p>“Paper prerequisites” records the mathematical dependencies in the paper. “Scope and formal sources” gives the precise coverage and supporting Lean declarations. The arrows below follow the manuscript. The proof record for Theorem 2.3 identifies dependencies of the Lean declarations independently.</p>
+<p>“Proved in Lean (with admitted result)” records a completed proof relative to the listed admissions. “Partially formalized” indicates a remaining mathematical proof obligation.</p>
+{verification_link}
+</details>
+{render_dependency_graph(paper, LABELS, dependency_audit, source_link)}
+</main></body></html>
+'''
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=REPOSITORY)
+    parser.add_argument("--output", type=Path, help="Default: <root>/progress.html")
+    parser.add_argument("--record", type=Path, help="Default: <root>/docs/progress.json")
+    parser.add_argument("--date", help="Displayed ISO timestamp; default is the current Hong Kong time")
+    args = parser.parse_args()
+    root = args.root.resolve()
+    output = (args.output or root / "progress.html").resolve()
+    record_path = (args.record or root / "docs" / "progress.json").resolve()
+    record_text = record_path.read_text(encoding="utf-8-sig")
+    record = json.loads(record_text)
+    updated = args.date or datetime.now(HONG_KONG).isoformat(timespec="minutes")
+    # Build the complete page before replacing the previous saved record.
+    entries, sections, digest = read_entries(root)
+    paper = read_paper_results(root / "docs" / "knowledge", {entry["id"]: entry for entry in entries})
+    page = render_page(root, output, record, updated=updated, report=(entries, sections, digest, paper))
+    supporting = [entry for entry in entries if entry.get("kind") != "topic"]
+    record["progress_snapshot"] = {
+        "recorded_at": updated,
+        "source_digest": digest,
+        "scope": "Recorded formalization; admissions and precise scopes are listed with the numbered results",
+        "paper_counts": dict(Counter(item["status"] for item in paper)),
+        "paper_total": len(paper),
+        "counts": dict(Counter(item["status"] for item in supporting)),
+        "excluded_expository_topics": len(entries) - len(supporting),
+        "section_counts": {section: dict(Counter(item["status"] for item in supporting
+                                                 if item["section"] == section))
+                           for section in sections},
+    }
+    if read_entries(root)[2] != digest or record_path.read_text(encoding="utf-8-sig") != record_text:
+        raise RuntimeError("Progress sources changed during preparation; the previous report is retained. Retry with stable sources.")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    temporary = output.with_name(output.name + ".new")
+    temporary.write_text(page, encoding="utf-8", newline="\n")
+    temporary.replace(output)
+    update_readme(root, record, paper)
+    record_path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(f"Progress page: {output}")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--updated", help="ISO timestamp for report metadata")
-    parser.add_argument("--katex", type=Path, help="path to a local KaTeX CommonJS module")
-    args = parser.parse_args()
-    updated = args.updated or datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="minutes")
-    (ROOT/"progress.html").write_text(render_page(ROOT, args.katex, updated), encoding="utf-8", newline="\n")
+    main()

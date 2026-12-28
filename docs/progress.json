@@ -1,0 +1,137 @@
+{
+  "title": "FPP progress",
+  "source_base_url": "https://github.com/kdwong/FPP-Level-p/blob/main/",
+  "verification_record": "lean/verification/README.md",
+  "project_goal": "Formalize Vogan’s fundamental parallelepiped conjecture for classical groups, including the first-level signature bound, the six family arguments and the required foundations.",
+  "manuscript": {
+    "path": "paper/FPP_Classical.pdf",
+    "date": "2026-12-12",
+    "pages": 70,
+    "sha256": "a0f2b64f615ebe8d342a3a6e72d7163b547409df1b3fcccd0a1b3237d634ad24"
+  },
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "One Lean project and a blueprint following the ten sections of the paper.",
+      "complete": true
+    },
+    {
+      "id": "M1",
+      "title": "Lowest types, first-level positivity and the bottom layer (§2.1–2.2, Theorem 2.3).",
+      "results": [
+        "2.1",
+        "2.2",
+        "2.3"
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "Unitary witnesses, compact-picture calculations and deformation (§3).",
+      "sections": [
+        "3"
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Split and quaternionic symplectic groups (§§4–5).",
+      "sections": [
+        "4",
+        "5"
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "Real orthogonal groups, genuine spin and quaternionic orthogonal groups (§§6–8).",
+      "sections": [
+        "6",
+        "7",
+        "8"
+      ]
+    },
+    {
+      "id": "M5",
+      "title": "General linear groups and the remaining real forms of type A (§9).",
+      "sections": [
+        "9"
+      ]
+    },
+    {
+      "id": "M6",
+      "title": "Central coverings, Theorem 1.1 and the product case (§10).",
+      "results": [
+        "10.1",
+        "1.1",
+        "10.2"
+      ]
+    }
+  ],
+  "progress_snapshot": {
+    "recorded_at": "2026-12-29T00:37+08:00",
+    "source_digest": "95bfc40ea736e5a19d29a7a21af70bcf707129d403f5145e7623f68a9833dcd1",
+    "scope": "Recorded formalization; admissions and precise scopes are listed with the numbered results",
+    "paper_counts": {
+      "partial": 25,
+      "formalized": 2,
+      "proved": 12,
+      "paper-input": 1,
+      "not-formalized": 4
+    },
+    "paper_total": 44,
+    "counts": {
+      "formalized": 219,
+      "staged": 53,
+      "proved": 26
+    },
+    "excluded_expository_topics": 0,
+    "section_counts": {
+      "0": {
+        "formalized": 7
+      },
+      "1": {
+        "formalized": 5,
+        "staged": 1
+      },
+      "2": {
+        "staged": 7,
+        "formalized": 14,
+        "proved": 1
+      },
+      "3": {
+        "formalized": 18,
+        "staged": 11,
+        "proved": 6
+      },
+      "4": {
+        "proved": 9,
+        "staged": 7
+      },
+      "5": {
+        "proved": 3,
+        "staged": 2
+      },
+      "6": {
+        "staged": 5,
+        "proved": 1
+      },
+      "7": {
+        "formalized": 23,
+        "staged": 7
+      },
+      "8": {
+        "staged": 2
+      },
+      "9": {
+        "formalized": 6,
+        "staged": 4
+      },
+      "10": {
+        "staged": 7,
+        "formalized": 1
+      },
+      "library": {
+        "formalized": 145,
+        "proved": 6
+      }
+    }
+  }
+}

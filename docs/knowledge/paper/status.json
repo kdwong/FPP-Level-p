@@ -1,348 +1,231 @@
 {
   "1.1": {
-    "coverage": "definition-checked",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_1_1"
+      "classical_fpp.result_1_1",
+      "classical_fpp.main_statement"
     ],
+    "note": "The proposition is formulated for specified algebraic Cartan and compact weight data. A proof covering all the connected linear groups and all the family arguments remains outstanding.",
     "depends_on": [
       "2.1",
       "2.2",
       "2.3",
       "3.1",
-      "4.case",
-      "5.case",
-      "6.case",
-      "7.case",
-      "8.case",
-      "9.case",
+      "3.12",
+      "4.3",
+      "4.5",
+      "4.10",
+      "5.3",
+      "6.4",
+      "7.3",
+      "7.4",
+      "7.5",
+      "8.1",
+      "9.2",
       "10.1"
     ],
-    "foundation_nodes": [
-      "classical_fpp.main_statement",
-      "classical_fpp.cohom",
-      "classical_fpp.compactcase",
-      "classical_fpp.complexinput",
-      "classical_fpp.linearforms",
-      "classical_fpp.lowest_type_existence",
-      "classical_fpp.first_level_form_restriction"
+    "page": 2,
+    "admissions": [
+      "dong-wong",
+      "wong-unitary"
     ],
-    "admissions": [],
-    "note": "The existing proposition quantifies over supplied Cartan and compact weight data. The comparison with the groups of the paper and the proof for each family are outstanding."
+    "dependency_note": "The six unnumbered family proofs are recorded at the ends of Sections 4–9. The proof of Theorem 1.1 concludes on pp. 68–69."
   },
   "2.1": {
-    "coverage": "definition-checked",
+    "coverage": "complete",
     "nodes": [
       "classical_fpp.result_2_1"
     ],
+    "note": "The definition uses the full isotypic subspaces, the compact positive system, the invariant norm and the adjoint action on the noncompact summand.",
     "depends_on": [],
-    "foundation_nodes": [
-      "classical_fpp.compact",
-      "classical_fpp.rational_level_def"
-    ],
-    "admissions": [],
-    "note": "The definition applies to any algebraic Cartan pair with a chosen compact positive root system, invariant weight norm, and adjoint $K$-action on $\\mathfrak p$. In each classical family one must identify these data with those used for its explicit weights."
+    "page": 3
   },
   "2.2": {
-    "coverage": "definition-checked",
+    "coverage": "complete",
     "nodes": [
       "classical_fpp.result_2_2"
     ],
+    "note": "Positivity is a hypothesis in the proof by contradiction. Its formalization imposes no positivity condition on the other compact types.",
     "depends_on": [
       "2.1"
     ],
-    "foundation_nodes": [],
-    "admissions": [],
-    "note": "Positivity of the chosen invariant form on the first noncompact level."
+    "page": 3
   },
   "2.3": {
-    "coverage": "proved",
+    "coverage": "complete",
     "nodes": [
       "classical_fpp.result_2_3"
     ],
+    "note": "The proof constructs the simple Levi module, proves uniqueness up to isomorphism, identifies the selected simple subquotient of left derived induction and treats Hermiticity. Equation (1) uses actual compact intertwiner spaces. A single choice of inducing form works for all dominant shifts. The full parabolic is treated separately. The algebraic hypotheses and the independent verification are recorded in the proof of Theorem 2.3.",
     "depends_on": [
       "2.1"
     ],
-    "foundation_nodes": [
-      "classical_fpp.external_bottom_layer_statement",
-      "classical_fpp.bottom",
-      "classical_fpp.cohom"
-    ],
-    "admissions": [],
-    "note": "The assertion concerns algebraic Cartan pairs with finite-dimensional semisimple real Lie algebra and nondegenerate complexified Killing form. In the proper case the compact Cartan, compatible positive systems, invariant form, real adjoint action, connectedness and separation of points are specified by the bottom-layer Cartan hypotheses. The prescribed type is lowest, its weight is $\\mu$, and the parabolic contains $\\mathfrak q_a$. For the categorical statement the complexified coordinate algebra of the ambient group is of finite type. Both algebraic groups act through their groups of complex points in the common Harish–Chandra category. Its ambient category allows arbitrary algebraic modules in the resolutions. The statement does not assert irreducibility of the entire induced module. The signature comparison is an embedding with one simultaneous normalization.",
-    "statement_alignment": "aligned"
+    "page": 4,
+    "dependency_note": "The proof is independent of the assumptions listed here. The algebraic hypotheses on the pair, Cartan and compact data are stated in the verification record."
   },
   "2.4": {
     "coverage": "paper-input",
     "nodes": [
       "classical_fpp.result_2_4"
     ],
+    "note": "This is a cited input. Its real infinitesimal character hypothesis is not a premise of Theorem 2.3.",
     "depends_on": [],
-    "foundation_nodes": [
-      "classical_fpp.external_hermitian_statement"
-    ],
-    "admissions": [],
-    "note": "The proposition agrees with Davis–Mason-Brown, Lemma 2.4, in the semisimple setting of the Lean Cartan pair. The square of a Cartan-twist isomorphism is a nonzero scalar by Schur's lemma. Rescaling the isomorphism gives the involution in the cited statement.",
-    "statement_alignment": "aligned"
+    "page": 5,
+    "admissions": [
+      "dm-hermitian"
+    ]
   },
   "3.1": {
-    "coverage": "conditional-proof",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_3_1"
+      "classical_fpp.result_3_1",
+      "classical_fpp.external_unitary_statements"
     ],
+    "note": "The deduction uses lowest-type selection, the unitary classification and orientation criterion, contragredient duality and the local witnesses of Theorem 3.2. The representation-theoretic inputs remain explicit.",
     "depends_on": [
       "2.1",
       "2.3",
       "3.2"
     ],
-    "foundation_nodes": [
-      "classical_fpp.external_unitary_statements"
-    ],
-    "admissions": [],
-    "note": "The proof applies to every standard matrix realization under the external hypotheses of Theorem 3.2, lowest-type selection, Wong's orientation criterion and contragredient duality on compact types.",
-    "conditions": [
-      {
-        "kind": "external",
-        "title": "Compact types and bottom-layer restriction",
-        "statement": "Pieri's rule gives the dominant directional shifts in $V_\\mu\\otimes\\mathfrak p^\\pm$. Theorem 2.3 compares quadratic values on the selected interval type and the shifted ambient type, with normalization on the prescribed lowest type.",
-        "references": "[Manuscript, Theorem 2.3](paper/FPP_Classical_Revised.tex#L169) · [Salamanca-Riba and Vogan, Theorem 2.13(a)–(d), pp. 1084–1085](https://arxiv.org/pdf/math/9811189#page=18) · [Okada, Proposition 2.1 with $r=1$](https://arxiv.org/pdf/1606.02375#page=4) · [Wong, Theorems 2.1 and 2.7, Corollary 4.11, Remark 4.13](https://arxiv.org/pdf/2210.08684#page=14)"
-      },
-      {
-        "kind": "external",
-        "title": "Normalized standard modules and rank-one restriction",
-        "statement": "Use the compact realization with fixed tempered summand, its angular characters and affine Lie algebra action, the normalized long intertwiner with fixed Levi factor, and the Langlands quotient pairing. On the indicated compact types the rank-one scalar formulas and compact restriction imply injectivity when the required factors are nonzero.",
-        "references": "[Salamanca-Riba and Vogan, Proposition 4.2 and Theorem 4.3](https://arxiv.org/pdf/math/9811189#page=23) · [Barbasch, §§2.5–2.7](https://www.math.utah.edu/~ptrapa/math-library/barbasch/dan_upq_reduction.pdf#page=8) · [Adams et al., Propositions 10.4 and 14.2](https://arxiv.org/pdf/1212.2192#page=83) · [Paul Garrett, Intertwinings among principal series of $\\mathrm{SL}_2(\\mathbb C)$, §2, p. 6 (2014)](https://www-users.cse.umn.edu/~garrett/m/v/intertwinings_SL2C.pdf#page=6) · [Howe and Tan, §4.1 and Lemma 4.1](https://arxiv.org/pdf/math/9301214#page=33) · [Parameter conventions and hypotheses](docs/knowledge/section-three-unitary.md)"
-      },
-      {
-        "kind": "external",
-        "title": "Lowest types, orientation and duality",
-        "statement": "Selection by a lowest type identifies the two standard quotients exactly when the reversed weight is also a lowest weight. The $R$-group criterion tests this by positivity of every paired exponent of that block. Contragredient duality preserves real quadratic values on dual compact types.",
-        "references": "[Wong, Proposition 4.5, Definition 4.7 and Example 4.9, pp. 11–14](https://arxiv.org/pdf/2210.08684#page=12) · [Contragredient convention](docs/knowledge/section-three-unitary.md)"
-      }
-    ],
-    "statement_alignment": "aligned"
+    "page": 7,
+    "admissions": [
+      "wong-unitary-block-classification"
+    ]
   },
   "3.2": {
-    "coverage": "conditional-proof",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_3_2"
+      "classical_fpp.result_3_2",
+      "classical_fpp.external_unitary_statements"
     ],
+    "note": "The two exponent alternatives and the prescribed exterior direction are deduced with the stated compact highest-weight, induction and rank-one comparison hypotheses.",
     "depends_on": [
       "2.1",
       "2.3"
     ],
-    "foundation_nodes": [
-      "classical_fpp.external_unitary_statements"
-    ],
-    "admissions": [],
-    "note": "The proof assumes the bottom-layer comparison, compact highest-weight theory and the normalized induction and rank-one formulas on the selected tempered summand. Both exponent alternatives and the prescribed exterior direction are proved.",
-    "conditions": [
-      {
-        "kind": "external",
-        "title": "Compact types and bottom-layer restriction",
-        "statement": "Pieri's rule gives the dominant directional shifts in $V_\\mu\\otimes\\mathfrak p^\\pm$. Theorem 2.3 compares quadratic values on the selected interval type and the shifted ambient type, with normalization on the prescribed lowest type.",
-        "references": "[Manuscript, Theorem 2.3](paper/FPP_Classical_Revised.tex#L169) · [Salamanca-Riba and Vogan, Theorem 2.13(a)–(d), pp. 1084–1085](https://arxiv.org/pdf/math/9811189#page=18) · [Okada, Proposition 2.1 with $r=1$](https://arxiv.org/pdf/1606.02375#page=4) · [Wong, Theorems 2.1 and 2.7, Corollary 4.11, Remark 4.13](https://arxiv.org/pdf/2210.08684#page=14)"
-      },
-      {
-        "kind": "external",
-        "title": "Normalized standard modules and rank-one restriction",
-        "statement": "Use the compact realization with fixed tempered summand, its angular characters and affine Lie algebra action, the normalized long intertwiner with fixed Levi factor, and the Langlands quotient pairing. On the indicated compact types the rank-one scalar formulas and compact restriction imply injectivity when the required factors are nonzero.",
-        "references": "[Salamanca-Riba and Vogan, Proposition 4.2 and Theorem 4.3](https://arxiv.org/pdf/math/9811189#page=23) · [Barbasch, §§2.5–2.7](https://www.math.utah.edu/~ptrapa/math-library/barbasch/dan_upq_reduction.pdf#page=8) · [Adams et al., Propositions 10.4 and 14.2](https://arxiv.org/pdf/1212.2192#page=83) · [Paul Garrett, Intertwinings among principal series of $\\mathrm{SL}_2(\\mathbb C)$, §2, p. 6 (2014)](https://www-users.cse.umn.edu/~garrett/m/v/intertwinings_SL2C.pdf#page=6) · [Howe and Tan, §4.1 and Lemma 4.1](https://arxiv.org/pdf/math/9301214#page=33) · [Parameter conventions and hypotheses](docs/knowledge/section-three-unitary.md)"
-      }
-    ],
-    "statement_alignment": "aligned"
+    "page": 8,
+    "admissions": [
+      "wong-unitary-block-classification"
+    ]
   },
   "3.3": {
-    "coverage": "conditional-proof",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_3_3"
+      "classical_fpp.result_3_3",
+      "classical_fpp.section_three_proofs"
     ],
+    "note": "The separation is proved from the indicated witness and transfer assertions. The compact inequalities that ensure transfer depend on the family.",
     "depends_on": [
       "2.2",
       "3.1",
       "3.2"
     ],
-    "foundation_nodes": [
-      "classical_fpp.section_three_proofs"
-    ],
-    "admissions": [],
-    "note": "The manuscript lemma assumes transfer. The Lean proof verifies spectral separation from the specified bottom-layer comparisons, Hypothesis 2.2, and the statements of Theorems 3.1 and 3.2. Each application supplies the comparisons on its chosen types.",
-    "conditions": [
-      {
-        "kind": "dependency",
-        "key": "3.1",
-        "title": "Theorem 3.1(U1), for a prescribed lowest compact type",
-        "statement": "Let $X$ be an irreducible Hermitian $(\\mathfrak g,K)$-module for $U(p,q)$, with $K=U(p)\\times U(q)$ and real infinitesimal character $\\Lambda=(\\lambda_1\\geq\\cdots\\geq\\lambda_{p+q})$. Suppose adjacent blocks of its $\\lambda_a$-datum have contents differing by at most one. If $\\lambda_i-\\lambda_{i+1}>1$ for some $i$, then for every lowest $K$-type $\\delta$ and every invariant Hermitian form $H$ positive on $X[\\delta]$, there exist an irreducible constituent $\\tau$ of $\\delta\\otimes\\mathfrak p_{\\mathbb C}$ and $v\\in X[\\tau]$ with $H(v,v)<0$. Here $\\mathfrak p_{\\mathbb C}$ is the complexified noncompact tangent space and $X[\\tau]$ is the $\\tau$-isotypic subspace.",
-        "references": "Wong’s Theorem 5.2 concludes that the form is indefinite on the sum in Definition 2.9, taken over all lowest compact types. The assertion for each prescribed lowest type is Theorem 3.1(U1) of the manuscript. [Wong, Theorem 5.2](https://arxiv.org/pdf/2210.08684#page=17) · [Wong, Definition 2.9](https://arxiv.org/pdf/2210.08684#page=5) · [Manuscript, Theorem 3.1(U1)](paper/FPP_Classical_Revised.pdf#page=4)"
-      },
-      {
-        "kind": "dependency",
-        "key": "3.2",
-        "title": "Theorem 3.2(a),(b), location of the negative compact type",
-        "statement": "For such a fundamental module $X$, fix a lowest type $\\delta$ and an invariant form $H$ positive on $X[\\delta]$. Write $\\mu$ for the highest weight of $\\delta$ in two rows of lengths $p,q$. Suppose $h-\\ell>1$ and $\\lambda_i\\notin(\\ell,h)$ for every $i$. Write $e_i,f_j$ for the coordinate weights of the two rows. (a) If a block has content in $(\\ell,h)$, then $H$ has a negative vector of dominant highest-weight type $\\mu\\pm(e_i-f_j)$, where both coordinates belong to that block or both belong to one adjacent block whose content is also in $(\\ell,h)$. (b) Suppose every block has content $\\gamma\\leq\\ell$ and some paired exponent $x$ satisfies $\\gamma+x\\geq h$. There is an interval of consecutive blocks, beginning at a block satisfying this inequality and extending toward larger contents, on which one row of $\\mu$ is constant. Raise its first entry by one and lower the last entry of the other row in the initial block by one. The resulting weight is dominant, and $H$ has a negative vector in its isotypic space.",
-        "references": "[Manuscript, Theorem 3.2(a),(b)](paper/FPP_Classical_Revised.pdf#page=4) · [Manuscript, verification of the boundary cases](paper/FPP_Classical_Revised.pdf#page=5) · [Wong, Theorem 5.8, the semi-spherical case](https://arxiv.org/pdf/2210.08684#page=23)"
-      },
-      {
-        "kind": "hypothesis",
-        "title": "Transfer on a chain (assumed in Lemma 3.3)",
-        "statement": "For each required direction there is a linear map $F$ carrying the local lowest and witness spaces into the corresponding ambient lowest and neighbouring spaces. One $c\\in\\mathbb R^\\times$ satisfies $h_X(Fv,Fv)=cH(v,v)$ on both spaces, where $H$ is the local form. Require both directions off the zero chain and the two specified boundary comparisons on the zero chain, with the low-endpoint exceptions stated in the lemma.",
-        "references": "[Manuscript, Lemma 3.3](paper/FPP_Classical_Revised.pdf#page=9) · [Directional comparison](lean/ClassicalFPP/SectionThreeSignatureTransfer.lean)"
-      }
+    "page": 14,
+    "admissions": [
+      "wong-unitary-directional-signatures",
+      "wong-unitary-boundary-signatures"
     ]
   },
   "3.4": {
-    "coverage": "conditional-proof",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_3_4"
+      "classical_fpp.result_3_4",
+      "classical_fpp.weakly_good_def"
     ],
+    "note": "The inequalities are established in classical coordinates. To identify the selected constituent with the entire induced module one also uses good-range irreducibility.",
     "depends_on": [
       "2.3"
     ],
-    "foundation_nodes": [
-      "classical_fpp.weakly_good_def",
-      "classical_fpp.weak_range_core",
-      "classical_fpp.cohom",
-      "classical_fpp.section_three_proofs"
-    ],
-    "admissions": [],
-    "note": "Lean proves the good-range inequalities in the specified classical coordinates. Theorem 2.3 supplies the selected Levi module and the ambient subquotient. The external good-range irreducibility assertion gives the isomorphism with normalized induction.",
-    "conditions": [
-      {
-        "kind": "hypothesis",
-        "title": "The segment and its signed coordinates",
-        "statement": "In the classical root coordinates the grading defining the unitary factor is $1$ on the segment and $0$ elsewhere, up to a common translation in type $A$. The separation bounds in Lemma 3.4 are imposed on the coordinates of $\\operatorname{Re}(\\lambda_Z+\\rho(\\mathfrak u))$. Lean proves the good-range inequalities for this grading.",
-        "references": "[Manuscript, Lemma 3.4](paper/FPP_Classical_Revised.pdf#page=9) · [Segment coordinate hypotheses](lean/ClassicalFPP/SectionThreeGoodRangeRealization.lean) · [Construction for the split symplectic threshold parabolic](lean/ClassicalFPP/SectionFourThresholdSelectedDatum.lean)"
-      },
-      {
-        "kind": "external",
-        "title": "Good-range irreducibility",
-        "statement": "If an irreducible Levi module $Z$ of infinitesimal character $\\lambda_Z$ satisfies $\\langle\\operatorname{Re}(\\lambda_Z+\\rho(\\mathfrak u)),\\beta^\\vee\\rangle>0$ for every root $\\beta$ of the nilradical $\\mathfrak u$, its middle-degree cohomological induction is irreducible.",
-        "references": "[Knapp–Vogan, Theorem 0.50(c′)](https://api.pageplace.de/preview/DT0400.9781400883936_A26869474/preview-9781400883936_A26869474.pdf#page=53)"
-      }
+    "page": 15,
+    "admissions": [
+      "kv-good-range"
     ]
   },
   "3.5": {
-    "coverage": "conditional-proof",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_3_5"
+      "classical_fpp.result_3_5",
+      "classical_fpp.weak_range_core"
     ],
+    "note": "The proof isolates the numerical terminal tests and the transfer hypothesis. Passing from the comparison to a realization uses the indicated range theorem.",
     "depends_on": [
       "2.2",
       "2.3",
       "3.1"
     ],
-    "foundation_nodes": [
-      "classical_fpp.weak_range_core",
-      "classical_fpp.section_three_proofs"
-    ],
-    "admissions": [],
-    "note": "Theorems 2.3 and 3.1, ambient first-level positivity and the identifications of the unitary types inside the selected Levi exclude signed steps greater than one. Lean then proves terminal separation and the good-range inequalities. The external good-range irreducibility assertion gives the isomorphism with normalized induction. The hypothesis that every absolute coordinate is nonzero is explicit.",
-    "conditions": [
-      {
-        "kind": "hypothesis",
-        "title": "Transfer of (U1) on each chain",
-        "statement": "Lemma 3.5 assumes that a witness for the prescribed lowest type transfers on each chain. Under Hypothesis 2.2 this excludes a negative witness and hence excludes signed steps greater than one by Theorem 3.1(U1). In the bottom-layer formulation the two Levi maps compare the lowest and shifted spaces with one common nonzero real scalar. The signed coordinates are those of the shifted Levi parameter.",
-        "references": "[Manuscript, Lemma 3.5](paper/FPP_Classical_Revised.tex#L392) · [Theorem 3.1(U1)](lean/ClassicalFPP/SectionThreeUnitary.lean#L81) · [Signed steps](lean/ClassicalFPP/SectionThreeGapTransfer.lean#L20) · [Transfer on a chain](lean/ClassicalFPP/BottomLayerApplications.lean#L193)"
-      },
-      {
-        "kind": "external",
-        "title": "Good-range irreducibility",
-        "statement": "If an irreducible Levi module $Z$ of infinitesimal character $\\lambda_Z$ satisfies $\\langle\\operatorname{Re}(\\lambda_Z+\\rho(\\mathfrak u)),\\beta^\\vee\\rangle>0$ for every root $\\beta$ of the nilradical $\\mathfrak u$, its middle-degree cohomological induction is irreducible.",
-        "references": "[Knapp–Vogan, Theorem 0.50(c′)](https://api.pageplace.de/preview/DT0400.9781400883936_A26869474/preview-9781400883936_A26869474.pdf#page=53)"
-      }
+    "page": 15,
+    "admissions": [
+      "wong-unitary-directional-signatures",
+      "kv-good-range"
     ]
   },
   "3.6": {
-    "coverage": "proved",
+    "coverage": "complete",
     "nodes": [
       "classical_fpp.result_3_6"
     ],
+    "note": "The compact action, affine dependence on the parameter, differential of the half-modular character and evaluation on the projected type are recorded separately.",
     "depends_on": [],
-    "foundation_nodes": [
-      "classical_fpp.parameter_affine",
-      "classical_fpp.compact_section_evaluation",
-      "classical_fpp.section_three_proofs",
-      "classical_fpp.section_three_modular_normalization",
-      "classical_fpp.section_three_parabolic_normalization"
-    ],
-    "admissions": [],
-    "note": "The normalized compact action is proved for arbitrary Levi Harish–Chandra modules. The general normalization theorem uses the prescribed smooth linear realization, Levi--unipotent product, actual conjugation action and nilradical weight basis. It derives the Haar determinant identity and the half-modular root sum, including all restricted-root multiplicities. Compact and derived Levi directions and the nontrivially graded nilradical contribute zero. The inducing differential and compact evaluation are assembled with this normalization, without an ambient split Cartan or semisimplicity hypothesis. The parabolic geometry and tangent decomposition are explicit data."
+    "page": 16
   },
   "3.7": {
-    "coverage": "proved",
+    "coverage": "complete",
     "nodes": [
       "classical_fpp.result_3_7"
     ],
+    "note": "At a particular parameter one still checks regularity and injectivity after cancellation.",
     "depends_on": [
       "3.6"
     ],
-    "foundation_nodes": [
-      "classical_fpp.section_three_proofs"
-    ],
-    "admissions": [],
-    "note": "Regularity and injectivity at an evaluation parameter must be checked for that parameter."
+    "page": 16
   },
   "3.8": {
-    "coverage": "proved",
+    "coverage": "complete",
     "nodes": [
       "classical_fpp.result_3_8"
     ],
+    "note": "The raising-vector calculation and the ratio of consecutive coefficients are established in the rank-one model.",
     "depends_on": [],
-    "foundation_nodes": [
-      "classical_fpp.section_three_proofs"
-    ],
-    "admissions": [],
-    "note": "The raising equality is proved in the independently defined normalized induction. The parabolic-rotation factorization is proved for the actual SL(2,R). Each application must use the same infinitesimal-character and exponent convention as its rank-one exchange."
+    "page": 16
   },
   "3.9": {
-    "coverage": "proved",
+    "coverage": "complete",
     "nodes": [
       "classical_fpp.result_3_9"
     ],
+    "note": "The calculation uses the assumed relation between the compact Casimir and the connection Laplacian.",
     "depends_on": [
       "3.7"
     ],
-    "foundation_nodes": [
-      "classical_fpp.section_three_proofs"
-    ],
-    "admissions": [],
-    "note": "The connection-Laplacian product rule and the Casimir transition constant are proved from the displayed action, the two Casimir eigenvalue identities, and the nonzero projected multiplication. These are the geometric and representation hypotheses of the lemma."
+    "page": 17
   },
   "3.10": {
-    "coverage": "proved",
+    "coverage": "complete",
     "nodes": [
       "classical_fpp.result_3_10"
     ],
+    "note": "Selection and naturality on a given tempered decomposition are separate assertions.",
     "depends_on": [],
-    "foundation_nodes": [
-      "classical_fpp.compact",
-      "classical_fpp.section_three_proofs"
-    ],
-    "admissions": [],
-    "note": "Multiplicity one selects the summand. Preservation by convergent integral expressions extends to regular meromorphic values. The particular inducing and integral expressions must be identified."
+    "page": 17
   },
   "3.11": {
-    "coverage": "proved",
+    "coverage": "complete",
     "nodes": [
       "classical_fpp.result_3_11"
     ],
+    "note": "The isometry concerns the selected spaces. Regularity and invertibility at equal parameters are retained as hypotheses.",
     "depends_on": [
       "3.10"
     ],
-    "foundation_nodes": [
-      "classical_fpp.orthogonal_hermitian_restriction",
-      "classical_fpp.section_three_reordering_specialization",
-      "classical_fpp.section_three_compact_sorting",
-      "classical_fpp.section_three_sorting_specialization",
-      "classical_fpp.section_three_proofs"
-    ],
-    "admissions": [],
-    "note": "An actual compact and enveloping sorting intertwiner gives an isometry of independently selected detecting spaces after lowest-type normalization; its values on the projected enveloping generators are proved. Compact invariance supplies the required orthogonality. For affine compact actions, spanning generating families and their polynomial Gram coefficients are constructed even when the selected submodules vary and the forms have no invariant extension to the whole induced representation. The equality-parameter theorem combines these facts: normalized regular sorting maps on the chosen stable submodules give the generic Gram identity, and polynomial specialization gives a selected isometry at the limiting parameter. The parabolic application supplies the regular sorting maps and their fixed unitary identification on the lowest type."
+    "page": 17
   },
   "3.12": {
-    "coverage": "conditional-proof",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_3_12"
+      "classical_fpp.result_3_12",
+      "classical_fpp.compact"
     ],
+    "note": "The formal deduction uses the specified standard image and factorization results. Local regularity, injectivity and the ambient occurrence in (4) must be supplied in each family.",
     "depends_on": [
       "2.1",
       "2.3",
@@ -350,160 +233,78 @@
       "3.10",
       "3.11"
     ],
-    "foundation_nodes": [
-      "classical_fpp.compact",
-      "classical_fpp.image_core",
-      "classical_fpp.langlands_image_algebra",
-      "classical_fpp.matrix",
-      "classical_fpp.deformation_negative_witness",
-      "classical_fpp.first_level_core",
-      "classical_fpp.parameter_affine",
-      "classical_fpp.section_three_proofs",
-      "classical_fpp.section_three_selected_image",
-      "classical_fpp.section_three_local_factors",
-      "classical_fpp.section_three_tensor_transfer",
-      "classical_fpp.section_three_normalized_deformation"
-    ],
+    "page": 19,
     "admissions": [
       "langlands-image",
       "abptv-intertwiner-factorization"
-    ],
-    "note": "The proof applies the standard operators to the detecting multiplicity space by postcomposition. It proves constancy of the intermediate factor under the central twist and constructs the two Levi witnesses from the prescribed exterior tensor product with one common nonzero scalar. Theorem 2.3 transfers the signs to the ambient module.",
-    "conditions": [
-      {
-        "kind": "external",
-        "title": "Langlands image theorem",
-        "statement": "For each parameter $v$ on the deformation ray, the image of the normalized long intertwiner $A(v)$ on the selected tempered summand is isomorphic to the prescribed quotient $J(v)$. The formal argument takes the resulting $K$-module isomorphism $\\operatorname{im}A(v)\\simeq J(v)$ as an input.",
-        "references": "[Adams, van Leeuwen, Trapa and Vogan, Theorem 6.1](https://arxiv.org/pdf/1212.2192#page=30) · [Adams, van Leeuwen, Trapa and Vogan, Proposition 14.2 and (14.3a)](https://arxiv.org/pdf/1212.2192#page=83) · [Knapp–Trapa, Lecture 8, pp. 80–81](https://www.math.utah.edu/~ptrapa/Knapp-Trapa.pdf#page=81) · [Image hypothesis](lean/ClassicalFPP/SectionThreeNormalizedDeformation.lean)"
-      },
-      {
-        "kind": "external",
-        "title": "Standard intertwining integrals and meromorphic continuation",
-        "statement": "For associated parabolic subgroups $P_1=MAN_1$ and $P_2=MAN_2$ of the intermediate Levi $L_0$, the standard operator from the $P_1$-induced representation to the $P_2$-induced representation is given in its convergence chamber by $f\\mapsto\\bigl[g\\mapsto\\int_{\\bar N_1\\cap N_2}f(gn)\\,dn\\bigr]$. The operator continues meromorphically in the inducing parameter. Use the normalized operator on the prescribed tempered summand, with its rank-one normalizing factors. Its integral in the compact picture has the character of the split component of the integration variable as its parameter-dependent weight.",
-        "references": "[Knapp–Stein, II, Theorem 6.6, Proposition 7.1 and §§7–8](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=27) · [Manuscript, (D2)](paper/FPP_Classical_Revised.pdf#page=11)"
-      },
-      {
-        "kind": "external",
-        "title": "Composition of normalized standard intertwiners",
-        "statement": "On the selected tempered summand the normalized operators along the chosen path of associated parabolics compose to the normalized operator between its endpoints. In particular, if the chosen reduced expression for the complementary operator has successive normalized rank-one operators $T_1(v),\\ldots,T_m(v)$, with the inducing datum transformed after each reflection, then $C(v)=T_m(v)\\cdots T_1(v)$ and $A(v)=C(v)B(v)$. In the split-group setting the factors are induced from the corresponding rank-one principal series as in ABPTV (13.12).",
-        "references": "[Knapp–Stein, II, Lemma 8.3(ii) and Theorem 8.4](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=42) · [ABPTV, §13, equation (13.12)](https://math.mit.edu/~dav/shimurav3.pdf#page=39)"
-      }
     ]
   },
   "4.1": {
-    "coverage": "proved",
+    "coverage": "complete",
     "nodes": [
       "classical_fpp.result_4_1"
     ],
+    "note": "The projection formula includes repeated sites, zero sites and the uniqueness of the projected weight.",
     "depends_on": [],
-    "foundation_nodes": [
-      "classical_fpp.section_four_proofs"
-    ],
-    "admissions": [],
-    "note": "The signed compact parameter is characterized by Euclidean projection onto the closed type C chamber. The content formula, existence, and uniqueness hold for every dominant integral weight, including rank zero, repeated sites, and zero sites."
+    "page": 21
   },
   "4.2": {
-    "coverage": "proved",
+    "coverage": "complete",
     "nodes": [
       "classical_fpp.result_4_2"
     ],
+    "note": "The comparison is for all content levels with the prescribed full-row inequalities.",
     "depends_on": [
       "2.3",
       "3.2",
       "4.1"
     ],
-    "foundation_nodes": [
-      "classical_fpp.symplectic_spectral_gap",
-      "classical_fpp.section_four_proofs",
-      "classical_fpp.section_four_unfolding"
-    ],
-    "admissions": [],
-    "note": "Theorem original_lemma42_all_content_levels proves the directional signature transfer for the actual coarse Levi combining all nonzero content levels, together with the adjacent-content inequality. It constructs the actual tensor factors and fixed complementary compact type, and proves permitted reversal gives a lowest compact type of the same original representation before all sign assumptions, preserving the absolute shifted-site multiset. Only the chosen reversed block requires nonzero paired exponents; unreversed zero exponents remain allowed. The original same-vector determinant-twist correspondence and rational Pieri occurrences are proved. The proof applies Theorem 2.3. It assumes the standard unitary realization and genuine real-form/compact-type/datum identifications, and the supplied unitary reversal theorem; no extra whole-Levi occurrence, minimum, ambient dominance, or ambient positivity hypothesis is introduced."
+    "page": 21
   },
   "4.3": {
-    "coverage": "conditional-proof",
+    "coverage": "partial",
     "nodes": [
       "classical_fpp.result_4_3"
     ],
+    "note": "The deduction uses the indicated unitary transfer and the identification of a proper good-range realization. These inputs are recorded separately from the content calculation.",
     "depends_on": [
       "2.2",
       "3.3",
       "3.4",
       "4.2"
     ],
-    "foundation_nodes": [],
-    "admissions": [],
-    "conditions": [
-      {
-        "kind": "external",
-        "title": "Lowest types and induction in stages",
-        "statement": "For nested parabolics the lowest-type correspondences agree under induction in stages within the prescribed packets. The proper-parabolic comparison preserves the bottom-layer signatures.",
-        "references": "[Salamanca-Riba and Vogan, Proposition 2.12 and Theorem 2.13(a)-(d)](https://arxiv.org/pdf/math/9811189#page=18) · Knapp and Vogan, Cohomological Induction and Unitary Representations, Corollary 11.228 · [Correspondence in stages](lean/ClassicalFPP/SectionFourPacketStagesCorrespondence.lean#L66)"
-      },
-      {
-        "kind": "external",
-        "title": "Good-range irreducibility",
-        "statement": "If an irreducible Levi module $Z$ of infinitesimal character $\\lambda_Z$ satisfies $\\langle\\operatorname{Re}(\\lambda_Z+\\rho(\\mathfrak u)),\\beta^\\vee\\rangle>0$ for every root $\\beta$ of the nilradical $\\mathfrak u$, its middle-degree cohomological induction is irreducible.",
-        "references": "[Knapp–Vogan, Theorem 0.50(c′)](https://api.pageplace.de/preview/DT0400.9781400883936_A26869474/preview-9781400883936_A26869474.pdf#page=53)"
-      },
-      {
-        "kind": "external",
-        "title": "Fine principal-series realization",
-        "statement": "For an occurring fine character $\\gamma$ of the compact part of a maximally split Cartan, there exists a split parameter $\\nu$ for which the prescribed irreducible module is a Langlands subquotient of the principal series induced from $\\gamma\\otimes\\nu$.",
-        "references": "[Salamanca-Riba and Vogan, Proposition 4.1(c)](https://arxiv.org/pdf/math/9811189#page=22)"
-      },
-      {
-        "kind": "external",
-        "title": "Classification of the unitary factors",
-        "statement": "For each positive content, classify the irreducible Hermitian unitary-group factor of real infinitesimal character using its prescribed lowest type. Theorems 3.1 and 3.2 supply the signatures. Lean derives the required realizations for the fine grading and the chain grading from this classification.",
-        "references": "[Wong, Theorem 2.1](https://arxiv.org/pdf/2210.08684#page=4) · [Wong, Proposition 4.5 and Definition 4.7](https://arxiv.org/pdf/2210.08684#page=11) · [Classification hypothesis](lean/ClassicalFPP/SectionFourContentLevelUnitaryRealization.lean#L77) · [Realizations of both gradings](lean/ClassicalFPP/SectionFourProposition43Theorem.lean#L74) · [Theorems 3.1 and 3.2](lean/ClassicalFPP/SectionThreeUnitary.lean#L123)"
-      }
+    "page": 22,
+    "admissions": [
+      "wong-unitary-directional-signatures",
+      "wong-unitary-boundary-signatures"
     ]
   },
   "4.4": {
-    "coverage": "conditional-proof",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_4_4"
+      "classical_fpp.result_4_4",
+      "classical_fpp.section_four_proofs"
     ],
+    "note": "The central orientation, integer data and selected representation use the stated classification and ordinary induction hypotheses.",
     "depends_on": [
       "2.3",
       "4.1",
       "4.2",
       "4.3"
     ],
-    "foundation_nodes": [
-      "classical_fpp.section_four_proofs",
-      "classical_fpp.section_four_central_contents",
-      "classical_fpp.external_discrete_series_induction"
-    ],
-    "admissions": [],
-    "note": "Theorem original_lemma44 applies Theorem 2.3 and proves Lemma44Statement under the stated Salamanca–Riba–Vogan and Langlands classification hypotheses. The central orientation and its integers are chosen before quantifying over representations. Every prescribed irreducible central representation with the stated lowest compact type and real infinitesimal character is a quotient of the actual normalized ordinary induction with exactly s D_2 planes, j sign lines and b trivial lines. The proof retains the same occurring fine character, the same real dominant continuous parameter and the full rational compact action, including disconnected components. Rank zero, no planes, no residual lines and all chamber walls are included. The classification assertions remain explicit hypotheses.",
-    "conditions": [
-      {
-        "kind": "external",
-        "title": "Fine principal-series realization",
-        "statement": "The fine principal-series realization is used in Langlands quotient form, with a real continuous parameter for the symplectic data of real infinitesimal character.",
-        "references": "[Salamanca–Riba–Vogan, Proposition 4.1(c), p. 1088](https://emis.de/ft/50746#page=22)"
-      },
-      {
-        "kind": "external",
-        "title": "Discrete-series correspondence",
-        "statement": "The fine representation of $T(\\lambda_a)$ of type $\\lambda_a-\\rho(\\mathfrak u)$ determines a discrete-series representation of $M(\\lambda_a)$ with Harish–Chandra parameter $\\lambda_a$.",
-        "references": "[Salamanca–Riba–Vogan, Proposition 4.2, p. 1089](https://emis.de/ft/50746#page=23)"
-      },
-      {
-        "kind": "external",
-        "title": "Langlands quotient under ordinary induction",
-        "statement": "If $Z_a$ is the prescribed fine principal-series quotient, the corresponding irreducible module $X$ is the Langlands quotient of ordinary induction from the associated discrete-series representation, with the same continuous parameter $\\nu$.",
-        "references": "[Salamanca–Riba–Vogan, Theorem 4.3, p. 1090](https://emis.de/ft/50746#page=24)"
-      }
+    "page": 23,
+    "admissions": [
+      "srv-fine-principal-existence",
+      "srv-discrete-series-correspondence",
+      "srv-ordinary-induction-compatibility"
     ]
   },
   "4.5": {
-    "coverage": "conditional-proof",
+    "coverage": "partial",
     "nodes": [
       "classical_fpp.result_4_5"
     ],
+    "note": "The conditional deduction uses the standard integrals, the selected summand and the compact restrictions of the moving sign character. A calculation of a local scalar alone does not identify the selected quotient.",
     "depends_on": [
       "3.8",
       "3.10",
@@ -511,142 +312,79 @@
       "4.3",
       "4.4"
     ],
-    "foundation_nodes": [],
+    "page": 24,
     "admissions": [
+      "langlands-image",
+      "srv-selected-induction-in-stages",
+      "srv-fine-principal-existence",
+      "srv-ordinary-induction-compatibility",
       "split-unitary-commutant",
-      "split-standard-integrals",
-      "langlands-image"
-    ],
-    "note": "The line and mixed-plane decompositions at relative parameter zero and their normalized operators on the closed forward cones follow from the cited commuting algebra, standard integral and Langlands image theorems. The sign argument uses Theorem 2.3 for the proper parabolic, Lemma 4.4, the Salamanca–Riba–Vogan classification hypotheses and the unitary-group results at each positive content.",
-    "conditions": [
-      {
-        "kind": "external",
-        "title": "Lowest types and induction in stages",
-        "statement": "For nested parabolics the lowest-type correspondences agree under induction in stages within the prescribed packets. The proper-parabolic comparison preserves the bottom-layer signatures.",
-        "references": "[Salamanca-Riba and Vogan, Proposition 2.12 and Theorem 2.13(a)-(d)](https://arxiv.org/pdf/math/9811189#page=18) · Knapp and Vogan, Cohomological Induction and Unitary Representations, Corollary 11.228 · [Correspondence in stages](lean/ClassicalFPP/SectionFourPacketStagesCorrespondence.lean#L66)"
-      },
-      {
-        "kind": "external",
-        "title": "Classification of the unitary factors",
-        "statement": "For each positive content, classify the irreducible Hermitian unitary-group factor of real infinitesimal character using its prescribed lowest type. Theorems 3.1 and 3.2 supply the signatures. Lean derives the required realizations for the fine grading and the chain grading from this classification.",
-        "references": "[Wong, Theorem 2.1](https://arxiv.org/pdf/2210.08684#page=4) · [Wong, Proposition 4.5 and Definition 4.7](https://arxiv.org/pdf/2210.08684#page=11) · [Classification hypothesis](lean/ClassicalFPP/SectionFourContentLevelUnitaryRealization.lean#L77) · [Realizations of both gradings](lean/ClassicalFPP/SectionFourProposition43Theorem.lean#L74) · [Theorems 3.1 and 3.2](lean/ClassicalFPP/SectionThreeUnitary.lean#L123)"
-      },
-      {
-        "kind": "external",
-        "title": "Fine and ordinary induction",
-        "statement": "The fine principal-series quotient and its discrete-series correspondent have the same continuous parameter. Applying Lemma 4.4 gives the ordinary presentation before the moving sign line is selected.",
-        "references": "[Salamanca-Riba and Vogan, Proposition 4.1(c)](https://arxiv.org/pdf/math/9811189#page=22) · [Salamanca-Riba and Vogan, Proposition 4.2 and Theorem 4.3](https://arxiv.org/pdf/math/9811189#page=23) · [Lemma 4.4](lean/ClassicalFPP/SectionFourLemma44Theorem.lean#L50) · [Proposition 4.5](lean/ClassicalFPP/SectionFourProposition45Proof.lean#L1261)"
-      },
-      {
-        "kind": "external",
-        "title": "Unitary induction and its commuting algebra",
-        "statement": "Group equal signed exponents in a Levi $L$. The induction inside $L$ has relative parameter zero, even when the outer exponent is nonzero. Finite dimensionality of its commuting algebra and orthogonal splitting give the two finite decompositions in Lean.",
-        "references": "[Knapp and Stein, II, Theorem 13.4(iii)-(iv)](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=66) · [Knapp, Main Theorem](https://www.math.stonybrook.edu/~aknapp/pdf-files/compositio-1982.pdf#page=2) · [General theorem](lean/ClassicalFPP/SplitTemperedInduction.lean) · [Proof for lines](lean/ClassicalFPP/SectionFourZeroPrincipalStages.lean#L512) · [Proof for planes and lines](lean/ClassicalFPP/SectionFourProposition45PlaneInputs.lean#L176) · [Cited results](docs/knowledge/paper/admissions.md#intertwining-operators-in-propositions-45-and-410)"
-      },
-      {
-        "kind": "external",
-        "title": "Standard integrals and the Langlands image theorem",
-        "statement": "For associated flags the normalized integral compares the two inductions in a common compact realization. The general results give regular values on nonnegative crossed coroots and the positive image theorem on an irreducible tempered summand. The two applications prove the required compact comparisons, composition and image statements.",
-        "references": "[Knapp and Stein, II, Theorem 6.6 and Propositions 7.1 and 7.5](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=36) · [Knapp and Stein, II, Lemma 8.3, Theorem 8.4 and Proposition 8.5](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=42) · [Arthur, Theorem 2.1 (R7)](https://www.claymath.org/library/cw/arthur/pdf/28.pdf#page=11) · [Adams, van Leeuwen, Trapa and Vogan, Proposition 6.6(2)](https://arxiv.org/pdf/1212.2192#page=33) · [Adams, van Leeuwen, Trapa and Vogan, Proposition 14.2](https://arxiv.org/pdf/1212.2192#page=83) · [General integrals](lean/ClassicalFPP/SplitKnappSteinValues.lean) · [Positive image](lean/ClassicalFPP/SplitPositiveImage.lean) · [Proof for lines](lean/ClassicalFPP/SectionFourProposition45LineSetup.lean#L348) · [Proof for planes and lines](lean/ClassicalFPP/SectionFourProposition45PlaneInputs.lean#L242) · [Definitions and proofs](docs/knowledge/section-four-intertwiners.md)"
-      }
+      "split-standard-integrals"
     ]
   },
   "4.6": {
-    "coverage": "proved",
+    "coverage": "complete",
     "nodes": [
       "classical_fpp.result_4_6"
     ],
+    "note": "The retained interval, paired contents and unpaired contents are proved together.",
     "depends_on": [
       "4.1"
     ],
-    "foundation_nodes": [],
-    "admissions": [],
-    "note": "The plateau and content assertions are proved for every dominant integral compact weight, including empty plateaux and empty exterior tails. The proof uses the weight and its maximal upper plateau and does not invoke Lemma 4.4. Lemma 4.4 is needed separately to identify the prescribed inducing representation when these combinatorial assertions are applied to it."
+    "page": 25
   },
   "4.7": {
-    "coverage": "proved",
+    "coverage": "complete",
     "nodes": [
       "classical_fpp.result_4_7"
     ],
+    "note": "The restriction calculation records lowest occurrence and the alternative for the contributing weights of a neighbouring type.",
     "depends_on": [
       "4.4",
       "4.6"
     ],
-    "foundation_nodes": [
-      "classical_fpp.section_four_proofs"
-    ],
-    "admissions": [],
-    "note": "Both assertions were checked in Lean, including rank zero. The derivation of the enlarged datum uses `Lemma44Statement` as an explicit hypothesis. The residual factor is specified by an irreducible Harish-Chandra module with a nonzero scalar lowest vector of weight $\\det^A$. The declarations use only `propext`, `Classical.choice`, and `Quot.sound`."
+    "page": 27
   },
   "4.8": {
-    "coverage": "conditional-proof",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_4_8"
+      "classical_fpp.result_4_8",
+      "classical_fpp.section_four_proofs"
     ],
+    "note": "The end calculation retains the specified holomorphic discrete series and normalized intertwining operator.",
     "depends_on": [
       "3.6",
       "3.7",
       "3.8"
     ],
-    "foundation_nodes": [
-      "classical_fpp.section_four_proofs"
-    ],
+    "page": 29,
     "admissions": [
       "knapp-stein-holomorphic-end"
-    ],
-    "note": "Checked relative to the cited holomorphic-series compact-realization and Knapp--Stein characterization. For positive rank, fixed nonzero compact inclusions give the factor $(x-(m+1))/(x+(m+1))$ in the manuscript convention and its meromorphic identity. The rank-zero original principal-series calculation gives the circle case. The characterization, including the induced-action identities and operator existence, remains an explicit axiom; the target factor is proved. The combined build passed with 9763 jobs, and the principal axiom check found no sorryAx.",
-    "conditions": [
-      {
-        "kind": "external",
-        "title": "Holomorphic discrete series",
-        "statement": "For $m>0$, put $A=m+1$. There exists a holomorphic discrete series $H_m$ of $\\mathrm{Sp}(2m,\\mathbb R)$ whose $\\det^A$-isotypic space for $U(m)$ is a line $\\mathbb Cv_0$.",
-        "references": "[Asgari–Schmidt, Siegel modular forms and representations, §3.5, pp. 184–185, weight k = m + 1](https://sites.math.unt.edu/~schmidt/papers/siegel_rep.pdf#page=13) · [Adams, van Leeuwen, Trapa and Vogan, Proposition 6.6(2), multiplicity one](https://arxiv.org/pdf/1212.2192#page=33)"
-      },
-      {
-        "kind": "external",
-        "title": "Compact realization of normalized induction",
-        "statement": "Realize $I_x=\\operatorname{Ind}_{P}^{\\mathrm{Sp}(2m+2,\\mathbb R)}(\\operatorname{sgn}^m|\\cdot|^x\\boxtimes H_m)$ on the common space of smooth $U(m+1)$-finite sections. For $Y$ in the line parabolic, let $y$ be its scalar on the line and $Y_m$ its residual symplectic component. The assumed differentiated action satisfies $(dI_x(Y)f)(1)=(\\sigma(Y_m)+(x+A)y)f(1)$, where $\\sigma$ acts on $H_m$. It differentiates the given compact action on the source type and satisfies $g\\,dI_x(Y)g^{-1}=dI_x(\\operatorname{Ad}(g)Y)$ for compact $g$ and $Y$ in the upper-right symmetric block.",
-        "references": "[Knapp–Stein, II, p. 15, compact action following (1.6)](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=7) · [Adams, van Leeuwen, Trapa and Vogan, Proposition 14.2(1)–(3)](https://arxiv.org/pdf/1212.2192#page=83) · [Identities in the symplectic specialization](lean/ClassicalFPP/SplitSymplecticEndKnappStein.lean)"
-      },
-      {
-        "kind": "external",
-        "title": "Normalized intertwiner",
-        "statement": "Let $T,j$ be nonzero embeddings of the two compact types in the statement, normalized in their defining coordinates by $(Tw)(1)=(jw)(1)=w_0v_0$, with $0$ indexing the distinguished line. For each such pair there exist a meromorphic function $a$ on $\\mathbb C$ and an open neighbourhood $\\Omega$ of $0$ excluding $-A$. For each $x\\in\\Omega$ there is a linear map $B_x:I_x\\to I_{-x}$ with $$B_x\\,dI_x(Y)=dI_{-x}(Y)B_x\\quad(Y\\in\\mathfrak{sp}_{2m+2}(\\mathbb C)),\\qquad B_xT=T,\\qquad B_xj=a(x)j.$$",
-        "references": "[Knapp–Stein, II, Theorem 6.6 and Propositions 7.1(i), 8.5(i),(v)](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=44) · [Lean axiom for the holomorphic inducing representation](lean/ClassicalFPP/SplitSymplecticEndKnappSteinInput.lean#L53)"
-      }
     ]
   },
   "4.9": {
-    "coverage": "conditional-proof",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_4_9"
+      "classical_fpp.result_4_9",
+      "classical_fpp.section_four_proofs"
     ],
+    "note": "The two orders use the specified Knapp–Stein operator and its normalization on the lowest circle.",
     "depends_on": [
       "3.6",
       "3.7"
     ],
-    "foundation_nodes": [
-      "classical_fpp.section_four_proofs",
-      "classical_fpp.section_four_plane"
-    ],
+    "page": 29,
     "admissions": [
       "knapp-stein-plane-exchange"
-    ],
-    "note": "Both orientations $u=x-t$ and $u=x+t$ are checked for every original irreducible plane Harish--Chandra module with least absolute circle weight $k\\geq2$. The inverse-transpose equivalence respects the full $\\mathrm O(2)$ action and is proved without additional external assumptions. The normalized factor is $(u-(k+1)/2)/(u+(k+1)/2)$. The cited Knapp--Stein existence and normalization characterization remains one explicit axiom. The combined build and principal axiom checks passed.",
-    "conditions": [
-      {
-        "kind": "external",
-        "title": "Normalized plane–line intertwiner",
-        "statement": "For $k\\geq2$ and $m\\in\\{0,1\\}$, induce $D_k|\\det|^t\\boxtimes\\operatorname{sgn}^m|\\cdot|^x$ from the two opposite parabolics of $\\mathrm{GL}(3,\\mathbb R)$ with Levi $\\mathrm{GL}(2,\\mathbb R)\\times\\mathbb R^\\times$. Denote their differentiated actions on the common compact realization $I$ by $\\pi_{x,t}$ and $\\bar\\pi_{x,t}$. There exist a meromorphic function $a$ on $\\mathbb C$ and an open neighbourhood $\\Omega$ of $0$ excluding $-(k+1)/2$. Whenever $x-t\\in\\Omega$, for every pair of nonzero $\\mathrm{SO}(3)$-maps $T:V_k\\to I$ and $j:V_{k+1}\\to I$, there exists a linear map $B:I\\to I$ satisfying $$B\\pi_{x,t}(Y)=\\bar\\pi_{x,t}(Y)B\\quad(Y\\in\\mathfrak{gl}_3(\\mathbb C)),\\qquad BT=T,\\qquad Bj=a(x-t)j.$$ Here $D_k$ has lowest circle weights $\\pm k$, and $V_r$ has highest circle weight $r$.",
-        "references": "[Knapp–Stein, II, Theorem 6.6 and Propositions 7.1(i), 8.5(i),(v)](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=44) · [Lean axiom for the plane–line intertwiner](lean/ClassicalFPP/SectionFourPlaneKnappSteinTransition.lean#L39)"
-      }
     ]
   },
   "4.10": {
-    "coverage": "conditional-proof",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_4_10"
+      "classical_fpp.result_4_10",
+      "classical_fpp.section_four_proofs"
     ],
+    "note": "The proof uses the indicated compact restriction, relative normalization, standard integral and image assumptions. These concern the actual induced family.",
     "depends_on": [
       "3.8",
       "3.10",
@@ -657,141 +395,52 @@
       "4.8",
       "4.9"
     ],
-    "foundation_nodes": [
-      "classical_fpp.section_four_proofs"
-    ],
+    "page": 30,
     "admissions": [
+      "langlands-image",
       "split-unitary-commutant",
       "split-standard-integrals",
-      "langlands-image",
       "split-compact-restriction",
       "relative-lowest-normalization"
-    ],
-    "note": "The initial representation is an irreducible quotient of the enlarged standard module in dominant order with the specified lowest compact type. Such a quotient exists when the type is lowest in the standard module. The same quotient family admits the prescribed normalized operators for every compatible order on the closed ray. Multiplicity one determines each quotient up to unique isomorphism over its standard module. Transfer to the ambient module uses the stated product and bottom-layer identifications.",
-    "conditions": [
-      {
-        "kind": "external",
-        "title": "Lowest types and induction in stages",
-        "statement": "For nested parabolics the lowest-type correspondences agree under induction in stages within the prescribed packets. The proper-parabolic comparison preserves the bottom-layer signatures.",
-        "references": "[Salamanca-Riba and Vogan, Proposition 2.12 and Theorem 2.13(a)-(d)](https://arxiv.org/pdf/math/9811189#page=18) · Knapp and Vogan, Cohomological Induction and Unitary Representations, Corollary 11.228 · [Correspondence in stages](lean/ClassicalFPP/SectionFourPacketStagesCorrespondence.lean#L66)"
-      },
-      {
-        "kind": "external",
-        "title": "Classification of the unitary factors",
-        "statement": "For each positive content, classify the irreducible Hermitian unitary-group factor of real infinitesimal character using its prescribed lowest type. Theorems 3.1 and 3.2 supply the signatures. Lean derives the required realizations for the fine grading and the chain grading from this classification.",
-        "references": "[Wong, Theorem 2.1](https://arxiv.org/pdf/2210.08684#page=4) · [Wong, Proposition 4.5 and Definition 4.7](https://arxiv.org/pdf/2210.08684#page=11) · [Classification hypothesis](lean/ClassicalFPP/SectionFourContentLevelUnitaryRealization.lean#L77) · [Realizations of both gradings](lean/ClassicalFPP/SectionFourProposition43Theorem.lean#L74) · [Theorems 3.1 and 3.2](lean/ClassicalFPP/SectionThreeUnitary.lean#L123)"
-      },
-      {
-        "kind": "external",
-        "title": "Ordinary correspondence for the retained module",
-        "statement": "The dominant ordinary presentation of the retained module $Y$ gives a surjection onto $Y$ with its prescribed lowest type. Lean uses this map at $v=0$ to construct the family of quotients. Occurrence of a compact type alone would not suffice.",
-        "references": "[Salamanca-Riba and Vogan, Proposition 4.1(c)](https://arxiv.org/pdf/math/9811189#page=22) · [Salamanca-Riba and Vogan, Proposition 4.2 and Theorem 4.3](https://arxiv.org/pdf/math/9811189#page=23) · [Ordinary correspondence](lean/ClassicalFPP/ExternalSymplecticParameters.lean#L233) · [Construction of the quotient map](lean/ClassicalFPP/SectionFourPlateauDeformation.lean#L157) · [Proposition 4.10](lean/ClassicalFPP/SectionFourProposition410Proof.lean#L131) · [Quotient family and uniqueness](lean/ClassicalFPP/SectionFourProposition410Proof.lean#L85) · [Existence](lean/ClassicalFPP/SectionFourProposition410Proof.lean#L145) · [Counterexample](lean/ClassicalFPP/SectionFourTrivialQuotientExample.lean#L187)"
-      },
-      {
-        "kind": "external",
-        "title": "Fine parameters and the bottom layer",
-        "statement": "Use the fine correspondence in stages, transported by the involution reversing the compact chamber when required. Uniqueness of the positive Langlands data and disjointness inside each equal-exponent Levi identify the line characters. Lean constructs the retained lowest type and compares the shifted weights on the retained and exterior coordinates.",
-        "references": "[Salamanca-Riba and Vogan, Proposition 2.12, Theorem 2.13 and Proposition 4.1(c)](https://arxiv.org/pdf/math/9811189#page=18) · [Adams, van Leeuwen, Trapa and Vogan, Theorem 6.1 and (6.4)](https://arxiv.org/pdf/1212.2192#page=30) · [Clare, Crisp and Higson, Theorem 5.9](https://arxiv.org/pdf/1409.8654#page=23) · [Fine correspondence in stages](lean/ClassicalFPP/ExternalSymplecticParameters.lean#L283) · [Retained lowest type](lean/ClassicalFPP/SectionFourPlateauTransfer.lean#L139) · [Comparison of weights](lean/ClassicalFPP/SectionFourPlateauTransfer.lean#L173) · [Whole group](lean/ClassicalFPP/SectionFourPlateauTransfer.lean#L263)"
-      },
-      {
-        "kind": "external",
-        "title": "Discrete series, compact restriction and relative normalization",
-        "statement": "For $m>0$ take the holomorphic discrete series of lowest type $\\det^{m+1}$. Compact restriction supplies the required quotient. For a positive relative intertwiner use the normalization on the lowest types before the Weyl reflection.",
-        "references": "[Asgari and Schmidt, Section 3.5, pp. 184-185](https://sites.math.unt.edu/~schmidt/papers/siegel_rep.pdf#page=13) · [Arzhantsev, Proposition 2.2 and Lemma 2.5(3)](https://arxiv.org/pdf/math/0506430#page=2) · [Adams, van Leeuwen, Trapa and Vogan, proof of Proposition 10.7(5)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=62) · [Adams, van Leeuwen, Trapa and Vogan, Proposition 14.2](https://arxiv.org/pdf/1212.2192#page=83) · [Molev, Theorem 2.1](https://arxiv.org/pdf/math/0211289) · [Relative normalization](lean/ClassicalFPP/SplitLowestScalar.lean#L85) · [Holomorphic parameter](lean/ClassicalFPP/ExternalSymplecticParameters.lean#L196)"
-      },
-      {
-        "kind": "external",
-        "title": "Induction, compact restriction and normalized standard integrals",
-        "statement": "The proof uses the three general results of Proposition 4.5, the quotient form of compact restriction and the lowest compact type normalization of a positive relative operator. It constructs the determinant twist and all wall comparisons for $v\\geq 0$. Comparisons across equal exponents identify the standard modules for all compatible orders. Projection to the selected tempered summand identifies the long image with $Q(v)$, including at zero.",
-        "references": "[Knapp and Stein, II, Theorem 13.4(iii)-(iv)](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=66) · [Knapp and Stein, II, Theorem 6.6 and Propositions 7.1 and 7.5](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=36) · [Knapp and Stein, II, Lemma 8.3, Theorem 8.4 and Proposition 8.5](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=42) · [Arthur, Theorem 2.1 (R7)](https://www.claymath.org/library/cw/arthur/pdf/28.pdf#page=11) · [Adams, van Leeuwen, Trapa and Vogan, Proposition 6.6(2)](https://arxiv.org/pdf/1212.2192#page=33) · [Adams, van Leeuwen, Trapa and Vogan, Proposition 14.2](https://arxiv.org/pdf/1212.2192#page=83) · [Closed ray](lean/ClassicalFPP/SectionFourDominantPlateauParameters.lean) · [Initial operator](lean/ClassicalFPP/SectionFourTwistedInitialRestriction.lean#L122) · [Wall normalizations](lean/ClassicalFPP/SectionFourEnlargedRelativeNormalization.lean#L102) · [Long image](lean/ClassicalFPP/SectionFourPrescribedLongImage.lean#L124) · [Prescribed intertwiners](lean/ClassicalFPP/SectionFourEnlargedIntertwiners.lean#L105) · [Quotient family](lean/ClassicalFPP/SectionFourEnlargedLanglandsQuotient.lean#L129) · [Change of order](lean/ClassicalFPP/SectionFourOrderedStandardEquivalence.lean) · [All compatible orders](lean/ClassicalFPP/SectionFourAllOrderedIntertwiners.lean) · [Definitions and proofs](docs/knowledge/section-four-intertwiners.md) · [Cited results](docs/knowledge/paper/admissions.md#intertwining-operators-in-propositions-45-and-410)"
-      }
-    ]
-  },
-  "4.case": {
-    "coverage": "conditional-proof",
-    "nodes": [
-      "classical_fpp.result_4_case"
-    ],
-    "depends_on": [
-      "4.3",
-      "4.5",
-      "4.10"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.classical_coroot_coordinates",
-      "classical_fpp.symplectic_spectral_gap"
-    ],
-    "admissions": [
-      "split-unitary-commutant",
-      "split-standard-integrals",
-      "langlands-image",
-      "split-compact-restriction",
-      "relative-lowest-normalization"
-    ],
-    "note": "The proof identifies the line characters of the selected ordinary quotient, constructs the enlarged induction and transfers the two signs in both orientations. The cited general results on classification, induction and intertwining operators and the signature refinements of Theorems 3.1 and 3.2 remain hypotheses.",
-    "conditions": [
-      {
-        "kind": "external",
-        "title": "Unitary classification and signatures in Proposition 4.3",
-        "statement": "The classification of each unitary factor uses its prescribed lowest compact type. Theorems 3.1 and 3.2 supply the signature witnesses in the required directions. The Lean proof applying Section 3 retains its hypotheses on the block classification, lowest types, local invariant forms and normalized operators.",
-        "references": "[Wong, Theorem 2.1](https://arxiv.org/pdf/2210.08684#page=4) · [Wong, Proposition 4.5 and Definition 4.7](https://arxiv.org/pdf/2210.08684#page=11) · [Theorems 3.1 and 3.2](lean/ClassicalFPP/SectionThreeUnitary.lean) · [Application to Section 4](checkpoints/section-four-verification-20261221/UnitaryApplication.lean#L65) · [Hypotheses](lean/ClassicalFPP/SectionThreeUnitaryLocal.lean#L243)"
-      },
-      {
-        "kind": "external",
-        "title": "Fine parameters and induction in stages",
-        "statement": "For the fine correspondent of a real infinitesimal character, use its compact and continuous characters, their factorization under induction in stages and their naturality under reflection. The ordinary correspondence uses a parabolic dominant for the real character and the discrete series attached to the shifted fine character.",
-        "references": "[Salamanca-Riba and Vogan, Proposition 2.12 and Theorem 2.13](https://arxiv.org/pdf/math/9811189#page=18) · [Propositions 4.1–4.2 and Theorem 4.3](https://arxiv.org/pdf/math/9811189#page=22) · [Formal statements](lean/ClassicalFPP/ExternalSymplecticParameters.lean)"
-      },
-      {
-        "kind": "external",
-        "title": "Cuspidal support and discrete series",
-        "statement": "Use uniqueness of the positive Langlands data and disjointness for unitary induction on the Levi of equal exponents. The scalar holomorphic discrete series of $\\mathrm{Sp}(2m,\\mathbb R)$ with lowest weight $\\det^{m+1}$ has Harish-Chandra parameter $(m,\\ldots,1)$ for $m>0$.",
-        "references": "[Langlands classification, Theorem 6.1](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=30) · [Clare, Crisp and Higson, Theorem 5.9](https://arxiv.org/pdf/1409.8654#page=23) · [Asgari and Schmidt, §3.5](https://sites.math.unt.edu/~schmidt/papers/siegel_rep.pdf#page=12)"
-      },
-      {
-        "kind": "external",
-        "title": "Standard intertwiners and positive images",
-        "statement": "Use normalized operators at the permitted parameters, unitary induction on the equal-exponent Levi, and the positive standard image theorem on each irreducible tempered summand. The application to the selected quotient and the common ordering along the ray is proved.",
-        "references": "[Knapp and Stein, Theorem 6.6 and Proposition 7.5](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=36) · [Knapp and Stein, Proposition 8.5](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=43) · [Adams, van Leeuwen, Trapa and Vogan, Proposition 14.2](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=84) · [Proof and hypotheses](docs/knowledge/section-four-enlarged-induction.md)"
-      }
     ]
   },
   "5.1": {
-    "coverage": "proved",
+    "coverage": "complete",
     "nodes": [
       "classical_fpp.result_5_1"
     ],
+    "note": "The content estimate and transfer are recorded for the original dominant rows, including the endpoint inequalities.",
     "depends_on": [
       "2.3",
       "3.2"
     ],
-    "foundation_nodes": [
-      "classical_fpp.section_five_proofs"
-    ],
-    "admissions": [],
-    "note": "Theorem original_lemma51_all_ranks proves the actual content projection and lower bound and constructs the selected Siegel representation and a nondegenerate invariant form before all signature contexts, directions and permitted reversals. The full nilradical determinant twist is identified with the native unitary determinant power, including both Lie action and rational compact coaction. Directional witnesses above content one give indefiniteness on the first noncompact level of the same original representation. Permitted reversal preserves shifted sites, recovers nonnegative dominant rows, and gives a lowest type of the same selected module and original ambient representation. Tied minima and empty rows are included; total rank zero is vacuous. The deduction reuses the Section 4 tensor highest-vector, bottom-layer signature and actual unitary reversal results. It applies Theorem 2.3 and assumes the standard unitary signature context with its actual real conjugation and compact-type identification, and the supplied unitary reversal theorem, as in Section 4.2. No product factorization, central character, reverse minimum, or unproved representation comparison is added as a hypothesis."
+    "page": 31
   },
   "5.2": {
-    "coverage": "proved",
+    "coverage": "partial",
     "nodes": [
       "classical_fpp.result_5_2"
     ],
+    "note": "The complete blocks, residual ranks, vanishing shift and lowest multiplicity one for every parameter are proved. Identifying the initially given residual representation with the selected constituent of (12) is a separate assertion.",
     "depends_on": [
       "2.3",
       "3.10",
       "5.1"
     ],
-    "foundation_nodes": [
-      "classical_fpp.section_five_proofs"
-    ],
-    "admissions": [],
-    "note": "Theorem original_proposition52 proves the displayed residual datum for the original dominant rows. The retained sites form complete content blocks and contain every site of content at most one; their first row is zero, their ranks are (a,s), and every retained line degree is at most 2m+1. The actual noncompact determinant shift vanishes on the retained Cartan span; without exterior sites the radical is zero. The theorem constructs one original compact type of highest weight (0^a|lambda) before all real exponents and proves lowestness and multiplicity one for every exponent, including empty factors. The standard module is the actual normalized ordinary induction. Its identification with the prescribed tensor of symmetric powers and reduced-norm characters is supplied by the accepted coefficient isomorphism, the full original Lie and compact coordinate identities, the native degree-compensation identity, and the defining real Levi product equivalence. The accepted Cartan parameter-shift identity gives the stated coordinate dictionary. The proof reuses the Section 4 Frobenius reciprocity, tensor highest-vector and compact norm results. The principal theorem and the compact-type existence theorem passed their source and first type/axiom examinations with propext, Classical.choice and Quot.sound only. No compact-type witness, degree bound, or representation comparison is added as a hypothesis."
+    "page": 32,
+    "admissions": [
+      "srv-fine-principal-existence",
+      "srv-discrete-series-correspondence",
+      "srv-ordinary-induction-compatibility"
+    ]
   },
   "5.3": {
-    "coverage": "conditional-proof",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_5_3"
+      "classical_fpp.result_5_3",
+      "classical_fpp.symplectic_spectral_gap"
     ],
+    "note": "The deformation and its transfer use the normalized quaternionic intertwining operators. The estimate on every fixed index is required even if its compact degree is zero or one.",
     "depends_on": [
       "3.6",
       "3.7",
@@ -800,153 +449,58 @@
       "3.12",
       "5.2"
     ],
-    "foundation_nodes": [
-      "classical_fpp.symplectic_spectral_gap",
-      "classical_fpp.section_five_proofs"
-    ],
+    "page": 34,
     "admissions": [
       "quaternionic-normalized-intertwiners"
-    ],
-    "note": "Proposition 5.2 supplies a single lowest compact type of multiplicity one on the entire ray. The proof constructs the selected irreducible family, proves constancy of the multiplicity of the detecting type and obtains opposite signs at the initial parameter. It also proves dominance and occurrence of the shifted ambient type. The only cited axiom in this construction is ClassicalFPP.SectionFive.quaternionicOrdinary_normalized_knappStein_family. The first-level conclusion for a given representation uses Theorem 2.3 and the identification of the retained factor at the initial parameter, expressed by HasRetainedFactor.",
-    "conditions": [
-      {
-        "kind": "external",
-        "title": "Normalized intertwining operators for quaternionic ordinary induction",
-        "statement": "For the standard modules of Proposition 5.2 and arbitrary real parameters, assume the normalized family of intertwiners, its composition law, regularity on the closed forward cones, and dependence in the compact realization on the crossed parameters. The input includes opposite-parameter duality, reordering for associated parabolics, restriction to rank one, the finite tempered decomposition at zero, and the Langlands image theorem with retention of lowest compact types on each selected tempered summand.",
-        "references": "[Knapp–Stein, Intertwining Operators for Semisimple Groups II, (1.6), Theorem 6.6, Proposition 7.5, Lemmas 8.1 and 8.3, Theorem 8.4, Proposition 8.5(v) and Theorem 13.4](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf) · [Adams–van Leeuwen–Trapa–Vogan, Unitary representations of real reductive groups, Theorem 6.1 and Proposition 6.6(2)](https://math.mit.edu/~dav/hermitianFormsSMFrefC.pdf) · [Cited statement in Lean](lean/ClassicalFPP/SectionFiveQuaternionicKnappSteinInput.lean#L243)"
-      },
-      {
-        "kind": "hypothesis",
-        "title": "Identification of the residual factor for the ambient conclusion",
-        "statement": "To transfer the signs to a given representation, assume Theorem 2.3 and identify the selected constituent at the initial parameter with the retained factor. In the product case the lowest and shifted compact types must have the same exterior factor.",
-        "references": "[Retained factor](lean/ClassicalFPP/SectionFiveConclusion.lean#L201) · [Two positions of the residual module](lean/ClassicalFPP/SectionFiveResidualTransfer.lean#L85)"
-      }
-    ]
-  },
-  "5.case": {
-    "coverage": "conditional-proof",
-    "nodes": [
-      "classical_fpp.result_5_case"
-    ],
-    "depends_on": [
-      "2.3",
-      "3.1",
-      "3.2",
-      "3.3",
-      "3.4",
-      "5.1",
-      "5.2",
-      "5.3"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.section_five_proofs"
-    ],
-    "admissions": [
-      "quaternionic-normalized-intertwiners"
-    ],
-    "note": "The conclusion holds for either order of the compact rows. The proof uses the cited results on fine parameters, unitary representations, direct products, cohomological induction and normalized intertwining operators. It derives the signed coordinates, the boundary estimates, the common normalization of the forms and the two compact types on the retained factor.",
-    "conditions": [
-      {
-        "kind": "dependency",
-        "key": "5.1",
-        "title": "Lemma 5.1",
-        "statement": "A negative unitary direction lowering a coordinate of content greater than one transfers to the first noncompact level.",
-        "references": "[Directional transfer](lean/ClassicalFPP/SectionFiveQuaternionicSiegelUnitaryTransfer.lean#L96) · [Application](lean/ClassicalFPP/SectionFiveSiegelParameters.lean#L132)"
-      },
-      {
-        "kind": "dependency",
-        "key": "5.2",
-        "title": "Proposition 5.2",
-        "statement": "One retained lowest compact type occurs with multiplicity one for all real exponents.",
-        "references": "[Lowest type](lean/ClassicalFPP/SectionFiveQuaternionicProposition52.lean#L40) · [Application on the ray](lean/ClassicalFPP/SectionFiveConclusion.lean#L242)"
-      },
-      {
-        "kind": "dependency",
-        "key": "5.3",
-        "title": "Proposition 5.3",
-        "statement": "For the retained row and the prescribed exponents, Proposition 5.3 gives the selected irreducible family and its detecting neighbour.",
-        "references": "[Transfer in Proposition 5.3](lean/ClassicalFPP/SectionFiveQuaternionicProposition53Transfer.lean#L37) · [Application](lean/ClassicalFPP/SectionFiveOriginalConclusion.lean#L85)"
-      },
-      {
-        "kind": "external",
-        "title": "Cohomological induction",
-        "statement": "The proof uses the bottom-layer comparison of Theorem 2.3 and irreducibility of cohomological induction in the good range.",
-        "references": "[Theorem 2.3](#paper-result-2-3) · [Salamanca-Riba and Vogan, Theorem 2.13](https://arxiv.org/pdf/math/9811189#page=18) · [Knapp–Vogan, Theorem 0.50(c′)](https://api.pageplace.de/preview/DT0400.9781400883936_A26869474/preview-9781400883936_A26869474.pdf#page=53)"
-      },
-      {
-        "kind": "external",
-        "title": "Fine characters and induction in stages",
-        "statement": "Use the lowest-type correspondence on a maximally split Cartan. The fine Levi Weyl group permutes axes of equal compact parameter. Induction in stages preserves the infinitesimal character after restoration of the half-sum of the nilradical roots. On the Siegel Levi the translation is minus half the determinant weight.",
-        "references": "[Salamanca-Riba and Vogan, Proposition 2.12 and Theorem 2.13](https://arxiv.org/pdf/math/9811189#page=18) · [Propositions 4.1 and 4.2](https://arxiv.org/pdf/math/9811189#page=22) · [Induction in stages](lean/ClassicalFPP/ExternalQuaternionicParameters.lean#L42) · [Fine character](lean/ClassicalFPP/ExternalQuaternionicParameters.lean#L70) · [Siegel Levi](lean/ClassicalFPP/ExternalQuaternionicParameters.lean#L122)"
-      },
-      {
-        "kind": "external",
-        "title": "Unitary parameters and restrictions to consecutive blocks",
-        "statement": "Use the unitary classification with the prescribed lowest type, translation by determinant characters and the external hypotheses of Theorems 3.1 and 3.2. The ordinary induction and restriction formulas apply on a connected interval of consecutive blocks, with the remaining factors at their lowest types.",
-        "references": "[Wong, Theorem 2.1](https://arxiv.org/pdf/2210.08684#page=4) · [Wong, Proposition 4.5 and Definition 4.7](https://arxiv.org/pdf/2210.08684#page=11) · [Wong, Remark 4.13](https://arxiv.org/pdf/2210.08684#page=15) · [Wong, proof of Theorem 5.8](https://arxiv.org/pdf/2210.08684#page=23) · [Theorem 3.1](#paper-result-3-1) · [Theorem 3.2](#paper-result-3-2) · [Parameter hypotheses](lean/ClassicalFPP/ExternalQuaternionicParameters.lean#L147) · [Interval hypothesis](lean/ClassicalFPP/SectionFiveUnitaryIntervals.lean#L21)"
-      },
-      {
-        "kind": "external",
-        "title": "Direct factors of a Levi subgroup",
-        "statement": "On a coarser Levi the fine parameter restricts to each direct factor. Irreducible Harish–Chandra modules of a direct product are outer tensor products, and the compact highest weights are their coordinate restrictions. When the Levi is the whole group, interchanging the compact rows transports the invariant forms and the compact types.",
-        "references": "[Salamanca-Riba and Vogan, Theorem 2.13](https://arxiv.org/pdf/math/9811189#page=18) · [Gourevitch and Kemarsky, Theorem 1.1](https://arxiv.org/pdf/1212.6004#page=1) · [Product correspondence](lean/ClassicalFPP/ExternalQuaternionicParameters.lean#L92) · [Compact weights](lean/ClassicalFPP/SectionFiveLeviFactors.lean#L59)"
-      },
-      {
-        "kind": "external",
-        "title": "Normalized ordinary induction",
-        "statement": "The fine correspondent is an irreducible subquotient of the ordinary induction for some chamber. A quaternionic line with compact degree $k$ and exponent $x$ has parameters $(k+1,2x)$. The unmatched compact string $1,\\ldots,m$ corresponds to the trivial representation of $\\mathrm{Sp}(m)$. Reordering uses the associated-parabolic comparison already assumed in Proposition 5.3.",
-        "references": "[Salamanca-Riba and Vogan, Proposition 4.2 and Theorem 4.3](https://arxiv.org/pdf/math/9811189#page=23) · [Li, Paul, Tan and Zhu, equations (2.6), (2.9) and (2.11)](https://doi.org/10.1016/S0022-1236(02)00079-4) · [Bao, equations (15) and (16)](https://arxiv.org/pdf/1509.01970#page=10) · [Proposition 5.3](#paper-result-5-3) · [Ordinary correspondence](lean/ClassicalFPP/ExternalQuaternionicParameters.lean#L109) · [Chamber comparison](lean/ClassicalFPP/SectionFiveRetainedParameters.lean#L46)"
-      }
     ]
   },
   "6.1": {
-    "coverage": "unformalized",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_6_1"
-    ],
-    "depends_on": [],
-    "foundation_nodes": [
+      "classical_fpp.result_6_1",
       "classical_fpp.section_six_proofs"
     ],
-    "admissions": [],
-    "note": "The shifted-site chamber projection, uniqueness, both type D terminal cases, common unitary shift, and strict compact-boundary inequalities are proved. The positive roots, half-sums and chamber conditions are now derived from the actual type B and D split matrix Cartans under the nondegenerate Killing-form hypothesis. For nonempty compact rank, the contents give the root-chamber projection in all parity cases, including the common half-integral translation and the odd-odd zero coordinate. The root-free type D chambers in ranks zero and one and type B chamber in rank zero have zero half-sum and identity projection. Realification identifies both the Lie algebra and group centralizers of a positive weighted rotation with products of unitary signature factors on the distinct positive levels. The group centralizers have real determinant one for nondegenerate defining forms. The full matrix centralizer is now the product of its zero-space orthogonal factor and all positive unitary factors, at both Lie algebra and group level. Its special orthogonal subgroup is the product of the special orthogonal zero factor and the same unitary factors. An explicit simultaneous coordinate bijection identifies the original two signature rows with this decomposition, including unpaired real coordinates and zero planes. The actual coroot functionals are derived from the finite root sets. Positive invariant forms give the same chamber projections in every rank, including the two independent irreducible scalings in rank-two type D. For nonempty compact rank, the contents in every parity are now projections for arbitrary positive invariant forms on the actual matrix Cartan weight spaces, with positivity defined by actual root evaluations; the root-free cases are treated separately. The standard compact Cartan is now constructed inside the original signature algebra and proved Cartan, including toral rows. Its plane coordinates and coordinate dual basis are constructed, its actual compact roots and closed row half-sums are proved, and a canonical regular positive element realizes the standard positive system. For the original datum with these explicit standard choices, the actual shifted compact weight now has exactly the manuscript site coordinates, without an integrality hypothesis. The original full Cartan is now identified as the abelian centralizer of the compact plane diagonals. Its plane and unpaired coordinates, normalized dual basis, actual compact inclusion and theta-average projection are proved. Compact weights extend by zero on the additional odd-odd coordinate. Every full root has nonzero compact restriction, so the original positivity and regularity conditions apply to all full roots. The actual full-root set is now identified in every parity in the normalized original full dual basis, including the odd-odd additional pair and its zero compact restriction. The actual original full and restricted positive half-sums are now computed in every parity using the original positive element and ordered signed coordinates. The additional odd-odd full half-sum coefficient is zero. The original real compact weights are now exactly the real coordinate vectors. Their coordinate form is symmetric positive definite and agrees with the real part of the actual full invariant form on extended weights. Compact basis weights extend to the plane full basis, and the actual full positive half-sum is the extension of its compact restriction. The actual complex coroot functionals and invariant Gram identities are now derived. The original compact coordinate form is a positive scalar coordinate form outside even-even full rank two; that exceptional form has two independent positive components. Finite coordinate-chamber projections transfer to the actual form in both cases. The actual restricted-root sets and original positive chambers are now identified in compatible signed coordinates. Coordinate projections are equivalent to projections in the original compact-weight space, with full-root multiplicities retained in the half-sum; the metric comparison also holds in signed coordinates. The original shifted sites and multiplicity-weighted half-sum are expressed in one signed compact ordering. Reversal of the final type-D coordinate preserves the positive-long-root set and half-sum, and the metric comparison covers both independent rank-two components. The original lambda_a content formula is now proved in every parity and compact rank, with a common nonnegative real row translation, including the genuine half-integral case. Actual nilradical traces now give the original positive-plane noncompact shifts and prescribed Levi lowest-weight coordinates. The unitary nilradical is identified by positive adjoint eigenspaces, its trace is computed, and the common orthogonal-to-unitary translation is proved in the original compact dual basis. The original nilradical half-sum now vanishes on split Levi directions. The positive unitary split torus is constructed in the prescribed basis, determinant powers are trivial there, and the actual determinant twist preserves infinitesimal split actions. Real rotation-centralizer elements are placed in the original Levi, with zero half-trace on symmetric elements. The standard compact unitary coordinate algebra, defining rational representation, algebraic pair, faithful real-point image and determinant pair characters are constructed. The original full complex Lie action already preserves real conjugation, Hermitian invariance and half-trace vanishing. Restriction of the original selected compact coaction, its selected unitary factor and the actual spin-cover comparison remain open."
+    "note": "Supporting results address the chamber projection, the common twist and the terminal inequalities. The catalogue distinguishes them from the full group assertion.",
+    "depends_on": [],
+    "page": 38
   },
   "6.2": {
-    "coverage": "unformalized",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_6_2"
+      "classical_fpp.result_6_2",
+      "classical_fpp.section_six_proofs"
     ],
+    "note": "The choice of a permitted witness in every endpoint case is required in addition to the compact inequalities.",
     "depends_on": [
       "2.3",
       "3.2",
       "6.1"
     ],
-    "foundation_nodes": [
-      "classical_fpp.section_six_proofs"
-    ],
-    "admissions": [],
-    "note": "The exact terminal-zero formula, the unique mixed-parity positive terminal exception of content one half, and the mixed-parity zero-interface inequality, including tied endpoints, are proved. Actual orthogonal vector-tensor occurrence, the prescribed boundary directions, and bottom-layer transfer remain open."
+    "page": 39,
+    "admissions": [
+      "wong-unitary-boundary-signatures"
+    ]
   },
   "6.3": {
-    "coverage": "unformalized",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_6_3"
+      "classical_fpp.result_6_3",
+      "classical_fpp.section_six_proofs"
     ],
+    "note": "The restriction and weight calculations are supporting results. The multiplicity assertion in the manuscript is restricted to a nonempty set of real lines.",
     "depends_on": [
       "2.3",
       "6.1"
     ],
-    "foundation_nodes": [
-      "classical_fpp.section_six_proofs"
-    ],
-    "admissions": [],
-    "note": "The retained rank and dimension bounds, original residual site decomposition, dominant compact row of the stated shape, plane-degree bounds, and line-count identities are proved. Each retained second-row raw content is (k-1)/2 for its original compact coordinate k; a positive coordinate is paired with an actual first-row zero-string site of the same raw content, in every parity. The paired positions and their bounds are explicit. The actual unmatched original sites, in increasing order, have contents σ/2, σ/2+1, ..., d/2-1. Every retained content is at most d/2 and is strictly below every exterior content, including the exceptional exterior site. The retained sites are complete content blocks and include the entire content-zero block. In paired orthogonal matrix coordinates, the noncompact nilradical is identified with the strictly positive adjoint eigenspaces intersected with the noncompact eigenspace; its determinant weight vanishes on every residual Cartan diagonal, by reflection and trace invariance. The actual rational differential is the ambient bracket action. A compatible ambient orthogonal Lie equivalence constructs the noncompact-radical coordinate equivalence and identifies this trace with the original bottom-layer shift. An explicit paired basis and Cartan-compatible Lie equivalence from the signature matrix orthogonal algebra are constructed in every parity. The canonical complexification of the real signature algebra and its compact rotation grading are constructed. For the explicit cutoff grading, the actual rational bottom-layer determinant weight vanishes on the complex span of the retained compact Cartan directions. Zero grading has zero noncompact nilradical. For the actual determinant-one sign group on the real axes, the exterior character space has multiplicity one below middle degree. At middle degree, it consists of the two complementary tensors, and each Hodge eigenspace has character multiplicity one. The maximal grading eigenspace of an irreducible orthogonal module is irreducible under the actual grading centralizer, including singular gradings. Every diagonal constant on grading levels acts there by its highest-vector eigenvalue; in particular the isolated nonzero plane coordinates are fixed. When every nonzero grading level is isolated, the same eigenspace is irreducible for the actual residual orthogonal algebra on the zero coordinates. Restriction of matrix entries identifies this residual algebra with the paired orthogonal matrix algebra on the zero index subset, with inverse given by extension by zero. The residual Cartan and positive-root actions preserve the literal original highest-weight coordinates on the zero subset. A comparison theorem embeds an irreducible orthogonal Lie module into a smooth finite-dimensional representation of a compact connected group when the highest-weight characters agree, both positive-root actions vanish, and the target Cartan weight line is unique. Finite paired coordinate systems of equal cardinality with injective antisymmetric heights admit an order-preserving equivalence commuting with their opposite-coordinate involutions. Identification of the exterior spaces with the full harmonic-Schur inducing fibre, realization of the original Harish-Chandra module on the signature Cartan pair with this cutoff parabolic, and identification of the inducing representations and lowestness remain open."
+    "page": 40
   },
   "6.4": {
-    "coverage": "unformalized",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_6_4"
+      "classical_fpp.result_6_4",
+      "classical_fpp.section_six_proofs"
     ],
+    "note": "The column construction and local inequalities do not by themselves establish the identity of the selected quotient along the full ray.",
     "depends_on": [
       "2.4",
       "3.8",
@@ -954,39 +508,18 @@
       "4.9",
       "6.3"
     ],
-    "foundation_nodes": [
-      "classical_fpp.section_six_proofs"
-    ],
-    "admissions": [],
-    "note": "Actual exterior contraction and multiplication give nonzero tensors and annihilate the complementary tensor as required; independent axes prevent cancellation. Numerical local-degree bounds, strict inequalities along the entire ray, the sphere multiplier derivative, and sphere scalar regularity are proved. Harmonic-Schur projections, actual local compact restrictions, normalized intertwining operators, Hermiticity of the selected family, and ambient bottom-layer transfer remain open."
-  },
-  "6.case": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_6_case"
-    ],
-    "depends_on": [
-      "3.3",
-      "3.4",
-      "3.5",
-      "6.1",
-      "6.2",
-      "6.3",
-      "6.4",
-      "10.1"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.classical_coroot_coordinates",
-      "classical_fpp.section_six_proofs"
-    ],
-    "admissions": [],
-    "note": "The residual spectrum gives a nonempty set of moving lines once the plane endpoints are low; the fixed-string, ordinary-gap, and numerical terminal alternatives are proved. Their identification with the original infinitesimal character, the proper good-range alternative, the unitary exclusions, and the representation-theoretic assertions of Proposition 6.4 remain open."
+    "page": 42,
+    "admissions": [
+      "dm-hermitian"
+    ]
   },
   "7.1": {
-    "coverage": "unformalized",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_7_1"
+      "classical_fpp.result_7_1",
+      "classical_fpp.spin_compact_transition"
     ],
+    "note": "The compact transition and Clifford calculations are supporting results. The full assertion includes selection of the genuine constituent and the signs on the quotient.",
     "depends_on": [
       "2.4",
       "3.8",
@@ -994,18 +527,17 @@
       "3.10",
       "3.12"
     ],
-    "foundation_nodes": [
-      "classical_fpp.spin_compact_transition",
-      "classical_fpp.spin_end_algebra"
-    ],
-    "admissions": [],
-    "note": "The conditional Clifford transition computations require identification with the normalized intertwiner on the actual inducing fiber. Preserve the selected tempered datum along the whole ray, including the odd split terminal case with a zero coordinate."
+    "page": 46,
+    "admissions": [
+      "dm-hermitian"
+    ]
   },
   "7.2": {
-    "coverage": "unformalized",
+    "coverage": "partial",
     "nodes": [
       "classical_fpp.result_7_2"
     ],
+    "note": "The reduction requires all parity cases and the permitted choice of lowest type at the last coordinate.",
     "depends_on": [
       "3.2",
       "3.3",
@@ -1014,15 +546,15 @@
       "6.1",
       "7.1"
     ],
-    "foundation_nodes": [],
-    "admissions": [],
-    "note": "Treat the positive unitary chains, terminal alternatives and exceptional genuine data in the indicated order."
+    "page": 48
   },
   "7.3": {
-    "coverage": "unformalized",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_7_3"
+      "classical_fpp.result_7_3",
+      "classical_fpp.spin_first_plane_bounds"
     ],
+    "note": "The argument requires nonemptiness of the moving set and dominance in the full ambient rows in addition to the first-plane inequalities.",
     "depends_on": [
       "2.3",
       "3.1",
@@ -1030,173 +562,106 @@
       "6.1",
       "7.2"
     ],
-    "foundation_nodes": [
-      "classical_fpp.spin_first_plane_bounds"
-    ],
-    "admissions": [],
-    "note": "Identify the half-integral lowest and detecting weights on the same spin Levi with its prescribed orientation."
+    "page": 50
   },
   "7.4": {
-    "coverage": "unformalized",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_7_4"
+      "classical_fpp.result_7_4",
+      "classical_fpp.spin_genuine_norms"
     ],
+    "note": "The transition constants and the inverse identity on the lowest type have distinct roles at an equality of parameters.",
     "depends_on": [
       "3.6",
       "3.7",
       "3.9"
     ],
-    "foundation_nodes": [
-      "classical_fpp.spin_genuine_norms",
-      "classical_fpp.spin_inducing_circle"
-    ],
-    "admissions": [],
-    "note": "Existing spin norm identities supply local estimates. The compact branching list and normalization of the actual exchanges must also be identified."
+    "page": 52
   },
   "7.5": {
-    "coverage": "unformalized",
+    "coverage": "partial",
     "nodes": [
       "classical_fpp.result_7_5"
     ],
+    "note": "The assertion includes the two distinct summands on restriction and preservation of the selected summand under interchange.",
     "depends_on": [
       "7.4"
     ],
-    "foundation_nodes": [
-      "classical_fpp.gltransfer"
-    ],
-    "admissions": [],
-    "note": "Verify the two inequivalent orientations and their preservation by the normalized plane interchange at equality."
-  },
-  "7.case": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_7_case"
-    ],
-    "depends_on": [
-      "2.4",
-      "3.10",
-      "3.11",
-      "3.12",
-      "7.2",
-      "7.3",
-      "7.4",
-      "7.5"
-    ],
-    "foundation_nodes": [],
-    "admissions": [],
-    "note": "Check all sorting operators on the selected orientation, the nonzero Clifford projection and the dominant ambient first-level type."
+    "page": 54
   },
   "8.1": {
-    "coverage": "unformalized",
+    "coverage": "none",
     "nodes": [
       "classical_fpp.result_8_1"
     ],
+    "note": "The assertion includes every allowed sign. In particular both noncompact directions must be treated for the trivial character.",
     "depends_on": [
       "2.4",
       "3.6",
       "3.7",
-      "3.12",
-      "9.1"
+      "3.12"
     ],
-    "foundation_nodes": [],
-    "admissions": [],
-    "note": "Check both allowed signs, the constant on every local end, and the identification of the minimal constituent."
-  },
-  "8.case": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_8_case"
-    ],
-    "depends_on": [
-      "2.3",
-      "3.2",
-      "3.3",
-      "3.4",
-      "3.5",
-      "8.1"
-    ],
-    "foundation_nodes": [],
-    "admissions": [],
-    "note": "Check the compact character descends to the chosen form and the boundary inequalities put the witness in the ambient tensor product."
+    "page": 58,
+    "admissions": [
+      "dm-hermitian"
+    ]
   },
   "9.1": {
-    "coverage": "unformalized",
+    "coverage": "none",
     "nodes": [
       "classical_fpp.result_9_1"
     ],
+    "note": "The spherical assertion concerns the quotient. It uses the long operator, its image and the radical of the form.",
     "depends_on": [
       "3.6",
       "3.7"
     ],
-    "foundation_nodes": [],
+    "page": 63,
     "admissions": [
       "langlands-image",
-      "abptv-intertwiner-factorization"
-    ],
-    "note": "Construct the spherical quotient on the specified ray and identify the normalized long operator on its compact multiplicity spaces before applying the signature argument."
+      "abptv-intertwiner-factorization",
+      "dong-wong"
+    ]
   },
   "9.2": {
-    "coverage": "unformalized",
+    "coverage": "none",
     "nodes": [
       "classical_fpp.result_9_2"
     ],
+    "note": "The required tensor occurrence concerns the original compact group and the chosen lowest type. Passage to the connected group is a separate argument.",
     "depends_on": [
       "2.3",
       "9.1"
     ],
-    "foundation_nodes": [
-      "classical_fpp.gltransfer"
-    ],
-    "admissions": [],
-    "note": "Track the detecting compact type through induction and restriction with the relevant real or quaternionic character."
-  },
-  "9.case": {
-    "coverage": "unformalized",
-    "nodes": [
-      "classical_fpp.result_9_case"
-    ],
-    "depends_on": [
-      "2.3",
-      "3.1",
-      "9.2"
-    ],
-    "foundation_nodes": [
-      "classical_fpp.gltransfer"
-    ],
-    "admissions": [],
-    "note": "In even real dimension the detecting vector must belong to the prescribed orientation after restriction to the positive-determinant subgroup."
+    "page": 64,
+    "admissions": [
+      "kv-good-range"
+    ]
   },
   "10.1": {
-    "coverage": "unformalized",
+    "coverage": "partial",
     "nodes": [
-      "classical_fpp.result_10_1"
+      "classical_fpp.result_10_1",
+      "classical_fpp.central_descent_core"
     ],
+    "note": "The abstract descent argument requires compatibility of the induction complexes with inflation and descent of the simple inducing datum, also on weakly good walls.",
     "depends_on": [
       "2.1",
       "2.3"
     ],
-    "foundation_nodes": [
-      "classical_fpp.central_descent_core",
-      "classical_fpp.cohom"
-    ],
-    "admissions": [],
-    "note": "The abstract descent lemmas apply once central action on cohomological induction and descent of the irreducible inducing datum have been identified, including on a weakly good wall."
+    "page": 67
   },
   "10.2": {
-    "coverage": "unformalized",
+    "coverage": "none",
     "nodes": [
       "classical_fpp.result_10_2"
     ],
+    "note": "The tensor-product deduction is conditional on the simple-factor theorem and the covering assertion. A proof of Theorem 1.1 for all the factors remains necessary.",
     "depends_on": [
       "1.1",
       "2.1",
       "10.1"
     ],
-    "foundation_nodes": [
-      "classical_fpp.products",
-      "classical_fpp.first_level_core"
-    ],
-    "admissions": [],
-    "note": "Identify the factorization of the representations, of their normalized forms and of their lowest types, and tensor the excluded realization with the other factors."
+    "page": 69
   }
 }

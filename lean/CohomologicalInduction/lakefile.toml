@@ -1,0 +1,13 @@
+name = "cohomologicalInduction"
+defaultTargets = ["CohomologicalInduction"]
+packagesDir = "../.lake/packages"
+
+[[require]]
+name = "LanglandsLean"
+path = "../vendor/ABPTV"
+
+[[lean_lib]]
+name = "CohomologicalInduction"
+srcDir = ".."
+roots = ["SharedGK", "ClassicalFPP", "AlgebraicFPP"]
+globs = ["SharedGK"]

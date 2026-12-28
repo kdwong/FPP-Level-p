@@ -1,9 +1,17 @@
 site:
   title: Vogan’s fundamental parallelepiped conjecture for classical groups
-  short_title: FPP Level p
+  short_title: FPP Blueprint
 math:
   macros:
     \boxtimes: ⊠
+  delimiters:
+    inline:
+    - - $`
+      - '`$'
+    - - $
+      - $
+    - - \(
+      - \)
 lean:
   default_repository: fpp
   repositories:
@@ -21,17 +29,15 @@ lean:
     source_url_template: '{web_url}/blob/{revision}/lean/vendor/ABPTV/{path}#L{line}'
 graph:
   max_visible_nodes: 120
-  max_expand_nodes: 90
+  max_expand_nodes: 80
+  proof_plans: selected-only
 sources:
   require_source_spans: true
   library:
   - id: classical-fpp-70
-    title: Vogan’s fundamental parallelepiped conjecture for classical groups (70-page manuscript)
-    short: Manuscript
-  - id: classical-fpp-revised
-    title: Vogan’s fundamental parallelepiped conjecture for classical groups
-    short: Paper
-    path: ../../paper/FPP_Classical_Revised.pdf
+    title: Vogan’s fundamental parallelepiped conjecture for classical groups, 12 December 2026
+    short: FPP
+    path: ../../paper/FPP_Classical.pdf
   - id: vogan-unitarizability-1984
     title: Vogan, unitarizability (1984)
   - id: zuckerman-relative-tensor
@@ -314,150 +320,50 @@ sources:
     title: ClassicalFPP.LieInductionShapiro
     short: Lean proof
     path: ../../lean/ClassicalFPP/LieInductionShapiro.lean
-  - id: proof-classicalfpp-tensoractioninvariants
-    title: ClassicalFPP.TensorActionInvariants
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/TensorActionInvariants.lean
-  - id: proof-classicalfpp-actioncoinvariantdual
-    title: ClassicalFPP.ActionCoinvariantDual
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/ActionCoinvariantDual.lean
   - id: proof-classicalfpp-pairfinitedualcoinvariants
     title: ClassicalFPP.PairFiniteDualCoinvariants
     short: Lean proof
     path: ../../lean/ClassicalFPP/PairFiniteDualCoinvariants.lean
-  - id: proof-classicalfpp-topliechaincycles
-    title: ClassicalFPP.TopLieChainCycles
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/TopLieChainCycles.lean
-  - id: proof-classicalfpp-rationaltopliecycles
-    title: ClassicalFPP.RationalTopLieCycles
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/RationalTopLieCycles.lean
-  - id: proof-classicalfpp-compactcoinvariantkernel
-    title: ClassicalFPP.CompactCoinvariantKernel
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/CompactCoinvariantKernel.lean
   - id: proof-classicalfpp-compacttopliehomology
     title: ClassicalFPP.CompactTopLieHomology
     short: Lean proof
     path: ../../lean/ClassicalFPP/CompactTopLieHomology.lean
-  - id: proof-classicalfpp-rationalcoinvariantequiv
-    title: ClassicalFPP.RationalCoinvariantEquiv
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/RationalCoinvariantEquiv.lean
-  - id: proof-classicalfpp-rationalactioncoinvariants
-    title: ClassicalFPP.RationalActionCoinvariants
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/RationalActionCoinvariants.lean
-  - id: proof-classicalfpp-rationalfinitedualmap
-    title: ClassicalFPP.RationalFiniteDualMap
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/RationalFiniteDualMap.lean
-  - id: proof-classicalfpp-rationalactioncoinvariantdual
-    title: ClassicalFPP.RationalActionCoinvariantDual
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/RationalActionCoinvariantDual.lean
-  - id: proof-classicalfpp-rationalactioninvariantequiv
-    title: ClassicalFPP.RationalActionInvariantEquiv
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/RationalActionInvariantEquiv.lean
-  - id: proof-classicalfpp-rationalcoinvarianttensorhom
-    title: ClassicalFPP.RationalCoinvariantTensorHom
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/RationalCoinvariantTensorHom.lean
   - id: proof-classicalfpp-compactoppositecoinvariantdual
     title: ClassicalFPP.CompactOppositeCoinvariantDual
     short: Lean proof
     path: ../../lean/ClassicalFPP/CompactOppositeCoinvariantDual.lean
-  - id: proof-classicalfpp-cartannoncompactcoaction
-    title: ClassicalFPP.CartanNoncompactCoaction
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/CartanNoncompactCoaction.lean
-  - id: proof-classicalfpp-compactradicalkillingduality
-    title: ClassicalFPP.CompactRadicalKillingDuality
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/CompactRadicalKillingDuality.lean
   - id: proof-classicalfpp-noncompactradicalcoaction
     title: ClassicalFPP.NoncompactRadicalCoaction
     short: Lean proof
     path: ../../lean/ClassicalFPP/NoncompactRadicalCoaction.lean
-  - id: proof-classicalfpp-rationaldeterminanttensor
-    title: ClassicalFPP.RationalDeterminantTensor
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/RationalDeterminantTensor.lean
   - id: proof-classicalfpp-parabolicdeterminantcancellation
     title: ClassicalFPP.ParabolicDeterminantCancellation
     short: Lean proof
     path: ../../lean/ClassicalFPP/ParabolicDeterminantCancellation.lean
-  - id: proof-classicalfpp-complexifiedhermitianform
-    title: ClassicalFPP.ComplexifiedHermitianForm
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/ComplexifiedHermitianForm.lean
   - id: proof-classicalfpp-cartanhermitianform
     title: ClassicalFPP.CartanHermitianForm
     short: Lean proof
     path: ../../lean/ClassicalFPP/CartanHermitianForm.lean
-  - id: proof-classicalfpp-hermitianlinetensor
-    title: ClassicalFPP.HermitianLineTensor
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/HermitianLineTensor.lean
-  - id: proof-classicalfpp-hermitiandeterminant
-    title: ClassicalFPP.HermitianDeterminant
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/HermitianDeterminant.lean
   - id: proof-classicalfpp-compactoppositedeterminanthermitian
     title: ClassicalFPP.CompactOppositeDeterminantHermitian
     short: Lean proof
     path: ../../lean/ClassicalFPP/CompactOppositeDeterminantHermitian.lean
-  - id: proof-classicalfpp-conjugateexteriorpower
-    title: ClassicalFPP.ConjugateExteriorPower
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/ConjugateExteriorPower.lean
-  - id: proof-classicalfpp-complementarypairquotient
-    title: ClassicalFPP.ComplementaryPairQuotient
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/ComplementaryPairQuotient.lean
   - id: proof-classicalfpp-compactleviquotientsplit
     title: ClassicalFPP.CompactLeviQuotientSplit
     short: Lean proof
     path: ../../lean/ClassicalFPP/CompactLeviQuotientSplit.lean
-  - id: proof-classicalfpp-exteriordirectsumdeterminant
-    title: ClassicalFPP.ExteriorDirectSumDeterminant
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/ExteriorDirectSumDeterminant.lean
-  - id: proof-classicalfpp-conjugatedeterminantvolume
-    title: ClassicalFPP.ConjugateDeterminantVolume
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/ConjugateDeterminantVolume.lean
   - id: proof-classicalfpp-compactrelativedualityterm
     title: ClassicalFPP.CompactRelativeDualityTerm
     short: Lean proof
     path: ../../lean/ClassicalFPP/CompactRelativeDualityTerm.lean
-  - id: proof-classicalfpp-exteriorproductsign
-    title: ClassicalFPP.ExteriorProductSign
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/ExteriorProductSign.lean
   - id: proof-classicalfpp-compactlevioppositevolume
     title: ClassicalFPP.CompactLeviOppositeVolume
     short: Lean proof
     path: ../../lean/ClassicalFPP/CompactLeviOppositeVolume.lean
-  - id: proof-classicalfpp-complementaryhomology
-    title: ClassicalFPP.ComplementaryHomology
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/ComplementaryHomology.lean
   - id: proof-classicalfpp-compactrelativehomologyduality
     title: ClassicalFPP.CompactRelativeHomologyDuality
     short: Lean proof
     path: ../../lean/ClassicalFPP/CompactRelativeHomologyDuality.lean
-  - id: proof-classicalfpp-homologyexactcomparison
-    title: ClassicalFPP.HomologyExactComparison
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/HomologyExactComparison.lean
-  - id: proof-classicalfpp-pairhermitianfunctorevaluation
-    title: ClassicalFPP.PairHermitianFunctorEvaluation
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/PairHermitianFunctorEvaluation.lean
   - id: proof-classicalfpp-pairhermitianhomologyevaluation
     title: ClassicalFPP.PairHermitianHomologyEvaluation
     short: Lean proof
@@ -802,10 +708,6 @@ sources:
     title: ClassicalFPP.DerivedHermitianEvaluation
     short: Lean proof
     path: ../../lean/ClassicalFPP/DerivedHermitianEvaluation.lean
-  - id: proof-classicalfpp-externalbottomlayeridentity
-    title: ClassicalFPP.ExternalBottomLayerIdentity
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/ExternalBottomLayerIdentity.lean
   - id: proof-classicalfpp-compactlevivolumenormalization
     title: ClassicalFPP.CompactLeviVolumeNormalization
     short: Lean proof
@@ -822,10 +724,6 @@ sources:
     title: ClassicalFPP.CompactBottomLayerDeterminantCancellation
     short: Lean proof
     path: ../../lean/ClassicalFPP/CompactBottomLayerDeterminantCancellation.lean
-  - id: proof-classicalfpp-rationallinetwisttensor
-    title: ClassicalFPP.RationalLineTwistTensor
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/RationalLineTwistTensor.lean
   - id: proof-classicalfpp-compactbottomlayerlevimultiplicity
     title: ClassicalFPP.CompactBottomLayerLeviMultiplicity
     short: Lean proof
@@ -834,10 +732,6 @@ sources:
     title: ClassicalFPP.CompactOppositeTopHomology
     short: Lean proof
     path: ../../lean/ClassicalFPP/CompactOppositeTopHomology.lean
-  - id: proof-classicalfpp-compactabsolutechaincomplex
-    title: ClassicalFPP.CompactAbsoluteChainComplex
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/CompactAbsoluteChainComplex.lean
   - id: proof-classicalfpp-compactoppositenilradicalhomology
     title: ClassicalFPP.CompactOppositeNilradicalHomology
     short: Lean proof
@@ -846,10 +740,6 @@ sources:
     title: ClassicalFPP.CompactOppositeNilradicalChains
     short: Lean proof
     path: ../../lean/ClassicalFPP/CompactOppositeNilradicalChains.lean
-  - id: proof-classicalfpp-lietracederivation
-    title: ClassicalFPP.LieTraceDerivation
-    short: Lean proof
-    path: ../../lean/ClassicalFPP/LieTraceDerivation.lean
   - id: proof-classicalfpp-compactoppositenilradicalcoaction
     title: ClassicalFPP.CompactOppositeNilradicalCoaction
     short: Lean proof
@@ -1398,26 +1288,20 @@ sources:
     title: ClassicalFPP.RightCohomologicalAdjoint
     short: Lean proof
     path: ../../lean/ClassicalFPP/RightCohomologicalAdjoint.lean
+  - id: source-admissible-schur
+    title: AlgebraicFPP.HCAdmissibleSchur
+    short: Lean proof
+    path: ../../lean/AlgebraicFPP/HCAdmissibleSchur.lean
+  - id: source-harish-chandra-radical
+    title: AlgebraicFPP.Symplectic.Scalar
+    short: Lean proof
+    path: ../../lean/AlgebraicFPP/Symplectic/Scalar.lean
+  - id: source-invariant-form-uniqueness
+    title: AlgebraicFPP.Symplectic.Scalar
+    short: Lean proof
+    path: ../../lean/AlgebraicFPP/Symplectic/Scalar.lean
 topics:
-- id: ClassicalFPP.Foundations
-  title: Supporting results and cohomological induction
-- id: ClassicalFPP.Section01
-  title: Introduction
-- id: ClassicalFPP.Section02
-  title: Preliminaries
-- id: ClassicalFPP.Section03
-  title: The common framework
-- id: ClassicalFPP.Section04
-  title: The split symplectic group
-- id: ClassicalFPP.Section05
-  title: The quaternionic symplectic group
-- id: ClassicalFPP.Section06
-  title: Real orthogonal groups
-- id: ClassicalFPP.Section07
-  title: Genuine spin representations
-- id: ClassicalFPP.Section08
-  title: Quaternionic orthogonal groups
-- id: ClassicalFPP.Section09
-  title: The remaining real forms of type A
-- id: ClassicalFPP.Section10
-  title: Central coverings and the main theorem
+- id: RepresentationTheory.ClassicalFPP
+  title: Vogan’s fundamental parallelepiped conjecture for classical groups
+- id: RepresentationTheory.CohomologicalInduction
+  title: Knapp–Vogan cohomological induction

@@ -1,0 +1,18 @@
+# Hermitian forms and signatures
+
+- [The Hermitian form on compact multiplicities](kv_multiplicity.md)
+- [Both inertia indices under preservation of forms](signature_form_transfer.md)
+- [Compact relative homology–cohomology duality](compact_hard_duality_terms.md)
+- [Complementary exterior contraction on rational coinvariants](rational_exterior_duality.md)
+- [Determinant-twisted duality of complementary exterior powers](complementary_exterior_duality.md)
+- [Exact Hermitian duality for algebraic pair complexes](hermitian_dual_complexes.md)
+- [Hermitian adjointness after the determinant twist](determinant_hermitian_adjoint.md)
+- [Hermitian form on opposite parabolic induction](opposite_enveloping_hermitian.md)
+- [Nondegenerate orthogonal summands and real rescaling](orthogonal_hermitian_restriction.md)
+- [Opposite parameters and the common compact Haar form](parameter_haar_duality.md)
+- [Positivity from the signature on each orthogonal summand](hermitian_signature_positivity.md)
+- [Rational Hermitian duality for opposite induction](rational_hermitian_counit.md)
+- [Tensor–Hom adjunction for finite-dimensional algebraic pair modules](finite_pair_tensor_duality.md)
+- [The normalized parabolic comparison and the Levi Hermitian form](normalized_hermitian_factorization.md)
+- [The rational Hermitian dual of an algebraic pair module](rational_hermitian_dual.md)
+- [Uniqueness of invariant Hermitian forms](invariant_form_uniqueness.md)
