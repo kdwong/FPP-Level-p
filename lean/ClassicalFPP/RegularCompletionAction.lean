@@ -42,7 +42,7 @@ variable {C ι g : Type u} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
-  {P : PairCoordinates C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  {P : GKCoordinates C g} [P.Presentation] (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hC : AlgebraicPointsSeparate C)
 
 local notation "ℋ" => algebra D hD hfin P hP
@@ -53,7 +53,7 @@ local notation "E" => CompactHecke.regularDensityEquiv D hD hfin i₀ h₀
 
 
 /-- The enveloping algebra acts on full regular completion by right multipliers. -/
-noncomputable def regularCompletionEnvelopingAction (X : GKModule.{u} P) :
+noncomputable def regularCompletionEnvelopingAction (X : Representations.{u} P) :
     UniversalEnvelopingAlgebra ℂ g →ₙₐ[ℂ]
       Module.End ℂ (RegularCompletion D hD hfin hP X) :=
   BalancedTensor.homAction (rightEnvelopingQuotientLinear D hD hfin P hP)
@@ -61,13 +61,13 @@ noncomputable def regularCompletionEnvelopingAction (X : GKModule.{u} P) :
     (fun a v b ↦ (rightEnvelopingQuotient_left D hD hfin P hP v a b).symm)
     (fun v w b ↦ (rightEnvelopingQuotient_mul D hD hfin P hP v w b).symm)
 
-theorem regularCompletionEnvelopingAction_apply (X : GKModule.{u} P)
+theorem regularCompletionEnvelopingAction_apply (X : Representations.{u} P)
     (v : UniversalEnvelopingAlgebra ℂ g) (F : RegularCompletion D hD hfin hP X) (h : ℋ) :
     (regularCompletionEnvelopingAction D hD hfin hP X v F).val h =
       F.val (rightEnvelopingQuotient D hD hfin P hP v h) := rfl
 
 /-- The regular embedding intertwines the ordinary and completed enveloping actions. -/
-theorem regularCompletionEnvelopingAction_regularMap (X : GKModule.{u} P)
+theorem regularCompletionEnvelopingAction_regularMap (X : Representations.{u} P)
     (v : UniversalEnvelopingAlgebra ℂ g) (x : X.V) :
     regularCompletionEnvelopingAction D hD hfin hP X v
         (BalancedTensor.regularMap (action D hD hfin hP X) x) =
@@ -79,10 +79,10 @@ theorem regularCompletionEnvelopingAction_regularMap (X : GKModule.{u} P)
   exact rightEnvelopingQuotient_action D hD hfin hP X v h x
 
 
-variable (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] (X : GKModule.{u} P)
+variable (T : Representations.{u} P) [FiniteDimensional ℂ T.V] (X : Representations.{u} P)
 
 local notation "Y" => CategoryTheory.Functor.obj
-  (GKModule.tensorRight (GKModule.finiteDualModule hC T) hC) X
+  (Representations.tensorRight (Representations.finiteDualModule hC T) hC) X
 local notation "dX" => regularCompletionCoordinateHomEquiv D hD hfin i₀ h₀ hP hC X
 local notation "dY" => regularCompletionCoordinateHomEquiv D hD hfin i₀ h₀ hP hC (Y)
 local notation "Θ" => regularCompletionTensorDualEquiv D hD hfin i₀ h₀ hP hC T X
@@ -108,7 +108,7 @@ theorem regularCompletionTensorDualEquiv_symm_finiteEvaluation
         ((Θ).symm (F ⊗ₜ[ℂ] φ)).val h = ((Θ).symm (G ⊗ₜ[ℂ] φ)).val h := by
   let _ := cr
   let _ := X.coaction
-  let _ := GKModule.coaction (Y)
+  let _ := Representations.coaction (Y)
   let _ := T.coaction
   classical
   have hunit : ∃ t : Finset ι, ∀ r : Finset ι, t ⊆ r →
@@ -146,7 +146,7 @@ theorem regularCompletionTensorDualEquiv_symm_finiteEvaluation
       (h_eval ((Θ).symm (G ⊗ₜ[ℂ] φ))).symm)
 
 
-set_option maxHeartbeats 300000 in
+set_option maxHeartbeats 800000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The inverse completion comparison intertwines the diagonal ambient
 Lie algebra action on elementary tensors. -/
@@ -155,20 +155,20 @@ theorem regularCompletionTensorDualEquiv_symm_lie_tmul
     (Θ).symm
         (regularCompletionEnvelopingAction D hD hfin hP X
             (UniversalEnvelopingAlgebra.ι ℂ x) F ⊗ₜ[ℂ] φ +
-          F ⊗ₜ[ℂ] (GKModule.finiteDualModule hC T).action x φ) =
+          F ⊗ₜ[ℂ] (show Module.Dual ℂ T.V from (Representations.finiteDualModule hC T).action x φ)) =
       regularCompletionEnvelopingAction D hD hfin hP (Y)
         (UniversalEnvelopingAlgebra.ι ℂ x) ((Θ).symm (F ⊗ₜ[ℂ] φ)) := by
   classical
   let v := UniversalEnvelopingAlgebra.ι ℂ x
   let opX := regularCompletionEnvelopingAction D hD hfin hP X v
   let opY := regularCompletionEnvelopingAction D hD hfin hP (Y) v
-  let φx := (GKModule.finiteDualModule hC T).action x φ
+  let φx := (show Module.Dual ℂ T.V from (Representations.finiteDualModule hC T).action x φ)
   apply Subtype.ext
   apply LinearMap.ext
   intro h
-  let Pfun : RegularCompletion D hD hfin hP X → GKModule.V (Y) :=
+  let Pfun : RegularCompletion D hD hfin hP X → Langlands.HarishChandra.GK.V (Y) :=
     fun A ↦ ((Θ).symm (opX A ⊗ₜ[ℂ] φ + A ⊗ₜ[ℂ] φx)).val h
-  let Qfun : RegularCompletion D hD hfin hP X → GKModule.V (Y) :=
+  let Qfun : RegularCompletion D hD hfin hP X → Langlands.HarishChandra.GK.V (Y) :=
     fun A ↦ (opY ((Θ).symm (A ⊗ₜ[ℂ] φ))).val h
   have e₁ := regularCompletionTensorDualEquiv_symm_finiteEvaluation
     D hD hfin i₀ h₀ hP hC T X φ h
@@ -194,7 +194,7 @@ theorem regularCompletionTensorDualEquiv_symm_lie_tmul
       ((Θ).symm.map_add (opX A ⊗ₜ[ℂ] φ) (A ⊗ₜ[ℂ] φx))
     have hb := congrArg (fun Z : RegularCompletion D hD hfin hP (Y) ↦ Z.val h)
       ((Θ).symm.map_add (opX B ⊗ₜ[ℂ] φ) (B ⊗ₜ[ℂ] φx))
-    exact ha.trans ((congrArg₂ (fun a b : GKModule.V (Y) ↦ a + b) h₁ h₂).trans hb.symm)
+    exact ha.trans ((congrArg₂ (fun a b : Langlands.HarishChandra.GK.V (Y) ↦ a + b) h₁ h₂).trans hb.symm)
   have hq : ∃ S : Finset ℋ, ∀ A B : RegularCompletion D hD hfin hP X, (∀ k ∈ S, A.val k = B.val k) → Qfun A = Qfun B := by
     refine ⟨S₃, fun A B hAB ↦ ?_⟩
     exact (regularCompletionEnvelopingAction_apply D hD hfin hP (Y) v
@@ -210,15 +210,15 @@ theorem regularCompletionTensorDualEquiv_symm_lie_tmul
         (congrArg (fun M : Module.End ℂ X.V ↦ (regX) (M z))
           (UniversalEnvelopingAlgebra.lift_ι_apply ℂ X.action x))
     have hy₀ : opY ((regY) (z ⊗ₜ[ℂ] φ)) =
-        (regY) ((GKModule.action (Y)) x (z ⊗ₜ[ℂ] φ)) :=
+        (regY) ((Representations.action (Y)) x (z ⊗ₜ[ℂ] φ)) :=
       (regularCompletionEnvelopingAction_regularMap D hD hfin hP (Y) v
         (z ⊗ₜ[ℂ] φ)).trans
-        (congrArg (fun M : Module.End ℂ (GKModule.V (Y)) ↦ (regY) (M (z ⊗ₜ[ℂ] φ)))
-          (UniversalEnvelopingAlgebra.lift_ι_apply ℂ (GKModule.action (Y)) x))
+        (congrArg (fun M : Module.End ℂ (Langlands.HarishChandra.GK.V (Y)) ↦ (regY) (M (z ⊗ₜ[ℂ] φ)))
+          (UniversalEnvelopingAlgebra.lift_ι_apply ℂ (Representations.action (Y)) x))
     have hy : opY ((regY) (z ⊗ₜ[ℂ] φ)) =
         (regY) (X.action x z ⊗ₜ[ℂ] φ + z ⊗ₜ[ℂ] φx) :=
       hy₀.trans (congrArg (regY)
-        (GKModule.tensorProduct_action_tmul X (GKModule.finiteDualModule hC T) hC x z φ))
+        (Representations.tensorProduct_action_tmul X (Representations.finiteDualModule hC T) hC x z φ))
     have h₁ : (Θ).symm (opX ((regX) z) ⊗ₜ[ℂ] φ) =
         (regY) (X.action x z ⊗ₜ[ℂ] φ) :=
       (congrArg (fun A : RegularCompletion D hD hfin hP X ↦ (Θ).symm (A ⊗ₜ[ℂ] φ)) hx).trans
@@ -236,11 +236,24 @@ theorem regularCompletionTensorDualEquiv_symm_lie_tmul
     (compactInclusion_rightUnit (P := P) D hD hfin hP) Pfun Qfun hp hq hvec
   exact congrFun heq F
 
-
+private theorem mapDiagonal {U V M : Type*} [AddCommGroup U] [Module ℂ U]
+    [AddCommGroup V] [Module ℂ V] [AddCommGroup M] [Module ℂ M]
+    (e : U ⊗[ℂ] V ≃ₗ[ℂ] M) (A : Module.End ℂ U) (B : Module.End ℂ V)
+    (C : Module.End ℂ M)
+    (h : ∀ u v, e (A u ⊗ₜ[ℂ] v + u ⊗ₜ[ℂ] B v) = C (e (u ⊗ₜ[ℂ] v)))
+    (z : U ⊗[ℂ] V) :
+    e (((TensorProduct.map A LinearMap.id + TensorProduct.map LinearMap.id B) :
+      Module.End ℂ (U ⊗[ℂ] V)) z) = C (e z) := by
+  induction z using TensorProduct.induction_on with
+  | zero => simp only [map_zero]
+  | add z w hz hw => simp only [map_add, hz, hw]
+  | tmul u v =>
+    rw [LinearMap.add_apply, TensorProduct.map_tmul, TensorProduct.map_tmul]
+    exact h u v
 
 local notation "W" => (RegularCompletion D hD hfin hP X) ⊗[ℂ] Module.Dual ℂ T.V
 
-set_option maxHeartbeats 180000 in
+set_option maxHeartbeats 425000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The inverse tensor comparison intertwines the full diagonal Lie action. -/
 theorem regularCompletionTensorDualEquiv_symm_lie (x : g) (z : W) :
@@ -248,26 +261,16 @@ theorem regularCompletionTensorDualEquiv_symm_lie (x : g) (z : W) :
         (((TensorProduct.map
               (regularCompletionEnvelopingAction D hD hfin hP X
                 (UniversalEnvelopingAlgebra.ι ℂ x)) LinearMap.id +
-            TensorProduct.map LinearMap.id ((GKModule.finiteDualModule hC T).action x)) :
+            TensorProduct.map LinearMap.id (show Module.End ℂ (Module.Dual ℂ T.V) from
+              (Representations.finiteDualModule hC T).action x)) :
             Module.End ℂ W) z) =
       regularCompletionEnvelopingAction D hD hfin hP (Y)
-        (UniversalEnvelopingAlgebra.ι ℂ x) ((Θ).symm z) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | add z w hz hw => simp only [map_add, hz, hw]
-  | tmul F φ =>
-    have hm :
-        (((TensorProduct.map
-              (regularCompletionEnvelopingAction D hD hfin hP X
-                (UniversalEnvelopingAlgebra.ι ℂ x)) LinearMap.id +
-            TensorProduct.map LinearMap.id ((GKModule.finiteDualModule hC T).action x)) :
-            Module.End ℂ W) (F ⊗ₜ[ℂ] φ)) =
-        regularCompletionEnvelopingAction D hD hfin hP X
-            (UniversalEnvelopingAlgebra.ι ℂ x) F ⊗ₜ[ℂ] φ +
-          F ⊗ₜ[ℂ] (GKModule.finiteDualModule hC T).action x φ := by
-      simp only [LinearMap.add_apply, TensorProduct.map_tmul, LinearMap.id_apply]
-    exact (congrArg (Θ).symm hm).trans
-      (regularCompletionTensorDualEquiv_symm_lie_tmul D hD hfin i₀ h₀ hP hC T X x F φ)
-
+        (UniversalEnvelopingAlgebra.ι ℂ x) ((Θ).symm z) :=
+  mapDiagonal (U := RegularCompletion D hD hfin hP X) (V := Module.Dual ℂ T.V)
+    (Θ).symm
+    (regularCompletionEnvelopingAction D hD hfin hP X (UniversalEnvelopingAlgebra.ι ℂ x))
+    ((Representations.finiteDualModule hC T).action x)
+    (regularCompletionEnvelopingAction D hD hfin hP (Y) (UniversalEnvelopingAlgebra.ι ℂ x))
+    (regularCompletionTensorDualEquiv_symm_lie_tmul D hD hfin i₀ h₀ hP hC T X x) z
 
 end ClassicalFPP.PairHecke

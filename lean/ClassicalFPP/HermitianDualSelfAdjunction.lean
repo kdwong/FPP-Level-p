@@ -6,19 +6,19 @@ noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule
 open scoped ComplexConjugate
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : GKCoordinates B g} [P.Presentation] (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "D" => restrictedHermitianDualFunctor γ hB hP
 local notation "ev" => fun X ↦ restrictedHermitianEvaluation X γ hB hP
 local notation "tr" => restrictedHermitianTranspose γ hB hP
 
-theorem restrictedHermitianTranspose_precompose {X X' Y : GKModule.{u} P}
+theorem restrictedHermitianTranspose_precompose {X X' Y : Representations.{u} P}
     (i : X' ⟶ X) (f : X ⟶ (D).obj (Opposite.op Y)) :
     tr (i ≫ f) = tr f ≫ (D).map i.op := by
   apply hom_ext
@@ -56,11 +56,11 @@ def restrictedHermitianDualAdjunction : (D).rightOp ⊣ D :=
         exact restrictedHermitianTranspose_precompose γ hB hP i.unop f.unop }
 
 theorem restrictedHermitianDualAdjunction_homEquiv_symm_unop
-    (X Y : GKModule.{u} P) (f : X ⟶ (D).obj (Opposite.op Y)) :
+    (X Y : Representations.{u} P) (f : X ⟶ (D).obj (Opposite.op Y)) :
     (((restrictedHermitianDualAdjunction γ hB hP).homEquiv X (Opposite.op Y)).symm f).unop =
       tr f := by
   unfold restrictedHermitianDualAdjunction
   rw [Adjunction.mkOfHomEquiv_homEquiv]
   rfl
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

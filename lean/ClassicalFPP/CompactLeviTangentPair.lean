@@ -54,7 +54,7 @@ private def compactLeviTangentSubcomodule (hC : AlgebraicPointsSeparate Coord)
 
 /-- The compact Levi Lie algebra with its own compact group. -/
 def compactLeviTangentPair (hC : AlgebraicPointsSeparate Coord)
-    (hB : AlgebraicPointsSeparate B) : PairCoordinates B (Q.compactLeviTangent hC) where
+    (hB : AlgebraicPointsSeparate B) : GKCoordinates B (Q.compactLeviTangent hC) where
   inclusion := (Q.compactLieAtLeviGroup hC).inclusion.rangeRestrict
   adjoint :=
     let _ := (Q.compactLieAtLeviGroup hC).adjoint
@@ -93,5 +93,11 @@ theorem compactLieAtLeviGroup_adjoint_differential (hC : AlgebraicPointsSeparate
   have he := Q.ambient_adjoint_differential D (j x)
   have hz := DFunLike.congr_fun (Q.compactLieAtLeviGroup_inclusion hC) D
   exact h.trans (he.trans (congrArg (fun z ↦ ⁅z, j x⁆) hz.symm))
+
+instance compactLeviTangentPresentation (hC : AlgebraicPointsSeparate Coord)
+    (hB : AlgebraicPointsSeparate B) [R : (Q.compactLieAtLeviGroup hC).Presentation] :
+    (Q.compactLeviTangentPair hC hB).Presentation :=
+  R.subalgebra _ (Q.compactLeviTangentPair_inclusion hC hB)
+    (Q.compactLeviTangentPair_adjoint hC hB)
 
 end ClassicalFPP.ProperThetaStableParabolic

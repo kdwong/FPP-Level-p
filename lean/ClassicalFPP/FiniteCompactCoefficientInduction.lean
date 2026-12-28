@@ -9,14 +9,14 @@ open CategoryTheory ClassicalFPP.RationalComodule TauCeti.Comodule
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {A g : Type u} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g}
+  {P : GKCoordinates A g} [P.Presentation]
 
-local notation "Simp" => fun (T : GKModule P) ↦
+local notation "Simp" => fun (T : Representations P) ↦
   let _ := T.coaction
   ∀ S : TauCeti.Subcomodule ℂ A T.V, S = ⊥ ∨ S = ⊤
 
@@ -26,16 +26,16 @@ simple subquotient decomposition and the inclusion of each constituent
 in the original module. -/
 theorem finite_compact_coefficient_induction
     (hfull : Function.Surjective P.inclusion) (hred : IsLinearlyReductive.{u} A)
-    (X : GKModule.{u} P) (M : GKModule.{u} P → Prop)
-    (hzero : ∀ T : GKModule.{u} P, Subsingleton T.V → M T)
-    (hsimple : ∀ (T : GKModule.{u} P) [FiniteDimensional ℂ T.V],
+    (X : Representations.{u} P) (M : Representations.{u} P → Prop)
+    (hzero : ∀ T : Representations.{u} P, Subsingleton T.V → M T)
+    (hsimple : ∀ (T : Representations.{u} P) [FiniteDimensional ℂ T.V],
       Nontrivial T.V → Simp T → ∀ (i : T ⟶ X), Function.Injective (linearMap i) → M T)
-    (hext : ∀ (T : GKModule.{u} P) (S : T.StableSubmodule),
-      M S.asGKModule → M S.quotientGKModule → M T)
-    (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+    (hext : ∀ (T : Representations.{u} P) (S : T.StableSubmodule),
+      M S.asGK → M S.quotientGK → M T)
+    (T : Representations.{u} P) [FiniteDimensional ℂ T.V]
     (i : T ⟶ X) (hi : Function.Injective (linearMap i)) : M T := by
   classical
-  have aux : ∀ (m : ℕ) (V : GKModule.{u} P) [FiniteDimensional ℂ V.V],
+  have aux : ∀ (m : ℕ) (V : Representations.{u} P) [FiniteDimensional ℂ V.V],
       Module.finrank ℂ V.V = m → ∀ (f : V ⟶ X), Function.Injective (linearMap f) → M V := by
     intro m
     induction m using Nat.strong_induction_on with
@@ -49,8 +49,8 @@ theorem finite_compact_coefficient_induction
           push Not at hs
           obtain ⟨S, hS₀, hS₁⟩ := hs
           let W := stableSubmoduleOfFullCompact hfull S
-          let L := W.asGKModule
-          let R := W.quotientGKModule
+          let L := W.asGK
+          let R := W.quotientGK
           let j : L ⟶ V := ofMap W.inclusion W.inclusion_intertwines
           let _ := R.coaction
           let q : Hom ℂ A V.V R.V := toComoduleHom W.projection_intertwines
@@ -82,4 +82,4 @@ theorem finite_compact_coefficient_induction
       · exact hzero V (not_nontrivial_iff_subsingleton.mp hnt)
   exact aux _ T rfl i hi
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

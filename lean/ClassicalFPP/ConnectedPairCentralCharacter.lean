@@ -8,14 +8,14 @@ noncomputable section
 
 open Cardinal ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  [FiniteDimensional ℂ g] {P : PairCoordinates B g} (T : GKModule.{u} P)
+  [FiniteDimensional ℂ g] {P : GKCoordinates B g} [P.Presentation] (T : Representations.{u} P)
   [FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ B)]
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ g
@@ -71,7 +71,7 @@ theorem exists_centralCharacter_of_connected
     exact G.map_smul z.val w
   exact centralEnd_scalar_of_countableRank hV ⟨f, hf⟩
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations
 
 namespace ClassicalFPP.BottomLayerCartan
 
@@ -81,14 +81,14 @@ open scoped TensorProduct
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 include C in
 /-- An irreducible module for the compact-connected Levi pair has an
 infinitesimal character. -/
 theorem exists_infinitesimalCharacter_of_leviIrreducible
-    (L : GKModule.{u} Q.leviPair) (hL : L.IsIrreducible) :
+    (L : Representations.{u} Q.leviPair) (hL : L.IsIrreducible) :
     ∃ χ : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ Q.l) →ₐ[ℂ] ℂ,
       HasInfinitesimalCharacter L.action χ := by
   let _ : FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ B) :=

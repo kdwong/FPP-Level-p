@@ -4,7 +4,7 @@ import ClassicalFPP.RelativePairCoinvariantHomology
 noncomputable section
 
 open CategoryTheory Opposite WithConv TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.RationalInduction
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.RationalInduction
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -16,7 +16,7 @@ universe u
 variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
@@ -58,7 +58,7 @@ private def compactOppositeLeviTangentSubcomodule :
     (fun p _ hx ↦ Q.compactOppositeLeviTangent_atPoint_mem hC hB p hx)
 
 /-- The compact Levi tangent algebra with its rational compact group action. -/
-def compactOppositeLeviTangentPair : PairCoordinates B (H) where
+def compactOppositeLeviTangentPair : GKCoordinates B (H) where
   inclusion := (O).inclusion.rangeRestrict
   adjoint :=
     letI := (O).adjoint
@@ -93,6 +93,11 @@ theorem compactOppositeParabolicPair_adjoint_differential
   have hz := DFunLike.congr_fun (Q.compactOppositeParabolicPair_inclusion hC hB) D
   exact h.trans (he.trans (congrArg (fun z ↦ ⁅z, j x⁆) hz.symm))
 
+instance compactOppositeLeviPresentation : (HPair).Presentation :=
+  (inferInstance : (O).Presentation).subalgebra _
+    (Q.compactOppositeLeviTangentPair_inclusion hC hB)
+    (Q.compactOppositeLeviTangentPair_adjoint hC hB)
+
 variable [DecidableEq ι] [DecidableEq κ]
   (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
@@ -101,7 +106,7 @@ variable [DecidableEq ι] [DecidableEq κ]
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
-  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
 
 local notation "eM" => PairHecke.enoughProjectives S hS hSfin (Q.compactLieAtLeviGroup_preservesBracket hC)
@@ -116,9 +121,9 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The actual compact bottom-layer multiplicity is compact relative homology
 on the compact opposite parabolic, with its normalized tensor coefficient. -/
 def compactBottomLayer_compactHomIsoRelativeHomology
-    (Z : GKModule.{u} Q.leviPair) (n : ℕ) :
+    (Z : Representations.{u} Q.leviPair) (n : ℕ) :
     letI := eM; letI := eO
-    ModuleCat.of ℂ (T ⟶ ((DB) n).obj (Q.oppositeInducedCompactSubmodule hC Z).asGKModule) ≅
+    ModuleCat.of ℂ (T ⟶ ((DB) n).obj (Q.oppositeInducedCompactSubmodule hC Z).asGK) ≅
       (LieCochain.compactPairRelativeChainComplex (H) (O) (HPair) (hO)
         (Q.compactOppositeLeviTangentPair_adjoint hC hB) hB
         (Q.compactOppositeMultiplicityCoefficient hC hB T Z)).homology n := by

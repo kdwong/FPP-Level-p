@@ -15,8 +15,8 @@ variable {C ι g : Type*} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  {P : PairCoordinates C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-  (X : GKModule P)
+  {P : GKCoordinates C g} [P.Presentation] (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (X : Representations P)
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ g
 local notation "ℛ" => (CompactHecke.algebra D : Type _)
@@ -60,7 +60,7 @@ theorem action_rightTensorQuotient (u : U) (f : ℛ) :
       CompactHecke.comoduleAction X.V (f : C⋆) * env u :=
   Raw.action_rightTensorQuotient D hD hfin hP X.action X.coaction ax u f
 
-theorem action_intertwines {Y : GKModule P} (F : X.V →ₗ[ℂ] Y.V) (hF : X.Intertwines Y F)
+theorem action_intertwines {Y : Representations P} (F : X.V →ₗ[ℂ] Y.V) (hF : X.Intertwines Y F)
     (k : algebra D hD hfin P hP) (v : X.V) :
     F (action D hD hfin hP X k v) = action D hD hfin hP Y k (F v) :=
   Raw.action_intertwines D hD hfin hP X.action X.coaction ax (τ := Y.action) (cW := Y.coaction)

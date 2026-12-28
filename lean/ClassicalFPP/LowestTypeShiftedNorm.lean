@@ -29,7 +29,7 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P}
   (C : BottomLayerCartan D Q)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
@@ -80,7 +80,7 @@ private theorem levi_ad_eigenspaces_real_span (T : D.h) (Y : P.kReal)
 /-- On each projected full coroot, two compact Levi highest weights
 in an irreducible module differ by a half integer. -/
 theorem exists_halfInteger_projectedCoroot_difference
-    (Z : GKModule.{u} Q.leviPair) (hZ : Z.IsIrreducible)
+    (Z : Representations.{u} Q.leviPair) (hZ : Z.IsIrreducible)
     (τ σ : LeviCompactType B) (ξ η : C.Weight)
     (hξ : C.IsLeviHighestWeight τ ξ) (hη : C.IsLeviHighestWeight σ η)
     (hτ : τ.Occurs Z.coaction) (hσ : σ.Occurs Z.coaction) (β : Q.C.h.root) :
@@ -111,7 +111,7 @@ theorem exists_halfInteger_projectedCoroot_difference
 /-- Two compact Levi weights occurring in the same irreducible module
 have a real difference on the imaginary compact Cartan. -/
 theorem isRealWeight_sub_of_occurring_leviHighestWeights
-    (Z : GKModule.{u} Q.leviPair) (hZ : Z.IsIrreducible)
+    (Z : Representations.{u} Q.leviPair) (hZ : Z.IsIrreducible)
     (τ σ : LeviCompactType B) (ξ η : C.Weight)
     (hξ : C.IsLeviHighestWeight τ ξ) (hη : C.IsLeviHighestWeight σ η)
     (hτ : τ.Occurs Z.coaction) (hσ : σ.Occurs Z.coaction) :
@@ -211,7 +211,7 @@ private theorem compact_rhoUDual_mem_leviCenter :
 /-- The restricted nilradical half-sum pairs equally with all occurring
 compact Levi highest weights in a fixed irreducible module. -/
 theorem weightForm_sub_rhoU_eq_zero_of_occurring_leviHighestWeights
-    (Z : GKModule.{u} Q.leviPair) (hZ : Z.IsIrreducible) (lam : Module.Dual ℂ Q.C.h)
+    (Z : Representations.{u} Q.leviPair) (hZ : Z.IsIrreducible) (lam : Module.Dual ℂ Q.C.h)
     (hχ : Q.HasLeviInfinitesimalCharacter Z lam)
     (τ σ : LeviCompactType B) (ξ η : C.Weight)
     (hξ : C.IsLeviHighestWeight τ ξ) (hη : C.IsLeviHighestWeight σ η)
@@ -243,7 +243,7 @@ abbrev leviCost (ξ : C.Weight) : ℝ :=
 types of an irreducible inducing module with an occurring highest
 weight. The projected full coroots give discrete coordinates. -/
 theorem exists_isLeviLowest_of_occurring_highestWeight
-    (Z : GKModule.{u} Q.leviPair) (hZ : Z.IsIrreducible)
+    (Z : Representations.{u} Q.leviPair) (hZ : Z.IsIrreducible)
     (τ : LeviCompactType B) (ξ : C.Weight) (hξ : C.IsLeviHighestWeight τ ξ)
     (hτ : τ.Occurs Z.coaction) :
     ∃ (σ : LeviCompactType B) (η : C.Weight), C.IsLeviLowest Z σ η := by
@@ -383,7 +383,7 @@ theorem leviCost_eq_of_projectedParameter
 module, the bottom-layer shift preserves the difference of squared
 Vogan norms. -/
 theorem shifted_cost_sub_eq_levi_cost_sub
-    (Z : GKModule.{u} Q.leviPair) (hZ : Z.IsIrreducible) (lam : Module.Dual ℂ Q.C.h)
+    (Z : Representations.{u} Q.leviPair) (hZ : Z.IsIrreducible) (lam : Module.Dual ℂ Q.C.h)
     (hχ : Q.HasLeviInfinitesimalCharacter Z lam)
     (τ σ : LeviCompactType B) (ξ η : C.Weight)
     (hξ : C.IsLeviHighestWeight τ ξ) (hη : C.IsLeviHighestWeight σ η)

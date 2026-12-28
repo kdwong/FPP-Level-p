@@ -22,7 +22,7 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "U" => Q.compactRadicalSubspace
 local notation "O" => Q.compactOppositeRadicalSubspace
-local notation "cK" => GKCoordinates.adjoint (PairCoordinates.toGKCoordinates (Q.compactLieAtLeviGroup hC))
+local notation "cK" => GKCoordinates.adjoint (Q.compactLieAtLeviGroup hC)
 
 /-- The actual compact positive nilradical inside the compact Lie algebra has its restricted rational coaction. -/
 abbrev compactPositiveRadicalCoaction : TauCeti.Comodule ℂ B (U) :=
@@ -145,7 +145,10 @@ theorem compactOppositeNilradicalKilling_atPoint_pair (p : B →ₐ[ℂ] ℂ)
       (congrArg P.k.incl
         ((atPoint_natural p J.incl.toLinearMap (Q.compactOppositeParabolicPair_adjoint hC hB) x.val).trans
           (congrArg J.incl (atPoint_natural p (N).incl.toLinearMap
-            (Q.compactOppositeNilradicalIncl_colinear hC hB) x))))
+            (by
+              letI := (Q.compactOppositeParabolicPair hC hB).adjoint
+              exact (TauCeti.Subcomodule.subtype
+                (Q.compactOppositeRadicalSubcomodule hC hB)).map_coact) x))))
   have hv : atPoint p Q.ambientPair.adjoint (v : 𝔤) = (atPoint p (cC) v : 𝔤) :=
     (atPoint_natural p P.k.incl.toLinearMap (Q.compactLieAtLeviGroup_adjoint hC)
       (Q.compactRadicalCompactIncl v)).trans

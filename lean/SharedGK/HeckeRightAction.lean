@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import ClassicalFPP.BernsteinRightAction
 import ClassicalFPP.PairHeckeLocalUnits
 import ClassicalFPP.BalancedTensor
@@ -17,7 +18,7 @@ variable {C B ι κ g : Type*} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [Ho
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} {Q : GKCoordinates B g} (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
 

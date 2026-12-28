@@ -11,7 +11,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory Langlands.RealCoveringGroups
-open ClassicalFPP.LieCochain ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.LieCochain ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate BigOperators
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -21,7 +21,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "H" => Q.compactLeviTangent hC
@@ -66,7 +66,7 @@ variable {ι : Type u} [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ B)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : B))
-  (Y : GKModule.{u} (Q.compactLieAtLeviGroup hC))
+  (Y : Representations.{u} (Q.compactLieAtLeviGroup hC))
   (ε : Module.Dual ℂ
     (⋀[ℂ]^(Module.finrank ℂ (P.k ⧸ LieSubalgebra.toSubmodule (Q.compactLeviTangent hC)))
       (P.k ⧸ LieSubalgebra.toSubmodule (Q.compactLeviTangent hC))) ≃ₗ[ℂ] ℂ)
@@ -102,7 +102,7 @@ theorem compactLeviDeterminantUntwist_inv_apply (y : Y.V) :
     linearMap (uY).inv y = ε.symm 1 ⊗ₜ[ℂ] y := by
   have hh := Q.compactLeviDeterminantUntwist_hom_tmul hC hB (tr) Y ε (ε.symm 1) y
   rw [ε.apply_symm_apply, one_smul] at hh
-  have he := congrArg (fun f ↦ linearMap f (ε.symm 1 ⊗ₜ[ℂ] y)) (uY).hom_inv_id
+  have he := LinearMap.congr_fun (congrArg linearMap (uY).hom_inv_id) (ε.symm 1 ⊗ₜ[ℂ] y)
   change linearMap (uY).inv (linearMap (uY).hom (ε.symm 1 ⊗ₜ[ℂ] y)) = _ at he
   exact (congrArg (linearMap (uY).inv) hh.symm).trans he
 
@@ -219,7 +219,7 @@ theorem compactLeviOppositeContraction_relative_apply
 the normalized coefficient pairing, including indefinite inducing forms. -/
 theorem compactLeviOppositeContraction_relative_coefficient
     (φ : (⋀[ℂ]^Q.degree Q.compactOppositeNilradical) ≃ₗ[ℂ] ℂ)
-    (hreal : P.AdjointDefinedOverReal) (Z : GKModule.{u} Q.leviPair)
+    (hreal : P.AdjointDefinedOverReal) (Z : Representations.{u} Q.leviPair)
     (b : Z.InvariantHermitianForm (Q.leviPairConjugation hreal))
     (x : ⋀[ℂ]^Q.degree (N)) (y : Fin Q.degree → N) (v w : Z.V) :
     determinantChainContraction (Module.finrank ℂ (W)) Q.degree Q.degree
@@ -260,97 +260,86 @@ theorem compactLeviUntwistedDualityCyclesMap_nilradical_sum
     LinearMap.id_apply, Q.compactLeviDeterminantUntwist_inv_apply hC hB D hD i₀ h₀ Y ε,
     Q.compactOppositeNilradical_quotient_chain hC] using he
 
-section BottomLayer
+private theorem cyclesMap_finiteRepresentative {α : Type*}
+    {K₁ K₂ : ChainComplex (ModuleCat.{u} ℂ) ℕ} (f : K₁ ⟶ K₂) (n : ℕ)
+    (ξ : K₁.cycles n) (s : Finset α) (x : α → K₁.X n) (y : α → K₂.X n)
+    (hξ : K₁.iCycles n ξ = ∑ i ∈ s, x i) (hf : ∀ i, f.f n (x i) = y i) :
+    K₂.iCycles n (HomologicalComplex.cyclesMap f n ξ) = ∑ i ∈ s, y i := by
+  have he := congrArg (fun g : K₁.cycles n ⟶ K₂.X n ↦ g ξ)
+    (HomologicalComplex.cyclesMap_i f n)
+  change K₂.iCycles n (HomologicalComplex.cyclesMap f n ξ) =
+    f.f n (K₁.iCycles n ξ) at he
+  rw [hξ, map_sum] at he
+  exact he.trans (Finset.sum_congr rfl (fun i _ ↦ hf i))
 
-variable (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
-  (Z : GKModule.{u} Q.leviPair)
-  [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))]
-  (ℓ : WithConv (B →ₗ[ℂ] ℂ)) (hℓ : CompactHecke.IsLeftIntegral ℓ) (hℓ₁ : ℓ (1 : B) = 1)
-  (Y₀ : GKModule.{u} (Q.compactLieAtLeviGroup hC))
-  (bX : StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z) ⟶ Y₀)
-
-local instance contractionRestrictedFinite :
-    FiniteDimensional ℂ (restrictCompact (Q.compactLiePairRestriction hC) T).V :=
-  inferInstanceAs (FiniteDimensional ℂ T.V)
-
-local notation "TD" => finiteDualModule hB (restrictCompact (Q.compactLiePairRestriction hC) T)
-local notation "VZ" => Q.compactOppositeLeviCoefficient hC hB Z
-local notation "CY" => Q.compactOppositeMultiplicityCoefficient hC hB T Z
-local notation "UM" => StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z)
-local notation "I" => Q.compactOppositeInducedPair hC Z hB
-
-private def contractionBottomLayerRealization : (I) ≅ (UM) :=
-  Classical.choose (Q.exists_compactOppositeInducedPair_iso hC Z hB)
-
-local notation "EU" => Q.contractionBottomLayerRealization hC hB Z
-local notation "FU" => Q.compactBottomLayerNilradicalChainMap hC hB T Z ℓ hℓ hℓ₁
-local notation "cX" => compactPairRelativeCoefficientChainMap (H) (MP) (HP) (hM) (hi) hB
-  (CategoryTheory.Functor.map (tensorRight (TD) hB) bX)
-local notation "G" => (FU) ≫ (cX)
-local notation "AX" => Q.compactOppositeNilradicalChainComplex hC hB (CY)
-local notation "YX" => tensorProduct Y₀ (TD) hB
-local notation "KX" => compactPairRelativeChainComplex (H) (MP) (HP) (hM) (hi) hB (YX)
-local notation "LX" => relativePairCochainComplex (H) (MP) (HP) (hM) (hi) hB (hinc) (hder) (YX) (hH)
-local notation "dX" => Q.compactLeviUntwistedDualityCyclesMap hC hB D hD i₀ h₀ (YX) ε
-
-/-- Applying the prescribed coefficient morphism to the actual bottom-layer
-chain retains its original exterior and contragredient factors. -/
-theorem compactBottomLayerCoefficientNilradicalChainMap_tmul
-    (n : ℕ) (w : ⋀[ℂ]^n (N)) (z : (VZ).V) (t₀ : (TD).V) :
-    (G).f n (compactAbsoluteChainProjection (Q.compactOppositeRadicalCoaction hC hB)
-      (CY).coaction n (w ⊗ₜ[ℂ] (z ⊗ₜ[ℂ] t₀))) =
-      compactPairRelativeChainProjection (H) (MP) (HP) (hM) (hi) hB (YX) n
-        (exteriorPower.map n (J).incl.toLinearMap (exteriorPower.map n (N).incl.toLinearMap w) ⊗ₜ[ℂ]
-          (linearMap bX (linearMap (EU).hom (compactLieInducedGenerator (J) (VZ).action z)) ⊗ₜ[ℂ] t₀)) := by
-  let w' := exteriorPower.map n (J).incl.toLinearMap (exteriorPower.map n (N).incl.toLinearMap w)
-  let z' := linearMap (EU).hom (compactLieInducedGenerator (J) (VZ).action z)
-  have hF : (FU).f n
-      (compactAbsoluteChainProjection (Q.compactOppositeRadicalCoaction hC hB)
-        (CY).coaction n (w ⊗ₜ[ℂ] (z ⊗ₜ[ℂ] t₀))) =
-      compactPairRelativeChainProjection (H) (MP) (HP) (hM) (hi) hB
-        (tensorProduct (UM) (TD) hB) n (w' ⊗ₜ[ℂ] (z' ⊗ₜ[ℂ] t₀)) := by
-    with_unfolding_all exact Q.compactBottomLayerNilradicalChainMap_tmul hC hB T Z ℓ hℓ hℓ₁ n w z t₀
-  have hp := compactPairRelativeCoefficientChainMap_projection (H) (MP) (HP) (hM) (hi) hB
-    ((tensorRight (TD) hB).map bX) n (w' ⊗ₜ[ℂ] (z' ⊗ₜ[ℂ] t₀))
-  have ht : exteriorChainMap LinearMap.id (linearMap ((tensorRight (TD) hB).map bX)) n
-      (w' ⊗ₜ[ℂ] (z' ⊗ₜ[ℂ] t₀)) = w' ⊗ₜ[ℂ] (linearMap bX z' ⊗ₜ[ℂ] t₀) := by
-    simp only [exteriorChainMap, TensorProduct.map_tmul, exteriorPower.map_id, LinearMap.id_apply]
-    rfl
-  exact (congrArg (fun x ↦ (cX).f n x) hF).trans
-    (hp.trans (congrArg (compactPairRelativeChainProjection (H) (MP) (HP) (hM) (hi) hB (YX) n) ht))
-
-/-- The actual coefficient cycle used by the derived Hermitian comparison
-has this explicit averaged contraction. Only the total finite nilradical
-representative is required to be closed. -/
-theorem compactBottomLayerCoefficientDualityCyclesMap_sum
-    {α : Type*} (s : Finset α) (w : α → ⋀[ℂ]^Q.degree (N))
-    (z : α → (VZ).V) (t₀ : α → (TD).V) (ξ : (AX).cycles Q.degree)
-    (hξ : (AX).iCycles Q.degree ξ = ∑ a ∈ s,
-      compactAbsoluteChainProjection (Q.compactOppositeRadicalCoaction hC hB) (CY).coaction Q.degree
-        (w a ⊗ₜ[ℂ] (z a ⊗ₜ[ℂ] t₀ a))) (v : Fin Q.degree → P.k) :
-    letI := rationalChainComodule (cW)
-      (determinantCoefficientComodule (cW) (YX).coaction hB (Module.finrank ℂ (W))) Q.degree
-    ((LX).iCycles Q.degree ((dX) (HomologicalComplex.cyclesMap (G) Q.degree ξ))).val v =
+/-- The value of the complementary cochain is the contraction of the
+average of the given finite representative in the relative quotient. -/
+abbrev IsFiniteCompactContraction {α : Type*} (s : Finset α)
+    (w : α → ⋀[ℂ]^Q.degree (N)) (y : α → Y.V) (η : (K).cycles Q.degree)
+    (v : Fin Q.degree → P.k) : Prop :=
+    letI := rationalChainComodule (cW) (cD) Q.degree
+    ((L).iCycles Q.degree (Q.compactLeviUntwistedDualityCyclesMap hC hB D hD i₀ h₀ Y ε
+      η)).val v =
       determinantChainContraction (Module.finrank ℂ (W)) Q.degree Q.degree
         (CompactHecke.averageAtTrivial D hD i₀
-          (∑ a ∈ s, exteriorPower.map Q.degree (jN) (w a) ⊗ₜ[ℂ]
-            (ε.symm 1 ⊗ₜ[ℂ]
-              (linearMap bX (linearMap (EU).hom (compactLieInducedGenerator (J) (VZ).action (z a))) ⊗ₜ[ℂ] t₀ a))))
-        ((H).toSubmodule.mkQ ∘ v) := by
-  letI := rationalChainComodule (cW)
-    (determinantCoefficientComodule (cW) (YX).coaction hB (Module.finrank ℂ (W))) Q.degree
-  have he := congrArg (fun f ↦ f ξ) (HomologicalComplex.cyclesMap_i (G) Q.degree)
-  change (KX).iCycles Q.degree (HomologicalComplex.cyclesMap (G) Q.degree ξ) =
-    (G).f Q.degree ((AX).iCycles Q.degree ξ) at he
-  rw [hξ, map_sum] at he
-  have hrep := he.trans (Finset.sum_congr rfl (fun a _ ↦
-    Q.compactBottomLayerCoefficientNilradicalChainMap_tmul hC hB T Z ℓ hℓ hℓ₁ Y₀ bX
-      Q.degree (w a) (z a) (t₀ a)))
-  exact Q.compactLeviUntwistedDualityCyclesMap_nilradical_sum hC hB D hD i₀ h₀ (YX) ε s w
-    (fun a ↦ linearMap bX (linearMap (EU).hom (compactLieInducedGenerator (J) (VZ).action (z a))) ⊗ₜ[ℂ] t₀ a)
-    (HomologicalComplex.cyclesMap (G) Q.degree ξ) hrep v
+          (∑ a ∈ s, exteriorPower.map Q.degree (jN) (w a) ⊗ₜ[ℂ] (ε.symm 1 ⊗ₜ[ℂ] y a)))
+        ((H).toSubmodule.mkQ ∘ v)
 
-end BottomLayer
+/-- The contraction formula for every cycle represented by a given
+finite family of chains. The individual chains need not be cycles. -/
+abbrev HasCompactContractionOnFamily
+    {α : Type*} {C₁ : ChainComplex (ModuleCat.{u} ℂ) ℕ}
+    (f : C₁ ⟶ (K)) (s : Finset α) (w : α → ⋀[ℂ]^Q.degree (N)) (y : α → Y.V)
+    (x : α → C₁.X Q.degree) : Prop :=
+    ∀ ξ : C₁.cycles Q.degree, (C₁.iCycles Q.degree ξ = ∑ a ∈ s, x a) →
+    ∀ v : Fin Q.degree → P.k,
+      Q.IsFiniteCompactContraction hC hB D hD i₀ h₀ Y ε s w y
+        (HomologicalComplex.cyclesMap f Q.degree ξ) v
+
+private theorem compactLeviUntwistedDualityCyclesMap_image
+    {α : Type*} {C₁ : ChainComplex (ModuleCat.{u} ℂ) ℕ}
+    (f : C₁ ⟶ (K)) (s : Finset α) (w : α → ⋀[ℂ]^Q.degree (N)) (y : α → Y.V)
+    (x : α → C₁.X Q.degree)
+    (hf : ∀ a, f.f Q.degree (x a) =
+      compactPairRelativeChainProjection (H) (MP) (HP) (hM) (hi) hB Y Q.degree
+        (exteriorPower.map Q.degree (J).incl.toLinearMap
+          (exteriorPower.map Q.degree (N).incl.toLinearMap (w a)) ⊗ₜ[ℂ] y a)) :
+    Q.HasCompactContractionOnFamily hC hB D hD i₀ h₀ Y ε f s w y x := by
+  intro ξ hξ v
+  exact Q.compactLeviUntwistedDualityCyclesMap_nilradical_sum hC hB D hD i₀ h₀ Y ε s w y
+    (HomologicalComplex.cyclesMap f Q.degree ξ)
+    (cyclesMap_finiteRepresentative f Q.degree ξ s x _ hξ hf) v
+
+/-- The contraction formula for a chain obtained by summing pure tensors. -/
+abbrev HasCompactContractionOnTensors
+    {α : Type*} {C₁ : ChainComplex (ModuleCat.{u} ℂ) ℕ} {E F : Type u}
+    (f : C₁ ⟶ (K)) (y : E → F → Y.V) (x : ∀ n, (⋀[ℂ]^n (N)) → E → F → C₁.X n)
+    (s : Finset α) (w : α → ⋀[ℂ]^Q.degree (N)) (z : α → E) (t : α → F) : Prop :=
+  Q.HasCompactContractionOnFamily hC hB D hD i₀ h₀ Y ε f s w
+    (fun i ↦ y (z i) (t i)) (fun i ↦ x Q.degree (w i) (z i) (t i))
+
+/-- On generators the relative chain map is induced by the nilradical
+inclusion and the prescribed pairing on its coefficients. -/
+abbrev MapsCompactTensorGenerators
+    {C₁ : ChainComplex (ModuleCat.{u} ℂ) ℕ} {E F : Type u}
+    (f : C₁ ⟶ (K)) (y : E → F → Y.V) (x : ∀ n, (⋀[ℂ]^n (N)) → E → F → C₁.X n) : Prop :=
+  ∀ n (w : ⋀[ℂ]^n (N)) (z : E) (t : F) (g' : C₁ ⟶ (K)) (a : C₁.X n) (b : Y.V),
+    g' = f → a = x n w z t → b = y z t →
+    g'.f n a = compactPairRelativeChainProjection (H) (MP) (HP) (hM) (hi) hB Y n
+      (exteriorPower.map n (J).incl.toLinearMap
+        (exteriorPower.map n (N).incl.toLinearMap w) ⊗ₜ[ℂ] b)
+
+/-- The formula on generators determines the contraction on every finite
+representative whose sum is a cycle. -/
+theorem compactContraction_of_tensors
+    {α : Type*} {C₁ : ChainComplex (ModuleCat.{u} ℂ) ℕ} {E F : Type u}
+    (f : C₁ ⟶ (K)) (y : E → F → Y.V) (x : ∀ n, (⋀[ℂ]^n (N)) → E → F → C₁.X n)
+    (hf : Q.MapsCompactTensorGenerators hC hB Y f y x)
+    (s : Finset α) (w : α → ⋀[ℂ]^Q.degree (N)) (z : α → E) (t : α → F) :
+    Q.HasCompactContractionOnTensors hC hB D hD i₀ h₀ Y ε f y x s w z t :=
+  Q.compactLeviUntwistedDualityCyclesMap_image hC hB D hD i₀ h₀ Y ε f s w
+    (fun i ↦ y (z i) (t i)) (fun i ↦ x Q.degree (w i) (z i) (t i))
+    (fun i ↦ hf Q.degree (w i) (z i) (t i) f (x Q.degree (w i) (z i) (t i))
+      (y (z i) (t i)) rfl rfl rfl)
 
 end ClassicalFPP.ProperThetaStableParabolic

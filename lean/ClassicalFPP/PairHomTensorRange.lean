@@ -6,13 +6,13 @@ noncomputable section
 open CategoryTheory
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {A g M : Type*} [CommRing A] [Bialgebra ℂ A]
   [LieRing g] [LieAlgebra ℂ g] [AddCommGroup M] [Module ℂ M]
-  {P : PairCoordinates A g} (T X : GKModule.{u} P)
+  {P : GKCoordinates A g} [P.Presentation] (T X : Representations.{u} P)
 
 /-- A surjective correspondence of multiplicity spaces does not change the
 isotypic image of tensor evaluation. -/
@@ -27,4 +27,4 @@ theorem range_homTensorEvaluationAfter (F : M →ₗ[ℂ] (T ⟶ X))
     obtain ⟨z, hz⟩ := F.rTensor_surjective (Q := T.V) hF x
     exact ⟨z, by simp only [homTensorEvaluationAfter, LinearMap.comp_apply, hz]⟩
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

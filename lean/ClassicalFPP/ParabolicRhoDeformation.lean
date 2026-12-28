@@ -132,4 +132,3 @@ theorem goodRange_add_rhoU (lam : Module.Dual ℂ Q.C.h)
   exact add_pos_of_nonneg_of_pos (h β) (mul_pos ht (Q.rhoU_radical_coroot_pos β))
 
 end ClassicalFPP.ProperThetaStableParabolic
-

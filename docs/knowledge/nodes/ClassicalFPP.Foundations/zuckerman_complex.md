@@ -19,11 +19,11 @@ lean:
   - ClassicalFPP.PairCohomology
   - ClassicalFPP.ZuckermanComplex
   declarations:
-  - ClassicalFPP.GKModule.Cochain.cohomology
-  - ClassicalFPP.GKModule.Cochain.isCohomology_cohomology
-  - ClassicalFPP.GKModule.Cochain.equiv_cohomology_of_isCohomology
-  - ClassicalFPP.GKModule.Cochain.zuckerman
-  - ClassicalFPP.GKModule.isDerivedZuckerman_of_resolution
+  - ClassicalFPP.Representations.Cochain.cohomology
+  - ClassicalFPP.Representations.Cochain.isCohomology_cohomology
+  - ClassicalFPP.Representations.Cochain.equiv_cohomology_of_isCohomology
+  - ClassicalFPP.Representations.Cochain.zuckerman
+  - ClassicalFPP.Representations.isDerivedZuckerman_of_resolution
   - ClassicalFPP.ProperThetaStableParabolic.isCohomologicallyInduced_of_resolution
 verification:
   statement: accepted

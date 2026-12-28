@@ -107,4 +107,3 @@ def compactLeviCoordinateConjugation (hP : P.AdjointDefinedOverReal) : Coordinat
 
 end ProperThetaStableParabolic
 end ClassicalFPP
-

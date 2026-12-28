@@ -1,3 +1,4 @@
+import ClassicalFPP.CartanEigenspaces
 import ClassicalFPP.SectionSixPositiveRoots
 import ClassicalFPP.SectionSixShift
 import TauCeti.LinearAlgebra.Eigenspace.BaseChange
@@ -56,14 +57,6 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "L[" opp "]" => skewAdjointMatricesLieSubalgebra (orthogonalPairingMatrix opp)
 local notation "V" => Q.noncompactRadicalSubspace
-
-theorem cartan_noncompact_iff_complexTheta_neg (X : 𝔤) :
-    X ∈ P.p ↔ complexificationLieEquiv P.theta X = -X := by
-  change X ∈ (Module.End.eigenspace P.theta.toLinearMap (-1)).baseChange ℂ ↔ _
-  rw [← Module.End.eigenspace_baseChange_of_flat]
-  rw [Module.End.mem_eigenspace_iff]
-  simp only [map_neg, map_one, neg_one_smul]
-  rfl
 
 variable (opp : J → J) (ho : Function.Involutive opp)
   (a : J → ℝ) (ha : ∀ i, a (opp i) = -a i) (c : J → Bool)

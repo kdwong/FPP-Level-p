@@ -10,15 +10,15 @@ namespace ClassicalFPP
 
 universe u
 
-namespace GKModule
+namespace Representations
 
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g}
+  {P : GKCoordinates A g} [P.Presentation]
 
 /-- At the full compact Lie algebra, normalized averaging makes every joint module projective. -/
 theorem projective_of_full_compact_of_integral (h : Function.Surjective P.inclusion)
     (hA : RationalComodule.AlgebraicPointsSeparate A) (l : WithConv (A →ₗ[ℂ] ℂ))
-    (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : A) = 1) (T : GKModule.{u} P) :
+    (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : A) = 1) (T : Representations.{u} P) :
     Projective T := by
   constructor
   intro X Y f p _
@@ -28,14 +28,14 @@ theorem projective_of_full_compact_of_integral (h : Function.Surjective P.inclus
   have hp : s' ≫ p = 𝟙 Y := hom_ext hps
   exact ⟨f ≫ s', by rw [Category.assoc, hp, Category.comp_id]⟩
 
-end GKModule
+end Representations
 
 namespace RationalInduction
 
-open GKModule TauCeti.Comodule
+open Representations TauCeti.Comodule
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp H.incl.toLinearMap)
@@ -48,7 +48,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
 takes every coefficient module to a projective joint module. -/
 theorem pairInduced_projective_of_integral (hQ : Function.Surjective Q.inclusion)
     (hB : RationalComodule.AlgebraicPointsSeparate B) (l : WithConv (B →ₗ[ℂ] ℂ))
-    (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1) (Z : GKModule.{u} Q) :
+    (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1) (Z : Representations.{u} Q) :
     Projective (pairModule H P Q Z hP hi hinc hder) :=
   (lieInductionAdjunction H P Q hP hi hinc hder).map_projective Z
     (projective_of_full_compact_of_integral hQ hB l hl h₁ Z)

@@ -1,6 +1,6 @@
 import ClassicalFPP.ProjectedNestedParabolic
 import ClassicalFPP.SectionFourRationalSumDeterminant
-import ClassicalFPP.SectionFourPairCoordinateTransport
+import ClassicalFPP.PairCoordinateTransport
 import ClassicalFPP.NoncompactRadicalCoaction
 import ClassicalFPP.FiniteSemisimpleCentralizer
 import ClassicalFPP.CompactGradingStabilizerPointSeparation
@@ -20,8 +20,8 @@ variable {A₀ B₁ B₂ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B₁] [HopfAlgebra ℂ B₁] [CommRing B₂] [HopfAlgebra ℂ B₂]
-  {P : CartanPair A₀ g₀} {Q₁ : ProperThetaStableParabolic P B₁}
-  {Q₂ : ProperThetaStableParabolic P B₂} (N : NestedNormalizedParabolicData Q₁ Q₂)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q₁ : ProperThetaStableParabolic P B₁} [Q₁.ambientPair.Presentation]
+  {Q₂ : ProperThetaStableParabolic P B₂} [Q₂.ambientPair.Presentation] (N : NestedNormalizedParabolicData Q₁ Q₂)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "R" => N.relative
@@ -194,8 +194,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P}
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P}
   (C : BottomLayerCartan D Q) (a : C.Weight)
   (ha : C.Dominant (fun _ ↦ True) a) (hne : a ≠ 0) (h : C.ContainsLambdaAParabolic a)
 

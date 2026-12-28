@@ -6,7 +6,7 @@ import ClassicalFPP.ComoduleHomCongr
 noncomputable section
 
 open CategoryTheory TauCeti TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.RationalComodule ClassicalFPP.GKModule ClassicalFPP.SectionFour
+open ClassicalFPP.RationalComodule ClassicalFPP.Representations ClassicalFPP.SectionFour
 open scoped TensorProduct
 
 set_option quotPrecheck false
@@ -20,7 +20,7 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "hC" => C.ambientPoints
@@ -39,9 +39,9 @@ theorem exists_compactBottomLayer_inducingMultiplicityEquiv
     (i₀ : ι) (h₀ : (D₀ i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
     (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
     (φ : (⋀[ℂ]^Q.degree Q.compactOppositeNilradical) ≃ₗ[ℂ] ℂ)
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (τ : LeviCompactType B) (ξ : C.Weight) (hτ : C.IsLeviHighestWeight τ ξ)
-    (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = (ξ + C.noncompactShift) A • v)
     (hpos : ∀ Y : positiveRootSubalgebra D.h D.positiveElement, T.action (Y : P.k) v = 0) :
@@ -52,7 +52,7 @@ theorem exists_compactBottomLayer_inducingMultiplicityEquiv
     letI := τ.action
     letI := Z.coaction
     Nonempty ((T ⟶
-      BK.obj (Q.oppositeInducedCompactSubmodule hC Z).asGKModule) ≃ₗ[ℂ]
+      BK.obj (Q.oppositeInducedCompactSubmodule hC Z).asGK) ≃ₗ[ℂ]
       Hom ℂ B (Fin τ.dim → ℂ) Z.V) := by
   let _ := PairHecke.enoughProjectives S hS hSfin (Q.compactLieAtLeviGroup_preservesBracket hC)
   let OT := Q.compactOppositeTypeCoefficient hC hB T

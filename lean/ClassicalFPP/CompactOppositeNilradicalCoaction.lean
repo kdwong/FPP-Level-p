@@ -68,6 +68,8 @@ abbrev compactOppositeRadicalCoaction : TauCeti.Comodule ℂ B (N) :=
   letI := (O).adjoint
   TauCeti.Subcomodule.instComodule (Q.compactOppositeRadicalSubcomodule hC hB)
 
+variable [P.pairCoordinates.Presentation] [Q.ambientPair.Presentation]
+
 /-- The quotient by the compact Levi tangent algebra, identified with the
 compact opposite nilradical inside its parabolic. -/
 def compactOppositeLeviQuotientRadicalEquiv : ((J) ⧸ (H).toSubmodule) ≃ₗ[ℂ] (N) :=

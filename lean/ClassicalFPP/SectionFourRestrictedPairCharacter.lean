@@ -20,7 +20,7 @@ variable {A B g h : Type u} [CommRing A] [HopfAlgebra ℂ A]
 
 /-- Restriction of an actual character along a compatible Lie inclusion,
 with the compact coordinate algebra unchanged. -/
-def restrictPairCharacterLie {P : PairCoordinates A g} {Q : PairCoordinates A h}
+def restrictPairCharacterLie {P : GKCoordinates A g} {Q : GKCoordinates A h}
     (χ : PairCharacter P) (j : h →ₗ⁅ℂ⁆ g)
     (hj : UnitaryMatrixCoordinates.PairLieInclusion Q P j) : PairCharacter Q where
   value := χ.value
@@ -41,7 +41,7 @@ def restrictPairCharacterLie {P : PairCoordinates A g} {Q : PairCoordinates A h}
     change χ.differential (j (Q.inclusion D)) = tangentFunctional A D (χ.value : A)
     rw [he, χ.tangent]
 
-theorem restrictPairCharacterLie_compatible {P : PairCoordinates A g} {Q : PairCoordinates A h}
+theorem restrictPairCharacterLie_compatible {P : GKCoordinates A g} {Q : GKCoordinates A h}
     (χ : PairCharacter P) (j : h →ₗ⁅ℂ⁆ g)
     (hj : UnitaryMatrixCoordinates.PairLieInclusion Q P j) :
     PairCharactersCompatible χ (restrictPairCharacterLie χ j hj) j (AlgHom.id ℂ A) :=
@@ -49,7 +49,7 @@ theorem restrictPairCharacterLie_compatible {P : PairCoordinates A g} {Q : PairC
 
 /-- Restriction of an actual character along the compact algebraic group
 map, using its original tangent comparison and adjoint coaction. -/
-def restrictPairCharacterCompact {P : PairCoordinates A g} {Q : PairCoordinates B g}
+def restrictPairCharacterCompact {P : GKCoordinates A g} {Q : GKCoordinates B g}
     (χ : PairCharacter P) (r : A →ₐc[ℂ] B)
     (hr : UnitaryMatrixCoordinates.PairCompactRestriction P Q r) : PairCharacter Q where
   value := ⟨r (χ.value : A), IsGroupLikeElem.map r χ.value.isGroupLikeElem_val⟩
@@ -83,7 +83,7 @@ def restrictPairCharacterCompact {P : PairCoordinates A g} {Q : PairCoordinates 
     rw [← he, χ.tangent]
     exact LinearMap.congr_fun (hf D) (χ.value : A)
 
-theorem restrictPairCharacterCompact_compatible {P : PairCoordinates A g} {Q : PairCoordinates B g}
+theorem restrictPairCharacterCompact_compatible {P : GKCoordinates A g} {Q : GKCoordinates B g}
     (χ : PairCharacter P) (r : A →ₐc[ℂ] B)
     (hr : UnitaryMatrixCoordinates.PairCompactRestriction P Q r) :
     PairCharactersCompatible χ (restrictPairCharacterCompact χ r hr) LieHom.id r.toAlgHom :=

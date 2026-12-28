@@ -6,19 +6,19 @@ noncomputable section
 open CategoryTheory WithConv ClassicalFPP.RationalComodule
 open scoped ComplexConjugate
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : GKCoordinates B g} [P.Presentation] (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "D" => fun X ↦ restrictedHermitianDual X γ hB hP
 local notation "ev" => fun X ↦ restrictedHermitianEvaluation X γ hB hP
 local notation "Points" => WithConv (B →ₐ[ℂ] ℂ)
 
-variable {X Y : GKModule.{u} P} (f : X ⟶ restrictedHermitianDual Y γ hB hP)
+variable {X Y : Representations.{u} P} (f : X ⟶ restrictedHermitianDual Y γ hB hP)
 
 private def fullHermitianTranspose : Y.V →ₗ[ℂ] FullHermitianDual X.V where
   toFun y :=
@@ -107,4 +107,4 @@ def restrictedHermitianTransposeEquiv : (X ⟶ D Y) ≃ (Y ⟶ D X) where
   left_inv := restrictedHermitianTranspose_involutive γ hB hP
   right_inv := restrictedHermitianTranspose_involutive γ hB hP
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

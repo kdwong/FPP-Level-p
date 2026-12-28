@@ -4,8 +4,6 @@ import ClassicalFPP.HermitianMultiplicityTrace
 import ClassicalFPP.HermitianMultiplicityTracePositive
 import ClassicalFPP.CompactBottomLayerQuotientInvariant
 
-
-
 noncomputable section
 
 set_option maxHeartbeats 1200000
@@ -15,7 +13,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory Opposite Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.PairHecke
+open ClassicalFPP.Representations ClassicalFPP.PairHecke
 open ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct ComplexConjugate BigOperators
 
@@ -37,7 +35,7 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
@@ -47,8 +45,8 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
   (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-  (Z : GKModule.{u} Q.leviPair)
-  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (Z : Representations.{u} Q.leviPair)
+  (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
   (hreal : P.AdjointDefinedOverReal)
   (φ : (⋀[ℂ]^Q.degree Q.compactOppositeNilradical) ≃ₗ[ℂ] ℂ)
   (bZ : Z.InvariantHermitianForm (Q.leviPairConjugation hreal))
@@ -59,7 +57,6 @@ local notation "MP" => Q.compactLieAtLeviGroup hC
 local notation "r" => Q.compactLiePairRestriction hC
 local notation "hK" => P.compactLiePair_preservesBracket hC
 local notation "hM" => Q.compactLieAtLeviGroup_preservesBracket hC
-local notation "hCred" => CompactHecke.isLinearlyReductive_of_coalgebra_decomposition D hD i₀ h₀ hC
 local notation "ℓ" => CompactHecke.localUnit S hS (Singleton.singleton j₀)
 local notation "hℓ" => CompactHecke.integralAtTrivial_left S hS j₀ hj₀
 local notation "hℓ₁" => CompactHecke.integralAtTrivial_one S hS j₀ hj₀
@@ -72,14 +69,14 @@ local notation "Tr" => restrictCompact (r) T
 
 local instance multiplicityFormRestrictedFinite : FiniteDimensional ℂ (Tr).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
-local instance multiplicityFormInjectives : EnoughInjectives (GKModule.{u} (MP)) := enoughInjectives (hM)
-variable [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))]
-local instance multiplicityFormHasExt : HasExt.{u} (GKModule.{u} (MP)) :=
-  @hasExt_of_enoughInjectives (GKModule.{u} (MP)) _ _
-    (inferInstanceAs (LocallySmall.{u} (GKModule.{u} (MP)))) _
+local instance multiplicityFormInjectives : EnoughInjectives (Representations.{u} (MP)) := enoughInjectives (hM)
+variable [EnoughProjectives (Representations.{u} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (Representations.{u} (Q.compactLieAtLeviGroup hC))]
+local instance multiplicityFormHasExt : HasExt.{u} (Representations.{u} (MP)) :=
+  @hasExt_of_enoughInjectives (Representations.{u} (MP)) _ _
+    (inferInstanceAs (LocallySmall.{u} (Representations.{u} (MP)))) _
 
-local notation "UM" => StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z)
+local notation "UM" => StableSubmodule.asGK (Q.oppositeInducedCompactSubmodule hC Z)
 local notation "HU" => Q.oppositeInducedCompactHermitianForm hC Z hreal HA
 local notation "HD" => restrictedHermitianDualFunctor (γ) hB (hM)
 local notation "V" => Functor.obj (HD) (op (UM))
@@ -101,20 +98,14 @@ set_option backward.isDefEq.respectTransparency.types true
 
 local notation "U" => Q.CompactOppositeDeterminantLeviSpace hC hB Z
 local notation "cU" => Q.compactOppositeDeterminantLeviCoaction hC hB Z
-local notation "Adj" => Q.compactBottomLayerIncomingAdjoint
-  D hD hDfin S hS hSfin hC hB j₀ hj₀ Z T hreal
 local instance multiplicityFormSourceAddCommGroup : AddCommGroup (U) := TensorProduct.addCommGroup
 
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] relativePairProjectiveResolutionArbitrary
 
 local notation "OT" => Q.compactOppositeTypeCoefficient hC hB T
-local notation "RT" => actionCoinvariantRelations
-  (LinearMap.comp (LieHom.toLinearMap (GKModule.action (OT)))
-    (LieHom.toLinearMap (LieSubalgebra.incl (Q.compactOppositeNilradical))))
 local notation "QT" => Q.CompactOppositeNilradicalCoinvariants hC hB (OT)
 local notation "cQT" => Q.compactOppositeNilradicalCoinvariantCoaction hC hB (OT)
-local notation "pT" => Submodule.mkQ (RT)
 local notation "Phi" => Q.compactBottomLayer_compactHomIsoLeviHom hC hB T Z
   S hS j₀ hj₀ D hD hDfin hSfin i₀ h₀ (ℓ) (hℓ) (hℓ₁)
 local notation "bS" => Q.compactBottomLayerCoefficientSourceForm hC hB hreal Z φ bZ
@@ -123,7 +114,6 @@ local instance multiplicityFormTypeFinite : FiniteDimensional ℂ (OT).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
 local instance multiplicityFormQuotientAddCommGroup : AddCommGroup (QT) :=
   Submodule.Quotient.addCommGroup _
-
 
 local instance multiplicityFormQuotientCoaction : TauCeti.Comodule ℂ B (QT) := cQT
 local instance multiplicityFormSourceCoaction : TauCeti.Comodule ℂ B (U) := cU
@@ -136,8 +126,8 @@ private def underlyingMultiplicity : (M) →ₗ[ℂ] ((QT) →ₗ[ℂ] (U)) wher
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-omit [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))] in
+omit [EnoughProjectives (Representations.{u} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (Representations.{u} (Q.compactLieAtLeviGroup hC))] in
 private theorem quotientReference_nondegenerate
     (bT : T.InvariantHermitianForm (γK))
     (hpos : ∀ t : T.V, t ≠ 0 → 0 < (bT.toForm t t).re) :
@@ -146,8 +136,8 @@ private theorem quotientReference_nondegenerate
   exact nondegenerate_of_diagonal_positive _
     (hermitianQuotientForm_positive bT.toForm _ _ hpos)
 
-omit [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))] in
+omit [EnoughProjectives (Representations.{u} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (Representations.{u} (Q.compactLieAtLeviGroup hC))] in
 /-- Every actual rational Levi multiplicity has an adjoint for the original
 quotient reference form, independently of any induction comparison. -/
 theorem compactBottomLayerLeviMultiplicityAdjoint_exists
@@ -171,8 +161,8 @@ def compactBottomLayerLeviMultiplicityForm (bT : T.InvariantHermitianForm (γK))
     (Q.underlyingMultiplicity hC hB Z T)
     (Q.compactBottomLayerLeviMultiplicityAdjoint_exists hC hB Z T hreal φ bZ bT hpos)
 
-omit [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))] in
+omit [EnoughProjectives (Representations.{u} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (Representations.{u} (Q.compactLieAtLeviGroup hC))] in
 /-- The inducing form may be indefinite or degenerate. -/
 theorem compactBottomLayerLeviMultiplicityForm_symm
     (bT : T.InvariantHermitianForm (γK))
@@ -209,8 +199,8 @@ theorem compactBottomLayerLeviMultiplicityForm_positive_general
     ((Q.compactBottomLayerCoefficientSourceForm_positive_iff hC hB hreal Z φ bZ).mpr hposZ)
     m hm'
 
-omit [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))] in
+omit [EnoughProjectives (Representations.{u} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (Representations.{u} (Q.compactLieAtLeviGroup hC))] in
 /-- Every adjoint satisfying the original identity computes this same form. -/
 theorem compactBottomLayerLeviMultiplicityForm_eq_trace
     (bT : T.InvariantHermitianForm (γK))
@@ -256,7 +246,7 @@ theorem exists_normalizedBottomLayerLeviMultiplicityForm :
         ∃ E₀ : (BK) ≅ (RK),
           Q.IsMiddleCompactComparison D hD hDfin S hS hSfin hC hB i₀ h₀ j₀ hj₀
             (Q.compactLeviOppositeDualDeterminant hC hB φ₀) E₀ ∧
-          ∀ (T₀ : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T₀.V]
+          ∀ (T₀ : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T₀.V]
             (hT₀ : T₀.IsIrreducible) (bT₀ : T₀.InvariantHermitianForm (γK))
             (hbT₀ : bT₀.toForm.Nondegenerate)
             (hpos₀ : ∀ t : T₀.V, t ≠ 0 → 0 < (bT₀.toForm t t).re),

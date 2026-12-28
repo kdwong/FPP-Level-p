@@ -8,7 +8,7 @@ open ClassicalFPP.CompactHecke ClassicalFPP.RationalComodule
 
 namespace ClassicalFPP.PairHecke
 
-open GKModule
+open Representations
 
 universe u
 variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
@@ -19,10 +19,10 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  [EnoughProjectives (GKModule.{u} Q)]
+  [EnoughProjectives (Representations.{u} Q)]
   (γP : PairConjugation P) (hC : AlgebraicPointsSeparate C)
   (γQ : PairConjugation Q) (hB : AlgebraicPointsSeparate B)
   (lC : WithConv (C →ₗ[ℂ] ℂ)) (hlC : IsLeftIntegral lC) (h₁C : lC (1 : C) = 1)
@@ -43,7 +43,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The derived Hermitian comparison commutes with coefficient morphisms
 computed on arbitrary projective resolutions. -/
 theorem derivedHermitianComparison_naturality (η : (Ind).op ⋙ H ≅ L ⋙ Γ)
-    {X Y : GKModule.{u} Q} (f : X ⟶ Y) (J : ProjectiveResolution X)
+    {X Y : Representations.{u} Q} (f : X ⟶ Y) (J : ProjectiveResolution X)
     (K : ProjectiveResolution Y) (φ : ProjectiveResolution.Hom J K f) (n : ℕ) :
     (H).map ((DInd n).map f).op ≫
       (derivedHermitianComparison_of_natIso D hD hDfin S hS hSfin r hP hQ γP hC γQ hB
@@ -53,7 +53,7 @@ theorem derivedHermitianComparison_naturality (η : (Ind).op ⋙ H ≅ L ⋙ Γ)
   let _ := enoughInjectives hQ
   let A := (Ind).mapHomologicalComplex (.down ℕ)
   let p := A.map φ.hom
-  let q := (HomologicalComplex.opFunctor (GKModule.{u} Q) (.down ℕ)).map φ.hom.op
+  let q := (HomologicalComplex.opFunctor (Representations.{u} Q) (.down ℕ)).map φ.hom.op
   let Jd := restrictedHermitianDual_injectiveResolution γQ hB hQ lB hlB h₁B X J
   let Kd := restrictedHermitianDual_injectiveResolution γQ hB hQ lB hlB h₁B Y K
   let ψ : Kd.cocomplex ⟶ Jd.cocomplex := ((L).mapHomologicalComplex (.up ℕ)).map q
@@ -79,11 +79,11 @@ theorem derivedHermitianComparison_naturality (η : (Ind).op ⋙ H ≅ L ⋙ Γ)
   have hmid := congrArg (fun v ↦ HomologicalComplex.homologyMap v n) (E.hom.naturality q)
   simp only [HomologicalComplex.homologyMap_comp] at hmid
   let pH := ((H).mapHomologicalComplex (.up ℕ)).map
-    ((HomologicalComplex.opFunctor (GKModule.{u} P) (.down ℕ)).map p.op)
+    ((HomologicalComplex.opFunctor (Representations.{u} P) (.down ℕ)).map p.op)
   let pΓ := ((Γ).mapHomologicalComplex (.up ℕ)).map ψ
   change HomologicalComplex.homologyMap pH n ≫ HomologicalComplex.homologyMap (E.hom.app J.complex.op) n =
     HomologicalComplex.homologyMap (E.hom.app K.complex.op) n ≫ HomologicalComplex.homologyMap pΓ n at hmid
-  let dualHomology (W : ChainComplex (GKModule.{u} P) ℕ) :=
+  let dualHomology (W : ChainComplex (Representations.{u} P) ℕ) :=
     (restrictedHermitianDual_homologyIso γP hC hP lC hlC h₁C W n).hom
   have hhom : (H).map (HomologicalComplex.homologyMap p n).op ≫ dualHomology (A.obj J.complex) =
     dualHomology (A.obj K.complex) ≫ HomologicalComplex.homologyMap pH n :=
@@ -109,7 +109,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Hermitian duality exchanges the two derived functors naturally in the coefficient. -/
 def derivedHermitianComparisonNatIso (η : (Ind).op ⋙ H ≅ L ⋙ Γ) (n : ℕ) :
     (DInd n).op ⋙ H ≅ L ⋙ RΓ n := by
-  let component (X : GKModule.{u} Q) :=
+  let component (X : Representations.{u} Q) :=
     derivedHermitianComparison_of_natIso D hD hDfin S hS hSfin r hP hQ γP hC γQ hB
       lC hlC h₁C lB hlB h₁B η X (ProjectiveResolution.of X) n
   refine NatIso.ofComponents (fun X ↦ component X.unop) ?_
@@ -124,7 +124,7 @@ def derivedHermitianComparisonNatIso (η : (Ind).op ⋙ H ≅ L ⋙ Γ) (n : ℕ
 set_option maxHeartbeats 650000 in
 /-- The natural derived comparison may be evaluated on any projective resolution. -/
 theorem derivedHermitianComparisonNatIso_hom_app_resolution
-    (η : (Ind).op ⋙ H ≅ L ⋙ Γ) (X : GKModule.{u} Q)
+    (η : (Ind).op ⋙ H ≅ L ⋙ Γ) (X : Representations.{u} Q)
     (J : ProjectiveResolution X) (n : ℕ) :
     (derivedHermitianComparisonNatIso D hD hDfin S hS hSfin r hP hQ γP hC γQ hB
       lC hlC h₁C lB hlB h₁B η n).hom.app (op X) =
@@ -160,7 +160,7 @@ def bernsteinDerivedHermitianDualNatIso
 and derived Hermitian duality. -/
 def bernsteinDerivedFormMap {n : ℕ}
     (e : DInd n ≅ RΓ n) (d : (DInd n).op ⋙ H ≅ L ⋙ RΓ n)
-    {X : GKModule.{u} Q} (b : X ⟶ (L).obj (op X)) :
+    {X : Representations.{u} Q} (b : X ⟶ (L).obj (op X)) :
     (DInd n).obj X ⟶ (H).obj (op ((DInd n).obj X)) :=
   e.hom.app X ≫ (RΓ n).map b ≫ (d.app (op X)).inv
 
@@ -170,7 +170,7 @@ set_option backward.isDefEq.respectTransparency false in
 pulling back the pairing after derived induction. -/
 theorem bernsteinDerivedFormMap_pullback {n : ℕ}
     (e : DInd n ≅ RΓ n) (d : (DInd n).op ⋙ H ≅ L ⋙ RΓ n)
-    {X Y : GKModule.{u} Q} (f : X ⟶ Y) (b : Y ⟶ (L).obj (op Y)) :
+    {X Y : Representations.{u} Q} (f : X ⟶ Y) (b : Y ⟶ (L).obj (op Y)) :
     (DInd n).map f ≫
       bernsteinDerivedFormMap D hD hDfin S hS hSfin r hP hQ γP hC γQ hB e d b ≫
         (H).map ((DInd n).map f).op =

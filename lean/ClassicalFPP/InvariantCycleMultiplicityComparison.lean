@@ -4,15 +4,15 @@ noncomputable section
 
 open TauCeti TauCeti.Comodule ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u v w t
 
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} {T : Type t} [AddCommGroup T] [Module ℂ T]
+  {P : GKCoordinates A g} [P.Presentation] {T : Type t} [AddCommGroup T] [Module ℂ T]
   [FiniteDimensional ℂ T] [FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ A)]
   (c : TauCeti.Comodule ℂ A T) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-  (hA : AlgebraicPointsSeparate A) (X : GKModule.{u} P)
+  (hA : AlgebraicPointsSeparate A) (X : Representations.{u} P)
   {W : Type v} [AddCommGroup W] [Module ℂ W] {Y : Type w} [AddCommGroup Y] [Module ℂ Y]
 
 local notation "K" => fixedEnvelopingSubalgebra P.adjoint hP
@@ -88,4 +88,4 @@ theorem multiplicityEquiv_of_invariant_cycle_quotient
   simp only [LinearEquiv.symm_apply_apply]
   exact h₂ a z
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

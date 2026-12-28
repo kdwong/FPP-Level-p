@@ -5,23 +5,23 @@ noncomputable section
 
 open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u v w
 
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} {T : Type v} [AddCommGroup T] [Module ℂ T]
+  {P : GKCoordinates A g} [P.Presentation] {T : Type v} [AddCommGroup T] [Module ℂ T]
   (c : TauCeti.Comodule ℂ A T) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hA : AlgebraicPointsSeparate A)
 
 local notation "K" => fixedEnvelopingSubalgebra P.adjoint hP
-local notation:max "M" X:arg => @Hom ℂ A T (GKModule.V X) _ _ _ _ _ _ c _ _ (GKModule.coaction X)
+local notation:max "M" X:arg => @Hom ℂ A T (Langlands.HarishChandra.GK.V X) _ _ _ _ _ _ c _ _ (Representations.coaction X)
 local notation:max "act" X:arg a:arg => fixedEnveloping_compactHomEnd c hP hA X a
 
 /-- Pair morphisms intertwine the fixed enveloping actions on compact
 multiplicity spaces. -/
 theorem fixedEnveloping_compactHomEnd_postcompose
-    {X Y : GKModule.{u} P} (q : X ⟶ Y) (a : K) (f : M X) :
+    {X Y : Representations.{u} P} (q : X ⟶ Y) (a : K) (f : M X) :
     letI := c; letI := X.coaction; letI := Y.coaction
     (toComoduleHom (morphism_intertwines q)).comp (act X a f) =
       act Y a ((toComoduleHom (morphism_intertwines q)).comp f) := by
@@ -33,15 +33,15 @@ theorem fixedEnveloping_compactHomEnd_postcompose
   exact enveloping_action_natural (linearMap q) (morphism_intertwines q).1 a.val (f t)
 
 variable [FiniteDimensional ℂ T] [FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ A)]
-  (X : GKModule.{u} P)
+  (X : Representations.{u} P)
 
 variable {B l : Type u} {U : Type w} [CommRing B] [HopfAlgebra ℂ B] [LieRing l] [LieAlgebra ℂ l]
-  {L : PairCoordinates B l} [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
+  {L : GKCoordinates B l} [L.Presentation] [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
   (d : TauCeti.Comodule ℂ B U) (hL : EnvelopingCoaction.PreservesBracket L.adjoint)
   (hB : AlgebraicPointsSeparate B)
 
 local notation "K₀" => fixedEnvelopingSubalgebra L.adjoint hL
-local notation:max "N" Z:arg => @Hom ℂ B U (GKModule.V Z) _ _ _ _ _ _ d _ _ (GKModule.coaction Z)
+local notation:max "N" Z:arg => @Hom ℂ B U (Langlands.HarishChandra.GK.V Z) _ _ _ _ _ _ d _ _ (Representations.coaction Z)
 local notation:max "act₀" Z:arg a:arg => fixedEnveloping_compactHomEnd d hL hB Z a
 
 /-- On the compact multiplicity spaces of a subquotient, both maps
@@ -53,9 +53,9 @@ theorem compactMultiplicityMaps_bijective_of_invariantComparison
     (hfin : Module.Finite ℂ (M X))
     (hs : letI := c; ∀ S : TauCeti.Subcomodule ℂ A T, S = ⊥ ∨ S = ⊤)
     (hred : IsLinearlyReductive.{u} B) (μ : K → K₀)
-    {Z Z' : GKModule.{u} L} (e : M X ≃ₗ[ℂ] N Z)
+    {Z Z' : Representations.{u} L} (e : M X ≃ₗ[ℂ] N Z)
     (he : ∀ a f, e (act X a f) = act₀ Z (μ a) (e f))
-    {W : GKModule.{u} L} (i : W ⟶ Z) (q : W ⟶ Z')
+    {W : Representations.{u} L} (i : W ⟶ Z) (q : W ⟶ Z')
     (hi : Function.Injective (linearMap i)) (hq : Function.Surjective (linearMap q))
     (hocc : ∃ f : N Z', f ≠ 0) :
     letI := d; letI := W.coaction; letI := Z.coaction; letI := Z'.coaction
@@ -102,9 +102,9 @@ theorem fullInvariantMultiplicityEquiv_of_pairSubquotient
     (hfin : Module.Finite ℂ (M X))
     (hs : letI := c; ∀ S : TauCeti.Subcomodule ℂ A T, S = ⊥ ∨ S = ⊤)
     (hred : IsLinearlyReductive.{u} B) (μ : K → K₀)
-    {Z Z' : GKModule.{u} L} (e : M X ≃ₗ[ℂ] N Z)
+    {Z Z' : Representations.{u} L} (e : M X ≃ₗ[ℂ] N Z)
     (he : ∀ a f, e (act X a f) = act₀ Z (μ a) (e f))
-    (hsub : GKModule.IsSubquotient Z' Z) (hocc : ∃ f : N Z', f ≠ 0) :
+    (hsub : Representations.IsSubquotient Z' Z) (hocc : ∃ f : N Z', f ≠ 0) :
     ∃ L : N Z ≃ₗ[ℂ] N Z', ∀ b f, L (act₀ Z b f) = act₀ Z' b (L f) := by
   obtain ⟨W, i, q, hi, hq⟩ := hsub
   letI := d
@@ -137,9 +137,9 @@ theorem invariantMultiplicityEquiv_of_pairSubquotient
     (hfin : Module.Finite ℂ (M X))
     (hs : letI := c; ∀ S : TauCeti.Subcomodule ℂ A T, S = ⊥ ∨ S = ⊤)
     (hred : IsLinearlyReductive.{u} B) (μ : K → K₀)
-    {Z Z' : GKModule.{u} L} (e : M X ≃ₗ[ℂ] N Z)
+    {Z Z' : Representations.{u} L} (e : M X ≃ₗ[ℂ] N Z)
     (he : ∀ a f, e (act X a f) = act₀ Z (μ a) (e f))
-    (hsub : GKModule.IsSubquotient Z' Z) (hocc : ∃ f : N Z', f ≠ 0) :
+    (hsub : Representations.IsSubquotient Z' Z) (hocc : ∃ f : N Z', f ≠ 0) :
     ∃ e' : M X ≃ₗ[ℂ] N Z', ∀ a f, e' (act X a f) = act₀ Z' (μ a) (e' f) := by
   obtain ⟨F, hF⟩ := fullInvariantMultiplicityEquiv_of_pairSubquotient
     c hP hA X d hL hB E hconn hX hfin hs hred μ e he hsub hocc
@@ -148,4 +148,4 @@ theorem invariantMultiplicityEquiv_of_pairSubquotient
   change F (e (act X a f)) = act₀ Z' (μ a) (F (e f))
   rw [he, hF]
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

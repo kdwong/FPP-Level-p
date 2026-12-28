@@ -33,7 +33,7 @@ local instance exteriorNaturalityChainsAddGroup {A V : Type*} [AddCommGroup A] [
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -43,13 +43,13 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
   (hQ : Function.Surjective Q.inclusion)
 
-variable {Y Y' : GKModule.{u} P} (f : Y ⟶ Y')
+variable {Y Y' : Representations.{u} P} (f : Y ⟶ Y')
 
 local notation "W" => g ⧸ H.toSubmodule
 local notation "c" => quotientAdjointComodule H P Q hi hB
 local notation "E" => fun V ↦ compactPairExteriorEquiv H P Q hP hi hB hinc hder V hQ
 local notation "F" => compactPairRelativeCoefficientChainMap H P Q hP hi hB f
-local notation "f₀" => GKModule.toComoduleHom (GKModule.morphism_intertwines f)
+local notation "f₀" => Representations.toComoduleHom (Representations.morphism_intertwines f)
 local notation "fW" => exteriorCoefficientHom (c) Y.coaction Y'.coaction (f₀)
 local notation "p" => fun V ↦ compactPairRelativeChainProjection H P Q hP hi hB V
 
@@ -66,7 +66,7 @@ theorem compactPairExteriorEquiv_naturality (j : ℕ)
   let _ := rationalChainComodule (c) Y'.coaction j
   let q := (CompactHecke.coinvariantRelations B (Chains (W) Y.V j)).mkQ
   let q' := (CompactHecke.coinvariantRelations B (Chains (W) Y'.V j)).mkQ
-  let t := exteriorChainMap (LinearMap.id : g →ₗ[ℂ] g) (GKModule.linearMap f) j
+  let t := exteriorChainMap (LinearMap.id : g →ₗ[ℂ] g) (Representations.linearMap f) j
   obtain ⟨a, ha⟩ := compactPairRelativeChainProjection_surjective H P Q hP hi hB Y j x
   have hF : ((F).f j).hom x = p Y' j (t a) :=
     (congrArg ((F).f j).hom ha.symm).trans
@@ -77,7 +77,7 @@ theorem compactPairExteriorEquiv_naturality (j : ℕ)
   have hnat : (quotientChainMap H.toSubmodule j).comp t =
       ((fW j).toLinearMap).comp (quotientChainMap H.toSubmodule j) := by
     rw [exteriorCoefficientHom_toLinearMap]
-    exact quotientChainMap_coefficient H.toSubmodule j (GKModule.linearMap f)
+    exact quotientChainMap_coefficient H.toSubmodule j (Representations.linearMap f)
   calc
     E Y' j (((F).f j).hom x) =
       q' (quotientChainMap H.toSubmodule j (t a)) :=

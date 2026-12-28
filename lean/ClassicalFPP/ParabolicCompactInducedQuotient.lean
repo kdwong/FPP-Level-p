@@ -4,7 +4,7 @@ import ClassicalFPP.RelativeInductionProjectiveDimension
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open TauCeti.Comodule TauCeti.UniversalEnvelopingAlgebra Module
 
 namespace ClassicalFPP.RationalInduction
@@ -17,7 +17,7 @@ section RelativeCoordinates
 
 variable {B p D : Type u} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing p] [LieAlgebra ℂ p] [AddCommGroup D] [Module ℂ D]
-  (c : LieSubalgebra ℂ p) (Pp : PairCoordinates B p) (L : PairCoordinates B c)
+  (c : LieSubalgebra ℂ p) (Pp : GKCoordinates B p) [Pp.Presentation] (L : GKCoordinates B c) [L.Presentation]
   (hp : EnvelopingCoaction.PreservesBracket Pp.adjoint)
   (hc : (c.incl.toLinearMap.rTensor B).comp L.adjoint.coact = Pp.adjoint.coact.comp c.incl.toLinearMap)
   (hi : c.incl.comp L.inclusion = Pp.inclusion)
@@ -35,7 +35,7 @@ local notation:max "m" a:arg => pbwMonomial ℂ p (fun i ↦ (bA i : p))
 /-- If multiplication by the relative parabolic monomials gives all the
 ordered coordinates of a target joint module, the canonical extension
 from its inducing coefficient is an isomorphism of joint modules. -/
-def inducedIsoOfProductPBW (S : GKModule.{u} L) (Y : GKModule.{u} Pp)
+def inducedIsoOfProductPBW (S : Representations.{u} L) (Y : Representations.{u} Pp)
     (f : S ⟶ (Res).obj Y)
     (e₀ : S.V ≃ₗ[ℂ] (J →₀ D)) (e₁ : Y.V ≃ₗ[ℂ] (((I →₀ ℕ) × J) →₀ D))
     (h : ∀ (a : I →₀ ℕ) (b : J) (v : D),
@@ -84,8 +84,8 @@ def inducedIsoOfProductPBW (S : GKModule.{u} L) (Y : GKModule.{u} Pp)
     change e₁ (linearMap F (H.symm (H x))) = H x at hh
     exact (congrArg (fun y ↦ e₁ (linearMap F y)) (H.symm_apply_apply x)).symm.trans
       (hh.trans (e₁.apply_symm_apply (H x)).symm)
-  rw [hFH]
-  exact (H.trans e₁.symm).bijective
+  exact (congrArg (fun T : compactLieInducedModule c S.action →ₗ[ℂ] Y.V ↦ Function.Bijective T)
+    hFH).mpr (H.trans e₁.symm).bijective
 
 end RelativeCoordinates
 

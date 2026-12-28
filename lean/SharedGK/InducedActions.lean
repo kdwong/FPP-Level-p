@@ -1,4 +1,4 @@
-import SharedGK.Coordinates
+import SharedGK.Basic
 import ClassicalFPP.RationalInduction
 import ClassicalFPP.RationalTangent
 

@@ -7,17 +7,17 @@ noncomputable section
 open scoped TensorProduct
 open HopfAlgebra
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
 
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g}
+  {P : GKCoordinates B g} [R₀ : P.Presentation]
 
 /-- Twisting by a one-dimensional algebraic pair character preserves irreducibility. -/
-theorem isIrreducible_twistCharacter (Z : GKModule.{u} P) (hZ : Z.IsIrreducible)
+theorem isIrreducible_twistCharacter (Z : Representations.{u} P) (hZ : Z.IsIrreducible)
     (c : GroupLike ℂ B) (a : g →ₗ⁅ℂ⁆ Module.End ℂ Z.V) (t : g →ₗ[ℂ] ℂ)
     (ha : ∀ x v, a x v = Z.action x v + t x • v)
     (ht : ∀ x, t.rTensor B (P.adjoint.coact x) = t x ⊗ₜ[ℂ] (1 : B))
@@ -48,6 +48,12 @@ theorem isIrreducible_twistCharacter (Z : GKModule.{u} P) (hZ : Z.IsIrreducible)
   have hcoact (v : Z.V) (hv : v ∈ W) :
       Z.coact v ∈ LinearMap.range i := by
     obtain ⟨w, hw⟩ := S.coact_mem' hv
+    change i w = X.coact v at hw
+    have e : cX = (letI := Z.coaction; RationalComodule.twist c) :=
+      R₀.action_injective X.action_coaction
+    unfold Representations.coact at hw
+    change i w = cX.coact v at hw
+    rw [e] at hw
     change i w = RationalComodule.shift Z.V (c : B) (Z.coact v) at hw
     refine ⟨RationalComodule.shift W inv w, ?_⟩
     change (i.comp (RationalComodule.shift W inv)) w = Z.coact v
@@ -67,4 +73,4 @@ theorem isIrreducible_twistCharacter (Z : GKModule.{u} P) (hZ : Z.IsIrreducible)
   exact hcar.imp TauCeti.Subcomodule.toSubmodule_eq_bot.mp
     TauCeti.Subcomodule.toSubmodule_eq_top.mp
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

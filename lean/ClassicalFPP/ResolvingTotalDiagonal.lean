@@ -8,7 +8,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 950000
 
 open CategoryTheory CategoryTheory.Limits CochainComplex.HomComplex
-open ClassicalFPP.GKModule
+open ClassicalFPP.Representations
 open scoped BigOperators
 
 namespace ClassicalFPP.ResolvingDiagonal
@@ -21,7 +21,7 @@ theorem linearMap_sign {V₁ V₂ : Type*} [AddCommGroup V₁] [Module ℂ V₁]
   map_zsmul f (s : ℤ) x
 
 variable {A g : Type*} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g}
+  {P : GKCoordinates A g} [P.Presentation]
 
 local notation "s" => ComplexShape.up ℕ
 
@@ -31,17 +31,17 @@ private theorem resolvingVerticalSign (p : ℕ) :
   simp [Int.negOnePow_def, zpow_natCast]
 
 private theorem pairLinearMap_units_smul
-    {V W₀ : GKModule.{u} P} (u : ℤˣ) (f : V ⟶ W₀) :
+    {V W₀ : Representations.{u} P} (u : ℤˣ) (f : V ⟶ W₀) :
     linearMap (u • f) = u • linearMap f := by
   let F : (V ⟶ W₀) →+ (V.V →ₗ[ℂ] W₀.V) :=
     { toFun := linearMap, map_add' := linearMap_add, map_zero' := linearMap_zero V W₀ }
   exact map_zsmul F (u : ℤ) f
 
-attribute [local instance] GKModule.hasTotal_natCochain
+attribute [local instance] Representations.hasTotal_natCochain
 
 variable {C : Type*} [Category C] [Abelian C] [Linear ℂ C] {X Y : C}
   (J : ProjectiveResolution X) (I : InjectiveResolution Y)
-  (K : HomologicalComplex₂ (GKModule.{u} P) (s) (s)) (r : ℕ)
+  (K : HomologicalComplex₂ (Representations.{u} P) (s) (s)) (r : ℕ)
   (E : (p a : ℕ) → (J.complex.X a ⟶ I.cocomplex.X p) →ₗ[ℂ] ((K.X p).X (a + r)).V)
 
 local notation:max "Ndiag" n:arg => NatCochainDiagonal n
@@ -94,9 +94,11 @@ theorem value_d
       (((n + 1 : ℕ) : ℤ).negOnePow •
         resolvingHomVertical J I z q.val.1 q.val.2 q.property))
   have hH : H ((natCochainDiagonalHorizontalSucc n) none) = 0 := by
-    simp [H, natCochainDiagonalHorizontalSucc, resolvingHomHorizontal]
+    dsimp only [H, natCochainDiagonalHorizontalSucc, resolvingHomHorizontal]
+    erw [map_zero (E 0 (n + 1)),smul_zero,map_zero]
   have hV : V ((natCochainDiagonalVerticalSucc n) none) = 0 := by
-    simp [V, natCochainDiagonalVerticalSucc, resolvingHomVertical]
+    dsimp only [V, natCochainDiagonalVerticalSucc, resolvingHomVertical]
+    erw [smul_zero,map_zero (E (n + 1) 0),smul_zero,map_zero]
   unfold value
   rw [shiftedDiagonalSum_d K n r]
   conv_rhs => rw [shiftedDiagonalSum, map_sum]
@@ -106,8 +108,8 @@ theorem value_d
       apply Finset.sum_congr rfl
       intro q _
       refine congrArg₂ (· + ·) ?_ ?_
-      · dsimp [H, incl, natCochainDiagonalHorizontalSucc, resolvingHomHorizontal]
-        rw [linearMap_sign, hHorz]
+      · dsimp only [H, incl, natCochainDiagonalHorizontalSucc, resolvingHomHorizontal]
+        erw [linearMap_sign (linearMap ((K.d q.val.1 (q.val.1 + 1)).f (q.val.2 + r))), hHorz] <;> rfl
       · let p := q.val.1
         let a := q.val.2
         let e := (Nat.add_right_comm a 1 r).symm
@@ -115,13 +117,14 @@ theorem value_d
           have h := q.property
           dsimp [p, a]
           omega
-        dsimp [V, incl, natCochainDiagonalVerticalSucc, resolvingHomVertical]
-        rw [hn, linearMap_sign (E p (a + 1)), smul_smul, resolvingExteriorSign_vertical,
+        dsimp only [V, incl, natCochainDiagonalVerticalSucc, resolvingHomVertical]
+        rw [show ComplexShape.ε₂ (s) (s) (s) (q.val.1, q.val.2 + r) = (s).ε q.val.1 from rfl]
+        erw [Nat.cast_add,Nat.cast_one,hn, linearMap_sign (E p (a + 1)), smul_smul, resolvingExteriorSign_vertical,
           resolvingVerticalSign]
-        rw [← hVert p a]
+        erw [← hVert p a]
         simp only [pairLinearMap_units_smul, LinearMap.smul_apply, linearMap_sign,
           mul_smul]
-        rw [total_inclusion_vertical_cast K _ p _ _ e]
+        erw [total_inclusion_vertical_cast K _ p _ _ e] <;> rfl
     _ = ∑ q : Ndiag (n + 1), (H q + V q) :=
       (sum_natCochainDiagonal_components n H V hH hV).symm
     _ = _ := by
@@ -189,7 +192,7 @@ theorem value_injective (n : ℕ) (g : X ⟶ I.cocomplex.X n)
 
 /-- The image of a cycle of nonzero class under a quasi-isomorphism
 of complexes of joint modules again has nonzero class. -/
-theorem nonzeroClass_map {D₁ D₂ : CochainComplex (GKModule.{u} P) ℕ}
+theorem nonzeroClass_map {D₁ D₂ : CochainComplex (Representations.{u} P) ℕ}
     (f : D₁ ⟶ D₂) [QuasiIso f] (m : ℕ) (y : (D₁.cycles m).V)
     (hy : linearMap (D₁.homologyπ m) y ≠ 0) :
     linearMap (D₂.homologyπ m) (linearMap (HomologicalComplex.cyclesMap f m) y) ≠ 0 := by

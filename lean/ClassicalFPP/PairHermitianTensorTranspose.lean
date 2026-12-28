@@ -1,3 +1,4 @@
+import ClassicalFPP.PairTensorAdjunction
 import ClassicalFPP.HermitianTransposeCochains
 import ClassicalFPP.PairTensor
 import Mathlib.Tactic.LinearCombination
@@ -7,13 +8,13 @@ noncomputable section
 open CategoryTheory WithConv ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : GKCoordinates B g} [P.Presentation] (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-  (K T X : GKModule.{u} P)
+  (K T X : Representations.{u} P)
 
 local notation "Kb" => conjugateModule K γ hB
 local notation "eK" => ConjugateSpace.of K.V
@@ -73,11 +74,7 @@ private theorem fullTensorHermitianTranspose_tmul (k : K.V) (x : X.V) (t : T.V) 
   change conj (evX (linearMap f ((eK).symm (eK k) ⊗ₜ[ℂ] t)) x) = _
   rw [(eK).symm_apply_apply]
 
-private theorem tensorPoint (A C : GKModule.{u} P) (p : B →ₐ[ℂ] ℂ) (a : A.V) (c : C.V) :
-    atPoint p (tensorProduct A C hB).coaction (a ⊗ₜ[ℂ] c) =
-      atPoint p A.coaction a ⊗ₜ[ℂ] atPoint p C.coaction c :=
-  atPoint_tensor p A.coaction C.coaction a c
-
+set_option maxHeartbeats 430000 in
 set_option backward.isDefEq.respectTransparency false in
 private theorem fullTensorHermitianTranspose_atPoint (p : WithConv (B →ₐ[ℂ] ℂ))
     (w : (S).V) (t : T.V) :
@@ -89,22 +86,28 @@ private theorem fullTensorHermitianTranspose_atPoint (p : WithConv (B →ₐ[ℂ
   | add w w' hw hw' => simp only [map_add, LinearMap.add_apply, hw, hw']
   | tmul k x =>
     obtain ⟨k, rfl⟩ := (eK).surjective k
-    rw [tensorPoint hB, conjugateCoaction_atPoint γ.coordinate K.coaction hB p]
+    rw [tensorProduct_atPoint hB, conjugateModule_coaction]
+    erw [conjugateCoaction_atPoint γ.coordinate K.coaction hB p k]
     rw [fullTensorHermitianTranspose_tmul, fullTensorHermitianTranspose_tmul]
     apply congrArg conj
     let q := γ.coordinate.point p
     have hq : γ.coordinate.point q⁻¹ = p⁻¹ := by
       dsimp only [q]
       rw [γ.coordinate.point_inv, γ.coordinate.point_involutive]
-    have he := atPoint_natural q.ofConv (linearMap f) (morphism_intertwines f).2.symm
-      (k ⊗ₜ[ℂ] atPoint q⁻¹.ofConv T.coaction t)
-    rw [tensorPoint hB, ← atPoint_convMul, mul_inv_cancel, atPoint_convOne] at he
+    let t' := atPoint q⁻¹.ofConv T.coaction t
+    have ha := tensorProduct_atPoint hB K T q.ofConv k (atPoint q⁻¹.ofConv T.coaction t)
+    rw [← atPoint_convMul, mul_inv_cancel, atPoint_convOne] at ha
+    have he := (atPoint_natural q.ofConv (c := (KT).coaction) (d := (DX).coaction)
+      (linearMap f) (morphism_intertwines f).2.symm (k ⊗ₜ[ℂ] t')).trans
+        (congrArg (linearMap f) ha)
     rw [γ.coordinate.point_inv]
     change evX (linearMap f (atPoint q.ofConv K.coaction k ⊗ₜ[ℂ] t))
         (atPoint p.ofConv X.coaction x) =
       evX (linearMap f (k ⊗ₜ[ℂ] atPoint q⁻¹.ofConv T.coaction t)) x
-    rw [← he, restrictedHermitianDual_atPoint, hq, ← atPoint_convMul,
-      inv_mul_cancel, atPoint_convOne]
+    have hb := restrictedHermitianDual_atPoint X γ hB hP q (linearMap f (k ⊗ₜ[ℂ] t'))
+      (atPoint p.ofConv X.coaction x)
+    rw [hq, ← atPoint_convMul, inv_mul_cancel, atPoint_convOne] at hb
+    exact (congrArg (fun y ↦ evX y (atPoint p.ofConv X.coaction x)) he.symm).trans hb
 
 private def tensorHermitianLift :
     letI := (S).coaction
@@ -120,6 +123,7 @@ private theorem tensorHermitianLift_evaluation (k : K.V) (x : X.V) (t : T.V) :
   (restrictedHermitianLift_evaluation T γ hB (S).coaction hP _ _ _ t).trans
     (fullTensorHermitianTranspose_tmul γ hB hP K T X f k x t)
 
+set_option maxHeartbeats 380000 in
 private theorem tensorHermitian_lie (z : g) (k : K.V) (x : X.V) (t : T.V) :
     conj (evX (linearMap f (K.action (γ.lie z) k ⊗ₜ[ℂ] t)) x) +
         conj (evX (linearMap f (k ⊗ₜ[ℂ] t)) (X.action z x)) =
@@ -128,9 +132,15 @@ private theorem tensorHermitian_lie (z : g) (k : K.V) (x : X.V) (t : T.V) :
   change linearMap f ((KT).action (γ.lie z) (k ⊗ₜ[ℂ] t)) =
     (DX).action (γ.lie z) (linearMap f (k ⊗ₜ[ℂ] t)) at h
   rw [tensorProduct_action_tmul K T hB] at h
-  have he := congrArg (fun v : (DX).V ↦ conj (evX v x)) h
-  simp only [map_add, LinearMap.add_apply, restrictedHermitianDual_action_apply, map_neg] at he
-  rw [γ.involutive z] at he
+  erw [(linearMap f).map_add] at h
+  have he₀ := (evX).map_add (linearMap f (K.action (γ.lie z) k ⊗ₜ[ℂ] t))
+    (linearMap f (k ⊗ₜ[ℂ] T.action (γ.lie z) t))
+  have he₁ := LinearMap.congr_fun (he₀.symm.trans (congrArg (evX) h)) x
+  have he₂ := he₁.trans (restrictedHermitianDual_action_apply X γ hB hP (γ.lie z)
+    (linearMap f (k ⊗ₜ[ℂ] t)) x)
+  rw [LinearMap.add_apply, γ.involutive z] at he₂
+  have he := congrArg conj he₂
+  rw [map_add, map_neg] at he
   linear_combination he
 
 set_option backward.isDefEq.respectTransparency false in
@@ -165,4 +175,4 @@ theorem tensorHermitianTranspose_evaluation (k : K.V) (x : X.V) (t : T.V) :
       conj (evX (linearMap f (k ⊗ₜ[ℂ] t)) x) :=
   tensorHermitianLift_evaluation γ hB hP K T X f k x t
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

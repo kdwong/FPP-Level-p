@@ -6,7 +6,7 @@ noncomputable section
 set_option quotPrecheck false
 
 open TauCeti.Comodule ClassicalFPP.LieCochain ClassicalFPP.RationalComodule
-open ClassicalFPP.GKModule Langlands.RealCoveringGroups
+open ClassicalFPP.Representations Langlands.RealCoveringGroups
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -16,10 +16,10 @@ universe u v
 variable {A₀ B g₀ : Type u} {T : Type v} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
   [AddCommGroup T] [Module ℂ T] [TauCeti.Comodule ℂ B T]
-  (Q : ProperThetaStableParabolic P B)
-  (hB : AlgebraicPointsSeparate B) (X : GKModule.{u} Q.ambientPair)
+  (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (hB : AlgebraicPointsSeparate B) (X : Representations.{u} Q.ambientPair)
 
 local notation "R" => Q.noncompactRadicalDegree
 local notation "n" => 0 + R
@@ -69,7 +69,7 @@ theorem topNilradicalMultiplicityInvariantEnd_class
         (Q.topNilradicalMultiplicityInvariantEnd hB X a z).property.2⟩) t =
       UniversalEnvelopingAlgebra.lift ℂ ((J).cohomology n).action
         (Q.cohomologicalFixedEnvelopingProjection hA hB hc a).val (cl n ⟨z.val, z.property.2⟩ t) := by
-  let w : ((J).cycles n).asGKModule.V :=
+  let w : ((J).cycles n).asGK.V :=
     ⟨z.val t, DFunLike.congr_fun z.property.2 t⟩
   exact Q.nilradicalInvariantValueEnd_top_class hB X hA hc a w (z.property.1 t)
 

@@ -7,21 +7,21 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits WithConv
 open scoped RingTheory.LinearMap
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g}
+  {P : GKCoordinates A g} [P.Presentation]
 
 /-- At full compact Lie algebra, normalized averaging makes every joint module injective. -/
 theorem injective_of_full_compact (h : Function.Surjective P.inclusion)
     (hA : RationalComodule.AlgebraicPointsSeparate A) (l : WithConv (A →ₗ[ℂ] ℂ))
-    (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : A) = 1) (T : GKModule.{u} P) :
+    (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : A) = 1) (T : Representations.{u} P) :
     Injective T := by
   constructor
   intro X Y f i _
-  let Z := (linearImage i).quotientGKModule
+  let Z := (linearImage i).quotientGK
   let p : Y ⟶ Z := cokernelProjection i
   obtain ⟨s, hs, hps⟩ := CompactHecke.exists_colinear_section Y.coaction Z.coaction hA l hl h₁
     (linearMap p) (morphism_intertwines p).2.symm (cokernelProjection_surjective i)
@@ -41,4 +41,4 @@ theorem injective_of_full_compact (h : Function.Surjective P.inclusion)
     simp only [j, Preadditive.comp_sub, Category.comp_id, ← Category.assoc, hip, zero_comp, sub_zero])
   exact ⟨r ≫ f, by rw [← Category.assoc, hir, Category.id_comp]⟩
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

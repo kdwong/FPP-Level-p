@@ -43,9 +43,9 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hreal : P.AdjointDefinedOverReal)
-  (T : GKModule.{u} (P.compactLiePair hC))
+  (T : Representations.{u} (P.compactLiePair hC))
 
 /-- The prescribed compact grading element is negated by the original real conjugation. -/
 theorem compactGrading_conjugation :

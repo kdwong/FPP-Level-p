@@ -14,7 +14,7 @@ universe u
 variable {A₀ B g₀ ι : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
   (D : ι → TauCeti.Subcoalgebra ℂ B)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
@@ -40,7 +40,7 @@ local notation "Chains" => compactPairRelativeCoefficientFunctor H MPair HPair h
 set_option maxHeartbeats 700000 in
 /-- Untwisted compact relative duality in every pair of complementary degrees. -/
 def compactLeviRelativeHomologyIsoCohomologyUntwistedAt
-    (Y : GKModule.{u} (Q.compactLieAtLeviGroup hC))
+    (Y : Representations.{u} (Q.compactLieAtLeviGroup hC))
     (ε : Module.Dual ℂ (⋀[ℂ]^m (W)) ≃ₗ[ℂ] ℂ)
     (j k : ℕ) (hjk : j + k = 2 * Q.degree) :
     (compactPairRelativeChainComplex H MPair HPair hbr hadj hB Y).homology j ≅
@@ -54,7 +54,7 @@ include D hD i₀ h₀ in
 set_option maxHeartbeats 900000 in
 /-- Compact relative homology of a compact-nilradical-free coefficient vanishes above the induction degree. -/
 theorem compactRelativeHomology_isZero_of_free
-    (Y : GKModule.{u} (Q.compactLieAtLeviGroup hC))
+    (Y : Representations.{u} (Q.compactLieAtLeviGroup hC))
     (hfree : letI := Module.compHom Y.V (Q.compactRadicalEnvelopingAction hC Y).toRingHom
       Module.Free (UniversalEnvelopingAlgebra ℂ (P.k.comap Q.u.incl)) Y.V)
     (j : ℕ) (hj : Q.degree < j) :

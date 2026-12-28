@@ -1,4 +1,4 @@
-import SharedGK.PairData
+import SharedGK.Basic
 import ClassicalFPP.RationalPointSeparation
 
 noncomputable section
@@ -14,9 +14,9 @@ namespace ClassicalFPP.SectionFour
 attribute [local instance] LieRing.ofAssociativeRing
 
 def invariantSubalgebraPair {A g : Type*} [CommRing A] [HopfAlgebra ℂ A]
-    [LieRing g] [LieAlgebra ℂ g] (P : PairCoordinates A g) (S : LieSubalgebra ℂ g)
+    [LieRing g] [LieAlgebra ℂ g] (P : GKCoordinates A g) (S : LieSubalgebra ℂ g)
     (hA : AlgebraicPointsSeparate A) (hinc : ∀ D, P.inclusion D ∈ S)
-    (hS : ∀ p x, x ∈ S → atPoint p P.adjoint x ∈ S) : PairCoordinates A S where
+    (hS : ∀ p x, x ∈ S → atPoint p P.adjoint x ∈ S) : GKCoordinates A S where
   inclusion :=
     { toFun D := ⟨P.inclusion D, hinc D⟩
       map_add' D E := Subtype.ext (P.inclusion.map_add D E)
@@ -28,7 +28,7 @@ def invariantSubalgebraPair {A g : Type*} [CommRing A] [HopfAlgebra ℂ A]
 
 theorem invariantSubalgebraPair_adjoint {A g : Type*}
     [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    (P : PairCoordinates A g) (S : LieSubalgebra ℂ g)
+    (P : GKCoordinates A g) (S : LieSubalgebra ℂ g)
     (hA : AlgebraicPointsSeparate A) (hinc : ∀ D, P.inclusion D ∈ S)
     (hS : ∀ p x, x ∈ S → atPoint p P.adjoint x ∈ S) :
     (S.incl.toLinearMap.rTensor A).comp

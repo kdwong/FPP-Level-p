@@ -11,7 +11,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory Opposite
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 
 namespace ClassicalFPP.PairHecke
 
@@ -27,14 +27,14 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
   (hfull : Function.Surjective P.inclusion)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
-  (X : GKModule.{u} Q) (Y : GKModule.{u} P) [FiniteDimensional ℂ Y.V]
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V]
+  (X : Representations.{u} Q) (Y : Representations.{u} P) [FiniteDimensional ℂ Y.V]
 
 local instance incomingEvaluationRestrictedFinite : FiniteDimensional ℂ (restrictCompact r T).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)

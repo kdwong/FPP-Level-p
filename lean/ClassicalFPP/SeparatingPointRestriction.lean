@@ -1,4 +1,4 @@
-import SharedGK.SeparatingPoints
+import SharedGK.Basic
 import ClassicalFPP.CompactMultiplicity
 
 noncomputable section

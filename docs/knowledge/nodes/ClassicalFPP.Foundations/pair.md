@@ -17,13 +17,17 @@ source:
 lean:
   repository: fpp
   modules:
-  - ClassicalFPP.HarishChandra
+  - SharedGK.Basic
+  - SharedGK.SubquotientCriterion
   - ClassicalFPP.PairSubquotients
-  - ClassicalFPP.HarishChandraSubquotients
+  - AlgebraicFPP.HCObject
   declarations:
-  - ClassicalFPP.GKModule.StableSubmodule
-  - ClassicalFPP.HarishChandraAction.IsIrreducible
-  - ClassicalFPP.HarishChandraAction
+  - ClassicalFPP.Representations
+  - ClassicalFPP.Representations.IsIrreducible
+  - ClassicalFPP.Representations.StableSubmodule
+  - ClassicalFPP.ABPTV.inCoordinates_hc
+  - ClassicalFPP.ABPTV.inCoordinates_simple
+  - Langlands.HarishChandra.GK.isSubquotient_iff
 verification:
   definition: accepted
   proof: not_applicable
@@ -32,10 +36,8 @@ verification:
 
 # Algebraic Harish–Chandra modules
 
-**Statement.** Let $\mathfrak g$ be the complexified Lie algebra and let $K$ be the complex algebraic group of a Cartan pair. An algebraic Harish–Chandra module is a finitely generated $U(\mathfrak g)$-module with a rational $K$-action and finite multiplicity of every irreducible rational $K$-type. The two actions agree on $\operatorname{Lie}(K)$, and the action map $\mathfrak g\otimes X\to X$ is $K$-equivariant. A submodule is a rational $K$-submodule stable under $\mathfrak g$.
+**Definition.** Let $H=(\mathfrak g,K)$ be an algebraic Harish–Chandra pair. Write $\mathcal C(H)$ for the category of algebraic $(\mathfrak g,K)$-modules, with complex-linear maps intertwining both actions. Its full subcategory of Harish–Chandra modules is denoted by $\mathcal H(H)$. A submodule of $X\in\mathcal C(H)$ is a subspace stable under both $K$ and $\mathfrak g$. A subquotient of $X$ is a module isomorphic to $S/T$ for submodules $T\subseteq S\subseteq X$.
 
-**Proof plan.**
+**Proposition.** For every $X\in\mathcal H(H)$, the object $X$ is simple in $\mathcal H(H)$ if and only if it is irreducible as an algebraic $(\mathfrak g,K)$-module.
 
-1. Use the coordinate Hopf algebra of $K$ for the rational action and the universal enveloping algebra for the Lie action. The inclusion of a submodule and the projection to its quotient intertwine both actions. Left Noetherianity of $U(\mathfrak g)$ and the induced maps on rational multiplicity spaces give the finiteness assertions.
-
-**Scope.** Lean constructs Harish–Chandra submodules, kernels, and images for every specified algebraic Cartan pair. Quotients and cokernels use linear reductivity of $K$, expressed by rational splitting of surjections from finite-dimensional rational representations. The verification of this property for each concrete compact group in the paper remains part of its specialization.
+**Proof.** The inclusion $\mathcal H(H)\hookrightarrow\mathcal C(H)$ is full and exact. It retains the given vector space and both actions. Every subspace stable under both actions defines a subobject in $\mathcal C(H)$, which belongs to $\mathcal H(H)$ since the latter is closed under subobjects. Conversely, the image of each subobject in $\mathcal H(H)$ is a subspace stable under both actions. Thus the two notions of simplicity exclude precisely the same nonzero proper subspaces. $\square$

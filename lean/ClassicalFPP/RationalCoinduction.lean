@@ -16,14 +16,14 @@ universe b g v
 
 variable {B : Type b} {𝔤 : Type g} [CommRing B] [Bialgebra ℂ B]
   [LieRing 𝔤] [LieAlgebra ℂ 𝔤] (p : LieSubalgebra ℂ 𝔤)
-  {P : PairCoordinates B 𝔤} {Q : PairCoordinates B p}
-  (Z : GKModule.{max b g v} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  {P : GKCoordinates B 𝔤} [P.Presentation] {Q : GKCoordinates B p} [Q.Presentation]
+  (Z : Representations.{max b g v} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "d" => EnvelopingCoinduction.action p Z.action
 local notation "e" => EnvelopingCoinduction.counit p Z.action
 
 /-- The rational algebraic parabolic coinduced module. -/
-abbrev coinduced : GKModule.{max b g v} P :=
+abbrev coinduced : Representations.{max b g v} P :=
   RationalAdjunction.module.{b, max g v} Z hP d e LinearMap.id
 
 /-- Evaluation at the enveloping unit in rational Lie coinduction. -/
@@ -31,10 +31,10 @@ def evaluation : (coinduced.{b, g, v} p Z hP).V →ₗ[ℂ] Z.V :=
   RationalAdjunction.counit.{b, max g v} Z hP d e LinearMap.id
 
 theorem evaluation_isCounit :
-    GKModule.IntertwinesRestriction (P := P) (Q := Q) p.incl LinearMap.id
+    Representations.IntertwinesRestriction (P := P) (Q := Q) p.incl LinearMap.id
       (coinduced.{b, g, v} p Z hP) Z (evaluation.{b, g, v} p Z hP) ∧
-      ∀ (Y : GKModule.{max b g v} P) (f : Y.V →ₗ[ℂ] Z.V),
-        GKModule.IntertwinesRestriction p.incl LinearMap.id Y Z f →
+      ∀ (Y : Representations.{max b g v} P) (f : Y.V →ₗ[ℂ] Z.V),
+        Representations.IntertwinesRestriction p.incl LinearMap.id Y Z f →
         ∃! F : Y.V →ₗ[ℂ] (coinduced.{b, g, v} p Z hP).V,
           Y.Intertwines (coinduced.{b, g, v} p Z hP) F ∧ (evaluation.{b, g, v} p Z hP).comp F = f := by
   unfold evaluation
@@ -51,23 +51,23 @@ theorem evaluation_isCounit :
         (LinearMap.congr_fun hF.2)
 
 theorem isCoinduced :
-    GKModule.IsCoinduced (P := P) (Q := Q) p.incl Z (coinduced.{b, g, v} p Z hP) :=
+    Representations.IsCoinduced (P := P) (Q := Q) p.incl Z (coinduced.{b, g, v} p Z hP) :=
   ⟨evaluation.{b, g, v} p Z hP, evaluation_isCounit.{b, g, v} p Z hP⟩
 
 end ClassicalFPP.RationalCoinduction
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe a v
 
 variable {A : Type a} {B g : Type*} [CommRing A] [Bialgebra ℂ A]
   [CommRing B] [Bialgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} {Q : PairCoordinates B g}
-  (Z : GKModule.{max a v} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  (Z : Representations.{max a v} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (r : A →ₗ[ℂ] B)
 
 /-- The rational right adjoint to changing the compact group at fixed Lie algebra. -/
-abbrev zuckermanModule : GKModule.{max a v} P :=
+abbrev zuckermanModule : Representations.{max a v} P :=
   RationalAdjunction.module Z hP Z.action LinearMap.id r
 
 abbrev zuckermanCounit : (Z.zuckermanModule hP r).V →ₗ[ℂ] Z.V :=
@@ -81,7 +81,7 @@ theorem isZuckerman_zuckermanModule :
   apply RationalAdjunction.existsUnique_lift Z hP Z.action LinearMap.id r LieHom.id Y f hf
   exact ⟨f, ⟨hf.1, rfl⟩, fun F hF ↦ (LinearMap.id_comp F).symm.trans hF.2⟩
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations
 
 namespace ClassicalFPP.ProperThetaStableParabolic
 
@@ -92,18 +92,18 @@ universe a g v
 variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (Z : GKModule.{max a g v} Q.leviPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (Z : Representations.{max a g v} Q.leviPair)
 
 /-- The normalized right parabolic inducing module with its rational compact action. -/
-abbrev normalizedCoinduced : GKModule.{max a g v} Q.ambientPair :=
+abbrev normalizedCoinduced : Representations.{max a g v} Q.ambientPair :=
   RationalCoinduction.coinduced.{a, g, v} Q.q (Q.normalizedParabolic Z) Q.ambient_preservesBracket
 
 theorem normalizedCoinduced_isCoinduced :
-    GKModule.IsCoinduced Q.q.incl (Q.normalizedParabolic Z) (Q.normalizedCoinduced Z) :=
+    Representations.IsCoinduced Q.q.incl (Q.normalizedParabolic Z) (Q.normalizedCoinduced Z) :=
   RationalCoinduction.isCoinduced.{a, g, v} Q.q (Q.normalizedParabolic Z) Q.ambient_preservesBracket
 
-omit [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] in
+omit [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [P.pairCoordinates.Presentation] in
 theorem _root_.ClassicalFPP.CartanPair.preservesBracket : EnvelopingCoaction.PreservesBracket P.pairCoordinates.adjoint := by
   intro x y
   let _ := P.adjoint

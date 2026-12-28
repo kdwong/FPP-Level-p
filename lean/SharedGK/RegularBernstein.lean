@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.Compact
 
 /-! The regular bimodule of a locally unital Hecke algebra. -/
@@ -15,7 +16,7 @@ variable {C ι g : Type u} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hf : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  {P : PairCoordinates C g} (r : PairCoordinates.CompactRestriction P P)
+  {P : GKCoordinates C g} (r : GKCoordinates.CompactRestriction P P)
   (hr : r.coordinate = BialgHom.id ℂ C)
   (h : EnvelopingCoaction.PreservesBracket P.adjoint)
 

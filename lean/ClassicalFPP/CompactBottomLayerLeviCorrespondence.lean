@@ -11,7 +11,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -22,10 +22,10 @@ universe u
 variable {A₀ B g₀ κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  [DecidableEq κ] {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  [DecidableEq κ] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (Z : GKModule.{u} Q.leviPair)
-  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (Z : Representations.{u} Q.leviPair)
+  (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
@@ -48,7 +48,7 @@ local notation "OT" => Q.compactOppositeTypeCoefficient hC hB T
 local notation "OTD" => Q.compactOppositeTypeDualCoefficient hC hB T
 local notation "QT" => Q.CompactOppositeNilradicalCoinvariants hC hB (OT)
 local notation "cQT" => Q.compactOppositeNilradicalCoinvariantCoaction hC hB (OT)
-local notation "ρT" => LinearMap.comp (LieHom.toLinearMap (GKModule.action (OT)))
+local notation "ρT" => LinearMap.comp (LieHom.toLinearMap (Representations.action (OT)))
   (LieHom.toLinearMap (LieSubalgebra.incl (Q.compactOppositeNilradical)))
 local notation "pT" => Submodule.mkQ (actionCoinvariantRelations (ρT))
 local notation "ICY" => Q.compactOppositeNilradicalInvariants hC hB (CY)
@@ -57,6 +57,31 @@ local notation "cQDual" => Q.compactOppositeLeviCoinvariantDualCoaction hC hB T 
 
 local instance leviCoefficientTypeFinite : FiniteDimensional ℂ (OT).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
+
+open private compactMultiplicityCoefficient_coaction from ClassicalFPP.CompactBottomLayerCoefficientHom
+
+private theorem reassociation_projection_eq
+    {E F H : Type u} [AddCommGroup E] [Module ℂ E] [AddCommGroup F] [Module ℂ F]
+    [AddCommGroup H] [Module ℂ H] [c₁ : TauCeti.Comodule ℂ B E]
+    [c₂ : TauCeti.Comodule ℂ B F] [c₃ : TauCeti.Comodule ℂ B H]
+    (c : TauCeti.Comodule ℂ B (F ⊗[ℂ] H)) (hc : c = tensor ℂ B F H)
+    (x y : E ⊗[ℂ] (F ⊗[ℂ] H)) :
+    letI := c
+    letI := tensor ℂ B E F
+    letI := tensor ℂ B E (F ⊗[ℂ] H)
+    letI := tensor ℂ B (E ⊗[ℂ] F) H
+    (CompactHecke.coinvariantRelations B _).mkQ x =
+      (CompactHecke.coinvariantRelations B _).mkQ y →
+    (CompactHecke.coinvariantRelations B _).mkQ ((TensorProduct.assoc ℂ E F H).symm x) =
+      (CompactHecke.coinvariantRelations B _).mkQ ((TensorProduct.assoc ℂ E F H).symm y) := by
+  subst c
+  letI := tensor ℂ B F H
+  letI := tensor ℂ B E F
+  letI := tensor ℂ B E (F ⊗[ℂ] H)
+  letI := tensor ℂ B (E ⊗[ℂ] F) H
+  intro h
+  exact congrArg (CompactHecke.coinvariantMap
+    (tensorAssocInv (B := B) (X := E) (Y := F) (Z := H))) h
 
 private theorem averagedCoefficientHom_eq_of_projection_eq :
     letI : TauCeti.Comodule ℂ B (Tr).V := (Tr).coaction
@@ -77,10 +102,11 @@ private theorem averagedCoefficientHom_eq_of_projection_eq :
     rationalChainComodule (cN) (CY).coaction Q.degree
   letI := tensor ℂ B (U) (Module.Dual ℂ (Tr).V)
   intro q q' hq
-  let reassociation : Hom ℂ B (Chains (N) (CY).V Q.degree)
-      ((U) ⊗[ℂ] Module.Dual ℂ (Tr).V) :=
-    tensorAssocInv (B := B) (X := ⋀[ℂ]^Q.degree (N)) (Y := (VZ).V) (Z := Module.Dual ℂ (Tr).V)
-  have he := congrArg (CompactHecke.coinvariantMap reassociation) hq
+  have he := reassociation_projection_eq
+    (E := ⋀[ℂ]^Q.degree (N)) (F := (VZ).V) (H := Module.Dual ℂ (Tr).V)
+    (c₁ := exteriorPowerComodule (cN) Q.degree) (c₂ := (VZ).coaction)
+    (c₃ := finiteDual (Tr).coaction hB) (CY).coaction
+    (compactMultiplicityCoefficient_coaction Q hC hB Z T) q q' hq
   exact congrArg (fun x ↦
     (rightDualCoinvariantHomEquiv (W := (Tr).V) («U» := U)
       (Tr).coaction (cU) hB S hS j₀ hj₀ x).toLinearMap) he
@@ -148,7 +174,7 @@ theorem compactBottomLayer_compactHomIsoLeviHom_coefficient :
     letI : TauCeti.Comodule ℂ B (QT) := cQT
     letI : TauCeti.Comodule ℂ B (Chains (N) (CY).V Q.degree) :=
       rationalChainComodule (cN) (CY).coaction Q.degree
-    ∀ (f : T ⟶ ((DB) Q.degree).obj (Q.oppositeInducedCompactSubmodule hC Z).asGKModule)
+    ∀ (f : T ⟶ ((DB) Q.degree).obj (Q.oppositeInducedCompactSubmodule hC Z).asGK)
       (ξ : (K).cycles Q.degree),
       (bU).hom f = (K).homologyπ Q.degree ξ →
       ∀ q : Chains (N) (CY).V Q.degree,

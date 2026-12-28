@@ -14,7 +14,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-- Compatible conjugations of the coordinate and Lie algebras of an algebraic real pair. -/
 structure PairConjugation {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing g] [LieAlgebra ℂ g] (P : PairCoordinates B g) where
+    [LieRing g] [LieAlgebra ℂ g] (P : GKCoordinates B g) where
   coordinate : CoordinateConjugation B
   lie : g ≃ₛₗ[starRingEnd ℂ] g
   involutive : Function.Involutive lie
@@ -24,11 +24,11 @@ structure PairConjugation {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
       atPoint (coordinate.point p).ofConv P.adjoint (lie x)
   inclusion : ∀ D, lie (P.inclusion D) = P.inclusion (coordinate.tangent D)
 
-namespace GKModule
+namespace Representations
 
 universe b u
 variable {B : Type b} {g : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (X : GKModule.{u} P) (γ : PairConjugation P)
+  {P : GKCoordinates B g} [R : P.Presentation] (X : Representations.{u} P) (γ : PairConjugation P)
   (hB : AlgebraicPointsSeparate B)
 
 local notation "Vbar" => ConjugateSpace X.V
@@ -57,12 +57,10 @@ private def conjugateAction : g →ₗ⁅ℂ⁆ Module.End ℂ Vbar where
   rw [(e).symm_apply_apply]
 
 /-- Conjugation of a module for a real algebraic pair. -/
-abbrev conjugateModule : GKModule.{u} P where
-  V := ModuleCat.of ℂ Vbar
-  action := conjugateAction X γ
-  coaction := Cbar
-  compatible := by
-    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+abbrev conjugateModule : Representations.{u} P :=
+  Representations.ofCoefficients (ModuleCat.of ℂ Vbar) (conjugateAction X γ)
+    (Cbar) <| by
+    refine (GKCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
     · intro D
       apply LinearMap.ext
       intro z
@@ -96,11 +94,20 @@ abbrev conjugateModule : GKModule.{u} P where
 
 /-- The rational Hermitian dual is the restricted dual of the conjugate module. -/
 def restrictedHermitianDual (hP : EnvelopingCoaction.PreservesBracket P.adjoint) :
-    GKModule.{max b u} P :=
+    Representations.{max b u} P :=
   restrictedDualModule (conjugateModule X γ hB) hB hP
 
+@[simp] theorem conjugateModule_coaction : (conjugateModule X γ hB).coaction = Cbar :=
+  R.action_injective (Representations.action_coaction (conjugateModule X γ hB))
+
+theorem restrictedHermitianDual_coaction
+    (hP : EnvelopingCoaction.PreservesBracket P.adjoint) :
+    (restrictedHermitianDual X γ hB hP).coaction =
+      restrictedDualCoaction (conjugateModule X γ hB).coaction hB :=
+  R.action_injective (Representations.action_coaction (restrictedHermitianDual X γ hB hP))
+
 local notation "E" =>
-  restrictedDualEvaluation (GKModule.coaction (conjugateModule X γ hB)) hB
+  restrictedDualEvaluation (Representations.coaction (conjugateModule X γ hB)) hB
 
 /-- Evaluation of a rational Hermitian functional as an ordinary conjugate-linear functional. -/
 def restrictedHermitianEvaluation (hP : EnvelopingCoaction.PreservesBracket P.adjoint) :
@@ -137,11 +144,12 @@ theorem restrictedHermitianDual_atPoint
     restrictedHermitianEvaluation X γ hB hP
       (atPoint p.ofConv (restrictedHermitianDual X γ hB hP).coaction f) v =
       restrictedHermitianEvaluation X γ hB hP f (atPoint (γ.coordinate.point p⁻¹).ofConv X.coaction v) := by
+  rw [restrictedHermitianDual_coaction]
   change E (atPoint p.ofConv (restrictedDualCoaction (conjugateModule X γ hB).coaction hB) f) (e v) =
     E f (e (atPoint (γ.coordinate.point p⁻¹).ofConv X.coaction v))
   have he : atPoint (p⁻¹).ofConv (conjugateModule X γ hB).coaction (e v) =
       e (atPoint (γ.coordinate.point p⁻¹).ofConv X.coaction v) :=
-    conjugateCoaction_atPoint γ.coordinate X.coaction hB p⁻¹ v
+    by rw [conjugateModule_coaction]; exact conjugateCoaction_atPoint γ.coordinate X.coaction hB p⁻¹ v
   exact (restrictedDual_atPoint (conjugateModule X γ hB).coaction hB p f (e v)).trans
     (congrArg (E f) he)
 
@@ -152,6 +160,22 @@ variable {Y : Type*} [AddCommGroup Y] [Module ℂ Y] (d : TauCeti.Comodule ℂ B
   (hf : ∀ (p : WithConv (B →ₐ[ℂ] ℂ)) (y : Y) (v : X.V),
     f (atPoint p.ofConv d y) v = f y (atPoint (γ.coordinate.point p⁻¹).ofConv X.coaction v))
 
+private def conjugateFunctional : Y →ₗ[ℂ] Module.Dual ℂ Vbar :=
+    { toFun := fun y ↦ (f y).comp (e).symm.toLinearMap
+      map_add' := fun y z ↦ LinearMap.ext fun v ↦ LinearMap.congr_fun (f.map_add y z) _
+      map_smul' := fun a y ↦ LinearMap.ext fun v ↦ LinearMap.congr_fun (f.map_smul a y) _ }
+
+include hf in
+private theorem conjugateFunctional_natural (p : WithConv (B →ₐ[ℂ] ℂ)) (y : Y) (z : Vbar) :
+    conjugateFunctional X f (atPoint p.ofConv d y) z =
+      conjugateFunctional X f y (atPoint (p⁻¹).ofConv (conjugateModule X γ hB).coaction z) := by
+    obtain ⟨v, rfl⟩ := (e).surjective z
+    rw [conjugateModule_coaction]
+    change f (atPoint p.ofConv d y) ((e).symm (e v)) =
+      f y ((e).symm (atPoint (p⁻¹).ofConv Cbar (e v)))
+    rw [(e).symm_apply_apply, conjugateCoaction_atPoint, (e).symm_apply_apply]
+    exact hf p y v
+
 include hf in
 /-- A rationally equivariant linear map into the full Hermitian dual lifts to its rational part. -/
 def restrictedHermitianLift :
@@ -160,19 +184,16 @@ def restrictedHermitianLift :
     Hom ℂ B Y (restrictedHermitianDual X γ hB hP).V := by
   letI := d
   letI := (restrictedHermitianDual X γ hB hP).coaction
-  let c := Cbar
-  let F : Y →ₗ[ℂ] Module.Dual ℂ Vbar :=
-    { toFun := fun y ↦ (f y).comp (e).symm.toLinearMap
-      map_add' := fun y z ↦ LinearMap.ext fun v ↦ LinearMap.congr_fun (f.map_add y z) _
-      map_smul' := fun a y ↦ LinearMap.ext fun v ↦ LinearMap.congr_fun (f.map_smul a y) _ }
-  have hF (p : WithConv (B →ₐ[ℂ] ℂ)) (y : Y) (z : Vbar) :
-      F (atPoint p.ofConv d y) z = F y (atPoint (p⁻¹).ofConv c z) := by
-    obtain ⟨v, rfl⟩ := (e).surjective z
-    change f (atPoint p.ofConv d y) ((e).symm (e v)) =
-      f y ((e).symm (atPoint (p⁻¹).ofConv Cbar (e v)))
-    rw [(e).symm_apply_apply, conjugateCoaction_atPoint, (e).symm_apply_apply]
-    exact hf p y v
-  exact restrictedDualLift c hB d F hF
+  let c := (conjugateModule X γ hB).coaction
+  let F := conjugateFunctional X f
+  have hF := conjugateFunctional_natural X γ hB d f hf
+  let G := restrictedDualLift c hB d F hF
+  refine ⟨G.toLinearMap, ?_⟩
+  change G.toLinearMap.rTensor B ∘ₗ d.coact =
+    (restrictedHermitianDual X γ hB hP).coact.comp G.toLinearMap
+  unfold coact
+  rw [restrictedHermitianDual_coaction]
+  exact G.map_coact
 
 theorem restrictedHermitianLift_evaluation (y : Y) (v : X.V) :
     letI := d
@@ -181,14 +202,15 @@ theorem restrictedHermitianLift_evaluation (y : Y) (v : X.V) :
       f y v := by
   let := d
   let := (restrictedHermitianDual X γ hB hP).coaction
-  let c := Cbar
+  let c := (conjugateModule X γ hB).coaction
   let := restrictedDualCoaction c hB
-  unfold restrictedHermitianEvaluation restrictedHermitianLift
-  change restrictedDualEvaluation c hB (restrictedDualLift c hB d _ _ y) (e v) = f y v
-  exact (LinearMap.congr_fun (restrictedDualLift_evaluation c hB d _ _ y) (e v)).trans
+  let F := conjugateFunctional X f
+  have hF := conjugateFunctional_natural X γ hB d f hf
+  change restrictedDualEvaluation c hB (restrictedDualLift c hB d F hF y) (e v) = f y v
+  exact (LinearMap.congr_fun (restrictedDualLift_evaluation c hB d F hF y) (e v)).trans
     (congrArg (f y) ((e).symm_apply_apply v))
 
 end Lift
 
-end GKModule
+end Representations
 end ClassicalFPP

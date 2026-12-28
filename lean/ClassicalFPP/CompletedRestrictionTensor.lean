@@ -1,6 +1,7 @@
 import ClassicalFPP.RegularCompletionRestriction
 import ClassicalFPP.PairRestrictedDualRestriction
 import ClassicalFPP.BernsteinAdjunction
+import ClassicalFPP.PairTensorAdjunction
 
 noncomputable section
 open scoped TensorProduct
@@ -81,12 +82,12 @@ variable {C ι g : Type u} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
-  {P : PairCoordinates C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  {P : GKCoordinates C g} [P.Presentation] (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hC : AlgebraicPointsSeparate C)
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] (X : GKModule.{u} P)
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V] (X : Representations.{u} P)
 
 local notation "Y" => CategoryTheory.Functor.obj
-  (GKModule.tensorRight (GKModule.finiteDualModule hC T) hC) X
+  (Representations.tensorRight (Representations.finiteDualModule hC T) hC) X
 local notation "Θ" => regularCompletionTensorDualEquiv D hD hfin i₀ h₀ hP hC T X
 local notation "W" => RegularCompletion D hD hfin hP X ⊗[ℂ] Module.Dual ℂ T.V
 
@@ -110,7 +111,7 @@ theorem regularCompletionTensorDualEquiv_lie (x : g)
       (((TensorProduct.map
           (regularCompletionEnvelopingAction D hD hfin hP X
             (UniversalEnvelopingAlgebra.ι ℂ x)) LinearMap.id +
-        TensorProduct.map LinearMap.id ((GKModule.finiteDualModule hC T).action x)) :
+        TensorProduct.map LinearMap.id ((Representations.finiteDualModule hC T).action x)) :
         Module.End ℂ W) ((Θ) F)) := by
   apply (Θ).symm.injective
   simpa only [LinearEquiv.symm_apply_apply] using
@@ -135,11 +136,11 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C]
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g}
-  (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  (X : GKModule.{u} P)
+  (X : Representations.{u} P)
 
 local notation "ℋ" => algebra D hD hDfin P hP
 local notation "ℋ₀" => algebra S hS hSfin Q hQ
@@ -157,15 +158,15 @@ attribute [local irreducible] action regularCompletionCompactAction
 variable (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
   (hC : ClassicalFPP.RationalComodule.AlgebraicPointsSeparate C)
   (hB : ClassicalFPP.RationalComodule.AlgebraicPointsSeparate B)
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V]
 
-local notation "Tᵛ" => GKModule.finiteDualModule hC T
-local notation "T₀" => GKModule.restrictCompact r T
+local notation "Tᵛ" => Representations.finiteDualModule hC T
+local notation "T₀" => Representations.restrictCompact r T
 local instance restrictedFinite : FiniteDimensional ℂ (T₀).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
-local notation "T₀ᵛ" => GKModule.finiteDualModule hB (T₀)
-local notation "Y" => CategoryTheory.Functor.obj (GKModule.tensorRight (Tᵛ) hC) X
-local notation "V" => CategoryTheory.Functor.obj (GKModule.tensorRight (T₀ᵛ) hB) (RX)
+local notation "T₀ᵛ" => Representations.finiteDualModule hB (T₀)
+local notation "Y" => CategoryTheory.Functor.obj (Representations.tensorRight (Tᵛ) hC) X
+local notation "V" => CategoryTheory.Functor.obj (Representations.tensorRight (T₀ᵛ) hB) (RX)
 local notation "ιX" => completedRestrictionInclusion D hD hDfin S hS hSfin r hP hQ X
 local notation "Ψ" => LinearEquiv.symm (regularCompletionTensorDualEquiv D hD hDfin i₀ h₀ hP hC T X)
 
@@ -185,7 +186,7 @@ theorem completedRestrictionTensorInverseFull_atPoint (p : B →ₐ[ℂ] ℂ) (z
         (completedRestrictionTensorInverseFull D hD hDfin S hS hSfin r hP hQ X
           i₀ h₀ hC hB T z) := by
   let p' : WithConv (B →ₐ[ℂ] ℂ) := toConv p
-  let q : WithConv (C →ₐ[ℂ] ℂ) := GKModule.restrictCompactPoints r p'
+  let q : WithConv (C →ₐ[ℂ] ℂ) := Representations.restrictCompactPoints r p'
   induction z using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | add z w hz hw => simp only [map_add, hz, hw]
@@ -198,13 +199,13 @@ theorem completedRestrictionTensorInverseFull_atPoint (p : B →ₐ[ℂ] ℂ) (z
         atPoint q.ofConv (ClassicalFPP.RationalComodule.finiteDual T.coaction hC) φ := by
       apply LinearMap.ext
       intro t
-      have ht := GKModule.restrictCompact_atPoint r T (p'⁻¹).ofConv t
+      have ht := Representations.restrictCompact_atPoint r T (p'⁻¹).ofConv t
       change atPoint (p'⁻¹).ofConv (T₀).coaction t =
-        atPoint ((GKModule.restrictCompactPoints r) (p'⁻¹)).ofConv T.coaction t at ht
+        atPoint ((Representations.restrictCompactPoints r) (p'⁻¹)).ofConv T.coaction t at ht
       rw [map_inv] at ht
-      exact (GKModule.finiteDualModule_atPoint hB (T₀) p' φ t).trans
-        ((congrArg φ ht).trans (GKModule.finiteDualModule_atPoint hC T q φ t).symm)
-    have hz := atPoint_tensor p (RX).coaction (T₀ᵛ).coaction v φ
+      exact (Representations.finiteDualModule_atPoint hB (T₀) p' φ t).trans
+        ((congrArg (show Module.Dual ℂ T.V from φ) ht).trans (finiteDual_atPoint T.coaction hC q φ t).symm)
+    have hz := Representations.tensorProduct_atPoint hB (RX) (T₀ᵛ) p v φ
     change (Ψ) (((ιX).rTensor (Module.Dual ℂ T.V)) (atPoint p (V).coaction (v ⊗ₜ[ℂ] φ))) =
       regularCompletionAtPoint D hD hDfin hP (Y) q ((Ψ) ((ιX) v ⊗ₜ[ℂ] φ))
     have h₁ := (congrArg
@@ -284,7 +285,7 @@ theorem completedRestrictionTensorInverseFull_lie (x : g) (z : (V).V) :
   | zero => simp only [map_zero]
   | add z w hz hw => simp only [map_add, hz, hw]
   | tmul v φ =>
-    have hd := GKModule.tensorProduct_action_tmul (RX) (T₀ᵛ) hB x v φ
+    have hd := Representations.tensorProduct_action_tmul (RX) (T₀ᵛ) hB x v φ
     have hx := completedRestrictionInclusion_lie D hD hDfin S hS hSfin r hP hQ X x v
     have hφ : (T₀ᵛ).action x φ = (Tᵛ).action x φ := rfl
     have h₁ := (completedRestrictionTensorInverseFull_tmul
@@ -320,7 +321,7 @@ set_option maxHeartbeats 220000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The inverse tensor comparison is a homomorphism of algebraic joint modules. -/
 def completedRestrictionTensorInverse : (V) ⟶ (RY) := by
-  refine GKModule.ofMap (L₀) ⟨?_, ?_⟩
+  refine Representations.ofMap (L₀) ⟨?_, ?_⟩
   · intro x z
     apply completedRestrictionInclusion_injective D hD hDfin S hS hSfin r hP hQ (Y)
     exact (completedRestrictionTensorInverseFull_lie
@@ -339,7 +340,7 @@ def completedRestrictionTensorInverse : (V) ⟶ (RY) := by
 local notation "Θ" => regularCompletionTensorDualEquiv D hD hDfin i₀ h₀ hP hC T X
 local notation "E" => tensorEvaluation (U := T.V)
   (W := RegularCompletion D hD hDfin hP X)
-local notation "W" => CategoryTheory.Functor.obj (GKModule.tensorRight (T₀) hB) (RY)
+local notation "W" => CategoryTheory.Functor.obj (Representations.tensorRight (T₀) hB) (RY)
 
 /-- Evaluation of the full comparison on a finite-dimensional argument. -/
 def completedRestrictionTensorForwardEvaluationFull :
@@ -386,7 +387,7 @@ theorem completedRestrictionTensorForwardEvaluationFull_atPoint
       regularCompletionCompactAction (P := P) D hD hDfin hP X
         (pull (toConv p.toLinearMap)) (J z) := by
   let p' : WithConv (B →ₐ[ℂ] ℂ) := toConv p
-  let q : WithConv (C →ₐ[ℂ] ℂ) := GKModule.restrictCompactPoints r p'
+  let q : WithConv (C →ₐ[ℂ] ℂ) := Representations.restrictCompactPoints r p'
   induction z using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | add z w hz hw => simp only [map_add, hz, hw]
@@ -395,9 +396,9 @@ theorem completedRestrictionTensorForwardEvaluationFull_atPoint
       D hD hDfin S hS hSfin r hP hQ (Y) (toConv p.toLinearMap) v
     change (ιY) (atPoint p (RY).coaction v) =
       regularCompletionAtPoint D hD hDfin hP (Y) q ((ιY) v) at hv
-    have ht := GKModule.restrictCompact_atPoint r T p t
+    have ht := Representations.restrictCompact_atPoint r T p t
     change atPoint p (T₀).coaction t = atPoint q.ofConv T.coaction t at ht
-    have h₁ := congrArg (J) (atPoint_tensor p (RY).coaction (T₀).coaction v t)
+    have h₁ := congrArg (J) (Representations.tensorProduct_atPoint hB (RY) (T₀) p v t)
     have h₂ := completedRestrictionTensorForwardEvaluationFull_tmul
       D hD hDfin S hS hSfin r hP hQ X i₀ h₀ hC hB T
       (atPoint p (RY).coaction v) (atPoint p (T₀).coaction t)
@@ -433,11 +434,12 @@ private theorem completionTensorEvaluation_lie (x : g)
     intro φ
     apply LinearMap.ext
     intro u
-    exact GKModule.finiteDualModule_action_apply hC T x φ u
+    exact Representations.finiteDualModule_action_apply hC T x φ u
   have he := (eq_sub_iff_add_eq).mp (tensorEvaluation_lie a b z t)
   exact (congrArg
     (fun k : Module.End ℂ (Module.Dual ℂ T.V) ↦
-      (E) (((TensorProduct.map a LinearMap.id + TensorProduct.map LinearMap.id k) :
+      (E) (((TensorProduct.map a (LinearMap.id : Module.End ℂ (Module.Dual ℂ T.V)) +
+          TensorProduct.map LinearMap.id k) :
         Module.End ℂ (RegularCompletion D hD hDfin hP X ⊗[ℂ] Module.Dual ℂ T.V)) z) t +
           (E) z (b t)) hd).trans he
 
@@ -451,7 +453,7 @@ theorem completedRestrictionTensorForwardEvaluationFull_lie (x : g) (z : (W).V) 
   | zero => simp only [map_zero]
   | add z w hz hw => simp only [map_add, hz, hw]
   | tmul v t =>
-    have hs := GKModule.tensorProduct_action_tmul (RY) (T₀) hB x v t
+    have hs := Representations.tensorProduct_action_tmul (RY) (T₀) hB x v t
     have hx := completedRestrictionInclusion_lie D hD hDfin S hS hSfin r hP hQ (Y) x v
     have hact := regularCompletionTensorDualEquiv_lie D hD hDfin i₀ h₀ hP hC T X x ((ιY) v)
     have h₁ := completedRestrictionTensorForwardEvaluationFull_tmul
@@ -518,7 +520,7 @@ set_option maxHeartbeats 220000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Forward evaluation is a homomorphism of algebraic joint modules. -/
 def completedRestrictionTensorForwardEvaluation : (W) ⟶ (RX) := by
-  refine GKModule.ofMap (J₀) ⟨?_, ?_⟩
+  refine Representations.ofMap (J₀) ⟨?_, ?_⟩
   · intro x z
     apply completedRestrictionInclusion_injective D hD hDfin S hS hSfin r hP hQ X
     exact (completedRestrictionTensorForwardEvaluationFull_lie
@@ -535,7 +537,7 @@ def completedRestrictionTensorForwardEvaluation : (W) ⟶ (RX) := by
 
 /-- Tensor-Hom transposition of forward evaluation. -/
 def completedRestrictionTensorForward : (RY) ⟶ (V) :=
-  GKModule.tensorDualHomLinearEquiv hB (T₀) (RY) (RX)
+  Representations.tensorDualHomLinearEquiv hB (T₀) (RY) (RX)
     (completedRestrictionTensorForwardEvaluation D hD hDfin S hS hSfin r hP hQ X i₀ h₀ hC hB T)
 
 
@@ -547,38 +549,38 @@ local notation "jT" => TensorProduct.map (ιX) (LinearMap.id : Module.End ℂ (M
 
 /-- The forward pair map is the full tensor comparison on the containing completions. -/
 theorem completedRestrictionTensorForward_underlying (v : (RY).V) :
-    jT (GKModule.linearMap (Fwd) v) = (Θ) ((ιY) v) := by
+    jT (Representations.linearMap (Fwd) v) = (Θ) ((ιY) v) := by
   apply (E).injective
   apply LinearMap.ext
   intro t
-  have he := GKModule.tensorDualHomLinearEquiv_apply_eval hB (T₀)
+  have he := Representations.tensorDualHomLinearEquiv_apply_eval hB (T₀)
     (completedRestrictionTensorForwardEvaluation
       D hD hDfin S hS hSfin r hP hQ X i₀ h₀ hC hB T) v t
-  exact (tensorEvaluation_rTensor (ιX) (GKModule.linearMap (Fwd) v) t).trans
+  exact (tensorEvaluation_rTensor (ιX) (Representations.linearMap (Fwd) v) t).trans
     ((congrArg (ιX) he).trans
       (completedRestrictionTensorForwardEvaluationFull_tmul
         D hD hDfin S hS hSfin r hP hQ X i₀ h₀ hC hB T v t))
 
 theorem completedRestrictionTensorInverse_underlying (z : (V).V) :
-    (ιY) (GKModule.linearMap (Inv) z) = (Ψ) (jT z) := rfl
+    (ιY) (Representations.linearMap (Inv) z) = (Ψ) (jT z) := rfl
 
 theorem completedRestrictionTensor_right_inv (v : (RY).V) :
-    GKModule.linearMap (Inv) (GKModule.linearMap (Fwd) v) = v := by
+    Representations.linearMap (Inv) (Representations.linearMap (Fwd) v) = v := by
   apply completedRestrictionInclusion_injective D hD hDfin S hS hSfin r hP hQ (Y)
   exact (completedRestrictionTensorInverse_underlying
-    D hD hDfin S hS hSfin r hP hQ X i₀ h₀ hC hB T (GKModule.linearMap (Fwd) v)).trans
+    D hD hDfin S hS hSfin r hP hQ X i₀ h₀ hC hB T (Representations.linearMap (Fwd) v)).trans
     ((congrArg (Ψ) (completedRestrictionTensorForward_underlying
       D hD hDfin S hS hSfin r hP hQ X i₀ h₀ hC hB T v)).trans
         ((Θ).symm_apply_apply ((ιY) v)))
 
 theorem completedRestrictionTensor_left_inv (z : (V).V) :
-    GKModule.linearMap (Fwd) (GKModule.linearMap (Inv) z) = z := by
+    Representations.linearMap (Fwd) (Representations.linearMap (Inv) z) = z := by
   have hi : Function.Injective (jT) :=
     Module.Flat.rTensor_preserves_injective_linearMap (ιX)
       (completedRestrictionInclusion_injective D hD hDfin S hS hSfin r hP hQ X)
   apply hi
   exact (completedRestrictionTensorForward_underlying
-    D hD hDfin S hS hSfin r hP hQ X i₀ h₀ hC hB T (GKModule.linearMap (Inv) z)).trans
+    D hD hDfin S hS hSfin r hP hQ X i₀ h₀ hC hB T (Representations.linearMap (Inv) z)).trans
     ((congrArg (Θ) (completedRestrictionTensorInverse_underlying
       D hD hDfin S hS hSfin r hP hQ X i₀ h₀ hC hB T z)).trans
         ((Θ).apply_symm_apply (jT z)))
@@ -588,12 +590,12 @@ def completedRestrictionTensorDualIso : (RY) ≅ (V) where
   hom := Fwd
   inv := Inv
   hom_inv_id := by
-    apply GKModule.hom_ext
+    apply Representations.hom_ext
     apply LinearMap.ext
     intro v
     exact completedRestrictionTensor_right_inv D hD hDfin S hS hSfin r hP hQ X i₀ h₀ hC hB T v
   inv_hom_id := by
-    apply GKModule.hom_ext
+    apply Representations.hom_ext
     apply LinearMap.ext
     intro z
     exact completedRestrictionTensor_left_inv D hD hDfin S hS hSfin r hP hQ X i₀ h₀ hC hB T z
@@ -606,56 +608,56 @@ local notation "density" => CompactHecke.regularDensityEquiv D hD hDfin i₀ h�
 theorem completedRestrictionTensorInverse_density
     (v : (RX).V) (φ : Module.Dual ℂ T.V) (a : C) (t : T.V) :
     letI := T.coaction
-    GKModule.tensorDualEval hC T X
-        (((ιY) (GKModule.linearMap (Inv) (v ⊗ₜ[ℂ] φ))).val (iK (density a))) t =
+    Representations.tensorDualEval hC T X
+        (((ιY) (Representations.linearMap (Inv) (v ⊗ₜ[ℂ] φ))).val (iK (density a))) t =
       ((ιX) v).val (iK (density (a * matrixCoefficient (C := C) φ t))) := by
   let _ := T.coaction
-  have hi : (ιY) (GKModule.linearMap (Inv) (v ⊗ₜ[ℂ] φ)) =
+  have hi : (ιY) (Representations.linearMap (Inv) (v ⊗ₜ[ℂ] φ)) =
       (Ψ) ((ιX) v ⊗ₜ[ℂ] φ) :=
     completedRestrictionTensorInverseFull_tmul D hD hDfin S hS hSfin r hP hQ X
       i₀ h₀ hC hB T v φ
   exact (congrArg
     (fun F : RegularCompletion D hD hDfin hP (Y) ↦
-      GKModule.tensorDualEval hC T X (F.val (iK (density a))) t) hi).trans
+      Representations.tensorDualEval hC T X (F.val (iK (density a))) t) hi).trans
     (regularCompletionTensorDualEquiv_symm_tmul_eval
       D hD hDfin i₀ h₀ hP hC T X ((ιX) v) φ a t)
 
 
 local notation "Res" => completedRestrictionFunctor D hD hDfin S hS hSfin r hP hQ
-local notation "G" => GKModule.tensorRight (Tᵛ) hC
-local notation "G₀" => GKModule.tensorRight (T₀ᵛ) hB
+local notation "G" => Representations.tensorRight (Tᵛ) hC
+local notation "G₀" => Representations.tensorRight (T₀ᵛ) hB
 
 set_option maxHeartbeats 300000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The inverse tensor comparison is natural in the ambient coefficient. -/
-theorem completedRestrictionTensorInverse_naturality {X' : GKModule.{u} P} (f : X ⟶ X') :
+theorem completedRestrictionTensorInverse_naturality {X' : Representations.{u} P} (f : X ⟶ X') :
     (G₀).map ((Res).map f) ≫
         completedRestrictionTensorInverse D hD hDfin S hS hSfin r hP hQ X' i₀ h₀ hC hB T =
       (Inv) ≫ (Res).map ((G).map f) := by
   let _ := T.coaction
-  apply GKModule.hom_ext
+  apply Representations.hom_ext
   refine TensorProduct.ext' (fun (v : (RX).V) (φ : Module.Dual ℂ T.V) ↦ ?_)
-  let w := GKModule.linearMap ((Res).map f) v
-  let z := GKModule.linearMap (Inv) (v ⊗ₜ[ℂ] φ)
+  let w := Representations.linearMap ((Res).map f) v
+  let z := Representations.linearMap (Inv) (v ⊗ₜ[ℂ] φ)
   let incl' := completedRestrictionInclusion D hD hDfin S hS hSfin r hP hQ ((G).obj X')
   let Fleft : RegularCompletion D hD hDfin hP ((G).obj X') :=
-    incl' (GKModule.linearMap
+    incl' (Representations.linearMap
       (completedRestrictionTensorInverse D hD hDfin S hS hSfin r hP hQ X' i₀ h₀ hC hB T)
         (w ⊗ₜ[ℂ] φ))
   let Fright : RegularCompletion D hD hDfin hP ((G).obj X') :=
-    incl' (GKModule.linearMap ((Res).map ((G).map f)) z)
+    incl' (Representations.linearMap ((Res).map ((G).map f)) z)
   apply completedRestrictionInclusion_injective D hD hDfin S hS hSfin r hP hQ ((G).obj X')
   change Fleft = Fright
   apply (regularCompactRestrictionEquiv D hD hDfin hP ((G).obj X')).injective
   apply Subtype.ext
   apply LinearMap.ext
   intro k
-  apply (GKModule.tensorDualEval hC T X').injective
+  apply (Representations.tensorDualEval hC T X').injective
   apply LinearMap.ext
   intro t
   let a := (density).symm k
   have ha : density a = k := (density).apply_symm_apply k
-  let ev' := GKModule.tensorDualEval hC T X'
+  let ev' := Representations.tensorDualEval hC T X'
   have hL₀ := congrArg (fun y : ((G).obj X').V ↦ ev' y t)
     (regularCompactRestrictionEquiv_apply D hD hDfin hP ((G).obj X') Fleft k)
   have hR₀ := congrArg (fun y : ((G).obj X').V ↦ ev' y t)
@@ -671,12 +673,12 @@ theorem completedRestrictionTensorInverse_naturality {X' : GKModule.{u} P} (f : 
   have hm := completedRestrictionFunctor_map_apply D hD hDfin S hS hSfin r hP hQ
     ((G).map f) z (iK (density a))
   have hr : ev' (Fright.val (iK (density a))) t =
-      GKModule.linearMap f (GKModule.tensorDualEval hC T X (z.val.val (iK (density a))) t) :=
+      Representations.linearMap f (Representations.tensorDualEval hC T X (z.val.val (iK (density a))) t) :=
     (congrArg (fun y : ((G).obj X').V ↦ ev' y t) hm).trans
-      (tensorEvaluation_rTensor (GKModule.linearMap f) (z.val.val (iK (density a))) t)
+      (tensorEvaluation_rTensor (Representations.linearMap f) (z.val.val (iK (density a))) t)
   have hd : ev' (Fleft.val (iK (density a))) t =
       ev' (Fright.val (iK (density a))) t :=
-    hLd.trans (hw.trans ((congrArg (GKModule.linearMap f) hRd).symm.trans hr.symm))
+    hLd.trans (hw.trans ((congrArg (Representations.linearMap f) hRd).symm.trans hr.symm))
   exact hL₀.trans (hLk.symm.trans (hd.trans (hRk.trans hR₀.symm)))
 
 /-- The tensor identity for completed restriction, natural in the ambient module. -/

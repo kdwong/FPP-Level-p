@@ -100,7 +100,7 @@ theorem counit_intertwines (x : g) (v : T) :
       simp [f, cofreeCounit, LinearMap.tensorComponent_tmul, ← Bialgebra.counitAlgHom_apply,
         smul_smul, mul_comm]
 
-variable {P : PairCoordinates B g} (Y : GKModule P) (f : Y.V →ₗ[ℂ] V)
+variable {P : GKCoordinates B g} [P.Presentation] (Y : Representations P) (f : Y.V →ₗ[ℂ] V)
 
 theorem lift_intertwines (hd : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hf : ∀ x y, f (Y.action x y) = σ x (f y)) (x : g) (y : Y.V) :

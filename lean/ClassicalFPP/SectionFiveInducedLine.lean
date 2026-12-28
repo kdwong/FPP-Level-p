@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedModule
 
 /-! The scalar action on a one-dimensional inducing line. -/

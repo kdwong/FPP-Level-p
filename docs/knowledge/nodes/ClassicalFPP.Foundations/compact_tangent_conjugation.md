@@ -12,7 +12,7 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-liesubpaircovariance
-    locator: line 39, ClassicalFPP.PairCoordinates.subpair_inclusion_conjugateTangent
+    locator: line 39, ClassicalFPP.GKCoordinates.subpair_inclusion_conjugateTangent
 lean:
   repository: fpp
   modules:
@@ -21,9 +21,9 @@ lean:
   declarations:
   - ClassicalFPP.conjugateTangent
   - ClassicalFPP.tangentFunctional_conjugateTangent
-  - ClassicalFPP.PairCoordinates.inclusion_conjugateTangent
-  - ClassicalFPP.PairCoordinates.subpair_adjoint_differential
-  - ClassicalFPP.PairCoordinates.subpair_inclusion_conjugateTangent
+  - ClassicalFPP.GKCoordinates.inclusion_conjugateTangent
+  - ClassicalFPP.GKCoordinates.subpair_adjoint_differential
+  - ClassicalFPP.GKCoordinates.subpair_inclusion_conjugateTangent
 verification:
   statement: accepted
   proof: accepted

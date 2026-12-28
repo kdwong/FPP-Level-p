@@ -6,22 +6,22 @@ noncomputable section
 
 open CategoryTheory
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u v
 
 variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g}
+  {P : GKCoordinates A g} [P.Presentation]
 
 /-- When a simple compact type occurs with multiplicity one, any two
 irreducible subquotients containing that type are isomorphic. -/
 theorem nonempty_iso_of_irreducible_subquotients_of_compact_multiplicity_one
-    {V Y₁ Y₂ : GKModule.{u} P}
+    {V Y₁ Y₂ : Representations.{u} P}
     (hA : RationalComodule.AlgebraicPointsSeparate A)
     (hred : RationalComodule.IsLinearlyReductive.{u} A)
     (hY₁ : Y₁.IsIrreducible) (hY₂ : Y₂.IsIrreducible)
-    (hsub₁ : GKModule.IsSubquotient Y₁ V)
-    (hsub₂ : GKModule.IsSubquotient Y₂ V)
+    (hsub₁ : Representations.IsSubquotient Y₁ V)
+    (hsub₂ : Representations.IsSubquotient Y₂ V)
     {T : Type v} [AddCommGroup T] [Module ℂ T] [FiniteDimensional ℂ T]
     (c : TauCeti.Comodule ℂ A T)
     (hs : letI := c; ∀ S : TauCeti.Subcomodule ℂ A T, S = ⊥ ∨ S = ⊤)
@@ -131,4 +131,4 @@ theorem nonempty_iso_of_irreducible_subquotients_of_compact_multiplicity_one
   exact nonempty_iso_of_irreducible_quotients_of_compact_multiplicity_one
     p₁ p₂ hps₁ hps₂ hY₁ hY₂ hred c ⟨f₁, hf₁⟩ ⟨f₂, hf₂⟩ hdim
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

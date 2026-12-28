@@ -1,10 +1,11 @@
+import ClassicalFPP.TrivialTensorRestriction
 import ClassicalFPP.BernsteinCommonAdjunction
 import ClassicalFPP.TrivialCompactLocalUnit
 import ClassicalFPP.PairTensorCoinvariantAdjunction
 import Mathlib.CategoryTheory.Adjunction.Unique
 
 noncomputable section
-open CategoryTheory ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open CategoryTheory ClassicalFPP.Representations ClassicalFPP.RationalComodule
 
 namespace ClassicalFPP.PairHecke
 universe u
@@ -17,8 +18,8 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C]
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g}
-  (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hB : AlgebraicPointsSeparate B)
@@ -39,7 +40,7 @@ def bernsteinCoinvariantIso : (Ind) ⋙ coinvariantFunctor P ≅ coinvariantFunc
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The coinvariant comparison induces ordinary Bernstein reciprocity on maps to trivial coefficients. -/
-theorem bernsteinCoinvariantIso_reciprocity (X : GKModule.{u} Q) (W : ModuleCat.{u} ℂ)
+theorem bernsteinCoinvariantIso_reciprocity (X : Representations.{u} Q) (W : ModuleCat.{u} ℂ)
     (f : coinvariantSpace X ⟶ W) :
     bernsteinHomEquivOfCommonUnit D hD hDfin S hS hSfin r hP hQ
         (trivialCoefficients P W) (hW W) X

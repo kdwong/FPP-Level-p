@@ -6,7 +6,7 @@ import ClassicalFPP.ZuckermanAdjointAction
 noncomputable section
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 
 namespace ClassicalFPP.PairHecke
 
@@ -21,7 +21,7 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C]
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hder : letI := P.adjoint
@@ -64,7 +64,7 @@ def bernsteinAdjointTensorIso (e : G ⋙ Res ≅ Res ⋙ G₀) : Ind ⋙ F ≅ F
   let adj : Ind ⊣ Res := Adj
   exact (Adjunction.ofNatIsoRight (adj.comp a₁) e).leftAdjointUniq (a₂.comp adj)
 
-variable [EnoughProjectives (GKModule.{u} Q)]
+variable [EnoughProjectives (Representations.{u} Q)]
 
 local instance restrictedAdjoint_preservesProjectives : (F₀).PreservesProjectiveObjects :=
   tensorRight_preservesProjectiveObjects hB (U₀)
@@ -79,12 +79,12 @@ evaluations, then the Bernstein projection identifies the Lie algebra action
 on each derived object with the derived image of the inducing action. -/
 theorem bernsteinDerived_adjointAction_of_completion
     (e : G ⋙ Res ≅ Res ⋙ G₀)
-    (he : ∀ Y : GKModule.{u} P,
+    (he : ∀ Y : Representations.{u} P,
       let u : Y ⟶ (G).obj Y := (μᵛ).app Y
       let v : (Res).obj Y ⟶ (G₀).obj ((Res).obj Y) := (νᵛ).app ((Res).obj Y)
       let i : (Res).obj ((G).obj Y) ⟶ (G₀).obj ((Res).obj Y) := e.hom.app Y
       (Res).map u ≫ i = v)
-    {X : GKModule.{u} Q} (J : ProjectiveResolution X) (n : ℕ) :
+    {X : Representations.{u} Q} (J : ProjectiveResolution X) (n : ℕ) :
     (LeftDerived.projectionIsoObj (Ind) (F) (F₀)
       (bernsteinAdjointTensorIso D hD hDfin S hS hSfin r hP hQ hder hC hB e) n J).hom ≫
       (LInd n).map ((ν).app X) = (μ).app ((LInd n).obj X) := by

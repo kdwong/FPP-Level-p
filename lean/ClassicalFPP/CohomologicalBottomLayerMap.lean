@@ -1,16 +1,132 @@
-import ClassicalFPP.CartanCompactLiePairs
-import ClassicalFPP.NormalizedOppositeHermitianFactorization
-import ClassicalFPP.ParabolicCompactDegree
-import ClassicalFPP.OppositeInducedGrading
-import ClassicalFPP.RelativePBWInductionEmbedding
-import ClassicalFPP.CompactOppositeParabolicPair
-import ClassicalFPP.CompactLeviTangentPair
+import ClassicalFPP.LieInductionSubmodule
+import ClassicalFPP.BottomLayerMorphism
 
 noncomputable section
 
 open CategoryTheory LieAlgebra Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule TauCeti.Comodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule TauCeti.Comodule
 open scoped TensorProduct
+
+namespace ClassicalFPP.RationalInduction
+
+attribute [local instance 100] LieRing.ofAssociativeRing
+
+universe u
+
+variable {B : Type u} [CommRing B] [Bialgebra ℂ B]
+
+open Representations in
+private theorem restrict_inflate_coaction
+    {a b d : Type u} [LieRing a] [LieAlgebra ℂ a] [LieRing b] [LieAlgebra ℂ b]
+    [LieRing d] [LieAlgebra ℂ d]
+    {A : GKCoordinates B a} [A.Presentation]
+    {C : GKCoordinates B b} [C.Presentation] {F : GKCoordinates B d} [F.Presentation]
+    (j : a →ₗ⁅ℂ⁆ b) (hj : j.comp A.inclusion = C.inclusion)
+    (ha : (j.toLinearMap.rTensor B).comp A.adjoint.coact = C.adjoint.coact.comp j.toLinearMap)
+    (p : b →ₗ⁅ℂ⁆ d) (hp : p.comp C.inclusion = F.inclusion)
+    (hb : (p.toLinearMap.rTensor B).comp C.adjoint.coact = F.adjoint.coact.comp p.toLinearMap)
+    (Y : Representations.{u} F) :
+    ((restrictLieFunctor j hj ha).obj (inflate p hp hb Y)).coaction = Y.coaction :=
+  (inflate_coaction j hj ha (inflate p hp hb Y)).trans (inflate_coaction p hp hb Y)
+
+open Representations in
+private theorem restrict_inflate_action
+    {a b d : Type u} [LieRing a] [LieAlgebra ℂ a] [LieRing b] [LieAlgebra ℂ b]
+    [LieRing d] [LieAlgebra ℂ d]
+    {A : GKCoordinates B a} [A.Presentation]
+    {C : GKCoordinates B b} [C.Presentation] {F : GKCoordinates B d} [F.Presentation]
+    (j : a →ₗ⁅ℂ⁆ b) (hj : j.comp A.inclusion = C.inclusion)
+    (ha : (j.toLinearMap.rTensor B).comp A.adjoint.coact = C.adjoint.coact.comp j.toLinearMap)
+    (p : b →ₗ⁅ℂ⁆ d) (hp : p.comp C.inclusion = F.inclusion)
+    (hb : (p.toLinearMap.rTensor B).comp C.adjoint.coact = F.adjoint.coact.comp p.toLinearMap)
+    (Y : Representations.{u} F) :
+    ((restrictLieFunctor j hj ha).obj (inflate p hp hb Y)).action =
+      (Y.action.comp p).comp j := by
+  apply LieHom.ext
+  intro x
+  apply LinearMap.ext
+  intro v
+  rfl
+
+section
+
+variable {g : Type u} [LieRing g] [LieAlgebra ℂ g]
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [R : P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
+  (Z : Representations.{u} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
+  (hinc : H.incl.comp Q.inclusion = P.inclusion)
+  (hder : letI := P.adjoint
+    ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
+      coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
+
+local notation "U" => UniversalEnvelopingAlgebra ℂ g
+
+local notation "Ind" => pairModule H P Q Z hP hi hinc hder
+
+/-- The comparison takes each induced generator to the specified vector. -/
+def PreservesInducedGenerators (X : Representations.{u} P) (S : X.StableSubmodule)
+    (F : U → Z.V → X.V) (e : (Ind) ≅ S.asGK) : Prop :=
+  ∀ (a : U) (v : Z.V),
+    S.inclusion (linearMap e.hom (a • compactLieInducedGenerator H Z.action v)) = F a v
+
+private theorem generatedIso (X : Representations.{u} P) (S : X.StableSubmodule)
+    (d : TauCeti.Comodule ℂ B Z.V) (hd : Z.coaction = d) (F : U → Z.V → X.V)
+    (G : letI := EnvelopingCoaction.comodule P.adjoint hP
+         letI := d
+         letI := tensor ℂ B U Z.V
+         letI := X.coaction
+         {f : Hom ℂ B (U ⊗[ℂ] Z.V) X.V // ∀ a : U, ∀ v : Z.V, f (a ⊗ₜ[ℂ] v) = F a v})
+    (α : H →ₗ⁅ℂ⁆ Module.End ℂ Z.V) (hα : Z.action = α)
+    (h : ∃ E : compactLieInducedModule H α ≃ₗ[ℂ] S.asGK.V,
+      (∀ (a : U) (v : Z.V), S.inclusion (E (a • compactLieInducedGenerator H α v)) =
+        F a v) ∧
+      ∀ (x : g) y, E (UniversalEnvelopingAlgebra.ι ℂ x • y) = S.asGK.action x (E y)) :
+    ∃ e : (Ind) ≅ S.asGK,
+      PreservesInducedGenerators H P Q Z hP hi hinc hder X S F e := by
+  subst α
+  obtain ⟨E, he, hact⟩ := h
+  obtain ⟨e, h'⟩ := isoOfGenerators H P Q Z hP hi hinc hder X S d hd E hact G.val
+    (fun a v ↦ (he a v).trans (G.property a v).symm)
+  refine ⟨e, fun a v ↦ ?_⟩
+  exact (congrArg S.inclusion (LinearMap.congr_fun h' _)).trans (he a v)
+
+section
+
+variable {b d : Type u} [LieRing b] [LieAlgebra ℂ b] [LieRing d] [LieAlgebra ℂ d]
+  {C : GKCoordinates B b} [C.Presentation] {A : GKCoordinates B d} [A.Presentation]
+  (j : H →ₗ⁅ℂ⁆ b) (hj : j.comp Q.inclusion = C.inclusion)
+  (ha : (j.toLinearMap.rTensor B).comp Q.adjoint.coact = C.adjoint.coact.comp j.toLinearMap)
+  (p : b →ₗ⁅ℂ⁆ d) (hp : p.comp C.inclusion = A.inclusion)
+  (hb : (p.toLinearMap.rTensor B).comp C.adjoint.coact = A.adjoint.coact.comp p.toLinearMap)
+  (Y : Representations.{u} A)
+
+local notation "VY" => CategoryTheory.Functor.obj (restrictLieFunctor j hj ha)
+  (Representations.inflate p hp hb Y)
+local notation "DY" => LieHom.comp (LieHom.comp Y.action p) j
+
+set_option maxHeartbeats 450000 in
+private theorem generatedInflationIso (X : Representations.{u} P) (S : X.StableSubmodule)
+    (F : U → Y.V → X.V)
+    (G : letI := EnvelopingCoaction.comodule P.adjoint hP
+         letI := Y.coaction
+         letI := tensor ℂ B U Y.V
+         letI := X.coaction
+         {f : Hom ℂ B (U ⊗[ℂ] Y.V) X.V // ∀ a : U, ∀ v : Y.V, f (a ⊗ₜ[ℂ] v) = F a v})
+    (h : ∃ E : compactLieInducedModule H (DY) ≃ₗ[ℂ] S.asGK.V,
+      (∀ (a : U) (v : Y.V), S.inclusion (E (a • compactLieInducedGenerator H (DY) v)) =
+        F a v) ∧
+      ∀ (x : g) y, E (UniversalEnvelopingAlgebra.ι ℂ x • y) = S.asGK.action x (E y)) :
+    ∃ e : pairModule H P Q (VY) hP hi hinc hder ≅ S.asGK,
+      PreservesInducedGenerators H P Q (VY) hP hi hinc hder X S F e :=
+  generatedIso H P Q (VY) hP hi hinc hder X S Y.coaction
+    (restrict_inflate_coaction (A := Q) (C := C) (F := A) j hj ha p hp hb Y)
+    F G (DY) (restrict_inflate_action (A := Q) (C := C) (F := A) j hj ha p hp hb Y) h
+
+end
+
+end
+
+end ClassicalFPP.RationalInduction
 
 namespace ClassicalFPP.ProperThetaStableParabolic
 
@@ -21,8 +137,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (Z : GKModule.{u} Q.leviPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (Z : Representations.{u} Q.leviPair)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "U" => UniversalEnvelopingAlgebra ℂ
@@ -32,7 +148,7 @@ local notation "L" => Q.normalizedLevi Z
 local notation "I" => Q.oppositeInducedPair (L)
 local notation "j" => compactLieInducedGenerator Q.oppositeParabolic (Q.normalizedOppositeAction Z)
 local notation "jL" => compactLieInducedGenerator Q.oppositeParabolic
-  (LieHom.comp (GKModule.action (L)) Q.oppositeLeviProjection)
+  (LieHom.comp (Representations.action (L)) Q.oppositeLeviProjection)
 local notation "M" => Q.compactLieAtLeviGroup hC
 local notation "ResM" => restrictLieFunctor P.k.incl
   (Q.compactLieAtLeviGroup_inclusion hC) (Q.compactLieAtLeviGroup_adjoint hC)
@@ -41,167 +157,12 @@ local notation "ResK" => restrictLieFunctor P.k.incl
 local notation "Γ" => zuckermanDerived (P.compactLiePair_preservesBracket hC)
   (Q.compactLieAtLeviGroup_preservesBracket hC) Q.restriction.toCoalgHom.toLinearMap
 local notation "X" => CategoryTheory.Functor.obj (ResM) (I)
-local notation "cU" => EnvelopingCoaction.comodule (GKCoordinates.adjoint (PairCoordinates.toGKCoordinates (M)))
+local notation "cU" => EnvelopingCoaction.comodule (GKCoordinates.adjoint (M))
   (Q.compactLieAtLeviGroup_preservesBracket hC)
 
-set_option maxHeartbeats 1300000 in
-set_option backward.isDefEq.respectTransparency false in
-private def compactEnvelopingActionHom :
-    letI := cU; letI := (L).coaction; letI := tensor ℂ B (U P.k) (L).V; letI := (X).coaction
-    {f : Hom ℂ B (U P.k ⊗[ℂ] (L).V) (X).V //
-      ∀ a : U P.k, ∀ z : (L).V, f (a ⊗ₜ[ℂ] z) = Umap P.k.incl a • jL z} := by
-  let V := Q.inflateOpposite (L)
-  let _ := (L).coaction
-  let _ := V.coaction
-  let _ := cU
-  let _ := Q.ambientEnvelopingCoaction
-  let _ := tensor ℂ B (U P.k) (L).V
-  let _ := tensor ℂ B (U 𝔤) (L).V
-  let _ := tensor ℂ B (U 𝔤) V.V
-  let _ := (X).coaction
-  let _ := RationalInduction.pairCoaction Q.oppositeParabolic Q.ambientPair Q.oppositePair V
-    Q.ambient_preservesBracket Q.oppositePair_adjoint
-  let c : Hom ℂ B (U P.k) (U 𝔤) :=
-    ⟨(Umap P.k.incl).toLinearMap, EnvelopingCoaction.natural (M).adjoint
-      (Q.compactLieAtLeviGroup_preservesBracket hC) Q.ambientPair.adjoint Q.ambient_preservesBracket
-      P.k.incl (Q.compactLieAtLeviGroup_adjoint hC)⟩
-  let q := RationalInduction.quotientHom Q.oppositeParabolic V.action Q.ambientPair.adjoint
-    Q.ambient_preservesBracket Q.oppositePair.adjoint V.coaction Q.oppositePair_adjoint
-    (RationalInduction.inducing_covariance Q.oppositeParabolic Q.oppositePair V)
-  let f : Hom ℂ B (U P.k ⊗[ℂ] (L).V) (X).V := q.comp (Hom.tensorMap c (Hom.id ℂ B (L).V))
-  refine ⟨f, fun a z ↦ ?_⟩
-  change q (Hom.tensorMap c (Hom.id ℂ B (L).V) (a ⊗ₜ[ℂ] z)) = Umap P.k.incl a • jL z
-  rw [Hom.tensorMap_tmul]
-  let N := compactLieInductionRelations Q.oppositeParabolic V.action
-  change N.mkQ (Umap P.k.incl a ⊗ₜ[ℂ] z) = Umap P.k.incl a • N.mkQ (1 ⊗ₜ[ℂ] z)
-  rw [← map_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-
-set_option maxHeartbeats 1000000 in
-set_option backward.isDefEq.respectTransparency false in
-/-- The compact enveloping algebra applied to the inducing vectors defines
-a rational Lie-stable subspace of the restricted opposite induction. -/
-def oppositeInducedCompactSubmodule : (X).StableSubmodule := by
-  let _ := (L).coaction
-  let _ := cU
-  let _ := tensor ℂ B (U P.k) (L).V
-  let _ := (X).coaction
-  let F := Q.compactEnvelopingActionHom hC Z
-  let f := F.val
-  refine ⟨f.range, ?_⟩
-  intro x w hw
-  obtain ⟨v, rfl⟩ := Hom.mem_range.mp hw
-  clear hw
-  let m := TensorProduct.map ((LinearMap.mul ℂ (U P.k)) (ι x)) (LinearMap.id : (L).V →ₗ[ℂ] (L).V)
-  refine Hom.mem_range.mpr ⟨m v, ?_⟩
-  have he : f.toLinearMap.comp m = ((X).action x).comp f.toLinearMap := by
-    apply TensorProduct.ext'
-    intro a z
-    change f ((ι x * a) ⊗ₜ[ℂ] z) = (X).action x (f (a ⊗ₜ[ℂ] z))
-    calc
-      _ = Umap P.k.incl (ι x * a) • jL z := F.property _ _
-      _ = (X).action x (Umap P.k.incl a • jL z) := by
-        change Umap P.k.incl (ι x * a) • jL z = ι (x : 𝔤) • (Umap P.k.incl a • jL z)
-        rw [map_mul, TauCeti.UniversalEnvelopingAlgebra.map_ι, mul_smul]
-        rfl
-      _ = _ := congrArg ((X).action x) (F.property a z).symm
-  exact LinearMap.congr_fun he v
-
-/-- Each inducing generator belongs to the compact submodule defining the
-bottom layer. -/
-theorem normalizedOppositeGenerator_mem_compactSubmodule (z : (L).V) :
-    letI := (X).coaction
-    (show (X).V from jL z) ∈ (Q.oppositeInducedCompactSubmodule hC Z).carrier := by
-  let _ := (L).coaction
-  let _ := cU
-  let _ := tensor ℂ B (U P.k) (L).V
-  let _ := (X).coaction
-  let F := Q.compactEnvelopingActionHom hC Z
-  have hz : F.val ((1 : U P.k) ⊗ₜ[ℂ] z) = (show (X).V from jL z) := by
-    simpa only [map_one, one_smul] using F.property 1 z
-  exact Hom.mem_range.mpr ⟨_, hz⟩
-
-/-- The compact positive nilradical complements the compact opposite parabolic. -/
-theorem isCompl_compactRadical_oppositeParabolic :
-    IsCompl Q.compactRadicalSubspace (Q.oppositeParabolic.comap P.k.incl).toSubmodule := by
-  let H := (Q.oppositeParabolic.comap P.k.incl).toSubmodule
-  refine ⟨disjoint_iff.mpr ?_, codisjoint_iff.mpr ?_⟩
-  · refine le_antisymm ?_ bot_le
-    intro x hx
-    have hx' : (x : 𝔤) ∈ Q.u.toSubmodule ⊓ Q.oppositeParabolic.toSubmodule := hx
-    rw [Q.isCompl_radical_oppositeParabolic.disjoint.eq_bot] at hx'
-    have hz : (x : 𝔤) = 0 := by simpa only [Submodule.mem_bot] using hx'
-    simpa only [Submodule.mem_bot] using (Subtype.ext hz : x = (0 : P.k))
-  · have hL : Q.compactLeviSubspace ≤ H := fun _ hx ↦
-      (show Q.l.toSubmodule ≤ Q.oppositeParabolic.toSubmodule from le_sup_left) hx
-    have hO : Q.compactOppositeRadicalSubspace ≤ H := fun _ hx ↦
-      (show Q.oppositeRadical.toSubmodule ≤ Q.oppositeParabolic.toSubmodule from le_sup_right) hx
-    have h := Q.compactLeviRadicalDecomposition.2.sup_eq_top
-    apply top_unique
-    rw [← h, sup_left_comm]
-    exact sup_le_sup le_rfl (sup_le hL hO)
-
 local notation "J" => Q.oppositeParabolic.comap P.k.incl
-local notation "D" => LieHom.comp (LieHom.comp (GKModule.action (L)) Q.oppositeLeviProjection)
+local notation "D" => LieHom.comp (LieHom.comp (Representations.action (L)) Q.oppositeLeviProjection)
   (compactIntersectionIncl (P := P) Q.oppositeParabolic)
-
-set_option maxHeartbeats 1500000 in
-set_option backward.isDefEq.respectTransparency false in
-/-- The compact submodule is the enveloping-algebra induction from the compact
-opposite parabolic with the restricted normalized Levi coefficient. -/
-theorem exists_oppositeInducedCompactSubmodule_inductionEquiv :
-    let S := Q.oppositeInducedCompactSubmodule hC Z
-    ∃ E : compactLieInducedModule J D ≃ₗ[ℂ] S.asGKModule.V,
-      (∀ (a : U P.k) (v : (L).V), S.inclusion (E (a • compactLieInducedGenerator J D v)) =
-        Umap P.k.incl a • jL v) ∧
-      (∀ (x : P.k) (y : compactLieInducedModule J D),
-        E (ι x • y) = S.asGKModule.action x (E y)) := by
-  intro S
-  let H := Q.oppositeParabolic
-  let i := compactIntersectionIncl (P := P) H
-  let f : Q.compactRadicalSubspace →ₗ[ℂ] Q.u.toSubmodule :=
-    P.k.incl.toLinearMap.restrict (p := Q.compactRadicalSubspace) (q := Q.u.toSubmodule)
-      (fun _ hx ↦ hx)
-  have hf : Function.Injective f := by
-    intro x y h
-    have he : (f x : 𝔤) = (f y : 𝔤) := congrArg Subtype.val h
-    exact Subtype.ext (Subtype.ext he)
-  obtain ⟨F, hF, hgen, henv⟩ := exists_relativePBWInductionEmbedding H J P.k.incl i
-    (LieHom.ext fun _ ↦ rfl) (LieHom.comp (GKModule.action (L)) Q.oppositeLeviProjection)
-    Q.u.toSubmodule Q.compactRadicalSubspace Q.isCompl_radical_oppositeParabolic
-    Q.isCompl_compactRadical_oppositeParabolic f hf (fun _ ↦ rfl)
-  let N := compactLieInductionRelations J D
-  let q : U P.k ⊗[ℂ] (L).V →ₗ[ℂ] compactLieInducedModule J D := N.mkQ.restrictScalars ℂ
-  let _ := (L).coaction
-  let _ := cU
-  let _ := tensor ℂ B (U P.k) (L).V
-  let _ := (X).coaction
-  let G := Q.compactEnvelopingActionHom hC Z
-  have hq : F.comp q = G.val.toLinearMap := by
-    apply TensorProduct.ext'
-    intro a v
-    change F (q (a ⊗ₜ[ℂ] v)) = G.val (a ⊗ₜ[ℂ] v)
-    have h : q (a ⊗ₜ[ℂ] v) = a • compactLieInducedGenerator J D v := by
-      change N.mkQ (a ⊗ₜ[ℂ] v) = a • N.mkQ (1 ⊗ₜ[ℂ] v)
-      rw [← map_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-    rw [h, hgen]
-    exact (G.property a v).symm
-  have hqsurj : Function.Surjective q := N.mkQ_surjective
-  have hmem (x : compactLieInducedModule J D) : F x ∈ S.carrier := by
-    obtain ⟨t, rfl⟩ := hqsurj x
-    exact (Hom.mem_range (f := G.val)).mpr ⟨t, (LinearMap.congr_fun hq t).symm⟩
-  let F' : compactLieInducedModule J D →ₗ[ℂ] S.asGKModule.V :=
-    F.codRestrict S.carrier.toSubmodule hmem
-  have hinj : Function.Injective F' := fun _ _ h ↦ hF (congrArg Subtype.val h)
-  have hsurj : Function.Surjective F' := by
-    intro z
-    obtain ⟨t, ht⟩ := (Hom.mem_range (f := G.val)).mp z.property
-    exact ⟨q t, Subtype.ext ((LinearMap.congr_fun hq t).trans ht)⟩
-  refine ⟨LinearEquiv.ofBijective F' ⟨hinj, hsurj⟩, hgen, ?_⟩
-  intro x y
-  apply Subtype.ext
-  change F (ι x • y) = ι (x : 𝔤) • F y
-  rw [henv, TauCeti.UniversalEnvelopingAlgebra.map_ι]
-  rfl
 
 variable (hB : AlgebraicPointsSeparate B)
 
@@ -211,85 +172,26 @@ local notation "aJ" => Q.compactOppositeParabolicPair_adjoint hC hB
 local notation "tJ" => Q.compactOppositeParabolicPair_inclusion hC hB
 local notation "bM" => Q.compactLieAtLeviGroup_preservesBracket hC
 
-abbrev compactOppositeCoefficient : GKModule.{u} (O) :=
-  (restrictLieFunctor iO (Q.compactOppositeParabolicPair_intoOpposite_inclusion hC hB)
-    (Q.compactOppositeParabolicPair_intoOpposite_adjoint hC hB)).obj (Q.inflateOpposite (L))
-
-/-- Enveloping-algebra induction from the compact opposite parabolic, with
-the determinant-twisted inducing coefficient and the compact Levi coaction. -/
-def compactOppositeInducedPair : GKModule.{u} (M) :=
-  RationalInduction.pairModule J (M) (O) (Q.compactOppositeCoefficient hC Z hB) (bM) (aJ) (tJ)
-    (Q.compactLieAtLeviGroup_adjoint_differential hC)
-
-set_option maxHeartbeats 1900000 in
+set_option maxHeartbeats 320000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The compact opposite induction identifies with the submodule that
 defines the bottom-layer map, compatibly with both algebraic actions. -/
 theorem exists_compactOppositeInducedPair_iso :
     let S := Q.oppositeInducedCompactSubmodule hC Z
-    ∃ E : Q.compactOppositeInducedPair hC Z hB ≅ S.asGKModule,
-      ∀ (a : U P.k) (v : (L).V), S.inclusion (linearMap E.hom
-        (a • compactLieInducedGenerator J D v)) = Umap P.k.incl a • jL v := by
+    ∃ E : Q.compactOppositeInducedPair hC Z hB ≅ S.asGK,
+      RationalInduction.PreservesInducedGenerators J (M) (O)
+        (Q.compactOppositeCoefficient hC Z hB) (bM) (aJ) (tJ)
+        (Q.compactLieAtLeviGroup_adjoint_differential hC) (X) S
+        (fun a v ↦ Umap P.k.incl a • jL v) E := by
   intro S
-  obtain ⟨E, hEgen, hEact⟩ := Q.exists_oppositeInducedCompactSubmodule_inductionEquiv hC Z
-  let C := Q.compactOppositeInducedPair hC Z hB
-  let V := Q.compactOppositeCoefficient hC Z hB
-  let _ := (L).coaction
-  let _ := cU
-  let _ := tensor ℂ B (U P.k) (L).V
-  let _ := (X).coaction
-  let _ := C.coaction
-  let q : Hom ℂ B (U P.k ⊗[ℂ] (L).V) C.V :=
-    RationalInduction.quotientHom J V.action (M).adjoint (bM)
-      (O).adjoint V.coaction (aJ) (RationalInduction.inducing_covariance J (O) V)
-  let G := (Q.compactEnvelopingActionHom hC Z).val
-  let i := S.inclusion
-  let T : C.V →ₗ[ℂ] (X).V := i.comp E.toLinearMap
-  have hT : T.comp q.toLinearMap = G.toLinearMap := by
-    apply TensorProduct.ext'
-    intro a v
-    let N := compactLieInductionRelations J D
-    have e : q (a ⊗ₜ[ℂ] v) = a • compactLieInducedGenerator J D v := by
-      change N.mkQ (a ⊗ₜ[ℂ] v) = a • N.mkQ (1 ⊗ₜ[ℂ] v)
-      rw [← map_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-    change i (E (q (a ⊗ₜ[ℂ] v))) = G (a ⊗ₜ[ℂ] v)
-    rw [e, hEgen]
-    exact ((Q.compactEnvelopingActionHom hC Z).property a v).symm
-  have hcol : T.rTensor B ∘ₗ C.coact = (X).coact ∘ₗ T := by
-    apply LinearMap.ext
-    intro w
-    have hsurj : Function.Surjective q := (compactLieInductionRelations J D).mkQ_surjective
-    obtain ⟨t, rfl⟩ := hsurj w
-    change T.rTensor B (C.coact (q t)) = (X).coact (T (q t))
-    rw [← q.map_coact_apply]
-    change T.rTensor B (q.toLinearMap.rTensor B (coact (C := B) t)) = _
-    rw [← LinearMap.rTensor_comp_apply, hT]
-    exact (G.map_coact_apply t).trans (congrArg (X).coact (LinearMap.congr_fun hT t).symm)
-  have hi : Function.Injective (i.rTensor B) :=
-    Module.Flat.rTensor_preserves_injective_linearMap i Subtype.val_injective
-  have hinter : C.Intertwines S.asGKModule E.toLinearMap := by
-    refine ⟨hEact, ?_⟩
-    apply LinearMap.ext
-    intro w
-    apply hi
-    change i.rTensor B (S.asGKModule.coact (E w)) =
-      i.rTensor B (E.toLinearMap.rTensor B (C.coact w))
-    rw [← LinearMap.rTensor_comp_apply]
-    have hiE := LinearMap.congr_fun S.inclusion_intertwines.2 (E w)
-    exact hiE.symm.trans (LinearMap.congr_fun hcol w).symm
-  exact ⟨isoOfBijective (ofMap E.toLinearMap hinter) E.bijective, hEgen⟩
-
-include hB in
-/-- Apply middle-degree compact Zuckerman induction to the compact submodule
-generated by the inducing vectors and transport to the normalized right
-cohomologically induced module. -/
-def rightCohomologicalInductionBottomLayerMap :
-    ((Γ) Q.degree).obj (Q.oppositeInducedCompactSubmodule hC Z).asGKModule ⟶
-      (ResK).obj (Q.rightCohomologicalInduction Q.degree Z) := by
-  let S := Q.oppositeInducedCompactSubmodule hC Z
-  let i : S.asGKModule ⟶ X := ofMap S.inclusion S.inclusion_intertwines
-  exact ((Γ) Q.degree).map (i ≫ (ResM).map (Q.normalizedOppositeToCoinduced Z)) ≫
-    (Q.rightCohomologicalInduction_compactLieIso hC hB Q.degree Z).inv
+  exact RationalInduction.generatedInflationIso J (M) (O) (bM) (aJ) (tJ)
+    (Q.compactLieAtLeviGroup_adjoint_differential hC)
+    (C := Q.oppositePair) (A := Q.leviPair)
+    iO (Q.compactOppositeParabolicPair_intoOpposite_inclusion hC hB)
+    (Q.compactOppositeParabolicPair_intoOpposite_adjoint hC hB)
+    Q.oppositeLeviProjection Q.opposite_projection_inclusion Q.oppositeLeviProjection_rational
+    (L) (X) S (fun a v ↦ Umap P.k.incl a • jL v) (Q.compactEnvelopingActionHom hC Z)
+    (Q.exists_oppositeInducedCompactSubmodule_inductionEquiv hC Z)
 
 set_option maxHeartbeats 1000000 in
 set_option backward.isDefEq.respectTransparency false in

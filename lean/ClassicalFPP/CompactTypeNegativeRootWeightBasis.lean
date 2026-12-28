@@ -5,7 +5,7 @@ noncomputable section
 set_option quotPrecheck false
 
 open LieAlgebra LieModule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.BottomLayerCartan
@@ -17,8 +17,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P} (C : BottomLayerCartan D Q)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "K" => P.k
 local notation "N" => positiveRootSubalgebra D.h (-D.positiveElement)
@@ -30,7 +30,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The compact type has a joint Cartan eigenbasis whose weights are
 obtained from its highest weight by sums of negative compact roots. -/
 theorem exists_compactType_negativeRootWeightBasis
-    (T : GKModule.{u} (P.compactLiePair C.ambientPoints)) (hT : T.IsIrreducible)
+    (T : Representations.{u} (P.compactLiePair C.ambientPoints)) (hT : T.IsIrreducible)
     (η : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ H : D.h, T.action (H : K) v = η H • v)
     (hpos : ∀ x : positiveRootSubalgebra D.h D.positiveElement, T.action (x : K) v = 0) :
@@ -79,7 +79,11 @@ theorem exists_compactType_negativeRootWeightBasis
     abel
   let S : Submodule ℂ K :=
     { carrier := {x | A ≤ A.comap (T.action x)}
-      zero_mem' := by intro y hy; simp
+      zero_mem' := by
+        intro y _
+        change T.action 0 y ∈ A
+        rw [map_zero, LinearMap.zero_apply]
+        exact A.zero_mem
       add_mem' := by
         intro x y hx hy z hz
         change (T.action (x + y)) z ∈ A

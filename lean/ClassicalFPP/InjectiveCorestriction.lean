@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import ClassicalFPP.RationalComoduleProduct
 import TauCeti.Algebra.Coalgebra.Comodule.Corestrict
 import Mathlib.RingTheory.Flat.Basic

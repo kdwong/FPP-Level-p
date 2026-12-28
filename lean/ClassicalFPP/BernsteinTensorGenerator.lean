@@ -7,14 +7,14 @@ open scoped TensorProduct
 
 namespace ClassicalFPP.PairHecke
 
-open ClassicalFPP.GKModule
+open ClassicalFPP.Representations
 
 universe u
 
 private theorem tensorTranspose_eval {A g : Type u} [CommRing A] [HopfAlgebra ℂ A]
-    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g}
-    (hA : AlgebraicPointsSeparate A) (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
-    {X Y : GKModule.{u} P} (f : tensorProduct X T hA ⟶ Y) (x : X.V) (t : T.V) :
+    [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates A g} [P.Presentation]
+    (hA : AlgebraicPointsSeparate A) (T : Representations.{u} P) [FiniteDimensional ℂ T.V]
+    {X Y : Representations.{u} P} (f : tensorProduct X T hA ⟶ Y) (x : X.V) (t : T.V) :
     tensorDualEval hA T Y (linearMap ((tensorDualAdjunction hA T).homEquiv X Y f) x) t =
       linearMap f (x ⊗ₜ[ℂ] t) := by
   rw [tensorDualAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
@@ -28,13 +28,13 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g}
-  (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V]
 
 local notation "CR" => completedRestrictionFunctor D hD hDfin S hS hSfin r hP hQ
 local notation "Ind" => bernsteinFunctor D hD hDfin S hS hSfin r hP hQ
@@ -58,7 +58,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The inverse tensor comparison on completed restriction is evaluated on
 compact densities by summing its finite tensor coordinates. -/
 theorem completedRestrictionTensorInverse_density_sum {J : Type*} [Fintype J] [DecidableEq J]
-    (b : Module.Basis J ℂ T.V) (Y : GKModule.{u} P) (w : (((G₀).obj ((CR).obj Y))).V)
+    (b : Module.Basis J ℂ T.V) (Y : Representations.{u} P) (w : (((G₀).obj ((CR).obj Y))).V)
     (a : C) (t : T.V) :
     let _ := T.coaction
     tensorDualEval hC T Y
@@ -98,7 +98,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The Bernstein tensor projection on a compact density generator is
 given by multiplication of the density by matrix coefficients. -/
 theorem bernsteinTensorProjection_compactGenerator {J : Type*} [Fintype J] [DecidableEq J]
-    (b : Module.Basis J ℂ T.V) (X : GKModule.{u} Q) (a : C) (x : X.V) (t : T.V) :
+    (b : Module.Basis J ℂ T.V) (X : Representations.{u} Q) (a : C) (x : X.V) (t : T.V) :
     let _ := T.coaction
     linearMap ((p).hom.app X)
         (bernsteinTmul D hD hDfin S hS hSfin r hP hQ X ((iK) ((ξ) a)) x ⊗ₜ[ℂ] t) =
@@ -112,7 +112,7 @@ theorem bernsteinTensorProjection_compactGenerator {J : Type*} [Fintype J] [Deci
   let b₀ := tensorDualAdjunction hB (T₀)
   let g := (M) X₀ Y (𝟙 Y)
   let h := b₀.homEquiv X ((CR).obj Y) g
-  have hA (X' : GKModule.{u} Q) (Y' : GKModule.{u} P) (z : (Ind).obj X' ⟶ Y') :
+  have hA (X' : Representations.{u} Q) (Y' : Representations.{u} P) (z : (Ind).obj X' ⟶ Y') :
       A.homEquiv X' Y' z = (M) X' Y' z := by
     simp only [A, bernsteinCompletedAdjunction, Adjunction.adjunctionOfEquivRight,
       Adjunction.mkOfHomEquiv_homEquiv]

@@ -1,59 +1,34 @@
-import SharedGK.Evaluation
-import SharedGK.SameCoordinates
 import SharedGK.CompactLevi
+import SharedGK.Basic
 
-/-! The five coordinate systems used in cohomological induction coincide
-with the canonical coordinates of their algebraic Harish–Chandra pairs. -/
+/-! # Uniqueness of the coefficients of a specified group action -/
 
 noncomputable section
-open Langlands.HarishChandra
-open CategoryTheory Langlands.RealCoveringGroups LieAlgebra ClassicalFPP.RationalComodule
-open scoped TensorProduct
+
+open Langlands.RealCoveringGroups Langlands.HarishChandra
+
 namespace ClassicalFPP.ABPTV
+variable {K : Type} [Group K] {g : Type*} [LieRing g] [LieAlgebra ℂ g]
+  (H : HarishChandraPair K g) (P : GKCoordinates H.group.Coord g)
+  (hi : P.inclusion = H.embedding) (ha : action H.group P.adjoint = H.adjoint)
 
-variable {A₀ B g₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
-  [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
-  [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  (Q : ProperThetaStableParabolic P B)
-  [Algebra.FiniteType ℂ (ℂ ⊗[ℝ] A₀)]
-  (ha : IsLinearlyReductive.{0} (ℂ ⊗[ℝ] A₀)) (hb : IsLinearlyReductive.{0} B)
+include hi ha in
+theorem same_standard : P = standard H := by
+  have h : P.adjoint = (standard H).adjoint :=
+    (rational_iff_unique_coaction.mp H.rational).choose_spec.2 _ ha
+  exact congrArg₂ (GKCoordinates.mk (A := H.group.Coord) (g := g)) hi h
 
-
-theorem ambient_same (P : CartanPair A₀ g₀) :
-    P.pairCoordinates.Same (standard (ambient P ha)) :=
-  same_standard (ambient P ha) P.pairCoordinates rfl rfl
-
-theorem restricted_same :
-    Q.ambientPair.Same (standard (restricted Q hb)) :=
-  same_standard (restricted Q hb) Q.ambientPair rfl rfl
-
-/-- Evaluate a coefficient calculation on its prescribed compact group.
-Only the coefficient calculations require this comparison. -/
-abbrev ambientIdentity (P : CartanPair A₀ g₀) :
-    GKModule.{0} P.pairCoordinates ≌ GK.{0} (ambient P ha) :=
-  GKModule.presentation (ambientPresentation P ha)
-
-abbrev restrictedIdentity : GKModule.{0} Q.ambientPair ≌ GK.{0} (restricted Q hb) :=
-  GKModule.presentation (restrictedPresentation Q hb)
-
-abbrev parabolicIdentity : GKModule.{0} Q.parabolicPair ≌ GK.{0} (parabolic Q hb) :=
-  GKModule.presentation (parabolicPresentation Q hb)
-
-abbrev oppositeIdentity : GKModule.{0} Q.oppositePair ≌ GK.{0} (opposite Q hb) :=
-  GKModule.presentation (oppositePresentation Q hb)
-
-abbrev leviIdentity : GKModule.{0} Q.leviPair ≌ GK.{0} (levi Q hb) :=
-  GKModule.presentation (leviPresentation Q hb)
-
-/-- The evaluation of a given module is unchanged by identifying the two
-sets of coordinates. -/
-theorem ambient_joint (X : GKModule.{0} P.pairCoordinates) :
-    ((ambientIdentity ha P).functor.obj X).toJointRepresentation =
-      X.joint (ambientPresentation P ha) := rfl
-
-theorem levi_joint (Z : GKModule.{0} Q.leviPair) :
-    ((leviIdentity Q hb).functor.obj Z).toJointRepresentation =
-      Z.joint (leviPresentation Q hb) := rfl
+theorem original_coaction (X : GK H) :
+    letI := present H P hi ha
+    Representations.coaction (P := P) X = X.coaction := by
+  letI := present H P hi ha
+  apply (present H P hi ha).action_injective
+  refine (Representations.action_coaction (P := P) X).trans ?_
+  apply MonoidHom.ext
+  intro k
+  apply LinearMap.ext
+  intro v
+  exact (LinearMap.congr_fun (DFunLike.congr_fun X.coaction_action k) v).symm.trans
+    ((present H P hi ha).action_apply X.coaction k v).symm
 
 end ClassicalFPP.ABPTV

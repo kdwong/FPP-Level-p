@@ -15,23 +15,23 @@ source:
 lean:
   repository: fpp
   modules:
-  - ClassicalFPP.HarishChandra
   - SharedGK.Basic
-  - SharedGK.Evaluation
   - SharedGK.Representations
+  - AlgebraicFPP.HCObject
+  - AlgebraicFPP.HCForms
   declarations:
-  - ClassicalFPP.HarishChandraAction
-  - ClassicalFPP.HarishChandraAction.IsIrreducible
-  - ClassicalFPP.HarishChandraAction.locallyFinite
-  - ClassicalFPP.HarishChandraAction.InvariantHermitianForm
-  - ClassicalFPP.HarishChandraAction.InvariantHermitianForm.Nondegenerate
-  - ClassicalFPP.HarishChandraAction.InvariantHermitianForm.PositiveDefinite
-  - ClassicalFPP.HarishChandraAction.InvariantHermitianForm.nondegenerate_of_positiveDefinite
-  - ClassicalFPP.HarishChandraAction.IsUnitarizable
-  - ClassicalFPP.HarishChandraAction.HasInfinitesimalCharacter
-  - ClassicalFPP.PairCoordinates.harishChandra_iff_isHarishChandraModule
-  - ClassicalFPP.GKModule.realize_hc
   - Langlands.HarishChandra.GK.isHC_iff
+  - ClassicalFPP.Representations.isHarishChandra_iff
+  - ClassicalFPP.ABPTV.inCoordinates
+  - ClassicalFPP.ABPTV.inCoordinates_compact
+  - ClassicalFPP.ABPTV.admissible
+  - ClassicalFPP.ABPTV.simple_iff_irreducible
+  - ClassicalFPP.ABPTV.InvariantHermitianForm
+  - ClassicalFPP.ABPTV.InvariantHermitianForm.Nondegenerate
+  - ClassicalFPP.ABPTV.InvariantHermitianForm.PositiveDefinite
+  - ClassicalFPP.ABPTV.InvariantHermitianForm.nondegenerate_of_positiveDefinite
+  - ClassicalFPP.ABPTV.IsHermitian
+  - ClassicalFPP.ABPTV.IsUnitarizable
 verification:
   definition: accepted
   proof: not_applicable
@@ -40,12 +40,22 @@ verification:
 
 # Rational Harish–Chandra modules and invariant forms
 
-**Definition.** Let $H=(\mathfrak g,K)$ be a complex algebraic Harish–Chandra pair. In the category `Langlands.HarishChandra.GK` of ABPTV, an object has a rational $K$-action and a Lie algebra action compatible with conjugation and with the differential of the $K$-action. The full subcategory `Langlands.HarishChandra.HC` consists of the objects finitely generated over $U(\mathfrak g)$ with finite multiplicities for the entire group $K$. A rational action corresponds to a unique $\mathbb C[K]$-coaction by `Langlands.HarishChandra.comoduleEquivalence`. Under this correspondence the condition on the two actions is precisely `IsHarishChandraModule`.
+**Definition.** Let $(\mathfrak g,K)$ be an algebraic Harish–Chandra pair over $\mathbb C$. Write $\iota\colon\operatorname{Lie}(K)\hookrightarrow\mathfrak g$ for its Lie algebra embedding. An algebraic $(\mathfrak g,K)$-module is a complex vector space $X$ equipped with a rational representation $\rho$ of $K$ and a Lie algebra representation $\pi$ of $\mathfrak g$ such that
+$$
+\pi(\operatorname{Ad}(k)Y)=\rho(k)\pi(Y)\rho(k)^{-1},
+\qquad
+d\rho(A)=\pi(\iota(A))
+$$
+for all $k\in K$, $Y\in\mathfrak g$ and $A\in\operatorname{Lie}(K)$. A Harish–Chandra module is an algebraic $(\mathfrak g,K)$-module which is finitely generated over $U(\mathfrak g)$ and for which $\dim_{\mathbb C}\operatorname{Hom}_K(T,X)<\infty$ for every irreducible finite-dimensional rational $K$-module $T$.
 
-**Statement.** Define an algebraic Harish–Chandra module by a rational compact coaction, a Lie algebra action, their compatibility, finite generation, and admissibility. Define irreducibility, Hermitian invariance, nondegeneracy, unitarizability, and the action of the enveloping-algebra center by a specified character.
+Fix the real form $\mathfrak g_0$ and the real compact group $K_0$ of the Cartan pair. An invariant Hermitian form on $X$ is a Hermitian sesquilinear form $h$, conjugate-linear in its first argument, satisfying
+$$
+h(\rho(k)v,\rho(k)w)=h(v,w),
+\qquad
+h(\pi(Y)v,w)+h(v,\pi(Y)w)=0
+$$
+for every $k\in K_0$, $Y\in\mathfrak g_0$ and $v,w\in X$. The module is Hermitian if it admits a nondegenerate invariant Hermitian form. It is unitarizable if it admits a positive definite invariant Hermitian form.
 
-**Proof plan.**
+**Lemma.** Every positive definite invariant Hermitian form is nondegenerate.
 
-1. Use coordinate-algebra comodules for the compact action and identity derivations for its differential. Local finiteness follows from the finite-subcomodule theorem. Evaluate at real points for Hermitian invariance and use the sesquilinear radical for nondegeneracy. A form is positive definite if its real diagonal value is positive at each nonzero vector. This forces both radicals to vanish. Unitarizability is existence of a positive definite invariant Hermitian form.
-
-**Scope.** Lean checks these definitions and proves local finiteness. Isotypic orthogonality, nondegeneracy of the restrictions, and uniqueness of the invariant form have separate entries.
+**Proof.** If a vector $v$ belongs to either radical, then $h(v,v)=0$. Positive definiteness implies $v=0$. Thus both radicals vanish. $\square$

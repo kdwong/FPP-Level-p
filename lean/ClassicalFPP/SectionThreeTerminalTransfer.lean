@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.Form
 import ClassicalFPP.SectionThreeSignatureTransfer
 import ClassicalFPP.SectionThreeGoodRangeRealization
 
@@ -10,17 +11,17 @@ namespace ClassicalFPP.UnitaryMatrixCoordinates
 
 universe u
 
-variable {A₀ g A₁ g₁ V : Type u}
+variable {A₀ g A₁ g₁ : Type u}
   [CommRing A₀] [HopfAlgebra ℝ A₀] [LieRing g] [LieAlgebra ℂ g]
   [CommRing A₁] [HopfAlgebra ℝ A₁] [LieRing g₁] [LieAlgebra ℝ g₁]
   [FiniteDimensional ℝ g₁] [IsSemisimple ℝ g₁]
-  [AddCommGroup V] [Module ℂ V]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {P₁ : CartanPair A₁ g₁}
+  
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {P₁ : CartanPair A₁ g₁} [ρX : P₁.pairCoordinates.Presentation]
   {p q : ℕ} {F : UnitarySignatureContext P p q}
   (C : UnitaryMatrixCoordinates F)
   {d : UnitaryBlockDatum p q}
   {H : (F.representation d).InvariantHermitianForm F.conjugation}
-  {X : HarishChandraAction P₁ V} {D : CompactWeightData P₁} {HX : X.InvariantHermitianForm}
+  {X : Langlands.HarishChandra.HC.{u} ρX.pair} {D : CompactWeightData P₁} {HX : ABPTV.InvariantHermitianForm (P := P₁) ρX X}
 
 /-- Hypothesis 2.2 and the transferred fundamental-gap assertion bound
 the adjacent differences in the actual sorted signed spectrum. -/

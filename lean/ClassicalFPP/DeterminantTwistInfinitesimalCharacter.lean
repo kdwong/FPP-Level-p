@@ -87,7 +87,7 @@ universe a g v
 variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 private abbrev leviPositiveRootSubalgebra : LieSubalgebra ℂ Q.l :=
@@ -161,7 +161,7 @@ private def cartanEvaluation (mu : Module.Dual ℂ Q.C.h) : Q.C.h →ₗ⁅ℂ�
 Levi parameter by its actual Cartan restriction. The conclusion retains
 an actual Harish--Chandra projection witness. -/
 theorem exists_characterTwist_cartanCharacter
-    (Z : GKModule.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
+    (Z : Representations.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
     (hZ : Q.HasLeviInfinitesimalCharacter Z lam) (η : Q.l →ₗ⁅ℂ⁆ ℂ) (t : ℂ) :
     ∃ p : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ Q.l) →ₐ[ℂ]
         UniversalEnvelopingAlgebra ℂ Q.C.h,
@@ -187,7 +187,7 @@ theorem exists_characterTwist_cartanCharacter
 /-- A scalar half-trace twist has the shifted Levi character with its Cartan
 projection witness, for an arbitrary complex parameter. -/
 theorem exists_leviRhoTwist_cartanCharacter
-    (Z : GKModule.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
+    (Z : Representations.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
     (hZ : Q.HasLeviInfinitesimalCharacter Z lam) (t : ℂ) :
     ∃ p : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ Q.l) →ₐ[ℂ]
         UniversalEnvelopingAlgebra ℂ Q.C.h,
@@ -227,7 +227,7 @@ theorem normalizedRhoTwist_eq_characterTwist {V : Type v} [AddCommGroup V] [Modu
 /-- The determinant power shifts the Levi infinitesimal character by twice
 the exponent times the half-sum of the nilradical roots. -/
 theorem determinantPowerLevi_hasLeviInfinitesimalCharacter
-    (Z : GKModule.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h) (n : ℕ)
+    (Z : Representations.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h) (n : ℕ)
     (hZ : Q.HasLeviInfinitesimalCharacter Z lam) :
     Q.HasLeviInfinitesimalCharacter (Q.determinantPowerLevi Z n)
       (lam + (2 * (n : ℂ)) • Q.rhoU) :=
@@ -236,7 +236,7 @@ theorem determinantPowerLevi_hasLeviInfinitesimalCharacter
 /-- The character of the twisted Levi Lie action pulls back along the relative
 central projection to the corresponding ambient parameter. -/
 theorem exists_leviRhoTwist_centralCharacter
-    (Z : GKModule.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
+    (Z : Representations.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
     (hZ : Q.HasLeviInfinitesimalCharacter Z lam) (t : ℂ) :
     ∃ ξ : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ Q.l) →ₐ[ℂ] ℂ,
       HasInfinitesimalCharacter (characterTwistAt Z.V Z.action χ t) ξ ∧

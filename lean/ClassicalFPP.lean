@@ -1,7 +1,7 @@
 import AlgebraicFPP
 import ClassicalFPP.ClassicalGroup
 import ClassicalFPP.CompactLieReductive
-import ClassicalFPP.HarishChandra
+import SharedGK.Basic
 import ClassicalFPP.HermitianSignature
 import ClassicalFPP.PairInvariantHermitianDual
 import ClassicalFPP.HermitianHomologySpecialization

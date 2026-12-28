@@ -119,4 +119,3 @@ theorem finrank_compactLeviTangentQuotient :
   exact Q.finrank_compactLeviQuotient
 
 end ClassicalFPP.ProperThetaStableParabolic
-

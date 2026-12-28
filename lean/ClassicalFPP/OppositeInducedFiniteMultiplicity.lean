@@ -1,3 +1,4 @@
+import ClassicalFPP.HomAlongCoaction
 import ClassicalFPP.OppositeInducedCompactFiltration
 import ClassicalFPP.CompactFiniteMultiplicityCuts
 import Mathlib.RingTheory.Finiteness.Subalgebra
@@ -10,6 +11,8 @@ open scoped TensorProduct Pointwise
 
 namespace ClassicalFPP.ProperThetaStableParabolic
 
+open private inducing_covariance from ClassicalFPP.ParabolicRationalInduction
+
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
@@ -17,7 +20,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "U" => UniversalEnvelopingAlgebra ℂ 𝔤
@@ -31,7 +34,7 @@ grading element acts on the inducing module by a scalar. -/
 theorem oppositeInduced_finiteMultiplicity
     (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
     (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h1 : l (1 : B) = 1)
-    (Z : GKModule.{u} Q.leviPair) (s : ℂ)
+    (Z : Representations.{u} Q.leviPair) (s : ℂ)
     (hs : ∀ v, Z.action Q.gradingInLevi v = s • v)
     (hZ : ∀ (T : Type u) [AddCommGroup T] [Module ℂ T] [FiniteDimensional ℂ T]
       (c : TauCeti.Comodule ℂ B T), letI := c; letI := Z.coaction
@@ -41,11 +44,9 @@ theorem oppositeInduced_finiteMultiplicity
     letI := c; letI := (Q.oppositeInducedPair Z).coaction
     Module.Finite ℂ (Hom ℂ B T (Q.oppositeInducedPair Z).V) := by
   let X := Q.oppositeInducedPair Z
-  let V := Q.inflateOpposite Z
   let _ := c
   let _ := X.coaction
   let _ := Z.coaction
-  let _ := V.coaction
   obtain ⟨n, hn⟩ := Q.exists_oppositeInducedFiltration_of_compactMaps hC Z s hs c
   let _ : FiniteDimensional ℂ 𝔤 := inferInstance
   have hfg : (PBW n).FG := by
@@ -62,21 +63,22 @@ theorem oppositeInduced_finiteMultiplicity
   let d := tensor ℂ B S Z.V
   let _ := d
   let _ := tensor ℂ B U Z.V
-  let _ := tensor ℂ B U V.V
-  let _ := RationalInduction.pairCoaction Q.oppositeParabolic Q.ambientPair Q.oppositePair V
-    Q.ambient_preservesBracket Q.oppositePair_adjoint
-  let q := RationalInduction.quotientHom Q.oppositeParabolic V.action
-    Q.ambientPair.adjoint Q.ambient_preservesBracket Q.oppositePair.adjoint V.coaction
-    Q.oppositePair_adjoint (RationalInduction.inducing_covariance Q.oppositeParabolic Q.oppositePair V)
-  let f : Hom ℂ B (S ⊗[ℂ] Z.V) X.V := q.comp (Hom.tensorMap S.subtype (Hom.id ℂ B Z.V))
+  let _ := Q.oppositeInducedCoaction Z
+  let q := RationalInduction.quotientHom Q.oppositeParabolic (Z.action.comp Q.oppositeLeviProjection)
+    Q.ambientPair.adjoint Q.ambient_preservesBracket Q.oppositePair.adjoint Z.coaction
+    Q.oppositePair_adjoint (inducing_covariance Q Z)
+  let f₀ := q.comp (Hom.tensorMap S.subtype (Hom.id ℂ B Z.V))
+  let f : linearIntertwiners d X.coaction :=
+    homAlongCoaction (rfl : d = d) (Q.oppositeInducedPair_coaction Z).symm f₀
+  let _ := X.coaction
   have hsub : compactLieInducedFiltration Q.oppositeParabolic
       (Z.action.comp Q.oppositeLeviProjection) n ≤ f.toLinearMap.range := by
     apply Submodule.span_le.mpr
     rintro _ ⟨a, ha, z, rfl⟩
     refine ⟨(⟨a, hle ha⟩ : S) ⊗ₜ[ℂ] z, ?_⟩
-    let N := compactLieInductionRelations Q.oppositeParabolic V.action
+    let N := compactLieInductionRelations Q.oppositeParabolic (Z.action.comp Q.oppositeLeviProjection)
     change q (Hom.tensorMap S.subtype (Hom.id ℂ B Z.V) ((⟨a, hle ha⟩ : S) ⊗ₜ[ℂ] z)) =
-      a • compactLieInducedGenerator Q.oppositeParabolic V.action z
+      a • compactLieInducedGenerator Q.oppositeParabolic (Z.action.comp Q.oppositeLeviProjection) z
     rw [Hom.tensorMap_tmul]
     change N.mkQ (a ⊗ₜ[ℂ] z) = a • N.mkQ ((1 : U) ⊗ₜ[ℂ] z)
     rw [← map_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]

@@ -5,7 +5,7 @@ import ClassicalFPP.CompactReferenceForms
 noncomputable section
 
 open CategoryTheory LieAlgebra LieModule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.BottomLayerCartan
@@ -15,8 +15,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P} (C : BottomLayerCartan D Q)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "W" => Module.Dual ℂ Q.C.h
@@ -87,14 +87,14 @@ projected weight, any occurring compact type has at least the prescribed
 projected norm. Equality forces the same projected parameter and the
 least real parabolic grading. -/
 theorem rightInduction_projectedNorm_le_at_central_parameter
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (lam : W) (hχ : Q.HasLeviInfinitesimalCharacter Z lam)
     (τ : LeviCompactType B) (ξ μ «λ» : C.Weight)
     (hτ : C.IsLeviHighestWeight τ ξ) (hτocc : τ.Occurs Z.coaction)
     (hμ : μ = ξ + C.noncompactShift) («hλ» : C.IsLambdaA μ «λ»)
     (hq : C.ContainsLambdaAParabolic «λ»)
     (horth : ∀ α : Q.C.h.root, (α.1 Q.grading).re = 0 → B₀ «λ» (C.root α) = 0)
-    (n : ℕ) (T : GKModule.{u} K) [FiniteDimensional ℂ T.V] (hT : T.IsIrreducible)
+    (n : ℕ) (T : Representations.{u} K) [FiniteDimensional ℂ T.V] (hT : T.IsIrreducible)
     (η : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ x : D.h, T.action (x : P.k) v = η x • v)
     (hpos : ∀ x : positiveRootSubalgebra D.h D.positiveElement, T.action (x : P.k) v = 0)

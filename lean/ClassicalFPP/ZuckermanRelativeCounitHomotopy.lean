@@ -4,7 +4,7 @@ noncomputable section
 
 set_option quotPrecheck false
 
-open CategoryTheory CochainComplex.HomComplex ClassicalFPP.RationalComodule ClassicalFPP.GKModule
+open CategoryTheory CochainComplex.HomComplex ClassicalFPP.RationalComodule ClassicalFPP.Representations
 open Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -38,7 +38,7 @@ universe u
 
 variable {A B g : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -47,10 +47,10 @@ variable {A B g : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlg
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       TauCeti.Comodule.coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
   (hQ : Function.Surjective Q.inclusion) (hred : IsLinearlyReductive.{u} B)
-  {P' : PairCoordinates A g} (r : PairCoordinates.CompactRestriction P' P)
+  {P' : GKCoordinates A g} [P'.Presentation] (r : GKCoordinates.CompactRestriction P' P)
   (hP' : EnvelopingCoaction.PreservesBracket P'.adjoint)
   (hfull : Function.Surjective P'.inclusion) (hAred : IsLinearlyReductive.{u} A)
-  (T : GKModule.{u} P') [FiniteDimensional ℂ T.V] (V : GKModule.{u} P)
+  (T : Representations.{u} P') [FiniteDimensional ℂ T.V] (V : Representations.{u} P)
   (I : CategoryTheory.InjectiveResolution V) (n : ℕ)
 
 local notation "Tr" => Functor.obj (restrictCompactFunctor r) T
@@ -75,10 +75,10 @@ set_option backward.isDefEq.respectTransparency false in
 are joined by a homotopy after augmentation to the injective resolution. -/
 theorem exists_zuckermanCompactHomIsoRelativeCohomology_homotopy
     (f : T ⟶ ((RΓ) (n + 1)).obj V) :
-    letI : EnoughInjectives (GKModule.{u} P) := enoughInjectives hP
-    letI : HasExt.{u} (GKModule.{u} P) :=
-      @hasExt_of_enoughInjectives (GKModule.{u} P) _ _
-        (inferInstanceAs (LocallySmall.{u} (GKModule.{u} P))) _
+    letI : EnoughInjectives (Representations.{u} P) := enoughInjectives hP
+    letI : HasExt.{u} (Representations.{u} P) :=
+      @hasExt_of_enoughInjectives (Representations.{u} P) _ _
+        (inferInstanceAs (LocallySmall.{u} (Representations.{u} P))) _
     ∀ (β : T ⟶ (K).cycles (n + 1)),
       β ≫ (K).homologyπ (n + 1) = f ≫ (I.isoRightDerivedObj (Γ) (n + 1)).hom →
       ∃ (α : (N).cycles (n + 1)) (θ : (M).cycles (n + 1)) (γ : (L).cycles (n + 1)),
@@ -98,10 +98,10 @@ theorem exists_zuckermanCompactHomIsoRelativeCohomology_homotopy
               ((M).iCycles (n + 1) θ) hf)) ≫ I.ι'⟦(n + 1 : ℤ)⟧')
             ((J).π' ≫ Cocycle.equivHomShift.symm (injectiveResolutionExtCocycle I (n + 1)
               ((N).iCycles (n + 1) α) hg))) := by
-  letI : EnoughInjectives (GKModule.{u} P) := enoughInjectives hP
-  letI : HasExt.{u} (GKModule.{u} P) :=
-    @hasExt_of_enoughInjectives (GKModule.{u} P) _ _
-      (inferInstanceAs (LocallySmall.{u} (GKModule.{u} P))) _
+  letI : EnoughInjectives (Representations.{u} P) := enoughInjectives hP
+  letI : HasExt.{u} (Representations.{u} P) :=
+    @hasExt_of_enoughInjectives (Representations.{u} P) _ _
+      (inferInstanceAs (LocallySmall.{u} (Representations.{u} P))) _
   intro β hβ
   obtain ⟨α, θ, hθ, hα, hf, hg, hh⟩ := exists_zuckermanCompactHomIsoProjective_homotopy
     r hP' hP hfull hAred T V I (J) n f β hβ

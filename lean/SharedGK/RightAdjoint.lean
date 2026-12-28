@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.Cofree
 import SharedGK.Restriction
 import Mathlib.CategoryTheory.Adjunction.Basic

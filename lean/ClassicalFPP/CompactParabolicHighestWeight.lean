@@ -110,4 +110,3 @@ theorem compactParabolicInducedGenerator_highest
     rw [hp _ (C.projection_preserves_compactPositive X), jV.map_zero]
 
 end ClassicalFPP.BottomLayerCartan
-

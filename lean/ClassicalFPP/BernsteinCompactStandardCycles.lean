@@ -11,7 +11,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory Opposite TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 
 namespace ClassicalFPP.PairHecke
 
@@ -27,14 +27,14 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
   (hfull : Function.Surjective P.inclusion)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
-  (H : LieSubalgebra ℂ g) (M : PairCoordinates B H)
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V]
+  (H : LieSubalgebra ℂ g) (M : GKCoordinates B H) [M.Presentation]
   (hi : (H.incl.toLinearMap.rTensor B).comp M.adjoint.coact = Q.adjoint.coact.comp H.incl.toLinearMap)
   (hinc : H.incl.comp M.inclusion = Q.inclusion)
   (hder : letI := Q.adjoint
@@ -42,7 +42,7 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
       coactComponent (tangentFunctional B d) x = ⁅Q.inclusion d, x⁆)
   (hM : Function.Surjective M.inclusion)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  [EnoughProjectives (GKModule.{u} Q)] (X : GKModule.{u} Q)
+  [EnoughProjectives (Representations.{u} Q)] (X : Representations.{u} Q)
 
 local instance standardLiftRestrictedFinite : FiniteDimensional ℂ (restrictCompact r T).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)

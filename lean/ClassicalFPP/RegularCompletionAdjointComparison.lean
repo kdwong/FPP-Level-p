@@ -13,8 +13,8 @@ variable {C ι g : Type u} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  {P : PairCoordinates C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-  (X : GKModule.{u} P)
+  {P : GKCoordinates C g} [P.Presentation] (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (X : Representations.{u} P)
 
 attribute [local irreducible] regularCompletionEnvelopingAction regularCompletionAdjointTransposeFull action
 
@@ -42,23 +42,23 @@ variable (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
     ∀ (d : AlgebraicGroupLieAlgebra ℂ C) (x : g),
       coactComponent (tangentFunctional C d) x = ⁅P.inclusion d, x⁆)
 
-local notation "T" => GKModule.adjointModule P hP hder
+local notation "T" => Representations.adjointModule P hP hder
 local instance regularCompletionAdjointFinite : FiniteDimensional ℂ (T).V :=
   inferInstanceAs (FiniteDimensional ℂ g)
 local notation "Y" => CategoryTheory.Functor.obj
-  (GKModule.tensorRight (GKModule.finiteDualModule hC (T)) hC) X
+  (Representations.tensorRight (Representations.finiteDualModule hC (T)) hC) X
 local notation "Ψ" => LinearEquiv.symm
   (regularCompletionTensorDualEquiv D hD hfin i₀ h₀ hP hC (T) X)
 local notation "μ" => CategoryTheory.NatTrans.app
-  (GKModule.adjointActionCurried P hP hder hC) X
-local notation "m" => GKModule.linearMap (μ)
+  (Representations.adjointActionCurried P hP hder hC) X
+local notation "m" => Representations.linearMap (μ)
 local notation "regY" => BalancedTensor.regularMap (action D hD hfin hP (Y))
 
 /-- Postcomposition by the ordinary transpose of the Lie action. -/
 def regularCompletionAdjointCurriedMap : CX →ₗ[ℂ] RegularCompletion D hD hfin hP (Y) where
   toFun F := ⟨(m).comp F.val, fun k h ↦
     (congrArg (m) (F.property k h)).trans
-      (action_intertwines D hD hfin hP X (m) (GKModule.morphism_intertwines (μ)) k (F.val h))⟩
+      (action_intertwines D hD hfin hP X (m) (Representations.morphism_intertwines (μ)) k (F.val h))⟩
   map_add' F G := Subtype.ext (LinearMap.ext fun h ↦ (m).map_add (F.val h) (G.val h))
   map_smul' c F := Subtype.ext (LinearMap.ext fun h ↦ (m).map_smul c (F.val h))
 
@@ -66,29 +66,29 @@ theorem regularCompletionAdjointCurriedMap_apply (F : CX) (h : ℋ) :
     (regularCompletionAdjointCurriedMap D hD hfin hP X hC hder F).val h = (m) (F.val h) := rfl
 
 private theorem adjointCurried_eval (v : X.V) (x : g) :
-    GKModule.tensorDualEval hC (T) X ((m) v) x = X.action x v := by
-  change GKModule.tensorDualEval hC (T) X
-    (GKModule.linearMap
-      ((GKModule.tensorDualAdjunction hC (T)).homEquiv X X
-        (GKModule.adjointAction P hP hder hC X)) v) x = _
-  rw [GKModule.tensorDualAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
-  exact (GKModule.tensorDualHomLinearEquiv_apply_eval hC (T)
-    (GKModule.adjointAction P hP hder hC X) v x).trans
-      (GKModule.adjointAction_apply P hP hder hC X v x)
+    Representations.tensorDualEval hC (T) X ((m) v) x = X.action x v := by
+  change Representations.tensorDualEval hC (T) X
+    (Representations.linearMap
+      ((Representations.tensorDualAdjunction hC (T)).homEquiv X X
+        (Representations.adjointAction P hP hder hC X)) v) x = _
+  rw [Representations.tensorDualAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
+  exact (Representations.tensorDualHomLinearEquiv_apply_eval hC (T)
+    (Representations.adjointAction P hP hder hC X) v x).trans
+      (Representations.adjointAction_apply P hP hder hC X v x)
 
 private theorem adjointCurried_eq_sum {J : Type*} [Fintype J] [DecidableEq J]
     (b : Module.Basis J ℂ g) (v : X.V) :
     (m) v = ∑ j, X.action (b j) v ⊗ₜ[ℂ] b.coord j := by
-  apply (GKModule.tensorDualEval hC (T) X).injective
+  apply (Representations.tensorDualEval hC (T) X).injective
   apply b.ext
   intro k
-  let E₀ := GKModule.tensorDualEval hC (T) X
+  let E₀ := Representations.tensorDualEval hC (T) X
   let ev : ((T).V →ₗ[ℂ] X.V) →ₗ[ℂ] X.V := LinearMap.applyₗ (R := ℂ) (b k)
   have hsum := (congrArg ev
     (map_sum E₀ (fun j ↦ X.action (b j) v ⊗ₜ[ℂ] b.coord j) Finset.univ)).trans
       (map_sum ev (fun j ↦ E₀ (X.action (b j) v ⊗ₜ[ℂ] b.coord j)) Finset.univ)
   have hterms := Finset.sum_congr rfl (fun j (_ : j ∈ Finset.univ) ↦
-    GKModule.tensorDualEval_tmul hC (T) X (X.action (b j) v) (b.coord j) (b k))
+    Representations.tensorDualEval_tmul hC (T) X (X.action (b j) v) (b.coord j) (b k))
   have hend : (∑ j, b.coord j (b k) • X.action (b j) v) = X.action (b k) v := by
     simp [Module.Basis.coord_apply, Finsupp.single_apply]
   exact (adjointCurried_eval hP X hC hder v (b k)).trans ((hsum.trans (hterms.trans hend)).symm)
@@ -119,7 +119,7 @@ theorem regularCompletionAdjointCurriedMap_regularMap (v : X.V) :
   apply Subtype.ext
   apply LinearMap.ext
   intro h
-  exact action_intertwines D hD hfin hP X (m) (GKModule.morphism_intertwines (μ)) h v
+  exact action_intertwines D hD hfin hP X (m) (Representations.morphism_intertwines (μ)) h v
 
 /-- The full adjoint transpose and coefficient transpose agree on ordinary vectors. -/
 theorem regularCompletionAdjointComparison_regularMap (v : X.V) :

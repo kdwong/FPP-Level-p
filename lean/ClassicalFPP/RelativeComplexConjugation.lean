@@ -7,7 +7,7 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule
-open ClassicalFPP.GKModule Langlands.RealCoveringGroups
+open ClassicalFPP.Representations Langlands.RealCoveringGroups
 
 namespace ClassicalFPP.LieCochain
 
@@ -16,7 +16,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)

@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.RightAdjoint
 
 /-! Restriction and coinduction for an invariant Lie subalgebra. -/

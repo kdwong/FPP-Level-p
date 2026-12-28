@@ -10,7 +10,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory Opposite Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.PairHecke
+open ClassicalFPP.Representations ClassicalFPP.PairHecke
 open ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct ComplexConjugate BigOperators
 
@@ -26,11 +26,37 @@ attribute [local irreducible] bernsteinFunctor zuckermanFunctor
   derivedHermitianExtHomEquiv bernsteinDerivedFormMap
 
 universe u
+
+/-- A finite representative of a relative chain, with exterior factor
+in `D`, inducing coefficient in `E` and compact type `F`. -/
+def compactMultiplicityTensorSum {D E F : Type u} [AddCommGroup D] [Module ℂ D]
+    [AddCommGroup E] [Module ℂ E] [AddCommGroup F] [Module ℂ F]
+    {α : Type u} (s : Finset α) (w : α → D) (z : α → E) (t : α → Module.Dual ℂ F) :
+    D ⊗[ℂ] (E ⊗[ℂ] Module.Dual ℂ F) :=
+  ∑ i ∈ s, w i ⊗ₜ[ℂ] (z i ⊗ₜ[ℂ] t i)
+
+/-- The contraction of a finite sum is computed termwise, independently
+of whether its summands represent cycles. -/
+private theorem contract_assoc_sum {D E F : Type u} [AddCommGroup D] [Module ℂ D]
+    [AddCommGroup E] [Module ℂ E] [AddCommGroup F] [Module ℂ F]
+    (a : D ⊗[ℂ] E →ₗ[ℂ] F) (b : D → E → F) (ha : ∀ x y, a (x ⊗ₜ[ℂ] y) = b x y)
+    (g : Module.Dual ℂ F → Module.Dual ℂ F) (hg : ∀ t, g t = t)
+    {α : Type u} (s : Finset α) (w : α → D) (z : α → E) (t : α → Module.Dual ℂ F) :
+    contractRight ℂ F (TensorProduct.map a LinearMap.id
+      ((TensorProduct.assoc ℂ D E (Module.Dual ℂ F)).symm
+        (compactMultiplicityTensorSum s w z t))) =
+      ∑ i ∈ s, Module.Dual.eval ℂ F (b (w i) (z i)) (g (t i)) := by
+  simp only [compactMultiplicityTensorSum, map_sum]
+  refine Finset.sum_congr rfl ?_
+  intro i _
+  rw [← ha, hg]
+  rfl
+
 variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
@@ -40,8 +66,8 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
   (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-  (Z : GKModule.{u} Q.leviPair)
-  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (Z : Representations.{u} Q.leviPair)
+  (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
   (hreal : P.AdjointDefinedOverReal)
   (φ : (⋀[ℂ]^Q.degree Q.compactOppositeNilradical) ≃ₗ[ℂ] ℂ)
   (bZ : Z.InvariantHermitianForm (Q.leviPairConjugation hreal))
@@ -59,67 +85,31 @@ local notation "hi" => Q.compactLeviTangentPair_adjoint hC hB
 local notation "hinc" => Q.compactLeviTangentPair_inclusion hC hB
 local notation "hder" => Q.compactLieAtLeviGroup_adjoint_differential hC
 local notation "hH" => Q.compactLeviTangentPair_full hC hB
-local notation "hCred" => CompactHecke.isLinearlyReductive_of_coalgebra_decomposition D hD i₀ h₀ hC
 local notation "ℓ" => CompactHecke.localUnit S hS (Singleton.singleton j₀)
 local notation "hℓ" => CompactHecke.integralAtTrivial_left S hS j₀ hj₀
 local notation "hℓ₁" => CompactHecke.integralAtTrivial_one S hS j₀ hj₀
-local notation "ℓC" => CompactHecke.localUnit D hD (Singleton.singleton i₀)
-local notation "hℓC" => CompactHecke.integralAtTrivial_left D hD i₀ h₀
-local notation "hℓC₁" => CompactHecke.integralAtTrivial_one D hD i₀ h₀
 local notation "γ" => Q.compactLieAtLeviGroupConjugation hC hreal
 local notation "γK" => P.compactLiePairConjugation hC hreal
 local notation "Tr" => restrictCompact (r) T
 
 local instance adjointTraceRestrictedFinite : FiniteDimensional ℂ (Tr).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
-local instance adjointTraceInjectives : EnoughInjectives (GKModule.{u} (MP)) := enoughInjectives (hM)
-variable [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))]
-local instance adjointTraceHasExt : HasExt.{u} (GKModule.{u} (MP)) :=
-  @hasExt_of_enoughInjectives (GKModule.{u} (MP)) _ _
-    (inferInstanceAs (LocallySmall.{u} (GKModule.{u} (MP)))) _
+local instance adjointTraceInjectives : EnoughInjectives (Representations.{u} (MP)) := enoughInjectives (hM)
+variable [EnoughProjectives (Representations.{u} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (Representations.{u} (Q.compactLieAtLeviGroup hC))]
+local instance adjointTraceHasExt : HasExt.{u} (Representations.{u} (MP)) :=
+  @hasExt_of_enoughInjectives (Representations.{u} (MP)) _ _
+    (inferInstanceAs (LocallySmall.{u} (Representations.{u} (MP)))) _
 
 local notation "TD" => finiteDualModule hB (Tr)
 local notation "CY" => Q.compactOppositeMultiplicityCoefficient hC hB T Z
-local notation "cN" => Q.compactOppositeRadicalCoaction hC hB
-local notation "A" => Q.compactOppositeNilradicalChainComplex hC hB (CY)
-local notation "UM" => StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z)
-local notation "HU" => Q.oppositeInducedCompactHermitianForm hC Z hreal HA
+local notation "UM" => StableSubmodule.asGK (Q.oppositeInducedCompactSubmodule hC Z)
 local notation "HD" => restrictedHermitianDualFunctor (γ) hB (hM)
 local notation "V" => Functor.obj (HD) (op (UM))
-local notation "bH" => InvariantHermitianForm.toDualMorphism (HU) hB (hM)
-local notation "TX" => tensorRight (TD) hB
-local notation "YH" => Functor.obj (TX) (V)
-local notation "KH" => compactPairRelativeChainComplex (H) (MP) (HP) (hM) (hi) hB (YH)
-local notation "L" => relativePairCochainComplex (H) (MP) (HP) (hM) (hi) hB (hinc) (hder) (YH) (hH)
-local notation "ε" => Q.compactLeviOppositeDualDeterminant hC hB φ
-local notation "dH" => Q.compactLeviUntwistedDualityCyclesMap hC hB S hS j₀ hj₀ (YH) (ε)
-local notation "FU" => Q.compactBottomLayerNilradicalChainMap hC hB T Z (ℓ) (hℓ) (hℓ₁)
-local notation "cH" => compactPairRelativeCoefficientChainMap (H) (MP) (HP) (hM) (hi) hB
-  (CategoryTheory.Functor.map (TX) (bH))
-local notation "gZ" => Q.compactBottomLayerGeneratorComoduleHom hC hB Z
-local notation "bU" => Q.compactBottomLayer_compactHomIsoNilradicalHomology hC hB
-  D hD hDfin S hS hSfin i₀ h₀ T (ℓ) (hℓ) (hℓ₁) Z Q.degree
-local notation "BK" => bernsteinDerived D hD hDfin S hS hSfin (r) (hK) (hM) Q.degree
-local notation "RK" => zuckermanDerived (hK) (hM) Q.restriction.toCoalgHom.toLinearMap Q.degree
-local notation "η" => hermitianInductionComparison (r) (hK) (hM) (γK) hC (γ) hB
-  (fun _ ↦ rfl) (fun c ↦ Eq.symm (Q.compactLeviCoordinateConjugation_apply hreal c))
-  (bernsteinCompletedAdjunction D hD hDfin S hS hSfin (r) (hK) (hM))
-  (completedRestrictionDualIso D hD hDfin S hS hSfin (r) (hK) (hM) hC hB)
-local notation "δ" => derivedHermitianComparisonNatIso D hD hDfin S hS hSfin (r) (hK) (hM)
-  (γK) hC (γ) hB (ℓC) (hℓC) (hℓC₁) (ℓ) (hℓ) (hℓ₁) (η) Q.degree
-local notation "formMap" => bernsteinDerivedFormMap D hD hDfin S hS hSfin (r) (hK) (hM) (γK) hC (γ) hB
 local notation "JX" => relativePairProjectiveResolutionArbitrary
   (H) (MP) (HP) (hM) (hi) hB (hinc) (hder) (hH) (UM) (ℓ) (hℓ) (hℓ₁)
-local notation "rec" => derivedHermitianExtHomEquiv D hD hDfin S hS hSfin (r) (hK) (hM)
-  (γK) hC (γ) hB (ℓC) (hℓC) (hℓC₁) (ℓ) (hℓ) (hℓ₁) (η) (UM) (JX) Q.degree T
-local notation "evExt" => derivedHermitianExtEvaluation D hD hDfin S hS hSfin (r) (hK) (hM)
-  (γK) hC (γ) hB (ℓC) (hℓC) (hℓC₁) (ℓ) (hℓ) (hℓ₁) (η) (UM) (JX) Q.degree T
 local notation "MX" => ChainComplex.linearYonedaObj (ProjectiveResolution.complex (JX))
   ℂ (Functor.obj (HD) (op (Tr)))
-local notation "Zdeg" => relativeExteriorGKModule (H) (MP) (HP) (hM) (hi) hB (hinc) (hder) Q.degree
-local notation "MiddleCmp" => Q.IsMiddleCompactComparison D hD hDfin S hS hSfin hC hB
-  i₀ h₀ j₀ hj₀ (ε)
 
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] inverseHermitianExtCocycleTest inverseHermitianExtCocycleCoefficient
@@ -127,18 +117,11 @@ attribute [local irreducible] inverseHermitianExtCocycleTest inverseHermitianExt
 set_option backward.isDefEq.respectTransparency true
 set_option backward.isDefEq.respectTransparency.types true
 
-local notation "HK" => restrictedHermitianDualFunctor (γK) hC (hK)
-local notation "DT" => Functor.obj (HK) (op T)
 local notation "IH" => restrictedHermitianDual_injectiveResolution (γ) hB (hM)
   (ℓ) (hℓ) (hℓ₁) (UM) (JX)
 local notation "Γ" => zuckermanFunctor (Q := (MP)) (hK) Q.restriction.toCoalgHom.toLinearMap
 local notation "IC" => Functor.obj (Functor.mapHomologicalComplex (Γ) (ComplexShape.up ℕ))
   (InjectiveResolution.cocomplex (IH))
-local notation "Ind" => bernsteinFunctor D hD hDfin S hS hSfin (r) (hK) (hM)
-local notation "StdC" => Functor.obj (Functor.mapHomologicalComplex (Ind) (ComplexShape.down ℕ))
-  (ProjectiveResolution.complex (JX))
-local notation "StdA" => bernsteinDerived_isoResolution
-  D hD hDfin S hS hSfin (r) (hK) (hM) (UM) (JX) Q.degree
 local notation "χ" ψ => Iso.hom (projectiveHomologyIsoExt (R := ℂ) (JX)
   (Functor.obj (HD) (op (Tr))) Q.degree) (HomologicalComplex.homologyπ (MX) Q.degree ψ)
 local notation "Coeff" β => inverseHermitianExtCocycleCoefficient
@@ -195,6 +178,10 @@ theorem compactBottomLayerIncomingAdjoint_trace
     restrictedTypeCoaction (cU) hB S hS j₀ hj₀ incomingMorphism x
   simpa only [hA, hF, x] using h
 
+local notation "chainSum" => compactMultiplicityTensorSum
+  (D := ⋀[ℂ]^Q.degree (N)) (E := Z.V) (F := T.V)
+
+set_option maxHeartbeats 2200000 in
 /-- On complete finite coefficient representatives the trace is the
 original reciprocal-coefficient sum, retaining the ACTUAL inverse
 contragredient restriction map. No summand-cycle assumption is made. -/
@@ -209,44 +196,29 @@ theorem compactBottomLayerIncomingAdjoint_trace_sum
       (z : α → Z.V) (t₀ : α → (TD).V),
     LinearMap.trace ℂ T.V ((Adj bT hbT β).comp
       (Q.compactBottomLayerAveragedCoefficientHom hC hB Z T S hS j₀ hj₀
-        (∑ i ∈ s, w i ⊗ₜ[ℂ] (z i ⊗ₜ[ℂ] t₀ i))).toLinearMap) =
+        (chainSum s w z t₀)).toLinearMap) =
       ∑ i ∈ s, Module.Dual.eval ℂ T.V
         (linearMap (finiteInvariantHermitianDualIso T (γK) hC (hK) bT hbT).inv
           (linearMap (Coeff β) (Gen (w i) (z i)))) (linearMap (dT).inv (t₀ i)) := by
   letI : TauCeti.Comodule ℂ B (Tr).V := (Tr).coaction
   letI : TauCeti.Comodule ℂ B (U) := cU
   intro hadj α s w z t₀
-  let coefficientContraction : Chains (N) (CY).V Q.degree →ₗ[ℂ] ℂ :=
-    (contractRight ℂ T.V).comp ((TensorProduct.map (Adj bT hbT β) LinearMap.id).comp
-      (TensorProduct.assoc ℂ (⋀[ℂ]^Q.degree (N)) Z.V (TD).V).symm.toLinearMap)
-  have hs : coefficientContraction (∑ i ∈ s, w i ⊗ₜ[ℂ] (z i ⊗ₜ[ℂ] t₀ i)) =
-      ∑ i ∈ s, Module.Dual.eval ℂ T.V
-        (linearMap (finiteInvariantHermitianDualIso T (γK) hC (hK) bT hbT).inv
-          (linearMap (Coeff β) (Gen (w i) (z i)))) (linearMap (dT).inv (t₀ i)) := by
-    simp only [map_sum]
-    apply Finset.sum_congr rfl
-    intro i _
-    have hr : coefficientContraction (w i ⊗ₜ[ℂ] (z i ⊗ₜ[ℂ] t₀ i)) =
-        Module.Dual.eval ℂ T.V (Adj bT hbT β (w i ⊗ₜ[ℂ] z i))
-          (linearMap (dT).inv (t₀ i)) := by
-      have hbase : coefficientContraction (w i ⊗ₜ[ℂ] (z i ⊗ₜ[ℂ] t₀ i)) =
-          Module.Dual.eval ℂ T.V (Adj bT hbT β (w i ⊗ₜ[ℂ] z i)) (t₀ i) := by
-        with_unfolding_all rfl
-      have hinv : linearMap (dT).hom (linearMap (dT).inv (t₀ i)) = t₀ i := by
-        simpa only [linearMap_comp, LinearMap.comp_apply, linearMap_id, LinearMap.id_apply]
-          using congrArg (fun k ↦ linearMap k (t₀ i)) (dT).inv_hom_id
-      have hforward : linearMap (dT).hom (linearMap (dT).inv (t₀ i)) =
-          linearMap (dT).inv (t₀ i) := by
-        with_unfolding_all rfl
-      have hvalue : linearMap (dT).inv (t₀ i) = t₀ i := hforward.symm.trans hinv
-      have he := congrArg (fun φ : Module.Dual ℂ T.V ↦
-        Module.Dual.eval ℂ T.V (Adj bT hbT β (w i ⊗ₜ[ℂ] z i)) φ) hvalue
-      exact hbase.trans he.symm
-    exact hr.trans (congrArg (fun v : T.V ↦ Module.Dual.eval ℂ T.V v (linearMap (dT).inv (t₀ i)))
-      (Q.compactBottomLayerIncomingAdjoint_tmul D hD hDfin S hS hSfin hC hB
-        j₀ hj₀ Z T hreal bT hbT β (w i) (z i)))
+  have hinv (x : (TD).V) : linearMap (dT).inv x = x := by
+    have hcancel : linearMap (dT).hom (linearMap (dT).inv x) = x := by
+      simpa only [linearMap_comp, LinearMap.comp_apply, linearMap_id, LinearMap.id_apply]
+        using LinearMap.congr_fun (congrArg linearMap (dT).inv_hom_id) x
+    have hforward : linearMap (dT).hom (linearMap (dT).inv x) =
+        linearMap (dT).inv x := by with_unfolding_all rfl
+    exact hforward.symm.trans hcancel
   exact (Q.compactBottomLayerIncomingAdjoint_trace D hD hDfin S hS hSfin hC hB
     j₀ hj₀ Z T hreal φ bZ bT hbT β q hadj
-      (∑ i ∈ s, w i ⊗ₜ[ℂ] (z i ⊗ₜ[ℂ] t₀ i))).trans hs
+      (chainSum s w z t₀)).trans
+    (contract_assoc_sum (D := ⋀[ℂ]^Q.degree (N)) (E := Z.V) (F := T.V)
+      (Adj bT hbT β)
+      (fun w₀ z₀ ↦ linearMap (finiteInvariantHermitianDualIso T (γK) hC (hK) bT hbT).inv
+        (linearMap (Coeff β) (Gen w₀ z₀)))
+      (Q.compactBottomLayerIncomingAdjoint_tmul D hD hDfin S hS hSfin hC hB
+        j₀ hj₀ Z T hreal bT hbT β)
+      (linearMap (dT).inv) hinv s w z t₀)
 
 end ClassicalFPP.ProperThetaStableParabolic

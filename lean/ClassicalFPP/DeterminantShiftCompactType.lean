@@ -28,7 +28,7 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   (C : BottomLayerCartan D Q)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
@@ -145,14 +145,14 @@ theorem exists_compactType_of_dominant_determinantShift
     D.h D.positiveElement H e he heH hr T.rootBase TOpp.rootBase T.rootBase_isPos_iff TOpp.rootBase_isPos_iff
     «λ» μ (fun _ ↦ 2 * d) (fun _ ↦ 2 * d) hp hn (fun _ ↦ by change d ≤ 2 * d + 1; omega)
     x «hxλ» wE hwE hwμE
-  let Y := GKModule.tensorProduct U E hA
+  let Y := Representations.tensorProduct U E hA
   letI : Module.Finite ℂ Y.V := inferInstanceAs (Module.Finite ℂ (U.V ⊗[ℂ] E.V))
-  have hY (Z : g) (y : Y.V) : Y.action Z y = ⁅Z, y⁆ := by
+  have hY (Z : g) (y : U.V ⊗[ℂ] E.V) : Y.action Z y = ⁅Z, y⁆ := by
     induction y using TensorProduct.induction_on with
     | zero => rw [map_zero, lie_zero]
     | add y z hy hz => rw [map_add, lie_add, hy, hz]
     | tmul y z =>
-        rw [GKModule.tensorProduct_action_tmul, TensorProduct.LieModule.lie_tmul_right]
+        rw [Representations.tensorProduct_action_tmul, TensorProduct.LieModule.lie_tmul_right]
         rfl
   obtain ⟨δ₁, hδ₁⟩ := P.exists_compactType_of_finite_rational_highestVector
     hA D Y (μ + «λ») a ha.1
@@ -212,7 +212,7 @@ shift contributes an actual compact type to normalized right induction,
 with its full multiplicity there. -/
 theorem exists_dominant_determinantShift_in_rightInduction
     (Eₐ : FiniteCoalgebraDecomposition A) (Eₗ : FiniteCoalgebraDecomposition B)
-    (L : GKModule.{u} Q.leviPair)
+    (L : Representations.{u} Q.leviPair)
     (param : Module.Dual ℂ Q.C.h) (hparam : Q.HasLeviInfinitesimalCharacter L param)
     (τ : LeviCompactType B) (ξ : C.Weight) (hτ : C.IsLeviHighestWeight τ ξ)
     (hocc : τ.Occurs L.coaction) (hdom : C.compactDominant (ξ + C.noncompactShift)) :
@@ -248,7 +248,7 @@ packet contributes its determinant-shifted compact type to right
 cohomological induction with full multiplicity. -/
 theorem exists_packet_determinantShift_in_rightInduction
     (Eₐ : FiniteCoalgebraDecomposition A) (Eₗ : FiniteCoalgebraDecomposition B)
-    (L : GKModule.{u} Q.leviPair)
+    (L : Representations.{u} Q.leviPair)
     (param : Module.Dual ℂ Q.C.h) (hparam : Q.HasLeviInfinitesimalCharacter L param)
     (τ : LeviCompactType B) (ξ «λ» : C.Weight)
     (hτ : C.IsLeviHighestWeight τ ξ) (hocc : τ.Occurs L.coaction)

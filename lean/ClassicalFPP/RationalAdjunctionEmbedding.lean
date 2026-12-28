@@ -15,7 +15,7 @@ universe a v
 
 variable {A : Type a} {𝔤 𝔥 : Type*} [CommRing A] [HopfAlgebra ℂ A]
   [LieRing 𝔤] [LieAlgebra ℂ 𝔤] [LieRing 𝔥] [LieAlgebra ℂ 𝔥]
-  {P : PairCoordinates A 𝔤} {Q : PairCoordinates A 𝔥} (Z : GKModule.{max a v} Q)
+  {P : GKCoordinates A 𝔤} [P.Presentation] {Q : GKCoordinates A 𝔥} [Q.Presentation] (Z : Representations.{max a v} Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   {H : Type (max a v)} [AddCommGroup H] [Module ℂ H]
   (σ : 𝔤 →ₗ⁅ℂ⁆ Module.End ℂ H) (e : H →ₗ[ℂ] Z.V)

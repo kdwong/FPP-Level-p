@@ -4,11 +4,11 @@ noncomputable section
 
 open WithConv TauCeti.Comodule ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.PairCoordinates
+namespace ClassicalFPP.GKCoordinates
 
 variable {C g h : Type*} [CommRing C] [HopfAlgebra ℂ C]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {P : PairCoordinates C g} {Q : PairCoordinates C h}
+  {P : GKCoordinates C g} {Q : GKCoordinates C h}
   (j : h →ₗ⁅ℂ⁆ g) (hj : Function.Injective j)
   (hinc : j.comp Q.inclusion = P.inclusion)
   (hco : (j.toLinearMap.rTensor C).comp Q.adjoint.coact =
@@ -50,4 +50,4 @@ theorem subpair_inclusion_conjugateTangent
     _ = P.inclusion (conjugateTangent p D) := by rw [hi, hP]
     _ = _ := (hi (conjugateTangent p D)).symm
 
-end ClassicalFPP.PairCoordinates
+end ClassicalFPP.GKCoordinates

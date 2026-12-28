@@ -17,7 +17,7 @@ universe u
 variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
@@ -105,7 +105,7 @@ theorem finrank_compactOppositeLeviQuotient :
 /-- Relative homology on the actual compact opposite parabolic vanishes
 above the cohomological induction degree. -/
 theorem compactOppositeRelativeHomology_isZero_above_degree
-    (Y : GKModule.{u} (Q.compactOppositeParabolicPair hC hB))
+    (Y : Representations.{u} (Q.compactOppositeParabolicPair hC hB))
     (n : ℕ) (hn : Q.degree < n) :
     IsZero ((LieCochain.compactPairRelativeChainComplex (H)
       (Q.compactOppositeParabolicPair hC hB) (Q.compactOppositeLeviTangentPair hC hB)

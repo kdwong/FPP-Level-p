@@ -128,4 +128,3 @@ theorem exists_activeWeyl_antidominant (lambdaA v : C.Weight)
   exact (not_le_of_gt (by rw [hq]; exact sub_lt_self _ (mul_pos hc hqα))) (hmin (s * g) hsg)
 
 end ClassicalFPP.BottomLayerCartan
-

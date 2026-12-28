@@ -1,5 +1,6 @@
+import SharedGK.Basic
 import SharedGK.Compact
-import SharedGK.Evaluation
+import SharedGK.CanonicalCoordinates
 import ClassicalFPP.BernsteinFunctor
 import ClassicalFPP.PairHeckeEquivariant
 
@@ -24,21 +25,18 @@ local notation "s" => (standardPresentation J).preservesBracket
 local notation "A" => GK.heckeAlgebra H
 local notation "B" => GK.heckeAlgebra J
 local notation "R" => r.rightAction
-local notation "F" => GKModule.evaluation (P := standard J) (standardPresentation J)
-local notation "G" => GKModule.evaluation (P := standard H) (standardPresentation H)
+attribute [local instance] standardPresentation
 
-private theorem evaluated_hecke (X : GKModule.{0} (standard H)) :
-    ((G).obj X).heckeAction = PairHecke.action (D).summand (D).internal (D).finite d X := by
-  have ec : ((G).obj X).coaction = X.coaction :=
-    (rational_iff_unique_coaction.mp ((G).obj X).isGK.1).unique
-      (GK.coaction_action _) (GK.action_eq H _).symm
+private theorem evaluated_hecke (X : Representations.{0} (standard H)) :
+    GK.heckeAction X = PairHecke.action (D).summand (D).internal (D).finite d X := by
+  have ec := original_coaction H (standard H) rfl (adjoint_action H) X
   have same (c : TauCeti.Comodule ℂ H.group.Coord X.V) (hc : (standard H).Equations c X.action)
       (e : c = X.coaction) :
       PairHecke.Raw.action (D).summand (D).internal (D).finite d X.action c hc =
         PairHecke.action (D).summand (D).internal (D).finite d X := by
     subst c
     rfl
-  exact same _ ((G).obj X).coaction_equations ec
+  exact same _ (GK.coaction_equations X) ec.symm
 
 local notation "Ind" => PairHecke.bernsteinFunctor (D).summand (D).internal (D).finite
   (S).summand (S).internal (S).finite r.restriction d s
@@ -47,25 +45,25 @@ local notation "act" => PairHecke.bernsteinAction (D).summand (D).internal (D).f
 local notation "localUnitFix" => PairHecke.bernstein_localUnit (D).summand (D).internal (D).finite
   (S).summand (S).internal (S).finite r.restriction d s
 
-variable (X : GKModule.{0} (standard J))
+variable (X : Representations.{0} (standard J))
 
 private def coefficientOperators : B →ₗ[ℂ] Module.End ℂ X.V :=
   let a := PairHecke.action (S).summand (S).internal (S).finite s X
   { toFun := a, map_add' := map_add a, map_smul' := map_smul a }
 
-private theorem operators_equal : coefficientOperators X = sourceAction ((F).obj X) :=
+private theorem operators_equal : coefficientOperators X = sourceAction X :=
   LinearMap.ext (fun k ↦ (DFunLike.congr_fun (evaluated_hecke X) k).symm)
 
 set_option maxHeartbeats 550000 in
 private theorem evaluated_tensor_action :
-    ((G).obj ((Ind).obj X)).heckeAction = act X :=
+    GK.heckeAction ((Ind).obj X) = act X :=
   (evaluated_hecke ((Ind).obj X)).trans
     (PairHecke.recoverGKModule_action (D).summand (D).internal (D).finite d (act X) (localUnitFix X))
 
 local notation "l" => coefficientOperators X
-local notation "m" => sourceAction ((F).obj X)
-local notation "inputTensor" => (G).obj ((Ind).obj X)
-local notation "outputTensor" => r.bernsteinSpace ((F).obj X)
+local notation "m" => sourceAction X
+local notation "inputTensor" => (Ind).obj X
+local notation "outputTensor" => r.bernsteinSpace X
 
 private theorem map_identity (k : B) (v : X.V) : l k v = m k v :=
   LinearMap.congr_fun (LinearMap.congr_fun (operators_equal X) k) v
@@ -93,15 +91,15 @@ private def tensorEquiv : (inputTensor).V ≃ₗ[ℂ] (outputTensor).V :=
 
 set_option maxHeartbeats 680000 in
 private def comparisonMap : inputTensor ⟶ outputTensor :=
-  (GK.heckeHomEquiv (inputTensor) (outputTensor) (act X) (r.bernsteinAction ((F).obj X))
+  (GK.heckeHomEquiv (inputTensor) (outputTensor) (act X) (r.bernsteinAction X)
     (r.evaluated_tensor_action X) (r.bernstein_heckeAction _)).symm
     ⟨(r.tensorEquiv X).toLinearMap, fun a v ↦
       LinearMap.congr_fun (BalancedTensor.mapRight_leftAction R l m (NonUnitalAlgHom.lmul ℂ A)
         r.rightAction_commute LinearMap.id (map_identity X) a) v⟩
 
 set_option maxHeartbeats 680000 in
-/-- Evaluation and Bernstein induction give the same balanced tensor on morphisms. -/
-def bernsteinEvaluation : (Ind) ⋙ (G) ≅ (F) ⋙ r.bernstein := by
+/-- The balanced tensor product agrees on objects and morphisms. -/
+def bernsteinEvaluation : (Ind) ≅ r.bernstein := by
   refine NatIso.ofComponents (fun Y ↦ GK.isoOfLinearEquiv (r.tensorEquiv Y)
     (GK.group (r.comparisonMap Y)) (GK.lie (r.comparisonMap Y))) ?_
   intro Y Z f

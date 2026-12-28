@@ -10,7 +10,7 @@ open scoped TensorProduct ComplexConjugate
 namespace ClassicalFPP.PairConjugation
 
 variable {B g k : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  [LieRing k] [LieAlgebra ℂ k] {P : PairCoordinates B g} {K : PairCoordinates B k}
+  [LieRing k] [LieAlgebra ℂ k] {P : GKCoordinates B g} [P.Presentation] {K : GKCoordinates B k} [K.Presentation]
 
 /-- Conjugation restricts along a compatible Lie inclusion with unchanged compact group. -/
 def restrictLie (γ : PairConjugation P) (i : k →ₗ⁅ℂ⁆ g) (hi : Function.Injective i)
@@ -37,11 +37,11 @@ def restrictLie (γ : PairConjugation P) (i : k →ₗ⁅ℂ⁆ g) (hi : Functio
 
 end ClassicalFPP.PairConjugation
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 variable {B g k : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  [LieRing k] [LieAlgebra ℂ k] {P : PairCoordinates B g} {K : PairCoordinates B k}
+  [LieRing k] [LieAlgebra ℂ k] {P : GKCoordinates B g} [P.Presentation] {K : GKCoordinates B k} [K.Presentation]
   (γ : PairConjugation P) (i : k →ₗ⁅ℂ⁆ g) (hi : Function.Injective i)
   (ht : i.comp K.inclusion = P.inclusion)
   (ha : (i.toLinearMap.rTensor B).comp K.adjoint.coact = P.adjoint.coact.comp i.toLinearMap)
@@ -55,36 +55,82 @@ local notation "γK" => PairConjugation.restrictLie γ i hi ht ha c hc
 local notation "HP" => restrictedHermitianDualFunctor γ hB hP
 local notation "HK" => restrictedHermitianDualFunctor (γK) hB hK
 
-set_option maxHeartbeats 1150000 in
-set_option backward.isDefEq.respectTransparency false in
-/-- Restricting the Lie algebra commutes with rational Hermitian duality
-while retaining the compact group. The comparison preserves evaluation. -/
+private def dualAlongEquality {V : Type u} [AddCommGroup V] [Module ℂ V]
+    {a b : TauCeti.Comodule ℂ B V} (h : a = b) :
+    RestrictedDual a hB ≃ₗ[ℂ] RestrictedDual b hB := by
+  cases h
+  exact LinearEquiv.refl ℂ _
+
+private theorem dualAlongEquality_evaluation {V : Type u} [AddCommGroup V] [Module ℂ V]
+    {a b : TauCeti.Comodule ℂ B V} (h : a = b) (f : RestrictedDual a hB) :
+    restrictedDualEvaluation b hB (dualAlongEquality hB h f) =
+      restrictedDualEvaluation a hB f := by
+  cases h
+  rfl
+
+private theorem dualAlongEquality_colinear {V : Type u} [AddCommGroup V] [Module ℂ V]
+    {a b : TauCeti.Comodule ℂ B V} (h : a = b) :
+    let e := (dualAlongEquality hB h).toLinearMap
+    (restrictedDualCoaction b hB).coact ∘ₗ e =
+      e.rTensor B ∘ₗ (restrictedDualCoaction a hB).coact := by
+  cases h
+  change _ ∘ₗ LinearMap.id = (LinearMap.id : RestrictedDual a hB →ₗ[ℂ] _).rTensor B ∘ₗ _
+  rw [LinearMap.rTensor_id, LinearMap.id_comp, LinearMap.comp_id]
+
+local notation "D" => fun X ↦ restrictedHermitianDual X γ hB hP
+local notation "E" => fun X ↦ restrictedHermitianDual (Functor.obj (Res) X) (γK) hB hK
+local notation "ev" => fun X ↦ restrictedHermitianEvaluation X γ hB hP
+local notation "evK" => fun X ↦ restrictedHermitianEvaluation (Functor.obj (Res) X) (γK) hB hK
+
+private theorem conjugateRestriction_coaction (X : Representations.{u} P) :
+    (conjugateModule X γ hB).coaction =
+      (conjugateModule ((Res).obj X) (γK) hB).coaction := by
+  rw [conjugateModule_coaction, conjugateModule_coaction,
+    show ((Res).obj X).coaction = X.coaction from inflate_coaction i ht ha X]
+  rfl
+
+private def dualRestrictionLinear (X : Representations.{u} P) :
+    (D X).V ≃ₗ[ℂ] (E X).V :=
+  dualAlongEquality hB (conjugateRestriction_coaction γ i hi ht ha c hc hB X)
+
+local notation "L" => dualRestrictionLinear γ i hi ht ha c hc hB hP hK
+
+private theorem dualRestriction_eval (X : Representations.{u} P)
+    (f : (D X).V) (v : X.V) : evK X (L X f) v = ev X f v :=
+  LinearMap.congr_fun
+    (dualAlongEquality_evaluation hB (conjugateRestriction_coaction γ i hi ht ha c hc hB X) f)
+    (ConjugateSpace.of X.V v)
+
+private def dualRestrictionIso (X : Representations.{u} P) :
+    (Res).obj (D X) ≅ E X := by
+  refine isoOfLinearEquiv (L X) ⟨?_, ?_⟩
+  · intro x f
+    apply restrictedHermitianEvaluation_injective ((Res).obj X) (γK) hB hK
+    apply LinearMap.ext
+    intro v
+    refine (dualRestriction_eval γ i hi ht ha c hc hB hP hK X
+      ((D X).action (i x) f) v).trans ?_
+    refine (restrictedHermitianDual_action_apply X γ hB hP (i x) f v).trans ?_
+    refine Eq.trans ?_ (restrictedHermitianDual_action_apply ((Res).obj X) (γK) hB hK x (L X f) v).symm
+    change -ev X f (X.action (γ.lie (i x)) v) =
+      -evK X (L X f) (X.action (i (c x)) v)
+    rw [hc]
+    exact congrArg Neg.neg
+      (dualRestriction_eval γ i hi ht ha c hc hB hP hK X f (X.action (γ.lie (i x)) v)).symm
+  · have hr := restrictLieFunctor_coact i ht ha (D X)
+    have hr' := congrArg (fun a : TauCeti.Comodule ℂ B (D X).V ↦ a.coact)
+      (restrictedHermitianDual_coaction X γ hB hP)
+    have ht' := congrArg (fun a : TauCeti.Comodule ℂ B (E X).V ↦ a.coact)
+      (restrictedHermitianDual_coaction ((Res).obj X) (γK) hB hK)
+    rw [hr, show (D X).coact = _ from hr', show (E X).coact = _ from ht']
+    exact dualAlongEquality_colinear hB (conjugateRestriction_coaction γ i hi ht ha c hc hB X)
+
+/-- Restriction along a compatible Lie inclusion preserves the Hermitian dual
+and its evaluation on the underlying vector space. -/
 def restrictedHermitianDual_restrictLieNatIso :
     HP ⋙ Res ≅ (Res).op ⋙ HK := by
-  let component (X : GKModule.{u} P) :
-      (Res).obj ((HP).obj (Opposite.op X)) ≅ (HK).obj (Opposite.op ((Res).obj X)) := by
-    let Y := (Res).obj X
-    let A := (Res).obj ((HP).obj (Opposite.op X))
-    let T := (HK).obj (Opposite.op Y)
-    have hinter : A.Intertwines T (LinearMap.id : A.V →ₗ[ℂ] T.V) := by
-      refine ⟨?_, ?_⟩
-      swap
-      · change T.coact ∘ₗ LinearMap.id = TensorProduct.map LinearMap.id LinearMap.id ∘ₗ A.coact
-        simp only [TensorProduct.map_id, LinearMap.id_comp, LinearMap.comp_id]
-      intro x f
-      apply restrictedHermitianEvaluation_injective Y (γK) hB hK
-      apply LinearMap.ext
-      intro v
-      change restrictedHermitianEvaluation X γ hB hP
-          ((restrictedHermitianDual X γ hB hP).action (i x) f) v =
-        restrictedHermitianEvaluation Y (γK) hB hK
-          ((restrictedHermitianDual Y (γK) hB hK).action x f) v
-      rw [restrictedHermitianDual_action_apply, restrictedHermitianDual_action_apply]
-      change -restrictedHermitianEvaluation X γ hB hP f (X.action (γ.lie (i x)) v) =
-        -restrictedHermitianEvaluation X γ hB hP f (X.action (i (c x)) v)
-      rw [hc]
-    exact isoOfBijective (ofMap LinearMap.id hinter) Function.bijective_id
-  refine NatIso.ofComponents (fun X ↦ component X.unop) ?_
+  refine NatIso.ofComponents
+    (fun X ↦ dualRestrictionIso γ i hi ht ha c hc hB hP hK X.unop) ?_
   intro X Y f
   apply hom_ext
   apply LinearMap.ext
@@ -92,26 +138,29 @@ def restrictedHermitianDual_restrictLieNatIso :
   apply restrictedHermitianEvaluation_injective ((Res).obj Y.unop) (γK) hB hK
   apply LinearMap.ext
   intro v
-  change restrictedHermitianEvaluation Y.unop γ hB hP (linearMap ((HP).map f) φ) v =
-    restrictedHermitianEvaluation ((Res).obj Y.unop) (γK) hB hK
-      (linearMap ((HK).map ((Res).map f.unop).op) φ) v
-  exact (restrictedHermitianDualFunctor_evaluation γ hB hP f.unop φ v).trans
-    (restrictedHermitianDualFunctor_evaluation (γK) hB hK ((Res).map f.unop) φ v).symm
+  refine (dualRestriction_eval γ i hi ht ha c hc hB hP hK Y.unop
+    (linearMap ((HP).map f) φ) v).trans ?_
+  refine (restrictedHermitianDualFunctor_evaluation γ hB hP f.unop φ v).trans ?_
+  refine (dualRestriction_eval γ i hi ht ha c hc hB hP hK X.unop
+    φ (linearMap f.unop v)).symm.trans ?_
+  exact (restrictedHermitianDualFunctor_evaluation (γK) hB hK ((Res).map f.unop)
+    (L X.unop φ) v).symm
 
 theorem restrictedHermitianDual_restrictLieNatIso_evaluation
-    (X : GKModule.{u} P) (f : ((HP).obj (Opposite.op X)).V) (v : X.V) :
+    (X : Representations.{u} P) (f : ((HP).obj (Opposite.op X)).V) (v : X.V) :
     restrictedHermitianEvaluation ((Res).obj X) (γK) hB hK
       (linearMap ((restrictedHermitianDual_restrictLieNatIso γ i hi ht ha c hc hB hP hK).hom.app
         (Opposite.op X)) f) v =
-    restrictedHermitianEvaluation X γ hB hP f v := rfl
+    restrictedHermitianEvaluation X γ hB hP f v :=
+  dualRestriction_eval γ i hi ht ha c hc hB hP hK X f v
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations
 
 namespace ClassicalFPP.CartanPair
 
 variable {A₀ g₀ : Type*} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
-  (P : CartanPair A₀ g₀)
+  (P : CartanPair A₀ g₀) [P.pairCoordinates.Presentation]
 
 private theorem realConjugation_mem_k {x : ℂ ⊗[ℝ] g₀} (hx : x ∈ P.k) :
     complexificationConjugation g₀ x ∈ P.k := by
@@ -141,7 +190,7 @@ namespace ClassicalFPP.CartanPair
 universe u
 variable {A₀ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
-  [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] (P : CartanPair A₀ g₀)
+  [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] (P : CartanPair A₀ g₀) [P.pairCoordinates.Presentation]
 
 /-- The real structure on the algebraic compact Lie pair. -/
 def compactLiePairConjugation (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
@@ -157,7 +206,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 /-- The same compact Lie conjugation with the compact Levi group. -/
 def compactLieAtLeviGroupConjugation (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))

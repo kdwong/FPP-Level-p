@@ -1,3 +1,4 @@
+import ClassicalFPP.NormalizedCompactIntegral
 import ClassicalFPP.NestedRelativeCompactParabolicDimension
 import ClassicalFPP.NestedRelativeInductionFiniteMultiplicity
 import ClassicalFPP.RightInductionUpperBoundByProjectiveDimension
@@ -13,7 +14,7 @@ set_option maxHeartbeats 750000
 set_option quotPrecheck false
 
 open CategoryTheory CategoryTheory.Limits LieAlgebra Langlands.RealCoveringGroups
-open TauCeti.Comodule WithConv ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open TauCeti.Comodule WithConv ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.SectionFour.NestedNormalizedParabolicData
@@ -26,8 +27,8 @@ variable {A₀ B₁ B₂ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B₁] [HopfAlgebra ℂ B₁] [CommRing B₂] [HopfAlgebra ℂ B₂]
-  {P : CartanPair A₀ g₀} {Q₁ : ProperThetaStableParabolic P B₁}
-  {Q₂ : ProperThetaStableParabolic P B₂} (N : NestedNormalizedParabolicData Q₁ Q₂)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q₁ : ProperThetaStableParabolic P B₁} [Q₁.ambientPair.Presentation]
+  {Q₂ : ProperThetaStableParabolic P B₂} [Q₂.ambientPair.Presentation] (N : NestedNormalizedParabolicData Q₁ Q₂)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "R" => N.relative
@@ -72,7 +73,7 @@ def relativeCompactParabolicEquiv
 /-- The quotient by the differentiated fine compact group in the compact
 relative parabolic has the specified relative middle dimension. -/
 theorem finrank_compactRelativeParabolic_tangentQuotient
-    (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (L : PairCoordinates B₁ c)
+    (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (L : GKCoordinates B₁ c) [L.Presentation]
     (hL : (c).incl.comp L.inclusion = (R).parabolicPair.inclusion) :
     Module.finrank ℂ (c ⧸ L.inclusion.range.toSubmodule) = (R).degree := by
   let E := N.relativeCompactParabolicEquiv hA
@@ -108,18 +109,18 @@ theorem relativeRightInduction_isZero_above_degree
     (hB₁ : AlgebraicPointsSeparate B₁) (hB₂ : AlgebraicPointsSeparate B₂)
     (l₁ : WithConv (B₁ →ₗ[ℂ] ℂ)) (hl₁ : CompactHecke.IsLeftIntegral l₁) (h₁ : l₁ 1 = 1)
     (l₂ : WithConv (B₂ →ₗ[ℂ] ℂ)) (hl₂ : CompactHecke.IsLeftIntegral l₂) (h₂ : l₂ 1 = 1)
-    (Z : GKModule.{u} Q₁.leviPair) (n : ℕ) (hn : (R).degree < n) :
+    (Z : Representations.{u} Q₁.leviPair) (n : ℕ) (hn : (R).degree < n) :
     IsZero (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z) := by
   let r := (R).compact
   have hQi : Q₂.l.incl.comp (R).ambientPair.inclusion = Q₁.ambientPair.inclusion :=
     LieHom.ext N.relativeAmbient_inclusion_to_ambient
   have hQa := N.relativeAmbient_adjoint_to_ambient
-  have hQd := PairCoordinates.subpair_adjoint_differential Q₂.l.incl (show Function.Injective Q₂.l.incl from Subtype.val_injective)
+  have hQd := GKCoordinates.subpair_adjoint_differential Q₂.l.incl (show Function.Injective Q₂.l.incl from Subtype.val_injective)
     hQi hQa Q₁.ambient_adjoint_differential
-  have hQc := PairCoordinates.subpair_inclusion_conjugateTangent Q₂.l.incl Subtype.val_injective hQi hQa
+  have hQc := GKCoordinates.subpair_inclusion_conjugateTangent Q₂.l.incl Subtype.val_injective hQi hQa
     (Q₁.ambientPair.inclusion_conjugateTangent Q₁.ambient_preservesBracket
       Q₁.ambient_adjoint_differential (LieAlgebra.center_eq_bot («R» := ℂ) (L := 𝔤)))
-  have hGc := PairCoordinates.subpair_inclusion_conjugateTangent Q₂.l.incl (show Function.Injective Q₂.l.incl from Subtype.val_injective)
+  have hGc := GKCoordinates.subpair_inclusion_conjugateTangent Q₂.l.incl (show Function.Injective Q₂.l.incl from Subtype.val_injective)
     Q₂.levi_inclusion Q₂.levi_adjoint
     (Q₂.ambientPair.inclusion_conjugateTangent Q₂.ambient_preservesBracket
       Q₂.ambient_adjoint_differential (LieAlgebra.center_eq_bot («R» := ℂ) (L := 𝔤)))
@@ -136,7 +137,7 @@ theorem relativeRightInduction_isZero_above_degree
     (k).incl Subtype.val_injective hMa
   have hPp := EnvelopingCoaction.preservesBracket_of_injective _ _ (R).ambient_bracket
     (p).incl Subtype.val_injective (R).parabolic_adjoint
-  have hPpc := PairCoordinates.subpair_inclusion_conjugateTangent (p).incl (show Function.Injective (p).incl from Subtype.val_injective)
+  have hPpc := GKCoordinates.subpair_inclusion_conjugateTangent (p).incl (show Function.Injective (p).incl from Subtype.val_injective)
     (R).parabolic_inclusion (R).parabolic_adjoint hQc
   have hci (t : AlgebraicGroupLieAlgebra ℂ B₁) : (R).parabolicPair.inclusion t ∈ c := by
     change (p).incl ((R).parabolicPair.inclusion t) ∈ k
@@ -159,7 +160,7 @@ theorem relativeRightInduction_isZero_above_degree
   let L := invariantSubalgebraPair (R).parabolicPair (c) hB₁ hci hca
   have hLi : (c).incl.comp L.inclusion = (R).parabolicPair.inclusion := rfl
   have hLa := invariantSubalgebraPair_adjoint (R).parabolicPair (c) hB₁ hci hca
-  have hLc := PairCoordinates.subpair_inclusion_conjugateTangent (c).incl Subtype.val_injective hLi hLa hPpc
+  have hLc := GKCoordinates.subpair_inclusion_conjugateTangent (c).incl Subtype.val_injective hLi hLa hPpc
   let H := L.inclusion.range
   let J₀ := L.tangentImagePair hB₁ hLc
   let Kfine := (R).ambientPair.tangentImagePair hB₁ hQc
@@ -170,6 +171,10 @@ theorem relativeRightInduction_isZero_above_degree
     (R).ambientPair.inclusion.surjective_rangeRestrict hB₁ l₁ hl₁ h₁
   have hr₁ := CompactHecke.isLinearlyReductive_of_normalizedIntegral hB₁ l₁ hl₁ h₁
   have hr₂ := CompactHecke.isLinearlyReductive_of_normalizedIntegral hB₂ l₂ hl₂ h₂
+  letI : L.Presentation :=
+    (inferInstance : (R).parabolicPair.Presentation).subalgebra L hLi hLa
+  letI : M.Presentation :=
+    (inferInstance : (R).ambientPair.Presentation).subalgebra M hMi hMa
   have hd := N.finrank_compactRelativeParabolic_tangentQuotient hA L hLi
   exact RationalCoinduction.zuckermanDerived_coinduced_isZero_above_compactParabolicDimension p k
     (R).parabolicPair K M r s rfl hB₁ Q₂.levi_preservesBracket (R).ambient_bracket hK hM hPp
@@ -190,7 +195,7 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
   (a : C.Weight) (ha : C.Dominant (fun _ ↦ True) a) (h : C.ContainsLambdaAParabolic a)
 
@@ -201,31 +206,42 @@ local notation "Q₁" => C.projectedParameterParabolic a ha hne
 local notation "N" => C.projectedNestedParabolic a ha hne h hp hc
 local notation "R" => (N).relative
 
-/-- The original projected parabolic and the successive normalized right
-inductions give isomorphic modules in the middle degree. -/
-def projectedRightInductionStagesIsoObj
-    (Z : GKModule.{u} (Q₁).leviPair) (hZ : Z.IsHarishChandra)
+local notation "C₁" => C.projectedParameterCompactStabilizer a
+
+set_option maxHeartbeats 180000 in
+private def stagesOfDecompositions
+    (l₁ : WithConv (C₁ →ₗ[ℂ] ℂ)) (hl₁ : CompactHecke.IsLeftIntegral l₁) (h₁ : l₁ 1 = 1)
+    (l₂ : WithConv (B →ₗ[ℂ] ℂ)) (hl₂ : CompactHecke.IsLeftIntegral l₂) (h₂ : l₂ 1 = 1)
+    (D₀ : FiniteCoalgebraDecomposition (ℂ ⊗[ℝ] A₀)) (D₂ : FiniteCoalgebraDecomposition B)
+    (Z : Representations.{u} (Q₁).leviPair) (hZ : Z.IsHarishChandra)
     (lam : Module.Dual ℂ (Q₁).C.h) (hχ : (Q₁).HasLeviInfinitesimalCharacter Z lam) :
     (Q₁).rightCohomologicalInduction (Q₁).degree Z ≅
       Q.rightCohomologicalInduction Q.degree
         (((R).rightInductionFunctor Q.levi_preservesBracket (R).degree).obj Z) := by
-  let C₁ := C.projectedParameterBottomLayerCartan a ha hne hp hc
-  let D₀ := Classical.choice (nonempty_finiteCoalgebraDecomposition C.ambientPoints C.ambient_isLinearlyReductive)
-  let D₁ := Classical.choice (nonempty_finiteCoalgebraDecomposition hp C₁.levi_isLinearlyReductive)
-  let D₂ := Classical.choice (nonempty_finiteCoalgebraDecomposition C.leviPoints C.levi_isLinearlyReductive)
   letI := D₀.decidable
-  letI := D₁.decidable
   letI := D₂.decidable
-  let l₁ := CompactHecke.localUnit D₁.summand D₁.internal {D₁.trivial}
-  let l₂ := CompactHecke.localUnit D₂.summand D₂.internal {D₂.trivial}
-  have hl₁ := CompactHecke.integralAtTrivial_left D₁.summand D₁.internal D₁.trivial D₁.trivial_eq
-  have h₁ := CompactHecke.integralAtTrivial_one D₁.summand D₁.internal D₁.trivial D₁.trivial_eq
-  have hl₂ := CompactHecke.integralAtTrivial_left D₂.summand D₂.internal D₂.trivial D₂.trivial_eq
-  have h₂ := CompactHecke.integralAtTrivial_one D₂.summand D₂.internal D₂.trivial D₂.trivial_eq
-  exact C.projectedRightInductionStagesIsoObj_of_relativeVanishing a ha h l₁ hl₁ h₁ l₂ hl₂ h₂
+  have hv := (N).relativeRightInduction_isZero_above_degree C.ambientPoints hp C.leviPoints
+    l₁ hl₁ h₁ l₂ hl₂ h₂ Z
+  exact C.projectedRightInductionStagesIsoObj_of_relativeVanishing
+    (ι := D₀.Index) (κ := D₂.Index) a ha h l₁ hl₁ h₁ l₂ hl₂ h₂
     D₀.summand D₀.internal D₀.finite D₂.summand D₂.internal D₂.finite
-    D₀.trivial D₀.trivial_eq D₂.trivial D₂.trivial_eq Z hZ lam hχ
-    ((N).relativeRightInduction_isZero_above_degree C.ambientPoints hp C.leviPoints
-      l₁ hl₁ h₁ l₂ hl₂ h₂ Z)
+    D₀.trivial D₀.trivial_eq D₂.trivial D₂.trivial_eq Z hZ lam hχ hv
+
+set_option maxHeartbeats 180000 in
+/-- The original projected parabolic and the successive normalized right
+inductions give isomorphic modules in the middle degree. -/
+def projectedRightInductionStagesIsoObj
+    (Z : Representations.{u} (Q₁).leviPair) (hZ : Z.IsHarishChandra)
+    (lam : Module.Dual ℂ (Q₁).C.h) (hχ : (Q₁).HasLeviInfinitesimalCharacter Z lam) :
+    (Q₁).rightCohomologicalInduction (Q₁).degree Z ≅
+      Q.rightCohomologicalInduction Q.degree
+        (((R).rightInductionFunctor Q.levi_preservesBracket (R).degree).obj Z) := by
+  let C' := C.projectedParameterBottomLayerCartan a ha hne hp hc
+  let I₁ := CompactHecke.normalizedLeftIntegral hp C'.levi_isLinearlyReductive
+  let I₂ := CompactHecke.normalizedLeftIntegral C.leviPoints C.levi_isLinearlyReductive
+  exact C.stagesOfDecompositions a ha h
+    I₁.val I₁.property.1 I₁.property.2 I₂.val I₂.property.1 I₂.property.2
+    (Classical.choice (nonempty_finiteCoalgebraDecomposition C.ambientPoints C.ambient_isLinearlyReductive))
+    (Classical.choice (nonempty_finiteCoalgebraDecomposition C.leviPoints C.levi_isLinearlyReductive)) Z hZ lam hχ
 
 end ClassicalFPP.BottomLayerCartan

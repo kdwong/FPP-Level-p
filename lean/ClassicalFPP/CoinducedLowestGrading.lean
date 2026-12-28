@@ -8,7 +8,7 @@ noncomputable section
 set_option quotPrecheck false
 
 open CategoryTheory TauCeti.Comodule WithConv Langlands.RealCoveringGroups LieAlgebra
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -20,12 +20,12 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (Z : GKModule.{u} Q.leviPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (Z : Representations.{u} Q.leviPair)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "L" => Q.normalizedLevi Z
-private abbrev normalizedObject : GKModule.{u} Q.ambientPair := Q.normalizedCoinduced.{u, u, u} Z
+private abbrev normalizedObject : Representations.{u} Q.ambientPair := Q.normalizedCoinduced.{u, u, u} Z
 private abbrev normalizedCounit : (normalizedObject Q Z).V →ₗ[ℂ] Z.V :=
   Q.normalizedCoinductionCounit Z
 
@@ -33,7 +33,7 @@ local notation "X" => normalizedObject Q Z
 local notation "I" => Q.oppositeInducedPair (L)
 local notation "j" => compactLieInducedGenerator Q.oppositeParabolic ((L).action.comp Q.oppositeLeviProjection)
 local notation "ε" => normalizedCounit Q Z
-local notation "f" => GKModule.linearMap (Q.normalizedOppositeToCoinduced Z)
+local notation "f" => Representations.linearMap (Q.normalizedOppositeToCoinduced Z)
 
 theorem normalizedOppositeGenerator_grading (s : ℂ)
     (hs : ∀ v, (L).action Q.gradingInLevi v = s • v) (v : Z.V) :

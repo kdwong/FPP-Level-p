@@ -16,7 +16,7 @@ set_option quotPrecheck false
 set_option linter.unusedSectionVars false
 
 open CategoryTheory CategoryTheory.Limits WithConv CochainComplex.HomComplex LieAlgebra Langlands.RealCoveringGroups TauCeti.Comodule
-open ClassicalFPP.GKModule ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.LieCochain
 open scoped TensorProduct
 
 attribute [local instance 100] LieRing.ofAssociativeRing
@@ -30,12 +30,11 @@ open ClassicalFPP.ResolvingDiagonal
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P} (C : BottomLayerCartan D Q)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "hC" => C.ambientPoints
 local notation "hB" => C.leviPoints
-local notation "K" => P.compactLiePair hC
 local notation "M" => Q.compactLieAtLeviGroup hC
 local notation "tangentLie" => Q.compactLeviTangent hC
 local notation "L" => Q.compactLeviTangentPair hC hB
@@ -43,20 +42,15 @@ local notation "hP" => Q.compactLieAtLeviGroup_preservesBracket hC
 local notation "hinc" => Q.compactLeviTangentPair_inclusion hC hB
 local notation "hTangentAdj" => Q.compactLeviTangentPair_adjoint hC hB
 local notation "hder" => Q.compactLieAtLeviGroup_adjoint_differential hC
-local notation "S" => Q.degree
 local notation "N" => P.k.comap Q.u.incl
 local notation "r" => Q.compactRadicalCompactIncl
-local notation "bN" => (LieAlgebra.ad ℂ N).toLinearMap
-local notation "bK" => (LieAlgebra.ad ℂ P.k).toLinearMap
-local notation "ResK" => restrictLieFunctor P.k.incl
-  (P.compactLiePair_inclusion hC) (P.compactLiePair_adjoint hC)
 local notation "ResM" => restrictLieFunctor P.k.incl
   (Q.compactLieAtLeviGroup_inclusion hC) (Q.compactLieAtLeviGroup_adjoint hC)
 local notation "Coind" => Q.lieCoinductionFunctor
 local notation:max "X" W:arg => (Coind).obj W
 local notation:max "Y" W:arg => (ResM).obj (X W)
 set_option hygiene false in
-local notation "PMod" => GKModule.{u} Q.parabolicPair
+local notation "PMod" => Representations.{u} Q.parabolicPair
 local notation:max "T₀" T:arg => restrictCompact (Q.compactLiePairRestriction hC) T
 local notation:max "G" T:arg => tensorRight (finiteDualModule hB (T₀ T)) hB
 local notation:max "GW" T:arg W:arg => (G T).obj (Y W)
@@ -69,9 +63,9 @@ local notation:max "ε" W:arg => RationalCoinduction.evaluation.{u, u, u} Q.q W 
 local notation "i" => LieSubalgebra.inclusion Q.radical_le_parabolic
 local notation:max "ρ" W:arg => ((W).action.comp ((i).comp (N).incl)).toLinearMap
 
-attribute [local instance] ClassicalFPP.GKModule.finiteDimensional_restrictCompact
+attribute [local instance] ClassicalFPP.Representations.finiteDimensional_restrictCompact
 
-variable (T : GKModule.{u} (P.compactLiePair C.ambientPoints)) [FiniteDimensional ℂ T.V]
+variable (T : Representations.{u} (P.compactLiePair C.ambientPoints)) [FiniteDimensional ℂ T.V]
 
 local notation "hQ" => Q.compactLeviTangentPair_full hC hB
 local notation "hred" => C.levi_isLinearlyReductive
@@ -84,10 +78,10 @@ local notation:max "Pᵥ" W:arg n:arg => Q.parabolicNilradicalEval hB W (n + R)
 
 open scoped BigOperators
 
-attribute [local instance] GKModule.hasTotal_natCochain
+attribute [local instance] Representations.hasTotal_natCochain
 
 variable (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l)
-  (h₁ : l (1 : B) = 1) (Z : GKModule.{u} Q.leviPair)
+  (h₁ : l (1 : B) = 1) (Z : Representations.{u} Q.leviPair)
   (I : CategoryTheory.InjectiveResolution (Q.normalizedParabolic Z))
 
 local notation "Ic" => Q.parabolicResolvingCompactResolution hC hB l hl h₁ Z I
@@ -213,6 +207,16 @@ theorem resolvingHomToParabolicTotal_projective_nonzeroClass
         (congrArg (fun z ↦ sgn n • z) hu))
   · exact ResolvingDiagonal.nonzeroClass_map a (n + R) y hy₀
 
+private theorem shifted_coboundary_nat {C₁ : Type*} [Category C₁] [Preadditive C₁]
+    {K₁ L₁ : CochainComplex C₁ ℤ} (n : ℕ)
+    {f g : K₁ ⟶ L₁⟦((n+1 : ℕ) : ℤ)⟧} (H : Homotopy f g) :
+    ∃ b : CochainComplex.HomComplex.Cochain K₁ L₁ n, δ n ((n+1 : ℕ) : ℤ) b =
+      (Cocycle.equivHomShift f).1 - (Cocycle.equivHomShift g).1 := by
+  have h := homotopy_homComplex_coboundary ((n+1 : ℕ) : ℤ) H
+  rw [show ((n+1 : ℕ) : ℤ) - 1 = n by omega] at h
+  exact h
+
+set_option maxHeartbeats 2050000 in
 /-- Homotopic augmented morphisms have total images whose difference
 is the coboundary of the image of the homotopy. -/
 theorem resolvingHomToParabolicTotal_homotopy (v : T.V) (hv : ∀ x : N, T.action (r x) v = 0)
@@ -224,15 +228,15 @@ theorem resolvingHomToParabolicTotal_homotopy (v : T.V) (hv : ∀ x : N, T.actio
         linearMap (eqToHom (congrArg (HomologicalComplex₂.total (K₂) (s)).X (Nat.add_right_comm n 1 R)))
           (C.resolvingHomToParabolicTotal T l hl h₁ Z I v φ (n + 1) (Cocycle.equivHomShift f).1 -
             C.resolvingHomToParabolicTotal T l hl h₁ Z I v φ (n + 1) (Cocycle.equivHomShift g).1) := by
-  have hcob₀ := homotopy_homComplex_coboundary ((n + 1 : ℕ) : ℤ) H
-  have hn : ((n + 1 : ℕ) : ℤ) - 1 = n := by omega
-  rw [hn] at hcob₀
-  obtain ⟨z, hz⟩ := hcob₀
+  obtain ⟨z, hz⟩ := shifted_coboundary_nat n H
   refine ⟨C.resolvingHomToParabolicTotal T l hl h₁ Z I v φ n z, ?_⟩
-  rw [C.resolvingHomToParabolicTotal_d T l hl h₁ Z I v hv φ n z, hz,
-    C.resolvingHomToParabolicTotal_sub]
+  refine (C.resolvingHomToParabolicTotal_d T l hl h₁ Z I v hv φ n z).trans ?_
+  exact congrArg (linearMap (eqToHom (congrArg (HomologicalComplex₂.total (K₂) (s)).X
+    (Nat.add_right_comm n 1 R)))) ((congrArg
+      (C.resolvingHomToParabolicTotal T l hl h₁ Z I v φ (n+1)) hz).trans
+      (C.resolvingHomToParabolicTotal_sub T l hl h₁ Z I v φ (n+1) _ _))
 
-private theorem nonzeroTotalCycle_reindex {A : CochainComplex (GKModule.{u} Q.leviPair) ℕ}
+private theorem nonzeroTotalCycle_reindex {A : CochainComplex (Representations.{u} Q.leviPair) ℕ}
     {m m' : ℕ} (h : m = m') (x : (A.X m).V) :
     (∃ y : (A.cycles m).V, linearMap (A.iCycles m) y = x ∧
       linearMap (A.homologyπ m) y ≠ 0) ↔
@@ -287,7 +291,7 @@ theorem resolvingHomToParabolicTotal_injective_nonzeroClass
   have hs := (map_sub (linearMap (eqToHom (congrArg A.X e))) (Φ cf.1) (Φ cg.1))
   have hdiff := hb.trans hs
   rw [← hp₀] at hdiff
-  have hsub₀ := GKModule.exists_total_cycle_of_sub_boundary (K₂) p₀ _ b hdiff.symm
+  have hsub₀ := Representations.exists_total_cycle_of_sub_boundary (K₂) p₀ _ b hdiff.symm
   obtain ⟨x, hx₀, hx₁⟩ := hsub₀
   have hw : ∃ y : (A.cycles (k + 1 + R)).V,
       linearMap (A.iCycles (k + 1 + R)) y = Φ cg.1 ∧

@@ -15,13 +15,27 @@ namespace ClassicalFPP.ProperThetaStableParabolic
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
+private theorem postcompose_cochain_action
+    {W V V' : Type*} [AddCommGroup W] [Module ℂ W]
+    [AddCommGroup V] [Module ℂ V] [AddCommGroup V'] [Module ℂ V']
+    (q : V →ₗ[ℂ] V') (b₁ : Module.End ℂ V) (b₂ : Module.End ℂ V')
+    (D : Module.End ℂ W) (n : ℕ) (f : Cochain W V n)
+    (h : ∀ v, q (b₁ v) = b₂ (q v)) :
+    q.compAlternatingMap (cochainAction b₁ D n f) =
+      cochainAction b₂ D n (q.compAlternatingMap f) := by
+  apply AlternatingMap.ext
+  intro w
+  simp only [cochainAction, LinearMap.sub_apply, AlternatingMap.sub_apply,
+    LinearMap.compAlternatingMapₗ_apply, LinearMap.compAlternatingMap_apply,
+    argumentAction_apply, map_sub, map_sum, h]
+
 universe u
 
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  (Q : ProperThetaStableParabolic P B) (hB : AlgebraicPointsSeparate B)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation] (hB : AlgebraicPointsSeparate B)
 
 local notation "N" => P.k.comap Q.u.incl
 local notation "T" => Q.u ⧸ (P.k.comap Q.u.incl).toSubmodule
@@ -31,18 +45,18 @@ local notation "U" => UniversalEnvelopingAlgebra ℂ
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation:max "J" X:arg => Q.nilradicalComplexAtLevi hB X
 local notation:max "E" X:arg n:arg => Q.nilradicalCochainEval hB X n
-local notation:max "ρ" X:arg => UniversalEnvelopingAlgebra.lift ℂ (GKModule.action X)
+local notation:max "ρ" X:arg => UniversalEnvelopingAlgebra.lift ℂ (Representations.action X)
 local notation:max "σ" X:arg n:arg => UniversalEnvelopingAlgebra.lift ℂ ((J X).term n).action
 local notation "K" => fixedEnvelopingSubalgebra P.adjoint P.preservesBracket
 local notation:max "d" X:arg n:arg => differential (Q.compactRadicalCochainCoefficient X R).toLinearMap
   (LieAlgebra.ad ℂ N).toLinearMap n
-local notation:max "D" X:arg n:arg => differential ((GKModule.action X).comp Q.u.incl).toLinearMap
+local notation:max "D" X:arg n:arg => differential ((Representations.action X).comp Q.u.incl).toLinearMap
   (LieAlgebra.ad ℂ Q.u).toLinearMap n
 
-variable {X Y : GKModule.{u} Q.ambientPair}
+variable {X Y : Representations.{u} Q.ambientPair}
 
 /-- The Levi enveloping action in alternating-cochain coordinates. -/
-def nilradicalEnvelopingCochainOperator (X : GKModule.{u} Q.ambientPair)
+def nilradicalEnvelopingCochainOperator (X : Representations.{u} Q.ambientPair)
     (a : U Q.l) (n : ℕ) : Module.End ℂ (Cochain Q.u X.V n) :=
   (E X n).toLinearMap.comp ((σ X n a).comp (E X n).symm.toLinearMap)
 
@@ -57,7 +71,7 @@ theorem nilradicalEnvelopingCochainOperator_differential
   obtain ⟨z, rfl⟩ := (E X n).surjective f
   letI := ((J X).term n).envelopingModule
   letI := ((J X).term (n + 1)).envelopingModule
-  have h := (GKModule.envelopingLinearMap ((J X).intertwines n)).map_smul a z
+  have h := (Representations.envelopingLinearMap ((J X).intertwines n)).map_smul a z
   change (J X).d n (σ X n a z) = σ X (n + 1) a ((J X).d n z) at h
   simp only [nilradicalEnvelopingCochainOperator, LinearMap.comp_apply,
     LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
@@ -67,26 +81,21 @@ theorem nilradicalEnvelopingCochainOperator_differential
 
 theorem nilradicalEnvelopingCochainOperator_postcompose
     (p : X ⟶ Y) (a : U Q.l) (n : ℕ) (f : Cochain Q.u X.V n) :
-    (GKModule.linearMap p).compAlternatingMap (op X a n f) =
-      op Y a n ((GKModule.linearMap p).compAlternatingMap f) := by
-  let q := GKModule.linearMap p
+    (Representations.linearMap p).compAlternatingMap (op X a n f) =
+      op Y a n ((Representations.linearMap p).compAlternatingMap f) := by
+  let q := Representations.linearMap p
   induction a using TauCeti.UniversalEnvelopingAlgebra.induction_ι generalizing f with
   | «ι» x =>
-    have h (Z : GKModule.{u} Q.ambientPair) (g : Cochain Q.u Z.V n) :
+    have h (Z : Representations.{u} Q.ambientPair) (g : Cochain Q.u Z.V n) :
         op Z (UniversalEnvelopingAlgebra.ι ℂ x) n g =
           cochainAction (Z.action (Q.l.incl x)) ((Q.radicalLeviModule hB).action x) n g := by
       change E Z n (σ Z n (UniversalEnvelopingAlgebra.ι ℂ x) ((E Z n).symm g)) = _
       rw [UniversalEnvelopingAlgebra.lift_ι_apply, Q.nilradicalCochainEval_action,
         LinearEquiv.apply_symm_apply]
     rw [h, h]
-    apply AlternatingMap.ext
-    intro w
-    simp only [cochainAction, LinearMap.sub_apply, AlternatingMap.sub_apply,
-      LinearMap.compAlternatingMapₗ_apply, LinearMap.compAlternatingMap_apply,
-      argumentAction_apply, map_sub, map_sum]
-    have hx : q (X.action (Q.l.incl x) (f w)) = Y.action (Q.l.incl x) (q (f w)) :=
-      (GKModule.morphism_intertwines p).1 (Q.l.incl x) (f w)
-    rw [hx]
+    exact postcompose_cochain_action q (X.action (Q.l.incl x)) (Y.action (Q.l.incl x))
+      (W := Q.u) ((Q.radicalLeviModule hB).action x) n f
+      ((Representations.morphism_intertwines p).1 (Q.l.incl x))
   | algebraMap c =>
     simp only [nilradicalEnvelopingCochainOperator, LinearMap.comp_apply,
       LinearEquiv.coe_coe, AlgHom.commutes]
@@ -99,7 +108,7 @@ theorem nilradicalEnvelopingCochainOperator_postcompose
       map_add, LinearMap.add_apply] at ha hb ⊢
     exact ((q.compAlternatingMapₗ ℂ).map_add _ _).trans (congrArg₂ (· + ·) (ha f) (hb f))
   | mul a b ha hb =>
-    have h (Z : GKModule.{u} Q.ambientPair) (g : Cochain Q.u Z.V n) :
+    have h (Z : Representations.{u} Q.ambientPair) (g : Cochain Q.u Z.V n) :
         op Z (a * b) n g = op Z a n (op Z b n g) := by
       simp only [nilradicalEnvelopingCochainOperator, LinearMap.comp_apply, LinearEquiv.coe_coe,
         map_mul, Module.End.mul_apply, LinearEquiv.symm_apply_apply]
@@ -114,7 +123,7 @@ variable [FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ B)]
   (hconn : ∀ e : B, e * e = e → e = 0 ∨ e = 1)
   (a : fixedEnvelopingSubalgebra P.adjoint P.preservesBracket)
 
-private def ambientEnvelopingEnd (X : GKModule.{u} Q.ambientPair) (z : U 𝔤) :
+private def ambientEnvelopingEnd (X : Representations.{u} Q.ambientPair) (z : U 𝔤) :
     Module.End ℂ X.V := (UniversalEnvelopingAlgebra.lift ℂ X.action) z
 
 local notation "Kₗ" => fixedEnvelopingSubalgebra Q.leviPair.adjoint Q.levi_preservesBracket
@@ -130,7 +139,7 @@ local notation:max "A" X:arg => ambientEnvelopingEnd (A₀ := A₀) (B := B) (g�
 
 /-- Difference between the projected Levi action after extension and
 the compact-invariant action before extension. -/
-def transverseOperatorDifference (a : K) (X : GKModule.{u} Q.ambientPair) (n : ℕ) :
+def transverseOperatorDifference (a : K) (X : Representations.{u} Q.ambientPair) (n : ℕ) :
     Cochain N (L →ₗ[ℂ] X.V) n →ₗ[ℂ] Cochain Q.u X.V (n + R) := by
   let z : U Q.l := transverseProjectedElement (P := P) (Q := Q)
     (hB := hB) (hA := hA) (hconn := hconn) a
@@ -144,33 +153,29 @@ def transverseOperatorDifference (a : K) (X : GKModule.{u} Q.ambientPair) (n : �
 include a in
 theorem transverseOperatorDifference_postcompose (p : X ⟶ Y) (n : ℕ)
     (f : Cochain N (L →ₗ[ℂ] X.V) n) :
-    (GKModule.linearMap p).compAlternatingMap
+    (Representations.linearMap p).compAlternatingMap
         (Q.transverseOperatorDifference (A₀ := A₀) (B := B) (g₀ := g₀) (P := P) hB hA hconn a X n f) =
       Q.transverseOperatorDifference (A₀ := A₀) (B := B) (g₀ := g₀) (P := P) hB hA hconn a Y n
-        (mixedCochainPostcompose (GKModule.linearMap p) n f) := by
-  trace "transverse postcompose: entered proof"
-  let q := GKModule.linearMap p
+        (mixedCochainPostcompose (Representations.linearMap p) n f) := by
+  let q := Representations.linearMap p
   let g := mixedCochainPostcompose q n f
   letI := X.envelopingModule
   letI := Y.envelopingModule
   have eq (v : X.V) : q (A X v) = A Y (q v) :=
-    (GKModule.envelopingLinearMap (GKModule.morphism_intertwines p)).map_smul a.1 v
+    (Representations.envelopingLinearMap (Representations.morphism_intertwines p)).map_smul a.1 v
   have hcoeff : q.compAlternatingMap ((A X).compAlternatingMap (ext X n f)) =
       (A Y).compAlternatingMap (q.compAlternatingMap (ext X n f)) :=
     AlternatingMap.ext fun w ↦ eq (ext X n f w)
   have he : q.compAlternatingMap (ext X n f) = ext Y n g :=
     Q.extendTransverseCochain_postcompose hB q n f
-  trace "transverse postcompose: extension identity"
   have hL : q.compAlternatingMap (op X ξ (n + R) (ext X n f)) =
       op Y ξ (n + R) (ext Y n g) :=
     (Q.nilradicalEnvelopingCochainOperator_postcompose (X := X) (Y := Y)
       hB p ξ (n + R) (ext X n f)).trans (congrArg (op Y ξ (n + R)) he)
-  trace "transverse postcompose: Levi summand"
   have hA : q.compAlternatingMap ((A X).compAlternatingMap (ext X n f)) =
       (A Y).compAlternatingMap (ext Y n g) :=
     hcoeff.trans (congrArg (fun c : Cochain Q.u Y.V (n + R) ↦
       (A Y).compAlternatingMap c) he)
-  trace "transverse postcompose: coefficient summand"
   change (q.compAlternatingMapₗ ℂ)
       (op X ξ (n + R) (ext X n f) - (A X).compAlternatingMap (ext X n f)) =
     op Y ξ (n + R) (ext Y n g) - (A Y).compAlternatingMap (ext Y n g)
@@ -178,7 +183,7 @@ theorem transverseOperatorDifference_postcompose (p : X ⟶ Y) (n : ℕ)
     (op X ξ (n + R) (ext X n f)) ((A X).compAlternatingMap (ext X n f))).trans
       (congrArg₂ (fun g₁ g₂ : Cochain Q.u Y.V (n + R) ↦ g₁ - g₂) hL hA)
 
-private theorem invariantCoefficient_commutes (X : GKModule.{u} Q.ambientPair)
+private theorem invariantCoefficient_commutes (X : Representations.{u} Q.ambientPair)
     (x : N) (v : X.V) : ambientEnvelopingEnd (A₀ := A₀) (B := B) (g₀ := g₀) (P := P) Q X a.1 (X.action (Q.u.incl x) v) =
       X.action (Q.u.incl x) (ambientEnvelopingEnd (A₀ := A₀) (B := B) (g₀ := g₀) (P := P) Q X a.1 v) := by
   have hx : Q.u.incl x ∈ P.inclusion.range := P.range_eq_fixed.symm ▸ x.property
@@ -190,25 +195,21 @@ private theorem invariantCoefficient_commutes (X : GKModule.{u} Q.ambientPair)
   rw [UniversalEnvelopingAlgebra.lift_ι_apply] at h
   exact congrArg (fun F : Module.End ℂ X.V ↦ F v) h.eq
 
-theorem transverseOperatorDifference_differential (X : GKModule.{u} Q.ambientPair)
+theorem transverseOperatorDifference_differential (X : Representations.{u} Q.ambientPair)
     (n : ℕ) (f : Cochain N (L →ₗ[ℂ] X.V) n) :
     reindex n (D X (n + R) (Q.transverseOperatorDifference (A₀ := A₀) (B := B) (g₀ := g₀) (P := P) hB hA hconn a X n f)) =
       Q.transverseOperatorDifference (A₀ := A₀) (B := B) (g₀ := g₀) (P := P) hB hA hconn a X (n + 1) (d X n f) := by
-  trace "transverse differential: entered proof"
   have he (g : Cochain N (L →ₗ[ℂ] X.V) n) :
       reindex n (D X (n + R) (ext X n g)) = ext X (n + 1) (d X n g) := by
     simpa only [extendTransverseCochain, LinearMap.comp_apply, LinearEquiv.coe_coe,
       AlternatingMap.domDomCongrₗ_apply, Q.nilradicalCochainEval_d] using
       Q.topTransverseCochainExtension_differential hB X n g
-  trace "transverse differential: extension identity"
   have hι {j k : ℕ} (h : j = k) (g : Cochain Q.u X.V j) :
       (op X ξ j g).domDomCongr (finCongr h) = op X ξ k (g.domDomCongr (finCongr h)) := by
     subst k
     simp
-  trace "transverse differential: degree transport"
   have hp := Q.compactRadicalDifferential_postcompose (A X)
     (Q.invariantCoefficient_commutes a X) n f
-  trace "transverse differential: coefficient differential"
   have hL : reindex n (D X (n + R) (op X ξ (n + R) (ext X n f))) =
       op X ξ (n + 1 + R) (ext X (n + 1) (d X n f)) := by
     calc
@@ -219,7 +220,6 @@ theorem transverseOperatorDifference_differential (X : GKModule.{u} Q.ambientPai
         hι (Nat.add_right_comm n 1 R).symm (D X (n + R) (ext X n f))
       _ = op X ξ (n + 1 + R) (ext X (n + 1) (d X n f)) :=
         congrArg (op X ξ (n + 1 + R)) (he f)
-  trace "transverse differential: Levi summand"
   have hA : reindex n (D X (n + R) ((A X).compAlternatingMap (ext X n f))) =
       (A X).compAlternatingMap (ext X (n + 1) (d X n f)) := by
     calc
@@ -232,7 +232,6 @@ theorem transverseOperatorDifference_differential (X : GKModule.{u} Q.ambientPai
       _ = (A X).compAlternatingMap (ext X (n + 1) (d X n f)) :=
         (Q.extendTransverseCochain_postcompose (X := X) (Y := X)
           hB (A X) (n + 1) (d X n f)).symm
-  trace "transverse differential: coefficient summand"
   change reindex n (D X (n + R)
       (op X ξ (n + R) (ext X n f) - (A X).compAlternatingMap (ext X n f))) =
     op X ξ (n + 1 + R) (ext X (n + 1) (d X n f)) -

@@ -25,7 +25,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   (C : BottomLayerCartan D Q)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
@@ -150,7 +150,7 @@ theorem exists_compactType_compactPositiveRootSum :
     exact (differential_natural Y j x).symm.trans
       ((P.adjoint_differential Y (j x)).trans
         (congrArg (fun z ↦ ⁅z, j x⁆) (DFunLike.congr_fun (P.compactLiePair_inclusion hA) Y).symm))
-  let V := GKModule.adjointModule K (P.compactLiePair_preservesBracket hA) hder
+  let V := Representations.adjointModule K (P.compactLiePair_preservesBracket hA) hder
   let S : Submodule ℂ V.V := (N).toSubmodule
   letI : FiniteDimensional ℂ V.V :=
     show FiniteDimensional ℂ P.k from
@@ -158,7 +158,7 @@ theorem exists_compactType_compactPositiveRootSum :
   letI : FiniteDimensional ℂ S :=
     Module.Finite.of_injective S.subtype Subtype.val_injective
   let W := V.exteriorPowerModule hA (Module.finrank ℂ N)
-  obtain ⟨v, hv, hcart, hpos⟩ := GKModule.exists_highestFrame_exteriorPower
+  obtain ⟨v, hv, hcart, hpos⟩ := Representations.exists_highestFrame_exteriorPower
     hA V D.h N (compactPositiveRootSum D) S positiveCartanAction
     (fun y ↦ LieAlgebra.ad ℂ N y) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
     (positiveCartanAction_trace C) (positiveAdjoint_trace_zero C)
@@ -172,7 +172,7 @@ private theorem exists_compactType_of_add_highestWeight
   let hA := C.ambientPoints
   let V := P.compactTypePairLift hA δ₁
   let W := P.compactTypePairLift hA δ₂
-  let T := GKModule.tensorProduct V W hA
+  let T := Representations.tensorProduct V W hA
   letI : Module.Finite ℂ V.V := Module.Finite.of_injective
     (ULift.moduleEquiv : V.V ≃ₗ[ℂ] (Fin δ₁.dim → ℂ)).toLinearMap ULift.down_injective
   letI : Module.Finite ℂ W.V := Module.Finite.of_injective
@@ -188,11 +188,11 @@ private theorem exists_compactType_of_add_highestWeight
   apply P.exists_compactType_of_finite_rational_highestVector hA D T (μ₁ + μ₂)
     (v ⊗ₜ[ℂ] w) hnonzero
   · intro H
-    rw [GKModule.tensorProduct_action_tmul, hvH H, hwH H,
-      ← TensorProduct.smul_tmul', TensorProduct.tmul_smul, ← add_smul, LinearMap.add_apply]
+    rw [Representations.tensorProduct_action_tmul, hvH H, hwH H,
+      ← TensorProduct.smul_tmul', TensorProduct.tmul_smul, ← add_smul, LinearMap.add_apply] <;> rfl
   · intro X
-    rw [GKModule.tensorProduct_action_tmul, hvN X, hwN X,
-      TensorProduct.zero_tmul, TensorProduct.tmul_zero, zero_add]
+    rw [Representations.tensorProduct_action_tmul, hvN X, hwN X,
+      TensorProduct.zero_tmul, TensorProduct.tmul_zero, zero_add] <;> rfl
 
 include C in
 /-- Every nonnegative integral multiple of the sum of the positive
@@ -203,12 +203,18 @@ theorem exists_compactType_nsmul_compactPositiveRootSum (m : ℕ) :
   induction m with
   | zero =>
       let K := P.compactLiePair C.ambientPoints
-      let V := GKModule.trivialCoefficients K (ModuleCat.of ℂ (ULift.{u} ℂ))
+      let V := Representations.trivialCoefficients K (ModuleCat.of ℂ (ULift.{u} ℂ))
       letI : Module.Finite ℂ V.V := Module.Finite.of_injective
         (ULift.moduleEquiv : V.V ≃ₗ[ℂ] ℂ).toLinearMap ULift.down_injective
       exact P.exists_compactType_of_finite_rational_highestVector C.ambientPoints D V
-        (0 • compactPositiveRootSum D) (1 : ULift.{u} ℂ) one_ne_zero
-        (by simp [V]) (by simp [V])
+        (0 • compactPositiveRootSum D) (1 : ULift.{u} ℂ)
+        (show (1 : ULift.{u} ℂ) ≠ 0 from one_ne_zero)
+        (by
+          intro H
+          rw [zero_smul]
+          change (0 : ULift.{u} ℂ) = (0 : ℂ) • (1 : ULift.{u} ℂ)
+          rw [zero_smul])
+        (by intro X; rfl)
   | succ m ih =>
       obtain ⟨δ', hδ'⟩ := ih
       rw [succ_nsmul]
@@ -219,6 +225,8 @@ local notation "J" => derivedSeries ℂ P.k 1
 local notation "b" => D.h.comap (J).incl
 local instance : (b).IsCartanSubalgebra := isCartanSubalgebra_comap_derivedSeries D.h
 local instance : IsKilling ℂ J := isKilling_derivedSeries
+
+omit [P.pairCoordinates.Presentation]
 
 private theorem compactPositiveRootSum_on_derivedCartan
     (H t : b) (e : D.h.root ≃ (b).root)

@@ -1,34 +1,14 @@
-import ClassicalFPP.RationalFirstLevel
-import ClassicalFPP.WeaklyGoodRealization
+import AlgebraicFPP.Main
 
 noncomputable section
-
 open LieAlgebra
 open scoped TensorProduct
-
 namespace ClassicalFPP
 
-universe a b v
-
-variable {G₀ : Type b} [CommRing G₀] [HopfAlgebra ℝ G₀]
-  [FiniteDimensional ℝ (AlgebraicGroupLieAlgebra ℝ G₀)]
-  [IsKilling ℂ (ℂ ⊗[ℝ] AlgebraicGroupLieAlgebra ℝ G₀)]
-
-/-- The first-level statement for an algebraic Cartan pair of a classical
-real group. This declaration specifies the statement of the theorem. -/
-def FirstLevelIndefinitenessStatement (G : ClassicalLinearRealGroup G₀) : Prop :=
-  letI := G.simple
-  ∀ (K₀ : Type a) [CommRing K₀] [HopfAlgebra ℝ K₀]
-    (P : CartanPair K₀ (AlgebraicGroupLieAlgebra ℝ G₀))
-    (D : CompactWeightData P)
-    (C : PositiveCartan (ℂ ⊗[ℝ] AlgebraicGroupLieAlgebra ℝ G₀))
-    (V : Type v) [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction P V) (H : X.InvariantHermitianForm) (Λ : C.DominantRealParameter),
-    X.IsIrreducible →
-    H.Nondegenerate →
-    X.HasInfinitesimalCharacter Λ.centralCharacter →
-    (¬ X.HasProperWeaklyGoodRangeRealization) →
-    Λ.OutsideFPP →
-    IndefiniteOn H.toForm (X.firstNoncompactLevel D)
+/-- The first-level statement for the connected linear form of a classical Lie algebra. -/
+abbrev FirstLevelIndefinitenessStatement {A : Type} [CommRing A] [HopfAlgebra ℝ A]
+    [FiniteDimensional ℝ (AlgebraicGroupLieAlgebra ℝ A)]
+    [IsKilling ℂ (ℂ ⊗[ℝ] AlgebraicGroupLieAlgebra ℝ A)] (G : ClassicalLinearRealGroup A) : Prop :=
+  ABPTV.Theorem11 A G
 
 end ClassicalFPP

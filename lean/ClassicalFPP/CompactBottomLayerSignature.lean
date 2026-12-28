@@ -5,7 +5,7 @@ import ClassicalFPP.RationalMultiplicityTraceNondegenerate
 noncomputable section
 
 open CategoryTheory Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 set_option maxHeartbeats 1000000
@@ -14,6 +14,25 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP
+
+/-- A scalar comparison of two sesquilinear forms pulled back to a tensor
+product is determined by pairs of pure tensors. -/
+private theorem compare_forms_on_tensor
+    {M N V W : Type*} [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
+    [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
+    (f : M ⊗[ℂ] N →ₗ[ℂ] V) (g : M ⊗[ℂ] N →ₗ[ℂ] W)
+    (p : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ) (q : W →ₗ⋆[ℂ] W →ₗ[ℂ] ℂ) (c : ℂ)
+    (hpure : ∀ (m n : M) (s t : N),
+      p (f (m ⊗ₜ[ℂ] s)) (f (n ⊗ₜ[ℂ] t)) = c * q (g (m ⊗ₜ[ℂ] s)) (g (n ⊗ₜ[ℂ] t)))
+    (x y : M ⊗[ℂ] N) : p (f x) (f y) = c * q (g x) (g y) := by
+  induction x using TensorProduct.induction_on with
+  | zero => simp only [map_zero, LinearMap.zero_apply, mul_zero]
+  | tmul m q =>
+    induction y using TensorProduct.induction_on with
+    | zero => simp only [map_zero, LinearMap.zero_apply, mul_zero]
+    | tmul n r => exact hpure m n q r
+    | add y₁ y₂ h₁ h₂ => simp only [map_add, h₁, h₂, mul_add]
+  | add x₁ x₂ h₁ h₂ => simp only [map_add, LinearMap.add_apply, h₁, h₂, mul_add]
 
 /-- A tensor product pairing separates on the left if the form on the first
 factor separates on the left and the second has a finite orthonormal basis. -/
@@ -71,7 +90,7 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
@@ -81,12 +100,12 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
   (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-  (Z : GKModule.{u} Q.leviPair)
-  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
-  [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))]
+  (Z : Representations.{u} Q.leviPair)
+  (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  [EnoughProjectives (Representations.{u} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (Representations.{u} (Q.compactLieAtLeviGroup hC))]
 
-local notation "UM" => StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z)
+local notation "UM" => StableSubmodule.asGK (Q.oppositeInducedCompactSubmodule hC Z)
 local notation "BK" => PairHecke.bernsteinDerived D hD hDfin S hS hSfin
   (Q.compactLiePairRestriction hC) (P.compactLiePair_preservesBracket hC)
   (Q.compactLieAtLeviGroup_preservesBracket hC) Q.degree
@@ -176,18 +195,12 @@ theorem compactBottomLayer_pairing_on_leviTensor
       _ = _ := congrArg
         (fun z : ℂ ↦ ((Module.finrank ℂ (QT) : ℂ) / (Module.finrank ℂ T.V : ℂ)) * z)
         hq.symm
-  induction x using TensorProduct.induction_on with
-  | zero => simp
-  | tmul m q =>
-    induction y using TensorProduct.induction_on with
-    | zero => simp
-    | tmul n r => exact hpure m n q r
-    | add y₁ y₂ h₁ h₂ => simp only [map_add, h₁, h₂, mul_add]
-  | add x₁ x₂ h₁ h₂ => simp only [map_add, LinearMap.add_apply, h₁, h₂, mul_add]
+  exact compare_forms_on_tensor (lift) (ev) (compactForm E) (coefficientForm)
+    ((Module.finrank ℂ (QT) : ℂ) / (Module.finrank ℂ T.V : ℂ)) hpure x y
 
 
-omit [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))] in
+omit [EnoughProjectives (Representations.{u} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (Representations.{u} (Q.compactLieAtLeviGroup hC))] in
 include S hS j₀ hj₀ in
 set_option maxHeartbeats 500000 in
 /-- For a nondegenerate inducing form, the multiplicity pairing on the

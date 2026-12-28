@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.ReadSelection
 import SharedGK.LeviWeights
 
@@ -16,11 +17,9 @@ variable {A₀ B g₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
 
 local notation "H" => ambient P C.ambient_isLinearlyReductive
 local notation "J" => levi Q C.levi_isLinearlyReductive
-local notation "R" => ambientPresentation P C.ambient_isLinearlyReductive
-local notation "L" => leviPresentation Q C.levi_isLinearlyReductive
-local notation "F" => leviIdentity Q C.levi_isLinearlyReductive
+local notation "R₀" => ambientPresentation P C.ambient_isLinearlyReductive
+local notation "L₀" => leviPresentation Q C.levi_isLinearlyReductive
 local notation "A" => rightInduction Q C.ambient_isLinearlyReductive C.levi_isLinearlyReductive Q.degree
-
 
 set_option autoImplicit false
 
@@ -38,44 +37,38 @@ def Corresponds (Y : HC.{0} H) (W : HC.{0} J) (μ a : C.Weight) : Prop :=
     (S : GK.{0} H) (i : S ⟶ (A).obj W.obj) (q : S ⟶ Y.obj),
     RealizesLowestTypes C Y W μ a ξ lam i q
 
-theorem writeLevi_lowest (W : HC.{0} J) (τ : LeviCompactType B) (ξ : C.Weight) :
-    IsLowestLevi C W.obj τ ξ ↔ C.IsLeviLowest (writeLevi C W) τ ξ := by
-  have he (σ : LeviCompactType B) := LeviCompactType.occurs_iff_containsType L σ (writeLevi C W)
-  simp only [IsLowestLevi, BottomLayerCartan.IsLeviLowest, he, writeLevi_joint]
-  all_goals rfl
-
-theorem writeLevi_isotypic (W : HC.{0} J) (τ : LeviCompactType B) :
-    isotypic ((L).action τ.action) W.obj.compactAction = τ.isotypic (writeLevi C W).coaction :=
-  (congrArg (isotypic ((L).action τ.action)) (writeLevi_compact C W).symm).trans
-    (τ.joint_isotypic L (writeLevi C W))
-
 variable {μ a : C.Weight}
 
 set_option maxHeartbeats 450000 in
 /-- A realization in the abelian category supplies the original inducing
 datum. In particular its uniqueness can be tested among all Levi objects. -/
 theorem corresponds_has_datum (Y : HC.{0} H) (W : HC.{0} J) (h : Corresponds C Y W μ a) :
+    letI := ambientPresentation P C.ambient_isLinearlyReductive
+    letI := restrictedPresentation Q C.levi_isLinearlyReductive
     ∃ T : PresentationDatum C Y μ a, Nonempty (realizeLevi C T.inducing T.harishChandra ≅ W) := by
+  letI := ambientPresentation P C.ambient_isLinearlyReductive
+  letI := restrictedPresentation Q C.levi_isLinearlyReductive
   obtain ⟨hs, ξ, lam, S, i, q, hi, hq, hw, hl, hr⟩ := h
   obtain ⟨⟨τ, hτ⟩, ha, hμ, hχ, hc⟩ := hw
   let D₀ := readSelection C Y W i q
-  let Z : SectionThree.SelectedCohomologicalDatum Q (ambientAction C Y) :=
-    ⟨writeLevi C W, lam, writeLevi_hc C W, writeLevi_simple C W hs, hχ,
+  let Z : SelectedCohomologicalDatum Q Y :=
+    ⟨W.obj, lam, W.obj.isHC_iff.mp W.property, (Representations.simple_iff (P := Q.leviPair) W.obj).mpr
+      ((GK.simple_iff _).mp ((HC.simple_iff _).mp hs)), hχ,
       D₀.source, D₀.inclusion, D₀.quotient, D₀.injective, D₀.surjective⟩
-  refine ⟨⟨Z, D₀, τ, ξ, (writeLevi_lowest C W τ ξ).mp hτ, ha, hμ, hc, ?_, ?_⟩,
-    ⟨writeLeviIso C W⟩⟩
+  refine ⟨⟨Z, D₀, τ, ξ, (lowestLevi_iff C W.obj τ ξ).mp hτ, ha, hμ, hc, ?_, ?_⟩,
+    ⟨Iso.refl W⟩⟩
   · intro ρ η hρ
-    obtain ⟨σ, hwσ, hlσ, hf⟩ := hl ρ η ((writeLevi_lowest C W ρ η).mpr hρ)
-    refine ⟨σ, hwσ, (D.lowest_fromJoint R (ambientJoint C Y) (ambientJoint_hc C Y) σ).mp hlσ, ?_⟩
-    rw [writeLevi_isotypic C W ρ, ← readSelection_image C Y W i q] at hf
-    have hσ : isotypic ((R).action σ.action) Y.obj.compactAction =
-        σ.isotypic (ambientAction C Y).compactAction :=
-      σ.joint_isotypic R (ambientJoint C Y) (ambientJoint_hc C Y)
-    rw [hσ] at hf
+    obtain ⟨σ, hwσ, hlσ, hf⟩ := hl ρ η ((lowestLevi_iff C W.obj ρ η).mpr hρ)
+    refine ⟨σ, hwσ, (D.lowest_joint_iff (inCoordinates (P := P.pairCoordinates) (R₀) Y) σ).mp hlσ, ?_⟩
+    erw [ρ.joint_isotypic (P := Q.leviPair) (L := (L₀)) W.obj, ← readSelection_image C Y W i q] at hf
+    have hσ : isotypic ((R₀).action σ.action) Y.obj.compactAction =
+        σ.isotypic (inCoordinates (P := P.pairCoordinates) (R₀) Y).coaction :=
+      σ.joint_isotypic (P := P) (R := (R₀)) Y
+    erw [hσ] at hf
     exact hf
   · intro σ η hlσ hwσ
     obtain ⟨ρ, ζ, hρ, e⟩ := hr σ η
-      ((D.lowest_fromJoint R (ambientJoint C Y) (ambientJoint_hc C Y) σ).mpr hlσ) hwσ
-    exact ⟨ρ, ζ, (writeLevi_lowest C W ρ ζ).mp hρ, e⟩
+      ((D.lowest_joint_iff (inCoordinates (P := P.pairCoordinates) (R₀) Y) σ).mpr hlσ) hwσ
+    exact ⟨ρ, ζ, (lowestLevi_iff C W.obj ρ ζ).mp hρ, e⟩
 
 end ClassicalFPP.ABPTV

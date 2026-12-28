@@ -145,4 +145,3 @@ theorem isDomain_of_connected_algebraicPointsSeparate {B : Type*} [CommRing B] [
   exact isDomain_of_connected_reduced_hopf (K := ℂ) hconn
 
 end ClassicalFPP.RationalComodule
-

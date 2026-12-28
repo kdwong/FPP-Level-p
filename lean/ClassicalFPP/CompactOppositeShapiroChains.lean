@@ -10,7 +10,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open ClassicalFPP.RationalInduction ClassicalFPP.LieCochain
 open scoped TensorProduct
 
@@ -20,10 +20,92 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
 
+private theorem mapTensor {V V' W : Type u} [AddCommGroup V] [Module ℂ V]
+    [AddCommGroup V'] [Module ℂ V'] [AddCommGroup W] [Module ℂ W]
+    (f : V →ₗ[ℂ] V') (n : ℕ) (x : ⋀[ℂ]^n V) (y : W) :
+    exteriorChainMap f (LinearMap.id : Module.End ℂ W) n (x ⊗ₜ[ℂ] y) =
+      exteriorPower.map n f x ⊗ₜ[ℂ] y := by
+  rw [exteriorChainMap, TensorProduct.map_tmul, LinearMap.id_apply]
+
+private theorem projectThroughIsos {X₁ X₂ X₃ X₄ : ChainComplex (ModuleCat.{u} ℂ) ℕ}
+    (a : X₁ ≅ X₂) (b : X₂ ≅ X₃) (c : X₃ ⟶ X₄) (n : ℕ)
+    {x : X₁.X n} {y : X₂.X n} {z : X₃.X n} {w : X₄.X n}
+    (ha : a.hom.f n x = y) (hb : b.hom.f n y = z) (hc : c.f n z = w) :
+    ((a.hom ≫ b.hom) ≫ c).f n x = w := by
+  change c.f n (b.hom.f n (a.hom.f n x)) = w
+  rw [ha, hb, hc]
+
+section RelativeProjection
+
+variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
+  [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
+  (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
+  (hinc : H.incl.comp Q.inclusion = P.inclusion)
+  (hder : letI := P.adjoint
+    ∀ (d : AlgebraicGroupLieAlgebra ℂ B) (x : g),
+      coactComponent (tangentFunctional B d) x = ⁅P.inclusion d, x⁆)
+  (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
+  (hQder : letI := Q.adjoint
+    ∀ (d : AlgebraicGroupLieAlgebra ℂ B) (x : H),
+      coactComponent (tangentFunctional B d) x = ⁅Q.inclusion d, x⁆)
+  (M : LieSubalgebra ℂ H) (L : GKCoordinates B M) [L.Presentation]
+  (hM : (M.incl.toLinearMap.rTensor B).comp L.adjoint.coact = Q.adjoint.coact.comp M.incl.toLinearMap)
+  (hMinc : M.incl.comp L.inclusion = Q.inclusion)
+  (hL : Function.Surjective L.inclusion)
+  (N : LieSubalgebra ℂ g) (L' : GKCoordinates B N) [L'.Presentation]
+  (hN : (N.incl.toLinearMap.rTensor B).comp L'.adjoint.coact = P.adjoint.coact.comp N.incl.toLinearMap)
+  (hNinc : N.incl.comp L'.inclusion = P.inclusion)
+  (hL' : Function.Surjective L'.inclusion)
+  (hMN : M.toSubmodule ≤ N.toSubmodule.comap H.incl.toLinearMap)
+  (hB : AlgebraicPointsSeparate B)
+  (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
+  (Z : Representations.{u} Q)
+
+local notation "Ind" => lieInductionFunctor H P Q hP hi hinc hder
+local notation "J" => relativePairProjectiveResolutionArbitrary
+  M Q L hQ hM hB hMinc hQder hL Z l hl h₁
+variable [EnoughProjectives (Representations.{u} Q)] [EnoughProjectives (Representations.{u} P)]
+
+local notation "χ" => lieInductionStandardRelativeMap H P Q hP hi hinc hder hQ hQder
+  M L hM hMinc hL N L' hN hNinc hL' hMN hB l hl h₁ Z
+
+local notation "E" => relativePairTensorCoinvariantChainIso M Q L hQ hM hB hMinc hQder hL Z
+
+attribute [local irreducible] relativePairTensorCoinvariantChainIso lieInductionStandardRelativeMap
+  relativePairTensorCoinvariantMap
+
+/-- The relative class of the included exterior vector with coefficient
+given by the induction unit. -/
+abbrev projectedInductionTensor (n : ℕ) (w : ⋀[ℂ]^n H) (z : Z.V) :
+    (compactPairRelativeChainComplex N P L' hP hN hB ((Ind).obj Z)).X n :=
+  compactPairRelativeChainProjection N P L' hP hN hB ((Ind).obj Z) n
+    (exteriorPower.map n H.incl.toLinearMap w ⊗ₜ[ℂ] compactLieInducedGenerator H Z.action z)
+
+set_option maxHeartbeats 540000 in
+private theorem throughRelativeProjection
+    {X : ChainComplex (ModuleCat.{u} ℂ) ℕ}
+    (a : X ≅ compactPairRelativeChainComplex M Q L hQ hM hB Z)
+    (T : X ⟶ compactPairRelativeChainComplex N P L' hP hN hB ((Ind).obj Z))
+    (hT : T = (a.hom ≫ (E).hom) ≫ (χ))
+    (n : ℕ) (x : X.X n) (w : ⋀[ℂ]^n H) (z : Z.V)
+    (hx : a.hom.f n x = compactPairRelativeChainProjection M Q L hQ hM hB Z n
+      (w ⊗ₜ[ℂ] z)) :
+    T.f n x = projectedInductionTensor H P Q hP hi hinc hder N L' hN hB Z n w z := by
+  have he := (relativePairTensorCoinvariantChainIso_projection M Q L hQ hM hB hMinc hQder
+      hL Z n (w ⊗ₜ[ℂ] z)).trans
+    (relativePairTensorCoinvariantMap_tmul M Q L hQ hM hB hMinc hQder Z n w z)
+  have hg := lieInductionStandardRelativeMap_generator H P Q hP hi hinc hder hQ hQder
+    M L hM hMinc hL N L' hN hNinc hL' hMN hB l hl h₁ Z n w z
+  exact (congrArg (fun d ↦ d.f n x) hT).trans (projectThroughIsos a (E) (χ) n hx he hg)
+
+end RelativeProjection
+
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "J" => Q.oppositeParabolic.comap P.k.incl
@@ -55,10 +137,10 @@ private theorem oppositeTangent_le_comap :
 
 local notation "hHN" => Q.oppositeTangent_le_comap hC hB
 
-variable [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))]
+variable [EnoughProjectives (Representations.{u} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (Representations.{u} (Q.compactLieAtLeviGroup hC))]
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  (Y : GKModule.{u} (Q.compactOppositeParabolicPair hC hB))
+  (Y : Representations.{u} (Q.compactOppositeParabolicPair hC hB))
 
 local notation "Ind" => lieInductionFunctor (J) (M) (O) (hM) (hj) (ij) (dM)
 local notation "R" => relativePairProjectiveResolutionArbitrary (H) (O) (HPair)
@@ -80,29 +162,37 @@ def compactOppositeNilradicalShapiroChainMap : (A) ⟶ (C) :=
 
 local notation "F" => Q.compactOppositeNilradicalShapiroChainMap hC hB l hl h₁ Y
 
+section
+attribute [local irreducible] compactOppositeNilradicalChainIso
+  relativePairTensorCoinvariantChainIso lieInductionStandardRelativeMap
+  relativePairTensorCoinvariantMap
+
+private theorem nilradicalProjectionTensor (n : ℕ) (w : ⋀[ℂ]^n (U)) (y : Y.V) :
+    (ν).hom.f n (compactAbsoluteChainProjection (Q.compactOppositeRadicalCoaction hC hB)
+      Y.coaction n (w ⊗ₜ[ℂ] y)) =
+    compactPairRelativeChainProjection (H) (O) (HPair) (hO) (hH) hB Y n
+      (exteriorPower.map n (U).incl.toLinearMap w ⊗ₜ[ℂ] y) :=
+  (Q.compactOppositeNilradicalChainIso_projection hC hB Y n (w ⊗ₜ[ℂ] y)).trans
+    (congrArg (compactPairRelativeChainProjection (H) (O) (HPair) (hO) (hH) hB Y n)
+      (mapTensor (U).incl.toLinearMap n w y))
+
+set_option maxHeartbeats 530000 in
 /-- The canonical compact nilradical comparison has its original exterior
 inclusion and original inducing-vector coefficient on all representatives. -/
 theorem compactOppositeNilradicalShapiroChainMap_tmul (n : ℕ) (w : ⋀[ℂ]^n (U)) (y : Y.V) :
     (F).f n (compactAbsoluteChainProjection (Q.compactOppositeRadicalCoaction hC hB)
       Y.coaction n (w ⊗ₜ[ℂ] y)) =
-    compactPairRelativeChainProjection (N) (M) (NPair) (hM) (hN) hB ((Ind).obj Y) n
-      (exteriorPower.map n (J).incl.toLinearMap
-        (exteriorPower.map n (U).incl.toLinearMap w) ⊗ₜ[ℂ] compactLieInducedGenerator (J) Y.action y) := by
-  let v := exteriorPower.map n (U).incl.toLinearMap w ⊗ₜ[ℂ] y
-  have hv : exteriorChainMap (U).incl.toLinearMap LinearMap.id n (w ⊗ₜ[ℂ] y) = v := by
-    simp only [exteriorChainMap, TensorProduct.map_tmul, LinearMap.id_apply]
-    rfl
-  have ho := (Q.compactOppositeNilradicalChainIso_projection hC hB Y n (w ⊗ₜ[ℂ] y)).trans
-    (congrArg (compactPairRelativeChainProjection (H) (O) (HPair) (hO) (hH) hB Y n) hv)
-  have he := (relativePairTensorCoinvariantChainIso_projection (H) (O) (HPair)
-    (hO) (hH) hB (iH) (dO) (fH) Y n v).trans
-      (relativePairTensorCoinvariantMap_tmul (H) (O) (HPair) (hO) (hH) hB (iH) (dO)
-        Y n (exteriorPower.map n (U).incl.toLinearMap w) y)
-  have hg := lieInductionStandardRelativeMap_generator (J) (M) (O) (hM) (hj) (ij) (dM)
+    projectedInductionTensor (J) (M) (O) (hM) (hj) (ij) (dM) (N) (NPair) (hN) hB Y n
+      (exteriorPower.map n (U).incl.toLinearMap w) y :=
+  throughRelativeProjection (J) (M) (O) (hM) (hj) (ij) (dM)
     (hO) (dO) (H) (HPair) (hH) (iH) (fH) (N) (NPair) (hN) (iN) (fN) (hHN)
-    hB l hl h₁ Y n (exteriorPower.map n (U).incl.toLinearMap w) y
-  exact (congrArg (fun x ↦ (χ).f n ((E).hom.f n x)) ho).trans
-    ((congrArg (fun x ↦ (χ).f n x) he).trans hg)
+    hB l hl h₁ Y (X := (A)) (ν) (F) rfl n
+    (compactAbsoluteChainProjection (Q.compactOppositeRadicalCoaction hC hB)
+      Y.coaction n (w ⊗ₜ[ℂ] y))
+    (exteriorPower.map n (U).incl.toLinearMap w) y
+    (Q.nilradicalProjectionTensor hC hB Y n w y)
+
+end
 
 /-- The standard comparison identifies actual nilradical homology with
 the existing derived simultaneous coinvariants, with fixed normalization. -/
@@ -143,8 +233,8 @@ variable {ι κ : Type u} [DecidableEq ι] [DecidableEq κ]
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
-  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
-  (Z : GKModule.{u} Q.leviPair)
+  (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (Z : Representations.{u} Q.leviPair)
 
 local notation "CY" => Q.compactOppositeMultiplicityCoefficient hC hB T Z
 local notation "d" => Q.compactBottomLayer_compactHomIsoDerivedCoinvariant hC hB

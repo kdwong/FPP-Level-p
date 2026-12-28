@@ -19,8 +19,8 @@ lean:
   - ClassicalFPP.PairTensorExtCoherence
   - ClassicalFPP.ZuckermanRelativeTensorProjection
   declarations:
-  - ClassicalFPP.GKModule.tensorHomInjectiveExt_comparison
-  - ClassicalFPP.GKModule.zuckermanRestrictedTensorExtIso_canonical
+  - ClassicalFPP.Representations.tensorHomInjectiveExt_comparison
+  - ClassicalFPP.Representations.zuckermanRestrictedTensorExtIso_canonical
   - ClassicalFPP.LieCochain.zuckermanRelativeTensorExt_comparison
   - ClassicalFPP.LieCochain.zuckermanCompactHomIsoRelativeCohomology_projection
 verification:

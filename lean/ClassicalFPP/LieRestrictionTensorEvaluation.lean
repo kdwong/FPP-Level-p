@@ -6,18 +6,18 @@ noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {B g h : Type u} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {P : PairCoordinates B g} {Q : PairCoordinates B h}
+  {P : GKCoordinates B g} [P.Presentation] {Q : GKCoordinates B h} [Q.Presentation]
   (j : h →ₗ⁅ℂ⁆ g) (hj : j.comp Q.inclusion = P.inclusion)
   (ha : (j.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp j.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V]
 
 local notation "L" => restrictLieFunctor j hj ha
 local notation "S" => Functor.obj (L) T
@@ -27,10 +27,10 @@ local instance restrictedFinite : FiniteDimensional ℂ (S).V :=
 /-- The tensor transpose recovers evaluation after pairing with the tensor factor. -/
 theorem transposeTensorEvaluation_apply
     {A l : Type u} [CommRing A] [HopfAlgebra ℂ A] [LieRing l] [LieAlgebra ℂ l]
-    {P' : PairCoordinates A l} (hA : AlgebraicPointsSeparate A)
-    (U : GKModule.{u} P') [FiniteDimensional ℂ U.V]
-    (ν : tensorRight U hA ⟶ 𝟭 (GKModule.{u} P'))
-    (X : GKModule.{u} P') (x : X.V) (t : U.V) :
+    {P' : GKCoordinates A l} [P'.Presentation] (hA : AlgebraicPointsSeparate A)
+    (U : Representations.{u} P') [FiniteDimensional ℂ U.V]
+    (ν : tensorRight U hA ⟶ 𝟭 (Representations.{u} P'))
+    (X : Representations.{u} P') (x : X.V) (t : U.V) :
     tensorDualEval hA U X (linearMap ((transposeTensorEvaluation hA U ν).app X) x) t =
       linearMap (ν.app X) (x ⊗ₜ[ℂ] t) := by
   change tensorDualEval hA U X
@@ -42,11 +42,11 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The transpose of an evaluation is its expansion in a finite dual basis. -/
 theorem transposeTensorEvaluation_sum
     {A l : Type u} [CommRing A] [HopfAlgebra ℂ A] [LieRing l] [LieAlgebra ℂ l]
-    {P' : PairCoordinates A l} (hA : AlgebraicPointsSeparate A)
-    (U : GKModule.{u} P') [FiniteDimensional ℂ U.V]
-    (ν : tensorRight U hA ⟶ 𝟭 (GKModule.{u} P'))
+    {P' : GKCoordinates A l} [P'.Presentation] (hA : AlgebraicPointsSeparate A)
+    (U : Representations.{u} P') [FiniteDimensional ℂ U.V]
+    (ν : tensorRight U hA ⟶ 𝟭 (Representations.{u} P'))
     {J : Type*} [Fintype J] [DecidableEq J] (b : Module.Basis J ℂ U.V)
-    (X : GKModule.{u} P') (x : X.V) :
+    (X : Representations.{u} P') (x : X.V) :
     linearMap ((transposeTensorEvaluation hA U ν).app X) x =
       ∑ j, linearMap (ν.app X) (x ⊗ₜ[ℂ] b j) ⊗ₜ[ℂ] b.coord j := by
   apply (tensorDualEval hA U X).injective
@@ -64,7 +64,7 @@ theorem transposeTensorEvaluation_sum
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The contragredient tensor comparison for Lie restriction fixes the underlying tensors. -/
-theorem restrictLieTensorDualIso_hom_apply (X : GKModule.{u} P)
+theorem restrictLieTensorDualIso_hom_apply (X : Representations.{u} P)
     (z : (tensorProduct X (finiteDualModule hB T) hB).V) :
     linearMap ((restrictLieTensorDualIso j hj ha hB T).hom.app X) z = z := by
   let G := tensorRight (finiteDualModule hB (S)) hB
@@ -81,9 +81,9 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Restriction of the Lie algebra action commutes with transposition of
 a tensor evaluation when the original evaluations agree under restriction. -/
 theorem restrictLie_transposeTensorEvaluation
-    (μ : tensorRight T hB ⟶ 𝟭 (GKModule.{u} P))
-    (ν : tensorRight (S) hB ⟶ 𝟭 (GKModule.{u} Q))
-    (X : GKModule.{u} P)
+    (μ : tensorRight T hB ⟶ 𝟭 (Representations.{u} P))
+    (ν : tensorRight (S) hB ⟶ 𝟭 (Representations.{u} Q))
+    (X : Representations.{u} P)
     (hμ : (L).map (μ.app X) =
       (restrictLieTensorIso j hj ha hB T).hom.app X ≫ ν.app ((L).obj X)) :
     (L).map ((transposeTensorEvaluation hB T μ).app X) ≫
@@ -114,12 +114,12 @@ set_option backward.isDefEq.respectTransparency false in
 to postcomposition by the contragredient. -/
 theorem transposeTensorEvaluation_factor
     {A l : Type u} [CommRing A] [HopfAlgebra ℂ A] [LieRing l] [LieAlgebra ℂ l]
-    {P' : PairCoordinates A l} (hA : AlgebraicPointsSeparate A)
-    {U U' : GKModule.{u} P'} [FiniteDimensional ℂ U.V] [FiniteDimensional ℂ U'.V]
+    {P' : GKCoordinates A l} [P'.Presentation] (hA : AlgebraicPointsSeparate A)
+    {U U' : Representations.{u} P'} [FiniteDimensional ℂ U.V] [FiniteDimensional ℂ U'.V]
     (e : U ⟶ U')
-    (μ : tensorRight U hA ⟶ 𝟭 (GKModule.{u} P'))
-    (ν : tensorRight U' hA ⟶ 𝟭 (GKModule.{u} P'))
-    (X : GKModule.{u} P')
+    (μ : tensorRight U hA ⟶ 𝟭 (Representations.{u} P'))
+    (ν : tensorRight U' hA ⟶ 𝟭 (Representations.{u} P'))
+    (X : Representations.{u} P')
     (h : tensorRightFactorMap hA X e ≫ ν.app X = μ.app X) :
     (transposeTensorEvaluation hA U' ν).app X ≫ tensorRightFactorMap hA X (finiteDualModuleMap hA e) =
       (transposeTensorEvaluation hA U μ).app X := by
@@ -131,4 +131,4 @@ theorem transposeTensorEvaluation_factor
   exact (tensorDualHomLinearEquiv_precomp_factor hA e (ν.app X)).symm.trans
     (congrArg (tensorDualHomLinearEquiv hA U X X) h)
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

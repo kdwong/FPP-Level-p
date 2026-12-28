@@ -17,8 +17,8 @@ variable {A₀ B₁ B₂ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B₁] [HopfAlgebra ℂ B₁] [CommRing B₂] [HopfAlgebra ℂ B₂]
-  {P : CartanPair A₀ g₀} {Q₁ : ProperThetaStableParabolic P B₁}
-  {Q₂ : ProperThetaStableParabolic P B₂} (N : NestedNormalizedParabolicData Q₁ Q₂)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q₁ : ProperThetaStableParabolic P B₁} [Q₁.ambientPair.Presentation]
+  {Q₂ : ProperThetaStableParabolic P B₂} [Q₂.ambientPair.Presentation] (N : NestedNormalizedParabolicData Q₁ Q₂)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "R" => N.relative
@@ -28,12 +28,12 @@ local notation "s" => LieSubalgebra.inclusion Q₂.levi_le_parabolic
 local notation "p" => Q₂.projection
 
 /-- The outer parabolic with the fine compact group. -/
-abbrev fineOuterParabolicPair : PairCoordinates B₁ Q₂.q := coordinateRestrictedPair Q₂.parabolicPair φ
+abbrev fineOuterParabolicPair : GKCoordinates B₁ Q₂.q := coordinateRestrictedPair Q₂.parabolicPair φ
 
 /-- The compact restriction from the outer to the fine compact group
 on the outer parabolic. -/
 abbrev fineOuterParabolicCompactRestriction :
-    PairCoordinates.CompactRestriction Q₂.parabolicPair N.fineOuterParabolicPair :=
+    GKCoordinates.CompactRestriction Q₂.parabolicPair N.fineOuterParabolicPair :=
   coordinatePairRestriction Q₂.parabolicPair φ
 
 local notation "F" => N.fineOuterParabolicPair
@@ -51,7 +51,7 @@ private theorem outerTangent_eq_fine (D : AlgebraicGroupLieAlgebra ℂ B₁) :
 
 /-- The restriction of the outer ambient compact group to the fine one
 acts through the original fine ambient pair. -/
-def fineAmbientCompactRestriction : PairCoordinates.CompactRestriction Q₂.ambientPair Q₁.ambientPair where
+def fineAmbientCompactRestriction : GKCoordinates.CompactRestriction Q₂.ambientPair Q₁.ambientPair where
   coordinate := φ
   tangent := coordinateTangentMap φ
   inclusion_eq := LieHom.ext fun D ↦ (N.outerTangent_eq_fine D).symm
@@ -225,6 +225,7 @@ theorem projection_fineProjection (x : Q₁.q) :
     exact h₁
   exact (N.projection_eq (N.fineParabolicProjection hu x)).trans h₂.symm
 
+set_option maxHeartbeats 520000 in
 /-- The infinitesimal determinant of the fine radical, on the full
 fine parabolic, is the sum of the two successive normalization traces. -/
 theorem determinantTrace_fineParabolic

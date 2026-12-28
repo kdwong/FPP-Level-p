@@ -9,7 +9,7 @@ set_option quotPrecheck false
 open CategoryTheory CategoryTheory.Limits ClassicalFPP.LieCochain ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -17,9 +17,9 @@ universe u
 
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-  {G : PairCoordinates A g} {G₀ : PairCoordinates B g}
-  {L : PairCoordinates A l} {L₀ : PairCoordinates B l}
-  (r : PairCoordinates.CompactRestriction G G₀) (s : PairCoordinates.CompactRestriction L L₀)
+  {G : GKCoordinates A g} [G.Presentation] {G₀ : GKCoordinates B g} [G₀.Presentation]
+  {L : GKCoordinates A l} [L.Presentation] {L₀ : GKCoordinates B l} [L₀.Presentation]
+  (r : GKCoordinates.CompactRestriction G G₀) (s : GKCoordinates.CompactRestriction L L₀)
   (hrs : r.coordinate = s.coordinate)
   (hG : EnvelopingCoaction.PreservesBracket G.adjoint)
   (hL : EnvelopingCoaction.PreservesBracket L.adjoint)
@@ -42,15 +42,15 @@ set_option backward.isDefEq.respectTransparency false in
 include hrs j ji ja pj hA in
 /-- The vector map of the Zuckerman counit survives inflation of the
 Lie action through a split quotient. -/
-private theorem inflated_isZuckerman (Z : GKModule.{u} L₀) :
+private theorem inflated_isZuckerman (Z : Representations.{u} L₀) :
     IsZuckerman c ((I₀).obj Z) ((I).obj ((ΓL).obj Z)) (Z.zuckermanCounit hL d) := by
   let e := Z.zuckermanCounit hL d
   let W := (ΓL).obj Z
   have hZ := Z.isZuckerman_zuckermanModule hL d
   have hcd : c = d := congrArg (fun f : A →ₐc[ℂ] B ↦ f.toCoalgHom.toLinearMap) hrs
   refine ⟨⟨fun x v ↦ hZ.1.1 (p x) v, ?_⟩, ?_⟩
-  · change Z.coact.comp e = (TensorProduct.map e c).comp W.coact
-    rw [hcd]
+  · change ((I₀).obj Z).coact.comp e = (TensorProduct.map e c).comp ((I).obj W).coact
+    rw [restrictLieFunctor_coact p pi₀ pa₀ Z, restrictLieFunctor_coact p pi pa W, hcd]
     exact hZ.1.2
   · intro Y f hf
     let Y₀ := inflate j ji ja Y
@@ -61,12 +61,13 @@ private theorem inflated_isZuckerman (Z : GKModule.{u} L₀) :
         rw [pj] at h
         exact h
       · rw [← hcd]
-        exact hf.2
+        simpa only [Y₀, inflate_coact, restrictLieFunctor_coact] using hf.2
     obtain ⟨u, ⟨hu, he⟩, huniq⟩ := hZ.2 Y₀ f hf₀
     let T := kerActionSubmodule p pa hA Y
-    let T₀ := inflate j ji ja T.asGKModule
+    let T₀ := inflate j ji ja T.asGK
     have hi : T₀.Intertwines Y₀ T.inclusion :=
-      ⟨fun x v ↦ T.inclusion_intertwines.1 (j x) v, T.inclusion_intertwines.2⟩
+      ⟨fun x v ↦ T.inclusion_intertwines.1 (j x) v, by
+        simpa only [T₀, Y₀, inflate_coact] using T.inclusion_intertwines.2⟩
     let ρ := Y.action.toLinearMap.comp p.toLinearMap.ker.subtype
     have hkillRelations (v : Y.V) (hv : v ∈ actionCoinvariantRelations ρ) : f v = 0 := by
       induction hv using Submodule.iSup_induction' with
@@ -79,7 +80,7 @@ private theorem inflated_isZuckerman (Z : GKModule.{u} L₀) :
         exact heq.trans (by rw [show p (x : g) = 0 from x.property, map_zero, LinearMap.zero_apply])
     have hzero : f.comp T.inclusion = 0 :=
       LinearMap.ext fun v ↦ hkillRelations v.val v.property
-    obtain ⟨_, _, hT⟩ := hZ.2 T₀ 0 ⟨fun _ _ ↦ by simp, by simp⟩
+    obtain ⟨_, _, hT⟩ := hZ.2 T₀ 0 ⟨fun _ _ ↦ by rw [LinearMap.zero_apply,LinearMap.zero_apply,map_zero], by simp⟩
     have hεT : e.comp (u.comp T.inclusion) = 0 :=
       (LinearMap.comp_assoc T.inclusion u e).symm.trans
         ((congrArg (fun m : Y.V →ₗ[ℂ] Z.V ↦ m.comp T.inclusion) he).trans hzero)
@@ -90,7 +91,8 @@ private theorem inflated_isZuckerman (Z : GKModule.{u} L₀) :
         (hT 0 ⟨hzeroW, LinearMap.comp_zero e⟩).symm
     have hkill (x : g) (hx : p x = 0) (v : Y.V) : u (Y.action x v) = 0 :=
       LinearMap.congr_fun hu₀ ⟨Y.action x v, kerAction_mem p Y x hx v⟩
-    refine ⟨u, ⟨⟨fun x v ↦ ?_, hu.2⟩, he⟩, ?_⟩
+    refine ⟨u, ⟨⟨fun x v ↦ ?_, by
+      simpa only [Y₀, inflate_coact, restrictLieFunctor_coact] using hu.2⟩, he⟩, ?_⟩
     · let z := x - j (p x)
       have hz : p z = 0 := by rw [map_sub, pj, sub_self]
       have hx : x = j (p x) + z := by dsimp [z]; abel
@@ -103,7 +105,8 @@ private theorem inflated_isZuckerman (Z : GKModule.{u} L₀) :
         ((u.map_add _ _).trans ((congrArg₂ (· + ·) h (hkill z hz v)).trans (add_zero _)))
     · intro u' hu'
       apply huniq u'
-      refine ⟨⟨fun x v ↦ ?_, hu'.1.2⟩, hu'.2⟩
+      refine ⟨⟨fun x v ↦ ?_, by
+        simpa only [Y₀, inflate_coact, restrictLieFunctor_coact] using hu'.1.2⟩, hu'.2⟩
       have h := hu'.1.1 (j x) v
       change u' (Y.action (j x) v) = W.action (p (j x)) (u' v) at h
       rw [pj] at h
@@ -116,7 +119,7 @@ include hrs pj hA in
 through the natural comparison preserving the counit. -/
 def zuckermanInflationIso : (ΓL) ⋙ (I) ≅ (I₀) ⋙ (ΓG) := by
   let a := inflated_isZuckerman r s hrs hL p pi pa pi₀ pa₀ j ji ja pj hA
-  let b (Z : GKModule.{u} L₀) := ((I₀).obj Z).isZuckerman_zuckermanModule hG c
+  let b (Z : Representations.{u} L₀) := ((I₀).obj Z).isZuckerman_zuckermanModule hG c
   refine NatIso.ofComponents (fun Z ↦ (a Z).iso (b Z)) ?_
   intro X Y f
   apply (b Y).hom_ext
@@ -143,7 +146,7 @@ def zuckermanInflationIso : (ΓL) ⋙ (I) ≅ (I₀) ⋙ (ΓG) := by
 private theorem preservesHomology_restrictLie
     {K a b : Type u} [CommRing K] [Bialgebra ℂ K]
     [LieRing a] [LieAlgebra ℂ a] [LieRing b] [LieAlgebra ℂ b]
-    {P : PairCoordinates K a} {Q : PairCoordinates K b}
+    {P : GKCoordinates K a} [P.Presentation] {Q : GKCoordinates K b} [Q.Presentation]
     (f : b →ₗ⁅ℂ⁆ a) (hf : f.comp Q.inclusion = P.inclusion)
     (hcoact : f.toLinearMap.rTensor K ∘ₗ Q.adjoint.coact = P.adjoint.coact ∘ₗ f.toLinearMap) :
     (restrictLieFunctor f hf hcoact).PreservesHomology := by
@@ -197,8 +200,10 @@ def zuckermanDerivedInflationIso (n : ℕ)
         change X.action (p (j x)) v = X.action x v
         rw [pj]
       · change X.coact ∘ₗ LinearMap.id =
-          TensorProduct.map LinearMap.id LinearMap.id ∘ₗ X.coact
+          TensorProduct.map LinearMap.id LinearMap.id ∘ₗ ((J₀).obj ((I₀).obj X)).coact
         rw [TensorProduct.map_id, LinearMap.id_comp, LinearMap.comp_id]
+        exact ((restrictLieFunctor_coact j ji₀ ja₀ ((I₀).obj X)).trans
+          (restrictLieFunctor_coact p pi₀ pa₀ X)).symm
     · intro X Y f
       apply hom_ext
       apply LinearMap.ext
@@ -209,7 +214,7 @@ def zuckermanDerivedInflationIso (n : ℕ)
     (zuckermanInflationIso r s hrs hG hL p pi pa pi₀ pa₀ j ji ja pj hA) ξ n
 
 include hrs pj hA in
-def zuckermanDerivedInflationIsoObj (Z : GKModule.{u} L₀) (n : ℕ)
+def zuckermanDerivedInflationIsoObj (Z : Representations.{u} L₀) (n : ℕ)
     (hj : (J₀).PreservesInjectiveObjects)
     (ξ : (ΓG) ⋙ (J) ≅ (J₀) ⋙ (ΓL)) :
     (I).obj ((zuckermanDerived hL hL₀ d n).obj Z) ≅
@@ -219,4 +224,4 @@ def zuckermanDerivedInflationIsoObj (Z : GKModule.{u} L₀) (n : ℕ)
 
 end Derived
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

@@ -7,12 +7,26 @@ import ClassicalFPP.BernsteinTensorNaturality
 
 noncomputable section
 
-open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.GKModule
+open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.Representations
 open scoped TensorProduct
 
 namespace ClassicalFPP.PairHecke
 
 universe u
+
+/-- Pasting the tensor square with the two coefficient identifications. -/
+private theorem pasteTensorComparison {𝒜 : Type*} [Category 𝒜]
+    {A B C D E F G H I J K L : 𝒜}
+    {u : A ⟶ B} {v : B ⟶ C} {a : C ⟶ D} {b : B ⟶ E} {c : E ⟶ D} {k : D ⟶ F}
+    {k₁ : E ⟶ G} {d₃ : G ⟶ H} {d₂ : H ⟶ F}
+    {e : A ⟶ I} {t : I ⟶ J} {w : J ⟶ G}
+    {f : I ⟶ K} {m : K ⟶ L} {n : J ⟶ L} {z : L ⟶ H}
+    (hL : v ≫ a = b ≫ c) (hK : c ≫ k = k₁ ≫ d₃ ≫ d₂)
+    (hRaw : u ≫ b ≫ k₁ = e ≫ t ≫ w) (hF : n ≫ z = w ≫ d₃)
+    (hn : f ≫ m = t ≫ n) :
+    (u ≫ v) ≫ a ≫ k = (e ≫ f) ≫ m ≫ z ≫ d₂ := by
+  simp only [Category.assoc, reassoc_of% hL, hK, reassoc_of% hn, reassoc_of% hF]
+  simpa only [Category.assoc] using congrArg (· ≫ d₃ ≫ d₂) hRaw
 
 variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
   [DecidableEq ι] [DecidableEq κ] [LieRing g] [LieAlgebra ℂ g]
@@ -22,9 +36,9 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  (H : LieSubalgebra ℂ g) {P : PairCoordinates C g} {Q : PairCoordinates B g}
-  {P₀ : PairCoordinates C H} {Q₀ : PairCoordinates B H}
-  (r : PairCoordinates.CompactRestriction P Q) (s : PairCoordinates.CompactRestriction P₀ Q₀)
+  (H : LieSubalgebra ℂ g) {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  {P₀ : GKCoordinates C H} [P₀.Presentation] {Q₀ : GKCoordinates B H} [Q₀.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q) (s : GKCoordinates.CompactRestriction P₀ Q₀)
   (hrs : r.coordinate.toAlgHom = s.coordinate.toAlgHom)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
@@ -43,7 +57,7 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (hconj : ∀ (p : WithConv (C →ₐ[ℂ] ℂ)) (Y : AlgebraicGroupLieAlgebra ℂ C),
     atPoint p.ofConv P.adjoint (P.inclusion Y) = P.inclusion (conjugateTangent p Y))
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V]
 
 local notation "L" => restrictLieFunctor H.incl ip hp
 local notation "L₀" => restrictLieFunctor H.incl iq hq
@@ -85,7 +99,7 @@ local notation "k" => bernsteinLieRestrictionCoefficientIso H r s hrs hp hq ip i
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem lieRestrictionHom_generator
-    (X : GKModule.{u} Q) (f : RHecke) (x : X.V) :
+    (X : Representations.{u} Q) (f : RHecke) (x : X.V) :
     linearMap ((θ).hom.app X) ((M) X ((ρ) f) x) = (Mₖ) ((L₀).obj X) ((ρₖ) f) x := by
   let w := (Mₖ) ((L₀).obj X) ((ρₖ) f) x
   have h : linearMap ((θ).inv.app X) w = (M) X ((ρ) f) x :=
@@ -99,7 +113,7 @@ set_option maxHeartbeats 2400000 in
 set_option maxRecDepth 6500 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The Bernstein tensor projection commutes with restriction of the Lie algebra action. -/
-theorem bernsteinLieRestrictionTensor_square (X : GKModule.{u} Q) :
+theorem bernsteinLieRestrictionTensor_square (X : Representations.{u} Q) :
     (L).map ((p).hom.app X) ≫ (θ).hom.app ((F₀).obj X) ≫ (Indₖ).map ((k).hom.app X) =
       (e).hom.app ((Ind).obj X) ≫ (Fₖ).map ((θ).hom.app X) ≫ (pₖ).hom.app ((L₀).obj X) := by
   let Y := (F₀).obj X
@@ -140,8 +154,15 @@ theorem bernsteinLieRestrictionTensor_square (X : GKModule.{u} Q) :
       have hb := bernsteinTensorProjection_compactGenerator D hD hDfin S hS hSfin s hP₀ hQ₀
         i₀ h₀ hC hB (Tₖ) bₖ Xₖ a x t
       change linearMap ((pₖ).hom.app Xₖ) ((Mₖ) Xₖ ((ρₖ) ((ξ) a)) x ⊗ₜ[ℂ] t) = _ at hb
-      exact (congrArg (fun l : RHecke ↦ linearMap ((pₖ).hom.app Xₖ)
-        ((Mₖ) Xₖ ((ρₖ) l) x ⊗ₜ[ℂ] t)) hf.symm).trans hb
+      refine (congrArg (fun l : RHecke ↦ linearMap ((pₖ).hom.app Xₖ)
+        ((Mₖ) Xₖ ((ρₖ) l) x ⊗ₜ[ℂ] t)) hf.symm).trans (hb.trans ?_)
+      refine Finset.sum_congr rfl ?_
+      intro j _
+      have hc := congrArg (fun d : TauCeti.Comodule ℂ C T.V ↦
+        letI := d
+        (ξ) (a * matrixCoefficient (C := C) (b.coord j) t))
+        (restrictLieFunctor_coaction (P := P) (Q := P₀) H.incl ip hp T)
+      exact congrArg (fun l : RHecke ↦ (Mₖ) Z ((ρₖ) l) (x ⊗ₜ[ℂ] b j)) hc
     let m := linearMap ((θ).hom.app Y ≫ (Indₖ).map ((k).hom.app X))
     have hm (l : RHecke) (j : Fin (Module.finrank ℂ T.V)) :
         m ((M) Y ((ρ) l) (x ⊗ₜ[ℂ] b j)) = (Mₖ) Z ((ρₖ) l) (x ⊗ₜ[ℂ] b j) := by
@@ -161,7 +182,7 @@ theorem bernsteinLieRestrictionTensor_square (X : GKModule.{u} Q) :
 
 section Derived
 
-variable [EnoughProjectives (GKModule.{u} Q)] [EnoughProjectives (GKModule.{u} Q₀)]
+variable [EnoughProjectives (Representations.{u} Q)] [EnoughProjectives (Representations.{u} Q₀)]
 
 local instance blrCoefficientProjects : (F₀).PreservesProjectiveObjects :=
   tensorRight_preservesProjectiveObjects hB (T₀)
@@ -182,7 +203,7 @@ theorem bernsteinDerivedLieRestrictionTensor_square
     [(restrictLieFunctor (P := P) (Q := P₀) H.incl ip hp).PreservesHomology]
     [(restrictLieFunctor (P := Q) (Q := Q₀) H.incl iq hq).PreservesHomology]
     [(restrictLieFunctor (P := Q) (Q := Q₀) H.incl iq hq).PreservesProjectiveObjects]
-    (X : GKModule.{u} Q)
+    (X : Representations.{u} Q)
     (P' : ProjectiveResolution X) (n : ℕ) :
     (L).map (bernsteinDerivedTensorIsoObj D hD hDfin S hS hSfin r hP hQ
       i₀ h₀ hC hB T P' n).hom ≫ ((Θ) n).hom.app ((F₀).obj X) ≫
@@ -236,8 +257,8 @@ local notation "d₃" => tensorRightFactorNatTrans hB
 
 set_option maxHeartbeats 1000000 in
 set_option backward.isDefEq.respectTransparency false in
-omit [EnoughProjectives (GKModule.{u} Q)] [EnoughProjectives (GKModule.{u} Q₀)] in
-private theorem bernsteinLieRestrictionContragredient_coefficient (X : GKModule.{u} Q) :
+omit [EnoughProjectives (Representations.{u} Q)] [EnoughProjectives (Representations.{u} Q₀)] in
+private theorem bernsteinLieRestrictionContragredient_coefficient (X : Representations.{u} Q) :
     (L₀).map ((d₁).app X) ≫ (kᵛ).hom.app X =
       (k₁).hom.app X ≫ (d₃).app ((L₀).obj X) ≫ (d₂).app ((L₀).obj X) := by
   apply hom_ext
@@ -254,7 +275,7 @@ theorem bernsteinDerivedLieRestrictionContragredient_square
     [(restrictLieFunctor (P := P) (Q := P₀) H.incl ip hp).PreservesHomology]
     [(restrictLieFunctor (P := Q) (Q := Q₀) H.incl iq hq).PreservesHomology]
     [(restrictLieFunctor (P := Q) (Q := Q₀) H.incl iq hq).PreservesProjectiveObjects]
-    (X : GKModule.{u} Q) (J : ProjectiveResolution X) (n : ℕ) :
+    (X : Representations.{u} Q) (J : ProjectiveResolution X) (n : ℕ) :
     (L).map (bernsteinDerivedContragredientProjectionObj D hD hDfin S hS hSfin r hP hQ
       i₀ h₀ hC hB T J n).hom ≫ ((Θ) n).hom.app ((G₀).obj X) ≫
       ((DIndₖ) n).map ((kᵛ).hom.app X) =
@@ -300,9 +321,7 @@ theorem bernsteinDerivedLieRestrictionContragredient_square
   change (L).map (u₁ ≫ D₁.map ((d₁).app X)) ≫ a.app ((G₀).obj X) ≫ D₂.map ((kᵛ).hom.app X) =
     (eᵛ).hom.app (D₁.obj X) ≫ (Gₖ).map (a.app X) ≫ u₃ ≫ D₂.map ((d₂).app Y)
   rw [(L).map_comp, hE]
-  simp only [Category.assoc, reassoc_of% hL, hK', reassoc_of% hn, reassoc_of% hF]
-  simpa only [Category.assoc] using congrArg
-    (· ≫ D₂.map ((d₃).app Y) ≫ D₂.map ((d₂).app Y)) hRaw
+  exact pasteTensorComparison hL hK' hRaw hF hn
 
 set_option maxHeartbeats 2300000 in
 set_option maxRecDepth 6500 in
@@ -313,7 +332,7 @@ theorem bernsteinDerivedLieRestrictionContragredient_transport
     [(restrictLieFunctor (P := P) (Q := P₀) H.incl ip hp).PreservesHomology]
     [(restrictLieFunctor (P := Q) (Q := Q₀) H.incl iq hq).PreservesHomology]
     [(restrictLieFunctor (P := Q) (Q := Q₀) H.incl iq hq).PreservesProjectiveObjects]
-    (X : GKModule.{u} Q) (J : ProjectiveResolution X) (n : ℕ)
+    (X : Representations.{u} Q) (J : ProjectiveResolution X) (n : ℕ)
     (a : X ⟶ (G₀).obj X) (b : ((DInd) n).obj X ⟶ (G).obj (((DInd) n).obj X))
     (h : b ≫ (bernsteinDerivedContragredientProjectionObj D hD hDfin S hS hSfin r hP hQ
       i₀ h₀ hC hB T J n).hom = ((DInd) n).map a) :

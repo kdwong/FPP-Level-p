@@ -5,7 +5,7 @@ import ClassicalFPP.GoodRangeUnitaryReflection
 noncomputable section
 
 open CategoryTheory WithConv Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.PairHecke ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.PairHecke ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -16,7 +16,7 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hreal : P.AdjointDefinedOverReal)
   (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
@@ -29,7 +29,7 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
 
 private abbrev normalizedBernsteinInDegree (n : ℕ) :
-    GKModule.{u} Q.ambientPair ⥤ GKModule.{u} P.pairCoordinates :=
+    Representations.{u} Q.ambientPair ⥤ Representations.{u} P.pairCoordinates :=
   let _ := PairHecke.enoughProjectives S hS hSfin Q.ambient_preservesBracket
   bernsteinDerived D hD hDfin S hS hSfin Q.compactPairRestriction
     P.preservesBracket Q.ambient_preservesBracket n
@@ -51,7 +51,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The restricted Hermitian dual of normalized left induction is normalized
 right induction of the restricted Hermitian dual of the inducing module. -/
 theorem exists_normalizedLeftDerivedHermitianDualIso
-    (n : ℕ) (Z : GKModule.{u} Q.leviPair) :
+    (n : ℕ) (Z : Representations.{u} Q.leviPair) :
     Nonempty (restrictedHermitianDual ((BΓ n).obj (Q.oppositeInducedPair (Q.normalizedLevi Z)))
         (γP) hC P.preservesBracket ≅
       Q.rightCohomologicalInduction n (restrictedHermitianDual Z (γL) hB Q.levi_preservesBracket)) := by
@@ -81,7 +81,7 @@ duality for normalized cohomological induction when the normalized
 parabolic comparison is an isomorphism in the selected degree. -/
 theorem exists_rightCohomologicalInductionHermitianDualIso_of_comparison
     (n : ℕ) (e : (BΓ n) ≅ (RΓ n))
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     [IsIso ((RΓ n).map (Q.normalizedOppositeToCoinduced Z))] :
     Nonempty (restrictedHermitianDual (Q.rightCohomologicalInduction n Z) (γP) hC P.preservesBracket ≅
       Q.rightCohomologicalInduction n (restrictedHermitianDual Z (γL) hB Q.levi_preservesBracket)) := by
@@ -98,7 +98,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Under normalized derived Hermitian duality, the ambient induced pairing
 represents the map obtained by applying right induction to the Levi pairing. -/
 theorem exists_normalizedRightInducedPairing_factorization
-    (n : ℕ) (E : (BΓ n) ≅ (RΓ n)) (Z : GKModule.{u} Q.leviPair)
+    (n : ℕ) (E : (BΓ n) ≅ (RΓ n)) (Z : Representations.{u} Q.leviPair)
     (B₀ : Z.InvariantHermitianForm (γL))
     [IsIso ((RΓ n).map (Q.normalizedOppositeToCoinduced Z))] :
     let I := Q.oppositeInducedPair (Q.normalizedLevi Z)

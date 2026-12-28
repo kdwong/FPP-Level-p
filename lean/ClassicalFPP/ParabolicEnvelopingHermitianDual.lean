@@ -181,4 +181,3 @@ theorem oppositeEnvelopingHermitianDualEquiv_form_generator
       rw [hAdj, complexEnvelopingAdjoint_involutive, hcoeff]
 
 end ClassicalFPP.ProperThetaStableParabolic
-

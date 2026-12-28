@@ -16,7 +16,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ
 local notation "Umap" => TauCeti.UniversalEnvelopingAlgebra.map ℂ
@@ -27,7 +27,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Every transverse exterior coefficient in the compact-parabolic filtration
 has vanishing ordinary nilradical cohomology below the induction degree. -/
 theorem normalizedOppositeInduced_compactMixed_cochains_exact
-    (Z : GKModule.{u} Q.leviPair) (c : ℕ) :
+    (Z : Representations.{u} Q.leviPair) (c : ℕ) :
     let N := P.k.comap Q.u.incl
     let L := Q.q.comap P.k.incl
     let M := Q.oppositeInducedPair (Q.normalizedLevi Z)
@@ -38,8 +38,8 @@ theorem normalizedOppositeInduced_compactMixed_cochains_exact
     (0 < Q.degree → Function.Injective (differential α.toLinearMap b 0)) := by
   intro N L M α b
   let V := compactLieInducedModule Q.oppositeParabolic (Q.inflateOpposite (Q.normalizedLevi Z)).action
-  let _ : Module (U 𝔤) M.V := inferInstanceAs (Module (U 𝔤) V)
-  let _ : IsScalarTower ℂ (U 𝔤) M.V := inferInstanceAs (IsScalarTower ℂ (U 𝔤) V)
+  let _ : Module (U 𝔤) M.V := (inferInstance : Module (U 𝔤) V)
+  let _ : IsScalarTower ℂ (U 𝔤) M.V := (inferInstance : IsScalarTower ℂ (U 𝔤) V)
   let φ := (Umap Q.u.incl).comp (Umap N.incl)
   let _ : Module (U N) M.V := Module.compHom M.V φ.toRingHom
   let _ : IsScalarTower ℂ (U N) M.V := IsScalarTower.of_algebraMap_smul (by

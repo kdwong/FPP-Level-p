@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.HighestWeightLowering
 
 /-! Irreducibility of an extremal grading eigenspace under the

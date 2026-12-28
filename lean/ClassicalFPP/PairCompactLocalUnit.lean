@@ -3,7 +3,7 @@ import ClassicalFPP.PairTrivialCoefficients
 
 noncomputable section
 
-open CategoryTheory ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open CategoryTheory ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.PairHecke
@@ -15,8 +15,8 @@ variable {C ι g : Type u} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  {P : PairCoordinates C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-  (Y : GKModule.{u} P)
+  {P : GKCoordinates C g} [P.Presentation] (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (Y : Representations.{u} P)
 
 local notation "e" => fun t : Finset ι ↦
   tensorQuotient D hD hDfin P hP (1 ⊗ₜ[ℂ] CompactHecke.localUnit D hD t)
@@ -36,7 +36,7 @@ theorem hasCommonCompactUnit_of_finiteDimensional [FiniteDimensional ℂ Y.V] :
   refine ⟨s, LinearMap.congr_fun (show π Y (e s) = LinearMap.id from b.ext fun i ↦ ?_)⟩
   exact ht i s (fun i' hi' ↦ Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ _, hi'⟩)
 
-variable (hC : AlgebraicPointsSeparate C) (T : GKModule.{u} P) (W : ModuleCat.{u} ℂ)
+variable (hC : AlgebraicPointsSeparate C) (T : Representations.{u} P) (W : ModuleCat.{u} ℂ)
 
 local notation "Z" => tensorProduct (trivialCoefficients P W) T hC
 

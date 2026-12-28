@@ -9,7 +9,7 @@ import ClassicalFPP.OppositeInducedRadicalCohomology
 noncomputable section
 
 open CategoryTheory Langlands.RealCoveringGroups TauCeti.Comodule
-open LieAlgebra ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.SectionFour
+open LieAlgebra ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.SectionFour
 open scoped TensorProduct
 
 namespace ClassicalFPP.BottomLayerCartan
@@ -24,7 +24,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
@@ -46,16 +46,16 @@ theorem determinantCharacter_eq_noncompact_of_degree_zero (hdeg : Q.degree = 0) 
   rw [hc, one_mul] at hd
   exact (det_atPoint p Q.radicalCoaction).symm.trans hd
 
-
 /-- The rational normalization in degree zero is twisting by the
 noncompact determinant character. -/
 theorem normalizedLevi_coaction_of_degree_zero (hdeg : Q.degree = 0)
-    (Z : GKModule.{u} Q.leviPair) :
+    (Z : Representations.{u} Q.leviPair) :
     (Q.normalizedLevi Z).coaction =
       (letI := Z.coaction; RationalComodule.twist (V := Z.V) (χ)) := by
   have he : (χ) = (⟨Q.determinantCharacter, Q.determinantCharacter_groupLike⟩ : GroupLike ℂ B) :=
     GroupLike.val_injective (C.determinantCharacter_eq_noncompact_of_degree_zero hdeg).symm
-  rw [he] <;> rfl
+  rw [he]
+  exact Q.normalizedLevi_coaction Z
 
 
 /-- The differential of a restricted compact type is the restriction of
@@ -69,8 +69,11 @@ theorem corestricted_compactType_differential (δ : CompactType A₀)
   let T := P.compactTypeGKModule C.ambientPoints δ
   change T.action ((Q.compactLieAtLeviGroup C.ambientPoints).inclusion t) v =
     LinearMap.tensorComponent (tangentFunctional B t)
-      (TensorProduct.map LinearMap.id (ρ).toLinearMap (T.coact v))
-  rw [LinearMap.tensorComponent_map, LinearMap.id_apply, ← Q.compact_differential]
+      (TensorProduct.map LinearMap.id (ρ).toLinearMap (δ.action.coact v))
+  have ht : T.coact = δ.action.coact :=
+    congrArg (fun d : TauCeti.Comodule ℂ A (Fin δ.dim → ℂ) ↦ d.coact)
+      (P.compactRationalModule_coaction C.ambientPoints δ.action)
+  rw [← ht, LinearMap.tensorComponent_map, LinearMap.id_apply, ← Q.compact_differential]
   exact LinearMap.congr_fun (T.differential (Q.compactInclusion t)) v
 
 /-- Restricting an ambient compact type to the compact Levi preserves
@@ -123,7 +126,7 @@ theorem exists_restrictedType_of_highestWeight
 coefficient sends each full Levi isotypic space into the prescribed
 shifted ambient type in compact degree zero. -/
 theorem degreeZero_map_isotypic_of_shifted_highestWeight
-    (hdeg : Q.degree = 0) (Z : GKModule.{u} Q.leviPair) (W : GKModule.{u} P.pairCoordinates)
+    (hdeg : Q.degree = 0) (Z : Representations.{u} Q.leviPair) (W : Representations.{u} P.pairCoordinates)
     (J : Z.V →ₗ[ℂ] W.V)
     (hJ : J.rTensor B ∘ₗ (Q.normalizedLevi Z).coact =
       (restrictCompact Q.compactPairRestriction W).coact.comp J)
@@ -148,9 +151,9 @@ theorem degreeZero_map_isotypic_of_shifted_highestWeight
   let E₁ : Hom ℂ B (Fin σ₀.dim → ℂ) (Fin σ.dim → ℂ) := ⟨e₁.toLinearMap, he₁⟩
   let E := E₁.comp E₀
   let L := Q.normalizedLevi Z
-  let V := restrictCompact Q.compactPairRestriction W
   letI : TauCeti.Comodule ℂ B Z.V := L.coaction
-  letI : TauCeti.Comodule ℂ B W.V := V.coaction
+  letI : TauCeti.Comodule ℂ B W.V := corestrictRationalComodule (ρ) W.coaction
+  rw [restrictCompact_coact] at hJ
   let F : Hom ℂ B Z.V W.V := ⟨J, hJ⟩
   have hL := C.normalizedLevi_coaction_of_degree_zero hdeg Z
   have htwi : σ.isotypic L.coaction = τ.isotypic Z.coaction := by
@@ -170,70 +173,5 @@ theorem degreeZero_map_isotypic_of_shifted_highestWeight
   refine ⟨e.symm t, ?_⟩
   change J (f (e (e.symm t))) = J (f t)
   rw [e.apply_symm_apply]
-
-
-
-/-- Restriction of a degree-zero form comparison to any matched
-isotypic spaces preserves its normalization and bottom-layer image. -/
-theorem degreeZero_bottomLayerFormEmbedding_of_comparison
-    {V : Type u} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction P V}
-    (hdeg : Q.degree = 0) (Z : GKModule.{u} Q.leviPair)
-    (S : BottomLayerSubquotient Q Z X) (J : Z.V →ₗ[ℂ] V) (hj : Function.Injective J)
-    (hJ : J.rTensor B ∘ₗ (Q.normalizedLevi Z).coact =
-      (restrictCompact Q.compactPairRestriction X.toGKModule).coact.comp J)
-    (hbot : ∀ v, J v ∈ S.bottomLayerImage C.ambientPoints C.leviPoints)
-    (b : Z.InvariantHermitianForm (Q.leviPairConjugation C.realAdjoint))
-    (H : X.InvariantHermitianForm)
-    (hform : ∀ v w, H.toForm (J v) (J w) = b.toForm v w)
-    (δ : CompactType A₀) (τ : LeviCompactType B) (ξ : C.Weight)
-    (hδ : D.IsHighestWeight δ (ξ + C.noncompactShift)) (hτ : C.IsLeviHighestWeight τ ξ) :
-    ∃ e : BottomLayerFormEmbedding b.toForm H.toForm 1
-        (τ.isotypic Z.coaction) (δ.isotypic X.compactAction),
-      ∀ v, (e.map v : V) ∈ S.bottomLayerImage C.ambientPoints C.leviPoints := by
-  have hW := C.degreeZero_map_isotypic_of_shifted_highestWeight hdeg Z X.toGKModule
-    J hJ δ τ ξ hδ hτ
-  let F : τ.isotypic Z.coaction →ₗ[ℂ] δ.isotypic X.compactAction :=
-    (J.comp (τ.isotypic Z.coaction).subtype).codRestrict _
-      (fun v ↦ hW (Submodule.mem_map.mpr ⟨v, v.property, rfl⟩))
-  refine ⟨⟨F, fun v w he ↦ Subtype.ext (hj (congrArg Subtype.val he)), ?_⟩,
-    fun v ↦ hbot (v : Z.V)⟩
-  intro v w
-  change H.toForm (J v) (J w) = (1 : ℂ) * b.toForm v w
-  simpa only [one_mul] using hform (v : Z.V) (w : Z.V)
-
-
-/-- In compact degree zero the same selected realization gives the
-isometric bottom-layer comparisons for every pair of shifted highest
-weights and every nondegenerate inducing form. -/
-theorem exists_degreeZero_fixedBottomLayerComparisons
-    {V : Type u} [AddCommGroup V] [Module ℂ V] (X : HarishChandraAction P V) (hX : X.IsIrreducible)
-    (hdeg : Q.degree = 0) (Z : GKModule.{u} Q.leviPair) (hZ : Z.IsIrreducible)
-    (Eₐ : FiniteCoalgebraDecomposition A) (Eₗ : FiniteCoalgebraDecomposition B)
-    (lam : Module.Dual ℂ Q.C.h) (hχ : Q.HasLeviInfinitesimalCharacter Z lam)
-    (δ : CompactType A₀) (τ : LeviCompactType B) (ξ : C.Weight)
-    (hδ : D.IsHighestWeight δ (ξ + C.noncompactShift)) (hτ : C.IsLeviHighestWeight τ ξ)
-    (hτocc : τ.Occurs Z.coaction)
-    (hδocc : δ.Occurs (Q.rightCohomologicalInduction Q.degree Z).coaction)
-    (hselect : ∀ Y : GKModule.{u} P.pairCoordinates, Y.IsIrreducible →
-      GKModule.IsSubquotient Y (Q.rightCohomologicalInduction Q.degree Z) →
-      δ.Occurs Y.coaction → Nonempty (X.toGKModule ≅ Y)) :
-    ∃ S : BottomLayerSubquotient Q Z X,
-      ∀ (b : Z.InvariantHermitianForm (Q.leviPairConjugation C.realAdjoint)), b.toForm.Nondegenerate →
-        ∃ H : X.InvariantHermitianForm, H.Nondegenerate ∧
-          ∀ (δ' : CompactType A₀) (τ' : LeviCompactType B) (ξ' : C.Weight),
-            D.IsHighestWeight δ' (ξ' + C.noncompactShift) → C.IsLeviHighestWeight τ' ξ' →
-            ∃ e : BottomLayerFormEmbedding b.toForm H.toForm 1
-                (τ'.isotypic Z.coaction) (δ'.isotypic X.compactAction),
-              ∀ v, (e.map v : V) ∈ S.bottomLayerImage C.ambientPoints C.leviPoints := by
-  have hδ' := C.comparisonImage_occurs_of_highestWeight Eₐ Eₗ Z lam hχ δ τ ξ hδ hτ hτocc hδocc
-  have hs := C.normalizedLevi_grading_of_occurring_highestWeight Z lam hχ τ ξ hτ hτocc
-  have hselectedForm := Q.exists_degreeZeroSelectedForm Z C.ambientPoints C.leviPoints
-    C.ambientConnected hdeg hZ _ hs X hX δ hδ' hselect C.realAdjoint
-  obtain ⟨S, J, _, hji, _, hJ, hbot, hS⟩ := hselectedForm
-  refine ⟨S, fun b hb ↦ ?_⟩
-  have hformData := hS b hb
-  obtain ⟨H₀, hH, hform⟩ := hformData
-  let H := HarishChandraAction.InvariantHermitianForm.ofPairForm X C.realAdjoint H₀
-  exact ⟨H, hH, C.degreeZero_bottomLayerFormEmbedding_of_comparison hdeg Z S J hji hJ hbot b H hform⟩
 
 end ClassicalFPP.BottomLayerCartan

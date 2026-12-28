@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.RingTheory.SimpleModule.Basic

@@ -7,15 +7,15 @@ noncomputable section
 open CategoryTheory Opposite WithConv
 open ClassicalFPP.CompactHecke ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : GKCoordinates B g} [P.Presentation] (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  (K : ChainComplex (GKModule.{u} P) ℕ) (n : ℕ)
+  (K : ChainComplex (Representations.{u} P) ℕ) (n : ℕ)
 
 local notation "D" => restrictedHermitianDualFunctor γ hB hP
 local notation "Kh" => Functor.obj (Functor.mapHomologicalComplex (D) (ComplexShape.up ℕ)) K.op
@@ -65,7 +65,7 @@ theorem restrictedHermitianDual_homologyIso_evaluation
     (congrArg (fun t ↦ restrictedHermitianFunctorEvaluation (K.homology n) γ hB hP t
       (linearMap (K.homologyπ n) z)) hf)
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations
 
 namespace ClassicalFPP.PairHecke
 
@@ -82,17 +82,17 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  [EnoughProjectives (GKModule.{u} Q)]
+  [EnoughProjectives (Representations.{u} Q)]
   (γ : PairConjugation P) (hC : AlgebraicPointsSeparate C)
   (l : WithConv (C →ₗ[ℂ] ℂ)) (hl : IsLeftIntegral l) (h₁ : l (1 : C) = 1)
-  (X : GKModule.{u} Q) (R : ProjectiveResolution X) (n : ℕ)
+  (X : Representations.{u} Q) (R : ProjectiveResolution X) (n : ℕ)
 
 local notation "Ind" => bernsteinFunctor D hD hDfin S hS hSfin r hP hQ
 local notation "Y" => Functor.obj (bernsteinDerived D hD hDfin S hS hSfin r hP hQ n) X
-local notation "H" => GKModule.restrictedHermitianDualFunctor γ hC hP
+local notation "H" => Representations.restrictedHermitianDualFunctor γ hC hP
 local notation "J" => Functor.obj (Functor.mapHomologicalComplex (Ind) (ComplexShape.down ℕ)) R.complex
 local notation "Jh" => Functor.obj (Functor.mapHomologicalComplex (H) (ComplexShape.up ℕ)) (HomologicalComplex.op (J))
 local notation "a" => bernsteinDerived_isoResolution D hD hDfin S hS hSfin r hP hQ X R n
@@ -104,23 +104,23 @@ set_option backward.isDefEq.respectTransparency false in
 projective resolution is ordinary dual-cocycle evaluation on cycle representatives. -/
 theorem bernsteinDerivedHermitianDualIsoCohomology_evaluation
     (f : ((H).obj (op (Y))).V) (α : ((Jh).cycles n).V)
-    (hα : GKModule.linearMap ((Jh).homologyπ n) α = GKModule.linearMap (V).hom f)
+    (hα : Representations.linearMap ((Jh).homologyπ n) α = Representations.linearMap (V).hom f)
     (z : ((J).cycles n).V) :
-    GKModule.restrictedHermitianFunctorEvaluation ((J).X n) γ hC hP
-        (GKModule.linearMap ((Jh).iCycles n) α) (GKModule.linearMap ((J).iCycles n) z) =
-      GKModule.restrictedHermitianFunctorEvaluation (Y) γ hC hP f
-        (GKModule.linearMap (a).inv (GKModule.linearMap ((J).homologyπ n) z)) := by
-  let g := GKModule.linearMap ((H).map (a).inv.op) f
+    Representations.restrictedHermitianFunctorEvaluation ((J).X n) γ hC hP
+        (Representations.linearMap ((Jh).iCycles n) α) (Representations.linearMap ((J).iCycles n) z) =
+      Representations.restrictedHermitianFunctorEvaluation (Y) γ hC hP f
+        (Representations.linearMap (a).inv (Representations.linearMap ((J).homologyπ n) z)) := by
+  let g := Representations.linearMap ((H).map (a).inv.op) f
   have hV : (V).hom = (H).map (a).inv.op ≫
-      (GKModule.restrictedHermitianDual_homologyIso γ hC hP l hl h₁ (J) n).hom := rfl
-  have hh := hα.trans (congrArg (fun t ↦ GKModule.linearMap t f) hV)
-  have hα' : GKModule.linearMap ((Jh).homologyπ n) α =
-      GKModule.linearMap
-        (GKModule.restrictedHermitianDual_homologyIso γ hC hP l hl h₁ (J) n).hom g := by
+      (Representations.restrictedHermitianDual_homologyIso γ hC hP l hl h₁ (J) n).hom := rfl
+  have hh := hα.trans (congrArg (fun t ↦ Representations.linearMap t f) hV)
+  have hα' : Representations.linearMap ((Jh).homologyπ n) α =
+      Representations.linearMap
+        (Representations.restrictedHermitianDual_homologyIso γ hC hP l hl h₁ (J) n).hom g := by
     convert hh using 1 <;> rfl
-  exact (GKModule.restrictedHermitianDual_homologyIso_evaluation γ hC hP l hl h₁
+  exact (Representations.restrictedHermitianDual_homologyIso_evaluation γ hC hP l hl h₁
     (J) n g α hα' z).trans
-      (GKModule.restrictedHermitianFunctorEvaluation_naturality γ hC hP (a).inv f
-        (GKModule.linearMap ((J).homologyπ n) z))
+      (Representations.restrictedHermitianFunctorEvaluation_naturality γ hC hP (a).inv f
+        (Representations.linearMap ((J).homologyπ n) z))
 
 end ClassicalFPP.PairHecke

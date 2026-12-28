@@ -5,7 +5,7 @@ import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 
 noncomputable section
 
-open CategoryTheory LieAlgebra ClassicalFPP.GKModule ClassicalFPP.LieCochain
+open CategoryTheory LieAlgebra ClassicalFPP.Representations ClassicalFPP.LieCochain
 open ClassicalFPP.RationalComodule Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -22,7 +22,7 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "N" => Q.u.comap P.k.incl
@@ -41,7 +41,7 @@ private local instance : FiniteDimensional ℂ (W).V :=
 private local instance (n : ℕ) : FiniteDimensional ℂ ((Ext) n).V :=
   Module.Finite.of_basis ((Module.finBasis ℂ (W).V).exteriorPower n)
 
-variable {Y Y' : GKModule.{u} (Q.compactLieAtLeviGroup hC)}
+variable {Y Y' : Representations.{u} (Q.compactLieAtLeviGroup hC)}
 
 /-- The morphism of cochain terms obtained by postcomposing on the compact
 nilradical coefficient. -/
@@ -54,7 +54,7 @@ theorem compactNilradicalCochainMap_eval (f : Y ⟶ Y') (n : ℕ)
     (z : (((J) Y).term n).V) (x : Fin n → N) :
     (E) Y' n (linearMap (Q.compactNilradicalCochainMap hC hB f n) z) x =
       linearMap f ((E) Y n z x) := by
-  have he (Z : GKModule.{u} (Q.compactLieAtLeviGroup hC))
+  have he (Z : Representations.{u} (Q.compactLieAtLeviGroup hC))
       (w : (((J) Z).term n).V) :
       (E) Z n w x = tensorDualEval hB ((Ext) n) ((Res).obj Z) w
         (exteriorPower.ιMulti ℂ n x) := by
@@ -69,7 +69,7 @@ theorem compactNilradicalCochainMap_d (f : Y ⟶ Y') (n : ℕ)
     (z : (((J) Y).term n).V) :
     ((J) Y').d n (linearMap (Q.compactNilradicalCochainMap hC hB f n) z) =
       linearMap (Q.compactNilradicalCochainMap hC hB f (n + 1)) (((J) Y).d n z) := by
-  let ρ (Z : GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+  let ρ (Z : Representations.{u} (Q.compactLieAtLeviGroup hC)) :=
     (Z.action.comp (N).incl).toLinearMap
   have hmap (k : ℕ) (w : (((J) Y).term k).V) :
       (E) Y' k (linearMap (Q.compactNilradicalCochainMap hC hB f k) w) =
@@ -92,15 +92,15 @@ local notation "Hmap" => Q.compactNilradicalCohomologyMap hC hB
 /-- A decomposition of the coefficient identity is also a decomposition
 of the identity on compact nilradical cohomology. -/
 theorem compactNilradicalCohomology_decomposition
-    {L R : GKModule.{u} (Q.compactLieAtLeviGroup hC)}
+    {L R : Representations.{u} (Q.compactLieAtLeviGroup hC)}
     (i : L ⟶ Y) (p : Y ⟶ L) (q : Y ⟶ R) (s : R ⟶ Y)
     (h : ∀ x : Y.V, linearMap i (linearMap p x) + linearMap s (linearMap q x) = x)
     (n : ℕ) (x : (((J) Y).cohomology n).V) :
     linearMap (Hmap i n) (linearMap (Hmap p n) x) +
       linearMap (Hmap s n) (linearMap (Hmap q n) x) = x := by
-  letI := (((J) Y).cycles n).asGKModule.coaction
+  letI := (((J) Y).cycles n).asGK.coaction
   let B₀ := ((J) Y).boundariesInCycles n
-  let cycleMap {U V : GKModule.{u} (Q.compactLieAtLeviGroup hC)} (f : U ⟶ V) :=
+  let cycleMap {U V : Representations.{u} (Q.compactLieAtLeviGroup hC)} (f : U ⟶ V) :=
     Cochain.mapCycles («J» := (J) U) (J' := (J) V) (Q.compactNilradicalCochainMap hC hB f)
       (Q.compactNilradicalCochainMap_d hC hB f) n
   obtain ⟨z, rfl⟩ := B₀.carrier.toSubmodule.mkQ_surjective x
@@ -109,7 +109,7 @@ theorem compactNilradicalCohomology_decomposition
   rw [← map_add]
   apply congrArg B₀.projection
   apply Subtype.ext
-  let coefficientMap {U V : GKModule.{u} (Q.compactLieAtLeviGroup hC)} (f : U ⟶ V) :=
+  let coefficientMap {U V : Representations.{u} (Q.compactLieAtLeviGroup hC)} (f : U ⟶ V) :=
     linearMap (Q.compactNilradicalCochainMap hC hB f n)
   let z₀ : (((J) Y).term n).V := z.val
   change coefficientMap i (coefficientMap p z₀) + coefficientMap s (coefficientMap q z₀) = z₀
@@ -122,7 +122,7 @@ theorem compactNilradicalCohomology_decomposition
 
 /-- Finite-dimensional coefficients give finite-dimensional compact
 nilradical cohomology in every degree. -/
-theorem finite_compactNilradicalCohomology_of_finite_coefficient (Y : GKModule.{u}
+theorem finite_compactNilradicalCohomology_of_finite_coefficient (Y : Representations.{u}
     (Q.compactLieAtLeviGroup hC)) [Module.Finite ℂ Y.V] (n : ℕ) :
     Module.Finite ℂ (((J) Y).cohomology n).V := by
   letI : Module.Finite ℂ (((J) Y).term n).V :=

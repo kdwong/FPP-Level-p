@@ -9,15 +9,15 @@ set_option quotPrecheck false
 set_option Elab.async false
 
 open CategoryTheory CategoryTheory.Limits Langlands.RealCoveringGroups WithConv
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped ComplexConjugate TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {B g ι : Type u} [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation]
   (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (S : ι → TauCeti.Subcoalgebra ℂ B)
@@ -31,7 +31,7 @@ local notation "ev" => fun X ↦ restrictedHermitianEvaluation X γ hB hP
 /-- Evaluation identifies an admissible algebraic joint module with its
 double restricted Hermitian dual. -/
 def restrictedHermitianBidualIso_of_finiteMultiplicity
-    (X : GKModule.{u} P)
+    (X : Representations.{u} P)
     (hfin : ∀ (U : Type u) [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
       (c : TauCeti.Comodule ℂ B U), letI := c; letI := X.coaction
       Module.Finite ℂ (TauCeti.Comodule.Hom ℂ B U X.V)) :
@@ -69,7 +69,7 @@ def restrictedHermitianBidualIso_of_finiteMultiplicity
       have e : ev (D X) (linearMap f x) y = 0 := hw x
       rw [he] at e
       simpa using e
-    rw [hy, map_zero]
+    rw [hy, map_zero] <;> rfl
   have hfin' (U : Type u) [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
       (c : TauCeti.Comodule ℂ B U) : letI := c; letI := (D X).coaction
       Module.Finite ℂ (TauCeti.Comodule.Hom ℂ B U (D X).V) :=
@@ -77,12 +77,11 @@ def restrictedHermitianBidualIso_of_finiteMultiplicity
   have hcut (i : Finset ι) : FiniteDimensional ℂ
       (LinearMap.range (CompactHecke.inverseCut S hS W.coaction i)) :=
     CompactHecke.finite_range_inverseCut_of_finiteMultiplicity S hS hSfin W.coaction
-      hB j₀ hj₀ (fun _ _ _ _ c ↦ finite_hom_conjugate_of_finiteMultiplicity
-        γ.coordinate hB (D X).coaction c hfin') i
+      hB j₀ hj₀ (fun _ _ _ _ c ↦ finite_hom_conjugateModule (D X) hB γ c hfin') i
   exact isoOfBijective f ⟨hi,
     PairHecke.surjective_restrictedDual_of_separating_finiteSupport S hS hSfin hP hB f hsep hcut⟩
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations
 
 namespace ClassicalFPP.ProperThetaStableParabolic
 
@@ -93,7 +92,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 local notation "A" => ℂ ⊗[ℝ] A₀
 
@@ -102,7 +101,7 @@ in degrees at most twice the middle degree. -/
 theorem rightCohomologicalInduction_isZero_above_twice_degree
     (hC : AlgebraicPointsSeparate A) (hB : AlgebraicPointsSeparate B)
     (hCred : IsLinearlyReductive.{u} A) (hBred : IsLinearlyReductive.{u} B)
-    (Z : GKModule.{u} Q.leviPair) (n : ℕ) (hn : 2 * Q.degree < n) :
+    (Z : Representations.{u} Q.leviPair) (n : ℕ) (hn : 2 * Q.degree < n) :
     IsZero (Q.rightCohomologicalInduction n Z) := by
   let J := restrictLieFunctor P.k.incl (P.compactLiePair_inclusion hC)
     (P.compactLiePair_adjoint hC)
@@ -153,11 +152,11 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Right induction of a restricted Hermitian dual vanishes above the
 middle degree, by the duality with normalized left induction. -/
 theorem rightCohomologicalInduction_dual_isZero_above_degree
-    (Z : GKModule.{u} Q.leviPair) (n : ℕ) (hn : Q.degree < n) :
+    (Z : Representations.{u} Q.leviPair) (n : ℕ) (hn : Q.degree < n) :
     IsZero (Q.rightCohomologicalInduction n (restrictedHermitianDual Z (Q.leviPairConjugation hreal) hB Q.levi_preservesBracket)) := by
-  let L : GKModule.{u} P.pairCoordinates :=
+  let L : Representations.{u} P.pairCoordinates :=
     Q.leftCohomologicalInduction D hD hDfin S hS hSfin n Z
-  let F : (GKModule.{u} P.pairCoordinates)ᵒᵖ ⥤ GKModule.{u} P.pairCoordinates :=
+  let F : (Representations.{u} P.pairCoordinates)ᵒᵖ ⥤ Representations.{u} P.pairCoordinates :=
     restrictedHermitianDualFunctor (P.pairCoordinatesConjugation hreal) hC P.preservesBracket
   obtain ⟨e⟩ := Q.exists_normalizedLeftDerivedHermitianDualIso hreal
     D hD hDfin S hS hSfin hC hB i₀ h₀ j₀ hj₀ n Z
@@ -174,17 +173,17 @@ set_option maxRecDepth 4000 in
 /-- The upper bound depends only on finite compact multiplicities of the
 inducing module. -/
 theorem rightCohomologicalInduction_isZero_above_degree_of_finiteMultiplicity
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (hfin : ∀ (U : Type u) [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
       (c : TauCeti.Comodule ℂ B U), letI := c; letI := Z.coaction
       Module.Finite ℂ (TauCeti.Comodule.Hom ℂ B U Z.V))
     (n : ℕ) (hn : Q.degree < n) :
     IsZero (Q.rightCohomologicalInduction n Z) := by
-  let Z' : GKModule.{u} Q.leviPair :=
+  let Z' : Representations.{u} Q.leviPair :=
     restrictedHermitianDual Z (Q.leviPairConjugation hreal) hB Q.levi_preservesBracket
-  let Z'' : GKModule.{u} Q.leviPair :=
+  let Z'' : Representations.{u} Q.leviPair :=
     restrictedHermitianDual Z' (Q.leviPairConjugation hreal) hB Q.levi_preservesBracket
-  let F : GKModule.{u} Q.leviPair ⥤ GKModule.{u} P.pairCoordinates :=
+  let F : Representations.{u} Q.leviPair ⥤ Representations.{u} P.pairCoordinates :=
     Q.rightCohomologicalInductionFunctor n
   let e : Z ≅ Z'' := restrictedHermitianBidualIso_of_finiteMultiplicity
     (Q.leviPairConjugation hreal) hB Q.levi_preservesBracket S hS hSfin j₀ hj₀ Z hfin
@@ -201,7 +200,7 @@ set_option maxRecDepth 4000 in
 /-- Normalized right cohomological induction of a Harish-Chandra
 module vanishes above the middle degree. -/
 theorem rightCohomologicalInduction_isZero_above_degree_of_HarishChandra
-    (Z : GKModule.{u} Q.leviPair) (hZ : Z.IsHarishChandra) (n : ℕ) (hn : Q.degree < n) :
+    (Z : Representations.{u} Q.leviPair) (hZ : Z.IsHarishChandra) (n : ℕ) (hn : Q.degree < n) :
     IsZero (Q.rightCohomologicalInduction n Z) := by
   let l := CompactHecke.localUnit S hS (Singleton.singleton j₀)
   have hl := CompactHecke.integralAtTrivial_left S hS j₀ hj₀

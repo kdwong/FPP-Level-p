@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.GeneratorExtension
 
 /-! Characterization of a comparison from induction to coinduction by evaluation. -/

@@ -12,15 +12,15 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-compactrestrictionfunctor
-    locator: line 151, ClassicalFPP.GKModule.restrictCompactZuckermanAdjunction
+    locator: line 162, ClassicalFPP.Representations.restrictCompactZuckermanAdjunction
 lean:
   repository: fpp
   modules:
   - ClassicalFPP.CompactRestrictionFunctor
   declarations:
-  - ClassicalFPP.GKModule.restrictCompact
-  - ClassicalFPP.GKModule.restrictCompactFunctor
-  - ClassicalFPP.GKModule.restrictCompactZuckermanAdjunction
+  - ClassicalFPP.Representations.restrictCompact
+  - ClassicalFPP.Representations.restrictCompactFunctor
+  - ClassicalFPP.Representations.restrictCompactZuckermanAdjunction
 verification:
   statement: accepted
   proof: accepted

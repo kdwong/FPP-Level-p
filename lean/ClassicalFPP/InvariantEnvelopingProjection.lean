@@ -242,4 +242,3 @@ def cohomologicalFixedEnvelopingProjection
   (Q.fixedEnvelopingDeterminantTranslation hB hconn).comp (Q.fixedEnvelopingProjectionHom hA hB hconn)
 
 end ClassicalFPP.ProperThetaStableParabolic
-

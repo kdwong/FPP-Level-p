@@ -10,7 +10,7 @@ noncomputable section
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -20,19 +20,33 @@ section Restriction
 
 variable {B g h : Type u} [CommRing B] [Bialgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {P : PairCoordinates B g} {Q : PairCoordinates B h}
+  {P : GKCoordinates B g} [P.Presentation] {Q : GKCoordinates B h} [Q.Presentation]
   (j : h →ₗ⁅ℂ⁆ g) (hj : j.comp Q.inclusion = P.inclusion)
   (ha : (j.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp j.toLinearMap)
 
 /-- Restrict the Lie action while retaining the same compact group. -/
-def restrictLieFunctor : GKModule.{u} P ⥤ GKModule.{u} Q where
+def restrictLieFunctor : Representations.{u} P ⥤ Representations.{u} Q where
   obj := inflate j hj ha
   map {X Y} f := ofMap (X := inflate j hj ha X) (Y := inflate j hj ha Y)
     (linearMap (X := X) (Y := Y) f)
-    ⟨fun x v ↦ (morphism_intertwines f).1 (j x) v, (morphism_intertwines f).2⟩
+    ⟨fun x v ↦ (morphism_intertwines f).1 (j x) v, by
+      rw [inflate_coact, inflate_coact]
+      exact (morphism_intertwines f).2⟩
   map_id _ := hom_ext rfl
   map_comp _ _ := hom_ext rfl
+
+theorem restrictLieFunctor_coact (X : Representations.{u} P) :
+    ((restrictLieFunctor j hj ha).obj X).coact = X.coact :=
+  inflate_coact j hj ha X
+
+theorem restrictLieFunctor_intertwines (X : Representations.{u} P) (Y : Representations.{u} Q)
+    (f : X.V →ₗ[ℂ] Y.V) :
+    ((restrictLieFunctor j hj ha).obj X).Intertwines Y f ↔
+      IntertwinesRestriction j LinearMap.id X Y f := by
+  unfold Intertwines IntertwinesRestriction
+  rw [restrictLieFunctor_coact]
+  rfl
 
 instance : (restrictLieFunctor j hj ha).Additive where
   map_add := by intros; exact hom_ext rfl
@@ -56,18 +70,18 @@ instance : (restrictLieFunctor j hj ha).ReflectsIsomorphisms where
 
 end Restriction
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations
 
 namespace ClassicalFPP.RationalInduction
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-open GKModule
+open Representations
 
 universe u
 
 variable {B g : Type u} [CommRing B] [Bialgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp H.incl.toLinearMap)
@@ -76,28 +90,34 @@ variable {B g : Type u} [CommRing B] [Bialgebra ℂ B] [LieRing g] [LieAlgebra �
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
 
-private abbrev inducedObject (Z : GKModule.{u} Q) : GKModule.{u} P :=
+private abbrev inducedObject (Z : Representations.{u} Q) : Representations.{u} P :=
   pairModule H P Q Z hP hi hinc hder
 
 local notation "Ind" => inducedObject H P Q hP hi hinc hder
 local notation "Res" => restrictLieFunctor H.incl hinc hi
 
-private def generator (Z : GKModule.{u} Q) : Z ⟶ (Res).obj (Ind Z) :=
+private def generator (Z : Representations.{u} Q) : Z ⟶ (Res).obj (Ind Z) :=
   ofMap (compactLieInducedGenerator H Z.action) ⟨
     fun x v ↦ (compactLieInducedGenerator_intertwines H Z.action x v).symm,
-    (generator_rational H Z.action P.adjoint hP Q.adjoint Z.coaction hi
-      (inducing_covariance H Q Z)).symm⟩
+    by
+      rw [restrictLieFunctor_coact]
+      unfold inducedObject Representations.coact
+      rw [pairModule_coaction]
+      exact (generator_rational H Z.action P.adjoint hP Q.adjoint Z.coaction hi
+        (inducing_covariance H Q Z)).symm⟩
 
-private theorem exists_lift (Z : GKModule.{u} Q) (Y : GKModule.{u} P)
+private theorem exists_lift (Z : Representations.{u} Q) (Y : Representations.{u} P)
     (f : Z ⟶ (Res).obj Y) : ∃ F : Ind Z ⟶ Y, generator H P Q hP hi hinc hder Z ≫
       (Res).map F = f := by
   have hf := morphism_intertwines f
+  have hrat := hf.2
+  rw [restrictLieFunctor_coact] at hrat
   obtain ⟨F, hF⟩ := exists_pairInducedLift H P Q Z hP hi hinc hder Y
-    (linearMap f) hf.1 hf.2.symm
+    (linearMap f) hf.1 hrat.symm
   exact ⟨F, hom_ext (LinearMap.ext hF)⟩
 
 /-- Frobenius reciprocity for algebraic induction at fixed compact group. -/
-def lieInducedHomEquiv (Z : GKModule.{u} Q) (Y : GKModule.{u} P) :
+def lieInducedHomEquiv (Z : Representations.{u} Q) (Y : Representations.{u} P) :
     (Ind Z ⟶ Y) ≃ (Z ⟶ (Res).obj Y) where
   toFun F := generator H P Q hP hi hinc hder Z ≫ (Res).map F
   invFun f := (exists_lift H P Q hP hi hinc hder Z Y f).choose
@@ -112,14 +132,14 @@ def lieInducedHomEquiv (Z : GKModule.{u} Q) (Y : GKModule.{u} P) :
 local notation "E" => lieInducedHomEquiv H P Q hP hi hinc hder
 local notation "J" => generator H P Q hP hi hinc hder
 
-private theorem lieInducedHomEquiv_postcomp {Z : GKModule.{u} Q}
-    {Y W : GKModule.{u} P} (f : Ind Z ⟶ Y) (q : Y ⟶ W) :
+private theorem lieInducedHomEquiv_postcomp {Z : Representations.{u} Q}
+    {Y W : Representations.{u} P} (f : Ind Z ⟶ Y) (q : Y ⟶ W) :
     E Z W (f ≫ q) = E Z Y f ≫ (Res).map q := by
   change J Z ≫ (Res).map (f ≫ q) = (J Z ≫ (Res).map f) ≫ (Res).map q
   rw [Functor.map_comp, Category.assoc]
 
 /-- Enveloping induction at fixed compact group is functorial. -/
-def lieInductionFunctor : GKModule.{u} Q ⥤ GKModule.{u} P where
+def lieInductionFunctor : Representations.{u} Q ⥤ Representations.{u} P where
   obj := Ind
   map {Z W} f := (E Z (Ind W)).symm (f ≫ J W)
   map_id Z := (E Z (Ind Z)).injective (by
@@ -134,7 +154,7 @@ def lieInductionFunctor : GKModule.{u} Q ⥤ GKModule.{u} P where
     exact congrArg (fun k : Y ⟶ (Res).obj (Ind Z) ↦ f ≫ k)
       ((E Y (Ind Z)).apply_symm_apply (q ≫ J Z)).symm)
 
-@[simp] theorem lieInduction_map_generator {Z W : GKModule.{u} Q}
+@[simp] theorem lieInduction_map_generator {Z W : Representations.{u} Q}
     (f : Z ⟶ W) (v : Z.V) :
     linearMap ((lieInductionFunctor H P Q hP hi hinc hder).map f)
         (compactLieInducedGenerator H Z.action v) =

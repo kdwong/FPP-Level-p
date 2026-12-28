@@ -7,25 +7,25 @@ noncomputable section
 open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
 
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g}
+  {P : GKCoordinates A g} [P.Presentation]
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ
 local notation "ι" => UniversalEnvelopingAlgebra.ι ℂ
-local notation "ρ" X => UniversalEnvelopingAlgebra.lift ℂ (GKModule.action X)
+local notation "ρ" X => UniversalEnvelopingAlgebra.lift ℂ (Representations.action X)
 
 /-- An enveloping element fixed by the compact adjoint coaction acts by
 a rational compact intertwiner on every coefficient module. -/
 theorem fixedEnveloping_action_colinear (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hA : AlgebraicPointsSeparate A) (a : U g)
     (ha : (EnvelopingCoaction.comodule P.adjoint hP).coact a = a ⊗ₜ[ℂ] (1 : A))
-    (X : GKModule.{u} P) :
+    (X : Representations.{u} P) :
     X.coact.comp ((ρ X) a) = (((ρ X) a).rTensor A).comp X.coact := by
   symm
   apply colinear_of_algebraicPoints hA
@@ -39,7 +39,7 @@ theorem fixedEnveloping_action_colinear (hP : EnvelopingCoaction.PreservesBracke
 
 /-- Enveloping evaluation commutes with any linear homomorphism
 intertwining the actions of the Lie algebra generators. -/
-theorem enveloping_action_natural {X Y : GKModule.{u} P}
+theorem enveloping_action_natural {X Y : Representations.{u} P}
     (f : X.V →ₗ[ℂ] Y.V)
     (h : ∀ x v, f (X.action x v) = Y.action x (f v))
     (a : U g) (v : X.V) : f ((ρ X) a v) = (ρ Y) a (f v) := by
@@ -51,7 +51,7 @@ theorem enveloping_action_natural {X Y : GKModule.{u} P}
   | add a b ha hb => simp only [map_add, LinearMap.add_apply, ha, hb]
   | mul a b ha hb => simp only [map_mul, Module.End.mul_apply, ha, hb]
 
-variable {H : Type u} [LieRing H] [LieAlgebra ℂ H] {P₀ : PairCoordinates A H}
+variable {H : Type u} [LieRing H] [LieAlgebra ℂ H] {P₀ : GKCoordinates A H} [P₀.Presentation]
   (j : H →ₗ⁅ℂ⁆ g) (hj : j.comp P₀.inclusion = P.inclusion)
   (hc : (j.toLinearMap.rTensor A).comp P₀.adjoint.coact = P.adjoint.coact.comp j.toLinearMap)
 
@@ -69,7 +69,9 @@ def restrictLieFixedEnvelopingEnd
     have h := congrArg (ρ X) (hjₐ x).eq
     rw [map_mul, map_mul, UniversalEnvelopingAlgebra.lift_ι_apply] at h
     exact LinearMap.congr_fun h v,
-    fixedEnveloping_action_colinear hP hA a ha X⟩
+    by
+      rw [restrictLieFunctor_coact]
+      exact fixedEnveloping_action_colinear hP hA a ha X⟩
   naturality {X Y} f := by
     apply hom_ext
     apply LinearMap.ext
@@ -80,25 +82,25 @@ theorem restrictLieFixedEnvelopingEnd_apply
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hA : AlgebraicPointsSeparate A) (a : U g)
     (ha : (EnvelopingCoaction.comodule P.adjoint hP).coact a = a ⊗ₜ[ℂ] (1 : A))
-    (hjₐ : ∀ x, Commute a (ι (j x))) (X : GKModule.{u} P) (v : X.V) :
+    (hjₐ : ∀ x, Commute a (ι (j x))) (X : Representations.{u} P) (v : X.V) :
     linearMap ((restrictLieFixedEnvelopingEnd j hj hc hP hA a ha hjₐ).app X) v = (ρ X) a v :=
   rfl
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations
 
 namespace ClassicalFPP.RationalInduction
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-open GKModule
+open Representations
 
 universe u
 
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g]
-  (H : LieSubalgebra ℂ g) {P : PairCoordinates C g} {Q : PairCoordinates B g}
-  {P₀ : PairCoordinates C H} {Q₀ : PairCoordinates B H}
-  (r : PairCoordinates.CompactRestriction P Q) (s : PairCoordinates.CompactRestriction P₀ Q₀)
+  (H : LieSubalgebra ℂ g) {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  {P₀ : GKCoordinates C H} [P₀.Presentation] {Q₀ : GKCoordinates B H} [Q₀.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q) (s : GKCoordinates.CompactRestriction P₀ Q₀)
   (hrs : r.coordinate.toAlgHom = s.coordinate.toAlgHom)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
@@ -119,7 +121,7 @@ local notation "L₀" => restrictLieFunctor H.incl iq hq
 local notation "Γ" => zuckermanFunctor (Q := Q) hP r.coordinate.toCoalgHom.toLinearMap
 local notation "Γ₀" => zuckermanFunctor (Q := Q₀) hP₀ s.coordinate.toCoalgHom.toLinearMap
 local notation "θ" => zuckermanLieRestrictionIso H r s hrs hB hP hQ hp hq ip iq dp dq hP₀
-local notation "ρ" X => UniversalEnvelopingAlgebra.lift ℂ (GKModule.action X)
+local notation "ρ" X => UniversalEnvelopingAlgebra.lift ℂ (Representations.action X)
 
 variable (a : UniversalEnvelopingAlgebra ℂ g)
   (ha : (EnvelopingCoaction.comodule P.adjoint hP).coact a = a ⊗ₜ[ℂ] (1 : C))
@@ -132,7 +134,7 @@ local notation "β" => restrictLieFixedEnvelopingEnd H.incl iq hq hQ hB a hb hk
 /-- The canonical restriction comparison intertwines the invariant enveloping
 action before derivation. Both sides have the same image under the compact
 Zuckerman counit. -/
-theorem zuckermanLieRestriction_fixedEnveloping (Y : GKModule.{u} Q) :
+theorem zuckermanLieRestriction_fixedEnveloping (Y : Representations.{u} Q) :
     (α).app ((Γ).obj Y) ≫ (θ).hom.app Y =
       (θ).hom.app Y ≫ (Γ₀).map ((β).app Y) := by
   let adj := restrictCompactZuckermanAdjunction r hP
@@ -166,7 +168,7 @@ theorem zuckermanLieRestriction_fixedEnveloping (Y : GKModule.{u} Q) :
 derived Zuckerman module equals the endomorphism obtained by applying
 the derived functor for the smaller Lie algebra to the coefficient action. -/
 theorem zuckermanDerivedLieRestriction_fixedEnveloping
-    (hQ₀ : EnvelopingCoaction.PreservesBracket Q₀.adjoint) (Y : GKModule.{u} Q) (n : ℕ) :
+    (hQ₀ : EnvelopingCoaction.PreservesBracket Q₀.adjoint) (Y : Representations.{u} Q) (n : ℕ) :
     let D := zuckermanDerived hP hQ r.coordinate.toCoalgHom.toLinearMap n
     let D₀ := zuckermanDerived hP₀ hQ₀ s.coordinate.toCoalgHom.toLinearMap n
     let E := zuckermanDerivedLieRestrictionIso H r s hrs hB hP hQ hp hq ip iq dp dq hP₀ hQ₀ n

@@ -6,14 +6,14 @@ noncomputable section
 
 open WithConv TauCeti.Comodule ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.PairCoordinates
+namespace ClassicalFPP.GKCoordinates
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
 
 variable {B h : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing h] [LieAlgebra ℂ h]
-  [FiniteDimensional ℂ h] (Q : PairCoordinates B h) (hB : AlgebraicPointsSeparate B)
+  [FiniteDimensional ℂ h] (Q : GKCoordinates B h) (hB : AlgebraicPointsSeparate B)
   (hfull : Function.Surjective Q.inclusion)
   (hbr : ∀ (p : B →ₐ[ℂ] ℂ) x y, atPoint p Q.adjoint ⁅x, y⁆ =
     ⁅atPoint p Q.adjoint x, atPoint p Q.adjoint y⁆)
@@ -80,4 +80,4 @@ theorem trace_ad_eq_zero_of_normalizedIntegral (x : h) :
   change t x = 0
   rw [← sub_add_cancel x (s (q x)), map_add, LinearMap.mem_ker.mp (ht hx), ht0, add_zero]
 
-end ClassicalFPP.PairCoordinates
+end ClassicalFPP.GKCoordinates

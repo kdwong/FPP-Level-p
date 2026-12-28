@@ -3,14 +3,14 @@ import ClassicalFPP.PairTensorCoinvariantAdjunction
 noncomputable section
 open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 universe u
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C]
   [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates C g} {Q : PairCoordinates B g}
-  (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V]
 
 local instance finiteDualRestrictionFinite : FiniteDimensional ℂ (restrictCompact r T).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
@@ -64,4 +64,4 @@ theorem restrictCompactFiniteDualIso_bidual :
   intro φ
   rfl
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

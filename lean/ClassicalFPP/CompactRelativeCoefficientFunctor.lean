@@ -11,7 +11,7 @@ universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -19,11 +19,11 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
 local notation "C" => compactPairRelativeChainComplex H P Q hP hi hB
 local notation "M" => compactPairRelativeCoefficientChainMap H P Q hP hi hB
 local notation "p" => compactPairRelativeChainProjection H P Q hP hi hB
-local notation "F[" j "," f "]" => exteriorChainMap (LinearMap.id : g →ₗ[ℂ] g) (GKModule.linearMap f) j
+local notation "F[" j "," f "]" => exteriorChainMap (LinearMap.id : g →ₗ[ℂ] g) (Representations.linearMap f) j
 
 set_option maxHeartbeats 650000 in
 /-- Relative compact chains form a functor in the coefficient module. -/
-def compactPairRelativeCoefficientFunctor : GKModule.{u} P ⥤ ChainComplex (ModuleCat.{u} ℂ) ℕ where
+def compactPairRelativeCoefficientFunctor : Representations.{u} P ⥤ ChainComplex (ModuleCat.{u} ℂ) ℕ where
   obj := C
   map f := M f
   map_id Y := by
@@ -36,7 +36,7 @@ def compactPairRelativeCoefficientFunctor : GKModule.{u} P ⥤ ChainComplex (Mod
     change (((M (𝟙 Y)).f j).hom) (p Y j z) = p Y j z
     rw [compactPairRelativeCoefficientChainMap_projection]
     change p Y j (F[j, 𝟙 Y] z) = p Y j z
-    rw [GKModule.linearMap_id]
+    rw [Representations.linearMap_id]
     delta exteriorChainMap
     rw [exteriorPower.map_id, TensorProduct.map_id]
     rfl
@@ -52,7 +52,7 @@ def compactPairRelativeCoefficientFunctor : GKModule.{u} P ⥤ ChainComplex (Mod
     rw [compactPairRelativeCoefficientChainMap_projection, compactPairRelativeCoefficientChainMap_projection,
       compactPairRelativeCoefficientChainMap_projection]
     change p Y'' j (F[j, f ≫ f'] z) = p Y'' j (F[j, f'] (F[j, f] z))
-    rw [GKModule.linearMap_comp]
+    rw [Representations.linearMap_comp]
     delta exteriorChainMap
     rw [exteriorPower.map_id, TensorProduct.map_map, LinearMap.id_comp]
 

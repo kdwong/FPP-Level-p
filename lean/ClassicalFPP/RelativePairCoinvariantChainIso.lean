@@ -6,7 +6,7 @@ import ClassicalFPP.RelativePairCoinvariantBoundary
 noncomputable section
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.LieCochain
@@ -15,7 +15,7 @@ universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -23,10 +23,10 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
   (hder : letI := P.adjoint
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
-  (hQ : Function.Surjective Q.inclusion) (Y : GKModule.{u} P)
+  (hQ : Function.Surjective Q.inclusion) (Y : Representations.{u} P)
 
 set_option allowUnsafeReducibility true in
-attribute [local reducible] GKModule.restrictLieFunctor GKModule.inflate
+attribute [local reducible] Representations.restrictLieFunctor Representations.inflate
 
 local notation "C" => compactPairRelativeChainComplex H P Q hP hi hB Y
 local notation "R" => relativePairTensorCoinvariantComplex H P Q hP hi hB hinc hder Y
@@ -35,9 +35,43 @@ local notation "F" => relativePairExteriorCoinvariantIso H P Q hP hi hB hinc hde
 local notation "S" => relativePairTensorCoinvariantMap H P Q hP hi hB hinc hder Y
 local notation "π" => compactPairRelativeChainProjection H P Q hP hi hB Y
 
-set_option maxHeartbeats 650000 in
+section
+
+variable {V : Type u} [AddCommGroup V] [Module ℂ V]
+  {a b : TauCeti.Comodule ℂ B V}
+
+private abbrev compactQuotient (c : TauCeti.Comodule ℂ B V) :=
+  letI := c
+  ModuleCat.of ℂ (V ⧸ CompactHecke.coinvariantRelations B V)
+
+private def equalCoinvariants (h : a = b) : compactQuotient a ≅ compactQuotient b := by
+  cases h
+  exact Iso.refl _
+
+private theorem equalCoinvariants_mkQ (h : a = b) (v : V) :
+    (equalCoinvariants h).hom.hom (letI := a; (CompactHecke.coinvariantRelations B V).mkQ v) =
+      (letI := b; (CompactHecke.coinvariantRelations B V).mkQ v) := by
+  cases h
+  rfl
+
+end
+
+local notation "Z" => relativeExteriorGKModule H P Q hP hi hB hinc hder
+local notation "Yᵣ" => Functor.obj (restrictLieFunctor H.incl hinc hi) Y
+local notation "δ" => rationalChainComodule (quotientAdjointComodule H P Q hi hB) Y.coaction
+
+private theorem exterior_coaction_eq (n : ℕ) :
+    δ n = (tensorProduct (Z n) Yᵣ hB).coaction := by
+  symm
+  refine (tensorProduct_coaction (Z n) Yᵣ hB).trans ?_
+  have h : (Yᵣ).coaction = Y.coaction := inflate_coaction H.incl hinc hi Y
+  rw [relativeExterior_coaction, h]
+  rfl
+
+local notation "E₀" => exterior_coaction_eq H P Q hP hi hB hinc hder Y
+
 private def termIso (n : ℕ) : (C).X n ≅ (R).X n :=
-  (E n).toModuleIso ≪≫ F n
+  (E n).toModuleIso ≪≫ equalCoinvariants (E₀ n) ≪≫ F n
 
 local notation "e" => termIso H P Q hP hi hB hinc hder hQ Y
 
@@ -46,11 +80,14 @@ private theorem termIso_projection (n : ℕ) (w : Chains g Y.V n) :
   have h : (e n).hom.hom.comp (π n) = S n := by
     apply TensorProduct.ext'
     intro z v
-    change (F n).hom.hom (E n (π n (z ⊗ₜ[ℂ] v))) = S n (z ⊗ₜ[ℂ] v)
+    change (F n).hom.hom ((equalCoinvariants (E₀ n)).hom.hom
+      (E n (π n (z ⊗ₜ[ℂ] v)))) = S n (z ⊗ₜ[ℂ] v)
     have e₀ := compactPairExteriorEquiv_projection H P Q hP hi hB hinc hder Y hQ n (z ⊗ₜ[ℂ] v)
     have e₁ : quotientChainMap H.toSubmodule n (z ⊗ₜ[ℂ] v) =
         exteriorPower.map n H.toSubmodule.mkQ z ⊗ₜ[ℂ] v := rfl
     rw [e₀, e₁]
+    refine (congrArg (F n).hom.hom (equalCoinvariants_mkQ (E₀ n)
+      (exteriorPower.map n H.toSubmodule.mkQ z ⊗ₜ[ℂ] v))).trans ?_
     exact (relativePairExteriorCoinvariantIso_mkQ H P Q hP hi hB hinc hder hQ Y n
       (exteriorPower.map n H.toSubmodule.mkQ z) v).trans
       (relativePairTensorCoinvariantMap_tmul H P Q hP hi hB hinc hder Y n z v).symm
@@ -96,7 +133,7 @@ theorem relativePairTensorCoinvariantChainIso_inv_tmul (n : ℕ) (w : ⋀[ℂ]^n
     (congrArg (fun f ↦ f (compactPairRelativeChainProjection H P Q hP hi hB Y n (w ⊗ₜ[ℂ] y)))
       (HomologicalComplex.congr_hom e₀.hom_inv_id n))
 
-variable {Y' : GKModule.{u} P} (f : Y ⟶ Y')
+variable {Y' : Representations.{u} P} (f : Y ⟶ Y')
 
 local notation "K" => relativePairComplex H P Q hP hi hB hinc hder
 local notation "R'" => relativePairTensorCoinvariantComplex H P Q hP hi hB hinc hder Y'
@@ -136,8 +173,8 @@ theorem relativePairTensorCoinvariantChainIso_naturality :
       rw [exteriorPower.map_id, TensorProduct.map_tmul, LinearMap.id_apply]
     simp only [LinearMap.comp_apply, he]
     let I := (K).X n
-    let Z := relativeExteriorGKModule H P Q hP hi hB hinc hder n
-    let u : I.V := compactLieInducedGenerator H Z.action (exteriorPower.map n H.toSubmodule.mkQ z)
+    let Zₙ := relativeExteriorGKModule H P Q hP hi hB hinc hder n
+    let u : I.V := compactLieInducedGenerator H Zₙ.action (exteriorPower.map n H.toSubmodule.mkQ z)
     let a := tensorRightFactorMap hB I f
     change (coinvariantRelations (tensorProduct I Y' hB)).mkQ (u ⊗ₜ[ℂ] linearMap f v) =
       ((coinvariantFunctor P).map a).hom ((coinvariantRelations (tensorProduct I Y hB)).mkQ (u ⊗ₜ[ℂ] v))

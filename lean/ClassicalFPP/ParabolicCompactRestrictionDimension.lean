@@ -7,7 +7,7 @@ noncomputable section
 set_option quotPrecheck false
 
 open CategoryTheory CategoryTheory.Limits Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open Module
 
 namespace ClassicalFPP.RationalInduction
@@ -18,7 +18,7 @@ universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (p k : LieSubalgebra ℂ g) {Q : PairCoordinates B g} (Pp : PairCoordinates B p) (M : PairCoordinates B k)
+  (p k : LieSubalgebra ℂ g) {Q : GKCoordinates B g} [Q.Presentation] (Pp : GKCoordinates B p) [Pp.Presentation] (M : GKCoordinates B k) [M.Presentation]
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hPp : EnvelopingCoaction.PreservesBracket Pp.adjoint)
   (hpa : (p.incl.toLinearMap.rTensor B).comp Pp.adjoint.coact = Q.adjoint.coact.comp p.incl.toLinearMap)
@@ -29,7 +29,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
     ⁅Q.inclusion t, x⁆)
   (hPd : ∀ t x, LinearMap.tensorComponent (tangentFunctional B t) (Pp.adjoint.coact x) =
     ⁅Pp.inclusion t, x⁆)
-  (hB : AlgebraicPointsSeparate B) (T : GKModule.{u} M) [FiniteDimensional ℂ T.V]
+  (hB : AlgebraicPointsSeparate B) (T : Representations.{u} M) [FiniteDimensional ℂ T.V]
 
 local notation "X" => (lieInductionFunctor k Q M hQ hka hki hQd).obj T
 local notation "Xₚ" => (restrictLieFunctor p.incl hpi hpa).obj X
@@ -37,7 +37,7 @@ local notation:max "Prev" n:arg => parabolicInducedPreviousStableSubmodule p k P
 local notation:max "F" n:arg => parabolicInducedFiltration p k T.action n
 local notation:max "Y" n:arg => parabolicInducedGradedPair p k Pp M hQ hPp hpa hpi hka hki hQd hB T n
 
-variable (L : PairCoordinates B (k.comap p.incl))
+variable (L : GKCoordinates B (k.comap p.incl)) [L.Presentation]
   (hci : (k.comap p.incl).incl.comp L.inclusion = Pp.inclusion)
   (hca : ((k.comap p.incl).incl.toLinearMap.rTensor B).comp L.adjoint.coact = Pp.adjoint.coact.comp (k.comap p.incl).incl.toLinearMap)
 
@@ -46,7 +46,7 @@ include hB hPp hPd hci hca in
 the parabolic has projective dimension at most the dimension of the
 compact parabolic modulo the fine compact tangent Lie algebra. -/
 theorem hasProjectiveDimensionLE_parabolicRestrictionOfCompactInduction
-    (H : LieSubalgebra ℂ (k.comap p.incl)) (J : PairCoordinates B H)
+    (H : LieSubalgebra ℂ (k.comap p.incl)) (J : GKCoordinates B H) [J.Presentation]
     (hji : H.incl.comp J.inclusion = L.inclusion)
     (hja : (H.incl.toLinearMap.rTensor B).comp J.adjoint.coact = L.adjoint.coact.comp H.incl.toLinearMap)
     (hJ : Function.Surjective J.inclusion) (hred : IsLinearlyReductive.{u} B) :
@@ -54,10 +54,10 @@ theorem hasProjectiveDimensionLE_parabolicRestrictionOfCompactInduction
   classical
   let d := Module.finrank ℂ ((k.comap p.incl) ⧸ H.toSubmodule)
   letI := enoughInjectives hPp
-  letI : HasExt.{u} (GKModule.{u} Pp) :=
-    @hasExt_of_enoughInjectives (GKModule.{u} Pp) _ _ (inferInstanceAs (LocallySmall.{u} _)) _
+  letI : HasExt.{u} (Representations.{u} Pp) :=
+    @hasExt_of_enoughInjectives (Representations.{u} Pp) _ _ (inferInstanceAs (LocallySmall.{u} _)) _
   let hL := EnvelopingCoaction.preservesBracket_of_injective _ _ hPp (k.comap p.incl).incl Subtype.val_injective hca
-  let hLd := PairCoordinates.subpair_adjoint_differential (k.comap p.incl).incl Subtype.val_injective hci hca hPd
+  let hLd := GKCoordinates.subpair_adjoint_differential (k.comap p.incl).incl Subtype.val_injective hci hca hPd
   let Ind := lieInductionFunctor (k.comap p.incl) Pp L hPp hca hci hPd
   letI : Ind.Additive := lieInductionFunctor_additive (k.comap p.incl) Pp L hPp hca hci hPd
   letI := lieInduction_preservesHomology (k.comap p.incl) Pp L hPp hca hci hPd
@@ -94,13 +94,13 @@ theorem hasProjectiveDimensionLE_parabolicRestrictionOfCompactInduction
     exact ⟨n + 1, hn⟩
   let C := stableFiltrationCocone Xₚ S hS
   have hC := stableFiltrationIsColimit hB Xₚ S hS hcover
-  have hzero : IsZero (S 0).asGKModule := by
+  have hzero : IsZero (S 0).asGK := by
     apply (IsZero.iff_id_eq_zero _).mpr
     apply hom_ext
     apply LinearMap.ext
     intro x
     exact Subtype.ext (show x.val = 0 from x.property)
-  have hbase : HasProjectiveDimensionLE (S 0).asGKModule d := by
+  have hbase : HasProjectiveDimensionLE (S 0).asGK d := by
     letI := hzero.hasProjectiveDimensionLT_zero
     exact hasProjectiveDimensionLT_of_ge _ 0 (d + 1) (Nat.zero_le _)
   have hcok (n : ℕ) : HasProjectiveDimensionLE (cokernel (i n)) d := by

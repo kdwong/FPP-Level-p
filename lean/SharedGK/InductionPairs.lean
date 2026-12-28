@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.Subpairs
 import SharedGK.Reductivity
 import ClassicalFPP.HopfReducednessCharacteristicZero
@@ -46,7 +47,7 @@ theorem conjugate (p : Points A) (D : AlgebraicGroupLieAlgebra ℂ A) :
 
 /-- A Harish-Chandra pair on all the complex points, with the prescribed
 inclusion and adjoint representation. -/
-abbrev of_pair (P : PairCoordinates A g) (hr : IsLinearlyReductive.{0} A)
+abbrev of_pair (P : GKCoordinates A g) (hr : IsLinearlyReductive.{0} A)
     (hi : Function.Injective P.inclusion)
     (hb : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hd : letI := P.adjoint
@@ -77,6 +78,28 @@ abbrev of_pair (P : PairCoordinates A g) (hr : IsLinearlyReductive.{0} A)
 
 end General
 
+section Injectivity
+universe u
+variable {A₀ B : Type u} {g₀ : Type*} [CommRing A₀] [HopfAlgebra ℝ A₀]
+  [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
+  [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
+  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+
+local notation "𝒜" => ℂ ⊗[ℝ] A₀
+
+theorem restricted_injective : Function.Injective Q.ambientPair.inclusion := by
+  intro X Y e
+  rw [Q.ambient_inclusion] at e
+  have eq : Q.compactInclusion X = Q.compactInclusion Y := P.injective_inclusion e
+  apply tangentFunctional_injective
+  ext b
+  obtain ⟨a, rfl⟩ := Q.restriction_surjective b
+  exact (LinearMap.congr_fun (Q.compact_differential X) a).symm.trans
+    ((congrArg (fun Z ↦ tangentFunctional 𝒜 Z a) eq).trans
+      (LinearMap.congr_fun (Q.compact_differential Y) a))
+
+end Injectivity
+
 section Parabolic
 variable {A₀ B : Type} {g₀ : Type*} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
@@ -96,17 +119,6 @@ include Q in
 theorem finiteType_levi [Algebra.FiniteType ℂ 𝒜] : Algebra.FiniteType ℂ B :=
   Algebra.FiniteType.of_surjective Q.restriction.toAlgHom Q.restriction_surjective
 
-theorem restricted_injective : Function.Injective Q.ambientPair.inclusion := by
-  intro X Y e
-  rw [Q.ambient_inclusion] at e
-  have eq : Q.compactInclusion X = Q.compactInclusion Y := P.injective_inclusion e
-  apply tangentFunctional_injective
-  ext b
-  obtain ⟨a, rfl⟩ := Q.restriction_surjective b
-  exact (LinearMap.congr_fun (Q.compact_differential X) a).symm.trans
-    ((congrArg (fun Z ↦ tangentFunctional 𝒜 Z a) eq).trans
-      (LinearMap.congr_fun (Q.compact_differential Y) a))
-
 variable [Algebra.FiniteType ℂ (ℂ ⊗[ℝ] A₀)]
 
 /-- The same ambient Lie algebra with the compact Levi acting. -/
@@ -118,33 +130,33 @@ abbrev restricted (hr : IsLinearlyReductive.{0} B) : HarishChandraPair (Points B
       Q.ambient_adjoint_differential (LieAlgebra.center_eq_bot (R := ℂ) (L := 𝔤)))
 
 def ambientPresentation (P : CartanPair A₀ g₀) (hr : IsLinearlyReductive.{0} 𝒜) :
-    P.pairCoordinates.toGKCoordinates.Presentation :=
+    P.pairCoordinates.Presentation :=
   present (ambient P hr) _ rfl rfl
 
 variable (hr : IsLinearlyReductive.{0} B)
 
-def restrictedPresentation : Q.ambientPair.toGKCoordinates.Presentation :=
+def restrictedPresentation : Q.ambientPair.Presentation :=
   present (restricted Q hr) _ rfl rfl
 
 local notation "R" => restrictedPresentation Q hr
 
 theorem leviStable : (restricted Q hr).Stable Q.l :=
-  (R).stable Q.leviPair.toGKCoordinates Q.levi_inclusion Q.levi_adjoint
+  (R).stable Q.leviPair Q.levi_inclusion Q.levi_adjoint
 
 theorem parabolicStable : (restricted Q hr).Stable Q.q :=
-  (R).stable Q.parabolicPair.toGKCoordinates Q.parabolic_inclusion Q.parabolic_adjoint
+  (R).stable Q.parabolicPair Q.parabolic_inclusion Q.parabolic_adjoint
 
 theorem oppositeStable : (restricted Q hr).Stable Q.oppositeParabolic :=
-  (R).stable Q.oppositePair.toGKCoordinates Q.opposite_inclusion Q.oppositePair_adjoint
+  (R).stable Q.oppositePair Q.opposite_inclusion Q.oppositePair_adjoint
 
-def leviPresentation : Q.leviPair.toGKCoordinates.Presentation :=
-  (R).subalgebra Q.leviPair.toGKCoordinates Q.levi_inclusion Q.levi_adjoint
+def leviPresentation : Q.leviPair.Presentation :=
+  (R).subalgebra Q.leviPair Q.levi_inclusion Q.levi_adjoint
 
-def parabolicPresentation : Q.parabolicPair.toGKCoordinates.Presentation :=
-  (R).subalgebra Q.parabolicPair.toGKCoordinates Q.parabolic_inclusion Q.parabolic_adjoint
+def parabolicPresentation : Q.parabolicPair.Presentation :=
+  (R).subalgebra Q.parabolicPair Q.parabolic_inclusion Q.parabolic_adjoint
 
-def oppositePresentation : Q.oppositePair.toGKCoordinates.Presentation :=
-  (R).subalgebra Q.oppositePair.toGKCoordinates Q.opposite_inclusion Q.oppositePair_adjoint
+def oppositePresentation : Q.oppositePair.Presentation :=
+  (R).subalgebra Q.oppositePair Q.opposite_inclusion Q.oppositePair_adjoint
 
 abbrev levi : HarishChandraPair (Points B) Q.l := (leviStable Q hr).pair
 

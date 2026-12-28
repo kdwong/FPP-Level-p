@@ -87,4 +87,3 @@ theorem leviCartanProjection_comp_centralProjection
   exact J.add_mem h₁ h₂
 
 end ClassicalFPP.ProperThetaStableParabolic
-

@@ -14,7 +14,7 @@ uses:
 source:
   spans:
   - artifact: proof-sharedgk-basic
-    locator: line 135, ClassicalFPP.GKModule.finite_compactHom
+    locator: line 158, ClassicalFPP.Representations.finite_compactHom
 lean:
   repository: fpp
   modules:
@@ -44,8 +44,8 @@ lean:
   - ClassicalFPP.PairHecke.pairDualHeckeCompletionEquiv
   - ClassicalFPP.PairHecke.pairDualHeckeCompletionEquiv_evaluation
   - ClassicalFPP.PairHecke.pairDualHeckeCompletionEquiv_natural
-  - ClassicalFPP.GKModule.restrictCompactDual
-  - ClassicalFPP.GKModule.restrictCompactDual_injective
+  - ClassicalFPP.Representations.restrictCompactDual
+  - ClassicalFPP.Representations.restrictCompactDual_injective
   - ClassicalFPP.PairHecke.rationalDual_action_has_transpose
   - ClassicalFPP.PairHecke.surjective_restrictedDual_of_separating_finiteSupport
   - ClassicalFPP.CompactHecke.convolutionAntipode_mem_compactHecke
@@ -55,7 +55,7 @@ lean:
   - ClassicalFPP.RationalComodule.finite_hom_conjugate_of_finiteMultiplicity
   - ClassicalFPP.RationalComodule.finite_hom_twist_of_finiteMultiplicity
   - ClassicalFPP.RationalComodule.finite_hom_finite_source
-  - ClassicalFPP.GKModule.finite_compactHom
+  - ClassicalFPP.Representations.finite_compactHom
 verification:
   statement: accepted
   proof: accepted

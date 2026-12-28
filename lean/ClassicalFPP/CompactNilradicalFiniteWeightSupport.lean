@@ -89,7 +89,7 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P}
   (C : BottomLayerCartan D Q)
 
 local instance centralRadicalForFiniteWeightSupport : HasCentralRadical ℂ P.k :=
@@ -104,7 +104,7 @@ compact central action whose compact nilradical cohomology contains a
 highest vector of the specified compact Levi weight. -/
 def compactNilradicalCoefficientWeights (ν : C.Weight) : Set C.Weight :=
     {μ : C.Weight |
-      ∃ (Y : GKModule.{u} (Q.compactLieAtLeviGroup C.ambientPoints))
+      ∃ (Y : Representations.{u} (Q.compactLieAtLeviGroup C.ambientPoints))
         (χ : Z →ₐ[ℂ] ℂ) (n : ℕ),
         let J := Q.compactNilradicalComplexAtLevi C.ambientPoints C.leviPoints Y
         (∀ z : Z, ∀ v : Y.V,

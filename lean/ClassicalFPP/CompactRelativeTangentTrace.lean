@@ -54,4 +54,3 @@ theorem trace_quotientAdjoint_add (x : H) :
     _ = _ := by rw [hsplit, LinearMap.comp_id]
 
 end ClassicalFPP.LieCochain
-

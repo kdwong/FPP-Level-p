@@ -3,7 +3,7 @@ import ClassicalFPP.RestrictedDualFiniteSupport
 
 noncomputable section
 
-open CategoryTheory LieAlgebra ClassicalFPP.RationalComodule ClassicalFPP.GKModule
+open CategoryTheory LieAlgebra ClassicalFPP.RationalComodule ClassicalFPP.Representations
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -13,12 +13,12 @@ universe u
 variable {A₀ B g₀ ι : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hP : P.AdjointDefinedOverReal) (hB : AlgebraicPointsSeparate B)
   (D : ι → TauCeti.Subcoalgebra ℂ B)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  (Z : GKModule.{u} Q.leviPair)
+  (Z : Representations.{u} Q.leviPair)
 
 local notation "I" => Q.oppositeInducedPair (Q.normalizedLevi Z)
 local notation "γI" => Q.ambientPairConjugation hP

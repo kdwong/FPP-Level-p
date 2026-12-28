@@ -5,7 +5,7 @@ import ClassicalFPP.RationalSemisimple
 noncomputable section
 
 open CategoryTheory LieAlgebra Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open TauCeti.Comodule TauCeti.Subcomodule
 open scoped TensorProduct MonoidAlgebra
 
@@ -16,8 +16,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P} (C : BottomLayerCartan D Q)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "hC" => C.ambientPoints
 local notation "K" => P.compactLiePair hC
@@ -27,7 +27,7 @@ local notation "ResK" => restrictLieFunctor P.k.incl
 /-- A compact Levi highest vector in a rational module gives an occurring
 simple rational Levi type of the same highest weight. -/
 theorem exists_occurring_leviType_of_highest
-    (Z : GKModule.{u} Q.leviPair) (ν : C.Weight)
+    (Z : Representations.{u} Q.leviPair) (ν : C.Weight)
     (hν : C.HasLeviHighestWeight Z.coaction ν) :
     ∃ σ : LeviCompactType B, σ.Occurs Z.coaction ∧ C.IsLeviHighestWeight σ ν := by
   classical
@@ -117,8 +117,8 @@ theorem exists_occurring_leviType_of_highest
 determines an occurring compact Levi type, with the determinant shift
 and the displayed root displacement. -/
 theorem exists_rightInduction_leviType_displacement
-    (Z : GKModule.{u} Q.leviPair) (n : ℕ)
-    (T : GKModule.{u} K) [FiniteDimensional ℂ T.V]
+    (Z : Representations.{u} Q.leviPair) (n : ℕ)
+    (T : Representations.{u} K) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (η : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = η A • v)
     (hpos : ∀ x : positiveRootSubalgebra D.h D.positiveElement, T.action (x : P.k) v = 0)

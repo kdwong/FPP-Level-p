@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import ClassicalFPP.FiniteIsotypicEvaluation
 import ClassicalFPP.LanglandsImageMultiplicity
 import ClassicalFPP.CompactInductionMaps

@@ -1,4 +1,5 @@
 import ClassicalFPP.CompactBottomLayerCoefficientHom
+import ClassicalFPP.HomAlongCoaction
 import ClassicalFPP.RationalMultiplicityPrecomp
 import ClassicalFPP.CompactBottomLayerLeviMultiplicity
 
@@ -10,7 +11,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -21,10 +22,10 @@ universe u
 variable {A₀ B g₀ κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  [DecidableEq κ] {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  [DecidableEq κ] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (Z : GKModule.{u} Q.leviPair)
-  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (Z : Representations.{u} Q.leviPair)
+  (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
@@ -58,7 +59,7 @@ private theorem reassociate_thirdMap
 local notation "OT" => Q.compactOppositeTypeCoefficient hC hB T
 local notation "QT" => Q.CompactOppositeNilradicalCoinvariants hC hB (OT)
 local notation "cQT" => Q.compactOppositeNilradicalCoinvariantCoaction hC hB (OT)
-local notation "ρT" => LinearMap.comp (LieHom.toLinearMap (GKModule.action (OT)))
+local notation "ρT" => LinearMap.comp (LieHom.toLinearMap (Representations.action (OT)))
   (LieHom.toLinearMap (LieSubalgebra.incl (Q.compactOppositeNilradical)))
 local notation "pT" => Submodule.mkQ (actionCoinvariantRelations (ρT))
 
@@ -70,6 +71,16 @@ local instance nilradicalFactorTypeFinite : FiniteDimensional ℂ (OT).V :=
 
 local instance nilradicalFactorQuotientFinite : FiniteDimensional ℂ (QT) :=
   inferInstanceAs (FiniteDimensional ℂ ((OT).V ⧸ actionCoinvariantRelations (ρT)))
+
+/-- Restriction of the Lie action to the compact opposite parabolic
+leaves the rational action of the compact Levi group unchanged. -/
+theorem compactOppositeTypeCoefficient_coaction :
+    (OT).coaction = (Tr).coaction :=
+  restrictLieFunctor_coaction (P := Q.compactLieAtLeviGroup hC)
+    (Q := Q.compactOppositeParabolicPair hC hB)
+    (LieSubalgebra.incl (Q.oppositeParabolic.comap P.k.incl))
+    (Q.compactOppositeParabolicPair_inclusion hC hB)
+    (Q.compactOppositeParabolicPair_adjoint hC hB) (Tr)
 
 private theorem typeCoefficient_nilradical_atPoint (p : B →ₐ[ℂ] ℂ) (x : N) (v : (OT).V) :
     atPoint p (OT).coaction ((ρT) x v) =
@@ -85,7 +96,8 @@ private theorem typeCoefficient_nilradical_atPoint (p : B →ₐ[ℂ] ℂ) (x : 
 
 set_option backward.isDefEq.respectTransparency true in
 set_option backward.isDefEq.respectTransparency.types true in
-/-- The ORIGINAL averaged coefficient obtained from the dual of the actual
+set_option maxHeartbeats 700000 in
+/-- The averaged coefficient obtained from the dual of the actual
 nilradical quotient is precisely the established Levi multiplicity morphism
 precomposed with that quotient. -/
 theorem compactBottomLayerAveragedCoefficientHom_nilradicalQuotient :
@@ -117,9 +129,11 @@ theorem compactBottomLayerAveragedCoefficientHom_nilradicalQuotient :
   letI := tensor ℂ B (U) (Module.Dual ℂ T.V)
   letI := tensor ℂ B (U) (Module.Dual ℂ (QT))
   intro q
+  have hOT := Q.compactOppositeTypeCoefficient_coaction hC hB T
   let quotientMorphism : Hom ℂ B T.V (QT) :=
-    actionCoinvariantProjection (cN) (OT).coaction (ρT) hB
-      (Q.typeCoefficient_nilradical_atPoint hC hB T)
+    homAlongCoaction («U» := T.V) (V := QT) hOT (Eq.refl (cQT))
+      (actionCoinvariantProjection (cN) (OT).coaction (ρT) hB
+        (Q.typeCoefficient_nilradical_atPoint hC hB T))
   have hquot : quotientMorphism.toLinearMap = pT := rfl
   let x := (TensorProduct.assoc ℂ (⋀[ℂ]^Q.degree (N)) (VZ).V (Module.Dual ℂ (QT))).symm q
   have hassoc :

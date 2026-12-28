@@ -16,7 +16,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "L" => Q.q.comap P.k.incl
@@ -43,7 +43,7 @@ private abbrev compactRadicalInCompactLie : N →ₗ[ℂ] P.k :=
 
 local notation "i" => compactRadicalInCompactLie Q
 
-variable (Y : GKModule.{u} (Q.compactLieAtLeviGroup hC))
+variable (Y : Representations.{u} (Q.compactLieAtLeviGroup hC))
 
 local notation "C" => relativePairCochains H MPair HPair hbr hadj hB hinc hder Y
 local notation "d" => relativePairCochainDifferential H MPair HPair hbr hadj hB hinc hder Y hfull

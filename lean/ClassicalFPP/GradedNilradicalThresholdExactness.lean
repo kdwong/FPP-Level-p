@@ -30,8 +30,8 @@ universe u v
 variable {A₀ B g₀ : Type u} {U : Type v} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (hB : AlgebraicPointsSeparate B) (X : GKModule.{u} Q.ambientPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (hB : AlgebraicPointsSeparate B) (X : Representations.{u} Q.ambientPair)
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
   [AddCommGroup U] [Module ℂ U] [TauCeti.Comodule ℂ B U] [FiniteDimensional ℂ U]
 
@@ -61,8 +61,8 @@ local notation:max "CQ" a:arg r:arg s:arg => Cochain N ((S r s) ⊗[ℂ] X.V) a
 local notation:max "CG" a:arg r:arg =>
   Cochain N ((⋀[ℂ]^r (Q.u ⧸ (N).toSubmodule)) →ₗ[ℂ] X.V) a
 
-private abbrev restrictAmbientCompactLie : GKModule.{u} (Q.compactLieAtLeviGroup hC) :=
-  (GKModule.restrictLieFunctor P.k.incl (Q.compactLieAtLeviGroup_inclusion hC)
+private abbrev restrictAmbientCompactLie : Representations.{u} (Q.compactLieAtLeviGroup hC) :=
+  (Representations.restrictLieFunctor P.k.incl (Q.compactLieAtLeviGroup_inclusion hC)
     (Q.compactLieAtLeviGroup_adjoint hC)).obj X
 
 local notation "Y" => Q.restrictAmbientCompactLie X hC
@@ -139,21 +139,28 @@ local notation "c₀" => fun a ↦
 local notation "ρ₀" =>
   ((LinearMap.lTensorHom S₀).comp (X.action.comp (Q.u.incl.comp (N).incl)).toLinearMap)
 
+private theorem restrictAmbientCompactLie_coaction :
+    (Y).coaction = X.coaction :=
+  Representations.inflate_coaction P.k.incl (Q.compactLieAtLeviGroup_inclusion hC)
+    (Q.compactLieAtLeviGroup_adjoint hC) X
+
 private theorem quotient_exact_succ (a : ℕ)
     (hex : Q.CompactNilradicalTensorMultiplicityExact hC hB («S» := S₀) Y U (a + 1)) :
     let _ := c₀ a
     let _ := c₀ (a + 1)
     ∀ f : Hom ℂ B U (C₀ (a + 1)),
       (∀ u, differential ρ₀ br (a + 1) (f u) = 0) →
-      ∃ z : Hom ℂ B U (C₀ a), ∀ u, differential ρ₀ br a (z u) = f u :=
-  hex
+      ∃ z : Hom ℂ B U (C₀ a), ∀ u, differential ρ₀ br a (z u) = f u := by
+  rw [← Q.restrictAmbientCompactLie_coaction X hC]
+  exact hex
 
 private theorem quotient_exact_zero
     (hex : Q.CompactNilradicalTensorMultiplicityExact hC hB («S» := S₀) Y U 0) :
     let _ := c₀ 0
     ∀ f : Hom ℂ B U (C₀ 0),
-      (∀ u, differential ρ₀ br 0 (f u) = 0) → f = 0 :=
-  hex
+      (∀ u, differential ρ₀ br 0 (f u) = 0) → f = 0 := by
+  rw [← Q.restrictAmbientCompactLie_coaction X hC]
+  exact hex
 
 end CompactCoefficient
 

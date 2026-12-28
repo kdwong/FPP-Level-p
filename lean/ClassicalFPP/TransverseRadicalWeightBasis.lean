@@ -24,6 +24,8 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
+variable [P.pairCoordinates.Presentation] [Q.ambientPair.Presentation]
+
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "N" => P.k.comap Q.u.incl
 local notation "T" => Q.u ⧸ (N).toSubmodule

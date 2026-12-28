@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import ClassicalFPP.EnvelopingCoaction
 
 noncomputable section

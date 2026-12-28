@@ -7,7 +7,7 @@ noncomputable section
 set_option quotPrecheck false
 
 open CategoryTheory CategoryTheory.Limits WithConv LieAlgebra Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.SectionFour.NestedNormalizedParabolicData
@@ -18,8 +18,8 @@ variable {A₀ B₁ B₂ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B₁] [HopfAlgebra ℂ B₁] [CommRing B₂] [HopfAlgebra ℂ B₂]
-  {P : CartanPair A₀ g₀} {Q₁ : ProperThetaStableParabolic P B₁}
-  {Q₂ : ProperThetaStableParabolic P B₂} (N : NestedNormalizedParabolicData Q₁ Q₂)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q₁ : ProperThetaStableParabolic P B₁} [Q₁.ambientPair.Presentation]
+  {Q₂ : ProperThetaStableParabolic P B₂} [Q₂.ambientPair.Presentation] (N : NestedNormalizedParabolicData Q₁ Q₂)
 
 local notation "R" => N.relative
 local notation "r" => Q₂.compactPairRestriction
@@ -34,7 +34,7 @@ set_option maxHeartbeats 600000 in
 /-- Middle-degree normalized induction in stages is natural on a family of
 inducing modules satisfying the upper bounds. -/
 def rightInductionStagesNatIso_of_vanishing {J : Type*} [Category* J]
-    (T : J ⥤ GKModule.{u} Q₁.leviPair)
+    (T : J ⥤ Representations.{u} Q₁.leviPair)
     (hu : Q₂.u ≤ Q₁.u)
     (hsum : Q₁.u.toSubmodule = Q₂.u.toSubmodule ⊔ (Q₁.u.toSubmodule ⊓ Q₂.l.toSubmodule))
     (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
@@ -48,9 +48,9 @@ def rightInductionStagesNatIso_of_vanishing {J : Type*} [Category* J]
     T ⋙ Q₁.rightCohomologicalInductionFunctor Q₁.degree ≅
       T ⋙ (R).rightInductionFunctor Q₂.levi_preservesBracket (R).degree ⋙
         Q₂.rightCohomologicalInductionFunctor Q₂.degree := by
-  letI := HasDerivedCategory.standard (GKModule.{u} Q₁.ambientPair)
-  letI := HasDerivedCategory.standard (GKModule.{u} Q₂.ambientPair)
-  letI := HasDerivedCategory.standard (GKModule.{u} P.pairCoordinates)
+  letI := HasDerivedCategory.standard (Representations.{u} Q₁.ambientPair)
+  letI := HasDerivedCategory.standard (Representations.{u} Q₂.ambientPair)
+  letI := HasDerivedCategory.standard (Representations.{u} P.pairCoordinates)
   letI := enoughInjectives Q₁.ambient_preservesBracket
   letI := enoughInjectives Q₂.ambient_preservesBracket
   letI : (restrictCompactFunctor s).PreservesMonomorphisms := by
@@ -109,7 +109,7 @@ def rightInductionStagesIsoObj_of_vanishing
     (hl₁ : CompactHecke.IsLeftIntegral l₁) (h₁ : l₁ (1 : B₁) = 1)
     (hp₂ : AlgebraicPointsSeparate B₂) (l₂ : WithConv (B₂ →ₗ[ℂ] ℂ))
     (hl₂ : CompactHecke.IsLeftIntegral l₂) (h₂ : l₂ (1 : B₂) = 1)
-    (Z : GKModule.{u} Q₁.leviPair)
+    (Z : Representations.{u} Q₁.leviPair)
     (hrel : ∀ n : ℕ, (R).degree < n → IsZero (L n Z))
     (hout : ∀ a n : ℕ, a < (R).degree → Q₂.degree < n → IsZero (Q₂.rightCohomologicalInduction n (L a Z))) :
     Q₁.rightCohomologicalInduction Q₁.degree Z ≅
@@ -134,8 +134,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P} (C : BottomLayerCartan D Q)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 /-- A proper parabolic cannot contain the parabolic attached to a zero
 projected parameter. -/
@@ -179,7 +179,7 @@ def projectedRightInductionStagesIsoObj_of_vanishing
     (l₁ : WithConv (C.projectedParameterCompactStabilizer a →ₗ[ℂ] ℂ))
     (hl₁ : CompactHecke.IsLeftIntegral l₁) (h₁ : l₁ 1 = 1)
     (l₂ : WithConv (B →ₗ[ℂ] ℂ)) (hl₂ : CompactHecke.IsLeftIntegral l₂) (h₂ : l₂ 1 = 1)
-    (Z : GKModule.{u} (R).leviPair)
+    (Z : Representations.{u} (R).leviPair)
     (hrel : ∀ n : ℕ, (N).relative.degree < n →
       IsZero (((N).relative.rightInductionFunctor Q.levi_preservesBracket n).obj Z))
     (hout : ∀ j n : ℕ, j < (N).relative.degree → Q.degree < n →

@@ -244,4 +244,3 @@ theorem positiveRootSum_full_norm_le (S : Finset Φ) (hS : ∀ α ∈ S, Q.C.roo
   exact by linarith only [h]
 
 end ClassicalFPP.BottomLayerCartan
-

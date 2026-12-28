@@ -15,19 +15,19 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (hP : P.AdjointDefinedOverReal) (Z : GKModule.{u} Q.leviPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (hP : P.AdjointDefinedOverReal) (Z : Representations.{u} Q.leviPair)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "W" => Q.oppositeInducedPair Z
 local notation "j" => compactLieInducedGenerator Q.oppositeParabolic (Z.action.comp Q.oppositeLeviProjection)
 local notation "γ" => Q.ambientPairConjugation hP
 local notation "Ind" =>
-  compactLieInducedModule Q.oppositeParabolic (LieHom.comp (GKModule.action Z) Q.oppositeLeviProjection)
+  compactLieInducedModule Q.oppositeParabolic (LieHom.comp (Representations.action Z) Q.oppositeLeviProjection)
 local notation "S" => FullHermitianDual Ind
 local notation "Φ" => Q.oppositeEnvelopingHermitianDualEquiv Z.action
 local notation "d" => Q.parabolicHermitianDualAction Z.action
-local notation "dual" => fullHermitianDualAction (GKModule.action W) (PairConjugation.lie γ) (PairConjugation.bracket γ)
+local notation "dual" => fullHermitianDualAction (Representations.action W) (PairConjugation.lie γ) (PairConjugation.bracket γ)
 
 theorem oppositeHermitianDualEquiv_action (x : 𝔤) (s : S) :
     Φ (dual x s) = EnvelopingCoinduction.action Q.q d x (Φ s) := by

@@ -11,7 +11,7 @@ set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1000000
 
 open CategoryTheory CategoryTheory.Limits WithConv LieAlgebra Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -21,8 +21,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  (Q : ProperThetaStableParabolic P B)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "K" => P.compactLiePair hC
@@ -63,7 +63,7 @@ def parabolicResolvingCompactComparison : (Γ) ⋙ (ResK) ≅ (ResM) ⋙ (Γc) :
 
 /-- The comparison intertwines the two compact-restriction counits. -/
 theorem parabolicResolvingCompactComparison_counit
-    (Y : GKModule.{u} Q.ambientPair) (y : ((Γ).obj Y).V) :
+    (Y : Representations.{u} Q.ambientPair) (y : ((Γ).obj Y).V) :
     linearMap ((αc).counit.app ((ResM).obj Y))
       (linearMap ((Q.parabolicResolvingCompactComparison hC hB).hom.app Y) y) =
       linearMap ((α).counit.app Y) y :=
@@ -75,7 +75,7 @@ theorem parabolicResolvingCompactComparison_counit
     (P.compactLiePair_preservesBracket hC) Y y
 
 variable (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  (Z : GKModule.{u} Q.leviPair)
+  (Z : Representations.{u} Q.leviPair)
   (I : CategoryTheory.InjectiveResolution (Q.normalizedParabolic Z))
 
 local notation "U" => (Q.lieCoinductionFunctor.mapHomologicalComplex (s)).obj I.cocomplex
@@ -180,22 +180,22 @@ private theorem transfer_resolving_class {A D : Type*} [Category* A] [Category* 
 private abbrev resolvingZuckermanIso {A₁ B₁ g₁ : Type u}
     [CommRing A₁] [Bialgebra ℂ A₁] [CommRing B₁] [Bialgebra ℂ B₁]
     [LieRing g₁] [LieAlgebra ℂ g₁]
-    {P₁ : PairCoordinates A₁ g₁} {Q₁ : PairCoordinates B₁ g₁}
+    {P₁ : GKCoordinates A₁ g₁} [P₁.Presentation] {Q₁ : GKCoordinates B₁ g₁} [Q₁.Presentation]
     (hP₁ : EnvelopingCoaction.PreservesBracket P₁.adjoint)
     (hQ₁ : EnvelopingCoaction.PreservesBracket Q₁.adjoint)
-    (φ : A₁ →ₗ[ℂ] B₁) {U₁ : GKModule.{u} Q₁}
+    (φ : A₁ →ₗ[ℂ] B₁) {U₁ : Representations.{u} Q₁}
     (J : CategoryTheory.InjectiveResolution U₁) (n : ℕ) :
     (zuckermanDerived hP₁ hQ₁ φ n).obj U₁ ≅
       (((zuckermanFunctor (Q := Q₁) hP₁ φ).mapHomologicalComplex (ComplexShape.up ℕ)).obj
         J.cocomplex).homology n := by
-  letI := GKModule.enoughInjectives hQ₁
+  letI := Representations.enoughInjectives hQ₁
   exact J.isoRightDerivedObj (zuckermanFunctor (Q := Q₁) hP₁ φ) n
 
 local notation "classIso" => resolvingZuckermanIso (P.compactLiePair_preservesBracket hC)
   (Q.compactLieAtLeviGroup_preservesBracket hC) Q.restriction.toCoalgHom.toLinearMap (Ic)
 
 private theorem restricted_cycle_value
-    {T E : GKModule.{u} K} {D D' : GKModule.{u} P.pairCoordinates}
+    {T E : Representations.{u} K} {D D' : Representations.{u} P.pairCoordinates}
     (b : T ⟶ (ResK).obj D) (i : D ⟶ D') (e : (ResK).obj D' ⟶ E) (v : T.V) :
     linearMap (b ≫ (ResK).map i ≫ e) v = linearMap e (linearMap i (linearMap b v)) :=
   rfl
@@ -204,7 +204,7 @@ private theorem restricted_cycle_value
 when regarded as an ambient cocycle or as a cocycle for the compact Lie algebra.
 Its class is nonzero whenever the ambient compact morphism has nonzero class. -/
 theorem exists_parabolicResolvingCompactCounitRepresentative
-    (T : GKModule.{u} K) (n : ℕ) (b : T ⟶ (ResK).obj ((Y).cycles n)) :
+    (T : Representations.{u} K) (n : ℕ) (b : T ⟶ (ResK).obj ((Y).cycles n)) :
     HasResolvingRepresentative (T := T) (Yc) n (classIso n)
       (b ≫ (ResK).map ((Y).homologyπ n) ≠ 0)
       (fun β ↦ ∀ v : T.V,

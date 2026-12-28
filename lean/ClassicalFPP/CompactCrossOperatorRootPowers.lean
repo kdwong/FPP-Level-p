@@ -7,7 +7,7 @@ noncomputable section
 set_option quotPrecheck false
 
 open CategoryTheory LieAlgebra LieModule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open TauCeti.UniversalEnvelopingAlgebra
 open scoped TensorProduct
 
@@ -20,13 +20,13 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P} (C : BottomLayerCartan D Q)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "N" => positiveRootSubalgebra D.h D.positiveElement
 local notation "U" => UniversalEnvelopingAlgebra ℂ (N)
 
-variable (T T' E : GKModule.{u} (P.compactLiePair C.ambientPoints)) [FiniteDimensional ℂ T.V]
+variable (T T' E : Representations.{u} (P.compactLiePair C.ambientPoints)) [FiniteDimensional ℂ T.V]
   [FiniteDimensional ℂ T'.V] [FiniteDimensional ℂ E.V]
 
 local notation "coeff" => SectionFive.tensorDualHomLinearEquiv T.V E.V
@@ -47,8 +47,7 @@ private theorem compactTensor_action_eq_lie (x : P.k) (t : T.V ⊗[ℂ] E.V) :
       LieModule.toEnd ℂ P.k (T.V ⊗[ℂ] E.V) x := by
     apply TensorProduct.ext'
     intro v w
-    rw [tensorProduct_action_tmul]
-    rfl
+    exact tensorProduct_action_tmul T E C.ambientPoints x v w
   exact LinearMap.congr_fun h t
 
 set_option maxHeartbeats 1800000 in
@@ -174,7 +173,9 @@ theorem compactAction_pow_mem_gradingEigenspace
   apply Module.End.mem_eigenspace_iff.mpr
   have hw' := Module.End.mem_eigenspace_iff.mp hw
   induction m with
-  | zero => simp [hw']
+  | zero =>
+    simp only [pow_zero, Module.End.one_apply, Nat.cast_zero, zero_mul, add_zero]
+    exact hw'
   | succ m hm =>
     rw [pow_succ', Module.End.mul_apply]
     let w₀ := ((E.action y) ^ m) w

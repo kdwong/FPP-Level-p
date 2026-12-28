@@ -81,8 +81,7 @@ set_option maxHeartbeats 1200000 in
 of each irreducible original compact type. -/
 theorem compactType_highestWeight_eq (δ : CompactType A₀) (μ ν : C.Weight)
     (hμ : D.IsHighestWeight δ μ) (hν : D.IsHighestWeight δ ν) : μ = ν := by
-  let T := P.compactTypeGKModule C.ambientPoints δ
-  let d : P.k →ₗ⁅ℂ⁆ Module.End ℂ (Fin δ.dim → ℂ) := T.action
+  let d := P.compactRationalAction δ.action
   letI : LieRingModule P.k (Fin δ.dim → ℂ) := LieRingModule.compLieHom _ d
   letI : LieModule ℂ P.k (Fin δ.dim → ℂ) := LieModule.compLieHom _ d
   letI : LieModule.IsIrreducible ℂ P.k (Fin δ.dim → ℂ) := by
@@ -92,9 +91,11 @@ theorem compactType_highestWeight_eq (δ : CompactType A₀) (μ ν : C.Weight)
       Module.Finite.of_injective P.inclusion.toLinearMap P.injective_inclusion
     refine LieModule.IsIrreducible.mk fun S hS ↦ ?_
     have hs (x : AlgebraicGroupLieAlgebra ℂ (ℂ ⊗[ℝ] A₀)) (v : Fin δ.dim → ℂ)
-        (hv : v ∈ S.toSubmodule) : RationalComodule.lieAction (Fin δ.dim → ℂ) x v ∈ S.toSubmodule :=
-      LinearMap.congr_fun (T.differential x) v ▸ S.lie_mem
-        (x := (P.compactLiePair C.ambientPoints).inclusion x) hv
+        (hv : v ∈ S.toSubmodule) : RationalComodule.lieAction (Fin δ.dim → ℂ) x v ∈ S.toSubmodule := by
+      have h := S.lie_mem (x := P.compactTangentEquiv.symm x) hv
+      change RationalComodule.lieAction (Fin δ.dim → ℂ)
+        (P.compactTangentEquiv (P.compactTangentEquiv.symm x)) v ∈ S.toSubmodule at h
+      rwa [P.compactTangentEquiv.apply_symm_apply] at h
     let N := RationalComodule.lieStableSubcomoduleOfConnected C.ambientPoints C.ambientConnected
       S.toSubmodule hs
     have hN : N.toSubmodule = S.toSubmodule :=
@@ -104,8 +105,8 @@ theorem compactType_highestWeight_eq (δ : CompactType A₀) (μ ν : C.Weight)
       exact (hS (LieSubmodule.toSubmodule_injective he)).elim
     · exact LieSubmodule.toSubmodule_injective
         (hN.symm.trans (TauCeti.Subcomodule.toSubmodule_eq_top.mpr htop))
-  obtain ⟨v, hv, hvH, hvN⟩ := (P.compactTypeGKModule_highest_iff C.ambientPoints D δ μ).mp hμ
-  obtain ⟨w, hw, hwH, hwN⟩ := (P.compactTypeGKModule_highest_iff C.ambientPoints D δ ν).mp hν
+  obtain ⟨v, hv, hvH, hvN⟩ := hμ
+  obtain ⟨w, hw, hwH, hwN⟩ := hν
   let H := D.positiveElement
   let n := positiveRootSubalgebra D.h (-H)
   let b := nonnegativeRootSubalgebra D.h H

@@ -1,5 +1,4 @@
-import SharedGK.Admissibility
-import SharedGK.Representations
+import SharedGK.Basic
 
 /-! Coactions of the rational factors of the two actions. -/
 

@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.CompactBaseChange
 import SharedGK.RightInduction
 import ClassicalFPP.ExternalBottomLayer
@@ -24,11 +25,11 @@ local notation "L" => leviPresentation Q C.levi_isLinearlyReductive
 local notation "A" => rightInduction Q C.ambient_isLinearlyReductive C.levi_isLinearlyReductive Q.degree
 
 abbrev compactStable : (H).Stable P.k :=
-  (R).stable (P.compactLiePair C.ambientPoints).toGKCoordinates
+  (R).stable (P.compactLiePair C.ambientPoints)
     (P.compactLiePair_inclusion C.ambientPoints) (P.compactLiePair_adjoint C.ambientPoints)
 
-abbrev compactPresentation : (P.compactLiePair C.ambientPoints).toGKCoordinates.Presentation :=
-  (R).subalgebra (P.compactLiePair C.ambientPoints).toGKCoordinates
+abbrev compactPresentation : (P.compactLiePair C.ambientPoints).Presentation :=
+  (R).subalgebra (P.compactLiePair C.ambientPoints)
     (P.compactLiePair_inclusion C.ambientPoints) (P.compactLiePair_adjoint C.ambientPoints)
 
 
@@ -43,14 +44,14 @@ local notation "o" => opposed Q hb
 
 /-- The compact algebra with the restricted action of the compact Levi. -/
 abbrev compactAtLevi : (restricted Q hb).Stable P.k :=
-  (restrictedPresentation Q hb).stable (Q.compactLieAtLeviGroup C.ambientPoints).toGKCoordinates
+  (restrictedPresentation Q hb).stable (Q.compactLieAtLeviGroup C.ambientPoints)
     (Q.compactLieAtLeviGroup_inclusion C.ambientPoints)
     (Q.compactLieAtLeviGroup_adjoint C.ambientPoints)
 
 abbrev compactAtLeviPresentation :
-    (Q.compactLieAtLeviGroup C.ambientPoints).toGKCoordinates.Presentation :=
+    (Q.compactLieAtLeviGroup C.ambientPoints).Presentation :=
   (restrictedPresentation Q hb).subalgebra
-    (Q.compactLieAtLeviGroup C.ambientPoints).toGKCoordinates
+    (Q.compactLieAtLeviGroup C.ambientPoints)
     (Q.compactLieAtLeviGroup_inclusion C.ambientPoints)
     (Q.compactLieAtLeviGroup_adjoint C.ambientPoints)
 

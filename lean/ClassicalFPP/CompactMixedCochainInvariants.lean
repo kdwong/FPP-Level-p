@@ -18,7 +18,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "N" => P.k.comap Q.u.incl
@@ -38,23 +38,25 @@ abbrev compactMixedCochainCoaction {V : Type u} [AddCommGroup V] [Module ℂ V]
       cV hB) hB a
 
 /-- Mixed cochains of a coefficient for the compact Lie algebra and compact Levi group. -/
-abbrev compactMixedLieCochainComodule (Y : GKModule.{u} (Q.compactLieAtLeviGroup hC)) (r a : ℕ) :=
+abbrev compactMixedLieCochainComodule (Y : Representations.{u} (Q.compactLieAtLeviGroup hC)) (r a : ℕ) :=
   Q.compactMixedCochainCoaction hC hB Y.coaction r a
 
 /-- Mixed cochains of a coefficient for the ambient Lie algebra and compact Levi group. -/
-abbrev compactMixedCochainComodule (Y : GKModule.{u} Q.ambientPair) (r a : ℕ) :=
+abbrev compactMixedCochainComodule (Y : Representations.{u} Q.ambientPair) (r a : ℕ) :=
   Q.compactMixedCochainCoaction hC hB Y.coaction r a
 
 set_option maxHeartbeats 1000000 in
 set_option backward.isDefEq.respectTransparency false in
-/-- The nilradical coboundary with the actual transverse coefficient is compact Levi colinear. -/
-theorem compactMixedLieCochain_differential_colinear
-    (Y : GKModule.{u} (Q.compactLieAtLeviGroup hC)) (r a : ℕ) :
-    let α := mixedQuotientCochainAction (L) Q.compactRadicalInParabolic Y.action r
+private theorem compactMixed_differential_colinear {V : Type u} [AddCommGroup V] [Module ℂ V]
+    (cV : TauCeti.Comodule ℂ B V) (ρ : P.k →ₗ⁅ℂ⁆ Module.End ℂ V)
+    (hρ : ∀ (p : B →ₐ[ℂ] ℂ) (x : P.k) (v : V),
+      atPoint p cV (ρ x v) = ρ (atPoint p (Q.compactLieAtLeviGroup hC).adjoint x) (atPoint p cV v))
+    (r a : ℕ) :
+    let α := mixedQuotientCochainAction (L) Q.compactRadicalInParabolic ρ r
     let b := (LieAlgebra.ad ℂ (P.k.comap Q.u.incl)).toLinearMap
     ((differential α.toLinearMap b a).rTensor B).comp
-        (Q.compactMixedLieCochainComodule hC hB Y r a).coact =
-      (Q.compactMixedLieCochainComodule hC hB Y r (a + 1)).coact.comp (differential α.toLinearMap b a) := by
+        (Q.compactMixedCochainCoaction hC hB cV r a).coact =
+      (Q.compactMixedCochainCoaction hC hB cV r (a + 1)).coact.comp (differential α.toLinearMap b a) := by
   intro α b
   let dK := (Q.compactLieAtLeviGroup hC).adjoint
   let dN := Q.compactRadicalComodule hC hB
@@ -67,38 +69,49 @@ theorem compactMixedLieCochain_differential_colinear
   have hb (p : B →ₐ[ℂ] ℂ) (x y : P.k) :
       atPoint p dK ⁅x, y⁆ = ⁅atPoint p dK x, atPoint p dK y⁆ := by
     simpa only [atPointLieEquiv_apply] using (atPointLieEquiv p dK hK).map_lie x y
-  have hρ (p : B →ₐ[ℂ] ℂ) (x : P.k) (v : Y.V) :
-      atPoint p Y.coaction (Y.action x v) = Y.action (atPoint p dK x) (atPoint p Y.coaction v) :=
-    Y.atPoint_action p x v
   apply cochainComodule_differential_colinear dN
-    (homComodule (exteriorPowerComodule dT r) Y.coaction hB) hB α.toLinearMap b
+    (homComodule (exteriorPowerComodule dT r) cV hB) hB α.toLinearMap b
     (fun x y ↦ (lie_skew y x).symm) ?_ ?_ a
   · intro p x y
     change atPoint p.ofConv dN ⁅x, y⁆ = ⁅atPoint p.ofConv dN x, atPoint p.ofConv dN y⁆
     simpa only [atPointLieEquiv_apply] using (atPointLieEquiv p.ofConv dN hN).map_lie x y
   · exact mixedQuotientCochainAction_atPoint_covariant (L) Q.compactRadicalInParabolic
       dK dN dT (Q.compactParabolicQuotientComodule_projection hC hB)
-      (Q.compactRadicalComodule_inclusion hC hB) hb Y.coaction hB Y.action hρ r
+      (Q.compactRadicalComodule_inclusion hC hB) hb cV hB ρ hρ r
+
+set_option maxHeartbeats 1000000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- The nilradical coboundary with the actual transverse coefficient is compact Levi colinear. -/
+theorem compactMixedLieCochain_differential_colinear
+    (Y : Representations.{u} (Q.compactLieAtLeviGroup hC)) (r a : ℕ) :
+    let α := mixedQuotientCochainAction (L) Q.compactRadicalInParabolic Y.action r
+    let b := (LieAlgebra.ad ℂ (P.k.comap Q.u.incl)).toLinearMap
+    ((differential α.toLinearMap b a).rTensor B).comp
+        (Q.compactMixedLieCochainComodule hC hB Y r a).coact =
+      (Q.compactMixedLieCochainComodule hC hB Y r (a + 1)).coact.comp (differential α.toLinearMap b a) := by
+  exact Q.compactMixed_differential_colinear hC hB Y.coaction Y.action Y.atPoint_action r a
 
 set_option maxHeartbeats 400000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Restricting an ambient coefficient gives the same colinear mixed coboundary. -/
-theorem compactMixedCochain_differential_colinear (Y : GKModule.{u} Q.ambientPair) (r a : ℕ) :
+theorem compactMixedCochain_differential_colinear (Y : Representations.{u} Q.ambientPair) (r a : ℕ) :
     let α := mixedQuotientCochainAction (L) Q.compactRadicalInParabolic (Y.action.comp P.k.incl) r
     let b := (LieAlgebra.ad ℂ (P.k.comap Q.u.incl)).toLinearMap
     ((differential α.toLinearMap b a).rTensor B).comp
         (Q.compactMixedCochainComodule hC hB Y r a).coact =
-      (Q.compactMixedCochainComodule hC hB Y r (a + 1)).coact.comp (differential α.toLinearMap b a) :=
-  Q.compactMixedLieCochain_differential_colinear hC hB
-    ((GKModule.restrictLieFunctor P.k.incl (Q.compactLieAtLeviGroup_inclusion hC)
-      (Q.compactLieAtLeviGroup_adjoint hC)).obj Y) r a
+      (Q.compactMixedCochainComodule hC hB Y r (a + 1)).coact.comp (differential α.toLinearMap b a) := by
+  refine Q.compactMixed_differential_colinear hC hB Y.coaction (Y.action.comp P.k.incl) ?_ r a
+  intro p x v
+  exact (Y.atPoint_action p (P.k.incl x) v).trans
+    (congrArg (fun u ↦ Y.action u (atPoint p Y.coaction v))
+      (atPoint_natural p P.k.incl.toLinearMap (Q.compactLieAtLeviGroup_adjoint hC) x))
 
 set_option maxHeartbeats 1000000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Below the induction degree, compact Levi invariant mixed cocycles of normalized
 opposite induction have compact Levi invariant primitives. -/
 theorem normalizedOppositeInduced_compactMixed_invariant_primitive
-    (Z : GKModule.{u} Q.leviPair) (integral : WithConv (B →ₗ[ℂ] ℂ))
+    (Z : Representations.{u} Q.leviPair) (integral : WithConv (B →ₗ[ℂ] ℂ))
     (hIntegral : CompactHecke.IsLeftIntegral integral) (h₁ : integral (1 : B) = 1)
     (r n : ℕ) (hn : n + 1 < Q.degree) :
     let M := Q.oppositeInducedPair (Q.normalizedLevi Z)

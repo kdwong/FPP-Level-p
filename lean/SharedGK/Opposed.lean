@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.Projection
 
 /-! The two normalized functors before passing to the larger group. -/

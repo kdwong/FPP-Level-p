@@ -9,7 +9,7 @@ open CategoryTheory LieAlgebra ClassicalFPP.RationalComodule TauCeti.Comodule
 open TauCeti.UniversalEnvelopingAlgebra
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -17,7 +17,7 @@ universe u
 
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℂ A]
   [LieRing g] [LieAlgebra ℂ g]
-  (P : PairCoordinates A g) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (P : GKCoordinates A g) [R : P.Presentation] (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ g
 local notation "ι" => UniversalEnvelopingAlgebra.ι ℂ
@@ -122,7 +122,7 @@ variable (hA : AlgebraicPointsSeparate A)
 
 /-- The finite PBW coefficient, with the commutator Lie action and the
 adjoint rational coaction. -/
-def envelopingPBWPair (n : ℕ) : GKModule.{u} P := by
+def envelopingPBWPair (n : ℕ) : Representations.{u} P := by
   letI := c
   let S := envelopingPBWSubcomodule P hP hA n
   let a := (LieAlgebra.ad ℂ U).comp (ι : g →ₗ⁅ℂ⁆ U)
@@ -169,6 +169,10 @@ theorem envelopingPBWEmbedding_atPoint (n : ℕ) (p : A →ₐ[ℂ] ℂ)
         (atPoint p (envelopingPBWPair P hP hA hder n).coaction v) =
       atPoint p c (envelopingPBWEmbedding P hP hA hder n v) := by
   letI := c
+  have he : (envelopingPBWPair P hP hA hder n).coaction =
+      (envelopingPBWSubcomodule P hP hA n).instComodule :=
+    R.action_injective (action_coaction (envelopingPBWPair P hP hA hder n))
+  rw [he]
   exact (atPoint_natural p _ (envelopingPBWSubcomodule P hP hA n).subtype.map_coact v).symm
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

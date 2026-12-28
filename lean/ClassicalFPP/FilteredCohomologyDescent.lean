@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import Mathlib.LinearAlgebra.BilinearMap
 
 namespace ClassicalFPP

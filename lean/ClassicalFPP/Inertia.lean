@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import Mathlib.LinearAlgebra.QuadraticForm.Signature
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Module.Normalize

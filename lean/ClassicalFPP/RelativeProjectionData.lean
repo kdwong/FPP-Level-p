@@ -18,9 +18,9 @@ universe u
 
 private theorem stableKernel_inclusion_range
     {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    {P : PairCoordinates B g} {X Y : GKModule P} {f : X.V →ₗ[ℂ] Y.V}
+    {P : GKCoordinates B g} [P.Presentation] {X Y : Representations P} {f : X.V →ₗ[ℂ] Y.V}
     (hf : X.Intertwines Y f) :
-    LinearMap.range (GKModule.stableKernel hf).inclusion = LinearMap.ker f := by
+    LinearMap.range (Representations.stableKernel hf).inclusion = LinearMap.ker f := by
   ext x
   constructor
   · rintro ⟨v, rfl⟩
@@ -34,9 +34,9 @@ def relativeDataOfProjection {A B g l : Type u}
     [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
     [LieRing l] [LieAlgebra ℂ l]
-    (P : PairCoordinates A g) (K : PairCoordinates B l)
-    (O : PairCoordinates B g) (r : PairCoordinates.CompactRestriction P O)
-    (S : LieSubalgebra ℂ g) (Q : PairCoordinates B S)
+    (P : GKCoordinates A g) [P.Presentation] (K : GKCoordinates B l) [K.Presentation]
+    (O : GKCoordinates B g) [O.Presentation] (r : GKCoordinates.CompactRestriction P O)
+    (S : LieSubalgebra ℂ g) (Q : GKCoordinates B S) [Q.Presentation]
     (hi : S.incl.comp Q.inclusion = O.inclusion)
     (ha : (S.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
       O.adjoint.coact.comp S.incl.toLinearMap)
@@ -50,12 +50,17 @@ def relativeDataOfProjection {A B g l : Type u}
     (hk : EnvelopingCoaction.PreservesBracket K.adjoint)
     (hdk : ∀ D x, LinearMap.tensorComponent (tangentFunctional B D) (K.adjoint.coact x) =
       ⁅K.inclusion D, x⁆) : RelativeNormalizedInductionData P K := by
-  let X := GKModule.adjointModule Q hq hdq
+  let X := Representations.adjointModule Q hq hdq
   letI : FiniteDimensional ℂ X.V := inferInstanceAs (FiniteDimensional ℂ S)
-  let Y := GKModule.inflate p hpi hpa (GKModule.adjointModule K hk hdk)
-  have hf : X.Intertwines Y p.toLinearMap := ⟨fun x v ↦ p.map_lie x v, hpa.symm⟩
-  let N := GKModule.stableKernel hf
-  let R := N.asGKModule
+  let Y := Representations.inflate p hpi hpa (Representations.adjointModule K hk hdk)
+  have hf : X.Intertwines Y p.toLinearMap := by
+    refine ⟨fun x v ↦ p.map_lie x v, ?_⟩
+    unfold X Y Representations.coact
+    rw [Representations.inflate_coaction, Representations.adjointModule_coaction,
+      Representations.adjointModule_coaction]
+    exact hpa.symm
+  let N := Representations.stableKernel hf
+  let R := N.asGK
   let j : R.V →ₗ[ℂ] g := S.incl.toLinearMap.comp N.inclusion
   refine
     { parabolic := S
@@ -82,7 +87,12 @@ def relativeDataOfProjection {A B g l : Type u}
   · letI := R.coaction
     letI := Q.adjoint
     letI := O.adjoint
-    let f := GKModule.toComoduleHom N.inclusion_intertwines
+    let f : TauCeti.Comodule.Hom ℂ B R.V S := by
+      refine ⟨N.inclusion, ?_⟩
+      have e := N.inclusion_intertwines.2.symm
+      unfold X Representations.coact at e
+      rw [Representations.adjointModule_coaction] at e
+      exact e
     let k : TauCeti.Comodule.Hom ℂ B S g := ⟨S.incl.toLinearMap, ha⟩
     exact (k.comp f).map_coact
   · intro x v

@@ -9,12 +9,12 @@ noncomputable section
 open CategoryTheory WithConv ClassicalFPP.RationalComodule
 open scoped ComplexConjugate
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (X : GKModule.{u} P) (γ : PairConjugation P)
+  {P : GKCoordinates B g} [P.Presentation] (X : Representations.{u} P) (γ : PairConjugation P)
   (hB : AlgebraicPointsSeparate B) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "D" => restrictedHermitianDual X γ hB hP
@@ -48,7 +48,7 @@ specified quotient if the two maps have the same kernel and its
 normalization on a generating compact isotypic space is Hermitian.
 Generation is required only modulo the quotient kernel. -/
 theorem exists_descendedForm_of_dualMap_of_lowest_normalization
-    {Y : GKModule.{u} P} (q : X ⟶ Y) (hq : Function.Surjective (linearMap q))
+    {Y : Representations.{u} P} (q : X ⟶ Y) (hq : Function.Surjective (linearMap q))
     (f : X ⟶ D)
     (hf : ∀ x, linearMap f x = 0 ↔ linearMap q x = 0)
     {U : Type u} [AddCommGroup U] [Module ℂ U]
@@ -224,4 +224,4 @@ theorem exists_invariantHermitianForm_real_diagonal (f : X ⟶ D) :
   rw [hz]
   exact Complex.ofReal_re z.re
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

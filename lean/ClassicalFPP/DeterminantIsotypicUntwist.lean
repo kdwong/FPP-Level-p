@@ -160,7 +160,8 @@ theorem noncompactDeterminantTwist_cartanWeight {D : CompactWeightData P}
     change lieAction (B := B) (Fin τ.dim → ℂ) (C.tangent T) v + C.noncompactShift T • v = _
     rw [hv T, LinearMap.add_apply, add_smul])
 
-variable (Z : GKModule.{u} Q.leviPair)
+variable [P.pairCoordinates.Presentation] [Q.ambientPair.Presentation]
+  (Z : Representations.{u} Q.leviPair)
 
 local notation "U" => Q.CompactOppositeDeterminantLeviSpace hC hB Z
 local notation "cU" => Q.compactOppositeDeterminantLeviCoaction hC hB Z

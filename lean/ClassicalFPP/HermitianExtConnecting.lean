@@ -9,7 +9,7 @@ set_option backward.defeqAttrib.useBackward true
 open CategoryTheory Opposite WithConv
 open ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] projectiveHomologyIsoExt injectiveHomologyIsoExt
@@ -18,11 +18,11 @@ attribute [local irreducible] projectiveHomologyIsoExt injectiveHomologyIsoExt
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : GKCoordinates B g} [P.Presentation] (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  [HasExt.{u} (GKModule.{u} P)] (X : GKModule.{u} P) (R : ProjectiveResolution X)
-  (S : ShortComplex (GKModule.{u} P)) (hS : S.ShortExact)
+  [HasExt.{u} (Representations.{u} P)] (X : Representations.{u} P) (R : ProjectiveResolution X)
+  (S : ShortComplex (Representations.{u} P)) (hS : S.ShortExact)
 
 local notation "D" => restrictedHermitianDualFunctor γ hB hP
 local notation "I" => restrictedHermitianDual_injectiveResolution γ hB hP l hl h₁ X R
@@ -75,4 +75,4 @@ theorem hermitianExtTransposeEquiv_extClass_comp (n : ℕ)
   have hs := congrArg (fun e ↦ ((n + 1 : ℕ) : ℤ).negOnePow • e) hc
   simpa only [smul_smul, Int.units_mul_self, one_smul] using hs
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

@@ -1,6 +1,6 @@
 # Vogan’s fundamental parallelepiped conjecture for classical groups
 
-[Paper](paper/FPP_Classical_Revised.pdf) · [Printable blueprint](docs/outline/FPP-algebraic-blueprint.pdf) · [Offline proof graph](progress.html) · [Contents by section](docs/knowledge/topics.md)
+[Earlier 34-page text](paper/FPP_Classical_Revised.pdf) · [Printable blueprint](docs/outline/FPP-algebraic-blueprint.pdf) · [Offline proof graph](progress.html) · [Contents by section](docs/knowledge/topics.md)
 
 **Theorem 1.1.** Let $G$ be a connected linear group with simple real Lie algebra of classical type. Let $X$ be an irreducible Hermitian Harish–Chandra module with real infinitesimal character and let $\Lambda$ be its dominant representative. Suppose $X$ admits no realization by weakly good cohomological induction from a proper $\theta$-stable parabolic. If $\langle\Lambda,\alpha^\vee\rangle>1$ for a simple root of the full complex root system, the invariant form takes both signs on $X_{\leq\mathfrak p}$. This subspace is the sum of the full isotypic spaces of all lowest $K$-types $\mu$ and of every $K$-type in $\mu\otimes\mathfrak p$.
 
@@ -12,9 +12,11 @@ In the [proof graph](progress.html), **Verified in Lean** means that Lean has ch
 
 ## Theorem 2.3
 
-For the proper parabolic the [categorical theorem](lean/AlgebraicFPP.lean) gives the unique simple Levi object, the selected simple subquotient of cohomological induction, and the two signature inequalities on the bottom-layer image. [The full parabolic](lean/SharedGK/FullSignatures.lean) preserves all isotypic subspaces and both indices under the natural identifications with the identity. The [statement and hypotheses](docs/knowledge/nodes/ClassicalFPP.Section02/result_2_3.md) specify the Cartan and lowest-type data.
+The [theorem and its proof](lean/verification/README.md) follow §§2.1–2.2, pp. 3–4, of the 70-page manuscript. For a proper parabolic $\mathfrak q=\mathfrak l+\mathfrak u$ put $S=\dim(\mathfrak u\cap\mathfrak k)$. The [categorical statement](lean/AlgebraicFPP.lean) determines the simple Levi module $Z$ uniquely up to isomorphism. The ambient module $X$ is the unique simple subquotient of the left derived induction $\mathcal L_{\mathfrak q,S}(Z)$ containing the prescribed lowest type, up to isomorphism. The correspondence preserves Hermiticity.
 
-The common category is `Langlands.HarishChandra.GK`. The [four adjoints and resolutions](lean/SharedGK.lean), [derived compact comparison](lean/SharedGK/CompactBaseChange.lean) and [bottom-layer map](lean/SharedGK/DirectBottomLayer.lean) are constructed in that category.
+Equation (1) concerns the positive and negative indices on [spaces of compact intertwiners](lean/SharedGK/MultiplicitySpaces.lean). For each invariant nondegenerate Hermitian form on $X$, one Levi form gives both inequalities for all dominant shifts. Both indices are preserved for the full parabolic. The [statement and hypotheses](docs/knowledge/nodes/ClassicalFPP.Section02/result_2_3.md) specify the Cartan and lowest-type data.
+
+The [four adjoints and resolutions](lean/SharedGK.lean), [derived compact comparison](lean/SharedGK/CompactBaseChange.lean) and [left](lean/SharedGK/LeftBottomLayer.lean) and [right](lean/SharedGK/DirectBottomLayer.lean) bottom-layer maps are all constructed in the common category `Langlands.HarishChandra.GK`.
 
 ## Working with the blueprint
 
@@ -30,7 +32,7 @@ python scripts/update_progress.py
 
 The catalogue and offline graph use Python with PyYAML. The offline graph also uses Graphviz and Node.js with KaTeX. A KaTeX distribution may be selected with the option `--katex`. For the printable PDF compile [the blueprint source](docs/outline/FPP-algebraic-blueprint.tex) as described in its generator. The graph and its mathematical text can be opened offline.
 
-The Lean project in `lean` uses the [algebraic Harish–Chandra category and normalized induction](lean/COHOMOLOGICAL_INDUCTION.md). The target `lake build AlgebraicFPP` contains Theorem 2.3. The [ABPTV sources](lean/vendor/ABPTV/SOURCES.json) are the private version used in this proof. The [verification record](lean/verification/README.md) lists the statements and their axioms. The catalogue can also be checked with `python -m tools.knowledge.check docs/knowledge --strict-lean-placeholders` in the project's version of mdblueprint. [mdblueprint](https://github.com/gametheoryinlean/mdblueprint/tree/5a0878ca0c0d9e0d3904c4bd134b6613b023b449)
+The Lean project in `lean` uses the [algebraic Harish–Chandra category and normalized induction](lean/COHOMOLOGICAL_INDUCTION.md). The default target `AlgebraicFPP` contains Theorem 2.3. Its verification covers the prerequisites of that theorem and the listed supplementary results. The remaining sections are undergoing a separate revision and are outside this check. The [ABPTV sources](lean/vendor/ABPTV/SOURCES.json) are the private version used in this proof. The [verification record](lean/verification/README.md) lists the statements and their axioms. The catalogue can also be checked with `python -m tools.knowledge.check docs/knowledge --strict-lean-placeholders` in the project's version of mdblueprint. [mdblueprint](https://github.com/gametheoryinlean/mdblueprint/tree/5a0878ca0c0d9e0d3904c4bd134b6613b023b449)
 
 [Theorems 3.1 and 3.2](lean/ClassicalFPP/SectionThreeUnitary.lean) are proved in Lean for the [standard matrix realization](lean/ClassicalFPP/UnitaryBlockCharacters.lean), under the stated results of Chapter 2 and the literature. The proof gives the negative compact types for the prescribed lowest weight, including the prescribed exterior direction. [Hypotheses and references](docs/knowledge/section-three-unitary.md) · [Unitary signature statements](lean/ClassicalFPP/ExternalUnitarySignatures.lean). [Theorem 2.4](lean/ClassicalFPP/ExternalHermitianCriterion.lean) remains an external proposition.
 

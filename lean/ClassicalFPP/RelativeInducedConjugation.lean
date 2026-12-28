@@ -8,14 +8,14 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule
-open ClassicalFPP.GKModule Langlands.RealCoveringGroups
+open ClassicalFPP.Representations Langlands.RealCoveringGroups
 
 namespace ClassicalFPP.LieCochain
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -41,8 +41,9 @@ private def conjugateRelativeGenerator (n : ℕ) : (Z n).V →ₗ[ℂ] ((C).obj 
   (e n).toLinearMap.comp ((j n).comp (c n).toLinearMap)
 
 private theorem relativeGenerator_atPoint (n : ℕ) (p : B →ₐ[ℂ] ℂ) (w : (Z n).V) :
-    (j n) (atPoint p (Z n).coaction w) = atPoint p (I n).coaction ((j n) w) :=
-  (atPoint_natural p (j n)
+    (j n) (atPoint p (Z n).coaction w) = atPoint p (I n).coaction ((j n) w) := by
+  rw [relativeInducedPair_coaction]
+  exact (atPoint_natural p (j n)
     (RationalInduction.generator_rational H (Z n).action P.adjoint hP Q.adjoint
       (Z n).coaction hi (RationalInduction.inducing_covariance H Q (Z n))) w).symm
 
@@ -53,9 +54,13 @@ private theorem conjugateRelativeGenerator_colinear (n : ℕ) :
   apply colinear_of_algebraicPoints hB
   intro p w
   change (e n) ((j n) ((c n) (atPoint p (Z n).coaction w))) =
-    atPoint p ((C).obj (I n)).coaction ((e n) ((j n) ((c n) w)))
-  exact (congrArg (fun v ↦ (e n) ((j n) v))
-    (relativeExteriorConjugation_atPoint H P Q γ hinc hQ hi hB n (toConv p) w)).trans
+    atPoint p (conjugateModule (I n) γ hB).coaction ((e n) ((j n) ((c n) w)))
+  rw [conjugateModule_coaction]
+  have h : (c n) (atPoint p (Z n).coaction w) =
+      atPoint (γ.coordinate.point (toConv p)).ofConv (Z n).coaction ((c n) w) := by
+    rw [relativeExterior_coaction]
+    exact relativeExteriorConjugation_atPoint H P Q γ hinc hQ hi hB n (toConv p) w
+  exact (congrArg (fun v ↦ (e n) ((j n) v)) h).trans
       ((congrArg (e n) (relativeGenerator_atPoint H P Q hP hi hB hinc hder n
         (γ.coordinate.point (toConv p)).ofConv ((c n) w))).trans
           (conjugateCoaction_atPoint γ.coordinate (I n).coaction hB (toConv p)

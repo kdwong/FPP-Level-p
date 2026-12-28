@@ -16,7 +16,7 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-pairtensorcoinvariantadjunction
-    locator: line 122, ClassicalFPP.GKModule.tensorCoinvariantAdjunction_homEquiv_factor
+    locator: line 131, ClassicalFPP.Representations.tensorCoinvariantAdjunction_homEquiv_factor
 lean:
   repository: fpp
   modules:
@@ -24,20 +24,21 @@ lean:
   - ClassicalFPP.CompactMultiplicityCoinvariants
   - ClassicalFPP.PairFiniteBidual
   - ClassicalFPP.PairTensorCoinvariantAdjunction
+  - ClassicalFPP.TrivialTensorRestriction
   declarations:
-  - ClassicalFPP.GKModule.coinvariantSpace
-  - ClassicalFPP.GKModule.coinvariantHomLinearEquiv
-  - ClassicalFPP.GKModule.coinvariantAdjunction
-  - ClassicalFPP.GKModule.coinvariantRelations_eq_compact
-  - ClassicalFPP.GKModule.compactCoinvariantHomEquiv
-  - ClassicalFPP.GKModule.compactCoinvariantHomEquiv_postcomp
-  - ClassicalFPP.GKModule.compactCoinvariantHomEquiv_precomp
-  - ClassicalFPP.GKModule.finiteDualModuleBidualIso
-  - ClassicalFPP.GKModule.tensorCoinvariantAdjunction
-  - ClassicalFPP.GKModule.restrictCompactTrivialTensorIso
-  - ClassicalFPP.GKModule.restrictCompactTrivialNatIso
-  - ClassicalFPP.GKModule.restrictCompactTrivialTensorIso_factor
-  - ClassicalFPP.GKModule.tensorCoinvariantAdjunction_homEquiv_factor
+  - ClassicalFPP.Representations.coinvariantSpace
+  - ClassicalFPP.Representations.coinvariantHomLinearEquiv
+  - ClassicalFPP.Representations.coinvariantAdjunction
+  - ClassicalFPP.Representations.coinvariantRelations_eq_compact
+  - ClassicalFPP.Representations.compactCoinvariantHomEquiv
+  - ClassicalFPP.Representations.compactCoinvariantHomEquiv_postcomp
+  - ClassicalFPP.Representations.compactCoinvariantHomEquiv_precomp
+  - ClassicalFPP.Representations.finiteDualModuleBidualIso
+  - ClassicalFPP.Representations.tensorCoinvariantAdjunction
+  - ClassicalFPP.Representations.restrictCompactTrivialTensorIso
+  - ClassicalFPP.Representations.restrictCompactTrivialNatIso
+  - ClassicalFPP.Representations.restrictCompactTrivialTensorIso_factor
+  - ClassicalFPP.Representations.tensorCoinvariantAdjunction_homEquiv_factor
 verification:
   statement: accepted
   proof: accepted

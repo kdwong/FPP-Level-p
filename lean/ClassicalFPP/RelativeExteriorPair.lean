@@ -14,7 +14,7 @@ namespace ClassicalFPP.LieCochain
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) (Q : GKCoordinates B H)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -93,13 +93,13 @@ private theorem quotientAdjoint_differential (D : AlgebraicGroupLieAlgebra ℂ B
   change q ⁅(Q.inclusion D : g), x⁆ = coactComponent (tangentFunctional B D) (q x)
   rw [e, hder, show (Q.inclusion D : g) = P.inclusion D from DFunLike.congr_fun hinc D]
 
+variable [Q.Presentation]
+
 /-- The exterior powers of the quotient afford algebraic modules for the smaller pair. -/
-def relativeExteriorGKModule (n : ℕ) : GKModule Q where
-  V := ModuleCat.of ℂ (⋀[ℂ]^n Wq)
-  action := relativeExteriorAction H n
-  coaction := exteriorPowerComodule Cq n
-  compatible := by
-    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+def relativeExteriorGKModule (n : ℕ) : Representations Q :=
+  Representations.ofCoefficients (ModuleCat.of ℂ (⋀[ℂ]^n Wq)) (relativeExteriorAction H n)
+    (exteriorPowerComodule Cq n) <| by
+    refine (GKCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
     · intro D
       change exteriorAction (quotientAdjointLieHom H (Q.inclusion D)) n = _
       rw [quotientAdjoint_differential H P Q hi hB hinc hder]

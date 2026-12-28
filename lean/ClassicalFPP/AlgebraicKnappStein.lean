@@ -15,26 +15,26 @@ namespace ClassicalFPP
 universe u
 
 variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g}
+  {P : GKCoordinates A g} [P.Presentation]
 
-namespace GKModule
+namespace Representations
 
 /-- Restrict a pair morphism to the action of the indicated compact points. -/
 def restrictMorphism {K : Type*} [Group K] (κ : K →* WithConv (A →ₐ[ℂ] ℂ))
-    {X Y : GKModule.{u} P} (f : X ⟶ Y) :
+    {X Y : Representations.{u} P} (f : X ⟶ Y) :
     IntertwiningMap ((pointRepresentation X.coaction).comp κ)
       ((pointRepresentation Y.coaction).comp κ) :=
   ⟨linearMap f, fun k ↦ LinearMap.ext fun v ↦
     (atPoint_natural (κ k).ofConv (linearMap f) (morphism_intertwines f).2.symm v).symm⟩
 
 @[simp] theorem restrictMorphism_id {K : Type*} [Group K]
-    (κ : K →* WithConv (A →ₐ[ℂ] ℂ)) (X : GKModule.{u} P) :
+    (κ : K →* WithConv (A →ₐ[ℂ] ℂ)) (X : Representations.{u} P) :
     restrictMorphism κ (𝟙 X) = IntertwiningMap.id ((pointRepresentation X.coaction).comp κ) := by
   ext v
   rfl
 
 @[simp] theorem restrictMorphism_comp {K : Type*} [Group K]
-    (κ : K →* WithConv (A →ₐ[ℂ] ℂ)) {X Y Z : GKModule.{u} P} (f : X ⟶ Y) (h : Y ⟶ Z) :
+    (κ : K →* WithConv (A →ₐ[ℂ] ℂ)) {X Y Z : Representations.{u} P} (f : X ⟶ Y) (h : Y ⟶ Z) :
     restrictMorphism κ (f ≫ h) = (restrictMorphism κ h).comp (restrictMorphism κ f) := by
   ext v
   rfl
@@ -42,7 +42,7 @@ def restrictMorphism {K : Type*} [Group K] (κ : K →* WithConv (A →ₐ[ℂ] 
 /-- On a separating family of compact points, compact and Lie equivariance
 give a morphism of algebraic joint modules, with the same linear map. -/
 def ofCompactIntertwiner {K : Type*} [Group K] (κ : K →* WithConv (A →ₐ[ℂ] ℂ))
-    (hκ : SeparatingPointFamily (fun k ↦ (κ k).ofConv)) {X Y : GKModule.{u} P}
+    (hκ : SeparatingPointFamily (fun k ↦ (κ k).ofConv)) {X Y : Representations.{u} P}
     (f : IntertwiningMap ((pointRepresentation X.coaction).comp κ)
       ((pointRepresentation Y.coaction).comp κ))
     (hf : ∀ z v, f (X.action z v) = Y.action z (f v)) : X ⟶ Y :=
@@ -51,7 +51,7 @@ def ofCompactIntertwiner {K : Type*} [Group K] (κ : K →* WithConv (A →ₐ[�
 
 @[simp] theorem restrictMorphism_ofCompactIntertwiner {K : Type*} [Group K]
     (κ : K →* WithConv (A →ₐ[ℂ] ℂ)) (hκ : SeparatingPointFamily (fun k ↦ (κ k).ofConv))
-    {X Y : GKModule.{u} P}
+    {X Y : Representations.{u} P}
     (f : IntertwiningMap ((pointRepresentation X.coaction).comp κ)
       ((pointRepresentation Y.coaction).comp κ))
     (hf : ∀ z v, f (X.action z v) = Y.action z (f v)) :
@@ -63,7 +63,7 @@ def ofCompactIntertwiner {K : Type*} [Group K] (κ : K →* WithConv (A →ₐ[�
 compact type. Its action is postcomposition with the given morphism. -/
 def compactMultiplicityMap {K F : Type*} [Group K] [AddCommGroup F] [Module ℂ F]
     (κ : K →* WithConv (A →ₐ[ℂ] ℂ)) (τ : Representation ℂ K F)
-    {X Y : GKModule.{u} P} (f : X ⟶ Y) :
+    {X Y : Representations.{u} P} (f : X ⟶ Y) :
     τ.IntertwiningMap ((pointRepresentation X.coaction).comp κ) →ₗ[ℂ]
       τ.IntertwiningMap ((pointRepresentation Y.coaction).comp κ) :=
   IntertwiningMap.llcomp τ _ _ (restrictMorphism κ f)
@@ -71,7 +71,7 @@ def compactMultiplicityMap {K F : Type*} [Group K] [AddCommGroup F] [Module ℂ 
 @[simp] theorem compactMultiplicityMap_comp
     {K F : Type*} [Group K] [AddCommGroup F] [Module ℂ F]
     (κ : K →* WithConv (A →ₐ[ℂ] ℂ)) (τ : Representation ℂ K F)
-    {X Y Z : GKModule.{u} P} (f : X ⟶ Y) (h : Y ⟶ Z) :
+    {X Y Z : Representations.{u} P} (f : X ⟶ Y) (h : Y ⟶ Z) :
     compactMultiplicityMap κ τ (f ≫ h) =
       (compactMultiplicityMap κ τ h).comp (compactMultiplicityMap κ τ f) := by
   apply LinearMap.ext
@@ -82,20 +82,20 @@ def compactMultiplicityMap {K F : Type*} [Group K] [AddCommGroup F] [Module ℂ 
   rfl
 
 /-- The image of a morphism with the inherited Lie action and compact coaction. -/
-abbrev intertwinerImage {X Y : GKModule.{u} P} (f : X ⟶ Y) : GKModule.{u} P :=
-  (stableImage (morphism_intertwines f)).asGKModule
+abbrev intertwinerImage {X Y : Representations.{u} P} (f : X ⟶ Y) : Representations.{u} P :=
+  (stableImage (morphism_intertwines f)).asGK
 
 /-- The long operator as a surjective morphism onto its algebraic image. -/
-def intertwinerToImage {X Y : GKModule.{u} P} (f : X ⟶ Y) : X ⟶ intertwinerImage f := by
+def intertwinerToImage {X Y : Representations.{u} P} (f : X ⟶ Y) : X ⟶ intertwinerImage f := by
   let _ := X.coaction
   let _ := Y.coaction
   let I := stableImage (morphism_intertwines f)
-  let r : X.V →ₗ[ℂ] I.asGKModule.V := (linearMap f).codRestrict I.carrier.carrier
+  let r : X.V →ₗ[ℂ] I.asGK.V := (linearMap f).codRestrict I.carrier.carrier
     (fun v ↦ TauCeti.Comodule.Hom.mem_range.mpr ⟨v, rfl⟩)
   refine ofMap r (intertwines_of_injective_comp I.inclusion_intertwines Subtype.val_injective ?_)
   exact morphism_intertwines f
 
-theorem intertwinerToImage_surjective {X Y : GKModule.{u} P} (f : X ⟶ Y) :
+theorem intertwinerToImage_surjective {X Y : Representations.{u} P} (f : X ⟶ Y) :
     Function.Surjective (linearMap (intertwinerToImage f)) := by
   let _ := X.coaction
   let _ := Y.coaction
@@ -103,7 +103,7 @@ theorem intertwinerToImage_surjective {X Y : GKModule.{u} P} (f : X ⟶ Y) :
   obtain ⟨v, hv⟩ := TauCeti.Comodule.Hom.mem_range.mp y.property
   exact ⟨v, Subtype.ext hv⟩
 
-theorem ker_intertwinerToImage {X Y : GKModule.{u} P} (f : X ⟶ Y) :
+theorem ker_intertwinerToImage {X Y : Representations.{u} P} (f : X ⟶ Y) :
     (linearMap (intertwinerToImage f)).ker = (linearMap f).ker := by
   ext v
   simp only [LinearMap.mem_ker]
@@ -111,7 +111,7 @@ theorem ker_intertwinerToImage {X Y : GKModule.{u} P} (f : X ⟶ Y) :
 
 /-- Two surjective pair morphisms with the same kernel induce the
 unique identification of their targets commuting with the quotient maps. -/
-theorem exists_quotientIso_of_ker_eq {X Y Z : GKModule.{u} P}
+theorem exists_quotientIso_of_ker_eq {X Y Z : Representations.{u} P}
     (f : X ⟶ Y) (g : X ⟶ Z) (hf : Function.Surjective (linearMap f))
     (hg : Function.Surjective (linearMap g)) (hk : (linearMap f).ker = (linearMap g).ker) :
     ∃ e : Y ≅ Z, f ≫ e.hom = g := by
@@ -140,7 +140,7 @@ theorem exists_quotientIso_of_ker_eq {X Y Z : GKModule.{u} P}
 
 /-- An isomorphism before or after an operator preserves its image.
 Only surjectivity before and injectivity after are needed. -/
-theorem exists_intertwinerImageIso_of_factorization {X X' Y' Y : GKModule.{u} P}
+theorem exists_intertwinerImageIso_of_factorization {X X' Y' Y : Representations.{u} P}
     (p : X ⟶ X') (b : X' ⟶ Y') (i : Y' ⟶ Y)
     (hp : Function.Surjective (linearMap p)) (hi : Function.Injective (linearMap i)) :
     ∃ e : intertwinerImage (p ≫ b ≫ i) ≅ intertwinerImage b,
@@ -163,7 +163,7 @@ theorem exists_intertwinerImageIso_of_factorization {X X' Y' Y : GKModule.{u} P}
 restriction to the compact points. The comparison preserves the image
 vector in the original target. -/
 def intertwinerImageRestrictEquiv {K : Type*} [Group K]
-    (κ : K →* WithConv (A →ₐ[ℂ] ℂ)) {X Y : GKModule.{u} P} (f : X ⟶ Y) :
+    (κ : K →* WithConv (A →ₐ[ℂ] ℂ)) {X Y : Representations.{u} P} (f : X ⟶ Y) :
     (restrictMorphism κ f).range.toRepresentation.Equiv
       ((pointRepresentation (intertwinerImage f).coaction).comp κ) := by
   letI := X.coaction
@@ -174,12 +174,12 @@ def intertwinerImageRestrictEquiv {K : Type*} [Group K]
     (TauCeti.Comodule.Hom.range_toSubmodule (toComoduleHom (morphism_intertwines f))).symm
   let E := LinearEquiv.ofEq _ _ he
   refine Representation.Equiv.mk (ρ := a.range.toRepresentation)
-    (σ := (pointRepresentation W.asGKModule.coaction).comp κ) E
+    (σ := (pointRepresentation W.asGK.coaction).comp κ) E
     (fun k ↦ LinearMap.ext fun w ↦ ?_)
   apply Subtype.ext
   exact atPoint_natural (κ k).ofConv W.inclusion W.inclusion_intertwines.2.symm (E w)
 
-end GKModule
+end Representations
 
 /-- The regular values supplied by normalized Knapp–Stein theory, II,
 Lemma 8.3 and Theorem 8.4. The modules `S z i` are the normalized ordinary
@@ -187,7 +187,7 @@ induced joint modules at parameter `z` for parabolics with a common Levi
 (or their specified Weyl identifications). The composition law is the
 regular specialization of the meromorphic identity. At reducibility
 parameters the datum may contain a long operator without its inverse. -/
-structure AlgebraicKnappSteinFamily {Λ ι : Type*} (S : Λ → ι → GKModule.{u} P) where
+structure AlgebraicKnappSteinFamily {Λ ι : Type*} (S : Λ → ι → Representations.{u} P) where
   regular : Λ → ι → ι → Prop
   operator : ∀ z i j, regular z i j → (S z i ⟶ S z j)
   diagonal : ∀ z i, regular z i i
@@ -197,7 +197,7 @@ structure AlgebraicKnappSteinFamily {Λ ι : Type*} (S : Λ → ι → GKModule.
 
 namespace AlgebraicKnappSteinFamily
 
-variable {Λ ι : Type*} {S : Λ → ι → GKModule.{u} P}
+variable {Λ ι : Type*} {S : Λ → ι → Representations.{u} P}
 
 /-- The compact specialization of rank-one restriction and composition
 in Knapp--Stein II, Proposition 7.5 and Theorem 8.4. For associated flags,
@@ -221,8 +221,8 @@ def CompactInvariantOfCrossedParameters {I W : Type*} [AddCommGroup W] [Module �
       (j₂ : TauCeti.Comodule.Hom ℂ A (S v b).V (S v' b).V),
       (∀ x, ev v' a (j₁ x) = ev v a x) →
       (∀ x, ev v' b (j₂ x) = ev v b x) →
-      ∀ x, GKModule.linearMap (F.operator v' a b h') (j₁ x) =
-        j₂ (GKModule.linearMap (F.operator v a b h) x)
+      ∀ x, Representations.linearMap (F.operator v' a b h') (j₁ x) =
+        j₂ (Representations.linearMap (F.operator v a b h) x)
 
 /-- When regularity is inherited by composition, regular values on
 adjacent parabolics suffice for all forward pairs of a finite sequence. -/
@@ -271,7 +271,7 @@ theorem factor_through_sorted (F : AlgebraicKnappSteinFamily S) (z : Λ) (i p q 
 
 /-- Naturality with the projections onto a fixed inducing summand
 restricts the normalized cocycle to that summand. -/
-def selectedSummand (F : AlgebraicKnappSteinFamily S) (U : Λ → ι → GKModule.{u} P)
+def selectedSummand (F : AlgebraicKnappSteinFamily S) (U : Λ → ι → Representations.{u} P)
     (inc : ∀ z i, U z i ⟶ S z i) (pr : ∀ z i, S z i ⟶ U z i)
     (hs : ∀ z i, inc z i ≫ pr z i = 𝟙 (U z i))
     (hn : ∀ z i j (h : F.regular z i j),
@@ -296,7 +296,7 @@ def selectedSummand (F : AlgebraicKnappSteinFamily S) (U : Λ → ι → GKModul
 /-- On the chosen summand, the specialized operator is a restriction
 of the original algebraic morphism. -/
 theorem selectedSummand_operator_inclusion (F : AlgebraicKnappSteinFamily S)
-    (U : Λ → ι → GKModule.{u} P)
+    (U : Λ → ι → Representations.{u} P)
     (inc : ∀ z i, U z i ⟶ S z i) (pr : ∀ z i, S z i ⟶ U z i)
     (hs : ∀ z i, inc z i ≫ pr z i = 𝟙 (U z i))
     (hn : ∀ z i j (h : F.regular z i j),
@@ -312,8 +312,8 @@ theorem selectedSummand_operator_inclusion (F : AlgebraicKnappSteinFamily S)
 /-- The Langlands image input compares the image of the regular long
 operator with an independently specified irreducible quotient. -/
 abbrev HasLanglandsImage (F : AlgebraicKnappSteinFamily S) (z : Λ) (i j : ι)
-    (hij : F.regular z i j) (J : GKModule.{u} P) : Prop :=
-  Nonempty (GKModule.intertwinerImage (F.operator z i j hij) ≅ J)
+    (hij : F.regular z i j) (J : Representations.{u} P) : Prop :=
+  Nonempty (Representations.intertwinerImage (F.operator z i j hij) ≅ J)
 
 end AlgebraicKnappSteinFamily
 

@@ -25,9 +25,9 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P}
   (C : BottomLayerCartan D Q)
-  (Y : GKModule.{u} (Q.compactLieAtLeviGroup C.ambientPoints))
+  (Y : Representations.{u} (Q.compactLieAtLeviGroup C.ambientPoints))
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "K" => P.k

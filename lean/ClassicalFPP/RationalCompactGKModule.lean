@@ -35,6 +35,37 @@ theorem lieAction_conjugate_atPoint {B V : Type*} [CommRing B] [HopfAlgebra ℂ 
   rw [← atPoint_convMul c p⁻¹ p, inv_mul_cancel, atPoint_convOne] at he
   exact he
 
+universe w
+
+/-- Differentiation along an equivariant inverse of the compact Lie inclusion. -/
+def ofTangentEquiv {B g : Type*} {V : Type w} [CommRing B] [HopfAlgebra ℂ B]
+    [LieRing g] [LieAlgebra ℂ g] [AddCommGroup V] [Module ℂ V]
+    (P : GKCoordinates B g) [P.Presentation] (hB : AlgebraicPointsSeparate B)
+    (e : g ≃ₗ⁅ℂ⁆ AlgebraicGroupLieAlgebra ℂ B)
+    (hd : ∀ D, e (P.inclusion D) = D)
+    (he : ∀ (p : WithConv (B →ₐ[ℂ] ℂ)) (Y : g),
+      e (atPoint p.ofConv P.adjoint Y) = conjugateTangent p (e Y))
+    (c : TauCeti.Comodule ℂ B V) : Representations.{w} P := by
+  letI := c
+  let a := (lieAction V).comp e.toLieHom
+  refine Representations.ofCoaction (ModuleCat.of ℂ V) a c ?_ ?_
+  · intro D
+    exact congrArg (lieAction V) (hd D)
+  · letI := P.adjoint
+    letI := tensor ℂ B g V
+    refine ⟨⟨TensorProduct.lift a.toLinearMap, ?_⟩, rfl⟩
+    apply colinear_of_algebraicPoints hB
+    intro p w
+    induction w using TensorProduct.induction_on with
+    | zero => simp only [map_zero]
+    | add w z hw hz => simp only [map_add, hw, hz]
+    | tmul Y v =>
+      rw [atPoint_tensor]
+      change lieAction V (e (atPoint p P.adjoint Y)) (atPoint p c v) =
+        atPoint p c (lieAction V (e Y) v)
+      rw [he (toConv p) Y]
+      exact lieAction_conjugate_atPoint c (toConv p) (e Y) v
+
 end ClassicalFPP.RationalComodule
 
 namespace ClassicalFPP.CartanPair
@@ -79,7 +110,7 @@ adjoint point action with tangent conjugation. -/
 theorem compactTangentEquiv_atPoint (p : WithConv (A →ₐ[ℂ] ℂ)) (Y : P.k) :
     P.compactTangentEquiv (atPoint p.ofConv (P.compactLiePair hA).adjoint Y) =
       conjugateTangent p (P.compactTangentEquiv Y) := by
-  have h := PairCoordinates.subpair_inclusion_conjugateTangent
+  have h := GKCoordinates.subpair_inclusion_conjugateTangent
     (P := P.pairCoordinates) (Q := P.compactLiePair hA)
     P.k.incl Subtype.val_injective (P.compactLiePair_inclusion hA)
     (P.compactLiePair_adjoint hA)
@@ -96,37 +127,28 @@ def compactRationalAction : P.k →ₗ⁅ℂ⁆ Module.End ℂ V :=
   letI := c
   (lieAction V).comp P.compactTangentEquiv.toLieHom
 
+variable [P.pairCoordinates.Presentation]
+
 /-- The original rational representation, regarded as a module for its
 full compact algebraic pair on the identical vector space. -/
-def compactRationalModule : GKModule.{v} (P.compactLiePair hA) := by
-  letI := c
-  let a := P.compactRationalAction c
-  refine ⟨ModuleCat.of ℂ V, a, c, (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩⟩
-  · intro D
-    exact congrArg (lieAction V) (P.compactTangentEquiv_pairInclusion hA D)
-  · letI := (P.compactLiePair hA).adjoint
-    letI := tensor ℂ (A) P.k V
-    refine ⟨⟨TensorProduct.lift a.toLinearMap, ?_⟩, rfl⟩
-    apply colinear_of_algebraicPoints hA
-    intro p w
-    induction w using TensorProduct.induction_on with
-    | zero => simp only [map_zero]
-    | add w z hw hz => simp only [map_add, hw, hz]
-    | tmul Y v =>
-      rw [atPoint_tensor]
-      change lieAction V (P.compactTangentEquiv
-          (atPoint p (P.compactLiePair hA).adjoint Y)) (atPoint p c v) =
-        atPoint p c (lieAction V (P.compactTangentEquiv Y) v)
-      rw [P.compactTangentEquiv_atPoint hA (toConv p) Y]
-      exact lieAction_conjugate_atPoint c (toConv p) (P.compactTangentEquiv Y) v
+def compactRationalModule : Representations.{v} (P.compactLiePair hA) :=
+  ofTangentEquiv (P.compactLiePair hA) hA P.compactTangentEquiv
+    (P.compactTangentEquiv_pairInclusion hA) (P.compactTangentEquiv_atPoint hA) c
+
+@[simp] theorem compactRationalModule_coaction :
+    (P.compactRationalModule hA c).coaction = c :=
+  (inferInstance : (P.compactLiePair hA).Presentation).action_injective
+    (Representations.action_coaction (P.compactRationalModule hA c))
 
 /-- The canonical compact joint module attached to an original compact type. -/
-abbrev compactTypeGKModule (τ : CompactType A₀) : GKModule.{0} (P.compactLiePair hA) :=
+abbrev compactTypeGKModule (τ : CompactType A₀) : Representations.{0} (P.compactLiePair hA) :=
   P.compactRationalModule hA τ.action
 
 theorem compactTypeGKModule_irreducible (τ : CompactType A₀) :
-    (P.compactTypeGKModule hA τ).IsIrreducible :=
-  ⟨τ.simple.1, fun S _ ↦ τ.simple.2 S⟩
+    (P.compactTypeGKModule hA τ).IsIrreducible := by
+  unfold Representations.IsIrreducible compactTypeGKModule
+  rw [compactRationalModule_coaction]
+  exact ⟨τ.simple.1, fun S _ ↦ τ.simple.2 S⟩
 
 /-- The original highest-weight definition is exactly the highest-vector
 condition in the canonical compact joint module. -/

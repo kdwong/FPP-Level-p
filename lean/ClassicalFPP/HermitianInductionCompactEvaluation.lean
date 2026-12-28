@@ -3,7 +3,7 @@ import ClassicalFPP.CompletedRestrictionDualIso
 noncomputable section
 
 open CategoryTheory Opposite WithConv
-open ClassicalFPP.CompactHecke ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.CompactHecke ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped ComplexConjugate
 
 namespace ClassicalFPP.PairHecke
@@ -18,7 +18,7 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (γP : PairConjugation P) (hC : AlgebraicPointsSeparate C)
@@ -41,7 +41,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- An equivariant compact Hom evaluates the actual Hermitian induction
 comparison on every compact Hecke generator, without a projection threshold. -/
 theorem hermitianInductionComparison_compactHomEvaluation
-    (T : GKModule.{u} P) (X : GKModule.{u} Q)
+    (T : Representations.{u} P) (X : Representations.{u} Q)
     (f : T ⟶ (HP).obj (op ((I).obj X)))
     (u₀ : T.V) (x : X.V) (a₀ : CompactHecke.algebra D) :
     let u' := (ConjugateSpace.of T.V).symm
@@ -105,7 +105,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The Hermitian comparison is characterized on a compact generator by
 evaluation of the dualizing functional on that generator. The inverse
 compact cut acts on the conjugate of the rational Hermitian dual. -/
-theorem hermitianInductionComparison_compactEvaluation (X : GKModule.{u} Q)
+theorem hermitianInductionComparison_compactEvaluation (X : Representations.{u} Q)
     (ξ : ((HP).obj (op ((I).obj X))).V) (x : X.V) (s : Finset ι) :
     let Y := (HP).obj (op ((I).obj X))
     let ξ' := (ConjugateSpace.of Y.V).symm
@@ -119,7 +119,7 @@ theorem hermitianInductionComparison_compactEvaluation (X : GKModule.{u} Q)
   have h := hermitianInductionComparison_compactHomEvaluation
     D hD hDfin S hS hSfin r hP hQ γP hC γQ hB hLie hCoord
     Y X (𝟙 Y) ξ x (CompactHecke.localUnit D hD s)
-  simp only [Category.id_comp, GKModule.linearMap_id] at h
+  simp only [Category.id_comp, Representations.linearMap_id] at h
   convert h using 1 <;> rfl
 
 set_option maxHeartbeats 700000 in
@@ -128,7 +128,7 @@ set_option backward.isDefEq.respectTransparency false in
 Hermitian comparison evaluates on the original vector and the corresponding
 compact inducing generator. -/
 theorem hermitianInductionComparison_compactEvaluation_of_fixedCut
-    (X : GKModule.{u} Q) (ξ : ((HP).obj (op ((I).obj X))).V) (x : X.V) (s : Finset ι)
+    (X : Representations.{u} Q) (ξ : ((HP).obj (op ((I).obj X))).V) (x : X.V) (s : Finset ι)
     (hξ : let Y := (HP).obj (op ((I).obj X))
       inverseCut D hD (conjugateModule Y γP hC).coaction s (ConjugateSpace.of Y.V ξ) =
         ConjugateSpace.of Y.V ξ) :

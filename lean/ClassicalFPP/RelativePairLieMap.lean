@@ -13,7 +13,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.LieCochain
@@ -22,7 +22,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 set_option allowUnsafeReducibility true in
 attribute [local reducible] RationalInduction.pairModule relativeExteriorGKModule
-  GKModule.restrictLieFunctor GKModule.inflate relativePairTrivial
+  Representations.restrictLieFunctor Representations.inflate relativePairTrivial
 
 local instance pairLieMapChainsAddGroup {W V : Type*}
     [AddCommGroup W] [Module ℂ W] [AddCommGroup V] [Module ℂ V] (n : ℕ) :
@@ -33,16 +33,16 @@ universe u
 variable {B g g' : Type u} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
   [LieRing g'] [LieAlgebra ℂ g'] [FiniteDimensional ℂ g']
-  (P : PairCoordinates B g) (P' : PairCoordinates B g')
+  (P : GKCoordinates B g) [P.Presentation] (P' : GKCoordinates B g') [P'.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hP' : EnvelopingCoaction.PreservesBracket P'.adjoint)
-  (H : LieSubalgebra ℂ g) (L : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (L : GKCoordinates B H) [L.Presentation]
   (hi : (H.incl.toLinearMap.rTensor B).comp L.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hinc : H.incl.comp L.inclusion = P.inclusion)
   (hder : letI := P.adjoint
     ∀ (d : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B d) x = ⁅P.inclusion d, x⁆)
-  (H' : LieSubalgebra ℂ g') (L' : PairCoordinates B H')
+  (H' : LieSubalgebra ℂ g') (L' : GKCoordinates B H') [L'.Presentation]
   (hi' : (H'.incl.toLinearMap.rTensor B).comp L'.adjoint.coact = P'.adjoint.coact.comp H'.incl.toLinearMap)
   (hinc' : H'.incl.comp L'.inclusion = P'.inclusion)
   (hder' : letI := P'.adjoint
@@ -101,11 +101,12 @@ theorem relativeInducedLieMap_colinear (n : ℕ) :
   apply colinear_of_algebraicPoints hB
   intro p v
   obtain ⟨z, rfl⟩ := (E n).surjective v
-  have hs := atPoint_natural p (E n).toLinearMap
-    (relativeEnvelopingInducedEquiv_colinear H P L hP hi hB hinc hder n) z
-  have ht := atPoint_natural p (E' n).toLinearMap
-    (relativeEnvelopingInducedEquiv_colinear H' P' L' hP' hi' hB hinc' hder' n)
-    (relativeEnvelopingLieMap j H H' hjH n z)
+  have es := relativeEnvelopingInducedEquiv_colinear H P L hP hi hB hinc hder n
+  have et := relativeEnvelopingInducedEquiv_colinear H' P' L' hP' hi' hB hinc' hder' n
+  erw [← relativeInducedPair_coaction H P L hP hi hB hinc hder n] at es
+  erw [← relativeInducedPair_coaction H' P' L' hP' hi' hB hinc' hder' n] at et
+  have hs := atPoint_natural p (E n).toLinearMap es z
+  have ht := atPoint_natural p (E' n).toLinearMap et (relativeEnvelopingLieMap j H H' hjH n z)
   have hraw := atPoint_natural p (relativeEnvelopingLieMap j H H' hjH n) hr z
   change F n (atPoint p (X n).coaction (E n z)) =
     atPoint p (X' n).coaction (F n (E n z))
@@ -126,12 +127,12 @@ def relativePairLieMap (n : ℕ) : X n ⟶ (Res).obj (X' n) :=
   ofMap (F n) (by
     refine ⟨?_, ?_⟩
     · intro x v
-      change F n (UniversalEnvelopingAlgebra.ι ℂ x • v) =
-        UniversalEnvelopingAlgebra.ι ℂ (j x) • F n v
-      simpa only [TauCeti.UniversalEnvelopingAlgebra.map_ι] using
-        relativeInducedLieMap_smul j H H' hjH n (UniversalEnvelopingAlgebra.ι ℂ x) v
-    · exact (relativeInducedLieMap_colinear P P' hP hP' H L hi hinc hder
-        H' L' hi' hinc' hder' hB j hjco hjH n).symm)
+      have h := relativeInducedLieMap_smul j H H' hjH n (UniversalEnvelopingAlgebra.ι ℂ x) v
+      rw [TauCeti.UniversalEnvelopingAlgebra.map_ι] at h
+      exact h
+    · rw [restrictLieFunctor_coact]
+      exact (relativeInducedLieMap_colinear P P' hP hP' H L hi hinc hder
+          H' L' hi' hinc' hder' hB j hjco hjH n).symm)
 
 local notation "φ" => relativePairLieMap P P' hP hP' H L hi hinc hder
   H' L' hi' hinc' hder' hB j hjinc hjco hjH
@@ -177,7 +178,7 @@ theorem relativePairLieMap_augmentation (v : (X 0).V) :
 
 section Coefficients
 
-variable (Z : GKModule.{u} P) (Y : GKModule.{u} P') (a : Z ⟶ (restrictLieFunctor j hjinc hjco).obj Y)
+variable (Z : Representations.{u} P) (Y : Representations.{u} P') (a : Z ⟶ (restrictLieFunctor j hjinc hjco).obj Y)
 
 local notation "σ" => ComplexShape.down ℕ
 local notation "Φ" => relativePairLieComplexMap P P' hP hP' H L hi hinc hder
@@ -203,7 +204,7 @@ theorem relativePairLieCoefficientComplexMap_tmul (n : ℕ) (k : ((K).X n).V) (z
     linearMap ((Ψ).f n) (k ⊗ₜ[ℂ] z) = linearMap (φ n) k ⊗ₜ[ℂ] linearMap a z := by
   let e := (restrictLieTensorIso j hjinc hjco hB Y).app ((K').X n)
   have he (v : ((K').X n).V ⊗[ℂ] Y.V) : linearMap e.inv v = v := by
-    have hv := congrArg (fun f ↦ linearMap f v) e.hom_inv_id
+    have hv := LinearMap.congr_fun (congrArg (fun f ↦ linearMap f) e.hom_inv_id) v
     change linearMap e.inv v = v at hv
     exact hv
   change linearMap e.inv (linearMap (φ n) k ⊗ₜ[ℂ] linearMap a z) = _

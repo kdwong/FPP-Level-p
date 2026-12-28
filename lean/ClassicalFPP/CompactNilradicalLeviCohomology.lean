@@ -22,7 +22,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "K" => P.k
@@ -54,20 +54,33 @@ def compactLeviTangentLieEquiv : H ≃ₗ⁅ℂ⁆ L where
 local notation "e" => Q.compactLeviTangentLieEquiv hC
 
 /-- Restriction of a compact Lie algebra module to the compact Levi pair. -/
-abbrev compactNilradicalLeviRestriction (Y : GKModule.{u} M) : GKModule.{u} LPair :=
-  (GKModule.restrictLieFunctor (H).incl (Q.compactLeviTangentPair_inclusion hC hB)
+abbrev compactNilradicalLeviRestriction (Y : Representations.{u} M) : Representations.{u} LPair :=
+  (Representations.restrictLieFunctor (H).incl (Q.compactLeviTangentPair_inclusion hC hB)
     (Q.compactLeviTangentPair_adjoint hC hB)).obj Y
 
+theorem compactNilradicalLeviRestriction_coaction (Y : Representations.{u} M) :
+    (Q.compactNilradicalLeviRestriction hC hB Y).coaction = Y.coaction :=
+  Representations.inflate_coaction (H).incl (Q.compactLeviTangentPair_inclusion hC hB)
+    (Q.compactLeviTangentPair_adjoint hC hB) Y
+
 private abbrev compactAdjoint :=
-  GKModule.adjointModule M (Q.compactLieAtLeviGroup_preservesBracket hC)
+  Representations.adjointModule M (Q.compactLieAtLeviGroup_preservesBracket hC)
     (Q.compactLieAtLeviGroup_adjoint_differential hC)
+
+local notation "Adj" => Q.compactNilradicalLeviRestriction hC hB (compactAdjoint Q hC)
+
+private theorem restrictedAdjoint_coaction : (Adj).coaction = (M).adjoint :=
+  (Q.compactNilradicalLeviRestriction_coaction hC hB (compactAdjoint Q hC)).trans
+    (Representations.adjointModule_coaction M (Q.compactLieAtLeviGroup_preservesBracket hC)
+      (Q.compactLieAtLeviGroup_adjoint_differential hC))
 
 set_option maxHeartbeats 900000 in
 private def compactNilradicalStable :
     (Q.compactNilradicalLeviRestriction hC hB (compactAdjoint Q hC)).StableSubmodule := by
-  let _ := (M).adjoint
-  refine ⟨subcomoduleOfAlgebraicPoints hB (M).adjoint (N).toSubmodule ?_, ?_⟩
+  let _ := (Adj).coaction
+  refine ⟨subcomoduleOfAlgebraicPoints hB (Adj).coaction (N).toSubmodule ?_, ?_⟩
   · intro p x hx
+    rw [Q.restrictedAdjoint_coaction hC hB]
     let y : N := ⟨x, hx⟩
     have hy := atPoint_natural p (i).toLinearMap
       (Q.compactPositiveRadicalCoaction_inclusion hC hB) y
@@ -80,8 +93,8 @@ private def compactNilradicalStable :
     exact (Q.compactLeviAdjointOnNilradical (e x) ⟨y, hy⟩).property
 
 /-- The compact nilradical with the adjoint action of the compact Levi pair. -/
-abbrev compactNilradicalLeviModule : GKModule.{u} LPair :=
-  (Q.compactNilradicalStable hC hB).asGKModule
+abbrev compactNilradicalLeviModule : Representations.{u} LPair :=
+  (Q.compactNilradicalStable hC hB).asGK
 
 local notation "W" => Q.compactNilradicalLeviModule hC hB
 
@@ -91,12 +104,20 @@ theorem compactNilradicalLeviModule_action (x : H) (y : N) :
   rfl
 
 theorem compactNilradicalLeviModule_coaction : (W).coaction = cN := by
-  congr
+  have h := (Q.compactNilradicalStable hC hB).inclusion_intertwines.2
+  change (Adj).coaction.coact.comp (i).toLinearMap =
+    (i).toLinearMap.rTensor B ∘ₗ (W).coaction.coact at h
+  rw [Q.restrictedAdjoint_coaction hC hB] at h
+  have hinj : Function.Injective ((i).toLinearMap.rTensor B) :=
+    Module.Flat.rTensor_preserves_injective_linearMap (i).toLinearMap Subtype.val_injective
+  apply TauCeti.Comodule.ext
+  exact LinearMap.ext fun v ↦ hinj ((LinearMap.congr_fun h v).symm.trans
+    (LinearMap.congr_fun (Q.compactPositiveRadicalCoaction_inclusion hC hB) v).symm)
 
 private local instance radicalFinite : FiniteDimensional ℂ (W).V :=
   inferInstanceAs (FiniteDimensional ℂ N)
 
-variable (Y : GKModule.{u} (Q.compactLieAtLeviGroup hC))
+variable (Y : Representations.{u} (Q.compactLieAtLeviGroup hC))
 
 local notation "Res" => Q.compactNilradicalLeviRestriction hC hB
 local notation "ρ" => (Y.action.comp (i)).toLinearMap
@@ -153,7 +174,7 @@ private theorem compactNilradicalBracket_atPoint (p : B →ₐ[ℂ] ℂ) (y z : 
 set_option maxHeartbeats 1200000 in
 /-- The compact nilradical Chevalley--Eilenberg complex with its rational
 compact Levi action. -/
-def compactNilradicalComplexAtLevi : GKModule.Cochain.{u} LPair :=
+def compactNilradicalComplexAtLevi : Representations.Cochain.{u} LPair :=
   cochainPairComplex (P := LPair) hB W (Res Y) ρ b (fun (y z : N) ↦ (lie_skew z y).symm)
     (fun (y z : N) v ↦ by
       change Y.action (i y) (Y.action (i z) v) =
@@ -162,7 +183,8 @@ def compactNilradicalComplexAtLevi : GKModule.Cochain.{u} LPair :=
       exact Q.compact_coefficient_bracket hC Y (i y) (i z) v)
     (fun (y z t : N) ↦ leibniz_lie y z t)
     (Q.compactNilradicalCoefficient_action hC hB Y) (Q.compactNilradicalBracket_action hC hB)
-    (Q.compactNilradicalCoefficient_atPoint hC hB Y) (Q.compactNilradicalBracket_atPoint hC hB)
+    (by rw [Q.compactNilradicalLeviRestriction_coaction hC hB Y]; exact Q.compactNilradicalCoefficient_atPoint hC hB Y)
+    (Q.compactNilradicalBracket_atPoint hC hB)
 
 local notation "J" => Q.compactNilradicalComplexAtLevi hC hB Y
 

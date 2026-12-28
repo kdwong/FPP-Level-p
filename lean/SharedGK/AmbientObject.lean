@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.HCTheorem
 
 /-! Evaluation of an object of the Harish-Chandra category on its original space. -/
@@ -27,11 +28,9 @@ theorem ambientJoint_hc (Y : HC.{0} H) : IsHarishChandraModule (R).pair
     (ambientJoint C Y).compactAction (ambientJoint C Y).lieAction :=
   Y.obj.isHC_iff.mp Y.property
 
-/-- The rational coaction of the given object on the original module. -/
-abbrev ambientAction (Y : HC.{0} H) : HarishChandraAction P Y.obj.V :=
-  HarishChandraAction.fromJoint (P := P) R (ambientJoint C Y) (ambientJoint_hc C Y)
-
 abbrev PresentationDatum (Y : HC.{0} H) (μ a : C.Weight) :=
-  CorrespondingLeviDatum C (ambientAction C Y) μ a
+  letI := ambientPresentation P C.ambient_isLinearlyReductive
+  letI := restrictedPresentation Q C.levi_isLinearlyReductive
+  CorrespondingLeviDatum C Y μ a
 
 end ClassicalFPP.ABPTV

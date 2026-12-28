@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import Mathlib.CategoryTheory.NatIso
 
 /-! The image of a morphism under two coherent comparison isomorphisms. -/

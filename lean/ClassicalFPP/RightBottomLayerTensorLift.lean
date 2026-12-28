@@ -3,7 +3,7 @@ import ClassicalFPP.CompactBottomLayerSignature
 noncomputable section
 
 open CategoryTheory Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
 
 set_option maxHeartbeats 400000
@@ -15,11 +15,23 @@ namespace ClassicalFPP.ProperThetaStableParabolic
 
 universe u
 
+/-- Postcomposition preserves the image of the evaluation map of a compact type. -/
+theorem homTensorEvaluation_mem_of_image {A g : Type*}
+    [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates A g} [P.Presentation]
+    (T : Representations.{u} P) {X Y : Representations.{u} P} (a : X ⟶ Y)
+    {z : (T ⟶ X) ⊗[ℂ] T.V} {x : X.V} (hz : homTensorEvaluation T X z = x) :
+    linearMap a x ∈ LinearMap.range (homTensorEvaluation T Y) := by
+  subst x
+  induction z using TensorProduct.induction_on with
+  | zero => rw [map_zero, map_zero]; exact Submodule.zero_mem _
+  | add z z' hz hz' => simpa only [map_add] using Submodule.add_mem _ hz hz'
+  | tmul g t => exact ⟨(g ≫ a) ⊗ₜ[ℂ] t, rfl⟩
+
 variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
@@ -29,12 +41,12 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
   (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-  (Z : GKModule.{u} Q.leviPair)
-  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
-  [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))]
+  (Z : Representations.{u} Q.leviPair)
+  (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  [EnoughProjectives (Representations.{u} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (Representations.{u} (Q.compactLieAtLeviGroup hC))]
 
-local notation "UM" => StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z)
+local notation "UM" => StableSubmodule.asGK (Q.oppositeInducedCompactSubmodule hC Z)
 local notation "BK" => PairHecke.bernsteinDerived D hD hDfin S hS hSfin
   (Q.compactLiePairRestriction hC) (P.compactLiePair_preservesBracket hC)
   (Q.compactLieAtLeviGroup_preservesBracket hC) Q.degree
@@ -86,15 +98,6 @@ theorem rightBottomLayerLeviTensorLift_range_le_isotypic (E₀ : BK ≅ RK) :
     LinearMap.range (rLift E₀) ≤ LinearMap.range (homTensorEvaluation T ((ResK).obj X)) := by
   let g : ((BK).obj (UM)) ⟶ (ResK).obj X := E₀.hom.app (UM) ≫ bottom
   let F := homTensorEvaluation T ((BK).obj (UM))
-  let G := homTensorEvaluation T ((ResK).obj X)
-  have hg (t : ((T ⟶ (BK).obj (UM)) ⊗[ℂ] T.V)) : linearMap g (F t) ∈ LinearMap.range G := by
-    induction t using TensorProduct.induction_on with
-    | zero => simp only [map_zero]; exact Submodule.zero_mem _
-    | add x y hx hy =>
-      simpa only [map_add] using Submodule.add_mem (LinearMap.range G) hx hy
-    | tmul f v =>
-      exact ⟨(f ≫ g) ⊗ₜ[ℂ] v, by
-        simp only [F, G, homTensorEvaluation_tmul, linearMap_comp, LinearMap.comp_apply]⟩
   rintro _ ⟨x, rfl⟩
   have hx : (lift) x ∈ LinearMap.range F := by
     have h := Q.compactBottomLayerLeviTensorEvaluation_range D hD hDfin S hS hSfin
@@ -105,7 +108,6 @@ theorem rightBottomLayerLeviTensorLift_range_le_isotypic (E₀ : BK ≅ RK) :
         (Q.compactBottomLayerQuotientSection hC hB T hreal bT hpos) x, rfl⟩
     exact (congrArg (fun S : Submodule ℂ ((BK).obj (UM)).V ↦ (lift) x ∈ S) h).mp hx
   obtain ⟨y, hy⟩ := hx
-  have h : linearMap g (F y) = (rLift E₀) x := congrArg (linearMap g) hy
-  exact h ▸ hg y
+  exact homTensorEvaluation_mem_of_image T g hy
 
 end ClassicalFPP.ProperThetaStableParabolic

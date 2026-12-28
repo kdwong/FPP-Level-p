@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.Hecke
 import SharedGK.HeckeRightAction
 import SharedGK.Resolutions

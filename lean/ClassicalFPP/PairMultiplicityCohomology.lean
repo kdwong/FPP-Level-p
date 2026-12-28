@@ -8,14 +8,14 @@ noncomputable section
 open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule.Cochain
+namespace ClassicalFPP.Representations.Cochain
 
 attribute [local instance] TauCeti.Comodule.tensor
 
 universe u v
 
 variable {B g : Type u} [CommRing B] [Bialgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (J : Cochain.{u} P)
+  {P : GKCoordinates B g} [P.Presentation] (J : Cochain.{u} P)
 
 local notation "Hom" => TauCeti.Comodule.Hom ℂ B
 
@@ -34,7 +34,7 @@ private theorem exists_exact_cycles_boundaries (n : ℕ) :
     letI := (J.term n).coaction
     letI := (J.term (n + 1)).coaction
     letI := (J.cohomology n).coaction
-    ∃ Z : GKModule.{u} P,
+    ∃ Z : Representations.{u} P,
       letI := Z.coaction
       ∃ (i : Hom Z.V (J.term n).V) (b : Hom (J.term (n - 1)).V Z.V)
         (p : Hom Z.V (J.cohomology n).V),
@@ -142,4 +142,4 @@ theorem nonempty_tensorMultiplicityCohomologyEquiv (hred : IsLinearlyReductive.{
   exact RationalComodule.nonempty_tensorMultiplicityCohomologyEquiv hred i
     (toComoduleHom (J.intertwines n)) b p hi hp hig hbp
 
-end ClassicalFPP.GKModule.Cochain
+end ClassicalFPP.Representations.Cochain

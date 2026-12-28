@@ -1,4 +1,4 @@
-import SharedGK.Admissibility
+import SharedGK.Basic
 import ClassicalFPP.RationalSemisimple
 import ClassicalFPP.RationalComoduleProduct
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraSubquotients

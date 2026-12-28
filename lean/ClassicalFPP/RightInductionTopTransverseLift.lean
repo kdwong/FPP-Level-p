@@ -1,3 +1,4 @@
+import ClassicalFPP.SelectedCompactTypeHom
 import ClassicalFPP.TopTransverseCochainNaturality
 import ClassicalFPP.NilradicalCohomologyExactSequence
 import ClassicalFPP.CompactTypeDescent
@@ -9,7 +10,7 @@ noncomputable section
 set_option quotPrecheck false
 
 open CategoryTheory LieAlgebra Langlands.RealCoveringGroups TauCeti.Comodule
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct
 
 namespace ClassicalFPP.BottomLayerCartan
@@ -19,15 +20,15 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P} (C : BottomLayerCartan D Q)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
 local notation "hC" => C.ambientPoints
 local notation "hB" => C.leviPoints
 local notation "K" => P.compactLiePair hC
 set_option hygiene false in
-local notation "M" => GKModule.{u} P.pairCoordinates
+local notation "M" => Representations.{u} P.pairCoordinates
 local notation "N" => P.k.comap Q.u.incl
 local notation "R" => Q.noncompactRadicalDegree
 local notation "L" => ⋀[ℂ]^R (Q.u ⧸ (N).toSubmodule)
@@ -37,7 +38,7 @@ local notation "ResL" => restrictCompactFunctor Q.compactPairRestriction
 local notation "F" => Q.nilradicalComplexAtLeviFunctor hB
 
 /-- The extension of a vector against a top transverse volume. -/
-abbrev topTransverseVector (X : GKModule.{u} Q.ambientPair)
+abbrev topTransverseVector (X : Representations.{u} Q.ambientPair)
     (φ : Module.Dual ℂ L) (x : X.V) :
     ((Q.nilradicalComplexAtLevi hB X).term (0 + R)).V :=
   Q.topTransverseCochainExtension hB X 0
@@ -46,7 +47,7 @@ abbrev topTransverseVector (X : GKModule.{u} Q.ambientPair)
 set_option maxHeartbeats 1000000 in
 set_option backward.isDefEq.respectTransparency false in
 theorem topTransverseVector_map
-    {X Y : GKModule.{u} Q.ambientPair} (f : X ⟶ Y)
+    {X Y : Representations.{u} Q.ambientPair} (f : X ⟶ Y)
     (φ : Module.Dual ℂ L) (x : X.V) :
     linearMap (((F).map f).f (0 + R)) (C.topTransverseVector X φ x) =
       C.topTransverseVector Y φ (linearMap f x) := by
@@ -65,7 +66,7 @@ theorem topTransverseVector_map
 
 set_option maxHeartbeats 1000000 in
 set_option backward.isDefEq.respectTransparency false in
-private theorem topTransverseVector_ne_zero (X : GKModule.{u} Q.ambientPair)
+private theorem topTransverseVector_ne_zero (X : Representations.{u} Q.ambientPair)
     (φ : Module.Dual ℂ L) (ℓ : L) (hφ : φ ℓ = 1) (x : X.V) (hx : x ≠ 0) :
     C.topTransverseVector X φ x ≠ 0 := by
   intro h
@@ -84,7 +85,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- A chosen compact morphism into the resolving cycles gives a vector
 closed in both directions after extension against the transverse volume. -/
 theorem topTransverseVector_resolving_lift
-    (X : CochainComplex M ℕ) (n : ℕ) (T : GKModule.{u} K)
+    (X : CochainComplex M ℕ) (n : ℕ) (T : Representations.{u} K)
     (b : T ⟶ (ResK).obj (X.cycles n)) (v : T.V)
     (hv : ∀ x : N, T.action (Q.compactRadicalCompactIncl x) v = 0) (φ : Module.Dual ℂ L) :
     let Y := (ResL).obj (X.cycles n)
@@ -117,7 +118,7 @@ theorem topTransverseVector_resolving_lift
   · rw [show z = linearMap (((F).map a).f (0 + R)) y from (C.topTransverseVector_map a φ x).symm]
     have hd : linearMap (((F).obj Y).d (0 + R) (0 + R + 1)) y = 0 := by
       change linearMap ((Q.nilradicalComplexAtLevi hB Y).toCategorical.d (0 + R) (0 + R + 1)) y = 0
-      rw [GKModule.Cochain.toCategorical_d]
+      rw [Representations.Cochain.toCategorical_d]
       exact hClosed
     have h := LinearMap.congr_fun
       (congrArg linearMap (((F).map a).comm (0 + R) (0 + R + 1))) y
@@ -141,11 +142,12 @@ theorem topTransverseVector_resolving_lift
       LinearMap.ext fun t ↦ smul_zero (φ t)
     exact (congrArg e hφ₀).trans e.map_zero
 
+set_option maxHeartbeats 700000 in
 /-- A prescribed compact vector in a cohomology quotient lifts to a
 cochain closed in both the resolving and nilradical directions.
 Its projection is the prescribed top transverse cocycle. -/
 theorem exists_topTransverse_cycle_in_both_directions
-    (X : CochainComplex M ℕ) (n : ℕ) (T : GKModule.{u} K)
+    (X : CochainComplex M ℕ) (n : ℕ) (T : Representations.{u} K)
     [FiniteDimensional ℂ T.V] (g : T ⟶ (ResK).obj (X.homology n))
     (v : T.V) (hv : linearMap g v ≠ 0)
     (hNv : ∀ x : N, T.action (Q.compactRadicalCompactIncl x) v = 0)
@@ -174,10 +176,10 @@ theorem exists_topTransverse_cycle_in_both_directions
   letI := (X.cycles n).coaction
   letI := (X.homology n).coaction
   let p₀ := toComoduleHom (morphism_intertwines p)
-  let g₀ := toComoduleHom (morphism_intertwines g)
+  let g₀ := P.compactRestrictionHomEquiv hC T (X.homology n) g
   obtain ⟨k, hk⟩ := postcompose_surjective C.ambient_isLinearlyReductive p₀
     (surjective_of_epi p) g₀
-  let kₚ := (fullCompactHomEquiv (P.compactLiePair_full hC) T ((ResK).obj (X.cycles n))).symm k
+  let kₚ := (P.compactRestrictionHomEquiv hC T (X.cycles n)).symm k
   let x : Y.V := k v
   let y := C.topTransverseVector Y φ x
   let z := C.topTransverseVector Y' φ (linearMap a x)

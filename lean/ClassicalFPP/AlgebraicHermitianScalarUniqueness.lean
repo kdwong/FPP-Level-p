@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import ClassicalFPP.AdmissibleSchur
 import ClassicalFPP.PairInvariantHermitianDual
 import ClassicalFPP.HermitianFormRestriction
@@ -7,7 +8,6 @@ import ClassicalFPP.FiniteCompactAverage
 import ClassicalFPP.RestrictedDualFiniteSupport
 import ClassicalFPP.CompactFiniteMultiplicityCuts
 import ClassicalFPP.CompactFiniteMultiplicityCuts
-import SharedGK.FiniteSources
 import ClassicalFPP.PairHeckeEquivariant
 
 noncomputable section
@@ -16,13 +16,13 @@ open CategoryTheory ClassicalFPP.RationalComodule
 open WithConv
 open scoped TensorProduct ComplexConjugate
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {B g ι : Type u} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [DecidableEq ι]
-  {P : PairCoordinates B g} (X : GKModule.{u} P)
+  {P : GKCoordinates B g} [P.Presentation] (X : Representations.{u} P)
   (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (D : ι → TauCeti.Subcoalgebra ℂ B)
@@ -87,15 +87,15 @@ theorem endomorphism_scalar_of_finiteMultiplicity
     have hz : z ∈ R.carrier := hR ▸ TauCeti.Subcomodule.mem_top z
     exact sub_eq_zero.mp hz
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations
 
-namespace ClassicalFPP.GKModule.InvariantHermitianForm
+namespace ClassicalFPP.Representations.InvariantHermitianForm
 
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
-  (X : GKModule.{u} P) (γ : PairConjugation P)
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation]
+  (X : Representations.{u} P) (γ : PairConjugation P)
   (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
@@ -130,15 +130,15 @@ theorem scalar_of_dualIso
   rw [hr, hz, Complex.ofReal_zero, zero_smul] at hforms
   exact hforms
 
-end ClassicalFPP.GKModule.InvariantHermitianForm
+end ClassicalFPP.Representations.InvariantHermitianForm
 
-namespace ClassicalFPP.GKModule.InvariantHermitianForm
+namespace ClassicalFPP.Representations.InvariantHermitianForm
 
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
-  (T : GKModule.{u} P)
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation]
+  (T : Representations.{u} P)
   (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
@@ -169,12 +169,15 @@ def dualIso_of_finiteMultiplicity
       (formToRestrictedHermitianDual_evaluation T γ hB hP H.toForm
         H.lieInvariant H.compactInvariant v x).symm.trans (hy x))
     rw [hv, map_zero]
+    rfl
   have hcut (s : Finset ι) : FiniteDimensional ℂ
       (LinearMap.range (CompactHecke.inverseCut D hD Y.coaction s)) :=
     CompactHecke.finite_range_inverseCut_of_finiteMultiplicity D hD hDfin
       Y.coaction hB i₀ h₀
-      (fun _ _ _ _ c ↦ finite_hom_conjugate_of_finiteMultiplicity
-        γ.coordinate hB T.coaction c hfin) s
+      (fun _ _ _ _ c ↦ by
+        dsimp only [Y]
+        rw [conjugateModule_coaction]
+        exact finite_hom_conjugate_of_finiteMultiplicity γ.coordinate hB T.coaction c hfin) s
   exact isoOfBijective f ⟨hi,
     PairHecke.surjective_restrictedDual_of_separating_finiteSupport
       D hD hDfin hP hB f hsep hcut⟩
@@ -200,7 +203,7 @@ theorem scalar_of_finiteMultiplicity
     simp [hz]
   exact scalar_of_dualIso T γ hB hP H G
     (dualIso_of_finiteMultiplicity T γ hB hP D hD hDfin i₀ h₀ H hH hfin) rfl
-    (fun f ↦ GKModule.endomorphism_scalar_of_finiteMultiplicity
+    (fun f ↦ Representations.endomorphism_scalar_of_finiteMultiplicity
       T hB hP D hD hDfin hT hfin f) hHne hG
 
 include hB hP in
@@ -223,64 +226,4 @@ theorem finite_scalar
     (finiteInvariantHermitianDualIso T γ hB hP H hH) rfl
     (fun f ↦ T.finite_endomorphism_scalar hT f) hHne hG
 
-end ClassicalFPP.GKModule.InvariantHermitianForm
-
-namespace ClassicalFPP.HarishChandraAction
-
-open GKModule
-
-universe u
-
-variable {A₀ g₀ V : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
-  [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
-  [LieAlgebra.IsSemisimple ℝ g₀] [AddCommGroup V] [Module ℂ V]
-  {P : CartanPair A₀ g₀} (X : HarishChandraAction P V)
-  (γ : PairConjugation P.pairCoordinates)
-  (hB : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
-  (hP : EnvelopingCoaction.PreservesBracket P.pairCoordinates.adjoint)
-
-/-- On an irreducible admissible Harish–Chandra module, the algebraic
-Hermitian-dual identification fixes the normalization of every invariant form. -/
-theorem pair_forms_scalar_of_dualIso
-    (hX : X.IsIrreducible)
-    (H G : X.toGKModule.InvariantHermitianForm γ)
-    (e : X.toGKModule ≅ restrictedHermitianDual X.toGKModule γ hB hP)
-    (he : e.hom = H.toDualMorphism hB hP)
-    (hH : H.toForm ≠ 0) (hG : G.toForm ≠ 0) :
-    ∃ r : ℝ, r ≠ 0 ∧ G.toForm = (r : ℂ) • H.toForm :=
-  GKModule.InvariantHermitianForm.scalar_of_dualIso X.toGKModule γ hB hP H G e he
-    (fun f ↦ X.endomorphism_scalar hX hB f) hH hG
-
-variable {ι : Type u} [DecidableEq ι]
-  (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
-  (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
-  (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
-
-include hB hP D hD hDfin i₀ h₀ in
-/-- Algebraic finite multiplicities and irreducibility imply one global real
-normalization for invariant pair forms on the Harish–Chandra module. -/
-theorem pair_forms_scalar_of_finiteMultiplicity
-    (hX : X.IsIrreducible) (H G : X.toGKModule.InvariantHermitianForm γ)
-    (hH : H.toForm.Nondegenerate) (hG : G.toForm ≠ 0) :
-    ∃ r : ℝ, r ≠ 0 ∧ G.toForm = (r : ℂ) • H.toForm := by
-  letI : Nontrivial V := hX.1
-  have hHne : H.toForm ≠ 0 := by
-    intro hz
-    obtain ⟨v, hv⟩ := exists_ne (0 : V)
-    apply hv
-    apply hH.1 v
-    intro w
-    simp [hz]
-  let ℓ := CompactHecke.localUnit D hD ({i₀} : Finset ι)
-  have hfin (U : Type u) [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
-      (c : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) U) :
-      letI := c; letI := X.compactAction
-      Module.Finite ℂ (TauCeti.Comodule.Hom ℂ (ℂ ⊗[ℝ] A₀) U V) :=
-    RationalComodule.finite_hom_finite_source X.compactAction
-      X.admissible U c
-  exact X.pair_forms_scalar_of_dualIso γ hB hP hX H G
-    (GKModule.InvariantHermitianForm.dualIso_of_finiteMultiplicity
-      X.toGKModule γ hB hP D hD hDfin i₀ h₀ H hH hfin) rfl hHne hG
-
-end ClassicalFPP.HarishChandraAction
+end ClassicalFPP.Representations.InvariantHermitianForm

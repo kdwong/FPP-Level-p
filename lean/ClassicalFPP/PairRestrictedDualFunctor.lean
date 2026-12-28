@@ -5,18 +5,22 @@ noncomputable section
 
 open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (hB : AlgebraicPointsSeparate B) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  {P : GKCoordinates B g} [R : P.Presentation] (hB : AlgebraicPointsSeparate B) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "D" => fun X ↦ restrictedDualModule X hB hP
-local notation "evalDual" => fun X ↦ restrictedDualEvaluation (GKModule.coaction X) hB
+local notation "evalDual" => fun X ↦ restrictedDualEvaluation (Representations.coaction X) hB
+
+theorem restrictedDualModule_coaction (X : Representations.{u} P) :
+    (restrictedDualModule X hB hP).coaction = restrictedDualCoaction X.coaction hB :=
+  R.action_injective (action_coaction (restrictedDualModule X hB hP))
 
 /-- The transpose of a pair homomorphism is a pair homomorphism of restricted duals. -/
-def restrictedDualPairMap {X Y : GKModule.{u} P} (f : X ⟶ Y) : D Y ⟶ D X := by
+def restrictedDualPairMap {X Y : Representations.{u} P} (f : X ⟶ Y) : D Y ⟶ D X := by
   letI := X.coaction
   letI := Y.coaction
   letI := (D X).coaction
@@ -26,7 +30,10 @@ def restrictedDualPairMap {X Y : GKModule.{u} P} (f : X ⟶ Y) : D Y ⟶ D X := 
   have he (t : (D Y).V) (v : X.V) :
       evalDual X (G t) v = evalDual Y t (linearMap f v) :=
     restrictedDualTranspose_evaluation X.coaction hB Y.coaction F t v
-  refine ofMap G.toLinearMap ⟨?_, G.map_coact.symm⟩
+  refine ofMap G.toLinearMap ⟨?_, by
+    unfold Representations.coact
+    rw [restrictedDualModule_coaction, restrictedDualModule_coaction]
+    exact G.map_coact.symm⟩
   intro x t
   apply restrictedDualEvaluation_injective X.coaction hB
   apply LinearMap.ext
@@ -45,7 +52,7 @@ def restrictedDualPairMap {X Y : GKModule.{u} P} (f : X ⟶ Y) : D Y ⟶ D X := 
     _ = evalDual X ((D X).action x (G t)) v :=
       (restrictedDualModule_action_apply X hB hP x (G t) v).symm
 
-@[simp] theorem restrictedDualPairMap_evaluation {X Y : GKModule.{u} P} (f : X ⟶ Y)
+@[simp] theorem restrictedDualPairMap_evaluation {X Y : Representations.{u} P} (f : X ⟶ Y)
     (t : (D Y).V) (v : X.V) :
     evalDual X (linearMap (restrictedDualPairMap hB hP f) t) v = evalDual Y t (linearMap f v) := by
   let := X.coaction
@@ -58,7 +65,7 @@ def restrictedDualPairMap {X Y : GKModule.{u} P} (f : X ⟶ Y) : D Y ⟶ D X := 
   exact restrictedDualTranspose_evaluation X.coaction hB Y.coaction F t v
 
 /-- Restricted contragredience is a contravariant functor on algebraic joint modules. -/
-def restrictedDualFunctor : (GKModule.{u} P)ᵒᵖ ⥤ GKModule.{u} P where
+def restrictedDualFunctor : (Representations.{u} P)ᵒᵖ ⥤ Representations.{u} P where
   obj X := D X.unop
   map f := restrictedDualPairMap hB hP f.unop
   map_id X := by
@@ -84,4 +91,4 @@ def restrictedDualFunctor : (GKModule.{u} P)ᵒᵖ ⥤ GKModule.{u} P where
     rw [restrictedDualPairMap_evaluation, restrictedDualPairMap_evaluation, restrictedDualPairMap_evaluation,
       linearMap_comp, LinearMap.comp_apply]
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

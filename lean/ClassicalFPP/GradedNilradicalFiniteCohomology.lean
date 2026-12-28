@@ -1,6 +1,7 @@
 import ClassicalFPP.GradedNilradicalThresholdExactness
 import ClassicalFPP.CompactNilradicalTensorMultiplicityCohomology
 import ClassicalFPP.FilteredFiniteCohomology
+import ClassicalFPP.HomAlongCoaction
 
 noncomputable section
 
@@ -33,8 +34,8 @@ variable {A₀ B g₀ U : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup U] [Module ℂ U]
   [TauCeti.Comodule ℂ B U] [FiniteDimensional ℂ U]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (hB : AlgebraicPointsSeparate B) (X : GKModule.{u} Q.ambientPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (hB : AlgebraicPointsSeparate B) (X : Representations.{u} Q.ambientPair)
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
 
 local notation "N" => P.k.comap Q.u.incl
@@ -59,8 +60,8 @@ local notation:max "dQ" a:arg r:arg s:arg => differential
   (LieAlgebra.ad ℂ N).toLinearMap a
 local notation "dG" => Q.gradedMultiplicityDifferential hB X hC (U := U)
 local notation "bG" => Q.gradedMultiplicityIncoming hB X hC (U := U)
-private abbrev thresholdCompactRestriction : GKModule.{u} (Q.compactLieAtLeviGroup hC) :=
-  (GKModule.restrictLieFunctor P.k.incl (Q.compactLieAtLeviGroup_inclusion hC)
+private abbrev thresholdCompactRestriction : Representations.{u} (Q.compactLieAtLeviGroup hC) :=
+  (Representations.restrictLieFunctor P.k.incl (Q.compactLieAtLeviGroup_inclusion hC)
     (Q.compactLieAtLeviGroup_adjoint hC)).obj X
 
 local notation "Y" => Q.thresholdCompactRestriction X hC
@@ -148,15 +149,47 @@ private theorem weakThresholdLift_spec (a r : ℕ) (s : ℝ) (z : Z a r s) (u : 
     I a r s (liftW a r s z u) = z.val.val u :=
   (Q.exists_weakThresholdLift hB X hC (U := U) a r s).choose_spec z u
 
+/-- Changing the coaction of a cochain space leaves the underlying linear maps
+unchanged. The additive group structure is induced by the complex scalars. -/
+private abbrev cochainHomTransport {W : Type u} [AddCommMonoid W] [Module ℂ W]
+    {c c' : TauCeti.Comodule ℂ B W} (h : c = c') :
+    (let _ := c; Hom ℂ B U W) ≃ₗ[ℂ] (let _ := c'; Hom ℂ B U W) := by
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℂ
+  exact homAlongCoaction (U := U) (V := W) (Eq.refl (inferInstance : TauCeti.Comodule ℂ B U)) h
+
+/-- Restriction to the compact Lie algebra leaves the rational Levi action
+unchanged. On cochains this identifies the multiplicity space of the
+spectral quotient with that of the restricted coefficient. -/
+private abbrev thresholdQuotientTransport (a r : ℕ) (s : ℝ) :
+    (let _ := cQ a r s
+     Hom ℂ B U (Cochain N ((S r s) ⊗[ℂ] X.V) a)) ≃ₗ[ℂ] M a r s := by
+  let _ := cS r s
+  have hY : (Y).coaction = X.coaction :=
+    Representations.inflate_coaction P.k.incl (Q.compactLieAtLeviGroup_inclusion hC)
+      (Q.compactLieAtLeviGroup_adjoint hC) X
+  have e : Representations.tensorCoefficientCochainCoaction hB cN
+      («S» := S r s) (Y) a = cQ a r s :=
+    congrArg (fun c : TauCeti.Comodule ℂ B X.V ↦
+      let _ := c
+      cochainComodule (V := (S r s) ⊗[ℂ] X.V) cN (tensor ℂ B (S r s) X.V) hB a) hY
+  exact cochainHomTransport (U := U) (W := Cochain N ((S r s) ⊗[ℂ] X.V) a) e.symm
+
+local notation "trQ" => Q.thresholdQuotientTransport hB X hC (U := U)
+
 private def quotientCycle (a r : ℕ) (s : ℝ) : Z a r s →ₗ[ℂ] (dq a r s).ker := by
   let _ := cF a r s
   let _ := cQ a r s
   let _ := cS r s
-  let _ := GKModule.tensorCoefficientCochainCoaction hB cN («S» := S r s) (Y) (a + 1)
+  let _ := Representations.tensorCoefficientCochainCoaction hB cN («S» := S r s) (Y) (a + 1)
   let _ := cG a r
   let _ := cG (a + 1) r
-  let m := (cochainPostcomposeLinear (U := U) (q a r s)).comp (liftW a r s)
-  refine m.codRestrict _ (fun z ↦ Hom.ext fun u ↦ ?_)
+  let m : Z a r s →ₗ[ℂ] M a r s := (trQ a r s).toLinearMap.comp
+    ((cochainPostcomposeLinear (U := U) (q a r s)).comp (liftW a r s))
+  refine m.codRestrict (dq a r s).ker ?_
+  intro z
+  change dq a r s (m z) = 0
+  apply Hom.ext
+  intro u
   have hcycle : dG a r z.val.val = 0 := z.val.property
   have hz : d a r (z.val.val u) = 0 := DFunLike.congr_fun hcycle u
   exact Q.quotient_cycle hB X hC a r s (liftW a r s z u)
@@ -192,7 +225,8 @@ private theorem quotientCycle_boundary_correction (hred : IsLinearlyReductive.{u
       let _ := cG a r
       let _ := cG (a + 1) r
       obtain ⟨p, hp⟩ := hz
-      have hlift := Q.exists_threshold_primitive_lift hB X hC hred a r s p
+      have hlift := Q.exists_threshold_primitive_lift hB X hC hred a r s
+        ((trQ a r s).symm p)
       obtain ⟨v, hv⟩ := hlift
       refine ⟨(I a r s).comp v, fun u t ↦ ?_⟩
       have hqz : dQ a r s (p u) = q (a + 1) r s (liftW (a + 1) r s z u) :=
@@ -206,6 +240,18 @@ private theorem quotientCycle_boundary_correction (hred : IsLinearlyReductive.{u
       exact (congrArg (fun y : CG (a + 1) r ↦ y t ∈
           Q.gradedNilradicalThresholdCoefficient hB X hC r ((L r).filter (s < ·))) he).mp hmem
 
+/-- If a family of cycles is zero in cohomology at a point, its value
+there belongs to the image of the incoming differential. -/
+private theorem cycle_mem_range_of_class_zero
+    {E₀ E₁ E₂ W : Type*} [AddCommGroup E₀] [Module ℂ E₀]
+    [AddCommGroup E₁] [Module ℂ E₁] [AddCommGroup E₂] [Module ℂ E₂]
+    [AddCommMonoid W] [Module ℂ W]
+    (b : E₀ →ₗ[ℂ] E₁) (d₀ : E₁ →ₗ[ℂ] E₂) (f : W →ₗ[ℂ] d₀.ker) (x : W)
+    (h : ((b.range.comap d₀.ker.subtype).mkQ.comp f) x = 0) :
+    (f x).val ∈ b.range :=
+  (Submodule.Quotient.mk_eq_zero (b.range.comap d₀.ker.subtype)).mp h
+
+set_option maxHeartbeats 1500000 in
 /-- Finiteness after taking the transverse spectral quotients implies
 finiteness of the corresponding compact cochain cohomology. -/
 theorem finite_gradedMultiplicityCohomology_of_thresholdQuotients
@@ -227,7 +273,6 @@ theorem finite_gradedMultiplicityCohomology_of_thresholdQuotients
     exact Module.Finite.of_injective (π s).range.subtype Subtype.val_injective
   · intro s _ z hz
     exact Q.quotientCycle_boundary_correction hB X hC hred a r s z
-      ((Submodule.Quotient.mk_eq_zero
-        ((bq a r s).range.comap (dq a r s).ker.subtype)).mp hz)
+      (cycle_mem_range_of_class_zero (bq a r s) (dq a r s) (compQ a r s) z hz)
 
 end ClassicalFPP.ProperThetaStableParabolic

@@ -1,3 +1,4 @@
+import ClassicalFPP.CompactCorootPairing
 import ClassicalFPP.LowestTypeShiftDominance
 import ClassicalFPP.CompactDerivedCoroot
 import ClassicalFPP.FiniteCompactRestrictionLift
@@ -79,17 +80,9 @@ theorem exists_full_root_restricting_to_compact (γ : D.h.root) :
 
 theorem compact_weightForm_root_eq_coroot (x : C.Weight) (γ : D.h.root)
     (hx : (x (D.coroot γ)).im = 0) :
-    2 * B₀ x γ.1.toLinear = (x (D.coroot γ)).re * B₀ γ.1.toLinear γ.1.toLinear := by
-  let v := γ.1.toLinear
-  have he : x (D.coroot γ) = ((x (D.coroot γ)).re : ℂ) :=
-    Complex.ext rfl (hx.trans (Complex.ofReal_im _).symm)
-  have h := D.reflection_invariant γ x v
-  rw [show v (D.coroot γ) = 2 from D.coroot_normalized γ, he, two_smul,
-    show v - (v + v) = -v by abel] at h
-  change B₀ (x - (x (D.coroot γ)).re • v) (-v) = B₀ x v at h
-  simp only [map_sub, map_smul, map_neg, LinearMap.sub_apply, LinearMap.smul_apply,
-    smul_eq_mul] at h
-  linarith
+    2 * B₀ x γ.1.toLinear = (x (D.coroot γ)).re * B₀ γ.1.toLinear γ.1.toLinear :=
+  D.weightForm_root_eq_coroot x γ hx
+
 
 private theorem restricted_coroot_root_value_le_two (α : Φ) :
     (((C.root α).comp C.projectCompact) ((R).coroot α)).re ≤ 2 := by

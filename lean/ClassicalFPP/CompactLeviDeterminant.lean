@@ -176,4 +176,3 @@ theorem compactLevi_atPoint_mem_gradingPart (p : B →ₐ[ℂ] ℂ) (S : Set ℂ
   Q.compactLevi_atPoint_gradingPart p S hx
 
 end ClassicalFPP.ProperThetaStableParabolic
-

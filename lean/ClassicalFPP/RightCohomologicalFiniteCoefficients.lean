@@ -12,7 +12,7 @@ open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
 
-open GKModule
+open Representations
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -21,7 +21,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "MPair" => Q.compactLieAtLeviGroup hC
@@ -36,8 +36,8 @@ local notation "res" => restrictLieFunctor (Q.compactLeviTangent hC).incl hinc h
 local notation "W" => LieCochain.relativeExteriorGKModule H MPair HPair hP hi hB hinc hder
 local notation "U" => UniversalEnvelopingAlgebra ℂ
 
-variable (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
-  (Z : GKModule.{u} Q.leviPair)
+variable (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (Z : Representations.{u} Q.leviPair)
 
 local notation "Tₗ" => restrictCompact (Q.compactLiePairRestriction hC) T
 local notation "J" => (restrictLieFunctor P.k.incl (P.compactLiePair_inclusion hC)
@@ -67,7 +67,7 @@ theorem exists_compactCoefficient_of_rightCohomologicalInduction
     letI := (X).coaction
     ∃ q : Hom ℂ B S.V (X).V, q.toLinearMap ≠ 0 := by
   classical
-  let TLevi : GKModule.{u} MPair := Tₗ
+  let TLevi : Representations.{u} MPair := Tₗ
   letI : FiniteDimensional ℂ TLevi.V := by
     change FiniteDimensional ℂ T.V
     infer_instance
@@ -94,21 +94,34 @@ theorem exists_compactCoefficient_of_rightCohomologicalInduction
   let G := c.symm v
   have hG : G ≠ 0 := fun h ↦ hv (c.symm.injective (h.trans (c.symm.map_zero).symm))
   let Yₗ := (res).obj Y
-  let T' : GKModule.{u} HPair := (res).obj TLevi
+  let T' : Representations.{u} HPair := (res).obj TLevi
   letI : FiniteDimensional ℂ T'.V := by
     change FiniteDimensional ℂ T.V
     infer_instance
   let D := (tensorRight (finiteDualModule hB T') hB).obj Yₗ
-  let i := fullCompactHomEquiv hFull (W n) D
-  let F : W n ⟶ D := i.symm G
-  have hF : F ≠ 0 := fun h ↦ hG (i.symm.injective (h.trans (i.symm.map_zero).symm))
+  let i := restrictedCompactHomEquiv (H).incl hinc hi hFull (W n) R
+  let a : (res).obj R ≅ D := (restrictLieTensorDualIso (H).incl hinc hi hB TLevi).app Y
+  let F : W n ⟶ D := i.symm G ≫ a.hom
+  have hF : F ≠ 0 := by
+    intro h
+    apply hG
+    apply i.symm.injective
+    rw [map_zero]
+    calc
+      i.symm G = (i.symm G ≫ a.hom) ≫ a.inv := by rw [Category.assoc, a.hom_inv_id, Category.comp_id]
+      _ = 0 := by rw [show i.symm G ≫ a.hom = 0 from h, CategoryTheory.Limits.zero_comp]
   let S := tensorProduct (W n) T' hB
   let j := tensorDualHomLinearEquiv hB T' (W n) Yₗ
   let p : S ⟶ Yₗ := j.symm F
   have hp : p ≠ 0 := fun h ↦ hF (j.symm.injective (h.trans (j.symm.map_zero).symm))
   letI := S.coaction
   letI := (X).coaction
-  let q : Hom ℂ B S.V (X).V := ⟨linearMap p, (morphism_intertwines p).2.symm⟩
+  have he : (Y).coaction = (X).coaction :=
+    restrictLieFunctor_coaction P.k.incl (Q.compactLieAtLeviGroup_inclusion hC)
+      (Q.compactLieAtLeviGroup_adjoint hC) X
+  let q : Hom ℂ B S.V (X).V :=
+    homAlongCoaction (a := S.coaction) rfl he
+      (restrictedCompactHomEquiv (H).incl hinc hi hFull S Y p)
   refine ⟨q, fun h ↦ hp (hom_ext h)⟩
 
 set_option maxHeartbeats 1600000 in
@@ -139,42 +152,5 @@ theorem exists_finite_coefficient_of_rightCohomologicalInduction
     exact LinearMap.ext fun x ↦ h x
   obtain ⟨m, φ, a, ha⟩ := Q.exists_finite_oppositeEvaluation Z hB q w hw
   exact ⟨m, φ, a, w, ha⟩
-
-/-- The finite coefficient condition holds for every occurring compact type
-of the selected subquotient. -/
-theorem exists_finite_coefficient_of_selected
-    {V : Type u} [AddCommGroup V] [Module ℂ V]
-    {D : CompactWeightData P} (C : BottomLayerCartan D Q)
-    (Z : GKModule.{u} Q.leviPair) {X₀ : HarishChandraAction P V}
-    (F : BottomLayerSubquotient Q Z X₀)
-    (δ : CompactType A₀) (hocc : δ.Occurs X₀.compactAction) :
-    let hC := C.ambientPoints
-    let hB := C.leviPoints
-    let T := P.compactTypePairLift hC δ
-    let M := Q.compactLieAtLeviGroup hC
-    let H₀ := Q.compactLeviTangent hC
-    let HPair₀ := Q.compactLeviTangentPair hC hB
-    let hinc₀ := Q.compactLeviTangentPair_inclusion hC hB
-    let hi₀ := Q.compactLeviTangentPair_adjoint hC hB
-    let W₀ := LieCochain.relativeExteriorGKModule H₀ M HPair₀
-      (Q.compactLieAtLeviGroup_preservesBracket hC) hi₀ hB hinc₀
-      (Q.compactLieAtLeviGroup_adjoint_differential hC) Q.degree
-    let Tₗ₀ := (restrictLieFunctor H₀.incl hinc₀ hi₀).obj
-      (restrictCompact (Q.compactLiePairRestriction hC) T)
-    let S := tensorProduct W₀ Tₗ₀ hB
-    letI := S.coaction
-    letI := (Q.normalizedParabolic Z).coaction
-    ∃ m : ℕ, let E := Q.oppositeRadicalPBWSubcomodule hB m
-      letI := tensor ℂ B E S.V
-      ∃ (φ : Hom ℂ B (E ⊗[ℂ] S.V) (Q.normalizedParabolic Z).V) (a : E) (w : S.V),
-        φ (a ⊗ₜ[ℂ] w) ≠ 0 := by
-  let hC := C.ambientPoints
-  let hB := C.leviPoints
-  let T := P.compactTypePairLift hC δ
-  let e : T.V ≃ₗ[ℂ] (Fin δ.dim → ℂ) := ULift.moduleEquiv
-  letI : FiniteDimensional ℂ T.V := Module.Finite.equiv e.symm
-  obtain ⟨f, hf⟩ := C.exists_selectedCompactTypeHom Z F δ hocc
-  exact Q.exists_finite_coefficient_of_rightCohomologicalInduction hC hB T Z
-    C.ambient_isLinearlyReductive C.levi_isLinearlyReductive Q.degree f hf
 
 end ClassicalFPP.ProperThetaStableParabolic

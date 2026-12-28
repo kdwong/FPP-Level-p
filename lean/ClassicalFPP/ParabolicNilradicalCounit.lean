@@ -1,3 +1,4 @@
+import ClassicalFPP.TensorRestrictionTriangle
 import ClassicalFPP.NormalizedParabolicCoinvariantAdjunction
 import ClassicalFPP.NilradicalCohomologyExactSequence
 import ClassicalFPP.FirstQuadrantPairTotal
@@ -10,7 +11,7 @@ set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory CategoryTheory.Limits LieAlgebra Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.LieCochain ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.LieCochain ClassicalFPP.RationalComodule
 open TauCeti.Comodule
 open scoped TensorProduct
 
@@ -20,18 +21,113 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
 
+/-- The restriction isomorphism acts as the identity on the underlying
+tensor space. -/
+private theorem restrictionTriangle_apply {B₀ g h k : Type u}
+    [CommRing B₀] [HopfAlgebra ℂ B₀]
+    [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h] [LieRing k] [LieAlgebra ℂ k]
+    {S : GKCoordinates B₀ g} [S.Presentation] {M : GKCoordinates B₀ h} [M.Presentation]
+    {U : GKCoordinates B₀ k} [U.Presentation]
+    (a : k →ₗ⁅ℂ⁆ g) (ia : a.comp U.inclusion = S.inclusion)
+    (ha : (a.toLinearMap.rTensor B₀).comp U.adjoint.coact = S.adjoint.coact.comp a.toLinearMap)
+    (b : k →ₗ⁅ℂ⁆ h) (ib : b.comp U.inclusion = M.inclusion)
+    (hb : (b.toLinearMap.rTensor B₀).comp U.adjoint.coact = M.adjoint.coact.comp b.toLinearMap)
+    (c : h →ₗ⁅ℂ⁆ g) (ic : c.comp M.inclusion = S.inclusion)
+    (hc : (c.toLinearMap.rTensor B₀).comp M.adjoint.coact = S.adjoint.coact.comp c.toLinearMap)
+    (abc : ∀ x, a x = c (b x)) (h₀ : AlgebraicPointsSeparate B₀)
+    (X : Representations.{u} S) (D : Representations.{u} U)
+    (z : X.V ⊗[ℂ] D.V) :
+    linearMap (tensorRestrictionTriangle (S := S) (M := M) (U := U)
+      a ia ha b ib hb c ic hc abc h₀ X D).hom z = z := rfl
+
+section
+
+variable {B₀ l₀ : Type u} [CommRing B₀] [HopfAlgebra ℂ B₀]
+  [LieRing l₀] [LieAlgebra ℂ l₀] {R : GKCoordinates B₀ l₀} [R.Presentation]
+  (h₀ : AlgebraicPointsSeparate B₀) (D : Representations.{u} R) [FiniteDimensional ℂ D.V]
+
+private local instance cochainValueFinite (n : ℕ) :
+    FiniteDimensional ℂ (exteriorPowerModule h₀ D n).V :=
+  Module.Finite.of_basis ((Module.finBasis ℂ D.V).exteriorPower n)
+
+/-- Evaluation of the tensor representing a cochain uses only the vector
+space of the coefficient module. -/
+private def cochainValue (n : ℕ) (U : Type u) [AddCommGroup U] [Module ℂ U]
+    (z : U ⊗[ℂ] Module.Dual ℂ (exteriorPowerModule h₀ D n).V) :
+    LieCochain.Cochain D.V U n :=
+  exteriorPower.alternatingMapLinearEquiv.symm
+    (dualTensorHomEquiv ℂ (exteriorPowerModule h₀ D n).V U
+      (TensorProduct.comm ℂ U (Module.Dual ℂ (exteriorPowerModule h₀ D n).V) z))
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] restrictLieFunctor inflate Langlands.HarishChandra.ofActions
+
+set_option maxHeartbeats 240000 in
+/-- Evaluation on alternating cochains commutes with restriction through
+an intermediate algebra. Both routes use the original coefficient space. -/
+private theorem restrictionTriangle_cochains {B₀ g h k : Type u}
+    [CommRing B₀] [HopfAlgebra ℂ B₀]
+    [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h] [LieRing k] [LieAlgebra ℂ k]
+    {S : GKCoordinates B₀ g} [S.Presentation] {M : GKCoordinates B₀ h} [M.Presentation]
+    {U : GKCoordinates B₀ k} [U.Presentation]
+    (a : k →ₗ⁅ℂ⁆ g) (ia : a.comp U.inclusion = S.inclusion)
+    (ha : (a.toLinearMap.rTensor B₀).comp U.adjoint.coact = S.adjoint.coact.comp a.toLinearMap)
+    (b : k →ₗ⁅ℂ⁆ h) (ib : b.comp U.inclusion = M.inclusion)
+    (hb : (b.toLinearMap.rTensor B₀).comp U.adjoint.coact = M.adjoint.coact.comp b.toLinearMap)
+    (c : h →ₗ⁅ℂ⁆ g) (ic : c.comp M.inclusion = S.inclusion)
+    (hc : (c.toLinearMap.rTensor B₀).comp M.adjoint.coact = S.adjoint.coact.comp c.toLinearMap)
+    (abc : ∀ x, a x = c (b x)) (h₀ : AlgebraicPointsSeparate B₀)
+    (X : Representations.{u} S) (D : Representations.{u} U)
+    [FiniteDimensional ℂ D.V] (n : ℕ)
+    (z : (cochainPairTerm h₀ D ((restrictLieFunctor a ia ha).obj X) n).V) :
+    cochainPairEval h₀ D
+      ((restrictLieFunctor b ib hb).obj ((restrictLieFunctor c ic hc).obj X)) n
+      (linearMap (tensorRestrictionTriangle (S := S) (M := M) (U := U)
+        a ia ha b ib hb c ic hc abc h₀ X (finiteDualModule h₀ (exteriorPowerModule h₀ D n))).hom z) =
+    cochainPairEval h₀ D ((restrictLieFunctor a ia ha).obj X) n z :=
+  congrArg (cochainValue h₀ D n X.V)
+    (restrictionTriangle_apply (S := S) (M := M) (U := U) a ia ha b ib hb c ic hc abc h₀ X
+      (finiteDualModule h₀ (exteriorPowerModule h₀ D n)) z)
+
+end
+
+/-- An isomorphism of the terms of two cochain complexes commutes with the
+differentials if both complexes are evaluated in the same spaces, with the
+same differential, and evaluation on the second complex is injective. -/
+private def cochainIsoOfEvaluation {B₀ l₀ : Type u} [CommRing B₀] [HopfAlgebra ℂ B₀]
+    [LieRing l₀] [LieAlgebra ℂ l₀] {R : GKCoordinates B₀ l₀} [R.Presentation]
+    (J J' : Representations.Cochain.{u} R) (e : ∀ n, J.term n ≅ J'.term n)
+    (V : ℕ → Type u) (d : ∀ n, V n → V (n + 1))
+    (a : ∀ n, (J.term n).V → V n) (b : ∀ n, (J'.term n).V → V n)
+    (hb : ∀ n, Function.Injective (b n))
+    (hd : ∀ n z, a (n + 1) (J.d n z) = d n (a n z))
+    (hd' : ∀ n z, b (n + 1) (J'.d n z) = d n (b n z))
+    (he : ∀ n z, b n (linearMap (e n).hom z) = a n z) :
+    J.toCategorical ≅ J'.toCategorical := by
+  refine HomologicalComplex.Hom.isoOfComponents e ?_
+  intro n m hnm
+  change n + 1 = m at hnm
+  subst m
+  rw [Cochain.toCategorical_d, Cochain.toCategorical_d]
+  apply hom_ext
+  apply LinearMap.ext
+  intro z
+  apply hb (n + 1)
+  exact (hd' n (linearMap (e n).hom z)).trans
+    ((congrArg (d n) (he n z)).trans ((he (n + 1) (J.d n z)).trans (hd n z)).symm)
+
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  (Q : ProperThetaStableParabolic P B) (hB : AlgebraicPointsSeparate B)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation] (hB : AlgebraicPointsSeparate B)
 
 set_option hygiene false in
-local notation "C" => GKModule.{u} Q.parabolicPair
+local notation "C" => Representations.{u} Q.parabolicPair
 set_option hygiene false in
-local notation "L" => GKModule.{u} Q.leviPair
+local notation "L" => Representations.{u} Q.leviPair
 set_option hygiene false in
-local notation "A" => GKModule.{u} P.pairCoordinates
+local notation "A" => Representations.{u} P.pairCoordinates
 local notation "i" => LieSubalgebra.inclusion Q.radical_le_parabolic
 local notation "j" => LieSubalgebra.inclusion Q.levi_le_parabolic
 local notation "W" => Q.radicalLeviModule hB
@@ -40,6 +136,9 @@ local notation "adRad" => (LieAlgebra.ad ℂ Q.u).toLinearMap
 local notation "ρ" X => ((X).action.comp (i)).toLinearMap
 local notation "Ret" => restrictLieFunctor (j) Q.parabolicLevi_inclusion Q.parabolicLevi_adjoint
 local notation "Y" X => (Ret).obj X
+
+private local instance parabolicRadicalFinite : FiniteDimensional ℂ (W).V :=
+  inferInstanceAs (FiniteDimensional ℂ Q.u)
 
 private local instance radExteriorFinite (n : ℕ) : FiniteDimensional ℂ (T n).V :=
   Module.Finite.of_basis ((Module.finBasis ℂ Q.u).exteriorPower n)
@@ -60,10 +159,12 @@ private theorem parabolic_radical_atPoint (p : B →ₐ[ℂ] ℂ) (y : Q.u) :
 
 /-- The nilradical cochain complex with a parabolic pair coefficient,
 with its natural Levi pair action. -/
-def parabolicNilradicalComplex (X : C) : GKModule.Cochain.{u} Q.leviPair := by
-  refine cochainPairComplex hB W (Y X) (ρ X) adRad (fun y z ↦ (lie_skew z y).symm)
-    ?_ (fun y z t ↦ leibniz_lie y z t) ?_ ?_ ?_ ?_
-  · intro y z v
+def parabolicNilradicalComplex (X : C) : Representations.Cochain.{u} Q.leviPair := by
+  refine cochainPairComplex hB W (Y X) (ρ X) adRad (fun (y z : Q.u) ↦ (lie_skew z y).symm)
+    ?_ (fun (y z t : Q.u) ↦ leibniz_lie y z t) ?_ ?_ ?_ ?_
+  · intro y₀ z₀ v
+    let y : Q.u := y₀
+    let z : Q.u := z₀
     change X.action ((i) y) (X.action ((i) z) v) =
       X.action ((i) ⁅y, z⁆) v + X.action ((i) z) (X.action ((i) y) v)
     rw [LieHom.map_lie]
@@ -76,12 +177,17 @@ def parabolicNilradicalComplex (X : C) : GKModule.Cochain.{u} Q.leviPair := by
   · intro x y z
     let y' : Q.u := y
     let z' : Q.u := z
-    change (W).action x ⁅y', z'⁆ =
-      ⁅(W).action x y', z'⁆ + ⁅y', (W).action x z'⁆
-    apply LieSubalgebra.inclusion_injective Q.radical_le_parabolic
-    simp only [map_add, LieHom.map_lie, Q.parabolic_radicalAction_bracket hB]
-    exact leibniz_lie _ _ _
+    let a : Module.End ℂ Q.u := Q.radicalAction ((j) x)
+    have ha (v : Q.u) : Q.u.incl (a v) = ⁅Q.l.incl x, Q.u.incl v⁆ :=
+      Q.radical_lie ((j) x) v
+    apply Subtype.ext
+    change Q.u.incl (a ⁅y', z'⁆) = Q.u.incl (⁅a y', z'⁆ + ⁅y', a z'⁆)
+    rw [map_add, LieHom.map_lie, LieHom.map_lie, ha, LieHom.map_lie, ha, ha]
+    exact leibniz_lie (Q.l.incl x) (Q.u.incl y') (Q.u.incl z')
   · intro p y v
+    rw [show (Y X).coaction = X.coaction from
+      inflate_coaction (j) Q.parabolicLevi_inclusion Q.parabolicLevi_adjoint X,
+      radicalLeviModule_coaction]
     let v' : X.V := v
     change atPoint p X.coaction (X.action ((i) y) v') =
       X.action ((i) (atPoint p Q.radicalCoaction y)) (atPoint p X.coaction v')
@@ -91,6 +197,7 @@ def parabolicNilradicalComplex (X : C) : GKModule.Cochain.{u} Q.leviPair := by
   · intro p y z
     let y' : Q.u := y
     let z' : Q.u := z
+    rw [radicalLeviModule_coaction]
     change (atPoint p Q.radicalCoaction) ⁅y', z'⁆ =
       ⁅(atPoint p Q.radicalCoaction) y', (atPoint p Q.radicalCoaction) z'⁆
     apply LieSubalgebra.inclusion_injective Q.radical_le_parabolic
@@ -176,32 +283,125 @@ instance : (Eₚ).Additive where
     intro n
     exact (F n).map_add
 
-set_option maxHeartbeats 1800000 in
-set_option maxRecDepth 5000 in
-set_option backward.isDefEq.respectTransparency false in
+section
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] restrictLieFunctor
+
+set_option maxHeartbeats 430000 in
+private def termRestrictionIso (X : Representations.{u} Q.ambientPair) (n : ℕ) :
+    cochainPairTerm hB W (Q.leviRestriction X) n ≅
+      cochainPairTerm hB W (Y (Q.parabolicRestriction.obj X)) n :=
+  tensorRestrictionTriangle (S := Q.ambientPair) (M := Q.parabolicPair) (U := Q.leviPair)
+    Q.l.incl Q.levi_inclusion Q.levi_adjoint (j) Q.parabolicLevi_inclusion
+    Q.parabolicLevi_adjoint Q.q.incl Q.parabolic_inclusion Q.parabolic_adjoint
+    (fun _ ↦ rfl) hB X (finiteDualModule hB (T n))
+
+end
+
+section
+
+set_option maxRecDepth 2048
+set_option maxHeartbeats 150000
+
+local notation "J₁" X => Q.nilradicalComplexAtLevi hB X
+local notation "J₂" X => PComplex (Q.parabolicRestriction.obj X)
+
+set_option Elab.async false
+set_option allowUnsafeReducibility true in
+attribute [local reducible] restrictLieFunctor inflate Langlands.HarishChandra.ofActions
+set_option allowUnsafeReducibility true in
+attribute [local reducible] cochainPairComplex nilradicalComplexAtLevi parabolicNilradicalComplex
+
+/-- Evaluation after restriction, with the same space of coefficients. -/
+private def restrictedEvaluation (X : Representations.{u} Q.ambientPair) (n : ℕ) :
+    ((J₂ X).term n).V ≃ₗ[ℂ] LieCochain.Cochain Q.u X.V n :=
+  E (Q.parabolicRestriction.obj X) n
+
+private def complexTermIso (X : Representations.{u} Q.ambientPair) (n : ℕ) :
+    (J₁ X).term n ≅ (J₂ X).term n :=
+  Q.termRestrictionIso hB X n
+
+/-- The identification on terms preserves the alternating cochain. -/
+private theorem termRestriction_eval (X : Representations.{u} Q.ambientPair)
+    (n : ℕ) (z : ((J₁ X).term n).V) :
+    Q.restrictedEvaluation hB X n (linearMap (Q.complexTermIso hB X n).hom z) =
+      Q.nilradicalCochainEval hB X n z := by
+  let _ : FiniteDimensional ℂ (W).V := Q.parabolicRadicalFinite hB
+  exact restrictionTriangle_cochains (S := Q.ambientPair) (M := Q.parabolicPair) (U := Q.leviPair)
+    Q.l.incl Q.levi_inclusion Q.levi_adjoint (j) Q.parabolicLevi_inclusion
+    Q.parabolicLevi_adjoint Q.q.incl Q.parabolic_inclusion Q.parabolic_adjoint
+    (fun _ ↦ rfl) hB X W n z
+
+/-- Restricting through the parabolic leaves the coefficient action of
+the nilradical unchanged. -/
+private theorem action_restricted_to_nilradical (X : Representations.{u} Q.ambientPair) :
+    (ρ (Q.parabolicRestriction.obj X)) = (X.action.comp Q.u.incl).toLinearMap := by
+  apply LinearMap.ext
+  intro x
+  apply LinearMap.ext
+  intro y
+  rfl
+
+private theorem restricted_differential_eval (X : Representations.{u} Q.ambientPair)
+    (n : ℕ) (z : ((J₂ X).term n).V) :
+    Q.restrictedEvaluation hB X (n + 1) ((J₂ X).d n z) =
+      LieCochain.differential (X.action.comp Q.u.incl).toLinearMap adRad n
+        (Q.restrictedEvaluation hB X n z) :=
+  (Q.parabolicNilradicalEval_d hB (Q.parabolicRestriction.obj X) n z).trans
+    (congrArg (fun a : Q.u →ₗ[ℂ] Module.End ℂ X.V ↦
+      LieCochain.differential a adRad n (Q.restrictedEvaluation hB X n z))
+      (Q.action_restricted_to_nilradical X))
+
+private def restrictionCochainIso (X : Representations.{u} Q.ambientPair) :
+    (J₁ X).toCategorical ≅ (J₂ X).toCategorical :=
+  cochainIsoOfEvaluation (J₁ X) (J₂ X) (Q.complexTermIso hB X)
+    (LieCochain.Cochain Q.u X.V)
+    (fun n ↦ ⇑(LieCochain.differential (X.action.comp Q.u.incl).toLinearMap adRad n))
+    (fun n ↦ ⇑(Q.nilradicalCochainEval hB X n))
+    (fun n ↦ ⇑(Q.restrictedEvaluation hB X n))
+    (fun n ↦ (Q.restrictedEvaluation hB X n).injective)
+    (Q.nilradicalCochainEval_d hB X) (Q.restricted_differential_eval hB X)
+    (Q.termRestriction_eval hB X)
+
+open private termFunctor from ClassicalFPP.NilradicalCohomologyExactSequence
+
+private theorem termRestriction_naturality {X X' : Representations.{u} Q.ambientPair}
+    (f : X ⟶ X') (n : ℕ) :
+    (termFunctor Q hB n).map f ≫ (Q.complexTermIso hB X' n).hom =
+      (Q.complexTermIso hB X n).hom ≫ (F n).map (Q.parabolicRestriction.map f) := by
+  apply hom_ext
+  apply LinearMap.ext
+  intro z
+  apply (Q.restrictedEvaluation hB X' n).injective
+  have h₁ := (Q.termRestriction_eval hB X' n
+    (linearMap ((termFunctor Q hB n).map f) z)).trans (Q.nilradicalTerm_map_eval hB f n z)
+  have h₂ := Q.parabolicNilradicalTerm_map_eval hB (Q.parabolicRestriction.map f) n
+    (linearMap (Q.complexTermIso hB X n).hom z)
+  have h₃ := congrArg (fun w : LieCochain.Cochain Q.u X.V n ↦
+    (linearMap f).compAlternatingMap w) (Q.termRestriction_eval hB X n z)
+  exact h₁.trans (h₂.trans h₃).symm
+
 /-- Lie restriction to the parabolic gives the actual nilradical
 cochain complex with its unchanged Levi action. -/
 def nilradicalComplexRestrictionIso :
     Q.nilradicalComplexAtLeviFunctor hB ≅ Q.parabolicRestriction ⋙ (Eₚ) := by
-  refine NatIso.ofComponents (fun X ↦ ?_) (fun {X X'} f ↦ ?_)
-  · let J := Q.nilradicalComplexAtLevi hB X
-    let K := PComplex (Q.parabolicRestriction.obj X)
-    change J.toCategorical ≅ K.toCategorical
-    let e (n : ℕ) : J.term n ≅ K.term n :=
-      isoOfLinearEquiv (LinearEquiv.refl ℂ (J.term n).V) ⟨fun _ _ ↦ rfl, by
-        change _ ∘ₗ LinearMap.id = TensorProduct.map LinearMap.id LinearMap.id ∘ₗ _
-        rw [TensorProduct.map_id, LinearMap.comp_id, LinearMap.id_comp]⟩
-    refine HomologicalComplex.Hom.isoOfComponents e ?_
-    intro n m hnm
-    change n + 1 = m at hnm
-    subst m
-    change (e n).hom ≫ K.toCategorical.d n (n + 1) =
-      J.toCategorical.d n (n + 1) ≫ (e (n + 1)).hom
-    rw [Cochain.toCategorical_d, Cochain.toCategorical_d]
-    exact hom_ext rfl
-  · apply HomologicalComplex.hom_ext
-    intro n
-    exact hom_ext rfl
+  refine NatIso.ofComponents (Q.restrictionCochainIso hB) ?_
+  intro X X' f
+  apply HomologicalComplex.hom_ext
+  intro n
+  exact Q.termRestriction_naturality hB f n
+
+end
+
+private def counitOnComplexes {D₁ D₂ D₃ D₄ : Type*}
+    [Category D₁] [Category D₂] [Category D₃] [Category D₄]
+    (G : D₁ ⥤ D₂) (R : D₂ ⥤ D₃) (P₀ : D₃ ⥤ D₁)
+    (J : D₃ ⥤ D₄) (K : D₁ ⥤ D₄) (a : J ⟶ P₀ ⋙ K) (ε : G ⋙ R ⋙ P₀ ⟶ 𝟭 D₁) :
+    G ⋙ R ⋙ J ⟶ K :=
+  Functor.whiskerLeft G (Functor.whiskerLeft R a) ≫
+    (Functor.associator G (R ⋙ P₀) K).inv ≫
+    Functor.whiskerRight ε K ≫ (Functor.leftUnitor K).hom
 
 local notation "Res" => restrictCompactFunctor Q.compactPairRestriction
 local notation "Coind" => Q.parabolicZuckermanCoinduction
@@ -210,11 +410,8 @@ local notation "Coind" => Q.parabolicZuckermanCoinduction
 the actual nilradical cochain complexes. -/
 def parabolicNilradicalCounit :
     ((Coind) ⋙ (Res) ⋙ Q.nilradicalComplexAtLeviFunctor hB) ⟶ (Eₚ) :=
-  (Functor.whiskerLeft (Coind) (Functor.whiskerLeft (Res)
-    (Q.nilradicalComplexRestrictionIso hB).hom)) ≫
-    (Functor.associator (Coind) ((Res) ⋙ Q.parabolicRestriction) (Eₚ)).inv ≫
-    Functor.whiskerRight Q.parabolicZuckermanCoinductionCounit (Eₚ) ≫
-    (Functor.leftUnitor (Eₚ)).hom
+  counitOnComplexes (Coind) (Res) Q.parabolicRestriction (Q.nilradicalComplexAtLeviFunctor hB)
+    (Eₚ) (Q.nilradicalComplexRestrictionIso hB).hom Q.parabolicZuckermanCoinductionCounit
 
 set_option maxHeartbeats 1000000 in
 set_option backward.isDefEq.respectTransparency false in
@@ -231,7 +428,7 @@ theorem parabolicNilradicalCounit_eval (X : C) (n : ℕ)
   have hmap : linearMap (((Q.parabolicNilradicalCounit hB).app X).f n) z =
       linearMap ((F n).map q) (linearMap component z) := rfl
   have heval : E (Q.parabolicRestriction.obj V) n (linearMap component z) =
-      Q.nilradicalCochainEval hB V n z := rfl
+      Q.nilradicalCochainEval hB V n z := Q.termRestriction_eval hB V n z
   exact (congrArg (E X n) hmap).trans
     ((Q.parabolicNilradicalTerm_map_eval hB q n (linearMap component z)).trans
       (congrArg (linearMap q).compAlternatingMap heval))
@@ -249,38 +446,11 @@ coefficient maps. Finite exterior powers are taken over the field
 \(\mathbb C\). -/
 theorem parabolicNilradicalTerm_preservesHomology (n : ℕ) :
     (F n).PreservesHomology := by
-  apply Functor.preservesHomology_of_map_exact
-  intro S hS
-  apply shortComplex_exact_of_range
-  apply le_antisymm
-    (LinearMap.range_le_ker_iff.mpr (congrArg linearMap (S.map (F n)).zero))
-  intro v hv
-  let g := linearMap S.g
-  let f := linearMap S.f
-  let R := f.range
-  let i₀ := R.subtype
-  let f₀ := f.rangeRestrict
-  have hR : Function.Exact i₀ g := LinearMap.exact_iff.mpr (by
-    rw [Submodule.range_subtype]
-    exact ((shortComplex_exact_iff_range S).mp hS).symm)
-  let v₂ : ((PComplex S.X₂).term n).V := v
-  have hv₀ : linearMap ((F n).map S.g) v₂ = 0 := LinearMap.mem_ker.mp hv
-  have hv' : g.compAlternatingMap (E S.X₂ n v₂) = 0 := by
-    calc
-      _ = E S.X₃ n (linearMap ((F n).map S.g) v₂) :=
-        (Q.parabolicNilradicalTerm_map_eval hB S.g n v₂).symm
-      _ = 0 := by rw [hv₀, map_zero]
-  obtain ⟨w, hw⟩ := (cochainPostcompose_exact (N := Q.u) i₀ g Subtype.val_injective hR n
-    (E S.X₂ n v₂)).mp hv'
-  have hsurj : Function.Surjective f₀ := fun y ↦ by
-    obtain ⟨x, hx⟩ := y.property
-    exact ⟨x, Subtype.ext hx⟩
-  obtain ⟨z, hz⟩ := cochainPostcompose_surjective f₀ hsurj n w
-  refine ⟨(E S.X₁ n).symm z, (E S.X₂ n).injective ?_⟩
-  have he := Q.parabolicNilradicalTerm_map_eval hB S.f n ((E S.X₁ n).symm z)
-  rw [LinearEquiv.apply_symm_apply] at he
-  have hf : f.compAlternatingMap z = i₀.compAlternatingMap (f₀.compAlternatingMap z) := rfl
-  exact he.trans (hf.trans ((congrArg i₀.compAlternatingMap hz).trans hw))
+  letI : (Ret).PreservesHomology := Functor.preservesHomology_of_map_exact (Ret) (by
+    intro S h
+    apply shortComplex_exact_of_range
+    exact (shortComplex_exact_iff_range S).mp h)
+  exact preservesHomology_comp (Ret) (tensorRight (finiteDualModule hB (T n)) hB)
 
 /-- Applying any fixed exterior-degree term to an injective
 resolution preserves its augmented quasi-isomorphism. -/
@@ -293,7 +463,7 @@ theorem parabolicNilradicalTerm_resolution_quasiIso {X : C}
 local notation "s" => ComplexShape.up ℕ
 local notation "BC" => HomologicalComplex₂ L (s) (s)
 
-attribute [local instance] GKModule.hasTotal_natCochain
+attribute [local instance] Representations.hasTotal_natCochain
 
 /-- The total nilradical complex of the compact-finite coinduced
 resolving terms. -/

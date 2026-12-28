@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraModules
+import SharedGK.Basic
 import Mathlib.RingTheory.Finiteness.Basic
 
 /-! Finite generation of a Lie action is preserved by a split Lie algebra pullback. -/

@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.RightDerived
 import SharedGK.Compact
 

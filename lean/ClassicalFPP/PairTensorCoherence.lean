@@ -8,10 +8,13 @@ noncomputable section
 open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
+set_option allowUnsafeReducibility true in
+attribute [local reducible] Langlands.HarishChandra.ofActions
+
 universe u
 variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} (hA : AlgebraicPointsSeparate A) (X Y Z : GKModule.{u} P)
+  {P : GKCoordinates A g} [P.Presentation] (hA : AlgebraicPointsSeparate A) (X Y Z : Representations.{u} P)
 
 /-- Inverse reassociation of the diagonal algebraic pair actions. -/
 def tensorAssocInvIso :
@@ -39,6 +42,9 @@ def tensorAssocInvIso :
     let _ := tensor ℂ A X.V Y.V
     let _ := tensor ℂ A X.V (Y.V ⊗[ℂ] Z.V)
     let _ := tensor ℂ A (X.V ⊗[ℂ] Y.V) Z.V
+    unfold Representations.coact
+    rw [tensorProduct_coaction, tensorProduct_coaction]
+    erw [tensorProduct_coaction, tensorProduct_coaction]
     exact (RationalComodule.tensorAssocInv (B := A)
       (X := X.V) (Y := Y.V) (Z := Z.V)).map_coact.symm
 
@@ -63,7 +69,10 @@ def tensorAssocIso :
 /-- Interchanging the factors preserves the diagonal algebraic pair actions. -/
 def tensorCommIso : tensorProduct X Y hA ≅ tensorProduct Y X hA := by
   let e := TensorProduct.comm ℂ X.V Y.V
-  refine isoOfLinearEquiv e ⟨?_, (tensorComm_colinear X.coaction Y.coaction hA).symm⟩
+  refine isoOfLinearEquiv e ⟨?_, by
+    unfold Representations.coact
+    rw [tensorProduct_coaction, tensorProduct_coaction]
+    exact (tensorComm_colinear X.coaction Y.coaction hA).symm⟩
   intro x v
   have h : e.toLinearMap.comp ((tensorProduct X Y hA).action x) =
       ((tensorProduct Y X hA).action x).comp e.toLinearMap := by
@@ -105,7 +114,7 @@ def tensorDualCompIso :
       (tensorDualAdjunction hA (tensorProduct Y Z hA))
 
 /-- Successive transposition is transposition in the tensor product after reassociation. -/
-theorem tensorDualCompIso_transpose (V : GKModule.{u} P)
+theorem tensorDualCompIso_transpose (V : Representations.{u} P)
     (f : tensorProduct X (tensorProduct Y Z hA) hA ⟶ V) :
     (((tensorDualAdjunction hA Y).comp (tensorDualAdjunction hA Z)).homEquiv X V
         ((tensorRightAssocIso hA Y Z).hom.app X ≫ f)) ≫
@@ -122,4 +131,4 @@ theorem tensorDualCompIso_transpose (V : GKModule.{u} P)
   exact h
 
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

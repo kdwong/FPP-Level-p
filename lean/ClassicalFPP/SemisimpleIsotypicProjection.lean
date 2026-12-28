@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import Mathlib.RingTheory.SimpleModule.Isotypic
 
 noncomputable section

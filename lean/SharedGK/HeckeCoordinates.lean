@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.CompactRestriction
 import SharedGK.StandardCoordinates
 import SharedGK.Structure
@@ -39,7 +40,7 @@ private theorem contraction {V : Type*} [AddCommGroup V] [Module ℂ V]
   rfl
 
 /-- Restriction in coordinates is determined by the given map of groups. -/
-def restriction : PairCoordinates.CompactRestriction (standard H) (standard J) where
+def restriction : GKCoordinates.CompactRestriction (standard H) (standard J) where
   coordinate := r.coordinate
   tangent := r.tangent
   inclusion_eq := r.embedding

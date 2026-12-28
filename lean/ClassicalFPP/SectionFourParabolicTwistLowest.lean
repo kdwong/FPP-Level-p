@@ -30,9 +30,9 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {D : CompactWeightData P}
-  {Q : ProperThetaStableParabolic P B} (C : BottomLayerCartan D Q)
-  (χ : PairCharacter Q.leviPair) (Z : GKModule.{u} Q.leviPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {D : CompactWeightData P}
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
+  (χ : PairCharacter Q.leviPair) (Z : Representations.{u} Q.leviPair)
 
 local notation "κ" => parabolicCharacterWeight C χ
 
@@ -48,19 +48,24 @@ theorem parabolicCharacter_lowest_iff
     (τ : LeviCompactType B) (ξ : C.Weight) :
     C.IsLeviLowest (pairCharacterTwist χ Z) (characterTwistLeviType χ.value τ) (ξ + κ) ↔
       C.IsLeviLowest Z τ ξ := by
+  have hocc (δ : LeviCompactType B) :
+      (characterTwistLeviType χ.value δ).Occurs (pairCharacterTwist χ Z).coaction ↔
+      δ.Occurs Z.coaction := by
+    rw [pairCharacterTwist_coaction]
+    exact characterTwistLeviType_occurs_iff χ.value δ Z.coaction
   constructor
   · intro hlow
-    have hτ := (characterTwistLeviType_occurs_iff χ.value τ Z.coaction).mp hlow.1
+    have hτ := (hocc τ).mp hlow.1
     have hξ := (parabolicCharacter_highestWeight_iff C hpos χ τ ξ).mp hlow.2.1
     refine ⟨hτ, hξ, ?_⟩
     intro σ η hσ hη
     have hcompare := hlow.2.2 (characterTwistLeviType χ.value σ) (η + κ)
-      ((characterTwistLeviType_occurs_iff χ.value σ Z.coaction).mpr hσ)
+      ((hocc σ).mpr hσ)
       ((parabolicCharacter_highestWeight_iff C hpos χ σ η).mpr hη)
     exact (parabolic_norm_shift_le_iff D.weightForm D.symmetric ξ η
       (2 • C.leviRhoCompact) κ (hcross τ σ ξ η hτ hσ hξ hη)).mp hcompare
   · intro hlow
-    refine ⟨(characterTwistLeviType_occurs_iff χ.value τ Z.coaction).mpr hlow.1,
+    refine ⟨(hocc τ).mpr hlow.1,
       (parabolicCharacter_highestWeight_iff C hpos χ τ ξ).mpr hlow.2.1, ?_⟩
     intro ρ ζ hρ hζ
     let σ := characterTwistLeviType χ.value⁻¹ ρ
@@ -68,7 +73,7 @@ theorem parabolicCharacter_lowest_iff
     have he : characterTwistLeviType χ.value σ = ρ := characterTwistLeviType_cancel χ.value ρ
     have hηκ : η + κ = ζ := sub_add_cancel ζ κ
     have hσ : σ.Occurs Z.coaction :=
-      (characterTwistLeviType_occurs_iff χ.value σ Z.coaction).mp (he.symm ▸ hρ)
+      (hocc σ).mp (he.symm ▸ hρ)
     have hη : C.IsLeviHighestWeight σ η :=
       (parabolicCharacter_highestWeight_iff C hpos χ σ η).mp (he.symm ▸ hηκ.symm ▸ hζ)
     exact hηκ ▸ (parabolic_norm_shift_le_iff D.weightForm D.symmetric ξ η

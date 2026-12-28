@@ -140,8 +140,8 @@ namespace CartanPair
 universe u
 variable {A₀ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
-  [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] (P : CartanPair A₀ g₀)
-  (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (T : GKModule.{u} (P.compactLiePair hC))
+  [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] (P : CartanPair A₀ g₀) [P.pairCoordinates.Presentation]
+  (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (T : Representations.{u} (P.compactLiePair hC))
 
 /-- The ORIGINAL compact-type coefficient ideal of a Lie-stable subspace
 lies in every augmentation power, with no extra hypothesis on the coordinate algebra. -/

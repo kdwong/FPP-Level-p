@@ -10,7 +10,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 5000
 
 open CategoryTheory CategoryTheory.Limits TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct
 
 
@@ -39,11 +39,74 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
 
+/-- Restriction of the Lie action does not change the compact action.
+A compact intertwiner into the restriction thus has the same underlying
+linear map into the original module. -/
+private def unrestrictTarget {B g h E : Type u} [CommRing B] [HopfAlgebra ℂ B]
+    [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h] [AddCommGroup E] [Module ℂ E]
+    {P : GKCoordinates B g} [P.Presentation] {Q : GKCoordinates B h} [Q.Presentation]
+    (j : h →ₗ⁅ℂ⁆ g) (hj : j.comp Q.inclusion = P.inclusion)
+    (ha : (j.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp j.toLinearMap)
+    (Z : Representations.{u} P) (c : TauCeti.Comodule ℂ B E)
+    (f : linearIntertwiners c ((restrictLieFunctor j hj ha).obj Z).coaction) :
+    linearIntertwiners c Z.coaction :=
+  homAlongCoaction (a := c) rfl (restrictLieFunctor_coaction j hj ha Z) f
+
+section
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] restrictLieFunctor inflate Langlands.HarishChandra.ofActions
+set_option backward.isDefEq.respectTransparency false
+
+/-- Uncurrying a compact intertwiner commutes with restriction of the Lie
+action. Equivariance follows by evaluating the contragredient action at
+the inverse compact group element. -/
+private def untransposeCompact {B g h : Type u} [CommRing B] [HopfAlgebra ℂ B]
+    [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
+    {P : GKCoordinates B g} [P.Presentation] {Q : GKCoordinates B h} [Q.Presentation]
+    (j : h →ₗ⁅ℂ⁆ g) (hj : j.comp Q.inclusion = P.inclusion)
+    (ha : (j.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp j.toLinearMap)
+    (hB : AlgebraicPointsSeparate B) (W : Representations.{u} Q) (T Y : Representations.{u} P)
+    [FiniteDimensional ℂ T.V]
+    (f : linearIntertwiners W.coaction ((tensorRight (finiteDualModule hB T) hB).obj Y).coaction) :
+    linearIntertwiners
+      (tensorProduct W ((restrictLieFunctor j hj ha).obj T) hB).coaction Y.coaction := by
+  let S := (restrictLieFunctor j hj ha).obj T
+  let G := tensorRight (finiteDualModule hB T) hB
+  let _ := W.coaction
+  let _ := (G.obj Y).coaction
+  let _ := (tensorProduct W S hB).coaction
+  let _ := Y.coaction
+  let m := TensorProduct.lift ((tensorDualEval hB T Y).toLinearMap.comp f.toLinearMap)
+  have hm (v : W.V) (t : T.V) : m (v ⊗ₜ[ℂ] t) = tensorDualEval hB T Y (f v) t := rfl
+  refine ⟨m, ?_⟩
+  apply colinear_of_algebraicPoints hB
+  intro p z
+  let q : WithConv (B →ₐ[ℂ] ℂ) := WithConv.toConv p
+  have hc : m.comp (atPoint q.ofConv (tensorProduct W S hB).coaction) =
+      (atPoint q.ofConv Y.coaction).comp m := by
+    apply TensorProduct.ext'
+    intro v t
+    change m (atPoint q.ofConv (tensorProduct W S hB).coaction (v ⊗ₜ[ℂ] t)) = _
+    have e : f (atPoint q.ofConv W.coaction v) =
+        atPoint q.ofConv (G.obj Y).coaction (f v) :=
+      (atPoint_natural q.ofConv (c := W.coaction) (d := (G.obj Y).coaction)
+        f.toLinearMap f.map_coact v).symm
+    have es : atPoint q.ofConv S.coaction t = atPoint q.ofConv T.coaction t :=
+      congrArg (fun c : TauCeti.Comodule ℂ B T.V ↦ atPoint q.ofConv c t)
+        (restrictLieFunctor_coaction j hj ha T)
+    rw [tensorProduct_atPoint, hm, e, es, tensorDualEval_atPoint,
+      ← atPoint_convMul, inv_mul_cancel, atPoint_convOne]
+    rfl
+  exact LinearMap.congr_fun hc z
+
+end
+
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P} (C : BottomLayerCartan D Q)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "hC" => C.ambientPoints
@@ -86,20 +149,20 @@ local instance (hp : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) :
 attribute [local instance] finiteDimensional_restrictCompact finiteDimensional_restrictCompactFunctor_obj
 
 local instance {g h : Type u} [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-    {P₁ : PairCoordinates B g} {P₂ : PairCoordinates B h}
+    {P₁ : GKCoordinates B g} [P₁.Presentation] {P₂ : GKCoordinates B h} [P₂.Presentation]
     (j : h →ₗ⁅ℂ⁆ g) (hj : j.comp P₂.inclusion = P₁.inclusion)
     (ha : (j.toLinearMap.rTensor B).comp P₂.adjoint.coact = P₁.adjoint.coact.comp j.toLinearMap)
-    (E : GKModule.{u} P₁) [FiniteDimensional ℂ E.V] :
+    (E : Representations.{u} P₁) [FiniteDimensional ℂ E.V] :
     FiniteDimensional ℂ ((restrictLieFunctor j hj ha).obj E).V :=
   inferInstanceAs (FiniteDimensional ℂ E.V)
 
 local instance {A g : Type u} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    {P₁ : PairCoordinates A g} (E E' : GKModule.{u} P₁) (hp : AlgebraicPointsSeparate A)
+    {P₁ : GKCoordinates A g} [P₁.Presentation] (E E' : Representations.{u} P₁) (hp : AlgebraicPointsSeparate A)
     [FiniteDimensional ℂ E.V] [FiniteDimensional ℂ E'.V] :
     FiniteDimensional ℂ (tensorProduct E E' hp).V :=
   inferInstanceAs (FiniteDimensional ℂ (E.V ⊗[ℂ] E'.V))
 
-variable {T T' : GKModule.{u} (P.compactLiePair C.ambientPoints)}
+variable {T T' : Representations.{u} (P.compactLiePair C.ambientPoints)}
   [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ T'.V]
 
 local notation:max "Φ" Z:arg => (G T).map (Q.cohomologicalCompactAdjointCoefficient hC hB (X Z)) ≫
@@ -112,58 +175,40 @@ local notation:max "e" Z:arg T:arg => relativePairCochainHomEquiv (H) (M) (L)
   (hP) (hi) hB (hinc) (hder) ((G T).obj (Y Z))
 local notation:max "F" T:arg n:arg => tensorProduct ((W) n) (Tₗ T) hB
 
+section
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] restrictLieFunctor inflate Langlands.HarishChandra.ofActions
+set_option maxHeartbeats 320000
+
 /-- Uncurrying a relative cochain gives a compact Levi map from the
 exterior coefficient tensored with the compact type to normalized
 coinduction. -/
-def relativeCochain_tensorEvaluation (Z : GKModule.{u} Q.leviPair) (n : ℕ)
+def relativeCochain_tensorEvaluation (Z : Representations.{u} Q.leviPair) (n : ℕ)
     (z : Rel Z T n) :
     letI := (F T n).coaction
     letI := (X Z).coaction
     Hom ℂ B (F T n).V (X Z).V := by
   let _ := (F T n).coaction
   let _ := (X Z).coaction
-  let J := (e Z T n).symm z
-  let A := fullCompactHomEquiv (hfull) ((W) n) ((ResL).obj ((G T).obj (Y Z)))
-  let f := A.symm J
-  let a : (ResL).obj ((G T).obj (Y Z)) ⟶
-      tensorProduct ((ResL).obj (Y Z)) (finiteDualModule hB (Tₗ T)) hB :=
-    (restrictLieTensorDualIso (H).incl (hinc) (hi) hB (T₀ T)).hom.app (Y Z)
-  let p : (F T n) ⟶ (ResL).obj (Y Z) :=
-    (tensorDualHomLinearEquiv hB (Tₗ T) ((W) n) ((ResL).obj (Y Z))).symm (f ≫ a)
-  exact ⟨linearMap p, (morphism_intertwines p).2.symm⟩
+  let _ : FiniteDimensional ℂ (T₀ T).V := inferInstanceAs (FiniteDimensional ℂ T.V)
+  exact unrestrictTarget P.k.incl (Q.compactLieAtLeviGroup_inclusion hC)
+    (Q.compactLieAtLeviGroup_adjoint hC) (X Z) (F T n).coaction
+    (untransposeCompact (H).incl (hinc) (hi) hB ((W) n) (T₀ T) (Y Z) ((e Z T n).symm z))
 
-theorem relativeCochain_tensorEvaluation_tmul (Z : GKModule.{u} Q.leviPair) (n : ℕ)
+set_option maxHeartbeats 520000 in
+theorem relativeCochain_tensorEvaluation_tmul (Z : Representations.{u} Q.leviPair) (n : ℕ)
     (z : Rel Z T n) (w : ((W) n).V) (v : T.V) :
     letI := (F T n).coaction
     letI := (X Z).coaction
     C.relativeCochain_tensorEvaluation Z n z (w ⊗ₜ[ℂ] v) =
-      tensorDualEval hB (T₀ T) (Y Z) (((e Z T n).symm z) w) v := by
-  let _ := (F T n).coaction
-  let _ := (X Z).coaction
-  let J := (e Z T n).symm z
-  let A := fullCompactHomEquiv (hfull) ((W) n) ((ResL).obj ((G T).obj (Y Z)))
-  let f := A.symm J
-  let a : (ResL).obj ((G T).obj (Y Z)) ⟶
-      tensorProduct ((ResL).obj (Y Z)) (finiteDualModule hB (Tₗ T)) hB :=
-    (restrictLieTensorDualIso (H).incl (hinc) (hi) hB (T₀ T)).hom.app (Y Z)
-  let p : (F T n) ⟶ (ResL).obj (Y Z) :=
-    (tensorDualHomLinearEquiv hB (Tₗ T) ((W) n) ((ResL).obj (Y Z))).symm (f ≫ a)
-  have hp := tensorDualHomLinearEquiv_apply_eval hB (Tₗ T) p w v
-  rw [show tensorDualHomLinearEquiv hB (Tₗ T) ((W) n) ((ResL).obj (Y Z)) p = f ≫ a
-    from LinearEquiv.apply_symm_apply _ _] at hp
-  change tensorDualEval hB (Tₗ T) ((ResL).obj (Y Z))
-      (linearMap a (linearMap f w)) v = linearMap p (w ⊗ₜ[ℂ] v) at hp
-  have hf : linearMap f w = J w := by
-    change (A f) w = J w
-    exact congrArg (fun k ↦ k w) (A.apply_symm_apply J)
-  have ha : linearMap a (linearMap f w) = J w :=
-    (restrictLieTensorDualIso_hom_apply (H).incl (hinc) (hi) hB (T₀ T)
-      (Y Z) (linearMap f w)).trans hf
-  exact hp.symm.trans (congrArg (fun u ↦ tensorDualEval hB (T₀ T) (Y Z) u v) ha)
+      tensorDualEval hB (T₀ T) (Y Z) (((e Z T n).symm z) w) v := rfl
+
+end
 
 set_option maxHeartbeats 1400000 in
 private theorem relativeCochain_tensorEvaluation_generator
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (s : ℂ) (hs : ∀ v, (Q.normalizedLevi Z).action Q.gradingInLevi v = s • v)
     (hT : T.IsIrreducible) (μ : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = μ A • v)
@@ -195,7 +240,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- On the extremal relative cochains, the inducing counit evaluates a
 compact cross-type Lie action by the relative PBW projection. -/
 theorem relativeCochain_crossAction_projected
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (s : ℂ) (hs : ∀ v, (Q.normalizedLevi Z).action Q.gradingInLevi v = s • v)
     (hT : T.IsIrreducible) (μ : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = μ A • v)
@@ -236,7 +281,7 @@ theorem relativeCochain_crossAction_projected
 coinduced coefficients vanish in each degree other than the induction
 degree. -/
 theorem relativeCochain_eq_zero_off_induction_degree
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (s : ℂ) (hs : ∀ v, (Q.normalizedLevi Z).action Q.gradingInLevi v = s • v)
     (hT : T.IsIrreducible) (μ : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = μ A • v)
@@ -292,7 +337,7 @@ local notation:max "Complex" Z:arg T:arg => relativePairCochainComplex (H) (M) (
 /-- When the adjacent terms vanish, both maps from the cycle object
 are isomorphisms. -/
 theorem relativeCohomology_inductionCochains_isIso
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (s : ℂ) (hs : ∀ v, (Q.normalizedLevi Z).action Q.gradingInLevi v = s • v)
     (hT : T.IsIrreducible) (μ : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = μ A • v)
@@ -324,7 +369,7 @@ theorem relativeCohomology_inductionCochains_isIso
 /-- For a matching compact type, every relative cochain in the
 induction degree represents a unique cohomology class. -/
 def relativeCohomologyIso_inductionCochains
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (s : ℂ) (hs : ∀ v, (Q.normalizedLevi Z).action Q.gradingInLevi v = s • v)
     (hT : T.IsIrreducible) (μ : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = μ A • v)
@@ -343,7 +388,7 @@ def relativeCohomologyIso_inductionCochains
 cochain obtained by applying the coefficient morphism to the original
 cochain. -/
 theorem relativeCohomology_inductionCochains_crossAction
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (E : (Complex Z T).homology Q.degree ≅ (Complex Z T).X Q.degree)
     (E' : (Complex Z T').homology Q.degree ≅ (Complex Z T').X Q.degree)
     [IsIso ((Complex Z T).homologyπ Q.degree)] [IsIso ((Complex Z T).iCycles Q.degree)]
@@ -384,7 +429,7 @@ set_option backward.isDefEq.respectTransparency false in
 relative cochain is evaluation of its relative PBW projection on the
 normalized inducing coefficient. -/
 theorem relativeCochain_envelopingCrossValue_projected
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (s : ℂ) (hs : ∀ v, (Q.normalizedLevi Z).action Q.gradingInLevi v = s • v)
     (hT : T.IsIrreducible) (μ : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = μ A • v)

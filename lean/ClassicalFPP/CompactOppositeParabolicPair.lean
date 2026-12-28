@@ -45,7 +45,7 @@ private def compactOppositeAdjointSubcomodule :
 set_option backward.isDefEq.respectTransparency false in
 /-- The intersection of the opposite parabolic with the compact Lie algebra,
 with the adjoint coaction and the tangent inclusion of the compact Levi group. -/
-def compactOppositeParabolicPair : PairCoordinates B J where
+def compactOppositeParabolicPair : GKCoordinates B J where
   inclusion :=
     { toFun := fun D ↦ ⟨(M).inclusion D, by
         change P.k.incl ((M).inclusion D) ∈ Q.oppositeParabolic
@@ -104,5 +104,9 @@ theorem compactOppositeParabolicPair_intoOpposite_adjoint :
   have h₂ := LinearMap.congr_fun (Q.compactLieAtLeviGroup_adjoint hC) (j x)
   have h₃ := LinearMap.congr_fun Q.oppositePair_adjoint (i x)
   exact (congrArg (k.rTensor B) h₁).trans (h₂.trans h₃.symm)
+
+instance compactOppositePresentation [R : (M).Presentation] : (O).Presentation :=
+  R.subalgebra _ (Q.compactOppositeParabolicPair_inclusion hC hB)
+    (Q.compactOppositeParabolicPair_adjoint hC hB)
 
 end ClassicalFPP.ProperThetaStableParabolic

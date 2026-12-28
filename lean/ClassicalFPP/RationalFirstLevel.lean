@@ -1,4 +1,6 @@
-import ClassicalFPP.HarishChandra
+import SharedGK.Basic
+import TauCeti.Algebra.Coalgebra.Comodule.Hom
+import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
 import ClassicalFPP.InfinitesimalCharacter
 import ClassicalFPP.FirstLevel
 import ClassicalFPP.RationalLieAction
@@ -33,7 +35,6 @@ structure CompactType (A₀ : Type*) [CommRing A₀] [HopfAlgebra ℝ A₀] wher
 namespace CompactType
 
 variable (τ : CompactType A₀) (ρ : RationalRepresentation A₀ V)
-
 
 def Occurs : Prop :=
   letI := τ.action
@@ -138,28 +139,6 @@ def IsNeighbor (τ σ : CompactType A₀) : Prop :=
   σ.Occurs (TauCeti.Comodule.tensor ℂ A (Fin τ.dim → ℂ) D.noncompact)
 
 end CompactWeightData
-
-namespace HarishChandraAction
-
-variable {P : CartanPair A₀ g₀} (X : HarishChandraAction P V) (D : CompactWeightData P)
-
-/-- The full isotypic spaces of the lowest types and their tensor-product
-neighbors in the ambient representation. -/
-def firstNoncompactLevel : Submodule ℂ V :=
-  ⨆ σ : CompactType A₀, ⨆ (_ : ∃ τ, D.IsLowest X.compactAction τ ∧
-    (σ = τ ∨ D.IsNeighbor τ σ)), σ.isotypic X.compactAction
-
-/-- Hypothesis 2.2: the invariant Hermitian form is positive on the first noncompact level. -/
-def InvariantHermitianForm.PositiveOnFirstNoncompactLevel {X : HarishChandraAction P V}
-    (H : X.InvariantHermitianForm) (D : CompactWeightData P) : Prop :=
-  ∀ v ∈ X.firstNoncompactLevel D, v ≠ 0 → 0 < (H.toForm v v).re
-
-theorem isotypic_le_firstNoncompactLevel {τ σ : CompactType A₀}
-    (hτ : D.IsLowest X.compactAction τ) (hσ : σ = τ ∨ D.IsNeighbor τ σ) :
-    σ.isotypic X.compactAction ≤ X.firstNoncompactLevel D :=
-  le_iSup_of_le σ (le_iSup_of_le ⟨τ, hτ, hσ⟩ le_rfl)
-
-end HarishChandraAction
 
 namespace PositiveCartan.DominantRealParameter
 

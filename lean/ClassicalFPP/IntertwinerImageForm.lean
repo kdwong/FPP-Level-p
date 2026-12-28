@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.LinearAlgebra.Quotient.Bilinear
 import Mathlib.Data.Complex.Basic

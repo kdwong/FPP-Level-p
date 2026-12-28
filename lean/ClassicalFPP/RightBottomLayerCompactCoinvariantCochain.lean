@@ -14,7 +14,7 @@ set_option quotPrecheck false
 set_option linter.unusedSectionVars false
 
 open CategoryTheory Module Module.End TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct
 
 namespace ClassicalFPP.BottomLayerCartan
@@ -26,8 +26,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P} (C : BottomLayerCartan D Q)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "hC" => C.ambientPoints
@@ -46,7 +46,7 @@ local notation "N" => Q.oppositeRadical.comap P.k.incl
 set_option hygiene false in
 local notation:max "X" Z:arg => Q.normalizedCoinduced.{u, u, u} Z
 
-variable (T : GKModule.{u} (P.compactLiePair C.ambientPoints)) [FiniteDimensional ℂ T.V]
+variable (T : Representations.{u} (P.compactLiePair C.ambientPoints)) [FiniteDimensional ℂ T.V]
 
 local notation "Tₗ" => (restrictLieFunctor (H).incl (hinc) (hi)).obj
   (restrictCompact (Q.compactLiePairRestriction hC) T)
@@ -91,7 +91,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Under the bottom-layer grading bound, the compact factor of a
 relative cochain descends to the opposite compact nilradical quotient. -/
 theorem relativeCochain_tensorEvaluation_factors_through_compactCoinvariants
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (s : ℂ) (hs : ∀ z, (Q.normalizedLevi Z).action Q.gradingInLevi z = s • z)
     (hT : T.IsIrreducible) (μ : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = μ A • v)
@@ -105,8 +105,11 @@ theorem relativeCochain_tensorEvaluation_factors_through_compactCoinvariants
   classical
   let _ := (F n).coaction
   let _ := (X Z).coaction
-  let _ := ((W) n).coaction
-  let _ := (Tₗ).coaction
+  letI : TauCeti.Comodule ℂ B ((W) n).V :=
+    exteriorPowerComodule (quotientAdjointComodule (H) (M) (L) (hi) hB) n
+  letI := (Tₗ).coaction
+  have hF : (F n).coaction = tensor ℂ B ((W) n).V (Tₗ).V :=
+    C.relativeExteriorTensor_coaction T n
   refine fun f w ↦ ?_
   let AW : Module.End ℂ ((W) n).V := coactComponent (tangentFunctional B t)
   let AT : Module.End ℂ T.V := T.action Q.compactGradingElement
@@ -150,7 +153,8 @@ theorem relativeCochain_tensorEvaluation_factors_through_compactCoinvariants
     have hlt : (a j + (d i + r)).re < s.re := by simp only [Complex.add_re]; linarith
     exact tensor_evaluation_eq_zero_of_grading_lt
       (V₁ := ((W) n).V) (V₂ := (Tₗ).V) (V₃ := (X Z).V) t s (a j) (d i + r)
-      hlow (b j) y (hb j) ((LinearMap.congr_fun hAT y).symm.trans hy') hlt f
+      hlow (b j) y (hb j) ((LinearMap.congr_fun hAT y).symm.trans hy') hlt
+        (homAlongCoaction (b := (X Z).coaction) hF rfl f)
   have hN (j : J) (i : I) (x : N) : f (b j ⊗ₜ[ℂ] T.action x (c i)) = 0 := by
     let k : P.k →ₗ[ℂ] (X Z).V := f.toLinearMap.comp
       ((TensorProduct.mk ℂ ((W) n).V T.V (b j)).comp

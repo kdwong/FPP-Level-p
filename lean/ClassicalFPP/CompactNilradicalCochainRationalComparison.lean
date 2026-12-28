@@ -16,9 +16,9 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (Y : GKModule.{u} (Q.compactLieAtLeviGroup hC))
+  (Y : Representations.{u} (Q.compactLieAtLeviGroup hC))
 
 local notation "N" => Q.u.comap P.k.incl
 local notation "W" => Q.compactNilradicalLeviModule hC hB
@@ -43,6 +43,7 @@ theorem compactNilradicalCochainEval_colinear (n : ℕ) :
     atPoint k.ofConv (cochainComodule cN Y.coaction hB n) (E n z)
   rw [cochainComodule_atPoint]
   have h := cochainPairEval_atPoint hB W Yₗ k n z
+  rw [Q.compactNilradicalLeviRestriction_coaction hC hB Y] at h
   change E n (atPoint k.ofConv ((J).term n).coaction z) =
     (atPoint k.ofConv Y.coaction).compAlternatingMap
       ((E n z).compLinearMap (atPoint (k⁻¹).ofConv (W).coaction)) at h

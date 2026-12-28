@@ -14,7 +14,7 @@ universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : RationalComodule.AlgebraicPointsSeparate B)
@@ -22,7 +22,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
   (hder : letI := P.adjoint
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
-  (Y : GKModule.{u} P)
+  (Y : Representations.{u} P)
 
 local notation "Z" => relativeExteriorGKModule H P Q hP hi hB hinc hder
 local notation "X" => relativeInducedPair H P Q hP hi hB hinc hder
@@ -188,16 +188,16 @@ def relativePairCochainComplexIso :
   exact relativePairCochainEquiv_comp H P Q hP hi hB hinc hder Y hQ i F
 
 /-- Relative cohomology computes Ext from the trivial algebraic joint module. -/
-def relativePairCohomologyIsoExt [EnoughProjectives (GKModule.{u} P)]
+def relativePairCohomologyIsoExt [EnoughProjectives (Representations.{u} P)]
     (hred : RationalComodule.IsLinearlyReductive.{u} B) (n : ℕ) :
-    ((Ext ℂ (GKModule.{u} P) n).obj (Opposite.op (relativePairTrivial P))).obj Y ≅
+    ((Ext ℂ (Representations.{u} P) n).obj (Opposite.op (relativePairTrivial P))).obj Y ≅
       (relativePairCochainComplex H P Q hP hi hB hinc hder Y hQ).homology n :=
   (relativePairProjectiveResolution H P Q hP hi hB hinc hder hQ hred).isoExt n Y ≪≫
     (HomologicalComplex.homologyFunctor _ _ n).mapIso
       (relativePairCochainComplexIso H P Q hP hi hB hinc hder Y hQ)
 
 /-- The relative cohomology is the derived-category Ext group from the trivial module. -/
-def relativePairCohomologyIsoDerivedExt [HasExt.{u} (GKModule.{u} P)]
+def relativePairCohomologyIsoDerivedExt [HasExt.{u} (Representations.{u} P)]
     (hred : RationalComodule.IsLinearlyReductive.{u} B) (n : ℕ) :
     (relativePairCochainComplex H P Q hP hi hB hinc hder Y hQ).homology n ≅
       ModuleCat.of ℂ (Abelian.Ext (relativePairTrivial P) Y n) :=

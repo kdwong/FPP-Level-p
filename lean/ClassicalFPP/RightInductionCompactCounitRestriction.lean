@@ -21,7 +21,7 @@ set_option quotPrecheck false
 set_option linter.unusedSectionVars false
 
 open CategoryTheory LieAlgebra Langlands.RealCoveringGroups TauCeti.Comodule
-open ClassicalFPP.GKModule ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.LieCochain
 open scoped TensorProduct
 
 namespace ClassicalFPP.BottomLayerCartan
@@ -33,8 +33,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P} (C : BottomLayerCartan D Q)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "hC" => C.ambientPoints
 local notation "hB" => C.leviPoints
@@ -69,9 +69,9 @@ local notation:max "δ" T:arg Z:arg => relativePairCochainDifferential (H) (M) (
 local notation "c" => Q.rightCohomologicalInduction_compactHomIsoRelativeCohomology
   hC hB C.ambient_isLinearlyReductive C.levi_isLinearlyReductive
 
-attribute [local instance] ClassicalFPP.GKModule.finiteDimensional_restrictCompact
+attribute [local instance] ClassicalFPP.Representations.finiteDimensional_restrictCompact
 
-variable (T : GKModule.{u} (P.compactLiePair C.ambientPoints)) [FiniteDimensional ℂ T.V] (Z : GKModule.{u} Q.leviPair)
+variable (T : Representations.{u} (P.compactLiePair C.ambientPoints)) [FiniteDimensional ℂ T.V] (Z : Representations.{u} Q.leviPair)
 
 /-- A compact highest vector is killed by the compact positive
 nilradical. Its action strictly increases real grading. -/

@@ -7,13 +7,13 @@ noncomputable section
 
 open CategoryTheory ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (γP : PairConjugation P) (hC : AlgebraicPointsSeparate C)
@@ -33,7 +33,7 @@ local notation "Γ" => zuckermanFunctor (Q := Q) hP r.coordinate.toCoalgHom.toLi
 /-- For compatible real forms, a comparison for ordinary contragredients gives
 the corresponding comparison for Hermitian duals. -/
 def hermitianRestrictionComparison
-    {R : GKModule.{u} P ⥤ GKModule.{u} Q}
+    {R : Representations.{u} P ⥤ Representations.{u} Q}
     (η : DP ⋙ R ≅ (Res).op ⋙ DQ) : HP ⋙ R ≅ (Res).op ⋙ HQ :=
   let χ := conjugateCompactRestrictionIso r γP hC γQ hB hLie hCoord
   let χ' : (CP).op ⋙ (Res).op ≅ (Res).op ⋙ (CQ).op :=
@@ -43,8 +43,8 @@ def hermitianRestrictionComparison
     Functor.isoWhiskerRight χ' DQ ≪≫ Functor.associator (Res).op (CQ).op DQ
 
 theorem hermitianRestrictionComparison_inv_app
-    {R : GKModule.{u} P ⥤ GKModule.{u} Q}
-    (η : DP ⋙ R ≅ (Res).op ⋙ DQ) (X : GKModule.{u} P) :
+    {R : Representations.{u} P ⥤ Representations.{u} Q}
+    (η : DP ⋙ R ≅ (Res).op ⋙ DQ) (X : Representations.{u} P) :
     (hermitianRestrictionComparison r hP hQ γP hC γQ hB hLie hCoord η).inv.app
         (Opposite.op X) =
       (DQ).map ((conjugateCompactRestrictionIso r γP hC γQ hB hLie hCoord).hom.app X).op ≫
@@ -58,10 +58,10 @@ theorem hermitianRestrictionComparison_inv_app
 /-- The Hermitian comparison with Zuckerman induction follows from the Bernstein
 adjunction and the ordinary contragredient comparison for completed restriction. -/
 def hermitianInductionComparison
-    {I : GKModule.{u} Q ⥤ GKModule.{u} P} {R : GKModule.{u} P ⥤ GKModule.{u} Q}
+    {I : Representations.{u} Q ⥤ Representations.{u} P} {R : Representations.{u} P ⥤ Representations.{u} Q}
     (hI : I ⊣ R) (η : DP ⋙ R ≅ (Res).op ⋙ DQ) : I.op ⋙ HP ≅ HQ ⋙ Γ :=
   dualInductionComparison hI (restrictCompactZuckermanAdjunction r hP)
     (restrictedHermitianDualAdjunction γP hC hP) (restrictedHermitianDualAdjunction γQ hB hQ)
     (hermitianRestrictionComparison r hP hQ γP hC γQ hB hLie hCoord η)
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

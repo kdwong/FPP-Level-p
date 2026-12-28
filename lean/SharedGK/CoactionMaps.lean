@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.GroupCoactions
 
 /-! Algebraic actions and intertwining maps from their coefficient maps. -/
@@ -20,12 +21,12 @@ theorem action_eq (H : HarishChandraPair K g) (c : TauCeti.Comodule ℂ H.group.
   MonoidHom.ext fun k ↦ LinearMap.ext fun v ↦ (canonicalPresentation H).action_apply c k v
 
 include hc in
-theorem compatible : IsGKModule H (action H.group c) σ := by
+theorem compatible_of_equations : IsGKModule H (action H.group c) σ := by
   rw [← action_eq]
   exact ((canonicalPresentation H).isGKModule_iff _ _).mpr hc
 
 /-- The actions on the original vector space determine the object. -/
-abbrev ofCoaction : GK.{u} H := ofActions (compatible c σ hc)
+abbrev ofCoaction : GK.{u} H := ofActions (compatible_of_equations c σ hc)
 
 theorem coaction_ofCoaction : (ofCoaction c σ hc).coaction = c :=
   (rational_iff_unique_coaction.mp ((ofCoaction c σ hc).isGK.1)).unique

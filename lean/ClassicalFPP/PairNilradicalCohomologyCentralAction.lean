@@ -17,11 +17,11 @@ universe u
 
 variable {A g l V : Type u} [CommRing A] [Bialgebra ℂ A]
   [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g] [LieRing l] [LieAlgebra ℂ l]
-  {P : PairCoordinates A l}
+  {P : GKCoordinates A l} [P.Presentation]
   (N : LieSubalgebra ℂ g) (j : l →ₗ⁅ℂ⁆ g) (β : l →ₗ⁅ℂ⁆ Module.End ℂ N)
   [AddCommGroup V] [Module ℂ V] [Module (UniversalEnvelopingAlgebra ℂ g) V]
   [IsScalarTower ℂ (UniversalEnvelopingAlgebra ℂ g) V]
-  (J : GKModule.Cochain.{u} P)
+  (J : Representations.Cochain.{u} P)
   (e : ∀ n, (J.term n).V ≃ₗ[ℂ] Cochain N V n)
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ
@@ -123,8 +123,8 @@ theorem pairCohomology_normalizer_eq_scalar
   let iso := inducedEnvelopingCochainComplexIso N J.underlyingComplex e (by
     intro i v
     have hdi : (J.underlyingComplex.d i (i + 1)).hom = J.d i := by
-      change (GKModule.forgetLinear.map (J.toCategorical.d i (i + 1))).hom = J.d i
-      rw [GKModule.Cochain.toCategorical_d]
+      change (Representations.forgetLinear.map (J.toCategorical.d i (i + 1))).hom = J.d i
+      rw [Representations.Cochain.toCategorical_d]
       rfl
     change e (i + 1) ((J.underlyingComplex.d i (i + 1)).hom v) = _
     rw [hdi]

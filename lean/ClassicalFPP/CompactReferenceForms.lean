@@ -12,7 +12,7 @@ import Mathlib.Analysis.InnerProductSpace.Adjoint
 noncomputable section
 
 open CategoryTheory LieAlgebra LieModule Matrix
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open Langlands.RealCoveringGroups Langlands.RootData
 open scoped TensorProduct ComplexConjugate
 
@@ -24,7 +24,7 @@ universe u
 
 variable {A₀ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
-  [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] (P : CartanPair A₀ g₀)
+  [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] (P : CartanPair A₀ g₀) [P.pairCoordinates.Presentation]
 
 local notation "𝒜" => ℂ ⊗[ℝ] A₀
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
@@ -58,7 +58,7 @@ private theorem compactRealElement_center (Y : 𝔨₀)
 /-- The enveloping algebra of a connected compact Lie pair acts on each
 irreducible finite-dimensional module through the full endomorphism algebra. -/
 theorem compactEnveloping_action_surjective (hA : AlgebraicPointsSeparate 𝒜)
-    (T : GKModule.{u} (P.compactLiePair hA)) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} (P.compactLiePair hA)) [FiniteDimensional ℂ T.V]
     (hconn : ∀ a : 𝒜, a * a = a → a = 0 ∨ a = 1) (hT : T.IsIrreducible) :
     Function.Surjective (UniversalEnvelopingAlgebra.lift ℂ T.action) := by
   letI : FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ 𝒜) :=
@@ -78,7 +78,7 @@ theorem compactEnveloping_action_surjective (hA : AlgebraicPointsSeparate 𝒜)
   exact ha v
 
 private theorem compact_trace_re_of_real_highestWeight (hA : AlgebraicPointsSeparate 𝒜)
-    (T : GKModule.{u} (P.compactLiePair hA)) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} (P.compactLiePair hA)) [FiniteDimensional ℂ T.V]
     (D : CompactWeightData P) (μ : Module.Dual ℂ D.h)
     (hμ : ∀ H : D.h, ∀ Y : 𝔨₀, ((H : 𝔨) : 𝔤) = Complex.I ⊗ₜ[ℝ] (Y : g₀) → (μ H).im = 0)
     (hgen : Function.Surjective (UniversalEnvelopingAlgebra.lift ℂ T.action))
@@ -176,7 +176,7 @@ private theorem compact_trace_re_of_real_highestWeight (hA : AlgebraicPointsSepa
 weight real on the imaginary compact Cartan admits an invariant positive
 Hermitian reference form for its original rational action. -/
 theorem compact_exists_positive_reference_of_real_highestWeight (hA : AlgebraicPointsSeparate 𝒜)
-    (T : GKModule.{u} (P.compactLiePair hA)) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} (P.compactLiePair hA)) [FiniteDimensional ℂ T.V]
     (hconn : ∀ a : 𝒜, a * a = a → a = 0 ∨ a = 1)
     (hreal : P.AdjointDefinedOverReal) (hT : T.IsIrreducible)
     (D : CompactWeightData P) (μ : Module.Dual ℂ D.h)
@@ -362,6 +362,8 @@ theorem isRealWeight_of_isLambdaA {μ ν : C.Weight} (h : C.IsLambdaA μ ν) :
   have hr := C.isRealWeight_compactRho H Y hY
   have hμ := h.1.1 H Y hY
   simpa only [LinearMap.add_apply, two_nsmul, Complex.add_im, hr, add_zero] using hμ
+
+variable [P.pairCoordinates.Presentation] [Q.ambientPair.Presentation]
 
 /-- A compact type of real highest weight has a positive reference form
 on the original compact Lie pair, in the universe of the ambient module. -/

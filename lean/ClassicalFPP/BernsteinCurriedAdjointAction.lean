@@ -3,7 +3,7 @@ import ClassicalFPP.CompletedRestrictionAdjoint
 
 noncomputable section
 
-open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.GKModule
+open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.Representations
 
 namespace ClassicalFPP.PairHecke
 
@@ -18,8 +18,8 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g}
-  (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
@@ -48,23 +48,23 @@ attribute [local irreducible] bernsteinFunctor completedRestrictionFunctor
 
 set_option maxHeartbeats 1850000 in
 set_option backward.isDefEq.respectTransparency false in
-private theorem bernsteinCurriedAdjoint_projection_evaluation (Y : GKModule.{u} Q) :
+private theorem bernsteinCurriedAdjoint_projection_evaluation (Y : Representations.{u} Q) :
     (p).hom.app Y ≫ (Ind).map ((ν).app Y) = (μ).app ((Ind).obj Y) := by
   let A : (Ind) ⊣ (Res) := bernsteinCompletedAdjunction D hD hDfin S hS hSfin r hP hQ
   let e := completedRestrictionTensorDualNatIso D hD hDfin S hS hSfin r hP hQ i₀ h₀ hC hB (U)
-  have he (Z : GKModule.{u} P) :
+  have he (Z : Representations.{u} P) :
       (Res).map ((μᵛ).app Z) ≫ e.hom.app Z = (νᵛ).app ((Res).obj Z) :=
     completedRestriction_adjointAction D hD hDfin S hS hSfin r hP hQ i₀ h₀ hder hC hB Z
   exact leftAdjointProjection_evaluation A (tensorDualAdjunction hC (U))
     (tensorDualAdjunction hB (U₀)) e (μ) (ν) he Y
 
-variable [EnoughProjectives (GKModule.{u} Q)]
+variable [EnoughProjectives (Representations.{u} Q)]
 
 set_option maxHeartbeats 1400000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The transpose of the Lie algebra action on a derived Bernstein module
 corresponds to the derived transpose of the inducing action. -/
-theorem bernsteinDerived_adjointAction_curried {X : GKModule.{u} Q}
+theorem bernsteinDerived_adjointAction_curried {X : Representations.{u} Q}
     (J : ProjectiveResolution X) (n : ℕ) :
     (μᵛ).app (((LInd) n).obj X) ≫
       (bernsteinDerivedContragredientProjectionObj D hD hDfin S hS hSfin r hP hQ

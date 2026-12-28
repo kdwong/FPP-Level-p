@@ -7,13 +7,13 @@ noncomputable section
 open CategoryTheory TauCeti.Comodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {A g : Type u} [CommRing A] [Bialgebra ℂ A]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g}
-  (T X : GKModule.{u} P)
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates A g} [P.Presentation]
+  (T X : Representations.{u} P)
 
 /-- For a full compact algebraic pair, pair-morphism evaluation and rational
 comodule evaluation have the same image. -/
@@ -55,4 +55,4 @@ theorem range_homTensorEvaluation_eq_iSup
   exact (range_homTensorEvaluation_eq_rationalEvaluation T X hfull).trans
     RationalComodule.range_evaluation
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

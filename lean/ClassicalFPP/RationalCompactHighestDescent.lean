@@ -20,7 +20,7 @@ universe u
 variable {A₀ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  (P : CartanPair A₀ g₀) (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
+  (P : CartanPair A₀ g₀) [P.pairCoordinates.Presentation] (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
   (D : CompactWeightData P)
 
 local notation "K" => P.compactLiePair hA
@@ -31,15 +31,15 @@ representation, its highest weight occurs in a rational compact type. -/
 theorem exists_compactType_of_nonzero_lieTensorMap
     {M : Type u} [AddCommGroup M] [Module ℂ M]
     [LieRingModule P.k M] [LieModule ℂ P.k M] [LieModule.IsIrreducible ℂ P.k M]
-    (T W : GKModule.{u} K) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ W.V]
+    (T W : Representations.{u} K) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ W.V]
     (μ : Module.Dual ℂ D.h) (v : M)
     (hv : IsHighestWeightVector D.h (positiveRootSubalgebra D.h D.positiveElement) μ v)
     (f : M ⊗[ℂ] T.V →ₗ[ℂ] W.V) (hf : f ≠ 0)
     (hLie : ∀ (x : P.k) (m : M) (t : T.V),
       f (⁅x, m⁆ ⊗ₜ[ℂ] t + m ⊗ₜ[ℂ] T.action x t) = W.action x (f (m ⊗ₜ[ℂ] t))) :
     ∃ δ : CompactType A₀, D.IsHighestWeight δ μ := by
-  let Y := GKModule.tensorProduct W (GKModule.finiteDualModule hA T) hA
-  let e : Y.V ≃ₗ[ℂ] (T.V →ₗ[ℂ] W.V) := GKModule.tensorDualEval hA T W
+  let Y := Representations.tensorProduct W (Representations.finiteDualModule hA T) hA
+  let e : Y.V ≃ₗ[ℂ] (T.V →ₗ[ℂ] W.V) := Representations.tensorDualEval hA T W
   let j : M →ₗ[ℂ] Y.V := e.symm.toLinearMap.comp (TensorProduct.curry f)
   have hj (m : M) (t : T.V) : e (j m) t = f (m ⊗ₜ[ℂ] t) := by
     change e (e.symm (TensorProduct.curry f m)) t = _
@@ -50,7 +50,7 @@ theorem exists_compactType_of_nonzero_lieTensorMap
     apply LinearMap.ext
     intro t
     change e (j ⁅x, m⁆) t = e (Y.action x (j m)) t
-    rw [GKModule.tensorDualEval_action, hj, hj, hj, eq_sub_iff_add_eq, ← map_add]
+    rw [Representations.tensorDualEval_action, hj, hj, hj, eq_sub_iff_add_eq, ← map_add]
     exact hLie x m t
   letI : LieRingModule P.k Y.V := LieRingModule.compLieHom _ Y.action
   letI : LieModule ℂ P.k Y.V := LieModule.compLieHom _ Y.action

@@ -74,7 +74,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 /-- At the parabolic grading element, the two determinant shifts differ by
@@ -87,4 +88,3 @@ theorem determinantTrace_eq_compactRadicalTrace_add_noncompactShift :
   exact Q.determinantTrace_eq_compactRadicalTrace_add C.ambientPoints C.leviPoints _
 
 end ClassicalFPP.BottomLayerCartan
-

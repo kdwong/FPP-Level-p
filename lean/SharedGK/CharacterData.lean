@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.TwistEquations
 import SharedGK.StandardCoordinates
 import ClassicalFPP.RationalPoints
@@ -22,10 +23,10 @@ open RationalComodule
 universe u
 
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g}
 
 /-- An algebraic character of a pair, including its infinitesimal character. -/
-structure PairCharacter (P : PairCoordinates B g) where
+structure PairCharacter (P : GKCoordinates B g) where
   value : GroupLike ℂ B
   differential : g →ₗ⁅ℂ⁆ ℂ
   adjoint : ∀ x, differential.toLinearMap.rTensor B (P.adjoint.coact x) =

@@ -8,7 +8,7 @@ set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -20,11 +20,11 @@ universe u
 variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  (Q : ProperThetaStableParabolic P B)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (Z : GKModule.{u} Q.leviPair)
-  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (Z : Representations.{u} Q.leviPair)
+  (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
 
 local notation "N" => Q.compactOppositeNilradical
 local notation "cN" => Q.compactOppositeRadicalCoaction hC hB
@@ -79,7 +79,6 @@ theorem compactBottomLayerAveragedCoefficientHom_postcompose (p : V ⟶ V)
     letI := cU
     Aver (exteriorChainMap LinearMap.id (linearMap (qmap p)) d q) =
       (pU p).comp (Aver q) := by
-  trace "compact averaged naturality: entered proof"
   letI := (TR).coaction
   letI := finiteDual (TR).coaction hB
   letI := cU
@@ -88,7 +87,6 @@ theorem compactBottomLayerAveragedCoefficientHom_postcompose (p : V ⟶ V)
   let r₀ := (TensorProduct.assoc ℂ (L) Z.V (TD).V).symm.toLinearMap
   let e := (dualTensorHom ℂ (TR).V U).comp
     (TensorProduct.comm ℂ U (Module.Dual ℂ (TR).V)).toLinearMap
-  trace "compact averaged naturality: coefficient maps"
   have hq : r₀ (exteriorChainMap LinearMap.id (linearMap (qmap p)) d q) = P₀ (r₀ q) := by
     have hlin : r₀.comp (exteriorChainMap LinearMap.id (linearMap (qmap p)) d) =
         P₀.toLinearMap.comp r₀ := by
@@ -106,7 +104,6 @@ theorem compactBottomLayerAveragedCoefficientHom_postcompose (p : V ⟶ V)
         rfl
       exact LinearMap.congr_fun ht y
     exact LinearMap.congr_fun hlin q
-  trace "compact averaged naturality: chain tensor identity"
   have he (v : U ⊗[ℂ] Module.Dual ℂ (TR).V) (w : (TR).V) :
       e (P₀ v) w = pU p (e v w) := by
     have hlin : e.comp P₀.toLinearMap = (LinearMap.compRight ℂ (pU p).toLinearMap).comp e := by
@@ -117,13 +114,11 @@ theorem compactBottomLayerAveragedCoefficientHom_postcompose (p : V ⟶ V)
       change (f x) • pU p u = pU p ((f x) • u)
       exact ((pU p).toLinearMap.map_smul (f x) u).symm
     exact LinearMap.congr_fun (LinearMap.congr_fun hlin v) w
-  trace "compact averaged naturality: dual tensor identity"
   let avg : Module.End ℂ (U ⊗[ℂ] Module.Dual ℂ (TR).V) :=
     CompactHecke.averageAtTrivial («V» := U ⊗[ℂ] Module.Dual ℂ (TR).V) S hS j₀
   have hav (z : Chains (N) (Y).V d) : (Aver z).toLinearMap = e (avg (r₀ z)) :=
     rightDualCoinvariantHomEquiv_mkQ (W := (TR).V) («U» := U)
       (TR).coaction cU hB S hS j₀ hj₀ (r₀ z)
-  trace "compact averaged naturality: explicit averaged evaluation"
   apply Hom.ext
   intro w
   calc
@@ -152,7 +147,7 @@ local notation "eO" => PairHecke.enoughProjectives S hS hSfin
   (Q.compactOppositeParabolicPair_preservesBracket hC hB)
 local notation "DB" => PairHecke.bernsteinDerived D hD hDfin S hS hSfin r
   (P.compactLiePair_preservesBracket hC) (Q.compactLieAtLeviGroup_preservesBracket hC)
-local notation "W" => (Q.oppositeInducedCompactSubmodule hC Z).asGKModule
+local notation "W" => (Q.oppositeInducedCompactSubmodule hC Z).asGK
 local notation "K" => Q.compactOppositeNilradicalChainComplex hC hB Y
 local notation "bU" => Q.compactBottomLayer_compactHomIsoNilradicalHomology hC hB
   D hD hDfin S hS hSfin i₀ h₀ T l hl h₁ Z d
@@ -161,7 +156,7 @@ local notation "Phi" => Q.compactBottomLayer_compactHomIsoLeviHom hC hB T Z
 local notation "OT" => Q.compactOppositeTypeCoefficient hC hB T
 local notation "QT" => Q.CompactOppositeNilradicalCoinvariants hC hB (OT)
 local notation "cQT" => Q.compactOppositeNilradicalCoinvariantCoaction hC hB (OT)
-local notation "ρT" => (GKModule.action (OT)).toLinearMap.comp (LieSubalgebra.incl (N)).toLinearMap
+local notation "ρT" => (Representations.action (OT)).toLinearMap.comp (LieSubalgebra.incl (N)).toLinearMap
 local notation "pT" => (actionCoinvariantRelations (ρT)).mkQ
 
 set_option maxHeartbeats 1600000 in
@@ -176,7 +171,6 @@ theorem compactBottomLayer_compactHomIsoLeviHom_postcompose
     ∀ f : T ⟶ ((DB d).obj W),
       (Phi).hom (f ≫ (DB d).map (Q.compactBottomLayerSourceEnd hC hB Z p)) =
       (pU p).comp ((Phi).hom f) := by
-  trace "compact Levi naturality: entered proof"
   letI := eM
   letI := eO
   letI := (TR).coaction
@@ -186,23 +180,17 @@ theorem compactBottomLayer_compactHomIsoLeviHom_postcompose
   intro f
   let u := (DB d).map (Q.compactBottomLayerSourceEnd hC hB Z p)
   let F := Q.compactOppositeNilradicalCoefficientChainMap hC hB (qmap p)
-  trace "compact Levi naturality: coefficient complex maps"
   have hπ : Function.Surjective ((K).homologyπ d) :=
     (ModuleCat.epi_iff_surjective ((K).homologyπ d)).mp inferInstance
-  trace "compact Levi naturality: homology projection surjective"
   let v₀ : (K).homology d := (bU).hom f
-  trace "compact Levi naturality: explicit homology value"
   let ω : (K).cycles d := Classical.choose (hπ v₀)
   have hω : (K).homologyπ d ω = (bU).hom f := Classical.choose_spec (hπ v₀)
-  trace "compact Levi naturality: homology representative"
   let rel := CompactHecke.coinvariantRelations B (Chains (N) (Y).V d)
   let q : Chains (N) (Y).V d := Classical.choose (rel.mkQ_surjective ((K).iCycles d ω))
-  trace "compact Levi naturality: chain lift chosen"
   have hq : rel.mkQ q = (K).iCycles d ω :=
     Classical.choose_spec (rel.mkQ_surjective ((K).iCycles d ω))
   let ω' := HomologicalComplex.cyclesMap F d ω
   let q' := exteriorChainMap LinearMap.id (linearMap (qmap p)) d q
-  trace "compact Levi naturality: chosen homology representatives"
   have h₁' : (bU).hom (f ≫ u) = (K).homologyπ d ω' := by
     have hn := Q.compactBottomLayer_compactHomIsoNilradicalHomology_naturality
       hC hB Z D hD hDfin S hS hSfin i₀ h₀ T l hl h₁ p d
@@ -212,24 +200,20 @@ theorem compactBottomLayer_compactHomIsoLeviHom_postcompose
       _ = (K).homologyπ d ω' := by
         rw [← hω]
         exact congrArg (fun e ↦ e ω) (HomologicalComplex.homologyπ_naturality F d)
-  trace "compact Levi naturality: homology naturality"
   have hq' : (K).iCycles d ω' = compactAbsoluteChainProjection (cN) (Y).coaction d q' := by
     have he := congrArg (fun e ↦ e ω) (HomologicalComplex.cyclesMap_i F d)
     change (K).iCycles d ω' = F.f d ((K).iCycles d ω) at he
     rw [← hq, Q.compactOppositeNilradicalCoefficientChainMap_projection] at he
     exact he
-  trace "compact Levi naturality: chain representatives"
   have hA := Q.compactBottomLayer_compactHomIsoLeviHom_coefficient hC hB Z T
     S hS j₀ hj₀ D hD hDfin hSfin i₀ h₀ l hl h₁ f ω hω.symm q hq.symm
   have hB' := Q.compactBottomLayer_compactHomIsoLeviHom_coefficient hC hB Z T
     S hS j₀ hj₀ D hD hDfin hSfin i₀ h₀ l hl h₁ (f ≫ u) ω' h₁' q' hq'
-  trace "compact Levi naturality: coefficient identities"
   apply Hom.toLinearMap_injective
   apply Submodule.quot_hom_ext (p := actionCoinvariantRelations (ρT))
   intro x
   have he := Q.compactBottomLayerAveragedCoefficientHom_postcompose
     hC hB Z T S hS j₀ hj₀ p q
-  trace "compact Levi naturality: final comparison"
   calc
     (Phi).hom (f ≫ u) (pT x) = Aver q' x := (LinearMap.congr_fun hB' x).symm
     _ = pU p (Aver q x) := congrArg (fun k ↦ k x) he

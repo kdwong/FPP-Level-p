@@ -1,6 +1,6 @@
+import SharedGK.Basic
 import Mathlib.RingTheory.SimpleModule.Isotypic
 import ClassicalFPP.PointRepresentation
-import SharedGK.SeparatingPoints
 import SharedGK.Multiplicities
 import Mathlib.RepresentationTheory.Semisimple
 import Mathlib.Algebra.DirectSum.Module

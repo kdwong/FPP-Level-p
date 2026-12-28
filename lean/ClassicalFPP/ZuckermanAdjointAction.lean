@@ -7,15 +7,15 @@ noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule TauCeti.Comodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
 
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates C g} {Q : PairCoordinates B g}
-  (r : PairCoordinates.CompactRestriction P Q)
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hder : letI := P.adjoint
     ∀ (D : AlgebraicGroupLieAlgebra ℂ C) (x : g),
@@ -31,23 +31,24 @@ local notation "μ" => adjointActionNatTrans P hP hder hC
 
 private theorem restrictAdjoint_atPoint (p : B →ₐ[ℂ] ℂ) (x : g) :
     atPoint p (T₀).coaction x = atPoint p Q.adjoint x := by
+  rw [restrictCompact_coaction, adjointModule_coaction]
   let k : (g ⊗[ℂ] B) →ₗ[ℂ] g := LinearMap.tensorComponent p.toLinearMap
   change k (r.coordinate.toCoalgHom.toLinearMap.lTensor g (P.adjoint.coact x)) =
     k (Q.adjoint.coact x)
   exact congrArg k (LinearMap.congr_fun r.adjoint_eq x).symm
 
 /-- Evaluation by the ambient Lie algebra, viewed as a representation of the smaller compact group. -/
-def restrictedAdjointAction : F₀ ⟶ 𝟭 (GKModule.{u} Q) :=
+def restrictedAdjointAction : F₀ ⟶ 𝟭 (Representations.{u} Q) :=
   actionAlongNatTrans hB (T₀) (LinearMap.id : (T₀).V →ₗ[ℂ] g) (fun _ _ ↦ rfl)
     (restrictAdjoint_atPoint r hP hder)
 
 local notation "ν" => restrictedAdjointAction r hP hder hB
 
-@[simp] theorem restrictedAdjointAction_apply (Y : GKModule.{u} Q) (v : Y.V) (x : g) :
+@[simp] theorem restrictedAdjointAction_apply (Y : Representations.{u} Q) (v : Y.V) (x : g) :
     linearMap ((ν).app Y) (v ⊗ₜ[ℂ] x) = Y.action x v := rfl
 
 /-- Compact restriction commutes with evaluation by the ambient Lie algebra. -/
-theorem restrictCompact_adjointAction (X : GKModule.{u} P) :
+theorem restrictCompact_adjointAction (X : Representations.{u} P) :
     (restrictCompactTensorIso r hC hB (T)).hom.app X ≫ (ν).app ((Res).obj X) =
       (Res).map ((μ).app X) := by
   apply hom_ext
@@ -73,7 +74,7 @@ local notation "η" => zuckermanTensorDualIso r hC hB (T) hP
 set_option maxHeartbeats 800000 in
 /-- Under ordinary Zuckerman induction the projection formula carries the
 transpose of the ambient action to the transpose of the restricted action. -/
-theorem zuckerman_adjointAction (Y : GKModule.{u} Q) :
+theorem zuckerman_adjointAction (Y : Representations.{u} Q) :
     (μᵛ).app ((Γ).obj Y) ≫ (η).hom.app Y = (Γ).map ((νᵛ).app Y) :=
   rightAdjointProjection_transpose (restrictCompactZuckermanAdjunction r hP)
     (tensorDualAdjunction hC (T)) (tensorDualAdjunction hB (T₀))
@@ -91,7 +92,7 @@ local notation "RΓ" => zuckermanDerived hP hQ r.coordinate.toCoalgHom.toLinearM
 set_option maxHeartbeats 1000000 in
 /-- The transpose of the ambient Lie algebra action on right derived Zuckerman
 induction is obtained by applying the derived functor to the restricted action. -/
-theorem zuckermanDerived_adjointAction (Y : GKModule.{u} Q)
+theorem zuckermanDerived_adjointAction (Y : Representations.{u} Q)
     (I : CategoryTheory.InjectiveResolution Y) (n : ℕ) :
     (μᵛ).app ((RΓ n).obj Y) ≫
       (zuckermanDerivedTensorDualIsoObj r hC hB (T) hP hQ Y I n).hom =
@@ -100,4 +101,4 @@ theorem zuckermanDerived_adjointAction (Y : GKModule.{u} Q)
   exact RightDerived.projectionIsoObj_app_compatibility Γ G G₀ η n (μᵛ) (νᵛ)
     (zuckerman_adjointAction r hP hder hC hB) I
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

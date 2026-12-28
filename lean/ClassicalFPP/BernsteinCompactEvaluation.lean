@@ -18,18 +18,18 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  [EnoughProjectives (GKModule.{u} Q)]
+  [EnoughProjectives (Representations.{u} Q)]
 
 local notation "Ind" => bernsteinFunctor D hD hDfin S hS hSfin r hP hQ
 local notation "DInd" => bernsteinDerived D hD hDfin S hS hSfin r hP hQ
 
 /-- Equivariant Hom into an injective object computes evaluation of the left derived
 Bernstein functors on any projective resolution. -/
-def bernsteinDerivedHomIsoCochain (T : GKModule.{u} P) [Injective T]
-    (V : GKModule.{u} Q) (J : ProjectiveResolution V) (n : ℕ) :
+def bernsteinDerivedHomIsoCochain (T : Representations.{u} P) [Injective T]
+    (V : Representations.{u} Q) (J : ProjectiveResolution V) (n : ℕ) :
     ModuleCat.of ℂ ((DInd n).obj V ⟶ T) ≅
       (ChainComplex.linearYonedaObj (((Ind).mapHomologicalComplex (.down ℕ)).obj J.complex) ℂ T).homology n :=
   ((linearYoneda ℂ _).obj T).mapIso
@@ -41,10 +41,10 @@ is computed by the cochain complex of maps from the Bernstein images of a projec
 def bernsteinCompactHomIsoCochain
     (hfull : Function.Surjective P.inclusion) (hC : RationalComodule.AlgebraicPointsSeparate C)
     (l : WithConv (C →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : C) = 1)
-    (T : GKModule.{u} P) (V : GKModule.{u} Q) (J : ProjectiveResolution V) (n : ℕ) :
+    (T : Representations.{u} P) (V : Representations.{u} Q) (J : ProjectiveResolution V) (n : ℕ) :
     ModuleCat.of ℂ ((DInd n).obj V ⟶ T) ≅
       (ChainComplex.linearYonedaObj (((Ind).mapHomologicalComplex (.down ℕ)).obj J.complex) ℂ T).homology n := by
-  letI := GKModule.injective_of_full_compact hfull hC l hl h₁ T
+  letI := Representations.injective_of_full_compact hfull hC l hl h₁ T
   exact bernsteinDerivedHomIsoCochain D hD hDfin S hS hSfin r hP hQ T V J n
 
 end ClassicalFPP.PairHecke

@@ -23,8 +23,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (X : GKModule.{u} Q.ambientPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (X : Representations.{u} Q.ambientPair)
   (hB : AlgebraicPointsSeparate B) (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
 
 local notation "N" => P.k.comap Q.u.incl
@@ -32,13 +32,10 @@ local notation "T" => Q.u ⧸ (N).toSubmodule
 local notation "E" => fun r ↦ ⋀[ℂ]^r T
 local notation "D" => fun r ↦ Module.Dual ℂ (E r)
 local notation "cD" => Q.transverseExteriorDualCoaction hB hC
-local notation "cN" => Q.compactRadicalComodule hC hB
 local notation "F" => fun r s ↦ Q.transverseExteriorDualSpectralSubcomodule hB hC r
   {z : ℂ | s ≤ z.re}
 local notation "H" => Q.transverseExteriorDualHigherSubmodule hB hC
-local notation "A" => Q.compactRadical_transverseExteriorDualAction
 local notation "Act" => (X.action.comp (Q.u.incl.comp (N).incl)).toLinearMap
-local notation "br" => (LieAlgebra.ad ℂ N).toLinearMap
 
 private local instance (r : ℕ) : FiniteDimensional ℂ (E r) :=
   Module.Finite.of_basis ((Module.finBasis ℂ T).exteriorPower r)

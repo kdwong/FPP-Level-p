@@ -19,9 +19,9 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  (Q : ProperThetaStableParabolic P B)
-  (hB : AlgebraicPointsSeparate B) (X : GKModule.{u} Q.ambientPair)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (hB : AlgebraicPointsSeparate B) (X : Representations.{u} Q.ambientPair)
 
 local instance : TauCeti.Comodule ℂ B X.V := X.coaction
 
@@ -48,8 +48,7 @@ def nilradicalCochainValueEnd (p : letI := X.coaction; Hom ℂ B X.V X.V) (n : �
       E n (atPoint q.ofConv ((J).term n).coaction z) =
         (atPoint q.ofConv X.coaction).compAlternatingMap
           ((E n z).compLinearMap (atPoint (q⁻¹).ofConv Q.radicalCoaction)) := by
-    letI : FiniteDimensional ℂ (Q.radicalLeviModule hB).V := inferInstanceAs (FiniteDimensional ℂ Q.u)
-    exact cochainPairEval_atPoint hB (Q.radicalLeviModule hB) (Q.leviRestriction X) q n z
+    exact Q.nilradicalCochainEval_atPoint hB X q n z
   refine ⟨valueEnd, colinear_of_algebraicPoints hB valueEnd (fun q z ↦ ?_)⟩
   apply (E n).injective
   have hF (v : ((J).term n).V) : E n (valueEnd v) = p.toLinearMap.compAlternatingMap (E n v) :=

@@ -8,95 +8,56 @@ noncomputable section
 open scoped TensorProduct
 open CategoryTheory
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {A g : Type*} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g}
+  {P : GKCoordinates A g} [R : P.Presentation]
 
-theorem intertwines_id (X : GKModule.{u} P) : X.Intertwines X LinearMap.id := by
+theorem intertwines_id (X : Representations.{u} P) : X.Intertwines X LinearMap.id := by
   refine ⟨fun _ _ ↦ rfl, ?_⟩
   rw [TensorProduct.map_id, LinearMap.id_comp, LinearMap.comp_id]
 
-private def morphisms (X Y : GKModule.{u} P) : Submodule ℂ (X.V →ₗ[ℂ] Y.V) where
-  carrier := {f | X.Intertwines Y f}
-  zero_mem' := intertwines_zero X Y
-  add_mem' := by
-    intro f f' hf hf'
-    change X.Intertwines Y f at hf
-    change X.Intertwines Y f' at hf'
-    refine ⟨fun z v ↦ ?_, ?_⟩
-    · simp only [LinearMap.add_apply, map_add, hf.1, hf'.1]
-    · change Y.coact.comp (f + f') = ((f + f').rTensor A).comp X.coact
-      rw [LinearMap.comp_add, LinearMap.rTensor_add, LinearMap.add_comp, hf.2, hf'.2]
-      rfl
-  smul_mem' := by
-    intro c f hf
-    change X.Intertwines Y f at hf
-    refine ⟨fun z v ↦ ?_, ?_⟩
-    · simp only [LinearMap.smul_apply, map_smul, hf.1]
-    · change Y.coact.comp (c • f) = ((c • f).rTensor A).comp X.coact
-      rw [LinearMap.comp_smul, LinearMap.rTensor_smul, LinearMap.smul_comp, hf.2]
-      rfl
+open Langlands.HarishChandra
 
-/-- The category of algebraic joint modules and their equivariant linear maps. -/
-instance : Category.{u} (GKModule.{u} P) where
-  Hom X Y := morphisms X Y
-  id X := ⟨LinearMap.id, intertwines_id X⟩
-  comp f h := ⟨h.val.comp f.val, intertwines_comp h.property f.property⟩
-  id_comp f := Subtype.ext (LinearMap.comp_id f.val)
-  comp_id f := Subtype.ext (LinearMap.id_comp f.val)
-  assoc f h k := Subtype.ext (LinearMap.comp_assoc f.val h.val k.val).symm
+abbrev linearMap {X Y : Representations.{u} P} (f : X ⟶ Y) : X.V →ₗ[ℂ] Y.V := GK.linear f
 
-abbrev linearMap {X Y : GKModule.{u} P} (f : X ⟶ Y) : X.V →ₗ[ℂ] Y.V := f.val
+theorem colinear_iff (X Y : Representations.{u} P) (f : X.V →ₗ[ℂ] Y.V) :
+    f.rTensor A ∘ₗ X.coact = Y.coact ∘ₗ f ↔
+    ∀ k v, f (X.compactAction k v) = Y.compactAction k (f v) := by
+  have h := R.colinear_iff X.coaction Y.coaction f
+  rwa [action_coaction, action_coaction] at h
 
-abbrev ofMap {X Y : GKModule.{u} P} (f : X.V →ₗ[ℂ] Y.V) (hf : X.Intertwines Y f) : X ⟶ Y :=
-  ⟨f, hf⟩
+abbrev ofMap {X Y : Representations.{u} P} (f : X.V →ₗ[ℂ] Y.V)
+    (hf : X.Intertwines Y f) : X ⟶ Y :=
+  GK.ofLinear f ((colinear_iff X Y f).mp hf.2.symm) hf.1
 
-theorem morphism_intertwines {X Y : GKModule.{u} P} (f : X ⟶ Y) :
-    X.Intertwines Y (linearMap f) := f.property
+theorem morphism_intertwines {X Y : Representations.{u} P} (f : X ⟶ Y) :
+    X.Intertwines Y (linearMap f) :=
+  ⟨GK.lie f, ((colinear_iff X Y _).mpr (GK.group f)).symm⟩
 
-@[ext] theorem hom_ext {X Y : GKModule.{u} P} {f h : X ⟶ Y}
-    (e : (linearMap f) = (linearMap h)) : f = h := Subtype.ext e
+@[ext] theorem hom_ext {X Y : Representations.{u} P} {f h : X ⟶ Y}
+    (e : linearMap f = linearMap h) : f = h := GK.hom_ext e
 
-@[simp] theorem linearMap_id (X : GKModule.{u} P) : linearMap (𝟙 X : X ⟶ X) = LinearMap.id := rfl
+@[simp] theorem linearMap_id (X : Representations.{u} P) : linearMap (𝟙 X : X ⟶ X) = LinearMap.id := rfl
 
-@[simp] theorem linearMap_comp {X Y Z : GKModule.{u} P} (f : X ⟶ Y) (h : Y ⟶ Z) :
+@[simp] theorem linearMap_comp {X Y Z : Representations.{u} P} (f : X ⟶ Y) (h : Y ⟶ Z) :
     linearMap (f ≫ h) = (linearMap h).comp (linearMap f) := rfl
 
-instance : Preadditive (GKModule.{u} P) where
-  homGroup X Y := inferInstanceAs (AddCommGroup ↥(morphisms X Y))
-  add_comp _ _ _ f f' h := hom_ext (LinearMap.comp_add (linearMap f) (linearMap f') (linearMap h))
-  comp_add _ _ _ f h h' := hom_ext (LinearMap.add_comp (linearMap f) (linearMap h') (linearMap h))
-
-instance : Linear ℂ (GKModule.{u} P) where
-  homModule X Y := inferInstanceAs (Module ℂ ↥(morphisms X Y))
-  smul_comp _ _ _ r f g := hom_ext (LinearMap.comp_smul (linearMap g) r (linearMap f))
-  comp_smul _ _ _ f r g := hom_ext (LinearMap.smul_comp r (linearMap g) (linearMap f))
-
-@[simp] theorem linearMap_smul {X Y : GKModule.{u} P} (r : ℂ) (f : X ⟶ Y) :
+@[simp] theorem linearMap_smul {X Y : Representations.{u} P} (r : ℂ) (f : X ⟶ Y) :
     linearMap (r • f) = r • linearMap f := rfl
 
-@[simp] theorem linearMap_zero (X Y : GKModule.{u} P) :
+@[simp] theorem linearMap_zero (X Y : Representations.{u} P) :
     linearMap (0 : X ⟶ Y) = 0 := rfl
 
-@[simp] theorem linearMap_add {X Y : GKModule.{u} P} (f h : X ⟶ Y) :
+@[simp] theorem linearMap_add {X Y : Representations.{u} P} (f h : X ⟶ Y) :
     linearMap (f + h) = (linearMap f) + (linearMap h) := rfl
 
-/-- The faithful additive functor taking the underlying complex vector space. -/
-def forgetLinear : GKModule.{u} P ⥤ ModuleCat.{u} ℂ where
-  obj X := X.V
-  map f := ModuleCat.ofHom (linearMap f)
-
-instance : (forgetLinear (P := P)).Faithful where
-  map_injective h := hom_ext (congrArg ModuleCat.Hom.hom h)
-
-instance : (forgetLinear (P := P)).Additive where
-  map_add := by intros; rfl
+abbrev forgetLinear : Representations.{u} P ⥤ ModuleCat.{u} ℂ := GK.underlying R.pair
 
 /-- Equivariance can be tested after an equivariant injective linear map. -/
-theorem intertwines_of_injective_comp {X Y Z : GKModule.{u} P} {i : Y.V →ₗ[ℂ] Z.V}
+theorem intertwines_of_injective_comp {X Y Z : Representations.{u} P} {i : Y.V →ₗ[ℂ] Z.V}
     {f : X.V →ₗ[ℂ] Y.V} (hi : Y.Intertwines Z i) (hinj : Function.Injective i)
     (hf : X.Intertwines Z (i.comp f)) : X.Intertwines Y f := by
   refine ⟨fun a v ↦ hinj ((hf.1 a v).trans (hi.1 a (f v)).symm), ?_⟩
@@ -109,7 +70,7 @@ theorem intertwines_of_injective_comp {X Y Z : GKModule.{u} P} {i : Y.V →ₗ[�
   rw [← h₁, h₂, LinearMap.rTensor_comp_apply]
 
 /-- Equivariance can be tested after an equivariant surjective linear map. -/
-theorem intertwines_of_comp_surjective {X Y Z : GKModule.{u} P} {p : X.V →ₗ[ℂ] Y.V}
+theorem intertwines_of_comp_surjective {X Y Z : Representations.{u} P} {p : X.V →ₗ[ℂ] Y.V}
     {f : Y.V →ₗ[ℂ] Z.V} (hp : X.Intertwines Y p) (hsurj : Function.Surjective p)
     (hf : X.Intertwines Z (f.comp p)) : Y.Intertwines Z f := by
   constructor
@@ -127,7 +88,7 @@ theorem intertwines_of_comp_surjective {X Y Z : GKModule.{u} P} {p : X.V →ₗ[
     rw [h₁, h₂, LinearMap.rTensor_comp_apply]
 
 /-- A bijective intertwiner is an isomorphism of joint modules. -/
-def isoOfBijective {X Y : GKModule.{u} P} (f : X ⟶ Y)
+def isoOfBijective {X Y : Representations.{u} P} (f : X ⟶ Y)
     (hf : Function.Bijective (linearMap f)) : X ≅ Y := by
   let E := LinearEquiv.ofBijective (linearMap f) hf
   have hE : E.symm.toLinearMap.comp (linearMap f) = LinearMap.id :=
@@ -138,8 +99,8 @@ def isoOfBijective {X Y : GKModule.{u} P} (f : X ⟶ Y)
   exact intertwines_of_comp_surjective (morphism_intertwines f) hf.2 (hE ▸ intertwines_id X)
 
 /-- An equivariant linear equivalence induces an isomorphism of joint modules. -/
-def isoOfLinearEquiv {X Y : GKModule.{u} P} (f : X.V ≃ₗ[ℂ] Y.V)
+def isoOfLinearEquiv {X Y : Representations.{u} P} (f : X.V ≃ₗ[ℂ] Y.V)
     (hf : X.Intertwines Y f.toLinearMap) : X ≅ Y :=
   isoOfBijective (ofMap f.toLinearMap hf) f.bijective
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

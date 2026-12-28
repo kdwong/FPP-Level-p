@@ -16,21 +16,21 @@ namespace ClassicalFPP.ProperThetaStableParabolic
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-open GKModule
+open Representations
 
 universe u
 
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  (Q : ProperThetaStableParabolic P B)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "ι" => UniversalEnvelopingAlgebra.ι ℂ
-local notation "ρ" X => UniversalEnvelopingAlgebra.lift ℂ (GKModule.action X)
+local notation "ρ" X => UniversalEnvelopingAlgebra.lift ℂ (Representations.action X)
 local notation "K" => fixedEnvelopingSubalgebra P.adjoint P.preservesBracket
 local notation "R" => restrictLieFunctor P.k.incl (P.compactLiePair_inclusion hA)
   (P.compactLiePair_adjoint hA)
@@ -77,7 +77,7 @@ abbrev coefficientFixedEnvelopingEnd (a : K) : R₀ ⟶ R₀ :=
 /-- The actual compact Lie comparison carries the ambient invariant action
 on right derived Zuckerman induction to the derived coefficient action. -/
 theorem zuckermanDerived_compactLieIso_fixedEnveloping (a : K)
-    (X : GKModule.{u} Q.ambientPair) (n : ℕ) :
+    (X : Representations.{u} Q.ambientPair) (n : ℕ) :
     (ambientFixedEnvelopingEnd hA a).app ((D n).obj X) ≫
         (Q.zuckermanDerived_compactLieIso hA hB n).hom.app X =
       (Q.zuckermanDerived_compactLieIso hA hB n).hom.app X ≫
@@ -93,13 +93,13 @@ theorem zuckermanDerived_compactLieIso_fixedEnveloping (a : K)
 
 variable [FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ B)]
   (hc : ∀ e : B, e * e = e → e = 0 ∨ e = 1)
-  (Z : GKModule.{u} Q.leviPair)
+  (Z : Representations.{u} Q.leviPair)
   (a : fixedEnvelopingSubalgebra P.adjoint P.preservesBracket)
 
 local notation "L" => Q.normalizedLevi Z
 local notation "I" => Q.oppositeInducedPair (L)
 
-private abbrev invariantNormalizedCoefficient : GKModule.{u} Q.ambientPair :=
+private abbrev invariantNormalizedCoefficient : Representations.{u} Q.ambientPair :=
   Q.normalizedCoinduced.{u, u, u} Z
 
 local notation "X" => invariantNormalizedCoefficient Q Z
@@ -172,18 +172,56 @@ local notation "ω₀" => (ambientFixedEnvelopingEnd hA a).app (Q.rightCohomolog
 local notation "U" => UniversalEnvelopingAlgebra ℂ
 local notation "Umap" => TauCeti.UniversalEnvelopingAlgebra.map ℂ
 
-include hA hB hc in
-set_option maxHeartbeats 2300000 in
+private theorem shift_colinear_of_colinear {E : Type u} [AddCommGroup E] [Module ℂ E]
+    (d : B) (p : Module.End ℂ E) (c c' : E →ₗ[ℂ] E ⊗[ℂ] B)
+    (hc : c.comp p = (p.rTensor B).comp c)
+    (hc' : c' = (RationalComodule.shift E d).comp c) :
+    c'.comp p = (p.rTensor B).comp c' := by
+  let t := RationalComodule.shift E d
+  have he : t.comp (p.rTensor B) = (p.rTensor B).comp t := by
+    apply TensorProduct.ext'
+    intro w₀ y₀
+    simp only [t, LinearMap.comp_apply, RationalComodule.shift, LinearMap.rTensor_tmul,
+      TensorProduct.map_tmul, LinearMap.id_apply, LinearMap.lTensor_tmul]
+  rw [hc']
+  exact (LinearMap.comp_assoc _ _ _).trans ((congrArg t.comp hc).trans
+    ((LinearMap.comp_assoc _ _ _).symm.trans
+      ((congrArg (fun l ↦ l.comp c) he).trans (LinearMap.comp_assoc _ _ _))))
+
+section
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] restrictLieFunctor inflate Langlands.HarishChandra.ofActions
+
+/-- The pullbacks of the Lie action along two Lie homomorphisms keep
+the compact action. It therefore suffices to check the intertwining equation
+for their composite and the original compact action. -/
+private theorem intertwines_restricted_inflation
+    {g h ℓ : Type u} [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
+    [LieRing ℓ] [LieAlgebra ℂ ℓ]
+    {P₁ : GKCoordinates B g} [P₁.Presentation]
+    {P₂ : GKCoordinates B h} [P₂.Presentation]
+    {P₃ : GKCoordinates B ℓ} [P₃.Presentation]
+    (i : g →ₗ⁅ℂ⁆ h) (hi : i.comp P₁.inclusion = P₂.inclusion)
+    (hi' : (i.toLinearMap.rTensor B).comp P₁.adjoint.coact = P₂.adjoint.coact.comp i.toLinearMap)
+    (k : h →ₗ⁅ℂ⁆ ℓ) (hk : k.comp P₂.inclusion = P₃.inclusion)
+    (hk' : (k.toLinearMap.rTensor B).comp P₂.adjoint.coact = P₃.adjoint.coact.comp k.toLinearMap)
+    (W : Representations.{u} P₃) (p : Module.End ℂ W.V)
+    (hl : ∀ x v, p (W.action (k (i x)) v) = W.action (k (i x)) (p v))
+    (hp : W.coact.comp p = (p.rTensor B).comp W.coact) :
+    let Y := (restrictLieFunctor (P := P₂) (Q := P₁) i hi hi').obj
+      (inflate (P := P₂) (Q := P₃) k hk hk' W)
+    Y.Intertwines Y p := by
+  refine ⟨hl, ?_⟩
+  rw [restrictLieFunctor_coact, inflate_coact]
+  exact hp
+
+set_option maxHeartbeats 650000 in
 set_option maxRecDepth 5000 in
 set_option backward.isDefEq.respectTransparency false in
-/-- The projected operator intertwines the compact opposite-parabolic
-coefficient. The Levi projection of a compact opposite-parabolic
-element is a tangent vector of the compact Levi. -/
-def compactOppositeCoefficient_projectedEnd (a : K) : V ⟶ V := by
-  let u : Fₗ := projectedEnvelopingElement Q hA hB hc a
-  let p : Module.End ℂ Z.V := projectedLeviAction Q Z u
-  have hcol : Z.coact.comp p = (p.rTensor B).comp Z.coact :=
-    fixedEnveloping_action_colinear Q.levi_preservesBracket hB u.val u.property Z
+private theorem compactOppositeCoefficient_intertwines_of_colinear
+    (p : Module.End ℂ Z.V) (hcol : Z.coact.comp p = (p.rTensor B).comp Z.coact) :
+    (V).Intertwines (V) p := by
   have hact (t : AlgebraicGroupLieAlgebra ℂ B) (v : Z.V) :
       p (Z.action (Q.leviPair.inclusion t) v) = Z.action (Q.leviPair.inclusion t) (p v) := by
     letI := Z.coaction
@@ -192,7 +230,12 @@ def compactOppositeCoefficient_projectedEnd (a : K) : V ⟶ V := by
     rw [← LinearMap.congr_fun (Z.differential t) v,
       ← LinearMap.congr_fun (Z.differential t) (F v)] at h
     exact h
-  refine ofMap («X» := V) (Y := V) p ⟨?_, ?_⟩
+  refine intertwines_restricted_inflation (P₁ := O) (P₂ := Q.oppositePair) (P₃ := Q.leviPair)
+    (compactIntersectionIncl (P := P) Q.oppositeParabolic)
+    (Q.compactOppositeParabolicPair_intoOpposite_inclusion hA hB)
+    (Q.compactOppositeParabolicPair_intoOpposite_adjoint hA hB)
+    Q.oppositeLeviProjection Q.opposite_projection_inclusion
+    Q.oppositeLeviProjection_rational (L) p ?_ ?_
   · intro x v
     let y := compactIntersectionIncl (P := P) Q.oppositeParabolic x
     let z := Q.oppositeLeviProjection y
@@ -210,19 +253,25 @@ def compactOppositeCoefficient_projectedEnd (a : K) : V ⟶ V := by
       Q.leviDeterminantTwist Z.action z (p v)
     rw [Q.leviDeterminantTwist_apply, Q.leviDeterminantTwist_apply, map_add, map_smul,
       ← hz, hact]
-  · let t := RationalComodule.shift Z.V Q.determinantCharacter
-    have hshift : t.comp (p.rTensor B) = (p.rTensor B).comp t := by
-      apply TensorProduct.ext'
-      intro v c
-      simp only [t, LinearMap.comp_apply, RationalComodule.shift, LinearMap.rTensor_tmul,
-        TensorProduct.map_tmul, LinearMap.id_apply, LinearMap.lTensor_tmul]
-    change (t.comp Z.coact).comp p = (p.rTensor B).comp (t.comp Z.coact)
-    calc
-      _ = t.comp (Z.coact.comp p) := LinearMap.comp_assoc _ _ _
-      _ = t.comp ((p.rTensor B).comp Z.coact) := congrArg t.comp hcol
-      _ = (t.comp (p.rTensor B)).comp Z.coact := (LinearMap.comp_assoc _ _ _).symm
-      _ = ((p.rTensor B).comp t).comp Z.coact := congrArg (fun map ↦ map.comp Z.coact) hshift
-      _ = _ := LinearMap.comp_assoc _ _ _
+  · exact shift_colinear_of_colinear Q.determinantCharacter p Z.coact (L).coact hcol
+      (Q.normalizedLevi_coact Z)
+
+include hA hB hc in
+set_option maxHeartbeats 500000 in
+set_option maxRecDepth 5000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- The projected operator intertwines the compact opposite-parabolic
+coefficient. The Levi projection of a compact opposite-parabolic
+element is a tangent vector of the compact Levi. -/
+def compactOppositeCoefficient_projectedEnd (a : K) : V ⟶ V := by
+  let u : Fₗ := projectedEnvelopingElement Q hA hB hc a
+  let p : Module.End ℂ Z.V := projectedLeviAction Q Z u
+  have hcol : Z.coact.comp p = (p.rTensor B).comp Z.coact :=
+    fixedEnveloping_action_colinear Q.levi_preservesBracket hB u.val u.property Z
+  exact ofMap («X» := V) (Y := V) p
+    (Q.compactOppositeCoefficient_intertwines_of_colinear hA hB Z p hcol)
+
+end
 
 local notation "p" => Q.compactOppositeCoefficient_projectedEnd hA hB hc Z a
 local notation "E" => Q.rightCohomologicalInduction_compactLieIso hA hB Q.degree Z
@@ -236,7 +285,7 @@ the projected operator with the ambient coefficient action. -/
 theorem compactBottomLayerCoefficient_fixedEnveloping
     (t : AlgebraicGroupLieAlgebra ℂ B) (ht : Q.ambientPair.inclusion t = (Q.grading : 𝔤))
     (s : ℂ) (hs : ∀ v, (L).action Q.gradingInLevi v = s • v)
-    (e : C ≅ (S).asGKModule)
+    (e : C ≅ (S).asGK)
     (he : ∀ (c : U P.k) (v : (L).V), (S).inclusion (linearMap e.hom (c • j₀ v)) =
       Umap P.k.incl c • j v) :
     (Ind).map p ≫ e.hom ≫ f = e.hom ≫ f ≫ ω := by
@@ -262,7 +311,7 @@ opposite-parabolic action of the relative projection. -/
 theorem rightBottomLayer_fixedEnveloping
     (t : AlgebraicGroupLieAlgebra ℂ B) (ht : Q.ambientPair.inclusion t = (Q.grading : 𝔤))
     (s : ℂ) (hs : ∀ v, (L).action Q.gradingInLevi v = s • v)
-    (e : C ≅ (S).asGKModule)
+    (e : C ≅ (S).asGK)
     (he : ∀ (c : U P.k) (v : (L).V), (S).inclusion (linearMap e.hom (c • j₀ v)) =
       Umap P.k.incl c • j v) :
     (D₀ Q.degree).map ((Ind).map p) ≫ (D₀ Q.degree).map e.hom ≫ b =

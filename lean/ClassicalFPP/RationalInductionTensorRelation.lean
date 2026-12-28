@@ -5,7 +5,7 @@ import ClassicalFPP.EnvelopingTensorTranslation
 noncomputable section
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.RationalInduction
@@ -13,21 +13,21 @@ namespace ClassicalFPP.RationalInduction
 set_option maxHeartbeats 1500000
 
 set_option allowUnsafeReducibility true in
-attribute [local reducible] GKModule.restrictLieFunctor GKModule.inflate
+attribute [local reducible] Representations.restrictLieFunctor Representations.inflate
 
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hinc : H.incl.comp Q.inclusion = P.inclusion)
   (hder : letI := P.adjoint
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
-  (hB : AlgebraicPointsSeparate B) (Z : GKModule.{u} Q) (X : GKModule.{u} P)
+  (hB : AlgebraicPointsSeparate B) (Z : Representations.{u} Q) (X : Representations.{u} P)
 
-private abbrev restrictedX : GKModule.{u} Q := (restrictLieFunctor H.incl hinc hi).obj X
+private abbrev restrictedX : Representations.{u} Q := (restrictLieFunctor H.incl hinc hi).obj X
 
 local notation "Xᵣ" => restrictedX H P Q hi hinc X
 local notation "Zₓ" => tensorProduct Z Xᵣ hB
@@ -142,7 +142,7 @@ private theorem inducedQuotient_balances {E : Type u} [AddCommGroup E] [Module �
   simpa only [smul_sub, TensorProduct.smul_tmul', smul_eq_mul, mul_one] using
     (compactLieInductionRelations H d).smul_mem u he
 
-local notation "p" => inducedQuotient H (GKModule.action (Zₓ))
+local notation "p" => inducedQuotient H (Representations.action (Zₓ))
 local notation "qZ" => inducedQuotient H Z.action
 local notation "Jₐ" => TensorProduct.assoc ℂ U Z.V X.V
 local notation "q" => LinearMap.comp (LinearMap.rTensor X.V qZ) (LinearEquiv.toLinearMap (LinearEquiv.symm Jₐ))
@@ -360,7 +360,7 @@ private theorem pairInducedTensorHom_linearMap :
 
 /-- Enveloping induction commutes with tensoring by an ambient algebraic joint module. -/
 def pairInducedTensorIso : Iₓ ≅ Y := by
-  refine GKModule.isoOfBijective (pairInducedTensorHom H P Q hP hi hinc hder hB Z X) ?_
+  refine Representations.isoOfBijective (pairInducedTensorHom H P Q hP hi hinc hder hB Z X) ?_
   have h := (pairInducedTensorLinearEquiv H P Q hP hi hinc hder hB Z X).bijective
   change Function.Bijective (F) at h
   exact (pairInducedTensorHom_linearMap H P Q hP hi hinc hder hB Z X).symm ▸ h

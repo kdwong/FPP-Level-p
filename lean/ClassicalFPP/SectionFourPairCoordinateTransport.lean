@@ -1,17 +1,12 @@
-import ClassicalFPP.CompactRestrictionFunctor
-import ClassicalFPP.ParabolicInflation
-import ClassicalFPP.ProductCoordinateTangent
-import ClassicalFPP.RationalPointSeparation
-import ClassicalFPP.InjectiveCorestriction
-import ClassicalFPP.LieRestrictionInduction
+import ClassicalFPP.PairCoordinateTransport
 
-/-! Simultaneous coordinate and Lie transport of algebraic-joint modules. -/
+/-! Restriction in a commutative square and equivalences of pairs. -/
 
 noncomputable section
 open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-set_option maxHeartbeats 700000
+set_option maxHeartbeats 410000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
@@ -24,30 +19,8 @@ universe u
 variable {B C g h : Type u} [CommRing B] [HopfAlgebra ℂ B]
   [CommRing C] [HopfAlgebra ℂ C]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  (P : PairCoordinates B g) (Q : PairCoordinates C h)
+  (P : GKCoordinates B g) (Q : GKCoordinates C h)
   (φ : B →ₐc[ℂ] C) (j : h →ₗ⁅ℂ⁆ g)
-
-def coordinateRestrictedPair : PairCoordinates C g where
-  inclusion := P.inclusion.comp (coordinateTangentMap φ)
-  adjoint := corestrictRationalComodule φ.toCoalgHom P.adjoint
-
-def coordinatePairRestriction :
-    PairCoordinates.CompactRestriction P (coordinateRestrictedPair P φ) where
-  coordinate := φ
-  tangent := coordinateTangentMap φ
-  inclusion_eq := rfl
-  tangent_eq D := (coordinateTangentMap_functional φ D).symm
-  adjoint_eq := rfl
-
-theorem pairCoordinate_corestrict_atPoint
-    {V : Type*} [AddCommGroup V] [Module ℂ V]
-    (d : TauCeti.Comodule ℂ B V) (k : C →ₐ[ℂ] ℂ) (v : V) :
-    atPoint k (corestrictRationalComodule φ.toCoalgHom d) v =
-      atPoint (k.comp φ.toAlgHom) d v := by
-  change LinearMap.tensorComponent k.toLinearMap
-      (TensorProduct.map LinearMap.id φ.toCoalgHom.toLinearMap (d.coact v)) = _
-  rw [LinearMap.tensorComponent_map, LinearMap.id_apply]
-  rfl
 
 variable
   (hinc : ∀ D : AlgebraicGroupLieAlgebra ℂ C,
@@ -56,55 +29,18 @@ variable
     j (atPoint k Q.adjoint z) = atPoint (k.comp φ.toAlgHom) P.adjoint (j z))
   (hC : AlgebraicPointsSeparate C)
 
-include hinc in
-private theorem coordinateTransport_inclusion :
-    j.comp Q.inclusion = (coordinateRestrictedPair P φ).inclusion := by
-  apply LieHom.ext
-  exact hinc
-
-include hadj hC in
-private theorem coordinateTransport_adjoint :
-    (j.toLinearMap.rTensor C).comp Q.adjoint.coact =
-      (coordinateRestrictedPair P φ).adjoint.coact.comp j.toLinearMap := by
-  apply colinear_of_algebraicPoints hC
-  intro k z
-  exact (hadj k z).trans (pairCoordinate_corestrict_atPoint φ P.adjoint k (j z)).symm
-
-/-- Restrict the coordinate algebra and pull back the Lie action,
-retaining the original vector space and the corestricted coaction. -/
-@[instance_reducible] def pairCoordinateTransport (X : GKModule.{u} P) : GKModule.{u} Q :=
-  GKModule.inflate j (coordinateTransport_inclusion P Q φ j hinc)
-    (coordinateTransport_adjoint P Q φ j hadj hC)
-    (GKModule.restrictCompact (coordinatePairRestriction P φ) X)
-
-theorem pairCoordinateTransport_V (X : GKModule.{u} P) :
-    (pairCoordinateTransport P Q φ j hinc hadj hC X).V = X.V := rfl
-
-theorem pairCoordinateTransport_action (X : GKModule.{u} P) :
-    (pairCoordinateTransport P Q φ j hinc hadj hC X).action = X.action.comp j := rfl
-
-theorem pairCoordinateTransport_coaction (X : GKModule.{u} P) :
-    (pairCoordinateTransport P Q φ j hinc hadj hC X).coaction =
-      corestrictRationalComodule φ.toCoalgHom X.coaction := rfl
-
-/-- Coordinate transport also transports the actual pair morphisms,
-with their original underlying linear maps. -/
-def pairCoordinateTransportFunctor : GKModule.{u} P ⥤ GKModule.{u} Q :=
-  GKModule.restrictCompactFunctor (coordinatePairRestriction P φ) ⋙
-    GKModule.restrictLieFunctor j (coordinateTransport_inclusion P Q φ j hinc)
-      (coordinateTransport_adjoint P Q φ j hadj hC)
-
-theorem pairCoordinateTransportFunctor_map_linearMap {X Y : GKModule.{u} P} (a : X ⟶ Y) :
-    GKModule.linearMap ((pairCoordinateTransportFunctor P Q φ j hinc hadj hC).map a) =
-      GKModule.linearMap a := rfl
+variable [R : P.Presentation] [S : Q.Presentation]
 
 section CompactSquare
 
 variable {B' C' : Type u} [CommRing B'] [HopfAlgebra ℂ B']
   [CommRing C'] [HopfAlgebra ℂ C']
-  {P' : PairCoordinates B' g} {Q' : PairCoordinates C' h}
-  (r : PairCoordinates.CompactRestriction P P') (s : PairCoordinates.CompactRestriction Q Q')
+  {P' : GKCoordinates B' g} [P'.Presentation] {Q' : GKCoordinates C' h} [Q'.Presentation]
+  (r : GKCoordinates.CompactRestriction P P') (s : GKCoordinates.CompactRestriction Q Q')
   (ψ : B' →ₐc[ℂ] C') (hφ : ψ.comp r.coordinate = s.coordinate.comp φ)
+
+section CoordinateIdentities
+omit R S [P'.Presentation] [Q'.Presentation]
 
 include hinc hφ in
 theorem compactSquare_transport_inclusion (D : AlgebraicGroupLieAlgebra ℂ C') :
@@ -144,6 +80,8 @@ theorem compactSquare_transport_adjoint (p : C' →ₐ[ℂ] ℂ) (x : h) :
   rw [hr, hs, pairCoordinate_corestrict_atPoint, hadj, pairCoordinate_corestrict_atPoint,
     compactSquare_transport_point P Q φ r s ψ hφ]
 
+end CoordinateIdentities
+
 include hφ in
 /-- The two transports of an actual compact restriction agree on the
 original vector space and commute with every morphism. -/
@@ -152,20 +90,23 @@ def pairTransportCompactSquare (hC' : AlgebraicPointsSeparate C')
       j (Q'.inclusion D) = P'.inclusion (coordinateTangentMap ψ D))
     (hadj' : ∀ (p : C' →ₐ[ℂ] ℂ) (x : h),
       j (atPoint p Q'.adjoint x) = atPoint (p.comp ψ.toAlgHom) P'.adjoint (j x)) :
-    pairCoordinateTransportFunctor P Q φ j hinc hadj hC ⋙ GKModule.restrictCompactFunctor s ≅
-      GKModule.restrictCompactFunctor r ⋙
+    pairCoordinateTransportFunctor P Q φ j hinc hadj hC ⋙ Representations.restrictCompactFunctor s ≅
+      Representations.restrictCompactFunctor r ⋙
         pairCoordinateTransportFunctor P' Q' ψ j hinc' hadj' hC' :=
   NatIso.ofComponents (fun X ↦ by
-    refine GKModule.isoOfLinearEquiv (LinearEquiv.refl ℂ X.V) ⟨fun _ _ ↦ rfl, ?_⟩
-    symm
-    apply colinear_of_algebraicPoints hC'
-    intro p x
-    change atPoint p (corestrictRationalComodule s.coordinate.toCoalgHom
-      (corestrictRationalComodule φ.toCoalgHom X.coaction)) x =
-      atPoint p (corestrictRationalComodule ψ.toCoalgHom
-        (corestrictRationalComodule r.coordinate.toCoalgHom X.coaction)) x
-    simp only [pairCoordinate_corestrict_atPoint, compactSquare_transport_point P Q φ r s ψ hφ])
-    (fun _ ↦ GKModule.hom_ext rfl)
+    let Y := Representations.restrictCompact s (pairCoordinateTransport P Q φ j hinc hadj hC X)
+    let Z := pairCoordinateTransport P' Q' ψ j hinc' hadj' hC' (Representations.restrictCompact r X)
+    have he (p : C' →ₐ[ℂ] ℂ) (x : X.V) :
+        atPoint p Y.coaction x = atPoint p Z.coaction x := by
+      unfold Y Z
+      rw [restrictCompact_corestrict, pairCoordinateTransport_coaction,
+        pairCoordinateTransport_coaction, restrictCompact_corestrict]
+      simp only [pairCoordinate_corestrict_atPoint, compactSquare_transport_point P Q φ r s ψ hφ]
+      rfl
+    exact Representations.isoOfLinearEquiv (X := Y) (Y := Z) (LinearEquiv.refl ℂ X.V)
+      ⟨fun _ _ ↦ rfl, (colinear_of_algebraicPoints hC' (c := Y.coaction) (d := Z.coaction)
+        LinearMap.id he).symm⟩)
+    (fun _ ↦ Representations.hom_ext rfl)
 
 end CompactSquare
 
@@ -183,7 +124,7 @@ module, with the identity linear map on every object. -/
 def pairCoordinateTransportCompIso (hφ : ψ.comp φ = BialgHom.id ℂ B)
     (hj : j.comp i = LieHom.id) :
     pairCoordinateTransportFunctor P Q φ j hinc hadj hC ⋙
-      pairCoordinateTransportFunctor Q P ψ i hinc' hadj' hB ≅ 𝟭 (GKModule.{u} P) :=
+      pairCoordinateTransportFunctor Q P ψ i hinc' hadj' hB ≅ 𝟭 (Representations.{u} P) :=
   NatIso.ofComponents (fun X ↦ by
     let Y := (pairCoordinateTransportFunctor P Q φ j hinc hadj hC).obj X
     let Z := (pairCoordinateTransportFunctor Q P ψ i hinc' hadj' hB).obj Y
@@ -191,34 +132,36 @@ def pairCoordinateTransportCompIso (hφ : ψ.comp φ = BialgHom.id ℂ B)
       change X.action (j (i x)) v = X.action x v
       rw [show j (i x) = x from DFunLike.congr_fun hj x]
     have hPoint (p : B →ₐ[ℂ] ℂ) (v : X.V) : atPoint p Z.coaction v = atPoint p X.coaction v := by
-      change atPoint p (corestrictRationalComodule ψ.toCoalgHom
-        (corestrictRationalComodule φ.toCoalgHom X.coaction)) v = _
+      change atPoint p (pairCoordinateTransport Q P ψ i hinc' hadj' hB
+        (pairCoordinateTransport P Q φ j hinc hadj hC X)).coaction v = _
+      rw [pairCoordinateTransport_coaction, pairCoordinateTransport_coaction]
       rw [pairCoordinate_corestrict_atPoint, pairCoordinate_corestrict_atPoint]
       have h : (p.comp ψ.toAlgHom).comp φ.toAlgHom = p := by
         ext a
         change p (ψ (φ a)) = p a
         rw [show ψ (φ a) = a from DFunLike.congr_fun hφ a]
       rw [h]
-    let f : Z ⟶ X := GKModule.ofMap LinearMap.id
+      rfl
+    let f : Z ⟶ X := Representations.ofMap LinearMap.id
       ⟨hLie, (colinear_of_algebraicPoints hB (c := Z.coaction) (d := X.coaction)
         LinearMap.id hPoint).symm⟩
-    let g : X ⟶ Z := GKModule.ofMap LinearMap.id
+    let g : X ⟶ Z := Representations.ofMap LinearMap.id
       ⟨fun x v ↦ (hLie x v).symm, (colinear_of_algebraicPoints hB
         (c := X.coaction) (d := Z.coaction) LinearMap.id fun p v ↦ (hPoint p v).symm).symm⟩
-    exact ⟨f, g, GKModule.hom_ext rfl, GKModule.hom_ext rfl⟩)
-    (fun a ↦ GKModule.hom_ext (by rfl))
+    exact ⟨f, g, Representations.hom_ext rfl, Representations.hom_ext rfl⟩)
+    (fun a ↦ Representations.hom_ext (by rfl))
 
 /-- Inverse coordinate and Lie isomorphisms induce an equivalence of
 the full algebraic-pair categories. -/
 def pairCoordinateTransportEquivalence
     (hφ : ψ.comp φ = BialgHom.id ℂ B) (hψ : φ.comp ψ = BialgHom.id ℂ C)
     (hj : j.comp i = LieHom.id) (hi : i.comp j = LieHom.id) :
-    GKModule.{u} P ≌ GKModule.{u} Q where
+    Representations.{u} P ≌ Representations.{u} Q where
   functor := pairCoordinateTransportFunctor P Q φ j hinc hadj hC
   inverse := pairCoordinateTransportFunctor Q P ψ i hinc' hadj' hB
   unitIso := (pairCoordinateTransportCompIso P Q φ j hinc hadj hC hinc' hadj' hB hφ hj).symm
   counitIso := pairCoordinateTransportCompIso Q P ψ i hinc' hadj' hB hinc hadj hC hψ hi
-  functor_unitIso_comp X := GKModule.hom_ext (by rfl)
+  functor_unitIso_comp X := Representations.hom_ext (by rfl)
 
 end InverseTransport
 
@@ -230,7 +173,7 @@ def pairCoordinateEquivalenceOfIso (a : B ≃ₐc[ℂ] C) (b : h ≃ₗ⁅ℂ⁆
       b (Q.inclusion t) = P.inclusion (coordinateTangentMap a.toBialgHom t))
     (ha : ∀ (p : C →ₐ[ℂ] ℂ) (x : h),
       b (atPoint p Q.adjoint x) = atPoint (p.comp a.toAlgEquiv.toAlgHom) P.adjoint (b x)) :
-    GKModule.{u} P ≌ GKModule.{u} Q := by
+    Representations.{u} P ≌ Representations.{u} Q := by
   let f := a.toBialgHom
   let q := a.symm.toBialgHom
   have hf : q.comp f = BialgHom.id ℂ B := DFunLike.ext _ _ a.symm_apply_apply
@@ -264,12 +207,13 @@ def pairCoordinateEquivalenceOfIso (a : B ≃ₐc[ℂ] C) (b : h ≃ₗ⁅ℂ⁆
 /-- Injective coordinate transport and surjective Lie pullback preserve
 irreducibility of the actual algebraic-joint module. -/
 theorem pairCoordinateTransport_irreducible
-    (X : GKModule.{u} P) (hX : X.IsIrreducible)
+    (X : Representations.{u} P) (hX : X.IsIrreducible)
     (hφ : Function.Injective φ) (hj : Function.Surjective j) :
     (pairCoordinateTransport P Q φ j hinc hadj hC X).IsIrreducible := by
-  let Y := pairCoordinateTransport P Q φ j hinc hadj hC X
+  unfold Representations.IsIrreducible
+  rw [pairCoordinateTransport_coaction]
   letI := X.coaction
-  letI := Y.coaction
+  letI := corestrictRationalComodule φ.toCoalgHom X.coaction
   let E := corestrictSubcomoduleOrderIso φ.toCoalgHom hφ X.coaction
   refine ⟨hX.1, ?_⟩
   intro S hS

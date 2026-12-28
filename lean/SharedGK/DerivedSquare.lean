@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import ClassicalFPP.RightDerivedCoherence
 
 /-! Coherence of natural comparison morphisms on right derived functors. -/

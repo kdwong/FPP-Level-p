@@ -6,15 +6,15 @@ open CategoryTheory CategoryTheory.Limits Opposite WithConv
 open ClassicalFPP.RationalComodule ClassicalFPP.CompactHecke
 open scoped ComplexConjugate
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : GKCoordinates B g} [P.Presentation] (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  [HasExt.{u} (GKModule.{u} P)]
-  (X T : GKModule.{u} P) (R : ProjectiveResolution X)
+  [HasExt.{u} (Representations.{u} P)]
+  (X T : Representations.{u} P) (R : ProjectiveResolution X)
 
 local notation "D" => restrictedHermitianDualFunctor γ hB hP
 local notation "I" => restrictedHermitianDual_injectiveResolution γ hB hP l hl h₁ X R
@@ -23,6 +23,7 @@ local notation "M" => ChainComplex.linearYonedaObj R.complex ℂ (Functor.obj (D
 local notation "tr" => restrictedHermitianTranspose γ hB hP
 
 set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 560000 in
 /-- The actual complex Hom--Ext identifications intertwine additive Hermitian Ext
 transposition with termwise transposition and its full vector evaluation, in every degree. -/
 theorem exists_hermitianExtTranspose_complex_cocycle (n : ℕ) (α : (N).cycles n) :
@@ -69,4 +70,4 @@ theorem exists_hermitianExtTranspose_complex_cocycle (n : ℕ) (α : (N).cycles 
     rw [ht]
     exact restrictedHermitianTranspose_evaluation γ hB hP f x t
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

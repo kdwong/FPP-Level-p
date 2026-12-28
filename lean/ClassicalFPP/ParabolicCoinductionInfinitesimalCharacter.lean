@@ -15,7 +15,7 @@ universe a g v
 variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "U" => UniversalEnvelopingAlgebra ℂ
@@ -107,7 +107,7 @@ theorem leviCentralCharacter_comp_centralProjection
 /-- The normalized Levi character pulls back to the ambient character
 with the nilradical half-sum shift. -/
 theorem exists_normalizedLevi_centralCharacter
-    (Z : GKModule.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
+    (Z : Representations.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
     (hZ : Q.HasLeviInfinitesimalCharacter Z lam) :
     ∃ χ : Subalgebra.center ℂ (U Q.l) →ₐ[ℂ] ℂ,
       HasInfinitesimalCharacter (Q.leviDeterminantTwist Z.action) χ ∧
@@ -136,15 +136,17 @@ theorem exists_normalizedLevi_centralCharacter
   exact ⟨_, hscalar, Q.leviCentralCharacter_comp_centralProjection p hp (lam + Q.rhoU) _ (fun _ ↦ rfl)⟩
 
 
+set_option maxHeartbeats 480000 in
 /-- The full normalized enveloping coinduction has the ambient
 infinitesimal character shifted by the nilradical half-sum. -/
 theorem normalizedEnvelopingCoinduced_hasInfinitesimalCharacter
-    (Z : GKModule.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
+    (Z : Representations.{v} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
     (hZ : Q.HasLeviInfinitesimalCharacter Z lam) :
     HasInfinitesimalCharacter (EnvelopingCoinduction.action Q.q (Q.normalizedParabolic Z).action)
       (Q.C.centralCharacter (lam + Q.rhoU)) := by
   obtain ⟨χ, hχ, he⟩ := Q.exists_normalizedLevi_centralCharacter Z lam hZ
-  rw [← he]
-  exact Q.envelopingCoinduced_hasInfinitesimalCharacter _ χ hχ
+  have h := Q.envelopingCoinduced_hasInfinitesimalCharacter (Q.leviDeterminantTwist Z.action) χ hχ
+  rw [he] at h
+  exact h
 
 end ClassicalFPP.ProperThetaStableParabolic

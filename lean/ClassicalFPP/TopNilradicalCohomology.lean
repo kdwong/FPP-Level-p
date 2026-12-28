@@ -18,7 +18,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 local notation "N" => P.k.comap Q.u.incl
 local notation "T" => Q.u ⧸ (P.k.comap Q.u.incl).toSubmodule
@@ -53,7 +53,7 @@ theorem compactRadical_quotientAdjoint_trace_eq_zero (x : N) :
     Q.trace_radicalAction_eq_zero (j x) x.val.property] at h
   exact h
 
-variable (hB : AlgebraicPointsSeparate B) (X : GKModule.{u} Q.ambientPair)
+variable (hB : AlgebraicPointsSeparate B) (X : Representations.{u} Q.ambientPair)
 
 local notation "J" => Q.nilradicalComplexAtLevi hB X
 local notation "E" => Q.nilradicalCochainEval hB X

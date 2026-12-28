@@ -19,7 +19,7 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-bernsteinzuckermanambientcomparison
-    locator: line 184, ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_ambientNatIso
+    locator: line 281, ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_ambientNatIso
 lean:
   repository: fpp
   modules:
@@ -41,14 +41,14 @@ lean:
   - ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_compactCoefficientNatIso
   - ClassicalFPP.ProperThetaStableParabolic.bernsteinZuckermanMiddle_compactCoefficient_restriction
   - ClassicalFPP.ProperThetaStableParabolic.bernsteinZuckermanMiddle_compactCoefficient_bottomLayer
-  - ClassicalFPP.GKModule.exists_compactIso_of_finiteHomIso
-  - ClassicalFPP.GKModule.compactHom_adjointAction_apply
-  - ClassicalFPP.GKModule.exists_ambientIso_of_compactHom_adjointAction
-  - ClassicalFPP.GKModule.exists_ambientNatIso_of_compactHom_adjointAction
-  - ClassicalFPP.GKModule.compactHomAdjointAction
-  - ClassicalFPP.GKModule.compactHomAdjointAction_app
-  - ClassicalFPP.GKModule.compactHomAdjointAction_transpose
-  - ClassicalFPP.GKModule.compactHomAdjointAction_transport
+  - ClassicalFPP.Representations.exists_compactIso_of_finiteHomIso
+  - ClassicalFPP.Representations.compactHom_adjointAction_apply
+  - ClassicalFPP.Representations.exists_ambientIso_of_compactHom_adjointAction
+  - ClassicalFPP.Representations.exists_ambientNatIso_of_compactHom_adjointAction
+  - ClassicalFPP.Representations.compactHomAdjointAction
+  - ClassicalFPP.Representations.compactHomAdjointAction_app
+  - ClassicalFPP.Representations.compactHomAdjointAction_transpose
+  - ClassicalFPP.Representations.compactHomAdjointAction_transport
   - ClassicalFPP.ProperThetaStableParabolic.cohomologicalCompactAdjointCoefficient
   - ClassicalFPP.ProperThetaStableParabolic.bernsteinCompactLie_adjointAction
   - ClassicalFPP.ProperThetaStableParabolic.zuckermanCompactLie_adjointAction

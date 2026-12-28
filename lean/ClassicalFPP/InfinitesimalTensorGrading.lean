@@ -61,14 +61,14 @@ theorem differential_tensor_eigenspace_lower_bound
 
 end ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 open ClassicalFPP.LieCochain ClassicalFPP.RationalComodule
 
 universe u
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (hB : AlgebraicPointsSeparate B)
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+  {P : GKCoordinates B g} [P.Presentation] (hB : AlgebraicPointsSeparate B)
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V]
 
 /-- A real upper bound for the infinitesimal weights of a finite-dimensional
 joint module gives the opposite lower bound for its contragredient. -/
@@ -85,7 +85,7 @@ theorem finiteDualModule_eigenspace_lower_bound (x : g) (c : ℝ)
   have he (i : J) : (finiteDualModule hB T).action x (E i) = wt i • E i := by
     apply b.ext
     intro j
-    change ((finiteDualModule hB T).action x (b.dualBasis i) : Dual ℂ T.V) (b j) =
+    change (show Dual ℂ T.V from (finiteDualModule hB T).action x (b.dualBasis i)) (b j) =
       ((-d i) • b.dualBasis i) (b j)
     rw [finiteDualModule_action_apply, hd j, map_smul, LinearMap.smul_apply,
       Basis.dualBasis_apply_self]
@@ -105,4 +105,4 @@ theorem finiteDualModule_eigenspace_lower_bound (x : g) (c : ℝ)
     rw [Complex.neg_re]
     exact neg_le_neg hi
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

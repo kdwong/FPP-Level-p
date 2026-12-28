@@ -1,53 +1,47 @@
-import SharedGK.SameCoordinates
-import ClassicalFPP.BernsteinDerived
-import ClassicalFPP.LeftDerivedProjection
+import SharedGK.Basic
+import SharedGK.BernsteinEvaluation
 
-/-! The balanced tensor product defining Bernstein induction depends only
-on the inclusion, adjoint coaction and the homomorphism of compact factors. -/
+/-! # The balanced tensor product on the given coordinate algebras -/
 
 noncomputable section
-open CategoryTheory
-namespace ClassicalFPP.PairHecke
-open PairCoordinates.Same
+open CategoryTheory Langlands.HarishChandra ClassicalFPP ClassicalFPP.ABPTV
 
-universe u
-variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
-  [DecidableEq ι] [DecidableEq κ] [LieRing g] [LieAlgebra ℂ g]
-  (D : ι → TauCeti.Subcoalgebra ℂ C)
-  (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
-  (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  (S : κ → TauCeti.Subcoalgebra ℂ B)
-  (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
-  (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P P' : PairCoordinates C g} {Q Q' : PairCoordinates B g}
-  (e : P.Same P') (f : Q.Same Q')
-  (r : PairCoordinates.CompactRestriction P Q)
-  (s : PairCoordinates.CompactRestriction P' Q')
-  (hc : r.coordinate = s.coordinate) (ht : r.tangent = s.tangent)
-  (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-  (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  (hP' : EnvelopingCoaction.PreservesBracket P'.adjoint)
-  (hQ' : EnvelopingCoaction.PreservesBracket Q'.adjoint)
+namespace Langlands.RealCoveringGroups.HarishChandraPair.CompactMap
+variable {K L g : Type} [Group K] [Group L] [LieRing g] [LieAlgebra ℂ g]
+  {H : HarishChandraPair K g} {J : HarishChandraPair L g} (r : J.CompactMap H)
 
-local notation "Ind" => bernsteinFunctor D hD hDfin S hS hSfin r hP hQ
-local notation "Ind'" => bernsteinFunctor D hD hDfin S hS hSfin s hP' hQ'
+local notation "D" => GK.blocks H
+local notation "S" => GK.blocks J
+attribute [local instance] ambientIndices subgroupIndices
 
-include hc ht in
-/-- Identical presentations give the same tensor product, with the same
-actions and maps. -/
-def bernsteinIdentity : (Ind) ⋙ idFunctor e ≅ idFunctor f ⋙ (Ind') := by
-  rcases P with ⟨p, a⟩
-  rcases P' with ⟨p', a'⟩
-  rcases Q with ⟨q, b⟩
-  rcases Q' with ⟨q', b'⟩
-  change p = p' at e
-  change q = q' at f
-  subst p' q'
-  rcases r with ⟨c, t, _, _, _⟩
-  rcases s with ⟨c', t', _, _, _⟩
-  change c = c' at hc
-  change t = t' at ht
-  subst c' t'
-  exact NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ GKModule.hom_ext rfl)
+private theorem restriction_eq {A B : Type} [CommRing A] [HopfAlgebra ℂ A]
+    [CommRing B] [HopfAlgebra ℂ B] {P : GKCoordinates A g} {Q : GKCoordinates B g}
+    (s t : GKCoordinates.CompactRestriction P Q)
+    (hc : s.coordinate = t.coordinate) (ht : s.tangent = t.tangent) : s = t := by
+  cases s
+  cases t
+  cases hc
+  cases ht
+  rfl
 
-end ClassicalFPP.PairHecke
+/-- The chosen adjoint coactions are uniquely determined by the given actions.
+Consequently their Bernstein functors agree with the balanced tensor product. -/
+def bernsteinPresentation
+    {P : GKCoordinates H.group.Coord g} {Q : GKCoordinates J.group.Coord g}
+    (hi : P.inclusion = H.embedding) (ha : action H.group P.adjoint = H.adjoint)
+    (hj : Q.inclusion = J.embedding) (hb : action J.group Q.adjoint = J.adjoint)
+    (s : GKCoordinates.CompactRestriction P Q)
+    (hc : s.coordinate = r.restriction.coordinate) (ht : s.tangent = r.restriction.tangent) :
+    letI := present H P hi ha
+    letI := present J Q hj hb
+    PairHecke.bernsteinFunctor (D).summand (D).internal (D).finite
+      (S).summand (S).internal (S).finite s (present H P hi ha).preservesBracket
+        (present J Q hj hb).preservesBracket ≅ r.bernstein := by
+  have hp := same_standard H P hi ha
+  have hq := same_standard J Q hj hb
+  subst P Q
+  have h := restriction_eq s r.restriction hc ht
+  subst s
+  exact r.bernsteinEvaluation
+
+end Langlands.RealCoveringGroups.HarishChandraPair.CompactMap

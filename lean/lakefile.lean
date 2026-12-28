@@ -11,8 +11,9 @@ require LanglandsLean from
 lean_lib SharedGK where
   globs := #[.one `SharedGK]
 
+/- The independent target for the algebraic statement and proof of Theorem 2.3. -/
+@[default_target]
 lean_lib AlgebraicFPP where
   globs := #[.one `AlgebraicFPP]
 
-@[default_target]
 lean_lib ClassicalFPP

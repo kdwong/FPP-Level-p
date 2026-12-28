@@ -89,11 +89,11 @@ universe u
 
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {F : UnitarySignatureContext P p q}
   (C : UnitaryMatrixCoordinates F)
 
 /-- The actual action of gl(p+q) in the specified matrix coordinates. -/
-def matrixAction (X : GKModule.{u} P) :
+def matrixAction (X : Representations.{u} P) :
     UnitaryMatrixLie p q →ₗ⁅ℂ⁆ Module.End ℂ X.V :=
   X.action.comp C.lie.symm.toLieHom
 
@@ -101,7 +101,7 @@ def matrixAction (X : GKModule.{u} P) :
 of the enveloping algebra. Its value is the central character of the
 Verma module of highest weight Λ − ρ for the standard upper Borel.
 The nonzero highest vector is required explicitly. -/
-def HasMatrixInfinitesimalCharacter (X : GKModule.{u} P)
+def HasMatrixInfinitesimalCharacter (X : Representations.{u} P)
     (Λ : Fin (p + q) → ℝ) : Prop :=
   let η : Fin (p + q) → ℂ := fun i ↦
     (Λ i : ℂ) - (((p + q : ℕ) : ℂ) - 1 - 2 * ((i : ℕ) : ℂ)) / 2
@@ -139,14 +139,14 @@ variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
 U(p,q), using the standard compact weights and actual block characters.
 This is a proposition; no proof or axiom asserting it is introduced. -/
 def StandardUnitaryTheorem31Statement {p q : ℕ}
-    (P : PairCoordinates (ℂ ⊗[ℝ] A₀) g) : Prop :=
+    (P : GKCoordinates (ℂ ⊗[ℝ] A₀) g) [P.Presentation] : Prop :=
   ∀ (F : UnitarySignatureContext P p q) (C : UnitaryMatrixCoordinates F),
     C.IsStandard → F.Theorem31Statement
 
 /-- The external Theorem 3.2 with the same standard matrix and character
 interpretation. This is a proposition, without an asserted proof. -/
 def StandardUnitaryTheorem32Statement {p q : ℕ}
-    (P : PairCoordinates (ℂ ⊗[ℝ] A₀) g) : Prop :=
+    (P : GKCoordinates (ℂ ⊗[ℝ] A₀) g) [P.Presentation] : Prop :=
   ∀ (F : UnitarySignatureContext P p q) (C : UnitaryMatrixCoordinates F),
     C.IsStandard → F.Theorem32Statement
 

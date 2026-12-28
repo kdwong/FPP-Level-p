@@ -8,7 +8,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 
 namespace ClassicalFPP.LieCochain
 
@@ -16,7 +16,7 @@ universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B) (hinc : H.incl.comp Q.inclusion = P.inclusion)
@@ -25,7 +25,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
       coactComponent (tangentFunctional B d) x = ⁅P.inclusion d, x⁆)
   (hQ : Function.Surjective Q.inclusion)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  [EnoughProjectives (GKModule.{u} P)]
+  [EnoughProjectives (Representations.{u} P)]
 
 local notation "C" => coinvariantFunctor P
 local notation "R" => relativePairProjectiveResolutionArbitrary H P Q hP hi hB hinc hder hQ
@@ -35,7 +35,7 @@ local notation "RC" => relativePairCoinvariantHomologyIso H P Q hP hi hB hinc hd
 
 /-- The standard-resolution identification of the existing derived
 simultaneous coinvariants with actual compact relative homology. -/
-def relativePairDerivedCoinvariantIso (X : GKModule.{u} P) (n : ℕ) :
+def relativePairDerivedCoinvariantIso (X : Representations.{u} P) (n : ℕ) :
     ((C).leftDerived n).obj X ≅ (Rel X).homology n :=
   ((R X l hl h₁).isoLeftDerivedObj (C) n) ≪≫ HomologicalComplex.homologyMapIso (Iso.symm (E X)) n
 
@@ -43,7 +43,7 @@ local notation "D" => relativePairDerivedCoinvariantIso H P Q hP hi hB hinc hder
 
 /-- Every previously established resolution comparison factors through
 the same standard derived-coinvariant isomorphism. -/
-theorem relativePairCoinvariantHomologyIso_factor (X : GKModule.{u} P)
+theorem relativePairCoinvariantHomologyIso_factor (X : Representations.{u} P)
     (J : ProjectiveResolution X) (n : ℕ) :
     J.isoLeftDerivedObj (C) n ≪≫ RC X J n = D X n := by
   apply Iso.ext
@@ -55,7 +55,7 @@ theorem relativePairCoinvariantHomologyIso_factor (X : GKModule.{u} P)
 
 /-- The standard derived-to-relative comparison is natural in arbitrary
 coefficient morphisms, with the actual compact relative coefficient map. -/
-theorem relativePairDerivedCoinvariantIso_naturality {X X' : GKModule.{u} P}
+theorem relativePairDerivedCoinvariantIso_naturality {X X' : Representations.{u} P}
     (f : X ⟶ X') (n : ℕ) :
     ((C).leftDerived n).map f ≫ (D X' n).hom = (D X n).hom ≫
       HomologicalComplex.homologyMap (compactPairRelativeCoefficientChainMap H P Q hP hi hB f) n := by

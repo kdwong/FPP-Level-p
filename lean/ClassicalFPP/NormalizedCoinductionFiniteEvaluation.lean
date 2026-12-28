@@ -21,14 +21,14 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (Z : GKModule.{u} Q.leviPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (Z : Representations.{u} Q.leviPair)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "U" => UniversalEnvelopingAlgebra ℂ
 local notation "ρ" => UniversalEnvelopingAlgebra.lift ℂ
 local notation "inc" => TauCeti.UniversalEnvelopingAlgebra.map ℂ
-private abbrev normalizedCoinducedHere : GKModule.{u} Q.ambientPair :=
+private abbrev normalizedCoinducedHere : Representations.{u} Q.ambientPair :=
   Q.normalizedCoinduced.{u, u, u} Z
 
 local notation "X" => normalizedCoinducedHere Q Z
@@ -56,7 +56,7 @@ theorem normalizedCoinduction_evaluation_eq (a : U 𝔤) (v : (X).V) :
     exact UniversalEnvelopingAlgebra.lift_ι_apply ℂ D x
   rw [hlift]
   change F v (1 * a) = F v a
-  rw [one_mul]
+  exact congrArg (fun b : U 𝔤 ↦ F v b) (one_mul a)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The evaluations on the enveloping algebra of the opposite nilradical
@@ -73,11 +73,13 @@ theorem normalizedCoinduction_oppositeEvaluation_separates {v : (X).V}
   obtain ⟨t, rfl⟩ := (LieSubalgebra.mulEquiv Q.q Q.oppositeRadical
     Q.isCompl_parabolic_oppositeRadical).surjective b
   induction t using TensorProduct.induction_on with
-  | zero => simp
+  | zero => rw [map_zero]; exact map_zero _
   | add a b ha hb => simp only [map_add, ha, hb, add_zero]
   | tmul a b =>
     rw [LieSubalgebra.mulEquiv_tmul, EnvelopingCoinduction.eval_mul]
-    rw [← Q.normalizedCoinduction_evaluation_eq Z, h, map_zero]
+    have hb : F v (inc Q.oppositeRadical.incl b) = 0 :=
+      (Q.normalizedCoinduction_evaluation_eq Z _ v).symm.trans (h b)
+    exact (congrArg (ρ (N).action a) hb).trans (map_zero _)
 
 local instance : TauCeti.Comodule ℂ B (U Q.oppositeRadical) :=
   Q.oppositeRadicalEnvelopingCoaction
@@ -145,7 +147,7 @@ private theorem oppositeEnvelopingAtPoint_apply (p : B →ₐ[ℂ] ℂ) (a : U L
       LinearMap.tensorComponent p.toLinearMap (Q.oppositeRadicalEnvelopingCoaction.coact a)
   generalize Q.oppositeRadicalEnvelopingCoaction.coact a = t
   induction t using TensorProduct.induction_on with
-  | zero => simp
+  | zero => rw [map_zero]; exact map_zero _
   | tmul a b => rw [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.rid_tmul,
       LinearMap.tensorComponent_tmul]; rfl
   | add a b ha hb => simp only [map_add, ha, hb]

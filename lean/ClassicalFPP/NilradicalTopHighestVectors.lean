@@ -12,7 +12,7 @@ set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 
-open CategoryTheory TauCeti.Comodule ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open CategoryTheory TauCeti.Comodule ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open ClassicalFPP.LieCochain Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -23,14 +23,14 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
-  {D : CompactWeightData P} (C : BottomLayerCartan D Q) (M : GKModule.{u} P.pairCoordinates)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
+  {D : CompactWeightData P} (C : BottomLayerCartan D Q) (M : Representations.{u} P.pairCoordinates)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "N" => P.k.comap Q.u.incl
 local notation "R" => Q.noncompactRadicalDegree
-local notation "Y" => GKModule.restrictCompact Q.compactPairRestriction M
+local notation "Y" => Representations.restrictCompact Q.compactPairRestriction M
 local notation "Xₖ" => (restrictLieFunctor P.k.incl
   (P.compactLiePair_inclusion C.ambientPoints)
   (P.compactLiePair_adjoint C.ambientPoints)).obj M
@@ -181,7 +181,7 @@ def compactMultiplicityHighestVectorEquiv_pair (hred : IsLinearlyReductive.{u} A
     have hval : f₀ v = g₀ v := congrArg Subtype.val h
     have heq : f₀ = g₀ :=
       (eval_injective_of_simple T.coaction (Xₖ).coaction hsimple v hv) hval
-    apply GKModule.hom_ext
+    apply Representations.hom_ext
     exact congrArg Hom.toLinearMap heq
   · intro w
     obtain ⟨f, hf⟩ := C.exists_compactMorphism_of_highestVector hred
@@ -296,20 +296,6 @@ theorem exists_compactHighestVectorMap_of_topNilradicalCycles_pair
     C.exists_compactHighestVectorMap_of_topNilradicalCycles_pair_with_evaluation M τ ξ hτ
   exact ⟨f, hf⟩
 
+variable {V : Type u} [AddCommGroup V] [Module ℂ V]
 
-variable {V : Type u} [AddCommGroup V] [Module ℂ V] (X : HarishChandraAction P V)
-
-abbrev compactHighestVector_of_leviMap_annihilated :=
-  C.compactHighestVector_of_leviMap_annihilated_pair X.toGKModule
-
-abbrev compactHighestVectorSpace := C.compactHighestVectorSpacePair X.toGKModule
-
-abbrev compactMultiplicityHighestVectorEquiv :=
-  C.compactMultiplicityHighestVectorEquiv_pair X.toGKModule
-
-abbrev exists_compactHighestVectorMap_of_topNilradicalCycles_with_evaluation :=
-  C.exists_compactHighestVectorMap_of_topNilradicalCycles_pair_with_evaluation X.toGKModule
-
-abbrev exists_compactHighestVectorMap_of_topNilradicalCycles :=
-  C.exists_compactHighestVectorMap_of_topNilradicalCycles_pair X.toGKModule
 end ClassicalFPP.BottomLayerCartan

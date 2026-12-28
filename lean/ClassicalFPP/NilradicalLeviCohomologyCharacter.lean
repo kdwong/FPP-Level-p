@@ -19,8 +19,8 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (hB : RationalComodule.AlgebraicPointsSeparate B) (X : GKModule.{u} Q.ambientPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (hB : RationalComodule.AlgebraicPointsSeparate B) (X : Representations.{u} Q.ambientPair)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "U" => UniversalEnvelopingAlgebra ℂ
@@ -72,8 +72,8 @@ def nilradicalEnvelopingCochainIso :
   inducedEnvelopingCochainComplexIso Q.u (J).underlyingComplex QEval (by
     intro n v
     have hd : ((J).underlyingComplex.d n (n + 1)).hom = (J).d n := by
-      change (GKModule.forgetLinear.map ((J).toCategorical.d n (n + 1))).hom = (J).d n
-      rw [GKModule.Cochain.toCategorical_d]
+      change (Representations.forgetLinear.map ((J).toCategorical.d n (n + 1))).hom = (J).d n
+      rw [Representations.Cochain.toCategorical_d]
       rfl
     change QEval (n + 1) (((J).underlyingComplex.d n (n + 1)).hom v) = _
     rw [hd]
@@ -87,7 +87,7 @@ theorem nilradicalComplexAtLevi_projectedCentral_smul (z : Subalgebra.center ℂ
     (n : ℕ) (v : ((J).cohomology n).V) :
     (UniversalEnvelopingAlgebra.lift ℂ ((J).cohomology n).action) (Q.invariantCentralProjection z).val v =
       c • v := by
-  have hβ (x : Q.l) (y : Q.u) : (β x y : 𝔤) = ⁅Q.l.incl x, (y : 𝔤)⁆ :=
+  have hβ (x : Q.l) (y : Q.u) : ((show Q.u from β x y) : 𝔤) = ⁅Q.l.incl x, (y : 𝔤)⁆ :=
     Q.radical_lie (LieSubalgebra.inclusion Q.levi_le_parabolic x) y
   refine pairCohomology_normalizer_eq_scalar Q.u Q.l.incl β (J) QEval hβ
     (Q.nilradicalCochainEval_enveloping_d hB X) ?_ z _ (Q.sub_invariantCentralProjection_mem z) c hz n v
@@ -99,13 +99,13 @@ theorem nilradicalComplexAtLevi_projectedCentral_smul (z : Subalgebra.center ℂ
 
 /-- The same comparison on the nilradical cohomology of the original
 ambient algebraic joint module. -/
-theorem nilradicalCohomology_projectedCentral_smul (M : GKModule.{u} P.pairCoordinates)
+theorem nilradicalCohomology_projectedCentral_smul (M : Representations.{u} P.pairCoordinates)
     (z : Subalgebra.center ℂ (U 𝔤)) (c : ℂ)
     (hz : ∀ v : M.V, (UniversalEnvelopingAlgebra.lift ℂ M.action) z.val v = c • v)
     (n : ℕ) (v : (Q.nilradicalCohomology hB M n).V) :
     (UniversalEnvelopingAlgebra.lift ℂ (Q.nilradicalCohomology hB M n).action)
         (Q.invariantCentralProjection z).val v = c • v :=
   Q.nilradicalComplexAtLevi_projectedCentral_smul hB
-    (GKModule.restrictCompact Q.compactPairRestriction M) z c hz n v
+    (Representations.restrictCompact Q.compactPairRestriction M) z c hz n v
 
 end ClassicalFPP.ProperThetaStableParabolic

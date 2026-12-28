@@ -9,22 +9,20 @@ namespace ClassicalFPP
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-namespace GKModule
+namespace Representations
 
 variable {B g h : Type*} [CommRing B] [Bialgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {P : PairCoordinates B g} {Q : PairCoordinates B h}
+  {P : GKCoordinates B g} [R : P.Presentation] {Q : GKCoordinates B h} [Q.Presentation]
 
 /-- Pullback along an equivariant Lie homomorphism compatible with the
 fixed compact Lie algebra. -/
 def inflate (p : g →ₗ⁅ℂ⁆ h) (hp : p.comp P.inclusion = Q.inclusion)
     (ha : (p.toLinearMap.rTensor B).comp P.adjoint.coact = Q.adjoint.coact.comp p.toLinearMap)
-    (Z : GKModule Q) : GKModule P where
-  V := Z.V
-  action := Z.action.comp p
-  coaction := Z.coaction
-  compatible := by
-    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+    (Z : Representations Q) : Representations P :=
+  Representations.ofCoefficients (Z.V) (Z.action.comp p)
+    (Z.coaction) <| by
+    refine (GKCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
     · let _ := Z.coaction
       intro D
       have h := congrArg (fun f : AlgebraicGroupLieAlgebra ℂ B →ₗ⁅ℂ⁆ h ↦ f D) hp
@@ -46,7 +44,17 @@ def inflate (p : g →ₗ⁅ℂ⁆ h) (hp : p.comp P.inclusion = Q.inclusion)
       rw [hAction]
       rfl
 
-end GKModule
+@[simp] theorem inflate_coaction (p : g →ₗ⁅ℂ⁆ h) (hp : p.comp P.inclusion = Q.inclusion)
+    (ha : (p.toLinearMap.rTensor B).comp P.adjoint.coact = Q.adjoint.coact.comp p.toLinearMap)
+    (Z : Representations Q) : (inflate p hp ha Z).coaction = Z.coaction :=
+  R.action_injective (action_coaction (inflate p hp ha Z))
+
+@[simp] theorem inflate_coact (p : g →ₗ⁅ℂ⁆ h) (hp : p.comp P.inclusion = Q.inclusion)
+    (ha : (p.toLinearMap.rTensor B).comp P.adjoint.coact = Q.adjoint.coact.comp p.toLinearMap)
+    (Z : Representations Q) : (inflate p hp ha Z).coact = Z.coact :=
+  congrArg (fun d : TauCeti.Comodule ℂ B Z.V ↦ d.coact) (inflate_coaction p hp ha Z)
+
+end Representations
 
 namespace ProperThetaStableParabolic
 
@@ -125,13 +133,15 @@ theorem parabolic_projection_inclusion :
   change Q.projection (Q.parabolicPair.inclusion D) = _
   rw [h, Q.projection_levis]
 
+variable [Q.ambientPair.Presentation]
+
 /-- Inflation along the Levi projection on each of the two parabolics. -/
-abbrev inflateOpposite (Z : GKModule.{v} Q.leviPair) : GKModule.{v} Q.oppositePair :=
-  GKModule.inflate Q.oppositeLeviProjection Q.opposite_projection_inclusion
+abbrev inflateOpposite (Z : Representations.{v} Q.leviPair) : Representations.{v} Q.oppositePair :=
+  Representations.inflate Q.oppositeLeviProjection Q.opposite_projection_inclusion
     Q.oppositeLeviProjection_rational Z
 
-abbrev inflateParabolic (Z : GKModule.{v} Q.leviPair) : GKModule.{v} Q.parabolicPair :=
-  GKModule.inflate Q.projection Q.parabolic_projection_inclusion Q.projection_rational Z
+abbrev inflateParabolic (Z : Representations.{v} Q.leviPair) : Representations.{v} Q.parabolicPair :=
+  Representations.inflate Q.projection Q.parabolic_projection_inclusion Q.projection_rational Z
 
 end ProperThetaStableParabolic
 end ClassicalFPP

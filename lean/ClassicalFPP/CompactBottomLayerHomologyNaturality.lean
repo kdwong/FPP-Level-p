@@ -7,7 +7,7 @@ noncomputable section
 set_option quotPrecheck false
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.RationalComodule ClassicalFPP.LieCochain ClassicalFPP.GKModule
+open ClassicalFPP.RationalComodule ClassicalFPP.LieCochain ClassicalFPP.Representations
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -17,8 +17,8 @@ universe u
 variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  (Q : ProperThetaStableParabolic P B)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "J" => Q.oppositeParabolic.comap P.k.incl
@@ -33,19 +33,19 @@ local notation "cN" => Q.compactOppositeRadicalCoaction hC hB
 local notation:max "K" Y:arg => Q.compactOppositeNilradicalChainComplex hC hB Y
 local notation:max "E" Y:arg => Q.compactOppositeNilradicalChainIso hC hB Y
 local notation:max "RelMap" p:arg => compactPairRelativeCoefficientChainMap H O HP hO aH hB p
-local notation:max "π" Y:arg n:arg => compactAbsoluteChainProjection (cN) (GKModule.coaction Y) n
+local notation:max "π" Y:arg n:arg => compactAbsoluteChainProjection (cN) (Representations.coaction Y) n
 
 /-- A map of normalized coefficients acts on compact opposite
 nilradical chains by postcomposition on the coefficient. -/
 def compactOppositeNilradicalCoefficientChainMap
-    {Y Y' : GKModule.{u} O} (p : Y ⟶ Y') : (K Y) ⟶ (K Y') :=
+    {Y Y' : Representations.{u} O} (p : Y ⟶ Y') : (K Y) ⟶ (K Y') :=
   (E Y).hom ≫ RelMap p ≫ (E Y').inv
 
 set_option maxHeartbeats 2100000 in
 set_option maxRecDepth 5000 in
 set_option backward.isDefEq.respectTransparency false in
 theorem compactOppositeNilradicalCoefficientChainMap_projection
-    {Y Y' : GKModule.{u} O} (p : Y ⟶ Y') (n : ℕ) (v : Chains (N) Y.V n) :
+    {Y Y' : Representations.{u} O} (p : Y ⟶ Y') (n : ℕ) (v : Chains (N) Y.V n) :
     (Q.compactOppositeNilradicalCoefficientChainMap hC hB p).f n (π Y n v) =
       π Y' n (exteriorChainMap LinearMap.id (linearMap p) n v) := by
   have hcancel : Q.compactOppositeNilradicalCoefficientChainMap hC hB p ≫ (E Y').hom =
@@ -75,11 +75,11 @@ theorem compactOppositeNilradicalCoefficientChainMap_projection
       congrArg project (LinearMap.congr_fun hcomp v)
     _ = _ := (Q.compactOppositeNilradicalChainIso_projection hC hB Y' n v').symm
 
-variable (Z : GKModule.{u} Q.leviPair)
+variable (Z : Representations.{u} Q.leviPair)
 
 local notation "V" => Q.compactOppositeLeviCoefficient hC hB Z
 local notation "C₀" => Q.compactOppositeInducedPair hC Z hB
-local notation "S₀" => (Q.oppositeInducedCompactSubmodule hC Z).asGKModule
+local notation "S₀" => (Q.oppositeInducedCompactSubmodule hC Z).asGK
 local notation "hM" => Q.compactLieAtLeviGroup_preservesBracket hC
 local notation "aJ" => Q.compactOppositeParabolicPair_adjoint hC hB
 local notation "iJ" => Q.compactOppositeParabolicPair_inclusion hC hB
@@ -104,7 +104,7 @@ variable [DecidableEq ι] [DecidableEq κ]
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
-  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
 
 local notation "r" => Q.compactLiePairRestriction hC

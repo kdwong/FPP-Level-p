@@ -141,4 +141,3 @@ theorem augmentation_iInf_pow_eq_bot_of_connected_reduced_finiteType
 
 end Domain
 end ClassicalFPP
-

@@ -1,3 +1,4 @@
+import ClassicalFPP.PairRestrictedDualRestriction
 import ClassicalFPP.LieRangePair
 
 noncomputable section
@@ -5,7 +6,7 @@ noncomputable section
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 
-open CategoryTheory LieAlgebra ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open CategoryTheory LieAlgebra ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.RationalInduction
@@ -14,8 +15,8 @@ universe u
 
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-  {G : PairCoordinates A g} {G₀ : PairCoordinates B g}
-  {L : PairCoordinates A l} {L₀ : PairCoordinates B l}
+  {G : GKCoordinates A g} [G.Presentation] {G₀ : GKCoordinates B g} [G₀.Presentation]
+  {L : GKCoordinates A l} [L.Presentation] {L₀ : GKCoordinates B l} [L₀.Presentation]
   (j : l →ₗ⁅ℂ⁆ g) (hj : Function.Injective j)
   (hA : AlgebraicPointsSeparate A) (hB : AlgebraicPointsSeparate B)
   (ji : j.comp L.inclusion = G.inclusion)
@@ -55,7 +56,7 @@ theorem restrictLieAlong_preservesInjectiveObjects
   exact Injective.of_iso ((restrictLieAlongRangeIso j hj hA ji ja).app X).symm
     ((T ⋙ (E).functor).injective_obj_of_injective hX)
 
-variable (r : PairCoordinates.CompactRestriction G G₀) (s : PairCoordinates.CompactRestriction L L₀)
+variable (r : GKCoordinates.CompactRestriction G G₀) (s : GKCoordinates.CompactRestriction L L₀)
   (hrs : r.coordinate.toAlgHom = s.coordinate.toAlgHom)
   (hG : EnvelopingCoaction.PreservesBracket G.adjoint)
   (hG₀ : EnvelopingCoaction.PreservesBracket G₀.adjoint)
@@ -67,20 +68,33 @@ local notation "sR" => lieRangeCompactRestriction j hj s
 local notation "ΓG" => zuckermanFunctor (Q := G₀) hG r.coordinate.toCoalgHom.toLinearMap
 local notation "ΓL" => zuckermanFunctor (Q := L₀) hL s.coordinate.toCoalgHom.toLinearMap
 
+open private rangeEquivalence_coaction from ClassicalFPP.LieRangePair
+
+private theorem rangeInverse_atPoint (V : Representations.{u} L) (p : A →ₐ[ℂ] ℂ) (v : V.V) :
+    atPoint p ((E).inverse.obj V).coaction v = atPoint p V.coaction v := by
+  rw [rangeEquivalence_coaction j hj (P₀ := L) hA V]
+  exact SectionFour.pairCoordinate_corestrict_atPoint (BialgHom.id ℂ A) V.coaction p v
+
+set_option maxHeartbeats 950000 in
+private def rangeRestrictionIsoApp (X : Representations.{u} L) :
+    restrictCompact sR ((E).inverse.obj X) ≅ (E₀).inverse.obj (restrictCompact s X) := by
+  refine isoOfLinearEquiv (X := restrictCompact sR ((E).inverse.obj X))
+    (Y := (E₀).inverse.obj (restrictCompact s X)) (LinearEquiv.refl ℂ X.V)
+    ⟨fun _ _ ↦ rfl, ?_⟩
+  symm
+  apply colinear_of_algebraicPoints hB
+  intro p v
+  let v' : X.V := v
+  change atPoint p (restrictCompact sR ((E).inverse.obj X)).coaction v' =
+    atPoint p ((E₀).inverse.obj (restrictCompact s X)).coaction v'
+  exact ((restrictCompact_atPoint sR ((E).inverse.obj X) p v').trans
+      (rangeInverse_atPoint j hj hA X (p.comp s.coordinate.toAlgHom) v')).trans
+    ((rangeInverse_atPoint j hj hB (restrictCompact s X) p v').trans
+      (restrictCompact_atPoint s X p v')).symm
+
 private def rangeEquivalence_restrictCompact :
-    (E).inverse ⋙ restrictCompactFunctor sR ≅ restrictCompactFunctor s ⋙ (E₀).inverse := by
-  refine NatIso.ofComponents (fun X ↦ isoOfLinearEquiv (LinearEquiv.refl ℂ X.V) ⟨fun _ _ ↦ rfl, ?_⟩) ?_
-  · apply LinearMap.ext
-    intro v
-    let v' : X.V := v
-    change (TensorProduct.map LinearMap.id (LinearMap.id : B →ₗ[ℂ] B))
-        ((TensorProduct.map LinearMap.id s.coordinate.toCoalgHom.toLinearMap) (X.coact v')) =
-      (TensorProduct.map LinearMap.id (LinearMap.id : B →ₗ[ℂ] B))
-        ((TensorProduct.map LinearMap.id s.coordinate.toCoalgHom.toLinearMap)
-          ((TensorProduct.map LinearMap.id (LinearMap.id : A →ₗ[ℂ] A)) (X.coact v')))
-    simp only [TensorProduct.map_id, LinearMap.id_apply]
-  · intro X Y f
-    exact hom_ext rfl
+    (E).inverse ⋙ restrictCompactFunctor sR ≅ restrictCompactFunctor s ⋙ (E₀).inverse :=
+  NatIso.ofComponents (rangeRestrictionIsoApp j hj hA hB s) (by intro X Y f; exact hom_ext rfl)
 
 /-- The compact-finite functor commutes with restriction along an
 injective Lie map, with the original compact restrictions on both pairs. -/

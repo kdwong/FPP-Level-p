@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.Constituents
 import SharedGK.Restriction
 import Mathlib.CategoryTheory.Simple
@@ -48,7 +49,7 @@ theorem simple_iff (X : GK.{u} P) :
     intro S hK hL
     let T : Subrepresentation X.obj.ρ := ⟨S, by
       intro m v hv
-      rw [X.joint_eq]
+      rw [← X.joint_eq]
       exact (stable (ρ := X.compactAction) (σ := X.lieAction) S
         (fun k _ hw ↦ hK k _ hw) (fun Z _ hw ↦ hL Z _ hw)).apply_mem_toSubmodule m hv⟩
     let i := inclusion (X := X) T

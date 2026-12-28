@@ -16,11 +16,11 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hP : P.AdjointDefinedOverReal) (hB : AlgebraicPointsSeparate B)
-  (Z : GKModule.{u} Q.leviPair)
+  (Z : Representations.{u} Q.leviPair)
 
-open GKModule
+open Representations
 
 local notation "L" => Q.normalizedLevi Z
 local notation "I" => Q.oppositeInducedPair L
@@ -34,24 +34,24 @@ local notation "eH" => Q.rationalHermitianCounit hP hB L
 local notation "εh" => Q.normalizedCoinductionCounit Zh
 local notation "q" => Q.comparisonCounit L
 local notation "j" => compactLieInducedGenerator Q.oppositeParabolic
-  (LieHom.comp (GKModule.action (L)) Q.oppositeLeviProjection)
+  (LieHom.comp (Representations.action (L)) Q.oppositeLeviProjection)
 
-private abbrev normalizedCoinducedHermitianCoefficient : GKModule.{u} Q.ambientPair :=
+private abbrev normalizedCoinducedHermitianCoefficient : Representations.{u} Q.ambientPair :=
   Q.normalizedCoinduced.{u, u, u} Zh
 
 local notation "Ch" => normalizedCoinducedHermitianCoefficient Q hP hB Z
 
-private def inflateParabolicIso {U V : GKModule.{u} Q.leviPair} (e : U ≅ V) :
+private def inflateParabolicIso {U V : Representations.{u} Q.leviPair} (e : U ≅ V) :
     {E : Q.inflateParabolic U ≅ Q.inflateParabolic V //
       linearMap E.hom = linearMap (X := U) (Y := V) e.hom} := by
   let f := linearMap e.hom
   let k : (Q.inflateParabolic U).V →ₗ[ℂ] (Q.inflateParabolic V).V := f
   have hf := morphism_intertwines e.hom
   have hk : (Q.inflateParabolic U).Intertwines (Q.inflateParabolic V) k := by
-    refine ⟨?_, hf.2⟩
-    intro x v
-    change f (U.action (Q.projection x) v) = V.action (Q.projection x) (f v)
-    exact hf.1 (Q.projection x) v
+    refine ⟨fun x v ↦ hf.1 (Q.projection x) v, ?_⟩
+    unfold inflateParabolic
+    rw [inflate_coact, inflate_coact]
+    exact hf.2
   have hb : Function.Bijective k := (forgetLinear.mapIso e).toLinearEquiv.bijective
   exact ⟨isoOfBijective (ofMap k hk) hb, rfl⟩
 

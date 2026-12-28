@@ -30,31 +30,26 @@ universe u v
 variable {A₀ B g₀ : Type u} {U : Type v} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (hB : AlgebraicPointsSeparate B) (X : GKModule.{u} Q.ambientPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (hB : AlgebraicPointsSeparate B) (X : Representations.{u} Q.ambientPair)
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
   [AddCommGroup U] [Module ℂ U] [TauCeti.Comodule ℂ B U]
 
 local notation "N" => P.k.comap Q.u.incl
 local notation "T" => Q.u ⧸ (N).toSubmodule
 local notation "E" => fun r ↦ ⋀[ℂ]^r T
-local notation "D" => fun r ↦ Module.Dual ℂ (E r)
 local notation "L" => Q.transverseExteriorDualRealDegrees
 local notation "F" => Q.gradedNilradicalThresholdFiltration hB X hC (U := U)
 local notation "S" => Q.gradedNilradicalThresholdCoefficient hB X hC
 local notation "G" => Q.gradedNilradicalMultiplicity hB X hC U
-local notation "cD" => Q.transverseExteriorDualCoaction hB hC
 local notation "cG" => Q.gradedNilradicalCochainCoaction hB X hC
 local notation "cN" => Q.compactRadicalComodule hC hB
 local notation "Fs" => Q.filteredExteriorSubspace hB hC
-local notation "Hs" => Q.filteredExteriorHigher hB hC
 local notation "j" => Q.filteredMixedCoefficientInclusion X hB hC
 local notation "I" => Q.filteredMixedCochainInclusion X hB hC
 local notation "J" => Q.filteredMixedCochainQuotient X hB hC
 local notation "cF" => fun a r s ↦
   cochainComodule (V := (Fs r s) ⊗[ℂ] X.V) cN (Q.filteredMixedTensorCoaction X hB hC r s) hB a
-local notation "cQ" => fun a r s ↦
-  cochainComodule (V := ((Fs r s) ⧸ (Hs r s)) ⊗[ℂ] X.V) cN (Q.filteredMixedQuotientCoaction X hB hC r s) hB a
 
 private local instance (r : ℕ) : FiniteDimensional ℂ (E r) :=
   Module.Finite.of_basis ((Module.finBasis ℂ T).exteriorPower r)

@@ -12,7 +12,7 @@ set_option backward.isDefEq.respectTransparency.types false
 open ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -21,14 +21,14 @@ universe u
 variable {B g l h m : Type u} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
   [LieRing h] [LieAlgebra ℂ h] [LieRing m] [LieAlgebra ℂ m]
-  {G : PairCoordinates B g} {L : PairCoordinates B l}
-  {H : PairCoordinates B h} {M : PairCoordinates B m}
+  {G : GKCoordinates B g} [G.Presentation] {L : GKCoordinates B l} [L.Presentation]
+  {H : GKCoordinates B h} [H.Presentation] {M : GKCoordinates B m} [M.Presentation]
 
 local notation:max "N" p:arg => LinearMap.ker (p : g →ₗ⁅ℂ⁆ l).toLinearMap
 local notation:max "ρ" p:arg Y:arg => (Y).action.toLinearMap.comp (N p).subtype
 local notation:max "Relations" p:arg Y:arg => actionCoinvariantRelations (ρ p Y)
 
-theorem kerAction_mem (p : g →ₗ⁅ℂ⁆ l) (Y : GKModule.{u} G)
+theorem kerAction_mem (p : g →ₗ⁅ℂ⁆ l) (Y : Representations.{u} G)
     (x : g) (hx : p x = 0) (v : Y.V) : Y.action x v ∈ Relations p Y := by
   let n : N p := ⟨x, hx⟩
   change Y.action x v ∈ ⨆ n : N p, LinearMap.range (ρ p Y n)
@@ -38,7 +38,7 @@ theorem kerAction_mem (p : g →ₗ⁅ℂ⁆ l) (Y : GKModule.{u} G)
 Lie quotient is stable under the full pair. -/
 def kerActionSubmodule (p : g →ₗ⁅ℂ⁆ l)
     (hp : p.toLinearMap.rTensor B ∘ₗ G.adjoint.coact = L.adjoint.coact ∘ₗ p.toLinearMap)
-    (hB : AlgebraicPointsSeparate B) (Y : GKModule.{u} G) : Y.StableSubmodule := by
+    (hB : AlgebraicPointsSeparate B) (Y : Representations.{u} G) : Y.StableSubmodule := by
   letI := Y.coaction
   refine ⟨subcomoduleOfAlgebraicPoints hB Y.coaction (Relations p Y) ?_, ?_⟩
   · intro k v hv
@@ -85,30 +85,31 @@ theorem isCoinduced_inflate_of_split
     (s₀ : m →ₗ⁅ℂ⁆ h) (ps₀ : ∀ x, p₀ (s₀ x) = x)
     (hs : ∀ x, j (s₀ x) = s (j₀ x)) (hj : ∀ x, p (j x) = j₀ (p₀ x))
     (hk : ∀ x, p x = 0 → ∃ y, p₀ y = 0 ∧ j y = x)
-    {Z : GKModule.{u} M} {W : GKModule.{u} L} (e : W.V →ₗ[ℂ] Z.V)
+    {Z : Representations.{u} M} {W : Representations.{u} L} (e : W.V →ₗ[ℂ] Z.V)
     (he : IntertwinesRestriction j₀ LinearMap.id W Z e)
-    (hW : ∀ (Y : GKModule.{u} L) (f : Y.V →ₗ[ℂ] Z.V),
+    (hW : ∀ (Y : Representations.{u} L) (f : Y.V →ₗ[ℂ] Z.V),
       IntertwinesRestriction j₀ LinearMap.id Y Z f →
       ∃! F : Y.V →ₗ[ℂ] W.V, Y.Intertwines W F ∧ e.comp F = f) :
     IntertwinesRestriction j LinearMap.id (inflate p pi pa W) (inflate p₀ p₀i p₀a Z) e ∧
-    ∀ (Y : GKModule.{u} G) (f : Y.V →ₗ[ℂ] Z.V),
+    ∀ (Y : Representations.{u} G) (f : Y.V →ₗ[ℂ] Z.V),
       IntertwinesRestriction j LinearMap.id Y (inflate p₀ p₀i p₀a Z) f →
       ∃! F : Y.V →ₗ[ℂ] W.V, Y.Intertwines (inflate p pi pa W) F ∧ e.comp F = f := by
   refine ⟨⟨fun x v ↦ by change e (W.action (p (j x)) v) = Z.action (p₀ x) (e v); rw [hj]; exact he.1 _ _,
-    he.2⟩, ?_⟩
+    by rw [inflate_coact, inflate_coact]; exact he.2⟩, ?_⟩
   intro Y f hf
   let Y₀ := inflate s si sa Y
   have hf₀ : IntertwinesRestriction j₀ LinearMap.id Y₀ Z f := by
-    refine ⟨fun x v ↦ ?_, hf.2⟩
+    refine ⟨fun x v ↦ ?_, by simpa only [Y₀, inflate_coact] using hf.2⟩
     have hh := hf.1 (s₀ x) v
     change f (Y.action (j (s₀ x)) v) = Z.action (p₀ (s₀ x)) (f v) at hh
     rw [hs, ps₀] at hh
     exact hh
   obtain ⟨F, ⟨hF, hε⟩, hu⟩ := hW Y₀ f hf₀
   let S := kerActionSubmodule p pa hB Y
-  let S₀ := inflate s si sa S.asGKModule
+  let S₀ := inflate s si sa S.asGK
   have hi : S₀.Intertwines Y₀ S.inclusion :=
-    ⟨fun x v ↦ S.inclusion_intertwines.1 (s x) v, S.inclusion_intertwines.2⟩
+    ⟨fun x v ↦ S.inclusion_intertwines.1 (s x) v, by
+      simpa only [S₀, Y₀, inflate_coact] using S.inclusion_intertwines.2⟩
   have hkillRelations (v : Y.V) (hv : v ∈ Relations p Y) : f v = 0 := by
     induction hv using Submodule.iSup_induction' with
     | zero => exact map_zero f
@@ -125,13 +126,13 @@ theorem isCoinduced_inflate_of_split
         _ = 0 := by rw [hx₀, map_zero, LinearMap.zero_apply]
   have hzero : f.comp S.inclusion = 0 :=
     LinearMap.ext fun v ↦ hkillRelations v.val v.property
-  obtain ⟨_, _, huniq⟩ := hW S₀ 0 ⟨fun _ _ ↦ by simp, by simp⟩
+  obtain ⟨_, _, huniq⟩ := hW S₀ 0 ⟨fun _ _ ↦ by rw [LinearMap.zero_apply,LinearMap.zero_apply,map_zero], by simp⟩
   have hFzero : F.comp S.inclusion = 0 :=
     (huniq _ ⟨intertwines_comp hF hi, by rw [← LinearMap.comp_assoc, hε, hzero]⟩).trans
-      (huniq 0 ⟨⟨fun _ _ ↦ by simp, by simp⟩, by simp⟩).symm
+      (huniq 0 ⟨⟨fun _ _ ↦ by rw [LinearMap.zero_apply,LinearMap.zero_apply,map_zero], by simp⟩, by simp⟩).symm
   have hkill (x : g) (hx : p x = 0) (v : Y.V) : F (Y.action x v) = 0 :=
     LinearMap.congr_fun hFzero ⟨Y.action x v, kerAction_mem p Y x hx v⟩
-  refine ⟨F, ⟨⟨fun x v ↦ ?_, hF.2⟩, hε⟩, ?_⟩
+  refine ⟨F, ⟨⟨fun x v ↦ ?_, by simpa only [Y₀, inflate_coact] using hF.2⟩, hε⟩, ?_⟩
   · let z := x - s (p x)
     have hz : p z = 0 := by rw [map_sub, ps, sub_self]
     have hx : x = s (p x) + z := by dsimp [z]; abel
@@ -142,29 +143,29 @@ theorem isCoinduced_inflate_of_split
     rw [map_add, LinearMap.add_apply, map_add, hkill z hz, add_zero, h]
   · intro F' hF'
     apply hu F'
-    refine ⟨⟨fun x v ↦ ?_, hF'.1.2⟩, hF'.2⟩
+    refine ⟨⟨fun x v ↦ ?_, by simpa only [Y₀, inflate_coact] using hF'.1.2⟩, hF'.2⟩
     have hh := hF'.1.1 (s x) v
     change F' (Y.action (s x) v) = W.action (p (s x)) (F' v) at hh
     rw [ps] at hh
     exact hh
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {B g h k : Type u} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
   [LieRing k] [LieAlgebra ℂ k]
-  {P : PairCoordinates B g} {Q : PairCoordinates B h} {R : PairCoordinates B k}
+  {P : GKCoordinates B g} [P.Presentation] {Q : GKCoordinates B h} [Q.Presentation] {R : GKCoordinates B k} [R.Presentation]
 
 /-- The universal property of algebraic coinduction with its evaluation
 map specified. -/
-def IsCoinductionCounit (j : h →ₗ⁅ℂ⁆ g) (X : GKModule.{u} P) (Z : GKModule.{u} Q)
+def IsCoinductionCounit (j : h →ₗ⁅ℂ⁆ g) (X : Representations.{u} P) (Z : Representations.{u} Q)
     (e : X.V →ₗ[ℂ] Z.V) : Prop :=
   IntertwinesRestriction j LinearMap.id X Z e ∧
-    ∀ (Y : GKModule.{u} P) (f : Y.V →ₗ[ℂ] Z.V),
+    ∀ (Y : Representations.{u} P) (f : Y.V →ₗ[ℂ] Z.V),
       IntertwinesRestriction j LinearMap.id Y Z f →
       ∃! F : Y.V →ₗ[ℂ] X.V, Y.Intertwines X F ∧ e.comp F = f
 
@@ -173,7 +174,7 @@ composition of the two counits. -/
 theorem IsCoinductionCounit.comp (j : h →ₗ⁅ℂ⁆ g) (l : k →ₗ⁅ℂ⁆ h)
     (ji : j.comp Q.inclusion = P.inclusion)
     (ja : j.toLinearMap.rTensor B ∘ₗ Q.adjoint.coact = P.adjoint.coact ∘ₗ j.toLinearMap)
-    {X : GKModule.{u} P} {Y : GKModule.{u} Q} {Z : GKModule.{u} R}
+    {X : Representations.{u} P} {Y : Representations.{u} Q} {Z : Representations.{u} R}
     {e : X.V →ₗ[ℂ] Y.V} {a : Y.V →ₗ[ℂ] Z.V}
     (he : IsCoinductionCounit j X Y e) (ha : IsCoinductionCounit l Y Z a) :
     IsCoinductionCounit (j.comp l) X Z (a.comp e) := by
@@ -182,21 +183,25 @@ theorem IsCoinductionCounit.comp (j : h →ₗ⁅ℂ⁆ g) (l : k →ₗ⁅ℂ�
       ← LinearMap.comp_assoc, ← TensorProduct.map_comp, LinearMap.id_comp]
   · intro V f hf
     let V₀ := inflate j ji ja V
-    obtain ⟨b, ⟨hb, eb⟩, ub⟩ := ha.2 V₀ f hf
-    obtain ⟨F, ⟨hF, eF⟩, uF⟩ := he.2 V b hb
+    have hf₀ : IntertwinesRestriction l LinearMap.id V₀ Z f :=
+      ⟨fun y v ↦ hf.1 y v, by simpa only [V₀, inflate_coact] using hf.2⟩
+    obtain ⟨b, ⟨hb, eb⟩, ub⟩ := ha.2 V₀ f hf₀
+    obtain ⟨F, ⟨hF, eF⟩, uF⟩ := he.2 V b
+      ⟨fun y v ↦ hb.1 y v, by simpa only [V₀, inflate_coact] using hb.2⟩
     refine ⟨F, ⟨hF, ?_⟩, ?_⟩
     · exact (congrArg (fun q ↦ a.comp q) eF).trans eb
     intro K hK
     have hKr : IntertwinesRestriction j (LinearMap.id : B →ₗ[ℂ] B) V Y (e.comp K) :=
       pairRestriction_comp_source (X := V) (X' := X) (Y := Y) (f := K) (k := e)
         j LinearMap.id he.1 hK.1
-    have hK' : V₀.Intertwines Y (e.comp K) := hKr
+    have hK' : V₀.Intertwines Y (e.comp K) :=
+      ⟨fun y v ↦ hKr.1 y v, by simpa only [V₀, inflate_coact] using hKr.2⟩
     have hKb : e.comp K = b := ub _ ⟨hK', by rw [← LinearMap.comp_assoc]; exact hK.2⟩
     exact uF K ⟨hK.1, hKb⟩
 
 /-- The same evaluation map is a counit after twisting by compatible
 characters on the two pairs. -/
-theorem IsCoinductionCounit.twist {j : h →ₗ⁅ℂ⁆ g} {X : GKModule.{u} P} {Y : GKModule.{u} Q}
+theorem IsCoinductionCounit.twist {j : h →ₗ⁅ℂ⁆ g} {X : Representations.{u} P} {Y : Representations.{u} Q}
     {e : X.V →ₗ[ℂ] Y.V} (he : IsCoinductionCounit j X Y e)
     (χ : PairCharacter P) (ψ : PairCharacter Q) (hχ : PairCharactersCompatible χ ψ j (AlgHom.id ℂ B)) :
     IsCoinductionCounit j (pairCharacterTwist χ X) (pairCharacterTwist ψ Y) e := by
@@ -208,4 +213,4 @@ theorem IsCoinductionCounit.twist {j : h →ₗ⁅ℂ⁆ g} {X : GKModule.{u} P}
   intro K hK
   exact hu K ⟨(pairCharacterTwist_move_right χ V X K).mp hK.1, hK.2⟩
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

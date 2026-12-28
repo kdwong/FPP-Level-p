@@ -19,7 +19,7 @@ variable {A g h : Type*} [CommRing A] [HopfAlgebra ℂ A]
 action and tangent inclusion of a pair with those of an ambient pair,
 then its infinitesimal action is the Lie bracket. -/
 theorem adjointDifferential_of_injective
-    (P : PairCoordinates A g) (Q : PairCoordinates A h)
+    (P : GKCoordinates A g) (Q : GKCoordinates A h)
     (j : h →ₗ⁅ℂ⁆ g) (hj : Function.Injective j)
     (hinc : j.comp Q.inclusion = P.inclusion)
     (hadj : (j.toLinearMap.rTensor A).comp Q.adjoint.coact =

@@ -17,7 +17,7 @@ variable {C ι g : Type*} {V : Type v} [CommRing C] [HopfAlgebra ℂ C] [Decidab
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  (P : PairCoordinates C g) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (P : GKCoordinates C g) [P.Presentation] (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "𝕌" => UniversalEnvelopingAlgebra ℂ g
 local notation "ℛ" => (CompactHecke.algebra D : Type _)
@@ -42,12 +42,15 @@ local notation "e" => CompactHecke.localUnit D hD
 local notation "L" => recoveredLieAction D hD hfin P hP a ha
 
 /-- A locally unital pair Hecke module defines a module for the algebraic pair. -/
-def recoverGKModule : GKModule P where
-  V := ModuleCat.of ℂ V
-  action := L
-  coaction := compactCoaction D hD hfin P hP a ha
-  compatible := (PairCoordinates.compatible_iff _ _ _).mpr
+def recoverGKModule : Representations P :=
+  Representations.ofCoefficients (ModuleCat.of ℂ V) (L)
+    (compactCoaction D hD hfin P hP a ha) <| (GKCoordinates.compatible_iff _ _ _).mpr
     (recovered_equations D hD hfin P hP a ha)
+
+@[simp] theorem recoverGKModule_coaction :
+    (recoverGKModule D hD hfin P hP a ha).coaction = compactCoaction D hD hfin P hP a ha :=
+  (inferInstance : P.Presentation).action_injective
+    (Representations.action_coaction (recoverGKModule D hD hfin P hP a ha))
 
 variable {W : Type v} [AddCommGroup W] [Module ℂ W]
   (b : algebra D hD hfin P hP →ₙₐ[ℂ] Module.End ℂ W)
@@ -64,6 +67,8 @@ theorem recoverGKModule_intertwines (F : V →ₗ[ℂ] W)
     exact LinearMap.congr_fun (envelopingRepresentation_natural D hD hfin P hP a ha b hb F hF
       (UniversalEnvelopingAlgebra.ι ℂ x)) v
   · let K := compactInclusion D hD hfin P hP
+    unfold Representations.coact
+    rw [recoverGKModule_coaction, recoverGKModule_coaction]
     exact CompactHecke.rationalCoaction_natural D hD hfin (a.comp K) ha (b.comp K) hb F
       (fun f v ↦ hF (K f) v)
 

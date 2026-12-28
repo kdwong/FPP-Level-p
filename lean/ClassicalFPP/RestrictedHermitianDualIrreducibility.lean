@@ -1,3 +1,4 @@
+import ClassicalFPP.ConjugateMultiplicityPreservation
 import ClassicalFPP.AlgebraicHermitianScalarUniqueness
 import ClassicalFPP.HermitianDualSelfAdjunction
 import ClassicalFPP.RestrictedDualFiniteSupport
@@ -46,12 +47,12 @@ theorem exists_restrictedDual_evaluation_ne_zero
 
 end ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {B g ι : Type u} [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation]
   (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (D : ι → TauCeti.Subcoalgebra ℂ B)
@@ -68,7 +69,7 @@ include D hD hDfin i₀ h₀ in
 Hermitian dual. The transposed pairing is determined on a finite
 compact cut of the conjugate module. -/
 theorem restrictedHermitianDual_finiteMultiplicity
-    (X : GKModule.{u} P)
+    (X : Representations.{u} P)
     (hfin : ∀ (U : Type u) [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
       (c : TauCeti.Comodule ℂ B U), letI := c; letI := X.coaction
       Module.Finite ℂ (Hom ℂ B U X.V))
@@ -96,7 +97,7 @@ theorem restrictedHermitianDual_finiteMultiplicity
   let e := inverseCut D hD Y.coaction s
   letI : FiniteDimensional ℂ e.range :=
     finite_range_inverseCut_of_finiteMultiplicity D hD hDfin Y.coaction hB i₀ h₀
-      (fun _ _ _ _ a ↦ finite_hom_conjugate_of_finiteMultiplicity γ.coordinate hB X.coaction a hfin) s
+      (fun _ _ _ _ a ↦ finite_hom_conjugateModule X hB γ a hfin) s
   let L (f : F) : Y.V →ₗ[ℂ] Module.Dual ℂ U := (E.comp f.toLinearMap).flip
   let tr (f : F) : Hom ℂ B Y.V (Module.Dual ℂ U) := ⟨L f, by
     apply colinear_of_algebraicPoints hB (L f)
@@ -111,6 +112,7 @@ theorem restrictedHermitianDual_finiteMultiplicity
       E (f (atPoint (q⁻¹).ofConv c u)) y from rfl, ← hn]
     have he := restrictedDual_atPoint Y.coaction hB q⁻¹ (f u) y
     rw [inv_inv] at he
+    erw [restrictedHermitianDual_coaction X γ hB hP]
     exact he.symm⟩
   have htr (f : F) (y : Y.V) (u : U) : (tr f) y u = E (f u) y := rfl
   have hcut (f : F) (y : Y.V) : tr f (e y) = tr f y := by
@@ -151,7 +153,7 @@ include D hD hDfin i₀ h₀ in
 /-- The restricted Hermitian dual of an irreducible admissible joint module
 is irreducible. -/
 theorem restrictedHermitianDual_isIrreducible_of_finiteMultiplicity
-    (X : GKModule.{u} P) (hX : X.IsIrreducible)
+    (X : Representations.{u} P) (hX : X.IsIrreducible)
     (hfin : ∀ (U : Type u) [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
       (c : TauCeti.Comodule ℂ B U), letI := c; letI := X.coaction
       Module.Finite ℂ (Hom ℂ B U X.V)) :
@@ -172,16 +174,16 @@ theorem restrictedHermitianDual_isIrreducible_of_finiteMultiplicity
     · exact Or.inl hSb
     right
     let N : (H X).StableSubmodule := ⟨S, hS⟩
-    let i : N.asGKModule ⟶ H X := ofMap N.inclusion N.inclusion_intertwines
+    let i : N.asGK ⟶ H X := ofMap N.inclusion N.inclusion_intertwines
     let f := restrictedHermitianTranspose γ hB hP i
     let K := stableKernel (morphism_intertwines f)
     have hsep (y : Y.V)
-        (hy : ∀ x : N.asGKModule.V,
+        (hy : ∀ x : N.asGK.V,
           restrictedDualEvaluation Y.coaction hB (linearMap i x) y = 0) : y = 0 := by
       obtain ⟨v, rfl⟩ := (ConjugateSpace.of X.V).surjective y
       have hk : v ∈ K.carrier := by
         change linearMap f v = 0
-        apply restrictedHermitianEvaluation_injective N.asGKModule γ hB hP
+        apply restrictedHermitianEvaluation_injective N.asGK γ hB hP
         ext x
         rw [restrictedHermitianTranspose_evaluation]
         change conj (restrictedDualEvaluation Y.coaction hB (linearMap i x)
@@ -194,7 +196,7 @@ theorem restrictedHermitianDual_isIrreducible_of_finiteMultiplicity
         apply hSb
         apply eq_bot_iff.mpr
         intro w hw
-        let z : N.asGKModule.V := ⟨w, hw⟩
+        let z : N.asGK.V := ⟨w, hw⟩
         apply TauCeti.Subcomodule.mem_bot.mpr
         exact restrictedHermitianEvaluation_injective X γ hB hP (by
           ext v
@@ -209,8 +211,7 @@ theorem restrictedHermitianDual_isIrreducible_of_finiteMultiplicity
         (LinearMap.range (CompactHecke.inverseCut D hD Y.coaction s)) :=
       CompactHecke.finite_range_inverseCut_of_finiteMultiplicity D hD hDfin
         Y.coaction hB i₀ h₀
-        (fun _ _ _ _ c ↦ finite_hom_conjugate_of_finiteMultiplicity
-          γ.coordinate hB X.coaction c hfin) s
+        (fun _ _ _ _ c ↦ finite_hom_conjugateModule X hB γ c hfin) s
     have hi := PairHecke.surjective_restrictedDual_of_separating_finiteSupport
       D hD hDfin hP hB i hsep hcut
     apply eq_top_iff.mpr
@@ -218,4 +219,4 @@ theorem restrictedHermitianDual_isIrreducible_of_finiteMultiplicity
     obtain ⟨z, hz⟩ := hi w
     exact hz ▸ z.property
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

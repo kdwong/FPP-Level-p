@@ -5,15 +5,15 @@ noncomputable section
 
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {A B g : Type*} [CommRing A] [Bialgebra ℂ A] [CommRing B] [Bialgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g} {Q : PairCoordinates B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
   {r : A →ₗ[ℂ] B}
 
-private theorem comp_restriction {X : GKModule.{u} P} {Y Z : GKModule.{u} Q}
+private theorem comp_restriction {X : Representations.{u} P} {Y Z : Representations.{u} Q}
     {f : X.V →ₗ[ℂ] Y.V} {k : Y.V →ₗ[ℂ] Z.V}
     (hf : IntertwinesRestriction LieHom.id r X Y f) (hk : Y.Intertwines Z k) :
     IntertwinesRestriction LieHom.id r X Z (k.comp f) := by
@@ -23,7 +23,7 @@ private theorem comp_restriction {X : GKModule.{u} P} {Y Z : GKModule.{u} Q}
   · rw [← LinearMap.comp_assoc, hk.2, LinearMap.comp_assoc, hf.2,
       ← LinearMap.comp_assoc, ← TensorProduct.map_comp, LinearMap.id_comp]
 
-private theorem restriction_comp {X Y : GKModule.{u} P} {Z : GKModule.{u} Q}
+private theorem restriction_comp {X Y : Representations.{u} P} {Z : Representations.{u} Q}
     {f : X.V →ₗ[ℂ] Y.V} {k : Y.V →ₗ[ℂ] Z.V}
     (hk : IntertwinesRestriction LieHom.id r Y Z k) (hf : X.Intertwines Y f) :
     IntertwinesRestriction LieHom.id r X Z (k.comp f) := by
@@ -33,12 +33,12 @@ private theorem restriction_comp {X Y : GKModule.{u} P} {Z : GKModule.{u} Q}
   · rw [← LinearMap.comp_assoc, hk.2, LinearMap.comp_assoc, hf.2,
       ← LinearMap.comp_assoc, ← TensorProduct.map_comp, LinearMap.comp_id]
 
-theorem intertwines_comp {X Y Z : GKModule.{u} P}
+theorem intertwines_comp {X Y Z : Representations.{u} P}
     {f : X.V →ₗ[ℂ] Y.V} {k : Y.V →ₗ[ℂ] Z.V}
     (hk : Y.Intertwines Z k) (hf : X.Intertwines Y f) : X.Intertwines Z (k.comp f) :=
   restriction_comp hk hf
 
-theorem intertwines_zero (X Y : GKModule.{u} P) : X.Intertwines Y 0 := by
+theorem intertwines_zero (X Y : Representations.{u} P) : X.Intertwines Y 0 := by
   refine ⟨fun _ _ ↦ by simp, ?_⟩
   simp
 
@@ -46,14 +46,14 @@ namespace IsZuckerman
 
 /-- The adjunction lifts an intertwiner uniquely between two Zuckerman objects. -/
 theorem existsUnique_map
-    {M M' : GKModule.{u} Q} {N N' : GKModule.{u} P}
+    {M M' : Representations.{u} Q} {N N' : Representations.{u} P}
     {e : N.V →ₗ[ℂ] M.V} {e' : N'.V →ₗ[ℂ] M'.V}
     (h : IsZuckerman r M N e) (h' : IsZuckerman r M' N' e')
     (f : M.V →ₗ[ℂ] M'.V) (hf : M.Intertwines M' f) :
     ∃! F : N.V →ₗ[ℂ] N'.V, N.Intertwines N' F ∧ e'.comp F = f.comp e :=
   h'.2 N (f.comp e) (comp_restriction h.1 hf)
 
-theorem map_ext {M : GKModule.{u} Q} {N Y : GKModule.{u} P}
+theorem map_ext {M : Representations.{u} Q} {N Y : Representations.{u} P}
     {e : N.V →ₗ[ℂ] M.V} (h : IsZuckerman r M N e)
     {f k : Y.V →ₗ[ℂ] N.V} (hf : Y.Intertwines N f) (hk : Y.Intertwines N k)
     (he : e.comp f = e.comp k) : f = k := by
@@ -64,7 +64,7 @@ end IsZuckerman
 
 namespace Cochain
 
-variable (I : Cochain.{u} Q) (N : ℕ → GKModule.{u} P) (e : ∀ n, (N n).V →ₗ[ℂ] (I.term n).V)
+variable (I : Cochain.{u} Q) (N : ℕ → Representations.{u} P) (e : ∀ n, (N n).V →ₗ[ℂ] (I.term n).V)
   (h : ∀ n, IsZuckerman r (I.term n) (N n) (e n))
 
 private def zuckermanDifferential (n : ℕ) : (N n).V →ₗ[ℂ] (N (n + 1)).V :=
@@ -98,15 +98,15 @@ end Cochain
 
 /-- An injective resolution and a right-adjoint object in every term
 suffice to realize the right-derived Zuckerman relation. -/
-theorem isDerivedZuckerman_of_resolution {M : GKModule.{u} Q}
-    (I : InjectiveResolution M) (N : ℕ → GKModule.{u} P)
+theorem isDerivedZuckerman_of_resolution {M : Representations.{u} Q}
+    (I : InjectiveResolution M) (N : ℕ → Representations.{u} P)
     (e : ∀ j, (N j).V →ₗ[ℂ] (I.term j).V)
     (h : ∀ j, IsZuckerman r (I.term j) (N j) (e j)) (n : ℕ) :
     IsDerivedZuckerman r n M ((I.toCochain.zuckerman N e h).cohomology n) :=
   ⟨I, I.toCochain.zuckerman N e h, e, h, I.toCochain.zuckerman_naturality N e h,
     (I.toCochain.zuckerman N e h).isCohomology_cohomology n⟩
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations
 namespace ClassicalFPP.ProperThetaStableParabolic
 
 universe a g w
@@ -114,19 +114,19 @@ universe a g w
 variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀] [LieRing g₀]
   [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 /-- Cohomology of the termwise right adjoints realizes normalized
 cohomological induction of the given Levi module. -/
-theorem isCohomologicallyInduced_of_resolution (Z : GKModule.{w} Q.leviPair)
-    (Zsharp : GKModule.{w} Q.parabolicPair) (M : GKModule.{w} Q.ambientPair)
+theorem isCohomologicallyInduced_of_resolution (Z : Representations.{w} Q.leviPair)
+    (Zsharp : Representations.{w} Q.parabolicPair) (M : Representations.{w} Q.ambientPair)
     (hsharp : Q.IsNormalizedInflation Z Zsharp)
-    (hM : GKModule.IsCoinduced Q.q.incl Zsharp M)
-    (I : GKModule.InjectiveResolution M) (N : ℕ → GKModule.{w} P.pairCoordinates)
+    (hM : Representations.IsCoinduced Q.q.incl Zsharp M)
+    (I : Representations.InjectiveResolution M) (N : ℕ → Representations.{w} P.pairCoordinates)
     (e : ∀ j, (N j).V →ₗ[ℂ] (I.term j).V)
-    (h : ∀ j, GKModule.IsZuckerman Q.restriction.toCoalgHom.toLinearMap (I.term j) (N j) (e j))
+    (h : ∀ j, Representations.IsZuckerman Q.restriction.toCoalgHom.toLinearMap (I.term j) (N j) (e j))
     (n : ℕ) :
     Q.IsCohomologicallyInduced n Z ((I.toCochain.zuckerman N e h).cohomology n) :=
-  ⟨Zsharp, M, hsharp, hM, GKModule.isDerivedZuckerman_of_resolution I N e h n⟩
+  ⟨Zsharp, M, hsharp, hM, Representations.isDerivedZuckerman_of_resolution I N e h n⟩
 
 end ClassicalFPP.ProperThetaStableParabolic

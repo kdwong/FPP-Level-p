@@ -18,7 +18,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hB : AlgebraicPointsSeparate B) (hc : ∀ e : B, e * e = e → e = 0 ∨ e = 1)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
@@ -76,7 +76,7 @@ theorem radicalEnvelopingPositiveCoaction_differential (n : ℕ)
 
 /-- Multiplication of bounded positive radical words on the inducing
 coefficient is equivariant for the rational compact Levi action. -/
-theorem radicalEnvelopingPositiveToInduced_colinear (Z : GKModule.{u} Q.leviPair) (n : ℕ) :
+theorem radicalEnvelopingPositiveToInduced_colinear (Z : Representations.{u} Q.leviPair) (n : ℕ) :
     letI := Q.radicalEnvelopingPositiveCoaction hB hc n
     letI := Z.coaction
     letI := tensor ℂ B (Q.radicalEnvelopingPositive n) Z.V

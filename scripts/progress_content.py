@@ -111,7 +111,7 @@ def classify_dependencies(rows):
 
 # The checked nodes contain several declarations. These are their displayed results.
 PRIMARY = {
-    "2.3": "ClassicalFPP.theorem23_harishChandra",
+    "2.3": "ClassicalFPP.theorem23_left_multiplicities",
     "first_level_core": "ClassicalFPP.indefinite_firstLevel_of_witnesses",
     "image_core": "ClassicalFPP.imageMultiplicityEquivOfSemisimple",
     "weak_range_core": "ClassicalFPP.inWeaklyGoodRange_of_goodRange",

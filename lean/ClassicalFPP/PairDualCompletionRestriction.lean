@@ -20,10 +20,10 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  (X : GKModule.{u} P) (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
+  (X : Representations.{u} P) (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
 
 local notation "H" => algebra D hD hDfin P hP
 local notation "B⋆" => WithConv (B →ₗ[ℂ] ℂ)
@@ -32,13 +32,13 @@ local notation "R" => (CompactHecke.algebra D : Type _)
 local notation "C⋆" => WithConv (C →ₗ[ℂ] ℂ)
 local notation "i" => compactInclusion D hD hDfin P hP
 local notation "e" => CompactHecke.localUnit D hD
-local notation "V₀" => GKModule.restrictCompact r X
-local notation "W" => GKModule.restrictedDualModule X hC hP
-local notation "W₀" => GKModule.restrictCompact r W
-local notation "T" => GKModule.restrictedDualModule V₀ hB hQ
-local notation "inj" => GKModule.linearMap (GKModule.restrictCompactDual r X hC hB hP hQ)
+local notation "V₀" => Representations.restrictCompact r X
+local notation "W" => Representations.restrictedDualModule X hC hP
+local notation "W₀" => Representations.restrictCompact r W
+local notation "T" => Representations.restrictedDualModule V₀ hB hQ
+local notation "inj" => Representations.linearMap (Representations.restrictCompactDual r X hC hB hP hQ)
 local notation "ev" => restrictedDualEvaluation X.coaction hC
-local notation "ev₀" => restrictedDualEvaluation (GKModule.coaction V₀) hB
+local notation "ev₀" => restrictedDualEvaluation (Representations.coaction V₀) hB
 local notation "a" => action D hD hDfin hP W
 local notation "a₀" => action S hS hSfin hQ
 local notation "E" => pairDualHeckeCompletionEquiv D hD hDfin hP X hC
@@ -49,8 +49,8 @@ private theorem restrictedDual_action_eval (b : H₀) (A : Module.End ℂ (V₀)
     (y : (W).V) (v : X.V) :
     ev (a₀ W₀ b y) v = ev y (A v) := by
   have hi := (action_intertwines_iff S hS hSfin hQ inj).2
-    (GKModule.morphism_intertwines (GKModule.restrictCompactDual r X hC hB hP hQ)) b y
-  have hev := GKModule.restrictCompactDual_evaluation r X hC hB hP hQ
+    (Representations.morphism_intertwines (Representations.restrictCompactDual r X hC hB hP hQ)) b y
+  have hev := Representations.restrictCompactDual_evaluation r X hC hB hP hQ
   exact (hev (a₀ W₀ b y) v).symm.trans
     ((congrArg (fun t : (T).V ↦ ev₀ t v) hi).trans ((hA (inj y) v).trans (hev y (A v))))
 
@@ -100,6 +100,8 @@ theorem dualCompletion_rightMultiplier (b : H₀) (A : Module.End ℂ (V₀).V)
       let y := a₀ W₀ b (F.val (i (e l)))
       have he : a (i f) y = LinearMap.tensorComponent (f : C⋆).ofConv ((W).coact y) :=
         pairAction_compact_apply D hD hDfin hP W f y
+      unfold Representations.coact at he
+      rw [Representations.restrictedDualModule_coaction hC hP X] at he
       have hdual := LinearMap.congr_fun
         (restrictedDual_fullDualAction X.coaction hC (f : C⋆) y) v
       exact hdual.symm.trans (congrArg (fun z : (W).V ↦ ev z v) he.symm)
@@ -117,6 +119,8 @@ private theorem compactDualEvaluation_action (f : CompactHecke.algebra S) (y : (
     ev₀ (a₀ T (compactInclusion S hS hSfin Q hQ f) y) v =
       fullDualAction (V₀).coaction (f : B⋆) (ev₀ y) v := by
   rw [compactInclusion_apply, pairAction_compact_apply]
+  unfold Representations.coact
+  rw [Representations.restrictedDualModule_coaction hB hQ (V₀)]
   exact LinearMap.congr_fun (restrictedDual_fullDualAction (V₀).coaction hB (f : B⋆) y) v
 
 set_option maxHeartbeats 450000 in

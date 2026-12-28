@@ -8,7 +8,7 @@ noncomputable section
 set_option quotPrecheck false
 
 open CategoryTheory Module Module.End TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct
 
 namespace ClassicalFPP.BottomLayerCartan
@@ -20,8 +20,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P} (C : BottomLayerCartan D Q)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "hC" => C.ambientPoints
@@ -41,6 +41,26 @@ local notation "t" => C.tangent C.compactGrading
 set_option hygiene false in
 local notation "I" Z => Q.normalizedCoinduced.{u, u, u} Z
 
+/-- The compact action on the relative exterior tensor coefficient is
+the tensor product of the quotient exterior action and the restricted action. -/
+theorem relativeExteriorTensor_coaction
+    (T : Representations.{u} (P.compactLiePair hC)) (n : ℕ) :
+    letI : TauCeti.Comodule ℂ B ((W) n).V :=
+      exteriorPowerComodule (quotientAdjointComodule (H) (M) (L) (hi) hB) n
+    letI := (Tₗ T).coaction
+    (F n T).coaction = tensor ℂ B ((W) n).V (Tₗ T).V := by
+  let cW : TauCeti.Comodule ℂ B ((W) n).V :=
+    exteriorPowerComodule (quotientAdjointComodule (H) (M) (L) (hi) hB) n
+  letI := cW
+  letI := (Tₗ T).coaction
+  have hWc : ((W) n).coaction = cW :=
+    relativeExterior_coaction (H) (M) (L) (Q.compactLieAtLeviGroup_preservesBracket hC)
+      (hi) hB (hinc) (hder) n
+  exact (tensorProduct_coaction ((W) n) (Tₗ T) hB).trans
+      (congrArg (fun d : TauCeti.Comodule ℂ B ((W) n).V ↦
+        letI := d
+        tensor ℂ B ((W) n).V (Tₗ T).V) hWc)
+
 set_option maxHeartbeats 2400000 in
 set_option maxRecDepth 5000 in
 set_option backward.isDefEq.respectTransparency false in
@@ -49,7 +69,7 @@ exterior tensor coefficient is the sum of the compact radical trace
 and the highest compact grading. The bound is strict outside the
 induction degree. -/
 theorem relativeExteriorTensor_grading_upper
-    (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (μ : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = μ A • v)
     (hpos : ∀ x : positiveRootSubalgebra D.h D.positiveElement, T.action (x : P.k) v = 0)
@@ -63,11 +83,18 @@ theorem relativeExteriorTensor_grading_upper
       (∀ z : ℂ, s.re ≤ z.re → n ≠ Q.degree → A.eigenspace z = ⊥) := by
   classical
   let _ := (F n T).coaction
-  let _ := ((W) n).coaction
-  let _ := (Tₗ T).coaction
+  let cW : TauCeti.Comodule ℂ B ((W) n).V :=
+    exteriorPowerComodule (quotientAdjointComodule (H) (M) (L) (hi) hB) n
+  letI := cW
+  letI := (Tₗ T).coaction
   let AW : Module.End ℂ ((W) n).V := coactComponent (tangentFunctional B t)
   let AT : Module.End ℂ (Tₗ T).V := coactComponent (tangentFunctional B t)
   let AF : Module.End ℂ (F n T).V := coactComponent (tangentFunctional B t)
+  have hFc : (F n T).coaction = tensor ℂ B ((W) n).V (Tₗ T).V :=
+    C.relativeExteriorTensor_coaction T n
+  have hAF := congrArg (fun d : TauCeti.Comodule ℂ B (F n T).V ↦
+    letI := d
+    (coactComponent (tangentFunctional B t) : Module.End ℂ (F n T).V)) hFc
   have ht : (M).inclusion t = Q.compactGradingElement :=
     Subtype.ext ((DFunLike.congr_fun (Q.compactLieAtLeviGroup_inclusion hC) t).trans
       C.ambient_inclusion_tangent_compactGrading)
@@ -87,8 +114,8 @@ theorem relativeExteriorTensor_grading_upper
   have hw (i : J × K) : AF (E i) = w i • E i := by
     obtain ⟨j, k⟩ := i
     rw [show E (j, k) = b j ⊗ₜ[ℂ] c k from Basis.tensorProduct_apply' b c (j, k)]
-    change coactComponent (tangentFunctional B t) (b j ⊗ₜ[ℂ] c k) = _
-    rw [differential_tensor t]
+    refine (LinearMap.congr_fun hAF (b j ⊗ₜ[ℂ] c k)).trans ?_
+    refine (differential_tensor (V := ((W) n).V) («W» := (Tₗ T).V) t (b j) (c k)).trans ?_
     change AW (b j) ⊗ₜ[ℂ] c k + b j ⊗ₜ[ℂ] AT (c k) = _
     simp only [hb, hc, w, TensorProduct.smul_tmul', TensorProduct.tmul_smul, add_smul]
   letI : FiniteDimensional ℂ (Tₗ T).V := inferInstanceAs (FiniteDimensional ℂ T.V)
@@ -134,9 +161,9 @@ set_option backward.isDefEq.respectTransparency false in
 is at most the inducing grading, the values of a relative cochain lie
 in the inducing generators of the normalized coinduced module. -/
 theorem relativeCochain_factor_through_normalizedGenerators
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (s : ℂ) (hs : ∀ z, (Q.normalizedLevi Z).action Q.gradingInLevi z = s • z)
-    (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (μ : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = μ A • v)
     (hpos : ∀ x : positiveRootSubalgebra D.h D.positiveElement, T.action (x : P.k) v = 0)
@@ -173,9 +200,9 @@ set_option backward.isDefEq.respectTransparency false in
 cohomological induction degree different from the compact radical
 dimension. -/
 theorem rightInduction_compactHom_eq_zero_outside_middle_at_grading
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (s : ℂ) (hs : ∀ z, (Q.normalizedLevi Z).action Q.gradingInLevi z = s • z)
-    (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (μ : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = μ A • v)
     (hpos : ∀ x : positiveRootSubalgebra D.h D.positiveElement, T.action (x : P.k) v = 0)

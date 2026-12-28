@@ -5,7 +5,7 @@ import ClassicalFPP.RelativePairComplex
 noncomputable section
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.LieCochain
@@ -14,7 +14,7 @@ universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -22,7 +22,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
   (hder : letI := P.adjoint
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
-  (Y : GKModule.{u} P)
+  (Y : Representations.{u} P)
 
 local notation "Z" => relativeExteriorGKModule H P Q hP hi hB hinc hder
 local notation "I" => relativeInducedPair H P Q hP hi hB hinc hder
@@ -100,7 +100,7 @@ private theorem absoluteCoinvariantMap_boundary (n : ℕ) (xs : Fin (n + 1) → 
   rw [envelopingTermLift_ι]
   have h : q n ((T n).action x (z ⊗ₜ[ℂ] y)) = 0 :=
     (morphism_intertwines (coinvariantProjection (T n))).1 x (z ⊗ₜ[ℂ] y)
-  rw [tensorProduct_action_tmul, map_add] at h
+  erw [tensorProduct_action_tmul, map_add] at h
   exact eq_neg_iff_add_eq_zero.mpr h
 
 /-- The complex obtained by tensoring the standard relative projective complex

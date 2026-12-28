@@ -1,5 +1,4 @@
-import ClassicalFPP.LieInductionExact
-import ClassicalFPP.PairRestrictedDualRestriction
+import ClassicalFPP.LieInductionCompactRestriction
 import ClassicalFPP.RightDerivedProjection
 import ClassicalFPP.ZuckermanDerived
 import Mathlib.CategoryTheory.Adjunction.Unique
@@ -13,15 +12,15 @@ namespace ClassicalFPP.RationalInduction
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-open GKModule
+open Representations
 
 universe u
 
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g]
-  (H : LieSubalgebra ℂ g) {P : PairCoordinates C g} {Q : PairCoordinates B g}
-  {P₀ : PairCoordinates C H} {Q₀ : PairCoordinates B H}
-  (r : PairCoordinates.CompactRestriction P Q) (s : PairCoordinates.CompactRestriction P₀ Q₀)
+  (H : LieSubalgebra ℂ g) {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  {P₀ : GKCoordinates C H} [P₀.Presentation] {Q₀ : GKCoordinates B H} [Q₀.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q) (s : GKCoordinates.CompactRestriction P₀ Q₀)
   (hrs : r.coordinate.toAlgHom = s.coordinate.toAlgHom)
   (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
@@ -45,108 +44,6 @@ local notation "I₀" => lieInductionFunctor H Q Q₀ hQ hq iq dq
 local notation "R" => restrictCompactFunctor r
 local notation "R₀" => restrictCompactFunctor s
 
-private theorem envelopingCompact_atPoint (p : B →ₐ[ℂ] ℂ) (a : U) :
-    atPoint p (EnvelopingCoaction.comodule Q.adjoint hQ) a =
-      atPoint (p.comp r.coordinate.toAlgHom) (EnvelopingCoaction.comodule P.adjoint hP) a := by
-  change LinearMap.tensorComponent p.toLinearMap (EnvelopingCoaction.algebraMap Q.adjoint hQ a) =
-    LinearMap.tensorComponent (p.comp r.coordinate.toAlgHom).toLinearMap
-      (EnvelopingCoaction.algebraMap P.adjoint hP a)
-  rw [r.enveloping_adjoint hP hQ a]
-  change LinearMap.tensorComponent p.toLinearMap
-    (TensorProduct.map LinearMap.id r.coordinate.toCoalgHom.toLinearMap _) = _
-  rw [LinearMap.tensorComponent_map, LinearMap.id_apply]
-  rfl
-
-include hrs in
-set_option maxHeartbeats 850000 in
-private theorem induction_restriction_atPoint (Z : GKModule.{u} P₀)
-    (p : B →ₐ[ℂ] ℂ) (x : ((I ⋙ R).obj Z).V) :
-    atPoint p ((I ⋙ R).obj Z).coaction x = atPoint p ((R₀ ⋙ I₀).obj Z).coaction x := by
-  let Z₀ := restrictCompact s Z
-  let e := p.comp r.coordinate.toAlgHom
-  let c₁ := EnvelopingCoaction.comodule P.adjoint hP
-  let c₂ := EnvelopingCoaction.comodule Q.adjoint hQ
-  let _ := c₁
-  let _ := c₂
-  let _ := Z.coaction
-  let _ := Z₀.coaction
-  let _ := tensor ℂ C U Z.V
-  let _ := tensor ℂ B U Z₀.V
-  let _ : TauCeti.Comodule ℂ C (compactLieInducedModule H Z.action) :=
-    pairCoaction H P P₀ Z hP hp
-  let _ : TauCeti.Comodule ℂ B (compactLieInducedModule H Z₀.action) :=
-    pairCoaction H Q Q₀ Z₀ hQ hq
-  let q₁ := quotientHom H Z.action P.adjoint hP P₀.adjoint Z.coaction hp
-    (inducing_covariance H P₀ Z)
-  let q₂ := quotientHom H Z₀.action Q.adjoint hQ Q₀.adjoint Z₀.coaction hq
-    (inducing_covariance H Q₀ Z₀)
-  let π := (compactLieInductionRelations H Z.action).mkQ.restrictScalars ℂ
-  have hv : atPoint p Z₀.coaction = atPoint e Z.coaction := by
-    apply LinearMap.ext
-    intro v
-    exact (restrictCompact_atPoint s Z p v).trans
-      (congrArg (fun q : C →ₐ[ℂ] ℂ ↦ atPoint q Z.coaction v)
-        (congrArg (fun c ↦ p.comp c) hrs.symm))
-  have h : (atPoint p ((I ⋙ R).obj Z).coaction).comp π =
-      (atPoint p ((R₀ ⋙ I₀).obj Z).coaction).comp π := by
-    apply TensorProduct.ext'
-    intro a v
-    have h₁ := atPoint_natural e q₁.toLinearMap q₁.map_coact (a ⊗ₜ[ℂ] v)
-    have h₂ := atPoint_natural p q₂.toLinearMap q₂.map_coact (a ⊗ₜ[ℂ] v)
-    change atPoint e ((I).obj Z).coaction (π (a ⊗ₜ[ℂ] v)) =
-      π (atPoint e (tensor ℂ C U Z.V) (a ⊗ₜ[ℂ] v)) at h₁
-    change atPoint p ((R₀ ⋙ I₀).obj Z).coaction (π (a ⊗ₜ[ℂ] v)) =
-      π (atPoint p (tensor ℂ B U Z₀.V) (a ⊗ₜ[ℂ] v)) at h₂
-    change atPoint p (restrictCompact r ((I).obj Z)).coaction (π (a ⊗ₜ[ℂ] v)) =
-      atPoint p ((R₀ ⋙ I₀).obj Z).coaction (π (a ⊗ₜ[ℂ] v))
-    have h₀ := restrictCompact_atPoint r ((I).obj Z) p (π (a ⊗ₜ[ℂ] v))
-    have hT := congrArg₂ (fun (q : U) (z : Z.V) ↦ q ⊗ₜ[ℂ] z)
-      (envelopingCompact_atPoint r hP hQ p a).symm (LinearMap.congr_fun hv v).symm
-    exact h₀.trans (h₁.trans ((congrArg π (atPoint_tensor e c₁ Z.coaction a v)).trans
-      ((congrArg π hT).trans ((congrArg π (atPoint_tensor p c₂ Z₀.coaction a v)).symm.trans h₂.symm))))
-  obtain ⟨w, rfl⟩ := (compactLieInductionRelations H Z.action).mkQ_surjective x
-  exact LinearMap.congr_fun h w
-
-set_option maxHeartbeats 700000 in
-private def inductionCompactRestrictionIsoApp (Z : GKModule.{u} P₀) :
-    (I ⋙ R).obj Z ≅ (R₀ ⋙ I₀).obj Z := by
-  let X := (I ⋙ R).obj Z
-  let Y := (R₀ ⋙ I₀).obj Z
-  have h : X.coact = Y.coact := by
-    apply LinearMap.ext
-    intro x
-    apply tensor_eq_of_algebraicPoints hB
-    intro p
-    exact induction_restriction_atPoint H r s hrs hP hQ hp hq ip iq dp dq Z p x
-  have hId : TensorProduct.map (LinearMap.id : X.V →ₗ[ℂ] X.V)
-      (LinearMap.id : B →ₗ[ℂ] B) = LinearMap.id := TensorProduct.map_id
-  have hXY : X.Intertwines Y LinearMap.id := by
-    refine ⟨fun _ _ ↦ rfl, ?_⟩
-    apply LinearMap.ext
-    intro x
-    exact (LinearMap.congr_fun h.symm x).trans
-      (LinearMap.congr_fun hId (X.coact x)).symm
-  have hYX : Y.Intertwines X LinearMap.id := by
-    refine ⟨fun _ _ ↦ rfl, ?_⟩
-    apply LinearMap.ext
-    intro x
-    exact (LinearMap.congr_fun h x).trans
-      (LinearMap.congr_fun hId (Y.coact x)).symm
-  exact ⟨ofMap LinearMap.id hXY, ofMap LinearMap.id hYX, hom_ext rfl, hom_ext rfl⟩
-
-local notation "E" => inductionCompactRestrictionIsoApp H r s hrs hB hP hQ hp hq ip iq dp dq
-
-set_option maxHeartbeats 750000 in
-/-- Enveloping induction at fixed group commutes with compact restriction. -/
-def lieInductionCompactRestrictionIso : I ⋙ R ≅ R₀ ⋙ I₀ := by
-  refine NatIso.ofComponents E ?_
-  intro X Y f
-  apply (cancel_epi (E X).inv).mp
-  apply pairInduced_hom_ext H Q Q₀ ((R₀).obj X) hQ hq iq dq ((R₀ ⋙ I₀).obj Y)
-  intro x
-  exact (lieInduction_map_generator H P P₀ hP hp ip dp f x).trans
-    (lieInduction_map_generator H Q Q₀ hQ hq iq dq ((R₀).map f) x).symm
-
 variable (hP₀ : EnvelopingCoaction.PreservesBracket P₀.adjoint)
 
 local notation "L" => restrictLieFunctor H.incl ip hp
@@ -169,7 +66,7 @@ set_option maxRecDepth 5000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The ordinary Lie-restriction comparison carries the compact Zuckerman
 counit to the ambient counit on the common underlying vector spaces. -/
-theorem zuckermanLieRestrictionIso_counit (Y : GKModule.{u} Q) (v : ((Γ).obj Y).V) :
+theorem zuckermanLieRestrictionIso_counit (Y : Representations.{u} Q) (v : ((Γ).obj Y).V) :
     linearMap ((restrictCompactZuckermanAdjunction s hP₀).counit.app ((L₀).obj Y))
         (linearMap ((zuckermanLieRestrictionIso H r s hrs hB hP hQ hp hq ip iq dp dq hP₀).hom.app Y) v) =
       linearMap ((restrictCompactZuckermanAdjunction r hP).counit.app Y) v := by
@@ -215,6 +112,13 @@ theorem zuckermanLieRestrictionIso_counit (Y : GKModule.{u} Q) (v : ((Γ).obj Y)
   have hε : (aR.homEquiv ((I).obj X) Y).symm g = (R).map g ≫ aR.counit.app Y :=
     aR.homEquiv_counit _ _ _
   rw [hε] at hv
+  have he : linearMap (e.inv.app X) (compactLieInducedGenerator H Z.action v) =
+      compactLieInducedGenerator H X.action v :=
+    lieInductionCompactRestrictionIso_inv_generator H r s hrs hB hP hQ hp hq ip iq dp dq X v
+  change linearMap f v =
+    linearMap (aR.counit.app Y) (linearMap g
+      (linearMap (e.inv.app X) (compactLieInducedGenerator H Z.action v))) at hv
+  rw [he] at hv
   change linearMap f v =
     linearMap (aR.counit.app Y) (linearMap g (compactLieInducedGenerator H X.action v)) at hv
   rw [hg] at hv
@@ -224,7 +128,7 @@ set_option maxHeartbeats 400000 in
 /-- Under the ordinary Lie-restriction comparison, the compact adjunction
 evaluates to the ambient adjunction on the common underlying vector spaces. -/
 theorem zuckermanLieRestrictionIso_homEquiv_symm
-    (W : GKModule.{u} P) (Y : GKModule.{u} Q) (f : W ⟶ (Γ).obj Y) :
+    (W : Representations.{u} P) (Y : Representations.{u} Q) (f : W ⟶ (Γ).obj Y) :
     linearMap (((restrictCompactZuckermanAdjunction s hP₀).homEquiv ((L).obj W) ((L₀).obj Y)).symm
       ((L).map f ≫ (zuckermanLieRestrictionIso H r s hrs hB hP hQ hp hq ip iq dp dq hP₀).hom.app Y)) =
     linearMap (((restrictCompactZuckermanAdjunction r hP).homEquiv W Y).symm f) := by
@@ -240,8 +144,8 @@ def zuckermanDerivedLieRestrictionIso
     (hQ₀ : EnvelopingCoaction.PreservesBracket Q₀.adjoint) (n : ℕ) :
     zuckermanDerived hP hQ r.coordinate.toCoalgHom.toLinearMap n ⋙ L ≅
       L₀ ⋙ zuckermanDerived hP₀ hQ₀ s.coordinate.toCoalgHom.toLinearMap n := by
-  letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
-  letI : EnoughInjectives (GKModule.{u} Q₀) := enoughInjectives hQ₀
+  letI : EnoughInjectives (Representations.{u} Q) := enoughInjectives hQ
+  letI : EnoughInjectives (Representations.{u} Q₀) := enoughInjectives hQ₀
   letI : (L).PreservesHomology := restrictLie_preservesHomology H P P₀ hP hp ip dp
   letI : (L₀).PreservesHomology := restrictLie_preservesHomology H Q Q₀ hQ hq iq dq
   letI : (L₀).PreservesInjectiveObjects := restrictLie_preservesInjectiveObjects H Q Q₀ hQ hq iq dq

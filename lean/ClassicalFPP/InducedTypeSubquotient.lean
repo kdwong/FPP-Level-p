@@ -11,7 +11,7 @@ set_option quotPrecheck false
 set_option maxHeartbeats 1100000
 
 open CategoryTheory CategoryTheory.Limits LieAlgebra Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule TauCeti.Comodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule TauCeti.Comodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.BottomLayerCartan
@@ -21,15 +21,15 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
 set_option hygiene false in
-local notation "L" => GKModule.{u} Q.leviPair
+local notation "L" => Representations.{u} Q.leviPair
 local notation "I" => Q.rightCohomologicalInductionFunctor Q.degree
 set_option hygiene false in
-local notation "HQ" => GKModule.{u} P.pairCoordinates
+local notation "HQ" => Representations.{u} P.pairCoordinates
 
 local instance {W V : Type*} [AddCommMonoid W] [Module ℂ W]
     [AddCommMonoid V] [Module ℂ V] [TauCeti.Comodule ℂ B W] [TauCeti.Comodule ℂ B V] :
@@ -49,9 +49,9 @@ theorem exists_leviSubquotient_preserving_inducedType
     (hfin : ∀ (W : Type u) [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
       (c : TauCeti.Comodule ℂ B W), letI := c; letI := U.coaction; Module.Finite ℂ (Hom ℂ B W U.V)) :
     ∃ Y : L, Y.IsHarishChandra ∧ Y.IsIrreducible ∧ τ.Occurs Y.coaction ∧
-      GKModule.IsSubquotient Y U ∧
+      Representations.IsSubquotient Y U ∧
       ∃ X' : HQ, X'.IsIrreducible ∧ δ.Occurs X'.coaction ∧
-        GKModule.IsSubquotient X' ((I).obj Y) ∧ GKModule.IsSubquotient X' ((I).obj U) := by
+        Representations.IsSubquotient X' ((I).obj Y) ∧ Representations.IsSubquotient X' ((I).obj U) := by
   letI := Eₐ.decidable
   letI := Eₗ.decidable
   let l := CompactHecke.localUnit Eₗ.summand Eₗ.internal {Eₗ.trivial}
@@ -97,10 +97,9 @@ theorem exists_leviSubquotient_preserving_inducedType
     have h := LinearMap.congr_fun e w
     exact hw (hb (h.trans τY.toLinearMap.map_zero.symm))
   have hτY : τ.Occurs Y.coaction := ⟨τY, hτ₀⟩
-  have hsub : GKModule.IsSubquotient Y U := ⟨M, i, q, hi, hq⟩
+  have hsub : Representations.IsSubquotient Y U := ⟨M, i, q, hi, hq⟩
   have hYHC : Y.IsHarishChandra :=
-    harishChandra_of_separating_points C.leviPoints
-      C.levi_isLinearlyReductive hY hsub (fun m c _ ↦ hfin₀ m c)
+    harishChandra_of_simple_subquotient hY hsub (fun m c _ ↦ hfin₀ m c)
   have hM (x : M.V) : M.action Q.gradingInLevi x = (ξ C.compactGrading) • x := by
     apply hi
     exact ((morphism_intertwines i).1 Q.gradingInLevi x).trans
@@ -138,7 +137,7 @@ theorem exists_leviSubquotient_preserving_inducedType
     obtain ⟨w, hw⟩ := exists_ne (0 : Fin δ.dim → ℂ)
     exact hw (ht ((LinearMap.congr_fun e w).trans δX.toLinearMap.map_zero.symm))
   have hδX : δ.Occurs X'.coaction := ⟨δX, hδX₀⟩
-  have hX'Y : GKModule.IsSubquotient X' ((I).obj Y) := ⟨T, inc, quo, hinc, hquo⟩
+  have hX'Y : Representations.IsSubquotient X' ((I).obj Y) := ⟨T, inc, quo, hinc, hquo⟩
   let Sq := ShortComplex.mk (kernelInclusion q) q (kernelInclusion_comp q)
   have hSq : Sq.ShortExact :=
     ShortComplex.ShortExact.mk' ((shortComplex_exact_iff_range Sq).mpr (range_kernelInclusion q))

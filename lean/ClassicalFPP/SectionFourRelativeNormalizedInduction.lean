@@ -20,12 +20,14 @@ variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A]
 pair. The finite module is the actual adjoint representation on the kernel
 of the parabolic projection. No assertion about an inducing constituent
 or its infinitesimal character is included. -/
-structure RelativeNormalizedInductionData (P : PairCoordinates A g)
-    (L : PairCoordinates B l) where
+structure RelativeNormalizedInductionData (P : GKCoordinates A g) [P.Presentation]
+    (L : GKCoordinates B l) [L.Presentation] where
   parabolic : LieSubalgebra ℂ g
-  ambientPair : PairCoordinates B g
-  compact : PairCoordinates.CompactRestriction P ambientPair
-  parabolicPair : PairCoordinates B parabolic
+  ambientPair : GKCoordinates B g
+  [ambientPresentation : ambientPair.Presentation]
+  compact : GKCoordinates.CompactRestriction P ambientPair
+  parabolicPair : GKCoordinates B parabolic
+  [parabolicPresentation : parabolicPair.Presentation]
   parabolic_inclusion : parabolic.incl.comp parabolicPair.inclusion = ambientPair.inclusion
   parabolic_adjoint : (parabolic.incl.toLinearMap.rTensor B).comp
     parabolicPair.adjoint.coact = ambientPair.adjoint.coact.comp parabolic.incl.toLinearMap
@@ -33,7 +35,7 @@ structure RelativeNormalizedInductionData (P : PairCoordinates A g)
   projection_inclusion : projection.comp parabolicPair.inclusion = L.inclusion
   projection_adjoint : (projection.toLinearMap.rTensor B).comp parabolicPair.adjoint.coact =
     L.adjoint.coact.comp projection.toLinearMap
-  radical : GKModule.{u} parabolicPair
+  radical : Representations.{u} parabolicPair
   radical_finite : FiniteDimensional ℂ radical.V
   radicalEmbedding : radical.V →ₗ[ℂ] g
   radical_injective : Function.Injective radicalEmbedding
@@ -47,10 +49,10 @@ structure RelativeNormalizedInductionData (P : PairCoordinates A g)
 
 namespace RelativeNormalizedInductionData
 
-variable {P : PairCoordinates A g} {L : PairCoordinates B l}
+variable {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
   (N : RelativeNormalizedInductionData P L)
 
-attribute [instance] radical_finite
+attribute [instance] ambientPresentation parabolicPresentation radical_finite
 
 /-- The determinant character of the actual relative nilradical. -/
 def determinant : PairCharacter N.parabolicPair := pairDeterminantCharacter N.radical 1
@@ -60,28 +62,28 @@ the actual nilradical. -/
 def degree : ℕ := Module.finrank ℂ
   ↥(LinearMap.range N.radicalEmbedding ⊓ LinearMap.range P.inclusion.toLinearMap)
 
-private def twistFunctor : GKModule.{u} N.parabolicPair ⥤ GKModule.{u} N.parabolicPair where
+private def twistFunctor : Representations.{u} N.parabolicPair ⥤ Representations.{u} N.parabolicPair where
   obj := pairCharacterTwist N.determinant
-  map {X Y} f := GKModule.ofMap (GKModule.linearMap (X := X) (Y := Y) f)
+  map {X Y} f := Representations.ofMap (Representations.linearMap (X := X) (Y := Y) f)
     ((pairCharacterTwist_intertwines_iff N.determinant _ _ _).mpr
-      (GKModule.morphism_intertwines f))
-  map_id _ := GKModule.hom_ext rfl
-  map_comp _ _ := GKModule.hom_ext rfl
+      (Representations.morphism_intertwines f))
+  map_id _ := Representations.hom_ext rfl
+  map_comp _ _ := Representations.hom_ext rfl
 
 private instance : N.twistFunctor.Additive where
-  map_add := by intros; apply GKModule.hom_ext; rfl
+  map_add := by intros; apply Representations.hom_ext; rfl
 
 /-- Inflation followed by the actual nilradical determinant twist. -/
-def normalizedInflationFunctor : GKModule.{u} L ⥤ GKModule.{u} N.parabolicPair :=
-  GKModule.restrictLieFunctor N.projection N.projection_inclusion N.projection_adjoint ⋙
+def normalizedInflationFunctor : Representations.{u} L ⥤ Representations.{u} N.parabolicPair :=
+  Representations.restrictLieFunctor N.projection N.projection_inclusion N.projection_adjoint ⋙
     N.twistFunctor
 
 instance : N.normalizedInflationFunctor.Additive := inferInstanceAs
-  (GKModule.restrictLieFunctor N.projection N.projection_inclusion N.projection_adjoint ⋙
+  (Representations.restrictLieFunctor N.projection N.projection_inclusion N.projection_adjoint ⋙
     N.twistFunctor).Additive
 
 /-- Actual normalized algebraic coinduction, before the Zuckerman functor. -/
-def normalizedCoinductionFunctor : GKModule.{u} L ⥤ GKModule.{u} N.ambientPair :=
+def normalizedCoinductionFunctor : Representations.{u} L ⥤ Representations.{u} N.ambientPair :=
   N.normalizedInflationFunctor ⋙ RationalCoinduction.lieCoinductionFunctor
     N.parabolic N.ambientPair N.parabolicPair N.ambient_bracket
       N.parabolic_adjoint N.parabolic_inclusion
@@ -95,8 +97,8 @@ instance : N.normalizedCoinductionFunctor.Additive := by
 /-- Relative normalized right cohomological induction in the stated degree,
 defined by the original algebraic coinduction and derived Zuckerman functors. -/
 def rightInductionFunctor (hP : EnvelopingCoaction.PreservesBracket P.adjoint) (n : ℕ) :
-    GKModule.{u} L ⥤ GKModule.{u} P :=
-  N.normalizedCoinductionFunctor ⋙ GKModule.zuckermanDerived hP N.ambient_bracket
+    Representations.{u} L ⥤ Representations.{u} P :=
+  N.normalizedCoinductionFunctor ⋙ Representations.zuckermanDerived hP N.ambient_bracket
     N.compact.coordinate.toCoalgHom.toLinearMap n
 
 end RelativeNormalizedInductionData

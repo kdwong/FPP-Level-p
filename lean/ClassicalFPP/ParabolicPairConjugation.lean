@@ -126,4 +126,3 @@ def leviPairConjugation : PairConjugation Q.leviPair where
     rw [he, he, Q.ambientInclusion_conjugate hP]
 
 end ClassicalFPP.ProperThetaStableParabolic
-

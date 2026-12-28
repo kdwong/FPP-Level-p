@@ -5,7 +5,7 @@ noncomputable section
 
 set_option quotPrecheck false
 
-open CategoryTheory ClassicalFPP.GKModule ClassicalFPP.RationalComodule TauCeti.Comodule
+open CategoryTheory ClassicalFPP.Representations ClassicalFPP.RationalComodule TauCeti.Comodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.RationalInduction
@@ -14,9 +14,9 @@ universe u
 
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) {P : PairCoordinates C g} {Q : PairCoordinates B g}
-  {P₀ : PairCoordinates C H} {Q₀ : PairCoordinates B H}
-  (r : PairCoordinates.CompactRestriction P Q) (s : PairCoordinates.CompactRestriction P₀ Q₀)
+  (H : LieSubalgebra ℂ g) {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  {P₀ : GKCoordinates C H} [P₀.Presentation] {Q₀ : GKCoordinates B H} [Q₀.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q) (s : GKCoordinates.CompactRestriction P₀ Q₀)
   (hrs : r.coordinate.toAlgHom = s.coordinate.toAlgHom)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
@@ -35,7 +35,7 @@ variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlg
       coactComponent (tangentFunctional B d) x = ⁅Q.inclusion d, x⁆)
   (hP₀ : EnvelopingCoaction.PreservesBracket P₀.adjoint)
   (hQ₀ : EnvelopingCoaction.PreservesBracket Q₀.adjoint)
-  (E : GKModule.{u} P) [FiniteDimensional ℂ E.V]
+  (E : Representations.{u} P) [FiniteDimensional ℂ E.V]
 
 local notation "L" => restrictLieFunctor H.incl ip hp
 local notation "L₀" => restrictLieFunctor H.incl iq hq
@@ -51,9 +51,9 @@ local notation "Gₖ" => tensorRight (finiteDualModule hC Eₖ) hC
 local instance : FiniteDimensional ℂ (restrictCompact r E).V := inferInstanceAs (FiniteDimensional ℂ E.V)
 local instance : FiniteDimensional ℂ ((restrictLieFunctor H.incl ip hp).obj E).V := inferInstanceAs (FiniteDimensional ℂ E.V)
 
-variable (μ : tensorRight E hC ⟶ 𝟭 (GKModule.{u} P))
-  (ν : tensorRight (restrictCompact r E) hB ⟶ 𝟭 (GKModule.{u} Q))
-  (hres : ∀ X : GKModule.{u} P,
+variable (μ : tensorRight E hC ⟶ 𝟭 (Representations.{u} P))
+  (ν : tensorRight (restrictCompact r E) hB ⟶ 𝟭 (Representations.{u} Q))
+  (hres : ∀ X : Representations.{u} P,
     (restrictCompactTensorIso r hC hB E).hom.app X ≫
       ν.app ((restrictCompactFunctor r).obj X) = (restrictCompactFunctor r).map (μ.app X))
 
@@ -65,7 +65,7 @@ set_option maxHeartbeats 1150000 in
 /-- The compact derived restriction square transports any finite coefficient
 evaluation that commutes with compact restriction. -/
 theorem zuckermanDerivedLieRestriction_tensorEvaluation
-    (Y : GKModule.{u} Q) (I : CategoryTheory.InjectiveResolution Y) (n : ℕ) :
+    (Y : Representations.{u} Q) (I : CategoryTheory.InjectiveResolution Y) (n : ℕ) :
     (L).map ((muT).app ((Γ n).obj Y)) ≫ (e).hom.app ((Γ n).obj Y) ≫
       (Gₖ).map ((Θ n).hom.app Y) ≫
       (zuckermanDerivedTensorDualIsoObj s hC hB Eₖ hP₀ hQ₀ ((L₀).obj Y)
@@ -87,7 +87,7 @@ theorem zuckermanDerivedLieRestriction_tensorEvaluation
   letI : G₀.PreservesInjectiveObjects :=
     Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms
       (tensorDualAdjunction hB E₀)
-  have hu (W : GKModule.{u} Q) :
+  have hu (W : Representations.{u} Q) :
       (muT).app (f.obj W) ≫ η.hom.app W = f.map ((nuT).app W) :=
     rightAdjointProjection_transpose (restrictCompactZuckermanAdjunction r hP)
       (tensorDualAdjunction hC E) (tensorDualAdjunction hB E₀)

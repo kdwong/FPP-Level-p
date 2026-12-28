@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.Cofree
 import Mathlib.CategoryTheory.Abelian.Injective.Resolution
 import Mathlib.LinearAlgebra.Basis.VectorSpace
@@ -9,15 +10,16 @@ noncomputable section
 open CategoryTheory Langlands.RealCoveringGroups
 namespace Langlands.HarishChandra.GK
 
-universe u
-variable {K g : Type} [Group K] [LieRing g] [LieAlgebra ℂ g]
+universe u v
+section
+variable {K : Type} {g : Type v} [Group K] [LieRing g] [LieAlgebra ℂ g]
   (H : HarishChandraPair K g) (W : Type u) [AddCommGroup W] [Module ℂ W]
 
 /-- The right adjoint object for the underlying vector space. -/
-abbrev cofree : GK.{u} H :=
+abbrev cofree : GK.{max u v} H :=
   solutions H (⊤ : Submodule ℂ (FreeMonoid (K ⊕ g) → W))
 
-variable {H W} {X Y : GK.{u} H}
+variable {H W} {X Y : GK.{max u v} H}
 
 /-- The unique map into the cofree object with the specified constant coefficient. -/
 def cofreeLift (q : X.V →ₗ[ℂ] W) : X ⟶ cofree H W :=
@@ -38,7 +40,7 @@ theorem cofree_injective : Injective (cofree H W) where
     exact (cofreeLift_apply q (linear i v)).trans
       (congrArg (fun w ↦ evaluate H D (linear f w)) (LinearMap.congr_fun hp v))
 
-theorem cofreeLift_mono (X : GK.{u} H) :
+theorem cofreeLift_mono (X : GK.{max u v} H) :
     Mono (cofreeLift (X := X) (LinearMap.id : X.V →ₗ[ℂ] X.V)) where
   right_cancellation {Y} f k h := by
     apply hom_ext
@@ -50,12 +52,19 @@ theorem cofreeLift_mono (X : GK.{u} H) :
 
 variable (H)
 
-instance instEnoughInjectives : EnoughInjectives (GK.{u} H) where
+theorem enoughInjectives : EnoughInjectives (GK.{max u v} H) where
   presentation X := ⟨{
     J := cofree H X.V
     f := cofreeLift (X := X) LinearMap.id
     injective := cofree_injective
     mono := cofreeLift_mono X }⟩
+
+end
+
+variable {K g : Type} [Group K] [LieRing g] [LieAlgebra ℂ g]
+  (H : HarishChandraPair K g)
+
+instance instEnoughInjectives : EnoughInjectives (GK.{u} H) := enoughInjectives.{u,0} H
 
 variable {H}
 

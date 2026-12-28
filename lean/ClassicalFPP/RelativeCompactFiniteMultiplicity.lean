@@ -1,3 +1,5 @@
+import ClassicalFPP.HomAlongCoaction
+import ClassicalFPP.LieRestrictionTensor
 import ClassicalFPP.RelativePairCoefficients
 import ClassicalFPP.PairTensorAdjunction
 import Mathlib.LinearAlgebra.ExteriorPower.Basis
@@ -8,7 +10,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
 open CategoryTheory Langlands.RealCoveringGroups TauCeti.Comodule
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.LieCochain
@@ -19,8 +21,8 @@ universe u
 
 variable {A B k : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing k] [LieAlgebra ℂ k] [FiniteDimensional ℂ k]
-  (H : LieSubalgebra ℂ k) {K : PairCoordinates A k} {M : PairCoordinates B k}
-  (J : PairCoordinates B H) (hM : EnvelopingCoaction.PreservesBracket M.adjoint)
+  (H : LieSubalgebra ℂ k) {K : GKCoordinates A k} [K.Presentation] {M : GKCoordinates B k} [M.Presentation]
+  (J : GKCoordinates B H) [J.Presentation] (hM : EnvelopingCoaction.PreservesBracket M.adjoint)
   (hJad : (H.incl.toLinearMap.rTensor B).comp J.adjoint.coact =
     M.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B) (hJin : H.incl.comp J.inclusion = M.inclusion)
@@ -31,7 +33,7 @@ variable {A B k : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlg
 /-- The degree term of relative compact cochains is the rational
 multiplicity of the exterior tensor coefficient. -/
 def relativePairCochainTensorHomEquiv
-    (T V : GKModule.{u} M) [FiniteDimensional ℂ T.V] (n : ℕ) :
+    (T V : Representations.{u} M) [FiniteDimensional ℂ T.V] (n : ℕ) :
     letI := (tensorProduct (relativeExteriorGKModule H M J hM hJad hB hJin hMd n)
       ((restrictLieFunctor H.incl hJin hJad).obj T) hB).coaction
     letI := V.coaction
@@ -50,17 +52,27 @@ def relativePairCochainTensorHomEquiv
   let e := (tensorDualHomLinearEquiv hB T₀ W V₀).trans (fullCompactHomEquiv hJ W D)
   let f := relativePairCochainHomEquiv H M J hM hJad hB hJin hMd
     ((tensorRight (finiteDualModule hB T) hB).obj V) n
-  exact (fullCompactHomEquiv hJ S V₀).symm.trans (e.trans f)
+  have hV₀ : V₀.coaction = V.coaction := restrictLieFunctor_coaction H.incl hJin hJad V
+  have hT₀ : T₀.coaction = T.coaction := restrictLieFunctor_coaction H.incl hJin hJad T
+  have hD : D.coaction = ((tensorRight (finiteDualModule hB T) hB).obj V).coaction := by
+    change (tensorProduct V₀ (finiteDualModule hB T₀) hB).coaction =
+      (tensorProduct V (finiteDualModule hB T) hB).coaction
+    rw [tensorProduct_coaction, tensorProduct_coaction, finiteDual_coaction, finiteDual_coaction,
+      hV₀, hT₀]
+    rfl
+  let i := homAlongCoaction (rfl : S.coaction = S.coaction) hV₀.symm
+  let j := homAlongCoaction (rfl : W.coaction = W.coaction) hD
+  exact i.trans ((fullCompactHomEquiv hJ S V₀).symm.trans (e.trans (j.trans f)))
 
 include hJ in
 /-- Nonzero derived compact multiplicity supplies a nonzero rational
 map from its finite exterior tensor coefficient. -/
 theorem exists_zuckermanCompactTensorCoefficient
-    (s : PairCoordinates.CompactRestriction K M)
+    (s : GKCoordinates.CompactRestriction K M)
     (hK : EnvelopingCoaction.PreservesBracket K.adjoint)
     (hKfull : Function.Surjective K.inclusion)
     (hAred : IsLinearlyReductive.{u} A) (hBred : IsLinearlyReductive.{u} B)
-    (T : GKModule.{u} K) [FiniteDimensional ℂ T.V] (V : GKModule.{u} M)
+    (T : Representations.{u} K) [FiniteDimensional ℂ T.V] (V : Representations.{u} M)
     (n : ℕ) (f : T ⟶ (zuckermanDerived hK hM s.coordinate.toCoalgHom.toLinearMap n).obj V)
     (hf : f ≠ 0) :
     let W := relativeExteriorGKModule H M J hM hJad hB hJin hMd n
@@ -92,7 +104,7 @@ theorem exists_zuckermanCompactTensorCoefficient
 /-- Relative cohomology with the dual of a finite compact coefficient is
 finite-dimensional when the original coefficient has finite compact multiplicities. -/
 theorem finite_relativePairCohomology_of_finiteCompactHom
-    (T V : GKModule.{u} M) [FiniteDimensional ℂ T.V]
+    (T V : Representations.{u} M) [FiniteDimensional ℂ T.V]
     (hV : ∀ (S : Type u) [AddCommGroup S] [Module ℂ S] [FiniteDimensional ℂ S]
       (c : TauCeti.Comodule ℂ B S), letI := c; letI := V.coaction
         Module.Finite ℂ (Hom ℂ B S V.V)) (n : ℕ) :
@@ -112,8 +124,8 @@ theorem finite_relativePairCohomology_of_finiteCompactHom
   letI : FiniteDimensional ℂ S.V :=
     inferInstanceAs (FiniteDimensional ℂ (W.V ⊗[ℂ] T₀.V))
   letI := S.coaction
-  letI := V₀.coaction
-  letI : Module.Finite ℂ (Hom ℂ B S.V V₀.V) := hV S.V S.coaction
+  letI := V.coaction
+  letI : Module.Finite ℂ (Hom ℂ B S.V V.V) := hV S.V S.coaction
   letI : Module.Finite ℂ (E.X n) :=
     Module.Finite.equiv (relativePairCochainTensorHomEquiv H J hM hJad hB hJin hMd hJ T V n)
   letI : Module.Finite ℂ (E.cycles n) :=
@@ -125,11 +137,11 @@ include H J hJad hB hJin hMd hJ in
 /-- Derived compact change preserves finite compact multiplicities on a
 compact Lie algebra. -/
 theorem finite_zuckermanCompactHom_of_finiteCompactHom
-    (s : PairCoordinates.CompactRestriction K M)
+    (s : GKCoordinates.CompactRestriction K M)
     (hK : EnvelopingCoaction.PreservesBracket K.adjoint)
     (hKfull : Function.Surjective K.inclusion)
     (hAred : IsLinearlyReductive.{u} A) (hBred : IsLinearlyReductive.{u} B)
-    (T : GKModule.{u} K) [FiniteDimensional ℂ T.V] (V : GKModule.{u} M)
+    (T : Representations.{u} K) [FiniteDimensional ℂ T.V] (V : Representations.{u} M)
     (hV : ∀ (S : Type u) [AddCommGroup S] [Module ℂ S] [FiniteDimensional ℂ S]
       (c : TauCeti.Comodule ℂ B S), letI := c; letI := V.coaction
         Module.Finite ℂ (Hom ℂ B S V.V)) (n : ℕ) :

@@ -16,24 +16,24 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 
 variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g}
-  (hA : AlgebraicPointsSeparate A) (W X : GKModule.{u} P) [FiniteDimensional ℂ W.V]
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates A g} [P.Presentation]
+  (hA : AlgebraicPointsSeparate A) (W X : Representations.{u} P) [FiniteDimensional ℂ W.V]
 
-local notation "Ext" => GKModule.exteriorPowerModule hA W
+local notation "Ext" => Representations.exteriorPowerModule hA W
 
 local instance cochainPairExteriorFinite (n : ℕ) : FiniteDimensional ℂ (Ext n).V :=
   Module.Finite.of_basis ((Module.finBasis ℂ W.V).exteriorPower n)
 
 /-- The joint module of alternating cochains, realized as the tensor product
 of the coefficient module and the dual of the exterior power. -/
-abbrev cochainPairTerm (n : ℕ) : GKModule.{u} P :=
-  (GKModule.tensorRight (GKModule.finiteDualModule hA (Ext n)) hA).obj X
+abbrev cochainPairTerm (n : ℕ) : Representations.{u} P :=
+  (Representations.tensorRight (Representations.finiteDualModule hA (Ext n)) hA).obj X
 
 local notation "Term" => cochainPairTerm hA W X
 
 /-- Evaluation identifies the tensor realization with alternating cochains. -/
 def cochainPairEval (n : ℕ) : (Term n).V ≃ₗ[ℂ] Cochain W.V X.V n :=
-  (GKModule.tensorDualEval hA (Ext n) X).trans exteriorPower.alternatingMapLinearEquiv.symm
+  (Representations.tensorDualEval hA (Ext n) X).trans exteriorPower.alternatingMapLinearEquiv.symm
 
 local notation "E" => cochainPairEval hA W X
 
@@ -44,9 +44,9 @@ theorem cochainPairEval_action (n : ℕ) (x : g) (z : (Term n).V) :
   apply LinearMap.ext
   intro v
   have h (y : (Term n).V) : exteriorPower.alternatingMapLinearEquiv (E n y) =
-      GKModule.tensorDualEval hA (Ext n) X y := LinearEquiv.apply_symm_apply _ _
+      Representations.tensorDualEval hA (Ext n) X y := LinearEquiv.apply_symm_apply _ _
   simp only [cochainAction_exterior_apply, h]
-  exact GKModule.tensorDualEval_action hA (Ext n) X x z v
+  exact Representations.tensorDualEval_action hA (Ext n) X x z v
 
 set_option backward.isDefEq.respectTransparency false in
 theorem cochainPairEval_atPoint (p : WithConv (A →ₐ[ℂ] ℂ)) (n : ℕ) (z : (Term n).V) :
@@ -56,15 +56,16 @@ theorem cochainPairEval_atPoint (p : WithConv (A →ₐ[ℂ] ℂ)) (n : ℕ) (z 
   apply AlternatingMap.ext
   intro v
   have h (y : (Term n).V) (w : Fin n → W.V) :
-      GKModule.tensorDualEval hA (Ext n) X y (exteriorPower.ιMulti ℂ n w) = E n y w := by
+      Representations.tensorDualEval hA (Ext n) X y (exteriorPower.ιMulti ℂ n w) = E n y w := by
     have he : exteriorPower.alternatingMapLinearEquiv (E n y) =
-        GKModule.tensorDualEval hA (Ext n) X y := LinearEquiv.apply_symm_apply _ _
+        Representations.tensorDualEval hA (Ext n) X y := LinearEquiv.apply_symm_apply _ _
     calc
       _ = exteriorPower.alternatingMapLinearEquiv (E n y) (exteriorPower.ιMulti ℂ n w) :=
         congrArg (fun F : (Ext n).V →ₗ[ℂ] X.V ↦ F (exteriorPower.ιMulti ℂ n w)) he.symm
       _ = E n y w := exteriorPower.alternatingMapLinearEquiv_apply_ιMulti _ _
-  have e := GKModule.tensorDualEval_atPoint hA (Ext n) X p z (exteriorPower.ιMulti ℂ n v)
-  change _ = atPoint p.ofConv X.coaction (GKModule.tensorDualEval hA (Ext n) X z
+  have e := Representations.tensorDualEval_atPoint hA (Ext n) X p z (exteriorPower.ιMulti ℂ n v)
+  rw [Representations.exteriorPowerModule_coaction] at e
+  change _ = atPoint p.ofConv X.coaction (Representations.tensorDualEval hA (Ext n) X z
     (atPoint (p⁻¹).ofConv (exteriorPowerComodule W.coaction n) (exteriorPower.ιMulti ℂ n v))) at e
   rw [exteriorPower_atPoint, exteriorPower.map_apply_ιMulti, h, h] at e
   exact e
@@ -93,7 +94,7 @@ def cochainPairComplex
       atPoint p X.coaction (ρ y v) = ρ (atPoint p W.coaction y) (atPoint p X.coaction v))
     (hPointb : ∀ (p : A →ₐ[ℂ] ℂ) y z,
       atPoint p W.coaction (b y z) = b (atPoint p W.coaction y) (atPoint p W.coaction z)) :
-    GKModule.Cochain.{u} P where
+    Representations.Cochain.{u} P where
   term := Term
   d := δ
   intertwines n := by

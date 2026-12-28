@@ -14,7 +14,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
 open CategoryTheory LieAlgebra Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.LieCochain ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.LieCochain ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -26,15 +26,15 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "i" => LieSubalgebra.inclusion Q.radical_le_parabolic
 local notation "j" => LieSubalgebra.inclusion Q.levi_le_parabolic
 set_option hygiene false in
-local notation "L" => GKModule.{u} Q.leviPair
+local notation "L" => Representations.{u} Q.leviPair
 set_option hygiene false in
-local notation "C" => GKModule.{u} Q.parabolicPair
+local notation "C" => Representations.{u} Q.parabolicPair
 
 theorem parabolicLevi_inclusion :
     (j).comp Q.leviPair.inclusion = Q.parabolicPair.inclusion := by
@@ -72,9 +72,11 @@ private theorem radicalAction_atPoint (X : C) (p : B →ₐ[ℂ] ℂ) (x : Q.u) 
 variable (hB : AlgebraicPointsSeparate B)
 
 private def radicalActionStableSubmodule (X : C) : (Y X).StableSubmodule := by
-  let _ := X.coaction
-  refine ⟨rationalActionCoinvariantSubcomodule Q.radicalCoaction X.coaction (ρ X) hB
-    (Q.radicalAction_atPoint X), ?_⟩
+  let _ := (Y X).coaction
+  have e : (Y X).coaction = X.coaction :=
+    inflate_coaction (j) Q.parabolicLevi_inclusion Q.parabolicLevi_adjoint X
+  refine ⟨rationalActionCoinvariantSubcomodule Q.radicalCoaction (Y X).coaction (ρ X) hB
+    (by rw [e]; exact Q.radicalAction_atPoint X), ?_⟩
   intro l v hv
   change v ∈ S X at hv
   change X.action ((j) l) v ∈ S X
@@ -97,7 +99,7 @@ private def radicalActionStableSubmodule (X : C) : (Y X).StableSubmodule := by
 
 /-- The Levi pair on the quotient by the positive-nilradical action. -/
 abbrev parabolicRadicalCoinvariants (X : C) : L :=
-  (Q.radicalActionStableSubmodule hB X).quotientGKModule
+  (Q.radicalActionStableSubmodule hB X).quotientGK
 
 local notation "J" => Q.parabolicRadicalCoinvariants hB
 
@@ -136,8 +138,11 @@ local notation "Infl" => Q.parabolicInflationFunctor
 private def coinvariantInflationUnit (X : C) : X ⟶ (Infl).obj (J X) := by
   let π : X.V →ₗ[ℂ] (J X).V := linearMap (Q.coinvariantProjection hB X)
   exact ofMap π
-    ⟨Q.coinvariantProjection_action hB X, (morphism_intertwines (Q.coinvariantProjection hB X)).2⟩
+    ⟨Q.coinvariantProjection_action hB X, by
+      simpa only [parabolicInflationFunctor, leviRes, restrictLieFunctor_coact] using
+        (morphism_intertwines (Q.coinvariantProjection hB X)).2⟩
 
+set_option maxHeartbeats 600000 in
 private def coinvariantHomEquiv (X : C) (T : L) : (J X ⟶ T) ≃ (X ⟶ (Infl).obj T) where
   toFun f := Q.coinvariantInflationUnit hB X ≫ (Infl).map f
   invFun f := by
@@ -155,7 +160,9 @@ private def coinvariantHomEquiv (X : C) (T : L) : (J X ⟶ T) ≃ (X ⟶ (Infl).
     let G := (S X).liftQ F hk
     have hGF : G.comp (linearMap p) = F := rfl
     have hF : (Y X).Intertwines T F := by
-      refine ⟨fun z v ↦ ?_, (morphism_intertwines f).2⟩
+      refine ⟨fun z v ↦ ?_, by
+        simpa only [parabolicInflationFunctor, leviRes, restrictLieFunctor_coact] using
+          (morphism_intertwines f).2⟩
       have h := (morphism_intertwines f).1 ((j) z) v
       change F (X.action ((j) z) v) = T.action (Q.projection ((j) z)) (F v) at h
       rw [Q.projection_levis] at h
@@ -164,7 +171,8 @@ private def coinvariantHomEquiv (X : C) (T : L) : (J X ⟶ T) ≃ (X ⟶ (Infl).
       (Q.coinvariantProjection_surjective hB X) (hGF ▸ hF))
   left_inv f := by
     apply hom_ext
-    ext v
+    apply LinearMap.ext
+    intro v
     obtain ⟨w, rfl⟩ := Q.coinvariantProjection_surjective hB X v
     rfl
   right_inv f := hom_ext rfl

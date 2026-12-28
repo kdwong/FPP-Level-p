@@ -22,7 +22,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hB : AlgebraicPointsSeparate B)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
@@ -58,12 +58,10 @@ private theorem leviRadicalAction_atPoint (p : B →ₐ[ℂ] ℂ) (x : Q.l) (y :
   rw [h]
 
 /-- The nilradical with the adjoint action of the Levi pair. -/
-abbrev radicalLeviModule : GKModule.{u} Q.leviPair where
-  V := ModuleCat.of ℂ Q.u
-  action := a
-  coaction := c
-  compatible := by
-    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+abbrev radicalLeviModule : Representations.{u} Q.leviPair :=
+  Representations.ofCoefficients (ModuleCat.of ℂ Q.u) (a)
+    (c) <| by
+    refine (GKCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
     · intro D
       let _ := c
       change a (Q.leviPair.inclusion D) = coactComponent (tangentFunctional B D)
@@ -90,14 +88,21 @@ abbrev radicalLeviModule : GKModule.{u} Q.leviPair where
 
 local notation "W" => radicalLeviModule Q hB
 
+@[simp] theorem radicalLeviModule_coaction : (W).coaction = Q.radicalCoaction :=
+  (inferInstance : Q.leviPair.Presentation).action_injective (Representations.action_coaction (W))
+
 private local instance radicalLeviFinite : FiniteDimensional ℂ (W).V :=
   inferInstanceAs (FiniteDimensional ℂ Q.u)
 
 /-- Restriction of an ambient module to the same Levi pair. -/
-abbrev leviRestriction (X : GKModule.{u} Q.ambientPair) : GKModule.{u} Q.leviPair :=
-  (GKModule.restrictLieFunctor j Q.levi_inclusion Q.levi_adjoint).obj X
+abbrev leviRestriction (X : Representations.{u} Q.ambientPair) : Representations.{u} Q.leviPair :=
+  (Representations.restrictLieFunctor j Q.levi_inclusion Q.levi_adjoint).obj X
 
-variable (X : GKModule.{u} Q.ambientPair)
+@[simp] theorem leviRestriction_coaction (X : Representations.{u} Q.ambientPair) :
+    (Q.leviRestriction X).coaction = X.coaction :=
+  Representations.inflate_coaction j Q.levi_inclusion Q.levi_adjoint X
+
+variable (X : Representations.{u} Q.ambientPair)
 
 local notation "Y" => Q.leviRestriction X
 local notation "ρ" => (X.action.comp i).toLinearMap
@@ -111,10 +116,12 @@ private theorem ambient_action_bracket (x y : 𝔤) (v : X.V) :
 set_option backward.isDefEq.respectTransparency false in
 /-- The Chevalley–Eilenberg complex of the parabolic nilradical with
 ambient coefficients, with its action of the Levi pair. -/
-def nilradicalComplexAtLevi : GKModule.Cochain.{u} Q.leviPair := by
+def nilradicalComplexAtLevi : Representations.Cochain.{u} Q.leviPair := by
   refine cochainPairComplex hB W Y ρ b (fun (y z : Q.u) ↦ (lie_skew z y).symm)
     ?_ (fun (y z t : Q.u) ↦ leibniz_lie y z t) ?_ ?_ ?_ ?_
-  · intro y z v
+  · intro y₀ z₀ v
+    let y : Q.u := y₀
+    let z : Q.u := z₀
     change X.action (i y) (X.action (i z) v) =
       X.action (i ⁅(y : Q.u), (z : Q.u)⁆) v + X.action (i z) (X.action (i y) v)
     rw [LieHom.map_lie]
@@ -124,17 +131,23 @@ def nilradicalComplexAtLevi : GKModule.Cochain.{u} Q.leviPair := by
       X.action (i (a x y)) v + X.action (i y) (X.action (j x) v)
     rw [leviRadicalAction_coe]
     exact ambient_action_bracket Q X (j x) (i y) v
-  · intro x y z
+  · intro x y₀ z₀
+    let y : Q.u := y₀
+    let z : Q.u := z₀
     apply Subtype.ext
     change i (a x ⁅(y : Q.u), (z : Q.u)⁆) = i (⁅a x y, (z : Q.u)⁆ + ⁅(y : Q.u), a x z⁆)
     rw [map_add, LieHom.map_lie, LieHom.map_lie, leviRadicalAction_coe, LieHom.map_lie,
       leviRadicalAction_coe, leviRadicalAction_coe]
     exact leibniz_lie (j x) (i y) (i z)
   · intro p y v
+    rw [leviRestriction_coaction, radicalLeviModule_coaction]
     change atPoint p X.coaction (X.action (i y) v) =
       X.action (i (atPoint p c y)) (atPoint p X.coaction v)
     rw [X.atPoint_action, radical_atPoint_inclusion]
-  · intro p y z
+  · intro p y₀ z₀
+    let y : Q.u := y₀
+    let z : Q.u := z₀
+    rw [radicalLeviModule_coaction]
     apply Subtype.ext
     change i (atPoint p c ⁅(y : Q.u), (z : Q.u)⁆) = i ⁅atPoint p c y, atPoint p c z⁆
     rw [← radical_atPoint_inclusion, LieHom.map_lie, LieHom.map_lie, ambient_atPoint_bracket,
@@ -152,9 +165,9 @@ theorem nilradicalCochainEval_d (n : ℕ) (z : ((Q.nilradicalComplexAtLevi hB X)
   LinearEquiv.apply_symm_apply _ _
 
 /-- The Levi module on nilradical cohomology of an ambient joint module. -/
-def nilradicalCohomology (X : GKModule.{u} P.pairCoordinates) (n : ℕ) :
-    GKModule.{u} Q.leviPair :=
-  (Q.nilradicalComplexAtLevi hB (GKModule.restrictCompact Q.compactPairRestriction X)).cohomology n
+def nilradicalCohomology (X : Representations.{u} P.pairCoordinates) (n : ℕ) :
+    Representations.{u} Q.leviPair :=
+  (Q.nilradicalComplexAtLevi hB (Representations.restrictCompact Q.compactPairRestriction X)).cohomology n
 
 /-- The degree used to recover the Levi datum attached to lowest compact types. -/
 abbrev noncompactRadicalDegree : ℕ := Module.finrank ℂ Q.noncompactRadicalSubspace

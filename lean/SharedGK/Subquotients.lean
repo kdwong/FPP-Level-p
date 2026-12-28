@@ -1,4 +1,4 @@
-import SharedGK.SimpleObjects
+import SharedGK.Basic
 import SharedGK.Reductivity
 import SharedGK.Subobjects
 import SharedGK.Multiplicities
@@ -8,12 +8,12 @@ import SharedGK.Multiplicities
 noncomputable section
 open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule
 open scoped TensorProduct
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} {L M : GKModule.{u} P}
+  {P : GKCoordinates A g} [R : P.Presentation] {L M : Representations.{u} P}
 
 local instance {V W : Type*} [AddCommMonoid V] [Module ℂ V] [AddCommMonoid W] [Module ℂ W]
     [TauCeti.Comodule ℂ A V] [TauCeti.Comodule ℂ A W] :
@@ -22,7 +22,7 @@ local instance {V W : Type*} [AddCommMonoid V] [Module ℂ V] [AddCommMonoid W] 
 /-- Finiteness descends along a joint subquotient. The source need
 neither be simple nor be finitely generated over the enveloping algebra. -/
 theorem admissible_of_subquotient (hred : IsLinearlyReductive.{u} A)
-    (hsub : GKModule.IsSubquotient L M) (hfinite : FiniteTypeMultiplicities M.coaction) :
+    (hsub : Representations.IsSubquotient L M) (hfinite : FiniteTypeMultiplicities M.coaction) :
     FiniteTypeMultiplicities L.coaction := by
   intro m τ hτ
   obtain ⟨S, i, q, hi, hq⟩ := hsub
@@ -41,23 +41,9 @@ theorem admissible_of_subquotient (hred : IsLinearlyReductive.{u} A)
 
 /-- The joint actions are already specified. Reductivity supplies the
 compact splitting, and joint simplicity supplies finite generation. -/
-theorem harishChandra_of_simple_subquotient (R : P.toGKCoordinates.Presentation)
-    (hL : L.IsIrreducible) (hsub : GKModule.IsSubquotient L M)
+theorem harishChandra_of_simple_subquotient
+    (hL : L.IsIrreducible) (hsub : Representations.IsSubquotient L M)
     (hfinite : FiniteTypeMultiplicities M.coaction) : L.IsHarishChandra :=
-  (L.isHC_iff_of_simple R hL).mpr (admissible_of_subquotient R.linearReductivity hsub hfinite)
+  (L.isHC_iff_of_simple hL).mpr (admissible_of_subquotient R.linearReductivity hsub hfinite)
 
-/-- Coordinate version for arbitrary Hopf algebras with separating points.
-No connectedness or finiteness of the tangent space is needed. -/
-theorem harishChandra_of_separating_points (hA : AlgebraicPointsSeparate A)
-    (hred : IsLinearlyReductive.{u} A) (hL : L.IsIrreducible)
-    (hsub : GKModule.IsSubquotient L M)
-    (hfinite : FiniteTypeMultiplicities M.coaction) : L.IsHarishChandra := by
-  cases P.realization with
-  | algebraic R => exact harishChandra_of_simple_subquotient R hL hsub hfinite
-  | schematic _ =>
-    exact L.isHarishChandra_iff.mpr
-      ⟨L.finite_of_simple (MonoidHom.id (WithConv (A →ₐ[ℂ] ℂ)))
-        (fun a b e ↦ hA a b fun p ↦ e (WithConv.toConv p)) hL,
-        admissible_of_subquotient hred hsub hfinite⟩
-
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

@@ -16,7 +16,7 @@ universe u
 
 variable {B g ι : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g] [DecidableEq ι]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -24,7 +24,7 @@ variable {B g ι : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlge
   (hder : letI := P.adjoint
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
-  (hQ : Function.Surjective Q.inclusion) (Y : GKModule.{u} P)
+  (hQ : Function.Surjective Q.inclusion) (Y : Representations.{u} P)
   (D : ι → TauCeti.Subcoalgebra ℂ B)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : B))
@@ -37,26 +37,37 @@ local notation "hleft" => CompactHecke.integralAtTrivial_left D hD i₀ h₀
 local notation "hunit" => CompactHecke.integralAtTrivial_one D hD i₀ h₀
 local notation "htrace" => trace_quotientAdjoint_eq_zero_of_normalizedIntegral
   H P Q hP hi hB hinc hder hQ integral hleft hunit hAmbient
-local notation "Yt" => GKModule.tensorProduct
+local notation "Yt" => Representations.tensorProduct
   (compactRelativeDualDeterminant H P Q hP hi hB hinc hder htrace) Y hB
 local notation "K" => compactPairRelativeChainComplex H P Q hP hi hB (Yt)
 local notation "L" => relativePairCochainComplex H P Q hP hi hB hinc hder Y hQ
+
+local notation "dterm" => compactRelativeDualityTerm H P Q hP hi hB hinc hder hQ Y htrace D hD i₀ h₀
+local notation "boundedK" => compactPairRelativeChain_isZero H P Q hP hi hB hinc hder hQ (Yt)
+local notation "boundedL" => relativePairCochain_isZero H P Q hP hi hB hinc hder hQ Y
+
+set_option maxHeartbeats 600000 in
+/-- The trace hypothesis on the ambient algebra gives the signed differential
+identity for the normalized complementary contraction. -/
+theorem compactRelativeDuality_d_of_trace (j k : ℕ) (h : j + 1 + k = topDegree)
+    (x : (K).X (j + 1)) :
+    dterm (show j + (k + 1) = topDegree by omega) ((K).d (j + 1) j x) =
+      (-1 : ℂ) ^ (j + 1) • (L).d k (k + 1) (dterm h x) := by
+  obtain ⟨s, hs, hq, ht⟩ :=
+    exists_compactRelativeSection H P Q hi hB hinc hder hQ integral hleft hunit
+  exact compactRelativeDuality_d H P Q hP hi hB hinc hder hQ Y htrace D hD i₀ h₀ s
+    (LinearMap.congr_fun hq) hs (fun v ↦ (ht v).trans (hAmbient (s v))) h x
+
+local notation "compD" =>
+  compactRelativeDuality_d_of_trace H P Q hP hi hB hinc hder hQ Y D hD i₀ h₀ hAmbient
 
 set_option maxHeartbeats 600000 in
 /-- Complementary contraction induces compact relative homology–cohomology duality
 when the ambient adjoint action has trace zero. -/
 def compactRelativeHomologyIsoCohomology
-    (j k : ℕ) (h : j + k = topDegree) : (K).homology j ≅ (L).homology k := by
-  have sectionExists := exists_compactRelativeSection H P Q hi hB hinc hder hQ integral hleft hunit
-  let s := sectionExists.choose
-  have hs := sectionExists.choose_spec
-  exact complementaryHomologyIso (K) (L) topDegree
-    (compactPairRelativeChain_isZero H P Q hP hi hB hinc hder hQ (Yt))
-    (relativePairCochain_isZero H P Q hP hi hB hinc hder hQ Y)
-    (fun _ _ ↦ compactRelativeDualityTerm H P Q hP hi hB hinc hder hQ Y htrace D hD i₀ h₀)
-    (fun _ _ ↦ compactRelativeDuality_d H P Q hP hi hB hinc hder hQ Y htrace D hD i₀ h₀ s
-      (LinearMap.congr_fun hs.2.1) hs.1 (fun x ↦ (hs.2.2 x).trans (hAmbient (s x))))
-    j k h
+    (j k : ℕ) (h : j + k = topDegree) : (K).homology j ≅ (L).homology k :=
+  complementaryHomologyIso (K) (L) topDegree boundedK boundedL
+    (fun _ _ ↦ dterm) compD j k h
 
 /-- The actual compact relative homology comparison sends a cycle class to
 the class of its complementary relative cochain, without an additional scalar. -/
@@ -65,9 +76,8 @@ theorem compactRelativeHomologyIsoCohomology_apply_cycle
     (hxy : compactRelativeDualityTerm H P Q hP hi hB hinc hder hQ Y htrace D hD i₀ h₀ h
       ((K).iCycles j x) = (L).iCycles k y) :
     (compactRelativeHomologyIsoCohomology H P Q hP hi hB hinc hder hQ Y
-      D hD i₀ h₀ hAmbient j k h).hom ((K).homologyπ j x) = (L).homologyπ k y := by
-  unfold compactRelativeHomologyIsoCohomology
-  apply complementaryHomologyIso_apply_cycle
-  exact hxy
+      D hD i₀ h₀ hAmbient j k h).hom ((K).homologyπ j x) = (L).homologyπ k y :=
+  complementaryHomologyIso_apply_cycle (K) (L) topDegree boundedK boundedL
+    (fun _ _ ↦ dterm) compD j k h x y hxy
 
 end ClassicalFPP.LieCochain

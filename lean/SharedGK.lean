@@ -1,5 +1,4 @@
-import LanglandsLean.RepresentationTheory.HarishChandra
-import SharedGK.Representations
+import SharedGK.Basic
 import SharedGK.LiePullback
 import SharedGK.Resolutions
 import SharedGK.Derived

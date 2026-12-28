@@ -5,14 +5,14 @@ noncomputable section
 
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
 
 variable {B g : Type*} [CommRing B] [Bialgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (Y : GKModule.{u} P) [FiniteDimensional ℂ Y.V]
+  {P : GKCoordinates B g} [P.Presentation] (Y : Representations.{u} P) [FiniteDimensional ℂ Y.V]
 
 /-- A finite-dimensional irreducible Lie module has a scalar action of
 the centre of its enveloping algebra. -/
@@ -41,4 +41,4 @@ theorem exists_centralCharacter_of_lieIrreducible
     (TauCeti.UniversalEnvelopingAlgebra.isIrreducible_iff_isSimpleModule hι).mp hY
   exact exists_finiteSimple_centralCharacter
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

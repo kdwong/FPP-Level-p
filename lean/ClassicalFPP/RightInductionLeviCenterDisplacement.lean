@@ -5,7 +5,7 @@ import ClassicalFPP.BottomLayerGradingScalar
 noncomputable section
 
 open CategoryTheory LieAlgebra Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.BottomLayerCartan
@@ -15,8 +15,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P} (C : BottomLayerCartan D Q)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "hC" => C.ambientPoints
 local notation "hB" => C.leviPoints
@@ -82,11 +82,11 @@ prescribed compact weight on every Cartan direction central in the
 Levi. In particular the same displacement works simultaneously on
 all such directions. -/
 theorem exists_rightInduction_leviCenter_displacement_with_degree
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (param : Module.Dual ℂ Q.C.h) (hχ : Q.HasLeviInfinitesimalCharacter Z param)
     (τ : LeviCompactType B) (ξ : C.Weight) (hτ : C.IsLeviHighestWeight τ ξ)
     (hτocc : τ.Occurs Z.coaction)
-    (n : ℕ) (T : GKModule.{u} K) [FiniteDimensional ℂ T.V]
+    (n : ℕ) (T : Representations.{u} K) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (η : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = η A • v)
     (hpos : ∀ x : positiveRootSubalgebra D.h D.positiveElement, T.action (x : P.k) v = 0)
@@ -121,11 +121,11 @@ theorem exists_rightInduction_leviCenter_displacement_with_degree
 
 /-- On the Levi centre the same root displacement works in every direction. -/
 theorem exists_rightInduction_leviCenter_displacement
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (param : Module.Dual ℂ Q.C.h) (hχ : Q.HasLeviInfinitesimalCharacter Z param)
     (τ : LeviCompactType B) (ξ : C.Weight) (hτ : C.IsLeviHighestWeight τ ξ)
     (hτocc : τ.Occurs Z.coaction)
-    (n : ℕ) (T : GKModule.{u} K) [FiniteDimensional ℂ T.V]
+    (n : ℕ) (T : Representations.{u} K) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (η : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = η A • v)
     (hpos : ∀ x : positiveRootSubalgebra D.h D.positiveElement, T.action (x : P.k) v = 0)

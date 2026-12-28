@@ -154,4 +154,3 @@ theorem weightNorm_eq_of_derivedWeyl (μ ν : Module.Dual ℂ D.h)
   exact hξn
 
 end ClassicalFPP.CompactWeightData
-

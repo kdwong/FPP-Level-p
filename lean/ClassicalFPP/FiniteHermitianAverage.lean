@@ -7,12 +7,12 @@ open CategoryTheory
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 variable {C g ι : Type u} [CommRing C] [HopfAlgebra ℂ C]
-  [LieRing g] [LieAlgebra ℂ g] [DecidableEq ι] {P : PairCoordinates C g}
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+  [LieRing g] [LieAlgebra ℂ g] [DecidableEq ι] {P : GKCoordinates C g} [P.Presentation]
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V]
   (γ : PairConjugation P) (hC : AlgebraicPointsSeparate C)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hfull : Function.Surjective P.inclusion)
@@ -26,13 +26,13 @@ local notation "Y" => tensorProduct (DH) (TD) hC
 local notation "TT" => tensorProduct T (TD) hC
 
 include hfull h₀ in
-/-- The original normalized compact average with Hermitian-dual coefficients
-is evaluated through the ACTUAL invariant form on the finite compact type.
+/-- The normalized compact average with Hermitian-dual coefficients
+is evaluated using the invariant form on the finite compact type.
 Its scalar is the inverse-form contraction divided by the type dimension. -/
 theorem compactHermitianAverage_evaluation (hT : T.IsIrreducible)
     (H : T.InvariantHermitianForm γ) (hH : H.toForm.Nondegenerate) :
     let e := finiteInvariantHermitianDualIso T γ hC hP H hH
-    letI := (Y).coaction
+    letI : TauCeti.Comodule ℂ C ((DH).V ⊗[ℂ] Module.Dual ℂ T.V) := (Y).coaction
     ∀ (w : (Y).V) (u v : T.V),
       restrictedHermitianEvaluation T γ hC hP
           (dualTensorHom ℂ T.V (DH).V
@@ -41,14 +41,13 @@ theorem compactHermitianAverage_evaluation (hT : T.IsIrreducible)
         (contractRight ℂ T.V (TensorProduct.map (linearMap e.inv) LinearMap.id w) /
           (Module.finrank ℂ T.V : ℂ)) * H.toForm u v := by
   intro e
-  letI := (Y).coaction
+  letI : TauCeti.Comodule ℂ C ((DH).V ⊗[ℂ] Module.Dual ℂ T.V) := (Y).coaction
   intro w u v
   let F := (tensorRight (TD) hC).map e.inv
   let L := compactCoinvariantHomEquiv hC hfull D hD i₀ h₀ T (DH)
     ((coinvariantRelations (Y)).mkQ w)
   let a : ℂ := contractRight ℂ T.V
     (TensorProduct.map (linearMap e.inv) LinearMap.id w) / (Module.finrank ℂ T.V : ℂ)
-  have hF : linearMap F = TensorProduct.map (linearMap e.inv) LinearMap.id := rfl
   have hn := compactCoinvariantHomEquiv_postcomp hC hfull D hD i₀ h₀ T (DH)
     e.inv ((coinvariantRelations (Y)).mkQ w)
   have hn' : compactCoinvariantHomEquiv hC hfull D hD i₀ h₀ T T
@@ -57,7 +56,7 @@ theorem compactHermitianAverage_evaluation (hT : T.IsIrreducible)
       (coinvariantFunctor_map_mkQ F w)).symm.trans hn
   have hs := compactCoinvariantHomEquiv_self_mkQ T hC hfull D hD i₀ h₀ hT (linearMap F w)
   have hp : linearMap (L ≫ e.inv) = a • LinearMap.id :=
-    (congrArg linearMap hn'.symm).trans (by simpa only [a, hF] using hs)
+    (congrArg linearMap hn'.symm).trans hs
   have hv : linearMap e.inv (linearMap L v) = a • v := by
     simpa only [linearMap_comp, LinearMap.comp_apply, LinearMap.smul_apply,
       LinearMap.id_apply] using LinearMap.congr_fun hp v
@@ -79,4 +78,4 @@ theorem compactHermitianAverage_evaluation (hT : T.IsIrreducible)
     (compactCoinvariantHomEquiv_mkQ hC hfull D hD i₀ h₀ T (DH) w)
   exact hm.symm.trans hh'
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

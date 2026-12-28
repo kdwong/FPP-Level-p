@@ -7,12 +7,12 @@ noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule
 open scoped ComplexConjugate
 
-namespace ClassicalFPP.GKModule.InvariantHermitianForm
+namespace ClassicalFPP.Representations.InvariantHermitianForm
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} {γ : PairConjugation P}
-  {X Y : GKModule.{u} P}
+  {P : GKCoordinates B g} [P.Presentation] {γ : PairConjugation P}
+  {X Y : Representations.{u} P}
 
 /-- The morphism represented by an invariant Hermitian form. -/
 def toDualMorphism (H : X.InvariantHermitianForm γ) (hB : AlgebraicPointsSeparate B)
@@ -68,7 +68,7 @@ theorem toDualMorphism_pullback (H : Y.InvariantHermitianForm γ) (f : X ⟶ Y)
 
 section Restriction
 
-variable {k : Type u} [LieRing k] [LieAlgebra ℂ k] {K : PairCoordinates B k}
+variable {k : Type u} [LieRing k] [LieAlgebra ℂ k] {K : GKCoordinates B k} [K.Presentation]
   (i : k →ₗ⁅ℂ⁆ g) (hi : Function.Injective i)
   (ht : i.comp K.inclusion = P.inclusion)
   (ha : (i.toLinearMap.rTensor B).comp K.adjoint.coact = P.adjoint.coact.comp i.toLinearMap)
@@ -85,7 +85,9 @@ def restrictLie (H : X.InvariantHermitianForm γ) : ((Res).obj X).InvariantHermi
     change H.toForm (X.action (i x) v) w = H.toForm v (-X.action (i (c x)) w)
     rw [hc]
     exact H.lieInvariant (i x) v w
-  compactInvariant := H.compactInvariant
+  compactInvariant p v w := by
+    rw [show ((Res).obj X).coaction = X.coaction from inflate_coaction i ht ha X]
+    exact H.compactInvariant p v w
 
 set_option maxHeartbeats 1050000 in
 set_option backward.isDefEq.respectTransparency false in
@@ -112,19 +114,19 @@ theorem toDualMorphism_restrictLie (H : X.InvariantHermitianForm γ)
 
 end Restriction
 
-end ClassicalFPP.GKModule.InvariantHermitianForm
+end ClassicalFPP.Representations.InvariantHermitianForm
 
 namespace ClassicalFPP.ProperThetaStableParabolic
 
-open Langlands.RealCoveringGroups GKModule
+open Langlands.RealCoveringGroups Representations
 open scoped TensorProduct
 
 universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (Z : GKModule.{u} Q.leviPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (Z : Representations.{u} Q.leviPair)
   (hP : P.AdjointDefinedOverReal)
 
 local notation "I" => Q.oppositeInducedPair (Q.normalizedLevi Z)
@@ -138,7 +140,7 @@ local notation "R" => restrictLieFunctor P.k.incl (ht) (ha)
 
 /-- The opposite invariant form restricted to the compactly generated submodule. -/
 def oppositeInducedCompactHermitianForm (H : (I).InvariantHermitianForm (γA)) :
-    (U).asGKModule.InvariantHermitianForm (γM) :=
+    (U).asGK.InvariantHermitianForm (γM) :=
   (H.restrictLie P.k.incl Subtype.val_injective (ht) (ha) P.compactLieConjugation (fun _ ↦ rfl)).pullback
     (ofMap (U).inclusion (U).inclusion_intertwines)
 
@@ -148,7 +150,7 @@ set_option backward.isDefEq.respectTransparency false in
 ambient form, via the evaluation-preserving duality comparison. -/
 theorem oppositeInducedCompactHermitianForm_toDualMorphism
     (hB : AlgebraicPointsSeparate B) (H : (I).InvariantHermitianForm (γA)) :
-    let i : (U).asGKModule ⟶ (R).obj (I) := ofMap (U).inclusion (U).inclusion_intertwines
+    let i : (U).asGK ⟶ (R).obj (I) := ofMap (U).inclusion (U).inclusion_intertwines
     let e := restrictedHermitianDual_restrictLieNatIso (γA) P.k.incl Subtype.val_injective
       (ht) (ha) P.compactLieConjugation (fun _ ↦ rfl) hB Q.ambient_preservesBracket (hM)
     (Q.oppositeInducedCompactHermitianForm hC Z hP H).toDualMorphism hB (hM) =

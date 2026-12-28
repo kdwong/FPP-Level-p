@@ -36,7 +36,7 @@ source:
   - artifact: proof-classicalfpp-compactoppositetophomology
     locator: ClassicalFPP.ProperThetaStableParabolic.compactBottomLayer_compactHomIsoFactoredInvariants
   - artifact: proof-classicalfpp-pairfinitedualcoinvariants
-    locator: ClassicalFPP.GKModule.finiteDualSubalgebraInvariantsEquiv
+    locator: ClassicalFPP.Representations.finiteDualSubalgebraInvariantsEquiv
   - artifact: proof-classicalfpp-compactbottomlayerlevimultiplicity
     locator: ClassicalFPP.ProperThetaStableParabolic.compactBottomLayer_compactHomIsoLeviHom
   - artifact: proof-classicalfpp-compactoppositecoinvariantdual
@@ -49,7 +49,7 @@ source:
     locator: ClassicalFPP.ProperThetaStableParabolic.radical_det_mul_compactOpposite_det
   - artifact: proof-classicalfpp-compactbottomlayerhermitiancoefficient
     locator: ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerNormalizedCoefficient_isometry
-  - artifact: proof-classicalfpp-compactbottomlayerhermitiancoefficient
+  - artifact: proof-classicalfpp-compactcoefficientinvariance
     locator: ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerCoefficientTargetForm_atPoint
   - artifact: proof-classicalfpp-compactoppositedeterminanthermitian
     locator: ClassicalFPP.ProperThetaStableParabolic.compactOpposite_det_conjugate_mul
@@ -71,8 +71,8 @@ source:
     locator: ClassicalFPP.PairHecke.bernsteinDerivedHermitianDualIsoCohomology_evaluation
   - artifact: proof-classicalfpp-derivedhermitianevaluation
     locator: ClassicalFPP.PairHecke.derivedHermitianComparison_compactGenerator_eventually
-  - artifact: proof-classicalfpp-externalbottomlayeridentity
-    locator: ClassicalFPP.fullParabolicBottomLayerStatement
+  - artifact: proof-algebraicfpp-hcbottomlayer
+    locator: ClassicalFPP.ABPTV.fullParabolic_bottomLayer
   - artifact: proof-classicalfpp-derivedhermitianformevaluation
     locator: ClassicalFPP.PairHecke.exists_bernsteinDerivedFormMap_compactGenerator_evaluation
   - artifact: proof-classicalfpp-compactfinitetypecuts
@@ -104,31 +104,31 @@ source:
   - artifact: proof-classicalfpp-bernsteinzuckermanmiddlecocycles
     locator: ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_counit_ext
   - artifact: proof-classicalfpp-hermitiantransposecochains
-    locator: ClassicalFPP.GKModule.hermitianTransposeCochainIso_naturality
+    locator: ClassicalFPP.Representations.hermitianTransposeCochainIso_naturality
   - artifact: proof-classicalfpp-hermitianexttranspose
-    locator: ClassicalFPP.GKModule.hermitianExtTransposeEquiv_mk₀
+    locator: ClassicalFPP.Representations.hermitianExtTransposeEquiv_mk₀
   - artifact: proof-classicalfpp-hermitianextnaturality
-    locator: ClassicalFPP.GKModule.hermitianExtTransposeEquiv_naturality_left
+    locator: ClassicalFPP.Representations.hermitianExtTransposeEquiv_naturality_left
   - artifact: proof-classicalfpp-hermitianextresolutionindependence
-    locator: ClassicalFPP.GKModule.hermitianExtTransposeEquiv_resolution
+    locator: ClassicalFPP.Representations.hermitianExtTransposeEquiv_resolution
   - artifact: proof-classicalfpp-hermitianextcomplexcocycles
-    locator: ClassicalFPP.GKModule.exists_hermitianExtTranspose_complex_cocycle
+    locator: ClassicalFPP.Representations.exists_hermitianExtTranspose_complex_cocycle
   - artifact: proof-classicalfpp-bernsteinzuckermanhermitiancocycles
     locator: ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_hermitian_cocycles
   - artifact: proof-classicalfpp-derivedhermitiantransposeevaluation
     locator: ClassicalFPP.PairHecke.exists_bernsteinDerivedFormMap_compactType_transpose
   - artifact: proof-classicalfpp-hermitianextscalars
-    locator: ClassicalFPP.GKModule.hermitianExtTransposeEquiv_smul
+    locator: ClassicalFPP.Representations.hermitianExtTransposeEquiv_smul
   - artifact: proof-classicalfpp-derivedhermitianextreciprocity
     locator: ClassicalFPP.PairHecke.derivedHermitianExtEvaluation_formMap
   - artifact: proof-classicalfpp-bernsteinzuckermanhermitiancocycles
     locator: ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_determinant_ext_pairing
   - artifact: proof-classicalfpp-pairhermitiantensortranspose
-    locator: ClassicalFPP.GKModule.tensorHermitianTranspose_evaluation
+    locator: ClassicalFPP.Representations.tensorHermitianTranspose_evaluation
   - artifact: proof-classicalfpp-pairhermitiantensorequiv
-    locator: ClassicalFPP.GKModule.tensorHermitianTransposeAddEquiv
+    locator: ClassicalFPP.Representations.tensorHermitianTransposeAddEquiv
   - artifact: proof-classicalfpp-hermitiantensorcochains
-    locator: ClassicalFPP.GKModule.tensorHermitianCochainIso_evaluation
+    locator: ClassicalFPP.Representations.tensorHermitianCochainIso_evaluation
   - artifact: proof-classicalfpp-conjugateexteriornaturality
     locator: ClassicalFPP.conjugateExteriorMap_involutive
   - artifact: proof-classicalfpp-relativepairconjugation
@@ -146,7 +146,7 @@ source:
   - artifact: proof-classicalfpp-relativehermitianextzero
     locator: ClassicalFPP.LieCochain.hermitianExtTransposeEquiv_relative_zero
   - artifact: proof-classicalfpp-hermitiantensorcoefficientnaturality
-    locator: ClassicalFPP.GKModule.tensorHermitianTranspose_precompose_factor
+    locator: ClassicalFPP.Representations.tensorHermitianTranspose_precompose_factor
   - artifact: proof-classicalfpp-relativehermitiancoefficientnaturality
     locator: ClassicalFPP.LieCochain.relativeTensorHermitianCochainIso_naturality_right
   - artifact: proof-classicalfpp-projectivehomcochainexact
@@ -172,7 +172,7 @@ source:
   - artifact: proof-classicalfpp-projectivehomologyconnecting
     locator: ClassicalFPP.projectiveHomologyIsoExt_connecting
   - artifact: proof-classicalfpp-hermitiannativeextconnecting
-    locator: ClassicalFPP.GKModule.hermitianProjectiveHomologyIsoExt_connecting
+    locator: ClassicalFPP.Representations.hermitianProjectiveHomologyIsoExt_connecting
   - artifact: proof-classicalfpp-homcocyclecomposition
     locator: ClassicalFPP.equivHomShift_mk₀
   - artifact: proof-classicalfpp-linearyonedahomology
@@ -192,15 +192,15 @@ source:
   - artifact: proof-classicalfpp-injectivehomologyconnecting
     locator: ClassicalFPP.injectiveHomologyIsoExt_connecting
   - artifact: proof-classicalfpp-hermitiannativeextconnecting
-    locator: ClassicalFPP.GKModule.hermitianInjectiveHomologyIsoExt_connecting
+    locator: ClassicalFPP.Representations.hermitianInjectiveHomologyIsoExt_connecting
   - artifact: proof-classicalfpp-hermitiancochaincoefficientnaturality
-    locator: ClassicalFPP.GKModule.hermitianExtTransposeEquiv_resolution_apply
+    locator: ClassicalFPP.Representations.hermitianExtTransposeEquiv_resolution_apply
   - artifact: proof-classicalfpp-hermitiancochainconnecting
-    locator: ClassicalFPP.GKModule.hermitianTransposeConnecting_naturality
+    locator: ClassicalFPP.Representations.hermitianTransposeConnecting_naturality
   - artifact: proof-classicalfpp-hermitianextconnecting
-    locator: ClassicalFPP.GKModule.hermitianExtTransposeEquiv_extClass_comp
+    locator: ClassicalFPP.Representations.hermitianExtTransposeEquiv_extClass_comp
   - artifact: proof-classicalfpp-pairtensorcoefficientfunctor
-    locator: ClassicalFPP.GKModule.tensorCoefficientComplexFunctor_map_shortExact
+    locator: ClassicalFPP.Representations.tensorCoefficientComplexFunctor_map_shortExact
   - artifact: proof-classicalfpp-relativepairresolutionexact
     locator: ClassicalFPP.LieCochain.relativePairArbitraryResolutionShortComplex_shortExact
   - artifact: proof-classicalfpp-extendshortexact
@@ -220,7 +220,7 @@ source:
   - artifact: proof-classicalfpp-relativehermitianinvolution
     locator: ClassicalFPP.LieCochain.relativeTensorHermitianCochainIso_homology_swap
   - artifact: proof-classicalfpp-hermitianconnectingsurjective
-    locator: ClassicalFPP.GKModule.hermitianProjectiveConnecting_surjective
+    locator: ClassicalFPP.Representations.hermitianProjectiveConnecting_surjective
   - artifact: proof-classicalfpp-hermitiancohomologysign
     locator: ClassicalFPP.hermitianCohomologySign_succ_mul
   - artifact: proof-classicalfpp-relativehermitianextcomparison
@@ -238,9 +238,9 @@ source:
   - artifact: proof-classicalfpp-bernsteinzuckermanhermitiancocycles
     locator: ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_relative_ext_pairing
   - artifact: proof-classicalfpp-zuckermaninversecocycles
-    locator: ClassicalFPP.GKModule.exists_zuckermanDerivedHomIso_inverse_cocycle
+    locator: ClassicalFPP.Representations.exists_zuckermanDerivedHomIso_inverse_cocycle
   - artifact: proof-classicalfpp-hermitianextinversecocycles
-    locator: ClassicalFPP.GKModule.exists_hermitianExtTranspose_inverse_complex_cocycle
+    locator: ClassicalFPP.Representations.exists_hermitianExtTranspose_inverse_complex_cocycle
   - artifact: proof-classicalfpp-derivedhermitianextcycleevaluation
     locator: ClassicalFPP.PairHecke.derivedHermitianExtEvaluation_extMk_eventually
 lean:
@@ -319,6 +319,7 @@ lean:
   - ClassicalFPP.BernsteinCompactStandardCycles
   - ClassicalFPP.CompactBottomLayerExtPairing
   - ClassicalFPP.CompactBottomLayerCocyclePairing
+  - ClassicalFPP.CompactBottomLayerContraction
   - ClassicalFPP.CompactBottomLayerCoefficientPairing
   - ClassicalFPP.CompactBottomLayerAveraging
   - ClassicalFPP.CompactLeviUntwistedContraction
@@ -392,7 +393,7 @@ lean:
   - ClassicalFPP.PairHermitianFunctorEvaluation
   - ClassicalFPP.PairHermitianHomologyEvaluation
   - ClassicalFPP.DerivedHermitianEvaluation
-  - ClassicalFPP.ExternalBottomLayerIdentity
+  - AlgebraicFPP.HCBottomLayer
   - ClassicalFPP.DerivedHermitianFormEvaluation
   - ClassicalFPP.CompactFiniteTypeCuts
   - ClassicalFPP.DerivedHermitianCompactTypeEvaluation
@@ -473,6 +474,11 @@ lean:
   - ClassicalFPP.HermitianExtInverseCocycles
   - ClassicalFPP.DerivedHermitianExtCycleEvaluation
   - SharedGK.MatrixCoefficientMap
+  - ClassicalFPP.CartanHermitianCore
+  - ClassicalFPP.CartanRootSums
+  - ClassicalFPP.CompactCoefficientInvariance
+  - ClassicalFPP.NoncompactRadicalRepresentation
+  - ClassicalFPP.ParabolicRationalNormalization
   declarations:
   - ClassicalFPP.BottomLayerCartan.compactPair_exists_determinantUntwistedLeviType
   - ClassicalFPP.BottomLayerCartan.exists_leviCompactType_of_simple_highest
@@ -675,7 +681,7 @@ lean:
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerIncomingAdjoint_tmul
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerIncomingAdjoint
   - ClassicalFPP.RationalComodule.trace_comp_rightDualCoinvariantHomEquiv_mkQ
-  - ClassicalFPP.GKModule.InvariantHermitianForm.compactInvariant_restrictCompact
+  - ClassicalFPP.Representations.InvariantHermitianForm.compactInvariant_restrictCompact
   - ClassicalFPP.RationalComodule.hermitianAdjoint_colinear
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerIncomingLinearCoefficient_tmul
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerIncomingLinearCoefficient
@@ -683,14 +689,14 @@ lean:
   - ClassicalFPP.ProperThetaStableParabolic.normalizedBottomLayerIncomingPairing_contraction
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerAveragedCoefficientHom_evaluation
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerAveragedCoefficientHom
-  - ClassicalFPP.GKModule.compactHermitianAverage_evaluation
-  - ClassicalFPP.GKModule.finiteInvariantHermitianDualIso_inv_evaluation
-  - ClassicalFPP.GKModule.finiteInvariantHermitianDualIso
-  - ClassicalFPP.GKModule.restrictedHermitianDual_finrank
+  - ClassicalFPP.Representations.compactHermitianAverage_evaluation
+  - ClassicalFPP.Representations.finiteInvariantHermitianDualIso_inv_evaluation
+  - ClassicalFPP.Representations.finiteInvariantHermitianDualIso
+  - ClassicalFPP.Representations.restrictedHermitianDual_finrank
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerExtCocycle_exterior_evaluation
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerIncomingCoefficient_ιMulti
-  - ClassicalFPP.GKModule.compactCoinvariantHomEquiv_self_mkQ
-  - ClassicalFPP.GKModule.finite_endomorphism_scalar
+  - ClassicalFPP.Representations.compactCoinvariantHomEquiv_self_mkQ
+  - ClassicalFPP.Representations.finite_endomorphism_scalar
   - ClassicalFPP.ProperThetaStableParabolic.exists_normalizedBottomLayerIncomingPairing
   - ClassicalFPP.ProperThetaStableParabolic.normalizedBottomLayerIncomingPairing
   - ClassicalFPP.ProperThetaStableParabolic.HasNormalizedBottomLayerIncomingPairing
@@ -705,13 +711,13 @@ lean:
   - ClassicalFPP.PairHecke.inverseHermitianExtCocycleTest
   - ClassicalFPP.PairHecke.bernsteinFiniteHomEquiv_hermitianMate_evaluation
   - ClassicalFPP.PairHecke.bernsteinFiniteHomEquiv_hermitianTranspose_evaluation
-  - ClassicalFPP.GKModule.restrictedHermitianDual_finiteDimensional
+  - ClassicalFPP.Representations.restrictedHermitianDual_finiteDimensional
   - ClassicalFPP.PairHecke.bernsteinCompactIncoming_postcomp_finite_average
   - ClassicalFPP.PairHecke.bernsteinCompactIncoming_postcomp_finite_mkQ
   - ClassicalFPP.PairHecke.bernsteinCompactIncoming_finiteCounit_mkQ
   - ClassicalFPP.PairHecke.bernsteinTensorCoinvariantIso_finiteCounit_mkQ
   - ClassicalFPP.PairHecke.bernsteinTensorCoinvariantIso_finiteCounit
-  - ClassicalFPP.GKModule.tensorCoinvariantAdjunction_restrict_mkQ
+  - ClassicalFPP.Representations.tensorCoinvariantAdjunction_restrict_mkQ
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerStandardCycleLift_sum
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerStandardCycleLift_lifts
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerStandardCycleLift_i
@@ -750,6 +756,7 @@ lean:
   - ClassicalFPP.ProperThetaStableParabolic.compactOppositeNilradicalQuotientHom
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerCoefficientDualityCyclesMap_sum
   - ClassicalFPP.ProperThetaStableParabolic.compactBottomLayerCoefficientNilradicalChainMap_tmul
+  - ClassicalFPP.ProperThetaStableParabolic.compactContraction_of_tensors
   - ClassicalFPP.ProperThetaStableParabolic.compactLeviUntwistedDualityCyclesMap_nilradical_sum
   - ClassicalFPP.ProperThetaStableParabolic.compactLeviOppositeContraction_relative_coefficient
   - ClassicalFPP.ProperThetaStableParabolic.compactLeviOppositeContraction_relative_apply
@@ -842,8 +849,8 @@ lean:
   - ClassicalFPP.PairHecke.derivedHermitianExtEvaluation_projective_cycle_eventually
   - ClassicalFPP.PairHecke.derivedHermitianExtEvaluation_zsmul_unit
   - ClassicalFPP.PairHecke.exists_derivedHermitianExtHomEquiv_inverse_cocycle
-  - ClassicalFPP.GKModule.exists_hermitianExtTranspose_inverse_complex_cocycle
-  - ClassicalFPP.GKModule.exists_zuckermanDerivedHomIso_inverse_cocycle
+  - ClassicalFPP.Representations.exists_hermitianExtTranspose_inverse_complex_cocycle
+  - ClassicalFPP.Representations.exists_zuckermanDerivedHomIso_inverse_cocycle
   - ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_relative_ext_pairing
   - ClassicalFPP.LieCochain.exists_hermitianExtTranspose_relative_complex_cocycle
   - ClassicalFPP.LieCochain.hermitianExtTransposeEquiv_relative_complex_cycle
@@ -858,7 +865,7 @@ lean:
   - ClassicalFPP.LieCochain.hermitianExtTransposeEquiv_relative_connecting_step
   - ClassicalFPP.hermitianCohomologySign_succ_mul
   - ClassicalFPP.hermitianCohomologySign
-  - ClassicalFPP.GKModule.hermitianProjectiveConnecting_surjective
+  - ClassicalFPP.Representations.hermitianProjectiveConnecting_surjective
   - ClassicalFPP.LieCochain.relativeTensorHermitianCochainIso_homology_swap
   - ClassicalFPP.LieCochain.relativeTensorHermitianCochainIso_swap
   - ClassicalFPP.LieCochain.relativeTensorHermitianCochainIso_swap_apply
@@ -874,20 +881,20 @@ lean:
   - ClassicalFPP.extendFunctor_map_shortExact
   - ClassicalFPP.LieCochain.relativePairArbitraryResolutionShortComplex_shortExact
   - ClassicalFPP.LieCochain.relativePairArbitraryResolutionShortComplex
-  - ClassicalFPP.GKModule.tensorCoefficientComplexFunctor_map_shortExact
-  - ClassicalFPP.GKModule.tensorCoefficientComplexFunctor_additive
-  - ClassicalFPP.GKModule.tensorCoefficientComplexFunctor
-  - ClassicalFPP.GKModule.tensorLeft_preservesHomology
-  - ClassicalFPP.GKModule.tensorLeftRightIso
-  - ClassicalFPP.GKModule.tensorLeft_additive
-  - ClassicalFPP.GKModule.tensorLeft
-  - ClassicalFPP.GKModule.hermitianExtTransposeEquiv_extClass_comp
-  - ClassicalFPP.GKModule.hermitianTransposeConnecting_naturality
-  - ClassicalFPP.GKModule.hermitianTransposeCoefficientSequenceIso
-  - ClassicalFPP.GKModule.hermitianExtTransposeEquiv_resolution_apply
-  - ClassicalFPP.GKModule.hermitianResolutionTransposeCochainIso_naturality
-  - ClassicalFPP.GKModule.hermitianResolutionTransposeCochainIso
-  - ClassicalFPP.GKModule.hermitianInjectiveHomologyIsoExt_connecting
+  - ClassicalFPP.Representations.tensorCoefficientComplexFunctor_map_shortExact
+  - ClassicalFPP.Representations.tensorCoefficientComplexFunctor_additive
+  - ClassicalFPP.Representations.tensorCoefficientComplexFunctor
+  - ClassicalFPP.Representations.tensorLeft_preservesHomology
+  - ClassicalFPP.Representations.tensorLeftRightIso
+  - ClassicalFPP.Representations.tensorLeft_additive
+  - ClassicalFPP.Representations.tensorLeft
+  - ClassicalFPP.Representations.hermitianExtTransposeEquiv_extClass_comp
+  - ClassicalFPP.Representations.hermitianTransposeConnecting_naturality
+  - ClassicalFPP.Representations.hermitianTransposeCoefficientSequenceIso
+  - ClassicalFPP.Representations.hermitianExtTransposeEquiv_resolution_apply
+  - ClassicalFPP.Representations.hermitianResolutionTransposeCochainIso_naturality
+  - ClassicalFPP.Representations.hermitianResolutionTransposeCochainIso
+  - ClassicalFPP.Representations.hermitianInjectiveHomologyIsoExt_connecting
   - ClassicalFPP.injectiveHomologyIsoExt_connecting
   - ClassicalFPP.injectiveHomCochainFunctor_map_shortExact
   - ClassicalFPP.injectiveHomCochainFunctor_additive
@@ -902,8 +909,8 @@ lean:
   - ClassicalFPP.cohomologyClass_eq_of_boundary
   - ClassicalFPP.injectiveLinearYoneda_preservesHomology
   - ClassicalFPP.equivHomShift_mk₀
-  - ClassicalFPP.GKModule.hermitianProjectiveHomologyIsoExt_connecting
-  - ClassicalFPP.GKModule.restrictedHermitianDual_shortExact
+  - ClassicalFPP.Representations.hermitianProjectiveHomologyIsoExt_connecting
+  - ClassicalFPP.Representations.restrictedHermitianDual_shortExact
   - ClassicalFPP.projectiveHomologyIsoExt_connecting
   - ClassicalFPP.projectiveHomologyIsoExt_apply_cycle
   - ClassicalFPP.projectiveExtMk_zero_augmented
@@ -936,8 +943,8 @@ lean:
   - ClassicalFPP.LieCochain.relativeTensorHermitianCochainIso_naturality_right
   - ClassicalFPP.LieCochain.relativeTensorHermitianCochainIso_naturality_left
   - ClassicalFPP.LieCochain.relativeTensorHermitianCochainIso_hom_apply
-  - ClassicalFPP.GKModule.tensorHermitianTranspose_precompose_factor
-  - ClassicalFPP.GKModule.tensorHermitianTranspose_postcompose
+  - ClassicalFPP.Representations.tensorHermitianTranspose_precompose_factor
+  - ClassicalFPP.Representations.tensorHermitianTranspose_postcompose
   - ClassicalFPP.LieCochain.hermitianExtTransposeEquiv_relative_zero
   - ClassicalFPP.LieCochain.relativeTensorHermitianCochainIso_augmentation
   - ClassicalFPP.LieCochain.relativePairProjectiveResolutionArbitrary_π_generator_zero
@@ -964,17 +971,17 @@ lean:
   - ClassicalFPP.LieCochain.fullSubpair_conjugation_mem
   - ClassicalFPP.conjugateExteriorMap_involutive
   - ClassicalFPP.conjugateExteriorMap_natural
-  - ClassicalFPP.GKModule.tensorHermitianCochainIso_evaluation
-  - ClassicalFPP.GKModule.tensorHermitianCochainIso
-  - ClassicalFPP.GKModule.tensorHermitianTransposeAddEquiv
-  - ClassicalFPP.GKModule.tensorHermitianTranspose_precompose
-  - ClassicalFPP.GKModule.tensorHermitianTranspose_smul
-  - ClassicalFPP.GKModule.tensorHermitianTranspose_add
-  - ClassicalFPP.GKModule.conjugatePairDoubleIso_hom_apply
-  - ClassicalFPP.GKModule.conjugatePairDoubleIso
-  - ClassicalFPP.GKModule.conjugateFunctor_additive
-  - ClassicalFPP.GKModule.tensorHermitianTranspose_evaluation
-  - ClassicalFPP.GKModule.tensorHermitianTranspose
+  - ClassicalFPP.Representations.tensorHermitianCochainIso_evaluation
+  - ClassicalFPP.Representations.tensorHermitianCochainIso
+  - ClassicalFPP.Representations.tensorHermitianTransposeAddEquiv
+  - ClassicalFPP.Representations.tensorHermitianTranspose_precompose
+  - ClassicalFPP.Representations.tensorHermitianTranspose_smul
+  - ClassicalFPP.Representations.tensorHermitianTranspose_add
+  - ClassicalFPP.Representations.conjugatePairDoubleIso_hom_apply
+  - ClassicalFPP.Representations.conjugatePairDoubleIso
+  - ClassicalFPP.Representations.conjugateFunctor_additive
+  - ClassicalFPP.Representations.tensorHermitianTranspose_evaluation
+  - ClassicalFPP.Representations.tensorHermitianTranspose
   - ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_determinant_ext_pairing
   - ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_induced_pairing
   - ClassicalFPP.PairHecke.derivedHermitianExtEvaluation_formMap
@@ -982,26 +989,26 @@ lean:
   - ClassicalFPP.PairHecke.derivedHermitianExtEvaluation
   - ClassicalFPP.PairHecke.derivedHermitianExtHomEquiv_apply
   - ClassicalFPP.PairHecke.derivedHermitianExtHomEquiv
-  - ClassicalFPP.GKModule.hermitianExtTransposeEquiv_smul
+  - ClassicalFPP.Representations.hermitianExtTransposeEquiv_smul
   - ClassicalFPP.PairHecke.exists_bernsteinDerivedFormMap_compactType_transpose
   - ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_hermitian_cocycles
-  - ClassicalFPP.GKModule.exists_hermitianExtTranspose_complex_cocycle
-  - ClassicalFPP.GKModule.hermitianExtTransposeEquiv_resolution
-  - ClassicalFPP.GKModule.hermitianExtTransposeEquiv_naturality_left
-  - ClassicalFPP.GKModule.restrictedHermitianDual_resolutionHom
-  - ClassicalFPP.GKModule.hermitianExtTransposeEquiv_mk₀
-  - ClassicalFPP.GKModule.hermitianExtTransposeEquiv_extMk_succ
-  - ClassicalFPP.GKModule.hermitianTranspose_injective_closed
-  - ClassicalFPP.GKModule.exists_hermitianExtTranspose_cocycle
-  - ClassicalFPP.GKModule.hermitianExtTransposeEquiv_apply
-  - ClassicalFPP.GKModule.hermitianExtTransposeEquiv
-  - ClassicalFPP.GKModule.hermitianTransposeCochainIso_naturality
-  - ClassicalFPP.GKModule.hermitianTransposeCochainIso_evaluation
-  - ClassicalFPP.GKModule.hermitianTransposeCochainIso
-  - ClassicalFPP.GKModule.restrictedHermitianTranspose_postcompose
-  - ClassicalFPP.GKModule.restrictedHermitianTransposeAddEquiv
-  - ClassicalFPP.GKModule.restrictedHermitianTranspose_smul
-  - ClassicalFPP.GKModule.restrictedHermitianTranspose_add
+  - ClassicalFPP.Representations.exists_hermitianExtTranspose_complex_cocycle
+  - ClassicalFPP.Representations.hermitianExtTransposeEquiv_resolution
+  - ClassicalFPP.Representations.hermitianExtTransposeEquiv_naturality_left
+  - ClassicalFPP.Representations.restrictedHermitianDual_resolutionHom
+  - ClassicalFPP.Representations.hermitianExtTransposeEquiv_mk₀
+  - ClassicalFPP.Representations.hermitianExtTransposeEquiv_extMk_succ
+  - ClassicalFPP.Representations.hermitianTranspose_injective_closed
+  - ClassicalFPP.Representations.exists_hermitianExtTranspose_cocycle
+  - ClassicalFPP.Representations.hermitianExtTransposeEquiv_apply
+  - ClassicalFPP.Representations.hermitianExtTransposeEquiv
+  - ClassicalFPP.Representations.hermitianTransposeCochainIso_naturality
+  - ClassicalFPP.Representations.hermitianTransposeCochainIso_evaluation
+  - ClassicalFPP.Representations.hermitianTransposeCochainIso
+  - ClassicalFPP.Representations.restrictedHermitianTranspose_postcompose
+  - ClassicalFPP.Representations.restrictedHermitianTransposeAddEquiv
+  - ClassicalFPP.Representations.restrictedHermitianTranspose_smul
+  - ClassicalFPP.Representations.restrictedHermitianTranspose_add
   - ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_counit_ext
   - ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_projective_cycle
   - ClassicalFPP.ProperThetaStableParabolic.exists_bernsteinZuckermanMiddle_projective_cycle_of_relative_cycle
@@ -1041,15 +1048,15 @@ lean:
   - ClassicalFPP.CompactHecke.inverseCut_eventually_id_on_finiteType
   - ClassicalFPP.PairHecke.exists_bernsteinDerivedFormMap_compactGenerator_evaluation
   - ClassicalFPP.PairHecke.exists_bernsteinDerivedFormMap_cocycle
-  - ClassicalFPP.fullParabolicBottomLayerStatement
+  - ClassicalFPP.ABPTV.fullParabolic_bottomLayer
   - ClassicalFPP.PairHecke.derivedHermitianComparison_compactGenerator_eventually
   - ClassicalFPP.PairHecke.derivedHermitianComparison_compactGenerator_evaluation
   - ClassicalFPP.PairHecke.derivedHermitianComparisonNatIso_evaluation
   - ClassicalFPP.PairHecke.bernsteinDerivedHermitianDualIsoCohomology_evaluation
-  - ClassicalFPP.GKModule.restrictedHermitianDual_homologyIso_evaluation
-  - ClassicalFPP.GKModule.restrictedHermitianDual_homologyIso_inv_evaluation
-  - ClassicalFPP.GKModule.restrictedHermitianFunctorEvaluation_naturality
-  - ClassicalFPP.GKModule.restrictedHermitianFunctorEvaluation
+  - ClassicalFPP.Representations.restrictedHermitianDual_homologyIso_evaluation
+  - ClassicalFPP.Representations.restrictedHermitianDual_homologyIso_inv_evaluation
+  - ClassicalFPP.Representations.restrictedHermitianFunctorEvaluation_naturality
+  - ClassicalFPP.Representations.restrictedHermitianFunctorEvaluation
   - ClassicalFPP.HomologyComparison.dual_homology_cycles
   - ClassicalFPP.LieCochain.compactRelativeHomologyIsoCohomology_apply_cycle
   - ClassicalFPP.complementaryHomologyIso_apply_cycle
@@ -1224,10 +1231,10 @@ lean:
   - ClassicalFPP.ProperThetaStableParabolic.compactOppositeNilradicalCoinvariantCoaction
   - ClassicalFPP.ProperThetaStableParabolic.CompactOppositeNilradicalCoinvariants
   - ClassicalFPP.ProperThetaStableParabolic.compactOppositeNilradicalIncl_colinear
-  - ClassicalFPP.GKModule.finiteDualSubalgebraInvariantsHom_toLinearMap
-  - ClassicalFPP.GKModule.finiteDualSubalgebraInvariantsHom
-  - ClassicalFPP.GKModule.finiteDualSubalgebraInvariantComodule
-  - ClassicalFPP.GKModule.subalgebraCoinvariantComodule
+  - ClassicalFPP.Representations.finiteDualSubalgebraInvariantsHom_toLinearMap
+  - ClassicalFPP.Representations.finiteDualSubalgebraInvariantsHom
+  - ClassicalFPP.Representations.finiteDualSubalgebraInvariantComodule
+  - ClassicalFPP.Representations.subalgebraCoinvariantComodule
   - ClassicalFPP.RationalComodule.rightDualCoinvariantHomEquiv_mkQ
   - ClassicalFPP.RationalComodule.rightDualCoinvariantHomEquiv
   - ClassicalFPP.LieCochain.actionInvariantEquivHom_toLinearMap
@@ -1247,7 +1254,7 @@ lean:
   - ClassicalFPP.LieCochain.actionCoinvariantComodule
   - ClassicalFPP.LieCochain.rationalActionCoinvariantSubcomodule
   - ClassicalFPP.LieCochain.actionCoinvariantRelations_atPoint_mem
-  - ClassicalFPP.GKModule.finiteDualSubalgebraInvariantsEquiv
+  - ClassicalFPP.Representations.finiteDualSubalgebraInvariantsEquiv
   - ClassicalFPP.LieCochain.dualActionCoinvariantsEquiv_apply
   - ClassicalFPP.LieCochain.dualActionCoinvariantsEquiv
   - ClassicalFPP.LieCochain.dualActionInvariant_eq_annihilator
@@ -2639,7 +2646,7 @@ This identifies the actual coefficient representatives and their inducing-genera
 
 **Proof.** Evaluate the established quotient decomposition at the positive summand. The proved underlying formula for opposite-to-positive conjugation identifies its ambient vector with actual real conjugation. Apply the quotient map and evaluate pointwise on a tuple of nilradical vectors. $\square$
 
-**Theorem (actual untwisted contraction).** The two established nilradical inclusions followed by the compact Levi quotient map equal the opposite summand of the established compact quotient decomposition. The same identity holds on all exterior powers and exterior chains, retaining the coefficient vector.
+**Theorem (untwisted contraction).** The two established nilradical inclusions followed by the compact Levi quotient map equal the opposite summand of the established compact quotient decomposition. The same identity holds on all exterior powers and exterior chains, retaining the coefficient vector.
 
 For every algebraic coefficient module and every scalar coordinate on the dual determinant line, inverse determinant untwisting inserts precisely the inverse image of one under that coordinate. The existing untwisted complementary term, on any absolute representative, is contraction after this inverse untwisting, passage to the actual relative quotient, and normalized algebraic averaging. The same formula computes the existing complementary cocycle of any prescribed cycle. For a finite sum of nilradical representatives, only the total sum is required to be a cycle.
 
@@ -2647,7 +2654,13 @@ Apply the actual bottom-layer nilradical chain map followed by the prescribed co
 
 With the corrected opposite-first determinant coordinate, contraction in the actual relative dimension gives the original normalized Levi coefficient pairing, including indefinite forms and degree zero.
 
-**Proof.** Evaluate the compact quotient decomposition at its opposite summand and apply exterior functoriality. Apply the inverse of the existing determinant untwisting to its proved scalar-evaluation formula. The existing relative coefficient-map representative formula and compact duality projection formula give the averaged contraction. The established cycle-map inclusion identity gives the assertion on cycles, and linearity gives the finite-sum formula. Transport determinant contraction along the established equality of the actual relative dimension with twice the middle degree, and apply the corrected opposite-first volume pairing. $\square$
+**Proof.** Evaluate the compact quotient decomposition at its opposite summand and apply exterior functoriality. Apply the inverse of the existing determinant untwisting to its proved scalar-evaluation formula. The existing relative coefficient-map representative formula and compact duality projection formula give the averaged contraction. For the assertion on finite representatives, let $f\colon C_\bullet\to C'_\bullet$ be the chain map in question. Denote the inclusions of the spaces of cycles in degree $s$ by $\iota_s$ and $\iota'_s$, respectively, and the restriction of $f_s$ to cycles by $Z_s(f)$. If $\xi\in Z_s(C_\bullet)$ and $\iota_s(\xi)=\sum_{i\in I}x_i$ for a finite family of chains $x_i\in C_s$, then
+$$
+\iota'_s\bigl(Z_s(f)(\xi)\bigr)
+=f_s\bigl(\iota_s(\xi)\bigr)
+=\sum_{i\in I} f_s(x_i).
+$$
+The first equality follows from the definition of $Z_s(f)$ and the second from linearity. The formula for the image of each tensor thus determines the representative to which the averaged contraction applies. Only $\sum_{i\in I}x_i$ is required to be closed. Transport determinant contraction along the established equality of the actual relative dimension with twice the middle degree, and apply the corrected opposite-first volume pairing. $\square$
 
 The averaging in the proved formulas has not been removed.
 

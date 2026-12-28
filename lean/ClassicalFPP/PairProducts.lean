@@ -10,14 +10,14 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
 
 variable {A g : Type*} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} (X Y : GKModule.{u} P)
+  {P : GKCoordinates A g} [R : P.Presentation] (X Y : Representations.{u} P)
 
 private def productAction : g →ₗ⁅ℂ⁆ Module.End ℂ (X.V × Y.V) where
   toFun a := (X.action a).prodMap (Y.action a)
@@ -42,12 +42,10 @@ local notation "ι₁" => RationalComodule.productFst X.coaction Y.coaction
 local notation "ι₂" => RationalComodule.productSnd X.coaction Y.coaction
 
 /-- The direct product of two representations of the same pair. -/
-def productPair : GKModule.{u} P where
-  V := ModuleCat.of ℂ (X.V × Y.V)
-  action := productAction X Y
-  coaction := ρprod
-  compatible := by
-    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+def productPair : Representations.{u} P :=
+  Representations.ofCoefficients (ModuleCat.of ℂ (X.V × Y.V)) (productAction X Y)
+    (ρprod) <| by
+    refine (GKCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
     · let _ := X.coaction
       let _ := Y.coaction
       let _ := ρprod
@@ -80,67 +78,36 @@ def productPair : GKModule.{u} P where
       rw [hf, hh]
       rfl
 
+theorem productPair_coaction : (productPair X Y).coaction = ρprod :=
+  R.action_injective (action_coaction (productPair X Y))
+
 abbrev productFst : productPair X Y ⟶ X := by
   let _ := X.coaction
   let _ := ρprod
-  exact ofMap (ι₁).toLinearMap ⟨fun _ _ ↦ rfl, (ι₁).map_coact.symm⟩
+  refine ofMap (ι₁).toLinearMap ⟨fun _ _ ↦ rfl, ?_⟩
+  unfold coact
+  rw [productPair_coaction]
+  exact (ι₁).map_coact.symm
 
 abbrev productSnd : productPair X Y ⟶ Y := by
   let _ := Y.coaction
   let _ := ρprod
-  exact ofMap (ι₂).toLinearMap ⟨fun _ _ ↦ rfl, (ι₂).map_coact.symm⟩
+  refine ofMap (ι₂).toLinearMap ⟨fun _ _ ↦ rfl, ?_⟩
+  unfold coact
+  rw [productPair_coaction]
+  exact (ι₂).map_coact.symm
 
-def productLift {W : GKModule.{u} P} (f : W ⟶ X) (h : W ⟶ Y) : W ⟶ productPair X Y := by
+def productLift {W : Representations.{u} P} (f : W ⟶ X) (h : W ⟶ Y) : W ⟶ productPair X Y := by
   let _ := W.coaction
   let _ := X.coaction
   let _ := Y.coaction
   let _ := ρprod
   let F := RationalComodule.productLift X.coaction Y.coaction
     (toComoduleHom (morphism_intertwines f)) (toComoduleHom (morphism_intertwines h))
-  refine ofMap F.toLinearMap ⟨fun a v ↦ ?_, F.map_coact.symm⟩
-  exact Prod.ext ((morphism_intertwines f).1 a v) ((morphism_intertwines h).1 a v)
+  refine ofMap F.toLinearMap ⟨fun a v ↦ ?_, ?_⟩
+  · exact Prod.ext ((morphism_intertwines f).1 a v) ((morphism_intertwines h).1 a v)
+  · unfold coact
+    rw [productPair_coaction]
+    exact F.map_coact.symm
 
-private def productPair_isLimit :
-    IsLimit (BinaryFan.mk (productFst X Y) (productSnd X Y)) :=
-  BinaryFan.isLimitMk (fun s ↦ productLift X Y s.fst s.snd)
-    (fun _ ↦ hom_ext rfl) (fun _ ↦ hom_ext rfl) fun s m hf hh ↦ by
-      apply hom_ext
-      apply LinearMap.ext
-      intro v
-      exact Prod.ext (LinearMap.congr_fun (congrArg linearMap hf) v)
-        (LinearMap.congr_fun (congrArg linearMap hh) v)
-
-instance : HasBinaryProducts (GKModule.{u} P) :=
-  letI : ∀ {X Y : GKModule.{u} P}, HasLimit (pair X Y) :=
-    fun {X Y} ↦ ⟨⟨_, productPair_isLimit X Y⟩⟩
-  hasBinaryProducts_of_hasLimit_pair (GKModule.{u} P)
-
-private def zeroPair : GKModule.{u} P where
-  V := ModuleCat.of ℂ PUnit.{u + 1}
-  action := 0
-  coaction := TauCeti.Comodule.trivial (R := ℂ) (C := A) (M := PUnit.{u + 1})
-  compatible := by
-    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
-    · intro D
-      apply LinearMap.ext
-      intro v
-      exact Subsingleton.elim _ _
-    · let _ := P.adjoint
-      let _ := TauCeti.Comodule.trivial (R := ℂ) (C := A) (M := PUnit.{u + 1})
-      let _ := TauCeti.Comodule.tensor ℂ A g PUnit.{u + 1}
-      exact ⟨0, LinearMap.ext fun _ ↦ Subsingleton.elim _ _⟩
-
-instance : HasZeroObject (GKModule.{u} P) where
-  zero := ⟨zeroPair (P := P), by
-    rw [IsZero.iff_id_eq_zero]
-    apply hom_ext
-    apply LinearMap.ext
-    intro v
-    change v = (0 : PUnit.{u + 1})
-    exact @Subsingleton.elim PUnit.{u + 1} inferInstance v 0⟩
-
-/-- The category of algebraic joint modules is abelian. -/
-instance instAbelian : Abelian (GKModule.{u} P) where
-  has_finite_products := hasFiniteProducts_of_has_binary_and_terminal
-
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

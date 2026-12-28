@@ -1,3 +1,4 @@
+import ClassicalFPP.SelectedCompactTypeHom
 import ClassicalFPP.RightInductionInducingMultiplicity
 import ClassicalFPP.CompactTypePairLift
 import ClassicalFPP.ComoduleHomCongr
@@ -18,11 +19,11 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
-local notation "ResK" => ClassicalFPP.GKModule.restrictLieFunctor P.k.incl
+local notation "ResK" => ClassicalFPP.Representations.restrictLieFunctor P.k.incl
   (P.compactLiePair_inclusion C.ambientPoints) (P.compactLiePair_adjoint C.ambientPoints)
 
 /-- The multiplicity equality in middle-degree induction holds for the
@@ -36,7 +37,7 @@ theorem exists_ambientMultiplicityEquiv_leviMultiplicity_of_grading
     (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
     (i₀ : ι) (hi₀ : (T i₀).toSubmodule = ℂ ∙ (1 : A))
     (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-    (L : GKModule.{u} Q.leviPair)
+    (L : Representations.{u} Q.leviPair)
     (δ : CompactType A₀) (τ : LeviCompactType B) (ξ : C.Weight)
     (hδ : D.IsHighestWeight δ (ξ + C.noncompactShift))
     (hτ : C.IsLeviHighestWeight τ ξ)
@@ -57,14 +58,7 @@ theorem exists_ambientMultiplicityEquiv_leviMultiplicity_of_grading
   obtain ⟨E⟩ := C.exists_rightCohomologicalInduction_inducingMultiplicityEquiv_of_grading
     T hT hTfin S hS hSfin i₀ hi₀ j₀ hj₀ L τ ξ hτ hscalar K
     (P.compactTypePairLift_irreducible C.ambientPoints δ) v hv hcart hpos
-  let F := GKModule.fullCompactHomEquiv
-    (P.compactLiePair_full C.ambientPoints) K ((ResK).obj I)
-  letI := δ.action
-  letI : TauCeti.Comodule ℂ A (ULift.{u} (Fin δ.dim → ℂ)) := transport δ.action e
-  letI := I.coaction
-  let G := linearEquivComoduleHomCongr e (LinearEquiv.refl ℂ I.V)
-    (transportHom δ.action e).map_coact (by simp)
-  exact ⟨G.symm.trans (F.symm.trans E)⟩
+  exact ⟨(C.compactLiftHomEquiv δ I).symm.trans E⟩
 
 /-- The multiplicity equality in middle-degree induction holds for the
 original compact type and its prescribed shifted Levi type. -/
@@ -77,7 +71,7 @@ theorem exists_ambientMultiplicityEquiv_leviMultiplicity
     (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
     (i₀ : ι) (hi₀ : (T i₀).toSubmodule = ℂ ∙ (1 : A))
     (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-    (L : GKModule.{u} Q.leviPair)
+    (L : Representations.{u} Q.leviPair)
     (lam : Module.Dual ℂ Q.C.h) (hL : Q.HasLeviInfinitesimalCharacter L lam)
     (δ : CompactType A₀) (τ : LeviCompactType B) (ξ : C.Weight)
     (hδ : D.IsHighestWeight δ (ξ + C.noncompactShift))
@@ -104,7 +98,7 @@ theorem ambientMultiplicity_eq_leviMultiplicity
     (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
     (i₀ : ι) (hi₀ : (T i₀).toSubmodule = ℂ ∙ (1 : A))
     (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-    (L : GKModule.{u} Q.leviPair)
+    (L : Representations.{u} Q.leviPair)
     (lam : Module.Dual ℂ Q.C.h) (hL : Q.HasLeviInfinitesimalCharacter L lam)
     (δ : CompactType A₀) (τ : LeviCompactType B) (ξ : C.Weight)
     (hδ : D.IsHighestWeight δ (ξ + C.noncompactShift))
@@ -131,13 +125,13 @@ theorem exists_prescribedAmbientSubquotient
     (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
     (i₀ : ι) (hi₀ : (T i₀).toSubmodule = ℂ ∙ (1 : A))
     (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-    (L : GKModule.{u} Q.leviPair)
+    (L : Representations.{u} Q.leviPair)
     (lam : Module.Dual ℂ Q.C.h) (hL : Q.HasLeviInfinitesimalCharacter L lam)
     (δ : CompactType A₀) (τ : LeviCompactType B) (ξ : C.Weight)
     (hδ : D.IsHighestWeight δ (ξ + C.noncompactShift))
     (hτ : C.IsLeviHighestWeight τ ξ) (hocc : τ.Occurs L.coaction) :
-    ∃ Y : GKModule.{u} P.pairCoordinates, Y.IsIrreducible ∧
-      GKModule.IsSubquotient Y (Q.rightCohomologicalInduction Q.degree L) ∧
+    ∃ Y : Representations.{u} P.pairCoordinates, Y.IsIrreducible ∧
+      Representations.IsSubquotient Y (Q.rightCohomologicalInduction Q.degree L) ∧
       δ.Occurs Y.coaction := by
   let I := Q.rightCohomologicalInduction Q.degree L
   letI := δ.action
@@ -159,7 +153,7 @@ theorem exists_prescribedAmbientSubquotient
     I.exists_irreducible_subquotient_preserving_compact_type C.ambientPoints δ.action δ.simple.2 g hg
   letI := N.coaction
   letI := Y.coaction
-  let s := (GKModule.toComoduleHom (GKModule.morphism_intertwines q)).comp j
+  let s := (Representations.toComoduleHom (Representations.morphism_intertwines q)).comp j
   refine ⟨Y, hY, ⟨N, i, q, hi, hq⟩, s, ?_⟩
   letI : Nontrivial (Fin δ.dim → ℂ) := δ.simple.1
   obtain ⟨w, hw⟩ := exists_ne (0 : Fin δ.dim → ℂ)

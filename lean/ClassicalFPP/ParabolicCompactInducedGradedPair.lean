@@ -6,25 +6,25 @@ noncomputable section
 set_option quotPrecheck false
 
 open CategoryTheory CategoryTheory.Limits Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open TauCeti.Comodule TauCeti.UniversalEnvelopingAlgebra Module
 
-namespace ClassicalFPP.GKModule.StableSubmodule
+namespace ClassicalFPP.Representations.StableSubmodule
 
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} {X : GKModule.{u} P}
+  {P : GKCoordinates B g} [P.Presentation] {X : Representations.{u} P}
   (A S : X.StableSubmodule)
 
 /-- The inclusion between two nested stable submodules. -/
 def inclusionMorphism
     (h : letI := (X).coaction; A.carrier.toSubmodule ≤ S.carrier.toSubmodule) :
-    A.asGKModule ⟶ S.asGKModule := by
+    A.asGK ⟶ S.asGK := by
   letI := (X).coaction
   let j := Submodule.inclusion h
   refine ofMap j (intertwines_of_injective_comp S.inclusion_intertwines Subtype.val_injective ?_)
-  change A.asGKModule.Intertwines X A.inclusion
+  change A.asGK.Intertwines X A.inclusion
   exact A.inclusion_intertwines
 
 theorem range_inclusionMorphism
@@ -39,7 +39,7 @@ theorem range_inclusionMorphism
   · intro hx
     exact ⟨⟨x.val, hx⟩, Subtype.ext rfl⟩
 
-end ClassicalFPP.GKModule.StableSubmodule
+end ClassicalFPP.Representations.StableSubmodule
 
 namespace ClassicalFPP.RationalInduction
 
@@ -48,7 +48,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (p k : LieSubalgebra ℂ g) {Q : PairCoordinates B g} (Pp : PairCoordinates B p) (M : PairCoordinates B k)
+  (p k : LieSubalgebra ℂ g) {Q : GKCoordinates B g} [Q.Presentation] (Pp : GKCoordinates B p) [Pp.Presentation] (M : GKCoordinates B k) [M.Presentation]
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hPp : EnvelopingCoaction.PreservesBracket Pp.adjoint)
   (hpa : (p.incl.toLinearMap.rTensor B).comp Pp.adjoint.coact = Q.adjoint.coact.comp p.incl.toLinearMap)
@@ -57,7 +57,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
   (hki : k.incl.comp M.inclusion = Q.inclusion)
   (hQd : ∀ t x, LinearMap.tensorComponent (tangentFunctional B t) (Q.adjoint.coact x) =
     ⁅Q.inclusion t, x⁆)
-  (hB : AlgebraicPointsSeparate B) (T : GKModule.{u} M)
+  (hB : AlgebraicPointsSeparate B) (T : Representations.{u} M)
 
 local notation "X" => (lieInductionFunctor k Q M hQ hka hki hQd).obj T
 local notation "Xₚ" => (restrictLieFunctor p.incl hpi hpa).obj X
@@ -83,7 +83,7 @@ theorem parabolicInducedPrevious_le (n : ℕ) :
   | succ n => exact parabolicInducedFiltration_mono p k T.action n.le_succ
 
 /-- The inclusion from the previous filtration term into the current one. -/
-def parabolicInducedPreviousMap (n : ℕ) : (Prev n).asGKModule ⟶ (S n).asGKModule :=
+def parabolicInducedPreviousMap (n : ℕ) : (Prev n).asGK ⟶ (S n).asGK :=
   StableSubmodule.inclusionMorphism (Prev n) (S n)
     (parabolicInducedPrevious_le p k Pp M hQ hPp hpa hpi hka hki hQd hB T n)
 
@@ -91,7 +91,7 @@ local notation:max "previousMap" n:arg =>
   parabolicInducedPreviousMap p k Pp M hQ hPp hpa hpi hka hki hQd hB T n
 
 /- The actual graded joint module and its quotient map. -/
-abbrev parabolicInducedGradedPair (n : ℕ) := (linearImage (previousMap n)).quotientGKModule
+abbrev parabolicInducedGradedPair (n : ℕ) := (linearImage (previousMap n)).quotientGK
 abbrev parabolicInducedGradedMap (n : ℕ) := cokernelProjection (previousMap n)
 
 local notation:max "Y" n:arg => parabolicInducedGradedPair p k Pp M hQ hPp hpa hpi hka hki hQd hB T n
@@ -110,7 +110,7 @@ variable (hF : ∀ n, parabolicInducedFiltration p k T.action n =
   (finsuppDegreeBound (k := ℂ) (V := T.V) (fun ab : (I →₀ ℕ) × (J →₀ ℕ) ↦ ab.2.degree) n).comap
     E.toLinearMap)
 
-private def gradedLinearProjection (n : ℕ) : (S n).asGKModule.V →ₗ[ℂ] Z n :=
+private def gradedLinearProjection (n : ℕ) : (S n).asGK.V →ₗ[ℂ] Z n :=
   ((finsuppDegreeProjection (k := ℂ) δ n).comp (E.toLinearMap.comp (S n).inclusion)).codRestrict _
     (fun x ↦ (Finsupp.mem_supported' ℂ _).mpr (fun i hi ↦ by
       change δ i ≠ n at hi
@@ -191,7 +191,7 @@ def parabolicInducedGradedCoordinates (n : ℕ) : (Y n).V ≃ₗ[ℂ] Z n :=
       ((q n).quotKerEquivOfSurjective
         (gradedLinearProjection_surjective p k Pp M hQ hPp hpa hpi hka hki hQd hB T E hF n)))
 
-theorem parabolicInducedGradedCoordinates_projection (n : ℕ) (x : (S n).asGKModule.V) :
+theorem parabolicInducedGradedCoordinates_projection (n : ℕ) (x : (S n).asGK.V) :
     (parabolicInducedGradedCoordinates p k Pp M hQ hPp hpa hpi hka hki hQd hB T E hF n
       (linearMap (π n) x) : ((I →₀ ℕ) × (J →₀ ℕ)) →₀ T.V) =
       finsuppDegreeProjection (k := ℂ) δ n (E x.val) := by

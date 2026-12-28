@@ -4,7 +4,7 @@ import ClassicalFPP.RationalConnectedIntertwiners
 noncomputable section
 
 open CategoryTheory Langlands.RealCoveringGroups TauCeti.Comodule
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.BottomLayerCartan
@@ -16,7 +16,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
@@ -51,7 +51,7 @@ theorem compactType_grading_scalar_of_degree_zero
       η C.compactGrading • w := by
   let T := P.compactTypeGKModule C.ambientPoints δ
   letI := δ.action
-  let _ := T.coaction
+  letI : TauCeti.Comodule ℂ A T.V := δ.action
   letI : FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ A) :=
     Module.Finite.of_injective P.inclusion.toLinearMap P.injective_inclusion
   let G := Q.compactGradingElement
@@ -69,7 +69,10 @@ theorem compactType_grading_scalar_of_degree_zero
     rw [sub_eq_zero.mp h.symm, Module.End.mem_eigenspace_iff.mp hv, map_smul]
   have hdiff (t : AlgebraicGroupLieAlgebra ℂ A) (v : T.V) (hv : v ∈ E) :
       lieAction T.V t v ∈ E := by
-    have ht := LinearMap.congr_fun (T.differential t) v
+    have ht : T.action ((P.compactLiePair C.ambientPoints).inclusion t) v = lieAction T.V t v := by
+      change lieAction (Fin δ.dim → ℂ) (P.compactTangentEquiv ((P.compactLiePair C.ambientPoints).inclusion t)) v = _
+      rw [P.compactTangentEquiv_pairInclusion]
+      rfl
     exact ht ▸ hstable ((P.compactLiePair C.ambientPoints).inclusion t) v hv
   let S := lieStableSubcomoduleOfConnected C.ambientPoints C.ambientConnected E hdiff
   have hE : S.toSubmodule = E :=
@@ -94,11 +97,12 @@ theorem compactType_grading_scalar_of_degree_zero
 /-- Every vector of an ambient isotypic space has the grading scalar
 of its highest weight when the compact nilradical is zero. -/
 theorem degreeZero_isotypic_le_grading_eigenspace
-    (hdeg : Q.degree = 0) (X : GKModule.{u} P.pairCoordinates)
+    (hdeg : Q.degree = 0) (X : Representations.{u} P.pairCoordinates)
     (δ : CompactType A₀) (η : C.Weight) (hη : D.IsHighestWeight δ η) :
     δ.isotypic X.coaction ≤ (X.action (Q.grading : 𝔤)).eigenspace (η C.compactGrading) := by
   let T := P.compactTypeGKModule C.ambientPoints δ
   letI := δ.action
+  letI : TauCeti.Comodule ℂ A T.V := δ.action
   letI := X.coaction
   obtain ⟨t, ht⟩ := P.compactLiePair_full C.ambientPoints Q.compactGradingElement
   have ht' : P.inclusion t = (Q.grading : 𝔤) :=
@@ -106,10 +110,11 @@ theorem degreeZero_isotypic_le_grading_eigenspace
       (congrArg Subtype.val ht)
   refine iSup_le fun f _ hv ↦ ?_
   obtain ⟨v, rfl⟩ := hv
-  let _ := T.coaction
   have hT : coactComponent (tangentFunctional A t) v = η C.compactGrading • v := by
-    have h := LinearMap.congr_fun (T.differential t) v
-    change T.action ((P.compactLiePair C.ambientPoints).inclusion t) v = lieAction T.V t v at h
+    have h : T.action ((P.compactLiePair C.ambientPoints).inclusion t) v = lieAction T.V t v := by
+      change lieAction (Fin δ.dim → ℂ) (P.compactTangentEquiv ((P.compactLiePair C.ambientPoints).inclusion t)) v = _
+      rw [P.compactTangentEquiv_pairInclusion]
+      rfl
     rw [ht] at h
     exact h.symm.trans (C.compactType_grading_scalar_of_degree_zero hdeg δ η hη v)
   have hX := LinearMap.congr_fun (X.differential t) (f v)
@@ -122,9 +127,9 @@ theorem degreeZero_isotypic_le_grading_eigenspace
 degree-zero normalized induction has grading at least that of the
 inducing coefficient, with equality of real parts only at its exact scalar. -/
 theorem degreeZero_grading_bounds_of_occurring_highestWeight
-    (hdeg : Q.degree = 0) (Z : GKModule.{u} Q.leviPair) (s : ℂ)
+    (hdeg : Q.degree = 0) (Z : Representations.{u} Q.leviPair) (s : ℂ)
     (hs : ∀ v, (Q.normalizedLevi Z).action Q.gradingInLevi v = s • v)
-    (X : GKModule.{u} P.pairCoordinates)
+    (X : Representations.{u} P.pairCoordinates)
     (i : X ⟶ Q.rightCohomologicalInduction Q.degree Z) (hi : Function.Injective (linearMap i))
     (δ : CompactType A₀) (η : C.Weight)
     (hδ : δ.Occurs X.coaction) (hη : D.IsHighestWeight δ η) :
@@ -139,7 +144,7 @@ theorem degreeZero_grading_bounds_of_occurring_highestWeight
     Q.restriction.toCoalgHom.toLinearMap
   let Res := restrictCompactFunctor Q.compactPairRestriction
   let W := Q.normalizedCoinduced.{u, u, u} Z
-  let ε : R Q.degree ⋙ Res ≅ 𝟭 (GKModule.{u} Q.ambientPair) := by
+  let ε : R Q.degree ⋙ Res ≅ 𝟭 (Representations.{u} Q.ambientPair) := by
     rw [hdeg]
     exact Q.degreeZeroDerivedZuckermanRestrictionIso C.ambientPoints C.ambientConnected hdeg
   let p := Res.map i ≫ ε.hom.app W

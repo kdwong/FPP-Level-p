@@ -6,14 +6,14 @@ noncomputable section
 open CategoryTheory
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairCoordinates.CompactRestriction
+namespace ClassicalFPP.GKCoordinates.CompactRestriction
 
 universe u
 
 variable {A B C g : Type u} [CommRing A] [Bialgebra ℂ A]
   [CommRing B] [Bialgebra ℂ B] [CommRing C] [Bialgebra ℂ C]
   [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} {Q : PairCoordinates B g} {R : PairCoordinates C g}
+  {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] {R : GKCoordinates C g} [R.Presentation]
 
 /-- Composition of the actual compact restrictions at a fixed Lie algebra. -/
 def stages (r : CompactRestriction P Q) (s : CompactRestriction Q R) :
@@ -35,35 +35,61 @@ def stages (r : CompactRestriction P Q) (s : CompactRestriction Q R) :
     rw [TensorProduct.map_map]
     rfl
 
-end ClassicalFPP.PairCoordinates.CompactRestriction
+end ClassicalFPP.GKCoordinates.CompactRestriction
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {A B C g : Type u} [CommRing A] [Bialgebra ℂ A]
   [CommRing B] [Bialgebra ℂ B] [CommRing C] [Bialgebra ℂ C]
   [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} {Q : PairCoordinates B g} {R : PairCoordinates C g}
-  (r : PairCoordinates.CompactRestriction P Q) (s : PairCoordinates.CompactRestriction Q R)
+  {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] {R : GKCoordinates C g} [R.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q) (s : GKCoordinates.CompactRestriction Q R)
+
+section
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] restrictCompact Langlands.HarishChandra.ofActions
+
+set_option maxHeartbeats 950000 in
+private theorem compactStages_coact (X : Representations.{u} P) :
+    (restrictCompact (r.stages s) X).coact =
+      (restrictCompact s (restrictCompact r X)).coact := by
+  have he : (TensorProduct.map LinearMap.id
+          (s.coordinate.comp r.coordinate).toCoalgHom.toLinearMap).comp X.coact =
+      (TensorProduct.map LinearMap.id s.coordinate.toCoalgHom.toLinearMap).comp
+        ((TensorProduct.map LinearMap.id r.coordinate.toCoalgHom.toLinearMap).comp X.coact) := by
+    ext v
+    simp only [LinearMap.comp_apply, TensorProduct.map_map]
+    rfl
+  have h := congrArg (fun a : X.V →ₗ[ℂ] X.V ⊗[ℂ] B ↦
+      (TensorProduct.map LinearMap.id s.coordinate.toCoalgHom.toLinearMap).comp a)
+      (restrictCompact_coact r X).symm
+  exact (((restrictCompact_coact (r.stages s) X).trans he).trans h).trans
+    (restrictCompact_coact s (restrictCompact r X)).symm
+
+set_option maxHeartbeats 950000 in
+set_option backward.isDefEq.respectTransparency false in
+private def compactStagesIso (X : Representations.{u} P) :
+    restrictCompact s (restrictCompact r X) ≅ restrictCompact (r.stages s) X := by
+  refine isoOfLinearEquiv (X := restrictCompact s (restrictCompact r X))
+    (Y := restrictCompact (r.stages s) X)
+    (LinearEquiv.refl ℂ X.V) ⟨fun _ _ ↦ rfl, ?_⟩
+  change (restrictCompact (r.stages s) X).coact.comp (LinearMap.id : Module.End ℂ X.V) =
+    (TensorProduct.map (LinearMap.id : Module.End ℂ X.V) (LinearMap.id : Module.End ℂ C)).comp
+      (restrictCompact s (restrictCompact r X)).coact
+  rw [TensorProduct.map_id, LinearMap.id_comp, LinearMap.comp_id]
+  exact compactStages_coact r s X
+
+end
 
 /-- Successive restrictions have the same Lie action and rational coaction
 as restriction along the composite compact-group map. -/
 def restrictCompactStages :
     restrictCompactFunctor r ⋙ restrictCompactFunctor s ≅
       restrictCompactFunctor (r.stages s) :=
-  NatIso.ofComponents (fun X ↦ isoOfLinearEquiv (LinearEquiv.refl ℂ X.V) ⟨by
-    intro x v
-    rfl, by
-    ext v
-    change (TensorProduct.map LinearMap.id
-      (s.coordinate.comp r.coordinate).toCoalgHom.toLinearMap) (X.coact v) =
-      (TensorProduct.map LinearMap.id LinearMap.id)
-        ((TensorProduct.map LinearMap.id s.coordinate.toCoalgHom.toLinearMap)
-          ((TensorProduct.map LinearMap.id r.coordinate.toCoalgHom.toLinearMap)
-            (X.coact v)))
-    simp only [TensorProduct.map_map]
-    rfl⟩) (by intro X Y f; apply hom_ext; rfl)
+  NatIso.ofComponents (compactStagesIso r s) (by intro X Y f; exact hom_ext rfl)
 
 /-- The algebraic Zuckerman functors compose by the uniqueness of the
 right adjoint to compact restriction. -/
@@ -100,4 +126,4 @@ def zuckermanStages_rightDerived
       inv_hom_id := by
         rw [← NatTrans.rightDerived_comp, e.inv_hom_id, NatTrans.rightDerived_id] }
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

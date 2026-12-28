@@ -10,6 +10,7 @@ open ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct
 
 set_option quotPrecheck false
+set_option maxHeartbeats 720000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
@@ -20,13 +21,13 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "N" => P.k.comap Q.u.incl
-local notation "TM" => GKModule.restrictCompact (Q.compactLiePairRestriction hC) T
+local notation "TM" => Representations.restrictCompact (Q.compactLiePairRestriction hC) T
 local notation "OT" => Q.compactOppositeTypeCoefficient hC hB T
 local notation "QT" => Q.CompactOppositeNilradicalCoinvariants hC hB (OT)
 local notation "cQT" => Q.compactOppositeNilradicalCoinvariantCoaction hC hB (OT)
@@ -43,15 +44,17 @@ private theorem compactGradingElement_atPoint (p : B →ₐ[ℂ] ℂ) :
       map_one, one_smul]
   exact (atPoint_natural p P.k.incl.toLinearMap (Q.compactLieAtLeviGroup_adjoint hC) H).symm.trans hg
 
+set_option maxHeartbeats 850000 in
 private abbrev maximalCompactGradingSubcomodule (z : ℂ) :
     letI : TauCeti.Comodule ℂ B T.V := (OT).coaction
     TauCeti.Subcomodule ℂ B T.V :=
   subcomoduleOfAlgebraicPoints hB (OT).coaction ((T.action H).eigenspace z) (by
     intro p w hw
     apply Module.End.mem_eigenspace_iff.mpr
+    rw [Q.compactOppositeTypeCoefficient_coaction hC hB T]
     have e := (TM).atPoint_action p H w
     rw [Q.compactGradingElement_atPoint hC] at e
-    exact e.symm.trans ((congrArg (atPoint p (OT).coaction)
+    exact e.symm.trans ((congrArg (atPoint p (TM).coaction)
       (Module.End.mem_eigenspace_iff.mp hw)).trans (map_smul _ _ _)))
 
 omit [FiniteDimensional ℂ T.V] in

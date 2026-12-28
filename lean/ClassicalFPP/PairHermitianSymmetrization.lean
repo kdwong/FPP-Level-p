@@ -6,12 +6,12 @@ open CategoryTheory
 open ClassicalFPP.RationalComodule
 open scoped ComplexConjugate
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (X : GKModule.{u} P) (γ : PairConjugation P)
+  {P : GKCoordinates B g} [P.Presentation] (X : Representations.{u} P) (γ : PairConjugation P)
   (hB : AlgebraicPointsSeparate B) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "D" => restrictedHermitianDual X γ hB hP
@@ -46,4 +46,4 @@ theorem exists_invariantHermitianForm_of_hermitianPairings (f : X ⟶ D) :
   rw [he, h]
   ring
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

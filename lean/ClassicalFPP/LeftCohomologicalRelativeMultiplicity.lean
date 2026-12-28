@@ -9,7 +9,7 @@ open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
 
-open GKModule Langlands.RealCoveringGroups
+open Representations Langlands.RealCoveringGroups
 
 universe u
 
@@ -17,7 +17,7 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
@@ -33,14 +33,14 @@ local notation "MPair" => Q.compactLieAtLeviGroup hC
 local notation "HPair" => Q.compactLeviTangentPair hC hB
 local notation "r" => Q.compactLiePairRestriction hC
 
-private abbrev restrictedCompactType (T : GKModule.{u} KPair) : GKModule.{u} MPair :=
+private abbrev restrictedCompactType (T : Representations.{u} KPair) : Representations.{u} MPair :=
   restrictCompact (r) T
 
-private abbrev restrictInducedCompact (n : ℕ) (Z : GKModule.{u} Q.leviPair) : GKModule.{u} KPair :=
+private abbrev restrictInducedCompact (n : ℕ) (Z : Representations.{u} Q.leviPair) : Representations.{u} KPair :=
   (restrictLieFunctor P.k.incl (P.compactLiePair_inclusion hC) (P.compactLiePair_adjoint hC)).obj
     (Q.leftCohomologicalInduction D hD hDfin S hS hSfin n Z)
 
-private abbrev compactNormalizedCoefficient (Z : GKModule.{u} Q.leviPair) : GKModule.{u} MPair :=
+private abbrev compactNormalizedCoefficient (Z : Representations.{u} Q.leviPair) : Representations.{u} MPair :=
   (restrictLieFunctor P.k.incl (Q.compactLieAtLeviGroup_inclusion hC)
     (Q.compactLieAtLeviGroup_adjoint hC)).obj (Q.oppositeInducedPair (Q.normalizedLevi Z))
 
@@ -48,8 +48,8 @@ set_option maxHeartbeats 1000000 in
 /-- Compact multiplicities of normalized left cohomological induction are computed by
 relative Chevalley–Eilenberg homology with the normalized opposite coefficient. -/
 def leftCohomologicalInduction_compactHomIsoRelativeHomology
-    (T : GKModule.{u} KPair) [FiniteDimensional ℂ T.V]
-    (Z : GKModule.{u} Q.leviPair) (n : ℕ) :
+    (T : Representations.{u} KPair) [FiniteDimensional ℂ T.V]
+    (Z : Representations.{u} Q.leviPair) (n : ℕ) :
     letI : FiniteDimensional ℂ (restrictedCompactType Q hC T).V :=
       inferInstanceAs (FiniteDimensional ℂ T.V)
     ModuleCat.of ℂ (T ⟶ restrictInducedCompact Q D hD hDfin S hS hSfin hC n Z) ≅
@@ -57,7 +57,7 @@ def leftCohomologicalInduction_compactHomIsoRelativeHomology
         (Q.compactLieAtLeviGroup_preservesBracket hC) (Q.compactLeviTangentPair_adjoint hC hB)
         hB ((tensorRight (finiteDualModule hB (restrictedCompactType Q hC T)) hB).obj
           (compactNormalizedCoefficient Q hC Z))).homology n := by
-  letI : EnoughProjectives (GKModule.{u} MPair) :=
+  letI : EnoughProjectives (Representations.{u} MPair) :=
     PairHecke.enoughProjectives S hS hSfin (Q.compactLieAtLeviGroup_preservesBracket hC)
   let V := compactNormalizedCoefficient Q hC Z
   let J := ProjectiveResolution.of V

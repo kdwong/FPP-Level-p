@@ -23,13 +23,13 @@ variable {A₀ B g₀ W : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   [AddCommGroup W] [Module ℂ W]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P}
   (C : BottomLayerCartan D Q)
-  (T : GKModule.{u} (P.compactLiePair C.ambientPoints)) [FiniteDimensional ℂ T.V]
+  (T : Representations.{u} (P.compactLiePair C.ambientPoints)) [FiniteDimensional ℂ T.V]
   (ρ : RationalRepresentation A₀ W)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
-local notation "Y" => GKModule.restrictCompact (Q.compactLiePairRestriction C.ambientPoints) T
+local notation "Y" => Representations.restrictCompact (Q.compactLiePairRestriction C.ambientPoints) T
 local notation "N" => P.k.comap Q.u.incl
 local notation "E" => fun r ↦ ⋀[ℂ]^r (Q.u ⧸ (N).toSubmodule)
 local notation "M" => fun r ↦ Module.Dual ℂ (E r)
@@ -76,9 +76,7 @@ private theorem exists_occurring_compactHighest_with_centralCharacter
     have hd₁ : T.action x (e v) = lieAction (B := A) T.V t (e v) :=
       (congrArg (fun y : P.k ↦ T.action y (e v)) ht).symm.trans
         (LinearMap.congr_fun (T.differential t) (e v))
-    have hd₂ : Tσ.action x v = lieAction (B := A) (Fin σ.dim → ℂ) t v :=
-      (congrArg (fun y : P.k ↦ Tσ.action y v) ht).symm.trans
-        (LinearMap.congr_fun (Tσ.differential t) v)
+    have hd₂ : Tσ.action x v = lieAction (B := A) (Fin σ.dim → ℂ) t v := rfl
     exact hd₁.trans ((differential_natural t h v).trans (congrArg e hd₂.symm))
   have hcart (x : D.h) : (Y).action (x : P.k) (e w) = γ x • e w :=
     (hd (x : P.k) w).trans ((congrArg e (hwH x)).trans (e.map_smul (γ x) w))

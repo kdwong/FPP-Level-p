@@ -4,7 +4,7 @@ import ClassicalFPP.RationalActionCoinvariantDual
 
 noncomputable section
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 open LieCochain RationalComodule
 
@@ -13,8 +13,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 
 variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} (hA : AlgebraicPointsSeparate A)
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] (L : LieSubalgebra ℂ g)
+  {P : GKCoordinates A g} [P.Presentation] (hA : AlgebraicPointsSeparate A)
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V] (L : LieSubalgebra ℂ g)
 
 /-- For an actual finite-dimensional algebraic joint module, invariants of its
 ordinary contragredient under a Lie subalgebra are the dual of its coinvariants. -/
@@ -72,4 +72,4 @@ def finiteDualSubalgebraInvariantsHom :
     (finiteDualSubalgebraInvariantsHom hA T L cL hL).toLinearMap =
       (finiteDualSubalgebraInvariantsEquiv hA T L).toLinearMap := rfl
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

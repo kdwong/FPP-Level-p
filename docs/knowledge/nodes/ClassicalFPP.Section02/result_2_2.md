@@ -19,9 +19,9 @@ generality:
 lean:
   repository: fpp
   modules:
-  - ClassicalFPP.RationalFirstLevel
+  - AlgebraicFPP.Symplectic.Form
   declarations:
-  - ClassicalFPP.HarishChandraAction.InvariantHermitianForm.PositiveOnFirstNoncompactLevel
+  - ClassicalFPP.ABPTV.InvariantHermitianForm.PositiveOnFirstNoncompactLevel
 verification:
   definition: accepted
   proof: not_applicable
@@ -35,9 +35,8 @@ verification:
 **Lean statement.**
 
 ~~~lean
-def InvariantHermitianForm.PositiveOnFirstNoncompactLevel {X : HarishChandraAction P V}
-    (H : X.InvariantHermitianForm) (D : CompactWeightData P) : Prop :=
-  ∀ v ∈ X.firstNoncompactLevel D, v ≠ 0 → 0 < (H.toForm v v).re
+def PositiveOnFirstNoncompactLevel (D : CompactWeightData P) : Prop :=
+  ∀ v ∈ firstLevel (P := P) ρ D X, v ≠ 0 → 0 < (H.toForm v v).re
 ~~~
 
 **Direct dependencies.** [[node:classical_fpp.result_2_1|Definition 2.1]].

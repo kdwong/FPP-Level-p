@@ -18,7 +18,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "ι" => UniversalEnvelopingAlgebra.ι ℂ
@@ -76,7 +76,7 @@ set_option backward.isDefEq.respectTransparency false in
 every rational morphism into opposite induction. -/
 theorem exists_oppositeInducedFiltration_of_compactMaps
     (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
-    (Z : GKModule.{u} Q.leviPair) (s : ℂ)
+    (Z : Representations.{u} Q.leviPair) (s : ℂ)
     (hs : ∀ v, Z.action Q.gradingInLevi v = s • v)
     {T : Type u} [AddCommGroup T] [Module ℂ T] [FiniteDimensional ℂ T]
     (c : TauCeti.Comodule ℂ B T) :

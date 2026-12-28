@@ -8,7 +8,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Langlands.RealCoveringGroups LieAlgebra
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule TauCeti.Comodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule TauCeti.Comodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.BottomLayerCartan
@@ -18,12 +18,12 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
 set_option hygiene false in
-local notation "L" => GKModule.{u} Q.leviPair
+local notation "L" => Representations.{u} Q.leviPair
 local notation "I" => Q.rightCohomologicalInductionFunctor Q.degree
 
 local instance {R U V : Type*} [CommRing R] [HopfAlgebra ℂ R]

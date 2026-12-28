@@ -6,15 +6,15 @@ noncomputable section
 open WithConv ClassicalFPP.RationalComodule
 open scoped ComplexConjugate
 
-namespace ClassicalFPP.GKModule.InvariantHermitianForm
+namespace ClassicalFPP.Representations.InvariantHermitianForm
 
 universe u
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates C g} {Q : PairCoordinates B g}
-  (r : PairCoordinates.CompactRestriction P Q) (γP : PairConjugation P) (γQ : PairConjugation Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q) (γP : PairConjugation P) (γQ : PairConjugation Q)
   (hCoord : ∀ c, r.coordinate (γP.coordinate.equiv c) = γQ.coordinate.equiv (r.coordinate c))
-  {X : GKModule.{u} P}
+  {X : Representations.{u} P}
 
 include hCoord in
 /-- The original Hermitian form remains invariant under compact restriction
@@ -33,4 +33,4 @@ theorem compactInvariant_restrictCompact (H : X.InvariantHermitianForm γP)
   rw [restrictCompact_atPoint, restrictCompact_atPoint, ← hp]
   exact H.compactInvariant (toConv (p.ofConv.comp r.coordinate.toAlgHom)) v w
 
-end ClassicalFPP.GKModule.InvariantHermitianForm
+end ClassicalFPP.Representations.InvariantHermitianForm

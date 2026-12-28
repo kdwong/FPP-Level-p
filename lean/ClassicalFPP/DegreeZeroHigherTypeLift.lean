@@ -1,3 +1,5 @@
+import SharedGK.Basic
+import ClassicalFPP.HomAlongCoaction
 import ClassicalFPP.TensorHighestWeightBasisExtraction
 import ClassicalFPP.DegreeZeroGradingWeights
 import ClassicalFPP.DegreeZeroFixedProjection
@@ -9,7 +11,7 @@ import ClassicalFPP.CompactTypeTransport
 noncomputable section
 
 open CategoryTheory LieAlgebra Langlands.RealCoveringGroups TauCeti.Comodule
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.SectionFour
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.SectionFour
 open scoped TensorProduct MonoidAlgebra
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -20,8 +22,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (Z : GKModule.{u} Q.leviPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (Z : Representations.{u} Q.leviPair)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
 local notation "R" => zuckermanDerived P.preservesBracket Q.ambient_preservesBracket
@@ -34,10 +36,10 @@ theorem exists_degreeZero_selectedOppositeQuotient
     (hC : AlgebraicPointsSeparate A) (hB : AlgebraicPointsSeparate B)
     (hc : ∀ e : A, e * e = e → e = 0 ∨ e = 1) (hdeg : Q.degree = 0)
     (hZ : Z.IsIrreducible) (s : ℂ) (hs : ∀ v, (Q.normalizedLevi Z).action Q.gradingInLevi v = s • v)
-    (X : GKModule.{u} P.pairCoordinates) (δ : CompactType A₀)
+    (X : Representations.{u} P.pairCoordinates) (δ : CompactType A₀)
     (hocc : δ.Occurs (intertwinerImage ((R Q.degree).map (Q.normalizedOppositeToCoinduced Z))).coaction)
-    (hselect : ∀ Y : GKModule.{u} P.pairCoordinates, Y.IsIrreducible →
-      GKModule.IsSubquotient Y (Q.rightCohomologicalInduction Q.degree Z) →
+    (hselect : ∀ Y : Representations.{u} P.pairCoordinates, Y.IsIrreducible →
+      Representations.IsSubquotient Y (Q.rightCohomologicalInduction Q.degree Z) →
       δ.Occurs Y.coaction → Nonempty (X ≅ Y)) :
     ∃ p : Q.oppositeInducedPair (Q.normalizedLevi Z) ⟶ (Res).obj X,
       Function.Surjective (linearMap p) := by
@@ -65,7 +67,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
@@ -155,40 +157,108 @@ private theorem exists_nonzero_restriction_to_compactType
     exact Submodule.mem_top
   exact (iSup_le hG) hw
 
-set_option maxHeartbeats 800000 in
-/-- A compact type of higher grading in a degree-zero opposite
-comparison quotient has a rational section into a bounded space of
-positive radical words tensored with a single inducing compact type. -/
-theorem exists_degreeZero_higherType_tensorLift
-    (hdeg : Q.degree = 0) (Z : GKModule.{u} Q.leviPair) (s : ℂ)
-    (hs : ∀ v, (Q.normalizedLevi Z).action Q.gradingInLevi v = s • v)
-    (X : GKModule.{u} P.pairCoordinates)
-    (p : Q.oppositeInducedPair (Q.normalizedLevi Z) ⟶ (R).obj X)
-    (hp : Function.Surjective (linearMap p))
-    (δ : CompactType A₀) (η : C.Weight) (hη : D.IsHighestWeight δ η)
-    (hδ : δ.Occurs X.coaction) (hgr : η C.compactGrading ≠ s) :
-    ∃ (n : ℕ) (κ : CompactType A₀),
+include C in
+private theorem compact_tensor_section_of_degree_zero
+    (hdeg : Q.degree = 0) (δ : CompactType A₀)
+    {E L : Type u} [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E]
+    [AddCommGroup L] [Module ℂ L]
+    (cE : TauCeti.Comodule ℂ B E) (cL : TauCeti.Comodule ℂ B L) :
+    letI := cE
+    letI := cL
+    letI := tensor ℂ B E L
+    letI := corestrictRationalComodule (ρ) δ.action
+    ∀ (F : Hom ℂ B (E ⊗[ℂ] L) (Fin δ.dim → ℂ)), F.toLinearMap ≠ 0 →
+    ∃ κ : CompactType A₀,
       letI := corestrictRationalComodule (ρ) δ.action
       letI := corestrictRationalComodule (ρ) κ.action
-      letI := (Q.normalizedLevi Z).coaction
-      let E := Q.radicalEnvelopingPositive n
-      letI := Q.radicalEnvelopingPositiveCoaction C.leviPoints C.leviConnected n
+      letI := cL
+      letI := cE
       letI := tensor ℂ B E (Fin κ.dim → ℂ)
-      (∃ f : Hom ℂ B (Fin κ.dim → ℂ) (Q.normalizedLevi Z).V, f.toLinearMap ≠ 0) ∧
+      (∃ f : Hom ℂ B (Fin κ.dim → ℂ) L, f.toLinearMap ≠ 0) ∧
         ∃ i : Hom ℂ B (Fin δ.dim → ℂ) (E ⊗[ℂ] (Fin κ.dim → ℂ)), Function.Injective i := by
-  let L := Q.normalizedLevi Z
-  let O := Q.oppositeInducedPair L
-  let W := (R).obj X
   let D₀ := corestrictRationalComodule (ρ) δ.action
+  letI := D₀
+  letI := cE
+  letI := cL
+  letI := tensor ℂ B E L
+  intro F hF
+  obtain ⟨κ, j, hj⟩ := C.exists_nonzero_restriction_to_compactType
+    (E := E) (W := Fin δ.dim → ℂ) hdeg cL F.toLinearMap hF
+  let cK := corestrictRationalComodule (ρ) κ.action
+  letI := cK
+  letI := tensor ℂ B E (Fin κ.dim → ℂ)
+  let F' := F.comp (Hom.tensorMap (Hom.id ℂ B E) j)
+  have hF' : F'.toLinearMap ≠ 0 := hj
+  have hFsurj : Function.Surjective F' := by
+    rcases C.simple_corestrict_of_degree_zero hdeg δ F'.range with hb | ht
+    · exfalso
+      apply hF'
+      apply LinearMap.ext
+      intro w
+      exact TauCeti.Subcomodule.mem_bot.mp (hb ▸ F'.mem_range_self w)
+    · intro x
+      exact Hom.mem_range.mp (ht.symm ▸ TauCeti.Subcomodule.mem_top x)
+  let e : ULift.{u} (Fin δ.dim → ℂ) ≃ₗ[ℂ] (Fin δ.dim → ℂ) := ULift.moduleEquiv
+  letI := transport D₀ e
+  let liftδ := comoduleInverse e (transportHom D₀ e).map_coact
+  have hsurj : Function.Surjective liftδ := e.symm.surjective
+  have hinj : Function.Injective liftδ := e.symm.injective
+  obtain ⟨j', hj'⟩ := C.levi_isLinearlyReductive _ _ (liftδ.comp F') (hsurj.comp hFsurj)
+  have hj'inj : Function.Injective j' := Function.LeftInverse.injective
+    (show Function.LeftInverse (liftδ.comp F') j' from hj')
+  refine ⟨κ, ⟨j, ?_⟩, j'.comp liftδ, hj'inj.comp hinj⟩
+  intro hz
+  apply hj
+  rw [hz, TensorProduct.map_zero_right, LinearMap.comp_zero]
+
+private theorem radical_positive_map (L : Representations.{u} Q.leviPair) (n : ℕ) :
+    let E := Q.radicalEnvelopingPositive n
+    letI := Q.radicalEnvelopingPositiveCoaction C.leviPoints C.leviConnected n
+    letI := L.coaction
+    letI := tensor ℂ B E L.V
+    letI := (Q.oppositeInducedPair L).coaction
+    ∃ f : Hom ℂ B (E ⊗[ℂ] L.V) (Q.oppositeInducedPair L).V,
+      f.toLinearMap = Q.radicalEnvelopingPositiveToInduced L.action n := by
+  letI := Q.radicalEnvelopingPositiveCoaction C.leviPoints C.leviConnected n
+  letI := L.coaction
+  letI := tensor ℂ B (Q.radicalEnvelopingPositive n) L.V
+  letI := (Q.oppositeInducedPair L).coaction
+  exact ⟨⟨Q.radicalEnvelopingPositiveToInduced L.action n, Q.radicalEnvelopingPositiveToInduced_colinear C.leviPoints C.leviConnected L n⟩, rfl⟩
+
+private theorem corestricted_nonzero_hom
+    (X : Representations.{u} P.pairCoordinates)
+    (δ : CompactType A₀) (hδ : δ.Occurs X.coaction) :
+    letI := corestrictRationalComodule (ρ) δ.action
+    letI := ((R).obj X).coaction
+    ∃ f : Hom ℂ B (Fin δ.dim → ℂ) ((R).obj X).V, f.toLinearMap ≠ 0 := by
   letI := δ.action
   letI := X.coaction
-  obtain ⟨f₀, hf₀⟩ := hδ
+  obtain ⟨f₀,hf₀⟩ := hδ
+  letI := corestrictRationalComodule (ρ) δ.action
+  letI := ((R).obj X).coaction
+  have e := restrictCompact_coaction Q.compactPairRestriction X
+  let f := corestrictHom (ρ) f₀
+  exact ⟨homAlongCoaction (U := Fin δ.dim → ℂ) (V := X.V)
+    (a := corestrictRationalComodule (ρ) δ.action)
+    (b := corestrictRationalComodule (ρ) X.coaction) rfl e.symm f,hf₀⟩
+
+set_option maxHeartbeats 360000 in
+private theorem lifted_grading_vector
+    (hdeg : Q.degree = 0) (O W : Representations.{u} Q.ambientPair)
+    (p : O ⟶ W) (hp : Function.Surjective (linearMap p))
+    (δ : CompactType A₀) (η : C.Weight) (hη : D.IsHighestWeight δ η)
+    (hδ : letI := corestrictRationalComodule (ρ) δ.action
+          letI := W.coaction
+          ∃ f : Hom ℂ B (Fin δ.dim → ℂ) W.V, f.toLinearMap ≠ 0) :
+    letI := corestrictRationalComodule (ρ) δ.action
+    letI := O.coaction
+    ∃ (v : O.V) (r : Hom ℂ B O.V (Fin δ.dim → ℂ)),
+      O.action (Q.grading : 𝔤) v = η C.compactGrading • v ∧ r v ≠ 0 := by
+  let D₀ := corestrictRationalComodule (ρ) δ.action
   letI := D₀
   letI := W.coaction
   letI := O.coaction
-  let f₁ := corestrictHom (ρ) f₀
-  let f : Hom ℂ B (Fin δ.dim → ℂ) W.V := f₁
-  have hf : f.toLinearMap ≠ 0 := hf₀
+  obtain ⟨f,hf⟩ := hδ
   have hfi := simple_hom_injective D₀ W.coaction (C.simple_corestrict_of_degree_zero hdeg δ) f hf
   obtain ⟨r, hr⟩ := C.exists_rational_retraction D₀ W.coaction f hfi
   let P₀ := toComoduleHom (morphism_intertwines p)
@@ -212,52 +282,74 @@ theorem exists_degreeZero_higherType_tensorLift
     exact (LinearMap.congr_fun (O.differential t) (g v)).trans
       ((differential_natural t g v).trans
         ((congrArg g hD).trans (g.toLinearMap.map_smul _ _)))
-  obtain ⟨n, x, hx⟩ := Q.exists_radicalEnvelopingPositive_preimage_of_eigenvector
-    L.action s hs (η C.compactGrading) hgr (g v) he
+  refine ⟨g v,r.comp P₀,he,?_⟩
+  have hv' : r (P₀ (g v)) = v := (congrArg r (DFunLike.congr_fun hg v)).trans (hr v)
+  exact fun z ↦ hv (hv'.symm.trans z)
+
+set_option maxHeartbeats 360000 in
+private theorem positive_tensor_lift
+    (hdeg : Q.degree = 0) (L : Representations.{u} Q.leviPair) (s : ℂ)
+    (hs : ∀ v, L.action Q.gradingInLevi v = s • v)
+    (δ : CompactType A₀) (u : ℂ) (hgr : u ≠ s)
+    (v : (Q.oppositeInducedPair L).V)
+    (he : (Q.oppositeInducedPair L).action (Q.grading : 𝔤) v = u • v) :
+    letI := corestrictRationalComodule (ρ) δ.action
+    letI := (Q.oppositeInducedPair L).coaction
+    ∀ r : Hom ℂ B (Q.oppositeInducedPair L).V (Fin δ.dim → ℂ), r v ≠ 0 →
+    ∃ (n : ℕ) (κ : CompactType A₀),
+      letI := corestrictRationalComodule (ρ) δ.action
+      letI := corestrictRationalComodule (ρ) κ.action
+      letI := L.coaction
+      let E := Q.radicalEnvelopingPositive n
+      letI := Q.radicalEnvelopingPositiveCoaction C.leviPoints C.leviConnected n
+      letI := tensor ℂ B E (Fin κ.dim → ℂ)
+      (∃ f : Hom ℂ B (Fin κ.dim → ℂ) L.V, f.toLinearMap ≠ 0) ∧
+        ∃ i : Hom ℂ B (Fin δ.dim → ℂ) (E ⊗[ℂ] (Fin κ.dim → ℂ)), Function.Injective i := by
+  letI := corestrictRationalComodule (ρ) δ.action
+  letI := (Q.oppositeInducedPair L).coaction
+  intro r hv
+  obtain ⟨n,x,hx⟩ := Q.exists_radicalEnvelopingPositive_preimage_of_eigenvector
+    L.action s hs u hgr v he
   let E := Q.radicalEnvelopingPositive n
   let cE := Q.radicalEnvelopingPositiveCoaction C.leviPoints C.leviConnected n
   letI := cE
   letI := L.coaction
   letI := tensor ℂ B E L.V
-  let Aₙ : Hom ℂ B (E ⊗[ℂ] L.V) O.V :=
-    ⟨Q.radicalEnvelopingPositiveToInduced L.action n,
-      Q.radicalEnvelopingPositiveToInduced_colinear C.leviPoints C.leviConnected L n⟩
-  let F := r.comp (P₀.comp Aₙ)
-  have hFx : F x = v := by
-    change r (P₀ (Aₙ x)) = v
-    rw [show Aₙ x = g v from hx]
-    exact (congrArg r (DFunLike.congr_fun hg v)).trans (hr v)
-  have hF : F.toLinearMap ≠ 0 := fun hz ↦ hv
-    (hFx.symm.trans (LinearMap.congr_fun hz x))
-  obtain ⟨κ, j, hj⟩ := C.exists_nonzero_restriction_to_compactType
-    (E := E) (W := Fin δ.dim → ℂ) hdeg L.coaction F.toLinearMap hF
-  let cK := corestrictRationalComodule (ρ) κ.action
-  letI := cK
-  letI := tensor ℂ B E (Fin κ.dim → ℂ)
-  let F' := F.comp (Hom.tensorMap (Hom.id ℂ B E) j)
-  have hF' : F'.toLinearMap ≠ 0 := hj
-  have hFsurj : Function.Surjective F' := by
-    rcases C.simple_corestrict_of_degree_zero hdeg δ F'.range with hb | ht
-    · exfalso
-      apply hF'
-      apply LinearMap.ext
-      intro w
-      exact TauCeti.Subcomodule.mem_bot.mp (hb ▸ F'.mem_range_self w)
-    · intro x
-      exact Hom.mem_range.mp (ht.symm ▸ TauCeti.Subcomodule.mem_top x)
-  let e : ULift.{u} (Fin δ.dim → ℂ) ≃ₗ[ℂ] (Fin δ.dim → ℂ) := ULift.moduleEquiv
-  letI := transport D₀ e
-  let liftδ := comoduleInverse e (transportHom D₀ e).map_coact
-  have hsurj : Function.Surjective liftδ := e.symm.surjective
-  have hinj : Function.Injective liftδ := e.symm.injective
-  obtain ⟨j', hj'⟩ := C.levi_isLinearlyReductive _ _ (liftδ.comp F') (hsurj.comp hFsurj)
-  have hj'inj : Function.Injective j' := Function.LeftInverse.injective
-    (show Function.LeftInverse (liftδ.comp F') j' from hj')
-  refine ⟨n, κ, ⟨j, ?_⟩, j'.comp liftδ, hj'inj.comp hinj⟩
-  intro hz
-  apply hj
-  rw [hz, TensorProduct.map_zero_right, LinearMap.comp_zero]
+  obtain ⟨Aₙ, hA⟩ := C.radical_positive_map L n
+  let F := r.comp Aₙ
+  have hFx : F x = r v := congrArg r ((LinearMap.congr_fun hA x).trans hx)
+  have hF : F.toLinearMap ≠ 0 := fun hz ↦ hv (hFx.symm.trans (LinearMap.congr_fun hz x))
+  exact ⟨n,C.compact_tensor_section_of_degree_zero hdeg δ cE L.coaction F hF⟩
 
+set_option backward.isDefEq.respectTransparency true in
+set_option backward.isDefEq.respectTransparency.types true in
+set_option maxHeartbeats 320000 in
+/-- A compact type of higher grading in a degree-zero opposite
+comparison quotient has a rational section into a bounded space of
+positive radical words tensored with a single inducing compact type. -/
+theorem exists_degreeZero_higherType_tensorLift
+    (hdeg : Q.degree = 0) (Z : Representations.{u} Q.leviPair) (s : ℂ)
+    (hs : ∀ v, (Q.normalizedLevi Z).action Q.gradingInLevi v = s • v)
+    (X : Representations.{u} P.pairCoordinates)
+    (p : Q.oppositeInducedPair (Q.normalizedLevi Z) ⟶ (R).obj X)
+    (hp : Function.Surjective (linearMap p))
+    (δ : CompactType A₀) (η : C.Weight) (hη : D.IsHighestWeight δ η)
+    (hδ : δ.Occurs X.coaction) (hgr : η C.compactGrading ≠ s) :
+    ∃ (n : ℕ) (κ : CompactType A₀),
+      letI := corestrictRationalComodule (ρ) δ.action
+      letI := corestrictRationalComodule (ρ) κ.action
+      letI := (Q.normalizedLevi Z).coaction
+      let E := Q.radicalEnvelopingPositive n
+      letI := Q.radicalEnvelopingPositiveCoaction C.leviPoints C.leviConnected n
+      letI := tensor ℂ B E (Fin κ.dim → ℂ)
+      (∃ f : Hom ℂ B (Fin κ.dim → ℂ) (Q.normalizedLevi Z).V, f.toLinearMap ≠ 0) ∧
+        ∃ i : Hom ℂ B (Fin δ.dim → ℂ) (E ⊗[ℂ] (Fin κ.dim → ℂ)), Function.Injective i := by
+  let L := Q.normalizedLevi Z
+  letI := corestrictRationalComodule (ρ) δ.action
+  letI := (Q.oppositeInducedPair L).coaction
+  obtain ⟨v,r,he,hv⟩ := C.lifted_grading_vector hdeg _ _ p hp δ η hη
+    (corestricted_nonzero_hom (Q := Q) X δ hδ)
+  exact C.positive_tensor_lift hdeg L s hs δ _ hgr v he r hv
 
 set_option maxHeartbeats 800000 in
 /-- An occurring compact type of higher grading has highest weight equal
@@ -265,9 +357,9 @@ to an inducing compact highest weight plus a nonempty sum of positive
 nilradical roots. The initial type occurs as a subrepresentation of the
 entire determinant-normalized coefficient. -/
 theorem exists_degreeZero_positiveRootDisplacement
-    (hdeg : Q.degree = 0) (Z : GKModule.{u} Q.leviPair) (s : ℂ)
+    (hdeg : Q.degree = 0) (Z : Representations.{u} Q.leviPair) (s : ℂ)
     (hs : ∀ v, (Q.normalizedLevi Z).action Q.gradingInLevi v = s • v)
-    (X : GKModule.{u} P.pairCoordinates)
+    (X : Representations.{u} P.pairCoordinates)
     (p : Q.oppositeInducedPair (Q.normalizedLevi Z) ⟶ (R).obj X)
     (hp : Function.Surjective (linearMap p))
     (δ : CompactType A₀) (η : C.Weight) (hη : D.IsHighestWeight δ η)

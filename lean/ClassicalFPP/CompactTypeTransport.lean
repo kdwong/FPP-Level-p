@@ -31,28 +31,28 @@ theorem corestrictRationalComodule_equiv_cancel
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation]
 
 /-- Isomorphisms of joint modules preserve occurrence of
 every specified rational compact Levi type. -/
-theorem leviType_occurs_pairIso_iff {X Y : GKModule.{u} P}
+theorem leviType_occurs_pairIso_iff {X Y : Representations.{u} P}
     (e : X ≅ Y) (τ : LeviCompactType B) :
     τ.Occurs X.coaction ↔ τ.Occurs Y.coaction := by
-  have forward {X Y : GKModule.{u} P} (e : X ≅ Y)
+  have forward {X Y : Representations.{u} P} (e : X ≅ Y)
       (hτ : τ.Occurs X.coaction) : τ.Occurs Y.coaction := by
     letI := τ.action
     letI := X.coaction
     letI := Y.coaction
     obtain ⟨f, hf⟩ := hτ
     let j : TauCeti.Comodule.Hom ℂ B X.V Y.V :=
-      ⟨GKModule.linearMap e.hom, (GKModule.morphism_intertwines e.hom).2.symm⟩
+      ⟨Representations.linearMap e.hom, (Representations.morphism_intertwines e.hom).2.symm⟩
     refine ⟨j.comp f, ?_⟩
     intro hz
     apply hf
     apply LinearMap.ext
     intro v
-    apply (GKModule.forgetLinear.mapIso e).toLinearEquiv.injective
-    change GKModule.linearMap e.hom (f.toLinearMap v) = _
+    apply (Representations.forgetLinear.mapIso e).toLinearEquiv.injective
+    change Representations.linearMap e.hom (f.toLinearMap v) = _
     exact (LinearMap.congr_fun hz v).trans (map_zero _).symm
   exact ⟨forward e, forward e.symm⟩
 

@@ -7,7 +7,7 @@ import ClassicalFPP.OppositeInducedBottomGrading
 noncomputable section
 
 open CategoryTheory WithConv TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.RationalComodule ClassicalFPP.GKModule ClassicalFPP.LieCochain
+open ClassicalFPP.RationalComodule ClassicalFPP.Representations ClassicalFPP.LieCochain
 open scoped TensorProduct
 
 set_option quotPrecheck false
@@ -20,7 +20,7 @@ variable {A₀ B g₀ κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   [DecidableEq κ]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "hC" => C.ambientPoints
@@ -52,7 +52,7 @@ set_option backward.isDefEq.respectTransparency false in
 spanned by grading eigenvectors, with a lower bound determined by the
 highest weight and the trace on the compact radical. -/
 theorem fixedExteriorTensor_grading_bound
-    (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (μ : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = μ A • v)
     (hpos : ∀ Y : positiveRootSubalgebra D.h D.positiveElement, T.action (Y : P.k) v = 0)
@@ -101,11 +101,11 @@ theorem compactBottomLayer_relativeTensorChainMap_isIso
     (S : κ → TauCeti.Subcoalgebra ℂ B)
     (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
     (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-    (Z : GKModule.{u} Q.leviPair) (param : Module.Dual ℂ Q.C.h)
+    (Z : Representations.{u} Q.leviPair) (param : Module.Dual ℂ Q.C.h)
     (hχ : Q.HasLeviInfinitesimalCharacter Z param)
     (τ : LeviCompactType B) (ξ : C.Weight)
     (hξ : C.IsLeviHighestWeight τ ξ) (hocc : τ.Occurs Z.coaction)
-    (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = (ξ + C.noncompactShift) A • v)
     (hpos : ∀ Y : positiveRootSubalgebra D.h D.positiveElement, T.action (Y : P.k) v = 0) :
@@ -124,6 +124,10 @@ theorem compactBottomLayer_relativeTensorChainMap_isIso
     ring
   obtain ⟨hd, hb⟩ := Q.oppositeInducedCompactSubmodule_contains_lowest_grading hC Z t C.ambient_inclusion_tangent_compactGrading s
     (C.normalizedLevi_grading_of_occurring_highestWeight Z param hχ τ ξ hξ hocc)
+  have hc : (X Z).coaction = (Q.oppositeInducedPair (Q.normalizedLevi Z)).coaction :=
+    inflate_coaction P.k.incl (Q.compactLieAtLeviGroup_inclusion hC)
+      (Q.compactLieAtLeviGroup_adjoint hC) (Q.oppositeInducedPair (Q.normalizedLevi Z))
+  rw [← hc] at hd hb
   exact compactPairRelativeTensorChainMap_isIso_of_weight_bound (H) (MPair) (L)
     (Q.compactLieAtLeviGroup_preservesBracket hC) (hi) hB
     (Q.compactLeviTangentPair_inclusion hC hB) (Q.compactLieAtLeviGroup_adjoint_differential hC)

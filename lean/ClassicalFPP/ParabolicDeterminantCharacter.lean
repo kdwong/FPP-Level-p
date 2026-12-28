@@ -33,7 +33,7 @@ def determinantPairCharacter : PairCharacter Q.leviPair where
   tangent := Q.determinantTrace_tangent
 
 /-- Unitarity follows directly from the established trace and determinant conjugation identities. -/
-theorem determinantPairCharacter_unitary (hP : P.AdjointDefinedOverReal) :
+theorem determinantPairCharacter_unitary [P.pairCoordinates.Presentation] [Q.ambientPair.Presentation] (hP : P.AdjointDefinedOverReal) :
     Q.determinantPairCharacter.IsUnitary (Q.leviPairConjugation hP) := by
   constructor
   · intro x

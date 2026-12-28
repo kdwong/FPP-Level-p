@@ -19,7 +19,7 @@ universe a g u
 variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ
 local notation "Z" => Subalgebra.center ℂ
@@ -28,7 +28,7 @@ local notation "j" => LieSubalgebra.inclusion Q.cartan_le_levi
 
 /-- Every infinitesimal character of the Levi action has a normalized
 Cartan parameter in the inherited positive system. -/
-theorem exists_leviInfinitesimalParameter (X : GKModule.{u} Q.leviPair)
+theorem exists_leviInfinitesimalParameter (X : Representations.{u} Q.leviPair)
     (ψ : Z (U Q.l) →ₐ[ℂ] ℂ) (hψ : HasInfinitesimalCharacter X.action ψ) :
     ∃ lam : Module.Dual ℂ Q.C.h, Q.HasLeviInfinitesimalCharacter X lam := by
   let χ := ψ.comp Q.includeLeviDerivedCenter

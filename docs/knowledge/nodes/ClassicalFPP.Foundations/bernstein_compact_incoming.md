@@ -35,7 +35,7 @@ lean:
   - ClassicalFPP.BernsteinCompactTensorAction
   - ClassicalFPP.CompactCoinvariantTensorCoherence
   declarations:
-  - ClassicalFPP.GKModule.compactCoinvariantHomIso
+  - ClassicalFPP.Representations.compactCoinvariantHomIso
   - ClassicalFPP.PairHecke.bernsteinCompactHomIsoCoinvariantHomology
   - ClassicalFPP.PairHecke.bernsteinCompactHomIsoCoinvariantHomology_precomp
   - ClassicalFPP.PairHecke.bernsteinCompactHomIsoCoinvariantHomology_naturality
@@ -48,7 +48,7 @@ lean:
   - ClassicalFPP.PairHecke.bernsteinCoinvariantIso_reciprocity
   - ClassicalFPP.PairHecke.bernsteinTensorCoinvariantIso_projection
   - ClassicalFPP.PairHecke.bernsteinTensorCoinvariantIso_projection_chain
-  - ClassicalFPP.GKModule.compactCoinvariant_preservesHomology
+  - ClassicalFPP.Representations.compactCoinvariant_preservesHomology
   - ClassicalFPP.PairHecke.bernsteinDerivedCoinvariantIso
   - ClassicalFPP.PairHecke.bernsteinDerivedCoinvariantIso_naturality
   - ClassicalFPP.PairHecke.bernsteinCompactHomIsoCoinvariantHomology_projection
@@ -56,8 +56,8 @@ lean:
   - ClassicalFPP.PairHecke.bernsteinCompactHomIsoRelativeHomology_projection
   - ClassicalFPP.PairHecke.bernsteinCompactHomIsoRelativeHomology_resolution
   - ClassicalFPP.PairHecke.bernsteinCompactHomIsoRelativeHomology_tensorCoefficient
-  - ClassicalFPP.GKModule.compactCoinvariantHomEquiv_tensor
-  - ClassicalFPP.GKModule.compactCoinvariantHomIso_tensor
+  - ClassicalFPP.Representations.compactCoinvariantHomEquiv_tensor
+  - ClassicalFPP.Representations.compactCoinvariantHomIso_tensor
   - ClassicalFPP.PairHecke.bernsteinCompactHomIsoRelativeHomology
   - ClassicalFPP.PairHecke.bernsteinCompactHomIsoRelativeHomology_precomp
   - ClassicalFPP.PairHecke.bernsteinCompactHomIsoRelativeHomology_naturality

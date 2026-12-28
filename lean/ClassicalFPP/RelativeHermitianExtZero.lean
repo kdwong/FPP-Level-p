@@ -7,7 +7,7 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory CategoryTheory.Limits TauCeti.Comodule ClassicalFPP.RationalComodule
-open ClassicalFPP.GKModule Langlands.RealCoveringGroups
+open ClassicalFPP.Representations Langlands.RealCoveringGroups
 open scoped TensorProduct ComplexConjugate
 
 namespace ClassicalFPP.LieCochain
@@ -15,7 +15,7 @@ namespace ClassicalFPP.LieCochain
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -25,7 +25,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
   (hQ : Function.Surjective Q.inclusion) (γ : PairConjugation P)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  (T X : GKModule.{u} P)
+  (T X : Representations.{u} P)
 
 local notation "RT" => relativePairProjectiveResolutionArbitrary H P Q hP hi hB hinc hder hQ T l hl h₁
 local notation "RX" => relativePairProjectiveResolutionArbitrary H P Q hP hi hB hinc hder hQ X l hl h₁
@@ -61,7 +61,7 @@ theorem relativeTensorHermitianCochainIso_augmentation (f : T ⟶ DX) :
     ((restrictedHermitianTranspose_evaluation γ hB hP f x t).symm.trans
       (congrArg (fun z ↦ restrictedHermitianEvaluation T γ hB hP z t) hx').symm))
 
-variable [HasExt.{u} (GKModule.{u} P)]
+variable [HasExt.{u} (Representations.{u} P)]
 
 local notation "K" => relativePairComplex H P Q hP hi hB hinc hder
 local notation "MT" => ChainComplex.linearYonedaObj (Functor.obj

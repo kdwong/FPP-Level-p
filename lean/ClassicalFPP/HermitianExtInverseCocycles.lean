@@ -8,18 +8,18 @@ set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory Opposite WithConv ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] hermitianExtTransposeEquiv
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : GKCoordinates B g} [P.Presentation] (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  [HasExt.{u} (GKModule.{u} P)]
-  (X T : GKModule.{u} P) (R : ProjectiveResolution X)
+  [HasExt.{u} (Representations.{u} P)]
+  (X T : Representations.{u} P) (R : ProjectiveResolution X)
 
 local notation "D" => restrictedHermitianDualFunctor γ hB hP
 local notation "I" => restrictedHermitianDual_injectiveResolution γ hB hP l hl h₁ X R
@@ -27,6 +27,7 @@ local notation "N" => injectiveExtCochains (R := ℂ) (I) T
 local notation "M" => ChainComplex.linearYonedaObj R.complex ℂ (Functor.obj (D) (op T))
 local notation "tr" => restrictedHermitianTranspose γ hB hP
 
+set_option maxHeartbeats 740000 in
 /-- Every prescribed projective cocycle has an actual dual injective
 cocycle whose term is its ordinary Hermitian transpose and whose class
 maps to the prescribed class under the existing Ext transpose. -/
@@ -58,4 +59,4 @@ theorem exists_hermitianExtTranspose_inverse_complex_cocycle (n : ℕ) (θ : (M)
   rw [he] at hc
   exact ⟨α, hα, hc⟩
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

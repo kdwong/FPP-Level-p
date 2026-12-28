@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.LieExact
 
 /-! Induction for the intersection of two stable Lie subalgebras. -/

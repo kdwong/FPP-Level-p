@@ -18,7 +18,7 @@ universe u
 variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 /-- The compact opposite nilradical as a Lie subalgebra of its compact parabolic. -/
@@ -61,7 +61,7 @@ private theorem nilradicalBracket_atPoint (p : B →ₐ[ℂ] ℂ) (x y : N) :
     (Q.compactOppositeParabolicPair_preservesBracket hC hB)).map_lie ((iN) x) ((iN) y)
   simpa only [atPointLieEquiv_apply, Q.nilradicalInclusion_atPoint hC hB] using he
 
-variable (Y : GKModule.{u} (Q.compactOppositeParabolicPair hC hB))
+variable (Y : Representations.{u} (Q.compactOppositeParabolicPair hC hB))
 
 local notation "ρN" => Y.action.toLinearMap.comp (LieHom.toLinearMap (LieSubalgebra.incl (Q.compactOppositeNilradical)))
 

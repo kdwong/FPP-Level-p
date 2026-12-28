@@ -7,7 +7,7 @@ import ClassicalFPP.DeterminantIsotypicUntwist
 noncomputable section
 
 open CategoryTheory Opposite Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.SectionFour
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.SectionFour
 open scoped TensorProduct ComplexConjugate
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -72,7 +72,7 @@ variable {A₀ B g₀ ι κ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
@@ -82,16 +82,11 @@ variable {A₀ B g₀ ι κ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
   (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-  (Z : GKModule.{0} Q.leviPair) (hreal : P.AdjointDefinedOverReal)
+  (Z : Representations.{0} Q.leviPair) (hreal : P.AdjointDefinedOverReal)
   (bZ : Z.InvariantHermitianForm (Q.leviPairConjugation hreal))
-  [pA : EnoughProjectives (GKModule.{0} Q.ambientPair)]
-  [pQ : EnoughProjectives (GKModule.{0} (Q.compactOppositeParabolicPair hC hB))]
-  [pL : EnoughProjectives (GKModule.{0} (Q.compactLieAtLeviGroup hC))]
-
-local notation "X" => Q.rightCohomologicalInduction Q.degree Z
-local notation "γP" => P.pairCoordinatesConjugation hreal
-local notation "ResK" => restrictLieFunctor P.k.incl
-  (P.compactLiePair_inclusion hC) (P.compactLiePair_adjoint hC)
+  [pA : EnoughProjectives (Representations.{0} Q.ambientPair)]
+  [pQ : EnoughProjectives (Representations.{0} (Q.compactOppositeParabolicPair hC hB))]
+  [pL : EnoughProjectives (Representations.{0} (Q.compactLieAtLeviGroup hC))]
 
 variable {d : CompactWeightData P}
   (C : BottomLayerCartan d Q)

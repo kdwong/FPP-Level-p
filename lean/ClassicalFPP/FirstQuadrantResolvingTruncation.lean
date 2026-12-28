@@ -13,15 +13,15 @@ namespace ClassicalFPP
 
 local notation "s" => ComplexShape.up ℕ
 
-namespace GKModule
+namespace Representations
 
 universe u
 
 variable {B g : Type*} [CommRing B] [Bialgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g}
+  {P : GKCoordinates B g} [P.Presentation]
 
 set_option hygiene false in
-local notation "C" => GKModule.{u} P
+local notation "C" => Representations.{u} P
 
 attribute [local instance] hasTotal_natCochain
 
@@ -115,6 +115,6 @@ def totalHomologyIso_singleColumn (q : ℕ) :
   HomologicalComplex.homologyMapIso (totalIso_singleColumn K p h).symm (p + q) ≪≫
     (K.X p).extendHomologyIso (e) (j := q) rfl
 
-end GKModule
+end Representations
 
 end ClassicalFPP

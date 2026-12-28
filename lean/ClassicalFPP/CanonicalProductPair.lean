@@ -82,11 +82,11 @@ end Coactions
 
 private def compactRestrictionOfCoordinate
     {C D L : Type*} [CommRing C] [HopfAlgebra ℂ C] [CommRing D] [HopfAlgebra ℂ D]
-    [LieRing L] [LieAlgebra ℂ L] (P : PairCoordinates C L) (Q : PairCoordinates D L)
+    [LieRing L] [LieAlgebra ℂ L] (P : GKCoordinates C L) (Q : GKCoordinates D L)
     (f : C →ₐc[ℂ] D)
     (hi : Q.inclusion = P.inclusion.comp (coordinateTangentMap f))
     (ha : Q.adjoint.coact = (f.toCoalgHom.toLinearMap.lTensor L).comp P.adjoint.coact) :
-    PairCoordinates.CompactRestriction P Q where
+    GKCoordinates.CompactRestriction P Q where
   coordinate := f
   tangent := coordinateTangentMap f
   inclusion_eq := hi
@@ -94,9 +94,9 @@ private def compactRestrictionOfCoordinate
   adjoint_eq := ha
 
 /-- The compact restriction with no change of group or Lie algebra. -/
-def PairCoordinates.CompactRestriction.identity
+def GKCoordinates.CompactRestriction.identity
     {C L : Type*} [CommRing C] [HopfAlgebra ℂ C] [LieRing L] [LieAlgebra ℂ L]
-    (P : PairCoordinates C L) : PairCoordinates.CompactRestriction P P :=
+    (P : GKCoordinates C L) : GKCoordinates.CompactRestriction P P :=
   compactRestrictionOfCoordinate P P (BialgHom.id ℂ C)
     (by rw [coordinateTangentMap_id, LieHom.comp_id])
     (by rw [← corestrict_coact, corestrict_id])
@@ -106,11 +106,11 @@ universe u
 variable {A₁ A₂ g h : Type u} [CommRing A₁] [HopfAlgebra ℝ A₁]
   [CommRing A₂] [HopfAlgebra ℝ A₂]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  (Q₁ : PairCoordinates (ℂ ⊗[ℝ] A₁) g) (Q₂ : PairCoordinates (ℂ ⊗[ℝ] A₂) h)
+  (Q₁ : GKCoordinates (ℂ ⊗[ℝ] A₁) g) (Q₂ : GKCoordinates (ℂ ⊗[ℝ] A₂) h)
 
 include Q₁ Q₂ in
 /-- The algebraic pair of the literal product in Corollary 10.2. -/
-def productPairCoordinates : PairCoordinates (ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂)) (g × h) where
+def productPairCoordinates : GKCoordinates (ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂)) (g × h) where
   inclusion := (Q₁.inclusion.comp (coordinateTangentMap (A := ℂ ⊗[ℝ] A₁) (B := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂)) (productCoordinateInl A₁ A₂))).prod
     (Q₂.inclusion.comp (coordinateTangentMap (A := ℂ ⊗[ℝ] A₂) (B := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂)) (productCoordinateInr A₁ A₂)))
   adjoint := product (corestrict Q₁.adjoint (productCoordinateInl A₁ A₂))
@@ -120,7 +120,7 @@ set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The first compact restriction of the product pair is canonical. -/
 def productPairCoordinates_leftRestriction :
-    PairCoordinates.CompactRestriction (productPairCoordinates Q₁ Q₂) (leftProductPair Q₁) := by
+    GKCoordinates.CompactRestriction (productPairCoordinates Q₁ Q₂) (leftProductPair Q₁) := by
   refine compactRestrictionOfCoordinate (C := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
     (D := ℂ ⊗[ℝ] A₁) (productPairCoordinates Q₁ Q₂)
     (leftProductPair Q₁) (productCoordinateFst A₁ A₂) ?_ ?_
@@ -158,7 +158,7 @@ set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The second compact restriction of the product pair is canonical. -/
 def productPairCoordinates_rightRestriction :
-    PairCoordinates.CompactRestriction (productPairCoordinates Q₁ Q₂) (rightProductPair Q₂) := by
+    GKCoordinates.CompactRestriction (productPairCoordinates Q₁ Q₂) (rightProductPair Q₂) := by
   refine compactRestrictionOfCoordinate (C := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
     (D := ℂ ⊗[ℝ] A₂) (productPairCoordinates Q₁ Q₂)
     (rightProductPair Q₂) (productCoordinateSnd A₁ A₂) ?_ ?_
@@ -195,14 +195,14 @@ def productPairCoordinates_rightRestriction :
 section RestrictFirst
 
 variable {A₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
-  {Q₀ : PairCoordinates (ℂ ⊗[ℝ] A₀) g} (r : PairCoordinates.CompactRestriction Q₁ Q₀)
+  {Q₀ : GKCoordinates (ℂ ⊗[ℝ] A₀) g} (r : GKCoordinates.CompactRestriction Q₁ Q₀)
 
 local notation "p₁" => productCoordinateInl A₁ A₂
 local notation "p₂" => productCoordinateInr A₁ A₂
 local notation "q₁" => productCoordinateInl A₀ A₂
 local notation "q₂" => productCoordinateInr A₀ A₂
 local notation "f" => productCoordinateLift A₁ A₂ (B := ℂ ⊗[ℝ] (A₀ ⊗[ℝ] A₂))
-  (BialgHom.comp q₁ (PairCoordinates.CompactRestriction.coordinate r)) q₂
+  (BialgHom.comp q₁ (GKCoordinates.CompactRestriction.coordinate r)) q₂
 local notation "Cₚ" => ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂)
 local notation "Dₚ" => ℂ ⊗[ℝ] (A₀ ⊗[ℝ] A₂)
 local notation "t₁" => coordinateTangentMap (A := ℂ ⊗[ℝ] A₁) (B := Cₚ) p₁
@@ -216,7 +216,7 @@ set_option maxHeartbeats 1200000 in
 /-- Restriction of the central compact group in a product of algebraic
 pairs, leaving the second compact group and Lie algebra unchanged. -/
 def productPairCoordinates_restrictFirst :
-    PairCoordinates.CompactRestriction (productPairCoordinates Q₁ Q₂) (productPairCoordinates Q₀ Q₂) := by
+    GKCoordinates.CompactRestriction (productPairCoordinates Q₁ Q₂) (productPairCoordinates Q₀ Q₂) := by
   have h₁ : (f).comp (p₁) = (q₁).comp r.coordinate := productCoordinateLift_inl A₁ A₂ _ _
   have h₂ : (f).comp (p₂) = (q₂) := productCoordinateLift_inr A₁ A₂ _ _
   refine compactRestrictionOfCoordinate (C := Cₚ) (D := Dₚ) (productPairCoordinates Q₁ Q₂)
@@ -255,7 +255,7 @@ theorem productPairCoordinates_restrictFirst_identity_coordinate :
     (productPairCoordinates_restrictFirst Q₁ Q₂ (.identity Q₁)).coordinate =
       BialgHom.id ℂ (ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂)) := by
   rw [productPairCoordinates_restrictFirst_coordinate]
-  have hidentity : (PairCoordinates.CompactRestriction.identity Q₁).coordinate =
+  have hidentity : (GKCoordinates.CompactRestriction.identity Q₁).coordinate =
       BialgHom.id ℂ (ℂ ⊗[ℝ] A₁) := rfl
   rw [hidentity, BialgHom.comp_id, productCoordinateLift_self]
 

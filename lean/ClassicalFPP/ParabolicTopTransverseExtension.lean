@@ -9,7 +9,7 @@ set_option Elab.async false
 set_option maxHeartbeats 1000000
 
 open CategoryTheory CochainComplex.HomComplex LieAlgebra Langlands.RealCoveringGroups TauCeti.Comodule
-open ClassicalFPP.GKModule ClassicalFPP.LieCochain ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.LieCochain ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 attribute [local instance 100] LieRing.ofAssociativeRing
@@ -21,8 +21,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  (Q : ProperThetaStableParabolic P B) (hB : AlgebraicPointsSeparate B)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation] (hB : AlgebraicPointsSeparate B)
 
 local notation "N" => P.k.comap Q.u.incl
 local notation "T" => Q.u ⧸ (N).toSubmodule
@@ -130,7 +130,7 @@ theorem parabolicTopTransverseExtension_postcompose
 /-- The alternating-map extension agrees with the extension on an ambient
 coefficient after forgetting the Levi action. -/
 theorem parabolicTopTransverseExtension_agrees_ambient
-    (X : GKModule.{u} Q.ambientPair) (a : ℕ)
+    (X : Representations.{u} Q.ambientPair) (a : ℕ)
     (f : LieCochain.Cochain N (L →ₗ[ℂ] X.V) a) :
     Q.parabolicTopTransverseExtension a f = Q.extendTransverseCochain hB X a f := by
   let y := Q.extendTransverseCochain hB X a f
@@ -143,7 +143,7 @@ theorem parabolicTopTransverseExtension_agrees_ambient
   exact ((Q.parabolicTopTransverseRestriction a).apply_symm_apply f).trans
     (Q.topTransverseCochainExtension_restrict hB X a f).symm
 
-variable (W : GKModule.{u} Q.parabolicPair)
+variable (W : Representations.{u} Q.parabolicPair)
 
 local notation "ρ" => W.action.comp (j)
 local notation "ρN" => (ρ).comp (N).incl

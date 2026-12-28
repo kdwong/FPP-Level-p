@@ -5,15 +5,15 @@ noncomputable section
 
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 variable {A g : Type*} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g}
+  {P : GKCoordinates A g} [R : P.Presentation]
 
 local notation "Hom" => TauCeti.Comodule.Hom ℂ A
 
 /-- A morphism of joint modules is a morphism of the underlying comodules. -/
-def toComoduleHom {X Y : GKModule P} {f : X.V →ₗ[ℂ] Y.V} (hf : X.Intertwines Y f) :
+def toComoduleHom {X Y : Representations P} {f : X.V →ₗ[ℂ] Y.V} (hf : X.Intertwines Y f) :
     letI := X.coaction
     letI := Y.coaction
     Hom X.V Y.V :=
@@ -22,12 +22,12 @@ def toComoduleHom {X Y : GKModule P} {f : X.V →ₗ[ℂ] Y.V} (hf : X.Intertwin
   ⟨f, hf.2.symm⟩
 
 /-- A rational submodule of a joint module preserved by the Lie algebra. -/
-structure StableSubmodule (X : GKModule P) where
+structure StableSubmodule (X : Representations P) where
   carrier : letI := X.coaction; TauCeti.Subcomodule ℂ A X.V
   stable : letI := X.coaction; ∀ Z v, v ∈ carrier → X.action Z v ∈ carrier
 
 /-- The kernel of a pair morphism is simultaneously stable. -/
-def stableKernel {X Y : GKModule P} {f : X.V →ₗ[ℂ] Y.V} (hf : X.Intertwines Y f) :
+def stableKernel {X Y : Representations P} {f : X.V →ₗ[ℂ] Y.V} (hf : X.Intertwines Y f) :
     X.StableSubmodule := by
   letI := X.coaction
   letI := Y.coaction
@@ -39,7 +39,7 @@ def stableKernel {X Y : GKModule P} {f : X.V →ₗ[ℂ] Y.V} (hf : X.Intertwine
   rw [h, hv, map_zero]
 
 /-- The image of a pair morphism is simultaneously stable. -/
-def stableImage {X Y : GKModule P} {f : X.V →ₗ[ℂ] Y.V} (hf : X.Intertwines Y f) :
+def stableImage {X Y : Representations P} {f : X.V →ₗ[ℂ] Y.V} (hf : X.Intertwines Y f) :
     Y.StableSubmodule := by
   letI := X.coaction
   letI := Y.coaction
@@ -87,13 +87,13 @@ def ofStableSubcomodule
     (hcov : letI := P.adjoint
       letI := TauCeti.Comodule.tensor ℂ A g V
       ∃ f : Hom (g ⊗[ℂ] V) V, f.toLinearMap = TensorProduct.lift act.toLinearMap) :
-    GKModule.{v} P := by
+    Representations.{v} P := by
   letI := P.adjoint
   let S₀ := ↥S
   letI : TauCeti.Comodule ℂ A S₀ := S.instComodule
   let i : Hom S₀ V := S.subtype
   let α := restrictedAction act S hstable
-  refine ⟨ModuleCat.of ℂ S₀, α, S.instComodule, (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩⟩
+  refine ofCoaction (ModuleCat.of ℂ S₀) α (S.instComodule) ?_ ?_
   · intro D
     apply LinearMap.ext
     intro v
@@ -141,12 +141,12 @@ end Restriction
 
 namespace StableSubmodule
 
-variable {X : GKModule P} (S : X.StableSubmodule)
+variable {X : Representations P} (S : X.StableSubmodule)
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-- A simultaneously stable subspace inherits the two compatible actions. -/
-def asGKModule : GKModule P :=
+def asGK : Representations P :=
   letI := X.coaction
   ofStableSubcomodule X.action S.carrier S.stable
     (fun D v _ ↦ LinearMap.congr_fun (X.differential D) v) X.covariance
@@ -191,7 +191,7 @@ private def quotientAction : g →ₗ⁅ℂ⁆ Module.End ℂ S.quotientSpace :=
       Module.End.mul_apply, map_sub]
 
 /-- The quotient by a simultaneously stable subspace is an algebraic joint module. -/
-def quotientGKModule : GKModule P := by
+def quotientGK : Representations P := by
   letI := X.coaction
   letI := P.adjoint
   let Q := S.quotientSpace
@@ -200,7 +200,7 @@ def quotientGKModule : GKModule P := by
   let α := S.quotientAction
   have hq (Z : g) (v : X.V) : α Z (q v) = q (X.action Z v) := rfl
   have hsurj : Function.Surjective q := S.carrier.carrier.mkQ_surjective
-  refine ⟨ModuleCat.of ℂ Q, α, RationalComodule.quotient S.carrier, (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩⟩
+  refine ofCoaction (ModuleCat.of ℂ Q) α (RationalComodule.quotient S.carrier) ?_ ?_
   · intro D
     apply LinearMap.ext
     intro v
@@ -238,25 +238,43 @@ def quotientGKModule : GKModule P := by
     rw [← ht, ← LinearMap.rTensor_comp_apply, hE, LinearMap.rTensor_comp_apply, hf, he, hq']
 
 
+theorem coaction_asGK :
+    letI := X.coaction
+    S.asGK.coaction = S.carrier.instComodule := by
+  letI := X.coaction
+  exact R.action_injective (action_coaction S.asGK)
+
+theorem coaction_quotientGK :
+    letI := X.coaction
+    S.quotientGK.coaction = RationalComodule.quotient S.carrier := by
+  letI := X.coaction
+  exact R.action_injective (action_coaction S.quotientGK)
+
 /-- The inclusion of an algebraic pair submodule. -/
-def inclusion : S.asGKModule.V →ₗ[ℂ] X.V :=
+def inclusion : S.asGK.V →ₗ[ℂ] X.V :=
   letI := X.coaction
   S.carrier.subtype.toLinearMap
 
-theorem inclusion_intertwines : S.asGKModule.Intertwines X S.inclusion := by
+theorem inclusion_intertwines : S.asGK.Intertwines X S.inclusion := by
   let _ := X.coaction
-  exact ⟨fun _ _ ↦ rfl, S.carrier.subtype.map_coact.symm⟩
+  refine ⟨fun _ _ ↦ rfl, ?_⟩
+  unfold coact
+  rw [S.coaction_asGK]
+  exact S.carrier.subtype.map_coact.symm
 
 /-- The projection to an algebraic pair quotient. -/
-def projection : X.V →ₗ[ℂ] S.quotientGKModule.V :=
+def projection : X.V →ₗ[ℂ] S.quotientGK.V :=
   letI := X.coaction
   S.carrier.carrier.mkQ
 
-theorem projection_intertwines : X.Intertwines S.quotientGKModule S.projection := by
+theorem projection_intertwines : X.Intertwines S.quotientGK S.projection := by
   let _ := X.coaction
   let _ := RationalComodule.quotient S.carrier
-  exact ⟨fun _ _ ↦ rfl, (RationalComodule.quotientMap S.carrier).map_coact.symm⟩
+  refine ⟨fun _ _ ↦ rfl, ?_⟩
+  unfold coact
+  rw [S.coaction_quotientGK]
+  exact (RationalComodule.quotientMap S.carrier).map_coact.symm
 
 end StableSubmodule
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

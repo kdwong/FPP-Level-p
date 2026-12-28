@@ -4,12 +4,12 @@ import ClassicalFPP.ResolutionExt
 noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (hB : AlgebraicPointsSeparate B)
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
-  (K : ChainComplex (GKModule.{u} P) ℕ) (V : GKModule.{u} P)
+  {P : GKCoordinates B g} [P.Presentation] (hB : AlgebraicPointsSeparate B)
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V]
+  (K : ChainComplex (Representations.{u} P) ℕ) (V : Representations.{u} P)
 
 /-- Tensor–Hom transposition in every degree identifies the two equivariant Hom complexes. -/
 def tensorHomCochainIso :
@@ -25,4 +25,4 @@ def tensorHomCochainIso :
   intro f
   exact (tensorDualHomLinearEquiv_precomp hB T (K.d j i) f).symm
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

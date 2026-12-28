@@ -7,7 +7,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
-open CategoryTheory Opposite WithConv ClassicalFPP.RationalComodule ClassicalFPP.GKModule
+open CategoryTheory Opposite WithConv ClassicalFPP.RationalComodule ClassicalFPP.Representations
 
 namespace ClassicalFPP.LieCochain
 
@@ -20,7 +20,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp H.incl.toLinearMap)
@@ -32,8 +32,8 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
   (hQ : Function.Surjective Q.inclusion) (hred : IsLinearlyReductive.{u} B)
   (γ : PairConjugation P)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  [HasExt.{u} (GKModule.{u} P)]
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] (X : GKModule.{u} P)
+  [HasExt.{u} (Representations.{u} P)]
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V] (X : Representations.{u} P)
   (R : ProjectiveResolution X)
 
 local notation "RT" => relativePairProjectiveResolutionTensor H P Q hP hi hB hinc hder hQ hred T

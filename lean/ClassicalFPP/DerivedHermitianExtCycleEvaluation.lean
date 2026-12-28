@@ -12,7 +12,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory Opposite WithConv
-open ClassicalFPP.CompactHecke ClassicalFPP.RationalComodule ClassicalFPP.GKModule
+open ClassicalFPP.CompactHecke ClassicalFPP.RationalComodule ClassicalFPP.Representations
 open scoped ComplexConjugate BigOperators TensorProduct
 
 namespace ClassicalFPP.PairHecke
@@ -30,18 +30,18 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  [EnoughProjectives (GKModule.{u} Q)] [HasExt.{u} (GKModule.{u} Q)]
+  [EnoughProjectives (Representations.{u} Q)] [HasExt.{u} (Representations.{u} Q)]
   (γP : PairConjugation P) (hC : AlgebraicPointsSeparate C)
   (γQ : PairConjugation Q) (hB : AlgebraicPointsSeparate B)
   (lC : WithConv (C →ₗ[ℂ] ℂ)) (hlC : IsLeftIntegral lC) (h₁C : lC (1 : C) = 1)
   (lB : WithConv (B →ₗ[ℂ] ℂ)) (hlB : IsLeftIntegral lB) (h₁B : lB (1 : B) = 1)
   (hLie : ∀ x, γP.lie x = γQ.lie x)
   (hCoord : ∀ c, r.coordinate (γP.coordinate.equiv c) = γQ.coordinate.equiv (r.coordinate c))
-  (X : GKModule.{u} Q) (R : ProjectiveResolution X) (n : ℕ)
-  (U : GKModule.{u} P) [Projective U]
+  (X : Representations.{u} Q) (R : ProjectiveResolution X) (n : ℕ)
+  (U : Representations.{u} P) [Projective U]
 
 local notation "Ind" => bernsteinFunctor D hD hDfin S hS hSfin r hP hQ
 local notation "DInd" => bernsteinDerived D hD hDfin S hS hSfin r hP hQ n
@@ -95,7 +95,7 @@ theorem derivedHermitianExtEvaluation_sum_compact_generators
       ∑ i ∈ s, conj (restrictedHermitianFunctorEvaluation (Ur) γQ hB hQ
         (linearMap ((MR).iCycles n θ) (x i)) ((arg) (b₀ i) u₀)) := by
   classical
-  let : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
+  let : EnoughInjectives (Representations.{u} Q) := enoughInjectives hQ
   let ξ := (projectiveHomologyIsoExt (R := ℂ) R ((HQ).obj (op (Ur))) n).hom ((MR).homologyπ n θ)
   let f := (rec).symm ξ
   obtain ⟨β, hβ, hc⟩ := exists_derivedHermitianExtHomEquiv_inverse_cocycle
@@ -169,7 +169,7 @@ theorem derivedHermitianExtEvaluation_projective_cycle_eventually (θ : (MR).cyc
         ((MR).homologyπ n θ)) u₀ (linearMap (a).inv (linearMap ((J).homologyπ n) z)) =
       conj (restrictedHermitianFunctorEvaluation (Ur) γQ hB hQ
         (linearMap ((MR).iCycles n θ) x) u₀) := by
-  letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
+  letI : EnoughInjectives (Representations.{u} Q) := enoughInjectives hQ
   let ξ := (projectiveHomologyIsoExt (R := ℂ) R ((HQ).obj (op (Ur))) n).hom ((MR).homologyπ n θ)
   let f := (rec).symm ξ
   obtain ⟨β, hβ, hc⟩ := exists_derivedHermitianExtHomEquiv_inverse_cocycle

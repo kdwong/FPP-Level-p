@@ -20,19 +20,19 @@ namespace ClassicalFPP.BottomLayerCartan
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-section GKModule
+section Representations
 
 universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 /-- The prescribed compact quotient identification for arbitrary finite
 irreducible compact joint modules and arbitrary base universes. -/
 theorem compactPair_nilradical_equiv_determinantTwist
-    (T : GKModule.{u} (P.compactLiePair C.ambientPoints)) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} (P.compactLiePair C.ambientPoints)) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (μ : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ H : D.h, T.action (H : P.k) v = μ H • v)
     (hpos : ∀ Y : positiveRootSubalgebra D.h D.positiveElement,
@@ -72,12 +72,12 @@ theorem compactPair_nilradical_equiv_determinantTwist
       ((Q.noncompactDeterminantTwist_highestWeight_iff C τ ξ).mpr hτ)
   exact C.exists_rationalEquiv_of_same_leviHighestWeight hs σ.simple μ hW hσ
 
-end GKModule
+end Representations
 
 variable {A₀ B g₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 /-- For every original bottom-layer Cartan and parabolic, the actual

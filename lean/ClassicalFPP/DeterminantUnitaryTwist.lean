@@ -17,7 +17,7 @@ universe a g v
 variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hP : P.AdjointDefinedOverReal)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
@@ -69,7 +69,7 @@ theorem determinantCharacter_conjugate_mul (p : WithConv (B →ₐ[ℂ] ℂ)) :
     ← show T.det = p.ofConv Q.determinantCharacter from det_atPoint p.ofConv Q.radicalCoaction,
     ← hdet, ← LinearMap.det_comp, hid, LinearMap.det_id]
 
-variable (Z : GKModule.{v} Q.leviPair)
+variable (Z : Representations.{v} Q.leviPair)
 
 private theorem determinantPower_tangent (D : AlgebraicGroupLieAlgebra ℂ B) (n : ℕ) :
     tangentFunctional B D (Q.determinantCharacter ^ n) =
@@ -96,7 +96,7 @@ private theorem determinantTrace_eq_halfTrace (n : ℕ) (x : Q.l) :
 
 /-- The real half-trace deformation at parameter twice a nonnegative integer
 is a genuine algebraic joint module, obtained by the corresponding determinant power. -/
-def determinantPowerLevi (n : ℕ) : GKModule.{v} Q.leviPair :=
+def determinantPowerLevi (n : ℕ) : Representations.{v} Q.leviPair :=
   Z.twistCharacter ⟨Q.determinantCharacter ^ n, Q.determinantCharacter_groupLike.pow⟩
     (characterTwistAt Z.V Z.action Q.leviRhoUCharacter (2 * (n : ℂ)))
     ((n : ℂ) • Q.determinantTrace)
@@ -116,9 +116,16 @@ theorem determinantPowerLevi_action (n : ℕ) :
     (Q.determinantPowerLevi Z n).action =
       characterTwistAt Z.V Z.action Q.leviRhoUCharacter (2 * (n : ℂ)) := rfl
 
+theorem determinantPowerLevi_coaction (n : ℕ) :
+    (Q.determinantPowerLevi Z n).coaction =
+      (letI := Z.coaction
+       twist (V := Z.V) ⟨Q.determinantCharacter ^ n, Q.determinantCharacter_groupLike.pow⟩) :=
+  Q.leviPresentation.action_injective (Representations.action_coaction (Q.determinantPowerLevi Z n))
+
 private theorem determinantPowerLevi_atPoint (n : ℕ) (p : B →ₐ[ℂ] ℂ) (x : Z.V) :
     atPoint p (Q.determinantPowerLevi Z n).coaction x =
       p (Q.determinantCharacter ^ n) • atPoint p Z.coaction x := by
+  rw [Q.determinantPowerLevi_coaction]
   change LinearMap.tensorComponent p.toLinearMap (shift Z.V (Q.determinantCharacter ^ n) (Z.coact x)) =
     p (Q.determinantCharacter ^ n) • LinearMap.tensorComponent p.toLinearMap (Z.coact x)
   generalize Z.coact x = t

@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import ClassicalFPP.HeckeTensorOrder
 import ClassicalFPP.PairHeckeMultipliers
 
@@ -15,7 +16,7 @@ variable {C ι g h : Type*} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates C h}
+  {P : GKCoordinates C g} {Q : GKCoordinates C h}
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (j : h →ₗ⁅ℂ⁆ g)

@@ -7,11 +7,11 @@ noncomputable section
 open CategoryTheory Opposite ClassicalFPP.RationalComodule
 open scoped ComplexConjugate
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : GKCoordinates B g} [P.Presentation] (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "D" => restrictedHermitianDualFunctor γ hB hP
@@ -20,7 +20,7 @@ local notation "ev" => fun X ↦ restrictedHermitianEvaluation X γ hB hP
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Hermitian transposition is additive on the full equivariant Hom space. -/
-theorem restrictedHermitianTranspose_add {X Y : GKModule.{u} P}
+theorem restrictedHermitianTranspose_add {X Y : Representations.{u} P}
     (f k : X ⟶ (D).obj (op Y)) : tr (f + k) = tr f + tr k := by
   apply hom_ext
   apply LinearMap.ext
@@ -32,7 +32,7 @@ theorem restrictedHermitianTranspose_add {X Y : GKModule.{u} P}
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The scalar in Hermitian transposition is conjugated. -/
-theorem restrictedHermitianTranspose_smul {X Y : GKModule.{u} P}
+theorem restrictedHermitianTranspose_smul {X Y : Representations.{u} P}
     (a : ℂ) (f : X ⟶ (D).obj (op Y)) : tr (a • f) = conj a • tr f := by
   apply hom_ext
   apply LinearMap.ext
@@ -44,14 +44,14 @@ theorem restrictedHermitianTranspose_smul {X Y : GKModule.{u} P}
     restrictedHermitianTranspose_evaluation, smul_eq_mul, map_mul]
 
 /-- Transposition gives an additive equivalence of the equivariant Hom spaces. -/
-def restrictedHermitianTransposeAddEquiv (X Y : GKModule.{u} P) :
+def restrictedHermitianTransposeAddEquiv (X Y : Representations.{u} P) :
     (X ⟶ (D).obj (op Y)) ≃+ (Y ⟶ (D).obj (op X)) where
   toEquiv := restrictedHermitianTransposeEquiv γ hB hP
   map_add' := restrictedHermitianTranspose_add γ hB hP
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Transposition converts dual postcomposition to precomposition. -/
-theorem restrictedHermitianTranspose_postcompose {X Y Y' : GKModule.{u} P}
+theorem restrictedHermitianTranspose_postcompose {X Y Y' : Representations.{u} P}
     (f : X ⟶ (D).obj (op Y)) (a : Y' ⟶ Y) :
     tr (f ≫ (D).map a.op) = a ≫ tr f := by
   apply hom_ext
@@ -65,7 +65,7 @@ theorem restrictedHermitianTranspose_postcompose {X Y Y' : GKModule.{u} P}
   rw [restrictedHermitianTranspose_evaluation, restrictedHermitianTranspose_evaluation]
   exact congrArg conj (restrictedHermitianDualFunctor_evaluation γ hB hP a (linearMap f x) y)
 
-variable (K : ChainComplex (GKModule.{u} P) ℕ) (T : GKModule.{u} P)
+variable (K : ChainComplex (Representations.{u} P) ℕ) (T : Representations.{u} P)
 
 local notation "Kh" => Functor.obj (Functor.mapHomologicalComplex (D) (ComplexShape.up ℕ)) (HomologicalComplex.op K)
 local notation "A" => Functor.obj
@@ -96,9 +96,9 @@ theorem hermitianTransposeCochainIso_evaluation (n : ℕ) (f : T ⟶ (D).obj (op
 set_option backward.isDefEq.respectTransparency false in
 /-- The actual cochain transposition commutes with every chain map in the resolved coefficient. -/
 theorem hermitianTransposeCochainIso_naturality
-    (L : ChainComplex (GKModule.{u} P) ℕ) (f : K ⟶ L) :
+    (L : ChainComplex (Representations.{u} P) ℕ) (f : K ⟶ L) :
     let q := ((D).mapHomologicalComplex (ComplexShape.up ℕ)).map
-      ((HomologicalComplex.opFunctor (GKModule.{u} P) (ComplexShape.down ℕ)).map f.op)
+      ((HomologicalComplex.opFunctor (Representations.{u} P) (ComplexShape.down ℕ)).map f.op)
     ((Functor.obj (linearCoyoneda ℤ _) (op T)).mapHomologicalComplex (ComplexShape.up ℕ)).map q ≫
         (hermitianTransposeCochainIso γ hB hP K T).hom =
       (hermitianTransposeCochainIso γ hB hP L T).hom ≫
@@ -111,4 +111,4 @@ theorem hermitianTransposeCochainIso_naturality
   change tr (α ≫ (D).map (f.f n).op) = f.f n ≫ tr α
   exact restrictedHermitianTranspose_postcompose γ hB hP α (f.f n)
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

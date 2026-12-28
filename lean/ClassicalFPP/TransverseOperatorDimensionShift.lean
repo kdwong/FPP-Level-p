@@ -20,61 +20,61 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  (Q : ProperThetaStableParabolic P B) (hB : AlgebraicPointsSeparate B)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation] (hB : AlgebraicPointsSeparate B)
 
 local notation "N" => P.k.comap Q.u.incl
 local notation "T" => Q.u ⧸ (P.k.comap Q.u.incl).toSubmodule
 local notation "R" => Q.noncompactRadicalDegree
 local notation "L" => (⋀[ℂ]^R T)
 local notation "m" => Module.finrank ℂ Q.u
-local notation:max "ρ" X:arg => ((GKModule.action X).comp Q.u.incl).toLinearMap
+local notation:max "ρ" X:arg => ((Representations.action X).comp Q.u.incl).toLinearMap
 local notation "b" => (LieAlgebra.ad ℂ Q.u).toLinearMap
 local notation:max "d" X:arg n:arg => differential (Q.compactRadicalCochainCoefficient X R).toLinearMap
   (LieAlgebra.ad ℂ N).toLinearMap n
 local notation:max "D" X:arg n:arg => differential (ρ X) b n
-local notation:max "C" X:arg t:arg => Cochain Q.u (GKModule.V X) t
-local notation:max "M" X:arg t:arg => Cochain N (L →ₗ[ℂ] (GKModule.V X)) t
+local notation:max "C" X:arg t:arg => Cochain Q.u (Langlands.HarishChandra.GK.V X) t
+local notation:max "M" X:arg t:arg => Cochain N (L →ₗ[ℂ] (Langlands.HarishChandra.GK.V X)) t
 
 /-- Coboundaries in alternating-cochain coordinates, including degree zero. -/
-def nilradicalCoboundarySpace (X : GKModule.{u} Q.ambientPair) :
+def nilradicalCoboundarySpace (X : Representations.{u} Q.ambientPair) :
     (t : ℕ) → Submodule ℂ (C X t)
   | 0 => ⊥
   | t + 1 => LinearMap.range (D X t)
 
 local notation:max "Bnd" X:arg t:arg => Q.nilradicalCoboundarySpace X t
 
-private theorem nilradicalCoboundarySpace_reindex (X : GKModule.{u} Q.ambientPair)
+private theorem nilradicalCoboundarySpace_reindex (X : Representations.{u} Q.ambientPair)
     {s t : ℕ} (h : s = t) (f : C X s) :
     f.domDomCongr (finCongr h) ∈ Bnd X t ↔ f ∈ Bnd X s := by
   subst t
   simp
 
-private theorem ambientRadicalDifferential_postcompose {X Y : GKModule.{u} Q.ambientPair}
+private theorem ambientRadicalDifferential_postcompose {X Y : Representations.{u} Q.ambientPair}
     (q : X ⟶ Y) (n : ℕ) (f : C X n) :
-    (GKModule.linearMap q).compAlternatingMap (D X n f) =
-      D Y n ((GKModule.linearMap q).compAlternatingMap f) :=
+    (Representations.linearMap q).compAlternatingMap (D X n f) =
+      D Y n ((Representations.linearMap q).compAlternatingMap f) :=
   differential_postcompose (ρ X) (ρ Y) b (fun x y ↦ (lie_skew y x).symm)
-    (GKModule.linearMap q) (fun x v ↦ (GKModule.morphism_intertwines q).1 (Q.u.incl x) v) n f
+    (Representations.linearMap q) (fun x v ↦ (Representations.morphism_intertwines q).1 (Q.u.incl x) v) n f
 
-private theorem nilradicalCoboundarySpace_postcompose {X Y : GKModule.{u} Q.ambientPair}
+private theorem nilradicalCoboundarySpace_postcompose {X Y : Representations.{u} Q.ambientPair}
     (q : X ⟶ Y) {t : ℕ} {f : C X t} (hf : f ∈ Bnd X t) :
-    (GKModule.linearMap q).compAlternatingMap f ∈ Bnd Y t := by
+    (Representations.linearMap q).compAlternatingMap f ∈ Bnd Y t := by
   cases t with
   | zero =>
     change f ∈ (⊥ : Submodule ℂ (C X 0)) at hf
     rw [Submodule.mem_bot] at hf
     subst f
-    change (GKModule.linearMap q).compAlternatingMapₗ ℂ («M» := Q.u) (ι := Fin 0) 0 ∈ Bnd Y 0
+    change (Representations.linearMap q).compAlternatingMapₗ ℂ («M» := Q.u) (ι := Fin 0) 0 ∈ Bnd Y 0
     rw [map_zero]
     exact (Bnd Y 0).zero_mem
   | succ t =>
     obtain ⟨g, rfl⟩ := hf
-    exact ⟨(GKModule.linearMap q).compAlternatingMap g,
+    exact ⟨(Representations.linearMap q).compAlternatingMap g,
       (Q.ambientRadicalDifferential_postcompose q t g).symm⟩
 
 private theorem oppositeInducedResolutionTerm_mem_boundaries
-    (X : GKModule.{u} Q.ambientPair) {t : ℕ} (ht : t < m)
+    (X : Representations.{u} Q.ambientPair) {t : ℕ} (ht : t < m)
     (f : C (Q.oppositeInducedResolutionTerm X) t)
     (hf : D (Q.oppositeInducedResolutionTerm X) t f = 0) :
     f ∈ Bnd (Q.oppositeInducedResolutionTerm X) t := by
@@ -84,7 +84,7 @@ private theorem oppositeInducedResolutionTerm_mem_boundaries
   | succ t => exact (h.1 t ht f).mp hf
 
 private theorem compactRadicalDifferential_square_zero
-    (X : GKModule.{u} Q.ambientPair) (n : ℕ) (f : M X n) :
+    (X : Representations.{u} Q.ambientPair) (n : ℕ) (f : M X n) :
     d X (n + 1) (d X n f) = 0 := by
   let α := Q.compactRadicalCochainCoefficient X R
   refine differential_square_zero α.toLinearMap (LieAlgebra.ad ℂ N).toLinearMap
@@ -99,37 +99,37 @@ variable [FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ B)]
   (a : fixedEnvelopingSubalgebra P.adjoint P.preservesBracket)
 
 local notation:max "Diff" X:arg n:arg => Q.transverseOperatorDifference hB hA hc a X n
-local notation:max "MP" q:arg n:arg => mixedCochainPostcompose (GKModule.linearMap q) n
-local notation:max "CP" q:arg => (GKModule.linearMap q).compAlternatingMap
+local notation:max "MP" q:arg n:arg => mixedCochainPostcompose (Representations.linearMap q) n
+local notation:max "CP" q:arg => (Representations.linearMap q).compAlternatingMap
 
 set_option maxHeartbeats 1300000 in
 /-- The comparison in one lower degree follows from that in the next
 degree by an opposite induced resolution term. -/
 theorem transverseOperatorDifference_step (n : ℕ) (hn : n + R < m)
-    (H : ∀ (W : GKModule.{u} Q.ambientPair) (g : M W (n + 1)),
+    (H : ∀ (W : Representations.{u} Q.ambientPair) (g : M W (n + 1)),
       d W (n + 1) g = 0 → Diff W (n + 1) g ∈ Bnd W (n + 1 + R))
-    (X : GKModule.{u} Q.ambientPair) (f : M X n) (hf : d X n f = 0) :
+    (X : Representations.{u} Q.ambientPair) (f : M X n) (hf : d X n f = 0) :
     Diff X n f ∈ Bnd X (n + R) := by
   let Y := Q.oppositeInducedResolutionTerm X
   have hcover₀ := Q.exists_oppositeInducedResolutionSurjection X
   obtain ⟨q, hq⟩ := hcover₀
-  let W := (GKModule.linearKernel q).asGKModule
-  let j : W ⟶ Y := GKModule.kernelInclusion q
-  have hj : Function.Injective (GKModule.linearMap j) := GKModule.kernelInclusion_injective q
-  have hqj : Function.Exact (GKModule.linearMap j) (GKModule.linearMap q) :=
-    LinearMap.exact_iff.mpr (GKModule.range_kernelInclusion q).symm
-  have hlift₀ := mixedCochainPostcompose_surjective (GKModule.linearMap q) hq n f
+  let W := (Representations.linearKernel q).asGK
+  let j : W ⟶ Y := Representations.kernelInclusion q
+  have hj : Function.Injective (Representations.linearMap j) := Representations.kernelInclusion_injective q
+  have hqj : Function.Exact (Representations.linearMap j) (Representations.linearMap q) :=
+    LinearMap.exact_iff.mpr (Representations.range_kernelInclusion q).symm
+  have hlift₀ := mixedCochainPostcompose_surjective (Representations.linearMap q) hq n f
   obtain ⟨y, hy⟩ := hlift₀
   have h₀ : MP q (n + 1) (d Y n y) = 0 :=
-    (Q.compactRadicalDifferential_postcompose (X := Y) (Y := X) (GKModule.linearMap q)
-      (fun x v ↦ (GKModule.morphism_intertwines q).1 (Q.u.incl x) v) n y).trans
+    (Q.compactRadicalDifferential_postcompose (X := Y) (Y := X) (Representations.linearMap q)
+      (fun x v ↦ (Representations.morphism_intertwines q).1 (Q.u.incl x) v) n y).trans
       ((congrArg (d X n) hy).trans hf)
   have hker₀ := (mixedCochainPostcompose_exact _ _ hj hqj (n + 1) _).mp h₀
   obtain ⟨w, hw⟩ := hker₀
   have hwz : d W (n + 1) w = 0 := by
     apply mixedCochainPostcompose_injective _ hj (n + 2)
-    exact (Q.compactRadicalDifferential_postcompose (X := W) (Y := Y) (GKModule.linearMap j)
-      (fun x v ↦ (GKModule.morphism_intertwines j).1 (Q.u.incl x) v) (n + 1) w).trans
+    exact (Q.compactRadicalDifferential_postcompose (X := W) (Y := Y) (Representations.linearMap j)
+      (fun x v ↦ (Representations.morphism_intertwines j).1 (Q.u.incl x) v) (n + 1) w).trans
         ((congrArg (d Y (n + 1)) hw).trans
           ((Q.compactRadicalDifferential_square_zero Y n y).trans (map_zero _).symm))
   let r := finCongr (Nat.add_right_comm n 1 R).symm
@@ -162,13 +162,13 @@ theorem transverseOperatorDifference_step (n : ℕ) (hn : n + R < m)
   have hpj : CP q (CP j v) = 0 := by
     apply AlternatingMap.ext
     intro z
-    change GKModule.linearMap q (GKModule.linearMap j (v z)) = 0
+    change Representations.linearMap q (Representations.linearMap j (v z)) = 0
     exact (hqj _).mpr ⟨v z, rfl⟩
   have hqDiff : CP q (Diff Y n y) = Diff X n f :=
     (Q.transverseOperatorDifference_postcompose hB hA hc a q n y).trans
       (congrArg (Diff X n) hy)
   have he : CP q (Diff Y n y - CP j v) = Diff X n f :=
-    (map_sub ((GKModule.linearMap q).compAlternatingMapₗ ℂ) (Diff Y n y) (CP j v)).trans
+    (map_sub ((Representations.linearMap q).compAlternatingMapₗ ℂ) (Diff Y n y) (CP j v)).trans
       ((congrArg₂ (· - ·) hqDiff hpj).trans (sub_zero _))
   exact (congrArg (fun z ↦ z ∈ Bnd X (n + R)) he).mp hp
 
@@ -182,8 +182,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  (Q : ProperThetaStableParabolic P B)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 /-- A proper parabolic has positive nilradical dimension. -/
 theorem positiveRadical_finrank_pos : 0 < Module.finrank ℂ Q.u := by
@@ -216,7 +216,7 @@ local notation "T" => Q.u ⧸ (P.k.comap Q.u.incl).toSubmodule
 local notation "R" => Q.noncompactRadicalDegree
 local notation "L" => (⋀[ℂ]^R T)
 local notation "m" => Module.finrank ℂ Q.u
-local notation:max "M" X:arg t:arg => Cochain N (L →ₗ[ℂ] (GKModule.V X)) t
+local notation:max "M" X:arg t:arg => Cochain N (L →ₗ[ℂ] (Langlands.HarishChandra.GK.V X)) t
 local notation:max "d" X:arg n:arg => differential (Q.compactRadicalCochainCoefficient X R).toLinearMap
   (LieAlgebra.ad ℂ N).toLinearMap n
 local notation:max "Diff" X:arg n:arg => Q.transverseOperatorDifference hB hA hc a X n
@@ -226,7 +226,7 @@ local notation:max "op" X:arg t:arg => Q.nilradicalEnvelopingCochainOperator hB 
 
 set_option maxHeartbeats 550000 in
 private theorem projectedOperator_sub_mem_top_boundaries
-    (X : GKModule.{u} Q.ambientPair) {t : ℕ} (ht : t = m) (g : Cochain Q.u X.V t) :
+    (X : Representations.{u} Q.ambientPair) {t : ℕ} (ht : t = m) (g : Cochain Q.u X.V t) :
     op X t g - ((UniversalEnvelopingAlgebra.lift ℂ X.action) a.val).compAlternatingMap g ∈
       Bnd X t := by
   subst t
@@ -241,7 +241,7 @@ private theorem projectedOperator_sub_mem_top_boundaries
     (e.apply_symm_apply g)).mp hb
 
 private theorem transverseOperatorDifference_top (n : ℕ) (hn : n + R = m)
-    (X : GKModule.{u} Q.ambientPair) (f : M X n) :
+    (X : Representations.{u} Q.ambientPair) (f : M X n) :
     Diff X n f ∈ Bnd X (n + R) :=
   Q.projectedOperator_sub_mem_top_boundaries hB hA hc a X hn (Q.extendTransverseCochain hB X n f)
 
@@ -249,10 +249,10 @@ private theorem transverseOperatorDifference_top (n : ℕ) (hn : n + R = m)
 Harish–Chandra action on the extended cocycle and the extension of
 the invariant enveloping action represent the same class. -/
 theorem transverseOperatorDifference_mem_coboundaries (n : ℕ) (hn : n + R ≤ m)
-    (X : GKModule.{u} Q.ambientPair) (f : M X n) (hf : d X n f = 0) :
+    (X : Representations.{u} Q.ambientPair) (f : M X n) (hf : d X n f = 0) :
     Diff X n f ∈ Bnd X (n + R) := by
   have descend (k : ℕ) : ∀ i : ℕ, m = i + R + k →
-      ∀ (W : GKModule.{u} Q.ambientPair) (g : M W i),
+      ∀ (W : Representations.{u} Q.ambientPair) (g : M W i),
         d W i g = 0 → Diff W i g ∈ Bnd W (i + R) := by
     induction k with
     | zero =>
@@ -267,7 +267,7 @@ theorem transverseOperatorDifference_mem_coboundaries (n : ℕ) (hn : n + R ≤ 
 /-- The operator comparison applies in the degree of nilradical
 cohomology used to recover a Levi constituent from an ambient module. -/
 theorem transverseOperatorDifference_degree_zero
-    (X : GKModule.{u} Q.ambientPair) (f : M X 0) (hf : d X 0 f = 0) :
+    (X : Representations.{u} Q.ambientPair) (f : M X 0) (hf : d X 0 f = 0) :
     Diff X 0 f ∈ Bnd X (0 + R) := by
   have h := (N).toSubmodule.finrank_quotient_add_finrank
   rw [Q.transverseRadical_finrank] at h

@@ -1,3 +1,4 @@
+import ClassicalFPP.CompactBottomLayerContraction
 import ClassicalFPP.CompactBottomLayerCoefficientPairing
 
 noncomputable section
@@ -9,7 +10,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct ComplexConjugate BigOperators
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -19,10 +20,10 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (Z : GKModule.{u} Q.leviPair)
-  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (Z : Representations.{u} Q.leviPair)
+  (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
   {ι : Type u} [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ B)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
@@ -32,8 +33,8 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   (bZ : Z.InvariantHermitianForm (Q.leviPairConjugation hreal))
   (HA : (Q.oppositeInducedPair (Q.normalizedLevi Z)).InvariantHermitianForm
     (Q.ambientPairConjugation hreal))
-  [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))]
+  [EnoughProjectives (Representations.{u} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (Representations.{u} (Q.compactLieAtLeviGroup hC))]
 
 local notation "M" => Q.compactLieAtLeviGroup hC
 local notation "HP" => Q.compactLeviTangentPair hC hB
@@ -57,7 +58,7 @@ local instance cocyclePairingRestrictedFinite :
 
 local notation "TD" => finiteDualModule hB (restrictCompact (Q.compactLiePairRestriction hC) T)
 local notation "CY" => Q.compactOppositeMultiplicityCoefficient hC hB T Z
-local notation "UM" => StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z)
+local notation "UM" => StableSubmodule.asGK (Q.oppositeInducedCompactSubmodule hC Z)
 local notation "HU" => Q.oppositeInducedCompactHermitianForm hC Z hreal HA
 local notation "γ" => Q.compactLieAtLeviGroupConjugation hC hreal
 local notation "HD" => restrictedHermitianDual (UM) (γ) hB (hM)
@@ -94,7 +95,7 @@ def HasNormalizedBottomLayerCocyclePairing : Prop :=
           (fun i ↦ (γ).lie ((y i).val.val : P.k))) =
         Q.compactBottomLayerCoefficientEvaluation hC hB Z T hreal φ bZ
           (exteriorPower.ιMulti ℂ Q.degree y ⊗ₜ[ℂ] v) t
-          (CompactHecke.averageAtTrivial D hD i₀ (∑ a ∈ s, w a ⊗ₜ[ℂ] (z a ⊗ₜ[ℂ] t₀ a)))
+          (CompactHecke.averageAtTrivial (V := Chains (N) (CY).V Q.degree) D hD i₀ (∑ a ∈ s, w a ⊗ₜ[ℂ] (z a ⊗ₜ[ℂ] t₀ a)))
 
 /-- The proved averaged coefficient pairing computes the original
 complementary cocycle, with its actual coefficient morphism and cycle map. -/
@@ -106,7 +107,7 @@ theorem hasNormalizedBottomLayerCocyclePairing_of_averagedCoefficient
   letI := rationalChainComodule (cW)
     (determinantCoefficientComodule (cW) (YH).coaction hB (Module.finrank ℂ (W))) Q.degree
   intro α s w z t₀ ξ hξ y v t
-  let original := ∑ a ∈ s, w a ⊗ₜ[ℂ] (z a ⊗ₜ[ℂ] t₀ a)
+  let original : Chains (N) (CY).V Q.degree := ∑ a ∈ s, w a ⊗ₜ[ℂ] (z a ⊗ₜ[ℂ] t₀ a)
   let transferred : Chains (W) ((Det) ⊗[ℂ] (YH).V) Q.degree :=
     ∑ a ∈ s, exteriorPower.map Q.degree (jN) (w a) ⊗ₜ[ℂ]
       ((εφ).symm 1 ⊗ₜ[ℂ] (linearMap (bH) ((gZ) (z a)) ⊗ₜ[ℂ] t₀ a))
@@ -137,7 +138,7 @@ complementary cocycles for every finite compact type and determinant coordinate.
 theorem exists_normalizedBottomLayerCocyclePairing :
     ∃ HA₀ : (Q.oppositeInducedPair (Q.normalizedLevi Z)).InvariantHermitianForm
         (Q.ambientPairConjugation hreal),
-      ∀ (T₀ : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T₀.V]
+      ∀ (T₀ : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T₀.V]
         (φ₀ : (⋀[ℂ]^Q.degree Q.compactOppositeNilradical) ≃ₗ[ℂ] ℂ),
         Q.HasNormalizedBottomLayerCocyclePairing hC hB Z T₀ D hD i₀ h₀ hreal φ₀ bZ HA₀ := by
   obtain ⟨HA₀, hnorm⟩ := Q.exists_normalizedAveragedBottomLayerCoefficientPairing hC hB Z D hD i₀ h₀ hreal bZ

@@ -12,7 +12,7 @@ run_cmd Lean.modifyEnv fun env ↦
 
 set_option maxHeartbeats 1200000
 
-open CategoryTheory TauCeti.Comodule ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open CategoryTheory TauCeti.Comodule ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open ClassicalFPP.LieCochain
 open Langlands.RealCoveringGroups
 open scoped TensorProduct
@@ -24,16 +24,14 @@ universe u
 variable {A₀ B g₀ V : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  [AddCommGroup V] [Module ℂ V] {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
-  {D : CompactWeightData P} (C : BottomLayerCartan D Q) (X : HarishChandraAction P V)
+  [AddCommGroup V] [Module ℂ V] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
+  {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
 local notation "R" => Q.noncompactRadicalDegree
-local notation "Hₓ" => Q.nilradicalCohomology C.leviPoints X.toGKModule R
-
 
 private theorem prescribedLeviCohomologyMultiplicity_subquotient_of_gradedExactness
-    (M : GKModule.{u} P.pairCoordinates)
+    (M : Representations.{u} P.pairCoordinates)
     (hredA : IsLinearlyReductive.{u} A) (hredB : IsLinearlyReductive.{u} B)
     (δ : CompactType A₀) (μ : C.Weight)
     (hδ : D.IsHighestWeight δ μ)
@@ -88,7 +86,7 @@ private theorem prescribedLeviCohomologyMultiplicity_subquotient_of_gradedExactn
 multiplicity in transverse cohomology is a quotient of a subspace of
 the ambient compact multiplicity. -/
 theorem prescribedLeviCohomologyMultiplicity_subquotient_of_pairCostBound
-    (M : GKModule.{u} P.pairCoordinates)
+    (M : Representations.{u} P.pairCoordinates)
     (hredA : IsLinearlyReductive.{u} A) (hredB : IsLinearlyReductive.{u} B)
     (δ : CompactType A₀) (μ lambdaA : C.Weight)
     (hbound : ∀ (σ : CompactType A₀) γ, σ.Occurs M.coaction →
@@ -110,7 +108,7 @@ theorem prescribedLeviCohomologyMultiplicity_subquotient_of_pairCostBound
       μ lambdaA hbound «hλ» hcontains τ ξ hτ hshift a r hr)
 
 theorem prescribedLeviCohomologyMultiplicity_subquotient_of_pairGradingBound
-    (M : GKModule.{u} P.pairCoordinates)
+    (M : Representations.{u} P.pairCoordinates)
     (hredA : IsLinearlyReductive.{u} A) (hredB : IsLinearlyReductive.{u} B)
     (δ : CompactType A₀) (μ lambdaA : C.Weight)
     (hbound : ∀ (σ : CompactType A₀) γ, σ.Occurs M.coaction →
@@ -137,7 +135,7 @@ theorem prescribedLeviCohomologyMultiplicity_subquotient_of_pairGradingBound
       μ lambdaA hbound hμdom «hλ» hcontains τ ξ hτ hshift a r hr)
 
 private theorem not_occurs_of_multiplicity_subquotient
-    (M : GKModule.{u} P.pairCoordinates) (δ : CompactType A₀)
+    (M : Representations.{u} P.pairCoordinates) (δ : CompactType A₀)
     (τ : LeviCompactType B) (habs : ¬ δ.Occurs M.coaction)
     (hsub : letI := δ.action
             letI := M.coaction
@@ -162,7 +160,7 @@ private theorem not_occurs_of_multiplicity_subquotient
 /-- Absence of the ambient compact type implies absence of the prescribed
 compact Levi type in transverse cohomology under the lower cost bound. -/
 theorem prescribedLeviCohomology_not_occurs_of_pairCostBound
-    (M : GKModule.{u} P.pairCoordinates)
+    (M : Representations.{u} P.pairCoordinates)
     (hredA : IsLinearlyReductive.{u} A) (hredB : IsLinearlyReductive.{u} B)
     (δ : CompactType A₀) (μ lambdaA : C.Weight)
     (hbound : ∀ (σ : CompactType A₀) γ, σ.Occurs M.coaction →
@@ -176,11 +174,10 @@ theorem prescribedLeviCohomology_not_occurs_of_pairCostBound
     (C.prescribedLeviCohomologyMultiplicity_subquotient_of_pairCostBound
       M hredA hredB δ μ lambdaA hbound hδ «hλ» hcontains τ ξ hτ hshift)
 
-
 /-- If the prescribed ambient compact type is absent, the grading bound
 excludes the prescribed Levi type in the transverse cohomology. -/
 theorem prescribedLeviCohomology_not_occurs_of_pairGradingBound
-    (M : GKModule.{u} P.pairCoordinates)
+    (M : Representations.{u} P.pairCoordinates)
     (hredA : IsLinearlyReductive.{u} A) (hredB : IsLinearlyReductive.{u} B)
     (δ : CompactType A₀) (μ lambdaA : C.Weight)
     (hbound : ∀ (σ : CompactType A₀) γ, σ.Occurs M.coaction →
@@ -194,117 +191,8 @@ theorem prescribedLeviCohomology_not_occurs_of_pairGradingBound
     (C.prescribedLeviCohomologyMultiplicity_subquotient_of_pairGradingBound
       M hredA hredB δ μ lambdaA hbound hδ «hλ» hcontains τ ξ hτ hshift)
 
-
-/-- In the prescribed transverse degree the Levi multiplicity is bounded
-by the multiplicity of the ambient lowest type. -/
-theorem prescribedLeviCohomologyMultiplicity_finite_and_le_of_costBound
-    (hredA : IsLinearlyReductive.{u} A) (hredB : IsLinearlyReductive.{u} B)
-    (δ : CompactType A₀) (μ lambdaA : C.Weight)
-    (hbound : ∀ (σ : CompactType A₀) γ, σ.Occurs X.compactAction →
-      D.IsHighestWeight σ γ → D.cost μ ≤ D.cost γ)
-    (hδ : D.IsHighestWeight δ μ)
-    («hλ» : C.IsLambdaA μ lambdaA) (hcontains : C.ContainsLambdaAParabolic lambdaA)
-    (τ : LeviCompactType B) (ξ : C.Weight) (hτ : C.IsLeviHighestWeight τ ξ)
-    (hshift : μ = ξ + C.noncompactShift) :
-    letI := δ.action
-    letI := X.compactAction
-    letI := τ.action
-    letI := (Hₓ).coaction
-    Module.Finite ℂ (Hom ℂ B (Fin τ.dim → ℂ) (Hₓ).V) ∧
-      Module.finrank ℂ (Hom ℂ B (Fin τ.dim → ℂ) (Hₓ).V) ≤
-        Module.finrank ℂ (Hom ℂ A (Fin δ.dim → ℂ) V) := by
-  letI := δ.action
-  letI := X.compactAction
-  letI := τ.action
-  letI := (Hₓ).coaction
-  have hsubFinite := C.prescribedLeviCohomologyMultiplicity_subquotient_of_pairCostBound
-    X.toGKModule hredA hredB δ μ lambdaA hbound hδ «hλ» hcontains τ ξ hτ hshift
-  obtain ⟨W, q, hq⟩ := hsubFinite
-  let _ := X.toGKModule.coaction
-  letI : AddCommGroup (Hom ℂ A (Fin δ.dim → ℂ) X.toGKModule.V) :=
-    Module.addCommMonoidToAddCommGroup ℂ
-  letI : Module.Finite ℂ (Hom ℂ A (Fin δ.dim → ℂ) X.toGKModule.V) :=
-    X.admissible δ.dim δ.action δ.simple
-  letI : Module.Finite ℂ W := Module.Finite.of_injective W.subtype Subtype.val_injective
-  letI : Module.Finite ℂ (Hom ℂ B (Fin τ.dim → ℂ) (Hₓ).V) := Module.Finite.of_surjective q hq
-  exact ⟨inferInstance, (LinearMap.finrank_le_finrank_of_surjective hq).trans
-    (LinearMap.finrank_le_finrank_of_injective (f := W.subtype) Subtype.val_injective)⟩
-
-theorem prescribedLeviCohomologyMultiplicity_finite_and_le
-    (hredA : IsLinearlyReductive.{u} A) (hredB : IsLinearlyReductive.{u} B)
-    (δ : CompactType A₀) (μ lambdaA : C.Weight)
-    (hlow : D.IsLowest X.compactAction δ) (hδ : D.IsHighestWeight δ μ)
-    («hλ» : C.IsLambdaA μ lambdaA) (hcontains : C.ContainsLambdaAParabolic lambdaA)
-    (τ : LeviCompactType B) (ξ : C.Weight) (hτ : C.IsLeviHighestWeight τ ξ)
-    (hshift : μ = ξ + C.noncompactShift) :
-    letI := δ.action
-    letI := X.compactAction
-    letI := τ.action
-    letI := (Hₓ).coaction
-    Module.Finite ℂ (Hom ℂ B (Fin τ.dim → ℂ) (Hₓ).V) ∧
-      Module.finrank ℂ (Hom ℂ B (Fin τ.dim → ℂ) (Hₓ).V) ≤
-        Module.finrank ℂ (Hom ℂ A (Fin δ.dim → ℂ) V) :=
-  C.prescribedLeviCohomologyMultiplicity_finite_and_le_of_costBound X hredA hredB δ μ lambdaA
-    (fun _ _ ↦ C.compactType_cost_le_of_isLowest hlow hδ)
-    hδ «hλ» hcontains τ ξ hτ hshift
-
-/-- If the ambient compact type is absent and all occurring compact types
-satisfy the same cost bound, the prescribed Levi type is absent in the
-nilradical cohomology in the transverse degree. -/
-theorem prescribedLeviCohomology_not_occurs_of_costBound
-    (hredA : IsLinearlyReductive.{u} A) (hredB : IsLinearlyReductive.{u} B)
-    (δ : CompactType A₀) (μ lambdaA : C.Weight)
-    (hbound : ∀ (σ : CompactType A₀) γ, σ.Occurs X.compactAction →
-      D.IsHighestWeight σ γ → D.cost μ ≤ D.cost γ)
-    (habs : ¬ δ.Occurs X.compactAction) (hδ : D.IsHighestWeight δ μ)
-    («hλ» : C.IsLambdaA μ lambdaA) (hcontains : C.ContainsLambdaAParabolic lambdaA)
-    (τ : LeviCompactType B) (ξ : C.Weight) (hτ : C.IsLeviHighestWeight τ ξ)
-    (hshift : μ = ξ + C.noncompactShift) :
-    ¬ τ.Occurs (Hₓ).coaction :=
-  C.prescribedLeviCohomology_not_occurs_of_pairCostBound X.toGKModule hredA hredB δ μ lambdaA
-    hbound habs hδ «hλ» hcontains τ ξ hτ hshift
-
-/-- Multiplicity one of the ambient lowest type implies multiplicity one
-of the prescribed compact Levi type in nilradical cohomology. -/
-theorem prescribedLeviCohomologyMultiplicity_eq_one
-    (hredA : IsLinearlyReductive.{u} A) (hredB : IsLinearlyReductive.{u} B)
-    (δ : CompactType A₀) (μ lambdaA : C.Weight)
-    (hlow : D.IsLowest X.compactAction δ) (hδ : D.IsHighestWeight δ μ)
-    («hλ» : C.IsLambdaA μ lambdaA) (hcontains : C.ContainsLambdaAParabolic lambdaA)
-    (hδ₁ : letI := δ.action; letI := X.compactAction
-      Module.finrank ℂ (Hom ℂ A (Fin δ.dim → ℂ) V) = 1)
-    (τ : LeviCompactType B) (ξ : C.Weight) (hτ : C.IsLeviHighestWeight τ ξ)
-    (hshift : μ = ξ + C.noncompactShift) :
-    letI := τ.action
-    letI := (Hₓ).coaction
-    Module.finrank ℂ (Hom ℂ B (Fin τ.dim → ℂ) (Hₓ).V) = 1 := by
-  letI := τ.action
-  letI := (Hₓ).coaction
-  letI := δ.action
-  letI := X.compactAction
-  have hfiniteOrder := C.prescribedLeviCohomologyMultiplicity_finite_and_le
-    X hredA hredB δ μ lambdaA
-    hlow hδ «hλ» hcontains τ ξ hτ hshift
-  obtain ⟨hfinite, hle⟩ := hfiniteOrder
-  rw [hδ₁] at hle
-  have hsurvival :=
-    C.exists_prescribedLeviType_in_nilradicalCohomology_of_lowest X hredA hredB δ μ lambdaA
-      hlow hδ «hλ» hcontains
-  obtain ⟨σ, η, hσ, hshift', _, hocc⟩ := hsurvival
-  have he : ξ = η := add_right_cancel (hshift.symm.trans hshift')
-  have hocc' : τ.Occurs (Hₓ).coaction :=
-    C.leviType_occurs_of_same_highestWeight (Hₓ) τ σ η (he ▸ hτ) hσ hocc
-  letI := hfinite
-  letI : AddCommGroup (Hom ℂ B (Fin τ.dim → ℂ) (Hₓ).V) :=
-    Module.addCommMonoidToAddCommGroup ℂ
-  obtain ⟨f, hf⟩ := hocc'
-  have hpos : 0 < Module.finrank ℂ (Hom ℂ B (Fin τ.dim → ℂ) (Hₓ).V) :=
-    Module.finrank_pos_iff_exists_ne_zero.mpr ⟨f, fun h ↦ hf (congrArg Hom.toLinearMap h)⟩
-  omega
-
-
 private theorem prescribedLeviCohomology_not_occurs_above_of_bounds
-    (M : GKModule.{u} P.pairCoordinates)
+    (M : Representations.{u} P.pairCoordinates)
     (hredA : IsLinearlyReductive.{u} A) (hredB : IsLinearlyReductive.{u} B)
     (μ lambdaA : C.Weight)
     (hbound : (∀ (σ : CompactType A₀) γ, σ.Occurs M.coaction →
@@ -325,20 +213,17 @@ private theorem prescribedLeviCohomology_not_occurs_above_of_bounds
   | succ n =>
     have hExact (a r : ℕ) (he : a + r = n + 1) (hr : r ≤ R) :
         Q.GradedNilradicalMultiplicityExact hB Y hC U a r := by
-      apply Q.gradedNilradicalMultiplicityExact_of_thresholdQuotients hB Y hC hredB a r
-      intro s
-      letI := Q.transverseExteriorDualCoaction hB hC r
-      let W := Q.transverseExteriorDualSpectralSubcomodule hB hC r {z : ℂ | s ≤ z.re}
-      letI := W.instComodule
-      let H := Q.transverseExteriorDualHigherSubmodule hB hC r s
-      letI := Q.transverseExteriorDualGradeCoaction hB hC r s
+      refine Q.gradedExactness_of_subquotients hB Y hC (U := Fin τ.dim → ℂ) _
+        (RationalInduction.restriction_square P.k Q.compactPairRestriction
+          (Q.compactLiePairRestriction hC) rfl (P.compactLiePair_adjoint hC)
+          (Q.compactLieAtLeviGroup_adjoint hC) (P.compactLiePair_inclusion hC)
+          (Q.compactLieAtLeviGroup_inclusion hC) M) hredB a r ?_
+      intro S W _ _ _ _ _ _ i p hi hp
       rcases hbound with hbound | hbound
       · exact C.compactNilradicalTensorMultiplicityExact_of_pairCostBound_offBoundary M hredA hredB
-          μ ξ lambdaA hbound τ hτ hshift «hλ» hq a r (Or.inr (by omega)) W.subtype
-          (RationalComodule.quotientMap H) Subtype.val_injective H.toSubmodule.mkQ_surjective
+          μ ξ lambdaA hbound τ hτ hshift «hλ» hq a r (Or.inr (by omega)) i p hi hp
       · exact C.compactNilradicalTensorMultiplicityExact_of_pairGradingBound M hredA hredB
-          μ ξ lambdaA hbound τ hτ hshift «hλ» hq a r W.subtype
-          (RationalComodule.quotientMap H) Subtype.val_injective H.toSubmodule.mkQ_surjective
+          μ ξ lambdaA hbound τ hτ hshift «hλ» hq a r i p hi hp
     let _ := (Q.nilradicalCohomology C.leviPoints M (n + 1)).coaction
     rintro ⟨m, hm⟩
     have hclassSurjective := Q.nilradicalMultiplicityCycleClass_surjective hB Y hredB (n + 1) m
@@ -353,7 +238,7 @@ private theorem prescribedLeviCohomology_not_occurs_above_of_bounds
 absent from the full nilradical cohomology under the lower compact cost
 bound. -/
 theorem prescribedLeviCohomology_not_occurs_above_of_pairCostBound
-    (M : GKModule.{u} P.pairCoordinates)
+    (M : Representations.{u} P.pairCoordinates)
     (hredA : IsLinearlyReductive.{u} A) (hredB : IsLinearlyReductive.{u} B)
     (μ lambdaA : C.Weight)
     (hbound : ∀ (σ : CompactType A₀) γ, σ.Occurs M.coaction →
@@ -368,7 +253,7 @@ theorem prescribedLeviCohomology_not_occurs_above_of_pairCostBound
 /-- Above the transverse degree, a strict ambient grading bound excludes
 the prescribed compact Levi type from the full nilradical cohomology. -/
 theorem prescribedLeviCohomology_not_occurs_above_of_pairGradingBound
-    (M : GKModule.{u} P.pairCoordinates)
+    (M : Representations.{u} P.pairCoordinates)
     (hredA : IsLinearlyReductive.{u} A) (hredB : IsLinearlyReductive.{u} B)
     (μ lambdaA : C.Weight)
     (hbound : ∀ (σ : CompactType A₀) γ, σ.Occurs M.coaction →
@@ -384,7 +269,7 @@ theorem prescribedLeviCohomology_not_occurs_above_of_pairGradingBound
 multiplicity, the top cycles identify both spaces. The highest-vector map
 is the actual determinant evaluation, as needed for passage to submodules. -/
 theorem exists_topNilradicalCycleEvaluation_bijective_of_finrank_ge
-    (M : GKModule.{u} P.pairCoordinates)
+    (M : Representations.{u} P.pairCoordinates)
     (hredA : IsLinearlyReductive.{u} A) (hredB : IsLinearlyReductive.{u} B)
     (δ : CompactType A₀) (μ «λ» : C.Weight) (hδ : D.IsHighestWeight δ μ)
     («hλ» : C.IsLambdaA μ «λ») (hq : C.ContainsLambdaAParabolic «λ»)

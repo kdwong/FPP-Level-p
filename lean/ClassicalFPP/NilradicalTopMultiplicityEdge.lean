@@ -1,3 +1,4 @@
+import ClassicalFPP.StableComoduleRestriction
 import ClassicalFPP.NilradicalGradedSurvival
 
 noncomputable section
@@ -16,8 +17,8 @@ variable {A₀ B g₀ : Type u} {U : Type v} [CommRing A₀] [HopfAlgebra ℝ A�
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   [AddCommGroup U] [Module ℂ U] [TauCeti.Comodule ℂ B U]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (hB : AlgebraicPointsSeparate B) (X : GKModule.{u} Q.ambientPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (hB : AlgebraicPointsSeparate B) (X : Representations.{u} Q.ambientPair)
 
 local notation "J" => Q.nilradicalComplexAtLevi hB X
 local notation "M" => Q.nilradicalMultiplicityCochain hB X U
@@ -40,12 +41,12 @@ local instance (n : ℕ) : AddCommGroup (H n) := Module.addCommMonoidToAddCommGr
 def nilradicalMultiplicityCycleClass (n : ℕ) : ↥(K n) →ₗ[ℂ] H n := by
   letI := ((J).term n).coaction
   let Z := (J).cycles n
-  letI := Z.asGKModule.coaction
+  letI := Z.asGK.coaction
   let C := (J).boundariesInCycles n
-  letI := C.quotientGKModule.coaction
-  let p := GKModule.toComoduleHom C.projection_intertwines
-  let F₀ (f : ↥(K n)) : Hom ℂ B U Z.asGKModule.V :=
-    f.val.codRestrict Z.carrier (fun x ↦ DFunLike.congr_fun f.property x)
+  letI := C.quotientGK.coaction
+  let p := Representations.toComoduleHom C.projection_intertwines
+  let F₀ (f : ↥(K n)) : Hom ℂ B U Z.asGK.V :=
+    Z.codRestrictHom f.val (fun x ↦ DFunLike.congr_fun f.property x)
   exact
     { toFun := fun f ↦ p.comp (F₀ f)
       map_add' := fun f g ↦ Hom.comp_add p (F₀ f) (F₀ g)
@@ -55,7 +56,7 @@ local notation "cl" => Q.nilradicalMultiplicityCycleClass hB X (U := U)
 
 /-- At each vector, the class is the quotient of the corresponding cocycle. -/
 theorem nilradicalMultiplicityCycleClass_apply (n : ℕ) (f : ↥(K n)) (v : U) :
-    letI := ((J).cycles n).asGKModule.coaction
+    letI := ((J).cycles n).asGK.coaction
     (cl n f) v = ((J).boundariesInCycles n).carrier.carrier.mkQ
       ⟨f.val v, DFunLike.congr_fun f.property v⟩ := rfl
 
@@ -65,11 +66,11 @@ theorem nilradicalMultiplicityCycleClass_surjective [FiniteDimensional ℂ U]
     (hred : IsLinearlyReductive.{u} B) (n : ℕ) : Function.Surjective (cl n) := by
   letI := ((J).term n).coaction
   let Z := (J).cycles n
-  letI := Z.asGKModule.coaction
+  letI := Z.asGK.coaction
   let C := (J).boundariesInCycles n
-  letI := C.quotientGKModule.coaction
-  let p := GKModule.toComoduleHom C.projection_intertwines
-  let i := GKModule.toComoduleHom Z.inclusion_intertwines
+  letI := C.quotientGK.coaction
+  let p := Representations.toComoduleHom C.projection_intertwines
+  let i := Representations.toComoduleHom Z.inclusion_intertwines
   intro h
   have hliftClass := postcompose_surjective hred p C.carrier.carrier.mkQ_surjective h
   obtain ⟨g, hg⟩ := hliftClass
@@ -85,16 +86,16 @@ theorem nilradicalMultiplicityCycleClass_eq_zero_of_boundary
   letI := ((J).term n).coaction
   letI := ((J).term (n + 1)).coaction
   let Z := (J).cycles (n + 1)
-  letI := Z.asGKModule.coaction
+  letI := Z.asGK.coaction
   let C := (J).boundariesInCycles (n + 1)
-  letI := C.quotientGKModule.coaction
+  letI := C.quotientGK.coaction
   apply Hom.ext
   intro v
-  let z : Z.asGKModule.V := ⟨f.val v, DFunLike.congr_fun f.property v⟩
+  let z : Z.asGK.V := ⟨f.val v, DFunLike.congr_fun f.property v⟩
   change C.carrier.carrier.mkQ z = 0
   apply (Submodule.Quotient.mk_eq_zero _).mpr
   change z ∈ C.carrier
-  dsimp only [C, GKModule.Cochain.boundariesInCycles]
+  dsimp only [C, Representations.Cochain.boundariesInCycles]
   exact Hom.mem_range.mpr ⟨g v, Subtype.ext (DFunLike.congr_fun hfg v).symm⟩
 
 private theorem nilradicalMultiplicityCycleClass_mem_range_of_eq_zero [FiniteDimensional ℂ U]
@@ -104,10 +105,10 @@ private theorem nilradicalMultiplicityCycleClass_mem_range_of_eq_zero [FiniteDim
   letI := ((J).term (n + 1)).coaction
   let Z := (J).cycles (n + 1)
   let C := (J).boundariesInCycles (n + 1)
-  letI := Z.asGKModule.coaction
-  letI := C.quotientGKModule.coaction
-  let g := f.val.codRestrict Z.carrier (fun v ↦ DFunLike.congr_fun f.property v)
-  let k := GKModule.toComoduleHom ((J).intertwines n)
+  letI := Z.asGK.coaction
+  letI := C.quotientGK.coaction
+  let g := Z.codRestrictHom f.val (fun v ↦ DFunLike.congr_fun f.property v)
+  let k := Representations.toComoduleHom ((J).intertwines n)
   letI := k.range.instComodule
   have hfg (v : U) : f.val v ∈ k.range := by
     have he := DFunLike.congr_fun hf v
@@ -141,11 +142,11 @@ theorem nilradicalTopMultiplicityCycleClass_injective [FiniteDimensional ℂ U]
     apply Subtype.ext
     apply Hom.ext
     intro v
-    let z : ((J).cycles 0).asGKModule.V := ⟨f.val v, DFunLike.congr_fun f.property.2 v⟩
-    let _ := ((J).cycles 0).asGKModule.coaction
+    let z : ((J).cycles 0).asGK.V := ⟨f.val v, DFunLike.congr_fun f.property.2 v⟩
+    let _ := ((J).cycles 0).asGK.coaction
     have he : ((J).boundariesInCycles 0).carrier.carrier.mkQ z = 0 :=
       DFunLike.congr_fun hclass v
-    have hz : z ∈ (⊥ : Submodule ℂ ((J).cycles 0).asGKModule.V) :=
+    have hz : z ∈ (⊥ : Submodule ℂ ((J).cycles 0).asGK.V) :=
       (Submodule.Quotient.mk_eq_zero _).mp he
     have hz₀ : z = 0 := (Submodule.mem_bot ℂ).mp hz
     exact (congrArg ((J).cycles 0).inclusion hz₀).trans (map_zero _)

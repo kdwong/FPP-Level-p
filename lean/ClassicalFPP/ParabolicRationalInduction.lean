@@ -1,6 +1,6 @@
 import ClassicalFPP.ParabolicInflation
 import ClassicalFPP.ParabolicRationalCoefficients
-import ClassicalFPP.RationalInduction
+import ClassicalFPP.RationalInducedPair
 
 noncomputable section
 
@@ -16,8 +16,8 @@ universe a g v
 variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (Z : GKModule.{v} Q.leviPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (Z : Representations.{v} Q.leviPair)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "U" => UniversalEnvelopingAlgebra ℂ
@@ -33,17 +33,11 @@ private theorem inducing_covariance :
     letI := Z.coaction
     (TensorProduct.lift (d).toLinearMap).rTensor B ∘ₗ (tensor ℂ B Q.oppositeParabolic Z.V).coact =
       Z.coact.comp (TensorProduct.lift (d).toLinearMap) := by
-  let _ := Q.oppositePair.adjoint
-  let _ := Z.coaction
-  let W := Q.inflateOpposite Z
-  let _ := W.coaction
-  let _ := tensor ℂ B Q.oppositeParabolic W.V
-  obtain ⟨f, h⟩ := W.covariance
-  have hf := f.map_coact
-  change f.toLinearMap.rTensor B ∘ₗ (tensor ℂ B Q.oppositeParabolic Z.V).coact =
-    Z.coact.comp f.toLinearMap at hf
-  rw [h] at hf
-  exact hf
+  have e := RationalInduction.inducing_covariance Q.oppositeParabolic Q.oppositePair
+    (Q.inflateOpposite Z)
+  unfold inflateOpposite Representations.coact at e
+  rw [Representations.inflate_coaction] at e
+  exact e
 
 /-- Rational compact Levi coaction on induction from the opposite parabolic. -/
 abbrev oppositeInducedCoaction : TauCeti.Comodule ℂ B I :=
@@ -95,6 +89,7 @@ theorem comparisonCounit_rational :
   let _ := RationalComodule.quotient S
   exact (RationalComodule.liftQuotient S F (Q.coefficient_kills_relations Z)).map_coact
 
+set_option maxHeartbeats 500000 in
 /-- The comparison counit intertwines the original parabolic Lie algebra. -/
 theorem comparisonCounit_parabolic (X : Q.q) (w : I) :
     Q.comparisonCounit Z (ι (X : 𝔤) • w) =

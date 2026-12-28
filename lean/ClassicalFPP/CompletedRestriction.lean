@@ -18,7 +18,7 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
 
@@ -31,7 +31,7 @@ local notation "hright" => restrictionRightLinear_mul D hD hDfin S hS hSfin r hP
 local notation "e₀" => (fun t ↦ tensorQuotient S hS hSfin Q hQ (1 ⊗ₜ[ℂ] CompactHecke.localUnit S hS t))
 local notation "hunit" => exists_left_localUnit S hS hSfin Q hQ
 
-variable (Y : GKModule.{u} P)
+variable (Y : Representations.{u} P)
 
 local notation "aY" => action D hD hDfin hP Y
 
@@ -50,7 +50,7 @@ def completedRestrictionAction : ℋ₀ →ₙₐ[ℂ] Module.End ℂ
   BalancedTensor.localAction completedAct e₀ hunit
 
 /-- Completed restriction as a module for the smaller pair. -/
-def completedRestriction : GKModule.{u} Q :=
+def completedRestriction : Representations.{u} Q :=
   recoverLocalPart S hS hSfin hQ completedAct
 
 /-- Reconstruction recovers the locally unital Hecke action of completed restriction. -/

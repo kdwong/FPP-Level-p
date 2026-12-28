@@ -14,15 +14,15 @@ set_option quotPrecheck false
 open CategoryTheory CategoryTheory.Limits ClassicalFPP.RationalComodule
 open scoped MonoidAlgebra
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g}
+  {P : GKCoordinates A g} [P.Presentation]
 
 /-- A morphism factors through a surjection if it vanishes on its kernel. -/
-theorem exists_factor_of_kernel_le {S X Y : GKModule.{u} P}
+theorem exists_factor_of_kernel_le {S X Y : Representations.{u} P}
     (q : S ⟶ X) (hq : Function.Surjective (linearMap q)) (f : S ⟶ Y)
     (hker : (linearMap q).ker ≤ (linearMap f).ker) :
     ∃ a : X ⟶ Y, q ≫ a = f := by
@@ -36,7 +36,7 @@ theorem exists_factor_of_kernel_le {S X Y : GKModule.{u} P}
   exact ⟨ofMap a (intertwines_of_comp_surjective (morphism_intertwines q) hq
     (ha ▸ morphism_intertwines f)), hom_ext ha⟩
 
-theorem exists_factor_of_range_le {S X Y : GKModule.{u} P}
+theorem exists_factor_of_range_le {S X Y : Representations.{u} P}
     (i : X ⟶ Y) (hi : Function.Injective (linearMap i)) (f : S ⟶ Y)
     (hrange : (linearMap f).range ≤ (linearMap i).range) :
     ∃ a : S ⟶ X, a ≫ i = f := by
@@ -50,7 +50,7 @@ theorem exists_factor_of_range_le {S X Y : GKModule.{u} P}
   exact ⟨ofMap a (intertwines_of_injective_comp (morphism_intertwines i) hi
     (ha ▸ morphism_intertwines f)), hom_ext ha⟩
 
-private theorem injective_of_nonzero_from_irreducible {X Y : GKModule.{u} P}
+private theorem injective_of_nonzero_from_irreducible {X Y : Representations.{u} P}
     (hX : X.IsIrreducible) (f : X ⟶ Y) (hf : f ≠ 0) :
     Function.Injective (linearMap f) := by
   letI := X.coaction
@@ -65,7 +65,7 @@ private theorem injective_of_nonzero_from_irreducible {X Y : GKModule.{u} P}
     have hx : x ∈ K.carrier := hK ▸ TauCeti.Subcomodule.mem_top x
     exact hx
 
-private theorem range_le_of_common_nonzero {X Y W : GKModule.{u} P}
+private theorem range_le_of_common_nonzero {X Y W : Representations.{u} P}
     (hX : X.IsIrreducible) (i : Y ⟶ W) (j : X ⟶ W)
     (v : X.V) (w : Y.V) (hv : v ≠ 0) (hvw : linearMap j v = linearMap i w) :
     (linearMap j).range ≤ (linearMap i).range := by
@@ -85,7 +85,7 @@ section CoefficientKernel
 
 variable [FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ A)]
   (hA : AlgebraicPointsSeparate A) (hconn : ∀ e : A, e * e = e → e = 0 ∨ e = 1)
-  (I : GKModule.{u} P) (p : Module.Dual ℂ I.V)
+  (I : Representations.{u} P) (p : Module.Dual ℂ I.V)
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ g
 local notation "ρ" => UniversalEnvelopingAlgebra.lift ℂ
@@ -116,13 +116,13 @@ theorem mem_coefficientKernel (v : I.V) :
   simp only [Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.comp_apply]
 
 local notation "K" => coefficientKernel hA hconn I p
-local notation "C" => (K).quotientGKModule
+local notation "C" => (K).quotientGK
 local notation "π" => ofMap (K).projection (K).projection_intertwines
 
 /-- If a quotient kernel is annihilated by the coefficient, the quotient
 map factors the projection to the ambient coefficient quotient. -/
 theorem exists_map_to_coefficientQuotient
-    {S X : GKModule.{u} P} (i : S ⟶ I) (q : S ⟶ X)
+    {S X : Representations.{u} P} (i : S ⟶ I) (q : S ⟶ X)
     (hq : Function.Surjective (linearMap q))
     (hvanish : ∀ v : S.V, linearMap q v = 0 → p (linearMap i v) = 0) :
     ∃ f : X ⟶ (C), q ≫ f = i ≫ (π) := by
@@ -150,13 +150,13 @@ include hA hconn in
 through a single realized source. The maps into the common source
 commute with the inclusion into the ambient induced module. -/
 theorem exists_common_selected_source
-    {S X : GKModule.{u} P} (hX : X.IsIrreducible) (i : S ⟶ I) (q : S ⟶ X)
+    {S X : Representations.{u} P} (hX : X.IsIrreducible) (i : S ⟶ I) (q : S ⟶ X)
     (hq : Function.Surjective (linearMap q))
     (hvanish : ∀ v : S.V, linearMap q v = 0 → p (linearMap i v) = 0)
     (e : I.V) (he : p e ≠ 0) (v : S.V) (hv : linearMap i v = e) :
-    ∃ (T : GKModule.{u} P) (j : T ⟶ I) (r : T ⟶ X),
+    ∃ (T : Representations.{u} P) (j : T ⟶ I) (r : T ⟶ X),
       Function.Injective (linearMap j) ∧ Function.Surjective (linearMap r) ∧
-      ∀ (S' X' : GKModule.{u} P) (hX' : X'.IsIrreducible) (i' : S' ⟶ I) (q' : S' ⟶ X'),
+      ∀ (S' X' : Representations.{u} P) (hX' : X'.IsIrreducible) (i' : S' ⟶ I) (q' : S' ⟶ X'),
         Function.Surjective (linearMap q') →
         (∀ v' : S'.V, linearMap q' v' = 0 → p (linearMap i' v') = 0) →
         (∃ v' : S'.V, linearMap i' v' = e) →
@@ -218,7 +218,7 @@ section CompactMultiplicity
 variable [FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ A)]
   (hA : AlgebraicPointsSeparate A) (hred : IsLinearlyReductive.{u} A)
   (hconn : ∀ e : A, e * e = e → e = 0 ∨ e = 1)
-  {I : GKModule.{u} P}
+  {I : Representations.{u} P}
   {D : Type u} [AddCommGroup D] [Module ℂ D] [FiniteDimensional ℂ D]
   (d : TauCeti.Comodule ℂ A D)
 
@@ -253,13 +253,13 @@ theorem exists_common_selected_source_of_compact_multiplicity_one
     (hs : letI := d; ∀ U : TauCeti.Subcomodule ℂ A D, U = ⊥ ∨ U = ⊤)
     (hm : letI := d; letI := I.coaction
       Module.finrank ℂ (TauCeti.Comodule.Hom ℂ A D I.V) = 1)
-    {S X : GKModule.{u} P} (hX : X.IsIrreducible) (i : S ⟶ I) (q : S ⟶ X)
+    {S X : Representations.{u} P} (hX : X.IsIrreducible) (i : S ⟶ I) (q : S ⟶ X)
     (hi : Function.Injective (linearMap i)) (hq : Function.Surjective (linearMap q))
     (hocc : letI := d; letI := X.coaction
       ∃ f : TauCeti.Comodule.Hom ℂ A D X.V, f.toLinearMap ≠ 0) :
-    ∃ (T : GKModule.{u} P) (j : T ⟶ I) (r : T ⟶ X),
+    ∃ (T : Representations.{u} P) (j : T ⟶ I) (r : T ⟶ X),
       Function.Injective (linearMap j) ∧ Function.Surjective (linearMap r) ∧
-      ∀ (S' X' : GKModule.{u} P) (_ : X'.IsIrreducible) (i' : S' ⟶ I) (q' : S' ⟶ X'),
+      ∀ (S' X' : Representations.{u} P) (_ : X'.IsIrreducible) (i' : S' ⟶ I) (q' : S' ⟶ X'),
         Function.Injective (linearMap i') → Function.Surjective (linearMap q') →
         (letI := d; letI := X'.coaction
           ∃ f : TauCeti.Comodule.Hom ℂ A D X'.V, f.toLinearMap ≠ 0) →
@@ -297,7 +297,7 @@ theorem exists_common_selected_source_of_compact_multiplicity_one
     have hone : ω t = 1 := by simpa [l] using LinearMap.congr_fun hω (1 : ℂ)
     rw [hone]
     exact one_ne_zero
-  have lift_and_vanish {S' X' : GKModule.{u} P} (i' : S' ⟶ I) (q' : S' ⟶ X')
+  have lift_and_vanish {S' X' : Representations.{u} P} (i' : S' ⟶ I) (q' : S' ⟶ X')
       (hi' : Function.Injective (linearMap i')) (hq' : Function.Surjective (linearMap q'))
       (hocc' : letI := X'.coaction
         ∃ f : TauCeti.Comodule.Hom ℂ A D X'.V, f.toLinearMap ≠ 0) :
@@ -321,7 +321,7 @@ theorem exists_common_selected_source_of_compact_multiplicity_one
     obtain ⟨s, hsb⟩ := (finrank_eq_one_iff_of_nonzero' b' hb').mp hm b
     have hsv : s • b' t = e := DFunLike.congr_fun hsb t
     refine ⟨⟨s • a t, ((linearMap i').map_smul _ _).trans hsv⟩, ?_⟩
-    let N := (linearKernel q').asGKModule
+    let N := (linearKernel q').asGK
     letI := N.coaction
     let n : N ⟶ S' := kernelInclusion q'
     let nC := toComoduleHom (morphism_intertwines n)
@@ -377,11 +377,11 @@ a fixed simple compact type, all such realizations factor through a
 single realized source. -/
 theorem exists_common_selected_source_of_full_compact_multiplicity
     (hs : letI := d; ∀ U : TauCeti.Subcomodule ℂ A D, U = ⊥ ∨ U = ⊤)
-    {S X : GKModule.{u} P} (hX : X.IsIrreducible) (i : S ⟶ I) (q : S ⟶ X)
+    {S X : Representations.{u} P} (hX : X.IsIrreducible) (i : S ⟶ I) (q : S ⟶ X)
     (hi : Function.Injective (linearMap i)) (hq : Function.Surjective (linearMap q))
     (hocc : letI := d; letI := I.coaction
       ∃ b : TauCeti.Comodule.Hom ℂ A D I.V, b.toLinearMap ≠ 0)
-    (hfull : ∀ (S' : GKModule.{u} P) (i' : S' ⟶ I) (q' : S' ⟶ X),
+    (hfull : ∀ (S' : Representations.{u} P) (i' : S' ⟶ I) (q' : S' ⟶ X),
       Function.Injective (linearMap i') → Function.Surjective (linearMap q') →
       letI := d
       letI := S'.coaction
@@ -389,9 +389,9 @@ theorem exists_common_selected_source_of_full_compact_multiplicity
       letI := X.coaction
       Function.Surjective (postcompose (U := D) (toComoduleHom (morphism_intertwines i'))) ∧
       Function.Injective (postcompose (U := D) (toComoduleHom (morphism_intertwines q')))) :
-    ∃ (T : GKModule.{u} P) (j : T ⟶ I) (r : T ⟶ X),
+    ∃ (T : Representations.{u} P) (j : T ⟶ I) (r : T ⟶ X),
       Function.Injective (linearMap j) ∧ Function.Surjective (linearMap r) ∧
-      ∀ (S' : GKModule.{u} P) (i' : S' ⟶ I) (q' : S' ⟶ X),
+      ∀ (S' : Representations.{u} P) (i' : S' ⟶ I) (q' : S' ⟶ X),
         Function.Injective (linearMap i') → Function.Surjective (linearMap q') →
         ∃ (u : S' ⟶ T) (a : X ≅ X), u ≫ j = i' ∧ u ≫ r = q' ≫ a.hom := by
   letI := d
@@ -418,7 +418,7 @@ theorem exists_common_selected_source_of_full_compact_multiplicity
     change ω (p (b t)) ≠ 0
     rw [hp, htω]
     exact one_ne_zero
-  have lift_and_vanish (S' : GKModule.{u} P) (i' : S' ⟶ I) (q' : S' ⟶ X)
+  have lift_and_vanish (S' : Representations.{u} P) (i' : S' ⟶ I) (q' : S' ⟶ X)
       (hi' : Function.Injective (linearMap i')) (hq' : Function.Surjective (linearMap q')) :
       (∃ v : S'.V, linearMap i' v = e) ∧
       ∀ v : S'.V, linearMap q' v = 0 → ℓ (linearMap i' v) = 0 := by
@@ -429,7 +429,7 @@ theorem exists_common_selected_source_of_full_compact_multiplicity
     let qC := toComoduleHom (morphism_intertwines q')
     obtain ⟨a, ha⟩ := hincl b
     refine ⟨⟨a t, DFunLike.congr_fun ha t⟩, ?_⟩
-    let N := (linearKernel q').asGKModule
+    let N := (linearKernel q').asGK
     letI := N.coaction
     let n := kernelInclusion q'
     let nC := toComoduleHom (morphism_intertwines n)
@@ -468,4 +468,4 @@ theorem exists_common_selected_source_of_full_compact_multiplicity
 
 end CompactMultiplicity
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

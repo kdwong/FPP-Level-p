@@ -1,10 +1,10 @@
+import SharedGK.Basic
 import ClassicalFPP.DerivedZuckermanFiniteMultiplicity
 import ClassicalFPP.ComoduleHomCongr
 import ClassicalFPP.NestedRelativeGradedMultiplicity
 import ClassicalFPP.NestedRightInductionTopDegree
 import ClassicalFPP.PairCoordinateAdjointTransport
 import ClassicalFPP.BottomLayerGradingScalar
-import SharedGK.FiniteSources
 import ClassicalFPP.SectionThreeRealization
 import ClassicalFPP.SectionSixSplitRho
 import ClassicalFPP.CartanCompactKillingForm
@@ -15,7 +15,7 @@ set_option quotPrecheck false
 set_option linter.unusedSectionVars false
 
 open CategoryTheory CategoryTheory.Limits LieAlgebra LieModule Langlands.RealCoveringGroups
-open TauCeti.Comodule WithConv ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open TauCeti.Comodule WithConv ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open TauCeti.UniversalEnvelopingAlgebra
 open scoped TensorProduct BigOperators
 
@@ -29,8 +29,8 @@ variable {A₀ B₁ B₂ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B₁] [HopfAlgebra ℂ B₁] [CommRing B₂] [HopfAlgebra ℂ B₂]
-  {P : CartanPair A₀ g₀} {Q₁ : ProperThetaStableParabolic P B₁}
-  {Q₂ : ProperThetaStableParabolic P B₂} (N : NestedNormalizedParabolicData Q₁ Q₂)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q₁ : ProperThetaStableParabolic P B₁} [Q₁.ambientPair.Presentation]
+  {Q₂ : ProperThetaStableParabolic P B₂} [Q₂.ambientPair.Presentation] (N : NestedNormalizedParabolicData Q₁ Q₂)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "𝔸" => ℂ ⊗[ℝ] A₀
@@ -65,7 +65,7 @@ private theorem outerLevi_inclusion_conjugateTangent :
     ∀ (p : WithConv (B₂ →ₐ[ℂ] ℂ)) (t : AlgebraicGroupLieAlgebra ℂ B₂),
       atPoint p.ofConv Q₂.leviPair.adjoint (Q₂.leviPair.inclusion t) =
         Q₂.leviPair.inclusion (conjugateTangent p t) :=
-  PairCoordinates.subpair_inclusion_conjugateTangent Q₂.l.incl (show Function.Injective Q₂.l.incl from Subtype.val_injective)
+  GKCoordinates.subpair_inclusion_conjugateTangent Q₂.l.incl (show Function.Injective Q₂.l.incl from Subtype.val_injective)
     Q₂.levi_inclusion Q₂.levi_adjoint
     (Q₂.ambientPair.inclusion_conjugateTangent Q₂.ambient_preservesBracket
       Q₂.ambient_adjoint_differential (LieAlgebra.center_eq_bot («R» := ℂ) (L := 𝔤)))
@@ -84,7 +84,7 @@ private theorem relativeAmbient_inclusion_conjugateTangent :
     ∀ (p : WithConv (B₁ →ₐ[ℂ] ℂ)) (t : AlgebraicGroupLieAlgebra ℂ B₁),
       atPoint p.ofConv (R).ambientPair.adjoint ((R).ambientPair.inclusion t) =
         (R).ambientPair.inclusion (conjugateTangent p t) :=
-  PairCoordinates.subpair_inclusion_conjugateTangent Q₂.l.incl (show Function.Injective Q₂.l.incl from Subtype.val_injective)
+  GKCoordinates.subpair_inclusion_conjugateTangent Q₂.l.incl (show Function.Injective Q₂.l.incl from Subtype.val_injective)
     (LieHom.ext N.relativeAmbient_inclusion_to_ambient) N.relativeAmbient_adjoint_to_ambient
     (Q₁.ambientPair.inclusion_conjugateTangent Q₁.ambient_preservesBracket
       Q₁.ambient_adjoint_differential (LieAlgebra.center_eq_bot («R» := ℂ) (L := 𝔤)))
@@ -99,7 +99,7 @@ private abbrev relativeCompactExteriorCoaction (hB₁ : AlgebraicPointsSeparate 
 /-- An exterior coefficient and a compact vector give a nonzero value
 under a fine compact equivariant map to the normalized inducing module. -/
 def HasRelativeCompactCoefficient (hB₁ : AlgebraicPointsSeparate B₁)
-    (hB₂ : AlgebraicPointsSeparate B₂) (Z : GKModule.{u} Q₁.leviPair)
+    (hB₂ : AlgebraicPointsSeparate B₂) (Z : Representations.{u} Q₁.leviPair)
     (σ : LeviCompactType B₂) {n : ℕ} (e : ⋀[ℂ]^n (N.relativeCompactTangentQuotient hB₂))
     (v : Fin σ.dim → ℂ) : Prop :=
   let E := ⋀[ℂ]^n (N.relativeCompactTangentQuotient hB₂)
@@ -159,7 +159,7 @@ set_option maxHeartbeats 850000 in
 Lie algebra actions up to the scalar action on the exterior line. -/
 theorem exists_relativeCompactCoefficient_linearMap
     (hB₁ : AlgebraicPointsSeparate B₁) (hB₂ : AlgebraicPointsSeparate B₂)
-    (Z : GKModule.{u} Q₁.leviPair) (σ : LeviCompactType B₂)
+    (Z : Representations.{u} Q₁.leviPair) (σ : LeviCompactType B₂)
     (t : AlgebraicGroupLieAlgebra ℂ B₁) (ht : Q₁.leviPair.inclusion t = Q₁.gradingInLevi)
     {ι : Type u} [Fintype ι] [LinearOrder ι] {n : ℕ}
     (b : Module.Basis ι ℂ (N.relativeCompactTangentQuotient hB₂))
@@ -196,7 +196,7 @@ theorem exists_relativeCompactCoefficient_linearMap
     exact Subtype.ext (Q₁.grading_centralizes_levi (Q₁.leviPair.inclusion x))
   have hij : Q₂.l.incl.comp (R).ambientPair.inclusion = Q₁.ambientPair.inclusion :=
     LieHom.ext N.relativeAmbient_inclusion_to_ambient
-  have hd := PairCoordinates.subpair_adjoint_differential Q₂.l.incl (show Function.Injective Q₂.l.incl from Subtype.val_injective)
+  have hd := GKCoordinates.subpair_adjoint_differential Q₂.l.incl (show Function.Injective Q₂.l.incl from Subtype.val_injective)
     hij N.relativeAmbient_adjoint_to_ambient Q₁.ambient_adjoint_differential
   have hdt (x : AlgebraicGroupLieAlgebra ℂ B₁) :
       d x = LieCochain.exteriorAction (N.relativeCompactTangentQuotientGrading hB₂ x) n :=
@@ -389,7 +389,7 @@ private theorem exists_relativeCompactRadicalEquiv_positiveTangent (hB₂ : Alge
     ⁅((N.relativeCompactPair hB₂).inclusion t' : Q₂.l), (R).radicalEmbedding x.val⁆
   rw [(R).radical_action, N.relativeCompactPair_inclusion_eq_parabolic hB₂ t']
 
-set_option maxHeartbeats 500000 in
+set_option maxHeartbeats 1500000 in
 /-- The trace of the positive compact tangent grading agrees with the
 trace of the original relative radical action on its compact summand. -/
 theorem relativeCompactTangentGrading_trace_eq_radicalTrace (hB₂ : AlgebraicPointsSeparate B₂)
@@ -406,7 +406,8 @@ theorem relativeCompactTangentGrading_trace_eq_radicalTrace (hB₂ : AlgebraicPo
     have h := he t (e.symm x)
     rw [e.apply_symm_apply] at h
     exact Subtype.ext h
-  rw [← hconj, LinearMap.trace_conj']
+  exact (congrArg (LinearMap.trace ℂ _) hconj.symm).trans
+    (LinearMap.trace_conj' (N.relativeCompactRadicalAction hB₂ t) e)
 
 set_option maxHeartbeats 1300000 in
 /-- The actual relative compact tangent quotient admits a simultaneous
@@ -600,7 +601,7 @@ def relativeNoncompactRadicalAction (hA : AlgebraicPointsSeparate 𝔸)
         -Q₂.l.incl ((R).radicalEmbedding v) := P.complexificationTheta_neg hv
     rw [LieEquiv.map_lie, h₁, h₂, lie_neg])
 
-set_option maxHeartbeats 600000 in
+set_option maxHeartbeats 1600000 in
 /-- The differential of the relative determinant is the sum of the
 traces on the compact and noncompact relative radical summands. -/
 theorem relativeDeterminant_differential_eq_compact_add_noncompact
@@ -624,7 +625,8 @@ theorem relativeDeterminant_differential_eq_compact_add_noncompact
   have hdet : (R).determinant.differential ((R).parabolicPair.inclusion t) =
       LinearMap.trace ℂ _ a := by
     exact pairDeterminantCharacter_one_apply (R).radical ((R).parabolicPair.inclusion t)
-  rw [hdet, ← he, LinearMap.trace_conj', LinearMap.trace_prodMap']
+  exact hdet.trans ((congrArg (LinearMap.trace ℂ _) he.symm).trans
+    ((LinearMap.trace_conj' (LinearMap.prodMap aC aD) e).trans (LinearMap.trace_prodMap' aC aD)))
 
 /-- In relative right induction, a nonzero compact multiplicity forces
 the normalized fine scalar to be at most the sum of the maximum
@@ -632,7 +634,7 @@ compact weight and the sum of positive quotient grading weights. -/
 theorem relativeRightInduction_compact_grading_bound
     (hB₁ : AlgebraicPointsSeparate B₁) (hB₂ : AlgebraicPointsSeparate B₂)
     (hred₁ : IsLinearlyReductive.{u} B₁) (hred₂ : IsLinearlyReductive.{u} B₂)
-    (Z : GKModule.{u} Q₁.leviPair) (t : AlgebraicGroupLieAlgebra ℂ B₁)
+    (Z : Representations.{u} Q₁.leviPair) (t : AlgebraicGroupLieAlgebra ℂ B₁)
     (ht : Q₁.leviPair.inclusion t = Q₁.gradingInLevi)
     (s : ℂ) (hs : ∀ v, Z.action Q₁.gradingInLevi v = s • v)
     (n : ℕ) (U : Type u) [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
@@ -651,9 +653,9 @@ theorem relativeRightInduction_compact_grading_bound
   have hj : Q₂.l.incl.comp (R).ambientPair.inclusion = Q₁.ambientPair.inclusion :=
     LieHom.ext N.relativeAmbient_inclusion_to_ambient
   have ha := N.relativeAmbient_adjoint_to_ambient
-  have hd := PairCoordinates.subpair_adjoint_differential Q₂.l.incl (show Function.Injective Q₂.l.incl from Subtype.val_injective)
+  have hd := GKCoordinates.subpair_adjoint_differential Q₂.l.incl (show Function.Injective Q₂.l.incl from Subtype.val_injective)
     hj ha Q₁.ambient_adjoint_differential
-  have hc := PairCoordinates.subpair_inclusion_conjugateTangent Q₂.l.incl Subtype.val_injective hj ha
+  have hc := GKCoordinates.subpair_inclusion_conjugateTangent Q₂.l.incl Subtype.val_injective hj ha
     (Q₁.ambientPair.inclusion_conjugateTangent Q₁.ambient_preservesBracket
       Q₁.ambient_adjoint_differential (LieAlgebra.center_eq_bot («R» := ℂ) (L := 𝔤)))
   have hEigenLift := Q₂.leviPair.exists_zuckermanDerived_compactEigenvector hB₂
@@ -674,9 +676,9 @@ theorem relativeRightInduction_compact_grading_bound
 /-- Compact semisimplicity lifts each compact type in an outer-Levi
 subquotient to a nonzero morphism into the relative induction. -/
 theorem exists_relativeRightInduction_compactHom_of_subquotient
-    (hred₂ : IsLinearlyReductive.{u} B₂) (Z : GKModule.{u} Q₁.leviPair)
-    (n : ℕ) (L : GKModule.{u} Q₂.leviPair)
-    (hL : GKModule.IsSubquotient L (Y n Z))
+    (hred₂ : IsLinearlyReductive.{u} B₂) (Z : Representations.{u} Q₁.leviPair)
+    (n : ℕ) (L : Representations.{u} Q₂.leviPair)
+    (hL : Representations.IsSubquotient L (Y n Z))
     (σ : LeviCompactType B₂) (hσ : σ.Occurs L.coaction) :
     letI := σ.action; letI := (Y n Z).coaction
     ∃ f : Hom ℂ B₂ (Fin σ.dim → ℂ) (Y n Z).V, f ≠ 0 := by
@@ -738,9 +740,9 @@ coefficient index, and opposite PBW word occur in every direction. -/
 theorem relativeSubquotient_compact_jointWeight_support
     (hB₁ : AlgebraicPointsSeparate B₁) (hB₂ : AlgebraicPointsSeparate B₂)
     (hred₁ : IsLinearlyReductive.{u} B₁) (hred₂ : IsLinearlyReductive.{u} B₂)
-    (Z : GKModule.{u} Q₁.leviPair) {A : Type*} (t : A → AlgebraicGroupLieAlgebra ℂ B₁)
+    (Z : Representations.{u} Q₁.leviPair) {A : Type*} (t : A → AlgebraicGroupLieAlgebra ℂ B₁)
     (s : A → ℂ) (hs : ∀ a v, Z.action (Q₁.leviPair.inclusion (t a)) v = s a • v)
-    (n : ℕ) (L : GKModule.{u} Q₂.leviPair) (hL : GKModule.IsSubquotient L (Y n Z))
+    (n : ℕ) (L : Representations.{u} Q₂.leviPair) (hL : Representations.IsSubquotient L (Y n Z))
     (σ : LeviCompactType B₂) (hσ : σ.Occurs L.coaction)
     {ι κ J : Type u} [Fintype ι] [LinearOrder ι]
     (b : Module.Basis ι ℂ (N.relativeCompactTangentQuotient hB₂))
@@ -759,7 +761,7 @@ theorem relativeSubquotient_compact_jointWeight_support
   have hj : Q₂.l.incl.comp (R).ambientPair.inclusion = Q₁.ambientPair.inclusion :=
     LieHom.ext N.relativeAmbient_inclusion_to_ambient
   have ha := N.relativeAmbient_adjoint_to_ambient
-  have hd := PairCoordinates.subpair_adjoint_differential Q₂.l.incl (show Function.Injective Q₂.l.incl from Subtype.val_injective)
+  have hd := GKCoordinates.subpair_adjoint_differential Q₂.l.incl (show Function.Injective Q₂.l.incl from Subtype.val_injective)
     hj ha Q₁.ambient_adjoint_differential
   have hc := N.relativeAmbient_inclusion_conjugateTangent
   have hOccurrenceLift := N.exists_relativeRightInduction_compactHom_of_subquotient hred₂ Z n L hL σ hσ
@@ -836,11 +838,11 @@ theorem relativeSubquotient_compact_CartanWeight_support
     (hA : AlgebraicPointsSeparate 𝔸) (hB₁ : AlgebraicPointsSeparate B₁)
     (hB₂ : AlgebraicPointsSeparate B₂)
     (hred₁ : IsLinearlyReductive.{u} B₁) (hred₂ : IsLinearlyReductive.{u} B₂)
-    (Z : GKModule.{u} Q₁.leviPair) {A A' : Type*} (t : A' → AlgebraicGroupLieAlgebra ℂ B₁)
+    (Z : Representations.{u} Q₁.leviPair) {A A' : Type*} (t : A' → AlgebraicGroupLieAlgebra ℂ B₁)
     (T : A' → Q₂.leviCartan) (hT : ∀ a, (T a : Q₂.l) = (R).ambientPair.inclusion (t a))
     (H : A → A') (a₀ : A) (ht : Q₁.leviPair.inclusion (t (H a₀)) = Q₁.gradingInLevi)
     (s : A → ℂ) (hs : ∀ a v, Z.action (Q₁.leviPair.inclusion (t (H a))) v = s a • v)
-    (n : ℕ) (L : GKModule.{u} Q₂.leviPair) (hL : GKModule.IsSubquotient L (Y n Z))
+    (n : ℕ) (L : Representations.{u} Q₂.leviPair) (hL : Representations.IsSubquotient L (Y n Z))
     (σ : LeviCompactType B₂) (hσ : σ.Occurs L.coaction)
     {κ : Type u}
     (c : Module.Basis κ ℂ (Fin σ.dim → ℂ)) (z : A → κ → ℂ)
@@ -1023,11 +1025,11 @@ the same relative grading bound. -/
 theorem relativeSubquotient_compact_grading_bound
     (hB₁ : AlgebraicPointsSeparate B₁) (hB₂ : AlgebraicPointsSeparate B₂)
     (hred₁ : IsLinearlyReductive.{u} B₁) (hred₂ : IsLinearlyReductive.{u} B₂)
-    (Z : GKModule.{u} Q₁.leviPair) (t : AlgebraicGroupLieAlgebra ℂ B₁)
+    (Z : Representations.{u} Q₁.leviPair) (t : AlgebraicGroupLieAlgebra ℂ B₁)
     (ht : Q₁.leviPair.inclusion t = Q₁.gradingInLevi)
     (s : ℂ) (hs : ∀ v, Z.action Q₁.gradingInLevi v = s • v)
-    (n : ℕ) (L : GKModule.{u} Q₂.leviPair)
-    (hL : GKModule.IsSubquotient L (Y n Z))
+    (n : ℕ) (L : Representations.{u} Q₂.leviPair)
+    (hL : Representations.IsSubquotient L (Y n Z))
     (σ : LeviCompactType B₂) (hσ : σ.Occurs L.coaction)
     {ι κ : Type u} [Fintype ι] [LinearOrder ι]
     (b : Module.Basis ι ℂ (N.relativeCompactTangentQuotient hB₂))
@@ -1056,11 +1058,11 @@ theorem relativeSubquotient_compact_grading_trace_bound
     (hA : AlgebraicPointsSeparate 𝔸)
     (hB₁ : AlgebraicPointsSeparate B₁) (hB₂ : AlgebraicPointsSeparate B₂)
     (hred₁ : IsLinearlyReductive.{u} B₁) (hred₂ : IsLinearlyReductive.{u} B₂)
-    (Z : GKModule.{u} Q₁.leviPair) (t : AlgebraicGroupLieAlgebra ℂ B₁)
+    (Z : Representations.{u} Q₁.leviPair) (t : AlgebraicGroupLieAlgebra ℂ B₁)
     (ht : Q₁.leviPair.inclusion t = Q₁.gradingInLevi)
     (s : ℂ) (hs : ∀ v, Z.action Q₁.gradingInLevi v = s • v)
-    (n : ℕ) (L : GKModule.{u} Q₂.leviPair)
-    (hL : GKModule.IsSubquotient L (Y n Z))
+    (n : ℕ) (L : Representations.{u} Q₂.leviPair)
+    (hL : Representations.IsSubquotient L (Y n Z))
     (σ : LeviCompactType B₂) (hσ : σ.Occurs L.coaction) (m : ℝ)
     (hσw : letI := corestrictRationalComodule (R).compact.coordinate.toCoalgHom σ.action
       let A := RationalComodule.lieAction (B := B₁) (Fin σ.dim → ℂ) t
@@ -1098,11 +1100,11 @@ theorem relativeSubquotient_noncompact_grading_bound
     (hA : AlgebraicPointsSeparate 𝔸)
     (hB₁ : AlgebraicPointsSeparate B₁) (hB₂ : AlgebraicPointsSeparate B₂)
     (hred₁ : IsLinearlyReductive.{u} B₁) (hred₂ : IsLinearlyReductive.{u} B₂)
-    (Z : GKModule.{u} Q₁.leviPair) (t : AlgebraicGroupLieAlgebra ℂ B₁)
+    (Z : Representations.{u} Q₁.leviPair) (t : AlgebraicGroupLieAlgebra ℂ B₁)
     (ht : Q₁.leviPair.inclusion t = Q₁.gradingInLevi)
     (s : ℂ) (hs : ∀ v, Z.action Q₁.gradingInLevi v = s • v)
-    (n : ℕ) (L : GKModule.{u} Q₂.leviPair)
-    (hL : GKModule.IsSubquotient L (Y n Z))
+    (n : ℕ) (L : Representations.{u} Q₂.leviPair)
+    (hL : Representations.IsSubquotient L (Y n Z))
     (σ : LeviCompactType B₂) (hσ : σ.Occurs L.coaction) (m : ℝ)
     (hσw : letI := corestrictRationalComodule (R).compact.coordinate.toCoalgHom σ.action
       let A := RationalComodule.lieAction (B := B₁) (Fin σ.dim → ℂ) t
@@ -1121,7 +1123,7 @@ grading is realized by a compact tangent vector. -/
 theorem finite_relativeRightInduction_compactHom
     (hB₁ : AlgebraicPointsSeparate B₁) (hB₂ : AlgebraicPointsSeparate B₂)
     (hred₁ : IsLinearlyReductive.{u} B₁) (hred₂ : IsLinearlyReductive.{u} B₂)
-    (Z : GKModule.{u} Q₁.leviPair) (t : AlgebraicGroupLieAlgebra ℂ B₁)
+    (Z : Representations.{u} Q₁.leviPair) (t : AlgebraicGroupLieAlgebra ℂ B₁)
     (ht : Q₁.leviPair.inclusion t = Q₁.gradingInLevi)
     (s : ℂ) (hs : ∀ v, Z.action Q₁.gradingInLevi v = s • v)
     (hZ : ∀ (U : Type u) [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
@@ -1133,9 +1135,9 @@ theorem finite_relativeRightInduction_compactHom
   have hj : Q₂.l.incl.comp (R).ambientPair.inclusion = Q₁.ambientPair.inclusion :=
     LieHom.ext N.relativeAmbient_inclusion_to_ambient
   have ha := N.relativeAmbient_adjoint_to_ambient
-  have hd := PairCoordinates.subpair_adjoint_differential Q₂.l.incl (show Function.Injective Q₂.l.incl from Subtype.val_injective)
+  have hd := GKCoordinates.subpair_adjoint_differential Q₂.l.incl (show Function.Injective Q₂.l.incl from Subtype.val_injective)
     hj ha Q₁.ambient_adjoint_differential
-  have hc := PairCoordinates.subpair_inclusion_conjugateTangent Q₂.l.incl Subtype.val_injective hj ha
+  have hc := GKCoordinates.subpair_inclusion_conjugateTangent Q₂.l.incl Subtype.val_injective hj ha
     (Q₁.ambientPair.inclusion_conjugateTangent Q₁.ambient_preservesBracket
       Q₁.ambient_adjoint_differential (LieAlgebra.center_eq_bot («R» := ℂ) (L := 𝔤)))
   have hk := outerLevi_inclusion_conjugateTangent (Q₂ := Q₂)
@@ -1162,7 +1164,7 @@ theorem outerRightInduction_relative_isZero_above_degree
     (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
     (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : 𝔸))
     (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B₂))
-    (Z : GKModule.{u} Q₁.leviPair) (t : AlgebraicGroupLieAlgebra ℂ B₁)
+    (Z : Representations.{u} Q₁.leviPair) (t : AlgebraicGroupLieAlgebra ℂ B₁)
     (ht : Q₁.leviPair.inclusion t = Q₁.gradingInLevi)
     (s : ℂ) (hs : ∀ v, Z.action Q₁.gradingInLevi v = s • v)
     (hZ : ∀ (U : Type u) [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
@@ -1186,7 +1188,7 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
   (a : C.Weight) (ha : C.Dominant (fun _ ↦ True) a) (h : C.ContainsLambdaAParabolic a)
 
@@ -1214,7 +1216,7 @@ def projectedRightInductionStagesIsoObj_of_relativeVanishing
     (hFfin : ∀ i, FiniteDimensional ℂ (F i).toSubmodule)
     (i₀ : ι) (hi₀ : (E i₀).toSubmodule = ℂ ∙ (1 : 𝔸))
     (j₀ : κ) (hj₀ : (F j₀).toSubmodule = ℂ ∙ (1 : B))
-    (Z : GKModule.{u} (Q₁).leviPair) (hZ : Z.IsHarishChandra)
+    (Z : Representations.{u} (Q₁).leviPair) (hZ : Z.IsHarishChandra)
     (lam : Module.Dual ℂ (Q₁).C.h) (hχ : (Q₁).HasLeviInfinitesimalCharacter Z lam)
     (hrel : ∀ n : ℕ, (R).degree < n → IsZero (L n Z)) :
     (Q₁).rightCohomologicalInduction (Q₁).degree Z ≅

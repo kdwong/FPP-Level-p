@@ -6,7 +6,7 @@ noncomputable section
 
 open CategoryTheory Langlands.RealCoveringGroups
 open scoped ComplexConjugate
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -19,10 +19,10 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hreal : P.AdjointDefinedOverReal)
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (Z : GKModule.{u} Q.leviPair)
+  (Z : Representations.{u} Q.leviPair)
 
 local notation "I" => Q.oppositeInducedPair (Q.normalizedLevi Z)
 local notation "γP" => P.pairCoordinatesConjugation hreal
@@ -34,7 +34,7 @@ local notation "ev[" W "]" => restrictedHermitianEvaluation W γP hC P.preserves
 local notation "RΓ" => zuckermanDerived P.preservesBracket Q.ambient_preservesBracket
   Q.restriction.toCoalgHom.toLinearMap
 local notation "j₀" => compactLieInducedGenerator Q.oppositeParabolic
-  (LieHom.comp (GKModule.action (Q.normalizedLevi Z)) Q.oppositeLeviProjection)
+  (LieHom.comp (Representations.action (Q.normalizedLevi Z)) Q.oppositeLeviProjection)
 local notation "formMap[" X "," γ "," h "," c "," b "]" =>
   formToRestrictedHermitianDual X γ h c (InvariantHermitianForm.toForm b)
     (InvariantHermitianForm.lieInvariant b) (InvariantHermitianForm.compactInvariant b)
@@ -50,7 +50,7 @@ theorem normalizedLeftDerivedFormMap_factor_of_counit
     (H : (I).InvariantHermitianForm γI)
     (hcoeff : ∀ (v : Z.V) (x : (I).V),
       H.toForm (j₀ v) x = b.toForm v (Q.comparisonCounit (Q.normalizedLevi Z) x))
-    (W : GKModule.{u} P.pairCoordinates) (e : W ≅ (RΓ n).obj I)
+    (W : Representations.{u} P.pairCoordinates) (e : W ≅ (RΓ n).obj I)
     (d : Wh[W] ≅ (RΓ n).obj Ih) :
     let a := e.hom ≫ (RΓ n).map (Q.normalizedOppositeToCoinduced Z)
     let p := e.hom ≫ (RΓ n).map (formMap[I, γI, hB, Q.ambient_preservesBracket, H]) ≫ d.inv
@@ -80,7 +80,7 @@ theorem normalizedLeftDerivedPairing_rightRadical_of_counit
     (H : (I).InvariantHermitianForm γI)
     (hcoeff : ∀ (v : Z.V) (x : (I).V),
       H.toForm (j₀ v) x = b.toForm v (Q.comparisonCounit (Q.normalizedLevi Z) x))
-    (W : GKModule.{u} P.pairCoordinates) (e : W ≅ (RΓ n).obj I)
+    (W : Representations.{u} P.pairCoordinates) (e : W ≅ (RΓ n).obj I)
     (d : Wh[W] ≅ (RΓ n).obj Ih) :
     let a := e.hom ≫ (RΓ n).map (Q.normalizedOppositeToCoinduced Z)
     let p := e.hom ≫ (RΓ n).map (formMap[I, γI, hB, Q.ambient_preservesBracket, H]) ≫ d.inv
@@ -118,7 +118,7 @@ theorem exists_normalizedLeftDerivedImageForm_of_compactGenerators
     (H : (I).InvariantHermitianForm γI)
     (hcoeff : ∀ (v : Z.V) (x : (I).V),
       H.toForm (j₀ v) x = b.toForm v (Q.comparisonCounit (Q.normalizedLevi Z) x))
-    (W : GKModule.{u} P.pairCoordinates) (e : W ≅ (RΓ n).obj I)
+    (W : Representations.{u} P.pairCoordinates) (e : W ≅ (RΓ n).obj I)
     (d : Wh[W] ≅ (RΓ n).obj Ih)
     (hred : IsLinearlyReductive.{u} (ℂ ⊗[ℝ] A₀)) (s : ℂ) :
     let a := e.hom ≫ (RΓ n).map (Q.normalizedOppositeToCoinduced Z)

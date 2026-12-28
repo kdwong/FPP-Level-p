@@ -9,11 +9,11 @@ noncomputable section
 
 open CategoryTheory
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 variable {A g : Type*} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g}
+  {P : GKCoordinates A g} [P.Presentation]
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -78,4 +78,4 @@ theorem cohomology_enveloping_eq_smul_of_homologyMap (a : UniversalEnvelopingAlg
   exact LinearMap.congr_fun (congrArg ModuleCat.Hom.hom hm) v
 
 end Cochain
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

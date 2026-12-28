@@ -11,7 +11,7 @@ set_option quotPrecheck false
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 850000
 
-open CategoryTheory TauCeti.Comodule ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open CategoryTheory TauCeti.Comodule ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open ClassicalFPP.LieCochain Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -21,7 +21,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P}
   (C : BottomLayerCartan D Q)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
@@ -38,7 +38,7 @@ set_option maxHeartbeats 1350000 in
 /-- A top cocycle in the source can be chosen whose image under the
 selected quotient is a nonzero top cocycle for the prescribed type. -/
 theorem exists_prescribedTopCycle_surviving_quotient
-    {M N : GKModule.{u} P.pairCoordinates} (q : M ⟶ N) (hq : Function.Surjective (linearMap q))
+    {M N : Representations.{u} P.pairCoordinates} (q : M ⟶ N) (hq : Function.Surjective (linearMap q))
     (δ : CompactType A₀) (μ : C.Weight) (hδ : D.IsHighestWeight δ μ)
     (hocc : δ.Occurs N.coaction)
     (τ : LeviCompactType B) (ξ : C.Weight) (hτ : C.IsLeviHighestWeight τ ξ)
@@ -105,7 +105,7 @@ local notation:max "topClass" M:arg τ:arg =>
 /-- In the boundary degree every multiplicity class has a unique representative
 in the top transverse filtration term. -/
 private theorem prescribedTopClass_bijective_of_gradingBound
-    (M : GKModule.{u} P.pairCoordinates)
+    (M : Representations.{u} P.pairCoordinates)
     (μ lam : C.Weight) (hdom : ∀ α : D.h.root, 0 < (α.1 D.positiveElement).re →
       0 ≤ (μ (D.coroot α)).re)
     (hlam : C.IsLambdaA μ lam) (hq : C.ContainsLambdaAParabolic lam)
@@ -136,7 +136,7 @@ local notation:max "cohomMap" f:arg τ:arg =>
     (toComoduleHom (morphism_intertwines (Q.mapNilradicalCohomology hB f (0 + R))))
 
 /-- Naturality of the class of a top cocycle on compact multiplicity spaces. -/
-private theorem topClass_natural {M N : GKModule.{u} P.pairCoordinates} (f : M ⟶ N)
+private theorem topClass_natural {M N : Representations.{u} P.pairCoordinates} (f : M ⟶ N)
     (τ : LeviCompactType B) :
     letI := τ.action
     letI := (H M).coaction
@@ -153,7 +153,7 @@ private theorem topClass_natural {M N : GKModule.{u} P.pairCoordinates} (f : M �
 and the quotient is nonzero on it. The grading bound descends to the
 submodule and its quotient by complete reducibility for the compact group. -/
 private theorem selected_nilradicalMultiplicity_maps_of_gradingBound
-    {I S X : GKModule.{u} P.pairCoordinates} (i : S ⟶ I) (p : S ⟶ X)
+    {I S X : Representations.{u} P.pairCoordinates} (i : S ⟶ I) (p : S ⟶ X)
     (hi : Function.Injective (linearMap i)) (hp : Function.Surjective (linearMap p))
     (δ : CompactType A₀) (μ lam : C.Weight) (hδ : D.IsHighestWeight δ μ)
     (hocc : δ.Occurs X.coaction) (hlam : C.IsLambdaA μ lam) (hq : C.ContainsLambdaAParabolic lam)
@@ -220,8 +220,8 @@ private theorem selected_nilradicalMultiplicity_maps_of_gradingBound
     exact (C.topClass_natural p τ z).trans (he.trans (map_zero (topClass X τ)).symm)
 
 private theorem leviMultiplicityEquiv_of_fullSubquotient
-    (τ : LeviCompactType B) (M L : GKModule.{u} Q.leviPair)
-    (hsub : GKModule.IsSubquotient L M)
+    (τ : LeviCompactType B) (M L : Representations.{u} Q.leviPair)
+    (hsub : Representations.IsSubquotient L M)
     (hfin : letI := τ.action; letI := M.coaction
       Module.Finite ℂ (Hom ℂ B (Fin τ.dim → ℂ) M.V))
     (hfull : letI := τ.action; letI := M.coaction; letI := L.coaction
@@ -272,7 +272,7 @@ private theorem leviMultiplicityEquiv_of_fullSubquotient
 is sufficient for transport through any selected realization. The
 prescribed compact type must occur in the selected quotient. -/
 theorem selected_nilradicalSubquotient_transfer_of_full_inducedCohomology
-    {I S X : GKModule.{u} P.pairCoordinates} (i : S ⟶ I) (p : S ⟶ X)
+    {I S X : Representations.{u} P.pairCoordinates} (i : S ⟶ I) (p : S ⟶ X)
     (hi : Function.Injective (linearMap i)) (hp : Function.Surjective (linearMap p))
     (δ : CompactType A₀) (μ «λ» : C.Weight) (hδ : D.IsHighestWeight δ μ)
     (hocc : δ.Occurs X.coaction) («hλ» : C.IsLambdaA μ «λ») (hq : C.ContainsLambdaAParabolic «λ»)
@@ -280,14 +280,14 @@ theorem selected_nilradicalSubquotient_transfer_of_full_inducedCohomology
     (hshift : μ = ξ + C.noncompactShift)
     (hI : ∀ (σ : CompactType A₀) γ, σ.Occurs I.coaction →
       D.IsHighestWeight σ γ → (μ C.compactGrading).re ≤ (γ C.compactGrading).re)
-    (L : GKModule.{u} Q.leviPair) (hL : L.IsIrreducible) (hτL : τ.Occurs L.coaction)
-    (hsub : GKModule.IsSubquotient L (H I))
+    (L : Representations.{u} Q.leviPair) (hL : L.IsIrreducible) (hτL : τ.Occurs L.coaction)
+    (hsub : Representations.IsSubquotient L (H I))
     (hfin : letI := τ.action; letI := (H I).coaction
       Module.Finite ℂ (Hom ℂ B (Fin τ.dim → ℂ) (H I).V))
     (hfull : letI := τ.action; letI := (H I).coaction; letI := L.coaction
       Module.finrank ℂ (Hom ℂ B (Fin τ.dim → ℂ) (H I).V) =
         Module.finrank ℂ (Hom ℂ B (Fin τ.dim → ℂ) L.V)) :
-    GKModule.IsSubquotient L (H X) := by
+    Representations.IsSubquotient L (H X) := by
   letI := τ.action
   letI := L.coaction
   letI := (H S).coaction

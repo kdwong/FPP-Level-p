@@ -22,9 +22,9 @@ generality:
 lean:
   repository: fpp
   modules:
-  - ClassicalFPP.RationalFirstLevel
+  - AlgebraicFPP.HCFirstLevel
   declarations:
-  - ClassicalFPP.HarishChandraAction.firstNoncompactLevel
+  - ClassicalFPP.ABPTV.firstLevel
 verification:
   definition: accepted
   proof: not_applicable

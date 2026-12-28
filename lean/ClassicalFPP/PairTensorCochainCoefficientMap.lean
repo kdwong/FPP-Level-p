@@ -13,7 +13,7 @@ open scoped TensorProduct
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 attribute [local instance] TauCeti.Comodule.tensor
@@ -21,22 +21,22 @@ attribute [local instance] TauCeti.Comodule.tensor
 universe u
 
 variable {B g N S : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation]
   [LieRing N] [LieAlgebra ℂ N] [FiniteDimensional ℂ N]
   [AddCommGroup S] [Module ℂ S] [TauCeti.Comodule ℂ B S]
   (hB : AlgebraicPointsSeparate B) (cN : TauCeti.Comodule ℂ B N)
 
-local notation "C" => fun (Y : GKModule P) n ↦ LieCochain.Cochain N (S ⊗[ℂ] Y.V) n
+local notation "C" => fun (Y : Representations P) n ↦ LieCochain.Cochain N (S ⊗[ℂ] Y.V) n
 
 /-- The rational conjugation coaction on cochains with tensor coefficients. -/
-abbrev tensorCoefficientCochainCoaction (Y : GKModule.{u} P) (n : ℕ) :
+abbrev tensorCoefficientCochainCoaction (Y : Representations.{u} P) (n : ℕ) :
     TauCeti.Comodule ℂ B (C Y n) :=
   let _ := Y.coaction
   cochainComodule (V := S ⊗[ℂ] Y.V) cN (tensor ℂ B S Y.V) hB n
 
 local notation "cC" => tensorCoefficientCochainCoaction hB cN (S := S)
 
-variable {X Y Z : GKModule.{u} P}
+variable {X Y Z : Representations.{u} P}
 
 /-- A pair morphism induces a rational map on the cochains with tensor coefficients. -/
 def tensorCoefficientCochainMap (f : X ⟶ Y) (n : ℕ) :
@@ -55,7 +55,7 @@ theorem tensorCoefficientCochainMap_apply (f : X ⟶ Y) (n : ℕ) (p : C X n)
 
 variable (ι : N →ₗ⁅ℂ⁆ g)
 
-local notation "ρ" => fun (Y : GKModule P) ↦
+local notation "ρ" => fun (Y : Representations P) ↦
   (LinearMap.lTensorHom S).comp (Y.action.comp ι).toLinearMap
 local notation "b" => (LieAlgebra.ad ℂ N).toLinearMap
 
@@ -92,4 +92,4 @@ theorem tensorCoefficientCochainMap_exact (f : X ⟶ Y) (q : Y ⟶ Z)
     (Module.Flat.lTensor_preserves_injective_linearMap (M := S) (linearMap f) hf)
     (lTensor_exact S hex hq) n
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

@@ -76,7 +76,7 @@ theorem compactEnveloping_preserves_compactLieInducedFiltration
         rw [← show inc k.incl (UniversalEnvelopingAlgebra.ι ℂ z) = b from map_ι ℂ k.incl z,
           compactLieInducedGenerator_balanced, UniversalEnvelopingAlgebra.lift_ι_apply]
       have h₁ : (b * u - u * b) • compactLieInducedGenerator k d v ∈ P n :=
-        Submodule.subset_span ⟨_, GKModule.envelopingAdjoint_mem_pbw (z : g) n u hu, v, rfl⟩
+        Submodule.subset_span ⟨_, Representations.envelopingAdjoint_mem_pbw (z : g) n u hu, v, rfl⟩
       have h₂ : u • compactLieInducedGenerator k d (d z v) ∈ P n :=
         Submodule.subset_span ⟨u, hu, _, rfl⟩
       rw [map_ι, ← mul_smul]

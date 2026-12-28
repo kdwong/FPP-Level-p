@@ -4,7 +4,7 @@ import ClassicalFPP.BernsteinAdjointAction
 
 noncomputable section
 open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule
-open ClassicalFPP.GKModule
+open ClassicalFPP.Representations
 open scoped TensorProduct
 
 namespace ClassicalFPP.PairHecke
@@ -20,8 +20,8 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C]
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g}
-  (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
@@ -49,7 +49,7 @@ local notation "e" => completedRestrictionTensorDualNatIso
 
 attribute [local irreducible] regularCompletionEnvelopingAction
 
-variable (X : GKModule.{u} P)
+variable (X : Representations.{u} P)
 local notation "RX" => CategoryTheory.Functor.obj (Res) X
 local notation "Y" => CategoryTheory.Functor.obj (G) X
 local notation "RY" => CategoryTheory.Functor.obj (Res) (Y)
@@ -67,13 +67,13 @@ set_option backward.isDefEq.respectTransparency false in
 evaluation of the recovered ambient Lie action. -/
 theorem completedRestriction_adjointEvaluation :
     (F₀).map (uX) ≫ (J) = (ν).app (RX) := by
-  apply GKModule.hom_ext
+  apply Representations.hom_ext
   refine TensorProduct.ext' (fun (v : (RX).V) (x : g) ↦ ?_)
   apply completedRestrictionInclusion_injective D hD hDfin S hS hSfin r hP hQ X
   let E : CX ⊗[ℂ] Module.Dual ℂ g ≃ₗ[ℂ] (g →ₗ[ℂ] CX) :=
     (TensorProduct.comm ℂ CX (Module.Dual ℂ g)).trans (dualTensorHomEquiv ℂ g CX)
   let F := (ιX) v
-  let w := GKModule.linearMap (uX) v
+  let w := Representations.linearMap (uX) v
   let post := regularCompletionAdjointCurriedMap D hD hDfin hP X hC hder
   have hw : (ιY) w = post F := by
     apply Subtype.ext
@@ -86,7 +86,7 @@ theorem completedRestriction_adjointEvaluation :
     (congrArg (Θ)
       (regularCompletionAdjointComparison D hD hDfin hP X i₀ h₀ hC hder F).symm).trans
         ((Θ).apply_symm_apply _)
-  have hl : (ιX) (GKModule.linearMap (J) (w ⊗ₜ[ℂ] x)) =
+  have hl : (ιX) (Representations.linearMap (J) (w ⊗ₜ[ℂ] x)) =
       E ((Θ) ((ιY) w)) x :=
     completedRestrictionTensorForwardEvaluationFull_tmul
       D hD hDfin S hS hSfin r hP hQ X i₀ h₀ hC hB (T) w x
@@ -94,7 +94,7 @@ theorem completedRestriction_adjointEvaluation :
       regularCompletionEnvelopingAction D hD hDfin hP X (UniversalEnvelopingAlgebra.ι ℂ x) F :=
     regularCompletionAdjointTransposeFull_eval D hD hDfin hP X F x
   have hr := completedRestrictionInclusion_lie D hD hDfin S hS hSfin r hP hQ X x v
-  change (ιX) (GKModule.linearMap (J) (w ⊗ₜ[ℂ] x)) =
+  change (ιX) (Representations.linearMap (J) (w ⊗ₜ[ℂ] x)) =
     (ιX) ((RX).action x v)
   exact hl.trans ((congrArg (fun H ↦ E ((Θ) H) x) hw).trans
     ((congrArg (fun z ↦ E z x) hc).trans (he.trans hr.symm)))
@@ -129,7 +129,7 @@ set_option backward.isDefEq.respectTransparency false in
 def bernsteinAdjointProjectionIso : (Ind) ⋙ (F) ≅ (F₀) ⋙ (Ind) :=
   bernsteinAdjointTensorIso D hD hDfin S hS hSfin r hP hQ hder hC hB (e)
 
-variable [EnoughProjectives (GKModule.{u} Q)]
+variable [EnoughProjectives (Representations.{u} Q)]
 local instance completedAdjoint_preservesProjectives : (F₀).PreservesProjectiveObjects :=
   tensorRight_preservesProjectiveObjects hB (T₀)
 local notation "LInd" => bernsteinDerived D hD hDfin S hS hSfin r hP hQ
@@ -139,7 +139,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The Bernstein projection carries the derived inducing action to the
 ambient Lie algebra action, without an additional completion hypothesis. -/
 theorem bernsteinDerived_adjointAction
-    {Z : GKModule.{u} Q} (JZ : ProjectiveResolution Z) (n : ℕ) :
+    {Z : Representations.{u} Q} (JZ : ProjectiveResolution Z) (n : ℕ) :
     (LeftDerived.projectionIsoObj (Ind) (F) (F₀)
       (bernsteinAdjointProjectionIso D hD hDfin S hS hSfin r hP hQ
         i₀ h₀ hder hC hB) n JZ).hom ≫

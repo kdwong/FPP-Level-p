@@ -16,7 +16,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 local notation "Coord" => ℂ ⊗[ℝ] A₀
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
@@ -32,18 +32,24 @@ private def ambientTangentSubcomodule (hB : AlgebraicPointsSeparate B) :
     exact (Q.ambientPair.inclusion_conjugateTangent Q.ambient_preservesBracket
       Q.ambient_adjoint_differential (LieAlgebra.center_eq_bot (R := ℂ) (L := 𝔤)) (toConv p) D).symm)
 
-private def ambientTangentPair (hB : AlgebraicPointsSeparate B) : PairCoordinates B (𝔪) where
+private def ambientTangentPair (hB : AlgebraicPointsSeparate B) : GKCoordinates B (𝔪) where
   inclusion := Q.ambientPair.inclusion.rangeRestrict
   adjoint :=
     let _ := Q.ambientPair.adjoint
     TauCeti.Subcomodule.instComodule (Q.ambientTangentSubcomodule hB)
+
+private instance ambientTangentPresentation (hB : AlgebraicPointsSeparate B) :
+    (Q.ambientTangentPair hB).Presentation :=
+  (inferInstance : Q.ambientPair.Presentation).subalgebra _ (LieHom.ext fun _ ↦ rfl) (by
+    let _ := Q.ambientPair.adjoint
+    exact (TauCeti.Subcomodule.subtype (Q.ambientTangentSubcomodule hB)).map_coact)
 
 /-- Restricting from the ambient Lie algebra to its compact Lie algebra at the
 compact Levi group preserves projective objects. -/
 theorem restrictLeviToCompactLie_preservesProjectiveObjects
     (hC : AlgebraicPointsSeparate Coord) (hB : AlgebraicPointsSeparate B)
     (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1) :
-    (GKModule.restrictLieFunctor P.k.incl
+    (Representations.restrictLieFunctor P.k.incl
       (Q.compactLieAtLeviGroup_inclusion hC)
       (Q.compactLieAtLeviGroup_adjoint hC)).PreservesProjectiveObjects := by
   let _ := Q.ambientPair.adjoint
@@ -57,7 +63,7 @@ theorem restrictLeviToCompactLie_preservesProjectiveObjects
 /-- Lie coinduction at the compact group of an ambient pair is exact on
 epimorphisms when the common compact group admits normalized averaging. -/
 theorem ambientLieCoinduction_preservesEpimorphisms
-    (H : LieSubalgebra ℂ 𝔤) (Hpair : PairCoordinates B H)
+    (H : LieSubalgebra ℂ 𝔤) (Hpair : GKCoordinates B H) [Hpair.Presentation]
     (hi : (H.incl.toLinearMap.rTensor B).comp Hpair.adjoint.coact =
       Q.ambientPair.adjoint.coact.comp H.incl.toLinearMap)
     (hinc : H.incl.comp Hpair.inclusion = Q.ambientPair.inclusion)

@@ -9,26 +9,26 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory Opposite WithConv
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped ComplexConjugate
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 universe u
 variable {C g : Type u} [CommRing C] [HopfAlgebra ℂ C]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates C g}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates C g} [P.Presentation]
 
 /-- The rational Hermitian dual of a finite-dimensional module is finite dimensional. -/
 theorem restrictedHermitianDual_finiteDimensional
     (γ : PairConjugation P) (hC : AlgebraicPointsSeparate C)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (U : GKModule.{u} P) [FiniteDimensional ℂ U.V] :
+    (U : Representations.{u} P) [FiniteDimensional ℂ U.V] :
     FiniteDimensional ℂ (restrictedHermitianDual U γ hC hP).V := by
   letI : FiniteDimensional ℂ (conjugateModule U γ hC).V :=
     Module.Finite.of_surjective (ConjugateSpace.of U.V).toLinearMap
       (ConjugateSpace.of U.V).surjective
   exact Module.Finite.equiv
     (restrictedDualFiniteEquiv (conjugateModule U γ hC).coaction hC).symm
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations
 
 namespace ClassicalFPP.PairHecke
 universe u
@@ -40,14 +40,14 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (γP : PairConjugation P) (hC : AlgebraicPointsSeparate C)
   (γQ : PairConjugation Q) (hB : AlgebraicPointsSeparate B)
   (hLie : ∀ x, γP.lie x = γQ.lie x)
   (hCoord : ∀ c, r.coordinate (γP.coordinate.equiv c) = γQ.coordinate.equiv (r.coordinate c))
-  (U : GKModule.{u} P) [FiniteDimensional ℂ U.V] (X : GKModule.{u} Q)
+  (U : Representations.{u} P) [FiniteDimensional ℂ U.V] (X : Representations.{u} Q)
 
 local notation "Ind" => bernsteinFunctor D hD hDfin S hS hSfin r hP hQ
 local notation "HP" => restrictedHermitianDualFunctor γP hC hP

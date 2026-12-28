@@ -22,7 +22,7 @@ lean:
   - ClassicalFPP.NormalizedOppositeIrreducibility
   - ClassicalFPP.OppositeComparisonInjectivity
   declarations:
-  - ClassicalFPP.GKModule.isIrreducible_twistCharacter
+  - ClassicalFPP.Representations.isIrreducible_twistCharacter
   - ClassicalFPP.ProperThetaStableParabolic.rationalComparison_injective
   - ClassicalFPP.ProperThetaStableParabolic.exists_injective_normalizedRationalComparison
   - ClassicalFPP.ProperThetaStableParabolic.oppositeInducedPair_isIrreducible_of_intersection

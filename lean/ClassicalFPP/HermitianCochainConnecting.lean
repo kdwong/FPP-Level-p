@@ -9,7 +9,7 @@ set_option backward.defeqAttrib.useBackward true
 open CategoryTheory Opposite WithConv
 open ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] hermitianResolutionTransposeCochainIso
@@ -17,10 +17,10 @@ attribute [local irreducible] hermitianResolutionTransposeCochainIso
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : GKCoordinates B g} [P.Presentation] (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  (X : GKModule.{u} P) (R : ProjectiveResolution X)
+  (X : Representations.{u} P) (R : ProjectiveResolution X)
 
 local notation "D" => restrictedHermitianDualFunctor γ hB hP
 local notation "I" => restrictedHermitianDual_injectiveResolution γ hB hP l hl h₁ X R
@@ -28,7 +28,7 @@ local notation "τ" => hermitianResolutionTransposeCochainIso γ hB hP l hl h₁
 set_option maxHeartbeats 800000 in
 /-- Ordinary Hermitian transposition identifies the actual two coefficient
 cochain sequences, using one fixed projective resolution and its actual dual. -/
-def hermitianTransposeCoefficientSequenceIso (S : ShortComplex (GKModule.{u} P)) :
+def hermitianTransposeCoefficientSequenceIso (S : ShortComplex (Representations.{u} P)) :
     S.op.map (injectiveHomCochainFunctor ℤ (I)) ≅
       (S.op.map (D)).map (homCochainFunctor ℤ R.complex) := by
   refine ShortComplex.isoMk (τ S.X₃) (τ S.X₂) (τ S.X₁) ?_ ?_
@@ -41,7 +41,7 @@ def hermitianTransposeCoefficientSequenceIso (S : ShortComplex (GKModule.{u} P))
       injectiveExtCochainPrecomp (R := ℤ) (I) S.f ≫ (τ S.X₁).hom
     exact (hermitianResolutionTransposeCochainIso_naturality γ hB hP l hl h₁ X R S.f).symm
 
-variable (S : ShortComplex (GKModule.{u} P)) (hS : S.ShortExact)
+variable (S : ShortComplex (Representations.{u} P)) (hS : S.ShortExact)
 
 local notation "hA" => injectiveHomCochainFunctor_map_shortExact ℤ (I) S hS
 local notation "hBSeq" => projectiveHomCochainFunctor_map_shortExact ℤ R.complex R.projective
@@ -59,4 +59,4 @@ theorem hermitianTransposeConnecting_naturality (n : ℕ) :
     (hermitianTransposeCoefficientSequenceIso γ hB hP l hl h₁ X R S).hom
     (hA) (hBSeq) n (n + 1) rfl
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

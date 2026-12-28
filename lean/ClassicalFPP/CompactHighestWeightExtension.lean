@@ -19,7 +19,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   (C : BottomLayerCartan D Q)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
@@ -27,29 +27,29 @@ local notation "K" => P.compactLiePair C.ambientPoints
 local notation "N₊" => positiveRootSubalgebra D.h D.positiveElement
 
 /-- The compact highest-weight equations, allowing the zero vector. -/
-def IsCompactHighestVector (T : GKModule.{u} K) (μ : C.Weight) (v : T.V) : Prop :=
+def IsCompactHighestVector (T : Representations.{u} K) (μ : C.Weight) (v : T.V) : Prop :=
   (∀ H : D.h, T.action (H : P.k) v = μ H • v) ∧
     ∀ Y : N₊, T.action (Y : P.k) v = 0
 
 /-- A compact pair morphism preserves the highest-weight equations. -/
-theorem compactHighestVector_map {T W : GKModule.{u} K} (f : T ⟶ W)
+theorem compactHighestVector_map {T W : Representations.{u} K} (f : T ⟶ W)
     {μ : C.Weight} {v : T.V} (hv : C.IsCompactHighestVector T μ v) :
-    C.IsCompactHighestVector W μ (GKModule.linearMap f v) := by
-  have h (x : P.k) : GKModule.linearMap f (T.action x v) = W.action x (GKModule.linearMap f v) :=
-    (GKModule.morphism_intertwines f).1 x v
+    C.IsCompactHighestVector W μ (Representations.linearMap f v) := by
+  have h (x : P.k) : Representations.linearMap f (T.action x v) = W.action x (Representations.linearMap f v) :=
+    (Representations.morphism_intertwines f).1 x v
   exact ⟨fun H ↦ (h H).symm.trans (by rw [hv.1 H, map_smul]),
     fun Y ↦ (h Y).symm.trans (by rw [hv.2 Y, map_zero])⟩
 
-private theorem compactHighestVector_of_injective_map {T W : GKModule.{u} K} (f : T ⟶ W)
-    (hf : Function.Injective (GKModule.linearMap f)) {μ : C.Weight} {v : T.V}
-    (hv : C.IsCompactHighestVector W μ (GKModule.linearMap f v)) :
+private theorem compactHighestVector_of_injective_map {T W : Representations.{u} K} (f : T ⟶ W)
+    (hf : Function.Injective (Representations.linearMap f)) {μ : C.Weight} {v : T.V}
+    (hv : C.IsCompactHighestVector W μ (Representations.linearMap f v)) :
     C.IsCompactHighestVector T μ v := by
-  have h (x : P.k) : GKModule.linearMap f (T.action x v) = W.action x (GKModule.linearMap f v) :=
-    (GKModule.morphism_intertwines f).1 x v
+  have h (x : P.k) : Representations.linearMap f (T.action x v) = W.action x (Representations.linearMap f v) :=
+    (Representations.morphism_intertwines f).1 x v
   exact ⟨fun H ↦ hf (by rw [h, hv.1 H, map_smul]),
     fun Y ↦ hf (by rw [h, hv.2 Y, map_zero])⟩
 
-private theorem compactHighestVector_sub {T : GKModule.{u} K} {μ : C.Weight}
+private theorem compactHighestVector_sub {T : Representations.{u} K} {μ : C.Weight}
     {v w : T.V} (hv : C.IsCompactHighestVector T μ v) (hw : C.IsCompactHighestVector T μ w) :
     C.IsCompactHighestVector T μ (v - w) :=
   ⟨fun H ↦ by rw [map_sub, hv.1 H, hw.1 H, smul_sub],
@@ -59,10 +59,10 @@ private theorem compactHighestVector_sub {T : GKModule.{u} K} {μ : C.Weight}
 are isomorphic by a map carrying the specified highest vectors to
 one another. -/
 theorem exists_compactMorphism_of_same_highestVector
-    {T W : GKModule.{u} K} (hT : T.IsIrreducible) (hW : W.IsIrreducible)
+    {T W : Representations.{u} K} (hT : T.IsIrreducible) (hW : W.IsIrreducible)
     (μ : C.Weight) {v : T.V} {w : W.V} (hv : v ≠ 0) (hw : w ≠ 0)
     (hvμ : C.IsCompactHighestVector T μ v) (hwμ : C.IsCompactHighestVector W μ w) :
-    ∃ f : T ⟶ W, GKModule.linearMap f v = w := by
+    ∃ f : T ⟶ W, Representations.linearMap f v = w := by
   letI : LieRingModule P.k T.V := LieRingModule.compLieHom _ T.action
   letI : LieModule ℂ P.k T.V := LieModule.compLieHom _ T.action
   letI : LieRingModule P.k W.V := LieRingModule.compLieHom _ W.action
@@ -118,30 +118,30 @@ theorem exists_compactMorphism_of_same_highestVector
           congrArg (fun z : T.V ↦ e z) (LinearMap.congr_fun (T.differential Y) x).symm
         _ = W.action ((K).inclusion Y) (e x) := e.map_lie ((K).inclusion Y) x
         _ = _ := LinearMap.congr_fun (W.differential Y) (e x))
-  exact ⟨GKModule.ofMap e.toLinearEquiv.toLinearMap
+  exact ⟨Representations.ofMap e.toLinearEquiv.toLinearMap
     ⟨fun Y x ↦ e.map_lie Y x, hcol.symm⟩, he⟩
 
 /-- An arbitrary highest vector of the specified weight in a rational
 compact module is the image of the specified highest vector of the
 irreducible compact type. -/
 theorem exists_compactMorphism_of_highestVector
-    (hred : IsLinearlyReductive.{u} A) {T : GKModule.{u} K} [FiniteDimensional ℂ T.V]
+    (hred : IsLinearlyReductive.{u} A) {T : Representations.{u} K} [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (μ : C.Weight) {v : T.V} (hv : v ≠ 0)
-    (hvμ : C.IsCompactHighestVector T μ v) (W : GKModule.{u} K) (w : W.V)
+    (hvμ : C.IsCompactHighestVector T μ v) (W : Representations.{u} K) (w : W.V)
     (hwμ : C.IsCompactHighestVector W μ w) :
-    ∃ f : T ⟶ W, GKModule.linearMap f v = w := by
-  let PropW (Z : GKModule.{u} K) := ∀ z : Z.V, C.IsCompactHighestVector Z μ z →
-    ∃ f : T ⟶ Z, GKModule.linearMap f v = z
+    ∃ f : T ⟶ W, Representations.linearMap f v = w := by
+  let PropW (Z : Representations.{u} K) := ∀ z : Z.V, C.IsCompactHighestVector Z μ z →
+    ∃ f : T ⟶ Z, Representations.linearMap f v = z
   have hfull := P.compactLiePair_full C.ambientPoints
   letI := W.coaction
   obtain ⟨S, hS, hwS⟩ := TauCeti.Subcomodule.exists_finite_subcomodule_mem
     (R := ℂ) (C := A) w
   let V := W.stableSubmoduleOfFullCompact hfull S
-  let i : V.asGKModule ⟶ W := GKModule.ofMap V.inclusion V.inclusion_intertwines
-  letI : FiniteDimensional ℂ V.asGKModule.V := hS
-  have hV : PropW V.asGKModule := by
-    refine GKModule.finite_compact_coefficient_induction hfull hred W PropW
-      ?_ ?_ ?_ V.asGKModule i Subtype.val_injective
+  let i : V.asGK ⟶ W := Representations.ofMap V.inclusion V.inclusion_intertwines
+  letI : FiniteDimensional ℂ V.asGK.V := hS
+  have hV : PropW V.asGK := by
+    refine Representations.finite_compact_coefficient_induction hfull hred W PropW
+      ?_ ?_ ?_ V.asGK i Subtype.val_injective
     · intro Z hZ z _
       exact ⟨0, hZ.elim _ _⟩
     · intro Z _ hnt hs _ _ z hz
@@ -150,35 +150,35 @@ theorem exists_compactMorphism_of_highestVector
       exact C.exists_compactMorphism_of_same_highestVector hT
         ⟨hnt, fun S _ ↦ hs S⟩ μ hv hz₀ hvμ hz
     · intro Z R hR hquot z hz
-      let j : R.asGKModule ⟶ Z := GKModule.ofMap R.inclusion R.inclusion_intertwines
-      let q : Z ⟶ R.quotientGKModule := GKModule.ofMap R.projection R.projection_intertwines
-      obtain ⟨f, hf⟩ := hquot (GKModule.linearMap q z) (C.compactHighestVector_map q hz)
+      let j : R.asGK ⟶ Z := Representations.ofMap R.inclusion R.inclusion_intertwines
+      let q : Z ⟶ R.quotientGK := Representations.ofMap R.projection R.projection_intertwines
+      obtain ⟨f, hf⟩ := hquot (Representations.linearMap q z) (C.compactHighestVector_map q hz)
       letI := T.coaction
       letI := Z.coaction
-      letI := R.quotientGKModule.coaction
-      let q₀ := GKModule.toComoduleHom (GKModule.morphism_intertwines q)
+      letI := R.quotientGK.coaction
+      let q₀ := Representations.toComoduleHom (Representations.morphism_intertwines q)
       obtain ⟨k₀, hk₀⟩ := postcompose_surjective hred q₀ R.carrier.carrier.mkQ_surjective
-        (GKModule.toComoduleHom (GKModule.morphism_intertwines f))
-      let k : T ⟶ Z := GKModule.ofMap k₀.toLinearMap
-        (GKModule.intertwines_of_full_compact hfull _ k₀.map_coact)
-      have hk : GKModule.linearMap q (GKModule.linearMap k v) = GKModule.linearMap f v :=
+        (Representations.toComoduleHom (Representations.morphism_intertwines f))
+      let k : T ⟶ Z := Representations.ofMap k₀.toLinearMap
+        (Representations.intertwines_of_full_compact hfull _ k₀.map_coact)
+      have hk : Representations.linearMap q (Representations.linearMap k v) = Representations.linearMap f v :=
         DFunLike.congr_fun hk₀ v
-      have hzR : z - GKModule.linearMap k v ∈ R.carrier := by
+      have hzR : z - Representations.linearMap k v ∈ R.carrier := by
         apply (Submodule.Quotient.mk_eq_zero _).mp
-        change GKModule.linearMap q (z - GKModule.linearMap k v) = 0
+        change Representations.linearMap q (z - Representations.linearMap k v) = 0
         rw [map_sub, hk, hf, sub_self]
-      let zR : R.asGKModule.V := ⟨_, hzR⟩
-      have hhighest : C.IsCompactHighestVector R.asGKModule μ zR :=
+      let zR : R.asGK.V := ⟨_, hzR⟩
+      have hhighest : C.IsCompactHighestVector R.asGK μ zR :=
         C.compactHighestVector_of_injective_map j Subtype.val_injective
           (C.compactHighestVector_sub hz (C.compactHighestVector_map k hvμ))
       obtain ⟨l, hl⟩ := hR zR hhighest
       refine ⟨l ≫ j + k, ?_⟩
-      change GKModule.linearMap j (GKModule.linearMap l v) + GKModule.linearMap k v = z
+      change Representations.linearMap j (Representations.linearMap l v) + Representations.linearMap k v = z
       rw [hl]
       exact sub_add_cancel _ _
-  let w' : V.asGKModule.V := ⟨w, hwS⟩
+  let w' : V.asGK.V := ⟨w, hwS⟩
   obtain ⟨f, hf⟩ := hV w'
     (C.compactHighestVector_of_injective_map i Subtype.val_injective hwμ)
-  exact ⟨f ≫ i, congrArg (GKModule.linearMap i) hf⟩
+  exact ⟨f ≫ i, congrArg (Representations.linearMap i) hf⟩
 
 end ClassicalFPP.BottomLayerCartan

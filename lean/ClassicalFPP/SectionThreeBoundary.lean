@@ -10,7 +10,7 @@ universe u
 
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {p q : ℕ}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {p q : ℕ}
   (F : UnitarySignatureContext P p q)
 
 /-- The zero-chain assertion of Lemma 3.3. The two absence hypotheses

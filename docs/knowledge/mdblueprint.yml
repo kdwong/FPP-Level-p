@@ -25,6 +25,9 @@ graph:
 sources:
   require_source_spans: true
   library:
+  - id: classical-fpp-70
+    title: Vogan’s fundamental parallelepiped conjecture for classical groups (70-page manuscript)
+    short: Manuscript
   - id: classical-fpp-revised
     title: Vogan’s fundamental parallelepiped conjecture for classical groups
     short: Paper
@@ -275,6 +278,14 @@ sources:
     title: ClassicalFPP.PairHeckeProjectives
     short: Lean proof
     path: ../../lean/ClassicalFPP/PairHeckeProjectives.lean
+  - id: proof-algebraicfpp-hcbottomlayer
+    title: AlgebraicFPP.HCBottomLayer
+    short: Lean proof
+    path: ../../lean/AlgebraicFPP/HCBottomLayer.lean
+  - id: proof-classicalfpp-compactcoefficientinvariance
+    title: ClassicalFPP.CompactCoefficientInvariance
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/CompactCoefficientInvariance.lean
   - id: proof-sharedgk-basic
     title: SharedGK.Basic
     short: Lean proof
@@ -1123,14 +1134,102 @@ sources:
     title: ClassicalFPP.CompactRelativeFreeCohomology
     short: Lean proof
     path: ../../lean/ClassicalFPP/CompactRelativeFreeCohomology.lean
+  - id: proof-classicalfpp-inducedpairingrestriction
+    title: ClassicalFPP.InducedPairingRestriction
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/InducedPairingRestriction.lean
+  - id: proof-classicalfpp-derivedformcomparison
+    title: ClassicalFPP.DerivedFormComparison
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/DerivedFormComparison.lean
+  - id: proof-classicalfpp-cohomologicalformrestriction
+    title: ClassicalFPP.CohomologicalFormRestriction
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/CohomologicalFormRestriction.lean
+  - id: proof-classicalfpp-hermitianpairingevaluation
+    title: ClassicalFPP.HermitianPairingEvaluation
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/HermitianPairingEvaluation.lean
+  - id: proof-classicalfpp-bottomlayerpairingevaluation
+    title: ClassicalFPP.BottomLayerPairingEvaluation
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/BottomLayerPairingEvaluation.lean
   - id: proof-classicalfpp-cohomologicalbottomlayerpairing
     title: ClassicalFPP.CohomologicalBottomLayerPairing
     short: Lean proof
     path: ../../lean/ClassicalFPP/CohomologicalBottomLayerPairing.lean
+  - id: proof-classicalfpp-dualcomplexcomparison
+    title: ClassicalFPP.DualComplexComparison
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/DualComplexComparison.lean
+  - id: proof-classicalfpp-hermitianprojectioncomparison
+    title: ClassicalFPP.HermitianProjectionComparison
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/HermitianProjectionComparison.lean
+  - id: proof-classicalfpp-derivedrestrictionsquare
+    title: ClassicalFPP.DerivedRestrictionSquare
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/DerivedRestrictionSquare.lean
+  - id: proof-classicalfpp-hermitianresolutioncomponent
+    title: ClassicalFPP.HermitianResolutionComponent
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/HermitianResolutionComponent.lean
+  - id: proof-classicalfpp-hermitianhomologyprojection
+    title: ClassicalFPP.HermitianHomologyProjection
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/HermitianHomologyProjection.lean
+  - id: proof-classicalfpp-derivedhermitianrestriction
+    title: ClassicalFPP.DerivedHermitianRestriction
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/DerivedHermitianRestriction.lean
+  - id: proof-classicalfpp-derivedhermitianbycomponents
+    title: ClassicalFPP.DerivedHermitianByComponents
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/DerivedHermitianByComponents.lean
   - id: proof-classicalfpp-cohomologicalhermitianliecomparison
     title: ClassicalFPP.CohomologicalHermitianLieComparison
     short: Lean proof
     path: ../../lean/ClassicalFPP/CohomologicalHermitianLieComparison.lean
+  - id: proof-classicalfpp-hermitiangeneratorevaluation
+    title: ClassicalFPP.HermitianGeneratorEvaluation
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/HermitianGeneratorEvaluation.lean
+  - id: proof-classicalfpp-hermitianmateevaluation
+    title: ClassicalFPP.HermitianMateEvaluation
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/HermitianMateEvaluation.lean
+  - id: proof-classicalfpp-hermitianrestrictiongenerators
+    title: ClassicalFPP.HermitianRestrictionGenerators
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/HermitianRestrictionGenerators.lean
+  - id: proof-classicalfpp-hermitianrestrictionsquare
+    title: ClassicalFPP.HermitianRestrictionSquare
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/HermitianRestrictionSquare.lean
+  - id: proof-classicalfpp-hermitianparabolicevaluation
+    title: ClassicalFPP.HermitianParabolicEvaluation
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/HermitianParabolicEvaluation.lean
+  - id: proof-classicalfpp-hermitianparabolicsquare
+    title: ClassicalFPP.HermitianParabolicSquare
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/HermitianParabolicSquare.lean
+  - id: proof-classicalfpp-hermitianrestrictioncomplex
+    title: ClassicalFPP.HermitianRestrictionComplex
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/HermitianRestrictionComplex.lean
+  - id: proof-classicalfpp-hermitianrestrictionhomology
+    title: ClassicalFPP.HermitianRestrictionHomology
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/HermitianRestrictionHomology.lean
+  - id: proof-classicalfpp-hermitianrestrictiononhomology
+    title: ClassicalFPP.HermitianRestrictionOnHomology
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/HermitianRestrictionOnHomology.lean
+  - id: proof-classicalfpp-hermitianhomologybycomponents
+    title: ClassicalFPP.HermitianHomologyByComponents
+    short: Lean proof
+    path: ../../lean/ClassicalFPP/HermitianHomologyByComponents.lean
   - id: proof-classicalfpp-hermitianinductioncompactrestriction
     title: ClassicalFPP.HermitianInductionCompactRestriction
     short: Lean proof

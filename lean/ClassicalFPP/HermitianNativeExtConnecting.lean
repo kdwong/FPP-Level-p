@@ -9,7 +9,7 @@ set_option backward.isDefEq.respectTransparency false
 open CategoryTheory CategoryTheory.Limits Opposite WithConv
 open ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] projectiveHomologyIsoExt
@@ -17,7 +17,7 @@ attribute [local irreducible] projectiveHomologyIsoExt
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : GKCoordinates B g} [P.Presentation] (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
 
@@ -26,7 +26,7 @@ local notation "D" => restrictedHermitianDualFunctor γ hB hP
 include l hl h₁ in
 /-- The actual rational Hermitian dual carries every coefficient short exact
 sequence to its contravariant short exact sequence. -/
-theorem restrictedHermitianDual_shortExact (S : ShortComplex (GKModule.{u} P))
+theorem restrictedHermitianDual_shortExact (S : ShortComplex (Representations.{u} P))
     (hS : S.ShortExact) : (S.op.map (D)).ShortExact := by
   letI : (D).PreservesHomology :=
     restrictedHermitianDualFunctor_preservesHomology γ hB hP l hl h₁
@@ -34,9 +34,9 @@ theorem restrictedHermitianDual_shortExact (S : ShortComplex (GKModule.{u} P))
   letI : PreservesFiniteColimits (D) := Functor.preservesFiniteColimits_of_preservesHomology (D)
   exact hS.op.map_of_exact (D)
 
-variable [HasExt.{u} (GKModule.{u} P)]
-  (S : ShortComplex (GKModule.{u} P)) (hS : S.ShortExact)
-  (T : GKModule.{u} P) (R : ProjectiveResolution T)
+variable [HasExt.{u} (Representations.{u} P)]
+  (S : ShortComplex (Representations.{u} P)) (hS : S.ShortExact)
+  (T : Representations.{u} P) (R : ProjectiveResolution T)
 
 local notation "hD" => restrictedHermitianDual_shortExact γ hB hP l hl h₁ S hS
 local notation "hA" => projectiveHomCochainFunctor_map_shortExact ℤ R.complex R.projective
@@ -66,4 +66,4 @@ theorem hermitianInjectiveHomologyIsoExt_connecting (n : ℕ)
           hS.extClass.comp ((injectiveHomologyIsoExt (R := ℤ) (I) S.X₁ n).hom η) (by omega) :=
   injectiveHomologyIsoExt_connecting (I) S hS n η
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

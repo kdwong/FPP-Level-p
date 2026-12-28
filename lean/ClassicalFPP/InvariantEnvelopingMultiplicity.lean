@@ -14,19 +14,19 @@ noncomputable section
 open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u v
 
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} (X : GKModule.{u} P)
+  {P : GKCoordinates A g} [P.Presentation] (X : Representations.{u} P)
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ g
 local notation "ρ" => UniversalEnvelopingAlgebra.lift ℂ
 
-theorem envelopingScalarTower (Y : GKModule.{u} P) :
+theorem envelopingScalarTower (Y : Representations.{u} P) :
     letI := Y.envelopingModule
     IsScalarTower ℂ U Y.V := by
   letI := Y.envelopingModule
@@ -41,7 +41,7 @@ connected compact group. -/
 theorem intertwines_restrictScalars_of_enveloping
     [FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ A)]
     (hA : AlgebraicPointsSeparate A) (hconn : ∀ e : A, e * e = e → e = 0 ∨ e = 1)
-    {Y : GKModule.{u} P}
+    {Y : Representations.{u} P}
     (f : letI := X.envelopingModule; letI := Y.envelopingModule; X.V →ₗ[U] Y.V) :
     letI := X.envelopingModule; letI := Y.envelopingModule
     letI := X.envelopingScalarTower; letI := Y.envelopingScalarTower
@@ -249,7 +249,7 @@ theorem exists_fixed_enveloping_of_prescribed_multiplicity
 irreducible joint modules on their prescribed copies of one compact type. -/
 theorem exists_fixed_enveloping_distinguishing_pair_modules
     [FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ A)]
-    {Y : GKModule.{u} P} (E : FiniteCoalgebraDecomposition A)
+    {Y : Representations.{u} P} (E : FiniteCoalgebraDecomposition A)
     (hA : AlgebraicPointsSeparate A) (hconn : ∀ e : A, e * e = e → e = 0 ∨ e = 1)
     (hX : X.IsIrreducible) (hY : Y.IsIrreducible) (hXY : ¬ Nonempty (X ≅ Y))
     (f : letI := c; letI := X.coaction; Hom T X.V)
@@ -294,7 +294,7 @@ theorem exists_fixed_enveloping_distinguishing_pair_modules
 identifies the two irreducible joint modules. -/
 theorem iso_of_common_fixedEnveloping_coefficient
     [FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ A)]
-    {Y : GKModule.{u} P} (E : FiniteCoalgebraDecomposition A)
+    {Y : Representations.{u} P} (E : FiniteCoalgebraDecomposition A)
     (hA : AlgebraicPointsSeparate A) (hconn : ∀ e : A, e * e = e → e = 0 ∨ e = 1)
     (hX : X.IsIrreducible) (hY : Y.IsIrreducible)
     (f : letI := c; letI := X.coaction; Hom T X.V)
@@ -383,4 +383,4 @@ theorem finrank_compactHom_eq_one_of_commuting_fixed_enveloping
     _ = ρ X.action a (ρ X.action (b * d) (f t)) := (hcomm a (b * d) ha hbd t).symm
     _ = k t := by rw [map_mul, Module.End.mul_apply, hde, hbf, hk]
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

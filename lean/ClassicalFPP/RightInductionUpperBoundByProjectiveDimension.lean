@@ -9,7 +9,7 @@ noncomputable section
 set_option maxHeartbeats 750000
 
 open CategoryTheory CategoryTheory.Limits Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 
 namespace ClassicalFPP.RationalCoinduction
 
@@ -20,9 +20,9 @@ universe u
 variable {A B g : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g]
   (p k : LieSubalgebra ℂ g)
-  {G : PairCoordinates A g} {Q : PairCoordinates B g}
-  (Pp : PairCoordinates B p) (K : PairCoordinates A k) (M : PairCoordinates B k)
-  (r : PairCoordinates.CompactRestriction G Q) (s : PairCoordinates.CompactRestriction K M)
+  {G : GKCoordinates A g} [G.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  (Pp : GKCoordinates B p) [Pp.Presentation] (K : GKCoordinates A k) [K.Presentation] (M : GKCoordinates B k) [M.Presentation]
+  (r : GKCoordinates.CompactRestriction G Q) (s : GKCoordinates.CompactRestriction K M)
   (hrs : r.coordinate.toAlgHom = s.coordinate.toAlgHom)
   (hB : AlgebraicPointsSeparate B)
   (hG : EnvelopingCoaction.PreservesBracket G.adjoint)
@@ -54,9 +54,9 @@ compact types induced to the ambient Lie algebra and restricted to the parabolic
 theorem zuckermanDerived_coinduced_isZero_above_projectiveDimension
     (hKfull : Function.Surjective K.inclusion) (hAred : IsLinearlyReductive.{u} A)
     (he : (Coind).PreservesEpimorphisms) (d n : ℕ) (hn : d < n)
-    (hbound : ∀ (T : GKModule.{u} K) [FiniteDimensional ℂ T.V],
+    (hbound : ∀ (T : Representations.{u} K) [FiniteDimensional ℂ T.V],
       HasProjectiveDimensionLE ((restrictCompactFunctor s ⋙ (Ind) ⋙ (Rp)).obj T) d)
-    (V : GKModule.{u} Pp) : IsZero ((Γ n).obj ((Coind).obj V)) := by
+    (V : Representations.{u} Pp) : IsZero ((Γ n).obj ((Coind).obj V)) := by
   let a₁ := RationalInduction.lieInductionAdjunction k Q M hQ hqa hqi hQd
   let a₂ := lieCoinductionAdjunction p Q Pp hQ hpa hpi
   let a := a₁.comp a₂
@@ -76,10 +76,10 @@ theorem zuckermanDerived_coinduced_isZero_above_projectiveDimension
     Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms a
   letI := enoughInjectives hPp
   letI := enoughInjectives hM
-  letI : HasExt.{u} (GKModule.{u} Pp) :=
-    @hasExt_of_enoughInjectives (GKModule.{u} Pp) _ _ (inferInstanceAs (LocallySmall.{u} _)) _
-  letI : HasExt.{u} (GKModule.{u} M) :=
-    @hasExt_of_enoughInjectives (GKModule.{u} M) _ _ (inferInstanceAs (LocallySmall.{u} _)) _
+  letI : HasExt.{u} (Representations.{u} Pp) :=
+    @hasExt_of_enoughInjectives (Representations.{u} Pp) _ _ (inferInstanceAs (LocallySmall.{u} _)) _
+  letI : HasExt.{u} (Representations.{u} M) :=
+    @hasExt_of_enoughInjectives (Representations.{u} M) _ _ (inferInstanceAs (LocallySmall.{u} _)) _
   let V₀ := ((Coind) ⋙ (Rk)).obj V
   let I := RightDerived.mapInjectiveResolution ((Coind) ⋙ (Rk)) (CategoryTheory.InjectiveResolution.of V)
   have hz : IsZero ((Γ₀ n).obj V₀) := by
@@ -107,23 +107,23 @@ theorem zuckermanDerived_coinduced_isZero_above_compactParabolicDimension
     [FiniteDimensional ℂ g]
     (hKfull : Function.Surjective K.inclusion) (hAred : IsLinearlyReductive.{u} A)
     (hBred : IsLinearlyReductive.{u} B) (he : (Coind).PreservesEpimorphisms)
-    (L : PairCoordinates B (k.comap p.incl))
+    (L : GKCoordinates B (k.comap p.incl)) [L.Presentation]
     (hli : (k.comap p.incl).incl.comp L.inclusion = Pp.inclusion)
     (hla : ((k.comap p.incl).incl.toLinearMap.rTensor B).comp L.adjoint.coact =
       Pp.adjoint.coact.comp (k.comap p.incl).incl.toLinearMap)
-    (H : LieSubalgebra ℂ (k.comap p.incl)) (K₀ : PairCoordinates B H)
+    (H : LieSubalgebra ℂ (k.comap p.incl)) (K₀ : GKCoordinates B H) [K₀.Presentation]
     (h₀i : H.incl.comp K₀.inclusion = L.inclusion)
     (h₀a : (H.incl.toLinearMap.rTensor B).comp K₀.adjoint.coact =
       L.adjoint.coact.comp H.incl.toLinearMap)
     (h₀ : Function.Surjective K₀.inclusion)
     (n : ℕ) (hn : Module.finrank ℂ ((k.comap p.incl) ⧸ H.toSubmodule) < n)
-    (V : GKModule.{u} Pp) : IsZero ((Γ n).obj ((Coind).obj V)) := by
+    (V : Representations.{u} Pp) : IsZero ((Γ n).obj ((Coind).obj V)) := by
   refine zuckermanDerived_coinduced_isZero_above_projectiveDimension p k Pp K M r s hrs hB
     hG hQ hK hM hPp hpa hpi hga hgi hqa hqi hGd hQd hKfull hAred he _ n hn ?_ V
   intro T _
   let T₀ := (restrictCompactFunctor s).obj T
   letI : FiniteDimensional ℂ T₀.V := inferInstanceAs (FiniteDimensional ℂ T.V)
-  have hPd := PairCoordinates.subpair_adjoint_differential p.incl Subtype.val_injective hpi hpa hQd
+  have hPd := GKCoordinates.subpair_adjoint_differential p.incl Subtype.val_injective hpi hpa hQd
   exact RationalInduction.hasProjectiveDimensionLE_parabolicRestrictionOfCompactInduction p k
     Pp M hQ hPp hpa hpi hqa hqi hQd hPd hB T₀ L hli hla H K₀ h₀i h₀a h₀ hBred
 

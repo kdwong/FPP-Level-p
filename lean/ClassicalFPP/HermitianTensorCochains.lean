@@ -6,13 +6,13 @@ open CategoryTheory Opposite
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : GKCoordinates B g} [P.Presentation] (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-  (K : ChainComplex (GKModule.{u} P) ℕ) (T X : GKModule.{u} P)
+  (K : ChainComplex (Representations.{u} P) ℕ) (T X : Representations.{u} P)
 
 local notation "KT" => Functor.obj (Functor.mapHomologicalComplex (tensorRight T hB) (ComplexShape.down ℕ)) K
 local notation "KX" => Functor.obj (Functor.mapHomologicalComplex
@@ -47,4 +47,4 @@ theorem tensorHermitianCochainIso_evaluation (n : ℕ)
       conj (restrictedHermitianEvaluation X γ hB hP (linearMap f (k ⊗ₜ[ℂ] t)) x) :=
   tensorHermitianTranspose_evaluation γ hB hP (K.X n) T X f k x t
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

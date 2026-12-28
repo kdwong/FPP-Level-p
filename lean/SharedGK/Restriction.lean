@@ -1,4 +1,4 @@
-import SharedGK.Representations
+import SharedGK.Basic
 
 /-! Restriction of joint actions on the given vector spaces. -/
 
@@ -35,7 +35,7 @@ def isoOfLinearEquiv {X Y : GK.{u} P} (e : X.V ≃ₗ[ℂ] Y.V)
   (algebraic P).isoMk (Rep.mkIso (Representation.Equiv.mk e (by
     intro m
     change e.toLinearMap.comp (X.obj.ρ m) = (Y.obj.ρ m).comp e.toLinearMap
-    rw [X.joint_eq, Y.joint_eq]
+    rw [← X.joint_eq, ← Y.joint_eq]
     exact (mkHom e.toLinearMap hk hl).isIntertwining' m)))
 
 end Langlands.HarishChandra.GK

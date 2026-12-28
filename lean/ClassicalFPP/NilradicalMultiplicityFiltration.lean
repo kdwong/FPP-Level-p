@@ -1,3 +1,4 @@
+import ClassicalFPP.StableComoduleRestriction
 import ClassicalFPP.NilradicalCohomologyFiltration
 import ClassicalFPP.HarishChandraSubquotients
 import ClassicalFPP.FilteredCohomologyDescent
@@ -19,8 +20,8 @@ variable {A₀ B g₀ : Type u} {U : Type v} [CommRing A₀] [HopfAlgebra ℝ A�
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   [AddCommGroup U] [Module ℂ U] [TauCeti.Comodule ℂ B U]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (hB : AlgebraicPointsSeparate B) (X : GKModule.{u} Q.ambientPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (hB : AlgebraicPointsSeparate B) (X : Representations.{u} Q.ambientPair)
 
 local notation "J" => Q.nilradicalComplexAtLevi hB X
 local notation "F" => Q.nilradicalCochainFiltration hB X
@@ -42,7 +43,7 @@ with the nilradical coboundary. -/
 def nilradicalMultiplicityDifferential (n : ℕ) : M n →ₗ[ℂ] M (n + 1) :=
   letI := ((J).term n).coaction
   letI := ((J).term (n + 1)).coaction
-  postcompose (GKModule.toComoduleHom ((J).intertwines n))
+  postcompose (Representations.toComoduleHom ((J).intertwines n))
 
 local notation "δ" => Q.nilradicalMultiplicityDifferential hB X (U := U)
 
@@ -84,6 +85,7 @@ private theorem nilradicalMultiplicityDifferential_square_zero (n : ℕ) :
   intro v
   exact LinearMap.congr_fun ((J).square_zero n) (f v)
 
+set_option maxHeartbeats 580000 in
 /-- Exactness of the lower graded multiplicity terms allows a cochain to
 be moved into the indicated filtration degree without changing its differential
 or its class modulo coboundaries. -/
@@ -92,7 +94,8 @@ theorem exists_nilradicalMultiplicityRepresentative_in_filtration (n r : ℕ)
       ∃ g, f - δ n g ∈ FM (n + 1) (p + 1))
     (f : M (n + 1)) (hf : δ (n + 1) f ∈ FM (n + 2) r) :
     ∃ g ∈ FM (n + 1) r, δ (n + 1) g = δ (n + 1) f ∧ f - g ∈ LinearMap.range (δ n) :=
-  exists_cochain_in_filtration_of_quotient_exact (δ n) (δ (n + 1))
+  exists_cochain_in_filtration_of_quotient_exact (K := ℂ)
+    (U := M n) (V := M (n + 1)) (W := M (n + 2)) (δ n) (δ (n + 1))
     (Q.nilradicalMultiplicityDifferential_square_zero hB X (U := U) n)
     (FM (n + 1)) (FM (n + 2)) (Q.nilradicalMultiplicityFiltration_antitone hB X (U := U) (n + 2))
     r hex f (Q.nilradicalMultiplicity_mem_filtration_zero hB X _ f) hf
@@ -109,16 +112,16 @@ theorem exists_nonzero_nilradicalCohomologyMap [FiniteDimensional ℂ U]
   let _ := ((J).term (n + 1)).coaction
   let _ := ((J).term (n + 2)).coaction
   let Z := (J).cycles (n + 1)
-  let _ := Z.asGKModule.coaction
-  let _ := ((J).cohomology (n + 1)).coaction
-  let g : TauCeti.Comodule.Hom ℂ B U Z.asGKModule.V :=
-    f.codRestrict Z.carrier (fun x ↦ show (J).d (n + 1) (f x) = 0 from DFunLike.congr_fun hf x)
+  letI := Z.asGK.coaction
+  letI := ((J).cohomology (n + 1)).coaction
+  let g := Z.codRestrictHom f
+    (fun x ↦ show (J).d (n + 1) (f x) = 0 from DFunLike.congr_fun hf x)
   let C := (J).boundariesInCycles (n + 1)
-  let _ := C.quotientGKModule.coaction
-  let p := GKModule.toComoduleHom C.projection_intertwines
+  let _ := C.quotientGK.coaction
+  let p := Representations.toComoduleHom C.projection_intertwines
   refine ⟨p.comp g, ?_⟩
   intro h
-  let d := GKModule.toComoduleHom ((J).intertwines n)
+  let d := Representations.toComoduleHom ((J).intertwines n)
   let _ := d.range.instComodule
   let d' := d.codRestrict d.range d.mem_range_self
   have hd : Function.Surjective d' := by
@@ -129,7 +132,7 @@ theorem exists_nonzero_nilradicalCohomologyMap [FiniteDimensional ℂ U]
     have he : C.carrier.carrier.mkQ (g x) = 0 := LinearMap.congr_fun h x
     have hm : g x ∈ C.carrier := (Submodule.Quotient.mk_eq_zero _).mp he
     change g x ∈ ((J).boundariesInCycles (n + 1)).carrier at hm
-    rw [GKModule.Cochain.boundariesInCycles] at hm
+    rw [Representations.Cochain.boundariesInCycles] at hm
     obtain ⟨y, hy⟩ := TauCeti.Comodule.Hom.mem_range.mp hm
     exact TauCeti.Comodule.Hom.mem_range.mpr ⟨y, congrArg Subtype.val hy⟩
   obtain ⟨w, hw⟩ := postcompose_surjective hred d' hd (f.codRestrict d.range hfg)

@@ -7,22 +7,20 @@ noncomputable section
 open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g}
-  (hA : AlgebraicPointsSeparate A) (W : GKModule P)
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates A g} [R : P.Presentation]
+  (hA : AlgebraicPointsSeparate A) (W : Representations P)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Exterior powers with the induced Lie action and rational coaction. -/
-def exteriorPowerModule (n : ℕ) : GKModule P where
-  V := ModuleCat.of ℂ (⋀[ℂ]^n W.V)
-  action := (exteriorActionLieHom n).comp W.action
-  coaction := exteriorPowerComodule W.coaction n
-  compatible := by
-    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+def exteriorPowerModule (n : ℕ) : Representations P :=
+  Representations.ofCoefficients (ModuleCat.of ℂ (⋀[ℂ]^n W.V)) ((exteriorActionLieHom n).comp W.action)
+    (exteriorPowerComodule W.coaction n) <| by
+    refine (GKCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
     · intro D
       change exteriorAction (W.action (P.inclusion D)) n = _
       rw [W.differential]
@@ -43,4 +41,8 @@ def exteriorPowerModule (n : ℕ) : GKModule P where
         exact (exteriorAction_natural _ _ _ (W.atPoint_action p x) n v).symm
       exact LinearMap.congr_fun h z
 
-end ClassicalFPP.GKModule
+@[simp] theorem exteriorPowerModule_coaction (n : ℕ) :
+    (exteriorPowerModule hA W n).coaction = exteriorPowerComodule W.coaction n :=
+  R.action_injective (Representations.action_coaction (exteriorPowerModule hA W n))
+
+end ClassicalFPP.Representations

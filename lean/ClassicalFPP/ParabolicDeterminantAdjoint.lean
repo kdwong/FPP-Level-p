@@ -153,5 +153,3 @@ theorem exists_normalizedOppositeEnvelopingHermitian (σ : Q.l →ₗ⁅ℂ⁆ M
     (Q.leviDeterminantTwist_adjoint σ b h)
 
 end ClassicalFPP.ProperThetaStableParabolic
-
-

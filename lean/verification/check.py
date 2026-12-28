@@ -84,6 +84,77 @@ def prepare_replay(record, paths, dest):
     (dest / "roots.txt").write_bytes(("\n".join(record["replay"]["roots"]) + "\n").encode("utf-8"))
 
 
+def check_dependencies(record, folder):
+    """Check the common proof and all public statements, including all their dependencies."""
+    required = {
+        "Langlands.RealCoveringGroups.HarishChandraPair",
+        "Langlands.RealCoveringGroups.IsGKModule",
+        "Langlands.RealCoveringGroups.IsHarishChandraModule",
+        "Langlands.HarishChandra.GK",
+    }
+    retired = {
+        "HarishChandraAction", "GKModule", "PairCoordinates", "PairModule", "AlgebraicPair", "HCModule",
+        "GKModuleCat", "standardEquivalence", "toGKCoordinates", "toGKModule",
+        "asGKModule", "leftHom", "rightHom", "JointGeneration", "CompactFiniteMultiplicityTests",
+    }
+    imports = {
+        "SharedGK." + part for part in (
+            "Actions", "Category", "Evaluation", "ExactEvaluation", "FromEvaluation",
+            "LeviCoordinates", "PairData", "SameCoordinates", "SimpleObjects",
+        )
+    }
+    imports.add("ClassicalFPP.HarishChandra")
+    edges, kinds = {}, {}
+    with (folder / "edges.tsv").open(encoding="utf-8") as stream:
+        for line in stream:
+            tag, module, name, kind, *children = line.rstrip("\n").split("\t")
+            if module in imports or (tag != "ABPTV" and retired.intersection(name.split("."))):
+                raise SystemExit(f"Superseded definition in {module}: {name}")
+            if tag != "ABPTV" and kind in {"axiom", "sorryAx"}:
+                raise SystemExit(f"Unproved declaration in {module}: {name}")
+            edges.setdefault(name, set()).update(children)
+            kinds[name] = kind
+
+    def dependencies(names):
+        seen, queue = set(), list(names)
+        while queue:
+            name = queue.pop()
+            if name in seen:
+                continue
+            if name not in edges or kinds[name] in {"axiom", "sorryAx"}:
+                raise SystemExit(f"Missing or unproved dependency: {name}")
+            seen.add(name)
+            queue.extend(edges[name] - seen)
+        return seen
+
+    dependencies(record["replay"]["roots"])
+    for name, steps in record["dependencies"]["essential_steps"].items():
+        missing = set(steps) - dependencies([name])
+        if missing:
+            raise SystemExit(f"Missing steps in {name}: {sorted(missing)}")
+    reports = record["dependencies"]["individual"]
+    if set(reports) != set(record["statements"]):
+        raise SystemExit("The statement list differs from the dependency record.")
+    base_proof = "ClassicalFPP.ABPTV.theorem23"
+    reports = {**reports, base_proof: record["dependencies"]["abptv_theorem23"]}
+    for name in [*record["statements"], base_proof]:
+        used = dependencies([name])
+        required_here = required | set(reports[name]["definitions_used"])
+        if not required_here <= used:
+            raise SystemExit(f"Missing shared definitions for {name}: {sorted(required_here - used)}")
+        count = sum(kinds[n] == "theorem" for n in used)
+        if count != reports[name]["theorems"]:
+            raise SystemExit(f"Unexpected theorem count for {name}")
+        print(f"{name} uses the shared definitions and {count} distinct theorems.")
+    for name in record["additional_full_cases"]:
+        used = dependencies([name])
+        report = record["dependencies"]["identity_individual"][name]
+        if not set(report["definitions_used"]) <= used:
+            raise SystemExit(f"Missing definitions for {name}")
+        if sum(kinds[n] == "theorem" for n in used) != report["theorems"]:
+            raise SystemExit(f"Unexpected theorem count for {name}")
+
+
 def replay(record):
     """Recheck the transitive dependencies of the listed declarations in the Lean kernel."""
     with TemporaryDirectory(prefix="theorem23-") as folder:
@@ -94,6 +165,7 @@ def replay(record):
              "verification/Replay.lean", str(path), "focus"],
             cwd=ROOT, check=True,
         )
+        check_dependencies(record, path)
 
 
 if __name__ == "__main__":

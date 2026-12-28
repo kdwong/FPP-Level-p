@@ -83,4 +83,3 @@ theorem hermitianDualMap_injective (b : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ) (hb 
   exact hb.2 v (fun u ↦ LinearMap.congr_fun hv u)
 
 end ClassicalFPP
-

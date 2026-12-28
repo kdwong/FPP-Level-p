@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import Mathlib.RingTheory.Bialgebra.Hom
 import SharedGK.RightAdjoint
 import SharedGK.Injectives

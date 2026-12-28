@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import ClassicalFPP.CompactHeckeCoefficients
 import ClassicalFPP.HeckeOperators
 
@@ -61,7 +62,7 @@ theorem coefficientMap_mul (f g : ℛ) (a : C) :
 
 section Enveloping
 
-variable {g : Type*} [LieRing g] [LieAlgebra ℂ g] (P : PairCoordinates C g)
+variable {g : Type*} [LieRing g] [LieAlgebra ℂ g] (P : GKCoordinates C g)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "𝕌" => UniversalEnvelopingAlgebra ℂ g

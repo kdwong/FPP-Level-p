@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Projection
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic

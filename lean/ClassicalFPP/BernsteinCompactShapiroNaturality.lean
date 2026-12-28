@@ -8,7 +8,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.RationalInduction
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.RationalInduction
 open scoped TensorProduct
 
 namespace ClassicalFPP.PairHecke
@@ -23,12 +23,12 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
   (hfull : Function.Surjective P.inclusion) (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] [EnoughProjectives (GKModule.{u} Q)]
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V] [EnoughProjectives (Representations.{u} Q)]
 
 local instance : FiniteDimensional ℂ (restrictCompact r T).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
@@ -38,7 +38,7 @@ local notation "DB" => bernsteinDerived D hD hDfin S hS hSfin r hP hQ
 local notation "Tᵛ" => finiteDualModule hB (restrictCompact r T)
 local notation "G" => tensorRight (Tᵛ) hB
 set_option hygiene false in
-local notation "F" => (linearCoyoneda ℂ (GKModule.{u} P)).obj (Opposite.op T)
+local notation "F" => (linearCoyoneda ℂ (Representations.{u} P)).obj (Opposite.op T)
 local notation "CQ" => coinvariantFunctor Q
 local notation:max "A" X:arg J:arg n:arg => bernsteinCompactHomIsoDerivedCoinvariant D hD hDfin S hS hSfin
   r hP hQ hC hB hfull i₀ h₀ T X J n
@@ -46,7 +46,7 @@ local notation:max "A" X:arg J:arg n:arg => bernsteinCompactHomIsoDerivedCoinvar
 /-- The Bernstein multiplicity comparison with derived coinvariants
 is natural for every coefficient morphism. -/
 theorem bernsteinCompactHomIsoDerivedCoinvariant_naturality
-    {X Y : GKModule.{u} Q} (p : X ⟶ Y) (J : ProjectiveResolution X)
+    {X Y : Representations.{u} Q} (p : X ⟶ Y) (J : ProjectiveResolution X)
     (J' : ProjectiveResolution Y) (n : ℕ) :
     (F).map ((DB n).map p) ≫ (A Y J' n).hom =
       (A X J n).hom ≫ ((CQ).leftDerived n).map ((G).map p) := by
@@ -86,14 +86,14 @@ theorem bernsteinCompactHomIsoDerivedCoinvariant_naturality
       J₁ J₂ ψ.hom hψ (CQ) n).symm
   exact ((CommSq.mk h₁).vert_comp ((CommSq.mk h₂).vert_comp (CommSq.mk h₃))).w
 
-variable (H : LieSubalgebra ℂ g) (R : PairCoordinates B H)
+variable (H : LieSubalgebra ℂ g) (R : GKCoordinates B H) [R.Presentation]
   (hi : (H.incl.toLinearMap.rTensor B).comp R.adjoint.coact =
     Q.adjoint.coact.comp H.incl.toLinearMap)
   (hinc : H.incl.comp R.inclusion = Q.inclusion)
   (hder : letI := Q.adjoint
     ∀ (d : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B d) x = ⁅Q.inclusion d, x⁆)
-  [EnoughProjectives (GKModule.{u} R)]
+  [EnoughProjectives (Representations.{u} R)]
 
 local notation "I" => lieInductionFunctor H Q R hQ hi hinc hder
 local notation "Res" => restrictLieFunctor H.incl hinc hi
@@ -105,7 +105,7 @@ local notation:max "B" X:arg n:arg => bernsteinCompactHomIsoInducedDerivedCoinva
 /-- The compact Shapiro comparison is natural for an arbitrary morphism
 of inducing coefficients, including a projected enveloping operator. -/
 theorem bernsteinCompactHomIsoInducedDerivedCoinvariant_naturality
-    {X Y : GKModule.{u} R} (p : X ⟶ Y) (n : ℕ) :
+    {X Y : Representations.{u} R} (p : X ⟶ Y) (n : ℕ) :
     (F).map ((DB n).map ((I).map p)) ≫ (B Y n).hom =
       (B X n).hom ≫ ((CR).leftDerived n).map ((F₀).map p) := by
   let J := ProjectiveResolution.of ((I).obj X)

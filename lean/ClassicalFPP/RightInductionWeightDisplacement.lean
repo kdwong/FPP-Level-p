@@ -10,7 +10,7 @@ noncomputable section
 set_option quotPrecheck false
 
 open CategoryTheory Module TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct Classical
 
 namespace ClassicalFPP.BottomLayerCartan
@@ -22,8 +22,31 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P} (C : BottomLayerCartan D Q)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P} (C : BottomLayerCartan D Q)
+
+private theorem transportLieWeight {V₁ : Type u} [AddCommGroup V₁] [Module ℂ V₁]
+    {c d : TauCeti.Comodule ℂ B V₁} (h : c = d)
+    (D₀ : AlgebraicGroupLieAlgebra ℂ B) (x : V₁) (a : ℂ)
+    (hx : letI := d
+          lieAction (B := B) V₁ D₀ x = a • x) :
+    letI := c
+    lieAction (B := B) V₁ D₀ x = a • x := by
+  cases h
+  exact hx
+
+private theorem tensorLieWeight {V₁ V₂ : Type u}
+    [AddCommGroup V₁] [Module ℂ V₁] [AddCommGroup V₂] [Module ℂ V₂]
+    [TauCeti.Comodule ℂ B V₁] [TauCeti.Comodule ℂ B V₂]
+    (D₀ : AlgebraicGroupLieAlgebra ℂ B) (v : V₁) (w : V₂) {a b : ℂ}
+    (hv : lieAction (B := B) V₁ D₀ v = a • v)
+    (hw : lieAction (B := B) V₂ D₀ w = b • w) :
+    letI := tensor ℂ B V₁ V₂
+    lieAction (B := B) (V₁ ⊗[ℂ] V₂) D₀ (v ⊗ₜ[ℂ] w) = (a + b) • (v ⊗ₜ[ℂ] w) := by
+  letI := tensor ℂ B V₁ V₂
+  rw [lieAction_apply, differential_tensor D₀ v w]
+  rw [lieAction_apply] at hv hw
+  simp only [hv, hw, TensorProduct.smul_tmul', TensorProduct.tmul_smul, add_smul]
 
 local notation "hC" => C.ambientPoints
 local notation "hB" => C.leviPoints
@@ -72,8 +95,8 @@ set_option backward.isDefEq.respectTransparency false in
 inducing compact Levi highest weight by the determinant shift and a sum of roots
 from the finite relative-cohomology coefficient. -/
 theorem exists_rightInduction_highestWeight_displacement_with_degree
-    (Z : GKModule.{u} Q.leviPair) (n : ℕ)
-    (T : GKModule.{u} K) [FiniteDimensional ℂ T.V]
+    (Z : Representations.{u} Q.leviPair) (n : ℕ)
+    (T : Representations.{u} K) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (η : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = η A • v)
     (hpos : ∀ x : positiveRootSubalgebra D.h D.positiveElement, T.action (x : P.k) v = 0)
@@ -157,7 +180,9 @@ theorem exists_rightInduction_highestWeight_displacement_with_degree
       exact (congrArg (fun Y : P.k ↦ T.action Y (c₀ k)) hAD).trans (hc k A)
     have hAW : lieAction (B := B) ((W) n).V D₀ (w j) =
         (Q.compactRadicalTrace hC hB D₀ - (∑ α ∈ om j, α.val.1 A) -
-          (∑ α ∈ ng j, α.val.1 A)) • w j := hw j A
+          (∑ α ∈ ng j, α.val.1 A)) • w j :=
+      transportLieWeight (relativeExterior_coaction (H) (M) (L) (hP) (hi) hB (hinc) (hder) n)
+        D₀ (w j) _ (hw j A)
     have hE : lieAction (B := B) (E m) D₀ (e i) =
         -(((pe i).map fun α ↦ C.root α.val).sum A) • e i := (he i).2 A
     have hu : lieAction (B := B) (E m ⊗[ℂ] (S n T).V) D₀ u =
@@ -165,20 +190,10 @@ theorem exists_rightInduction_highestWeight_displacement_with_degree
       let w₀ : ((W) n).V := w j
       let v₀ : (Tₗ T).V := c₀ k
       let y : (S n T).V := w₀ ⊗ₜ[ℂ] v₀
-      let aW := lieAction (B := B) ((W) n).V D₀
-      let aT := lieAction (B := B) (Tₗ T).V D₀
-      change coactComponent (tangentFunctional B D₀) («M» := E m ⊗[ℂ] (S n T).V)
-        (e i ⊗ₜ[ℂ] y) = _
-      rw [differential_tensor D₀ (e i) y]
-      have hy : coactComponent (tangentFunctional B D₀) y = aW w₀ ⊗ₜ[ℂ] v₀ + w₀ ⊗ₜ[ℂ] aT v₀ :=
-        differential_tensor (V := ((W) n).V) («W» := (Tₗ T).V) D₀ w₀ v₀
-      rw [hy]
-      change (lieAction (B := B) (E m) D₀ (e i)) ⊗ₜ[ℂ] y +
-        e i ⊗ₜ[ℂ] (aW w₀ ⊗ₜ[ℂ] v₀ + w₀ ⊗ₜ[ℂ] aT v₀) = _
-      dsimp only [y, u, aW, aT, w₀, v₀]
-      simp only [hE, hAW, hA, ← TensorProduct.smul_tmul', TensorProduct.tmul_smul,
-        TensorProduct.tmul_add, ← add_smul]
-      congr 1
+      have hy := transportLieWeight (tensorProduct_coaction ((W) n) (Tₗ T) hB)
+        D₀ y _ (tensorLieWeight (V₁ := ((W) n).V) (V₂ := (Tₗ T).V) D₀ w₀ v₀ hAW hA)
+      have ht := tensorLieWeight (V₁ := E m) (V₂ := (S n T).V) D₀ (e i) y hE hy
+      refine ht.trans (congrArg (fun c : ℂ ↦ c • (e i ⊗ₜ[ℂ] y)) ?_)
       simp only [a, defect, RightInductionRootDisplacement.weight, LinearMap.add_apply,
         LinearMap.neg_apply, LinearMap.sum_apply, LieModule.Weight.toLinear_apply]
       abel
@@ -271,8 +286,8 @@ theorem exists_rightInduction_highestWeight_displacement_with_degree
 /-- An occurring highest weight gives the indicated inducing compact
 highest vector and its root displacement. -/
 theorem exists_rightInduction_highestWeight_displacement
-    (Z : GKModule.{u} Q.leviPair) (n : ℕ)
-    (T : GKModule.{u} K) [FiniteDimensional ℂ T.V]
+    (Z : Representations.{u} Q.leviPair) (n : ℕ)
+    (T : Representations.{u} K) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (η : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = η A • v)
     (hpos : ∀ x : positiveRootSubalgebra D.h D.positiveElement, T.action (x : P.k) v = 0)
@@ -292,8 +307,8 @@ theorem exists_rightInduction_highestWeight_displacement
 /-- The inducing highest vector in the preceding comparison also gives
 a nonzero vector of the specified joint Cartan weight. -/
 theorem exists_rightInduction_weight_displacement
-    (Z : GKModule.{u} Q.leviPair) (n : ℕ)
-    (T : GKModule.{u} K) [FiniteDimensional ℂ T.V]
+    (Z : Representations.{u} Q.leviPair) (n : ℕ)
+    (T : Representations.{u} K) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (η : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = η A • v)
     (hpos : ∀ x : positiveRootSubalgebra D.h D.positiveElement, T.action (x : P.k) v = 0)

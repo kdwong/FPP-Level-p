@@ -8,7 +8,7 @@ set_option quotPrecheck false
 set_option maxHeartbeats 800000
 set_option linter.unusedSectionVars false
 
-open CategoryTheory TauCeti.Comodule ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open CategoryTheory TauCeti.Comodule ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open ClassicalFPP.LieCochain Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -18,7 +18,7 @@ universe u v
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hB : AlgebraicPointsSeparate B)
 
 local notation "R" => Q.noncompactRadicalDegree
@@ -28,7 +28,7 @@ local notation "F" => Q.nilradicalComplexAtLeviFunctor hB
 local notation:max "cmp" f:arg => (F).map ((Res).map f)
 local notation:max "E" M:arg => Q.nilradicalCochainEval hB ((Res).obj M)
 
-variable {M N : GKModule.{u} P.pairCoordinates}
+variable {M N : Representations.{u} P.pairCoordinates}
 
 private theorem nilradicalCochainMap_comm (f : M ⟶ N) (n : ℕ) (z : ((J M).term n).V) :
     (J N).d n (linearMap ((cmp f).f n) z) =

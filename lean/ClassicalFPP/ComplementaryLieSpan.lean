@@ -136,6 +136,3 @@ theorem hasEigenvalue_of_commuting_complement
   exact (Module.End.hasEigenvalue_iff_isRoot_charpoly (A x) z).mpr hr
 
 end ClassicalFPP
-
-
-

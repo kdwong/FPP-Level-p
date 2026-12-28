@@ -6,19 +6,19 @@ import ClassicalFPP.RelativePairComplex
 noncomputable section
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.LieCochain
 
 set_option allowUnsafeReducibility true in
-attribute [local reducible] GKModule.restrictLieFunctor GKModule.inflate
+attribute [local reducible] Representations.restrictLieFunctor Representations.inflate
 
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -26,9 +26,9 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
   (hder : letI := P.adjoint
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
-  (hQ : Function.Surjective Q.inclusion) (Y : GKModule.{u} P)
+  (hQ : Function.Surjective Q.inclusion) (Y : Representations.{u} P)
 
-private abbrev restrictedCoefficient : GKModule.{u} Q :=
+private abbrev restrictedCoefficient : Representations.{u} Q :=
   (restrictLieFunctor H.incl hinc hi).obj Y
 
 local notation "Yᵣ" => restrictedCoefficient H P Q hi hinc Y
@@ -76,7 +76,8 @@ theorem relativePairExteriorCoinvariantIso_mkQ (n : ℕ) (z : (Z n).V) (v : Y.V)
   let e := (CoinvInd).app (A n)
   let t := (coinvariantFunctor P).map (τ n).hom
   change t.hom (e.inv.hom ((coinvariantRelations (A n)).mkQ (z ⊗ₜ[ℂ] v))) = _
-  rw [inducedCoinvariantInverse_generator]
+  refine (congrArg t.hom (inducedCoinvariantInverse_generator H P Q hP hi hB hinc hder
+    Y n (z ⊗ₜ[ℂ] v))).trans ?_
   let x := compactLieInducedGenerator H (A n).action (z ⊗ₜ[ℂ] v)
   have h : t.hom ((coinvariantRelations ((Ind).obj (A n))).mkQ x) =
       (coinvariantRelations (T n)).mkQ (linearMap (τ n).hom x) :=

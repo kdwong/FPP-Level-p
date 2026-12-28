@@ -12,7 +12,7 @@ open scoped TensorProduct
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
 
-namespace ClassicalFPP.PairCoordinates
+namespace ClassicalFPP.GKCoordinates
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -20,7 +20,7 @@ universe u v
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g]
-  (P : PairCoordinates B g)
+  (P : GKCoordinates B g)
   (hfull : Function.Bijective P.inclusion)
   (hB : AlgebraicPointsSeparate B)
   (hconj : ∀ (p : WithConv (B →ₐ[ℂ] ℂ))
@@ -55,30 +55,16 @@ theorem fullTangentEquiv_atPoint
 variable {V : Type v} [AddCommGroup V] [Module ℂ V]
   (c : TauCeti.Comodule ℂ B V)
 
+variable [R : P.Presentation]
+
 /-- The differentiated rational action on the identical vector space
 is a representation of the full algebraic pair. -/
-def fullTangentRationalModule : GKModule.{v} P := by
-  letI := c
-  let e := P.fullTangentEquiv hfull
-  let a : g →ₗ⁅ℂ⁆ Module.End ℂ V :=
-    (lieAction V).comp e.symm.toLieHom
-  refine ⟨ModuleCat.of ℂ V, a, c, (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩⟩
-  · intro D
-    exact congrArg (lieAction V) (e.symm_apply_apply D)
-  · letI := P.adjoint
-    letI := tensor ℂ B g V
-    refine ⟨⟨TensorProduct.lift a.toLinearMap, ?_⟩, rfl⟩
-    apply colinear_of_algebraicPoints hB
-    intro p w
-    induction w using TensorProduct.induction_on with
-    | zero => simp only [map_zero]
-    | add w z hw hz => simp only [map_add, hw, hz]
-    | tmul Y v =>
-      rw [atPoint_tensor]
-      change lieAction V (e.symm (atPoint p P.adjoint Y))
-          (atPoint p c v) =
-        atPoint p c (lieAction V (e.symm Y) v)
-      rw [P.fullTangentEquiv_atPoint hfull hconj (toConv p) Y]
-      exact lieAction_conjugate_atPoint c (toConv p) (e.symm Y) v
+def fullTangentRationalModule : Representations.{v} P :=
+  RationalComodule.ofTangentEquiv P hB (P.fullTangentEquiv hfull).symm
+    (P.fullTangentEquiv hfull).symm_apply_apply (P.fullTangentEquiv_atPoint hfull hconj) c
 
-end ClassicalFPP.PairCoordinates
+@[simp] theorem fullTangentRationalModule_coaction :
+    (P.fullTangentRationalModule hfull hB hconj c).coaction = c :=
+  R.action_injective (Representations.action_coaction _)
+
+end ClassicalFPP.GKCoordinates

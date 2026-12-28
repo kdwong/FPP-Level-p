@@ -23,10 +23,10 @@ namespace ClassicalFPP.RationalCoinduction
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (p : LieSubalgebra ℂ g) {P : PairCoordinates B g} {Q : PairCoordinates B p}
-  (Z : GKModule.{u} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (p : LieSubalgebra ℂ g) {P : GKCoordinates B g} [P.Presentation] {Q : GKCoordinates B p} [Q.Presentation]
+  (Z : Representations.{u} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
-private abbrev coinducedObject : GKModule.{u} P := coinduced.{u, u, u} p Z hP
+private abbrev coinducedObject : Representations.{u} P := coinduced.{u, u, u} p Z hP
 
 local notation "X" => coinducedObject p Z hP
 local notation "A" => toEnveloping p Z hP
@@ -38,7 +38,7 @@ abbrev inducingEvaluation : (X).V →ₗ[ℂ] Z.V :=
   RationalAdjunction.counit Z hP D e LinearMap.id
 
 theorem inducingEvaluation_intertwines :
-    GKModule.IntertwinesRestriction p.incl LinearMap.id (X) Z (inducingEvaluation p Z hP) :=
+    Representations.IntertwinesRestriction p.incl LinearMap.id (X) Z (inducingEvaluation p Z hP) :=
   RationalAdjunction.counit_intertwines Z hP D e LinearMap.id p.incl
     (EnvelopingCoinduction.counit_intertwines p Z.action)
 
@@ -106,8 +106,8 @@ theorem exists_opposite_monomial_evaluation
 /-- The adjunction lift evaluates on an enveloping element by applying
 that element to the source before taking the prescribed inducing evaluation. -/
 theorem exists_lift_with_enveloping_evaluation
-    (Y : GKModule.{u} P) (f : Y.V →ₗ[ℂ] Z.V)
-    (hf : GKModule.IntertwinesRestriction p.incl LinearMap.id Y Z f) :
+    (Y : Representations.{u} P) (f : Y.V →ₗ[ℂ] Z.V)
+    (hf : Representations.IntertwinesRestriction p.incl LinearMap.id Y Z f) :
     ∃ F : Y.V →ₗ[ℂ] (X).V, Y.Intertwines (X) F ∧
       ∀ (a : UniversalEnvelopingAlgebra ℂ g) y,
         A (F y) a = f (UniversalEnvelopingAlgebra.lift ℂ Y.action a y) := by

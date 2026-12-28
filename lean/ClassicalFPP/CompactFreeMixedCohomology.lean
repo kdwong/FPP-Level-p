@@ -15,7 +15,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "N" => P.k.comap Q.u.incl
@@ -23,7 +23,7 @@ local notation "U" => UniversalEnvelopingAlgebra ℂ (P.k.comap Q.u.incl)
 local notation "L" => Q.q.comap P.k.incl
 
 /-- The canonical compact nilradical enveloping action of a compact pair coefficient. -/
-abbrev compactRadicalEnvelopingAction (Y : GKModule.{u} (Q.compactLieAtLeviGroup hC)) :
+abbrev compactRadicalEnvelopingAction (Y : Representations.{u} (Q.compactLieAtLeviGroup hC)) :
     U →ₐ[ℂ] Module.End ℂ Y.V :=
   UniversalEnvelopingAlgebra.lift ℂ (Y.action.comp Q.compactRadicalCompactIncl)
 
@@ -32,7 +32,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Every compact pair coefficient free over the compact nilradical has vanishing
 mixed cohomology below the induction degree. -/
 theorem compactMixed_cochains_exact_of_free
-    (Y : GKModule.{u} (Q.compactLieAtLeviGroup hC))
+    (Y : Representations.{u} (Q.compactLieAtLeviGroup hC))
     (hfree : letI := Module.compHom Y.V (Q.compactRadicalEnvelopingAction hC Y).toRingHom
       Module.Free U Y.V) (r : ℕ) :
     let α := mixedQuotientCochainAction (L) Q.compactRadicalInParabolic Y.action r
@@ -71,7 +71,7 @@ set_option maxHeartbeats 700000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Invariant mixed cocycles with a free compact pair coefficient have invariant primitives. -/
 theorem compactMixed_invariant_primitive_of_free
-    (Y : GKModule.{u} (Q.compactLieAtLeviGroup hC))
+    (Y : Representations.{u} (Q.compactLieAtLeviGroup hC))
     (hfree : letI := Module.compHom Y.V (Q.compactRadicalEnvelopingAction hC Y).toRingHom
       Module.Free U Y.V)
     (integral : WithConv (B →ₗ[ℂ] ℂ)) (hIntegral : CompactHecke.IsLeftIntegral integral)

@@ -14,8 +14,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (p : LieSubalgebra ℂ g) {P : PairCoordinates B g} {Q : PairCoordinates B p}
-  (Z : GKModule.{u} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (p : LieSubalgebra ℂ g) {P : GKCoordinates B g} [P.Presentation] {Q : GKCoordinates B p} [Q.Presentation]
+  (Z : Representations.{u} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ g
 local notation "ρ" => UniversalEnvelopingAlgebra.lift ℂ
@@ -66,12 +66,12 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 /-- The actual rational normalized right inducing module has ambient
 infinitesimal character shifted by the half-sum of the nilradical roots. -/
 theorem normalizedCoinduced_hasInfinitesimalCharacter
-    (Z : GKModule.{u} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
+    (Z : Representations.{u} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
     (hZ : Q.HasLeviInfinitesimalCharacter Z lam) :
     HasInfinitesimalCharacter (Q.normalizedCoinduced.{u, u, u} Z).action
       (Q.C.centralCharacter (lam + Q.rhoU)) :=

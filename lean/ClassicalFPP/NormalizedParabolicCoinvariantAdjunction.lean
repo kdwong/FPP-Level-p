@@ -12,7 +12,7 @@ noncomputable section
 set_option quotPrecheck false
 
 open CategoryTheory CategoryTheory.Limits WithConv LieAlgebra Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -24,7 +24,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 
 /-- The full positive-nilradical determinant as a character of the Levi pair. -/
@@ -49,7 +49,7 @@ local notation "Infl" => Q.parabolicInflationFunctor
 
 /-- Lie restriction from the ambient pair with the compact Levi group
 to the parabolic pair, with the same compact group. -/
-abbrev parabolicRestriction : (GKModule.{u} Q.ambientPair) ⥤ (GKModule.{u} Q.parabolicPair) :=
+abbrev parabolicRestriction : (Representations.{u} Q.ambientPair) ⥤ (Representations.{u} Q.parabolicPair) :=
   restrictLieFunctor Q.q.incl Q.parabolic_inclusion Q.parabolic_adjoint
 
 instance : Q.parabolicRestriction.Additive where
@@ -60,7 +60,7 @@ local notation "Res" => restrictCompactFunctor Q.compactPairRestriction
 local notation "Γ" => zuckermanFunctor (Q := Q.ambientPair) P.preservesBracket
   Q.restriction.toCoalgHom.toLinearMap
 
-private def determinantIso (Z : GKModule.{u} Q.leviPair) :
+private def determinantIso (Z : Representations.{u} Q.leviPair) :
     (Tw).obj Z ≅ Q.normalizedLevi Z := by
   refine isoOfLinearEquiv (LinearEquiv.refl ℂ Z.V) ⟨?_, ?_⟩
   · intro x v
@@ -69,6 +69,8 @@ private def determinantIso (Z : GKModule.{u} Q.leviPair) :
   · change (Q.normalizedLevi Z).coact.comp LinearMap.id =
       (TensorProduct.map LinearMap.id LinearMap.id).comp ((Tw).obj Z).coact
     rw [TensorProduct.map_id, LinearMap.id_comp, LinearMap.comp_id]
+    change (Q.normalizedLevi Z).coact = (pairCharacterTwist (χ) Z).coact
+    rw [normalizedLevi_coact, pairCharacterTwist_coact]
     rfl
 
 /-- The character of the radical gives the prescribed determinant twist. -/
@@ -86,7 +88,7 @@ def normalizedCoinductionAdjointComparison :
 /-- Compact and Lie restriction, followed by nilradical coinvariants and
 the inverse determinant twist. -/
 def normalizedParabolicCoinvariantFunctor (hB : AlgebraicPointsSeparate B) :
-    GKModule.{u} P.pairCoordinates ⥤ (GKModule.{u} Q.leviPair) :=
+    Representations.{u} P.pairCoordinates ⥤ (Representations.{u} Q.leviPair) :=
   (Res) ⋙ Q.parabolicRestriction ⋙ Q.parabolicRadicalCoinvariantFunctor hB ⋙ (Un)
 
 set_option maxHeartbeats 1400000 in
@@ -108,7 +110,7 @@ def normalizedParabolicCoinvariantAdjunction (hB : AlgebraicPointsSeparate B) :
 
 /-- Compact-finite rational coinduction of a parabolic joint module,
 before deriving and before imposing a nilradical-trivial inducing coefficient. -/
-abbrev parabolicZuckermanCoinduction : (GKModule.{u} Q.parabolicPair) ⥤ GKModule.{u} P.pairCoordinates :=
+abbrev parabolicZuckermanCoinduction : (Representations.{u} Q.parabolicPair) ⥤ Representations.{u} P.pairCoordinates :=
   (Coind) ⋙ (Γ)
 
 /-- The adjunction before imposing the trivial nilradical action on the
@@ -123,12 +125,12 @@ def parabolicZuckermanCoinductionAdjunction :
 /-- Evaluation of a compact-finite coinduced coefficient in the
 parabolic pair, before passage to cohomology. -/
 abbrev parabolicZuckermanCoinductionCounit :
-    (Q.parabolicZuckermanCoinduction ⋙ ((Res) ⋙ Q.parabolicRestriction)) ⟶ 𝟭 (GKModule.{u} Q.parabolicPair) :=
+    (Q.parabolicZuckermanCoinduction ⋙ ((Res) ⋙ Q.parabolicRestriction)) ⟶ 𝟭 (Representations.{u} Q.parabolicPair) :=
   Q.parabolicZuckermanCoinductionAdjunction.counit
 
 /-- On vectors, the composite counit is compact evaluation followed
 by evaluation at the enveloping-algebra unit. -/
-theorem parabolicZuckermanCoinductionCounit_apply (X : (GKModule.{u} Q.parabolicPair)) (x : ((Q.parabolicZuckermanCoinduction).obj X).V) :
+theorem parabolicZuckermanCoinductionCounit_apply (X : (Representations.{u} Q.parabolicPair)) (x : ((Q.parabolicZuckermanCoinduction).obj X).V) :
     linearMap (Q.parabolicZuckermanCoinductionCounit.app X) x =
       RationalCoinduction.evaluation.{u, u, u} Q.q X Q.ambient_preservesBracket
         (linearMap ((restrictCompactZuckermanAdjunction Q.compactPairRestriction
@@ -189,7 +191,7 @@ computed by an injective resolution of the normalized parabolic coefficient. -/
 def rightCohomologicalInductionIso_parabolicRightDerived
     (hB : AlgebraicPointsSeparate B) (l : WithConv (B →ₗ[ℂ] ℂ))
     (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-    (n : ℕ) (Z : (GKModule.{u} Q.leviPair)) :
+    (n : ℕ) (Z : (Representations.{u} Q.leviPair)) :
     letI := enoughInjectives Q.parabolic_preservesBracket
     Q.rightCohomologicalInduction n Z ≅
       ((Q.parabolicZuckermanCoinduction).rightDerived n).obj (Q.normalizedParabolic Z) :=
@@ -197,14 +199,14 @@ def rightCohomologicalInductionIso_parabolicRightDerived
     (Q.normalizedParabolic Z)).symm
 
 set_option backward.isDefEq.respectTransparency false in
-private def parabolicZuckermanHomIso (X : GKModule.{u} P.pairCoordinates) :
+private def parabolicZuckermanHomIso (X : Representations.{u} P.pairCoordinates) :
     Q.parabolicZuckermanCoinduction ⋙ (linearCoyoneda ℂ _).obj (Opposite.op X) ≅
       (linearCoyoneda ℂ _).obj (Opposite.op (Q.parabolicRestriction.obj ((Res).obj X))) := by
   let a := restrictCompactZuckermanAdjunction Q.compactPairRestriction P.preservesBracket
   let b := RationalCoinduction.lieCoinductionAdjunction Q.q Q.ambientPair Q.parabolicPair
     Q.ambient_preservesBracket Q.parabolic_adjoint Q.parabolic_inclusion
   let d := a.comp b
-  let e (Y : (GKModule.{u} Q.parabolicPair)) :
+  let e (Y : (Representations.{u} Q.parabolicPair)) :
       (X ⟶ Q.parabolicZuckermanCoinduction.obj Y) ≃ₗ[ℂ]
         (Q.parabolicRestriction.obj ((Res).obj X) ⟶ Y) :=
     { toEquiv := (d.homEquiv X Y).symm
@@ -229,9 +231,9 @@ private def parabolicZuckermanHomIso (X : GKModule.{u} P.pairCoordinates) :
 /-- Maps from a projective ambient joint module into the actual normalized
 right induction are parabolic Ext classes with the normalized coefficient. -/
 def rightCohomologicalInduction_projectiveHomIsoParabolicExt
-    [HasExt.{u} (GKModule.{u} Q.parabolicPair)] (hB : AlgebraicPointsSeparate B) (l : WithConv (B →ₗ[ℂ] ℂ))
+    [HasExt.{u} (Representations.{u} Q.parabolicPair)] (hB : AlgebraicPointsSeparate B) (l : WithConv (B →ₗ[ℂ] ℂ))
     (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-    (X : GKModule.{u} P.pairCoordinates) [Projective X] (n : ℕ) (Z : (GKModule.{u} Q.leviPair)) :
+    (X : Representations.{u} P.pairCoordinates) [Projective X] (n : ℕ) (Z : (Representations.{u} Q.leviPair)) :
     ModuleCat.of ℂ (X ⟶ Q.rightCohomologicalInduction n Z) ≅
       ModuleCat.of ℂ (Abelian.Ext (Q.parabolicRestriction.obj ((Res).obj X))
         (Q.normalizedParabolic Z) n) := by
@@ -252,10 +254,10 @@ def rightCohomologicalInduction_projectiveHomIsoParabolicExt
 /-- A nonzero selected quotient gives a nonzero parabolic Ext class
 after lifting a projective presentation through its selected source. -/
 theorem exists_nonzero_parabolicExt_of_selected_quotient
-    [HasExt.{u} (GKModule.{u} Q.parabolicPair)] (hB : AlgebraicPointsSeparate B) (l : WithConv (B →ₗ[ℂ] ℂ))
+    [HasExt.{u} (Representations.{u} Q.parabolicPair)] (hB : AlgebraicPointsSeparate B) (l : WithConv (B →ₗ[ℂ] ℂ))
     (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-    {J W X : GKModule.{u} P.pairCoordinates} [Projective J]
-    (n : ℕ) (Z : (GKModule.{u} Q.leviPair)) (i : W ⟶ Q.rightCohomologicalInduction n Z)
+    {J W X : Representations.{u} P.pairCoordinates} [Projective J]
+    (n : ℕ) (Z : (Representations.{u} Q.leviPair)) (i : W ⟶ Q.rightCohomologicalInduction n Z)
     (hi : Function.Injective (linearMap i))
     (p : W ⟶ X) (hp : Function.Surjective (linearMap p))
     (a : J ⟶ X) (ha : a ≠ 0) :

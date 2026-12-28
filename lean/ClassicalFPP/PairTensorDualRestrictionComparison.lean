@@ -6,15 +6,15 @@ noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates C g} {Q : PairCoordinates B g}
-  (r : PairCoordinates.CompactRestriction P Q)
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T U : GKModule.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
+  (T U : Representations.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
 
 local notation "R" => restrictCompactFunctor r
 local notation "T₀" => restrictCompact r T
@@ -58,13 +58,13 @@ def restrictCompactTensorSourceDualIso :
     intro φ
     apply LinearMap.ext
     intro v
-    exact congrArg φ (LinearMap.congr_fun (congrArg (fun f ↦ linearMap f) (c).inv_hom_id) v)
+    exact congrArg (show Module.Dual ℂ (T.V ⊗[ℂ] U.V) from φ) (LinearMap.congr_fun (congrArg (fun f ↦ linearMap f) (c).inv_hom_id) v)
   · apply hom_ext
     apply LinearMap.ext
     intro φ
     apply LinearMap.ext
     intro v
-    exact congrArg φ (LinearMap.congr_fun (congrArg (fun f ↦ linearMap f) (c).hom_inv_id) v)
+    exact congrArg (show Module.Dual ℂ (T.V ⊗[ℂ] U.V) from φ) (LinearMap.congr_fun (congrArg (fun f ↦ linearMap f) (c).hom_inv_id) v)
 
 local notation "e" => restrictCompactTensorSourceDualIso r hC hB T U
 local notation "GT" => tensorRight (finiteDualModule hB (T₀)) hB
@@ -78,7 +78,7 @@ def restrictCompactTensorDualCompIso : (GU) ⋙ (GT) ≅ (GTU) :=
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Reversing the restricted source comparison recovers the ordinary tensor dual comparison. -/
-theorem restrictCompactTensorDualCompIso_cancel (X : GKModule.{u} Q) :
+theorem restrictCompactTensorDualCompIso_cancel (X : Representations.{u} Q) :
     (restrictCompactTensorDualCompIso r hC hB T U).hom.app X ≫
       tensorRightFactorMap hB X (finiteDualModuleMap hB (c).inv) =
     (tensorDualCompIso hB (T₀) (U₀)).hom.app X := by
@@ -107,11 +107,11 @@ theorem restrictCompactTensorDualFactor_square :
     congrArg (fun f : Z ⟶ Z ↦ linearMap f z) (cᵛ).hom_inv_id
   let f := (tensorDualFactorIso hC T U).hom
   let f₀ := (tensorDualFactorIso hB (T₀) (U₀)).hom
-  change (linearMap f (linearMap (cᵛ).inv z) : Module.Dual ℂ (TU).V) (t ⊗ₜ[ℂ] u) =
-    (linearMap (finiteDualModuleMap hB (c).hom) (linearMap f₀ (ψ ⊗ₜ[ℂ] φ)) :
-      Module.Dual ℂ (TU₀).V) (t ⊗ₜ[ℂ] u)
-  exact (congrArg (fun w : Z.V ↦ linearMap f w (t ⊗ₜ[ℂ] u)) h).trans
+  change (show Module.Dual ℂ (TU).V from linearMap f (linearMap (cᵛ).inv z)) (t ⊗ₜ[ℂ] u) =
+    (show Module.Dual ℂ (TU₀).V from
+      linearMap (finiteDualModuleMap hB (c).hom) (linearMap f₀ (ψ ⊗ₜ[ℂ] φ))) (t ⊗ₜ[ℂ] u)
+  exact (congrArg (fun w : Z.V ↦ (show Module.Dual ℂ (TU).V from linearMap f w) (t ⊗ₜ[ℂ] u)) h).trans
     ((tensorDualFactorIso_tmul hC T U ψ φ t u).trans
       (tensorDualFactorIso_tmul hB (T₀) (U₀) ψ φ t u).symm)
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

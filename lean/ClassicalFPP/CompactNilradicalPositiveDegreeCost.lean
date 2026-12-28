@@ -14,7 +14,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 
 open LieAlgebra Langlands.RealCoveringGroups TauCeti.Comodule
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct
 
 namespace ClassicalFPP.BottomLayerCartan
@@ -24,8 +24,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P} (C : BottomLayerCartan D Q)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "hC" => C.ambientPoints
@@ -42,7 +42,7 @@ local notation:max "J" Y:arg => Q.compactNilradicalComplexAtLevi hC hB Y
 /-- In positive compact cohomological degree the highest grading of an
 irreducible compact module is absent from compact nilradical cohomology. -/
 theorem compactNilradicalCohomology_no_top_grading_of_pos
-    (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (γ : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ x : D.h, T.action (x : K) v = γ x • v)
     (hpos : ∀ x : positiveRootSubalgebra D.h D.positiveElement, T.action (x : K) v = 0)
@@ -78,12 +78,12 @@ theorem compactNilradicalCohomology_no_top_grading_of_pos
   letI : FiniteDimensional ℂ ((J₀).term n).V := FiniteDimensional.of_injective
     (ev.trans exteriorPower.alternatingMapLinearEquiv).toLinearMap
     (ev.trans exteriorPower.alternatingMapLinearEquiv).injective
-  letI : FiniteDimensional ℂ U.asGKModule.V :=
+  letI : FiniteDimensional ℂ U.asGK.V :=
     FiniteDimensional.of_injective U.inclusion Subtype.val_injective
   letI := ((J₀).term n).coaction
-  letI := U.asGKModule.coaction
+  letI := U.asGK.coaction
   letI := Z.coaction
-  let q : Hom ℂ B U.asGKModule.V Z.V := toComoduleHom V.projection_intertwines
+  let q : Hom ℂ B U.asGK.V Z.V := toComoduleHom V.projection_intertwines
   obtain ⟨s, hs⟩ := C.levi_isLinearlyReductive _ _ q V.carrier.carrier.mkQ_surjective
   intro w hw
   by_contra hne
@@ -93,11 +93,11 @@ theorem compactNilradicalCohomology_no_top_grading_of_pos
     have he' : s w = 0 := Subtype.ext he
     exact hne ((hs w).symm.trans (by rw [he', map_zero]))
   have hact : ((J₀).term n).action A u = z • u := by
-    have hsA : U.asGKModule.action A (s w) = s (Z.action A w) := by
-      rw [← hAt, U.asGKModule.differential t, Z.differential t]
+    have hsA : U.asGK.action A (s w) = s (Z.action A w) := by
+      rw [← hAt, U.asGK.differential t, Z.differential t]
       exact RationalComodule.differential_natural t s w
     calc
-      ((J₀).term n).action A u = U.inclusion (U.asGKModule.action A (s w)) :=
+      ((J₀).term n).action A u = U.inclusion (U.asGK.action A (s w)) :=
         (U.inclusion_intertwines.1 A (s w)).symm
       _ = U.inclusion (s (Z.action A w)) := congrArg U.inclusion hsA
       _ = z • u := by rw [hw, map_smul, map_smul]
@@ -185,7 +185,7 @@ theorem compactNilradicalCohomology_no_top_grading_of_pos
 /-- In positive degree the compact nilradical cohomology of an irreducible
 compact module has no highest weight dominant for the ambient compact chamber. -/
 theorem compactNilradicalCohomology_no_dominant_highestWeight_of_pos
-    (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (γ : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ x : D.h, T.action (x : K) v = γ x • v)
     (hpos : ∀ x : positiveRootSubalgebra D.h D.positiveElement, T.action (x : K) v = 0)

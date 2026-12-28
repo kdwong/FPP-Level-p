@@ -82,24 +82,53 @@ theorem determinantTrace_tangent (D : AlgebraicGroupLieAlgebra ℂ B) :
   change LinearMap.trace ℂ Q.u (Q.radicalAction (Q.leviInParabolic (Q.leviPair.inclusion D))) = _
   rw [h]
 
+variable [R : Q.ambientPair.Presentation]
+
 /-- The rational Levi module twisted by the determinant of the nilradical. -/
-def normalizedLevi (Z : GKModule.{v} Q.leviPair) : GKModule.{v} Q.leviPair :=
+def normalizedLevi (Z : Representations.{v} Q.leviPair) : Representations.{v} Q.leviPair :=
   Z.twistCharacter ⟨Q.determinantCharacter, Q.determinantCharacter_groupLike⟩
     (Q.leviDeterminantTwist Z.action) Q.determinantTrace
     (Q.leviDeterminantTwist_apply Z.action) Q.determinantTrace_rational Q.determinantTrace_tangent
 
+open RationalComodule
+
+theorem normalizedLevi_coaction (Z : Representations.{v} Q.leviPair) :
+    (Q.normalizedLevi Z).coaction =
+      (letI := Z.coaction
+       twist (V := Z.V) ⟨Q.determinantCharacter, Q.determinantCharacter_groupLike⟩) :=
+  Q.leviPresentation.action_injective (Representations.action_coaction (Q.normalizedLevi Z))
+
+theorem normalizedLevi_coact (Z : Representations.{v} Q.leviPair) :
+    (Q.normalizedLevi Z).coact = (shift Z.V Q.determinantCharacter).comp Z.coact := by
+  unfold Representations.coact
+  rw [normalizedLevi_coaction]
+  rfl
+
+theorem normalizedLevi_atPoint_action (Z : Representations.{v} Q.leviPair) (p : B →ₐ[ℂ] ℂ) (x : Z.V) :
+    atPoint p (Q.normalizedLevi Z).coaction x = p Q.determinantCharacter • atPoint p Z.coaction x := by
+  rw [Q.normalizedLevi_coaction]
+  change LinearMap.tensorComponent p.toLinearMap (shift Z.V Q.determinantCharacter (Z.coact x)) =
+    p Q.determinantCharacter • LinearMap.tensorComponent p.toLinearMap (Z.coact x)
+  generalize Z.coact x = t
+  induction t using TensorProduct.induction_on with
+  | zero => simp
+  | add t u ht hu => simp only [map_add, ht, hu, smul_add]
+  | tmul v b => simp [shift, LinearMap.lTensor_tmul, smul_smul]
+
 /-- Inflation of the determinant-twisted module to the parabolic. -/
-abbrev normalizedParabolic (Z : GKModule.{v} Q.leviPair) : GKModule.{v} Q.parabolicPair :=
+abbrev normalizedParabolic (Z : Representations.{v} Q.leviPair) : Representations.{v} Q.parabolicPair :=
   Q.inflateParabolic (Q.normalizedLevi Z)
 
-theorem normalizedParabolic_isNormalizedInflation (Z : GKModule.{v} Q.leviPair) :
+theorem normalizedParabolic_isNormalizedInflation (Z : Representations.{v} Q.leviPair) :
     Q.IsNormalizedInflation Z (Q.normalizedParabolic Z) := by
   refine ⟨LinearEquiv.refl ℂ Z.V, ?_, ?_⟩
   · intro Y v
     change Q.leviDeterminantTwist Z.action (Q.projection Y) v =
       Z.action (Q.projection Y) v + LinearMap.trace ℂ Q.u (Q.radicalAction Y) • v
     rw [Q.leviDeterminantTwist_apply, Q.trace_radicalAction_eq_trace_levi Y]
-  · ext v
+  · unfold normalizedParabolic inflateParabolic
+    rw [Representations.inflate_coact, normalizedLevi_coact]
+    ext v
     rfl
 
 end ClassicalFPP.ProperThetaStableParabolic

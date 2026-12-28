@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.InverseCharacter
 import SharedGK.Twist
 import SharedGK.CompactRestriction

@@ -16,7 +16,7 @@ universe u
 variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
@@ -30,26 +30,26 @@ local notation "Coord" => ℂ ⊗[ℝ] A₀
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 
 private abbrev restrictAmbient :=
-  GKModule.restrictLieFunctor P.k.incl (P.compactLiePair_inclusion hC) (P.compactLiePair_adjoint hC)
+  Representations.restrictLieFunctor P.k.incl (P.compactLiePair_inclusion hC) (P.compactLiePair_adjoint hC)
 
 private abbrev restrictCoefficient :=
-  GKModule.restrictLieFunctor P.k.incl (Q.compactLieAtLeviGroup_inclusion hC) (Q.compactLieAtLeviGroup_adjoint hC)
+  Representations.restrictLieFunctor P.k.incl (Q.compactLieAtLeviGroup_inclusion hC) (Q.compactLieAtLeviGroup_adjoint hC)
 
 set_option maxHeartbeats 1000000 in
 /-- The derived Bernstein functors for a parabolic commute with compact Lie restriction. -/
 def bernsteinDerived_compactLieIso (n : ℕ) :
-    letI : EnoughProjectives (GKModule.{u} Q.ambientPair) :=
+    letI : EnoughProjectives (Representations.{u} Q.ambientPair) :=
       PairHecke.enoughProjectives S hS hSfin Q.ambient_preservesBracket
-    letI : EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+    letI : EnoughProjectives (Representations.{u} (Q.compactLieAtLeviGroup hC)) :=
       PairHecke.enoughProjectives S hS hSfin (Q.compactLieAtLeviGroup_preservesBracket hC)
     bernsteinDerived D hD hDfin S hS hSfin Q.compactPairRestriction
       P.preservesBracket Q.ambient_preservesBracket n ⋙ restrictAmbient (P := P) hC ≅
     restrictCoefficient Q hC ⋙ bernsteinDerived D hD hDfin S hS hSfin
       (Q.compactLiePairRestriction hC) (P.compactLiePair_preservesBracket hC)
       (Q.compactLieAtLeviGroup_preservesBracket hC) n := by
-  letI : EnoughProjectives (GKModule.{u} Q.ambientPair) :=
+  letI : EnoughProjectives (Representations.{u} Q.ambientPair) :=
     PairHecke.enoughProjectives S hS hSfin Q.ambient_preservesBracket
-  letI : EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+  letI : EnoughProjectives (Representations.{u} (Q.compactLieAtLeviGroup hC)) :=
     PairHecke.enoughProjectives S hS hSfin (Q.compactLieAtLeviGroup_preservesBracket hC)
   letI : (restrictAmbient (P := P) hC).PreservesHomology :=
     RationalInduction.restrictLie_preservesHomology P.k P.pairCoordinates (P.compactLiePair hC)
@@ -72,8 +72,8 @@ def bernsteinDerived_compactLieIso (n : ℕ) :
 set_option maxHeartbeats 650000 in
 /-- The compact Lie restriction of normalized left cohomological induction
 is derived Bernstein induction for the compact Lie algebra. -/
-def leftCohomologicalInduction_compactLieIso (n : ℕ) (Z : GKModule.{u} Q.leviPair) :
-    letI : EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC)) :=
+def leftCohomologicalInduction_compactLieIso (n : ℕ) (Z : Representations.{u} Q.leviPair) :
+    letI : EnoughProjectives (Representations.{u} (Q.compactLieAtLeviGroup hC)) :=
       PairHecke.enoughProjectives S hS hSfin (Q.compactLieAtLeviGroup_preservesBracket hC)
     (restrictAmbient (P := P) hC).obj (Q.leftCohomologicalInduction D hD hDfin S hS hSfin n Z) ≅
       (bernsteinDerived D hD hDfin S hS hSfin (Q.compactLiePairRestriction hC)

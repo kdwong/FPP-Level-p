@@ -5,11 +5,11 @@ import ClassicalFPP.PairTensorHomFunctor
 noncomputable section
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 universe u
 variable {B k g : Type u} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing k] [LieAlgebra ℂ k] [LieRing g] [LieAlgebra ℂ g]
-  {Pk : PairCoordinates B k} {P : PairCoordinates B g}
+  {Pk : GKCoordinates B k} [Pk.Presentation] {P : GKCoordinates B g} [P.Presentation]
   (hfull : Function.Surjective Pk.inclusion)
   (j : k →ₗ⁅ℂ⁆ g) (hj : j.comp Pk.inclusion = P.inclusion)
   (ha : (j.toLinearMap.rTensor B).comp Pk.adjoint.coact =
@@ -19,7 +19,7 @@ variable {B k g : Type u} [CommRing B] [HopfAlgebra ℂ B]
     ∀ (d : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B d) x = ⁅P.inclusion d, x⁆)
   (hB : RationalComodule.AlgebraicPointsSeparate B)
-  (T : GKModule.{u} Pk)
+  (T : Representations.{u} Pk)
 
 local notation "Res" => restrictLieFunctor j hj ha
 local notation "U" => Functor.obj (Res) (adjointModule P hP hder)
@@ -54,7 +54,7 @@ def compactHomAdjointAction :
     exact ((morphism_intertwines a).1 x (linearMap f v)).symm
 
 @[simp] theorem compactHomAdjointAction_app
-    (Z : GKModule.{u} P) (f : T ⟶ (Res).obj Z) :
+    (Z : Representations.{u} P) (f : T ⟶ (Res).obj Z) :
     (compactHomAdjointAction hfull j hj ha hP hder hB T).app Z f =
       compactHom_adjointAction hfull j hj ha hP hder hB f := rfl
 
@@ -63,9 +63,9 @@ omit T in
 /-- A natural compact comparison that preserves evaluation of the ambient
 action on finite compact types lifts to a natural comparison of joint modules. -/
 theorem exists_ambientNatIso_of_compactHom_adjointAction
-    {C : Type*} [Category C] {F' G' : C ⥤ GKModule.{u} P}
+    {C : Type*} [Category C] {F' G' : C ⥤ Representations.{u} P}
     (e : F' ⋙ (Res) ≅ G' ⋙ (Res))
-    (he : ∀ (X : C) (V : GKModule.{u} Pk)
+    (he : ∀ (X : C) (V : Representations.{u} Pk)
       [FiniteDimensional ℂ V.V] (f : V ⟶ (Res).obj (F'.obj X)),
       compactHom_adjointAction hfull j hj ha hP hder hB f ≫ e.hom.app X =
         compactHom_adjointAction hfull j hj ha hP hder hB (f ≫ e.hom.app X)) :
@@ -97,7 +97,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- On a compact multiplicity space, transposing Lie evaluation is
 postcomposition by the restricted transpose of the ambient Lie action. -/
 theorem compactHomAdjointAction_transpose
-    (Z : GKModule.{u} P) (f : T ⟶ (Res).obj Z) :
+    (Z : Representations.{u} P) (f : T ⟶ (Res).obj Z) :
     (tensorRightHomIso hB T (U)).hom.app ((Res).obj Z)
       (compactHom_adjointAction hfull j hj ha hP hder hB f) =
     f ≫ (Res).map ((μ).app Z) ≫ (e).hom.app Z := by
@@ -128,7 +128,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- A compact comparison with the transported transpose of the ambient action
 also transports the untransposed action on every compact multiplicity space. -/
 theorem compactHomAdjointAction_transport
-    (Z : GKModule.{u} P) (W V : GKModule.{u} Pk)
+    (Z : Representations.{u} P) (W V : Representations.{u} Pk)
     (a : (Res).obj Z ⟶ W)
     (p : (tensorRight (finiteDualModule hB (U)) hB).obj W ≅ V) (d : W ⟶ V)
     (h : (Res).map ((μ).app Z) ≫ (e).hom.app Z ≫
@@ -157,4 +157,4 @@ theorem compactHomAdjointAction_transport
 
 end Transposition
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

@@ -14,7 +14,7 @@ universe a v
 
 variable {A : Type a} {B 𝔤 𝔥 : Type*} [CommRing A] [Bialgebra ℂ A] [CommRing B] [Bialgebra ℂ B]
   [LieRing 𝔤] [LieAlgebra ℂ 𝔤] [LieRing 𝔥] [LieAlgebra ℂ 𝔥]
-  {P : PairCoordinates A 𝔤} {Q : PairCoordinates B 𝔥} (Z : GKModule.{max a v} Q)
+  {P : GKCoordinates A 𝔤} [R : P.Presentation] {Q : GKCoordinates B 𝔥} [Q.Presentation] (Z : Representations.{max a v} Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   {H : Type (max a v)} [AddCommGroup H] [Module ℂ H]
   (σ : 𝔤 →ₗ⁅ℂ⁆ Module.End ℂ H) (e : H →ₗ[ℂ] Z.V) (r : A →ₗ[ℂ] B)
@@ -44,16 +44,24 @@ private theorem core_evaluate (t : T) (ht : t ∈ core Z hP σ e r) :
 
 /-- The rational Lie-stable subspace of the cofree comodule on which the
 compact differential agrees and evaluation is equivariant. -/
-def module : GKModule.{max a v} P :=
-  GKModule.ofStableSubcomodule (P := P) d (core Z hP σ e r)
+def module : Representations.{max a v} P :=
+  Representations.ofStableSubcomodule (P := P) d (core Z hP σ e r)
     (fun x _ ht ↦ action_mem_stableCore d (equations Z hP σ e r) x ht)
     (core_differential Z hP σ e r) (CofreeLieAction.covariance P.adjoint hP σ)
+
+private theorem module_coaction :
+    (module Z hP σ e r).coaction = (core Z hP σ e r).instComodule :=
+  R.action_injective (Representations.action_coaction (module Z hP σ e r))
 
 private abbrev inclusion :
     letI := (module Z hP σ e r).coaction
     Hom ℂ A (module Z hP σ e r).V T :=
   letI := (module Z hP σ e r).coaction
-  (core Z hP σ e r).subtype
+  ⟨(core Z hP σ e r).subtype.toLinearMap, by
+    change _ ∘ₗ (module Z hP σ e r).coact = _
+    unfold Representations.coact
+    rw [module_coaction]
+    exact (core Z hP σ e r).subtype.map_coact⟩
 
 /-- Evaluation after applying the coalgebra counit. -/
 abbrev counit : (module Z hP σ e r).V →ₗ[ℂ] Z.V :=
@@ -75,14 +83,14 @@ theorem cofreeInclusion_action (x : 𝔤) (y : (module Z hP σ e r).V) :
 /-- An intertwiner into the rational adjoint is recovered in the
 containing cofree comodule by applying its evaluated coefficient to
 the source coaction. -/
-theorem cofreeInclusion_intertwiner (Y : GKModule.{max a v} P)
+theorem cofreeInclusion_intertwiner (Y : Representations.{max a v} P)
     (F : Y.V →ₗ[ℂ] (module Z hP σ e r).V) (hF : Y.Intertwines (module Z hP σ e r) F)
     (v : Y.V) :
     cofreeInclusion Z hP σ e r (F v) =
       (cofreeCounit.comp ((cofreeInclusion Z hP σ e r).comp F)).rTensor A (Y.coact v) := by
   letI := Y.coaction
   letI := (module Z hP σ e r).coaction
-  let G := (inclusion Z hP σ e r).comp (GKModule.toComoduleHom hF)
+  let G := (inclusion Z hP σ e r).comp (Representations.toComoduleHom hF)
   have h := G.map_coact_apply v
   change G.toLinearMap.rTensor A (Y.coact v) = (cofree (B := A) (H := H)).coact (G v) at h
   change G v = (cofreeCounit.comp G.toLinearMap).rTensor A (Y.coact v)
@@ -108,7 +116,7 @@ theorem counit_cofreeTensor (x : (module Z hP σ e r).V) :
 variable (j : 𝔥 →ₗ⁅ℂ⁆ 𝔤)
 
 theorem counit_intertwines (he : ∀ x w, e (σ (j x) w) = Z.action x (e w)) :
-    GKModule.IntertwinesRestriction j r (module Z hP σ e r) Z (counit Z hP σ e r) := by
+    Representations.IntertwinesRestriction j r (module Z hP σ e r) Z (counit Z hP σ e r) := by
   let _ := (module Z hP σ e r).coaction
   let i := inclusion Z hP σ e r
   constructor
@@ -125,8 +133,8 @@ theorem counit_intertwines (he : ∀ x w, e (σ (j x) w) = Z.action x (e w)) :
     exact core_evaluate Z hP σ e r (i w) w.property
 
 private theorem lift_range
-    (Y : GKModule.{max a v} P) {f : Y.V →ₗ[ℂ] Z.V}
-    (hf : GKModule.IntertwinesRestriction j r Y Z f)
+    (Y : Representations.{max a v} P) {f : Y.V →ₗ[ℂ] Z.V}
+    (hf : Representations.IntertwinesRestriction j r Y Z f)
     (G : letI := Y.coaction; Hom ℂ A Y.V T)
     (hl : letI := Y.coaction; ∀ x y, G (Y.action x y) = d x (G y))
     (hc : letI := Y.coaction; (evaluation Z e).comp G.toLinearMap = f) :
@@ -159,8 +167,8 @@ set_option maxHeartbeats 1050000 in
 /-- A right adjunction for the underlying Lie actions gives a right adjunction
 for rational joint modules. -/
 theorem existsUnique_lift
-    (Y : GKModule.{max a v} P) (f : Y.V →ₗ[ℂ] Z.V)
-    (hf : GKModule.IntertwinesRestriction j r Y Z f)
+    (Y : Representations.{max a v} P) (f : Y.V →ₗ[ℂ] Z.V)
+    (hf : Representations.IntertwinesRestriction j r Y Z f)
     (hLie : ∃! L : Y.V →ₗ[ℂ] H, (∀ x y, L (Y.action x y) = σ x (L y)) ∧ e.comp L = f) :
     ∃! F : Y.V →ₗ[ℂ] (module Z hP σ e r).V,
       Y.Intertwines (module Z hP σ e r) F ∧ (counit Z hP σ e r).comp F = f := by
@@ -179,14 +187,17 @@ theorem existsUnique_lift
     exact LinearMap.congr_fun he y
   let J := G.codRestrict (core Z hP σ e r) fun y ↦
     lift_range Z hP σ e r j Y hf G hl hc (Hom.mem_range.mpr ⟨y, rfl⟩)
-  refine ⟨J.toLinearMap, ⟨⟨?_, J.map_coact.symm⟩, ?_⟩, ?_⟩
+  refine ⟨J.toLinearMap, ⟨⟨?_, ?_⟩, ?_⟩, ?_⟩
   · intro x y
     apply Subtype.ext
     change G (Y.action x y) = d x (G y)
     exact hl x y
+  · unfold Representations.coact
+    rw [module_coaction]
+    exact J.map_coact.symm
   · exact hc
   · intro F hF
-    let G' := i.comp (GKModule.toComoduleHom hF.1)
+    let G' := i.comp (Representations.toComoduleHom hF.1)
     let L' := cofreeCounit.comp G'.toLinearMap
     have h' : L' = L := by
       apply hu L'

@@ -7,7 +7,7 @@ set_option quotPrecheck false
 
 open CategoryTheory Langlands.RealCoveringGroups TauCeti.Comodule
 open TauCeti.UniversalEnvelopingAlgebra
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.RationalInduction
@@ -17,7 +17,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (p k : LieSubalgebra ℂ g) {Q : PairCoordinates B g} (Pp : PairCoordinates B p) (M : PairCoordinates B k)
+  (p k : LieSubalgebra ℂ g) {Q : GKCoordinates B g} [Q.Presentation] (Pp : GKCoordinates B p) [Pp.Presentation] (M : GKCoordinates B k) [M.Presentation]
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hPp : EnvelopingCoaction.PreservesBracket Pp.adjoint)
   (hpa : (p.incl.toLinearMap.rTensor B).comp Pp.adjoint.coact = Q.adjoint.coact.comp p.incl.toLinearMap)
@@ -26,7 +26,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
   (hki : k.incl.comp M.inclusion = Q.inclusion)
   (hQd : ∀ t x, LinearMap.tensorComponent (tangentFunctional B t) (Q.adjoint.coact x) =
     ⁅Q.inclusion t, x⁆)
-  (hB : AlgebraicPointsSeparate B) (T : GKModule.{u} M)
+  (hB : AlgebraicPointsSeparate B) (T : Representations.{u} M)
 
 local notation "X" => (lieInductionFunctor k Q M hQ hka hki hQd).obj T
 local notation "Y" => compactLieInducedModule k T.action
@@ -76,6 +76,9 @@ theorem atPoint_preserves_inducedFiltration
       rw [atPoint_natural q C.subtype.toLinearMap C.subtype.map_coact z]
       exact (atPoint q C.instComodule z).property
     have hv : atPoint q (X).coaction (gen v) = gen (atPoint q T.coaction v) := by
+      have hc : (X).coaction = pairCoaction k Q M T hQ hka :=
+        pairModule_coaction k Q M T hQ hka hki hQd
+      rw [hc]
       exact atPoint_natural q gen
         (generator_rational k T.action Q.adjoint hQ M.adjoint T.coaction hka
           (inducing_covariance k M T)) v
@@ -106,9 +109,12 @@ private theorem atPoint_preserves_parabolicInducedFiltration
 
 /-- The saturated filtration is preserved both by the relative parabolic
 Lie action and by the original fine compact coaction. -/
-def parabolicInducedStableSubmodule (n : ℕ) : GKModule.StableSubmodule (Xₚ) := by
+def parabolicInducedStableSubmodule (n : ℕ) : Representations.StableSubmodule (Xₚ) := by
   let S := subcomoduleOfAlgebraicPoints hB (Xₚ).coaction (F n)
-    (fun q ↦ atPoint_preserves_parabolicInducedFiltration p k Pp M hQ hPp hpa hka hki hQd hB T q n)
+    (by
+      have hc : (Xₚ).coaction = (X).coaction := inflate_coaction p.incl hpi hpa X
+      rw [hc]
+      exact fun q ↦ atPoint_preserves_parabolicInducedFiltration p k Pp M hQ hPp hpa hka hki hQd hB T q n)
   refine ⟨S, fun z x hx ↦ ?_⟩
   change UniversalEnvelopingAlgebra.ι ℂ (p.incl z) • (show Y from x) ∈ F n
   rw [← TauCeti.UniversalEnvelopingAlgebra.map_ι ℂ p.incl z]

@@ -1,3 +1,4 @@
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SelectedDetectingDimension
 import ClassicalFPP.SelectedDeformationNegativity
 import ClassicalFPP.RationalFirstLevel
@@ -7,6 +8,8 @@ noncomputable section
 open Representation
 
 namespace ClassicalFPP.SectionThree
+
+universe w
 
 /-- A central parameter displacement vanishes on the derived Levi algebra. -/
 theorem central_twist_restriction_constant
@@ -87,25 +90,25 @@ theorem indefiniteOn_of_scaled_witnesses
 comparison is supplied on the two indicated isotypic spaces; Theorem 2.3
 itself is neither proved nor changed here. -/
 theorem first_level_indefinite_of_bottom_layer_witnesses
-    {A₀ g₀ V J : Type*} [CommRing A₀] [HopfAlgebra ℝ A₀]
+    {A₀ g₀ : Type w} {J : Type*} [CommRing A₀] [HopfAlgebra ℝ A₀]
     [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
-    [LieAlgebra.IsSemisimple ℝ g₀] [AddCommGroup V] [Module ℂ V]
-    [AddCommGroup J] [Module ℂ J] {P : CartanPair A₀ g₀}
-    (X : HarishChandraAction P V) (D : CompactWeightData P) (H : X.InvariantHermitianForm)
-    (μ τ : CompactType A₀) (hμ : D.IsLowest X.compactAction μ) (hτ : D.IsNeighbor μ τ)
-    (b : J →ₗ⋆[ℂ] J →ₗ[ℂ] ℂ) (U T : Submodule ℂ J) (f : J →ₗ[ℂ] V)
-    (hu : ∀ v ∈ U, f v ∈ μ.isotypic X.compactAction)
-    (ht : ∀ v ∈ T, f v ∈ τ.isotypic X.compactAction)
+    [LieAlgebra.IsSemisimple ℝ g₀] 
+    [AddCommGroup J] [Module ℂ J] {P : CartanPair A₀ g₀} [ρX : P.pairCoordinates.Presentation]
+    (X : Langlands.HarishChandra.HC.{w} ρX.pair) (D : CompactWeightData P) (H : ABPTV.InvariantHermitianForm (P := P) ρX X)
+    (μ τ : CompactType A₀) (hμ : D.IsLowest (ABPTV.inCoordinates (P := P.pairCoordinates) ρX X).coaction μ) (hτ : D.IsNeighbor μ τ)
+    (b : J →ₗ⋆[ℂ] J →ₗ[ℂ] ℂ) (U T : Submodule ℂ J) (f : J →ₗ[ℂ] X.obj.V)
+    (hu : ∀ v ∈ U, f v ∈ μ.isotypic (ABPTV.inCoordinates (P := P.pairCoordinates) ρX X).coaction)
+    (ht : ∀ v ∈ T, f v ∈ τ.isotypic (ABPTV.inCoordinates (P := P.pairCoordinates) ρX X).coaction)
     (c : ℝ) (hc : c ≠ 0)
     (hformU : ∀ v ∈ U, (H.toForm (f v) (f v)).re = c * (b v v).re)
     (hformT : ∀ v ∈ T, (H.toForm (f v) (f v)).re = c * (b v v).re)
     (hpositive : ∃ v ∈ U, 0 < (b v v).re)
     (hnegative : ∃ v ∈ T, (b v v).re < 0) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel ρX D X) := by
   obtain ⟨u, hu', hp⟩ := hpositive
   obtain ⟨v, hv', hn⟩ := hnegative
-  have humem := X.isotypic_le_firstNoncompactLevel D hμ (Or.inl rfl) (hu u hu')
-  have hvmem := X.isotypic_le_firstNoncompactLevel D hμ (Or.inr hτ) (ht v hv')
+  have humem := ABPTV.isotypic_le_firstLevel ρX X D hμ (Or.inl rfl) (hu u hu')
+  have hvmem := ABPTV.isotypic_le_firstLevel ρX X D hμ (Or.inr hτ) (ht v hv')
   rcases lt_or_gt_of_ne hc with hc | hc
   · refine ⟨f v, hvmem, f u, humem, ?_, ?_⟩
     · rw [hformT v hv']

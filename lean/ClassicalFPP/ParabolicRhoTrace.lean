@@ -125,4 +125,3 @@ theorem leviRhoUCharacter_restrict (X : Q.C.h) :
   rfl
 
 end ClassicalFPP.ProperThetaStableParabolic
-

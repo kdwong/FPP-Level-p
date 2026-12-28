@@ -115,6 +115,8 @@ private theorem oppositeRadicalRoot_to_radicalRoot (α : Neg) :
   ext H
   rfl
 
+variable [P.pairCoordinates.Presentation] [Q.ambientPair.Presentation]
+
 set_option maxHeartbeats 1400000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The compact Cartan weights of a bounded opposite-nilradical PBW

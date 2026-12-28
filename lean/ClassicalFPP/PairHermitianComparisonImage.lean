@@ -10,14 +10,14 @@ open CategoryTheory Opposite Langlands.RealCoveringGroups ClassicalFPP.RationalC
 open WithConv
 open scoped TensorProduct ComplexConjugate
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 section DualPairing
 
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} {W X T : GKModule.{u} P} (γ : PairConjugation P)
+  {P : GKCoordinates A g} [P.Presentation] {W X T : Representations.{u} P} (γ : PairConjugation P)
   (hA : AlgebraicPointsSeparate A) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "D" => restrictedHermitianDualFunctor γ hA hP
@@ -88,20 +88,91 @@ theorem exists_hermitianForm_on_image_of_generators
   obtain ⟨b, hb, _⟩ := H.exists_descendedForm q (intertwinerToImage_surjective a) hvanish
   exact ⟨b, fun v w h ↦ (hb v w).trans (hH v w h)⟩
 
+/-- A projective simple type absent from a module is absent from its
+Hermitian dual when the type is isomorphic to its own Hermitian dual. -/
+private theorem vanishing_on_hermitian_dual [Projective T]
+    (hT : T.IsIrreducible) (e : T ≅ restrictedHermitianDual T γ hA hP)
+    (h : ∀ j : T ⟶ W, j = 0) (u : T ⟶ restrictedHermitianDual W γ hA hP) :
+    u = 0 := by
+  have hz (v : W ⟶ T) : v = 0 := by
+    by_contra hv
+    letI : Epi v := epi_of_surjective v (surjective_of_nonzero_of_irreducible v hT hv)
+    obtain ⟨s, hs⟩ := Projective.factors (𝟙 T) v
+    have hid : (𝟙 T) = 0 := by rw [← hs, h s, Limits.zero_comp]
+    letI : Nontrivial T.V := hT.1
+    obtain ⟨t, ht⟩ := exists_ne (0 : T.V)
+    exact ht (LinearMap.congr_fun (congrArg linearMap hid) t)
+  have hv (v : W ⟶ restrictedHermitianDual T γ hA hP) : v = 0 := by
+    apply (cancel_mono e.inv).mp
+    rw [hz (v ≫ e.inv), Limits.zero_comp]
+  apply (restrictedHermitianTransposeEquiv (X := T) (Y := W) γ hA hP).injective
+  exact (hv _).trans (hv _).symm
+
 end DualPairing
 
-end ClassicalFPP.GKModule
+section Restriction
+
+set_option maxHeartbeats 1500000
+
+variable {B g k : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
+  [LieRing k] [LieAlgebra ℂ k] {P : GKCoordinates B g} [P.Presentation] {K : GKCoordinates B k} [K.Presentation]
+  (γ : PairConjugation P) (i : k →ₗ⁅ℂ⁆ g) (hi : Function.Injective i)
+  (ht : i.comp K.inclusion = P.inclusion)
+  (ha : (i.toLinearMap.rTensor B).comp K.adjoint.coact = P.adjoint.coact.comp i.toLinearMap)
+  (c : k ≃ₛₗ[starRingEnd ℂ] k) (hc : ∀ x, i (c x) = γ.lie (i x))
+  (hB : AlgebraicPointsSeparate B)
+  (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (hK : EnvelopingCoaction.PreservesBracket K.adjoint)
+
+local notation "Res" => restrictLieFunctor i ht ha
+local notation "γK" => PairConjugation.restrictLie γ i hi ht ha c hc
+local notation "HP" => restrictedHermitianDualFunctor γ hB hP
+
+/-- The restricted pairing agrees on every vector with the original one. -/
+private theorem restrictPairing_apply (W : Representations.{u} P)
+    (f : W ⟶ (HP).obj (op W)) (v x : W.V) :
+    let e := restrictedHermitianDual_restrictLieNatIso γ i hi ht ha c hc hB hP hK
+    restrictedHermitianEvaluation ((Res).obj W) (γK) hB hK
+      (linearMap ((Res).map f ≫ e.hom.app (op W)) v) x =
+      restrictedHermitianEvaluation W γ hB hP (linearMap f v) x := by
+  let e := restrictedHermitianDual_restrictLieNatIso γ i hi ht ha c hc hB hP hK
+  have he := LinearMap.congr_fun
+    (linearMap_comp (P := K) ((Res).map f) (e.hom.app (op W))) v
+  exact (congrArg (fun y ↦ restrictedHermitianEvaluation ((Res).obj W) (γK) hB hK y x) he).trans
+    (restrictedHermitianDual_restrictLieNatIso_evaluation γ i hi ht ha c hc hB hP hK
+      W (linearMap f v) x)
+
+include hK in
+private theorem restrictPairing_zero
+    {W X : Representations.{u} P} (hred : IsLinearlyReductive.{u} B)
+    (a : W ⟶ X) (f : W ⟶ (HP).obj (op W))
+    (T : Representations.{u} K) [FiniteDimensional ℂ T.V]
+    (j : T ⟶ (Res).obj W) (b : T.InvariantHermitianForm (γK)) (hb : b.toForm.Nondegenerate)
+    (hs : letI := T.coaction; ∀ N : TauCeti.Subcomodule ℂ B T.V, N = ⊥ ∨ N = ⊤)
+    (hm : letI := T.coaction; letI := ((Res).obj W).coaction; letI := ((Res).obj X).coaction
+      Function.Injective (postcompose (U := T.V) (toComoduleHom (morphism_intertwines ((Res).map a)))))
+    (x : W.V) (hx : linearMap a x = 0) (t : T.V) :
+    restrictedHermitianEvaluation W γ hB hP (linearMap f (linearMap j t)) x = 0 := by
+  let e := restrictedHermitianDual_restrictLieNatIso γ i hi ht ha c hc hB hP hK
+  have he := restrictPairing_apply γ i hi ht ha c hc hB hP hK W f (linearMap j t) x
+  exact he.symm.trans (dualPairing_eq_zero_on_kernel_of_injective_multiplicity
+    (P := K) (W := (Res).obj W) (X := (Res).obj X) (T := T) (γK) hB hK hred
+    ((Res).map f ≫ e.hom.app (op W)) ((Res).map a) j b hb hs hm x hx t)
+
+end Restriction
+
+end ClassicalFPP.Representations
 
 namespace ClassicalFPP.CartanPair
 
-open ClassicalFPP.GKModule
+open ClassicalFPP.Representations
 
 universe u
 
 variable {A₀ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  (P : CartanPair A₀ g₀) (hreal : P.AdjointDefinedOverReal)
+  (P : CartanPair A₀ g₀) [P.pairCoordinates.Presentation] (hreal : P.AdjointDefinedOverReal)
   (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
 
 local notation "A" => ℂ ⊗[ℝ] A₀
@@ -113,12 +184,12 @@ local notation "D" => restrictedHermitianDualFunctor γ hA P.preservesBracket
 
 /-- The comparison is generated by compact vectors whose simple
 types have injective multiplicity maps. -/
-def ComparisonGeneratedByCompactTypes {W X : GKModule.{u} P.pairCoordinates}
+def ComparisonGeneratedByCompactTypes {W X : Representations.{u} P.pairCoordinates}
     (a : W ⟶ X) : Prop :=
   ∃ S : Set W.V, (Submodule.span ℂ
       (Set.range fun d : UniversalEnvelopingAlgebra ℂ (ℂ ⊗[ℝ] g₀) × S ↦
         UniversalEnvelopingAlgebra.lift ℂ W.action d.1 d.2) = ⊤) ∧
-    ∀ v ∈ S, ∃ (T : GKModule.{u} (P.compactLiePair hA)) (_ : FiniteDimensional ℂ T.V)
+    ∀ v ∈ S, ∃ (T : Representations.{u} (P.compactLiePair hA)) (_ : FiniteDimensional ℂ T.V)
       (j : T ⟶ (R).obj W) (b : T.InvariantHermitianForm γK) (t : T.V),
       linearMap j t = v ∧ b.toForm.Nondegenerate ∧
       (letI := T.coaction; ∀ N : TauCeti.Subcomodule ℂ A T.V, N = ⊥ ∨ N = ⊤) ∧
@@ -128,8 +199,8 @@ def ComparisonGeneratedByCompactTypes {W X : GKModule.{u} P.pairCoordinates}
 /-- A single simple compact type with an injective multiplicity map
 suffices when it generates the source. -/
 theorem comparisonGeneratedByCompactTypes_of_generator
-    {W X : GKModule.{u} P.pairCoordinates} (a : W ⟶ X)
-    (T : GKModule.{u} (P.compactLiePair hA)) [FiniteDimensional ℂ T.V]
+    {W X : Representations.{u} P.pairCoordinates} (a : W ⟶ X)
+    (T : Representations.{u} (P.compactLiePair hA)) [FiniteDimensional ℂ T.V]
     (j : T ⟶ (R).obj W) (b : T.InvariantHermitianForm γK) (hb : b.toForm.Nondegenerate)
     (hs : letI := T.coaction; ∀ N : TauCeti.Subcomodule ℂ A T.V, N = ⊥ ∨ N = ⊤)
     (ha : letI := T.coaction; letI := ((R).obj W).coaction; letI := ((R).obj X).coaction
@@ -147,13 +218,29 @@ theorem comparisonGeneratedByCompactTypes_of_generator
   · rintro _ ⟨v, rfl⟩
     exact ⟨T, inferInstance, j, b, v, rfl, hb, hs, ha⟩
 
+set_option maxHeartbeats 1250000 in
+private theorem compactGenerator_pairing_zero
+    {W X : Representations.{u} P.pairCoordinates}
+    (hred : IsLinearlyReductive.{u} A) (a : W ⟶ X) (f : W ⟶ (D).obj (op W))
+    (T : Representations.{u} (P.compactLiePair hA)) [FiniteDimensional ℂ T.V]
+    (j : T ⟶ (R).obj W) (b : T.InvariantHermitianForm γK) (hb : b.toForm.Nondegenerate)
+    (hs : letI := T.coaction; ∀ N : TauCeti.Subcomodule ℂ A T.V, N = ⊥ ∨ N = ⊤)
+    (ha : letI := T.coaction; letI := ((R).obj W).coaction; letI := ((R).obj X).coaction
+      Function.Injective (postcompose (U := T.V) (toComoduleHom (morphism_intertwines ((R).map a)))))
+    (x : W.V) (hx : linearMap a x = 0) (t : T.V) :
+    restrictedHermitianEvaluation W γ hA P.preservesBracket (linearMap f (linearMap j t)) x = 0 := by
+  exact restrictPairing_zero (P := P.pairCoordinates) (K := P.compactLiePair hA)
+    γ P.k.incl Subtype.val_injective (P.compactLiePair_inclusion hA)
+    (P.compactLiePair_adjoint hA) P.compactLieConjugation (fun _ ↦ rfl)
+    hA P.preservesBracket (P.compactLiePair_preservesBracket hA) hred a f T j b hb hs ha x hx t
+
 set_option maxHeartbeats 950000 in
 /-- An invariant pairing induces a single Hermitian form on a quotient
 generated by compact types whose multiplicities survive injectively.
 The quotient form agrees with the given pairing on each pair of vectors
 on which the pairing is Hermitian. -/
 theorem exists_hermitianForm_on_quotient_of_compactGenerators
-    {W X : GKModule.{u} P.pairCoordinates}
+    {W X : Representations.{u} P.pairCoordinates}
     (hred : IsLinearlyReductive.{u} A) (q : W ⟶ X)
     (hq : Function.Surjective (linearMap q)) (f : W ⟶ (D).obj (op W))
     (hgen : P.ComparisonGeneratedByCompactTypes hreal hA q) :
@@ -169,18 +256,9 @@ theorem exists_hermitianForm_on_quotient_of_compactGenerators
     intro v hv x hx
     obtain ⟨T, hfin, j, b, t, rfl, hb, hs, ha⟩ := hS v hv
     letI := hfin
-    let hK := P.compactLiePair_preservesBracket hA
-    let e := restrictedHermitianDual_restrictLieNatIso γ P.k.incl Subtype.val_injective
-      (P.compactLiePair_inclusion hA) (P.compactLiePair_adjoint hA) P.compactLieConjugation
-      (fun _ ↦ rfl) hA P.preservesBracket hK
-    let fG := G.toDualMorphism hA P.preservesBracket
-    let fK := (R).map fG ≫ e.hom.app (op W)
-    have hz := dualPairing_eq_zero_on_kernel_of_injective_multiplicity γK hA hK hred
-      fK ((R).map q) j b hb hs ha x hx t
     exact (G.toDualMorphism_evaluation hA P.preservesBracket x (linearMap j t)).symm.trans
-      ((restrictedHermitianDual_restrictLieNatIso_evaluation γ P.k.incl Subtype.val_injective
-        (P.compactLiePair_inclusion hA) (P.compactLiePair_adjoint hA) P.compactLieConjugation
-        (fun _ ↦ rfl) hA P.preservesBracket hK W (linearMap fG (linearMap j t)) x).symm.trans hz)
+      (P.compactGenerator_pairing_zero hreal hA hred q (G.toDualMorphism hA P.preservesBracket)
+        T j b hb hs ha x hx t)
   have hvanish := G.vanishes_on_kernel_of_enveloping_generation q S hspan horth
   obtain ⟨H, hH, _⟩ := G.exists_descendedForm q hq hvanish
   exact ⟨H, fun v w h ↦ (hH v w).trans (hG v w h)⟩
@@ -190,7 +268,7 @@ set_option maxHeartbeats 950000 in
 injectively on multiplicities, symmetrizing the comparison pairing gives
 a single invariant form on the image. -/
 theorem exists_hermitianForm_on_image_of_compactGenerators
-    {W X : GKModule.{u} P.pairCoordinates}
+    {W X : Representations.{u} P.pairCoordinates}
     (hred : IsLinearlyReductive.{u} A) (a : W ⟶ X) (f : W ⟶ (D).obj (op W))
     (hker : ∀ x : W.V, linearMap a x = 0 → linearMap f x = 0)
     (hgen : P.ComparisonGeneratedByCompactTypes hreal hA a) :
@@ -205,16 +283,7 @@ theorem exists_hermitianForm_on_image_of_compactGenerators
   intro v hv x hx
   obtain ⟨T, hfin, j, b, t, rfl, hb, hs, ha⟩ := hS v hv
   letI := hfin
-  let hK := P.compactLiePair_preservesBracket hA
-  let e := restrictedHermitianDual_restrictLieNatIso γ P.k.incl Subtype.val_injective
-    (P.compactLiePair_inclusion hA) (P.compactLiePair_adjoint hA) P.compactLieConjugation
-    (fun _ ↦ rfl) hA P.preservesBracket hK
-  let fK := (R).map f ≫ e.hom.app (op W)
-  have hz := dualPairing_eq_zero_on_kernel_of_injective_multiplicity γK hA hK hred
-    fK ((R).map a) j b hb hs ha x hx t
-  exact (restrictedHermitianDual_restrictLieNatIso_evaluation γ P.k.incl Subtype.val_injective
-    (P.compactLiePair_inclusion hA) (P.compactLiePair_adjoint hA) P.compactLieConjugation
-    (fun _ ↦ rfl) hA P.preservesBracket hK W (linearMap f (linearMap j t)) x).symm.trans hz
+  exact P.compactGenerator_pairing_zero hreal hA hred a f T j b hb hs ha x hx t
 
 set_option maxHeartbeats 950000 in
 /-- Suppose a compact type occurs in every nonzero submodule of the
@@ -222,18 +291,18 @@ target of a comparison, and an irreducible submodule contains its full
 multiplicity. If the target is the restricted Hermitian dual of the
 source, the image of every nonzero comparison is that irreducible module. -/
 theorem exists_comparisonImageIso_of_compactType_detection
-    {W V X : GKModule.{u} P.pairCoordinates}
+    {W V X : Representations.{u} P.pairCoordinates}
     (f : W ⟶ V) (hf : f ≠ 0) (e : (D).obj (op W) ≅ V)
     (i : X ⟶ V) (hi : Function.Injective (linearMap i)) (hX : X.IsIrreducible)
     (hred : IsLinearlyReductive.{u} A)
     (l : WithConv (A →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l 1 = 1)
-    (T : GKModule.{u} (P.compactLiePair hA)) [FiniteDimensional ℂ T.V] (hT : T.IsIrreducible)
+    (T : Representations.{u} (P.compactLiePair hA)) [FiniteDimensional ℂ T.V] (hT : T.IsIrreducible)
     (b : T.InvariantHermitianForm γK) (hb : b.toForm.Nondegenerate)
     (hfull : Function.Surjective (fun j : T ⟶ (R).obj X ↦ j ≫ (R).map i))
-    (hdetect : ∀ (Y : GKModule.{u} P.pairCoordinates) (j : Y ⟶ V),
+    (hdetect : ∀ (Y : Representations.{u} P.pairCoordinates) (j : Y ⟶ V),
       Function.Injective (linearMap j) → j ≠ 0 → ∃ k : T ⟶ (R).obj Y, k ≠ 0) :
     Nonempty (intertwinerImage f ≅ X) := by
-  let C := (linearImage i).quotientGKModule
+  let C := (linearImage i).quotientGK
   let p : V ⟶ C := cokernelProjection i
   letI : Projective T := projective_of_full_compact (P.compactLiePair_full hA) hred T
   letI : Epi ((R).map p) := epi_of_surjective _ (cokernelProjection_surjective i)
@@ -291,36 +360,7 @@ theorem exists_comparisonImageIso_of_compactType_detection
       have hk₀ : k' = 0 := (cancel_mono (d.hom.app (op C))).mp (by simpa [u] using hu₀)
       exact hk (by rw [← hk', hk₀, Limits.zero_comp])
     let bT := T.finiteInvariantHermitianDualIso γK hA hK b hb
-    let v := restrictedHermitianTranspose γK hA hK u
-    have hv : v ≠ 0 := by
-      intro hv₀
-      apply hu
-      apply hom_ext
-      apply LinearMap.ext
-      intro x
-      apply restrictedHermitianEvaluation_injective ((R).obj C) γK hA hK
-      apply LinearMap.ext
-      intro y
-      have hh := restrictedHermitianTranspose_evaluation γK hA hK u y x
-      change restrictedHermitianEvaluation T γK hA hK (linearMap v y) x = _ at hh
-      have hz : linearMap v y = 0 := by simp only [hv₀, linearMap_zero, LinearMap.zero_apply]
-      let evT := restrictedHermitianEvaluation T γK hA hK
-      have hzero : evT (linearMap v y) = 0 := (congrArg evT hz).trans evT.map_zero
-      have h : star (restrictedHermitianEvaluation ((R).obj C) γK hA hK (linearMap u x) y) = 0 :=
-        hh.symm.trans (LinearMap.congr_fun hzero x)
-      have hx : restrictedHermitianEvaluation ((R).obj C) γK hA hK (linearMap u x) y = 0 := by
-        simpa only [star_star, star_zero] using congrArg (star : ℂ → ℂ) h
-      exact hx.trans (LinearMap.congr_fun
-        ((restrictedHermitianEvaluation ((R).obj C) γK hA hK).map_zero) y).symm
-    have hv' : v ≫ bT.inv ≠ 0 := by
-      intro hh
-      exact hv ((cancel_mono bT.inv).mp (by simpa using hh))
-    letI : Epi (v ≫ bT.inv) := epi_of_surjective _ (surjective_of_nonzero_of_irreducible _ hT hv')
-    obtain ⟨s, hs⟩ := Projective.factors (𝟙 T) (v ≫ bT.inv)
-    have hId : (𝟙 T) = 0 := by rw [← hs, hnone s, Limits.zero_comp]
-    letI : Nontrivial T.V := hT.1
-    obtain ⟨t, ht⟩ := exists_ne (0 : T.V)
-    exact ht (LinearMap.congr_fun (congrArg linearMap hId) t)
+    exact hu (vanishing_on_hermitian_dual γK hA hK hT bT hnone u)
   have hr : (linearMap f).range ≤ (linearMap i).range := by
     rw [← ker_cokernelProjection i, LinearMap.range_le_ker_iff]
     exact congrArg linearMap hzero
@@ -340,16 +380,16 @@ theorem exists_comparisonImageIso_of_compactType_detection
 ambient module if the distinguishing compact type detects all nonzero
 submodules and its multiplicity survives the selected quotient. -/
 theorem injective_selectedQuotient_of_compactType_detection
-    {V S X : GKModule.{u} P.pairCoordinates} (i : S ⟶ V) (hi : Function.Injective (linearMap i))
-    (q : S ⟶ X) (T : GKModule.{u} (P.compactLiePair hA))
+    {V S X : Representations.{u} P.pairCoordinates} (i : S ⟶ V) (hi : Function.Injective (linearMap i))
+    (q : S ⟶ X) (T : Representations.{u} (P.compactLiePair hA))
     (hq : Function.Injective (fun j : T ⟶ (R).obj S ↦ j ≫ (R).map q))
-    (hdetect : ∀ (Y : GKModule.{u} P.pairCoordinates) (j : Y ⟶ V),
+    (hdetect : ∀ (Y : Representations.{u} P.pairCoordinates) (j : Y ⟶ V),
       Function.Injective (linearMap j) → j ≠ 0 → ∃ k : T ⟶ (R).obj Y, k ≠ 0) :
     Function.Injective (linearMap q) := by
   apply LinearMap.ker_eq_bot.mp
   apply bot_unique
   intro x hx
-  let K := (linearKernel q).asGKModule
+  let K := (linearKernel q).asGK
   let k : K ⟶ S := kernelInclusion q
   by_contra hx₀
   simp only [Submodule.mem_bot] at hx₀

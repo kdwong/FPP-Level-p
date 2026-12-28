@@ -62,7 +62,7 @@ universe u
 
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {F : UnitarySignatureContext P p q}
   (C : UnitaryMatrixCoordinates F)
 
 /-- The matrix of compact coordinate functions. -/
@@ -90,7 +90,7 @@ def splitCompactIdeal (d : UnitaryBlockDatum p q)
 /-- Compatibility of a Lie inclusion with the two algebraic pairs. -/
 def PairLieInclusion {B h l : Type u} [CommRing B] [Bialgebra ℂ B]
     [LieRing h] [LieAlgebra ℂ h] [LieRing l] [LieAlgebra ℂ l]
-    (Q : PairCoordinates B h) (R : PairCoordinates B l) (j : h →ₗ⁅ℂ⁆ l) : Prop :=
+    (Q : GKCoordinates B h) (R : GKCoordinates B l) (j : h →ₗ⁅ℂ⁆ l) : Prop :=
   j.comp Q.inclusion = R.inclusion ∧
     (TensorProduct.map j.toLinearMap LinearMap.id).comp Q.adjoint.coact =
       R.adjoint.coact.comp j.toLinearMap
@@ -98,7 +98,7 @@ def PairLieInclusion {B h l : Type u} [CommRing B] [Bialgebra ℂ B]
 /-- Compatibility with restriction of the compact algebraic group. -/
 def PairCompactRestriction {B D h : Type u} [CommRing B] [Bialgebra ℂ B]
     [CommRing D] [Bialgebra ℂ D] [LieRing h] [LieAlgebra ℂ h]
-    (Q : PairCoordinates B h) (R : PairCoordinates D h) (r : B →ₐc[ℂ] D) : Prop :=
+    (Q : GKCoordinates B h) (R : GKCoordinates D h) (r : B →ₐc[ℂ] D) : Prop :=
   (∃ j : AlgebraicGroupLieAlgebra ℂ D →ₗ⁅ℂ⁆ AlgebraicGroupLieAlgebra ℂ B,
     (∀ Z, tangentFunctional B (j Z) = (tangentFunctional D Z).comp r.toCoalgHom.toLinearMap) ∧
       Q.inclusion.comp j = R.inclusion) ∧
@@ -144,11 +144,16 @@ structure BlockInductionCoordinates (d : UnitaryBlockDatum p q)
   cartanRestriction_kernel :
     RingHom.ker (cartanRestriction.comp restriction).toAlgHom.toRingHom =
       C.splitCompactIdeal d splitBasis
-  ambientPair : PairCoordinates B g
-  parabolicPair : PairCoordinates B parabolic
-  leviPair : PairCoordinates B levi
-  splitLeviPair : PairCoordinates D levi
-  borelPair : PairCoordinates D borel
+  ambientPair : GKCoordinates B g
+  parabolicPair : GKCoordinates B parabolic
+  leviPair : GKCoordinates B levi
+  splitLeviPair : GKCoordinates D levi
+  borelPair : GKCoordinates D borel
+  [ambientPairPresentation : ambientPair.Presentation]
+  [parabolicPairPresentation : parabolicPair.Presentation]
+  [leviPairPresentation : leviPair.Presentation]
+  [splitLeviPairPresentation : splitLeviPair.Presentation]
+  [borelPairPresentation : borelPair.Presentation]
   ambient_restriction : PairCompactRestriction P ambientPair restriction
   parabolic_inclusion : PairLieInclusion parabolicPair ambientPair parabolic.incl
   levi_inclusion : PairLieInclusion leviPair ambientPair levi.incl
@@ -162,6 +167,11 @@ structure BlockInductionCoordinates (d : UnitaryBlockDatum p q)
   radical_bracket : ∀ X Y, (radicalAction X Y : g) = ⁅(X : g), (Y : g)⁆
 
 attribute [instance] BlockInductionCoordinates.radical_finite
+  BlockInductionCoordinates.ambientPairPresentation
+  BlockInductionCoordinates.parabolicPairPresentation
+  BlockInductionCoordinates.leviPairPresentation
+  BlockInductionCoordinates.splitLeviPairPresentation
+  BlockInductionCoordinates.borelPairPresentation
 
 namespace BlockInductionCoordinates
 
@@ -171,7 +181,7 @@ variable {C} {d : UnitaryBlockDatum p q} {B D : Type u}
 
 /-- The compact inducing character is determined on the paired diagonal
 coordinates; it is independent of the split exponents. -/
-def HasInducingCharacter (W : GKModule.{u} Q.borelPair) : Prop :=
+def HasInducingCharacter (W : Representations.{u} Q.borelPair) : Prop :=
   Module.finrank ℂ W.V = 1 ∧
     (∀ X v, W.action X v =
       (∑ i, ((d.leviContent (Q.order i).1 + d.splitExponent (Q.order i) +
@@ -191,11 +201,11 @@ def HasInducingCharacter (W : GKModule.{u} Q.borelPair) : Prop :=
 
 /-- The block-Levi principal series is defined by the coinduction and
 compact restriction adjunctions on the actual algebraic pairs. -/
-def IsPrincipalSeries (Z : GKModule.{u} Q.leviPair) : Prop :=
-  ∃ (W : GKModule.{u} Q.borelPair) (M : GKModule.{u} Q.splitLeviPair)
+def IsPrincipalSeries (Z : Representations.{u} Q.leviPair) : Prop :=
+  ∃ (W : Representations.{u} Q.borelPair) (M : Representations.{u} Q.splitLeviPair)
     (e : Z.V →ₗ[ℂ] M.V), Q.HasInducingCharacter W ∧
-      GKModule.IsCoinduced (LieSubalgebra.inclusion Q.borel_le) W M ∧
-      GKModule.IsZuckerman Q.cartanRestriction.toCoalgHom.toLinearMap M Z e
+      Representations.IsCoinduced (LieSubalgebra.inclusion Q.borel_le) W M ∧
+      Representations.IsZuckerman Q.cartanRestriction.toCoalgHom.toLinearMap M Z e
 
 /-- The determinant character of the parabolic nilradical. -/
 def determinantCharacter : B :=
@@ -203,8 +213,8 @@ def determinantCharacter : B :=
   Matrix.det (TauCeti.Comodule.coefficientMatrix (C := B) (Module.finBasis ℂ Q.radical))
 
 /-- Inflation followed by the nilradical determinant twist. -/
-def IsNormalizedInflation (Z : GKModule.{u} Q.leviPair)
-    (W : GKModule.{u} Q.parabolicPair) : Prop :=
+def IsNormalizedInflation (Z : Representations.{u} Q.leviPair)
+    (W : Representations.{u} Q.parabolicPair) : Prop :=
   ∃ e : Z.V ≃ₗ[ℂ] W.V,
     (∀ X v, W.action X (e v) =
       e (Z.action (Q.projection X) v + LinearMap.trace ℂ Q.radical (Q.radicalAction X) • v)) ∧
@@ -213,17 +223,17 @@ def IsNormalizedInflation (Z : GKModule.{u} Q.leviPair)
         ((LinearMap.mul ℂ B).flip Q.determinantCharacter)).comp Z.coact
 
 /-- The actual middle-degree normalized cohomological induction. -/
-def IsCohomologicallyInduced (Z : GKModule.{u} Q.leviPair)
-    (Y : GKModule.{u} P) : Prop :=
-  ∃ (W : GKModule.{u} Q.parabolicPair) (M : GKModule.{u} Q.ambientPair),
-    Q.IsNormalizedInflation Z W ∧ GKModule.IsCoinduced Q.parabolic.incl W M ∧
-      GKModule.IsDerivedZuckerman Q.restriction.toCoalgHom.toLinearMap d.inductionDegree M Y
+def IsCohomologicallyInduced (Z : Representations.{u} Q.leviPair)
+    (Y : Representations.{u} P) : Prop :=
+  ∃ (W : Representations.{u} Q.parabolicPair) (M : Representations.{u} Q.ambientPair),
+    Q.IsNormalizedInflation Z W ∧ Representations.IsCoinduced Q.parabolic.incl W M ∧
+      Representations.IsDerivedZuckerman Q.restriction.toCoalgHom.toLinearMap d.inductionDegree M Y
 
 /-- The designated representation is a subquotient of the prescribed
 induction. Its lowest compact type is imposed separately, as in
 Wong, Definition 4.7. No signature conclusion occurs in this definition. -/
-def Selects (X : GKModule.{u} P) : Prop :=
-  ∃ (Z : GKModule.{u} Q.leviPair) (Y N : GKModule.{u} P)
+def Selects (X : Representations.{u} P) : Prop :=
+  ∃ (Z : Representations.{u} Q.leviPair) (Y N : Representations.{u} P)
     (i : N.V →ₗ[ℂ] Y.V) (q : N.V →ₗ[ℂ] X.V),
     Q.IsPrincipalSeries Z ∧ Q.IsCohomologicallyInduced Z Y ∧
       N.Intertwines Y i ∧ N.Intertwines X q ∧

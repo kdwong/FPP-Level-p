@@ -17,7 +17,7 @@ universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -25,7 +25,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
   (hder : letI := P.adjoint
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
-  (Y : GKModule.{u} P)
+  (Y : Representations.{u} P)
 
 set_option maxHeartbeats 1000000 in
 set_option backward.isDefEq.respectTransparency false in
@@ -53,6 +53,7 @@ theorem mem_relativePairCochains_of_horizontal_invariant {n : ℕ} (f : Cochain 
     intro p w
     have he : F.comp (atPoint p (relativeExteriorGKModule H P Q hP hi hB hinc hder n).coaction) =
         (atPoint p Y.coaction).comp F := by
+      rw [relativeExterior_coaction]
       apply exteriorPower.linearMap_ext
       apply AlternatingMap.ext
       intro v
@@ -97,13 +98,14 @@ theorem relativePairCochain_invariant {n : ℕ}
       (F.toLinearMap (exteriorPower.ιMulti ℂ n (fun k ↦ H.toSubmodule.mkQ (v k)))) =
     F.toLinearMap (exteriorPower.ιMulti ℂ n
       (fun k ↦ H.toSubmodule.mkQ (atPoint p.ofConv P.adjoint (v k))))
-  have he := atPoint_natural p.ofConv F.toLinearMap F.map_coact
-    (exteriorPower.ιMulti ℂ n (fun k ↦ H.toSubmodule.mkQ (v k)))
-  change atPoint p.ofConv Y.coaction
-      (F.toLinearMap (exteriorPower.ιMulti ℂ n (fun k ↦ H.toSubmodule.mkQ (v k)))) =
-    F.toLinearMap (atPoint p.ofConv
-      (exteriorPowerComodule (quotientAdjointComodule H P Q hi hB) n)
-      (exteriorPower.ιMulti ℂ n (fun k ↦ H.toSubmodule.mkQ (v k)))) at he
+  let x := exteriorPower.ιMulti ℂ n (fun k ↦ H.toSubmodule.mkQ (v k))
+  have he : atPoint p.ofConv Y.coaction (F.toLinearMap x) =
+      F.toLinearMap (atPoint p.ofConv
+        (exteriorPowerComodule (quotientAdjointComodule H P Q hi hB) n) x) :=
+    (atPoint_natural p.ofConv F.toLinearMap F.map_coact x).trans
+      (congrArg (fun c : TauCeti.Comodule ℂ B (⋀[ℂ]^n (g ⧸ H.toSubmodule)) ↦
+        F.toLinearMap (atPoint p.ofConv c x)) (relativeExterior_coaction H P Q hP hi hB hinc hder n))
+  unfold x at he
   simp only [exteriorPower_atPoint, exteriorPower.map_apply_ιMulti, Function.comp_def,
     atPoint_quotientAdjoint H P Q hi hB] at he
   exact he
@@ -154,10 +156,18 @@ def quotientInvariantCochainEquiv (n : ℕ) :
         E.toLinearMap.rTensor B (f ⊗ₜ[ℂ] (1 : B))
       rw [ht, hf, LinearMap.rTensor_tmul]
       rfl
-  let F : (pointRepresentation c).invariants ≃ₗ[ℂ] Hom ℂ B (⋀[ℂ]^n (g ⧸ H.toSubmodule)) Y.V :=
-    { toFun := fun f ↦ ⟨E f.val, (hcol f.val).mp f.property⟩
-      invFun := fun φ ↦ ⟨E.symm φ.toLinearMap, (hcol _).mpr (by
-        rw [LinearEquiv.apply_symm_apply]
+  let Z := relativeExteriorGKModule H P Q hP hi hB hinc hder n
+  let _ := Z.coaction
+  have hZ (f : Cochain (g ⧸ H.toSubmodule) Y.V n) :
+      f ∈ (pointRepresentation c).invariants ↔
+        ((E f).rTensor B).comp Z.coaction.coact = Y.coaction.coact.comp (E f) := by
+    unfold Z
+    rw [relativeExterior_coaction]
+    exact hcol f
+  let F : (pointRepresentation c).invariants ≃ₗ[ℂ] Hom ℂ B Z.V Y.V :=
+    { toFun := fun f ↦ ⟨E f.val, (hZ f.val).mp f.property⟩
+      invFun := fun φ ↦ ⟨E.symm φ.toLinearMap, (hZ _).mpr (by
+        erw [E.apply_symm_apply φ.toLinearMap]
         exact φ.map_coact)⟩
       left_inv := fun f ↦ Subtype.ext (E.symm_apply_apply f.val)
       right_inv := fun φ ↦ Hom.ext fun x ↦ LinearMap.congr_fun (E.apply_symm_apply φ.toLinearMap) x

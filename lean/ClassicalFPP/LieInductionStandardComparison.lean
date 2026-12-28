@@ -10,7 +10,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct
 
 namespace ClassicalFPP.RationalInduction
@@ -19,7 +19,7 @@ universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hinc : H.incl.comp Q.inclusion = P.inclusion)
@@ -30,18 +30,18 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
   (hQder : letI := Q.adjoint
     ∀ (d : AlgebraicGroupLieAlgebra ℂ B) (x : H),
       coactComponent (tangentFunctional B d) x = ⁅Q.inclusion d, x⁆)
-  (M : LieSubalgebra ℂ H) (L : PairCoordinates B M)
+  (M : LieSubalgebra ℂ H) (L : GKCoordinates B M) [L.Presentation]
   (hM : (M.incl.toLinearMap.rTensor B).comp L.adjoint.coact = Q.adjoint.coact.comp M.incl.toLinearMap)
   (hMinc : M.incl.comp L.inclusion = Q.inclusion)
   (hL : Function.Surjective L.inclusion)
-  (N : LieSubalgebra ℂ g) (L' : PairCoordinates B N)
+  (N : LieSubalgebra ℂ g) (L' : GKCoordinates B N) [L'.Presentation]
   (hN : (N.incl.toLinearMap.rTensor B).comp L'.adjoint.coact = P.adjoint.coact.comp N.incl.toLinearMap)
   (hNinc : N.incl.comp L'.inclusion = P.inclusion)
   (hL' : Function.Surjective L'.inclusion)
   (hMN : M.toSubmodule ≤ N.toSubmodule.comap H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  (Z : GKModule.{u} Q)
+  (Z : Representations.{u} Q)
 
 local notation "Ind" => lieInductionFunctor H P Q hP hi hinc hder
 local notation "adj" => lieInductionAdjunction H P Q hP hi hinc hder
@@ -116,7 +116,7 @@ theorem lieInductionStandardComparison_generator (n : ℕ)
           M L hM hMinc hQder N L' hN hNinc hder hB H.incl hinc hi hMN n) k ⊗ₜ[ℂ] v)
           (inductionUnit_apply H P Q hP hi hinc hder Z z))
 
-variable [EnoughProjectives (GKModule.{u} Q)] [EnoughProjectives (GKModule.{u} P)]
+variable [EnoughProjectives (Representations.{u} Q)] [EnoughProjectives (Representations.{u} P)]
 
 local notation "C₀" => coinvariantFunctor Q
 local notation "C₁" => coinvariantFunctor P

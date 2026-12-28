@@ -15,12 +15,12 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
-open GKModule
+open Representations
 
 local notation "N" => Q.normalizedParabolic
-private abbrev leviModules := GKModule.{u} Q.leviPair
+private abbrev leviModules := Representations.{u} Q.leviPair
 private abbrev coinducedObject (Z : Q.leviModules) := Q.normalizedCoinduced.{u, u, u} Z
 local notation "C" => coinducedObject Q
 local notation "Levi" => leviModules Q
@@ -36,13 +36,13 @@ theorem normalizedCoinductionCounit_intertwines (Z : Levi) :
   (RationalCoinduction.evaluation_isCounit.{u, u, u} Q.q (N Z) Q.ambient_preservesBracket).1
 
 /-- The Lie adjunction determines a unique morphism with a prescribed counit. -/
-theorem normalizedCoinduction_lift (Z : Levi) (Y : GKModule.{u} Q.ambientPair)
+theorem normalizedCoinduction_lift (Z : Levi) (Y : Representations.{u} Q.ambientPair)
     (f : Y.V →ₗ[ℂ] (N Z).V) (hf : IntertwinesRestriction Q.q.incl LinearMap.id Y (N Z) f) :
     ∃! F : Y.V →ₗ[ℂ] (C Z).V, Y.Intertwines (C Z) F ∧ (ε Z).comp F = f :=
   (RationalCoinduction.evaluation_isCounit.{u, u, u} Q.q (N Z) Q.ambient_preservesBracket).2 Y f hf
 
 /-- Normalization is determinant twist, inflation, and rational Lie coinduction. -/
-def normalizedCoinductionFunctor : Levi ⥤ GKModule.{u} Q.ambientPair :=
+def normalizedCoinductionFunctor : Levi ⥤ Representations.{u} Q.ambientPair :=
   Q.determinantFunctor ⋙ Q.parabolicInflationFunctor ⋙ Q.lieCoinductionFunctor
 
 instance normalizedCoinductionFunctor_additive : (Q.normalizedCoinductionFunctor).Additive := by
@@ -61,14 +61,16 @@ theorem normalizedCoinductionFunctor_counit {Z W : Levi} (f : Z ⟶ W) :
   RationalCoinduction.lieCoinduction_map_counit Q.q Q.ambientPair Q.parabolicPair
     Q.ambient_preservesBracket Q.parabolic_adjoint Q.parabolic_inclusion (Q.normalizedParabolicMap f)
 
-theorem normalizedCoinduction_hom_ext {Z : Levi} {Y : GKModule.{u} Q.ambientPair}
+theorem normalizedCoinduction_hom_ext {Z : Levi} {Y : Representations.{u} Q.ambientPair}
     {f g : Y ⟶ C Z} (hfg : (ε Z).comp (linearMap f) = (ε Z).comp (linearMap g)) :
     f = g :=
   RationalCoinduction.hom_ext_of_evaluation Q.q Q.ambientPair Q.parabolicPair
     Q.ambient_preservesBracket Q.parabolic_adjoint Q.parabolic_inclusion (Z := N Z) hfg
 
+variable [P.pairCoordinates.Presentation]
+
 /-- The normalized right cohomological induction functor in degree $n$. -/
-def rightCohomologicalInductionFunctor (n : ℕ) : Levi ⥤ GKModule.{u} P.pairCoordinates :=
+def rightCohomologicalInductionFunctor (n : ℕ) : Levi ⥤ Representations.{u} P.pairCoordinates :=
   Q.normalizedCoinductionFunctor ⋙ zuckermanDerived P.preservesBracket Q.ambient_preservesBracket
     Q.restriction.toCoalgHom.toLinearMap n
 

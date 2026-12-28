@@ -8,7 +8,7 @@ noncomputable section
 set_option maxHeartbeats 800000
 
 open LieAlgebra LieModule CategoryTheory Langlands.RealCoveringGroups TauCeti.Comodule
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.SectionFour
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.SectionFour
 open scoped TensorProduct
 
 namespace ClassicalFPP.BottomLayerCartan
@@ -20,13 +20,13 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "ρ" => Q.restriction.toCoalgHom
-variable (hdeg : Q.degree = 0) (Z : GKModule.{u} Q.leviPair)
+variable (hdeg : Q.degree = 0) (Z : Representations.{u} Q.leviPair)
 
 local notation "L" => Q.normalizedLevi Z
 local notation "iL" => LieSubalgebra.inclusion

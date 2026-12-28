@@ -21,12 +21,12 @@ variable {A₀ B₁ B₂ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B₁] [HopfAlgebra ℂ B₁]
   [CommRing B₂] [HopfAlgebra ℂ B₂]
-  {P : CartanPair A₀ g₀}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
 local notation "g" => ℂ ⊗[ℝ] g₀
 
 /-- The actual compact Levi tangent image in the ambient Lie algebra
 is precisely the intersection of the Levi and ambient compact algebras. -/
-theorem parabolic_compactLevi_inclusion_range (Q : ProperThetaStableParabolic P B₂)
+theorem parabolic_compactLevi_inclusion_range (Q : ProperThetaStableParabolic P B₂) [Q.ambientPair.Presentation]
     (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) :
     LinearMap.range (Q.l.incl.toLinearMap.comp Q.leviPair.inclusion.toLinearMap) =
       Q.l.toSubmodule ⊓ P.k.toSubmodule := by
@@ -55,7 +55,7 @@ theorem parabolic_compactLevi_inclusion_range (Q : ProperThetaStableParabolic P 
         (congrArg Subtype.val hD))
 
 namespace NestedNormalizedParabolicData
-variable {Q₁ : ProperThetaStableParabolic P B₁} {Q₂ : ProperThetaStableParabolic P B₂}
+variable {Q₁ : ProperThetaStableParabolic P B₁} [Q₁.ambientPair.Presentation] {Q₂ : ProperThetaStableParabolic P B₂} [Q₂.ambientPair.Presentation]
   (N : NestedNormalizedParabolicData Q₁ Q₂)
 
 /-- The relative degree defined from the actual radical embedding and

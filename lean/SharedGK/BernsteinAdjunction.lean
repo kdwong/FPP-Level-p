@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.Compact
 
 /-! The right adjoint of Bernstein induction is completed restriction. -/

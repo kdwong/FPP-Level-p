@@ -1,24 +1,27 @@
+import ClassicalFPP.NonzeroAlongCoaction
+import ClassicalFPP.HomAlongCoaction
+import SharedGK.Subpairs
 import ClassicalFPP.RelativeCompactFiniteMultiplicity
 import ClassicalFPP.FullTangentRationalGKModule
 import ClassicalFPP.LieInductionCompactBaseChange
 import ClassicalFPP.LieSubpairCovariance
-import ClassicalFPP.SectionFourPairCoordinateTransport
+import ClassicalFPP.PairCoordinateTransport
 import ClassicalFPP.ExteriorGradingSpectrum
 
 noncomputable section
 
 open CategoryTheory LieAlgebra Langlands.RealCoveringGroups TauCeti.Comodule WithConv
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct BigOperators
 
-namespace ClassicalFPP.PairCoordinates
+namespace ClassicalFPP.GKCoordinates
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
 
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  (G : PairCoordinates A g) (hA : AlgebraicPointsSeparate A)
+  (G : GKCoordinates A g) (hA : AlgebraicPointsSeparate A)
   (hGc : ∀ (p : WithConv (A →ₐ[ℂ] ℂ)) (t : AlgebraicGroupLieAlgebra ℂ A),
     atPoint p.ofConv G.adjoint (G.inclusion t) = G.inclusion (conjugateTangent p t))
 
@@ -30,7 +33,7 @@ private def tangentImageSubcomodule :
     rintro p _ ⟨t, rfl⟩
     exact ⟨conjugateTangent (toConv p) t, (hGc (toConv p) t).symm⟩)
 
-def tangentImagePair : PairCoordinates A (tangentImage G) where
+def tangentImagePair : GKCoordinates A (tangentImage G) where
   inclusion := G.inclusion.rangeRestrict
   adjoint :=
     letI := G.adjoint
@@ -45,8 +48,12 @@ theorem tangentImagePair_adjoint :
   letI := G.adjoint
   (TauCeti.Subcomodule.subtype (tangentImageSubcomodule G hA hGc)).map_coact
 
+instance tangentImagePresentation [R : G.Presentation] :
+    (tangentImagePair G hA hGc).Presentation :=
+  R.subalgebra _ (tangentImagePair_inclusion G hA hGc) (tangentImagePair_adjoint G hA hGc)
+
 variable {B : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  {Q : PairCoordinates B g} [FiniteDimensional ℂ g]
+  {Q : GKCoordinates B g} [FiniteDimensional ℂ g]
 
 /-- The fine compact coordinate restriction retains the original tangent inclusion. -/
 theorem tangentImagePair_restrict_inclusion (r : CompactRestriction G Q) :
@@ -77,6 +84,13 @@ theorem tangentImagePair_restrict_adjoint (r : CompactRestriction G Q) :
   rw [← LinearMap.comp_assoc, LinearMap.rTensor_comp_lTensor,
     ← LinearMap.lTensor_comp_rTensor, LinearMap.comp_assoc, hi, ← LinearMap.comp_assoc]
 
+variable [G.Presentation] [R : Q.Presentation]
+
+def restrictedTangentPresentation (r : CompactRestriction G Q) :
+    (SectionFour.coordinateRestrictedPair (tangentImagePair G hA hGc) r.coordinate).Presentation :=
+  R.subalgebra _ (tangentImagePair_restrict_inclusion G hA hGc r)
+    (tangentImagePair_restrict_adjoint G hA hGc r)
+
 include hA hGc in
 /-- All finite compact multiplicities remain finite under derived compact change.
 The calculation restricts to the image of the larger compact tangent Lie algebra
@@ -93,7 +107,7 @@ theorem finite_zuckermanDerived_compactHom
     (hQc : ∀ (p : WithConv (B →ₐ[ℂ] ℂ)) (t : AlgebraicGroupLieAlgebra ℂ B),
       atPoint p.ofConv Q.adjoint (Q.inclusion t) = Q.inclusion (conjugateTangent p t))
     (hAred : IsLinearlyReductive.{u} A) (hBred : IsLinearlyReductive.{u} B)
-    (V : GKModule.{u} Q)
+    (V : Representations.{u} Q)
     (hV : ∀ (W : Type u) [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
       (d : TauCeti.Comodule ℂ B W), letI := d; letI := V.coaction
         Module.Finite ℂ (Hom ℂ B W V.V))
@@ -104,6 +118,7 @@ theorem finite_zuckermanDerived_compactHom
   let k := tangentImage G
   let K := tangentImagePair G hA hGc
   let M := SectionFour.coordinateRestrictedPair K r.coordinate
+  letI : M.Presentation := restrictedTangentPresentation G hA hGc r
   let s := SectionFour.coordinatePairRestriction K r.coordinate
   have hKi := tangentImagePair_inclusion G hA hGc
   have hKa := tangentImagePair_adjoint G hA hGc
@@ -113,13 +128,16 @@ theorem finite_zuckermanDerived_compactHom
   have hM := EnvelopingCoaction.preservesBracket_of_injective _ _ hQ k.incl (Subtype.val_injective : Function.Injective k.incl) hMa
   have hMd := subpair_adjoint_differential k.incl (Subtype.val_injective : Function.Injective k.incl) hMi hMa hQd
   have hMc := subpair_inclusion_conjugateTangent k.incl (Subtype.val_injective : Function.Injective k.incl) hMi hMa hQc
-  let ofCompact := K.fullTangentRationalModule (V := W)
-    ⟨fun a b h ↦ hGi (congrArg Subtype.val h), G.inclusion.surjective_rangeRestrict⟩ hA
-    (subpair_inclusion_conjugateTangent k.incl (Subtype.val_injective : Function.Injective k.incl) hKi hKa hGc)
-  let T := ofCompact d
+  have hfull : Function.Bijective K.inclusion :=
+    ⟨fun a b h ↦ hGi (congrArg Subtype.val h), G.inclusion.surjective_rangeRestrict⟩
+  have hconj := subpair_inclusion_conjugateTangent k.incl
+    (Subtype.val_injective : Function.Injective k.incl) hKi hKa hGc
+  let T := K.fullTangentRationalModule hfull hA hconj d
+  have hcT : T.coaction = d := K.fullTangentRationalModule_coaction hfull hA hconj d
   let H := tangentImage M
   let J := tangentImagePair M hB hMc
   let Y := (restrictLieFunctor k.incl hMi hMa).obj V
+  have hcY : Y.coaction = V.coaction := inflate_coaction k.incl hMi hMa V
   letI : FiniteDimensional ℂ T.V := inferInstanceAs (FiniteDimensional ℂ W)
   let e := (RationalInduction.zuckermanDerivedLieRestrictionIso k r s rfl hB
     hG hQ hKa hMa hKi hMi hGd hQd hK hM n).app V
@@ -129,12 +147,23 @@ theorem finite_zuckermanDerived_compactHom
     LieCochain.finite_zuckermanCompactHom_of_finiteCompactHom H J hM
       (tangentImagePair_adjoint M hB hMc) hB (tangentImagePair_inclusion M hB hMc) hMd
       M.inclusion.surjective_rangeRestrict s hK G.inclusion.surjective_rangeRestrict
-      hAred hBred T Y hV n
+      hAred hBred T Y (fun S _ _ _ c ↦ by
+        letI := c
+        letI := V.coaction
+        letI : Module.Finite ℂ (Hom ℂ B S V.V) := hV S c
+        exact Module.Finite.equiv
+          (homAlongCoaction (U := S) (V := V.V) (rfl : c = c) hcY.symm)) n
   let X := (zuckermanDerived hG hQ r.coordinate.toCoalgHom.toLinearMap n).obj V
   let X₀ := (restrictLieFunctor k.incl hKi hKa).obj X
+  have hcX : X₀.coaction = X.coaction := inflate_coaction k.incl hKi hKa X
   let eHom : (T ⟶ Y₀) ≃ₗ[ℂ] (T ⟶ X₀) := eT.symm.toLinearEquiv
   letI : Module.Finite ℂ (T ⟶ X₀) := Module.Finite.equiv eHom
-  exact Module.Finite.equiv (fullCompactHomEquiv G.inclusion.surjective_rangeRestrict T X₀)
+  letI := d
+  letI := X.coaction
+  let e₀ : (T ⟶ X₀) ≃ₗ[ℂ] Hom ℂ A W X.V :=
+    (fullCompactHomEquiv G.inclusion.surjective_rangeRestrict T X₀).trans
+      (homAlongCoaction (U := W) (V := X.V) hcT hcX)
+  exact Module.Finite.equiv e₀
 
 /-- The fine tangent Lie algebra inside the outer compact tangent Lie algebra. -/
 abbrev restrictedTangentImage (r : CompactRestriction G Q) :
@@ -157,6 +186,7 @@ abbrev compactTangentExteriorCoaction
       (⋀[ℂ]^n (tangentImage G ⧸ (restrictedTangentImage G hA hGc r).toSubmodule)) :=
   let k := tangentImage G
   let M := SectionFour.coordinateRestrictedPair (tangentImagePair G hA hGc) r.coordinate
+  letI : M.Presentation := restrictedTangentPresentation G hA hGc r
   let hi := tangentImagePair_restrict_inclusion G hA hGc r
   let ha := tangentImagePair_restrict_adjoint G hA hGc r
   let hc := subpair_inclusion_conjugateTangent k.incl (Subtype.val_injective : Function.Injective k.incl) hi ha hQc
@@ -180,6 +210,7 @@ theorem compactTangentExteriorCoaction_lieAction
       LieCochain.exteriorAction (compactTangentQuotientGrading G hA hGc r t) n := by
   let k := tangentImage G
   let M := SectionFour.coordinateRestrictedPair (tangentImagePair G hA hGc) r.coordinate
+  letI : M.Presentation := restrictedTangentPresentation G hA hGc r
   have hi := tangentImagePair_restrict_inclusion G hA hGc r
   have ha := tangentImagePair_restrict_adjoint G hA hGc r
   have hc := subpair_inclusion_conjugateTangent k.incl (Subtype.val_injective : Function.Injective k.incl) hi ha hQc
@@ -188,7 +219,12 @@ theorem compactTangentExteriorCoaction_lieAction
   have hd := subpair_adjoint_differential k.incl (Subtype.val_injective : Function.Injective k.incl) hi ha hQd
   let W := LieCochain.relativeExteriorGKModule (tangentImage M) M J hM
     (tangentImagePair_adjoint M hB hc) hB (tangentImagePair_inclusion M hB hc) hd n
-  exact (W.differential t).symm
+  have hcW : W.coaction = compactTangentExteriorCoaction G hA hGc r hB hQc n :=
+    LieCochain.relativeExterior_coaction (tangentImage M) M J hM (tangentImagePair_adjoint M hB hc)
+      hB (tangentImagePair_inclusion M hB hc) hd n
+  have het := (W.differential t).symm
+  rw [hcW] at het
+  exact het
 
 /-- An occurring compact type gives one joint eigenvector of the coefficient.
 In every direction its weight is the sum of the compact weight and the
@@ -206,7 +242,7 @@ theorem exists_zuckermanDerived_compactJointEigenvector
     (hQc : ∀ (p : WithConv (B →ₐ[ℂ] ℂ)) (t : AlgebraicGroupLieAlgebra ℂ B),
       atPoint p.ofConv Q.adjoint (Q.inclusion t) = Q.inclusion (conjugateTangent p t))
     (hAred : IsLinearlyReductive.{u} A) (hBred : IsLinearlyReductive.{u} B)
-    (V : GKModule.{u} Q) (n : ℕ)
+    (V : Representations.{u} Q) (n : ℕ)
     (U : Type u) [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
     (d : TauCeti.Comodule ℂ A U)
     {I : Type*} (t : I → AlgebraicGroupLieAlgebra ℂ B)
@@ -234,6 +270,7 @@ theorem exists_zuckermanDerived_compactJointEigenvector
   let k := tangentImage G
   let K := tangentImagePair G hA hGc
   let M := SectionFour.coordinateRestrictedPair K r.coordinate
+  letI : M.Presentation := restrictedTangentPresentation G hA hGc r
   let s := SectionFour.coordinatePairRestriction K r.coordinate
   have hKi := tangentImagePair_inclusion G hA hGc
   have hKa := tangentImagePair_adjoint G hA hGc
@@ -243,21 +280,29 @@ theorem exists_zuckermanDerived_compactJointEigenvector
   have hM := EnvelopingCoaction.preservesBracket_of_injective _ _ hQ k.incl (Subtype.val_injective : Function.Injective k.incl) hMa
   have hMd := subpair_adjoint_differential k.incl (Subtype.val_injective : Function.Injective k.incl) hMi hMa hQd
   have hMc := subpair_inclusion_conjugateTangent k.incl (Subtype.val_injective : Function.Injective k.incl) hMi hMa hQc
-  let ofCompact := K.fullTangentRationalModule (V := U)
-    ⟨fun a b hab ↦ hGi (congrArg Subtype.val hab), G.inclusion.surjective_rangeRestrict⟩ hA
-    (subpair_inclusion_conjugateTangent k.incl (Subtype.val_injective : Function.Injective k.incl) hKi hKa hGc)
-  let T := ofCompact d
+  have hfull : Function.Bijective K.inclusion :=
+    ⟨fun a b h ↦ hGi (congrArg Subtype.val h), G.inclusion.surjective_rangeRestrict⟩
+  have hconj := subpair_inclusion_conjugateTangent k.incl
+    (Subtype.val_injective : Function.Injective k.incl) hKi hKa hGc
+  let T := K.fullTangentRationalModule hfull hA hconj d
+  have hcT : T.coaction = d := K.fullTangentRationalModule_coaction hfull hA hconj d
   letI : FiniteDimensional ℂ T.V := inferInstanceAs (FiniteDimensional ℂ U)
   let H := tangentImage M
   let J := tangentImagePair M hB hMc
   have hJi := tangentImagePair_inclusion M hB hMc
   have hJa := tangentImagePair_adjoint M hB hMc
   let Y := (restrictLieFunctor k.incl hMi hMa).obj V
+  have hcY : Y.coaction = V.coaction := inflate_coaction k.incl hMi hMa V
   let X := (zuckermanDerived hG hQ r.coordinate.toCoalgHom.toLinearMap n).obj V
   let X₀ := (restrictLieFunctor k.incl hKi hKa).obj X
+  have hcX : X₀.coaction = X.coaction := inflate_coaction k.incl hKi hKa X
   let e := (RationalInduction.zuckermanDerivedLieRestrictionIso k r s rfl hB
     hG hQ hKa hMa hKi hMi hGd hQd hK hM n).app V
-  let e₀ := fullCompactHomEquiv G.inclusion.surjective_rangeRestrict T X₀
+  letI := d
+  letI := X.coaction
+  let e₀ : (T ⟶ X₀) ≃ₗ[ℂ] Hom ℂ A U X.V :=
+    (fullCompactHomEquiv G.inclusion.surjective_rangeRestrict T X₀).trans
+      (homAlongCoaction (U := U) (V := X.V) hcT hcX)
   let e₁ := ((linearCoyoneda ℂ _).obj (Opposite.op T)).mapIso e
   let a := e₁.hom (e₀.symm f)
   have ha : a ≠ 0 := fun h ↦ hf
@@ -271,23 +316,38 @@ theorem exists_zuckermanDerived_compactJointEigenvector
   letI : TauCeti.Comodule ℂ B E := compactTangentExteriorCoaction G hA hGc r hB hQc n
   letI : TauCeti.Comodule ℂ B U := corestrictRationalComodule r.coordinate.toCoalgHom d
   letI : TauCeti.Comodule ℂ B V.V := V.coaction
+  letI : AddCommGroup (E ⊗[ℂ] U) := inferInstance
+  letI : Module ℂ (E ⊗[ℂ] U) := inferInstance
   letI : TauCeti.Comodule ℂ B (E ⊗[ℂ] U) := tensor ℂ B E U
-  let q₀ : Hom ℂ B (E ⊗[ℂ] U) V.V := q
+  let B₀ := (restrictLieFunctor H.incl hJi hJa).obj ((restrictCompactFunctor s).obj T)
+  have hcB : B₀.coaction = corestrictRationalComodule r.coordinate.toCoalgHom d := by
+    refine (inflate_coaction H.incl hJi hJa (restrictCompact s T)).trans ?_
+    exact (restrictCompact_coaction s T).trans
+      (congrArg (fun c₀ : TauCeti.Comodule ℂ A U ↦
+        corestrictRationalComodule r.coordinate.toCoalgHom c₀) hcT)
+  have hcW : W.coaction = compactTangentExteriorCoaction G hA hGc r hB hQc n :=
+    LieCochain.relativeExterior_coaction H M J hM hJa hB hJi hMd n
+  have hcS : (Representations.tensorProduct W B₀ hB).coaction = tensor ℂ B E U := by
+    refine (tensorProduct_coaction W B₀ hB).trans ?_
+    rw [hcW, hcB] <;> rfl
+  let eQ := homAlongCoaction (U := E ⊗[ℂ] U) (V := V.V) hcS hcY
+  let q₀ : Hom ℂ B (E ⊗[ℂ] U) V.V := eQ q
+  have hq₀ : q₀ ≠ 0 := by
+    have hne := homAlongCoaction_ne_zero (U := E ⊗[ℂ] U) (V := V.V) hcS hcY q hq
+    exact hne
   let w₀ (a : I) (S : Set.powersetCard ι n) : ℂ := ∑ i ∈ S.val, w a i
   have he (a : I) (S : Set.powersetCard ι n) :
       RationalComodule.lieAction (B := B) E (t a) (b.exteriorPower n S) =
         w₀ a S • b.exteriorPower n S := by
-    exact ((LinearMap.congr_fun (W.differential (t a)) (b.exteriorPower n S)).symm).trans
+    exact (LinearMap.congr_fun
+      (compactTangentExteriorCoaction_lieAction G hA hGc r hB hQ hQd hQc n (t a))
+      (b.exteriorPower n S)).trans
       (LieCochain.exteriorAction_eigenbasis _ b (w a) (hw a) n S)
   obtain ⟨S, j, hv, heq⟩ := RationalComodule.exists_nonzero_jointEigen_tensor_image
-    (b.exteriorPower n) c t w₀ z he hz q₀ hq
+    (b.exteriorPower n) c t w₀ z he hz q₀ hq₀
   let v := q₀ (b.exteriorPower n S ⊗ₜ[ℂ] c j)
   refine ⟨q₀, S, j, hv, fun a ↦ ?_⟩
-  have h := (LinearMap.congr_fun (Y.differential (t a)) v).trans (heq a)
-  change V.action (k.incl (M.inclusion (t a))) v = _ at h
-  have hi : k.incl (M.inclusion (t a)) = Q.inclusion (t a) :=
-    DFunLike.congr_fun hMi (t a)
-  exact (congrArg (fun x ↦ V.action x v) hi.symm).trans h
+  exact (LinearMap.congr_fun (V.differential (t a)) v).trans (heq a)
 
 /-- A compact type occurring in cohomology determines a coefficient
 eigenvalue at a single tangent direction. -/
@@ -303,7 +363,7 @@ theorem exists_zuckermanDerived_compactEigenvector
     (hQc : ∀ (p : WithConv (B →ₐ[ℂ] ℂ)) (t : AlgebraicGroupLieAlgebra ℂ B),
       atPoint p.ofConv Q.adjoint (Q.inclusion t) = Q.inclusion (conjugateTangent p t))
     (hAred : IsLinearlyReductive.{u} A) (hBred : IsLinearlyReductive.{u} B)
-    (V : GKModule.{u} Q) (n : ℕ)
+    (V : Representations.{u} Q) (n : ℕ)
     (U : Type u) [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
     (d : TauCeti.Comodule ℂ A U)
     (t : AlgebraicGroupLieAlgebra ℂ B)
@@ -326,4 +386,4 @@ theorem exists_zuckermanDerived_compactEigenvector
     b (fun _ ↦ w) (fun _ ↦ hw) c (fun _ ↦ z) (fun _ ↦ hz) f hf
   exact ⟨S, j, _, hv, he ()⟩
 
-end ClassicalFPP.PairCoordinates
+end ClassicalFPP.GKCoordinates

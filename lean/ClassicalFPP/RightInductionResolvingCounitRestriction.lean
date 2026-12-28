@@ -23,7 +23,7 @@ set_option quotPrecheck false
 set_option linter.unusedSectionVars false
 
 open CategoryTheory CochainComplex.HomComplex LieAlgebra Langlands.RealCoveringGroups TauCeti.Comodule
-open ClassicalFPP.GKModule ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.LieCochain
 open scoped TensorProduct
 
 attribute [local instance 100] LieRing.ofAssociativeRing
@@ -35,12 +35,11 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P} (C : BottomLayerCartan D Q)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "hC" => C.ambientPoints
 local notation "hB" => C.leviPoints
-local notation "K" => P.compactLiePair hC
 local notation "M" => Q.compactLieAtLeviGroup hC
 local notation "H" => Q.compactLeviTangent hC
 local notation "L" => Q.compactLeviTangentPair hC hB
@@ -48,20 +47,17 @@ local notation "hP" => Q.compactLieAtLeviGroup_preservesBracket hC
 local notation "hinc" => Q.compactLeviTangentPair_inclusion hC hB
 local notation "hi" => Q.compactLeviTangentPair_adjoint hC hB
 local notation "hder" => Q.compactLieAtLeviGroup_adjoint_differential hC
-local notation "S" => Q.degree
 local notation "N" => P.k.comap Q.u.incl
 local notation "r" => Q.compactRadicalCompactIncl
 local notation "bN" => (LieAlgebra.ad ℂ N).toLinearMap
 local notation "bK" => (LieAlgebra.ad ℂ P.k).toLinearMap
-local notation "ResK" => restrictLieFunctor P.k.incl
-  (P.compactLiePair_inclusion hC) (P.compactLiePair_adjoint hC)
 local notation "ResM" => restrictLieFunctor P.k.incl
   (Q.compactLieAtLeviGroup_inclusion hC) (Q.compactLieAtLeviGroup_adjoint hC)
 local notation "Coind" => Q.lieCoinductionFunctor
 local notation:max "X" W:arg => (Coind).obj W
 local notation:max "Y" W:arg => (ResM).obj (X W)
 set_option hygiene false in
-local notation "PMod" => GKModule.{u} Q.parabolicPair
+local notation "PMod" => Representations.{u} Q.parabolicPair
 local notation:max "T₀" T:arg => restrictCompact (Q.compactLiePairRestriction hC) T
 local notation:max "G" T:arg => tensorRight (finiteDualModule hB (T₀ T)) hB
 local notation:max "GW" T:arg W:arg => (G T).obj (Y W)
@@ -74,9 +70,9 @@ local notation:max "ε" W:arg => RationalCoinduction.evaluation.{u, u, u} Q.q W 
 local notation "i" => LieSubalgebra.inclusion Q.radical_le_parabolic
 local notation:max "ρ" W:arg => ((W).action.comp ((i).comp (N).incl)).toLinearMap
 
-attribute [local instance] ClassicalFPP.GKModule.finiteDimensional_restrictCompact
+attribute [local instance] ClassicalFPP.Representations.finiteDimensional_restrictCompact
 
-variable (T : GKModule.{u} (P.compactLiePair C.ambientPoints)) [FiniteDimensional ℂ T.V]
+variable (T : Representations.{u} (P.compactLiePair C.ambientPoints)) [FiniteDimensional ℂ T.V]
 
 /-- Evaluate the tensor coefficient at a compact vector and the coinduced
 coefficient at the unit of the enveloping algebra. -/
@@ -121,7 +117,7 @@ theorem resolvingRelativeCounitOnCompactRadical_d (W : PMod) (v : T.V)
     (r).toLinearMap (e W v) (fun x y ↦ (r).map_lie x y)
     (C.resolvingCompactCoefficientEvaluation_action T W v hv) f.val
 
-private theorem resolvingTensorDualEval_map {Y₁ Y₂ : GKModule.{u} M} (a : Y₁ ⟶ Y₂)
+private theorem resolvingTensorDualEval_map {Y₁ Y₂ : Representations.{u} M} (a : Y₁ ⟶ Y₂)
     (z : ((G T).obj Y₁).V) (v : T.V) :
     tensorDualEval hB (T₀ T) Y₂ (linearMap ((G T).map a) z) v =
       linearMap a (tensorDualEval hB (T₀ T) Y₁ z v) := by
@@ -152,7 +148,7 @@ theorem resolvingRelativeCounitOnCompactRadical_map {W W' : PMod} (f : W ⟶ W')
 /-- For a normalized nilradical-trivial coefficient the resolving evaluation
 is the original normalized compact counit. -/
 theorem resolvingRelativeCounitOnCompactRadical_normalized
-    (Z : GKModule.{u} Q.leviPair) (v : T.V) (n : ℕ)
+    (Z : Representations.{u} Q.leviPair) (v : T.V) (n : ℕ)
     (f : Rel T (Q.normalizedParabolic Z) n) :
     E (Q.normalizedParabolic Z) v n f =
       C.normalizedRelativeCounitOnCompactRadical T Z v n f := rfl
@@ -199,7 +195,7 @@ theorem resolvingRelativeCounitOnCompactRadical_augmentation
 /-- Postcomposition with the compact resolving augmentation takes the
 relative representative to its termwise parabolic augmentation. -/
 theorem resolvingRelativeCounitOnCompactRadical_postaugment
-    (Z : GKModule.{u} Q.leviPair) {W : PMod}
+    (Z : Representations.{u} Q.leviPair) {W : PMod}
     (f : Q.normalizedParabolic Z ⟶ W) (v : T.V) (n : ℕ) (z : (J).complex.X n ⟶ Y (Q.normalizedParabolic Z)) :
     E W v n ((κ W).hom.f n (z ≫ (ResM).map ((Coind).map f))) =
       (linearMap f).compAlternatingMap
@@ -289,7 +285,7 @@ theorem resolvingRelativeHomToParabolicCochain_d
     d T W a ((κ W).hom.f a z) at hc
   refine Eq.trans ?_ (C.resolvingRelativeHomToParabolicCochain_eval T W v φ
     (a + 1) ((J).complex.d (a + 1) a ≫ z)).symm
-  erw [GKModule.Cochain.toCategorical_d]
+  erw [Representations.Cochain.toCategorical_d]
   have hdE := (Q.parabolicNilradicalEval_d hB W (a + R) (EJ W v φ a z)).trans
     (congrArg (differential (W.action.comp (i)).toLinearMap
       (LieAlgebra.ad ℂ Q.u).toLinearMap (a + R))

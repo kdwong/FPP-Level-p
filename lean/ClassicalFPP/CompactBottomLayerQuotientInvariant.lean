@@ -10,7 +10,7 @@ set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct ComplexConjugate
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -21,12 +21,12 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 /-- The ACTUAL nilradical quotient map intertwines the original rational action. -/
 theorem compactOppositeNilradicalCoinvariant_atPoint_mkQ
-    (Y : GKModule.{u} (Q.compactOppositeParabolicPair hC hB))
+    (Y : Representations.{u} (Q.compactOppositeParabolicPair hC hB))
     (p : B →ₐ[ℂ] ℂ) (v : Y.V) :
     atPoint p (Q.compactOppositeNilradicalCoinvariantCoaction hC hB Y)
         ((actionCoinvariantRelations (Y.action.toLinearMap.comp
@@ -34,15 +34,15 @@ theorem compactOppositeNilradicalCoinvariant_atPoint_mkQ
       (actionCoinvariantRelations (Y.action.toLinearMap.comp
         (LieHom.toLinearMap (LieSubalgebra.incl (Q.compactOppositeNilradical))))).mkQ
           (atPoint p Y.coaction v) := by
-  unfold compactOppositeNilradicalCoinvariantCoaction GKModule.subalgebraCoinvariantComodule
+  unfold compactOppositeNilradicalCoinvariantCoaction Representations.subalgebraCoinvariantComodule
   apply actionCoinvariant_atPoint_mkQ
 
-variable (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+variable (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
   (hreal : P.AdjointDefinedOverReal)
 
 local notation "OT" => Q.compactOppositeTypeCoefficient hC hB T
 local notation "RT" => actionCoinvariantRelations
-  (LinearMap.comp (LieHom.toLinearMap (GKModule.action (OT)))
+  (LinearMap.comp (LieHom.toLinearMap (Representations.action (OT)))
     (LieHom.toLinearMap (LieSubalgebra.incl (Q.compactOppositeNilradical))))
 local notation "QT" => Q.CompactOppositeNilradicalCoinvariants hC hB (OT)
 local notation "cQT" => Q.compactOppositeNilradicalCoinvariantCoaction hC hB (OT)
@@ -58,9 +58,10 @@ local instance quotientInvariantQuotientAddCommGroup : AddCommGroup (QT) :=
 private theorem compactReference_invariant (bT : T.InvariantHermitianForm (γK)) :
     ∀ (p : WithConv (B →ₐ[ℂ] ℂ)) (x y : T.V),
       bT.toForm (atPoint ((γ).coordinate.point p).ofConv (OT).coaction x)
-        (atPoint p.ofConv (OT).coaction y) = bT.toForm x y :=
-  InvariantHermitianForm.compactInvariant_restrictCompact (r) (γK) (γ)
-    (fun c ↦ Eq.symm (Q.compactLeviCoordinateConjugation_apply hreal c)) bT
+        (atPoint p.ofConv (OT).coaction y) = bT.toForm x y := by
+  rw [Q.compactOppositeTypeCoefficient_coaction hC hB T]
+  exact InvariantHermitianForm.compactInvariant_restrictCompact (r) (γK) (γ)
+      (fun c ↦ Eq.symm (Q.compactLeviCoordinateConjugation_apply hreal c)) bT
 
 /-- The section of the ACTUAL nilradical quotient fixed by the original
 positive compact reference form. -/

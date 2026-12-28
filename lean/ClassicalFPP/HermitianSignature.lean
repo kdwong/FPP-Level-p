@@ -1,4 +1,5 @@
-import ClassicalFPP.HarishChandra
+import SharedGK.Basic
+import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 import Mathlib.Algebra.DirectSum.Decomposition
 import Mathlib.Data.Complex.BigOperators
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
@@ -86,4 +87,3 @@ theorem positiveDefinite_of_signature_eq_dimension {ι : Type*} [DecidableEq ι]
     (fun i ↦ (d i).positive_of_signature_eq (hsig i))
 
 end ClassicalFPP
-

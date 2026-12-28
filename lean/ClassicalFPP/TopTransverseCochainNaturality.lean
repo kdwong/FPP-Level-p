@@ -72,8 +72,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  (Q : ProperThetaStableParabolic P B) (hB : AlgebraicPointsSeparate B)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation] (hB : AlgebraicPointsSeparate B)
 
 local notation "N" => P.k.comap Q.u.incl
 local notation "T" => ↥(Q.u) ⧸ (P.k.comap Q.u.incl).toSubmodule
@@ -81,13 +81,13 @@ local notation "R" => Q.noncompactRadicalDegree
 local notation "L" => (⋀[ℂ]^R T)
 /-- The alternating cochain of the full nilradical obtained by extension
 from the highest transverse filtration term. -/
-abbrev extendTransverseCochain (X : GKModule.{u} Q.ambientPair) (n : ℕ) :
+abbrev extendTransverseCochain (X : Representations.{u} Q.ambientPair) (n : ℕ) :
     Cochain N (L →ₗ[ℂ] X.V) n →ₗ[ℂ] Cochain Q.u X.V (n + R) :=
   (Q.nilradicalCochainEval hB X (n + R)).toLinearMap.comp
     (Q.topTransverseCochainExtension hB X n)
 
 set_option maxHeartbeats 1200000 in
-theorem extendTransverseCochain_postcompose {X Y : GKModule.{u} Q.ambientPair}
+theorem extendTransverseCochain_postcompose {X Y : Representations.{u} Q.ambientPair}
     (p : X.V →ₗ[ℂ] Y.V) (n : ℕ) (f : Cochain N (L →ₗ[ℂ] X.V) n) :
     p.compAlternatingMap (Q.extendTransverseCochain hB X n f) =
       Q.extendTransverseCochain hB Y n (mixedCochainPostcompose p n f) := by
@@ -133,7 +133,7 @@ omit hB in
 set_option maxHeartbeats 650000 in
 /-- A coefficient map commuting with the compact nilradical acts by a
 cochain map on the complex with the transverse determinant coefficient. -/
-theorem compactRadicalDifferential_postcompose {X Y : GKModule.{u} Q.ambientPair}
+theorem compactRadicalDifferential_postcompose {X Y : Representations.{u} Q.ambientPair}
     (p : X.V →ₗ[ℂ] Y.V) (hp : ∀ (x : N) v,
       p (X.action (Q.u.incl x) v) = Y.action (Q.u.incl x) (p v))
     (n : ℕ) (f : Cochain N (L →ₗ[ℂ] X.V) n) :

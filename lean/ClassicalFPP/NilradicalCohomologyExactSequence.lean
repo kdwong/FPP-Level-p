@@ -12,7 +12,7 @@ cohomology, induced by a short exact sequence of ambient coefficients. -/
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open ClassicalFPP.GKModule ClassicalFPP.LieCochain ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.LieCochain ClassicalFPP.RationalComodule
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -27,7 +27,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hB : AlgebraicPointsSeparate B)
 
 local notation "J" X => Q.nilradicalComplexAtLevi hB X
@@ -40,19 +40,19 @@ local notation "adU" => (LieAlgebra.ad ℂ Q.u).toLinearMap
 private local instance radExteriorFinite (n : ℕ) : FiniteDimensional ℂ (T n).V :=
   Module.Finite.of_basis ((Module.finBasis ℂ Q.u).exteriorPower n)
 
-private abbrev leviRestrictionFunctor : GKModule.{u} Q.ambientPair ⥤
-    GKModule.{u} Q.leviPair :=
+private abbrev leviRestrictionFunctor : Representations.{u} Q.ambientPair ⥤
+    Representations.{u} Q.leviPair :=
   restrictLieFunctor Q.l.incl Q.levi_inclusion Q.levi_adjoint
 
 private local instance leviRestrictionAdditive : Q.leviRestrictionFunctor.Additive where
   map_add {_ _} _ _ := hom_ext rfl
 
-private abbrev termFunctor (n : ℕ) : GKModule.{u} Q.ambientPair ⥤
-    GKModule.{u} Q.leviPair :=
+private abbrev termFunctor (n : ℕ) : Representations.{u} Q.ambientPair ⥤
+    Representations.{u} Q.leviPair :=
   Q.leviRestrictionFunctor ⋙ tensorRight (finiteDualModule hB (T n)) hB
 
 set_option backward.isDefEq.respectTransparency false in
-theorem nilradicalTerm_map_eval {X Y : GKModule.{u} Q.ambientPair}
+theorem nilradicalTerm_map_eval {X Y : Representations.{u} Q.ambientPair}
     (f : X ⟶ Y) (n : ℕ) (z : ((J X).term n).V) :
     E Y n (linearMap ((Q.termFunctor hB n).map f) z) =
       (linearMap f).compAlternatingMap (E X n z) := by
@@ -70,8 +70,8 @@ theorem nilradicalTerm_map_eval {X Y : GKModule.{u} Q.ambientPair}
 set_option backward.isDefEq.respectTransparency false in
 /-- Nilradical cochains with the Levi action are functorial in the
 ambient pair coefficient. -/
-def nilradicalComplexAtLeviFunctor : GKModule.{u} Q.ambientPair ⥤
-    CochainComplex (GKModule.{u} Q.leviPair) ℕ where
+def nilradicalComplexAtLeviFunctor : Representations.{u} Q.ambientPair ⥤
+    CochainComplex (Representations.{u} Q.leviPair) ℕ where
   obj X := (J X).toCategorical
   map {X Y} f :=
     { f := fun n ↦ (Q.termFunctor hB n).map f
@@ -128,7 +128,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- A short exact sequence of ambient coefficients yields a short exact
 sequence of the actual complexes of Levi joint modules. -/
 theorem nilradicalComplexAtLeviFunctor_shortExact
-    (S : ShortComplex (GKModule.{u} Q.ambientPair)) (hS : S.ShortExact) :
+    (S : ShortComplex (Representations.{u} Q.ambientPair)) (hS : S.ShortExact) :
     (S.map (F)).ShortExact := by
   haveI : Mono S.f := hS.mono_f
   haveI : Epi S.g := hS.epi_g
@@ -164,7 +164,8 @@ theorem nilradicalComplexAtLeviFunctor_shortExact
   intro v hv
   have h := cochainPostcompose_exact (N := Q.u) (linearMap S.f) (linearMap S.g) hi hex n
   have hv' : (linearMap S.g).compAlternatingMap (E S.X₂ n v) = 0 := by
-    rw [← hP, LinearMap.mem_ker.mp hv, map_zero]
+    have hpv : p v = 0 := LinearMap.mem_ker.mp hv
+    exact (hP v).symm.trans ((congrArg (E S.X₃ n) hpv).trans (map_zero _))
   obtain ⟨w, hw⟩ := (h (E S.X₂ n v)).mp hv'
   refine ⟨(E S.X₁ n).symm w, (E S.X₂ n).injective ?_⟩
   exact (hI _).trans
@@ -175,7 +176,7 @@ local notation "Res" => restrictCompactFunctor Q.compactPairRestriction
 local notation "C" => (Res) ⋙ (F)
 
 private theorem restrictCompact_shortExact
-    (S : ShortComplex (GKModule.{u} P.pairCoordinates)) (hS : S.ShortExact) :
+    (S : ShortComplex (Representations.{u} P.pairCoordinates)) (hS : S.ShortExact) :
     (S.map (Res)).ShortExact := by
   haveI : Mono S.f := hS.mono_f
   haveI : Epi S.g := hS.epi_g
@@ -185,11 +186,12 @@ private theorem restrictCompact_shortExact
 
 /-- Nilradical cochains preserve short exact sequences before compact restriction. -/
 theorem nilradicalComplexFunctor_shortExact
-    (S : ShortComplex (GKModule.{u} P.pairCoordinates)) (hS : S.ShortExact) :
+    (S : ShortComplex (Representations.{u} P.pairCoordinates)) (hS : S.ShortExact) :
     (S.map (C)).ShortExact :=
   Q.nilradicalComplexAtLeviFunctor_shortExact hB (S.map (Res))
     (Q.restrictCompact_shortExact S hS)
 
+set_option maxHeartbeats 670000 in
 /-- At every exterior degree, nilradical cochains before compact
 restriction preserve homology of complexes in the coefficient. -/
 theorem nilradicalComplexFunctor_eval_preservesHomology (n : ℕ) :
@@ -231,14 +233,14 @@ theorem nilradicalComplexFunctor_eval_preservesHomology (n : ℕ) :
   exact (congrArg (fun v ↦ i.compAlternatingMap v) hx).trans hw
 
 /-- The nilradical cohomology functor on ambient Harish-Chandra pairs. -/
-def nilradicalCohomologyFunctor (n : ℕ) : GKModule.{u} P.pairCoordinates ⥤
-    GKModule.{u} Q.leviPair :=
+def nilradicalCohomologyFunctor (n : ℕ) : Representations.{u} P.pairCoordinates ⥤
+    Representations.{u} Q.leviPair :=
   (C) ⋙ HomologicalComplex.homologyFunctor _ _ n
 
 /-- This functor gives the Levi module on nilradical cohomology used
 in the lowest-type correspondence. -/
 theorem nilradicalCohomologyFunctor_obj_iso
-    (X : GKModule.{u} P.pairCoordinates) (n : ℕ) :
+    (X : Representations.{u} P.pairCoordinates) (n : ℕ) :
     Nonempty (Q.nilradicalCohomology hB X n ≅ (Q.nilradicalCohomologyFunctor hB n).obj X) :=
   (J (restrictCompact Q.compactPairRestriction X)).nonempty_iso_of_isCohomology
     ((J (restrictCompact Q.compactPairRestriction X)).isCohomology_cohomology n)
@@ -246,7 +248,7 @@ theorem nilradicalCohomologyFunctor_obj_iso
 /-- For an exact coefficient sequence, vanishing of the adjacent
 cokernel cohomology implies injectivity of the first cohomology map. -/
 theorem nilradicalCohomologyFunctor_map_mono_of_isZero
-    (S : ShortComplex (GKModule.{u} P.pairCoordinates)) (hS : S.ShortExact)
+    (S : ShortComplex (Representations.{u} P.pairCoordinates)) (hS : S.ShortExact)
     (n : ℕ) (hz : IsZero ((Q.nilradicalCohomologyFunctor hB n).obj S.X₃)) :
     Mono ((Q.nilradicalCohomologyFunctor hB (n + 1)).map S.f) := by
   let h := Q.nilradicalComplexFunctor_shortExact hB S hS
@@ -256,7 +258,7 @@ theorem nilradicalCohomologyFunctor_map_mono_of_isZero
 /-- For an exact coefficient sequence, vanishing of the adjacent
 kernel cohomology implies surjectivity of the second cohomology map. -/
 theorem nilradicalCohomologyFunctor_map_epi_of_isZero
-    (S : ShortComplex (GKModule.{u} P.pairCoordinates)) (hS : S.ShortExact)
+    (S : ShortComplex (Representations.{u} P.pairCoordinates)) (hS : S.ShortExact)
     (n : ℕ) (hz : IsZero ((Q.nilradicalCohomologyFunctor hB (n + 1)).obj S.X₁)) :
     Epi ((Q.nilradicalCohomologyFunctor hB n).map S.g) := by
   let h := Q.nilradicalComplexFunctor_shortExact hB S hS
@@ -271,17 +273,17 @@ its multiplicity vanishes in the cohomology of the two obstructions. -/
 theorem nilradicalSubquotient_transfer
     {U : Type u} [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
     [cU : TauCeti.Comodule ℂ B U] (hred : IsLinearlyReductive.{u} B)
-    {S₀ Y X : GKModule.{u} P.pairCoordinates}
+    {S₀ Y X : Representations.{u} P.pairCoordinates}
     (i : S₀ ⟶ Y) (p : S₀ ⟶ X) (hi : Function.Injective (linearMap i))
     (hp : Function.Surjective (linearMap p)) (n : ℕ)
-    (hc : letI := ((H n).obj (linearImage i).quotientGKModule).coaction
-      ∀ t : TauCeti.Comodule.Hom ℂ B U ((H n).obj (linearImage i).quotientGKModule).V, t = 0)
-    (hk : letI := ((H n).obj (linearKernel p).asGKModule).coaction
-      ∀ t : TauCeti.Comodule.Hom ℂ B U ((H n).obj (linearKernel p).asGKModule).V, t = 0)
-    {L : GKModule.{u} Q.leviPair} (hL : L.IsIrreducible)
+    (hc : letI := ((H n).obj (linearImage i).quotientGK).coaction
+      ∀ t : TauCeti.Comodule.Hom ℂ B U ((H n).obj (linearImage i).quotientGK).V, t = 0)
+    (hk : letI := ((H n).obj (linearKernel p).asGK).coaction
+      ∀ t : TauCeti.Comodule.Hom ℂ B U ((H n).obj (linearKernel p).asGK).V, t = 0)
+    {L : Representations.{u} Q.leviPair} (hL : L.IsIrreducible)
     (hT : letI := L.coaction; ∃ t : TauCeti.Comodule.Hom ℂ B U L.V, t ≠ 0)
-    (hsub : GKModule.IsSubquotient L (Q.nilradicalCohomology hB Y n)) :
-    GKModule.IsSubquotient L (Q.nilradicalCohomology hB X n) := by
+    (hsub : Representations.IsSubquotient L (Q.nilradicalCohomology hB Y n)) :
+    Representations.IsSubquotient L (Q.nilradicalCohomology hB X n) := by
   let Si := ShortComplex.mk i (cokernelProjection i) (comp_cokernelProjection i)
   let Sp := ShortComplex.mk (kernelInclusion p) p (kernelInclusion_comp p)
   have hSi : Si.ShortExact :=
@@ -294,7 +296,7 @@ theorem nilradicalSubquotient_transfer
   obtain ⟨eX⟩ := Q.nilradicalCohomologyFunctor_obj_iso hB X n
   have hi' := (Q.nilradicalComplexFunctor_shortExact hB Si hSi).homology_exact₂ n
   have hp' := (Q.nilradicalComplexFunctor_shortExact hB Sp hSp).homology_exact₂ n
-  have hsub' : GKModule.IsSubquotient L ((H n).obj Y) := by
+  have hsub' : Representations.IsSubquotient L ((H n).obj Y) := by
     obtain ⟨N, a, b, ha, hb⟩ := hsub
     exact ⟨N, a ≫ eY.hom, b, (injective_of_mono eY.hom).comp ha, hb⟩
   obtain ⟨N, a, b, ha, hb⟩ := hsub'.transfer_of_compactMultiplicity hred

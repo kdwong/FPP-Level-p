@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import ClassicalFPP.RationalTangent
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Comul
 import TauCeti.Algebra.Coalgebra.Comodule.Regular

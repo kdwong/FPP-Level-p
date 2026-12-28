@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.OppositeComparison
 import SharedGK.InductionEvaluation
 import SharedGK.CanonicalCounit
@@ -18,11 +19,7 @@ variable {A₀ B g₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [Algebra.FiniteType ℂ (ℂ ⊗[ℝ] A₀)]
   (hb : IsLinearlyReductive.{0} B)
 
-open GKModule
-local notation "L" => Equivalence.functor (leviIdentity Q hb)
-local notation "E" => restrictedIdentity Q hb
-local notation "U" => parabolicIdentity Q hb
-local notation "W" => oppositeIdentity Q hb
+open Representations
 local notation "p" => parabolicStable Q hb
 local notation "q" => oppositeStable Q hb
 
@@ -30,11 +27,11 @@ local notation "q" => oppositeStable Q hb
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 set_option maxHeartbeats 220000
-variable (Z : GKModule.{0} Q.leviPair)
+variable (Z : GK.{0} (levi Q hb))
 
 local notation "π" => positiveProjection Q hb
 local notation "ν" => negativeProjection Q hb
-local notation "V" => Functor.obj L Z
+local notation "V" => Z
 local notation "Z₀" => Q.normalizedLevi Z
 local notation "V₀" => Functor.obj (HarishChandraPair.Stable.Projection.twist π) V
 local notation "Y" => inflatePositive Q hb V₀
@@ -42,40 +39,49 @@ local notation "X" => inflateNegative Q hb V₀
 local notation "I" => Q.oppositeInducedPair Z₀
 local notation "i" => compactLieInducedGenerator Q.oppositeParabolic (GK.lieAction X)
 local notation "j" => compactLieInducedGenerator Q.oppositeParabolic
-  (LieHom.comp (GKModule.action Z₀) Q.oppositeLeviProjection)
+  (LieHom.comp (GK.lieAction Z₀) Q.oppositeLeviProjection)
 
 /-- Identification of the two opposite coefficients, with the determinant twist. -/
-def negativeEvaluation : X ≅ (W).functor.obj (Q.inflateOpposite Z₀) :=
-  (ν).inflate.mapIso ((determinantIdentity Q hb).app Z).symm
+def negativeEvaluation :
+    letI := restrictedPresentation Q hb
+    X ≅ Q.inflateOpposite Z₀ := by
+  letI := restrictedPresentation Q hb
+  exact (ν).inflate.mapIso ((determinantIdentity Q hb).app Z).symm ≪≫
+    ((oppositeInflationIdentity Q hb).app Z₀).symm
 
 /-- Evaluation identifies the two normalized opposite inductions. -/
 def oppositeEvaluation :
-    fromOpposite Q hb V₀ ≅ (E).functor.obj I :=
-  (q).induce.mapIso (negativeEvaluation Q hb Z) ≪≫
+    letI := restrictedPresentation Q hb
+    fromOpposite Q hb V₀ ≅ I := by
+  letI := restrictedPresentation Q hb
+  exact (q).induce.mapIso (negativeEvaluation Q hb Z) ≪≫
     inductionEvaluation (restrictedPresentation Q hb) Q.ambient_preservesBracket
       Q.oppositePair_adjoint Q.opposite_inclusion Q.ambient_adjoint_differential
       (Q.inflateOpposite Z₀)
 
 theorem oppositeEvaluation_generator (v : Z.V) :
-    GK.linear (oppositeEvaluation Q hb Z).hom (i v) = j v :=
-  (q).induce_generator (negativeEvaluation Q hb Z).hom v
+    letI := restrictedPresentation Q hb
+    GK.linear (oppositeEvaluation Q hb Z).hom (i v) = j v := by
+  letI := restrictedPresentation Q hb
+  exact (q).induce_generator (negativeEvaluation Q hb Z).hom v
 
-/-- The two comparisons agree because their evaluations agree on every
-opposite inducing vector. -/
-theorem comparison_evaluation :
+/-- The two comparisons agree by evaluation on each opposite inducing vector. -/
+theorem comparison_evaluation [P.pairCoordinates.Presentation] :
+    letI := restrictedPresentation Q hb
     oppositeComparison Q hb V₀ = (oppositeEvaluation Q hb Z).hom ≫
-      (E).functor.map (Q.normalizedOppositeToCoinduced Z) ≫
+      Q.normalizedOppositeToCoinduced Z ≫
       (normalizedCoinductionIdentity Q hb).hom.app Z := by
+  letI := restrictedPresentation Q hb
   apply (p).coinduction_ext q (opposed Q hb).sum X Y
   intro v
   refine (oppositeComparison_generator Q hb V₀ v).trans (Eq.symm ?_)
-  let t := (E).functor.map (Q.normalizedOppositeToCoinduced Z) ≫
+  let t := Q.normalizedOppositeToCoinduced Z ≫
     (normalizedCoinductionIdentity Q hb).hom.app Z
   have he := congrArg (fun x : (I).V ↦ GK.linear ((p).coinductionAdjunction.counit.app Y)
     (GK.linear t x)) (oppositeEvaluation_generator Q hb Z v)
   refine he.trans ?_
   exact (normalizedCoinductionIdentity_evaluation Q hb Z
-    (linearMap (Q.normalizedOppositeToCoinduced Z) (j v))).trans
+    (GK.linear (Q.normalizedOppositeToCoinduced Z) (j v))).trans
     ((LinearMap.congr_fun (Q.normalizedOppositeToCoinduced_counit Z) (j v)).trans
       (Q.comparisonCounit_generator Z₀ v))
 

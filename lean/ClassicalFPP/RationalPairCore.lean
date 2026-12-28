@@ -38,4 +38,3 @@ theorem le_stableCore {S : SubC} (hS : S.toSubmodule ≤ E) (ha : ∀ x v, v ∈
   le_sSup ⟨hS, ha⟩
 
 end ClassicalFPP.RationalComodule
-

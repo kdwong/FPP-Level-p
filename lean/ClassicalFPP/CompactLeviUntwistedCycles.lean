@@ -14,7 +14,7 @@ variable {A₀ B g₀ ι : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
   (D : ι → TauCeti.Subcoalgebra ℂ B)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
@@ -35,7 +35,7 @@ local notation "tr" => trace_quotientAdjoint_eq_zero_of_normalizedIntegral (H) (
 local notation "W" => P.k ⧸ LieSubalgebra.toSubmodule (H)
 local notation "C" => compactPairRelativeCoefficientFunctor (H) (Pm) (Qm) hP hi hB
 
-variable (Y : GKModule.{u} (Q.compactLieAtLeviGroup hC))
+variable (Y : Representations.{u} (Q.compactLieAtLeviGroup hC))
   (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (P.k ⧸ LieSubalgebra.toSubmodule (Q.compactLeviTangent hC)))
       (P.k ⧸ LieSubalgebra.toSubmodule (Q.compactLeviTangent hC)))
     ≃ₗ[ℂ] ℂ)

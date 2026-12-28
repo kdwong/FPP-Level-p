@@ -12,7 +12,7 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-parabolicrationalnormalization
-    locator: line 95, ClassicalFPP.ProperThetaStableParabolic.normalizedParabolic_isNormalizedInflation
+    locator: line 122, ClassicalFPP.ProperThetaStableParabolic.normalizedParabolic_isNormalizedInflation
 lean:
   repository: fpp
   modules:
@@ -23,7 +23,7 @@ lean:
   declarations:
   - ClassicalFPP.RationalComodule.trace_rational
   - ClassicalFPP.RationalComodule.differential_twist
-  - ClassicalFPP.GKModule.twistCharacter
+  - ClassicalFPP.Representations.twistCharacter
   - ClassicalFPP.ProperThetaStableParabolic.determinantTrace_rational
   - ClassicalFPP.ProperThetaStableParabolic.normalizedLevi
   - ClassicalFPP.ProperThetaStableParabolic.normalizedParabolic_isNormalizedInflation

@@ -1,4 +1,4 @@
-import ClassicalFPP.SectionFourPairCoordinateTransport
+import ClassicalFPP.PairCoordinateTransport
 import ClassicalFPP.RationalConnectedIntertwiners
 import ClassicalFPP.ParabolicInductionComparison
 
@@ -15,7 +15,7 @@ variable {B C g h : Type u} [CommRing B] [HopfAlgebra ℂ B]
   [CommRing C] [HopfAlgebra ℂ C]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
   [FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ C)]
-  (P : PairCoordinates B g) (Q : PairCoordinates C h)
+  (P : GKCoordinates B g) (Q : GKCoordinates C h)
   (φ : B →ₐc[ℂ] C) (j : h →ₗ⁅ℂ⁆ g)
   (hC : AlgebraicPointsSeparate C)
   (hconn : ∀ e : C, e * e = e → e = 0 ∨ e = 1)

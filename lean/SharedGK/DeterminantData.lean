@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.CharacterData
 import SharedGK.CoactionMaps
 import ClassicalFPP.RationalTrace
@@ -18,7 +19,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g}
 
 variable {V : Type u} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
   (c : TauCeti.Comodule ℂ B V) (σ : g →ₗ⁅ℂ⁆ Module.End ℂ V) (hc : P.Equations c σ)

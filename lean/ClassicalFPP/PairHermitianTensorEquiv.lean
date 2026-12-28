@@ -2,14 +2,16 @@ import ClassicalFPP.PairHermitianTensorTranspose
 
 noncomputable section
 
+set_option maxHeartbeats 400000
+
 open CategoryTheory WithConv ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : GKCoordinates B g} [P.Presentation] (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
 
 instance conjugateFunctor_additive : (conjugateFunctor γ hB).Additive where
   map_add := by
@@ -23,11 +25,11 @@ instance conjugateFunctor_additive : (conjugateFunctor γ hB).Additive where
         linearMap (conjugatePairMap γ hB b) (ConjugateSpace.of A.V v)
     rw [conjugatePairMap_apply γ hB (a + b) v, conjugatePairMap_apply γ hB a v,
       conjugatePairMap_apply γ hB b v]
-    simp only [linearMap_add, LinearMap.add_apply, map_add]
+    simp only [linearMap_add, LinearMap.add_apply, map_add] <;> rfl
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Double conjugation is canonically the identity on algebraic joint modules. -/
-def conjugatePairDoubleIso (K : GKModule.{u} P) :
+def conjugatePairDoubleIso (K : Representations.{u} P) :
     K ≅ conjugateModule (conjugateModule K γ hB) γ hB := by
   let c₁ := ConjugateSpace.of K.V
   let c₂ := ConjugateSpace.of (ConjugateSpace K.V)
@@ -46,23 +48,28 @@ def conjugatePairDoubleIso (K : GKModule.{u} P) :
   · intro z k
     change c₂ (c₁ (K.action z k)) =
       (conjugateModule (conjugateModule K γ hB) γ hB).action z (c₂ (c₁ k))
-    rw [conjugateModule_action_apply γ hB (conjugateModule K γ hB),
-      conjugateModule_action_apply γ hB K, γ.involutive z]
+    erw [conjugateModule_action_apply γ hB (conjugateModule K γ hB),
+      conjugateModule_action_apply γ hB K, γ.involutive z] <;> rfl
   · symm
     apply colinear_of_algebraicPoints hB
     intro p k
     let q : WithConv (B →ₐ[ℂ] ℂ) := toConv p
     change c₂ (c₁ (atPoint p K.coaction k)) =
       atPoint p (conjugateModule (conjugateModule K γ hB) γ hB).coaction (c₂ (c₁ k))
-    rw [conjugateCoaction_atPoint γ.coordinate (conjugateModule K γ hB).coaction hB q,
-      conjugateCoaction_atPoint γ.coordinate K.coaction hB (γ.coordinate.point q),
-      γ.coordinate.point_involutive]
+    have ha (Y : Representations.{u} P) (r : WithConv (B →ₐ[ℂ] ℂ)) (y : Y.V) :
+        atPoint r.ofConv (conjugateModule Y γ hB).coaction (ConjugateSpace.of Y.V y) =
+          ConjugateSpace.of Y.V (atPoint (γ.coordinate.point r).ofConv Y.coaction y) := by
+      rw [conjugateModule_coaction]
+      exact conjugateCoaction_atPoint γ.coordinate Y.coaction hB r y
+    have e₁ := ha K (γ.coordinate.point q) k
+    rw [γ.coordinate.point_involutive] at e₁
+    exact ((ha (conjugateModule K γ hB) q (c₁ k)).trans (congrArg c₂ e₁)).symm
 
-theorem conjugatePairDoubleIso_hom_apply (K : GKModule.{u} P) (k : K.V) :
+theorem conjugatePairDoubleIso_hom_apply (K : Representations.{u} P) (k : K.V) :
     linearMap (conjugatePairDoubleIso γ hB K).hom k =
       ConjugateSpace.of (ConjugateSpace K.V) (ConjugateSpace.of K.V k) := rfl
 
-variable (hP : EnvelopingCoaction.PreservesBracket P.adjoint) (K T X : GKModule.{u} P)
+variable (hP : EnvelopingCoaction.PreservesBracket P.adjoint) (K T X : Representations.{u} P)
 local notation "Kb" => conjugateModule K γ hB
 local notation "eK" => ConjugateSpace.of K.V
 local notation "eKb" => ConjugateSpace.of (ConjugateSpace K.V)
@@ -83,10 +90,10 @@ theorem tensorHermitianTranspose_add (f a : tensorProduct K T hB ⟶ DX) :
   apply LinearMap.ext
   intro t
   simp only [linearMap_add, LinearMap.add_apply, map_add]
-  rw [tensorHermitianTranspose_evaluation γ hB hP K T X (f + a) k x t,
+  erw [tensorHermitianTranspose_evaluation γ hB hP K T X (f + a) k x t,
     tensorHermitianTranspose_evaluation γ hB hP K T X f k x t,
     tensorHermitianTranspose_evaluation γ hB hP K T X a k x t]
-  simp only [linearMap_add, LinearMap.add_apply, map_add]
+  simp only [linearMap_add, LinearMap.add_apply, map_add] <;> rfl
 
 set_option backward.isDefEq.respectTransparency false in
 theorem tensorHermitianTranspose_smul (c : ℂ) (f : tensorProduct K T hB ⟶ DX) :
@@ -99,13 +106,13 @@ theorem tensorHermitianTranspose_smul (c : ℂ) (f : tensorProduct K T hB ⟶ DX
   apply LinearMap.ext
   intro t
   simp only [linearMap_smul, LinearMap.smul_apply, map_smul]
-  rw [tensorHermitianTranspose_evaluation γ hB hP K T X (c • f) k x t,
+  erw [tensorHermitianTranspose_evaluation γ hB hP K T X (c • f) k x t,
     tensorHermitianTranspose_evaluation γ hB hP K T X f k x t]
   simp only [linearMap_smul, LinearMap.smul_apply, map_smul, smul_eq_mul, map_mul]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Tensor Hermitian transposition commutes with precomposition in the tensor factor. -/
-theorem tensorHermitianTranspose_precompose {K' : GKModule.{u} P} (a : K' ⟶ K)
+theorem tensorHermitianTranspose_precompose {K' : Representations.{u} P} (a : K' ⟶ K)
     (f : tensorProduct K T hB ⟶ DX) :
     tensorHermitianTranspose γ hB hP K' T X ((tensorRight T hB).map a ≫ f) =
       (tensorRight X hB).map (conjugatePairMap γ hB a) ≫ tr f := by
@@ -120,8 +127,11 @@ theorem tensorHermitianTranspose_precompose {K' : GKModule.{u} P} (a : K' ⟶ K)
         (ConjugateSpace.of K'.V k ⊗ₜ[ℂ] x) = eK (linearMap a k) ⊗ₜ[ℂ] x := by
     change (linearMap (conjugatePairMap γ hB a)).rTensor X.V _ = _
     rw [LinearMap.rTensor_tmul, conjugatePairMap_apply]
-  rw [linearMap_comp, LinearMap.comp_apply, ha, tensorHermitianTranspose_evaluation,
-    tensorHermitianTranspose_evaluation]
+  have hb := tensorHermitianTranspose_evaluation γ hB hP K' T X
+    ((tensorRight T hB).map a ≫ f) k x t
+  have hc := tensorHermitianTranspose_evaluation γ hB hP K T X f (linearMap a k) x t
+  refine hb.trans ((Eq.trans ?_ hc.symm).trans
+    (congrArg (fun w ↦ evT (linearMap (tr f) w) t) ha.symm))
   rfl
 
 set_option backward.isDefEq.respectTransparency false in
@@ -141,7 +151,7 @@ def tensorHermitianTransposeAddEquiv :
     intro x
     change evX (linearMap (tensorHermitianTranspose γ hB hP (Kb) X T (tr f))
       (eKb (eK k) ⊗ₜ[ℂ] t)) x = evX (linearMap f (k ⊗ₜ[ℂ] t)) x
-    rw [tensorHermitianTranspose_evaluation, tensorHermitianTranspose_evaluation, Complex.conj_conj]
+    erw [tensorHermitianTranspose_evaluation, tensorHermitianTranspose_evaluation, Complex.conj_conj]
   right_inv a := by
     apply hom_ext
     apply TensorProduct.ext'
@@ -150,10 +160,10 @@ def tensorHermitianTransposeAddEquiv :
     apply restrictedHermitianEvaluation_injective T γ hB hP
     apply LinearMap.ext
     intro t
-    rw [tensorHermitianTranspose_evaluation]
+    erw [tensorHermitianTranspose_evaluation]
     change conj (evX (linearMap (tensorHermitianTranspose γ hB hP (Kb) X T a)
       (eKb (eK k) ⊗ₜ[ℂ] t)) x) = evT (linearMap a (eK k ⊗ₜ[ℂ] x)) t
-    rw [tensorHermitianTranspose_evaluation, Complex.conj_conj]
+    erw [tensorHermitianTranspose_evaluation, Complex.conj_conj]
   map_add' := tensorHermitianTranspose_add γ hB hP K T X
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

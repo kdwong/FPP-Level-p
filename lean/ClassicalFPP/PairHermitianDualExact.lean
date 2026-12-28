@@ -7,20 +7,20 @@ noncomputable section
 
 open CategoryTheory TauCeti.Comodule WithConv ClassicalFPP.RationalComodule ClassicalFPP.CompactHecke
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : GKCoordinates B g} [P.Presentation] (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "C" => fun X ↦ conjugateModule X γ hB
-local notation "e" => fun X ↦ ConjugateSpace.of (GKModule.V X)
+local notation "e" => fun X ↦ ConjugateSpace.of (Langlands.HarishChandra.GK.V X)
 local notation "D" => restrictedHermitianDualFunctor γ hB hP
 local notation "ev" => fun X ↦ restrictedHermitianEvaluation X γ hB hP
 
-@[simp] theorem restrictedHermitianDualFunctor_evaluation {X Y : GKModule.{u} P}
+@[simp] theorem restrictedHermitianDualFunctor_evaluation {X Y : Representations.{u} P}
     (f : X ⟶ Y) (t : ((D).obj (Opposite.op Y)).V) (v : X.V) :
     ev X (linearMap ((D).map f.op) t) v = ev Y t (linearMap f v) := by
   let R := restrictedDualEvaluation (C Y).coaction hB t
@@ -49,7 +49,7 @@ instance restrictedHermitianDualFunctor_additive : (D).Additive where
           (restrictedHermitianDualFunctor_evaluation γ hB hP g.unop t v).symm
       _ = _ := (LinearMap.congr_fun ((ev Y.unop).map_add s₁ s₂) v).symm
 
-private theorem conjugatePairMap_exact (S : ShortComplex (GKModule.{u} P)) (hS : S.Exact) :
+private theorem conjugatePairMap_exact (S : ShortComplex (Representations.{u} P)) (hS : S.Exact) :
     Function.Exact (linearMap (conjugatePairMap γ hB S.f)) (linearMap (conjugatePairMap γ hB S.g)) := by
   have he := LinearMap.exact_iff.mpr ((shortComplex_exact_iff_range S).mp hS).symm
   intro z
@@ -65,12 +65,12 @@ private theorem conjugatePairMap_exact (S : ShortComplex (GKModule.{u} P)) (hS :
     obtain ⟨w, rfl⟩ := (e S.X₁).surjective z
     have hw : linearMap S.f w = v :=
       (e S.X₂).injective ((conjugatePairMap_apply γ hB S.f w).symm.trans hz)
-    rw [(he v).mpr ⟨w, hw⟩, map_zero]
+    exact (congrArg (e S.X₃) ((he v).mpr ⟨w, hw⟩)).trans (e S.X₃).map_zero
 
 /-- A normalized left integral gives exactness of rational Hermitian duality. -/
 theorem restrictedHermitianDualFunctor_map_exact
     (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-    (S : ShortComplex (GKModule.{u} P)ᵒᵖ) (hS : S.Exact) : (S.map D).Exact := by
+    (S : ShortComplex (Representations.{u} P)ᵒᵖ) (hS : S.Exact) : (S.map D).Exact := by
   let T := S.unop
   have hT : T.Exact := (S.exact_unop_iff).mpr hS
   let X := C T.X₁
@@ -91,4 +91,4 @@ theorem restrictedHermitianDualFunctor_preservesHomology
     (D).PreservesHomology :=
   Functor.preservesHomology_of_map_exact D (restrictedHermitianDualFunctor_map_exact γ hB hP l hl h₁)
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

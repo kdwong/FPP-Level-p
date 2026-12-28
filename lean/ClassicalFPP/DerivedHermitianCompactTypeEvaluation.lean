@@ -5,7 +5,7 @@ import ClassicalFPP.CompactFiniteTypeCuts
 noncomputable section
 
 open CategoryTheory Opposite WithConv
-open ClassicalFPP.CompactHecke ClassicalFPP.RationalComodule ClassicalFPP.GKModule
+open ClassicalFPP.CompactHecke ClassicalFPP.RationalComodule ClassicalFPP.Representations
 
 namespace ClassicalFPP.PairHecke
 
@@ -23,10 +23,10 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  [EnoughProjectives (GKModule.{u} Q)]
+  [EnoughProjectives (Representations.{u} Q)]
   (γP : PairConjugation P) (hC : AlgebraicPointsSeparate C)
   (γQ : PairConjugation Q) (hB : AlgebraicPointsSeparate B)
   (lC : WithConv (C →ₗ[ℂ] ℂ)) (hlC : IsLeftIntegral lC) (h₁C : lC (1 : C) = 1)
@@ -44,7 +44,7 @@ variable (η : (bernsteinFunctor D hD hDfin S hS hSfin r hP hQ).op ⋙
     restrictedHermitianDualFunctor γP hC hP ≅
       restrictedHermitianDualFunctor γQ hB hQ ⋙
         zuckermanFunctor (Q := Q) hP r.coordinate.toCoalgHom.toLinearMap)
-  (X : GKModule.{u} Q) (R : ProjectiveResolution X) (n : ℕ)
+  (X : Representations.{u} Q) (R : ProjectiveResolution X) (n : ℕ)
 
 local notation "J" => Functor.obj (Functor.mapHomologicalComplex (Ind) (ComplexShape.down ℕ)) R.complex
 local notation "Jh" => Functor.obj (Functor.mapHomologicalComplex (H) (ComplexShape.up ℕ)) (HomologicalComplex.op (J))
@@ -61,10 +61,10 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The induced pairing admits equivariant cycle and cocycle representatives
 for whole compact modules, with their actual prescribed homology classes. -/
 theorem exists_bernsteinDerivedFormMap_compactHom_evaluation
-    (hfull : Function.Surjective P.inclusion) (U V : GKModule.{u} P)
+    (hfull : Function.Surjective P.inclusion) (U V : Representations.{u} P)
     (e : (DInd) n ≅ (RΓ) n) (b : X ⟶ (L).obj (op X))
     (f : U ⟶ ((DInd) n).obj X) (g : V ⟶ ((DInd) n).obj X) :
-    letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
+    letI : EnoughInjectives (Representations.{u} Q) := enoughInjectives hQ
     ∃ (β : U ⟶ (T).cycles n) (ζ : V ⟶ (J).cycles n),
       β ≫ (T).homologyπ n = f ≫ e.hom.app X ≫ ((RΓ) n).map b ≫ (res).hom ∧
       ζ ≫ (J).homologyπ n = g ≫ (a).hom ∧
@@ -75,7 +75,7 @@ theorem exists_bernsteinDerivedFormMap_compactHom_evaluation
             (linearMap ((Jh).iCycles n)
               (linearMap (HomologicalComplex.cyclesMap (E).inv n) (linearMap β v)))
             (linearMap ((J).iCycles n) (linearMap ζ w)) := by
-  letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
+  letI : EnoughInjectives (Representations.{u} Q) := enoughInjectives hQ
   letI : Projective U := projective_of_full_compact_of_integral hfull hC lC hlC h₁C U
   letI : Projective V := projective_of_full_compact_of_integral hfull hC lC hlC h₁C V
   let q := f ≫ e.hom.app X ≫ ((RΓ) n).map b ≫ (res).hom
@@ -92,12 +92,12 @@ theorem exists_bernsteinDerivedFormMap_compactHom_evaluation
   have hc : linearMap ((T).homologyπ n) (linearMap β v) =
       linearMap (res).hom (linearMap ((δ).hom.app (op X))
         (linearMap ((formMap) e (δ) b) (linearMap f v))) := by
-    have h := congrArg (fun t ↦ linearMap t v) hβ
-    have hd' := congrArg (fun t ↦ linearMap t (linearMap f v)) hd
+    have h := LinearMap.congr_fun (congrArg linearMap hβ) v
+    have hd' := LinearMap.congr_fun (congrArg linearMap hd) (linearMap f v)
     exact h.trans (congrArg (linearMap (res).hom) hd'.symm)
   have hz : linearMap (a).inv (linearMap ((J).homologyπ n) (linearMap ζ w)) = linearMap g w := by
-    have h := congrArg (fun t ↦ linearMap t w) hζ
-    have hi := congrArg (fun t ↦ linearMap t (linearMap g w)) (a).hom_inv_id
+    have h := LinearMap.congr_fun (congrArg linearMap hζ) w
+    have hi := LinearMap.congr_fun (congrArg linearMap (a).hom_inv_id) (linearMap g w)
     exact (congrArg (linearMap (a).inv) h).trans hi
   have he := derivedHermitianComparisonNatIso_evaluation D hD hDfin S hS hSfin r hP hQ
     γP hC γQ hB lC hlC h₁C lB hlB h₁B η X R n
@@ -125,9 +125,9 @@ set_option backward.isDefEq.respectTransparency false in
 /-- A single equivariant cocycle representative and one finite threshold
 compute all matrix coefficients on a finite-dimensional compact module. -/
 theorem exists_bernsteinDerivedFormMap_compactType_eventually
-    (hfull : Function.Surjective P.inclusion) (U : GKModule.{u} P) [FiniteDimensional ℂ U.V]
+    (hfull : Function.Surjective P.inclusion) (U : Representations.{u} P) [FiniteDimensional ℂ U.V]
     (e : (DInd) n ≅ (RΓ) n) (b : X ⟶ (L).obj (op X)) (f : U ⟶ ((DInd) n).obj X) :
-    letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
+    letI : EnoughInjectives (Representations.{u} Q) := enoughInjectives hQ
     ∃ β : U ⟶ (T).cycles n,
       β ≫ (T).homologyπ n = f ≫ e.hom.app X ≫ ((RΓ) n).map b ≫ (res).hom ∧
       ∃ s₀ : Finset ι, ∀ s, s₀ ⊆ s → ∀ (u : U.V) (z : ((J).cycles n).V) (v : (R.complex.X n).V),
@@ -140,7 +140,7 @@ theorem exists_bernsteinDerivedFormMap_compactType_eventually
           restrictedHermitianFunctorEvaluation (R.complex.X n) γQ hB hQ
             (linearMap ((adj).counit.app ((L).obj (op (R.complex.X n))))
               (linearMap ((T).iCycles n) (linearMap β u))) v := by
-  letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
+  letI : EnoughInjectives (Representations.{u} Q) := enoughInjectives hQ
   obtain ⟨β, _, hβ, _, _⟩ := exists_bernsteinDerivedFormMap_compactHom_evaluation D hD hDfin S hS hSfin
     r hP hQ γP hC γQ hB lC hlC h₁C lB hlB h₁B (η₀) X R n hfull U U e b f f
   let Y := (H).obj (op ((Ind).obj (R.complex.X n)))
@@ -157,8 +157,8 @@ theorem exists_bernsteinDerivedFormMap_compactType_eventually
   have hc : linearMap ((T).homologyπ n) (linearMap β u) =
       linearMap (res).hom (linearMap ((δ₀).hom.app (op X))
         (linearMap ((formMap) e (δ₀) b) (linearMap f u))) := by
-    have h := congrArg (fun t ↦ linearMap t u) hβ
-    have hd' := congrArg (fun t ↦ linearMap t (linearMap f u)) hd
+    have h := LinearMap.congr_fun (congrArg linearMap hβ) u
+    have hd' := LinearMap.congr_fun (congrArg linearMap hd) (linearMap f u)
     exact h.trans (congrArg (linearMap (res).hom) hd'.symm)
   exact derivedHermitianComparison_compactGenerator_evaluation D hD hDfin S hS hSfin
     r hP hQ γP hC γQ hB lC hlC h₁C lB hlB h₁B X R n hLie hCoord

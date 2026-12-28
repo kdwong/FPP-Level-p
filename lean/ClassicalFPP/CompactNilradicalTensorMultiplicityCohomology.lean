@@ -22,21 +22,21 @@ variable {A₀ B g₀ U S : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup U] [Module ℂ U]
   [TauCeti.Comodule ℂ B U] [FiniteDimensional ℂ U]
   [AddCommGroup S] [Module ℂ S] [TauCeti.Comodule ℂ B S]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (Y : GKModule.{u} (Q.compactLieAtLeviGroup hC))
+  (Y : Representations.{u} (Q.compactLieAtLeviGroup hC))
 
 local notation "N" => P.k.comap Q.u.incl
 local notation "J" => Q.compactNilradicalComplexAtLevi hC hB Y
 local notation "cN" => Q.compactRadicalComodule hC hB
-local notation "cC" => GKModule.tensorCoefficientCochainCoaction hB cN (S := S) Y
+local notation "cC" => Representations.tensorCoefficientCochainCoaction hB cN (S := S) Y
 local notation "e" => Q.compactNilradicalTensorCochainEval hC hB Y S
 
 /-- The rational multiplicity cochain space for a tensor coefficient. -/
 abbrev compactNilradicalTensorMultiplicity (U : Type u) [AddCommGroup U] [Module ℂ U]
     [TauCeti.Comodule ℂ B U] (S : Type u) [AddCommGroup S] [Module ℂ S]
     [TauCeti.Comodule ℂ B S] (n : ℕ) :=
-  letI := GKModule.tensorCoefficientCochainCoaction hB cN (S := S) Y n
+  letI := Representations.tensorCoefficientCochainCoaction hB cN (S := S) Y n
   Hom ℂ B U (Cochain N (S ⊗[ℂ] Y.V) n)
 
 local notation "C" => Q.compactNilradicalTensorMultiplicity hC hB Y U S
@@ -80,7 +80,7 @@ private theorem evaluationMultiplicityEquiv_d (hred : IsLinearlyReductive.{u} B)
     letI := ((J).term (n + 1)).coaction
     ∀ f : Hom ℂ B U (S ⊗[ℂ] ((J).term n).V),
       E hred (n + 1) (postcompose (Hom.tensorMap (Hom.id ℂ B S)
-        (GKModule.toComoduleHom ((J).intertwines n))) f) = d n (E hred n f) := by
+        (Representations.toComoduleHom ((J).intertwines n))) f) = d n (E hred n f) := by
   letI := ((J).term n).coaction
   letI := ((J).term (n + 1)).coaction
   letI := cC n
@@ -90,6 +90,7 @@ private theorem evaluationMultiplicityEquiv_d (hred : IsLinearlyReductive.{u} B)
   intro u
   exact LinearMap.congr_fun (Q.compactNilradicalTensorCochainEval_d hC hB Y S n) (f u)
 
+set_option maxHeartbeats 530000 in
 /-- Cohomology of the alternating tensor multiplicity cochains is the
 corresponding multiplicity space of tensor compact nilradical cohomology. -/
 theorem nonempty_compactNilradicalTensorMultiplicityCohomologyEquiv
@@ -100,10 +101,10 @@ theorem nonempty_compactNilradicalTensorMultiplicityCohomologyEquiv
   letI := ((J).term n).coaction
   letI := ((J).term (n + 1)).coaction
   letI := ((J).cohomology n).coaction
-  let d₀ := postcompose (U := U) (Hom.tensorMap (Hom.id ℂ B S) (GKModule.toComoduleHom
-    (GKModule.morphism_intertwines ((J).incoming n))))
+  let d₀ := postcompose (U := U) (Hom.tensorMap (Hom.id ℂ B S) (Representations.toComoduleHom
+    (Representations.morphism_intertwines ((J).incoming n))))
   let d₁ := postcompose (U := U)
-    (Hom.tensorMap (Hom.id ℂ B S) (GKModule.toComoduleHom ((J).intertwines n)))
+    (Hom.tensorMap (Hom.id ℂ B S) (Representations.toComoduleHom ((J).intertwines n)))
   have h₀ : ∀ f, E hred n (d₀ f) = b n (E hred (n - 1) f) := by
     cases n with
     | zero =>

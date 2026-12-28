@@ -21,7 +21,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "C" => P.k.comap Q.u.incl
@@ -139,7 +139,7 @@ theorem compactLeviOppositeContraction_apply
 /-- In the opposite-first order, the actual contraction recovers the inducing
 coefficient form with the tested determinant vector in the first Hermitian argument. -/
 theorem compactLeviOppositeContraction_coefficient (hP : P.AdjointDefinedOverReal)
-    (Z : GKModule.{u} Q.leviPair) (b : Z.InvariantHermitianForm (Q.leviPairConjugation hP))
+    (Z : Representations.{u} Q.leviPair) (b : Z.InvariantHermitianForm (Q.leviPairConjugation hP))
     (x : ⋀[ℂ]^Q.degree (N)) (y : Fin Q.degree → N) (v w : Z.V) :
     LieCochain.determinantChainContraction (Q.degree + Q.degree) Q.degree Q.degree
         (exteriorPower.map Q.degree (jN) x ⊗ₜ[ℂ]

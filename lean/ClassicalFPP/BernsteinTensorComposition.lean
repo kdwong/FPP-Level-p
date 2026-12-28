@@ -8,7 +8,7 @@ import ClassicalFPP.ZuckermanTensorProjection
 
 noncomputable section
 
-open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.GKModule
+open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.Representations
 open scoped TensorProduct
 
 namespace ClassicalFPP.PairHecke
@@ -23,13 +23,13 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g}
-  (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T U : GKModule.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
+  (T U : Representations.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
 
 local notation "T₀" => restrictCompact r T
 local notation "U₀" => restrictCompact r U
@@ -60,14 +60,17 @@ def bernsteinTensorCoefficientAssoc : (FT₀) ⋙ (FU₀) ≅ (FTU₀) :=
 
 local notation "a₀" => bernsteinTensorCoefficientAssoc r hC hB T U
 
+set_option maxHeartbeats 560000 in
 set_option backward.isDefEq.respectTransparency false in
 omit [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V] in
 private theorem bernsteinTensorCoefficientAssoc_tmul
-    (X : GKModule.{u} Q) (x : X.V) (t : T.V) (u : U.V) :
+    (X : Representations.{u} Q) (x : X.V) (t : T.V) (u : U.V) :
     linearMap ((a₀).hom.app X) ((x ⊗ₜ[ℂ] t) ⊗ₜ[ℂ] u) = x ⊗ₜ[ℂ] (t ⊗ₜ[ℂ] u) := by
   let c := restrictCompactTensorIso r hC hB U
-  have h : linearMap (c.inv.app T) (t ⊗ₜ[ℂ] u) = t ⊗ₜ[ℂ] u :=
-    congrArg (fun f : (TU₀) ⟶ (TU₀) ↦ linearMap f (t ⊗ₜ[ℂ] u)) (Iso.hom_inv_id_app c T)
+  have h : linearMap (c.inv.app T) (t ⊗ₜ[ℂ] u) = t ⊗ₜ[ℂ] u := by
+    have H := LinearMap.congr_fun (congrArg (fun f : (TU₀) ⟶ (TU₀) ↦ linearMap f)
+      (c.app T).hom_inv_id) (t ⊗ₜ[ℂ] u)
+    exact H
   change linearMap (tensorRightFactorMap hB X (c.inv.app T))
       (linearMap (tensorAssocIso hB X (T₀) (U₀)).hom ((x ⊗ₜ[ℂ] t) ⊗ₜ[ℂ] u)) =
     x ⊗ₜ[ℂ] (t ⊗ₜ[ℂ] u)
@@ -79,7 +82,7 @@ set_option maxRecDepth 6500 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Two successive Bernstein tensor projections agree with the tensor product
 projection under reassociation of the two factors. -/
-theorem bernsteinTensorProjection_comp (X : GKModule.{u} Q) :
+theorem bernsteinTensorProjection_comp (X : Representations.{u} Q) :
     (FU).map (((p) T).hom.app X) ≫ ((p) U).hom.app ((FT₀).obj X) ≫
       (Ind).map ((a₀).hom.app X) =
     (a).hom.app ((Ind).obj X) ≫ ((p) (TU)).hom.app X := by
@@ -106,7 +109,7 @@ theorem bernsteinTensorProjection_comp (X : GKModule.{u} Q) :
     let c := Module.finBasis ℂ U.V
     let _ := T.coaction
     let _ := U.coaction
-    let _ := (TU).coaction
+    let _ : TauCeti.Comodule ℂ C (T.V ⊗[ℂ] U.V) := (TU).coaction
     let B (i : Fin (Module.finrank ℂ T.V)) := matrixCoefficient (C := C) (b.coord i) t
     let E (j : Fin (Module.finrank ℂ U.V)) := matrixCoefficient (C := C) (c.coord j) u
     let F (i : Fin (Module.finrank ℂ T.V)) (j : Fin (Module.finrank ℂ U.V)) :=
@@ -159,7 +162,7 @@ theorem bernsteinTensorProjection_comp (X : GKModule.{u} Q) :
 
 section Derived
 
-variable [EnoughProjectives (GKModule.{u} Q)]
+variable [EnoughProjectives (Representations.{u} Q)]
 
 local notation "LInd" => bernsteinDerived D hD hDfin S hS hSfin r hP hQ
 local notation "pD" => bernsteinDerivedTensorIsoObj D hD hDfin S hS hSfin r hP hQ i₀ h₀ hC hB
@@ -170,20 +173,27 @@ local instance secondCoefficientFinite : FiniteDimensional ℂ (U₀).V :=
   inferInstanceAs (FiniteDimensional ℂ U.V)
 local instance productCoefficientFinite : FiniteDimensional ℂ (TU₀).V :=
   inferInstanceAs (FiniteDimensional ℂ (TU).V)
-local instance firstCoefficientProjects : (FT₀).PreservesProjectiveObjects :=
-  tensorRight_preservesProjectiveObjects hB (T₀)
 local instance secondCoefficientProjects : (FU₀).PreservesProjectiveObjects :=
   tensorRight_preservesProjectiveObjects hB (U₀)
 local instance productCoefficientProjects : (FTU₀).PreservesProjectiveObjects :=
   tensorRight_preservesProjectiveObjects hB (TU₀)
 
-set_option maxHeartbeats 2100000 in
+local instance firstCoefficientProjects : (FT₀).PreservesProjectiveObjects :=
+  tensorRight_preservesProjectiveObjects hB (T₀)
+
+attribute [local irreducible] bernsteinFunctor
+
+private theorem compAssocOfEq {E : Type*} [Category E] {W X Y Z : E}
+    {f : W ⟶ X} {g : X ⟶ Y} {h : Y ⟶ Z} {rhs : W ⟶ Z}
+    (H : (f ≫ g) ≫ h = rhs) : f ≫ g ≫ h = rhs := (Category.assoc _ _ _).symm.trans H
+
+set_option maxHeartbeats 1450000 in
 set_option maxRecDepth 6000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The tensor composition identity holds in each left derived degree. -/
-theorem bernsteinDerivedTensorProjection_comp {X : GKModule.{u} Q}
+theorem bernsteinDerivedTensorProjection_comp {X : Representations.{u} Q}
     (P' : ProjectiveResolution X) (n : ℕ) :
-    (FU).map (((pD) T P' n).hom) ≫ ((pD) U ((FT₀).mapProjectiveResolution P') n).hom ≫
+    (FU).map (((pD) T P' n).hom) ≫ ((pD) U (X := (FT₀).obj X) ((FT₀).mapProjectiveResolution P') n).hom ≫
       ((LInd) n).map ((a₀).hom.app X) =
     (a).hom.app (((LInd) n).obj X) ≫ ((pD) (TU) P' n).hom := by
   have h := LeftDerived.projectionIsoObj_comp_naturality ((p) T) ((p) U) ((p) (TU))
@@ -194,7 +204,7 @@ theorem bernsteinDerivedTensorProjection_comp {X : GKModule.{u} Q}
       simp only [Category.id_comp, Category.assoc]
       exact (bernsteinTensorProjection_comp D hD hDfin S hS hSfin r hP hQ
         i₀ h₀ hC hB T U Y).symm) P' n
-  exact (Category.assoc _ _ _).symm.trans h
+  exact compAssocOfEq h
 
 end Derived
 

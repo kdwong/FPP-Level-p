@@ -4,7 +4,7 @@ import ClassicalFPP.BottomLayerInducingMultiplicity
 noncomputable section
 
 open CategoryTheory TauCeti TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.RationalComodule ClassicalFPP.GKModule
+open ClassicalFPP.RationalComodule ClassicalFPP.Representations
 open scoped TensorProduct
 
 set_option quotPrecheck false
@@ -18,7 +18,7 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "hC" => C.ambientPoints
@@ -38,11 +38,11 @@ theorem exists_rightCohomologicalInduction_inducingMultiplicityEquiv_of_grading
     (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
     (i₀ : ι) (h₀ : (D₀ i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
     (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (τ : LeviCompactType B) (ξ : C.Weight) (hτ : C.IsLeviHighestWeight τ ξ)
     (hscalar : ∀ x, (Q.normalizedLevi Z).action Q.gradingInLevi x =
       (ξ C.compactGrading + Q.determinantTrace Q.gradingInLevi) • x)
-    (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = (ξ + C.noncompactShift) A • v)
     (hpos : ∀ Y : positiveRootSubalgebra D.h D.positiveElement, T.action (Y : P.k) v = 0) :
@@ -66,7 +66,7 @@ theorem exists_rightCohomologicalInduction_inducingMultiplicityEquiv_of_grading
   have hb : IsIso (F.map b) :=
     C.rightBottomLayer_compactHom_map_isIso_of_grading D₀ hD hDfin S hS hSfin i₀ h₀ j₀ hj₀ ε
       Z ξ hscalar T hT v hv hcart hpos
-  let E₀ := F.mapIso (E.app (Q.oppositeInducedCompactSubmodule hC Z).asGKModule) ≪≫
+  let E₀ := F.mapIso (E.app (Q.oppositeInducedCompactSubmodule hC Z).asGK) ≪≫
     asIso (F.map b)
   exact ⟨E₀.symm.toLinearEquiv.trans e⟩
 
@@ -83,10 +83,10 @@ theorem exists_rightCohomologicalInduction_inducingMultiplicityEquiv
     (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
     (i₀ : ι) (h₀ : (D₀ i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
     (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (param : Module.Dual ℂ Q.C.h) (hχ : Q.HasLeviInfinitesimalCharacter Z param)
     (τ : LeviCompactType B) (ξ : C.Weight) (hτ : C.IsLeviHighestWeight τ ξ) (hocc : τ.Occurs Z.coaction)
-    (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = (ξ + C.noncompactShift) A • v)
     (hpos : ∀ Y : positiveRootSubalgebra D.h D.positiveElement, T.action (Y : P.k) v = 0) :

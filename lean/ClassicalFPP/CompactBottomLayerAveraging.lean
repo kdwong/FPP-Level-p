@@ -1,6 +1,8 @@
 import ClassicalFPP.CompactLeviUntwistedContraction
 import ClassicalFPP.CompactLeviConjugateQuotient
 import ClassicalFPP.CompactRelativeChainMap
+import ClassicalFPP.CompactRelativeTermNaturality
+import ClassicalFPP.HomAlongCoaction
 
 noncomputable section
 
@@ -11,11 +13,13 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.RationalInduction
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.RationalInduction
 open ClassicalFPP.LieCochain
 open scoped TensorProduct ComplexConjugate BigOperators
 
 namespace ClassicalFPP.ProperThetaStableParabolic
+
+open private determinant_coaction from ClassicalFPP.CompactRelativeTermNaturality
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -24,7 +28,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "M" => Q.compactLieAtLeviGroup hC
@@ -75,11 +79,11 @@ theorem compactOppositeNilradicalQuotientHom_toLinearMap :
   change (H).toSubmodule.mkQ.comp ((J).incl.toLinearMap.comp (N).incl.toLinearMap) = (jN)
   exact Q.compactOppositeNilradical_quotient_inclusion hC
 
-variable (Z : GKModule.{u} Q.leviPair)
+variable (Z : Representations.{u} Q.leviPair)
 
 local notation "VZ" => Q.compactOppositeLeviCoefficient hC hB Z
 local notation "I" => Q.compactOppositeInducedPair hC Z hB
-local notation "UM" => StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z)
+local notation "UM" => StableSubmodule.asGK (Q.oppositeInducedCompactSubmodule hC Z)
 
 private def averagingBottomLayerRealization : (I) ≅ (UM) :=
   Classical.choose (Q.exists_compactOppositeInducedPair_iso hC Z hB)
@@ -93,8 +97,11 @@ def compactBottomLayerGeneratorComoduleHom :
     Hom ℂ B (VZ).V (UM).V := by
   letI := (VZ).coaction; letI := (I).coaction; letI := (UM).coaction
   let j : Hom ℂ B (VZ).V (I).V :=
-    ⟨compactLieInducedGenerator (J) (VZ).action,
-      generator_rational (J) (VZ).action (M).adjoint (hM) (O).adjoint (VZ).coaction
+    ⟨compactLieInducedGenerator (J) (VZ).action, by
+      change _ = (I).coact.comp _
+      unfold Representations.coact compactOppositeInducedPair
+      rw [pairModule_coaction]
+      exact generator_rational (J) (VZ).action (M).adjoint (hM) (O).adjoint (VZ).coaction
         (hO) (inducing_covariance (J) (O) (VZ))⟩
   exact (toComoduleHom (morphism_intertwines (EU).hom)).comp j
 
@@ -102,9 +109,9 @@ theorem compactBottomLayerGeneratorComoduleHom_apply (z : (VZ).V) :
     Q.compactBottomLayerGeneratorComoduleHom hC hB Z z =
       linearMap (EU).hom (compactLieInducedGenerator (J) (VZ).action z) := rfl
 
-variable (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
-  (Y₀ : GKModule.{u} (Q.compactLieAtLeviGroup hC))
-  (bX : StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z) ⟶ Y₀)
+variable (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (Y₀ : Representations.{u} (Q.compactLieAtLeviGroup hC))
+  (bX : StableSubmodule.asGK (Q.oppositeInducedCompactSubmodule hC Z) ⟶ Y₀)
 
 local instance averagingRestrictedFinite :
     FiniteDimensional ℂ (restrictCompact (Q.compactLiePairRestriction hC) T).V :=
@@ -128,8 +135,11 @@ private def averagingCoefficientHom :
     (toComoduleHom (morphism_intertwines bX)).comp
       (Q.compactBottomLayerGeneratorComoduleHom hC hB Z)
   let i : Hom ℂ B (TO).V (TD).V := ⟨LinearMap.id, by
-    simp only [TensorProduct.map_id, LinearMap.id_comp, LinearMap.comp_id]⟩
-  exact Hom.tensorMap f i
+    rw [TensorProduct.map_id, LinearMap.id_comp, LinearMap.comp_id]
+    exact restrictLieFunctor_coact (LieSubalgebra.incl (J))
+      (Q.compactOppositeParabolicPair_inclusion hC hB) (hO) (TD)⟩
+  exact homAlongCoaction (tensorProduct_coaction (VZ) (TO) hB).symm
+    (tensorProduct_coaction Y₀ (TD) hB).symm (Hom.tensorMap f i)
 
 private theorem averagingCoefficientHom_tmul (z : (VZ).V) (t₀ : (TD).V) :
     Q.averagingCoefficientHom hC hB Z T Y₀ bX (z ⊗ₜ[ℂ] t₀) =
@@ -148,15 +158,18 @@ local notation "tr" => trace_quotientAdjoint_eq_zero_of_normalizedIntegral (H) (
   (CompactHecke.integralAtTrivial_left D hD i₀ h₀)
   (CompactHecke.integralAtTrivial_one D hD i₀ h₀) P.trace_ad_k
 local notation "uY" => Q.compactLeviDeterminantUntwist hC hB (tr) (YX) ε
-local notation "cD" => determinantCoefficientComodule (cW) (GKModule.coaction (YX)) hB (Module.finrank ℂ (W))
-local notation "Yt" => Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (W)) (W)) ⊗[ℂ] (GKModule.V (YX))
+local notation "cD" => determinantCoefficientComodule (cW) (Representations.coaction (YX)) hB (Module.finrank ℂ (W))
+local notation "Yt" => Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ (W)) (W)) ⊗[ℂ] (Langlands.HarishChandra.GK.V (YX))
 
 private def averagingUntwistedCoefficientHom :
     letI := (CY).coaction; letI := cD
     Hom ℂ B (CY).V (Yt) := by
   letI := (CY).coaction; letI := (YX).coaction; letI := cD
-  exact (toComoduleHom (morphism_intertwines (uY).inv)).comp
-    (Q.averagingCoefficientHom hC hB Z T Y₀ bX)
+  let v : Hom ℂ B (YX).V (Yt) :=
+    homAlongCoaction (rfl : (YX).coaction = (YX).coaction)
+      (determinant_coaction (H) (M) (HP) (hM) (hi) hB (hinc) (hder) (tr) (YX))
+      (toComoduleHom (morphism_intertwines (uY).inv))
+  exact v.comp (Q.averagingCoefficientHom hC hB Z T Y₀ bX)
 
 /-- The actual nilradical representative before taking compact coinvariants,
 applying the prescribed coefficient morphism and inverse determinant untwisting.
@@ -213,11 +226,11 @@ theorem compactBottomLayerAbsoluteDualityHom_average_sum
     (z : α → (VZ).V) (t₀ : α → (TD).V) :
     letI := rationalChainComodule (cN) (CY).coaction n
     letI := rationalChainComodule (cW) (cD) n
-    CompactHecke.averageAtTrivial D hD i₀
+    CompactHecke.averageAtTrivial (V := Chains (W) (Yt) n) D hD i₀
       (∑ a ∈ s, exteriorPower.map n (jN) (w a) ⊗ₜ[ℂ]
         (ε.symm 1 ⊗ₜ[ℂ]
           (linearMap bX (linearMap (EU).hom (compactLieInducedGenerator (J) (VZ).action (z a))) ⊗ₜ[ℂ] t₀ a))) =
-      (F n) (CompactHecke.averageAtTrivial D hD i₀
+      (F n) (CompactHecke.averageAtTrivial (V := Chains (N) (CY).V n) D hD i₀
         (∑ a ∈ s, w a ⊗ₜ[ℂ] (z a ⊗ₜ[ℂ] t₀ a))) := by
   letI := rationalChainComodule (cN) (CY).coaction n
   letI := rationalChainComodule (cW) (cD) n
@@ -226,7 +239,7 @@ theorem compactBottomLayerAbsoluteDualityHom_average_sum
         (ε.symm 1 ⊗ₜ[ℂ]
           (linearMap bX (linearMap (EU).hom (compactLieInducedGenerator (J) (VZ).action (z a))) ⊗ₜ[ℂ] t₀ a)) := by
     simp only [map_sum, Q.compactBottomLayerAbsoluteDualityHom_tmul hC hB Z T Y₀ bX D hD i₀ h₀ ε]
-  exact (congrArg (CompactHecke.averageAtTrivial D hD i₀) hf.symm).trans
+  exact (congrArg (CompactHecke.averageAtTrivial (V := Chains (W) (Yt) n) D hD i₀) hf.symm).trans
     (Q.compactBottomLayerAbsoluteDualityHom_average hC hB Z T Y₀ bX D hD i₀ h₀ ε n _).symm
 
 end ClassicalFPP.ProperThetaStableParabolic

@@ -20,7 +20,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B)
+  [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
@@ -216,8 +217,12 @@ private theorem compactLeviQuotientExterior_grading_description (t : AlgebraicGr
   let X := relativeExteriorGKModule (H) (K) (L) (Q.compactLieAtLeviGroup_preservesBracket hC)
     (Q.compactLeviTangentPair_adjoint hC hB) hB (Q.compactLeviTangentPair_inclusion hC hB)
     (Q.compactLieAtLeviGroup_adjoint_differential hC) n
-  have hX : exteriorAction G n = coactComponent (tangentFunctional B t) (M := ⋀[ℂ]^n W) :=
-    X.differential t
+  have hX : exteriorAction G n = coactComponent (tangentFunctional B t) (M := ⋀[ℂ]^n W) := by
+    have hc : X.coaction = exteriorPowerComodule (c) n :=
+      (inferInstance : (L).Presentation).action_injective X.action_coaction
+    have heq := X.differential t
+    rw [hc] at heq
+    exact heq
   rw [hX] at he hup htop
   refine ⟨he.1, he.2, hup, htop, ?_⟩
   intro hn

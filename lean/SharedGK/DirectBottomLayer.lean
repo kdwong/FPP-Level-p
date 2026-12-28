@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.OppositeComparison
 import SharedGK.Intersection
 import SharedGK.CompactPairs

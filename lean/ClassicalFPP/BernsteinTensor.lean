@@ -18,7 +18,7 @@ variable {C B ι κ g : Type*} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [Ho
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
 
@@ -38,7 +38,7 @@ local notation "RE" => rightEnvelopingQuotient D hD hDfin P hP
 local notation "RC" => rightCompactQuotient D hD hDfin P hP
 local notation "pull" => CompactHecke.pullback r.coordinate.toCoalgHom
 
-variable (X : GKModule Q)
+variable (X : Representations Q)
 
 private def sourceActionLinear : ℋ₀ →ₗ[ℂ] Module.End ℂ X.V :=
   let a := action S hS hSfin hQ X
@@ -109,7 +109,7 @@ theorem bernstein_localUnit (x : bernsteinCarrier D hD hDfin S hS hSfin r hP hQ 
       (ofTensor D hD hDfin P hP (1 ⊗ₜ[ℂ] CompactHecke.localUnit D hD t)))
     (exists_left_localUnit D hD hDfin P hP) x
 
-variable {Y Z : GKModule Q}
+variable {Y Z : Representations Q}
 
 /-- A map of joint modules induces a map on degree-zero Bernstein induction. -/
 def bernsteinMap (f : X.V →ₗ[ℂ] Y.V) (hf : X.Intertwines Y f) :

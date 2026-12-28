@@ -13,20 +13,20 @@ noncomputable section
 set_option maxHeartbeats 1050000
 
 open CategoryTheory CategoryTheory.Limits Opposite WithConv Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.PairHecke ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.PairHecke ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g}
+  {P : GKCoordinates B g} [P.Presentation]
 
 /-- In the compact category, composition and trace bound the space of
 maps onto an irreducible projective type by its multiplicity space. -/
 private theorem finite_and_finrank_compactHom_out_le_in
-    {W M : GKModule.{u} P} [FiniteDimensional ℂ W.V] [Projective W]
+    {W M : Representations.{u} P} [FiniteDimensional ℂ W.V] [Projective W]
     [FiniteDimensional ℂ (W ⟶ M)] (hW : W.IsIrreducible) :
     Module.Finite ℂ (M ⟶ W) ∧ Module.finrank ℂ (M ⟶ W) ≤ Module.finrank ℂ (W ⟶ M) := by
   let t : (M ⟶ W) →ₗ[ℂ] Module.Dual ℂ (W ⟶ M) :=
@@ -56,7 +56,7 @@ second compact map from that type. -/
 theorem exists_nonzero_pairing_of_compact_map
     (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    {N T : GKModule.{u} P} [FiniteDimensional ℂ T.V] [Projective T]
+    {N T : Representations.{u} P} [FiniteDimensional ℂ T.V] [Projective T]
     (hT : T.IsIrreducible) (H : N.InvariantHermitianForm γ) (hH : H.toForm.Nondegenerate)
     (b : T.InvariantHermitianForm γ) (hb : b.toForm.Nondegenerate) (f : T ⟶ N) (hf : f ≠ 0) :
     ∃ (e : T ⟶ N) (t t' : T.V), H.toForm (linearMap e t) (linearMap f t') ≠ 0 := by
@@ -96,7 +96,7 @@ compact type detects the entire multiplicity in the selected quotient.
 The two compact reference forms only identify the test types with their
 Hermitian duals. -/
 theorem compactMultiplicity_le_of_reverse_pairing
-    {k : Type u} [LieRing k] [LieAlgebra ℂ k] {K : PairCoordinates B k}
+    {k : Type u} [LieRing k] [LieAlgebra ℂ k] {K : GKCoordinates B k} [K.Presentation]
     (j : k →ₗ⁅ℂ⁆ g) (hj : Function.Injective j)
     (ht : j.comp K.inclusion = P.inclusion)
     (ha : (j.toLinearMap.rTensor B).comp K.adjoint.coact = P.adjoint.coact.comp j.toLinearMap)
@@ -104,8 +104,8 @@ theorem compactMultiplicity_le_of_reverse_pairing
     (hc : ∀ x, j (c x) = γ.lie (j x))
     (hB : AlgebraicPointsSeparate B) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hK : EnvelopingCoaction.PreservesBracket K.adjoint)
-    {N S X : GKModule.{u} P} (i : S ⟶ N) (hi : Function.Injective (linearMap i)) (q : S ⟶ X)
-    (H : N.InvariantHermitianForm γ) (T W : GKModule.{u} K)
+    {N S X : Representations.{u} P} (i : S ⟶ N) (hi : Function.Injective (linearMap i)) (q : S ⟶ X)
+    (H : N.InvariantHermitianForm γ) (T W : Representations.{u} K)
     [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ W.V] [Projective T] [Projective W]
     (hT : T.IsIrreducible) (hW : W.IsIrreducible)
     (bT : T.InvariantHermitianForm (PairConjugation.restrictLie γ j hj ht ha c hc))
@@ -249,9 +249,9 @@ theorem compactMultiplicity_le_of_reverse_pairing
   exact ht_dim.trans (hd.trans (LinearMap.finrank_le_finrank_of_injective hqW))
 
 /-- The inverse image of a submodule along a morphism, with its maps to both modules. -/
-theorem exists_inverseImage_pair {S W Y : GKModule.{u} P}
+theorem exists_inverseImage_pair {S W Y : Representations.{u} P}
     (a : W ⟶ Y) (i : S ⟶ Y) (hi : Function.Injective (linearMap i)) :
-    ∃ (N : GKModule.{u} P) (k : N ⟶ W) (c : N ⟶ S),
+    ∃ (N : Representations.{u} P) (k : N ⟶ W) (c : N ⟶ S),
       Function.Injective (linearMap k) ∧ k ≫ a = c ≫ i ∧
       ∀ (w : W.V) (s : S.V), linearMap a w = linearMap i s →
         ∃ n, linearMap k n = w ∧ linearMap c n = s := by
@@ -280,16 +280,16 @@ theorem exists_inverseImage_pair {S W Y : GKModule.{u} P}
 domain of a comparison. -/
 theorem isPairSubquotient_of_compactHom_surjective
     {g' : Type u} [LieRing g'] [LieAlgebra ℂ g']
-    {P' : PairCoordinates B g'} (j₀ : g' →ₗ⁅ℂ⁆ g)
+    {P' : GKCoordinates B g'} [P'.Presentation] (j₀ : g' →ₗ⁅ℂ⁆ g)
     (hj : j₀.comp P'.inclusion = P.inclusion)
     (ha₀ : (j₀.toLinearMap.rTensor B).comp P'.adjoint.coact = P.adjoint.coact.comp j₀.toLinearMap)
-    {S W Y X : GKModule.{u} P} (T : GKModule.{u} P')
+    {S W Y X : Representations.{u} P} (T : Representations.{u} P')
     (a : W ⟶ Y) (i : S ⟶ Y) (q : S ⟶ X)
     (hi : Function.Injective (linearMap i)) (hX : X.IsIrreducible)
     (hocc : ∃ j : T ⟶ (restrictLieFunctor j₀ hj ha₀).obj X, j ≠ 0)
     (ha : Function.Surjective (fun j : T ⟶ (restrictLieFunctor j₀ hj ha₀).obj W ↦ j ≫ (restrictLieFunctor j₀ hj ha₀).map a))
     (hq : Function.Surjective (fun j : T ⟶ (restrictLieFunctor j₀ hj ha₀).obj S ↦ j ≫ (restrictLieFunctor j₀ hj ha₀).map q)) :
-    GKModule.IsSubquotient X W := by
+    Representations.IsSubquotient X W := by
   obtain ⟨j, hj'⟩ := hocc
   obtain ⟨s, hs⟩ := hq j
   obtain ⟨w, hw⟩ := ha (s ≫ (restrictLieFunctor j₀ hj ha₀).map i)
@@ -310,16 +310,16 @@ theorem isPairSubquotient_of_compactHom_surjective
 of the second submodule wherever the first has the ambient multiplicity. -/
 theorem exists_intersection_restrictLieHom_bijective
     {g' : Type u} [LieRing g'] [LieAlgebra ℂ g']
-    {P' : PairCoordinates B g'} (j : g' →ₗ⁅ℂ⁆ g)
+    {P' : GKCoordinates B g'} [P'.Presentation] (j : g' →ₗ⁅ℂ⁆ g)
     (hj : j.comp P'.inclusion = P.inclusion)
     (ha₀ : (j.toLinearMap.rTensor B).comp P'.adjoint.coact = P.adjoint.coact.comp j.toLinearMap)
-    {S W Y : GKModule.{u} P} (a : W ⟶ Y) (i : S ⟶ Y)
+    {S W Y : Representations.{u} P} (a : W ⟶ Y) (i : S ⟶ Y)
     (ha : Function.Injective (linearMap a)) (hi : Function.Injective (linearMap i)) :
     let Res := restrictLieFunctor j hj ha₀
-    ∃ (N : GKModule.{u} P) (k : N ⟶ W) (c : N ⟶ S),
+    ∃ (N : Representations.{u} P) (k : N ⟶ W) (c : N ⟶ S),
       Function.Injective (linearMap k) ∧ Function.Injective (linearMap c) ∧
       k ≫ a = c ≫ i ∧
-      ∀ T : GKModule.{u} P',
+      ∀ T : Representations.{u} P',
         Function.Surjective (fun w : T ⟶ Res.obj W ↦ w ≫ Res.map a) →
         Function.Bijective (fun n : T ⟶ Res.obj N ↦ n ≫ Res.map c) := by
   let Res := restrictLieFunctor j hj ha₀
@@ -356,16 +356,16 @@ theorem exists_intersection_restrictLieHom_bijective
 irreducible subquotient detected by that space. -/
 theorem isPairSubquotient_quotient_of_restrictLieHom_injective
     {g' : Type u} [LieRing g'] [LieAlgebra ℂ g']
-    {P' : PairCoordinates B g'} (j : g' →ₗ⁅ℂ⁆ g)
+    {P' : GKCoordinates B g'} [P'.Presentation] (j : g' →ₗ⁅ℂ⁆ g)
     (hj : j.comp P'.inclusion = P.inclusion)
     (ha : (j.toLinearMap.rTensor B).comp P'.adjoint.coact = P.adjoint.coact.comp j.toLinearMap)
-    {S Y N X : GKModule.{u} P} (T : GKModule.{u} P') [Projective T]
+    {S Y N X : Representations.{u} P} (T : Representations.{u} P') [Projective T]
     (i : S ⟶ Y) (r : S ⟶ X) (q : Y ⟶ N) (hi : Function.Injective (linearMap i))
     (hr : Function.Surjective (linearMap r)) (hX : X.IsIrreducible)
     (hocc : ∃ v : T ⟶ (restrictLieFunctor j hj ha).obj X, v ≠ 0)
     (hq : Function.Injective (fun w : T ⟶ (restrictLieFunctor j hj ha).obj Y ↦
       w ≫ (restrictLieFunctor j hj ha).map q)) :
-    GKModule.IsSubquotient X N := by
+    Representations.IsSubquotient X N := by
   let Res := restrictLieFunctor j hj ha
   let f := i ≫ q
   let k := kernelInclusion f
@@ -406,8 +406,8 @@ local notation "D" => restrictedHermitianDualFunctor γ hB hP
 /-- Exact restricted Hermitian duality carries subquotients to subquotients. -/
 theorem restrictedHermitianDual_isPairSubquotient
     (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-    {X Y : GKModule.{u} P} (h : GKModule.IsSubquotient X Y) :
-    GKModule.IsSubquotient ((D).obj (op X)) ((D).obj (op Y)) := by
+    {X Y : Representations.{u} P} (h : Representations.IsSubquotient X Y) :
+    Representations.IsSubquotient ((D).obj (op X)) ((D).obj (op Y)) := by
   obtain ⟨S, i, q, hi, hq⟩ := h
   letI : Mono i := mono_of_injective i hi
   letI : Epi q := epi_of_surjective q hq
@@ -424,4 +424,4 @@ theorem restrictedHermitianDual_isPairSubquotient
   obtain ⟨n, _, hn⟩ := hc w s hw
   exact ⟨n, hn⟩
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

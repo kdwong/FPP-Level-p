@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import TauCeti.Algebra.Coalgebra.Comodule.Hom
 import Mathlib.LinearAlgebra.TensorProduct.Map
 

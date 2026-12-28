@@ -8,7 +8,7 @@ noncomputable section
 
 set_option quotPrecheck false
 
-open Langlands.RealCoveringGroups LieAlgebra ClassicalFPP.GKModule
+open Langlands.RealCoveringGroups LieAlgebra ClassicalFPP.Representations
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -18,11 +18,11 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (Z : GKModule.{u} Q.leviPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (Z : Representations.{u} Q.leviPair)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
-private abbrev normalizedObject : GKModule.{u} Q.ambientPair := Q.normalizedCoinduced.{u, u, u} Z
+private abbrev normalizedObject : Representations.{u} Q.ambientPair := Q.normalizedCoinduced.{u, u, u} Z
 
 local notation "X" => normalizedObject Q Z
 local notation "d" => (Q.normalizedParabolic Z).action

@@ -10,14 +10,14 @@ open scoped TensorProduct DirectSum RingTheory.LinearMap
 namespace ClassicalFPP.PairHecke
 
 variable {C ι g : Type*} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates C g}
-  (X : GKModule P) (hC : AlgebraicPointsSeparate C)
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates C g} [P.Presentation]
+  (X : Representations P) (hC : AlgebraicPointsSeparate C)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ g
 local notation "C⋆" => WithConv (C →ₗ[ℂ] ℂ)
-local notation "Xdual" => GKModule.restrictedDualModule X hC hP
-local notation "ρ" => UniversalEnvelopingAlgebra.lift ℂ (GKModule.action Xdual)
+local notation "Xdual" => Representations.restrictedDualModule X hC hP
+local notation "ρ" => UniversalEnvelopingAlgebra.lift ℂ (Representations.action Xdual)
 
 private abbrev dualEvaluation : (Xdual).V →ₗ[ℂ] Module.Dual ℂ X.V :=
   restrictedDualEvaluation X.coaction hC
@@ -30,7 +30,7 @@ private theorem enveloping_transpose (u : U) :
   | ι x =>
     refine ⟨-(X.action x : Module.End ℂ X.V), fun t v ↦ ?_⟩
     rw [UniversalEnvelopingAlgebra.lift_ι_apply, LinearMap.neg_apply, map_neg]
-    exact GKModule.restrictedDualModule_action_apply X hC hP x t v
+    exact Representations.restrictedDualModule_action_apply X hC hP x t v
   | algebraMap z =>
     refine ⟨z • LinearMap.id, fun t v ↦ ?_⟩
     rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one, LinearMap.smul_apply,
@@ -79,6 +79,10 @@ theorem rationalDual_action_has_transpose (k : ℋ) :
       (LinearMap.tensorComponent (convolutionAntipode (f : C⋆)).ofConv).comp X.coact
     refine ⟨B.comp A, fun t v ↦ ?_⟩
     rw [pairAction_tmul_apply, hA]
+    have ec := congrArg (fun d : TauCeti.Comodule ℂ C (Xdual).V ↦ d.coact t)
+      (show (Xdual).coaction = restrictedDualCoaction X.coaction hC from
+        (inferInstance : P.Presentation).action_injective (Representations.action_coaction (Xdual)))
+    refine (congrArg (fun v' ↦ ε (LinearMap.tensorComponent (f : C⋆).ofConv v') (A v)) ec).trans ?_
     exact LinearMap.congr_fun
       (restrictedDual_fullDualAction X.coaction hC (f : C⋆) t) (A v)
 

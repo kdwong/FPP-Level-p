@@ -10,15 +10,18 @@ noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] Langlands.HarishChandra.ofActions
 
 universe u
 
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates C g} {Q : PairCoordinates B g}
-  (r : PairCoordinates.CompactRestriction P Q)
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T : GKModule.{u} P)
+  (T : Representations.{u} P)
 
 local notation "Res" => restrictCompactFunctor r
 local notation "T₀" => restrictCompact r T
@@ -39,10 +42,10 @@ def restrictCompactTensorIso : F ⋙ Res ≅ Res ⋙ F₀ :=
         atPoint p (tensorProduct (restrictCompact r X) T₀ hB).coaction (x ⊗ₜ[ℂ] t)
       let q := p.comp r.coordinate.toAlgHom
       exact (restrictCompact_atPoint r (tensorProduct X T hC) p _).trans
-        ((atPoint_tensor q X.coaction T.coaction x t).trans
+        ((tensorProduct_atPoint hC X T q x t).trans
           ((congrArg₂ (fun (a : X.V) (b : T.V) ↦ a ⊗ₜ[ℂ] b)
             (restrictCompact_atPoint r X p x).symm (restrictCompact_atPoint r T p t).symm).trans
-            (atPoint_tensor p (restrictCompact r X).coaction (T₀).coaction x t).symm))
+            (tensorProduct_atPoint hB (restrictCompact r X) T₀ p x t).symm))
     exact LinearMap.congr_fun hp z) (fun _ ↦ hom_ext rfl)
 
 variable [FiniteDimensional ℂ T.V]
@@ -73,14 +76,14 @@ local instance tensorDual_preservesInjectives : (G₀).PreservesInjectiveObjects
 
 /-- Tensoring an injective resolution by the restricted dual coefficient computes
 the right derived functor on the corresponding tensor product. -/
-def zuckermanTensorDualResolution (Y : GKModule.{u} Q) (I : CategoryTheory.InjectiveResolution Y) :
+def zuckermanTensorDualResolution (Y : Representations.{u} Q) (I : CategoryTheory.InjectiveResolution Y) :
     CategoryTheory.InjectiveResolution ((G₀).obj Y) :=
   RightDerived.mapInjectiveResolution (G₀) I
 
 set_option maxHeartbeats 800000 in
 /-- The projection formula for the right derived Zuckerman functors. -/
 def zuckermanDerivedTensorDualIsoObj (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-    (Y : GKModule.{u} Q) (I : CategoryTheory.InjectiveResolution Y) (n : ℕ) :
+    (Y : Representations.{u} Q) (I : CategoryTheory.InjectiveResolution Y) (n : ℕ) :
     (G).obj ((zuckermanDerived hP hQ r.coordinate.toCoalgHom.toLinearMap n).obj Y) ≅
       (zuckermanDerived hP hQ r.coordinate.toCoalgHom.toLinearMap n).obj ((G₀).obj Y) := by
   letI := enoughInjectives hQ
@@ -93,4 +96,4 @@ def zuckermanDerivedTensorDualIso (hQ : EnvelopingCoaction.PreservesBracket Q.ad
   letI := enoughInjectives hQ
   exact RightDerived.projectionIso Γ G G₀ (zuckermanTensorDualIso r hC hB T hP) n
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

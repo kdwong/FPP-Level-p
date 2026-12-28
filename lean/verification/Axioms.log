@@ -5,6 +5,10 @@
 'ClassicalFPP.theorem23_harishChandra' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClassicalFPP.theorem23_harishChandra_full' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClassicalFPP.theorem23_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.theorem23_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.theorem23_left_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.theorem23_left_multiplicities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.theorem23_multiplicity_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClassicalFPP.ABPTV.rightInductionIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClassicalFPP.ABPTV.leftInductionIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClassicalFPP.ABPTV.induced_joint_subquotient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -35,6 +39,7 @@
 'ClassicalFPP.inertia_real_smul_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClassicalFPP.BottomLayerFormEmbedding.scalar_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Langlands.HarishChandra.comoduleEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.HarishChandra.instAbelianGK' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Langlands.HarishChandra.GK.coaction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Langlands.HarishChandra.GK.coaction_action' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Langlands.HarishChandra.GK.coaction_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -122,6 +127,68 @@
  Classical.choice,
  Quot.sound]
 'ClassicalFPP.theorem23_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.theorem23_identity_multiplicities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.leftCompactInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.leftBottomLayerMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.leftImageInQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.leftImageInQuotient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.prescribed_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.comparesBottomLayers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.exists_left_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.CorrespondsLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.SelectedLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.selectedLeft_of_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.IsMultiplicityForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.copiesIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.MultiplicityTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.MultiplicityTransfer.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.MultiplicityTransfer.inequalities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.IsMultiplicityForm.isotypic_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.IsMultiplicityForm.negative_in_isotypic_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ABPTV.IsMultiplicityForm.negative_in_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.IsMultiplicityForm.negative_in_isotypic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.compact_signature_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.IsMultiplicityForm.nondegenerate_of_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ABPTV.IsMultiplicityForm.exists_pos_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.IsMultiplicityForm.inertia_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.invariant_reference_of_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.exists_multiplicityForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.multiplicityTransfer_of_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.simultaneous_twist_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.MultiplicityInequalities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.exists_copy_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.finite_compact_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.compactCopiesIso_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.FullMultiplicityLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.MultiplicitySignatureInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.inequalities_of_rational_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.multiplicities_of_datum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.unique_of_left_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.SelectedLeftWithMultiplicities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.selectedLeftWithMultiplicities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.CorrespondingLeviDatum.multiplicity_le_of_selected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ABPTV.CorrespondingLeviDatum.exists_multiplicity_pairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ABPTV.CorrespondingLeviDatum.normalize_multiplicity_pairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.inertia_add_eq_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.BottomLayerCartan.exists_leviMultiplicity_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.exists_bottomLayer_intertwiner_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.selectedMultiplicityComparison_of_tensorLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Langlands.RealCoveringGroups.HarishChandraPair.Stable.induction_preservesMonomorphisms' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -162,6 +229,201 @@
 'ClassicalFPP.ABPTV.compactComparison_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClassicalFPP.ABPTV.compactEvaluation_derived_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClassicalFPP.ABPTV.bottomLayer_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.equal_values_of_inducing_generators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.ordinary_comparison_on_generators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.compact_square_of_mate_evaluations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.comparison_of_compatible_generators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.comparison_of_compatible_restrictions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.hermitianInductionComparison_compactLie_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.hermitianInductionComparison_compactLie' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.hermitianInductionComparison_compactLie_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.hermitianInductionComparison_compactLie_homology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.Representations.homology_of_restricted_dual_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.PairHecke.derivedHermitianComparison_of_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.derivedHermitianInductionComparison_compactLie' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.HomologyComparison.induced_pairing_of_comparisons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.HomologyComparison.induced_pairing_pullback_comp' depends on axioms: [propext]
+'ClassicalFPP.ProperThetaStableParabolic.derivedHermitianInductionFormMap_compactLie' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.derivedHermitianInductionFormMap_bottomLayer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.derivedHermitianInductionPairing_bottomLayer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.derivedHermitianInductionPairing_positive_on_bottomLayerImage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.exists_leftBottomLayer_pairing_of_compactComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.exists_leftBottomLayer_pairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.HomologyComparison.dualComparisonOnComplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.HomologyComparison.dualRestrictionOnComplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.HomologyComparison.restrict_homology_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.HomologyComparison.derivedComparison_of_homology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.compactComparison_leftBottomLayer_identities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.exists_comparisonImage_pairing_on_leviTensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.exists_bottomLayerComparison_radicalQuotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.exists_selectedQuotient_leviTensorLift_of_range_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.Representations.DualRestrictionOnHomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.Representations.dualRestrictionOnHomology_of_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.HomologyComparison.derivedSquare_of_resolutions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.PairHecke.derivedHermitianComparison_homology_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.Representations.DualRestrictionOnHomology.project' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.Representations.dualRestrictionOnHomology_of_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.Representations.restrictedHermitianFunctorEvaluation_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.Representations.positive_on_image_of_pairing_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.PairHecke.derivedHermitianComparison_of_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.postcompose_bijective_of_detected_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.compactBottomLayer_mappedLeviTensor_range_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.Representations.range_homTensorEvaluation_le_iff_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.exists_selectedQuotient_calibrated_lift_of_range_le_hc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.exists_simultaneous_selectedQuotient_calibrated_lifts_of_generating_types_hc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.exists_simultaneous_selectedQuotient_calibrated_lifts_hc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ABPTV.firstLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.InvariantHermitianForm.PositiveOnFirstNoncompactLevel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ABPTV.HermitianCriterionStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.BottomLayerCartan.compactNilradicalTensorMultiplicityExact_of_lowest_hc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.BottomLayerCartan.isHermitian_of_prescribedLeviForm_hc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.BottomLayerCartan.isHermitian_of_prescribedLeviForm_of_real_weight_hc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.BottomLayerCartan.inducing_unique_of_nilradical_subquotients_hc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.BottomLayerCartan.prescribedLeviCohomologyMultiplicity_eq_one_hc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.BottomLayerCartan.prescribedLeviCohomologyMultiplicity_finite_and_le_hc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.BottomLayerCartan.prescribedLeviCohomologyMultiplicity_finite_and_le_of_costBound_hc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.BottomLayerCartan.prescribedLeviCohomology_not_occurs_of_costBound_hc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ProperThetaStableParabolic.exists_finite_coefficient_of_selected_hc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.BottomLayerCartan.exists_hermitianBottomLayerModule_with_selectedSubquotient_hc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.BottomLayerCartan.exists_selectedSource_inside_derivedComparisonImage_hc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.BottomLayerCartan.selectedIsPairSubquotient_derivedOrdinaryComparison_hc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ABPTV.BottomLayerSubquotient.nonempty_of_invariantMultiplicityMap_hc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.BottomLayerCartan.exists_selectedShiftedOccurrence_of_central_shiftedWeight_hc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.BottomLayerCartan.selected_lowest_inverse_of_central_projectedNorm_bound_hc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.BottomLayerCartan.selected_projectedParameter_eq_of_reverse_norm_bound_hc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ABPTV.SelectedCohomologicalDatum.good_range_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ABPTV.SelectedCohomologicalDatum.separated_classical_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ABPTV.SelectedCohomologicalDatum.separated_typeA_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ABPTV.SelectedCohomologicalDatum.terminal_typeB_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ABPTV.SelectedCohomologicalDatum.terminal_typeD_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ClassicalFPP.isHarishChandraModule_comp_automorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Langlands.HarishChandra.GK.isSubquotient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Langlands.HarishChandra.HC.simple_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.restrict_extendLevi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.BottomLayerCartan.projectedPairPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.Representations.simple_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.Representations.action_coaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.goodRange_of_simple_subquotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.theorem23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.inCoordinates_hc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.inCoordinates_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.inCoordinates_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.isHermitian_iff_hermitianOn' depends on axioms: [propext, Classical.choice, Quot.sound]

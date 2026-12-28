@@ -8,12 +8,15 @@ noncomputable section
 open WithConv TauCeti.Comodule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] Langlands.HarishChandra.ofActions
 
 universe u
 
 variable {C g : Type u} [CommRing C] [HopfAlgebra ℂ C] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates C g} (hC : AlgebraicPointsSeparate C) (T U : GKModule.{u} P)
+  {P : GKCoordinates C g} [P.Presentation] (hC : AlgebraicPointsSeparate C) (T U : Representations.{u} P)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A tensor coordinate has matrix coefficient equal to the product of the matrix
@@ -23,12 +26,12 @@ theorem matrixCoefficient_tensorBasis {I J : Type*}
     (t : T.V) (u : U.V) :
     let _ := T.coaction
     let _ := U.coaction
-    let _ := (tensorProduct T U hC).coaction
+    let _ : TauCeti.Comodule ℂ C (T.V ⊗[ℂ] U.V) := (tensorProduct T U hC).coaction
     matrixCoefficient (C := C) ((b.tensorProduct c).coord (i, j)) (t ⊗ₜ[ℂ] u) =
       matrixCoefficient (C := C) (b.coord i) t * matrixCoefficient (C := C) (c.coord j) u := by
   let _ := T.coaction
   let _ := U.coaction
-  let _ := (tensorProduct T U hC).coaction
+  let _ : TauCeti.Comodule ℂ C (T.V ⊗[ℂ] U.V) := (tensorProduct T U hC).coaction
   apply hC
   intro p
   let q : WithConv (C →ₐ[ℂ] ℂ) := toConv p
@@ -36,6 +39,7 @@ theorem matrixCoefficient_tensorBasis {I J : Type*}
     q.ofConv (matrixCoefficient (C := C) (b.coord i) t * matrixCoefficient (C := C) (c.coord j) u)
   rw [map_mul, matrixCoefficient_atPoint (tensorProduct T U hC).coaction,
     matrixCoefficient_atPoint T.coaction, matrixCoefficient_atPoint U.coaction]
+  rw [tensorProduct_coaction]
   change (b.tensorProduct c).coord (i, j)
       (atPoint q.ofConv (tensor ℂ C T.V U.V) (t ⊗ₜ[ℂ] u)) =
     b.coord i (atPoint q.ofConv T.coaction t) * c.coord j (atPoint q.ofConv U.coaction u)
@@ -50,12 +54,12 @@ give inverse matrices in the coordinate algebra. -/
 theorem matrixCoefficient_dual_inverse {J : Type*} [Fintype J] [DecidableEq J]
     (b : Module.Basis J ℂ T.V) (j k : J) :
     let _ := T.coaction
-    let _ := (finiteDualModule hC T).coaction
+    let _ : TauCeti.Comodule ℂ C (Module.Dual ℂ T.V) := (finiteDualModule hC T).coaction
     ∑ i, matrixCoefficient (C := C) (b.coord j) (b i) *
       matrixCoefficient (C := C) (b.dualBasis.coord k) (b.coord i) =
     b.coord j (b k) • (1 : C) := by
   let _ := T.coaction
-  let _ := (finiteDualModule hC T).coaction
+  let _ : TauCeti.Comodule ℂ C (Module.Dual ℂ T.V) := (finiteDualModule hC T).coaction
   apply hC
   intro p
   let q : WithConv (C →ₐ[ℂ] ℂ) := toConv p
@@ -81,4 +85,4 @@ theorem matrixCoefficient_dual_inverse {J : Type*} [Fintype J] [DecidableEq J]
         (mul_comm _ _).trans (map_smul L (b.coord i t) (b i)).symm)).trans h
     _ = _ := by rw [h₁, map_smul, map_one, smul_eq_mul, mul_one]
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

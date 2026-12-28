@@ -10,13 +10,13 @@ open CategoryTheory LieAlgebra Langlands.RealCoveringGroups
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g}
+  {P : GKCoordinates A g} [P.Presentation]
 
 local instance {U V : Type*} [AddCommMonoid U] [Module ℂ U]
     [AddCommMonoid V] [Module ℂ V] [TauCeti.Comodule ℂ A U] [TauCeti.Comodule ℂ A V] :
@@ -27,9 +27,9 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Multiplicity one passes to any subquotient in which the compact type
 still occurs. -/
 theorem finrank_compactHom_eq_one_of_occurring_subquotient
-    (hred : IsLinearlyReductive.{u} A) {L M : GKModule.{u} P}
+    (hred : IsLinearlyReductive.{u} A) {L M : Representations.{u} P}
     {T : Type*} [AddCommGroup T] [Module ℂ T] [FiniteDimensional ℂ T]
-    (c : TauCeti.Comodule ℂ A T) (hsub : GKModule.IsSubquotient L M)
+    (c : TauCeti.Comodule ℂ A T) (hsub : Representations.IsSubquotient L M)
     (hocc : letI := c; letI := L.coaction
       ∃ f : TauCeti.Comodule.Hom ℂ A T L.V, f.toLinearMap ≠ 0)
     (hm : letI := c; letI := M.coaction
@@ -66,7 +66,7 @@ theorem finrank_compactHom_eq_one_of_occurring_subquotient
       (LinearMap.finrank_le_finrank_of_injective hI)
   omega
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations
 
 namespace ClassicalFPP.BottomLayerCartan
 
@@ -76,13 +76,13 @@ variable {A₀ B g₀ V : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
-  {P : CartanPair A₀ g₀} {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   (C : BottomLayerCartan D Q)
 
 /-- Occurrence of a simple compact Levi representation depends only on its
 highest weight for the given compact Levi Cartan. -/
 theorem leviType_occurs_of_same_highestWeight
-    (L : GKModule.{u} Q.leviPair) (τ σ : LeviCompactType B) (ξ : C.Weight)
+    (L : Representations.{u} Q.leviPair) (τ σ : LeviCompactType B) (ξ : C.Weight)
     (hτ : C.IsLeviHighestWeight τ ξ) (hσ : C.IsLeviHighestWeight σ ξ)
     (hσL : σ.Occurs L.coaction) : τ.Occurs L.coaction := by
   letI := τ.action
@@ -101,28 +101,5 @@ theorem leviType_occurs_of_same_highestWeight
   have hzero := LinearMap.congr_fun hz w
   change b.toLinearMap (f.toLinearMap w) = 0 at hzero
   simpa only [hfw, LinearMap.zero_apply] using hzero
-
-variable {X : HarishChandraAction P V} {μ lambdaA : C.Weight}
-
-/-- Once the inverse comparison places each inducing module in the same
-nilradical cohomology, multiplicity one there proves inducing-datum
-uniqueness. The prescribed highest weight identifies the compact types. -/
-theorem inducing_unique_of_nilradical_subquotients
-    (hred : IsLinearlyReductive.{u} B) (Z : CorrespondingLeviDatum C X μ lambdaA)
-    (M : GKModule.{u} Q.leviPair)
-    (hm : letI := Z.lowestType.action; letI := M.coaction
-      Module.finrank ℂ (TauCeti.Comodule.Hom ℂ B (Fin Z.lowestType.dim → ℂ) M.V) = 1)
-    (hsub : ∀ W : CorrespondingLeviDatum C X μ lambdaA,
-      GKModule.IsSubquotient W.inducing M) :
-    ∀ W : CorrespondingLeviDatum C X μ lambdaA, Nonempty (Z.inducing ≅ W.inducing) := by
-  intro W
-  have hweight : Z.lowestWeight = W.lowestWeight :=
-    add_right_cancel (Z.weight_shift.symm.trans W.weight_shift)
-  have hocc : Z.lowestType.Occurs W.inducing.coaction :=
-    C.leviType_occurs_of_same_highestWeight W.inducing Z.lowestType W.lowestType
-      W.lowestWeight (hweight ▸ Z.lowest.2.1) W.lowest.2.1 W.lowest.1
-  exact GKModule.nonempty_iso_of_irreducible_subquotients_of_compact_multiplicity_one
-    C.leviPoints hred Z.irreducible W.irreducible (hsub Z) (hsub W) Z.lowestType.action
-    Z.lowestType.simple.2 Z.lowest.1 hocc hm
 
 end ClassicalFPP.BottomLayerCartan

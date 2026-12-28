@@ -29,15 +29,15 @@ instance cochainNatTotalSigns : (ComplexShape.up ℕ).TensorSigns where
 
 end ClassicalFPP
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {A g : Type*} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g}
+  {P : GKCoordinates A g} [P.Presentation]
 
 set_option hygiene false in
-local notation "C" => GKModule.{u} P
+local notation "C" => Representations.{u} P
 local notation "s" => ComplexShape.up ℕ
 
 private theorem cochainNat_prev (n : ℕ) : (s).prev n = n.pred := by
@@ -962,4 +962,4 @@ theorem total_quotient_quasiIso_of_horizontal
     (hT.homology_exact₃ n (n + 1) (show (s).Rel n (n + 1) from rfl)).epi_f ((h₀ (n + 1)).eq_of_tgt _ _)
   exact isIso_of_mono_of_epi _
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

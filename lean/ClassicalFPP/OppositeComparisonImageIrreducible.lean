@@ -14,7 +14,7 @@ noncomputable section
 set_option quotPrecheck false
 set_option Elab.async false
 
-open CategoryTheory TauCeti.Comodule ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open CategoryTheory TauCeti.Comodule ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -27,8 +27,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (Z : GKModule.{u} Q.leviPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (Z : Representations.{u} Q.leviPair)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "G" => (Q.grading : 𝔤)
@@ -71,7 +71,7 @@ theorem normalizedOppositeComparisonImage_isIrreducible
   · exact Or.inl hS₀
   right
   let S₀ : (H).StableSubmodule := ⟨S, hS⟩
-  let N := S₀.asGKModule
+  let N := S₀.asGK
   let i : N ⟶ (H) := ofMap S₀.inclusion S₀.inclusion_intertwines
   let n := i ≫ m
   have hn : Function.Injective (linearMap n) := Subtype.val_injective.comp Subtype.val_injective
@@ -121,7 +121,11 @@ theorem normalizedOppositeComparisonImage_isIrreducible
   let z₀ := (ε) (linearMap n v)
   have hJv : J z₀ = linearMap i v := Subtype.val_injective hlow
   let FJ : Hom ℂ B (L).V (H).V :=
-    (toComoduleHom (morphism_intertwines p)).comp ⟨gen, Q.oppositeGenerator_rational (L)⟩
+    (toComoduleHom (morphism_intertwines p)).comp ⟨gen, by
+      change _ = (I).coact.comp gen
+      unfold Representations.coact
+      rw [Q.oppositeInducedPair_coaction]
+      exact Q.oppositeGenerator_rational (L)⟩
   letI := RationalComodule.quotient S
   let K := RationalComodule.kernel ((RationalComodule.quotientMap S).comp FJ)
   have hK (x : (L).V) : x ∈ K ↔ J x ∈ S :=
@@ -144,7 +148,7 @@ theorem normalizedOppositeComparisonImage_isIrreducible
       have hz : z₀ ∈ (⊥ : TauCeti.Subcomodule ℂ B (L).V) := h ▸ hzK
       change z₀ = 0 at hz
       exact hz))
-  let q : (H) ⟶ S₀.quotientGKModule := ofMap S₀.projection S₀.projection_intertwines
+  let q : (H) ⟶ S₀.quotientGK := ofMap S₀.projection S₀.projection_intertwines
   have hinc : Q.oppositeParabolic.incl.comp Q.oppositePair.inclusion =
       Q.ambientPair.inclusion :=
     LieHom.ext fun D ↦ congrArg (fun f : AlgebraicGroupLieAlgebra ℂ B →ₗ⁅ℂ⁆ 𝔤 ↦ f D)
@@ -152,7 +156,7 @@ theorem normalizedOppositeComparisonImage_isIrreducible
   have hpq : p ≫ q = 0 := by
     apply RationalInduction.pairInduced_hom_ext Q.oppositeParabolic Q.ambientPair Q.oppositePair
       (Q.inflateOpposite (L)) Q.ambient_preservesBracket Q.oppositePair_adjoint hinc
-      Q.ambient_adjoint_differential S₀.quotientGKModule
+      Q.ambient_adjoint_differential S₀.quotientGK
     intro x
     change S.carrier.mkQ (J x) = 0
     apply (Submodule.Quotient.mk_eq_zero _).mpr
@@ -199,8 +203,10 @@ theorem normalizedCoinduced_finiteCompactMultiplicity
   have hcoeff (F' : Type u) [AddCommGroup F'] [Module ℂ F'] [FiniteDimensional ℂ F']
       (c' : TauCeti.Comodule ℂ B F') :
       letI := c'; letI := (Q.normalizedParabolic Z).coaction
-      Module.Finite ℂ (Hom ℂ B F' (Q.normalizedParabolic Z).V) :=
-    finite_hom_twist_of_finiteMultiplicity hB
+      Module.Finite ℂ (Hom ℂ B F' (Q.normalizedParabolic Z).V) := by
+    unfold normalizedParabolic inflateParabolic
+    rw [Representations.inflate_coaction, normalizedLevi_coaction]
+    exact finite_hom_twist_of_finiteMultiplicity hB
       ⟨Q.determinantCharacter, Q.determinantCharacter_groupLike⟩ Z.coaction c' hZ
   letI := c
   letI := (C).coaction

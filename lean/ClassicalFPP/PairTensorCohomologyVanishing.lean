@@ -7,14 +7,14 @@ noncomputable section
 open ClassicalFPP.RationalComodule TauCeti.Comodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule.Cochain
+namespace ClassicalFPP.Representations.Cochain
 
 attribute [local instance] TauCeti.Comodule.tensor
 
 universe u v
 
 variable {B g : Type*} [CommRing B] [Bialgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (J : Cochain.{u} P)
+  {P : GKCoordinates B g} [P.Presentation] (J : Cochain.{u} P)
   {U : Type v} {D : Type u} [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
   [TauCeti.Comodule ℂ B U] [AddCommGroup D] [Module ℂ D] [TauCeti.Comodule ℂ B D]
 
@@ -108,4 +108,4 @@ theorem tensorCycle_zero_of_noCohomologyMap (hred : IsLinearlyReductive.{u} B) :
   exact tensor_cycle_eq_zero_of_noCohomologyMap hred (toComoduleHom hi)
     (toComoduleHom (J.intertwines 0)) (toComoduleHom hp) hig hP hvan f hf
 
-end ClassicalFPP.GKModule.Cochain
+end ClassicalFPP.Representations.Cochain

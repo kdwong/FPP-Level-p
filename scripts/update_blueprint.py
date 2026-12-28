@@ -24,8 +24,10 @@ KNOWLEDGE = ROOT / "docs/knowledge"
 PAPER = KNOWLEDGE / "paper"
 SECTION_TWO_PROOFS = {
     "2.3": dict(
-        modules=["ClassicalFPP.SelectedRelativeIrreducible", "AlgebraicFPP", "SharedGK.FullSignatures"],
+        modules=["AlgebraicFPP.HCBottomLayer", "AlgebraicFPP.HCTheorem23", "AlgebraicFPP", "SharedGK.FullSignatures",
+                 "SharedGK.LeftCorrespondence", "SharedGK.MultiplicitySpaces", "SharedGK.MultiplicityDimension", "SharedGK.LeftMultiplicitySignatures"],
         declarations=[
+            "ClassicalFPP.ABPTV.theorem23",
             "ClassicalFPP.theorem23",
             "ClassicalFPP.theorem23_algebraic",
             "ClassicalFPP.theorem23_proper",
@@ -34,6 +36,12 @@ SECTION_TWO_PROOFS = {
             "ClassicalFPP.theorem23_harishChandra_full",
             "ClassicalFPP.theorem23_identity",
             "ClassicalFPP.theorem23_signature",
+            "ClassicalFPP.theorem23_left",
+            "ClassicalFPP.theorem23_left_signature",
+            "ClassicalFPP.theorem23_left_multiplicities",
+            "ClassicalFPP.theorem23_multiplicity_signature",
+            "ClassicalFPP.theorem23_identity_multiplicities",
+            "ClassicalFPP.ABPTV.compact_signature_dimension",
         ],
     ),
 }
@@ -250,6 +258,8 @@ def render():
         meta = dict(id=node(key), title=name, kind=kind, status="staged", primary_topic=topic,
                     topics=[topic], uses=[node(d) for d in uses],
                     source={"spans":[dict(artifact="classical-fpp-revised", locator=locator)]})
+        if key == "2.3":
+            meta["source"]["spans"] = [dict(artifact="classical-fpp-70", locator="pp. 3–4, §§2.1–2.2, Theorem 2.3 and equation (1)")]
         if scope:
             meta["generality"] = dict(reviewed=True,
                                      prompt="Which hypotheses and identifications are required?",
@@ -277,7 +287,8 @@ def render():
             construction, scope_heading = (("Proof", "Scope") if formal_proof else
                                            ("Construction", "Scope") if definition else
                                            ("Proof plan", "Verification required"))
-            body = f'**Statement.** {r["statement"]}\n\n**{construction}.**\n\n{plan}'
+            opening = " " + r["opening"] if r.get("opening") else ""
+            body = f'**Statement.** {r["statement"]}\n\n**{construction}.**{opening}\n\n{plan}'
             if scope:
                 body += f'\n\n**{scope_heading}.** {scope}'
             body += "\n\n"

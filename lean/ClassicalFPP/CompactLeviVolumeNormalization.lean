@@ -14,7 +14,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "C" => P.k.comap Q.u.incl
@@ -114,7 +114,7 @@ theorem compactLeviNormalizedDualDeterminant_positive (x : ⋀[ℂ]^Q.degree (N)
 /-- This very same middle-duality normalization recovers the previously defined
 actual Hermitian coefficient form on elementary determinant tensors. -/
 theorem compactLeviNormalizedDualDeterminant_coefficient (hP : P.AdjointDefinedOverReal)
-    (Z : GKModule.{u} Q.leviPair) (b : Z.InvariantHermitianForm (Q.leviPairConjugation hP))
+    (Z : Representations.{u} Q.leviPair) (b : Z.InvariantHermitianForm (Q.leviPairConjugation hP))
     (x y : ⋀[ℂ]^Q.degree (N)) (v w : Z.V) :
     ((Q.compactLeviNormalizedDualDeterminant hC hB φ).symm 1)
         (Q.compactLeviPairedTopExterior hC x y) * b.toForm v w =

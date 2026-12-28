@@ -34,9 +34,9 @@ lean:
   - ClassicalFPP.RationalComodule.extendCoaction_antipode_coact
   - ClassicalFPP.RationalAdjunction.coefficientMap_injective
   - ClassicalFPP.RationalCoinduction.toEnveloping_injective
-  - ClassicalFPP.GKModule.isZuckerman_zuckermanModule
+  - ClassicalFPP.Representations.isZuckerman_zuckermanModule
   - ClassicalFPP.ProperThetaStableParabolic.normalizedCoinduced_isCoinduced
-  - ClassicalFPP.GKModule.exists_derived_of_resolution
+  - ClassicalFPP.Representations.exists_derived_of_resolution
   - ClassicalFPP.ProperThetaStableParabolic.exists_isCohomologicallyInduced
 verification:
   statement: accepted

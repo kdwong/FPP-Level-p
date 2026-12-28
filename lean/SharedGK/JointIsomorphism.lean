@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.Constituents
 
 /-! Subquotients are independent of the representative of an isomorphism class. -/

@@ -13,7 +13,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite WithConv
-open ClassicalFPP.RationalComodule ClassicalFPP.GKModule
+open ClassicalFPP.RationalComodule ClassicalFPP.Representations
 
 namespace ClassicalFPP.LieCochain
 
@@ -26,7 +26,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp H.incl.toLinearMap)
@@ -37,7 +37,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
       TauCeti.Comodule.coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
   (hQ : Function.Surjective Q.inclusion) (γ : PairConjugation P)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  [HasExt.{u} (GKModule.{u} P)] (X : GKModule.{u} P)
+  [HasExt.{u} (Representations.{u} P)] (X : Representations.{u} P)
 
 local notation "J" => relativePairProjectiveResolutionArbitrary H P Q hP hi hB hinc hder hQ
 local notation "RX" => J X l hl h₁
@@ -49,7 +49,7 @@ local notation "E" => hermitianExtTransposeEquiv γ hB hP l hl h₁
 
 section Connecting
 
-variable (S : ShortComplex (GKModule.{u} P)) (hS : S.ShortExact)
+variable (S : ShortComplex (Representations.{u} P)) (hS : S.ShortExact)
 
 local notation "hA" => relativeHermitianSourceSequence_shortExact
   H P Q hP hi hB hinc hder hQ γ l hl h₁ X S hS
@@ -113,7 +113,7 @@ set_option maxHeartbeats 800000 in
 /-- On every class in every degree, ordinary Hermitian Ext transposition
 after the reversed relative comparison is the prescribed real unit. -/
 theorem hermitianExtTransposeEquiv_relative_inverse (n : ℕ) :
-    ∀ (T : GKModule.{u} P)
+    ∀ (T : Representations.{u} P)
       (η : ((RX).complex.linearYonedaObj ℤ ((D).obj (op T))).homology n),
     E X T (RX) n
       ((p (J T l hl h₁) (DX) n).hom
@@ -147,7 +147,7 @@ set_option maxHeartbeats 800000 in
 /-- The actual standard relative Hermitian comparison agrees with the
 existing ordinary Ext transpose in all degrees, with its explicit real-unit
 normalization, independently of the projective resolution used for Ext. -/
-theorem hermitianExtTransposeEquiv_relative (T : GKModule.{u} P)
+theorem hermitianExtTransposeEquiv_relative (T : Representations.{u} P)
     (R : ProjectiveResolution X) (n : ℕ)
     (η : ((J T l hl h₁).complex.linearYonedaObj ℤ (DX)).homology n) :
     E X T R n ((p (J T l hl h₁) (DX) n).hom η) =

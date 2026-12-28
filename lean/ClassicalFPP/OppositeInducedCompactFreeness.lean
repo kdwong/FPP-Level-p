@@ -5,7 +5,7 @@ import ClassicalFPP.ParabolicRationalNormalization
 
 noncomputable section
 
-open ClassicalFPP.GKModule Langlands.RealCoveringGroups
+open ClassicalFPP.Representations Langlands.RealCoveringGroups
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -17,7 +17,7 @@ universe a g v
 variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ
 local notation "Umap" => TauCeti.UniversalEnvelopingAlgebra.map ℂ
@@ -29,11 +29,11 @@ set_option backward.isDefEq.respectTransparency false in
 algebra of the compact positive nilradical. Here the compact positive
 nilradical is realized as a Lie subalgebra of the positive nilradical. -/
 theorem normalizedOppositeInduced_free_over_compactRadical
-    (Z : GKModule.{max g v} Q.leviPair) :
+    (Z : Representations.{max g v} Q.leviPair) :
     let N := P.k.comap Q.u.incl
     let M := Q.oppositeInducedPair (Q.normalizedLevi Z)
     let V := compactLieInducedModule Q.oppositeParabolic (Q.inflateOpposite (Q.normalizedLevi Z)).action
-    letI : Module (U (ℂ ⊗[ℝ] g₀)) M.V := inferInstanceAs (Module (U (ℂ ⊗[ℝ] g₀)) V)
+    letI : Module (U (ℂ ⊗[ℝ] g₀)) M.V := (inferInstance : Module (U (ℂ ⊗[ℝ] g₀)) V)
     letI := Module.compHom M.V ((Umap Q.u.incl).comp (Umap N.incl)).toRingHom
     Module.Free (U N) M.V := by
   intro N M V

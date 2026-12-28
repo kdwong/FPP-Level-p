@@ -3,7 +3,7 @@ import ClassicalFPP.ZuckermanAdjointAction
 
 noncomputable section
 
-open CategoryTheory TauCeti.Comodule ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open CategoryTheory TauCeti.Comodule ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.RationalInduction
@@ -13,9 +13,9 @@ universe u
 
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) {P : PairCoordinates C g} {Q : PairCoordinates B g}
-  {P₀ : PairCoordinates C H} {Q₀ : PairCoordinates B H}
-  (r : PairCoordinates.CompactRestriction P Q) (s : PairCoordinates.CompactRestriction P₀ Q₀)
+  (H : LieSubalgebra ℂ g) {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  {P₀ : GKCoordinates C H} [P₀.Presentation] {Q₀ : GKCoordinates B H} [Q₀.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q) (s : GKCoordinates.CompactRestriction P₀ Q₀)
   (hrs : r.coordinate.toAlgHom = s.coordinate.toAlgHom)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
@@ -65,7 +65,7 @@ set_option maxRecDepth 6500 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Under Lie restriction, the transpose of the ambient action on derived
 Zuckerman induction is the compact derived image of the restricted inducing transpose. -/
-theorem zuckermanDerivedLieRestriction_adjoint (Y : GKModule.{u} Q)
+theorem zuckermanDerivedLieRestriction_adjoint (Y : Representations.{u} Q)
     (I : CategoryTheory.InjectiveResolution Y) (n : ℕ) :
     (L).map ((μ).app (((Γ) n).obj Y)) ≫ (e).hom.app (((Γ) n).obj Y) ≫
       (Gₖ).map (((Θ) n).hom.app Y) ≫

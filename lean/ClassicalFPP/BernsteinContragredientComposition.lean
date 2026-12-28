@@ -5,12 +5,24 @@ import ClassicalFPP.PairTensorDualRestrictionComparison
 
 noncomputable section
 
-open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.GKModule
+open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule ClassicalFPP.Representations
 open scoped TensorProduct
 
 namespace ClassicalFPP.PairHecke
 
 universe u
+
+private theorem composeDualProjections {E : Type*} [Category E]
+    {A B C D J K L M N O : E}
+    {p : A ⟶ B} {u : B ⟶ C} {q : C ⟶ D} {v : D ⟶ J} {b : J ⟶ K}
+    {r : B ⟶ L} {d : L ⟶ D} {g : L ⟶ M} {s : M ⟶ N} {w : N ⟶ K}
+    {a : A ⟶ O} {h : O ⟶ M} {Z : E} {t : O ⟶ Z} {i : Z ⟶ N}
+    {f : A ⟶ C} {c : A ⟶ Z}
+    (hu : f = p ≫ u) (ha : c = a ≫ t)
+    (hn : u ≫ q = r ≫ d) (hm : d ≫ v ≫ b = g ≫ s ≫ w)
+    (hp : p ≫ r ≫ g = a ≫ h) (hf : t ≫ i = h ≫ s) :
+    f ≫ (q ≫ v) ≫ b = c ≫ i ≫ w := by
+  simp only [hu, ha, Category.assoc, reassoc_of% hn, hm, reassoc_of% hp, reassoc_of% hf]
 
 variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
   [DecidableEq ι] [DecidableEq κ] [LieRing g] [LieAlgebra ℂ g]
@@ -20,13 +32,13 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g}
-  (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T U : GKModule.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
+  (T U : Representations.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
 
 local notation "R" => restrictCompactFunctor r
 local notation "T₀" => restrictCompact r T
@@ -80,7 +92,7 @@ local notation "a" => tensorDualCompIso hC T U
 set_option maxHeartbeats 1950000 in
 set_option maxRecDepth 6000 in
 set_option backward.isDefEq.respectTransparency false in
-private theorem bernsteinContragredientCoefficientComp_compare (X : GKModule.{u} Q) :
+private theorem bernsteinContragredientCoefficientComp_compare (X : Representations.{u} Q) :
     (b).hom.app X ≫ (aR).app X ≫ (aTU).app X =
       (RT).map ((aU).app X) ≫ (aT).app ((GU₀).obj X) ≫ (k).hom.app X := by
   let U₁ := (UᵛR)
@@ -136,7 +148,7 @@ set_option maxRecDepth 6500 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Two contragredient Bernstein projections agree with the single projection
 for the dual of the tensor product. -/
-theorem bernsteinTensorContragredientProjection_comp (X : GKModule.{u} Q) :
+theorem bernsteinTensorContragredientProjection_comp (X : Representations.{u} Q) :
     (GT).map (((q) U).hom.app X) ≫ ((q) T).hom.app ((GU₀).obj X) ≫ (Ind).map ((k).hom.app X) =
       (a).hom.app ((Ind).obj X) ≫ ((q) (TU)).hom.app X := by
   let pU := (p) (Uᵛ)
@@ -170,34 +182,36 @@ theorem bernsteinTensorContragredientProjection_comp (X : GKModule.{u} Q) :
   change (GT).map (pU.hom.app X ≫ (Ind).map mU) ≫
       (pT.hom.app ((GU₀).obj X) ≫ (Ind).map mT) ≫ (Ind).map β =
     (a).hom.app ((Ind).obj X) ≫ pTU.hom.app X ≫ (Ind).map mD
-  rw [hu, hA]
-  simp only [Category.assoc, reassoc_of% hn, hm, reassoc_of% hp, reassoc_of% hf]
+  exact composeDualProjections hu hA hn hm hp hf
 
 section Derived
 
-variable [EnoughProjectives (GKModule.{u} Q)]
+variable [EnoughProjectives (Representations.{u} Q)]
 
 local notation "LInd" => bernsteinDerived D hD hDfin S hS hSfin r hP hQ
 local notation "qD" => bernsteinDerivedContragredientProjectionObj D hD hDfin S hS hSfin r hP hQ i₀ h₀ hC hB
 
-local instance bcDualFirstProjects : (GT₀).PreservesProjectiveObjects :=
-  tensorRight_preservesProjectiveObjects hB (T₀ᵛ)
-local instance bcDualSecondProjects : (GU₀).PreservesProjectiveObjects :=
-  tensorRight_preservesProjectiveObjects hB (U₀ᵛ)
-local instance bcDualProductProjects : (GTU₀).PreservesProjectiveObjects :=
-  tensorRight_preservesProjectiveObjects hB (TU₀ᵛ)
+attribute [local instance] tensorRight_preservesProjectiveObjects
 
-set_option maxHeartbeats 2050000 in
+attribute [local irreducible] bernsteinFunctor
+
+private theorem compAssocOfDualEq {E : Type*} [Category E] {W X Y Z : E}
+    {f : W ⟶ X} {g : X ⟶ Y} {h : Y ⟶ Z} {rhs : W ⟶ Z}
+    (H : (f ≫ g) ≫ h = rhs) : f ≫ g ≫ h = rhs := (Category.assoc _ _ _).symm.trans H
+
+set_option maxHeartbeats 1150000 in
 set_option maxRecDepth 6000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Successive projections with contragredient coefficients agree with the
 single projection in every left derived degree. -/
-theorem bernsteinDerivedContragredientProjection_comp {X : GKModule.{u} Q}
+theorem bernsteinDerivedContragredientProjection_comp {X : Representations.{u} Q}
     (J : ProjectiveResolution X) (n : ℕ) :
-    (GT).map (((qD) U J n).hom) ≫ ((qD) T ((GU₀).mapProjectiveResolution J) n).hom ≫
+    (GT).map (((qD) U J n).hom) ≫ ((qD) T (X := (GU₀).obj X) ((GU₀).mapProjectiveResolution J) n).hom ≫
       ((LInd) n).map ((k).hom.app X) =
     (a).hom.app (((LInd) n).obj X) ≫ ((qD) (TU) J n).hom := by
-  have h := LeftDerived.projectionIsoObj_comp_naturality ((q) U) ((q) T) ((q) (TU))
+  have h := LeftDerived.projectionIsoObj_comp_naturality
+    (L₀ := (Ind)) (L₁ := (Ind)) (L₂ := (Ind)) (F := (GU₀)) (G := (GT₀)) (S := (GTU₀))
+    ((q) U) ((q) T) ((q) (TU))
     (a).hom (k).hom (fun Y ↦ by
       change (a).hom.app ((Ind).obj Y) ≫ ((q) (TU)).hom.app Y =
         (𝟙 _ ≫ (GT).map (((q) U).hom.app Y) ≫ 𝟙 _ ≫ ((q) T).hom.app ((GU₀).obj Y)) ≫
@@ -205,7 +219,7 @@ theorem bernsteinDerivedContragredientProjection_comp {X : GKModule.{u} Q}
       simp only [Category.id_comp, Category.assoc]
       exact (bernsteinTensorContragredientProjection_comp D hD hDfin S hS hSfin r hP hQ
         i₀ h₀ hC hB T U Y).symm) J n
-  exact (Category.assoc _ _ _).symm.trans h
+  exact compAssocOfDualEq h
 
 end Derived
 

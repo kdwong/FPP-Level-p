@@ -24,8 +24,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
-  {D : CompactWeightData P} (C : BottomLayerCartan D Q) (M : GKModule.{u} P.pairCoordinates)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
+  {D : CompactWeightData P} (C : BottomLayerCartan D Q) (M : Representations.{u} P.pairCoordinates)
 
 local notation "N" => P.k.comap Q.u.incl
 local notation "R" => Q.noncompactRadicalDegree
@@ -34,7 +34,7 @@ local notation "hC" => C.ambientPoints
 local notation "χ" => Q.noncompactDeterminantCharacter hC hB
 set_option hygiene false in
 local notation "Y" =>
-  (show GKModule.{u} Q.ambientPair from GKModule.restrictCompact Q.compactPairRestriction M)
+  (show Representations.{u} Q.ambientPair from Representations.restrictCompact Q.compactPairRestriction M)
 local notation "J" => Q.nilradicalComplexAtLevi hB (Y)
 
 set_option maxHeartbeats 2200000 in
@@ -79,9 +79,23 @@ theorem exists_compactLeviType_in_topNilradicalCocycles_pair_with_evaluation
   let _ := (characterTwistLeviType (χ) τ).action
   let _ : TauCeti.Comodule ℂ B T.V := OT.coaction
   let _ : TauCeti.Comodule ℂ B M.V := (Y).coaction
+  have ht : T.coaction = transport δ.action eδ :=
+    P.compactRationalModule_coaction hC (transport δ.action eδ)
+  let _ := transport δ.action eδ
+  let a₀ := a.comp (transportHom δ.action eδ)
   let _ : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) T.V := T.coaction
-  let a' : Hom ℂ (ℂ ⊗[ℝ] A₀) T.V M.V := a.comp (transportHom δ.action eδ)
-  let b : Hom ℂ B T.V M.V := corestrictHom Q.compactPairRestriction.coordinate.toCoalgHom a'
+  let a' : Hom ℂ (ℂ ⊗[ℝ] A₀) T.V M.V :=
+    homAlongCoaction ht.symm (rfl : M.coaction = M.coaction) a₀
+  let r := Q.compactPairRestriction.coordinate.toCoalgHom
+  have ho : OT.coaction = corestrictRationalComodule r T.coaction :=
+    (Representations.inflate_coaction (LieSubalgebra.incl (Q.oppositeParabolic.comap P.k.incl))
+      (Q.compactOppositeParabolicPair_inclusion hC hB)
+      (Q.compactOppositeParabolicPair_adjoint hC hB)
+      (Representations.restrictCompact (Q.compactLiePairRestriction hC) T)).trans
+      (Representations.restrictCompact_coaction (Q.compactLiePairRestriction hC) T)
+  have hy : (Y).coaction = corestrictRationalComodule r M.coaction :=
+    Representations.restrictCompact_coaction Q.compactPairRestriction M
+  let b : Hom ℂ B T.V M.V := homAlongCoaction ho.symm hy.symm (corestrictHom r a')
   let e₁ : Hom ℂ B (Fin τ.dim → ℂ) W := ⟨e.toLinearMap, he⟩
   let f : Hom ℂ B (Fin τ.dim → ℂ) M.V := b.comp (s.comp e₁)
   have hfi : Function.Injective f := by
@@ -93,7 +107,9 @@ theorem exists_compactLeviType_in_topNilradicalCocycles_pair_with_evaluation
     let u := s (e v)
     have hu : T.action z u = 0 := hN x (e v)
     have h := differential_natural t a' u
-    change coactComponent (tangentFunctional (ℂ ⊗[ℝ] A₀) t) (a' u) = a' (T.action z u) at h
+    have hd := LinearMap.congr_fun (T.differential t) u
+    have hv : T.action ((P.compactLiePair hC).inclusion t) u = 0 :=
+      (congrArg (fun y ↦ T.action y u) (P.pairInclusion_compactTangentEquiv hC z)).trans hu
     have hi := DFunLike.congr_fun (P.compactLiePair_inclusion hC) t
     have hTg : P.pairCoordinates.inclusion t = Q.u.incl x :=
       hi.symm.trans (congrArg P.k.incl (P.pairInclusion_compactTangentEquiv hC z))
@@ -101,14 +117,13 @@ theorem exists_compactLeviType_in_topNilradicalCocycles_pair_with_evaluation
     have hbu : b (s (e₁ v)) = a' u := rfl
     rw [hbu, ← hTg]
     exact (LinearMap.congr_fun (M.differential t) (a' u)).trans
-      (h.trans (hu ▸ a'.toLinearMap.map_zero))
+      (h.trans ((congrArg a'.toLinearMap (hd.symm.trans hv)).trans a'.toLinearMap.map_zero))
   obtain ⟨φ, z, hzi, hz, hze⟩ :=
     Q.exists_topNilradicalCocycleMap_of_twistedMap_with_evaluation hC hB (Y) τ.action f hfi hF
   refine ⟨eδ.toLinearMap.comp (s.comp e₁).toLinearMap, φ, z,
     eδ.injective.comp (hs.comp e.injective), hzi, hz, ?_⟩
   intro v t
   exact hze v t
-
 
 /-- An occurring compact type yields a cocycle with the prescribed shift. -/
 theorem exists_compactLeviType_in_topNilradicalCocycles_pair
@@ -125,7 +140,6 @@ theorem exists_compactLeviType_in_topNilradicalCocycles_pair
   obtain ⟨τ, ξ, hτ, hs, _, _, f, _, hi, hf, _⟩ :=
     C.exists_compactLeviType_in_topNilradicalCocycles_pair_with_evaluation M δ μ hδ a ha
   exact ⟨τ, ξ, hτ, hs, f, hi, hf⟩
-
 
 /-- An occurring shifted compact type supplies a top cocycle for the
 specified compact Levi type of the inverse-shifted highest weight. -/
@@ -150,9 +164,6 @@ theorem exists_prescribedLeviType_in_topNilradicalCocycles_pair
   let j : Hom ℂ B (Fin τ.dim → ℂ) (Fin σ.dim → ℂ) := ⟨e.toLinearMap, heq⟩
   exact ⟨f.comp j, hfi.comp e.injective, fun v ↦ hf (j v)⟩
 
-variable {V : Type u} [AddCommGroup V] [Module ℂ V] (X : HarishChandraAction P V)
-
-abbrev exists_compactLeviType_in_topNilradicalCocycles :=
-  C.exists_compactLeviType_in_topNilradicalCocycles_pair X.toGKModule
+variable {V : Type u} [AddCommGroup V] [Module ℂ V]
 
 end ClassicalFPP.BottomLayerCartan

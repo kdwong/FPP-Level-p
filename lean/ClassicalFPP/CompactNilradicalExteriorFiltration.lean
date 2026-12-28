@@ -219,7 +219,7 @@ theorem compactRadical_transverseExteriorDualAction_strict (r : ℕ) (s : ℝ) (
 
 section RationalFiltration
 
-variable (hB : AlgebraicPointsSeparate B)
+variable [P.pairCoordinates.Presentation] [Q.ambientPair.Presentation] (hB : AlgebraicPointsSeparate B)
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
 
 private local instance transverseExteriorFinite (r : ℕ) : FiniteDimensional ℂ (⋀[ℂ]^r T) :=

@@ -9,7 +9,7 @@ noncomputable section
 set_option quotPrecheck false
 
 open CategoryTheory CategoryTheory.Limits LieAlgebra Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule TauCeti.Comodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule TauCeti.Comodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -19,18 +19,18 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  (Q : ProperThetaStableParabolic P B) (hB : AlgebraicPointsSeparate B)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation] (hB : AlgebraicPointsSeparate B)
 
 set_option hygiene false in
-local notation "A" => GKModule.{u} P.pairCoordinates
+local notation "A" => Representations.{u} P.pairCoordinates
 set_option hygiene false in
-local notation "L" => GKModule.{u} Q.leviPair
+local notation "L" => Representations.{u} Q.leviPair
 local notation "s" => ComplexShape.up ℕ
 local notation "F" => restrictCompactFunctor Q.compactPairRestriction ⋙ Q.nilradicalComplexAtLeviFunctor hB
 local notation "DF" => (F).mapHomologicalComplex (s)
 
-attribute [local instance] GKModule.hasTotal_natCochain
+attribute [local instance] Representations.hasTotal_natCochain
 
 /-- The total nilradical cochains of a complex of ambient joint modules. -/
 abbrev resolvingNilradicalTotalFunctor :
@@ -50,7 +50,7 @@ def resolvingNilradicalTotalSingle_homologyIso (M : A) (n q : ℕ) :
     ((F) ⋙ HomologicalComplex.eval _ _ j).map_isZero
       (HomologicalComplex.isZero_single_obj_X (s) n M i hi)
   let e := (F).mapIso (HomologicalComplex.singleObjXSelf (s) n M)
-  exact GKModule.totalHomologyIso_singleColumn K n hzero q ≪≫
+  exact Representations.totalHomologyIso_singleColumn K n hzero q ≪≫
     HomologicalComplex.homologyMapIso e q ≪≫
     (Classical.choice (Q.nilradicalCohomologyFunctor_obj_iso hB M q)).symm
 
@@ -60,7 +60,7 @@ theorem resolvingNilradicalTotalFunctor_shortExact
     (S : ShortComplex (CochainComplex A ℕ)) (hS : S.ShortExact) :
     (S.map (G)).ShortExact := by
   change ((S.map (DF)).map (HomologicalComplex₂.totalFunctor L (s) (s) (s))).ShortExact
-  apply GKModule.total_shortExact_of_bidegrees
+  apply Representations.total_shortExact_of_bidegrees
   intro p q
   exact (HomologicalComplex.shortExact_iff_degreewise_shortExact _).mp
     (Q.nilradicalComplexFunctor_shortExact hB (S.map (HomologicalComplex.eval _ _ p))
@@ -75,7 +75,7 @@ theorem resolvingNilradicalTotalFunctor_quasiIso_of_epi
   have hS : S.ShortExact := ShortComplex.ShortExact.mk' (ShortComplex.kernelSequence_exact f)
     (by change Mono (kernel.ι f); infer_instance) (by change Epi f; infer_instance)
   change QuasiIso (HomologicalComplex₂.total.map ((DF).map S.g) (s))
-  apply GKModule.total_quotient_quasiIso_of_horizontal (S.map (DF))
+  apply Representations.total_quotient_quasiIso_of_horizontal (S.map (DF))
   · intro p q
     exact (HomologicalComplex.shortExact_iff_degreewise_shortExact _).mp
       (Q.nilradicalComplexFunctor_shortExact hB (S.map (HomologicalComplex.eval _ _ p))
@@ -120,7 +120,7 @@ def resolvingNilradicalTotalCut_homologyIso (Y : CochainComplex A ℕ) (n q : �
   letI : QuasiIso E := inferInstanceAs (QuasiIso (Q.resolvingNilradicalTotalCut_compare hB Y n))
   let I := (F).mapIso (resolvingUpperCut_lowerTruncation_top Y n)
   exact _root_.isoOfQuasiIsoAt E (p + q) ≪≫
-    GKModule.totalHomologyIso_singleColumn K p hs q ≪≫
+    Representations.totalHomologyIso_singleColumn K p hs q ≪≫
     HomologicalComplex.homologyMapIso I q ≪≫
     (Classical.choice (Q.nilradicalCohomologyFunctor_obj_iso hB (Y.homology p) q)).symm
 
@@ -141,7 +141,7 @@ def resolvingNilradicalTotalDegreeZero_homologyIso (Y : CochainComplex A ℕ) (q
   let e₀ : U.X 0 ≅ Y.homology 0 :=
     resolvingUpperTruncationCycles Y 0 ≪≫ asIso (Y.homologyπ 0)
   have e : (HomologicalComplex₂.total K (s)).homology q ≅ (K.X 0).homology q := by
-    simpa only [Nat.zero_add] using GKModule.totalHomologyIso_singleColumn K 0 hs q
+    simpa only [Nat.zero_add] using Representations.totalHomologyIso_singleColumn K 0 hs q
   exact e ≪≫
     HomologicalComplex.homologyMapIso ((F).mapIso e₀) q ≪≫
     (Classical.choice (Q.nilradicalCohomologyFunctor_obj_iso hB (Y.homology 0) q)).symm

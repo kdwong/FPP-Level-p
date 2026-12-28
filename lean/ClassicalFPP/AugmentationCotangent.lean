@@ -108,4 +108,3 @@ theorem finiteDimensional_compactAugmentationCotangent :
 
 end CartanPair
 end ClassicalFPP
-

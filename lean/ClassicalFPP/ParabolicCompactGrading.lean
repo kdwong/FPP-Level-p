@@ -165,7 +165,7 @@ def compactLevi_oppositeParabolicSubcomodule :
 
 /-- The opposite algebraic pair has the restricted adjoint coaction and
 the compact Levi Lie algebra inclusion through the common Levi. -/
-def oppositePair : PairCoordinates B Q.oppositeParabolic := by
+def oppositePair : GKCoordinates B Q.oppositeParabolic := by
   let _ := Q.ambientPair.adjoint
   have h : Q.l ≤ Q.oppositeParabolic :=
     show Q.l.toSubmodule ≤ Q.l.toSubmodule ⊔ Q.oppositeRadical.toSubmodule from le_sup_left
@@ -178,5 +178,8 @@ theorem oppositePair_adjoint :
         Q.ambientPair.adjoint.coact.comp Q.oppositeParabolic.incl.toLinearMap := by
   let _ := Q.ambientPair.adjoint
   exact (TauCeti.Subcomodule.subtype Q.compactLevi_oppositeParabolicSubcomodule).map_coact
+
+instance oppositePresentation [R : Q.ambientPair.Presentation] : Q.oppositePair.Presentation :=
+  R.subalgebra Q.oppositePair Q.levi_inclusion Q.oppositePair_adjoint
 
 end ClassicalFPP.ProperThetaStableParabolic

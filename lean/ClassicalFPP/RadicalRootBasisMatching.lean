@@ -103,4 +103,3 @@ theorem exists_radicalRootEquiv_of_weightBases
   exact ⟨e, fun a ↦ DFunLike.coe_injective (he a)⟩
 
 end ClassicalFPP.BottomLayerCartan
-

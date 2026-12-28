@@ -128,4 +128,3 @@ theorem compactParabolicInducedGenerator_center
 
 end ProperThetaStableParabolic
 end ClassicalFPP
-

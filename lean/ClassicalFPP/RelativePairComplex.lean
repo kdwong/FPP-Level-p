@@ -20,7 +20,7 @@ universe u
 
 variable {B : Type*} {g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -110,12 +110,21 @@ local notation "E" => relativeEnvelopingInducedEquiv H
 local notation "Z" => relativeExteriorGKModule H P Q hP hi hB hinc hder
 
 /-- The standard relative term with its compatible algebraic pair actions. -/
-abbrev relativeInducedPair (n : ℕ) : GKModule P :=
+abbrev relativeInducedPair (n : ℕ) : Representations P :=
   RationalInduction.pairModule H P Q (Z n) hP hi hinc hder
 
 local notation "X" => relativeInducedPair H P Q hP hi hB hinc hder
 
 local notation "Cind" => fun n ↦ RationalInduction.pairCoaction H P Q (Z n) hP hi
+
+theorem relativeInducedPair_coaction (n : ℕ) : (X n).coaction = Cind n :=
+  (inferInstance : P.Presentation).action_injective
+    (Representations.action_coaction (X n))
+
+theorem relativeExterior_coaction (n : ℕ) :
+    (Z n).coaction = exteriorPowerComodule Cq n :=
+  (inferInstance : Q.Presentation).action_injective
+    (Representations.action_coaction (Z n))
 
 private theorem induced_atPoint_mkQ (p : B →ₐ[ℂ] ℂ) (n : ℕ) (u : U) (w : (Z n).V) :
     let r := ((compactLieInductionRelations H (Z n).action).mkQ.restrictScalars ℂ)
@@ -157,6 +166,7 @@ theorem relativeEnvelopingInducedEquiv_colinear (n : ℕ) :
       (exteriorPower.ιMulti ℂ n (fun j ↦ atPoint p P.adjoint (v j)))) =
         atPoint p (Cind n) (proj (u ⊗ₜ[ℂ] w))
     have e := induced_atPoint_mkQ H P Q hP hi hB hinc hder p n u w
+    rw [relativeExterior_coaction] at e
     change atPoint p (Cind n) (proj (u ⊗ₜ[ℂ] w)) =
       proj (atPoint p CU u ⊗ₜ[ℂ] atPoint p (exteriorPowerComodule Cq n) w) at e
     rw [e]
@@ -194,22 +204,24 @@ private theorem relativeInducedBoundary_colinear (n : ℕ) :
 
 /-- The standard relative differential is a morphism of algebraic joint modules. -/
 def relativePairBoundary (n : ℕ) : X (n + 1) ⟶ X n :=
-  GKModule.ofMap (inducedD H n) (by
+  Representations.ofMap (inducedD H n) (by
     refine ⟨?_, ?_⟩
     · intro x v
       exact (relativeInductionBoundary H n).map_smul (iU x) v
     · have h := (relativeInducedBoundary_colinear H P Q hP hi hB hinc hder n).symm
+      unfold Representations.coact
+      rw [relativeInducedPair_coaction, relativeInducedPair_coaction]
       exact h)
 
 private theorem relativePairBoundary_square_zero (n : ℕ) :
     relativePairBoundary H P Q hP hi hB hinc hder (n + 1) ≫
       relativePairBoundary H P Q hP hi hB hinc hder n = 0 := by
-  apply GKModule.hom_ext
+  apply Representations.hom_ext
   have h : Function.Exact (inducedD H (n + 1)) (inducedD H n) := relativeInductionBoundary_exact H n
   exact h.linearMap_comp_eq_zero
 
 /-- The standard relative complex in the category of algebraic joint modules. -/
-def relativePairComplex : ChainComplex (GKModule P) ℕ :=
+def relativePairComplex : ChainComplex (Representations P) ℕ :=
   ChainComplex.of X (relativePairBoundary H P Q hP hi hB hinc hder)
     (relativePairBoundary_square_zero H P Q hP hi hB hinc hder)
 
@@ -217,14 +229,14 @@ def relativePairComplex : ChainComplex (GKModule P) ℕ :=
 theorem relativePairComplex_exactAt_succ (n : ℕ) :
     (relativePairComplex H P Q hP hi hB hinc hder).ExactAt (n + 1) := by
   rw [HomologicalComplex.exactAt_iff' _ (n + 2) (n + 1) n (by simp) (by simp)]
-  apply GKModule.shortComplex_exact_of_range
+  apply Representations.shortComplex_exact_of_range
   have h : Function.Exact (inducedD H (n + 1)) (inducedD H n) := relativeInductionBoundary_exact H n
   let K := relativePairComplex H P Q hP hi hB hinc hder
   let d := relativePairBoundary H P Q hP hi hB hinc hder
   have hd₁ : K.d (n + 2) (n + 1) = d (n + 1) := ChainComplex.of_d X d (n + 1)
   have hd₀ : K.d (n + 1) n = d n := ChainComplex.of_d X d n
-  change LinearMap.range (GKModule.linearMap (K.d (n + 2) (n + 1))) =
-    LinearMap.ker (GKModule.linearMap (K.d (n + 1) n))
+  change LinearMap.range (Representations.linearMap (K.d (n + 2) (n + 1))) =
+    LinearMap.ker (Representations.linearMap (K.d (n + 1) n))
   rw [hd₁, hd₀]
   exact h.linearMap_ker_eq.symm
 
@@ -239,10 +251,10 @@ private theorem inducedEquiv_smul_mk (n : ℕ) (z : ⋀[ℂ]^n g) (a u : U) :
 
 section Coefficients
 
-variable {Y : GKModule.{u} P}
+variable {Y : Representations.{u} P}
 
 private abbrev relativePairChainMap {n : ℕ} (F : X n ⟶ Y) : Chains g U n →ₗ[ℂ] Y.V :=
-  (GKModule.linearMap F).comp ((E n).toLinearMap.comp (qChain H n))
+  (Representations.linearMap F).comp ((E n).toLinearMap.comp (qChain H n))
 
 local notation "L" => relativePairChainMap H P Q hP hi hB hinc hder
 local notation "ev₁" => LinearMap.applyₗ (R := ℂ) (1 : U)
@@ -254,9 +266,9 @@ def relativePairCochain {n : ℕ} (F : X n ⟶ Y) : Cochain g Y.V n :=
 
 @[simp] theorem relativePairCochain_apply {n : ℕ} (F : X n ⟶ Y) (v : Fin n → g) :
     relativePairCochain H P Q hP hi hB hinc hder F v =
-      GKModule.linearMap F (compactLieInducedGenerator H (Z n).action
+      Representations.linearMap F (compactLieInducedGenerator H (Z n).action
         (exteriorPower.ιMulti ℂ n (fun i ↦ H.toSubmodule.mkQ (v i)))) := by
-  change GKModule.linearMap F (E n (qChain H n (exteriorPower.ιMulti ℂ n v ⊗ₜ[ℂ] (1 : U)))) = _
+  change Representations.linearMap F (E n (qChain H n (exteriorPower.ιMulti ℂ n v ⊗ₜ[ℂ] (1 : U)))) = _
   rw [relativeEnvelopingInducedEquiv_mkQ, exteriorPower.map_apply_ιMulti]
   rfl
 
@@ -270,9 +282,9 @@ theorem relativePairCochain_boundary {n : ℕ} (F : X n ⟶ Y) :
       (L F).comp (boundary envelopingChainAction envBracket n) := by
     apply LinearMap.ext
     intro t
-    change GKModule.linearMap F (inducedD H n (E (n + 1) (qChain H (n + 1) t))) =
-      GKModule.linearMap F (E n (qChain H n (boundary envelopingChainAction envBracket n t)))
-    exact congrArg (GKModule.linearMap F)
+    change Representations.linearMap F (inducedD H n (E (n + 1) (qChain H (n + 1) t))) =
+      Representations.linearMap F (E n (qChain H n (boundary envelopingChainAction envBracket n t)))
+    exact congrArg (Representations.linearMap F)
       (relativeInductionBoundary_inducedEquiv H n (qChain H (n + 1) t))
   simp only [relativePairCochain, hL]
   rw [cochainOfMap_boundary envelopingChainAction envBracket (fun x y ↦ (lie_skew y x).symm)]
@@ -288,10 +300,10 @@ theorem relativePairCochain_boundary {n : ℕ} (F : X n ⟶ Y) :
       let w := exteriorPower.ιMulti ℂ n v
       have hw := inducedEquiv_smul_mk H n w (iU x) (1 : U)
       rw [mul_one] at hw
-      change GKModule.linearMap F (E n (qChain H n (w ⊗ₜ[ℂ] iU x))) =
-        Y.action x (GKModule.linearMap F (E n (qChain H n (w ⊗ₜ[ℂ] (1 : U)))))
+      change Representations.linearMap F (E n (qChain H n (w ⊗ₜ[ℂ] iU x))) =
+        Y.action x (Representations.linearMap F (E n (qChain H n (w ⊗ₜ[ℂ] (1 : U)))))
       rw [← hw]
-      exact (GKModule.morphism_intertwines F).1 x _)
+      exact (Representations.morphism_intertwines F).1 x _)
   simpa only [AlternatingMap.compLinearMap_id] using h
 
 end Coefficients
@@ -299,12 +311,10 @@ end Coefficients
 section Augmentation
 
 /-- The trivial one-dimensional module for an algebraic pair. -/
-abbrev relativePairTrivial : GKModule.{u} P where
-  V := ModuleCat.of ℂ (ULift.{u} ℂ)
-  action := 0
-  coaction := TauCeti.Comodule.trivial
-  compatible := by
-    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+abbrev relativePairTrivial : Representations.{u} P :=
+  Representations.ofCoefficients (ModuleCat.of ℂ (ULift.{u} ℂ)) (0)
+    (TauCeti.Comodule.trivial) <| by
+    refine (GKCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
     · intro D
       apply LinearMap.ext
       intro z
@@ -345,7 +355,7 @@ private theorem envelopingAugmentation_atPoint (p : B →ₐ[ℂ] ℂ) (u : U) :
 
 /-- The augmentation to the trivial module intertwines both pair actions. -/
 def relativePairAugmentation : X 0 ⟶ relativePairTrivial P :=
-  GKModule.ofMap (augLift H) (by
+  Representations.ofMap (augLift H) (by
     refine ⟨?_, ?_⟩
     · intro x y
       obtain ⟨z, rfl⟩ := (E 0).surjective y
@@ -365,8 +375,11 @@ def relativePairAugmentation : X 0 ⟶ relativePairTrivial P :=
       have hin := atPoint_natural p (E 0).toLinearMap
         (relativeEnvelopingInducedEquiv_colinear H P Q hP hi hB hinc hder 0) z
       have htriv (r : ULift.{u} ℂ) : atPoint p (relativePairTrivial P).coaction r = r := by
+        unfold relativePairTrivial
+        rw [Representations.coaction_ofCoefficients]
         change LinearMap.tensorComponent p.toLinearMap (r ⊗ₜ[ℂ] (1 : B)) = r
         rw [LinearMap.tensorComponent_tmul, AlgHom.toLinearMap_apply, map_one, one_smul]
+      rw [relativeInducedPair_coaction]
       change scalarLift (εI (atPoint p (Cind 0) (E 0 z))) =
         atPoint p (relativePairTrivial P).coaction (scalarLift (εI (E 0 z)))
       rw [htriv]
@@ -389,7 +402,7 @@ def relativePairAugmentation : X 0 ⟶ relativePairTrivial P :=
 /-- The augmentation is an epimorphism in the category of algebraic pairs. -/
 theorem relativePairAugmentation_epi :
     Epi (relativePairAugmentation H P Q hP hi hB hinc hder) :=
-  GKModule.epi_of_surjective _ (scalarLift.surjective.comp (relativeInductionAugmentation_surjective H))
+  Representations.epi_of_surjective _ (scalarLift.surjective.comp (relativeInductionAugmentation_surjective H))
 
 omit [FiniteDimensional ℂ g] in
 private theorem augLift_exact : Function.Exact (inducedD H 0) (augLift H) := by
@@ -404,13 +417,13 @@ private theorem augLift_exact : Function.Exact (inducedD H 0) (augLift H) := by
 /-- The augmentation annihilates the degree-one boundary. -/
 theorem relativePairAugmentation_zero :
     relativePairBoundary H P Q hP hi hB hinc hder 0 ≫ relativePairAugmentation H P Q hP hi hB hinc hder = 0 := by
-  apply GKModule.hom_ext
+  apply Representations.hom_ext
   exact (augLift_exact H).linearMap_comp_eq_zero
 
 /-- The augmented relative complex is exact at its degree-zero term in the pair category. -/
 theorem relativePairAugmentation_exact :
     (ShortComplex.mk _ _ (relativePairAugmentation_zero H P Q hP hi hB hinc hder)).Exact := by
-  apply GKModule.shortComplex_exact_of_range
+  apply Representations.shortComplex_exact_of_range
   exact (augLift_exact H).linearMap_ker_eq.symm
 
 end Augmentation

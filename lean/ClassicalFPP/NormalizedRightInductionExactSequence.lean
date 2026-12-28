@@ -6,7 +6,7 @@ noncomputable section
 set_option quotPrecheck false
 
 open CategoryTheory CategoryTheory.Limits WithConv LieAlgebra Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -16,10 +16,10 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 set_option hygiene false in
-local notation "L" => GKModule.{u} Q.leviPair
+local notation "L" => Representations.{u} Q.leviPair
 local notation "Tw" => characterTwistFunctor Q.radicalPairCharacter
 local notation "N" => Tw ⋙ Q.parabolicInflationFunctor
 local notation "Γ" => zuckermanFunctor (Q := Q.ambientPair) P.preservesBracket
@@ -30,8 +30,8 @@ variable (hB : AlgebraicPointsSeparate B) (l : WithConv (B →ₗ[ℂ] ℂ))
 
 instance rightCohomologicalInductionFunctor_preservesZeroMorphisms (n : ℕ) :
     (Q.rightCohomologicalInductionFunctor n).PreservesZeroMorphisms := by
-  letI := HasDerivedCategory.standard (GKModule.{u} Q.ambientPair)
-  letI := HasDerivedCategory.standard (GKModule.{u} P.pairCoordinates)
+  letI := HasDerivedCategory.standard (Representations.{u} Q.ambientPair)
+  letI := HasDerivedCategory.standard (Representations.{u} P.pairCoordinates)
   letI := enoughInjectives Q.ambient_preservesBracket
   change (Q.normalizedCoinductionFunctor ⋙ (Γ).rightDerived n).PreservesZeroMorphisms
   infer_instance
@@ -58,8 +58,8 @@ include hB hl h₁ in
 sequence form an exact pair at each degree. -/
 theorem rightCohomologicalInduction_exact_on_shortExact (S : ShortComplex L) (hS : S.ShortExact)
     (n : ℕ) : (S.map (Q.rightCohomologicalInductionFunctor n)).Exact := by
-  letI := HasDerivedCategory.standard (GKModule.{u} Q.ambientPair)
-  letI := HasDerivedCategory.standard (GKModule.{u} P.pairCoordinates)
+  letI := HasDerivedCategory.standard (Representations.{u} Q.ambientPair)
+  letI := HasDerivedCategory.standard (Representations.{u} P.pairCoordinates)
   letI := enoughInjectives Q.ambient_preservesBracket
   exact RightDerived.rightDerived_exact_on_shortExact (Γ) (S.map Q.normalizedCoinductionFunctor)
     (Q.normalizedCoinduction_shortExact hB l hl h₁ S hS) n
@@ -71,8 +71,8 @@ theorem rightCohomologicalInduction_surjective_on_shortExact
     (S : ShortComplex L) (hS : S.ShortExact) (n : ℕ)
     (hz : IsZero (Q.rightCohomologicalInduction (n + 1) S.X₁)) :
     Function.Surjective (linearMap ((Q.rightCohomologicalInductionFunctor n).map S.g)) := by
-  letI := HasDerivedCategory.standard (GKModule.{u} Q.ambientPair)
-  letI := HasDerivedCategory.standard (GKModule.{u} P.pairCoordinates)
+  letI := HasDerivedCategory.standard (Representations.{u} Q.ambientPair)
+  letI := HasDerivedCategory.standard (Representations.{u} P.pairCoordinates)
   letI := enoughInjectives Q.ambient_preservesBracket
   letI : Epi ((Q.rightCohomologicalInductionFunctor n).map S.g) :=
     RightDerived.rightDerived_epi_on_shortExact (Γ) (S.map Q.normalizedCoinductionFunctor)

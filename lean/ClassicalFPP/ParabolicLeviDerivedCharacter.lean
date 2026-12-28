@@ -166,10 +166,12 @@ theorem leviCenter_acts_by_parameter
 
 end Character
 
+variable [Q.ambientPair.Presentation]
+
 /-- A module with Levi infinitesimal character has the corresponding derived
 infinitesimal character and scalar action of the Levi center. -/
 theorem hasLeviInfinitesimalCharacter_restrictions
-    (X : GKModule.{w} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
+    (X : Representations.{w} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
     (hX : Q.HasLeviInfinitesimalCharacter X lam) :
     HasInfinitesimalCharacter (X.action.comp (D).incl)
       ((C_D).centralCharacter (lam.comp Q.leviDerivedCartanInclusion.toLinearMap)) ∧

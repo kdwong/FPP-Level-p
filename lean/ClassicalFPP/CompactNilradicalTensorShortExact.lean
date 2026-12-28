@@ -20,7 +20,7 @@ universe u v
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
   {U : Type v} {S : Type u} [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
   [TauCeti.Comodule ℂ B U] [AddCommGroup S] [Module ℂ S] [TauCeti.Comodule ℂ B S]
@@ -29,11 +29,11 @@ local notation "Pₖ" => Q.compactLieAtLeviGroup hC
 local notation "N" => P.k.comap Q.u.incl
 local notation "J" => Q.compactNilradicalComplexAtLevi hC hB
 local notation "E" => fun Y ↦ Q.compactNilradicalTensorCochainEval hC hB Y S
-local notation "C" => fun (Y : GKModule Pₖ) n ↦ Cochain N (S ⊗[ℂ] Y.V) n
+local notation "C" => fun (Y : Representations Pₖ) n ↦ Cochain N (S ⊗[ℂ] Y.V) n
 local notation "cN" => Q.compactRadicalComodule hC hB
-local notation "cC" => GKModule.tensorCoefficientCochainCoaction (P := Pₖ) hB cN (S := S)
-local notation "M" => GKModule.tensorCoefficientCochainMap (P := Pₖ) hB cN (S := S)
-local notation "ρ" => fun (Y : GKModule Pₖ) ↦
+local notation "cC" => Representations.tensorCoefficientCochainCoaction (P := Pₖ) hB cN (S := S)
+local notation "M" => Representations.tensorCoefficientCochainMap (P := Pₖ) hB cN (S := S)
+local notation "ρ" => fun (Y : Representations Pₖ) ↦
   (LinearMap.lTensorHom S).comp (Y.action.comp Q.compactRadicalCompactIncl).toLinearMap
 local notation "b" => (LieAlgebra.ad ℂ N).toLinearMap
 local notation "δ" => fun Y n ↦ differential (ρ Y) b n
@@ -41,7 +41,7 @@ local notation "d" => Q.compactNilradicalTensorDifferential hC hB (S := S)
 local notation "ExactAt" => Q.CompactNilradicalTensorMultiplicityExact hC hB (S := S)
 
 include hB in
-private theorem compactNilradicalTensorCochain_square_zero (Y : GKModule.{u} Pₖ)
+private theorem compactNilradicalTensorCochain_square_zero (Y : Representations.{u} Pₖ)
     (n : ℕ) (p : C Y n) : δ Y (n + 1) (δ Y n p) = 0 := by
   obtain ⟨z, rfl⟩ := (E Y n).surjective p
   have h₁ := LinearMap.congr_fun (Q.compactNilradicalTensorCochainEval_d hC hB Y S n) z
@@ -55,7 +55,7 @@ private theorem compactNilradicalTensorCochain_square_zero (Y : GKModule.{u} P�
       rw [← LinearMap.lTensor_comp_apply, (J Y).square_zero n,
         LinearMap.lTensor_zero, LinearMap.zero_apply, map_zero]
 
-local instance (Y : GKModule.{u} Pₖ) (n : ℕ) :
+local instance (Y : Representations.{u} Pₖ) (n : ℕ) :
     let _ := cC Y n
     AddCommGroup (Hom ℂ B U (C Y n)) := by
   let _ := cC Y n
@@ -63,7 +63,7 @@ local instance (Y : GKModule.{u} Pₖ) (n : ℕ) :
 
 
 private theorem compactNilradical_map_cycle
-    {Y Z : GKModule.{u} (Q.compactLieAtLeviGroup hC)}
+    {Y Z : Representations.{u} (Q.compactLieAtLeviGroup hC)}
     (f : Y ⟶ Z) (n : ℕ) :
     let _ := cC Y n
     let _ := cC Z n
@@ -75,14 +75,14 @@ private theorem compactNilradical_map_cycle
   intro z hz u
   calc
     _ = M f (n + 1) (δ Y n (z u)) :=
-      (GKModule.tensorCoefficientCochainMap_d hB cN (S := S) Q.compactRadicalCompactIncl f n (z u)).symm
+      (Representations.tensorCoefficientCochainMap_d hB cN (S := S) Q.compactRadicalCompactIncl f n (z u)).symm
     _ = 0 := (congrArg (M f (n + 1)) (hz u)).trans (M f (n + 1)).map_zero
 
 private theorem compactNilradical_lift_kernel_cycle
-    {X Y Z : GKModule.{u} (Q.compactLieAtLeviGroup hC)}
+    {X Y Z : Representations.{u} (Q.compactLieAtLeviGroup hC)}
     (hred : IsLinearlyReductive.{u} B) (f : X ⟶ Y) (q : Y ⟶ Z)
-    (hi : Function.Injective (GKModule.linearMap (P := Pₖ) f)) (hq : Function.Surjective (GKModule.linearMap (P := Pₖ) q))
-    (hex : Function.Exact (GKModule.linearMap (P := Pₖ) f) (GKModule.linearMap (P := Pₖ) q)) (n : ℕ) :
+    (hi : Function.Injective (Representations.linearMap (P := Pₖ) f)) (hq : Function.Surjective (Representations.linearMap (P := Pₖ) q))
+    (hex : Function.Exact (Representations.linearMap (P := Pₖ) f) (Representations.linearMap (P := Pₖ) q)) (n : ℕ) :
     let _ := cC X n
     let _ := cC Y n
     let _ := cC Z n
@@ -94,13 +94,13 @@ private theorem compactNilradical_lift_kernel_cycle
   let _ := cC Z n
   intro z hz hqz
   obtain ⟨a, ha⟩ := exists_factor_through_exact hred (M f n) (M q n)
-    (GKModule.tensorCoefficientCochainMap_exact hB cN (S := S) f q hi hq hex n) z hqz
-  have hj := GKModule.tensorCoefficientCochainMap_injective hB cN (S := S) f hi (n + 1)
+    (Representations.tensorCoefficientCochainMap_exact hB cN (S := S) f q hi hq hex n) z hqz
+  have hj := Representations.tensorCoefficientCochainMap_injective hB cN (S := S) f hi (n + 1)
   refine ⟨a, ha, fun u ↦ hj ?_⟩
 
   calc
     M f (n + 1) (δ X n (a u)) = δ Y n (((M f n).comp a) u) :=
-      GKModule.tensorCoefficientCochainMap_d hB cN (S := S) Q.compactRadicalCompactIncl f n (a u)
+      Representations.tensorCoefficientCochainMap_d hB cN (S := S) Q.compactRadicalCompactIncl f n (a u)
     _ = 0 := (congrArg (δ Y n) (DFunLike.congr_fun ha u)).trans (hz u)
     _ = M f (n + 1) 0 := (M f (n + 1)).map_zero.symm
 
@@ -108,10 +108,10 @@ set_option maxHeartbeats 2300000 in
 /-- Exactness of the compact nilradical multiplicity complexes at the ends
 of a short exact tensor coefficient sequence implies exactness in the middle. -/
 theorem compactNilradicalTensorMultiplicityExact_of_shortExact
-    {X Y Z : GKModule.{u} (Q.compactLieAtLeviGroup hC)}
+    {X Y Z : Representations.{u} (Q.compactLieAtLeviGroup hC)}
     (hred : IsLinearlyReductive.{u} B) (f : X ⟶ Y) (q : Y ⟶ Z)
-    (hi : Function.Injective (GKModule.linearMap (P := Pₖ) f)) (hq : Function.Surjective (GKModule.linearMap (P := Pₖ) q))
-    (hex : Function.Exact (GKModule.linearMap (P := Pₖ) f) (GKModule.linearMap (P := Pₖ) q))
+    (hi : Function.Injective (Representations.linearMap (P := Pₖ) f)) (hq : Function.Surjective (Representations.linearMap (P := Pₖ) q))
+    (hex : Function.Exact (Representations.linearMap (P := Pₖ) f) (Representations.linearMap (P := Pₖ) q))
     (n : ℕ) (hx : ExactAt X U n) (hz : ExactAt Z U n) : ExactAt Y U n := by
   cases n with
   | zero =>
@@ -136,7 +136,7 @@ theorem compactNilradicalTensorMultiplicityExact_of_shortExact
     obtain ⟨p, hp⟩ := hz ((M q (m + 1)).comp y)
       (Q.compactNilradical_map_cycle hC hB (S := S) q (m + 1) y hy)
     obtain ⟨p', hp'⟩ := postcompose_surjective hred (M q m)
-      (GKModule.tensorCoefficientCochainMap_surjective hB cN (S := S) q hq m) p
+      (Representations.tensorCoefficientCochainMap_surjective hB cN (S := S) q hq m) p
     let z := y - (d Y m).comp p'
     have hz_apply (u : U) : z u = y u - δ Y m (p' u) := by
       apply eq_sub_iff_add_eq.mpr
@@ -156,13 +156,13 @@ theorem compactNilradicalTensorMultiplicityExact_of_shortExact
       rw [map_sub]
       apply sub_eq_zero.mpr
       exact (hp u).symm.trans ((congrArg (δ Z m) hpu.symm).trans
-        (GKModule.tensorCoefficientCochainMap_d hB cN (S := S) Q.compactRadicalCompactIncl q m (p' u)).symm)
+        (Representations.tensorCoefficientCochainMap_d hB cN (S := S) Q.compactRadicalCompactIncl q m (p' u)).symm)
     obtain ⟨a, ha, ha'⟩ :=
       Q.compactNilradical_lift_kernel_cycle hC hB (S := S) hred f q hi hq hex (m + 1) z hz' hqz
     obtain ⟨v, hv⟩ := hx a ha'
     refine ⟨p' + (M f m).comp v, fun u ↦ ?_⟩
     change δ Y m (p' u + M f m (v u)) = y u
-    rw [map_add, ← GKModule.tensorCoefficientCochainMap_d hB cN (S := S)
+    rw [map_add, ← Representations.tensorCoefficientCochainMap_d hB cN (S := S)
       Q.compactRadicalCompactIncl f m (v u), hv u]
     have hu : M f (m + 1) (a u) = z u := DFunLike.congr_fun ha u
     rw [hu, hz_apply]

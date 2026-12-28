@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import ClassicalFPP.SectionFiveVermaSingularLines
 import ClassicalFPP.SectionFiveVermaPresentation
 import ClassicalFPP.SectionFiveInducedLine

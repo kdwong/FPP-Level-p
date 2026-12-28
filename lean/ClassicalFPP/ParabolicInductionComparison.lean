@@ -51,25 +51,43 @@ theorem opposite_inclusion :
   intro D
   exact congrArg (fun f : AlgebraicGroupLieAlgebra ℂ B →ₗ⁅ℂ⁆ 𝔤 ↦ f D) Q.levi_inclusion
 
+variable [P.pairCoordinates.Presentation] [Q.ambientPair.Presentation]
+
 /-- The algebraic joint module induced from the opposite parabolic. -/
-abbrev oppositeInducedPair (Z : GKModule.{v} Q.leviPair) :
-    GKModule.{max g v} Q.ambientPair :=
+abbrev oppositeInducedPair (Z : Representations.{v} Q.leviPair) :
+    Representations.{max g v} Q.ambientPair :=
   RationalInduction.pairModule Q.oppositeParabolic Q.ambientPair Q.oppositePair
     (Q.inflateOpposite Z) Q.ambient_preservesBracket Q.oppositePair_adjoint
     Q.opposite_inclusion Q.ambient_differential
 
-theorem comparisonCounit_intertwines (Z : GKModule.{max g v} Q.leviPair) :
-    GKModule.IntertwinesRestriction Q.q.incl LinearMap.id (Q.oppositeInducedPair Z)
+theorem oppositeInducedPair_coaction (Z : Representations.{v} Q.leviPair) :
+    (Q.oppositeInducedPair Z).coaction = Q.oppositeInducedCoaction Z := by
+  have e : (Q.oppositeInducedPair Z).coaction = RationalInduction.pairCoaction
+      Q.oppositeParabolic Q.ambientPair Q.oppositePair (Q.inflateOpposite Z)
+      Q.ambient_preservesBracket Q.oppositePair_adjoint :=
+    (inferInstance : Q.ambientPair.Presentation).action_injective
+      (Representations.action_coaction (Q.oppositeInducedPair Z))
+  rw [e]
+  unfold RationalInduction.pairCoaction oppositeInducedCoaction inflateOpposite
+  congr 1
+  exact Representations.inflate_coaction _ _ _ Z
+
+theorem comparisonCounit_intertwines (Z : Representations.{max g v} Q.leviPair) :
+    Representations.IntertwinesRestriction Q.q.incl LinearMap.id (Q.oppositeInducedPair Z)
       (Q.inflateParabolic Z) (Q.comparisonCounit Z) :=
-  ⟨Q.comparisonCounit_parabolic Z, (Q.comparisonCounit_rational Z).symm⟩
+  by
+    refine ⟨Q.comparisonCounit_parabolic Z, ?_⟩
+    unfold inflateParabolic Representations.coact
+    rw [Representations.inflate_coaction, oppositeInducedPair_coaction]
+    exact (Q.comparisonCounit_rational Z).symm
 
 /-- The coefficient on the balanced quotient gives the induction–coinduction
 comparison by the algebraic adjunction, for any coinduced realization. -/
-theorem existsUnique_rationalComparison (Z : GKModule.{max g v} Q.leviPair)
-    (M : GKModule.{max g v} Q.ambientPair)
-    (hM : GKModule.IsCoinduced Q.q.incl (Q.inflateParabolic Z) M) :
+theorem existsUnique_rationalComparison (Z : Representations.{max g v} Q.leviPair)
+    (M : Representations.{max g v} Q.ambientPair)
+    (hM : Representations.IsCoinduced Q.q.incl (Q.inflateParabolic Z) M) :
     ∃ e : M.V →ₗ[ℂ] Z.V,
-      GKModule.IntertwinesRestriction Q.q.incl LinearMap.id M (Q.inflateParabolic Z) e ∧
+      Representations.IntertwinesRestriction Q.q.incl LinearMap.id M (Q.inflateParabolic Z) e ∧
       ∃! F : (Q.oppositeInducedPair Z).V →ₗ[ℂ] M.V,
         (Q.oppositeInducedPair Z).Intertwines M F ∧ e.comp F = Q.comparisonCounit Z := by
   obtain ⟨e, h₁, h₂⟩ := hM
@@ -77,7 +95,7 @@ theorem existsUnique_rationalComparison (Z : GKModule.{max g v} Q.leviPair)
 
 /-- The parabolic comparison is injective on the inducing space. -/
 theorem rationalComparison_injective_on_inducingSpace
-    (Z : GKModule.{max g v} Q.leviPair) (M : GKModule.{max g v} Q.ambientPair)
+    (Z : Representations.{max g v} Q.leviPair) (M : Representations.{max g v} Q.ambientPair)
     (e : M.V →ₗ[ℂ] Z.V) (F : (Q.oppositeInducedPair Z).V →ₗ[ℂ] M.V)
     (hF : e.comp F = Q.comparisonCounit Z) :
     Function.Injective (fun z : Z.V ↦

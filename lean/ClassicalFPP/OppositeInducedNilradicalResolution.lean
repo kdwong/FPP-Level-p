@@ -17,8 +17,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  (Q : ProperThetaStableParabolic P B)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "U" => UniversalEnvelopingAlgebra ℂ
@@ -30,29 +30,30 @@ private theorem oppositeInclusion :
   ext D
   exact DFunLike.congr_fun Q.levi_inclusion D
 
-private abbrev oppositeRestriction (X : GKModule.{u} Q.ambientPair) :
-    GKModule.{u} Q.oppositePair :=
-  (GKModule.restrictLieFunctor (H).incl Q.oppositeInclusion Q.oppositePair_adjoint).obj X
+private abbrev oppositeRestriction (X : Representations.{u} Q.ambientPair) :
+    Representations.{u} Q.oppositePair :=
+  (Representations.restrictLieFunctor (H).incl Q.oppositeInclusion Q.oppositePair_adjoint).obj X
 
 /-- Induce the restriction of an ambient coefficient to the opposite
 parabolic, retaining the original action of its nilradical. -/
-abbrev oppositeInducedResolutionTerm (X : GKModule.{u} Q.ambientPair) :
-    GKModule.{u} Q.ambientPair :=
+abbrev oppositeInducedResolutionTerm (X : Representations.{u} Q.ambientPair) :
+    Representations.{u} Q.ambientPair :=
   RationalInduction.pairModule H Q.ambientPair Q.oppositePair (Q.oppositeRestriction X)
     Q.ambient_preservesBracket Q.oppositePair_adjoint Q.oppositeInclusion
     Q.ambient_adjoint_differential
 
 /-- The evaluation morphism onto the original ambient coefficient is
 surjective, since its composite with the inducing generator is the identity. -/
-theorem exists_oppositeInducedResolutionSurjection (X : GKModule.{u} Q.ambientPair) :
+theorem exists_oppositeInducedResolutionSurjection (X : Representations.{u} Q.ambientPair) :
     ∃ q : Q.oppositeInducedResolutionTerm X ⟶ X,
-      Function.Surjective (GKModule.linearMap q) := by
+      Function.Surjective (Representations.linearMap q) := by
   obtain ⟨q, hq⟩ := RationalInduction.exists_pairInducedLift H Q.ambientPair Q.oppositePair
     (Q.oppositeRestriction X) Q.ambient_preservesBracket Q.oppositePair_adjoint
-    Q.oppositeInclusion Q.ambient_adjoint_differential X (LinearMap.id)
+    Q.oppositeInclusion Q.ambient_adjoint_differential X (LinearMap.id : Module.End ℂ X.V)
     (fun _ _ ↦ rfl) (by
-      change LinearMap.rTensor B LinearMap.id ∘ₗ X.coact = X.coact ∘ₗ LinearMap.id
-      rw [LinearMap.rTensor_id, LinearMap.id_comp, LinearMap.comp_id])
+      have h : (Q.oppositeRestriction X).coact = X.coact :=
+        Representations.restrictLieFunctor_coact (H).incl Q.oppositeInclusion Q.oppositePair_adjoint X
+      erw [h, LinearMap.rTensor_id, LinearMap.id_comp])
   exact ⟨q, fun v ↦ ⟨compactLieInducedGenerator H (Q.oppositeRestriction X).action v, hq v⟩⟩
 
 /-- The adjoint trace of the positive nilradical is zero. -/
@@ -68,7 +69,7 @@ theorem positiveRadical_ad_trace_eq_zero (x : Q.u) :
 
 /-- An opposite induced resolution term has vanishing full nilradical
 cohomology below the dimension of the positive nilradical. -/
-theorem oppositeInducedResolutionTerm_cochains_exact (X : GKModule.{u} Q.ambientPair) :
+theorem oppositeInducedResolutionTerm_cochains_exact (X : Representations.{u} Q.ambientPair) :
     let Y := Q.oppositeInducedResolutionTerm X
     let ρ := (Y.action.comp Q.u.incl).toLinearMap
     let b := (LieAlgebra.ad ℂ Q.u).toLinearMap

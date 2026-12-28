@@ -7,13 +7,13 @@ noncomputable section
 open CategoryTheory LieAlgebra ClassicalFPP.LieCochain ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} (hA : AlgebraicPointsSeparate A)
-  (T : GKModule.{u} P)
+  {P : GKCoordinates A g} [P.Presentation] (hA : AlgebraicPointsSeparate A)
+  (T : Representations.{u} P)
   (h n : LieSubalgebra ℂ g) (μ : Module.Dual ℂ h)
   (S : Submodule ℂ T.V) [FiniteDimensional ℂ S]
   (D : h → Module.End ℂ S) (N : n → Module.End ℂ S)
@@ -53,4 +53,4 @@ theorem exists_highestFrame_exteriorPower :
     rw [← exteriorAction_natural _ _ _ (hN t), topExteriorAction_eq_trace,
       htrace₀, zero_smul, map_zero]
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

@@ -20,7 +20,7 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-compactleviuntwistedduality
-    locator: line 92, ClassicalFPP.ProperThetaStableParabolic.compactLeviUntwistedDuality_inv_naturality
+    locator: line 96, ClassicalFPP.ProperThetaStableParabolic.compactLeviUntwistedDuality_inv_naturality
 lean:
   repository: fpp
   modules:
@@ -43,6 +43,7 @@ lean:
   - ClassicalFPP.FullPairCoordinatesUnimodular
   - ClassicalFPP.CompactRelativeQuotientTrace
   - ClassicalFPP.ComplementaryHomology
+  - ClassicalFPP.CompactRelativeTermNaturality
   declarations:
   - ClassicalFPP.CompactHecke.compactHardDualityTerm
   - ClassicalFPP.CompactHecke.compactHardDualityTerm_eval
@@ -54,7 +55,7 @@ lean:
   - ClassicalFPP.LieCochain.relativePairCochain_isZero
   - ClassicalFPP.LieCochain.relativePairCochain_finite
   - ClassicalFPP.LieCochain.trace_quotientAdjoint_add
-  - ClassicalFPP.PairCoordinates.trace_ad_eq_zero_of_normalizedIntegral
+  - ClassicalFPP.GKCoordinates.trace_ad_eq_zero_of_normalizedIntegral
   - ClassicalFPP.LieCochain.trace_quotientAdjoint_eq_zero_of_normalizedIntegral
   - ClassicalFPP.complementaryHomologyIso
   - ClassicalFPP.complementaryHomologyIso_inv_naturality

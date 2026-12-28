@@ -57,7 +57,7 @@ local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "U" => UniversalEnvelopingAlgebra ℂ
 
 /-- The adjoint coaction of a connected compact pair fixes the enveloping center. -/
-theorem envelopingCenter_fixed_of_connected (P : CartanPair A₀ g₀)
+theorem envelopingCenter_fixed_of_connected (P : CartanPair A₀ g₀) [P.pairCoordinates.Presentation]
     (hA : AlgebraicPointsSeparate A)
     (hconn : ∀ e : A, e * e = e → e = 0 ∨ e = 1)
     (z : Subalgebra.center ℂ (U 𝔤)) :
@@ -79,21 +79,21 @@ end CartanPair
 namespace SectionThree
 
 /-- A pair subquotient inherits the infinitesimal character of its ambient module. -/
-theorem _root_.ClassicalFPP.GKModule.IsSubquotient.hasInfinitesimalCharacter
+theorem _root_.ClassicalFPP.Representations.IsSubquotient.hasInfinitesimalCharacter
     {A g : Type u} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    {P : PairCoordinates A g} {X Y : GKModule.{u} P} (h : GKModule.IsSubquotient X Y)
+    {P : GKCoordinates A g} [P.Presentation] {X Y : Representations.{u} P} (h : Representations.IsSubquotient X Y)
     {χ : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g) →ₐ[ℂ] ℂ}
     (hχ : HasInfinitesimalCharacter Y.action χ) : HasInfinitesimalCharacter X.action χ := by
-  have hmap {S T : GKModule.{u} P} (f : S ⟶ T) (a : UniversalEnvelopingAlgebra ℂ g)
+  have hmap {S T : Representations.{u} P} (f : S ⟶ T) (a : UniversalEnvelopingAlgebra ℂ g)
       (v : S.V) :
-      GKModule.linearMap f (UniversalEnvelopingAlgebra.lift ℂ S.action a v) =
-        UniversalEnvelopingAlgebra.lift ℂ T.action a (GKModule.linearMap f v) := by
+      Representations.linearMap f (UniversalEnvelopingAlgebra.lift ℂ S.action a v) =
+        UniversalEnvelopingAlgebra.lift ℂ T.action a (Representations.linearMap f v) := by
     letI := S.envelopingModule
     letI := T.envelopingModule
-    exact (GKModule.envelopingLinearMap (GKModule.morphism_intertwines f)).map_smul a v
+    exact (Representations.envelopingLinearMap (Representations.morphism_intertwines f)).map_smul a v
   obtain ⟨S, i, p, hi, hp⟩ := h
-  exact (hχ.of_injective (GKModule.linearMap i) hi (hmap i)).of_surjective
-    (GKModule.linearMap p) hp (hmap p)
+  exact (hχ.of_injective (Representations.linearMap i) hi (hmap i)).of_surjective
+    (Representations.linearMap p) hp (hmap p)
 
 end SectionThree
 
@@ -102,7 +102,7 @@ namespace ProperThetaStableParabolic
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 set_option maxHeartbeats 2500000 in
 /-- Normalized right cohomological induction and all its subquotients have
@@ -110,16 +110,16 @@ the ambient infinitesimal character given by the nilradical half-sum shift. -/
 theorem rightCohomologicalSubquotient_hasInfinitesimalCharacter
     (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
     (hconn : ∀ e : ℂ ⊗[ℝ] A₀, e * e = e → e = 0 ∨ e = 1)
-    (Z : GKModule.{u} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
+    (Z : Representations.{u} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
     (hZ : Q.HasLeviInfinitesimalCharacter Z lam) (n : ℕ)
-    {Y : GKModule.{u} P.pairCoordinates}
-    (hY : GKModule.IsSubquotient Y (Q.rightCohomologicalInduction n Z)) :
+    {Y : Representations.{u} P.pairCoordinates}
+    (hY : Representations.IsSubquotient Y (Q.rightCohomologicalInduction n Z)) :
     HasInfinitesimalCharacter Y.action (Q.C.centralCharacter (lam + Q.rhoU)) := by
-  let M : GKModule.{u} Q.ambientPair := Q.normalizedCoinduced.{u, u, u} Z
+  let M : Representations.{u} Q.ambientPair := Q.normalizedCoinduced.{u, u, u} Z
   let χ := Q.C.centralCharacter (lam + Q.rhoU)
   have hM : HasInfinitesimalCharacter M.action χ :=
     Q.normalizedCoinduced_hasInfinitesimalCharacter Z lam hZ
-  have hχ := GKModule.zuckermanDerived_hasInfinitesimalCharacter Q.compactPairRestriction
+  have hχ := Representations.zuckermanDerived_hasInfinitesimalCharacter Q.compactPairRestriction
     P.preservesBracket Q.ambient_preservesBracket (P.envelopingCenter_fixed_of_connected hA hconn)
     M χ hM n
   exact hY.hasInfinitesimalCharacter hχ

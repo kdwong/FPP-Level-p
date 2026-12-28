@@ -1,3 +1,5 @@
+import SharedGK.Basic
+import ClassicalFPP.LieRestrictionCharacter
 import ClassicalFPP.NestedNormalizedCoinduction
 import ClassicalFPP.DerivedZuckermanStages
 import SharedGK.DerivedTwist
@@ -10,7 +12,7 @@ noncomputable section
 set_option quotPrecheck false
 
 open CategoryTheory CategoryTheory.Limits WithConv LieAlgebra Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.SectionFour.NestedNormalizedParabolicData
@@ -28,8 +30,8 @@ variable {A₀ B₁ B₂ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B₁] [HopfAlgebra ℂ B₁] [CommRing B₂] [HopfAlgebra ℂ B₂]
-  {P : CartanPair A₀ g₀} {Q₁ : ProperThetaStableParabolic P B₁}
-  {Q₂ : ProperThetaStableParabolic P B₂} (N : NestedNormalizedParabolicData Q₁ Q₂)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q₁ : ProperThetaStableParabolic P B₁} [Q₁.ambientPair.Presentation]
+  {Q₂ : ProperThetaStableParabolic P B₂} [Q₂.ambientPair.Presentation] (N : NestedNormalizedParabolicData Q₁ Q₂)
 
 local notation "R" => N.relative
 local notation "F" => N.fineOuterParabolicPair
@@ -86,19 +88,9 @@ private theorem outerCharacter_compatible :
     PairCharactersCompatible χ₂ χ₁ LieHom.id (φ).toAlgHom := ⟨rfl, fun _ ↦ rfl⟩
 
 private def outerParabolicTwistInflationIso :
-    Q₂.parabolicInflationFunctor ⋙ Tw χ₂ ≅ Tw Q₂.radicalPairCharacter ⋙ Q₂.parabolicInflationFunctor := by
-  refine NatIso.ofComponents («F» := Q₂.parabolicInflationFunctor ⋙ Tw χ₂)
-    (G := Tw Q₂.radicalPairCharacter ⋙ Q₂.parabolicInflationFunctor)
-    (fun W ↦ isoOfLinearEquiv (LinearEquiv.refl ℂ W.V) ⟨?_, ?_⟩)
-    (fun {_ _} _ ↦ hom_ext rfl)
-  · intro x v
-    let w : W.V := v
-    exact (pairCharacterTwist_action χ₂ (Q₂.inflateParabolic W) x w).trans
-      (pairCharacterTwist_action Q₂.radicalPairCharacter W (Q₂.projection x) w).symm
-  · change ((Tw Q₂.radicalPairCharacter ⋙ Q₂.parabolicInflationFunctor).obj W).coact.comp LinearMap.id =
-      (TensorProduct.map LinearMap.id LinearMap.id).comp
-        ((Q₂.parabolicInflationFunctor ⋙ Tw χ₂).obj W).coact
-    rw [TensorProduct.map_id, LinearMap.id_comp, LinearMap.comp_id] <;> rfl
+    Q₂.parabolicInflationFunctor ⋙ Tw χ₂ ≅ Tw Q₂.radicalPairCharacter ⋙ Q₂.parabolicInflationFunctor :=
+  restrictLieTwistIso Q₂.projection Q₂.parabolic_projection_inclusion Q₂.projection_rational
+    Q₂.radicalPairCharacter χ₂ rfl (fun _ ↦ rfl)
 
 /-- After the first derived compact change, the outer coinduction and
 the outer determinant twist may both be taken after the derived compact
@@ -189,7 +181,7 @@ def normalizedInnerCohomologyIso
     (hl₁ : CompactHecke.IsLeftIntegral l₁) (h₁ : l₁ (1 : B₁) = 1)
     (hp₂ : AlgebraicPointsSeparate B₂) (l₂ : WithConv (B₂ →ₗ[ℂ] ℂ))
     (hl₂ : CompactHecke.IsLeftIntegral l₂) (h₂ : l₂ (1 : B₂) = 1)
-    (Z : GKModule.{u} Q₁.leviPair) (n : ℕ) :
+    (Z : Representations.{u} Q₁.leviPair) (n : ℕ) :
     (Γg n).obj (Q₁.normalizedCoinduced.{u, u, u} Z) ≅
       Q₂.normalizedCoinduced.{u, u, u} (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z) :=
   (N.normalizedInnerCohomologyNatIso hu hsum hp₁ l₁ hl₁ h₁ hp₂ l₂ hl₂ h₂ n).app Z

@@ -5,13 +5,16 @@ noncomputable section
 open CategoryTheory WithConv TauCeti.Comodule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] Langlands.HarishChandra.ofActions
 
 universe u
 
 variable {C g : Type u} [CommRing C] [HopfAlgebra ℂ C] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates C g} (hC : AlgebraicPointsSeparate C)
-  (T U : GKModule.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
+  {P : GKCoordinates C g} [P.Presentation] (hC : AlgebraicPointsSeparate C)
+  (T U : Representations.{u} P) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V]
 
 local notation "Tᵛ" => finiteDualModule hC T
 local notation "Uᵛ" => finiteDualModule hC U
@@ -21,7 +24,7 @@ local instance tensorFactorsFinite : FiniteDimensional ℂ (TU).V :=
   inferInstanceAs (FiniteDimensional ℂ (T.V ⊗[ℂ] U.V))
 local notation "TUᵛ" => finiteDualModule hC (TU)
 
-private def dualFactorLinearEquiv : (UTᵛ).V ≃ₗ[ℂ] (TUᵛ).V :=
+private def dualFactorLinearEquiv : (UTᵛ).V ≃ₗ[ℂ] Module.Dual ℂ (TU).V :=
   TensorProduct.comm ℂ (Module.Dual ℂ U.V) (Module.Dual ℂ T.V) ≪≫ₗ
     TensorProduct.dualDistribEquiv ℂ T.V U.V
 
@@ -36,7 +39,7 @@ set_option backward.isDefEq.respectTransparency false in
 the contragredients in reversed order. -/
 def tensorDualFactorIso : (UTᵛ) ≅ (TUᵛ) := by
   let L := dualFactorLinearEquiv hC T U
-  refine isoOfLinearEquiv L ⟨?_, ?_⟩
+  refine isoOfLinearEquiv (X := UTᵛ) (Y := TUᵛ) L ⟨?_, ?_⟩
   · intro x z
     have h : L.toLinearMap.comp ((UTᵛ).action x) = ((TUᵛ).action x).comp L.toLinearMap := by
       apply TensorProduct.ext'
@@ -47,14 +50,14 @@ def tensorDualFactorIso : (UTᵛ) ≅ (TUᵛ) := by
       let ψ' : Module.Dual ℂ U.V := (Uᵛ).action x ψ
       let φ' : Module.Dual ℂ T.V := (Tᵛ).action x φ
       change L ((UTᵛ).action x (ψ ⊗ₜ[ℂ] φ)) (t ⊗ₜ[ℂ] u) =
-        ((TUᵛ).action x (L (ψ ⊗ₜ[ℂ] φ)) : Module.Dual ℂ (TU).V) (t ⊗ₜ[ℂ] u)
+        (show Module.Dual ℂ (TU).V from (TUᵛ).action x (L (ψ ⊗ₜ[ℂ] φ))) (t ⊗ₜ[ℂ] u)
       rw [tensorProduct_action_tmul, finiteDualModule_action_apply, ht]
       simp only [map_add, LinearMap.add_apply]
       change L (ψ' ⊗ₜ[ℂ] φ) (t ⊗ₜ[ℂ] u) + L (ψ ⊗ₜ[ℂ] φ') (t ⊗ₜ[ℂ] u) =
         -(L (ψ ⊗ₜ[ℂ] φ) ((T.action x t) ⊗ₜ[ℂ] u) +
           L (ψ ⊗ₜ[ℂ] φ) (t ⊗ₜ[ℂ] (U.action x u)))
-      have hψ : ψ' u = -ψ (U.action x u) := finiteDualModule_action_apply hC U x ψ u
-      have hφ : φ' t = -φ (T.action x t) := finiteDualModule_action_apply hC T x φ t
+      have hψ : ψ' u = -(show Module.Dual ℂ U.V from ψ) (U.action x u) := finiteDualModule_action_apply hC U x ψ u
+      have hφ : φ' t = -(show Module.Dual ℂ T.V from φ) (T.action x t) := finiteDualModule_action_apply hC T x φ t
       erw [dualFactorLinearEquiv_tmul hC T U ψ' φ t u,
         dualFactorLinearEquiv_tmul hC T U ψ φ' t u,
         dualFactorLinearEquiv_tmul hC T U ψ φ (T.action x t) u,
@@ -72,21 +75,21 @@ def tensorDualFactorIso : (UTᵛ) ≅ (TUᵛ) := by
       apply TensorProduct.ext'
       intro t u
       change L (atPoint q.ofConv (UTᵛ).coaction (ψ ⊗ₜ[ℂ] φ)) (t ⊗ₜ[ℂ] u) =
-        (atPoint q.ofConv (TUᵛ).coaction (L (ψ ⊗ₜ[ℂ] φ)) : Module.Dual ℂ (TU).V) (t ⊗ₜ[ℂ] u)
+        (show Module.Dual ℂ (TU).V from atPoint q.ofConv (TUᵛ).coaction (L (ψ ⊗ₜ[ℂ] φ))) (t ⊗ₜ[ℂ] u)
       rw [show atPoint q.ofConv (UTᵛ).coaction (ψ ⊗ₜ[ℂ] φ) =
         atPoint q.ofConv (Uᵛ).coaction ψ ⊗ₜ[ℂ] atPoint q.ofConv (Tᵛ).coaction φ from
-        atPoint_tensor q.ofConv (Uᵛ).coaction (Tᵛ).coaction ψ φ]
+        tensorProduct_atPoint hC (Uᵛ) (Tᵛ) q.ofConv ψ φ]
       rw [finiteDualModule_atPoint hC (TU) q,
         show atPoint (q⁻¹).ofConv (TU).coaction (t ⊗ₜ[ℂ] u) =
           atPoint (q⁻¹).ofConv T.coaction t ⊗ₜ[ℂ] atPoint (q⁻¹).ofConv U.coaction u from
-          atPoint_tensor (q⁻¹).ofConv T.coaction U.coaction t u]
+          tensorProduct_atPoint hC T U (q⁻¹).ofConv t u]
       let ψ' : Module.Dual ℂ U.V := atPoint q.ofConv (Uᵛ).coaction ψ
       let φ' : Module.Dual ℂ T.V := atPoint q.ofConv (Tᵛ).coaction φ
       let t' := atPoint (q⁻¹).ofConv T.coaction t
       let u' := atPoint (q⁻¹).ofConv U.coaction u
       change L (ψ' ⊗ₜ[ℂ] φ') (t ⊗ₜ[ℂ] u) = L (ψ ⊗ₜ[ℂ] φ) (t' ⊗ₜ[ℂ] u')
-      have hψ : ψ' u = ψ u' := finiteDualModule_atPoint hC U q ψ u
-      have hφ : φ' t = φ t' := finiteDualModule_atPoint hC T q φ t
+      have hψ : ψ' u = (show Module.Dual ℂ U.V from ψ) u' := finiteDualModule_atPoint hC U q ψ u
+      have hφ : φ' t = (show Module.Dual ℂ T.V from φ) t' := finiteDualModule_atPoint hC T q φ t
       exact (dualFactorLinearEquiv_tmul hC T U ψ' φ' t u).trans
         ((congrArg₂ (· * ·) hφ hψ).trans (dualFactorLinearEquiv_tmul hC T U ψ φ t' u').symm)
     exact LinearMap.congr_fun h z
@@ -94,7 +97,7 @@ def tensorDualFactorIso : (UTᵛ) ≅ (TUᵛ) := by
 /-- Evaluation of the contragredient of a tensor product on pure tensors. -/
 theorem tensorDualFactorIso_tmul
     (ψ : Module.Dual ℂ U.V) (φ : Module.Dual ℂ T.V) (t : T.V) (u : U.V) :
-    linearMap (tensorDualFactorIso hC T U).hom (ψ ⊗ₜ[ℂ] φ) (t ⊗ₜ[ℂ] u) = φ t * ψ u :=
+    (show Module.Dual ℂ (TU).V from linearMap (tensorDualFactorIso hC T U).hom (ψ ⊗ₜ[ℂ] φ)) (t ⊗ₜ[ℂ] u) = φ t * ψ u :=
   dualFactorLinearEquiv_tmul hC T U ψ φ t u
 
 set_option maxHeartbeats 1250000 in
@@ -132,9 +135,9 @@ theorem tensorDualCompIso_hom :
       (v ⊗ₜ[ℂ] linearMap (tensorDualFactorIso hC T U).hom (ψ ⊗ₜ[ℂ] φ)) (t ⊗ₜ[ℂ] u)
   rw [tensorDualEval_tmul, tensorDualEval_tmul, tensorDualFactorIso_tmul]
   change ((LinearMap.applyₗ (R := ℂ) u).comp (tensorDualEval hC U V).toLinearMap)
-    (φ t • (v ⊗ₜ[ℂ] ψ)) = _
+    ((show Module.Dual ℂ T.V from φ) t • (v ⊗ₜ[ℂ] ψ)) = _
   rw [map_smul]
-  change φ t • tensorDualEval hC U V (v ⊗ₜ[ℂ] ψ) u = _
+  change (show Module.Dual ℂ T.V from φ) t • tensorDualEval hC U V (v ⊗ₜ[ℂ] ψ) u = _
   rw [tensorDualEval_tmul, smul_smul]
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

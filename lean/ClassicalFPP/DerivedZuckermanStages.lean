@@ -1,3 +1,4 @@
+import ClassicalFPP.CommutingRestrictions
 import ClassicalFPP.InjectiveDerivedFunctor
 import ClassicalFPP.SectionFourZuckermanStages
 import ClassicalFPP.LieRestrictionCoinduction
@@ -12,13 +13,13 @@ set_option maxHeartbeats 2000000
 open CategoryTheory CategoryTheory.Limits DerivedCategory
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 instance lieCoinductionFunctor_additive {A g : Type u}
     [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    (H : LieSubalgebra ℂ g) (P : PairCoordinates A g) (P₀ : PairCoordinates A H)
+    (H : LieSubalgebra ℂ g) (P : GKCoordinates A g) [P.Presentation] (P₀ : GKCoordinates A H) [P₀.Presentation]
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hp : (H.incl.toLinearMap.rTensor A).comp P₀.adjoint.coact =
       P.adjoint.coact.comp H.incl.toLinearMap)
@@ -30,9 +31,9 @@ section LieCoinduction
 
 variable {A B g : Type u} [CommRing A] [Bialgebra ℂ A] [CommRing B] [Bialgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] (H : LieSubalgebra ℂ g)
-  {P : PairCoordinates A g} {Q : PairCoordinates B g}
-  {P₀ : PairCoordinates A H} {Q₀ : PairCoordinates B H}
-  (r : PairCoordinates.CompactRestriction P Q) (s : PairCoordinates.CompactRestriction P₀ Q₀)
+  {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  {P₀ : GKCoordinates A H} [P₀.Presentation] {Q₀ : GKCoordinates B H} [Q₀.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q) (s : GKCoordinates.CompactRestriction P₀ Q₀)
   (hrs : r.coordinate.toAlgHom = s.coordinate.toAlgHom)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
@@ -55,18 +56,8 @@ local notation "Γ₀" => zuckermanFunctor (Q := Q₀) hP₀ s.coordinate.toCoal
 /-- Compact restriction and Lie restriction commute when both compact
 group maps have the same coordinate homomorphism. -/
 def restrictLieCompactIso : (L₁) ⋙ restrictCompactFunctor s ≅ restrictCompactFunctor r ⋙ (L₂) := by
-  refine NatIso.ofComponents (fun X ↦ isoOfLinearEquiv (LinearEquiv.refl ℂ X.V) ⟨fun _ _ ↦ rfl, ?_⟩) ?_
-  · apply LinearMap.ext
-    intro v
-    change (TensorProduct.map LinearMap.id r.coordinate.toCoalgHom.toLinearMap) (X.coact v) =
-      LinearMap.id.rTensor B ((TensorProduct.map LinearMap.id s.coordinate.toCoalgHom.toLinearMap) (X.coact v))
-    rw [LinearMap.rTensor_id, LinearMap.id_apply]
-    have he : r.coordinate = s.coordinate := by
-      ext a
-      exact DFunLike.congr_fun hrs a
-    rw [he]
-  · intro X Y f
-    exact hom_ext rfl
+  exact NatIso.ofComponents (RationalInduction.restrictCompactLieIsoApp H r s hrs hp hq ip iq)
+    (by intro X Y f; exact hom_ext rfl)
 
 /-- Rational coinduction at a fixed compact group can be moved through
 derived Zuckerman induction when both Lie coinductions are exact. -/
@@ -94,4 +85,4 @@ def zuckermanDerivedLieCoinductionIso
 
 end LieCoinduction
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

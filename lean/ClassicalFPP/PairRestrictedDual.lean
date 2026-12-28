@@ -7,14 +7,14 @@ noncomputable section
 open scoped TensorProduct
 open TauCeti.Comodule WithConv ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe b u
 
 variable {B : Type b} {g : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    {P : PairCoordinates B g} (X : GKModule.{u} P)
+    {P : GKCoordinates B g} [P.Presentation] (X : Representations.{u} P)
     (hB : AlgebraicPointsSeparate B) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "Vdual" => Module.Dual ℂ X.V
@@ -74,8 +74,8 @@ private theorem restrictedDual_tangent (D : AlgebraicGroupLieAlgebra ℂ B) (t :
   exact he.trans hd.symm
 
 /-- The rational contragredient of an algebraic joint module. -/
-def restrictedDualModule : GKModule.{max b u} P :=
-  GKModule.ofStableSubcomodule (P := P) act S (restrictedDual_stable X hB hP)
+def restrictedDualModule : Representations.{max b u} P :=
+  Representations.ofStableSubcomodule (P := P) act S (restrictedDual_stable X hB hP)
     (restrictedDual_tangent X hB hP) (CofreeLieAction.covariance P.adjoint hP aDual)
 
 /-- Evaluation of the dual Lie action is the ordinary negative transpose. -/
@@ -84,4 +84,4 @@ theorem restrictedDualModule_action_apply (x : g) (f : Rdual) (v : X.V) :
   change ε (act x (f : Vdual ⊗[ℂ] B)) v = -ε (f : Vdual ⊗[ℂ] B) (X.action x v)
   rw [CofreeLieAction.counit_intertwines, algebraicDualAction_apply]
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

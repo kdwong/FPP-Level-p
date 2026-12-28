@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import ClassicalFPP.RationalTangent
 import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.Tactic.Ring

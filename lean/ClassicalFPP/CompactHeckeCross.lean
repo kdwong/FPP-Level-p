@@ -1,5 +1,5 @@
+import SharedGK.Basic
 import ClassicalFPP.CompactHeckeAction
-import SharedGK.PairData
 import ClassicalFPP.EnvelopingActionCoaction
 
 noncomputable section
@@ -50,7 +50,7 @@ theorem contract_action (ρ : U →ₗ[ℂ] Module.End ℂ V)
         TensorProduct.lift.tmul, map_smul]
       rfl
 
-variable {g : Type*} [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates C g}
+variable {g : Type*} [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates C g}
 
 /-- Contraction with the adjoint coaction gives the change of order between
 a convolution functional and an enveloping-algebra operator. -/

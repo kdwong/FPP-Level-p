@@ -1,6 +1,7 @@
+import ClassicalFPP.ConjugateMultiplicityPreservation
+import SharedGK.Basic
 import ClassicalFPP.BernsteinZuckermanAmbientComparison
 import ClassicalFPP.CompactFiniteMultiplicityCuts
-import SharedGK.FiniteSources
 import ClassicalFPP.NormalizedCohomologicalHermitianDual
 import ClassicalFPP.NormalizedOppositeComparisonIso
 import ClassicalFPP.OppositeInducedFiniteMultiplicity
@@ -10,7 +11,7 @@ import ClassicalFPP.AlgebraicHermitianScalarUniqueness
 noncomputable section
 
 open CategoryTheory LieAlgebra Langlands.RealCoveringGroups
-open ClassicalFPP.RationalComodule ClassicalFPP.GKModule
+open ClassicalFPP.RationalComodule ClassicalFPP.Representations
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -23,7 +24,7 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hP : P.AdjointDefinedOverReal)
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
   (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
@@ -34,7 +35,7 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   (hSfin : ∀ j, FiniteDimensional ℂ (S j).toSubmodule)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
   (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-  (Z : GKModule.{u} Q.leviPair)
+  (Z : Representations.{u} Q.leviPair)
   (hZfin : ∀ (T : Type u) [AddCommGroup T] [Module ℂ T] [FiniteDimensional ℂ T]
     (c : TauCeti.Comodule ℂ B T), letI := c; letI := Z.coaction
     Module.Finite ℂ (TauCeti.Comodule.Hom ℂ B T Z.V))
@@ -72,8 +73,9 @@ theorem normalizedOppositeToCoinduced_isIso_of_finiteMultiplicity
   let χ : GroupLike ℂ B := ⟨Q.determinantCharacter, Q.determinantCharacter_groupLike⟩
   have hLfin (T : Type u) [AddCommGroup T] [Module ℂ T] [FiniteDimensional ℂ T]
       (c : TauCeti.Comodule ℂ B T) :
-      letI := c; letI := (L).coaction; Module.Finite ℂ (TauCeti.Comodule.Hom ℂ B T (L).V) :=
-    finite_hom_twist_of_finiteMultiplicity hB χ Z.coaction c hZfin
+      letI := c; letI := (L).coaction; Module.Finite ℂ (TauCeti.Comodule.Hom ℂ B T (L).V) := by
+    rw [Q.normalizedLevi_coaction Z]
+    exact finite_hom_twist_of_finiteMultiplicity hB χ Z.coaction c hZfin
   have hIfin (T : Type u) [AddCommGroup T] [Module ℂ T] [FiniteDimensional ℂ T]
       (c : TauCeti.Comodule ℂ B T) :
       letI := c; letI := (I).coaction; Module.Finite ℂ (TauCeti.Comodule.Hom ℂ B T (I).V) :=
@@ -85,7 +87,7 @@ theorem normalizedOppositeToCoinduced_isIso_of_finiteMultiplicity
   intro a
   exact CompactHecke.finite_range_inverseCut_of_finiteMultiplicity S hS hSfin
     (conjugateModule (I) (γI) hB).coaction hB j₀ hj₀
-    (fun _ _ _ _ c ↦ finite_hom_conjugate_of_finiteMultiplicity (γI).coordinate hB (I).coaction c hIfin)
+    (fun _ _ _ _ c ↦ finite_hom_conjugateModule (I) hB (γI) c hIfin)
     a
 
 include S hS hSfin j₀ hj₀ hZfin hb in
@@ -94,7 +96,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- A nondegenerate invariant form identifies the admissible inducing module
 with its rational Hermitian dual. -/
 def leviHermitianIso : Z ≅ Zh := by
-  exact GKModule.InvariantHermitianForm.dualIso_of_finiteMultiplicity
+  exact Representations.InvariantHermitianForm.dualIso_of_finiteMultiplicity
     Z (γL) hB Q.levi_preservesBracket S hS hSfin j₀ hj₀ b hb hZfin
 
 include hB S hS hSfin j₀ hj₀ hZfin hb in
@@ -103,7 +105,7 @@ module has one real normalization relative to the prescribed form. -/
 theorem leviInvariantHermitianForm_scalar (hZ : Z.IsIrreducible)
     (c : Z.InvariantHermitianForm (γL)) (hc : c.toForm ≠ 0) :
     ∃ r : ℝ, r ≠ 0 ∧ c.toForm = (r : ℂ) • b.toForm :=
-  GKModule.InvariantHermitianForm.scalar_of_finiteMultiplicity
+  Representations.InvariantHermitianForm.scalar_of_finiteMultiplicity
     Z (γL) hB Q.levi_preservesBracket S hS hSfin j₀ hj₀ hZ hZfin b c hb hc
 
 include hB S hS hSfin j₀ hj₀ hb in

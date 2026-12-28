@@ -1,7 +1,7 @@
 import ClassicalFPP.PairCompactLocalUnit
 
 noncomputable section
-open CategoryTheory ClassicalFPP.GKModule
+open CategoryTheory ClassicalFPP.Representations
 
 namespace ClassicalFPP.PairHecke
 universe u
@@ -10,13 +10,14 @@ variable {C ι g : Type u} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  {P : PairCoordinates C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  {P : GKCoordinates C g} [P.Presentation] (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 /-- A compact local identity fixes every vector in an arbitrary trivial coefficient module. -/
 theorem hasCommonCompactUnit_trivial (W : ModuleCat.{u} ℂ) :
     HasCommonCompactUnit D hD hDfin hP (trivialCoefficients P W) := by
   let K := ModuleCat.of ℂ (ULift.{u} ℂ)
   let L := trivialCoefficients P K
+  letI : FiniteDimensional ℂ L.V := inferInstanceAs (FiniteDimensional ℂ (ULift.{u} ℂ))
   obtain ⟨s, hs⟩ := hasCommonCompactUnit_of_finiteDimensional D hD hDfin hP L
   refine ⟨s, fun w ↦ ?_⟩
   let f : K ⟶ W := ModuleCat.ofHom

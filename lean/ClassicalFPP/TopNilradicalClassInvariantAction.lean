@@ -7,7 +7,7 @@ noncomputable section
 set_option quotPrecheck false
 
 open CategoryTheory TauCeti.Comodule ClassicalFPP.LieCochain ClassicalFPP.RationalComodule
-open ClassicalFPP.GKModule Langlands.RealCoveringGroups
+open ClassicalFPP.Representations Langlands.RealCoveringGroups
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -19,16 +19,16 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  (Q : ProperThetaStableParabolic P B)
-  (hB : AlgebraicPointsSeparate B) (X : GKModule.{u} Q.ambientPair)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (hB : AlgebraicPointsSeparate B) (X : Representations.{u} Q.ambientPair)
 
 local notation "N" => P.k.comap Q.u.incl
 local notation "R" => Q.noncompactRadicalDegree
 local notation "J" => Q.nilradicalComplexAtLevi hB X
 local notation:max "E" n:arg => Q.nilradicalCochainEval hB X n
 local notation:max "F" n:arg => Q.nilradicalCochainFiltration hB X n
-local notation:max "ρ" X:arg => UniversalEnvelopingAlgebra.lift ℂ (GKModule.action X)
+local notation:max "ρ" X:arg => UniversalEnvelopingAlgebra.lift ℂ (Representations.action X)
 local notation:max "res" a:arg => mixedCochainRestriction (N).incl.toLinearMap Q.transverseRadicalSection a R
 
 /-- The coordinate equivalence carries the coboundary subspace to the
@@ -84,8 +84,8 @@ set_option maxHeartbeats 650000 in
 /-- On an actual top-transverse cocycle, the class of the ambient action
 on its coefficient values is the projected action on the Levi cohomology. -/
 theorem nilradicalInvariantValueEnd_top_class
-    (z : (Z).asGKModule.V) (hz : (Z).inclusion z ∈ F i R) :
-    let z' : (Z).asGKModule.V := ⟨op ((Z).inclusion z),
+    (z : (Z).asGK.V) (hz : (Z).inclusion z ∈ F i R) :
+    let z' : (Z).asGK.V := ⟨op ((Z).inclusion z),
       Q.nilradicalCochainValueEnd_topCycle hB X p
         (Q.nilradicalInvariantValueEnd_commutes hB X a) ((Z).inclusion z) hz z.property⟩
     cl z' = ρ ((J).cohomology i) ξ (cl z) := by
@@ -102,7 +102,7 @@ theorem nilradicalInvariantValueEnd_top_class
     exact (Q.nilradicalDifferential_mixedRestriction hB X Q.transverseRadicalSection
       Q.transverseRadicalSection_mkQ 0 R hz).symm.trans
       ((congrArg (res 1) hre).trans (map_zero (res 1)))
-  let z₁ := ρ (Z).asGKModule ξ z
+  let z₁ := ρ (Z).asGK ξ z
   have hi : (Z).inclusion z₁ = ρ ((J).term i) ξ w :=
     enveloping_action_natural (Z).inclusion (Z).inclusion_intertwines.1 ξ z
   have hc₁ : cl z₁ = ρ ((J).cohomology i) ξ (cl z) :=
@@ -125,7 +125,7 @@ theorem nilradicalInvariantValueEnd_top_class
         (congrArg (fun y ↦ (ρ X a.val).compAlternatingMap y) hE))).mp hd
   have hmem := (Q.nilradicalCochainEval_mem_coboundaries hB X ((Z).inclusion (z₁ - z'))).mp hm
   have hzmem := ((J).mem_boundariesInCycles_iff i (z₁ - z')).mpr hmem
-  let _ := (Z).asGKModule.coaction
+  let _ := (Z).asGK.coaction
   have hzero : cl (z₁ - z') = 0 := Submodule.Quotient.mk_eq_zero (Bnd).carrier.carrier |>.mpr hzmem
   exact (sub_eq_zero.mp ((map_sub cl z₁ z').symm.trans hzero)).symm.trans hc₁
 

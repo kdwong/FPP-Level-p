@@ -5,7 +5,7 @@ import ClassicalFPP.CompactLeviTangentDimension
 
 noncomputable section
 
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 800000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
@@ -21,13 +21,13 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
 
 local notation "OT" => Q.compactOppositeTypeCoefficient hC hB T
 local notation "RT" => actionCoinvariantRelations
-  (LinearMap.comp (LieHom.toLinearMap (GKModule.action (OT)))
+  (LinearMap.comp (LieHom.toLinearMap (Representations.action (OT)))
     (LieHom.toLinearMap (LieSubalgebra.incl (Q.compactOppositeNilradical))))
 local notation "QT" => Q.CompactOppositeNilradicalCoinvariants hC hB (OT)
 local notation "cQT" => Q.compactOppositeNilradicalCoinvariantCoaction hC hB (OT)
@@ -113,8 +113,7 @@ theorem compactType_nilradicalCoinvariants_simple_of_lieIrreducible
       rw [Q.compactLeviTangent_toSubmodule hC]
       exact hX
     obtain ⟨D, rfl⟩ := hx
-    let TM := GKModule.restrictCompact (Q.compactLiePairRestriction hC) T
-    have hd := LinearMap.congr_fun (TM.differential D) v
+    have hd := LinearMap.congr_fun ((OT).differential D) v
     have he := RationalComodule.differential_natural D p v
     have hs := RationalComodule.differential_natural D S.subtype (⟨(RT).mkQ v, hv⟩ : S)
     have hmem := (coactComponent (tangentFunctional B D) (⟨(RT).mkQ v, hv⟩ : S)).property
@@ -122,7 +121,7 @@ theorem compactType_nilradicalCoinvariants_simple_of_lieIrreducible
     change coactComponent (tangentFunctional B D) ((RT).mkQ v) =
       (RT).mkQ (coactComponent (tangentFunctional B D) v) at he
     have heq := (congrArg (fun w : T.V ↦ (RT).mkQ w) hd).trans (he.symm.trans hs)
-    exact heq.symm ▸ hmem
+    exact (congrArg (fun u : QT ↦ u ∈ S.toSubmodule) heq).mpr hmem
   rcases hcrit.2 S.toSubmodule hstable with hS | hS
   · left; exact TauCeti.Subcomodule.toSubmodule_eq_bot.mp hS
   · right; exact TauCeti.Subcomodule.toSubmodule_eq_top.mp hS

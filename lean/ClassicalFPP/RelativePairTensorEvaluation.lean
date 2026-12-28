@@ -3,7 +3,7 @@ import ClassicalFPP.CompactRelativeDualityTerm
 
 noncomputable section
 
-open CategoryTheory ClassicalFPP.RationalComodule ClassicalFPP.GKModule
+open CategoryTheory ClassicalFPP.RationalComodule ClassicalFPP.Representations
 open Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -12,7 +12,7 @@ universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -21,7 +21,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       TauCeti.Comodule.coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
   (hQ : Function.Surjective Q.inclusion) (hred : IsLinearlyReductive.{u} B)
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] (V : GKModule.{u} P)
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V] (V : Representations.{u} P)
 
 local notation "J" => relativePairProjectiveResolutionTensor H P Q hP hi hB hinc hder hQ hred T
 local notation "Y" => Functor.obj (tensorRight (finiteDualModule hB T) hB) V

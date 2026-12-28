@@ -17,7 +17,7 @@ variable {C ι g h : Type*} {V W : Type u} [CommRing C] [HopfAlgebra ℂ C] [Dec
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates C h}
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates C h} [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (j : h →ₗ⁅ℂ⁆ g)
@@ -44,7 +44,7 @@ recovered pair actions after restricting the Lie algebra. -/
 theorem recoverGKModule_intertwines_lieInclusion (F : V →ₗ[ℂ] W)
     (hF : ∀ k v, F (a k v) = b (I k) (F v)) :
     (recoverGKModule D hD hfin Q hQ a ha).Intertwines
-      (GKModule.inflate j hinc hco (recoverGKModule D hD hfin P hP b hb)) F := by
+      (Representations.inflate j hinc hco (recoverGKModule D hD hfin P hP b hb)) F := by
   have hc (f : CompactHecke.algebra D) (v : V) : F (a (θ₀ f) v) = b (θ f) (F v) :=
     (hF (θ₀ f) v).trans (congrArg (fun k : algebra D hD hfin P hP ↦ b k (F v))
       (lieInclusion_compactTensorQuotient D hD hfin hP hQ j hco hinc f))
@@ -69,7 +69,10 @@ theorem recoverGKModule_intertwines_lieInclusion (F : V →ₗ[ℂ] W)
         congrArg (fun k : algebra D hD hfin P hP ↦ b k (F v)) hi
       _ = _ := ((congrArg (E u') hw.symm).trans
         (envelopingRepresentation_compact D hD hfin P hP b hb u' f (F v))).symm
-  · exact CompactHecke.rationalCoaction_natural D hD hfin
+  · rw [Representations.inflate_coact]
+    unfold Representations.coact
+    rw [recoverGKModule_coaction, recoverGKModule_coaction]
+    exact CompactHecke.rationalCoaction_natural D hD hfin
       (a.comp (compactInclusion D hD hfin Q hQ)) ha
       (b.comp (compactInclusion D hD hfin P hP)) hb F hc
 

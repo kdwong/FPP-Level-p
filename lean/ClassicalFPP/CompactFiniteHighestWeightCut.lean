@@ -22,7 +22,7 @@ variable {A₀ B g₀ V : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
@@ -44,16 +44,24 @@ theorem exists_compactType_equiv_of_same_highestWeight
     (P.compactTypePairLift_irreducible C.ambientPoints σ) μ hv hw ⟨hvH, hvN⟩ ⟨hwH, hwN⟩
   letI := δ.action
   letI := σ.action
-  letI : TauCeti.Comodule ℂ A T.V := T.coaction
-  letI : TauCeti.Comodule ℂ A W.V := W.coaction
   let eδ : T.V ≃ₗ[ℂ] (Fin δ.dim → ℂ) := ULift.moduleEquiv
   let eσ : W.V ≃ₗ[ℂ] (Fin σ.dim → ℂ) := ULift.moduleEquiv
-  let j : Hom ℂ A T.V W.V :=
-    ⟨GKModule.linearMap f, (GKModule.morphism_intertwines f).2.symm⟩
+  letI : TauCeti.Comodule ℂ A T.V := transport δ.action eδ
+  letI : TauCeti.Comodule ℂ A W.V := transport σ.action eσ
+  let j : Hom ℂ A T.V W.V := by
+    refine ⟨Representations.linearMap f, ?_⟩
+    have h := (Representations.morphism_intertwines f).2.symm
+    have hδ : T.coaction = transport δ.action eδ :=
+      P.compactRationalModule_coaction C.ambientPoints _
+    have hσ : W.coaction = transport σ.action eσ :=
+      P.compactRationalModule_coaction C.ambientPoints _
+    unfold Representations.coact at h
+    erw [hδ,hσ] at h
+    exact h
   let g : Hom ℂ A (Fin δ.dim → ℂ) (Fin σ.dim → ℂ) :=
     (transportHom σ.action eσ).comp (j.comp (comoduleInverse eδ (transportHom δ.action eδ).map_coact))
   have he : g (eδ v) = eσ w := by
-    change eσ (GKModule.linearMap f (eδ.symm (eδ v))) = eσ w
+    change eσ (Representations.linearMap f (eδ.symm (eδ v))) = eσ w
     rw [eδ.symm_apply_apply, hf]
   have hn : g.toLinearMap ≠ 0 := by
     intro h

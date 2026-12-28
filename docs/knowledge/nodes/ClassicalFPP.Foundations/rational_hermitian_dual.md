@@ -13,9 +13,9 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-pairhermitiandualfunctor
-    locator: line 87, ClassicalFPP.GKModule.restrictedHermitianDualFunctor
+    locator: line 82, ClassicalFPP.Representations.restrictedHermitianDualFunctor
   - artifact: proof-classicalfpp-pairinvarianthermitiandual
-    locator: ClassicalFPP.GKModule.exists_invariantHermitianForm_of_restrictedPairing
+    locator: ClassicalFPP.Representations.exists_invariantHermitianForm_of_restrictedPairing
 lean:
   repository: fpp
   modules:
@@ -28,21 +28,21 @@ lean:
   - ClassicalFPP.RationalComodule.conjugateCoaction
   - ClassicalFPP.RationalComodule.conjugateCoaction_atPoint
   - ClassicalFPP.PairConjugation
-  - ClassicalFPP.GKModule.conjugateModule
-  - ClassicalFPP.GKModule.restrictedHermitianDual
-  - ClassicalFPP.GKModule.restrictedHermitianEvaluation_injective
-  - ClassicalFPP.GKModule.restrictedHermitianDual_action_apply
-  - ClassicalFPP.GKModule.restrictedHermitianDual_atPoint
-  - ClassicalFPP.GKModule.restrictedHermitianLift
-  - ClassicalFPP.GKModule.restrictedHermitianLift_evaluation
-  - ClassicalFPP.GKModule.formToRestrictedHermitianDual
-  - ClassicalFPP.GKModule.formToRestrictedHermitianDual_evaluation
-  - ClassicalFPP.GKModule.formToRestrictedHermitianDual_injective
-  - ClassicalFPP.GKModule.exists_invariantHermitianForm_of_dualMap
-  - ClassicalFPP.GKModule.exists_invariantHermitianForm_of_dualIso
-  - ClassicalFPP.GKModule.exists_invariantHermitianForm_of_restrictedPairing
-  - ClassicalFPP.GKModule.conjugateFunctor
-  - ClassicalFPP.GKModule.restrictedHermitianDualFunctor
+  - ClassicalFPP.Representations.conjugateModule
+  - ClassicalFPP.Representations.restrictedHermitianDual
+  - ClassicalFPP.Representations.restrictedHermitianEvaluation_injective
+  - ClassicalFPP.Representations.restrictedHermitianDual_action_apply
+  - ClassicalFPP.Representations.restrictedHermitianDual_atPoint
+  - ClassicalFPP.Representations.restrictedHermitianLift
+  - ClassicalFPP.Representations.restrictedHermitianLift_evaluation
+  - ClassicalFPP.Representations.formToRestrictedHermitianDual
+  - ClassicalFPP.Representations.formToRestrictedHermitianDual_evaluation
+  - ClassicalFPP.Representations.formToRestrictedHermitianDual_injective
+  - ClassicalFPP.Representations.exists_invariantHermitianForm_of_dualMap
+  - ClassicalFPP.Representations.exists_invariantHermitianForm_of_dualIso
+  - ClassicalFPP.Representations.exists_invariantHermitianForm_of_restrictedPairing
+  - ClassicalFPP.Representations.conjugateFunctor
+  - ClassicalFPP.Representations.restrictedHermitianDualFunctor
 verification:
   statement: accepted
   proof: accepted

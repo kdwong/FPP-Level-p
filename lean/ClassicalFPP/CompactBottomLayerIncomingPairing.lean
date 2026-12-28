@@ -12,7 +12,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory Opposite Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.PairHecke
+open ClassicalFPP.Representations ClassicalFPP.PairHecke
 open ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct ComplexConjugate BigOperators
 
@@ -32,7 +32,7 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
@@ -42,8 +42,8 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
   (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-  (Z : GKModule.{u} Q.leviPair)
-  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (Z : Representations.{u} Q.leviPair)
+  (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
   (hreal : P.AdjointDefinedOverReal)
   (φ : (⋀[ℂ]^Q.degree Q.compactOppositeNilradical) ≃ₗ[ℂ] ℂ)
   (bZ : Z.InvariantHermitianForm (Q.leviPairConjugation hreal))
@@ -74,31 +74,22 @@ local notation "Tr" => restrictCompact (r) T
 
 local instance incomingPairingRestrictedFinite : FiniteDimensional ℂ (Tr).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
-local instance incomingPairingInjectives : EnoughInjectives (GKModule.{u} (MP)) := enoughInjectives (hM)
-variable [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))]
-local instance incomingPairingHasExt : HasExt.{u} (GKModule.{u} (MP)) :=
-  @hasExt_of_enoughInjectives (GKModule.{u} (MP)) _ _
-    (inferInstanceAs (LocallySmall.{u} (GKModule.{u} (MP)))) _
+local instance incomingPairingInjectives : EnoughInjectives (Representations.{u} (MP)) := enoughInjectives (hM)
+variable [EnoughProjectives (Representations.{u} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (Representations.{u} (Q.compactLieAtLeviGroup hC))]
+local instance incomingPairingHasExt : HasExt.{u} (Representations.{u} (MP)) :=
+  @hasExt_of_enoughInjectives (Representations.{u} (MP)) _ _
+    (inferInstanceAs (LocallySmall.{u} (Representations.{u} (MP)))) _
 
 local notation "TD" => finiteDualModule hB (Tr)
 local notation "CY" => Q.compactOppositeMultiplicityCoefficient hC hB T Z
 local notation "cN" => Q.compactOppositeRadicalCoaction hC hB
 local notation "A" => Q.compactOppositeNilradicalChainComplex hC hB (CY)
-local notation "UM" => StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z)
+local notation "UM" => StableSubmodule.asGK (Q.oppositeInducedCompactSubmodule hC Z)
 local notation "HU" => Q.oppositeInducedCompactHermitianForm hC Z hreal HA
 local notation "HD" => restrictedHermitianDualFunctor (γ) hB (hM)
 local notation "V" => Functor.obj (HD) (op (UM))
 local notation "bH" => InvariantHermitianForm.toDualMorphism (HU) hB (hM)
-local notation "TX" => tensorRight (TD) hB
-local notation "YH" => Functor.obj (TX) (V)
-local notation "KH" => compactPairRelativeChainComplex (H) (MP) (HP) (hM) (hi) hB (YH)
-local notation "L" => relativePairCochainComplex (H) (MP) (HP) (hM) (hi) hB (hinc) (hder) (YH) (hH)
-local notation "ε" => Q.compactLeviOppositeDualDeterminant hC hB φ
-local notation "dH" => Q.compactLeviUntwistedDualityCyclesMap hC hB S hS j₀ hj₀ (YH) (ε)
-local notation "FU" => Q.compactBottomLayerNilradicalChainMap hC hB T Z (ℓ) (hℓ) (hℓ₁)
-local notation "cH" => compactPairRelativeCoefficientChainMap (H) (MP) (HP) (hM) (hi) hB
-  (CategoryTheory.Functor.map (TX) (bH))
 local notation "gZ" => Q.compactBottomLayerGeneratorComoduleHom hC hB Z
 local notation "bU" => Q.compactBottomLayer_compactHomIsoNilradicalHomology hC hB
   D hD hDfin S hS hSfin i₀ h₀ T (ℓ) (hℓ) (hℓ₁) Z Q.degree
@@ -115,13 +106,9 @@ local notation "JX" => relativePairProjectiveResolutionArbitrary
   (H) (MP) (HP) (hM) (hi) hB (hinc) (hder) (hH) (UM) (ℓ) (hℓ) (hℓ₁)
 local notation "rec" => derivedHermitianExtHomEquiv D hD hDfin S hS hSfin (r) (hK) (hM)
   (γK) hC (γ) hB (ℓC) (hℓC) (hℓC₁) (ℓ) (hℓ) (hℓ₁) (η) (UM) (JX) Q.degree T
-local notation "evExt" => derivedHermitianExtEvaluation D hD hDfin S hS hSfin (r) (hK) (hM)
-  (γK) hC (γ) hB (ℓC) (hℓC) (hℓC₁) (ℓ) (hℓ) (hℓ₁) (η) (UM) (JX) Q.degree T
 local notation "MX" => ChainComplex.linearYonedaObj (ProjectiveResolution.complex (JX))
   ℂ (Functor.obj (HD) (op (Tr)))
 local notation "Zdeg" => relativeExteriorGKModule (H) (MP) (HP) (hM) (hi) hB (hinc) (hder) Q.degree
-local notation "MiddleCmp" => Q.IsMiddleCompactComparison D hD hDfin S hS hSfin hC hB
-  i₀ h₀ j₀ hj₀ (ε)
 
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] inverseHermitianExtCocycleTest inverseHermitianExtCocycleCoefficient
@@ -153,11 +140,11 @@ local notation "dT" => restrictCompactFiniteDualIso (r) hC hB T
 /-- The original standard coefficient before compact Bernstein induction. -/
 def compactBottomLayerIncomingCoefficient (w : ⋀[ℂ]^Q.degree (N)) (z : Z.V) :
     ((JX).complex.X Q.degree).V :=
-  compactLieInducedGenerator (H) (Zdeg).action
-    (exteriorPower.map Q.degree (LieSubalgebra.toSubmodule (H)).mkQ
-      (exteriorPower.map Q.degree
-        (LieSubalgebra.incl (Q.oppositeParabolic.comap P.k.incl)).toLinearMap
-        (exteriorPower.map Q.degree (LieSubalgebra.incl (N)).toLinearMap w))) ⊗ₜ[ℂ] (gZ) z
+  relativeResolutionGenerator (H) (MP) (HP) (hM) (hi) hB (hinc) (hder)
+    (hH) (UM) (ℓ) (hℓ) (hℓ₁) Q.degree
+    (exteriorPower.map Q.degree (LieSubalgebra.incl (Q.oppositeParabolic.comap P.k.incl)).toLinearMap
+      (exteriorPower.map Q.degree (LieSubalgebra.incl (N)).toLinearMap w))
+    ((gZ) z)
 
 local notation "Gen" => compactBottomLayerIncomingCoefficient
   Q S hS hC hB j₀ hj₀ Z
@@ -170,7 +157,8 @@ def HasNormalizedBottomLayerIncomingPairing (E : (BK) ≅ (RK)) : Prop :=
     letI : Projective T := projective_of_full_compact (P.compactLiePair_full hC) (hCred) T
     letI : TauCeti.Comodule ℂ B (Chains (N) (CY).V Q.degree) :=
       rationalChainComodule (cN) (CY).coaction Q.degree
-    letI := (tensorProduct (DT) (finiteDualModule hC T) hC).coaction
+    letI : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) ((DT).V ⊗[ℂ] Module.Dual ℂ T.V) :=
+      (tensorProduct (DT) (finiteDualModule hC T) hC).coaction
     ∀ (f : T ⟶ (BK).obj (UM)) (ξ : (A).cycles Q.degree),
       (bU).hom f = (A).homologyπ Q.degree ξ →
       ∀ {α : Type u} (s : Finset α) (w : α → ⋀[ℂ]^Q.degree (N))
@@ -194,7 +182,7 @@ def HasNormalizedBottomLayerIncomingPairing (E : (BK) ≅ (RK)) : Prop :=
                   (fun i ↦ (H).toSubmodule.mkQ ((y i).val.val : P.k))) ⊗ₜ[ℂ] (gZ) v)) t =
             conj (Q.compactBottomLayerCoefficientEvaluation hC hB Z T hreal φ bZ
               (exteriorPower.ιMulti ℂ Q.degree y ⊗ₜ[ℂ] v) t
-              (CompactHecke.averageAtTrivial S hS j₀
+              (CompactHecke.averageAtTrivial («V» := Chains (N) (CY).V Q.degree) S hS j₀
                 (∑ i ∈ s, w i ⊗ₜ[ℂ] (z i ⊗ₜ[ℂ] t₀ i))))) ∧
         ∀ (g : T ⟶ (BK).obj (UM)) (ξ' : (A).cycles Q.degree),
           (bU).hom g = (A).homologyπ Q.degree ξ' →
@@ -226,7 +214,8 @@ theorem normalizedBottomLayerIncomingPairing
   letI : Projective T := projective_of_full_compact (P.compactLiePair_full hC) (hCred) T
   letI : TauCeti.Comodule ℂ B (Chains (N) (CY).V Q.degree) :=
     rationalChainComodule (cN) (CY).coaction Q.degree
-  letI := (tensorProduct (DT) (finiteDualModule hC T) hC).coaction
+  letI : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) ((DT).V ⊗[ℂ] Module.Dual ℂ T.V) :=
+      (tensorProduct (DT) (finiteDualModule hC T) hC).coaction
   intro f ξ hclass α s w z t₀ hξ
   let data := hpair f ξ hclass s w z t₀ hξ
   let ψ : (MX).cycles Q.degree := data.choose
@@ -264,8 +253,8 @@ theorem normalizedBottomLayerIncomingPairing
       D hD hDfin S hS hSfin i₀ h₀ j₀ hj₀ Q.degree g ξ' hg
     have hx : linearMap (StdA).inv
         (linearMap ((StdC).homologyπ Q.degree) (linearMap ζ v₀)) = linearMap g v₀ := by
-      have h := congrArg (fun k ↦ linearMap k v₀) hlift
-      have hinv := congrArg (fun k ↦ linearMap k (linearMap g v₀)) (StdA).hom_inv_id
+      have h := LinearMap.congr_fun (congrArg linearMap hlift) v₀
+      have hinv := LinearMap.congr_fun (congrArg linearMap (StdA).hom_inv_id) (linearMap g v₀)
       exact (congrArg (linearMap (StdA).inv) h).trans hinv
     rw [hx] at he
     exact (heval u₀ (linearMap g v₀)).trans
@@ -274,7 +263,6 @@ theorem normalizedBottomLayerIncomingPairing
         (ℓC) (hℓC) (hℓC₁) (ℓ) (hℓ) (hℓ₁) (η) (UM) (JX) Q.degree T
         (hermitianCohomologySign Q.degree) (χ ψ) u₀ (linearMap g v₀)).trans
           (congrArg (fun q ↦ hermitianCohomologySign Q.degree • q) he))
-
 
 /-- One opposite-induced form gives the actual incoming pairing for every
 finite compact type. The prescribed comparison is fixed before the type. -/
@@ -285,7 +273,7 @@ theorem exists_normalizedBottomLayerIncomingPairing :
         ∃ E : (BK) ≅ (RK),
           Q.IsMiddleCompactComparison D hD hDfin S hS hSfin hC hB i₀ h₀ j₀ hj₀
             (Q.compactLeviOppositeDualDeterminant hC hB φ₀) E ∧
-          ∀ (T₀ : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T₀.V],
+          ∀ (T₀ : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T₀.V],
             Q.HasNormalizedBottomLayerIncomingPairing D hD hDfin S hS hSfin hC hB
               i₀ h₀ j₀ hj₀ Z T₀ hreal φ₀ bZ HA₀ E := by
   obtain ⟨HA₀, h⟩ := Q.exists_normalizedBottomLayerExtPairing

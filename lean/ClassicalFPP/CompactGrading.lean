@@ -136,4 +136,3 @@ theorem compactParabolic_le_levi_sup_positiveGrading :
   exact h
 
 end ClassicalFPP.ProperThetaStableParabolic
-

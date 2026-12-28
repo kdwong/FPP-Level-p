@@ -13,18 +13,18 @@ namespace ClassicalFPP.PairHecke
 universe u
 
 private def heckeHomLinearEquiv {C ι g : Type u} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
-    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates C g}
+    [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates C g} [P.Presentation]
     (D : ι → TauCeti.Subcoalgebra ℂ C)
     (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule)) (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-    (hP : EnvelopingCoaction.PreservesBracket P.adjoint) (X Y : GKModule.{u} P)
+    (hP : EnvelopingCoaction.PreservesBracket P.adjoint) (X Y : Representations.{u} P)
     (a : algebra D hD hDfin P hP →ₙₐ[ℂ] Module.End ℂ X.V)
     (b : algebra D hD hDfin P hP →ₙₐ[ℂ] Module.End ℂ Y.V)
     (ha : action D hD hDfin hP X = a) (hb : action D hD hDfin hP Y = b) :
     (X ⟶ Y) ≃ₗ[ℂ] BalancedTensor.intertwiners a b where
-  toFun f := ⟨GKModule.linearMap f, by
+  toFun f := ⟨Representations.linearMap f, by
     rw [← ha, ← hb]
-    exact action_intertwines D hD hDfin hP X _ (GKModule.morphism_intertwines f)⟩
-  invFun f := GKModule.ofMap f.val ((action_intertwines_iff D hD hDfin hP f.val).mp
+    exact action_intertwines D hD hDfin hP X _ (Representations.morphism_intertwines f)⟩
+  invFun f := Representations.ofMap f.val ((action_intertwines_iff D hD hDfin hP f.val).mp
     (by intro k x; rw [ha, hb]; exact f.property k x))
   left_inv _ := rfl
   right_inv _ := rfl
@@ -39,17 +39,17 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  (Y : GKModule.{u} P) (hY : HasCommonCompactUnit D hD hDfin hP Y) (X : GKModule.{u} Q)
+  (Y : Representations.{u} P) (hY : HasCommonCompactUnit D hD hDfin hP Y) (X : Representations.{u} Q)
 
 local notation "ℋ" => algebra D hD hDfin P hP
 local notation "ℋ₀" => algebra S hS hSfin Q hQ
 local notation "rightAct" => restrictionRightLinear D hD hDfin S hS hSfin r hP hQ
 local notation "π" => action D hD hDfin hP
 local notation "π₀" => action S hS hSfin hQ
-local notation "Y₀" => GKModule.restrictCompact r Y
+local notation "Y₀" => Representations.restrictCompact r Y
 local notation "Ind" => bernsteinFunctor D hD hDfin S hS hSfin r hP hQ
 local notation "L" => NonUnitalAlgHom.lmul ℂ ℋ
 local notation "H" => BalancedTensor.intertwiners L (π Y)
@@ -97,7 +97,7 @@ local notation "β" => bernsteinHomEquivOfCommonUnit D hD hDfin S hS hSfin r hP 
 
 set_option maxHeartbeats 80000 in
 theorem bernsteinHomEquivOfCommonUnit_apply (f : (Ind).obj X ⟶ Y) (x : X.V) (k : ℋ) :
-    π Y k (GKModule.linearMap (β X f) x) = GKModule.linearMap f (mk X k x) := by
+    π Y k (Representations.linearMap (β X f) x) = Representations.linearMap f (mk X k x) := by
   let a := bernsteinAction D hD hDfin S hS hSfin r hP hQ X
   have h : π ((Ind).obj X) = a :=
     recoverGKModule_action (V := bernsteinCarrier D hD hDfin S hS hSfin r hP hQ X)
@@ -111,40 +111,40 @@ theorem bernsteinHomEquivOfCommonUnit_apply (f : (Ind).obj X ⟶ Y) (x : X.V) (k
   exact congrArg (fun F : BalancedTensor.intertwiners (π₀ X) Act ↦ (F.val x).val k)
     (e.apply_symm_apply g)
 
-theorem bernsteinHomEquivOfCommonUnit_precomp {X' : GKModule.{u} Q} (a : X' ⟶ X) (f : (Ind).obj X ⟶ Y) :
+theorem bernsteinHomEquivOfCommonUnit_precomp {X' : Representations.{u} Q} (a : X' ⟶ X) (f : (Ind).obj X ⟶ Y) :
     β X' ((Ind).map a ≫ f) = a ≫ β X f := by
-  apply GKModule.hom_ext
+  apply Representations.hom_ext
   apply LinearMap.ext
   intro x
   let s := hY.choose
   have hs := hY.choose_spec
   let k := unitAt s
-  have h : π Y k (GKModule.linearMap (β X' ((Ind).map a ≫ f)) x) =
-      π Y k (GKModule.linearMap (β X f) (GKModule.linearMap a x)) := by
+  have h : π Y k (Representations.linearMap (β X' ((Ind).map a ≫ f)) x) =
+      π Y k (Representations.linearMap (β X f) (Representations.linearMap a x)) := by
     rw [bernsteinHomEquivOfCommonUnit_apply, bernsteinHomEquivOfCommonUnit_apply]
-    exact congrArg (GKModule.linearMap f) (bernsteinMap_tmul D hD hDfin S hS hSfin r hP hQ X'
-      (GKModule.linearMap a) (GKModule.morphism_intertwines a) k x)
+    exact congrArg (Representations.linearMap f) (bernsteinMap_tmul D hD hDfin S hS hSfin r hP hQ X'
+      (Representations.linearMap a) (Representations.morphism_intertwines a) k x)
   exact (hs _).symm.trans (h.trans (hs _))
 
-theorem bernsteinHomEquivOfCommonUnit_postcomp {Y' : GKModule.{u} P}
+theorem bernsteinHomEquivOfCommonUnit_postcomp {Y' : Representations.{u} P}
     (hY' : HasCommonCompactUnit D hD hDfin hP Y')
     (f : (Ind).obj X ⟶ Y) (g : Y ⟶ Y') :
     bernsteinHomEquivOfCommonUnit D hD hDfin S hS hSfin r hP hQ Y' hY' X (f ≫ g) =
-      β X f ≫ (GKModule.restrictCompactFunctor r).map g := by
-  apply GKModule.hom_ext
+      β X f ≫ (Representations.restrictCompactFunctor r).map g := by
+  apply Representations.hom_ext
   apply LinearMap.ext
   intro x
   let s := hY'.choose
   have hs := hY'.choose_spec
   let k := unitAt s
-  let y := GKModule.linearMap (β X f) x
+  let y := Representations.linearMap (β X f) x
   have hleft := bernsteinHomEquivOfCommonUnit_apply D hD hDfin S hS hSfin r hP hQ
     Y' hY' X (f ≫ g) x k
   have hβ := bernsteinHomEquivOfCommonUnit_apply D hD hDfin S hS hSfin r hP hQ Y hY X f x k
-  have heq : GKModule.linearMap g (π Y k y) = π Y' k (GKModule.linearMap g y) :=
-    action_intertwines D hD hDfin hP Y (GKModule.linearMap g) (GKModule.morphism_intertwines g) k y
+  have heq : Representations.linearMap g (π Y k y) = π Y' k (Representations.linearMap g y) :=
+    action_intertwines D hD hDfin hP Y (Representations.linearMap g) (Representations.morphism_intertwines g) k y
   exact (hs _).symm.trans (hleft.trans
-    ((congrArg (GKModule.linearMap g) hβ.symm).trans (heq.trans (hs _))))
+    ((congrArg (Representations.linearMap g) hβ.symm).trans (heq.trans (hs _))))
 
 
 end ClassicalFPP.PairHecke

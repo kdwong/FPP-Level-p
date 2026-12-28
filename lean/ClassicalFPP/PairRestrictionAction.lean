@@ -19,7 +19,7 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
 
@@ -37,7 +37,7 @@ local notation "pull" => CompactHecke.pullback coord
 attribute [local irreducible] action rightCompactQuotient rightEnvelopingQuotient
   restrictionRightLinear ofTensor quotient
 
-variable (Y : GKModule.{u} P)
+variable (Y : Representations.{u} P)
 
 private theorem rightEnveloping_acts (a : U) (k : ℋ) (y : Y.V) :
     π Y (rightEnvelopingQuotient D hD hDfin P hP a k) y =
@@ -77,7 +77,7 @@ private theorem rightCompact_acts (a : WithConv (C →ₗ[ℂ] ℂ)) (k : ℋ) (
     _ = π Y k (A p.val y') := congrArg (π Y k) (LinearMap.congr_fun (map_mul A p.val a) y)
     _ = _ := congrArg (π Y k) hy
 
-local notation "Y₀" => GKModule.restrictCompact r Y
+local notation "Y₀" => Representations.restrictCompact r Y
 
 private def actionAt {A V : Type*} [NonUnitalRing A] [Module ℂ A] [AddCommGroup V] [Module ℂ V]
     (a : A →ₙₐ[ℂ] Module.End ℂ V) (v : V) : A →ₗ[ℂ] V where
@@ -99,6 +99,8 @@ private theorem restrictionRightLinear_tmul_acts (a : U) (f : CompactHecke.algeb
     restrictionRightLinear_tmul D hD hDfin S hS hSfin r hP hQ a f k
   let v₀ : (Y₀).V := LinearMap.tensorComponent f.val.ofConv ((Y₀).coact y₀)
   have hy : (v₀ : Y.V) = v := by
+    unfold v₀
+    rw [Representations.restrictCompact_coact]
     change LinearMap.tensorComponent f.val.ofConv
       (TensorProduct.map LinearMap.id (coord).toLinearMap (Y.coact y)) = _
     rw [LinearMap.tensorComponent_map, LinearMap.id_apply]

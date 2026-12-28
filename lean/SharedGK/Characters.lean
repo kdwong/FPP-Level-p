@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import ClassicalFPP.PairCharacterTwist
 import ClassicalFPP.PairCategory
 import ClassicalFPP.RationalPoints
@@ -17,12 +18,12 @@ namespace ClassicalFPP
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-open GKModule RationalComodule
+open Representations RationalComodule
 
 universe u
 
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation]
 
 private theorem characterShift_natural {U V : Type*} [AddCommGroup U] [Module ℂ U]
     [AddCommGroup V] [Module ℂ V] (c : B) (f : U →ₗ[ℂ] V) :
@@ -72,7 +73,7 @@ theorem characterTwist_colinear_iff {U V : Type*} [AddCommGroup U] [Module ℂ U
       (LinearMap.congr_fun h v)).trans (hn (dU.coact v))
 
 /-- Twisting by an algebraic pair character, on the original vector space. -/
-abbrev pairCharacterTwist (χ : PairCharacter P) (X : GKModule.{u} P) : GKModule.{u} P :=
+abbrev pairCharacterTwist (χ : PairCharacter P) (X : Representations.{u} P) : Representations.{u} P :=
   X.twistCharacter χ.value (characterTwistAt X.V X.action χ.differential 1)
     χ.differential.toLinearMap
     (fun x v ↦ by
@@ -81,8 +82,19 @@ abbrev pairCharacterTwist (χ : PairCharacter P) (X : GKModule.{u} P) : GKModule
       simpa only [one_mul] using characterTwistAt_apply X.action χ.differential 1 x v)
     χ.adjoint χ.tangent
 
+theorem pairCharacterTwist_coaction (χ : PairCharacter P) (X : Representations.{u} P) :
+    (pairCharacterTwist χ X).coaction =
+      (letI := X.coaction; RationalComodule.twist (V := X.V) χ.value) :=
+  (inferInstance : P.Presentation).action_injective (action_coaction (pairCharacterTwist χ X))
+
+theorem pairCharacterTwist_coact (χ : PairCharacter P) (X : Representations.{u} P) :
+    (pairCharacterTwist χ X).coact = (shift X.V (χ.value : B)).comp X.coact := by
+  unfold Representations.coact
+  rw [pairCharacterTwist_coaction]
+  rfl
+
 /-- The infinitesimal action adds precisely the differential of the character. -/
-theorem pairCharacterTwist_action (χ : PairCharacter P) (X : GKModule.{u} P)
+theorem pairCharacterTwist_action (χ : PairCharacter P) (X : Representations.{u} P)
     (x : g) (v : X.V) :
     (pairCharacterTwist χ X).action x v = X.action x v + χ.differential x • v := by
   change characterTwistAt X.V X.action χ.differential 1 x v = _
@@ -90,12 +102,15 @@ theorem pairCharacterTwist_action (χ : PairCharacter P) (X : GKModule.{u} P)
 
 /-- The pair intertwiners before and after a simultaneous character twist coincide. -/
 theorem pairCharacterTwist_intertwines_iff (χ : PairCharacter P)
-    (X Y : GKModule.{u} P) (f : X.V →ₗ[ℂ] Y.V) :
+    (X Y : Representations.{u} P) (f : X.V →ₗ[ℂ] Y.V) :
     (pairCharacterTwist χ X).Intertwines (pairCharacterTwist χ Y) f ↔
       X.Intertwines Y f := by
   constructor
   · intro h
-    refine ⟨?_, (characterTwist_colinear_iff χ.value X.coaction Y.coaction f).mp h.2⟩
+    have hc := h.2
+    unfold Representations.coact at hc
+    rw [pairCharacterTwist_coaction, pairCharacterTwist_coaction] at hc
+    refine ⟨?_, (characterTwist_colinear_iff χ.value X.coaction Y.coaction f).mp hc⟩
     intro x v
     have e := h.1 x v
     change f ((pairCharacterTwist χ X).action x v) =
@@ -103,7 +118,11 @@ theorem pairCharacterTwist_intertwines_iff (χ : PairCharacter P)
     rw [pairCharacterTwist_action, pairCharacterTwist_action, map_add, map_smul] at e
     exact add_right_cancel e
   · intro h
-    refine ⟨?_, (characterTwist_colinear_iff χ.value X.coaction Y.coaction f).mpr h.2⟩
+    refine ⟨?_, ?_⟩
+    swap
+    · unfold Representations.coact
+      rw [pairCharacterTwist_coaction, pairCharacterTwist_coaction]
+      exact (characterTwist_colinear_iff χ.value X.coaction Y.coaction f).mpr h.2
     intro x v
     change f ((pairCharacterTwist χ X).action x v) =
       (pairCharacterTwist χ Y).action x (f v)
@@ -111,42 +130,44 @@ theorem pairCharacterTwist_intertwines_iff (χ : PairCharacter P)
     exact congrArg (fun z ↦ z + χ.differential x • f v) (h.1 x v)
 
 /-- A character twist multiplies the actual point action by its scalar value. -/
-theorem pairCharacterTwist_atPoint (χ : PairCharacter P) (X : GKModule.{u} P)
+theorem pairCharacterTwist_atPoint (χ : PairCharacter P) (X : Representations.{u} P)
     (p : B →ₐ[ℂ] ℂ) (v : X.V) :
     atPoint p (pairCharacterTwist χ X).coaction v =
       p (χ.value : B) • atPoint p X.coaction v := by
+  rw [pairCharacterTwist_coaction]
   change LinearMap.tensorComponent p.toLinearMap
     (shift X.V (χ.value : B) (X.coact v)) =
       p (χ.value : B) • LinearMap.tensorComponent p.toLinearMap (X.coact v)
   generalize X.coact v = z
   induction z using TensorProduct.induction_on with
-  | zero => simp
+  | zero => simp only [map_zero, smul_zero]
   | add z w hz hw => simp only [map_add, hz, hw, smul_add]
   | tmul v b => simp [shift, LinearMap.lTensor_tmul, smul_smul]
 
 /-- Character twisting on the category of algebraic joint modules. -/
 def characterTwistFunctor (χ : PairCharacter P) :
-    GKModule.{u} P ⥤ GKModule.{u} P where
+    Representations.{u} P ⥤ Representations.{u} P where
   obj := pairCharacterTwist χ
-  map {X Y} f := GKModule.ofMap (GKModule.linearMap (X := X) (Y := Y) f)
-    ((pairCharacterTwist_intertwines_iff χ _ _ _).mpr (GKModule.morphism_intertwines f))
-  map_id _ := GKModule.hom_ext rfl
-  map_comp _ _ := GKModule.hom_ext rfl
+  map {X Y} f := Representations.ofMap (Representations.linearMap (X := X) (Y := Y) f)
+    ((pairCharacterTwist_intertwines_iff χ _ _ _).mpr (Representations.morphism_intertwines f))
+  map_id _ := Representations.hom_ext rfl
+  map_comp _ _ := Representations.hom_ext rfl
 
 instance (χ : PairCharacter P) :
     (characterTwistFunctor χ).Additive where
-  map_add := by intros; apply GKModule.hom_ext; rfl
+  map_add := by intros; apply Representations.hom_ext; rfl
 
 private theorem pairCharacterTwist_cancel_coact (χ ψ : PairCharacter P)
-    (hc : (χ.value : B) * (ψ.value : B) = 1) (X : GKModule.{u} P) :
+    (hc : (χ.value : B) * (ψ.value : B) = 1) (X : Representations.{u} P) :
     (pairCharacterTwist ψ (pairCharacterTwist χ X)).coact = X.coact := by
+  rw [pairCharacterTwist_coact, pairCharacterTwist_coact]
   apply LinearMap.ext
   intro v
   change RationalComodule.shift X.V (ψ.value : B)
     (RationalComodule.shift X.V (χ.value : B) (X.coact v)) = X.coact v
   generalize X.coact v = z
   induction z using TensorProduct.induction_on with
-  | zero => simp
+  | zero => simp only [map_zero, smul_zero]
   | add z w hz hw => simp only [map_add, hz, hw]
   | tmul v b =>
     change v ⊗ₜ[ℂ] ((b * (χ.value : B)) * (ψ.value : B)) = v ⊗ₜ[ℂ] b
@@ -155,7 +176,7 @@ private theorem pairCharacterTwist_cancel_coact (χ ψ : PairCharacter P)
 /-- The identity maps identify a double twist with the original joint module. -/
 theorem pairCharacterTwist_cancel_intertwines (χ ψ : PairCharacter P)
     (hc : (χ.value : B) * (ψ.value : B) = 1)
-    (hd : ∀ x, χ.differential x + ψ.differential x = 0) (X : GKModule.{u} P) :
+    (hd : ∀ x, χ.differential x + ψ.differential x = 0) (X : Representations.{u} P) :
     (pairCharacterTwist ψ (pairCharacterTwist χ X)).Intertwines X LinearMap.id ∧
       X.Intertwines (pairCharacterTwist ψ (pairCharacterTwist χ X)) LinearMap.id := by
   have ha (x : g) (v : X.V) :
@@ -178,21 +199,21 @@ theorem pairCharacterTwist_cancel_intertwines (χ ψ : PairCharacter P)
       rw [hco, LinearMap.comp_id, LinearMap.rTensor_id, LinearMap.id_comp]
 
 /-- Twisting and then untwisting retains the original vector space and both actions. -/
-theorem pairCharacterTwist_inverse_intertwines (χ : PairCharacter P) (X : GKModule.{u} P) :
+theorem pairCharacterTwist_inverse_intertwines (χ : PairCharacter P) (X : Representations.{u} P) :
     (pairCharacterTwist (inversePairCharacter χ) (pairCharacterTwist χ X)).Intertwines X LinearMap.id ∧
       X.Intertwines (pairCharacterTwist (inversePairCharacter χ) (pairCharacterTwist χ X)) LinearMap.id :=
   pairCharacterTwist_cancel_intertwines χ (inversePairCharacter χ)
     χ.value.isGroupLikeElem_val.mul_antipode_cancel (fun _ ↦ add_neg_cancel _) X
 
 /-- Untwisting and then twisting gives the same identity correspondence. -/
-theorem pairCharacterTwist_reverse_inverse_intertwines (χ : PairCharacter P) (X : GKModule.{u} P) :
+theorem pairCharacterTwist_reverse_inverse_intertwines (χ : PairCharacter P) (X : Representations.{u} P) :
     (pairCharacterTwist χ (pairCharacterTwist (inversePairCharacter χ) X)).Intertwines X LinearMap.id ∧
       X.Intertwines (pairCharacterTwist χ (pairCharacterTwist (inversePairCharacter χ) X)) LinearMap.id :=
   pairCharacterTwist_cancel_intertwines (inversePairCharacter χ) χ
     χ.value.isGroupLikeElem_val.antipode_mul_cancel (fun _ ↦ neg_add_cancel _) X
 
 /-- Tensoring by the inverse character is inverse to the given twist. -/
-def untwistEquivalence (χ : PairCharacter P) : (GKModule.{u} P) ≌ (GKModule.{u} P) where
+def untwistEquivalence (χ : PairCharacter P) : (Representations.{u} P) ≌ (Representations.{u} P) where
   functor := characterTwistFunctor (inversePairCharacter χ)
   inverse := characterTwistFunctor χ
   unitIso := NatIso.ofComponents (fun Z ↦

@@ -1,6 +1,7 @@
+import SharedGK.Basic
 import SharedGK.LieExact
 import SharedGK.Subpairs
-import SharedGK.Evaluation
+import SharedGK.CanonicalLie
 import ClassicalFPP.LieRestrictionInduction
 
 /-! Comparison on the balanced enveloping tensor product. -/
@@ -13,8 +14,8 @@ namespace ClassicalFPP.ABPTV
 open RationalInduction RationalComodule TauCeti.Comodule
 attribute [local instance 100] LieRing.ofAssociativeRing
 variable {B g : Type} [CommRing B] [Bialgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {H : LieSubalgebra ℂ g} {P : PairCoordinates B g} {Q : PairCoordinates B H}
-  (E : P.toGKCoordinates.Presentation)
+  {H : LieSubalgebra ℂ g} {P : GKCoordinates B g} {Q : GKCoordinates B H}
+  (E : P.Presentation)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
     P.adjoint.coact.comp H.incl.toLinearMap)
@@ -22,35 +23,38 @@ variable {B g : Type} [CommRing B] [Bialgebra ℂ B] [LieRing g] [LieAlgebra ℂ
   (hder : letI := P.adjoint
     ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       coactComponent (tangentFunctional B D) x = ⁅P.inclusion D, x⁆)
-  (Z : GKModule.{0} Q)
+  (Z : GK.{0} (E.stable Q hinc hi).pair)
 
-local notation "q" => E.stable Q.toGKCoordinates hinc hi
-local notation "T" => E.subalgebra Q.toGKCoordinates hinc hi
-local notation "W" => GKModule.realize T Z
+local notation "q" => E.stable Q hinc hi
 local notation "Y" => RationalInduction.pairModule H P Q Z hP hi hinc hder
-local notation "X" => GKModule.realize E Y
 
-set_option maxHeartbeats 250000 in
-/-- On a presented pair the compact actions on the two balanced tensor
-products coincide. The proof uses only the universal property on generators. -/
-def inductionEvaluation : (q).inducedSpace W ≅ X := by
-  let u : W ⟶ (q).restrict.obj X :=
-    (GKModule.evaluation T).map (lieInducedHomEquiv H P Q hP hi hinc hder Z Y (𝟙 Y))
-  let e := (q).inductionHom W X
+set_option maxHeartbeats 350000 in
+/-- The canonical isomorphism on the balanced tensor product is the identity
+on vectors. It suffices to compare the two actions on the inducing vectors. -/
+def inductionEvaluation :
+    letI := E
+    letI := E.subalgebra Q hinc hi
+    (q).inducedSpace Z ≅ Y := by
+  letI := E
+  letI := E.subalgebra Q hinc hi
+  let u : Z ⟶ (q).restrict.obj Y :=
+    lieInducedHomEquiv H P Q hP hi hinc hder Z Y (𝟙 Y) ≫
+      (lieRestrictionIso (G := P) Q hinc hi).hom.app Y
+  let e := (q).inductionHom Z Y
   let f := e.symm u
-  have he : GK.linear f = (LinearMap.id : Module.End ℂ (compactLieInducedModule H Z.action)) := by
-    apply induced_eq_id Z.action
+  have he : GK.linear f = (LinearMap.id : Module.End ℂ (compactLieInducedModule H Z.lieAction)) := by
+    apply induced_eq_id Z.lieAction
     · exact fun x y ↦ GK.lie f x y
     · intro v
-      exact congrArg (fun g : W ⟶ (q).restrict.obj X ↦ GK.linear g v) (e.apply_symm_apply u)
-  refine GK.isoOfLinearEquiv (LinearEquiv.refl ℂ (compactLieInducedModule H Z.action))
+      exact congrArg (fun g : Z ⟶ (q).restrict.obj Y ↦ GK.linear g v) (e.apply_symm_apply u)
+  refine GK.isoOfLinearEquiv (LinearEquiv.refl ℂ (compactLieInducedModule H Z.lieAction))
     ?_ (fun _ _ ↦ rfl)
   intro k v
   have hk := GK.group f k v
   rw [he] at hk
   exact hk
 
-theorem inductionEvaluation_apply (v : (compactLieInducedModule H Z.action)) :
+theorem inductionEvaluation_apply (v : (compactLieInducedModule H Z.lieAction)) :
     GK.linear (inductionEvaluation E hP hi hinc hder Z).hom v = v := rfl
 
 end ClassicalFPP.ABPTV

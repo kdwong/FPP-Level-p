@@ -6,15 +6,15 @@ noncomputable section
 
 open CategoryTheory
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u v
 
 variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g}
+  {P : GKCoordinates A g} [P.Presentation]
 
 theorem surjective_of_nonzero_of_irreducible
-    {V W : GKModule.{u} P} (f : V ⟶ W) (hW : W.IsIrreducible) (hf : f ≠ 0) :
+    {V W : Representations.{u} P} (f : V ⟶ W) (hW : W.IsIrreducible) (hf : f ≠ 0) :
     Function.Surjective (linearMap f) := by
   let _ := V.coaction
   let _ := W.coaction
@@ -34,7 +34,7 @@ theorem surjective_of_nonzero_of_irreducible
 /-- Two irreducible quotients containing the same compact type of
 multiplicity one in the original module are isomorphic. -/
 theorem nonempty_iso_of_irreducible_quotients_of_compact_multiplicity_one
-    {V Y₁ Y₂ : GKModule.{u} P}
+    {V Y₁ Y₂ : Representations.{u} P}
     (q₁ : V ⟶ Y₁) (q₂ : V ⟶ Y₂)
     (hq₁ : Function.Surjective (linearMap q₁)) (hq₂ : Function.Surjective (linearMap q₂))
     (hY₁ : Y₁.IsIrreducible) (hY₂ : Y₂.IsIrreducible)
@@ -70,7 +70,7 @@ theorem nonempty_iso_of_irreducible_quotients_of_compact_multiplicity_one
     rw [h, TauCeti.Comodule.Hom.zero_apply, map_zero] at e
     exact e.symm
   let K := linearKernel q₁
-  let _ := K.asGKModule.coaction
+  let _ := K.asGK.coaction
   let i := kernelInclusion q₁
   let r := i ≫ q₂
   have hkill : r = 0 := by
@@ -126,4 +126,4 @@ theorem nonempty_iso_of_irreducible_quotients_of_compact_multiplicity_one
     exact hv (hw.symm.trans (by rw [he, linearMap_zero, LinearMap.zero_apply]))
   exact ⟨SectionThree.irreduciblePairComparisonIso hY₁ hY₂ f hf⟩
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import ClassicalFPP.PairHecke
 import ClassicalFPP.FullHecke
 import Mathlib.LinearAlgebra.Basis.VectorSpace
@@ -14,7 +15,7 @@ variable {C ι g : Type*} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  (P : PairCoordinates C g) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (P : GKCoordinates C g) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ g
 local notation "ℛ" => (CompactHecke.algebra D : Type _)

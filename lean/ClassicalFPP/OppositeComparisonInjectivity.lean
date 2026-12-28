@@ -16,11 +16,11 @@ universe a g v
 variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 section Comparison
 
-variable (V : GKModule.{max g v} Q.leviPair) (M : GKModule.{max g v} Q.ambientPair)
+variable (V : Representations.{max g v} Q.leviPair) (M : Representations.{max g v} Q.ambientPair)
 
 local notation "I" => Q.oppositeInducedPair V
 local notation "j" => compactLieInducedGenerator Q.oppositeParabolic (V.action.comp Q.oppositeLeviProjection)
@@ -31,7 +31,7 @@ theorem rationalComparison_injective [Nontrivial V.V] (hI : (I).IsIrreducible)
     (e : M.V →ₗ[ℂ] V.V) (F : (I).V →ₗ[ℂ] M.V) (hf : (I).Intertwines M F)
     (hF : e.comp F = Q.comparisonCounit V) : Function.Injective F := by
   let _ := (I).coaction
-  let S := GKModule.stableKernel hf
+  let S := Representations.stableKernel hf
   rcases hI.2 S.carrier S.stable with hS | hS
   · refine (LinearMap.ker_eq_bot).mp ((Submodule.eq_bot_iff _).mpr fun x hx ↦ ?_)
     have hm : x ∈ S.carrier := LinearMap.mem_ker.mp hx
@@ -46,27 +46,34 @@ theorem rationalComparison_injective [Nontrivial V.V] (hI : (I).IsIrreducible)
     rw [hzero, map_zero] at he
     exact False.elim (hv he.symm)
 
+/-- The comparison from opposite induction into coinduction is an injection
+whose composite with evaluation is the parabolic coefficient map. -/
+abbrev HasInjectiveComparison : Prop :=
+    ∃ (e : M.V →ₗ[ℂ] V.V) (F : (Q.oppositeInducedPair V).V →ₗ[ℂ] M.V),
+      (Q.oppositeInducedPair V).Intertwines M F ∧
+      e.comp F = Q.comparisonCounit V ∧ Function.Injective F
+
+theorem hasInjectiveComparison_of_irreducible [Nontrivial V.V]
+    (hI : (I).IsIrreducible)
+    (hM : Representations.IsCoinduced Q.q.incl (Q.inflateParabolic V) M) :
+    Q.HasInjectiveComparison V M := by
+  obtain ⟨e, _, F, ⟨hf, hF⟩, _⟩ := Q.existsUnique_rationalComparison V M hM
+  exact ⟨e, F, hf, hF, Q.rationalComparison_injective V M hI e F hf hF⟩
+
 end Comparison
 
 set_option maxHeartbeats 450000 in
 /-- For an irreducible weakly good inducing module, the normalized comparison
 obtained from the parabolic coinduction adjunction is injective. -/
 theorem exists_injective_normalizedRationalComparison
-    (Z : GKModule.{max a g v} Q.leviPair) (hZ : Z.IsIrreducible)
+    (Z : Representations.{max a g v} Q.leviPair) (hZ : Z.IsIrreducible)
     (lam : Module.Dual ℂ Q.C.h) (hgood : InWeaklyGoodRange (Q.shiftedPairing lam))
     (hχ : Q.HasLeviInfinitesimalCharacter Z lam) :
-    let V := Q.normalizedLevi Z
-    let M := Q.normalizedCoinduced.{a, g, v} Z
-    ∃ (e : M.V →ₗ[ℂ] V.V) (F : (Q.oppositeInducedPair V).V →ₗ[ℂ] M.V),
-      (Q.oppositeInducedPair V).Intertwines M F ∧
-      e.comp F = Q.comparisonCounit V ∧ Function.Injective F := by
-  let V := Q.normalizedLevi Z
-  let M := Q.normalizedCoinduced.{a, g, v} Z
-  have hM : GKModule.IsCoinduced Q.q.incl (Q.inflateParabolic V) M :=
-    Q.normalizedCoinduced_isCoinduced.{a, g, v} Z
-  obtain ⟨e, _, F, ⟨hf, hF⟩, _⟩ := Q.existsUnique_rationalComparison.{a, g, max a v} V M hM
-  let : Nontrivial V.V := hZ.1
-  exact ⟨e, F, hf, hF, Q.rationalComparison_injective.{a, g, max a v} V M
-    (Q.normalizedOppositeInduced_isIrreducible Z hZ lam hgood hχ) e F hf hF⟩
+    Q.HasInjectiveComparison.{a, g, max a v} (Q.normalizedLevi Z)
+      (Q.normalizedCoinduced.{a, g, v} Z) := by
+  letI : Nontrivial (Q.normalizedLevi Z).V := hZ.1
+  exact Q.hasInjectiveComparison_of_irreducible.{a, g, max a v} _ _
+    (Q.normalizedOppositeInduced_isIrreducible Z hZ lam hgood hχ)
+    (Q.normalizedCoinduced_isCoinduced.{a, g, v} Z)
 
 end ClassicalFPP.ProperThetaStableParabolic

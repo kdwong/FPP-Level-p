@@ -11,8 +11,10 @@ uses:
 - classical_fpp.rational_pair_subquotients
 source:
   spans:
+  - artifact: proof-sharedgk-basic
+    locator: line 84, ClassicalFPP.Representations
   - artifact: proof-classicalfpp-pairproducts
-    locator: line 143, ClassicalFPP.GKModule.instAbelian
+    locator: line 45, ClassicalFPP.Representations.productPair
 lean:
   repository: fpp
   modules:
@@ -20,17 +22,18 @@ lean:
   - ClassicalFPP.RationalComoduleProduct
   - ClassicalFPP.PairKernels
   - ClassicalFPP.PairProducts
-  - SharedGK.Evaluation
+  - SharedGK.Basic
   - SharedGK.Resolutions
   - SharedGK.Injectives
   - SharedGK.Projectives
   declarations:
-  - ClassicalFPP.GKModule.kernelInclusion_isLimit
-  - ClassicalFPP.GKModule.cokernelProjection_isColimit
-  - ClassicalFPP.GKModule.injective_of_mono
-  - ClassicalFPP.GKModule.surjective_of_epi
-  - ClassicalFPP.GKModule.instAbelian
-  - ClassicalFPP.GKModule.presentation
+  - Langlands.HarishChandra.instAbelianGK
+  - ClassicalFPP.Representations.kernelInclusion_isLimit
+  - ClassicalFPP.Representations.cokernelProjection_isColimit
+  - ClassicalFPP.Representations.injective_of_mono
+  - ClassicalFPP.Representations.surjective_of_epi
+  - ClassicalFPP.Representations.productPair
+  - Langlands.HarishChandra.GK.inducedPresentation
   - Langlands.HarishChandra.GK.injectiveResolution
   - Langlands.HarishChandra.GK.projectiveResolution
 verification:
@@ -41,15 +44,12 @@ verification:
 
 # The abelian category of algebraic pair modules
 
-**Identification of categories.** The abelian category of the algebraic pair $H$ is `Langlands.HarishChandra.GK H`. In a presentation by $\mathbb C[K]$, evaluation of the coaction leaves the Lie action and underlying vector space unchanged. A linear map commutes with the coaction if and only if it intertwines all elements of $K$. The inverse correspondence assigns to each rational action its unique coaction. Hence evaluation is an equivalence of categories and preserves kernels and cokernels. The following argument gives their explicit coordinate descriptions.
+**Definition.** Let $H=(\mathfrak g,K)$ be a Harish–Chandra pair. Write $\mathcal C(H)$ for the category of complex vector spaces with a rational $K$-action and a compatible $\mathfrak g$-action. Compatibility means that the action map $\mathfrak g\otimes V\to V$ is $K$-equivariant and the two infinitesimal actions of $\operatorname{Lie}(K)$ agree. A morphism is a complex-linear map commuting with the two actions. This category is `Langlands.HarishChandra.GK H`.
 
-**Statement.** Fix an algebraic pair $(\mathfrak g,K)$. Its algebraic pair modules and equivariant linear maps form an abelian category. The kernels and cokernels have the underlying vector-space kernel and quotient by the image. A morphism is a monomorphism exactly when its underlying map is injective, and it is an epimorphism exactly when its underlying map is surjective.
+**Proposition.** The category $\mathcal C(H)$ is abelian. For each morphism $f:X\to Y$, its kernel and cokernel have underlying vector spaces $\ker f$ and $Y/f(X)$. A morphism is a monomorphism if and only if it is injective, and an epimorphism if and only if it is surjective.
 
-**Proof plan.**
+**Proof.** Both actions preserve $\ker f$ and $f(X)$. Restriction to a stable subspace and passage to a quotient preserve rationality and the two compatibility conditions. The induced actions therefore define objects of $\mathcal C(H)$. The vector-space kernel and cokernel satisfy the required universal properties because the unique induced linear maps intertwine both actions. Thus a morphism is monic precisely when its kernel is zero, and epic precisely when its cokernel is zero.
 
-1. The equivariant linear maps form a complex vector subspace of the space of all linear maps. Composition is bilinear.
-2. The simultaneous Lie and rational kernel and the quotient by the image exhibit the kernel and cokernel. Their universal properties follow from injectivity and surjectivity of the corresponding linear maps, which also allow one to test equivariance of the factorization.
-3. A monomorphism forces the inclusion of its kernel to vanish. An epimorphism forces its cokernel projection to vanish. Thus every monomorphism is the kernel of its cokernel and every epimorphism is the cokernel of its kernel.
-4. A binary product has the componentwise Lie action and coaction. The tensor product distributes over the direct product of the two underlying vector spaces. The two projections therefore determine the coaction and verify its identities. The zero pair module and binary products give finite products.
+The zero vector space and finite direct sums with the componentwise actions give a zero object and finite biproducts. The natural bijection $X/\ker f\to f(X)$ intertwines both actions. Its inverse also intertwines both actions, so the canonical morphism from coimage to image is an isomorphism. This proves the assertion. $\square$
 
-**Scope.** The abelian category contains all algebraic pair modules for the fixed pair. The terms of an injective resolution need only be algebraic pair modules.
+**Remark.** The unique $\mathbb C[K]$-coaction associated to the rational $K$-action gives an explicit formula for the induced actions on subquotients. The ambient category remains $\mathcal C(H)$ throughout the construction of resolutions.

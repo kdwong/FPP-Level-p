@@ -7,12 +7,12 @@ noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule
 open scoped ComplexConjugate
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 variable {C g : Type u} [CommRing C] [HopfAlgebra ℂ C]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates C g}
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates C g} [P.Presentation]
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V]
   (γ : PairConjugation P) (hC : AlgebraicPointsSeparate C)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
@@ -64,4 +64,4 @@ theorem finiteInvariantHermitianDualIso_inv_evaluation
   simpa only [linearMap_comp, LinearMap.comp_apply, linearMap_id, LinearMap.id_apply,
     he, InvariantHermitianForm.toDualMorphism_evaluation] using h
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

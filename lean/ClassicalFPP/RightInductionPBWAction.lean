@@ -1,3 +1,4 @@
+import ClassicalFPP.PairRestrictedDualRestriction
 import ClassicalFPP.DerivedEnvelopingEvaluation
 import ClassicalFPP.EnvelopingPBWPair
 import ClassicalFPP.RightInductionCrossCompactAction
@@ -14,7 +15,7 @@ set_option maxHeartbeats 1200000
 set_option maxRecDepth 5000
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.RationalInduction
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.RationalInduction
 open scoped TensorProduct
 
 
@@ -33,11 +34,91 @@ private theorem transpose_postcompose_inv {C : Type*} [Category* C]
     p.eq_comp_inv.mpr (by simpa only [Category.assoc] using hs)
   rw [hb, ha, Category.assoc, Category.assoc, h, Category.assoc]
 
+section TensorRestriction
+
+variable {A g h : Type u} [CommRing A] [HopfAlgebra ℂ A]
+  [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
+  {P : GKCoordinates A g} [P.Presentation] {K : GKCoordinates A h} [K.Presentation]
+  (i : h →ₗ⁅ℂ⁆ g) (hi : i.comp K.inclusion = P.inclusion)
+  (ha : (i.toLinearMap.rTensor A).comp K.adjoint.coact = P.adjoint.coact.comp i.toLinearMap)
+  (hA : AlgebraicPointsSeparate A) (E : Representations.{u} P)
+  (μ : tensorRight E hA ⟶ 𝟭 (Representations.{u} P))
+
+local notation "Res" => restrictLieFunctor i hi ha
+local notation "Eₖ" => Functor.obj (Res) E
+local notation "F" => tensorRight Eₖ hA
+
+/-- Restriction carries a tensor evaluation to a natural transformation on the
+restricted functor, with the same value on pure tensors. -/
+private def restrictedTensorEvaluation : (Res) ⋙ (F) ⟶ 𝟭 _ ⋙ (Res) :=
+  (restrictLieTensorIso i hi ha hA E).inv ≫ Functor.whiskerRight μ (Res)
+
+local notation "Ev" => restrictedTensorEvaluation i hi ha hA E μ
+
+private def restrictedTensorOperation {T : Representations.{u} K} {X : Representations.{u} P}
+    (f : T ⟶ (Res).obj X) : tensorProduct T Eₖ hA ⟶ (Res).obj X :=
+  (F).map f ≫ (Ev).app X
+
+local notation "Op" => restrictedTensorOperation i hi ha hA E μ
+
+private theorem restrictedTensorOperation_apply {T : Representations.{u} K}
+    {X : Representations.{u} P} (f : T ⟶ (Res).obj X) (v : T.V) (a : E.V) :
+    linearMap ((Op) f) (v ⊗ₜ[ℂ] a) = linearMap (μ.app X) (linearMap f v ⊗ₜ[ℂ] a) := by
+  let e := (restrictLieTensorIso i hi ha hA E).app X
+  have he (z : X.V ⊗[ℂ] E.V) : linearMap e.inv z = z := by
+    have h := LinearMap.congr_fun (congrArg linearMap e.inv_hom_id) z
+    exact h
+  exact congrArg (linearMap (μ.app X)) (he (linearMap f v ⊗ₜ[ℂ] a))
+
+private theorem restrictedTensorOperation_naturality {T : Representations.{u} K}
+    {X Y : Representations.{u} P} (f : T ⟶ (Res).obj X) (q : X ⟶ Y) :
+    (Op) (f ≫ (Res).map q) = (Op) f ≫ (Res).map q := by
+  have h : (F).map ((Res).map q) ≫ (Ev).app Y = (Ev).app X ≫ (Res).map q :=
+    (Ev).naturality q
+  unfold restrictedTensorOperation
+  rw [Functor.map_comp, Category.assoc, h, Category.assoc]
+
+variable [FiniteDimensional ℂ E.V]
+local instance : FiniteDimensional ℂ (Eₖ).V := inferInstanceAs (FiniteDimensional ℂ E.V)
+local notation "μᵛ" => transposeTensorEvaluation hA E μ
+local notation "eK" => restrictLieTensorDualIso i hi ha hA E
+
+set_option maxHeartbeats 1700000 in
+set_option backward.isDefEq.respectTransparency false in
+private theorem restrictedTensorOperation_transpose
+    {T : Representations.{u} K} {X : Representations.{u} P} (f : T ⟶ (Res).obj X) :
+    (tensorRightHomIso hA T Eₖ).hom.app ((Res).obj X)
+      ((Op) f) =
+    f ≫ (Res).map ((μᵛ).app X) ≫ (eK).hom.app X := by
+  let Y := (Res).obj X
+  let a := (Op) f
+  rw [tensorRightHomIso_hom_app]
+  apply hom_ext
+  apply LinearMap.ext
+  intro t
+  apply (tensorDualEval hA Eₖ Y).injective
+  apply LinearMap.ext
+  intro x
+  change tensorDualEval hA Eₖ Y
+    (linearMap ((tensorDualAdjunction hA Eₖ).homEquiv T Y a) t) x =
+    tensorDualEval hA Eₖ Y
+      (linearMap ((eK).hom.app X) (linearMap ((μᵛ).app X) (linearMap f t))) x
+  rw [tensorDualAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
+  change tensorDualEval hA Eₖ Y
+      (linearMap (tensorDualHomLinearEquiv hA Eₖ T Y a) t) x =
+    tensorDualEval hA Eₖ Y
+      (linearMap ((eK).hom.app X) (linearMap ((μᵛ).app X) (linearMap f t))) x
+  rw [tensorDualHomLinearEquiv_apply_eval, restrictLieTensorDualIso_hom_apply i hi ha hA E X]
+  exact (restrictedTensorOperation_apply i hi ha hA E μ f t x).trans
+    (transposeTensorEvaluation_apply hA E μ X (linearMap f t) x).symm
+
+end TensorRestriction
+
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  (Q : ProperThetaStableParabolic P B)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B) (d : ℕ)
 
 include Q
@@ -76,11 +157,8 @@ local instance : FiniteDimensional ℂ (Eₖ₀).V := inferInstanceAs (FiniteDim
 private theorem restrictedPBWEmbedding_atPoint (p : B →ₐ[ℂ] ℂ) (v : (E₀).V) :
     j (atPoint p (E₀).coaction v) = atPoint p Q.ambientEnvelopingCoaction (j v) := by
   let p₀ := p.comp (r).coordinate.toAlgHom
-  have h₁ : atPoint p (E₀).coaction v = atPoint p₀ (E).coaction v := by
-    change LinearMap.tensorComponent p.toLinearMap
-        (TensorProduct.map LinearMap.id (r).coordinate.toCoalgHom.toLinearMap ((E).coact v)) = _
-    rw [LinearMap.tensorComponent_map, LinearMap.id_apply]
-    rfl
+  have h₁ : atPoint p (E₀).coaction v = atPoint p₀ (E).coaction v :=
+    restrictCompact_atPoint r E p v
   have h₂ : atPoint p Q.ambientEnvelopingCoaction (j v) =
       atPoint p₀ (EnvelopingCoaction.comodule P.adjoint P.preservesBracket) (j v) := by
     change LinearMap.tensorComponent p.toLinearMap
@@ -91,22 +169,6 @@ private theorem restrictedPBWEmbedding_atPoint (p : B →ₐ[ℂ] ℂ) (v : (E�
   rw [h₁, h₂]
   exact envelopingPBWEmbedding_atPoint P.pairCoordinates P.preservesBracket hC dp d p₀ v
 
-/-- The relative PBW projection on a finite ambient PBW coefficient is
-equivariant for the original compact Levi group. -/
-def envelopingPBWLeviProjection :
-    letI := (Eₖ₀).coaction
-    letI := Q.leviEnvelopingCoaction
-    Hom ℂ B (Eₖ₀).V (UniversalEnvelopingAlgebra ℂ Q.l) := by
-  letI := (Eₖ₀).coaction
-  letI := Q.leviEnvelopingCoaction
-  refine ⟨Q.envelopingProjection.comp j, ?_⟩
-  apply colinear_of_algebraicPoints hB
-  intro p v
-  change Q.envelopingProjection (j (atPoint p (E₀).coaction v)) =
-    atPoint p Q.leviEnvelopingCoaction (Q.envelopingProjection (j v))
-  exact (congrArg Q.envelopingProjection (Q.restrictedPBWEmbedding_atPoint hC d p v)).trans
-    (atPoint_natural p Q.envelopingProjection Q.envelopingProjection_rational (j v)).symm
-
 local notation "μ" => envelopingEvaluation P.preservesBracket hC E j
   (envelopingPBWEmbedding_action P.pairCoordinates P.preservesBracket hC dp d)
   (envelopingPBWEmbedding_atPoint P.pairCoordinates P.preservesBracket hC dp d)
@@ -115,7 +177,7 @@ local notation "ν" => envelopingEvaluation Q.ambient_preservesBracket hB E₀ j
   (envelopingPBWEmbedding_action P.pairCoordinates P.preservesBracket hC dp d)
   (Q.restrictedPBWEmbedding_atPoint hC d)
 
-private theorem restrictCompact_envelopingEvaluation (X : GKModule.{u} P.pairCoordinates) :
+private theorem restrictCompact_envelopingEvaluation (X : Representations.{u} P.pairCoordinates) :
     (restrictCompactTensorIso r hC hB E).hom.app X ≫ (ν).app ((restrictCompactFunctor r).obj X) =
       (restrictCompactFunctor r).map ((μ).app X) := by
   apply hom_ext
@@ -132,67 +194,45 @@ local notation "Gₖ" => tensorRight (finiteDualModule hC Eₖ) hC
 
 /-- The transpose of enveloping evaluation on the normalized inducing
 coefficient, after compact Lie restriction. -/
-def cohomologicalCompactPBWCoefficient (X : GKModule.{u} Q.ambientPair) :
+def cohomologicalCompactPBWCoefficient (X : Representations.{u} Q.ambientPair) :
     (ResM).obj X ⟶ (G).obj ((ResM).obj X) :=
   (ResM).map ((νᵛ).app X) ≫ (eC).hom.app X
 
 omit Q in
+set_option maxHeartbeats 1800000 in
 /-- Compact multiplicity evaluation by a finite step of the actual
 ambient enveloping algebra. -/
-def compactHom_envelopingPBWAction (Q : ProperThetaStableParabolic P B)
-    {T : GKModule.{u} K} {X : GKModule.{u} P.pairCoordinates} (f : T ⟶ (ResK).obj X) :
+def compactHom_envelopingPBWAction (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+    {T : Representations.{u} K} {X : Representations.{u} P.pairCoordinates} (f : T ⟶ (ResK).obj X) :
     tensorProduct T Eₖ hC ⟶ (ResK).obj X :=
-  (tensorRight Eₖ hC).map f ≫
-    envelopingActionAlong P.k.incl ip hp P.preservesBracket hC Eₖ j
-      (fun y t ↦ envelopingPBWEmbedding_action P.pairCoordinates P.preservesBracket hC dp d (y : 𝔤) t)
-      (envelopingPBWEmbedding_atPoint P.pairCoordinates P.preservesBracket hC dp d) X
+  restrictedTensorOperation P.k.incl ip hp hC E μ f
 
 @[simp] theorem compactHom_envelopingPBWAction_apply
-    {T : GKModule.{u} K} {X : GKModule.{u} P.pairCoordinates} (f : T ⟶ (ResK).obj X)
+    {T : Representations.{u} K} {X : Representations.{u} P.pairCoordinates} (f : T ⟶ (ResK).obj X)
     (v : T.V) (a : (Eₖ).V) :
     linearMap (Q.compactHom_envelopingPBWAction hC d f) (v ⊗ₜ[ℂ] a) =
-      (UniversalEnvelopingAlgebra.lift ℂ X.action) (j a) (linearMap f v) := rfl
+      (UniversalEnvelopingAlgebra.lift ℂ X.action) (j a) (linearMap f v) :=
+  (restrictedTensorOperation_apply P.k.incl ip hp hC E μ f v a).trans
+    (envelopingEvaluation_apply P.preservesBracket hC E j
+      (envelopingPBWEmbedding_action P.pairCoordinates P.preservesBracket hC dp d)
+      (envelopingPBWEmbedding_atPoint P.pairCoordinates P.preservesBracket hC dp d)
+      X (linearMap f v) a)
 
 /-- Evaluation by ambient enveloping operators is natural in the
 module on which those operators act. -/
 theorem compactHom_envelopingPBWAction_postcompose
-    {T : GKModule.{u} K} {X Y : GKModule.{u} P.pairCoordinates}
+    {T : Representations.{u} K} {X Y : Representations.{u} P.pairCoordinates}
     (f : T ⟶ (ResK).obj X) (q : X ⟶ Y) :
     Q.compactHom_envelopingPBWAction hC d (f ≫ (ResK).map q) =
-      Q.compactHom_envelopingPBWAction hC d f ≫ (ResK).map q := by
-  apply hom_ext
-  apply TensorProduct.ext'
-  intro v a
-  simp only [linearMap_comp, LinearMap.comp_apply]
-  exact (enveloping_action_natural (linearMap q) (morphism_intertwines q).1
-    (j a) (linearMap f v)).symm
+      Q.compactHom_envelopingPBWAction hC d f ≫ (ResK).map q :=
+  restrictedTensorOperation_naturality P.k.incl ip hp hC E μ f q
 
 private theorem compactHom_envelopingPBWAction_transpose
-    {T : GKModule.{u} K} {X : GKModule.{u} P.pairCoordinates} (f : T ⟶ (ResK).obj X) :
+    {T : Representations.{u} K} {X : Representations.{u} P.pairCoordinates} (f : T ⟶ (ResK).obj X) :
     (tensorRightHomIso hC T Eₖ).hom.app ((ResK).obj X)
       (Q.compactHom_envelopingPBWAction hC d f) =
-    f ≫ (ResK).map ((μᵛ).app X) ≫ (eK).hom.app X := by
-  let Y := (ResK).obj X
-  let a := Q.compactHom_envelopingPBWAction hC d f
-  rw [tensorRightHomIso_hom_app]
-  apply hom_ext
-  apply LinearMap.ext
-  intro t
-  apply (tensorDualEval hC Eₖ Y).injective
-  apply LinearMap.ext
-  intro x
-  change tensorDualEval hC Eₖ Y
-    (linearMap ((tensorDualAdjunction hC Eₖ).homEquiv T Y a) t) x =
-    tensorDualEval hC Eₖ Y
-      (linearMap ((eK).hom.app X) (linearMap ((μᵛ).app X) (linearMap f t))) x
-  rw [tensorDualAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
-  change tensorDualEval hC Eₖ Y
-      (linearMap (tensorDualHomLinearEquiv hC Eₖ T Y a) t) x =
-    tensorDualEval hC Eₖ Y
-      (linearMap ((eK).hom.app X) (linearMap ((μᵛ).app X) (linearMap f t))) x
-  rw [tensorDualHomLinearEquiv_apply_eval, restrictLieTensorDualIso_hom_apply P.k.incl ip hp hC E X]
-  exact (Q.compactHom_envelopingPBWAction_apply hC d f t x).trans
-    (transposeTensorEvaluation_apply hC E μ X (linearMap f t) x).symm
+    f ≫ (ResK).map ((μᵛ).app X) ≫ (eK).hom.app X :=
+  restrictedTensorOperation_transpose P.k.incl ip hp hC E μ f
 
 local notation "Γ" => zuckermanDerived P.preservesBracket Q.ambient_preservesBracket
   Q.restriction.toCoalgHom.toLinearMap
@@ -204,8 +244,8 @@ local notation "Iₖ" => zuckermanLieRestrictionResolution P.k Q.ambient_preserv
 finite enveloping-operator evaluation to evaluation on the inducing
 coefficient. -/
 theorem zuckermanCompactLie_envelopingPBWAction
-    (X : GKModule.{u} Q.ambientPair) (I : CategoryTheory.InjectiveResolution X) (n : ℕ)
-    (T : GKModule.{u} K) (f : T ⟶ (ResK).obj ((Γ n).obj X)) :
+    (X : Representations.{u} Q.ambientPair) (I : CategoryTheory.InjectiveResolution X) (n : ℕ)
+    (T : Representations.{u} K) (f : T ⟶ (ResK).obj ((Γ n).obj X)) :
     Q.compactHom_envelopingPBWAction hC d f ≫ (eR n).hom.app X =
       (tensorRightHomIso hC T Eₖ).inv.app ((Γₖ n).obj ((ResM).obj X))
         (f ≫ (eR n).hom.app X ≫ (Γₖ n).map (Q.cohomologicalCompactPBWCoefficient hC hB d X) ≫
@@ -258,7 +298,7 @@ local notation:max "Ψ" Z:arg b:arg => tensorRightFactorMap hB (Yind Z)
   (finiteDualModuleMap hB ((restrictCompactFunctor s).map b))
 
 attribute [local instance] finiteDimensional_restrictCompact finiteDimensional_restrictCompactFunctor_obj
-local instance (T : GKModule.{u} K) [FiniteDimensional ℂ T.V] :
+local instance (T : Representations.{u} K) [FiniteDimensional ℂ T.V] :
     FiniteDimensional ℂ (tensorProduct T Eₖ hC).V :=
   inferInstanceAs (FiniteDimensional ℂ (T.V ⊗[ℂ] (Eₖ).V))
 
@@ -267,8 +307,8 @@ set_option backward.isDefEq.respectTransparency false in
 finite step of the ambient enveloping algebra. -/
 theorem rightCohomologicalInduction_compactHom_envelopingPBWAction
     (hCred : IsLinearlyReductive.{u} A) (hBred : IsLinearlyReductive.{u} B)
-    (Z : GKModule.{u} Q.leviPair) (n : ℕ)
-    (T : GKModule.{u} K) [FiniteDimensional ℂ T.V]
+    (Z : Representations.{u} Q.leviPair) (n : ℕ)
+    (T : Representations.{u} K) [FiniteDimensional ℂ T.V]
     (f : T ⟶ (ResK).obj (Q.rightCohomologicalInduction n Z)) :
     (c hCred hBred (tensorProduct T Eₖ hC) Z n).hom (Act f) =
       (CoH n).map (Φ Z T) ((c hCred hBred T Z n).hom f) := by
@@ -276,22 +316,23 @@ theorem rightCohomologicalInduction_compactHom_envelopingPBWAction
     f (Act f) (Q.cohomologicalCompactPBWCoefficient hC hB d (Xind Z))
     (fun I ↦ Q.zuckermanCompactLie_envelopingPBWAction hC hB d (Xind Z) I n T f)
 
+set_option maxHeartbeats 1550000 in
 set_option backward.isDefEq.respectTransparency false in
-/-- A compact intertwiner into the tensor product with a finite PBW
-coefficient transfers all of its operators between compact multiplicity spaces. -/
-theorem rightCohomologicalInduction_compactHom_envelopingCrossAction
+/-- The coefficient formula for an operator on multiplicities is preserved
+by precomposition with a compact intertwiner. -/
+private theorem compactHom_precompose_evaluation
     (hCred : IsLinearlyReductive.{u} A) (hBred : IsLinearlyReductive.{u} B)
-    (Z : GKModule.{u} Q.leviPair) (n : ℕ)
-    (T T' : GKModule.{u} K) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ T'.V]
-    (b : T' ⟶ tensorProduct T Eₖ hC) (f : T ⟶ (ResK).obj (Q.rightCohomologicalInduction n Z)) :
-    (c hCred hBred T' Z n).hom (b ≫ Act f) =
-      (CoH n).map (Φ Z T ≫ Ψ Z b) ((c hCred hBred T Z n).hom f) := by
-  let TU := tensorProduct T Eₖ hC
-  let φ := Φ Z T
+    (Z : Representations.{u} Q.leviPair) (n : ℕ)
+    (T T' S : Representations.{u} K) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ T'.V]
+    [FiniteDimensional ℂ S.V] (b : T' ⟶ S)
+    (f : T ⟶ (ResK).obj (Q.rightCohomologicalInduction n Z))
+    (g : S ⟶ (ResK).obj (Q.rightCohomologicalInduction n Z))
+    (φ : (Gᵀ T).obj (Yind Z) ⟶ (Gᵀ S).obj (Yind Z))
+    (ha : (c hCred hBred S Z n).hom g = (CoH n).map φ ((c hCred hBred T Z n).hom f)) :
+    (c hCred hBred T' Z n).hom (b ≫ g) =
+      (CoH n).map (φ ≫ Ψ Z b) ((c hCred hBred T Z n).hom f) := by
   let ψ := Ψ Z b
-  have h := Q.compactRelativeCohomology_precomp hC hB hCred hBred Z n TU T' b (Act f)
-  have ha := Q.rightCohomologicalInduction_compactHom_envelopingPBWAction hC hB d
-    hCred hBred Z n T f
+  have h := Q.compactRelativeCohomology_precomp hC hB hCred hBred Z n S T' b g
   let V := (CoH n).obj ((Gᵀ T).obj (Yind Z))
   let V' := (CoH n).obj ((Gᵀ T').obj (Yind Z))
   let x : V := (c hCred hBred T Z n).hom f
@@ -299,66 +340,19 @@ theorem rightCohomologicalInduction_compactHom_envelopingCrossAction
     congrArg (fun k : V ⟶ V' ↦ k x) ((CoH n).map_comp φ ψ).symm
   exact h.trans ((congrArg ((CoH n).map ψ) ha).trans he)
 
-/-- The finite pairing in the restricted transpose evaluates on the actual
-enveloping coefficient, with the original normalization. -/
-theorem cohomologicalCompactPBWCoefficient_eval
-    (X : GKModule.{u} Q.ambientPair) (v : X.V) (a : (Eₖ₀).V) :
-    tensorDualEval hB Eₖ₀ ((ResM).obj X)
-      (linearMap (Q.cohomologicalCompactPBWCoefficient hC hB d X) v) a =
-      (UniversalEnvelopingAlgebra.lift ℂ X.action) (j a) v := by
-  let k := (eC).hom.app X
-  let f := (νᵛ).app X
-  let k₀ : (tensorProduct X (finiteDualModule hB E₀) hB).V →ₗ[ℂ]
-      (tensorProduct X (finiteDualModule hB E₀) hB).V := linearMap (P := M) k
-  have hk (w : (tensorProduct X (finiteDualModule hB E₀) hB).V) :
-      k₀ w = w := by
-    have he : k₀ = LinearMap.id := by
-      apply TensorProduct.ext'
-      intro z φ
-      rfl
-    exact LinearMap.congr_fun he w
-  change tensorDualEval hB Eₖ₀ ((ResM).obj X) (k₀ (linearMap f v)) a = _
-  rw [hk]
-  exact (transposeTensorEvaluation_apply hB E₀ ν X v a).trans
-    (envelopingEvaluation_apply Q.ambient_preservesBracket hB E₀ j _ _ X v a)
-
-local notation:max "Φ₀" X:arg T:arg => (Gᵀ T).map (Q.cohomologicalCompactPBWCoefficient hC hB d X) ≫
-  (restrictCompactTensorDualCompIso s hC hB T Eₖ).hom.app ((ResM).obj X)
-local notation:max "Ψ₀" X:arg b:arg => tensorRightFactorMap hB ((ResM).obj X)
-  (finiteDualModuleMap hB ((restrictCompactFunctor s).map b))
-
-/-- The coefficient map of an ambient compact intertwiner evaluates by
-the enveloping operators in its tensor factor. -/
-theorem cohomologicalCompactEnvelopingCrossCoefficient_eval
-    {T T' : GKModule.{u} K} [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ T'.V]
-    (X : GKModule.{u} Q.ambientPair) (b : T' ⟶ tensorProduct T Eₖ hC)
-    (z : ((Gᵀ T).obj ((ResM).obj X)).V) (v' : T'.V) :
-    tensorDualEval hB (restrictCompact s T') ((ResM).obj X)
-      (linearMap (Φ₀ X T ≫ Ψ₀ X b) z) v' =
-      TensorProduct.lift (LinearMap.flip
-        ((UniversalEnvelopingAlgebra.lift ℂ X.action).toLinearMap.comp j) ∘ₗ
-          (tensorDualEval hB (restrictCompact s T) ((ResM).obj X) z)) (linearMap b v') := by
-  let V := (ResM).obj X
-  let a := Q.cohomologicalCompactPBWCoefficient hC hB d X
-  let k := restrictCompactTensorDualCompIso s hC hB T Eₖ
-  let TU := tensorProduct T Eₖ hC
-  let b₀ : restrictCompact s T' ⟶ restrictCompact s TU := (restrictCompactFunctor s).map b
-  let w := linearMap (k.hom.app V) (linearMap ((Gᵀ T).map a) z)
-  let F := tensorDualEval hB (restrictCompact s TU) V w
-  let F' := TensorProduct.lift
-    (LinearMap.flip ((UniversalEnvelopingAlgebra.lift ℂ X.action).toLinearMap.comp j) ∘ₗ
-      (tensorDualEval hB (restrictCompact s T) V z))
-  have he : F = F' := by
-    apply TensorProduct.ext'
-    intro v x
-    change tensorDualEval hB (restrictCompact s TU) V
-      (linearMap (k.hom.app V) (linearMap ((Gᵀ T).map a) z)) (v ⊗ₜ[ℂ] x) =
-        (UniversalEnvelopingAlgebra.lift ℂ X.action) (j x)
-          (tensorDualEval hB (restrictCompact s T) V z v)
-    exact (restrictCompactTensorDualCompIso_eval hC hB s T Eₖ V (linearMap ((Gᵀ T).map a) z) v x).trans
-      ((congrArg (fun y ↦ tensorDualEval hB Eₖ₀ V y x)
-        (tensorDualEval_map hB (restrictCompact s T) a z v)).trans
-        (Q.cohomologicalCompactPBWCoefficient_eval hC hB d X _ x))
-  exact (tensorDualEval_factorMap hB b₀ V w v').trans (LinearMap.congr_fun he (linearMap b v'))
+set_option maxHeartbeats 1800000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- A compact intertwiner into the tensor product with a finite PBW
+coefficient transfers all of its operators between compact multiplicity spaces. -/
+theorem rightCohomologicalInduction_compactHom_envelopingCrossAction
+    (hCred : IsLinearlyReductive.{u} A) (hBred : IsLinearlyReductive.{u} B)
+    (Z : Representations.{u} Q.leviPair) (n : ℕ)
+    (T T' : Representations.{u} K) [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ T'.V]
+    (b : T' ⟶ tensorProduct T Eₖ hC) (f : T ⟶ (ResK).obj (Q.rightCohomologicalInduction n Z)) :
+    (c hCred hBred T' Z n).hom (b ≫ Act f) =
+      (CoH n).map (Φ Z T ≫ Ψ Z b) ((c hCred hBred T Z n).hom f) := by
+  exact Q.compactHom_precompose_evaluation hC hB hCred hBred Z n T T'
+    (tensorProduct T Eₖ hC) b f (Act f) (Φ Z T)
+    (Q.rightCohomologicalInduction_compactHom_envelopingPBWAction hC hB d hCred hBred Z n T f)
 
 end ClassicalFPP.ProperThetaStableParabolic

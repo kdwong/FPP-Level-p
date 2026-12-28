@@ -22,11 +22,11 @@ lean:
   - ClassicalFPP.HomologyComparisonNaturality
   - ClassicalFPP.ZuckermanDerived
   declarations:
-  - ClassicalFPP.GKModule.zuckermanHomIso
-  - ClassicalFPP.GKModule.zuckermanHomIso_precomp
-  - ClassicalFPP.GKModule.zuckermanDerivedHomIso
-  - ClassicalFPP.GKModule.zuckermanDerivedHomIso_precomp
-  - ClassicalFPP.GKModule.zuckermanDerivedHomIso_naturality
+  - ClassicalFPP.Representations.zuckermanHomIso
+  - ClassicalFPP.Representations.zuckermanHomIso_precomp
+  - ClassicalFPP.Representations.zuckermanDerivedHomIso
+  - ClassicalFPP.Representations.zuckermanDerivedHomIso_precomp
+  - ClassicalFPP.Representations.zuckermanDerivedHomIso_naturality
   - ClassicalFPP.homologyComparisonIso_map
   - ClassicalFPP.homologyComparisonIso_naturality
 verification:

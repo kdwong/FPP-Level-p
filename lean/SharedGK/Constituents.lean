@@ -1,5 +1,5 @@
+import SharedGK.Basic
 import SharedGK.Subquotients
-import SharedGK.Category
 
 /-! Occurrence, simplicity and subquotients for joint representations. -/
 
@@ -39,34 +39,25 @@ def IsJointSubquotient (H : HarishChandraPair K g) : Prop :=
 
 end Langlands.RealCoveringGroups.JointRepresentation
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
+
+open Langlands.HarishChandra
 
 universe u
 
 variable {A g : Type*} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} (R : P.toGKCoordinates.Presentation)
-  (X Y : GKModule.{u} P)
+  {P : GKCoordinates A g} [R : P.Presentation]
+  (X Y : Representations.{u} P)
 
-/-- The image and quotient maps are unchanged upon evaluation on complex points. -/
+/-- A subquotient of joint actions is exactly a subquotient in the given category. -/
 theorem joint_subquotient_iff :
-    (X.joint R).IsJointSubquotient (Y.joint R) R.pair ↔
-      GKModule.IsSubquotient X Y := by
+    X.toJointRepresentation.IsJointSubquotient Y.toJointRepresentation R.pair ↔
+      IsSubquotient X Y := by
   constructor
-  · rintro ⟨_, _, N, hN, h⟩
-    let S := ofJoint (P := P) R N hN
-    have e : S.joint R = N := joint_ofJoint R N hN
-    rw [← e] at h
-    obtain ⟨i, q, hi, hq, hinj, hsurj⟩ := h
-    exact ⟨S, ofMap i ((intertwines_iff R S Y i).mpr hi),
-      ofMap q ((intertwines_iff R S X q).mpr hq), hinj, hsurj⟩
+  · rintro ⟨_, _, N, hN, i, q, hi, hq, hinj, hsurj⟩
+    exact ⟨ofActions hN, GK.ofLinear i hi.1 hi.2, GK.ofLinear q hq.1 hq.2, hinj, hsurj⟩
   · rintro ⟨S, i, q, hi, hq⟩
-    exact ⟨X.isGKModule R, Y.isGKModule R, S.joint R, S.isGKModule R, linearMap i, linearMap q,
-      (intertwines_iff R S Y _).mp (morphism_intertwines i),
-      (intertwines_iff R S X _).mp (morphism_intertwines q), hi, hq⟩
+    exact ⟨X.isGK, Y.isGK, S.toJointRepresentation, S.isGK, linearMap i, linearMap q,
+      ⟨GK.group i, GK.lie i⟩, ⟨GK.group q, GK.lie q⟩, hi, hq⟩
 
-theorem joint_isomorphic_iff (Z : JointRepresentation.{u} R.K g)
-    (hZ : IsGKModule R.pair Z.compactAction Z.lieAction) :
-    (X.joint R).IsIsomorphic Z ↔ Nonempty (X ≅ ofJoint (P := P) R Z hZ) := by
-  rw [nonempty_iso_iff R, joint_ofJoint]
-
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

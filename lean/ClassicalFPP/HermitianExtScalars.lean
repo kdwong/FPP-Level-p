@@ -6,18 +6,18 @@ open CategoryTheory Opposite WithConv
 open ClassicalFPP.CompactHecke ClassicalFPP.RationalComodule
 open scoped ComplexConjugate
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] hermitianExtTransposeEquiv projectiveHomologyIsoExt injectiveHomologyIsoExt
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : GKCoordinates B g} [P.Presentation] (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  [HasExt.{u} (GKModule.{u} P)]
-  (X T : GKModule.{u} P) (R : ProjectiveResolution X)
+  [HasExt.{u} (Representations.{u} P)]
+  (X T : Representations.{u} P) (R : ProjectiveResolution X)
 
 local notation "D" => restrictedHermitianDualFunctor γ hB hP
 local notation "I" => restrictedHermitianDual_injectiveResolution γ hB hP l hl h₁ X R
@@ -54,4 +54,4 @@ theorem hermitianExtTransposeEquiv_smul (n : ℕ) (c : ℂ)
     simp only [map_smul]
   exact hψc.trans (hp.trans (congrArg (fun z ↦ conj c • z) hψ.symm))
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

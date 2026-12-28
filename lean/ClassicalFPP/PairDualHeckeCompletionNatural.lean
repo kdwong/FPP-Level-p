@@ -16,13 +16,13 @@ variable {C ι g : Type u} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  {P : PairCoordinates C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  {P : GKCoordinates C g} [P.Presentation] (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hC : AlgebraicPointsSeparate C)
 
 local notation "ℋ" => algebra D hD hfin P hP
 local notation "C⋆" => WithConv (C →ₗ[ℂ] ℂ)
-local notation "𝒟" => fun X ↦ GKModule.restrictedDualModule X hC hP
-local notation "ev" => fun X ↦ restrictedDualEvaluation (GKModule.coaction X) hC
+local notation "𝒟" => fun X ↦ Representations.restrictedDualModule X hC hP
+local notation "ev" => fun X ↦ restrictedDualEvaluation (Representations.coaction X) hC
 local notation "E" => fun X ↦ pairDualHeckeCompletionEquiv D hD hfin hP X hC
 local notation "I" => compactInclusion D hD hfin P hP
 local notation "π" => action D hD hfin hP
@@ -55,39 +55,39 @@ private theorem regular_postcomp_of_rightUnit {A V W : Type*}
     _ = u (G.val k) := congrArg (fun x : A ↦ u (G.val x)) he
 
 set_option maxHeartbeats 450000 in
-private theorem pairDualHeckeCompletionEquiv_natural_atCompact {X Y : GKModule.{u} P}
+private theorem pairDualHeckeCompletionEquiv_natural_atCompact {X Y : Representations.{u} P}
     (f : X ⟶ Y) (φ : Module.Dual ℂ Y.V) (a : CompactHecke.algebra D) :
-    (E X (φ.comp (GKModule.linearMap f))).val (I a) =
-      GKModule.linearMap (GKModule.restrictedDualPairMap hC hP f) ((E Y φ).val (I a)) := by
+    (E X (φ.comp (Representations.linearMap f))).val (I a) =
+      Representations.linearMap (Representations.restrictedDualPairMap hC hP f) ((E Y φ).val (I a)) := by
   apply restrictedDualEvaluation_injective X.coaction hC
   apply LinearMap.ext
   intro v
   let ell := (CompactHecke.convolutionAntipode (a : C⋆)).ofConv
-  let f₀ := GKModule.linearMap f
+  let f₀ := Representations.linearMap f
   have h := tensorComponent_natural X.coaction Y.coaction f₀
-    (GKModule.morphism_intertwines f).2 ell v
+    (Representations.morphism_intertwines f).2 ell v
   have hX := LinearMap.congr_fun
     (pairDualHeckeCompletionEquiv_evaluation D hD hfin hP X hC (φ.comp f₀) a) v
   have hY := LinearMap.congr_fun
     (pairDualHeckeCompletionEquiv_evaluation D hD hfin hP Y hC φ a) (f₀ v)
-  have hf := GKModule.restrictedDualPairMap_evaluation hC hP f ((E Y φ).val (I a)) v
+  have hf := Representations.restrictedDualPairMap_evaluation hC hP f ((E Y φ).val (I a)) v
   exact hX.trans ((congrArg φ h.symm).trans (hY.symm.trans hf.symm))
 
 set_option maxHeartbeats 400000 in
 /-- Completion of the rational transpose is ordinary precomposition on full duals. -/
-theorem pairDualHeckeCompletionEquiv_natural {X Y : GKModule.{u} P}
+theorem pairDualHeckeCompletionEquiv_natural {X Y : Representations.{u} P}
     (f : X ⟶ Y) (φ : Module.Dual ℂ Y.V) (k : ℋ) :
-    (E X (φ.comp (GKModule.linearMap f))).val k =
-      GKModule.linearMap (GKModule.restrictedDualPairMap hC hP f) ((E Y φ).val k) := by
+    (E X (φ.comp (Representations.linearMap f))).val k =
+      Representations.linearMap (Representations.restrictedDualPairMap hC hP f) ((E Y φ).val k) := by
   let hex := compactInclusion_rightUnit D hD hfin hP k
   let j := hex.choose
   let a := CompactHecke.localUnit D hD j
-  let t := GKModule.restrictedDualPairMap hC hP f
-  let s := GKModule.linearMap t
+  let t := Representations.restrictedDualPairMap hC hP f
+  let s := Representations.linearMap t
   let G := E Y φ
   have he : k * I a = k := hex.choose_spec j (Finset.Subset.refl j)
   have hc := pairDualHeckeCompletionEquiv_natural_atCompact D hD hfin hP hC f φ a
-  have hs := (action_intertwines_iff D hD hfin hP s).2 (GKModule.morphism_intertwines t) k
+  have hs := (action_intertwines_iff D hD hfin hP s).2 (Representations.morphism_intertwines t) k
     (G.val (I a))
   exact regular_postcomp_of_rightUnit (π (𝒟 Y)) (π (𝒟 X)) s _ G k (I a) he hc hs
 

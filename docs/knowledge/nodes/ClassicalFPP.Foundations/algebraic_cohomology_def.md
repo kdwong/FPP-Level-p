@@ -11,7 +11,7 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-algebraiccohomology
-    locator: line 98, ClassicalFPP.GKModule.IsDerivedZuckerman
+    locator: line 98, ClassicalFPP.Representations.IsDerivedZuckerman
 lean:
   repository: fpp
   modules:
@@ -22,12 +22,12 @@ lean:
   - SharedGK.Injectives
   - SharedGK.Projectives
   declarations:
-  - ClassicalFPP.GKModule
-  - ClassicalFPP.GKModule.InjectiveResolution
-  - ClassicalFPP.GKModule.Cochain.IsCohomology
-  - ClassicalFPP.GKModule.IsCoinduced
-  - ClassicalFPP.GKModule.IsZuckerman
-  - ClassicalFPP.GKModule.IsDerivedZuckerman
+  - ClassicalFPP.Representations
+  - ClassicalFPP.Representations.InjectiveResolution
+  - ClassicalFPP.Representations.Cochain.IsCohomology
+  - ClassicalFPP.Representations.IsCoinduced
+  - ClassicalFPP.Representations.IsZuckerman
+  - ClassicalFPP.Representations.IsDerivedZuckerman
   - Langlands.HarishChandra.GK.injectiveResolution
   - Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.rightCohomologicalInduction
 verification:

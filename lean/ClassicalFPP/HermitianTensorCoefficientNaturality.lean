@@ -8,20 +8,20 @@ set_option backward.isDefEq.respectTransparency false
 open CategoryTheory Opposite ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : GKCoordinates B g} [P.Presentation] (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-  (K T X : GKModule.{u} P)
+  (K T X : Representations.{u} P)
 
 local notation "D" => restrictedHermitianDualFunctor γ hB hP
 local notation "Kb" => conjugateModule K γ hB
 
 /-- Hermitian tensor transposition turns a map on the dual coefficient into
 precomposition by the original map on the other tensor coefficient. -/
-theorem tensorHermitianTranspose_postcompose {X' : GKModule.{u} P} (a : X' ⟶ X)
+theorem tensorHermitianTranspose_postcompose {X' : Representations.{u} P} (a : X' ⟶ X)
     (f : tensorProduct K T hB ⟶ (D).obj (op X)) :
     tensorHermitianTranspose γ hB hP K T X' (f ≫ (D).map a.op) =
       tensorRightFactorMap hB (Kb) a ≫ tensorHermitianTranspose γ hB hP K T X f := by
@@ -45,7 +45,7 @@ theorem tensorHermitianTranspose_postcompose {X' : GKModule.{u} P} (a : X' ⟶ X
 
 /-- Hermitian tensor transposition turns precomposition in the first coefficient
 into postcomposition by the rational Hermitian dual map. -/
-theorem tensorHermitianTranspose_precompose_factor {T' : GKModule.{u} P} (a : T' ⟶ T)
+theorem tensorHermitianTranspose_precompose_factor {T' : Representations.{u} P} (a : T' ⟶ T)
     (f : tensorProduct K T hB ⟶ (D).obj (op X)) :
     tensorHermitianTranspose γ hB hP K T' X (tensorRightFactorMap hB K a ≫ f) =
       tensorHermitianTranspose γ hB hP K T X f ≫ (D).map a.op := by
@@ -56,7 +56,7 @@ theorem tensorHermitianTranspose_precompose_factor {T' : GKModule.{u} P} (a : T'
   apply restrictedHermitianEvaluation_injective T' γ hB hP
   apply LinearMap.ext
   intro t
-  rw [tensorHermitianTranspose_evaluation γ hB hP K T' X
+  erw [tensorHermitianTranspose_evaluation γ hB hP K T' X
     (tensorRightFactorMap hB K a ≫ f) k x t]
   change conj (restrictedHermitianEvaluation X γ hB hP
       (linearMap f (k ⊗ₜ[ℂ] linearMap a t)) x) =
@@ -69,4 +69,4 @@ theorem tensorHermitianTranspose_precompose_factor {T' : GKModule.{u} P} (a : T'
       (linearMap (tensorHermitianTranspose γ hB hP K T X f)
         (ConjugateSpace.of K.V k ⊗ₜ[ℂ] x)) t).symm
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

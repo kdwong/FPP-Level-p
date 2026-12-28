@@ -1,3 +1,4 @@
+import ClassicalFPP.CommutingRestrictions
 import ClassicalFPP.LieInductionCompactBaseChange
 import ClassicalFPP.LieRestrictionTensor
 import ClassicalFPP.ZuckermanTensorCounit
@@ -5,7 +6,7 @@ import ClassicalFPP.RightDerivedCoherence
 
 noncomputable section
 
-open CategoryTheory ClassicalFPP.RationalComodule ClassicalFPP.GKModule
+open CategoryTheory ClassicalFPP.RationalComodule ClassicalFPP.Representations
 open scoped TensorProduct
 
 namespace ClassicalFPP.RationalInduction
@@ -16,9 +17,9 @@ open TauCeti.Comodule
 
 variable {C B g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g]
-  (H : LieSubalgebra ℂ g) {P : PairCoordinates C g} {Q : PairCoordinates B g}
-  {P₀ : PairCoordinates C H} {Q₀ : PairCoordinates B H}
-  (r : PairCoordinates.CompactRestriction P Q) (s : PairCoordinates.CompactRestriction P₀ Q₀)
+  (H : LieSubalgebra ℂ g) {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  {P₀ : GKCoordinates C H} [P₀.Presentation] {Q₀ : GKCoordinates B H} [Q₀.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q) (s : GKCoordinates.CompactRestriction P₀ Q₀)
   (hrs : r.coordinate.toAlgHom = s.coordinate.toAlgHom)
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
@@ -44,36 +45,7 @@ local notation "R₀" => restrictCompactFunctor s
 local notation "Γ" => zuckermanFunctor (Q := Q) hP r.coordinate.toCoalgHom.toLinearMap
 local notation "Γ₀" => zuckermanFunctor (Q := Q₀) hP₀ s.coordinate.toCoalgHom.toLinearMap
 
-set_option maxHeartbeats 550000 in
-set_option backward.isDefEq.respectTransparency false in
-/-- Compact restriction and Lie restriction commute on the underlying space. -/
-def restrictCompactLieIsoApp (T : GKModule.{u} P) :
-    ((L) ⋙ (R₀)).obj T ≅ ((R) ⋙ (L₀)).obj T := by
-  let X := ((L) ⋙ (R₀)).obj T
-  let Y := ((R) ⋙ (L₀)).obj T
-  have h : X.coact = Y.coact := by
-    change (TensorProduct.map LinearMap.id s.coordinate.toCoalgHom.toLinearMap).comp T.coact =
-      (TensorProduct.map LinearMap.id r.coordinate.toCoalgHom.toLinearMap).comp T.coact
-    have hr : r.coordinate.toCoalgHom.toLinearMap = s.coordinate.toCoalgHom.toLinearMap :=
-      congrArg (fun f : C →ₐ[ℂ] B ↦ f.toLinearMap) hrs
-    rw [hr]
-  have hid : TensorProduct.map (LinearMap.id : X.V →ₗ[ℂ] X.V)
-      (LinearMap.id : B →ₗ[ℂ] B) = LinearMap.id := TensorProduct.map_id
-  have hXY : X.Intertwines Y LinearMap.id := by
-    refine ⟨fun _ _ ↦ rfl, ?_⟩
-    apply LinearMap.ext
-    intro x
-    exact (LinearMap.congr_fun h.symm x).trans
-      (LinearMap.congr_fun hid (X.coact x)).symm
-  have hYX : Y.Intertwines X LinearMap.id := by
-    refine ⟨fun _ _ ↦ rfl, ?_⟩
-    apply LinearMap.ext
-    intro x
-    exact (LinearMap.congr_fun h x).trans
-      (LinearMap.congr_fun hid (Y.coact x)).symm
-  exact ⟨ofMap LinearMap.id hXY, ofMap LinearMap.id hYX, hom_ext rfl, hom_ext rfl⟩
-
-variable (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+variable (T : Representations.{u} P) [FiniteDimensional ℂ T.V]
 
 local notation "T₀" => restrictCompact r T
 local notation "Tₖ" => Functor.obj (L) T
@@ -126,7 +98,7 @@ set_option maxHeartbeats 1500000 in
 set_option maxRecDepth 5000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The ordinary tensor projection commutes with restriction of the Lie algebra action. -/
-theorem zuckermanLieRestrictionTensor_square (Y : GKModule.{u} Q) :
+theorem zuckermanLieRestrictionTensor_square (Y : Representations.{u} Q) :
     (L).map ((p).hom.app Y) ≫ (θ).hom.app ((G₀).obj Y) ≫ (Γ₀).map ((k).hom.app Y) =
       (e).hom.app ((Γ).obj Y) ≫ (Gₖ).map ((θ).hom.app Y) ≫ (p₀).hom.app ((L₀).obj Y) := by
   let S := (L).obj ((G).obj ((Γ).obj Y))
@@ -165,7 +137,7 @@ local notation "Θ" => zuckermanDerivedLieRestrictionIso H r s hrs hB hP hQ hp h
 attribute [local instance] preservesHomology_comp
 
 /-- Restriction of an injective coefficient resolution to the smaller Lie algebra. -/
-def zuckermanLieRestrictionResolution (Y : GKModule.{u} Q)
+def zuckermanLieRestrictionResolution (Y : Representations.{u} Q)
     (I : CategoryTheory.InjectiveResolution Y) : CategoryTheory.InjectiveResolution ((L₀).obj Y) := by
   let _ : (L₀).PreservesHomology := restrictLie_preservesHomology H Q Q₀ hQ hq iq dq
   let _ : (L₀).PreservesInjectiveObjects := restrictLie_preservesInjectiveObjects H Q Q₀ hQ hq iq dq
@@ -175,7 +147,7 @@ set_option maxHeartbeats 2200000 in
 set_option maxRecDepth 6000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The derived Zuckerman tensor projection commutes with restriction of the Lie algebra action. -/
-theorem zuckermanDerivedLieRestrictionTensor_square (Y : GKModule.{u} Q)
+theorem zuckermanDerivedLieRestrictionTensor_square (Y : Representations.{u} Q)
     (I : CategoryTheory.InjectiveResolution Y) (n : ℕ) :
     (L).map (zuckermanDerivedTensorDualIsoObj r hC hB T hP hQ Y I n).hom ≫
         ((Θ) n).hom.app ((G₀).obj Y) ≫ ((DΓ₀) n).map ((k).hom.app Y) =

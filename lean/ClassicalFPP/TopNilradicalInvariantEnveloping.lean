@@ -19,9 +19,9 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  (Q : ProperThetaStableParabolic P B)
-  (hB : AlgebraicPointsSeparate B) (X : GKModule.{u} Q.ambientPair)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (hB : AlgebraicPointsSeparate B) (X : Representations.{u} Q.ambientPair)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "U" => UniversalEnvelopingAlgebra ℂ
@@ -50,11 +50,11 @@ theorem topNilradicalCochainEval_determinantTranslation (a : U Q.l)
     change E (((J).term m).action x z + Q.determinantTrace x • z) w = _
     rw [map_add, map_smul, AlternatingMap.add_apply, AlternatingMap.smul_apply,
       Q.nilradicalCochainEval_action]
-    have ht : LinearMap.trace ℂ Q.u ((Q.radicalLeviModule hB).action x) =
-        Q.determinantTrace x := rfl
-    simp only [cochainAction, LinearMap.sub_apply, argumentAction_top rfl, ht,
-      AlternatingMap.sub_apply, AlternatingMap.smul_apply, LinearMap.compAlternatingMapₗ_apply,
-      LinearMap.compAlternatingMap_apply, sub_add_cancel]
+    let D : Module.End ℂ Q.u := (Q.radicalLeviModule hB).action x
+    have ht : LinearMap.trace ℂ Q.u D = Q.determinantTrace x := rfl
+    change X.action (Q.l.incl x) (E z w) - argumentAction D m (E z) w +
+        Q.determinantTrace x • E z w = _
+    rw [argumentAction_top rfl D (E z), ht, AlternatingMap.smul_apply, sub_add_cancel]
   | algebraMap c =>
     rw [(δ).commutes, (σ).commutes, (inc).commutes, (ρ).commutes]
     change E (c • z) w = c • E z w

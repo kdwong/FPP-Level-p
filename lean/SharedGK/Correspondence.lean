@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.SignatureIndices
 import SharedGK.InducingObject
 
@@ -18,7 +19,6 @@ local notation "H" => ambient P C.ambient_isLinearlyReductive
 local notation "J" => levi Q C.levi_isLinearlyReductive
 local notation "R" => ambientPresentation P C.ambient_isLinearlyReductive
 local notation "L" => leviPresentation Q C.levi_isLinearlyReductive
-local notation "F" => leviIdentity Q C.levi_isLinearlyReductive
 local notation "A" => rightInduction Q C.ambient_isLinearlyReductive C.levi_isLinearlyReductive Q.degree
 
 
@@ -42,19 +42,22 @@ def Selected (Y : HC.{0} H) (δ : CompactType A₀) (μ a : C.Weight) : Prop :=
 set_option maxHeartbeats 600000 in
 theorem selected_of_selectedHC (Y : HC.{0} H) (δ : CompactType A₀) (μ a : C.Weight)
     (h : SelectedHC C Y δ μ a) : Selected C Y δ μ a := by
+  letI := ambientPresentation P C.ambient_isLinearlyReductive
+  letI := restrictedPresentation Q C.levi_isLinearlyReductive
   obtain ⟨T, hs, _, _, herm, sig, ui, us⟩ := h
   let W := realizeLevi C T.inducing T.harishChandra
-  let i := selectedInclusion C T.realization
-  let q := quotientToHC C Y T.realization
+  let i := selectedInclusion C (X := Y) (Z := T.inducing) T.realization
+  let q := selectedQuotient C (X := Y) (Z := T.inducing) T.realization
+  have hI : imageInQuotient C W.obj i q =
+      selectedImage C (X := Y) (Z := T.inducing) T.realization :=
+    imageInQuotient_eq C Y (Z := T.inducing) T.realization
   refine ⟨W, hs, T.lowestWeight, T.parameter, _, i, q,
-    ⟨inferInstanceAs (Mono (selectedInclusion C T.realization)),
-      inferInstanceAs (Epi (quotientToHC C Y T.realization)), weightIdentities C Y T, ?_⟩,
+    ⟨selectedMono C (X := Y) (Z := T.inducing) T.realization,
+      selectedEpi C (X := Y) (Z := T.inducing) T.realization, weightIdentities C Y T, ?_⟩,
     (hermitianCorrespondence_iff C Y T).mpr herm, ?_, ?_, us⟩
-  · rw [show imageInQuotient C W.obj i q = selectedImage C T.realization from
-      imageInQuotient_eq C Y T.realization]
+  · rw [hI]
     exact lowestCorrespondence C Y T
-  · rw [show imageInQuotient C W.obj i q = selectedImage C T.realization from
-      imageInQuotient_eq C Y T.realization]
+  · rw [hI]
     exact SignatureComparison.inclusion C Y W ((signatureComparison_iff C Y T _).mpr sig)
   · intro W' hw
     obtain ⟨T', ⟨e⟩⟩ := corresponds_has_datum C Y W' hw

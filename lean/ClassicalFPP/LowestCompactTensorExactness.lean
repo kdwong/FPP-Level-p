@@ -1,3 +1,5 @@
+import ClassicalFPP.LieRestrictionTensor
+import ClassicalFPP.HomAlongCoaction
 import ClassicalFPP.OccurringCompactLowerExteriorVanishing
 import ClassicalFPP.CompactNilradicalTensorShortExact
 import ClassicalFPP.FiniteCompactCoefficientInduction
@@ -23,8 +25,8 @@ universe u
 variable {A₀ B g₀ V : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  [AddCommGroup V] [Module ℂ V] {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
-  {D : CompactWeightData P} (C : BottomLayerCartan D Q) (X : HarishChandraAction P V)
+  [AddCommGroup V] [Module ℂ V] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
+  {D : CompactWeightData P} (C : BottomLayerCartan D Q)
   {S W : Type u} [AddCommGroup S] [Module ℂ S] [TauCeti.Comodule ℂ B S]
   [AddCommGroup W] [Module ℂ W] [TauCeti.Comodule ℂ B W]
 
@@ -33,14 +35,14 @@ local notation "hC" => C.ambientPoints
 local notation "hB" => C.leviPoints
 local notation "R" => Q.noncompactRadicalDegree
 local notation "Pk" => P.compactLiePair hC
-local notation "Res" => GKModule.restrictCompactFunctor (Q.compactLiePairRestriction hC)
+local notation "Res" => Representations.restrictCompactFunctor (Q.compactLiePairRestriction hC)
 local notation "N" => P.k.comap Q.u.incl
 local notation "E" => fun r ↦ ⋀[ℂ]^r (Q.u ⧸ (N).toSubmodule)
 local notation "Dᵣ" => fun r ↦ Module.Dual ℂ (E r)
 local notation "cD" => Q.transverseExteriorDualCoaction hB hC
 local notation "cN" => Q.compactRadicalComodule hC hB
-local notation "cC" => GKModule.tensorCoefficientCochainCoaction hB cN (S := S)
-local notation "M" => GKModule.tensorCoefficientCochainMap hB cN (S := S)
+local notation "cC" => Representations.tensorCoefficientCochainCoaction hB cN (S := S)
+local notation "M" => Representations.tensorCoefficientCochainMap hB cN (S := S)
 local notation "ExactAt" => Q.CompactNilradicalTensorMultiplicityExact hC hB (S := S)
 
 private local instance (r : ℕ) : FiniteDimensional ℂ (E r) :=
@@ -48,16 +50,31 @@ private local instance (r : ℕ) : FiniteDimensional ℂ (E r) :=
 
 section PairCoefficient
 
-variable (X₀ : GKModule.{u} P.pairCoordinates)
+variable (X₀ : Representations.{u} P.pairCoordinates)
 
-private abbrev ambientCompactCoefficient : GKModule.{u} Pk :=
-  (GKModule.restrictLieFunctor P.k.incl (P.compactLiePair_inclusion hC)
+private abbrev ambientCompactCoefficient : Representations.{u} Pk :=
+  (Representations.restrictLieFunctor P.k.incl (P.compactLiePair_inclusion hC)
     (P.compactLiePair_adjoint hC )).obj X₀
 
 local notation "Xₖ" => ambientCompactCoefficient C X₀
 
+private def restrictedCoefficientMap
+    {C₀ h : Type u} [CommRing C₀] [HopfAlgebra ℂ C₀] [LieRing h] [LieAlgebra ℂ h]
+    {U : GKCoordinates C₀ h} [U.Presentation] (F Y : Representations.{u} U)
+    (d : TauCeti.Comodule ℂ C₀ Y.V) (e : Y.coaction = d) (k : F ⟶ Y) :
+    linearIntertwiners F.coaction d :=
+  homAlongCoaction (U := F.V) (V := Y.V) (rfl : F.coaction = F.coaction) e
+    (Representations.toComoduleHom (X := F) (Y := Y)
+      (Representations.morphism_intertwines (X := F) (Y := Y) k))
+
+private def ambientCompactHom {F : Representations.{u} (Pk)} (k : F ⟶ Xₖ) :
+    linearIntertwiners F.coaction X₀.coaction :=
+  restrictedCoefficientMap (U := Pk) F (Xₖ) X₀.coaction
+    (Representations.restrictLieFunctor_coaction P.k.incl (P.compactLiePair_inclusion hC)
+      (P.compactLiePair_adjoint hC) X₀) k
+
 private theorem tensorCoefficient_exact_of_subsingleton (τ : LeviCompactType B)
-    (Y : GKModule.{u} (Q.compactLieAtLeviGroup hC)) (hY : Subsingleton Y.V) (n : ℕ) :
+    (Y : Representations.{u} (Q.compactLieAtLeviGroup hC)) (hY : Subsingleton Y.V) (n : ℕ) :
     let _ := τ.action
     ExactAt Y (Fin τ.dim → ℂ) n := by
   let _ := τ.action
@@ -93,10 +110,10 @@ set_option maxHeartbeats 4500000 in
 private theorem compactNilradicalTensorMultiplicityExact_of_simpleVanishing
     (hredA : IsLinearlyReductive.{u} A) (hredB : IsLinearlyReductive.{u} B)
     (τ : LeviCompactType B) (n r : ℕ)
-    (hsimple : ∀ (T : GKModule.{u} Pk) [FiniteDimensional ℂ T.V],
+    (hsimple : ∀ (T : Representations.{u} Pk) [FiniteDimensional ℂ T.V],
       Nontrivial T.V →
       (let _ := T.coaction; ∀ S : TauCeti.Subcomodule ℂ A T.V, S = ⊥ ∨ S = ⊤) →
-      ∀ (k : T ⟶ Xₖ), Function.Injective (GKModule.linearMap k) →
+      ∀ (k : T ⟶ Xₖ), Function.Injective (Representations.linearMap k) →
         let _ := τ.action
         let _ := cD r
         let J := Q.compactNilradicalComplexAtLevi hC hB ((Res).obj T)
@@ -110,10 +127,10 @@ private theorem compactNilradicalTensorMultiplicityExact_of_simpleVanishing
   let _ := τ.action
   let _ := cD r
   let Y := (Res).obj Xₖ
-  have finite (T : GKModule.{u} Pk) [FiniteDimensional ℂ T.V]
-      (i : T ⟶ Xₖ) (hi : Function.Injective (GKModule.linearMap i)) :
+  have finite (T : Representations.{u} Pk) [FiniteDimensional ℂ T.V]
+      (i : T ⟶ Xₖ) (hi : Function.Injective (Representations.linearMap i)) :
       ExactAt ((Res).obj T) U n := by
-    refine GKModule.finite_compact_coefficient_induction (P.compactLiePair_full hC) hredA Xₖ
+    refine Representations.finite_compact_coefficient_induction (P.compactLiePair_full hC) hredA Xₖ
       (fun F ↦ ExactAt ((Res).obj F) U n) ?_ ?_ ?_ T i hi
     · intro F hF
       exact tensorCoefficient_exact_of_subsingleton C τ ((Res).obj F) hF n
@@ -128,11 +145,11 @@ private theorem compactNilradicalTensorMultiplicityExact_of_simpleVanishing
       exact tensor_noHom_quotient_of_noHom hredB j p hj hp hvan
     · intro F T' hleft hright
       let _ := F.coaction
-      let i' := GKModule.ofMap T'.inclusion T'.inclusion_intertwines
-      let q' := GKModule.ofMap T'.projection T'.projection_intertwines
+      let i' := Representations.ofMap T'.inclusion T'.inclusion_intertwines
+      let q' := Representations.ofMap T'.projection T'.projection_intertwines
       have hq' := T'.carrier.toSubmodule.mkQ_surjective
-      have he : Function.Exact (GKModule.linearMap ((Res).map i'))
-          (GKModule.linearMap ((Res).map q')) := LinearMap.exact_subtype_mkQ T'.carrier.toSubmodule
+      have he : Function.Exact (Representations.linearMap ((Res).map i'))
+          (Representations.linearMap ((Res).map q')) := LinearMap.exact_subtype_mkQ T'.carrier.toSubmodule
       exact Q.compactNilradicalTensorMultiplicityExact_of_shortExact hC hB (S := S)
         hredB ((Res).map i') ((Res).map q') Subtype.val_injective hq' he n hleft hright
   cases n with
@@ -143,9 +160,9 @@ private theorem compactNilradicalTensorMultiplicityExact_of_simpleVanishing
     have hcompact₀ := Q.exists_finiteCompactTensorCycleLift hC hB Xₖ (S := S) 0 f hf
     obtain ⟨F, hF, g, hg, hg'⟩ := hcompact₀
     let _ := hF
-    let G := (Res).obj F.asGKModule
+    let G := (Res).obj F.asGK
     let _ := cC G 0
-    have hzero := finite F.asGKModule (GKModule.ofMap F.inclusion F.inclusion_intertwines)
+    have hzero := finite F.asGK (Representations.ofMap F.inclusion F.inclusion_intertwines)
       Subtype.val_injective
     have hg₀ : g = 0 := hzero g hg'
     rw [hg₀] at hg
@@ -159,15 +176,15 @@ private theorem compactNilradicalTensorMultiplicityExact_of_simpleVanishing
       (a + 1) f hf
     obtain ⟨F, hF, g, hg, hg'⟩ := hcompactSucc
     let _ := hF
-    let G := (Res).obj F.asGKModule
+    let G := (Res).obj F.asGK
     let _ := cC G a
     let _ := cC G (a + 1)
-    let k := GKModule.ofMap F.inclusion F.inclusion_intertwines
-    have hfinish := finite F.asGKModule k Subtype.val_injective
+    let k := Representations.ofMap F.inclusion F.inclusion_intertwines
+    have hfinish := finite F.asGK k Subtype.val_injective
     have hprimitive := hfinish g hg'
     obtain ⟨p', hp'⟩ := hprimitive
     refine ⟨(M ((Res).map k) a).comp p', fun u ↦ ?_⟩
-    exact (GKModule.tensorCoefficientCochainMap_d hB cN (S := S)
+    exact (Representations.tensorCoefficientCochainMap_d hB cN (S := S)
       Q.compactRadicalCompactIncl ((Res).map k) a (p' u)).symm.trans
       ((congrArg (M ((Res).map k) (a + 1)) (hp' u)).trans (DFunLike.congr_fun hg u))
 set_option maxHeartbeats 4500000 in
@@ -190,9 +207,8 @@ theorem compactNilradicalTensorMultiplicityExact_of_pairCostBound_offBoundary
     X₀ hredA hredB τ n r ?_ j p hj hp
   intro F _ hF hs k hk
   exact C.compactNilradicalCohomology_no_exterior_map_of_costBound_offBoundary
-    F X₀.coaction hF hs (GKModule.toComoduleHom (GKModule.morphism_intertwines k)) hk
+    F X₀.coaction hF hs (ambientCompactHom C X₀ k) hk
     n r hoff μ ξ lambdaA hbound τ hτ hshift hlambda hq
-
 
 /-- The strict grading bound yields exactness for all transverse exterior
 coefficients and their subquotients. -/
@@ -212,9 +228,8 @@ theorem compactNilradicalTensorMultiplicityExact_of_pairGradingBound
     X₀ hredA hredB τ n r ?_ j p hj hp
   intro F _ hF hs k hk
   exact C.compactNilradicalCohomology_no_exterior_map_of_occurring_grading_gt
-    F X₀.coaction hF hs (GKModule.toComoduleHom (GKModule.morphism_intertwines k)) hk
+    F X₀.coaction hF hs (ambientCompactHom C X₀ k) hk
     n r μ ξ «λ» hbound τ hτ hshift «hλ» hq
-
 
 /-- The weak grading bound gives exactness away from the transverse
 determinant in compact degree zero. -/
@@ -235,9 +250,8 @@ theorem compactNilradicalTensorMultiplicityExact_of_pairGradingBound_offBoundary
     X₀ hredA hredB τ n r ?_ j p hj hp
   intro F _ hF hs k hk
   exact C.compactNilradicalCohomology_no_exterior_map_of_occurring_grading_bound_offBoundary
-    F X₀.coaction hF hs (GKModule.toComoduleHom (GKModule.morphism_intertwines k)) hk
+    F X₀.coaction hF hs (ambientCompactHom C X₀ k) hk
     n r hoff μ ξ «λ» hbound hμdom τ hτ hshift «hλ» hq
-
 
 theorem compactNilradicalTensorMultiplicityExact_of_pairCostBound
     (hredA : IsLinearlyReductive.{u} A) (hredB : IsLinearlyReductive.{u} B)
@@ -256,26 +270,5 @@ theorem compactNilradicalTensorMultiplicityExact_of_pairCostBound
     μ ξ lambdaA hbound τ hτ hshift hlambda hq n r (Or.inl hr) j p hj hp
 
 end PairCoefficient
-
-abbrev compactNilradicalTensorMultiplicityExact_of_costBound :=
-  C.compactNilradicalTensorMultiplicityExact_of_pairCostBound X.toGKModule (S := S) (W := W)
-
-local notation "Xₖ" => ambientCompactCoefficient C X.toGKModule
-
-theorem compactNilradicalTensorMultiplicityExact_of_lowest
-    (hredA : IsLinearlyReductive.{u} A) (hredB : IsLinearlyReductive.{u} B)
-    (δ : CompactType A₀) (μ ξ lambdaA : C.Weight)
-    (hlow : D.IsLowest X.compactAction δ) (hδ : D.IsHighestWeight δ μ)
-    (τ : LeviCompactType B) (hτ : C.IsLeviHighestWeight τ ξ)
-    (hshift : μ = ξ + C.noncompactShift)
-    (hlambda : C.IsLambdaA μ lambdaA) (hq : C.ContainsLambdaAParabolic lambdaA)
-    (n r : ℕ) (hr : r < R)
-    (j : let _ := cD r; Hom ℂ B W (Dᵣ r)) (p : Hom ℂ B W S)
-    (hj : Function.Injective j) (hp : Function.Surjective p) :
-    let _ := τ.action
-    ExactAt ((Res).obj Xₖ) (Fin τ.dim → ℂ) n :=
-  C.compactNilradicalTensorMultiplicityExact_of_costBound X hredA hredB μ ξ lambdaA
-    (fun _ _ ↦ C.compactType_cost_le_of_isLowest hlow hδ)
-    τ hτ hshift hlambda hq n r hr j p hj hp
 
 end ClassicalFPP.BottomLayerCartan

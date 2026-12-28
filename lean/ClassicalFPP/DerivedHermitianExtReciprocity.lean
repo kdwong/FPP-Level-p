@@ -6,7 +6,7 @@ import ClassicalFPP.ZuckermanInverseCocycles
 noncomputable section
 
 open CategoryTheory Opposite WithConv
-open ClassicalFPP.CompactHecke ClassicalFPP.RationalComodule ClassicalFPP.GKModule
+open ClassicalFPP.CompactHecke ClassicalFPP.RationalComodule ClassicalFPP.Representations
 
 namespace ClassicalFPP.PairHecke
 
@@ -24,10 +24,10 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  [EnoughProjectives (GKModule.{u} Q)] [HasExt.{u} (GKModule.{u} Q)]
+  [EnoughProjectives (Representations.{u} Q)] [HasExt.{u} (Representations.{u} Q)]
   (γP : PairConjugation P) (hC : AlgebraicPointsSeparate C)
   (γQ : PairConjugation Q) (hB : AlgebraicPointsSeparate B)
   (lC : WithConv (C →ₗ[ℂ] ℂ)) (hlC : IsLeftIntegral lC) (h₁C : lC (1 : C) = 1)
@@ -42,8 +42,8 @@ variable (η : (bernsteinFunctor D hD hDfin S hS hSfin r hP hQ).op ⋙
     restrictedHermitianDualFunctor γP hC hP ≅
       restrictedHermitianDualFunctor γQ hB hQ ⋙
         zuckermanFunctor (Q := Q) hP r.coordinate.toCoalgHom.toLinearMap)
-  (X : GKModule.{u} Q) (R : ProjectiveResolution X) (n : ℕ)
-  (U : GKModule.{u} P) [Projective U]
+  (X : Representations.{u} Q) (R : ProjectiveResolution X) (n : ℕ)
+  (U : Representations.{u} P) [Projective U]
 
 local notation "Ur" => restrictCompact r U
 local notation "I" => restrictedHermitianDual_injectiveResolution γQ hB hQ lB hlB h₁B X R
@@ -140,7 +140,7 @@ set_option backward.defeqAttrib.useBackward true in
 has an actual Zuckerman cocycle representative whose counit is exactly
 the ordinary Hermitian transpose of that prescribed cocycle. -/
 theorem exists_derivedHermitianExtHomEquiv_inverse_cocycle (θ : (MR).cycles n) :
-    letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
+    letI : EnoughInjectives (Representations.{u} Q) := enoughInjectives hQ
     ∃ β : U ⟶ (KΓ).cycles n,
       β ≫ (KΓ).homologyπ n =
         ((rec).symm ((projectiveHomologyIsoExt (R := ℂ) R ((HQ).obj (op (Ur))) n).hom
@@ -148,7 +148,7 @@ theorem exists_derivedHermitianExtHomEquiv_inverse_cocycle (θ : (MR).cycles n) 
       (restrictCompactFunctor r).map (β ≫ (KΓ).iCycles n) ≫
           (adj).counit.app ((I).cocomplex.X n) =
         restrictedHermitianTranspose γQ hB hQ ((MR).iCycles n θ) := by
-  letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
+  letI : EnoughInjectives (Representations.{u} Q) := enoughInjectives hQ
   let ξ := (projectiveHomologyIsoExt (R := ℂ) R ((HQ).obj (op (Ur))) n).hom
     ((MR).homologyπ n θ)
   let f := (rec).symm ξ

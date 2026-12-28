@@ -12,7 +12,7 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-pairtrivialcoefficients
-    locator: line 56, ClassicalFPP.GKModule.trivialCoefficientTensorInsertion
+    locator: line 57, ClassicalFPP.Representations.trivialCoefficientTensorInsertion
 lean:
   repository: fpp
   modules:
@@ -20,13 +20,13 @@ lean:
   - ClassicalFPP.PairTensor
   - ClassicalFPP.PairTrivialCoefficients
   declarations:
-  - ClassicalFPP.GKModule.shortComplex_exact_iff_range
-  - ClassicalFPP.GKModule.tensorProduct
-  - ClassicalFPP.GKModule.tensorProduct_action_tmul
-  - ClassicalFPP.GKModule.tensorRight
-  - ClassicalFPP.GKModule.instPreservesHomologyTensorRight
-  - ClassicalFPP.GKModule.trivialCoefficientsFunctor
-  - ClassicalFPP.GKModule.trivialCoefficientTensorInsertion
+  - ClassicalFPP.Representations.shortComplex_exact_iff_range
+  - ClassicalFPP.Representations.tensorProduct
+  - ClassicalFPP.Representations.tensorProduct_action_tmul
+  - ClassicalFPP.Representations.tensorRight
+  - ClassicalFPP.Representations.instPreservesHomologyTensorRight
+  - ClassicalFPP.Representations.trivialCoefficientsFunctor
+  - ClassicalFPP.Representations.trivialCoefficientTensorInsertion
 verification:
   statement: accepted
   proof: accepted

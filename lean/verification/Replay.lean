@@ -120,10 +120,17 @@ def main (args : List String) : IO Unit := do
             `Langlands.HarishChandra.HC,
             `Langlands.HarishChandra.comoduleEquivalence,
             `Langlands.HarishChandra.GKModuleCat,
+            `ClassicalFPP.HarishChandraAction,
             `ClassicalFPP.PairModule,
             `ClassicalFPP.GKModule,
+            `ClassicalFPP.PairCoordinates,
+            `ClassicalFPP.ABPTV.standardEquivalence,
+            `ClassicalFPP.Representations,
+            `Langlands.HarishChandra.ofActions,
             `ClassicalFPP.ABPTV.rightInduction,
             `ClassicalFPP.ABPTV.leftInduction,
+            `ClassicalFPP.ABPTV.inCoordinates,
+            `ClassicalFPP.ABPTV.theorem23,
             `ClassicalFPP.theorem23] do
     say s!"REFERENCE\t{n}\t{needed.contains n}\t{names.contains n}"
   if mode == "list" then return

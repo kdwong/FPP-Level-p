@@ -498,5 +498,3 @@ theorem exists_compactGradingRetraction :
   rw [← Q.compactProjector_grading, Module.End.mem_eigenspace_iff.mp hx, map_smul]
 
 end ClassicalFPP.ProperThetaStableParabolic
-
-

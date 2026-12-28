@@ -53,4 +53,3 @@ theorem restrictedDualTranspose_exact
     simp only [restrictedDualTranspose_evaluation, hz, map_zero, LinearMap.zero_apply]
 
 end ClassicalFPP.RationalComodule
-

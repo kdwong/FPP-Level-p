@@ -22,9 +22,9 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
 
 local notation "OT" => Q.compactOppositeTypeCoefficient hC hB T
 local notation "R" => actionCoinvariantRelations
@@ -54,8 +54,7 @@ theorem compactType_nilradicalProjection_differential
   letI : TauCeti.Comodule ℂ B T.V := (OT).coaction
   letI := cQT
   have he := differential_natural Y (Q.compactType_nilradicalProjection hC hB T) v
-  have hd := LinearMap.congr_fun
-    ((GKModule.restrictCompact (Q.compactLiePairRestriction hC) T).differential Y) v
+  have hd := LinearMap.congr_fun ((OT).differential Y) v
   exact he.trans (congrArg (R).mkQ hd.symm)
 
 section HighestLine

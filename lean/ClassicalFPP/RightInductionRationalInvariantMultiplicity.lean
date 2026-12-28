@@ -1,3 +1,4 @@
+import ClassicalFPP.SelectedCompactTypeHom
 import ClassicalFPP.RightInductionInvariantMultiplicity
 import ClassicalFPP.SelectedConstituentInvariantMultiplicity
 import ClassicalFPP.CompactTypePairLift
@@ -5,7 +6,7 @@ import ClassicalFPP.ComoduleHomCongr
 
 noncomputable section
 
-open CategoryTheory TauCeti.Comodule ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open CategoryTheory TauCeti.Comodule ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -17,7 +18,7 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
@@ -39,7 +40,7 @@ theorem exists_ambientMultiplicityEquiv_leviMultiplicity_fixedEnveloping_of_grad
     (hSfin : ∀ j, FiniteDimensional ℂ (S j).toSubmodule)
     (i₀ : ι) (h₀ : (D₀ i₀).toSubmodule = ℂ ∙ (1 : A))
     (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (δ : CompactType A₀) (τ : LeviCompactType B) (ξ : C.Weight)
     (hδ : D.IsHighestWeight δ (ξ + C.noncompactShift))
     (hτ : C.IsLeviHighestWeight τ ξ)
@@ -65,16 +66,12 @@ theorem exists_ambientMultiplicityEquiv_leviMultiplicity_fixedEnveloping_of_grad
   letI := I.coaction
   letI := τ.action
   letI := Z.coaction
-  letI : TauCeti.Comodule ℂ A (ULift.{u} (Fin δ.dim → ℂ)) := transport δ.action e
-  let G := linearEquivComoduleHomCongr e (LinearEquiv.refl ℂ I.V)
-    (transportHom δ.action e).map_coact (by simp)
-  let H := fullCompactHomEquiv (P.compactLiePair_full C.ambientPoints) T ((R).obj I)
-  let L := G.symm.trans H.symm
+  let L := (C.compactLiftHomEquiv δ I).symm
   refine ⟨L.trans F, ?_⟩
   intro a f
   have hL : L (fixedEnveloping_compactHomEnd δ.action P.preservesBracket C.ambientPoints I a f) =
       L f ≫ (ProperThetaStableParabolic.ambientFixedEnvelopingEnd C.ambientPoints a).app I := by
-    apply GKModule.hom_ext
+    apply Representations.hom_ext
     apply LinearMap.ext
     intro t
     rfl
@@ -96,7 +93,7 @@ theorem exists_ambientMultiplicityEquiv_leviMultiplicity_fixedEnveloping
     (hSfin : ∀ j, FiniteDimensional ℂ (S j).toSubmodule)
     (i₀ : ι) (h₀ : (D₀ i₀).toSubmodule = ℂ ∙ (1 : A))
     (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (param : Module.Dual ℂ Q.C.h) (hχ : Q.HasLeviInfinitesimalCharacter Z param)
     (δ : CompactType A₀) (τ : LeviCompactType B) (ξ : C.Weight)
     (hδ : D.IsHighestWeight δ (ξ + C.noncompactShift))

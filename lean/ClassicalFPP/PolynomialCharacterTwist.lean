@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Lie.UniversalEnveloping
 import Mathlib.Algebra.Polynomial.AlgebraMap

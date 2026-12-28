@@ -84,16 +84,17 @@ def result_entry(row, by_key, cache, signature, cited_by=()):
         notes.append(f'<p class="math-text"><strong>Scope.</strong> {rich(row["check"], cache)}</p>')
     if key == "2.3":
         if row["checked"]:
-            notes.append('<p>The proper-parabolic proof is '
-                         '<a href="lean/AlgebraicFPP.lean"><code>ClassicalFPP.theorem23_harishChandra</code></a>. '
-                         'The common normalization and isometric embeddings are given in '
-                         '<a href="lean/AlgebraicFPP.lean"><code>ClassicalFPP.theorem23_signature</code></a>. '
+            notes.append('<p>The left derived statement is '
+                         '<a href="lean/AlgebraicFPP.lean"><code>ClassicalFPP.theorem23_left_multiplicities</code></a>. '
+                         'The two inequalities of equation (1) on compact multiplicity spaces are stated in '
+                         '<a href="lean/AlgebraicFPP.lean"><code>ClassicalFPP.theorem23_multiplicity_signature</code></a>. '
+                         'One normalization of the inducing form applies to all the indicated shifts. '
                          'For the full parabolic, '
-                         '<a href="lean/SharedGK/FullSignatures.lean"><code>ClassicalFPP.theorem23_identity</code></a> '
-                         'identifies the isotypic subspaces and preserves the two signature indices.</p>')
+                         '<a href="lean/SharedGK/MultiplicitySpaces.lean"><code>ClassicalFPP.theorem23_identity_multiplicities</code></a> '
+                         'identifies the two multiplicity forms and their positive and negative indices.</p>')
         notes.append('<p><strong>References.</strong> Salamanca-Riba and Vogan, Propositions 2.8, 2.12 '
                      'and Theorem 2.13, Knapp and Vogan, Corollary 11.228, and Wong, Theorems 2.1 and 2.7. '
-                     '<a href="paper/FPP_Classical_Revised.tex#L180">References in the paper</a></p>')
+                     '<a href="paper/FPP_Classical_Revised.tex#L180">References in the earlier edition</a></p>')
     if key == "2.4":
         notes.append('<p><strong>Reference.</strong> Davis and Mason-Brown, '
                      '<em>The FPP conjecture for real reductive groups</em>, Lemma 2.4. '

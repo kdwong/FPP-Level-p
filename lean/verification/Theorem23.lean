@@ -1,6 +1,60 @@
 import AlgebraicFPP
 import SharedGK.RealPoints
+import SharedGK.GoodRange
 import ClassicalFPP.HarishChandraAutomorphism
+import ClassicalFPP.BernsteinCompactDerived
+import ClassicalFPP.BernsteinCompactEvaluation
+import ClassicalFPP.CommutingTensorDecomposition
+import ClassicalFPP.CompactHardDualityTerm
+import ClassicalFPP.CompactLeviNormalizedContraction
+import ClassicalFPP.DerivedHermitianCompactTypeEvaluation
+import ClassicalFPP.DerivedHermitianTransposeEvaluation
+import ClassicalFPP.HermitianExtScalars
+import ClassicalFPP.MainStatement
+import ClassicalFPP.OppositeInducedRelativeVanishing
+import ClassicalFPP.ParabolicDeterminantCancellation
+import ClassicalFPP.ProductMultiplicityCoaction
+import ClassicalFPP.ProductMultiplicityPair
+import ClassicalFPP.RightCohomologicalAdjoint
+import ClassicalFPP.SimpleTensorEvaluation
+import ClassicalFPP.SelectedRelativeIrreducible
+import AlgebraicFPP.HCLowestCompactTensorExactness
+import AlgebraicFPP.HCPrescribedBottomLayerHermiticity
+import AlgebraicFPP.HCPrescribedLeviAdmissibilityAndUniqueness
+import AlgebraicFPP.HCPrescribedLeviCohomologyMultiplicity
+import AlgebraicFPP.HCRightCohomologicalFiniteCoefficients
+import AlgebraicFPP.HCSelectedComparisonHermitianForm
+import AlgebraicFPP.HCSelectedConstituentInvariantMultiplicity
+import AlgebraicFPP.HCSelectedProjectedLowestType
+import AlgebraicFPP.HCSectionThree
+import SharedGK.MultiplicityIsotypic
+
+/- The abelian category and the two compatibility predicates of a pair
+in a specified coordinate ring agree by definition with those of ABPTV. -/
+section
+open ClassicalFPP Langlands.RealCoveringGroups Langlands.HarishChandra
+attribute [local instance 100] LieRing.ofAssociativeRing
+universe u
+variable {A g : Type*} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
+  (P : GKCoordinates A g) [R : P.Presentation]
+
+example : Representations.{u} P = GK.{u} R.pair := rfl
+
+example (Z : HC.{u} R.pair) :
+    ClassicalFPP.ABPTV.inCoordinates (P := P) R Z = Z.obj := rfl
+
+example (X : Representations.{u} P) :
+    X.IsHarishChandra = IsHarishChandraModule R.pair X.compactAction X.lieAction := rfl
+
+variable (V : ModuleCat.{u} ℂ) (σ : g →ₗ⁅ℂ⁆ Module.End ℂ V) (c : TauCeti.Comodule ℂ A V)
+
+example : P.Compatible c σ = IsGKModule R.pair (R.action c) σ := rfl
+
+example : P.HarishChandra c σ = IsHarishChandraModule R.pair (R.action c) σ := rfl
+
+example (h : P.Compatible c σ) :
+    Representations.ofCoefficients (P := P) V σ c h = ofActions h := rfl
+end
 
 #print axioms ClassicalFPP.theorem23
 #print axioms ClassicalFPP.theorem23_algebraic
@@ -9,6 +63,10 @@ import ClassicalFPP.HarishChandraAutomorphism
 #print axioms ClassicalFPP.theorem23_harishChandra
 #print axioms ClassicalFPP.theorem23_harishChandra_full
 #print axioms ClassicalFPP.theorem23_signature
+#print axioms ClassicalFPP.theorem23_left
+#print axioms ClassicalFPP.theorem23_left_signature
+#print axioms ClassicalFPP.theorem23_left_multiplicities
+#print axioms ClassicalFPP.theorem23_multiplicity_signature
 #print axioms ClassicalFPP.ABPTV.rightInductionIdentity
 #print axioms ClassicalFPP.ABPTV.leftInductionIdentity
 #print axioms ClassicalFPP.ABPTV.induced_joint_subquotient_iff
@@ -33,6 +91,7 @@ import ClassicalFPP.HarishChandraAutomorphism
 #print axioms ClassicalFPP.inertia_real_smul_of_pos
 #print axioms ClassicalFPP.BottomLayerFormEmbedding.scalar_pos
 #print axioms Langlands.HarishChandra.comoduleEquivalence
+#print axioms Langlands.HarishChandra.instAbelianGK
 #print axioms Langlands.HarishChandra.GK.coaction
 #print axioms Langlands.HarishChandra.GK.coaction_action
 #print axioms Langlands.HarishChandra.GK.coaction_equations
@@ -72,6 +131,52 @@ import ClassicalFPP.HarishChandraAutomorphism
 #print axioms Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.rightInduction_succ
 #print axioms Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.leftInduction_succ
 #print axioms ClassicalFPP.theorem23_identity
+#print axioms ClassicalFPP.theorem23_identity_multiplicities
+#print axioms ClassicalFPP.ABPTV.leftCompactInclusion
+#print axioms ClassicalFPP.ABPTV.leftBottomLayerMap
+#print axioms ClassicalFPP.ABPTV.leftImageInQuotient
+#print axioms ClassicalFPP.ABPTV.leftImageInQuotient_eq
+#print axioms ClassicalFPP.ABPTV.prescribed_pullback
+#print axioms ClassicalFPP.ABPTV.comparesBottomLayers
+#print axioms ClassicalFPP.ABPTV.exists_left_image
+#print axioms ClassicalFPP.ABPTV.CorrespondsLeft
+#print axioms ClassicalFPP.ABPTV.SelectedLeft
+#print axioms ClassicalFPP.ABPTV.selectedLeft_of_selected
+#print axioms ClassicalFPP.ABPTV.IsMultiplicityForm
+#print axioms ClassicalFPP.ABPTV.copiesIn
+#print axioms ClassicalFPP.ABPTV.MultiplicityTransfer
+#print axioms ClassicalFPP.ABPTV.MultiplicityTransfer.indices
+#print axioms ClassicalFPP.ABPTV.MultiplicityTransfer.inequalities
+#print axioms ClassicalFPP.ABPTV.IsMultiplicityForm.isotypic_inertia
+#print axioms ClassicalFPP.ABPTV.IsMultiplicityForm.negative_in_isotypic_iff
+#print axioms ClassicalFPP.ABPTV.IsMultiplicityForm.negative_in_layer
+#print axioms ClassicalFPP.ABPTV.IsMultiplicityForm.negative_in_isotypic
+#print axioms ClassicalFPP.ABPTV.compact_signature_dimension
+#print axioms ClassicalFPP.ABPTV.IsMultiplicityForm.nondegenerate_of_compact
+#print axioms ClassicalFPP.ABPTV.IsMultiplicityForm.exists_pos_smul
+#print axioms ClassicalFPP.ABPTV.IsMultiplicityForm.inertia_eq
+#print axioms ClassicalFPP.ABPTV.invariant_reference_of_nonzero
+#print axioms ClassicalFPP.ABPTV.exists_multiplicityForm
+#print axioms ClassicalFPP.ABPTV.multiplicityTransfer_of_lift
+#print axioms ClassicalFPP.ABPTV.simultaneous_twist_evaluation
+#print axioms ClassicalFPP.ABPTV.MultiplicityInequalities
+#print axioms ClassicalFPP.ABPTV.exists_copy_equiv
+#print axioms ClassicalFPP.ABPTV.finite_compact_copies
+#print axioms ClassicalFPP.ABPTV.compactCopiesIso_inertia
+#print axioms ClassicalFPP.ABPTV.FullMultiplicityLayer
+#print axioms ClassicalFPP.ABPTV.MultiplicitySignatureInclusion
+#print axioms ClassicalFPP.ABPTV.inequalities_of_rational_pairing
+#print axioms ClassicalFPP.ABPTV.multiplicities_of_datum
+#print axioms ClassicalFPP.ABPTV.unique_of_left_correspondence
+#print axioms ClassicalFPP.ABPTV.SelectedLeftWithMultiplicities
+#print axioms ClassicalFPP.ABPTV.selectedLeftWithMultiplicities
+#print axioms ClassicalFPP.ABPTV.CorrespondingLeviDatum.multiplicity_le_of_selected
+#print axioms ClassicalFPP.ABPTV.CorrespondingLeviDatum.exists_multiplicity_pairing
+#print axioms ClassicalFPP.ABPTV.CorrespondingLeviDatum.normalize_multiplicity_pairing
+#print axioms ClassicalFPP.inertia_add_eq_finrank
+#print axioms ClassicalFPP.BottomLayerCartan.exists_leviMultiplicity_evaluation
+#print axioms ClassicalFPP.ProperThetaStableParabolic.exists_bottomLayer_intertwiner_map
+#print axioms ClassicalFPP.ProperThetaStableParabolic.selectedMultiplicityComparison_of_tensorLift
 #print axioms Langlands.RealCoveringGroups.HarishChandraPair.Stable.induction_preservesMonomorphisms
 #print axioms Langlands.RealCoveringGroups.HarishChandraPair.Stable.restriction_preservesInjectives
 #print axioms Langlands.RealCoveringGroups.HarishChandraPair.Stable.intersectionInductionMap
@@ -96,6 +201,83 @@ import ClassicalFPP.HarishChandraAutomorphism
 #print axioms ClassicalFPP.ABPTV.compactComparison_evaluation
 #print axioms ClassicalFPP.ABPTV.compactEvaluation_derived_square
 #print axioms ClassicalFPP.ABPTV.bottomLayer_evaluation
+#print axioms ClassicalFPP.ProperThetaStableParabolic.equal_values_of_inducing_generators
+#print axioms ClassicalFPP.ProperThetaStableParabolic.ordinary_comparison_on_generators
+#print axioms ClassicalFPP.ProperThetaStableParabolic.compact_square_of_mate_evaluations
+#print axioms ClassicalFPP.ProperThetaStableParabolic.comparison_of_compatible_generators
+#print axioms ClassicalFPP.ProperThetaStableParabolic.comparison_of_compatible_restrictions
+#print axioms ClassicalFPP.ProperThetaStableParabolic.hermitianInductionComparison_compactLie_evaluation
+#print axioms ClassicalFPP.ProperThetaStableParabolic.hermitianInductionComparison_compactLie
+#print axioms ClassicalFPP.ProperThetaStableParabolic.hermitianInductionComparison_compactLie_complex
+#print axioms ClassicalFPP.ProperThetaStableParabolic.hermitianInductionComparison_compactLie_homology
+#print axioms ClassicalFPP.Representations.homology_of_restricted_dual_square
+#print axioms ClassicalFPP.PairHecke.derivedHermitianComparison_of_restriction
+#print axioms ClassicalFPP.ProperThetaStableParabolic.derivedHermitianInductionComparison_compactLie
+#print axioms ClassicalFPP.HomologyComparison.induced_pairing_of_comparisons
+#print axioms ClassicalFPP.HomologyComparison.induced_pairing_pullback_comp
+#print axioms ClassicalFPP.ProperThetaStableParabolic.derivedHermitianInductionFormMap_compactLie
+#print axioms ClassicalFPP.ProperThetaStableParabolic.derivedHermitianInductionFormMap_bottomLayer
+#print axioms ClassicalFPP.ProperThetaStableParabolic.derivedHermitianInductionPairing_bottomLayer
+#print axioms ClassicalFPP.ProperThetaStableParabolic.derivedHermitianInductionPairing_positive_on_bottomLayerImage
+#print axioms ClassicalFPP.ProperThetaStableParabolic.exists_leftBottomLayer_pairing_of_compactComparison
+#print axioms ClassicalFPP.ProperThetaStableParabolic.exists_leftBottomLayer_pairing
+#print axioms ClassicalFPP.HomologyComparison.dualComparisonOnComplex
+#print axioms ClassicalFPP.HomologyComparison.dualRestrictionOnComplex
+#print axioms ClassicalFPP.HomologyComparison.restrict_homology_comp
+#print axioms ClassicalFPP.HomologyComparison.derivedComparison_of_homology
+#print axioms ClassicalFPP.ProperThetaStableParabolic.compactComparison_leftBottomLayer_identities
+#print axioms ClassicalFPP.ProperThetaStableParabolic.exists_comparisonImage_pairing_on_leviTensor
+#print axioms ClassicalFPP.ProperThetaStableParabolic.exists_bottomLayerComparison_radicalQuotient
+#print axioms ClassicalFPP.ProperThetaStableParabolic.exists_selectedQuotient_leviTensorLift_of_range_le
+#print axioms ClassicalFPP.Representations.DualRestrictionOnHomology
+#print axioms ClassicalFPP.Representations.dualRestrictionOnHomology_of_complex
+#print axioms ClassicalFPP.HomologyComparison.derivedSquare_of_resolutions
+#print axioms ClassicalFPP.PairHecke.derivedHermitianComparison_homology_formula
+#print axioms ClassicalFPP.Representations.DualRestrictionOnHomology.project
+#print axioms ClassicalFPP.Representations.dualRestrictionOnHomology_of_components
+#print axioms ClassicalFPP.Representations.restrictedHermitianFunctorEvaluation_pullback
+#print axioms ClassicalFPP.Representations.positive_on_image_of_pairing_pullback
+#print axioms ClassicalFPP.PairHecke.derivedHermitianComparison_of_components
+#print axioms ClassicalFPP.postcompose_bijective_of_detected_lifts
+#print axioms ClassicalFPP.ProperThetaStableParabolic.compactBottomLayer_mappedLeviTensor_range_le
+#print axioms ClassicalFPP.Representations.range_homTensorEvaluation_le_iff_surjective
+#print axioms ClassicalFPP.ProperThetaStableParabolic.exists_selectedQuotient_calibrated_lift_of_range_le_hc
+#print axioms ClassicalFPP.ProperThetaStableParabolic.exists_simultaneous_selectedQuotient_calibrated_lifts_of_generating_types_hc
+#print axioms ClassicalFPP.ProperThetaStableParabolic.exists_simultaneous_selectedQuotient_calibrated_lifts_hc
+#print axioms ClassicalFPP.ABPTV.firstLevel
+#print axioms ClassicalFPP.ABPTV.InvariantHermitianForm.PositiveOnFirstNoncompactLevel
+#print axioms ClassicalFPP.ABPTV.HermitianCriterionStatement
+#print axioms ClassicalFPP.BottomLayerCartan.compactNilradicalTensorMultiplicityExact_of_lowest_hc
+#print axioms ClassicalFPP.BottomLayerCartan.isHermitian_of_prescribedLeviForm_hc
+#print axioms ClassicalFPP.BottomLayerCartan.isHermitian_of_prescribedLeviForm_of_real_weight_hc
+#print axioms ClassicalFPP.BottomLayerCartan.inducing_unique_of_nilradical_subquotients_hc
+#print axioms ClassicalFPP.BottomLayerCartan.prescribedLeviCohomologyMultiplicity_eq_one_hc
+#print axioms ClassicalFPP.BottomLayerCartan.prescribedLeviCohomologyMultiplicity_finite_and_le_hc
+#print axioms ClassicalFPP.BottomLayerCartan.prescribedLeviCohomologyMultiplicity_finite_and_le_of_costBound_hc
+#print axioms ClassicalFPP.BottomLayerCartan.prescribedLeviCohomology_not_occurs_of_costBound_hc
+#print axioms ClassicalFPP.ProperThetaStableParabolic.exists_finite_coefficient_of_selected_hc
+#print axioms ClassicalFPP.BottomLayerCartan.exists_hermitianBottomLayerModule_with_selectedSubquotient_hc
+#print axioms ClassicalFPP.BottomLayerCartan.exists_selectedSource_inside_derivedComparisonImage_hc
+#print axioms ClassicalFPP.BottomLayerCartan.selectedIsPairSubquotient_derivedOrdinaryComparison_hc
+#print axioms ClassicalFPP.ABPTV.BottomLayerSubquotient.nonempty_of_invariantMultiplicityMap_hc
+#print axioms ClassicalFPP.BottomLayerCartan.exists_selectedShiftedOccurrence_of_central_shiftedWeight_hc
+#print axioms ClassicalFPP.BottomLayerCartan.selected_lowest_inverse_of_central_projectedNorm_bound_hc
+#print axioms ClassicalFPP.BottomLayerCartan.selected_projectedParameter_eq_of_reverse_norm_bound_hc
+#print axioms ClassicalFPP.ABPTV.SelectedCohomologicalDatum.good_range_realization
+#print axioms ClassicalFPP.ABPTV.SelectedCohomologicalDatum.separated_classical_realization
+#print axioms ClassicalFPP.ABPTV.SelectedCohomologicalDatum.separated_typeA_realization
+#print axioms ClassicalFPP.ABPTV.SelectedCohomologicalDatum.terminal_typeB_realization
+#print axioms ClassicalFPP.ABPTV.SelectedCohomologicalDatum.terminal_typeD_realization
 #print axioms ClassicalFPP.isHarishChandraModule_comp_automorphism
 #print axioms Langlands.HarishChandra.GK.isSubquotient_iff
 #print axioms Langlands.HarishChandra.HC.simple_iff
+#print axioms ClassicalFPP.ABPTV.restrict_extendLevi
+#print axioms ClassicalFPP.BottomLayerCartan.projectedPairPresentation
+#print axioms ClassicalFPP.Representations.simple_iff
+#print axioms ClassicalFPP.Representations.action_coaction
+#print axioms ClassicalFPP.ABPTV.goodRange_of_simple_subquotient
+#print axioms ClassicalFPP.ABPTV.theorem23
+#print axioms ClassicalFPP.ABPTV.inCoordinates_hc
+#print axioms ClassicalFPP.ABPTV.inCoordinates_simple
+#print axioms ClassicalFPP.ABPTV.inCoordinates_compact
+#print axioms ClassicalFPP.ABPTV.isHermitian_iff_hermitianOn

@@ -17,14 +17,15 @@ source:
 lean:
   repository: fpp
   modules:
-  - ClassicalFPP.ExternalBottomLayer
+  - ClassicalFPP.CompactBottomCartan
+  - AlgebraicFPP.HCBottomLayer
   declarations:
   - ClassicalFPP.BottomLayerCartan.IsLambdaA
-  - ClassicalFPP.BottomLayerSubquotient.bottomLayerImage
-  - ClassicalFPP.CorrespondingLeviDatum
-  - ClassicalFPP.CorrespondingLeviDatum.HasBottomLayerSignatures
-  - ClassicalFPP.FullParabolicBottomLayerStatement
-  - ClassicalFPP.Theorem23Statement
+  - ClassicalFPP.ABPTV.BottomLayerSubquotient.bottomLayerImage
+  - ClassicalFPP.ABPTV.CorrespondingLeviDatum
+  - ClassicalFPP.ABPTV.CorrespondingLeviDatum.HasBottomLayerSignatures
+  - ClassicalFPP.ABPTV.FullParabolicBottomLayerStatement
+  - ClassicalFPP.ABPTV.Theorem23Statement
 verification:
   definition: accepted
   proof: not_applicable

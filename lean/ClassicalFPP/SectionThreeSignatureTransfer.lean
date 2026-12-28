@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.Form
 import ClassicalFPP.SectionThreeStandardUnitary
 import ClassicalFPP.SectionThreeDeformation
 import ClassicalFPP.CompactTypeExistence
@@ -31,17 +32,17 @@ theorem UnitaryBlockDatum.exists_positive_spectral_coordinate {p q : ℕ}
       omega
     exact ⟨b.content, ⟨k, Or.inr ⟨hne, rfl⟩⟩, hcontents k⟩
 
-variable {A₀ g A₁ g₁ V : Type u}
+variable {A₀ g A₁ g₁ : Type u}
   [CommRing A₀] [HopfAlgebra ℝ A₀] [LieRing g] [LieAlgebra ℂ g]
   [CommRing A₁] [HopfAlgebra ℝ A₁] [LieRing g₁] [LieAlgebra ℝ g₁]
   [FiniteDimensional ℝ g₁] [IsSemisimple ℝ g₁]
-  [AddCommGroup V] [Module ℂ V]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {P₁ : CartanPair A₁ g₁}
+  
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {P₁ : CartanPair A₁ g₁} [ρX : P₁.pairCoordinates.Presentation]
   {p q : ℕ} (F : UnitarySignatureContext P p q)
   (d : UnitaryBlockDatum p q)
   (H : (F.representation d).InvariantHermitianForm F.conjugation)
   (ε : UnitaryDirection) (i : Fin p) (j : Fin q)
-  (X : HarishChandraAction P₁ V) (D : CompactWeightData P₁) (HX : X.InvariantHermitianForm)
+  (X : Langlands.HarishChandra.HC.{u} ρX.pair) (D : CompactWeightData P₁) (HX : ABPTV.InvariantHermitianForm (P := P₁) ρX X)
 
 /-- A bottom-layer comparison on the lowest type and one prescribed
 directional type. The two ambient types belong to the actual first
@@ -50,15 +51,15 @@ This is the transfer hypothesis of Lemma 3.3; Theorem 2.3 is not proved here. -/
 structure DirectionalBottomLayerComparison where
   lowestType : CompactType A₁
   witnessType : CompactType A₁
-  lowest : D.IsLowest X.compactAction lowestType
+  lowest : D.IsLowest (ABPTV.inCoordinates (P := P₁.pairCoordinates) ρX X).coaction lowestType
   neighbor : D.IsNeighbor lowestType witnessType
-  map : (F.representation d).V →ₗ[ℂ] V
+  map : (F.representation d).V →ₗ[ℂ] X.obj.V
   scale : ℝ
   scale_ne : scale ≠ 0
   lowestImage : ∀ hμ v, v ∈ F.weightSpace d d.lowestWeight hμ →
-    map v ∈ lowestType.isotypic X.compactAction
+    map v ∈ lowestType.isotypic (ABPTV.inCoordinates (P := P₁.pairCoordinates) ρX X).coaction
   witnessImage : ∀ hτ v, v ∈ F.weightSpace d (d.lowestWeight.shift ε i j) hτ →
-    map v ∈ witnessType.isotypic X.compactAction
+    map v ∈ witnessType.isotypic (ABPTV.inCoordinates (P := P₁.pairCoordinates) ρX X).coaction
   lowestForm : ∀ hμ v, v ∈ F.weightSpace d d.lowestWeight hμ →
     (HX.toForm (map v) (map v)).re = scale * (H.toForm v v).re
   witnessForm : ∀ hτ v, v ∈ F.weightSpace d (d.lowestWeight.shift ε i j) hτ →

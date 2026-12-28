@@ -18,7 +18,7 @@ universe u
 variable {A₀ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  (P : CartanPair A₀ g₀) (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
+  (P : CartanPair A₀ g₀) [P.pairCoordinates.Presentation] (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
 
 local notation "A" => ℂ ⊗[ℝ] A₀
 private abbrev compactTypeLiftEquiv (δ : CompactType A₀) :
@@ -27,18 +27,19 @@ private abbrev compactTypeLiftEquiv (δ : CompactType A₀) :
 local notation "E" => compactTypeLiftEquiv
 
 /-- The original compact type in the universe of the ambient algebraic pair. -/
-abbrev compactTypePairLift (δ : CompactType A₀) : GKModule.{u} (P.compactLiePair hA) :=
+abbrev compactTypePairLift (δ : CompactType A₀) : Representations.{u} (P.compactLiePair hA) :=
   P.compactRationalModule hA (transport δ.action (E δ))
 
 theorem compactTypePairLift_irreducible (δ : CompactType A₀) :
     (P.compactTypePairLift hA δ).IsIrreducible := by
   let _ := δ.action
   let _ : TauCeti.Comodule ℂ A (ULift.{u} (Fin δ.dim → ℂ)) := transport δ.action (E δ)
-  let _ : TauCeti.Comodule ℂ A (P.compactTypePairLift hA δ).V :=
-    (P.compactTypePairLift hA δ).coaction
+  unfold Representations.IsIrreducible compactTypePairLift
+  rw [compactRationalModule_coaction]
   let _ : Nontrivial (Fin δ.dim → ℂ) := δ.simple.1
   let f := transportHom δ.action (E δ)
   refine ⟨(E δ).toEquiv.nontrivial, fun S _ ↦ ?_⟩
+  letI : TauCeti.Comodule ℂ A (P.compactTypePairLift hA δ).V := transport δ.action (E δ)
   rcases δ.simple.2 (S.map f) with h | h
   · left
     refine bot_unique ?_

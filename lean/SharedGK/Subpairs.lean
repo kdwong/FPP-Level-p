@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.Lie
 
 /-! Restriction of an algebraic pair and of its coordinates. -/

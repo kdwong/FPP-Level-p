@@ -216,7 +216,7 @@ theorem finiteAdjoint_stabilizes_iff_commute
         have hxy : e ⁅(e).symm x, (e).symm y⁆ = ⁅e ((e).symm x), e ((e).symm y)⁆ := by
           simp only [← hcoord, LieHom.map_lie]
         rw [(e).apply_symm_apply, hxy, (e).apply_symm_apply, (e).apply_symm_apply] }
-  let K : PairCoordinates B 𝔤 :=
+  let K : GKCoordinates B 𝔤 :=
     { inclusion := P.inclusion.comp k
       adjoint := d }
   have hinc (x : L B) : K.inclusion x = P.inclusion ((e).symm x) := rfl

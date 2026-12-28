@@ -20,7 +20,7 @@ local notation "N" => P.k.comap Q.u.incl
 local notation "M" => Q.u.comap P.k.incl
 local notation "cN" => Q.compactRadicalComodule hC hB
 local notation "cM" => Q.compactPositiveRadicalCoaction hC hB
-local notation "cK" => GKCoordinates.adjoint (PairCoordinates.toGKCoordinates (Q.compactLieAtLeviGroup hC))
+local notation "cK" => GKCoordinates.adjoint (Q.compactLieAtLeviGroup hC)
 
 /-- The compact nilradical inside the nilradical and its realization inside
 the compact Lie algebra have the same bracket. -/

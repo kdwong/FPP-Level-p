@@ -88,9 +88,9 @@ end EnvelopingGeneration
 section RationalExtension
 
 variable {A p : Type u} [CommRing A] [Bialgebra ℂ A] [LieRing p] [LieAlgebra ℂ p]
-  {P : PairCoordinates A p} (X Y : GKModule.{u} P)
+  {P : GKCoordinates A p} [P.Presentation] (X Y : Representations.{u} P)
 
-private theorem action_coaction (Z : GKModule.{u} P) (x : p) (v : Z.V) :
+private theorem action_coaction (Z : Representations.{u} P) (x : p) (v : Z.V) :
     Z.coact (Z.action x v) = (TensorProduct.lift Z.action.toLinearMap).rTensor A
       (tensorCombine (P.adjoint.coact x ⊗ₜ[ℂ] Z.coact v)) := by
   let _ := P.adjoint

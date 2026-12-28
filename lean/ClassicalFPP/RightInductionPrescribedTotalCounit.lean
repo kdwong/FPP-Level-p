@@ -18,7 +18,7 @@ set_option quotPrecheck false
 set_option linter.unusedSectionVars false
 
 open CategoryTheory CategoryTheory.Limits WithConv CochainComplex.HomComplex LieAlgebra Langlands.RealCoveringGroups TauCeti.Comodule
-open ClassicalFPP.GKModule ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.LieCochain
 open scoped TensorProduct
 
 attribute [local instance 100] LieRing.ofAssociativeRing
@@ -30,8 +30,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P} (C : BottomLayerCartan D Q)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "hC" => C.ambientPoints
 local notation "hB" => C.leviPoints
@@ -43,11 +43,7 @@ local notation "hP" => Q.compactLieAtLeviGroup_preservesBracket hC
 local notation "hinc" => Q.compactLeviTangentPair_inclusion hC hB
 local notation "hi" => Q.compactLeviTangentPair_adjoint hC hB
 local notation "hder" => Q.compactLieAtLeviGroup_adjoint_differential hC
-local notation "S" => Q.degree
 local notation "N" => P.k.comap Q.u.incl
-local notation "r" => Q.compactRadicalCompactIncl
-local notation "bN" => (LieAlgebra.ad ℂ N).toLinearMap
-local notation "bK" => (LieAlgebra.ad ℂ P.k).toLinearMap
 local notation "ResK" => restrictLieFunctor P.k.incl
   (P.compactLiePair_inclusion hC) (P.compactLiePair_adjoint hC)
 local notation "ResM" => restrictLieFunctor P.k.incl
@@ -56,7 +52,7 @@ local notation "Coind" => Q.lieCoinductionFunctor
 local notation:max "X" W:arg => (Coind).obj W
 local notation:max "Y" W:arg => (ResM).obj (X W)
 set_option hygiene false in
-local notation "PMod" => GKModule.{u} Q.parabolicPair
+local notation "PMod" => Representations.{u} Q.parabolicPair
 local notation:max "T₀" T:arg => restrictCompact (Q.compactLiePairRestriction hC) T
 local notation:max "G" T:arg => tensorRight (finiteDualModule hB (T₀ T)) hB
 local notation:max "GW" T:arg W:arg => (G T).obj (Y W)
@@ -69,9 +65,9 @@ local notation:max "ε" W:arg => RationalCoinduction.evaluation.{u, u, u} Q.q W 
 local notation "radicalIncl" => LieSubalgebra.inclusion Q.radical_le_parabolic
 local notation:max "ρ" W:arg => ((W).action.comp ((radicalIncl).comp (N).incl)).toLinearMap
 
-attribute [local instance] ClassicalFPP.GKModule.finiteDimensional_restrictCompact
+attribute [local instance] ClassicalFPP.Representations.finiteDimensional_restrictCompact
 
-variable (T : GKModule.{u} (P.compactLiePair C.ambientPoints)) [FiniteDimensional ℂ T.V]
+variable (T : Representations.{u} (P.compactLiePair C.ambientPoints)) [FiniteDimensional ℂ T.V]
 
 local notation "hQ" => Q.compactLeviTangentPair_full hC hB
 local notation "hred" => C.levi_isLinearlyReductive
@@ -84,15 +80,14 @@ local notation:max "Pᵥ" W:arg n:arg => Q.parabolicNilradicalEval hB W (n + R)
 
 open scoped BigOperators
 
-attribute [local instance] GKModule.hasTotal_natCochain
+attribute [local instance] Representations.hasTotal_natCochain
 
 variable (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l)
-  (h₁ : l (1 : B) = 1) (Z : GKModule.{u} Q.leviPair)
+  (h₁ : l (1 : B) = 1) (Z : Representations.{u} Q.leviPair)
   (I : CategoryTheory.InjectiveResolution (Q.normalizedParabolic Z))
 
 local notation "Ic" => Q.parabolicResolvingCompactResolution hC hB l hl h₁ Z I
 local notation "s" => ComplexShape.up ℕ
-local notation "K₂" => ((Q.parabolicNilradicalComplexFunctor hB).mapHomologicalComplex (s)).obj I.cocomplex
 local notation:max "W" p:arg => I.cocomplex.X p
 local notation:max "Ndiag" n:arg => NatCochainDiagonal n
 local notation:max "HomC" n:arg => CochainComplex.HomComplex.Cochain (J).cochainComplex (Ic).cochainComplex n
@@ -117,7 +112,7 @@ local notation:max "rel" E:arg n:arg => zuckermanCompactHomIsoRelativeCohomology
   (hP) (hi) hB (hinc) (hder) (hQ) (hred) (rK) (hP') (hfull) (hAred) T (V) E n
 
 private theorem closedSummandInTotalDegree
-    (D₀ : HomologicalComplex₂ (GKModule.{u} Q.leviPair) (s) (s))
+    (D₀ : HomologicalComplex₂ (Representations.{u} Q.leviPair) (s) (s))
     (p q m : ℕ) (h : p + q = m) (x : ((D₀.X p).X q).V)
     (hp : linearMap ((D₀.d p (p + 1)).f q) x = 0)
     (hq : linearMap ((D₀.X p).d q (q + 1)) x = 0) :
@@ -125,11 +120,10 @@ private theorem closedSummandInTotalDegree
       linearMap ((D₀.total (s)).iCycles m) z =
         linearMap (D₀.ιTotal (s) p q m h) x := by
   subst m
-  exact GKModule.exists_total_cycle_of_closed_summand D₀ p q x hp hq
-
+  exact Representations.exists_total_cycle_of_closed_summand D₀ p q x hp hq
 
 private theorem totalClassMapOfSummand
-    {D₀ D₁ : HomologicalComplex₂ (GKModule.{u} Q.leviPair) (s) (s)}
+    {D₀ D₁ : HomologicalComplex₂ (Representations.{u} Q.leviPair) (s) (s)}
     (f : D₀ ⟶ D₁) (p q m : ℕ) (h : p + q = m)
     {v : ((D₀.X p).X q).V} {w : ((D₁.X p).X q).V}
     {x : ((D₀.total (s)).cycles m).V} {y : ((D₁.total (s)).cycles m).V}
@@ -153,7 +147,7 @@ private theorem totalClassMapOfSummand
   exact hn.trans (congrArg (linearMap ((D₁.total (s)).homologyπ m)) hc)
 
 private theorem nonzeroOfClassLift
-    {E₀ E₁ E₂ : CochainComplex (GKModule.{u} Q.leviPair) ℕ}
+    {E₀ E₁ E₂ : CochainComplex (Representations.{u} Q.leviPair) ℕ}
     (a : E₀ ⟶ E₁) (e : E₁ ⟶ E₂) (m : ℕ)
     {x : (E₀.homology m).V} {y : (E₁.homology m).V}
     (h : linearMap (HomologicalComplex.homologyMap a m) x = y)
@@ -165,20 +159,39 @@ private theorem nonzeroOfClassLift
     (LinearMap.congr_fun (congrArg linearMap hc) x))
 
 private abbrev detectedCycle
-    {E₀ E₁ : CochainComplex (GKModule.{u} Q.leviPair) ℕ}
+    {E₀ E₁ : CochainComplex (Representations.{u} Q.leviPair) ℕ}
     (e : E₀ ⟶ E₁) (m : ℕ) (x : (E₀.cycles m).V) : Prop :=
   linearMap (HomologicalComplex.homologyMap e m) (linearMap (E₀.homologyπ m) x) ≠ 0
 
 private abbrev detectedSummand
-    {D₀ D₁ : HomologicalComplex₂ (GKModule.{u} Q.leviPair) (s) (s)}
+    {D₀ D₁ : HomologicalComplex₂ (Representations.{u} Q.leviPair) (s) (s)}
     (f : D₀ ⟶ D₁) (p q m : ℕ) (h : p + q = m) (v : ((D₀.X p).X q).V) : Prop :=
   ∃ x : ((D₀.total (s)).cycles m).V,
     linearMap ((D₀.total (s)).iCycles m) x = linearMap (D₀.ιTotal (s) p q m h) v ∧
     detectedCycle (Q := Q) (HomologicalComplex₂.total.map f (s)) m x
 
 private abbrev detectedInDegree
-    {E₀ E₁ : CochainComplex (GKModule.{u} Q.leviPair) ℕ} (e : E₀ ⟶ E₁) (m : ℕ) : Prop :=
+    {E₀ E₁ : CochainComplex (Representations.{u} Q.leviPair) ℕ} (e : E₀ ⟶ E₁) (m : ℕ) : Prop :=
   ∃ x : (E₀.cycles m).V, detectedCycle (Q := Q) e m x
+
+/-- A summand closed in both directions gives a nonzero image in total cohomology
+if its image under the first map is detected by the second. -/
+private theorem nonzeroOfDetectedSummandLift
+    {D₀ D₁ D₂ : HomologicalComplex₂ (Representations.{u} Q.leviPair) (s) (s)}
+    (f : D₀ ⟶ D₁) (e : D₁ ⟶ D₂) (p q m : ℕ) (h : p + q = m)
+    (v : ((D₀.X p).X q).V) (w : ((D₁.X p).X q).V)
+    (hp : linearMap ((D₀.d p (p + 1)).f q) v = 0)
+    (hq : linearMap ((D₀.X p).d q (q + 1)) v = 0)
+    (hvw : linearMap ((f.f p).f q) v = w)
+    (he : detectedSummand (Q := Q) e p q m h w) :
+    HomologicalComplex.homologyMap
+      (HomologicalComplex₂.total.map f (s) ≫ HomologicalComplex₂.total.map e (s)) m ≠ 0 := by
+  obtain ⟨x, hx⟩ := closedSummandInTotalDegree (Q := Q) D₀ p q m h v hp hq
+  obtain ⟨y, hy, hy'⟩ := he
+  have hπ := totalClassMapOfSummand (Q := Q) f p q m h (v := v) (w := w)
+    (x := x) (y := y) hx hy hvw
+  exact nonzeroOfClassLift (Q := Q) (HomologicalComplex₂.total.map f (s))
+    (HomologicalComplex₂.total.map e (s)) m hπ hy'
 
 set_option maxRecDepth 4096 in
 set_option backward.isDefEq.respectTransparency false in
@@ -189,7 +202,7 @@ private theorem compactClassViaResolution
     (hf : g ≫ (Q.rightCohomologicalInduction_compactLieIso hC hB n Z).hom = f) :
     (Q.rightCohomologicalInduction_compactHomIsoRelativeCohomology hC hB (hAred) (hred)
       T Z n).hom g = (rel J₀ n).hom f := by
-  let _ : EnoughInjectives (GKModule.{u} M) := enoughInjectives (hP)
+  let _ : EnoughInjectives (Representations.{u} M) := enoughInjectives (hP)
   let src := ModuleCat.of ℂ (T ⟶ ((RG) n).obj (V))
   let tgt := (relativePairCochainComplex (H) (M) (L)
     (hP) (hi) hB (hinc) (hder) ((G T).obj (V)) (hQ)).homology n
@@ -203,8 +216,77 @@ private theorem compactClassViaResolution
     hC hB (hAred) (hred) T Z n g).trans
       (congrArg₂ (fun (k : src ⟶ tgt) (x : src) ↦ k x) h hf)
 
+set_option maxRecDepth 4096 in
+set_option backward.isDefEq.respectTransparency false in
+/-- In the prescribed degree, restriction to the compact radical detects
+every representative of a nonzero compact multiplicity class. -/
+private theorem detect_compactClassViaResolution
+    (n : ℕ) (hn : n = Q.degree)
+    (s₀ : ℂ) (hs₀ : ∀ z, (Q.normalizedLevi Z).action Q.gradingInLevi z = s₀ • z)
+    (hT : T.IsIrreducible) (μ : C.Weight) (v : T.V) (hv : v ≠ 0)
+    (hcart : ∀ A : D.h, T.action (A : P.k) v = μ A • v)
+    (hpos : ∀ x : positiveRootSubalgebra D.h D.positiveElement, T.action (x : P.k) v = 0)
+    (hbound : (μ C.compactGrading).re + (Q.compactRadicalTrace hC hB
+      (C.tangent C.compactGrading)).re ≤ s₀.re)
+    (J₀ : CategoryTheory.InjectiveResolution (V))
+    (f : T ⟶ ((RG) n).obj (V)) (hf : f ≠ 0) :
+    let A := relativePairCochainComplex (H) (M) (L)
+      (hP) (hi) hB (hinc) (hder) ((G T).obj (V)) (hQ)
+    ∀ γ : A.cycles n, (rel J₀ n).hom f = A.homologyπ n γ →
+      C.normalizedRelativeCounitOnCompactRadical T Z v n (A.iCycles n γ) ≠ 0 := by
+  subst n
+  intro A γ hγ
+  let e := Q.rightCohomologicalInduction_compactLieIso hC hB Q.degree Z
+  let fA := f ≫ e.inv
+  have hfA : fA ≠ 0 := fun he ↦
+    hf ((cancel_mono e.inv).mp (he.trans CategoryTheory.Limits.zero_comp.symm))
+  have hcomp : fA ≫ e.hom = f :=
+    (Category.assoc f e.inv e.hom).trans
+      ((congrArg (f ≫ ·) e.inv_hom_id).trans (Category.comp_id f))
+  have hclass := C.compactClassViaResolution T Z Q.degree J₀ fA f hcomp
+  exact C.rightInduction_prescribedCompactCounit_cocycle_ne_zero T Z
+    s₀ hs₀ hT μ v hv hcart hpos hbound fA hfA γ (hclass.trans hγ).symm
+
+/-- If a closed summand maps to a representative of a nonzero class, the
+induced map of total complexes detects that summand. -/
+private theorem detectedSummand_of_nonzero_target
+    {D₀ D₁ : HomologicalComplex₂ (Representations.{u} Q.leviPair) (s) (s)}
+    (f : D₀ ⟶ D₁) (p q m : ℕ) (h : p + q = m)
+    (v : ((D₀.X p).X q).V) {w : ((D₁.X p).X q).V}
+    (hp : linearMap ((D₀.d p (p + 1)).f q) v = 0)
+    (hq : linearMap ((D₀.X p).d q (q + 1)) v = 0)
+    (hvw : linearMap ((f.f p).f q) v = w)
+    (hw : ∃ y : ((D₁.total (s)).cycles m).V,
+      linearMap ((D₁.total (s)).iCycles m) y = linearMap (D₁.ιTotal (s) p q m h) w ∧
+      linearMap ((D₁.total (s)).homologyπ m) y ≠ 0) :
+    detectedSummand (Q := Q) f p q m h v := by
+  obtain ⟨x, hx⟩ := closedSummandInTotalDegree (Q := Q) D₀ p q m h v hp hq
+  obtain ⟨y, hy, hy₀⟩ := hw
+  have he := totalClassMapOfSummand (Q := Q) f p q m h hx hy hvw
+  exact ⟨x, hx, fun hz ↦ hy₀ (he.symm.trans hz)⟩
+
+/-- The value of the lifted compact intertwiner under evaluation at the
+unit is the value of the parabolic counit on the original vector. -/
+private theorem evaluate_compact_counit_lift
+    (W₀ : PMod) (v : T.V) (y : ((Q.parabolicZuckermanCoinduction).obj W₀).V)
+    (g : T₀ T ⟶ Y W₀) {T' : Representations.{u} (K)}
+    {b : T ⟶ T'} {c : (restrictCompactFunctor (rK)).obj T' ⟶ Y W₀}
+    (hg : g = (restrictCompactFunctor (rK)).map b ≫ c)
+    (hy : linearMap c (linearMap b v) =
+      linearMap ((restrictCompactZuckermanAdjunction Q.compactPairRestriction
+        P.preservesBracket).counit.app ((Coind).obj W₀)) y) :
+    RationalCoinduction.evaluation.{u, u, u} Q.q W₀ Q.ambient_preservesBracket
+      (linearMap g v) = linearMap (Q.parabolicZuckermanCoinductionCounit.app W₀) y := by
+  have h₀ : linearMap g v = linearMap c (linearMap b v) := by
+    subst g
+    rfl
+  exact (congrArg (RationalCoinduction.evaluation.{u, u, u}
+    Q.q W₀ Q.ambient_preservesBracket) (h₀.trans hy)).trans
+      (Q.parabolicZuckermanCoinductionCounit_apply W₀ y).symm
+
 include hl h₁
 
+set_option maxHeartbeats 1450000 in
 set_option maxRecDepth 4096 in
 set_option backward.isDefEq.respectTransparency false in
 /-- A prescribed compact occurrence in positive degree maps nontrivially
@@ -234,48 +316,24 @@ theorem rightInduction_prescribedTotalCounit_on_transverse_cycle
   obtain ⟨α, θ, γ, hγ, hα, hγθ, _, hf, hg, ⟨hh⟩⟩ := hcomp₀
   let f₀ := ((J).complex.linearYonedaObj ℂ (V)).iCycles (k + 1) θ
   let g₀ := (injectiveExtCochains («R» := ℂ) (Ic) (T₀ T)).iCycles (k + 1) α
-  let fA : T ⟶ (ResK).obj (Q.rightCohomologicalInduction (k + 1) Z) :=
-    f ≫ (Q.rightCohomologicalInduction_compactLieIso hC hB (k + 1) Z).inv
-  have hfA : fA ≠ 0 := by
-    intro he
-    exact hfn hb ((cancel_mono (Q.rightCohomologicalInduction_compactLieIso hC hB (k + 1) Z).inv).mp
-      (he.trans CategoryTheory.Limits.zero_comp.symm))
-  have hcomp : fA ≫ (Q.rightCohomologicalInduction_compactLieIso hC hB (k + 1) Z).hom = f := by
-    simp only [fA, Category.assoc, Iso.inv_hom_id, Category.comp_id]
-  have hclass := C.compactClassViaResolution T Z (k + 1) (Ic) fA f hcomp
-  have hresolved := hclass.trans hγ
   have hnonzero : C.normalizedRelativeCounitOnCompactRadical T Z v (k + 1)
       ((κ (Q.normalizedParabolic Z)).hom.f (k + 1) f₀) ≠ 0 := by
-    have hne := C.rightInduction_prescribedCompactCounit_cocycle_ne_zero T Z
-      s₀ hs₀ hT μ v hv hcart hpos hbound
-    rw [← hk] at hne
-    have hvalue := hne fA hfA γ hresolved.symm
+    have hvalue := C.detect_compactClassViaResolution T Z (k + 1) hk
+      s₀ hs₀ hT μ v hv hcart hpos hbound (Ic) f (hfn hb) γ hγ
     intro hz
     exact hvalue ((congrArg (C.normalizedRelativeCounitOnCompactRadical T Z v (k + 1)) hγθ).trans hz)
   have hclass₀ := C.resolvingHomToParabolicTotal_injective_nonzeroClass
     T l hl h₁ Z I k hk v hNv φ t ht f₀ hf g₀ hg hnonzero hh
-  obtain ⟨y, hy, hy₀⟩ := hclass₀
   let y₀ := linearMap ((U).iCycles (k + 1)) (linearMap b v)
   let x₀ := C.topTransverseVector ((ResL).obj ((U).X (k + 1))) φ y₀
   have hbiv := C.topTransverseVector_resolving_lift (U) (k + 1) T b v hNv φ
-  have hcycle₀ := closedSummandInTotalDegree (Q := Q) (K₁) (k + 1) (0 + R) (k + 1 + R)
-    (congrArg (k + 1 + ·) (Nat.zero_add R)) x₀
-    hbiv.2 hbiv.1
-  obtain ⟨x, hx⟩ := hcycle₀
-  refine ⟨x, hx, ?_⟩
-  have hval : (RationalCoinduction.evaluation.{u, u, u} Q.q (W (k + 1))
-      Q.ambient_preservesBracket) (linearMap g₀ v) =
-      linearMap (Q.parabolicZuckermanCoinductionCounit.app (W (k + 1))) y₀ := by
-    have heval := Q.parabolicZuckermanCoinductionCounit_apply (W (k + 1)) y₀
-    have hαv := LinearMap.congr_fun (congrArg linearMap hα) v
-    exact (congrArg (RationalCoinduction.evaluation.{u, u, u} Q.q (W (k + 1))
-      Q.ambient_preservesBracket) (hαv.trans (hε v))).trans heval.symm
+  have hval := C.evaluate_compact_counit_lift T (W (k + 1)) v y₀ g₀ hα (hε v)
   have hterm := C.resolvingRelativeHomToParabolicCochain_injective_endpoint T (W (k + 1))
     v φ g₀ y₀ hval
-  have he := totalClassMapOfSummand (Q := Q)
+  exact detectedSummand_of_nonzero_target (Q := Q)
     (Q.parabolicNilradicalResolvingCounit hB I.cocomplex)
-    (k + 1) (0 + R) (k + 1 + R) (congrArg (k + 1 + ·) (Nat.zero_add R)) hx hy hterm
-  exact fun hz ↦ hy₀ (he.symm.trans hz)
+    (k + 1) (0 + R) (k + 1 + R) (congrArg (k + 1 + ·) (Nat.zero_add R))
+    x₀ hbiv.2 hbiv.1 hterm hclass₀
 
 /-- The comparison detects a nonzero class in the image of the total counit. -/
 theorem rightInduction_prescribedTotalCounit_nonzero
@@ -300,6 +358,42 @@ local notation:max "capi" n:arg => resolvingUpperTruncationInclusion (U) n
 local notation "ResNil" => (ResL) ⋙ Q.nilradicalComplexAtLeviFunctor hB
 local notation:max "Kcap" n:arg => ((ResNil).mapHomologicalComplex (s)).obj (Ucap n)
 
+section
+omit hl h₁
+
+set_option maxHeartbeats 1400000 in
+set_option maxRecDepth 4096 in
+set_option backward.isDefEq.respectTransparency false in
+/-- The transverse class is natural for a map of resolving complexes. If its
+image is detected in the target, the composite is nonzero on cohomology. -/
+private theorem nonzeroOfTransverseSummandLift
+    {V' U' : CochainComplex (Representations.{u} P.pairCoordinates) ℕ}
+    (i : V' ⟶ U') (n : ℕ) (b' : T ⟶ (ResK).obj (V'.cycles n)) (v : T.V)
+    (hNv : ∀ x : N, T.action (Q.compactRadicalCompactIncl x) v = 0) (φ : Module.Dual ℂ Ldet)
+    {D₂ : HomologicalComplex₂ (Representations.{u} Q.leviPair) (s) (s)}
+    (e : ((ResNil).mapHomologicalComplex (s)).obj U' ⟶ D₂)
+    (he : detectedSummand (Q := Q) e n (0 + R) (n + R) (congrArg (n + ·) (Nat.zero_add R))
+      (C.topTransverseVector ((ResL).obj (U'.X n)) φ
+        (linearMap (U'.iCycles n)
+          (linearMap (b' ≫ (ResK).map (HomologicalComplex.cyclesMap i n)) v)))) :
+    HomologicalComplex.homologyMap
+      ((Gtot).map i ≫ HomologicalComplex₂.total.map e (s)) (n + R) ≠ 0 := by
+  have hy := C.topTransverseVector_resolving_lift V' n T b' v hNv φ
+  let y₀ := linearMap (V'.iCycles n) (linearMap b' v)
+  let z₀ := C.topTransverseVector ((ResL).obj (V'.X n)) φ y₀
+  let w₀ := C.topTransverseVector ((ResL).obj (U'.X n)) φ
+    (linearMap (U'.iCycles n) (linearMap (b' ≫ (ResK).map (HomologicalComplex.cyclesMap i n)) v))
+  have hval := (LinearMap.congr_fun (congrArg linearMap
+    (HomologicalComplex.cyclesMap_i i n)) (linearMap b' v)).symm
+  have hw := (C.topTransverseVector_map ((ResL).map (i.f n)) φ y₀).trans
+    (congrArg (C.topTransverseVector ((ResL).obj (U'.X n)) φ) hval)
+  let f := ((ResNil).mapHomologicalComplex (s)).map i
+  have hn := nonzeroOfDetectedSummandLift (Q := Q) f e n (0 + R) (n + R)
+    (congrArg (n + ·) (Nat.zero_add R)) z₀ w₀ hy.2 hy.1 hw he
+  exact hn
+
+end
+
 /-- A compact occurrence whose lift lies in the cycles of a resolving
 complex over the original resolution is detected by the restricted counit. -/
 theorem rightInduction_prescribedRestrictedCounit_nonzero
@@ -310,7 +404,7 @@ theorem rightInduction_prescribedRestrictedCounit_nonzero
     (hpos : ∀ x : positiveRootSubalgebra D.h D.positiveElement, T.action (x : P.k) v = 0)
     (hbound : (μ C.compactGrading).re + (Q.compactRadicalTrace hC hB
       (C.tangent C.compactGrading)).re ≤ s₀.re)
-    {V' : CochainComplex (GKModule.{u} P.pairCoordinates) ℕ} (i : V' ⟶ U)
+    {V' : CochainComplex (Representations.{u} P.pairCoordinates) ℕ} (i : V' ⟶ U)
     (b' : T ⟶ (ResK).obj (V'.cycles (k + 1)))
     (hb' : b' ≫ (ResK).map (HomologicalComplex.cyclesMap i (k + 1)) ≫
       (ResK).map ((U).homologyπ (k + 1)) ≠ 0)
@@ -322,24 +416,10 @@ theorem rightInduction_prescribedRestrictedCounit_nonzero
     fun hz ↦ hb' ((Category.assoc _ _ _).symm.trans hz)
   have hcycle₂ := C.rightInduction_prescribedTotalCounit_on_transverse_cycle
     T l hl h₁ Z I k hk s₀ hs₀ hT μ v hv hcart hpos hbound b hb φ t ht
-  obtain ⟨x, hx, hε⟩ := hcycle₂
   have hNv := C.compactHighestVector_radical_action_eq_zero T hT μ v hv hcart hpos
-  have hy := C.topTransverseVector_resolving_lift V' n T b' v hNv φ
-  let K' := ((ResNil).mapHomologicalComplex (s)).obj V'
-  let y₀ := linearMap (V'.iCycles n) (linearMap b' v)
-  let z₀ := C.topTransverseVector ((ResL).obj (V'.X n)) φ y₀
-  have hcycle₃ := closedSummandInTotalDegree (Q := Q) K' n (0 + R) (n + R)
-    (congrArg (n + ·) (Nat.zero_add R)) z₀ hy.2 hy.1
-  obtain ⟨z, hz⟩ := hcycle₃
-  have hval := (LinearMap.congr_fun (congrArg linearMap
-    (HomologicalComplex.cyclesMap_i i n)) (linearMap b' v)).symm
-  have he := (C.topTransverseVector_map ((ResL).map (i.f n)) φ y₀).trans
-    (congrArg (C.topTransverseVector ((ResL).obj ((U).X n)) φ) hval)
-  let f : K' ⟶ (K₁) := ((ResNil).mapHomologicalComplex (s)).map i
-  have hπ := totalClassMapOfSummand (Q := Q) f
-    n (0 + R) (n + R) (congrArg (n + ·) (Nat.zero_add R)) hz hx he
-  exact nonzeroOfClassLift (Q := Q) (HomologicalComplex₂.total.map f (s))
-    (εᵣ) (n + R) hπ hε
+  have hn := C.nonzeroOfTransverseSummandLift T i n b' v hNv φ
+    (Q.parabolicNilradicalResolvingCounit hB I.cocomplex) hcycle₂
+  exact hn
 
 /-- The good upper truncation preserves nonvanishing of the counit on a
 prescribed compact occurrence. -/
@@ -357,7 +437,7 @@ theorem rightInduction_prescribedTruncatedCounit_nonzero
     HomologicalComplex.homologyMap ((Gtot).map (capi (k + 1)) ≫ (ε)) (k + 1 + R) ≠ 0 := by
   let n := k + 1
   let i := capi n
-  letI : QuasiIsoAt i n :=
+  let _ : QuasiIsoAt i n :=
     (U).quasiIsoAt_ιTruncLE (initialCochainEmbedding n) (j := ⟨n, le_rfl⟩) rfl
   refine C.rightInduction_prescribedRestrictedCounit_nonzero T l hl h₁ Z I k hk
     s₀ hs₀ hT μ v hv hcart hpos hbound i b' ?_ φ t ht

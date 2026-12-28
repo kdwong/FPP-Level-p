@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.CharacterRestriction
 
 noncomputable section
@@ -13,8 +14,8 @@ variable {A B g h : Type*} [CommRing A] [HopfAlgebra ℂ A]
   [LieRing h] [LieAlgebra ℂ h]
 
 /-- An inverse character moves a twist across the full intertwining space. -/
-theorem pairCharacterTwist_move_right {P : PairCoordinates A g} (χ : PairCharacter P)
-    (X Y : GKModule.{u} P) (f : X.V →ₗ[ℂ] Y.V) :
+theorem pairCharacterTwist_move_right {P : GKCoordinates A g} [P.Presentation] (χ : PairCharacter P)
+    (X Y : Representations.{u} P) (f : X.V →ₗ[ℂ] Y.V) :
     X.Intertwines (pairCharacterTwist χ Y) f ↔
       (pairCharacterTwist (inversePairCharacter χ) X).Intertwines Y f :=
   pairCharacterTwist_move_right_restriction χ χ LieHom.id (AlgHom.id ℂ A)
@@ -22,8 +23,8 @@ theorem pairCharacterTwist_move_right {P : PairCoordinates A g} (χ : PairCharac
 
 /-- Character twisting preserves injective objects in the category of
 all modules for the pair, without a finiteness assumption. -/
-theorem pairCharacterTwist_injective {P : PairCoordinates A g} (χ : PairCharacter P)
-    (I : GKModule.{u} P) (hI : I.IsInjective) : (pairCharacterTwist χ I).IsInjective := by
+theorem pairCharacterTwist_injective {P : GKCoordinates A g} [P.Presentation] (χ : PairCharacter P)
+    (I : Representations.{u} P) (hI : I.IsInjective) : (pairCharacterTwist χ I).IsInjective := by
   intro X Y i f hi hii hf
   have hi' := (pairCharacterTwist_intertwines_iff (inversePairCharacter χ) X Y i).mpr hi
   have hf' := (pairCharacterTwist_move_right χ X I f).mp hf
@@ -33,11 +34,11 @@ theorem pairCharacterTwist_injective {P : PairCoordinates A g} (χ : PairCharact
 
 /-- Compatible characters commute with actual algebraic coinduction;
 the original evaluation map remains its adjunction counit. -/
-theorem pairCharacterTwist_coinduced {P : PairCoordinates A g} {Q : PairCoordinates A h}
+theorem pairCharacterTwist_coinduced {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates A h} [Q.Presentation]
     (χ : PairCharacter P) (ψ : PairCharacter Q) (j : h →ₗ⁅ℂ⁆ g)
     (hc : PairCharactersCompatible χ ψ j (AlgHom.id ℂ A))
-    (Z : GKModule.{u} Q) (M : GKModule.{u} P) (hM : GKModule.IsCoinduced j Z M) :
-    GKModule.IsCoinduced j (pairCharacterTwist ψ Z) (pairCharacterTwist χ M) := by
+    (Z : Representations.{u} Q) (M : Representations.{u} P) (hM : Representations.IsCoinduced j Z M) :
+    Representations.IsCoinduced j (pairCharacterTwist ψ Z) (pairCharacterTwist χ M) := by
   obtain ⟨e, he, hu⟩ := hM
   refine ⟨e, (pairCharacterTwist_restriction_iff χ ψ j (AlgHom.id ℂ A) hc M Z e).mpr he, ?_⟩
   intro Y f hf
@@ -49,12 +50,12 @@ theorem pairCharacterTwist_coinduced {P : PairCoordinates A g} {Q : PairCoordina
 
 /-- Compatible characters commute with the actual compact Zuckerman
 adjunction, retaining the original evaluation map. -/
-theorem pairCharacterTwist_zuckerman {P : PairCoordinates A g} {Q : PairCoordinates B g}
+theorem pairCharacterTwist_zuckerman {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
     (χ : PairCharacter P) (ψ : PairCharacter Q) (r : A →ₐ[ℂ] B)
     (hc : PairCharactersCompatible χ ψ LieHom.id r)
-    (M : GKModule.{u} Q) (N : GKModule.{u} P) (e : N.V →ₗ[ℂ] M.V)
-    (hN : GKModule.IsZuckerman r.toLinearMap M N e) :
-    GKModule.IsZuckerman r.toLinearMap (pairCharacterTwist ψ M) (pairCharacterTwist χ N) e := by
+    (M : Representations.{u} Q) (N : Representations.{u} P) (e : N.V →ₗ[ℂ] M.V)
+    (hN : Representations.IsZuckerman r.toLinearMap M N e) :
+    Representations.IsZuckerman r.toLinearMap (pairCharacterTwist ψ M) (pairCharacterTwist χ N) e := by
   refine ⟨(pairCharacterTwist_restriction_iff χ ψ LieHom.id r hc N M e).mpr hN.1, ?_⟩
   intro Y f hf
   have hf' := (pairCharacterTwist_move_right_restriction χ ψ LieHom.id r hc Y M f).mp hf

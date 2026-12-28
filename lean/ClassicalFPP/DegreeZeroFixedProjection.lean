@@ -5,7 +5,7 @@ import ClassicalFPP.ParabolicCentralProjection
 
 noncomputable section
 
-open CategoryTheory ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open CategoryTheory ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -18,15 +18,11 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 local notation "A" => ℂ ⊗[ℝ] A₀
-local notation "𝔤" => ℂ ⊗[ℝ] g₀
-local notation "U" => UniversalEnvelopingAlgebra ℂ
 local notation "ι" => UniversalEnvelopingAlgebra.ι ℂ
 local notation "inc" => TauCeti.UniversalEnvelopingAlgebra.map ℂ
-local notation "K" => fixedEnvelopingSubalgebra P.adjoint P.preservesBracket
-local notation "M" => fixedEnvelopingSubalgebra Q.leviPair.adjoint Q.levi_preservesBracket
 
 theorem compactInclusion_surjective_of_restriction_bijective
     (h : Function.Bijective Q.restriction) : Function.Surjective Q.compactInclusion := by

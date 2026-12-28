@@ -5,7 +5,7 @@ import ClassicalFPP.ZuckermanCocycleRepresentatives
 noncomputable section
 
 open CategoryTheory Opposite WithConv
-open ClassicalFPP.CompactHecke ClassicalFPP.RationalComodule ClassicalFPP.GKModule
+open ClassicalFPP.CompactHecke ClassicalFPP.RationalComodule ClassicalFPP.Representations
 open scoped ComplexConjugate
 
 namespace ClassicalFPP.PairHecke
@@ -24,17 +24,17 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-  [EnoughProjectives (GKModule.{u} Q)]
+  [EnoughProjectives (Representations.{u} Q)]
   (γP : PairConjugation P) (hC : AlgebraicPointsSeparate C)
   (γQ : PairConjugation Q) (hB : AlgebraicPointsSeparate B)
   (lC : WithConv (C →ₗ[ℂ] ℂ)) (hlC : IsLeftIntegral lC) (h₁C : lC (1 : C) = 1)
   (lB : WithConv (B →ₗ[ℂ] ℂ)) (hlB : IsLeftIntegral lB) (h₁B : lB (1 : B) = 1)
   (hLie : ∀ y, γP.lie y = γQ.lie y)
   (hCoord : ∀ c, r.coordinate (γP.coordinate.equiv c) = γQ.coordinate.equiv (r.coordinate c))
-  (X : GKModule.{u} Q) (R : ProjectiveResolution X) (n : ℕ)
+  (X : Representations.{u} Q) (R : ProjectiveResolution X) (n : ℕ)
 
 local notation "Ind" => bernsteinFunctor D hD hDfin S hS hSfin r hP hQ
 local notation "DInd" => bernsteinDerived D hD hDfin S hS hSfin r hP hQ n
@@ -54,7 +54,7 @@ local notation "IC" => Functor.obj (Functor.mapHomologicalComplex (Γ) (ComplexS
 local notation "J" => Functor.obj (Functor.mapHomologicalComplex (Ind) (ComplexShape.down ℕ)) R.complex
 local notation "a" => bernsteinDerived_isoResolution D hD hDfin S hS hSfin r hP hQ X R n
 
-variable (U : GKModule.{u} P) [FiniteDimensional ℂ U.V]
+variable (U : Representations.{u} P) [FiniteDimensional ℂ U.V]
 local notation "Ur" => restrictCompact r U
 local notation "N" => injectiveExtCochains (R := ℂ) (I) (Ur)
 local notation "M" => ChainComplex.linearYonedaObj R.complex ℂ (Functor.obj (HQ) (op (Ur)))
@@ -69,10 +69,10 @@ projective cocycle representing the Hermitian transpose of its prescribed Ext cl
 theorem exists_bernsteinDerivedFormMap_compactType_transpose
     (hfull : Function.Surjective P.inclusion) (e : (DInd) ≅ (RΓ))
     (b : X ⟶ (HQ).obj (op X)) (f : U ⟶ (DInd).obj X) :
-    letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
-    letI : HasExt.{u} (GKModule.{u} Q) :=
-      @hasExt_of_enoughInjectives (GKModule.{u} Q) _ _
-        (inferInstanceAs (LocallySmall.{u} (GKModule.{u} Q))) _
+    letI : EnoughInjectives (Representations.{u} Q) := enoughInjectives hQ
+    letI : HasExt.{u} (Representations.{u} Q) :=
+      @hasExt_of_enoughInjectives (Representations.{u} Q) _ _
+        (inferInstanceAs (LocallySmall.{u} (Representations.{u} Q))) _
     letI : Projective U := projective_of_full_compact_of_integral hfull hC lC hlC h₁C U
     ∃ (β : U ⟶ (IC).cycles n) (α : (N).cycles n) (ψ : (M).cycles n),
       β ≫ (IC).homologyπ n = f ≫ e.hom.app X ≫ (RΓ).map b ≫ ((I).isoRightDerivedObj (Γ) n).hom ∧
@@ -89,10 +89,10 @@ theorem exists_bernsteinDerivedFormMap_compactType_transpose
             (linearMap ((formMap) e (δ) b) (linearMap f u))
             (linearMap (a).inv (linearMap ((J).homologyπ n) z)) =
           conj (restrictedHermitianEvaluation (Ur) γQ hB hQ (linearMap ((M).iCycles n ψ) x) u) := by
-  letI : EnoughInjectives (GKModule.{u} Q) := enoughInjectives hQ
-  letI : HasExt.{u} (GKModule.{u} Q) :=
-    @hasExt_of_enoughInjectives (GKModule.{u} Q) _ _
-      (inferInstanceAs (LocallySmall.{u} (GKModule.{u} Q))) _
+  letI : EnoughInjectives (Representations.{u} Q) := enoughInjectives hQ
+  letI : HasExt.{u} (Representations.{u} Q) :=
+    @hasExt_of_enoughInjectives (Representations.{u} Q) _ _
+      (inferInstanceAs (LocallySmall.{u} (Representations.{u} Q))) _
   letI : Projective U := projective_of_full_compact_of_integral hfull hC lC hlC h₁C U
   obtain ⟨β, hβ, s₀, hs₀⟩ := exists_bernsteinDerivedFormMap_compactType_eventually
     D hD hDfin S hS hSfin r hP hQ γP hC γQ hB lC hlC h₁C lB hlB h₁B

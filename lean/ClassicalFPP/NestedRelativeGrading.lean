@@ -16,7 +16,7 @@ set_option maxHeartbeats 800000
 set_option linter.unusedSectionVars false
 
 open CategoryTheory LieAlgebra Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open TauCeti.Comodule
 open scoped TensorProduct BigOperators
 
@@ -30,8 +30,8 @@ variable {A₀ B₁ B₂ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B₁] [HopfAlgebra ℂ B₁] [CommRing B₂] [HopfAlgebra ℂ B₂]
-  {P : CartanPair A₀ g₀} {Q₁ : ProperThetaStableParabolic P B₁}
-  {Q₂ : ProperThetaStableParabolic P B₂} {D : CompactWeightData P}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q₁ : ProperThetaStableParabolic P B₁} [Q₁.ambientPair.Presentation]
+  {Q₂ : ProperThetaStableParabolic P B₂} [Q₂.ambientPair.Presentation] {D : CompactWeightData P}
   (N : NestedNormalizedParabolicData Q₁ Q₂)
   (C₁ : BottomLayerCartan D Q₁) (C₂ : BottomLayerCartan D Q₂)
 
@@ -98,7 +98,7 @@ determinant contributes zero because the grading is central in the
 coarse Levi. -/
 theorem relativeRightInduction_gradingInOuterLevi
     [FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ B₂)]
-    (Z : GKModule.{u} Q₁.leviPair)
+    (Z : Representations.{u} Q₁.leviPair)
     (lam : Module.Dual ℂ Q₁.C.h) (hχ : Q₁.HasLeviInfinitesimalCharacter Z lam)
     (τ : LeviCompactType B₁) (ξ : C₁.Weight) (hτ : C₁.IsLeviHighestWeight τ ξ)
     (hocc : τ.Occurs Z.coaction) (n : ℕ)
@@ -348,8 +348,8 @@ occurring compact type in the intermediate subquotient. -/
 theorem relativeSubquotient_weightEvaluation_bound
     (hu : Q₂.u ≤ Q₁.u)
     (hsum : Q₁.u.toSubmodule = Q₂.u.toSubmodule ⊔ (Q₁.u.toSubmodule ⊓ Q₂.l.toSubmodule))
-    (Z : GKModule.{u} Q₁.leviPair) (L : GKModule.{u} Q₂.leviPair) (n : ℕ)
-    (hL : GKModule.IsSubquotient L (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z))
+    (Z : Representations.{u} Q₁.leviPair) (L : Representations.{u} Q₂.leviPair) (n : ℕ)
+    (hL : Representations.IsSubquotient L (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z))
     (μ ξ₁ ξ₂ : D.h →ₗ[ℂ] ℂ)
     (hshift₁ : μ = ξ₁ + C₁.noncompactShift) (hshift₂ : μ = ξ₂ + C₂.noncompactShift)
     (hs : ∀ v, Z.action Q₁.gradingInLevi v = ξ₁ C₁.compactGrading • v)
@@ -446,8 +446,8 @@ compact weight to the relative support identity in all common Cartan
 directions. Its real value in a weakly dominant direction is bounded by
 the highest weight. -/
 theorem relativeSubquotient_commonCartan_weight_support
-    (Z : GKModule.{u} Q₁.leviPair) (L : GKModule.{u} Q₂.leviPair) (n : ℕ)
-    (hL : GKModule.IsSubquotient L (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z))
+    (Z : Representations.{u} Q₁.leviPair) (L : Representations.{u} Q₂.leviPair) (n : ℕ)
+    (hL : Representations.IsSubquotient L (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z))
     (σ : LeviCompactType B₂) (hσ : σ.Occurs L.coaction) (ζ : C₂.Weight) (hζ : C₂.IsLeviHighestWeight σ ζ)
     {A : Type*} (H : A → D.h) (a₀ : A) (h₀ : H a₀ = C₁.compactGrading)
     (s : A → ℂ) (hs : ∀ a v, Z.action (Q₁.leviPair.inclusion (C₁.tangent (H a))) v = s a • v) :
@@ -578,8 +578,8 @@ fine grading bound or exceeds it by at least the common gap. -/
 theorem relativeSubquotient_highestWeight_grading_gap
     (hu : Q₂.u ≤ Q₁.u)
     (hsum : Q₁.u.toSubmodule = Q₂.u.toSubmodule ⊔ (Q₁.u.toSubmodule ⊓ Q₂.l.toSubmodule))
-    (Z : GKModule.{u} Q₁.leviPair) (L : GKModule.{u} Q₂.leviPair) (n : ℕ)
-    (hL : GKModule.IsSubquotient L (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z))
+    (Z : Representations.{u} Q₁.leviPair) (L : Representations.{u} Q₂.leviPair) (n : ℕ)
+    (hL : Representations.IsSubquotient L (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z))
     (σ : LeviCompactType B₂) (hσ : σ.Occurs L.coaction) (ζ : C₂.Weight) (hζ : C₂.IsLeviHighestWeight σ ζ)
     (μ ξ₁ ξ₂ : C₂.Weight) (hshift₁ : μ = ξ₁ + C₁.noncompactShift)
     (hshift₂ : μ = ξ₂ + C₂.noncompactShift)
@@ -632,8 +632,8 @@ is weakly compact dominant and preserves the relative grading signs. -/
 theorem relativeSubquotient_highestWeight_bound_of_preservesRelativeGradingSigns
     (hu : Q₂.u ≤ Q₁.u)
     (hsum : Q₁.u.toSubmodule = Q₂.u.toSubmodule ⊔ (Q₁.u.toSubmodule ⊓ Q₂.l.toSubmodule))
-    (Z : GKModule.{u} Q₁.leviPair) (L : GKModule.{u} Q₂.leviPair) (n : ℕ)
-    (hL : GKModule.IsSubquotient L (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z))
+    (Z : Representations.{u} Q₁.leviPair) (L : Representations.{u} Q₂.leviPair) (n : ℕ)
+    (hL : Representations.IsSubquotient L (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z))
     (σ : LeviCompactType B₂) (hσ : σ.Occurs L.coaction) (ζ : C₂.Weight) (hζ : C₂.IsLeviHighestWeight σ ζ)
     (μ ξ₁ ξ₂ : C₂.Weight) (hshift₁ : μ = ξ₁ + C₁.noncompactShift)
     (hshift₂ : μ = ξ₂ + C₂.noncompactShift)
@@ -703,6 +703,7 @@ theorem relativeSubquotient_highestWeight_bound_of_preservesRelativeGradingSigns
   change (χ true).re ≤ (ζ T).re at hχζ
   linarith only [hsumle, hsumword, htrace', hEq, hχζ, hshift']
 
+set_option maxHeartbeats 1800000 in
 /-- At equality in the fine grading bound, the relative support uses
 all positive exterior weights and the compact weight has maximal fine
 degree. The corresponding tensor has a nonzero image in the normalized
@@ -710,8 +711,8 @@ fine inducing module under a fine compact equivariant map. -/
 theorem relativeSubquotient_commonCartan_weight_at_gradingEquality
     (hu : Q₂.u ≤ Q₁.u)
     (hsum : Q₁.u.toSubmodule = Q₂.u.toSubmodule ⊔ (Q₁.u.toSubmodule ⊓ Q₂.l.toSubmodule))
-    (Z : GKModule.{u} Q₁.leviPair) (L : GKModule.{u} Q₂.leviPair) (n : ℕ)
-    (hL : GKModule.IsSubquotient L (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z))
+    (Z : Representations.{u} Q₁.leviPair) (L : Representations.{u} Q₂.leviPair) (n : ℕ)
+    (hL : Representations.IsSubquotient L (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z))
     (σ : LeviCompactType B₂) (hσ : σ.Occurs L.coaction) (ζ : C₂.Weight) (hζ : C₂.IsLeviHighestWeight σ ζ)
     {A : Type*} (H : A → D.h) (a₀ : A) (h₀ : H a₀ = C₁.compactGrading)
     (s : A → ℂ) (hs : ∀ a v, Z.action (Q₁.leviPair.inclusion (C₁.tangent (H a))) v = s a • v)
@@ -759,10 +760,10 @@ theorem relativeSubquotient_commonCartan_weight_at_gradingEquality
   have hp : (p a₀).re = (∑ i, max 0 (w a₀ i).re) + (ζ (H a₀)).re := by
     change (s a₀ + (R).determinant.differential ((R).parabolicPair.inclusion (C₁.tangent (H a₀)))).re = _
     rw [N.relativeDeterminant_differential_eq_compact_add_noncompact C₂.ambientPoints C₂.leviPoints,
-      hs₀, htrace₀, heq]
+      hs₀]
     have hreal := congrArg Complex.re hshift
     simp only [Complex.add_re] at hreal ⊢
-    linarith
+    linarith only [hreal, htrace₀, heq]
   have hdom (α : D.h.root) (hα : (α.1 D.positiveElement).re < 0) : (α.1 (H a₀)).re ≤ 0 := by
     rw [h₀]
     exact C₁.compactRoot_grading_nonpositive α hα
@@ -784,7 +785,7 @@ theorem relativeSubquotient_commonCartan_weight_at_gradingEquality
   exact (add_left_cancel (show _ + χ a = _ + _ from by rw [h]; abel))
 
 private theorem relativeNormalizedInflation_action_tangent
-    (Z : GKModule.{u} Q₁.leviPair) (x : AlgebraicGroupLieAlgebra ℂ B₁) (v : Z.V) :
+    (Z : Representations.{u} Q₁.leviPair) (x : AlgebraicGroupLieAlgebra ℂ B₁) (v : Z.V) :
     ((R).normalizedInflationFunctor.obj Z).action ((R).parabolicPair.inclusion x) v =
       Z.action (Q₁.leviPair.inclusion x) v +
         (R).determinant.differential ((R).parabolicPair.inclusion x) • v := by
@@ -796,6 +797,20 @@ private theorem relativeNormalizedInflation_action_tangent
   rw [h]
   rfl
 
+private theorem grade_of_tensor_equation {V : Type u} [AddCommGroup V] [Module ℂ V]
+    (v w : V) (a b c : ℂ) (h : a • v + (b + c) • v = b • v + w) :
+    w = (a + c) • v := by
+  rw [add_smul] at h ⊢
+  exact add_left_cancel (h.symm.trans (add_left_comm _ _ _))
+
+private theorem weight_of_tensor_equation {V : Type u} [AddCommGroup V] [Module ℂ V]
+    (v w : V) (a b c : ℂ) (h : w + (b + c) • v = b • v + a • v) :
+    w = (a - c) • v := by
+  rw [add_smul, ← add_assoc,add_comm w,add_assoc] at h
+  rw [sub_smul]
+  exact eq_sub_iff_add_eq.mpr (add_left_cancel h)
+
+set_option maxHeartbeats 2400000 in
 /-- At equality in the fine grading bound, the highest weight of an
 occurring outer compact type, shifted by the negative of the relative
 noncompact radical trace, is a fine compact highest weight in the
@@ -803,8 +818,8 @@ original inducing module. -/
 theorem relativeSubquotient_hasFineHighestWeight_at_gradingEquality
     (hu : Q₂.u ≤ Q₁.u)
     (hsum : Q₁.u.toSubmodule = Q₂.u.toSubmodule ⊔ (Q₁.u.toSubmodule ⊓ Q₂.l.toSubmodule))
-    (Z : GKModule.{u} Q₁.leviPair) (L : GKModule.{u} Q₂.leviPair) (n : ℕ)
-    (hL : GKModule.IsSubquotient L (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z))
+    (Z : Representations.{u} Q₁.leviPair) (L : Representations.{u} Q₂.leviPair) (n : ℕ)
+    (hL : Representations.IsSubquotient L (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z))
     (σ : LeviCompactType B₂) (hσ : σ.Occurs L.coaction) (ζ : C₂.Weight)
     (hζ : C₂.IsLeviHighestWeight σ ζ)
     (μ ξ₁ ξ₂ : C₂.Weight) (hshift₁ : μ = ξ₁ + C₁.noncompactShift)
@@ -822,6 +837,12 @@ theorem relativeSubquotient_hasFineHighestWeight_at_gradingEquality
       μ ξ₁ ξ₂ hshift₁ hshift₂ rfl heq
   obtain ⟨ι, fι, b, w, S, χ, v, hb, hzero, _, _, hχre, hS, htrace, hcoef, hχ⟩ := hboundarySupport
   letI := fι
+  have hdet (T : D.h) :
+      (R).determinant.differential ((R).parabolicPair.inclusion (C₁.tangent T)) =
+        (∑ i ∈ S.val, w T i) + LinearMap.trace ℂ _
+          (N.relativeNoncompactRadicalAction C₂.ambientPoints C₂.leviPoints (C₁.tangent T)) :=
+    (N.relativeDeterminant_differential_eq_compact_add_noncompact C₂.ambientPoints
+      C₂.leviPoints (C₁.tangent T)).trans (congrArg (· + _) (htrace T).symm)
   letI : LinearOrder ι := IsWellOrder.linearOrder WellOrderingRel
   have hrelativeCoefficient := N.exists_relativeCompactCoefficient_linearMap
     C₁.leviPoints C₂.leviPoints Z σ t ht b (w G) (hb G) hzero S hS v hcoef
@@ -840,17 +861,9 @@ theorem relativeSubquotient_hasFineHighestWeight_at_gradingEquality
       (hcalc t (w G) (hb G) y)
     rw [N.relativeCompactType_lieAction_commonCartan C₁ C₂ σ G, ht] at hh
     have hc : Z.action Q₁.gradingInLevi (f y) = ξ₁ G • f y := hs _
-    rw [hc, N.relativeDeterminant_differential_eq_compact_add_noncompact
-      C₂.ambientPoints C₂.leviPoints] at hh
-    change ξ₁ G • f y + (_ + LinearMap.trace ℂ _
-      (N.relativeNoncompactRadicalAction C₂.ambientPoints C₂.leviPoints (C₁.tangent G))) • f y =
-        (∑ i ∈ S.val, w G i) • f y + f (d₂ (C₂.tangent G) y) at hh
-    erw [← htrace G] at hh
+    rw [hc,hdet G] at hh
     rw [hχ ()]
-    apply add_left_cancel (a := (∑ i ∈ S.val, w G i) • f y)
-    rw [← hh]
-    simp only [add_smul]
-    abel
+    exact grade_of_tensor_equation (V := Z.V) (f y) _ (ξ₁ G) (∑ i ∈ S.val, w G i) _ hh
   have hstable (x : AlgebraicGroupLieAlgebra ℂ B₂) (hx : ⁅C₂.tangent G, x⁆ = 0)
       (y : V) (hy : f y = 0) : f (d₂ x y) = 0 := by
     have hTangentRepresentative := N.exists_relativeCompact_tangent_of_gradingCentralizer C₁ C₂ x hx
@@ -867,9 +880,8 @@ theorem relativeSubquotient_hasFineHighestWeight_at_gradingEquality
   have «hλ» (T : D.h) : Z.action (Q₁.leviPair.inclusion (C₁.tangent T)) y = «λ» T • y := by
     have hh := (N.relativeNormalizedInflation_action_tangent Z (C₁.tangent T) (f v₀)).symm.trans
       (hcalc (C₁.tangent T) (w T) (hb T) v₀)
-    rw [N.relativeCompactType_lieAction_commonCartan C₁ C₂ σ T, hcart T, map_smul,
-      N.relativeDeterminant_differential_eq_compact_add_noncompact C₂.ambientPoints C₂.leviPoints,
-      ← htrace T] at hh
+    have heval := (congrArg f (hcart T)).trans (map_smul f (ζ T) v₀)
+    rw [N.relativeCompactType_lieAction_commonCartan C₁ C₂ σ T,heval,hdet T] at hh
     let u := ∑ i ∈ S.val, w T i
     let c := LinearMap.trace ℂ _
       (N.relativeNoncompactRadicalAction C₂.ambientPoints C₂.leviPoints (C₁.tangent T))
@@ -881,10 +893,7 @@ theorem relativeSubquotient_hasFineHighestWeight_at_gradingEquality
     have hh' : Z.action (Q₁.leviPair.inclusion (C₁.tangent T)) y + (u + c) • y =
         u • y + ζ T • y := hh
     rw [«hλT»]
-    apply add_right_cancel (b := (u + c) • y)
-    rw [hh']
-    simp only [add_smul, sub_smul]
-    abel
+    exact weight_of_tensor_equation (V := Z.V) y _ (ζ T) u c hh'
   have hline (x : AlgebraicGroupLieAlgebra ℂ B₁)
       (hx : Q₁.ambientPair.inclusion x ∈ (positiveRootSubalgebra D.h D.positiveElement).map P.k.incl) :
       ∃ c : ℂ, Z.action (Q₁.leviPair.inclusion x) y = c • y := by
@@ -944,14 +953,15 @@ theorem relativeSubquotient_hasFineHighestWeight_at_gradingEquality
     rw [← Z.differential]
     simpa only [e.symm_apply_apply] using hh
 
+set_option maxHeartbeats 1800000 in
 /-- At equality in the fine grading bound, the prescribed coarse
 weight occurs in the outer compact type on every chosen Cartan
 direction on which the fine inducing action has the prescribed scalar. -/
 theorem relativeSubquotient_prescribedWeight_restriction_at_gradingEquality
     (hu : Q₂.u ≤ Q₁.u)
     (hsum : Q₁.u.toSubmodule = Q₂.u.toSubmodule ⊔ (Q₁.u.toSubmodule ⊓ Q₂.l.toSubmodule))
-    (Z : GKModule.{u} Q₁.leviPair) (L : GKModule.{u} Q₂.leviPair) (n : ℕ)
-    (hL : GKModule.IsSubquotient L (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z))
+    (Z : Representations.{u} Q₁.leviPair) (L : Representations.{u} Q₂.leviPair) (n : ℕ)
+    (hL : Representations.IsSubquotient L (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z))
     (σ : LeviCompactType B₂) (hσ : σ.Occurs L.coaction) (ζ : C₂.Weight) (hζ : C₂.IsLeviHighestWeight σ ζ)
     (μ ξ₁ ξ₂ : C₂.Weight) (hshift₁ : μ = ξ₁ + C₁.noncompactShift)
     (hshift₂ : μ = ξ₂ + C₂.noncompactShift)
@@ -987,8 +997,8 @@ grading bound. -/
 theorem relativeSubquotient_prescribedWeight_on_fineCenter_at_gradingEquality
     (hu : Q₂.u ≤ Q₁.u)
     (hsum : Q₁.u.toSubmodule = Q₂.u.toSubmodule ⊔ (Q₁.u.toSubmodule ⊓ Q₂.l.toSubmodule))
-    (Z : GKModule.{u} Q₁.leviPair) (L : GKModule.{u} Q₂.leviPair) (n : ℕ)
-    (hL : GKModule.IsSubquotient L (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z))
+    (Z : Representations.{u} Q₁.leviPair) (L : Representations.{u} Q₂.leviPair) (n : ℕ)
+    (hL : Representations.IsSubquotient L (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z))
     (σ : LeviCompactType B₂) (hσ : σ.Occurs L.coaction) (ζ : C₂.Weight) (hζ : C₂.IsLeviHighestWeight σ ζ)
     (μ ξ₁ ξ₂ : C₂.Weight) (hshift₁ : μ = ξ₁ + C₁.noncompactShift)
     (hshift₂ : μ = ξ₂ + C₂.noncompactShift)
@@ -1020,8 +1030,8 @@ prescribed coarse highest weight on the fine grading. -/
 theorem relativeSubquotient_highestWeight_grading_bound
     (hu : Q₂.u ≤ Q₁.u)
     (hsum : Q₁.u.toSubmodule = Q₂.u.toSubmodule ⊔ (Q₁.u.toSubmodule ⊓ Q₂.l.toSubmodule))
-    (Z : GKModule.{u} Q₁.leviPair) (L : GKModule.{u} Q₂.leviPair) (n : ℕ)
-    (hL : GKModule.IsSubquotient L (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z))
+    (Z : Representations.{u} Q₁.leviPair) (L : Representations.{u} Q₂.leviPair) (n : ℕ)
+    (hL : Representations.IsSubquotient L (((R).rightInductionFunctor Q₂.levi_preservesBracket n).obj Z))
     (μ ξ₁ ξ₂ ζ : D.h →ₗ[ℂ] ℂ)
     (hshift₁ : μ = ξ₁ + C₁.noncompactShift) (hshift₂ : μ = ξ₂ + C₂.noncompactShift)
     (hs : ∀ v, Z.action Q₁.gradingInLevi v = ξ₁ C₁.compactGrading • v)

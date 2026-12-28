@@ -16,9 +16,9 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation]
 
-variable (E : GKModule.{u} P) [FiniteDimensional ℂ E.V]
+variable (E : Representations.{u} P) [FiniteDimensional ℂ E.V]
 
 /-- Every determinant power of a Hermitian finite-dimensional joint module
 is unitary for the original pair conjugation. The form may be indefinite. -/

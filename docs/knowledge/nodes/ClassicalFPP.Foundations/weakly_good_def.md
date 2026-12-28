@@ -18,12 +18,13 @@ lean:
   repository: fpp
   modules:
   - ClassicalFPP.WeaklyGoodRealization
+  - AlgebraicFPP.HCRealization
   declarations:
   - ClassicalFPP.ProperThetaStableParabolic
   - ClassicalFPP.ProperThetaStableParabolic.determinantCharacter_groupLike
   - ClassicalFPP.ProperThetaStableParabolic.IsCohomologicallyInduced
-  - ClassicalFPP.HarishChandraAction.HasProperGoodRangeRealization.weaklyGood
-  - ClassicalFPP.HarishChandraAction.HasProperWeaklyGoodRangeRealization
+  - ClassicalFPP.ABPTV.HasProperGoodRangeRealization.weaklyGood
+  - ClassicalFPP.ABPTV.HasProperWeaklyGoodRangeRealization
 verification:
   definition: accepted
   proof: not_applicable
@@ -32,10 +33,13 @@ verification:
 
 # The proper weakly good realization predicate
 
-**Statement.** Require a proper $\theta$-stable parabolic, an irreducible Levi Harish–Chandra module of infinitesimal parameter $\lambda_Z$, and a realization of the specified module by normalized cohomological induction in degree $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$. Require $\operatorname{Re}\langle\lambda_Z+\rho(\mathfrak u),\beta^\vee\rangle\ge 0$ for each nilradical root $\beta$.
+**Definition.** Let $X$ be a Harish–Chandra module. A proper weakly good realization of $X$ consists of a proper $\theta$-stable parabolic $\mathfrak q=\mathfrak l+\mathfrak u$, an irreducible Levi Harish–Chandra module $Z$ with infinitesimal parameter $\lambda_Z$, and an isomorphism $X\simeq R^S_{\mathfrak q}(Z)$, where $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$, such that
+$$
+\operatorname{Re}\langle\lambda_Z+\rho(\mathfrak u),\beta^\vee\rangle\geq 0
+\qquad\text{for every root }\beta\text{ of }\mathfrak u.
+$$
+Here $\rho(\mathfrak u)$ is the half-sum of the roots of $\mathfrak u$. The functor $R^S_{\mathfrak q}$ is the $S$-th right derived Zuckerman functor applied to algebraic coinduction of the inflated Levi module twisted by the determinant of the nilradical. The realization is in the good range if every displayed inequality is strict.
 
-**Proof plan.**
+**Lemma.** Every proper good-range realization is a proper weakly good realization.
 
-1. Use inflation with the nilradical determinant twist, followed by algebraic coinduction and the derived Zuckerman relation. The existing range implication sends a good-range realization to a weakly good one.
-
-**Scope.** Lean checks the realization predicates and proves the implication from good to weakly good. Nonvanishing, irreducibility and induction in stages remain in the supporting theory.
+**Proof.** Retain the same parabolic, Levi module, infinitesimal parameter and isomorphism. For each nilradical root $\beta$, the real part of the shifted pairing with $\beta^\vee$ is positive by hypothesis, hence nonnegative. This proves all the weak inequalities. $\square$

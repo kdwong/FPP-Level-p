@@ -16,8 +16,8 @@ universe a g v
 variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (Z : GKModule.{v} Q.leviPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (Z : Representations.{v} Q.leviPair)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "U" => UniversalEnvelopingAlgebra ℂ 𝔤
@@ -67,7 +67,11 @@ theorem oppositeInducedPair_isIrreducible_of_intersection
     obtain ⟨m, hm, hm₀⟩ := TauCeti.Subcomodule.ne_bot_iff.mp hS₀
     exact (Submodule.ne_bot_iff W).mpr ⟨m, hm, hm₀⟩
   obtain ⟨v, hv₀, hv⟩ := hMeet W hW
-  let f : TauCeti.Comodule.Hom ℂ B Z.V I.V := ⟨j, Q.oppositeGenerator_rational Z⟩
+  let f : TauCeti.Comodule.Hom ℂ B Z.V I.V := ⟨j, by
+    change _ = (Q.oppositeInducedPair Z).coact.comp j
+    unfold Representations.coact
+    rw [Q.oppositeInducedPair_coaction]
+    exact Q.oppositeGenerator_rational Z⟩
   letI := RationalComodule.quotient S
   let R := RationalComodule.kernel ((RationalComodule.quotientMap S).comp f)
   have hR (u : Z.V) : u ∈ R ↔ j u ∈ S := by

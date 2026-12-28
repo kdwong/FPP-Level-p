@@ -203,7 +203,14 @@ theorem compactPositive_grading_pos_iff (α : D.h.root) :
     by_contra hn
     have hn' : (α.1 D.positiveElement).re < 0 :=
       lt_of_le_of_ne (le_of_not_gt hn) (D.regular α)
-    exact hg.not_ge (C.compactRoot_grading_nonpositive α hn')
+    obtain ⟨β,hβ⟩ := exists_opposite_compactRoot α
+    have hneg (H : D.h) : β.1 H = -α.1 H := LinearMap.congr_fun hβ H
+    have hp : 0 < (β.1 D.positiveElement).re := by
+      rw [hneg,Complex.neg_re]
+      exact neg_pos.mpr hn'
+    have hnon := C.compactRoot_grading_nonnegative β hp
+    rw [hneg,Complex.neg_re] at hnon
+    exact hg.not_ge (neg_nonneg.mp hnon)
   · rintro ⟨hp, hn⟩
     exact lt_of_le_of_ne (C.compactRoot_grading_nonnegative α hp)
       (fun h ↦ hn (Complex.ext h.symm (C.compactRoot_grading_real α)))

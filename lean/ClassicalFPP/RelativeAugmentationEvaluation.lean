@@ -6,7 +6,7 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule
-open ClassicalFPP.GKModule Langlands.RealCoveringGroups
+open ClassicalFPP.Representations Langlands.RealCoveringGroups
 open scoped TensorProduct
 
 namespace ClassicalFPP.LieCochain
@@ -16,7 +16,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B)
@@ -35,7 +35,7 @@ local instance augmentationChainsAddGroup (n : ℕ) :
 
 /-- A pair morphism from a standard relative tensor term is determined on its
 exterior inducing generators, with no finiteness condition on the coefficient. -/
-theorem relativePairTensor_hom_ext (X Y : GKModule.{u} P) (n : ℕ)
+theorem relativePairTensor_hom_ext (X Y : Representations.{u} P) (n : ℕ)
     {f f' : tensorProduct (I n) X hB ⟶ Y}
     (h : ∀ (v : Fin n → g) (x : X.V),
       linearMap f (compactLieInducedGenerator H (Z n).action
@@ -92,7 +92,7 @@ theorem relativePairAugmentation_generator_zero (v : Fin 0 → g) :
 
 variable (hQ : Function.Surjective Q.inclusion)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  (X : GKModule.{u} P)
+  (X : Representations.{u} P)
 
 local notation "R" => relativePairProjectiveResolutionArbitrary H P Q hP hi hB hinc hder hQ X l hl h₁
 

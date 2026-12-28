@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.CompactEvaluation
 import SharedGK.DerivedSquare
 import SharedGK.DerivedCoefficient
@@ -33,16 +34,12 @@ local notation "o" => opposed Q hb
 local notation "b" => compactAtLevi C
 local notation "s" => HarishChandraPair.CompactMap.subpair (compactMap Q ha hb) h b
 
-open GKModule
+open Representations
 
 local notation "P₀" => P.compactLiePair C.ambientPoints
 local notation "Q₀" => Q.compactLieAtLeviGroup C.ambientPoints
 local notation "T" => compactPresentation C
 local notation "U" => compactAtLeviPresentation C
-local notation "E" => ambientIdentity ha P
-local notation "F" => restrictedIdentity Q hb
-local notation "E₀" => GKModule.presentation (P := P₀) T
-local notation "F₀" => GKModule.presentation (P := Q₀) U
 local notation "u" => Q.compactPairRestriction
 local notation "u₀" => Q.compactLiePairRestriction C.ambientPoints
 local notation "c" => Q.restriction.toCoalgHom.toLinearMap
@@ -54,6 +51,8 @@ local notation "aP" => P.compactLiePair_adjoint C.ambientPoints
 local notation "aQ" => Q.compactLieAtLeviGroup_adjoint C.ambientPoints
 local notation "K₁" => restrictLieFunctor P.k.incl iP aP
 local notation "K₂" => restrictLieFunctor P.k.incl iQ aQ
+local notation "ξ" => lieRestrictionIso (G := P.pairCoordinates) P₀ iP aP
+local notation "χ" => lieRestrictionIso (G := Q.ambientPair) Q₀ iQ aQ
 local notation "Γ" => zuckermanFunctor (Q := Q.ambientPair) P.preservesBracket c
 local notation "Γ₀" => zuckermanFunctor (Q := Q₀) dP c
 local notation "β" => RationalInduction.zuckermanLieRestrictionIso P.k u u₀ rfl C.leviPoints
@@ -70,20 +69,28 @@ set_option synthInstance.maxHeartbeats 60000
 set_option maxHeartbeats 350000 in
 /-- The evaluation isomorphism in every derived degree for the compact Lie algebra. -/
 def compactEvaluation (n : ℕ) :
-    Γ₁ n ⋙ (E₀).functor ≅ (F₀).functor ⋙ (s).rightZuckerman n :=
-  coefficientRightZuckerman T U u₀ s (fun _ ↦ rfl) dP dQ n
+    letI := ambientPresentation P C.ambient_isLinearlyReductive
+    letI := restrictedPresentation Q C.levi_isLinearlyReductive
+    Γ₁ n ≅ (s).rightZuckerman n := by
+  letI := ambientPresentation P C.ambient_isLinearlyReductive
+  letI := restrictedPresentation Q C.levi_isLinearlyReductive
+  exact coefficientRightZuckerman T U u₀ s (fun _ ↦ rfl) dP dQ n
 
 open RationalInduction
 
-set_option maxHeartbeats 650000 in
+set_option maxHeartbeats 750000 in
 set_option backward.isDefEq.respectTransparency false in
-/-- Restricting after evaluation or evaluating after restriction gives the
-same compact comparison in each derived degree. -/
-theorem compactEvaluation_derived_square (X : GKModule.{0} Q.ambientPair) (n : ℕ) :
-    (E₀).functor.map ((Q.zuckermanDerived_compactLieIso C.ambientPoints C.leviPoints n).hom.app X) ≫
-        (compactEvaluation C n).hom.app ((K₂).obj X) =
-      (h).restrict.map ((zuckermanIdentity Q ha hb n).hom.app X) ≫
-        ((r).changeRightZuckerman h b n).hom.app ((F).functor.obj X) := by
+/-- Compact restriction commutes with the comparison in each derived degree. -/
+theorem compactEvaluation_derived_square (X : GK.{0} (restricted Q hb)) (n : ℕ) :
+    letI := ambientPresentation P C.ambient_isLinearlyReductive
+    letI := restrictedPresentation Q C.levi_isLinearlyReductive
+    (Q.zuckermanDerived_compactLieIso C.ambientPoints C.leviPoints n).hom.app X ≫
+        (compactEvaluation C n).hom.app ((K₂).obj X) ≫
+        ((s).rightZuckerman n).map ((χ).hom.app X) =
+      (ξ).hom.app ((Γ₂ n).obj X) ≫ (h).restrict.map ((zuckermanIdentity Q ha hb n).hom.app X) ≫
+        ((r).changeRightZuckerman h b n).hom.app X := by
+  letI := ambientPresentation P C.ambient_isLinearlyReductive
+  letI := restrictedPresentation Q C.levi_isLinearlyReductive
   let _ := enoughInjectives Q.ambient_preservesBracket
   let _ := enoughInjectives dQ
   let _ : (K₁).PreservesHomology :=
@@ -98,40 +105,13 @@ theorem compactEvaluation_derived_square (X : GKModule.{0} Q.ambientPair) (n : �
   let _ := (h).exact_restriction
   let _ := (b).exact_restriction
   let _ := (b).restriction_preservesInjectives
-  let _ : (E).functor.Additive := ⟨by intros; exact GK.hom_ext rfl⟩
-  let _ : (E).functor.PreservesHomology :=
-    evaluation_exact (P := P.pairCoordinates) R
-  let _ : (F).functor.Additive := ⟨by intros; exact GK.hom_ext rfl⟩
-  let _ : (F).functor.PreservesHomology :=
-    evaluation_exact (P := Q.ambientPair) (restrictedPresentation Q hb)
-  let _ : (E₀).functor.Additive := ⟨by intros; exact GK.hom_ext rfl⟩
-  let _ : (E₀).functor.PreservesHomology :=
-    evaluation_exact (P := P₀) T
-  let _ : (F₀).functor.Additive := ⟨by intros; exact GK.hom_ext rfl⟩
-  let _ : (F₀).functor.PreservesHomology :=
-    evaluation_exact (P := Q₀) U
-  let _ : (F).functor.PreservesInjectiveObjects :=
-    evaluation_preservesInjectives (P := Q.ambientPair) (restrictedPresentation Q hb)
-  let _ : (F₀).functor.PreservesInjectiveObjects :=
-    evaluation_preservesInjectives (P := Q₀) U
   let _ : (s).zuckerman.Additive := (s).zuckerman_additive
   let _ : (r).zuckerman.Additive := (r).zuckerman_additive
-  let e : (K₁) ⋙ (E₀).functor ⟶ (E).functor ⋙ (h).restrict :=
-    { app Y := 𝟙 _
-      naturality _ _ _ := GK.hom_ext rfl }
-  let k : (K₂) ⋙ (F₀).functor ⟶ (F).functor ⋙ (b).restrict :=
-    { app Y := 𝟙 ((b).restrict.obj ((F).functor.obj Y))
-      naturality _ _ _ := GK.hom_ext rfl }
-  have he := RightDerived.projectionIso_square («Γ» := Γ) («Γ₁» := Γ₀)
+  exact RightDerived.projectionIso_square («Γ» := Γ) («Γ₁» := Γ₀)
     («Γ₂» := (r).zuckerman) (Γ' := (s).zuckerman)
-    β ζ ζ₀ ((r).changeZuckerman h b) e k
-    (by
-      intro Y
-      simp only [e, k, Category.id_comp]
-      exact (compactEvaluation_square C Y).symm) X n
-  simp only [e, k, Category.id_comp] at he
-  erw [((s).zuckerman.rightDerived n).map_id ((b).restrict.obj ((F).functor.obj X)),
-    Category.comp_id] at he
-  exact he
+    (A₁ := K₁) (A₂ := 𝟭 _) (B₁ := 𝟭 _) (B₂ := (h).restrict)
+    (F₁ := K₂) (F₂ := 𝟭 _) (G₁ := 𝟭 _) (G₂ := (b).restrict)
+    β ζ ζ₀ ((r).changeZuckerman h b) (ξ).hom (χ).hom
+    (fun Y ↦ (compactEvaluation_square C Y).symm) X n
 
 end ClassicalFPP.ABPTV

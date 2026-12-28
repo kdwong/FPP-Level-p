@@ -1,6 +1,6 @@
+import SharedGK.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFinite
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionGenerators
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraModules
 
 /-! Compatibility on a compact real form.
 

@@ -1,7 +1,7 @@
 import ClassicalFPP.BernsteinTensorProjection
 
 noncomputable section
-open CategoryTheory ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open CategoryTheory ClassicalFPP.Representations ClassicalFPP.RationalComodule
 
 namespace ClassicalFPP.PairHecke
 universe u
@@ -14,13 +14,13 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C]
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g}
-  (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
   (hC : AlgebraicPointsSeparate C) (hB : AlgebraicPointsSeparate B)
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V]
 
 local instance bernsteinReciprocityFinite : FiniteDimensional ℂ (restrictCompact r T).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
@@ -41,7 +41,7 @@ set_option maxHeartbeats 700000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Tensor projection and Bernstein reciprocity commute with tensor–Hom transposition. -/
 theorem bernsteinTensorProjection_reciprocity
-    (X : GKModule.{u} Q) (Y : GKModule.{u} P)
+    (X : Representations.{u} Q) (Y : Representations.{u} P)
     (f : (Ind).obj ((F₀).obj X) ⟶ Y) :
     (a).homEquiv X ((G).obj Y)
         ((b).homEquiv ((Ind).obj X) Y ((p).hom.app X ≫ f)) ≫ (e).hom.app Y =

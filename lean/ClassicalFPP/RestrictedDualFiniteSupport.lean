@@ -2,7 +2,7 @@ import ClassicalFPP.PairDualCompletionRestriction
 
 noncomputable section
 
-open CategoryTheory WithConv ClassicalFPP.RationalComodule ClassicalFPP.GKModule ClassicalFPP.CompactHecke
+open CategoryTheory WithConv ClassicalFPP.RationalComodule ClassicalFPP.Representations ClassicalFPP.CompactHecke
 open scoped TensorProduct
 
 namespace ClassicalFPP.PairHecke
@@ -10,7 +10,7 @@ namespace ClassicalFPP.PairHecke
 universe u
 
 variable {B g ι : Type u} [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation]
   (D : ι → TauCeti.Subcoalgebra ℂ B)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
@@ -24,7 +24,7 @@ include hDfin in
 pairing separates the original coefficient and the transposed compact local
 identities have finite-dimensional images. -/
 theorem surjective_restrictedDual_of_separating_finiteSupport
-    {X Y : GKModule.{u} P} (f : X ⟶ restrictedDualModule Y hB hP)
+    {X Y : Representations.{u} P} (f : X ⟶ restrictedDualModule Y hB hP)
     (hsep : ∀ v : Y.V, (∀ x : X.V, restrictedDualEvaluation Y.coaction hB (linearMap f x) v = 0) → v = 0)
     (hfin : ∀ s : Finset ι, FiniteDimensional ℂ (LinearMap.range (CompactHecke.inverseCut D hD Y.coaction s))) :
     Function.Surjective (linearMap f) := by
@@ -51,6 +51,10 @@ theorem surjective_restrictedDual_of_separating_finiteSupport
   obtain ⟨x, hx⟩ := (LinearMap.flip_injective_iff₂.mp hβ) (V.subtype.dualMap (ev φ))
   have he (t : T.V) (v : Y.V) : ev (action D hD hDfin hP T b t) v = ev t (A v) := by
     have h := pairAction_compact_apply D hD hDfin hP T a t
+    have hT : T.coaction = restrictedDualCoaction Y.coaction hB :=
+      (inferInstance : P.Presentation).action_injective (Representations.action_coaction T)
+    unfold Representations.coact at h
+    rw [hT] at h
     exact (congrArg (fun u : T.V ↦ ev u v) h).trans
       (LinearMap.congr_fun (restrictedDual_fullDualAction Y.coaction hB
         (a : WithConv (B →ₗ[ℂ] ℂ)) t) v)

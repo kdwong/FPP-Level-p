@@ -8,10 +8,10 @@ noncomputable section
 open CategoryTheory WithConv ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (X : GKModule P) (γ : PairConjugation P)
+  {P : GKCoordinates B g} [P.Presentation] (X : Representations P) (γ : PairConjugation P)
 
 /-- Hermitian invariance for an algebraic pair with a specified real conjugation. -/
 structure InvariantHermitianForm where
@@ -58,7 +58,7 @@ theorem isUnitarizable_of_transferred_negative_character (H : X.InvariantHermiti
   by_contra hne
   exact signature_component_ne_zero_of_independent c χL χK hind hne hK
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations
 
 namespace ClassicalFPP.CartanPair
 
@@ -66,7 +66,7 @@ open LieAlgebra Langlands.RealCoveringGroups
 
 variable {A₀ g₀ : Type*} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
-  [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] (P : CartanPair A₀ g₀) (hP : P.AdjointDefinedOverReal)
+  [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] (P : CartanPair A₀ g₀) [P.pairCoordinates.Presentation] (hP : P.AdjointDefinedOverReal)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
@@ -117,7 +117,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hP : P.AdjointDefinedOverReal)
 
 local notation "I" => Q.rightCohomologicalInduction
@@ -125,7 +125,7 @@ local notation "γL" => Q.leviPairConjugation hP
 
 /-- The strict good-range converse, stated for the normalized algebraic derived functor. -/
 def GoodRangeReflectsUnitarizability : Prop :=
-  ∀ (Z : GKModule.{u} Q.leviPair) (lam : Module.Dual ℂ Q.C.h),
+  ∀ (Z : Representations.{u} Q.leviPair) (lam : Module.Dual ℂ Q.C.h),
     Z.IsHarishChandra → Z.IsIrreducible → Q.HasLeviInfinitesimalCharacter Z lam →
     (∀ β, 0 < Q.shiftedPairing lam β) →
     (I Q.degree Z).IsUnitarizable (P.pairCoordinatesConjugation hP) → Z.IsUnitarizable γL
@@ -134,7 +134,7 @@ def GoodRangeReflectsUnitarizability : Prop :=
 under the same strict good-range hypotheses. -/
 theorem goodRange_nonunitarizable_of_reflection
     (hreflect : Q.GoodRangeReflectsUnitarizability hP)
-    (Z : GKModule.{u} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
+    (Z : Representations.{u} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
     (hHC : Z.IsHarishChandra) (hZ : Z.IsIrreducible)
     (hχ : Q.HasLeviInfinitesimalCharacter Z lam)
     (hgood : ∀ β, 0 < Q.shiftedPairing lam β)

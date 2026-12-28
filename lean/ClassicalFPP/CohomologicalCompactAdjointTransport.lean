@@ -8,7 +8,7 @@ import ClassicalFPP.CompactBernsteinComparison
 noncomputable section
 
 open CategoryTheory Langlands.RealCoveringGroups WithConv
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.RationalInduction
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.RationalInduction
 open ClassicalFPP.PairHecke
 open scoped TensorProduct
 
@@ -19,7 +19,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
@@ -57,7 +57,7 @@ local notation "eC" => zuckermanLieRestrictionCoefficientIso P.k (r) (s) rfl hB 
 local notation "G" => tensorRight (finiteDualModule hB (Uₖ₀)) hB
 
 /-- The transpose of the inducing Lie algebra action after compact Lie restriction. -/
-def cohomologicalCompactAdjointCoefficient (X : GKModule.{u} Q.ambientPair) :
+def cohomologicalCompactAdjointCoefficient (X : Representations.{u} Q.ambientPair) :
     (ResM).obj X ⟶ (G).obj ((ResM).obj X) :=
   (ResM).map ((ν).app X) ≫ (eC).hom.app X
 
@@ -74,8 +74,8 @@ set_option maxRecDepth 6500 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The compact Lie comparison transports ambient Zuckerman evaluation to
 the compact derived image of the inducing coefficient transpose. -/
-theorem zuckermanCompactLie_adjointAction (X : GKModule.{u} Q.ambientPair)
-    (I : CategoryTheory.InjectiveResolution X) (n : ℕ) (T : GKModule.{u} (KPair))
+theorem zuckermanCompactLie_adjointAction (X : Representations.{u} Q.ambientPair)
+    (I : CategoryTheory.InjectiveResolution X) (n : ℕ) (T : Representations.{u} (KPair))
     (f : T ⟶ (ResK).obj (((RΓ) n).obj X)) :
     (a) f ≫ ((eR) n).hom.app X =
       (tensorRightHomIso hC T (Uₖ)).inv.app (((RΓₖ) n).obj ((ResM).obj X))
@@ -107,7 +107,7 @@ variable {ι κ : Type u} [DecidableEq ι] [DecidableEq κ]
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
 
 private abbrev adjointAmbientBernstein (n : ℕ) :
-    GKModule.{u} Q.ambientPair ⥤ GKModule.{u} P.pairCoordinates :=
+    Representations.{u} Q.ambientPair ⥤ Representations.{u} P.pairCoordinates :=
   let _ := PairHecke.enoughProjectives S hS hSfin Q.ambient_preservesBracket
   bernsteinDerived D hD hDfin S hS hSfin (r) P.preservesBracket Q.ambient_preservesBracket n
 
@@ -117,7 +117,7 @@ local notation "eB" => Q.bernsteinDerived_compactLieIso D hD hDfin S hS hSfin hC
 
 /-- A projective coefficient resolution restricts to a projective resolution
 for the compact Lie algebra. -/
-def cohomologicalCompactProjectiveResolution (X : GKModule.{u} Q.ambientPair)
+def cohomologicalCompactProjectiveResolution (X : Representations.{u} Q.ambientPair)
     (J : ProjectiveResolution X) : ProjectiveResolution ((ResM).obj X) := by
   let _ : (ResM).PreservesHomology :=
     restrictLie_preservesHomology P.k Q.ambientPair (MPair) Q.ambient_preservesBracket (hq) (iq) (dq)
@@ -132,10 +132,10 @@ set_option maxRecDepth 6500 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The compact Lie comparison transports ambient Bernstein evaluation to
 the compact derived image of the same inducing coefficient transpose. -/
-theorem bernsteinCompactLie_adjointAction (X : GKModule.{u} Q.ambientPair)
-    (J : ProjectiveResolution X) (n : ℕ) (T : GKModule.{u} (KPair))
+theorem bernsteinCompactLie_adjointAction (X : Representations.{u} Q.ambientPair)
+    (J : ProjectiveResolution X) (n : ℕ) (T : Representations.{u} (KPair))
     (f : T ⟶ (ResK).obj (((BΓ) n).obj X)) :
-    let _ : EnoughProjectives (GKModule.{u} (MPair)) := PairHecke.enoughProjectives S hS hSfin (hM)
+    let _ : EnoughProjectives (Representations.{u} (MPair)) := PairHecke.enoughProjectives S hS hSfin (hM)
     (a) f ≫ ((eB) n).hom.app X =
       (tensorRightHomIso hC T (Uₖ)).inv.app (((BΓₖ) n).obj ((ResM).obj X))
         (f ≫ ((eB) n).hom.app X ≫
@@ -143,9 +143,9 @@ theorem bernsteinCompactLie_adjointAction (X : GKModule.{u} Q.ambientPair)
           (bernsteinDerivedContragredientProjectionObj D hD hDfin S hS hSfin (s) (hK) (hM)
             i₀ h₀ hC hB (Uₖ) ((Jₖ) X J) n).inv) := by
   intro _
-  let _ : EnoughProjectives (GKModule.{u} Q.ambientPair) :=
+  let _ : EnoughProjectives (Representations.{u} Q.ambientPair) :=
     PairHecke.enoughProjectives S hS hSfin Q.ambient_preservesBracket
-  let _ : EnoughProjectives (GKModule.{u} (MPair)) := PairHecke.enoughProjectives S hS hSfin (hM)
+  let _ : EnoughProjectives (Representations.{u} (MPair)) := PairHecke.enoughProjectives S hS hSfin (hM)
   let _ : (ResK).PreservesHomology :=
     restrictLie_preservesHomology P.k P.pairCoordinates (KPair) P.preservesBracket (hp) (ip) (dp)
   let _ : (ResM).PreservesHomology :=

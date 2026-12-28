@@ -7,7 +7,7 @@ noncomputable section
 set_option quotPrecheck false
 
 open CategoryTheory LieAlgebra LieModule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct Classical
 
 namespace ClassicalFPP.BottomLayerCartan
@@ -17,8 +17,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P} (C : BottomLayerCartan D Q)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "hC" => C.ambientPoints
@@ -142,11 +142,11 @@ prescribed weight on the Levi centre by a sum of radical roots.
 Equality of real parts at the grading element forces equality on
 the entire compact Cartan subspace central in the Levi. -/
 theorem rightInduction_leviCenter_grading
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (param : Module.Dual ℂ Q.C.h) (hχ : Q.HasLeviInfinitesimalCharacter Z param)
     (τ : LeviCompactType B) (ξ : C.Weight) (hτ : C.IsLeviHighestWeight τ ξ)
     (hτocc : τ.Occurs Z.coaction)
-    (n : ℕ) (T : GKModule.{u} K) [FiniteDimensional ℂ T.V]
+    (n : ℕ) (T : Representations.{u} K) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (η : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = η A • v)
     (hpos : ∀ x : positiveRootSubalgebra D.h D.positiveElement, T.action (x : P.k) v = 0)
@@ -200,12 +200,12 @@ in every cohomological degree other than the middle degree. Each omitted
 positive root and each included negative root contributes its own positive
 real grading to the defect. -/
 theorem rightInduction_leviCenter_grading_strict_of_degree_ne
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (param : Module.Dual ℂ Q.C.h) (hχ : Q.HasLeviInfinitesimalCharacter Z param)
     (τ : LeviCompactType B) (ξ : C.Weight) (hτ : C.IsLeviHighestWeight τ ξ)
     (hτocc : τ.Occurs Z.coaction)
     (n : ℕ) (hn : n ≠ Q.degree)
-    (T : GKModule.{u} K) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} K) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (η : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = η A • v)
     (hpos : ∀ x : positiveRootSubalgebra D.h D.positiveElement, T.action (x : P.k) v = 0)

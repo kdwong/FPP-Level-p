@@ -5,21 +5,21 @@ import ClassicalFPP.PairProducts
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TauCeti.Comodule
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 
 namespace ClassicalFPP.SectionThree
 
 universe u v
 
 variable {B g : Type u} {U : Type v} [CommRing B] [Bialgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} [AddCommGroup U] [Module ℂ U]
+  {P : GKCoordinates B g} [P.Presentation] [AddCommGroup U] [Module ℂ U]
   [TauCeti.Comodule ℂ B U] [FiniteDimensional ℂ U]
 
-local notation "M" X => @Hom ℂ B U (GKModule.V X) _ _ _ _ _ _ inferInstance _ _ (GKModule.coaction X)
+local notation "M" X => @Hom ℂ B U (Langlands.HarishChandra.GK.V X) _ _ _ _ _ _ inferInstance _ _ (Representations.coaction X)
 local notation "rational" f => toComoduleHom (morphism_intertwines f)
 
 theorem liftCompactMapThroughImage (hB : IsLinearlyReductive.{u} B)
-    {W Y : GKModule.{u} P} (f : W ⟶ Y) (t : M Y)
+    {W Y : Representations.{u} P} (f : W ⟶ Y) (t : M Y)
     (ht : ∀ x, t x ∈ (linearMap f).range) :
     ∃ s : M W, ∀ x, linearMap f (s x) = t x := by
   letI := W.coaction
@@ -37,7 +37,7 @@ theorem liftCompactMapThroughImage (hB : IsLinearlyReductive.{u} B)
   obtain ⟨s, hs⟩ := postcompose_surjective hB p hp j
   exact ⟨s, fun x ↦ congrArg Subtype.val (DFunLike.congr_fun hs x)⟩
 
-private theorem surjective_to_irreducible {N L : GKModule.{u} P}
+private theorem surjective_to_irreducible {N L : Representations.{u} P}
     (hL : L.IsIrreducible) (f : N ⟶ L) (hf : f ≠ 0) :
     Function.Surjective (linearMap f) := by
   letI := N.coaction
@@ -63,16 +63,16 @@ private theorem surjective_to_irreducible {N L : GKModule.{u} P}
 /-- An irreducible subquotient detected by a finite-dimensional compact
 coefficient passes across two exact sequences when the obstruction
 modules admit no maps from that coefficient. -/
-theorem _root_.ClassicalFPP.GKModule.IsSubquotient.transfer_of_compactMultiplicity
+theorem _root_.ClassicalFPP.Representations.IsSubquotient.transfer_of_compactMultiplicity
     (hB : IsLinearlyReductive.{u} B)
-    {W Y X D C L : GKModule.{u} P} (f : W ⟶ Y) (p : W ⟶ X)
+    {W Y X D C L : Representations.{u} P} (f : W ⟶ Y) (p : W ⟶ X)
     (d : D ⟶ W) (c : Y ⟶ C)
     (hex₁ : LinearMap.range (linearMap f) = LinearMap.ker (linearMap c))
     (hex₂ : LinearMap.range (linearMap d) = LinearMap.ker (linearMap p))
     (hD : ∀ s : M D, s = 0) (hC : ∀ s : M C, s = 0)
     (hL : L.IsIrreducible) (hT : ∃ t : M L, t ≠ 0)
-    (hsub : GKModule.IsSubquotient L Y) :
-    GKModule.IsSubquotient L X := by
+    (hsub : Representations.IsSubquotient L Y) :
+    Representations.IsSubquotient L X := by
   obtain ⟨N, i, q, hi, hq⟩ := hsub
   obtain ⟨t, ht⟩ := hT
   letI := D.coaction
@@ -90,18 +90,15 @@ theorem _root_.ClassicalFPP.GKModule.IsSubquotient.transfer_of_compactMultiplici
   obtain ⟨e, he⟩ := liftCompactMapThroughImage hB f ((rational i).comp s) hmem
   let Z := productPair W N
   let k : Z ⟶ Y := productFst W N ≫ f - productSnd W N ≫ i
-  let K := (linearKernel k).asGKModule
+  let K := (linearKernel k).asGK
   let a : K ⟶ W := kernelInclusion k ≫ productFst W N
   let b : K ⟶ N := kernelInclusion k ≫ productSnd W N
   have hab : a ≫ f = b ≫ i := by
     apply sub_eq_zero.mp
     simpa only [a, b, k, Category.assoc, Preadditive.comp_sub] using kernelInclusion_comp k
-  letI := Z.coaction
-  letI := K.coaction
-  let w : M Z := RationalComodule.productLift W.coaction N.coaction e s
-  let v : M K := w.codRestrict (linearKernel k).carrier (fun x ↦ by
-    change linearMap f (e x) - linearMap i (s x) = 0
-    exact sub_eq_zero.mpr (he x))
+  let v (x : U) : K.V :=
+    (⟨(e x, s x), show linearMap f (e x) - linearMap i (s x) = 0 from
+      sub_eq_zero.mpr (he x)⟩ : (linearKernel k).carrier)
   let r := a ≫ p
   let l := b ≫ q
   have hl : l ≠ 0 := by
@@ -116,7 +113,7 @@ theorem _root_.ClassicalFPP.GKModule.IsSubquotient.transfer_of_compactMultiplici
   let j := kernelInclusion r
   have hj : j ≫ l = 0 := by
     by_contra hne
-    letI := (linearKernel r).asGKModule.coaction
+    letI := (linearKernel r).asGK.coaction
     obtain ⟨v₀, hv₀⟩ := postcompose_surjective hB (rational (j ≫ l))
       (surjective_to_irreducible hL (j ≫ l) hne) t
     have hjap : (j ≫ a) ≫ p = 0 := by
@@ -167,18 +164,18 @@ theorem _root_.ClassicalFPP.GKModule.IsSubquotient.transfer_of_compactMultiplici
 
 /-- Surjectivity and injectivity on the detecting compact multiplicity
 suffice to transfer the irreducible subquotient. -/
-theorem _root_.ClassicalFPP.GKModule.IsSubquotient.transfer_of_multiplicity_maps
+theorem _root_.ClassicalFPP.Representations.IsSubquotient.transfer_of_multiplicity_maps
     (hB : IsLinearlyReductive.{u} B)
-    {W Y X L : GKModule.{u} P} (f : W ⟶ Y) (p : W ⟶ X)
+    {W Y X L : Representations.{u} P} (f : W ⟶ Y) (p : W ⟶ X)
     (hf : letI := W.coaction; letI := Y.coaction
       Function.Surjective (postcompose (U := U) (rational f)))
     (hp : letI := W.coaction; letI := X.coaction
       Function.Injective (postcompose (U := U) (rational p)))
     (hL : L.IsIrreducible) (hT : ∃ t : M L, t ≠ 0)
-    (hsub : GKModule.IsSubquotient L Y) :
-    GKModule.IsSubquotient L X := by
-  let D := (linearKernel p).asGKModule
-  let C := (linearImage f).quotientGKModule
+    (hsub : Representations.IsSubquotient L Y) :
+    Representations.IsSubquotient L X := by
+  let D := (linearKernel p).asGK
+  let C := (linearImage f).quotientGK
   letI := D.coaction
   letI := C.coaction
   letI := W.coaction

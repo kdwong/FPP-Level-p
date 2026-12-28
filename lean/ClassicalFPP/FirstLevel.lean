@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.IsotypicEvaluation
 
 /-! The space in Definition 2.1, for a supplied family of compact types.

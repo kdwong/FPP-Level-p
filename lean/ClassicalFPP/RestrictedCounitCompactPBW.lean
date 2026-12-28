@@ -7,7 +7,7 @@ set_option quotPrecheck false
 set_option maxHeartbeats 1100000
 
 open CategoryTheory CategoryTheory.Limits LieAlgebra Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule TauCeti.Comodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule TauCeti.Comodule
 open scoped TensorProduct
 
 namespace ClassicalFPP
@@ -23,8 +23,8 @@ namespace BottomLayerCartan
 open TauCeti.UniversalEnvelopingAlgebra
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-variable {P : CartanPair A₀ g₀} {B : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B} (C : BottomLayerCartan D Q)
+variable {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {B : Type u} [CommRing B] [HopfAlgebra ℂ B]
+  {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
 
 local notation "hC" => C.ambientPoints
 local notation "K" => P.compactLiePair hC
@@ -38,7 +38,7 @@ local notation:max "E" n:arg => (R).obj (envelopingPBWPair P.pairCoordinates P.p
 /-- A compact map into the ambient enveloping span of a second compact map
 factors through evaluation at one finite filtration degree. -/
 private theorem exists_compactPBW_factor_of_envelopingSpan
-    {X : GKModule.{u} P.pairCoordinates} {T W : GKModule.{u} K}
+    {X : Representations.{u} P.pairCoordinates} {T W : Representations.{u} K}
     [FiniteDimensional ℂ T.V] (f : W ⟶ (R).obj X) (g : T ⟶ (R).obj X)
     (hg : ∀ v, linearMap g v ∈ Submodule.span ℂ
       (Set.range fun d : U × W.V ↦ ρ X.action d.1 (linearMap f d.2))) :
@@ -53,8 +53,10 @@ private theorem exists_compactPBW_factor_of_envelopingSpan
         linearMap (a m) := by
       apply TensorProduct.ext'
       intro w z
-      rw [LinearMap.comp_apply, TensorProduct.map_tmul, LinearMap.id_apply]
-      simp only [a, Q.compactHom_envelopingPBWAction_apply] <;> rfl
+      exact (congrArg (linearMap (a n))
+        (TensorProduct.map_tmul (LinearMap.id : W.V →ₗ[ℂ] W.V) j w z)).trans
+          ((Q.compactHom_envelopingPBWAction_apply hC n f w (j z)).trans
+            (Q.compactHom_envelopingPBWAction_apply hC m f w z).symm)
     rintro _ ⟨v, rfl⟩
     exact ⟨TensorProduct.map LinearMap.id j v, LinearMap.congr_fun he v⟩
   have hspan (y : X.V) (hy : y ∈ Submodule.span ℂ
@@ -98,7 +100,7 @@ private theorem exists_compactPBW_factor_of_envelopingSpan
 the prescribed lowest compact type. The determining map can therefore be
 chosen in a finite enveloping filtration degree. -/
 theorem exists_reverseCompactPBW_of_restrictedCounit
-    (Z : GKModule.{u} Q.leviPair) (hZ : Z.IsIrreducible)
+    (Z : Representations.{u} Q.leviPair) (hZ : Z.IsIrreducible)
     (lam : Module.Dual ℂ Q.C.h) (hχ : Q.HasLeviInfinitesimalCharacter Z lam)
     (τ : LeviCompactType B) (ξ μ a : C.Weight)
     (hτ : C.IsLeviHighestWeight τ ξ) (hτocc : τ.Occurs Z.coaction)
@@ -140,18 +142,15 @@ theorem exists_reverseCompactPBW_of_restrictedCounit
   let N : I.StableSubmodule :=
     ⟨lieStableSubcomoduleOfConnected hC C.ambientConnected S (fun x v hv ↦
       (LinearMap.congr_fun (I.differential x) v) ▸ hstable (P.inclusion x) v hv), hstable⟩
-  let M := N.asGKModule
+  let M := N.asGK
   let i : M ⟶ I := ofMap N.inclusion N.inclusion_intertwines
   have hi : Function.Injective (linearMap i) := Subtype.val_injective
   letI : Mono i := mono_of_injective _ hi
   letI := W.coaction
   letI := M.coaction
-  letI := ((R).obj I).coaction
-  letI := ((R).obj M).coaction
-  let fc := toComoduleHom (morphism_intertwines f)
-  let fI : Hom ℂ (ℂ ⊗[ℝ] A₀) W.V I.V := fc
-  let f₀ := fI.codRestrict N.carrier hfS
-  let f' : W ⟶ (R).obj M := (fullCompactHomEquiv (P.compactLiePair_full hC) W ((R).obj M)).symm f₀
+  let fI := P.compactRestrictionHomEquiv hC W I f
+  let f' : W ⟶ (R).obj M :=
+    (P.compactRestrictionHomEquiv hC W M).symm (N.codRestrictHom fI hfS)
   have hfi : f' ≫ (R).map i = f := by apply hom_ext; rfl
   have hf' : f' ≠ 0 := by
     intro he

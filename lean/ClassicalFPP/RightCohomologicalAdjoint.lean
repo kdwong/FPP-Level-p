@@ -8,7 +8,7 @@ open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
 
-open GKModule Langlands.RealCoveringGroups
+open Representations Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -17,14 +17,14 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "Coord" => ℂ ⊗[ℝ] A₀
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 
-private abbrev ambientAdjointModule (P : CartanPair A₀ g₀) :
-    GKModule.{u} P.pairCoordinates :=
+private abbrev ambientAdjointModule (P : CartanPair A₀ g₀) [P.pairCoordinates.Presentation] :
+    Representations.{u} P.pairCoordinates :=
   adjointModule (A := Coord) (g := 𝔤) P.pairCoordinates P.preservesBracket P.adjoint_differential
 
 local notation "T" => ambientAdjointModule P
@@ -41,13 +41,13 @@ local notation "ν" => restrictedAdjointAction (C := Coord) (B := B) (g := 𝔤)
   (P := P.pairCoordinates) (Q := Q.ambientPair) (ρ) P.preservesBracket P.adjoint_differential hB
 local notation "νᵛ" => transposeTensorEvaluation hB (restrictCompact (ρ) (T)) (ν)
 
-private abbrev normalizedCoefficient (Z : GKModule.{u} Q.leviPair) : GKModule.{u} Q.ambientPair :=
+private abbrev normalizedCoefficient (Z : Representations.{u} Q.leviPair) : Representations.{u} Q.ambientPair :=
   Q.normalizedCoinduced.{u, u, u} Z
 
 set_option maxHeartbeats 500000 in
 /-- The Lie action on normalized right cohomological induction is computed by
 the transpose of the action on its normalized coinduced coefficient. -/
-theorem rightCohomologicalInduction_adjointAction (Z : GKModule.{u} Q.leviPair)
+theorem rightCohomologicalInduction_adjointAction (Z : Representations.{u} Q.leviPair)
     (I : CategoryTheory.InjectiveResolution (normalizedCoefficient Q Z)) (n : ℕ) :
     (adjointActionCurried (A := Coord) (g := 𝔤)
       P.pairCoordinates P.preservesBracket P.adjoint_differential hC).app

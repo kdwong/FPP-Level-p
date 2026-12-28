@@ -8,13 +8,13 @@ noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule
 open scoped ComplexConjugate
 
-namespace ClassicalFPP.GKModule.InvariantHermitianForm
+namespace ClassicalFPP.Representations.InvariantHermitianForm
 
 universe u
 
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℂ A]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g} {γ : PairConjugation P}
-  {S Y : GKModule.{u} P}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates A g} [P.Presentation] {γ : PairConjugation P}
+  {S Y : Representations.{u} P}
 
 /-- A nonzero invariant Hermitian form on an irreducible algebraic pair
 module is nondegenerate. -/
@@ -44,7 +44,7 @@ theorem nondegenerate_of_irreducible_pair (hA : AlgebraicPointsSeparate A)
       simpa only [hb, TauCeti.Subcomodule.mem_bot] using hmem
     · exfalso
       apply hf
-      apply GKModule.hom_ext
+      apply Representations.hom_ext
       ext w
       have hmem : w ∈ K.carrier := ht ▸ TauCeti.Subcomodule.mem_top w
       exact hmem
@@ -132,4 +132,4 @@ theorem kernel_eq_leftRadical_of_enveloping_generation
   kernel_eq_leftRadical_of_irreducible_quotient hA hP hY H hH q hq
     (vanishes_on_kernel_of_enveloping_generation H q E hgen hE)
 
-end ClassicalFPP.GKModule.InvariantHermitianForm
+end ClassicalFPP.Representations.InvariantHermitianForm

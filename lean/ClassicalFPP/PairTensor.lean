@@ -9,14 +9,14 @@ noncomputable section
 open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
 
 variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} (X Y : GKModule.{u} P)
+  {P : GKCoordinates A g} [R : P.Presentation] (X Y : Representations.{u} P)
 
 private def tensorAction : g →ₗ⁅ℂ⁆ Module.End ℂ (X.V ⊗[ℂ] Y.V) :=
   letI := LieRingModule.compLieHom X.V X.action
@@ -51,14 +51,11 @@ local notation "CY" => Y.coaction
 local notation "CT" => tensor ℂ A X.V Y.V
 
 /-- The tensor product of two algebraic joint modules, with the diagonal actions. -/
-abbrev tensorProduct : GKModule.{u} P :=
+abbrev tensorProduct : Representations.{u} P :=
   letI := CX
   letI := CY
-  { V := ModuleCat.of ℂ (X.V ⊗[ℂ] Y.V)
-    action := tensorAction X Y
-    coaction := CT
-    compatible := by
-      refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+  ofCoefficients (ModuleCat.of ℂ (X.V ⊗[ℂ] Y.V)) (tensorAction X Y) CT <| by
+      refine (GKCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
       · intro D
         apply TensorProduct.ext'
         intro v w
@@ -82,7 +79,15 @@ abbrev tensorProduct : GKModule.{u} P :=
               atPoint_action]
           simpa only [LinearMap.comp_apply, atPoint_tensor p P.adjoint CT,
             F, TensorProduct.lift.tmul, LieHom.coe_toLinearMap] using LinearMap.congr_fun ht t
-        exact LinearMap.congr_fun hz z }
+        exact LinearMap.congr_fun hz z
+
+theorem tensorProduct_coaction :
+    letI := CX
+    letI := CY
+    (tensorProduct X Y hA).coaction = CT := by
+  letI := CX
+  letI := CY
+  exact R.action_injective (action_coaction (tensorProduct X Y hA))
 
 @[simp] theorem tensorProduct_action_tmul (x : g) (v : X.V) (w : Y.V) :
     (tensorProduct X Y hA).action x (v ⊗ₜ[ℂ] w) =
@@ -90,7 +95,7 @@ abbrev tensorProduct : GKModule.{u} P :=
   tensorAction_tmul X Y x v w
 
 /-- Tensoring on the right with a fixed joint module is functorial. -/
-abbrev tensorRight : GKModule.{u} P ⥤ GKModule.{u} P where
+abbrev tensorRight : Representations.{u} P ⥤ Representations.{u} P where
   obj X := tensorProduct X Y hA
   map {X X'} f := ofMap ((linearMap f).rTensor Y.V) (by
     refine ⟨fun x z ↦ ?_, ?_⟩
@@ -108,6 +113,8 @@ abbrev tensorRight : GKModule.{u} P ⥤ GKModule.{u} P where
       let _ := tensor ℂ A X.V Y.V
       let _ := tensor ℂ A X'.V Y.V
       let h : Hom ℂ A X.V X'.V := ⟨linearMap f, (morphism_intertwines f).2.symm⟩
+      unfold Representations.coact
+      rw [tensorProduct_coaction, tensorProduct_coaction]
       exact (Hom.tensorMap h (Hom.id ℂ A Y.V)).map_coact.symm)
   map_id X := hom_ext (by
     apply TensorProduct.ext'
@@ -141,4 +148,4 @@ instance : (tensorRight Y hA).PreservesMonomorphisms where
   preserves f _ :=
     mono_of_injective _ (Module.Flat.rTensor_preserves_injective_linearMap (linearMap f) (injective_of_mono f))
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

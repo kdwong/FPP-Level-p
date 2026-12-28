@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.CompactBaseChange
 
 /-! Compatibility of the change-of-subalgebra isomorphism with evaluation. -/

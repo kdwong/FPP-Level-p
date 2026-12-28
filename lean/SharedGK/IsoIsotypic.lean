@@ -1,6 +1,6 @@
+import SharedGK.Basic
 import SharedGK.Inertia
 import ClassicalFPP.FirstLevel
-import SharedGK.Representations
 
 /-! Isotypic subspaces and the two indices of a form under an isomorphism. -/
 

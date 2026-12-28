@@ -1,3 +1,4 @@
+import ClassicalFPP.CartanEigenspaces
 import ClassicalFPP.SectionSixCoordinates
 import ClassicalFPP.ParabolicRhoTrace
 
@@ -23,15 +24,6 @@ variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "θ" => complexificationLieEquiv P.theta
-
-theorem parabolic_complexTheta_involutive : Function.Involutive θ := by
-  intro x
-  induction x using TensorProduct.induction_on with
-  | zero => simp
-  | add x y hx hy => simp only [map_add, hx, hy]
-  | tmul c x =>
-    simp only [complexificationLieEquiv_tmul]
-    rw [P.isCartan.1 x]
 
 theorem parabolic_complexTheta_grading : θ (Q.grading : 𝔤) = Q.grading := by
   obtain ⟨T, hT⟩ := Q.imaginary_compact

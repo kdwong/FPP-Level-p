@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.CharacterData
 
 noncomputable section
@@ -10,7 +11,7 @@ namespace ClassicalFPP
 attribute [local instance 100] LieRing.ofAssociativeRing
 open RationalComodule
 variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g}
 
 private theorem tangentFunctional_groupLike_inverse (c : GroupLike ℂ B)
     (D : AlgebraicGroupLieAlgebra ℂ B) :

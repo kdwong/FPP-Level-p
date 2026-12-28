@@ -1,7 +1,7 @@
 import SharedGK.MatrixCoefficientMap
 import ClassicalFPP.RationalLieAction
 import ClassicalFPP.RationalTangent
-import ClassicalFPP.CartanCompactLiePairs
+import ClassicalFPP.CompactCartanPair
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Comul
 import TauCeti.Algebra.Lie.UniversalEnveloping.Module
 
@@ -113,8 +113,8 @@ open ClassicalFPP.RationalComodule
 universe u
 variable {A₀ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
-  [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] (P : CartanPair A₀ g₀)
-  (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (T : GKModule.{u} (P.compactLiePair hC))
+  [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] (P : CartanPair A₀ g₀) [P.pairCoordinates.Presentation]
+  (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (T : Representations.{u} (P.compactLiePair hC))
 
 /-- The original compact-type coefficients satisfy the algebraic vanishing
 criterion in every order, without assuming rationality of the Lie-stable subspace. -/

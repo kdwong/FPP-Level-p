@@ -1,3 +1,4 @@
+import ClassicalFPP.OppositeCompactRoot
 import ClassicalFPP.CompactParabolicDominance
 import ClassicalFPP.CompactLeviLieCartan
 import ClassicalFPP.LieIrreduciblePullbackEquiv
@@ -23,41 +24,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
-
-private theorem negative_compactRootSpace_ne_bot (α : D.h.root) :
-    rootSpace D.h (fun H ↦ -α.1 H) ≠ ⊥ := by
-  intro he
-  obtain ⟨x, y, hxy⟩ := D.coroot_bracket α
-  have hy : (y : P.k) = 0 := by
-    have hm : (y : P.k) ∈ (⊥ : LieSubmodule ℂ D.h P.k) :=
-      (congrArg (fun S : LieSubmodule ℂ D.h P.k ↦ (y : P.k) ∈ S) he).mp y.property
-    exact hm
-  have hc : (D.coroot α : P.k) = 0 := by
-    rw [← hxy, hy, lie_zero]
-  have hcz : D.coroot α = 0 := Subtype.ext hc
-  have hnorm := D.coroot_normalized α
-  rw [hcz] at hnorm
-  have hz : α.1 (0 : D.h) = 0 := by
-    simpa only [LieModule.Weight.toLinear_apply] using α.1.toLinear.map_zero
-  rw [hz] at hnorm
-  norm_num at hnorm
-
-/-- The negative of a compact root is a compact root. -/
-theorem exists_opposite_compactRoot (α : D.h.root) :
-    ∃ β : D.h.root, β.1.toLinear = -α.1.toLinear := by
-  let a : Module.Dual ℂ D.h := -α.1.toLinear
-  have ha : rootSpace D.h (a : D.h → ℂ) ≠ ⊥ := negative_compactRootSpace_ne_bot α
-  let w : LieModule.Weight ℂ D.h P.k := ⟨a, ha⟩
-  have hw : w.IsNonZero := by
-    intro h
-    have hz := congrFun h (D.coroot α)
-    change -(α.1 (D.coroot α)) = 0 at hz
-    rw [D.coroot_normalized α] at hz
-    norm_num at hz
-  let β : D.h.root := ⟨w, by simpa [LieSubalgebra.root] using hw⟩
-  exact ⟨β, rfl⟩
 
 /-- The original negative compact roots have nonpositive parabolic
 grading, by the original opposite-root brackets and weak dominance. -/
@@ -86,7 +54,7 @@ theorem compactRoot_grading_nonpositive (α : D.h.root)
 /-- Evaluation at a Cartan element nonpositive on the negative roots has
 maximal real eigenvalue on a highest vector of an irreducible compact type. -/
 theorem compactType_weightEvaluation_of_highestWeight
-    (T : GKModule.{u} (P.compactLiePair C.ambientPoints)) (hT : T.IsIrreducible)
+    (T : Representations.{u} (P.compactLiePair C.ambientPoints)) (hT : T.IsIrreducible)
     (H : D.h) (hneg : ∀ α : D.h.root, (α.1 D.positiveElement).re < 0 → (α.1 H).re ≤ 0)
     (μ : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ H : D.h, T.action (H : P.k) v = μ H • v)
@@ -161,7 +129,7 @@ theorem compactType_weightEvaluation_of_highestWeight
 grading is diagonalizable and its highest-vector eigenvalue is maximal.
 No native coordinates or positive Hermitian reference form is assumed. -/
 theorem compactType_grading_of_highestWeight
-    (T : GKModule.{u} (P.compactLiePair C.ambientPoints)) (hT : T.IsIrreducible)
+    (T : Representations.{u} (P.compactLiePair C.ambientPoints)) (hT : T.IsIrreducible)
     (μ : C.Weight) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ H : D.h, T.action (H : P.k) v = μ H • v)
     (hpos : ∀ Y : positiveRootSubalgebra D.h D.positiveElement,

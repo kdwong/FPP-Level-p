@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import ClassicalFPP.ComoduleHomCongr
 import ClassicalFPP.RationalComoduleProduct
 

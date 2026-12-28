@@ -13,7 +13,7 @@ variable {C ι g : Type u} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι] [Li
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  {P : PairCoordinates C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  {P : GKCoordinates C g} [P.Presentation] (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   {V : Type v} [AddCommGroup V] [Module ℂ V]
   (a : algebra D hD hfin P hP →ₙₐ[ℂ] Module.End ℂ V)
 
@@ -23,7 +23,7 @@ local notation "aLocal" => BalancedTensor.localAction a e hunit
 
 /-- The vectors fixed by sufficiently large compact local identities form
 a module for the algebraic pair. -/
-def recoverLocalPart : GKModule.{v} P :=
+def recoverLocalPart : Representations.{v} P :=
   recoverGKModule (V := BalancedTensor.localVectors a e) D hD hfin P hP aLocal
     (BalancedTensor.localAction_localUnit a e hunit)
 

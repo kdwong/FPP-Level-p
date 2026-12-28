@@ -24,11 +24,6 @@ local notation "N" => P.k.comap Q.u.incl
 local notation "V" => Q.u ⧸ (N).toSubmodule
 local notation "E" => fun r ↦ ⋀[ℂ]^r V
 local notation "A" => Q.transverseExteriorDualGrading
-local notation "cD" => Q.transverseExteriorDualCoaction hB hC
-local notation "F" => Q.transverseExteriorDualSpectralSubcomodule hB hC
-local notation "Fge" => fun r s ↦ F r {z : ℂ | s ≤ z.re}
-local notation "Fgt" => fun r s ↦ F r {z : ℂ | s < z.re}
-local notation "H" => Q.transverseExteriorDualHigherSubmodule hB hC
 
 private local instance (r : ℕ) : FiniteDimensional ℂ (E r) :=
   Module.Finite.of_basis ((Module.finBasis ℂ V).exteriorPower r)
@@ -46,6 +41,14 @@ theorem transverseExteriorDualRealDegrees_mem (r : ℕ) {z : ℂ}
   classical
   refine Finset.mem_image.mpr ⟨z, ?_, rfl⟩
   simpa only [Set.Finite.mem_toFinset, Set.mem_setOf_eq] using hz
+
+variable [P.pairCoordinates.Presentation] [Q.ambientPair.Presentation]
+
+local notation "cD" => Q.transverseExteriorDualCoaction hB hC
+local notation "F" => Q.transverseExteriorDualSpectralSubcomodule hB hC
+local notation "Fge" => fun r s ↦ F r {z : ℂ | s ≤ z.re}
+local notation "Fgt" => fun r s ↦ F r {z : ℂ | s < z.re}
+local notation "H" => Q.transverseExteriorDualHigherSubmodule hB hC
 
 /-- Keeping only the finite set of actual real degrees does not change
 the spectral subspace selected by a real threshold. -/

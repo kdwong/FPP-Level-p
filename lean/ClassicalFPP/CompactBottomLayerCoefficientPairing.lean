@@ -9,7 +9,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.RationalInduction
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.RationalInduction
 open ClassicalFPP.LieCochain
 open scoped TensorProduct ComplexConjugate BigOperators
 
@@ -22,37 +22,30 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "M" => Q.compactLieAtLeviGroup hC
 local notation "HP" => Q.compactLeviTangentPair hC hB
 local notation "H" => Q.compactLeviTangent hC
-local notation "J" => Q.oppositeParabolic.comap P.k.incl
-local notation "O" => Q.compactOppositeParabolicPair hC hB
 local notation "N" => Q.compactOppositeNilradical
 local notation "C" => P.k.comap Q.u.incl
 local notation "W" => P.k ⧸ LieSubalgebra.toSubmodule (Q.compactLeviTangent hC)
 local notation "hM" => Q.compactLieAtLeviGroup_preservesBracket hC
 local notation "hi" => Q.compactLeviTangentPair_adjoint hC hB
-local notation "hinc" => Q.compactLeviTangentPair_inclusion hC hB
-local notation "hder" => Q.compactLieAtLeviGroup_adjoint_differential hC
-local notation "hH" => Q.compactLeviTangentPair_full hC hB
-local notation "hO" => Q.compactOppositeParabolicPair_adjoint hC hB
 local notation "cN" => Q.compactOppositeRadicalCoaction hC hB
 local notation "cW" => quotientAdjointComodule (H) (M) (HP) (hi) hB
 local notation "jN" => LinearMap.comp (LinearEquiv.toLinearMap (Q.compactLeviQuotientSplit hC))
   (LinearMap.inr ℂ (C) (N))
 
-variable (Z : GKModule.{u} Q.leviPair)
-  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+variable (Z : Representations.{u} Q.leviPair)
+  (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
 
 local instance coefficientPairingRestrictedFinite :
     FiniteDimensional ℂ (restrictCompact (Q.compactLiePairRestriction hC) T).V :=
   inferInstanceAs (FiniteDimensional ℂ T.V)
 
-local notation "VZ" => Q.compactOppositeLeviCoefficient hC hB Z
-local notation "UM" => StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z)
+local notation "UM" => StableSubmodule.asGK (Q.oppositeInducedCompactSubmodule hC Z)
 local notation "TD" => finiteDualModule hB (restrictCompact (Q.compactLiePairRestriction hC) T)
 local notation "CY" => Q.compactOppositeMultiplicityCoefficient hC hB T Z
 
@@ -82,7 +75,7 @@ def compactBottomLayerCoefficientEvaluation
 
 theorem compactBottomLayerCoefficientEvaluation_tmul
     (a : Q.CompactOppositeDeterminantLeviSpace hC hB Z) (t : T.V)
-    (w : ⋀[ℂ]^Q.degree (N)) (z : Z.V) (t₀ : (TD).V) :
+    (w : ⋀[ℂ]^Q.degree (N)) (z : Z.V) (t₀ : Module.Dual ℂ T.V) :
     Q.compactBottomLayerCoefficientEvaluation hC hB Z T hreal φ bZ a t
       (w ⊗ₜ[ℂ] (z ⊗ₜ[ℂ] t₀)) = t₀ t * (bS) a (w ⊗ₜ[ℂ] z) := by
   simp only [compactBottomLayerCoefficientEvaluation, LinearMap.comp_apply, LinearEquiv.coe_coe,
@@ -110,7 +103,7 @@ def compactBottomLayerHermitianTensorEvaluation (v : Z.V) (t : T.V) : (YH).V →
   map_smul' a b := by simp only [map_smul, LinearMap.smul_apply, RingHom.id_apply, smul_eq_mul]
 
 theorem compactBottomLayerHermitianTensorEvaluation_tmul
-    (v z : Z.V) (t : T.V) (t₀ : (TD).V) :
+    (v z : Z.V) (t : T.V) (t₀ : Module.Dual ℂ T.V) :
     Q.compactBottomLayerHermitianTensorEvaluation hC hB Z T hreal v t
       (linearMap (bH) ((gZ) z) ⊗ₜ[ℂ] t₀) =
       t₀ t * (HU).toForm ((gZ) v) ((gZ) z) := by
@@ -164,7 +157,7 @@ theorem compactBottomLayerCoefficientContraction_eq
     apply TensorProduct.ext'
     intro z₀ t₁
     let z : Z.V := z₀
-    let t₀ : (TD).V := t₁
+    let t₀ : Module.Dual ℂ T.V := t₁
     change Q.compactBottomLayerContractionEvaluation hC hB Z T hreal y v t
         (((FH) Q.degree) (w ⊗ₜ[ℂ] (z ⊗ₜ[ℂ] t₀))) = _
     have hf := Q.compactBottomLayerAbsoluteDualityHom_tmul hC hB Z T (HD) (bH)
@@ -234,11 +227,11 @@ theorem hasNormalizedAveragedCoefficientPairing_of_generator
 /-- One actual opposite-induced form works simultaneously for every finite
 compact type and every determinant coordinate. The inducing form may be indefinite. -/
 theorem exists_normalizedAveragedBottomLayerCoefficientPairing
-    [EnoughProjectives (GKModule.{u} (Q.compactOppositeParabolicPair hC hB))]
-    [EnoughProjectives (GKModule.{u} (Q.compactLieAtLeviGroup hC))] :
+    [EnoughProjectives (Representations.{u} (Q.compactOppositeParabolicPair hC hB))]
+    [EnoughProjectives (Representations.{u} (Q.compactLieAtLeviGroup hC))] :
     ∃ HA₀ : (Q.oppositeInducedPair (Q.normalizedLevi Z)).InvariantHermitianForm
         (Q.ambientPairConjugation hreal),
-      ∀ (T₀ : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T₀.V]
+      ∀ (T₀ : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T₀.V]
         (φ₀ : (⋀[ℂ]^Q.degree Q.compactOppositeNilradical) ≃ₗ[ℂ] ℂ),
         Q.HasNormalizedAveragedCoefficientPairing hC hB Z T₀ D hD i₀ h₀ hreal φ₀ bZ HA₀ := by
   obtain ⟨HA₀, hbase⟩ := Q.exists_compactBottomLayerGeneratorHermitianForm hC hB Z hreal bZ

@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.Algebra.Algebra.NonUnitalSubalgebra
 import Mathlib.LinearAlgebra.TensorProduct.Finiteness

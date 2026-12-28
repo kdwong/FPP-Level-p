@@ -8,28 +8,28 @@ noncomputable section
 open CategoryTheory Opposite WithConv
 open ClassicalFPP.CompactHecke ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : GKCoordinates B g} [P.Presentation] (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : IsLeftIntegral l) (h₁ : l (1 : B) = 1)
 
 local notation "D" => restrictedHermitianDualFunctor γ hB hP
-local notation "Op" => HomologicalComplex.opFunctor (GKModule P) (ComplexShape.down ℕ)
+local notation "Op" => HomologicalComplex.opFunctor (Representations P) (ComplexShape.down ℕ)
 local notation "Dc" => Functor.mapHomologicalComplex (D) (ComplexShape.up ℕ)
 
 set_option maxHeartbeats 850000 in
 set_option backward.isDefEq.respectTransparency false in
 theorem restrictedHermitianDual_homologyIso_naturality
-    {K L : ChainComplex (GKModule.{u} P) ℕ} (f : K ⟶ L) (n : ℕ) :
+    {K L : ChainComplex (Representations.{u} P) ℕ} (f : K ⟶ L) (n : ℕ) :
     (D).map (HomologicalComplex.homologyMap f n).op ≫
       (restrictedHermitianDual_homologyIso γ hB hP l hl h₁ K n).hom =
     (restrictedHermitianDual_homologyIso γ hB hP l hl h₁ L n).hom ≫
       HomologicalComplex.homologyMap ((Dc).map ((Op).map f.op)) n := by
   let _ : (D).PreservesHomology := restrictedHermitianDualFunctor_preservesHomology γ hB hP l hl h₁
-  have hOp := (HomologicalComplex.homologyOpNatIso (GKModule P) (.down ℕ) n).inv.naturality f.op
+  have hOp := (HomologicalComplex.homologyOpNatIso (Representations P) (.down ℕ) n).inv.naturality f.op
   change (HomologicalComplex.homologyMap f n).op ≫ (K.homologyOp n).inv =
     (L.homologyOp n).inv ≫ HomologicalComplex.homologyMap ((Op).map f.op) n at hOp
   have hMap := ShortComplex.mapHomologyIso_inv_naturality
@@ -45,7 +45,7 @@ theorem restrictedHermitianDual_homologyIso_naturality
 set_option maxHeartbeats 850000 in
 set_option backward.isDefEq.respectTransparency false in
 theorem restrictedHermitianDual_injectiveResolution_ι_zero
-    {X : GKModule.{u} P} (J : ProjectiveResolution X) :
+    {X : Representations.{u} P} (J : ProjectiveResolution X) :
     (restrictedHermitianDual_injectiveResolution γ hB hP l hl h₁ X J).ι.f 0 =
       (D).map (J.π.f 0).op := by
   dsimp only [restrictedHermitianDual_injectiveResolution]
@@ -53,9 +53,9 @@ theorem restrictedHermitianDual_injectiveResolution_ι_zero
 
 section Restriction
 
-variable {k : Type u} [LieRing k] [LieAlgebra ℂ k] {P₀ : PairCoordinates B k}
+variable {k : Type u} [LieRing k] [LieAlgebra ℂ k] {P₀ : GKCoordinates B k} [P₀.Presentation]
   (γ₀ : PairConjugation P₀) (hP₀ : EnvelopingCoaction.PreservesBracket P₀.adjoint)
-  (R : GKModule.{u} P ⥤ GKModule.{u} P₀) [R.Additive] [R.PreservesHomology]
+  (R : Representations.{u} P ⥤ Representations.{u} P₀) [R.Additive] [R.PreservesHomology]
 
 local notation "D₀" => restrictedHermitianDualFunctor γ₀ hB hP₀
 
@@ -64,7 +64,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The canonical identification of dual homology with cohomology of the
 termwise dual commutes with exact restriction of the Lie action. -/
 theorem restrictedHermitianDual_homologyIso_restriction
-    (e : D ⋙ R ≅ R.op ⋙ D₀) (K : ChainComplex (GKModule.{u} P) ℕ) (n : ℕ) :
+    (e : D ⋙ R ≅ R.op ⋙ D₀) (K : ChainComplex (Representations.{u} P) ℕ) (n : ℕ) :
     R.map (restrictedHermitianDual_homologyIso γ hB hP l hl h₁ K n).hom ≫
       ((((Dc).obj K.op).sc n).mapHomologyIso R).inv ≫
       HomologicalComplex.homologyMap
@@ -87,7 +87,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The termwise comparison between restricting a dual resolution and dualizing
 the restricted resolution identifies their coaugmentations in degree zero. -/
 theorem restrictedHermitianDual_injectiveResolution_restrict_ι_zero
-    (e : D ⋙ R ≅ R.op ⋙ D₀) (X : GKModule.{u} P) (J : ProjectiveResolution X) :
+    (e : D ⋙ R ≅ R.op ⋙ D₀) (X : Representations.{u} P) (J : ProjectiveResolution X) :
     (RightDerived.mapInjectiveResolution R (Jd X J)).ι.f 0 ≫
         ((Functor.mapHomologicalComplexCompIso e (.up ℕ)).hom.app J.complex.op).f 0 =
       e.hom.app (op X) ≫ (Jd₀ (R.obj X) (R.mapProjectiveResolution J)).ι.f 0 := by
@@ -97,4 +97,4 @@ theorem restrictedHermitianDual_injectiveResolution_restrict_ι_zero
 
 end Restriction
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

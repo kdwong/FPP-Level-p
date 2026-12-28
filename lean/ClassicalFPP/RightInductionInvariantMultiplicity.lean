@@ -5,7 +5,7 @@ import ClassicalFPP.RightInductionInducingMultiplicity
 noncomputable section
 
 open CategoryTheory TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.SectionFour
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.SectionFour
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -15,10 +15,10 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  (Q : ProperThetaStableParabolic P B)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (Z : GKModule.{u} Q.leviPair)
+  (Z : Representations.{u} Q.leviPair)
 
 local notation "V" => Q.compactOppositeLeviCoefficient hC hB Z
 local notation "N" => Q.compactOppositeNilradical
@@ -85,7 +85,7 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "hC" => C.ambientPoints
@@ -109,12 +109,12 @@ theorem exists_rightCohomologicalInduction_inducingMultiplicityEquiv_fixedEnvelo
     (hSfin : ∀ j, FiniteDimensional ℂ (S j).toSubmodule)
     (i₀ : ι) (h₀ : (D₀ i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
     (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (τ : LeviCompactType B) (ξ : C.Weight)
     (hτ : C.IsLeviHighestWeight τ ξ)
     (hscalar : ∀ x, (Q.normalizedLevi Z).action Q.gradingInLevi x =
       (ξ C.compactGrading + Q.determinantTrace Q.gradingInLevi) • x)
-    (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = (ξ + C.noncompactShift) A • v)
     (hpos : ∀ Y : positiveRootSubalgebra D.h D.positiveElement, T.action (Y : P.k) v = 0) :
@@ -134,7 +134,7 @@ theorem exists_rightCohomologicalInduction_inducingMultiplicityEquiv_fixedEnvelo
       Nat.choose_self, Module.finrank_self]
   let φ := LinearEquiv.ofFinrankEq (⋀[ℂ]^Q.degree N) ℂ hdim
   let ε := Q.compactLeviOppositeDualDeterminant hC hB φ
-  let W := (Q.oppositeInducedCompactSubmodule hC Z).asGKModule
+  let W := (Q.oppositeInducedCompactSubmodule hC Z).asGK
   let F := (linearCoyoneda ℂ _).obj (Opposite.op T)
   let b := Q.rightCohomologicalInductionBottomLayerMap hC Z hB
   let I := Q.rightCohomologicalInduction Q.degree Z
@@ -219,11 +219,11 @@ theorem exists_rightCohomologicalInduction_inducingMultiplicityEquiv_fixedEnvelo
     (hSfin : ∀ j, FiniteDimensional ℂ (S j).toSubmodule)
     (i₀ : ι) (h₀ : (D₀ i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
     (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (param : Module.Dual ℂ Q.C.h) (hχ : Q.HasLeviInfinitesimalCharacter Z param)
     (τ : LeviCompactType B) (ξ : C.Weight)
     (hτ : C.IsLeviHighestWeight τ ξ) (hocc : τ.Occurs Z.coaction)
-    (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = (ξ + C.noncompactShift) A • v)
     (hpos : ∀ Y : positiveRootSubalgebra D.h D.positiveElement, T.action (Y : P.k) v = 0) :

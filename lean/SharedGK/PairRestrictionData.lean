@@ -1,4 +1,4 @@
-import SharedGK.PairData
+import SharedGK.Basic
 import ClassicalFPP.EnvelopingActionCoaction
 import Mathlib.RingTheory.Bialgebra.Hom
 
@@ -6,7 +6,7 @@ noncomputable section
 
 open scoped TensorProduct
 
-namespace ClassicalFPP.PairCoordinates
+namespace ClassicalFPP.GKCoordinates
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -14,7 +14,7 @@ variable {C B g : Type*} [CommRing C] [Bialgebra ℂ C] [CommRing B] [Bialgebra 
   [LieRing g] [LieAlgebra ℂ g]
 
 /-- A map of compact groups for two algebraic pairs with the same ambient Lie algebra. -/
-structure CompactRestriction (P : PairCoordinates C g) (Q : PairCoordinates B g) where
+structure CompactRestriction (P : GKCoordinates C g) (Q : GKCoordinates B g) where
   coordinate : C →ₐc[ℂ] B
   tangent : AlgebraicGroupLieAlgebra ℂ B →ₗ⁅ℂ⁆ AlgebraicGroupLieAlgebra ℂ C
   inclusion_eq : Q.inclusion = P.inclusion.comp tangent
@@ -24,7 +24,7 @@ structure CompactRestriction (P : PairCoordinates C g) (Q : PairCoordinates B g)
 
 namespace CompactRestriction
 
-variable {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : CompactRestriction P Q)
+variable {P : GKCoordinates C g} {Q : GKCoordinates B g} (r : CompactRestriction P Q)
 
 local notation "𝕌" => UniversalEnvelopingAlgebra ℂ g
 
@@ -51,4 +51,4 @@ theorem enveloping_adjoint (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 end CompactRestriction
 
-end ClassicalFPP.PairCoordinates
+end ClassicalFPP.GKCoordinates

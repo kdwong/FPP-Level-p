@@ -91,7 +91,7 @@ private theorem product_bracket_hom (d : TauCeti.Comodule ℂ C g)
   rw [hF, hG]
   rfl
 
-private theorem corestrict_differential (P : PairCoordinates C g)
+private theorem corestrict_differential (P : GKCoordinates C g)
     (hP : letI := P.adjoint
       ∀ (T : AlgebraicGroupLieAlgebra ℂ C) (x : g),
         coactComponent (tangentFunctional C T) x = ⁅P.inclusion T, x⁆)
@@ -144,7 +144,7 @@ private theorem transport_bracket_hom (d : TauCeti.Comodule ℂ C g)
     (preserves_bracket_of_hom d hd) E.toLieHom E.injective
     (transportHom d E.toLinearEquiv).map_coact)
 
-private theorem transport_differential (R : PairCoordinates C g)
+private theorem transport_differential (R : GKCoordinates C g)
     (hR : letI := R.adjoint
       ∀ (T : AlgebraicGroupLieAlgebra ℂ C) (x : g),
         coactComponent (tangentFunctional C T) x = ⁅R.inclusion T, x⁆)
@@ -174,7 +174,7 @@ Lie bracket when the two factor coactions preserve it. -/
 theorem productPairCoordinates_preservesBracket
     {A B g h : Type u} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℝ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-    (P : PairCoordinates (ℂ ⊗[ℝ] A) g) (Q : PairCoordinates (ℂ ⊗[ℝ] B) h)
+    (P : GKCoordinates (ℂ ⊗[ℝ] A) g) (Q : GKCoordinates (ℂ ⊗[ℝ] B) h)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint) :
     EnvelopingCoaction.PreservesBracket (productPairCoordinates P Q).adjoint := by
@@ -238,7 +238,7 @@ theorem productPairCoordinates_differential_of_factors
     {A B G H : Type u} [CommRing A] [HopfAlgebra ℝ A]
     [CommRing B] [HopfAlgebra ℝ B] [LieRing G] [LieAlgebra ℂ G]
     [LieRing H] [LieAlgebra ℂ H]
-    (R : PairCoordinates (ℂ ⊗[ℝ] A) G) (S : PairCoordinates (ℂ ⊗[ℝ] B) H)
+    (R : GKCoordinates (ℂ ⊗[ℝ] A) G) (S : GKCoordinates (ℂ ⊗[ℝ] B) H)
     (hR : ∀ D x, LinearMap.tensorComponent (tangentFunctional _ D) (R.adjoint.coact x) =
       ⁅R.inclusion D, x⁆)
     (hS : ∀ D x, LinearMap.tensorComponent (tangentFunctional _ D) (S.adjoint.coact x) =

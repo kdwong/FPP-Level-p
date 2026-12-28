@@ -18,7 +18,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "H" => Q.compactLeviTangent hC
@@ -29,12 +29,12 @@ local notation "hadj" => Q.compactLeviTangentPair_adjoint hC hB
 local notation "hinc" => Q.compactLeviTangentPair_inclusion hC hB
 local notation "hder" => Q.compactLieAtLeviGroup_adjoint_differential hC
 local notation "hFull" => Q.compactLeviTangentPair_full hC hB
-local notation "Γₖ" => GKModule.zuckermanDerived (P.compactLiePair_preservesBracket hC) hbr
+local notation "Γₖ" => Representations.zuckermanDerived (P.compactLiePair_preservesBracket hC) hbr
   Q.restriction.toCoalgHom.toLinearMap
 
-private abbrev oppositeCompactCoefficient (Z : GKModule.{u} Q.leviPair) :
-    GKModule.{u} (Q.compactLieAtLeviGroup hC) :=
-  (GKModule.restrictLieFunctor P.k.incl (Q.compactLieAtLeviGroup_inclusion hC)
+private abbrev oppositeCompactCoefficient (Z : Representations.{u} Q.leviPair) :
+    Representations.{u} (Q.compactLieAtLeviGroup hC) :=
+  (Representations.restrictLieFunctor P.k.incl (Q.compactLieAtLeviGroup_inclusion hC)
     (Q.compactLieAtLeviGroup_adjoint hC)).obj (Q.oppositeInducedPair (Q.normalizedLevi Z))
 
 include hB in
@@ -44,12 +44,12 @@ set_option backward.isDefEq.respectTransparency false in
 theorem normalizedOppositeCompactMultiplicity_isZero
     (hCred : IsLinearlyReductive.{u} (ℂ ⊗[ℝ] A₀))
     (integral : WithConv (B →ₗ[ℂ] ℂ)) (hIntegral : CompactHecke.IsLeftIntegral integral)
-    (h₁ : integral (1 : B) = 1) (Z : GKModule.{u} Q.leviPair)
-    (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+    (h₁ : integral (1 : B) = 1) (Z : Representations.{u} Q.leviPair)
+    (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
     (n : ℕ) (hn : n < Q.degree) :
     IsZero (ModuleCat.of ℂ (T ⟶ (Γₖ n).obj (oppositeCompactCoefficient Q hC Z))) := by
   let hBred := CompactHecke.isLinearlyReductive_of_normalizedIntegral hB integral hIntegral h₁
-  letI := GKModule.enoughInjectives hbr
+  letI := Representations.enoughInjectives hbr
   let V := oppositeCompactCoefficient Q hC Z
   let I := CategoryTheory.InjectiveResolution.of V
   let e := zuckermanCompactHomIsoRelativeCohomology H MPair HPair hbr hadj hB hinc hder
@@ -67,10 +67,10 @@ set_option maxHeartbeats 500000 in
 theorem normalizedOppositeCompactZuckerman_isZero
     (hCred : IsLinearlyReductive.{u} (ℂ ⊗[ℝ] A₀))
     (integral : WithConv (B →ₗ[ℂ] ℂ)) (hIntegral : CompactHecke.IsLeftIntegral integral)
-    (h₁ : integral (1 : B) = 1) (Z : GKModule.{u} Q.leviPair)
+    (h₁ : integral (1 : B) = 1) (Z : Representations.{u} Q.leviPair)
     (n : ℕ) (hn : n < Q.degree) :
     IsZero ((Γₖ n).obj (oppositeCompactCoefficient Q hC Z)) := by
-  apply GKModule.isZero_of_finiteCompactHom (P.compactLiePair_full hC)
+  apply Representations.isZero_of_finiteCompactHom (P.compactLiePair_full hC)
   intro T _ f
   have hz := Q.normalizedOppositeCompactMultiplicity_isZero hC hB hCred
     integral hIntegral h₁ Z T n hn
@@ -83,18 +83,18 @@ set_option maxHeartbeats 500000 in
 theorem normalizedOppositeZuckerman_isZero
     (hCred : IsLinearlyReductive.{u} (ℂ ⊗[ℝ] A₀))
     (integral : WithConv (B →ₗ[ℂ] ℂ)) (hIntegral : CompactHecke.IsLeftIntegral integral)
-    (h₁ : integral (1 : B) = 1) (Z : GKModule.{u} Q.leviPair)
+    (h₁ : integral (1 : B) = 1) (Z : Representations.{u} Q.leviPair)
     (n : ℕ) (hn : n < Q.degree) :
-    IsZero ((GKModule.zuckermanDerived P.preservesBracket Q.ambient_preservesBracket
+    IsZero ((Representations.zuckermanDerived P.preservesBracket Q.ambient_preservesBracket
       Q.restriction.toCoalgHom.toLinearMap n).obj (Q.oppositeInducedPair (Q.normalizedLevi Z))) := by
   let e := (Q.zuckermanDerived_compactLieIso hC hB n).app
     (Q.oppositeInducedPair (Q.normalizedLevi Z))
   have hz := (Q.normalizedOppositeCompactZuckerman_isZero hC hB hCred
     integral hIntegral h₁ Z n hn).of_iso e
   have hid := (IsZero.iff_id_eq_zero _).mp hz
-  have hlin := congrArg GKModule.linearMap hid
+  have hlin := congrArg Representations.linearMap hid
   apply (IsZero.iff_id_eq_zero _).mpr
-  apply GKModule.hom_ext
+  apply Representations.hom_ext
   exact hlin
 
 end ClassicalFPP.ProperThetaStableParabolic

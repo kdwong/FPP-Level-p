@@ -4,7 +4,7 @@ import ClassicalFPP.RationalCompactGKModule
 
 noncomputable section
 
-open CategoryTheory TauCeti.Comodule ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open CategoryTheory TauCeti.Comodule ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -15,7 +15,7 @@ universe u
 variable {A₀ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  (P : CartanPair A₀ g₀) (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
+  (P : CartanPair A₀ g₀) [P.pairCoordinates.Presentation] (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
   (D : CompactWeightData P)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
@@ -23,7 +23,7 @@ local notation "A" => ℂ ⊗[ℝ] A₀
 /-- A nonzero highest vector in a finite rational compact joint module
 realizes its highest weight in an actual compact type. -/
 theorem exists_compactType_of_finite_rational_highestVector
-    (T : GKModule.{u} (P.compactLiePair hA)) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} (P.compactLiePair hA)) [FiniteDimensional ℂ T.V]
     (μ : Module.Dual ℂ D.h) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ t : D.h, T.action (t : P.k) v = μ t • v)
     (hpos : ∀ t : positiveRootSubalgebra D.h D.positiveElement, T.action (t : P.k) v = 0) :

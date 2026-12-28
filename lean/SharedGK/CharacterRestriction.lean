@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.Characters
 import ClassicalFPP.PairCategory
 
@@ -14,7 +15,7 @@ universe u
 
 variable {A B g h : Type*} [CommRing A] [HopfAlgebra ℂ A]
   [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  [LieRing h] [LieAlgebra ℂ h] {P : PairCoordinates A g} {Q : PairCoordinates B h}
+  [LieRing h] [LieAlgebra ℂ h] {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B h} [Q.Presentation]
 
 /-- Compatibility of the group character and its differential with restriction. -/
 def PairCharactersCompatible (χ : PairCharacter P) (ψ : PairCharacter Q)
@@ -89,14 +90,17 @@ private theorem characterTwist_restriction_colinear_iff {U V : Type*}
 Lie inclusion and compact restriction map. -/
 theorem pairCharacterTwist_restriction_iff (χ : PairCharacter P) (ψ : PairCharacter Q)
     (j : h →ₗ⁅ℂ⁆ g) (r : A →ₐ[ℂ] B) (hc : PairCharactersCompatible χ ψ j r)
-    (X : GKModule.{u} P) (Y : GKModule.{u} Q) (f : X.V →ₗ[ℂ] Y.V) :
-    GKModule.IntertwinesRestriction j r.toLinearMap
+    (X : Representations.{u} P) (Y : Representations.{u} Q) (f : X.V →ₗ[ℂ] Y.V) :
+    Representations.IntertwinesRestriction j r.toLinearMap
       (pairCharacterTwist χ X) (pairCharacterTwist ψ Y) f ↔
-        GKModule.IntertwinesRestriction j r.toLinearMap X Y f := by
+        Representations.IntertwinesRestriction j r.toLinearMap X Y f := by
   constructor
   · intro he
+    have hcol := he.2
+    unfold Representations.coact at hcol
+    rw [pairCharacterTwist_coaction, pairCharacterTwist_coaction] at hcol
     refine ⟨?_, (characterTwist_restriction_colinear_iff χ.value ψ.value r hc.1
-      X.coaction Y.coaction f).mp he.2⟩
+      X.coaction Y.coaction f).mp hcol⟩
     intro x v
     have h := he.1 x v
     change f ((pairCharacterTwist χ X).action (j x) v) =
@@ -104,8 +108,12 @@ theorem pairCharacterTwist_restriction_iff (χ : PairCharacter P) (ψ : PairChar
     rw [pairCharacterTwist_action, pairCharacterTwist_action, map_add, map_smul, hc.2] at h
     exact add_right_cancel h
   · intro he
-    refine ⟨?_, (characterTwist_restriction_colinear_iff χ.value ψ.value r hc.1
-      X.coaction Y.coaction f).mpr he.2⟩
+    refine ⟨?_, ?_⟩
+    swap
+    · unfold Representations.coact
+      rw [pairCharacterTwist_coaction, pairCharacterTwist_coaction]
+      exact (characterTwist_restriction_colinear_iff χ.value ψ.value r hc.1
+        X.coaction Y.coaction f).mpr he.2
     intro x v
     change f ((pairCharacterTwist χ X).action (j x) v) =
       (pairCharacterTwist ψ Y).action x (f v)
@@ -114,10 +122,10 @@ theorem pairCharacterTwist_restriction_iff (χ : PairCharacter P) (ψ : PairChar
 
 /-- Precomposition with an original pair intertwiner retains restriction equivariance. -/
 theorem pairRestriction_comp_source (j : h →ₗ⁅ℂ⁆ g) (r : A →ₗ[ℂ] B)
-    {X X' : GKModule.{u} P} {Y : GKModule.{u} Q}
+    {X X' : Representations.{u} P} {Y : Representations.{u} Q}
     {f : X.V →ₗ[ℂ] X'.V} {k : X'.V →ₗ[ℂ] Y.V}
-    (hk : GKModule.IntertwinesRestriction j r X' Y k) (hf : X.Intertwines X' f) :
-    GKModule.IntertwinesRestriction j r X Y (k.comp f) := by
+    (hk : Representations.IntertwinesRestriction j r X' Y k) (hf : X.Intertwines X' f) :
+    Representations.IntertwinesRestriction j r X Y (k.comp f) := by
   refine ⟨?_, ?_⟩
   · intro x v
     exact (congrArg k (hf.1 (j x) v)).trans (hk.1 x (f v))
@@ -126,10 +134,10 @@ theorem pairRestriction_comp_source (j : h →ₗ⁅ℂ⁆ g) (r : A →ₗ[ℂ]
 
 /-- Postcomposition with an original pair intertwiner retains restriction equivariance. -/
 theorem pairRestriction_comp_target (j : h →ₗ⁅ℂ⁆ g) (r : A →ₗ[ℂ] B)
-    {X : GKModule.{u} P} {Y Y' : GKModule.{u} Q}
+    {X : Representations.{u} P} {Y Y' : Representations.{u} Q}
     {f : X.V →ₗ[ℂ] Y.V} {k : Y.V →ₗ[ℂ] Y'.V}
-    (hk : Y.Intertwines Y' k) (hf : GKModule.IntertwinesRestriction j r X Y f) :
-    GKModule.IntertwinesRestriction j r X Y' (k.comp f) := by
+    (hk : Y.Intertwines Y' k) (hf : Representations.IntertwinesRestriction j r X Y f) :
+    Representations.IntertwinesRestriction j r X Y' (k.comp f) := by
   refine ⟨?_, ?_⟩
   · intro x v
     exact (congrArg k (hf.1 x v)).trans (hk.1 x (f v))
@@ -140,9 +148,9 @@ theorem pairRestriction_comp_target (j : h →ₗ⁅ℂ⁆ g) (r : A →ₗ[ℂ]
 an equivalence for the actual restricted intertwining maps. -/
 theorem pairCharacterTwist_move_right_restriction (χ : PairCharacter P) (ψ : PairCharacter Q)
     (j : h →ₗ⁅ℂ⁆ g) (r : A →ₐ[ℂ] B) (hc : PairCharactersCompatible χ ψ j r)
-    (X : GKModule.{u} P) (Y : GKModule.{u} Q) (f : X.V →ₗ[ℂ] Y.V) :
-    GKModule.IntertwinesRestriction j r.toLinearMap X (pairCharacterTwist ψ Y) f ↔
-      GKModule.IntertwinesRestriction j r.toLinearMap
+    (X : Representations.{u} P) (Y : Representations.{u} Q) (f : X.V →ₗ[ℂ] Y.V) :
+    Representations.IntertwinesRestriction j r.toLinearMap X (pairCharacterTwist ψ Y) f ↔
+      Representations.IntertwinesRestriction j r.toLinearMap
         (pairCharacterTwist (inversePairCharacter χ) X) Y f := by
   constructor
   · intro hf

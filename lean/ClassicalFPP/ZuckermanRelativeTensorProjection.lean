@@ -3,7 +3,7 @@ import ClassicalFPP.PairTensorDualRestrictionComparison
 
 noncomputable section
 
-open CategoryTheory ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open CategoryTheory ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.LieCochain
@@ -12,7 +12,7 @@ universe u
 
 variable {A B g : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B) (hinc : H.incl.comp Q.inclusion = P.inclusion)
@@ -20,10 +20,10 @@ variable {A B g : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlg
     ∀ (d : AlgebraicGroupLieAlgebra ℂ B) (x : g),
       TauCeti.Comodule.coactComponent (tangentFunctional B d) x = ⁅P.inclusion d, x⁆)
   (hQ : Function.Surjective Q.inclusion) (hred : IsLinearlyReductive.{u} B)
-  {P' : PairCoordinates A g} (r : PairCoordinates.CompactRestriction P' P)
+  {P' : GKCoordinates A g} [P'.Presentation] (r : GKCoordinates.CompactRestriction P' P)
   (hA : AlgebraicPointsSeparate A)
-  (W U : GKModule.{u} P') [FiniteDimensional ℂ W.V] [FiniteDimensional ℂ U.V]
-  [HasExt.{u} (GKModule.{u} P)]
+  (W U : Representations.{u} P') [FiniteDimensional ℂ W.V] [FiniteDimensional ℂ U.V]
+  [HasExt.{u} (Representations.{u} P)]
 
 local notation "W₀" => restrictCompact r W
 local notation "U₀" => restrictCompact r U
@@ -55,7 +55,7 @@ set_option maxHeartbeats 1250000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The Ext transposition for the Zuckerman tensor projection agrees with
 the relative-cohomology transposition after restriction of the tensor source. -/
-theorem zuckermanRelativeTensorExt_comparison (V : GKModule.{u} P)
+theorem zuckermanRelativeTensorExt_comparison (V : Representations.{u} P)
     (I : CategoryTheory.InjectiveResolution V) (n : ℕ) :
     (zuckermanRestrictedTensorExtIso r hA hB U W V I n).hom ≫
         ((E) (W₀) ((G₀).obj V) n).hom ≫
@@ -97,7 +97,7 @@ local instance zuckermanRelativeFunctorProductFinite :
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem zuckermanCompactHomIsoRelativeCohomology_factor
-    (V : GKModule.{u} P) (I : CategoryTheory.InjectiveResolution V) (n : ℕ) :
+    (V : Representations.{u} P) (I : CategoryTheory.InjectiveResolution V) (n : ℕ) :
     ((C) W V I n).hom = ((A) W V I n).hom ≫ ((E) (W₀) V n).hom := by
   let J := relativePairProjectiveResolutionTensor H P Q hP hi hB hinc hder hQ hred (W₀)
   let a := ((A) W V I n).hom
@@ -110,10 +110,10 @@ private theorem zuckermanCompactHomIsoRelativeCohomology_factor
 set_option maxHeartbeats 1700000 in
 set_option maxRecDepth 5000 in
 set_option backward.isDefEq.respectTransparency false in
-omit [HasExt.{u} (GKModule.{u} P)] in
+omit [HasExt.{u} (Representations.{u} P)] in
 /-- The actual derived Zuckerman projection intertwines tensor transposition
 on compact multiplicities with the corresponding maps on relative cohomology. -/
-theorem zuckermanCompactHomIsoRelativeCohomology_projection (V : GKModule.{u} P)
+theorem zuckermanCompactHomIsoRelativeCohomology_projection (V : Representations.{u} P)
     (I : CategoryTheory.InjectiveResolution V) (n : ℕ) :
     (tensorRightHomIso hA W U).hom.app ((RΓ n).obj V) ≫
         (F).map (zuckermanDerivedTensorDualIsoObj r hA hB U hP' hP V I n).hom ≫
@@ -122,9 +122,9 @@ theorem zuckermanCompactHomIsoRelativeCohomology_projection (V : GKModule.{u} P)
       ((C) (WU) V I n).hom ≫ HomologicalComplex.homologyMap
         ((Co) (tensorRightFactorMap hB V (finiteDualModuleMap hB (c)))) n := by
   let _ := enoughInjectives hP
-  let _ : HasExt.{u} (GKModule.{u} P) :=
-    @hasExt_of_enoughInjectives (GKModule.{u} P) _ _
-      (inferInstanceAs (LocallySmall.{u} (GKModule.{u} P))) _
+  let _ : HasExt.{u} (Representations.{u} P) :=
+    @hasExt_of_enoughInjectives (Representations.{u} P) _ _
+      (inferInstanceAs (LocallySmall.{u} (Representations.{u} P))) _
   let _ : Projective W := projective_of_full_compact hfull hAred W
   let _ : Projective (WU) := projective_of_full_compact hfull hAred (WU)
   let I₀ := zuckermanTensorDualResolution r hB U V I
@@ -159,16 +159,16 @@ local notation "CoF" => relativePairCoefficientCochainFunctor H P Q hP hi hB hin
 
 set_option maxHeartbeats 1400000 in
 set_option backward.isDefEq.respectTransparency false in
-omit [HasExt.{u} (GKModule.{u} P)] in
+omit [HasExt.{u} (Representations.{u} P)] in
 /-- The Zuckerman multiplicity comparison with relative cohomology is
 independent of the chosen injective resolution. -/
-theorem zuckermanCompactHomIsoRelativeCohomology_resolution (V : GKModule.{u} P)
+theorem zuckermanCompactHomIsoRelativeCohomology_resolution (V : Representations.{u} P)
     (I I' : CategoryTheory.InjectiveResolution V) (n : ℕ) :
     ((C) W V I n).hom = ((C) W V I' n).hom := by
   let _ := enoughInjectives hP
-  let _ : HasExt.{u} (GKModule.{u} P) :=
-    @hasExt_of_enoughInjectives (GKModule.{u} P) _ _
-      (inferInstanceAs (LocallySmall.{u} (GKModule.{u} P))) _
+  let _ : HasExt.{u} (Representations.{u} P) :=
+    @hasExt_of_enoughInjectives (Representations.{u} P) _ _
+      (inferInstanceAs (LocallySmall.{u} (Representations.{u} P))) _
   let ψ : InjectiveResolution.Hom I' I (𝟙 V) :=
     { hom := InjectiveResolution.desc (𝟙 V) I I'
       ι_f_zero_comp_hom_f_zero := by
@@ -186,10 +186,10 @@ theorem zuckermanCompactHomIsoRelativeCohomology_resolution (V : GKModule.{u} P)
 set_option maxHeartbeats 1900000 in
 set_option maxRecDepth 6000 in
 set_option backward.isDefEq.respectTransparency false in
-omit [HasExt.{u} (GKModule.{u} P)] in
+omit [HasExt.{u} (Representations.{u} P)] in
 /-- A morphism into a tensor coefficient acts on Zuckerman multiplicities
 through its corresponding morphism of relative cohomology coefficients. -/
-theorem zuckermanCompactHomIsoRelativeCohomology_tensorCoefficient (V : GKModule.{u} P)
+theorem zuckermanCompactHomIsoRelativeCohomology_tensorCoefficient (V : Representations.{u} P)
     (a : V ⟶ (G₀).obj V) (I : CategoryTheory.InjectiveResolution V) (n : ℕ) :
     (F).map ((RΓ n).map a ≫ (zuckermanDerivedTensorDualIsoObj r hA hB U hP' hP V I n).inv) ≫
       (tensorRightHomIso hA W U).inv.app ((RΓ n).obj V) ≫
@@ -198,9 +198,9 @@ theorem zuckermanCompactHomIsoRelativeCohomology_tensorCoefficient (V : GKModule
     ((C) W V I n).hom ≫ HomologicalComplex.homologyMap
       ((Co) ((GW₀).map a ≫ (tensorDualCompIso hB (W₀) (U₀)).hom.app V)) n := by
   let _ := enoughInjectives hP
-  let _ : HasExt.{u} (GKModule.{u} P) :=
-    @hasExt_of_enoughInjectives (GKModule.{u} P) _ _
-      (inferInstanceAs (LocallySmall.{u} (GKModule.{u} P))) _
+  let _ : HasExt.{u} (Representations.{u} P) :=
+    @hasExt_of_enoughInjectives (Representations.{u} P) _ _
+      (inferInstanceAs (LocallySmall.{u} (Representations.{u} P))) _
   let I₀ := zuckermanTensorDualResolution r hB U V I
   let ξ := tensorRightHomIso hA W U
   let Y := (RΓ n).obj V
@@ -241,11 +241,11 @@ local notation "CoH" n => (CoF) ⋙
 set_option maxHeartbeats 1850000 in
 set_option maxRecDepth 6000 in
 set_option backward.isDefEq.respectTransparency false in
-omit [HasExt.{u} (GKModule.{u} P)] in
+omit [HasExt.{u} (Representations.{u} P)] in
 /-- The coefficient action on a Zuckerman multiplicity is expressed with
 the contragredient of the restricted tensor product. -/
 theorem zuckermanCompactHomIsoRelativeCohomology_tensorCoefficient_restricted
-    (V : GKModule.{u} P) (a : V ⟶ (G₀).obj V) (I : CategoryTheory.InjectiveResolution V) (n : ℕ) :
+    (V : Representations.{u} P) (a : V ⟶ (G₀).obj V) (I : CategoryTheory.InjectiveResolution V) (n : ℕ) :
     (F).map ((RΓ n).map a ≫ (zuckermanDerivedTensorDualIsoObj r hA hB U hP' hP V I n).inv) ≫
       (tensorRightHomIso hA W U).inv.app ((RΓ n).obj V) ≫ ((C) (WU) V I n).hom =
     ((C) W V I n).hom ≫ (CoH n).map

@@ -7,7 +7,7 @@ import Mathlib.LinearAlgebra.ExteriorPower.Basis
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP
@@ -61,7 +61,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [FiniteDimensional ℂ g]
-  (H : LieSubalgebra ℂ g) (P : PairCoordinates B g) (Q : PairCoordinates B H)
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
   (hB : AlgebraicPointsSeparate B) (hinc : H.incl.comp Q.inclusion = P.inclusion)
@@ -72,7 +72,7 @@ variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra
 /-- The standard resolution of a finite pair coefficient stops in the
 dimension of the quotient by the compact tangent Lie algebra. -/
 theorem relativePairProjectiveResolutionTensor_isZero_above
-    (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} P) [FiniteDimensional ℂ T.V]
     (n : ℕ) (hn : Module.finrank ℂ (g ⧸ H.toSubmodule) < n) :
     IsZero ((relativePairProjectiveResolutionTensor H P Q hP hi hB hinc hder hQ hred T).complex.X n) := by
   let W := relativeExteriorGKModule H P Q hP hi hB hinc hder n
@@ -90,8 +90,8 @@ include Q hP hi hB hinc hder hQ hred in
 dimension bound to the induced coefficient. -/
 theorem hasProjectiveDimensionLE_of_relativeInduction
     {D : Type v} [Category.{u} D] [Abelian D] [Linear ℂ D] [HasExt.{u} D]
-    (F : GKModule.{u} P ⥤ D) [F.Additive] [F.PreservesHomology]
-    [F.PreservesProjectiveObjects] (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] :
+    (F : Representations.{u} P ⥤ D) [F.Additive] [F.PreservesHomology]
+    [F.PreservesProjectiveObjects] (T : Representations.{u} P) [FiniteDimensional ℂ T.V] :
     HasProjectiveDimensionLE (F.obj T) (Module.finrank ℂ (g ⧸ H.toSubmodule)) := by
   let J := relativePairProjectiveResolutionTensor H P Q hP hi hB hinc hder hQ hred T
   exact hasProjectiveDimensionLE_of_resolution (F.mapProjectiveResolution J) _

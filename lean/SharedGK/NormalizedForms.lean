@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.SignatureIndices
 
 /-! The normalized signature inclusion for each fixed ambient Hermitian form. -/
@@ -46,8 +47,6 @@ local notation "H" => ambient P C.ambient_isLinearlyReductive
 local notation "J" => levi Q C.levi_isLinearlyReductive
 local notation "R" => ambientPresentation P C.ambient_isLinearlyReductive
 local notation "L" => leviPresentation Q C.levi_isLinearlyReductive
-local notation "E" => ambientIdentity C.ambient_isLinearlyReductive P
-local notation "F" => leviIdentity Q C.levi_isLinearlyReductive
 local notation "A" => rightInduction Q C.ambient_isLinearlyReductive C.levi_isLinearlyReductive Q.degree
 
 

@@ -1,3 +1,4 @@
+import ClassicalFPP.ProjectedParameterPair
 import ClassicalFPP.ProjectedParameterParabolic
 import ClassicalFPP.ParabolicLeviReductive
 import ClassicalFPP.RationalConnectedIntertwiners
@@ -7,7 +8,7 @@ import ClassicalFPP.RationalAdjointPairRestriction
 import ClassicalFPP.RationalComoduleCorestrictionSubmodule
 import ClassicalFPP.TensorColinearFactor
 import ClassicalFPP.RelativeProjectionData
-import ClassicalFPP.SectionFourPairCoordinateTransport
+import ClassicalFPP.PairCoordinateTransport
 import ClassicalFPP.SectionFourNestedRelativeDegree
 
 noncomputable section
@@ -178,6 +179,10 @@ theorem exists_projectedParameterCompact_coordinate
   exact ⟨Q.restriction x, hf' x⟩
 
 
+section Relative
+
+variable [P.pairCoordinates.Presentation] [Q.ambientPair.Presentation]
+
 set_option maxHeartbeats 2400000 in
 /-- The parabolic of the projected parameter induces a relative parabolic in
 the original Levi, with the original projection and compact restrictions. -/
@@ -188,7 +193,7 @@ def projectedNestedParabolicData
     SectionFour.NestedNormalizedParabolicData R Q := by
   letI : Module.Free ℂ S := Module.Free.of_divisionRing ℂ S
   letI : Module.Flat ℂ S := Module.Flat.of_free
-  let O : PairCoordinates S Q.l := SectionFour.coordinateRestrictedPair Q.leviPair r
+  let O : GKCoordinates S Q.l := SectionFour.coordinateRestrictedPair Q.leviPair r
   let K := (R).q.comap Q.l.incl
   let j : K →ₗ⁅ℂ⁆ (R).q :=
     { toFun := fun x ↦ ⟨(x : Q.l).val, x.property⟩
@@ -247,7 +252,7 @@ def projectedNestedParabolicData
     change LinearMap.tensorComponent (tangentFunctional S T) (O.adjoint.coact x) ∈ K
     rw [hdO]
     exact K.lie_mem (hK T) hx)
-  let Oq : PairCoordinates S K :=
+  let Oq : GKCoordinates S K :=
     { inclusion :=
         { toFun := fun T ↦ ⟨O.inclusion T, hK T⟩
           map_add' := fun x y ↦ Subtype.ext (O.inclusion.map_add x y)
@@ -326,6 +331,10 @@ def projectedNestedParabolicData
     corestrict_preserves_bracket Q.leviPair.adjoint Q.levi_preservesBracket r
   have hq : EnvelopingCoaction.PreservesBracket Oq.adjoint :=
     EnvelopingCoaction.preservesBracket_of_injective _ _ ho K.incl Subtype.val_injective hadj
+  letI : O.Presentation :=
+    (inferInstance : (R).ambientPair.Presentation).subalgebra O (LieHom.ext hinc) hbase
+  letI : Oq.Presentation :=
+    (inferInstance : O.Presentation).subalgebra Oq hi hadj
   let N := SectionFour.relativeDataOfProjection Q.leviPair (R).leviPair O
     (SectionFour.coordinatePairRestriction Q.leviPair r) K Oq hi hadj p hpi hpa ho hq hdq
     (R).levi_preservesBracket (R).levi_adjoint_differential
@@ -352,6 +361,8 @@ def projectedNestedParabolic
   exact C.projectedNestedParabolicData a ha hne h hp hc
     hex.choose hex.choose_spec.1
 
+
+end Relative
 
 private theorem originalRadical_le_projectedParameterRadical
     (h : C.ContainsLambdaAParabolic a) : Q.u ≤ (R).u := by
@@ -406,7 +417,8 @@ theorem projectedParameterRadical_split (h : C.ContainsLambdaAParabolic a) :
 
 /-- The middle degree of the projected parabolic is the sum of the original
 middle degree and the relative middle degree inside its Levi. -/
-theorem projectedNestedParabolic_degree_add
+theorem projectedNestedParabolic_degree_add [P.pairCoordinates.Presentation]
+    [Q.ambientPair.Presentation]
     (h : C.ContainsLambdaAParabolic a) (hp : AlgebraicPointsSeparate S)
     (hc : ∀ e : S, e * e = e → e = 0 ∨ e = 1)
     (hA : AlgebraicPointsSeparate A) :

@@ -8,23 +8,23 @@ noncomputable section
 open CategoryTheory TauCeti.Comodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
 
 variable {A B g : Type u} [CommRing A] [Bialgebra ℂ A] [CommRing B] [Bialgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g} {Q : PairCoordinates B g}
-  (r : PairCoordinates.CompactRestriction P Q)
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B g} [S : Q.Presentation]
+  (r : GKCoordinates.CompactRestriction P Q)
 
 local notation "c" => r.coordinate.toCoalgHom.toLinearMap
 
-@[instance_reducible] private def restrictedCoaction (X : GKModule.{u} P) : TauCeti.Comodule ℂ B X.V :=
+@[instance_reducible] private def restrictedCoaction (X : Representations.{u} P) : TauCeti.Comodule ℂ B X.V :=
   let _ := X.coaction
   Corestrict r.coordinate.toCoalgHom
 
-private theorem restrict_covariance (X : GKModule.{u} P) (x : g) (v : X.V) :
+private theorem restrict_covariance (X : Representations.{u} P) (x : g) (v : X.V) :
     (restrictedCoaction r X).coact (X.action x v) =
       (TensorProduct.lift X.action.toLinearMap).rTensor B
         (tensorCombine (Q.adjoint.coact x ⊗ₜ[ℂ] (restrictedCoaction r X).coact v)) := by
@@ -54,12 +54,10 @@ private theorem restrict_covariance (X : GKModule.{u} P) (x : g) (v : X.V) :
   rfl
 
 /-- Restriction of the compact group at fixed Lie algebra is corestriction of the coaction. -/
-def restrictCompact (X : GKModule.{u} P) : GKModule.{u} Q where
-  V := X.V
-  action := X.action
-  coaction := restrictedCoaction r X
-  compatible := by
-    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+def restrictCompact (X : Representations.{u} P) : Representations.{u} Q :=
+  Representations.ofCoefficients (X.V) (X.action)
+    (restrictedCoaction r X) <| by
+    refine (GKCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
     · intro Y
       apply LinearMap.ext
       intro v
@@ -79,25 +77,38 @@ def restrictCompact (X : GKModule.{u} P) : GKModule.{u} Q where
       rw [tensor_coact, tensorCoact_tmul]
       exact (restrict_covariance r X x v).symm
 
-theorem restrictCompact_intertwines_iff (X : GKModule.{u} P) (Y : GKModule.{u} Q)
+theorem restrictCompact_coaction (X : Representations.{u} P) :
+    letI := X.coaction
+    (restrictCompact r X).coaction = Corestrict (M := X.V) r.coordinate.toCoalgHom := by
+  letI := X.coaction
+  exact S.action_injective (action_coaction (restrictCompact r X))
+
+theorem restrictCompact_coact (X : Representations.{u} P) :
+    (restrictCompact r X).coact = (TensorProduct.map LinearMap.id c).comp X.coact :=
+  congrArg (fun d : TauCeti.Comodule ℂ B X.V ↦ d.coact) (restrictCompact_coaction r X)
+
+theorem restrictCompact_intertwines_iff (X : Representations.{u} P) (Y : Representations.{u} Q)
     (f : X.V →ₗ[ℂ] Y.V) :
     (restrictCompact r X).Intertwines Y f ↔ IntertwinesRestriction LieHom.id c X Y f := by
   have h : (TensorProduct.map f LinearMap.id).comp (restrictCompact r X).coact =
       (TensorProduct.map f c).comp X.coact := by
-    change (TensorProduct.map f LinearMap.id).comp ((TensorProduct.map LinearMap.id c).comp X.coact) = _
+    rw [restrictCompact_coact]
+    change (TensorProduct.map f (LinearMap.id : Module.End ℂ B)).comp
+      ((TensorProduct.map (LinearMap.id : Module.End ℂ X.V) c).comp X.coact) = _
     rw [← LinearMap.comp_assoc, ← TensorProduct.map_comp, LinearMap.comp_id, LinearMap.id_comp]
   exact ⟨fun hf ↦ ⟨hf.1, hf.2.trans h⟩, fun hf ↦ ⟨hf.1, hf.2.trans h.symm⟩⟩
 
-theorem restrictCompact_map {X Y : GKModule.{u} P} {f : X.V →ₗ[ℂ] Y.V}
+theorem restrictCompact_map {X Y : Representations.{u} P} {f : X.V →ₗ[ℂ] Y.V}
     (hf : X.Intertwines Y f) : (restrictCompact r X).Intertwines (restrictCompact r Y) f := by
   apply (restrictCompact_intertwines_iff r X (restrictCompact r Y) f).mpr
   refine ⟨hf.1, ?_⟩
+  rw [restrictCompact_coact]
   change (TensorProduct.map LinearMap.id c).comp (Y.coact.comp f) = _
   rw [hf.2, ← LinearMap.comp_assoc, ← TensorProduct.map_comp, LinearMap.id_comp, LinearMap.comp_id]
   rfl
 
 /-- Ordinary compact restriction as a functor between algebraic pair categories. -/
-def restrictCompactFunctor : GKModule.{u} P ⥤ GKModule.{u} Q where
+def restrictCompactFunctor : Representations.{u} P ⥤ Representations.{u} Q where
   obj := restrictCompact r
   map {X Y} f := ofMap (X := restrictCompact r X) (Y := restrictCompact r Y)
     (linearMap (X := X) (Y := Y) f) (restrictCompact_map r (morphism_intertwines f))
@@ -110,19 +121,19 @@ instance : (restrictCompactFunctor r).Additive where
 variable (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "Res" => restrictCompactFunctor r
-private abbrev zFunctor : GKModule.{u} Q ⥤ GKModule.{u} P :=
+private abbrev zFunctor : Representations.{u} Q ⥤ Representations.{u} P :=
   zuckermanFunctor.{u, u} (Q := Q) hP c
 
 local notation "Γ" => zFunctor r hP
 
-private def toZuckerman (X : GKModule.{u} P) (Y : GKModule.{u} Q) (f : (Res).obj X ⟶ Y) :
+private def toZuckerman (X : Representations.{u} P) (Y : Representations.{u} Q) (f : (Res).obj X ⟶ Y) :
     X ⟶ (Γ).obj Y :=
   let h := isZuckerman_zuckermanModule.{u, u} Y hP c
   let E := (h.2 X (linearMap f)
     ((restrictCompact_intertwines_iff r X Y (linearMap f)).mp (morphism_intertwines f))).exists
   ofMap E.choose E.choose_spec.1
 
-private theorem toZuckerman_counit (X : GKModule.{u} P) (Y : GKModule.{u} Q)
+private theorem toZuckerman_counit (X : Representations.{u} P) (Y : Representations.{u} Q)
     (f : (Res).obj X ⟶ Y) :
     (Y.zuckermanCounit.{u, u} hP c).comp (linearMap (toZuckerman r hP X Y f)) = linearMap f :=
   let h := isZuckerman_zuckermanModule.{u, u} Y hP c
@@ -130,7 +141,7 @@ private theorem toZuckerman_counit (X : GKModule.{u} P) (Y : GKModule.{u} Q)
     ((restrictCompact_intertwines_iff r X Y (linearMap f)).mp (morphism_intertwines f))).exists
   E.choose_spec.2
 
-private def fromZuckerman (X : GKModule.{u} P) (Y : GKModule.{u} Q) (f : X ⟶ (Γ).obj Y) :
+private def fromZuckerman (X : Representations.{u} P) (Y : Representations.{u} Q) (f : X ⟶ (Γ).obj Y) :
     (Res).obj X ⟶ Y :=
   let h := isZuckerman_zuckermanModule.{u, u} Y hP c
   ofMap ((Y.zuckermanCounit.{u, u} hP c).comp (linearMap f))
@@ -139,7 +150,7 @@ private def fromZuckerman (X : GKModule.{u} P) (Y : GKModule.{u} Q) (f : X ⟶ (
       (restrictCompact_map r (morphism_intertwines f)))
 
 /-- The bijection on equivariant morphisms furnished by the Zuckerman universal property. -/
-def restrictionZuckermanHomEquiv (X : GKModule.{u} P) (Y : GKModule.{u} Q) :
+def restrictionZuckermanHomEquiv (X : Representations.{u} P) (Y : Representations.{u} Q) :
     ((Res).obj X ⟶ Y) ≃ (X ⟶ (Γ).obj Y) where
   toFun := toZuckerman r hP X Y
   invFun := fromZuckerman r hP X Y
@@ -166,11 +177,11 @@ def restrictCompactZuckermanAdjunction : Res ⊣ Γ :=
         rfl }
 
 /-- The Zuckerman adjunction identifies the two functors of equivariant linear maps. -/
-def zuckermanHomIso (X : GKModule.{u} P) :
+def zuckermanHomIso (X : Representations.{u} P) :
     Γ ⋙ (linearCoyoneda ℂ _).obj (Opposite.op X) ≅
       (linearCoyoneda ℂ _).obj (Opposite.op ((Res).obj X)) := by
   let a := restrictCompactZuckermanAdjunction r hP
-  let e (Y : GKModule.{u} Q) : (X ⟶ (Γ).obj Y) ≃ₗ[ℂ] ((Res).obj X ⟶ Y) :=
+  let e (Y : Representations.{u} Q) : (X ⟶ (Γ).obj Y) ≃ₗ[ℂ] ((Res).obj X ⟶ Y) :=
     { toEquiv := (a.homEquiv X Y).symm
       map_add' := by
         intro f g
@@ -191,10 +202,10 @@ def zuckermanHomIso (X : GKModule.{u} P) :
 
 
 /-- The Zuckerman Hom comparison commutes with precomposition in the compact source. -/
-theorem zuckermanHomIso_precomp {X X' : GKModule.{u} P} (f : X ⟶ X')
-    (Y : GKModule.{u} Q) (a : X' ⟶ (Γ).obj Y) :
+theorem zuckermanHomIso_precomp {X X' : Representations.{u} P} (f : X ⟶ X')
+    (Y : Representations.{u} Q) (a : X' ⟶ (Γ).obj Y) :
     ((zuckermanHomIso r hP X).hom.app Y).hom (f ≫ a) =
       (Res).map f ≫ ((zuckermanHomIso r hP X').hom.app Y).hom a :=
   (restrictCompactZuckermanAdjunction r hP).homEquiv_naturality_left_symm f a
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

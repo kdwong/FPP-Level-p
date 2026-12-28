@@ -1,4 +1,4 @@
-import SharedGK.Representations
+import SharedGK.Basic
 
 /-! The maximal algebraic subrepresentation of a space of functions on words. -/
 
@@ -6,8 +6,8 @@ noncomputable section
 open CategoryTheory Langlands.RealCoveringGroups
 namespace Langlands.HarishChandra.GK
 
-universe u
-variable {K g : Type} [Group K] [LieRing g] [LieAlgebra ℂ g]
+universe u v
+variable {K : Type} {g : Type v} [Group K] [LieRing g] [LieAlgebra ℂ g]
   (H : HarishChandraPair K g) {W : Type u} [AddCommGroup W] [Module ℂ W]
 
 local notation "M" => FreeMonoid (K ⊕ g)
@@ -45,7 +45,7 @@ def solutionSpace : Subrepresentation (shifts K g W) where
     exact hf _
 
 /-- The largest joint subrepresentation contained in the prescribed subspace. -/
-def solutions : GK.{u} H := by
+def solutions : GK.{max u v} H := by
   let S := solutionSpace H D
   refine ⟨Rep.of S.toRepresentation, (exists_joint_iff H _).mpr fun v ↦ ?_⟩
   obtain ⟨p, hp⟩ := S.toSubmodule.subtype.exists_leftInverse_of_injective
@@ -71,7 +71,7 @@ theorem evaluate_translate (v : (solutions H D).V) (m : M) :
     evaluate H D ((solutions H D).obj.ρ m v) = v.val m :=
   congrArg v.val (one_mul m)
 
-variable {H} {X : GK.{u} H}
+variable {H} {X : GK.{max u v} H}
 
 /-- Matrix coefficients of the action with values in a complex vector space. -/
 def coefficients (f : X.V →ₗ[ℂ] W) : X.V →ₗ[ℂ] (M → W) where
@@ -91,7 +91,7 @@ def extend (f : X.V →ₗ[ℂ] W) (hf : ∀ v, coefficients (X := X) f v ∈ D)
   have hi (v : X.V) : i v ∈ (solutionSpace H D).toSubmodule := by
     intro m
     rw [show shifts K g W m (i v) = i (X.obj.ρ m v) from shift_coefficients f v m]
-    exact ⟨hf _, (X.relations _).map i _ (fun n ↦ (shift_coefficients f _ n).symm)⟩
+    exact ⟨hf _, (X.generator_relations _).map i _ (fun n ↦ (shift_coefficients f _ n).symm)⟩
   refine ObjectProperty.homMk (Rep.ofHom ⟨i.codRestrict _ hi, fun m ↦ LinearMap.ext fun v ↦ ?_⟩)
   exact Subtype.ext (shift_coefficients f v m).symm
 

@@ -1,3 +1,4 @@
+import SharedGK.Extension
 import ClassicalFPP.LieInductionCompactBaseChange
 import ClassicalFPP.SectionFourPairCoordinateTransport
 
@@ -9,7 +10,7 @@ set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory LieAlgebra TauCeti.Comodule ClassicalFPP.RationalComodule
-open ClassicalFPP.GKModule
+open ClassicalFPP.Representations
 
 namespace ClassicalFPP.RationalInduction
 
@@ -23,15 +24,43 @@ local notation "H" => j.range
 local notation "e" => LieEquiv.ofInjective j hj
 
 /-- The same pair written on the range of its Lie inclusion. -/
-def lieRangePair (S : PairCoordinates A h) : PairCoordinates A H where
+def lieRangePair (S : GKCoordinates A h) : GKCoordinates A H where
   inclusion := (e).toLieHom.comp S.inclusion
   adjoint := transport S.adjoint (e).symm.toLinearEquiv
+
+/-- The image of an injective Lie map has the same algebraic compact group. -/
+instance lieRangePresentation (S : GKCoordinates A h) [R : S.Presentation] :
+    (lieRangePair j hj S).Presentation := by
+  letI := R.pair.finite
+  letI : FiniteDimensional ℂ H := Module.Finite.equiv (e).toLinearEquiv
+  letI := S.adjoint
+  letI := (lieRangePair j hj S).adjoint
+  have hc := (transportHom S.adjoint (e).symm.toLinearEquiv).map_coact
+  have ht : ((e).toLieHom.toLinearMap.rTensor A).comp S.adjoint.coact =
+      (lieRangePair j hj S).adjoint.coact.comp (e).toLieHom.toLinearMap := by
+    apply LinearMap.ext
+    intro x
+    change _ = ((e).symm.toLinearEquiv.rTensor A).symm (S.adjoint.coact ((e).symm ((e) x)))
+    rw [LieEquiv.symm_apply_apply]
+    rfl
+  refine R.extendLie _ ((e).injective.comp R.injective)
+    (EnvelopingCoaction.preservesBracket_of_injective _ _ R.preservesBracket
+      (e).symm.toLieHom (e).symm.injective hc) ?_ (e).toLieHom rfl ht
+  intro D x
+  obtain ⟨y, rfl⟩ := (e).surjective x
+  have he : (lieRangePair j hj S).adjoint.coact ((e) y) =
+      TensorProduct.map (e).toLinearEquiv.toLinearMap (LinearMap.id : A →ₗ[ℂ] A)
+        (S.adjoint.coact y) := (LinearMap.congr_fun ht y).symm
+  change LinearMap.tensorComponent (tangentFunctional A D)
+    ((lieRangePair j hj S).adjoint.coact ((e) y)) = ⁅(e) (S.inclusion D), (e) y⁆
+  rw [he, LinearMap.tensorComponent_map, LinearMap.comp_id, ← LieEquiv.map_lie]
+  exact congrArg (e) (R.adjoint_differential D y)
 
 private theorem range_incl_eq (x : H) : (H).incl x = j ((e).symm x) := by
   have he := congrArg Subtype.val ((e).apply_symm_apply x)
   exact he.symm
 
-variable {P : PairCoordinates A g} {P₀ : PairCoordinates A h}
+variable {P : GKCoordinates A g} [P.Presentation] {P₀ : GKCoordinates A h} [P₀.Presentation]
 
 theorem lieRangePair_inclusion (hi : j.comp P₀.inclusion = P.inclusion) :
     (H).incl.comp (lieRangePair j hj P₀).inclusion = P.inclusion := by
@@ -54,8 +83,8 @@ theorem lieRangePair_adjoint
   simpa only [hf, LinearMap.rTensor_def] using (J.comp E).map_coact
 
 /-- An equivalence on joint modules over the original coordinate algebra. -/
-def lieRangePairEquivalence (P₀ : PairCoordinates A h) (hA : AlgebraicPointsSeparate A) :
-    GKModule.{u} (lieRangePair j hj P₀) ≌ GKModule.{u} P₀ := by
+def lieRangePairEquivalence (P₀ : GKCoordinates A h) [P₀.Presentation] (hA : AlgebraicPointsSeparate A) :
+    Representations.{u} (lieRangePair j hj P₀) ≌ Representations.{u} P₀ := by
   apply SectionFour.pairCoordinateEquivalenceOfIso _ _ hA (BialgEquiv.refl ℂ A) (e)
   · intro D
     change e (P₀.inclusion D) = e (P₀.inclusion (coordinateTangentMap (BialgHom.id ℂ A) D))
@@ -74,10 +103,18 @@ def lieRangePairEquivalence (P₀ : PairCoordinates A h) (hA : AlgebraicPointsSe
     rw [hp]
     simpa only [LieEquiv.apply_symm_apply, LieEquiv.symm_apply_apply] using hh
 
+private theorem rangeEquivalence_coaction
+    (hA : AlgebraicPointsSeparate A) (V : Representations.{u} P₀) :
+    ((lieRangePairEquivalence j hj P₀ hA).inverse.obj V).coaction =
+      corestrictRationalComodule (BialgHom.id ℂ A).toCoalgHom V.coaction :=
+  (inferInstance : (lieRangePair j hj P₀).Presentation).action_injective
+    (Representations.action_coaction ((lieRangePairEquivalence j hj P₀ hA).inverse.obj V))
+
+set_option maxHeartbeats 540000 in
 /-- The two restrictions agree after the identification with the range. -/
 def restrictLieRangeObjIso (hi : j.comp P₀.inclusion = P.inclusion)
     (ha : (j.toLinearMap.rTensor A).comp P₀.adjoint.coact = P.adjoint.coact.comp j.toLinearMap)
-    (hA : AlgebraicPointsSeparate A) (V : GKModule.{u} P) :
+    (hA : AlgebraicPointsSeparate A) (V : Representations.{u} P) :
     (restrictLieFunctor (H).incl (lieRangePair_inclusion j hj hi) (lieRangePair_adjoint j hj ha)).obj V ≅
       (lieRangePairEquivalence j hj P₀ hA).inverse.obj ((restrictLieFunctor j hi ha).obj V) := by
   refine isoOfLinearEquiv (LinearEquiv.refl ℂ V.V) ⟨?_, ?_⟩
@@ -87,16 +124,27 @@ def restrictLieRangeObjIso (hi : j.comp P₀.inclusion = P.inclusion)
   · symm
     apply colinear_of_algebraicPoints hA
     intro p v
-    change atPoint p V.coaction v =
-      atPoint p (corestrictRationalComodule (BialgHom.id ℂ A).toCoalgHom V.coaction) v
-    rw [SectionFour.pairCoordinate_corestrict_atPoint] <;> rfl
+    let Y := (restrictLieFunctor j hi ha).obj V
+    let Z := (restrictLieFunctor (H).incl (lieRangePair_inclusion j hj hi)
+      (lieRangePair_adjoint j hj ha)).obj V
+    have hY : Y.coaction = V.coaction := inflate_coaction j hi ha V
+    have hZ : Z.coaction = V.coaction :=
+      inflate_coaction (H).incl (lieRangePair_inclusion j hj hi) (lieRangePair_adjoint j hj ha) V
+    change atPoint p Z.coaction v =
+      atPoint p ((lieRangePairEquivalence j hj P₀ hA).inverse.obj Y).coaction v
+    let a := fun c : TauCeti.Comodule ℂ A V.V ↦ atPoint p c v
+    have ht : a (corestrictRationalComodule (BialgHom.id ℂ A).toCoalgHom Y.coaction) =
+        a Y.coaction :=
+      SectionFour.pairCoordinate_corestrict_atPoint (BialgHom.id ℂ A) Y.coaction p v
+    exact (congrArg a hZ).trans ((congrArg a hY).symm.trans
+      (ht.symm.trans (congrArg a (rangeEquivalence_coaction j hj (P₀ := P₀) hA Y)).symm))
 
-variable {Q : PairCoordinates B g} {Q₀ : PairCoordinates B h}
+variable {Q : GKCoordinates B g} [Q.Presentation] {Q₀ : GKCoordinates B h} [Q₀.Presentation]
 
 /-- The same compact restriction after replacing the Lie inclusion by
 the inclusion of its range. -/
-def lieRangeCompactRestriction (s : PairCoordinates.CompactRestriction P₀ Q₀) :
-    PairCoordinates.CompactRestriction (lieRangePair j hj P₀) (lieRangePair j hj Q₀) where
+def lieRangeCompactRestriction (s : GKCoordinates.CompactRestriction P₀ Q₀) :
+    GKCoordinates.CompactRestriction (lieRangePair j hj P₀) (lieRangePair j hj Q₀) where
   coordinate := s.coordinate
   tangent := s.tangent
   inclusion_eq := by

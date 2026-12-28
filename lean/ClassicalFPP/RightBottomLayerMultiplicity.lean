@@ -8,7 +8,7 @@ import ClassicalFPP.ZuckermanHomotopy
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits WithConv TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.PairHecke ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.PairHecke ClassicalFPP.LieCochain
 open scoped TensorProduct ZeroObject
 
 set_option quotPrecheck false
@@ -24,7 +24,7 @@ variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "hC" => C.ambientPoints
@@ -59,15 +59,15 @@ private theorem rightDerived_compactHom_map_isIso_of_relativeChainMap
     (i₀ : ι) (h₀ : (D₀ i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
     (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
     (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ Wq) Wq) ≃ₗ[ℂ] ℂ)
-    (T : GKModule.{u} KPair) [FiniteDimensional ℂ T.V]
-    {Y V : GKModule.{u} MPair} (i : Y ⟶ V)
+    (T : Representations.{u} KPair) [FiniteDimensional ℂ T.V]
+    {Y V : Representations.{u} MPair} (i : Y ⟶ V)
     (hchain : letI : FiniteDimensional ℂ (restrictCompact r T).V :=
         inferInstanceAs (FiniteDimensional ℂ T.V)
       let Td := finiteDualModule hB (restrictCompact r T)
       IsIso (compactPairRelativeCoefficientChainMap (H) (MPair) (HPair) (hM) (hi) hB
         ((tensorRight Td hB).map i))) :
     IsIso (((linearCoyoneda ℂ _).obj (Opposite.op T)).map ((RK).map i)) := by
-  letI : EnoughProjectives (GKModule.{u} MPair) := PairHecke.enoughProjectives S hS hSfin (hM)
+  letI : EnoughProjectives (Representations.{u} MPair) := PairHecke.enoughProjectives S hS hSfin (hM)
   let BK := bernsteinDerived D₀ hD hDfin S hS hSfin r (hK) (hM) Q.degree
   let F := (linearCoyoneda ℂ _).obj (Opposite.op T)
   let ℓ := CompactHecke.localUnit S hS (Singleton.singleton j₀)
@@ -86,7 +86,7 @@ private theorem rightDerived_compactHom_map_isIso_of_relativeChainMap
   exact IsIso.of_isIso_fac_left hNat.symm
 
 
-set_option maxHeartbeats 4400000 in
+set_option maxHeartbeats 1200000 in
 set_option maxRecDepth 4500 in
 /-- The right bottom-layer map identifies the multiplicity spaces of the
 corresponding highest weights. The calculation uses only the lowest
@@ -101,27 +101,31 @@ theorem rightBottomLayer_compactHom_map_isIso_of_grading_le
     (i₀ : ι) (h₀ : (D₀ i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
     (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
     (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ Wq) Wq) ≃ₗ[ℂ] ℂ)
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (s : ℂ) (hscalar : ∀ x, (Q.normalizedLevi Z).action Q.gradingInLevi x = s • x)
     (μ : C.Weight)
     (hs : (μ C.compactGrading).re +
       (Q.compactRadicalTrace hC hB (C.tangent C.compactGrading)).re ≤ s.re)
-    (T : GKModule.{u} KPair) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} KPair) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = μ A • v)
     (hpos : ∀ Y : positiveRootSubalgebra D.h D.positiveElement, T.action (Y : P.k) v = 0) :
     IsIso (((linearCoyoneda ℂ _).obj (Opposite.op T)).map
       (Q.rightCohomologicalInductionBottomLayerMap hC Z hB)) := by
-  let _ : EnoughProjectives (GKModule.{u} MPair) := PairHecke.enoughProjectives S hS hSfin (hM)
+  let _ : EnoughProjectives (Representations.{u} MPair) := PairHecke.enoughProjectives S hS hSfin (hM)
   let U := Q.oppositeInducedCompactSubmodule hC Z
   let V := (ResM).obj (Q.normalizedCoinduced.{u, u, u} Z)
-  let i : U.asGKModule ⟶ V := Q.compactBottomLayerCoefficientToCoinduced hC Z
+  let i : U.asGK ⟶ V := Q.compactBottomLayerCoefficientToCoinduced hC Z
   let F := (linearCoyoneda ℂ _).obj (Opposite.op T)
   let _ : FiniteDimensional ℂ (restrictCompact r T).V := inferInstanceAs (FiniteDimensional ℂ T.V)
   let Td := finiteDualModule hB (restrictCompact r T)
   let t := C.tangent C.compactGrading
   obtain ⟨hY, _, hlow⟩ := Q.normalizedCoinduced_lowest_grading Z t
     C.ambient_inclusion_tangent_compactGrading s hscalar
+  have hV : V.coaction = (Q.normalizedCoinduced.{u, u, u} Z).coaction :=
+    inflate_coaction P.k.incl (Q.compactLieAtLeviGroup_inclusion hC)
+      (Q.compactLieAtLeviGroup_adjoint hC) (Q.normalizedCoinduced.{u, u, u} Z)
+  rw [← hV] at hY hlow
   have hkernel := Q.compactBottomLayerCoefficientToCoinduced_kernel_grading hC Z t
     C.ambient_inclusion_tangent_compactGrading s hscalar
   have hchain : IsIso (compactPairRelativeCoefficientChainMap (H) (MPair) (HPair) (hM) (hi) hB
@@ -134,7 +138,7 @@ theorem rightBottomLayer_compactHom_map_isIso_of_grading_le
     let v := Q.normalizedCoinductionCounit Z x
     let j := compactLieInducedGenerator Q.oppositeParabolic
       ((Q.normalizedLevi Z).action.comp Q.oppositeLeviProjection)
-    let y : U.asGKModule.V := ⟨j v, Q.normalizedOppositeGenerator_mem_compactSubmodule hC Z v⟩
+    let y : U.asGK.V := ⟨j v, Q.normalizedOppositeGenerator_mem_compactSubmodule hC Z v⟩
     exact ⟨y, hlow a ha x hx⟩
   haveI := C.rightDerived_compactHom_map_isIso_of_relativeChainMap D₀ hD hDfin S hS hSfin
     i₀ h₀ j₀ hj₀ ε T i hchain
@@ -158,11 +162,11 @@ theorem rightBottomLayer_compactHom_map_isIso_of_grading
     (i₀ : ι) (h₀ : (D₀ i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
     (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
     (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ Wq) Wq) ≃ₗ[ℂ] ℂ)
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (ξ : C.Weight)
     (hscalar : ∀ x, (Q.normalizedLevi Z).action Q.gradingInLevi x =
       (ξ C.compactGrading + Q.determinantTrace Q.gradingInLevi) • x)
-    (T : GKModule.{u} KPair) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} KPair) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = (ξ + C.noncompactShift) A • v)
     (hpos : ∀ Y : positiveRootSubalgebra D.h D.positiveElement, T.action (Y : P.k) v = 0) :
@@ -189,11 +193,11 @@ theorem rightBottomLayer_compactHom_map_isIso
     (i₀ : ι) (h₀ : (D₀ i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
     (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
     (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ Wq) Wq) ≃ₗ[ℂ] ℂ)
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (param : Module.Dual ℂ Q.C.h) (hχ : Q.HasLeviInfinitesimalCharacter Z param)
     (τ : LeviCompactType B) (ξ : C.Weight)
     (hξ : C.IsLeviHighestWeight τ ξ) (hocc : τ.Occurs Z.coaction)
-    (T : GKModule.{u} KPair) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} KPair) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = (ξ + C.noncompactShift) A • v)
     (hpos : ∀ Y : positiveRootSubalgebra D.h D.positiveElement, T.action (Y : P.k) v = 0) :
@@ -204,6 +208,8 @@ theorem rightBottomLayer_compactHom_map_isIso
     T hT v hv hcart hpos
 
 
+set_option maxHeartbeats 1100000 in
+set_option maxRecDepth 4500 in
 /-- A compact type with grading below the determinant-shifted inducing
 grading has zero multiplicity in normalized right cohomological induction. -/
 theorem rightCohomologicalInduction_compactHom_eq_zero_of_grading_lt
@@ -216,18 +222,18 @@ theorem rightCohomologicalInduction_compactHom_eq_zero_of_grading_lt
     (i₀ : ι) (h₀ : (D₀ i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
     (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
     (ε : Module.Dual ℂ (⋀[ℂ]^(Module.finrank ℂ Wq) Wq) ≃ₗ[ℂ] ℂ)
-    (Z : GKModule.{u} Q.leviPair)
+    (Z : Representations.{u} Q.leviPair)
     (s : ℂ) (hscalar : ∀ x, (Q.normalizedLevi Z).action Q.gradingInLevi x = s • x)
     (μ : C.Weight)
     (hs : (μ C.compactGrading).re +
       (Q.compactRadicalTrace hC hB (C.tangent C.compactGrading)).re < s.re)
-    (T : GKModule.{u} KPair) [FiniteDimensional ℂ T.V]
+    (T : Representations.{u} KPair) [FiniteDimensional ℂ T.V]
     (hT : T.IsIrreducible) (v : T.V) (hv : v ≠ 0)
     (hcart : ∀ A : D.h, T.action (A : P.k) v = μ A • v)
     (hpos : ∀ Y : positiveRootSubalgebra D.h D.positiveElement, T.action (Y : P.k) v = 0)
     (f : T ⟶ (ResK).obj (Q.rightCohomologicalInduction Q.degree Z)) :
     f = 0 := by
-  let Y : GKModule.{u} MPair := 0
+  let Y : Representations.{u} MPair := 0
   let V := (ResM).obj (Q.normalizedCoinduced.{u, u, u} Z)
   let i : Y ⟶ V := 0
   let F := (linearCoyoneda ℂ _).obj (Opposite.op T)
@@ -238,6 +244,10 @@ theorem rightCohomologicalInduction_compactHom_eq_zero_of_grading_lt
   have hlt : a < s.re := hs
   obtain ⟨hY, hzero, _⟩ := Q.normalizedCoinduced_lowest_grading Z t
     C.ambient_inclusion_tangent_compactGrading s hscalar
+  have hV : V.coaction = (Q.normalizedCoinduced.{u, u, u} Z).coaction :=
+    inflate_coaction P.k.incl (Q.compactLieAtLeviGroup_inclusion hC)
+      (Q.compactLieAtLeviGroup_adjoint hC) (Q.normalizedCoinduced.{u, u, u} Z)
+  rw [← hV] at hY hzero
   have hY₀ : IsZero Y := Limits.isZero_zero _
   have h₀Y (x : Y.V) : x = 0 := by
     have hz := LinearMap.congr_fun
@@ -259,7 +269,7 @@ theorem rightCohomologicalInduction_compactHom_eq_zero_of_grading_lt
   haveI := C.rightDerived_compactHom_map_isIso_of_relativeChainMap D₀ hD hDfin S hS hSfin
     i₀ h₀ j₀ hj₀ ε T i hchain
   let e := Q.rightCohomologicalInduction_compactLieIso hC hB Q.degree Z
-  haveI : EnoughInjectives (GKModule.{u} MPair) := enoughInjectives (hM)
+  haveI : EnoughInjectives (Representations.{u} MPair) := enoughInjectives (hM)
   letI : (zuckermanFunctor (Q := MPair) (hK) Q.restriction.toCoalgHom.toLinearMap).Additive :=
     (restrictCompactZuckermanAdjunction (Q.compactLiePairRestriction hC) (hK)).right_adjoint_additive
   have hR₀ : IsZero ((RK).obj Y) := by
@@ -270,7 +280,7 @@ theorem rightCohomologicalInduction_compactHom_eq_zero_of_grading_lt
     let I := InjectiveResolution.self Y
     have hterm (n : ℕ) : IsZero (((Γ.mapHomologicalComplex (ComplexShape.up ℕ)).obj I.cocomplex).X n) := by
       apply Γ.map_isZero
-      change IsZero (((CochainComplex.single₀ (GKModule.{u} MPair)).obj Y).X n)
+      change IsZero (((CochainComplex.single₀ (Representations.{u} MPair)).obj Y).X n)
       by_cases hn : n = 0
       · subst n
         exact hY₀.of_iso (HomologicalComplex.singleObjXSelf (ComplexShape.up ℕ) 0 Y).symm

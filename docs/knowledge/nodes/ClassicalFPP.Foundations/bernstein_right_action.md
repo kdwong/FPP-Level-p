@@ -13,7 +13,7 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-bernsteinrightaction
-    locator: line 206, ClassicalFPP.PairHecke.restrictionRightAction
+    locator: line 207, ClassicalFPP.PairHecke.restrictionRightAction
 lean:
   repository: fpp
   modules:
@@ -21,7 +21,7 @@ lean:
   - ClassicalFPP.BernsteinRightAction
   - SharedGK.PairRestrictionData
   declarations:
-  - ClassicalFPP.PairCoordinates.CompactRestriction.enveloping_adjoint
+  - ClassicalFPP.GKCoordinates.CompactRestriction.enveloping_adjoint
   - ClassicalFPP.ProperThetaStableParabolic.compactPairRestriction
   - ClassicalFPP.PairHecke.restrictionRightAction_tmul
   - ClassicalFPP.PairHecke.restrictionRightAction_rightTensorQuotient

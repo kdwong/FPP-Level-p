@@ -13,7 +13,7 @@ set_option quotPrecheck false
 set_option linter.unusedSectionVars false
 
 open CategoryTheory Module Module.End TauCeti.Comodule Langlands.RealCoveringGroups WithConv
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.LieCochain
 open scoped TensorProduct
 
 namespace ClassicalFPP.BottomLayerCartan
@@ -25,8 +25,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P} (C : BottomLayerCartan D Q)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "hC" => C.ambientPoints
 local notation "hB" => C.leviPoints
@@ -57,8 +57,8 @@ private theorem exists_radicalExteriorVector_determining_bottomCochain :
       w = exteriorPower.ιMulti ℂ Q.degree
         (fun i ↦ (H).toSubmodule.mkQ (Q.compactRadicalCompactIncl (u i))) ∧
       w ≠ 0 ∧ (∀ k : B →ₐ[ℂ] ℂ, ∃ c : ℂ, c ≠ 0 ∧ atPoint k (W).coaction w = c • w) ∧
-      ∀ (T : GKModule.{u} K) [FiniteDimensional ℂ T.V]
-        (Z : GKModule.{u} Q.leviPair)
+      ∀ (T : Representations.{u} K) [FiniteDimensional ℂ T.V]
+        (Z : Representations.{u} Q.leviPair)
         (s : ℂ) (hs : ∀ z, (Q.normalizedLevi Z).action Q.gradingInLevi z = s • z)
         (hT : T.IsIrreducible) (μ : C.Weight) (v : T.V) (hv : v ≠ 0)
         (hcart : ∀ A : D.h, T.action (A : P.k) v = μ A • v)
@@ -79,7 +79,13 @@ private theorem exists_radicalExteriorVector_determining_bottomCochain :
     exact DFunLike.congr_fun (hinc) t
   have hTopBasis :=
     Q.compactLeviQuotientExterior_exists_topGradeBasis_with_radical_tuple hC hB t ht
-  obtain ⟨J, b, a, j₀, hb, htopValue, hstrict, u, hu⟩ := hTopBasis
+  obtain ⟨J, b, a, j₀, hb₀, htopValue, hstrict, u, hu⟩ := hTopBasis
+  have hAW := congrArg (fun d : TauCeti.Comodule ℂ B (W).V ↦
+    letI := d
+    (coactComponent (tangentFunctional B t) : Module.End ℂ (W).V))
+    (relativeExterior_coaction (H) (M) (L) (hP) (hi) hB (hinc) (hder) Q.degree)
+  have hb (j : J) : AW (b j) = a j • b j :=
+    (LinearMap.congr_fun hAW (b j)).trans (hb₀ j)
   letI : FiniteDimensional ℂ (W).V :=
     Module.Finite.of_basis ((Module.finBasis ℂ (P.k ⧸ (H).toSubmodule)).exteriorPower Q.degree)
   letI : Fintype J := FiniteDimensional.fintypeBasisIndex (show Basis J ℂ (W).V from b)
@@ -155,7 +161,9 @@ private theorem exists_radicalExteriorVector_determining_bottomCochain :
       have hlt : (a j + d i).re < s.re := by rw [Complex.add_re]; linarith
       exact tensor_evaluation_eq_zero_of_grading_lt
         (V₁ := (W).V) (V₂ := (Tₗ T).V) (V₃ := (X Z).V) t s (a j) (d i)
-        hlow (b j) (c i) (hb j) ((LinearMap.congr_fun hAT (c i)).symm.trans (hc i)) hlt f
+        hlow (b j) (c i) (hb j) ((LinearMap.congr_fun hAT (c i)).symm.trans (hc i)) hlt
+          (homAlongCoaction (b := (X Z).coaction)
+            (tensorProduct_coaction (W) (Tₗ T) hB) rfl f)
   apply Hom.ext
   intro x
   have hmap : f.toLinearMap = 0 := by
@@ -176,8 +184,8 @@ theorem exists_radicalExteriorVector_determining_bottomCochain_at_highest :
       w = exteriorPower.ιMulti ℂ Q.degree
         (fun i ↦ (H).toSubmodule.mkQ (Q.compactRadicalCompactIncl (u i))) ∧ w ≠ 0 ∧
       (∀ k : B →ₐ[ℂ] ℂ, ∃ c : ℂ, c ≠ 0 ∧ atPoint k (W).coaction w = c • w) ∧
-      ∀ (T : GKModule.{u} K) [FiniteDimensional ℂ T.V]
-        (Z : GKModule.{u} Q.leviPair)
+      ∀ (T : Representations.{u} K) [FiniteDimensional ℂ T.V]
+        (Z : Representations.{u} Q.leviPair)
         (s : ℂ) (hs : ∀ z, (Q.normalizedLevi Z).action Q.gradingInLevi z = s • z)
         (hT : T.IsIrreducible) (μ : C.Weight) (v : T.V) (hv : v ≠ 0)
         (hcart : ∀ A : D.h, T.action (A : P.k) v = μ A • v)
@@ -232,15 +240,28 @@ theorem exists_radicalExteriorVector_determining_bottomCochain_at_highest :
     intro k y hy
     obtain ⟨y₀, rfl⟩ := hps y
     obtain ⟨a, ha, hwk⟩ := hchar k
+    have he := atPoint_natural k p.toLinearMap p.map_coact y₀
+    change atPoint k cq (p y₀) = p (atPoint k OT.coaction y₀) at he
+    have hot : OT.coaction = (Tₗ T).coaction :=
+      (inflate_coaction (LieSubalgebra.incl (Q.oppositeParabolic.comap P.k.incl))
+        (Q.compactOppositeParabolicPair_inclusion hC hB)
+        (Q.compactOppositeParabolicPair_adjoint hC hB) (T₀ T)).trans
+          (inflate_coaction (H).incl (hinc) (hi) (T₀ T)).symm
+    have he' := he.trans (congrArg p.toLinearMap
+      (congrArg (fun d : TauCeti.Comodule ℂ B T.V ↦ atPoint k d y₀) hot))
+    let _ := (Tₗ T).coaction
     have h := atPoint_natural k f.toLinearMap f.map_coact (w ⊗ₜ[ℂ] y₀)
     change atPoint k (X Z).coaction (f (w ⊗ₜ[ℂ] y₀)) =
-      f (atPoint k (tensor ℂ B (W).V (Tₗ T).V) (w ⊗ₜ[ℂ] y₀)) at h
-    rw [atPoint_tensor, hwk, ← TensorProduct.smul_tmul', map_smul] at h
-    have he := atPoint_natural k p.toLinearMap p.map_coact y₀
-    change atPoint k cq (p y₀) = p (atPoint k (Tₗ T).coaction y₀) at he
+      f (atPoint k (F T).coaction (w ⊗ₜ[ℂ] y₀)) at h
+    have hstep : atPoint k (F T).coaction (w ⊗ₜ[ℂ] y₀) =
+        a • (w ⊗ₜ[ℂ] atPoint k (Tₗ T).coaction y₀) := by
+      rw [tensorProduct_coaction]
+      exact (atPoint_tensor k (W).coaction (Tₗ T).coaction w y₀).trans
+        (congrArg (fun z : (W).V ↦ z ⊗ₜ[ℂ] atPoint k (Tₗ T).coaction y₀) hwk)
+    have hmap := h.trans ((congrArg f.toLinearMap hstep).trans (map_smul f.toLinearMap a _))
     have hzero : f (w ⊗ₜ[ℂ] y₀) = 0 := (hg y₀).symm.trans (LinearMap.mem_ker.mp hy)
-    have hz := h.symm.trans ((congrArg (atPoint k (X Z).coaction) hzero).trans (map_zero _))
-    exact LinearMap.mem_ker.mpr ((congrArg g he).trans
+    have hz := hmap.symm.trans ((congrArg (atPoint k (X Z).coaction) hzero).trans (map_zero _))
+    exact LinearMap.mem_ker.mpr ((congrArg g he').trans
       ((hg _).trans ((smul_eq_zero.mp hz).resolve_left ha))))
   have hmem : p v ∈ N := LinearMap.mem_ker.mpr ((hg v).trans hfv)
   have htop : N = ⊤ := (hsimple.2 N).resolve_left fun h ↦
@@ -258,8 +279,8 @@ highest vector. -/
 theorem exists_exteriorVector_determining_bottomCochain_at_highest :
     ∃ w : (W).V, w ≠ 0 ∧
       (∀ k : B →ₐ[ℂ] ℂ, ∃ c : ℂ, c ≠ 0 ∧ atPoint k (W).coaction w = c • w) ∧
-      ∀ (T : GKModule.{u} K) [FiniteDimensional ℂ T.V]
-        (Z : GKModule.{u} Q.leviPair)
+      ∀ (T : Representations.{u} K) [FiniteDimensional ℂ T.V]
+        (Z : Representations.{u} Q.leviPair)
         (s : ℂ) (hs : ∀ z, (Q.normalizedLevi Z).action Q.gradingInLevi z = s • z)
         (hT : T.IsIrreducible) (μ : C.Weight) (v : T.V) (hv : v ≠ 0)
         (hcart : ∀ A : D.h, T.action (A : P.k) v = μ A • v)

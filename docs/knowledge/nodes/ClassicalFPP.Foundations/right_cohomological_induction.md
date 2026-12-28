@@ -15,7 +15,7 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-zuckermanderived
-    locator: line 174, ClassicalFPP.ProperThetaStableParabolic.isCohomologicallyInduced_iff_nonempty_iso_right
+    locator: line 172, ClassicalFPP.ProperThetaStableParabolic.isCohomologicallyInduced_iff_nonempty_iso_right
 lean:
   repository: fpp
   modules:
@@ -28,9 +28,9 @@ lean:
   - SharedGK.FixedCompactGroup
   declarations:
   - Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.rightInduction_succ
-  - ClassicalFPP.GKModule.enoughInjectives
-  - ClassicalFPP.GKModule.zuckermanDerived
-  - ClassicalFPP.GKModule.isDerivedZuckerman_nonempty_iso
+  - ClassicalFPP.Representations.enoughInjectives
+  - ClassicalFPP.Representations.zuckermanDerived
+  - ClassicalFPP.Representations.isDerivedZuckerman_nonempty_iso
   - ClassicalFPP.ProperThetaStableParabolic.rightCohomologicalInduction
   - ClassicalFPP.ProperThetaStableParabolic.normalizedParabolicMap
   - ClassicalFPP.ProperThetaStableParabolic.normalizedCoinductionFunctor_additive

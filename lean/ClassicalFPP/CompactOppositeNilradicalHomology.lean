@@ -17,7 +17,7 @@ universe u
 variable {A₀ B g₀ ι κ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
 
 local notation "J" => Q.oppositeParabolic.comap P.k.incl
@@ -101,15 +101,16 @@ theorem finrank_compactOppositeNilradical : Module.finrank ℂ (N) = Q.degree :=
 
 /-- Homology of the actual compact nilradical complex vanishes above the induction degree. -/
 theorem compactOppositeNilradicalHomology_isZero_above_degree
-    (Y : GKModule.{u} (Q.compactOppositeParabolicPair hC hB)) (n : ℕ) (hn : Q.degree < n) :
+    (Y : Representations.{u} (Q.compactOppositeParabolicPair hC hB)) (n : ℕ) (hn : Q.degree < n) :
     CategoryTheory.Limits.IsZero ((Q.compactOppositeNilradicalChainComplex hC hB Y).homology n) :=
   (Q.compactOppositeRelativeHomology_isZero_above_degree hC hB Y n hn).of_iso
     (HomologicalComplex.homologyMapIso (Q.compactOppositeNilradicalChainIso hC hB Y) n)
 
+set_option maxHeartbeats 610000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The compact opposite nilradical acts trivially on the normalized Levi coefficient. -/
 theorem compactOppositeLeviCoefficient_action_nilradical
-    (Z : GKModule.{u} Q.leviPair) (x : N) :
+    (Z : Representations.{u} Q.leviPair) (x : N) :
     (Q.compactOppositeLeviCoefficient hC hB Z).action ((iN) x) = 0 := by
   let y := compactIntersectionIncl (P := P) Q.oppositeParabolic ((iN) x)
   let z : Q.oppositeRadical := ⟨Q.nilradicalAmbientIncl x, x.property⟩
@@ -118,17 +119,26 @@ theorem compactOppositeLeviCoefficient_action_nilradical
       change (y : ℂ ⊗[ℝ] g₀) = (0 : ℂ ⊗[ℝ] g₀) + (z : ℂ ⊗[ℝ] g₀)
       simp only [zero_add]
       rfl)
-  change (Q.normalizedLevi Z).action (Q.oppositeLeviProjection y) = 0
-  rw [hp, map_zero]
+  exact (congrArg (fun u : Q.l ↦ (Q.normalizedLevi Z).action u) hp).trans
+    (map_zero (Q.normalizedLevi Z).action)
+
+private theorem tensorSum_of_zero {E F : Type u} [AddCommGroup E] [Module ℂ E]
+    [AddCommGroup F] [Module ℂ F] {a : Module.End ℂ E} (ha : a = 0) (v : E) (w y : F) :
+    a v ⊗ₜ[ℂ] w + v ⊗ₜ[ℂ] y = v ⊗ₜ[ℂ] y := by
+  rw [ha, LinearMap.zero_apply, TensorProduct.zero_tmul, zero_add]
+
+set_option maxHeartbeats 520000 in
 
 /-- In the normalized tensor coefficient, the nilradical acts only on the second factor. -/
 theorem compactOppositeLeviCoefficient_tensor_action_nilradical
-    (Z : GKModule.{u} Q.leviPair) (W : GKModule.{u} (Q.compactOppositeParabolicPair hC hB))
+    (Z : Representations.{u} Q.leviPair) (W : Representations.{u} (Q.compactOppositeParabolicPair hC hB))
     (x : N) (v : (Q.compactOppositeLeviCoefficient hC hB Z).V) (w : W.V) :
-    (GKModule.tensorProduct (Q.compactOppositeLeviCoefficient hC hB Z) W hB).action ((iN) x)
+    (Representations.tensorProduct (Q.compactOppositeLeviCoefficient hC hB Z) W hB).action ((iN) x)
       (v ⊗ₜ[ℂ] w) = v ⊗ₜ[ℂ] W.action ((iN) x) w := by
-  rw [GKModule.tensorProduct_action_tmul, Q.compactOppositeLeviCoefficient_action_nilradical,
-    LinearMap.zero_apply, TensorProduct.zero_tmul, zero_add]
+  exact (Representations.tensorProduct_action_tmul
+    (Q.compactOppositeLeviCoefficient hC hB Z) W hB ((iN) x) v w).trans
+    (tensorSum_of_zero (Q.compactOppositeLeviCoefficient_action_nilradical hC hB Z x)
+      v w (W.action ((iN) x) w))
 
 variable [DecidableEq ι] [DecidableEq κ]
   (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
@@ -138,7 +148,7 @@ variable [DecidableEq ι] [DecidableEq κ]
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
-  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
 
 local notation "eM" => PairHecke.enoughProjectives S hS hSfin (Q.compactLieAtLeviGroup_preservesBracket hC)
@@ -152,9 +162,9 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Actual bottom-layer multiplicities are computed by the compact opposite
 nilradical complex with the normalized tensor coefficient. -/
 def compactBottomLayer_compactHomIsoNilradicalHomology
-    (Z : GKModule.{u} Q.leviPair) (n : ℕ) :
+    (Z : Representations.{u} Q.leviPair) (n : ℕ) :
     letI := eM; letI := eO
-    ModuleCat.of ℂ (T ⟶ ((DB) n).obj (Q.oppositeInducedCompactSubmodule hC Z).asGKModule) ≅
+    ModuleCat.of ℂ (T ⟶ ((DB) n).obj (Q.oppositeInducedCompactSubmodule hC Z).asGK) ≅
       (Q.compactOppositeNilradicalChainComplex hC hB
         (Q.compactOppositeMultiplicityCoefficient hC hB T Z)).homology n := by
   letI := eM

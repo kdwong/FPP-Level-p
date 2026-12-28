@@ -16,7 +16,7 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 /-- The tangent vector corresponding to the compact grading represents
@@ -30,7 +30,7 @@ theorem levi_inclusion_tangent_compactGrading :
 /-- An occurrence of a compact Levi type supplies a nonzero vector of
 the prescribed weight for the compact Cartan inside the Levi. -/
 theorem exists_leviWeightVector_of_occurs
-    (Z : GKModule.{u} Q.leviPair) (τ : LeviCompactType B) (ξ : C.Weight)
+    (Z : Representations.{u} Q.leviPair) (τ : LeviCompactType B) (ξ : C.Weight)
     (hξ : C.IsLeviHighestWeight τ ξ) (hocc : τ.Occurs Z.coaction) :
     ∃ v : Z.V, v ≠ 0 ∧ ∀ T : D.h,
       Z.action (LieSubalgebra.inclusion Q.cartan_le_levi (C.includeCompact T)) v = ξ T • v := by
@@ -54,7 +54,7 @@ theorem exists_leviWeightVector_of_occurs
 /-- An occurring compact Levi type identifies the scalar of the Levi
 grading with the value of its highest weight on the compact grading. -/
 theorem grading_scalar_eq_of_leviHighestWeight
-    (Z : GKModule.{u} Q.leviPair) (τ : LeviCompactType B) (ξ : C.Weight)
+    (Z : Representations.{u} Q.leviPair) (τ : LeviCompactType B) (ξ : C.Weight)
     (hξ : C.IsLeviHighestWeight τ ξ) (hocc : τ.Occurs Z.coaction)
     (s : ℂ) (hs : ∀ v, Z.action Q.gradingInLevi v = s • v) :
     s = ξ C.compactGrading := by
@@ -70,7 +70,7 @@ theorem grading_scalar_eq_of_leviHighestWeight
 /-- In every compact Cartan direction central in the Levi, an occurring
 compact highest weight determines the scalar action on the whole module. -/
 theorem leviCenter_action_of_occurringHighestWeight
-    (Z : GKModule.{u} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
+    (Z : Representations.{u} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
     (hχ : Q.HasLeviInfinitesimalCharacter Z lam)
     (τ : LeviCompactType B) (ξ : C.Weight)
     (hξ : C.IsLeviHighestWeight τ ξ) (hocc : τ.Occurs Z.coaction)
@@ -89,7 +89,7 @@ theorem leviCenter_action_of_occurringHighestWeight
 /-- The grading of the determinant-normalized inducing module is the
 original highest-weight value plus the determinant trace. -/
 theorem normalizedLevi_grading_of_occurring_highestWeight
-    (Z : GKModule.{u} Q.leviPair) (param : Module.Dual ℂ Q.C.h)
+    (Z : Representations.{u} Q.leviPair) (param : Module.Dual ℂ Q.C.h)
     (hχ : Q.HasLeviInfinitesimalCharacter Z param)
     (τ : LeviCompactType B) (ξ : C.Weight)
     (hξ : C.IsLeviHighestWeight τ ξ) (hocc : τ.Occurs Z.coaction) (v : Z.V) :

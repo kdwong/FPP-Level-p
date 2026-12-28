@@ -1,3 +1,4 @@
+import ClassicalFPP.StableComoduleRestriction
 import ClassicalFPP.TopNilradicalCohomology
 import ClassicalFPP.GradedNilradicalPrimitive
 import ClassicalFPP.NilradicalMultiplicityFiltration
@@ -21,8 +22,8 @@ variable {A₀ B g₀ : Type u} {U : Type v} [CommRing A₀] [HopfAlgebra ℝ A�
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
   [AddCommGroup U] [Module ℂ U] [TauCeti.Comodule ℂ B U]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (hB : AlgebraicPointsSeparate B) (X : GKModule.{u} Q.ambientPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (hB : AlgebraicPointsSeparate B) (X : Representations.{u} Q.ambientPair)
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
 
 local notation "N" => P.k.comap Q.u.incl
@@ -209,15 +210,15 @@ private theorem exists_nonzero_cohomologyMap_zero (f : M 0) (hf : f ≠ 0) (hd :
     ∃ g : Hom ℂ B U ((J).cohomology 0).V, g.toLinearMap ≠ 0 := by
   let _ := ((J).term 0).coaction
   let Z := (J).cycles 0
-  let _ := Z.asGKModule.coaction
+  let _ := Z.asGK.coaction
   let C := (J).boundariesInCycles 0
-  let _ := C.quotientGKModule.coaction
-  let g : Hom ℂ B U Z.asGKModule.V :=
-    f.codRestrict Z.carrier (fun v ↦ show (J).d 0 (f v) = 0 from DFunLike.congr_fun hd v)
-  let p := GKModule.toComoduleHom C.projection_intertwines
+  let _ := C.quotientGK.coaction
+  let g : Hom ℂ B U Z.asGK.V :=
+    Z.codRestrictHom f (fun v ↦ show (J).d 0 (f v) = 0 from DFunLike.congr_fun hd v)
+  let p := Representations.toComoduleHom C.projection_intertwines
   refine ⟨p.comp g, fun hh ↦ hf (Hom.ext fun v ↦ ?_)⟩
   have he : C.carrier.carrier.mkQ (g v) = 0 := LinearMap.congr_fun hh v
-  have hz : g v ∈ (⊥ : Submodule ℂ Z.asGKModule.V) :=
+  have hz : g v ∈ (⊥ : Submodule ℂ Z.asGK.V) :=
     (Submodule.Quotient.mk_eq_zero _).mp he
   exact congrArg Subtype.val ((Submodule.mem_bot ℂ).mp hz)
 
@@ -314,7 +315,7 @@ complex, zero in total degree zero. -/
 def nilradicalMultiplicityIncoming (n : ℕ) : M (n - 1) →ₗ[ℂ] M n :=
   letI := ((J).term (n - 1)).coaction
   letI := ((J).term n).coaction
-  postcompose (GKModule.toComoduleHom (GKModule.morphism_intertwines ((J).incoming n)))
+  postcompose (Representations.toComoduleHom (Representations.morphism_intertwines ((J).incoming n)))
 
 local notation "bM" => Q.nilradicalMultiplicityIncoming hB X (U := U)
 local notation "GC" => fun n r ↦ gradedCycles (δ n) (FM n) (FM (n + 1)) r

@@ -13,17 +13,17 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-compactzuckermancomputation
-    locator: line 140, ClassicalFPP.GKModule.zuckermanCompactHomIsoProjective_naturality
+    locator: line 140, ClassicalFPP.Representations.zuckermanCompactHomIsoProjective_naturality
   - artifact: proof-classicalfpp-projectiveinjectiveextcomparison
     locator: ClassicalFPP.exists_projective_cocycle_of_injective
   - artifact: proof-classicalfpp-zuckermancocyclerepresentatives
-    locator: ClassicalFPP.GKModule.exists_zuckermanDerivedHomIso_cocycle
+    locator: ClassicalFPP.Representations.exists_zuckermanDerivedHomIso_cocycle
   - artifact: proof-classicalfpp-resolutionext
     locator: ClassicalFPP.projectiveHomologyIsoExt_apply_cycle_zero
   - artifact: proof-classicalfpp-homextcocyclecomparison
     locator: ClassicalFPP.homExt_comparison_eq_iff_zero
   - artifact: proof-classicalfpp-zuckermanhomextcomparison
-    locator: ClassicalFPP.GKModule.exists_zuckermanCompactHomIsoProjective_zero
+    locator: ClassicalFPP.Representations.exists_zuckermanCompactHomIsoProjective_zero
 lean:
   repository: fpp
   modules:
@@ -38,9 +38,9 @@ lean:
   - ClassicalFPP.HomExtCocycleComparison
   - ClassicalFPP.ZuckermanHomExtComparison
   declarations:
-  - ClassicalFPP.GKModule.exists_zuckermanCompactHomIsoProjective_zero
-  - ClassicalFPP.GKModule.exists_zuckermanCompactHomIsoProjective_homotopy
-  - ClassicalFPP.GKModule.exists_zuckermanCompactHomIsoProjective_cocycles
+  - ClassicalFPP.Representations.exists_zuckermanCompactHomIsoProjective_zero
+  - ClassicalFPP.Representations.exists_zuckermanCompactHomIsoProjective_homotopy
+  - ClassicalFPP.Representations.exists_zuckermanCompactHomIsoProjective_cocycles
   - ClassicalFPP.homExt_comparison_eq_iff_zero
   - ClassicalFPP.homExt_comparison_eq_iff_homotopy_succ
   - ClassicalFPP.injectiveResolutionExtCocycle
@@ -49,8 +49,8 @@ lean:
   - ClassicalFPP.injectiveHomologyIsoExt_apply_cycle_zero
   - ClassicalFPP.projectiveHomologyIsoExt_apply_cycle_succ
   - ClassicalFPP.injectiveHomologyIsoExt_apply_cycle_succ
-  - ClassicalFPP.GKModule.exists_zuckermanDerivedHomIso_cocycle
-  - ClassicalFPP.GKModule.zuckermanHomIso_hom_apply
+  - ClassicalFPP.Representations.exists_zuckermanDerivedHomIso_cocycle
+  - ClassicalFPP.Representations.zuckermanHomIso_hom_apply
   - ClassicalFPP.exists_projective_cocycle_of_injective
   - ClassicalFPP.projective_injective_ext_eq_iff_homotopy
   - ClassicalFPP.projective_injective_ext_eq_iff
@@ -69,12 +69,12 @@ lean:
   - ClassicalFPP.extAdjunctionMap
   - ClassicalFPP.injectiveHomologyIsoExt_adjunction
   - ClassicalFPP.projectiveHomologyIsoExt_adjunction
-  - ClassicalFPP.GKModule.fullCompactHomEquiv
-  - ClassicalFPP.GKModule.projective_of_full_compact
-  - ClassicalFPP.GKModule.zuckermanCompactHomIsoExt
-  - ClassicalFPP.GKModule.zuckermanCompactHomIsoProjective
-  - ClassicalFPP.GKModule.zuckermanCompactHomIsoProjective_precomp
-  - ClassicalFPP.GKModule.zuckermanCompactHomIsoProjective_naturality
+  - ClassicalFPP.Representations.fullCompactHomEquiv
+  - ClassicalFPP.Representations.projective_of_full_compact
+  - ClassicalFPP.Representations.zuckermanCompactHomIsoExt
+  - ClassicalFPP.Representations.zuckermanCompactHomIsoProjective
+  - ClassicalFPP.Representations.zuckermanCompactHomIsoProjective_precomp
+  - ClassicalFPP.Representations.zuckermanCompactHomIsoProjective_naturality
 verification:
   statement: accepted
   proof: accepted

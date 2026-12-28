@@ -7,7 +7,7 @@ noncomputable section
 set_option quotPrecheck false
 
 open TauCeti.Comodule LieAlgebra Langlands.RealCoveringGroups
-open ClassicalFPP.RationalComodule ClassicalFPP.GKModule TauCeti.UniversalEnvelopingAlgebra
+open ClassicalFPP.RationalComodule ClassicalFPP.Representations TauCeti.UniversalEnvelopingAlgebra
 open scoped TensorProduct
 
 namespace ClassicalFPP.RationalCoinduction
@@ -17,11 +17,11 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  (p : LieSubalgebra ℂ g) {P : PairCoordinates B g} {Q : PairCoordinates B p}
-  (Z : GKModule.{u} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (p : LieSubalgebra ℂ g) {P : GKCoordinates B g} [P.Presentation] {Q : GKCoordinates B p} [Q.Presentation]
+  (Z : Representations.{u} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ g
-private abbrev gradedCoinducedCoefficient : GKModule.{u} P := coinduced.{u, u, u} p Z hP
+private abbrev gradedCoinducedCoefficient : Representations.{u} P := coinduced.{u, u, u} p Z hP
 local notation "X" => gradedCoinducedCoefficient p Z hP
 local notation "cU" => EnvelopingCoaction.comodule P.adjoint hP
 local notation "ε" => inducingEvaluation p Z hP

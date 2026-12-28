@@ -10,18 +10,18 @@ set_option backward.defeqAttrib.useBackward true
 open CategoryTheory CategoryTheory.Abelian Opposite WithConv
 open ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] projectiveHomologyIsoExt
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
+  {P : GKCoordinates B g} [P.Presentation] (γ : PairConjugation P) (hB : AlgebraicPointsSeparate B)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
-  [HasExt.{u} (GKModule.{u} P)] (X : GKModule.{u} P) (R : ProjectiveResolution X)
-  (S : ShortComplex (GKModule.{u} P)) (hS : S.ShortExact) [Projective S.X₂]
+  [HasExt.{u} (Representations.{u} P)] (X : Representations.{u} P) (R : ProjectiveResolution X)
+  (S : ShortComplex (Representations.{u} P)) (hS : S.ShortExact) [Projective S.X₂]
 
 local notation "D" => restrictedHermitianDualFunctor γ hB hP
 local notation "hD" => restrictedHermitianDual_shortExact γ hB hP l hl h₁ S hS
@@ -29,6 +29,7 @@ local notation "hA" => projectiveHomCochainFunctor_map_shortExact ℤ R.complex 
   (S.op.map (D)) (hD)
 local notation "p" => projectiveHomologyIsoExt (R := ℤ) R
 
+set_option maxHeartbeats 565000 in
 /-- The actual dual-coefficient cohomology connecting morphism is surjective
 when the middle coefficient module is projective. -/
 theorem hermitianProjectiveConnecting_surjective (n : ℕ) :
@@ -47,4 +48,4 @@ theorem hermitianProjectiveConnecting_surjective (n : ℕ) :
     congrArg (fun f ↦ f ξ₀) (p ((D).obj (op S.X₁)) n).inv_hom_id
   rw [hi, hξ₀, smul_smul, Int.units_mul_self, one_smul]
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

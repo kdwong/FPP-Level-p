@@ -20,13 +20,25 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (hB : AlgebraicPointsSeparate B) (X : GKModule.{u} Q.ambientPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (hB : AlgebraicPointsSeparate B) (X : Representations.{u} Q.ambientPair)
 
 local notation "N" => P.k.comap Q.u.incl
 local notation "T" => Q.u ⧸ (P.k.comap Q.u.incl).toSubmodule
 local notation "J" => Q.nilradicalComplexAtLevi hB X
 local notation "E" => Q.nilradicalCochainEval hB X
+
+/-- The action on nilradical cochains is the usual action on the values and
+the inverse adjoint action on the arguments. -/
+theorem nilradicalCochainEval_atPoint (p : WithConv (B →ₐ[ℂ] ℂ))
+    (n : ℕ) (z : ((J).term n).V) :
+    E n (atPoint p.ofConv ((J).term n).coaction z) =
+      (atPoint p.ofConv X.coaction).compAlternatingMap
+        ((E n z).compLinearMap (atPoint (p⁻¹).ofConv Q.radicalCoaction)) := by
+  letI : FiniteDimensional ℂ (Q.radicalLeviModule hB).V := inferInstanceAs (FiniteDimensional ℂ Q.u)
+  have h := cochainPairEval_atPoint hB (Q.radicalLeviModule hB) (Q.leviRestriction X) p n z
+  rw [leviRestriction_coaction, radicalLeviModule_coaction] at h
+  exact h
 
 /-- The filtration by the number of arguments transverse to the compact nilradical. -/
 def nilradicalCochainFiltration (n p : ℕ) : Submodule ℂ ((J).term n).V :=
@@ -98,7 +110,7 @@ def nilradicalCochainFiltrationSubcomodule (hC : AlgebraicPointsSeparate (ℂ �
   have e : E n (atPoint t.ofConv ((J).term n).coaction z) =
       (atPoint t.ofConv X.coaction).compAlternatingMap
         ((E n z).compLinearMap (atPoint (t⁻¹).ofConv Q.radicalCoaction)) :=
-    cochainPairEval_atPoint hB (Q.radicalLeviModule hB) (Q.leviRestriction X) t n z
+    Q.nilradicalCochainEval_atPoint hB X t n z
   intro v hv
   rw [e]
   change atPoint t.ofConv X.coaction ((E n z) (atPoint (t⁻¹).ofConv Q.radicalCoaction ∘ v)) = 0
@@ -180,7 +192,7 @@ theorem nilradicalMixedRestriction_atPoint (s : T →ₗ[ℂ] Q.u)
   have he : E (a + r) (atPoint p.ofConv ((J).term (a + r)).coaction z) =
       atPoint p.ofConv (cochainComodule Q.radicalCoaction X.coaction hB (a + r))
         (E (a + r) z) :=
-    (cochainPairEval_atPoint hB (Q.radicalLeviModule hB) (Q.leviRestriction X) p _ z).trans
+    (Q.nilradicalCochainEval_atPoint hB X p _ z).trans
       (cochainComodule_atPoint Q.radicalCoaction X.coaction hB p _ _).symm
   let F := mixedCochainRestriction (V := X.V) (N).incl.toLinearMap s a r
   refine (congrArg (fun f ↦ F f) he).trans ?_

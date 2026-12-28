@@ -1,3 +1,7 @@
+import SharedGK.Basic
+import SharedGK.Subpairs
+import ClassicalFPP.NormalizedParabolicCoaction
+import ClassicalFPP.RelativeInflationActions
 import ClassicalFPP.NestedParabolicFinePairs
 import ClassicalFPP.ParabolicCoinductionSplitLie
 import ClassicalFPP.NormalizedParabolicCoinvariantAdjunction
@@ -8,7 +12,7 @@ noncomputable section
 set_option quotPrecheck false
 
 open CategoryTheory LieAlgebra Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.SectionFour.NestedNormalizedParabolicData
@@ -17,8 +21,8 @@ universe u
 
 private theorem coinduction_square {B g h : Type u}
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-    {P : PairCoordinates B g} {R' : PairCoordinates B h} {j : h →ₗ⁅ℂ⁆ g}
-    {X X' Y Y' : GKModule.{u} P} {V V' : GKModule.{u} R'}
+    {P : GKCoordinates B g} [P.Presentation] {R' : GKCoordinates B h} [R'.Presentation] {j : h →ₗ⁅ℂ⁆ g}
+    {X X' Y Y' : Representations.{u} P} {V V' : Representations.{u} R'}
     {a : X.V →ₗ[ℂ] V.V} {b : X'.V →ₗ[ℂ] V'.V}
     {e₀ : Y.V →ₗ[ℂ] V.V} {e₁ : Y'.V →ₗ[ℂ] V'.V}
     (h₁ : IsCoinductionCounit j Y' V' e₁) (p : X ⟶ X') (q : Y ⟶ Y')
@@ -37,8 +41,8 @@ variable {A₀ B₁ B₂ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B₁] [HopfAlgebra ℂ B₁] [CommRing B₂] [HopfAlgebra ℂ B₂]
-  {P : CartanPair A₀ g₀} {Q₁ : ProperThetaStableParabolic P B₁}
-  {Q₂ : ProperThetaStableParabolic P B₂} (N : NestedNormalizedParabolicData Q₁ Q₂)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q₁ : ProperThetaStableParabolic P B₁} [Q₁.ambientPair.Presentation]
+  {Q₂ : ProperThetaStableParabolic P B₂} [Q₂.ambientPair.Presentation] (N : NestedNormalizedParabolicData Q₁ Q₂)
 
 local notation "R" => N.relative
 local notation "φ" => (R).compact.coordinate
@@ -46,6 +50,11 @@ local notation "F" => N.fineOuterParabolicPair
 local notation "i" => LieSubalgebra.inclusion N.parabolic_le
 local notation "s" => LieSubalgebra.inclusion Q₂.levi_le_parabolic
 local notation "p" => Q₂.projection
+
+/-- The outer parabolic is stable under the compact group of the finer Levi. -/
+instance fineOuterPresentation : (N.fineOuterParabolicPair).Presentation :=
+  (inferInstance : Q₁.ambientPair.Presentation).subalgebra N.fineOuterParabolicPair
+    N.fineOuterParabolic_inclusion N.fineOuterParabolic_adjoint
 
 /-- The outer normalization character inflated to its parabolic. -/
 def outerParabolicCharacter (_ : NestedNormalizedParabolicData Q₁ Q₂) : PairCharacter Q₂.parabolicPair :=
@@ -68,22 +77,22 @@ local notation:max "ε" Z:arg => RationalCoinduction.evaluation.{u, u, u} (R).pa
 
 /-- After relative normalized coinduction, the intermediate parabolic
 coefficient is inflated and twisted by the outer determinant. -/
-def fineNormalizedIntermediate (Z : GKModule.{u} Q₁.leviPair) : GKModule.{u} F :=
+def fineNormalizedIntermediate (Z : Representations.{u} Q₁.leviPair) : Representations.{u} F :=
   pairCharacterTwist χ (inflate p N.outerProjection_inclusion N.outerProjection_adjoint (V Z))
 
 /-- Successive normalized rational Lie coinduction before applying the
 compact-finite functors. -/
-abbrev fineStagedCoinduced (Z : GKModule.{u} Q₁.leviPair) : GKModule.{u} Q₁.ambientPair :=
+abbrev fineStagedCoinduced (Z : Representations.{u} Q₁.leviPair) : Representations.{u} Q₁.ambientPair :=
   RationalCoinduction.coinduced.{u, u, u} Q₂.q (N.fineNormalizedIntermediate Z) Q₁.ambient_preservesBracket
 
 /-- The normalized intermediate coefficients and their original pair maps. -/
-def fineNormalizedIntermediateFunctor : GKModule.{u} Q₁.leviPair ⥤ GKModule.{u} F :=
+def fineNormalizedIntermediateFunctor : Representations.{u} Q₁.leviPair ⥤ Representations.{u} F :=
   (R).normalizedCoinductionFunctor ⋙
     restrictLieFunctor p N.outerProjection_inclusion N.outerProjection_adjoint ⋙
     characterTwistFunctor χ
 
 /-- The two normalized coinductions with the fine compact group fixed. -/
-def fineStagedCoinductionFunctor : GKModule.{u} Q₁.leviPair ⥤ GKModule.{u} Q₁.ambientPair :=
+def fineStagedCoinductionFunctor : Representations.{u} Q₁.leviPair ⥤ Representations.{u} Q₁.ambientPair :=
   N.fineNormalizedIntermediateFunctor ⋙ RationalCoinduction.lieCoinductionFunctor Q₂.q
     Q₁.ambientPair F Q₁.ambient_preservesBracket N.fineOuterParabolic_adjoint N.fineOuterParabolic_inclusion
 
@@ -102,7 +111,7 @@ local notation:max "e" Z:arg => (ε Z).comp (a Z)
 set_option maxHeartbeats 650000 in
 /-- The fine normalized coefficient agrees with the two successive
 normalizations by the identity on the original inducing space. -/
-def fineNormalizedCoefficientIso (Z : GKModule.{u} Q₁.leviPair) :
+def fineNormalizedCoefficientIso (Z : Representations.{u} Q₁.leviPair) :
     Q₁.normalizedParabolic Z ≅ Z₁ Z := by
   refine isoOfLinearEquiv (LinearEquiv.refl ℂ Z.V) ⟨?_, ?_⟩
   · intro x z₀
@@ -122,21 +131,15 @@ def fineNormalizedCoefficientIso (Z : GKModule.{u} Q₁.leviPair) :
     abel
   · apply LinearMap.ext
     intro z
-    change shift Z.V (φ Q₂.determinantCharacter)
-        (shift Z.V ((R).determinant.value : B₁) (Z.coact z)) =
+    change (Z₁ Z).coact z =
       TensorProduct.map (LinearMap.id : Z.V →ₗ[ℂ] Z.V) (LinearMap.id : B₁ →ₗ[ℂ] B₁)
-        (shift Z.V Q₁.determinantCharacter (Z.coact z))
-    rw [TensorProduct.map_id, LinearMap.id_apply, N.determinantCharacter_stages hu hsum hp]
-    generalize Z.coact z = w
-    induction w using TensorProduct.induction_on with
-    | zero => simp only [map_zero]
-    | add x y hx hy => simp only [map_add, hx, hy]
-    | tmul y b =>
-      change y ⊗ₜ[ℂ] ((b * ((R).determinant.value : B₁)) * φ Q₂.determinantCharacter) =
-        y ⊗ₜ[ℂ] (b * (φ Q₂.determinantCharacter * ((R).determinant.value : B₁)))
-      rw [mul_assoc, mul_comm ((R).determinant.value : B₁)]
+        ((Q₁.normalizedParabolic Z).coact z)
+    rw [pairCharacterTwist_coact, inflate_coact,
+      (R).normalizedInflationFunctor_coact]
+    rw [Q₁.normalizedParabolic_coact Z]
+    exact shift_twice (N.determinantCharacter_stages hu hsum hp) (Z.coact z)
 
-private theorem fineNormalizedIntermediate_counit (Z : GKModule.{u} Q₁.leviPair) :
+private theorem fineNormalizedIntermediate_counit (Z : Representations.{u} Q₁.leviPair) :
     IsCoinductionCounit i (Z₂ Z) (Z₁ Z) (ε Z) := by
   have hε : IsCoinductionCounit (R).parabolic.incl (V Z) (U Z) (ε Z) :=
     RationalCoinduction.evaluation_isCounit.{u, u, u} (R).parabolic (U Z) (R).ambient_bracket
@@ -148,7 +151,7 @@ private theorem fineNormalizedIntermediate_counit (Z : GKModule.{u} Q₁.leviPai
   exact IsCoinductionCounit.twist hI χ ψ
     (restrictPairCharacterLie_compatible χ i ⟨N.fineParabolic_inclusion, N.fineParabolic_adjoint⟩)
 
-private theorem fineStagedCoinduced_counit (Z : GKModule.{u} Q₁.leviPair) :
+private theorem fineStagedCoinduced_counit (Z : Representations.{u} Q₁.leviPair) :
     IsCoinductionCounit Q₁.q.incl (N.fineStagedCoinduced Z) (Z₁ Z) (e Z) := by
   have ha : IsCoinductionCounit Q₂.q.incl (N.fineStagedCoinduced Z) (Z₂ Z) (a Z) :=
     RationalCoinduction.evaluation_isCounit.{u, u, u} Q₂.q (Z₂ Z) Q₁.ambient_preservesBracket
@@ -159,7 +162,7 @@ include hu hsum hp in
 /-- The normalized fine coinduced module agrees with the two successive
 coinductions at the fine compact group. The comparison carries the
 normalized fine counit to the composite counit on the inducing space. -/
-theorem exists_normalizedCoinductionStagesIso (Z : GKModule.{u} Q₁.leviPair) :
+theorem exists_normalizedCoinductionStagesIso (Z : Representations.{u} Q₁.leviPair) :
     ∃ E : Q₁.normalizedCoinduced.{u, u, u} Z ≅ N.fineStagedCoinduced Z,
       (e Z).comp (linearMap E.hom) = Q₁.normalizedCoinductionCounit Z := by
   have hstage := N.fineStagedCoinduced_counit hu hp Z
@@ -173,7 +176,7 @@ theorem exists_normalizedCoinductionStagesIso (Z : GKModule.{u} Q₁.leviPair) :
   obtain ⟨E, hE⟩ := hiso
   exact ⟨E, hE⟩
 
-private theorem fineStagedCoinductionFunctor_counit {Z W : GKModule.{u} Q₁.leviPair} (f : Z ⟶ W) :
+private theorem fineStagedCoinductionFunctor_counit {Z W : Representations.{u} Q₁.leviPair} (f : Z ⟶ W) :
     (e W).comp (linearMap (N.fineStagedCoinductionFunctor.map f)) = (linearMap f).comp (e Z) := by
   let g := N.fineNormalizedIntermediateFunctor.map f
   have ha := RationalCoinduction.lieCoinduction_map_counit Q₂.q Q₁.ambientPair F Q₁.ambient_preservesBracket
@@ -190,7 +193,7 @@ set_option maxHeartbeats 650000 in
 /-- The fixed-counit comparison is natural in the fine inducing module. -/
 def normalizedCoinductionStagesIso : Q₁.normalizedCoinductionFunctor ≅ N.fineStagedCoinductionFunctor := by
   have h := N.exists_normalizedCoinductionStagesIso hu hsum hp
-  let E (Z : GKModule.{u} Q₁.leviPair) :
+  let E (Z : Representations.{u} Q₁.leviPair) :
       Q₁.normalizedCoinductionFunctor.obj Z ≅ N.fineStagedCoinductionFunctor.obj Z := (h Z).choose
   refine NatIso.ofComponents («F» := Q₁.normalizedCoinductionFunctor)
     (G := N.fineStagedCoinductionFunctor) E ?_

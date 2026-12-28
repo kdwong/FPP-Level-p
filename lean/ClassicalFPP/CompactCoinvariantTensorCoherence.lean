@@ -8,23 +8,23 @@ noncomputable section
 open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {C g : Type u} [CommRing C] [HopfAlgebra ℂ C] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates C g} (hC : AlgebraicPointsSeparate C)
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+  {P : GKCoordinates C g} [P.Presentation] (hC : AlgebraicPointsSeparate C)
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V]
 
 /-- The inverse tensor–Hom correspondence is evaluation on pure tensors. -/
-theorem tensorDualUntranspose_tmul {X Y : GKModule.{u} P}
+theorem tensorDualUntranspose_tmul {X Y : Representations.{u} P}
     (f : X ⟶ (tensorRight (finiteDualModule hC T) hC).obj Y) (x : X.V) (t : T.V) :
     linearMap (((tensorDualAdjunction hC T).homEquiv X Y).symm f) (x ⊗ₜ[ℂ] t) =
       tensorDualEval hC T Y (linearMap f x) t := by
   rw [tensorDualAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
   rfl
 
-variable (U : GKModule.{u} P) [FiniteDimensional ℂ U.V]
+variable (U : Representations.{u} P) [FiniteDimensional ℂ U.V]
 
 local notation "GT" => tensorRight (finiteDualModule hC T) hC
 local notation "GU" => tensorRight (finiteDualModule hC U) hC
@@ -37,7 +37,7 @@ local instance compactCoinvariantTensorFinite : FiniteDimensional ℂ (TU).V :=
 set_option maxHeartbeats 1100000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The composite tensor comparison gives successive evaluations on the two factors. -/
-theorem tensorDualCompIso_eval (V : GKModule.{u} P) (z : (((GU) ⋙ (GT)).obj V).V)
+theorem tensorDualCompIso_eval (V : Representations.{u} P) (z : (((GU) ⋙ (GT)).obj V).V)
     (t : T.V) (u : U.V) :
     tensorDualEval hC (TU) V (linearMap ((d).hom.app V) z) (t ⊗ₜ[ℂ] u) =
       tensorDualEval hC U V (tensorDualEval hC T ((GU).obj V) z t) u := by
@@ -71,7 +71,7 @@ set_option maxHeartbeats 1300000 in
 set_option maxRecDepth 5000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The compact coinvariant computation of equivariant Hom respects tensor transposition. -/
-theorem compactCoinvariantHomEquiv_tensor (V : GKModule.{u} P)
+theorem compactCoinvariantHomEquiv_tensor (V : Representations.{u} P)
     (w : coinvariantSpace (((GU) ⋙ (GT)).obj V)) :
     (tensorDualAdjunction hC U).homEquiv T V
         (compactCoinvariantHomEquiv hC hfull D hD i₀ h₀ (TU) V
@@ -113,7 +113,7 @@ set_option maxHeartbeats 1600000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Transposition on compact multiplicities agrees with the canonical
 contragredient comparison on their simultaneous coinvariants. -/
-theorem compactCoinvariantHomIso_tensor (V : GKModule.{u} P) :
+theorem compactCoinvariantHomIso_tensor (V : Representations.{u} P) :
     (tensorRightHomIso hC T U).hom.app V ≫ ((A) T).inv.app ((GU).obj V) ≫
       (coinvariantFunctor P).map ((d).hom.app V) = ((A) (TU)).inv.app V := by
   let t := tensorRightHomIso hC T U
@@ -131,4 +131,4 @@ theorem compactCoinvariantHomIso_tensor (V : GKModule.{u} P) :
   apply (cancel_mono (b.hom ≫ t.hom.app V)).mp
   simp only [Category.assoc, h, Iso.inv_hom_id, Category.comp_id, Iso.inv_hom_id_assoc]
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

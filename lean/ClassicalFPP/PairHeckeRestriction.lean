@@ -15,7 +15,7 @@ variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀
   {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
 
 /-- The compact Levi restriction for a theta-stable parabolic is a compact pair restriction. -/
-def compactPairRestriction : PairCoordinates.CompactRestriction P.pairCoordinates Q.ambientPair where
+def compactPairRestriction : GKCoordinates.CompactRestriction P.pairCoordinates Q.ambientPair where
   coordinate := Q.restriction
   tangent := Q.compactInclusion
   inclusion_eq := Q.ambient_inclusion

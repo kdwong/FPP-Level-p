@@ -174,4 +174,3 @@ theorem coefficientHopfTangentRestriction_surjective
   exact hopfTangentRestriction_surjective _ (coefficientHopfInclusion_injective b)
 
 end ClassicalFPP.RationalComodule
-

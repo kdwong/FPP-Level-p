@@ -8,13 +8,13 @@ open CategoryTheory TauCeti.Comodule
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {C g : Type u} [CommRing C] [HopfAlgebra ℂ C]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates C g}
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V]
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates C g} [P.Presentation]
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V]
 
 /-- Every endomorphism of a finite-dimensional irreducible algebraic pair
 module is scalar. -/
@@ -57,7 +57,10 @@ theorem compactCoinvariantHomEquiv_self_mkQ (hT : T.IsIrreducible) (w : (TT).V) 
     ((coinvariantRelations (TT)).mkQ w)
   obtain ⟨a, ha⟩ := finite_endomorphism_scalar T hT f
   have ht : LinearMap.trace ℂ T.V (linearMap f) = contractRight ℂ T.V w := by
-    rw [compactCoinvariantHomEquiv_mkQ]
+    rw [compactCoinvariantHomEquiv_mkQ, tensorProduct_coaction]
+    have hd : (TD).coaction = finiteDual T.coaction hC :=
+      (inferInstance : P.Presentation).action_injective (action_coaction (TD))
+    erw [hd]
     exact trace_dualTensorHom_averageAtTrivial T.coaction hC D hD i₀ h₀ w
   have hdim : (Module.finrank ℂ T.V : ℂ) ≠ 0 :=
     Nat.cast_ne_zero.mpr (Nat.ne_of_gt Module.finrank_pos)
@@ -66,4 +69,4 @@ theorem compactCoinvariantHomEquiv_self_mkQ (hT : T.IsIrreducible) (w : (TT).V) 
   exact ha.trans (congrArg (fun z : ℂ ↦ z • (LinearMap.id : T.V →ₗ[ℂ] T.V))
     ((eq_div_iff hdim).2 hs))
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

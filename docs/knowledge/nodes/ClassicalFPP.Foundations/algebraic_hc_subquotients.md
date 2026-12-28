@@ -12,24 +12,21 @@ uses:
 source:
   spans:
   - artifact: proof-classicalfpp-harishchandrasubquotients
-    locator: line 170, ClassicalFPP.HarishChandraAction.cokernel
+    locator: line 55, ClassicalFPP.Representations.StableSubmodule.exact_inclusion_projection
 lean:
   repository: fpp
   modules:
   - ClassicalFPP.HarishChandraSubquotients
-  - SharedGK.Multiplicities
+  - SharedGK.Subquotients
+  - SharedGK.SubquotientCriterion
   declarations:
-  - ClassicalFPP.RationalComodule.IsLinearlyReductive
-  - ClassicalFPP.RationalComodule.postcompose_surjective
-  - ClassicalFPP.GKModule.envelopingLinearMap
-  - ClassicalFPP.GKModule.StableSubmodule.exact_inclusion_projection
-  - ClassicalFPP.GKModule.exact_kernel
-  - ClassicalFPP.GKModule.exact_cokernel
-  - ClassicalFPP.HarishChandraAction.submodule
-  - ClassicalFPP.HarishChandraAction.kernel
-  - ClassicalFPP.HarishChandraAction.image
-  - ClassicalFPP.HarishChandraAction.quotient
-  - ClassicalFPP.HarishChandraAction.cokernel
+  - Langlands.HarishChandra.harishChandra_iff_of_shortExact
+  - ClassicalFPP.Representations.envelopingLinearMap
+  - ClassicalFPP.Representations.StableSubmodule.exact_inclusion_projection
+  - ClassicalFPP.Representations.exact_kernel
+  - ClassicalFPP.Representations.exact_cokernel
+  - ClassicalFPP.Representations.admissible_of_subquotient
+  - ClassicalFPP.Representations.harishChandra_of_simple_subquotient
 verification:
   statement: accepted
   proof: accepted
@@ -38,10 +35,16 @@ verification:
 
 # Finiteness of algebraic Harish–Chandra subquotients
 
-**Statement.** A submodule of an algebraic Harish–Chandra module is a Harish–Chandra module. In particular kernels and images inherit the two finiteness properties. If the compact algebraic group is linearly reductive, quotients and cokernels inherit the same properties. Here linear reductivity means that rational surjections with finite-dimensional source admit rational sections.
+**Proposition.** Let $H=(\mathfrak g,K)$ be an algebraic Harish–Chandra pair. For every short exact sequence
+$$
+0\longrightarrow U\longrightarrow V\longrightarrow W\longrightarrow 0
+$$
+of algebraic $(\mathfrak g,K)$-modules, $V$ is a Harish–Chandra module if and only if $U$ and $W$ are Harish–Chandra modules.
 
-**Proof plan.**
+**Proof.** Since $K$ is reductive over $\mathbb C$, the functor $\operatorname{Hom}_K(T,-)$ is exact on rational $K$-modules for each irreducible finite-dimensional rational $K$-module $T$. In particular, the multiplicity space of $T$ in $V$ is finite-dimensional if and only if the corresponding spaces for $U$ and $W$ are finite-dimensional.
 
-1. An equivariant inclusion injects each compact multiplicity space, and left Noetherianity of $U(\mathfrak g)$ gives finite generation. For quotients, finite generation follows from surjectivity. A basis of a compact type has finitely many lifts, contained in a finite-dimensional rational submodule. A rational section on its image gives surjectivity on multiplicity spaces.
+The universal enveloping algebra $U(\mathfrak g)$ is left Noetherian by the Poincaré–Birkhoff–Witt theorem and the finite dimensionality of $\mathfrak g$. If $V$ is finitely generated, so are its submodule $U$ and its quotient $W$. Conversely, a finite generating set of $U$, together with lifts to $V$ of a finite generating set of $W$, generates $V$. Applying both assertions gives the claimed equivalence. $\square$
 
-**Scope.** The proof uses the full compact coordinate algebra, including components. The application of linear reductivity to particular compact forms is a separate assertion.
+**Corollary.** Every subquotient of a Harish–Chandra module is a Harish–Chandra module. In particular the kernel, image and cokernel of a morphism of Harish–Chandra modules are Harish–Chandra modules.
+
+**Proof.** Apply the proposition first to the inclusion of a submodule and then to its quotient map. $\square$

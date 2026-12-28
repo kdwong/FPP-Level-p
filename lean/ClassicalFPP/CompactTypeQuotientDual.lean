@@ -2,7 +2,7 @@ import ClassicalFPP.CompactOppositeCoinvariantDual
 
 noncomputable section
 
-open CategoryTheory Langlands.RealCoveringGroups ClassicalFPP.GKModule ClassicalFPP.LieCochain
+open CategoryTheory Langlands.RealCoveringGroups ClassicalFPP.Representations ClassicalFPP.LieCochain
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
@@ -15,13 +15,13 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
-  (T : GKModule.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
+  (T : Representations.{u} (P.compactLiePair hC)) [FiniteDimensional ℂ T.V]
 
 local notation "OT" => Q.compactOppositeTypeCoefficient hC hB T
 local notation "QT" => Q.CompactOppositeNilradicalCoinvariants hC hB (OT)
-local notation "ρT" => LinearMap.comp (LieHom.toLinearMap (GKModule.action (OT)))
+local notation "ρT" => LinearMap.comp (LieHom.toLinearMap (Representations.action (OT)))
   (LieHom.toLinearMap (LieSubalgebra.incl (Q.compactOppositeNilradical)))
 local notation "pT" => Submodule.mkQ (actionCoinvariantRelations (ρT))
 

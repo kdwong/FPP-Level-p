@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import SharedGK.HeckeCoordinates
 import SharedGK.HeckeEquations
 import SharedGK.CoactionMaps

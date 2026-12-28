@@ -5,12 +5,12 @@ noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {A g : Type*} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} {X Y : GKModule.{u} P}
+  {P : GKCoordinates A g} [P.Presentation] {X Y : Representations.{u} P}
 
 theorem mono_of_injective (f : X ⟶ Y) (hf : Function.Injective (linearMap f)) : Mono f where
   right_cancellation := by
@@ -30,7 +30,7 @@ theorem epi_of_surjective (f : X ⟶ Y) (hf : Function.Surjective (linearMap f))
     exact LinearMap.congr_fun (congrArg linearMap h) w
 
 /-- An injective intertwiner onto the linear kernel exhibits the categorical kernel. -/
-def isLimitKernelOfRange {K : GKModule.{u} P} (f : X ⟶ Y) (i : K ⟶ X) (w : i ≫ f = 0)
+def isLimitKernelOfRange {K : Representations.{u} P} (f : X ⟶ Y) (i : K ⟶ X) (w : i ≫ f = 0)
     (hi : Function.Injective (linearMap i)) (hr : LinearMap.range (linearMap i) = LinearMap.ker (linearMap f)) :
     IsLimit (KernelFork.ofι i w) := by
   let _ := mono_of_injective i hi
@@ -49,7 +49,7 @@ def isLimitKernelOfRange {K : GKModule.{u} P} (f : X ⟶ Y) (i : K ⟶ X) (w : i
   exact hom_ext hl
 
 /-- A surjective intertwiner with the specified linear kernel exhibits a categorical cokernel. -/
-def isColimitCokernelOfKer {D : GKModule.{u} P} (f : X ⟶ Y) (p : Y ⟶ D) (w : f ≫ p = 0)
+def isColimitCokernelOfKer {D : Representations.{u} P} (f : X ⟶ Y) (p : Y ⟶ D) (w : f ≫ p = 0)
     (hp : Function.Surjective (linearMap p)) (hk : LinearMap.ker (linearMap p) = LinearMap.range (linearMap f)) :
     IsColimit (CokernelCofork.ofπ p w) := by
   let _ := epi_of_surjective p hp
@@ -72,10 +72,10 @@ abbrev linearKernel (f : X ⟶ Y) : X.StableSubmodule := stableKernel (morphism_
 
 abbrev linearImage (f : X ⟶ Y) : Y.StableSubmodule := stableImage (morphism_intertwines f)
 
-abbrev kernelInclusion (f : X ⟶ Y) : (linearKernel f).asGKModule ⟶ X :=
+abbrev kernelInclusion (f : X ⟶ Y) : (linearKernel f).asGK ⟶ X :=
   ofMap (linearKernel f).inclusion (linearKernel f).inclusion_intertwines
 
-abbrev cokernelProjection (f : X ⟶ Y) : Y ⟶ (linearImage f).quotientGKModule :=
+abbrev cokernelProjection (f : X ⟶ Y) : Y ⟶ (linearImage f).quotientGK :=
   ofMap (linearImage f).projection (linearImage f).projection_intertwines
 
 theorem kernelInclusion_injective (f : X ⟶ Y) : Function.Injective (linearMap (kernelInclusion f)) := by
@@ -119,12 +119,6 @@ def cokernelProjection_isColimit (f : X ⟶ Y) :
     IsColimit (CokernelCofork.ofπ (cokernelProjection f) (comp_cokernelProjection f)) :=
   isColimitCokernelOfKer f _ _ (cokernelProjection_surjective f) (ker_cokernelProjection f)
 
-instance : HasKernels (GKModule.{u} P) where
-  has_limit f := ⟨⟨_, kernelInclusion_isLimit f⟩⟩
-
-instance : HasCokernels (GKModule.{u} P) where
-  has_colimit f := ⟨⟨_, cokernelProjection_isColimit f⟩⟩
-
 theorem injective_of_mono (f : X ⟶ Y) [Mono f] : Function.Injective (linearMap f) := by
   apply LinearMap.ker_eq_bot.mp
   rw [eq_bot_iff]
@@ -133,7 +127,7 @@ theorem injective_of_mono (f : X ⟶ Y) [Mono f] : Function.Injective (linearMap
   let _ := X.coaction
   let _ := Y.coaction
   have h : kernelInclusion f = 0 := (cancel_mono f).mp (by simp)
-  exact LinearMap.congr_fun (congrArg linearMap h) (⟨v, hv⟩ : (linearKernel f).asGKModule.V)
+  exact LinearMap.congr_fun (congrArg linearMap h) (⟨v, hv⟩ : (linearKernel f).asGK.V)
 
 theorem surjective_of_epi (f : X ⟶ Y) [Epi f] : Function.Surjective (linearMap f) := by
   apply LinearMap.range_eq_top.mp
@@ -143,14 +137,4 @@ theorem surjective_of_epi (f : X ⟶ Y) [Epi f] : Function.Surjective (linearMap
   have h : cokernelProjection f = 0 := (cancel_epi f).mp (by simp)
   exact LinearMap.mem_ker.mpr (LinearMap.congr_fun (congrArg linearMap h) v)
 
-instance : IsNormalMonoCategory (GKModule.{u} P) where
-  normalMonoOfMono f _ :=
-    ⟨⟨_, cokernelProjection f, comp_cokernelProjection f,
-      isLimitKernelOfRange _ f _ (injective_of_mono f) (ker_cokernelProjection f).symm⟩⟩
-
-instance : IsNormalEpiCategory (GKModule.{u} P) where
-  normalEpiOfEpi f _ :=
-    ⟨⟨_, kernelInclusion f, kernelInclusion_comp f,
-      isColimitCokernelOfKer _ f _ (surjective_of_epi f) (range_kernelInclusion f).symm⟩⟩
-
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

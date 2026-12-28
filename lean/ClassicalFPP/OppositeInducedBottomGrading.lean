@@ -4,7 +4,7 @@ import ClassicalFPP.OppositeInducedGrading
 noncomputable section
 
 open CategoryTheory Langlands.RealCoveringGroups WithConv
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 set_option maxHeartbeats 650000
@@ -17,13 +17,62 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u
 
+private theorem diagonal_grading {M V J : Type u} [AddCommGroup M] [Module ℂ M]
+    [AddCommGroup V] [Module ℂ V] [Zero J] (A : Module.End ℂ M)
+    (E : M ≃ₗ[ℂ] (J →₀ V)) (s : ℂ) (deg : J → ℂ) (hpos : ∀ α ≠ 0, 0 < (deg α).re)
+    (hdiag : ∀ m α, E (A m) α = (s + deg α) • E m α)
+    (W : Submodule ℂ M) (hj : ∀ v, E.symm (Finsupp.single 0 v) ∈ W) :
+    (⨆ a : ℂ, A.eigenspace a) = ⊤ ∧
+      ∀ a : ℂ, a.re ≤ s.re → A.eigenspace a ≤ W := by
+  classical
+  let F := ⨆ a : ℂ, A.eigenspace a
+  constructor
+  · apply top_unique
+    intro m _
+    have hF (x : J →₀ V) : E.symm x ∈ F := by
+      induction x using Finsupp.induction_linear with
+      | zero => exact E.symm.map_zero.symm ▸ F.zero_mem
+      | add x y hx hy => simpa only [map_add] using F.add_mem hx hy
+      | single α v =>
+        apply Submodule.mem_iSup_of_mem (s + deg α)
+        apply Module.End.mem_eigenspace_iff.mpr
+        apply E.injective
+        apply Finsupp.ext
+        intro β
+        rw [hdiag, map_smul, Finsupp.smul_apply, E.apply_symm_apply]
+        by_cases hβα : β = α
+        · subst β
+          rfl
+        · simp only [Finsupp.single_eq_of_ne hβα, smul_zero]
+    exact E.symm_apply_apply m ▸ hF (E m)
+  · intro a ha m hm
+    have hAm : A m = a • m := Module.End.mem_eigenspace_iff.mp hm
+    have hjm : E.symm (Finsupp.single 0 (E m 0)) = m := by
+      apply E.injective
+      rw [E.apply_symm_apply]
+      apply Finsupp.ext
+      intro α
+      by_cases he : α = 0
+      · subst α
+        simp only [Finsupp.single_eq_same]
+      · have h := congrArg (fun m ↦ E m α) hAm
+        rw [hdiag, map_smul, Finsupp.smul_apply] at h
+        have hne : s + deg α - a ≠ 0 := by
+          intro hz
+          have hz' := congrArg Complex.re (sub_eq_zero.mp hz)
+          rw [Complex.add_re] at hz'
+          linarith [hpos α he]
+        have hz : (s + deg α - a) • E m α = 0 := by rw [sub_smul, h, sub_self]
+        exact (Finsupp.single_eq_of_ne he).trans ((smul_eq_zero.mp hz).resolve_left hne).symm
+    exact (congrArg (fun x ↦ x ∈ W) hjm).mp (hj (E m 0))
+
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
-  (Z : GKModule.{u} Q.leviPair)
+  (Z : Representations.{u} Q.leviPair)
 
 local notation "L" => Q.normalizedLevi Z
 local notation "I" => Q.oppositeInducedPair (L)
@@ -51,49 +100,13 @@ theorem oppositeInducedCompactSubmodule_contains_lowest_grading
     rw [hH] at h
     exact h.symm
   obtain ⟨J, deg, E, hzero, hpos, hj, hdiag⟩ := Q.exists_oppositeInducedGrading (L).action s hs
-  let F := ⨆ a : ℂ, A.eigenspace a
-  constructor
-  · apply top_unique
-    intro m _
-    have hF (x : (J →₀ ℕ) →₀ (L).V) : E.symm x ∈ F := by
-      induction x using Finsupp.induction_linear with
-      | zero => exact E.symm.map_zero.symm ▸ F.zero_mem
-      | add x y hx hy => simpa only [map_add] using F.add_mem hx hy
-      | single α v =>
-        apply Submodule.mem_iSup_of_mem (s + deg α)
-        apply Module.End.mem_eigenspace_iff.mpr
-        apply E.injective
-        apply Finsupp.ext
-        intro β
-        refine (congrArg (fun m ↦ E m β) (hA (E.symm (Finsupp.single α v)))).trans ?_
-        rw [hdiag, map_smul, Finsupp.smul_apply, E.apply_symm_apply]
-        by_cases hβα : β = α
-        · subst β
-          rfl
-        · simp only [Finsupp.single_eq_of_ne hβα, smul_zero]
-    exact E.symm_apply_apply m ▸ hF (E m)
-  · intro a ha m hm
-    have hAm : A m = a • m := Module.End.mem_eigenspace_iff.mp hm
+  refine diagonal_grading A E s deg hpos ?_ (LinearMap.range (U).inclusion) ?_
+  · intro m α
+    exact (congrArg (fun y ↦ E y α) (hA m)).trans (hdiag m α)
+  · intro z
     let j := compactLieInducedGenerator Q.oppositeParabolic
       ((L).action.comp Q.oppositeLeviProjection)
-    have hjm : j (E m 0) = m := by
-      apply E.injective
-      rw [hj]
-      apply Finsupp.ext
-      intro α
-      by_cases he : α = 0
-      · subst α
-        simp only [Finsupp.single_eq_same]
-      · have h := congrArg (fun m ↦ E m α) ((hA m).symm.trans hAm)
-        rw [hdiag, map_smul, Finsupp.smul_apply] at h
-        have hne : s + deg α - a ≠ 0 := by
-          intro hz
-          have hz' := congrArg Complex.re (sub_eq_zero.mp hz)
-          rw [Complex.add_re] at hz'
-          linarith [hpos α he]
-        have hz : (s + deg α - a) • E m α = 0 := by rw [sub_smul, h, sub_self]
-        exact (Finsupp.single_eq_of_ne he).trans ((smul_eq_zero.mp hz).resolve_left hne).symm
-    let z := E m 0
-    exact ⟨⟨j z, Q.normalizedOppositeGenerator_mem_compactSubmodule hC Z z⟩, hjm⟩
+    exact ⟨⟨j z, Q.normalizedOppositeGenerator_mem_compactSubmodule hC Z z⟩,
+      (E.symm_apply_eq.mpr (hj z).symm).symm⟩
 
 end ClassicalFPP.ProperThetaStableParabolic

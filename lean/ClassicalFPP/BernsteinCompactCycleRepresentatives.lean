@@ -5,7 +5,7 @@ import ClassicalFPP.RelativePairCoinvariantCycles
 noncomputable section
 
 open CategoryTheory Opposite TauCeti.Comodule Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 
 namespace ClassicalFPP.PairHecke
 
@@ -23,13 +23,13 @@ variable {C B ι κ g : Type u} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [H
   (S : κ → TauCeti.Subcoalgebra ℂ B)
   (hS : DirectSum.IsInternal (fun i ↦ (S i).toSubmodule))
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
-  {P : PairCoordinates C g} {Q : PairCoordinates B g} (r : PairCoordinates.CompactRestriction P Q)
+  {P : GKCoordinates C g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation] (r : GKCoordinates.CompactRestriction P Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (hC : AlgebraicPointsSeparate C) (hfull : Function.Surjective P.inclusion)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : C))
-  (T : GKModule.{u} P) [FiniteDimensional ℂ T.V] [EnoughProjectives (GKModule.{u} Q)]
-  (X : GKModule.{u} Q) (R : ProjectiveResolution X) (n : ℕ)
+  (T : Representations.{u} P) [FiniteDimensional ℂ T.V] [EnoughProjectives (Representations.{u} Q)]
+  (X : Representations.{u} Q) (R : ProjectiveResolution X) (n : ℕ)
 
 local notation "Ind" => bernsteinFunctor D hD hDfin S hS hSfin r hP hQ
 local notation "DInd" => bernsteinDerived D hD hDfin S hS hSfin r hP hQ
@@ -44,7 +44,7 @@ local notation "a" => bernsteinDerived_isoResolution D hD hDfin S hS hSfin r hP 
 local notation "e" => bernsteinCompactHomIsoCoinvariantHomology D hD hDfin S hS hSfin r hP hQ
   hC hfull i₀ h₀ T X R n
 
-set_option maxHeartbeats 600000 in
+set_option maxHeartbeats 1450000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The actual compact multiplicity map sends an equivariant cycle lift
 to the class of its finite tensor--Hom representative in compact coinvariants. -/
@@ -61,10 +61,11 @@ theorem exists_bernsteinCompactHomIsoCoinvariantHomology_cycle
   let α := HomologicalComplex.cyclesMap (E).hom n (q ζ)
   refine ⟨α, ?_, ?_⟩
   · have h := congrArg (fun t ↦ t ζ) (homologyComparisonIso_cycles R.complex n (a) (η))
-    change (e).hom (ζ ≫ (K).homologyπ n ≫ (a).inv) = (N).homologyπ n α at h
+    change (homologyComparisonIso R.complex n (a) (η)).hom (ζ ≫ (K).homologyπ n ≫ (a).inv) = (N).homologyπ n α at h
     have hz : ζ ≫ (K).homologyπ n ≫ (a).inv = f := by
       rw [← Category.assoc, hζ, Category.assoc, Iso.hom_inv_id, Category.comp_id]
-    exact hz ▸ h
+    rw [hz] at h
+    exact h
   · have hi : q ≫ (((F).mapHomologicalComplex (ComplexShape.down ℕ)).obj (K)).iCycles n =
         (F).map ((K).iCycles n) := by
       have h : (((K).sc n).mapCyclesIso (F)).inv ≫ (((K).sc n).map (F)).iCycles =
@@ -96,7 +97,7 @@ local notation "Eτ" => Iso.app (Functor.mapHomologicalComplexCompIso (τ) (Comp
 local notation "d" => bernsteinCompactHomIsoDerivedCoinvariant D hD hDfin S hS hSfin r hP hQ
   hC hB hfull i₀ h₀ T X R n
 
-set_option maxHeartbeats 600000 in
+set_option maxHeartbeats 1450000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Under the actual transfer to inducing-module coinvariants, the compact
 multiplicity is represented by the transferred finite tensor--Hom cycle. -/
@@ -121,7 +122,7 @@ theorem exists_bernsteinCompactHomIsoDerivedCoinvariant_cycle
     convert he.trans (congrArg ((Eτ).hom.f n) hi) using 1 <;> rfl
 
 variable [FiniteDimensional ℂ g]
-  (H₀ : LieSubalgebra ℂ g) (L₀ : PairCoordinates B H₀)
+  (H₀ : LieSubalgebra ℂ g) (L₀ : GKCoordinates B H₀) [L₀.Presentation]
   (hi : (H₀.incl.toLinearMap.rTensor B).comp L₀.adjoint.coact = Q.adjoint.coact.comp H₀.incl.toLinearMap)
   (hinc : H₀.incl.comp L₀.inclusion = Q.inclusion)
   (hder : letI := Q.adjoint
@@ -136,7 +137,7 @@ local notation "cmp" => LieCochain.relativePairCoinvariantResolutionComparison H
 local notation "rel" => bernsteinCompactHomIsoRelativeHomology D hD hDfin S hS hSfin r hP hQ
   hC hB T hfull i₀ h₀ H₀ L₀ hi hinc hder hL l hl h₁ X R n
 
-set_option maxHeartbeats 600000 in
+set_option maxHeartbeats 1450000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The actual compact relative multiplicity comparison is computed by
 transferring the tensor--Hom cycle to the standard relative chain complex. -/

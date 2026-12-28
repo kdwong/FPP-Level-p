@@ -56,7 +56,7 @@ lean:
   - ClassicalFPP.ProperThetaStableParabolic.compactRelativeCochains_exact_of_free
   - ClassicalFPP.ProperThetaStableParabolic.compactRelativeCochain_zero_injective_of_free
   - ClassicalFPP.ProperThetaStableParabolic.compactRelativeCohomology_isZero_of_free
-  - ClassicalFPP.GKModule.isZero_of_finiteCompactHom
+  - ClassicalFPP.Representations.isZero_of_finiteCompactHom
   - ClassicalFPP.ProperThetaStableParabolic.normalizedOppositeCompactMultiplicity_isZero
   - ClassicalFPP.ProperThetaStableParabolic.normalizedOppositeCompactZuckerman_isZero
   - ClassicalFPP.ProperThetaStableParabolic.normalizedOppositeZuckerman_isZero

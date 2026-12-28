@@ -68,11 +68,8 @@ theorem exists_positiveElement_for_shiftedCompactHighest
       C.IsDominantFor (C.fullCartanAtPositiveElement (C.includeCompact K) hK).rootBase
         (η + 2 • D.rho) := by
   let x := η + (2 : ℕ) • D.rho
-  let T := P.compactTypePairLift C.ambientPoints δ
-  let E : T.V ≃ₗ[ℂ] (Fin δ.dim → ℂ) := ULift.moduleEquiv
-  letI : FiniteDimensional ℂ T.V := Module.Finite.equiv E.symm
-  obtain ⟨v, hv, hH, hN⟩ := P.compactTypePairLift_highest C.ambientPoints D δ η hδ
-  have hη := C.compactHighest_coroot_nonneg T.action η hv hH hN
+  obtain ⟨v, hv, hH, hN⟩ := hδ
+  have hη := C.compactHighest_coroot_nonneg (P.compactRationalAction δ.action) η hv hH hN
   have hpos (γ : D.h.root) (hγ : 0 < (γ.1 D.positiveElement).re) :
       0 < B₀ x γ.1.toLinear := by
     have hh := C.compact_weightForm_root_eq_coroot x γ (C.realWeight_compactCoroot_real x hx γ)

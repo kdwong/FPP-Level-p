@@ -15,7 +15,7 @@ variable {A₀ B g₀ ι : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : RationalComodule.AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
   (hB : RationalComodule.AlgebraicPointsSeparate B)
   (D : ι → TauCeti.Subcoalgebra ℂ B)
@@ -39,9 +39,9 @@ local notation "Det" => compactRelativeDualDeterminant (H) (Pm) (Qm) hP hi hB hi
 set_option maxHeartbeats 550000 in
 /-- In degree \(S\), the relative compact homology with the dual determinant twist
 is isomorphic to the relative compact cohomology for the compact Levi pair. -/
-def compactLeviRelativeHomologyIsoCohomology (Y : GKModule.{u} (Pm)) :
+def compactLeviRelativeHomologyIsoCohomology (Y : Representations.{u} (Pm)) :
     (compactPairRelativeChainComplex (H) (Pm) (Qm) hP hi hB
-      (GKModule.tensorProduct (Det) Y hB)).homology Q.degree ≅
+      (Representations.tensorProduct (Det) Y hB)).homology Q.degree ≅
     (relativePairCochainComplex (H) (Pm) (Qm) hP hi hB hinc hder Y hQ).homology Q.degree := by
   have h : Q.degree + Q.degree = Module.finrank ℂ (P.k ⧸ (H).toSubmodule) := by
     rw [Q.finrank_compactLeviTangentQuotient hC, two_mul]

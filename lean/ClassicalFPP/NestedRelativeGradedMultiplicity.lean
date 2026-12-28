@@ -1,3 +1,4 @@
+import ClassicalFPP.RelativeInflationActions
 import ClassicalFPP.GradedCoinductionMultiplicity
 import ClassicalFPP.NestedParabolicFinePairs
 import ClassicalFPP.ParabolicCentralProjection
@@ -11,7 +12,7 @@ noncomputable section
 set_option quotPrecheck false
 
 open CategoryTheory LieAlgebra LieModule Langlands.RealCoveringGroups TauCeti.Comodule
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.SectionFour.NestedNormalizedParabolicData
@@ -25,8 +26,8 @@ variable {A₀ B₁ B₂ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B₁] [HopfAlgebra ℂ B₁] [CommRing B₂] [HopfAlgebra ℂ B₂]
-  {P : CartanPair A₀ g₀} {Q₁ : ProperThetaStableParabolic P B₁}
-  {Q₂ : ProperThetaStableParabolic P B₂} (N : NestedNormalizedParabolicData Q₁ Q₂)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q₁ : ProperThetaStableParabolic P B₁} [Q₁.ambientPair.Presentation]
+  {Q₂ : ProperThetaStableParabolic P B₂} [Q₂.ambientPair.Presentation] (N : NestedNormalizedParabolicData Q₁ Q₂)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "R" => N.relative
@@ -210,28 +211,18 @@ theorem relativeAmbient_inclusion_grading
 
 /-- The normalized inflation adds the differential of the relative determinant
 to a scalar action of a compact tangent vector. -/
-theorem relativeNormalizedInflation_scalar (Z : GKModule.{u} Q₁.leviPair)
+theorem relativeNormalizedInflation_scalar (Z : Representations.{u} Q₁.leviPair)
     (t : AlgebraicGroupLieAlgebra ℂ B₁) (s : ℂ)
     (hs : ∀ z, Z.action (Q₁.leviPair.inclusion t) z = s • z)
     (w : ((R).normalizedInflationFunctor.obj Z).V) :
     let T := (R).parabolicPair.inclusion t
     ((R).normalizedInflationFunctor.obj Z).action T w = (s + (R).determinant.differential T) • w := by
-  let T := (R).parabolicPair.inclusion t
-  let z : Z.V := w
-  have he : (show Z.V from ((R).normalizedInflationFunctor.obj Z).action T z) =
-      Z.action ((R).projection T) z + (R).determinant.differential T • z :=
-    pairCharacterTwist_action (R).determinant
-      ((restrictLieFunctor (R).projection (R).projection_inclusion (R).projection_adjoint).obj Z)
-      T z
-  have hp : (R).projection T = Q₁.leviPair.inclusion t :=
-    DFunLike.congr_fun (R).projection_inclusion t
-  rw [hp, hs, ← add_smul] at he
-  exact he
+  exact (R).normalizedInflationFunctor_scalar Z t s hs w
 
 /-- The grading of the fine parabolic bounds every nonzero grading
 eigenvector of the actual relative normalized rational coinduction. -/
 theorem relativeNormalizedCoinduction_eigenvalue_re_ge
-    (Z : GKModule.{u} Q₁.leviPair)
+    (Z : Representations.{u} Q₁.leviPair)
     (t : AlgebraicGroupLieAlgebra ℂ B₁)
     (ht : Q₁.leviPair.inclusion t = Q₁.gradingInLevi)
     (s : ℂ) (hs : ∀ v, Z.action Q₁.gradingInLevi v = s • v)
@@ -257,7 +248,7 @@ theorem relativeNormalizedCoinduction_eigenvalue_re_ge
 /-- For the actual nested parabolics, normalized rational coinduction
 has finite multiplicities at the fine compact group. -/
 theorem finite_relativeNormalizedCoinduction_compactHom
-    (hB₁ : AlgebraicPointsSeparate B₁) (Z : GKModule.{u} Q₁.leviPair)
+    (hB₁ : AlgebraicPointsSeparate B₁) (Z : Representations.{u} Q₁.leviPair)
     (t : AlgebraicGroupLieAlgebra ℂ B₁)
     (ht : Q₁.leviPair.inclusion t = Q₁.gradingInLevi)
     (s : ℂ) (hs : ∀ v, Z.action Q₁.gradingInLevi v = s • v)
@@ -278,8 +269,10 @@ theorem finite_relativeNormalizedCoinduction_compactHom
     N.relativeNormalizedInflation_scalar Z t s (by rw [ht]; exact hs) w
   have hY (V : Type u) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
       (d : TauCeti.Comodule ℂ B₁ V) :
-      letI := d; letI := Y.coaction; Module.Finite ℂ (Hom ℂ B₁ V Y.V) :=
-    finite_hom_twist_of_finiteMultiplicity hB₁ (R).determinant.value Z.coaction d hZ
+      letI := d; letI := Y.coaction; Module.Finite ℂ (Hom ℂ B₁ V Y.V) := by
+    have he := (R).normalizedInflationFunctor_coaction Z
+    rw [show Y.coaction = _ from he]
+    exact finite_hom_twist_of_finiteMultiplicity hB₁ (R).determinant.value Z.coaction d hZ
   obtain ⟨I, b, wt, hb⟩ := LieCochain.exists_eigenbasis_of_spectral_part D S₋ N₋ rfl
   letI : Finite I := Module.Finite.finite_basis b
   letI := c

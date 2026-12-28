@@ -10,7 +10,7 @@ noncomputable section
 set_option maxHeartbeats 200000
 
 open CategoryTheory LieAlgebra Langlands.RealCoveringGroups ClassicalFPP.SectionFour
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule TauCeti.Comodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule TauCeti.Comodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.BottomLayerCartan
@@ -23,7 +23,7 @@ variable {A₀ B g₀ V : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 local notation "B₀" => D.weightForm
@@ -74,21 +74,23 @@ theorem radicalTranslationCharacter_weight (n : ℕ) :
 
 /-- The chosen compact type and its highest weight translate on the
 actual determinant-power twist. -/
-theorem determinantPowerLevi_compactType_data (Z : GKModule.{u} Q.leviPair)
+theorem determinantPowerLevi_compactType_data (Z : Representations.{u} Q.leviPair)
     (n : ℕ) (τ : LeviCompactType B) (ξ : C.Weight) :
     let τₙ := characterTwistLeviType (radicalTranslationCharacter (Q := Q) n).value τ
     let ξₙ := ξ + (2 * (n : ℝ)) • (Q.rhoU.comp C.includeCompact)
     (τₙ.Occurs (Q.determinantPowerLevi Z n).coaction ↔ τ.Occurs Z.coaction) ∧
       (C.IsLeviHighestWeight τₙ ξₙ ↔ C.IsLeviHighestWeight τ ξ) := by
   let χ := radicalTranslationCharacter (Q := Q) n
-  refine ⟨characterTwistLeviType_occurs_iff χ.value τ Z.coaction, ?_⟩
+  refine ⟨?_, ?_⟩
+  · rw [Q.determinantPowerLevi_coaction]
+    exact characterTwistLeviType_occurs_iff χ.value τ Z.coaction
   have he := parabolicCharacter_highestWeight_iff C C.compactPositive_le_parabolic χ τ ξ
   rw [show parabolicCharacterWeight C χ = (2 * (n : ℝ)) • (Q.rhoU.comp C.includeCompact)
     from C.radicalTranslationCharacter_weight n] at he
   exact he
 
 /-- The determinant power preserves irreducibility. -/
-theorem isIrreducible_determinantPowerLevi (Z : GKModule.{u} Q.leviPair)
+theorem isIrreducible_determinantPowerLevi (Z : Representations.{u} Q.leviPair)
     (hZ : Z.IsIrreducible) (n : ℕ) : (Q.determinantPowerLevi Z n).IsIrreducible := by
   unfold ProperThetaStableParabolic.determinantPowerLevi
   exact Z.isIrreducible_twistCharacter hZ _ _ _ _ _ _
@@ -96,7 +98,7 @@ theorem isIrreducible_determinantPowerLevi (Z : GKModule.{u} Q.leviPair)
 /-- Translating by the radical determinant preserves the ordinary
 lowest compact Levi types, including every tie. -/
 theorem determinantPowerLevi_lowest_iff
-    (Z : GKModule.{u} Q.leviPair) (hZ : Z.IsIrreducible)
+    (Z : Representations.{u} Q.leviPair) (hZ : Z.IsIrreducible)
     (lam : Module.Dual ℂ Q.C.h) (hχ : Q.HasLeviInfinitesimalCharacter Z lam)
     (n : ℕ) (τ : LeviCompactType B) (ξ : C.Weight) :
     C.IsLeviLowest (Q.determinantPowerLevi Z n)
@@ -118,11 +120,12 @@ theorem determinantPowerLevi_lowest_iff
   -- Lowestness depends only on the compact coaction.  The two Lie
   -- actions are given by different formulas for the same trace twist.
   let c := letI := Z.coaction; RationalComodule.twist (V := Z.V) χ.value
+  have hd : (Q.determinantPowerLevi Z n).coaction = c := Q.determinantPowerLevi_coaction Z n
+  have hp : (pairCharacterTwist χ Z).coaction = c := pairCharacterTwist_coaction χ Z
   have ht (σ : LeviCompactType B) :
       σ.Occurs (Q.determinantPowerLevi Z n).coaction ↔
         σ.Occurs (pairCharacterTwist χ Z).coaction :=
-    Iff.trans (show σ.Occurs (Q.determinantPowerLevi Z n).coaction ↔ σ.Occurs c from Iff.rfl)
-      (show σ.Occurs c ↔ σ.Occurs (pairCharacterTwist χ Z).coaction from Iff.rfl)
+    Iff.of_eq (congrArg (fun d : TauCeti.Comodule ℂ B Z.V ↦ σ.Occurs d) (hd.trans hp.symm))
   constructor
   · intro h
     exact he.mp ⟨(ht _).mp h.1, h.2.1, fun σ η hσ hη ↦ h.2.2 σ η ((ht σ).mpr hσ) hη⟩

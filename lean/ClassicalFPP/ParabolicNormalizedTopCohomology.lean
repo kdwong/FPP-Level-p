@@ -1,3 +1,4 @@
+import SharedGK.Basic
 import ClassicalFPP.ParabolicNilradicalCounit
 import ClassicalFPP.ParabolicCompactHermitian
 import ClassicalFPP.RationalDeterminantTensor
@@ -12,7 +13,7 @@ set_option quotPrecheck false
 set_option Elab.async false
 
 open CategoryTheory LieAlgebra Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.LieCochain ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.LieCochain ClassicalFPP.RationalComodule
 open TauCeti.Comodule WithConv
 open scoped TensorProduct
 
@@ -25,9 +26,9 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
-  (Q : ProperThetaStableParabolic P B) (hB : AlgebraicPointsSeparate B)
-  (Z : GKModule.{u} Q.leviPair)
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation] (hB : AlgebraicPointsSeparate B)
+  (Z : Representations.{u} Q.leviPair)
 
 local notation "d" => Module.finrank ℂ Q.u
 local notation "W" => Q.radicalLeviModule hB
@@ -111,7 +112,8 @@ def normalizedParabolic_topTermIso (w : (T).V) (hw : w ≠ 0) :
     change (Y).action x (e₀ v w) - e₀ v ((T).action x w) = Z.action x (e₀ v w)
     have hdet : (T).action x w = Q.determinantTrace x • w := by
       change exteriorAction ((W).action x) d w = _
-      exact topExteriorAction_eq_trace ((W).action x) w
+      let a : Module.End ℂ Q.u := (W).action x
+      exact topExteriorAction_eq_trace a (w : ⋀[ℂ]^d Q.u)
     rw [hdet, map_smul]
     have hAct (z : Z.V) : (Y).action x z = Z.action x z + Q.determinantTrace x • z := by
       change Q.leviDeterminantTwist Z.action (Q.projection ((j) x)) z = _
@@ -127,7 +129,7 @@ def normalizedParabolic_topTermIso (w : (T).V) (hw : w ≠ 0) :
     intro p v
     let q := toConv p
     have hdet (z : (T).V) : atPoint p (T).coaction z = p Q.determinantCharacter • z := by
-      change atPoint p (exteriorPowerComodule Q.radicalCoaction d) z = _
+      rw [exteriorPowerModule_coaction, radicalLeviModule_coaction]
       exact (topExterior_atPoint_of_finrank_eq Q.radicalCoaction d rfl p z).trans
         (congrArg (fun c : ℂ ↦ c • z) (det_atPoint p Q.radicalCoaction))
     have hc : p Q.determinantCharacter • atPoint (q⁻¹).ofConv (T).coaction w = w := by
@@ -141,8 +143,14 @@ def normalizedParabolic_topTermIso (w : (T).V) (hw : w ≠ 0) :
     let b := atPoint p Z.coaction
     let l : (T).V →ₗ[ℂ] Z.V := e₀ v
     let c := p Q.determinantCharacter
-    change atPoint p (Q.normalizedLevi Z).coaction (l y) = b (l w)
-    rw [Q.normalizedLevi_atPoint_action Z p]
+    change atPoint p (Y).coaction (l y) = b (l w)
+    have hY : (Y).coaction = (X).coaction :=
+      inflate_coaction (j) Q.parabolicLevi_inclusion Q.parabolicLevi_adjoint X
+    have hX : (X).coaction = (Q.normalizedLevi Z).coaction :=
+      inflate_coaction Q.projection Q.parabolic_projection_inclusion Q.projection_rational
+        (Q.normalizedLevi Z)
+    rw [hY, hX]
+    refine (Q.normalizedLevi_atPoint_action Z p (l y)).trans ?_
     change c • b (l y) = b (l w)
     rw [← b.map_smul c (l y), ← l.map_smul c y]
     exact congrArg (fun t : (T).V ↦ b (l t)) hc
@@ -209,6 +217,7 @@ local notation "R" => Q.noncompactRadicalDegree
 local notation "S" => Q.degree
 local notation "Vdet" => (⋀[ℂ]^R Vq)
 
+set_option maxHeartbeats 650000 in
 /-- In the full top degree, every nonzero vector of the normalized
 parabolic cochain term represents a nonzero cohomology class. -/
 theorem normalizedParabolic_top_nonzero_class :
