@@ -6,7 +6,7 @@ import SharedGK.Multiplicities
 /-! Descent of admissibility to subquotients. -/
 
 noncomputable section
-open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule
+open CategoryTheory Langlands.HarishChandra ClassicalFPP.RationalComodule
 open scoped TensorProduct
 namespace ClassicalFPP.Representations
 
@@ -19,25 +19,22 @@ local instance {V W : Type*} [AddCommMonoid V] [Module ℂ V] [AddCommMonoid W] 
     [TauCeti.Comodule ℂ A V] [TauCeti.Comodule ℂ A W] :
     AddCommGroup (TauCeti.Comodule.Hom ℂ A V W) := Module.addCommMonoidToAddCommGroup ℂ
 
+variable (hred : IsLinearlyReductive.{u} A)
+
+include hred in
 /-- Finiteness descends along a joint subquotient. The source need
 neither be simple nor be finitely generated over the enveloping algebra. -/
-theorem admissible_of_subquotient (hred : IsLinearlyReductive.{u} A)
+theorem admissible_of_subquotient
     (hsub : Representations.IsSubquotient L M) (hfinite : FiniteTypeMultiplicities M.coaction) :
     FiniteTypeMultiplicities L.coaction := by
-  intro m τ hτ
   obtain ⟨S, i, q, hi, hq⟩ := hsub
-  let _ := τ
-  let _ := M.coaction
-  let _ := S.coaction
-  let _ := L.coaction
-  let _ : Module.Finite ℂ (TauCeti.Comodule.Hom ℂ A (Fin m → ℂ) M.V) := hfinite m τ hτ
-  let i₀ := toComoduleHom (morphism_intertwines i)
-  let q₀ := toComoduleHom (morphism_intertwines q)
-  let _ : FiniteDimensional ℂ (TauCeti.Comodule.Hom ℂ A (Fin m → ℂ) S.V) :=
-    FiniteDimensional.of_injective (RationalComodule.postcompose (U := Fin m → ℂ) i₀)
-      (RationalComodule.postcompose_injective i₀ hi)
-  exact Module.Finite.of_surjective (RationalComodule.postcompose (U := Fin m → ℂ) q₀)
-    (RationalComodule.postcompose_surjective hred q₀ hq)
+  have h := (R.multiplicities_iff M.coaction).mpr hfinite
+  rw [M.action_coaction] at h
+  apply (R.multiplicities_iff L.coaction).mp
+  rw [L.action_coaction]
+  have hS := h.of_injective (Hom.group (GK.intertwiner i S.joint_eq.symm M.joint_eq.symm)) hi
+  exact hS.of_surjective (S.isGK.1.semisimple R.pair.reductive)
+    (Hom.group (GK.intertwiner q S.joint_eq.symm L.joint_eq.symm)) hq
 
 /-- The joint actions are already specified. Reductivity supplies the
 compact splitting, and joint simplicity supplies finite generation. -/

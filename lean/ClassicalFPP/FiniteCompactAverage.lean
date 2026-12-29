@@ -1,3 +1,4 @@
+import ClassicalFPP.AdmissibleSchur
 import ClassicalFPP.CompactTraceAveraging
 import ClassicalFPP.CompactMultiplicityCoinvariants
 import ClassicalFPP.FiniteIsotypicSchur
@@ -19,22 +20,8 @@ variable {C g : Type u} [CommRing C] [HopfAlgebra ℂ C]
 /-- Every endomorphism of a finite-dimensional irreducible algebraic pair
 module is scalar. -/
 theorem finite_endomorphism_scalar (hT : T.IsIrreducible) (f : T ⟶ T) :
-    ∃ a : ℂ, linearMap f = a • LinearMap.id := by
-  letI := hT.1
-  letI := T.coaction
-  obtain ⟨a, ha⟩ := Module.End.exists_eigenvalue (linearMap f : Module.End ℂ T.V)
-  obtain ⟨v, hv⟩ := ha.exists_hasEigenvector
-  let k := f - a • 𝟙 T
-  let R := stableKernel (morphism_intertwines k)
-  have hRv : v ∈ R.carrier := by
-    change linearMap f v - a • v = 0
-    exact sub_eq_zero.mpr hv.apply_eq_smul
-  rcases hT.2 R.carrier R.stable with hR | hR
-  · have hz : v = 0 := by simpa only [hR, TauCeti.Subcomodule.mem_bot] using hRv
-    exact False.elim (hv.2 hz)
-  · refine ⟨a, LinearMap.ext fun w ↦ ?_⟩
-    have hw : w ∈ R.carrier := hR ▸ TauCeti.Subcomodule.mem_top w
-    exact sub_eq_zero.mp hw
+    ∃ a : ℂ, linearMap f = a • LinearMap.id :=
+  hT.scalar (fun _ _ _ _ _ _ _ ↦ inferInstance) f
 
 variable {ι : Type u} [DecidableEq ι]
   (hC : AlgebraicPointsSeparate C) (hfull : Function.Surjective P.inclusion)

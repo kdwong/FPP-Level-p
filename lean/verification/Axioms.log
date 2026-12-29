@@ -427,3 +427,54 @@
 'ClassicalFPP.ABPTV.inCoordinates_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClassicalFPP.ABPTV.inCoordinates_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClassicalFPP.ABPTV.isHermitian_iff_hermitianOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.Representations.compactHom_of_multiplicity_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.Representations.exists_common_selected_source_of_compact_multiplicity_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.Representations.nonempty_iso_of_irreducible_subquotients_of_compact_multiplicity_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.Representations.finrank_compactHom_eq_one_of_occurring_subquotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.Representations.IsIrreducible.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.Representations.IsIrreducible.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.Representations.exists_factor_of_kernel_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.Representations.exists_factor_of_range_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.Representations.exists_invariantHermitianForm_of_dualMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.Representations.InvariantHermitianForm.nondegenerate_of_irreducible_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.Representations.endomorphism_scalar_of_finiteMultiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.Representations.injective_of_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.Representations.surjective_of_epi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.Representations.isLimitKernelOfRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.Representations.isColimitCokernelOfKer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.Representations.envelopingLinearMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.Representations.admissible_of_subquotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.Representations.IsIrreducible.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.Representations.finite_endomorphism_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.endomorphism_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.endomorphism_scalar_of_occurring_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.exists_infinitesimalCharacter_of_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.Representations.nonempty_iso_of_irreducible_quotients_of_compact_multiplicity_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.Representations.surjective_of_nonzero_of_irreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.SectionThree.pair_comparison_bijective_of_irreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.SectionThree.nonempty_iso_of_irreducible_subquotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.Representations.IsSubquotient.transfer_of_compactMultiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

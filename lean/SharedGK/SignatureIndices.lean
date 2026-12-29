@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.FiniteMultiplicity
 import SharedGK.Basic
 import SharedGK.LeviForms
 import SharedGK.Inertia
@@ -18,13 +19,8 @@ theorem finite_isotypic {A g T : Type} [CommRing A] [Bialgebra ℂ A]
     [FiniteDimensional ℂ T] {P₀ : GKCoordinates A g} (R₀ : P₀.Presentation)
     (Y : HC.{0} R₀.pair) (e : TauCeti.Comodule ℂ A T) :
     FiniteDimensional ℂ (isotypic (R₀.action e) Y.obj.compactAction) := by
-  obtain ⟨d, hd⟩ := R₀.exists_coaction Y.obj.isGK.1
-  have h := (Y.obj.isHC_iff.mp Y.property).2.1
-  rw [← hd] at h ⊢
-  letI := e
-  letI := d
-  let _ := RationalComodule.finite_hom_finite_source d ((R₀.multiplicities_iff d).mp h) T e
-  let _ := Module.Finite.equiv (R₀.homEquiv e d)
+  have := finite_intertwining R₀.pair.reductive (Y.obj.isHC_iff.mp Y.property).2.1
+    (ABPTV.rational R₀.pair.group (R₀.coaction e))
   exact Module.Finite.range _
 
 variable {A₀ B g₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]

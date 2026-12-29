@@ -22,8 +22,6 @@ local instance {U V : Type*} [AddCommMonoid U] [Module ℂ U]
     [AddCommMonoid V] [Module ℂ V] [TauCeti.Comodule ℂ A U] [TauCeti.Comodule ℂ A V] :
     AddCommGroup (TauCeti.Comodule.Hom ℂ A U V) := Module.addCommMonoidToAddCommGroup ℂ
 
-set_option maxHeartbeats 1000000 in
-set_option backward.isDefEq.respectTransparency false in
 /-- Multiplicity one passes to any subquotient in which the compact type
 still occurs. -/
 theorem finrank_compactHom_eq_one_of_occurring_subquotient
@@ -37,34 +35,7 @@ theorem finrank_compactHom_eq_one_of_occurring_subquotient
     letI := c; letI := L.coaction
     Module.finrank ℂ (TauCeti.Comodule.Hom ℂ A T L.V) = 1 := by
   obtain ⟨S, i, q, hi, hq⟩ := hsub
-  letI := c
-  letI := L.coaction
-  letI := M.coaction
-  letI := S.coaction
-  let i₀ := toComoduleHom (morphism_intertwines i)
-  let q₀ := toComoduleHom (morphism_intertwines q)
-  let I := RationalComodule.postcompose (U := T) i₀
-  let F := RationalComodule.postcompose (U := T) q₀
-  have hI : Function.Injective I := RationalComodule.postcompose_injective i₀ hi
-  have hF : Function.Surjective F := RationalComodule.postcompose_surjective hred q₀ hq
-  have hposM : 0 < Module.finrank ℂ (TauCeti.Comodule.Hom ℂ A T M.V) := by
-    rw [hm]
-    exact Nat.zero_lt_one
-  letI : FiniteDimensional ℂ (TauCeti.Comodule.Hom ℂ A T M.V) :=
-    FiniteDimensional.of_finrank_pos hposM
-  letI : FiniteDimensional ℂ (TauCeti.Comodule.Hom ℂ A T S.V) :=
-    FiniteDimensional.of_injective I hI
-  letI : FiniteDimensional ℂ (TauCeti.Comodule.Hom ℂ A T L.V) :=
-    Module.Finite.of_surjective F hF
-  obtain ⟨f, hf⟩ := hocc
-  have hpos : 0 < Module.finrank ℂ (TauCeti.Comodule.Hom ℂ A T L.V) :=
-    Module.finrank_pos_iff_exists_ne_zero.mpr
-      ⟨f, fun h ↦ hf (congrArg TauCeti.Comodule.Hom.toLinearMap h)⟩
-  have hle : Module.finrank ℂ (TauCeti.Comodule.Hom ℂ A T L.V) ≤ 1 := by
-    rw [← hm]
-    exact (LinearMap.finrank_le_finrank_of_surjective hF).trans
-      (LinearMap.finrank_le_finrank_of_injective hI)
-  omega
+  exact (compactHom_of_multiplicity_one hred i q hi hq c hocc hm).1.2
 
 end ClassicalFPP.Representations
 

@@ -281,3 +281,32 @@ end
 #print axioms ClassicalFPP.ABPTV.inCoordinates_simple
 #print axioms ClassicalFPP.ABPTV.inCoordinates_compact
 #print axioms ClassicalFPP.ABPTV.isHermitian_iff_hermitianOn
+
+/- Applications of the ABPTV results on joint modules. -/
+#print axioms ClassicalFPP.Representations.compactHom_of_multiplicity_one
+#print axioms ClassicalFPP.Representations.exists_common_selected_source_of_compact_multiplicity_one
+#print axioms ClassicalFPP.Representations.nonempty_iso_of_irreducible_subquotients_of_compact_multiplicity_one
+#print axioms ClassicalFPP.Representations.finrank_compactHom_eq_one_of_occurring_subquotient
+#print axioms ClassicalFPP.Representations.IsIrreducible.injective
+#print axioms ClassicalFPP.Representations.IsIrreducible.surjective
+#print axioms ClassicalFPP.Representations.exists_factor_of_kernel_le
+#print axioms ClassicalFPP.Representations.exists_factor_of_range_le
+#print axioms ClassicalFPP.Representations.exists_invariantHermitianForm_of_dualMap
+#print axioms ClassicalFPP.Representations.InvariantHermitianForm.nondegenerate_of_irreducible_pair
+#print axioms ClassicalFPP.Representations.endomorphism_scalar_of_finiteMultiplicity
+#print axioms ClassicalFPP.Representations.injective_of_mono
+#print axioms ClassicalFPP.Representations.surjective_of_epi
+#print axioms ClassicalFPP.Representations.isLimitKernelOfRange
+#print axioms ClassicalFPP.Representations.isColimitCokernelOfKer
+#print axioms ClassicalFPP.Representations.envelopingLinearMap
+#print axioms ClassicalFPP.Representations.admissible_of_subquotient
+#print axioms ClassicalFPP.Representations.IsIrreducible.scalar
+#print axioms ClassicalFPP.Representations.finite_endomorphism_scalar
+#print axioms ClassicalFPP.ABPTV.endomorphism_scalar
+#print axioms ClassicalFPP.ABPTV.endomorphism_scalar_of_occurring_type
+#print axioms ClassicalFPP.ABPTV.exists_infinitesimalCharacter_of_connected
+#print axioms ClassicalFPP.Representations.nonempty_iso_of_irreducible_quotients_of_compact_multiplicity_one
+#print axioms ClassicalFPP.Representations.surjective_of_nonzero_of_irreducible
+#print axioms ClassicalFPP.SectionThree.pair_comparison_bijective_of_irreducible
+#print axioms ClassicalFPP.SectionThree.nonempty_iso_of_irreducible_subquotient
+#print axioms ClassicalFPP.Representations.IsSubquotient.transfer_of_compactMultiplicity

@@ -12,61 +12,35 @@ universe u
 variable {A g : Type*} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
   {P : GKCoordinates A g} [P.Presentation] {X Y : Representations.{u} P}
 
-theorem mono_of_injective (f : X ⟶ Y) (hf : Function.Injective (linearMap f)) : Mono f where
-  right_cancellation := by
-    intro W p q h
-    apply hom_ext
-    apply LinearMap.ext
-    intro v
-    exact hf (LinearMap.congr_fun (congrArg linearMap h) v)
+theorem mono_of_injective (f : X ⟶ Y) (hf : Function.Injective (linearMap f)) : Mono f :=
+  (forgetLinear (P := P)).mono_of_mono_map ((ModuleCat.mono_iff_injective _).mpr hf)
 
-theorem epi_of_surjective (f : X ⟶ Y) (hf : Function.Surjective (linearMap f)) : Epi f where
-  left_cancellation := by
-    intro W p q h
-    apply hom_ext
-    apply LinearMap.ext
-    intro v
-    obtain ⟨w, rfl⟩ := hf v
-    exact LinearMap.congr_fun (congrArg linearMap h) w
+theorem epi_of_surjective (f : X ⟶ Y) (hf : Function.Surjective (linearMap f)) : Epi f :=
+  (forgetLinear (P := P)).epi_of_epi_map ((ModuleCat.epi_iff_surjective _).mpr hf)
 
 /-- An injective intertwiner onto the linear kernel exhibits the categorical kernel. -/
 def isLimitKernelOfRange {K : Representations.{u} P} (f : X ⟶ Y) (i : K ⟶ X) (w : i ≫ f = 0)
     (hi : Function.Injective (linearMap i)) (hr : LinearMap.range (linearMap i) = LinearMap.ker (linearMap f)) :
     IsLimit (KernelFork.ofι i w) := by
-  let _ := mono_of_injective i hi
-  refine KernelFork.IsLimit.ofι' i w ?_
-  intro W k hk
-  let E := LinearEquiv.ofInjective (linearMap i) hi
-  have hk₀ (v : W.V) : (linearMap f) ((linearMap k) v) = 0 :=
-    LinearMap.congr_fun (congrArg linearMap hk) v
-  let l : W.V →ₗ[ℂ] K.V := E.symm.toLinearMap.comp
-    ((linearMap k).codRestrict (LinearMap.range (linearMap i)) fun v ↦ hr ▸ LinearMap.mem_ker.mpr (hk₀ v))
-  have hl : (linearMap i).comp l = (linearMap k) := by
-    apply LinearMap.ext
-    intro v
-    exact congrArg Subtype.val (E.apply_symm_apply _)
-  refine ⟨ofMap l (intertwines_of_injective_comp (morphism_intertwines i) hi (hl ▸ (morphism_intertwines k))), ?_⟩
-  exact hom_ext hl
+  let F := forgetLinear.{u} (P := P)
+  apply isLimitOfReflects F
+  refine (KernelFork.isLimitMapConeEquiv _ _).symm ?_
+  let S := (ShortComplex.mk i f w).map F
+  have hS : S.Exact := (ShortComplex.moduleCat_exact_iff_range_eq_ker S).mpr hr
+  letI : Mono S.f := (ModuleCat.mono_iff_injective _).mpr hi
+  exact hS.fIsKernel
 
 /-- A surjective intertwiner with the specified linear kernel exhibits a categorical cokernel. -/
 def isColimitCokernelOfKer {D : Representations.{u} P} (f : X ⟶ Y) (p : Y ⟶ D) (w : f ≫ p = 0)
     (hp : Function.Surjective (linearMap p)) (hk : LinearMap.ker (linearMap p) = LinearMap.range (linearMap f)) :
     IsColimit (CokernelCofork.ofπ p w) := by
-  let _ := epi_of_surjective p hp
-  refine CokernelCofork.IsColimit.ofπ' p w ?_
-  intro W k h
-  let E := (linearMap p).quotKerEquivOfSurjective hp
-  have hker : LinearMap.ker (linearMap p) ≤ LinearMap.ker (linearMap k) := by
-    rw [hk, LinearMap.range_le_ker_iff]
-    exact congrArg linearMap h
-  let l : D.V →ₗ[ℂ] W.V := ((LinearMap.ker (linearMap p)).liftQ (linearMap k) hker).comp E.symm.toLinearMap
-  have hl : l.comp (linearMap p) = (linearMap k) := by
-    apply LinearMap.ext
-    intro v
-    change (LinearMap.ker (linearMap p)).liftQ (linearMap k) hker (E.symm ((linearMap p) v)) = (linearMap k) v
-    rw [LinearMap.quotKerEquivOfSurjective_symm_apply, Submodule.liftQ_apply]
-  refine ⟨ofMap l (intertwines_of_comp_surjective (morphism_intertwines p) hp (hl ▸ (morphism_intertwines k))), ?_⟩
-  exact hom_ext hl
+  let F := forgetLinear.{u} (P := P)
+  apply isColimitOfReflects F
+  refine (CokernelCofork.isColimitMapCoconeEquiv _ _).symm ?_
+  let S := (ShortComplex.mk f p w).map F
+  have hS : S.Exact := (ShortComplex.moduleCat_exact_iff_range_eq_ker S).mpr hk.symm
+  letI : Epi S.g := (ModuleCat.epi_iff_surjective _).mpr hp
+  exact hS.gIsCokernel
 
 abbrev linearKernel (f : X ⟶ Y) : X.StableSubmodule := stableKernel (morphism_intertwines f)
 
@@ -119,22 +93,10 @@ def cokernelProjection_isColimit (f : X ⟶ Y) :
     IsColimit (CokernelCofork.ofπ (cokernelProjection f) (comp_cokernelProjection f)) :=
   isColimitCokernelOfKer f _ _ (cokernelProjection_surjective f) (ker_cokernelProjection f)
 
-theorem injective_of_mono (f : X ⟶ Y) [Mono f] : Function.Injective (linearMap f) := by
-  apply LinearMap.ker_eq_bot.mp
-  rw [eq_bot_iff]
-  intro v hv
-  apply (Submodule.mem_bot ℂ).mpr
-  let _ := X.coaction
-  let _ := Y.coaction
-  have h : kernelInclusion f = 0 := (cancel_mono f).mp (by simp)
-  exact LinearMap.congr_fun (congrArg linearMap h) (⟨v, hv⟩ : (linearKernel f).asGK.V)
+theorem injective_of_mono (f : X ⟶ Y) [Mono f] : Function.Injective (linearMap f) :=
+  Langlands.HarishChandra.GK.injective f
 
-theorem surjective_of_epi (f : X ⟶ Y) [Epi f] : Function.Surjective (linearMap f) := by
-  apply LinearMap.range_eq_top.mp
-  apply top_unique
-  intro v _
-  rw [← ker_cokernelProjection f]
-  have h : cokernelProjection f = 0 := (cancel_epi f).mp (by simp)
-  exact LinearMap.mem_ker.mpr (LinearMap.congr_fun (congrArg linearMap h) v)
+theorem surjective_of_epi (f : X ⟶ Y) [Epi f] : Function.Surjective (linearMap f) :=
+  Langlands.HarishChandra.GK.surjective f
 
 end ClassicalFPP.Representations

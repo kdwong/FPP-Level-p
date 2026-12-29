@@ -37,29 +37,6 @@ theorem liftCompactMapThroughImage (hB : IsLinearlyReductive.{u} B)
   obtain ⟨s, hs⟩ := postcompose_surjective hB p hp j
   exact ⟨s, fun x ↦ congrArg Subtype.val (DFunLike.congr_fun hs x)⟩
 
-private theorem surjective_to_irreducible {N L : Representations.{u} P}
-    (hL : L.IsIrreducible) (f : N ⟶ L) (hf : f ≠ 0) :
-    Function.Surjective (linearMap f) := by
-  letI := N.coaction
-  letI := L.coaction
-  let S := linearImage f
-  rcases hL.2 S.carrier S.stable with hS | hS
-  · exfalso
-    apply hf
-    apply hom_ext
-    ext v
-    have hv := (rational f).mem_range_self v
-    change linearMap f v ∈ S.carrier at hv
-    rw [hS] at hv
-    change linearMap f v ∈ (⊥ : Submodule ℂ L.V) at hv
-    rw [Submodule.mem_bot] at hv
-    exact hv
-  · intro v
-    have hv : v ∈ S.carrier := by
-      rw [hS]
-      exact TauCeti.Subcomodule.mem_top v
-    exact Hom.mem_range.mp hv
-
 /-- An irreducible subquotient detected by a finite-dimensional compact
 coefficient passes across two exact sequences when the obstruction
 modules admit no maps from that coefficient. -/
@@ -109,13 +86,13 @@ theorem _root_.ClassicalFPP.Representations.IsSubquotient.transfer_of_compactMul
     have h : linearMap l (v x) = 0 := by simp [hz]
     change linearMap q (s x) = 0 at h
     exact (hs' x).symm.trans h
-  have hls := surjective_to_irreducible hL l hl
+  have hls := hL.surjective l hl
   let j := kernelInclusion r
   have hj : j ≫ l = 0 := by
     by_contra hne
     letI := (linearKernel r).asGK.coaction
     obtain ⟨v₀, hv₀⟩ := postcompose_surjective hB (rational (j ≫ l))
-      (surjective_to_irreducible hL (j ≫ l) hne) t
+      (hL.surjective (j ≫ l) hne) t
     have hjap : (j ≫ a) ≫ p = 0 := by
       simpa only [r, j, Category.assoc] using kernelInclusion_comp r
     have hm (x : U) : linearMap (j ≫ a) (v₀ x) ∈ (linearMap d).range := by

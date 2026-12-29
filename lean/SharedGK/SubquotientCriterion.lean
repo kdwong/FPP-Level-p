@@ -1,12 +1,12 @@
 import SharedGK.Basic
 import SharedGK.Constituents
 import SharedGK.Restriction
-import Mathlib.CategoryTheory.Simple
+import Mathlib.CategoryTheory.Preadditive.Schur
 
 /-! Subquotients and simple objects for the two simultaneous actions. -/
 
 noncomputable section
-open CategoryTheory Langlands.RealCoveringGroups
+open CategoryTheory CategoryTheory.Limits Langlands.RealCoveringGroups
 
 namespace Langlands.HarishChandra.GK
 
@@ -84,6 +84,27 @@ theorem simple_iff (X : GK.{u} P) :
   have := epi_of_surjective f (LinearMap.range_eq_top.mp htop)
   exact isIso_of_mono_of_epi f
 
+/-- A nonzero comparison onto a simple object exhibits it as a subquotient. -/
+theorem IsSubquotient.of_nonzero {X Y : GK.{u} P} [Simple X]
+    (f : Y ⟶ X) (hf : f ≠ 0) : X.IsSubquotient Y :=
+  ⟨Y, 𝟙 Y, f, inferInstance, epi_of_nonzero_to_simple hf⟩
+
+/-- A simple subquotient of a simple module is the whole module up to isomorphism. -/
+theorem IsSubquotient.nonempty_iso {X Y : GK.{u} P} [Simple X] [Simple Y]
+    (h : X.IsSubquotient Y) : Nonempty (X ≅ Y) := by
+  obtain ⟨S, i, q, hi, hq⟩ := h
+  have hq' : q ≠ 0 := by
+    intro e
+    exact id_nonzero X ((cancel_epi q).mp (by rw [Category.comp_id, comp_zero, e]))
+  have hi' : i ≠ 0 := by
+    intro e
+    have hz : 𝟙 S = 0 := (cancel_mono i).mp (by rw [Category.id_comp, zero_comp, e])
+    exact hq' ((Category.id_comp q).symm.trans (by rw [hz, zero_comp]))
+  have := isIso_of_mono_of_nonzero hi'
+  let := Simple.of_iso (asIso i)
+  have := isIso_of_epi_of_nonzero hq'
+  exact ⟨(asIso q).symm ≪≫ asIso i⟩
+
 end Langlands.HarishChandra.GK
 
 namespace Langlands.HarishChandra.HC
@@ -111,3 +132,32 @@ theorem simple_iff (X : HC.{u} P) : Simple X ↔ Simple X.obj := by
   exact F.simple_of_simple_obj X
 
 end Langlands.HarishChandra.HC
+
+namespace ClassicalFPP.Representations
+
+open Langlands.HarishChandra
+
+universe u
+variable {A g : Type*} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
+  {P : GKCoordinates A g} [P.Presentation] {X Y : Representations.{u} P}
+
+theorem IsIrreducible.simple (h : X.IsIrreducible) : Simple X :=
+  (GK.simple_iff X).mpr ((Representations.simple_iff X).mp h)
+
+theorem IsIrreducible.injective (h : X.IsIrreducible) (f : X ⟶ Y) (hf : f ≠ 0) :
+    Function.Injective (linearMap f) := by
+  have := h.simple
+  have := mono_of_nonzero_from_simple hf
+  exact GK.injective f
+
+theorem IsIrreducible.surjective (h : Y.IsIrreducible) (f : X ⟶ Y) (hf : f ≠ 0) :
+    Function.Surjective (linearMap f) := by
+  have := h.simple
+  have := epi_of_nonzero_to_simple hf
+  exact GK.surjective f
+
+theorem IsSubquotient.toGK (h : Representations.IsSubquotient X Y) : GK.IsSubquotient X Y := by
+  obtain ⟨S, i, q, hi, hq⟩ := h
+  exact ⟨S, i, q, GK.mono_of_injective i hi, GK.epi_of_surjective q hq⟩
+
+end ClassicalFPP.Representations

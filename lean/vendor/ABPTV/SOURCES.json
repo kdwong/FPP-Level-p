@@ -1,9 +1,9 @@
 {
-  "description": "Unmodified sources from the active ABPTV checkout required by the FPP Lean project.",
+  "description": "ABPTV sources for FPP. The supplement uses the indicated upstream revision with only the listed import paths adjusted to the existing distribution.",
   "upstream": "https://github.com/kdwong/ABPTV",
   "working_base": "ecb22a27c0304b26819eaad40d85b7211c4d3fbc",
   "vendored_integration_commit": "975b0697b5c2249e2b5329775a985cd1792dda7d",
-  "modules": 815,
+  "modules": 818,
   "digest": "SHA-256 with LF line endings",
   "sources": {
     "LanglandsLean/AlgebraicGeometry/AffineEtaleDifferentials.lean": "8089da70414478f724b9343f622334c5ff992fd9fc859f831d12f146d6d345ce",
@@ -102,7 +102,10 @@
     "LanglandsLean/RepresentationTheory/HarishChandra/Exact.lean": "9a3ffe8424800384cabd186df0a05bf54546cb77915c6fa65692280c19d14c2b",
     "LanglandsLean/RepresentationTheory/HarishChandra/FinitePart.lean": "de6427747c42536fed5afff7120d2f46c0cc023357f20cdec9ff545a8fcdaa94",
     "LanglandsLean/RepresentationTheory/HarishChandra/Hom.lean": "27bf06041b272f1dd000f7d959e52a32aa7e812e6cd90021f4eb31e05d1b976e",
+    "LanglandsLean/RepresentationTheory/HarishChandra/InfinitesimalCharacters/HarishChandraCenter.lean": "545f730988c2e8b9cbdb126e68cfc86918172b36bf71b18abeac0c8acbf9b337",
     "LanglandsLean/RepresentationTheory/HarishChandra/Isotypic.lean": "d17ce66ce4f4280026819e3f719043d4dd450caffe10ce7940acb442ea03fe2e",
+    "LanglandsLean/RepresentationTheory/HarishChandra/KTypes/FiniteMultiplicity.lean": "517ff67e4c079c6951f8761bf0f6ee9482c0803db0532b012dece717b1b8d4d8",
+    "LanglandsLean/RepresentationTheory/HarishChandra/Modules/AdmissibleCommutant.lean": "02a874b0e51fa6371b50e4a76400a8b20bc2c91afdba6ebac97c241dd72506c1",
     "LanglandsLean/RepresentationTheory/HarishChandra/Noetherian.lean": "1647863d5b10a756698eb433519c8b5cc74470e20707d382f60ec9c9302d6a1a",
     "LanglandsLean/RepresentationTheory/HarishChandra/PairActions.lean": "0eb902d6743e58400fdd12d5a15402a92375f4d6e95d00f570b36d1b43fa9873",
     "LanglandsLean/RepresentationTheory/HarishChandra/Relations.lean": "f4549b7b58428c9403f0935518664f7c89e9a95eab5b23f19520398db8be4cd9",
@@ -1176,5 +1179,17 @@
     "vendor/lie-integration/lakefile.lean": "70a7c1b57bc23c60106dd59fbd71600590db2a66720024c9ca1da02114c5379f",
     "vendor/lie-integration/lean-toolchain": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b",
     "vendor/lie-integration/units-lie-algebra-compatibility.patch": "47b43bb56d716a7b03a18f05cae5554ea4f7af48749f361cc0ff6e6d84db15f2"
+  },
+  "supplement": {
+    "commit": "5dae81da3d5ca64d7cf927f01b52eef40c8bf350",
+    "import_substitutions": {
+      "LanglandsLean.RepresentationTheory.HarishChandra.KTypes.Isotypic": "LanglandsLean.RepresentationTheory.HarishChandra.Isotypic",
+      "LanglandsLean.RepresentationTheory.HarishChandra.InfinitesimalCharacters.InfinitesimalCharacters": "LanglandsLean.RepresentationTheory.RealCoveringGroups.InfinitesimalCharacters"
+    },
+    "upstream_sha256": {
+      "LanglandsLean/RepresentationTheory/HarishChandra/KTypes/FiniteMultiplicity.lean": "718f18f813eab2d1eb521d538fd02e12a78e9bdc041bcdc85de3e5aeb0f64392",
+      "LanglandsLean/RepresentationTheory/HarishChandra/Modules/AdmissibleCommutant.lean": "02a874b0e51fa6371b50e4a76400a8b20bc2c91afdba6ebac97c241dd72506c1",
+      "LanglandsLean/RepresentationTheory/HarishChandra/InfinitesimalCharacters/HarishChandraCenter.lean": "61bd64470cf5fc7883bec96f1e7d3a3810c3ba6794612d6525eba556b491f09a"
+    }
   }
 }

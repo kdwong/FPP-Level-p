@@ -7,7 +7,7 @@ import ClassicalFPP.FiniteHermitianDualIso
 import ClassicalFPP.FiniteCompactAverage
 import ClassicalFPP.RestrictedDualFiniteSupport
 import ClassicalFPP.CompactFiniteMultiplicityCuts
-import ClassicalFPP.CompactFiniteMultiplicityCuts
+import ClassicalFPP.RegularHomTensor
 import ClassicalFPP.PairHeckeEquivariant
 
 noncomputable section
@@ -39,53 +39,18 @@ theorem endomorphism_scalar_of_finiteMultiplicity
       Module.Finite ℂ (TauCeti.Comodule.Hom ℂ B U X.V))
     (f : X ⟶ X) :
     ∃ a : ℂ, linearMap f = a • LinearMap.id := by
-  letI := X.coaction
-  letI : Nontrivial X.V := hX.1
-  obtain ⟨v, hv⟩ := exists_ne (0 : X.V)
-  obtain ⟨s, hs⟩ := PairHecke.exists_localUnit_pairAction D hD hDfin hP X v
-  let r := CompactHecke.localUnit D hD s
-  let k := PairHecke.compactInclusion D hD hDfin P hP r
-  let A := PairHecke.action D hD hDfin hP X k
-  let E := LinearMap.range A
-  have hA : A = CompactHecke.comoduleAction X.V (r : WithConv (B →ₗ[ℂ] ℂ)) := by
-    ext w
-    exact PairHecke.pairAction_compact_apply D hD hDfin hP X r w
-  have hEfin : FiniteDimensional ℂ E := by
-    change FiniteDimensional ℂ (LinearMap.range A)
-    rw [hA]
-    exact CompactHecke.finite_range_compactHecke_of_finiteMultiplicity
-      D hD hDfin X.coaction hB hfin r
-  letI : FiniteDimensional ℂ E := hEfin
-  have hfix : A v = v := by
-    change PairHecke.action D hD hDfin hP X
-      (PairHecke.tensorQuotient D hD hDfin P hP
-        (1 ⊗ₜ[ℂ] CompactHecke.localUnit D hD s)) v = v
-    exact hs s Finset.Subset.rfl
-  have hEne : E ≠ ⊥ := by
-    intro hz
-    have hm : v ∈ E := ⟨v, hfix⟩
-    rw [hz] at hm
-    exact hv (by simpa using hm)
-  have hstable : ∀ w ∈ E, linearMap f w ∈ E := by
-    rintro w ⟨z, rfl⟩
-    exact ⟨linearMap f z, (PairHecke.action_intertwines D hD hDfin hP X
-      (linearMap f) (morphism_intertwines f) k z).symm⟩
-  let F : Module.End ℂ E := (linearMap f).restrict hstable
-  letI : Nontrivial E := Submodule.nontrivial_iff_ne_bot.mpr hEne
-  obtain ⟨a, ha⟩ := F.exists_eigenvalue
-  obtain ⟨w, hw⟩ := ha.exists_hasEigenvector
-  let q := f - a • 𝟙 X
-  let R := stableKernel (morphism_intertwines q)
-  have hRw : w.val ∈ R.carrier := by
-    change linearMap f w.val - a • w.val = 0
-    exact sub_eq_zero.mpr (congrArg Subtype.val hw.apply_eq_smul)
-  rcases hX.2 R.carrier R.stable with hR | hR
-  · have hz : w.val = 0 := by
-      simpa only [hR, TauCeti.Subcomodule.mem_bot] using hRw
-    exact False.elim (hw.2 (Subtype.ext hz))
-  · refine ⟨a, LinearMap.ext fun z ↦ ?_⟩
-    have hz : z ∈ R.carrier := hR ▸ TauCeti.Subcomodule.mem_top z
-    exact sub_eq_zero.mp hz
+  refine hX.scalar ?_ f
+  rw [← X.action_coaction, GKCoordinates.Presentation.multiplicities_iff]
+  intro n c _
+  let := X.coaction
+  let := c
+  let U := ULift.{u} (Fin n → ℂ)
+  let e : U ≃ₗ[ℂ] (Fin n → ℂ) := ULift.moduleEquiv
+  have : FiniteDimensional ℂ U := Module.Finite.equiv e.symm
+  let := transport c e
+  have := hfin U (transport c e)
+  exact Module.Finite.equiv (homPrecompEquiv (transport c e) c X.coaction hB e
+    (transportHom c e).map_coact).symm
 
 end ClassicalFPP.Representations
 
@@ -193,7 +158,7 @@ theorem scalar_of_finiteMultiplicity
     (H G : T.InvariantHermitianForm γ)
     (hH : H.toForm.Nondegenerate) (hG : G.toForm ≠ 0) :
     ∃ r : ℝ, r ≠ 0 ∧ G.toForm = (r : ℂ) • H.toForm := by
-  letI : Nontrivial T.V := hT.1
+  have : Nontrivial T.V := hT.1
   have hHne : H.toForm ≠ 0 := by
     intro hz
     obtain ⟨v, hv⟩ := exists_ne (0 : T.V)
@@ -214,7 +179,7 @@ theorem finite_scalar
     (hT : T.IsIrreducible) (H G : T.InvariantHermitianForm γ)
     (hH : H.toForm.Nondegenerate) (hG : G.toForm ≠ 0) :
     ∃ r : ℝ, r ≠ 0 ∧ G.toForm = (r : ℂ) • H.toForm := by
-  letI : Nontrivial T.V := hT.1
+  have : Nontrivial T.V := hT.1
   have hHne : H.toForm ≠ 0 := by
     intro hz
     obtain ⟨v, hv⟩ := exists_ne (0 : T.V)

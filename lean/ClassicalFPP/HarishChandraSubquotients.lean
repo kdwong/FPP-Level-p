@@ -20,33 +20,13 @@ local notation "U" => UniversalEnvelopingAlgebra ℂ g
 abbrev envelopingModule (X : Representations P) : Module U X.V :=
   Module.compHom X.V (UniversalEnvelopingAlgebra.lift ℂ X.action).toRingHom
 
-private theorem envelopingTower (X : Representations P) :
-    letI := X.envelopingModule
-    IsScalarTower ℂ U X.V := by
-  let _ := X.envelopingModule
-  constructor
-  intro r u v
-  change (UniversalEnvelopingAlgebra.lift ℂ X.action) (r • u) v =
-    r • (UniversalEnvelopingAlgebra.lift ℂ X.action) u v
-  rw [map_smul]
-  rfl
-
 /-- A morphism of joint modules commutes with the enveloping-algebra action. -/
 def envelopingLinearMap {X Y : Representations P} {f : X.V →ₗ[ℂ] Y.V} (hf : X.Intertwines Y f) :
     letI := X.envelopingModule
     letI := Y.envelopingModule
-    X.V →ₗ[U] Y.V := by
-  letI := X.envelopingModule
-  letI := Y.envelopingModule
-  letI := X.envelopingTower
-  letI := Y.envelopingTower
-  refine { toFun := f, map_add' := map_add f, map_smul' := ?_ }
-  apply TauCeti.UniversalEnvelopingAlgebra.map_smul_of_map_ι_smul f
-  intro x v
-  change f ((UniversalEnvelopingAlgebra.lift ℂ X.action) (UniversalEnvelopingAlgebra.ι ℂ x) v) =
-    (UniversalEnvelopingAlgebra.lift ℂ Y.action) (UniversalEnvelopingAlgebra.ι ℂ x) (f v)
-  simp only [UniversalEnvelopingAlgebra.lift_ι_apply]
-  exact hf.1 x v
+    X.V →ₗ[U] Y.V :=
+  Langlands.HarishChandra.Hom.enveloping
+    (Langlands.HarishChandra.mkHom f ((colinear_iff X Y f).mp hf.2.symm) hf.1)
 
 namespace StableSubmodule
 

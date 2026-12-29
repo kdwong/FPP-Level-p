@@ -1,10 +1,11 @@
+import LanglandsLean.RepresentationTheory.HarishChandra.SimpleQuotients
 import ClassicalFPP.HarishChandraSubquotients
 import ClassicalFPP.PairKernels
 import ClassicalFPP.SectionThreeRealization
 
 noncomputable section
 
-open CategoryTheory
+open CategoryTheory Langlands.HarishChandra
 
 namespace ClassicalFPP.Representations
 
@@ -15,21 +16,8 @@ variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra 
 
 theorem surjective_of_nonzero_of_irreducible
     {V W : Representations.{u} P} (f : V ⟶ W) (hW : W.IsIrreducible) (hf : f ≠ 0) :
-    Function.Surjective (linearMap f) := by
-  let _ := V.coaction
-  let _ := W.coaction
-  let R := linearImage f
-  rcases hW.2 R.carrier R.stable with hb | ht
-  · exfalso
-    apply hf
-    apply hom_ext
-    apply LinearMap.ext
-    intro v
-    have hv : linearMap f v ∈ R.carrier :=
-      TauCeti.Comodule.Hom.mem_range.mpr ⟨v, rfl⟩
-    simpa only [hb, TauCeti.Subcomodule.mem_bot, linearMap_zero, LinearMap.zero_apply] using hv
-  · intro w
-    exact TauCeti.Comodule.Hom.mem_range.mp (ht.symm ▸ TauCeti.Subcomodule.mem_top w)
+    Function.Surjective (linearMap f) :=
+  hW.surjective f hf
 
 /-- Two irreducible quotients containing the same compact type of
 multiplicity one in the original module are isomorphic. -/
@@ -48,82 +36,44 @@ theorem nonempty_iso_of_irreducible_quotients_of_compact_multiplicity_one
     (hm : letI := c; letI := V.coaction
       Module.finrank ℂ (TauCeti.Comodule.Hom ℂ A T V.V) = 1) :
     Nonempty (Y₁ ≅ Y₂) := by
-  let _ := c
-  let _ := V.coaction
-  let _ := Y₁.coaction
-  let _ := Y₂.coaction
+  let R := (inferInstance : P.Presentation)
+  let := c
+  let := V.coaction
   let _ : AddCommGroup (TauCeti.Comodule.Hom ℂ A T V.V) :=
     Module.addCommMonoidToAddCommGroup ℂ
-  obtain ⟨f₁, hf₁⟩ := h₁
-  obtain ⟨f₂, hf₂⟩ := h₂
-  obtain ⟨a, ha⟩ := RationalComodule.postcompose_surjective hred
-    (toComoduleHom (morphism_intertwines q₁)) hq₁ f₁
-  have ha' (t : T) : linearMap q₁ (a t) = f₁ t :=
-    DFunLike.congr_fun ha t
-  obtain ⟨t, ht⟩ : ∃ t : T, f₁ t ≠ 0 := by
-    by_contra! h
-    exact hf₁ (LinearMap.ext h)
-  have ha₀ : a ≠ 0 := by
-    intro h
-    apply ht
-    have e := ha' t
-    rw [h, TauCeti.Comodule.Hom.zero_apply, map_zero] at e
-    exact e.symm
-  let K := linearKernel q₁
-  let _ := K.asGK.coaction
-  let i := kernelInclusion q₁
-  let r := i ≫ q₂
-  have hkill : r = 0 := by
-    by_contra hr
-    have hrs := surjective_of_nonzero_of_irreducible r hY₂ hr
-    obtain ⟨b₀, hb₀⟩ := RationalComodule.postcompose_surjective hred
-      (toComoduleHom (morphism_intertwines r)) hrs f₂
-    let b := (toComoduleHom (morphism_intertwines i)).comp b₀
-    obtain ⟨z, hz⟩ := (finrank_eq_one_iff_of_nonzero' a ha₀).mp hm b
-    have hzb : b t = z • a t := (DFunLike.congr_fun hz t).symm
-    have hkb : linearMap q₁ (b t) = 0 := by
-      change linearMap (kernelInclusion q₁ ≫ q₁) (b₀ t) = 0
-      have e := LinearMap.congr_fun (congrArg linearMap (kernelInclusion_comp q₁)) (b₀ t)
-      simpa only [linearMap_zero, LinearMap.zero_apply] using e
-    have hzt : z • f₁ t = 0 := by
-      calc
-        _ = z • linearMap q₁ (a t) := congrArg (fun x : Y₁.V ↦ z • x) (ha' t).symm
-        _ = linearMap q₁ (z • a t) := (linearMap q₁).map_smul z (a t) |>.symm
-        _ = linearMap q₁ (b t) := congrArg (linearMap q₁) hzb.symm
-        _ = 0 := hkb
-    have hz0 : z = 0 := (smul_eq_zero.mp hzt).resolve_right ht
-    have hbot : b = 0 := hz.symm.trans (hz0.symm ▸ zero_smul ℂ a)
-    apply hf₂
-    apply LinearMap.ext
-    intro w
-    have hw : linearMap q₂ (b w) = f₂ w := DFunLike.congr_fun hb₀ w
-    rw [hbot, TauCeti.Comodule.Hom.zero_apply, map_zero] at hw
-    exact hw.symm
-  have hker : LinearMap.ker (linearMap q₁) ≤ LinearMap.ker (linearMap q₂) := by
-    intro v hv
-    obtain ⟨w, rfl⟩ := LinearMap.mem_range.mp ((range_kernelInclusion q₁).symm ▸ hv)
-    exact LinearMap.congr_fun (congrArg linearMap hkill) w
-  let e := (linearMap q₁).quotKerEquivOfSurjective hq₁
-  let l := ((LinearMap.ker (linearMap q₁)).liftQ (linearMap q₂) hker).comp e.symm.toLinearMap
-  have hl : l.comp (linearMap q₁) = linearMap q₂ := by
-    apply LinearMap.ext
-    intro v
-    change l (linearMap q₁ v) = linearMap q₂ v
-    simp only [l, LinearMap.comp_apply, LinearEquiv.coe_coe, e,
-      LinearMap.quotKerEquivOfSurjective_symm_apply, Submodule.liftQ_apply]
-  let f : Y₁ ⟶ Y₂ :=
-    ofMap l (intertwines_of_comp_surjective (morphism_intertwines q₁) hq₁
-      (hl ▸ morphism_intertwines q₂))
-  have hfs : Function.Surjective (linearMap f) := by
-    intro y
-    obtain ⟨v, rfl⟩ := hq₂ y
-    exact ⟨linearMap q₁ v, LinearMap.congr_fun hl v⟩
-  have hf : f ≠ 0 := by
-    let _ : Nontrivial Y₂.V := hY₂.1
-    obtain ⟨v, hv⟩ := exists_ne (0 : Y₂.V)
-    obtain ⟨w, hw⟩ := hfs v
-    intro he
-    exact hv (hw.symm.trans (by rw [he, linearMap_zero, LinearMap.zero_apply]))
-  exact ⟨SectionThree.irreduciblePairComparisonIso hY₁ hY₂ f hf⟩
+  obtain ⟨a, _, span⟩ := finrank_eq_one_iff'.mp hm
+  have survives {Y : Representations.{u} P} (q : V ⟶ Y)
+      (hq : Function.Surjective (linearMap q))
+      (hy : letI := Y.coaction
+        ∃ f : TauCeti.Comodule.Hom ℂ A T Y.V, f.toLinearMap ≠ 0) :
+      ∃ t, linearMap q (a t) ≠ 0 := by
+    let := Y.coaction
+    obtain ⟨f, hf⟩ := hy
+    obtain ⟨b, hb⟩ := RationalComodule.postcompose_surjective hred
+      (toComoduleHom (morphism_intertwines q)) hq f
+    obtain ⟨z, rfl⟩ := span b
+    by_contra! hz
+    apply hf
+    exact LinearMap.ext fun t ↦ (DFunLike.congr_fun hb t).symm.trans
+      (((linearMap q).map_smul z (a t)).trans (by rw [hz, smul_zero, LinearMap.zero_apply]))
+  let i : (R.action c).IntertwiningMap V.compactAction :=
+    ⟨a.toLinearMap, fun k ↦ LinearMap.ext fun t ↦ by
+      rw [← V.action_coaction]
+      exact (R.colinear_iff c V.coaction _).mp a.map_coact k t⟩
+  have := (Representations.simple_iff Y₁).mp hY₁
+  have := (Representations.simple_iff Y₂).mp hY₂
+  apply (GK.nonempty_iso_iff Y₁ Y₂).mpr
+  refine equiv_of_multiplicity (V.isGK.1.semisimple R.pair.reductive) i
+    (GK.intertwiner q₁ V.joint_eq.symm Y₁.joint_eq.symm)
+    (GK.intertwiner q₂ V.joint_eq.symm Y₂.joint_eq.symm)
+    hq₁ hq₂ (survives q₁ hq₁ h₁) (survives q₂ hq₂ h₂) ?_
+  intro b
+  let f : TauCeti.Comodule.Hom ℂ A T V.V :=
+    ⟨b.toLinearMap, (R.colinear_iff c V.coaction _).mpr (by
+      rw [V.action_coaction]
+      exact fun k t ↦ b.isIntertwining _ _ k t)⟩
+  obtain ⟨z, hz⟩ := span f
+  have he (t : T) : b t = z • i t := (DFunLike.congr_fun hz t).symm
+  exact ⟨z, fun t ↦ by rw [he, map_smul], fun t ↦ by rw [he, map_smul]⟩
 
 end ClassicalFPP.Representations

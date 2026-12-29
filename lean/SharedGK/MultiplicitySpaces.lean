@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.FiniteMultiplicity
 import SharedGK.HomMultiplicity
 import SharedGK.FullSignatures
 
@@ -65,14 +66,9 @@ theorem exists_copy_equiv :
 /-- A finite rational compact type has a finite-dimensional multiplicity space
 in an algebraic Harish–Chandra module. -/
 theorem finite_compact_copies (W : HC.{0} R.pair) [FiniteDimensional ℂ U] :
-    FiniteDimensional ℂ ((R.action τ).IntertwiningMap W.obj.compactAction) := by
-  obtain ⟨d, hd⟩ := R.exists_coaction W.obj.isGK.1
-  have h := (W.obj.isHC_iff.mp W.property).2.1
-  rw [← hd] at h ⊢
-  letI := τ
-  letI := d
-  let _ := finite_hom_finite_source d ((R.multiplicities_iff d).mp h) U τ
-  exact Module.Finite.equiv (R.homEquiv τ d)
+    FiniteDimensional ℂ ((R.action τ).IntertwiningMap W.obj.compactAction) :=
+  finite_intertwining R.pair.reductive (W.obj.isHC_iff.mp W.property).2.1
+    (ABPTV.rational R.pair.group (R.coaction τ))
 
 end
 
