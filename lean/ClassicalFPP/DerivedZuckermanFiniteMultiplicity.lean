@@ -1,6 +1,6 @@
 import ClassicalFPP.NonzeroAlongCoaction
 import ClassicalFPP.HomAlongCoaction
-import SharedGK.Subpairs
+import SharedGK.Modules.Subpairs
 import ClassicalFPP.RelativeCompactFiniteMultiplicity
 import ClassicalFPP.FullTangentRationalGKModule
 import ClassicalFPP.LieInductionCompactBaseChange

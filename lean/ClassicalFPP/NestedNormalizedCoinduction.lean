@@ -1,5 +1,5 @@
-import SharedGK.Basic
-import SharedGK.Subpairs
+import SharedGK.Modules.Basic
+import SharedGK.Modules.Subpairs
 import ClassicalFPP.NormalizedParabolicCoaction
 import ClassicalFPP.RelativeInflationActions
 import ClassicalFPP.NestedParabolicFinePairs

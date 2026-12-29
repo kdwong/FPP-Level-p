@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
 import Mathlib.CategoryTheory.Abelian.Injective.Ext
 import Mathlib.CategoryTheory.Abelian.Projective.Ext

@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedPBW
 import ClassicalFPP.FinsuppFilteredGraded
 import Mathlib.LinearAlgebra.Basis.Prod

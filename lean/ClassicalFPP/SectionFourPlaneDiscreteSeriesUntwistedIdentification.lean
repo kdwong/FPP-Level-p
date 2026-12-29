@@ -1,4 +1,4 @@
-import SharedGK.SmoothRestriction
+import SharedGK.RationalRepresentations.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneDiscreteSeriesActualFiniteGeneration
 
 /-! Identification of the constructed plane action with the untwisted action

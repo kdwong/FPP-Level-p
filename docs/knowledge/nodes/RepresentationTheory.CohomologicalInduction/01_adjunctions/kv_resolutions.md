@@ -15,8 +15,8 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.Injectives
-  - SharedGK.Projectives
+  - SharedGK.Resolutions.Injectives
+  - SharedGK.Resolutions.Projectives
   declarations:
   - Langlands.HarishChandra.GK.cofree_injective
   - Langlands.HarishChandra.GK.instEnoughInjectives
@@ -33,4 +33,4 @@ The ambient category admits both injective and projective resolutions.
 
 ## Lean verification
 
-[`cofree_injective`](../../../../../lean/SharedGK/Injectives.lean#L33) · [`instEnoughInjectives`](../../../../../lean/SharedGK/Injectives.lean#L67) · [`instEnoughProjectives`](../../../../../lean/SharedGK/Projectives.lean#L82) · [`injectiveResolution`](../../../../../lean/SharedGK/Injectives.lean#L71) · [`projectiveResolution`](../../../../../lean/SharedGK/Projectives.lean#L87)
+[`cofree_injective`](../../../../../lean/SharedGK/Resolutions/Injectives.lean#L33) · [`instEnoughInjectives`](../../../../../lean/SharedGK/Resolutions/Injectives.lean#L67) · [`instEnoughProjectives`](../../../../../lean/SharedGK/Resolutions/Projectives.lean#L82) · [`injectiveResolution`](../../../../../lean/SharedGK/Resolutions/Injectives.lean#L71) · [`projectiveResolution`](../../../../../lean/SharedGK/Resolutions/Projectives.lean#L87)

@@ -1,5 +1,5 @@
-import SharedGK.RealPoints
-import SharedGK.LiePullback
+import SharedGK.RationalRepresentations.RealPoints
+import SharedGK.Modules.LiePullback
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
 import LieGroups.HomomorphismLieAlgebra
 

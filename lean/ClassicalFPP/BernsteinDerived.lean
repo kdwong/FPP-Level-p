@@ -1,4 +1,4 @@
-import SharedGK.Normalization
+import SharedGK.Normalization.Normalization
 import ClassicalFPP.BernsteinFunctor
 import ClassicalFPP.PairHeckeProjectives
 import ClassicalFPP.PairHeckeRestriction

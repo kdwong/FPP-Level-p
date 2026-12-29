@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import Mathlib.Algebra.Lie.CartanCriterion
 import Mathlib.Algebra.Lie.Semisimple.Basic
 import Mathlib.Data.Complex.Basic

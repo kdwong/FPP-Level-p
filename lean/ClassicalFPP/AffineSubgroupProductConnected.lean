@@ -1,4 +1,4 @@
-import SharedGK.Points
+import SharedGK.RationalRepresentations.Points
 import ClassicalFPP.TangentSubgroupProductDominance
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeSpecializationProduct
 import Mathlib.RingTheory.Spectrum.Prime.Jacobson

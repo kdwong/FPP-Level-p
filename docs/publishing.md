@@ -4,7 +4,7 @@ The [paper blueprint](../FPP.md), [numbered statements](../MAIN_THEOREM_PRESERVA
 
 ## Progress page
 
-Open [progress.html](../progress.html) locally for the report, milestones, assumptions and interactive graph. The links to formal sources require access to the private repository. From the repository root run
+Open [progress.html](../progress.html) locally for the report, milestones, assumptions and interactive graph. Links to the formal sources open the corresponding files on GitHub. From the repository root run
 
 ```sh
 python scripts/update_progress.py

@@ -1,4 +1,4 @@
-import SharedGK.SmoothRestriction
+import SharedGK.RationalRepresentations.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneInverseTranspose
 
 /-! Inverse-transpose invariance of the original plane discrete series. -/

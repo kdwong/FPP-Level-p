@@ -1,6 +1,6 @@
 import ClassicalFPP.ParabolicRationalNormalization
 import ClassicalFPP.RationalActionCoinvariants
-import SharedGK.Normalization
+import SharedGK.Normalization.Normalization
 import ClassicalFPP.PairKernels
 import ClassicalFPP.PairTensor
 

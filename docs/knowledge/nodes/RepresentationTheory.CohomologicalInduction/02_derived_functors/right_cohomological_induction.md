@@ -19,13 +19,13 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.FixedCompactGroup
+  - SharedGK.FullParabolic.FixedCompactGroup
   - ClassicalFPP.ZuckermanDerived
-  - SharedGK.Normalization
+  - SharedGK.Normalization.Normalization
   - ClassicalFPP.RightCohomologicalFunctor
-  - SharedGK.RightDerived
-  - SharedGK.CanonicalRight
-  - SharedGK.FullParabolic
+  - SharedGK.DerivedFunctors.RightDerived
+  - SharedGK.Comparison.CanonicalRight
+  - SharedGK.FullParabolic.FullParabolic
   declarations:
   - Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.rightInduction_succ
   - ClassicalFPP.Representations.enoughInjectives

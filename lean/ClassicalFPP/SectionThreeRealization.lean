@@ -1,4 +1,4 @@
-import SharedGK.Subobjects
+import SharedGK.Subquotients.Subobjects
 import ClassicalFPP.SectionThreeClassicalRange
 import ClassicalFPP.ZuckermanDerived
 import ClassicalFPP.PairSubquotients

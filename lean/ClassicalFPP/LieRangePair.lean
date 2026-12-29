@@ -1,4 +1,4 @@
-import SharedGK.Extension
+import SharedGK.Modules.Extension
 import ClassicalFPP.LieInductionCompactBaseChange
 import ClassicalFPP.SectionFourPairCoordinateTransport
 

@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import Mathlib.Algebra.Algebra.Opposite
 import Mathlib.Algebra.Lie.BaseChange
 import Mathlib.Analysis.Complex.Basic

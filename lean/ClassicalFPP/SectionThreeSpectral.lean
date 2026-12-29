@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Order.Group.Abs
 import Mathlib.Data.Fin.Basic

@@ -1,6 +1,6 @@
 import AlgebraicFPP
-import SharedGK.RealPoints
-import SharedGK.GoodRange
+import SharedGK.RationalRepresentations.RealPoints
+import SharedGK.LowestTypes.GoodRange
 import ClassicalFPP.HarishChandraAutomorphism
 import ClassicalFPP.BernsteinCompactDerived
 import ClassicalFPP.BernsteinCompactEvaluation
@@ -27,7 +27,7 @@ import AlgebraicFPP.HCSelectedComparisonHermitianForm
 import AlgebraicFPP.HCSelectedConstituentInvariantMultiplicity
 import AlgebraicFPP.HCSelectedProjectedLowestType
 import AlgebraicFPP.HCSectionThree
-import SharedGK.MultiplicityIsotypic
+import SharedGK.MultiplicitySpaces.MultiplicityIsotypic
 
 /- The abelian category and the two compatibility predicates of a pair
 in a specified coordinate ring agree by definition with those of ABPTV. -/

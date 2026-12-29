@@ -1,4 +1,4 @@
-import SharedGK.SmallPresentation
+import SharedGK.RationalRepresentations.SmallPresentation
 import ClassicalFPP.ProjectedParameterParabolic
 import ClassicalFPP.FiniteSemisimpleCentralizer
 import ClassicalFPP.CompactGradingStabilizerPointSeparation

@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.HighestWeightLowering
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.HighestWeightVector
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces

@@ -17,7 +17,7 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.PairRestrictionData
+  - SharedGK.HeckeAlgebras.PairRestrictionData
   - ClassicalFPP.PairHeckeRestriction
   - ClassicalFPP.BernsteinRightAction
   declarations:

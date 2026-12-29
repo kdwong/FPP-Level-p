@@ -1,6 +1,6 @@
 import ClassicalFPP.CompactCoalgebraDecomposition
 import ClassicalFPP.CompactHomAveraging
-import SharedGK.InductionPairs
+import SharedGK.ParabolicPairs.InductionPairs
 
 /-! Linear reductivity and invariant integration on the coordinate algebra. -/
 noncomputable section

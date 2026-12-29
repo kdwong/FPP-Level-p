@@ -16,7 +16,7 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.Multiplicities
+  - SharedGK.Subquotients.Multiplicities
   - ClassicalFPP.CompactMultiplicity
   declarations:
   - ClassicalFPP.RationalComodule.factorsThroughKernel_iff

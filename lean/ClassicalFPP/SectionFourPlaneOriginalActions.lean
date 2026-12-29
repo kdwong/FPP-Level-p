@@ -1,4 +1,4 @@
-import SharedGK.SmoothRestriction
+import SharedGK.RationalRepresentations.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneOriginalHarishChandra
 
 /-! The two normalized ambient actions on the same original compact representation. -/

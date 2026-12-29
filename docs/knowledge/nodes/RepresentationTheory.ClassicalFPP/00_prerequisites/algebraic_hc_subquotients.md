@@ -17,7 +17,7 @@ lean:
   repository: fpp
   modules:
   - ClassicalFPP.HarishChandraSubquotients
-  - SharedGK.Subquotients
+  - SharedGK.Subquotients.Subquotients
   declarations:
   - ClassicalFPP.Representations.envelopingLinearMap
   - ClassicalFPP.Representations.StableSubmodule.exact_inclusion_projection

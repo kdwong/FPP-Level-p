@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Decomposition
 import Mathlib.LinearAlgebra.Finsupp.Defs
 

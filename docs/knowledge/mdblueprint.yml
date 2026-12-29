@@ -293,9 +293,9 @@ sources:
     short: Lean proof
     path: ../../lean/ClassicalFPP/CompactCoefficientInvariance.lean
   - id: proof-sharedgk-basic
-    title: SharedGK.Basic
+    title: SharedGK.Modules.Basic
     short: Lean proof
-    path: ../../lean/SharedGK/Basic.lean
+    path: ../../lean/SharedGK/Modules/Basic.lean
   - id: proof-classicalfpp-completedrestrictiondualiso
     title: ClassicalFPP.CompletedRestrictionDualIso
     short: Lean proof

@@ -1,8 +1,8 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.LieRestrictionCharacter
 import ClassicalFPP.NestedNormalizedCoinduction
 import ClassicalFPP.DerivedZuckermanStages
-import SharedGK.DerivedTwist
+import SharedGK.CharacterTwists.DerivedTwist
 import ClassicalFPP.ZuckermanDerivedLieInflation
 import ClassicalFPP.ZuckermanAlongLieInclusion
 import ClassicalFPP.RationalAdjointPairRestriction

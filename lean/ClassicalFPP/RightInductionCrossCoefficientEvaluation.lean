@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.ZuckermanLieRestrictionTensorEvaluation
 import ClassicalFPP.CompactCrossTensorEvaluation
 

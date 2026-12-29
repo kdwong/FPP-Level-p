@@ -20,8 +20,8 @@ lean:
   modules:
   - ClassicalFPP.PairKernels
   - ClassicalFPP.PairProducts
-  - SharedGK.Projectives
-  - SharedGK.Injectives
+  - SharedGK.Resolutions.Projectives
+  - SharedGK.Resolutions.Injectives
   declarations:
   - ClassicalFPP.Representations.kernelInclusion_isLimit
   - ClassicalFPP.Representations.cokernelProjection_isColimit

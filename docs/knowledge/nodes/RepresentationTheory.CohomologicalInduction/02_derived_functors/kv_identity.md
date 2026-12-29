@@ -15,9 +15,9 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.FixedCompactGroup
-  - SharedGK.FullParabolic
-  - SharedGK.FullLeft
+  - SharedGK.FullParabolic.FixedCompactGroup
+  - SharedGK.FullParabolic.FullParabolic
+  - SharedGK.FullParabolic.FullLeft
   declarations:
   - Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.rightInduction_succ
   - Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.leftInduction_succ
@@ -33,4 +33,4 @@ For the identity compact map the positive degrees of both normalized functors va
 
 ## Lean verification
 
-[`rightInduction_succ`](../../../../../lean/SharedGK/FixedCompactGroup.lean#L59) · [`leftInduction_succ`](../../../../../lean/SharedGK/FixedCompactGroup.lean#L63) · [`inductionIso`](../../../../../lean/SharedGK/FullParabolic.lean#L105) · [`leftInductionIso`](../../../../../lean/SharedGK/FullLeft.lean#L36)
+[`rightInduction_succ`](../../../../../lean/SharedGK/FullParabolic/FixedCompactGroup.lean#L59) · [`leftInduction_succ`](../../../../../lean/SharedGK/FullParabolic/FixedCompactGroup.lean#L63) · [`inductionIso`](../../../../../lean/SharedGK/FullParabolic/FullParabolic.lean#L105) · [`leftInductionIso`](../../../../../lean/SharedGK/FullParabolic/FullLeft.lean#L36)

@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.PairHecke
 import ClassicalFPP.FullHecke
 import Mathlib.LinearAlgebra.Basis.VectorSpace

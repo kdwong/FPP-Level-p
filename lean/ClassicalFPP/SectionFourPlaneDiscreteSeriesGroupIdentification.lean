@@ -1,4 +1,4 @@
-import SharedGK.SmoothRestriction
+import SharedGK.RationalRepresentations.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneDiscreteSeriesReflectedIdentification
 import ClassicalFPP.SectionFourPlaneDiscreteSeriesCompactDifferential
 import ClassicalFPP.SectionFourPlaneCircleIntegrationBoth

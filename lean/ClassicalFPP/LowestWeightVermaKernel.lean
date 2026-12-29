@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.LowestWeightVerma
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 

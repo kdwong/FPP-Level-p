@@ -1,7 +1,7 @@
 import AlgebraicFPP
 import ClassicalFPP.ClassicalGroup
 import ClassicalFPP.CompactLieReductive
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.HermitianSignature
 import ClassicalFPP.PairInvariantHermitianDual
 import ClassicalFPP.HermitianHomologySpecialization
@@ -113,7 +113,7 @@ import ClassicalFPP.PairHeckeDualTranspose
 import ClassicalFPP.RestrictedDualFiniteSupport
 import ClassicalFPP.CompactFiniteMultiplicityCuts
 import ClassicalFPP.CompactFiniteMultiplicityCuts
-import SharedGK.FiniteSources
+import SharedGK.Subquotients.FiniteSources
 import ClassicalFPP.ParabolicHermitianNondegenerate
 import ClassicalFPP.ParabolicCompactGrading
 import ClassicalFPP.ParabolicRationalCoefficients

@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootTriangularDecomposition
 
 /-! The zero and positive summands of a root-defined parabolic. -/

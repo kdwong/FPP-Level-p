@@ -57,8 +57,9 @@ def main():
                 if not base.is_dir():
                     parser.error(f"Missing library {base}")
                 for tree in ("ClassicalFPP", "SharedGK", "AlgebraicFPP"):
-                    for f in (path / tree).glob("*.olean"):
-                        arts.setdefault(tree + "." + f.stem, [[str(f.resolve())], []])
+                    for f in (path / tree).rglob("*.olean"):
+                        module = ".".join(f.relative_to(path).with_suffix("").parts)
+                        arts.setdefault(module, [[str(f.resolve())], []])
             setup = audit.with_suffix(".json")
             setup.write_text(json.dumps(dict(name="ClassicalFPP.ConclusionAxioms", isModule=False,
                                               importArts=arts, dynlibs=[], plugins=[], options={})),

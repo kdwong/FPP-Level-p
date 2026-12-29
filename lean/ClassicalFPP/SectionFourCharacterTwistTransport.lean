@@ -1,5 +1,5 @@
 import ClassicalFPP.PairTwistIrreducibility
-import SharedGK.Characters
+import SharedGK.CharacterTwists.Characters
 import ClassicalFPP.ExternalBottomLayer
 
 noncomputable section

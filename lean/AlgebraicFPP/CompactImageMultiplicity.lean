@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 
 /-! Compact multiplicities of a comparison image and its quotient. -/
 open CategoryTheory

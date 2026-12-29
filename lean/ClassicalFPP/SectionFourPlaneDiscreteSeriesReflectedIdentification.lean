@@ -1,4 +1,4 @@
-import SharedGK.SmoothRestriction
+import SharedGK.RationalRepresentations.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneDiscreteSeriesAbstractIdentification
 
 /-! The two primitive strings are related by the actual orthogonal-plane

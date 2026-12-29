@@ -1,5 +1,5 @@
 import ClassicalFPP.InjectiveCorestriction
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 
 noncomputable section

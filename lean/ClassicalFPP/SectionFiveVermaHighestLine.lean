@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.VermaPBWWeights
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NegativeRootPBWBasis
 

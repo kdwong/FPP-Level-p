@@ -1,4 +1,4 @@
-import SharedGK.SmoothRestriction
+import SharedGK.RationalRepresentations.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneSignedFibre
 import ClassicalFPP.SectionFourPlaneSignedNormalization
 import ClassicalFPP.SectionFourPlaneOriginalCompactInduction

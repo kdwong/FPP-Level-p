@@ -1,4 +1,4 @@
-import SharedGK.HeckeRecovery
+import SharedGK.HeckeAlgebras.HeckeRecovery
 import ClassicalFPP.AlgebraicCohomology
 
 noncomputable section

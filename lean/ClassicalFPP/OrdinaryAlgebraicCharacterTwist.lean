@@ -1,5 +1,5 @@
 import ClassicalFPP.OrdinaryCompactReciprocity
-import SharedGK.CharacterAdjunction
+import SharedGK.CharacterTwists.CharacterAdjunction
 
 /-! Character twisting of algebraic induction with its specified counit. -/
 

@@ -1,4 +1,4 @@
-import SharedGK.Multiplicities
+import SharedGK.Subquotients.Multiplicities
 import ClassicalFPP.RationalFirstLevel
 
 noncomputable section

@@ -16,7 +16,7 @@ The [assumptions](docs/knowledge/paper/admissions.md) and the [verification of T
 | --- | --- | --- |
 | [Definition 2.1](docs/knowledge/paper/02.md#L12) · Lowest types and the first noncompact level · [p. 3](paper/FPP_Classical.pdf#page=3) | [`firstLevel`](lean/AlgebraicFPP/HCFirstLevel.lean#L58) | Formalized |
 | [Hypothesis 2.2](docs/knowledge/paper/02.md#L25) · Positivity on the first noncompact level · [p. 3](paper/FPP_Classical.pdf#page=3) | [`PositiveOnFirstNoncompactLevel`](lean/AlgebraicFPP/Symplectic/Form.lean#L29) | Formalized |
-| [Theorem 2.3](docs/knowledge/paper/02.md#L35) · Lowest-type correspondence and bottom-layer signatures · [p. 4](paper/FPP_Classical.pdf#page=4) | [`theorem23_left_multiplicities`](lean/AlgebraicFPP.lean#L198) · [`theorem23_multiplicity_signature`](lean/AlgebraicFPP.lean#L214) · [`theorem23_identity_multiplicities`](lean/SharedGK/MultiplicitySpaces.lean#L161) · [`theorem23_algebraic`](lean/AlgebraicFPP.lean#L34) | Proved |
+| [Theorem 2.3](docs/knowledge/paper/02.md#L35) · Lowest-type correspondence and bottom-layer signatures · [p. 4](paper/FPP_Classical.pdf#page=4) | [`theorem23_left_multiplicities`](lean/AlgebraicFPP.lean#L198) · [`theorem23_multiplicity_signature`](lean/AlgebraicFPP.lean#L214) · [`theorem23_identity_multiplicities`](lean/SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean#L161) · [`theorem23_algebraic`](lean/AlgebraicFPP.lean#L34) | Proved |
 | [Theorem 2.4](docs/knowledge/paper/02.md#L67) · Hermiticity and the Cartan twist · [p. 5](paper/FPP_Classical.pdf#page=5) | [`HermitianCriterionStatement`](lean/AlgebraicFPP/HCHermitianCriterion.lean#L33) | Cited input |
 
 ## Section 3

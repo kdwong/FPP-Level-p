@@ -1,6 +1,6 @@
 import ClassicalFPP.PairTensor
 import ClassicalFPP.RationalActionCoinvariants
-import SharedGK.CharacterAdjunction
+import SharedGK.CharacterTwists.CharacterAdjunction
 import ClassicalFPP.SectionFourCoinductionStages
 
 noncomputable section

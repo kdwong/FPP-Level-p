@@ -1,4 +1,4 @@
-import SharedGK.SmoothRestriction
+import SharedGK.RationalRepresentations.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneInducedLieNaturality
 
 /-! Transport of the normalized plane Knapp--Stein relation under an

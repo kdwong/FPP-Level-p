@@ -1,4 +1,4 @@
-import SharedGK.GoodRange
+import SharedGK.LowestTypes.GoodRange
 import AlgebraicFPP.HCRealization
 noncomputable section
 open CategoryTheory CategoryTheory.Limits LieAlgebra Langlands.RealCoveringGroups Langlands.HarishChandra

@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.RationalTensorMaps
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedModule
 

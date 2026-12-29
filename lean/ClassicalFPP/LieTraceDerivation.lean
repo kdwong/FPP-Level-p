@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import Mathlib.Algebra.Lie.TraceForm
 import Mathlib.Data.Complex.Basic
 

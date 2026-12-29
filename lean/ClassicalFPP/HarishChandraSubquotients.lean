@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.PairKernels
 import ClassicalFPP.PairSubquotients
 import ClassicalFPP.CompactMultiplicity

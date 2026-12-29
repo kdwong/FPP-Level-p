@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.RelativePBWInductionEmbedding
 
 /-! Extension of an inducing-coefficient map from the intersection of

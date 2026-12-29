@@ -1,6 +1,6 @@
 import ClassicalFPP.SectionTenIntegral
 import ClassicalFPP.CoordinateConjugation
-import SharedGK.Points
+import SharedGK.RationalRepresentations.Points
 
 /-! The Haar form on the regular functions and the adjoints of translations. -/
 noncomputable section

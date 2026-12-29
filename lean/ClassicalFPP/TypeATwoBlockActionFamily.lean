@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCompactIntertwinerLifting
-import SharedGK.SmoothRestriction
+import SharedGK.RationalRepresentations.SmoothRestriction
 import ClassicalFPP.TypeATwoBlockEvaluation
 import ClassicalFPP.OriginalParameterAffine
 import ClassicalFPP.CompactInductionMaps

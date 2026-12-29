@@ -24,7 +24,16 @@ The [statement catalogue](MAIN_THEOREM_PRESERVATION.md) covers the 44 numbered e
 
 The repository includes a reusable [library of results on Knapp–Vogan cohomological induction](lean/CohomologicalInduction.md). It extends the [ABPTV library of algebraic $`(\mathfrak g,K)`$-modules](https://github.com/kdwong/ABPTV/blob/main/lean/HarishChandra.md). The two projects use the same abelian category and the same Harish–Chandra subcategory. The [general theory](lean/SharedGK.lean) can be built separately with `lake build SharedGK` from `lean/`.
 
-The [proofs](docs/knowledge/nodes/RepresentationTheory.CohomologicalInduction/topics.md) include Lie induction and coinduction, the Bernstein and Zuckerman adjunctions, projective and injective resolutions, and the two normalized derived functors. The [catalogue of formalized properties](lean/CohomologicalInduction/README.md) specifies the hypotheses of the comparison and signature results. The [subject index](lean/SharedGK/README.md) groups the Lean sources by topic.
+The **[directory of results and proofs](lean/CohomologicalInduction.md#results-and-proofs)** links each result to its Lean proof. The [subject index](lean/SharedGK/README.md) lists the 17 proof folders. The [catalogue](lean/CohomologicalInduction/README.md) states the hypotheses of each result.
+
+| Subject | Principal results |
+| --- | --- |
+| [Algebraic modules](lean/CohomologicalInduction/README.md#algebraic-modules) | Rational actions, admissibility, subquotients and recovery from Hecke actions |
+| [Adjunctions and derived functors](lean/CohomologicalInduction/README.md#adjunctions-and-derived-functors) | Lie induction and coinduction, the Bernstein and Zuckerman adjunctions, resolutions, normalization and change of compact group |
+| [Parabolic induction](lean/CohomologicalInduction/README.md#parabolic-induction) | Infinitesimal characters, vanishing, induction in stages, the middle-degree comparison and Hermitian duality |
+| [Lowest types and signatures](lean/CohomologicalInduction/README.md#lowest-types-and-signatures) | The selected constituent, equality of bottom-layer images and both multiplicity inequalities in Theorem 2.3 |
+
+[Mathematical blueprint](docs/knowledge/nodes/RepresentationTheory.CohomologicalInduction/topics.md) · [Proof of equation (1)](lean/CohomologicalInduction/Proofs.md) · [Use in another project](lean/CohomologicalInduction.md#use-in-another-lean-project)
 
 ## Scope of the proofs
 

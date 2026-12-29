@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFiveVermaEvaluation
 import ClassicalFPP.SectionFiveVermaRootRelations
 import ClassicalFPP.SectionFiveLowestRootPowers

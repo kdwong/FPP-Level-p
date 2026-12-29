@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.VermaSingularVectors
 
 /-! Simple-root powers of a highest vector span Borel-stable lines. -/

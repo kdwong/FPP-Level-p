@@ -1,4 +1,4 @@
-import SharedGK.Subquotients
+import SharedGK.Subquotients.Subquotients
 import ClassicalFPP.PrescribedLeviNilradicalSubquotient
 import ClassicalFPP.LeviHighestWeightComparison
 import ClassicalFPP.CompactMultiplicityOneSubquotients
