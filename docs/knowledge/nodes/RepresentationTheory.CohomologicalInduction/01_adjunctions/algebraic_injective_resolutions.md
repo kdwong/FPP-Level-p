@@ -16,7 +16,7 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.Injectives
+  - SharedGK.Resolutions.Injectives
   - ClassicalFPP.RationalInjectives
   - ClassicalFPP.RationalResolution
   declarations:

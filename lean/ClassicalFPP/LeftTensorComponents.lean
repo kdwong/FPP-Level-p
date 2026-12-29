@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.CompactHeckeComodule
 
 /-! Contractions of a tensor by a linear form on its first factor. -/

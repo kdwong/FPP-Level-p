@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import Mathlib.LinearAlgebra.Basis.Basic
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.Data.Complex.Basic

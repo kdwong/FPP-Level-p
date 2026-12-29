@@ -18,11 +18,11 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.FixedCompactGroup
+  - SharedGK.FullParabolic.FixedCompactGroup
   - ClassicalFPP.BernsteinDerived
-  - SharedGK.Derived
-  - SharedGK.CanonicalLeft
-  - SharedGK.FullLeft
+  - SharedGK.DerivedFunctors.Derived
+  - SharedGK.Comparison.CanonicalLeft
+  - SharedGK.FullParabolic.FullLeft
   declarations:
   - Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.leftInduction_succ
   - ClassicalFPP.PairHecke.bernsteinDerived

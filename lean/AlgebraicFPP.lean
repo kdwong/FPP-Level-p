@@ -1,9 +1,9 @@
 import SharedGK
-import SharedGK.FullSignatures
-import SharedGK.Correspondence
-import SharedGK.NormalizedForms
-import SharedGK.CanonicalLeft
-import SharedGK.LeftMultiplicitySignatures
+import SharedGK.FullParabolic.FullSignatures
+import SharedGK.LowestTypes.Correspondence
+import SharedGK.HermitianForms.NormalizedForms
+import SharedGK.Comparison.CanonicalLeft
+import SharedGK.MultiplicitySpaces.LeftMultiplicitySignatures
 import AlgebraicFPP.HCTheorem23
 import AlgebraicFPP.HCSimpleGoodRange
 

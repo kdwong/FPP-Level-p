@@ -1,4 +1,4 @@
-import SharedGK.SmoothRestriction
+import SharedGK.RationalRepresentations.SmoothRestriction
 import ClassicalFPP.NestedLeviTangent
 import ClassicalFPP.MatrixLeviUnits
 import ClassicalFPP.NestedLeviCompactAtlas

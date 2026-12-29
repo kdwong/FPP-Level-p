@@ -1,5 +1,5 @@
 import ClassicalFPP.PairKernels
-import SharedGK.Injectives
+import SharedGK.Resolutions.Injectives
 
 noncomputable section
 open CategoryTheory Langlands.HarishChandra

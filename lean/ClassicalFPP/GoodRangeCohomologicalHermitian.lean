@@ -1,5 +1,5 @@
 import ClassicalFPP.ConjugateMultiplicityPreservation
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.BernsteinZuckermanAmbientComparison
 import ClassicalFPP.CompactFiniteMultiplicityCuts
 import ClassicalFPP.NormalizedCohomologicalHermitianDual

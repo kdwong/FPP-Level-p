@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.Algebra.Lie.Sl2
 import Mathlib.Data.Complex.Basic

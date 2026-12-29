@@ -16,11 +16,11 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.Opposed
-  - SharedGK.Compact
-  - SharedGK.CompactRestriction
-  - SharedGK.Derived
-  - SharedGK.RightDerived
+  - SharedGK.Normalization.Opposed
+  - SharedGK.CompactFunctors.Compact
+  - SharedGK.CompactFunctors.CompactRestriction
+  - SharedGK.DerivedFunctors.Derived
+  - SharedGK.DerivedFunctors.RightDerived
   declarations:
   - Langlands.RealCoveringGroups.HarishChandraPair.Opposed.normalizedInduction
   - Langlands.RealCoveringGroups.HarishChandraPair.Stable.Projection.normalizedCoinduction
@@ -36,4 +36,4 @@ Fix a compatible compact homomorphism and a stable Levi projection. Twist the in
 
 ## Lean verification
 
-[`normalizedInduction`](../../../../../lean/SharedGK/Opposed.lean#L69) · [`normalizedCoinduction`](../../../../../lean/SharedGK/Opposed.lean#L48) · [`leftBernstein`](../../../../../lean/SharedGK/Compact.lean#L107) · [`rightZuckerman`](../../../../../lean/SharedGK/CompactRestriction.lean#L79) · [`leftCohomologicalInduction`](../../../../../lean/SharedGK/Derived.lean#L24) · [`rightCohomologicalInduction`](../../../../../lean/SharedGK/RightDerived.lean#L23)
+[`normalizedInduction`](../../../../../lean/SharedGK/Normalization/Opposed.lean#L69) · [`normalizedCoinduction`](../../../../../lean/SharedGK/Normalization/Opposed.lean#L48) · [`leftBernstein`](../../../../../lean/SharedGK/CompactFunctors/Compact.lean#L107) · [`rightZuckerman`](../../../../../lean/SharedGK/CompactFunctors/CompactRestriction.lean#L79) · [`leftCohomologicalInduction`](../../../../../lean/SharedGK/DerivedFunctors/Derived.lean#L24) · [`rightCohomologicalInduction`](../../../../../lean/SharedGK/DerivedFunctors/RightDerived.lean#L23)

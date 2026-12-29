@@ -1,4 +1,4 @@
-import SharedGK.CharacterAdjunction
+import SharedGK.CharacterTwists.CharacterAdjunction
 
 noncomputable section
 

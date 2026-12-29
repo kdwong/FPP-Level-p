@@ -1,4 +1,4 @@
-import SharedGK.HeckeRightAction
+import SharedGK.HeckeAlgebras.HeckeRightAction
 import ClassicalFPP.PairHeckeAction
 import ClassicalFPP.PairHeckeLocalUnits
 import ClassicalFPP.BalancedTensor

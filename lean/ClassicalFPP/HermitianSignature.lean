@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 import Mathlib.Algebra.DirectSum.Decomposition
 import Mathlib.Data.Complex.BigOperators

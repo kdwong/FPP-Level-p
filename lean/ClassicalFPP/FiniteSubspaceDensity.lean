@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import Mathlib.RingTheory.SimpleModule.Basic
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Data.Complex.Basic

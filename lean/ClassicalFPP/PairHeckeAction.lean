@@ -1,4 +1,4 @@
-import SharedGK.HeckeAction
+import SharedGK.HeckeAlgebras.HeckeAction
 import ClassicalFPP.AlgebraicCohomology
 
 /-! Formulae for the convolution operators in arbitrary coefficient presentations. -/

@@ -1,4 +1,4 @@
-import SharedGK.SmoothRestriction
+import SharedGK.RationalRepresentations.SmoothRestriction
 import ClassicalFPP.TypeATwoBlockCompactAtlas
 import ClassicalFPP.TypeATwoBlockOppositeHaar
 import ClassicalFPP.OriginalParameterAffine

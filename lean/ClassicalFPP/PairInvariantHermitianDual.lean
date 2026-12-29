@@ -1,4 +1,4 @@
-import SharedGK.SubquotientCriterion
+import SharedGK.Subquotients.SubquotientCriterion
 import ClassicalFPP.GoodRangeUnitaryReflection
 import ClassicalFPP.PairHermitianTranspose
 import ClassicalFPP.RationalHermitianForm

@@ -24,7 +24,7 @@
     214
   ],
   "ClassicalFPP.theorem23_identity_multiplicities": [
-    "lean/SharedGK/MultiplicitySpaces.lean",
+    "lean/SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean",
     157
   ],
   "ClassicalFPP.theorem23_algebraic": [

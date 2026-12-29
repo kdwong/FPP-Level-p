@@ -1,6 +1,6 @@
 import ClassicalFPP.RationalInducedPair
 import ClassicalFPP.EnvelopingActionCoaction
-import SharedGK.Multiplicities
+import SharedGK.Subquotients.Multiplicities
 import ClassicalFPP.PairKernels
 import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 

@@ -15,10 +15,10 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.HomMultiplicity
-  - SharedGK.MultiplicityDimension
-  - SharedGK.MultiplicitySpaces
-  - SharedGK.LeftMultiplicitySignatures
+  - SharedGK.MultiplicitySpaces.HomMultiplicity
+  - SharedGK.MultiplicitySpaces.MultiplicityDimension
+  - SharedGK.MultiplicitySpaces.MultiplicitySpaces
+  - SharedGK.MultiplicitySpaces.LeftMultiplicitySignatures
   declarations:
   - ClassicalFPP.ABPTV.exists_multiplicityForm
   - ClassicalFPP.ABPTV.compact_signature_dimension
@@ -35,4 +35,4 @@ For a finite-dimensional irreducible compact type $U$, a positive invariant form
 
 ## Lean verification
 
-[`exists_multiplicityForm`](../../../../../lean/SharedGK/HomMultiplicity.lean#L31) · [`compact_signature_dimension`](../../../../../lean/SharedGK/MultiplicityDimension.lean#L24) · [`exists_copy_equiv`](../../../../../lean/SharedGK/MultiplicitySpaces.lean#L52) · [`compactCopiesIso_inertia`](../../../../../lean/SharedGK/MultiplicitySpaces.lean#L104) · [`selectedLeftWithMultiplicities`](../../../../../lean/SharedGK/LeftMultiplicitySignatures.lean#L156)
+[`exists_multiplicityForm`](../../../../../lean/SharedGK/MultiplicitySpaces/HomMultiplicity.lean#L31) · [`compact_signature_dimension`](../../../../../lean/SharedGK/MultiplicitySpaces/MultiplicityDimension.lean#L24) · [`exists_copy_equiv`](../../../../../lean/SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean#L52) · [`compactCopiesIso_inertia`](../../../../../lean/SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean#L104) · [`selectedLeftWithMultiplicities`](../../../../../lean/SharedGK/MultiplicitySpaces/LeftMultiplicitySignatures.lean#L156)

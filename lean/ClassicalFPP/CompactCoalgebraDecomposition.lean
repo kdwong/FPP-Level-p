@@ -1,5 +1,5 @@
 import ClassicalFPP.RationalSemisimple
-import SharedGK.MatrixCoefficientMap
+import SharedGK.RationalRepresentations.MatrixCoefficientMap
 import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Subcoalgebra
 import TauCeti.Algebra.Coalgebra.Comodule.Regular
 import Mathlib.Algebra.Module.Submodule.RestrictScalars

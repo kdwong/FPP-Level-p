@@ -23,15 +23,15 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.DirectBottomLayer
-  - SharedGK.DerivedEvaluation
-  - SharedGK.BottomLayerEvaluation
-  - SharedGK.IntrinsicBottomLayer
-  - SharedGK.BottomLayerMap
-  - SharedGK.ReadSelection
-  - SharedGK.Inertia
-  - SharedGK.SignatureIndices
-  - SharedGK.NormalizedForms
+  - SharedGK.BottomLayer.DirectBottomLayer
+  - SharedGK.Comparison.DerivedEvaluation
+  - SharedGK.BottomLayer.BottomLayerEvaluation
+  - SharedGK.BottomLayer.IntrinsicBottomLayer
+  - SharedGK.BottomLayer.BottomLayerMap
+  - SharedGK.LowestTypes.ReadSelection
+  - SharedGK.HermitianForms.Inertia
+  - SharedGK.HermitianForms.SignatureIndices
+  - SharedGK.HermitianForms.NormalizedForms
   declarations:
   - ClassicalFPP.ABPTV.bottomLayerOnGK
   - ClassicalFPP.ABPTV.compactEvaluation_derived_square

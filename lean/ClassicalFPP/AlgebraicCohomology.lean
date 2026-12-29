@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import Mathlib.Algebra.Category.ModuleCat.Basic
 
 /-! Algebraic joint modules need neither admissibility nor finite generation.

@@ -30,6 +30,7 @@ def documents():
     yield from (ROOT / "lean").glob("*.md")
     for folder in ("SharedGK", "CohomologicalInduction", "verification"):
         yield from (ROOT / "lean" / folder).glob("*.md")
+    yield from (ROOT / "lean/SharedGK").glob("*/*.md")
 
 
 class Paper(unittest.TestCase):
@@ -117,9 +118,58 @@ class Paper(unittest.TestCase):
                 self.assertTrue((library / d["dir"] / d["configFile"]).is_file())
                 d["dir"] = d["dir"].removeprefix("../")
         self.assertEqual(project["packages"], package["packages"])
-        index = ROOT / "lean/SharedGK/README.md"
-        for file in index.parent.glob("*.lean"):
-            self.assertIn(f"({file.name})", read(index))
+
+    def test_proof_directory(self):
+        lean = ROOT / "lean"
+        library = lean / "SharedGK"
+        guide = read(lean / "CohomologicalInduction.md")
+        index = read(library / "README.md")
+        sources = set(library.rglob("*.lean"))
+        self.assertTrue(sources)
+        self.assertEqual(sources, set(library.glob("*/*.lean")))
+        listed = set()
+        public_count = 0
+        statement = re.compile(r"^\s*(?:@\[[^\]]+\]\s*)?(?:(?:public|protected)\s+)?(?:theorem|lemma)\s+")
+        for folder in {s.parent for s in sources}:
+            self.assertIn(f"({folder.name}/)", index)
+            self.assertIn(f"(SharedGK/{folder.name}/)", guide)
+            directory = read(folder / "README.md").split("## Lean sources\n", 1)[1]
+            files = re.findall(r"(?m)^\| \[[^\]]+\]\((\w+\.lean)\) \|", directory)
+            self.assertCountEqual(files, [f.name for f in folder.glob("*.lean")])
+            listed.update("SharedGK." + folder.name + "." + Path(f).stem for f in files)
+            results = directory.split("## Lemmas and theorems\n", 1)[1]
+            linked = re.findall(r"\((\w+\.lean)#L(\d+)\)", results)
+            expected = [(f.name, str(n)) for f in folder.glob("*.lean")
+                        for n, line in enumerate(read(f).splitlines(), 1) if statement.match(line)]
+            self.assertCountEqual(linked, expected, folder.name)
+            self.assertIn(f"[{len(linked)}]({folder.name}/README.md#lemmas-and-theorems)", index)
+            public_count += len(linked)
+        self.assertIn(f"{public_count} public lemmas and theorems", index)
+        plan = read(lean / "verification/ReplayModules.tsv").splitlines()
+        recorded = {line.split("\t")[1] for line in plan if line.startswith("GK\t")}
+        self.assertEqual(listed | {"SharedGK"}, recorded)
+
+    def test_library_references(self):
+        lean = ROOT / "lean"
+        replay = record(lean / "verification/Theorem23.json")
+        locations = set()
+        docs = [lean / "CohomologicalInduction.md", *(lean / "CohomologicalInduction").glob("*.md"),
+                *(lean / "SharedGK").rglob("README.md")]
+        for file in docs:
+            for link in re.finditer(r"\[([^\]]+)\]\(([^)\s]*?)#([^)\s]+)\)", read(file)):
+                text, path, anchor = link.groups()
+                dest = (file.parent / path).resolve() if path else file
+                if dest in docs:
+                    headings = re.findall(r"(?m)^#+ (.*)$", read(dest))
+                    slugs = [re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings]
+                    self.assertIn(anchor, slugs, link.group())
+                if dest.suffix == ".lean" and re.fullmatch(r"L\d+", anchor):
+                    locations.add(f"{dest.relative_to(lean).as_posix()}#{anchor}")
+                    if text.startswith("`"):
+                        name = text.strip("`").rsplit(".", 1)[-1]
+                        self.assertIn(name, read(dest).splitlines()[int(anchor[1:]) - 1], link.group())
+        self.assertEqual(locations, set(replay["induction_directory"]))
+        self.assertTrue(set(replay["induction_directory"].values()) <= set(replay["replay"]["roots"]))
 
     def test_local_links(self):
         failures = []

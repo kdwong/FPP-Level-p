@@ -21,7 +21,7 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.HeckeRightAction
+  - SharedGK.HeckeAlgebras.HeckeRightAction
   - ClassicalFPP.BernsteinTensor
   - ClassicalFPP.BernsteinCompact
   - ClassicalFPP.BernsteinFunctor

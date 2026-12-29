@@ -1,4 +1,4 @@
-import SharedGK.Subquotients
+import SharedGK.Subquotients.Subquotients
 import ClassicalFPP.TranslatedLowestSubquotient
 import AlgebraicFPP.HCForms
 import AlgebraicFPP.HCBottomLayer

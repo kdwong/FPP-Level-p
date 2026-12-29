@@ -1,7 +1,7 @@
 import ClassicalFPP.HomAlongCoaction
 import ClassicalFPP.ComoduleHomCongr
 import ClassicalFPP.RationalComoduleProduct
-import SharedGK.Multiplicities
+import SharedGK.Subquotients.Multiplicities
 
 noncomputable section
 namespace ClassicalFPP.RationalComodule

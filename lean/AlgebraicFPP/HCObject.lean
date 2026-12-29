@@ -1,5 +1,5 @@
-import SharedGK.Basic
-import SharedGK.SubquotientCriterion
+import SharedGK.Modules.Basic
+import SharedGK.Subquotients.SubquotientCriterion
 
 /-! The rational coaction of an arbitrary algebraic Harish-Chandra module,
 including the modules on the factors of a Levi subgroup. -/

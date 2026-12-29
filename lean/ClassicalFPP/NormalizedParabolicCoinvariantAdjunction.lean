@@ -1,6 +1,6 @@
 import ClassicalFPP.ParabolicCoinvariantAdjunction
 import ClassicalFPP.RightCohomologicalFunctor
-import SharedGK.Characters
+import SharedGK.CharacterTwists.Characters
 import ClassicalFPP.CompactBernsteinProjectivity
 import ClassicalFPP.ResolutionExt
 

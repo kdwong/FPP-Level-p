@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.Algebra.Exact.Basic
 

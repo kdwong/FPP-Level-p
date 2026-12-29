@@ -1,5 +1,5 @@
 import ClassicalFPP.GradedFinitenessRestriction
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.LeviNilradicalAdmissibility
 import AlgebraicFPP.HCForms
 

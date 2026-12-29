@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.DegreeZeroCompactCartanComparison
 import ClassicalFPP.DegreeZeroGradingWeights
 import ClassicalFPP.Theorem23SelectedConstituent

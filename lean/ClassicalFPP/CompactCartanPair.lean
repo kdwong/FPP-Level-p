@@ -1,5 +1,5 @@
 import ClassicalFPP.PointTangentConjugation
-import SharedGK.Subpairs
+import SharedGK.Modules.Subpairs
 import ClassicalFPP.RationalCoinduction
 import ClassicalFPP.ParabolicInductionComparison
 import ClassicalFPP.PairHeckeRestriction

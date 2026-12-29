@@ -1,5 +1,5 @@
-import SharedGK.Basic
-import SharedGK.FiniteSources
+import SharedGK.Modules.Basic
+import SharedGK.Subquotients.FiniteSources
 import ClassicalFPP.HomAlongCoaction
 import ClassicalFPP.CompactFiniteHighestWeightCut
 import ClassicalFPP.CompactNilradicalFiniteWeightSupport

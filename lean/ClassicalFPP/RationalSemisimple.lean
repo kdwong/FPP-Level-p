@@ -1,7 +1,7 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import Mathlib.RingTheory.SimpleModule.Isotypic
 import ClassicalFPP.PointRepresentation
-import SharedGK.Multiplicities
+import SharedGK.Subquotients.Multiplicities
 import Mathlib.RepresentationTheory.Semisimple
 import Mathlib.Algebra.DirectSum.Module
 

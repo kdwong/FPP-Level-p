@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.HomAlongCoaction
 import ClassicalFPP.TensorHighestWeightBasisExtraction
 import ClassicalFPP.DegreeZeroGradingWeights

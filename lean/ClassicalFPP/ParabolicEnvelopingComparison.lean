@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedModule
 import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 

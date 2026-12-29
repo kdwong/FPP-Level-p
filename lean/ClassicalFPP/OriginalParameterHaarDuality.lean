@@ -1,4 +1,4 @@
-import SharedGK.SmoothRestriction
+import SharedGK.RationalRepresentations.SmoothRestriction
 import ClassicalFPP.OriginalParameterCompactAction
 import ClassicalFPP.NormalizedMixedInducing
 import ClassicalFPP.RetainedParabolicCompactPreservesUnitarity

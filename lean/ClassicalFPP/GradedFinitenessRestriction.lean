@@ -1,5 +1,5 @@
 import ClassicalFPP.CompactGradedTensorFiniteness
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.LeviNilradicalAdmissibility
 import ClassicalFPP.RestrictionSquareEquality
 

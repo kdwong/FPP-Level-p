@@ -1,4 +1,4 @@
-import SharedGK.SmoothRestriction
+import SharedGK.RationalRepresentations.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneInverseTransposeEquiv
 
 /-! The reflected plane-and-line exchange for the fixed inducing datum,

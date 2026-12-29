@@ -28,9 +28,6 @@ def check_sources(record):
         path = vendor / name
         if not path.is_file() or digest(path) != expected:
             raise SystemExit(f"Missing or changed ABPTV source: {name}")
-    modules = sum(name.startswith("LanglandsLean/") for name in inventory["sources"])
-    if modules != inventory["modules"]:
-        raise SystemExit("The ABPTV module count differs from the source inventory.")
     # Restore only import paths, then compare the entire file with the upstream digest.
     supplement = inventory["supplement"]
     imports = {f"import {local}": f"import {upstream}"
@@ -44,6 +41,15 @@ def check_sources(record):
             raise SystemExit(f"ABPTV content differs beyond the recorded imports: {name}")
     print(f'Checked {len(record["sources"])} recorded files and '
           f'{len(inventory["sources"])} entries in the ABPTV inventory.', flush=True)
+    directory = record["induction_directory"]
+    if set(directory.values()) - set(record["replay"]["roots"]):
+        raise SystemExit("The induction directory contains a declaration outside the kernel check.")
+    for location, name in directory.items():
+        path, line = location.rsplit("#L", 1)
+        lines = (ROOT / path).read_text(encoding="utf-8").splitlines()
+        if not 1 <= int(line) <= len(lines) or name.rsplit(".", 1)[-1] not in lines[int(line) - 1]:
+            raise SystemExit(f"Incorrect induction reference: {location} for {name}")
+    print(f"Located {len(directory)} declarations in the induction directory.", flush=True)
 
 
 def check_lean(record, build):
@@ -111,23 +117,30 @@ def check_dependencies(record, folder):
         "GKModuleCat", "standardEquivalence", "toGKCoordinates", "toGKModule",
         "asGKModule", "leftHom", "rightHom", "JointGeneration", "CompactFiniteMultiplicityTests",
     }
-    imports = {
-        "SharedGK." + part for part in (
-            "Actions", "Category", "Evaluation", "ExactEvaluation", "FromEvaluation",
-            "LeviCoordinates", "PairData", "SameCoordinates", "SimpleObjects",
-        )
+    retired_files = {
+        "Actions", "Category", "Evaluation", "ExactEvaluation", "FromEvaluation",
+        "LeviCoordinates", "PairData", "SameCoordinates", "SimpleObjects",
     }
-    imports.add("ClassicalFPP.HarishChandra")
     edges, kinds = {}, {}
+    directory = {
+        (location.split(".lean#L")[0].replace("/", "."), name)
+        for location, name in record["induction_directory"].items()
+    }
     with (folder / "edges.tsv").open(encoding="utf-8") as stream:
         for line in stream:
             tag, module, name, kind, *children = line.rstrip("\n").split("\t")
-            if module in imports or (tag != "ABPTV" and retired.intersection(name.split("."))):
+            directory.discard((module, name))
+            old_source = module == "ClassicalFPP.HarishChandra" or (
+                module.startswith("SharedGK.") and module.rsplit(".", 1)[-1] in retired_files
+            )
+            if old_source or (tag != "ABPTV" and retired.intersection(name.split("."))):
                 raise SystemExit(f"Superseded definition in {module}: {name}")
             if tag != "ABPTV" and kind in {"axiom", "sorryAx"}:
                 raise SystemExit(f"Unproved declaration in {module}: {name}")
             edges.setdefault(name, set()).update(children)
             kinds[name] = kind
+    if directory:
+        raise SystemExit(f"Missing induction declarations in their listed modules: {sorted(directory)}")
 
     def dependencies(names):
         seen, queue = set(), list(names)

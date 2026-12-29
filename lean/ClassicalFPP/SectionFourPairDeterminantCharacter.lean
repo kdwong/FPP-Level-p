@@ -1,5 +1,5 @@
 import ClassicalFPP.SectionFourCharacterTwistForms
-import SharedGK.Determinant
+import SharedGK.CharacterTwists.Determinant
 import ClassicalFPP.HermitianDeterminant
 
 noncomputable section

@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import Mathlib.Algebra.DirectSum.Decomposition
 import Mathlib.Data.Complex.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Basic

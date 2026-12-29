@@ -1,6 +1,6 @@
 import AlgebraicFPP.InductionPresentation
 import AlgebraicFPP.HCObject
-import SharedGK.GoodRange
+import SharedGK.LowestTypes.GoodRange
 
 /-! The weakly good hypothesis in Theorem 1.1, including the walls. -/
 

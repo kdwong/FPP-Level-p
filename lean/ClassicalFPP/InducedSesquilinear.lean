@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.RetainedLieResults
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedModule
 import TauCeti.Algebra.Lie.UniversalEnveloping.Basic

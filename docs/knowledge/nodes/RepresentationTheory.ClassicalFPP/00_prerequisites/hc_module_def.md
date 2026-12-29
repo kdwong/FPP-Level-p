@@ -15,8 +15,8 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.Representations
-  - SharedGK.Basic
+  - SharedGK.Modules.Representations
+  - SharedGK.Modules.Basic
   - AlgebraicFPP.HCObject
   - AlgebraicFPP.HCForms
   declarations:

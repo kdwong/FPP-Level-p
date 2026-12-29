@@ -1,6 +1,6 @@
-import SharedGK.Hermitian
+import SharedGK.HermitianForms.Hermitian
 import ClassicalFPP.SeparatingPointRestriction
-import SharedGK.Multiplicities
+import SharedGK.Subquotients.Multiplicities
 import AlgebraicFPP.HCObject
 
 /-! The rational coaction of an arbitrary algebraic Harish-Chandra module,

@@ -1,4 +1,4 @@
-import SharedGK.CharacterRestriction
+import SharedGK.CharacterTwists.CharacterRestriction
 import ClassicalFPP.SectionFourCentralDualPair
 import ClassicalFPP.OrdinaryOppositeTransport
 import ClassicalFPP.SectionFourZeroPrincipalData

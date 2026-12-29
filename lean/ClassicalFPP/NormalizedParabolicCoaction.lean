@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.ParabolicRationalNormalization
 
 /-! Compact coactions for normalized parabolic induction in stages. -/

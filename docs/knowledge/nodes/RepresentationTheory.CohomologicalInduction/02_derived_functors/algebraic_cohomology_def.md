@@ -15,10 +15,10 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.Basic
+  - SharedGK.Modules.Basic
   - ClassicalFPP.AlgebraicCohomology
-  - SharedGK.Injectives
-  - SharedGK.RightDerived
+  - SharedGK.Resolutions.Injectives
+  - SharedGK.DerivedFunctors.RightDerived
   declarations:
   - ClassicalFPP.Representations
   - ClassicalFPP.Representations.InjectiveResolution

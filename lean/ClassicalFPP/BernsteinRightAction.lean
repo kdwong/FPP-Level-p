@@ -1,7 +1,7 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.HeckeTensorOrder
 import ClassicalFPP.PairHeckeMultipliers
-import SharedGK.PairRestrictionData
+import SharedGK.HeckeAlgebras.PairRestrictionData
 import Mathlib.Algebra.Algebra.Opposite
 import Mathlib.Algebra.Module.Equiv.Opposite
 

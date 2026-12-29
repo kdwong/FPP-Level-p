@@ -1,6 +1,6 @@
-import SharedGK.Basic
-import SharedGK.Restriction
-import SharedGK.Characters
+import SharedGK.Modules.Basic
+import SharedGK.Modules.Restriction
+import SharedGK.CharacterTwists.Characters
 import ClassicalFPP.LieRestrictionTensor
 
 /-! Character twists commute with restriction of the Lie action. -/

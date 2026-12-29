@@ -15,8 +15,8 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.CompactBaseChange
-  - SharedGK.AmbientMiddle
+  - SharedGK.DerivedFunctors.CompactBaseChange
+  - SharedGK.Comparison.AmbientMiddle
   declarations:
   - Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.changeInduction
   - Langlands.RealCoveringGroups.HarishChandraPair.CompactMap.changeZuckerman
@@ -30,4 +30,4 @@ The change of groups induces a natural comparison on the right derived functors.
 
 ## Lean verification
 
-[`changeInduction`](../../../../../lean/SharedGK/CompactBaseChange.lean#L66) · [`changeZuckerman`](../../../../../lean/SharedGK/CompactBaseChange.lean#L74) · [`changeRightZuckerman`](../../../../../lean/SharedGK/CompactBaseChange.lean#L80) · [`hasAmbientComparison`](../../../../../lean/SharedGK/AmbientMiddle.lean#L33)
+[`changeInduction`](../../../../../lean/SharedGK/DerivedFunctors/CompactBaseChange.lean#L66) · [`changeZuckerman`](../../../../../lean/SharedGK/DerivedFunctors/CompactBaseChange.lean#L74) · [`changeRightZuckerman`](../../../../../lean/SharedGK/DerivedFunctors/CompactBaseChange.lean#L80) · [`hasAmbientComparison`](../../../../../lean/SharedGK/Comparison/AmbientMiddle.lean#L33)

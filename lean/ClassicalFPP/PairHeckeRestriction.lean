@@ -1,4 +1,4 @@
-import SharedGK.PairRestrictionData
+import SharedGK.HeckeAlgebras.PairRestrictionData
 import ClassicalFPP.ParabolicEnvelopingAction
 
 noncomputable section

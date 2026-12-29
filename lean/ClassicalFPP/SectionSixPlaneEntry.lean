@@ -1,4 +1,4 @@
-import SharedGK.SmoothRestriction
+import SharedGK.RationalRepresentations.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneCanonicalTransition
 
 /-! The normalized plane-and-line factor of the orthogonal long intertwiner. -/

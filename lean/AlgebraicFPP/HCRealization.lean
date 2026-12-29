@@ -1,4 +1,4 @@
-import SharedGK.Reductivity
+import SharedGK.RationalRepresentations.Reductivity
 import AlgebraicFPP.HCForms
 import AlgebraicFPP.HarishChandraStages
 

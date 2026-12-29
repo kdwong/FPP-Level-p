@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixDeterminantDifferential
 import LieGroups.LinearLieAlgebra
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv

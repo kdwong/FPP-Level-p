@@ -1,4 +1,4 @@
-import SharedGK.SubquotientCriterion
+import SharedGK.Subquotients.SubquotientCriterion
 import ClassicalFPP.SectionThreeClassicalRange
 import ClassicalFPP.ZuckermanDerived
 import ClassicalFPP.PairSubquotients

@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionAlgebra
 import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
 

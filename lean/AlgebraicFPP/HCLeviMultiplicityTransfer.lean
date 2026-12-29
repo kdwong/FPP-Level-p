@@ -1,4 +1,4 @@
-import SharedGK.MultiplicityLifts
+import SharedGK.MultiplicitySpaces.MultiplicityLifts
 import ClassicalFPP.CompactQuotientLeviType
 import ClassicalFPP.DeterminantIsotypicUntwist
 import ClassicalFPP.CompactBottomLayerTensorNondegenerate

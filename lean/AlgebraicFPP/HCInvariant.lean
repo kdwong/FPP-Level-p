@@ -1,5 +1,5 @@
 import AlgebraicFPP.HCForms
-import SharedGK.Hermitian
+import SharedGK.HermitianForms.Hermitian
 
 /-! Invariance at the real compact points of an algebraic Harish–Chandra object. -/
 

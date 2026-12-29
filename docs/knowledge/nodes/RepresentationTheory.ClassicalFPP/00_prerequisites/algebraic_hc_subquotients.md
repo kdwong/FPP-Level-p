@@ -17,7 +17,7 @@ lean:
   repository: fpp
   modules:
   - ClassicalFPP.HarishChandraSubquotients
-  - SharedGK.Subquotients
+  - SharedGK.Subquotients.Subquotients
   - ClassicalFPP.CompactMultiplicityOneQuotients
   - ClassicalFPP.CompactMultiplicityOneSubquotients
   declarations:

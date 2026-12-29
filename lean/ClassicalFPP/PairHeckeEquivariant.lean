@@ -1,4 +1,4 @@
-import SharedGK.HeckeEquations
+import SharedGK.HeckeAlgebras.HeckeEquations
 import ClassicalFPP.PairHeckeModule
 import ClassicalFPP.PairHeckeAction
 

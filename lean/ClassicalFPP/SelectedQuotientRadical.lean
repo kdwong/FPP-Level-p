@@ -1,4 +1,4 @@
-import SharedGK.SubquotientCriterion
+import SharedGK.Subquotients.SubquotientCriterion
 import ClassicalFPP.PairHermitianFormDescent
 import ClassicalFPP.PairKernels
 import ClassicalFPP.HarishChandraSubquotients

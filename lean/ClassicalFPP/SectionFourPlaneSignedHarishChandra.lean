@@ -1,4 +1,4 @@
-import SharedGK.RealPoints
+import SharedGK.RationalRepresentations.RealPoints
 import ClassicalFPP.SectionFourPlaneSignedProperties
 import ClassicalFPP.SectionFourPlaneOriginalCompactInduction
 

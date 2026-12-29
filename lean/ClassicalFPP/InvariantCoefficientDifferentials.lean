@@ -1,4 +1,4 @@
-import SharedGK.MatrixCoefficientMap
+import SharedGK.RationalRepresentations.MatrixCoefficientMap
 import ClassicalFPP.RationalLieAction
 import ClassicalFPP.RationalTangent
 import ClassicalFPP.CompactCartanPair

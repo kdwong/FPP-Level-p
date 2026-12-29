@@ -1,4 +1,4 @@
-import SharedGK.Subpairs
+import SharedGK.Modules.Subpairs
 import ClassicalFPP.AlgebraicCohomology
 import ClassicalFPP.InfinitesimalCharacter
 import ClassicalFPP.WeaklyGoodRange

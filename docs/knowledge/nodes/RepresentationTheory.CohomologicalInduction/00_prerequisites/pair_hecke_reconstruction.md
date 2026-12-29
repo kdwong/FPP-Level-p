@@ -18,7 +18,7 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.HeckeRecovery
+  - SharedGK.HeckeAlgebras.HeckeRecovery
   - ClassicalFPP.PairHeckeModule
   - ClassicalFPP.PairHeckeLieRestriction
   - ClassicalFPP.PairHeckeEquivariant

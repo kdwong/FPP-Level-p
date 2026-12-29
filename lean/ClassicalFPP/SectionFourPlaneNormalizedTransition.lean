@@ -1,4 +1,4 @@
-import SharedGK.SmoothRestriction
+import SharedGK.RationalRepresentations.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneOriginalActions
 
 /-! The real-plane transition for normalized induction on the actual compact space. -/

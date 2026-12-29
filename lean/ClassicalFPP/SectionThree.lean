@@ -12,7 +12,7 @@ import ClassicalFPP.SectionThreeTypeARange
 import ClassicalFPP.SectionThreeTerminalCoordinates
 import ClassicalFPP.SectionThreeTerminalRange
 import ClassicalFPP.SectionThreeRealization
-import SharedGK.GoodRange
+import SharedGK.LowestTypes.GoodRange
 import ClassicalFPP.SectionThreeGoodRangeRealization
 import ClassicalFPP.SectionThreeTerminalTransfer
 import ClassicalFPP.SectionThreeCompactPicture

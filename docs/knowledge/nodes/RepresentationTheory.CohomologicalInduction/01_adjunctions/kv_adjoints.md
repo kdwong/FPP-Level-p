@@ -15,10 +15,10 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.Lie
-  - SharedGK.Stable
-  - SharedGK.CompactRestriction
-  - SharedGK.BernsteinAdjunction
+  - SharedGK.LieInduction.Lie
+  - SharedGK.LieInduction.Stable
+  - SharedGK.CompactFunctors.CompactRestriction
+  - SharedGK.CompactFunctors.BernsteinAdjunction
   declarations:
   - Langlands.RealCoveringGroups.HarishChandraPair.Stable.inductionAdjunction
   - Langlands.RealCoveringGroups.HarishChandraPair.Stable.coinductionAdjunction
@@ -34,4 +34,4 @@ For a stable Lie subalgebra the left adjoint to restriction is induction by the 
 
 ## Lean verification
 
-[`inductionAdjunction`](../../../../../lean/SharedGK/Lie.lean#L205) · [`coinductionAdjunction`](../../../../../lean/SharedGK/Stable.lean#L90) · [`zuckermanAdjunction`](../../../../../lean/SharedGK/CompactRestriction.lean#L73) · [`bernsteinAdjunction`](../../../../../lean/SharedGK/BernsteinAdjunction.lean#L102)
+[`inductionAdjunction`](../../../../../lean/SharedGK/LieInduction/Lie.lean#L205) · [`coinductionAdjunction`](../../../../../lean/SharedGK/LieInduction/Stable.lean#L90) · [`zuckermanAdjunction`](../../../../../lean/SharedGK/CompactFunctors/CompactRestriction.lean#L73) · [`bernsteinAdjunction`](../../../../../lean/SharedGK/CompactFunctors/BernsteinAdjunction.lean#L102)

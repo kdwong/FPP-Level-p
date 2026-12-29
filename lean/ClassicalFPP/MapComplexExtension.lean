@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import Mathlib.Algebra.Homology.Additive
 import Mathlib.Algebra.Homology.Embedding.Extend
 

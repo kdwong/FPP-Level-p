@@ -15,9 +15,9 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.LeftBottomLayer
-  - SharedGK.PrescribedPullback
-  - SharedGK.LeftCorrespondence
+  - SharedGK.BottomLayer.LeftBottomLayer
+  - SharedGK.BottomLayer.PrescribedPullback
+  - SharedGK.BottomLayer.LeftCorrespondence
   declarations:
   - ClassicalFPP.ABPTV.leftBottomLayerMap
   - ClassicalFPP.ABPTV.leftImageInQuotient_eq
@@ -34,4 +34,4 @@ Write $b$ for the compact map and $i:W\hookrightarrow \mathcal L_{\mathfrak q,S}
 
 ## Lean verification
 
-[`leftBottomLayerMap`](../../../../../lean/SharedGK/LeftBottomLayer.lean#L85) · [`leftImageInQuotient_eq`](../../../../../lean/SharedGK/LeftBottomLayer.lean#L133) · [`prescribed_pullback`](../../../../../lean/SharedGK/PrescribedPullback.lean#L30) · [`comparesBottomLayers`](../../../../../lean/SharedGK/LeftCorrespondence.lean#L36) · [`exists_left_image`](../../../../../lean/SharedGK/LeftCorrespondence.lean#L45)
+[`leftBottomLayerMap`](../../../../../lean/SharedGK/BottomLayer/LeftBottomLayer.lean#L85) · [`leftImageInQuotient_eq`](../../../../../lean/SharedGK/BottomLayer/LeftBottomLayer.lean#L133) · [`prescribed_pullback`](../../../../../lean/SharedGK/BottomLayer/PrescribedPullback.lean#L30) · [`comparesBottomLayers`](../../../../../lean/SharedGK/BottomLayer/LeftCorrespondence.lean#L36) · [`exists_left_image`](../../../../../lean/SharedGK/BottomLayer/LeftCorrespondence.lean#L45)

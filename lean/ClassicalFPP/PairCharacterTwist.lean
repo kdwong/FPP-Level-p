@@ -1,4 +1,4 @@
-import SharedGK.TwistEquations
+import SharedGK.CharacterTwists.TwistEquations
 import ClassicalFPP.AlgebraicCohomology
 
 noncomputable section

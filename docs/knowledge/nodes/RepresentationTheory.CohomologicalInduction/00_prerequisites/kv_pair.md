@@ -14,7 +14,7 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.Representations
+  - SharedGK.Modules.Representations
   declarations:
   - Langlands.HarishChandra.GK.isHC_iff
 ---
@@ -25,4 +25,4 @@ Let $H=(\mathfrak g,K)$ be an algebraic Harish–Chandra pair. A module has a ra
 
 ## Lean verification
 
-[`isHC_iff`](../../../../../lean/SharedGK/Representations.lean#L34)
+[`isHC_iff`](../../../../../lean/SharedGK/Modules/Representations.lean#L34)

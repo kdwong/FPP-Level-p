@@ -1,4 +1,4 @@
-import SharedGK.SmoothRestriction
+import SharedGK.RationalRepresentations.SmoothRestriction
 import ClassicalFPP.Sl2PrimitiveSpectrum
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraModules
 import ClassicalFPP.RetainedSmoothLocallyFiniteDifferential

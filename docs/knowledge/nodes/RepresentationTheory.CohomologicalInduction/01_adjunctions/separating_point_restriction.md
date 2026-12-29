@@ -16,7 +16,7 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.SeparatingPoints
+  - SharedGK.RationalRepresentations.SeparatingPoints
   - ClassicalFPP.SeparatingPointRestriction
   declarations:
   - ClassicalFPP.RationalComodule.SeparatingPointFamily

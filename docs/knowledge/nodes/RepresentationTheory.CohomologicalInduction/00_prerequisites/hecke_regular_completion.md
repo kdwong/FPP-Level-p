@@ -31,8 +31,8 @@ lean:
   - ClassicalFPP.RestrictedDualFiniteSupport
   - ClassicalFPP.CompactRegularDensity
   - ClassicalFPP.CompactFiniteMultiplicityCuts
-  - SharedGK.FiniteSources
-  - SharedGK.Basic
+  - SharedGK.Subquotients.FiniteSources
+  - SharedGK.Modules.Basic
   declarations:
   - ClassicalFPP.BalancedTensor.regularLocalCompletionEquiv
   - ClassicalFPP.BalancedTensor.exists_regularMap_eq_on_finset

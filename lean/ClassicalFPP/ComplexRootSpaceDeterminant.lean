@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterPositiveRoots
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.Analysis.Complex.Polynomial.Basic

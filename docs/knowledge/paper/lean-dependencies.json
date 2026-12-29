@@ -183,7 +183,7 @@
     "ClassicalFPP.ABPTV.InvariantHermitianForm.PositiveOnFirstNoncompactLevel": "lean/AlgebraicFPP/Symplectic/Form.lean",
     "ClassicalFPP.theorem23_left_multiplicities": "lean/AlgebraicFPP.lean",
     "ClassicalFPP.theorem23_multiplicity_signature": "lean/AlgebraicFPP.lean",
-    "ClassicalFPP.theorem23_identity_multiplicities": "lean/SharedGK/MultiplicitySpaces.lean",
+    "ClassicalFPP.theorem23_identity_multiplicities": "lean/SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean",
     "ClassicalFPP.theorem23_algebraic": "lean/AlgebraicFPP.lean",
     "ClassicalFPP.ABPTV.HermitianCriterionStatement": "lean/AlgebraicFPP/HCHermitianCriterion.lean",
     "ClassicalFPP.standardUnitaryTheorem31": "lean/ClassicalFPP/SectionThreeUnitary.lean",

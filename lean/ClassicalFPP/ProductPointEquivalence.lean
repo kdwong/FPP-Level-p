@@ -1,4 +1,4 @@
-import SharedGK.Points
+import SharedGK.RationalRepresentations.Points
 import ClassicalFPP.ProductCoordinateTensor
 import ClassicalFPP.ComplexPointHom
 

@@ -17,10 +17,10 @@ source:
 lean:
   repository: fpp
   modules:
-  - SharedGK.Basic
+  - SharedGK.Modules.Basic
   - ClassicalFPP.PairSubquotients
   - AlgebraicFPP.HCObject
-  - SharedGK.SubquotientCriterion
+  - SharedGK.Subquotients.SubquotientCriterion
   declarations:
   - ClassicalFPP.Representations
   - ClassicalFPP.Representations.IsIrreducible

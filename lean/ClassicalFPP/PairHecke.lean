@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.WeakHecke
 import ClassicalFPP.LinearIdealQuotient
 import Mathlib.RingTheory.TwoSidedIdeal.Kernel

@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleMultiplicity
 import ClassicalFPP.SmoothPartIntertwiner

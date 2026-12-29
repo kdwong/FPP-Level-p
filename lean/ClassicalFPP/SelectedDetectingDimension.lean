@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import ClassicalFPP.FiniteIsotypicEvaluation
 import ClassicalFPP.LanglandsImageMultiplicity
 import ClassicalFPP.CompactInductionMaps

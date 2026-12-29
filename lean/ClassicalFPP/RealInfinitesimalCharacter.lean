@@ -1,5 +1,5 @@
 import ClassicalFPP.DominantCharacter
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.InfinitesimalCharacters
 
 noncomputable section

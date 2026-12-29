@@ -1,4 +1,4 @@
-import SharedGK.Basic
+import SharedGK.Modules.Basic
 import TauCeti.LinearAlgebra.Eigenspace.BaseChange
 import ClassicalFPP.RetainedLieResults
 

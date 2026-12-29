@@ -1,6 +1,6 @@
 import AlgebraicFPP.HCForms
 import AlgebraicFPP.Coordinates
-import SharedGK.AlgebraicActions
+import SharedGK.LowestTypes.AlgebraicActions
 import ClassicalFPP.RationalPoints
 import ClassicalFPP.FirstLevel
 
