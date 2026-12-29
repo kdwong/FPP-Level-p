@@ -61,6 +61,6 @@ On a positive or negative definite subspace of the inducing multiplicity space, 
 
 The proof constructs the simple Levi module, proves uniqueness up to isomorphism, identifies the selected simple subquotient of left derived induction and treats Hermiticity. Equation (1) uses actual compact intertwiner spaces. A single choice of inducing form works for all dominant shifts. The full parabolic is treated separately. The algebraic hypotheses and the independent verification are recorded in the proof of [Theorem 2.3](../../../paper/02.md#L35).
 
-[`theorem23_left_multiplicities`](../../../../../lean/AlgebraicFPP.lean#L198) · [`theorem23_multiplicity_signature`](../../../../../lean/AlgebraicFPP.lean#L214) · [`theorem23_identity_multiplicities`](../../../../../lean/SharedGK/MultiplicitySpaces.lean#L161) · [`theorem23_algebraic`](../../../../../lean/AlgebraicFPP.lean#L34)
+[`theorem23_left_multiplicities`](../../../../../lean/AlgebraicFPP.lean#L198) · [`theorem23_multiplicity_signature`](../../../../../lean/AlgebraicFPP.lean#L214) · [`theorem23_identity_multiplicities`](../../../../../lean/SharedGK/MultiplicitySpaces.lean#L157) · [`theorem23_algebraic`](../../../../../lean/AlgebraicFPP.lean#L34)
 
 [Hypotheses and verification](../../../../../lean/verification/README.md)

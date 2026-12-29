@@ -54,7 +54,7 @@ Write $`b`$ for the compact map and $`i:W\hookrightarrow \mathcal L_{\mathfrak q
 
 For a finite-dimensional irreducible compact type $`U`$, a positive invariant form on $`U`$ gives the factor on $`\operatorname{Hom}_K(U,X)`$ by evaluation. For a nondegenerate invariant form on an admissible module the sum of the two indices is the dimension of this Hom space. The comparisons for a selected layer are made on the compact copies lying in that layer.
 
-[Proof and hypotheses](../../docs/knowledge/nodes/RepresentationTheory.CohomologicalInduction/04_hermitian_forms/kv_multiplicity.md) · [`exists_multiplicityForm`](../SharedGK/HomMultiplicity.lean#L31) · [`compact_signature_dimension`](../SharedGK/MultiplicityDimension.lean#L24) · [`exists_copy_equiv`](../SharedGK/MultiplicitySpaces.lean#L51) · [`compactCopiesIso_inertia`](../SharedGK/MultiplicitySpaces.lean#L108) · [`selectedLeftWithMultiplicities`](../SharedGK/LeftMultiplicitySignatures.lean#L156)
+[Proof and hypotheses](../../docs/knowledge/nodes/RepresentationTheory.CohomologicalInduction/04_hermitian_forms/kv_multiplicity.md) · [`exists_multiplicityForm`](../SharedGK/HomMultiplicity.lean#L31) · [`compact_signature_dimension`](../SharedGK/MultiplicityDimension.lean#L24) · [`exists_copy_equiv`](../SharedGK/MultiplicitySpaces.lean#L52) · [`compactCopiesIso_inertia`](../SharedGK/MultiplicitySpaces.lean#L104) · [`selectedLeftWithMultiplicities`](../SharedGK/LeftMultiplicitySignatures.lean#L156)
 
 ## Application to the paper
 

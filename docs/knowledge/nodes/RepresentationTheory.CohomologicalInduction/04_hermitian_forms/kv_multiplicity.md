@@ -35,4 +35,4 @@ For a finite-dimensional irreducible compact type $U$, a positive invariant form
 
 ## Lean verification
 
-[`exists_multiplicityForm`](../../../../../lean/SharedGK/HomMultiplicity.lean#L31) · [`compact_signature_dimension`](../../../../../lean/SharedGK/MultiplicityDimension.lean#L24) · [`exists_copy_equiv`](../../../../../lean/SharedGK/MultiplicitySpaces.lean#L51) · [`compactCopiesIso_inertia`](../../../../../lean/SharedGK/MultiplicitySpaces.lean#L108) · [`selectedLeftWithMultiplicities`](../../../../../lean/SharedGK/LeftMultiplicitySignatures.lean#L156)
+[`exists_multiplicityForm`](../../../../../lean/SharedGK/HomMultiplicity.lean#L31) · [`compact_signature_dimension`](../../../../../lean/SharedGK/MultiplicityDimension.lean#L24) · [`exists_copy_equiv`](../../../../../lean/SharedGK/MultiplicitySpaces.lean#L52) · [`compactCopiesIso_inertia`](../../../../../lean/SharedGK/MultiplicitySpaces.lean#L104) · [`selectedLeftWithMultiplicities`](../../../../../lean/SharedGK/LeftMultiplicitySignatures.lean#L156)
