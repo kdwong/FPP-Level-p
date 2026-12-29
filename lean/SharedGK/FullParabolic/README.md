@@ -33,8 +33,8 @@ unit and counit isomorphisms. In degree zero this proves
 The isotypic assertion is [`theorem23_identity`](FullSignatures.lean#L32). On the
 space of copies of a compact type, pullback of a multiplicity form along
 the induced isomorphism of intertwiner spaces preserves its factorization
-and both indices by [`compactCopiesIso_inertia`](../MultiplicitySpaces/MultiplicitySpaces.lean#L108). This gives
-[`theorem23_identity_multiplicities`](../MultiplicitySpaces/MultiplicitySpaces.lean#L161) for every such factor.
+and both indices by [`compactCopiesIso_inertia`](../MultiplicitySpaces/MultiplicitySpaces.lean#L104). This gives
+[`theorem23_identity_multiplicities`](../MultiplicitySpaces/MultiplicitySpaces.lean#L157) for every such factor.
 
 ## Lean sources
 

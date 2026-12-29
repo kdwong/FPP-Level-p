@@ -101,7 +101,7 @@ To import the first file, use `import SharedGK.HermitianForms.Hermitian`.
 | [Inertia](Inertia.lean) | Monotonicity of the positive and negative indices under a form embedding | [`BottomLayerFormEmbedding.inertia_le`](Inertia.lean#L49) |
 | [HermitianInertiaDimension](HermitianInertiaDimension.lean) | Dimension formula for a nondegenerate Hermitian form | [`inertia_add_eq_finrank`](HermitianInertiaDimension.lean#L126) |
 | [DefiniteIndexBounds](DefiniteIndexBounds.lean) | Dimension bound for a possibly singular form | [`inertia_add_le_finrank`](DefiniteIndexBounds.lean#L42) |
-| [SignatureIndices](SignatureIndices.lean) | The two indices on the intersection with the bottom layer | [`SignatureComparison.inclusion`](SignatureIndices.lean#L63) |
+| [SignatureIndices](SignatureIndices.lean) | The two indices on the intersection with the bottom layer | [`SignatureComparison.inclusion`](SignatureIndices.lean#L59) |
 | [IsoIsotypic](IsoIsotypic.lean) | Invariance of isotypic subspaces and their signatures under isomorphisms | [`isotypic_inertia`](IsoIsotypic.lean#L52) |
 
 ## Lemmas and theorems
@@ -116,7 +116,7 @@ To import the first file, use `import SharedGK.HermitianForms.Hermitian`.
 - **Inertia** — [`definiteDimensions_bounded`](Inertia.lean#L30), [`inertia_mono`](Inertia.lean#L36), [`BottomLayerFormEmbedding.inertia_le`](Inertia.lean#L49), [`HermitianSignatureDecomposition.inertia_eq`](Inertia.lean#L91)
 - **HermitianInertiaDimension** — [`exists_hermitianSignatureDecomposition`](HermitianInertiaDimension.lean#L116), [`inertia_add_eq_finrank`](HermitianInertiaDimension.lean#L126)
 - **DefiniteIndexBounds** — [`definiteIndex_attained`](DefiniteIndexBounds.lean#L16), [`finrank_le_definiteIndex`](DefiniteIndexBounds.lean#L25), [`inertia_add_le_finrank`](DefiniteIndexBounds.lean#L42)
-- **SignatureIndices** — [`finite_isotypic`](SignatureIndices.lean#L16), [`SignatureComparison.inclusion`](SignatureIndices.lean#L63)
+- **SignatureIndices** — [`finite_isotypic`](SignatureIndices.lean#L17), [`SignatureComparison.inclusion`](SignatureIndices.lean#L59)
 - **IsoIsotypic** — [`map_isotypic_eq`](IsoIsotypic.lean#L40), [`isotypic_inertia`](IsoIsotypic.lean#L52)
 
 </details>

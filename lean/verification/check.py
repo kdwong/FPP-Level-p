@@ -28,6 +28,17 @@ def check_sources(record):
         path = vendor / name
         if not path.is_file() or digest(path) != expected:
             raise SystemExit(f"Missing or changed ABPTV source: {name}")
+    # Restore only import paths, then compare the entire file with the upstream digest.
+    supplement = inventory["supplement"]
+    imports = {f"import {local}": f"import {upstream}"
+               for upstream, local in supplement["import_substitutions"].items()}
+    for name, expected in supplement["upstream_sha256"].items():
+        if name not in inventory["sources"]:
+            raise SystemExit(f"Missing supplementary ABPTV source: {name}")
+        source = (vendor / name).read_text(encoding="utf-8")
+        restored = "\n".join(imports.get(line, line) for line in source.split("\n"))
+        if hashlib.sha256(restored.encode("utf-8")).hexdigest() != expected:
+            raise SystemExit(f"ABPTV content differs beyond the recorded imports: {name}")
     print(f'Checked {len(record["sources"])} recorded files and '
           f'{len(inventory["sources"])} entries in the ABPTV inventory.', flush=True)
     directory = record["induction_directory"]

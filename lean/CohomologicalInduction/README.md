@@ -78,7 +78,7 @@ If $X$ is admissible, $\operatorname{Hom}_K(T,X)$ is finite dimensional
 for every finite-dimensional rational $T$. Every subquotient is admissible.
 Every simple subquotient is a Harish–Chandra module.
 
-[Proof](../SharedGK/Subquotients/) · [`finite_hom_finite_source`](../SharedGK/Subquotients/FiniteSources.lean#L106) · [`harishChandra_of_simple_subquotient`](../SharedGK/Subquotients/Subquotients.lean#L44)
+[Proof](../SharedGK/Subquotients/) · [`finite_hom_finite_source`](../SharedGK/Subquotients/FiniteSources.lean#L106) · [`harishChandra_of_simple_subquotient`](../SharedGK/Subquotients/Subquotients.lean#L41)
 
 ### 4. The Hecke algebra
 
@@ -309,6 +309,6 @@ isomorphisms transport the isotypic spaces and the compact intertwiner
 spaces. Pullback preserves both indices on each isotypic space and, for
 every multiplicity form, on the space of copies.
 
-[Proof](../SharedGK/FullParabolic/) · [`theorem23_identity`](../SharedGK/FullParabolic/FullSignatures.lean#L32) · [`theorem23_identity_multiplicities`](../SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean#L161)
+[Proof](../SharedGK/FullParabolic/) · [`theorem23_identity`](../SharedGK/FullParabolic/FullSignatures.lean#L32) · [`theorem23_identity_multiplicities`](../SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean#L157)
 
 [Knapp–Vogan cohomological induction](../CohomologicalInduction.md) · [Paper blueprint](../../FPP.md)

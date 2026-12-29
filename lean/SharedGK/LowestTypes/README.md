@@ -59,9 +59,9 @@ in [`ComparesBottomLayers.select`](../BottomLayer/LeftSelection.lean#L84) carrie
 realization back to the right, so both uniqueness assertions follow from
 their right-hand counterparts. This proves [`theorem23_left`](../../AlgebraicFPP.lean#L107). $\square$
 
-**Remark.** The [criterion in terms of resolutions](GoodRange.lean#L68)
+**Remark.** The [criterion in terms of resolutions](GoodRange.lean#L41)
 holds in each degree. When the induced object itself is simple, a simple
-subquotient is isomorphic to it by [`IsSubquotient.nonempty_iso`](GoodRange.lean#L22).
+subquotient is isomorphic to it by [`IsSubquotient.nonempty_iso`](../Subquotients/SubquotientCriterion.lean#L93).
 The [application in the good range](../../AlgebraicFPP/HCSectionThree.lean#L27)
 uses an additional irreducibility hypothesis.
 
@@ -80,12 +80,12 @@ To import the first file, use `import SharedGK.LowestTypes.AmbientObject`.
 | [HCTheorem](HCTheorem.lean) | Passage from the general statement to Harish–Chandra objects | [`selectedHC_of_statement`](HCTheorem.lean#L62) |
 | [BottomLayer](BottomLayer.lean) | The joint-action formulation for the given algebraic pairs | [`jointStatement_of_statement`](BottomLayer.lean#L125) |
 | [CanonicalBottomLayer](CanonicalBottomLayer.lean) | The proper and full cases on the groups of complex points | [`selected_on_points`](CanonicalBottomLayer.lean#L27) |
-| [GoodRange](GoodRange.lean) | Identification of the condition on resolutions with derived induction | [`isCohomologicallyInduced_iff_hc`](GoodRange.lean#L68) |
+| [GoodRange](GoodRange.lean) | Identification of the condition on resolutions with derived induction | [`isCohomologicallyInduced_iff_hc`](GoodRange.lean#L41) |
 
 ## Lemmas and theorems
 
 <details>
-<summary>All 21 public lemmas and theorems in this folder</summary>
+<summary>All 19 public lemmas and theorems in this folder</summary>
 
 - **AmbientObject** — [`ambientJoint_hc`](AmbientObject.lean#L27)
 - **AlgebraicActions** — [`occurs_iff_containsType`](AlgebraicActions.lean#L21), [`lowest_joint_iff`](AlgebraicActions.lean#L54), [`unique_joint_constituent`](AlgebraicActions.lean#L66)
@@ -96,6 +96,6 @@ To import the first file, use `import SharedGK.LowestTypes.AmbientObject`.
 - **HCTheorem** — [`selectedHC_of_statement`](HCTheorem.lean#L62)
 - **BottomLayer** — [`SelectedConstituent.of_same_subquotients`](BottomLayer.lean#L48), [`selected_of_statement`](BottomLayer.lean#L59), [`full_of_statement`](BottomLayer.lean#L91), [`jointStatement_of_statement`](BottomLayer.lean#L125)
 - **CanonicalBottomLayer** — [`selected_on_points`](CanonicalBottomLayer.lean#L27), [`full_on_points`](CanonicalBottomLayer.lean#L45)
-- **GoodRange** — [`IsSubquotient.of_nonzero`](GoodRange.lean#L17), [`IsSubquotient.nonempty_iso`](GoodRange.lean#L22), [`isCohomologicallyInduced_iff`](GoodRange.lean#L55), [`isCohomologicallyInduced_iff_hc`](GoodRange.lean#L68)
+- **GoodRange** — [`isCohomologicallyInduced_iff`](GoodRange.lean#L28), [`isCohomologicallyInduced_iff_hc`](GoodRange.lean#L41)
 
 </details>

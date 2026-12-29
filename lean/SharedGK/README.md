@@ -4,7 +4,7 @@
 
 The 17 folders contain 145 Lean files. Each folder gives the main results,
 their proofs and an index of its files. The middle column links to all
-355 public lemmas and theorems, grouped by file. The counts exclude
+359 public lemmas and theorems, grouped by file. The counts exclude
 definitions, instances and private auxiliary results.
 The [general entry point](../SharedGK.lean) is `import SharedGK`.
 For a particular proof, the folder and the file give the rest of the import.
@@ -17,7 +17,7 @@ For example, the Lie adjunctions are in `SharedGK.LieInduction.Lie` and
 | --- | ---: | --- |
 | [Algebraic modules](Modules/) | [51](Modules/README.md#lemmas-and-theorems) | [Harish–Chandra condition](Modules/Representations.lean#L34), [presentations](Modules/Coordinates.lean#L39), [restriction](Modules/Restriction.lean#L17), [Lie automorphisms](Modules/LiePullback.lean#L92) |
 | [Rational representations](RationalRepresentations/) | [24](RationalRepresentations/README.md#lemmas-and-theorems) | [Coactions](RationalRepresentations/ComplexPoints.lean#L88), [complete reducibility](RationalRepresentations/Reductivity.lean#L38), [compact real forms](RationalRepresentations/RealPoints.lean#L65) |
-| [Admissibility and subquotients](Subquotients/) | [26](Subquotients/README.md#lemmas-and-theorems) | [Finite sources](Subquotients/FiniteSources.lean#L106), [subquotients](Subquotients/SubquotientCriterion.lean#L27), [simple constituents](Subquotients/Subquotients.lean#L44) |
+| [Admissibility and subquotients](Subquotients/) | [32](Subquotients/README.md#lemmas-and-theorems) | [Finite sources](Subquotients/FiniteSources.lean#L106), [subquotients](Subquotients/SubquotientCriterion.lean#L27), [simple constituents](Subquotients/Subquotients.lean#L41) |
 | [Lie induction and coinduction](LieInduction/) | [28](LieInduction/README.md#lemmas-and-theorems) | [Reciprocity](LieInduction/Lie.lean#L187), [the right adjoint](LieInduction/RightAdjoint.lean#L86), [exactness](LieInduction/LieExact.lean#L58), [intersections](LieInduction/Intersection.lean#L46) |
 | [Hecke algebras](HeckeAlgebras/) | [21](HeckeAlgebras/README.md#lemmas-and-theorems) | [Local identities](HeckeAlgebras/Hecke.lean#L44), [recovery](HeckeAlgebras/HeckeRecovery.lean#L137), [intertwiners](HeckeAlgebras/Hecke.lean#L62) |
 | [Bernstein and Zuckerman functors](CompactFunctors/) | [12](CompactFunctors/README.md#lemmas-and-theorems) | [Balanced tensor product](CompactFunctors/Compact.lean#L89), [completed restriction](CompactFunctors/BernsteinAdjunction.lean#L102), [ordinary restriction](CompactFunctors/CompactRestriction.lean#L73) |
@@ -39,7 +39,7 @@ For example, the Lie adjunctions are in `SharedGK.LieInduction.Lie` and
 | Proof folder | Public lemmas and theorems | Where to begin |
 | --- | ---: | --- |
 | [Bottom-layer maps](BottomLayer/) | [20](BottomLayer/README.md#lemmas-and-theorems) | [Left](BottomLayer/LeftBottomLayer.lean#L85) and [right](BottomLayer/DirectBottomLayer.lean#L61) maps, [pullback](BottomLayer/PrescribedPullback.lean#L30), [equality of images](BottomLayer/LeftCorrespondence.lean#L45) |
-| [Lowest types](LowestTypes/) | [21](LowestTypes/README.md#lemmas-and-theorems) | [Parameter identities](LowestTypes/LeviWeights.lean#L50), [lowest types](LowestTypes/LeviWeights.lean#L59), [uniqueness](../AlgebraicFPP.lean#L107) |
+| [Lowest types](LowestTypes/) | [19](LowestTypes/README.md#lemmas-and-theorems) | [Parameter identities](LowestTypes/LeviWeights.lean#L50), [lowest types](LowestTypes/LeviWeights.lean#L59), [uniqueness](../AlgebraicFPP.lean#L107) |
 | [Hermitian forms](HermitianForms/) | [24](HermitianForms/README.md#lemmas-and-theorems) | [Duality and restriction](HermitianForms/README.md#hermitian-duality), [normalization](HermitianForms/NormalizedForms.lean#L76), [inertia](HermitianForms/Inertia.lean#L36) |
 | [Multiplicity spaces](MultiplicitySpaces/) | [34](MultiplicitySpaces/README.md#lemmas-and-theorems) | [Existence](MultiplicitySpaces/HomMultiplicity.lean#L31), [independence of normalization](MultiplicitySpaces/MultiplicityNormalization.lean#L44), [dimension](MultiplicitySpaces/MultiplicityDimension.lean#L24), [isotypic signatures](MultiplicitySpaces/MultiplicityIsotypic.lean#L51), [transfer of both signs](MultiplicitySpaces/MultiplicitySignatures.lean#L151) |
 

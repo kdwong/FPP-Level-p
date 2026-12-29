@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-12-29T10:12:17+00:00",
+  "checked_utc": "2026-12-29T12:43:18+00:00",
   "lean": "4.33.0",
   "target": "AlgebraicFPP",
   "targets": [
@@ -35,7 +35,7 @@
     "SharedGK.MultiplicitySpaces.MultiplicityIsotypic"
   ],
   "named_lemmas": {
-    "verified": 6490,
+    "verified": 6494,
     "unverified": 0,
     "by_file": {
       "AlgebraicFPP": 11,
@@ -133,7 +133,7 @@
       "ClassicalFPP.AdjointTrace": 5,
       "ClassicalFPP.AdjunctionChainMap": 1,
       "ClassicalFPP.AdjunctionProjection": 2,
-      "ClassicalFPP.AdmissibleSchur": 1,
+      "ClassicalFPP.AdmissibleSchur": 3,
       "ClassicalFPP.AffineSubgroupProductConnected": 9,
       "ClassicalFPP.AlgebraicHermitianScalarUniqueness": 4,
       "ClassicalFPP.AlgebraicInductionCharacter": 2,
@@ -346,7 +346,7 @@
       "ClassicalFPP.CompactMultiplicity": 1,
       "ClassicalFPP.CompactMultiplicityCoinvariants": 4,
       "ClassicalFPP.CompactMultiplicityOneQuotients": 2,
-      "ClassicalFPP.CompactMultiplicityOneSubquotients": 1,
+      "ClassicalFPP.CompactMultiplicityOneSubquotients": 2,
       "ClassicalFPP.CompactNilradicalCentralProjection": 10,
       "ClassicalFPP.CompactNilradicalCochainRationalComparison": 1,
       "ClassicalFPP.CompactNilradicalCoefficientTensor": 4,
@@ -437,7 +437,7 @@
       "ClassicalFPP.CompactTypeNegativeRootWeightBasis": 1,
       "ClassicalFPP.CompactTypePairLift": 3,
       "ClassicalFPP.CompactTypeQuotientDual": 1,
-      "ClassicalFPP.CompactTypeSubquotientTransfer": 4,
+      "ClassicalFPP.CompactTypeSubquotientTransfer": 3,
       "ClassicalFPP.CompactTypeTransport": 2,
       "ClassicalFPP.CompactWeylInversionNorm": 5,
       "ClassicalFPP.CompactZuckermanComputation": 4,
@@ -609,7 +609,7 @@
       "ClassicalFPP.GradedTripleTensorCoinvariants": 5,
       "ClassicalFPP.GradingParabolic": 2,
       "ClassicalFPP.HarishChandraAutomorphism": 2,
-      "ClassicalFPP.HarishChandraSubquotients": 4,
+      "ClassicalFPP.HarishChandraSubquotients": 3,
       "ClassicalFPP.HeckeDifferentialDefect": 8,
       "ClassicalFPP.HeckeDifferentialIdeal": 17,
       "ClassicalFPP.HeckeLieInclusion": 11,
@@ -1352,7 +1352,7 @@
       "ClassicalFPP.SelectedBottomLayerIsotypic": 2,
       "ClassicalFPP.SelectedBottomLayerLinearEmbedding": 1,
       "ClassicalFPP.SelectedComparisonHermitianForm": 4,
-      "ClassicalFPP.SelectedConstituentCommonSource": 10,
+      "ClassicalFPP.SelectedConstituentCommonSource": 9,
       "ClassicalFPP.SelectedConstituentInvariantMultiplicity": 1,
       "ClassicalFPP.SelectedDeformationNegativity": 3,
       "ClassicalFPP.SelectedDetectingDimension": 5,
@@ -1518,7 +1518,7 @@
       "SharedGK.LowestTypes.BottomLayer": 4,
       "SharedGK.LowestTypes.CanonicalBottomLayer": 2,
       "SharedGK.LowestTypes.Correspondence": 1,
-      "SharedGK.LowestTypes.GoodRange": 4,
+      "SharedGK.LowestTypes.GoodRange": 2,
       "SharedGK.LowestTypes.HCTheorem": 3,
       "SharedGK.LowestTypes.InducingObject": 1,
       "SharedGK.LowestTypes.LeviWeights": 3,
@@ -1567,7 +1567,7 @@
       "SharedGK.Subquotients.JointIsomorphism": 2,
       "SharedGK.Subquotients.JointIsotypic": 6,
       "SharedGK.Subquotients.Multiplicities": 8,
-      "SharedGK.Subquotients.SubquotientCriterion": 5,
+      "SharedGK.Subquotients.SubquotientCriterion": 11,
       "SharedGK.Subquotients.Subquotients": 2
     }
   },
@@ -1637,14 +1637,15 @@
   ],
   "modules": {
     "theorem_fpp": 1575,
-    "theorem_abptv": 274,
+    "theorem_abptv": 279,
     "including_supplements": {
-      "ABPTV": 276,
+      "ABPTV": 281,
       "FPP": 1478,
       "GK": 146
     }
   },
   "replay": {
+    "status": "pending",
     "roots": [
       "ClassicalFPP.theorem23",
       "ClassicalFPP.theorem23_algebraic",
@@ -2230,14 +2231,36 @@
       "Langlands.RealCoveringGroups.IsGKModule.comp_lieHom",
       "Langlands.RealCoveringGroups.IsHarishChandraModule.comp_lieEquiv",
       "Langlands.RealCoveringGroups.SmoothCompactCompatibility",
-      "Langlands.RealCoveringGroups.induced_eq_id"
-    ],
-    "modules_used": 1535,
-    "declarations": 19867,
-    "theorems": 16684,
-    "module_entries": 19884,
-    "theorem_entries": 16701,
-    "repeated_entries": 17
+      "Langlands.RealCoveringGroups.induced_eq_id",
+      "ClassicalFPP.Representations.compactHom_of_multiplicity_one",
+      "ClassicalFPP.Representations.exists_common_selected_source_of_compact_multiplicity_one",
+      "ClassicalFPP.Representations.nonempty_iso_of_irreducible_subquotients_of_compact_multiplicity_one",
+      "ClassicalFPP.Representations.finrank_compactHom_eq_one_of_occurring_subquotient",
+      "ClassicalFPP.Representations.IsIrreducible.injective",
+      "ClassicalFPP.Representations.IsIrreducible.surjective",
+      "ClassicalFPP.Representations.exists_factor_of_kernel_le",
+      "ClassicalFPP.Representations.exists_factor_of_range_le",
+      "ClassicalFPP.Representations.exists_invariantHermitianForm_of_dualMap",
+      "ClassicalFPP.Representations.InvariantHermitianForm.nondegenerate_of_irreducible_pair",
+      "ClassicalFPP.Representations.endomorphism_scalar_of_finiteMultiplicity",
+      "ClassicalFPP.Representations.injective_of_mono",
+      "ClassicalFPP.Representations.surjective_of_epi",
+      "ClassicalFPP.Representations.isLimitKernelOfRange",
+      "ClassicalFPP.Representations.isColimitCokernelOfKer",
+      "ClassicalFPP.Representations.envelopingLinearMap",
+      "ClassicalFPP.Representations.IsIrreducible.scalar",
+      "ClassicalFPP.Representations.finite_endomorphism_scalar",
+      "ClassicalFPP.ABPTV.endomorphism_scalar",
+      "ClassicalFPP.ABPTV.endomorphism_scalar_of_occurring_type",
+      "ClassicalFPP.ABPTV.exists_infinitesimalCharacter_of_connected",
+      "ClassicalFPP.Representations.nonempty_iso_of_irreducible_quotients_of_compact_multiplicity_one",
+      "ClassicalFPP.Representations.surjective_of_nonzero_of_irreducible",
+      "ClassicalFPP.SectionThree.pair_comparison_bijective_of_irreducible",
+      "ClassicalFPP.SectionThree.nonempty_iso_of_irreducible_subquotient",
+      "ClassicalFPP.Representations.IsSubquotient.transfer_of_compactMultiplicity",
+      "ClassicalFPP.Representations.IsIrreducible.simple",
+      "ClassicalFPP.Representations.IsSubquotient.toGK"
+    ]
   },
   "dependencies": {
     "direct": {
@@ -2271,9 +2294,9 @@
       "main_theorem": false
     },
     "compact": {
-      "declarations": 18928,
-      "theorems": 15917,
-      "files": 1458,
+      "declarations": 18925,
+      "theorems": 15914,
+      "files": 1462,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
         "Langlands.RealCoveringGroups.IsGKModule",
@@ -2320,9 +2343,9 @@
       "main_theorem": false
     },
     "comparison": {
-      "declarations": 11543,
-      "theorems": 9565,
-      "files": 889,
+      "declarations": 11590,
+      "theorems": 9598,
+      "files": 898,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
         "Langlands.RealCoveringGroups.IsGKModule",
@@ -2337,9 +2360,9 @@
       "main_theorem": false
     },
     "combined": {
-      "declarations": 18918,
-      "theorems": 15908,
-      "files": 1453,
+      "declarations": 18915,
+      "theorems": 15905,
+      "files": 1457,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
         "Langlands.RealCoveringGroups.IsGKModule",
@@ -2355,9 +2378,9 @@
     },
     "individual": {
       "ClassicalFPP.theorem23": {
-        "declarations": 17719,
-        "theorems": 14968,
-        "files": 1352,
+        "declarations": 17748,
+        "theorems": 14985,
+        "files": 1361,
         "definitions_used": [
           "Langlands.RealCoveringGroups.IsHarishChandraModule",
           "Langlands.RealCoveringGroups.IsGKModule",
@@ -2372,9 +2395,9 @@
         "main_theorem": true
       },
       "ClassicalFPP.theorem23_algebraic": {
-        "declarations": 17828,
-        "theorems": 15049,
-        "files": 1367,
+        "declarations": 17848,
+        "theorems": 15064,
+        "files": 1374,
         "definitions_used": [
           "Langlands.RealCoveringGroups.IsHarishChandraModule",
           "Langlands.RealCoveringGroups.IsGKModule",
@@ -2389,9 +2412,9 @@
         "main_theorem": true
       },
       "ClassicalFPP.theorem23_proper": {
-        "declarations": 18083,
-        "theorems": 15232,
-        "files": 1387,
+        "declarations": 18096,
+        "theorems": 15243,
+        "files": 1393,
         "definitions_used": [
           "Langlands.RealCoveringGroups.IsHarishChandraModule",
           "Langlands.RealCoveringGroups.IsGKModule",
@@ -2406,9 +2429,9 @@
         "main_theorem": true
       },
       "ClassicalFPP.theorem23_full": {
-        "declarations": 17812,
-        "theorems": 15041,
-        "files": 1368,
+        "declarations": 17836,
+        "theorems": 15058,
+        "files": 1375,
         "definitions_used": [
           "Langlands.RealCoveringGroups.IsHarishChandraModule",
           "Langlands.RealCoveringGroups.IsGKModule",
@@ -2423,9 +2446,9 @@
         "main_theorem": true
       },
       "ClassicalFPP.theorem23_harishChandra": {
-        "declarations": 18512,
-        "theorems": 15574,
-        "files": 1427,
+        "declarations": 18509,
+        "theorems": 15571,
+        "files": 1431,
         "definitions_used": [
           "Langlands.RealCoveringGroups.IsHarishChandraModule",
           "Langlands.RealCoveringGroups.IsGKModule",
@@ -2440,9 +2463,9 @@
         "main_theorem": true
       },
       "ClassicalFPP.theorem23_harishChandra_full": {
-        "declarations": 18156,
-        "theorems": 15288,
-        "files": 1387,
+        "declarations": 18172,
+        "theorems": 15300,
+        "files": 1393,
         "definitions_used": [
           "Langlands.RealCoveringGroups.IsHarishChandraModule",
           "Langlands.RealCoveringGroups.IsGKModule",
@@ -2457,9 +2480,9 @@
         "main_theorem": true
       },
       "ClassicalFPP.theorem23_signature": {
-        "declarations": 18515,
-        "theorems": 15577,
-        "files": 1428,
+        "declarations": 18512,
+        "theorems": 15574,
+        "files": 1432,
         "definitions_used": [
           "Langlands.RealCoveringGroups.IsHarishChandraModule",
           "Langlands.RealCoveringGroups.IsGKModule",
@@ -2474,9 +2497,9 @@
         "main_theorem": true
       },
       "ClassicalFPP.theorem23_left": {
-        "declarations": 18788,
-        "theorems": 15800,
-        "files": 1444,
+        "declarations": 18785,
+        "theorems": 15797,
+        "files": 1448,
         "definitions_used": [
           "Langlands.RealCoveringGroups.IsHarishChandraModule",
           "Langlands.RealCoveringGroups.IsGKModule",
@@ -2491,9 +2514,9 @@
         "main_theorem": true
       },
       "ClassicalFPP.theorem23_left_signature": {
-        "declarations": 18791,
-        "theorems": 15803,
-        "files": 1445,
+        "declarations": 18788,
+        "theorems": 15800,
+        "files": 1449,
         "definitions_used": [
           "Langlands.RealCoveringGroups.IsHarishChandraModule",
           "Langlands.RealCoveringGroups.IsGKModule",
@@ -2508,9 +2531,9 @@
         "main_theorem": true
       },
       "ClassicalFPP.theorem23_left_multiplicities": {
-        "declarations": 18832,
-        "theorems": 15839,
-        "files": 1449,
+        "declarations": 18829,
+        "theorems": 15836,
+        "files": 1453,
         "definitions_used": [
           "Langlands.RealCoveringGroups.IsHarishChandraModule",
           "Langlands.RealCoveringGroups.IsGKModule",
@@ -2525,9 +2548,9 @@
         "main_theorem": true
       },
       "ClassicalFPP.theorem23_multiplicity_signature": {
-        "declarations": 18833,
-        "theorems": 15840,
-        "files": 1449,
+        "declarations": 18830,
+        "theorems": 15837,
+        "files": 1453,
         "definitions_used": [
           "Langlands.RealCoveringGroups.IsHarishChandraModule",
           "Langlands.RealCoveringGroups.IsGKModule",
@@ -2543,9 +2566,9 @@
       }
     },
     "abptv_theorem23": {
-      "declarations": 17718,
-      "theorems": 14967,
-      "files": 1351,
+      "declarations": 17747,
+      "theorems": 14984,
+      "files": 1360,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
         "Langlands.RealCoveringGroups.IsGKModule",
@@ -2615,6 +2638,109 @@
         "Langlands.RealCoveringGroups.HarishChandraPair.FullParabolic.leftInductionIso",
         "ClassicalFPP.ABPTV.compactCopiesIso_inertia",
         "ClassicalFPP.ABPTV.FullMultiplicityLayer"
+      ],
+      "ClassicalFPP.Representations.compactHom_of_multiplicity_one": [
+        "ClassicalFPP.RationalComodule.postcompose_injective",
+        "ClassicalFPP.RationalComodule.postcompose_surjective"
+      ],
+      "ClassicalFPP.Representations.exists_common_selected_source_of_compact_multiplicity_one": [
+        "ClassicalFPP.Representations.exists_common_selected_source_of_full_compact_multiplicity",
+        "Langlands.HarishChandra.equiv_of_multiplicity"
+      ],
+      "ClassicalFPP.Representations.nonempty_iso_of_irreducible_subquotients_of_compact_multiplicity_one": [
+        "ClassicalFPP.Representations.compactHom_of_multiplicity_one",
+        "Langlands.HarishChandra.equiv_of_multiplicity"
+      ],
+      "ClassicalFPP.Representations.finrank_compactHom_eq_one_of_occurring_subquotient": [
+        "ClassicalFPP.Representations.compactHom_of_multiplicity_one"
+      ],
+      "ClassicalFPP.Representations.IsIrreducible.injective": [
+        "Langlands.HarishChandra.GK.injective"
+      ],
+      "ClassicalFPP.Representations.IsIrreducible.surjective": [
+        "Langlands.HarishChandra.GK.surjective"
+      ],
+      "ClassicalFPP.Representations.exists_factor_of_kernel_le": [
+        "ClassicalFPP.Representations.isColimitCokernelOfKer"
+      ],
+      "ClassicalFPP.Representations.exists_factor_of_range_le": [
+        "ClassicalFPP.Representations.isLimitKernelOfRange"
+      ],
+      "ClassicalFPP.Representations.exists_invariantHermitianForm_of_dualMap": [
+        "ClassicalFPP.Representations.IsIrreducible.injective"
+      ],
+      "ClassicalFPP.Representations.InvariantHermitianForm.nondegenerate_of_irreducible_pair": [
+        "ClassicalFPP.Representations.IsIrreducible.injective"
+      ],
+      "ClassicalFPP.Representations.endomorphism_scalar_of_finiteMultiplicity": [
+        "Langlands.HarishChandra.scalar_of_admissible"
+      ],
+      "ClassicalFPP.Representations.injective_of_mono": [
+        "Langlands.HarishChandra.GK.injective"
+      ],
+      "ClassicalFPP.Representations.surjective_of_epi": [
+        "Langlands.HarishChandra.GK.surjective"
+      ],
+      "ClassicalFPP.Representations.isLimitKernelOfRange": [
+        "Langlands.HarishChandra.GK.underlying"
+      ],
+      "ClassicalFPP.Representations.isColimitCokernelOfKer": [
+        "Langlands.HarishChandra.GK.underlying"
+      ],
+      "ClassicalFPP.Representations.envelopingLinearMap": [
+        "Langlands.HarishChandra.Hom.enveloping"
+      ],
+      "ClassicalFPP.Representations.admissible_of_subquotient": [
+        "Langlands.RealCoveringGroups.ComplexAffineGroup.FiniteMultiplicities.of_injective",
+        "Langlands.RealCoveringGroups.ComplexAffineGroup.FiniteMultiplicities.of_surjective"
+      ],
+      "ClassicalFPP.Representations.IsIrreducible.scalar": [
+        "Langlands.HarishChandra.scalar_of_admissible"
+      ],
+      "ClassicalFPP.Representations.finite_endomorphism_scalar": [
+        "Langlands.HarishChandra.scalar_of_admissible"
+      ],
+      "ClassicalFPP.ABPTV.endomorphism_scalar": [
+        "Langlands.HarishChandra.scalar_of_admissible"
+      ],
+      "ClassicalFPP.ABPTV.endomorphism_scalar_of_occurring_type": [
+        "Langlands.HarishChandra.scalar_of_admissible"
+      ],
+      "ClassicalFPP.ABPTV.exists_infinitesimalCharacter_of_connected": [
+        "Langlands.RealCoveringGroups.IsHarishChandraModule.exists_infinitesimalCharacter"
+      ],
+      "ClassicalFPP.ABPTV.finite_compact_copies": [
+        "Langlands.HarishChandra.finite_intertwining"
+      ],
+      "ClassicalFPP.ABPTV.finite_isotypic": [
+        "Langlands.HarishChandra.finite_intertwining"
+      ],
+      "ClassicalFPP.Representations.nonempty_iso_of_irreducible_quotients_of_compact_multiplicity_one": [
+        "Langlands.HarishChandra.equiv_of_multiplicity"
+      ],
+      "ClassicalFPP.Representations.surjective_of_nonzero_of_irreducible": [
+        "Langlands.HarishChandra.GK.surjective"
+      ],
+      "ClassicalFPP.SectionThree.pair_comparison_bijective_of_irreducible": [
+        "Langlands.HarishChandra.GK.injective",
+        "Langlands.HarishChandra.GK.surjective"
+      ],
+      "ClassicalFPP.SectionThree.nonempty_iso_of_irreducible_subquotient": [
+        "Langlands.HarishChandra.GK.IsSubquotient.nonempty_iso"
+      ],
+      "ClassicalFPP.Representations.IsSubquotient.transfer_of_compactMultiplicity": [
+        "ClassicalFPP.Representations.IsIrreducible.surjective"
+      ],
+      "ClassicalFPP.ABPTV.theorem23": [
+        "Langlands.HarishChandra.GK.underlying",
+        "Langlands.HarishChandra.GK.injective",
+        "Langlands.HarishChandra.GK.surjective",
+        "Langlands.HarishChandra.Hom.enveloping",
+        "Langlands.HarishChandra.finite_intertwining",
+        "Langlands.HarishChandra.scalar_of_admissible",
+        "Langlands.RealCoveringGroups.ComplexAffineGroup.FiniteMultiplicities.of_injective",
+        "Langlands.RealCoveringGroups.ComplexAffineGroup.FiniteMultiplicities.of_surjective",
+        "Langlands.RealCoveringGroups.IsHarishChandraModule.exists_infinitesimalCharacter"
       ]
     },
     "identity_individual": {
@@ -2652,8 +2778,8 @@
   },
   "auxiliary_hc": {
     "ClassicalFPP.BottomLayerCartan.compactNilradicalTensorMultiplicityExact_of_lowest_hc": {
-      "declarations": 3484,
-      "theorems": 2835,
+      "declarations": 3483,
+      "theorems": 2833,
       "files": 314,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
@@ -2669,9 +2795,9 @@
       "main_theorem": false
     },
     "ClassicalFPP.BottomLayerCartan.isHermitian_of_prescribedLeviForm_hc": {
-      "declarations": 10107,
-      "theorems": 8376,
-      "files": 719,
+      "declarations": 10160,
+      "theorems": 8412,
+      "files": 729,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
         "Langlands.RealCoveringGroups.IsGKModule",
@@ -2686,9 +2812,9 @@
       "main_theorem": false
     },
     "ClassicalFPP.BottomLayerCartan.isHermitian_of_prescribedLeviForm_of_real_weight_hc": {
-      "declarations": 10173,
-      "theorems": 8434,
-      "files": 733,
+      "declarations": 10226,
+      "theorems": 8470,
+      "files": 743,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
         "Langlands.RealCoveringGroups.IsGKModule",
@@ -2703,9 +2829,9 @@
       "main_theorem": false
     },
     "ClassicalFPP.BottomLayerCartan.inducing_unique_of_nilradical_subquotients_hc": {
-      "declarations": 1970,
-      "theorems": 1498,
-      "files": 146,
+      "declarations": 1988,
+      "theorems": 1507,
+      "files": 153,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
         "Langlands.RealCoveringGroups.IsGKModule",
@@ -2720,8 +2846,8 @@
       "main_theorem": false
     },
     "ClassicalFPP.BottomLayerCartan.prescribedLeviCohomologyMultiplicity_eq_one_hc": {
-      "declarations": 4508,
-      "theorems": 3723,
+      "declarations": 4507,
+      "theorems": 3721,
       "files": 405,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
@@ -2737,8 +2863,8 @@
       "main_theorem": false
     },
     "ClassicalFPP.BottomLayerCartan.prescribedLeviCohomologyMultiplicity_finite_and_le_hc": {
-      "declarations": 4175,
-      "theorems": 3435,
+      "declarations": 4174,
+      "theorems": 3433,
       "files": 368,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
@@ -2754,8 +2880,8 @@
       "main_theorem": false
     },
     "ClassicalFPP.BottomLayerCartan.prescribedLeviCohomologyMultiplicity_finite_and_le_of_costBound_hc": {
-      "declarations": 4167,
-      "theorems": 3429,
+      "declarations": 4166,
+      "theorems": 3427,
       "files": 366,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
@@ -2771,8 +2897,8 @@
       "main_theorem": false
     },
     "ClassicalFPP.BottomLayerCartan.prescribedLeviCohomology_not_occurs_of_costBound_hc": {
-      "declarations": 4137,
-      "theorems": 3405,
+      "declarations": 4136,
+      "theorems": 3403,
       "files": 364,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
@@ -2788,8 +2914,8 @@
       "main_theorem": false
     },
     "ClassicalFPP.ProperThetaStableParabolic.exists_finite_coefficient_of_selected_hc": {
-      "declarations": 2892,
-      "theorems": 2242,
+      "declarations": 2888,
+      "theorems": 2237,
       "files": 193,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
@@ -2805,9 +2931,9 @@
       "main_theorem": false
     },
     "ClassicalFPP.BottomLayerCartan.exists_hermitianBottomLayerModule_with_selectedSubquotient_hc": {
-      "declarations": 10175,
-      "theorems": 8439,
-      "files": 736,
+      "declarations": 10225,
+      "theorems": 8473,
+      "files": 746,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
         "Langlands.RealCoveringGroups.IsGKModule",
@@ -2822,9 +2948,9 @@
       "main_theorem": false
     },
     "ClassicalFPP.BottomLayerCartan.exists_selectedSource_inside_derivedComparisonImage_hc": {
-      "declarations": 5236,
-      "theorems": 4190,
-      "files": 348,
+      "declarations": 5279,
+      "theorems": 4216,
+      "files": 353,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
         "Langlands.RealCoveringGroups.IsGKModule",
@@ -2839,9 +2965,9 @@
       "main_theorem": false
     },
     "ClassicalFPP.BottomLayerCartan.selectedIsPairSubquotient_derivedOrdinaryComparison_hc": {
-      "declarations": 5255,
-      "theorems": 4203,
-      "files": 352,
+      "declarations": 5297,
+      "theorems": 4228,
+      "files": 357,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
         "Langlands.RealCoveringGroups.IsGKModule",
@@ -2856,9 +2982,9 @@
       "main_theorem": false
     },
     "ClassicalFPP.ABPTV.BottomLayerSubquotient.nonempty_of_invariantMultiplicityMap_hc": {
-      "declarations": 1270,
-      "theorems": 950,
-      "files": 102,
+      "declarations": 1219,
+      "theorems": 911,
+      "files": 101,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
         "Langlands.RealCoveringGroups.IsGKModule",
@@ -2873,8 +2999,8 @@
       "main_theorem": false
     },
     "ClassicalFPP.BottomLayerCartan.exists_selectedShiftedOccurrence_of_central_shiftedWeight_hc": {
-      "declarations": 7024,
-      "theorems": 5677,
+      "declarations": 7019,
+      "theorems": 5672,
       "files": 483,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
@@ -2890,8 +3016,8 @@
       "main_theorem": false
     },
     "ClassicalFPP.BottomLayerCartan.selected_lowest_inverse_of_central_projectedNorm_bound_hc": {
-      "declarations": 7071,
-      "theorems": 5724,
+      "declarations": 7066,
+      "theorems": 5719,
       "files": 482,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
@@ -2907,8 +3033,8 @@
       "main_theorem": false
     },
     "ClassicalFPP.BottomLayerCartan.selected_projectedParameter_eq_of_reverse_norm_bound_hc": {
-      "declarations": 3870,
-      "theorems": 3082,
+      "declarations": 3866,
+      "theorems": 3077,
       "files": 270,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
@@ -2924,9 +3050,9 @@
       "main_theorem": false
     },
     "ClassicalFPP.ABPTV.SelectedCohomologicalDatum.good_range_realization": {
-      "declarations": 912,
-      "theorems": 654,
-      "files": 84,
+      "declarations": 890,
+      "theorems": 639,
+      "files": 83,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
         "Langlands.RealCoveringGroups.IsGKModule",
@@ -2941,9 +3067,9 @@
       "main_theorem": false
     },
     "ClassicalFPP.ABPTV.SelectedCohomologicalDatum.separated_classical_realization": {
-      "declarations": 947,
-      "theorems": 672,
-      "files": 88,
+      "declarations": 925,
+      "theorems": 657,
+      "files": 87,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
         "Langlands.RealCoveringGroups.IsGKModule",
@@ -2958,9 +3084,9 @@
       "main_theorem": false
     },
     "ClassicalFPP.ABPTV.SelectedCohomologicalDatum.separated_typeA_realization": {
-      "declarations": 930,
-      "theorems": 663,
-      "files": 86,
+      "declarations": 908,
+      "theorems": 648,
+      "files": 85,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
         "Langlands.RealCoveringGroups.IsGKModule",
@@ -2975,9 +3101,9 @@
       "main_theorem": false
     },
     "ClassicalFPP.ABPTV.SelectedCohomologicalDatum.terminal_typeB_realization": {
-      "declarations": 953,
-      "theorems": 678,
-      "files": 90,
+      "declarations": 931,
+      "theorems": 663,
+      "files": 89,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
         "Langlands.RealCoveringGroups.IsGKModule",
@@ -2992,9 +3118,9 @@
       "main_theorem": false
     },
     "ClassicalFPP.ABPTV.SelectedCohomologicalDatum.terminal_typeD_realization": {
-      "declarations": 957,
-      "theorems": 682,
-      "files": 90,
+      "declarations": 935,
+      "theorems": 667,
+      "files": 89,
       "definitions_used": [
         "Langlands.RealCoveringGroups.IsHarishChandraModule",
         "Langlands.RealCoveringGroups.IsGKModule",
@@ -4292,6 +4418,141 @@
       "Classical.choice",
       "Quot.sound",
       "propext"
+    ],
+    "ClassicalFPP.Representations.compactHom_of_multiplicity_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.exists_common_selected_source_of_compact_multiplicity_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.nonempty_iso_of_irreducible_subquotients_of_compact_multiplicity_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.finrank_compactHom_eq_one_of_occurring_subquotient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.IsIrreducible.injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.IsIrreducible.surjective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.exists_factor_of_kernel_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.exists_factor_of_range_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.exists_invariantHermitianForm_of_dualMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.InvariantHermitianForm.nondegenerate_of_irreducible_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.endomorphism_scalar_of_finiteMultiplicity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.injective_of_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.surjective_of_epi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.isLimitKernelOfRange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.isColimitCokernelOfKer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.envelopingLinearMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.admissible_of_subquotient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.IsIrreducible.scalar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.finite_endomorphism_scalar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.ABPTV.endomorphism_scalar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.ABPTV.endomorphism_scalar_of_occurring_type": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.ABPTV.exists_infinitesimalCharacter_of_connected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.nonempty_iso_of_irreducible_quotients_of_compact_multiplicity_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.surjective_of_nonzero_of_irreducible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.SectionThree.pair_comparison_bijective_of_irreducible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.SectionThree.nonempty_iso_of_irreducible_subquotient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClassicalFPP.Representations.IsSubquotient.transfer_of_compactMultiplicity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
     ]
   },
   "induction_directory": {
@@ -4508,8 +4769,8 @@
     "SharedGK/HermitianForms/NormalizedForms.lean#L31": "ClassicalFPP.BottomLayerFormEmbedding.scalar_pos",
     "SharedGK/HermitianForms/NormalizedForms.lean#L54": "ClassicalFPP.ABPTV.IsLeviForm.real_smul",
     "SharedGK/HermitianForms/NormalizedForms.lean#L76": "ClassicalFPP.ABPTV.SignatureInclusion.normalized",
-    "SharedGK/HermitianForms/SignatureIndices.lean#L16": "ClassicalFPP.ABPTV.finite_isotypic",
-    "SharedGK/HermitianForms/SignatureIndices.lean#L63": "ClassicalFPP.ABPTV.SignatureComparison.inclusion",
+    "SharedGK/HermitianForms/SignatureIndices.lean#L17": "ClassicalFPP.ABPTV.finite_isotypic",
+    "SharedGK/HermitianForms/SignatureIndices.lean#L59": "ClassicalFPP.ABPTV.SignatureComparison.inclusion",
     "SharedGK/LieInduction/Cofree.lean#L65": "Langlands.HarishChandra.GK.solution_mem",
     "SharedGK/LieInduction/Cofree.lean#L70": "Langlands.HarishChandra.GK.evaluate_translate",
     "SharedGK/LieInduction/Cofree.lean#L82": "Langlands.HarishChandra.GK.shift_coefficients",
@@ -4554,10 +4815,10 @@
     "SharedGK/LowestTypes/CanonicalBottomLayer.lean#L27": "ClassicalFPP.ABPTV.selected_on_points",
     "SharedGK/LowestTypes/CanonicalBottomLayer.lean#L45": "ClassicalFPP.ABPTV.full_on_points",
     "SharedGK/LowestTypes/Correspondence.lean#L43": "ClassicalFPP.ABPTV.selected_of_selectedHC",
-    "SharedGK/LowestTypes/GoodRange.lean#L17": "Langlands.HarishChandra.GK.IsSubquotient.of_nonzero",
-    "SharedGK/LowestTypes/GoodRange.lean#L22": "Langlands.HarishChandra.GK.IsSubquotient.nonempty_iso",
-    "SharedGK/LowestTypes/GoodRange.lean#L55": "ClassicalFPP.ABPTV.isCohomologicallyInduced_iff",
-    "SharedGK/LowestTypes/GoodRange.lean#L68": "ClassicalFPP.ABPTV.isCohomologicallyInduced_iff_hc",
+    "SharedGK/Subquotients/SubquotientCriterion.lean#L88": "Langlands.HarishChandra.GK.IsSubquotient.of_nonzero",
+    "SharedGK/Subquotients/SubquotientCriterion.lean#L93": "Langlands.HarishChandra.GK.IsSubquotient.nonempty_iso",
+    "SharedGK/LowestTypes/GoodRange.lean#L28": "ClassicalFPP.ABPTV.isCohomologicallyInduced_iff",
+    "SharedGK/LowestTypes/GoodRange.lean#L41": "ClassicalFPP.ABPTV.isCohomologicallyInduced_iff_hc",
     "SharedGK/LowestTypes/HCTheorem.lean#L62": "ClassicalFPP.ABPTV.selectedHC_of_statement",
     "SharedGK/LowestTypes/InducingObject.lean#L45": "ClassicalFPP.ABPTV.corresponds_has_datum",
     "SharedGK/LowestTypes/LeviWeights.lean#L33": "ClassicalFPP.ABPTV.lowestLevi_iff",
@@ -4645,12 +4906,12 @@
     "SharedGK/MultiplicitySpaces/MultiplicitySignatures.lean#L103": "ClassicalFPP.ABPTV.IsMultiplicityForm.reindex",
     "SharedGK/MultiplicitySpaces/MultiplicitySignatures.lean#L113": "ClassicalFPP.ABPTV.MultiplicityTransfer.reindex",
     "SharedGK/MultiplicitySpaces/MultiplicitySignatures.lean#L151": "ClassicalFPP.ABPTV.MultiplicityTransfer.indices",
-    "SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean#L33": "ClassicalFPP.ABPTV.MultiplicityTransfer.inequalities",
-    "SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean#L51": "ClassicalFPP.ABPTV.exists_copy_equiv",
-    "SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean#L67": "ClassicalFPP.ABPTV.finite_compact_copies",
-    "SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean#L108": "ClassicalFPP.ABPTV.compactCopiesIso_inertia",
-    "SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean#L148": "ClassicalFPP.ABPTV.fullMultiplicityLayer_of_iso",
-    "SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean#L161": "ClassicalFPP.theorem23_identity_multiplicities",
+    "SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean#L34": "ClassicalFPP.ABPTV.MultiplicityTransfer.inequalities",
+    "SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean#L52": "ClassicalFPP.ABPTV.exists_copy_equiv",
+    "SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean#L68": "ClassicalFPP.ABPTV.finite_compact_copies",
+    "SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean#L104": "ClassicalFPP.ABPTV.compactCopiesIso_inertia",
+    "SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean#L144": "ClassicalFPP.ABPTV.fullMultiplicityLayer_of_iso",
+    "SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean#L157": "ClassicalFPP.theorem23_identity_multiplicities",
     "SharedGK/MultiplicitySpaces/MultiplicityVectors.lean#L22": "ClassicalFPP.ABPTV.IsMultiplicityForm.exists_signed_vector",
     "SharedGK/MultiplicitySpaces/MultiplicityVectors.lean#L47": "ClassicalFPP.ABPTV.IsMultiplicityForm.negative_in_layer",
     "SharedGK/MultiplicitySpaces/MultiplicityVectors.lean#L54": "ClassicalFPP.ABPTV.IsMultiplicityForm.negative_in_isotypic",
@@ -4762,9 +5023,13 @@
     "SharedGK/Subquotients/SubquotientCriterion.lean#L20": "Langlands.HarishChandra.GK.epi_of_surjective",
     "SharedGK/Subquotients/SubquotientCriterion.lean#L27": "Langlands.HarishChandra.GK.isSubquotient_iff",
     "SharedGK/Subquotients/SubquotientCriterion.lean#L41": "Langlands.HarishChandra.GK.simple_iff",
-    "SharedGK/Subquotients/SubquotientCriterion.lean#L95": "Langlands.HarishChandra.HC.simple_iff",
-    "SharedGK/Subquotients/Subquotients.lean#L24": "ClassicalFPP.Representations.admissible_of_subquotient",
-    "SharedGK/Subquotients/Subquotients.lean#L44": "ClassicalFPP.Representations.harishChandra_of_simple_subquotient"
+    "SharedGK/Subquotients/SubquotientCriterion.lean#L116": "Langlands.HarishChandra.HC.simple_iff",
+    "SharedGK/Subquotients/Subquotients.lean#L27": "ClassicalFPP.Representations.admissible_of_subquotient",
+    "SharedGK/Subquotients/Subquotients.lean#L41": "ClassicalFPP.Representations.harishChandra_of_simple_subquotient",
+    "SharedGK/Subquotients/SubquotientCriterion.lean#L147": "ClassicalFPP.Representations.IsIrreducible.injective",
+    "SharedGK/Subquotients/SubquotientCriterion.lean#L144": "ClassicalFPP.Representations.IsIrreducible.simple",
+    "SharedGK/Subquotients/SubquotientCriterion.lean#L153": "ClassicalFPP.Representations.IsIrreducible.surjective",
+    "SharedGK/Subquotients/SubquotientCriterion.lean#L159": "ClassicalFPP.Representations.IsSubquotient.toGK"
   },
   "digests": "SHA-256 of source bytes with line endings normalized to LF",
   "sources": {
@@ -4781,7 +5046,7 @@
     "AlgebraicFPP/CompactSubgroup.lean": "140853898c2c0fb39dd6d5a3256e59582affe8315e7cc08ebb5b761e27ebfe73",
     "AlgebraicFPP/CompactTopology.lean": "4d095317c43245f76acd73ff8a41a218f040a6dfa4580f44ef15554c8416a6a6",
     "AlgebraicFPP/Coordinates.lean": "d5988fa679e94a501a67ff0e4ca742b8a475940ca5a5f96441be100b9b68b23d",
-    "AlgebraicFPP/HCAdmissibleSchur.lean": "8986f6cac072182f67d9c734c6bec4ac6749129c173b4477c0539df980ad5581",
+    "AlgebraicFPP/HCAdmissibleSchur.lean": "c951f6031dd255fc06ee84a4c44106206922eab934372d4a9775a92127ce14e7",
     "AlgebraicFPP/HCAlgebraicHermitianScalarUniqueness.lean": "456812c2bfb03f70b0e173d3ad45fa0219ab0650ed0fa7c4b36f6c7060e58ad2",
     "AlgebraicFPP/HCBottomLayer.lean": "01fbfa877f01ebe4b34bfa7ed449957843aaf13fc936bb4ffc1cf5a237fcbf39",
     "AlgebraicFPP/HCBottomLayerApplications.lean": "d2156763aba532585c6e64032cee4dab3339e278aa47a9fc9180f538468d8b1b",
@@ -4790,7 +5055,7 @@
     "AlgebraicFPP/HCComparisonImageBottomLayerPairing.lean": "7159cf09f48ed9136bb04a392f931c1b87d1db1915b952140940f3b83dff2033",
     "AlgebraicFPP/HCComparisonImageOccurrence.lean": "2e57c6ae2df0e726fbc53c16f5e274f18fc435068e76a01bd7e47a752cdf1887",
     "AlgebraicFPP/HCConnectedBottomLayerFormNormalization.lean": "a362ef8a99a93b7eb521d656db569be3f5c2af500ae5f82afc9fdec629374747",
-    "AlgebraicFPP/HCConnectedHarishChandraCharacter.lean": "cb0d7c6f62f94eb10893c21cce6a520fb678ca4283b0b045c16189a0112bb2cd",
+    "AlgebraicFPP/HCConnectedHarishChandraCharacter.lean": "71a86a7b16b8738f1173ba1af07db011799bf60ae2ff7b1b5e096afc77c04f12",
     "AlgebraicFPP/HCCorrespondence.lean": "7759151235f7e37e16bcbf2ce0a693ff52da201600edd4819cd3851c2ab98140",
     "AlgebraicFPP/HCDegreeZeroLeviUniqueness.lean": "d4357cbbf8b95b5e038f662c4c905ff72af7bb40eb375f823c2917de97f901af",
     "AlgebraicFPP/HCDegreeZeroLowestType.lean": "c495a1a5073e32625b65160b5badc01b661fc3bfe196d85db74be768bd169d7e",
@@ -4870,10 +5135,10 @@
     "ClassicalFPP/AdjointTrace.lean": "e24faf9cab3e75f694fe6d4c423fc4e13bebe4a9360135873eb495193fadf678",
     "ClassicalFPP/AdjunctionChainMap.lean": "46f67b245dad4e48345c7c19c30e0550d5068b5a43953075f2284108d4e1c0ac",
     "ClassicalFPP/AdjunctionProjection.lean": "f88981df4729264f2183305aad06d36d0e968062ed69bfdf0b9f4d5b2ce95828",
-    "ClassicalFPP/AdmissibleSchur.lean": "8c0d20212350c763d99374bb1aec5bd0dd7dcc64cc44dc1a74d745a1cc605a13",
+    "ClassicalFPP/AdmissibleSchur.lean": "3ea559a4fe0a57817205f50ce80a7315f5f20a9b056cf85e0fa2396eaa971868",
     "ClassicalFPP/AffineSubgroupProductConnected.lean": "2ca2010dde668aa13ac0cb35e6e66932e5387464fbc01eae8ac8edfe448fc22b",
     "ClassicalFPP/AlgebraicCohomology.lean": "b0885a68e9a9335fb9ef1299cd34135435c34a0b868905e427b61e2eeb96f32c",
-    "ClassicalFPP/AlgebraicHermitianScalarUniqueness.lean": "6a6017c9b6a16ccd9914581e21116b44387a9580159fd32088a64e6b9b84334b",
+    "ClassicalFPP/AlgebraicHermitianScalarUniqueness.lean": "6f6139b5ccfbaa21f62dfc1a001101199692229ab970ce845368520905f1e45e",
     "ClassicalFPP/AlgebraicInductionCharacter.lean": "7120e145d6f9b156e6ed3436e22c938466c63e39112085228eabfd61b33b37d9",
     "ClassicalFPP/AlgebraicKnappStein.lean": "efc8cdc875bfe1ca052dcb72e4c6f35665fafbd9a8cdd246250a3341b2a288ee",
     "ClassicalFPP/AugmentationCotangent.lean": "5d93b676c34cb9cb498b7e9f24f7f384430a9b811b626197cd99a0ea45721273",
@@ -5099,8 +5364,8 @@
     "ClassicalFPP/CompactMixedCochainInvariants.lean": "fb0bb2884baf748f844c32cf4e490ca81d009daae9d7cab4273b6a5165d2078e",
     "ClassicalFPP/CompactMultiplicity.lean": "8ee31d6ba8f2c47944a84c74fc075c292308f550257db836c4ecd3dd1f95b9e1",
     "ClassicalFPP/CompactMultiplicityCoinvariants.lean": "c091b08975eae468c501d0d81a9e9fd36b3e2605765adeb9d88f05c2e945de62",
-    "ClassicalFPP/CompactMultiplicityOneQuotients.lean": "a94b6e8ee286fff0a0c3dfab845865a27e29e723fdb84f026399b483660a0c9c",
-    "ClassicalFPP/CompactMultiplicityOneSubquotients.lean": "dcec292e43f7569d330b83a64c0e85e60fc0bab011800b842a000d57f6d4abe2",
+    "ClassicalFPP/CompactMultiplicityOneQuotients.lean": "0018a645ffbf88807a2b06b5166826f0e37c39e2cdbb4462d0f7861ce4e41dd1",
+    "ClassicalFPP/CompactMultiplicityOneSubquotients.lean": "205d62474c2557b4e2a0f8a88f8b383ff0362e26b088bccc942d9085e7b2e458",
     "ClassicalFPP/CompactNilradicalCentralProjection.lean": "697e3ee5edabb82b19accde26f76553517d5a037ef31a4185b7f0ee8e9b63c22",
     "ClassicalFPP/CompactNilradicalCochainRationalComparison.lean": "e3cbed582765cd7411c01d9f59bd48a9c8e76aaf2fa2d3efb30fa2572f9f2b6a",
     "ClassicalFPP/CompactNilradicalCoefficientTensor.lean": "441b259787366b11b508a0c97005af5afd8160131e5302aa38905c77f3ed8991",
@@ -5193,7 +5458,7 @@
     "ClassicalFPP/CompactTypeNegativeRootWeightBasis.lean": "734378eff618e212b77178a379123b93a8fcdcee2950e9cb2b0ab5b8c535af93",
     "ClassicalFPP/CompactTypePairLift.lean": "0f4aa6fc42091786379fc02f649f3c0401e3ef909e9998603d350b3bf4c99c8f",
     "ClassicalFPP/CompactTypeQuotientDual.lean": "eaa3967f33bb5363019b1fd2c76adedd6aa48b7ad465f1a20a3d67737526f4fe",
-    "ClassicalFPP/CompactTypeSubquotientTransfer.lean": "cb180469c23e7b0a29aa3470d7b7b2bd36fbb0ea7aa7cdd7fc905de999dce02d",
+    "ClassicalFPP/CompactTypeSubquotientTransfer.lean": "90fff701803e853fabf0e795759b883752884a7c8204b5cb305d09d65d37aa43",
     "ClassicalFPP/CompactTypeTransport.lean": "2e5e5ada4cc03303aeb5818625f33f5cae7bd429e6b7bc62ddeaef9c2b15d8ca",
     "ClassicalFPP/CompactWeylInversionNorm.lean": "485a98d7e01dfec1f5efb5786dee2c743956e69ec0c2ea2c48c8ca767802eb91",
     "ClassicalFPP/CompactZuckermanComputation.lean": "705226f11f9ba4b078744a5c01052a2c1c52e3735e65c22903147705587a2bc2",
@@ -5329,7 +5594,7 @@
     "ClassicalFPP/FiniteCoefficientAdjoint.lean": "0330e98b01b8e906cc3371bdefe722698733ab86980dc270778bd4ad4d6c4ca5",
     "ClassicalFPP/FiniteCoefficientHopf.lean": "c6dbce5b6d2671993eb596907dd0e419ee234a4dbc1d471f813c62d33c993286",
     "ClassicalFPP/FiniteCoefficientStabilizer.lean": "3ca2e59194d79bff0726d0cca9b14ad2ae6a908d18e49e7e77c74a869d518f23",
-    "ClassicalFPP/FiniteCompactAverage.lean": "07b2bce09c7473f2c605cfbf5ddafe6168dcaba5d58cb039a1420ac9817fe7d4",
+    "ClassicalFPP/FiniteCompactAverage.lean": "a6b5e6811a9deba252bd74ffd0f0f3adde761e176f9442f3cbb225804d7b2584",
     "ClassicalFPP/FiniteCompactCochainLift.lean": "f54ab7e10f98ac91ca42863dbe054939a221503cd5cf76751390c66e609f1d7b",
     "ClassicalFPP/FiniteCompactCoefficientInduction.lean": "0ef9d1f0e06881fc7ef9a624ca5b0a475c1375e9f727dd3009fe4e76617d39ea",
     "ClassicalFPP/FiniteCompactNilradicalCohomologyLift.lean": "13d5dad6fdfbcf6cbc2fea79e72384616e691a06a632c29b5462c731d8709bed",
@@ -5374,7 +5639,7 @@
     "ClassicalFPP/GradedTripleTensorCoinvariants.lean": "91ccc8ac00b3a093dfacaed56b1e25e9a91ba487bf2445034278a63e3f190a7e",
     "ClassicalFPP/GradingParabolic.lean": "bc4e459f469571b28aa542f6c5213c505eda4ccb7e0f2aa2118d0e22638501d0",
     "ClassicalFPP/HarishChandraAutomorphism.lean": "1c4b27f2b7ca9ce392cdeb4a94ef354d4cdc226b97037f6ff41508195293db3d",
-    "ClassicalFPP/HarishChandraSubquotients.lean": "4b83bc532da2359a1c408ae891aad030a8f9bdd7648096bc5e2beb2a8641906e",
+    "ClassicalFPP/HarishChandraSubquotients.lean": "aad846d1daf735fe0a1718de4c7bd1915347be356b4d28f3ad9aeabbf597f5c3",
     "ClassicalFPP/HeckeDifferentialDefect.lean": "2741a356c275c67770988887ad798098503f4f6419121267cc71540ad9b0eccc",
     "ClassicalFPP/HeckeDifferentialIdeal.lean": "aa3606a33c6e13e84d1c5d5389005806e6709864d6741ed073ace0f902f80cc7",
     "ClassicalFPP/HeckeLieInclusion.lean": "a943d43e5d28ca9800548ef4b9c5d8244ee36431316f062b8350957f31a059ab",
@@ -5675,9 +5940,9 @@
     "ClassicalFPP/PairHermitianTranspose.lean": "fbbd7d5d816c5f6da7573a8210eab88672e6ff28a6942ae136929f5076c3916a",
     "ClassicalFPP/PairHomTensorEvaluation.lean": "ab0722a946727ae5e922f5705332981e920d639594a9859e06185834f7b0820d",
     "ClassicalFPP/PairHomTensorRange.lean": "b45ffee89417b1cdf79ab59f132b1446c7d7a696d801a0f55f5e0f4fc8f75cdd",
-    "ClassicalFPP/PairInvariantHermitianDual.lean": "7ffbf48af4a7664f1cc46668b72e83ab187c26412be44ee7bdb99adc31d38fa0",
+    "ClassicalFPP/PairInvariantHermitianDual.lean": "ab2a24c93e5538f06c0c487989e9a9b27c3127b82eeda94f31bd3ffbe6fd1fff",
     "ClassicalFPP/PairIrreducibleSubquotientOfVector.lean": "9d1e7a46dbb3bdced3569e3b67a9a58cfde5c5e7a8e3f166601c1c339c189a02",
-    "ClassicalFPP/PairKernels.lean": "9a7c7d4dc67c3b8ffc1e30a262619ebe14864b86bad059125be519b4a7f3e244",
+    "ClassicalFPP/PairKernels.lean": "2e6134128c773f98abbbcfb5386f3ef731823038b4461fc2c074ecc653ada1a7",
     "ClassicalFPP/PairMultiplicityCohomology.lean": "a17f7bbd1f47cfedde47535ec03fa181cf89c3b4b54cd5b3d57225fbcfa1082c",
     "ClassicalFPP/PairNilradicalCohomologyCentralAction.lean": "5e195ba5effa152b4c38aa2ad7b61247659e46cf811b7284df61bee9ad858c4f",
     "ClassicalFPP/PairProducts.lean": "ae9d28e260e417bd0ebd7e8668170163373ab709519a815d36ed4345b60f2883",
@@ -5766,7 +6031,7 @@
     "ClassicalFPP/PositiveRootSubalgebraSigns.lean": "0edd6513a5ba8c0102701cb31815c02b90f42a8529e8ab58f755b271dfa5a614",
     "ClassicalFPP/PrescribedAmbientMultiplicity.lean": "ba442b955bd79a40da78f7ad78fc911f3e6dd9e3a548e7950a35993847b116a5",
     "ClassicalFPP/PrescribedBottomLayerHermiticity.lean": "39276e3a3777b5e0b158f4859e71bc0515be8eb5ffadf6a7121c84bd3c2392ce",
-    "ClassicalFPP/PrescribedLeviAdmissibilityAndUniqueness.lean": "852cb080263f0c088317ab9b00dcb119e9728e02644d0620a14689cb060dc9c3",
+    "ClassicalFPP/PrescribedLeviAdmissibilityAndUniqueness.lean": "20287d87bc7ab559eeb683055e678b2d58087387ac0e21f7fdeaeaff8ad381c4",
     "ClassicalFPP/PrescribedLeviCohomologyMultiplicity.lean": "0da3227cdedba2a577f20b12809de0f765533b167adaf4e99990470f046521bf",
     "ClassicalFPP/PrescribedLeviCohomologySurvival.lean": "ad8d4f1ad974d8ba9e578a041783d4a29b59abd72f95ed9a19b21546239ed003",
     "ClassicalFPP/PrescribedLeviLowestCohomologySurvival.lean": "7e58b04c409afae4a267e1f380692253379ae2736d5a0f88dbebb99432ee5a06",
@@ -6127,7 +6392,7 @@
     "ClassicalFPP/SectionThreeGapTransfer.lean": "15122bca0456b656963114d01bb11b8d265f42106962450335b0dfebcc1e6495",
     "ClassicalFPP/SectionThreeGoodRangeRealization.lean": "5c1cca909e9f76a46ee5e8e73795b2d2dc2dd1b446f1051b4d14a0eca63feec9",
     "ClassicalFPP/SectionThreeRange.lean": "c2c96d69de8dcd786a7ed1ae11deafbf29e38fad708bf5ac10b13d9db41c6b77",
-    "ClassicalFPP/SectionThreeRealization.lean": "53a2aa9603701c73be1dc60a12ebc5705239d0f733ec9483019e1c0abc774867",
+    "ClassicalFPP/SectionThreeRealization.lean": "57da04de79a6fed4603bf48ab51bf0717cc71c9b3466d36c7b4b375a28f9a233",
     "ClassicalFPP/SectionThreeReordering.lean": "fbb9f742e80f36305ebaeee98c902f75872bb93c7a28708bd9e26c8b0952a8f2",
     "ClassicalFPP/SectionThreeSignatureTransfer.lean": "fa994791f797886a2b186a5de5381a736b321ba39e685ffe8d2acd291b837e1e",
     "ClassicalFPP/SectionThreeSpectral.lean": "549e42262a10f60e98b28ef6f0183127cbb3312c34fdd59bd7fd992d0b5548f1",
@@ -6142,7 +6407,7 @@
     "ClassicalFPP/SelectedBottomLayerRealization.lean": "c9a1f34d1459debe16b881a05c4e95060e233360fe41b950cd7185f4052ea48d",
     "ClassicalFPP/SelectedCompactTypeHom.lean": "fd85425b740c5b743d412d9f81d2826c859c7d8bf231cbc97951de71483dc4d1",
     "ClassicalFPP/SelectedComparisonHermitianForm.lean": "32d5d61cf98eb3464a0f8c714110c58a037e9bcdf29bf2e8bc0de1a2ae356821",
-    "ClassicalFPP/SelectedConstituentCommonSource.lean": "c2e514c642000487a315e241a2da23538c0e8a423be6058796df0452d7d172c2",
+    "ClassicalFPP/SelectedConstituentCommonSource.lean": "58528e07dd2f026013dddf6b6460327bd8e7162174952ca3166f8f16d292eb13",
     "ClassicalFPP/SelectedConstituentInvariantMultiplicity.lean": "a4845f3bf52e13f3836e2d6281341d1af73f3847a99c22d2930bf090a6708f50",
     "ClassicalFPP/SelectedDeformationNegativity.lean": "d34380066f6fed3a3f6746231be5523f27c8ab9f4a241760f9091183645deaba",
     "ClassicalFPP/SelectedDetectingDimension.lean": "7c2258ff9939ef07cf42da6525fa056b7f83295261cafba60daa8a541b115212",
@@ -6152,7 +6417,7 @@
     "ClassicalFPP/SelectedNilradicalCycleTransfer.lean": "f588125bf97355bdff7c330f8ee33a29909c4ffc585534e161684c543ad8627d",
     "ClassicalFPP/SelectedProjectedLowestType.lean": "6fa9d1de4601503530acc6cc55e5f6a44beae1457e2f7dac53f3bd216c6d0e45",
     "ClassicalFPP/SelectedQuotientPairing.lean": "bab655a2fae9bee8c52f82e0e566ac31877e44f27da58512d11f508ec71ef58a",
-    "ClassicalFPP/SelectedQuotientRadical.lean": "3516c216523e2de530a6a1134d56c610548d644033f35f1ada8654e75c675df7",
+    "ClassicalFPP/SelectedQuotientRadical.lean": "3bb1dee8a8fc287751a148d8d85ca48a404c2c22036500c0f023cc44d0f0118c",
     "ClassicalFPP/SelectedRelativeIrreducible.lean": "87564d7b67a5b8034c7de012ca0f4c4c437b2f9814f19d8ad902d1eaf9c73ad9",
     "ClassicalFPP/SelectedReordering.lean": "15519b3c90bd46a8f0a6284c9bb0db5447f48329da8962893213462aafdf4634",
     "ClassicalFPP/SelectedReversePairing.lean": "4b46af1d84dbcdc5ca6c1b80a9017066943fa8708de3a3c49a3faed0f6abff17",
@@ -6314,7 +6579,7 @@
     "SharedGK/HermitianForms/JointForms.lean": "71b5880c0c8cd0e454f943895b5d11647df4660b3f678c545a8428dbb2d3f87d",
     "SharedGK/HermitianForms/LeviForms.lean": "632816b9c7dd2f9d2b8029a9757cfef93d5ed7acd7cbd1ecb27d579cecd0c900",
     "SharedGK/HermitianForms/NormalizedForms.lean": "0a84a112b00daf0383fbbc1f0be5c8e86b67803ef9ad32e4e6a38f6a67de7f07",
-    "SharedGK/HermitianForms/SignatureIndices.lean": "88b6491d78bedd8c591a79667aab811ab931f87a874edbe144b4400ade4963e6",
+    "SharedGK/HermitianForms/SignatureIndices.lean": "a6b5e201d759b5f7b28c06e3493da95f14468db0f0072cf1cdcfda2620554c68",
     "SharedGK/LieInduction/Cofree.lean": "93487c6e0463bb721e7e6aa6764c133569efb30ae78012883085f5143e6331b8",
     "SharedGK/LieInduction/GeneratorExtension.lean": "43e6d1d3d6fa58ccfc03c41bac19ff589fbc3b77bf9273351ae5744da5a441e4",
     "SharedGK/LieInduction/InducedActions.lean": "68882b95b05667d7ebe69f1c7b61b09229cf501450f3108a72ab379e5c102776",
@@ -6330,7 +6595,7 @@
     "SharedGK/LowestTypes/BottomLayer.lean": "969ec85124eb5112d55bc7de8d47a10b1da3ad3c6d127b1ea25cd03bf6d3eff8",
     "SharedGK/LowestTypes/CanonicalBottomLayer.lean": "5186997b769946b07bd9677b1470fd01644b1540d9f551cb1063005b451c7e6e",
     "SharedGK/LowestTypes/Correspondence.lean": "ef3d3c020ce65bc419a597d1ace407dce0e6ad0c3e9498f38f269d81dc3c05c7",
-    "SharedGK/LowestTypes/GoodRange.lean": "e7ba26e4cfbd38e92f224fa09ccb4e04198c44456f7d0aa371d396951701869e",
+    "SharedGK/LowestTypes/GoodRange.lean": "553c0102058ebe5da9f158ae2437bd957db23c320962f0d4e72ebe3d57ce3eb3",
     "SharedGK/LowestTypes/HCTheorem.lean": "fe9140a68fcb954fec538b7f953e01ff61d72a32906e9420e611ef4abbbb8be6",
     "SharedGK/LowestTypes/InducingObject.lean": "d08eb94e996c0e4ae2e44af652a473ee3ed2377e532c852fc100eef249f8d060",
     "SharedGK/LowestTypes/LeviWeights.lean": "1b20e4388a3033e87cba06d0626e31661733621ead650ae55f6824962004a8e1",
@@ -6355,7 +6620,7 @@
     "SharedGK/MultiplicitySpaces/MultiplicityNondegenerate.lean": "b285aba11b8b142f8155ce23d6c982ef7cdea96d8b21eb6c4d85becd1a3dc22b",
     "SharedGK/MultiplicitySpaces/MultiplicityNormalization.lean": "136774a4527e0a29173bf44bed2de9b249a20a96dbdd8f267d97e7ac8faab7d9",
     "SharedGK/MultiplicitySpaces/MultiplicitySignatures.lean": "801f6e746e6936b834f85e22d05847292c169296eb5808c882fd47310ad3bd94",
-    "SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean": "ade6bc1ef758df1150a49c1968490608a39fa36d2f3764de65cf99dacb409cc0",
+    "SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean": "124bafa540938544ad2397a4810d3dacde759bea62fe806145f2115cc90a75d5",
     "SharedGK/MultiplicitySpaces/MultiplicityVectors.lean": "202d7824da9367a84e618f86718aa3bbaa0ffaf29263aad111ad76b0247b0490",
     "SharedGK/Normalization/Normalization.lean": "e8665ddad93432a539fe607cfa41444cd539bddad6e9337d63bfcefd94af4be7",
     "SharedGK/Normalization/Opposed.lean": "a21f6c1786961ffeb344c6ebb4e92a66887164fe72722c49ae231c010566060a",
@@ -6390,8 +6655,8 @@
     "SharedGK/Subquotients/JointIsotypic.lean": "9093fe5a0993be1026e2c42d48a60bdeccb0c58a462ab5a611f9067798b1f3c5",
     "SharedGK/Subquotients/Multiplicities.lean": "3f4a1ad55017a00cf2e8c03eb04dcdaa4087ef5ccc22c117b0b6b1e197b14ec5",
     "SharedGK/Subquotients/Subobjects.lean": "98e7ca8b88a5baf4cd76eec8027107bfc3fb833fc787b480d544c34f2b31ab02",
-    "SharedGK/Subquotients/SubquotientCriterion.lean": "792ec2d26fc5bd671821383ae04ff2216389a646e424ef608acfdcf8ac372c7f",
-    "SharedGK/Subquotients/Subquotients.lean": "dad4ecb2a462a9394ecb694eb3594e94367923aa2744cf66f6504fc8a943e8f1",
+    "SharedGK/Subquotients/SubquotientCriterion.lean": "95a025940e9e54460c1208ad549286594baab213e6e60050ffc185bc9a834cc9",
+    "SharedGK/Subquotients/Subquotients.lean": "617d8223dd6919c4f99da9454ab0b1fcc1a7524f3fb9bd04b873ec965a98773f",
     "lake-manifest.json": "cc73e47a2378a0864b5141cd10e3f29705ef94518f542bbb10eb2156a58033fe",
     "lakefile.lean": "4936c6cab58283541b7e49ed873b92354798e8659e727bb5954ac0031ec5f5de",
     "lean-toolchain": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b",
@@ -6447,10 +6712,15 @@
     "vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/Enveloping.lean": "f6bd4462e65082be62c7438a601e67b6c6a9feacfeb58ef9720154a5637ea93a",
     "vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/Exact.lean": "9a3ffe8424800384cabd186df0a05bf54546cb77915c6fa65692280c19d14c2b",
     "vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/Hom.lean": "27bf06041b272f1dd000f7d959e52a32aa7e812e6cd90021f4eb31e05d1b976e",
+    "vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/InfinitesimalCharacters/HarishChandraCenter.lean": "545f730988c2e8b9cbdb126e68cfc86918172b36bf71b18abeac0c8acbf9b337",
+    "vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/Isotypic.lean": "d17ce66ce4f4280026819e3f719043d4dd450caffe10ce7940acb442ea03fe2e",
+    "vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/KTypes/FiniteMultiplicity.lean": "517ff67e4c079c6951f8761bf0f6ee9482c0803db0532b012dece717b1b8d4d8",
+    "vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/Modules/AdmissibleCommutant.lean": "02a874b0e51fa6371b50e4a76400a8b20bc2c91afdba6ebac97c241dd72506c1",
     "vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/Noetherian.lean": "1647863d5b10a756698eb433519c8b5cc74470e20707d382f60ec9c9302d6a1a",
     "vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/PairActions.lean": "0eb902d6743e58400fdd12d5a15402a92375f4d6e95d00f570b36d1b43fa9873",
     "vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/Relations.lean": "f4549b7b58428c9403f0935518664f7c89e9a95eab5b23f19520398db8be4cd9",
     "vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/Serre.lean": "a667e1d7bf6f2990695e132dae06cadb6cf2d5ed39ed2c476608c72dfd51337b",
+    "vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/SimpleQuotients.lean": "d2fcf680fa286c5acbd1c21392065973d6ea713ffba6339bc1c3a358fbc94d73",
     "vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/Subquotient.lean": "2bb3a8a4cd5877cf5bb7798b2c64213bc753c760f14d7ea930cdffaf2fe44844",
     "vendor/ABPTV/LanglandsLean/RepresentationTheory/RealCoveringGroups/AlgebraActionRestriction.lean": "6946417e9de17a20d0f51db05ca10aac48fd5216636e4c93bed134e59e7c87df",
     "vendor/ABPTV/LanglandsLean/RepresentationTheory/RealCoveringGroups/AlgebraicAdjointComparison.lean": "811525ce9db781c041432ecb3bdb288f280ea0a177cec158dc731ee34a5cd0aa",
@@ -6671,12 +6941,11 @@
     "vendor/ABPTV/LanglandsLean/RepresentationTheory/RealCoveringGroups/VermaSingularVectors.lean": "de6eacf4a15ca36af3dd856caef2725646e3b52c4f7024947d9620006cfaac0b",
     "vendor/ABPTV/LanglandsLean/RepresentationTheory/RealCoveringGroups/WeylWeightMultiplicity.lean": "a7a20dee5bd58b9eb7b751f71301a9ad631ce05130085c6d9f53ab0724ecd153",
     "vendor/ABPTV/LanglandsLean/RepresentationTheory/RealCoveringGroups/WeylWeightSet.lean": "456833c4e36458e79bd369b04ee5026556d199bb13d236178f6e05dd79980956",
-    "vendor/ABPTV/SOURCES.json": "7c5bd2cdc5eff32cb80e13eb72f2dcb36f2589aad049946e7ce938d51f9b5209",
-    "verification/Axioms.log": "4336348262ad425044eecb095d27d0717904ad0a73f8f99cfe84c4a68147001e",
+    "vendor/ABPTV/SOURCES.json": "de42ed92e3c420ebb867036eda15aea1c3766f68d39bee8660881e0aaa7e2a0a",
+    "verification/Axioms.log": "0480d953cc675e5e5335d3d476d0972a5aacfe937f70d98c5fc8ec427d5fe150",
     "verification/Replay.lean": "a18bf76af15e0c808575196f14b94dfdda43eee3ad9609919db5b38fcf301fa9",
-    "verification/Replay.log": "7bb811b2e20943204feead4866d1d5ff209d20115204ec7ad8ba3691c52b4b0b",
-    "verification/ReplayModules.tsv": "338b9cc35a16c3a814467e8edae843ce12bc410341c6268ad886a288636d6d79",
-    "verification/Theorem23.lean": "0caa0b137f5d3843842f8d9649367e8f1a809e7cd5c335bf0b778f81a6dd26e6",
-    "verification/check.py": "e34c1354a07e66dbb21f4913680514bbe5dfd89c678a20e7cd790135da25533d"
+    "verification/ReplayModules.tsv": "7ce683598cc43e6073f3f90b07a9cfb9dae118d614d490ea193d16cdb3ef515f",
+    "verification/Theorem23.lean": "1c9dfa8584853250ce8187ce41400060a67ca29bb36eba93a3fe488042dd85c4",
+    "verification/check.py": "11d4f730f46c29a906d409f09e69c9723e11d037f9c5929a0dfdbc01ba8e6df9"
   }
 }

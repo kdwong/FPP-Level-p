@@ -1,3 +1,4 @@
+import SharedGK.Subquotients.SubquotientCriterion
 import ClassicalFPP.PairHermitianFormDescent
 import ClassicalFPP.PairKernels
 import ClassicalFPP.HarishChandraSubquotients
@@ -30,8 +31,6 @@ theorem nondegenerate_of_irreducible_pair (hA : AlgebraicPointsSeparate A)
     rw [← H.toDualMorphism_evaluation hA hP v w]
     change restrictedHermitianEvaluation Y γ hA hP (linearMap f w) v = 0
     simp only [hz, linearMap_zero, LinearMap.zero_apply, map_zero]
-  letI := Y.coaction
-  let K := linearKernel f
   have hright : H.toForm.SeparatingRight := by
     intro v hv
     have hz : linearMap f v = 0 := by
@@ -39,15 +38,7 @@ theorem nondegenerate_of_irreducible_pair (hA : AlgebraicPointsSeparate A)
       ext w
       rw [map_zero, LinearMap.zero_apply]
       exact (H.toDualMorphism_evaluation hA hP w v).trans (hv w)
-    rcases hY.2 K.carrier K.stable with hb | ht
-    · have hmem : v ∈ K.carrier := hz
-      simpa only [hb, TauCeti.Subcomodule.mem_bot] using hmem
-    · exfalso
-      apply hf
-      apply Representations.hom_ext
-      ext w
-      have hmem : w ∈ K.carrier := ht ▸ TauCeti.Subcomodule.mem_top w
-      exact hmem
+    exact hY.injective f hf (hz.trans (map_zero (linearMap f)).symm)
   exact ⟨fun v hv ↦ hright v fun w ↦ H.hermitian.eq_iff.mp (hv w), hright⟩
 
 /-- For an irreducible quotient, a nonzero invariant Hermitian form

@@ -154,6 +154,6 @@ restriction to $M_I(V)$ is required. $\square$
 The formal statements are [`theorem23_left_multiplicities`](../AlgebraicFPP.lean#L198) and
 [`theorem23_multiplicity_signature`](../AlgebraicFPP.lean#L214). For the full parabolic
 the [degree-zero identifications](../SharedGK/FullParabolic/README.md)
-give equality by [`theorem23_identity_multiplicities`](../SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean#L161).
+give equality by [`theorem23_identity_multiplicities`](../SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean#L157).
 
 [All formulations](../AlgebraicFPP.lean) · [Verification](../verification/README.md#verification) · [Catalogue](README.md)

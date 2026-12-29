@@ -1,3 +1,4 @@
+import SharedGK.Subquotients.SubquotientCriterion
 import ClassicalFPP.GoodRangeUnitaryReflection
 import ClassicalFPP.PairHermitianTranspose
 import ClassicalFPP.RationalHermitianForm
@@ -138,8 +139,6 @@ private theorem exists_fixed_dualMap (f : X ⟶ D) (hf : f ≠ 0) :
 private theorem dualPairing_nondegenerate (hX : X.IsIrreducible)
     (f : X ⟶ D) (hf : f ≠ 0) (ht : tr f = f) :
     (dualPairing X γ hB hP f).Nondegenerate := by
-  letI := X.coaction
-  let S := stableKernel (morphism_intertwines f)
   have hb : (dualPairing X γ hB hP f).IsSymm :=
     (invariantHermitianFormOfFixedDualMap X γ hB hP f ht).hermitian
   have hright : (dualPairing X γ hB hP f).SeparatingRight := by
@@ -147,16 +146,7 @@ private theorem dualPairing_nondegenerate (hX : X.IsIrreducible)
     have he : E (linearMap f v) = 0 := LinearMap.ext hv
     have hz : linearMap f v = 0 :=
       (restrictedHermitianEvaluation_injective X γ hB hP) (he.trans (E).map_zero.symm)
-    rcases hX.2 S.carrier S.stable with hS | hS
-    · have hs : v ∈ S.carrier := hz
-      simpa only [hS, TauCeti.Subcomodule.mem_bot] using hs
-    · exfalso
-      apply hf
-      apply hom_ext
-      apply LinearMap.ext
-      intro w
-      have hw : w ∈ S.carrier := hS ▸ TauCeti.Subcomodule.mem_top w
-      exact hw
+    exact hX.injective f hf (hz.trans (map_zero (linearMap f)).symm)
   exact ⟨fun v hv ↦ hright v fun w ↦ hb.eq_iff.mp (hv w), hright⟩
 
 /-- A nonzero map from an irreducible algebraic joint module to its rational

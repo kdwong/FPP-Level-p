@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.HarishChandra.InfinitesimalCharacters.HarishChandraCenter
 import ClassicalFPP.AdmissibleSchur
 import ClassicalFPP.CartanPairConnectedIntertwiners
 import AlgebraicFPP.HCForms
@@ -28,33 +29,21 @@ theorem exists_infinitesimalCharacter_of_connected (hX : (ABPTV.inCoordinates (P
     (hA : RationalComodule.AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
     (hconn : ∀ e : ℂ ⊗[ℝ] A₀, e * e = e → e = 0 ∨ e = 1) :
     ∃ χ : Z →ₐ[ℂ] ℂ, HasInfinitesimalCharacter X.obj.lieAction χ := by
-  let Y := (ABPTV.inCoordinates (P := P.pairCoordinates) ρX X)
+  let Y := inCoordinates (P := P.pairCoordinates) ρX X
+  let := Y.coaction
+  have := (Representations.simple_iff Y).mp hX
+  apply (Y.isHC_iff.mp X.property).exists_infinitesimalCharacter
+  intro z
   let d := UniversalEnvelopingAlgebra.lift ℂ Y.action
-  let _ := Y.coaction
-  let _ : Nontrivial X.obj.V := hX.1
-  have hscalar (z : Z) : ∃ a : ℂ, d z.val = a • LinearMap.id := by
-    let f := d z.val
-    have hf (x : 𝔤) (v : X.obj.V) : f (Y.action x v) = Y.action x (f v) := by
-      have h := congrArg d (Subalgebra.mem_center_iff.mp z.property
-        (UniversalEnvelopingAlgebra.ι ℂ x))
-      rw [map_mul, map_mul] at h
-      change d (UniversalEnvelopingAlgebra.ι ℂ x) * f =
-        f * d (UniversalEnvelopingAlgebra.ι ℂ x) at h
-      simp only [d, UniversalEnvelopingAlgebra.lift_ι_apply] at h
-      exact (congrArg (fun F : Module.End ℂ X.obj.V ↦ F v) h).symm
-    have hc := P.colinear_of_compactTangentIntertwining hA hconn f (fun D v ↦ by
-      have hD (w : Y.V) : Y.action (P.inclusion D) w =
-          RationalComodule.lieAction Y.V D w := LinearMap.congr_fun (Y.differential D) w
-      rw [← hD v, ← hD (f v)]
-      exact hf (P.inclusion D) v)
-    exact ABPTV.endomorphism_scalar X hX hA (Representations.ofMap f ⟨hf, hc.symm⟩)
-  let D : Z →ₐ[ℂ] Module.End ℂ X.obj.V := d.comp (Subalgebra.center ℂ U).val
-  let s := Algebra.ofId ℂ (Module.End ℂ X.obj.V)
-  let e := AlgEquiv.ofInjectiveField s
-  let F := D.codRestrict s.range (fun z ↦ by
-    obtain ⟨c, hc⟩ := hscalar z
-    exact ⟨c, hc.symm⟩)
-  refine ⟨e.symm.toAlgHom.comp F, fun z v ↦ ?_⟩
-  exact (congrArg (fun T : s.range ↦ T.val v) (e.apply_symm_apply (F z))).symm
+  let f := d z.val
+  have hc := P.colinear_of_compactTangentIntertwining hA hconn f (fun D v ↦ by
+    have hD (w : Y.V) : Y.action (P.inclusion D) w =
+        RationalComodule.lieAction Y.V D w := LinearMap.congr_fun (Y.differential D) w
+    rw [← hD v, ← hD (f v)]
+    have h := congrArg d ((Subalgebra.mem_center_iff.mp z.property)
+      (UniversalEnvelopingAlgebra.ι ℂ (P.inclusion D))).symm
+    simpa only [f, d, map_mul, UniversalEnvelopingAlgebra.lift_ι_apply, Module.End.mul_apply]
+      using DFunLike.congr_fun h v)
+  exact (Representations.colinear_iff Y Y f).mp hc
 
 end ClassicalFPP.ABPTV

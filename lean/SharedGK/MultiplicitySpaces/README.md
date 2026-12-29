@@ -9,7 +9,7 @@ $$
 M_I(V)=\{f\in M_X(V):f(V)\subseteq I\}.
 $$
 This definition uses the given inclusion $I\subseteq X$. The
-[identification with comodule intertwiners](MultiplicitySpaces.lean#L51)
+[identification with comodule intertwiners](MultiplicitySpaces.lean#L52)
 preserves evaluation. For the positive and negative indices of a form we use
 the [inertia convention](../HermitianForms/).
 
@@ -100,7 +100,7 @@ To import the first file, use `import SharedGK.MultiplicitySpaces.MultiplicitySi
 | [MultiplicityVectors](MultiplicityVectors.lean) | Negative vectors obtained from negative multiplicities in the selected image | [`IsMultiplicityForm.negative_in_layer`](MultiplicityVectors.lean#L47) |
 | [MultiplicityBound](MultiplicityBound.lean) | A bound for definite subspaces in the isotypic component | [`IsMultiplicityForm.mul_definiteIndex_le`](MultiplicityBound.lean#L60) |
 | [MultiplicityIsotypic](MultiplicityIsotypic.lean) | The dimension factor relating the two signatures | [`IsMultiplicityForm.isotypic_inertia`](MultiplicityIsotypic.lean#L51) |
-| [MultiplicitySpaces](MultiplicitySpaces.lean) | Transport of multiplicity forms and both indices for the full parabolic | [`theorem23_identity_multiplicities`](MultiplicitySpaces.lean#L161) |
+| [MultiplicitySpaces](MultiplicitySpaces.lean) | Transport of multiplicity forms and both indices for the full parabolic | [`theorem23_identity_multiplicities`](MultiplicitySpaces.lean#L157) |
 | [LeftMultiplicitySignatures](LeftMultiplicitySignatures.lean) | Both inequalities for the selected constituent of left induction | [`selectedLeftWithMultiplicities`](LeftMultiplicitySignatures.lean#L156) |
 
 ## Lemmas and theorems
@@ -117,7 +117,7 @@ To import the first file, use `import SharedGK.MultiplicitySpaces.MultiplicitySi
 - **MultiplicityVectors** — [`IsMultiplicityForm.exists_signed_vector`](MultiplicityVectors.lean#L22), [`IsMultiplicityForm.negative_in_layer`](MultiplicityVectors.lean#L47), [`IsMultiplicityForm.negative_in_isotypic`](MultiplicityVectors.lean#L54)
 - **MultiplicityBound** — [`orthonormal_basis_of_positive_reference`](MultiplicityBound.lean#L45), [`IsMultiplicityForm.mul_definiteIndex_le`](MultiplicityBound.lean#L60)
 - **MultiplicityIsotypic** — [`definiteIndex_pos_iff`](MultiplicityIsotypic.lean#L18), [`IsMultiplicityForm.isotypic_inertia`](MultiplicityIsotypic.lean#L51), [`IsMultiplicityForm.negative_in_isotypic_iff`](MultiplicityIsotypic.lean#L73)
-- **MultiplicitySpaces** — [`MultiplicityTransfer.inequalities`](MultiplicitySpaces.lean#L33), [`exists_copy_equiv`](MultiplicitySpaces.lean#L51), [`finite_compact_copies`](MultiplicitySpaces.lean#L67), [`compactCopiesIso_inertia`](MultiplicitySpaces.lean#L108), [`fullMultiplicityLayer_of_iso`](MultiplicitySpaces.lean#L148), [`theorem23_identity_multiplicities`](MultiplicitySpaces.lean#L161)
+- **MultiplicitySpaces** — [`MultiplicityTransfer.inequalities`](MultiplicitySpaces.lean#L34), [`exists_copy_equiv`](MultiplicitySpaces.lean#L52), [`finite_compact_copies`](MultiplicitySpaces.lean#L68), [`compactCopiesIso_inertia`](MultiplicitySpaces.lean#L104), [`fullMultiplicityLayer_of_iso`](MultiplicitySpaces.lean#L144), [`theorem23_identity_multiplicities`](MultiplicitySpaces.lean#L157)
 - **LeftMultiplicitySignatures** — [`inequalities_of_rational_pairing`](LeftMultiplicitySignatures.lean#L52), [`multiplicities_of_datum`](LeftMultiplicitySignatures.lean#L79), [`unique_of_left_correspondence`](LeftMultiplicitySignatures.lean#L123), [`selectedLeftWithMultiplicities`](LeftMultiplicitySignatures.lean#L156)
 
 </details>
