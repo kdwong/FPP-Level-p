@@ -403,7 +403,7 @@ set_option backward.isDefEq.respectTransparency.types true
 /-- The derivative and the adjoint coaction of the actual ordinary
 compact stabilizer are fixed under the same quarter turns. -/
 theorem centralOrdinaryQuarterTurns_outer_compact
-    {P₁ : PairCoordinates O g} (r : PairCoordinates.CompactRestriction (P).pairCoordinates P₁)
+    {P₁ : GKCoordinates O g} (r : GKCoordinates.CompactRestriction (P).pairCoordinates P₁)
     (hr : r.coordinate = rO) :
     OrdinaryInduction.SRV.FixedInducingCompact
       («A» := ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra n) («B» := O) (h := g)

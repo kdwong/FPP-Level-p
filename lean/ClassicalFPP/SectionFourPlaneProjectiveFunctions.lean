@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.Analysis.Complex.Circle
 import Mathlib.Analysis.Complex.Isometry
 import Mathlib.Analysis.Normed.Module.FiniteDimension

@@ -46,7 +46,7 @@ theorem plane_comp_nonzero_of_equiv
 
 theorem plane_pair_action_of_compact_differential
     {B g U : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup U] [Module ℂ U] {P : PairCoordinates B g} (S : GKModule P)
+    [AddCommGroup U] [Module ℂ U] {P : GKCoordinates B g} [P.Presentation] (S : Representations P)
     (c : TauCeti.Comodule ℂ B U) (σ : Representation ℂ (WithConv (B →ₐ[ℂ] ℂ)) U)
     (hsep : AlgebraicPointsSeparate B)
     (hσ : ∀ p u, pointRepresentation c p u = σ p u)

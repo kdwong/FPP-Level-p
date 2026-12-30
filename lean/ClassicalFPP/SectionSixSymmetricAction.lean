@@ -23,10 +23,10 @@ local notation "o" => (⟨0, Set.mem_Ici.mpr (le_refl (0 : ℝ))⟩ : Ray)
 local notation "oneRay" => (⟨1, Set.mem_Ici.mpr (zero_le_one (α := ℝ))⟩ : Ray)
 
 variable {A g₀ K : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g₀] [LieAlgebra ℝ g₀]
-  [Group K] {P : PairCoordinates (ℂ ⊗[ℝ] A) (ℂ ⊗[ℝ] g₀)}
+  [Group K] {P : GKCoordinates (ℂ ⊗[ℝ] A) (ℂ ⊗[ℝ] g₀)} [P.Presentation]
   {κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ)}
   {γ : PairConjugation P}
-  {S J : Ray → GKModule.{0} P}
+  {S J : Ray → Representations.{0} P}
 
 namespace CompactAction
 

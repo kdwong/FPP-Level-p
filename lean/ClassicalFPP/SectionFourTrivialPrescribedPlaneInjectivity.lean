@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourTrivialPlaneWallGeometry
 import ClassicalFPP.SectionFourTrivialPrescribedWallFrobenius
 import ClassicalFPP.SectionFourTrivialPrescribedWallEvaluationSeparation
@@ -13,6 +15,7 @@ import ClassicalFPP.SectionFourTrivialPlaneRelativeTransition
 import ClassicalFPP.SectionFourLemma47CompactPointProductEquiv
 
 noncomputable section
+open Langlands.HarishChandra
 
 set_option quotPrecheck false
 
@@ -21,8 +24,8 @@ open Langlands.RealCoveringGroups ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 16000000
 set_option maxRecDepth 2600
 set_option cleanup.letToHave false
@@ -33,9 +36,25 @@ open RealPlane
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
+open private prescribedComplementaryNativeStage from
+  ClassicalFPP.SectionFourTrivialPrescribedStageModules
+
 set_option allowUnsafeReducibility true in
-attribute [local irreducible] prescribedComplementaryStandardModule prescribedWallRelativeStandardModule
-  prescribedWallRelativeEvaluation lemma47SplitInducingCoefficient
+attribute [local reducible] prescribedComplementaryNativeStage
+  prescribedComplementaryStandardModule prescribedComplementaryNativeEvaluation
+
+open private prescribedWallEvaluatedStandard from
+  ClassicalFPP.SectionFourTrivialPrescribedWallModules
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallEvaluatedStandard evaluatedNormalizedInduction
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallRelativeEvaluation prescribedWallRestrictionMap
+
 
 variable {n m R j b : ℕ}
 local notation "r" => n + 1
@@ -60,8 +79,7 @@ local notation "x" => lemma47SplitAxis I e d
 local notation "E" => S.map (plateauTrivialLineAxis e)
 local notation "N" => (complementaryWallTimes x E).card
 
-variable
-    (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) (S.map (plateauTrivialLineAxis e)))
+variable (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) (S.map (plateauTrivialLineAxis e)))
     (href : ∀ u v : Fin (n + 1) ⊕ Fin (n + 1),
       OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (trivialLineMovingGrading (S.map (plateauTrivialLineAxis e))) u <
@@ -104,12 +122,11 @@ theorem prescribedPlaneLineWall_adjacent_injective
       (prescribedPlaneLineRoot p q sgn).Crosses (prescribedWallLabel e u) (prescribedWallLabel e z))
     (A : ℕ) (hA : 0 < A) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (hk₂ : 2 ≤ k p)
     (hgap : ((k p : ℝ) + 1) / 2 < ((prescribedPlaneLineRoot p q sgn).activeParameter t').re)
-    {U : Type} [AddCommGroup U] [Module ℂ U]
-    (H : HarishChandraAction (originalSymplecticCartanPair m) U) (hH : H.IsIrreducible)
-    (u₀ : U) (hu₀ : u₀ ≠ 0)
+    (H : HC.{0} (splitSymplecticPresentation m).pair) (hH : (ABPTV.inCoordinates (splitSymplecticPresentation m) H).IsIrreducible)
+    (u₀ : H.obj.V) (hu₀ : u₀ ≠ 0)
     (hscalar : ∀ M : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m H.compactAction M u₀ = ((A : ℂ) * M.trace) • u₀)
-    (hlower : ∀ M : symmetricMatrices (Fin m), H.lieAction
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) H).coaction M u₀ = ((A : ℂ) * M.trace) • u₀)
+    (hlower : ∀ M : symmetricMatrices (Fin m), H.obj.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower M)) u₀ = 0)
     (δ τ : CompactType C) (μ ν : Fin r → ℤ)
     (e₀ : EnlargedCompactWeight.Coordinates R j b m ≃ Fin r)
@@ -118,16 +135,16 @@ theorem prescribedPlaneLineWall_adjacent_injective
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ (W μ))
     (hτ : (originalNativeCompactWeightData r).IsHighestWeight τ (W ν))
     (hocc : τ.Occurs (compactPieriTensorCoaction δ (lemma47SymmetricSquare r))) :
-    let Z := lemma47SplitInducingCoefficient e d hd he A k hk H.toGKModule
+    let Z := lemma47SplitInducingCoefficient e d hd he A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)
     ∀ (F : Std Z false ⟶ Std Z true) (T : V Z false ⟶ V Z true),
-      (∀ u, Rmap Z true (GKModule.linearMap F u) = GKModule.linearMap T (Rmap Z false u)) →
+      (∀ u, Rmap Z true (Representations.linearMap F u) = Representations.linearMap T (Rmap Z false u)) →
       PrescribedPlaneLowestNormalization e d hd he S s href i t v p q sgn Z (k p) T →
-      Function.Injective (GKModule.compactMultiplicityMap κ ((ρ τ.action).comp κ) F) := by
+      Function.Injective (Representations.compactMultiplicityMap κ ((ρ τ.action).comp κ) F) := by
   classical
   intro Z F T hKS hnorm
   obtain ⟨hc,hEvals⟩ :=
     prescribedPlaneLineWall_relativeEvaluations e d hd he S s href i t v p q sgn hcross
-      A k hk H.toGKModule
+      A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)
   have hP := hEvals.1
   have hP' := hEvals.2.1
   have hGrades := prescribedPlaneLineWall_grade e d hd he S s href i p q sgn hcross hc
@@ -218,8 +235,8 @@ theorem prescribedPlaneLineWall_adjacent_injective
   obtain ⟨D₃,ω,_,⟨U₃⟩⟩ := matrixBlockAtom_rationalActiveTensor lab act τ.action D hD aeq.symm
   let σ : Representation ℂ K ω := ω.ρ.comp
     ((MonoidHom.snd _ _).comp ((matrixBlockPoints_activeEquiv lab act).toMonoidHom.comp jNew))
-  let U := Fin D₃.dim → ℂ
-  let τ₀ : Representation ℂ K U := (ρ D₃.action).comp ((lemma47NativePointOfMatrixHom 3).comp G)
+  let H.obj.V := Fin D₃.dim → ℂ
+  let τ₀ : Representation ℂ K H.obj.V := (ρ D₃.action).comp ((lemma47NativePointOfMatrixHom 3).comp G)
   let U₀ : (τ₀.tprod σ).Equiv (D.toRepresentation.comp jNew) :=
     Representation.Equiv.mk U₃.toLinearEquiv (fun z ↦ U₃.toIntertwiningMap.isIntertwining' (jNew z))
   let inc : Representation.IntertwiningMap (D.toRepresentation.comp jNew) (θ.comp jNew) :=
@@ -227,7 +244,7 @@ theorem prescribedPlaneLineWall_adjacent_injective
   let tensorInclusion := inc.comp U₀.toIntertwiningMap
   let g₃ := gNew.comp tensorInclusion
   obtain ⟨w₀,hw₀⟩ : ∃ w₀ : ω, (ev Z false).comp
-      (g₃.toLinearMap.comp ((TensorProduct.mk ℂ U ω).flip w₀)) ≠ 0 := by
+      (g₃.toLinearMap.comp ((TensorProduct.mk ℂ H.obj.V ω).flip w₀)) ≠ 0 := by
     by_contra! h
     have he : (ev Z false).comp g₃.toLinearMap = 0 := by
       apply TensorProduct.ext'
@@ -240,8 +257,8 @@ theorem prescribedPlaneLineWall_adjacent_injective
     change ev Z false (gNew (U₃.toLinearEquiv u).val) = 0 at hz'
     rw [hu] at hz'
     exact hz'
-  let ψ := (ev Z false).comp (g₃.toLinearMap.comp ((TensorProduct.mk ℂ U ω).flip w₀))
-  have hTensorAction (X : compactLie) (u : U) (w : ω) :
+  let ψ := (ev Z false).comp (g₃.toLinearMap.comp ((TensorProduct.mk ℂ H.obj.V ω).flip w₀))
+  have hTensorAction (X : compactLie) (u : H.obj.V) (w : ω) :
       originalCompactMatrixAction r τ.action (exchangeBlockMatrix f X.val)
         (U₃ (u ⊗ₜ[ℂ] w)).val =
       (U₃ (originalCompactMatrixAction 3 D₃.action X.val u ⊗ₜ[ℂ] w)).val := by
@@ -250,7 +267,7 @@ theorem prescribedPlaneLineWall_adjacent_injective
     rw [matrixBlock_activeTensor_frame_eq lab act aeq f (fun i ↦ rfl),
       TensorProduct.map_tmul,LinearMap.id_apply] at ht
     exact ht
-  have hLie' (X : compactLie) (u : U) (w : ω) :
+  have hLie' (X : compactLie) (u : H.obj.V) (w : ω) :
       Γ X.val (g₃ (u ⊗ₜ[ℂ] w)) =
           g₃ (originalCompactMatrixAction 3 D₃.action X.val u ⊗ₜ[ℂ] w) := by
     have hsk : -X.val.transpose = X.val := by
@@ -270,14 +287,14 @@ theorem prescribedPlaneLineWall_adjacent_injective
         (planeUntwistedAction (D := Z.V)) xpos tpos Y (ev Z true z) :=
     (hP' Y z).trans (congrArg
       (fun A ↦ normalizedOppositePlaneInducingAction A xpos tpos Y (ev Z true z)) hcoeff.symm)
-  have hHψ (u : U) : ψ (originalCompactMatrixAction 3 D₃.action cartanH.val u) =
+  have hHψ (u : H.obj.V) : ψ (originalCompactMatrixAction 3 D₃.action cartanH.val u) =
       2 • ⁅planeH, ψ u⁆ := by
     have h := hParabolic planeCartanParabolic (g₃ (u ⊗ₜ[ℂ] w₀))
     have hε := h.trans (normalizedPlaneInducingAction_cartan (D := Z.V) xpos tpos
       (ev Z false (g₃ (u ⊗ₜ[ℂ] w₀))))
     have hψ := (congrArg (ev Z false) (hLie' cartanH u w₀).symm).trans hε
     exact hψ.trans ((two_smul ℂ (⁅planeH,ψ u⁆ : Z.V)).trans (two_nsmul _).symm)
-  have hbd (u : U) (hu : u ≠ 0) (z : ℂ)
+  have hbd (u : H.obj.V) (hu : u ≠ 0) (z : ℂ)
       (hz : originalCompactMatrixAction 3 D₃.action cartanH.val u = (2*z) • u) :
       ∃ j : ℤ, z = (j : ℂ) ∧ |j| ≤ (k p : ℤ) + 1 := by
     let x₀ := f (.inl 0)
@@ -311,8 +328,8 @@ theorem prescribedPlaneLineWall_adjacent_injective
       (h.trans (mul_smul (2 : ℂ) z v₀.val))
   obtain ⟨eigenvalue,hEigenSquare,hEigen⟩ := planeNativeCentralSign D₃
   let lie := (originalCompactMatrixAction 3 D₃.action).comp compactLie.incl
-  letI : LieRingModule compactLie U := LieRingModule.compLieHom U lie
-  letI : LieModule ℂ compactLie U := LieModule.compLieHom U lie
+  letI : LieRingModule compactLie H.obj.V := LieRingModule.compLieHom H.obj.V lie
+  letI : LieModule ℂ compactLie H.obj.V := LieModule.compLieHom H.obj.V lie
   obtain ⟨S₀,l₀,z₀,hS₀,P₀,hl₀,hψ₀,hstab⟩ :=
     planeNativeDegree_of_partialEvaluation D₃.action (k p) hSmall ψ hw₀ hHψ hbd eigenvalue hEigen
   letI : LieModule.IsIrreducible ℂ compactLie S₀ :=
@@ -391,7 +408,7 @@ theorem prescribedPlaneLineWall_adjacent_injective
   have hZ := lemma47AssociatedPlaneWall_circle f ε e d hd he p (.inr q) sgn false
     (prescribedPlaneLineFrame_plane e p q) (prescribedPlaneLineFrame_line e p q)
     (prescribedPlaneLineSign_plane e p q sgn) (prescribedPlaneLineSign_line e p q sgn)
-    A k hk H.toGKModule
+    A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)
   have hZadj (g : WithConv ((B x) →ₐ[ℂ] ℂ)) z :
       ⁅planeH,(ρ Z.coaction) g z⁆ =
       (planeOrthogonalGenericMatrix.map ((prescribedPlaneFineProjection e d hd he p) g).ofConv).det •

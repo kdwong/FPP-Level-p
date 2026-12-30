@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.FixedTangent
 import ClassicalFPP.SectionFiveQuaternionicSiegelGrading
 import ClassicalFPP.OrdinaryFineFixedAction
 import ClassicalFPP.AdjointPairAction
@@ -54,25 +55,21 @@ private local instance : IsKilling ℝ (quaternionicSymplecticRealLie ε) :=
   quaternionicSymplecticRealLie_isKilling ε hε
 private local instance : IsKilling ℂ G := isKilling_complexification
 
-private abbrev siegelAdjointModule : GKModule K :=
-  GKModule.restrictCompact (quaternionicLieCentralizerRestrictionPair p q (H).val)
-    (GKModule.adjointModule (P).pairCoordinates (P).preservesBracket
-      (P).adjoint_differential)
+private theorem siegel_bracket : EnvelopingCoaction.PreservesBracket (K).adjoint :=
+  ABPTV.compactRestriction_bracket («P» := P)
+    (quaternionicLieCentralizerRestrictionPair p q (H).val)
 
 private def siegelEigenspace (z : ℂ) :
     letI := (K).adjoint
     TauCeti.Subcomodule ℂ Coord G :=
-  OrdinaryInduction.fixedActionEigenspace (siegelAdjointModule p q) (H).val
+  fixedAdjointEigenspace (K).adjoint (siegel_bracket p q) (H).val
     (quaternionicSiegelCompactLeviAmbientPair_fixes_grading p q) z
 
 private theorem siegelEigenspace_toSubmodule (z : ℂ) :
     letI := (K).adjoint
-    (siegelEigenspace p q z).toSubmodule = (LieAlgebra.ad ℂ G (H).val).eigenspace z := by
-  letI := (K).adjoint
-  ext v
-  exact (OrdinaryInduction.mem_fixedActionEigenspace (siegelAdjointModule p q) (H).val
-    (quaternionicSiegelCompactLeviAmbientPair_fixes_grading p q) z v).trans
-      Module.End.mem_eigenspace_iff.symm
+    (siegelEigenspace p q z).toSubmodule = (LieAlgebra.ad ℂ G (H).val).eigenspace z :=
+  fixedAdjointEigenspace_toSubmodule (K).adjoint (siegel_bracket p q) (H).val
+    (quaternionicSiegelCompactLeviAmbientPair_fixes_grading p q) z
 
 private def siegelGradingPart (S : Set ℂ) :
     letI := (K).adjoint
@@ -137,25 +134,13 @@ private def siegelRadicalSubcomodule :
 /-- The compact Siegel centralizer has tangent algebra contained in the zero-grade Levi. -/
 theorem quaternionicSiegelCompactLevi_inclusion_mem_levi
     (D : AlgebraicGroupLieAlgebra ℂ Coord) : (K).inclusion D ∈ lRoot := by
-  have h1 : tangentFunctional Coord D 1 = 0 := by
-    change Coalgebra.counit (R := ℂ) (D.val 1) = 0
-    rw [D.val.map_one_eq_zero, map_zero]
-  have hd := LinearMap.congr_fun ((siegelAdjointModule p q).differential D) (H).val
-  change ⁅(K).inclusion D, (H).val⁆ =
-    LinearMap.tensorComponent (tangentFunctional Coord D) ((K).adjoint.coact (H).val) at hd
-  have hfixed := congrArg (LinearMap.tensorComponent (tangentFunctional Coord D))
-    (quaternionicSiegelCompactLeviAmbientPair_fixes_grading p q)
-  have hzero : LinearMap.tensorComponent (tangentFunctional Coord D)
-      ((H).val ⊗ₜ[ℂ] (1 : Coord)) = 0 := by
-    change tangentFunctional Coord D 1 • (H).val = 0
-    rw [h1, zero_smul]
-  have hd0 : ⁅(K).inclusion D, (H).val⁆ = 0 := (hd.trans hfixed).trans hzero
   have he : (K).inclusion D ∈ (LieAlgebra.ad ℂ G (H).val).eigenspace 0 := by
     apply Module.End.mem_eigenspace_iff.mpr
     change ⁅(H).val, (K).inclusion D⁆ = (0 : ℂ) • (K).inclusion D
     have hz : ⁅(H).val, (K).inclusion D⁆ = 0 :=
-      (lie_skew (H).val ((K).inclusion D)).symm.trans
-        ((congrArg (fun x : G ↦ -x) hd0).trans (neg_zero))
+      ABPTV.compactRestriction_commutes («P» := P)
+        (quaternionicLieCentralizerRestrictionPair p q (H).val) (H).val
+        (quaternionicSiegelCompactLeviAmbientPair_fixes_grading p q) D
     exact hz.trans (zero_smul ℂ ((K).inclusion D)).symm
   change (K).inclusion D ∈ (lRoot).toSubmodule
   have hle : (LieAlgebra.ad ℂ G (H).val).eigenspace 0 ≤ (lRoot).toSubmodule := by
@@ -164,7 +149,7 @@ theorem quaternionicSiegelCompactLevi_inclusion_mem_levi
     exact le_iSup_of_le a.1 (le_iSup_of_le (by rw [a.property]; rfl) le_rfl)
   exact hle he
 
-def quaternionicSiegelGradedLeviPair : PairCoordinates Coord lRoot where
+def quaternionicSiegelGradedLeviPair : GKCoordinates Coord lRoot where
   inclusion :=
     { toFun D := ⟨(K).inclusion D, quaternionicSiegelCompactLevi_inclusion_mem_levi p q D⟩
       map_add' D E := Subtype.ext ((K).inclusion.map_add D E)
@@ -172,7 +157,7 @@ def quaternionicSiegelGradedLeviPair : PairCoordinates Coord lRoot where
       map_lie' {D E} := Subtype.ext ((K).inclusion.map_lie D E) }
   adjoint := letI := (K).adjoint; (siegelLeviSubcomodule p q).instComodule
 
-def quaternionicSiegelGradedParabolicPair : PairCoordinates Coord qRoot where
+def quaternionicSiegelGradedParabolicPair : GKCoordinates Coord qRoot where
   inclusion := (LieSubalgebra.inclusion (zeroRealRootSubalgebra_le_nonnegative 𝔥 H)).comp
     (quaternionicSiegelGradedLeviPair p q).inclusion
   adjoint := letI := (K).adjoint; (siegelParabolicSubcomodule p q).instComodule

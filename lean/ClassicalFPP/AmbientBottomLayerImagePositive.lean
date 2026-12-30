@@ -4,7 +4,7 @@ import ClassicalFPP.CohomologicalBottomLayerPairing
 noncomputable section
 
 open CategoryTheory Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -17,7 +17,7 @@ variable {A₀ B g₀ ι κ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
@@ -27,11 +27,11 @@ variable {A₀ B g₀ ι κ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
   (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-  (Z : GKModule.{0} Q.leviPair) (hreal : P.AdjointDefinedOverReal)
+  (Z : Representations.{0} Q.leviPair) (hreal : P.AdjointDefinedOverReal)
   (bZ : Z.InvariantHermitianForm (Q.leviPairConjugation hreal))
-  [EnoughProjectives (GKModule.{0} Q.ambientPair)]
-  [EnoughProjectives (GKModule.{0} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (GKModule.{0} (Q.compactLieAtLeviGroup hC))]
+  [EnoughProjectives (Representations.{0} Q.ambientPair)]
+  [EnoughProjectives (Representations.{0} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (Representations.{0} (Q.compactLieAtLeviGroup hC))]
 
 local notation "BP" => PairHecke.bernsteinDerived D hD hDfin S hS hSfin
   Q.compactPairRestriction P.preservesBracket Q.ambient_preservesBracket Q.degree
@@ -63,7 +63,7 @@ local notation "δP" => PairHecke.derivedHermitianComparisonNatIso D hD hDfin S 
   (CompactHecke.integralAtTrivial_one D hD i₀ h₀)
   ℓB (CompactHecke.integralAtTrivial_left S hS j₀ hj₀)
   (CompactHecke.integralAtTrivial_one S hS j₀ hj₀)
-  (GKModule.hermitianInductionComparison Q.compactPairRestriction
+  (Representations.hermitianInductionComparison Q.compactPairRestriction
     P.preservesBracket Q.ambient_preservesBracket γP hC γQ hB
     (fun _ ↦ rfl) (fun a ↦ Eq.symm (Q.compactLeviCoordinateConjugation_apply hreal a))
     (PairHecke.bernsteinCompletedAdjunction D hD hDfin S hS hSfin
@@ -74,7 +74,7 @@ local notation "δP" => PairHecke.derivedHermitianComparisonNatIso D hD hDfin S 
 local notation "FP" => PairHecke.bernsteinDerivedFormMap D hD hDfin S hS hSfin
   Q.compactPairRestriction P.preservesBracket Q.ambient_preservesBracket γP hC γQ hB
 
-omit [EnoughProjectives (GKModule.{0} (Q.compactOppositeParabolicPair hC hB))] in
+omit [EnoughProjectives (Representations.{0} (Q.compactOppositeParabolicPair hC hB))] in
 /-- The actual right bottom-layer map is the compact derived inclusion followed
 by the determinant-normalized ambient comparison and normalized coinduction. -/
 theorem rightBottomLayerMap_eq_ambientTransport
@@ -83,17 +83,17 @@ theorem rightBottomLayerMap_eq_ambientTransport
     (hE₀ : Q.IsMiddleCompactComparison D hD hDfin S hS hSfin hC hB
       i₀ h₀ j₀ hj₀ (Q.compactLeviOppositeDualDeterminant hC hB φ) E₀)
     (E : BP ≅ RP)
-    (hE : ∀ X : GKModule.{0} Q.ambientPair,
+    (hE : ∀ X : Representations.{0} Q.ambientPair,
       (ResK).map (E.hom.app X) =
         (Q.bernsteinZuckermanMiddle_compactNatIso D hD hDfin S hS hSfin
           hC hB i₀ h₀ j₀ hj₀ (Q.compactLeviOppositeDualDeterminant hC hB φ)).hom.app X) :
     let I := Q.oppositeInducedPair (Q.normalizedLevi Z)
     let U := Q.oppositeInducedCompactSubmodule hC Z
-    let i : U.asGKModule ⟶ (ResM).obj I :=
+    let i : U.asGK ⟶ (ResM).obj I :=
       ofMap U.inclusion U.inclusion_intertwines
     let m := (BK).map i ≫ ((bD) Q.degree).inv.app I
     let t := E.hom.app I ≫ (RP).map (Q.normalizedOppositeToCoinduced Z)
-    E₀.hom.app U.asGKModule ≫ Q.rightCohomologicalInductionBottomLayerMap hC Z hB =
+    E₀.hom.app U.asGK ≫ Q.rightCohomologicalInductionBottomLayerMap hC Z hB =
       m ≫ (ResK).map t := by
   intro I U i m t
   have h := Q.bernsteinZuckermanMiddle_compactCoefficient_bottomLayer
@@ -121,18 +121,18 @@ theorem exists_ambientBottomLayerImage_positive
       ∃ E₀ : BK ≅ RK, ∃ E : BP ≅ RP,
       Q.IsMiddleCompactComparison D hD hDfin S hS hSfin hC hB
         i₀ h₀ j₀ hj₀ (Q.compactLeviOppositeDualDeterminant hC hB φ) E₀ ∧
-      (∀ X : GKModule.{0} Q.ambientPair,
+      (∀ X : Representations.{0} Q.ambientPair,
         (ResK).map (E.hom.app X) =
           (Q.bernsteinZuckermanMiddle_compactNatIso D hD hDfin S hS hSfin
             hC hB i₀ h₀ j₀ hj₀
             (Q.compactLeviOppositeDualDeterminant hC hB φ)).hom.app X) ∧
       let I := Q.oppositeInducedPair (Q.normalizedLevi Z)
       let U := Q.oppositeInducedCompactSubmodule hC Z
-      let i : U.asGKModule ⟶ (ResM).obj I :=
+      let i : U.asGK ⟶ (ResM).obj I :=
         ofMap U.inclusion U.inclusion_intertwines
       let m := (BK).map i ≫ ((bD) Q.degree).inv.app I
       let t := E.hom.app I ≫ (RP).map (Q.normalizedOppositeToCoinduced Z)
-      E₀.hom.app U.asGKModule ≫ Q.rightCohomologicalInductionBottomLayerMap hC Z hB =
+      E₀.hom.app U.asGK ≫ Q.rightCohomologicalInductionBottomLayerMap hC Z hB =
         m ≫ (ResK).map t ∧
       ∀ y ∈ LinearMap.range (linearMap m), y ≠ 0 →
         0 < ((((hermitianCohomologySign Q.degree : ℤ) : ℂ) •
@@ -151,7 +151,7 @@ theorem exists_ambientBottomLayerImage_positive
   obtain ⟨E, hE, _⟩ := Q.exists_leftBottomLayer_pairing_of_compactComparison
     D hD hDfin S hS hSfin hC hB hreal l hl h₁ lB hlB h₁B
     i₀ h₀ j₀ hj₀ (Q.compactLeviOppositeDualDeterminant hC hB φ) E₀ hE₀
-  have hmatch (X : GKModule.{0} Q.ambientPair) :
+  have hmatch (X : Representations.{0} Q.ambientPair) :
       (ResK).map (E.hom.app X) =
         (Q.bernsteinZuckermanMiddle_compactNatIso D hD hDfin S hS hSfin
           hC hB i₀ h₀ j₀ hj₀
@@ -207,13 +207,13 @@ theorem exists_rightBottomLayerImage_positive
   refine ⟨HA, E, ?_⟩
   intro I T y hy hne
   let U := Q.oppositeInducedCompactSubmodule hC Z
-  let i : U.asGKModule ⟶ (ResM).obj I :=
+  let i : U.asGK ⟶ (ResM).obj I :=
     ofMap U.inclusion U.inclusion_intertwines
   let m := (BK).map i ≫ ((bD) Q.degree).inv.app I
   obtain ⟨v, rfl⟩ := hy
-  let w := linearMap (E₀.inv.app U.asGKModule) v
-  have hw : linearMap (E₀.hom.app U.asGKModule) w = v := by
-    have h := congrArg linearMap ((E₀.app U.asGKModule).inv_hom_id)
+  let w := linearMap (E₀.inv.app U.asGK) v
+  have hw : linearMap (E₀.hom.app U.asGK) w = v := by
+    have h := congrArg linearMap ((E₀.app U.asGK).inv_hom_id)
     simpa only [w, linearMap_comp, LinearMap.comp_apply, linearMap_id,
       LinearMap.id_apply, Iso.app_hom, Iso.app_inv] using LinearMap.congr_fun h v
   have hmove : linearMap (Q.rightCohomologicalInductionBottomLayerMap hC Z hB) v =

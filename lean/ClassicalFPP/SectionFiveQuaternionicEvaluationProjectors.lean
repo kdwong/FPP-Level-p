@@ -29,8 +29,8 @@ theorem compactEvaluation_intertwines_projectors
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
     [LieRing l] [LieAlgebra ℂ l]
     [AddCommMonoid W] [Module ℂ W] [AddCommMonoid U] [Module ℂ U]
-    {P : PairCoordinates A g} {Q : PairCoordinates B l}
-    (X : I → GKModule.{0} P) (Y : GKModule.{0} Q) (r : A →ₐc[ℂ] B)
+    {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B l} [Q.Presentation]
+    (X : I → Representations.{0} P) (Y : Representations.{0} Q) (r : A →ₐc[ℂ] B)
     (E : ∀ u, (X u).V →ₗ[ℂ] U) (F : Y.V →ₗ[ℂ] W) (k : W ≃ₗ[ℂ] U)
     (L : ∀ u, (X u).V →ₗ[ℂ] Y.V)
     (hE : ∀ u, CompactEvaluationDetermines (X u) (E u))
@@ -45,13 +45,13 @@ theorem compactEvaluation_intertwines_projectors
             (corestrictRationalComodule r.toCoalgHom c).coact =
           Y.coaction.coact.comp ((L u).comp f.toLinearMap))
     (p : ∀ u : I, J → (X u ⟶ X u)) (q : J → (Y ⟶ Y))
-    (hp : ∀ u i z, L u (GKModule.linearMap (p u i) z) = GKModule.linearMap (q i) (L u z))
+    (hp : ∀ u i z, L u (Representations.linearMap (p u i) z) = Representations.linearMap (q i) (L u z))
     (o u : I) (i : J) :
     letI := (X o).coaction
     letI := (X u).coaction
     ∀ j : TauCeti.Comodule.Hom ℂ A (X o).V (X u).V,
       (∀ z, E u (j z) = E o z) →
-      ∀ z, GKModule.linearMap (p u i) (j z) = j (GKModule.linearMap (p o i) z) := by
+      ∀ z, Representations.linearMap (p u i) (j z) = j (Representations.linearMap (p o i) z) := by
   letI := (X o).coaction
   letI := (X u).coaction
   intro j hj
@@ -70,12 +70,12 @@ theorem compactEvaluation_intertwines_projectors
       exact (LinearMap.congr_fun (heval u) (j z)).trans
         ((hj z).trans (LinearMap.congr_fun (heval o) z).symm)
     exact fun z ↦ DFunLike.congr_fun hv z
-  let a := GKModule.toComoduleHom (GKModule.morphism_intertwines (p u i))
-  let b := GKModule.toComoduleHom (GKModule.morphism_intertwines (p o i))
+  let a := Representations.toComoduleHom (Representations.morphism_intertwines (p u i))
+  let b := Representations.toComoduleHom (Representations.morphism_intertwines (p o i))
   have ha : a.comp j = j.comp b := by
     refine hE u (X o).V (X o).coaction (a.comp j) (j.comp b) fun z ↦ ?_
     have h : L u (a (j z)) = L u (j (b z)) :=
-      (hp u i (j z)).trans ((congrArg (GKModule.linearMap (q i)) (hL z)).trans
+      (hp u i (j z)).trans ((congrArg (Representations.linearMap (q i)) (hL z)).trans
         ((hp o i z).symm.trans (hL (b z)).symm))
     exact (LinearMap.congr_fun (heval u) (a (j z))).symm.trans
       ((congrArg (fun w ↦ k (F w)) h).trans (LinearMap.congr_fun (heval u) (j (b z))))

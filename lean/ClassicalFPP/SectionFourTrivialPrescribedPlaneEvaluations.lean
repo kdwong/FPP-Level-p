@@ -14,14 +14,27 @@ set_option backward.isDefEq.respectTransparency false
 
 namespace ClassicalFPP.SectionFour
 
+open private prescribedWallEvaluatedStandard from
+  ClassicalFPP.SectionFourTrivialPrescribedWallModules
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallEvaluatedStandard evaluatedNormalizedInduction
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallRelativeEvaluation
+set_option backward.isDefEq.respectTransparency.types false
+
 open RealPlane
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 private def PlaneWallEvaluationIntertwines
     {B g T W : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup W] [Module ℂ W] {P : PairCoordinates B g}
-    (V : GKModule P) (ev : V.V →ₗ[ℂ] W)
+    [AddCommGroup W] [Module ℂ W] {P : GKCoordinates B g} [P.Presentation]
+    (V : Representations P) (ev : V.V →ₗ[ℂ] W)
     (j : T → g) (d : T → Module.End ℂ W) : Prop :=
   ∀ u z, ev (V.action (j u) z) = d u (ev z)
 
@@ -109,7 +122,7 @@ theorem prescribedPlaneLineWall_relativeEvaluations
     (hcross : ∀ u z : Ax, (w (a false) u < w (a false) z ∧ w y u = w y z) ↔
       (prescribedPlaneLineRoot p q sumWall).Crosses (prescribedWallLabel e u) (prescribedWallLabel e z))
     (A : ℕ) (k : Fin R → ℕ) (hk : ∀ j, 0 < k j)
-    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates) :
+    (H : Representations (originalSymplecticCartanPair m).pairCoordinates) :
     let Z := lemma47SplitInducingCoefficient e d hd he A k hk H
     let coeff := Z.action.comp ι
     let x₀ := t' (.inr (.inr q))

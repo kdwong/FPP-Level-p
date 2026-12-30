@@ -1,0 +1,10 @@
+import AlgebraicFPP.HermitianRealOrdinary
+
+/- Axioms of the comparison and multiplicity theorems. -/
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.splitProjection_real
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.outerParabolic_sup_inclusion
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.exists_real_split_differential
+#print axioms ClassicalFPP.ABPTV.CompactRealization.exists_real_adjoint
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.hasOppositeEvaluationPairing_of_zero
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.hasOppositeEvaluationPairing
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.hermitian_iff_of_real_ordinary_data

@@ -21,7 +21,7 @@ variable {n : ℕ} {Z J : Type} [Fintype Z] [DecidableEq Z] [Fintype J] [Decidab
   (I : J → Type) [∀ j, Fintype (I j)] [∀ j, DecidableEq (I j)]
   (e : Z ⊕ Sigma I ≃ Fin n) (d : J → ℝ) (hd : ∀ j, 0 < d j) (he : Function.Injective d)
 
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
 
 local notation "w" => lemma47SplitAxis I e d
 local notation "B" => ℂ ⊗[ℝ] lemma47SplitCompactCoordinate w

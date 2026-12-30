@@ -47,7 +47,7 @@ variable {A₀ A₁ A₂ G H : Type u} {g h : Type*}
   [TopologicalSpace H] [IsTopologicalGroup H] [T2Space H] [CompactSpace H]
   [MeasurableSpace H] [BorelSpace H] [BorelSpace (G × H)]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) (g × h)} (X : GKModule.{u} P)
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) (g × h)} [P.Presentation] (X : Representations.{u} P)
   (ε : G × H →* WithConv ((ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ))
 
 set_option quotPrecheck false

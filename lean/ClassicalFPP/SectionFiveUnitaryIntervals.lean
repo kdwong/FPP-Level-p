@@ -12,7 +12,7 @@ namespace ClassicalFPP.UnitarySignatureContext
 open private ClassicalFPP.UnitaryBlockDatum.dual_mem from ClassicalFPP.SectionThreeUnitaryGaps
 
 variable {A g : Type} [CommRing A] [HopfAlgebra ℝ A]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates (ℂ ⊗[ℝ] A) g} {p q : ℕ}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates (ℂ ⊗[ℝ] A) g} [P.Presentation] {p q : ℕ}
   (F : UnitarySignatureContext P p q)
 
 /-- The interval assertion of Section 3, with connectedness required on
@@ -25,17 +25,43 @@ def ChainIntervals : Prop :=
     (∀ k, a ≤ k → k ≤ b → blockRowSize (!r) (d.block k) ≤ blockRowSize r (d.block k)) →
     ∀ S, d.Initial a b S → ∀ i ∈ S, Nonempty (d.TerminalActions a b r S i (Q a b r))
 
-variable {F} (L : F.UnitaryInputs) (J : F.ChainIntervals)
+/-- Contragredient duality on the compact isotypic spaces. Only the
+values of the invariant form are used in the boundary argument. -/
+def DualIsotypicForms : Prop :=
+  ∀ d : UnitaryBlockDatum p q, d.IsValid → ∀ H, F.Normalized d H →
+    ∃ H', F.Normalized d.dual H' ∧
+      ∀ μ h v, v ∈ F.weightSpace d.dual (contragredient μ) h →
+        ∃ hμ, ∃ w ∈ F.weightSpace d μ hμ, (H.toForm w w).re = (H'.toForm v v).re
+
+theorem dual_forms_of_unitary_inputs (h : F.UnitaryInputs) : F.DualIsotypicForms := h.duality
+
+variable {F} (L : F.DualIsotypicForms) (J : F.ChainIntervals)
   {d : UnitaryBlockDatum p q} (hd : d.IsValid)
   {H : (F.representation d).InvariantHermitianForm F.conjugation}
   (norm : F.Normalized d H) {ℓ h : ℝ} (gap : d.AvoidsGap ℓ h)
 
-include L J hd norm gap in
+include J hd norm in
+private theorem balanced_negative {a : Fin d.length} {r : Bool}
+    (shape : Fits (d.block a) r) (free : d.Free a a r)
+    (large : ∀ i, 1/2 < (d.block a).exponent i) :
+    ∃ i j, d.IsChainDirection a a (direction r) i j ∧
+      F.NegativeOn d H (d.lowestWeight.shift (direction r) i j) := by
+  obtain ⟨init,tests⟩ := d.all_pairs hd shape large
+  obtain ⟨Q,I,_⟩ := J d hd
+  obtain ⟨m,hm⟩ := init.1
+  have flat := d.flat_single a r
+  obtain ⟨R⟩ := I.induction a a r le_rfl (.inl rfl) flat (.inl rfl) Finset.univ init m hm
+  obtain ⟨v,hv⟩ := R.negative hm flat tests
+  obtain ⟨i,j,ends,strict⟩ := d.coordinates hd free
+  obtain ⟨hτ,w,hw,eq⟩ := I.bottom H norm a a r le_rfl i j ends strict v
+  exact ⟨i,j,ends,hτ,w,hw,eq.trans_lt hv⟩
+
+include J hd norm gap in
 /-- A constant row cannot extend across a gap between consecutive centres. -/
 private theorem at_boundary (outside : ∀ i, (d.block i).content ≤ ℓ ∨ h ≤ (d.block i).content)
     (k : Fin d.length) (low : (d.block k).content ≤ ℓ) (reach : d.Reaches k h) :
     ∃ a b ε i j, k ≤ a ∧ (d.block b).content ≤ ℓ ∧ d.IsChainDirection a b ε i j ∧
-      d.lowestWeight.DirectionalStrict ε i j ∧ F.DirectionalWitness d H ε i j := by
+      d.lowestWeight.DirectionalStrict ε i j ∧ F.NegativeOn d H (d.lowestWeight.shift ε i j) := by
   obtain ⟨ε, free⟩ := d.some_lower hd (paired_of_reaches reach)
   obtain ⟨r, rfl⟩ := exists_direction ε
   obtain ⟨a, b, ka, ab, ha, flat, ok, stop⟩ :=
@@ -68,15 +94,14 @@ private theorem at_boundary (outside : ∀ i, (d.block i).content ≤ ℓ ∨ h 
   obtain ⟨v, hv⟩ := action.some.negative hm row tests
   obtain ⟨i, j, ends, strict⟩ := d.coordinates hd ok
   obtain ⟨hτ, w, hw, eq⟩ := I.bottom H norm a b r ab i j ends strict v
-  exact ⟨a, b, _, i, j, ka, hb, ends, strict, ⟨hτ, w, hw, eq.trans_lt hv⟩,
-    L.pieri _ hd.2.2.2.2.2.2 _ i j strict⟩
+  exact ⟨a, b, _, i, j, ka, hb, ends, strict, hτ, w, hw, eq.trans_lt hv⟩
 
 include L J hd norm gap in
 /-- Both signs of the split coordinate are controlled at the given lowest
 type. The contragredient exchanges the two endpoints of the interval. -/
 theorem two_sided_boundary (u : ℝ) (uh : u < h)
     (safe : ∀ k, Paired (d.block k) → (d.block k).content ≤ u → (d.block k).content ≤ ℓ)
-    (excl : ∀ ε i j, F.DirectionalWitness d H ε i j →
+    (excl : ∀ ε i j, F.NegativeOn d H (d.lowestWeight.shift ε i j) →
       (d.block (if ε = .plus then d.bottomBlock j else d.topBlock i)).content ≤ u)
     (k : Fin d.length) (l : d.Pairs k) :
     ((u < (d.block k).content → (d.block k).content < h →
@@ -85,7 +110,7 @@ theorem two_sided_boundary (u : ℝ) (uh : u < h)
   have outside (i) : (d.block i).content ≤ ℓ ∨ h ≤ (d.block i).content := by
     by_contra! bad
     obtain ⟨t, r, _, lo, hi, shape, free⟩ := d.interior_block hd gap bad.1 bad.2
-    obtain ⟨a, b, dir, _, neg⟩ := L.balanced hd norm shape free (d.interior_exponents hd gap lo hi)
+    obtain ⟨a, b, dir, neg⟩ := balanced_negative J hd norm shape free (d.interior_exponents hd gap lo hi)
     have ht := excl _ a b neg
     have e : (if direction r = .plus then d.bottomBlock b else d.topBlock a) = t := by
       cases r <;> first | exact dir.1 | exact dir.2
@@ -95,7 +120,7 @@ theorem two_sided_boundary (u : ℝ) (uh : u < h)
   · intro hu hk
     refine (gap.2 _ ⟨k, .inl ⟨l, .inl rfl⟩⟩).resolve_right fun hit ↦ ?_
     obtain ⟨a, b, ε, i, j, ka, _, ends, _, neg⟩ :=
-      at_boundary L J hd norm gap outside k ((outside k).resolve_right hk.not_ge) ⟨l, hit⟩
+      at_boundary J hd norm gap outside k ((outside k).resolve_right hk.not_ge) ⟨l, hit⟩
     have e : (if ε = .plus then d.bottomBlock j else d.topBlock i) = a := by
       cases ε
       · exact ends.2
@@ -103,7 +128,7 @@ theorem two_sided_boundary (u : ℝ) (uh : u < h)
     exact (hu.trans_le (hd.2.1.monotone ka)).not_ge (e ▸ excl _ _ _ neg)
   intro high
   refine (gap.2 _ ⟨k, .inl ⟨l, .inr rfl⟩⟩).resolve_left fun hit ↦ ?_
-  obtain ⟨H', norm', dual⟩ := L.duality d hd H norm
+  obtain ⟨H', norm', dual⟩ := L d hd H norm
   have gap' : d.dual.AvoidsGap (-h) (-ℓ) := by
     refine ⟨by linarith [gap.1], fun x hx ↦ ?_⟩
     rcases gap.2 _ ((ClassicalFPP.UnitaryBlockDatum.dual_mem d x).mp hx) with le | ge
@@ -120,17 +145,17 @@ theorem two_sided_boundary (u : ℝ) (uh : u < h)
     rw [Fin.rev_rev]
     exact ⟨l, by linarith⟩
   obtain ⟨a, b, ε, i, j, _, hb, ends, strict, neg⟩ :=
-    at_boundary L J (d.dual_valid hd) norm' gap' outside' k.rev
+    at_boundary J (d.dual_valid hd) norm' gap' outside' k.rev
       (by rw [d.dual_content, Fin.rev_rev]; exact neg_le_neg high) reach
   let μ := d.lowestWeight.shift (opposite ε) i.rev j.rev
   have dn : F.NegativeOn d.dual H' (contragredient μ) := by
     unfold μ
     rw [dual_shift, ← d.dual_lowest, opposite_opposite, Fin.rev_rev, Fin.rev_rev]
-    exact neg.1
+    exact neg
   obtain ⟨hτ, v, hv, lt⟩ := dn
   obtain ⟨hμ, w, hw, eq⟩ := dual μ hτ v hv
   have he := excl (opposite ε) i.rev j.rev
-    ⟨⟨hμ, w, hw, eq.trans_lt lt⟩, L.pieri _ hd.2.2.2.2.2.2 _ _ _ (d.strict_of_dual strict)⟩
+    ⟨hμ, w, hw, eq.trans_lt lt⟩
   have e : (if opposite ε = .plus then d.bottomBlock j.rev else d.topBlock i.rev) = b.rev := by
     cases ε
     · exact Fin.rev_eq_iff.mp ends.1

@@ -1,5 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterCentralizer
 import ClassicalFPP.RetainedParabolicComplementTrace
+import ClassicalFPP.RetainedLieResults
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolution
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import Mathlib.LinearAlgebra.Projection
@@ -9,25 +10,6 @@ import Mathlib.LinearAlgebra.Projection
 noncomputable section
 
 namespace Langlands.RealCoveringGroups
-
-/-- An endomorphism skew with respect to a nondegenerate bilinear form on a
-finite-dimensional real vector space has trace zero.
-
-Blueprint: unitary_shimura.compact_induction_haar_pairing
--/
-theorem trace_eq_zero_of_bilinForm_skew
-    {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
-    (B : LinearMap.BilinForm ℝ V) (hB : B.Nondegenerate)
-    (A : Module.End ℝ V) (hA : ∀ x y, B (A x) y = -B x (A y)) :
-    LinearMap.trace ℝ V A = 0 := by
-  let d := B.toDual hB
-  have hc : d.conj A = -(Module.Dual.transpose (R := ℝ) A) := by
-    ext f y
-    change B (A (d.symm f)) y = -(f (A y))
-    rw [hA, LinearMap.BilinForm.apply_toDual_symm_apply]
-  have ht := LinearMap.trace_conj' A d
-  rw [hc, map_neg (LinearMap.trace ℝ (Module.Dual ℝ V)), LinearMap.trace_transpose'] at ht
-  linarith only [ht]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- An invariant positive definite symmetric form on the compact Lie

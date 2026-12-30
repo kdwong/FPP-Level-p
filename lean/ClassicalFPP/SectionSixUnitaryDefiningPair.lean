@@ -18,7 +18,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {F : UnitarySignatureContext P p q}
   (C : UnitaryMatrixCoordinates F)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
@@ -35,12 +35,9 @@ private theorem unitaryCoordinatePoint_apply (k : A →ₐ[ℂ] ℂ) (v : V) :
     unitaryCoordinateDefiningRepresentation_point]
   rfl
 
-def unitaryCoordinateDefiningGKModule : GKModule.{0} P where
-  «V» := ModuleCat.of ℂ V
-  action := (Matrix.toLinAlgEquiv' : M ≃ₐ[ℂ] Module.End ℂ V).toLieEquiv.toLieHom.comp C.lie.toLieHom
-  coaction := unitaryCoordinateDefiningRepresentation C
-  compatible := by
-    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+def unitaryCoordinateDefiningGKModule : Representations.{0} P :=
+  Representations.ofCoefficients (ModuleCat.of ℂ V) ((Matrix.toLinAlgEquiv' : M ≃ₐ[ℂ] Module.End ℂ V).toLieEquiv.toLieHom.comp C.lie.toLieHom) (unitaryCoordinateDefiningRepresentation C) <| by
+    refine (GKCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
     · intro Z
       apply (LinearMap.toMatrixAlgEquiv' : Module.End ℂ V ≃ₐ[ℂ] M).injective
       rw [unitaryCoordinateDefiningRepresentation_tangent]
@@ -77,6 +74,11 @@ def unitaryCoordinateDefiningGKModule : GKModule.{0} P where
         simp only [Matrix.mulVec_mulVec, mul_assoc, hK, mul_one]
       exact LinearMap.congr_fun hz z
 
+@[simp] theorem unitaryCoordinateDefiningGKModule_coaction :
+    (unitaryCoordinateDefiningGKModule C).coaction = unitaryCoordinateDefiningRepresentation C := by
+  unfold unitaryCoordinateDefiningGKModule
+  rw [Representations.coaction_ofCoefficients]
+
 instance unitaryCoordinateDefiningGKModule_finite :
     FiniteDimensional ℂ (unitaryCoordinateDefiningGKModule C).V :=
   inferInstanceAs (FiniteDimensional ℂ V)
@@ -108,9 +110,9 @@ theorem unitaryCoordinateDeterminantCharacter_point (n : ℕ) (k : A →ₐ[ℂ]
   have hd : (atPoint k E.coaction).det = (C.compactCoordinateMatrix.map k).det := by
     let b : Basis (Fin (p + q)) ℂ E.V := Pi.basisFun ℂ (Fin (p + q))
     rw [← LinearMap.det_toMatrix b]
-    change (LinearMap.toMatrixAlgEquiv'
-      (atPoint k (unitaryCoordinateDefiningRepresentation C))).det = _
-    rw [unitaryCoordinateDefiningRepresentation_point]
+    change (LinearMap.toMatrixAlgEquiv' (atPoint k E.coaction)).det = _
+    rw [show E.coaction = unitaryCoordinateDefiningRepresentation C from
+      unitaryCoordinateDefiningGKModule_coaction C,unitaryCoordinateDefiningRepresentation_point]
   rw [map_pow, hc, hd]
 
 end ClassicalFPP.SectionSix

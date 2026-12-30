@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum

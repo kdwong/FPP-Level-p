@@ -221,6 +221,14 @@ theorem lemma47SplitRadical_exists_surjective_ad :
     rw [Langlands.diagonal_lie_apply] at hz
     exact (mul_eq_zero.mp hz).resolve_left (sub_ne_zero.mpr he)
 
+private theorem half_of_adjoint_traces {a b t r : ℂ} {u : ℝ}
+    (ha : a = (1 / 2 : ℂ) * b) (hs : r = b + t) (ht : t = 0)
+    (hr : r = (u : ℂ)) : a = ((u / 2 : ℝ) : ℂ) := by
+  rw [ht,add_zero] at hs
+  rw [ha,← hs,hr]
+  push_cast
+  ring
+
 /-- The algebraic half-density on a real split parabolic tangent is
 one half of the real parabolic adjoint trace. -/
 theorem lemma47SplitRealParabolicTangent_halfDensity
@@ -235,14 +243,7 @@ theorem lemma47SplitRealParabolicTangent_halfDensity
   have hl : LinearMap.trace ℂ l (LieAlgebra.ad ℂ l (N.parabolicData.projection X)) = 0 :=
     lemma47SplitLevi_trace_ad c _
   have h := N.parabolicData.trace_ad_eq_radical_add_levi i hi X
-  change LinearMap.trace ℂ p (LieAlgebra.ad ℂ p X) =
-    LinearMap.trace ℂ N.parabolicData.radical.V (N.parabolicData.radical.action X) +
-      LinearMap.trace ℂ l (LieAlgebra.ad ℂ l (N.parabolicData.projection X)) at h
-  rw [hl, add_zero] at h
   have hc := complexified_adjoint_trace p₀ p (lemma47Split_real_parabolic_complexification c) Y X rfl
-  change N.halfDensity.differential X = _
-  rw [N.halfTrace, ← h, hc]
-  push_cast
-  ring
+  exact half_of_adjoint_traces (N.halfTrace X) h hl hc
 
 end ClassicalFPP.SectionFour

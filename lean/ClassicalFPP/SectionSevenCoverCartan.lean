@@ -1,5 +1,6 @@
 import ClassicalFPP.SectionSevenTypeDescent
-import ClassicalFPP.SectionThreeLeviProductTransfer
+import ClassicalFPP.BottomLayerApplications
+import ClassicalFPP.SectionFourReductiveProductWitness
 import ClassicalFPP.RationalCompactGKModule
 import ClassicalFPP.SectionFourRationalProductTangent
 
@@ -11,10 +12,10 @@ open Module LieAlgebra Langlands.RealCoveringGroups ClassicalFPP.RationalComodul
 open ClassicalFPP.SectionFour TauCeti.Comodule
 open scoped Classical TensorProduct
 set_option autoImplicit false
-set_option maxHeartbeats 1250000
+set_option maxHeartbeats 270000
 set_option maxRecDepth 3200
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 set_option quotPrecheck false
 
 namespace ClassicalFPP.SectionSeven
@@ -71,11 +72,13 @@ theorem tensor_highest {τ : CompactType A₁} {ν : Dual ℂ D₁.h}
     (T : LeviCompactType B) (hT : IsRationalProductCompactType τ σ
       (liftedType φ.toCoalgHom hi T)) :
     C.IsLeviHighestWeight T (ν.comp r + ξ) := by
-  obtain ⟨f,hf⟩ := hT
   let _ := productRationalTensor τ.action σ.action
   let _ := T.action
   let _ := transportedRationalCoaction (C := Bprod) T.action φ
-  let F := f.toLinearMap
+  change ∃ F : TauCeti.Comodule.Hom ℂ (Bprod)
+    ((Fin τ.dim → ℂ) ⊗[ℂ] (Fin σ.dim → ℂ)) (Fin T.dim → ℂ), Function.Bijective F at hT
+  obtain ⟨f,hf⟩ := hT
+  let F : ((Fin τ.dim → ℂ) ⊗[ℂ] (Fin σ.dim → ℂ)) →ₗ[ℂ] (Fin T.dim → ℂ) := f.toLinearMap
   obtain ⟨x,hx,hc,hp⟩ := h
   have he (Y : 𝔨) :
       coactComponent (tangentFunctional _ Y) (F (x ⊗ₜ[ℂ] S.v)) =
@@ -83,9 +86,13 @@ theorem tensor_highest {τ : CompactType A₁} {ν : Dual ℂ D₁.h}
         x ⊗ₜ[ℂ] (letI := σ.action; coactComponent (tangentFunctional _ (pr₂ (S.lift Y))) S.v)) := by
     have e := transportedRationalCoaction_tangent (C := Bprod) T.action φ (S.lift Y) (F (x ⊗ₜ[ℂ] S.v))
     rw [S.lifts] at e
-    exact e.symm.trans ((rationalLinearMap_tangent (B := Bprod) (productRationalTensor τ.action σ.action)
-      (transportedRationalCoaction (C := Bprod) T.action φ) F f.map_coact (S.lift Y) (x ⊗ₜ[ℂ] S.v)).trans
-      (congrArg F (productRationalTensor_tangent τ.action σ.action (S.lift Y) x S.v)))
+    rw [← e]
+    have hF := rationalLinearMap_tangent (B := Bprod)
+      (productRationalTensor (A₁ := A₁) (A₂ := A₂) τ.action σ.action)
+      (transportedRationalCoaction (C := Bprod) T.action φ) F f.map_coact (S.lift Y) (x ⊗ₜ[ℂ] S.v)
+    rw [hF]
+    apply congrArg F
+    exact productRationalTensor_tangent (A₁ := A₁) (A₂ := A₂) τ.action σ.action (S.lift Y) x S.v
   refine ⟨F (x ⊗ₜ[ℂ] S.v), ?_, ?_, ?_⟩
   · intro hz
     have hn : x ⊗ₜ[ℂ] S.v = 0 := hf.1 (hz.trans (map_zero F).symm)

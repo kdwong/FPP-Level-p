@@ -1,0 +1,10 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.PrescribedDeformation
+
+#print axioms ClassicalFPP.SectionThree.multiplicity_along_deformation
+#print axioms ClassicalFPP.SectionThree.multiplicity_of_selected_constituent
+#print axioms ClassicalFPP.SectionThree.constituent_of_multiplicity_one
+#print axioms ClassicalFPP.SectionThree.admissible_deformation
+#print axioms ClassicalFPP.SectionThree.choose_affine_constituents
+#print axioms ClassicalFPP.SectionThree.ordinary_constituent_family
+#print axioms ClassicalFPP.SectionThree.theorem312_prescribed

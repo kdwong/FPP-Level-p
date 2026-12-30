@@ -20,6 +20,17 @@ set_option maxHeartbeats 130000
 set_option maxRecDepth 3000
 
 namespace ClassicalFPP.SectionFour
+
+private theorem signLine_action_zero {A g : Type} [CommRing A] [HopfAlgebra ℂ A]
+    [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates A g} [P.Presentation]
+    (χ : PairCharacter P) (hχ : χ.differential = 0) (Y : g) (z : ℂ) :
+    (pairCharacterTwist χ (Representations.trivialCoefficients P (ModuleCat.of ℂ ℂ))).action Y z = 0 := by
+  refine (pairCharacterTwist_action χ
+    (Representations.trivialCoefficients P (ModuleCat.of ℂ ℂ)) Y z).trans ?_
+  rw [hχ]
+  change (0 : ℂ) + (0 : ℂ) • z = 0
+  simp
+
 open OrdinaryInduction
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -60,6 +71,7 @@ private theorem same_plane_factor (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (i :
       (planeDiscreteRationalModule (k i) (hk i)).action (planeTracelessProjection M) z)
       (reordered_line_plane_lie e d hd he u hu hf Y X h (.inl i))
 
+set_option maxHeartbeats 520000 in
 private theorem same_line_factor (a : ℕ) (i : Fin j ⊕ Fin b) :
     SameSplitCoefficient (lemma47SplitInducingLine e d hd he a i)
       (lemma47SplitInducingLine e u hu hf a i) := by
@@ -70,10 +82,12 @@ private theorem same_line_factor (a : ℕ) (i : Fin j ⊕ Fin b) :
       ((congrArg (fun M : Matrix (Fin 1) (Fin 1) ℂ ↦ M default default ^ k • z)
         (reordered_positive_block e d hd he u hu hf p q (same_split_matrices p q h) (.inr i)).symm).trans
          (lemma47SplitLineParity_atPoint I e d hd he (.inr i) k p z).symm)
-  · intro Y X h z
-    rfl
+  · intro Y X _ z
+    let k := Sum.elim (fun _ : Fin j ↦ a) (fun _ : Fin b ↦ a - 1) i
+    exact (signLine_action_zero (lemma47SplitLineParity I e u hu hf (.inr i) k) rfl Y z).trans
+      (signLine_action_zero (lemma47SplitLineParity I e d hd he (.inr i) k) rfl X z).symm
 
-variable (H : GKModule.{0} (originalSymplecticCartanPair m).pairCoordinates)
+variable (H : Representations.{0} (originalSymplecticCartanPair m).pairCoordinates)
 
 private theorem same_residual_factor :
     SameSplitCoefficient (lemma47SplitResidualModule I e d hd he (Equiv.refl (Fin m)) H)

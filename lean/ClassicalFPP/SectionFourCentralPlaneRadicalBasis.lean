@@ -1,3 +1,5 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.Symplectic.PrescribedBasis
 import ClassicalFPP.SectionFourCentralRadicalSpanning
 
 /-! A basis of the actual relative nilradical indexed by its prescribed
@@ -53,36 +55,20 @@ theorem centralOriginalRadicalCoefficients_vector (r : I) : (C) (v r) = Pi.singl
   · have hval : q.val ≠ r.val := fun he ↦ hqr (Subtype.ext he)
     simp only [if_neg hval, map_zero, Matrix.zero_apply, Pi.single_eq_of_ne hqr]
 
-def centralOriginalRadicalFromCoordinates : (I → ℂ) →ₗ[ℂ] (N).radical.V where
-  toFun c := ∑ q : I, c q • (v q)
-  map_add' c d := by
-    change (∑ q : I, (c q + d q) • (v q)) = _
-    simp only [add_smul, Finset.sum_add_distrib]
-  map_smul' z c := by
-    change (∑ q : I, (z * c q) • (v q)) = z • ∑ q : I, c q • (v q)
-    rw [Finset.smul_sum]
-    simp only [smul_smul]
+def centralOriginalRadicalFromCoordinates := axisExpansion (V := (N).radical.V) (v)
 
-def centralOriginalRadicalCoordinateEquiv : (N).radical.V ≃ₗ[ℂ] (I → ℂ) where
-  toLinearMap := (C)
-  invFun := centralOriginalRadicalFromCoordinates s hs hpos mu hmu hlen hform
-  left_inv x := (centralOriginalPlaneRadicalVector_spans s hs hpos mu hmu hlen hform x).symm
-  right_inv c := by
-    change (C) (∑ q : I, c q • (v q)) = c
-    rw [map_sum]
-    simp only [map_smul, centralOriginalRadicalCoefficients_vector]
-    ext q
-    simp [Finset.sum_apply, Pi.smul_apply, Pi.single_apply]
+def centralOriginalRadicalCoordinateEquiv :=
+  prescribedEquiv (C) (v) (centralOriginalRadicalCoefficients_vector s hs hpos mu hmu hlen hform)
+    (centralOriginalPlaneRadicalVector_spans s hs hpos mu hmu hlen hform)
 
-/-- The actual nilradical basis consists of precisely the prescribed
-positive roots on the paired planes. -/
-def centralOriginalPlaneRadicalBasis : Basis I ℂ (N).radical.V :=
-  (Pi.basisFun ℂ I).map
-    (centralOriginalRadicalCoordinateEquiv s hs hpos mu hmu hlen hform).symm
+/-- The basis of positive root vectors on the paired planes. -/
+def centralOriginalPlaneRadicalBasis :=
+  prescribedBasis (C) (v) (centralOriginalRadicalCoefficients_vector s hs hpos mu hmu hlen hform)
+    (centralOriginalPlaneRadicalVector_spans s hs hpos mu hmu hlen hform)
 
 theorem centralOriginalPlaneRadicalBasis_apply (q : I) :
-    centralOriginalPlaneRadicalBasis s hs hpos mu hmu hlen hform q = (v q) := by
-  change (∑ r : I, (Pi.basisFun ℂ I q) r • (v r)) = (v q)
-  simp [Pi.basisFun_apply, Pi.single_apply]
+    centralOriginalPlaneRadicalBasis s hs hpos mu hmu hlen hform q = (v q) :=
+  prescribedBasis_apply (C) (v) (centralOriginalRadicalCoefficients_vector s hs hpos mu hmu hlen hform)
+    (centralOriginalPlaneRadicalVector_spans s hs hpos mu hmu hlen hform) q
 
 end ClassicalFPP.SectionFour

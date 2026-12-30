@@ -79,7 +79,7 @@ variable {A₀ B : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀] [CommRing B] [
   [FiniteDimensional ℝ (SignatureRealLieAlgebra E I F K)]
   [IsSemisimple ℝ (SignatureRealLieAlgebra E I F K)]
   [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra E I F K)]
-  {P : CartanPair A₀ (SignatureRealLieAlgebra E I F K)} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ (SignatureRealLieAlgebra E I F K)} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (a : I → ℝ) (b : K → ℝ) (ha : ∀ i, 0 ≤ a i) (hb : ∀ k, 0 ≤ b k)
   (hgrading : (Q.grading : ℂ ⊗[ℝ] SignatureRealLieAlgebra E I F K) =
     Complex.I ⊗ₜ[ℝ] signatureRotation E I F K a b)
@@ -166,7 +166,7 @@ theorem signatureUnitaryFactorOriginalLeviHom_injective (v : RotationPositiveLev
   have hv := congrArg (fun x : L ↦ x.2 v) ((e).injective hp)
   simpa only [Pi.single_eq_same] using hv
 
-theorem signatureOriginalLeviProductModule_unitary_action (Z : GKModule.{u} Q.leviPair)
+theorem signatureOriginalLeviProductModule_unitary_action (Z : Representations.{u} Q.leviPair)
     (v : RotationPositiveLevel (Sum.elim a b))
     (T : Matrix (RotationLevelIndex (Sum.elim a b) v) (RotationLevelIndex (Sum.elim a b) v) ℂ)
     (z : Z.V) :

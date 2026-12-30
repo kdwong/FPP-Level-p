@@ -51,12 +51,12 @@ theorem zeroGradePair_adjoint
 
 /-- The actual zero-content factor on the original symplectic pair,
 with its original vector space retained definitionally. -/
-@[instance_reducible] def zeroGradeModule (Y : GKModule.{0} (L)) : GKModule.{0} (P) :=
+@[instance_reducible] def zeroGradeModule (Y : Representations.{0} (L)) : Representations.{0} (P) :=
   pairCoordinateTransport (L) (P) (zeroGradeCoordinateEquiv c hc).toBialgHom
     (zeroGradeLieEquiv c hc).toLieHom (zeroGradePair_inclusion c hc)
     (zeroGradePair_adjoint c hc) (compactCoordinateAlgebraicPointsSeparate n) Y
 
-theorem zeroGradeModule_irreducible (Y : GKModule.{0} (L)) (hY : Y.IsIrreducible) :
+theorem zeroGradeModule_irreducible (Y : Representations.{0} (L)) (hY : Y.IsIrreducible) :
     (zeroGradeModule c hc Y).IsIrreducible :=
   pairCoordinateTransport_irreducible (L) (P) (zeroGradeCoordinateEquiv c hc).toBialgHom
     (zeroGradeLieEquiv c hc).toLieHom (zeroGradePair_inclusion c hc)

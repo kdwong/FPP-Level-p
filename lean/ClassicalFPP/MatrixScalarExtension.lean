@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.LinearAlgebra.Matrix.Module
 import Mathlib.Data.Complex.Basic

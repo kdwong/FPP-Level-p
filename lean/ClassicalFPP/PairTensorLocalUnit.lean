@@ -2,7 +2,7 @@ import ClassicalFPP.PairCompactLocalUnit
 import ClassicalFPP.PairTensorCoherence
 
 noncomputable section
-open CategoryTheory ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open CategoryTheory ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.PairHecke
@@ -12,10 +12,10 @@ variable {C ι g : Type u} [CommRing C] [HopfAlgebra ℂ C] [DecidableEq ι]
   (D : ι → TauCeti.Subcoalgebra ℂ C)
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
-  {P : PairCoordinates C g} (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  {P : GKCoordinates C g} [P.Presentation] (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
 
 /-- The existence of a common compact local identity is invariant under pair isomorphisms. -/
-theorem hasCommonCompactUnit_of_iso {X Y : GKModule.{u} P} (e : X ≅ Y)
+theorem hasCommonCompactUnit_of_iso {X Y : Representations.{u} P} (e : X ≅ Y)
     (hX : HasCommonCompactUnit D hD hDfin hP X) :
     HasCommonCompactUnit D hD hDfin hP Y := by
   obtain ⟨s, hs⟩ := hX
@@ -24,7 +24,7 @@ theorem hasCommonCompactUnit_of_iso {X Y : GKModule.{u} P} (e : X ≅ Y)
   exact (action_intertwines D hD hDfin hP X (linearMap e.hom)
     (morphism_intertwines e.hom) _ x).symm.trans (congrArg (linearMap e.hom) (hs x))
 
-variable (hC : AlgebraicPointsSeparate C) (T U : GKModule.{u} P)
+variable (hC : AlgebraicPointsSeparate C) (T U : Representations.{u} P)
   [FiniteDimensional ℂ T.V] [FiniteDimensional ℂ U.V] (W : ModuleCat.{u} ℂ)
 
 /-- Finite tensor products with an arbitrary trivial coefficient have a common compact identity. -/

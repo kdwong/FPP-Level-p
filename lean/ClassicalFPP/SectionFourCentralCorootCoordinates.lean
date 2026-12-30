@@ -1,3 +1,5 @@
+import SharedGK.Modules.Basic
+import ClassicalFPP.SymplecticAxisKilling
 import ClassicalFPP.SymplecticReindex
 import ClassicalFPP.SectionFourMovingSignEvaluation
 import ClassicalFPP.SectionFourCentralCommonRootWords
@@ -31,69 +33,6 @@ variable {n : ℕ}
 local notation "sp" => LieAlgebra.Symplectic.sp (Fin n) ℂ
 local notation "g" => ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ
 local notation "κ" => killingForm ℂ sp
-
-private def symplecticLieReindex (σ : Equiv.Perm (Fin n)) : sp ≃ₗ⁅ℂ⁆ sp := by
-  let F := symplecticCoordinateReindex (S := ℂ) σ
-  let f := F.toLieEquiv
-  have hF (X : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ) :
-      F X ∈ sp ↔ X ∈ sp := by
-    change F X ∈ skewAdjointMatricesLieSubalgebra (Matrix.J (Fin n) ℂ) ↔
-      X ∈ skewAdjointMatricesLieSubalgebra (Matrix.J (Fin n) ℂ)
-    simp only [mem_skewAdjointMatricesLieSubalgebra, mem_skewAdjointMatricesSubmodule]
-    have hJ : F (Matrix.J (Fin n) ℂ) = Matrix.J (Fin n) ℂ := symplecticCoordinateReindex_J σ
-    change (F X).transpose * Matrix.J (Fin n) ℂ = Matrix.J (Fin n) ℂ * -(F X) ↔
-      X.transpose * Matrix.J (Fin n) ℂ = Matrix.J (Fin n) ℂ * -X
-    have he : (F X).transpose * Matrix.J (Fin n) ℂ = Matrix.J (Fin n) ℂ * -(F X) ↔
-        F (X.transpose * Matrix.J (Fin n) ℂ) = F (Matrix.J (Fin n) ℂ * -X) := by
-      simp only [map_mul, map_neg, hJ, show F X.transpose = (F X).transpose from rfl]
-    rw [he, F.injective.eq_iff]
-  apply f.ofSubalgebras sp sp
-  ext X
-  constructor
-  · rintro ⟨Y, hY, rfl⟩
-    exact (hF Y).mpr hY
-  · intro hX
-    refine ⟨f.symm X, (hF (f.symm X)).mp ?_, f.apply_symm_apply X⟩
-    change f (f.symm X) ∈ sp
-    rwa [f.apply_symm_apply]
-
-private theorem killingForm_symplecticAxisCoroot_square_eq (i j : Fin n) :
-    κ (symplecticAxisCoroot i) (symplecticAxisCoroot i) =
-      κ (symplecticAxisCoroot j) (symplecticAxisCoroot j) := by
-  let σ := Equiv.swap i j
-  let f := symplecticLieReindex σ
-  have hf : f (symplecticAxisCoroot i) = symplecticAxisCoroot j := by
-    apply Subtype.ext
-    change symplecticCoordinateReindex σ (symplecticAxisCoroot i).val =
-      (symplecticAxisCoroot j).val
-    have hσ : σ i = j := Equiv.swap_apply_left i j
-    have he (a : Fin n) : i = σ.symm a ↔ j = a := by
-      rw [eq_comm (a := i), Equiv.symm_apply_eq, hσ, eq_comm (a := a)]
-    change Matrix.reindex (Equiv.sumCongr σ σ) (Equiv.sumCongr σ σ)
-      (symplecticLeviMatrix (Matrix.single i i 1)) =
-      symplecticLeviMatrix (Matrix.single j j 1)
-    ext (a | a) (b | b) <;>
-      simp [Matrix.reindex_apply, Matrix.submatrix_apply, symplecticLeviMatrix,
-        Matrix.single, Matrix.transpose_apply, he]
-  rw [← killingForm_of_equiv_apply f (symplecticAxisCoroot i) (symplecticAxisCoroot i), hf]
-
-theorem killingForm_symplecticDiagonal (X : sp) (a : Fin n → ℂ) (i : Fin n) :
-    κ X (symplecticLevi (Matrix.diagonal a)) =
-      (κ (symplecticAxisCoroot i) (symplecticAxisCoroot i)) *
-        ∑ j, X.val (.inl j) (.inl j) * a j := by
-  have hdiag : symplecticLevi (Matrix.diagonal a) = ∑ j, a j • symplecticAxisCoroot j := by
-    rw [← Matrix.sum_single_eq_diagonal, map_sum]
-    apply Finset.sum_congr rfl
-    intro j _
-    change symplecticLevi (Matrix.single j j (a j)) =
-      a j • symplecticLevi (Matrix.single j j 1)
-    rw [← map_smul, Matrix.smul_single, smul_eq_mul, mul_one]
-  rw [hdiag, map_sum, Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro j _
-  rw [map_smul, smul_eq_mul, killingForm_symplecticAxisCoroot,
-    killingForm_symplecticAxisCoroot_square_eq j i]
-  ring
 
 variable (s : ℕ) (hs : 2 * s ≤ n)
 local notation "a" => centralCommonCartan s hs

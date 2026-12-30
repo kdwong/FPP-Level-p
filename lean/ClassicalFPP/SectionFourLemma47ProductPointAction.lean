@@ -25,7 +25,7 @@ local notation "J₀" => Lemma47SplitBlock R j b
 local notation "I₀" => @lemma47SplitBlockAxes R j b
 local notation "W" => Fin j ⊕ Fin b
 
-local instance (l : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin l) ℝ) := isKilling_sp
+private local instance (l : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin l) ℝ) := isKilling_sp
 
 variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin n)
   (d : Lemma47SplitBlock R j b → ℝ) (hd : ∀ i, 0 < d i) (he : Function.Injective d)
@@ -57,8 +57,9 @@ theorem lemma47InducingPlane_atProductPoint
   have hp : x.comp f = p i := lemma47SplitCompactProductPoint_plane
     (n := n) (m := m) (R := R) (j := j) (b := b) e d hd he q p s hs i
   calc
-    _ = atPoint (x.comp f) (planeDiscreteRationalCompact (k i) (hk i)) v :=
-      lemma47SplitDiscretePlaneModule_atPoint (Z := Fin m) (J := J₀) I₀ e d hd he
+    _ = atPoint (x.comp f) (planeDiscreteRationalCompact (k i) (hk i)) v := by
+      rw [← planeDiscreteRationalModule_coaction]
+      exact lemma47SplitDiscretePlaneModule_atPoint (Z := Fin m) (J := J₀) I₀ e d hd he
         (.inl i) (Equiv.refl (Fin 2)) (k i) (hk i) x v
     _ = _ := congrArg (fun z : O →ₐ[ℂ] ℂ ↦ atPoint z (planeDiscreteRationalCompact (k i) (hk i)) v) hp
 
@@ -84,7 +85,7 @@ theorem lemma47InducingResidual_atProductPoint
     (q : (ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra m) →ₐ[ℂ] ℂ)
     (p : Fin R → planeOrthogonalCoordinateAlgebra →ₐ[ℂ] ℂ)
     (s : Fin j ⊕ Fin b → ℂ) (hs : ∀ i, s i ^ 2 = 1)
-    (H : GKModule M) (v : H.V) :
+    (H : Representations M) (v : H.V) :
     atPoint (probe q p s hs)
       (lemma47SplitResidualModule I₀ e d hd he (Equiv.refl (Fin m)) H).coaction v = atPoint q H.coaction v := by
   let x : B →ₐ[ℂ] ℂ := probe q p s hs

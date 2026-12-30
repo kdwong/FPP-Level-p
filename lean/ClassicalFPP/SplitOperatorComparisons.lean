@@ -1,3 +1,4 @@
+import ClassicalFPP.SectionFourTrivialCompactEvaluationExtensionality
 import ClassicalFPP.SplitRelativeFlag
 import ClassicalFPP.SectionFourFlagCompactComparison
 import ClassicalFPP.OrdinaryCompactReciprocity
@@ -15,12 +16,47 @@ set_option autoImplicit false
 set_option quotPrecheck false
 set_option cleanup.letToHave false
 set_option Elab.async false
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 400000
 set_option maxRecDepth 3000
 
 namespace ClassicalFPP.SectionFour
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
+private theorem compare_compact_operators
+    {A B g l W : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
+    [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l] [AddCommGroup W] [Module ℂ W]
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
+    (N : OrdinaryInduction.NormalizedData P L)
+    (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{0} L)
+    (hspan : N.parabolicData.parabolic.toSubmodule ⊔ P.inclusion.range.toSubmodule = ⊤)
+    {X X' Y : Representations.{0} P}
+    (T : X ⟶ Y) (T' : X' ⟶ (N.parameterFunctor χ hP).obj Z)
+    (E : Z.V ≃ₗ[ℂ] W) (e : Y.V →ₗ[ℂ] W) :
+    ∀ (i : RationalComodule.homSpace X.coaction X'.coaction)
+      (j : RationalComodule.homSpace Y.coaction ((N.parameterFunctor χ hP).obj Z).coaction),
+      (∀ x, E (N.parameterEvaluation hP χ Z (Representations.linearMap T' (i x))) =
+        e (Representations.linearMap T x)) →
+      (∀ y, E (N.parameterEvaluation hP χ Z (j y)) = e y) →
+      ∀ x, Representations.linearMap T' (i x) = j (Representations.linearMap T x) := by
+  let Y' := (N.parameterFunctor χ hP).obj Z
+  letI := X.coaction
+  letI := X'.coaction
+  letI := Y.coaction
+  letI := Y'.coaction
+  intro i j hi hj
+  let f := Representations.toComoduleHom (Representations.morphism_intertwines T)
+  let f' := Representations.toComoduleHom (Representations.morphism_intertwines T')
+  have h := N.parameterEvaluationCompactHom_ext hP χ Z hspan X.coaction
+    (f'.comp i) (j.comp f) (fun x ↦
+      E.injective ((hi x).trans (hj (Representations.linearMap T x)).symm))
+  exact fun x ↦ DFunLike.congr_fun h x
+
 open OrdinaryInduction
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -67,39 +103,16 @@ theorem compare_evaluations {v v' : V} {a t : I}
     letI := (D.standard v' t).coaction
     ∀ (i : TauCeti.Comodule.Hom ℂ A₀ (D.standard v a).V (D.standard v' a).V)
       (j : TauCeti.Comodule.Hom ℂ A₀ (D.standard v t).V (D.standard v' t).V),
-      (∀ x, D.commonEvaluation v' t (GKModule.linearMap T' (i x)) =
-        D.commonEvaluation v t (GKModule.linearMap T x)) →
+      (∀ x, D.commonEvaluation v' t (Representations.linearMap T' (i x)) =
+        D.commonEvaluation v t (Representations.linearMap T x)) →
       (∀ y, D.commonEvaluation v' t (j y) = D.commonEvaluation v t y) →
-      ∀ x, GKModule.linearMap T' (i x) = j (GKModule.linearMap T x) := by
-  intro i j hi hj
-  let _ := (D.standard v a).coaction
-  let _ := (D.standard v' a).coaction
-  let _ := (D.standard v t).coaction
-  let _ := (D.standard v' t).coaction
-  let f : TauCeti.Comodule.Hom ℂ A₀ (D.standard v a).V (D.standard v t).V :=
-    ⟨GKModule.linearMap T, (GKModule.morphism_intertwines T).2.symm⟩
-  let f' : TauCeti.Comodule.Hom ℂ A₀ (D.standard v' a).V (D.standard v' t).V :=
-    ⟨GKModule.linearMap T', (GKModule.morphism_intertwines T').2.symm⟩
+      ∀ x, Representations.linearMap T' (i x) = j (Representations.linearMap T x) := by
   have hspan : (D.induction t).parabolicData.parabolic.toSubmodule ⊔
       (P).inclusion.range.toSubmodule = ⊤ := by
     rw [(D.ordinary t).parabolic]
     exact lemma47_original_parabolic_compact_tangent_span n (grade t)
-  let g := f'.comp i + (-1 : ℂ) • (j.comp f)
-  have hg (x : (D.standard v a).V) : D.evaluation v' t (g x) = 0 := by
-    have h : D.evaluation v' t (GKModule.linearMap T' (i x)) =
-        D.evaluation v' t (j (GKModule.linearMap T x)) :=
-      (D.fibre t).injective ((hi x).trans (hj (GKModule.linearMap T x)).symm)
-    change D.evaluation v' t (GKModule.linearMap T' (i x) +
-      (-1 : ℂ) • j (GKModule.linearMap T x)) = 0
-    rw [map_add, map_smul, h, neg_one_smul, add_neg_cancel]
-  have he := (D.induction t).parameterEvaluation_compactMap_eq_zero (P₀).preservesBracket
-    (D.character v' t) (D.coeff t).module hspan
-    (V := (D.standard v a).V) (dV := (D.standard v a).coaction) g hg
-  intro x
-  have h := LinearMap.congr_fun he x
-  change GKModule.linearMap T' (i x) + (-1 : ℂ) • j (GKModule.linearMap T x) = 0 at h
-  rw [neg_one_smul, ← sub_eq_add_neg] at h
-  exact sub_eq_zero.mp h
+  exact compare_compact_operators (D.induction t) (P₀).preservesBracket
+    (D.character v' t) (D.coeff t).module hspan T T' (D.fibre t) (D.commonEvaluation v t)
 
 end SplitFlagSeries
 
@@ -107,15 +120,16 @@ end SplitFlagSeries
 restriction formula after evaluating just the outer induction. -/
 theorem induced_operator_of_restriction {c : Fin n → ℝ}
     (N : NormalizedData P (L c)) (χ : PairCharacter N.parabolicData.parabolicPair)
-    {X Y : GKModule.{0} P} {Z Z' : GKModule.{0} (L c)}
+    {X Y : Representations.{0} P} {Z Z' : Representations.{0} (L c)}
     (e : X ≅ (N.parameterFunctor χ (P₀).preservesBracket).obj Z)
     (e' : Y ≅ (N.parameterFunctor χ (P₀).preservesBracket).obj Z')
     (T : Z ⟶ Z') (A : X ⟶ Y)
-    (hA : (N.parameterEvaluation (P₀).preservesBracket χ Z').comp (GKModule.linearMap (A ≫ e'.hom)) =
-      (GKModule.linearMap T).comp
-        ((N.parameterEvaluation (P₀).preservesBracket χ Z).comp (GKModule.linearMap e.hom))) :
+    (hA : (N.parameterEvaluation (P₀).preservesBracket χ Z').comp (Representations.linearMap (A ≫ e'.hom)) =
+      (Representations.linearMap T).comp
+        ((N.parameterEvaluation (P₀).preservesBracket χ Z).comp (Representations.linearMap e.hom))) :
     A ≫ e'.hom = e.hom ≫ (N.parameterFunctor χ (P₀).preservesBracket).map T := by
-  rw [N.parameterEvaluation_staged_factor (P₀).preservesBracket χ Z e e' T A hA]
-  simp
+  exact (Iso.eq_comp_inv e').mp
+    ((N.parameterEvaluation_staged_factor (P₀).preservesBracket χ Z e e' T A hA).trans
+      (Category.assoc e.hom ((N.parameterFunctor χ (P₀).preservesBracket).map T) e'.inv).symm)
 
 end ClassicalFPP.SectionFour

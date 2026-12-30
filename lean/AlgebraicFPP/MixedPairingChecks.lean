@@ -1,0 +1,16 @@
+import AlgebraicFPP.CompactCoefficient
+import AlgebraicFPP.HermitianLongIntertwiner
+
+/- Axioms of the comparison and multiplicity theorems. -/
+#print axioms ClassicalFPP.RationalComodule.mixed_at_complexPoints_of_fixedPoints
+#print axioms ClassicalFPP.ABPTV.exists_map_of_compact_mixed_pairing
+#print axioms ClassicalFPP.ABPTV.exists_compactDual_injection_of_mixed_pairing
+#print axioms ClassicalFPP.Representations.dual_subquotient_of_dual
+#print axioms ClassicalFPP.ABPTV.compactRealFormPairing_of_standard_subquotient
+#print axioms ClassicalFPP.ABPTV.hermitian_iff_of_mixed_subquotients
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.ordinaryFrom_compactAdmissible
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.hermitian_iff_of_opposite_parameters
+#print axioms ClassicalFPP.Representations.IsSubquotient.of_intertwiner_nonzero_on_type
+#print axioms ClassicalFPP.ABPTV.compactRealFormPairing_of_compact_coefficient
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.hermitian_iff_of_opposite_intertwiner
+#print axioms ClassicalFPP.ABPTV.compactRealFormPairing_of_mixed_subquotients

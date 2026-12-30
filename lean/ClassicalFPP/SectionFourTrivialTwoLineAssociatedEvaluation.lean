@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourTrivialActualTwoLineLocalDifferential
 import ClassicalFPP.SectionFourTrivialAssociatedFibreLie
 import ClassicalFPP.SectionFourTrivialExchangeFibreTrace
@@ -22,10 +23,10 @@ attribute [local instance] LieRing.ofAssociativeRing
 private def HasAssociatedTwoLineEvaluation
     {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {L : PairCoordinates B l}
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations L)
     (j : planeLie →ₗ⁅ℂ⁆ g) (u : ℂ) : Prop :=
   let V := (N.parameterFunctor χ hP).obj Z
   let ev := N.parameterEvaluation hP χ Z
@@ -110,9 +111,9 @@ theorem lemma47AssociatedTwoLineWall_prescribedEvaluation
     (hsgn : ∀ i, sgn i = 1 ∨ sgn i = -1)
     (hgrade : ∀ i, w x (u i) = (sgn i : ℝ) * g (.inr (lines i)))
     (aNorm : ℕ) (k : Fin R → ℕ) (hk : ∀ j, 0 < k j)
-    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates)
+    (H : Representations (originalSymplecticCartanPair m).pairCoordinates)
     (t : Lemma47SplitBlock R j b → ℂ)
-    (Z : GKModule (L a))
+    (Z : Representations (L a))
     (E : (lemma47SplitInducingCoefficient f g hg hi aNorm k hk H).V ≃ₗ[ℂ] Z.V)
     (hE : ∀ X v, E ((lemma47SplitInducingCoefficient f g hg hi aNorm k hk H).action
         (samePartitionLeviHom x a hp X) v) = Z.action X (E v)) :
@@ -131,27 +132,27 @@ theorem lemma47AssociatedTwoLineWall_prescribedEvaluation
     let X := (N).parabolicData.projection ⟨j₀ Y, h⟩
     obtain ⟨v, rfl⟩ := E.surjective v
     change Z.action X (E v) = 0
-    rw [← hE X v]
-    have hX := lemma47SplitInducingCoefficient_action_eq_zero f g hg hi aNorm k hk H
-      (samePartitionLeviHom x a hp X)
-    suffices hz : (lemma47SplitInducingCoefficient f g hg hi aNorm k hk H).action
-        (samePartitionLeviHom x a hp X) = 0 by rw [hz, LinearMap.zero_apply, map_zero]
-    apply hX
-    · intro j
-      apply lemma47AssociatedTwoLineWall_fibreLieHom_eq_zero e ε f g hp φ hφ hBa hya hc _ _ Y h
-      intro i
-      rw [hgrade]
-      have hn : g (.inr (lines i)) ≠ g (.inl j) := hi.ne Sum.inr_ne_inl
-      rcases hsgn i with h₁ | h₁ <;> rw [h₁] <;> push_cast <;>
-        simp only [one_mul, neg_mul, neg_neg] <;>
-        exact ⟨by first | exact hn | linarith [hg (.inr (lines i)), hg (.inl j)],
-          by first | exact hn | linarith [hg (.inr (lines i)), hg (.inl j)]⟩
-    · apply lemma47AssociatedTwoLineWall_fibreLieHom_eq_zero e ε f g hp φ hφ hBa hya hc 0 _ Y h
-      intro i
-      rw [hgrade]
-      have hn : (sgn i : ℝ) ≠ 0 := by rcases hsgn i with h₁ | h₁ <;> norm_num [h₁]
-      have hm := mul_ne_zero hn (hg (.inr (lines i))).ne'
-      exact ⟨hm, neg_ne_zero.mpr hm⟩
+    let V := lemma47SplitInducingCoefficient f g hg hi aNorm k hk H
+    let X₀ := samePartitionLeviHom x a hp X
+    have hz : V.action X₀ = 0 := by
+      apply lemma47SplitInducingCoefficient_action_eq_zero f g hg hi aNorm k hk H X₀
+      · intro j
+        apply lemma47AssociatedTwoLineWall_fibreLieHom_eq_zero e ε f g hp φ hφ hBa hya hc _ _ Y h
+        intro i
+        rw [hgrade]
+        have hn : g (.inr (lines i)) ≠ g (.inl j) := hi.ne Sum.inr_ne_inl
+        rcases hsgn i with h₁ | h₁ <;> rw [h₁] <;> push_cast <;>
+          simp only [one_mul, neg_mul, neg_neg] <;>
+          exact ⟨by first | exact hn | linarith [hg (.inr (lines i)), hg (.inl j)],
+            by first | exact hn | linarith [hg (.inr (lines i)), hg (.inl j)]⟩
+      · apply lemma47AssociatedTwoLineWall_fibreLieHom_eq_zero e ε f g hp φ hφ hBa hya hc 0 _ Y h
+        intro i
+        rw [hgrade]
+        have hn : (sgn i : ℝ) ≠ 0 := by rcases hsgn i with h₁ | h₁ <;> norm_num [h₁]
+        have hm := mul_ne_zero hn (hg (.inr (lines i))).ne'
+        exact ⟨hm, neg_ne_zero.mpr hm⟩
+    have hzero := LinearMap.congr_fun hz v
+    exact (hE X v).symm.trans ((congrArg E hzero).trans (map_zero E))
   apply twoLine_normalizedEvaluation_of_parabolic N hL ψ Z j₀ u₀
     (lemma47TwoLineWallLie_upper e ε a y hc hx) hbase
   intro Y hY

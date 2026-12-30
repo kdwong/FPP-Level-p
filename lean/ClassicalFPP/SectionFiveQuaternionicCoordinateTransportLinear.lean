@@ -21,8 +21,9 @@ namespace ClassicalFPP.SectionFive
 variable {A B g h : Type}
   [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  (P : PairCoordinates A g) (Q : PairCoordinates B h)
+  (P : GKCoordinates A g) [P.Presentation] (Q : GKCoordinates B h) [Q.Presentation]
   (φ : A →ₐc[ℂ] B) (ψ : B →ₐc[ℂ] A)
+  [(coordinateRestrictedPair P φ).Presentation] [(coordinateRestrictedPair Q ψ).Presentation]
   (i : h →ₗ⁅ℂ⁆ g) (j : g →ₗ⁅ℂ⁆ h)
   (hi : i.comp Q.inclusion = (coordinateRestrictedPair P φ).inclusion)
   (ha : (i.toLinearMap.rTensor B).comp Q.adjoint.coact =
@@ -31,21 +32,23 @@ variable {A B g h : Type}
   (hb : (j.toLinearMap.rTensor A).comp P.adjoint.coact =
     (coordinateRestrictedPair Q ψ).adjoint.coact.comp j.toLinearMap)
 
-local notation "𝒯" => GKModule.restrictCompactFunctor (coordinatePairRestriction P φ) ⋙
-  GKModule.restrictLieFunctor i hi ha
-local notation "𝒰" => GKModule.restrictCompactFunctor (coordinatePairRestriction Q ψ) ⋙
-  GKModule.restrictLieFunctor j hj hb
+local notation "𝒯" => Representations.restrictCompactFunctor (coordinatePairRestriction P φ) ⋙
+  Representations.restrictLieFunctor i hi ha
+local notation "𝒰" => Representations.restrictCompactFunctor (coordinatePairRestriction Q ψ) ⋙
+  Representations.restrictLieFunctor j hj hb
 
 /-- The map on the original vector spaces associated with an isomorphism
 after restriction of the two coordinates. -/
 def coordinateTransportLinear
-    (X : GKModule.{0} P) (Y : GKModule.{0} Q) (a : (𝒯).obj X ≅ Y) :
-    X.V →ₗ[ℂ] Y.V := GKModule.linearMap a.hom
+    (X : Representations.{0} P) (Y : Representations.{0} Q) (a : (𝒯).obj X ≅ Y) :
+    X.V →ₗ[ℂ] Y.V := Representations.linearMap a.hom
+
+open private coordinate_restriction_coaction from ClassicalFPP.SectionFiveQuaternionicCoordinateComparison
 
 /-- Composing a compact intertwiner with the transported isomorphism
 gives an intertwiner for the corestricted coaction. -/
 theorem coordinateTransportLinear_colinear
-    (X : GKModule.{0} P) (Y : GKModule.{0} Q) (a : (𝒯).obj X ≅ Y)
+    (X : Representations.{0} P) (Y : Representations.{0} Q) (a : (𝒯).obj X ≅ Y)
     {V : Type} [AddCommGroup V] [Module ℂ V] (c : TauCeti.Comodule ℂ A V) :
     letI := c
     letI := X.coaction
@@ -57,26 +60,30 @@ theorem coordinateTransportLinear_colinear
   letI := X.coaction
   intro f
   let f' := TauCeti.Comodule.corestrictHom φ.toCoalgHom f
-  letI := ((𝒯).obj X).coaction
+  letI := corestrictRationalComodule φ.toCoalgHom X.coaction
   letI := Y.coaction
   letI := corestrictRationalComodule φ.toCoalgHom c
-  let g := GKModule.toComoduleHom (GKModule.morphism_intertwines a.hom)
+  have hg := (Representations.morphism_intertwines a.hom).2.symm
+  change (TensorProduct.map (Representations.linearMap a.hom) LinearMap.id).comp
+    ((𝒯).obj X).coaction.coact = Y.coaction.coact.comp (Representations.linearMap a.hom) at hg
+  rw [coordinate_restriction_coaction P Q φ i hi ha X] at hg
+  let g : TauCeti.Comodule.Hom ℂ B X.V Y.V := ⟨Representations.linearMap a.hom,hg⟩
   exact (g.comp f').map_coact
 
 /-- The projection on a summand of the transported direct sum corresponds
 to the projection on that same summand before transport. -/
 theorem coordinateTransportLinear_projector
     (hψφ : ψ.comp φ = BialgHom.id ℂ A) (hij : ∀ z, i (j z) = z)
-    (X : GKModule.{0} P) (Y : GKModule.{0} Q) (a : (𝒯).obj X ≅ Y)
-    {Z W : GKModule.{0} Q} (b : Y ≅ Z) (p : Z ⟶ W) (k : W ⟶ Z) (z : X.V) :
+    (X : Representations.{0} P) (Y : Representations.{0} Q) (a : (𝒯).obj X ≅ Y)
+    {Z W : Representations.{0} Q} (b : Y ≅ Z) (p : Z ⟶ W) (k : W ⟶ Z) (z : X.V) :
     let r := inverseCoordinateRestrictionIso P Q φ ψ i j hi ha hj hb hψφ hij X
     let t := (r.symm ≪≫ (𝒰).mapIso a) ≪≫ (𝒰).mapIso b
     let F := coordinateTransportLinear P Q φ i hi ha X Y a
-    F (GKModule.linearMap (t.hom ≫ (𝒰).map p ≫ (𝒰).map k ≫ t.inv) z) =
-      GKModule.linearMap (b.hom ≫ p ≫ k ≫ b.inv) (F z) := by
+    F (Representations.linearMap (t.hom ≫ (𝒰).map p ≫ (𝒰).map k ≫ t.inv) z) =
+      Representations.linearMap (b.hom ≫ p ≫ k ≫ b.inv) (F z) := by
   intro r t F
-  change GKModule.linearMap a.hom
-      (GKModule.linearMap a.inv (GKModule.linearMap (b.hom ≫ p ≫ k ≫ b.inv) (F z))) = _
-  exact LinearMap.congr_fun (congrArg GKModule.linearMap a.inv_hom_id) _
+  change Representations.linearMap a.hom
+      (Representations.linearMap a.inv (Representations.linearMap (b.hom ≫ p ≫ k ≫ b.inv) (F z))) = _
+  exact LinearMap.congr_fun (congrArg Representations.linearMap a.inv_hom_id) _
 
 end ClassicalFPP.SectionFive

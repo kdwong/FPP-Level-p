@@ -14,10 +14,10 @@ inducing evaluations agree on every vector. -/
 theorem parameterEvaluationCompactHom_ext
     {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {Q : PairCoordinates B l}
+    {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B l} [Q.Presentation]
     (N : OrdinaryInduction.NormalizedData P Q)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} Q)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{0} Q)
     (hspan : N.parabolicData.parabolic.toSubmodule ⊔ P.inclusion.range.toSubmodule = ⊤)
     {V : Type} [AddCommGroup V] [Module ℂ V] (c : TauCeti.Comodule ℂ A V)
     (f₁ f₂ : homSpace c ((N.parameterFunctor χ hP).obj Z).coaction)

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.RepresentationTheory.Irreducible
 
 /-! Irreducibility of a restriction implies irreducibility of the ambient representation. -/

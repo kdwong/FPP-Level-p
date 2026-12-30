@@ -1,6 +1,6 @@
 import ClassicalFPP.RetainedTypeAParabolicLieGroup
 import ClassicalFPP.RetainedTypeATriangularOrthogonalTangent
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactTangentGeometry
+import ClassicalFPP.ParabolicTangentSum
 
 /-! # The sum of the matrix parabolic and orthogonal tangent spaces -/
 

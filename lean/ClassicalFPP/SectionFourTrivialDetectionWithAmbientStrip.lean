@@ -1,8 +1,11 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.RationalComoduleHomSpace
 import ClassicalFPP.SectionFourTrivialDetectedAffineFamily
 import ClassicalFPP.SectionFourTrivialCompactEvaluationExtensionality
 
 noncomputable section
+open Langlands.HarishChandra
 
 set_option quotPrecheck false
 
@@ -44,7 +47,11 @@ local notation "χ" t => lemma47SplitDeterminantParameters (n := rank) w d t
 local notation "Std" t => (N).parameterFunctor (χ t) (P).preservesBracket
 local notation "Ev" t => (N).parameterEvaluation (P).preservesBracket (χ t)
 
-set_option maxHeartbeats 3600000 in
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
+set_option maxHeartbeats 1370000 in
 set_option maxRecDepth 2900 in
 set_option cleanup.letToHave false in
 include e d hd he in
@@ -52,12 +59,12 @@ include e d hd he in
 direction with a nonzero coefficient from the lowest type to a
 detecting compact type, and this same type gives the ambient strip. -/
 theorem plateauTrivialLine_detecting_real_direction_and_ambient_strip
-    (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) {E : Type} [AddCommGroup E] [Module ℂ E]
-    (H : HarishChandraAction (originalSymplecticCartanPair m) E) (hH : H.IsIrreducible)
-    (uH : E) (huH : uH ≠ 0)
+    (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
+    (H : HC.{0} (splitSymplecticPresentation m).pair) (hH : (ABPTV.inCoordinates (splitSymplecticPresentation m) H).IsIrreducible)
+    (uH : H.obj.V) (huH : uH ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m H.compactAction X uH = (((m + 1 : ℕ) : ℂ) * X.trace) • uH)
-    (hlower : ∀ X : symmetricMatrices (Fin m), H.lieAction
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) H).coaction X uH = (((m + 1 : ℕ) : ℂ) * X.trace) • uH)
+    (hlower : ∀ X : symmetricMatrices (Fin m), H.obj.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower X)) uH = 0)
     (δ : CompactType C) (η : Fin rank → ℤ)
     (hδ : (originalNativeCompactWeightData rank).IsHighestWeight δ
@@ -74,7 +81,7 @@ theorem plateauTrivialLine_detecting_real_direction_and_ambient_strip
         (((positiveIndices μ).card : ℤ) - (negativeIndices μ).card -
           (p - retainedNegativeCount μ p : ℕ))) :
     let Z := lemma47SplitInducingCoefficient (n := rank) (m := m) (R := R) (j := l) (b := b)
-      e d hd he (m + 1) k hk H.toGKModule
+      e d hd he (m + 1) k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)
     let Y₀ := ((Std t).obj Z)
     let t' := fun v ↦ plateauTrivialLineParameters S t v
     let Y := fun v ↦ ((Std (t' v)).obj Z)
@@ -92,18 +99,21 @@ theorem plateauTrivialLine_detecting_real_direction_and_ambient_strip
         ν i = μ i) ∧
       PrescribedDetectedAffineFamily (r := r) (W := Z.V) Y₀ Y ev₀ ev δ γ := by
   intro Z Y₀ t' Y ev₀ ev
-  obtain ⟨i₀, γ, τ, ν, hγ, hτ, hstrip, hν, hdiff, hout, f, u, hdetect⟩ :=
-    plateauTrivialLine_detects_prescribed_standard_with_ambient_strip e d hd he
+  have hz :=
+    plateauTrivialLine_detects_prescribed_standard_with_ambient_strip (r := r) (m := m) (R := R) (l := l) (b := b) e d hd he
       k hk H hH uH huH hscalar hlower δ η hδ e₀ hη hcap S a ha t μ hμ hp hm hlen hηshift
+  refine hz.elim fun i₀ h₀ ↦ h₀.elim fun γ hγ ↦ hγ.elim fun τ hτ ↦ hτ.elim fun ν hν ↦ ?_
+  refine hν.2.2.2.2.2.2.elim fun f hf ↦ hf.elim fun u hdetect ↦ ?_
   have hReference : HasOriginalCompactReference (n := rank) Y₀ Y ev₀ ev :=
     plateauTrivialLine_algebraic_compact_reference e d hd he S t Z
-  obtain ⟨i₁, hi, hnonzero⟩ := hdetect 1 one_ne_zero
+  refine (hdetect 1 one_ne_zero).elim fun i₁ hi ↦ ?_
   have hInjective (j₀ j₁ : homSpace δ.action (Y 1).coaction)
       (hj : ∀ x, ev 1 (j₀ x) = ev 1 (j₁ x)) : j₀ = j₁ :=
     (N).parameterEvaluationCompactHom_ext (P).preservesBracket (χ (t' 1)) Z
       (lemma47_original_parabolic_compact_tangent_span rank w) δ.action j₀ j₁ hj
-  obtain ⟨hocc, hAffine⟩ :=
-    prescribedDetectedAffineFamily_of_reference Y₀ Y ev₀ ev δ γ hReference i₀ i₁ hi hInjective f u hnonzero
-  exact ⟨γ, τ, ν, hγ, hocc, hτ, hstrip, hν, hdiff, hout, hAffine⟩
+  have hDetection :=
+    prescribedDetectedAffineFamily_of_reference Y₀ Y ev₀ ev δ γ hReference i₀ i₁ hi.1 hInjective f u hi.2
+  exact ⟨γ, τ, ν, hν.1, hDetection.1, hν.2.1, hν.2.2.1, hν.2.2.2.1, hν.2.2.2.2.1,
+    hν.2.2.2.2.2.1, hDetection.2⟩
 
 end ClassicalFPP.SectionFour

@@ -1,3 +1,8 @@
+import AlgebraicFPP.Symplectic.SplitSelectedCartan
+import AlgebraicFPP.Symplectic.Form
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourLemma44Theorem
 import ClassicalFPP.SectionFourPlateauTransfer
 import ClassicalFPP.SectionFourDualFirstLevel
@@ -5,6 +10,7 @@ import ClassicalFPP.SectionFourDualFirstLevel
 /-! Ordinary induction on the enlarged symplectic factor. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped Classical TensorProduct
@@ -29,54 +35,42 @@ local notation "n" => Nat.succ m
 local notation "P" => originalSymplecticCartanPair n
 local notation "D" => originalNativeCompactWeightData n
 local notation "B" => originalNativeFullWeightBasis n
-variable {V : Type} [AddCommGroup V] [Module ℂ V]
 
 variable (μ : Fin (Nat.succ m) → ℤ) (hμ : Antitone μ)
-    (X : HarishChandraAction (originalSymplecticCartanPair (Nat.succ m)) V)
-    (δ : CompactType (compactSymplecticCoordinateAlgebra (Nat.succ m))) (hX : X.IsIrreducible)
-    (hδ : (originalNativeCompactWeightData (Nat.succ m)).IsLowest X.compactAction δ)
+    (X : HC.{0} (splitSymplecticPresentation (Nat.succ m)).pair)
+    (δ : CompactType (compactSymplecticCoordinateAlgebra (Nat.succ m))) (hX : (ABPTV.inCoordinates (splitSymplecticPresentation (Nat.succ m)) X).IsIrreducible)
+    (hδ : (originalNativeCompactWeightData (Nat.succ m)).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation (Nat.succ m)) X).coaction δ)
     (hw : (originalNativeCompactWeightData (Nat.succ m)).IsHighestWeight δ (originalNativeCompactWeight (Nat.succ m) (fun i ↦ (μ i : ℂ))))
-    (hpacket : ∀ r, Theorem23PacketStagesStatement (originalSymplecticCartanPair r))
     (hU : ∀ (f : Fin (Nat.succ m) → ℝ) (a : ℝ) (ha : 0 < a),
       (∃ i, |f i| = a) → ContentLevelUnitaryTheorems f a ha)
 
-include hpacket hU in
+include hU in
 /-- If no moving character is a sign, induction from the retained blocks
 gives both signs on the first noncompact level of the original module. -/
 theorem enlarged_induction
-    {paramRel : SymplecticParameterRelation} {Δ : DiscreteSeriesParameter}
-    (srv : SymplecticParameterLaws paramRel) (unique : RealLineSupportUniqueness)
-    (hhol : HolomorphicDiscreteSeriesStatement Δ) (hord : OrdinaryCorrespondenceStatement paramRel Δ)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate) (hpos : H.PositiveOnFirstNoncompactLevel D)
-    (Λ : (originalLowestPositiveCartan n μ hμ).DominantRealParameter)
-    (hχ : X.HasInfinitesimalCharacter Λ.centralCharacter) (hout : Λ.OutsideFPP)
-    {ℓ h : ℝ} (gap : AbsoluteSpectralGap (Set.range fun i ↦ |((B).repr Λ.val.val i).re|) ℓ h)
+    (hRelScalar : RelativeLowestScalarStatement)
+    (hIntegrals : SplitFlagSeries.NormalizedStandardIntegralsStatement)
+    (hSplitImage : PositiveSplitIntertwinerStatement)
+    (hord : OrdinaryCorrespondenceStatement HasSplitParameter scalarDiscreteParameter)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (Nat.succ m)) X) (hH : H.Nondegenerate) (hpos : H.PositiveOnFirstNoncompactLevel D)
+    (Λ : Module.Dual ℂ (originalNativeFullCartan n))
+    (hχ : HasInfinitesimalCharacter X.obj.lieAction ((originalLowestPositiveCartan n μ hμ).centralCharacter Λ))
+    (hr : ∀ i, ((B).repr Λ i).im = 0)
+    {ℓ h : ℝ} (gap : AbsoluteSpectralGap (Set.range fun i ↦ |((B).repr Λ i).re|) ℓ h)
     (L : OrdinaryLines)
-    (hL : SelectedLines μ hμ X δ hX hδ hw (symplecticTheorem23 n) L)
+    (hL : SelectedLines μ hμ X δ hX hδ hw (symplecticTheorem23 n) L (R := fun k ↦ @NormalLines k))
+    (hsep : ∀ i, 0 ≤ L.x i ∧ (L.x i ≤ ℓ ∨ h ≤ L.x i))
     (hsign : ¬ L.SignMoves h) (hmov : ∃ i, h ≤ L.x i) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel (splitSymplecticPresentation (Nat.succ m)) D X) := by
   let h23 := symplecticTheorem23 n
-  have hr := (native_absolute_gap (originalLowestPositiveCartan n μ hμ) B
-    (originalNativeFull_rootSystem_range n) 0 Λ hout).1
-  obtain ⟨d, hd, hcomp, hl, hb⟩ := srv.character n μ hμ V X δ hX hδ hw h23 Λ.val.val hχ hr
-  obtain ⟨tags, s, j, b, counts, hlen, normal⟩ :=
-    selectedLines_parameters μ hμ X δ hX hδ hw h23 (hpacket n) srv hord unique hd hcomp
-      (fun z hz ↦ (hl z hz).1) L hL
-  have lines := fineLines_at_gap d L gap hl tags hsign hmov
-  have low := fineParameters_chain_bound μ hμ X δ hX hδ hw h23 (hpacket n) hU H hH hpos
-    Λ.val.val hχ hr gap d hb
-  rcases normal with hform | hform
-  · exact oriented_enlarged_induction μ hμ X δ hX hδ hw h23 (hpacket n) srv hhol hord H hH
-      hlen hform hd hcomp low counts lines gap.nonneg gap.width
-  · obtain ⟨F, hF, he⟩ := centralDual_invariant_form X H hH
-    have hi := oriented_enlarged_induction (dualWeight μ) (dualWeight_antitone μ hμ)
-      (centralDualHarishChandraAction n X) (centralDualCompactType δ)
-      (centralDualHarishChandraAction_irreducible n X hX) (centralDualCompact_lowest n _ _ hδ)
-      (centralDualCompact_highest_integral n δ μ hw) h23 (hpacket n) srv hhol hord F hF
-      (hlen.trans (dualWeight_centralRank μ).symm) (dualWeight_original_central_normal_form μ hform)
-      (srv.dual n X.toGKModule d hd) (fineCompact_dual μ d hcomp) low.dual counts lines gap.nonneg gap.width
-    rw [he] at hi
-    obtain ⟨x, hx, y, hy, hx', hy'⟩ := hi
-    exact ⟨x, centralDual_firstLevel_le X hx, y, centralDual_firstLevel_le X hy, hx', hy'⟩
+  obtain ⟨d,hd,tags,s,j,b,counts,hlen,normal⟩ :=
+    selected_fine_cartan μ hμ X δ hX hδ hw h23 Λ hχ hr L hL (fun i ↦ (hsep i).1)
+  have hb := RealFineAt.restored n μ hμ X δ hX hδ hw h23 hd
+  have lines : d.AtGap ℓ h := ⟨L,tags,hsep,hsign,hmov⟩
+  have low := fineParameters_chain_bound μ hμ X δ hX hδ hw h23 hU H hH hpos
+    Λ hχ hr gap d hb
+  exact oriented_enlarged_induction
+    (hRelScalar := hRelScalar) (hIntegrals := hIntegrals) (hSplitImage := hSplitImage) μ hμ X δ hX hδ hw h23 hord H hH
+      hlen normal hd hd.2.1 low counts lines gap.nonneg gap.width
 
 end ClassicalFPP.SectionFour

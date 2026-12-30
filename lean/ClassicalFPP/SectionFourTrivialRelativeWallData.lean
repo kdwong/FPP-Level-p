@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.ProjectionFromPresentation
 import ClassicalFPP.SectionFourTrivialRelativeWallParabolic
 import ClassicalFPP.SectionFourTrivialWallLeviBracket
 import ClassicalFPP.SectionFourContentStagesRelativeData
@@ -79,16 +80,18 @@ theorem lemma47SplitWallLevi_adjoint :
       (P₀ x).adjoint.coact.comp (wallIncl).toLinearMap :=
   colinear_of_algebraicPoints hBx (wallIncl).toLinearMap (splitWallLevi_atPoint x y φ hφ)
 
-include hφ hBx in
-private theorem splitWallRestrictedLevi_preservesBracket :
-    EnvelopingCoaction.PreservesBracket (O).adjoint :=
-  EnvelopingCoaction.preservesBracket_of_injective
-    (O).adjoint (P₀ x).adjoint (lemma47SplitAmbient_preservesBracket x)
-    (wallIncl) Subtype.val_injective (lemma47SplitWallLevi_adjoint x y φ hφ hBx)
+def splitWallAmbientPresentation : (O).Presentation :=
+  (lemma47SplitAmbientPresentation x).subalgebra (O)
+    (LieHom.ext (splitWallLevi_tangent x y φ hφ))
+    (lemma47SplitWallLevi_adjoint x y φ hφ hBx)
+
+instance (priority := 100) splitWallParabolicPresentation : (Pᵣ).Presentation :=
+  (splitWallAmbientPresentation x y φ hφ hBx).subalgebra (Pᵣ) rfl
+    (lemma47SplitWallParabolicPair_adjoint x y φ hφ hBx)
 
 theorem splitAdjoint_differential_of_inclusion
     {M : Type} [LieRing M] [LieAlgebra ℂ M]
-    (P₁ : PairCoordinates (B x) M) (f : M →ₗ⁅ℂ⁆ g) (hf : Function.Injective f)
+    (P₁ : GKCoordinates (B x) M) (f : M →ₗ⁅ℂ⁆ g) (hf : Function.Injective f)
     (ht : f.comp P₁.inclusion = (P₀ x).inclusion)
     (hc : (f.toLinearMap.rTensor (B x)).comp P₁.adjoint.coact =
       (P₀ x).adjoint.coact.comp f.toLinearMap)
@@ -100,42 +103,20 @@ theorem splitAdjoint_differential_of_inclusion
   let _ := (P₀ x).adjoint
   let F : Hom ℂ (B x) M g := ⟨f.toLinearMap, hc⟩
   have hnatural := differential_natural T F v
-  have hamb := (LinearMap.congr_fun ((lemma47SplitAdjointModule x).differential T) (f v)).symm
+  have hamb := lemma47SplitAmbient_differential x T (f v)
   have hincl := DFunLike.congr_fun ht T
   exact hnatural.symm.trans (hamb.trans
     ((congrArg (fun z : g ↦ ⁅z, f v⁆) hincl).symm.trans (f.map_lie _ _).symm))
-
-include hφ hBx in
-private theorem splitWallParabolic_adjoint_ambient :
-    ((((wallIncl).comp (D).incl).toLinearMap.rTensor (B x)).comp (Pᵣ).adjoint.coact) =
-      (P₀ x).adjoint.coact.comp ((wallIncl).comp (D).incl).toLinearMap := by
-  apply LinearMap.ext
-  intro X
-  have hpar := LinearMap.congr_fun (lemma47SplitWallParabolicPair_adjoint x y φ hφ hBx) X
-  have hlevi := LinearMap.congr_fun (lemma47SplitWallLevi_adjoint x y φ hφ hBx) ((D).incl X)
-  simp only [LinearMap.comp_apply, LieHom.coe_toLinearMap] at hpar hlevi
-  simpa only [LieHom.toLinearMap_comp, LinearMap.comp_apply, LinearMap.rTensor_comp_apply,
-    LieHom.coe_toLinearMap, hpar] using hlevi
 
 include hφ hBx in
 /-- Normalized induction at a wall uses the adjoint kernel of the fine
 Levi projection inside the actual wall Levi and the same inducing
 pair as the original fine flag. -/
 def lemma47SplitWallRelativeData : RelativeNormalizedInductionData (L y) (L x) :=
-  relativeDataOfProjection (L y) (L x) O (coordinatePairRestriction (L y) φ)
+  letI := splitWallAmbientPresentation x y φ hφ hBx
+  relativeDataFromPresentation (L y) (L x) O (coordinatePairRestriction (L y) φ)
     D Pᵣ rfl (lemma47SplitWallParabolicPair_adjoint x y φ hφ hBx)
     ((q x).comp inc) (lemma47SplitWallLeviProjection_inclusion x y φ hφ hBx)
     (lemma47SplitWallLeviProjection_adjoint x y φ hφ hBx)
-    (splitWallRestrictedLevi_preservesBracket x y φ hφ hBx)
-    (EnvelopingCoaction.preservesBracket_of_injective (Pᵣ).adjoint (O).adjoint
-      (splitWallRestrictedLevi_preservesBracket x y φ hφ hBx)
-      (D).incl Subtype.val_injective (lemma47SplitWallParabolicPair_adjoint x y φ hφ hBx))
-    (splitAdjoint_differential_of_inclusion x Pᵣ ((wallIncl).comp (D).incl)
-      (Subtype.val_injective.comp Subtype.val_injective)
-      (LieHom.ext fun T ↦ splitWallLevi_tangent x y φ hφ T)
-      (splitWallParabolic_adjoint_ambient x y φ hφ hBx))
-    (lemma47SplitWallLevi_preservesBracket x)
-    (splitAdjoint_differential_of_inclusion x (L x) (l x).incl Subtype.val_injective
-      (lemma47SplitLeviPair_inclusion x) (lemma47SplitLeviPair_adjoint x))
 
 end ClassicalFPP.SectionFour

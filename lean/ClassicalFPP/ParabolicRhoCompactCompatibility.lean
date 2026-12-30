@@ -17,7 +17,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 private theorem exists_radicalRoot : Nonempty Q.RadicalRoot := by
   classical
@@ -68,7 +68,7 @@ of the compact Levi action. In particular the original compact coaction on a
 nonzero coefficient cannot equip this deformed Lie module with a pair action. -/
 theorem rhoU_twist_incompatible_with_fixed_compact_action
     {D : CompactWeightData P} (C : BottomLayerCartan D Q)
-    (Z : GKModule.{u} Q.leviPair) [Nontrivial Z.V] (t : ℂ) (ht : t ≠ 0) :
+    (Z : Representations.{u} Q.leviPair) [Nontrivial Z.V] (t : ℂ) (ht : t ≠ 0) :
     ¬ (letI := Z.coaction
        ∀ X, characterTwistAt Z.V Z.action Q.leviRhoUCharacter t (Q.leviPair.inclusion X) =
          TauCeti.Comodule.coactComponent (tangentFunctional B X)) := by

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.InfinitesimalCharacterLieEquiv
 
 /-! # Covariance of an infinitesimal character under an intertwining automorphism -/

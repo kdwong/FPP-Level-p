@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourContentTransformTwistLowest
 import ClassicalFPP.SectionFourGradedShiftComparison
 import ClassicalFPP.SectionFourOriginalLocalWeightCoordinates
@@ -5,6 +7,7 @@ import ClassicalFPP.SectionFourOriginalLocalWeightCoordinates
 /-! The exact prescribed compact weight at each transformed content level. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -147,9 +150,9 @@ theorem contentTransformTwistedWeight_complement_coordinates
 /-- The supplied selected Levi weight gives this same twisted weight
 for every ambient integral variation. -/
 theorem contentTransformTwistedWeight_selected
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    {X : HarishChandraAction (originalSymplecticCartanPair n) V} {lambdaA : C.Weight}
-    (Z : CorrespondingLeviDatum C X
+
+    {X : HC.{0} (splitSymplecticPresentation n).pair} {lambdaA : C.Weight}
+    (Z : ABPTV.CorrespondingLeviDatum C X
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))) lambdaA)
     (ν : Fin n → ℤ) :
     let wν : C.Weight := originalNativeCompactWeight n (fun i ↦ (ν i : ℂ))

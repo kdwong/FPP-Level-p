@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneFourierScalars
 import Mathlib.RepresentationTheory.Basic
 import Mathlib.Analysis.Analytic.Constructions

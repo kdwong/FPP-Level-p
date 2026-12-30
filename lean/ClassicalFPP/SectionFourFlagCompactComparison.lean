@@ -9,7 +9,10 @@ open LieAlgebra Langlands.RealCoveringGroups ClassicalFPP.AlgebraicKnappSteinFam
 open scoped TensorProduct
 set_option autoImplicit false
 set_option quotPrecheck false
-set_option maxHeartbeats 850000
+set_option maxHeartbeats 500000
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option Elab.async false
 
 namespace ClassicalFPP.SectionFour
 
@@ -22,6 +25,12 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable {n : ℕ} {V I : Type}
 local notation "P" => originalSymplecticCartanPair n
 local notation "w" => OrdinaryInduction.splitDiagonalWeights (R := ℝ) («I» := Fin n)
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+set_option allowUnsafeReducibility true in
+attribute [local reducible] zeroSignFlagPrincipal
 
 section Lines
 
@@ -43,8 +52,8 @@ theorem zeroSignFlag_compactInvariant_of_steps (F : AlgebraicKnappSteinFamily X)
     F.CompactInvariantOfCrossedParameters d u ε := by
   refine compactInvariant_of_intermediate d u F ε reg ?_ step
   intro v v' a
-  obtain ⟨j, _, hj⟩ := zeroSignFlagPrincipal_compactEquiv a.val a.property Z (ν v) (ν v')
-  exact ⟨j, hj⟩
+  exact (zeroSignFlagPrincipal_compactEquiv a.val a.property Z (ν v) (ν v')).imp
+    (fun _ hj ↦ hj.2)
 
 end Lines
 
@@ -52,7 +61,7 @@ section Mixed
 
 variable {W : Type} [AddCommGroup W] [Module ℂ W]
     (d : I → Fin n → ℝ) (u : V → Fin n → ℝ)
-    (Z : ∀ a, GKModule.{0} (lemma47SplitLeviPair (d a)))
+    (Z : ∀ a, Representations.{0} (lemma47SplitLeviPair (d a)))
     (j : ∀ a, (Z a).V →ₗ[ℂ] W) (φ : V → I → ℝ → ℂ)
 local notation "grades" => (fun a ↦ w (d a))
 local notation "parameters" => (fun v ↦ w (u v))
@@ -71,10 +80,10 @@ theorem mixedSplitFlag_compactInvariant_of_steps (F : AlgebraicKnappSteinFamily 
     F.CompactInvariantOfCrossedParameters grades parameters ε := by
   refine compactInvariant_of_intermediate grades parameters F ε reg ?_ step
   intro v v' a
-  obtain ⟨f, _, hf⟩ := splitFlag_compactEquiv (d a) (Z a)
+  exact (splitFlag_compactEquiv (d a) (Z a)
     (zeroPrincipalStageParameter (d a) (φ v a))
-    (zeroPrincipalStageParameter (d a) (φ v' a)) rfl rfl
-  exact ⟨f, fun x ↦ congrArg (j a) (hf x)⟩
+    (zeroPrincipalStageParameter (d a) (φ v' a)) rfl rfl).imp
+      (fun _ h ↦ fun x ↦ congrArg (j a) (h.2 x))
 
 end Mixed
 

@@ -1,3 +1,6 @@
+import AlgebraicFPP.HCHermitianCriterion
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCSectionThree
 import ClassicalFPP.SectionSevenBottom
 import ClassicalFPP.SectionSevenZero
 import ClassicalFPP.SectionSixSelectedMoving
@@ -9,6 +12,7 @@ zero, and the shifted parameter of the Levi selected by Theorem 2.3
 when the grading is nonzero. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra Langlands.RealCoveringGroups
   ClassicalFPP.RationalComodule ClassicalFPP.SectionSix
 open scoped TensorProduct Classical
@@ -26,10 +30,10 @@ variable {a b ε δ : ℕ} [Subsingleton (Fin ε)] [Subsingleton (Fin δ)]
   [FiniteDimensional ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
   [IsSemisimple ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
   [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
-  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b)))
+  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))) [ρP : P.pairCoordinates.Presentation]
   (hθ : P.theta = signatureRealCartan (Fin ε) (Fin a) (Fin δ) (Fin b))
-  {B V : Type} [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
-  (D : CompactWeightData P) (Q : ProperThetaStableParabolic P B) (C : BottomLayerCartan D Q)
+  {B : Type} [CommRing B] [HopfAlgebra ℂ B]
+  (D : CompactWeightData P) (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
   (hD : D.h = signatureStandardCompactCartan (Fin ε) (Fin a) (Fin δ) (Fin b) P)
 
 local notation "basis₀" => signatureChosenCompactDualBasis (Fin ε) (Fin a) (Fin δ) (Fin b)
@@ -38,19 +42,19 @@ local notation "basis₁" => signatureOriginalFullCartanDualBasis (Fin ε) (Fin 
   P hθ D Q C hD
 
 open ClassicalFPP.SectionThree
-variable {α : Weight a} {β : Weight b} {X : HarishChandraAction P V}
+variable {α : Weight a} {β : Weight b} {X : HC.{0} ρP.pair}
 
 local notation "deg" => (ε + δ) % 2
 local notation "values" z => fun i ↦ ((basis₁).repr z i).re
 local notation "residual" z => lines (deg) (contents α β ε δ) (values z)
 
 private theorem split_of_zero (hε : ε ≤ 1) (hδ : δ ≤ 1)
-    (hα : Antitone α) (hβ : Antitone β) (hX : X.IsIrreducible)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (Λ : Q.C.DominantRealParameter) (hχ : X.HasInfinitesimalCharacter Λ.centralCharacter)
-    (h24 : HarishChandraAction.HermitianCriterionStatement.{0,0,0} P)
+    (hα : Antitone α) (hβ : Antitone β) (hX : (ABPTV.inCoordinates ρP X).IsIrreducible)
+    (H : ABPTV.InvariantHermitianForm ρP X) (hH : H.Nondegenerate)
+    (Λ : Q.C.DominantRealParameter) (hχ : HasInfinitesimalCharacter X.obj.lieAction Λ.centralCharacter)
+    (h24 : ABPTV.HermitianCriterionStatement.{0,0,0} P)
     (hz : ∀ i, contents α β ε δ i = 0)
-    (x : Dual ℂ Q.C.h) (hx : X.HasInfinitesimalCharacter (Q.C.centralCharacter x)) :
+    (x : Dual ℂ Q.C.h) (hx : HasInfinitesimalCharacter X.obj.lieAction (Q.C.centralCharacter x)) :
     (residual x).SplitZero := by
   refine lines_split (v := values x) hα hβ hε hδ ?_
   intro he hd
@@ -81,10 +85,10 @@ private theorem motion_at_zero {g' J : Type} [LieRing g'] [LieAlgebra ℝ g']
 dominant infinitesimal character itself give a deformation of
 the residual principal series. -/
 theorem whole_motion (hε : ε ≤ 1) (hδ : δ ≤ 1)
-    (hα : Antitone α) (hβ : Antitone β) (hX : X.IsIrreducible)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (Λ : Q.C.DominantRealParameter) (hχ : X.HasInfinitesimalCharacter Λ.centralCharacter)
-    (h24 : HarishChandraAction.HermitianCriterionStatement.{0,0,0} P)
+    (hα : Antitone α) (hβ : Antitone β) (hX : (ABPTV.inCoordinates ρP X).IsIrreducible)
+    (H : ABPTV.InvariantHermitianForm ρP X) (hH : H.Nondegenerate)
+    (Λ : Q.C.DominantRealParameter) (hχ : HasInfinitesimalCharacter X.obj.lieAction Λ.centralCharacter)
+    (h24 : ABPTV.HermitianCriterionStatement.{0,0,0} P)
     (hz : ∀ i, contents α β ε δ i = 0) (hout : Λ.OutsideFPP) :
     let R := residual Λ.val.val
     ∃ I, LineMotion R.d R.x I := by
@@ -92,7 +96,7 @@ theorem whole_motion (hε : ε ≤ 1) (hδ : δ ≤ 1)
     (signature_original_full_root_range P hθ D Q C hD hε hδ) Λ
     (split_of_zero P hθ D Q C hD hε hδ hα hβ hX H hH Λ hχ h24 hz Λ.val.val hχ) hout
 
-variable (I : BottomLayerInput C X) (h23 : Theorem23Statement P)
+variable (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement P)
 local notation "ψ" => (I.selectedLevi h23).parameter + Q.rhoU
 
 /-- At the proper content parabolic one obtains a spectral violation
@@ -100,15 +104,15 @@ on the selected Levi, no separation by a good-range interval, and
 the necessary zero coordinate on its odd split factor. -/
 theorem selected_constraints (hε : ε ≤ 1) (hδ : δ ≤ 1)
     (hg : ∀ i, ((basis₀) i C.compactGrading).re = contents α β ε δ (.inl i))
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (Λ : Q.C.DominantRealParameter) (hχ : X.HasInfinitesimalCharacter Λ.centralCharacter)
+    (H : ABPTV.InvariantHermitianForm ρP X) (hH : H.Nondegenerate)
+    (Λ : Q.C.DominantRealParameter) (hχ : HasInfinitesimalCharacter X.obj.lieAction Λ.centralCharacter)
     (hstage : SingularizationAt X Q (ψ))
     (hgood : ∀ {B' : Type} [CommRing B'] [HopfAlgebra ℂ B']
-      (Q' : ProperThetaStableParabolic P B'), GoodRangeInductionIrreducibilityStatement Q')
+      (Q' : ProperThetaStableParabolic P B') [Q'.ambientPair.Presentation], GoodRangeInductionIrreducibilityStatement Q')
     (hsplit : let R := residual (ψ)
       R.d = 0 → R.c % 2 = 1 → R.OddSplitFactor
         (Q.leviPairConjugation C.realAdjoint) (I.selectedLevi h23).inducing)
-    (hno : ¬ X.HasProperWeaklyGoodRangeRealization) (hout : Λ.OutsideFPP) :
+    (hno : ¬ ABPTV.HasProperWeaklyGoodRangeRealization ρP X) (hout : Λ.OutsideFPP) :
     Nonempty (FullIndex a b ε δ) ∧ (residual (ψ)).SplitZero ∧
       IntegralDatum.Violation (deg) (values (ψ)) ∧
       ¬ IntegralDatum.Separated (contents α β ε δ) (values (ψ)) := by

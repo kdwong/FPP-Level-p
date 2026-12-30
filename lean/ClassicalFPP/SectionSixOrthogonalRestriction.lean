@@ -83,7 +83,7 @@ theorem orthogonal_maximal_eigenspace_levi_irreducible
     orthogonal_borel_le_centralizer_sup_positive opp ho h hh
   exact maximal_eigenspace_levi_irreducible (orthogonalPairingNegative opp h)
     (orthogonalPairingBorel opp h) (gradingCentralizer H)
-    (orthogonalPairingNegative_sup_borel (opp := opp) (hopp := ho) h hh)
+    (orthogonalPairingNegative_sup_borel opp h hh)
     H α β hα hβ hn hb (fun _ hX ↦ hX) z hmax hne
 
 /-- A matrix commuting with a diagonal grading has no entries between

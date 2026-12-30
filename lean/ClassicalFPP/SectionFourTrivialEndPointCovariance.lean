@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourTrivialEndCompactTangent
 import ClassicalFPP.SplitSymplecticEndLieCovariance
 
@@ -169,10 +170,11 @@ theorem endWall_upper_atPoint
     exact hmat
   exact hpoint
 
+set_option backward.isDefEq.respectTransparency.types true in
 theorem endWall_upper_compactCovariance
     (hz : ∀ u : Fin m ⊕ Fin m, w y (σ (a u)) = 0)
     (hU : ∀ u : U, y (e (.inr u)) ≠ 0)
-    (V : GKModule P) (p : WithConv (B →ₐ[ℂ] ℂ))
+    (V : Representations P) (p : WithConv (B →ₐ[ℂ] ℂ))
     (X : Dir) (v : V.V) :
     let j := endWallLeviLie e s y hz
     let G := endWallActiveMatrix e y p
@@ -180,7 +182,11 @@ theorem endWall_upper_compactCovariance
       V.action (j (upperRightSymmetricLieMap (symmetricCongruence G X)))
         (atPoint p.ofConv V.coaction v) := by
   intro j G
-  rw [V.atPoint_action,endWall_upper_atPoint e y hz hU]
+  have h : atPoint p.ofConv (P).adjoint (j (upperRightSymmetricLieMap X)) =
+      j (upperRightSymmetricLieMap (symmetricCongruence G X)) :=
+    endWall_upper_atPoint e y hz hU p X
+  exact (V.atPoint_action p.ofConv (j (upperRightSymmetricLieMap X)) v).trans
+    (congrArg (fun Y ↦ V.action Y (atPoint p.ofConv V.coaction v)) h)
 
 /-- The upper symmetric direction carries its original rational
 compact coaction as a subspace of the adjoint action of the wall. -/

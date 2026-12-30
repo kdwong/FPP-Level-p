@@ -1,7 +1,10 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourContentStagesSelectedCompatibility
 import ClassicalFPP.SectionFourContentStagesNormalizedCharacter
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -17,29 +20,29 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀}
+  [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A₀ g₀} [ρP : P.pairCoordinates.Presentation]
 
 private theorem leviCharacter_of_subquotient
-    (Q : ProperThetaStableParabolic P B) {X Y : GKModule.{u} Q.leviPair}
+    (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation] {X Y : Representations.{u} Q.leviPair}
     (lam : Module.Dual ℂ Q.C.h) (hY : Q.HasLeviInfinitesimalCharacter Y lam)
-    (hsub : GKModule.IsSubquotient X Y) : Q.HasLeviInfinitesimalCharacter X lam := by
+    (hsub : Representations.IsSubquotient X Y) : Q.HasLeviInfinitesimalCharacter X lam := by
   obtain ⟨p, hp, hχ⟩ := hY
   obtain ⟨M, i, q, hi, hq⟩ := hsub
   refine ⟨p, hp, ?_⟩
   have hiU (a : UniversalEnvelopingAlgebra ℂ Q.l) (v : M.V) :
-      GKModule.linearMap i ((UniversalEnvelopingAlgebra.lift ℂ M.action) a v) =
-        (UniversalEnvelopingAlgebra.lift ℂ Y.action) a (GKModule.linearMap i v) := by
+      Representations.linearMap i ((UniversalEnvelopingAlgebra.lift ℂ M.action) a v) =
+        (UniversalEnvelopingAlgebra.lift ℂ Y.action) a (Representations.linearMap i v) := by
     letI := M.envelopingModule
     letI := Y.envelopingModule
-    exact (GKModule.envelopingLinearMap (GKModule.morphism_intertwines i)).map_smul a v
-  have hM := hχ.of_injective (GKModule.linearMap i) hi hiU
-  refine hM.of_surjective (GKModule.linearMap q) hq (fun a v ↦ ?_)
+    exact (Representations.envelopingLinearMap (Representations.morphism_intertwines i)).map_smul a v
+  have hM := hχ.of_injective (Representations.linearMap i) hi hiU
+  refine hM.of_surjective (Representations.linearMap q) hq (fun a v ↦ ?_)
   letI := M.envelopingModule
   letI := X.envelopingModule
-  exact (GKModule.envelopingLinearMap (GKModule.morphism_intertwines q)).map_smul a v
+  exact (Representations.envelopingLinearMap (Representations.morphism_intertwines q)).map_smul a v
 
 private theorem leviCharacter_parameter_eq
-    (Q : ProperThetaStableParabolic P B) (X : GKModule.{u} Q.leviPair)
+    (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation] (X : Representations.{u} Q.leviPair)
     (lam nu : Module.Dual ℂ Q.C.h) (he : lam = nu)
     (hX : Q.HasLeviInfinitesimalCharacter X lam) : Q.HasLeviInfinitesimalCharacter X nu :=
   he ▸ hX
@@ -109,17 +112,16 @@ full normalized relative character of the originally selected fine
 representation. Selection is proved through the packet stages diagram;
 the character is then inherited along the actual subquotient maps. -/
 theorem contentTransform_selected_character_stages
-    (h23 : Theorem23PacketStagesStatement (P₀))
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (P₀) V}
+    {X : HC.{0} (splitSymplecticPresentation n).pair}
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
-    (hX : X.IsIrreducible) (hδ : (D₀).IsLowest X.compactAction δ)
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible) (hδ : (D₀).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
     (hweight : (D₀).IsHighestWeight δ (ωμ))
-    (Z₁ : CorrespondingLeviDatum (C₁) X (ωμ) (α))
-    (Z₂ : CorrespondingLeviDatum (C₂) X (ωμ) (α)) :
+    (Z₁ : ABPTV.CorrespondingLeviDatum (C₁) X (ωμ) (α))
+    (Z₂ : ABPTV.CorrespondingLeviDatum (C₂) X (ωμ) (α)) :
     (Q₂).HasLeviInfinitesimalCharacter Z₂.inducing
       (contentStagesNormalizedParameter n μ hμ hc F hmono hodd hs Z₁.parameter) := by
   have hsub := contentTransform_selected_relative_compatibility
-    n μ hμ hc F hmono hodd hs h23 δ hX hδ hweight Z₁ Z₂
+    n μ hμ hc F hmono hodd hs δ hX hδ hweight Z₁ Z₂
   exact leviCharacter_of_subquotient (Q₂) _
     (contentStages_rightInduction_hasLeviInfinitesimalCharacter
       n μ hμ hc F hmono hodd hs Z₁.inducing Z₁.parameter Z₁.character (N).relative.degree) hsub.1
@@ -127,36 +129,34 @@ theorem contentTransform_selected_character_stages
 /-- The actual selected outer constituent has full Levi infinitesimal
 character at the selected fine parameter plus the actual relative half-sum. -/
 theorem contentTransform_selected_character_shift
-    (h23 : Theorem23PacketStagesStatement (P₀))
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (P₀) V}
+    {X : HC.{0} (splitSymplecticPresentation n).pair}
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
-    (hX : X.IsIrreducible) (hδ : (D₀).IsLowest X.compactAction δ)
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible) (hδ : (D₀).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
     (hweight : (D₀).IsHighestWeight δ (ωμ))
-    (Z₁ : CorrespondingLeviDatum (C₁) X (ωμ) (α))
-    (Z₂ : CorrespondingLeviDatum (C₂) X (ωμ) (α)) :
+    (Z₁ : ABPTV.CorrespondingLeviDatum (C₁) X (ωμ) (α))
+    (Z₂ : ABPTV.CorrespondingLeviDatum (C₂) X (ωμ) (α)) :
     (Q₂).HasLeviInfinitesimalCharacter Z₂.inducing
       (@Add.add (Wgt) inferInstance Z₁.parameter
         (contentStagesRelativeFullRho n μ hμ hc F hmono hodd hs)) := by
   exact leviCharacter_parameter_eq (Q₂) Z₂.inducing _ _
     (contentStagesNormalizedParameter_eq_relativeShift n μ hμ hc F hmono hodd hs Z₁.parameter)
     (contentTransform_selected_character_stages n μ hμ hc F hmono hodd hs
-      h23 δ hX hδ hweight Z₁ Z₂)
+      δ hX hδ hweight Z₁ Z₂)
 
 /-- The same full ambient parameter determines the actual selected fine
 and transformed Levi characters, with the respective nilradical shifts. -/
 theorem contentTransform_selected_character_common_ambient
-    (h23 : Theorem23PacketStagesStatement (P₀))
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (P₀) V}
+    {X : HC.{0} (splitSymplecticPresentation n).pair}
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
-    (hX : X.IsIrreducible) (hδ : (D₀).IsLowest X.compactAction δ)
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible) (hδ : (D₀).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
     (hweight : (D₀).IsHighestWeight δ (ωμ))
-    (Z₁ : CorrespondingLeviDatum (C₁) X (ωμ) (α))
-    (Z₂ : CorrespondingLeviDatum (C₂) X (ωμ) (α)) :
+    (Z₁ : ABPTV.CorrespondingLeviDatum (C₁) X (ωμ) (α))
+    (Z₂ : ABPTV.CorrespondingLeviDatum (C₂) X (ωμ) (α)) :
     (Q₂).HasLeviInfinitesimalCharacter Z₂.inducing
       (@Sub.sub (Wgt) inferInstance
         (@Add.add (Wgt) inferInstance Z₁.parameter (Q₁).rhoU) (Q₂).rhoU) := by
   have h := contentTransform_selected_character_shift n μ hμ hc F hmono hodd hs
-    h23 δ hX hδ hweight Z₁ Z₂
+    δ hX hδ hweight Z₁ Z₂
   have hp : @Add.add (Wgt) inferInstance Z₁.parameter
       (contentStagesRelativeFullRho n μ hμ hc F hmono hodd hs) =
         @Sub.sub (Wgt) inferInstance

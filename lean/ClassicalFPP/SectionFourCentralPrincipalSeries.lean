@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourCentralFineCharacters
 import ClassicalFPP.SectionFourCentralContents
 import ClassicalFPP.ExternalOrdinaryInduction
@@ -5,6 +7,7 @@ import ClassicalFPP.ExternalOrdinaryInduction
 /-! Principal-series existence for the prescribed zero-content compact type. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups TauCeti.Comodule ClassicalFPP.OrdinaryInduction
 open scoped TensorProduct Classical
 
@@ -38,7 +41,7 @@ theorem centralLineWeight_compactParameter {r k : ℕ} (hk : k ≤ r) :
     (central_normal_signedContent _ hlen hform i).symm
 
 theorem centralFineCharacter_fine {r k : ℕ} {t : Type} [LieRing t] [LieAlgebra ℂ t]
-    (T : PairCoordinates (ZeroSignCoordinateAlgebra r) t) (hk : k ≤ r) :
+    (T : GKCoordinates (ZeroSignCoordinateAlgebra r) t) [T.Presentation] (hk : k ≤ r) :
     IsFineAt (centralFineCharacter T hk) 0 := by
   refine ⟨?_, squareOneGKModule_irreducible _ _ _, ?_⟩
   · change Module.Finite ℂ ℂ
@@ -52,7 +55,7 @@ private local instance (n : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symple
   isKilling_complexification
 
 variable {n k : ℕ} {t : Type} [LieRing t] [LieAlgebra ℂ t]
-    (T : PairCoordinates (ZeroSignCoordinateAlgebra (n + 1)) t)
+    (T : GKCoordinates (ZeroSignCoordinateAlgebra (n + 1)) t) [T.Presentation]
     (N : ZeroFinePrincipalData (n + 1) T)
     (hcompact : N.induction.parabolicData.compact.coordinate = zeroSignRestriction (n + 1))
     (hk : k ≤ n + 1)
@@ -85,19 +88,18 @@ irreducible module. The fine-character occurrence and compact parameter zero
 are conclusions of the preceding results, rather than additional hypotheses. -/
 theorem central_fine_principal_series
     (h41 : N.Proposition41cStatement)
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
+    (Y : HC.{0} (splitSymplecticPresentation (n + 1)).pair)
     (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
-    (hY : Y.IsIrreducible) (hlow : (originalNativeCompactWeightData (n + 1)).IsLowest Y.compactAction δ)
+    (hY : (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) Y).IsIrreducible) (hlow : (originalNativeCompactWeightData (n + 1)).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) Y).coaction δ)
     (hδ : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
       (originalNativeCompactWeight (n + 1) (fun i ↦ (centralLineWeight (n + 1) k i : ℂ)))) :
     ∃ ν : Module.Dual ℂ (Fin (n + 1) → ℂ),
-      GKModule.IsSubquotient Y.toGKModule (N.principal (centralFineCharacter T hk) ν) ∧
-        Y.HasInfinitesimalCharacter
+      Representations.IsSubquotient (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) Y) (N.principal (centralFineCharacter T hk) ν) ∧
+        HasInfinitesimalCharacter Y.obj.lieAction
           ((originalLowestPositiveCartan (n + 1) (centralLineWeight (n + 1) k)
             (centralLineWeight_antitone (n + 1) k)).centralCharacter
               (ZeroFinePrincipalData.parameterWeight ν)) := by
-  apply h41 V Y (centralLineWeight (n + 1) k) (centralLineWeight_antitone (n + 1) k)
+  apply h41 Y (centralLineWeight (n + 1) k) (centralLineWeight_antitone (n + 1) k)
     δ hY hlow hδ (centralLineWeight_compactParameter hk) (centralFineCharacter T hk)
     (centralFineCharacter_fine T hk)
   · change Module.finrank ℂ ℂ = 1
@@ -110,19 +112,18 @@ are real and have exactly the original absolute spectrum. The realized
 subquotient remains the prescribed module, including at zero coordinates. -/
 theorem central_fine_principal_series_real_spectrum
     (h41 : N.Proposition41cStatement)
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
+    (Y : HC.{0} (splitSymplecticPresentation (n + 1)).pair)
     (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
-    (hY : Y.IsIrreducible) (hlow : (originalNativeCompactWeightData (n + 1)).IsLowest Y.compactAction δ)
+    (hY : (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) Y).IsIrreducible) (hlow : (originalNativeCompactWeightData (n + 1)).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) Y).coaction δ)
     (hδ : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
       (originalNativeCompactWeight (n + 1) (fun i ↦ (centralLineWeight (n + 1) k i : ℂ))))
     (ψ : Module.Dual ℂ (originalNativeFullCartan (n + 1)))
-    (hψ : Y.HasInfinitesimalCharacter
+    (hψ : HasInfinitesimalCharacter Y.obj.lieAction
       ((originalLowestPositiveCartan (n + 1) (centralLineWeight (n + 1) k)
         (centralLineWeight_antitone (n + 1) k)).centralCharacter ψ))
     (hreal : ∀ i, ((originalNativeFullWeightBasis (n + 1)).repr ψ i).im = 0) :
     ∃ ν : Module.Dual ℂ (Fin (n + 1) → ℂ),
-      GKModule.IsSubquotient Y.toGKModule (N.principal (centralFineCharacter T hk) ν) ∧
+      Representations.IsSubquotient (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) Y) (N.principal (centralFineCharacter T hk) ν) ∧
       (∀ i, (ZeroFinePrincipalData.splitCoordinate ν i).im = 0) ∧
       coordinateAbsoluteRealSpectrum (originalNativeFullWeightBasis (n + 1)) ψ =
         Finset.univ.val.map (fun i ↦ |(ZeroFinePrincipalData.splitCoordinate ν i).re|) := by

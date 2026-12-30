@@ -15,7 +15,7 @@ namespace ClassicalFPP.SectionFour
 private theorem inheritedAdjointDifferential {B g h : Type*}
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
     [LieRing h] [LieAlgebra ℂ h]
-    (P : PairCoordinates B g) (Q : PairCoordinates B h) (j : h →ₗ⁅ℂ⁆ g)
+    (P : GKCoordinates B g) (Q : GKCoordinates B h) (j : h →ₗ⁅ℂ⁆ g)
     (hj : Function.Injective j) (hi : j.comp Q.inclusion = P.inclusion)
     (hc : (j.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp j.toLinearMap)
     (hd : ∀ D x, LinearMap.tensorComponent (tangentFunctional B D) (P.adjoint.coact x) =
@@ -50,7 +50,8 @@ theorem contentStagesAmbient_adjoint_differential
     Subtype.val_injective (contentStagesAmbient_inclusion n c (F ∘ c)
       (fun i j hij ↦ congrArg F hij))
     (contentStagesAmbient_adjoint n c (F ∘ c) (fun i j hij ↦ congrArg F hij))
-    (fun D x ↦ (LinearMap.congr_fun ((originalCompactLeviAdjointModule n c).differential D) x).symm)
+    (ABPTV.compactRestriction_differential («P» := originalSymplecticCartanPair n)
+        (originalCompactLeviRestriction n c))
     D x
 
 theorem contentStagesParabolic_preservesBracket : EnvelopingCoaction.PreservesBracket (Q).adjoint :=

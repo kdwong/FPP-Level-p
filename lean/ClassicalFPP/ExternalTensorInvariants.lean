@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.RepresentationTheory.Invariants
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.LinearAlgebra.Projection

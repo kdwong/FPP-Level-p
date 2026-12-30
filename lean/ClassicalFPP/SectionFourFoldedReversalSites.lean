@@ -36,7 +36,8 @@ theorem foldedUnitaryWeight_bottom_site (μ : Fin (p + q) → ℤ) (j : Fin q) :
     Int.cast_one, Int.cast_mul, Int.cast_ofNat, Nat.cast_add]
   linarith
 
-private theorem foldedIndex_multiset_map {S : Type*}
+/-- Decomposition into the initial row and the reverse of the final row. -/
+theorem foldedIndex_multiset_map {S : Type*}
     (f : Fin (p + q) → S) :
     Finset.univ.val.map f =
       Finset.univ.val.map (fun i : Fin p ↦ f (foldedTopIndex q i)) +

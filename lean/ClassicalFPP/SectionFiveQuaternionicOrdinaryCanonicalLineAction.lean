@@ -10,7 +10,7 @@ open scoped TensorProduct
 set_option autoImplicit false
 set_option quotPrecheck false
 set_option Elab.async false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 950000
 set_option backward.isDefEq.respectTransparency true
 set_option backward.isDefEq.respectTransparency.types true
 
@@ -33,6 +33,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- On every element of the actual ordinary Levi, the two defining
 coordinates of the actual inducing line transform by exactly the positive

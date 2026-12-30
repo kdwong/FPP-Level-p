@@ -5,7 +5,7 @@
       "classical_fpp.result_1_1",
       "classical_fpp.main_statement"
     ],
-    "note": "The proposition is formulated for specified algebraic Cartan and compact weight data. A proof covering all the connected linear groups and all the family arguments remains outstanding.",
+    "note": "The first-level assertion follows from fourteen explicit hypotheses, including the projected orthogonal images and the ordinary intertwining statements. The reduction is proved in Lean. The hypotheses remain explicit.",
     "depends_on": [
       "2.1",
       "2.2",
@@ -652,11 +652,11 @@
     "page": 67
   },
   "10.2": {
-    "coverage": "none",
+    "coverage": "partial",
     "nodes": [
       "classical_fpp.result_10_2"
     ],
-    "note": "The tensor-product deduction is conditional on the simple-factor theorem and the covering assertion. A proof of Theorem 1.1 for all the factors remains necessary.",
+    "note": "For a nonempty finite product the first-level assertion follows under the hypotheses of the classical cases and the specified compatibility of the compact covering. These conditions remain in the Lean theorem.",
     "depends_on": [
       "1.1",
       "2.1",

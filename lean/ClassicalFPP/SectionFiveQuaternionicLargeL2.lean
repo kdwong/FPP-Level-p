@@ -19,10 +19,7 @@ local notation "E" => EuclideanSpace ℝ (Fin d × Fin 4)
 local notation "S" => sphere (0 : E) 1
 local notation "H" => Lp ℍ 2 (endSphereMeasure E)
 
-@[simp] theorem endQuaternionLargeSphere_one (z : S) : endQuaternionLargeSphere 1 z = z := rfl
-
-theorem endQuaternionLargeSphere_mul (A B : endQuaternionUnitaryGroup d) (z : S) :
-    endQuaternionLargeSphere (A * B) z = endQuaternionLargeSphere B (endQuaternionLargeSphere A z) := rfl
+attribute [simp] endQuaternionLargeSphere_one
 
 def endQuaternionLargeLpAction (A : endQuaternionUnitaryGroup d) : H →L[ℝ] H :=
   (Lp.compMeasurePreservingₗᵢ ℝ (endQuaternionLargeSphere A)

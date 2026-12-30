@@ -1,0 +1,10 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.RegularMultiplicityProduct
+import AlgebraicFPP.AffineConstituentSelection
+import AlgebraicFPP.InducedTypeReciprocity
+
+#print axioms ClassicalFPP.SectionThree.RegularMultiplicityProduct.specialize
+#print axioms ClassicalFPP.SectionThree.RegularMultiplicityProduct.changed_order
+#print axioms ClassicalFPP.SectionThree.RegularMultiplicityProduct.of_eq
+#print axioms ClassicalFPP.SectionThree.choose_ray_constituents
+#print axioms ClassicalFPP.SectionThree.ordinary_induced_multiplicity

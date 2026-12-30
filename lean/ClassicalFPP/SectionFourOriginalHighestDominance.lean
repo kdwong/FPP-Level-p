@@ -17,8 +17,8 @@ namespace ClassicalFPP.SectionFour
 attribute [local instance] LieRing.ofAssociativeRing
 
 variable {n : ℕ}
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) :=
   isKilling_complexification
 local notation "M" => Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ
 

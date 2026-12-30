@@ -39,4 +39,4 @@ verification:
 
 The comparison is for all content levels with the prescribed full-row inequalities.
 
-[`original_lemma42_all_content_levels`](../../../../../lean/ClassicalFPP/SectionFourCoarseLemma42.lean#L177)
+[`original_lemma42_all_content_levels`](../../../../../lean/ClassicalFPP/SectionFourCoarseLemma42.lean#L199)

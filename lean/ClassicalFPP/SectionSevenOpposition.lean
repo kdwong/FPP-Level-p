@@ -52,17 +52,17 @@ theorem LineMotion.opposition_fixed (M : LineMotion 0 x I) (hc : c % 2 = 1) :
 open LieAlgebra
 variable {A g K : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℝ g]
   [FiniteDimensional ℝ g] [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)]
-  [Group K] {P : CartanPair A g}
+  [Group K] {P : CartanPair A g} [P.pairCoordinates.Presentation]
   {κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ)}
-  {S J : Ray → GKModule.{0} P.pairCoordinates} {δ : CompactType A}
+  {S J : Ray → Representations.{0} P.pairCoordinates} {δ : CompactType A}
 
 /-- The compact decomposition at a tempered face, its central-twist
 identifications, and the Langlands correspondence on the face. The
 labels also include the images under opposition, which need not
 belong to the original list of inducing summands. -/
 structure SplitData (x : Fin c → ℝ) (I : Finset (Fin c))
-    (P : CartanPair A g) (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
-    (S J : Ray → GKModule.{0} P.pairCoordinates) (δ : CompactType A) where
+    (P : CartanPair A g) [P.pairCoordinates.Presentation] (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
+    (S J : Ray → Representations.{0} P.pairCoordinates) (δ : CompactType A) where
   compat : CartanEquivariant P
   ι : Type
   [finite : Fintype ι]
@@ -78,7 +78,7 @@ structure SplitData (x : Fin c → ℝ) (I : Finset (Fin c))
   Label : Type
   label : ι → Label
   change : Fin c → Label → Label
-  quotient : Ray → Label → GKModule.{0} P.pairCoordinates
+  quotient : Ray → Label → Representations.{0} P.pairCoordinates
   selected : ∀ t i, Occurs (typeAt κ δ) (summand t i) → Nonempty (J t ≅ quotient t (label i))
   uniqueness : ∀ u v, Nonempty (quotient origin u ≅ quotient origin v) → u = v
   natural : ∀ (t : Ray) (a : Fin c), SameFace x (move I x t.val) →

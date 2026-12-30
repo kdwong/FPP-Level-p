@@ -33,4 +33,4 @@ lean:
 
 The choice of a permitted witness in every endpoint case is required in addition to the compact inequalities.
 
-[`proposition62`](../../../../../lean/ClassicalFPP/SectionSixProposition62.lean#L52)
+[`proposition62`](../../../../../lean/ClassicalFPP/SectionSixProposition62.lean#L54)

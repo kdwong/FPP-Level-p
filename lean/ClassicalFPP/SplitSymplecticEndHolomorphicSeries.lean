@@ -11,9 +11,8 @@ type `det^(m+1)`. Their construction writes its Harish--Chandra module as
 the module generated from the lowest vector by the positive noncompact
 root spaces. Thus its determinant eigenspace is exactly the lowest line.
 
-The existence and these lowest-type properties are recorded below as one
-external result. No assertion about the symplectic end transition or its
-normalized intertwining operator is included in this result.
+The multiplicity argument below applies to every representation with the
+stated lowest determinant line.
 -/
 
 noncomputable section
@@ -52,15 +51,9 @@ structure EndHolomorphicDiscreteSeries (m : ℕ) where
       (endDeterminantWeightSpace (m + 1)
         (action.comp (endUnitarySymplecticHom m))) = 1
 
-/-- External existence and lowest-type characterization from Asgari--Schmidt,
-Section 3.5, specialized to weight `m+1 > m`. -/
-axiom exists_endHolomorphicDiscreteSeries (m : ℕ) (hm : 0 < m) :
-    Nonempty (EndHolomorphicDiscreteSeries m)
-
-/-- The published holomorphic discrete series gives multiplicity one for both
-compact types in the symplectic end induction. -/
-theorem exists_endHolomorphicSeries_compact_occurrences (m : ℕ) (hm : 0 < m) :
-    let D := Classical.choice (exists_endHolomorphicDiscreteSeries m hm)
+/-- A lowest determinant line supplies both compact occurrences, each with multiplicity one. -/
+theorem EndHolomorphicDiscreteSeries.compact_occurrences {m : ℕ}
+    (D : EndHolomorphicDiscreteSeries m) :
     letI : AddCommGroup D.Carrier := D.addCommGroup
     letI : Module ℂ D.Carrier := D.module
     let ρ := D.action.comp (endUnitarySymplecticHom m)
@@ -85,7 +78,6 @@ theorem exists_endHolomorphicSeries_compact_occurrences (m : ℕ) (hm : 0 < m) :
         Module.finrank ℂ ((endCompactTargetRepresentation (I := Unit ⊕ Fin m) (m + 1)).IntertwiningMap
           (smoothLocallyFinitePart Iₖ
             (coind endCompactIntersectionInclusion (endCompactFibreRepresentation m ρ))).toRepresentation) = 1 := by
-  let D := Classical.choice (exists_endHolomorphicDiscreteSeries m hm)
   letI : AddCommGroup D.Carrier := D.addCommGroup
   letI : Module ℂ D.Carrier := D.module
   exact exists_end_smooth_compact_occurrences_of_weightSpace_finrank_one

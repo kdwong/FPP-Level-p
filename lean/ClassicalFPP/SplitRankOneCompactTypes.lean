@@ -85,7 +85,7 @@ arbitrary relative induction. The complement to the active block
 is unrestricted. In the orthogonal cases the compact connected
 group is specified by its complexified Lie algebra. -/
 inductive ActiveLowestVector (d y : Fin (r + 1) → ℝ)
-    (a A : ℕ) (k : Fin R → ℕ) (X : GKModule.{0} (L y)) : X.V → Prop where
+    (a A : ℕ) (k : Fin R → ℕ) (X : Representations.{0} (L y)) : X.V → Prop where
   | lines (p q : pairs) (hne : p ≠ q) (s : Bool)
       (hroot : SplitRelativeRoots e d y (root p (.inr q) s))
       (t : ℤ) (hmin : LeastLineDegree (splitLineExponent a p) (splitLineExponent a q) t)

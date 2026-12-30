@@ -129,7 +129,7 @@ variable (d : UnitaryBlockDatum
   (hd : d.IsValid) (hweight : contentLocalTwistedWeight
     (contentChainGrading (signedContent μ) ∘ signedContent μ) a μ = d.lowestWeight)
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation]
   (U : UnitarySignatureContext P
     (contentLevelIndexSet (contentChainGrading (signedContent μ) ∘ signedContent μ) a).card
     (contentLevelIndexSet (contentChainGrading (signedContent μ) ∘ signedContent μ) (-a)).card)

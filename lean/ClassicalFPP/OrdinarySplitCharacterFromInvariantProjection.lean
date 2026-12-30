@@ -1,3 +1,4 @@
+import ClassicalFPP.OrdinarySplitData
 import ClassicalFPP.OrdinaryHalfDensityFromTrace
 
 /-! Continuous ordinary characters from an invariant split projection. -/
@@ -18,7 +19,7 @@ universe u
 variable {A B g l a : Type u} [CommRing A] [HopfAlgebra ℂ A]
   [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [LieRing l] [LieAlgebra ℂ l] [AddCommGroup a] [Module ℂ a]
-  {P : PairCoordinates A g} {L : PairCoordinates B l}
+  {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
   (N : NormalizedData P L)
 
 /-- A surjective projection that annihilates brackets and is fixed by the

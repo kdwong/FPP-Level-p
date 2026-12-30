@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.OrdinaryRadicalAnnihilation
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryNormalization
 import ClassicalFPP.OrdinaryInductionEvaluation
 import ClassicalFPP.SectionFourPositiveCharacters
@@ -5,7 +6,7 @@ import ClassicalFPP.SectionFourPositiveCharacters
 /-! Trivial radical action in the original normalized ordinary induction.
 
 The positive adjoint eigenspaces and the Levi projection are the existing
-ones. Draft awaiting its first examination.
+ones.
 -/
 
 noncomputable section
@@ -46,6 +47,7 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (M).Presentation := quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- Every character of the actual ordinary parabolic vanishes on its
 positive radical. Positivity is used only to make the adjoint eigenvalue
@@ -73,43 +75,29 @@ theorem quaternionicResidualOrdinaryNormalizedProjection_radical_zero
   change quaternionicResidualOrdinaryLeviProjection s m d Y = 0
   exact (quaternionicResidualOrdinaryLeviProjection_kernel s m d Y).mpr hX
 
+private theorem normalized_character_zero (X : (N).parabolicData.parabolic) (hX : X.val ∈ n)
+    (η : PairCharacter (N).parabolicData.parabolicPair) : η.differential X = 0 := by
+  let e := normalizedParabolicEquiv s m d
+  have h := quaternionicResidualOrdinaryCharacter_radical_zero s m d
+    (η.differential.comp e.toLieHom) (e.symm X) hX
+  change η.differential (e (e.symm X)) = 0 at h
+  simpa only [LieEquiv.apply_symm_apply] using h
+
 /-- Any original Levi coefficient, inflated and twisted by any original
 parabolic character with the actual half-density, has trivial action of
 the original positive radical. No condition on the coefficient is needed. -/
 theorem quaternionicResidualOrdinaryNormalizedFibre_radical_zero
-    (Z : GKModule M) (χ : PairCharacter (N).parabolicData.parabolicPair)
+    (Z : Representations M) (χ : PairCharacter (N).parabolicData.parabolicPair)
     (X : (N).parabolicData.parabolic) (hX : X.val ∈ n)
     (z : (pairCharacterTwist χ ((N).inflationFunctor.obj Z)).V) :
-    (pairCharacterTwist χ ((N).inflationFunctor.obj Z)).action X z = 0 := by
-  change Z.V at z
-  let e := normalizedParabolicEquiv s m d
-  have hη (η : PairCharacter (N).parabolicData.parabolicPair) : η.differential X = 0 := by
-    have h := quaternionicResidualOrdinaryCharacter_radical_zero s m d
-      (η.differential.comp e.toLieHom) (e.symm X) hX
-    change η.differential (e (e.symm X)) = 0 at h
-    simpa only [LieEquiv.apply_symm_apply] using h
-  have hchar : (N).halfDensity.differential X + χ.differential X = 0 :=
-    (congrArg₂ (fun a b : ℂ ↦ a + b) (hη (N).halfDensity) (hη χ)).trans (zero_add 0)
-  have ha : Z.action ((N).parabolicData.projection X) z = 0 :=
-    (congrArg (fun Y : quaternionicResidualOrdinaryLevi s m d ↦ Z.action Y z)
-      (quaternionicResidualOrdinaryNormalizedProjection_radical_zero s m d X hX)).trans
-        (by simp only [map_zero, LinearMap.zero_apply])
-  have hb : ((N).halfDensity.differential X + χ.differential X) • z = 0 :=
-    (congrArg (fun a : ℂ ↦ a • z) hchar).trans (zero_smul ℂ z)
-  let M₀ := (GKModule.restrictLieFunctor (N).parabolicData.projection
-    (N).parabolicData.projection_inclusion (N).parabolicData.projection_adjoint).obj Z
-  have hi : ((N).inflationFunctor.obj Z).action X z =
-      Z.action ((N).parabolicData.projection X) z + (N).halfDensity.differential X • z :=
-    pairCharacterTwist_action (N).halfDensity M₀ X z
-  refine (pairCharacterTwist_action χ ((N).inflationFunctor.obj Z) X z).trans ?_
-  refine (congrArg (fun v : Z.V ↦ v + χ.differential X • z) hi).trans ?_
-  simpa only [add_smul, add_assoc] using
-    ((congrArg₂ (fun u v : Z.V ↦ u + v) ha hb).trans (zero_add 0))
+    (pairCharacterTwist χ ((N).inflationFunctor.obj Z)).action X z = 0 :=
+  (N).fibre_annihilation χ Z X (quaternionicResidualOrdinaryNormalizedProjection_radical_zero s m d X hX)
+    (normalized_character_zero s m d X hX) z
 
 /-- The original induction evaluation is zero after acting by a positive
 radical element, by the already established parabolic evaluation identity. -/
 theorem quaternionicResidualOrdinaryNormalizedEvaluation_radical_zero
-    (Z : GKModule M) (χ : PairCharacter (N).parabolicData.parabolicPair)
+    (Z : Representations M) (χ : PairCharacter (N).parabolicData.parabolicPair)
     (X : (N).parabolicData.parabolic) (hX : X.val ∈ n)
     (w : (((N).parameterFunctor χ
       (originalQuaternionicSymplecticCartanPair (s + m) s).preservesBracket).obj Z).V) :
@@ -117,22 +105,9 @@ theorem quaternionicResidualOrdinaryNormalizedEvaluation_radical_zero
         (originalQuaternionicSymplecticCartanPair (s + m) s).preservesBracket χ Z
         (((((N).parameterFunctor χ
           (originalQuaternionicSymplecticCartanPair (s + m) s).preservesBracket).obj Z).action)
-          X.val w) = 0 := by
-  let hP := (originalQuaternionicSymplecticCartanPair (s + m) s).preservesBracket
-  have he := (N).parameterEvaluation_action hP χ Z X w
-  let z := (N).parameterEvaluation hP χ Z w
-  let M₀ := (GKModule.restrictLieFunctor (N).parabolicData.projection
-    (N).parabolicData.projection_inclusion (N).parabolicData.projection_adjoint).obj Z
-  have hi : ((N).inflationFunctor.obj Z).action X z =
-      Z.action ((N).parabolicData.projection X) z + (N).halfDensity.differential X • z :=
-    pairCharacterTwist_action (N).halfDensity M₀ X z
-  have hf : (pairCharacterTwist χ ((N).inflationFunctor.obj Z)).action X z =
-      Z.action ((N).parabolicData.projection X) z +
-        ((N).halfDensity.differential X + χ.differential X) • z :=
-    (pairCharacterTwist_action χ ((N).inflationFunctor.obj Z) X z).trans
-      ((congrArg (fun v : Z.V ↦ v + χ.differential X • z) hi).trans
-        (by simp only [add_smul, add_assoc]))
-  exact he.trans (hf.symm.trans
-    (quaternionicResidualOrdinaryNormalizedFibre_radical_zero s m d Z χ X hX z))
+          X.val w) = 0 :=
+  (N).evaluation_annihilation (originalQuaternionicSymplecticCartanPair (s + m) s).preservesBracket
+    χ Z X (quaternionicResidualOrdinaryNormalizedProjection_radical_zero s m d X hX)
+    (normalized_character_zero s m d X hX) w
 
 end ClassicalFPP.SectionFive

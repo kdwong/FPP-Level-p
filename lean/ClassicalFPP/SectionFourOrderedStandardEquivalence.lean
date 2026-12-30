@@ -41,7 +41,7 @@ variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin n)
 local notation "x" => lemma47SplitAxis I e d
 
 variable (a : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-  (H : GKModule.{0} (originalSymplecticCartanPair m).pairCoordinates)
+  (H : Representations.{0} (originalSymplecticCartanPair m).pairCoordinates)
   (S : Finset (Fin b)) (t : Lemma47SplitBlock R j b → ℂ) (ht : ∀ i, conj (t i) = t i)
 
 local notation "Ray" => Set.Ici (0 : ℝ)
@@ -56,6 +56,7 @@ include ht in
 walls of parameter zero. In particular the standard representations
 are isomorphic at every point, including the initial parameter. -/
 theorem ordered_standard_equivalence
+    (hIntegrals : SplitFlagSeries.NormalizedStandardIntegralsStatement)
     (hZ : DiscreteSplitFibre x (L x) (res x) LieHom.id Z)
     (h₁ : PrescribedRayOrder e d S t) (h₂ : PrescribedRayOrder e u S t) (v : Ray) :
     Nonempty (lemma47SplitStandardModule e d hd he a k hk H (τ v) ≅
@@ -78,7 +79,7 @@ theorem ordered_standard_equivalence
       ordinary := fun r ↦ fullLeviFibre_induction (g r) (M r)
       character := fun w₀ r ↦ lemma47SplitDeterminantParameters (g r) r.val (τ w₀)
       exponent := fun w₀ r ↦ hχ r w₀ }
-  obtain ⟨K⟩ := SplitFlagSeries.normalized_standard_integrals D
+  obtain ⟨K⟩ := hIntegrals D
     (lemma47SplitCompactComplexRestriction_surjective x)
     (fun r ↦ SplitFibre.Discrete.transport (d := g r) (U := M r) hZ (hm r).choose (hm r).choose_spec)
   let p : G := ⟨d, hd, he⟩

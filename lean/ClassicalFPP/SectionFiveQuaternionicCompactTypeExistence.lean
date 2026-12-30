@@ -1,7 +1,7 @@
 import ClassicalFPP.SectionFiveQuaternionicSignedOccurrence
 import ClassicalFPP.SectionFiveQuaternionicProductHighest
 import ClassicalFPP.SectionFiveQuaternionicRowWeight
-import Mathlib.RingTheory.SimpleModule.Rank
+import ClassicalFPP.TrivialRationalCompactType
 
 /-! Existence of the compact symplectic types used in the retained datum. -/
 
@@ -19,26 +19,6 @@ set_option backward.isDefEq.respectTransparency.types true
 namespace ClassicalFPP.SectionFive
 
 attribute [local instance] LieRing.ofAssociativeRing
-
-/-- The one-dimensional trivial rational compact type. -/
-def trivialRationalCompactType (A : Type*) [CommRing A] [HopfAlgebra ℝ A] : CompactType A where
-  dim := 1
-  action := TauCeti.Comodule.trivial
-  simple := by
-    letI : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A) (Fin 1 → ℂ) := TauCeti.Comodule.trivial
-    letI : IsSimpleModule ℂ (Fin 1 → ℂ) := isSimpleModule_iff_finrank_eq_one.mpr (by simp)
-    refine ⟨inferInstance, fun S ↦ ?_⟩
-    rcases eq_bot_or_eq_top S.carrier with hS | hS
-    · left
-      apply TauCeti.Subcomodule.ext
-      intro v
-      change v ∈ S.carrier ↔ v = 0
-      simp only [hS, Submodule.mem_bot]
-    · right
-      apply TauCeti.Subcomodule.ext
-      intro v
-      change v ∈ S.carrier ↔ True
-      simp only [hS, Submodule.mem_top, iff_true]
 
 private theorem trivial_lieAction {A V : Type*} [CommRing A] [HopfAlgebra ℝ A]
     [AddCommGroup V] [Module ℂ V]

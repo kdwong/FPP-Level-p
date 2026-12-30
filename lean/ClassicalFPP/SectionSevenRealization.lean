@@ -1,3 +1,5 @@
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionSevenDeformation
 import ClassicalFPP.SectionSevenSource
 import ClassicalFPP.SectionSevenLineRows
@@ -6,6 +8,7 @@ import ClassicalFPP.SectionSevenNormal
 /-! The two residual factors in the original compact coordinates. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra Langlands.RealCoveringGroups
 open ClassicalFPP.SectionFive (minusculeShift)
 open ClassicalFPP.SectionSix
@@ -17,25 +20,24 @@ namespace ClassicalFPP.SectionSeven
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 variable {a b ε δ : ℕ} {α : Weight a} {β : Weight b}
-  {A₀ g V : Type} [CommRing A₀] [HopfAlgebra ℝ A₀] [LieRing g] [LieAlgebra ℝ g]
+  {A₀ g : Type} [CommRing A₀] [HopfAlgebra ℝ A₀] [LieRing g] [LieAlgebra ℝ g]
   [FiniteDimensional ℝ g] [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)]
-  [AddCommGroup V] [Module ℂ V]
-  {P₀ : CartanPair A₀ g} {D : CompactWeightData P₀} {X : HarishChandraAction P₀ V}
+  {P₀ : CartanPair A₀ g} [ρP₀ : P₀.pairCoordinates.Presentation] {D : CompactWeightData P₀} {X : HC.{0} ρP₀.pair}
   {e : Basis (Fin a ⊕ Fin b) ℂ (Dual ℂ D.h)} {μ : CompactType A₀}
-  {h23 : Theorem23Statement P₀}
+  {h23 : ABPTV.Theorem23Statement P₀}
   {c d : ℕ} {x : Fin c → ℝ} {I : Finset (Fin c)}
 
 /-- The minimal factor, including its identification with the
 original module or the selected product in the non-inner case.
 The positions are required only on occurring compact types. -/
 inductive LineRealization (e : Basis (Fin a ⊕ Fin b) ℂ (Dual ℂ D.h))
-    (X : HarishChandraAction P₀ V) (μ : CompactType A₀) (h23 : Theorem23Statement P₀)
+    (X : HC.{0} ρP₀.pair) (μ : CompactType A₀) (h23 : ABPTV.Theorem23Statement P₀)
     (α : Weight a) (β : Weight b) (ε δ d : ℕ) (x : Fin c → ℝ) (I : Finset (Fin c)) : Prop where
   | mk {A g₀ K : Type} [CommRing A] [HopfAlgebra ℝ A]
       [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
       [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [Group K] [TopologicalSpace K] [IsTopologicalGroup K]
       [T2Space K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
-      (P : CartanPair A g₀) (S J : Ray → GKModule.{0} P.pairCoordinates)
+      (P : CartanPair A g₀) [ρP : P.pairCoordinates.Presentation] (S J : Ray → Representations.{0} P.pairCoordinates)
       (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
       (U : CompactType A) (F : Family P κ S J U) (allowed : CompactType A → Prop)
       (symmetry : Inner P ∨ (d = 0 ∧ c % 2 = 1 ∧
@@ -53,10 +55,10 @@ inductive LineRealization (e : Basis (Fin a ⊕ Fin b) ℂ (Dual ℂ D.h))
 theorem minimal_transfer (hr : RealRows e) (rule : SpinVectorRule e ε δ)
     (hα : Antitone α) (hβ : Antitone β)
     (hμ : D.IsHighestWeight μ (spinRows e α β))
-    (hlow : D.IsLowest X.compactAction μ)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (hlow : D.IsLowest (ABPTV.inCoordinates ρP₀ X).coaction μ)
+    (H : ABPTV.InvariantHermitianForm ρP₀ X) (hH : H.Nondegenerate)
     (M : LineMotion d x I) (R : LineRealization e X μ h23 α β ε δ d x I) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel ρP₀ D X) := by
   cases R with
   | mk P S J κ U F allowed symmetry T ops loc =>
     have h : F.LineSymmetry d x I := by
@@ -75,13 +77,13 @@ variable {C : Cut α β} {y : Fin (rank α β) → ℝ} {h : ℝ} {j : Fin (rank
 /-- In the exceptional case there is just one proposed change.
 The Levi weight identification is independent of its sign. -/
 inductive PlaneRealization (e : Basis (Fin a ⊕ Fin b) ℂ (Dual ℂ D.h))
-    (X : HarishChandraAction P₀ V) (μ : CompactType A₀) (h23 : Theorem23Statement P₀)
+    (X : HC.{0} ρP₀.pair) (μ : CompactType A₀) (h23 : ABPTV.Theorem23Statement P₀)
     (C : Cut α β) (y : Fin (rank α β) → ℝ) (h : ℝ) (j : Fin (rank α β)) : Prop where
   | mk {A g₀ K : Type} [CommRing A] [HopfAlgebra ℝ A]
       [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
       [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [Group K] [TopologicalSpace K] [IsTopologicalGroup K]
       [T2Space K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
-      (P : CartanPair A g₀) (S J : Ray → GKModule.{0} P.pairCoordinates)
+      (P : CartanPair A g₀) [ρP : P.pairCoordinates.Presentation] (S J : Ray → Representations.{0} P.pairCoordinates)
       (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
       (U τ : CompactType A) (F : Family P κ S J U) (hi : Inner P)
       (T : PlaneTest C.degree (moving C.degree y h) j (restriction F.action)
@@ -96,11 +98,11 @@ inductive PlaneRealization (e : Basis (Fin a ⊕ Fin b) ℂ (Dual ℂ D.h))
 
 theorem plane_transfer (hr : RealRows e) (rule : SpinVectorRule e 0 1)
     (hμ : D.IsHighestWeight μ (spinRows e α β))
-    (hlow : D.IsLowest X.compactAction μ)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (hlow : D.IsLowest (ABPTV.inCoordinates ρP₀ X).coaction μ)
+    (H : ABPTV.InvariantHermitianForm ρP₀ X) (hH : H.Nondegenerate)
     (B : Planes (multiplicity α β) C.degree y h) (sel : Selected C y h j)
     (R : PlaneRealization e X μ h23 C y h j) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel ρP₀ D X) := by
   cases R with
   | mk P S J κ U τ F hi T L loc =>
     have signs := F.exceptional_deformation B sel.toFirstDegree sel.moves hi T L

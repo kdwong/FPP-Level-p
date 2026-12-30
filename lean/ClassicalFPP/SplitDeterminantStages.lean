@@ -69,7 +69,7 @@ variable (d c : Fin n → ℝ)
 /-- Restrict a determinant character to the relative parabolic inside
 a common coarser Levi. -/
 def splitDeterminantStage (h : ∀ i j, w c i < w c j → w d i < w d j)
-    (Z : GKModule.{0} (L d)) (ω : ℝ → ℂ) : SplitStage (fullLeviFibre d Z) c where
+    (Z : Representations.{0} (L d)) (ω : ℝ → ℂ) : SplitStage (fullLeviFibre d Z) c where
   data := splitStageNormalizedData d c f hf hB
   twist := splitStageInnerParameter d c f hf hB (zeroPrincipalStageParameter d ω)
   relative := by
@@ -79,7 +79,7 @@ def splitDeterminantStage (h : ∀ i j, w c i < w c j → w d i < w d j)
       (show splitStageToFine d c Y = X from Subtype.ext e)
 
 theorem splitDeterminantStage_zero (h : ∀ i j, w c i < w c j → w d i < w d j)
-    (Z : GKModule.{0} (L d)) :
+    (Z : Representations.{0} (L d)) :
     ∀ Y, (splitDeterminantStage d c f hf hB h Z (fun _ ↦ 0)).twist.differential Y = 0 := by
   intro Y
   change (zeroPrincipalStageParameter d (fun _ ↦ 0)).differential (splitStageToFine d c Y) = 0

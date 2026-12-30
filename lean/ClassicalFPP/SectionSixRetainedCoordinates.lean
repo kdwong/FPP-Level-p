@@ -1,5 +1,5 @@
 import ClassicalFPP.SectionSixRetainedDatum
-import ClassicalFPP.SectionSixPositiveChains
+import AlgebraicFPP.IntegralContents
 
 /-! The whole retained Cartan, including zero contents and repeated degrees. -/
 

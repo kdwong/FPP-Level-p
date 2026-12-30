@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourLemma47OriginalMultiplicity
 import ClassicalFPP.SectionFourLemma47ProductConstituents
 import ClassicalFPP.SectionFourLemma47RankZero
@@ -6,6 +8,7 @@ import ClassicalFPP.SectionFourOriginalPieriDifferential
 /-! Lemma 4.7 for the enlarged ordinary symplectic inducing datum. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Matrix LieAlgebra LieModule Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -89,19 +92,19 @@ original normalized standard module and each compact product
 constituent contributing to the upper first level, respectively. -/
 theorem lemma47_positive_rank
     (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    {E : Type} [AddCommGroup E] [Module ℂ E] (Y : HarishChandraAction (originalSymplecticCartanPair m) E)
-    (hY : Y.IsIrreducible) (u : E) (hu : u ≠ 0)
-    (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ, originalCompactMatrixAction m Y.compactAction X u =
+    (Y : HC.{0} (splitSymplecticPresentation m).pair)
+    (hY : (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).IsIrreducible) (u : Y.obj.V) (hu : u ≠ 0)
+    (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ, originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction X u =
       ((A : ℂ) * X.trace) • u)
-    (hlower : ∀ X : symmetricMatrices (Fin m), Y.lieAction
+    (hlower : ∀ X : symmetricMatrices (Fin m), Y.obj.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower X)) u = 0)
     (δ : CompactType A₀) (μ : I → ℤ) (e₀ : Row ≃ I)
     (hμ : ∀ i, μ i = (EnlargedCompactWeight.original (A : ℤ) k).row (e₀.symm i))
     (hμdom : Antitone μ)
     (hδ : (D).IsHighestWeight δ (originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ))))
     (t : Lemma47SplitBlock R j b → ℂ) :
-    let S := std A k hk Y.toGKModule t
-    let Z := indcoef A k hk Y.toGKModule
+    let S := std A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) Y) t
+    let Z := indcoef A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) Y)
     (letI := S.coaction
      letI := δ.action
      Module.finrank ℂ (TauCeti.Comodule.Hom ℂ C (V δ) S.V) = 1) ∧

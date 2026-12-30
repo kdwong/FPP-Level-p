@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.RingTheory.HopfAlgebra.GroupLike
 import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 import Mathlib.RingTheory.Bialgebra.TensorProduct

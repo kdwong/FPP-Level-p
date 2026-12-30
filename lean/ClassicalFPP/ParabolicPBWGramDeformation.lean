@@ -18,7 +18,7 @@ variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   {V : Type v} [AddCommGroup V] [Module ℂ V]
 
 variable {I : Type g} [LinearOrder I] (b : Module.Basis I ℂ Q.u)
@@ -69,10 +69,11 @@ theorem exists_polynomialOppositePBWGram
   refine ⟨A, fun t x y ↦ ?_⟩
   simpa only [map_sum, map_smul] using hA t x y
 
+set_option maxHeartbeats 1050000 in
 /-- For a weakly good inducing module, the nondegenerate opposite Hermitian
 family has polynomial Gram matrices on every fixed finite PBW subspace. -/
 theorem exists_weaklyGood_nondegeneratePolynomialPBWGram
-    (Z : GKModule.{v} Q.leviPair)
+    (Z : Representations.{v} Q.leviPair)
     (lam : Module.Dual ℂ Q.C.h)
     (hgood : InWeaklyGoodRange (Q.shiftedPairing lam))
     (hχ : Q.HasLeviInfinitesimalCharacter Z lam)

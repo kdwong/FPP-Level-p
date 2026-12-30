@@ -1,9 +1,12 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourTrivialLineOfRelativeOperators
 import ClassicalFPP.PositiveIntertwinerImage
 
 /-! Selection of the quotient by the long intertwiner. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 open LieAlgebra Langlands.RealCoveringGroups CategoryTheory Representation TauCeti.Comodule
 open ClassicalFPP.RationalComodule
@@ -17,13 +20,13 @@ set_option cleanup.letToHave false
 
 namespace ClassicalFPP.SectionFour
 
-open SectionThree GKModule
+open SectionThree Representations
 
 section Image
 
 variable {A₀ g₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
-  {P₀ : CartanPair A₀ g₀} {X Y : GKModule.{0} P₀.pairCoordinates}
+  {P₀ : CartanPair A₀ g₀} [ρP₀ : P₀.pairCoordinates.Presentation] {X Y : Representations.{0} P₀.pairCoordinates}
 
 /-- A generating vector in a copy of the specified compact type is
 carried to a nonzero vector in every nonzero opposite submodule. -/
@@ -91,13 +94,12 @@ can take the quotient on the whole ray to be the image of the long
 product. No choice of a quotient map enters the hypotheses. -/
 theorem plateauTrivialLine_on_long_image
     (k : Fin R → ℕ) (hk₂ : ∀ i, 2 ≤ k i)
-    {W : Type} [AddCommGroup W] [Module ℂ W]
-    (H : HarishChandraAction (originalSymplecticCartanPair m) W) (hH : H.IsIrreducible)
-    (hHpos : H.IsUnitarizable)
-    (uH : W) (huH : uH ≠ 0)
+    (H : HC.{0} (splitSymplecticPresentation m).pair) (hH : (ABPTV.inCoordinates (splitSymplecticPresentation m) H).IsIrreducible)
+    (hHpos : ABPTV.IsUnitarizable (splitSymplecticPresentation m) H)
+    (uH : H.obj.V) (huH : uH ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m H.compactAction X uH = (((m + 1 : ℕ) : ℂ) * X.trace) • uH)
-    (hlower : ∀ X : symmetricMatrices (Fin m), H.lieAction
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) H).coaction X uH = (((m + 1 : ℕ) : ℂ) * X.trace) • uH)
+    (hlower : ∀ X : symmetricMatrices (Fin m), H.obj.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower X)) uH = 0)
     (δ : CompactType C) (η : Fin rank → ℤ)
     (hδ : (originalNativeCompactWeightData rank).IsHighestWeight δ (τweight η))
@@ -122,7 +124,7 @@ theorem plateauTrivialLine_on_long_image
       ∀ v ≥ (0 : ℝ), α.activeThreshold m k <
         (α.activeParameter (plateauTrivialLineParameters S t (v : ℂ))).re) :
     let hk : ∀ i, 0 < k i := fun i ↦ lt_of_lt_of_le (by decide) (hk₂ i)
-    let Z := lemma47SplitInducingCoefficient e d hd he (m + 1) k hk H.toGKModule
+    let Z := lemma47SplitInducingCoefficient e d hd he (m + 1) k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)
     ∀ (M : prescribedIntermediateLocalStandard e d hd he S s href Z false t 0 ⟶
       prescribedIntermediateLocalStandard e d hd he S s href Z true t 0)
       (T : ∀ v : Ray, ∀ i : Fin N,

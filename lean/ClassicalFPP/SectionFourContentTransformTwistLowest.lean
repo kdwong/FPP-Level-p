@@ -49,7 +49,7 @@ include C
 
 /-- Occurring highest weights have a common value on the actual sign-central tangent. -/
 theorem contentTransformLevi_highestWeights_sign_eq
-    (Z : GKModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
+    (Z : Representations.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
     (τ σ : LeviCompactType B) (ξ η : C.Weight)
     (hτ : τ.Occurs Z.coaction) (hσ : σ.Occurs Z.coaction)
     (hξ : C.IsLeviHighestWeight τ ξ) (hη : C.IsLeviHighestWeight σ η) :
@@ -70,7 +70,7 @@ theorem contentTransformLevi_highestWeights_sign_eq
 
 /-- The common determinant cross term is constant on all occurring highest weights. -/
 theorem contentTransformCommonTwist_cross
-    (Z : GKModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
+    (Z : Representations.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
     (τ σ : LeviCompactType B) (ξ η : C.Weight)
     (hτ : τ.Occurs Z.coaction) (hσ : σ.Occurs Z.coaction)
     (hξ : C.IsLeviHighestWeight τ ξ) (hη : C.IsLeviHighestWeight σ η) :
@@ -94,7 +94,7 @@ theorem contentTransformCommonTwist_highestWeight_iff
 /-- The common determinant twist preserves all lowest compact types of
 the actual transformed Levi, in both directions and with every tied minimum. -/
 theorem contentTransformCommonTwist_lowest_iff
-    (Z : GKModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
+    (Z : Representations.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
     (τ : LeviCompactType B) (ξ : C.Weight) :
     C.IsLeviLowest (pairCharacterTwist (χ) Z)
       (characterTwistLeviType (χ).value τ) (ξ + κ) ↔ C.IsLeviLowest Z τ ξ :=

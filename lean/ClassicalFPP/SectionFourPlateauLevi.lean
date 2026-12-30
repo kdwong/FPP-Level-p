@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourPlateauBlocks
 import ClassicalFPP.SectionFourTrivialAmbient
 import ClassicalFPP.SectionFourCentralCutSelected
@@ -5,6 +7,7 @@ import ClassicalFPP.SectionFourCentralCutSelected
 /-! The Levi cut at the positions retained in the plateau construction. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped Classical TensorProduct
@@ -23,26 +26,63 @@ private local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin 
 private local instance (n : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   isKilling_complexification
 
-/-- Collapse the symmetric interval of absolute contents at most \(a\). -/
-def plateauCutValue (a x : ℝ) : ℝ := if x < -a then -1 else if a < x then 1 else 0
+/-- Preserve the signed grading outside a symmetric interval. -/
+def exteriorGrade (a x : ℝ) : ℝ := if |x| ≤ a then 0 else x
 
-theorem plateauCutValue_monotone (a : ℝ) : Monotone (plateauCutValue a) := by
+theorem exteriorGrade_monotone (a : ℝ) : Monotone (exteriorGrade a) := by
   intro x y h
-  unfold plateauCutValue
-  split_ifs <;> linarith
+  unfold exteriorGrade
+  by_cases hx : |x| ≤ a
+  · rw [if_pos hx]
+    by_cases hy : |y| ≤ a
+    · simp only [if_pos hy, le_refl]
+    rw [if_neg hy]
+    by_contra! hn
+    apply hy
+    exact abs_le.mpr ⟨(abs_le.mp hx).1.trans h, hn.le.trans ((abs_nonneg x).trans hx)⟩
+  rw [if_neg hx]
+  by_cases hy : |y| ≤ a
+  · rw [if_pos hy]
+    by_contra! hn
+    apply hx
+    exact abs_le.mpr ⟨(neg_nonpos.mpr ((abs_nonneg y).trans hy)).trans hn.le,
+      h.trans (abs_le.mp hy).2⟩
+  rw [if_neg hy]
+  exact h
 
-theorem plateauCutValue_odd (a : ℝ) (ha : 0 ≤ a) : ∀ x, plateauCutValue a (-x) = -plateauCutValue a x := by
+theorem exteriorGrade_odd (a x : ℝ) : exteriorGrade a (-x) = -exteriorGrade a x := by
+  simp only [exteriorGrade, abs_neg]
+  split <;> simp
+
+/-- The plateau cut is a coarsening of the central cut. -/
+def plateauCutValue (a : ℝ) := exteriorGrade a ∘ centralContentValue
+
+theorem plateauCutValue_monotone (a : ℝ) : Monotone (plateauCutValue a) :=
+  (exteriorGrade_monotone a).comp centralContentValue_monotone
+
+theorem plateauCutValue_odd (a : ℝ) (_ha : 0 ≤ a) : ∀ x, plateauCutValue a (-x) = -plateauCutValue a x := by
   intro x
-  unfold plateauCutValue
-  split_ifs <;> linarith
+  simp only [plateauCutValue, Function.comp_apply, centralContentValue_odd, exteriorGrade_odd]
 
-theorem plateauCutValue_eq_zero {a x : ℝ} : plateauCutValue a x = 0 ↔ |x| ≤ a := by
-  rw [abs_le]
-  by_cases hn : x < -a
-  · simp [plateauCutValue, hn, not_le_of_gt hn]
-  by_cases hp : a < x
-  · simp [plateauCutValue, hn, hp, not_le_of_gt hp]
-  simp [plateauCutValue, hn, hp, le_of_not_gt hn, le_of_not_gt hp]
+theorem plateauCutValue_fixed {a x : ℝ} (hx : plateauCutValue a x ≠ 0) :
+    plateauCutValue a x = x ∧ centralContentValue x = x := by
+  change exteriorGrade a (centralContentValue x) ≠ 0 at hx
+  have h : centralContentValue x ≠ 0 := fun h ↦ hx (by simp [h, exteriorGrade])
+  have he := centralContentValue_fixed x h
+  refine ⟨?_, he⟩
+  change exteriorGrade a (centralContentValue x) = x
+  unfold exteriorGrade at hx ⊢
+  split_ifs at hx ⊢ <;> first | contradiction | exact he
+
+theorem plateauCutValue_eq_zero {a x : ℝ} (ha : 1 / 2 ≤ a) :
+    plateauCutValue a x = 0 ↔ |x| ≤ a := by
+  by_cases hc : centralContentValue x = 0
+  · have hx := ((centralContentValue_eq_zero x).mp hc).trans ha
+    simp [plateauCutValue, hc, exteriorGrade, hx]
+  rw [plateauCutValue, Function.comp_apply, centralContentValue_fixed x hc, exteriorGrade]
+  split_ifs with hx
+  · exact ⟨fun _ ↦ hx, fun _ ↦ rfl⟩
+  · exact ⟨fun h ↦ by rw [h,abs_zero]; linarith, fun h ↦ (hx h).elim⟩
 
 private theorem plateauExteriorSites_of_site_gt {n : ℕ} (μ : Fin n → ℤ) (hμ : Antitone μ)
     {p : ℕ} (hp : IsUpperPlateau μ p) (i : Fin n)
@@ -72,11 +112,12 @@ theorem exists_plateau_content_cut {n p : ℕ} (μ : Fin n → ℤ) (hμ : Antit
     ∃ a : ℝ, 0 ≤ a ∧ ∀ i,
       plateauCutValue a (signedContent μ i) = 0 ↔ (site μ i).natAbs ≤ centralRank μ + 2 * p + 1 := by
   let keep := fun i : Fin n ↦ (site μ i).natAbs ≤ centralRank μ + 2 * p + 1
-  let S : Finset ℝ := insert 0 ((Finset.univ.filter keep).image fun i ↦ |signedContent μ i|)
-  have hS : S.Nonempty := ⟨0, by simp [S]⟩
-  refine ⟨S.max' hS, Finset.le_max' S 0 (by simp [S]), ?_⟩
+  let S : Finset ℝ := insert (1 / 2) ((Finset.univ.filter keep).image fun i ↦ |signedContent μ i|)
+  have hS : S.Nonempty := ⟨1 / 2, by simp [S]⟩
+  have ha := Finset.le_max' S (1 / 2) (by simp [S])
+  refine ⟨S.max' hS, le_trans (by norm_num : (0 : ℝ) ≤ 1 / 2) ha, ?_⟩
   intro i
-  rw [plateauCutValue_eq_zero]
+  rw [plateauCutValue_eq_zero ha]
   constructor
   · intro hi
     by_contra! hx
@@ -85,7 +126,7 @@ theorem exists_plateau_content_cut {n p : ℕ} (μ : Fin n → ℤ) (hμ : Antit
       intro t ht
       rcases Finset.mem_insert.mp ht with rfl | ht
       · rw [abs_signedContent]
-        exact (by norm_num : (0 : ℝ) < 1 / 2).trans (plateauExterior_content_gt_half μ hμ hp hex)
+        exact plateauExterior_content_gt_half μ hμ hp hex
       · obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp ht
         simp only [abs_signedContent]
         exact plateau_retained_content_lt μ hμ hp (site_mem_absoluteSites μ j)
@@ -159,14 +200,13 @@ theorem plateauCut_zero_axes {n p : ℕ} (μ : Fin n → ℤ) (hμ : Antitone μ
 symplectic tensor factor on the retained positions. -/
 theorem plateauCut_selected_factors_exist {n : ℕ} (μ : Fin n → ℤ) (hμ : Antitone μ)
     (a : ℝ) (ha : 0 ≤ a) (hc : plateauCutValue a ∘ signedContent μ ≠ 0)
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction (originalSymplecticCartanPair n) V)
-    (δ : CompactType (compactSymplecticCoordinateAlgebra n)) (hX : X.IsIrreducible)
-    (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)
+    (X : HC.{0} (splitSymplecticPresentation n).pair)
+    (δ : CompactType (compactSymplecticCoordinateAlgebra n)) (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible)
+    (hlow : (originalNativeCompactWeightData n).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
     (hw : (originalNativeCompactWeightData n).IsHighestWeight δ
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))))
-    (h23 : Theorem23Statement (originalSymplecticCartanPair n))
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate) :
+    (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair n))
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation n) X) (hH : H.Nondegenerate) :
     let F := plateauCutValue a
     let c := F ∘ signedContent μ
     let C := contentTransformBottomLayerCartan n μ hμ F (plateauCutValue_monotone a)

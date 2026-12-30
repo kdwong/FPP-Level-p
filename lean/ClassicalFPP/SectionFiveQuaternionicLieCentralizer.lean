@@ -112,13 +112,13 @@ theorem quaternionicLieCentralizerRestriction_fixes (X : G) :
 
 /-- The original ambient Lie algebra with the rational action of the actual centralizer. -/
 def quaternionicLieCentralizerAmbientPair (X : G) :
-    PairCoordinates (quaternionicLieCentralizerCoordinateAlgebra p q X) G where
+    GKCoordinates (quaternionicLieCentralizerCoordinateAlgebra p q X) G where
   inclusion := (P).inclusion.comp (coordinateTangentMap (quaternionicLieCentralizerRestriction p q X).hom)
   adjoint := letI := (P).adjoint
     Corestrict (M := G) (quaternionicLieCentralizerRestriction p q X).hom.toCoalgHom
 
 def quaternionicLieCentralizerRestrictionPair (X : G) :
-    PairCoordinates.CompactRestriction (P).pairCoordinates (quaternionicLieCentralizerAmbientPair p q X) where
+    GKCoordinates.CompactRestriction (P).pairCoordinates (quaternionicLieCentralizerAmbientPair p q X) where
   coordinate := (quaternionicLieCentralizerRestriction p q X).hom
   tangent := coordinateTangentMap (quaternionicLieCentralizerRestriction p q X).hom
   inclusion_eq := rfl

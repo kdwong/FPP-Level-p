@@ -65,7 +65,7 @@ ambient standard representation. -/
 def minimalWallStage (ha : Function.Injective (w a))
     (h : ∀ i j, w d i < w d j ↔ w a i < w a j)
     (hr : ∀ i j, w c i < w c j → w a i < w a j)
-    (Z : GKModule.{0} (zeroSignCartanPair n))
+    (Z : Representations.{0} (zeroSignCartanPair n))
     (ν : Module.Dual ℂ (Fin n → ℂ)) : SplitStage (minimalFibre d Z) c where
   data := zeroSignStageNormalizedData c f hf (par a) (zeroSignFlag_stable a)
   twist := zeroSignFlagStageInnerCharacter a c f hf ha ν
@@ -78,7 +78,7 @@ def minimalWallStage (ha : Function.Injective (w a))
 /-- The initial induction in the Langlands Levi is untwisted. -/
 def minimalZeroStage
     (h : ∀ i j, w c i < w c j → w (zeroPrincipalSplitGrading n) i < w (zeroPrincipalSplitGrading n) j)
-    (Z : GKModule.{0} (zeroSignCartanPair n)) :
+    (Z : Representations.{0} (zeroSignCartanPair n)) :
     SplitStage (minimalFibre (zeroPrincipalSplitGrading n) Z) c where
   data := zeroPrincipalStageNormalizedData c f hf
   twist := zeroPrincipalStageZeroCharacter c f hf
@@ -89,7 +89,7 @@ def minimalZeroStage
 
 theorem minimalZeroStage_zero
     (h : ∀ i j, w c i < w c j → w (zeroPrincipalSplitGrading n) i < w (zeroPrincipalSplitGrading n) j)
-    (Z : GKModule.{0} (zeroSignCartanPair n)) :
+    (Z : Representations.{0} (zeroSignCartanPair n)) :
     ∀ Y, (minimalZeroStage c f hf h Z).twist.differential Y = 0 := by
   intro Y
   change (0 : ℂ) * (zeroPrincipalStageNormalizedData c f hf).halfDensity.differential Y = 0

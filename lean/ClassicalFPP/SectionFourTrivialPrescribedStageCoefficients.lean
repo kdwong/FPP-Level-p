@@ -57,7 +57,7 @@ include hg hi in
 sequence. The value at the original stage is the original coefficient. -/
 def prescribedFineCoefficient
     (s : ComplementaryWallSequence (originalFlag e g) (movingAxes e S))
-    (href : Refines e g S) (Z : GKModule.{0} (L (originalFlag e g))) :
+    (href : Refines e g S) (Z : Representations.{0} (L (originalFlag e g))) :
     ∀ p : stageIndex e g S, AssociatedFineCoefficient e g (prescribedComplementaryFlags e g S s p)
       (prescribedComplementaryFlags_associated e g S s href p) Z
   | none => by

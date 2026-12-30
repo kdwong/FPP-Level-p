@@ -1,3 +1,6 @@
+import AlgebraicFPP.RealCompactQuotient
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.Symplectic.Restriction
 import ClassicalFPP.SectionFourLemma47ParabolicTangent
 import ClassicalFPP.SectionFourOriginalCompactStabilizer
 import ClassicalFPP.SectionFourPairCoordinateTransport
@@ -21,8 +24,8 @@ namespace ClassicalFPP.SectionFour
 
 variable {n : ℕ} (d : Fin n → ℝ)
 
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   isKilling_complexification
 local notation "H" => coordinateHopfAlgebra ℝ (n + n)
 local notation "K" => compactSymplecticCoordinateAlgebra n
@@ -150,7 +153,7 @@ abbrev lemma47SplitAmbientPair :=
   coordinateRestrictedPair (Psp).pairCoordinates (lemma47SplitCompactComplexRestriction d)
 
 def lemma47SplitCompactPairRestriction :
-    PairCoordinates.CompactRestriction (Psp).pairCoordinates (lemma47SplitAmbientPair d) :=
+    GKCoordinates.CompactRestriction (Psp).pairCoordinates (lemma47SplitAmbientPair d) :=
   coordinatePairRestriction (Psp).pairCoordinates (lemma47SplitCompactComplexRestriction d)
 
 /-- The full compact group of the split parabolic fixes the split
@@ -189,9 +192,8 @@ theorem lemma47SplitAmbientPair_inclusion_mem_levi (D : AlgebraicGroupLieAlgebra
   let X := (1 : ℂ) ⊗ₜ[ℝ] lemma47OriginalSplitElement d
   let Q := lemma47SplitAmbientPair d
   let Y := Q.inclusion D
-  let Aadj := GKModule.restrictCompact (lemma47SplitCompactPairRestriction d)
-    (GKModule.adjointModule (Psp).pairCoordinates (Psp).preservesBracket (Psp).adjoint_differential)
-  have he := LinearMap.congr_fun (Aadj.differential D) X
+  have he := (ABPTV.compactRestriction_differential (P := Psp)
+    (lemma47SplitCompactPairRestriction d) D X).symm
   change ⁅Y, X⁆ = LinearMap.tensorComponent (tangentFunctional B D) (Q.adjoint.coact X) at he
   have h1 : tangentFunctional B D 1 = 0 := by
     change Coalgebra.counit (R := ℂ) (D.val 1) = 0
@@ -210,5 +212,34 @@ theorem lemma47SplitAmbientPair_inclusion_mem_levi (D : AlgebraicGroupLieAlgebra
   change (symplecticComplexification X).val = _ at hX
   rw [hX] at hf
   exact sub_eq_zero.mp hf
+
+/-- The restriction to the split stabilizer remains surjective after
+extension of scalars. -/
+theorem lemma47SplitCompactComplexRestriction_surjective : Function.Surjective (lemma47SplitCompactComplexRestriction d) := by
+  intro x
+  induction x using TensorProduct.induction_on with
+  | zero => exact ⟨0, map_zero _⟩
+  | tmul z x =>
+      obtain ⟨y, rfl⟩ := lemma47SplitCompactRestriction_surjective d x
+      exact ⟨z ⊗ₜ[ℝ] y, rfl⟩
+  | add x y hx hy =>
+      obtain ⟨a, rfl⟩ := hx
+      obtain ⟨b, rfl⟩ := hy
+      exact ⟨a + b, map_add _ _ _⟩
+
+theorem lemma47SplitCompact_reductive :
+    RationalComodule.IsLinearlyReductive.{0} (ℂ ⊗[ℝ] lemma47SplitCompactCoordinate d) :=
+  (splitCompactRealization n).real_quotient_reductive (lemma47SplitCompactRestriction d).hom
+    (lemma47SplitCompactComplexRestriction_surjective d)
+
+/-- The ambient Lie algebra with compact group the full stabilizer of the split flag. -/
+instance (priority := 100) lemma47SplitAmbientPresentation :
+    (lemma47SplitAmbientPair d).Presentation := by
+  letI : Algebra.FiniteType ℂ (ℂ ⊗[ℝ] lemma47SplitCompactCoordinate d) :=
+    Algebra.FiniteType.of_surjective (lemma47SplitCompactComplexRestriction d).toAlgHom
+      (lemma47SplitCompactComplexRestriction_surjective d)
+  exact ABPTV.compactRestrictionPresentation
+    (P := originalSymplecticCartanPair n) (lemma47SplitCompactPairRestriction d)
+    (lemma47SplitCompactComplexRestriction_surjective d) (lemma47SplitCompact_reductive d)
 
 end ClassicalFPP.SectionFour

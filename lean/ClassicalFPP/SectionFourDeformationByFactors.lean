@@ -10,9 +10,9 @@ open CategoryTheory LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 set_option autoImplicit false
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 variable {A g : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} {X Y W : GKModule.{0} P}
+  {P : GKCoordinates A g} [P.Presentation] {X Y W : Representations.{0} P}
 
 /-- A nonzero morphism killing the kernel of a simple quotient has exactly
 that kernel. In particular the map to its image is the specified quotient
@@ -27,8 +27,8 @@ theorem image_iso_of_quotient (q : X ⟶ Y) (hq : Function.Surjective (linearMap
   let _ := X.coaction
   let _ := Y.coaction
   let S := stableKernel (morphism_intertwines a)
-  let _ := S.asGKModule.coaction
-  let i : S.asGKModule ⟶ X := ofMap _ S.inclusion_intertwines
+  let _ := S.asGK.coaction
+  let i : S.asGK ⟶ X := ofMap _ S.inclusion_intertwines
   have he : i ≫ q = 0 := by
     by_contra hn
     have hs := surjective_of_nonzero_of_irreducible _ hY hn
@@ -44,7 +44,7 @@ theorem image_iso_of_quotient (q : X ⟶ Y) (hq : Function.Surjective (linearMap
     rw [map_sub, h₀, sub_zero] at h₁
     exact h₁
   intro x hx
-  exact LinearMap.congr_fun (congrArg linearMap he) (⟨x,hx⟩ : S.asGKModule.V)
+  exact LinearMap.congr_fun (congrArg linearMap he) (⟨x,hx⟩ : S.asGK.V)
 
 theorem irreducible_pullback_iso (e : X ≅ Y) (h : Y.IsIrreducible) : X.IsIrreducible := by
   let _ := X.coaction
@@ -75,10 +75,10 @@ theorem irreducible_pullback_iso (e : X ≅ Y) (h : Y.IsIrreducible) : X.IsIrred
     obtain ⟨w, hw, he⟩ := TauCeti.Subcomodule.mem_map.mp hy
     exact hf.injective he ▸ hw
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations
 
 namespace ClassicalFPP.SectionFour
-open GKModule AlgebraicKnappSteinFamily
+open Representations AlgebraicKnappSteinFamily
 private local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
 private local instance (n : ℕ) :
     IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_complexification
@@ -90,13 +90,13 @@ local notation "Ray" => Set.Ici (0 : ℝ)
 /-- Along the given ray the nonzero long product is identified with the
 prescribed quotient by a single kernel inclusion at each parameter. -/
 def trivialLineDeformation_of_factors
-    (Y : Ray → Option (Fin (n + 1)) → GKModule.{0} (P).pairCoordinates)
+    (Y : Ray → Option (Fin (n + 1)) → Representations.{0} (P).pairCoordinates)
     (B : ∀ v, Y v none ⟶ Y v (some 0))
     (C : ∀ v, ∀ i : Fin n, Y v (some i.castSucc) ⟶ Y v (some i.succ))
     (first : ∀ F : AlgebraicKnappSteinFamily Y, (∀ v, F.regular v none (some 0)) → Prop)
     (hfirst : first (ofChain Y B C) (fun _ ↦ trivial))
     (δ : CompactType (compactSymplecticCoordinateAlgebra (r + 1)))
-    (Q : Ray → GKModule.{0} (P).pairCoordinates)
+    (Q : Ray → Representations.{0} (P).pairCoordinates)
     (hQ : ∀ v, (Q v).IsIrreducible) (hδ : ∀ v, δ.Occurs (Q v).coaction)
     (q : ∀ v, Y v none ⟶ Q v) (hq : ∀ v, Function.Surjective (linearMap (q v)))
     (hn : ∀ v, initialProduct Y B C v (Fin.last n) ≠ 0)

@@ -1,0 +1,6 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.OrientedSortedAxes
+
+#print axioms ClassicalFPP.SectionThree.GenericOrder.simple_constituents_iso
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.longProduct_of_sorted
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.longProduct_of_sorted_axes

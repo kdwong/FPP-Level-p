@@ -1,0 +1,20 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.ComplexSphericalCoordinates
+import AlgebraicFPP.QuaternionicAngularCharacter
+
+#print axioms ClassicalFPP.SectionNine.ComplexFactor.exists_matrix_coefficient
+#print axioms ClassicalFPP.SectionNine.ComplexFactor.matrix_coefficient_on_center
+#print axioms ClassicalFPP.SectionNine.conjugate_coefficient
+#print axioms ClassicalFPP.SectionNine.conjugate_central_scalar
+#print axioms ClassicalFPP.SectionNine.ComplexFactor.reversed_character
+#print axioms ClassicalFPP.SectionNine.ComplexFactor.hermitian_shift
+#print axioms ClassicalFPP.SectionNine.ComplexFactor.symmetric_parameter
+#print axioms ClassicalFPP.SectionNine.IsComplexRow.of_coordinates
+#print axioms ClassicalFPP.SectionNine.IsSphericalRow.reversal
+#print axioms ClassicalFPP.SectionNine.HasHermitianRow.reversal
+#print axioms ClassicalFPP.SectionNine.HasHermitianFactors.symmetric
+#print axioms ClassicalFPP.SectionNine.SymmetricExponents.of_reversal
+#print axioms ClassicalFPP.SectionNine.OrderedExponents.factor_unique
+#print axioms ClassicalFPP.SectionNine.angular_character_lists
+#print axioms ClassicalFPP.SectionNine.HasAngularFactors.lists
+#print axioms ClassicalFPP.ABPTV.QuaternionicAngularCharacters.angular

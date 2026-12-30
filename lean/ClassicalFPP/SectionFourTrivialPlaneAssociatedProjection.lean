@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourTrivialPlaneAssociatedAction
 import ClassicalFPP.SectionFourTrivialActualPlaneWallDifferential
 
@@ -106,7 +107,7 @@ local notation "jₚ" => associatedPlaneWall_fineLeviInclusion e ε f c p₀ s�
 local notation "hL" => lemma47SplitWallLevi_preservesBracket y
 
 variable (aNorm : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates) (Z : GKModule (lemma47SplitLeviPair a))
+    (H : Representations (originalSymplecticCartanPair m).pairCoordinates) (Z : Representations (lemma47SplitLeviPair a))
 
 local notation "Z₀" => lemma47SplitInducingCoefficient f c hc hi aNorm k hk H
 local notation "Std" => ((N).parameterFunctor χ hL).obj Z
@@ -163,6 +164,18 @@ theorem lemma47AssociatedPlaneWall_coefficientCircle :
     have hz := h q hlo hhi hplus hminus (E.symm v) he
     exact (E.apply_symm_apply v).symm.trans ((congrArg E hz).trans (map_zero E))
 
+private theorem eq_conjugate_of_intertwining
+    {U V : Type*} [AddCommGroup U] [Module ℂ U] [AddCommGroup V] [Module ℂ V]
+    (F : U ≃ₗ[ℂ] V) (a : Module.End ℂ U) (b : Module.End ℂ V)
+    (h : ∀ v, F (a v) = b (F v)) : b = F.conjAlgEquiv ℂ a := by
+  apply LinearMap.ext
+  intro v
+  change b v = F (a (F.symm v))
+  exact (congrArg b (F.apply_symm_apply v)).symm.trans (h (F.symm v)).symm
+
+set_option maxHeartbeats 300000 in
+set_option diagnostics true in
+set_option backward.isDefEq.respectTransparency.types true in
 include haxes haxℓ hsₚ hsₗ hE in
 /-- Projection to the associated Levi induces the transported plane
 action on the inducing coefficient. -/
@@ -170,18 +183,17 @@ theorem associatedPlaneWall_projection_action (Y : Mat) (X : parabolic a)
     (hX : X.val = J Y) :
     Z.action (lemma47OriginalSplitLeviProjection n a X) =
       d (Y.submatrix Fin.castSucc Fin.castSucc) := by
+  let p := lemma47OriginalSplitLeviProjection n a
+  let q := samePartitionLeviHom x a hpart
+  let ρ₀ := (Z₀).action
+  let Y₀ := Y.submatrix Fin.castSucc Fin.castSucc
   have hY : J Y ∈ parabolic a := hX ▸ X.property
-  have hX' : X = ⟨J Y,hY⟩ := Subtype.ext hX
-  apply LinearMap.ext
-  intro v
-  obtain ⟨v,rfl⟩ := E.surjective v
-  rw [← hE (lemma47OriginalSplitLeviProjection n a X) v]
-  change E ((Z₀).action ((samePartitionLeviHom x a hpart)
-    (lemma47OriginalSplitLeviProjection n a X)) v) =
-    E ((Z₀).action (jₚ (Y.submatrix Fin.castSucc Fin.castSucc)) (E.symm (E v)))
-  rw [LinearEquiv.symm_apply_apply, hX']
-  exact congrArg (fun M : Module.End ℂ (Z₀).V ↦ E (M v))
-    (lemma47AssociatedPlaneWall_coefficientAction e ε f c hc hi p₀ ℓ₀ sₚ sₗ
-      haxes haxℓ hsₚ hsₗ aNorm k hk H hpart Y hY)
+  have he : X = ⟨J Y,hY⟩ := Subtype.ext hX
+  have hp : ρ₀ (q (p X)) = ρ₀ (jₚ Y₀) :=
+    (congrArg (fun X₁ : parabolic a ↦ ρ₀ (q (p X₁))) he).trans
+      (lemma47AssociatedPlaneWall_coefficientAction e ε f c hc hi p₀ ℓ₀ sₚ sₗ
+        haxes haxℓ hsₚ hsₗ aNorm k hk H hpart Y hY)
+  exact eq_conjugate_of_intertwining E (ρ₀ (jₚ Y₀)) (Z.action (p X)) (fun v ↦
+    (congrArg (fun M : Module.End ℂ (Z₀).V ↦ E (M v)) hp.symm).trans (hE (p X) v))
 
 end ClassicalFPP.SectionFour

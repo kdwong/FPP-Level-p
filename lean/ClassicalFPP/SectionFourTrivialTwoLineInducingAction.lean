@@ -1,3 +1,5 @@
+import ClassicalFPP.PairTensorEqualActions
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourSplitInducingFactorCoordinates
 
 /-! Triviality of the inducing action on a split line exchange. -/
@@ -8,7 +10,9 @@ open Matrix LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 set_option autoImplicit false
 set_option quotPrecheck false
-set_option maxHeartbeats 800000
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option maxHeartbeats 1180000
 
 namespace ClassicalFPP.SectionFour
 
@@ -30,7 +34,7 @@ local notation "l" => lemma47OriginalSplitLeviLie n w
 /-- The Lie action on the inducing coefficient is determined by the
 residual projection and the derived projections on the discrete planes. -/
 theorem lemma47SplitInducingCoefficient_action_eq_of_derivedProjections
-    (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : GKModule M) (X Y : l)
+    (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : Representations M) (X Y : l)
     (hplane : ∀ i : Fin R,
       lemma47SplitDerivedPlaneProjection I e d hd he (.inl i) (Equiv.refl (Fin 2)) X =
       lemma47SplitDerivedPlaneProjection I e d hd he (.inl i) (Equiv.refl (Fin 2)) Y)
@@ -62,7 +66,7 @@ theorem lemma47SplitInducingCoefficient_action_eq_of_derivedProjections
       H.action (lemma47SplitResidualOriginalLieProjection I e d hd (Equiv.refl (Fin m)) Y)
     unfold lemma47SplitResidualOriginalLieProjection
     simp only [LieHom.comp_apply, h]
-  let SameAction (D : GKModule L) : Prop := D.action X = D.action Y
+  let SameAction (D : Representations L) : Prop := D.action X = D.action Y
   have hT : ∀ i, (T i).action X = (T i).action Y := by
     change ∀ i, SameAction (T i)
     intro i
@@ -87,23 +91,14 @@ theorem lemma47SplitInducingCoefficient_action_eq_of_derivedProjections
         dsimp only [T, lemma47SplitInducingFactors]
         rw [Fin.snoc_castSucc, Fin.append_right]
         exact hS (.inr i)
-  obtain ⟨F, _, hF⟩ := lemma47SplitInducingCoefficient_indexedCoordinates e d hd he A k hk H
-  have hAct : piTensorProductDifferential (fun i ↦ (T i).action.toLinearMap) X =
-      piTensorProductDifferential (fun i ↦ (T i).action.toLinearMap) Y := by
-    apply LinearMap.ext_on_range (PiTensorProduct.span_tprod_eq_top (R := ℂ) (s := fun i ↦ (T i).V))
-    intro v
-    simp [piTensorProductDifferential_tprod, hT]
-  apply LinearMap.ext
-  intro v
-  apply F.injective
-  change F (Z.action X v) = F (Z.action Y v)
-  rw [hF, hF, hAct]
+  exact nonemptyPairTensor_action_eq T Z
+    (lemma47SplitInducingCoefficient_eq_nonemptyPairTensor e d hd he A k hk H) X Y hT
 
 /-- The whole inducing coefficient is annihilated by an element of the
 fine split Levi whose matrix projections on the residual and discrete
 plane factors vanish. Its parity characters have zero Lie action. -/
 theorem lemma47SplitInducingCoefficient_action_eq_zero
-    (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : GKModule M)
+    (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : Representations M)
     (X : l)
     (hplane : ∀ i : Fin R, lemma47SplitFibreLieHom w (d (.inl i)) X = 0)
     (hres : lemma47SplitFibreLieHom w 0 X = 0) :

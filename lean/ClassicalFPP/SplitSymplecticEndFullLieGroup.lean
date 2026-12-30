@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SymplecticSchemeRealPoints
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SymplecticSchemeSmooth
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringSubgroupLieStructure

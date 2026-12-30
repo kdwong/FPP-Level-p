@@ -19,7 +19,7 @@ open SectionFour
 universe u
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {F : UnitarySignatureContext P p q}
   (C : UnitaryMatrixCoordinates F)
 
 local notation "A" => ℂ ⊗[ℝ] A₀

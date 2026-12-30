@@ -29,8 +29,8 @@ local notation "oneRay" => (⟨1, Set.mem_Ici.mpr (zero_le_one (α := ℝ))⟩ :
 variable {A B g₀ l K : Type} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [LieRing l] [LieAlgebra ℂ l] [Group K]
-  {P : CartanPair A g₀} {M : PairCoordinates B l}
-  (N : NormalizedData P.pairCoordinates M) (Z : GKModule.{0} M)
+  {P : CartanPair A g₀} [P.pairCoordinates.Presentation] {M : GKCoordinates B l} [M.Presentation]
+  (N : NormalizedData P.pairCoordinates M) (Z : Representations.{0} M)
   (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
@@ -43,10 +43,10 @@ variable {R : IntegralDatum} {I : Finset (Fin R.f)} {z : ℂ}
   [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K] [CompactSpace K]
   [MeasurableSpace K] [BorelSpace K]
 local notation "pt" => WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ)
-local notation "lev" => GKModule.restrictCompactPoints N.parabolicData.compact
+local notation "lev" => Representations.restrictCompactPoints N.parabolicData.compact
 
 abbrev inducingPoints : WithConv (B →ₐ[ℂ] ℂ) →* (pt) :=
-  GKModule.restrictCompactPoints N.parabolicData.compact
+  Representations.restrictCompactPoints N.parabolicData.compact
 
 omit [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] in
 theorem inducingType_eq (U : CompactType A) :
@@ -61,7 +61,7 @@ theorem inducingType_eq (U : CompactType A) :
 /-- Compact inclusion of the residual lowest type with the prescribed
 actions of the inducing rotations and signs. The corresponding points
 are self-adjoint for the compact real form. -/
-structure InducingColumns (N : NormalizedData P.pairCoordinates M) (Z : GKModule.{0} M)
+structure InducingColumns (N : NormalizedData P.pairCoordinates M) (Z : Representations.{0} M)
     (U : CompactType A) (ρ : Representation ℂ (WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ)) R.SmallSpace)
     (hP : P.AdjointDefinedOverReal) where
   fibre : R.OrientedFibre (pointRepresentation (B := B) (V := Z.V) Z.coaction)

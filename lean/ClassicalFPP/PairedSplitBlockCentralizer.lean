@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.Tactic.NoncommRing
 

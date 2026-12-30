@@ -59,6 +59,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair 2 0 d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation 2 0 d
 
 /-- The exchange matrix algebra acts through its specified original
 ambient inclusion on the actual original standard module. -/
@@ -88,7 +90,7 @@ theorem exchangeOriginalEvaluation_parabolic (lam : Weight 2) (x : Fin 2 → ℝ
     (exchangeOriginalNormalizedParabolicHom X) w
   let Y := exchangeOriginalNormalizedParabolicHom X
   let z := (E lam x) w
-  let M := (GKModule.restrictLieFunctor (N).parabolicData.projection
+  let M := (Representations.restrictLieFunctor (N).parabolicData.projection
     (N).parabolicData.projection_inclusion (N).parabolicData.projection_adjoint).obj (Z lam)
   have hi : ((N).inflationFunctor.obj (Z lam)).action Y z =
       (Z lam).action ((N).parabolicData.projection Y) z +
@@ -480,7 +482,25 @@ theorem exchangeOriginalUntwistedConstituent_transition
 
 end UntwistedOriginalCompactConstituent
 
-set_option maxHeartbeats 900000 in
+private theorem untwisted_evaluation_comp
+    {U V W Y B' : Type} [AddCommMonoid U] [Module ℂ U] [AddCommMonoid V] [Module ℂ V]
+    [AddCommMonoid W] [Module ℂ W] [AddCommMonoid Y] [Module ℂ Y]
+    [AddCommMonoid B'] [Module ℂ B']
+    (G : Y →ₗ[ℂ] B') (f : V →ₗ[ℂ] Y) (E₀ : W →ₗ[ℂ] Y)
+    (j₀ : V →ₗ[ℂ] W) (F₀ : U →ₗ[ℂ] V) (rot rot' : U →ₗ[ℂ] U)
+    (hf : ∀ v, f v = E₀ (j₀ v)) (hD : ∀ w, rot' w = rot w) :
+    G.comp (f.comp (F₀.comp rot)) = G.comp (E₀.comp (j₀.comp (F₀.comp rot'))) := by
+  exact LinearMap.ext fun w ↦ congrArg G
+    ((hf (F₀ (rot w))).trans (congrArg (fun v ↦ E₀ (j₀ (F₀ v))) (hD w).symm))
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] quaternionicResidualOrdinaryUntwistedTensorMap
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+  OrdinaryInduction.NormalizedData.parameterEvaluationFixedFibre
+
+set_option maxHeartbeats 2000000 in
 /-- The Frobenius map already used in the local classification is the
 evaluation of the same original compact map after its original product
 identification and the constructed negative quarter-turn. -/
@@ -503,31 +523,21 @@ theorem exchangeOriginalUntwistedFrobenius_evaluation
         ((E lam x).comp (j.toLinearMap.comp
           (F.toLinearMap.comp
             (exchangeOriginalQuarterTurn (productRationalTensor τ.action η.action)).toLinearMap))) := by
+  intro F f
   letI := δ.action
   letI := (S lam x).coaction
   letI := productRationalTensor τ.action η.action
-  let F : TauCeti.Comodule.Hom ℂ A₀
-      ((Fin τ.dim → ℂ) ⊗[ℂ] (Fin η.dim → ℂ)) (Fin δ.dim → ℂ) := hprod.choose
-  let f := (N).parameterEvaluationFixedFibre (P).preservesBracket (χ lam x) (Z lam)
-    δ.action (quaternionicResidualOrdinaryStandardParameters_value 2 0 lam x) j
-  change quaternionicResidualOrdinaryUntwistedTensorMap 2 0 τ η δ hprod lam f = _
-  apply LinearMap.ext
-  intro w
-  change (quaternionicResidualOrdinarySymmetricCoefficientCoordinates 2 0 lam)
-      (f (F (TensorProduct.map LinearMap.id
-        (quaternionicCompactSymplecticRepresentation 2 η.action
-          (symplecticSignConjugatingElement (Fin 2))) w))) =
-    (quaternionicResidualOrdinarySymmetricCoefficientCoordinates 2 0 lam)
-      ((E lam x) (j (F (exchangeOriginalQuarterTurn
-        (productRationalTensor τ.action η.action) w))))
-  let v := TensorProduct.map LinearMap.id
-    (quaternionicCompactSymplecticRepresentation 2 η.action
-      (symplecticSignConjugatingElement (Fin 2))) w
-  exact (congrArg (quaternionicResidualOrdinarySymmetricCoefficientCoordinates 2 0 lam)
+  letI : TauCeti.Comodule ℂ B (Fin δ.dim → ℂ) :=
+    TauCeti.Comodule.Corestrict (N).parabolicData.compact.coordinate.toCoalgHom
+  letI := (Z lam).coaction
+  exact untwisted_evaluation_comp
+    (quaternionicResidualOrdinarySymmetricCoefficientCoordinates 2 0 lam).toLinearMap
+    f.toLinearMap (E lam x) j.toLinearMap F.toLinearMap
+    (TensorProduct.map LinearMap.id (quaternionicCompactSymplecticRepresentation 2 η.action
+      (symplecticSignConjugatingElement (Fin 2))))
+    (exchangeOriginalQuarterTurn (productRationalTensor τ.action η.action)).toLinearMap
     ((N).parameterEvaluationFixedFibre_apply (P).preservesBracket (χ lam x) (Z lam)
-      δ.action (quaternionicResidualOrdinaryStandardParameters_value 2 0 lam x) j (F v))).trans
-        (congrArg (fun z ↦ (quaternionicResidualOrdinarySymmetricCoefficientCoordinates 2 0 lam)
-          ((E lam x) (j (F z))))
-            (exchangeOriginalQuarterTurn_tensor τ.action η.action w).symm)
+      δ.action (quaternionicResidualOrdinaryStandardParameters_value 2 0 lam x) j)
+    (exchangeOriginalQuarterTurn_tensor τ.action η.action)
 
 end ClassicalFPP.SectionFive

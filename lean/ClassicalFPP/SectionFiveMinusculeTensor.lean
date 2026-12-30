@@ -18,8 +18,8 @@ local notation "P" => minusculePositiveAlgebra n
 local notation "U" => UniversalEnvelopingAlgebra ℂ P
 local notation "𝔈" => (Fin (n + 1) ⊕ Fin (n + 1) → ℂ)
 
-local instance : LieRingModule 𝔤 𝔈 := LieRingModule.compLieHom 𝔈 minusculeDefiningLieHom
-local instance : LieModule ℂ 𝔤 𝔈 := LieModule.compLieHom 𝔈 minusculeDefiningLieHom
+private local instance : LieRingModule 𝔤 𝔈 := LieRingModule.compLieHom 𝔈 minusculeDefiningLieHom
+private local instance : LieModule ℂ 𝔤 𝔈 := LieModule.compLieHom 𝔈 minusculeDefiningLieHom
 
 theorem minusculePositive_isScalarTower (n : ℕ) :
     IsScalarTower ℂ (UniversalEnvelopingAlgebra ℂ (minusculePositiveAlgebra n))

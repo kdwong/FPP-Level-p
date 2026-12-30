@@ -1,3 +1,4 @@
+import ClassicalFPP.PairTensor
 import ClassicalFPP.SectionThreeAlgebraicCompactDerivatives
 import ClassicalFPP.ConjugateComodule
 import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -169,12 +170,12 @@ theorem mixedEvaluationCoefficient_positive
 
 end ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.PairCoordinates
+namespace ClassicalFPP.GKCoordinates
 
 open ClassicalFPP.RationalComodule
 
 variable {B g E : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup E] [Module ℂ E] {P : PairCoordinates B g} (X Y : GKModule P)
+    [AddCommGroup E] [Module ℂ E] {P : GKCoordinates B g} [P.Presentation] (X Y : Representations P)
     (γ : CoordinateConjugation B) (hB : AlgebraicPointsSeparate B)
     (evX : X.V →ₗ[ℂ] E) (evY : Y.V →ₗ[ℂ] E)
     (b : E →ₗ⋆[ℂ] E →ₗ[ℂ] ℂ) (Λ : B →ₗ[ℂ] ℂ)
@@ -327,4 +328,4 @@ theorem algebraicMixedEvaluationForm_lieInvariant
   rw [← map_add, he, map_sum]
   exact Finset.sum_eq_zero fun i _ ↦ compactLeftDifferential_functional_zero Λ hΛ (D i) _
 
-end ClassicalFPP.PairCoordinates
+end ClassicalFPP.GKCoordinates

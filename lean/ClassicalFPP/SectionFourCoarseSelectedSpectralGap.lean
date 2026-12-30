@@ -1,9 +1,12 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourCoarseAmbientBlockSpectrum
 import ClassicalFPP.SectionFourOriginalAmbientParameterSpectrum
 
 /-! The ambient absolute spectral gap on the actual selected unitary factor. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra Langlands.RealCoveringGroups CategoryTheory
 open scoped TensorProduct Classical
 
@@ -11,7 +14,7 @@ set_option quotPrecheck false
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
 set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 
@@ -60,9 +63,8 @@ private local instance (n : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symple
 
 variable {n : ℕ} (μ : Fin n → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
   (C : BottomLayerCartan (originalNativeCompactWeightData n) (coarseContentParabolic n μ hμ hc))
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair n) V) (I : BottomLayerInput C X)
-  (h23 : Theorem23Statement (originalSymplecticCartanPair n))
+  (X : HC.{0} (splitSymplecticPresentation n).pair) (I : ABPTV.BottomLayerInput C X)
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair n))
 local notation "s" => signContentGrading (signedContent μ)
 local notation "Q" => coarseContentParabolic n μ hμ hc
 local notation "Z" => I.selectedLevi h23
@@ -78,8 +80,8 @@ local notation "order" => contentLocalNativeHeightOrder s 1 zero_lt_one μ hμ
 /-- The actual factor of the same selected original representation
 inherits the ambient absolute gap after the derived central translation. -/
 theorem coarseSelectedFactor_absolute_spectral_gap
-    (hX : X.IsIrreducible) (Λ : Module.Dual ℂ (originalNativeFullCartan n))
-    (hχ : X.HasInfinitesimalCharacter ((Q).C.centralCharacter Λ))
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible) (Λ : Module.Dual ℂ (originalNativeFullCartan n))
+    (hχ : HasInfinitesimalCharacter X.obj.lieAction ((Q).C.centralCharacter Λ))
     (hΛ : ∀ i, ((b).repr Λ i).im = 0)
     (S : CoarseSelectedLeviFactors n μ hμ hc C X I h23)
     (F : UnitarySignatureContext (P₁) (contentLevelIndexSet s 1).card (contentLevelIndexSet s (-1)).card)
@@ -90,8 +92,8 @@ theorem coarseSelectedFactor_absolute_spectral_gap
     {ℓ h : ℝ} (hgap : ∀ i, |((b).repr Λ i).re| ≤ ℓ ∨ h ≤ |((b).repr Λ i).re|) :
     ∀ x ∈ d.spectrum, |x - coarseUnitaryDelta s| ≤ ℓ ∨
       h ≤ |x - coarseUnitaryDelta s| := by
-  letI : Nontrivial V := hX.1
-  obtain ⟨v, hv⟩ := exists_ne (0 : V)
+  letI : Nontrivial X.obj.V := hX.1
+  obtain ⟨v, hv⟩ := exists_ne (0 : X.obj.V)
   have hchar : (Q).C.centralCharacter (Ψ) = (Q).C.centralCharacter Λ := by
     ext z
     exact smul_left_injective ℂ hv (((Z).character_shift z v).symm.trans (hχ z v))

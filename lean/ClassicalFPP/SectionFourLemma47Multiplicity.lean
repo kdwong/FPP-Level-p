@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.CoinducedSections
 import Mathlib.RepresentationTheory.Semisimple
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic

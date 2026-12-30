@@ -1,3 +1,5 @@
+import AlgebraicFPP.HCHermitianCriterion
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionSixOddZero
 import ClassicalFPP.SectionSixHermitianCartan
 import ClassicalFPP.SectionSixOriginalFullRoots
@@ -5,6 +7,7 @@ import ClassicalFPP.SectionSixOriginalFullRoots
 /-! The Cartan involution on the standard coordinates of SO₀(2a+1,2b+1). -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra LieModule Langlands.RealCoveringGroups
 open scoped Classical TensorProduct
 set_option autoImplicit false
@@ -51,12 +54,11 @@ theorem full_basis_involution {I J H K : Type*} [AddCommGroup H] [Module ℂ H]
     rw [Finsupp.sub_apply, Finsupp.smul_apply, he.2, smul_zero, zero_sub]
 
 variable {a b ε δ : ℕ} [Subsingleton (Fin ε)] [Subsingleton (Fin δ)]
-  {A B V : Type} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℂ B]
-  [AddCommGroup V] [Module ℂ V]
+  {A B : Type} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℂ B]
 
 variable [FiniteDimensional ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))] [IsSemisimple ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))] [IsKilling ℂ (ℂ ⊗[ℝ] (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b)))]
-  {P : CartanPair A (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))} (hθ : P.theta = signatureRealCartan (Fin ε) (Fin a) (Fin δ) (Fin b))
-  {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B} (C : BottomLayerCartan D Q)
+  {P : CartanPair A (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))} [ρP : P.pairCoordinates.Presentation] (hθ : P.theta = signatureRealCartan (Fin ε) (Fin a) (Fin δ) (Fin b))
+  {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
   (hD : D.h = signatureStandardCompactCartan (Fin ε) (Fin a) (Fin δ) (Fin b) P)
 local notation "𝓔" => signatureOriginalFullCartanDualBasis (Fin ε) (Fin a) (Fin δ) (Fin b) P hθ D Q C hD
 
@@ -76,10 +78,10 @@ theorem signature_theta_coordinates (x : Dual ℂ Q.C.h) :
 /-- In odd--odd signature any representative of the infinitesimal
 character of a Hermitian module has a zero coordinate. -/
 theorem signature_odd_hermitian_zero (he : ε = 1) (hd : δ = 1)
-    {X : HarishChandraAction P V} (h24 : HarishChandraAction.HermitianCriterionStatement.{0,0,0} P)
-    (hX : X.IsIrreducible) (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (Λ : Q.C.DominantRealParameter) (hΛ : X.HasInfinitesimalCharacter Λ.centralCharacter)
-    (x : Dual ℂ Q.C.h) (hx : X.HasInfinitesimalCharacter (Q.C.centralCharacter x)) :
+    {X : HC.{0} ρP.pair} (h24 : ABPTV.HermitianCriterionStatement.{0,0,0} P)
+    (hX : (ABPTV.inCoordinates ρP X).IsIrreducible) (H : ABPTV.InvariantHermitianForm ρP X) (hH : H.Nondegenerate)
+    (Λ : Q.C.DominantRealParameter) (hΛ : HasInfinitesimalCharacter X.obj.lieAction Λ.centralCharacter)
+    (x : Dual ℂ Q.C.h) (hx : HasInfinitesimalCharacter X.obj.lieAction (Q.C.centralCharacter x)) :
     ∃ i, (𝓔).repr x i = 0 := by
   have ht := hermitian_central_character C h24 hX H hH Λ hΛ x hx
   obtain ⟨w, hw⟩ := (Q.C.centralCharacter_eq_iff _ _).mp ht

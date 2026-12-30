@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourTrivialAssociatedFibreLie
 import ClassicalFPP.SectionFourTrivialTwoLineInducingAction
 import ClassicalFPP.SectionFourPlaneInverseTranspose
@@ -200,7 +201,7 @@ include haxes haxℓ hsₚ hsₗ in
 through the traceless projection. -/
 theorem lemma47AssociatedPlaneWall_coefficientAction_traceless
     (aNorm : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates) (Y : M₂) :
+    (H : Representations (originalSymplecticCartanPair m).pairCoordinates) (Y : M₂) :
     let Z := lemma47SplitInducingCoefficient f c hc hi aNorm k hk H
     Z.action (jₚ (planeTracelessProjection Y).val) = Z.action (jₚ Y) := by
   intro Z
@@ -236,7 +237,7 @@ three-dimensional exchange, with the signed axes and every spectator
 factor retained. -/
 theorem lemma47AssociatedPlaneWall_coefficientAction
     (aNorm : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates)
+    (H : Representations (originalSymplecticCartanPair m).pairCoordinates)
     (hpart : sameGrades a) (Y : Mat) (hY : exchangeLie Y ∈ p a) :
     let Z := lemma47SplitInducingCoefficient f c hc hi aNorm k hk H
     Z.action (projectLevi a hpart ⟨exchangeLie Y,hY⟩) = Z.action (jₚ (π Y)) := by
@@ -378,7 +379,7 @@ include haxes haxℓ hsₚ hsₗ in
 of its signed compact Cartan element. -/
 private theorem associatedPlaneWall_inactiveFactors_action_zero
     (aNorm : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates) :
+    (H : Representations (originalSymplecticCartanPair m).pairCoordinates) :
     ∀ i : Fin (R + j + b + 1), i ≠ ((p₀.castAdd j).castAdd b).castSucc →
       (lemma47SplitInducingFactors f c hc hi aNorm k hk H i).action (jₚ planeH.val) = 0 := by
   classical
@@ -407,7 +408,7 @@ private theorem associatedPlaneWall_inactiveFactors_action_zero
     intro v
     let χ := lemma47SplitLineParity I₀ f c hc hi (.inr i)
       (Sum.elim (fun _ ↦ aNorm) (fun _ ↦ aNorm - 1) i)
-    have hv := pairCharacterTwist_action χ (GKModule.trivialCoefficients (L x) (ModuleCat.of ℂ ℂ)) X v
+    have hv := pairCharacterTwist_action χ (Representations.trivialCoefficients (L x) (ModuleCat.of ℂ ℂ)) X v
     refine hv.trans ?_
     let W := (lemma47SplitInducingLine f c hc hi aNorm i).V
     change (0 : W) + (0 : ℂ) • v = (0 : W)
@@ -422,7 +423,7 @@ private theorem associatedPlaneWall_inactiveFactors_action_zero
     change H.action (lemma47SplitResidualOriginalLieProjection I₀ f c hc (Equiv.refl (Fin m)) X) = 0
     unfold lemma47SplitResidualOriginalLieProjection
     simp only [LieHom.comp_apply, h, map_zero]
-  let ZeroAction (D : GKModule (L x)) : Prop := D.action X = 0
+  let ZeroAction (D : Representations (L x)) : Prop := D.action X = 0
   intro i hh
   change ZeroAction (T i)
   induction i using Fin.lastCases with
@@ -454,7 +455,7 @@ private theorem associatedPlaneWall_inactiveFactors_action_zero
 /-- The diagonal point of a plane acts trivially on every other inducing factor. -/
 private theorem splitInducingFactor_planeProbe_trivial
     (aNorm : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates) (z : ℂˣ) :
+    (H : Representations (originalSymplecticCartanPair m).pairCoordinates) (z : ℂˣ) :
     ∀ i : Fin (R + j + b + 1), i ≠ ((p₀.castAdd j).castAdd b).castSucc →
       ClassicalFPP.RationalComodule.atPoint (lemma47PlaneDiagonalProbe f c hc hi p₀ z)
         (lemma47SplitInducingFactors f c hc hi aNorm k hk H i).coaction = LinearMap.id := by
@@ -462,7 +463,7 @@ private theorem splitInducingFactor_planeProbe_trivial
   let q := lemma47PlaneDiagonalProbe f c hc hi p₀ z
   let T := lemma47SplitInducingFactors f c hc hi aNorm k hk H
   let i₀ := ((p₀.castAdd j).castAdd b).castSucc
-  let TrivialAt (D : GKModule (L x)) : Prop :=
+  let TrivialAt (D : Representations (L x)) : Prop :=
     ClassicalFPP.RationalComodule.atPoint q D.coaction = LinearMap.id
   intro i h
   change TrivialAt (T i)
@@ -536,7 +537,7 @@ include haxes haxℓ hsₚ hsₗ in
 has exactly the same possible small weights as the discrete plane. -/
 theorem lemma47AssociatedPlaneWall_circle
     (aNorm : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates) :
+    (H : Representations (originalSymplecticCartanPair m).pairCoordinates) :
     let Z := lemma47SplitInducingCoefficient f c hc hi aNorm k hk H
     let a := (Z.action.comp jₚ).comp planeLie.incl
     letI := LieRingModule.compLieHom Z.V a
@@ -559,7 +560,7 @@ theorem lemma47AssociatedPlaneWall_circle
   let i₀ := ((p₀.castAdd j).castAdd b).castSucc
   let plane := lemma47SplitInducingPlane f c hc hi k hk p₀
   have hT : T i₀ = plane := by simp [T, i₀, plane, lemma47SplitInducingFactors]
-  let coordinate (D : GKModule (L x)) (h : D = plane) : D.V ≃ₗ[ℂ] planeDiscreteCarrier := by
+  let coordinate (D : Representations (L x)) (h : D = plane) : D.V ≃ₗ[ℂ] planeDiscreteCarrier := by
     subst D
     exact LinearEquiv.refl ℂ planeDiscreteCarrier
   let E := coordinate (T i₀) hT
@@ -570,7 +571,7 @@ theorem lemma47AssociatedPlaneWall_circle
     rw [associatedPlaneWall_embeddedDerived e ε f c hc hi p₀ sₚ haxes hsₚ,
       planeTracelessProjection_val, planeInverseTransposeLieEquiv_H]
     split <;> rfl
-  have hE' (D : GKModule (L x)) (h : D = plane) (v : D.V) :
+  have hE' (D : Representations (L x)) (h : D = plane) (v : D.V) :
       coordinate D h (D.action X v) = planeDiscreteH (k p₀) (coordinate D h v) := by
     subst D
     change (planeDiscreteRationalModule (k p₀) (hk p₀)).action
@@ -607,7 +608,7 @@ theorem lemma47AssociatedPlaneWall_circle
       (ClassicalFPP.RationalComodule.atPoint q Z.coaction)
     intro v
     rw [hpoint,LinearEquiv.apply_symm_apply,PiTensorProduct.map_tprod]
-    have hEPoint' (D : GKModule (L x)) (h : D = plane) (u : D.V) :
+    have hEPoint' (D : Representations (L x)) (h : D = plane) (u : D.V) :
         ClassicalFPP.RationalComodule.atPoint q D.coaction u =
           (coordinate D h).symm (ClassicalFPP.RationalComodule.atPoint (planeOrthogonalDiagonalPoint z)
             (planeDiscreteRationalCompact (k p₀) (hk p₀)) (coordinate D h u)) := by
@@ -631,7 +632,7 @@ theorem lemma47AssociatedPlaneWall_circle
     let ρ := ClassicalFPP.RationalComodule.atPoint g Z.coaction
     let P := g.comp (lemma47SplitPlaneCoordinate I₀ f c hc hi (.inl p₀) (Equiv.refl (Fin 2))).toAlgHom
     let m := (planeOrthogonalGenericMatrix.map P).det
-    have heq' (D : GKModule (L x)) (h : D = plane) (v : D.V) :
+    have heq' (D : Representations (L x)) (h : D = plane) (v : D.V) :
         D.action X (ClassicalFPP.RationalComodule.atPoint g D.coaction v) =
           m • ClassicalFPP.RationalComodule.atPoint g D.coaction (D.action X v) := by
       subst D
@@ -639,7 +640,9 @@ theorem lemma47AssociatedPlaneWall_circle
     have hA (z : ∀ i, (T i).V) :
         F (⁅planeH, F.symm (PiTensorProduct.tprod ℂ z)⁆) =
           PiTensorProduct.tprod ℂ (Function.update z i₀ ((T i₀).action X (z i₀))) := by
-      rw [hLie, ← hE, LinearEquiv.symm_apply_apply]
+      exact (hLie z).trans (congrArg
+        (fun y : (T i₀).V ↦ PiTensorProduct.tprod ℂ (Function.update z i₀ y))
+        (E.symm_apply_eq.mpr (hE (z i₀)).symm))
     change Z.action X (ρ u) = m • ρ (Z.action X u)
     exact indexedTensor_covariance_of_equiv i₀ m F (Z.action X) ρ
       (fun i ↦ ClassicalFPP.RationalComodule.atPoint g (T i).coaction)
@@ -649,7 +652,7 @@ theorem lemma47AssociatedPlaneWall_circle
 include haxes haxℓ hsₚ hsₗ in
 theorem lemma47AssociatedPlaneWall_smallWeights
     (aNorm : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates) :
+    (H : Representations (originalSymplecticCartanPair m).pairCoordinates) :
     let Z := lemma47SplitInducingCoefficient f c hc hi aNorm k hk H
     let a := (Z.action.comp jₚ).comp planeLie.incl
     letI := LieRingModule.compLieHom Z.V a

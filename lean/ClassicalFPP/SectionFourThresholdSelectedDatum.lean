@@ -1,8 +1,11 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourContentSegmentCoordinates
 
 /-! The actual selected datum and classical coordinates of a threshold segment. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -77,19 +80,19 @@ theorem thresholdContentSegment_nonempty (param : Module.Dual ℂ (Q).C.h) :
   exact ⟨i, (thresholdContentValue_ne_zero_iff a (signedContent μ i)).mpr hi⟩
 
 /-- The actual prescribed original lowest type supplies the input of 2.3. -/
-def thresholdContentBottomLayerInput {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction (P) V) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
-    (hX : X.IsIrreducible) (hlow : (D).IsLowest X.compactAction δ)
-    (hδ : (D).IsHighestWeight δ (ω (fun i ↦ (μ i : ℂ)))) : BottomLayerInput (C) X :=
+def thresholdContentBottomLayerInput
+    (X : HC.{0} (splitSymplecticPresentation n).pair) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible) (hlow : (D).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
+    (hδ : (D).IsHighestWeight δ (ω (fun i ↦ (μ i : ℂ)))) : ABPTV.BottomLayerInput (C) X :=
   contentTransformBottomLayerInput n μ hμ (F) (hmono) (hodd) (hs) X δ hX hlow hδ
 
 /-- The selected representation is the genuine one supplied by 2.3
 for the constructed proper threshold parabolic of the same original X. -/
-def thresholdContentSelectedDatum {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction (P) V) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
-    (hX : X.IsIrreducible) (hlow : (D).IsLowest X.compactAction δ)
+def thresholdContentSelectedDatum
+    (X : HC.{0} (splitSymplecticPresentation n).pair) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible) (hlow : (D).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
     (hδ : (D).IsHighestWeight δ (ω (fun i ↦ (μ i : ℂ))))
-    (h23 : Theorem23Statement (P)) : SectionThree.SelectedCohomologicalDatum (Q) X :=
+    (h23 : ABPTV.Theorem23Statement (P)) : ABPTV.SelectedCohomologicalDatum (Q) X :=
   ((thresholdContentBottomLayerInput n μ hμ a ha hhigh X δ hX hlow hδ).selectedLevi h23).toSelectedCohomologicalDatum
 
 end ClassicalFPP.SectionFour

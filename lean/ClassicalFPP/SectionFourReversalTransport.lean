@@ -22,71 +22,71 @@ namespace ClassicalFPP.SectionFour
 universe u
 
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation]
 
-private def pairIsoLinearEquiv {X Y : GKModule.{u} P} (e : X ≅ Y) : X.V ≃ₗ[ℂ] Y.V where
-  toLinearMap := GKModule.linearMap e.hom
-  invFun := GKModule.linearMap e.inv
+private def pairIsoLinearEquiv {X Y : Representations.{u} P} (e : X ≅ Y) : X.V ≃ₗ[ℂ] Y.V where
+  toLinearMap := Representations.linearMap e.hom
+  invFun := Representations.linearMap e.inv
   left_inv v := by
-    have h := congrArg GKModule.linearMap e.hom_inv_id
+    have h := congrArg Representations.linearMap e.hom_inv_id
     exact LinearMap.congr_fun h v
   right_inv v := by
-    have h := congrArg GKModule.linearMap e.inv_hom_id
+    have h := congrArg Representations.linearMap e.inv_hom_id
     exact LinearMap.congr_fun h v
 
-private def pairMorphismComoduleHom {X Y : GKModule.{u} P} (f : X ⟶ Y) :
+private def pairMorphismComoduleHom {X Y : Representations.{u} P} (f : X ⟶ Y) :
     letI := X.coaction
     letI := Y.coaction
     TauCeti.Comodule.Hom ℂ B X.V Y.V := by
   letI := X.coaction
   letI := Y.coaction
-  exact ⟨GKModule.linearMap f, (GKModule.morphism_intertwines f).2.symm⟩
+  exact ⟨Representations.linearMap f, (Representations.morphism_intertwines f).2.symm⟩
 
 /-- The image of the full compact isotypic space stays in that same
 isotypic space under any morphism of joint modules. -/
-theorem leviType_isotypic_map_le {X Y : GKModule.{u} P}
+theorem leviType_isotypic_map_le {X Y : Representations.{u} P}
     (f : X ⟶ Y) (τ : LeviCompactType B) :
-    (τ.isotypic X.coaction).map (GKModule.linearMap f) ≤ τ.isotypic Y.coaction := by
+    (τ.isotypic X.coaction).map (Representations.linearMap f) ≤ τ.isotypic Y.coaction := by
   letI := τ.action
   letI := X.coaction
   letI := Y.coaction
   rw [LeviCompactType.isotypic, Submodule.map_iSup]
   refine iSup_le fun h ↦ ?_
   apply le_iSup_of_le ((pairMorphismComoduleHom f).comp h)
-  change (LinearMap.range h.toLinearMap).map (GKModule.linearMap f) ≤
-    LinearMap.range ((GKModule.linearMap f).comp h.toLinearMap)
+  change (LinearMap.range h.toLinearMap).map (Representations.linearMap f) ≤
+    LinearMap.range ((Representations.linearMap f).comp h.toLinearMap)
   rw [LinearMap.range_comp]
 
 /-- Transport by a selected-module isomorphism identifies the complete
 compact isotypic spaces, with every multiplicity retained. -/
-theorem leviType_isotypic_pairIso {X Y : GKModule.{u} P}
+theorem leviType_isotypic_pairIso {X Y : Representations.{u} P}
     (e : X ≅ Y) (τ : LeviCompactType B) :
-    (τ.isotypic X.coaction).map (GKModule.linearMap e.hom) =
+    (τ.isotypic X.coaction).map (Representations.linearMap e.hom) =
       τ.isotypic Y.coaction := by
   apply le_antisymm (leviType_isotypic_map_le e.hom τ)
   intro v hv
-  let w := GKModule.linearMap e.inv v
+  let w := Representations.linearMap e.inv v
   have hw : w ∈ τ.isotypic X.coaction :=
     leviType_isotypic_map_le e.inv τ ⟨v, hv, rfl⟩
   exact ⟨w, hw, (pairIsoLinearEquiv e).apply_symm_apply v⟩
 
 /-- The selected-module isomorphism restricts to a linear equivalence
 on the entire isotypic space of each prescribed compact Levi type. -/
-def leviType_isotypicEquiv {X Y : GKModule.{u} P}
+def leviType_isotypicEquiv {X Y : Representations.{u} P}
     (e : X ≅ Y) (τ : LeviCompactType B) :
     τ.isotypic X.coaction ≃ₗ[ℂ] τ.isotypic Y.coaction where
-  toFun v := ⟨GKModule.linearMap e.hom v,
+  toFun v := ⟨Representations.linearMap e.hom v,
     leviType_isotypic_map_le e.hom τ ⟨v, v.property, rfl⟩⟩
-  invFun v := ⟨GKModule.linearMap e.inv v,
+  invFun v := ⟨Representations.linearMap e.inv v,
     leviType_isotypic_map_le e.inv τ ⟨v, v.property, rfl⟩⟩
   left_inv v := Subtype.ext ((pairIsoLinearEquiv e).symm_apply_apply v)
   right_inv v := Subtype.ext ((pairIsoLinearEquiv e).apply_symm_apply v)
-  map_add' v w := Subtype.ext (map_add (GKModule.linearMap e.hom) (v : X.V) (w : X.V))
-  map_smul' c v := Subtype.ext (map_smul (GKModule.linearMap e.hom) c (v : X.V))
+  map_add' v w := Subtype.ext (map_add (Representations.linearMap e.hom) (v : X.V) (w : X.V))
+  map_smul' c v := Subtype.ext (map_smul (Representations.linearMap e.hom) c (v : X.V))
 
 /-- Pullback along the actual selected-module isomorphism preserves
 opposite signs on two specified compact types, in both directions. -/
-theorem leviType_opposite_signs_pairIso_iff {X Y : GKModule.{u} P}
+theorem leviType_opposite_signs_pairIso_iff {X Y : Representations.{u} P}
     {γ : PairConjugation P} (e : X ≅ Y)
     (H : Y.InvariantHermitianForm γ) (τ σ : LeviCompactType B) :
     (∃ u : τ.isotypic X.coaction, ∃ v : σ.isotypic X.coaction,
@@ -101,17 +101,17 @@ theorem leviType_opposite_signs_pairIso_iff {X Y : GKModule.{u} P}
     let u₀ := (leviType_isotypicEquiv e τ).symm u
     let v₀ := (leviType_isotypicEquiv e σ).symm v
     refine ⟨u₀, v₀, ?_⟩
-    change (H.toForm (GKModule.linearMap e.hom u₀) (GKModule.linearMap e.hom u₀)).re *
-      (H.toForm (GKModule.linearMap e.hom v₀) (GKModule.linearMap e.hom v₀)).re < 0
-    have hu : GKModule.linearMap e.hom u₀ = u :=
+    change (H.toForm (Representations.linearMap e.hom u₀) (Representations.linearMap e.hom u₀)).re *
+      (H.toForm (Representations.linearMap e.hom v₀) (Representations.linearMap e.hom v₀)).re < 0
+    have hu : Representations.linearMap e.hom u₀ = u :=
       congrArg Subtype.val ((leviType_isotypicEquiv e τ).apply_symm_apply u)
-    have hv : GKModule.linearMap e.hom v₀ = v :=
+    have hv : Representations.linearMap e.hom v₀ = v :=
       congrArg Subtype.val ((leviType_isotypicEquiv e σ).apply_symm_apply v)
     exact hu ▸ hv ▸ h
 
 /-- Pullback along a selected-module isomorphism preserves
 nondegeneracy of an invariant Hermitian form. -/
-theorem invariantForm_pullback_pairIso_nondegenerate {X Y : GKModule.{u} P}
+theorem invariantForm_pullback_pairIso_nondegenerate {X Y : Representations.{u} P}
     {γ : PairConjugation P} (e : X ≅ Y)
     (H : Y.InvariantHermitianForm γ) (hH : H.toForm.Nondegenerate) :
     (H.pullback e.hom).toForm.Nondegenerate := by
@@ -136,15 +136,15 @@ section Lowest
 variable {A₀ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  {P₀ : CartanPair A₀ g₀} {D : CompactWeightData P₀}
-  {Q : ProperThetaStableParabolic P₀ B} (C : BottomLayerCartan D Q)
+  {P₀ : CartanPair A₀ g₀} [P₀.pairCoordinates.Presentation] {D : CompactWeightData P₀}
+  {Q : ProperThetaStableParabolic P₀ B} [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
 
 /-- The lowest compact Levi types of isomorphic selected modules coincide,
 for the original Cartan and original norm. -/
-theorem leviLowest_pairIso_iff {X Y : GKModule.{u} Q.leviPair}
+theorem leviLowest_pairIso_iff {X Y : Representations.{u} Q.leviPair}
     (e : X ≅ Y) (τ : LeviCompactType B) (ξ : C.Weight) :
     C.IsLeviLowest X τ ξ ↔ C.IsLeviLowest Y τ ξ := by
-  have forward {X Y : GKModule.{u} Q.leviPair} (e : X ≅ Y)
+  have forward {X Y : Representations.{u} Q.leviPair} (e : X ≅ Y)
       (h : C.IsLeviLowest X τ ξ) : C.IsLeviLowest Y τ ξ := by
     refine ⟨(leviType_occurs_pairIso_iff e τ).mp h.1, h.2.1, ?_⟩
     intro σ η hσ hη
@@ -156,11 +156,11 @@ end Lowest
 section Unitary
 
 variable {A₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
-  {P₀ : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {p q : ℕ}
+  {P₀ : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P₀.Presentation] {p q : ℕ}
   (F : UnitarySignatureContext P₀ p q)
 
 private theorem compactType_occurs_pairIso_iff
-    {X Y : GKModule.{u} P₀} (e : X ≅ Y) (τ : CompactType A₀) :
+    {X Y : Representations.{u} P₀} (e : X ≅ Y) (τ : CompactType A₀) :
     τ.Occurs X.coaction ↔ τ.Occurs Y.coaction := by
   exact leviType_occurs_pairIso_iff e ⟨τ.dim, τ.action, τ.simple⟩
 

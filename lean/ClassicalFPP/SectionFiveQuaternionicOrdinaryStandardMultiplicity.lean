@@ -1,3 +1,7 @@
+import ClassicalFPP.SectionFiveQuaternionicOrdinaryRestriction
+import AlgebraicFPP.Symplectic.RestrictedMultiplicityLaw
+import AlgebraicFPP.Symplectic.OrdinaryCompactHomBound
+import AlgebraicFPP.Symplectic.QuaternionicCompactMultiplicities
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryHomMultiplicity
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryStandardModule
 
@@ -22,27 +26,45 @@ local notation "ε" => signaturePlaneSign (Fin (s + m)) (Fin s)
 local notation "P" => originalQuaternionicSymplecticCartanPair (s + m) s
 local notation "D" => originalQuaternionicCompactWeightData (s + m) s
 local notation "A" => quaternionicCompactProductCoordinateAlgebra (s + m) s
-private local instance : IsKilling ℝ (quaternionicSymplecticRealLie ε) :=
-  quaternionicSymplecticRealLie_isKilling ε (signaturePlaneSign_square _ _)
-private local instance : IsKilling ℂ (ℂ ⊗[ℝ] quaternionicSymplecticRealLie ε) := isKilling_complexification
+local notation "g₀" => quaternionicSymplecticRealLie ε
+local notation "d" => quaternionicResidualRegularParameters s
+local notation "B" => quaternionicResidualOrdinaryCompactCoordinates s m d
+local notation "M" => quaternionicResidualOrdinaryLeviPair s m d
+local notation "N" => quaternionicResidualOrdinaryNormalizedData s m d
+
+private local instance : IsKilling ℝ g₀ := quaternionicSymplecticRealLie_isKilling ε
+  (signaturePlaneSign_square (Fin (s + m)) (Fin s))
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] g₀) := isKilling_complexification
+private local instance : CommRing B := inferInstance
+private local instance : Algebra ℂ B := inferInstance
+private local instance : Module ℂ B := Algebra.toModule
+private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (M).Presentation := quaternionicResidualOrdinaryLeviPresentation s m d
+
 private local instance : IsKilling ℂ (P).k := originalQuaternionicCompact_isKilling (s + m) s
 private local instance : AddCommGroup (P).k := inferInstance
 private local instance : Module ℂ (P).k := inferInstance
 
-/-- In every rank and for every real continuous parameter, the original
-compact type of highest weight $(0^{s+m}\mid\lambda)$ occurs at most once
-in the actual normalized standard module. -/
-theorem quaternionicResidualOrdinaryStandardModule_multiplicity_le_one
-    (δ : CompactType A) (lam : Weight s) (x : Fin s → ℝ)
-    (hδ : (D).IsHighestWeight δ (originalQuaternionicRowWeight (s + m) s (fun _ ↦ 0) lam)) :
-    letI := δ.action
-    let S := quaternionicResidualOrdinaryStandardModule s m lam x
-    letI := S.coaction
-    Module.finrank ℂ (Hom ℂ (ℂ ⊗[ℝ] A) (Fin δ.dim → ℂ) S.V) ≤ 1 := by
-  letI := δ.action
-  let S := quaternionicResidualOrdinaryStandardModule s m lam x
-  letI := S.coaction
-  exact (quaternionicResidualOrdinaryStandardModule_finrank s m lam x δ.action).trans_le
-    (quaternionicResidualOrdinaryHom_finrank_le_one s m δ lam hδ)
+attribute [local irreducible] quaternionicResidualOrdinaryNormalizedData
+attribute [local irreducible] quaternionicResidualOrdinarySymmetricCoefficient
+
+local notation "H" => (1 : ℂ) ⊗ₜ[ℝ] quaternionicResidualSplitElement s m d
+local notation "r" => (quaternionicLieCentralizerRestriction (s + m) s H).hom
+
+abbrev quaternionicResidualMultiplicityLaw :=
+  (P).multiplicity_law (M) (N) (r)
+    (quaternionicResidualOrdinaryNormalizedData_compact_coordinate s m d)
+    (T := CompactType A) (I := Weight s) (J := Fin s → ℝ)
+    (fun δ ↦ δ.dim) (fun δ ↦ δ.action)
+    (fun δ lam ↦ (D).IsHighestWeight δ
+      (originalQuaternionicRowWeight (s + m) s (fun _ ↦ 0) lam))
+    (quaternionicResidualOrdinaryStandardParameters s m)
+    (quaternionicResidualOrdinaryStandardParameters_multiplicities s m)
+    (quaternionicResidualOrdinarySymmetricCoefficient s m)
+
+/-- The type of weight $(0^{s+m}\mid\lambda)$ occurs at most once at every parameter. -/
+abbrev quaternionicResidualOrdinaryStandardModule_multiplicity_le_one :=
+  quaternionicResidualMultiplicityLaw s m (fun n ↦ n ≤ 1)
+    (quaternionicResidualOrdinaryHom_finrank_le_one s m)
 
 end ClassicalFPP.SectionFive

@@ -1,3 +1,6 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourRawSmallContentExclusion
 import ClassicalFPP.SectionFourContentChainInteriorBound
 import ClassicalFPP.SectionFourContentChainMargins
@@ -5,13 +8,14 @@ import ClassicalFPP.SectionFourContentChainMargins
 /-! The absolute spectral bound for the actual chain attached to zero. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped Classical TensorProduct
 set_option quotPrecheck false
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 private abbrev nativeFullDual (m : ℕ) := Module.Dual ℂ (originalNativeFullCartan m)
@@ -30,13 +34,12 @@ local notation "c" => F ∘ signedContent μ
 local notation "Q" => contentTransformParabolic (n + 1) μ hμ (F) (hm) (ho) (hs)
 local notation "C" => contentTransformBottomLayerCartan (n + 1) μ hμ (F) (hm) (ho) (hs)
 
-variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
-  (I : BottomLayerInput
+variable (X : HC.{0} (splitSymplecticPresentation (n + 1)).pair)
+  (I : ABPTV.BottomLayerInput
     (contentTransformBottomLayerCartan (n + 1) μ hμ
       (contentChainGrading (signedContent μ)) (contentChainGrading_monotone (signedContent μ))
       (contentChainGrading_odd (signedContent μ)) (contentChainTransform_ne_zero (signedContent μ) hc)) X)
-  (h23 : Theorem23Statement (originalSymplecticCartanPair (n + 1))) (a : ℝ) (ha : 0 < a)
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair (n + 1))) (a : ℝ) (ha : 0 < a)
 
 local notation "p" => (contentLevelIndexSet c a).card
 local notation "q" => (contentLevelIndexSet c (-a)).card
@@ -55,15 +58,15 @@ stated signature theorems and the same original positive Hermitian form.
 The supplied realizations concern actual factors, with their exact
 prescribed lowest types and module isomorphisms. -/
 theorem contentChain_absolute_spectrum_bound
-    (Iraw : BottomLayerInput
+    (Iraw : ABPTV.BottomLayerInput
       (contentTransformBottomLayerCartan (n + 1) μ hμ id monotone_id (fun _ ↦ rfl) hc) X)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (hpos : ∀ v ∈ X.firstNoncompactLevel (originalNativeCompactWeightData (n + 1)),
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate)
+    (hpos : ∀ v ∈ ABPTV.firstLevel (splitSymplecticPresentation (n + 1)) (originalNativeCompactWeightData (n + 1)) X,
       v ≠ 0 → 0 < (H.toForm v v).re)
     (hI : I.weight = originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ)))
     (hIraw : Iraw.weight = originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ)))
     (Λ : nativeFullDual (n + 1))
-    (hχ : X.HasInfinitesimalCharacter ((Q).C.centralCharacter Λ))
+    (hχ : HasInfinitesimalCharacter X.obj.lieAction ((Q).C.centralCharacter Λ))
     (hΛ : ∀ i, ((b).repr Λ i).im = 0)
     (hrealize : ∀ (t : ℝ) (ht : 0 < t), (∃ i, |signedContent μ i| = t) → ∀
       (S₀ : ContentTransformSelectedLeviFactors (n + 1) μ hμ id monotone_id (fun _ ↦ rfl) hc
@@ -74,7 +77,7 @@ theorem contentChain_absolute_spectrum_bound
     (hgap : ∀ i, |((b).repr Λ i).re| ≤ ℓ ∨ h ≤ |((b).repr Λ i).re|)
     (hanchor : ∃ i : Fin (n + 1), |c i| = a ∧ |signedContent μ i| ≤ 1) :
     ∀ x ∈ R.datum.spectrum, |x - δ| ≤ ℓ := by
-  have hχraw : X.HasInfinitesimalCharacter
+  have hχraw : HasInfinitesimalCharacter X.obj.lieAction
       ((contentTransformParabolic (n + 1) μ hμ id monotone_id (fun _ ↦ rfl) hc).C.centralCharacter Λ) := hχ
   have hsmall := rawSmallContent_avoids_ambient_gap μ hμ hc X Iraw h23 H hH hpos hIraw
     Λ hχraw hΛ hrealize hℓ hwidth hgap

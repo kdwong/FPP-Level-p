@@ -1,3 +1,5 @@
+import AlgebraicFPP.HCForms
+import AlgebraicFPP.HCSectionThree
 import ClassicalFPP.SectionThreeGoodRangeRealization
 import ClassicalFPP.SectionFourSymplecticRadical
 
@@ -6,6 +8,7 @@ The zero-chain signature transfer and construction of the selected segment
 datum are separate assertions, not hypotheses silently declared proved here. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra
 open scoped TensorProduct Classical
 
@@ -46,22 +49,22 @@ theorem symplectic_segment_positive_eigenspace_nonzero
 
 universe u w
 
-variable {A₀ B g₀ V : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
+variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B} {X : HarishChandraAction P V}
+  [CommRing B] [HopfAlgebra ℂ B]
+  {P : CartanPair A₀ g₀} [ρP : P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {X : HC.{u} ρP.pair}
 
 /-- The last contradiction in Proposition 4.3 uses an actual selected
 constituent and gives a proper cohomological realization if every zero-block
 exponent is low. The conclusions of good-range irreducibility are retained. -/
 theorem zero_exponent_high_of_no_proper_weaklyGood_realization
-    (D : SectionThree.SelectedCohomologicalDatum Q X)
+    (D : ABPTV.SelectedCohomologicalDatum Q X)
     {κ : Type w} [Fintype κ]
     (C : SectionThree.ClassicalSegmentCoordinates Q D.parameter κ)
-    (hX : X.IsIrreducible)
+    (hX : (ABPTV.inCoordinates ρP X).IsIrreducible)
     (hIrred : SectionThree.GoodRangeInductionIrreducibilityStatement Q)
-    (hno : ¬ X.HasProperWeaklyGoodRangeRealization)
+    (hno : ¬ ABPTV.HasProperWeaklyGoodRangeRealization ρP X)
     (hsegment : C.segment.Nonempty)
     {ℓ h : ℝ} (hh : 0 < h) (hlh : ℓ < h)
     {Z : Type*} (exponent : Z → ℝ)

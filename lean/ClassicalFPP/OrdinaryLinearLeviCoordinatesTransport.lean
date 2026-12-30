@@ -12,7 +12,7 @@ universe u
 variable {O g Q : Type u} [CommRing O] [HopfAlgebra ℝ O]
   [LieRing g] [LieAlgebra ℂ g] [Fintype Q] [DecidableEq Q]
   {F : Q → Type u} [∀ q, Fintype (F q)] [∀ q, DecidableEq (F q)]
-  {P P' : PairCoordinates (ℂ ⊗[ℝ] O) g}
+  {P P' : GKCoordinates (ℂ ⊗[ℝ] O) g}
 
 /-- Transport along equality retains the actual factor maps. -/
 def changePair (h : P = P') (C : LinearLeviCoordinates F P) : LinearLeviCoordinates F P' where

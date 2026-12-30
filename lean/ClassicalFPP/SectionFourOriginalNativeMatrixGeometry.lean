@@ -1,5 +1,5 @@
 import ClassicalFPP.SectionFourOriginalNativeCompactAction
-import ClassicalFPP.PairTensor
+import AlgebraicFPP.Symplectic.PairActionMatrix
 
 /-! The full native unitary tangent, adjoint, and real-form matrices. -/
 
@@ -26,22 +26,6 @@ private theorem coactComponent_matrix {A V I : Type*} [CommRing A] [HopfAlgebra 
   ext i j
   rw [LinearMap.toMatrix_apply, coactComponent_apply, coact_basis_eq_sum_coefficientMatrix]
   simp [Finsupp.single_apply, eq_comm]
-
-private theorem pairModule_point_adjoint_matrix
-    {A G I : Type*} [CommRing A] [HopfAlgebra ℂ A]
-    [LieRing G] [LieAlgebra ℂ G] {P : PairCoordinates A G}
-    (X : GKModule P) [Fintype I] [DecidableEq I] (b : Module.Basis I ℂ X.V)
-    (k : WithConv (A →ₐ[ℂ] ℂ)) (Y : G) :
-    LinearMap.toMatrix b b (X.action (atPoint k.ofConv P.adjoint Y)) =
-      LinearMap.toMatrix b b (atPoint k.ofConv X.coaction) * LinearMap.toMatrix b b (X.action Y) *
-        LinearMap.toMatrix b b (atPoint (k⁻¹).ofConv X.coaction) := by
-  rw [← LinearMap.toMatrix_mul, ← LinearMap.toMatrix_mul]
-  congr 1
-  apply LinearMap.ext
-  intro v
-  change X.action (atPoint k.ofConv P.adjoint Y) v =
-    atPoint k.ofConv X.coaction (X.action Y (atPoint (k⁻¹).ofConv X.coaction v))
-  rw [X.atPoint_action, ← atPoint_convMul, mul_inv_cancel, atPoint_convOne]
 
 variable (p q : ℕ) (a : ℝ) (ha : 0 < a)
 local notation "B" => ℂ ⊗[ℝ] compactFactorCoordinateAlgebra p q a
@@ -88,12 +72,21 @@ theorem originalNativePositiveLieEquiv_adjoint
       unitaryBlockDiagonal ((𝒞).points k).1.val ((𝒞).points k).2.val *
         originalNativePositiveLieEquiv p q a ha Y *
           unitaryBlockDiagonal (((𝒞).points k).1⁻¹).val (((𝒞).points k).2⁻¹).val := by
-  rw [← originalNativePositiveDefining_action_matrix,
-    pairModule_point_adjoint_matrix (X) (b), originalNativePositiveDefining_action_matrix,
-    originalNativeDefining_compact_coordinates, originalNativeDefining_compact_coordinates,
-    originalNativeCompactUnit_points, originalNativeCompactUnit_points]
-  rw [show (𝒞).points k⁻¹ = ((𝒞).points k)⁻¹ from (𝒞).points.map_inv k]
-  rfl
+  let Ψ := (𝒞).points
+  let D (u : WithConv (B →ₐ[ℂ] ℂ)) :=
+    unitaryBlockDiagonal (Ψ u).1.val (Ψ u).2.val
+  have he (u : WithConv (B →ₐ[ℂ] ℂ)) :
+      LinearMap.toMatrix (b) (b) (atPoint u.ofConv (X).coaction) = D u :=
+    (originalNativeDefining_compact_coordinates p q a ha u).trans
+      (originalNativeCompactUnit_points p q a ha u)
+  have hi : D k⁻¹ = unitaryBlockDiagonal ((Ψ k).1⁻¹).val ((Ψ k).2⁻¹).val := by
+    exact congrArg (fun z : UnitaryCompactMatrixGroup p q ↦ unitaryBlockDiagonal z.1.val z.2.val)
+      (map_inv Ψ k)
+  exact (originalNativePositiveDefining_action_matrix p q a ha (atPoint k.ofConv (P).adjoint Y)).symm.trans
+    ((pairModule_point_adjoint_matrix («P» := P) (X) (b) k Y).trans
+      (congrArg₂ (· * ·)
+        (congrArg₂ (· * ·) (he k) (originalNativePositiveDefining_action_matrix p q a ha Y))
+        ((he k⁻¹).trans hi)))
 
 theorem signedSymplecticSignMatrix_compactFactorSigns :
     signedSymplecticSignMatrix (compactFactorSigns p q) = unitarySignatureMatrix p q := by

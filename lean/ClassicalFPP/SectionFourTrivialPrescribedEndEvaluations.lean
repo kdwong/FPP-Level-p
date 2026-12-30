@@ -19,8 +19,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 private def EndWallEvaluationIntertwines
     {B g T W : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup W] [Module ℂ W] {P : PairCoordinates B g}
-    (V : GKModule P) (ev : V.V →ₗ[ℂ] W)
+    [AddCommGroup W] [Module ℂ W] {P : GKCoordinates B g} [P.Presentation]
+    (V : Representations P) (ev : V.V →ₗ[ℂ] W)
     (j : T → g) (d : T → Module.End ℂ W) : Prop :=
   ∀ Y z, ev (V.action (j Y) z) = d Y (ev z)
 
@@ -84,7 +84,19 @@ local notation:max "ε" side:arg => prescribedEndSign e q side
 local notation:max "σ" side:arg => (exchangeSignedAxes (ε side))
 local notation:max "endAxis" k:arg => endBlockAxes f (Sum.inl k)
 
-set_option maxHeartbeats 1300000 in
+open private prescribedWallEvaluatedStandard from
+  ClassicalFPP.SectionFourTrivialPrescribedWallModules
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallEvaluatedStandard evaluatedNormalizedInduction
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallRelativeEvaluation
+set_option backward.isDefEq.respectTransparency.types false
+set_option maxHeartbeats 1600000 in
 set_option maxRecDepth 2800 in
 /-- In the common original coefficient, the end evaluations at the
 two adjacent stages have the same residual action and opposite line
@@ -94,7 +106,7 @@ theorem prescribedEndWall_relativeEvaluations
       (ComplementaryRootSignature.end (.inr (.inr q) : J)).Crosses
         (prescribedWallLabel e u) (prescribedWallLabel e z))
     (A : ℕ) (k : Fin R → ℕ) (hk : ∀ j, 0 < k j)
-    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates) :
+    (H : Representations (originalSymplecticCartanPair m).pairCoordinates) :
     let Z := lemma47SplitInducingCoefficient e d hd he A k hk H
     let coeff := Z.action.comp (endWall_residualFactorLie i₀ e d (prescribedEndResidualAxes m))
     ∃ h₀ : ∀ (side : Bool) (j : Fin (m + 1) ⊕ Fin (m + 1)), w y (σ side (endAxis j)) = 0,

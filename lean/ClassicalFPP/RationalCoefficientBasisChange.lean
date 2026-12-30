@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import TauCeti.Algebra.AlgebraicGroup.Representation.Coordinate
 import Mathlib.LinearAlgebra.Matrix.Basis
 

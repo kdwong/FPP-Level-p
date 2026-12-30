@@ -51,57 +51,57 @@ local notation "K" => originalSymplecticCartanPair n
 local notation "M" => (originalSymplecticCartanPair m).pairCoordinates
 local notation "D" => lemma47SplitNormalizedData w
 
-local instance (r : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin r) ℝ) := isKilling_sp
-local instance : IsKilling ℂ G := isKilling_complexification
+private local instance (r : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin r) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ G := isKilling_complexification
 
 /-- The discrete coefficient attached to an individual plane. -/
-abbrev lemma47SplitInducingPlane (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (i : Fin R) : GKModule (L) :=
+abbrev lemma47SplitInducingPlane (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (i : Fin R) : Representations (L) :=
   lemma47SplitDiscretePlaneModule (@lemma47SplitBlockAxes R j b)
     e d hd he (.inl i) (Equiv.refl (Fin 2)) (k i) (hk i)
 
 /-- The coefficient of a line, with its prescribed parity. -/
-abbrev lemma47SplitInducingLine (A : ℕ) (i : Fin j ⊕ Fin b) : GKModule (L) :=
+abbrev lemma47SplitInducingLine (A : ℕ) (i : Fin j ⊕ Fin b) : Representations (L) :=
   pairCharacterTwist
     (lemma47SplitLineParity (@lemma47SplitBlockAxes R j b) e d hd he (.inr i)
       (Sum.elim (fun _ ↦ A) (fun _ ↦ A - 1) i))
-    (GKModule.trivialCoefficients (L) (ModuleCat.of ℂ ℂ))
+    (Representations.trivialCoefficients (L) (ModuleCat.of ℂ ℂ))
 
 /-- Without its continuous determinant parameters, the inducing
 coefficient is the tensor of the discrete planes, parity lines, and
 the residual module. -/
 def lemma47SplitInducingCoefficient (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : GKModule (M)) : GKModule (L) :=
+    (H : Representations (M)) : Representations (L) :=
   (List.ofFn (lemma47SplitInducingPlane e d hd he k hk)).foldr
-    GKModule.rationalTensorProduct
+    Representations.rationalTensorProduct
     ((List.ofFn (fun i : Fin j ↦ lemma47SplitInducingLine e d hd he A (.inl i))).foldr
-      GKModule.rationalTensorProduct
+      Representations.rationalTensorProduct
       ((List.ofFn (fun i : Fin b ↦ lemma47SplitInducingLine e d hd he A (.inr i))).foldr
-        GKModule.rationalTensorProduct
+        Representations.rationalTensorProduct
         (lemma47SplitResidualModule (@lemma47SplitBlockAxes R j b) e d hd he (Equiv.refl (Fin m)) H)))
 
 /-- The actual normalized ordinary induction for the enlarged split
 flag, with all continuous determinant parameters. -/
-def lemma47SplitStandardModule (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : GKModule (M)) (t : Lemma47SplitBlock R j b → ℂ) : GKModule (K).pairCoordinates :=
+abbrev lemma47SplitStandardModule (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
+    (H : Representations (M)) (t : Lemma47SplitBlock R j b → ℂ) : Representations (K).pairCoordinates :=
   ((D).parameterFunctor (lemma47SplitDeterminantParameters w d t) (K).preservesBracket).obj
     (lemma47SplitInducingCoefficient e d hd he A k hk H)
 
+/-- Restriction to the compact stabilizer does not depend on the continuous
+characters. The axes need not be ordered. -/
+abbrev lemma47SplitDeterminant_finrank (x : Fin n → ℝ) {J : Type} [Fintype J]
+    (a : J → ℝ) (t : J → ℂ) :=
+  lemma47SplitParameterEvaluation_finrank x (lemma47SplitDeterminantParameters x a t)
+    (congrArg (fun z : GroupLike ℂ (ℂ ⊗[ℝ] lemma47SplitCompactCoordinate x) ↦ z.val)
+      (lemma47SplitDeterminantParameters_value x a t))
+
+attribute [local irreducible] lemma47SplitInducingCoefficient
+
 /-- Frobenius reciprocity for the enlarged inducing coefficient with
 its prescribed plane, line, and residual factors. -/
-theorem lemma47SplitStandardModule_finrank (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : GKModule (M)) (t : Lemma47SplitBlock R j b → ℂ)
-    {V : Type} [AddCommGroup V] [Module ℂ V] (c : TauCeti.Comodule ℂ C V) :
-    letI := c
-    letI : TauCeti.Comodule ℂ B V :=
-      Corestrict (lemma47SplitCompactComplexRestriction w).toCoalgHom
-    let S := lemma47SplitStandardModule e d hd he A k hk H t
-    let Z := lemma47SplitInducingCoefficient e d hd he A k hk H
-    letI := S.coaction
-    letI := Z.coaction
-    Module.finrank ℂ (TauCeti.Comodule.Hom ℂ C V S.V) =
-      Module.finrank ℂ (TauCeti.Comodule.Hom ℂ B V Z.V) :=
-  lemma47SplitParameterEvaluation_finrank w (lemma47SplitDeterminantParameters w d t)
-    (by rfl)
+abbrev lemma47SplitStandardModule_finrank (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
+    (H : Representations (M)) (t : Lemma47SplitBlock R j b → ℂ)
+    {V : Type} [AddCommGroup V] [Module ℂ V] (c : TauCeti.Comodule ℂ C V) :=
+  lemma47SplitDeterminant_finrank w d t
     (lemma47SplitInducingCoefficient e d hd he A k hk H) c
 
 end ClassicalFPP.SectionFour

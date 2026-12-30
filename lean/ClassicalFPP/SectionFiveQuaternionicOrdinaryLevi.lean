@@ -85,18 +85,21 @@ def quaternionicResidualOrdinaryLeviSubcomodule :
     letI := (K).adjoint
     TauCeti.Subcomodule ℂ B G := by
   letI := (K).adjoint
-  letI := (X).coaction
-  let U := OrdinaryInduction.fixedActionEigenspace X H hH 0
+  have hb := ABPTV.compactRestriction_bracket («P» := P)
+    (quaternionicLieCentralizerRestrictionPair (s + m) s H)
+  let U := fixedAdjointEigenspace (K).adjoint hb H hH 0
   have hU : U.toSubmodule = (L).toSubmodule := by
+    rw [show U.toSubmodule = (LieAlgebra.ad ℂ G H).eigenspace 0 from
+      fixedAdjointEigenspace_toSubmodule _ hb H hH 0]
     ext v
-    exact (OrdinaryInduction.mem_fixedActionEigenspace X H hH 0 v).trans
-      (by simp only [zero_smul]; rfl)
+    rw [Module.End.mem_eigenspace_iff, zero_smul]
+    rfl
   refine TauCeti.Subcomodule.ofSubmodule (L).toSubmodule ?_
   rw [← hU]
   exact fun _ hv ↦ U.coact_mem hv
 
 /-- The actual ordinary Levi with its prescribed compact tangent inclusion. -/
-def quaternionicResidualOrdinaryLeviPair : PairCoordinates B L where
+def quaternionicResidualOrdinaryLeviPair : GKCoordinates B L where
   inclusion :=
     { toFun D := ⟨(K).inclusion D, quaternionicResidualOrdinaryCompact_inclusion_commutes s m d D⟩
       map_add' D E := Subtype.ext ((K).inclusion.map_add D E)
@@ -114,5 +117,13 @@ theorem quaternionicResidualOrdinaryLeviPair_adjoint :
         (K).adjoint.coact.comp (L).incl.toLinearMap :=
   letI := (K).adjoint
   (quaternionicResidualOrdinaryLeviSubcomodule s m d).subtype.map_coact
+
+instance (priority := 100) quaternionicResidualOrdinaryLeviPresentation :
+    (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  GKCoordinates.Presentation.subalgebra («P» := K)
+    (quaternionicResidualOrdinaryCompactPresentation s m d)
+    (quaternionicResidualOrdinaryLeviPair s m d)
+    (quaternionicResidualOrdinaryLeviPair_inclusion s m d)
+    (quaternionicResidualOrdinaryLeviPair_adjoint s m d)
 
 end ClassicalFPP.SectionFive

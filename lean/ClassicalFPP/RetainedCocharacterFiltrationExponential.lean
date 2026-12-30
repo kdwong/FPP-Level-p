@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationKernelGeometry
 
 /-!
@@ -18,7 +19,7 @@ local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
 
 
-attribute [local instance] filtrationSchemeGammaAlgebra filtrationSchemeOver filtrationSchemeGrpObj
+attribute [local instance] Langlands.Tori.realSectionAlgebra originalCompactComponentsOver originalCompactComponentsGrpObj
 
 variable {G : Grp (Over S)} {n : ℕ} (f : G ⟶ GeneralLinear.groupScheme ℝ n)
   (m : Fin n → ℤ)

@@ -20,10 +20,30 @@ set_option backward.isDefEq.respectTransparency.types true
 
 namespace ClassicalFPP.SectionFour
 
+open private prescribedComplementaryNativeStage from
+  ClassicalFPP.SectionFourTrivialPrescribedStageModules
+
 set_option allowUnsafeReducibility true in
-attribute [local irreducible] prescribedComplementaryStandardModule prescribedIntermediateLocalStandard
+attribute [local reducible] prescribedComplementaryNativeStage
+  prescribedComplementaryStandardModule prescribedComplementaryNativeEvaluation
+
+open private prescribedWallEvaluatedStandard from
+  ClassicalFPP.SectionFourTrivialPrescribedWallModules
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallEvaluatedStandard evaluatedNormalizedInduction
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallRelativeStandardModule prescribedWallRelativeEvaluation prescribedWallRestrictionMap
+
+
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] prescribedIntermediateLocalStandard
   prescribedIntermediateRestriction prescribedIntermediateTwistedOperator
-  prescribedWallRelativeStandardModule prescribedWallRestrictionMap
 
 private local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
 private local instance (n : ℕ) :
@@ -70,7 +90,7 @@ variable (t : Lemma47SplitBlock R l b → ℂ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d) v)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d)))
 
 local notation "Std" => (fun v : Ray ↦
   prescribedComplementaryStandardModule e d hd he S s href Z t (v.val : ℂ))
@@ -115,12 +135,12 @@ theorem exists_prescribedFrontFactor (M : L₀ ⟶ L₁) (v : Ray) :
 
 /-- Induce a single relative intertwiner across the chosen wall. -/
 theorem exists_prescribedWallFactor (v : Ray) (i : Fin N) (T : Wall i false v ⟶ Wall i true v) :
-    ∃ a : Std v (sidx i.castSucc) ⟶ Std v (sidx i.succ),
-      RestrictsToOperator (Std v (sidx i.castSucc)) (Std v (sidx i.succ))
+    ∃ a : Std v (sidx (complementaryFineIndex e d S i false)) ⟶ Std v (sidx (complementaryFineIndex e d S i true)),
+      RestrictsToOperator (Std v (sidx (complementaryFineIndex e d S i false))) (Std v (sidx (complementaryFineIndex e d S i true)))
         (Wall i false v) (Wall i true v) a T (R₀ i false v) (R₀ i true v) :=
   induced_operator_restricts (lemma47SplitNormalizedData (s.descendingWall i)) (P).preservesBracket
     (zeroPrincipalStageParameter (s.descendingWall i) (fun _ ↦ 0))
-    (X := Std v (sidx i.castSucc)) (Y := Std v (sidx i.succ))
+    (X := Std v (sidx (complementaryFineIndex e d S i false))) (Y := Std v (sidx (complementaryFineIndex e d S i true)))
     (U := Wall i false v) (V := Wall i true v) (R₀ i false v) (R₀ i true v)
     (prescribedWallRestriction_isStage e d hd he S s href Z i false t (v.val : ℂ))
     (prescribedWallRestriction_isStage e d hd he S s href Z i true t (v.val : ℂ)) T
@@ -140,15 +160,15 @@ def prescribedInducedProduct (M : L₀ ⟶ L₁)
 Only the relative operators, their lowest normalizations, the prescribed
 quotient maps, nonvanishing and a kernel inclusion enter as hypotheses. -/
 theorem prescribedKnappStein_of_relative_operators
-    (k : Fin R → ℕ) (δ : CompactType C) (Q : Ray → GKModule.{0} (P).pairCoordinates)
+    (k : Fin R → ℕ) (δ : CompactType C) (Q : Ray → Representations.{0} (P).pairCoordinates)
     (hQ : ∀ v, (Q v).IsIrreducible) (hδ : ∀ v, δ.Occurs (Q v).coaction)
     (M : L₀ ⟶ L₁) (T : ∀ v : Ray, ∀ i : Fin N, Wall i false v ⟶ Wall i true v)
     (hn : ∀ (v : Ray) (i : Fin N),
       PrescribedAdjacentLowestNormalization e d hd he S s href Z i t (v.val : ℂ) k (T v i))
-    (q : ∀ v, Std v none ⟶ Q v) (hq : ∀ v, Function.Surjective (GKModule.linearMap (q v)))
+    (q : ∀ v, Std v none ⟶ Q v) (hq : ∀ v, Function.Surjective (Representations.linearMap (q v)))
     (hne : ∀ v, prescribedInducedProduct e d hd he S t s href Z M T v ≠ 0)
-    (hk : ∀ v, (GKModule.linearMap (q v)).ker ≤
-      (GKModule.linearMap (prescribedInducedProduct e d hd he S t s href Z M T v)).ker) :
+    (hk : ∀ v, (Representations.linearMap (q v)).ker ≤
+      (Representations.linearMap (prescribedInducedProduct e d hd he S t s href Z M T v)).ker) :
     Nonempty (PrescribedTrivialLineKnappSteinData e d hd he S k t s href Z δ Q) :=
   prescribedKnappStein_of_factors e d hd he S t s href Z (front M) (adjacent T)
     k δ Q hQ hδ M (fun v ↦ Classical.choose_spec (exists_prescribedFrontFactor e d hd he S t s href Z M v))

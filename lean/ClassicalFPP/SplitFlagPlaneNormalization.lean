@@ -99,6 +99,6 @@ def NormalizedOnThreeSpace {W : Type} [AddCommGroup W] [Module ℂ W]
           letI := U
           letI := R.standard.coaction
           ∀ (f : TauCeti.Comodule.Hom ℂ (B c) (Fin m → ℂ) R.standard.V) u,
-            j' (S.evaluation (GKModule.linearMap T (f u))) = j (R.evaluation (f u))
+            j' (S.evaluation (Representations.linearMap T (f u))) = j (R.evaluation (f u))
 
 end ClassicalFPP.SectionFour

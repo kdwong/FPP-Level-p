@@ -11,9 +11,9 @@ open scoped Manifold ContDiff TensorProduct
 
 namespace ClassicalFPP.SectionFive
 
-local instance (M : Type*) [AddCommGroup M] [Module ℂ M] : Module ℝ M :=
+private local instance (M : Type*) [AddCommGroup M] [Module ℂ M] : Module ℝ M :=
   Module.restrictScalars ℝ ℂ M
-local instance (M : Type*) [AddCommGroup M] [Module ℂ M] : IsScalarTower ℝ ℂ M :=
+private local instance (M : Type*) [AddCommGroup M] [Module ℂ M] : IsScalarTower ℝ ℂ M :=
   IsScalarTower.restrictScalars ℝ ℂ M
 
 variable {E H K V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -57,8 +57,8 @@ local notation "𝔥" => minusculeCartan (I := Fin (n + 1))
 local notation "P" => minusculePositiveAlgebra n
 local notation "𝔈" => (Fin (n + 1) ⊕ Fin (n + 1) → ℂ)
 
-local instance : LieRingModule 𝔤 𝔈 := LieRingModule.compLieHom 𝔈 minusculeDefiningLieHom
-local instance : LieModule ℂ 𝔤 𝔈 := LieModule.compLieHom 𝔈 minusculeDefiningLieHom
+private local instance : LieRingModule 𝔤 𝔈 := LieRingModule.compLieHom 𝔈 minusculeDefiningLieHom
+private local instance : LieModule ℂ 𝔤 𝔈 := LieModule.compLieHom 𝔈 minusculeDefiningLieHom
 
 theorem exists_minuscule_group_tensor_constituent
     (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V) [Representation.IsIrreducible ρ]

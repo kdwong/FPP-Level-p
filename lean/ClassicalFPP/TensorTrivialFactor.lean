@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Pi
 import Mathlib.Analysis.Complex.Basic

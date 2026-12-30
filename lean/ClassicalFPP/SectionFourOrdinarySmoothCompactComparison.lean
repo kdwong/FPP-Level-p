@@ -1,3 +1,6 @@
+import AlgebraicFPP.Symplectic.SmoothCompactPicture
+import SharedGK.Modules.Basic
+import AlgebraicFPP.Symplectic.CompactSmoothBijective
 import ClassicalFPP.SectionFourOriginalCompactRationality
 import ClassicalFPP.SectionFourMovingSignEvaluation
 import ClassicalFPP.OrdinaryOuterCompactTangent
@@ -17,9 +20,9 @@ open scoped TensorProduct Manifold ContDiff CategoryTheory.MonObj
 set_option autoImplicit false
 set_option Elab.async false
 set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency true
 set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 2200000
+set_option maxHeartbeats 142000
 set_option synthInstance.maxHeartbeats 250000
 
 namespace ClassicalFPP.SectionFour
@@ -59,28 +62,19 @@ local notation "C₀" => WithConv (Oreal →ₐ[ℝ] ℝ)
 local notation "i₀" => centralOrdinaryCompactRealInclusion hs
 local notation "ξ" => complexPointHom Oreal
 
-private theorem exists_bijective_of_surjective_under {U V F : Type} [FunLike F U V]
-    {p : F → Prop} {q : Prop} (hq : q)
-    (h : ∃ f : F, Function.Injective f ∧ p f ∧ (q → Function.Surjective f)) :
-    ∃ f : F, Function.Bijective f ∧ p f := by
-  obtain ⟨f, hi, hf, hs⟩ := h
-  exact ⟨f, ⟨hi, hs hq⟩, hf⟩
-
 /-- Evaluation on compact translates identifies ordinary induction for the
 prescribed central datum with its smooth locally finite compact sections. -/
 theorem centralOrdinary_exists_smoothCompactEquiv
     (J : OrdinaryInduction.SRV.InductionGeometry (G) (O) (TC))
     (hJ : (centralOriginalInductionGeometry s hs hpos weight hweight hlen hform).SameCompactRestrictions J)
-    (Z : GKModule.{0} J.leviPair) (ν : Module.Dual ℂ (G).splitSpace) :
+    (Z : Representations.{0} J.leviPair) (ν : Module.Dual ℂ (G).splitSpace) :
     let N : OrdinaryInduction.NormalizedData (P₀).pairCoordinates J.leviPair := J.data.outer
     let χ : PairCharacter N.parabolicData.parabolicPair := J.data.outerSplit.character ν
-    let S := ((N.parameterFunctor χ (P₀).preservesBracket).obj Z)
-    let π : Representation ℂ K S.V := (pointRepresentation S.coaction).comp ε
-    let σ : Representation ℂ C₀ Z.V := (pointRepresentation Z.coaction).comp ξ
-    let W := smoothLocallyFinitePart chartK (coind i₀ σ)
-    ∃ F : π.IntertwiningMap W.toRepresentation, Function.Bijective F ∧
-      ∀ x k, (F x).val.val k = N.parameterEvaluation (P₀).preservesBracket χ Z (π k x) := by
-  intro N χ S π σ W
+    (P₀).HasSmoothCompactPicture (K₀ := K) (C := C₀)
+      (E := Fin (realPointsDimension X) → ℝ) (H := Fin (realPointsDimension X) → ℝ)
+      J.leviPair N χ Z chartK i₀ ε ξ := by
+  let N : OrdinaryInduction.NormalizedData (P₀).pairCoordinates J.leviPair := J.data.outer
+  let χ : PairCharacter N.parabolicData.parabolicPair := J.data.outerSplit.character ν
   have hcoord : N.parabolicData.compact.coordinate = centralOriginalOrdinaryComplexRestriction s hs :=
     hJ.2.2.1
   have hcompat (c : C₀) :
@@ -103,11 +97,6 @@ theorem centralOrdinary_exists_smoothCompactEquiv
   have hinter (Y : N.parabolicData.parabolic) (hY : Y.val ∈ (P₀).k) :
       Y ∈ N.parabolicData.parabolicPair.inclusion.range :=
     J.outer_tangent_intersection Y hY
-  have hF (V : Type) [AddCommGroup V] [Module ℂ V]
-      (d : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] Areal) V) :
-      Function.Bijective (N.parameterEvaluationCompactHom (P₀).preservesBracket χ Z d) :=
-    (P₀).ordinaryParameterEvaluation_bijective J.leviPair N
-      (compactCoordinateAlgebraicPointsSeparate n) hspan hinter χ Z d
   have hχ : (χ.value : O) = 1 := J.data.outerSplit.compact_trivial ν
   have hSmooth (a : ℂ ⊗[ℝ] Areal) : ContMDiff chartK 𝓘(ℝ, ℂ) ∞ (fun k ↦ (ε k).ofConv a) :=
     CompactRealPoints.contMDiff_evaluation Areal a
@@ -116,11 +105,9 @@ theorem centralOrdinary_exists_smoothCompactEquiv
       (hρ : IsSmoothFiniteRepresentation (I := chartK) hV ρ) :
       ∃ d : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] Areal) V, (pointRepresentation d).comp ε = ρ :=
     compactOriginal_exists_comodule_of_smoothFinite n chartK ρ hV hρ
-  refine exists_bijective_of_surjective_under hRat ?_
-  set_option backward.isDefEq.respectTransparency true in
-    exact OrdinaryInduction.NormalizedData.exists_parameterSmoothCompactComparison
-      (P := (P₀).pairCoordinates) (L := J.leviPair) N (P₀).preservesBracket χ Z
-      (K₀ := K) (C := C₀) (E := Fin (realPointsDimension X) → ℝ) (H := Fin (realPointsDimension X) → ℝ)
-      chartK i₀ ε ξ hcompat hε hξ hSmooth hχ hF
+  exact (P₀).smooth_picture_of_tangent_span (B := O) J.leviPair N
+    (compactCoordinateAlgebraicPointsSeparate n) hspan hinter χ Z
+    (K₀ := K) (C := C₀) (E := Fin (realPointsDimension X) → ℝ) (H := Fin (realPointsDimension X) → ℝ)
+    chartK i₀ ε ξ hcompat hε hξ hSmooth hχ hRat
 
 end ClassicalFPP.SectionFour

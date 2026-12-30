@@ -1,18 +1,25 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourTrivialActualDetection
 import ClassicalFPP.SectionFourLemma47OriginalMultiplicity
 
 noncomputable section
+open Langlands.HarishChandra
 
 open LieAlgebra Langlands.RealCoveringGroups ClassicalFPP.RationalComodule TauCeti.Comodule
 open scoped TensorProduct
 
 set_option autoImplicit false
 set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
-set_option maxHeartbeats 400000
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option maxHeartbeats 795000
 
 namespace ClassicalFPP.SectionFour
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterEvaluation
+  OrdinaryInduction.NormalizedData.parameterFunctor
 
 private local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
 private local instance (n : ℕ) :
@@ -42,12 +49,12 @@ include e d hd he in
 /-- Lemma 4.7 supplies the lowest compact multiplicity. The same compact
 constituent detects every nonzero displacement in the moving direction. -/
 theorem plateauTrivialLine_detects_prescribed_algebraic_standard
-    (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) {E : Type} [AddCommGroup E] [Module ℂ E]
-    (H : HarishChandraAction (originalSymplecticCartanPair m) E) (hH : H.IsIrreducible)
-    (uH : E) (huH : uH ≠ 0)
+    (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
+    (H : HC.{0} (splitSymplecticPresentation m).pair) (hH : (ABPTV.inCoordinates (splitSymplecticPresentation m) H).IsIrreducible)
+    (uH : H.obj.V) (huH : uH ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m H.compactAction X uH = (((m + 1 : ℕ) : ℂ) * X.trace) • uH)
-    (hlower : ∀ X : symmetricMatrices (Fin m), H.lieAction
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) H).coaction X uH = (((m + 1 : ℕ) : ℂ) * X.trace) • uH)
+    (hlower : ∀ X : symmetricMatrices (Fin m), H.obj.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower X)) uH = 0)
     (δ : CompactType C) (η : Fin rank → ℤ)
     (hδ : (originalNativeCompactWeightData rank).IsHighestWeight δ
@@ -57,7 +64,7 @@ theorem plateauTrivialLine_detects_prescribed_algebraic_standard
     (hcap : η 0 ≤ (m + 1 : ℕ))
     (S : Finset (Fin b)) (a : Fin b) (ha : a ∈ S) (t : J → ℂ) :
     let F := lemma47SplitInducingCoefficient (n := rank) (m := m) (R := R) (j := l) (b := b)
-      e d hd he (m + 1) k hk H.toGKModule
+      e d hd he (m + 1) k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)
     let Y₀ := ((Std t).obj F)
     let c := lemma47SymmetricSquare rank
     letI := δ.action
@@ -75,13 +82,13 @@ theorem plateauTrivialLine_detects_prescribed_algebraic_standard
             letI := Y₁.coaction
             ∃ i₁ : Hom ℂ (ℂ ⊗[ℝ] C) (Vec δ) Y₁.V,
               (∀ x, (Ev t) F (i₀ x) = (Ev t') F (i₁ x)) ∧
-              ((upperTensorActionEvaluation Y₁ i₁.toLinearMap ((Ev t') F) -
-                upperTensorActionEvaluation Y₀ i₀.toLinearMap ((Ev t) F)) (f u) ≠ 0) := by
+              ((upperTensorActionEvaluation (n := rank) Y₁ i₁.toLinearMap ((Ev t') F) -
+                upperTensorActionEvaluation (n := rank) Y₀ i₀.toLinearMap ((Ev t) F)) (f u) ≠ 0) := by
   have hdim := lemma47_original_multiplicity (n := r) (m := m) (R := R) (j := l) (b := b)
     e d hd he (m + 1) (Nat.succ_pos m)
     k hk H hH uH huH hscalar hlower δ η e₀ hη hδ t
   exact plateauTrivialLine_detects_varying_upper_action (r := r) (m := m) (R := R) (l := l) (b := b)
-    e d hd he k hk H.toGKModule
+    e d hd he k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)
     δ η hδ hcap S a ha t hdim
 
 end ClassicalFPP.SectionFour

@@ -11,14 +11,14 @@ set_option maxHeartbeats 700000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance] LieRing.ofAssociativeRing
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
-  (X : GKModule P) {I : Type u} [Fintype I] [DecidableEq I]
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation]
+  (X : Representations P) {I : Type u} [Fintype I] [DecidableEq I]
   (E : X.V ≃ₗ[ℂ] (I → ℂ))
 
 /-- The matrix Lie action in prescribed defining coordinates. -/
@@ -62,4 +62,4 @@ theorem actionTrace_adjoint (x : g) :
     χ.differential.toLinearMap x ⊗ₜ[ℂ] (1 : B) at he
   rwa [hχ] at he
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

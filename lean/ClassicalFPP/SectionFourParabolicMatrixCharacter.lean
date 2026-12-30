@@ -74,7 +74,12 @@ theorem parabolicProductFirst_hasInfinitesimalCharacter
       TauCeti.UniversalEnvelopingAlgebra.map_ι, lift_ι_apply]
   intro z v
   have he := hχ (parabolicProductFirstCenter Q e z) v
-  rw [parabolicProductFirstCenter_coe] at he
+  have hcoe : (parabolicProductFirstCenter Q e z).val = Umap f z.val := by
+    change Umap e.toLieHom (productFirstFactorCenter (Matrix (Fin n) (Fin n) ℂ) S z).val = _
+    rw [productFirstFactorCenter_coe]
+    change ((Umap e.toLieHom).comp (Umap (LieHom.inl ℂ (Matrix (Fin n) (Fin n) ℂ) S))) z.val = _
+    rw [← TauCeti.UniversalEnvelopingAlgebra.map_comp]
+  rw [hcoe] at he
   change lift ℂ (σ.comp f) z.val v = χ (parabolicProductFirstCenter Q e z) • v
   rw [hl, AlgHom.comp_apply]
   exact he

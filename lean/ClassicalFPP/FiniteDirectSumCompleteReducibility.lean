@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import TauCeti.Algebra.Lie.Sl2.CompleteReducibility
 import Mathlib.Algebra.Lie.DirectSum
 import Mathlib.Analysis.Complex.Polynomial.Basic

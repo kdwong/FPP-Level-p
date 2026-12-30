@@ -21,7 +21,7 @@ set_option maxHeartbeats 1500000
 
 namespace ClassicalFPP.SectionFour
 
-attribute [local instance] filtrationSchemeGammaAlgebra filtrationSchemeOver filtrationSchemeGrpObj
+attribute [local instance] Langlands.Tori.realSectionAlgebra originalCompactComponentsOver originalCompactComponentsGrpObj
 
 local notation "RR" => CommRingCat.of ℝ
 local notation "Base" => Spec RR

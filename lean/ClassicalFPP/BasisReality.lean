@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.LinearAlgebra.Basis.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Tactic.Linarith

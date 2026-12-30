@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SmoothPartIntertwiner
 import ClassicalFPP.CompactCoinductionFiniteFibre
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationAction

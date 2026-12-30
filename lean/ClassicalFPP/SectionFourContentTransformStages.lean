@@ -92,19 +92,19 @@ def adaptedGradingNestedData
 compact restriction preserves the complete outer-Levi central character.
 Compact invariance of the full enveloping centre is proved internally. -/
 theorem contentStages_zuckermanDerived_hasInfinitesimalCharacter
-    (X : GKModule.{0} (contentStagesAmbientPair n (signedContent μ) (F ∘ signedContent μ)
+    (X : Representations.{0} (contentStagesAmbientPair n (signedContent μ) (F ∘ signedContent μ)
       (fun i j hij ↦ congrArg F hij)))
     (χ : Subalgebra.center ℂ
       (UniversalEnvelopingAlgebra ℂ (originalGradedLevi n (F ∘ signedContent μ))) →ₐ[ℂ] ℂ)
     (hχ : HasInfinitesimalCharacter X.action χ) (k : ℕ) :
     HasInfinitesimalCharacter
-      ((GKModule.zuckermanDerived
+      ((Representations.zuckermanDerived
         (originalGradedLevi_preservesBracket n (F ∘ signedContent μ))
         (contentStagesAmbient_preservesBracket n (signedContent μ) (F ∘ signedContent μ)
           (fun i j hij ↦ congrArg F hij))
         (contentCompactComplexStagesRestriction n (signedContent μ) (F ∘ signedContent μ)
           (fun i j hij ↦ congrArg F hij)).toCoalgHom.toLinearMap k).obj X).action χ :=
-  GKModule.zuckermanDerived_hasInfinitesimalCharacter
+  Representations.zuckermanDerived_hasInfinitesimalCharacter
     (contentStagesCompactRestriction n (signedContent μ) (F ∘ signedContent μ)
       (fun i j hij ↦ congrArg F hij))
     (originalGradedLevi_preservesBracket n (F ∘ signedContent μ))

@@ -23,7 +23,7 @@ private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
 tangent uses the differential of the actual normalizing character. -/
 theorem SplitFlagSmoothScheme.parameterEvaluation_realTangent
     (F : SplitFlagSmoothScheme c) {J : Type} [Fintype J]
-    (a : J → ℝ) (t : J → ℂ) (V : GKModule (lemma47SplitLeviPair c))
+    (a : J → ℝ) (t : J → ℂ) (V : Representations (lemma47SplitLeviPair c))
     (Y : F.RealParabolicLie) :
     let N := lemma47SplitNormalizedData c
     let χ := lemma47SplitDeterminantParameters c a t

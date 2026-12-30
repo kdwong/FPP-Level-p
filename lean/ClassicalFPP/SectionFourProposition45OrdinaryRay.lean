@@ -44,6 +44,14 @@ local notation "O" => ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgeb
 local notation "L" => centralOrdinaryLineIndices (n := r) s
 local notation "P" => originalSymplecticCartanPair r
 
+private local instance (priority := high)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) : J.leviPair.Presentation :=
+  J.leviPresentation
+
+private local instance (priority := high)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) : J.cartanPair.Presentation :=
+  J.cartanPresentation
+
 /-- The moving set consists of the ordinary lines whose actual exponent
 is at least the upper endpoint of the spectral gap. -/
 def centralSignRayLines (ν : Module.Dual ℂ (G).splitSpace) (h : ℝ) : Finset L :=
@@ -57,14 +65,14 @@ def centralSignRayLines (ν : Module.Dual ℂ (G).splitSpace) (h : ℝ) : Finset
 /-- Ordinary induction for the actual fixed parabolic and fibre, with
 the common real increment on the moving lines. -/
 def centralSignOrdinaryRay
-    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) (Z : GKModule.{0} J.leviPair)
-    (ν : Module.Dual ℂ (G).splitSpace) (h : ℝ) (v : ℝ) : GKModule.{0} (P).pairCoordinates :=
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) (Z : Representations.{0} J.leviPair)
+    (ν : Module.Dual ℂ (G).splitSpace) (h : ℝ) (v : ℝ) : Representations.{0} (P).pairCoordinates :=
   J.data.ordinaryFrom Z
     (ν + (v : ℂ) • centralMovingLineDirection hs hp η hη hlen hform
       (centralSignRayLines hs hp η hη hlen hform ν h))
 
 @[simp] theorem centralSignOrdinaryRay_zero
-    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) (Z : GKModule.{0} J.leviPair)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) (Z : Representations.{0} J.leviPair)
     (ν : Module.Dual ℂ (G).splitSpace) (h : ℝ) :
     centralSignOrdinaryRay hs hp η hη hlen hform J Z ν h 0 = J.data.ordinaryFrom Z ν := by
   simp [centralSignOrdinaryRay]
@@ -72,8 +80,8 @@ def centralSignOrdinaryRay
 /-- The ordinary induced partner at the opposite real parameter, in the
 same parabolic realization as the normalized invariant pairing. -/
 def centralSignOppositeOrdinaryRay
-    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) (Z : GKModule.{0} J.leviPair)
-    (ν : Module.Dual ℂ (G).splitSpace) (h v : ℝ) : GKModule.{0} (P).pairCoordinates :=
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) (Z : Representations.{0} J.leviPair)
+    (ν : Module.Dual ℂ (G).splitSpace) (h v : ℝ) : Representations.{0} (P).pairCoordinates :=
   J.data.ordinaryFrom Z
     (-(ν + (v : ℂ) • centralMovingLineDirection hs hp η hη hlen hform
       (centralSignRayLines hs hp η hη hlen hform ν h)))
@@ -81,7 +89,7 @@ def centralSignOppositeOrdinaryRay
 /-- Source and target of the algebraic long operator after transport to
 the ordinary realization of the opposite-parameter partner. -/
 abbrev CentralSignLongIntertwiner
-    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) (Z : GKModule.{0} J.leviPair)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) (Z : Representations.{0} J.leviPair)
     (ν : Module.Dual ℂ (G).splitSpace) (h v : ℝ) :=
   centralSignOrdinaryRay hs hp η hη hlen hform J Z ν h v ⟶
     centralSignOppositeOrdinaryRay hs hp η hη hlen hform J Z ν h v
@@ -188,7 +196,7 @@ def zeroSignRayLines (ν : Module.Dual ℂ (Fin r → ℂ)) (h : ℝ) : Finset (
 
 def zeroSignOrdinaryRay (S : Set.powersetCard (Fin r) j)
     (ν : Module.Dual ℂ (Fin r → ℂ)) (h : ℝ) (v : ℝ) :
-    GKModule.{0} (originalSymplecticCartanPair r).pairCoordinates :=
+    Representations.{0} (originalSymplecticCartanPair r).pairCoordinates :=
   (originalZeroFinePrincipalData r).principal (centralSubsetSignModule S.val)
     (ν + (v : ℂ) • zeroMovingLineDirection (zeroSignRayLines ν h))
 
@@ -202,7 +210,7 @@ def zeroSignOrdinaryRay (S : Set.powersetCard (Fin r) j)
 discrete planes. -/
 def zeroSignOppositeOrdinaryRay (S : Set.powersetCard (Fin r) j)
     (ν : Module.Dual ℂ (Fin r → ℂ)) (h v : ℝ) :
-    GKModule.{0} (originalSymplecticCartanPair r).pairCoordinates :=
+    Representations.{0} (originalSymplecticCartanPair r).pairCoordinates :=
   (originalZeroFinePrincipalData r).principal (centralSubsetSignModule S.val)
     (-(ν + (v : ℂ) • zeroMovingLineDirection (zeroSignRayLines ν h)))
 

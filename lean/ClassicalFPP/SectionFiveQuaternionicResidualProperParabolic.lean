@@ -72,7 +72,7 @@ private def residualRadicalSubcomodule :=
       rootSpace 𝔥 (a : 𝔥 → ℂ)).toSubmodule = _
     simp only [LieSubmodule.iSup_toSubmodule, Set.mem_setOf_eq])
 
-def quaternionicResidualGradedLeviPair : PairCoordinates Coord lRoot where
+def quaternionicResidualGradedLeviPair : GKCoordinates Coord lRoot where
   inclusion :=
     { toFun D := ⟨(K).inclusion D, fixedCartan_inclusion_mem_zeroRealRoot r 𝔥 H hH D⟩
       map_add' D E := Subtype.ext ((K).inclusion.map_add D E)
@@ -80,7 +80,7 @@ def quaternionicResidualGradedLeviPair : PairCoordinates Coord lRoot where
       map_lie' {D E} := Subtype.ext ((K).inclusion.map_lie D E) }
   adjoint := letI := (K).adjoint; (residualLeviSubcomodule α β).instComodule
 
-def quaternionicResidualGradedParabolicPair : PairCoordinates Coord qRoot where
+def quaternionicResidualGradedParabolicPair : GKCoordinates Coord qRoot where
   inclusion := (LieSubalgebra.inclusion (zeroRealRootSubalgebra_le_nonnegative 𝔥 H)).comp
     (quaternionicResidualGradedLeviPair α β).inclusion
   adjoint := letI := (K).adjoint; (residualParabolicSubcomodule α β).instComodule

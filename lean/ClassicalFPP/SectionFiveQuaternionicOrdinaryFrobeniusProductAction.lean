@@ -35,6 +35,8 @@ private local instance : CommRing IndCoord := inferInstance
 private local instance : Algebra ℂ IndCoord := inferInstance
 private local instance : Module ℂ IndCoord := Algebra.toModule
 private local instance : HopfAlgebra ℂ IndCoord := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- Pullback of an actual inducing product point is the original
 product point, including the specified negative sign conjugation. -/

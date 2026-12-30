@@ -39,7 +39,7 @@ local notation "g" => ℂ ⊗[ℝ] g₀
 joint module while leaving the Lie action unchanged. -/
 theorem isSimpleModule_of_irreducible_pair
     {C L : Type*} [CommRing C] [HopfAlgebra ℂ C] [LieRing L] [LieAlgebra ℂ L]
-    {P : PairCoordinates C L} (X : GKModule P)
+    {P : GKCoordinates C L} [P.Presentation] (X : Representations P)
     (ε : K →* WithConv (C →ₐ[ℂ] ℂ)) (hε : SeparatingPointFamily (fun k ↦ (ε k).ofConv))
     (hX : X.IsIrreducible) :
     IsSimpleModule (jointActionAlgebra ((pointRepresentation X.coaction).comp ε) X.action) X.V := by
@@ -153,49 +153,49 @@ theorem selectedQuotientForm_of_lowest_normalization
 prescribed pair-module quotient when their kernels coincide. Equivariance
 of the operator and quotient map is supplied by their morphism types. -/
 theorem prescribedQuotientForm_of_algebraic_long_intertwiner
-    {C : Type*} [CommRing C] [HopfAlgebra ℂ C] {P : PairCoordinates C g}
-    (κ : K →* WithConv (C →ₐ[ℂ] ℂ)) {X Y Q : GKModule P}
-    (A : X ⟶ Y) (q : X ⟶ Q) (hq : Function.Surjective (GKModule.linearMap q))
-    (hker : (GKModule.linearMap A).ker = (GKModule.linearMap q).ker)
+    {C : Type*} [CommRing C] [HopfAlgebra ℂ C] {P : GKCoordinates C g} [P.Presentation]
+    (κ : K →* WithConv (C →ₐ[ℂ] ℂ)) {X Y Q : Representations P}
+    (A : X ⟶ Y) (q : X ⟶ Q) (hq : Function.Surjective (Representations.linearMap q))
+    (hker : (Representations.linearMap A).ker = (Representations.linearMap q).ker)
     (B : Y.V →ₗ⋆[ℂ] X.V →ₗ[ℂ] ℂ) (hB : B.SeparatingLeft)
     (hBK : ∀ k y x, B ((RationalComodule.pointRepresentation Y.coaction).comp κ k y)
       ((RationalComodule.pointRepresentation X.coaction).comp κ k x) = B y x)
     (hBL : ∀ (a : g₀) y x,
       B (Y.action (1 ⊗ₜ[ℝ] a) y) x + B y (X.action (1 ⊗ₜ[ℝ] a) x) = 0)
-    (hs : (intertwiningForm B (GKModule.linearMap A)).IsSymm) :
+    (hs : (intertwiningForm B (Representations.linearMap A)).IsSymm) :
     ∃ H : Q.V →ₗ⋆[ℂ] Q.V →ₗ[ℂ] ℂ,
       IsInvariantHermitianForm ((RationalComodule.pointRepresentation Q.coaction).comp κ)
         (realLieAction Q.action) H ∧ H.Nondegenerate ∧
-      ∀ x y, H (GKModule.linearMap q x) (GKModule.linearMap q y) =
-        B (GKModule.linearMap A x) y := by
-  let a := GKModule.restrictMorphism κ A
-  let p := GKModule.restrictMorphism κ q
+      ∀ x y, H (Representations.linearMap q x) (Representations.linearMap q y) =
+        B (Representations.linearMap A x) y := by
+  let a := Representations.restrictMorphism κ A
+  let p := Representations.restrictMorphism κ q
   apply prescribedQuotientForm_of_intertwiner a p hq hker
     (realLieAction X.action) (realLieAction Q.action)
-    (fun z x ↦ (GKModule.morphism_intertwines q).1 (1 ⊗ₜ[ℝ] z) x) B hB
+    (fun z x ↦ (Representations.morphism_intertwines q).1 (1 ⊗ₜ[ℝ] z) x) B hB
   exact ⟨hs, intertwiningForm_group_invariant B a hBK,
-    intertwiningForm_lie_invariant B (GKModule.linearMap A)
+    intertwiningForm_lie_invariant B (Representations.linearMap A)
       (realLieAction X.action) (realLieAction Y.action)
-      (fun z x ↦ (GKModule.morphism_intertwines A).1 (1 ⊗ₜ[ℝ] z) x) hBL⟩
+      (fun z x ↦ (Representations.morphism_intertwines A).1 (1 ⊗ₜ[ℝ] z) x) hBL⟩
 
 /-- A scalar normalization of the long morphism agrees with the compact
 parameter identification on the surviving multiplicity-one type. -/
 theorem exists_algebraic_long_lowest_normalization
-    {C : Type*} [CommRing C] [HopfAlgebra ℂ C] {P : PairCoordinates C g}
-    (κ : K →* WithConv (C →ₐ[ℂ] ℂ)) {X Y : GKModule P}
+    {C : Type*} [CommRing C] [HopfAlgebra ℂ C] {P : GKCoordinates C g} [P.Presentation]
+    (κ : K →* WithConv (C →ₐ[ℂ] ℂ)) {X Y : Representations P}
     (A : X ⟶ Y) (μ : Representation ℂ K F)
     (E : Representation.Equiv ((RationalComodule.pointRepresentation X.coaction).comp κ)
       ((RationalComodule.pointRepresentation Y.coaction).comp κ))
     (hm : Module.finrank ℂ (μ.IntertwiningMap
       ((RationalComodule.pointRepresentation X.coaction).comp κ)) = 1)
     (hμ : ∃ x : isotypic μ ((RationalComodule.pointRepresentation X.coaction).comp κ),
-      GKModule.linearMap A x ≠ 0) :
-    ∃ c : ℂ, c ≠ 0 ∧ (GKModule.linearMap (c • A)).ker = (GKModule.linearMap A).ker ∧
+      Representations.linearMap A x ≠ 0) :
+    ∃ c : ℂ, c ≠ 0 ∧ (Representations.linearMap (c • A)).ker = (Representations.linearMap A).ker ∧
       ∀ x : isotypic μ ((RationalComodule.pointRepresentation X.coaction).comp κ),
-        GKModule.linearMap (c • A) x = E x := by
+        Representations.linearMap (c • A) x = E x := by
   let ρ := (RationalComodule.pointRepresentation X.coaction).comp κ
   let ω := (RationalComodule.pointRepresentation Y.coaction).comp κ
-  let a := GKModule.restrictMorphism κ A
+  let a := Representations.restrictMorphism κ A
   have hpost : Occurs μ ρ := by
     obtain ⟨x₀, hx₀⟩ := hμ
     by_contra h
@@ -216,7 +216,7 @@ theorem exists_algebraic_long_lowest_normalization
   have htar : Module.finrank ℂ (μ.IntertwiningMap ω) = 1 :=
     (multiplicityPostEquiv μ E).finrank_eq.symm.trans hm
   obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' _ hej).mp htar (a.comp j)
-  have he (x : isotypic μ ρ) : GKModule.linearMap A x = c • E x := by
+  have he (x : isotypic μ ρ) : Representations.linearMap A x = c • E x := by
     obtain ⟨u, hu⟩ := (hjrange ▸ x.property : x.val ∈ j.toLinearMap.range)
     change a x.val = c • E x.val
     rw [← hu]
@@ -224,18 +224,18 @@ theorem exists_algebraic_long_lowest_normalization
   have hc₀ : c ≠ 0 := fun h ↦ hx₀ (by rw [he x₀, h, zero_smul])
   refine ⟨c⁻¹, inv_ne_zero hc₀, ?_, fun x ↦ ?_⟩
   · ext x
-    simp only [LinearMap.mem_ker, GKModule.linearMap_smul, LinearMap.smul_apply,
+    simp only [LinearMap.mem_ker, Representations.linearMap_smul, LinearMap.smul_apply,
       smul_eq_zero, inv_ne_zero hc₀, false_or]
-  · rw [GKModule.linearMap_smul, LinearMap.smul_apply, he, smul_smul, inv_mul_cancel₀ hc₀, one_smul]
+  · rw [Representations.linearMap_smul, LinearMap.smul_apply, he, smul_smul, inv_mul_cancel₀ hc₀, one_smul]
 
 /-- Normalization on a surviving compact type gives the form on the
 specified algebraic quotient through its actual quotient morphism. -/
 theorem prescribedQuotientForm_of_algebraic_lowest_normalization
-    {C : Type*} [CommRing C] [HopfAlgebra ℂ C] {P : PairCoordinates C g}
-    (κ : K →* WithConv (C →ₐ[ℂ] ℂ)) {X Y Q : GKModule P}
+    {C : Type*} [CommRing C] [HopfAlgebra ℂ C] {P : GKCoordinates C g} [P.Presentation]
+    (κ : K →* WithConv (C →ₐ[ℂ] ℂ)) {X Y Q : Representations P}
     [IsSemisimpleRepresentation ((pointRepresentation X.coaction).comp κ)]
-    (A : X ⟶ Y) (q : X ⟶ Q) (hq : Function.Surjective (GKModule.linearMap q))
-    (hker : (GKModule.linearMap A).ker = (GKModule.linearMap q).ker)
+    (A : X ⟶ Y) (q : X ⟶ Q) (hq : Function.Surjective (Representations.linearMap q))
+    (hker : (Representations.linearMap A).ker = (Representations.linearMap q).ker)
     (μ : Representation ℂ K F) [IsIrreducible μ]
     (p : F →ₗ⋆[ℂ] F →ₗ[ℂ] ℂ) (hp : p.IsSymm)
     (hpos : ∀ x ≠ 0, 0 < (p x x).re) (hpinv : ∀ k x y, p (μ k x) (μ k y) = p x y)
@@ -254,39 +254,39 @@ theorem prescribedQuotientForm_of_algebraic_lowest_normalization
     (∀ (a : g₀) y x,
       B (Y.action (1 ⊗ₜ[ℝ] a) y) x + B y (X.action (1 ⊗ₜ[ℝ] a) x) = 0) →
     Module.finrank ℂ (μ.IntertwiningMap ρ) = 1 →
-    (∃ x : isotypic μ ρ, GKModule.linearMap A x ≠ 0) →
+    (∃ x : isotypic μ ρ, Representations.linearMap A x ≠ 0) →
     ∃ H : Q.V →ₗ⋆[ℂ] Q.V →ₗ[ℂ] ℂ,
       IsInvariantHermitianForm η (realLieAction Q.action) H ∧ H.Nondegenerate ∧
-      (∀ x y : isotypic μ ρ, H (GKModule.linearMap q x) (GKModule.linearMap q y) = H₀ x y) ∧
+      (∀ x y : isotypic μ ρ, H (Representations.linearMap q x) (Representations.linearMap q y) = H₀ x y) ∧
       ∃ c : ℂ, c ≠ 0 ∧ ∀ x y : X.V,
-        H (GKModule.linearMap q x) (GKModule.linearMap q y) = B (GKModule.linearMap (c • A) x) y := by
+        H (Representations.linearMap q x) (Representations.linearMap q y) = B (Representations.linearMap (c • A) x) y := by
   intro ρ ω η hSimple hcov hBK hBL hm hμ
   letI := hSimple
   obtain ⟨c, hc, hker', hn⟩ := exists_algebraic_long_lowest_normalization κ A μ E hm hμ
-  let a := GKModule.restrictMorphism κ (c • A)
-  let f := GKModule.restrictMorphism κ q
+  let a := Representations.restrictMorphism κ (c • A)
+  let f := Representations.restrictMorphism κ q
   let I := isotypicSubrepresentation μ ρ
   let j : I.toRepresentation.IntertwiningMap ρ := ⟨I.toSubmodule.subtype, fun _ ↦ rfl⟩
   have hk : a.toLinearMap.ker = f.toLinearMap.ker := hker'.trans hker
   have hseed : ∃ u, f (j u) ≠ 0 := by
     obtain ⟨u, hu⟩ := hμ
     refine ⟨u, fun hz ↦ hu ?_⟩
-    have hz' : u.val ∈ (GKModule.linearMap q).ker := LinearMap.mem_ker.mpr hz
+    have hz' : u.val ∈ (Representations.linearMap q).ker := LinearMap.mem_ker.mpr hz
     exact LinearMap.mem_ker.mp (hker.symm ▸ hz')
   have hg := enveloping_span_sup_ker_of_irreducible_quotient I.toRepresentation ρ η
     X.action Q.action (fun k Z ↦ RationalComodule.atPoint (κ k).ofConv P.adjoint Z) hcov j f
-    (GKModule.morphism_intertwines q).1 hseed
+    (Representations.morphism_intertwines q).1 hseed
   rw [← hk] at hg
   obtain ⟨pr, hpr, horth⟩ := exists_sesquilinear_isotypic_projection μ ρ p hp hpos hpinv
-  let H := intertwiningForm B (GKModule.linearMap (c • A))
+  let H := intertwiningForm B (Representations.linearMap (c • A))
   have hK : ∀ k x y, H (ρ k x) (ρ k y) = H x y := intertwiningForm_group_invariant B a hBK
-  have hL := intertwiningForm_lie_invariant B (GKModule.linearMap (c • A))
+  have hL := intertwiningForm_lie_invariant B (Representations.linearMap (c • A))
     (realLieAction X.action) (realLieAction Y.action)
-    (fun z x ↦ (GKModule.morphism_intertwines (c • A)).1 (1 ⊗ₜ[ℝ] z) x) hBL
+    (fun z x ↦ (Representations.morphism_intertwines (c • A)).1 (1 ⊗ₜ[ℝ] z) x) hBL
   let b := (H₀.comp j.toLinearMap).compl₂ j.toLinearMap
   have hb : b.IsSymm := ⟨fun x y ↦ hH₀.eq (j x) (j y)⟩
   have hb' (x y : isotypic μ ρ) : H x y = b x y := by
-    change B (GKModule.linearMap (c • A) x) y = H₀ x y
+    change B (Representations.linearMap (c • A) x) y = H₀ x y
     rw [hn, hE]
   have hzero (x : X.V) (hx : x ∈ a.toLinearMap.ker) (y : X.V) : H x y = 0 := by
     change B (a.toLinearMap x) y = 0

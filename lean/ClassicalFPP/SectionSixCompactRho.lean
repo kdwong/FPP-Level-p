@@ -1,3 +1,4 @@
+import ClassicalFPP.CartanWeightEvaluation
 import ClassicalFPP.SectionSixCompactRoots
 
 /-! The original compact-root half-sum as a finite sum of matrix weights. -/
@@ -30,14 +31,6 @@ variable {M J : Type*} [LieRing M] [LieAlgebra ℂ M] [FiniteDimensional ℂ M]
   (hdiag : ∀ T : h, (F T.val).val = Matrix.diagonal (fun i ↦ w i T))
   (hfixed : ∀ X : M, matrixTheta c (F X).val = (F X).val)
   (hlift : ∀ i j, c i = c j → ∃ X : M, F X = orthogonalPairingRootVector opp ho i j)
-
-theorem cartanRoot_toLinear_injective :
-    Function.Injective (fun α : h.root ↦ α.val.toLinear) := by
-  intro α β he
-  apply Subtype.ext
-  apply Weight.ext
-  intro T
-  exact LinearMap.congr_fun he T
 
 include hFinj hdiag hfixed hlift in
 theorem compactRoot_finset_eq_matrix_weights :

@@ -39,9 +39,9 @@ the scalar center retained, is the parameter row of the actual selected
 original Levi factor. The supplied standard block interpretation is
 applied to the constructed native matrix coordinates. -/
 theorem originalNativeFactor_selected_block_spectrum
-    (Z : GKModule (Q).leviPair) (param : Module.Dual ℂ (Q).C.h)
+    (Z : Representations (Q).leviPair) (param : Module.Dual ℂ (Q).C.h)
     (hZ : (Q).HasLeviInfinitesimalCharacter Z param)
-    (Y : GKModule.{0} (P₁)) {W : Type*} [AddCommGroup W] [Module ℂ W]
+    (Y : Representations.{0} (P₁)) {W : Type*} [AddCommGroup W] [Module ℂ W]
     (T : Y.V ⊗[ℂ] W →ₗ[ℂ] Z.V) (hT : Function.Injective T)
     (hLie : ∀ (x : originalRotationLeviLie m (t)) (y : Y.V) (w : W),
       T (Y.action x y ⊗ₜ[ℂ] w) =

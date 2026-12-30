@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.RetainedSmoothLocallyFiniteOrbitObservation
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Complex.Basic
@@ -35,10 +36,8 @@ theorem smoothLocallyFiniteOrbit_sesquilinear_exp_derivative
     Continuous f ∧ Continuous df ∧
       ∀ t k, HasDerivAt (fun s ↦ f (γ s * k)) (df (γ t * k)) t := by
   intro γ D f df
-  obtain ⟨S, hvS, hS, hs⟩ := hρ v
-  obtain ⟨T, hwT, hT, ht⟩ := hρ w
-  obtain ⟨hU, hu⟩ := isSmoothFiniteRepresentation_sup S T hS hT hs ht
-  let U := S ⊔ T
+  classical
+  obtain ⟨U, memU, hU, hu⟩ := hρ.exists_finite_subrepresentation_containing_finset {v,w}
   let : Module.Finite ℂ U.toSubmodule := hU
   let ev := (Module.finBasis ℂ U.toSubmodule).equivFun
   let F := Fin (Module.finrank ℂ U.toSubmodule) → ℂ
@@ -62,8 +61,8 @@ theorem smoothLocallyFiniteOrbit_sesquilinear_exp_derivative
     rw [smoothLocallyFiniteDifferential_apply_of_mem hρ U hU hu]
     exact hL (finiteRepresentationDifferential hU U.toRepresentation hu Z
       (U.toRepresentation k x))
-  let vU : U.toSubmodule := ⟨v, (show S ≤ U from le_sup_left) hvS⟩
-  let wU : U.toSubmodule := ⟨w, (show T ≤ U from le_sup_right) hwT⟩
+  let vU : U.toSubmodule := ⟨v, memU v (by simp)⟩
+  let wU : U.toSubmodule := ⟨w, memU w (by simp)⟩
   let B₀ : F →ₗ[ℝ] F →ₗ[ℝ] ℂ := LinearMap.mk₂ ℝ (fun x y ↦ b (L x) (L y))
     (fun x y z ↦ by simp only [map_add, LinearMap.add_apply])
     (fun r x y ↦ by

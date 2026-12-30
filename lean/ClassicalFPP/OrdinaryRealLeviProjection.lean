@@ -22,8 +22,8 @@ variable {A₀ B O T g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [CommRing O] [HopfAlgebra ℂ O]
-  [CommRing T] [HopfAlgebra ℂ T] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P}
+  [CommRing T] [HopfAlgebra ℂ T] {P : CartanPair A₀ g₀} [ρX : P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P}
   {C : BottomLayerCartan D Q} {α : Module.Dual ℂ D.h}
   {G : CartanGeometry Q D C α} (J : InductionGeometry G O T)
 

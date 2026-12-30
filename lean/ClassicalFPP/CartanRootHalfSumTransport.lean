@@ -1,5 +1,5 @@
 import ClassicalFPP.ProductCompactRoots
-import ClassicalFPP.SectionSixOriginalFullRho
+import ClassicalFPP.CartanRootHalfSum
 
 /-! Transport of roots and their half-sums under an isomorphism of weight spaces. -/
 

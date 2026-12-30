@@ -1,3 +1,4 @@
+import ClassicalFPP.SectionFourCentralOrdinaryCartanPairCompatibility
 import ClassicalFPP.SectionFourCentralOrdinaryComparisonData
 import ClassicalFPP.SectionFourCentralOrdinaryComparisonCompactMaps
 import ClassicalFPP.SectionFourCentralOrdinaryCartanPointwise
@@ -43,6 +44,7 @@ def centralOriginalInductionGeometry :
   refine {
     leviPair := centralOriginalOrdinaryLeviPair s hs hpos μ hμ hlen hform
     cartanPair := centralOriginalCommonCartanPair s hs μ hlen hform
+    cartanPresentation := centralCommonCartanPresentation s hs μ hlen hform
     data := centralOriginalCommonComparisonData s hs hpos μ hμ hlen hform
     ordinaryGrading := (G).splitGrading
     ordinaryGrading_real := ⟨(G).realSplit, rfl⟩

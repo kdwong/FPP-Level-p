@@ -39,9 +39,11 @@ lean:
   modules:
   - AlgebraicFPP.Main
   - ClassicalFPP.MainStatement
+  - AlgebraicFPP.Paper
   declarations:
   - ClassicalFPP.ABPTV.Theorem11
   - ClassicalFPP.FirstLevelIndefinitenessStatement
+  - ClassicalFPP.ABPTV.theorem11_of_classical_cases
 ---
 
 # 1.1 — Indefiniteness on the first noncompact level
@@ -52,6 +54,6 @@ lean:
 
 ## Lean verification
 
-The proposition is formulated for specified algebraic Cartan and compact weight data. A proof covering all the connected linear groups and all the family arguments remains outstanding.
+The first-level assertion follows from fourteen explicit hypotheses, including the projected orthogonal images and the ordinary intertwining statements. The reduction is proved in Lean. The hypotheses remain explicit.
 
-[`Theorem11`](../../../../../lean/AlgebraicFPP/Main.lean#L75) · [`FirstLevelIndefinitenessStatement`](../../../../../lean/ClassicalFPP/MainStatement.lean#L9)
+[`Theorem11`](../../../../../lean/AlgebraicFPP/Main.lean#L75) · [`FirstLevelIndefinitenessStatement`](../../../../../lean/ClassicalFPP/MainStatement.lean#L9) · [`theorem11_of_classical_cases`](../../../../../lean/AlgebraicFPP/Paper.lean#L49) · [Hypotheses and proof](../../../../../lean/verification/ClassicalCases.md)

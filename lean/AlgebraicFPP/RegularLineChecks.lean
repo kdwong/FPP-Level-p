@@ -1,0 +1,27 @@
+import AlgebraicFPP.RealSRVPairing
+
+/- Axioms of the comparison and multiplicity theorems. -/
+#print axioms ClassicalFPP.PolynomialRelation.const
+#print axioms ClassicalFPP.PolynomialRelation.IsSection.add
+#print axioms ClassicalFPP.PolynomialRelation.IsSection.smul
+#print axioms ClassicalFPP.PolynomialRelation.IsSection.affine
+#print axioms ClassicalFPP.PolynomialRelation.constant_mem
+#print axioms ClassicalFPP.PolynomialRelation.affine_mem
+#print axioms ClassicalFPP.PolynomialRelation.linear_mem
+#print axioms ClassicalFPP.PolynomialRelation.equation
+#print axioms ClassicalFPP.Representations.exists_specialized_graph
+#print axioms ClassicalFPP.RationalComodule.exists_inner_inverse
+#print axioms ClassicalFPP.RationalComodule.hom_ext_of_multiplicity_one
+#print axioms ClassicalFPP.RationalComodule.exists_type_retraction
+#print axioms ClassicalFPP.Representations.IsSubquotient.of_regular_intertwiners
+#print axioms ClassicalFPP.Representations.HasAffineMotion.transport_iso
+#print axioms ClassicalFPP.Representations.IsSubquotient.of_generically_isomorphic
+#print axioms ClassicalFPP.Representations.infinite_iso_of_regular_exchange
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.hasAffineMotion_of_compact_along
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.ordinaryFrom_affine_motion
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.subquotient_twisted_opposite_of_regular_line
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.compactRealFormPairing_of_regular_line
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.compactRealFormPairing_of_real_srv
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.hasPositiveInducingForm_of_parabolic
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.hasPositiveInducingForm_of_imaginary_scalars
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.hasPositiveInducingForm_of_trivial_action

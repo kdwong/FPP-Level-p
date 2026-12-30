@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.TypeAOrthogonalAllCharts
 import ClassicalFPP.RetainedCompactFaithfulPeak
 import ClassicalFPP.RetainedCompactHaarMeasure

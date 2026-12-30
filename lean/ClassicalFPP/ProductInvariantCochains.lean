@@ -10,6 +10,8 @@ noncomputable section
 open ClassicalFPP.RationalComodule WithConv
 open scoped TensorProduct
 
+set_option quotPrecheck false
+set_option maxHeartbeats 660000
 namespace ClassicalFPP.LieCochain
 
 section QuotientCoordinates
@@ -31,13 +33,14 @@ def productQuotientEquiv : ((N × T) ⧸ H.prod L) ≃ₗ[ℂ] (N ⧸ H) × (T �
 
 @[simp] theorem productQuotientEquiv_mkQ (z : N × T) :
     productQuotientEquiv H L ((H.prod L).mkQ z) = (H.mkQ z.1, L.mkQ z.2) := by
-  change (_ : LinearEquiv ℂ _ _) (Submodule.Quotient.mk z) = _
-  simp only [productQuotientEquiv, LinearEquiv.trans_apply, Submodule.quotEquivOfEq_mk,
-    LinearMap.quotKerEquivOfSurjective_apply_mk, LinearMap.prodMap_apply]
+  change productQuotientEquiv H L (Submodule.Quotient.mk z) = _
+  simp only [productQuotientEquiv, LinearEquiv.trans_apply, Submodule.quotEquivOfEq_mk]
+  rfl
 
 end QuotientCoordinates
 
-variable {A B N T V W : Type*}
+universe u
+variable {A B : Type u} {N T V W : Type*}
   [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℝ B]
   [AddCommGroup N] [Module ℂ N] [FiniteDimensional ℂ N]
   [AddCommGroup T] [Module ℂ T] [FiniteDimensional ℂ T]
@@ -57,13 +60,18 @@ local notation "c" => productRationalTensor c₁ c₂
 local notation "R" => fun n ↦ pointRepresentation (cochainComodule d (c) h n)
 local notation "R₁" => fun n ↦ pointRepresentation (cochainComodule d₁ c₁ h₁ n)
 local notation "R₂" => fun n ↦ pointRepresentation (cochainComodule d₂ c₂ h₂ n)
-local notation "Ext[" a "," b "]" =>
-  Representation.tprod (((R₁) a).comp (MonoidHom.fst Points₁ Points₂))
-    (((R₂) b).comp (MonoidHom.snd Points₁ Points₂))
+private abbrev externalCochainRepresentation {G H U Y : Type*} [Group G] [Group H]
+    [AddCommGroup U] [Module ℂ U] [AddCommGroup Y] [Module ℂ Y]
+    (ρ : Representation ℂ G U) (σ : Representation ℂ H Y) :
+    Representation ℂ (G × H) (U ⊗[ℂ] Y) :=
+  Representation.tprod (ρ.comp (MonoidHom.fst G H)) (σ.comp (MonoidHom.snd G H))
 
-variable (hd : ∀ (p : Points) (z : N × T),
-  atPoint p.ofConv d z = (atPoint ((e) p).1.ofConv d₁ z.1,
-    atPoint ((e) p).2.ofConv d₂ z.2))
+local notation "Ext[" a "," b "]" =>
+  externalCochainRepresentation ((R₁) a) ((R₂) b)
+
+variable (hd : ∀ (p : WithConv ((ℂ ⊗[ℝ] (A ⊗[ℝ] B)) →ₐ[ℂ] ℂ)) (z : N × T),
+  atPoint p.ofConv d z = (atPoint (productPointEquiv A B p).1.ofConv d₁ z.1,
+    atPoint (productPointEquiv A B p).2.ofConv d₂ z.2))
 
 /-- Exterior multiplication sends invariant cochains of the two
 compact factors to invariant cochains of the product. -/
@@ -136,7 +144,7 @@ theorem productTensorCochainEquiv_atPoint {n : ℕ}
     E (TensorProduct.map ((R₁) a p₁) ((R₂) b p₂) (productTensorCochainEquiv n f k))
       x (exteriorPower.ιMulti ℂ b y)
   rw [productTensorCochainEquiv_apply_mixed]
-  let en := finCongr (Finset.Nat.mem_antidiagonal.mp k.property).symm
+  let en := finCongr (Finset.mem_antidiagonal.mp k.property).symm
   let blocks (x : Fin a → N) (y : Fin b → T) :=
     Fin.append (fun i ↦ (x i, 0)) (fun j ↦ (0, y j)) ∘ en
   have hblocks : (fun i ↦ atPoint (p⁻¹).ofConv d (blocks x y i)) = blocks (x₀ x) (y₀ y) := by
@@ -209,6 +217,7 @@ def productInvariantCochainEquiv (n : ℕ) :
   exact E.trans (G.trans (LinearEquiv.piCongrRight fun k ↦
     (externalTensorInvariantsEquiv ((R₁) k.val.1) ((R₂) k.val.2)).symm))
 
+include hd in
 /-- The decomposition of invariant cochains is the restriction of
 the decomposition of all cochains. -/
 theorem productInvariantCochainEquiv_val (n : ℕ)

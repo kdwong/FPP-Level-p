@@ -17,7 +17,7 @@ universe a g u
 variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ
 local notation "Z" => Subalgebra.center ℂ
@@ -25,7 +25,7 @@ local notation "Z" => Subalgebra.center ℂ
 /-- The determinant translation between the two relative central projections
 gives the ambient shift by the half-sum of the nilradical roots. -/
 theorem ambientCharacter_of_invariantCentralTranslation
-    (X : GKModule.{u} Q.leviPair) (hX : Nontrivial X.V)
+    (X : Representations.{u} Q.leviPair) (hX : Nontrivial X.V)
     (lam : Module.Dual ℂ Q.C.h) (hlam : Q.HasLeviInfinitesimalCharacter X lam)
     (ψ : Z (U Q.l) →ₐ[ℂ] ℂ) (hψ : HasInfinitesimalCharacter X.action ψ)
     (χ : Q.C.Center →ₐ[ℂ] ℂ)

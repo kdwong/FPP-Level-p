@@ -1,7 +1,8 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.OppositePBWFixedCompactLevi
 import ClassicalFPP.DeterminantTwistInfinitesimalCharacter
 import ClassicalFPP.RationalConnectedIntertwiners
-import ClassicalFPP.SectionFourPairDeterminantCharacter
+import SharedGK.CharacterTwists.CharacterData
 
 noncomputable section
 
@@ -34,8 +35,8 @@ universe a g v
 variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (Z : GKModule.{v} Q.leviPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (Z : Representations.{v} Q.leviPair)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "U" => UniversalEnvelopingAlgebra ℂ
@@ -51,22 +52,64 @@ local notation "j" => fun t : ℝ ↦ compactLieInducedGenerator Q.oppositeParab
 
 local notation "Zₙ" => fun n : ℕ ↦ Q.determinantPowerLevi Z (n + 1)
 local notation "Xₙ" => fun n : ℕ ↦ Q.oppositeInducedPair (Zₙ n)
-local notation "Gₙ" => fun n : ℕ ↦ compactLieInducedGenerator Q.oppositeParabolic
-  (LieHom.comp (GKModule.action (Zₙ n)) Q.oppositeLeviProjection)
 local notation "Δ" => GroupLike.mk Q.determinantCharacter Q.determinantCharacter_groupLike
 
 variable [FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ B)]
   (hB : AlgebraicPointsSeparate B) (hconn : ∀ a : B, a * a = a → a = 0 ∨ a = 1)
 
+/-- The PBW vector in the opposite induced module, with its inducing vector fixed. -/
+abbrev oppositePBWVector (Y : Representations.{v} Q.leviPair) (a : U Q.u) (v : Y.V) :
+    (Q.oppositeInducedPair Y).V :=
+  (inc a • compactLieInducedGenerator Q.oppositeParabolic
+    (Y.action.comp Q.oppositeLeviProjection) v :
+    compactLieInducedModule Q.oppositeParabolic (Y.action.comp Q.oppositeLeviProjection))
+
+omit [P.pairCoordinates.Presentation] in
 include hB hconn in
-set_option maxHeartbeats 700000 in
+set_option maxHeartbeats 480000 in
+/-- An identification of the inducing action determines the isomorphism in PBW
+coordinates. Agreement of differentials implies equivariance for the connected
+compact Levi. -/
+private theorem oppositePBW_compare (Y : Representations.{v} Q.leviPair)
+    (η : Q.l →ₗ⁅ℂ⁆ Module.End ℂ Y.V) (hη : η = Y.action)
+    (c : TauCeti.Comodule ℂ B (U Q.u ⊗[ℂ] Y.V))
+    (E : (U Q.u ⊗[ℂ] Y.V) ≃ₗ[ℂ] compactLieInducedModule Q.oppositeParabolic
+      (η.comp Q.oppositeLeviProjection))
+    (hE : ∀ (a : U Q.u) (v : Y.V), E (a ⊗ₜ[ℂ] v) = inc a •
+      compactLieInducedGenerator Q.oppositeParabolic (η.comp Q.oppositeLeviProjection) v)
+    (hD : ∀ (D : AlgebraicGroupLieAlgebra ℂ B) (z : U Q.u ⊗[ℂ] Y.V),
+      LinearMap.tensorComponent (tangentFunctional B D) (c.coact z) =
+        E.symm (ιℂ (Q.leviPair.inclusion D : 𝔤) • E z)) :
+    let X := Q.oppositeInducedPair Y
+    ∃ e : (U Q.u ⊗[ℂ] Y.V) ≃ₗ[ℂ] X.V,
+      (∀ (a : U Q.u) (v : Y.V), e (a ⊗ₜ[ℂ] v) = Q.oppositePBWVector Y a v) ∧
+      (∀ (x : 𝔤) (z : U Q.u ⊗[ℂ] Y.V), e (E.symm (ιℂ x • E z)) = X.action x (e z)) ∧
+      e.toLinearMap.rTensor B ∘ₗ c.coact = X.coact ∘ₗ e.toLinearMap := by
+  subst η
+  intro X
+  let := c
+  let := X.coaction
+  refine ⟨E, hE, fun x z ↦ E.apply_symm_apply _, ?_⟩
+  apply colinear_of_lieIntertwining_of_connected hB hconn
+  intro D z
+  change E (LinearMap.tensorComponent (tangentFunctional B D) (c.coact z)) =
+    LinearMap.tensorComponent (tangentFunctional B D) (X.coact (E z))
+  have hi : ((Q.leviPair.inclusion D : Q.l) : 𝔤) = Q.ambientPair.inclusion D :=
+    DFunLike.congr_fun Q.levi_inclusion D
+  rw [hD, LinearEquiv.apply_symm_apply, hi]
+  exact LinearMap.congr_fun (X.differential D) (E z)
+
+include hB hconn in
+set_option maxHeartbeats 480000 in
+set_option backward.isDefEq.respectTransparency true in
+set_option backward.isDefEq.respectTransparency.types true in
 /-- At each nonnegative even parameter, the fixed rational action tensored
 with the corresponding determinant power gives the actual compact Levi
 action on opposite induction. The equivalence is the one determined by
 the enveloping coordinates and the inducing generators. -/
 theorem oppositePBW_integralCompactLeviComparison
     (c : TauCeti.Comodule ℂ B (W)) (E : ∀ t : ℝ, (W) ≃ₗ[ℂ] I t)
-    (hE : ∀ t a v, E t (a ⊗ₜ[ℂ] v) = inc a • j t v)
+    (hE : ∀ (t : ℝ) (a : U Q.u) (v : Z.V), E t (a ⊗ₜ[ℂ] v) = inc a • j t v)
     (hD : ∀ (t : ℝ) (D : AlgebraicGroupLieAlgebra ℂ B) (z : W),
       let x := Q.leviPair.inclusion D
       (E t).symm (ιℂ (x : 𝔤) • E t z) =
@@ -77,8 +120,8 @@ theorem oppositePBW_integralCompactLeviComparison
     let cₙ := twist (V := (W)) ((Δ) ^ n)
     let t : ℝ := 2 * n
     ∃ e : (W) ≃ₗ[ℂ] (Xₙ n).V,
-      (∀ a v, e (a ⊗ₜ[ℂ] v) = inc a • Gₙ n v) ∧
-      (∀ x z, e ((E t).symm (ιℂ x • E t z)) = (Xₙ n).action x (e z)) ∧
+      (∀ (a : U Q.u) (v : Z.V), e (a ⊗ₜ[ℂ] v) = Q.oppositePBWVector (Zₙ n) a v) ∧
+      (∀ (x : 𝔤) (z : W), e ((E t).symm (ιℂ x • E t z)) = (Xₙ n).action x (e z)) ∧
       e.toLinearMap.rTensor B ∘ₗ cₙ.coact = (Xₙ n).coact ∘ₗ e.toLinearMap := by
   let t : ℝ := 2 * n
   have hσ : σₜ t = (Zₙ n).action := by
@@ -89,55 +132,22 @@ theorem oppositePBW_integralCompactLeviComparison
         Nat.cast_one]
       ring
     rw [ht]
-  have hcast (η : Q.l →ₗ⁅ℂ⁆ Module.End ℂ Z.V) (hη : η = (Zₙ n).action) :
-      let dη := η.comp Q.oppositeLeviProjection
-      let Vη := compactLieInducedModule Q.oppositeParabolic dη
-      ∃ e : Vη ≃ₗ[ℂ] (Xₙ n).V,
-        (∀ a v, e (inc a • compactLieInducedGenerator Q.oppositeParabolic dη v) =
-          inc a • Gₙ n v) ∧
-        ∀ x z, e (ιℂ x • z) = (Xₙ n).action x (e z) := by
-    subst η
-    exact ⟨LinearEquiv.refl ℂ _, fun _ _ ↦ rfl, fun _ _ ↦ rfl⟩
-  obtain ⟨e₀, he₀, heAction⟩ := hcast (σₜ t) hσ
-  let e := (E t).trans e₀
-  refine ⟨e, ?_, ?_, ?_⟩
-  · intro a v
-    change e₀ (E t (a ⊗ₜ[ℂ] v)) = _
-    rw [hE, he₀]
-  · intro x z
-    change e₀ (E t ((E t).symm (ιℂ x • E t z))) = (Xₙ n).action x (e₀ (E t z))
-    simpa only [LinearEquiv.apply_symm_apply] using heAction x (E t z)
-  let _ := c
-  have htwist (D : AlgebraicGroupLieAlgebra ℂ B) (z : W) :
-      LinearMap.tensorComponent (tangentFunctional B D) ((twist (V := (W)) ((Δ) ^ n)).coact z) =
-        LinearMap.tensorComponent (tangentFunctional B D) (c.coact z) +
-          tangentFunctional B D (((Δ) ^ n : GroupLike ℂ B) : B) • z :=
-    differential_twist ((Δ) ^ n) D z
-  let cₙ := twist (V := (W)) ((Δ) ^ n)
-  have htangent (D : AlgebraicGroupLieAlgebra ℂ B) :
+  let := c
+  refine Q.oppositePBW_compare hB hconn (Zₙ n) (σₜ t) hσ
+    (twist (V := (W)) ((Δ) ^ n)) (E t) (hE t) ?_
+  intro D z
+  change (W) at z
+  have htangent :
       tangentFunctional B D (((Δ) ^ n : GroupLike ℂ B) : B) =
         (t : ℂ) * χ (Q.leviPair.inclusion D) := by
     change tangentFunctional B D (Q.determinantCharacter ^ n) = _
-    rw [ClassicalFPP.SectionFour.tangentFunctional_groupLike_pow (Δ), ← Q.determinantTrace_tangent]
+    rw [tangentFunctional_groupLike_pow (Δ), ← Q.determinantTrace_tangent]
     change (n : ℂ) * Q.determinantTrace (Q.leviPair.inclusion D) =
       (t : ℂ) * ((1 / 2 : ℂ) * Q.determinantTrace (Q.leviPair.inclusion D))
     simp only [t, Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_natCast]
     ring
-  have hd (D : AlgebraicGroupLieAlgebra ℂ B) (z : W) :
-      LinearMap.tensorComponent (tangentFunctional B D) (cₙ.coact z) =
-      (E t).symm (ιℂ (Q.leviPair.inclusion D : 𝔤) • E t z) := by
-    rw [htwist, htangent, hD t D z]
-  let _ := cₙ
-  let _ := (Xₙ n).coaction
-  apply colinear_of_lieIntertwining_of_connected hB hconn
-  intro D z
-  have hinc : ((Q.leviPair.inclusion D : Q.l) : 𝔤) = Q.ambientPair.inclusion D :=
-    DFunLike.congr_fun Q.levi_inclusion D
-  change e (LinearMap.tensorComponent (tangentFunctional B D) (cₙ.coact z)) =
-    LinearMap.tensorComponent (tangentFunctional B D) ((Xₙ n).coact (e z))
-  rw [hd]
-  change e₀ (E t ((E t).symm (ιℂ (Q.leviPair.inclusion D : 𝔤) • E t z))) = _
-  rw [LinearEquiv.apply_symm_apply, heAction, hinc]
-  exact LinearMap.congr_fun ((Xₙ n).differential D) (e z)
+  have hd := differential_twist (V := (W)) ((Δ) ^ n) D z
+  rw [htangent, coactComponent_apply] at hd
+  exact hd.trans (hD t D z).symm
 
 end ClassicalFPP.ProperThetaStableParabolic

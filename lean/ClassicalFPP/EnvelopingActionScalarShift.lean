@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.Functoriality
 import Mathlib.Data.Complex.Basic
 

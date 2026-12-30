@@ -28,9 +28,9 @@ private local instance (n : ℕ) :
 
 private theorem evaluated_transport_eq
     {A g V : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup V] [Module ℂ V] {P : PairCoordinates A g}
-    {X Y : GKModule.{0} P} (h : X = Y) (ε : Y.V →ₗ[ℂ] V) :
-    (⟨X, transportAmbientEvaluation h ε⟩ : Σ W : GKModule.{0} P, W.V →ₗ[ℂ] V) = ⟨Y, ε⟩ := by
+    [AddCommGroup V] [Module ℂ V] {P : GKCoordinates A g} [P.Presentation]
+    {X Y : Representations.{0} P} (h : X = Y) (ε : Y.V →ₗ[ℂ] V) :
+    (⟨X, transportAmbientEvaluation h ε⟩ : Σ W : Representations.{0} P, W.V →ₗ[ℂ] V) = ⟨Y, ε⟩ := by
   subst X
   rfl
 
@@ -62,10 +62,10 @@ local notation:max "ξ₀" ν:arg => (ν).pullbackAlong (lemma47SplitWallParabol
   (lemma47SplitWallParabolicInclusion_adjoint d c f hf hB)
 
 private theorem splitWall_evaluated_restriction (χ : PairCharacter (lemma47SplitParabolicPair d))
-    (hχ : (χ.value : B d) = 1) (Z : GKModule.{0} (lemma47SplitLeviPair d))
-    (A₀ : Σ X : GKModule.{0} (P).pairCoordinates, X.V →ₗ[ℂ] Z.V)
+    (hχ : (χ.value : B d) = 1) (Z : Representations.{0} (lemma47SplitLeviPair d))
+    (A₀ : Σ X : Representations.{0} (P).pairCoordinates, X.V →ₗ[ℂ] Z.V)
     (hA : A₀ = evaluatedNormalizedInduction F (P).preservesBracket χ Z)
-    (D : Σ U : GKModule.{0} (lemma47SplitLeviPair c), U.V →ₗ[ℂ] Z.V)
+    (D : Σ U : Representations.{0} (lemma47SplitLeviPair c), U.V →ₗ[ℂ] Z.V)
     (hD : D = evaluatedNormalizedInduction M hL (ξ₀ χ) Z)
     (R : Representation.IntertwiningMap
       ((pointRepresentation A₀.1.coaction).comp (BialgHom.mapDomain (lemma47SplitCompactComplexRestriction c)))
@@ -84,12 +84,12 @@ private theorem splitWall_evaluated_restriction (χ : PairCharacter (lemma47Spli
     (X := ((F).parameterFunctor χ (P).preservesBracket).obj Z) rfl R hR
 
 private theorem splitWall_on_modules (χ : PairCharacter (lemma47SplitParabolicPair d))
-    (hχ : (χ.value : B d) = 1) (Z : GKModule.{0} (lemma47SplitLeviPair d))
-    (X : GKModule.{0} (P).pairCoordinates) (ε : X.V →ₗ[ℂ] Z.V)
-    (hA : (⟨X, ε⟩ : Σ W : GKModule.{0} (P).pairCoordinates, W.V →ₗ[ℂ] Z.V) =
+    (hχ : (χ.value : B d) = 1) (Z : Representations.{0} (lemma47SplitLeviPair d))
+    (X : Representations.{0} (P).pairCoordinates) (ε : X.V →ₗ[ℂ] Z.V)
+    (hA : (⟨X, ε⟩ : Σ W : Representations.{0} (P).pairCoordinates, W.V →ₗ[ℂ] Z.V) =
       evaluatedNormalizedInduction F (P).preservesBracket χ Z)
-    (U : GKModule.{0} (lemma47SplitLeviPair c)) (η : U.V →ₗ[ℂ] Z.V)
-    (hD : (⟨U, η⟩ : Σ W : GKModule.{0} (lemma47SplitLeviPair c), W.V →ₗ[ℂ] Z.V) =
+    (U : Representations.{0} (lemma47SplitLeviPair c)) (η : U.V →ₗ[ℂ] Z.V)
+    (hD : (⟨U, η⟩ : Σ W : Representations.{0} (lemma47SplitLeviPair c), W.V →ₗ[ℂ] Z.V) =
       evaluatedNormalizedInduction M hL (ξ₀ χ) Z)
     (R : Representation.IntertwiningMap
       ((pointRepresentation X.coaction).comp (BialgHom.mapDomain (lemma47SplitCompactComplexRestriction c)))
@@ -138,7 +138,7 @@ variable (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxe
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : GKModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
 
 local notation "slen" => (complementaryWallTimes x E).card
 
@@ -173,12 +173,12 @@ local notation:max "nativeEval" t:arg v:arg =>
 
 private theorem intermediate_pair_eq (t : J → ℂ) (v : ℂ) :
     (⟨T t v, prescribedIntermediateLocalEvaluation e d hd he S s href Z bside t v⟩ :
-      Σ U : GKModule.{0} (L c), U.V →ₗ[ℂ] (D).inducing.V) =
+      Σ U : Representations.{0} (L c), U.V →ₗ[ℂ] (D).inducing.V) =
       evaluatedNormalizedInduction N hL (ξ t v) (D).inducing := rfl
 
 private theorem intermediate_full_eq (t : J → ℂ) (v : ℂ) :
     (⟨Std t v, prescribedIntermediateAmbientEvaluation e d hd he S s href Z bside t v⟩ :
-      Σ X : GKModule.{0} (P).pairCoordinates, X.V →ₗ[ℂ] (D).inducing.V) =
+      Σ X : Representations.{0} (P).pairCoordinates, X.V →ₗ[ℂ] (D).inducing.V) =
       evaluatedNormalizedInduction (lemma47SplitNormalizedData a) (P).preservesBracket (χ t v) (D).inducing :=
   evaluated_transport_eq (ambientEq t v) (nativeEval t v)
 

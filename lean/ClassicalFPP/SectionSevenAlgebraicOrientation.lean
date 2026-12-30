@@ -61,10 +61,10 @@ theorem algebraic (T : Orientation χ ρ) (R : Reflection χ r)
 end Orientation
 
 variable {A : Type} [CommRing A] [HopfAlgebra ℝ A]
-    {P : PairCoordinates (ℂ ⊗[ℝ] A) g}
+    {P : GKCoordinates (ℂ ⊗[ℝ] A) g} [P.Presentation]
     (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
     (hk : SeparatingPointFamily fun k ↦ (κ k).ofConv)
-    (X : GKModule.{0} P)
+    (X : Representations.{0} P)
 
 include hk in
 /-- Algebraic form of the index-two assertion of Lemma 7.5.

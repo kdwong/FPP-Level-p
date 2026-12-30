@@ -28,8 +28,8 @@ local notation "oneRay" => (⟨1, Set.mem_Ici.mpr (zero_le_one (α := ℝ))⟩ :
 variable {A B g₀ l K : Type} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [LieRing l] [LieAlgebra ℂ l] [Group K]
-  {P : CartanPair A g₀} {M : PairCoordinates B l}
-  (N : NormalizedData P.pairCoordinates M) (Z : GKModule.{0} M)
+  {P : CartanPair A g₀} [P.pairCoordinates.Presentation] {M : GKCoordinates B l} [M.Presentation]
+  (N : NormalizedData P.pairCoordinates M) (Z : Representations.{0} M)
   (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
@@ -79,11 +79,11 @@ theorem ordinary_character_of_coefficient
       ((hv 1).trans (congrArg (E) h₁))
   intro z v
   let a : C.Center := z - algebraMap ℂ _ (C.centralCharacter lam z)
-  let j := GKModule.envelopingCentralMap (P := P.pairCoordinates) P.preservesBracket a
+  let j := Representations.envelopingCentralMap (P := P.pairCoordinates) P.preservesBracket a
     (connected_center_fixed κ hsep hc P a) (X)
   have ha : C.centralCharacter lam a = 0 := by
     rw [show a = _ - _ from rfl, map_sub, AlgHom.commutes, Algebra.algebraMap_self_apply, sub_self]
-  have hj (w) : f ((E) (GKModule.linearMap j w)) = 0 := by
+  have hj (w) : f ((E) (Representations.linearMap j w)) = 0 := by
     exact (he a w).trans (by rw [ha, zero_mul])
   have h := LinearMap.congr_fun
     (endomorphism_zero_of_scalar_evaluation N Z χ hZ hproj hspan f hf j hj) v

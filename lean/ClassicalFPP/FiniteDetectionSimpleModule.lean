@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.SimpleModule.Basic
 import Mathlib.Data.Nat.Find

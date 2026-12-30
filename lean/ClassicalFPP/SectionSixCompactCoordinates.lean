@@ -1,5 +1,7 @@
-import ClassicalFPP.SectionSixSignatureCoordinates
-import ClassicalFPP.SectionSixMatrixWeights
+import ClassicalFPP.CartanEigenspaces
+import ClassicalFPP.SectionSixSignatureMatrices
+import ClassicalFPP.CompactBottomCartan
+import ClassicalFPP.PairedMatrixRoots
 
 /-! The original compact algebra in paired orthogonal matrix coordinates. -/
 
@@ -12,75 +14,6 @@ set_option backward.isDefEq.respectTransparency.types false
 namespace ClassicalFPP.SectionSix
 
 attribute [local instance 100] LieRing.ofAssociativeRing
-
-theorem cartan_compact_iff_complexTheta_fixed
-    {A₀ g₀ : Type*} [CommRing A₀] [HopfAlgebra ℝ A₀]
-    [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
-    (P : CartanPair A₀ g₀) (X : ℂ ⊗[ℝ] g₀) :
-    X ∈ P.k ↔ complexificationLieEquiv P.theta X = X := by
-  have hfix : (fixedLieSubalgebra P.theta).toSubmodule =
-      Module.End.eigenspace P.theta.toLinearMap 1 := by
-    ext x
-    rw [Module.End.mem_eigenspace_iff, one_smul]
-    exact mem_fixedLieSubalgebra P.theta x
-  change X ∈ (fixedLieSubalgebra P.theta).toSubmodule.baseChange ℂ ↔ _
-  rw [hfix, ← Module.End.eigenspace_baseChange_of_flat, Module.End.mem_eigenspace_iff]
-  simp only [map_one, one_smul]
-  rfl
-
-variable {J : Type*} [Fintype J] [DecidableEq J]
-
-theorem matrixTheta_eq_self_iff (c : J → Bool) (M : Matrix J J ℂ) :
-    matrixTheta c M = M ↔ ∀ i j, c i ≠ c j → M i j = 0 := by
-  constructor
-  · intro h i j hij
-    have hc : rowSign (c i) * rowSign (c j) = -1 := by
-      cases hi : c i <;> cases hj : c j <;> simp_all [rowSign]
-    have he : -M i j = M i j := by
-      simpa only [matrixTheta, hc, neg_one_mul] using congrArg (fun N ↦ N i j) h
-    have hz : (2 : ℂ) * M i j = 0 := by
-      have := neg_eq_iff_add_eq_zero.mp he
-      simpa only [two_mul] using this
-    exact (mul_eq_zero.mp hz).resolve_left (by norm_num)
-  · intro h
-    ext i j
-    change (rowSign (c i) * rowSign (c j)) * M i j = M i j
-    by_cases hij : c i = c j
-    · rw [hij]
-      cases c j <;> simp [rowSign]
-    · rw [h i j hij, mul_zero]
-
-theorem orthogonalPairingRootVector_entry (opp : J → J) (ho : Function.Involutive opp)
-    (i j : J) (hij : i ≠ opp j) :
-    (orthogonalPairingRootVector opp ho i j).val i j = 1 := by
-  change (Matrix.single i j (1 : ℂ) : Matrix J J ℂ) i j -
-    (Matrix.single (opp j) (opp i) 1 : Matrix J J ℂ) i j = 1
-  simp [Matrix.single_apply, Ne.symm hij]
-
-theorem orthogonalPairingRootVector_ne_zero (opp : J → J) (ho : Function.Involutive opp)
-    (i j : J) (hij : i ≠ opp j) :
-    orthogonalPairingRootVector opp ho i j ≠ 0 := by
-  intro hz
-  have he := congrArg (fun X : skewAdjointMatricesLieSubalgebra
-    (orthogonalPairingMatrix opp) ↦ X.val i j) hz
-  rw [orthogonalPairingRootVector_entry opp ho i j hij] at he
-  exact one_ne_zero he
-
-theorem orthogonalPairingRootVector_theta (opp : J → J) (ho : Function.Involutive opp)
-    (c : J → Bool) (hc : ∀ i, c (opp i) = c i) (i j : J) (hij : c i = c j) :
-    matrixTheta c (orthogonalPairingRootVector opp ho i j).val =
-      (orthogonalPairingRootVector opp ho i j).val := by
-  rw [matrixTheta_eq_self_iff]
-  intro k l hkl
-  change (Matrix.single i j (1 : ℂ) : Matrix J J ℂ) k l -
-    (Matrix.single (opp j) (opp i) 1 : Matrix J J ℂ) k l = 0
-  have h₁ : ¬ (i = k ∧ j = l) := by
-    rintro ⟨rfl, rfl⟩
-    exact hkl hij
-  have h₂ : ¬ (opp j = k ∧ opp i = l) := by
-    rintro ⟨rfl, rfl⟩
-    exact hkl (by rw [hc, hc, hij])
-  simp [Matrix.single_apply, h₁, h₂]
 
 universe u
 variable (E I F K : Type u) [Fintype E] [DecidableEq E] [Fintype I] [DecidableEq I]

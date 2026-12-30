@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourTrivialEvaluatedNormalizedInduction
 import ClassicalFPP.SectionFourTrivialPrescribedIntermediateRefinement
 import ClassicalFPP.SectionFourTrivialPrescribedStageModules
@@ -16,9 +17,13 @@ open scoped TensorProduct
 set_option autoImplicit false
 set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.types true
+set_option maxHeartbeats 170000
+set_option diagnostics true
 
 namespace ClassicalFPP.SectionFour
+
+open private prescribedComplementaryNativeStage from ClassicalFPP.SectionFourTrivialPrescribedStageModules
 
 variable {n m R j b : ℕ}
 local notation "I" => @lemma47SplitBlockAxes R j b
@@ -54,7 +59,7 @@ variable (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxe
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : GKModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
 
 local notation "slen" => (complementaryWallTimes x E).card
 
@@ -78,13 +83,13 @@ local notation:max "ξ" t:arg v:arg => (χ t v).pullbackAlong inc
 local notation:max "Std" t:arg v:arg => prescribedComplementaryStandardModule e d hd he S s href Z t v idx
 
 private def prescribedIntermediateEvaluatedStandard (t : J → ℂ) (v : ℂ) :
-    Σ M : GKModule.{0} (L c), M.V →ₗ[ℂ] (D).inducing.V :=
+    Σ M : Representations.{0} (L c), M.V →ₗ[ℂ] (D).inducing.V :=
   evaluatedNormalizedInduction («P» := L c) («L» := L a)
     (N) hL (ξ t v) (D).inducing
 
 /-- The restriction of either prescribed standard module to its
 parabolic in the moving Levi, with its relative normalization. -/
-abbrev prescribedIntermediateLocalStandard (t : J → ℂ) (v : ℂ) : GKModule.{0} (L c) :=
+abbrev prescribedIntermediateLocalStandard (t : J → ℂ) (v : ℂ) : Representations.{0} (L c) :=
   (prescribedIntermediateEvaluatedStandard e d hd he S s href Z bside t v).1
 
 local notation:max "T" t:arg v:arg => prescribedIntermediateLocalStandard e d hd he S s href Z bside t v
@@ -102,10 +107,28 @@ private theorem intermediateAmbientParameter_eq (t : J → ℂ) (v : ℂ) :
       (plateauTrivialLineParameters S t v)).symm
   · rfl
 
+private theorem prescribedStandard_explicit (t : J → ℂ) (v : ℂ)
+    (i : Option (Fin (slen + 1))) :
+    prescribedComplementaryStandardModule e d hd he S s href Z t v i =
+      ((lemma47SplitNormalizedData (prescribedComplementaryFlags e d S s i)).parameterFunctor
+        (lemma47SplitDeterminantParameters (prescribedComplementaryFlags e d S s i)
+          (prescribedFineDeterminantGrades e d S s i) (plateauTrivialLineParameters S t v))
+        (P).preservesBracket).obj (prescribedFineCoefficient e d hd he S s href Z i).inducing := by
+  dsimp only [prescribedComplementaryStandardModule, prescribedComplementaryNativeStage]
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+
+set_option maxHeartbeats 90000 in
 theorem prescribedIntermediateAmbientStandard_eq (t : J → ℂ) (v : ℂ) :
-    Std t v = ((lemma47SplitNormalizedData a).parameterFunctor (χ t v) (P).preservesBracket).obj (D).inducing :=
-  congrArg (fun character ↦
-    ((lemma47SplitNormalizedData a).parameterFunctor character (P).preservesBracket).obj (D).inducing)
-    (intermediateAmbientParameter_eq e d S s bside t v)
+    Std t v = ((lemma47SplitNormalizedData a).parameterFunctor (χ t v) (P).preservesBracket).obj (D).inducing := by
+  let M := lemma47SplitNormalizedData a
+  let Zₐ := (D).inducing
+  let F := fun (character : PairCharacter M.parabolicData.parabolicPair) ↦
+    (M.parameterFunctor character (P).preservesBracket).obj Zₐ
+  have heq := intermediateAmbientParameter_eq e d S s bside t v
+  let h₀ := prescribedStandard_explicit e d hd he S s href Z t v idx
+  let hF := congrArg F heq
+  exact h₀.trans hF
 
 end ClassicalFPP.SectionFour

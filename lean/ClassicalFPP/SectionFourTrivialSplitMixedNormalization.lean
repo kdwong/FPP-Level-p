@@ -1,3 +1,5 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.Symplectic.FibrePointEquiv
 import ClassicalFPP.SectionFourTrivialOriginalMixedNormalization
 
 noncomputable section
@@ -34,11 +36,18 @@ local notation "L" => lemma47SplitLeviPair (n := n) d
 local notation "N" => lemma47SplitNormalizedData (n := n) d
 local notation:max "χ" t:arg => (lemma47SplitDeterminantParameters (n := n) d l t)
 
-variable (Z : GKModule.{0} (lemma47SplitLeviPair (n := n) d)) (b : Z.V →ₗ⋆[ℂ] Z.V →ₗ[ℂ] ℂ)
+variable (Z : Representations.{0} (lemma47SplitLeviPair (n := n) d)) (b : Z.V →ₗ⋆[ℂ] Z.V →ₗ[ℂ] ℂ)
 
 local notation:max "S" t:arg => splitMixedStandard d l Z t
 local notation:max "ev" t:arg => splitMixedEvaluation d l Z t
 local notation:max "rT" Y:arg => lemma47SplitRealParabolicTangent d Y
+
+open private splitMixedFibre from ClassicalFPP.SectionFourTrivialSplitMixedFibre
+set_option allowUnsafeReducibility true in
+attribute [local reducible] splitMixedFibre evaluatedNormalizedInduction
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
 
 set_option cleanup.letToHave false in
 set_option maxHeartbeats 650000 in
@@ -55,10 +64,10 @@ theorem exists_splitStandard_algebraicMixedNormalization
   let X := S (-t)
   let Y := S t
   let hκ := compactOriginalRealPoints_separating_family n
-  obtain ⟨e, heb, he⟩ := lemma47Split_exists_compactEquiv_of_parameters d l Z t (-t)
-  let f := restrictionHomEquiv κ hκ Y.coaction X.coaction e
-  let E : Representation.Equiv (ρ Y.coaction) (ρ X.coaction) :=
-    Representation.Equiv.mk (LinearEquiv.ofBijective f.toLinearMap heb) f.isIntertwining'
+  refine ((N).exists_parameterPointEquiv_of_fixed_fibre (P).preservesBracket (χ t) Z (χ (-t))
+    κ rfl rfl
+    (fun _ _ _ c ↦ lemma47SplitParameterEvaluation_bijective d (χ t) Z c)
+    (fun _ _ _ c ↦ lemma47SplitParameterEvaluation_bijective d (χ (-t)) Z c)).elim fun E he ↦ ?_
   have hsep : ∀ x : X.V, (∀ k : K, ev (-t) (ρ X.coaction k x) = 0) → x = 0 :=
     (N).parameterEvaluation_separating_compact_translates (P).preservesBracket Z
       (lemma47_original_parabolic_compact_tangent_span n d) κ hκ (χ (-t))

@@ -60,8 +60,8 @@ character on the entire prescribed fine representation. The subset is
 chosen before the compact point. No second fine representation is chosen. -/
 theorem centralFine_residual_signs
     {t : Type} [LieRing t] [LieAlgebra ℂ t]
-    (P : PairCoordinates (ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs mu) t)
-    (gamma : GKModule.{0} P) (weight : Module.Dual ℂ t)
+    (P : GKCoordinates (ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs mu) t) [P.Presentation]
+    (gamma : Representations.{0} P) (weight : Module.Dual ℂ t)
     (hgamma : OrdinaryInduction.IsFineAt gamma weight)
     (theta : LeviCompactType A)
     (tau : CompactType (compactLeviCoordinateAlgebra m (c₁)))

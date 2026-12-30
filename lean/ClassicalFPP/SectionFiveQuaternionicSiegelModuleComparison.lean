@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.QuaternionicLevis
+import SharedGK.Modules.Subpairs
 import ClassicalFPP.SectionFiveQuaternionicSiegelPairComparison
 import ClassicalFPP.PairCoordinateAdjointTransport
 import ClassicalFPP.SectionFiveQuaternionicOriginalRealAdjoint
@@ -9,7 +11,7 @@ noncomputable section
 
 set_option autoImplicit false
 set_option quotPrecheck false
-set_option maxHeartbeats 200000
+set_option maxHeartbeats 850000
 set_option maxRecDepth 4096
 set_option backward.isDefEq.respectTransparency true
 set_option backward.isDefEq.respectTransparency.types true
@@ -50,50 +52,19 @@ private local instance : LieAlgebra ℂ (quaternionicSiegelComplexLie p q) := in
 theorem compactUnitaryMatrixPair_adjoint_differential
     (D : AlgebraicGroupLieAlgebra ℂ S) (x : UnitaryMatrixLie p q) :
     LinearMap.tensorComponent (tangentFunctional S D) ((M).adjoint.coact x) =
-      ⁅(M).inclusion D, x⁆ := by
-  let c := compactUnitaryDefiningRepresentation p q
-  let d := homComodule c c (compactUnitaryFactor_pointsSeparate p q)
-  let e := (Matrix.toLinAlgEquiv' : UnitaryMatrixLie p q ≃ₐ[ℂ] Module.End ℂ V)
-  letI := c
-  letI := d
-  letI := (M).adjoint
-  have he := differential_natural D (transportHom d e.toLinearEquiv) x
-  have hi : e ((M).inclusion D) = (coactComponent (tangentFunctional S D) : Module.End ℂ V) :=
-    Matrix.toLinAlgEquiv'_toMatrixAlgEquiv' _
-  have hb : e ⁅(M).inclusion D, x⁆ =
-      ⁅(coactComponent (tangentFunctional S D) : Module.End ℂ V), e x⁆ :=
-    (e.toLieEquiv.map_lie _ _).trans (congrArg (fun y : Module.End ℂ V ↦ ⁅y, e x⁆) hi)
-  apply e.injective
-  have hd : coactComponent (tangentFunctional S D) (e x) =
-      ⁅(coactComponent (tangentFunctional S D) : Module.End ℂ V), e x⁆ := by
-    apply LinearMap.ext
-    intro v
-    exact rationalEndomorphism_differential c (compactUnitaryFactor_pointsSeparate p q) D (e x) v
-  exact he.symm.trans (hd.trans hb.symm)
+      ⁅(M).inclusion D, x⁆ :=
+  (compactUnitaryMatrixPresentation p q).adjoint_differential D x
 
 theorem quaternionicSiegelPair_adjoint_differential
     (D : AlgebraicGroupLieAlgebra ℂ S) (x : quaternionicSiegelComplexLie p q) :
     LinearMap.tensorComponent (tangentFunctional S D) ((U).adjoint.coact x) =
-      ⁅(U).inclusion D, x⁆ := by
-  let e := quaternionicSiegelMatrixCoordinates p q
-  letI := (M).adjoint
-  letI := (U).adjoint
-  have he := differential_natural D (transportHom (M).adjoint e.toLinearEquiv) x
-  have hi : e ((U).inclusion D) = (M).inclusion D := e.apply_symm_apply _
-  apply e.injective
-  exact he.symm.trans ((compactUnitaryMatrixPair_adjoint_differential p q D (e x)).trans
-    ((congrArg (fun y ↦ ⁅y, e x⁆) hi).symm.trans (e.map_lie _ _).symm))
+      ⁅(U).inclusion D, x⁆ :=
+  (inferInstance : (U).Presentation).adjoint_differential D x
 
 theorem quaternionicSiegelUnitaryTangent_finite :
-    FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ S) := by
-  let f := (φ).toBialgHom.comp (quaternionicSiegelCompactLeviRestriction p q).hom
-  have hf : Function.Surjective f := (φ).surjective.comp
-    (quaternionicLieCentralizerRestriction_surjective p q (quaternionicSiegelGrading p q).val)
-  have hi := coordinateTangentMap_injective_of_surjective f hf
-  exact Module.Finite.of_injective
-    ((originalQuaternionicSymplecticCartanPair p q).inclusion.toLinearMap.comp
-      (coordinateTangentMap f).toLinearMap)
-    ((originalQuaternionicSymplecticCartanPair p q).injective_inclusion.comp hi)
+    FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ S) :=
+  Module.Finite.of_injective (M).inclusion.toLinearMap
+    (compactUnitaryMatrixPair_tangent_injective p q)
 
 variable (α : Weight p) (β : Weight q) (hα : Antitone α) (hβ : Antitone β)
   (i₀ : Fin p ⊕ Fin q)
@@ -113,15 +84,15 @@ theorem quaternionicSiegelPairComparison_adjoint (k : S →ₐ[ℂ] ℂ)
     (quaternionicSiegelPairComparison_inclusion p q α β hα hβ i₀) k x
 
 /-- The actual selected Levi representation, regarded as a standard unitary-pair representation. -/
-@[instance_reducible] def quaternionicSiegelUnitaryModule (Z : GKModule.{0} (Q).leviPair) :
-    GKModule.{0} U :=
+@[instance_reducible] def quaternionicSiegelUnitaryModule (Z : Representations.{0} (Q).leviPair) :
+    Representations.{0} U :=
   pairCoordinateTransport (Q).leviPair (U) (φ).toBialgHom (J).toLieHom
     (quaternionicSiegelPairComparison_inclusion p q α β hα hβ i₀)
     (quaternionicSiegelPairComparison_adjoint p q α β hα hβ i₀)
     (compactUnitaryFactor_pointsSeparate p q) Z
 
 theorem quaternionicSiegelUnitaryModule_irreducible
-    (Z : GKModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible) :
+    (Z : Representations.{0} (Q).leviPair) (hZ : Z.IsIrreducible) :
     (quaternionicSiegelUnitaryModule p q α β hα hβ i₀ Z).IsIrreducible :=
   pairCoordinateTransport_irreducible (Q).leviPair (U) (φ).toBialgHom (J).toLieHom
     (quaternionicSiegelPairComparison_inclusion p q α β hα hβ i₀)

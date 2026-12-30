@@ -22,7 +22,7 @@ import ClassicalFPP.LowestWeightVermaKernel
 import ClassicalFPP.FirstLevel
 import ClassicalFPP.Image
 import ClassicalFPP.WeaklyGoodRange
-import ClassicalFPP.MainStatement
+import AlgebraicFPP.Main
 import ClassicalFPP.ExternalHermitianCriterion
 import ClassicalFPP.ExternalUnitarySignatures
 import ClassicalFPP.SectionThree
@@ -113,7 +113,6 @@ import ClassicalFPP.PairHeckeDualTranspose
 import ClassicalFPP.RestrictedDualFiniteSupport
 import ClassicalFPP.CompactFiniteMultiplicityCuts
 import ClassicalFPP.CompactFiniteMultiplicityCuts
-import SharedGK.Subquotients.FiniteSources
 import ClassicalFPP.ParabolicHermitianNondegenerate
 import ClassicalFPP.ParabolicCompactGrading
 import ClassicalFPP.ParabolicRationalCoefficients
@@ -768,7 +767,9 @@ import ClassicalFPP.CorestrictionTensor
 import ClassicalFPP.InflatedCartanPair
 import ClassicalFPP.InflatedCompactWeightData
 import ClassicalFPP.InflatedFirstLevel
-import ClassicalFPP.InflatedHarishChandra
+import AlgebraicFPP.HCInflation
+import ClassicalFPP.BottomLayerParabolicExt
+import ClassicalFPP.ExternalBottomLayerGoodRange
 import ClassicalFPP.CompactTypeExistence
 import ClassicalFPP.RationalIsotypicExhaustion
 import ClassicalFPP.AdmissibleSchur
@@ -1037,3 +1038,18 @@ import ClassicalFPP.OppositePBWCompactHermitian
 import ClassicalFPP.OppositePBWCompactInertia
 import ClassicalFPP.OppositePBWIntegralParameters
 import ClassicalFPP.OppositePBWIntegralHermitian
+import AlgebraicFPP.ChainTransfer
+import AlgebraicFPP.FiniteProductDescent
+import AlgebraicFPP.Lemma310
+import AlgebraicFPP.Lemma311
+import AlgebraicFPP.Lemma34
+import AlgebraicFPP.Lemma35
+import AlgebraicFPP.Lemma36
+import AlgebraicFPP.Lemma37
+import AlgebraicFPP.Lemma39
+import AlgebraicFPP.QuaternionicSelectedTransfer
+import AlgebraicFPP.RealSelectedTransfer
+import AlgebraicFPP.StarLemma81Series
+import AlgebraicFPP.StarLemma81Subquotient
+import AlgebraicFPP.Theorem312
+import AlgebraicFPP.ClassicalCasesCorollary102

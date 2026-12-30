@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.CoinducedSections
 import ClassicalFPP.RetainedSmoothLocallyFiniteDifferential
 
@@ -12,7 +13,7 @@ open scoped ContDiff Manifold
 
 namespace ClassicalFPP.CompactSections
 
-attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 variable {M K V Y E H : Type*} [Group M] [Group K]
   [AddCommGroup V] [Module ℂ V] [AddCommGroup Y] [Module ℂ Y]

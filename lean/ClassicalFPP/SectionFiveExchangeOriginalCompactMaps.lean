@@ -41,7 +41,7 @@ def exchangeOriginalCompactAction
 exchange action after differentiation through the constructed tangent. -/
 theorem exchangeOriginalCompactMap_intertwines
     {U : Type*} [AddCommGroup U] [Module ℂ U] [TauCeti.Comodule ℂ B U]
-    (S : GKModule (P).pairCoordinates)
+    (S : Representations (P).pairCoordinates)
     (j : letI := S.coaction; TauCeti.Comodule.Hom ℂ B U S.V)
     (e : Fin 2 ≃ Fin 2) (X : exchangeLie) (u : U) :
     S.action (exchangeOriginalLieHom e X.val) (j u) =
@@ -66,7 +66,7 @@ constituent gives the required compact intertwiner. This follows from
 the original compact differential, rather than an additional hypothesis
 on the action of the induced representation. -/
 theorem exchangeOriginalCompactMap_comp_intertwines
-    (S : GKModule (P).pairCoordinates)
+    (S : Representations (P).pairCoordinates)
     (j : letI := c; letI := S.coaction; TauCeti.Comodule.Hom ℂ B V S.V)
     (i : letI : LieRingModule exchangeLie V :=
            LieRingModule.compLieHom V (exchangeOriginalCompactAction c e)

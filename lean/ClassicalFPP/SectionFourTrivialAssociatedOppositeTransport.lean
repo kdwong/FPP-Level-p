@@ -9,13 +9,14 @@ open scoped TensorProduct
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 740000
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 variable {A B B' g d d' : Type} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [CommRing B'] [HopfAlgebra ℂ B']
     [LieRing g] [LieAlgebra ℂ g] [LieRing d] [LieAlgebra ℂ d] [LieRing d'] [LieAlgebra ℂ d']
-    {P : PairCoordinates A g} {L : PairCoordinates B d} {L' : PairCoordinates B' d'}
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B d} [L.Presentation] {L' : GKCoordinates B' d'} [L'.Presentation]
 
 /-- Conjugation of parabolic evaluation with the compact coordinate
 algebra transported by the specified map. -/
@@ -25,7 +26,7 @@ theorem intertwinesRestriction_translate_along
     {j : d →ₗ⁅ℂ⁆ g} {j' : d' →ₗ⁅ℂ⁆ g} {r : A →ₗ[ℂ] B} {r' : A →ₗ[ℂ] B'}
     (q : B →ₗ[ℂ] B') (hr : q.comp r = r')
     (p : d' →ₗ⁅ℂ⁆ d) (hp : ∀ x, atPoint k.ofConv P.adjoint (j' x) = j (p x))
-    {X : GKModule P} {W : GKModule L} {W' : GKModule L'}
+    {X : Representations P} {W : Representations L} {W' : Representations L'}
     (U : W.V →ₗ[ℂ] W'.V)
     (hU : ∀ x w, U (W.action (p x) w) = W'.action x (U w))
     (hUc : W'.coact.comp U = (TensorProduct.map U q).comp W.coact)
@@ -49,20 +50,28 @@ theorem intertwinesRestriction_translate_along
     rw [h₁, h₂, h₃]
     simp only [TensorProduct.map_map, LinearMap.comp_id, LinearMap.comp_assoc, hr]
 
-end ClassicalFPP.GKModule
+private theorem endomorphism_eq_id_of_unique
+    (X : Representations.{0} P) {W : Type} [AddCommGroup W] [Module ℂ W]
+    (ev : X.V →ₗ[ℂ] W) {f : X.V →ₗ[ℂ] X.V}
+    (h : ∀ g : X.V →ₗ[ℂ] X.V, X.Intertwines X g ∧ ev.comp g = ev → g = f)
+    (u : X ⟶ X) (hu : ev.comp (linearMap u) = ev) : u = 𝟙 X :=
+  hom_ext ((h _ ⟨morphism_intertwines u,hu⟩).trans
+    (h _ ⟨intertwines_id X,LinearMap.comp_id ev⟩).symm)
+
+end ClassicalFPP.Representations
 
 namespace ClassicalFPP.OrdinaryInduction.NormalizedData
 
-open GKModule ClassicalFPP.SectionFour
+open Representations ClassicalFPP.SectionFour
 
 variable {A B B' g l l' : Type} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [CommRing B'] [HopfAlgebra ℂ B']
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l] [LieRing l'] [LieAlgebra ℂ l']
-    {P : PairCoordinates A g} {L : PairCoordinates B l} {L' : PairCoordinates B' l'}
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation] {L' : GKCoordinates B' l'} [L'.Presentation]
     (N : NormalizedData P L) (N' : NormalizedData P L')
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule L)
-    (χ' : PairCharacter N'.parabolicData.parabolicPair) (Z' : GKModule L')
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations L)
+    (χ' : PairCharacter N'.parabolicData.parabolicPair) (Z' : Representations L')
 
 local notation "D" => N.parabolicData.parabolic
 local notation "D'" => N'.parabolicData.parabolic
@@ -133,9 +142,7 @@ theorem exists_parameterIso_of_associated_central_conjugacy
   have hGF := comp_evaluation_of_inverse_translations k⁻¹ U.symm G F ev' ev hg₂
     (by rw [inv_inv, LinearEquiv.symm_symm]; exact hf₂)
   refine ⟨⟨F, G, ?_, ?_⟩, hf₂⟩
-  · exact hom_ext ((uniq _ ⟨morphism_intertwines (F ≫ G), hFG⟩).trans
-      (uniq _ ⟨intertwines_id S, LinearMap.comp_id ev⟩).symm)
-  · exact hom_ext ((uniq' _ ⟨morphism_intertwines (G ≫ F), hGF⟩).trans
-      (uniq' _ ⟨intertwines_id S', LinearMap.comp_id ev'⟩).symm)
+  · exact endomorphism_eq_id_of_unique (S) ev uniq (F ≫ G) hFG
+  · exact endomorphism_eq_id_of_unique (S') ev' uniq' (G ≫ F) hGF
 
 end ClassicalFPP.OrdinaryInduction.NormalizedData

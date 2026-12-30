@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Fintype.Order
 import Mathlib.Data.Fintype.Fin

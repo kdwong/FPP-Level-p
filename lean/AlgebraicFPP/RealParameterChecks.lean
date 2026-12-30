@@ -1,0 +1,8 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.RealResidualLists
+
+#print axioms ClassicalFPP.SectionNine.determinantParameter_plane
+#print axioms ClassicalFPP.SectionNine.residual_lists_of_determinant
+#print axioms ClassicalFPP.SectionNine.determinant_quotient
+#print axioms ClassicalFPP.SectionNine.UniqueRealQuotients.equal_lists
+#print axioms ClassicalFPP.SectionNine.TypeBD.Matrices.RealStandardSpectrum.hermitian

@@ -76,6 +76,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- The full inducing torus restricts the positive compact Cartan freely
 and repeats its first coordinates in the negative compact factor. -/

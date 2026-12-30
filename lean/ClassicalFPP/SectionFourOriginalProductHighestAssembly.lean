@@ -153,8 +153,8 @@ theorem exists_originalSignedBlockHighestVector_of_grading
   exact exists_originalSignedBlockHighestVector p q a ha τ ζ hζ
 
 variable (n : ℕ)
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   isKilling_complexification
 variable (μ : Fin n → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
   (C : BottomLayerCartan (originalNativeCompactWeightData n)

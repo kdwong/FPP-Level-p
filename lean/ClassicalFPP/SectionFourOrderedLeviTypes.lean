@@ -27,15 +27,19 @@ set_option backward.isDefEq.respectTransparency.types false in
 private theorem coordinateEquivalence_inverse_coaction
     {A B g h : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-    (P : PairCoordinates A g) (Q : PairCoordinates B h) (hB : AlgebraicPointsSeparate B)
+    (P : GKCoordinates A g) [P.Presentation] (Q : GKCoordinates B h) [Q.Presentation] (hB : AlgebraicPointsSeparate B)
     (a : A ≃ₐc[ℂ] B) (j : h ≃ₗ⁅ℂ⁆ g)
     (hi : ∀ D, j (Q.inclusion D) = P.inclusion (coordinateTangentMap a.toBialgHom D))
     (ha : ∀ (k : B →ₐ[ℂ] ℂ) (x : h),
       j (atPoint k Q.adjoint x) = atPoint (k.comp a.toAlgEquiv.toAlgHom) P.adjoint (j x))
-    (Y : GKModule.{0} Q) :
+    (Y : Representations.{0} Q) :
     corestrictRationalComodule a.toBialgHom.toCoalgHom
       (((pairCoordinateEquivalenceOfIso P Q hB a j hi ha).inverse.obj Y).coaction) = Y.coaction :=
-  corestrictRationalComodule_equiv_cancel a.symm Y.coaction
+  by
+    dsimp only [pairCoordinateEquivalenceOfIso,pairCoordinateTransportEquivalence,
+      pairCoordinateTransportFunctor]
+    rw [pairCoordinateTransport_coaction]
+    exact corestrictRationalComodule_equiv_cancel a.symm Y.coaction
 
 private local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
 private local instance (n : ℕ) :
@@ -83,7 +87,7 @@ theorem originalGradedLeviProduct_inverse_compactTensor {n p q : ℕ}
     (habs : ∀ (i : Fin p) (j : Fin q), |d (a.symm (.inl i))| ≠ |d (a.symm (.inr j))|)
     (c₁ : Fin p → ℝ) (c₂ : Fin q → ℝ)
     (h₁ : d ∘ a.symm ∘ Sum.inl = c₁) (h₂ : d ∘ a.symm ∘ Sum.inr = c₂)
-    (M : GKModule.{0} (originalGradedLeviPair p c₁)) (N : GKModule.{0} (originalGradedLeviPair q c₂))
+    (M : Representations.{0} (originalGradedLeviPair p c₁)) (N : Representations.{0} (originalGradedLeviPair q c₂))
     (h : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (compactLeviCoordinateAlgebra p c₁ ⊗[ℝ]
       compactLeviCoordinateAlgebra q c₂))) :
     let T := (originalGradedLeviProductAdmissibleEquivalenceOn d a hsep habs c₁ c₂ h₁ h₂).val
@@ -123,11 +127,14 @@ theorem originalGradedLeviProduct_inverse_compactTensor {n p q : ℕ}
     (productPairTensor
       (originalGradedLeviPair p (d ∘ a.symm ∘ Sum.inl))
       (originalGradedLeviPair q (d ∘ a.symm ∘ Sum.inr)) h M N)
+  have ht := productPairTensor_coaction (originalGradedLeviPair p (d ∘ a.symm ∘ Sum.inl))
+    (originalGradedLeviPair q (d ∘ a.symm ∘ Sum.inr)) h M N
   refine ⟨{ toLinearMap := LinearMap.id, map_coact := ?_ }, ?_⟩
   · simpa only [TensorProduct.map_id, LinearMap.comp_id, LinearMap.id_comp] using
       (congrArg (fun coaction : TauCeti.Comodule ℂ
         (ℂ ⊗[ℝ] (compactLeviCoordinateAlgebra p (d ∘ a.symm ∘ Sum.inl) ⊗[ℝ]
-          compactLeviCoordinateAlgebra q (d ∘ a.symm ∘ Sum.inr))) W.V ↦ coaction.coact) hW).symm
+          compactLeviCoordinateAlgebra q (d ∘ a.symm ∘ Sum.inr))) W.V ↦ coaction.coact)
+        (hW.trans ht)).symm
   · exact Function.bijective_id
 
 variable {n p q : ℕ} (μ : Fin n → ℤ) (hμ : Antitone μ) (d : Fin n → ℝ) (hd : d ≠ 0)

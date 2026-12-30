@@ -1,3 +1,4 @@
+import ClassicalFPP.SectionSixPositiveChains
 import ClassicalFPP.SectionSixMovingLines
 import ClassicalFPP.SectionSixRetainedCoordinates
 import ClassicalFPP.SectionSixOddZero

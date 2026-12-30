@@ -15,15 +15,35 @@ set_option autoImplicit false
 set_option cleanup.letToHave false
 set_option Elab.async false
 set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 
+open private prescribedComplementaryNativeStage from
+  ClassicalFPP.SectionFourTrivialPrescribedStageModules
+
 set_option allowUnsafeReducibility true in
-attribute [local irreducible] prescribedComplementaryStandardModule prescribedIntermediateLocalStandard
+attribute [local reducible] prescribedComplementaryNativeStage
+  prescribedComplementaryStandardModule prescribedComplementaryNativeEvaluation
+
+open private prescribedWallEvaluatedStandard from
+  ClassicalFPP.SectionFourTrivialPrescribedWallModules
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallEvaluatedStandard evaluatedNormalizedInduction
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallRelativeStandardModule prescribedWallRelativeEvaluation prescribedWallRestrictionMap
+
+
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] prescribedIntermediateLocalStandard
   prescribedIntermediateRestriction prescribedIntermediateTwistedOperator
-  prescribedWallRelativeStandardModule prescribedWallRestrictionMap
 
 private local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
 private local instance (n : ℕ) :
@@ -32,8 +52,8 @@ private local instance (n : ℕ) :
 private theorem restricts_of_eq
     {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {Q : PairCoordinates B l}
-    {X Y : GKModule.{0} P} {U V : GKModule.{0} Q}
+    {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B l} [Q.Presentation]
+    {X Y : Representations.{0} P} {U V : Representations.{0} Q}
     {a a' : X ⟶ Y} {m : U ⟶ V} {r : X.V →ₗ[ℂ] U.V} {s : Y.V →ₗ[ℂ] V.V}
     (h : a = a') (h' : RestrictsToOperator X Y U V a' m r s) :
     RestrictsToOperator X Y U V a m r s := h.symm ▸ h'
@@ -79,7 +99,7 @@ variable (t : Lemma47SplitBlock R l b → ℂ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d) v)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d)))
 
 local notation "Std" => (fun v : Ray ↦
   prescribedComplementaryStandardModule e d hd he S s href Z t (v.val : ℂ))
@@ -109,7 +129,7 @@ regular cocycle are consequences of their ordered products. -/
 theorem prescribedKnappStein_of_factors
     (B : ∀ v, Std v none ⟶ Std v (sidx 0))
     (A : ∀ v, ∀ i : Fin N, Std v (sidx i.castSucc) ⟶ Std v (sidx i.succ))
-    (k : Fin R → ℕ) (δ : CompactType C) (Q : Ray → GKModule.{0} (P).pairCoordinates)
+    (k : Fin R → ℕ) (δ : CompactType C) (Q : Ray → Representations.{0} (P).pairCoordinates)
     (hQ : ∀ v, (Q v).IsIrreducible) (hδ : ∀ v, δ.Occurs (Q v).coaction)
     (M : L₀ ⟶ L₁)
     (hM : ∀ v : Ray,
@@ -118,13 +138,15 @@ theorem prescribedKnappStein_of_factors
         (B v) (prescribedIntermediateTwistedOperator e d hd he S s href Z t M (v.val : ℂ))
         (res false (v.val : ℂ)).toLinearMap (res true (v.val : ℂ)).toLinearMap)
     (T : ∀ v : Ray, ∀ i : Fin N, Wall i false v ⟶ Wall i true v)
-    (hT : ∀ v i, RestrictsToOperator (Std v (sidx i.castSucc)) (Std v (sidx i.succ))
+    (hT : ∀ (v : Ray) (i : Fin N), RestrictsToOperator
+      (Std v (sidx (complementaryFineIndex e d S i false)))
+      (Std v (sidx (complementaryFineIndex e d S i true)))
       (Wall i false v) (Wall i true v) (A v i) (T v i) (R₀ i false v) (R₀ i true v))
-    (hn : ∀ (v : Ray) (i : Fin N), PrescribedAdjacentLowestNormalization e d hd he S s href Z i t (v.val : ℂ) k (T v i))
-    (q : ∀ v, Std v none ⟶ Q v) (hq : ∀ v, Function.Surjective (GKModule.linearMap (q v)))
+    (hn : ∀ (v : Ray) (i : Fin N), PrescribedAdjacentLowestNormalization (r := r) (m := m) (R := R) (l := l) (b := b) e d hd he S s href Z i t (v.val : ℂ) k (T v i))
+    (q : ∀ v, Std v none ⟶ Q v) (hq : ∀ v, Function.Surjective (Representations.linearMap (q v)))
     (hne : ∀ v, initialProduct Std B A v (Fin.last N) ≠ 0)
-    (hk : ∀ v, (GKModule.linearMap (q v)).ker ≤
-      (GKModule.linearMap (initialProduct Std B A v (Fin.last N))).ker) :
+    (hk : ∀ v, (Representations.linearMap (q v)).ker ≤
+      (Representations.linearMap (initialProduct Std B A v (Fin.last N))).ker) :
     Nonempty (PrescribedTrivialLineKnappSteinData e d hd he S k t s href Z δ Q) := by
   have hfirst : PrescribedIntermediateKnappStein e d hd he S t s href Z
       (ofChain Std B A) (fun _ ↦ trivial) :=

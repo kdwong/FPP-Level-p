@@ -18,18 +18,18 @@ set_option backward.isDefEq.respectTransparency.types false
 namespace ClassicalFPP
 
 variable {B g : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g}
+  {P : GKCoordinates B g} [P.Presentation]
 
 /-- Ordered tensor product of a nonempty family, with its last
 representation retained as the terminal coefficient. -/
-abbrev nonemptyPairTensor {r : ℕ} (X : Fin (r + 1) → GKModule.{0} P) : GKModule P :=
-  (List.ofFn (fun i : Fin r ↦ X i.castSucc)).foldr GKModule.rationalTensorProduct (X (Fin.last r))
+abbrev nonemptyPairTensor {r : ℕ} (X : Fin (r + 1) → Representations.{0} P) : Representations P :=
+  (List.ofFn (fun i : Fin r ↦ X i.castSucc)).foldr Representations.rationalTensorProduct (X (Fin.last r))
 
 /-- The full tensor with a prescribed terminal coefficient is identified
 with the indexed tensor product. The comparison intertwines both a
 compact point and the infinitesimal action whenever the factor
 comparisons do. -/
-def nonemptyPairTensorEquivariantCoordinates {r : ℕ} (X : Fin (r + 1) → GKModule.{0} P)
+def nonemptyPairTensorEquivariantCoordinates {r : ℕ} (X : Fin (r + 1) → Representations.{0} P)
     (V : Fin (r + 1) → Type) [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)]
     (e : ∀ i, (X i).V ≃ₗ[ℂ] V i) :
     { E : (nonemptyPairTensor X).V ≃ₗ[ℂ] (⨂[ℂ] i, V i) //
@@ -105,7 +105,7 @@ def nonemptyPairTensorEquivariantCoordinates {r : ℕ} (X : Fin (r + 1) → GKMo
         have ht := D.property.2 (fun i ↦ d i.succ) (fun i ↦ h i.succ) x w
         simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at hm ⊢
         rw [hm]
-        have hlie := GKModule.rationalTensorProduct_action_tmul (X 0) Y x u w
+        have hlie := Representations.rationalTensorProduct_action_tmul (X 0) Y x u w
         simp only [E, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply, LinearMap.add_apply,
           TensorProduct.congr_tmul, TensorProduct.map_tmul, LinearMap.id_apply]
         refine (congrArg (TensorProduct.congr (e 0) D.val) hlie).trans ?_

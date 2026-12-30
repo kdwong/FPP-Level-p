@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.ParameterEnumeration
 import ClassicalFPP.ExternalSymplecticParameters
 import ClassicalFPP.SectionFourCentralPartition
 
@@ -283,31 +284,6 @@ theorem discrete_parameters (hk : ∀ i, 2 ≤ k i)
     Finset.card_univ, Fintype.card_sum, Fintype.card_fin]
   ac_rfl
 
-/-- A repeated first coordinate does not determine its continuous
-character. Enumerate the original pairs, preserving both entries. -/
-private theorem lift_labels {α β : Type} (f : α → β) (u : Finset α) (L : Multiset (β × ℝ))
-    (h : L.map Prod.fst = u.val.map f) :
-    ∃ g : α → ℝ, L = u.val.map (fun i ↦ (f i, g i)) := by
-  induction u using Finset.induction_on generalizing L with
-  | empty =>
-    have hh := congrArg Multiset.card h
-    simp at hh
-    exact ⟨fun _ ↦ 0, by simpa using hh⟩
-  | @insert i u hi ih =>
-    rw [Finset.insert_val_of_notMem hi, Multiset.map_cons] at h
-    obtain ⟨⟨x,t⟩, hm, he⟩ := Multiset.mem_map.mp
-      (show f i ∈ L.map Prod.fst from h.symm ▸ Multiset.mem_cons_self _ _)
-    change x = f i at he
-    subst x
-    obtain ⟨L', rfl⟩ := Multiset.exists_cons_of_mem hm
-    rw [Multiset.map_cons, Multiset.cons_inj_right] at h
-    obtain ⟨g, rfl⟩ := ih L' h
-    refine ⟨Function.update g i t, ?_⟩
-    rw [Finset.insert_val_of_notMem hi, Multiset.map_cons, Function.update_self]
-    congr 1
-    exact Multiset.map_congr rfl fun a ha ↦ by
-      rw [Function.update_of_ne (show a ≠ i from fun h ↦ hi (h ▸ Finset.mem_val.mp ha))]
-
 private theorem line_labels (counts : d.Counts j b) :
     d.lines.map Prod.fst = Finset.univ.val.map (fun i : Fin j ⊕ Fin b ↦ i.isLeft) := by
   let p := fun z : Bool × ℝ ↦ z.1 = true
@@ -340,8 +316,8 @@ theorem ordinary_parameters (hk : ∀ i, 2 ≤ k i)
         Finset.univ.val.map (fun i : Fin j ⊕ Fin b ↦
           ((-1 : ℂ) ^ Sum.elim (fun _ ↦ m + 1) (fun _ ↦ m + 1 - 1) i, (t (.inr i)).re)) := by
   obtain ⟨hs, hp⟩ := d.discrete_parameters hk hc counts
-  obtain ⟨x, hx⟩ := lift_labels _ _ _ hp
-  obtain ⟨y, hy⟩ := lift_labels _ _ _ (d.line_labels counts)
+  obtain ⟨x, hx⟩ := enumerate_parameters _ _ _ hp
+  obtain ⟨y, hy⟩ := enumerate_parameters _ _ _ (d.line_labels counts)
   refine ⟨hs, fun i ↦ ((Sum.elim x y i : ℝ) : ℂ), fun i ↦ Complex.conj_ofReal _,
     hx, hy, ?_⟩
   have hm : d.single.card = m := by simp [hs, holomorphicParameter]

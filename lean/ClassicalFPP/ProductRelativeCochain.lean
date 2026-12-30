@@ -1,3 +1,5 @@
+import AlgebraicFPP.InvariantCochainTransport
+import AlgebraicFPP.ProductRelativeSpace
 import ClassicalFPP.ProductRelativeQuotient
 import ClassicalFPP.RelativePairCochainDescent
 
@@ -5,19 +7,61 @@ import ClassicalFPP.RelativePairCochainDescent
 
 noncomputable section
 
-open ClassicalFPP.RationalComodule WithConv
+open TauCeti.Comodule ClassicalFPP.RationalComodule WithConv
 open scoped TensorProduct
 
 namespace ClassicalFPP.LieCochain
 
 universe u
 
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option quotPrecheck false
+set_option maxRecDepth 3600
+attribute [local instance 100] LieRing.ofAssociativeRing
+set_option maxHeartbeats 3800000
+set_option Elab.async false
+attribute [local instance 2000] quotientPointBialgebra
+
+section AdjointAction
+
+variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
+  [FiniteDimensional ℂ g]
+  (H : LieSubalgebra ℂ g) (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates B H) [Q.Presentation]
+  (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (hi : (H.incl.toLinearMap.rTensor B).comp Q.adjoint.coact = P.adjoint.coact.comp H.incl.toLinearMap)
+  (hB : AlgebraicPointsSeparate B)
+  (hinc : H.incl.comp Q.inclusion = P.inclusion)
+  (hder : AdjointDifferential P) (Y : Representations.{u} P)
+
+private theorem memWithAdjoint {n : ℕ} (f : Cochain g Y.V n)
+    (hhor : ∀ (v : Fin n → g) (k : Fin n), v k ∈ H → f v = 0)
+    (hfix : ∀ (p : WithConv (B →ₐ[ℂ] ℂ)) (v : Fin n → g),
+        atPoint p.ofConv Y.coaction (f v) = f (fun k ↦ atPoint p.ofConv P.adjoint (v k))) :
+    f ∈ relativePairCochains H P Q hP hi hB hinc hder Y n :=
+  mem_relativePairCochains_of_horizontal_invariant H P Q hP hi hB hinc hder Y f hhor
+    ((cochainComodule_invariant_iff P.adjoint Y.coaction hB n f).mpr hfix)
+
+private abbrev descentWithAdjoint (n : ℕ) :=
+  quotientInvariantCochainEquiv H P Q hP hi hB hinc hder Y n
+
+private abbrev descentWithAdjoint_apply (n : ℕ) :=
+  quotientInvariantCochainEquiv_apply H P Q hP hi hB hinc hder Y n
+
+private abbrev dWithAdjoint (hs : Function.Surjective Q.inclusion) (n : ℕ) :=
+  relativePairCochainDifferential H P Q hP hi hB hinc hder Y hs n
+
+end AdjointAction
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] productPairCoordinates
+
 variable {A B g h : Type u} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℝ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
   [FiniteDimensional ℂ g] [FiniteDimensional ℂ h]
   (H : LieSubalgebra ℂ g) (L : LieSubalgebra ℂ h)
-  (P₁ : PairCoordinates (ℂ ⊗[ℝ] A) g) (P₂ : PairCoordinates (ℂ ⊗[ℝ] B) h)
-  (Q₁ : PairCoordinates (ℂ ⊗[ℝ] A) H) (Q₂ : PairCoordinates (ℂ ⊗[ℝ] B) L)
+  (P₁ : GKCoordinates (ℂ ⊗[ℝ] A) g) [P₁.Presentation] (P₂ : GKCoordinates (ℂ ⊗[ℝ] B) h) [P₂.Presentation]
+  (Q₁ : GKCoordinates (ℂ ⊗[ℝ] A) H) [Q₁.Presentation] (Q₂ : GKCoordinates (ℂ ⊗[ℝ] B) L) [Q₂.Presentation]
 
 local notation "C₁" => ℂ ⊗[ℝ] A
 local notation "C₂" => ℂ ⊗[ℝ] B
@@ -25,41 +69,34 @@ local notation "C" => ℂ ⊗[ℝ] (A ⊗[ℝ] B)
 local notation "J" => productSubalgebra H L
 local notation "P" => productPairCoordinates P₁ P₂
 
-variable (Q : PairCoordinates C (J))
+variable (Q : GKCoordinates (ℂ ⊗[ℝ] (A ⊗[ℝ] B)) (productSubalgebra H L)) [Q.Presentation]
   (hb₁ : EnvelopingCoaction.PreservesBracket P₁.adjoint)
   (hb₂ : EnvelopingCoaction.PreservesBracket P₂.adjoint)
-  (hb : EnvelopingCoaction.PreservesBracket (P).adjoint)
-  (hi₁ : (H.incl.toLinearMap.rTensor C₁).comp Q₁.adjoint.coact =
+  (hb : EnvelopingCoaction.PreservesBracket (productPairCoordinates P₁ P₂).adjoint)
+  (hi₁ : (H.incl.toLinearMap.rTensor (ℂ ⊗[ℝ] A)).comp Q₁.adjoint.coact =
     P₁.adjoint.coact.comp H.incl.toLinearMap)
-  (hi₂ : (L.incl.toLinearMap.rTensor C₂).comp Q₂.adjoint.coact =
+  (hi₂ : (L.incl.toLinearMap.rTensor (ℂ ⊗[ℝ] B)).comp Q₂.adjoint.coact =
     P₂.adjoint.coact.comp L.incl.toLinearMap)
-  (hi : ((J).incl.toLinearMap.rTensor C).comp Q.adjoint.coact =
-    (P).adjoint.coact.comp (J).incl.toLinearMap)
-  (hA : AlgebraicPointsSeparate C₁) (hB : AlgebraicPointsSeparate C₂)
-  (hC : AlgebraicPointsSeparate C)
+  (hi : ((productSubalgebra H L).incl.toLinearMap.rTensor (ℂ ⊗[ℝ] (A ⊗[ℝ] B))).comp Q.adjoint.coact =
+    (productPairCoordinates P₁ P₂).adjoint.coact.comp (productSubalgebra H L).incl.toLinearMap)
+  (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A)) (hB : AlgebraicPointsSeparate (ℂ ⊗[ℝ] B))
+  (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (A ⊗[ℝ] B)))
   (hc₁ : H.incl.comp Q₁.inclusion = P₁.inclusion)
   (hc₂ : L.incl.comp Q₂.inclusion = P₂.inclusion)
-  (hc : (J).incl.comp Q.inclusion = (P).inclusion)
-  (hd₁ : letI := P₁.adjoint
-    ∀ (D : AlgebraicGroupLieAlgebra ℂ C₁) (x : g),
-      coactComponent (tangentFunctional C₁ D) x = ⁅P₁.inclusion D, x⁆)
-  (hd₂ : letI := P₂.adjoint
-    ∀ (D : AlgebraicGroupLieAlgebra ℂ C₂) (x : h),
-      coactComponent (tangentFunctional C₂ D) x = ⁅P₂.inclusion D, x⁆)
-  (hd : letI := (P).adjoint
-    ∀ (D : AlgebraicGroupLieAlgebra ℂ C) (x : g × h),
-      coactComponent (tangentFunctional C D) x = ⁅(P).inclusion D, x⁆)
-  (X : GKModule.{u} P₁) (Y : GKModule.{u} P₂)
+  (hc : (productSubalgebra H L).incl.comp Q.inclusion = (productPairCoordinates P₁ P₂).inclusion)
+  (hd₁ : AdjointDifferential (E := ℂ ⊗[ℝ] A) (l := g) P₁)
+  (hd₂ : AdjointDifferential (E := ℂ ⊗[ℝ] B) (l := h) P₂)
+  (hd : AdjointDifferential (E := ℂ ⊗[ℝ] (A ⊗[ℝ] B)) (l := g × h) (productPairCoordinates P₁ P₂))
+  (X : Representations.{u} P₁) (Y : Representations.{u} P₂)
 
 local notation "XY" => productPairTensor P₁ P₂ hC X Y
 local notation "Rel₁" => relativePairCochains H P₁ Q₁ hb₁ hi₁ hA hc₁ hd₁ X
 local notation "Rel₂" => relativePairCochains L P₂ Q₂ hb₂ hi₂ hB hc₂ hd₂ Y
-local notation "Rel" => relativePairCochains (J) (P) Q hb hi hC hc hd (XY)
+local notation "Rel" => relativeProductSpace (J) P₁ P₂ Q hb hi hC hc hd X Y
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem externalTensorRelativeCochain_mem {a b : ℕ} (f : Rel₁ a) (k : Rel₂ b) :
     externalTensorCochain a b f.val k.val ∈ Rel (a + b) := by
-  apply mem_relativePairCochains_of_horizontal_invariant (J) (P) Q hb hi hC hc hd (XY)
+  apply memWithAdjoint (B := C) (g := g × h) (J) (P) Q hb hi hC hc (hd) (XY)
   · obtain ⟨s, hs⟩ := H.toSubmodule.mkQ.exists_rightInverse_of_surjective
       (LinearMap.range_eq_top.mpr H.toSubmodule.mkQ_surjective)
     obtain ⟨t, ht⟩ := L.toSubmodule.mkQ.exists_rightInverse_of_surjective
@@ -73,6 +110,9 @@ private theorem externalTensorRelativeCochain_mem {a b : ℕ} (f : Rel₁ a) (k 
       (LinearMap.id : Y.V →ₗ[ℂ] Y.V)
     intro v i hv
     rw [← hf, ← hk, TensorProduct.map_id] at he
+    have hiX : LinearMap.id.compAlternatingMap f.val = f.val := AlternatingMap.ext fun _ ↦ rfl
+    have hiY : LinearMap.id.compAlternatingMap k.val = k.val := AlternatingMap.ext fun _ ↦ rfl
+    rw [hiX, hiY] at he
     rw [← he]
     have hv' : (H.toSubmodule.mkQ.prodMap L.toSubmodule.mkQ) (v i) = 0 :=
       Prod.ext ((Submodule.Quotient.mk_eq_zero H.toSubmodule).mpr hv.1)
@@ -80,8 +120,7 @@ private theorem externalTensorRelativeCochain_mem {a b : ℕ} (f : Rel₁ a) (k 
     change (externalTensorCochain a b (f.val.compLinearMap s) (k.val.compLinearMap t))
       ((H.toSubmodule.mkQ.prodMap L.toSubmodule.mkQ) ∘ v) = 0
     exact (externalTensorCochain a b (f.val.compLinearMap s) (k.val.compLinearMap t)).map_coord_zero i hv'
-  · apply (cochainComodule_invariant_iff (P).adjoint (XY).coaction hC _ _).mpr
-    intro p v
+  · intro p v
     let p₁ := p.ofConv.comp (productCoordinateInl A B).toAlgHom
     let p₂ := p.ofConv.comp (productCoordinateInr A B).toAlgHom
     have hdom : atPoint p.ofConv (P).adjoint =
@@ -91,8 +130,8 @@ private theorem externalTensorRelativeCochain_mem {a b : ℕ} (f : Rel₁ a) (k 
         TensorProduct.map (atPoint p₁ X.coaction) (atPoint p₂ Y.coaction) := by
       apply TensorProduct.ext'
       intro x y
-      rw [TensorProduct.map_tmul]
-      exact productPairTensor_atPoint P₁ P₂ hC X Y p.ofConv x y
+      exact (productPairTensor_atPoint P₁ P₂ hC X Y p.ofConv x y).trans
+        (TensorProduct.map_tmul (atPoint p₁ X.coaction) (atPoint p₂ Y.coaction) x y).symm
     have hf := (cochainComodule_invariant_iff P₁.adjoint X.coaction hA a f.val).mp
       (relativePairCochain_invariant H P₁ Q₁ hb₁ hi₁ hA hc₁ hd₁ X f) (toConv p₁)
     have hk := (cochainComodule_invariant_iff P₂.adjoint Y.coaction hB b k.val).mp
@@ -133,7 +172,6 @@ def externalTensorRelativeCochain (a b : ℕ) : Rel₁ a ⊗[ℂ] Rel₂ b →�
       hA hB hC hc₁ hc₂ hc hd₁ hd₂ hd X Y a b (f ⊗ₜ[ℂ] k)).val =
       externalTensorCochain a b f.val k.val := externalTensorCochainMap_tmul a b f.val k.val
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The relative cochains of the product decompose into the tensor products of
 relative cochains in complementary degrees. -/
 def productRelativeCochainEquiv (n : ℕ) :
@@ -141,40 +179,10 @@ def productRelativeCochainEquiv (n : ℕ) :
   let e := productQuotientEquiv H.toSubmodule L.toSubmodule
   let q := quotientAdjointComodule (J) (P) Q hi hC
   let q' := transport q e.symm
-  let F := AlternatingMap.domLCongr ℂ (XY).V (Fin n) ℂ e
-  let R := pointRepresentation (cochainComodule q (XY).coaction hC n)
-  let R' := pointRepresentation (cochainComodule q' (XY).coaction hC n)
-  have htransport (p : C →ₐ[ℂ] ℂ) (z : (g ⧸ H.toSubmodule) × (h ⧸ L.toSubmodule)) :
-      e.symm (atPoint p q' z) = atPoint p q (e.symm z) :=
-    (atPoint_natural p e.symm.toLinearMap (transportHom q e.symm).map_coact z).symm
-  have hF (p : WithConv (C →ₐ[ℂ] ℂ)) (f : Cochain ((g × h) ⧸ (J).toSubmodule) (XY).V n) :
-      R' p (F f) = F (R p f) := by
-    change atPoint p.ofConv (cochainComodule q' (XY).coaction hC n) (F f) =
-      F (atPoint p.ofConv (cochainComodule q (XY).coaction hC n) f)
-    rw [cochainComodule_atPoint, cochainComodule_atPoint]
-    apply AlternatingMap.ext
-    intro v
-    change atPoint p.ofConv (XY).coaction (f (fun i ↦ e.symm (atPoint (p⁻¹).ofConv q' (v i)))) =
-      atPoint p.ofConv (XY).coaction (f (fun i ↦ atPoint (p⁻¹).ofConv q (e.symm (v i))))
-    simp only [htransport]
-  have hmem (f : Cochain ((g × h) ⧸ (J).toSubmodule) (XY).V n) :
-      f ∈ R.invariants ↔ F f ∈ R'.invariants := by
-    constructor
-    · intro hf p
-      rw [hF, hf p]
-    · intro hf p
-      apply F.injective
-      rw [← hF]
-      exact hf p
-  let F' := F.ofSubmodules R.invariants R'.invariants (by
-    ext v
-    constructor
-    · rintro ⟨f, hf, rfl⟩
-      exact (hmem f).mp hf
-    · intro hv
-      obtain ⟨f, rfl⟩ := F.surjective v
-      exact ⟨f, (hmem f).mpr hv, rfl⟩)
-  let E := quotientInvariantCochainEquiv (J) (P) Q hb hi hC hc hd (XY) n
+  let F' := invariantCochainTransport («C» := C) (V := X.V ⊗[ℂ] Y.V)
+    e q (XY).coaction (productRationalTensor (A₁ := A) (A₂ := B) X.coaction Y.coaction)
+    (productPairTensor_coaction P₁ P₂ hC X Y) hC n
+  let E := descentWithAdjoint (B := C) (g := g × h) (J) (P) Q hb hi hC hc (hd) (XY) n
   let E₁ := quotientInvariantCochainEquiv H P₁ Q₁ hb₁ hi₁ hA hc₁ hd₁ X
   let E₂ := quotientInvariantCochainEquiv L P₂ Q₂ hb₂ hi₂ hB hc₂ hd₂ Y
   let I := productInvariantCochainEquiv
@@ -184,7 +192,6 @@ def productRelativeCochainEquiv (n : ℕ) :
   exact E.symm.trans (F'.trans (I.trans (LinearEquiv.piCongrRight fun k ↦
     TensorProduct.congr (E₁ k.val.1) (E₂ k.val.2))))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Each component of the relative decomposition is restriction to arguments
 from the two Lie algebra factors in the corresponding bidegree. -/
 theorem productRelativeCochainEquiv_apply_mixed {n : ℕ} (f : Rel n) (k : ProductCochainIndex n)
@@ -195,13 +202,13 @@ theorem productRelativeCochainEquiv_apply_mixed {n : ℕ} (f : Rel n) (k : Produ
           hA hB hC hc₁ hc₂ hc hd₁ hd₂ hd X Y n f k))
       x (exteriorPower.ιMulti ℂ k.val.2 y) =
     f.val (Fin.append (fun i ↦ (x i, 0)) (fun j ↦ (0, y j)) ∘
-      finCongr (Finset.Nat.mem_antidiagonal.mp k.property).symm) := by
+      finCongr (Finset.mem_antidiagonal.mp k.property).symm) := by
   let e := productQuotientEquiv H.toSubmodule L.toSubmodule
   let q := quotientAdjointComodule (J) (P) Q hi hC
   let q' := transport q e.symm
   let q₁ := quotientAdjointComodule H P₁ Q₁ hi₁ hA
   let q₂ := quotientAdjointComodule L P₂ Q₂ hi₂ hB
-  let E := quotientInvariantCochainEquiv (J) (P) Q hb hi hC hc hd (XY) n
+  let E := descentWithAdjoint (B := C) (g := g × h) (J) (P) Q hb hi hC hc (hd) (XY) n
   let E₁ := quotientInvariantCochainEquiv H P₁ Q₁ hb₁ hi₁ hA hc₁ hd₁ X k.val.1
   let E₂ := quotientInvariantCochainEquiv L P₂ Q₂ hb₂ hi₂ hB hc₂ hd₂ Y k.val.2
   let R₁ := (pointRepresentation (cochainComodule q₁ X.coaction hA k.val.1)).invariants
@@ -215,42 +222,45 @@ theorem productRelativeCochainEquiv_apply_mixed {n : ℕ} (f : Rel n) (k : Produ
       mixedTensorCochainEquiv k.val.1 k.val.2
         (TensorProduct.map R₁.subtype R₂.subtype z) (fun i ↦ H.toSubmodule.mkQ (x i))
         (exteriorPower.ιMulti ℂ k.val.2 (fun i ↦ L.toSubmodule.mkQ (y i))) := by
-    induction z using TensorProduct.induction_on with
-    | zero => simp
-    | add z w hz hw => simp only [map_add, AlternatingMap.add_apply, LinearMap.add_apply, hz, hw]
-    | tmul a b =>
-      rw [TensorProduct.congr_tmul, TensorProduct.map_tmul, TensorProduct.map_tmul,
-        mixedTensorCochainEquiv_tmul_apply, mixedTensorCochainEquiv_tmul_apply]
-      simp only [exteriorPower.alternatingMapLinearEquiv_apply_ιMulti, Submodule.subtype_apply]
-      rw [quotientInvariantCochainEquiv_apply, quotientInvariantCochainEquiv_apply]
+    exact mixedTensorCochain_pullback H.toSubmodule.mkQ L.toSubmodule.mkQ E₁ E₂
+      (quotientInvariantCochainEquiv_apply H P₁ Q₁ hb₁ hi₁ hA hc₁ hd₁ X k.val.1)
+      (quotientInvariantCochainEquiv_apply L P₂ Q₂ hb₂ hi₂ hB hc₂ hd₂ Y k.val.2)
+      x y z
+  let F' := invariantCochainTransport («C» := C) (V := X.V ⊗[ℂ] Y.V)
+    e q (XY).coaction (productRationalTensor (A₁ := A) (A₂ := B) X.coaction Y.coaction)
+    (productPairTensor_coaction P₁ P₂ hC X Y) hC n
   change mixedTensorCochainEquiv k.val.1 k.val.2
     (TensorProduct.map (Rel₁ k.val.1).subtype (Rel₂ k.val.2).subtype
-      (TensorProduct.congr E₁ E₂ (I _ k))) x (exteriorPower.ιMulti ℂ k.val.2 y) = _
+      (TensorProduct.congr E₁ E₂ (I (F' (E.symm f)) k))) x (exteriorPower.ιMulti ℂ k.val.2 y) = _
   rw [hpull]
   unfold I
   rw [productInvariantCochainEquiv_val, productTensorCochainEquiv_apply_mixed]
   let u := Fin.append (fun i ↦ (x i, 0)) (fun j ↦ (0, y j)) ∘
-    finCongr (Finset.Nat.mem_antidiagonal.mp k.property).symm
+    finCongr (Finset.mem_antidiagonal.mp k.property).symm
   have he (z : g × h) : e ((J).toSubmodule.mkQ z) =
       (H.toSubmodule.mkQ z.1, L.toSubmodule.mkQ z.2) :=
     productQuotientEquiv_mkQ H.toSubmodule L.toSubmodule z
   have hv : (fun i ↦ e ((J).toSubmodule.mkQ (u i))) =
       Fin.append (fun i ↦ (H.toSubmodule.mkQ (x i), 0))
         (fun j ↦ (0, L.toSubmodule.mkQ (y j))) ∘
-          finCongr (Finset.Nat.mem_antidiagonal.mp k.property).symm := by
+          finCongr (Finset.mem_antidiagonal.mp k.property).symm := by
     have hblocks (i : Fin (k.val.1 + k.val.2)) :
         e ((J).toSubmodule.mkQ (Fin.append (fun i ↦ (x i, 0)) (fun j ↦ (0, y j)) i)) =
         Fin.append (fun i ↦ (H.toSubmodule.mkQ (x i), 0))
           (fun j ↦ (0, L.toSubmodule.mkQ (y j))) i := by
       refine Fin.addCases ?_ ?_ i
       · intro j
-        simp [he]
+        simp only [Fin.append_left]
+        exact (he (x j, 0)).trans (congrArg (fun z ↦ (H.toSubmodule.mkQ (x j), z)) (map_zero L.toSubmodule.mkQ))
       · intro j
-        simp [he]
+        simp only [Fin.append_right]
+        exact (he (0, y j)).trans (congrArg (fun z ↦ (z, L.toSubmodule.mkQ (y j))) (map_zero H.toSubmodule.mkQ))
     exact funext fun i ↦ hblocks _
+  unfold F'
+  rw [invariantCochainTransport_apply]
   change (E.symm f).val (e.symm ∘ _) = f.val u
   rw [← hv]
-  have hf := quotientInvariantCochainEquiv_apply (J) (P) Q hb hi hC hc hd (XY) n (E.symm f) u
+  have hf := descentWithAdjoint_apply (B := C) (g := g × h) (J) (P) Q hb hi hC hc (hd) (XY) n (E.symm f) u
   change (E (E.symm f)).val u = _ at hf
   rw [E.apply_symm_apply] at hf
   simpa only [Function.comp_def, LinearEquiv.symm_apply_apply] using hf.symm
@@ -261,12 +271,12 @@ local notation "μ" => externalTensorRelativeCochain H L P₁ P₂ Q₁ Q₂ Q h
 /-- The tensor product in a fixed bidegree corresponds to the relative
 exterior product. -/
 theorem productRelativeCochainEquiv_tmul (a b : ℕ) (f : Rel₁ a) (k : Rel₂ b) :
-    let i : ProductCochainIndex (a+b) := ⟨(a,b), Finset.Nat.mem_antidiagonal.mpr rfl⟩
+    let i : ProductCochainIndex (a+b) := ⟨(a,b), Finset.mem_antidiagonal.mpr rfl⟩
     productRelativeCochainEquiv H L P₁ P₂ Q₁ Q₂ Q hb₁ hb₂ hb hi₁ hi₂ hi
       hA hB hC hc₁ hc₂ hc hd₁ hd₂ hd X Y (a+b) (μ a b (f ⊗ₜ[ℂ] k)) =
-      Pi.single i (f ⊗ₜ[ℂ] k) := by
-  let i : ProductCochainIndex (a+b) := ⟨(a,b), Finset.Nat.mem_antidiagonal.mpr rfl⟩
-  change _ = Pi.single i (f ⊗ₜ[ℂ] k)
+      Pi.single (M := fun j : ProductCochainIndex (a+b) ↦ (Rel₁ j.val.1) ⊗[ℂ] (Rel₂ j.val.2)) i (f ⊗ₜ[ℂ] k) := by
+  let i : ProductCochainIndex (a+b) := ⟨(a,b), Finset.mem_antidiagonal.mpr rfl⟩
+  change _ = Pi.single (M := fun j : ProductCochainIndex (a+b) ↦ (Rel₁ j.val.1) ⊗[ℂ] (Rel₂ j.val.2)) i (f ⊗ₜ[ℂ] k)
   funext j
   apply (TensorProduct.map_injective_of_flat_flat (Rel₁ j.val.1).subtype (Rel₂ j.val.2).subtype
     Subtype.val_injective Subtype.val_injective)
@@ -283,11 +293,11 @@ theorem productRelativeCochainEquiv_tmul (a b : ℕ) (f : Rel₁ a) (k : Rel₂ 
   · subst j
     simp only [Pi.single_eq_same, TensorProduct.map_tmul, Submodule.subtype_apply,
       mixedTensorCochainEquiv_tmul_apply, exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
-    have he : finCongr (Finset.Nat.mem_antidiagonal.mp i.property).symm = Equiv.refl (Fin (a+b)) :=
+    have he : finCongr (Finset.mem_antidiagonal.mp i.property).symm = Equiv.refl (Fin (a+b)) :=
       Equiv.ext fun _ ↦ Fin.ext rfl
     rw [he]
     exact externalTensorCochain_apply_append a b f.val k.val x y
-  · have hsum : j.val.1 + j.val.2 = a + b := Finset.Nat.mem_antidiagonal.mp j.property
+  · have hsum : j.val.1 + j.val.2 = a + b := Finset.mem_antidiagonal.mp j.property
     have hne : a ≠ j.val.1 := by
       intro he
       apply hj
@@ -301,7 +311,7 @@ variable (hs₁ : Function.Surjective Q₁.inclusion) (hs₂ : Function.Surjecti
 
 local notation "d₁" => relativePairCochainDifferential H P₁ Q₁ hb₁ hi₁ hA hc₁ hd₁ X hs₁
 local notation "d₂" => relativePairCochainDifferential L P₂ Q₂ hb₂ hi₂ hB hc₂ hd₂ Y hs₂
-local notation "d" => relativePairCochainDifferential (J) (P) Q hb hi hC hc hd (XY) hs
+local notation "d" => dWithAdjoint (B := C) (g := g × h) (J) (P) Q hb hi hC hc (hd) (XY) hs
 local notation "b₁" => (LieAlgebra.ad ℂ g).toLinearMap
 local notation "b₂" => (LieAlgebra.ad ℂ h).toLinearMap
 local notation "br" => (LieAlgebra.ad ℂ (g × h)).toLinearMap

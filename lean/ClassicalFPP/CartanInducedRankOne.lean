@@ -49,13 +49,13 @@ def negativeParabolic := originalContentParabolic 1 negativeWeight
   negativeWeight_antitone negativeWeight_content_ne_zero
 
 /-- The actual normalized Cartan induction on the positive side. -/
-def positiveInduced : GKModule.{0} (originalSymplecticCartanPair 1).pairCoordinates :=
+def positiveInduced : Representations.{0} (originalSymplecticCartanPair 1).pairCoordinates :=
   positiveParabolic.rightCohomologicalInduction positiveParabolic.degree
-    (GKModule.trivialCoefficients positiveParabolic.leviPair (ModuleCat.of ℂ ℂ))
+    (Representations.trivialCoefficients positiveParabolic.leviPair (ModuleCat.of ℂ ℂ))
 
 /-- The actual normalized Cartan induction on the negative side. -/
-def negativeInduced : GKModule.{0} (originalSymplecticCartanPair 1).pairCoordinates :=
+def negativeInduced : Representations.{0} (originalSymplecticCartanPair 1).pairCoordinates :=
   negativeParabolic.rightCohomologicalInduction negativeParabolic.degree
-    (GKModule.trivialCoefficients negativeParabolic.leviPair (ModuleCat.of ℂ ℂ))
+    (Representations.trivialCoefficients negativeParabolic.leviPair (ModuleCat.of ℂ ℂ))
 
 end ClassicalFPP.OrdinaryInduction.RankOneCartan

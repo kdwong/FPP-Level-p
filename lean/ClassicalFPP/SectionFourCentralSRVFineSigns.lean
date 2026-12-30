@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourCentralSelectedFineSigns
 import ClassicalFPP.SectionFourCentralCompensatedSigns
 import ClassicalFPP.SectionFourCentralLinearLeviTransport
@@ -6,6 +8,7 @@ import ClassicalFPP.SectionFourCentralRealSRVRealization
 /-! The discrete-series sign character of the same prescribed SR--V fine datum. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups ClassicalFPP.RationalComodule
 open scoped TensorProduct Classical
 set_option autoImplicit false
@@ -37,20 +40,25 @@ local notation "iL" => centralOriginalCommonLeviComplexRestriction s hs mu
 local notation "hc" => central_signedContent_ne_zero s hpos mu hlen hform
 local notation "C" => originalContentBottomLayerCartan n mu hmu (hc)
 
+private local instance (J : OrdinaryInduction.SRV.InductionGeometry (G) (O) (T)) :
+    J.leviPair.Presentation := J.leviPresentation
+private local instance (J : OrdinaryInduction.SRV.InductionGeometry (G) (O) (T)) :
+    J.cartanPair.Presentation := J.cartanPresentation
+
 /-- The SAME fine representation chosen by SR--V has the required
 compensated character on exactly j actual ordinary line factors. The
 proof uses the prescribed compact Levi type of the selected correspondent. -/
 theorem centralOriginal_fine_hasLineCharacter
-    (h23 : Theorem23Statement (P))
-    {V : Type} [AddCommGroup V] [Module ℂ V] (X : HarishChandraAction (P) V)
+    (h23 : ABPTV.Theorem23Statement (P))
+    (X : HC.{0} (splitSymplecticPresentation n).pair)
     (delta : CompactType (compactSymplecticCoordinateAlgebra n))
-    (hX : X.IsIrreducible)
-    (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction delta)
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible)
+    (hlow : (originalNativeCompactWeightData n).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction delta)
     (hdelta : (originalNativeCompactWeightData n).IsHighestWeight delta
       (originalNativeCompactWeight n (fun i ↦ (mu i : ℂ))))
     (J : OrdinaryInduction.SRV.InductionGeometry (G) (O) (T))
     (hcompact : (I).SameCompactRestrictions J)
-    (K : OrdinaryInduction.SRV.HalfRootData J) (gamma : GKModule.{0} J.cartanPair)
+    (K : OrdinaryInduction.SRV.HalfRootData J) (gamma : Representations.{0} J.cartanPair)
     (hgamma : OrdinaryInduction.IsFineAt gamma ((G).lambda - (G).rhoU))
     (hocc : let L := originalContentBottomLayerInput n mu hmu (hc) X delta hX hlow hdelta
       J.FineOccurs gamma (L.selectedLevi h23).lowestType) :

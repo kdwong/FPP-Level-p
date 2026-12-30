@@ -1,9 +1,12 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourPlateauContentChain
 import ClassicalFPP.SectionFourProposition43Theorem
 
 /-! The spectral bound of Proposition 4.3 on the retained nonzero blocks. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
@@ -23,13 +26,12 @@ private local instance (n : ℕ) :
 
 variable {n p : ℕ} (μ : Fin n → ℤ) (hμ : Antitone μ) (hp : IsUpperPlateau μ p)
     (hc : signedContent μ ≠ 0)
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction (originalSymplecticCartanPair n) V)
-    (δ : CompactType (compactSymplecticCoordinateAlgebra n)) (hX : X.IsIrreducible)
-    (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)
+    (X : HC.{0} (splitSymplecticPresentation n).pair)
+    (δ : CompactType (compactSymplecticCoordinateAlgebra n)) (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible)
+    (hlow : (originalNativeCompactWeightData n).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
     (hw : (originalNativeCompactWeightData n).IsHighestWeight δ
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))))
-    (h23 : Theorem23Statement (originalSymplecticCartanPair n))
+    (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair n))
 
 local notation "f" => contentChainGrading (signedContent μ)
 local notation "d" => f ∘ signedContent μ

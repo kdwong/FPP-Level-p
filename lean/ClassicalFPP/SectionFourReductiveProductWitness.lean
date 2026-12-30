@@ -98,7 +98,7 @@ section PrescribedProduct
 variable {A₁ A₂ g h : Type u}
   [CommRing A₁] [HopfAlgebra ℝ A₁] [CommRing A₂] [HopfAlgebra ℝ A₂]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {Q₁ : PairCoordinates (ℂ ⊗[ℝ] A₁) g} {Q₂ : PairCoordinates (ℂ ⊗[ℝ] A₂) h}
+  {Q₁ : GKCoordinates (ℂ ⊗[ℝ] A₁) g} [Q₁.Presentation] {Q₂ : GKCoordinates (ℂ ⊗[ℝ] A₂) h} [Q₂.Presentation]
 
 variable {G H : Type u} [Group G] [Group H]
 
@@ -110,11 +110,11 @@ theorem reductiveProduct_spectator_slice_of_scalar
     (γ : PairConjugation (B := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
       (g := g × h) (productPairCoordinates Q₁ Q₂))
     (hγ : ProductConjugationCompatibility γ₁ γ₂ γ)
-    (X : GKModule.{u} (productPairCoordinates Q₁ Q₂))
+    (X : Representations.{u} (productPairCoordinates Q₁ Q₂))
     (HX : X.InvariantHermitianForm γ) (hHX : HX.toForm ≠ 0)
     (ε₁ : G →* WithConv ((ℂ ⊗[ℝ] A₁) →ₐ[ℂ] ℂ))
     (hε₁ : SeparatingPointFamily fun k ↦ (ε₁ k).ofConv)
-    (Y₁ : GKModule.{u} Q₁) (Y₂ : GKModule.{u} Q₂)
+    (Y₁ : Representations.{u} Q₁) (Y₂ : Representations.{u} Q₂)
     (hscalar : ∀ H G : Y₁.InvariantHermitianForm γ₁,
       H.toForm ≠ 0 → G.toForm ≠ 0 → ∃ r : ℝ, r ≠ 0 ∧ G.toForm = (r : ℂ) • H.toForm)
     (F : letI := productRationalTensor Y₁.coaction Y₂.coaction; letI := X.coaction
@@ -168,13 +168,13 @@ theorem reductiveProduct_spectator_slice
     (γ : PairConjugation (B := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
       (g := g × h) (productPairCoordinates Q₁ Q₂))
     (hγ : ProductConjugationCompatibility γ₁ γ₂ γ)
-    (X : GKModule.{u} (productPairCoordinates Q₁ Q₂))
+    (X : Representations.{u} (productPairCoordinates Q₁ Q₂))
     (HX : X.InvariantHermitianForm γ) (hHX : HX.toForm ≠ 0)
     (ε₁ : G →* WithConv ((ℂ ⊗[ℝ] A₁) →ₐ[ℂ] ℂ))
     (hε₁ : SeparatingPointFamily fun k ↦ (ε₁ k).ofConv)
     (hc₁ : ∀ a, Continuous fun k ↦ (ε₁ k).ofConv a)
     (hreal : ∀ k, γ₁.coordinate.point (ε₁ k) = ε₁ k)
-    (Y₁ : GKModule.{u} Q₁) (Y₂ : GKModule.{u} Q₂)
+    (Y₁ : Representations.{u} Q₁) (Y₂ : Representations.{u} Q₂)
     (hI₁ : Y₁.IsIrreducible) (hadm₁ : HasFiniteMultiplicities Y₁.coaction)
     (F : letI := productRationalTensor Y₁.coaction Y₂.coaction; letI := X.coaction
       Hom ℂ (ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂)) (Y₁.V ⊗[ℂ] Y₂.V) X.V)
@@ -195,10 +195,10 @@ theorem reductiveProduct_spectator_slice
         IsRationalProductCompactType τ σ θ → ∀ x ∈ τ.isotypic Y₁.coaction,
           F (x ⊗ₜ[ℂ] w) ∈ θ.isotypic X.coaction :=
   reductiveProduct_spectator_slice_of_scalar γ₁ γ₂ γ hγ X HX hHX ε₁ hε₁ Y₁ Y₂
-    (fun H G hH hG ↦ GKModule.InvariantHermitianForm.pair_exists_nonzero_real_scalar
+    (fun H G hH hG ↦ Representations.InvariantHermitianForm.pair_exists_nonzero_real_scalar
       ε₁ hε₁ hreal H G hc₁ hI₁ hadm₁ hH hG)
     F hF hL H₀ hH₀ ε₂ hε₂ σ
-    (fun H hH ↦ GKModule.InvariantHermitianForm.pair_occurring_type_has_nonisotropic_vector
+    (fun H hH ↦ Representations.InvariantHermitianForm.pair_occurring_type_has_nonisotropic_vector
       ε₂ hε₂ hreal₂ H hc₂ hI₂ hH σ hσ)
 
 end PrescribedProduct
@@ -212,14 +212,14 @@ variable {A₁ A₂ g h G K Z : Type u}
   [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K] [CompactSpace K]
   [MeasurableSpace K] [BorelSpace K]
   [AddCommGroup Z] [Module ℂ Z]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₁) g} {Q : PairCoordinates (ℂ ⊗[ℝ] A₂) h}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₁) g} [P.Presentation] {Q : GKCoordinates (ℂ ⊗[ℝ] A₂) h} [Q.Presentation]
 
 /-- Opposite form signs in two full isotypic spaces of one factor give
 opposite signs in the corresponding actual rational product types of the
 same target representation. A single nonisotropic vector in the specified
 spectator type suffices; its form value may have either sign. -/
 theorem reductiveProduct_opposite_sign_witnesses
-    (U : GKModule.{u} P) (W : GKModule.{u} Q)
+    (U : Representations.{u} P) (W : Representations.{u} Q)
     (γ₁ : PairConjugation P) (γ₂ : PairConjugation Q)
     (HU : U.InvariantHermitianForm γ₁) (HW : W.InvariantHermitianForm γ₂)
     (hW : W.IsIrreducible) (hHW : HW.toForm ≠ 0)
@@ -249,7 +249,7 @@ theorem reductiveProduct_opposite_sign_witnesses
   obtain ⟨θ₀, hθ₀⟩ := exists_rationalProductCompactType ε₁ ε₂ hε₁ hε₂ τ₀ σ
   obtain ⟨θ₁, hθ₁⟩ := exists_rationalProductCompactType ε₁ ε₂ hε₁ hε₂ τ₁ σ
   obtain ⟨w, hw, hnw⟩ :=
-    GKModule.InvariantHermitianForm.pair_occurring_type_has_nonisotropic_vector
+    Representations.InvariantHermitianForm.pair_occurring_type_has_nonisotropic_vector
       ε₂ hε₂ hreal₂ HW hc₂ hW hHW σ hσ
   have hmem (τ : CompactType A₁) (θ : CompactType (A₁ ⊗[ℝ] A₂))
       (hθ : IsRationalProductCompactType τ σ θ)

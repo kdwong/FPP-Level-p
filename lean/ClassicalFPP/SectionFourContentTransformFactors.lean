@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourContentTransformSelectedWeights
 import ClassicalFPP.SectionFourAdaptedLeviForm
 import ClassicalFPP.SectionFourGradedProductSpectator
@@ -5,6 +7,7 @@ import ClassicalFPP.SectionFourGradedProductSpectator
 /-! Actual factors and the prescribed spectator at one transformed content level. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups WithConv TauCeti.Comodule
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
@@ -14,7 +17,7 @@ set_option quotPrecheck false
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 
@@ -51,9 +54,8 @@ theorem contentTransformCommonDeterminant_unitary
 
 variable (C : BottomLayerCartan (originalNativeCompactWeightData n)
   (contentTransformParabolic n μ hμ F hmono hodd hs))
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
-  (I : BottomLayerInput C X) (h23 : Theorem23Statement (originalSymplecticCartanPair n))
+  (X : HC.{0} (splitSymplecticPresentation n).pair)
+  (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair n))
   (a : ℝ) (ha : 0 < a)
 local notation "Z" => I.selectedLevi h23
 local notation "κ" => parabolicCharacterWeight C (χ)
@@ -74,16 +76,16 @@ abbrev ContentTransformSelectedLeviFactors :=
 local notation "Factors" => ContentTransformSelectedLeviFactors n μ hμ F hmono hodd hs C X I h23 a ha
 
 theorem contentTransformSelectedLevi_exists_twisted_form
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate) :
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation n) X) (hH : H.Nondegenerate) :
     ∃ b : (T).InvariantHermitianForm ((Q).leviPairConjugation C.realAdjoint),
       b.toForm.Nondegenerate := by
-  obtain ⟨b, hb⟩ := (BottomLayerInput.selectedLevi_hermiticity I h23).mp ⟨H, hH⟩
+  obtain ⟨b, hb⟩ := (ABPTV.BottomLayerInput.selectedLevi_hermiticity I h23).mp ⟨H, hH⟩
   exact ⟨pairCharacterTwistForm χ _
     (contentTransformCommonDeterminant_unitary n μ hμ F hmono hodd hs C.realAdjoint)
     (Z).inducing b, hb⟩
 
 theorem contentTransformSelectedLevi_factors_exist
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate) : Nonempty (Factors) := by
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation n) X) (hH : H.Nondegenerate) : Nonempty (Factors) := by
   obtain ⟨b, hb⟩ := contentTransformSelectedLevi_exists_twisted_form n μ hμ F hmono hodd hs
     C X I h23 H hH
   exact originalAdaptedLevi_factors_exist μ hμ c hs

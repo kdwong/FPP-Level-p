@@ -361,8 +361,7 @@ theorem exists_planeWall_symmetricCoaction
     have hn := congrArg (fun tangent : lemma47OriginalSplitLeviLie n y ↦ tangent.val)
       (differential_natural D J Y).symm
     have hn' := (differential_natural D U (f Y)).symm
-    have h := (LinearMap.congr_fun ((lemma47SplitAdjointModule y).differential D)
-      ((f Y).val)).symm
+    have h := lemma47SplitAmbient_differential y D (f Y).val
     change _ = ⁅((P y).inclusion D).val,(j Y.val).val⁆ at h
     refine hn.trans (hn'.trans (h.trans ?_))
     rw [hD]

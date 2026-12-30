@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourSignCompactOperator
 
 /-! Frobenius evaluation and injectivity on the detecting multiplicities

@@ -17,9 +17,9 @@ namespace ClassicalFPP.SectionSix
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-open CategoryTheory GKModule
+open CategoryTheory Representations
 variable {B g : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} {θ : g ≃ₗ⁅ℂ⁆ g} {X Y : GKModule.{0} P}
+  {P : GKCoordinates B g} [P.Presentation] {θ : g ≃ₗ⁅ℂ⁆ g} {X Y : Representations.{0} P}
 
 local notation "Points" => WithConv (B →ₐ[ℂ] ℂ)
 
@@ -58,7 +58,7 @@ theorem TwistInvariant.of_compact_correction
 
 /-- A central compact element implementing the involution suffices
 for every module, regardless of irreducibility. -/
-theorem TwistInvariant.of_inner (X : GKModule.{0} P)
+theorem TwistInvariant.of_inner (X : Representations.{0} P)
     (hB : AlgebraicPointsSeparate B) (k : Points)
     (hk : ∀ q, k * q = q * k)
     (he : ∀ x, atPoint k.ofConv P.adjoint x = θ x) :

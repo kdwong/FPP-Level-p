@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 import Mathlib.Order.Hom.PowersetCard

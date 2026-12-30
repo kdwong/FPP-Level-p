@@ -1,5 +1,6 @@
 import Lean.Elab.Tactic.ElabTerm
 import Lean.Meta.AppBuilder
+import AlgebraicFPP.Symplectic.ProjectionFromPresentation
 import ClassicalFPP.SectionFourZeroPrincipalHaarTrace
 import ClassicalFPP.SectionFourLemma47Normalization
 import ClassicalFPP.SectionFourContentStagesRelativeData
@@ -28,10 +29,10 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 private abbrev ordinaryParameterCompactComparison
     {C E k l : Type} [CommRing C] [HopfAlgebra ℂ C] [CommRing E] [HopfAlgebra ℂ E]
     [LieRing k] [LieAlgebra ℂ k] [LieRing l] [LieAlgebra ℂ l]
-    {M : PairCoordinates C k} {L : PairCoordinates E l}
+    {M : GKCoordinates C k} [M.Presentation] {L : GKCoordinates E l} [L.Presentation]
     (N : OrdinaryInduction.NormalizedData M L)
     (hM : EnvelopingCoaction.PreservesBracket M.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{0} L)
     (χ' : PairCharacter N.parabolicData.parabolicPair) : Prop :=
   let U := (N.parameterFunctor χ hM).obj Z
   let V := (N.parameterFunctor χ' hM).obj Z
@@ -44,14 +45,14 @@ private abbrev ordinaryParameterCompactComparison
 private abbrev ordinaryParameterEvaluationIso
     {C E k l : Type} [CommRing C] [HopfAlgebra ℂ C] [CommRing E] [HopfAlgebra ℂ E]
     [LieRing k] [LieAlgebra ℂ k] [LieRing l] [LieAlgebra ℂ l]
-    {M : PairCoordinates C k} {L : PairCoordinates E l}
+    {M : GKCoordinates C k} [M.Presentation] {L : GKCoordinates E l} [L.Presentation]
     (N : OrdinaryInduction.NormalizedData M L)
     (hM : EnvelopingCoaction.PreservesBracket M.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{0} L)
     (N' : OrdinaryInduction.NormalizedData M L)
     (χ' : PairCharacter N'.parabolicData.parabolicPair) : Prop :=
   ∃ E : (N.parameterFunctor χ hM).obj Z ≅ (N'.parameterFunctor χ' hM).obj Z,
-    (N'.parameterEvaluation hM χ' Z).comp (GKModule.linearMap E.hom) =
+    (N'.parameterEvaluation hM χ' Z).comp (Representations.linearMap E.hom) =
       N.parameterEvaluation hM χ Z
 
 private local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
@@ -82,7 +83,7 @@ theorem zeroSignFlag_stable (p : B →ₐ[ℂ] ℂ) (X : g) (hX : X ∈ D) :
     zeroSignPointDiagonal n p i * entry * zeroSignPointDiagonal n p j) hz).trans (by simp)
 
 /-- The actual sign coaction on the parabolic of any signed flag. -/
-def zeroSignFlagParabolicPair : PairCoordinates B D where
+def zeroSignFlagParabolicPair : GKCoordinates B D where
   inclusion := 0
   adjoint :=
     letI := (O).adjoint
@@ -98,36 +99,34 @@ theorem zeroSignFlagParabolic_adjoint :
   (subcomoduleOfAlgebraicPoints («B» := B) (V := g) (zeroSign_algebraicPointsSeparate n) (O).adjoint
     (D).toSubmodule (zeroSignFlag_stable a)).subtype.map_coact
 
+theorem zeroSignFlagParabolic_inclusion :
+    (D).incl.comp (Q).inclusion = (O).inclusion := by
+  apply LieHom.ext
+  intro X
+  rw [zeroSign_tangent_eq_zero X, map_zero, map_zero]
+
+instance (priority := 100) zeroSignFlagParabolicPresentation : (Q).Presentation :=
+  (zeroSignAmbientPresentation n).subalgebra (Q)
+    (zeroSignFlagParabolic_inclusion a) (zeroSignFlagParabolic_adjoint a)
+
 set_option maxHeartbeats 4000000 in
 /-- For a regular flag this is its ordinary normalized inducing datum
 with the original finite sign coefficient and the split spectrum in the
 continuous character. -/
 def zeroSignFlagNormalizedData : OrdinaryInduction.NormalizedData (P).pairCoordinates T := by
-  have hO := zeroSignAmbient_preservesBracket n
-  have hQ : EnvelopingCoaction.PreservesBracket (Q).adjoint :=
-    EnvelopingCoaction.preservesBracket_of_injective (Q).adjoint (O).adjoint
-      hO (D).incl Subtype.val_injective (zeroSignFlagParabolic_adjoint a)
-  let N := relativeDataOfProjection (P).pairCoordinates T (O)
+  let N := relativeDataFromPresentation (P).pairCoordinates T (O)
     (coordinatePairRestriction (P).pairCoordinates (zeroSignRestriction n)) (D) (Q)
-    (by ext X; rw [zeroSign_tangent_eq_zero X]; simp)
+    (zeroSignFlagParabolic_inclusion a)
     (zeroSignFlagParabolic_adjoint a) 0 (by ext X i; exact Fin.elim0 i)
     (by
       apply LinearMap.ext
       intro X
       change (0 : D →ₗ[ℂ] (Fin 0 → ℂ)).rTensor B ((Q).adjoint.coact X) =
         (T).adjoint.coact (0 : Fin 0 → ℂ)
-      rw [LinearMap.rTensor_zero, LinearMap.zero_apply, map_zero]) hO hQ
-    (fun X Y ↦ by rw [zeroSign_tangent_eq_zero X]; simp [tangentFunctional])
-    (fun X Y ↦ by
-      have hX : X = 0 := funext fun i ↦ Fin.elim0 i
-      have hY : Y = 0 := funext fun i ↦ Fin.elim0 i
-      subst X
-      subst Y
-      simp)
-    (fun X Y ↦ funext fun i ↦ Fin.elim0 i)
+      rw [LinearMap.rTensor_zero, LinearMap.zero_apply, map_zero])
   exact OrdinaryInduction.normalizedDataOfTraceZero N (fun X ↦ by
-    rw [zeroSign_tangent_eq_zero X]
-    simp)
+    rw [zeroSign_tangent_eq_zero X, map_zero N.parabolicPair.inclusion,
+      map_zero N.radical.action, map_zero])
 
 variable (ha : Function.Injective (OrdinaryInduction.splitDiagonalWeights (R := ℝ) a))
 
@@ -149,15 +148,15 @@ private theorem zeroSignFlag_mul_diagonal (X Y : D) (i : Fin n ⊕ Fin n) :
 regardless of the signed order of the flag. -/
 def zeroSignFlagDiagonal : D →ₗ⁅ℂ⁆ (Fin n → ℂ) where
   toFun X i := (e X.val).val (.inl i) (.inl i)
-  map_add' X Y := by funext i; change (e (X.val + Y.val)).val _ _ = _; rw [map_add] <;> rfl
-  map_smul' c X := by funext i; change (e (c • X.val)).val _ _ = _; rw [map_smul] <;> rfl
+  map_add' X Y := by funext i; change (e (X.val + Y.val)).val _ _ = _; rw [map_add]; rfl
+  map_smul' c X := by funext i; change (e (c • X.val)).val _ _ = _; rw [map_smul]; rfl
   map_lie' := by
     intro X Y
     funext i
     change (e ⁅X.val, Y.val⁆).val (.inl i) (.inl i) = _
     rw [LieEquiv.map_lie]
     change ((e X.val).val * (e Y.val).val - (e Y.val).val * (e X.val).val) (.inl i) (.inl i) = _
-    rw [Matrix.sub_apply, zeroSignFlag_mul_diagonal a ha, zeroSignFlag_mul_diagonal a ha] <;> rfl
+    rw [Matrix.sub_apply, zeroSignFlag_mul_diagonal a ha, zeroSignFlag_mul_diagonal a ha]; rfl
 
 private theorem zeroSignFlagDiagonal_atPoint (p : B →ₐ[ℂ] ℂ) (X : D) :
     zeroSignFlagDiagonal a ha (atPoint p (Q).adjoint X) = zeroSignFlagDiagonal a ha X := by
@@ -212,14 +211,14 @@ def zeroSignFlagParameter (ν : Module.Dual ℂ (Fin n → ℂ)) : PairCharacter
   tangent := by intro signTangent; rw [zeroSign_tangent_eq_zero signTangent]; simp [tangentFunctional]
 
 /-- Normalized algebraic ordinary induction at a regular signed flag. -/
-def zeroSignFlagPrincipal (Z : GKModule.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ)) :
-    GKModule.{0} (P).pairCoordinates :=
+def zeroSignFlagPrincipal (Z : Representations.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ)) :
+    Representations.{0} (P).pairCoordinates :=
   ((zeroSignFlagNormalizedData a).parameterFunctor (zeroSignFlagParameter a ha ν)
     (P).preservesBracket).obj Z
 
 /-- The ordinary normalized compact fibres of a regular signed flag
 are canonically identified by their evaluations in the sign coefficient. -/
-theorem zeroSignFlagPrincipal_compactEquiv (Z : GKModule.{0} T)
+theorem zeroSignFlagPrincipal_compactEquiv (Z : Representations.{0} T)
     (ν ν' : Module.Dual ℂ (Fin n → ℂ)) :
     ordinaryParameterCompactComparison (zeroSignFlagNormalizedData a) (P).preservesBracket
       (zeroSignFlagParameter a ha ν) Z (zeroSignFlagParameter a ha ν') := by
@@ -294,7 +293,7 @@ inducing evaluation used in the normalized ordinary construction. -/
 theorem zeroSignFlagPrincipal_exists_iso
     (N : OrdinaryInduction.NormalizedData (P).pairCoordinates T)
     (χ : PairCharacter N.parabolicData.parabolicPair) (hχ : (χ.value : B) = 1)
-    (Z : GKModule.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ))
+    (Z : Representations.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ))
     (hD : N.parabolicData.parabolic = D)
     (hr : N.parabolicData.compact.coordinate = zeroSignRestriction n)
     (h₀ : N.parabolicData.projection = 0)
@@ -333,7 +332,7 @@ theorem zeroSignFlagPrincipal_exists_iso
 
 
 /-- The first chamber of the gallery is the original module of Lemma 4.4. -/
-theorem zeroSignFlagPrincipal_initial_iso (Z : GKModule.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ)) :
+theorem zeroSignFlagPrincipal_initial_iso (Z : Representations.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ)) :
     let x := zeroPrincipalSplitGrading n
     let hx : Function.Injective (OrdinaryInduction.splitDiagonalWeights (R := ℝ) x) :=
       zeroSplitDiagonal_injective n
@@ -351,7 +350,7 @@ theorem zeroSignFlagPrincipal_same_chamber (b : Fin n → ℝ)
     (h : ∀ i j : Fin n ⊕ Fin n, w i < w j ↔
       OrdinaryInduction.splitDiagonalWeights (R := ℝ) b i <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ) b j)
-    (Z : GKModule.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ)) :
+    (Z : Representations.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ)) :
     ordinaryParameterEvaluationIso (zeroSignFlagNormalizedData a) (P).preservesBracket
       (zeroSignFlagParameter a ha ν) Z (zeroSignFlagNormalizedData b)
       (zeroSignFlagParameter b hb ν) := by

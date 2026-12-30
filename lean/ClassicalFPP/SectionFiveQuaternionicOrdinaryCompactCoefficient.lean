@@ -74,6 +74,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- The prescribed original compact factors define a point of the full
 actual ordinary compact inducing group. -/

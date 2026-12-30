@@ -1,3 +1,6 @@
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
+import AlgebraicFPP.HCSectionThree
 import ClassicalFPP.SectionSixProposition62
 import ClassicalFPP.SectionSixProposition64
 import ClassicalFPP.SectionSixBottomInput
@@ -7,6 +10,7 @@ import ClassicalFPP.SectionSixSelectedMoving
 /-! Integral orthogonal modules at the proper content parabolic. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Representation UniversalEnvelopingAlgebra Langlands.RealCoveringGroups
   ClassicalFPP.RationalComodule
 open scoped TensorProduct Classical
@@ -25,10 +29,10 @@ variable {a b ε δ : ℕ} [Subsingleton (Fin ε)] [Subsingleton (Fin δ)]
   [FiniteDimensional ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
   [IsSemisimple ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
   [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
-  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b)))
+  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))) [ρP : P.pairCoordinates.Presentation]
   (hθ : P.theta = signatureRealCartan (Fin ε) (Fin a) (Fin δ) (Fin b))
-  {B V : Type} [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
-  (D : CompactWeightData P) (Q : ProperThetaStableParabolic P B) (C : BottomLayerCartan D Q)
+  {B : Type} [CommRing B] [HopfAlgebra ℂ B]
+  (D : CompactWeightData P) (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
   (hD : D.h = signatureStandardCompactCartan (Fin ε) (Fin a) (Fin δ) (Fin b) P)
 
 local notation "basis₀" => signatureChosenCompactDualBasis (Fin ε) (Fin a) (Fin δ) (Fin b) P D hθ hD
@@ -36,15 +40,15 @@ local notation "basis₁" => signatureOriginalFullCartanDualBasis (Fin ε) (Fin 
   P hθ D Q C hD
 
 variable {α : Weight a} {β : Weight b}
-  {X : HarishChandraAction P V} {μ : CompactType A₀} (h23 : Theorem23Statement P)
+  {X : HC.{0} ρP.pair} {μ : CompactType A₀} (h23 : ABPTV.Theorem23Statement P)
   (hε : ε ≤ 1) (hδ : δ ≤ 1)
   (hα : Antitone α) (hβ : Antitone β)
   (hdim : 2 * zeroLength β + δ ≤ 2 * zeroLength α + ε)
-  (hX : X.IsIrreducible) (hlow : D.IsLowest X.compactAction μ)
+  (hX : (ABPTV.inCoordinates ρP X).IsIrreducible) (hlow : D.IsLowest (ABPTV.inCoordinates ρP X).coaction μ)
   (hμ : D.IsHighestWeight μ (integralRows (signatureChosenCompactDualBasis (Fin ε) (Fin a) (Fin δ) (Fin b) P D hθ hD) α β))
   (rule : OrthogonalVectorRule (signatureChosenCompactDualBasis (Fin ε) (Fin a) (Fin δ) (Fin b) P D hθ hD) ε δ)
-  (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-  (Λ : Q.C.DominantRealParameter) (hχ : X.HasInfinitesimalCharacter Λ.centralCharacter)
+  (H : ABPTV.InvariantHermitianForm ρP X) (hH : H.Nondegenerate)
+  (Λ : Q.C.DominantRealParameter) (hχ : HasInfinitesimalCharacter X.obj.lieAction Λ.centralCharacter)
   (ν : Exponents (smallRow β (zeroLength α) ε δ) δ)
 
 local notation "datum" => retainedDatum hβ hdim ν
@@ -65,15 +69,15 @@ shifted parameter of that constituent. -/
 theorem selected_content_conclusion
     (hstage : SingularizationAt X Q (ψ))
     (hgood : ∀ {B' : Type} [CommRing B'] [HopfAlgebra ℂ B']
-      (Q' : ProperThetaStableParabolic P B'), GoodRangeInductionIrreducibilityStatement Q')
+      (Q' : ProperThetaStableParabolic P B') [Q'.ambientPair.Presentation], GoodRangeInductionIrreducibilityStatement Q')
     (hpar : RetainedSpectrum α β ε δ (datum) (values))
     (hz : (datum).SplitZero)
     (chains : ∀ i, 0 < integralContents α β ε δ i →
       ∃ T : PositiveChain α β ε δ (values), T.Contains i ∧ T.Located (basis₀) X μ h23)
     (hord : ∀ I, (datum).Admissible I → ∃ T : (datum).Column I,
       T.Realization (basis₀) X μ h23 α β ε δ)
-    (hno : ¬ X.HasProperWeaklyGoodRangeRealization) (hout : Λ.OutsideFPP) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
+    (hno : ¬ ABPTV.HasProperWeaklyGoodRangeRealization ρP X) (hout : Λ.OutsideFPP) :
+    IndefiniteOn H.toForm (ABPTV.firstLevel ρP D X) := by
   obtain ⟨hd, hv, _⟩ := matched_spectrum hα hβ hε hδ hdim ν (values) hpar
   have hr : RealRows (basis₀) := signature_real_rows P hθ D hD
   have hgrad := signature_grading_coordinates P hθ D Q C hD hg

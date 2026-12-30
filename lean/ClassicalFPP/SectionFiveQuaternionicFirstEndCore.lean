@@ -1,3 +1,6 @@
+import AlgebraicFPP.Symplectic.RestrictedParameterLift
+import AlgebraicFPP.Symplectic.RestrictedSpectralRelation
+import AlgebraicFPP.Symplectic.RestrictedParameterAction
 import ClassicalFPP.SectionFiveQuaternionicFirstEndParabolic
 
 /-! Evaluation of the restricted standard representation on the first quaternionic line. -/
@@ -59,6 +62,8 @@ private local instance : CommRing Coord := inferInstance
 private local instance : Algebra ℂ Coord := inferInstance
 private local instance : Module ℂ Coord := Algebra.toModule
 private local instance : HopfAlgebra ℂ Coord := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d₀).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d₀
 
 attribute [local irreducible] quaternionicResidualOrdinaryNormalizedData
   OrdinaryInduction.NormalizedData.parameterFunctor
@@ -67,84 +72,59 @@ attribute [local irreducible] quaternionicResidualOrdinaryNormalizedData
 def quaternionicFirstEndRestrictedStandardAction (lam : Weight s) (x : Fin s → ℝ) :
     g 1 m →ₗ⁅ℂ⁆ Module.End ℂ (S lam x).V := (S lam x).action.comp (f)
 
-theorem quaternionicFirstEndEvaluation_parabolic (lam : Weight s) (x : Fin s → ℝ)
-    (X : q₁) (w : (S lam x).V) :
-    (ev lam x) (quaternionicFirstEndRestrictedStandardAction n m lam x X.val w) =
-      quaternionicFirstEndNormalizedInducingAction n m lam x X ((ev lam x) w) := by
-  let Y := quaternionicFirstEndNormalizedParabolicHom n m X
-  change (ev lam x) ((S lam x).action Y.val w) = (W lam x).action Y ((ev lam x) w)
-  exact ((N).parameterEvaluation_action (P).preservesBracket (χ lam x) (Coeff lam) Y w).trans
-    ((N).parameterFibre_action (χ lam x) (Coeff lam) Y ((ev lam x) w)).symm
+abbrev quaternionicFirstEndEvaluation_parabolic (lam : Weight s) (x : Fin s → ℝ) :=
+  (P).restricted_parameter_action (quaternionicResidualOrdinaryLeviPair s m d₀)
+    (N) (χ lam x) (Coeff lam) q₁ (f)
+    (quaternionicFirstEndNormalizedParabolicHom n m)
+    (quaternionicFirstEndNormalizedParabolicHom_val n m)
 
 /-- The actual original full standard module maps to end coinduction
 by the established adjunction, preserving the original evaluation. -/
-def quaternionicFirstEndToCoinduction (lam : Weight s) (x : Fin s → ℝ) :
-    (S lam x).V →ₗ[ℂ] envelopingCoinduced q₁
-      (quaternionicFirstEndNormalizedInducingAction n m lam x) :=
-  EnvelopingCoinduction.lift q₁ (quaternionicFirstEndNormalizedInducingAction n m lam x)
-    (quaternionicFirstEndRestrictedStandardAction n m lam x) (ev lam x)
-    (quaternionicFirstEndEvaluation_parabolic n m lam x)
+abbrev quaternionicFirstEndToCoinduction (lam : Weight s) (x : Fin s → ℝ) :=
+  (P).restrictedInductionLift (quaternionicResidualOrdinaryLeviPair s m d₀)
+    (N) (χ lam x) (Coeff lam) q₁ (f)
+    (quaternionicFirstEndNormalizedParabolicHom n m)
+    (quaternionicFirstEndNormalizedParabolicHom_val n m)
 
-theorem quaternionicFirstEndToCoinduction_evaluation (lam : Weight s) (x : Fin s → ℝ)
-    (w : (S lam x).V) :
-    EnvelopingCoinduction.counit q₁ (quaternionicFirstEndNormalizedInducingAction n m lam x)
-        (quaternionicFirstEndToCoinduction n m lam x w) = (ev lam x) w := by
-  unfold quaternionicFirstEndToCoinduction
-  exact EnvelopingCoinduction.counit_lift q₁ (quaternionicFirstEndNormalizedInducingAction n m lam x)
-    (quaternionicFirstEndRestrictedStandardAction n m lam x) (ev lam x)
-    (quaternionicFirstEndEvaluation_parabolic n m lam x) w
+abbrev quaternionicFirstEndToCoinduction_evaluation (lam : Weight s) (x : Fin s → ℝ) :=
+  (P).restrictedInductionLift_counit (quaternionicResidualOrdinaryLeviPair s m d₀)
+    (N) (χ lam x) (Coeff lam) q₁ (f)
+    (quaternionicFirstEndNormalizedParabolicHom n m)
+    (quaternionicFirstEndNormalizedParabolicHom_val n m)
 
-theorem quaternionicFirstEndToCoinduction_action (lam : Weight s) (x : Fin s → ℝ)
-    (X : g 1 m) (w : (S lam x).V) :
-    quaternionicFirstEndToCoinduction n m lam x
-        (quaternionicFirstEndRestrictedStandardAction n m lam x X w) =
-      EnvelopingCoinduction.action q₁ (quaternionicFirstEndNormalizedInducingAction n m lam x) X
-        (quaternionicFirstEndToCoinduction n m lam x w) := by
-  unfold quaternionicFirstEndToCoinduction
-  exact EnvelopingCoinduction.lift_intertwines q₁ (quaternionicFirstEndNormalizedInducingAction n m lam x)
-    (quaternionicFirstEndRestrictedStandardAction n m lam x) (ev lam x)
-    (quaternionicFirstEndEvaluation_parabolic n m lam x) X w
+abbrev quaternionicFirstEndToCoinduction_action (lam : Weight s) (x : Fin s → ℝ) :=
+  (P).restrictedInductionLift_action (quaternionicResidualOrdinaryLeviPair s m d₀)
+    (N) (χ lam x) (Coeff lam) q₁ (f)
+    (quaternionicFirstEndNormalizedParabolicHom n m)
+    (quaternionicFirstEndNormalizedParabolicHom_val n m)
 
-set_option maxHeartbeats 750000 in
-/-- On a component on which the square of the end split adjoint action
-is multiplication by r squared, positive-radical vanishing determines the
-evaluated noncompact action from its bracket with the split element. -/
-theorem quaternionicFirstEndEvaluation_spectral_relation
-    (lam : Weight s) (x : Fin s → ℝ) (r : ℝ) (hr : 0 < r)
-    (Y : g 1 m) (hY : ⁅H₁, ⁅H₁, Y⁆⁆ = (r : ℂ) ^ 2 • Y)
-    (w : (S lam x).V) :
-    (r : ℂ) • (ev lam x) ((S lam x).action ((f) Y) w) +
-        (ev lam x) ((S lam x).action ((f) ⁅H₁, Y⁆) w) = 0 := by
-  let U : g 1 m := (r : ℂ) • Y + ⁅H₁, Y⁆
-  have eigen {V : Type} [AddCommGroup V] [Module ℂ V] (D : Module.End ℂ V)
-      (v : V) (hv : D (D v) = (r : ℂ) ^ 2 • v) :
-      D ((r : ℂ) • v + D v) = (r : ℂ) • ((r : ℂ) • v + D v) := by
-    rw [map_add, map_smul, hv, smul_add, smul_smul, pow_two, add_comm]
-  have hU : ⁅H₁, U⁆ = (r : ℂ) • U := eigen (LieAlgebra.ad ℂ (g 1 m) H₁) Y hY
+private theorem first_end_eigen_radical (r : ℝ) (hr : 0 < r)
+    (U : g 1 m) (hU : ⁅H₁, U⁆ = (r : ℂ) • U) :
+    U ∈ quaternionicResidualOrdinaryRadical 1 m d₁ := by
   have hd : d₁ = ![1] := by
     ext i
     fin_cases i
     norm_num [quaternionicResidualRegularParameters]
-  have hrad : U ∈ quaternionicResidualOrdinaryRadical 1 m d₁ := by
-    change U ∈ (quaternionicResidualOrdinaryRadical 1 m d₁).toSubmodule
-    rw [quaternionicResidualOrdinaryRadical_eigenspaces]
-    apply Submodule.mem_iSup_of_mem r
-    apply Submodule.mem_iSup_of_mem hr
-    apply Module.End.mem_eigenspace_iff.mpr
-    change ⁅(1 : ℂ) ⊗ₜ[ℝ] quaternionicResidualSplitElement 1 m d₁, U⁆ = _
-    simpa only [hd] using hU
-  let qU : q₁ := ⟨U, quaternionicResidualOrdinaryRadical_le_parabolic 1 m d₁ hrad⟩
-  have he : (ev lam x) ((S lam x).action ((f) U) w) = 0 :=
-    (quaternionicFirstEndEvaluation_parabolic n m lam x qU w).trans
-      (quaternionicFirstEndNormalizedInducingAction_radical n m lam x qU hrad ((ev lam x) w))
-  let ε : (S lam x).V →ₗ[ℂ] (Coeff lam).V := ev lam x
-  let Φ : g 1 m →ₗ[ℂ] (Coeff lam).V :=
-    ε.comp ((quaternionicFirstEndRestrictedStandardAction n m lam x).toLinearMap.flip w)
-  have linear {V V₂ : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup V₂] [Module ℂ V₂]
-      (A : V →ₗ[ℂ] V₂) (c : ℂ) (u v : V) (h : A (c • u + v) = 0) :
-      c • A u + A v = 0 := by
-    rwa [map_add, map_smul] at h
-  exact linear Φ (r : ℂ) Y ⁅H₁, Y⁆ he
+  change U ∈ (quaternionicResidualOrdinaryRadical 1 m d₁).toSubmodule
+  rw [quaternionicResidualOrdinaryRadical_eigenspaces]
+  apply Submodule.mem_iSup_of_mem r
+  apply Submodule.mem_iSup_of_mem hr
+  apply Module.End.mem_eigenspace_iff.mpr
+  change ⁅(1 : ℂ) ⊗ₜ[ℝ] quaternionicResidualSplitElement 1 m d₁, U⁆ = _
+  simpa only [hd] using hU
+
+/-- Positive radical vanishing on an end eigenspace determines the
+corresponding evaluated noncompact action. -/
+abbrev quaternionicFirstEndEvaluation_spectral_relation
+    (lam : Weight s) (x : Fin s → ℝ) (r : ℝ) (hr : 0 < r) :=
+  (P).restricted_spectral_relation (quaternionicResidualOrdinaryLeviPair s m d₀)
+    (N) (χ lam x) (Coeff lam) q₁ (f)
+    (quaternionicFirstEndNormalizedParabolicHom n m)
+    (quaternionicFirstEndNormalizedParabolicHom_val n m) (H₁) r
+    (fun U ↦ U ∈ quaternionicResidualOrdinaryRadical 1 m d₁)
+    (first_end_eigen_radical m r hr)
+    (fun _ hu ↦ quaternionicResidualOrdinaryRadical_le_parabolic 1 m d₁ hu)
+    (quaternionicFirstEndNormalizedInducingAction_radical n m lam x)
 
 end NormalizedEnd
 

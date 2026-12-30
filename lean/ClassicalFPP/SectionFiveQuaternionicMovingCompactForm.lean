@@ -78,6 +78,8 @@ private local instance : CommRing Coord := inferInstance
 private local instance : Algebra ℂ Coord := inferInstance
 private local instance : Module ℂ Coord := Algebra.toModule
 private local instance : HopfAlgebra ℂ Coord := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m (quaternionicResidualRegularParameters s)).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m (quaternionicResidualRegularParameters s)
 private local instance sourceCoordinateCommRing : CommRing A := inferInstance
 private local instance sourceCoordinateAlgebra : Algebra ℂ A := inferInstance
 private local instance sourceCoordinateModule : Module ℂ A := Algebra.toModule

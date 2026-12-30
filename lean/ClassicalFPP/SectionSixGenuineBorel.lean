@@ -19,7 +19,7 @@ open SectionFour
 universe u
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {F : UnitarySignatureContext P p q}
   {C : UnitaryMatrixCoordinates F} {d : UnitaryBlockDatum p q}
   {B D : Type u} [CommRing B] [HopfAlgebra ℂ B] [CommRing D] [HopfAlgebra ℂ D]
   (Q : C.BlockInductionCoordinates d B D)
@@ -49,7 +49,7 @@ nontrivial kernel element acts by minus the identity. The action on
 each hyperbolic pair is the same on the two coefficients, with the
 assigned exponent and the modular correction retained. -/
 theorem lemma61_genuine_coefficient (hD : AlgebraicPointsSeparate D) (hd : d.IsValid) :
-    ∃ W : GKModule.{u} Q.borelPair, Q.HasInducingCharacter W ∧
+    ∃ W : Representations.{u} Q.borelPair, Q.HasInducingCharacter W ∧
       HasGenuineInducingCharacter Q (π) (z₀) (genuine (χ) W) ∧
       (∀ w : W.V, atPoint (minusPoint (χ)) (genuine (χ) W).coaction w = -w) ∧
       (∀ (k : Fin d.length) (r : Fin (min (d.block k).topSize (d.block k).bottomSize))
@@ -57,7 +57,7 @@ theorem lemma61_genuine_coefficient (hD : AlgebraicPointsSeparate D) (hd : d.IsV
           W.action (splitElement Q k r) w ∧
           W.action (splitElement Q k r) w =
             ((2 : ℂ) * (((d.block k).exponent r + d.splitRho (upperSlot k r) : ℝ) : ℂ)) • w) ∧
-      ∀ V : GKModule.{u} (pair (χ)), HasGenuineInducingCharacter Q (π) (z₀) V →
+      ∀ V : Representations.{u} (pair (χ)), HasGenuineInducingCharacter Q (π) (z₀) V →
         Nonempty (V ≅ genuine (χ) W) := by
   obtain ⟨W, hW⟩ := exists_unitary_full_inducing_coefficient Q hD hd
   have hg : HasGenuineInducingCharacter Q (π) (z₀) (genuine (χ) W) :=

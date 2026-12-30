@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.RotationEigenPoint
 import ClassicalFPP.SectionFourOriginalPairConjugation
 import ClassicalFPP.SectionFourOriginalUnitaryRealForm
 import ClassicalFPP.HermitianInertia
@@ -88,15 +89,10 @@ theorem originalPositiveFactorCompactForm_invariant
     originalPositiveFactorCompactForm p q a ha
       (atPoint ((γ).coordinate.point f).ofConv (E).coaction v)
       (atPoint f.ofConv (E).coaction w) = originalPositiveFactorCompactForm p q a ha v w := by
-  have hn (f : B →ₐ[ℂ] ℂ) (v : (E).V) :
-      atPoint f (originalCompactLeviDefiningGKModule (p + q) c).coaction v.val =
-        (atPoint f (E).coaction v).val := by
-    exact atPoint_natural f (S).inclusion (S).inclusion_intertwines.2.symm v
-  change matrixSesquilinear (1 : N)
-    (atPoint ((γ).coordinate.point f).ofConv (E).coaction v).val
-    (atPoint f.ofConv (E).coaction w).val = matrixSesquilinear (1 : N) v.val w.val
-  rw [← hn, ← hn]
-  exact originalCompactLeviDefining_compact_form (p + q) c f v.val w.val
+  have hn := originalRotationEigenspace_point (p + q) c hB ((a : ℂ) * Complex.I)
+  exact (congrArg₂ (fun x y ↦ matrixSesquilinear (1 : N) x y)
+    (hn ((γ).coordinate.point f).ofConv v).symm (hn f.ofConv w).symm).trans
+      (originalCompactLeviDefining_compact_form (p + q) c f v.val w.val)
 
 theorem originalPositiveFactorDeterminant_compact_unitary (n : ℕ)
     (f : WithConv (B →ₐ[ℂ] ℂ)) :

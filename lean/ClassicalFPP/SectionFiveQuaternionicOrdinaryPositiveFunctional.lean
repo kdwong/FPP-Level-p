@@ -62,24 +62,22 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 set_option allowUnsafeReducibility true in
 attribute [local reducible] quaternionicResidualOrdinaryPositiveCartan quaternionicOrdinaryPositiveCartan
 attribute [local irreducible] quaternionicOrdinaryFullCartan
-set_option allowUnsafeReducibility true in
-attribute [local irreducible] quaternionicResidualOrdinaryLevi
 attribute [local irreducible] quaternionicResidualOrdinaryFullCoefficientCoordinates
 
 attribute [local irreducible] quaternionicResidualOrdinaryNormalizedData
 
-set_option diagnostics true in
 set_option maxHeartbeats 50000 in
 /-- The prescribed inclusion of the positive algebra into the actual parabolic. -/
 def quaternionicOrdinaryPositiveParabolicLift :
     positiveRootSubalgebra (C).h (C).positiveElement →ₗ⁅ℂ⁆ (N).parabolicData.parabolic :=
   LieSubalgebra.inclusion (quaternionicOrdinaryPositiveBorel_le_normalizedParabolic s m)
 
-set_option diagnostics true in
 set_option maxHeartbeats 50000 in
 /-- The distinguished Lie coefficient on the actual normalized parabolic. -/
 def quaternionicOrdinaryInflatedLieCoefficient (lam : Weight s) (x : Fin s → ℝ)
@@ -89,7 +87,6 @@ def quaternionicOrdinaryInflatedLieCoefficient (lam : Weight s) (x : Fin s → �
     (quaternionicResidualOrdinaryNormalizedCoefficient s m lam x)
     (quaternionicResidualOrdinaryFirstCoefficient s m lam) v
 
-set_option diagnostics true in
 set_option maxHeartbeats 50000 in
 /-- The distinguished functional annihilates the action of every element
 of the full positive nilpotent algebra, including all normalizing characters. -/

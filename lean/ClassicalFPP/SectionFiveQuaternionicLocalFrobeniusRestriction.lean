@@ -318,6 +318,8 @@ private local instance : CommRing IndCoord := inferInstance
 private local instance : Algebra ℂ IndCoord := inferInstance
 private local instance : Module ℂ IndCoord := Algebra.toModule
 private local instance : HopfAlgebra ℂ IndCoord := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- The actual arbitrary original Frobenius map, after the fixed
 quarter-turn, is rationally equivariant for every prescribed paired line.

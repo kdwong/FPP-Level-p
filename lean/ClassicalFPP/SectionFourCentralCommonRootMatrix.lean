@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.SplitCommonMatrix
 import ClassicalFPP.SectionFourCentralCommonRootWords
 
 /-! Matrix entries of the actual common-Cartan root spaces. -/
@@ -24,17 +25,6 @@ local notation "h" => centralCommonCartan s hs
 local notation "C" => centralCommonCoordinates s hs
 local notation "N" => (originalNativeSymplecticMatrixCoordinates n).lie
 local notation "E" => centralNativeFullCartanEquiv s hs
-local notation "S" => MixedCartanCoordinates.element (centralPairedMatrix s hs)
-  (centralPairedMatrix_transpose s hs) (centralPairedMatrix_square s hs)
-
-/-- The specified common coordinates are conjugation by the actual
-mixed-Cartan change of frame. -/
-theorem centralCommonCoordinates_matrix (X : g) :
-    ((C) X).val = ((S)⁻¹).val * (symplecticComplexification X).val * (S).val := by
-  change (MixedCartanCoordinates.lieCoordinates (centralPairedMatrix s hs)
-    (centralPairedMatrix_transpose s hs) (centralPairedMatrix_square s hs)
-      (symplecticComplexification X)).val = _
-  exact MixedCartanCoordinates.lieCoordinates_matrix _ _ _ _
 
 /-- Every nonzero matrix entry of an actual common root vector has
 the signed coordinate difference of that same root. -/

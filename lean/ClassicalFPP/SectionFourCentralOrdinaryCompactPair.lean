@@ -1,3 +1,6 @@
+import AlgebraicFPP.RealCompactQuotient
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.Symplectic.Restriction
 import ClassicalFPP.SectionFourCentralOrdinaryCompact
 import ClassicalFPP.SectionFourOriginalCompactStabilizer
 import ClassicalFPP.SectionFourPairCoordinateTransport
@@ -121,21 +124,36 @@ theorem centralOriginalOrdinaryVectorFixingIdeal_le_kernel :
 
 /-- The original ambient symplectic Lie algebra with the full compact
 stabilizer of the central real split element. -/
-abbrev centralOriginalOrdinaryAmbientPair : PairCoordinates B g :=
+abbrev centralOriginalOrdinaryAmbientPair : GKCoordinates B g :=
   coordinateRestrictedPair (originalSymplecticCartanPair n).pairCoordinates
     (centralOriginalOrdinaryComplexRestriction s hs)
 
 def centralOriginalOrdinaryCompactPairRestriction :
-    PairCoordinates.CompactRestriction
+    GKCoordinates.CompactRestriction
       (originalSymplecticCartanPair n).pairCoordinates
       (centralOriginalOrdinaryAmbientPair s hs) :=
   coordinatePairRestriction (originalSymplecticCartanPair n).pairCoordinates
     (centralOriginalOrdinaryComplexRestriction s hs)
 
+private local instance : IsKilling ℂ g :=
+  Langlands.RealCoveringGroups.isKilling_complexification
+
+instance (priority := 100) centralOrdinaryAmbientPresentation :
+    (centralOriginalOrdinaryAmbientPair s hs).Presentation := by
+  letI : Algebra.FiniteType ℂ B :=
+    Algebra.FiniteType.of_surjective (centralOriginalOrdinaryComplexRestriction s hs).toAlgHom
+      (centralOriginalOrdinaryComplexRestriction_surjective s hs)
+  exact ABPTV.compactRestrictionPresentation
+    (P := originalSymplecticCartanPair n) (centralOriginalOrdinaryCompactPairRestriction s hs)
+    (centralOriginalOrdinaryComplexRestriction_surjective s hs)
+    ((splitCompactRealization n).real_quotient_reductive
+      (centralOriginalOrdinaryCompactRestriction s hs).hom
+      (centralOriginalOrdinaryComplexRestriction_surjective s hs))
+
 abbrev centralOriginalOrdinaryAdjointModule :
-    GKModule (centralOriginalOrdinaryAmbientPair s hs) :=
-  GKModule.restrictCompact (centralOriginalOrdinaryCompactPairRestriction s hs)
-    (GKModule.adjointModule
+    Representations (centralOriginalOrdinaryAmbientPair s hs) :=
+  Representations.restrictCompact (centralOriginalOrdinaryCompactPairRestriction s hs)
+    (Representations.adjointModule
       (originalSymplecticCartanPair n).pairCoordinates
       (originalSymplecticCartanPair n).preservesBracket
       (originalSymplecticCartanPair n).adjoint_differential)

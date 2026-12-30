@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourOrdinaryInducingForm
 import ClassicalFPP.SectionFourOrdinaryModularTrace
 import ClassicalFPP.SectionFourOrdinaryPlaneCompactEvaluation
@@ -52,8 +53,16 @@ theorem centralOrdinary_realPoint_preserves_planeForm
 
 /-- The same positive inducing form is invariant under the original
 real compact group and skew-invariant under the projected real Lie action. -/
+private theorem exists_form_on_restricted_points {Form K L : Type*}
+    (p s q : Form → Prop) (e : Form → L → Prop) (c : L → Prop) (f : K → L)
+    (h : ∃ b, p b ∧ s b ∧ (∀ k, c k → e b k) ∧ q b)
+    (hf : ∀ k, c (f k)) :
+    ∃ b, p b ∧ s b ∧ (∀ k, e b (f k)) ∧ q b := by
+  obtain ⟨b,hp,hs,he,hq⟩ := h
+  exact ⟨b,hp,hs,fun k ↦ he _ (hf k),hq⟩
+
 theorem centralOrdinary_exists_positiveRealInducingForm
-    (J : SRV.InductionGeometry (G) O T) (Z : GKModule.{0} J.leviPair)
+    (J : SRV.InductionGeometry (G) O T) (Z : Representations.{0} J.leviPair)
     (S : Finset (centralOrdinaryLineIndices (n := n) s))
     (R : DiscretePlaneTensorRealization Z (fun _ ↦ 2) (plane) (C).compact
       (centralOrdinarySubsetSign s hs S)) :
@@ -66,17 +75,15 @@ theorem centralOrdinary_exists_positiveRealInducingForm
         let X : J.data.outer.parabolicData.parabolic := ⟨(1 : ℂ) ⊗ₜ[ℝ] Y.val, Y.property⟩
         let U := J.data.outer.parabolicData.projection X
         ∀ v w, B (Z.action U v) w + B v (Z.action U w) = 0 := by
-  obtain ⟨B, hsym, hposB, hcompact, hlie⟩ :=
-    centralOrdinary_exists_positiveInducingForm hs hpos η hη hlen hform J Z S R
-  refine ⟨B, hsym, hposB, ?_, hlie⟩
-  intro p v w
-  exact hcompact (complexPoint O₀ p) (fun i ↦
-    centralOrdinary_realPoint_preserves_planeForm hs hpos η hη hlen hform p i 2 (by decide)) v w
+  refine exists_form_on_restricted_points _ _ _ _ _ (complexPoint O₀)
+    (centralOrdinary_exists_positiveInducingForm hs hpos η hη hlen hform J Z S R) ?_
+  intro p i
+  exact centralOrdinary_realPoint_preserves_planeForm hs hpos η hη hlen hform p i 2 (by decide)
 
 /-- A single positive, real-compact-invariant inducing form gives the mixed
 parabolic trace identity along the moving-line deformation. -/
 theorem centralOrdinary_exists_positiveRealInducingForm_mixed_trace
-    (J : SRV.InductionGeometry (G) O T) (Z : GKModule.{0} J.leviPair)
+    (J : SRV.InductionGeometry (G) O T) (Z : Representations.{0} J.leviPair)
     (S : Finset (centralOrdinaryLineIndices (n := n) s))
     (R : DiscretePlaneTensorRealization Z (fun _ ↦ 2) (plane) (C).compact
       (centralOrdinarySubsetSign s hs S))
@@ -99,11 +106,11 @@ theorem centralOrdinary_exists_positiveRealInducingForm_mixed_trace
         ∀ v w, B (D νt v) w + B v (D (-νt) w) =
           (LinearMap.trace ℝ J.outerRealParabolic
             (LieAlgebra.ad ℝ J.outerRealParabolic Y) : ℂ) * B v w := by
-  obtain ⟨B, hsym, hposB, hcompact, hlie⟩ :=
-    centralOrdinary_exists_positiveRealInducingForm hs hpos η hη hlen hform J Z S R
-  refine ⟨B, hsym, hposB, hcompact, ?_⟩
+  refine (centralOrdinary_exists_positiveRealInducingForm hs hpos η hη hlen hform J Z S R).imp ?_
+  intro B h
+  refine ⟨h.1,h.2.1,h.2.2.1,?_⟩
   intro E t Y
   exact centralOrdinary_inducingDifferentials_mixed_real_trace
-    hs hpos η hη hlen hform J Z ν hν E t Y B (hlie Y)
+    hs hpos η hη hlen hform J Z ν hν E t Y B (h.2.2.2 Y)
 
 end ClassicalFPP.SectionFour

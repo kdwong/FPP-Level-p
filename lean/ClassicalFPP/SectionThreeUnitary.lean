@@ -9,7 +9,7 @@ namespace ClassicalFPP.UnitarySignatureContext
 
 universe u
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {p q : ℕ}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {p q : ℕ}
   {F : UnitarySignatureContext P p q}
 
 namespace BoundaryInputs
@@ -117,7 +117,7 @@ namespace ClassicalFPP
 
 universe u
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
-  [LieRing g] [LieAlgebra ℂ g] {p q : ℕ} {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g}
+  [LieRing g] [LieAlgebra ℂ g] {p q : ℕ} {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation]
 
 /-- Theorem 3.1 for the standard matrix realization. -/
 theorem standardUnitaryTheorem31

@@ -1,3 +1,4 @@
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionSevenOrthogonalRows
 import ClassicalFPP.SectionSevenRationalLine
 import ClassicalFPP.SectionSevenRetainedPosition
@@ -8,6 +9,7 @@ presentation and the two Cartans refer to the inducing
 representation, before any detecting type is selected. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra Langlands.RealCoveringGroups
 open ClassicalFPP.SectionSix ClassicalFPP.RationalComodule
 open scoped TensorProduct Classical
@@ -21,28 +23,27 @@ set_option backward.isDefEq.respectTransparency.types true
 namespace ClassicalFPP.SectionSeven
 
 variable {a b ε δ : ℕ} {α : Weight a} {β : Weight b}
-  {A₀ g V : Type} [CommRing A₀] [HopfAlgebra ℝ A₀] [LieRing g] [LieAlgebra ℝ g]
+  {A₀ g : Type} [CommRing A₀] [HopfAlgebra ℝ A₀] [LieRing g] [LieAlgebra ℝ g]
   [FiniteDimensional ℝ g] [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)]
-  [AddCommGroup V] [Module ℂ V]
-  {P₀ : CartanPair A₀ g} {D : CompactWeightData P₀} {X : HarishChandraAction P₀ V}
+  {P₀ : CartanPair A₀ g} [ρP₀ : P₀.pairCoordinates.Presentation] {D : CompactWeightData P₀} {X : HC.{0} ρP₀.pair}
   {e : Basis (Fin a ⊕ Fin b) ℂ (Dual ℂ D.h)} {μ : CompactType A₀}
-  {h23 : Theorem23Statement P₀}
+  {h23 : ABPTV.Theorem23Statement P₀}
   {c d : ℕ} {x : Fin c → ℝ} {I : Finset (Fin c)} {v : FullIndex a b ε δ → ℝ}
 
 /-- One principal series on a residual factor and the fixed
 exterior representation. No family of compact type positions
 is required. -/
 inductive RetainedSeries (e : Basis (Fin a ⊕ Fin b) ℂ (Dual ℂ D.h))
-    (X : HarishChandraAction P₀ V) (μ : CompactType A₀) (h23 : Theorem23Statement P₀)
+    (X : HC.{0} ρP₀.pair) (μ : CompactType A₀) (h23 : ABPTV.Theorem23Statement P₀)
     (α : Weight a) (β : Weight b) (ε δ d : ℕ) (x : Fin c → ℝ) (I : Finset (Fin c)) : Prop where
   | mk {A B g₁ K : Type} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℂ B]
       [LieRing g₁] [LieAlgebra ℝ g₁] [FiniteDimensional ℝ g₁] [IsSemisimple ℝ g₁]
       [IsKilling ℂ (ℂ ⊗[ℝ] g₁)] [Group K] [TopologicalSpace K] [IsTopologicalGroup K]
       [T2Space K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
-      (P : CartanPair A g₁) (S J : Ray → GKModule.{0} P.pairCoordinates)
+      (P : CartanPair A g₁) [ρP : P.pairCoordinates.Presentation] (S J : Ray → Representations.{0} P.pairCoordinates)
       (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
       (U : CompactType A) (F : Family P κ S J U)
-      (D₁ : CompactWeightData P) {Q₁ : ProperThetaStableParabolic P B}
+      (D₁ : CompactWeightData P) {Q₁ : ProperThetaStableParabolic P B} [Q₁.ambientPair.Presentation]
       (C₁ : BottomLayerCartan D₁ Q₁)
       {m n : ℕ} (h₁ : m = zeroRank α β ε δ) (h₂ : n = zeroRank β α δ ε)
       {hm : m ≤ a} {hn : n ≤ b}
@@ -74,7 +75,7 @@ theorem RetainedSeries.realization (ha : Antitone α) (hb : Antitone β)
 /-- The only minimal principal series needed on a proper zero
 block are those with admissible motion. -/
 def ZeroBlockSeries (e : Basis (Fin a ⊕ Fin b) ℂ (Dual ℂ D.h))
-    (X : HarishChandraAction P₀ V) (μ : CompactType A₀) (h23 : Theorem23Statement P₀)
+    (X : HC.{0} ρP₀.pair) (μ : CompactType A₀) (h23 : ABPTV.Theorem23Statement P₀)
     (α : Weight a) (β : Weight b) (ε δ : ℕ) (v : FullIndex a b ε δ → ℝ) : Prop :=
   let R := lines ((ε + δ) % 2) (contents α β ε δ) v
   ∀ I, LineMotion R.d R.x I → RetainedSeries e X μ h23 α β ε δ R.d R.x I

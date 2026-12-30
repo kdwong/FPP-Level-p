@@ -89,26 +89,15 @@ theorem contentStagesRadicalSplit_full_action (H : originalNativeFullCartan n)
         (R).radical.action (contentStagesFullCartanSection n c F hodd H) v) := by
   have hr := congrArg (fun x : (Q₂).l ↦ (x : g))
     ((R).radical_action (contentStagesFullCartanSection n c F hodd H) v)
-  change ((R).radicalEmbedding ((R).radical.action
-      (contentStagesFullCartanSection n c F hodd H) v) : g) =
-    ⁅(H : g), ((R).radicalEmbedding v : g)⁆ at hr
   have ho := (Q₂).radical_lie (LieSubalgebra.inclusion
     ((Q₂).cartan_le_levi.trans (Q₂).levi_le_parabolic) H) u
-  change ((Q₂).radicalAction _ u : g) = ⁅(H : g), (u : g)⁆ at ho
   apply Subtype.ext
-  change ((Q₁).radicalAction _ (contentStagesRadicalSplit n μ hμ hc F hmono hodd hs (u, v)) : g) =
-    ((Q₂).radicalAction _ u : g) + ((R).radicalEmbedding ((R).radical.action
-      (contentStagesFullCartanSection n c F hodd H) v) : g)
-  calc
-    _ = ⁅(H : g), (contentStagesRadicalSplit n μ hμ hc F hmono hodd hs (u, v) : g)⁆ :=
-      (Q₁).radical_lie (LieSubalgebra.inclusion
-        ((Q₁).cartan_le_levi.trans (Q₁).levi_le_parabolic) H)
-        (contentStagesRadicalSplit n μ hμ hc F hmono hodd hs (u, v))
-    _ = ⁅(H : g), (u : g) + ((R).radicalEmbedding v : g)⁆ :=
-      congrArg (fun z : g ↦ ⁅(H : g), z⁆)
-        (contentStagesRadicalSplit_apply n μ hμ hc F hmono hodd hs u v)
-    _ = ⁅(H : g), (u : g)⁆ + ⁅(H : g), ((R).radicalEmbedding v : g)⁆ := LieRing.lie_add _ _ _
-    _ = _ := congrArg₂ (fun z w : g ↦ z + w) ho.symm hr.symm
+  refine Eq.trans ?_ (contentStagesRadicalSplit_apply n μ hμ hc F hmono hodd hs _ _).symm
+  refine Eq.trans ((Q₁).radical_lie _ _) ?_
+  exact (congrArg (fun z : g ↦ ⁅(H : g), z⁆)
+    (contentStagesRadicalSplit_apply n μ hμ hc F hmono hodd hs u v)).trans
+      ((LieRing.lie_add (H : g) (u : g) ((R).radicalEmbedding v : g)).trans
+        (congrArg₂ (fun z w : g ↦ z + w) ho.symm hr.symm))
 
 /-- Half the actual relative adjoint trace on the full original Cartan. -/
 def contentStagesRelativeFullRho (μ : Fin n → ℤ) (hμ : Antitone μ)

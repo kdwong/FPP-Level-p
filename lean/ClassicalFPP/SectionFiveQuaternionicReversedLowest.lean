@@ -1,3 +1,6 @@
+import AlgebraicFPP.Symplectic.TwistedOccurrence
+import AlgebraicFPP.Symplectic.QuaternionicLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFiveQuaternionicSiegelUnitaryTransfer
 import ClassicalFPP.SectionFiveQuaternionicHighestWeightUnique
 import ClassicalFPP.SectionFiveQuaternionicCompactNorm
@@ -5,6 +8,7 @@ import ClassicalFPP.SectionFiveQuaternionicCompactNorm
 /-! Preserved shifted sites and lowest types of the same original selected representation. -/
 
 noncomputable section
+open Langlands.HarishChandra
 set_option autoImplicit false
 set_option quotPrecheck false
 set_option maxHeartbeats 400000
@@ -32,10 +36,9 @@ private local instance : IsKilling ℂ (ℂ ⊗[ℝ] quaternionicSymplecticRealL
 
 variable (α : Weight (p + 1)) (β : Weight (q + 1)) (hα : Antitone α) (hβ : Antitone β)
   (i₀ : Fin (p + 1) ⊕ Fin (q + 1))
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalQuaternionicSymplecticCartanPair (p + 1) (q + 1)) V)
-  (I : BottomLayerInput (quaternionicSiegelBottomLayerCartan α β hα hβ i₀) X)
-  (h23 : Theorem23Statement (originalQuaternionicSymplecticCartanPair (p + 1) (q + 1)))
+  (X : HC.{0} (quaternionicSymplecticPresentation (p + 1) (q + 1)).pair)
+  (I : ABPTV.BottomLayerInput (quaternionicSiegelBottomLayerCartan α β hα hβ i₀) X)
+  (h23 : ABPTV.Theorem23Statement (originalQuaternionicSymplecticCartanPair (p + 1) (q + 1)))
 local notation "Q" => quaternionicSiegelProperParabolic (p + 1) (q + 1) α β hα hβ i₀
 local notation "C" => quaternionicSiegelBottomLayerCartan α β hα hβ i₀
 local notation "Z" => I.selectedLevi h23
@@ -47,7 +50,7 @@ local notation "T" => pairCharacterTwist (χ) (Z).inducing
 is lowest in the same determinant twist and gives a lowest type of the original representation. -/
 theorem quaternionicSiegel_lowest_of_preserved_sites
     (hI : I.weight = (show (C).Weight from originalQuaternionicRowWeight (p + 1) (q + 1) α β))
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm (quaternionicSymplecticPresentation (p + 1) (q + 1)) X) (hH : H.Nondegenerate)
     (f : (Z).LeviForm) (hf : f.toForm.Nondegenerate)
     (a : Weight (p + 1)) (b : Weight (q + 1)) (ha : Antitone a) (hb : Antitone b)
     (hsites : sites a b = sites α β) (θ : LeviCompactType B)
@@ -58,7 +61,7 @@ theorem quaternionicSiegel_lowest_of_preserved_sites
       (quaternionicUnitaryCoordinateWeight (p + 1) (q + 1) (quaternionicUnitaryWeight a b)) ∧
     ∃ δ : CompactType (quaternionicCompactProductCoordinateAlgebra (p + 1) (q + 1)),
       (D).IsHighestWeight δ (originalQuaternionicRowWeight (p + 1) (q + 1) a b) ∧
-        (D).IsLowest X.compactAction δ := by
+        (D).IsLowest (ABPTV.inCoordinates (quaternionicSymplecticPresentation (p + 1) (q + 1)) X).coaction δ := by
   let η : (C).Weight := originalQuaternionicRowWeight (p + 1) (q + 1) a b
   let ξ := (Z).lowestWeight + (η - I.weight)
   let τ := characterTwistLeviType (χ).value⁻¹ θ
@@ -70,7 +73,7 @@ theorem quaternionicSiegel_lowest_of_preserved_sites
     (quaternionicSiegel_compact_positive α β hα hβ i₀) (χ) τ ξ).mp hhighest
   have hocc : (characterTwistLeviType (χ).value τ).Occurs (T).coaction :=
     (congrArg (fun σ : LeviCompactType B ↦ σ.Occurs (T).coaction) hcancel).mpr ho
-  have hoccτ := (characterTwistLeviType_occurs_iff (χ).value τ (Z).inducing.coaction).mp hocc
+  have hoccτ := (pairTwistLeviType_occurs_iff (χ) τ (Z).inducing).mp hocc
   have hdom := originalQuaternionicRowWeight_compactDominant (p + 1) (q + 1) (C) a b ha hb
   have hη : I.weight + (η - I.weight) = η := by abel
   have hdom' : (C).compactDominant (I.weight + (η - I.weight)) :=
@@ -86,10 +89,10 @@ theorem quaternionicSiegel_lowest_of_preserved_sites
       (originalQuaternionicRowWeight (p + 1) (q + 1) α β) :=
     (congrArg ((D).IsHighestWeight I.lowestType) hI).mp I.highest
   have hcost := originalQuaternionicRowWeight_cost_eq_of_sites (p + 1) (q + 1) a α b β hsites
-  have hδlowest : (D).IsLowest X.compactAction δ := by
+  have hδlowest : (D).IsLowest (ABPTV.inCoordinates (quaternionicSymplecticPresentation (p + 1) (q + 1)) X).coaction δ := by
     refine ⟨hδocc, η, hδ, ?_⟩
     intro σ ν hσ hν
-    exact hcost.trans_le (originalQuaternionic_lowest_cost_le p q X.compactAction I.lowestType
+    exact hcost.trans_le (originalQuaternionic_lowest_cost_le p q (ABPTV.inCoordinates (quaternionicSymplecticPresentation (p + 1) (q + 1)) X).coaction I.lowestType
       α β hα hβ I.lowest hIhighest σ ν hσ hν)
   let hinverse := (Z).lowest_inverse δ η hδlowest hδ
   let τref := hinverse.choose

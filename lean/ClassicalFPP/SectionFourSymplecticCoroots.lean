@@ -1,4 +1,4 @@
-import ClassicalFPP.SectionSixComplexCoroots
+import ClassicalFPP.PairedRowCoroots
 
 noncomputable section
 open Module

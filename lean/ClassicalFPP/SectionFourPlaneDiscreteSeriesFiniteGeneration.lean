@@ -1,5 +1,5 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourPlaneDiscreteSeriesWeights
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraModules
 import TauCeti.Algebra.Lie.UniversalEnveloping.Module
 
 /-! Finite generation of the plane two-string Lie module. -/

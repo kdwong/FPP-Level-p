@@ -1,3 +1,6 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourCoarseFullParameterShift
 import ClassicalFPP.SectionFourOriginalNativeBlockSpectrum
 import ClassicalFPP.SectionFourCoarseFactors
@@ -5,6 +8,7 @@ import ClassicalFPP.SectionFourCoarseFactors
 /-! The actual unitary block spectrum after removing the common central translation. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Matrix Module LieAlgebra Langlands.RealCoveringGroups CategoryTheory
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct Classical
@@ -38,9 +42,9 @@ local notation "order" => contentLocalNativeHeightOrder s 1 zero_lt_one μ hμ
 the exact common constant, is the corresponding signed ambient parameter
 row. The actual pair-character shift and Cartan coordinates are derived. -/
 theorem coarseFactor_signed_ambient_spectrum
-    (Z : GKModule (Q).leviPair) (lam : Module.Dual ℂ (Q).C.h)
+    (Z : Representations (Q).leviPair) (lam : Module.Dual ℂ (Q).C.h)
     (hZ : (Q).HasLeviInfinitesimalCharacter Z lam)
-    (Y : GKModule.{0} (P₁)) {W : Type*} [AddCommGroup W] [Module ℂ W]
+    (Y : Representations.{0} (P₁)) {W : Type*} [AddCommGroup W] [Module ℂ W]
     (T : Y.V ⊗[ℂ] W →ₗ[ℂ] (pairCharacterTwist χ Z).V) (hT : Function.Injective T)
     (hLie : ∀ (x : originalRotationLeviLie m (t)) (y : Y.V) (w : W),
       T (Y.action x y ⊗ₜ[ℂ] w) =
@@ -68,9 +72,8 @@ theorem coarseFactor_signed_ambient_spectrum
 
 variable (C : BottomLayerCartan (originalNativeCompactWeightData n)
     (coarseContentParabolic n μ hμ hc))
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair n) V) (I : BottomLayerInput C X)
-  (h23 : Theorem23Statement (originalSymplecticCartanPair n))
+  (X : HC.{0} (splitSymplecticPresentation n).pair) (I : ABPTV.BottomLayerInput C X)
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair n))
 local notation "Z" => I.selectedLevi h23
 
 /-- The parameter comparison for the actual selected Levi and its
@@ -93,13 +96,18 @@ theorem coarseSelectedFactor_signed_ambient_spectrum
       s ((axes).symm (.inl i)) ≠ s ((axes).symm (.inr j)) :=
     fun i j hij ↦ contentLocalProductAxes_abs_disjoint s 1 zero_lt_one i j (congrArg abs hij)
   let φ := compactLeviProductComplexHopfEquiv s (axes) hsep
-  letI := productRationalTensor S.Y.coaction S.W.coaction
-  letI := corestrictRationalComodule
+  let B₀ := ℂ ⊗[ℝ] (compactLeviCoordinateAlgebra m (t) ⊗[ℝ]
+    compactLeviCoordinateAlgebra (contentLocalComplementSet s 1).card
+      (s ∘ (axes).symm ∘ Sum.inr))
+  let Z₀ := pairCharacterTwist χ (Z).inducing
+  letI : TauCeti.Comodule ℂ B₀ (S.Y.V ⊗[ℂ] S.W.V) :=
+    productRationalTensor S.Y.coaction S.W.coaction
+  let d₀ := corestrictRationalComodule
     («C» := ℂ ⊗[ℝ] compactLeviCoordinateAlgebra n s)
     («D» := ℂ ⊗[ℝ] (compactLeviCoordinateAlgebra m (t) ⊗[ℝ]
       compactLeviCoordinateAlgebra (contentLocalComplementSet s 1).card
-        (s ∘ (axes).symm ∘ Sum.inr))) φ.toBialgHom.toCoalgHom
-    (pairCharacterTwist χ (Z).inducing).coaction
+        (s ∘ (axes).symm ∘ Sum.inr))) φ.toBialgHom.toCoalgHom Z₀.coaction
+  letI : TauCeti.Comodule ℂ B₀ Z₀.V := d₀
   letI : Nontrivial S.Y.V := S.Y_irreducible.1
   letI : Nontrivial S.W.V := S.W_irreducible.1
   obtain ⟨y, hy⟩ := exists_ne (0 : S.Y.V)
@@ -113,7 +121,8 @@ theorem coarseSelectedFactor_signed_ambient_spectrum
       (pairCharacterTwist χ (Z).inducing).action (contentLeviProductLieJoin s (axes) (x, 0))
         (S.E (y ⊗ₜ[ℂ] w)) at he
     simpa only [map_zero, LinearMap.zero_apply, TensorProduct.tmul_zero, add_zero] using he
+  let E₀ : TauCeti.Comodule.Hom ℂ B₀ (S.Y.V ⊗[ℂ] S.W.V) Z₀.V := S.E
   exact coarseFactor_signed_ambient_spectrum μ hμ hc (Z).inducing (Z).parameter (Z).character
-    S.Y S.E.toLinearMap S.E_bijective.1 hLie w hw y hy F hγ hF d hd e
+    S.Y E₀.toLinearMap S.E_bijective.1 hLie w hw y hy F hγ hF d hd e
 
 end ClassicalFPP.SectionFour

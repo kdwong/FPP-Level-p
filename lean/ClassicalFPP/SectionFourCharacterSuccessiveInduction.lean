@@ -12,7 +12,7 @@ universe u
 
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {F : UnitarySignatureContext P p q}
   {C : UnitaryMatrixCoordinates F} {d : UnitaryBlockDatum p q}
   {B D : Type u} [CommRing B] [HopfAlgebra ℂ B] [CommRing D] [HopfAlgebra ℂ D]
 
@@ -41,9 +41,9 @@ coefficient under compatible twists. Its coinduction and compact evaluation
 maps are retained. -/
 theorem unitaryPrincipalSeries_characterTwist (Q : C.BlockInductionCoordinates d B D)
     (χ : UnitaryInductionCharacters Q) (a : ℤ)
-    (hBorel : ∀ W : GKModule.{u} Q.borelPair, Q.HasInducingCharacter W →
+    (hBorel : ∀ W : Representations.{u} Q.borelPair, Q.HasInducingCharacter W →
       (translateUnitaryInductionCoordinates Q a).HasInducingCharacter (pairCharacterTwist χ.borel W))
-    (Z : GKModule.{u} Q.leviPair) (hZ : Q.IsPrincipalSeries Z) :
+    (Z : Representations.{u} Q.leviPair) (hZ : Q.IsPrincipalSeries Z) :
     (translateUnitaryInductionCoordinates Q a).IsPrincipalSeries (pairCharacterTwist χ.levi Z) := by
   obtain ⟨W, M, e, hW, hM, he⟩ := hZ
   refine ⟨pairCharacterTwist χ.borel W, pairCharacterTwist χ.splitLevi M, e,
@@ -56,8 +56,8 @@ theorem unitaryPrincipalSeries_characterTwist (Q : C.BlockInductionCoordinates d
 /-- Compatible characters commute with the complete actual normalized
 cohomological induction, including its nilradical determinant and derived degree. -/
 theorem unitaryCohomologicalInduction_characterTwist (Q : C.BlockInductionCoordinates d B D)
-    (χ : UnitaryInductionCharacters Q) (Z : GKModule.{u} Q.leviPair)
-    (Y : GKModule.{u} P) (hY : Q.IsCohomologicallyInduced Z Y) :
+    (χ : UnitaryInductionCharacters Q) (Z : Representations.{u} Q.leviPair)
+    (Y : Representations.{u} P) (hY : Q.IsCohomologicallyInduced Z Y) :
     Q.IsCohomologicallyInduced (pairCharacterTwist χ.levi Z) (pairCharacterTwist χ.ambient Y) := by
   obtain ⟨W, M, hW, hM, hY⟩ := hY
   refine ⟨pairCharacterTwist χ.parabolic W, pairCharacterTwist χ.restrictedAmbient M,
@@ -73,9 +73,9 @@ constituent through both actual inductions after a character translation.
 No regularity or nonzero split-exponent hypothesis is imposed. -/
 theorem unitarySelectedConstituent_characterTwist (Q : C.BlockInductionCoordinates d B D)
     (χ : UnitaryInductionCharacters Q) (a : ℤ)
-    (hBorel : ∀ W : GKModule.{u} Q.borelPair, Q.HasInducingCharacter W →
+    (hBorel : ∀ W : Representations.{u} Q.borelPair, Q.HasInducingCharacter W →
       (translateUnitaryInductionCoordinates Q a).HasInducingCharacter (pairCharacterTwist χ.borel W))
-    (X : GKModule.{u} P) (hX : Q.Selects X) :
+    (X : Representations.{u} P) (hX : Q.Selects X) :
     (translateUnitaryInductionCoordinates Q a).Selects (pairCharacterTwist χ.ambient X) := by
   obtain ⟨Z, Y, N, i, q, hZ, hY, hi, hq, hii, hqs⟩ := hX
   refine ⟨pairCharacterTwist χ.levi Z, pairCharacterTwist χ.ambient Y,

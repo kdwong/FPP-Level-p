@@ -7,7 +7,7 @@ import ClassicalFPP.SectionFourCharacterTwistTypes
 noncomputable section
 set_option autoImplicit false
 set_option quotPrecheck false
-set_option maxHeartbeats 200000
+set_option maxHeartbeats 1300000
 set_option maxRecDepth 4096
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
@@ -34,19 +34,19 @@ variable (α : Weight p) (β : Weight q) (hα : Antitone α) (hβ : Antitone β)
 local notation "Q" => quaternionicSiegelProperParabolic p q α β hα hβ i₀
 local notation "W" => originalQuaternionicCoordinateWeight p q
 
-/-- A unitary directional witness supplies two occurring actual Levi types,
+/-- A negative shifted type supplies two occurring actual Levi types,
 their exact highest weights, and opposite signs on their full isotypic spaces. -/
 theorem quaternionicSiegel_directional_witness_types
     (C : BottomLayerCartan (originalQuaternionicCompactWeightData p q) Q)
-    (Z : GKModule.{0} (Q).leviPair)
+    (Z : Representations.{0} (Q).leviPair)
     (F : UnitarySignatureContext (originalQuaternionicSiegelPair p q) p q)
     (hcompact : ∀ μ hμ, (compactUnitaryFactorCoordinates p q).HasHighestWeight
       (F.compactType μ hμ) μ)
     (H : (quaternionicSiegelUnitaryModule p q α β hα hβ i₀ Z).InvariantHermitianForm F.conjugation)
     (μ : UnitaryWeight p q) (direction : UnitaryDirection) (i : Fin p) (j : Fin q)
     (hpos : F.PositiveOnModule (quaternionicSiegelUnitaryModule p q α β hα hβ i₀ Z) H μ)
-    (hwit : F.DirectionalWitnessOnModule
-      (quaternionicSiegelUnitaryModule p q α β hα hβ i₀ Z) H μ direction i j) :
+    (hwit : F.NegativeOnModule
+      (quaternionicSiegelUnitaryModule p q α β hα hβ i₀ Z) H (μ.shift direction i j)) :
     ∃ (hμ : μ.IsDominantIntegral) (hshift : (μ.shift direction i j).IsDominantIntegral),
       ∃ σ₀ σ₁ : LeviCompactType B,
         σ₀.Occurs Z.coaction ∧ σ₁.Occurs Z.coaction ∧
@@ -58,7 +58,7 @@ theorem quaternionicSiegel_directional_witness_types
         ∃ u ∈ σ₀.isotypic Z.coaction, ∃ v ∈ σ₁.isotypic Z.coaction,
           0 < (H.toForm u u).re ∧ (H.toForm v v).re < 0 ∧
             (H.toForm u u).re * (H.toForm v v).re < 0 := by
-  let hsign := actualUnitary_directional_sign_vectors F _ H μ direction i j hpos hwit
+  let hsign := actualUnitary_shift_sign_vectors F _ H μ direction i j hpos hwit
   have hμ := hsign.choose
   have hshift := hsign.choose_spec.choose
   let u := hsign.choose_spec.choose_spec.choose

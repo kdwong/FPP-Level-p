@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.PrincipalFibreMultiplicity
 import ClassicalFPP.SectionFourCentralZeroFineClassification
 import ClassicalFPP.SectionFourZeroCompactReciprocity
 import ClassicalFPP.SectionFourSignExteriorFlags
@@ -266,83 +267,51 @@ theorem zeroExterior_exists_inducingHom_ne_zero {n k : ℕ} (hk : k ≤ n + 1)
 /-- A single exterior coordinate functional gives the evaluation of
 the lowest type in the normalized principal series at every continuous
 parameter for the prescribed sign line. -/
-theorem zeroExterior_exists_principal_evaluation_coordinate {n k : ℕ} (hk : k ≤ n + 1)
+abbrev zeroExterior_exists_principal_evaluation_coordinate {n k : ℕ} (hk : k ≤ n + 1)
     (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
     (hδ : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
       (originalNativeCompactWeight (n + 1) (fun i ↦ ((if i.val < k then 1 else 0 : ℤ) : ℂ))))
-    (S : Set.powersetCard (Fin (n + 1)) k) :
-    let N := originalZeroFinePrincipalData (n + 1)
-    let Z := centralSubsetSignModule S.val
-    let _ := δ.action
-    let _ := centralNativeCompactExterior (n + 1) k
-    ∃ I : Hom ℂ (ℂ ⊗[ℝ] (compactSymplecticCoordinateAlgebra (n + 1) : Type))
-          (Fin δ.dim → ℂ) (⋀[ℂ]^k (Fin (n + 1) → ℂ)),
-      Function.Bijective I ∧ ∀ ν : Module.Dual ℂ (Fin (n + 1) → ℂ),
-        let X := N.principal Z ν
-        let _ := X.coaction
-        ∃ f : Hom ℂ (ℂ ⊗[ℝ] (compactSymplecticCoordinateAlgebra (n + 1) : Type))
-              (Fin δ.dim → ℂ) X.V,
-          f ≠ 0 ∧ ∀ v,
-            N.induction.parameterEvaluation (originalSymplecticCartanPair (n + 1)).preservesBracket
-                (N.split.character ν) Z (f v) =
-              ((Pi.basisFun ℂ (Fin (n + 1))).exteriorPower k).coord S (I v) := by
-  intro N Z
-  let _ := δ.action
-  let _ := centralNativeCompactExterior (n + 1) k
-  let _ := corestrictRationalComodule (zeroSignRestriction (n + 1)).toCoalgHom δ.action
-  let _ := Z.coaction
-  obtain ⟨I, F, hI, hF, heF⟩ := zeroExterior_exists_inducingHom_coordinate hk δ hδ S
-  refine ⟨I, hI, ?_⟩
-  intro ν X
-  let _ := X.coaction
-  obtain ⟨e, he⟩ := zeroPrincipal_exists_evaluationEquiv δ.action Z ν
-  refine ⟨e.symm F, ?_, ?_⟩
-  · intro hz
-    exact hF (e.symm.injective (hz.trans (map_zero e.symm).symm))
-  · intro v
-    exact (he (e.symm F) v).symm.trans
-      ((DFunLike.congr_fun (e.apply_symm_apply F) v).trans (heF v))
+    (S : Set.powersetCard (Fin (n + 1)) k) :=
+  (originalSymplecticCartanPair (n + 1)).ordinary_principal_coordinate
+    (M := zeroSignCartanPair (n + 1)) (originalZeroFinePrincipalData (n + 1)).induction
+    (originalZeroFinePrincipalData (n + 1)).split (centralSubsetSignModule S.val)
+    (zeroSignRestriction (n + 1)) rfl (compactCoordinateAlgebraicPointsSeparate (n + 1))
+    zeroSplitParabolic_tangent_sum zeroSplitParabolic_tangent_disjoint δ.action
+    (centralNativeCompactExterior (n + 1) k)
+    (((Pi.basisFun ℂ (Fin (n + 1))).exteriorPower k).coord S)
+    (zeroExterior_exists_inducingHom_coordinate hk δ hδ S)
 
 /-- In the absence of discrete planes, the prescribed lowest exterior type
 has multiplicity at most one in the actual normalized ordinary induction,
 for every continuous parameter. -/
-theorem zeroExterior_principalHom_finrank_le_one {n k : ℕ} (hk : k ≤ n + 1)
+abbrev zeroExterior_principalHom_finrank_le_one {n k : ℕ} (hk : k ≤ n + 1)
     (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
     (hδ : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
       (originalNativeCompactWeight (n + 1) (fun i ↦ ((if i.val < k then 1 else 0 : ℤ) : ℂ))))
-    (S : Set.powersetCard (Fin (n + 1)) k) (ν : Module.Dual ℂ (Fin (n + 1) → ℂ)) :
-    let X := (originalZeroFinePrincipalData (n + 1)).principal (centralSubsetSignModule S.val) ν
-    let := δ.action
-    let := X.coaction
-    Module.finrank ℂ (Hom ℂ (ℂ ⊗[ℝ] (compactSymplecticCoordinateAlgebra (n + 1) : Type))
-      (Fin δ.dim → ℂ) X.V) ≤ 1 := by
-  intro X
-  let _ := δ.action
-  let _ := X.coaction
-  obtain ⟨e, _⟩ := zeroPrincipal_exists_evaluationEquiv δ.action (centralSubsetSignModule S.val) ν
-  exact e.finrank_eq.trans_le (zeroExterior_inducingHom_finrank_le_one hk δ hδ S)
+    (S : Set.powersetCard (Fin (n + 1)) k) (ν : Module.Dual ℂ (Fin (n + 1) → ℂ)) :=
+  ((originalSymplecticCartanPair (n + 1)).ordinary_principal_multiplicity
+    (M := zeroSignCartanPair (n + 1)) (originalZeroFinePrincipalData (n + 1)).induction
+    (originalZeroFinePrincipalData (n + 1)).split (centralSubsetSignModule S.val)
+    (zeroSignRestriction (n + 1)) rfl (compactCoordinateAlgebraicPointsSeparate (n + 1))
+    zeroSplitParabolic_tangent_sum zeroSplitParabolic_tangent_disjoint δ.action ν).trans_le
+    (zeroExterior_inducingHom_finrank_le_one hk δ hδ S)
 
-/-- In the absence of discrete planes the prescribed lowest exterior type
-has multiplicity one at every continuous parameter. -/
-theorem zeroExterior_principalHom_finrank_eq_one {n k : ℕ} (hk : k ≤ n + 1)
+private theorem zeroExterior_inducingHom_finrank_eq_one {n k : ℕ} (hk : k ≤ n + 1)
     (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
     (hδ : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
       (originalNativeCompactWeight (n + 1) (fun i ↦ ((if i.val < k then 1 else 0 : ℤ) : ℂ))))
-    (S : Set.powersetCard (Fin (n + 1)) k) (ν : Module.Dual ℂ (Fin (n + 1) → ℂ)) :
-    let X := (originalZeroFinePrincipalData (n + 1)).principal (centralSubsetSignModule S.val) ν
+    (S : Set.powersetCard (Fin (n + 1)) k) :
     let _ := δ.action
-    let _ := X.coaction
-    Module.finrank ℂ (Hom ℂ (ℂ ⊗[ℝ] (compactSymplecticCoordinateAlgebra (n + 1) : Type))
-      (Fin δ.dim → ℂ) X.V) = 1 := by
-  intro X
+    let _ := corestrictRationalComodule (zeroSignRestriction (n + 1)).toCoalgHom δ.action
+    let _ := (centralSubsetSignModule S.val).coaction
+    Module.finrank ℂ (Hom ℂ (ZeroSignCoordinateAlgebra (n + 1))
+      (Fin δ.dim → ℂ) (centralSubsetSignModule S.val).V) = 1 := by
   let V := Fin δ.dim → ℂ
   let C := ZeroSignCoordinateAlgebra (n + 1)
   let T := centralSubsetSignModule S.val
   let _ := δ.action
-  let _ := X.coaction
   let _ : TauCeti.Comodule ℂ C V := Corestrict (zeroSignRestriction (n + 1)).toCoalgHom
   let _ := T.coaction
-  obtain ⟨e, _⟩ := zeroPrincipal_exists_evaluationEquiv δ.action T ν
   obtain ⟨f, hf⟩ := zeroExterior_exists_inducingHom_ne_zero hk δ hδ S
   let H := Hom ℂ C V T.V
   let _ : AddCommGroup H := Module.addCommMonoidToAddCommGroup ℂ
@@ -355,7 +324,20 @@ theorem zeroExterior_principalHom_finrank_eq_one {n k : ℕ} (hk : k ≤ n + 1)
   have hpos : 0 < Module.finrank ℂ H :=
     (Module.finrank_pos_iff_exists_ne_zero (R := ℂ) (M := H)).mpr hnonzero
   have h₁ : 1 ≤ Module.finrank ℂ H := hpos
-  exact le_antisymm (zeroExterior_principalHom_finrank_le_one hk δ hδ S ν)
-    (h₁.trans_eq e.finrank_eq.symm)
+  exact le_antisymm (zeroExterior_inducingHom_finrank_le_one hk δ hδ S) h₁
+
+/-- In the absence of discrete planes the prescribed lowest exterior type
+has multiplicity one at every continuous parameter. -/
+abbrev zeroExterior_principalHom_finrank_eq_one {n k : ℕ} (hk : k ≤ n + 1)
+    (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
+    (hδ : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
+      (originalNativeCompactWeight (n + 1) (fun i ↦ ((if i.val < k then 1 else 0 : ℤ) : ℂ))))
+    (S : Set.powersetCard (Fin (n + 1)) k) (ν : Module.Dual ℂ (Fin (n + 1) → ℂ)) :=
+  ((originalSymplecticCartanPair (n + 1)).ordinary_principal_multiplicity
+    (M := zeroSignCartanPair (n + 1)) (originalZeroFinePrincipalData (n + 1)).induction
+    (originalZeroFinePrincipalData (n + 1)).split (centralSubsetSignModule S.val)
+    (zeroSignRestriction (n + 1)) rfl (compactCoordinateAlgebraicPointsSeparate (n + 1))
+    zeroSplitParabolic_tangent_sum zeroSplitParabolic_tangent_disjoint δ.action ν).trans
+    (zeroExterior_inducingHom_finrank_eq_one hk δ hδ S)
 
 end ClassicalFPP.SectionFour

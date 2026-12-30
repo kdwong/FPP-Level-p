@@ -1,3 +1,5 @@
+import AlgebraicFPP.UnitaryChainSigns
+import AlgebraicFPP.SpinContents
 import ClassicalFPP.SectionSevenBoundary
 import ClassicalFPP.SectionSevenReduction
 import ClassicalFPP.SectionSixPositiveChains
@@ -18,9 +20,6 @@ def Exposed {a b : ℕ} (α : Weight a) (β : Weight b) (ε δ : ℕ) : Prop :=
 
 variable {a b ε δ : ℕ} {α : Weight a} {β : Weight b}
 
-def contents (α : Weight a) (β : Weight b) (ε δ : ℕ) : FullIndex a b ε δ → ℝ :=
-  Sum.elim (Sum.elim (spinContent α β ε δ) (spinContent β α δ ε)) (fun _ ↦ 0)
-
 /-- A positive fundamental chain with its selected unitary module.
 The shift s compares the two infinitesimal characters. -/
 structure Chain (α : Weight a) (β : Weight b) (ε δ : ℕ)
@@ -39,13 +38,14 @@ structure Chain (α : Weight a) (β : Weight b) (ε δ : ℕ)
   [hopf : HopfAlgebra ℝ A]
   [lie : LieRing g]
   [algebra : LieAlgebra ℂ g]
-  pair : PairCoordinates (ℂ ⊗[ℝ] A) g
+  pair : GKCoordinates (ℂ ⊗[ℝ] A) g
+  [presentation : pair.Presentation]
   F : UnitarySignatureContext pair p q
-  unitary : F.UnitaryInputs
+  unitary : F.ChainSigns
   H : (F.representation d).InvariantHermitianForm F.conjugation
   normalized : F.Normalized d H
 
-attribute [instance] Chain.ring Chain.hopf Chain.lie Chain.algebra
+attribute [instance] Chain.ring Chain.hopf Chain.lie Chain.algebra Chain.presentation
 
 variable {v : FullIndex a b ε δ → ℝ}
 local notation "c₀" => contents α β ε δ

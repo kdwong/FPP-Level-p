@@ -12,10 +12,10 @@ open scoped Manifold
 namespace ClassicalFPP.CompactSections
 
 private local instance differentialReal (X : Type*) [AddCommGroup X] [Module ℂ X] :
-    Module ℝ X := canonicalComplexRealModule X
+    Module ℝ X := complexModuleReal X
 
 private local instance differentialTower (X : Type*) [AddCommGroup X] [Module ℂ X] :
-    IsScalarTower ℝ ℂ X := canonicalComplexScalarTower X
+    IsScalarTower ℝ ℂ X := complexModuleScalarTower X
 
 variable {E H K V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

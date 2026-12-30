@@ -26,8 +26,8 @@ local notation "oneRay" => (⟨1, Set.mem_Ici.mpr (zero_le_one (α := ℝ))⟩ :
 variable {A B g₀ l K : Type} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [LieRing l] [LieAlgebra ℂ l] [Group K]
-  {P : CartanPair A g₀} {M : PairCoordinates B l}
-  (N : NormalizedData P.pairCoordinates M) (Z : GKModule.{0} M)
+  {P : CartanPair A g₀} [P.pairCoordinates.Presentation] {M : GKCoordinates B l} [M.Presentation]
+  (N : NormalizedData P.pairCoordinates M) (Z : Representations.{0} M)
   (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀

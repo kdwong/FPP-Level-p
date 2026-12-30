@@ -26,8 +26,8 @@ local notation "oneRay" => (⟨1, Set.mem_Ici.mpr (zero_le_one (α := ℝ))⟩ :
 variable {A B g₀ l K : Type} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [LieRing l] [LieAlgebra ℂ l] [Group K]
-  {P : CartanPair A g₀} {M : PairCoordinates B l}
-  (N : NormalizedData P.pairCoordinates M) (Z : GKModule.{0} M)
+  {P : CartanPair A g₀} [P.pairCoordinates.Presentation] {M : GKCoordinates B l} [M.Presentation]
+  (N : NormalizedData P.pairCoordinates M) (Z : Representations.{0} M)
   (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
@@ -47,9 +47,14 @@ theorem normalized_fibre_irreducible (hZ : Z.IsIrreducible)
     (hproj : Function.Surjective N.parabolicData.projection) :
     (W).IsIrreducible := by
   apply pairCharacterTwist_irreducible
-  let Y := (GKModule.restrictLieFunctor N.parabolicData.projection
+  let Y := (Representations.restrictLieFunctor N.parabolicData.projection
     N.parabolicData.projection_inclusion N.parabolicData.projection_adjoint).obj Z
   apply pairCharacterTwist_irreducible N.halfDensity Y
+  have hc : Y.coaction = Z.coaction :=
+    Representations.restrictLieFunctor_coaction N.parabolicData.projection
+      N.parabolicData.projection_inclusion N.parabolicData.projection_adjoint Z
+  change JointlySimple Y.coaction (Z.action.comp N.parabolicData.projection)
+  rw [hc]
   refine ⟨hZ.1, fun U hU ↦ hZ.2 U ?_⟩
   intro y v hv
   obtain ⟨x, rfl⟩ := hproj y
@@ -62,17 +67,17 @@ theorem endomorphism_zero_of_scalar_evaluation
     (hZ : Z.IsIrreducible) (hproj : Function.Surjective N.parabolicData.projection)
     (hspan : (p).toSubmodule ⊔ P.k.toSubmodule = ⊤)
     (f : Module.Dual ℂ Z.V) (hf : f ≠ 0) (j : (X) ⟶ (X))
-    (hj : ∀ v, f ((E) (GKModule.linearMap j v)) = 0) :
-    GKModule.linearMap j = 0 := by
+    (hj : ∀ v, f ((E) (Representations.linearMap j v)) = 0) :
+    Representations.linearMap j = 0 := by
   let _ := (X).coaction
   let _ : TauCeti.Comodule ℂ B (X).V :=
     TauCeti.Comodule.Corestrict N.parabolicData.compact.coordinate.toCoalgHom
   let _ := (W).coaction
-  let a := GKModule.toComoduleHom (GKModule.morphism_intertwines j)
+  let a := Representations.toComoduleHom (Representations.morphism_intertwines j)
   let b := N.parameterEvaluationCompactHom P.preservesBracket χ Z (X).coaction a
   have hb (x : p) (v : (X).V) : b ((X).action x.val v) = (W).action x (b v) := by
-    have h : GKModule.linearMap j ((X).action x.val v) =
-        (X).action x.val (GKModule.linearMap j v) := (GKModule.morphism_intertwines j).1 _ _
+    have h : Representations.linearMap j ((X).action x.val v) =
+        (X).action x.val (Representations.linearMap j v) := (Representations.morphism_intertwines j).1 _ _
     exact (congrArg (E) h).trans
       ((N.parameterEvaluation_intertwinesRestriction P.preservesBracket χ Z).1 x _)
   have hstable (x : p) (w) (hw : w ∈ b.range) : (W).action x w ∈ b.range := by

@@ -23,15 +23,15 @@ infinitesimal character with its exact highest-weight normalization. -/
 theorem unitaryMatrixInfinitesimalCharacter_pairIso
     {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
     [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-    {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
-    (M : UnitaryMatrixCoordinates F) {Y Y' : GKModule.{u} P} (e : Y ≅ Y')
+    {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {F : UnitarySignatureContext P p q}
+    (M : UnitaryMatrixCoordinates F) {Y Y' : Representations.{u} P} (e : Y ≅ Y')
     (Λ : Fin (p + q) → ℝ) (h : M.HasMatrixInfinitesimalCharacter Y Λ) :
     M.HasMatrixInfinitesimalCharacter Y' Λ := by
-  let T := GKModule.linearMap e.hom
-  have hT : Function.Surjective T := GKModule.surjective_of_epi e.hom
+  let T := Representations.linearMap e.hom
+  have hT : Function.Surjective T := Representations.surjective_of_epi e.hom
   have hLie (x : UnitaryMatrixLie p q) (v : Y.V) :
       T (M.matrixAction Y x v) = M.matrixAction Y' x (T v) :=
-    (GKModule.morphism_intertwines e.hom).1 (M.lie.symm x) v
+    (Representations.morphism_intertwines e.hom).1 (M.lie.symm x) v
   have hU (a : UniversalEnvelopingAlgebra ℂ (UnitaryMatrixLie p q)) (v : Y.V) :
       T (lift ℂ (M.matrixAction Y) a v) = lift ℂ (M.matrixAction Y') a (T v) := by
     induction a using TauCeti.UniversalEnvelopingAlgebra.induction_ι generalizing v with
@@ -51,9 +51,9 @@ actual joint module, with its full signed coordinate list unchanged. -/
 theorem unitaryMatrixRealizesBlockData_actualModule
     {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
     [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-    {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+    {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {F : UnitarySignatureContext P p q}
     (M : UnitaryMatrixCoordinates F) (hM : M.RealizesBlockData)
-    (d : UnitaryBlockDatum p q) (hd : d.IsValid) (Y : GKModule.{u} P)
+    (d : UnitaryBlockDatum p q) (hd : d.IsValid) (Y : Representations.{u} P)
     (e : F.representation d ≅ Y) :
     ∃ Λ : Fin (p + q) → ℝ, (List.ofFn Λ).Perm d.signedCoordinateList ∧
       M.HasMatrixInfinitesimalCharacter Y Λ := by

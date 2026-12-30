@@ -117,8 +117,8 @@ theorem tangent_matrix_unit_inverse
   exact eq_neg_of_add_eq_zero_left ((add_comm _ _).trans h)
 
 variable (n : ℕ)
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   isKilling_complexification
 local notation "P" => originalSymplecticCartanPair n
 local notation "K" => (P).k

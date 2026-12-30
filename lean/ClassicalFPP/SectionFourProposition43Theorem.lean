@@ -1,3 +1,9 @@
+import AlgebraicFPP.Symplectic.SplitSelectedRealization
+import AlgebraicFPP.Symplectic.CanonicalRange
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
+import AlgebraicFPP.HCSectionThree
 import ClassicalFPP.SectionFourSymplecticTheorem23
 import ClassicalFPP.SectionFourSelectedZeroPrincipalData
 import ClassicalFPP.SectionFourContentChainThresholdBounds
@@ -8,6 +14,7 @@ import ClassicalFPP.SectionFourContentLevelUnitaryRealization
 /-! Proposition 4.3 for the original symplectic representation and its selected residual factor. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped Classical TensorProduct
 set_option autoImplicit false
@@ -28,24 +35,24 @@ private abbrev proposition43FullDual (m : ℕ) := Module.Dual ℂ (originalNativ
 containing the same prescribed representation. Its line exponents are
 the absolute values of the split differentials; zero differentials are allowed. -/
 def HasActualZeroPrincipalExponentAtLeast
-    (m : ℕ) {T : Type} [AddCommGroup T] [Module ℂ T]
-    (Y : HarishChandraAction (originalSymplecticCartanPair m) T)
+    (m : ℕ)
+    (Y : HC.{0} (splitSymplecticPresentation m).pair)
     (δ : CompactType (compactSymplecticCoordinateAlgebra m)) (h : ℝ) : Prop :=
-  ∃ (γ : GKModule.{0} (zeroSignCartanPair m)) (ν : Module.Dual ℂ (Fin m → ℂ)) (i : Fin m),
+  ∃ (γ : Representations.{0} (zeroSignCartanPair m)) (ν : Module.Dual ℂ (Fin m → ℂ)) (i : Fin m),
     OrdinaryInduction.IsFineAt γ 0 ∧ Module.finrank ℂ γ.V = 1 ∧
     (originalZeroFinePrincipalData m).FineOccurs γ δ ∧
-    GKModule.IsSubquotient Y.toGKModule ((originalZeroFinePrincipalData m).principal γ ν) ∧
+    Representations.IsSubquotient (ABPTV.inCoordinates (splitSymplecticPresentation m) Y) ((originalZeroFinePrincipalData m).principal γ ν) ∧
     (∀ j, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν j).im = 0) ∧
     h ≤ |(OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).re|
 
 variable (m : ℕ) (μ : Fin m → ℤ) (hμ : Antitone μ)
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair m) V)
-  (δ : CompactType (compactSymplecticCoordinateAlgebra m)) (hX : X.IsIrreducible)
-  (hlow : (originalNativeCompactWeightData m).IsLowest X.compactAction δ)
+
+  (X : HC.{0} (splitSymplecticPresentation m).pair)
+  (δ : CompactType (compactSymplecticCoordinateAlgebra m)) (hX : (ABPTV.inCoordinates (splitSymplecticPresentation m) X).IsIrreducible)
+  (hlow : (originalNativeCompactWeightData m).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation m) X).coaction δ)
   (hweight : (originalNativeCompactWeightData m).IsHighestWeight δ
     (originalNativeCompactWeight m (fun i ↦ (μ i : ℂ))))
-  (h23 : Theorem23Statement (originalSymplecticCartanPair m))
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair m))
 
 /-- The supplied unitary interpretations concern actual selected factors,
 with their prescribed lowest weights and actual representation isomorphisms.
@@ -58,9 +65,9 @@ def Proposition43UnitaryInputs (hc : signedContent μ ≠ 0) : Prop :=
   let hs := contentChainTransform_ne_zero c hc
   let Craw := contentTransformBottomLayerCartan m μ hμ id monotone_id (fun _ ↦ rfl) hc
   let Cchain := contentTransformBottomLayerCartan m μ hμ F hm ho hs
-  let Iraw : BottomLayerInput Craw X :=
+  let Iraw : ABPTV.BottomLayerInput Craw X :=
     contentTransformBottomLayerInput m μ hμ id monotone_id (fun _ ↦ rfl) hc X δ hX hlow hweight
-  let Ichain : BottomLayerInput Cchain X :=
+  let Ichain : ABPTV.BottomLayerInput Cchain X :=
     contentTransformBottomLayerInput m μ hμ F hm ho hs X δ hX hlow hweight
   (∀ (t : ℝ) (ht : 0 < t), (∃ i : Fin m, |c i| = t) →
     ∀ S : ContentTransformSelectedLeviFactors m μ hμ id monotone_id (fun _ ↦ rfl) hc
@@ -69,15 +76,16 @@ def Proposition43UnitaryInputs (hc : signedContent μ ≠ 0) : Prop :=
     ∀ S : ContentTransformSelectedLeviFactors m μ hμ F hm ho hs Cchain X Ichain h23 a ha,
       Nonempty (ContentLevelUnitaryRealization (F ∘ c) a ha μ S.Y))
 
-/-- The two families are obtained from the same prescribed-lowest-type
-classification, first on original signed-content factors and then on
-factors of the associated chains. -/
+/-- The raw and chain families are obtained from the corresponding selected
+modules by induction in stages and the prescribed lowest-type criterion. -/
 theorem proposition43UnitaryInputs_of_classification
     (hc : signedContent μ ≠ 0)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation m) X)
+    (hH : H.Nondegenerate)
     (hU : ∀ (c : Fin m → ℝ) (a : ℝ) (ha : 0 < a),
       (∃ i, |c i| = a) → ContentLevelUnitaryTheorems c a ha)
     (Λ : proposition43FullDual m)
-    (hχ : X.HasInfinitesimalCharacter ((originalLowestPositiveCartan m μ hμ).centralCharacter Λ))
+    (hχ : HasInfinitesimalCharacter X.obj.lieAction ((originalLowestPositiveCartan m μ hμ).centralCharacter Λ))
     (hΛ : ∀ i, ((originalNativeFullWeightBasis m).repr Λ i).im = 0) :
     Proposition43UnitaryInputs m μ hμ X δ hX hlow hweight h23 hc := by
   let c := signedContent μ
@@ -85,16 +93,13 @@ theorem proposition43UnitaryInputs_of_classification
   let hm := contentChainGrading_monotone c
   let ho := contentChainGrading_odd c
   let hs := contentChainTransform_ne_zero c hc
-  let Iraw := contentTransformBottomLayerInput m μ hμ id monotone_id (fun _ ↦ rfl) hc
-    X δ hX hlow hweight
-  let Ichain := contentTransformBottomLayerInput m μ hμ F hm ho hs X δ hX hlow hweight
   constructor
   · intro a ha hlevel S
     exact contentLevelUnitaryRealization_of_classification m μ hμ id monotone_id (fun _ ↦ rfl) hc
-      X Iraw h23 a ha rfl Λ hχ hΛ S (hU c a ha hlevel)
+      a ha X δ hX hlow hweight h23 H hH Λ hχ hΛ S (hU c a ha hlevel)
   · intro a ha hlevel S
     exact contentLevelUnitaryRealization_of_classification m μ hμ F hm ho hs
-      X Ichain h23 a ha rfl Λ hχ hΛ S (hU (F ∘ c) a ha hlevel)
+      a ha X δ hX hlow hweight h23 H hH Λ hχ hΛ S (hU (F ∘ c) a ha hlevel)
 
 /-- Both assertions of Proposition 4.3 when the fine content grading is
 nonzero. The residual representation is chosen by an actual tensor
@@ -106,10 +111,10 @@ def Proposition43NonzeroConclusion (hc : signedContent μ ≠ 0) (ℓ h : ℝ) :
   let ho := contentChainGrading_odd c
   let hs := contentChainTransform_ne_zero c hc
   let Cchain := contentTransformBottomLayerCartan m μ hμ F hm ho hs
-  let Ichain : BottomLayerInput Cchain X :=
+  let Ichain : ABPTV.BottomLayerInput Cchain X :=
     contentTransformBottomLayerInput m μ hμ F hm ho hs X δ hX hlow hweight
   let Cfine := originalContentBottomLayerCartan m μ hμ hc
-  let I₀ : BottomLayerInput Cfine X := originalContentBottomLayerInput m μ hμ hc X δ hX hlow hweight
+  let I₀ : ABPTV.BottomLayerInput Cfine X := originalContentBottomLayerInput m μ hμ hc X δ hX hlow hweight
   let r := (contentLevelIndexSet c 0).card
   let c₂ := c ∘ (zeroContentProductAxes c).symm ∘ Sum.inr
   (∀ (a : ℝ) (ha : 0 < a)
@@ -120,11 +125,11 @@ def Proposition43NonzeroConclusion (hc : signedContent μ ≠ 0) (ℓ h : ℝ) :
   ∃ S : OriginalContentSelectedZeroFactors m μ hμ hc Cfine X I₀ h23,
     ∃ δ₀ : CompactType (compactSymplecticCoordinateAlgebra r),
       (originalNativeCompactWeightData r).IsLowest
-        (zeroGradeHarishChandraAction c₂ (zeroContentProductAxes_zero_grading c) S.W S.W_harishChandra).compactAction δ₀ ∧
+        (ABPTV.inCoordinates (splitSymplecticPresentation r) (zeroGradeObject c₂ (zeroContentProductAxes_zero_grading c) S.W S.W_harishChandra)).coaction δ₀ ∧
       (originalNativeCompactWeightData r).IsHighestWeight δ₀
         (originalNativeCompactWeight r (fun j ↦ (zeroContentFibreWeight μ j : ℂ))) ∧
       HasActualZeroPrincipalExponentAtLeast r
-        (zeroGradeHarishChandraAction c₂ (zeroContentProductAxes_zero_grading c) S.W S.W_harishChandra) δ₀ h
+        (zeroGradeObject c₂ (zeroContentProductAxes_zero_grading c) S.W S.W_harishChandra) δ₀ h
 
 /-- The full conclusion includes the all-zero grading. In that case
 there are no positive blocks and the original representation itself is
@@ -141,25 +146,23 @@ variable {n : ℕ}
 of the genuine residual exponent and of every good-range inequality. -/
 theorem original_proposition43_nonzero
     (μ : Fin (n + 1) → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
-    {T : Type} [AddCommGroup T] [Module ℂ T]
-    (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) T)
-    (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1))) (hX : X.IsIrreducible)
-    (hlow : (originalNativeCompactWeightData (n + 1)).IsLowest X.compactAction δ)
+    (X : HC.{0} (splitSymplecticPresentation (n + 1)).pair)
+    (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1))) (hX : (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).IsIrreducible)
+    (hlow : (originalNativeCompactWeightData (n + 1)).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).coaction δ)
     (hweight : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
       (originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ))))
-    (h23 : Theorem23Statement (originalSymplecticCartanPair (n + 1)))
-    (hpacket : Theorem23PacketStagesStatement (originalSymplecticCartanPair (n + 1)))
-    (hIrred : ∀ (B : Type) [CommRing B] [HopfAlgebra ℂ B]
-      (Q : ProperThetaStableParabolic (originalSymplecticCartanPair (n + 1)) B),
-      SectionThree.GoodRangeInductionIrreducibilityStatement Q)
+    (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair (n + 1)))
+    (hIrred : ABPTV.GoodRangeSimple (P := originalSymplecticCartanPair (n + 1))
+      (originalCompact_isLinearlyReductive (n + 1)))
     (h41 : ∀ r : ℕ, (originalZeroFinePrincipalData r).Proposition41cStatement)
     (hunitary : Proposition43UnitaryInputs (n + 1) μ hμ X δ hX hlow hweight h23 hc)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (hpos : ∀ v ∈ X.firstNoncompactLevel (originalNativeCompactWeightData (n + 1)),
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate)
+    (hpos : ∀ v ∈ ABPTV.firstLevel (splitSymplecticPresentation (n + 1)) (originalNativeCompactWeightData (n + 1)) X,
       v ≠ 0 → 0 < (H.toForm v v).re)
-    (hno : ¬ X.HasProperWeaklyGoodRangeRealization)
+    (hno : ¬ ABPTV.HasProperWeaklyGood (P := originalSymplecticCartanPair (n + 1))
+      (originalCompact_isLinearlyReductive (n + 1)) X)
     (Λ : proposition43FullDual (n + 1))
-    (hχ : X.HasInfinitesimalCharacter ((originalLowestPositiveCartan (n + 1) μ hμ).centralCharacter Λ))
+    (hχ : HasInfinitesimalCharacter X.obj.lieAction ((originalLowestPositiveCartan (n + 1) μ hμ).centralCharacter Λ))
     (hΛ : ∀ i, ((originalNativeFullWeightBasis (n + 1)).repr Λ i).im = 0)
     {ℓ h : ℝ} (hℓ : 0 ≤ ℓ) (hwidth : 1 < h - ℓ)
     (hgap : ∀ i, |((originalNativeFullWeightBasis (n + 1)).repr Λ i).re| ≤ ℓ ∨
@@ -173,17 +176,17 @@ theorem original_proposition43_nonzero
   let hs := contentChainTransform_ne_zero c hc
   let Cchain := contentTransformBottomLayerCartan (n + 1) μ hμ F hm ho hs
   let Craw := contentTransformBottomLayerCartan (n + 1) μ hμ id monotone_id (fun _ ↦ rfl) hc
-  let Ichain : BottomLayerInput Cchain X :=
+  let Ichain : ABPTV.BottomLayerInput Cchain X :=
     contentTransformBottomLayerInput (n + 1) μ hμ F hm ho hs X δ hX hlow hweight
-  let Iraw : BottomLayerInput Craw X :=
+  let Iraw : ABPTV.BottomLayerInput Craw X :=
     contentTransformBottomLayerInput (n + 1) μ hμ id monotone_id (fun _ ↦ rfl) hc X δ hX hlow hweight
   let Cfine := originalContentBottomLayerCartan (n + 1) μ hμ hc
   let Qfine := originalContentParabolic (n + 1) μ hμ hc
-  let I₀ : BottomLayerInput Cfine X := originalContentBottomLayerInput (n + 1) μ hμ hc X δ hX hlow hweight
-  let Zfine : CorrespondingLeviDatum Cfine X
+  let I₀ : ABPTV.BottomLayerInput Cfine X := originalContentBottomLayerInput (n + 1) μ hμ hc X δ hX hlow hweight
+  let Zfine : ABPTV.CorrespondingLeviDatum Cfine X
       (originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ)))
       (originalNativeCompactWeight (n + 1) (fun i ↦ (signedContent μ i : ℂ))) :=
-    BottomLayerInput.selectedLevi (C := Cfine) (X := X) I₀ h23
+    ABPTV.BottomLayerInput.selectedLevi (C := Cfine) (X := X) I₀ h23
   let Ψ : proposition43FullDual (n + 1) := Zfine.parameter + Qfine.rhoU
   let b := originalNativeFullWeightBasis (n + 1)
   obtain ⟨hraw, hchain⟩ := hunitary
@@ -222,7 +225,7 @@ theorem original_proposition43_nonzero
           (Finset.mem_val.mpr (Finset.mem_univ j)))))
     rw [← hΨspectrum] at hocc
     obtain ⟨iHigh, _, hiHigh⟩ := Multiset.mem_map.mp hocc
-    have hb := contentChain_nonzero_threshold_bounds μ hμ hc X δ hX hlow hweight h23 hpacket
+    have hb := contentChain_nonzero_threshold_bounds μ hμ hc X δ hX hlow hweight h23
       Zfine Ichain rfl rfl Iraw rfl H hH hpos Λ hχ hΛ hraw hchain hℓ hwidth hgap
     have hnonzero : ∀ i : Fin (n + 1), c i ≠ 0 →
         (h ≤ |c i| → h ≤ (if c i < 0 then -((b).repr Ψ i).re else ((b).repr Ψ i).re)) ∧
@@ -243,7 +246,7 @@ theorem original_proposition43_nonzero
         simpa only [gradingSign_of_pos hp', Int.cast_one, one_mul]
           using (hb i hi).1 hh
     exact hno (threshold_proper_weaklyGood_realization_of_zero_low (n + 1) μ hμ hc X δ hX hlow hweight
-      h23 hpacket hIrred Zfine (by linarith) (by linarith) hnonzero hzero ⟨iHigh, hiHigh.symm.le⟩)
+      h23 hIrred Zfine (by linarith) (by linarith) hnonzero hzero ⟨iHigh, hiHigh.symm.le⟩)
 
 end Nonzero
 
@@ -251,18 +254,17 @@ end Nonzero
 All residual occurrence, minimum and parameter identifications, threshold
 support and good-range inequalities are conclusions of the proof. -/
 theorem original_proposition43
-    (hpacket : Theorem23PacketStagesStatement (originalSymplecticCartanPair m))
-    (hIrred : ∀ (B : Type) [CommRing B] [HopfAlgebra ℂ B]
-      (Q : ProperThetaStableParabolic (originalSymplecticCartanPair m) B),
-      SectionThree.GoodRangeInductionIrreducibilityStatement Q)
+    (hIrred : ABPTV.GoodRangeSimple (P := originalSymplecticCartanPair m)
+      (originalCompact_isLinearlyReductive m))
     (h41 : ∀ r : ℕ, (originalZeroFinePrincipalData r).Proposition41cStatement)
     (hunitary : ∀ hc : signedContent μ ≠ 0,
       Proposition43UnitaryInputs m μ hμ X δ hX hlow hweight (symplecticTheorem23 m) hc)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (hpos : ∀ v ∈ X.firstNoncompactLevel (originalNativeCompactWeightData m), v ≠ 0 → 0 < (H.toForm v v).re)
-    (hno : ¬ X.HasProperWeaklyGoodRangeRealization)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation m) X) (hH : H.Nondegenerate)
+    (hpos : ∀ v ∈ ABPTV.firstLevel (splitSymplecticPresentation m) (originalNativeCompactWeightData m) X, v ≠ 0 → 0 < (H.toForm v v).re)
+    (hno : ¬ ABPTV.HasProperWeaklyGood (P := originalSymplecticCartanPair m)
+      (originalCompact_isLinearlyReductive m) X)
     (Λ : proposition43FullDual m)
-    (hχ : X.HasInfinitesimalCharacter ((originalLowestPositiveCartan m μ hμ).centralCharacter Λ))
+    (hχ : HasInfinitesimalCharacter X.obj.lieAction ((originalLowestPositiveCartan m μ hμ).centralCharacter Λ))
     (hΛ : ∀ i, ((originalNativeFullWeightBasis m).repr Λ i).im = 0)
     {ℓ h : ℝ} (hℓ : 0 ≤ ℓ) (hwidth : 1 < h - ℓ)
     (hgap : ∀ i, |((originalNativeFullWeightBasis m).repr Λ i).re| ≤ ℓ ∨
@@ -276,7 +278,7 @@ theorem original_proposition43
     cases m with
     | zero => exact False.elim (hc (funext fun i ↦ Fin.elim0 i))
     | succ n =>
-      exact original_proposition43_nonzero μ hμ hc X δ hX hlow hweight (symplecticTheorem23 (n + 1)) hpacket hIrred h41
+      exact original_proposition43_nonzero μ hμ hc X δ hX hlow hweight (symplecticTheorem23 (n + 1)) hIrred h41
         (hunitary hc) H hH hpos hno Λ hχ hΛ hℓ hwidth hgap hocc
 
 end ClassicalFPP.SectionFour

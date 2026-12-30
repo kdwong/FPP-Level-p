@@ -25,10 +25,10 @@ variable {A₁ A₂ B g₁ g₂ g : Type}
   [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g₁] [LieAlgebra ℂ g₁] [LieRing g₂] [LieAlgebra ℂ g₂]
   [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g}
-  {P₁ : PairCoordinates (ℂ ⊗[ℝ] A₁) g₁} {P₂ : PairCoordinates (ℂ ⊗[ℝ] A₂) g₂}
+  {P : GKCoordinates B g} [P.Presentation]
+  {P₁ : GKCoordinates (ℂ ⊗[ℝ] A₁) g₁} [P₁.Presentation] {P₂ : GKCoordinates (ℂ ⊗[ℝ] A₂) g₂} [P₂.Presentation]
   {Γ : PairConjugation P} {γ₁ : PairConjugation P₁} {γ₂ : PairConjugation P₂}
-  {Z : GKModule.{0} P} {J : GKModule.{0} P₁} {W : GKModule.{0} P₂}
+  {Z : Representations.{0} P} {J : Representations.{0} P₁} {W : Representations.{0} P₂}
 
 local notation "Bprod" => ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂)
 
@@ -75,15 +75,15 @@ theorem factor_form (L : LeviProductPresentation Γ γ₁ γ₂ Z J W)
   obtain ⟨F, _, hF, _⟩ := reductiveProduct_hermitian_forms_of_equiv γ₁ γ₂ L.conjugation
     L.product_conjugation L.productModule H hn ε hs hc hr J W hJ ha L.into_tensor
     L.tensor_bijective L.tensor_lie
-  exact ⟨F, GKModule.InvariantHermitianForm.pair_nondegenerate_of_irreducible ε hs hr F hJ hF⟩
+  exact ⟨F, Representations.InvariantHermitianForm.pair_nondegenerate_of_irreducible ε hs hr F hJ hF⟩
 
 /-- Identification of a specified factor of a Levi representation,
 with no hypotheses concerning signatures or compact types. -/
-inductive IsLeviFactor (Γ : PairConjugation P) (Z : GKModule.{0} P)
-    (γ₁ : PairConjugation P₁) (J : GKModule.{0} P₁) : Prop where
+inductive IsLeviFactor (Γ : PairConjugation P) (Z : Representations.{0} P)
+    (γ₁ : PairConjugation P₁) (J : Representations.{0} P₁) : Prop where
   | mk {A₂ g₂ : Type} [CommRing A₂] [HopfAlgebra ℝ A₂]
-      [LieRing g₂] [LieAlgebra ℂ g₂] {P₂ : PairCoordinates (ℂ ⊗[ℝ] A₂) g₂}
-      {γ₂ : PairConjugation P₂} {W : GKModule.{0} P₂}
+      [LieRing g₂] [LieAlgebra ℂ g₂] {P₂ : GKCoordinates (ℂ ⊗[ℝ] A₂) g₂} [P₂.Presentation]
+      {γ₂ : PairConjugation P₂} {W : Representations.{0} P₂}
       (presentation : LeviProductPresentation Γ γ₁ γ₂ Z J W)
 
 theorem IsLeviFactor.hermitian (L : IsLeviFactor Γ Z γ₁ J)

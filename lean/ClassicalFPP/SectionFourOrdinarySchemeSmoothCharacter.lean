@@ -18,7 +18,8 @@ set_option maxHeartbeats 1500000
 
 namespace ClassicalFPP.SectionFour
 
-attribute [local instance] kernelOver kernelGrpObj kernelTopology kernelSmooth kernelCharts kernelLieGroup
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth originalCompactComponentsCharted originalCompactComponentsLieGroup
 
 local notation "Base" => Spec (CommRingCat.of ℝ)
 local notation "pt" => specOver ℝ ℝ

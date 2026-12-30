@@ -18,20 +18,24 @@ namespace ClassicalFPP.SectionFour
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
+set_option maxHeartbeats 650000 in
+set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency.types false in
 private theorem transport_infinitesimalCharacter
     {A g : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    (P : PairCoordinates A g) (φ : A →ₐc[ℂ] A) (j : g ≃ₗ⁅ℂ⁆ g)
+    (P : GKCoordinates A g) [P.Presentation] (φ : A →ₐc[ℂ] A) (j : g ≃ₗ⁅ℂ⁆ g)
     (hi : ∀ D : AlgebraicGroupLieAlgebra ℂ A,
       j (P.inclusion D) = P.inclusion (coordinateTangentMap φ D))
     (ha : ∀ (k : A →ₐ[ℂ] ℂ) (z : g),
       j (atPoint k P.adjoint z) = atPoint (k.comp φ.toAlgHom) P.adjoint (j z))
-    (hA : AlgebraicPointsSeparate A) (Y : GKModule.{0} P)
+    (hA : AlgebraicPointsSeparate A) (Y : Representations.{0} P)
     {χ χ' : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g) →ₐ[ℂ] ℂ}
     (hy : HasInfinitesimalCharacter Y.action χ)
     (he : χ' = χ.comp (envelopingCenterMapOfLieEquiv j)) :
     HasInfinitesimalCharacter
       ((pairCoordinateTransportFunctor P P φ j.toLieHom hi ha hA).obj Y).action χ' := by
-  subst χ'
+  change HasInfinitesimalCharacter (Y.action.comp j.toLieHom) χ'
+  rw [he]
   exact HasInfinitesimalCharacter.comp_lieEquiv j hy
 
 variable (r : ℕ)
@@ -126,7 +130,7 @@ set_option maxHeartbeats 600000 in
 native chamber, with exactly the same absolute spectrum as the
 original module. -/
 theorem centralDual_nativeSpectrum
-    (Y : GKModule.{0} P)
+    (Y : Representations.{0} P)
     (H H' : 𝔱) (hH : ∀ α : (𝔱).root, (α.1 H).re ≠ 0)
     (hH' : ∀ α : (𝔱).root, (α.1 H').re ≠ 0)
     (initialParameter : Module.Dual ℂ 𝔱)

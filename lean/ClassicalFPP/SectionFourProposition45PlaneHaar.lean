@@ -39,6 +39,14 @@ local notation "r" => m + 1
 local notation "G" => centralOriginalCartanGeometry s hs hp η hη hlen hform
 local notation "T" => ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs η
 local notation "O" => ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs
+
+private local instance (priority := high)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) : J.leviPair.Presentation :=
+  J.leviPresentation
+
+private local instance (priority := high)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) : J.cartanPair.Presentation :=
+  J.cartanPresentation
 local notation "L" => centralOrdinaryLineIndices (n := r) s
 local notation "P₀" => originalSymplecticCartanPair r
 local notation "I₀" => centralOriginalInductionGeometry s hs hp η hη hlen hform
@@ -51,7 +59,7 @@ set_option maxHeartbeats 6500000 in
 /-- The compact Haar pairing and detecting tensor on the selected quotient. -/
 theorem moving_sign_planes_conclusion_of_selected_fibre
     (J : OrdinaryInduction.SRV.InductionGeometry (G) O T)
-    (hJ : (I₀).SameCompactRestrictions J) (Z : GKModule.{0} J.leviPair)
+    (hJ : (I₀).SameCompactRestrictions J) (Z : Representations.{0} J.leviPair)
     (S : Finset L) (hS : S.card = j)
     (Z₀ : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ ↦ 2)
       (OrdinaryInduction.LinearLeviCoordinates.plane (Fib) (Pℓ) (coords))
@@ -59,7 +67,7 @@ theorem moving_sign_planes_conclusion_of_selected_fibre
     (ν : Module.Dual ℂ (G).splitSpace) (h : ℝ)
     (hreal : ∀ (X : (G).splitSpace) (X₀ : LieAlgebra.Symplectic.sp (Fin r) ℝ),
       X.val.val = (1 : ℂ) ⊗ₜ[ℝ] X₀ → (ν X).im = 0)
-    {Y : GKModule.{0} (P₀).pairCoordinates}
+    {Y : Representations.{0} (P₀).pairCoordinates}
     (δ τ : CompactType (compactSymplecticCoordinateAlgebra r))
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ
       (originalNativeCompactWeight r (fun i ↦ (η i : ℂ))))
@@ -86,8 +94,8 @@ theorem moving_sign_planes_conclusion_of_selected_fibre
       ∀ (E : ∀ t, (X 0).V ≃ₗ[ℂ] (X t).V),
         (∀ t, (E t).toLinearMap.rTensor C ∘ₗ (X 0).coact = (X t).coact ∘ₗ (E t).toLinearMap) →
         (∀ t u, ev t (E t u) = ev 0 u) →
-        ∀ (v : SignDeformationRay) u, E (v.val : ℂ) ((E 0).symm (GKModule.linearMap (D.inclusion v₀) u)) =
-          GKModule.linearMap (D.inclusion v) (E' v u)) :
+        ∀ (v : SignDeformationRay) u, E (v.val : ℂ) ((E 0).symm (Representations.linearMap (D.inclusion v₀) u)) =
+          Representations.linearMap (D.inclusion v) (E' v u)) :
       MovingSignRayConclusion
         (fun v ↦ centralSignOrdinaryRay hs hp η hη hlen hform J Z ν h v.val)
         (fun v ↦ centralSignOppositeOrdinaryRay hs hp η hη hlen hform J Z ν h v.val)

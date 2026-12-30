@@ -62,8 +62,8 @@ private theorem character_zero_of_weight
 def ordinaryInflationCoefficientFunctional
     {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {M : PairCoordinates B l}
-    (N : OrdinaryInduction.NormalizedData P M) (Z : GKModule.{u} M)
+    {P : GKCoordinates A g} [P.Presentation] {M : GKCoordinates B l} [M.Presentation]
+    (N : OrdinaryInduction.NormalizedData P M) (Z : Representations.{u} M)
     (F : Module.Dual ℂ Z.V) (v : Z.V) : N.parabolicData.parabolic →ₗ[ℂ] ℂ :=
   F.comp (((N).inflationFunctor.obj Z).action.toLinearMap.flip v)
 
@@ -71,15 +71,15 @@ def ordinaryInflationCoefficientFunctional
 theorem ordinaryInflationFunctional_apply
     {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {M : PairCoordinates B l}
-    (N : OrdinaryInduction.NormalizedData P M) (Z : GKModule.{u} M)
+    {P : GKCoordinates A g} [P.Presentation] {M : GKCoordinates B l} [M.Presentation]
+    (N : OrdinaryInduction.NormalizedData P M) (Z : Representations.{u} M)
     (F : Module.Dual ℂ Z.V) (X : N.parabolicData.parabolic) (v : Z.V) :
     F (((N).inflationFunctor.obj Z).action X v) =
       F (Z.action (N.parabolicData.projection X) v) + N.halfDensity.differential X * F v := by
   calc
     _ = F (Z.action (N.parabolicData.projection X) v + N.halfDensity.differential X • v) :=
       congrArg F (pairCharacterTwist_action N.halfDensity
-        ((GKModule.restrictLieFunctor N.parabolicData.projection
+        ((Representations.restrictLieFunctor N.parabolicData.projection
           N.parabolicData.projection_inclusion N.parabolicData.projection_adjoint).obj Z) X v)
     _ = _ := (F.map_add _ _).trans
       (congrArg (fun z : ℂ ↦ F (Z.action (N.parabolicData.projection X) v) + z) (F.map_smul _ v))
@@ -110,7 +110,8 @@ set_option allowUnsafeReducibility true in
 attribute [local reducible] quaternionicResidualOrdinaryPositiveCartan quaternionicOrdinaryPositiveCartan
 attribute [local irreducible] quaternionicOrdinaryFullCartan
 set_option allowUnsafeReducibility true in
-attribute [local irreducible] quaternionicResidualOrdinaryLevi
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 attribute [local irreducible] quaternionicResidualOrdinaryFullCoefficientCoordinates
 
 private theorem normalized_parabolic : (N).parabolicData.parabolic =

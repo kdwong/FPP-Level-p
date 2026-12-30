@@ -41,7 +41,7 @@ local notation "A₀" => (ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra n)
 local notation "E" => symplecticComplexification (I := Fin n)
 local notation "P" => (originalSymplecticCartanPair n).pairCoordinates
 
-def minimalFibre (d : Fin n → ℝ) (Z : GKModule.{0} (zeroSignCartanPair n)) :
+def minimalFibre (d : Fin n → ℝ) (Z : Representations.{0} (zeroSignCartanPair n)) :
     SplitFibre d where
   C := ZeroSignCoordinateAlgebra n
   h := _
@@ -50,7 +50,7 @@ def minimalFibre (d : Fin n → ℝ) (Z : GKModule.{0} (zeroSignCartanPair n)) :
   projection := 0
   module := Z
 
-variable {d b : Fin n → ℝ} (Z : GKModule.{0} (zeroSignCartanPair n))
+variable {d b : Fin n → ℝ} (Z : Representations.{0} (zeroSignCartanPair n))
 
 theorem minimalFibre_identifies (hb : Function.Injective (w b))
     (hd : Function.Injective (w d)) :

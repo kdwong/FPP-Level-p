@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SplitSymplecticEndCompactSmooth
 
 /-! Multiplicity one for the two prescribed unitary compact representations. -/

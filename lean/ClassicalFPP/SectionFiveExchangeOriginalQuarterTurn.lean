@@ -184,19 +184,20 @@ theorem exchangeOriginalQuarterTurn_action (c : TauCeti.Comodule ℂ B V)
     (exchangeOriginalQuarterTurn_conjugate_tangent e X)
   exact ht.symm.trans h
 
+set_option maxHeartbeats 540000 in
 /-- An original rational compact map, composed with the same fixed
 quarter-turn, intertwines the untwisted exchange differential with the
 specified original ambient action. -/
 theorem exchangeOriginalCompactMap_untwisted
-    (c : TauCeti.Comodule ℂ B V) (S : GKModule (P).pairCoordinates)
+    (c : TauCeti.Comodule ℂ B V) (S : Representations (P).pairCoordinates)
     (j : letI := c; letI := S.coaction; Hom ℂ B V S.V)
     (e : Fin 2 ≃ Fin 2) (X : exchangeLie) (v : V) :
     S.action (exchangeOriginalLieHom e X.val) (j (exchangeOriginalQuarterTurn c v)) =
       j (exchangeOriginalQuarterTurn c (exchangeOriginalUnsignedCompactAction c e X v)) := by
   letI := c
-  rw [exchangeOriginalCompactMap_intertwines]
-  change j (exchangeOriginalCompactAction c e X (exchangeOriginalQuarterTurn c v)) = _
-  rw [exchangeOriginalQuarterTurn_action]
+  letI : TauCeti.Comodule ℂ B S.V := S.coaction
+  have h := exchangeOriginalCompactMap_intertwines S j e X (exchangeOriginalQuarterTurn c v)
+  exact h.trans (congrArg j.toLinearMap (exchangeOriginalQuarterTurn_action c e X v))
 
 /-- On the original external tensor, the constructed comparison is
 exactly the negative-factor map occurring in the established untwisted
@@ -214,7 +215,6 @@ theorem exchangeOriginalQuarterTurn_tensor
     quaternionicTensor_at_symplectic_point 2 2 a b 1 Q w
 
 set_option maxHeartbeats 400000 in
-set_option diagnostics true in
 /-- The untwisted tangent differentiates to the exact sum of the two
 original matrix actions, by the established product differentiation theorem. -/
 theorem exchangeOriginalUnsignedCompactTangent_tensor_tmul

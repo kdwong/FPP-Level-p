@@ -17,7 +17,6 @@ open scoped Matrix.Norms.Operator
 namespace ClassicalFPP.SpinClifford
 
 attribute [local instance] LieRing.ofAssociativeRing
-  canonicalComplexRealModule canonicalComplexScalarTower
 
 variable {n : ℕ} {L V : Type*} [Group L] [TopologicalSpace L]
   [IsTopologicalGroup L] [T2Space L] [ConnectedSpace L]

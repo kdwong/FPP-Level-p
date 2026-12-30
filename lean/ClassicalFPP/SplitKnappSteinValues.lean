@@ -65,7 +65,7 @@ of the entire compact Levi, as well as the infinitesimal action. -/
 inductive SplitFibre.Discrete : ∀ {d : Fin n → ℝ}, SplitFibre d → Prop
   | direct {d : Fin n → ℝ} {C : SplitFibre d}
       (h : DiscreteSplitFibre d C.pair C.compact C.projection C.module) : Discrete C
-  | transport {x d : Fin n → ℝ} {Z : GKModule.{0} (L x)} {U : GKModule.{0} (L d)}
+  | transport {x d : Fin n → ℝ} {Z : Representations.{0} (L x)} {U : Representations.{0} (L d)}
       (h : DiscreteSplitFibre x (L x) (res x) LieHom.id Z)
       (j : U.V ≃ₗ[ℂ] Z.V)
       (hj : (fullLeviFibre x Z).Identifies (fullLeviFibre d U) j) :
@@ -90,9 +90,9 @@ def Restricts (v : V) (a t : I) (A : D.standard v a ⟶ D.standard v t) : Prop :
       EvaluatesInStages S (D.evaluation v t) N χ e' →
       ∃ T : R.standard ⟶ S.standard,
         (N.parameterEvaluation (P₀).preservesBracket χ S.standard).comp
-            (GKModule.linearMap (A ≫ e'.hom)) =
-          (GKModule.linearMap T).comp
-            ((N.parameterEvaluation (P₀).preservesBracket χ R.standard).comp (GKModule.linearMap e.hom)) ∧
+            (Representations.linearMap (A ≫ e'.hom)) =
+          (Representations.linearMap T).comp
+            ((N.parameterEvaluation (P₀).preservesBracket χ R.standard).comp (Representations.linearMap e.hom)) ∧
         NormalizedOnCircle R S (D.fibre a) (D.fibre t) T ∧
         NormalizedOnThreeSpace R S (D.fibre a) (D.fibre t) T
 
@@ -115,12 +115,12 @@ condition concerns the coroots of the ambient symplectic group. -/
 structure NormalizedValues where
   value : ∀ v a t, PositiveCoroots (grade a) (grade t) (u v) →
     (D.standard v a ⟶ D.standard v t)
-  identity : ∀ v a h x, D.commonEvaluation v a (GKModule.linearMap (value v a a h) x) =
+  identity : ∀ v a h x, D.commonEvaluation v a (Representations.linearMap (value v a a h) x) =
     D.commonEvaluation v a x
   composition : ∀ v a t z h₁ h₂ h₃ x,
-    D.commonEvaluation v z (GKModule.linearMap (value v a z h₃) x) =
-      D.commonEvaluation v z (GKModule.linearMap (value v t z h₂)
-        (GKModule.linearMap (value v a t h₁) x))
+    D.commonEvaluation v z (Representations.linearMap (value v a z h₃) x) =
+      D.commonEvaluation v z (Representations.linearMap (value v t z h₂)
+        (Representations.linearMap (value v a t h₁) x))
   compact : ∀ v v' a t h h',
     (∀ i j, w (grade a) i < w (grade a) j → w (grade t) j < w (grade t) i →
       realSplitCorootValue (u v) i j = realSplitCorootValue (u v') i j) →
@@ -128,8 +128,8 @@ structure NormalizedValues where
     letI := (D.standard v' a).coaction
     ∀ (i : TauCeti.Comodule.Hom ℂ A₀ (D.standard v a).V (D.standard v' a).V),
       (∀ x, D.commonEvaluation v' a (i x) = D.commonEvaluation v a x) →
-      ∀ x, D.commonEvaluation v' t (GKModule.linearMap (value v' a t h') (i x)) =
-        D.commonEvaluation v t (GKModule.linearMap (value v a t h) x)
+      ∀ x, D.commonEvaluation v' t (Representations.linearMap (value v' a t h') (i x)) =
+        D.commonEvaluation v t (Representations.linearMap (value v a t h) x)
   restriction : ∀ v a t h, D.Restricts v a t (value v a t h)
   opposite : ∀ v a t h, D.RestrictsToOpposite v a t (value v a t h)
 
@@ -168,9 +168,11 @@ https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf
 https://www.claymath.org/library/cw/arthur/pdf/28.pdf
 https://sites.rutgers.edu/chen-wan/wp-content/uploads/sites/518/2020/08/Thesis.pdf#page=30
 https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf -/
-axiom normalized_standard_integrals
+def NormalizedStandardIntegralsStatement : Prop :=
+  ∀ {n : ℕ} {I V : Type} {b : Fin n → ℝ} {F : SplitFibre b}
+    {grade : I → Fin n → ℝ} {u : V → Fin n → ℝ} (D : SplitFlagSeries F grade u)
     (closed : Function.Surjective F.compact)
-    (h : ∀ a, (D.coeff a).Discrete) :
+    (h : ∀ a, (D.coeff a).Discrete),
     Nonempty D.NormalizedValues
 
 end SplitFlagSeries

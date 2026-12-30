@@ -1,3 +1,4 @@
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionSevenRationalLine
 import ClassicalFPP.SectionSevenLineTensor
 import ClassicalFPP.SectionSevenWholePosition
@@ -8,6 +9,7 @@ whole group. The identification at zero is an isomorphism
 of algebraic Harish--Chandra modules. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra LieModule Langlands.RealCoveringGroups
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct Classical
@@ -21,19 +23,18 @@ namespace ClassicalFPP.SectionSeven
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-variable {A₀ B g₀ V : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
+variable {A₀ B g₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [ρP : P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
   {μ ν : CompactType A₀} {χ : Dual ℂ D.h}
 
 local notation "A" => ℂ ⊗[ℝ] A₀
 
-
 open ClassicalFPP.SectionSix
 
-variable [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction P V}
+variable {X : HC.{0} ρP.pair}
   {a b ε δ c d : ℕ} {α : Weight a} {β : Weight b}
   {e : Basis (Fin a ⊕ Fin b) ℂ (Dual ℂ D.h)}
   {x : Fin c → ℝ} {I : Finset (Fin c)} {v : FullIndex a b ε δ → ℝ}
@@ -41,14 +42,14 @@ variable [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction P V}
 /-- The ordinary principal series, the irreducible constituent at
 zero and the compact tensor defined by Clifford multiplication. -/
 inductive SpinPrincipalSeries (e : Basis (Fin a ⊕ Fin b) ℂ (Dual ℂ D.h))
-    (X : HarishChandraAction P V) (μ : CompactType A₀) (α : Weight a) (β : Weight b)
+    (X : HC.{0} ρP.pair) (μ : CompactType A₀) (α : Weight a) (β : Weight b)
     (ε δ d : ℕ) (x : Fin c → ℝ) (I : Finset (Fin c)) : Prop where
   | mk {K : Type} [Group K] [TopologicalSpace K] [IsTopologicalGroup K]
       [T2Space K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
-      (S J : Ray → GKModule.{0} P.pairCoordinates)
+      (S J : Ray → Representations.{0} P.pairCoordinates)
       (κ : K →* WithConv ((ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ))
-      (F : Family P κ S J μ) (f : (J origin).V ≃ₗ[ℂ] V)
-      (hf : (J origin).Intertwines X.toGKModule f.toLinearMap)
+      (F : Family P κ S J μ) (f : (J origin).V ≃ₗ[ℂ] X.obj.V)
+      (hf : (J origin).Intertwines (ABPTV.inCoordinates ρP X) f.toLinearMap)
       (symmetry : Inner P ∨ (d = 0 ∧ c % 2 = 1 ∧ Nonempty (SplitData x I P κ S J μ)))
       {allowed : CompactType A₀ → Prop}
       (tensor : LineTensor e α β ε δ allowed)
@@ -59,13 +60,13 @@ inductive SpinPrincipalSeries (e : Basis (Fin a ⊕ Fin b) ℂ (Dual ℂ D.h))
 /-- Ordinary induction at all the prescribed movements of the
 zero block of the original group. -/
 def WholeSeries (e : Basis (Fin a ⊕ Fin b) ℂ (Dual ℂ D.h))
-    (X : HarishChandraAction P V) (μ : CompactType A₀)
+    (X : HC.{0} ρP.pair) (μ : CompactType A₀)
     (α : Weight a) (β : Weight b) (ε δ : ℕ) (v : FullIndex a b ε δ → ℝ) : Prop :=
   let R := lines ((ε + δ) % 2) (contents α β ε δ) v
   ∀ I, LineMotion R.d R.x I → SpinPrincipalSeries e X μ α β ε δ R.d R.x I
 
 include C in
-theorem SpinPrincipalSeries.realization (h23 : Theorem23Statement P)
+theorem SpinPrincipalSeries.realization (h23 : ABPTV.Theorem23Statement P)
     (he : ε ≤ 1) (hd : δ ≤ 1) (ha : Antitone α) (hb : Antitone β)
     (hz : ∀ i, contents α β ε δ i = 0)
     (hdom : ∀ ν w z, D.IsHighestWeight ν (shiftedRows e w z) →
@@ -93,7 +94,7 @@ theorem SpinPrincipalSeries.realization (h23 : Theorem23Statement P)
       shiftedRows e w z by abel]
 
 include C in
-theorem WholeSeries.minimal (h23 : Theorem23Statement P)
+theorem WholeSeries.minimal (h23 : ABPTV.Theorem23Statement P)
     (he : ε ≤ 1) (hd : δ ≤ 1) (ha : Antitone α) (hb : Antitone β)
     (hz : ∀ i, contents α β ε δ i = 0)
     (hdom : ∀ ν w z, D.IsHighestWeight ν (shiftedRows e w z) →

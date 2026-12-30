@@ -14,9 +14,9 @@ namespace ClassicalFPP.SectionFour
 
 variable {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {L : PairCoordinates B l}
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : OrdinaryInduction.NormalizedData P L) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (Z : GKModule.{0} L) (ψ : ℂ → PairCharacter N.parabolicData.parabolicPair)
+    (Z : Representations.{0} L) (ψ : ℂ → PairCharacter N.parabolicData.parabolicPair)
     (χ₀ : PairCharacter N.parabolicData.parabolicPair)
 
 local notation:max "Ind" q:arg => ((N.parameterFunctor q hP).obj Z)

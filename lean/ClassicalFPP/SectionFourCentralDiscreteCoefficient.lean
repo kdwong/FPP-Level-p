@@ -32,7 +32,7 @@ local notation "ω" => originalNativeCompactWeight n
 /-- Actual compact-Cartan cohomological induction of the fine character
 twisted by the determinant of the selected root spaces. -/
 abbrev centralOriginalDiscreteCoefficient
-    (γ : GKModule (I).cartanPair) : GKModule (I).leviPair :=
+    (γ : Representations (I).cartanPair) : Representations (I).leviPair :=
   (I).data.discreteCoefficient
     (centralOriginalHalfRootTau s hs hpos μ hμ hlen hform) γ
 
@@ -42,7 +42,7 @@ theorem centralOriginalDiscreteCoefficient_properties
     (h42 : (K).Proposition42ForwardStatement)
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hδ : (D).IsHighestWeight δ (ω (fun i ↦ (μ i : ℂ))))
-    (γ : GKModule (I).cartanPair)
+    (γ : Representations (I).cartanPair)
     (hγ : OrdinaryInduction.IsFineAt γ ((G).lambda - (G).rhoU)) :
     (centralOriginalDiscreteCoefficient s hs hpos μ hμ hlen hform γ).IsHarishChandra ∧
       (centralOriginalDiscreteCoefficient s hs hpos μ hμ hlen hform γ).IsIrreducible ∧

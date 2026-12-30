@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourTrivialPrescribedStageCoefficients
 
 noncomputable section
@@ -11,7 +12,7 @@ open scoped TensorProduct
 set_option autoImplicit false
 set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.types true
 set_option maxHeartbeats 300000
 
 namespace ClassicalFPP.SectionFour
@@ -57,31 +58,38 @@ def prescribedFineDeterminantGrades
   | some stage => lemma47AssociatedDeterminantGrades e (s.descendingFlag stage)
 
 include hg hi in
-/-- The determinant characters on the original axes give the varying
-standard modules on the actual prescribed flags. -/
-def prescribedComplementaryStandardModule
+private def prescribedComplementaryNativeStage
     (s : ComplementaryWallSequence (originalFlag e g) (movingAxes e S))
-    (href : Refines e g S) (Z : GKModule.{0} (L (originalFlag e g)))
-    (t : J → ℂ) (v : ℂ) (p : stageIndex e g S) : GKModule.{0} (P).pairCoordinates :=
+    (href : Refines e g S) (Z : Representations.{0} (L (originalFlag e g)))
+    (t : J → ℂ) (v : ℂ) (p : stageIndex e g S) :
+    Σ X : Representations.{0} (P).pairCoordinates,
+      X.V →ₗ[ℂ] (prescribedFineCoefficient e g hg hi S s href Z p).inducing.V :=
   let y := prescribedComplementaryFlags e g S s p
   let t' := plateauTrivialLineParameters S t v
   let V := (prescribedFineCoefficient e g hg hi S s href Z p).inducing
   let χ := lemma47SplitDeterminantParameters y (prescribedFineDeterminantGrades e g S s p) t'
-  ((lemma47SplitNormalizedData y).parameterFunctor χ (P).preservesBracket).obj V
+  let N := lemma47SplitNormalizedData y
+  ⟨(N.parameterFunctor χ (P).preservesBracket).obj V,
+    N.parameterEvaluation (P).preservesBracket χ V⟩
+
+include hg hi in
+/-- The determinant characters on the original axes give the varying
+standard modules on the actual prescribed flags. -/
+def prescribedComplementaryStandardModule
+    (s : ComplementaryWallSequence (originalFlag e g) (movingAxes e S))
+    (href : Refines e g S) (Z : Representations.{0} (L (originalFlag e g)))
+    (t : J → ℂ) (v : ℂ) (p : stageIndex e g S) : Representations.{0} (P).pairCoordinates :=
+  (prescribedComplementaryNativeStage e g hg hi S s href Z t v p).1
 
 include hg hi in
 /-- The inducing evaluation with codomain in the indicated stage's
 inducing coefficient. -/
 def prescribedComplementaryNativeEvaluation
     (s : ComplementaryWallSequence (originalFlag e g) (movingAxes e S))
-    (href : Refines e g S) (Z : GKModule.{0} (L (originalFlag e g)))
+    (href : Refines e g S) (Z : Representations.{0} (L (originalFlag e g)))
     (t : J → ℂ) (v : ℂ) (p : stageIndex e g S) :
     (prescribedComplementaryStandardModule e g hg hi S s href Z t v p).V →ₗ[ℂ]
       (prescribedFineCoefficient e g hg hi S s href Z p).inducing.V :=
-  let y := prescribedComplementaryFlags e g S s p
-  let t' := plateauTrivialLineParameters S t v
-  let V := (prescribedFineCoefficient e g hg hi S s href Z p).inducing
-  let χ := lemma47SplitDeterminantParameters y (prescribedFineDeterminantGrades e g S s p) t'
-  (lemma47SplitNormalizedData y).parameterEvaluation (P).preservesBracket χ V
+  (prescribedComplementaryNativeStage e g hg hi S s href Z t v p).2
 
 end ClassicalFPP.SectionFour

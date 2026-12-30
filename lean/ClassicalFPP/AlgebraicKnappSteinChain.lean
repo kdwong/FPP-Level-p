@@ -10,11 +10,11 @@ namespace ClassicalFPP.AlgebraicKnappSteinFamily
 
 universe u
 variable {A g Λ : Type*} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} {n : ℕ}
+  {P : GKCoordinates A g} [P.Presentation] {n : ℕ}
 
 local notation "I" => Fin (n + 1)
 
-variable (Y : Λ → Option (Fin (n + 1)) → GKModule.{u} P)
+variable (Y : Λ → Option (Fin (n + 1)) → Representations.{u} P)
     (B : ∀ v, Y v none ⟶ Y v (some 0))
     (C : ∀ v, ∀ i : Fin n, Y v (some i.castSucc) ⟶ Y v (some i.succ))
 

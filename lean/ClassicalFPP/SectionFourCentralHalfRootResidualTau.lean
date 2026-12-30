@@ -58,6 +58,11 @@ theorem pairedAxis_sign_one
     simp only [centralSplitAxis, dif_neg hlt, Fin.val_rev]
     omega
 
+private local instance (J : OrdinaryInduction.SRV.InductionGeometry (G) (O) (T)) :
+    J.leviPair.Presentation := J.leviPresentation
+private local instance (J : OrdinaryInduction.SRV.InductionGeometry (G) (O) (T)) :
+    J.cartanPair.Presentation := J.cartanPresentation
+
 private theorem residualRoot_scalar_along_cartan
     (J : OrdinaryInduction.SRV.InductionGeometry (G) (O) (T))
     (houter : J.data.outer.parabolicData.compact.coordinate =

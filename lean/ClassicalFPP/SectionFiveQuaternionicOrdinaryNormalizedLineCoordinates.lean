@@ -16,16 +16,16 @@ set_option maxRecDepth 4096
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation]
 
 /-- The symmetric coordinate equivalence carries a character twist to
 the same scalar twist of the symmetric differential. -/
 theorem symmetricHomogeneousCoordinatesEquiv_twist_action
-    (U : GKModule.{u} P) [FiniteDimensional ℂ U.V]
+    (U : Representations.{u} P) [FiniteDimensional ℂ U.V]
     {W : Type*} [AddCommGroup W] [Module ℂ W] (e : U.V ≃ₗ[ℂ] W)
     (k : ℕ) (χ : PairCharacter P) (X : g) (v : (symmetricHomogeneous U k).V) :
     let C := symmetricHomogeneousCoordinatesEquiv U e k
@@ -36,7 +36,7 @@ theorem symmetricHomogeneousCoordinatesEquiv_twist_action
   exact congrArg (fun w ↦ w + χ.differential X • C v)
     (symmetricHomogeneousCoordinatesEquiv_action U e k X v)
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations
 
 namespace ClassicalFPP.SectionFive
 
@@ -55,6 +55,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 private local instance : FiniteDimensional ℂ (U).V :=
   quaternionicResidualOrdinaryFibreDefiningModule_finite s m d (d i)
 
@@ -88,7 +90,7 @@ theorem quaternionicResidualOrdinaryNormalizedSymmetricLineCoordinates_action
   let χ := quaternionicResidualOrdinaryLineParameter s m i (x - (k : ℝ) / 2)
   have h : C ((quaternionicResidualOrdinaryNormalizedSymmetricLine s m i k x).action X v) =
       symmetricPowerDerivation ((E).conj ((U).action X)) k (C v) + χ.differential X • C v :=
-    GKModule.symmetricHomogeneousCoordinatesEquiv_twist_action U E k χ X v
+    Representations.symmetricHomogeneousCoordinatesEquiv_twist_action U E k χ X v
   have hχ : χ.differential X = ((x : ℂ) - (k : ℂ) / 2) * A.trace := by
     have h₀ := quaternionicResidualOrdinaryLineParameter_differential
       s m i (x - (k : ℝ) / 2) X

@@ -1,3 +1,6 @@
+import AlgebraicFPP.PointwiseCriterion
+import AlgebraicFPP.HCHermitianCriterion
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionSevenRank
 import ClassicalFPP.SectionSevenEvaluation
 import ClassicalFPP.SectionSixFamilyForms
@@ -8,6 +11,7 @@ import ClassicalFPP.SectionSixOccurrence
 /-! The common algebraic deformation for the two spin cases. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Representation Module Langlands.RealCoveringGroups
   ClassicalFPP.RationalComodule ClassicalFPP.SectionSix
 open ClassicalFPP.SectionFive (CompactRealization ResidualSigns)
@@ -28,23 +32,23 @@ variable {A g K : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra
   [FiniteDimensional ℝ g] [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)]
   [Group K] [TopologicalSpace K] [IsTopologicalGroup K]
   [T2Space K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
-  {P : CartanPair A g}
+  {P : CartanPair A g} [ρP : P.pairCoordinates.Presentation]
   {κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ)}
-  {S J : Ray → GKModule.{0} P.pairCoordinates} {δ : CompactType A}
+  {S J : Ray → Representations.{0} P.pairCoordinates} {δ : CompactType A}
 
 /-- The standard algebraic modules S, their selected irreducible
 subquotients J, and their common compact realization. -/
-structure Family (P : CartanPair A g) (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
-    (S J : Ray → GKModule.{0} P.pairCoordinates) (δ : CompactType A) where
+structure Family (P : CartanPair A g) [ρP : P.pairCoordinates.Presentation] (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
+    (S J : Ray → Representations.{0} P.pairCoordinates) (δ : CompactType A) where
   real : P.AdjointDefinedOverReal
-  criterion : HarishChandraAction.HermitianCriterionStatement.{0,0,0} P
+  criterion : ∀ t, HermitianCriterionAt (P := P) real (J t)
   action : CompactAction κ (P.pairCoordinatesConjugation real) S
   separates : SeparatingPointFamily fun k ↦ (κ k).ofConv
   continuous : ∀ a, Continuous fun k ↦ (κ k).ofConv a
   points : ∀ k, ∃ p : A →ₐ[ℝ] ℝ, (κ k).ofConv = complexPoint A p
   irreducible : ∀ t, (J t).IsIrreducible
   admissible : ∀ t, (J t).IsHarishChandra
-  subquotient : ∀ t, GKModule.IsSubquotient (J t) (S t)
+  subquotient : ∀ t, Representations.IsSubquotient (J t) (S t)
   lowest : ∀ t, δ.Occurs (J t).coaction
   character : ∀ t, ∃ D : PositiveCartan (ℂ ⊗[ℝ] g), D.HasRealInfinitesimalCharacter (J t).action
 

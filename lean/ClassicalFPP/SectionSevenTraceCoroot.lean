@@ -1,3 +1,4 @@
+import ClassicalFPP.MatrixCorootTrace
 import ClassicalFPP.SectionSevenNoncompactWeights
 
 /-! Evaluation of compact coroots by the trace pairing on the two
@@ -37,14 +38,6 @@ local notation "coords" => signatureChosenCompactCartanEquiv E I F K P D hθ hD
 local notation "e₀" => signatureChosenCompactDualBasis E I F K P D hθ hD
 local notation "wt" => signatureChosenCompactWeight E I F K P D hθ hD
 
-theorem trace_commutator {n : Type} [Fintype n] (T X Y : Matrix n n ℂ) (a : ℂ)
-    (h : ⁅T,X⁆ = a • X) : (T * ⁅X,Y⁆).trace = a * (X * Y).trace := by
-  calc
-    _ = (⁅T,X⁆ * Y).trace := by
-      simp only [Ring.lie_def, mul_sub, sub_mul, trace_sub, ← Matrix.mul_assoc]
-      rw [trace_mul_cycle T Y X]
-    _ = _ := by rw [h, smul_mul_assoc, trace_smul, smul_eq_mul]
-
 omit [FiniteDimensional ℝ (SignatureRealLieAlgebra E I F K)]
   [IsSemisimple ℝ (SignatureRealLieAlgebra E I F K)] in
 theorem trace_signature_diagonal (x y : I ⊕ K → ℂ) :
@@ -61,30 +54,6 @@ theorem compact_diagonal_trace (T U : D.h) :
   rw [signature_paired_diagonal E I F K P D hθ hD T,
     signature_paired_diagonal E I F K P D hθ hD U]
   exact trace_signature_diagonal E I F K (coords T) (coords U)
-
-theorem trace_root_bracket {g ι : Type} [LieRing g] [LieAlgebra ℂ g] [Fintype ι]
-    (f : g →ₗ⁅ℂ⁆ Matrix ι ι ℂ) (T X Y H : g) (a : ℂ)
-    (hv : ⁅T,X⁆ = a • X) (hy : ⁅X,Y⁆ = H) :
-    (f T * f H).trace = a * (f X * f Y).trace := by
-  rw [← hy,f.map_lie]
-  exact trace_commutator _ _ _ _ (by rw [← f.map_lie, hv, map_smul])
-
-theorem trace_coordinates {U ι : Type} [AddCommGroup U] [Module ℂ U] [Fintype ι]
-    [DecidableEq ι] (b : U ≃ₗ[ℂ] (ι → ℂ)) (Y : U) (α : Module.Dual ℂ U)
-    (c : ℂ) (hc : ∀ T, 2 * ∑ j, b T j * b Y j = α T * c) :
-    ∃ d : ℂ, ∀ j, (Module.Basis.ofEquivFun b).dualBasis j Y =
-      d * (Module.Basis.ofEquivFun b).dualBasis.repr α j := by
-  refine ⟨c / 2,fun j ↦ ?_⟩
-  let B := Module.Basis.ofEquivFun b
-  have ht (i : ι) : b (B j) i = if j = i then 1 else 0 := by
-    have h : B.repr (B j) i = if j = i then 1 else 0 := by
-      rw [Module.Basis.repr_self, Finsupp.single_apply]
-    simpa only [B, Module.Basis.ofEquivFun_repr_apply] using h
-  have hh := hc (B j)
-  simp only [ht, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true] at hh
-  rw [Module.Basis.dualBasis_apply,Module.Basis.ofEquivFun_repr_apply,Module.Basis.dualBasis_repr]
-  change b Y j = c / 2 * α (B j)
-  linear_combination hh / 2
 
 include hθ hD in
 theorem compact_trace_proportional (α : D.h.root) :

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.Algebra.Lie.Sl2
 import Mathlib.Algebra.Lie.Semisimple.Defs
 import Mathlib.Data.Complex.Basic

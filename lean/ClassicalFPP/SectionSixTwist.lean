@@ -17,19 +17,19 @@ namespace ClassicalFPP.SectionSix
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-open CategoryTheory GKModule
+open CategoryTheory Representations
 variable {B g : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} {θ : g ≃ₗ⁅ℂ⁆ g} {X Y : GKModule.{0} P}
+  {P : GKCoordinates B g} [P.Presentation] {θ : g ≃ₗ⁅ℂ⁆ g} {X Y : Representations.{0} P}
 
 /-- An isomorphism to the original module from the module whose
 infinitesimal action is precomposed with θ. -/
-def TwistInvariant (X : GKModule.{0} P) (θ : g ≃ₗ⁅ℂ⁆ g) : Prop :=
+def TwistInvariant (X : Representations.{0} P) (θ : g ≃ₗ⁅ℂ⁆ g) : Prop :=
   ∃ T : X.V ≃ₗ[ℂ] X.V, X.coact.comp T.toLinearMap =
       (T.toLinearMap.rTensor B).comp X.coact ∧
     ∀ x v, T (X.action (θ x) v) = X.action x (T v)
 
 /-- Covariance of the twisted action. -/
-def TwistCovariance (X : GKModule.{0} P) (θ : g ≃ₗ⁅ℂ⁆ g) : Prop :=
+def TwistCovariance (X : Representations.{0} P) (θ : g ≃ₗ⁅ℂ⁆ g) : Prop :=
   ∀ (p : B →ₐ[ℂ] ℂ) x v, atPoint p X.coaction (X.action (θ x) v) =
     X.action (θ (atPoint p P.adjoint x)) (atPoint p X.coaction v)
 
@@ -66,12 +66,10 @@ theorem TwistCovariance.quotient (h : TwistCovariance X θ)
 /-- The twist has exactly the original compact coaction. -/
 def twistedPair (hB : AlgebraicPointsSeparate B)
     (hθ : ∀ d, θ (P.inclusion d) = P.inclusion d) (h : TwistCovariance X θ) :
-    GKModule.{0} P where
-  V := X.V
-  action := X.action.comp θ.toLieHom
-  coaction := X.coaction
-  compatible := by
-    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+    Representations.{0} P :=
+  Representations.ofCoefficients (X.V) (X.action.comp θ.toLieHom)
+    (X.coaction) <| by
+    refine (GKCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
     · intro d
       change X.action (θ (P.inclusion d)) = _
       rw [hθ, X.differential]
@@ -91,9 +89,16 @@ def twistedPair (hB : AlgebraicPointsSeparate B)
         exact (h p x v).symm
       exact LinearMap.congr_fun he z
 
+theorem twistedPair_coaction (hB : AlgebraicPointsSeparate B)
+    (hθ : ∀ d, θ (P.inclusion d) = P.inclusion d) (h : TwistCovariance X θ) :
+    (twistedPair hB hθ h).coaction = X.coaction :=
+  by unfold twistedPair; rw [coaction_ofCoefficients]
+
 theorem twistedPair_irreducible (hB : AlgebraicPointsSeparate B)
     (hθ : ∀ d, θ (P.inclusion d) = P.inclusion d) (h : TwistCovariance X θ)
     (hX : X.IsIrreducible) : (twistedPair hB hθ h).IsIrreducible := by
+  change JointlySimple (twistedPair hB hθ h).coaction (X.action.comp θ.toLieHom)
+  rw [twistedPair_coaction]
   refine ⟨hX.1, fun N hn ↦ hX.2 N ?_⟩
   intro x v hv
   obtain ⟨y, rfl⟩ := θ.surjective x

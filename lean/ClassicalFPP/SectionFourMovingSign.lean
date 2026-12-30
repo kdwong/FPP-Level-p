@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourLemma44Statement
 import ClassicalFPP.SectionFourCentralSplitCoordinates
 import ClassicalFPP.SectionFourCentralRealSplitCoordinates
@@ -7,6 +9,7 @@ import ClassicalFPP.SectionFourDeformation
 /-! The moving sign axes in the prescribed central ordinary inducing datum. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 open LieAlgebra Langlands.RealCoveringGroups ClassicalFPP.OrdinaryInduction
 open scoped Classical TensorProduct BigOperators
@@ -161,10 +164,10 @@ theorem centralSignSplitCoordinate_add_movingLineDirection
 /-- The prescribed quotient of Lemma 4.4 and the exterior nonvanishing
 use the same sign subset and the same ordinary continuous parameter. -/
 theorem centralPlane_sign_exterior_of_inducingDatum
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
+
+    (Y : HC.{0} (splitSymplecticPresentation r).pair)
     (hY : CentralPlaneInducingDatum hs hpos η hη hlen hform Y) :
-    ∃ (J : SRV.InductionGeometry (G) (O) (T)) (Z : GKModule.{0} J.leviPair)
+    ∃ (J : SRV.InductionGeometry (G) (O) (T)) (Z : Representations.{0} J.leviPair)
       (S : Finset L) (ν : Module.Dual ℂ (G).splitSpace),
       (centralOriginalInductionGeometry s hs hpos η hη hlen hform).SameCompactRestrictions J ∧
       S.card = j ∧ J.IsDominant ν ∧
@@ -173,7 +176,7 @@ theorem centralPlane_sign_exterior_of_inducingDatum
         (LinearLeviCoordinates.plane (F) (P) (centralLinearLeviCoordinates s hs hpos η hη hlen hform))
         (centralLinearLeviCoordinates s hs hpos η hη hlen hform).compact
         (centralOrdinarySubsetSign s hs S)) ∧
-      ComparisonData.IsPrescribedQuotient Y.toGKModule (J.data.ordinaryFrom Z ν) ∧
+      ComparisonData.IsPrescribedQuotient (ABPTV.inCoordinates (splitSymplecticPresentation r) Y) (J.data.ordinaryFrom Z ν) ∧
       ∀ (h : ℝ) (B : Module.Basis (Fin r) ℂ (Fin r → ℂ)),
         let x := fun q : L ↦ (centralSignSplitCoordinate hs hpos η hη hlen hform ν q.val).re
         (∃ q ∈ S, h ≤ x q) → 0 < j ∧
@@ -234,19 +237,18 @@ theorem zeroPlane_sign_exterior_of_inducingDatum {r j b : ℕ}
     (η : Fin r → ℤ) (hη : Antitone η) (hlen : 2 * 0 + j + b = r)
     (hform : ∀ i, η i = if i.val < 0 + j then 1 else if i.val < 0 + j + b then 0 else -1)
     (hInd : CentralNormalInductionStatement η hη hlen hform)
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
+    (Y : HC.{0} (splitSymplecticPresentation r).pair)
     (δ : CompactType (compactSymplecticCoordinateAlgebra r))
-    (hY : Y.IsIrreducible) (hδlow : (originalNativeCompactWeightData r).IsLowest Y.compactAction δ)
+    (hY : (ABPTV.inCoordinates (splitSymplecticPresentation r) Y).IsIrreducible) (hδlow : (originalNativeCompactWeightData r).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation r) Y).coaction δ)
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ
       (originalNativeCompactWeight r (fun i ↦ (η i : ℂ))))
     (ψ : Module.Dual ℂ (originalNativeFullCartan r))
-    (hψ : Y.HasInfinitesimalCharacter ((originalLowestPositiveCartan r η hη).centralCharacter ψ))
+    (hψ : HasInfinitesimalCharacter Y.obj.lieAction ((originalLowestPositiveCartan r η hη).centralCharacter ψ))
     (hreal : ∀ i, ((originalNativeFullWeightBasis r).repr ψ i).im = 0) :
     ∃ (S : Set.powersetCard (Fin r) j) (ν : Module.Dual ℂ (Fin r → ℂ)),
       ZeroFinePrincipalData.IsDominant ν ∧
       (∀ i, (ZeroFinePrincipalData.splitCoordinate ν i).im = 0) ∧
-      ComparisonData.IsPrescribedQuotient Y.toGKModule
+      ComparisonData.IsPrescribedQuotient (ABPTV.inCoordinates (splitSymplecticPresentation r) Y)
         ((originalZeroFinePrincipalData r).principal
           (zeroFineSignModule (zeroSignCartanPair r)
             (∏ i ∈ S.val, Multiplicative.ofAdd (Pi.single i 1))) ν) ∧
@@ -254,7 +256,7 @@ theorem zeroPlane_sign_exterior_of_inducingDatum {r j b : ℕ}
         let x := fun i ↦ (ZeroFinePrincipalData.splitCoordinate ν i).re
         (∃ q ∈ S.val, h ≤ x q) → 0 < j ∧
           movingSignExteriorValue B ∅ (Function.Embedding.refl (Fin r)) S.val x h ≠ 0 := by
-  have hdata := hInd V Y δ hY hδlow hδ ψ hψ hreal
+  have hdata := hInd Y δ hY hδlow hδ ψ hψ hreal
   simp only [Nat.lt_irrefl, dite_false] at hdata
   obtain ⟨S, ν, hν, hνreal, hquot⟩ := hdata
   refine ⟨S, ν, hν, hνreal, hquot, ?_⟩

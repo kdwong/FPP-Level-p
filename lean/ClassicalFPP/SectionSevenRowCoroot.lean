@@ -1,3 +1,4 @@
+import ClassicalFPP.CartanWeightEvaluation
 import ClassicalFPP.SectionSixCompactRootCoordinates
 import ClassicalFPP.SectionSixRealWeightCoordinates
 
@@ -61,21 +62,5 @@ theorem row_coroot (hε : ε ≤ 1) (hr : Function.Injective r)
     exact Or.inr ⟨k,i,h,Or.inr fun j ↦ (he j).trans (add_comm _ _)⟩
   · simp only [LinearMap.neg_apply,LinearMap.add_apply,Complex.neg_re,Complex.add_re] at pos
     linarith [hp i,hp k]
-
-theorem axis_eval (x : I → ℝ) (Y : H) (i : I) (c : ℂ)
-    (hy : ∀ j, e j Y = if i = j then c else 0) :
-    realCoordinateWeightMap e x Y = (x i : ℂ) * c := by
-  have he := LinearMap.congr_fun (show ∑ j, e.repr (realCoordinateWeightMap e x) j • e j =
-    realCoordinateWeightMap e x from e.sum_repr _) Y
-  simpa [LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul, hy,
-    realCoordinateWeightMap_coefficients] using he.symm
-
-theorem pair_eval (x : I → ℝ) (Y : H) (i k : I) (c : ℂ)
-    (hy : ∀ j, e j Y = (if i = j then 1 else 0) + (if k = j then c else 0)) :
-    realCoordinateWeightMap e x Y = (x i : ℂ) + (x k : ℂ) * c := by
-  have he := LinearMap.congr_fun (show ∑ j, e.repr (realCoordinateWeightMap e x) j • e j =
-    realCoordinateWeightMap e x from e.sum_repr _) Y
-  simpa [LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul, hy,
-    realCoordinateWeightMap_coefficients, mul_add, Finset.sum_add_distrib] using he.symm
 
 end ClassicalFPP.SectionSeven

@@ -1,3 +1,7 @@
+import AlgebraicFPP.Symplectic.TwistedOccurrence
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourOriginalParabolicTransfer
 import ClassicalFPP.SectionFourOriginalPieriTheorem
 import ClassicalFPP.SectionFourOriginalCompactTypes
@@ -5,6 +9,7 @@ import ClassicalFPP.SectionFourCoarseSelectedWeights
 import ClassicalFPP.SectionFourCoarseTwistLowest
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -17,6 +22,14 @@ set_option backward.isDefEq.respectTransparency.types false
 namespace ClassicalFPP.SectionFour
 
 attribute [local instance] LieRing.ofAssociativeRing
+
+private def untwistIsotypicVector {B g : Type} [CommRing B] [HopfAlgebra ℂ B]
+    [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation]
+    (χ : PairCharacter P) (τ : LeviCompactType B) (Z : Representations.{0} P)
+    (v : (characterTwistLeviType χ.value τ).isotypic (pairCharacterTwist χ Z).coaction) :
+    τ.isotypic Z.coaction :=
+  ⟨v.val,(SetLike.ext_iff.mp (pairTwistLeviType_isotypic χ τ Z) v.val).mp v.property⟩
+
 private local instance (m : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin m) ℝ) := isKilling_sp
 private local instance (m : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin m) ℝ) :=
   isKilling_complexification
@@ -25,13 +38,12 @@ local notation "D" => originalNativeCompactWeightData (n + 1)
 local notation "Q" => coarseContentParabolic (n + 1) μ hμ hc
 local notation "B" => ℂ ⊗[ℝ] compactLeviCoordinateAlgebra (n + 1)
   (signContentGrading (signedContent μ))
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency.types false
 variable (C : BottomLayerCartan (originalNativeCompactWeightData (n + 1))
     (coarseContentParabolic (n + 1) μ hμ hc))
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  {X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V}
-  (I : BottomLayerInput C X)
-  (h23 : Theorem23Statement (originalSymplecticCartanPair (n + 1)))
+  {X : HC.{0} (splitSymplecticPresentation (n + 1)).pair}
+  (I : ABPTV.BottomLayerInput C X)
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair (n + 1)))
 local notation "Z" => I.selectedLevi h23
 local notation "χ" => coarseDeterminantCharacter (n + 1) (signedContent μ)
 local notation "κ" => parabolicCharacterWeight C (χ)
@@ -43,7 +55,7 @@ local notation "ω" => originalNativeCompactWeight (n + 1)
 twist. The base row may be the original row or an independently obtained
 reversed lowest row of the same ambient representation. -/
 theorem coarse_lemma42_compact_transfer
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate)
     (b : (T).InvariantHermitianForm ((Q).leviPairConjugation C.realAdjoint))
     (hb : b.toForm.Nondegenerate)
     (ν : Fin (n + 1) → ℤ) (hν : Antitone ν)
@@ -57,7 +69,7 @@ theorem coarse_lemma42_compact_transfer
     (hopposite : (b.toForm u u).re * (b.toForm v v).re < 0) :
     Antitone (unfoldedDirectionalWeight ν ε i j) ∧
       IsDirectionalHorizontalTwoStrip ε ν (unfoldedDirectionalWeight ν ε i j) ∧
-      IndefiniteOn H.toForm (X.firstNoncompactLevel (D)) := by
+      IndefiniteOn H.toForm (ABPTV.firstLevel (splitSymplecticPresentation (n + 1)) (D) X) := by
   let w : (Fin (n + 1) → ℤ) → C.Weight :=
     fun ρ ↦ originalNativeCompactWeight (n + 1) (fun k ↦ (ρ k : ℂ))
   have hsurj : Function.Surjective (characterTwistLeviType (χ).value) :=
@@ -74,10 +86,8 @@ theorem coarse_lemma42_compact_transfer
     (coarseContentParabolic_compact_positive (n + 1) μ hμ hc) (χ) σ₁ _).mp hweight
   let b₀ : (Z).LeviForm := pairCharacterUntwistForm (χ) _
     (coarseDeterminant_unitary (n + 1) μ hμ hc C.realAdjoint) (Z).inducing b
-  have hU := characterTwistLeviType_isotypic (χ).value σ₀ (Z).inducing.coaction
-  have hV := characterTwistLeviType_isotypic (χ).value σ₁ (Z).inducing.coaction
-  let u₀ : σ₀.isotypic (Z).inducing.coaction := ⟨u.val, by rw [← hU]; exact u.property⟩
-  let v₀ : σ₁.isotypic (Z).inducing.coaction := ⟨v.val, by rw [← hV]; exact v.property⟩
+  let u₀ := untwistIsotypicVector (χ) σ₀ (Z).inducing u
+  let v₀ := untwistIsotypicVector (χ) σ₁ (Z).inducing v
   exact (parabolic_compact_transfer I h23 w
     (originalCompactDominant_of_antitone_anyParabolic (n + 1) C)
     (fun ρ hρ ε i j hij hp hn hrows δ₀ δ₁ hw₀ hw₁ ↦

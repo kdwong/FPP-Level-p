@@ -13,8 +13,8 @@ open scoped TensorProduct
 set_option quotPrecheck false
 set_option autoImplicit false
 set_option cleanup.letToHave false
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 
@@ -115,6 +115,31 @@ private def zeroSignFlagStage_radicalEmbedding :
     (by rw [hy]; exact (D).zero_mem)
   exact he ▸ hm
 
+private theorem restricted_radical_exact {V g l : Type} [LieRing g] [LieAlgebra ℂ g]
+    [LieRing l] [LieAlgebra ℂ l] [AddCommGroup V] [Module ℂ V]
+    (H K : LieSubalgebra ℂ g) (J : LieSubalgebra ℂ l)
+    (f : H →ₗ⁅ℂ⁆ K) (π : K →ₗ⁅ℂ⁆ l) (p : H →ₗ⁅ℂ⁆ J)
+    (i : V →ₗ[ℂ] H) (e : V →ₗ[ℂ] g)
+    (he : LinearMap.range e = (LinearMap.ker π.toLinearMap).map K.incl.toLinearMap)
+    (hf : ∀ z, (f z).val = z.val) (hp : ∀ z, (p z).val = π (f z))
+    (hi : ∀ v, (i v).val = e v) : LinearMap.range i = LinearMap.ker p.toLinearMap := by
+  ext z
+  constructor
+  · rintro ⟨v, rfl⟩
+    have hv : e v ∈ LinearMap.range e := ⟨v, rfl⟩
+    rw [he] at hv
+    obtain ⟨y, hy, hyv⟩ := Submodule.mem_map.mp hv
+    have hxy : f (i v) = y := Subtype.ext ((hf _).trans ((hi _).trans hyv.symm))
+    exact Subtype.ext ((hp _).trans ((congrArg π hxy).trans (show π y = 0 from hy)))
+  · intro hz
+    have hπ : π (f z) = 0 := (hp z).symm.trans (congrArg Subtype.val (show p z = 0 from hz))
+    have hz' : z.val ∈ LinearMap.range e := by
+      rw [he]
+      exact Submodule.mem_map.mpr ⟨f z, hπ, hf z⟩
+    obtain ⟨v, hv⟩ := hz'
+    exact ⟨v, Subtype.ext ((hi _).trans hv)⟩
+
+set_option maxHeartbeats 545000 in
 private theorem zeroSignFlagStage_trace_add (X : D) :
     let R := (O).parabolicData
     LinearMap.trace ℂ D (LieAlgebra.ad ℂ D X) =
@@ -126,26 +151,9 @@ private theorem zeroSignFlagStage_trace_add (X : D) :
     intro v v₁ hvw
     apply R.radical_injective
     exact congrArg (fun y : D ↦ y.val) hvw
-  have hi₀ (v : R.radical.V) : b (i v) = 0 := by
-    have hv : R.radicalEmbedding v ∈ LinearMap.range R.radicalEmbedding := ⟨v, rfl⟩
-    rw [R.radical_range] at hv
-    obtain ⟨Y, hY, hv⟩ := Submodule.mem_map.mp hv
-    apply Subtype.ext
-    change R.projection (u (i v)) = 0
-    rw [show u (i v) = Y from Subtype.ext hv.symm]
-    exact hY
-  have hex : LinearMap.range i = LinearMap.ker (b).toLinearMap := by
-    ext v
-    constructor
-    · rintro ⟨z, rfl⟩
-      exact hi₀ z
-    · intro hv
-      have hπ : R.projection (u v) = 0 := congrArg Subtype.val hv
-      have hm : v.val ∈ LinearMap.range R.radicalEmbedding := by
-        rw [R.radical_range]
-        exact Submodule.mem_map.mpr ⟨u v, hπ, rfl⟩
-      obtain ⟨z, hz⟩ := hm
-      exact ⟨z, Subtype.ext hz⟩
+  have hex : LinearMap.range i = LinearMap.ker (b).toLinearMap :=
+    restricted_radical_exact (D) (D') (S) (u) R.projection (b) i R.radicalEmbedding
+      R.radical_range (fun _ ↦ rfl) (fun _ ↦ rfl) (fun _ ↦ rfl)
   apply trace_of_split_exact i (b).toLinearMap (k).toLinearMap hi hex
   · exact congrArg LieHom.toLinearMap (zeroSignFlagStage_projection_inclusion a c h)
   · apply LinearMap.ext
@@ -154,19 +162,19 @@ private theorem zeroSignFlagStage_trace_add (X : D) :
     exact (R.radical_action (u X) v).symm
   · exact LinearMap.ext fun Y ↦ (b).map_lie X Y
 
+set_option maxHeartbeats 510000 in
 private theorem zeroSignFlagStage_halfDensity_add (X : D) :
     (N).halfDensity.differential X =
       (O).halfDensity.differential (u X) + (M).halfDensity.differential (b X) := by
-  have hd := (N).halfTrace_eq_adjoint_of_projection_zero rfl X
-  have hi := (M).halfTrace_eq_adjoint_of_projection_zero rfl (b X)
-  have ho := (O).halfTrace (u X)
   have ht := congrArg (fun z : ℂ ↦ (1 / 2 : ℂ) * z) (zeroSignFlagStage_trace_add a c h X)
   rw [mul_add] at ht
-  exact hd.trans (ht.trans (congrArg₂ (fun x y : ℂ ↦ x + y) ho.symm hi.symm))
+  exact ((N).halfTrace_eq_adjoint_of_projection_zero rfl X).trans
+    (ht.trans (congrArg₂ (fun x y : ℂ ↦ x + y) ((O).halfTrace (u X)).symm
+      ((M).halfTrace_eq_adjoint_of_projection_zero rfl (b X)).symm))
 
 /-- The additive splitting of the continuous parameter through a coarse
 flag preserves the two inducing evaluations of normalized induction. -/
-theorem zeroSignFlagStage_exists_iso_of_split_parameter (Z : GKModule.{0} T)
+theorem zeroSignFlagStage_exists_iso_of_split_parameter (Z : Representations.{0} T)
     (ν ν₀ : Module.Dual ℂ (Fin n → ℂ))
     (χ : PairCharacter (O).parabolicData.parabolicPair) (hχ : (χ.value : C) = 1)
     (hAdd : ∀ X : D, χ.differential (u X) + ν₀ (zeroSignFlagDiagonal a ha X) =
@@ -194,7 +202,6 @@ theorem zeroSignFlagStage_exists_iso_of_split_parameter (Z : GKModule.{0} T)
   have hζ (X : D') : ζ.differential X = (O).halfDensity.differential X + χ.differential X := by
     change (∑ i : Bool, (χs i).differential.toLinearMap) X = _
     simp [χs, add_comm]
-    rfl
   let ψ := (OrdinaryInduction.trivialCompactScale _ ζ (fun t ↦ by
     calc
       _ = tangentFunctional C t (1 : C) := ζ.tangent t
@@ -240,7 +247,7 @@ theorem zeroSignFlagStage_exists_iso_of_split_parameter (Z : GKModule.{0} T)
 include h in
 /-- When the outer continuous parameter is zero, the entire split
 differential is carried by the inner induction. -/
-theorem zeroSignFlagStage_exists_iso (Z : GKModule.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ)) :
+theorem zeroSignFlagStage_exists_iso (Z : Representations.{0} T) (ν : Module.Dual ℂ (Fin n → ℂ)) :
     let χ := zeroSignFlagStageOuterCharacter c
     let ξ := zeroSignFlagStageInnerCharacter a c f hf ha ν
     let hQ := zeroPrincipalStage_levi_preservesBracket c
@@ -255,7 +262,7 @@ include h in
 /-- For a continuous parameter constant on the signed blocks of the
 coarse flag, the entire parameter belongs to the outer induction.
 The inner induction has zero continuous parameter in every refinement. -/
-theorem zeroSignFlagStage_exists_iso_of_coarse_parameter (Z : GKModule.{0} T)
+theorem zeroSignFlagStage_exists_iso_of_coarse_parameter (Z : Representations.{0} T)
     (φ : ℝ → ℂ) (hφ : ∀ x, φ (-x) = -φ x)
     (ν : Module.Dual ℂ (Fin n → ℂ)) (hν : ∀ i, ν (Pi.single i 1) = φ (c i)) :
     let χ := zeroPrincipalStageParameter c φ
@@ -283,7 +290,7 @@ theorem zeroSignFlagStage_exists_iso_of_coarse_parameter (Z : GKModule.{0} T)
 include h in
 /-- For the moving grading the determinant twist belongs to the outer
 induction, so the module inducing from the moving Levi is fixed. -/
-theorem zeroSignFlagStage_exists_iso_of_moving_twist (Z : GKModule.{0} T)
+theorem zeroSignFlagStage_exists_iso_of_moving_twist (Z : Representations.{0} T)
     (ν : Module.Dual ℂ (Fin n → ℂ)) (E : Finset (Fin n))
     (hcE : ∀ i, c i = if i ∈ E then 1 else 0) (v : ℂ) :
     let χ := zeroPrincipalStageParameter c (fun x ↦ v * (x : ℂ))

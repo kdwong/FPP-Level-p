@@ -1,0 +1,41 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.Lemma33
+import AlgebraicFPP.ChainTransfer
+import AlgebraicFPP.Lemma34
+import AlgebraicFPP.Lemma35
+import AlgebraicFPP.ChainGapSelection
+import AlgebraicFPP.Lemma37
+import AlgebraicFPP.Lemma39
+import AlgebraicFPP.ProjectedContinuation
+import AlgebraicFPP.Lemma310
+import AlgebraicFPP.OrdinaryIntegralNaturality
+import AlgebraicFPP.Lemma311
+import AlgebraicFPP.OrdinaryInductionSigns
+import AlgebraicFPP.DeformationTransfer
+import AlgebraicFPP.DeformationIntervalMultiplicity
+import AlgebraicFPP.DeformationRank
+import AlgebraicFPP.DeformationComplement
+import AlgebraicFPP.FibreTransition
+
+#print axioms ClassicalFPP.ABPTV.UnitarySignatureContext.lemma33a
+#print axioms ClassicalFPP.ABPTV.UnitarySignatureContext.lemma33b
+#print axioms ClassicalFPP.ABPTV.ClassicalSelection.lemma34
+#print axioms ClassicalFPP.ABPTV.ClassicalSelection.lemma35_B
+#print axioms ClassicalFPP.ABPTV.ClassicalSelection.lemma35_D
+#print axioms ClassicalFPP.ABPTV.SectionThree.TerminalUnitaryChain.positive_of_terminal
+#print axioms ClassicalFPP.SectionThree.lemma37
+#print axioms ClassicalFPP.SectionThree.lemma39
+#print axioms ClassicalFPP.SectionThree.meromorphic_of_regular_ray
+#print axioms ClassicalFPP.SectionThree.lemma37_meromorphic
+#print axioms ClassicalFPP.SectionThree.occurs_independent_of_twist
+#print axioms ClassicalFPP.SectionThree.lemma310
+#print axioms ClassicalFPP.SectionThree.translatedEvaluation_natural
+#print axioms ClassicalFPP.SectionThree.ordinary_selected_integral
+#print axioms ClassicalFPP.SectionThree.lemma311
+#print axioms ClassicalFPP.SectionThree.negative_index_of_ordinary_induction
+#print axioms ClassicalFPP.SectionThree.first_level_of_residual_index
+#print axioms ClassicalFPP.SectionThree.interval_multiplicity
+#print axioms ClassicalFPP.SectionThree.multiplicity_at_compact_points
+#print axioms ClassicalFPP.SectionThree.rank_of_sorted_operator
+#print axioms ClassicalFPP.SectionThree.negative_index_of_standard_operators
+#print axioms ClassicalFPP.SectionThree.fibre_transition

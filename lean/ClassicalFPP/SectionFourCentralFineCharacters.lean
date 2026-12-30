@@ -46,7 +46,7 @@ theorem centralZeroSignCharacter_square {r k : ℕ} (hk : k ≤ r) :
   rw [pow_two, ← map_mul, zeroSignCharacter_mul_self, map_one]
 
 abbrev centralFineCharacter {r k : ℕ} {t : Type} [LieRing t] [LieAlgebra ℂ t]
-    (T : PairCoordinates (ZeroSignCoordinateAlgebra r) t) (hk : k ≤ r) : GKModule.{0} T :=
+    (T : GKCoordinates (ZeroSignCoordinateAlgebra r) t) [T.Presentation] (hk : k ≤ r) : Representations.{0} T :=
   squareOneGKModule T (centralZeroSignCharacter hk) (centralZeroSignCharacter_square hk)
 
 private local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp

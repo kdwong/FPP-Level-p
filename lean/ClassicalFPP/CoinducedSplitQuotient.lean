@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.RepresentationTheory.Coinduced
 
 /-! Coinduction of an inflated representation through a split quotient. -/

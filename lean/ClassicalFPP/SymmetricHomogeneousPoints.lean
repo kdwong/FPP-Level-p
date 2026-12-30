@@ -12,13 +12,18 @@ set_option maxHeartbeats 600000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g} (X : GKModule.{u} P)
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation] (X : Representations.{u} P)
 local notation "S" => SymmetricAlgebra ℂ X.V
 local notation "ι" => SymmetricAlgebra.ι ℂ X.V
+
+theorem symmetricAlgebra_coaction :
+    (symmetricAlgebra X).coaction = SymmetricAlgebraCoaction.comodule X.coaction := by
+  unfold symmetricAlgebra
+  exact coaction_ofCoefficients _ _ _ _
 
 private def symmetricPointAlgebraHom (p : B →ₐ[ℂ] ℂ) : S →ₐ[ℂ] S :=
   ((Algebra.TensorProduct.rid ℂ ℂ S).toAlgHom.comp
@@ -34,10 +39,12 @@ private theorem symmetricPointAlgebraHom_apply (p : B →ₐ[ℂ] ℂ) (a : S) :
     intro a b
     change Algebra.TensorProduct.rid ℂ ℂ S (a ⊗ₜ[ℂ] p b) = p b • a
     rfl
+  rw [symmetricAlgebra_coaction]
   exact LinearMap.congr_fun h (SymmetricAlgebraCoaction.algebraMap X.coaction a)
 
 theorem symmetricAlgebra_atPoint_ι (p : B →ₐ[ℂ] ℂ) (v : X.V) :
     atPoint p (symmetricAlgebra X).coaction (ι v) = ι (atPoint p X.coaction v) := by
+  rw [symmetricAlgebra_coaction]
   change LinearMap.tensorComponent p.toLinearMap
     (SymmetricAlgebraCoaction.algebraMap X.coaction (ι v)) = _
   rw [SymmetricAlgebraCoaction.algebraMap_ι, LinearMap.rTensor_def,
@@ -85,4 +92,4 @@ theorem symmetricPowerHomogeneousEquiv_symm_atPoint [FiniteDimensional ℂ X.V]
       (congrArg (atPoint p (symmetricHomogeneous X n).coaction)
         ((symmetricPowerHomogeneousEquiv X n).apply_symm_apply a))).symm
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

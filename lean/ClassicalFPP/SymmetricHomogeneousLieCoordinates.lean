@@ -87,11 +87,11 @@ theorem symmetricPowerDerivation_natural (e : V ≃ₗ[ℂ] W) (T : Module.End �
     · simp [Function.comp_def, Function.update_of_ne hji]
   exact LinearMap.congr_fun h z
 
-namespace GKModule
+namespace Representations
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g} (X : GKModule.{u} P)
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation] (X : Representations.{u} P)
   [FiniteDimensional ℂ X.V] (e : X.V ≃ₗ[ℂ] W) (n : ℕ)
 
 /-- The canonical homogeneous inclusion intertwines the actual Lie
@@ -125,5 +125,5 @@ theorem symmetricHomogeneousCoordinatesEquiv_action (x : g)
   rw [H.symm_apply_apply]
   exact symmetricPowerDerivation_natural e (X.action x) n (H.symm a)
 
-end GKModule
+end Representations
 end ClassicalFPP

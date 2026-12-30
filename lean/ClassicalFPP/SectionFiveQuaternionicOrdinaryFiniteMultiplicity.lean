@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.QuaternionicFiniteMultiplicities
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryStandardModule
 import ClassicalFPP.OrdinaryCompactMultiplicityFinite
 import ClassicalFPP.RationalComoduleHomModule
@@ -10,11 +11,11 @@ open scoped TensorProduct
 set_option autoImplicit false
 set_option quotPrecheck false
 set_option Elab.async false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 950000
 set_option cleanup.letToHave false
-set_option maxRecDepth 1024
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option maxRecDepth 4096
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFive
 
@@ -42,6 +43,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- Every finite rational compact coefficient has finite multiplicity
 in the actual normalized standard module, for every parameter and every rank. -/
@@ -56,10 +59,6 @@ theorem quaternionicResidualOrdinaryStandardModule_compactHom_finite
   let χ := quaternionicResidualOrdinaryStandardParameters s m lam x
   letI : Module.Finite ℂ Z.V :=
     quaternionicResidualOrdinarySymmetricCoefficient_finite s m lam
-  have hinj := (quaternionicResidualOrdinaryParameterEvaluation_bijective s m d χ Z c).1
-  letI := c
-  letI := S.coaction
-  change Module.Finite ℂ (TauCeti.Comodule.Hom ℂ A V S.V)
-  exact (N).parameterEvaluation_compactHom_finite (P).preservesBracket χ Z c hinj
+  exact quaternionicResidualFiniteMultiplicities s m d χ Z c
 
 end ClassicalFPP.SectionFive

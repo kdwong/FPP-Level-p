@@ -8,7 +8,8 @@
   "witnesses": {
     "1.1": [
       "ClassicalFPP.ABPTV.Theorem11",
-      "ClassicalFPP.FirstLevelIndefinitenessStatement"
+      "ClassicalFPP.FirstLevelIndefinitenessStatement",
+      "ClassicalFPP.ABPTV.theorem11_of_classical_cases"
     ],
     "2.1": [
       "ClassicalFPP.ABPTV.firstLevel"
@@ -174,7 +175,9 @@
     "10.1": [
       "ClassicalFPP.centralKernel_descent"
     ],
-    "10.2": []
+    "10.2": [
+      "ClassicalFPP.ABPTV.corollary102_of_classical_cases"
+    ]
   },
   "lean_files": {
     "ClassicalFPP.ABPTV.Theorem11": "lean/AlgebraicFPP/Main.lean",
@@ -260,7 +263,9 @@
     "ClassicalFPP.SpinClifford.evaluationFibreEquiv": "lean/ClassicalFPP/SpinCompactTransition.lean",
     "ClassicalFPP.SectionSeven.lemma75": "lean/ClassicalFPP/SectionSevenAlgebraicOrientation.lean",
     "ClassicalFPP.imageMultiplicityEquivOfLift": "lean/ClassicalFPP/Image.lean",
-    "ClassicalFPP.centralKernel_descent": "lean/ClassicalFPP/CentralDescent.lean"
+    "ClassicalFPP.centralKernel_descent": "lean/ClassicalFPP/CentralDescent.lean",
+    "ClassicalFPP.ABPTV.theorem11_of_classical_cases": "lean/AlgebraicFPP/Paper.lean",
+    "ClassicalFPP.ABPTV.corollary102_of_classical_cases": "lean/AlgebraicFPP/ClassicalCasesCorollary102.lean"
   },
   "theorem23": {
     "ClassicalFPP.ABPTV.IsMultiplicityForm": [

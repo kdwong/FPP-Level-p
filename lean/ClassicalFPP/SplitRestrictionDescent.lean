@@ -74,7 +74,7 @@ intermediate Levi. No irreducibility of either relative induction
 is needed. -/
 theorem split_stage_descent
     (h : ∀ i j, w z i < w z j → w c i < w c j)
-    {X : GKModule.{0} P} (V : SplitStage F z) (W : SplitStage F c)
+    {X : Representations.{0} P} (V : SplitStage F z) (W : SplitStage F c)
     (χ : PairCharacter (M).parabolicData.parabolicPair)
     (ψ : PairCharacter (N).parabolicData.parabolicPair)
     (hχ : (χ.value : B z) = 1) (hψ : (ψ.value : B c) = 1)
@@ -85,8 +85,8 @@ theorem split_stage_descent
     (he : EvaluatesInStages W (V.evaluation.comp R) (N) ψ e)
     (p : W.standard ⟶ W.standard) :
     ∃ t : V.standard ⟶ V.standard, ∀ v,
-      R (GKModule.linearMap (inducedThroughStage (N) (P₀).preservesBracket ψ e p) v) =
-        GKModule.linearMap t (R v) := by
+      R (Representations.linearMap (inducedThroughStage (N) (P₀).preservesBracket ψ e p) v) =
+        Representations.linearMap t (R v) := by
   obtain ⟨f, hf⟩ := exists_splitStageCompactRestriction c z h
   exact IsStageRestriction.descend_from_refinement (X := X) (Y := V.standard)
     (Z := W.standard) (M) (N) (P₀).preservesBracket χ ψ hχ hψ

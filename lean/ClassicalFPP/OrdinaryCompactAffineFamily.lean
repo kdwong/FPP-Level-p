@@ -16,9 +16,9 @@ universe u
 
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
+    [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : NormalizedData P L) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (Z : GKModule.{u} L)
+    (Z : Representations.{u} L)
 
 /-- Compact reciprocity and an affine inducing differential give an
 evaluation-preserving compact realization with affine infinitesimal action. -/
@@ -45,10 +45,14 @@ theorem exists_parameterCompactAffineFamily
       (∀ t Y x, π t Y x = π 0 Y x + t • (π 1 Y x - π 0 Y x)) ∧
       ∀ t Y x, ev 0 (π t Y x - π 0 Y x) = (t * ζ Y) • ev 0 x := by
   intro X ev
-  have hlin (t : ℂ) := exists_comoduleLinearEquiv_preserving_evaluation
-    (c := (X 0).coaction) (d := (X t).coaction) (ev 0) (ev t)
-    (N.exists_parameterCompactEquiv_of_fixed_fibre hP (χ 0) Z
-      (χ t) (hcompact 0) (hcompact t) (hF 0) (hF t))
+  have hlin (t : ℂ) : ∃ e : (X 0).V ≃ₗ[ℂ] (X t).V,
+      e.toLinearMap.rTensor A ∘ₗ (X 0).coact = (X t).coact ∘ₗ e.toLinearMap ∧
+      ∀ x, ev t (e x) = ev 0 x := by
+    let _ := (X 0).coaction
+    let _ := (X t).coaction
+    obtain ⟨f, hf, hev⟩ := N.exists_parameterCompactEquiv_of_fixed_fibre hP (χ 0) Z
+      (χ t) (hcompact 0) (hcompact t) (hF 0) (hF t)
+    exact ⟨LinearEquiv.ofBijective f.toLinearMap hf, f.map_coact, hev⟩
   choose E hE he using hlin
   refine ⟨E, hE, he, ?_, ?_⟩
   · intro t Y x

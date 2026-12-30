@@ -74,6 +74,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 private theorem ordinaryHom_nonzero_zero
     (δ : CompactType A) (lam : Weight s)
@@ -98,7 +100,7 @@ private theorem ordinaryHom_nonzero_zero
     intro p v
     have ht (z : (quaternionicResidualOrdinarySymmetricCoefficient 0 m lam).V) :
         atPoint p (quaternionicResidualOrdinarySymmetricCoefficient 0 m lam).coaction z = z := by
-      exact GKModule.trivialCoefficients_atPoint _ p _ z
+      exact Representations.trivialCoefficients_atPoint _ p _ z
     have hs := SectionFour.pairCoordinate_corestrict_atPoint (r) δ.action p v
     calc
       F (atPoint p (c δ) v) = F (atPoint (p.comp (r).toAlgHom) δ.action v) :=
@@ -135,6 +137,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 private theorem ordinaryProductEval_ambient
     (g : (Fin s → Matrix.symplecticGroup (Fin 1) ℂ) × Matrix.symplecticGroup (Fin m) ℂ) :
@@ -241,6 +245,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- Nonzero rational branching of the prescribed original compact type,
 including the empty family of quaternionic lines. -/

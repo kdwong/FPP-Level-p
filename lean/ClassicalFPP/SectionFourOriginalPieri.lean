@@ -16,9 +16,9 @@ namespace ClassicalFPP.SectionFour
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) :=
+private local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) :=
   Langlands.RealCoveringGroups.isKilling_sp
-local instance (n : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) :=
+private local instance (n : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) :=
   Langlands.RealCoveringGroups.isKilling_complexification
 
 /-- The quoted general tensor-product multiplicity input, formulated

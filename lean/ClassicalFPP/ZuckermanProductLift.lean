@@ -9,7 +9,7 @@ noncomputable section
 open CategoryTheory TauCeti.Comodule ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
@@ -68,8 +68,8 @@ section FirstFactor
 
 variable {A B g E : Type u} [CommRing A] [Bialgebra ℂ A] [CommRing B] [Bialgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [AddCommGroup E] [Module ℂ E]
-  {P : PairCoordinates A g} {Q : PairCoordinates B g}
-  (Y : GKModule.{u} P) (Z : GKModule.{u} Q)
+  {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
+  (Y : Representations.{u} P) (Z : Representations.{u} Q)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint) (r : A →ₗ[ℂ] B)
 
 local notation "G" => Z.zuckermanModule hP r
@@ -140,12 +140,12 @@ end FirstFactor
 section FiniteExterior
 
 variable {A g E : Type u} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E] {P : PairCoordinates A g}
+  [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E] {P : GKCoordinates A g} [P.Presentation]
 
 /-- A map into the tensor product of an injective module with a finite
 exterior space extends across an injection which intertwines the first
 pair. Every contraction of the extension is still an intertwiner. -/
-theorem exists_tensorExtension_of_finite {X Y I : GKModule.{u} P}
+theorem exists_tensorExtension_of_finite {X Y I : Representations.{u} P}
     (hI : I.IsInjective) (j : X.V →ₗ[ℂ] Y.V) (hj : X.Intertwines Y j)
     (hjinj : Function.Injective j) (f : X.V →ₗ[ℂ] I.V ⊗[ℂ] E)
     (hf : ∀ l : Module.Dual ℂ E, X.Intertwines I ((LinearMap.tensorComponent l).comp f)) :
@@ -183,9 +183,10 @@ theorem exists_tensorExtension_of_finite {X Y I : GKModule.{u} P}
       ext v
       rw [LinearMap.comp_apply, hF, map_sum]
       simp [forget, H', LinearMap.sum_apply]
+      rfl
     rw [he]
     exact morphism_intertwines _
 
 end FiniteExterior
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

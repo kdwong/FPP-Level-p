@@ -1,3 +1,6 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourParabolicTwistPositivity
 import ClassicalFPP.SectionFourContentTransformFactors
 import ClassicalFPP.SectionFourOriginalCompactTypes
@@ -5,6 +8,7 @@ import ClassicalFPP.SectionFourOriginalCompactTypes
 /-! Ambient positivity on the actual transformed selected Levi and its product types. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups TauCeti.Comodule
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct Classical
@@ -12,7 +16,7 @@ set_option quotPrecheck false
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 
@@ -25,9 +29,8 @@ variable (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (F : ℝ → ℝ)
   (hmono : Monotone F) (hodd : ∀ x, F (-x) = -F x) (hs : F ∘ signedContent μ ≠ 0)
   (C : BottomLayerCartan (originalNativeCompactWeightData n)
     (contentTransformParabolic n μ hμ F hmono hodd hs))
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair n) V) (I : BottomLayerInput C X)
-  (h23 : Theorem23Statement (originalSymplecticCartanPair n))
+  (X : HC.{0} (splitSymplecticPresentation n).pair) (I : ABPTV.BottomLayerInput C X)
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair n))
 local notation "c" => F ∘ signedContent μ
 local notation "Q" => contentTransformParabolic n μ hμ F hmono hodd hs
 local notation "Z" => I.selectedLevi h23
@@ -41,8 +44,8 @@ local notation "Bfull" => ℂ ⊗[ℝ] compactLeviCoordinateAlgebra n c
 the actual common determinant twist. Unitarity and minimum preservation
 are proved for this transformed parabolic. -/
 theorem contentTransform_twisted_lowest_positive_scale
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (hpos : ∀ v ∈ X.firstNoncompactLevel (originalNativeCompactWeightData n),
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation n) X) (hH : H.Nondegenerate)
+    (hpos : ∀ v ∈ ABPTV.firstLevel (splitSymplecticPresentation n) (originalNativeCompactWeightData n) X,
       v ≠ 0 → 0 < (H.toForm v v).re)
     (b : (T).InvariantHermitianForm ((Q).leviPairConjugation C.realAdjoint))
     (hb : b.toForm.Nondegenerate) :

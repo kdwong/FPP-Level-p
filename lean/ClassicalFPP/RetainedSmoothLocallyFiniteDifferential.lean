@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFinitePart
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationLieDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalFinitePullbackDifferential

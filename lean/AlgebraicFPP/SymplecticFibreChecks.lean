@@ -1,0 +1,8 @@
+import SharedGK.Modules.Basic
+import ClassicalFPP.SectionFourOrdinaryInducingForm
+import AlgebraicFPP.Symplectic.PositivePlaneDirections
+import AlgebraicFPP.Symplectic.OriginalCompactMultiplicity
+
+#print axioms ClassicalFPP.OrdinaryInduction.DiscretePlaneTensorRealization.positive_of_quadratic_twist
+#print axioms ClassicalFPP.SectionFour.centralOrdinary_exists_positiveInducingForm
+#print axioms ClassicalFPP.SectionFour.original_multiplicity_corestriction

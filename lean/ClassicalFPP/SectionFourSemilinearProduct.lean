@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.LinearAlgebra.Prod
 
 /-! Products of semilinear equivalences with a common scalar homomorphism. -/

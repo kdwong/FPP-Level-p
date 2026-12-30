@@ -14,7 +14,7 @@ open Matrix LieAlgebra Langlands.RealCoveringGroups ClassicalFPP.SplitSymplectic
 open ClassicalFPP.RationalComodule
 open scoped Matrix TensorProduct
 set_option autoImplicit false
-set_option Elab.async false
+set_option maxHeartbeats 550000
 
 namespace ClassicalFPP.SectionFour
 
@@ -186,24 +186,26 @@ private theorem nativeEndWall_radical_preimage (Y : ↥(W)) :
     (congrArg (fun u ↦ (A).symm u) ((G).apply_symm_apply (A Y.val))).trans
       ((A).symm_apply_apply Y.val)
 
+private def equivOntoSubmodule {V₀ V₁ : Type*}
+    [AddCommGroup V₀] [Module ℂ V₀] [AddCommGroup V₁] [Module ℂ V₁]
+    (f : V₀ →ₗ[ℂ] V₁) (W₀ : Submodule ℂ V₁)
+    (hf : Function.Injective f) (hin : ∀ v, f v ∈ W₀)
+    (hout : ∀ u₁ : W₀, ∃ v, f v = u₁.val) : V₀ ≃ₗ[ℂ] W₀ :=
+  LinearEquiv.ofBijective (f.codRestrict W₀ hin)
+    ⟨fun _ _ h ↦ hf (congrArg Subtype.val h), fun u₁ ↦
+      (hout u₁).elim fun v hv ↦ ⟨v, Subtype.ext hv⟩⟩
+
+private theorem nativeEndWallLie_injective : Function.Injective (j₀) :=
+  (A).symm.injective.comp ((G).injective.comp (endSymplecticBlock_injective e))
 
 include hwall in
 /-- The nilradical in the original wall Levi is exactly the extension
 of the native symplectic end radical. -/
-def nativeEndWallRadicalEquiv : nativeEndRadical i ≃ₗ[ℂ] ↥(W) := by
-  let f : nativeEndRadical i →ₗ[ℂ] ↥(W) :=
-    ((nativeEndWallLie e ε).toLinearMap.comp (nativeEndRadical i).subtype).codRestrict W
-      (nativeEndWall_mem_relativeRadical e ε i x y hwall)
-  refine LinearEquiv.ofBijective f ⟨?_, ?_⟩
-  · intro X Y h
-    apply Subtype.ext
-    apply (endSymplecticBlock_injective e)
-    apply (G).injective
-    apply (A).symm.injective
-    exact congrArg Subtype.val h
-  · intro Y
-    obtain ⟨X, hX⟩ := nativeEndWall_radical_preimage e ε i x y hwall Y
-    exact ⟨X, Subtype.ext hX⟩
+def nativeEndWallRadicalEquiv : nativeEndRadical i ≃ₗ[ℂ] ↥(W) :=
+  equivOntoSubmodule ((j₀).toLinearMap.comp (nativeEndRadical i).subtype) W
+    ((nativeEndWallLie_injective e ε).comp Subtype.val_injective)
+    (nativeEndWall_mem_relativeRadical e ε i x y hwall)
+    (nativeEndWall_radical_preimage e ε i x y hwall)
 
 include hwall in
 /-- Coordinates on the actual end radical in the model of the local
@@ -380,7 +382,7 @@ local notation "L" => lemma47SplitLeviPair x
 
 variable {B : Type} [Fintype B] (c : B → ℝ) (hc : ∀ b, 0 < c b) (he : Function.Injective c)
   (t : B → ℂ) (i₀ : B) (hi₀ : c i₀ = a)
-  (Z : GKModule.{0} (lemma47SplitLeviPair x))
+  (Z : Representations.{0} (lemma47SplitLeviPair x))
   (ρ : LieAlgebra.Symplectic.sp {b : I // b ≠ i} ℂ →ₗ⁅ℂ⁆ Module.End ℂ Z.V)
 
 local notation "χ" => (lemma47SplitDeterminantParameters x c t).pullbackAlong
@@ -392,6 +394,9 @@ local notation "ev" => (N).parameterEvaluation hQ χ Z
 
 local notation "incl" Y:arg => (ιL (⟨(Y : endLineStabilizer i).val, (Y).property.1⟩ : sp I))
 local notation "inclPar" Y:arg => (⟨incl Y, endWallLie_mem_parabolic e ε i x a ha hgrade Y⟩ : D)
+
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
 
 include hwall hc he hi₀ in
 /-- Evaluation of the actual symplectic end module in the active line

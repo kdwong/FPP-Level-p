@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourOriginalLeviCompactRho
 import ClassicalFPP.SectionFourOriginalTwistWeights
 import ClassicalFPP.SectionFourOriginalTwistLowest
@@ -7,6 +9,7 @@ import ClassicalFPP.SectionFourExplicitLocalReversal
 types under reversal of one local unitary parallelogram. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Matrix LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct Classical ComplexConjugate
 
@@ -36,8 +39,8 @@ private theorem local_negative_level_map {n : ℕ} (c : Fin n → ℝ) (a : ℝ)
   rw [← Multiset.map_map, Multiset.map_univ_val_equiv]
 
 variable (n : ℕ)
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   isKilling_complexification
 variable (μ : Fin n → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
 local notation "c" => signedContent μ
@@ -205,13 +208,12 @@ theorem originalContentTwistedWeight_reversed_norm_eq
   rw [contentLocalReversedRow_twistedWeight c a d k ha μ hlocal, hlocal]
   exact unitaryParallelogram_reversed_shiftedSites d k hd hk
 
-variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  {X : HarishChandraAction (originalSymplecticCartanPair n) V}
+variable {X : HC.{0} (splitSymplecticPresentation n).pair}
 
 /-- The weight-shift identity supplied by Theorem 2.3 identifies the
 native twisted weight for every original row, including a reversed row. -/
 theorem originalContentTwistedWeight_selected
-    {w lambdaA : C.Weight} (Z : CorrespondingLeviDatum C X w lambdaA)
+    {w lambdaA : C.Weight} (Z : ABPTV.CorrespondingLeviDatum C X w lambdaA)
     (hw : w = ω (fun i ↦ (μ i : ℂ))) (ν : Fin n → ℤ) :
     let wν : C.Weight := ω (fun i ↦ (ν i : ℂ))
     let wμ : C.Weight := ω (fun i ↦ (μ i : ℂ))
@@ -230,7 +232,7 @@ theorem originalContentTwistedWeight_selected
 prescribed highest weight, it is lowest in the same actual twisted Levi
 module. The norm equality is proved from the local reversal. -/
 theorem originalSelectedLevi_local_reversal_isLowest
-    {w lambdaA : C.Weight} (Z : CorrespondingLeviDatum C X w lambdaA)
+    {w lambdaA : C.Weight} (Z : ABPTV.CorrespondingLeviDatum C X w lambdaA)
     (hw : w = ω (fun i ↦ (μ i : ℂ)))
     (a : ℝ) (ha : 0 < a)
     (d : UnitaryBlockDatum (contentLevelIndexSet c a).card (contentLevelIndexSet c (-a)).card)
@@ -257,7 +259,7 @@ theorem originalSelectedLevi_local_reversal_isLowest
 automatic. Thus reversed occurrence and its prescribed highest weight
 suffice to obtain a lowest type in the same selected twisted module. -/
 theorem originalSelectedLevi_local_reversal_lowest_of_occurrence
-    {w lambdaA : C.Weight} (Z : CorrespondingLeviDatum C X w lambdaA)
+    {w lambdaA : C.Weight} (Z : ABPTV.CorrespondingLeviDatum C X w lambdaA)
     (hw : w = ω (fun i ↦ (μ i : ℂ)))
     (a : ℝ) (ha : 0 < a)
     (d : UnitaryBlockDatum (contentLevelIndexSet c a).card (contentLevelIndexSet c (-a)).card)

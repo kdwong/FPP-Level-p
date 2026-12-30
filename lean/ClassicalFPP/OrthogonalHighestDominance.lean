@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalIsotropicSl2
 import Mathlib.GroupTheory.Perm.Cycle.Type
 

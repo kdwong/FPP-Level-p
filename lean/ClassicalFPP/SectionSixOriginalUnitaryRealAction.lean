@@ -21,7 +21,7 @@ variable (E I F K : Type u) [Fintype E] [DecidableEq E] [Fintype I] [DecidableEq
   [FiniteDimensional ℝ (SignatureRealLieAlgebra E I F K)]
   [IsSemisimple ℝ (SignatureRealLieAlgebra E I F K)]
   [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra E I F K)]
-  {P : CartanPair A₀ (SignatureRealLieAlgebra E I F K)} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ (SignatureRealLieAlgebra E I F K)} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (a : I → ℝ) (b : K → ℝ) (ha : ∀ i, 0 ≤ a i) (hb : ∀ k, 0 ≤ b k)
   (hgrading : (Q.grading : ℂ ⊗[ℝ] SignatureRealLieAlgebra E I F K) =
     Complex.I ⊗ₜ[ℝ] signatureRotation E I F K a b)
@@ -74,7 +74,7 @@ theorem signatureUnitaryFactorOriginalLeviHom_conjugation (T : M) :
   rw [signatureUnitaryScalarExtension_conjugation, hinv]
 
 theorem signatureOriginalUnitaryFactorAction_hermitian
-    (hP : P.AdjointDefinedOverReal) (Z : GKModule Q.leviPair)
+    (hP : P.AdjointDefinedOverReal) (Z : Representations Q.leviPair)
     (H : Z.InvariantHermitianForm (Q.leviPairConjugation hP)) (T : M) (x y : Z.V) :
     H.toForm (signatureOriginalUnitaryFactorAction E I F K Q a b ha hb hgrading v Z T x) y =
       H.toForm x (-signatureOriginalUnitaryFactorAction E I F K Q a b ha hb hgrading v Z

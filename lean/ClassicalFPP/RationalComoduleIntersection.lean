@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.RationalComoduleExact
 import ClassicalFPP.RationalComoduleProduct
 

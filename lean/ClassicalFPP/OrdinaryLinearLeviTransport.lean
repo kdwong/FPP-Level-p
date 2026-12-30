@@ -12,7 +12,7 @@ namespace ClassicalFPP.OrdinaryInduction.LinearLeviCoordinates
 variable {O g Q : Type} [CommRing O] [HopfAlgebra ℝ O]
     [LieRing g] [LieAlgebra ℂ g] [Fintype Q] [DecidableEq Q]
     {F : Q → Type} [∀ q, Fintype (F q)] [∀ q, DecidableEq (F q)]
-    {P R : PairCoordinates (ℂ ⊗[ℝ] O) g}
+    {P R : GKCoordinates (ℂ ⊗[ℝ] O) g}
 
 def transport (h : P = R) (C : LinearLeviCoordinates F P) : LinearLeviCoordinates F R :=
   h ▸ C

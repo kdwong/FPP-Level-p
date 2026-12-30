@@ -24,7 +24,7 @@ set_option maxHeartbeats 700000
 set_option maxRecDepth 2600
 
 private theorem of_compact_basis {G : Type} [LieRing G] [LieAlgebra ℂ G]
-    {P₀ : PairCoordinates C G} (X Y : GKModule.{0} P₀)
+    {P₀ : GKCoordinates C G} [P₀.Presentation] (X Y : Representations.{0} P₀)
     (a : ℤ) (ha : 0 ≤ a ∧ a ≤ 1) (z : ℂ) (hz : 0 ≤ z.re)
     (ε : X.V →ₗ[ℂ] ℂ) (ε' : Y.V →ₗ[ℂ] ℂ)
     (hx₀ : ∃ e : (ℤ →₀ ℂ) ≃ₗ[ℂ] X.V, (∀ r, ε (e (b r)) = 1) ∧

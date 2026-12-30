@@ -33,7 +33,7 @@ local notation "H" => quaternionicFullCartanParameter ε hε
 private local instance : CommRing B := inferInstance
 private local instance : HopfAlgebra ℂ B := inferInstance
 
-def quaternionicContentGradedLeviPair : PairCoordinates B (quaternionicContentLevi α β) where
+def quaternionicContentGradedLeviPair : GKCoordinates B (quaternionicContentLevi α β) where
   inclusion :=
     { toFun D := ⟨(PLevi).inclusion D,
         quaternionicContentCompactLevi_inclusion_mem_levi α β D⟩
@@ -45,7 +45,7 @@ def quaternionicContentGradedLeviPair : PairCoordinates B (quaternionicContentLe
     (quaternionicContentLeviSubcomodule α β).instComodule
 
 def quaternionicContentGradedParabolicPair :
-    PairCoordinates B (quaternionicContentParabolic α β) where
+    GKCoordinates B (quaternionicContentParabolic α β) where
   inclusion := (LieSubalgebra.inclusion (quaternionicContentLevi_le_parabolic α β)).comp
     (quaternionicContentGradedLeviPair α β).inclusion
   adjoint :=

@@ -25,13 +25,13 @@ local notation "q" => exchangeUpperParabolic
 local notation "n" => exchangeUpperNilradical
 
 variable {B : Type} [CommRing B] [HopfAlgebra ℂ B]
-  {Q : PairCoordinates B q} (U₀ U₁ : GKModule Q) (k l : ℕ)
+  {Q : GKCoordinates B q} [Q.Presentation] (U₀ U₁ : Representations Q) (k l : ℕ)
 
 /-- The two homogeneous defining coefficients with the compensating
 continuous character, in the original order of the two quaternionic lines. -/
-def exchangeNormalizedSymmetricCoefficient (χ : PairCharacter Q) : GKModule Q :=
-  pairCharacterTwist χ (GKModule.rationalTensorProduct
-    (GKModule.symmetricHomogeneous U₀ k) (GKModule.symmetricHomogeneous U₁ l))
+def exchangeNormalizedSymmetricCoefficient (χ : PairCharacter Q) : Representations Q :=
+  pairCharacterTwist χ (Representations.rationalTensorProduct
+    (Representations.symmetricHomogeneous U₀ k) (Representations.symmetricHomogeneous U₁ l))
 
 /-- The homogeneous degrees cancel against the compensating character.
 The normalized split scalar is independent of both compact degrees. -/
@@ -43,22 +43,22 @@ theorem exchangeNormalizedSymmetricCoefficient_split_action
     (z : (exchangeNormalizedSymmetricCoefficient U₀ U₁ k l χ).V) :
     (exchangeNormalizedSymmetricCoefficient U₀ U₁ k l χ).action exchangeUpperSplit z =
       (2 * (r + 2)) • z := by
-  have hs₀ (v : (GKModule.symmetricHomogeneous U₀ k).V) :=
-    GKModule.symmetricHomogeneous_action_scalar U₀ k exchangeUpperSplit 1
+  have hs₀ (v : (Representations.symmetricHomogeneous U₀ k).V) :=
+    Representations.symmetricHomogeneous_action_scalar U₀ k exchangeUpperSplit 1
       (fun v ↦ by simpa only [one_smul] using h₀ v) v
-  have hs₁ (v : (GKModule.symmetricHomogeneous U₁ l).V) :=
-    GKModule.symmetricHomogeneous_action_scalar U₁ l exchangeUpperSplit (-1)
+  have hs₁ (v : (Representations.symmetricHomogeneous U₁ l).V) :=
+    Representations.symmetricHomogeneous_action_scalar U₁ l exchangeUpperSplit (-1)
       (fun v ↦ by simpa only [neg_one_smul] using h₁ v) v
-  let T := GKModule.rationalTensorProduct
-    (GKModule.symmetricHomogeneous U₀ k) (GKModule.symmetricHomogeneous U₁ l)
+  let T := Representations.rationalTensorProduct
+    (Representations.symmetricHomogeneous U₀ k) (Representations.symmetricHomogeneous U₁ l)
   have hT : T.action exchangeUpperSplit =
       ((k : ℂ) - l) • (LinearMap.id : Module.End ℂ T.V) := by
     apply TensorProduct.ext'
     intro a b
-    change (GKModule.rationalTensorProduct
-      (GKModule.symmetricHomogeneous U₀ k) (GKModule.symmetricHomogeneous U₁ l)).action
+    change (Representations.rationalTensorProduct
+      (Representations.symmetricHomogeneous U₀ k) (Representations.symmetricHomogeneous U₁ l)).action
         exchangeUpperSplit (a ⊗ₜ[ℂ] b) = ((k : ℂ) - l) • (a ⊗ₜ[ℂ] b)
-    rw [GKModule.rationalTensorProduct_action_tmul, hs₀, hs₁]
+    rw [Representations.rationalTensorProduct_action_tmul, hs₀, hs₁]
     simp only [mul_one, mul_neg_one, neg_smul, TensorProduct.tmul_neg,
       TensorProduct.tmul_smul, ← TensorProduct.smul_tmul', sub_eq_add_neg, add_smul]
   change (pairCharacterTwist χ T).action exchangeUpperSplit z = _
@@ -81,28 +81,28 @@ theorem exchangeNormalizedSymmetricCoefficient_nilpotent_action
     (exchangeNormalizedSymmetricCoefficient U₀ U₁ k l χ).action
       (LieSubalgebra.inclusion exchangeUpperNilradical_le X) z = 0 := by
   let a := LieSubalgebra.inclusion exchangeUpperNilradical_le X
-  have hs₀ (v : (GKModule.symmetricHomogeneous U₀ k).V) :
-      (GKModule.symmetricHomogeneous U₀ k).action a v = 0 := by
+  have hs₀ (v : (Representations.symmetricHomogeneous U₀ k).V) :
+      (Representations.symmetricHomogeneous U₀ k).action a v = 0 := by
     simpa only [mul_zero, zero_smul] using
-      (GKModule.symmetricHomogeneous_action_scalar U₀ k a 0
+      (Representations.symmetricHomogeneous_action_scalar U₀ k a 0
         (fun v ↦ (h₀ X v).trans (zero_smul ℂ v).symm) v)
-  have hs₁ (v : (GKModule.symmetricHomogeneous U₁ l).V) :
-      (GKModule.symmetricHomogeneous U₁ l).action a v = 0 := by
+  have hs₁ (v : (Representations.symmetricHomogeneous U₁ l).V) :
+      (Representations.symmetricHomogeneous U₁ l).action a v = 0 := by
     simpa only [mul_zero, zero_smul] using
-      (GKModule.symmetricHomogeneous_action_scalar U₁ l a 0
+      (Representations.symmetricHomogeneous_action_scalar U₁ l a 0
         (fun v ↦ (h₁ X v).trans (zero_smul ℂ v).symm) v)
-  let T := GKModule.rationalTensorProduct
-    (GKModule.symmetricHomogeneous U₀ k) (GKModule.symmetricHomogeneous U₁ l)
+  let T := Representations.rationalTensorProduct
+    (Representations.symmetricHomogeneous U₀ k) (Representations.symmetricHomogeneous U₁ l)
   have hT : T.action a = 0 := by
     apply TensorProduct.ext'
     intro v w
-    change (GKModule.rationalTensorProduct
-      (GKModule.symmetricHomogeneous U₀ k) (GKModule.symmetricHomogeneous U₁ l)).action
+    change (Representations.rationalTensorProduct
+      (Representations.symmetricHomogeneous U₀ k) (Representations.symmetricHomogeneous U₁ l)).action
         a (v ⊗ₜ[ℂ] w) = 0
     simpa only [hs₀, hs₁, TensorProduct.zero_tmul, TensorProduct.tmul_zero, add_zero,
       LinearMap.zero_apply] using
-      (GKModule.rationalTensorProduct_action_tmul
-        (GKModule.symmetricHomogeneous U₀ k) (GKModule.symmetricHomogeneous U₁ l) a v w)
+      (Representations.rationalTensorProduct_action_tmul
+        (Representations.symmetricHomogeneous U₀ k) (Representations.symmetricHomogeneous U₁ l) a v w)
   change (pairCharacterTwist χ T).action a z = 0
   rw [pairCharacterTwist_action, hT, hχ X]
   simp only [LinearMap.zero_apply, zero_smul, add_zero]

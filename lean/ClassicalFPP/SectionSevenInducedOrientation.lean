@@ -45,10 +45,10 @@ variable {P G E H V : Type} [Group P] [Group G]
   {χ : G →* ℤˣ} (hχ : ∀ x, ∀ᶠ y in 𝓝 x, χ y = χ x)
   (T : Orientation (χ.comp p) σ) (hT : Continuous T.op)
   {A g : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℂ g]
-  {Q : PairCoordinates (ℂ ⊗[ℝ] A) g}
+  {Q : GKCoordinates (ℂ ⊗[ℝ] A) g} [Q.Presentation]
   (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
   (hk : SeparatingPointFamily fun a ↦ (κ a).ofConv)
-  (X : GKModule.{0} Q)
+  (X : Representations.{0} Q)
 
 local notation "KX" => ((pointRepresentation X.coaction).comp κ)
 local notation "F" => smoothCompactFiniteSections (IG := I) p k σ

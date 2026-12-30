@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourCentralPairedSpan
 import ClassicalFPP.SectionFourCentralPairedFineParameter
 import ClassicalFPP.SectionFourCentralFineSplit
@@ -5,6 +7,7 @@ import ClassicalFPP.SectionFourCentralFineSplit
 /-! The full fine differential of the actual selected central Levi module. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct Classical BigOperators
 
@@ -68,12 +71,11 @@ The statement identifies a differential; it does not assert that the
 corresponding full compact-group representation occurs. -/
 theorem centralOriginalSelectedLevi_full_fine_differential
     (h42 : (K).Proposition42ForwardStatement)
-    (h23 : Theorem23Statement (P))
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction (P) V)
+    (h23 : ABPTV.Theorem23Statement (P))
+    (X : HC.{0} (splitSymplecticPresentation n).pair)
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
-    (hX : X.IsIrreducible)
-    (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible)
+    (hlow : (originalNativeCompactWeightData n).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
     (hweight : (originalNativeCompactWeightData n).IsHighestWeight δ
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))))
     (H : (G).cartan) :

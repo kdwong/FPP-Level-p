@@ -17,11 +17,11 @@ namespace ClassicalFPP.OrdinaryInduction
 variable {B g : Type} {U W J : Type*} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g]
   [AddCommGroup U] [Module ℂ U] [AddCommGroup W] [Module ℂ W]
-  {P : PairCoordinates B g}
+  {P : GKCoordinates B g} [P.Presentation]
 
 /-- A fine representation is irreducible already for its rational
 compact action, since its infinitesimal action is scalar. -/
-theorem fine_compact_simple (gamma : GKModule.{0} P) (weight : Module.Dual ℂ g)
+theorem fine_compact_simple (gamma : Representations.{0} P) (weight : Module.Dual ℂ g)
     (hgamma : IsFineAt gamma weight) :
     letI := gamma.coaction
     ∀ S : TauCeti.Subcomodule ℂ B gamma.V, S = ⊥ ∨ S = ⊤ := by
@@ -34,7 +34,7 @@ theorem fine_compact_simple (gamma : GKModule.{0} P) (weight : Module.Dual ℂ g
 /-- Every nonzero rational compact morphism from a fine representation
 is injective. The target need not carry an infinitesimal action. -/
 theorem fine_compact_hom_injective
-    (gamma : GKModule.{0} P) (weight : Module.Dual ℂ g)
+    (gamma : Representations.{0} P) (weight : Module.Dual ℂ g)
     (hgamma : IsFineAt gamma weight) (d : TauCeti.Comodule ℂ B U)
     (f : letI := gamma.coaction; letI := d; Hom ℂ B gamma.V U)
     (hf : letI := gamma.coaction; letI := d; f.toLinearMap ≠ 0) :

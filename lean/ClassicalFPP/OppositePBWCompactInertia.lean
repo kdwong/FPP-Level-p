@@ -15,8 +15,8 @@ universe a g v k
 variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (hreal : P.AdjointDefinedOverReal) (Z : GKModule.{v} Q.leviPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (hreal : P.AdjointDefinedOverReal) (Z : Representations.{v} Q.leviPair)
 
 local notation "W" => UniversalEnvelopingAlgebra ℂ Q.u ⊗[ℂ] Z.V
 local notation "J" => Q.oppositeInducedPair (Q.normalizedLevi Z)

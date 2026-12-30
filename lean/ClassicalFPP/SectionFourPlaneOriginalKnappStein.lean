@@ -30,6 +30,7 @@ by the cited characterization has the same transition scalar as in the
 two-string realization. The source and target compact embeddings are
 independent of the split parameters. -/
 theorem planeKnappStein_original_transition_of_lowest_circle
+    (hPlaneIntegral : NormalizedPlaneIntertwinerStatement)
     {D : Type*} [AddCommGroup D] [Module ℂ D]
     [LieRingModule planeLie D] [LieModule ℂ planeLie D]
     (ρ : Representation ℂ planeOriginalPlaneCompact D)
@@ -117,7 +118,7 @@ theorem planeKnappStein_original_transition_of_lowest_circle
   obtain ⟨T₀, j₀, _, _, hT₀, _, hj₀, _, htrans⟩ :=
     planeDiscrete_fixedVk_transition m k hk
   obtain ⟨U, _, hU, hUzero, _, _, hKS⟩ :=
-    exists_planeKnappStein_normalized_on_lowest m k hk
+    hPlaneIntegral m k hk
   let T : τ.IntertwiningMap πₘ := E_SO.toIntertwiningMap.comp T₀
   let j : (planeTargetRepresentation τ hτ
       (planeCompactDifferential_real τ hτ) k W.highest).IntertwiningMap πₘ :=

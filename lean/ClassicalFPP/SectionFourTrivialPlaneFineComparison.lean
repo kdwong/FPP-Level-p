@@ -31,7 +31,7 @@ open scoped TensorProduct
 set_option autoImplicit false
 set_option Elab.async false
 set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 2600
 
@@ -109,7 +109,11 @@ private local instance planeComparisonSourceLie (k : ℕ) :
     LieModule ℂ compactLie (S₃ k) :=
   LieModule.compLieHom _ (baseAction k)
 
-set_option maxHeartbeats 28000000 in
+private theorem plane_involutive_smul {E : Type} [AddCommGroup E] [Module ℂ E]
+    {c : ℂ} (hc : c ^ 2 = 1) (z : E) : c • (c • z) = z := by
+  rw [smul_smul, ← pow_two, hc, one_smul]
+
+set_option maxHeartbeats 9500000 in
 /-- The reflection and the common spectator action identify the two
 relative Frobenius spaces that enter the raised comparison. -/
 theorem prescribedPlaneLineWall_raised_after_fine_comparison
@@ -130,7 +134,7 @@ theorem prescribedPlaneLineWall_raised_after_fine_comparison
     (i : Fin (complementaryWallTimes (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)
       (S.map (plateauTrivialLineAxis e))).card) (t : J → ℂ) (v : ℂ)
     (p : Fin R) (q : Fin b) (sgn : Bool)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
     (hc : ∀ j l : Fin 3, signedWeight wallSplit (planeAxis j) = signedWeight wallSplit (planeAxis l))
     (G : K →* O) (hG : ∀ g, (G g).val.val = planeWallActiveMatrix planeFrame wallSplit ε g)
     {W₀ : Type} [AddCommGroup W₀] [Module ℂ W₀] (ω : Representation ℂ K W₀)
@@ -384,8 +388,9 @@ theorem prescribedPlaneLineWall_raised_after_fine_comparison
       change ⁅planeH,ρ₀ g.val u⁆ =
         (planeOrthogonalGenericMatrix.map (projection g.val).ofConv).det •
           ρ₀ g.val ⁅planeH,u⁆ at h
-      rw [hProjection g, planeOrthogonalPoint_one_matrix, Matrix.det_one, one_smul] at h
-      exact h
+      have hd : (planeOrthogonalGenericMatrix.map (projection g.val).ofConv).det = 1 := by
+        rw [hProjection g, planeOrthogonalPoint_one_matrix, Matrix.det_one]
+      exact h.trans ((congrArg (fun c : ℂ ↦ c • ρ₀ g.val ⁅planeH,u⁆) hd).trans (one_smul _ _))
     let a : ℂ := if (χ g.val).val.val = 1 then 1 else μ
     calc
       η g ⁅planeH,u⁆ = a • ρ₀ g.val ⁅planeH,u⁆ := hη₀ g _
@@ -439,22 +444,19 @@ theorem prescribedPlaneLineWall_raised_after_fine_comparison
     · have hFixed : τ' wallPoint z = z :=
         plane_representation_apply_of_eq_one τ₁ (G wallPoint) (hτ1 g hpos) z
       have hηPos : η g value = ρ₀ g.val value := by
-        rw [hη₀ g value, if_pos hpos, one_smul]
+        exact (hη₀ g value).trans ((congrArg (fun t : ℂ ↦ t • ρ₀ g.val value)
+            (if_pos hpos)).trans (one_smul _ _))
       exact (congrArg ψ hFixed.symm).trans (hPointEval.trans hηPos.symm)
     · have hneg := (hLine g).resolve_left hpos
       have hηNeg : η g value = μ • ρ₀ g.val value := by
-        rw [hη₀ g value, if_neg hpos]
+        exact (hη₀ g value).trans (congrArg (fun t : ℂ ↦ t • ρ₀ g.val value) (if_neg hpos))
       have hLineSign :=
         planeFine_lineSign_on_evaluation τ' k (k + 1) le_rfl uRaised hPrimitive
           hs wallPoint eigenvalue (hτ'M g hneg) ψ (hEval f wPoint).1
       have hEvalSign : ψ (τ' wallPoint z) = μ • ψ z :=
         DFunLike.congr_fun hLineSign z
-      calc
-        ψ z = μ ^ 2 • ψ z := by rw [hμ, one_smul]
-        _ = μ • (μ • ψ z) := by rw [pow_two, mul_smul]
-        _ = μ • ψ (τ' wallPoint z) := congrArg (μ • ·) hEvalSign.symm
-        _ = μ • ρ₀ g.val value := congrArg (μ • ·) hPointEval
-        _ = η g value := hηNeg.symm
+      exact (plane_involutive_smul hμ (ψ z)).symm.trans
+        ((congrArg (fun w : Z.V ↦ μ • w) (hEvalSign.symm.trans hPointEval)).trans hηNeg.symm)
   have hFrob (φ : U ⊗[ℂ] W₀ →ₗ[ℂ] Z.V)
       (hφ : ∀ w, IsPlaneCartanEvaluation ((TensorProduct.curry φ).flip w))
       (hφR : ∀ w, IsPlaneReflectionEvaluation RU RD ((TensorProduct.curry φ).flip w))
@@ -473,19 +475,18 @@ theorem prescribedPlaneLineWall_raised_after_fine_comparison
           plane_representation_apply_of_eq_one (planeNativeOrthogonalType cU U.toSubmodule hU)
             (G wallPoint) (hτ1 g hpos) u'
         have hηPos : η g value = ρ₀ g.val value := by
-          rw [hη₀ g value, if_pos hpos, one_smul]
+          exact (hη₀ g value).trans ((congrArg (fun t : ℂ ↦ t • ρ₀ g.val value)
+            (if_pos hpos)).trans (one_smul _ _))
         exact (congrArg ψ hFixed).trans (hFvalue.trans hηPos)
       · have hneg := (hLine g).resolve_left hpos
         have hηNeg : η g value = μ • ρ₀ g.val value := by
-          rw [hη₀ g value, if_neg hpos]
+          exact (hη₀ g value).trans (congrArg (fun t : ℂ ↦ t • ρ₀ g.val value) (if_neg hpos))
         have hLineSign := planeFine_lineSign_on_evaluation τ k k (Nat.le_succ _) u Pu hs
           wallPoint eigenvalue (hτM g hneg) ψ (hφ wPoint)
         have hEvalSign : ψ (τ wallPoint u') = μ • ψ u' :=
           DFunLike.congr_fun hLineSign u'
-        calc
-          _ = μ • ψ u' := hEvalSign
-          _ = μ • (μ • ρ₀ g.val value) := congrArg (μ • ·) (hFvalue.trans hηNeg)
-          _ = _ := by rw [smul_smul, ← pow_two, hμ, one_smul]
+        exact hEvalSign.trans ((congrArg (fun y : Z.V ↦ μ • y) (hFvalue.trans hηNeg)).trans
+          (plane_involutive_smul hμ (ρ₀ g.val value)))
     have hcol (g : K₀) (z : U ⊗[ℂ] W₀) :
         φ ((τ.tprod ω) (σ₀ g) z) = ρ₀ g (φ z) := by
       let C : ℂˣ →* K₀ := sectionPoint.comp planeComplexDiagonalHom

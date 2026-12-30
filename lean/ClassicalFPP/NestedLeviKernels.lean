@@ -14,12 +14,12 @@ namespace ClassicalFPP.SectionFour
 
 variable {A B g l : Type} [CommRing A] [CommRing B] [HopfAlgebra ℂ A] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {Q : PairCoordinates B l}
-    {X : GKModule.{0} P} {Y : GKModule.{0} Q}
+    {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B l} [Q.Presentation]
+    {X : Representations.{0} P} {Y : Representations.{0} Q}
 
 variable {C l' E : Type} [CommRing C] [HopfAlgebra ℂ C]
-    [LieRing l'] [LieAlgebra ℂ l'] {Q' : PairCoordinates C l'}
-    {Z : GKModule.{0} Q'} [AddCommGroup E] [Module ℂ E]
+    [LieRing l'] [LieAlgebra ℂ l'] {Q' : GKCoordinates C l'} [Q'.Presentation]
+    {Z : Representations.{0} Q'} [AddCommGroup E] [Module ℂ E]
 
 /-- For nested compact groups, vanishing of the restriction to
 the larger group implies vanishing of the restriction to the
@@ -53,8 +53,8 @@ theorem nested_restriction_invariant
     (a : Y.V →ₗ[ℂ] E) (b : Z.V →ₗ[ℂ] E) (h : ∀ v, a (R v) = b (S v))
     (ha : ∀ z, (∀ k : WithConv (B →ₐ[ℂ] ℂ), a (atPoint k.ofConv Y.coaction z) = 0) → z = 0)
     (hb : ∀ z, (∀ k : WithConv (C →ₐ[ℂ] ℂ), b (atPoint k.ofConv Z.coaction z) = 0) → z = 0)
-    (p : X ⟶ X) (q : Z ⟶ Z) (hp : ∀ v, S (GKModule.linearMap p v) = GKModule.linearMap q (S v))
-    (v : X.V) (hv : R v = 0) : R (GKModule.linearMap p v) = 0 := by
+    (p : X ⟶ X) (q : Z ⟶ Z) (hp : ∀ v, S (Representations.linearMap p v) = Representations.linearMap q (S v))
+    (v : X.V) (hv : R v = 0) : R (Representations.linearMap p v) = 0 := by
   apply ha
   intro k
   have hz : R (atPoint (k.ofConv.comp r) X.coaction v) = 0 := by rw [← hR, hv, map_zero]

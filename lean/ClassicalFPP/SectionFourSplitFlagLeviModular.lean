@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourSplitFlagSmoothScheme
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicMatrixPolar
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedCompactness
@@ -20,7 +21,8 @@ set_option maxHeartbeats 1800000
 
 namespace ClassicalFPP.SectionFour
 
-attribute [local instance] kernelOver kernelGrpObj kernelTopology kernelSmooth kernelCharts kernelT2
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth originalCompactComponentsCharted originalCompactComponentsT2
 
 local notation "Base" => Spec (CommRingCat.of ℝ)
 local notation "pt" => specOver ℝ ℝ
@@ -115,7 +117,7 @@ private theorem modularCharacter_eq_one_of_adjoint_stable
       (δ k.val : ℝ) = (Real.sqrt (δ k.val : ℝ)) ^ 2 := (Real.sq_sqrt (NNReal.coe_nonneg _)).symm
       _ = 1 := by rw [he, one_pow]
   have hval (z : pt ⟶ Q.X) : (R (θ z)⁻¹ : M) = star (R z : M) := by
-    rw [hθ, inv_inv]
+    rw [map_inv,hθ, inv_inv]
     rfl
   obtain ⟨a, _, hpos, _, hk, _⟩ := exists_squarePolarFactor_of_positive_roots R
     ((Units.isOpenEmbedding_val (R := M)).isEmbedding.comp hR) θ hval

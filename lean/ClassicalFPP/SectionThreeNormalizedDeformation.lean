@@ -1,4 +1,4 @@
-import ClassicalFPP.SelectedRelativeIrreducible
+import AlgebraicFPP.HCTheorem23
 import ClassicalFPP.SectionThreeAlgebraicDeformation
 import ClassicalFPP.SectionThreeDeformationTransfer
 import ClassicalFPP.SectionThreeCompactDirection
@@ -10,7 +10,7 @@ import ClassicalFPP.SectionThreeLeviProductTransfer
 import ClassicalFPP.SectionThreeSortingSpecialization
 import ClassicalFPP.SectionFourCharacterTwistTypes
 import ClassicalFPP.RealPointHermitianAlgebraic
-import ClassicalFPP.BottomLayerApplications
+import AlgebraicFPP.HCBottomLayerApplications
 import Mathlib.Tactic.Ring
 
 noncomputable section
@@ -19,11 +19,14 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1800000
 
+open Langlands.HarishChandra
 open Representation UniversalEnvelopingAlgebra Langlands.RealCoveringGroups
 open WithConv ClassicalFPP.RationalComodule
 open scoped TensorProduct InnerProductSpace
 
 namespace ClassicalFPP.SectionThree
+
+universe w
 
 universe u v
 
@@ -294,16 +297,16 @@ theorem normalized_compact_deformation_and_tensor_transfer
 /-- The Cartan-pair formulation of Theorem 3.12 follows from the general
 subspace transfer. Theorem 2.3 remains an external comparison input. -/
 theorem normalized_compact_deformation_and_transfer
-    {A₀ g₁ V₁ : Type*} [CommRing A₀] [HopfAlgebra ℝ A₀]
+    {A₀ g₁ : Type w} [CommRing A₀] [HopfAlgebra ℝ A₀]
     [LieRing g₁] [LieAlgebra ℝ g₁] [FiniteDimensional ℝ g₁]
-    [LieAlgebra.IsSemisimple ℝ g₁] [AddCommGroup V₁] [Module ℂ V₁]
-    {P : CartanPair A₀ g₁} (X : HarishChandraAction P V₁) (D : CompactWeightData P)
-    (HX : X.InvariantHermitianForm) (μX τX : CompactType A₀)
-    (hμX : D.IsLowest X.compactAction μX) (hτX : D.IsNeighbor μX τX)
-    (bottom : J zeroRay →ₗ[ℂ] V₁) (c : ℝ) (hcnz : c ≠ 0)
+    [LieAlgebra.IsSemisimple ℝ g₁]
+    {P : CartanPair A₀ g₁} [RX : P.pairCoordinates.Presentation] (X : HC.{w} RX.pair) (D : CompactWeightData P)
+    (HX : ABPTV.InvariantHermitianForm (P := P) RX X) (μX τX : CompactType A₀)
+    (hμX : D.IsLowest (ABPTV.inCoordinates (P := P.pairCoordinates) RX X).coaction μX) (hτX : D.IsNeighbor μX τX)
+    (bottom : J zeroRay →ₗ[ℂ] X.obj.V) (c : ℝ) (hcnz : c ≠ 0)
     (hbottomU : ∀ v : isotypic μ V.toRepresentation,
-      bottom (q zeroRay ⟨v, hj zeroRay v⟩) ∈ μX.isotypic X.compactAction)
-    (hbottomT : ∀ v : isotypic τ (κ zeroRay), bottom v ∈ τX.isotypic X.compactAction)
+      bottom (q zeroRay ⟨v, hj zeroRay v⟩) ∈ μX.isotypic (ABPTV.inCoordinates (P := P.pairCoordinates) RX X).coaction)
+    (hbottomT : ∀ v : isotypic τ (κ zeroRay), bottom v ∈ τX.isotypic (ABPTV.inCoordinates (P := P.pairCoordinates) RX X).coaction)
     (hformU : ∀ v : isotypic μ V.toRepresentation,
       (HX.toForm (bottom (q zeroRay ⟨v, hj zeroRay v⟩))
         (bottom (q zeroRay ⟨v, hj zeroRay v⟩))).re =
@@ -311,40 +314,40 @@ theorem normalized_compact_deformation_and_transfer
     (hformT : ∀ v : isotypic τ (κ zeroRay),
       (HX.toForm (bottom v) (bottom v)).re = c * (H zeroRay v v).re) :
     (∃ v : isotypic τ (κ zeroRay), (H zeroRay v v).re < 0) ∧
-      IndefiniteOn HX.toForm (X.firstNoncompactLevel D) := by
+      IndefiniteOn HX.toForm (ABPTV.firstLevel RX D X) := by
   exact normalized_compact_deformation_and_subspace_transfer i δ V μ τ hm j H₀ hs₀ hp₀ hk₀ νK bE hIntegral₀
     bμ hsμ hpμ hiμ bτ hsτ hpτ hiτ ρ constant Δ ha α hΔ a hα z he hD4
     κ σ hIr hc N q hSurj hOccurs hj hN hq H hs hl hH hAdj hpositiveU
     ω longOperator image νΩ derived parameter ζ direction hz split hsplit kernel B hBI hBm
     regular hr hr₀ complement factor localFactors
-    HX.toForm (X.firstNoncompactLevel D) bottom c hcnz
-    (fun u ↦ X.isotypic_le_firstNoncompactLevel D hμX (Or.inl rfl) (hbottomU u))
-    (fun v ↦ X.isotypic_le_firstNoncompactLevel D hμX (Or.inr hτX) (hbottomT v)) hformU hformT
+    HX.toForm (ABPTV.firstLevel RX D X) bottom c hcnz
+    (fun u ↦ ABPTV.isotypic_le_firstLevel RX X D hμX (Or.inl rfl) (hbottomU u))
+    (fun v ↦ ABPTV.isotypic_le_firstLevel RX X D hμX (Or.inr hτX) (hbottomT v)) hformU hformT
 
 section Theorem23
 
-variable {A₀ B₁ g₁ W₁ : Type v} [CommRing A₀] [HopfAlgebra ℝ A₀]
+variable {A₀ B₁ g₁ : Type v} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [CommRing B₁] [HopfAlgebra ℂ B₁] [LieRing g₁] [LieAlgebra ℝ g₁]
   [FiniteDimensional ℝ g₁] [LieAlgebra.IsSemisimple ℝ g₁]
-  [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₁)] [AddCommGroup W₁] [Module ℂ W₁]
-  {P : CartanPair A₀ g₁} {X : HarishChandraAction P W₁} {D : CompactWeightData P}
-  {Q : ProperThetaStableParabolic P B₁} {C₁ : BottomLayerCartan D Q}
-  (I : BottomLayerInput C₁ X)
+  [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₁)]
+  {P : CartanPair A₀ g₁} [RX : P.pairCoordinates.Presentation] {X : HC.{v} RX.pair} {D : CompactWeightData P}
+  {Q : ProperThetaStableParabolic P B₁} [Q.ambientPair.Presentation] {C₁ : BottomLayerCartan D Q}
+  (I : ABPTV.BottomLayerInput C₁ X)
 
 /-- Theorem 3.12 with ambient transfer from Theorem 2.3. The two slice
 maps identify the residual types inside the selected Levi module, for
 example by tensoring with a fixed spectator lowest-type vector. Their
 common scale concerns only the form on the Levi. -/
 theorem normalized_compact_deformation_and_transfer_of_theorem23
-    (HX : X.InvariantHermitianForm) (hHX : HX.Nondegenerate)
-    (b : (I.selectedLevi (theorem23 P)).LeviForm) (hb : b.toForm.Nondegenerate)
+    (HX : ABPTV.InvariantHermitianForm (P := P) RX X) (hHX : HX.Nondegenerate)
+    (b : (I.selectedLevi (ABPTV.theorem23 P)).LeviForm) (hb : b.toForm.Nondegenerate)
     (T : LeviCompactType B₁) (τX : CompactType A₀) (shift : C₁.Weight)
-    (hT : T.Occurs (I.selectedLevi (theorem23 P)).inducing.coaction)
-    (hTweight : C₁.IsLeviHighestWeight T ((I.selectedLevi (theorem23 P)).lowestWeight + shift))
+    (hT : T.Occurs (I.selectedLevi (ABPTV.theorem23 P)).inducing.coaction)
+    (hTweight : C₁.IsLeviHighestWeight T ((I.selectedLevi (ABPTV.theorem23 P)).lowestWeight + shift))
     (hdom : C₁.compactDominant (I.weight + shift))
     (hτweight : D.IsHighestWeight τX (I.weight + shift)) (hτX : D.IsNeighbor I.lowestType τX)
-    (lowestSlice : isotypic μ V.toRepresentation →ₗ[ℂ] (I.selectedLevi (theorem23 P)).lowestType.isotypic (I.selectedLevi (theorem23 P)).inducing.coaction)
-    (targetSlice : isotypic τ (κ zeroRay) →ₗ[ℂ] T.isotypic (I.selectedLevi (theorem23 P)).inducing.coaction)
+    (lowestSlice : isotypic μ V.toRepresentation →ₗ[ℂ] (I.selectedLevi (ABPTV.theorem23 P)).lowestType.isotypic (I.selectedLevi (ABPTV.theorem23 P)).inducing.coaction)
+    (targetSlice : isotypic τ (κ zeroRay) →ₗ[ℂ] T.isotypic (I.selectedLevi (ABPTV.theorem23 P)).inducing.coaction)
     (scale : ℝ) (hscale : scale ≠ 0)
     (lowestForm : ∀ u : isotypic μ V.toRepresentation,
       (b.toForm (lowestSlice u) (lowestSlice u)).re =
@@ -352,14 +355,14 @@ theorem normalized_compact_deformation_and_transfer_of_theorem23
     (targetForm : ∀ v : isotypic τ (κ zeroRay),
       (b.toForm (targetSlice v) (targetSlice v)).re = scale * (H zeroRay v v).re) :
     (∃ v : isotypic τ (κ zeroRay), (H zeroRay v v).re < 0) ∧
-      IndefiniteOn HX.toForm (X.firstNoncompactLevel D) := by
+      IndefiniteOn HX.toForm (ABPTV.firstLevel RX D X) := by
   obtain ⟨⟨u, hu⟩, ⟨v, hv⟩⟩ := normalized_compact_deformation_witnesses
     i δ V μ τ hm j H₀ hs₀ hp₀ hk₀ νK bE hIntegral₀
     bμ hsμ hpμ hiμ bτ hsτ hpτ hiτ ρ constant Δ ha α hΔ a hα z he hD4
     κ σ hIr hc N q hSurj hOccurs hj hN hq H hs hl hH hAdj hpositiveU
     ω longOperator image νΩ derived parameter ζ direction hz split hsplit kernel B hBI hBm
     regular hr hr₀ complement factor localFactors
-  refine ⟨⟨v, hv⟩, I.first_level_indefinite (theorem23 P) HX hHX b hb T τX shift hT hTweight
+  refine ⟨⟨v, hv⟩, I.first_level_indefinite (ABPTV.theorem23 P) HX hHX b hb T τX shift hT hTweight
     hdom hτweight hτX (lowestSlice u) (targetSlice v) ?_⟩
   rw [lowestForm, targetForm, mul_mul_mul_comm]
   exact mul_neg_of_pos_of_neg (mul_self_pos.mpr hscale) (mul_neg_of_pos_of_neg hu hv)
@@ -368,18 +371,18 @@ end Theorem23
 
 section ProductLevi
 
-variable {A₀ B₁ g₁ W₁ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
+variable {A₀ B₁ g₁ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [CommRing B₁] [HopfAlgebra ℂ B₁] [LieRing g₁] [LieAlgebra ℝ g₁]
   [FiniteDimensional ℝ g₁] [LieAlgebra.IsSemisimple ℝ g₁]
-  [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₁)] [AddCommGroup W₁] [Module ℂ W₁]
-  {P : CartanPair A₀ g₁} {X : HarishChandraAction P W₁} {D : CompactWeightData P}
-  {Q : ProperThetaStableParabolic P B₁} {C₁ : BottomLayerCartan D Q}
-  (I : BottomLayerInput C₁ X)
+  [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₁)]
+  {P : CartanPair A₀ g₁} [RX : P.pairCoordinates.Presentation] {X : HC.{u} RX.pair} {D : CompactWeightData P}
+  {Q : ProperThetaStableParabolic P B₁} [Q.ambientPair.Presentation] {C₁ : BottomLayerCartan D Q}
+  (I : ABPTV.BottomLayerInput C₁ X)
 
 variable {Ares Au gres gu Ku : Type u}
   [CommRing Ares] [HopfAlgebra ℝ Ares] [CommRing Au] [HopfAlgebra ℝ Au]
   [LieRing gres] [LieAlgebra ℂ gres] [LieRing gu] [LieAlgebra ℂ gu]
-  {Pres : PairCoordinates (ℂ ⊗[ℝ] Ares) gres} {Pu : PairCoordinates (ℂ ⊗[ℝ] Au) gu}
+  {Pres : GKCoordinates (ℂ ⊗[ℝ] Ares) gres} [Pres.Presentation] {Pu : GKCoordinates (ℂ ⊗[ℝ] Au) gu} [Pu.Presentation]
   [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K] [CompactSpace K] [BorelSpace K]
   [Group Ku] [TopologicalSpace Ku] [IsTopologicalGroup Ku] [T2Space Ku] [CompactSpace Ku]
   [MeasurableSpace Ku] [BorelSpace Ku]
@@ -403,12 +406,12 @@ theorem normalized_compact_deformation_and_transfer_of_levi_product
     (rankOne : ∀ t, StandardIntertwinerFactorization (C t))
     (hD5 : ∀ t, letI := (rankOne t).space_add; letI := (rankOne t).space_module
       ∀ j, Function.Injective (IntertwiningMap.llcomp τ _ _ ((rankOne t).factor j)))
-    (HX : X.InvariantHermitianForm) (hHX : HX.Nondegenerate)
-    (b : (I.selectedLevi (theorem23 P)).LeviForm) (hb : b.toForm.Nondegenerate)
+    (HX : ABPTV.InvariantHermitianForm (P := P) RX X) (hHX : HX.Nondegenerate)
+    (b : (I.selectedLevi (ABPTV.theorem23 P)).LeviForm) (hb : b.toForm.Nondegenerate)
     {γres : PairConjugation Pres} {γu : PairConjugation Pu}
-    (Jres : GKModule.{u} Pres) (Ju : GKModule.{u} Pu)
+    (Jres : Representations.{u} Pres) (Ju : Representations.{u} Pu)
     (PZ : LeviProductPresentation (Q.leviPairConjugation C₁.realAdjoint)
-      γres γu (I.selectedLevi (theorem23 P)).inducing Jres Ju)
+      γres γu (I.selectedLevi (ABPTV.theorem23 P)).inducing Jres Ju)
     (hJres : Jres.IsIrreducible) (hJresAdm : HasFiniteMultiplicities Jres.coaction)
     (hJu : Ju.IsIrreducible)
     (εres : K →* WithConv ((ℂ ⊗[ℝ] Ares) →ₐ[ℂ] ℂ))
@@ -429,23 +432,23 @@ theorem normalized_compact_deformation_and_transfer_of_levi_product
     (μprod τprod : CompactType (Ares ⊗[ℝ] Au))
     (hμprod : SectionFour.IsRationalProductCompactType μres σu μprod)
     (hτprod : SectionFour.IsRationalProductCompactType τres σu τprod)
-    (lowestProduct : letI : TauCeti.Comodule ℂ B₁ (Fin (I.selectedLevi (theorem23 P)).lowestType.dim → ℂ) :=
-        (I.selectedLevi (theorem23 P)).lowestType.action
+    (lowestProduct : letI : TauCeti.Comodule ℂ B₁ (Fin (I.selectedLevi (ABPTV.theorem23 P)).lowestType.dim → ℂ) :=
+        (I.selectedLevi (ABPTV.theorem23 P)).lowestType.action
       letI : TauCeti.Comodule ℂ B₁ (Fin μprod.dim → ℂ) :=
         (productLeviCompactType PZ.coordinates μprod).action
-      TauCeti.Comodule.Hom ℂ B₁ (Fin (I.selectedLevi (theorem23 P)).lowestType.dim → ℂ) (Fin μprod.dim → ℂ))
-    (hlowestProduct : letI : TauCeti.Comodule ℂ B₁ (Fin (I.selectedLevi (theorem23 P)).lowestType.dim → ℂ) :=
-        (I.selectedLevi (theorem23 P)).lowestType.action
+      TauCeti.Comodule.Hom ℂ B₁ (Fin (I.selectedLevi (ABPTV.theorem23 P)).lowestType.dim → ℂ) (Fin μprod.dim → ℂ))
+    (hlowestProduct : letI : TauCeti.Comodule ℂ B₁ (Fin (I.selectedLevi (ABPTV.theorem23 P)).lowestType.dim → ℂ) :=
+        (I.selectedLevi (ABPTV.theorem23 P)).lowestType.action
       letI : TauCeti.Comodule ℂ B₁ (Fin μprod.dim → ℂ) :=
         (productLeviCompactType PZ.coordinates μprod).action
       Function.Surjective lowestProduct)
     (τX : CompactType A₀) (shift : C₁.Weight)
     (hTweight : C₁.IsLeviHighestWeight (productLeviCompactType PZ.coordinates τprod)
-      ((I.selectedLevi (theorem23 P)).lowestWeight + shift))
+      ((I.selectedLevi (ABPTV.theorem23 P)).lowestWeight + shift))
     (hdom : C₁.compactDominant (I.weight + shift))
     (hτweight : D.IsHighestWeight τX (I.weight + shift)) (hτX : D.IsNeighbor I.lowestType τX) :
     (∃ v : isotypic τ (κ zeroRay), (H zeroRay v v).re < 0) ∧
-      IndefiniteOn HX.toForm (X.firstNoncompactLevel D) := by
+      IndefiniteOn HX.toForm (ABPTV.firstLevel RX D X) := by
   have hB (t : Ray) : IntertwiningMap.llcomp τ _ _ (Bstd (t.val : ℂ) regular) =
       IntertwiningMap.llcomp τ _ _ (Bstd ((zeroRay).val : ℂ) regular) :=
     standardIntertwiner_on_multiplicity_constant_of_central_integral τ V.toRepresentation η
@@ -505,32 +508,32 @@ theorem normalized_compact_deformation_and_transfer_of_levi_product
     rfl
   have hbnz : b.toForm ≠ 0 := by
     intro hz
-    letI := (I.selectedLevi (theorem23 P)).irreducible.1
-    obtain ⟨z, hz₀⟩ := exists_ne (0 : (I.selectedLevi (theorem23 P)).inducing.V)
+    letI := (I.selectedLevi (ABPTV.theorem23 P)).irreducible.1
+    obtain ⟨z, hz₀⟩ := exists_ne (0 : (I.selectedLevi (ABPTV.theorem23 P)).inducing.V)
     exact hz₀ (hb.1 z (fun y ↦ by rw [hz]; rfl))
   obtain ⟨w, _, c, hc, hform, htype⟩ := PZ.spectator_slice b hbnz hJres hJresAdm hJu
     εres hsepRes hcRes hrealRes εu hsepU hcU hrealU h₀ hh₀ σu hσu
   let T := productLeviCompactType PZ.coordinates τprod
-  let xZ : (I.selectedLevi (theorem23 P)).lowestType.isotypic (I.selectedLevi (theorem23 P)).inducing.coaction :=
+  let xZ : (I.selectedLevi (ABPTV.theorem23 P)).lowestType.isotypic (I.selectedLevi (ABPTV.theorem23 P)).inducing.coaction :=
     ⟨PZ.tensorMap (residual x ⊗ₜ[ℂ] w), leviCompactType_isotypic_le_of_type_surjection
-      (I.selectedLevi (theorem23 P)).lowestType (productLeviCompactType PZ.coordinates μprod)
-      (I.selectedLevi (theorem23 P)).inducing lowestProduct hlowestProduct (htype μres μprod hμprod _ hxres)⟩
-  let vZ : T.isotypic (I.selectedLevi (theorem23 P)).inducing.coaction :=
+      (I.selectedLevi (ABPTV.theorem23 P)).lowestType (productLeviCompactType PZ.coordinates μprod)
+      (I.selectedLevi (ABPTV.theorem23 P)).inducing lowestProduct hlowestProduct (htype μres μprod hμprod _ hxres)⟩
+  let vZ : T.isotypic (I.selectedLevi (ABPTV.theorem23 P)).inducing.coaction :=
     ⟨PZ.tensorMap (residual v ⊗ₜ[ℂ] w), htype τres τprod hτprod _ hvres⟩
   have hdiag (y : J zeroRay) :
       (b.toForm (PZ.tensorMap (residual y ⊗ₜ[ℂ] w)) (PZ.tensorMap (residual y ⊗ₜ[ℂ] w))).re =
         c * (H zeroRay y y).re := by
     rw [hform, hresidual]
     simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
-  have hvZ : (vZ : (I.selectedLevi (theorem23 P)).inducing.V) ≠ 0 := by
+  have hvZ : (vZ : (I.selectedLevi (ABPTV.theorem23 P)).inducing.V) ≠ 0 := by
     intro hz
     have hd := hdiag v
     change (b.toForm vZ vZ).re = c * (H zeroRay v v).re at hd
     simp only [hz, map_zero, Complex.zero_re] at hd
     exact (mul_ne_zero hc (ne_of_lt hv)) hd.symm
   have hT := SectionFour.leviType_occurs_of_mem_isotypic T
-    (I.selectedLevi (theorem23 P)).inducing.coaction vZ.property hvZ
-  refine ⟨⟨v, hv⟩, I.first_level_indefinite (theorem23 P) HX hHX b hb T τX shift hT
+    (I.selectedLevi (ABPTV.theorem23 P)).inducing.coaction vZ.property hvZ
+  refine ⟨⟨v, hv⟩, I.first_level_indefinite (ABPTV.theorem23 P) HX hHX b hb T τX shift hT
     hTweight hdom hτweight hτX xZ vZ ?_⟩
   change (b.toForm (PZ.tensorMap (residual x ⊗ₜ[ℂ] w)) _).re *
     (b.toForm (PZ.tensorMap (residual v ⊗ₜ[ℂ] w)) _).re < 0

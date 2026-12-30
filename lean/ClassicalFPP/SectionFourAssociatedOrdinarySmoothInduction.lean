@@ -23,8 +23,9 @@ namespace ClassicalFPP.SectionFour
 
 open OrdinaryInduction RealPlane
 
-attribute [local instance] kernelOver kernelGrpObj kernelTopology kernelSmooth kernelCharts
-  kernelLieGroup kernelT2
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth originalCompactComponentsCharted
+  originalCompactComponentsLieGroup originalCompactComponentsT2
 
 local notation "Base" => Spec (CommRingCat.of ℝ)
 local notation "pt" => specOver ℝ ℝ

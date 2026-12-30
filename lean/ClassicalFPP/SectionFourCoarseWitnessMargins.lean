@@ -16,7 +16,7 @@ namespace ClassicalFPP.SectionFour
 
 universe u
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation]
   {n : ℕ} (s : Fin (n + 1) → ℝ) (μ : Fin (n + 1) → ℤ)
   (hμ : Antitone μ) (hsign : signContentGrading (signedContent μ) = s)
 local notation "p" => (contentLevelIndexSet s 1).card
@@ -56,9 +56,7 @@ theorem unitary_no_minus_witness_of_content_margin
       (weight.shift .minus i j).IsDominantIntegral) hlocal)
       hwit.1.choose)) hwit
 
-#check unitary_no_plus_witness_of_content_margin
 #print axioms unitary_no_plus_witness_of_content_margin
-#check unitary_no_minus_witness_of_content_margin
 #print axioms unitary_no_minus_witness_of_content_margin
 
 end ClassicalFPP.SectionFour

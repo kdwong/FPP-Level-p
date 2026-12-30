@@ -33,8 +33,8 @@ private theorem local_positive_pair_coordinate_sum (m : ℕ) (k : Fin m) :
       ring
 
 variable (n : ℕ)
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   isKilling_complexification
 local notation "𝔱" => originalNativeCompactCartan n
 local notation "W" => Module.Dual ℂ 𝔱

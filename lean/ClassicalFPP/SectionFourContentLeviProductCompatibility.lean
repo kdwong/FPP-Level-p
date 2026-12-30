@@ -1,4 +1,5 @@
 import ClassicalFPP.SectionFourContentLeviProductCoordinates
+import AlgebraicFPP.Symplectic.RestrictedConjugation
 
 noncomputable section
 open Matrix LieAlgebra Langlands.RealCoveringGroups WithConv
@@ -58,9 +59,19 @@ theorem originalGradedLevi_inclusion_definingMatrix (D : AlgebraicGroupLieAlgebr
   exact LinearMap.congr_fun (coordinateTangentMap_functional
     (compactLeviComplexRestriction r s) D) _
 
-private def actualLeviDefiningPair : GKModule (Q) :=
-  GKModule.inflate (originalGradedLevi r s).incl rfl
-    (originalGradedLeviPair_adjoint r s) (originalCompactLeviDefiningGKModule r s)
+private def compactPointPullback {S R : Type*} [CommRing S] [HopfAlgebra ℂ S]
+    [CommRing R] [HopfAlgebra ℂ R] (f : S →ₐc[ℂ] R) :
+    WithConv (R →ₐ[ℂ] ℂ) →* WithConv (S →ₐ[ℂ] ℂ) :=
+  pointPullback f
+
+private theorem compactOriginal_conjugation_matrix
+    (k : WithConv ((ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra r) →ₐ[ℂ] ℂ))
+    (X : ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin r) ℝ) :
+    (symplecticComplexification (atPoint k.ofConv (compactOriginalAdjoint r) X)).val =
+      (compactComplexDefiningMatrix r).map k.ofConv * (symplecticComplexification X).val *
+        (compactComplexDefiningMatrix r).map (k⁻¹).ofConv := by
+  rw [compactOriginalAdjoint_atPoint,compactSymplecticDefiningPoints_matrix,
+    compactSymplecticDefiningPoints_matrix]
 
 /-- On the original defining representation, the compact adjoint action
 is conjugation by the corresponding invertible defining matrix. -/
@@ -70,25 +81,15 @@ theorem originalGradedLevi_adjoint_definingMatrix (k : WithConv (B₀ →ₐ[ℂ
       (compactLeviComplexDefiningMatrix r s).map k.ofConv *
         (symplecticComplexification Z.val).val *
         (compactLeviComplexDefiningMatrix r s).map (k⁻¹).ofConv := by
-  let Y := actualLeviDefiningPair r s
-  have h : atPoint k.ofConv Y.coaction * Y.action Z * atPoint (k⁻¹).ofConv Y.coaction =
-      Y.action (atPoint k.ofConv (Q).adjoint Z) := by
-    apply LinearMap.ext
-    intro v
-    change atPoint k.ofConv Y.coaction (Y.action Z (atPoint (k⁻¹).ofConv Y.coaction v)) = _
-    rw [Y.atPoint_action, ← atPoint_convMul, mul_inv_cancel, atPoint_convOne]
-  let E : Module.End ℂ Y.V ≃ₐ[ℂ] Matrix (Fin r ⊕ Fin r) (Fin r ⊕ Fin r) ℂ :=
-    LinearMap.toMatrixAlgEquiv'
-  have h' := congrArg E h
-  rw [map_mul, map_mul] at h'
-  have hA (Z : originalGradedLevi r s) :
-      E (Y.action Z) = (symplecticComplexification Z.val).val :=
-    originalCompactLeviDefiningGKModule_action r s Z.val
-  have hK (f : B₀ →ₐ[ℂ] ℂ) :
-      E (atPoint f Y.coaction) = (compactLeviComplexDefiningMatrix r s).map f :=
-    originalCompactLeviDefiningGKModule_compact r s f
-  rw [hA, hA, hK, hK] at h'
-  exact h'.symm
+  exact restricted_conjugation_matrix
+    (C := ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra r) («B» := (B₀))
+    (X := ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin r) ℝ) (Y := originalGradedLevi r s)
+    (I := Fin r ⊕ Fin r) (compactLeviComplexRestriction r s) (compactOriginalAdjoint r)
+    (originalCompactLeviAmbientPair r s).adjoint (Q).adjoint
+    (originalGradedLevi r s).incl.toLinearMap rfl (originalGradedLeviPair_adjoint r s)
+    (compactComplexDefiningMatrix r) (compactLeviComplexDefiningMatrix r s)
+    (fun X ↦ (symplecticComplexification X).val) (compactLeviComplexDefiningMatrix_restriction r s)
+    (compactOriginal_conjugation_matrix r) k Z
 
 local notation "P" => originalGradedLeviPair n c
 local notation "P₁" => originalGradedLeviPair p (c₁)
@@ -193,7 +194,7 @@ omit hsep in
 private theorem product_adjoint_atPoint
     {R S g h : Type u} [CommRing R] [HopfAlgebra ℝ R] [CommRing S] [HopfAlgebra ℝ S]
     [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-    (Qleft : PairCoordinates (ℂ ⊗[ℝ] R) g) (Qright : PairCoordinates (ℂ ⊗[ℝ] S) h)
+    (Qleft : GKCoordinates (ℂ ⊗[ℝ] R) g) [Qleft.Presentation] (Qright : GKCoordinates (ℂ ⊗[ℝ] S) h) [Qright.Presentation]
     (f : (ℂ ⊗[ℝ] (R ⊗[ℝ] S)) →ₐ[ℂ] ℂ) (Z : g × h) :
     @atPoint (ℂ ⊗[ℝ] (R ⊗[ℝ] S)) (g × h) _ _ _ _ f
       (productPairCoordinates (A₁ := R) (A₂ := S) Qleft Qright).adjoint Z =
@@ -233,20 +234,6 @@ private theorem product_complexPoint_matrix (k : U →ₐ[ℂ] ℂ) :
       (compactLeviProductComplexHopfEquiv_matrix c e hsep)
   simp only [Matrix.fromBlocks_map, Matrix.map_zero _ (map_zero _)] at hm
   exact hm
-
-omit hsep in
-private def compactPointPullback {S R : Type*} [CommRing S] [HopfAlgebra ℂ S]
-    [CommRing R] [HopfAlgebra ℂ R] (f : S →ₐc[ℂ] R) :
-    WithConv (R →ₐ[ℂ] ℂ) →* WithConv (S →ₐ[ℂ] ℂ) where
-  toFun k := toConv (k.ofConv.comp f.toAlgHom)
-  map_one' := by
-    apply WithConv.ext
-    ext x
-    change (1 : WithConv (R →ₐ[ℂ] ℂ)) (f x) = (1 : WithConv (S →ₐ[ℂ] ℂ)) x
-    rw [AlgHom.convOne_apply, AlgHom.convOne_apply, CoalgHomClass.counit_comp_apply f]
-  map_mul' k l := by
-    apply WithConv.ofConv_injective
-    exact AlgHom.convMul_comp_bialgHom_distrib k l f
 
 /-- The product coordinates intertwine the original compact adjoint
 action at every complex algebraic point. -/

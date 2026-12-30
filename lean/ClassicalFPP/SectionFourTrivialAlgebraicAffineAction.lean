@@ -7,7 +7,6 @@ set_option quotPrecheck false
 
 open WithConv Representation TauCeti.Comodule
 open ClassicalFPP.RationalComodule
-open ClassicalFPP.SectionFour (PairCharacter)
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -45,7 +44,7 @@ affine, and the evaluated moving direction on the real Lie algebra is
 the sum of the moving diagonal entries. -/
 theorem plateauTrivialLine_affine_algebraic_action
     (D : Finset (Fin b)) (t : Lemma47SplitBlock R l b → ℂ)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (affineGrading e d))) :
+    (Z : Representations.{0} (lemma47SplitLeviPair (affineGrading e d))) :
     let t' := fun v ↦ plateauTrivialLineParameters D t v
     let N := lemma47SplitNormalizedData (affineGrading e d)
     let χ := lemma47SplitDeterminantParameters (affineGrading e d) d

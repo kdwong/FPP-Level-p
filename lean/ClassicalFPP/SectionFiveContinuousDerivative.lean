@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Topology.ContinuousMap.Algebra
 import Mathlib.Topology.ContinuousMap.Compact

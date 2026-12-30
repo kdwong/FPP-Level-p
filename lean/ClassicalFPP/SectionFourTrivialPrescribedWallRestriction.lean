@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.WallEvaluationComposition
 import ClassicalFPP.SectionFourTrivialFixedFibreWallEvaluation
 import ClassicalFPP.SectionFourTrivialPrescribedWallModules
 import ClassicalFPP.SectionFourTrivialRelativeReciprocity
@@ -59,7 +60,7 @@ variable
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g) v)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)))
 
 variable (k : Fin ((complementaryWallTimes (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)
     (S.map (plateauTrivialLineAxis e))).card)) (target : Bool)
@@ -84,40 +85,20 @@ local notation "hL" => lemma47SplitWallLevi_preservesBracket y
 /-- Both adjacent standard modules admit the normalized restriction to
 the wall Levi. The restriction keeps the inducing evaluation and removes
 the outer half-density from the Lie action. -/
-theorem exists_prescribedWallRestriction (t : J → ℂ) (v : ℂ) :
-    let U := prescribedComplementaryStandardModule e g hg hi S s href Z t v fineIndex
-    let V := prescribedWallRelativeStandardModule e g hg hi S s href Z k target t v
-    let i := BialgHom.mapDomain (r y)
-    ∃ F : Representation.IntertwiningMap ((pointRepresentation U.coaction).comp i)
-        (pointRepresentation V.coaction),
-      (prescribedWallRelativeEvaluation e g hg hi S s href Z k target t v).comp F.toLinearMap =
-        (fineCoefficient).equiv.symm.toLinearMap.comp
-          (fineEval t v) ∧
-      ∀ (Y : lemma47OriginalSplitLeviLie n y) u,
-        F (U.action Y.val u + (lemma47SplitWallOuterHalfDensityInverse y).differential Y • u) =
-          V.action Y (F u) := by
-  intro U V i
-  let D := fineCoefficient
-  let E : D.inducing.V ≃ₗ[ℂ] Z.V := D.equiv.symm
-  let ε : V.V →ₗ[ℂ] D.inducing.V :=
-    prescribedWallNativeEvaluation e g hg hi S s href Z k target t v
-  let η : U.V →ₗ[ℂ] D.inducing.V := fineEval t v
-  have hχ : ((χ t v).value : B fineGrading) = 1 := rfl
-  obtain ⟨F, hF, hlie⟩ := lemma47SplitWall_exists_standardRestriction_pointMap
-    fineGrading y (φ).val (φ).property sep lt (χ t v) hχ D.inducing
-  refine ⟨F, LinearMap.ext fun u ↦ ?_, hlie⟩
-  change E (ε (F u)) = E (η u)
-  have heval : ε (F u) = η u := LinearMap.congr_fun hF u
-  exact congrArg E heval
+abbrev exists_prescribedWallRestriction (t : J → ℂ) (v : ℂ) :=
+  lemma47SplitWall_exists_composed_pointMap fineGrading y (φ).val (φ).property
+    sep lt (χ t v) rfl (fineCoefficient).inducing (fineCoefficient).equiv.symm.toLinearMap
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
 
 /-- The evaluation-preserving restriction to the actual wall Levi. -/
-def prescribedWallRestrictionMap (t : J → ℂ) (v : ℂ) :
-    let U := prescribedComplementaryStandardModule e g hg hi S s href Z t v fineIndex
-    let V := prescribedWallRelativeStandardModule e g hg hi S s href Z k target t v
-    Representation.IntertwiningMap ((pointRepresentation U.coaction).comp (BialgHom.mapDomain (r y)))
-      (pointRepresentation V.coaction) :=
+def prescribedWallRestrictionMap (t : J → ℂ) (v : ℂ) :=
   Classical.choose (exists_prescribedWallRestriction e g hg hi S s href Z k target t v)
 
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallRestrictionMap
 theorem prescribedWallRestrictionMap_evaluation (t : J → ℂ) (v : ℂ) :
     (prescribedWallRelativeEvaluation e g hg hi S s href Z k target t v).comp
       (prescribedWallRestrictionMap e g hg hi S s href Z k target t v).toLinearMap =

@@ -16,7 +16,7 @@ universe a g v
 variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "U" => UniversalEnvelopingAlgebra ℂ 𝔤
@@ -58,7 +58,7 @@ theorem oppositeEnvelopingForm_nondegenerate_of_intersection
 
 end EnvelopingForm
 
-variable (Z : GKModule.{v} Q.leviPair)
+variable (Z : Representations.{v} Q.leviPair)
 
 local notation "σₜ" => fun t : ℝ ↦
   characterTwistAt Z.V (Q.leviDeterminantTwist Z.action) Q.leviRhoUCharacter (t : ℂ)

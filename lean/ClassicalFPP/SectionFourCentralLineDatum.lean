@@ -1,9 +1,12 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourCentralPrincipalSeries
 import ClassicalFPP.SectionFourZeroPrincipalData
 
 /-! The actual ordinary line datum for the central normal form without planes. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups ClassicalFPP.OrdinaryInduction
 open scoped TensorProduct
 
@@ -32,14 +35,14 @@ actual principal-series subquotient. Only the supplied SR--V 4.1(c) remains
 an external premise. No structural minimal-parabolic datum is assumed. -/
 theorem central_lines_actual_principal_series
     (h41 : (N).Proposition41cStatement)
-    {V : Type} [AddCommGroup V] [Module ℂ V] (Y : HarishChandraAction (P) V)
+    (Y : HC.{0} (splitSymplecticPresentation (n + 1)).pair)
     (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
-    (hY : Y.IsIrreducible) (hlow : (D).IsLowest Y.compactAction δ)
+    (hY : (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) Y).IsIrreducible) (hlow : (D).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) Y).coaction δ)
     (hδ : (D).IsHighestWeight δ
       (originalNativeCompactWeight (n + 1) (fun i ↦ (mu i : ℂ)))) :
     ∃ ν : Module.Dual ℂ (Fin (n + 1) → ℂ),
-      GKModule.IsSubquotient Y.toGKModule ((N).principal (centralFineCharacter (T) hk) ν) ∧
-        Y.HasInfinitesimalCharacter
+      Representations.IsSubquotient (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) Y) ((N).principal (centralFineCharacter (T) hk) ν) ∧
+        HasInfinitesimalCharacter Y.obj.lieAction
           ((originalLowestPositiveCartan (n + 1) mu (centralLineWeight_antitone (n + 1) k)).centralCharacter
             (ZeroFinePrincipalData.parameterWeight ν)) :=
   central_fine_principal_series (T) (N) rfl hk h41 Y δ hY hlow hδ
@@ -49,17 +52,17 @@ exactly the original absolute infinitesimal spectrum. The represented
 subquotient remains the prescribed module, including at zero coordinates. -/
 theorem central_lines_actual_real_spectrum
     (h41 : (N).Proposition41cStatement)
-    {V : Type} [AddCommGroup V] [Module ℂ V] (Y : HarishChandraAction (P) V)
+    (Y : HC.{0} (splitSymplecticPresentation (n + 1)).pair)
     (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
-    (hY : Y.IsIrreducible) (hlow : (D).IsLowest Y.compactAction δ)
+    (hY : (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) Y).IsIrreducible) (hlow : (D).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) Y).coaction δ)
     (hδ : (D).IsHighestWeight δ
       (originalNativeCompactWeight (n + 1) (fun i ↦ (mu i : ℂ))))
     (ψ : Module.Dual ℂ (originalNativeFullCartan (n + 1)))
-    (hψ : Y.HasInfinitesimalCharacter
+    (hψ : HasInfinitesimalCharacter Y.obj.lieAction
       ((originalLowestPositiveCartan (n + 1) mu (centralLineWeight_antitone (n + 1) k)).centralCharacter ψ))
     (hreal : ∀ i, ((originalNativeFullWeightBasis (n + 1)).repr ψ i).im = 0) :
     ∃ ν : Module.Dual ℂ (Fin (n + 1) → ℂ),
-      GKModule.IsSubquotient Y.toGKModule ((N).principal (centralFineCharacter (T) hk) ν) ∧
+      Representations.IsSubquotient (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) Y) ((N).principal (centralFineCharacter (T) hk) ν) ∧
       (∀ i, (ZeroFinePrincipalData.splitCoordinate ν i).im = 0) ∧
       coordinateAbsoluteRealSpectrum (originalNativeFullWeightBasis (n + 1)) ψ =
         Finset.univ.val.map (fun i ↦ |(ZeroFinePrincipalData.splitCoordinate ν i).re|) :=

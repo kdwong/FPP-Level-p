@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.ParabolicParameterCharacters
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInducingManifoldDerivative
 import Mathlib.Tactic.Module

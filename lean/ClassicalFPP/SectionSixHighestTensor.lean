@@ -65,7 +65,9 @@ theorem tensor (h : HighestTensor κ D ρ x η) (h' : HighestTensor κ D σ y ν
   · intro T
     have ht := (h.weight T).tensor (h'.weight T)
     simp only [map_one, Module.End.one_apply, TensorProduct.smul_tmul',
-      TensorProduct.tmul_smul, ← add_smul] at ht
+      TensorProduct.tmul_smul] at ht
+    rw [← TensorProduct.add_tmul, ← add_smul] at ht
+    rw [LinearMap.add_apply, TensorProduct.smul_tmul']
     exact ht
   intro Z
   have ht := (h.positive Z).tensor (h'.positive Z)

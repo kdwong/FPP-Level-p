@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LieGroups.LinearLieAlgebra
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Algebra.Polynomial.Roots

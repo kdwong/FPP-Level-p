@@ -17,7 +17,6 @@ open scoped ContDiff Manifold TensorProduct BigOperators Matrix.Norms.Operator
 namespace ClassicalFPP.SpinClifford
 
 attribute [local instance] LieRing.ofAssociativeRing
-  canonicalComplexRealModule canonicalComplexScalarTower
 
 private local instance extremalRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
   rw [minSmoothness_of_isRCLikeNormedField]

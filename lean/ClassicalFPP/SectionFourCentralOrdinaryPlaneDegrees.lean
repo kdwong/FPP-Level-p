@@ -181,8 +181,8 @@ private local instance exteriorTensorAddCommGroup (a b : ℕ) :
 prescribed discrete-plane and line tensor is determined by the positive
 extremal coefficient. -/
 theorem centralOrdinaryExteriorInducing_zero_of_positiveCoordinate_zero
-    {a b : ℕ} {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates O l}
-    {Z : GKModule P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
+    {a b : ℕ} {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates O l} [P.Presentation]
+    {Z : Representations P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
     (S : Finset Line)
     (R : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ : Fin s ↦ 2) π
       (γ) (centralOrdinarySubsetSign s hs S))

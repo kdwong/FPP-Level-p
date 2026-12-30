@@ -1,6 +1,7 @@
+import AlgebraicFPP.Symplectic.QuaternionicRows
 import ClassicalFPP.SectionFiveQuaternionicSpectrum
 import ClassicalFPP.SectionFiveQuaternionicContentOrder
-import ClassicalFPP.SectionFourFineCoordinates
+import AlgebraicFPP.Symplectic.ParameterEnumeration
 
 /-! The two compact rows and the split differential on a maximally split Cartan. -/
 
@@ -12,49 +13,8 @@ set_option maxHeartbeats 750000
 
 namespace ClassicalFPP.SectionFive
 
-/-- A pair (c,x) accounts for one axis in each row. Unpaired axes of
-the same content cannot remain in both rows. -/
-structure CartanData where
-  upper : Multiset ℝ
-  lower : Multiset ℝ
-  pairs : Multiset (ℝ × ℝ)
-  disjoint : ∀ y ∈ upper, y ∉ lower
-  dominant : ∀ z ∈ pairs, 0 ≤ z.2
-
 namespace CartanData
 variable (f : CartanData)
-
-def top := f.upper + f.pairs.map Prod.fst
-def bottom := f.lower + f.pairs.map Prod.fst
-def cartan := (f.upper + f.lower).map (fun y ↦ (y, (0 : ℝ))) + f.pairs +
-  f.pairs.map (fun z ↦ (z.1, -z.2))
-
-def Rows {p q : ℕ} (c : Fin p ⊕ Fin q → ℝ) : Prop :=
-  f.top = Finset.univ.val.map (c ∘ Sum.inl) ∧ f.bottom = Finset.univ.val.map (c ∘ Sum.inr)
-
-def Spectrum {ι : Type} [Fintype ι] (c v : ι → ℝ) : Prop :=
-  f.cartan = Finset.univ.val.map (fun i ↦ (c i, v i - c i))
-
-def Window (ℓ h : ℝ) : Prop :=
-  0 ≤ ℓ ∧ ℓ + 1 < h ∧ ∀ z ∈ f.cartan, |z.1 + z.2| ≤ ℓ ∨ h ≤ |z.1 + z.2|
-
-/-- The two boundary estimates, under the sole condition on small centres. -/
-def Boundary (ℓ h : ℝ) : Prop :=
-  (∀ z ∈ f.pairs, z.1 ≤ 1 → z.1 ≤ ℓ) → ∀ z ∈ f.pairs,
-    (1 < z.1 → z.1 < h → z.1 + z.2 ≤ ℓ) ∧ (h ≤ z.1 → h ≤ z.1 - z.2)
-
-def SmallCrossing (h : ℝ) := ∃ z ∈ f.pairs, z.1 ≤ 1 ∧ h ≤ z.1 + z.2
-
-/-- An initial set of contents includes all repeated occurrences. -/
-def restrict (S : Set ℝ) : CartanData where
-  upper := f.upper.filter (· ∈ S)
-  lower := f.lower.filter (· ∈ S)
-  pairs := f.pairs.filter (·.1 ∈ S)
-  disjoint _ hx hy := f.disjoint _ (Multiset.mem_filter.mp hx).1 (Multiset.mem_filter.mp hy).1
-  dominant _ hx := f.dominant _ (Multiset.mem_filter.mp hx).1
-
-def orient (swap : Bool) : CartanData :=
-  if swap then ⟨f.lower, f.upper, f.pairs, fun y hy hx ↦ f.disjoint y hx hy, f.dominant⟩ else f
 
 @[simp] theorem orient_pairs (b) : (f.orient b).pairs = f.pairs := by cases b <;> rfl
 
@@ -127,7 +87,6 @@ theorem Spectrum.small_crossing (pos : ∀ i, 0 < c i) (bound : f.Boundary ℓ h
 end CartanData
 
 section Retained
-open private ClassicalFPP.SectionFour.RealFineSupport.lift_labels from ClassicalFPP.SectionFourFineCoordinates
 
 def fixedCoordinates (m : ℕ) := Finset.univ.val.map (fun i : Fin m ↦ (i.val : ℝ) + 1)
 
@@ -148,7 +107,7 @@ private theorem lines_of_rows {s m : ℕ} {k : Weight s} (f : CartanData)
     obtain ⟨y, hy⟩ := Multiset.exists_mem_of_ne_zero hn
     exact f.disjoint y (by rw [eq]; exact Multiset.mem_add.mpr (.inl hy)) hy
   simp only [CartanData.bottom, hz, zero_add] at hb eq
-  obtain ⟨x, hx⟩ := ClassicalFPP.SectionFour.RealFineSupport.lift_labels _ _ _ hb
+  obtain ⟨x, hx⟩ := enumerate_parameters _ _ _ hb
   exact ⟨x, hz, eq, hx⟩
 
 private theorem positions_partition {n s m : ℕ} (r : Fin s → ℕ)

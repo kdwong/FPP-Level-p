@@ -47,4 +47,4 @@ Here $x_j$ are the real exponents of the residual datum. The type $U$ is lowest 
 
 The complete blocks, residual ranks, vanishing shift and lowest multiplicity one for every parameter are proved. Identifying the initially given residual representation with the selected constituent of (12) is a separate assertion.
 
-[`original_proposition52`](../../../../../lean/ClassicalFPP/SectionFiveQuaternionicProposition52.lean#L40)
+[`original_proposition52`](../../../../../lean/ClassicalFPP/SectionFiveQuaternionicProposition52.lean#L66)

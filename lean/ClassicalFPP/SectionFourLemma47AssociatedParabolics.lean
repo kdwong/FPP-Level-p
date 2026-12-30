@@ -40,8 +40,8 @@ specified coordinate maps. -/
 private theorem associatedLevi_inclusion_generic
     {A B C g : Type} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [CommRing C] [HopfAlgebra ℂ C]
-    [LieRing g] [LieAlgebra ℂ g] (P : PairCoordinates A g)
-    (L L' : LieSubalgebra ℂ g) (Q : PairCoordinates B L) (Q' : PairCoordinates C L')
+    [LieRing g] [LieAlgebra ℂ g] (P : GKCoordinates A g) [P.Presentation]
+    (L L' : LieSubalgebra ℂ g) (Q : GKCoordinates B L) [Q.Presentation] (Q' : GKCoordinates C L') [Q'.Presentation]
     (r : A →ₐc[ℂ] B) (r' : A →ₐc[ℂ] C) (f : B →ₐc[ℂ] C) (hf : f.comp r = r')
     (j : L' →ₗ⁅ℂ⁆ L) (hj : L.incl.comp j = L'.incl)
     (hQ : L.incl.comp Q.inclusion = (coordinateRestrictedPair P r).inclusion)
@@ -67,8 +67,8 @@ local notation "C" => ℂ ⊗[ℝ] C₀
 -- Use the same complexified coordinate algebras as the split Levi pairs.
 set_option maxHeartbeats 900000 in
 private def associatedLeviTransport_generic {g : Type}
-    [LieRing g] [LieAlgebra ℂ g] (P : PairCoordinates A g)
-    (L L' : LieSubalgebra ℂ g) (Q : PairCoordinates B L) (Q' : PairCoordinates C L')
+    [LieRing g] [LieAlgebra ℂ g] (P : GKCoordinates A g) [P.Presentation]
+    (L L' : LieSubalgebra ℂ g) (Q : GKCoordinates B L) [Q.Presentation] (Q' : GKCoordinates C L') [ρQ' : Q'.Presentation]
     (r : A →ₐc[ℂ] B) (r' : A →ₐc[ℂ] C) (f : B →ₐc[ℂ] C) (hf : f.comp r = r')
     (j : L' →ₗ⁅ℂ⁆ L) (hj : L.incl.comp j = L'.incl)
     (hQ : L.incl.comp Q.inclusion = (coordinateRestrictedPair P r).inclusion)
@@ -77,7 +77,7 @@ private def associatedLeviTransport_generic {g : Type}
       (coordinateRestrictedPair P r).adjoint.coact.comp L.incl.toLinearMap)
     (hAdj' : (L'.incl.toLinearMap.rTensor C).comp Q'.adjoint.coact =
       (coordinateRestrictedPair P r').adjoint.coact.comp L'.incl.toLinearMap) :
-    GKModule.{0} Q ⥤ GKModule.{0} Q' := by
+    Representations.{0} Q ⥤ Representations.{0} Q' := by
   let _ : Module.Flat ℂ C :=
     @Module.Flat.of_free ℂ C _ _ _ (Module.Free.of_divisionRing ℂ C)
   let Qf := coordinateRestrictedPair Q f
@@ -109,13 +109,16 @@ private def associatedLeviTransport_generic {g : Type}
     have hX := congrArg (corestrictRationalComodule r'.toCoalgHom P.adjoint).coact
       (LieHom.congr_fun hj X)
     exact (LinearMap.congr_fun hAdj' X).trans (hX.symm.trans (LinearMap.congr_fun he (j X)).symm)
-  exact GKModule.restrictCompactFunctor (coordinatePairRestriction Q f) ⋙
-    GKModule.restrictLieFunctor (P := Qf) (Q := Q') j hinc hadj
+  exact pairCoordinateTransportFunctor Q Q' f j (fun D ↦ LieHom.congr_fun hinc D)
+    (fun k z ↦ by
+      rw [← pairCoordinate_corestrict_atPoint]
+      exact (atPoint_natural k (c := Q'.adjoint) (d := Qf.adjoint)
+        j.toLinearMap hadj z).symm) ρQ'.separates
 
 set_option maxHeartbeats 900000 in
 private abbrev associatedLeviFibre_generic {g : Type}
-    [LieRing g] [LieAlgebra ℂ g] (P : PairCoordinates A g)
-    (L L' : LieSubalgebra ℂ g) (Q : PairCoordinates B L) (Q' : PairCoordinates C L')
+    [LieRing g] [LieAlgebra ℂ g] (P : GKCoordinates A g) [P.Presentation]
+    (L L' : LieSubalgebra ℂ g) (Q : GKCoordinates B L) [Q.Presentation] (Q' : GKCoordinates C L') [Q'.Presentation]
     (r : A →ₐc[ℂ] B) (r' : A →ₐc[ℂ] C) (f : B →ₐc[ℂ] C) (hf : f.comp r = r')
     (j : L' →ₗ⁅ℂ⁆ L) (hj : L.incl.comp j = L'.incl)
     (hQ : L.incl.comp Q.inclusion = (coordinateRestrictedPair P r).inclusion)
@@ -123,15 +126,15 @@ private abbrev associatedLeviFibre_generic {g : Type}
     (hAdj : (L.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
       (coordinateRestrictedPair P r).adjoint.coact.comp L.incl.toLinearMap)
     (hAdj' : (L'.incl.toLinearMap.rTensor C).comp Q'.adjoint.coact =
-      (coordinateRestrictedPair P r').adjoint.coact.comp L'.incl.toLinearMap) (X : GKModule.{0} Q) :
+      (coordinateRestrictedPair P r').adjoint.coact.comp L'.incl.toLinearMap) (X : Representations.{0} Q) :
     ((associatedLeviTransport_generic (A₀ := A₀) (B₀ := B₀) (C₀ := C₀)
       P L L' Q Q' r r' f hf j hj hQ hQ' hAdj hAdj').obj X).V ≃ₗ[ℂ] X.V :=
   LinearEquiv.refl ℂ X.V
 
 set_option maxHeartbeats 900000 in
-private theorem associatedLevi_atPoint_generic {g : Type}
-    [LieRing g] [LieAlgebra ℂ g] (P : PairCoordinates A g)
-    (L L' : LieSubalgebra ℂ g) (Q : PairCoordinates B L) (Q' : PairCoordinates C L')
+private theorem associatedLevi_coaction_generic {g : Type}
+    [LieRing g] [LieAlgebra ℂ g] (P : GKCoordinates A g) [P.Presentation]
+    (L L' : LieSubalgebra ℂ g) (Q : GKCoordinates B L) [Q.Presentation] (Q' : GKCoordinates C L') [Q'.Presentation]
     (r : A →ₐc[ℂ] B) (r' : A →ₐc[ℂ] C) (f : B →ₐc[ℂ] C) (hf : f.comp r = r')
     (j : L' →ₗ⁅ℂ⁆ L) (hj : L.incl.comp j = L'.incl)
     (hQ : L.incl.comp Q.inclusion = (coordinateRestrictedPair P r).inclusion)
@@ -139,7 +142,25 @@ private theorem associatedLevi_atPoint_generic {g : Type}
     (hAdj : (L.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
       (coordinateRestrictedPair P r).adjoint.coact.comp L.incl.toLinearMap)
     (hAdj' : (L'.incl.toLinearMap.rTensor C).comp Q'.adjoint.coact =
-      (coordinateRestrictedPair P r').adjoint.coact.comp L'.incl.toLinearMap) (X : GKModule.{0} Q)
+      (coordinateRestrictedPair P r').adjoint.coact.comp L'.incl.toLinearMap) (X : Representations.{0} Q) :
+    ((associatedLeviTransport_generic (A₀ := A₀) (B₀ := B₀) (C₀ := C₀)
+      P L L' Q Q' r r' f hf j hj hQ hQ' hAdj hAdj').obj X).coaction =
+      corestrictRationalComodule f.toCoalgHom X.coaction := by
+  dsimp only [associatedLeviTransport_generic, pairCoordinateTransportFunctor]
+  apply pairCoordinateTransport_coaction
+
+set_option maxHeartbeats 900000 in
+private theorem associatedLevi_atPoint_generic {g : Type}
+    [LieRing g] [LieAlgebra ℂ g] (P : GKCoordinates A g) [P.Presentation]
+    (L L' : LieSubalgebra ℂ g) (Q : GKCoordinates B L) [Q.Presentation] (Q' : GKCoordinates C L') [Q'.Presentation]
+    (r : A →ₐc[ℂ] B) (r' : A →ₐc[ℂ] C) (f : B →ₐc[ℂ] C) (hf : f.comp r = r')
+    (j : L' →ₗ⁅ℂ⁆ L) (hj : L.incl.comp j = L'.incl)
+    (hQ : L.incl.comp Q.inclusion = (coordinateRestrictedPair P r).inclusion)
+    (hQ' : L'.incl.comp Q'.inclusion = (coordinateRestrictedPair P r').inclusion)
+    (hAdj : (L.incl.toLinearMap.rTensor B).comp Q.adjoint.coact =
+      (coordinateRestrictedPair P r).adjoint.coact.comp L.incl.toLinearMap)
+    (hAdj' : (L'.incl.toLinearMap.rTensor C).comp Q'.adjoint.coact =
+      (coordinateRestrictedPair P r').adjoint.coact.comp L'.incl.toLinearMap) (X : Representations.{0} Q)
     (k : C →ₐ[ℂ] ℂ) (z : X.V) :
     (associatedLeviFibre_generic (A₀ := A₀) (B₀ := B₀) (C₀ := C₀)
         P L L' Q Q' r r' f hf j hj hQ hQ' hAdj hAdj' X).symm
@@ -147,14 +168,16 @@ private theorem associatedLevi_atPoint_generic {g : Type}
       ((associatedLeviTransport_generic (A₀ := A₀) (B₀ := B₀) (C₀ := C₀)
         P L L' Q Q' r r' f hf j hj hQ hQ' hAdj hAdj').obj X).coaction ((associatedLeviFibre_generic (A₀ := A₀) (B₀ := B₀) (C₀ := C₀)
         P L L' Q Q' r r' f hf j hj hQ hQ' hAdj hAdj' X).symm z) :=
-  (pairCoordinate_corestrict_atPoint f X.coaction k z).symm
+  by
+    rw [associatedLevi_coaction_generic]
+    exact (pairCoordinate_corestrict_atPoint f X.coaction k z).symm
 
 -- State the two intertwining conditions on the common vector spaces
 -- before specializing the pair or its coordinate algebra.
 set_option maxHeartbeats 900000 in
 private abbrev associatedLevi_inverse_relation {g : Type}
-    [LieRing g] [LieAlgebra ℂ g] (P : PairCoordinates A g)
-    (L L' : LieSubalgebra ℂ g) (Q : PairCoordinates B L) (Q' : PairCoordinates C L')
+    [LieRing g] [LieAlgebra ℂ g] (P : GKCoordinates A g) [P.Presentation]
+    (L L' : LieSubalgebra ℂ g) (Q : GKCoordinates B L) [Q.Presentation] (Q' : GKCoordinates C L') [Q'.Presentation]
     (r : A →ₐc[ℂ] B) (r' : A →ₐc[ℂ] C) (e : B ≃ₐc[ℂ] C)
     (he : e.toBialgHom.comp r = r') (he' : e.symm.toBialgHom.comp r' = r)
     (j : L' →ₗ⁅ℂ⁆ L) (hj : L.incl.comp j = L'.incl)
@@ -165,7 +188,7 @@ private abbrev associatedLevi_inverse_relation {g : Type}
       (coordinateRestrictedPair P r).adjoint.coact.comp L.incl.toLinearMap)
     (hAdj' : (L'.incl.toLinearMap.rTensor C).comp Q'.adjoint.coact =
       (coordinateRestrictedPair P r').adjoint.coact.comp L'.incl.toLinearMap) : Prop :=
-  ∀ (X : GKModule.{0} Q) (Y : GKModule.{0} Q') (m : X.V →ₗ[ℂ] Y.V)
+  ∀ (X : Representations.{0} Q) (Y : Representations.{0} Q') (m : X.V →ₗ[ℂ] Y.V)
     (_hm : ((associatedLeviTransport_generic (A₀ := A₀) (B₀ := B₀) (C₀ := C₀)
       P L L' Q Q' r r' e.toBialgHom he j hj hQ hQ' hAdj hAdj').obj X).Intertwines Y m),
     X.Intertwines ((associatedLeviTransport_generic (A₀ := A₀) (B₀ := C₀) (C₀ := B₀)
@@ -173,8 +196,8 @@ private abbrev associatedLevi_inverse_relation {g : Type}
 
 set_option maxHeartbeats 900000 in
 private theorem associatedLevi_inverse_generic {g : Type}
-    [LieRing g] [LieAlgebra ℂ g] (P : PairCoordinates A g)
-    (L L' : LieSubalgebra ℂ g) (Q : PairCoordinates B L) (Q' : PairCoordinates C L')
+    [LieRing g] [LieAlgebra ℂ g] (P : GKCoordinates A g) [P.Presentation]
+    (L L' : LieSubalgebra ℂ g) (Q : GKCoordinates B L) [Q.Presentation] (Q' : GKCoordinates C L') [Q'.Presentation]
     (r : A →ₐc[ℂ] B) (r' : A →ₐc[ℂ] C) (e : B ≃ₐc[ℂ] C)
     (he : e.toBialgHom.comp r = r') (he' : e.symm.toBialgHom.comp r' = r)
     (j : L' →ₗ⁅ℂ⁆ L) (hj : L.incl.comp j = L'.incl)
@@ -196,8 +219,11 @@ private theorem associatedLevi_inverse_generic {g : Type}
     have hx : j (k x) = x :=
       Subtype.ext ((LieHom.congr_fun hj (k x)).trans (LieHom.congr_fun hk x))
     exact (congrArg (fun y : L ↦ m (X.action y v)) hx.symm).trans (hm.1 (k x) v)
-  · exact LinearMap.ext fun v ↦ associatedLevi_inverse_coaction α β hβα m
-      (X.coact v) (Y.coact (m v)) (LinearMap.congr_fun hm.2 v)
+  · have hm' := hm.2
+    unfold Representations.coact at hm' ⊢
+    rw [associatedLevi_coaction_generic] at hm' ⊢
+    exact LinearMap.ext fun v ↦ associatedLevi_inverse_coaction α β hβα m
+      (X.coact v) (Y.coact (m v)) (LinearMap.congr_fun hm' v)
 
 end Complexified
 
@@ -261,7 +287,7 @@ set_option maxHeartbeats 900000 in
 /-- Carry the inducing module along the specified Levi identification
 between associated parabolics. It retains the carrier and the actions
 of the original Levi, transported along the two coordinate maps. -/
-def lemma47AssociatedLeviTransport : GKModule.{0} Q ⥤ GKModule.{0} Q' := by
+def lemma47AssociatedLeviTransport : Representations.{0} Q ⥤ Representations.{0} Q' := by
   have hj : (L).incl.comp (J) = (L').incl := LieHom.ext fun _ ↦ rfl
   exact associatedLeviTransport_generic (A₀ := compactSymplecticCoordinateAlgebra n)
     (B₀ := lemma47SplitCompactCoordinate d) (C₀ := lemma47SplitCompactCoordinate c)
@@ -270,7 +296,7 @@ def lemma47AssociatedLeviTransport : GKModule.{0} Q ⥤ GKModule.{0} Q' := by
     (lemma47SplitLeviPair_adjoint d) (lemma47SplitLeviPair_adjoint c)
 
 /-- The canonical identification of the two underlying spaces is the identity. -/
-abbrev lemma47AssociatedLeviFibre (X : GKModule.{0} Q) :
+abbrev lemma47AssociatedLeviFibre (X : Representations.{0} Q) :
     ((lemma47AssociatedLeviTransport d c h f hf).obj X).V ≃ₗ[ℂ] X.V := by
   have hj : (L).incl.comp (J) = (L').incl := LieHom.ext fun _ ↦ rfl
   exact associatedLeviFibre_generic (A₀ := compactSymplecticCoordinateAlgebra n)
@@ -281,7 +307,7 @@ abbrev lemma47AssociatedLeviFibre (X : GKModule.{0} Q) :
 
 /-- The compact action of an associated Levi at a point is the original
 action evaluated at the image of that point under the coordinate map. -/
-theorem lemma47AssociatedLevi_atPoint (X : GKModule.{0} Q)
+theorem lemma47AssociatedLevi_atPoint (X : Representations.{0} Q)
     (k : C →ₐ[ℂ] ℂ) (z : X.V) :
     (lemma47AssociatedLeviFibre d c h f hf X).symm (atPoint (k.comp f.toAlgHom) X.coaction z) =
       atPoint k ((lemma47AssociatedLeviTransport d c h f hf).obj X).coaction
@@ -329,7 +355,7 @@ theorem lemma47AssociatedLeviTransport_intertwines_inverse
 flag, with its specified coefficient in the original common Levi. -/
 def lemma47AssociatedParabolicInduction
     (χ : PairCharacter (lemma47SplitParabolicPair c)) :
-    GKModule.{0} Q ⥤ GKModule.{0} (P).pairCoordinates :=
+    Representations.{0} Q ⥤ Representations.{0} (P).pairCoordinates :=
   lemma47AssociatedLeviTransport d c h f hf ⋙
     (lemma47SplitNormalizedData c).parameterFunctor χ (P).preservesBracket
 

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanExponentialDeterminant
 
@@ -9,6 +10,8 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 section Centralizer
+open private cartan_le_imaginaryParameterCentralizer from
+  LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviCartan
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L] [IsKilling ℝ L]
   (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
   (ν : a →ₗ[ℝ] ℂ)

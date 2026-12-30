@@ -1,3 +1,5 @@
+import AlgebraicFPP.HCHermitianCriterion
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionSixCartanForms
 import ClassicalFPP.SectionSixTwistDescent
 import ClassicalFPP.SectionSixCompactAction
@@ -7,6 +9,7 @@ import ClassicalFPP.LanglandsImageMultiplicity
 /-! Hermiticity of the selected family. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Representation UniversalEnvelopingAlgebra Langlands.RealCoveringGroups
   ClassicalFPP.RationalComodule
 open scoped TensorProduct Classical
@@ -23,7 +26,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 open LieAlgebra
 variable {A g₀ : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g₀] [LieAlgebra ℝ g₀]
   [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  {P : CartanPair A g₀}
+  {P : CartanPair A g₀} [ρP : P.pairCoordinates.Presentation]
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "θ" => complexificationLieEquiv P.theta
@@ -36,7 +39,7 @@ local notation "oneRay" => (⟨1, Set.mem_Ici.mpr (zero_le_one (α := ℝ))⟩ :
 variable {K : Type} [Group K] [TopologicalSpace K] [IsTopologicalGroup K]
   [T2Space K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
   {κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ)}
-  {S J : Ray → GKModule.{0} P.pairCoordinates}
+  {S J : Ray → Representations.{0} P.pairCoordinates}
 
 omit [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K] [CompactSpace K]
     [MeasurableSpace K] [BorelSpace K] in
@@ -50,7 +53,7 @@ theorem conjugation_fixes_points (hP : P.AdjointDefinedOverReal)
 
 theorem selected_family_forms
     (hP : P.AdjointDefinedOverReal)
-    (h24 : HarishChandraAction.HermitianCriterionStatement.{0,0,0} P)
+    (h24 : ABPTV.HermitianCriterionStatement.{0,0,0} P)
     (C : CompactAction κ (P.pairCoordinatesConjugation hP) S)
     (hsep : SeparatingPointFamily fun k ↦ (κ k).ofConv)
     (hc : ∀ a, Continuous fun k ↦ (κ k).ofConv a)
@@ -58,7 +61,7 @@ theorem selected_family_forms
     (δ : CompactType A)
     (hirr : ∀ t, (J t).IsIrreducible)
     (hadm : ∀ t, (J t).IsHarishChandra)
-    (hsub : ∀ t, GKModule.IsSubquotient (J t) (S t))
+    (hsub : ∀ t, Representations.IsSubquotient (J t) (S t))
     (ho : ∀ t, δ.Occurs (J t).coaction)
     (hχ : ∀ t, ∃ D : PositiveCartan 𝔤, D.HasRealInfinitesimalCharacter (J t).action)
     (ht : ∀ t, TwistInvariant (S t) (θ))

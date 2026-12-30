@@ -13,6 +13,8 @@ open scoped Matrix Manifold ContDiff TensorProduct Matrix.Norms.Operator Special
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour.RealPlane
 
@@ -27,7 +29,7 @@ the actual complexified plane Lie algebra. -/
 theorem planeDiscreteActualLieAction_finitelyGenerated (k : ℕ) :
     IsFinitelyGeneratedLieAction (planeDiscreteActualLieAction k) := by
   let e := generalLinearMatrixLieEquiv (I := Fin 2)
-  let s : planeLie →ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] 𝔤₂) := e.symm.toLieHom.comp planeLie.subtype
+  let s : planeLie →ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] 𝔤₂) := e.symm.toLieHom.comp planeLie.incl
   refine isFinitelyGeneratedLieAction_comp_split (planeDiscreteLieAction k)
     (planeTracelessProjection.comp e.toLieHom) s ?_
     (planeDiscreteLieAction_finitelyGenerated k)

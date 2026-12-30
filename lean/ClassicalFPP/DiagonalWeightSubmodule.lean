@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.Algebra.Lie.Weights.Basic
 import Mathlib.Analysis.Complex.Polynomial.Basic
 

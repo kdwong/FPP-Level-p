@@ -1,9 +1,15 @@
+import AlgebraicFPP.Symplectic.CanonicalRange
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
+import AlgebraicFPP.HCSectionThree
 import ClassicalFPP.SectionFourProposition43Theorem
 import ClassicalFPP.SectionFourCentralPartition
 
 /-! The high zero-content line of Proposition 4.3 lies in the central interval. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped Classical TensorProduct
 
@@ -17,13 +23,13 @@ private local instance (r : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symple
   isKilling_complexification
 
 variable {m : ℕ} (μ : Fin m → ℤ) (hμ : Antitone μ)
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair m) V)
-  (δ : CompactType (compactSymplecticCoordinateAlgebra m)) (hX : X.IsIrreducible)
-  (hlow : (originalNativeCompactWeightData m).IsLowest X.compactAction δ)
+
+  (X : HC.{0} (splitSymplecticPresentation m).pair)
+  (δ : CompactType (compactSymplecticCoordinateAlgebra m)) (hX : (ABPTV.inCoordinates (splitSymplecticPresentation m) X).IsIrreducible)
+  (hlow : (originalNativeCompactWeightData m).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation m) X).coaction δ)
   (hweight : (originalNativeCompactWeightData m).IsHighestWeight δ
     (originalNativeCompactWeight m (fun i ↦ (μ i : ℂ))))
-  (h23 : Theorem23Statement (originalSymplecticCartanPair m))
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair m))
 
 /-- The exponent supplied by Proposition 4.3 belongs to an axis of the
 central interval of Lemma 4.4. The selected residual representation,
@@ -33,24 +39,24 @@ theorem proposition43_high_central_line
     (h43 : Proposition43NonzeroConclusion m μ hμ X δ hX hlow hweight h23 hc ℓ h) :
     let c := signedContent μ
     let Cfine := originalContentBottomLayerCartan m μ hμ hc
-    let I₀ : BottomLayerInput Cfine X :=
+    let I₀ : ABPTV.BottomLayerInput Cfine X :=
       originalContentBottomLayerInput m μ hμ hc X δ hX hlow hweight
     let r := (contentLevelIndexSet c 0).card
     let c₂ := c ∘ (zeroContentProductAxes c).symm ∘ Sum.inr
     ∃ S : OriginalContentSelectedZeroFactors m μ hμ hc Cfine X I₀ h23,
       ∃ δ₀ : CompactType (compactSymplecticCoordinateAlgebra r),
         (originalNativeCompactWeightData r).IsLowest
-          (zeroGradeHarishChandraAction c₂ (zeroContentProductAxes_zero_grading c)
-            S.W S.W_harishChandra).compactAction δ₀ ∧
+          (ABPTV.inCoordinates (splitSymplecticPresentation r) (zeroGradeObject c₂ (zeroContentProductAxes_zero_grading c)
+            S.W S.W_harishChandra)).coaction δ₀ ∧
         (originalNativeCompactWeightData r).IsHighestWeight δ₀
           (originalNativeCompactWeight r (fun j ↦ (zeroContentFibreWeight μ j : ℂ))) ∧
-        ∃ (γ : GKModule.{0} (zeroSignCartanPair r))
+        ∃ (γ : Representations.{0} (zeroSignCartanPair r))
           (ν : Module.Dual ℂ (Fin r → ℂ)) (i : Fin r),
           OrdinaryInduction.IsFineAt γ 0 ∧ Module.finrank ℂ γ.V = 1 ∧
           (originalZeroFinePrincipalData r).FineOccurs γ δ₀ ∧
-          GKModule.IsSubquotient
-            (zeroGradeHarishChandraAction c₂ (zeroContentProductAxes_zero_grading c)
-              S.W S.W_harishChandra).toGKModule
+          Representations.IsSubquotient
+            (zeroGradeObject c₂ (zeroContentProductAxes_zero_grading c)
+              S.W S.W_harishChandra).obj
             ((originalZeroFinePrincipalData r).principal γ ν) ∧
           (∀ j, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν j).im = 0) ∧
           h ≤ |(OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).re| ∧
@@ -120,19 +126,18 @@ theorem central_normal_form_with_moving_line
 contains a sign or trivial line. The high exponent belongs to the
 selected residual factor in Proposition 4.3. -/
 theorem original_proposition43_central_normal_form_with_moving_line
-    (hpacket : Theorem23PacketStagesStatement (originalSymplecticCartanPair m))
-    (hIrred : ∀ (B : Type) [CommRing B] [HopfAlgebra ℂ B]
-      (Q : ProperThetaStableParabolic (originalSymplecticCartanPair m) B),
-      SectionThree.GoodRangeInductionIrreducibilityStatement Q)
+    (hIrred : ABPTV.GoodRangeSimple (P := originalSymplecticCartanPair m)
+      (originalCompact_isLinearlyReductive m))
     (h41 : ∀ r : ℕ, (originalZeroFinePrincipalData r).Proposition41cStatement)
     (hunitary : ∀ hc : signedContent μ ≠ 0,
       Proposition43UnitaryInputs m μ hμ X δ hX hlow hweight (symplecticTheorem23 m) hc)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (hpos : ∀ v ∈ X.firstNoncompactLevel (originalNativeCompactWeightData m),
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation m) X) (hH : H.Nondegenerate)
+    (hpos : ∀ v ∈ ABPTV.firstLevel (splitSymplecticPresentation m) (originalNativeCompactWeightData m) X,
       v ≠ 0 → 0 < (H.toForm v v).re)
-    (hno : ¬ X.HasProperWeaklyGoodRangeRealization)
+    (hno : ¬ ABPTV.HasProperWeaklyGood (P := originalSymplecticCartanPair m)
+      (originalCompact_isLinearlyReductive m) X)
     (Λ : Module.Dual ℂ (originalNativeFullCartan m))
-    (hχ : X.HasInfinitesimalCharacter
+    (hχ : HasInfinitesimalCharacter X.obj.lieAction
       ((originalLowestPositiveCartan m μ hμ).centralCharacter Λ))
     (hΛ : ∀ i, ((originalNativeFullWeightBasis m).repr Λ i).im = 0)
     {ℓ h : ℝ} (hℓ : 0 ≤ ℓ) (hwidth : 1 < h - ℓ)
@@ -146,7 +151,7 @@ theorem original_proposition43_central_normal_form_with_moving_line
         ∀ i, dualWeight (centralWeight μ) i =
           if i.val < s + j then 1 else if i.val < s + j + b then 0 else -1) := by
   have h43 := original_proposition43 m μ hμ X δ hX hlow hweight
-    hpacket hIrred h41 hunitary H hH hpos hno Λ hχ hΛ hℓ hwidth hgap hocc
+    hIrred h41 hunitary H hH hpos hno Λ hχ hΛ hℓ hwidth hgap hocc
   exact central_normal_form_with_moving_line μ hμ X δ hX hlow hweight (symplecticTheorem23 m) hc (h43.2 hc)
 
 end ClassicalFPP.SectionFour

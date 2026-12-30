@@ -38,4 +38,4 @@ satisfies (D1)–(D5) and (4) of [Theorem 3.12](../../../paper/03.md#L142).
 
 The conditional deduction uses the standard integrals, the selected summand and the compact restrictions of the moving sign character. A calculation of a local scalar alone does not identify the selected quotient.
 
-[`original_proposition45`](../../../../../lean/ClassicalFPP/SectionFourProposition45Proof.lean#L1262)
+[`original_proposition45`](../../../../../lean/ClassicalFPP/SectionFourProposition45Proof.lean#L531)

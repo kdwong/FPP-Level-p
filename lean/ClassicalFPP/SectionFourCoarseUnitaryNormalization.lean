@@ -1,9 +1,13 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourCoarseFactorNormalization
 import ClassicalFPP.SectionFourCoarseUnitaryWitnessTypes
 import ClassicalFPP.SectionFourCoarseReversedLowest
 import ClassicalFPP.SectionFourActualUnitaryPredicateTransport
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups WithConv TauCeti.Comodule
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
@@ -13,7 +17,7 @@ set_option quotPrecheck false
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 
@@ -36,8 +40,8 @@ universe u
 and every permitted single-block reversal, for one fixed form. -/
 def UnitaryPrescribedLowestPositivity
     {A g : Type u} [CommRing A] [HopfAlgebra ℝ A]
-    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates (ℂ ⊗[ℝ] A) g} {p q : ℕ}
-    (F : UnitarySignatureContext P p q) (Y : GKModule.{u} P)
+    [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates (ℂ ⊗[ℝ] A) g} [P.Presentation] {p q : ℕ}
+    (F : UnitarySignatureContext P p q) (Y : Representations.{u} P)
     (H : Y.InvariantHermitianForm F.conjugation) (d : UnitaryBlockDatum p q) : Prop :=
   H.toForm.Nondegenerate ∧ F.PositiveOnModule Y H d.lowestWeight ∧
     ∀ k : Fin d.length, (d.block k).IsParallelogram →
@@ -48,9 +52,8 @@ def UnitaryPrescribedLowestPositivity
 variable (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
   (C : BottomLayerCartan (originalNativeCompactWeightData n)
     (coarseContentParabolic n μ hμ hc))
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
-  (I : BottomLayerInput C X) (h23 : Theorem23Statement (originalSymplecticCartanPair n))
+  (X : HC.{0} (splitSymplecticPresentation n).pair)
+  (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair n))
 
 local notation "s" => signContentGrading (signedContent μ)
 local notation "Q" => coarseContentParabolic n μ hμ hc
@@ -99,8 +102,8 @@ unitary form is positive on the prescribed lowest type and on every
 permitted reversed prescribed type, and the original product form is
 unchanged. Occurrences and full-Levi minima are consequences. -/
 theorem coarseSelectedLevi_unitary_positive_normalization
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (hpos : ∀ v ∈ X.firstNoncompactLevel (D), v ≠ 0 → 0 < (H.toForm v v).re)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation n) X) (hH : H.Nondegenerate)
+    (hpos : ∀ v ∈ ABPTV.firstLevel (splitSymplecticPresentation n) (D) X, v ≠ 0 → 0 < (H.toForm v v).re)
     (hI : I.weight = originalNativeCompactWeight n (fun i ↦ (μ i : ℂ)))
     (S : Factors) (F : UnitarySignatureContext (P₁) p q) (hγ : F.conjugation = Γ₁)
     (hcompact : ∀ η hη, (contentLocalNativeUnitaryCompactCoordinates s 1 zero_lt_one).HasHighestWeight
@@ -127,7 +130,7 @@ theorem coarseSelectedLevi_unitary_positive_normalization
   let HY := coarseUnitaryFactorForm n μ hμ hc C X I h23 Spos F hγ
   have hform : HY.toForm = Spos.HY.toForm :=
     coarseUnitaryFactorForm_toForm n μ hμ hc C X I h23 Spos F hγ
-  have hnd₀ := GKModule.InvariantHermitianForm.pair_nondegenerate_of_irreducible
+  have hnd₀ := Representations.InvariantHermitianForm.pair_nondegenerate_of_irreducible
     (compactLeviRealPointHom (p + q) (c₁)) (compactLeviRealPointHom_separating (p + q) (c₁))
     (fun k ↦ compactLeviRealPointHom_fixed (p + q) (c₁) k)
     Spos.HY Spos.Y_irreducible Spos.HY_ne_zero

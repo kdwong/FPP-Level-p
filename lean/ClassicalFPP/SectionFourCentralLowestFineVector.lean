@@ -1,8 +1,11 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourCentralLowestCartanAction
 
 /-! The selected compact Levi lowest type has the prescribed fine weight vector. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct Classical
 
@@ -33,12 +36,11 @@ does not assert that an irreducible rational common-Cartan constituent
 has already been extracted. -/
 theorem centralOriginalSelectedLevi_exists_full_fine_vector
     (h42 : (K).Proposition42ForwardStatement)
-    (h23 : Theorem23Statement (P))
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction (P) V)
+    (h23 : ABPTV.Theorem23Statement (P))
+    (X : HC.{0} (splitSymplecticPresentation n).pair)
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
-    (hX : X.IsIrreducible)
-    (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible)
+    (hlow : (originalNativeCompactWeightData n).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
     (hweight : (originalNativeCompactWeightData n).IsHighestWeight δ
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ)))) :
     let Z := (originalContentBottomLayerInput n μ hμ

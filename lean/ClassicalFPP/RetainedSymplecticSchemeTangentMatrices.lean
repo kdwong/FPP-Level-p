@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SymplecticSchemePoints
 import Mathlib.Algebra.Lie.Classical
 import Mathlib.LinearAlgebra.Matrix.DualNumber

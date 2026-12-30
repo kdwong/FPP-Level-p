@@ -1,0 +1,13 @@
+import AlgebraicFPP.CompactDualConstituent
+
+/- Axioms of the comparison and multiplicity theorems. -/
+#print axioms ClassicalFPP.SectionSeven.cartanEquivariant_of_connected
+#print axioms ClassicalFPP.SectionSeven.twisted_irreducible
+#print axioms ClassicalFPP.ABPTV.compactRealFormPairing_of_twisted_dual_map
+#print axioms ClassicalFPP.ABPTV.compactRealFormPairing_of_compactDualIso
+#print axioms ClassicalFPP.ABPTV.compactType_occurs_in_hermitianDual
+#print axioms ClassicalFPP.ABPTV.compactRealFormDual_subquotient
+#print axioms ClassicalFPP.ABPTV.compactType_occurs_in_compactDual
+#print axioms ClassicalFPP.ABPTV.compactRealFormPairing_of_opposite_modules
+#print axioms ClassicalFPP.ABPTV.CompactRealization.hermitian_iff_of_opposite_modules
+#print axioms ClassicalFPP.ABPTV.compactType_occurs_in_dual_of_fixed_points

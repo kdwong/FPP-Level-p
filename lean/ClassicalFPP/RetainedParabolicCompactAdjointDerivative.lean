@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactAdjointVariation
 import Mathlib.Analysis.Calculus.Deriv.Shift
 

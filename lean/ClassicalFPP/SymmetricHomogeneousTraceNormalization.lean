@@ -10,11 +10,11 @@ set_option maxHeartbeats 500000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g} (U : GKModule.{u} P)
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation] (U : Representations.{u} P)
 
 /-- In dimension two, subtracting half the trace gives a traceless operator. -/
 theorem actionTrace_sub_half [FiniteDimensional ℂ U.V]
@@ -54,4 +54,4 @@ theorem symmetricHomogeneous_twist_action_trace_compensation
   have he : (t - (n : ℂ) / 2) * c = -(c / 2 * (n : ℂ)) + t * c := by ring
   rw [he, add_smul, neg_smul, ← add_assoc, sub_eq_add_neg]
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

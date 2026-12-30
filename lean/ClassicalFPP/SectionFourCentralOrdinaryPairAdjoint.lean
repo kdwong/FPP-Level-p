@@ -56,7 +56,8 @@ theorem centralOriginalOrdinaryAmbient_adjoint_differential
     (D : AlgebraicGroupLieAlgebra ℂ B) (x : g) :
     LinearMap.tensorComponent (tangentFunctional B D) ((P).adjoint.coact x) =
       ⁅(P).inclusion D, x⁆ :=
-  (LinearMap.congr_fun ((centralOriginalOrdinaryAdjointModule s hs).differential D) x).symm
+  ABPTV.compactRestriction_differential («P» := originalSymplecticCartanPair n)
+    (centralOriginalOrdinaryCompactPairRestriction s hs) D x
 
 theorem centralOriginalOrdinaryLevi_adjoint_differential
     (D : AlgebraicGroupLieAlgebra ℂ B) (x : (G).levi) :

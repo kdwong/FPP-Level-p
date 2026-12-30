@@ -96,7 +96,7 @@ namespace SplitStage
 
 variable {D : SplitFibre d} (R : SplitStage D c)
 
-abbrev standard : GKModule.{0} (L c) :=
+abbrev standard : Representations.{0} (L c) :=
   (R.data.parameterFunctor R.twist (splitStage_levi_preservesBracket c)).obj D.module
 
 abbrev evaluation : R.standard.V →ₗ[ℂ] D.module.V :=
@@ -107,10 +107,10 @@ end SplitStage
 /-- The comparison with the induced representation in stages preserves
 the evaluation at the identity, with the two evaluations taken in order. -/
 def EvaluatesInStages {D : SplitFibre d} (R : SplitStage D c)
-    {X : GKModule.{0} P} (ε : X.V →ₗ[ℂ] D.module.V)
+    {X : Representations.{0} P} (ε : X.V →ₗ[ℂ] D.module.V)
     (N : NormalizedData P (L c)) (χ : PairCharacter N.parabolicData.parabolicPair)
     (j : X ≅ (N.parameterFunctor χ (P₀).preservesBracket).obj R.standard) : Prop :=
   (R.evaluation.comp (N.parameterEvaluation (P₀).preservesBracket χ R.standard)).comp
-    (GKModule.linearMap j.hom) = ε
+    (Representations.linearMap j.hom) = ε
 
 end ClassicalFPP.SectionFour

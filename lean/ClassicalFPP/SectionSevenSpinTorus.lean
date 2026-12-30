@@ -1,3 +1,4 @@
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionSevenLaurentParity
 import ClassicalFPP.DiagonalLaurentTangent
 import ClassicalFPP.ProductCoordinateTangent
@@ -9,6 +10,7 @@ import ClassicalFPP.InjectiveCorestriction
 in the coordinates of the covering torus. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Module ClassicalFPP.RationalComodule
 open scoped Classical TensorProduct
 set_option autoImplicit false
@@ -19,9 +21,9 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 namespace ClassicalFPP.SectionSeven
 
-variable {I A₀ g₀ V : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
+variable {I A₀ g₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
-  [AddCommGroup V] [Module ℂ V] {P : CartanPair A₀ g₀}
+  {P : CartanPair A₀ g₀} [ρP : P.pairCoordinates.Presentation]
   {D : CompactWeightData P} {B : Basis I ℂ D.h}
 
 local notation "A" => ℂ ⊗[ℝ] A₀
@@ -39,22 +41,22 @@ structure SpinTorus (D : CompactWeightData P) (B : Basis I ℂ D.h) where
 
 namespace SpinTorus
 
-variable (R : SpinTorus D B) {X : HarishChandraAction P V} {μ : CompactType A₀}
+variable (R : SpinTorus D B) {X : HC.{0} ρP.pair} {μ : CompactType A₀}
 
-def Genuine (X : HarishChandraAction P V) : Prop :=
-  ∀ v, atPoint R.z X.compactAction v = -v
+def Genuine (X : HC.{0} ρP.pair) : Prop :=
+  ∀ v, atPoint R.z (ABPTV.inCoordinates ρP X).coaction v = -v
 
-theorem genuine_type (hg : R.Genuine X) (ho : μ.Occurs X.compactAction) :
+theorem genuine_type (hg : R.Genuine X) (ho : μ.Occurs (ABPTV.inCoordinates ρP X).coaction) :
     ∀ v, atPoint R.z μ.action v = -v := by
   let _ := μ.action
-  let _ := X.compactAction
+  let _ := (ABPTV.inCoordinates ρP X).coaction
   obtain ⟨f,hf⟩ := ho
   intro v
-  apply simple_hom_injective μ.action X.compactAction μ.simple.2 f hf
+  apply simple_hom_injective μ.action (ABPTV.inCoordinates ρP X).coaction μ.simple.2 f hf
   change f.toLinearMap (atPoint R.z μ.action v) = f.toLinearMap (-v)
   rw [← atPoint_natural R.z f.toLinearMap f.map_coact, hg, map_neg]
 
-theorem half_integral (hg : R.Genuine X) (ho : μ.Occurs X.compactAction)
+theorem half_integral (hg : R.Genuine X) (ho : μ.Occurs (ABPTV.inCoordinates ρP X).coaction)
     {χ : Dual ℂ D.h} (hχ : D.IsHighestWeight μ χ) :
     ∃ m : I → ℤ, (∀ i, Odd (m i)) ∧ ∀ i, χ (B i) = (m i : ℂ) / 2 := by
   obtain ⟨v,hv,hw,_⟩ := hχ

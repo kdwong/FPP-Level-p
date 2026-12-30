@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.RetainedCompactFiniteInvariantInnerProduct
 import ClassicalFPP.RetainedCompactScalarMatrixCoefficients
 import Mathlib.Analysis.InnerProductSpace.PiL2

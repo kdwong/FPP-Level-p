@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.TypeATwoBlockCompactAtlas
 import ClassicalFPP.TypeATwoBlockTangentSplit
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoinductionExactness

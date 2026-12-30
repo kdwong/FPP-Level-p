@@ -37,6 +37,8 @@ private local instance (v : Fin s → ℝ) : CommRing (quaternionicResidualOrdin
 private local instance (v : Fin s → ℝ) : Algebra ℂ (quaternionicResidualOrdinaryCompactCoordinates s m v) := inferInstance
 private local instance (v : Fin s → ℝ) : Module ℂ (quaternionicResidualOrdinaryCompactCoordinates s m v) := Algebra.toModule
 private local instance (v : Fin s → ℝ) : HopfAlgebra ℂ (quaternionicResidualOrdinaryCompactCoordinates s m v) := inferInstance
+private local instance (v : Fin s → ℝ) : (quaternionicResidualOrdinaryLeviPair s m v).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m v
 
 set_option maxHeartbeats 1900000 in
 /-- Compatibility of the intermediate transport with ordinary evaluation
@@ -45,6 +47,7 @@ theorem quaternionicChamber_transport_composite
     (D : QuaternionicOrdinaryCoarseStage s m c)
     (D' : QuaternionicOrdinaryCoarseStage s m d)
     (φ : (aK) →ₐc[ℂ] (bK)) (e : (aL) ≃ₗ⁅ℂ⁆ (bL))
+    [(coordinateRestrictedPair (aP) φ).Presentation]
     (hi : e.symm.toLieHom.comp (bP).inclusion = (coordinateRestrictedPair (aP) φ).inclusion)
     (ha : (e.symm.toLinearMap.rTensor (bK)).comp (bP).adjoint.coact =
       (coordinateRestrictedPair (aP) φ).adjoint.coact.comp e.symm.toLinearMap)

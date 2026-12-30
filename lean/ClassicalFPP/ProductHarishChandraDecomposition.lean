@@ -18,7 +18,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 private theorem submodule_compact_action
     {C L K : Type*} [CommRing C] [HopfAlgebra ℂ C]
     [LieRing L] [LieAlgebra ℂ L] [Group K]
-    {P : PairCoordinates C L} (X : GKModule P)
+    {P : GKCoordinates C L} [P.Presentation] (X : Representations P)
     (ε : K →* WithConv (C →ₐ[ℂ] ℂ))
     (hε : SeparatingPointFamily fun k => (ε k).ofConv)
     (N : Submodule (jointActionAlgebra ((pointRepresentation X.coaction).comp ε) X.action) X.V)
@@ -65,13 +65,20 @@ variable {A₀ A₁ A₂ G H g h : Type u}
   [TopologicalSpace H] [IsTopologicalGroup H] [T2Space H] [CompactSpace H]
   [MeasurableSpace H] [BorelSpace H] [BorelSpace (G × H)]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) (g × h)}
-  (Q₁ : PairCoordinates (ℂ ⊗[ℝ] A₁) g) (Q₂ : PairCoordinates (ℂ ⊗[ℝ] A₂) h)
-  (r₁ : PairCoordinates.CompactRestriction P (leftProductPair (h := h) Q₁))
-  (r₂ : PairCoordinates.CompactRestriction P (rightProductPair (g := g) Q₂))
-  (X : GKModule.{u} P)
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) (g × h)} [P.Presentation]
+  (Q₁ : GKCoordinates (ℂ ⊗[ℝ] A₁) g) [Q₁.Presentation] (Q₂ : GKCoordinates (ℂ ⊗[ℝ] A₂) h) [Q₂.Presentation]
+  (r₁ : GKCoordinates.CompactRestriction P (leftProductPair (h := h) Q₁))
+  (r₂ : GKCoordinates.CompactRestriction P (rightProductPair (g := g) Q₂))
+  (X : Representations.{u} P)
 
-set_option maxHeartbeats 400000 in
+set_option allowUnsafeReducibility true in
+attribute [local reducible] leftProductPairRestriction rightProductPairRestriction
+  SectionFour.pairCoordinateTransport Representations.ofCoaction Langlands.HarishChandra.ofActions
+
+set_option maxHeartbeats 1250000 in
+set_option maxRecDepth 3000 in
+set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The Harish-Chandra factorization in Corollary 10.2 for the specified
 coordinate product restrictions. Both factors and both intertwining identities
 are conclusions; neither restricted ambient module is assumed admissible. -/
@@ -87,7 +94,7 @@ theorem product_harishChandra_tensor_decomposition
     (hc₁ : ∀ a, Continuous fun k => (ε₁ k).ofConv a)
     (h₁ : ∀ k, (ε₁ k).ofConv.comp r₁.coordinate.toAlgHom = (ε (k, 1)).ofConv)
     (h₂ : ∀ l, (ε₂ l).ofConv.comp r₂.coordinate.toAlgHom = (ε (1, l)).ofConv) :
-    ∃ (Y₁ : GKModule.{u} Q₁) (Y₂ : GKModule.{u} Q₂),
+    ∃ (Y₁ : Representations.{u} Q₁) (Y₂ : Representations.{u} Q₂),
       Y₁.IsHarishChandra ∧ Y₁.IsIrreducible ∧ Y₂.IsHarishChandra ∧ Y₂.IsIrreducible ∧
       ∃ E : Y₁.V ⊗[ℂ] Y₂.V ≃ₗ[ℂ] X.V,
         (∀ k l v w, E (atPoint (ε₁ k).ofConv Y₁.coaction v ⊗ₜ[ℂ]
@@ -103,17 +110,17 @@ theorem product_harishChandra_tensor_decomposition
     intro k
     apply LinearMap.ext
     intro m
-    change atPoint (ε₁ k).ofConv (GKModule.restrictCompact r₁ X).coaction m =
-      atPoint (ε (k, 1)).ofConv X.coaction m
-    rw [GKModule.restrictCompact_atPoint r₁ X, h₁]
+    change atPoint (ε₁ k).ofConv X₁.coaction m = atPoint (ε (k, 1)).ofConv X.coaction m
+    dsimp only [X₁,leftProductPairRestriction]
+    rw [SectionFour.pairCoordinateTransport_coaction,SectionFour.pairCoordinate_corestrict_atPoint,h₁] <;> rfl
   have he₂ : (pointRepresentation X₂.coaction).comp ε₂ = ρ.comp (MonoidHom.inr G H) := by
     apply MonoidHom.ext
     intro l
     apply LinearMap.ext
     intro m
-    change atPoint (ε₂ l).ofConv (GKModule.restrictCompact r₂ X).coaction m =
-      atPoint (ε (1, l)).ofConv X.coaction m
-    rw [GKModule.restrictCompact_atPoint r₂ X, h₂]
+    change atPoint (ε₂ l).ofConv X₂.coaction m = atPoint (ε (1, l)).ofConv X.coaction m
+    dsimp only [X₂,rightProductPairRestriction]
+    rw [SectionFour.pairCoordinateTransport_coaction,SectionFour.pairCoordinate_corestrict_atPoint,h₂] <;> rfl
   dsimp only [ρ] at he₁ he₂
   have ha₁ k Y : atPoint (ε (k, 1)).ofConv P.adjoint (0, Y) = (0, Y) := by
     rw [← h₁ k]
@@ -123,13 +130,16 @@ theorem product_harishChandra_tensor_decomposition
     exact rightProductPairRestriction_mixed_adjoint Q₂ r₂ (ε₂ l).ofConv Z
   let A : Subalgebra ℂ (Module.End ℂ X.V) := jointActionAlgebra ((pointRepresentation X₁.coaction).comp ε₁) X₁.action
   let B : Subalgebra ℂ (Module.End ℂ X.V) := jointActionAlgebra ((pointRepresentation X₂.coaction).comp ε₂) X₂.action
+  have eA : A = jointActionAlgebra (ρ.comp (MonoidHom.inl G H))
+      (X.action.comp (LieHom.inl ℂ g h)) :=
+    congrArg (fun a : Representation ℂ G X.V ↦
+      jointActionAlgebra a (X.action.comp (LieHom.inl ℂ g h))) he₁
+  have eB : B = jointActionAlgebra (ρ.comp (MonoidHom.inr G H))
+      (X.action.comp (LieHom.inr ℂ g h)) :=
+    congrArg (fun a : Representation ℂ H X.V ↦
+      jointActionAlgebra a (X.action.comp (LieHom.inr ℂ g h))) he₂
   let : SMulCommClass A B X.V := by
-    change SMulCommClass
-      (jointActionAlgebra ((pointRepresentation X₁.coaction).comp ε₁)
-        (X.action.comp (LieHom.inl ℂ g h)))
-      (jointActionAlgebra ((pointRepresentation X₂.coaction).comp ε₂)
-        (X.action.comp (LieHom.inr ℂ g h))) X.V
-    rw [he₁, he₂]
+    rw [eA,eB]
     exact product_jointActionAlgebras_smulCommClass X ε ha₁ ha₂
   let κ₁ : G →* A := jointActionCompactHom ((pointRepresentation X₁.coaction).comp ε₁) X₁.action
   let κ₂ : H →* B := jointActionCompactHom ((pointRepresentation X₂.coaction).comp ε₂) X₂.action
@@ -154,14 +164,22 @@ theorem product_harishChandra_tensor_decomposition
     congrArg (fun π : Representation ℂ H X.V => π l m) he₂
   let Y₁ := jointActionSubmoduleGKModule X₁ ε₁ hε₁ N
   have hHC₁ : Y₁.IsHarishChandra :=
-    jointActionSubmodule_isHarishChandra (A₀ := A₀) (A₁ := A₁) X₁ ε₁ hε₁ N X.coaction hadm ε hε hc
+    @jointActionSubmodule_isHarishChandra A₀ A₁ G H g _ _ _ _ _ _ _ _ Q₁ _ X₁ ε₁ hε₁ N hN
+      _ _ _ _ _ _ (Fin σ.dim → ℂ) _ _ _ X.coaction hadm ε hε hc
       hk₁ ((pointRepresentation σ.action).comp ε₂) (by simpa only [he₂] using hNσ)
-  have hI₁ : Y₁.IsIrreducible := jointActionSubmodule_irreducible X₁ ε₁ hε₁ N
+  have hI₁ : Y₁.IsIrreducible := @jointActionSubmodule_irreducible _ g G _ _ _ _ _ Q₁ _ X₁ ε₁ hε₁ N hN
   have hd₁ := submodule_compact_action X₁ ε₁ hε₁ N
   let d₁ : RationalRepresentation A₁ N := Y₁.coaction
-  obtain ⟨v, hv, hHC₂, hI₂⟩ := exists_irreducible_harishChandra_multiplicityFactor
-    (A := A) (V := N) (A₀ := A₀) (A₁ := A₁) (A₂ := A₂) X₂ ε₂ hε₂ d₁ ε₁ κ₁ hd₁ X.coaction hadm ε hε hc hk₁ hk₂
-  let Y₂ := multiplicityGKModule (A := A) (V := N) X₂ ε₂ hε₂ v hv
+  letI : Module A X₂.V := (inferInstance : Module A X.V)
+  letI : IsScalarTower ℂ A X₂.V := (inferInstance : IsScalarTower ℂ A X.V)
+  letI hcomm₂ : SMulCommClass A
+      (jointActionAlgebra ((pointRepresentation X₂.coaction).comp ε₂) X₂.action) X₂.V :=
+    (inferInstance : SMulCommClass A B X.V)
+  obtain ⟨v, hv, hHC₂, hI₂⟩ :=
+    @exists_irreducible_harishChandra_multiplicityFactor A₀ A₁ A₂ G H A N h
+      _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hN Q₂ _ X₂ _ _ ε₂ hε₂ hcomm₂ hH
+      _ _ _ _ _ _ d₁ ε₁ κ₁ hd₁ X.coaction hadm ε hε hc hk₁ hk₂
+  let Y₂ := multiplicityGK (A := A) (V := N) X₂ ε₂ hε₂ v hv
   let d₂ : RationalRepresentation A₂ (N →ₗ[A] X.V) := Y₂.coaction
   have hK (k : G) (l : H) (n : N) (f : N →ₗ[A] X.V) :
       E (atPoint (ε₁ k).ofConv d₁ n ⊗ₜ[ℂ] atPoint (ε₂ l).ofConv d₂ f) =
@@ -171,11 +189,11 @@ theorem product_harishChandra_tensor_decomposition
     change E (algebraActionRepresentation κ₁ N k n ⊗ₜ[ℂ]
       algebraActionRepresentation κ₂ (N →ₗ[A] X.V) l f) = ρ (k, l) (E (n ⊗ₜ[ℂ] f)) at ht
     exact (congrArg₂ (fun n f => E (n ⊗ₜ[ℂ] f)) (hd₁ k n)
-      (multiplicityGKModule_atPoint (A := A) (V := N) X₂ ε₂ hε₂ v hv l f)).trans ht
+      (multiplicityGK_atPoint (A := A) (V := N) X₂ ε₂ hε₂ v hv l f)).trans ht
   let α₁ : g →ₗ⁅ℂ⁆ Module.End ℂ N :=
     jointActionModuleLieHom ((pointRepresentation X₁.coaction).comp ε₁) X₁.action N
   let α₂ : h →ₗ⁅ℂ⁆ Module.End ℂ (N →ₗ[A] X.V) :=
-    jointActionModuleLieHom ((pointRepresentation X₂.coaction).comp ε₂) X₂.action (N →ₗ[A] X.V)
+    Y₂.action
   have hL (Z : g) (Y : h) (n : N) (f : N →ₗ[A] X.V) :
       E (α₁ Z n ⊗ₜ[ℂ] f + n ⊗ₜ[ℂ] α₂ Y f) =
         X.action (Z, Y) (E (n ⊗ₜ[ℂ] f)) := by

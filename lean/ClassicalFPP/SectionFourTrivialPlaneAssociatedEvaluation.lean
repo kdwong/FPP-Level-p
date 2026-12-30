@@ -22,10 +22,10 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 private def HasNormalizedPlaneEvaluation
     {A B g l S : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {L : PairCoordinates B l}
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations L)
     (j : S → g) (d : S → Module.End ℂ Z.V) : Prop :=
   let V := (N.parameterFunctor χ hP).obj Z
   let ev := N.parameterEvaluation hP χ Z
@@ -103,7 +103,7 @@ local notation "jₚ" => associatedPlaneWall_fineLeviInclusion e ε f c p₀ s�
 local notation "hL" => lemma47SplitWallLevi_preservesBracket y
 
 variable (aNorm : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates) (Z : GKModule (lemma47SplitLeviPair a))
+    (H : Representations (originalSymplecticCartanPair m).pairCoordinates) (Z : Representations (lemma47SplitLeviPair a))
 
 local notation "Z₀" => lemma47SplitInducingCoefficient f c hc hi aNorm k hk H
 local notation "Std" => ((N).parameterFunctor χ hL).obj Z

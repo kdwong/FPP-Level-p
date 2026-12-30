@@ -1,3 +1,4 @@
+import SharedGK.Modules.Structure
 import ClassicalFPP.SectionFourCompactLeviTangentFixed
 import ClassicalFPP.SectionFourZuckermanCentralAction
 
@@ -35,14 +36,7 @@ theorem originalGradedLevi_adjoint_differential
     (D : AlgebraicGroupLieAlgebra ℂ B) (x : L) :
     LinearMap.tensorComponent (tangentFunctional B D) ((P).adjoint.coact x) =
       ⁅(P).inclusion D, x⁆ := by
-  apply Subtype.val_injective
-  letI := (P).adjoint
-  letI := (originalCompactLeviAmbientPair n c).adjoint
-  let j : TauCeti.Comodule.Hom ℂ B L g :=
-    ⟨(L).incl.toLinearMap, originalGradedLeviPair_adjoint n c⟩
-  have he := differential_natural D j x
-  have hx := LinearMap.congr_fun ((originalCompactLeviAdjointModule n c).differential D) (x : g)
-  exact he.symm.trans hx.symm
+  exact (inferInstance : (P).Presentation).adjoint_differential D x
 
 /-- Every element of the full enveloping centre of the actual original
 graded Levi is fixed by its actual compact adjoint coaction. -/

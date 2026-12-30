@@ -50,6 +50,14 @@ local notation "r" => m + 1
 local notation "G" => centralOriginalCartanGeometry s hs hp η hη hlen hform
 local notation "T" => ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs η
 local notation "O" => ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs
+
+private local instance (priority := high)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) : J.leviPair.Presentation :=
+  J.leviPresentation
+
+private local instance (priority := high)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) : J.cartanPair.Presentation :=
+  J.cartanPresentation
 local notation "L" => centralOrdinaryLineIndices (n := r) s
 local notation "P₀" => originalSymplecticCartanPair r
 local notation "I₀" => centralOriginalInductionGeometry s hs hp η hη hlen hform
@@ -92,11 +100,51 @@ theorem centralOrdinaryFrameLie_bijective
     refine ⟨⟨v, hv⟩, Subtype.ext (Φ.injective ?_)⟩
     exact (hj ⟨v, hv⟩).trans (E.apply_symm_apply _)
 
+/-- The differential of the real compact frame restricts on every
+linear plane to a traceless projection of a real matrix. -/
+theorem centralOrdinaryFrame_realPlane
+    (x : centralSplitFunctions s hs)
+    (jₓ : lemma47OriginalSplitLeviLie r x.val →ₗ⁅ℂ⁆ (G).levi)
+    (hjₓ : ∀ X, (jₓ X).val = atPoint (centralOrdinaryFramePoint hs).ofConv (P₀).adjoint X.val)
+    (X : lemma47OriginalSplitLeviLie r x.val)
+    (Y : LieAlgebra.Symplectic.sp (Fin r) ℝ) (hXY : X.val = (1 : ℂ) ⊗ₜ[ℝ] Y)
+    (q : OrdinaryInduction.LinearLeviPlaneIndices (Fib)) :
+    ∃ T₀ : Matrix (Fin 2) (Fin 2) ℝ,
+      OrdinaryInduction.LinearLeviCoordinates.plane (Fib) (Pℓ) (coords) q (jₓ X) =
+        RealPlane.planeTracelessProjection (T₀.map (algebraMap ℝ ℂ)) := by
+  let E := centralRealOrdinaryLeviFiberLieEquiv s hs
+  let U := jₓ X
+  let M := Y.val
+  have hM : (centralRealSplitCoordinates s hs U.val).val = M.map (algebraMap ℝ ℂ) := by
+    dsimp only [U]
+    rw [hjₓ, centralOrdinaryFramePoint_adjoint hs X.val, hXY, symplecticComplexification_tmul, one_smul]
+    rfl
+  let A := E.symm U
+  have hA := centralRealOrdinaryLeviFiberLieEquiv_coordinates s hs A
+  rw [show E A = U from E.apply_symm_apply U] at hA
+  have hF : centralOrdinaryCompactFiberAssembly s hs A =
+      (M.map (algebraMap ℝ ℂ)).toBlocks₁₁ := by
+    have h := congrArg (fun Z : LieAlgebra.Symplectic.sp (Fin r) ℂ ↦ Z.val.toBlocks₁₁) hA
+    rw [show (centralRealSplitCoordinates s hs U.val).val = _ from hM] at h
+    exact h.symm
+  let e := (coords).planeIndex q
+  let f (i : Fin 2) : Fin r ⊕ Fin r := Sum.inl (e i).val
+  let Mq := M.submatrix f f
+  have hq : (A q.val).submatrix e e = Mq.map (algebraMap ℝ ℂ) := by
+    ext i j
+    have he := congrFun (congrFun (centralOrdinaryCompactFiberAssembly_submatrix s hs A q.val)
+      (e i)) (e j)
+    rw [hF] at he
+    exact he.symm
+  refine ⟨Mq, ?_⟩
+  change RealPlane.planeTracelessProjection ((A q.val).submatrix e e) = _
+  rw [hq]
+
 /-- The given product of line characters and discrete planes of
 least weight two, in the coordinates of any associated flag. -/
 theorem centralOrdinaryFrame_discrete
     (J : OrdinaryInduction.SRV.InductionGeometry (G) O T)
-    (hJ : (I₀).SameCompactRestrictions J) (Z : GKModule.{0} J.leviPair)
+    (hJ : (I₀).SameCompactRestrictions J) (Z : Representations.{0} J.leviPair)
     (S : Finset L)
     (R : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ ↦ 2)
       (OrdinaryInduction.LinearLeviCoordinates.plane (Fib) (Pℓ) (coords))
@@ -138,6 +186,7 @@ theorem centralOrdinaryFrame_discrete
   exact LinearDiscreteSeriesPresentation.ofTensor _ _ J.leviPair _ _ C (fun _ ↦ 2)
     (fun _ ↦ le_rfl) _ (centralOrdinarySubsetSign_square s hs S) Z hR x.val hd e jₓ
     (centralOrdinaryFrameLie_bijective hs hp η hη hlen hform J x hx jₓ hjₓ)
+    (by rw [hplane]; exact centralOrdinaryFrame_realPlane hs hp η hη hlen hform x jₓ hjₓ)
     hinc hadj hBX eD heD (Iso.refl _)
 
 end Planes

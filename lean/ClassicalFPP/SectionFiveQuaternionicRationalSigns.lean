@@ -27,7 +27,7 @@ The positive vector is the image of the given lowest vector. -/
 theorem selectedQuotient_rationalSigns
     {A g K V : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℂ g]
     [Group K] [AddCommGroup V] [Module ℂ V]
-    {P : PairCoordinates (ℂ ⊗[ℝ] A) g} (γ : PairConjugation P) (J : GKModule.{0} P)
+    {P : GKCoordinates (ℂ ⊗[ℝ] A) g} [P.Presentation] (γ : PairConjugation P) (J : Representations.{0} P)
     (ε : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
     (hsep : SeparatingPointFamily fun k ↦ (ε k).ofConv)
     (hfixed : ∀ k, γ.coordinate.point (ε k) = ε k)

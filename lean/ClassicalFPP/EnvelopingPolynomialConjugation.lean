@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.Functoriality
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Algebra.Polynomial.AlgebraMap

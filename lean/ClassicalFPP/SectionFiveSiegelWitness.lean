@@ -1,9 +1,13 @@
+import AlgebraicFPP.Symplectic.QuaternionicLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFiveUnitaryChain
 import ClassicalFPP.SectionFiveQuaternionicLemma51
 
 /-! Comparison with the selected unitary representation of Lemma 5.1. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups ClassicalFPP.SectionFour ClassicalFPP.SectionSix
 open scoped TensorProduct
 set_option autoImplicit false
@@ -29,13 +33,13 @@ private local instance : IsKilling ℂ (ℂ ⊗[ℝ] quaternionicSymplecticRealL
   isKilling_complexification
 
 variable (α : Weight p) (β : Weight q) (hα : Antitone α) (hβ : Antitone β)
-  (i₀ : Fin p ⊕ Fin q) {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalQuaternionicSymplecticCartanPair p q) V)
+  (i₀ : Fin p ⊕ Fin q)
+  (X : HC.{0} (quaternionicSymplecticPresentation p q).pair)
   (μ : CompactType (quaternionicCompactProductCoordinateAlgebra p q))
-  (hX : X.IsIrreducible) (hlow : (originalQuaternionicCompactWeightData p q).IsLowest X.compactAction μ)
+  (hX : (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).IsIrreducible) (hlow : (originalQuaternionicCompactWeightData p q).IsLowest (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).coaction μ)
   (hμ : (originalQuaternionicCompactWeightData p q).IsHighestWeight μ
     (originalQuaternionicRowWeight p q α β))
-  (h23 : Theorem23Statement (originalQuaternionicSymplecticCartanPair p q))
+  (h23 : ABPTV.Theorem23Statement (originalQuaternionicSymplecticCartanPair p q))
 
 local notation "I" => quaternionicSiegelBottomLayerInput α β hα hβ i₀ X μ hX hlow hμ
 local notation "Z" => (I).selectedLevi h23
@@ -63,8 +67,8 @@ def SiegelComparison {S : Set ℝ} (T : UnitaryChain S) : Prop :=
 
 /-- A negative vector above content one would transfer to the first level
 by Lemma 5.1. The comparison is made before the vector is chosen. -/
-theorem excludes_large_of_comparison (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (hdef : ¬ IndefiniteOn H.toForm (X.firstNoncompactLevel D))
+theorem excludes_large_of_comparison (H : ABPTV.InvariantHermitianForm (quaternionicSymplecticPresentation p q) X) (hH : H.Nondegenerate)
+    (hdef : ¬ IndefiniteOn H.toForm (ABPTV.firstLevel (quaternionicSymplecticPresentation p q) D X))
     {S : Set ℝ} {T : UnitaryChain S}
     (cmp : SiegelComparison α β hα hβ i₀ X μ hX hlow hμ h23 T) :
     T.ExcludesLarge := by

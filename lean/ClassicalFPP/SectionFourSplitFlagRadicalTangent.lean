@@ -114,8 +114,10 @@ theorem SplitFlagSmoothScheme.radical_tangent_factor_iff
     exact ⟨q, by rw [Grp.comp_hom_hom, ← Category.assoc, hq, hy]⟩
 
 
-attribute [local instance] kernelOver kernelGrpObj kernelTopology kernelSmooth kernelCharts
-  kernelLieGroup kernelT2 kernelMinSmoothness kernelFiniteDimensional
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth originalCompactComponentsCharted
+  originalCompactComponentsLieGroup originalCompactComponentsT2
+  finiteDimensionalGroupLieAlgebra
 
 local notation "Chart" Q:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
 local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (pt ⟶ Grp.X Q)

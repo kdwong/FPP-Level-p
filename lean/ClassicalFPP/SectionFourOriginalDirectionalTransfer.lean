@@ -1,9 +1,13 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourOriginalPieri
 import ClassicalFPP.SectionFourSelectedTwistTransfer
 import ClassicalFPP.SectionFourOriginalCommonTwist
 import ClassicalFPP.SectionFourOriginalTwistHighestWeight
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -22,8 +26,8 @@ def unfoldedDirectionalWeight {n : ℕ} (μ : Fin n → ℤ)
   | .minus => loweredPair μ i j
 
 variable {n : ℕ}
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) :=
   isKilling_complexification
 local notation "P" => originalSymplecticCartanPair (n + 1)
 local notation "D" => originalNativeCompactWeightData (n + 1)
@@ -78,11 +82,11 @@ type is supplied by 2.3 itself. The common determinant character on all
 positive-content factors is constructed and its unitarity is proved. -/
 theorem original_directional_first_level_indefinite
     (C : BottomLayerCartan (D) (Q))
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (P) V}
-    (I : BottomLayerInput C X) (h23 : Theorem23Statement (P))
+    {X : HC.{0} (splitSymplecticPresentation (n + 1)).pair}
+    (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement (P))
     (hPRV : OriginalRationalTensorOccurrenceStatement n)
     (hI : I.weight = ω (fun k ↦ (μ k : ℂ)))
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate)
     (b : (pairCharacterTwist χ (I.selectedLevi h23).inducing).InvariantHermitianForm
       ((Q).leviPairConjugation C.realAdjoint))
     (hb : b.toForm.Nondegenerate)
@@ -100,7 +104,7 @@ theorem original_directional_first_level_indefinite
     (v : (characterTwistLeviType (χ).value σ).isotypic
       (pairCharacterTwist χ (I.selectedLevi h23).inducing).coaction)
     (hopposite : (b.toForm u u).re * (b.toForm v v).re < 0) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel (D)) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel (splitSymplecticPresentation (n + 1)) (D) X) := by
   let Δ := originalDirectionalShift μ ε i j
   have hΔ : I.weight + Δ = ω (fun k ↦ (unfoldedDirectionalWeight μ ε i j k : ℂ)) := by
     rw [hI]
@@ -123,7 +127,9 @@ theorem original_directional_first_level_indefinite
   let b₀ := pairCharacterUntwistForm χ ((Q).leviPairConjugation C.realAdjoint) hχ
     (I.selectedLevi h23).inducing b
   have hocc := (characterTwistLeviType_occurs_iff (χ).value σ
-    (I.selectedLevi h23).inducing.coaction).mp hσ
+    (I.selectedLevi h23).inducing.coaction).mp (by
+      rw [← pairCharacterTwist_coaction χ (I.selectedLevi h23).inducing]
+      exact hσ)
   obtain ⟨_, _, comparison⟩ := I.selectedLevi_signatures h23 H b₀ hH hb
   obtain ⟨τ, hτ, _⟩ := (comparison σ Δ hocc hσweight hdom).1
   have hneighbor := original_directional_neighbor hPRV I.lowestType τ μ hμ ε i j hij hp hn

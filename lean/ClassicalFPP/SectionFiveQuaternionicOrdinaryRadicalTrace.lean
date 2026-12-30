@@ -19,11 +19,25 @@ namespace ClassicalFPP
 
 universe u
 
+private theorem ordinary_halfDensity_of_trace
+    {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A]
+    [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
+    [LieRing l] [LieAlgebra ℂ l]
+    {P : GKCoordinates A g} [P.Presentation] {M : GKCoordinates B l} [M.Presentation]
+    (N : OrdinaryInduction.NormalizedData P M) (R : RelativeNormalizedInductionData P M)
+    (e : N.parabolicData = R) (h : LieSubalgebra ℂ g) (χ : h → ℂ)
+    (ht : ∀ (H : h) (X : R.parabolic), X.val = H.val →
+      LinearMap.trace ℂ R.radical.V (R.radical.action X) = χ H)
+    (H : h) (X : N.parabolicData.parabolic) (hX : X.val = H.val) :
+    N.halfDensity.differential X = (1 / 2 : ℂ) * χ H := by
+  subst R
+  exact (N.halfTrace X).trans (congrArg ((1 / 2 : ℂ) * ·) (ht H X hX))
+
 private theorem radical_trace_of_positive_range
     {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
     [FiniteDimensional ℂ g] [IsKilling ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {M : PairCoordinates B l}
+    {P : GKCoordinates A g} [P.Presentation] {M : GKCoordinates B l} [M.Presentation]
     (R : RelativeNormalizedInductionData P M)
     (h : LieSubalgebra ℂ g) [h.IsCartanSubalgebra] (Y : h)
     (hrange : LinearMap.range R.radicalEmbedding = (positiveRootSubalgebra h Y).toSubmodule)
@@ -127,16 +141,9 @@ theorem quaternionicOrdinaryHalfDensity_cartan (H : h) :
     (N).halfDensity.differential (quaternionicOrdinaryCartanLift s m H) =
       (1 / 2 : ℂ) * ∑ α ∈ Finset.univ.filter
         (fun α : (h).root ↦ 0 < (α.val Y).re), α.val H := by
-  have he := congrArg
-    (fun T : RelativeNormalizedInductionData (P).pairCoordinates
-        (quaternionicResidualOrdinaryLeviPair s m d) ↦
-      ∀ H : h, ∀ X : T.parabolic, X.val = H.val →
-        LinearMap.trace ℂ T.radical.V (T.radical.action X) =
-          ∑ α ∈ Finset.univ.filter (fun α : (h).root ↦ 0 < (α.val Y).re), α.val H)
-    (normalized_relative s m)
-  have ht := he.mpr (quaternionicOrdinaryRadical_trace_cartan s m)
-  exact ((N).halfTrace (quaternionicOrdinaryCartanLift s m H)).trans
-    (congrArg ((1 / 2 : ℂ) * ·) (ht H (quaternionicOrdinaryCartanLift s m H) rfl))
+  exact ordinary_halfDensity_of_trace N R (normalized_relative s m) h
+    (fun X ↦ ∑ α ∈ Finset.univ.filter (fun α : (h).root ↦ 0 < (α.val Y).re), α.val X)
+    (quaternionicOrdinaryRadical_trace_cartan s m) H (quaternionicOrdinaryCartanLift s m H) rfl
 
 end SectionFive
 end ClassicalFPP

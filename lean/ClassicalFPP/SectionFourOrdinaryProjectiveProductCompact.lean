@@ -77,8 +77,8 @@ theorem centralOrdinaryProjectiveCompactFinite (v : planeProductFunctions Iplane
       (centralOrdinaryRealPlaneCompactBlocks_surjective hs hpos η hη hlen hform) v)
 
 variable {g : Type*} [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates (ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs) g}
-  {Z : GKModule P}
+  {P : GKCoordinates (ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs) g} [P.Presentation]
+  {Z : Representations P}
   {plane : LinearLeviPlaneIndices (fun q : Fin (n - s) ↦ {i : Fin n // centralSplitAxis s hs i = q}) →
     g →ₗ⁅ℂ⁆ planeLie}
 

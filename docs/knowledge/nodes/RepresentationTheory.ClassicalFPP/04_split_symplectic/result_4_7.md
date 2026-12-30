@@ -50,4 +50,4 @@ on a plane or on a line of parity $A-1$, respectively.
 
 The restriction calculation records lowest occurrence and the alternative for the contributing weights of a neighbouring type.
 
-[`lemma47_enlarged_data`](../../../../../lean/ClassicalFPP/SectionFourLemma47.lean#L246) · [`lemma47SplitStandardModule_zero_finrank`](../../../../../lean/ClassicalFPP/SectionFourLemma47RankZero.lean#L69) · [`lemma47_zero_no_upper_neighbours`](../../../../../lean/ClassicalFPP/SectionFourLemma47Formalization.lean#L50) · [`lemma47_positive_rank`](../../../../../lean/ClassicalFPP/SectionFourLemma47Formalization.lean#L90)
+[`lemma47_enlarged_data`](../../../../../lean/ClassicalFPP/SectionFourLemma47.lean#L246) · [`lemma47SplitStandardModule_zero_finrank`](../../../../../lean/ClassicalFPP/SectionFourLemma47RankZero.lean#L69) · [`lemma47_zero_no_upper_neighbours`](../../../../../lean/ClassicalFPP/SectionFourLemma47Formalization.lean#L53) · [`lemma47_positive_rank`](../../../../../lean/ClassicalFPP/SectionFourLemma47Formalization.lean#L93)

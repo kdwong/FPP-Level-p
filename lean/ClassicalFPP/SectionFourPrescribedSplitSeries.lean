@@ -57,7 +57,7 @@ local notation "Refines" e:max d:max S:max => (∀ a c : Ax,
 theorem AssociatedFineCoefficient.identifies (e : Fin m ⊕ Sigma I ≃ Fin n) (d : J → ℝ)
     {y : Fin n → ℝ}
     {hpart : ∀ a c, w y a = w y c ↔ w (orig e d) a = w (orig e d) c}
-    {Z : GKModule.{0} (L (orig e d))} (U : AssociatedFineCoefficient e d y hpart Z) :
+    {Z : Representations.{0} (L (orig e d))} (U : AssociatedFineCoefficient e d y hpart Z) :
     (fullLeviFibre (orig e d) Z).Identifies (fullLeviFibre y U.inducing) U.equiv.symm := by
   refine ⟨fun a c ↦ (hpart a c).symm, ?_, ?_⟩
   · intro q
@@ -89,7 +89,7 @@ variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin n)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
     (t : Lemma47SplitBlock R j b → ℂ) (ht : ∀ i, conj (t i) = t i)
 
 local notation "x" => (orig e d)

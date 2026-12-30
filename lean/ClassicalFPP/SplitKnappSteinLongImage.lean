@@ -60,7 +60,9 @@ namespace SplitFlagSeries
 /-- Factor through the zero Levi, keeping the positive outer
 determinant twist. This applies separately to each summand of any
 finite splitting of the inner representation. -/
-theorem NormalizedValues.long_image (R : D.NormalizedValues)
+theorem NormalizedValues.long_image
+    (hSplitImage : PositiveSplitIntertwinerStatement)
+    (R : D.NormalizedValues)
     {v : V} {a t : I}
     (hD : DiscreteSplitFibre (grade a) (D.coeff a).pair (D.coeff a).compact
       (D.coeff a).projection (D.coeff a).module)
@@ -73,7 +75,7 @@ theorem NormalizedValues.long_image (R : D.NormalizedValues)
     let χ := zeroPrincipalStageParameter c ψ
     let G := N.parameterFunctor χ (P₀).preservesBracket
     ∀ (e : D.standard v a ≅ G.obj M.standard), EvaluatesInStages M (D.evaluation v a) N χ e →
-    ∀ {k : ℕ} {U : Fin k → GKModule.{0} (L c)}
+    ∀ {k : ℕ} {U : Fin k → Representations.{0} (L c)}
       (B₀ : Bicone U), (∀ i, (U i).IsIrreducible) →
       ∀ (eT : M.standard ≅ B₀.pt) (i : Fin k),
         SectionThree.PositiveLanglandsImage (originalNativeCompactWeightData n)
@@ -83,7 +85,7 @@ theorem NormalizedValues.long_image (R : D.NormalizedValues)
   have hr := M.relative.at_zero hD hz
   have hf := R.opposite v a t ((positiveCoroots_iff v a t).mpr h) hopp
     c M hpos hz N χ hN e he
-  exact hf.positive hr hN hpos B₀ hi eT i
+  exact hf.positive (hSplitImage := hSplitImage) hr hN hpos B₀ hi eT i
 
 end SplitFlagSeries
 end ClassicalFPP.SectionFour

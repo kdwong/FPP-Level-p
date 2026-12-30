@@ -112,7 +112,7 @@ theorem planeDiscreteCompactSum_smoothLocallyFinite (k : ℕ) :
       inferInstance inferInstance inferInstance
       𝓘(ℝ, planeOriginalPlaneCompactModel)
       inferInstance inferInstance planeOriginalPlaneCompactChart
-      inferInstance inferInstance inferInstance inferInstance
+      inferInstance inferInstance
       (planeDiscreteCompactSum k) := by
   letI : ChartedSpace planeOriginalPlaneCompactModel planeOriginalPlaneCompact :=
     planeOriginalPlaneCompactChart
@@ -144,7 +144,7 @@ theorem planeDiscreteCompactAction_smoothLocallyFinite (k : ℕ) (hk : 0 < k) :
       inferInstance inferInstance inferInstance
       𝓘(ℝ, planeOriginalPlaneCompactModel)
       inferInstance inferInstance planeOriginalPlaneCompactChart
-      inferInstance inferInstance inferInstance inferInstance
+      inferInstance inferInstance
       (planeDiscreteCompactAction k hk) := by
   let e := planeDiscreteCarrierEquiv k hk
   let f : (planeDiscreteCompactAction k hk).IntertwiningMap
@@ -160,12 +160,8 @@ theorem planeDiscreteCompactAction_smoothLocallyFinite (k : ℕ) (hk : 0 < k) :
   exact @IsSmoothLocallyFinite.of_injective
     planeOriginalPlaneCompactModel planeOriginalPlaneCompactModel
     planeOriginalPlaneCompact planeDiscreteCarrier (planeDiscreteCompactCarrier k)
-    inferInstance inferInstance inferInstance
-    𝓘(ℝ, planeOriginalPlaneCompactModel)
-    inferInstance inferInstance planeOriginalPlaneCompactChart
-    inferInstance inferInstance inferInstance inferInstance
-    inferInstance inferInstance inferInstance inferInstance
-    (planeDiscreteCompactAction k hk) (planeDiscreteCompactSum k)
+    _ _ _ 𝓘(ℝ, planeOriginalPlaneCompactModel) _ _ planeOriginalPlaneCompactChart
+    _ _ _ _ _ _ _ _ (planeDiscreteCompactAction k hk) (planeDiscreteCompactSum k)
     (planeDiscreteCompactSum_smoothLocallyFinite k) f hf
 
 end ClassicalFPP.SectionFour.RealPlane

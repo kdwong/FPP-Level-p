@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.MixedCochainExtension
 import ClassicalFPP.MixedLieCochainAction
 import ClassicalFPP.MixedLieCochainDifferential
@@ -47,6 +48,13 @@ theorem productCochainBracket_apply
     productCochainBracket b₁ b₂ x y = (b₁ x.1 y.1, b₂ x.2 y.2) := by
   simp [productCochainBracket]
 
+private theorem productCochainBracket_skew
+    (b₁ : N →ₗ[ℂ] N →ₗ[ℂ] N) (b₂ : T →ₗ[ℂ] T →ₗ[ℂ] T)
+    (h₁ : ∀ x y, b₁ y x = -b₁ x y) (h₂ : ∀ x y, b₂ y x = -b₂ x y)
+    (x y : N × T) : productCochainBracket b₁ b₂ y x = -productCochainBracket b₁ b₂ x y := by
+  simp only [productCochainBracket_apply]
+  exact congrArg₂ Prod.mk (h₁ x.1 y.1) (h₂ x.2 y.2)
+
 private theorem productCochainCoefficientAction_inl
     (ρ₁ : N →ₗ[ℂ] Module.End ℂ V) (ρ₂ : T →ₗ[ℂ] Module.End ℂ D) (x : N) :
     productCochainCoefficientAction ρ₁ ρ₂ (x, 0) = (ρ₁ x).rTensor D := by
@@ -58,10 +66,9 @@ private theorem exteriorAction_zero_endomorphism (c : ℕ) :
   apply exteriorPower.linearMap_ext
   apply AlternatingMap.ext
   intro y
-  rw [exteriorAction_apply, LinearMap.zero_apply]
+  simp only [LinearMap.compAlternatingMap_apply, exteriorAction_apply, LinearMap.zero_apply]
   apply Finset.sum_eq_zero
   intro i _
-  rw [LinearMap.zero_apply]
   apply (exteriorPower.ιMulti ℂ c).map_coord_zero i
   exact Function.update_self i 0 y
 
@@ -81,7 +88,9 @@ private theorem mixedCochainRestriction_externalTensorCochain
   intro y
   change mixedCochainRestriction (LinearMap.inl ℂ N T) (LinearMap.inr ℂ N T) a c
     (externalTensorCochain a c f g) x (exteriorPower.ιMulti ℂ c y) = _
-  rw [mixedCochainRestriction_apply, externalTensorCochain_apply_append]
+  rw [mixedCochainRestriction_apply]
+  simp only [Function.comp_def, LinearMap.inl_apply, LinearMap.inr_apply]
+  rw [externalTensorCochain_apply_append]
   simp only [LinearMap.compAlternatingMap_apply, factorCochainCoefficient,
     LinearMap.compl₁₂_apply, LinearMap.id_apply, TensorProduct.mk_apply,
     exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
@@ -103,12 +112,12 @@ theorem externalTensorCochain_differential_left
   let j := LinearMap.inr ℂ N T
   let ρ := productCochainCoefficientAction ρ₁ ρ₂
   let b := productCochainBracket b₁ b₂
-  let Ψ := factorCochainCoefficient c g
+  let Ψ := factorCochainCoefficient (V := V) c g
   let ρ₀ : N →ₗ[ℂ] Module.End ℂ ((⋀[ℂ]^c T) →ₗ[ℂ] (V ⊗[ℂ] D)) :=
     (LinearMap.llcomp ℂ (⋀[ℂ]^c T) (V ⊗[ℂ] D) (V ⊗[ℂ] D)).comp
       ((LinearMap.rTensorHom D).comp ρ₁)
-  have hsk (x y : N × T) : b y x = -b x y := by
-    simp [b, productCochainBracket_apply, h₁, h₂]
+  have hsk (x y : N × T) : b y x = -b x y :=
+    productCochainBracket_skew b₁ b₂ h₁ h₂ x y
   have hAct (k : ℕ) (x : N) (u : Cochain (N × T) (V ⊗[ℂ] D) (k+c)) :
       mixedCochainRestriction i j k c (lieDerivative ρ b (i x) (k+c) u) =
         lieDerivative ρ₀ b₁ x k (mixedCochainRestriction i j k c u) := by
@@ -118,6 +127,8 @@ theorem externalTensorCochain_differential_left
     have hE : exteriorHomAction (ρ (i x)) 0 c = ρ₀ x := by
       rw [exteriorHomAction, exteriorAction_zero_endomorphism]
       simp [ρ₀, ρ, i, productCochainCoefficientAction_inl]
+      ext f y
+      simp only [LinearMap.sub_apply, LinearMap.zero_apply, sub_zero]
     exact hd.trans (by rw [lieDerivative, hE])
   have hf : externalTensorCochain a c f g ∈
       transverseCochainFiltration i.range (a+c) c := by
@@ -201,14 +212,21 @@ theorem externalTensorCochain_natural
       · intro j
         simp [LinearMap.prodMap_apply]
     exact funext fun k ↦ he (finCongr h.symm k)
-  rw [LinearMap.compAlternatingMap_apply, AlternatingMap.compLinearMap_apply, hargs]
+  rw [LinearMap.compAlternatingMap_apply, AlternatingMap.compLinearMap_apply]
+  have hargs' :
+      (fun i ↦ (l.prodMap r) (((Fin.append (fun i ↦ (x i, 0)) (fun j ↦ (0, y j))) ∘ finCongr h.symm) i)) =
+        Fin.append (fun i ↦ (l (x i), 0)) (fun j ↦ (0, r (y j))) ∘ finCongr h.symm := hargs
+  rw [hargs']
   by_cases hb : b = a
   · subst b
     have hd : d = c := by omega
     subst d
     have hfin : finCongr h.symm = Equiv.refl (Fin (a+c)) := Equiv.ext fun _ ↦ Fin.ext rfl
     rw [hfin]
-    simp only [Equiv.refl_apply, Function.comp_id, Equiv.refl_toFun]
+    change (TensorProduct.map u v) (externalTensorCochain a c f g
+      (Fin.append (fun i ↦ (l (x i), 0)) (fun j ↦ (0, r (y j))))) =
+      externalTensorCochain a c (u.compAlternatingMap (f.compLinearMap l))
+        (v.compAlternatingMap (g.compLinearMap r)) (Fin.append (fun i ↦ (x i, 0)) (fun j ↦ (0, y j)))
     rw [externalTensorCochain_apply_append, externalTensorCochain_apply_append,
       TensorProduct.map_tmul]
     rfl
@@ -238,6 +256,8 @@ theorem swapProductCochain_apply_blocks {m n b d : ℕ} (h : m = n) (hbd : n = b
   change s (Fin.append (fun i ↦ (x i, 0)) (fun j ↦ (0, y j))
     (finCongr hbd (finCongr h k))) = _
   rw [hk]
+  change s (Fin.append (fun i ↦ (x i, 0)) (fun j ↦ (0, y j)) (finCongr (h.trans hbd) k)) =
+    Fin.append (fun i ↦ (0, x i)) (fun j ↦ (y j, 0)) (finCongr (h.trans hbd) k)
   refine Fin.addCases (fun i ↦ ?_) (fun j ↦ ?_) (finCongr (h.trans hbd) k)
   · simp [s]
   · simp [s]
@@ -300,8 +320,8 @@ theorem differential_swapProductCochain {m n : ℕ} (h : m = n)
         LinearMap.rTensor_tmul, LinearMap.lTensor_tmul, TensorProduct.comm_tmul, add_comm]
   exact differential_natural (productCochainCoefficientAction ρ₂ ρ₁) (productCochainBracket b₂ b₁)
     (productCochainCoefficientAction ρ₁ ρ₂) (productCochainBracket b₁ b₂)
-    (fun x y ↦ by simp [productCochainBracket_apply, h₁, h₂])
-    (fun x y ↦ by simp [productCochainBracket_apply, h₁, h₂])
+    (productCochainBracket_skew b₂ b₁ h₂ h₁)
+    (productCochainBracket_skew b₁ b₂ h₁ h₂)
     r C hb ha f
 
 theorem externalTensorCochain_differential_left_apply
@@ -318,8 +338,9 @@ theorem externalTensorCochain_differential_left_apply
   have h := externalTensorCochain_differential_left ρ₁ ρ₂ b₁ b₂ h₁ h₂ a c f g
   have he := congrArg (fun F : Cochain N ((⋀[ℂ]^c T) →ₗ[ℂ] V ⊗[ℂ] D) (a+1) ↦
     F x (exteriorPower.ιMulti ℂ c y)) h
-  rw [mixedCochainRestriction_apply, mixedCochainRestriction_apply,
-    externalTensorCochain_apply_append] at he
+  rw [mixedCochainRestriction_apply, mixedCochainRestriction_apply] at he
+  simp only [Function.comp_def, LinearMap.inl_apply, LinearMap.inr_apply] at he
+  rw [externalTensorCochain_apply_append] at he
   exact he
 
 private theorem koszul_square (n : ℕ) :
@@ -388,7 +409,7 @@ private theorem externalTensorCochain_differential_zero_right_short
     rfl
   have hz := differential_mem_transverseCochainFiltration L
     (productCochainCoefficientAction ρ₁ ρ₂) (productCochainBracket b₁ b₂)
-    (fun u v ↦ by simp [productCochainBracket_apply, h₁, h₂]) hL hf
+    (productCochainBracket_skew b₁ b₂ h₁ h₂) hL hf
   apply hz
   rw [outsideCount_comp_equiv]
   exact (outsideCount_append_le_right L (fun k ↦ (x k, 0)) (fun j ↦ (0, y j))

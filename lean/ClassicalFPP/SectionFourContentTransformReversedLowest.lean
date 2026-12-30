@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourContentTransformFactors
 import ClassicalFPP.SectionFourContentTransformReversalNorm
 import ClassicalFPP.SectionFourOriginalHighestDominance
@@ -6,6 +8,7 @@ import ClassicalFPP.SectionFourActualUnitaryReversal
 import ClassicalFPP.SectionFourOriginalNativeMatrixCoordinates
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups WithConv TauCeti.Comodule CategoryTheory
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
@@ -15,7 +18,7 @@ set_option quotPrecheck false
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 
@@ -29,9 +32,8 @@ variable (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (F : ℝ → ℝ)
   (hs : F ∘ signedContent μ ≠ 0)
   (C : BottomLayerCartan (originalNativeCompactWeightData n)
     (contentTransformParabolic n μ hμ F hmono hodd hs))
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
-  (I : BottomLayerInput C X) (h23 : Theorem23Statement (originalSymplecticCartanPair n))
+  (X : HC.{0} (splitSymplecticPresentation n).pair)
+  (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair n))
 
 local notation "s" => F ∘ signedContent μ
 local notation "Q" => contentTransformParabolic n μ hμ F hmono hodd hs
@@ -72,7 +74,7 @@ theorem contentTransformSelectedLevi_twisted_lowest_has_ambient_lowest
     (ν : Fin n → ℤ) (τ : LeviCompactType Bfull) (hlow : C.IsLeviLowest (T) τ (ζ ν)) :
     ∃ δ : CompactType (compactSymplecticCoordinateAlgebra n),
       (D).IsHighestWeight δ (originalNativeCompactWeight n (fun i ↦ (ν i : ℂ))) ∧
-      (D).IsLowest X.compactAction δ := by
+      (D).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ := by
   let wν : C.Weight := originalNativeCompactWeight n (fun i ↦ (ν i : ℂ))
   let η : C.Weight := wν - C.noncompactShift
   let σ := characterTwistLeviType (χ).value⁻¹ τ
@@ -99,7 +101,7 @@ theorem contentTransformSelectedLevi_reversed_lowest_of_occurrence
     C.IsLeviHighestWeight τ (ζ ν) → C.IsLeviLowest (T) τ (ζ ν) ∧
       (∃ δ : CompactType (compactSymplecticCoordinateAlgebra n),
         (D).IsHighestWeight δ (originalNativeCompactWeight n (fun i ↦ (ν i : ℂ))) ∧
-        (D).IsLowest X.compactAction δ) ∧ absoluteSites ν = absoluteSites μ ∧ Antitone ν := by
+        (D).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ) ∧ absoluteSites ν = absoluteSites μ ∧ Antitone ν := by
   intro ν hh
   have hnorm := contentTransformTwistedWeight_reversed_norm_eq n μ hμ F hmono hodd hs C a ha
     d k hd hk hlocal
@@ -149,7 +151,7 @@ theorem contentTransformSelectedLevi_actual_reversed_base
       C.IsLeviLowest (T) (originalContentLocalProductLeviType s a ha θ) (ζ ν) ∧
       (∃ δ : CompactType (compactSymplecticCoordinateAlgebra n),
         (D).IsHighestWeight δ (originalNativeCompactWeight n (fun i ↦ (ν i : ℂ))) ∧
-        (D).IsLowest X.compactAction δ) ∧ absoluteSites ν = absoluteSites μ ∧ Antitone ν := by
+        (D).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ) ∧ absoluteSites ν = absoluteSites μ ∧ Antitone ν := by
   intro ν
   obtain ⟨σ, hσ, w, hw⟩ := contentTransformSelectedLevi_prescribed_spectator
     n μ hμ F hmono hodd hs C X I h23 a ha hI S

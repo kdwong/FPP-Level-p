@@ -118,10 +118,5 @@ theorem originalProductFirstCartanProjection_natural
     (originalProductFirstPositive_inclusion s e habs μ hμ hs hadapt)
     (originalProductFirstPositive_projection s e habs μ hμ hs hadapt) π hπ
 
-#check originalLeviProductFirstProjection_cartan
-#check originalProductFirstPositiveRootSubalgebra
-#check originalProductFirstPositive_inclusion
-#check originalProductFirstPositive_projection
-#check originalProductFirstCartanProjection_natural
 
 end ClassicalFPP.SectionFour

@@ -24,8 +24,9 @@ namespace ClassicalFPP.SectionFour
 
 open scoped SymplecticHaar
 
-attribute [local instance] kernelOver kernelGrpObj kernelTopology kernelSmooth kernelCharts
-  kernelLieGroup kernelT2 kernelMinSmoothness
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth originalCompactComponentsCharted
+  originalCompactComponentsLieGroup originalCompactComponentsT2
 attribute [local instance 100] LieRing.ofAssociativeRing
 set_option allowUnsafeReducibility true in
 attribute [local reducible] originalNativeCompactWeightData
@@ -45,6 +46,14 @@ local notation "G" => centralOriginalCartanGeometry s hs hpos «η» hη hlen hf
 local notation "O₀" => centralOriginalOrdinaryCompactCoordinateAlgebra s hs
 local notation "O" => ℂ ⊗[ℝ] O₀
 local notation "T" => ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs «η»
+
+private local instance (priority := high)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) : J.leviPair.Presentation :=
+  J.leviPresentation
+
+private local instance (priority := high)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) : J.cartanPair.Presentation :=
+  J.cartanPresentation
 local notation "P₀" => originalSymplecticCartanPair n
 local notation "κ" => CompactRealPoints.pointHom (compactSymplecticCoordinateAlgebra n)
 local notation "k₀" => realGroupHom (originalSymplecticCompactInclusion n)
@@ -54,9 +63,9 @@ local notation "i₀" => centralOrdinaryCompactRealInclusion hs
 and the positive reference form, expressed using a common evaluation. -/
 def OrdinaryOppositeHaarForms
     {Λ A l : Type} [Neg Λ] [CommRing A] [HopfAlgebra ℂ A]
-    [LieRing l] [LieAlgebra ℂ l] {L : PairCoordinates A l}
+    [LieRing l] [LieAlgebra ℂ l] {L : GKCoordinates A l} [L.Presentation]
     (N : OrdinaryInduction.NormalizedData (P₀).pairCoordinates L)
-    (χ : Λ → PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
+    (χ : Λ → PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{0} L)
     (ν : Λ) [MeasurableSpace K] («μ» : Measure K) (B₀ : Z.V →ₗ⋆[ℂ] Z.V →ₗ[ℂ] ℂ) : Prop :=
     let X (t : Λ) := (N.parameterFunctor (χ t) (P₀).preservesBracket).obj Z
     let ev (t : Λ) := N.parameterEvaluation (P₀).preservesBracket (χ t) Z
@@ -108,21 +117,26 @@ private theorem compactSection_equiv_of_bijection
   obtain ⟨F, hF, h⟩ := h
   exact ⟨F.ofBijective hF, h⟩
 
-set_option maxHeartbeats 1200000 in
-set_option backward.isDefEq.respectTransparency true in
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
+set_option maxHeartbeats 449000 in
+set_option backward.isDefEq.respectTransparency.types false in
+set_option backward.isDefEq.respectTransparency false in
 /-- Normalized evaluation supplies the differential identity for any inducing module. -/
 private theorem haarForms_of_inducing_trace
     {A l : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing l] [LieAlgebra ℂ l]
-    {L : PairCoordinates A l}
+    {L : GKCoordinates A l} [L.Presentation]
     (N : OrdinaryInduction.NormalizedData (P₀).pairCoordinates L)
-    (χ : Λ → PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
+    (χ : Λ → PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{0} L)
     (ν : Λ) («μ» : Measure K) [IsFiniteMeasure «μ»] [Measure.IsOpenPosMeasure «μ»]
     [Measure.IsMulLeftInvariant «μ»] [Measure.IsMulRightInvariant «μ»]
     (B₀ : Z.V →ₗ⋆[ℂ] Z.V →ₗ[ℂ] ℂ) (hs₀ : B₀.IsSymm) (hp₀ : ∀ v ≠ 0, 0 < (B₀ v v).re)
     (p : P →* (pt ⟶ (SpG).X)) (hp : ContMDiff 𝓘(ℝ, EP) (Chart SpG) ∞ p)
     (hai : Function.Injective (LieGroups.homLieHom p hp))
     (hspan : (LieGroups.homLieHom p hp).toLinearMap.range ⊔ (u₀).toLinearMap.range = ⊤)
-    (i : C →* K) (σ : Representation ℂ C Z.V)
+    (i : C →* K) (εM : C →* WithConv (A →ₐ[ℂ] ℂ))
     (X : 𝔭₀ → N.parabolicData.parabolic)
     (hX : ∀ Y, (X Y).val = (1 : ℂ) ⊗ₜ[ℝ] M₀ (LieGroups.homLieHom p hp Y))
     (htrace : ∀ Y : 𝔭₀,
@@ -131,25 +145,24 @@ private theorem haarForms_of_inducing_trace
       ∀ v w, B₀ (D ν v) w + B₀ v (D (-ν) w) =
         (LinearMap.trace ℝ 𝔭₀ (LieAlgebra.ad ℝ 𝔭₀ Y) : ℂ) * B₀ v w)
     (hE : ∀ t,
-      let S := (N.parameterFunctor (χ t) (P₀).preservesBracket).obj Z
-      let π : Representation ℂ K S.V := (pointRepresentation S.coaction).comp κ
       letI : ChartedSpace (Fin (realPointsDimension XK) → ℝ) K := by
         change ChartedSpace (Fin (realPointsDimension XK) → ℝ) (points ℝ XK ℝ)
         exact realPointsChartedSpace XK
-      let W := smoothLocallyFinitePart 𝓘(ℝ, Fin (realPointsDimension XK) → ℝ) (coind i σ)
-      ∃ F : π.IntertwiningMap W.toRepresentation, Function.Bijective F ∧
-        ∀ x k, (F x).val.val k = N.parameterEvaluation (P₀).preservesBracket (χ t) Z (π k x)) :
+      (P₀).HasSmoothCompactPicture (K₀ := K) (C := C)
+        (E := Fin (realPointsDimension XK) → ℝ) (H := Fin (realPointsDimension XK) → ℝ)
+        L N (χ t) Z 𝓘(ℝ, Fin (realPointsDimension XK) → ℝ) i κ εM) :
     OrdinaryOppositeHaarForms (n := n) N χ Z ν «μ» B₀ := by
   unfold OrdinaryOppositeHaarForms
   intro induced ev
+  let σ := (pointRepresentation Z.coaction).comp εM
   let D (t : Λ) (Y : 𝔭₀) : Module.End ℂ Z.V :=
     Z.action (N.parabolicData.projection (X Y)) +
       (N.halfDensity.differential (X Y) + (χ t).differential (X Y)) • LinearMap.id
   refine symplectic_oppositeHaarPairing_of_evaluation (n := n) (EP := EP)
     p hp hai hspan i σ induced ev ν «μ» B₀ hs₀ hp₀ D htrace ?_ ?_
   · intro t Y v
-    rw [← hX]
-    exact N.parameterEvaluation_action (P₀).preservesBracket (χ t) Z (X Y) v
+    exact (congrArg (fun w ↦ ev t ((induced t).action w v)) (hX Y).symm).trans
+      (N.parameterEvaluation_action (P₀).preservesBracket (χ t) Z (X Y) v)
   · intro t π W
     let W' : Subrepresentation (coind i σ) :=
       letI : ChartedSpace (Fin (realPointsDimension XK) → ℝ) K := by
@@ -166,9 +179,9 @@ private theorem haar_ad_trace {L N : Type} [LieRing L] [LieAlgebra ℝ L]
     LinearMap.trace ℝ N (LieAlgebra.ad ℝ N (e x)) = LinearMap.trace ℝ L (LieAlgebra.ad ℝ L x) := by
   rw [← LieAlgebra.conj_ad_apply e x, LinearMap.trace_conj']
 
-set_option maxHeartbeats 550000 in
-set_option backward.isDefEq.respectTransparency true in
-set_option backward.isDefEq.respectTransparency.types true in
+set_option maxHeartbeats 395000 in
+set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The two ordinary modules at opposite real parameters carry the
 normalized mixed pairing of compact Haar integration. The reference
 form and this pairing agree under the compact parameter identification. -/
@@ -177,7 +190,7 @@ theorem centralOrdinary_exists_oppositeHaarPairing
     (hJ : (centralOriginalInductionGeometry s hs hpos «η» hη hlen hform).SameCompactRestrictions J)
     (x : centralSplitFunctions s hs)
     (hx : J.ordinaryGrading.val = (1 : ℂ) ⊗ₜ[ℝ] centralRealSplitLinear s hs x)
-    (F : SplitFlagSmoothScheme x.val) (Z : GKModule.{0} J.leviPair)
+    (F : SplitFlagSmoothScheme x.val) (Z : Representations.{0} J.leviPair)
     (ν : Module.Dual ℂ (G).splitSpace)
     («μ» : Measure K) [IsFiniteMeasure «μ»] [Measure.IsOpenPosMeasure «μ»]
     [Measure.IsMulLeftInvariant «μ»] [Measure.IsMulRightInvariant «μ»]
@@ -217,7 +230,9 @@ theorem centralOrdinary_exists_oppositeHaarPairing
   have hsum : Function.Surjective (a.toLinearMap.coprod u.toLinearMap) := by
     intro X
     have hsumX := centralOrdinaryParabolic_realTangent_sum hs hpos «η» hη hlen hform J (M X)
-    obtain ⟨⟨Y, Z⟩, hYZ⟩ := hsumX
+    refine hsumX.elim fun yz hYZ ↦ ?_
+    let Y := yz.1
+    let Z := yz.2
     refine ⟨(iP.symm Y, Z), M.injective ?_⟩
     change M (a (iP.symm Y) + u Z) = M X
     have ha' := (ha (iP.symm Y)).trans (congrArg Subtype.val (iP.apply_symm_apply Y))
@@ -225,20 +240,15 @@ theorem centralOrdinary_exists_oppositeHaarPairing
   have hspan : a.toLinearMap.range ⊔ u.toLinearMap.range = ⊤ := by
     rw [← LinearMap.range_coprod]
     exact LinearMap.range_eq_top.mpr hsum
-  let σ := (pointRepresentation Z.coaction).comp (complexPointHom O₀)
   let X (Y : F.RealParabolicLie) : J.data.outer.parabolicData.parabolic :=
     ⟨(1 : ℂ) ⊗ₜ[ℝ] (iP Y).val, (iP Y).property⟩
   refine haarForms_of_inducing_trace (n := n) (EP := Fin (realPointsDimension PG.X.left) → ℝ)
     (Λ := Module.Dual ℂ (G).splitSpace) (L := J.leviPair) (C := WithConv (O₀ →ₐ[ℝ] ℝ))
-    J.data.outer J.data.outerSplit.character Z ν «μ» B₀ hs₀ hp₀ p₀ hp hai hspan i₀ σ X
+    J.data.outer J.data.outerSplit.character Z ν «μ» B₀ hs₀ hp₀ p₀ hp hai hspan i₀ (complexPointHom O₀) X
     (fun Y ↦ congrArg (fun y : spR ↦ (1 : ℂ) ⊗ₜ[ℝ] y) (ha Y).symm) ?_ ?_
   · intro Y D v w
     have h := htrace (iP Y) v w
     exact h.trans (congrArg (fun t : ℝ ↦ (t : ℂ) * B₀ v w) (haar_ad_trace iP Y))
-  · intro t
-    have heval := centralOrdinary_exists_smoothCompactEquiv hs hpos «η» hη hlen hform J hJ Z t
-    obtain ⟨F, hb, he⟩ := heval
-    refine ⟨F, hb, fun v k ↦ ?_⟩
-    exact he v k
+  · exact fun t ↦ centralOrdinary_exists_smoothCompactEquiv hs hpos «η» hη hlen hform J hJ Z t
 
 end ClassicalFPP.SectionFour

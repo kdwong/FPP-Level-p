@@ -17,7 +17,7 @@ namespace ClassicalFPP.OrdinaryInduction.NormalizedData
 universe u
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A]
   [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
+  [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
 
 /-- A finite-dimensional inducing coefficient gives finite compact
 multiplicities whenever Frobenius evaluation is injective. -/
@@ -25,7 +25,7 @@ theorem parameterEvaluation_compactHom_finite
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (χ : PairCharacter N.parabolicData.parabolicPair)
-    (Z : GKModule.{u} L) [Module.Finite ℂ Z.V]
+    (Z : Representations.{u} L) [Module.Finite ℂ Z.V]
     {V : Type u} [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V]
     (c : TauCeti.Comodule ℂ A V)
     (hinj : Function.Injective (N.parameterEvaluationCompactHom hP χ Z c)) :

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.CoinducedSections
 import ClassicalFPP.IsotypicProjection
 import Mathlib.MeasureTheory.Integral.Bochner.Basic

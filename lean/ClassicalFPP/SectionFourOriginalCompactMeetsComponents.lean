@@ -18,7 +18,7 @@ set_option maxHeartbeats 1400000
 
 namespace ClassicalFPP.SectionFour
 
-attribute [local instance] kernelOver kernelGrpObj kernelTopology
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
 
 variable (n : ℕ)
 local notation "pt" => specOver ℝ ℝ

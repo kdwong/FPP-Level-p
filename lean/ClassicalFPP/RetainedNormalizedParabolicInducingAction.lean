@@ -1,6 +1,6 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFinite
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionGenerators
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraModules
 import ClassicalFPP.RetainedSmoothLocallyFiniteDifferential
 import LieGroups.LinearLieAlgebra
 

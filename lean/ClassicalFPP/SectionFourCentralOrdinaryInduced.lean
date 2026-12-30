@@ -34,8 +34,8 @@ private local instance : IsKilling ℂ
 canonical half-density, full compact stabilizer, and the prescribed
 continuous split differential. -/
 def centralOriginalOrdinaryInduced
-    (Z : GKModule L) (ν : Module.Dual ℂ (G).splitSpace) :
-    GKModule (originalSymplecticCartanPair n).pairCoordinates :=
+    (Z : Representations L) (ν : Module.Dual ℂ (G).splitSpace) :
+    Representations (originalSymplecticCartanPair n).pairCoordinates :=
   ((N).parameterFunctor ((D).character ν)
     (originalSymplecticCartanPair n).preservesBracket).obj Z
 

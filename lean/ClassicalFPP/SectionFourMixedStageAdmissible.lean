@@ -27,12 +27,12 @@ local notation:max "C" t:arg => (ℂ ⊗[ℝ] lemma47SplitCompactCoordinate t)
 local notation:max "r" t:arg => lemma47SplitCompactComplexRestriction t
 local notation:max "L" t:arg => lemma47SplitLeviPair t
 
-variable {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates (ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs) l}
-    {Z : GKModule.{0} P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
+variable {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates (ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs) l} [P.Presentation]
+    {Z : Representations.{0} P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
     (S : Finset (centralOrdinaryLineIndices (n := n) s))
     (R : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ : Fin s ↦ 2) π
       (fun i : Fin s ↦ centralOrdinaryPlaneIsotropicCoordinate s hs (centralOrdinaryPairedAxis s hs i) i.isLt) (centralOrdinarySubsetSign s hs S))
-    (d : Fin n → ℝ) (V : GKModule.{0} (L d))
+    (d : Fin n → ℝ) (V : Representations.{0} (L d))
     (κ : ((C d) →ₐ[ℂ] ℂ) ≃ ((ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs) →ₐ[ℂ] ℂ))
     (E : Z.V ≃ₗ[ℂ] V.V)
     (hE : ∀ (q : C d →ₐ[ℂ] ℂ) z, E (atPoint (κ q) Z.coaction z) = atPoint q V.coaction (E z))

@@ -40,4 +40,4 @@ The changes in [Theorem 3.2](../../../paper/03.md#L26) on blocks of content grea
 
 The content estimate and transfer are recorded for the original dominant rows, including the endpoint inequalities.
 
-[`original_lemma51_all_ranks`](../../../../../lean/ClassicalFPP/SectionFiveQuaternionicLemma51.lean#L72)
+[`original_lemma51_all_ranks`](../../../../../lean/ClassicalFPP/SectionFiveQuaternionicLemma51.lean#L101)

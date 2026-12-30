@@ -22,6 +22,7 @@ local notation "Iₒ" => 𝓘(ℝ, planeOriginalPlaneCompactModel)
 /-- The inverse-transpose plane orientation has split parameter `x+t`.
 The two compact embeddings are fixed independently of both parameters. -/
 theorem planeKnappStein_original_reflected_transition_of_lowest_circle
+    (hPlaneIntegral : NormalizedPlaneIntertwinerStatement)
     {D : Type*} [AddCommGroup D] [Module ℂ D]
     [LieRingModule planeLie D] [LieModule ℂ planeLie D]
     (ρ : Representation ℂ planeOriginalPlaneCompact D)
@@ -93,7 +94,7 @@ theorem planeKnappStein_original_reflected_transition_of_lowest_circle
       intro g
       exact E.isIntertwining' (planeOriginalCompactEquiv g))
   obtain ⟨U, T₀, j₀, hU, hUn, hT₀, hj₀, hKS⟩ :=
-    planeKnappStein_original_transition_of_lowest_circle ρ h k hk hlow m
+    planeKnappStein_original_transition_of_lowest_circle (hPlaneIntegral := hPlaneIntegral) ρ h k hk hlow m
   let T : τ.IntertwiningMap πₘ := E_SO.toIntertwiningMap.comp T₀
   let j : (planeTargetRepresentation τ hτ
       (planeCompactDifferential_real τ hτ) k W.highest).IntertwiningMap πₘ :=

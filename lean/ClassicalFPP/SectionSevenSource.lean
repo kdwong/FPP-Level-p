@@ -1,3 +1,4 @@
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionSevenTransfer
 import ClassicalFPP.SectionSixLeviFactorForm
 
@@ -5,6 +6,7 @@ import ClassicalFPP.SectionSixLeviFactorForm
 from the original module. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra Langlands.RealCoveringGroups
 open ClassicalFPP.SectionFive (CompactRealization ResidualPosition ResidualSigns)
 open ClassicalFPP.SectionSix
@@ -14,32 +16,31 @@ set_option maxHeartbeats 750000
 set_option maxRecDepth 2048
 namespace ClassicalFPP.SectionSeven
 
-variable {A g V : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℝ g]
+variable {A g : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℝ g]
   [FiniteDimensional ℝ g] [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)]
-  [AddCommGroup V] [Module ℂ V]
-  {P : CartanPair A g} {D : CompactWeightData P} {X : HarishChandraAction P V}
+  {P : CartanPair A g} [ρP : P.pairCoordinates.Presentation] {D : CompactWeightData P} {X : HC.{0} ρP.pair}
   {A' l : Type} [CommRing A'] [HopfAlgebra ℝ A'] [LieRing l] [LieAlgebra ℂ l]
-  {R : PairCoordinates (ℂ ⊗[ℝ] A') l}
-  {γ : PairConjugation R} {J : GKModule.{0} R} {U T : CompactType A'}
-  {h23 : Theorem23Statement P}
+  {R : GKCoordinates (ℂ ⊗[ℝ] A') l} [R.Presentation]
+  {γ : PairConjugation R} {J : Representations.{0} R} {U T : CompactType A'}
+  {h23 : ABPTV.Theorem23Statement P}
 
 /-- The initial factor occurs either in the whole representation or
 in the selected Levi. This identification does not refer to the
 detecting compact type, whose occurrence is still to be proved. -/
-inductive AtOrigin (D : CompactWeightData P) (X : HarishChandraAction P V) (h23 : Theorem23Statement P)
-    (γ : PairConjugation R) (J : GKModule.{0} R) : Prop where
-  | whole (e : J.V ≃ₗ[ℂ] V)
-      (invariant : ∀ H : X.InvariantHermitianForm, ∃ G : J.InvariantHermitianForm γ,
+inductive AtOrigin (D : CompactWeightData P) (X : HC.{0} ρP.pair) (h23 : ABPTV.Theorem23Statement P)
+    (γ : PairConjugation R) (J : Representations.{0} R) : Prop where
+  | whole (e : J.V ≃ₗ[ℂ] X.obj.V)
+      (invariant : ∀ H : ABPTV.InvariantHermitianForm ρP X, ∃ G : J.InvariantHermitianForm γ,
         ∀ x y, G.toForm x y = H.toForm (e x) (e y))
   | product {B : Type} [CommRing B] [HopfAlgebra ℂ B]
-      {Q : ProperThetaStableParabolic P B} {C : BottomLayerCartan D Q}
-      (I : BottomLayerInput C X)
+      {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {C : BottomLayerCartan D Q}
+      (I : ABPTV.BottomLayerInput C X)
       (L : IsLeviFactor (Q.leviPairConjugation C.realAdjoint) (I.selectedLevi h23).inducing γ J)
   | cover {B A₂ l₂ : Type} [CommRing B] [HopfAlgebra ℂ B] [CommRing A₂] [HopfAlgebra ℝ A₂]
-      [LieRing l₂] [LieAlgebra ℂ l₂] {R₂ : PairCoordinates (ℂ ⊗[ℝ] A₂) l₂}
-      {γ₂ : PairConjugation R₂} {W : GKModule.{0} R₂}
-      {Q : ProperThetaStableParabolic P B} {C : BottomLayerCartan D Q}
-      (I : BottomLayerInput C X)
+      [LieRing l₂] [LieAlgebra ℂ l₂] {R₂ : GKCoordinates (ℂ ⊗[ℝ] A₂) l₂} [R₂.Presentation]
+      {γ₂ : PairConjugation R₂} {W : Representations.{0} R₂}
+      {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {C : BottomLayerCartan D Q}
+      (I : ABPTV.BottomLayerInput C X)
       (L : LeviCover (Q.leviPairConjugation C.realAdjoint)
         γ γ₂ (I.selectedLevi h23).inducing J W)
 
@@ -58,7 +59,7 @@ theorem atOrigin_of_spinPosition {μ : CompactType A} {η Δ : Dual ℂ D.h}
 /-- Both the selected Levi theorem and the passage to a
 factor are applied to the initial module only. -/
 theorem AtOrigin.hermitian (h : AtOrigin D X h23 γ J)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm ρP X) (hH : H.Nondegenerate)
     (hi : J.IsIrreducible) (ha : J.IsHarishChandra) (k : CompactRealization γ) :
     ∃ G : J.InvariantHermitianForm γ, G.toForm.Nondegenerate := by
   cases h with

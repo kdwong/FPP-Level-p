@@ -64,7 +64,6 @@ def halfLift (he : Even (Fintype.card I)) (ε : ℂ) (s : Signs c) :
       commutes_volume F e he, End.mem_eigenspace_iff.mp x.property, map_smul]
 
 open private Langlands.RealCoveringGroups.cliffordBasis_as_list
-  Langlands.RealCoveringGroups.subsetOrderList
   from LanglandsLean.RepresentationTheory.RealCoveringGroups.CliffordVolumeDegrees
 
 variable (G : CliffordAlgebra (form (Fin c)) →ₐ[ℂ] End ℂ X)

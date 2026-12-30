@@ -1,0 +1,6 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.FullParabolicDetection
+
+#print axioms ClassicalFPP.SectionThree.occurs_of_tensor_detection
+#print axioms ClassicalFPP.SectionThree.neighbor_of_detection
+#print axioms ClassicalFPP.SectionThree.first_level_of_full_detection

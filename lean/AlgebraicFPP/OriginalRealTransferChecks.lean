@@ -1,0 +1,4 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.RealSpectralTransfer
+
+#print axioms ClassicalFPP.SectionNine.TypeBD.Matrices.indefinite_of_spectral_transfer

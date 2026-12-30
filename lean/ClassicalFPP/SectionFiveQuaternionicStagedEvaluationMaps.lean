@@ -23,10 +23,10 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 private def compactEvaluationHom {A B g l V : Type} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
     [LieRing l] [LieAlgebra ℂ l] [AddCommGroup V] [Module ℂ V]
-    {P : PairCoordinates A g} {L : PairCoordinates B l}
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{0} L)
     (hχ : (χ.value : B) = 1) (c : TauCeti.Comodule ℂ A V) :
     let S := (N.parameterFunctor χ hP).obj Z
     letI := S.coaction
@@ -58,10 +58,10 @@ algebras span the ambient algebra. -/
 theorem normalizedEvaluation_compact_injective {A B g l V : Type} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
     [LieRing l] [LieAlgebra ℂ l] [AddCommGroup V] [Module ℂ V]
-    {P : PairCoordinates A g} {L : PairCoordinates B l}
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{0} L)
     (hs : N.parabolicData.parabolic.toSubmodule ⊔ P.inclusion.range.toSubmodule = ⊤)
     (c : TauCeti.Comodule ℂ A V) :
     let S := (N.parameterFunctor χ hP).obj Z
@@ -86,26 +86,27 @@ theorem stagedEvaluation_colinear
     [CommRing B] [HopfAlgebra ℂ B] [CommRing C] [HopfAlgebra ℂ C]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l] [LieRing h] [LieAlgebra ℂ h]
     [AddCommGroup V] [Module ℂ V]
-    {P : PairCoordinates A g} {L : PairCoordinates B l} {Q : PairCoordinates C h}
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation] {Q : GKCoordinates C h} [Q.Presentation]
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (X : GKModule.{0} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (X : Representations.{0} L)
     (hχ : (χ.value : B) = 1)
     (φ : B →ₐc[ℂ] C) (i : h →ₗ⁅ℂ⁆ l)
+    [(coordinateRestrictedPair L φ).Presentation]
     (hi : i.comp Q.inclusion = (coordinateRestrictedPair L φ).inclusion)
     (ha : (i.toLinearMap.rTensor C).comp Q.adjoint.coact =
       (coordinateRestrictedPair L φ).adjoint.coact.comp i.toLinearMap)
-    (Y : GKModule.{0} Q)
-    (a : (GKModule.restrictCompactFunctor (coordinatePairRestriction L φ) ⋙
-      GKModule.restrictLieFunctor i hi ha).obj X ≅ Y)
-    {S : GKModule.{0} P} (b : S ≅ (N.parameterFunctor χ hP).obj X)
+    (Y : Representations.{0} Q)
+    (a : (Representations.restrictCompactFunctor (coordinatePairRestriction L φ) ⋙
+      Representations.restrictLieFunctor i hi ha).obj X ≅ Y)
+    {S : Representations.{0} P} (b : S ≅ (N.parameterFunctor χ hP).obj X)
     (r : A →ₐc[ℂ] C) (hr : φ.comp N.parabolicData.compact.coordinate = r)
     (c : TauCeti.Comodule ℂ A V) :
     letI := c
     letI := S.coaction
     ∀ f : TauCeti.Comodule.Hom ℂ A V S.V,
       let E := (coordinateTransportLinear L Q φ i hi ha X Y a).comp
-        ((N.parameterEvaluation hP χ X).comp (GKModule.linearMap b.hom))
+        ((N.parameterEvaluation hP χ X).comp (Representations.linearMap b.hom))
       (TensorProduct.map (E.comp f.toLinearMap) LinearMap.id).comp
         (corestrictRationalComodule r.toCoalgHom c).coact =
           Y.coaction.coact.comp (E.comp f.toLinearMap) := by
@@ -113,7 +114,7 @@ theorem stagedEvaluation_colinear
   letI := S.coaction
   intro f
   letI := ((N.parameterFunctor χ hP).obj X).coaction
-  let sf := (GKModule.toComoduleHom (GKModule.morphism_intertwines b.hom)).comp f
+  let sf := (Representations.toComoduleHom (Representations.morphism_intertwines b.hom)).comp f
   let d := corestrictRationalComodule N.parabolicData.compact.coordinate.toCoalgHom c
   letI := d
   letI := X.coaction
@@ -133,21 +134,21 @@ theorem stagedEvaluation_projector
     {A B g l W : Type} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
     [LieRing l] [LieAlgebra ℂ l] [AddCommGroup W] [Module ℂ W]
-    {P : PairCoordinates A g} {L : PairCoordinates B l}
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (X : GKModule.{0} L)
-    {S : GKModule.{0} P} (b : S ≅ (N.parameterFunctor χ hP).obj X)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (X : Representations.{0} L)
+    {S : Representations.{0} P} (b : S ≅ (N.parameterFunctor χ hP).obj X)
     (t : X.V →ₗ[ℂ] W) (p : X ⟶ X) (q : W →ₗ[ℂ] W)
-    (hp : ∀ z, t (GKModule.linearMap p z) = q (t z))
+    (hp : ∀ z, t (Representations.linearMap p z) = q (t z))
     (σ : S ⟶ S) (hσ : σ = b.hom ≫ (N.parameterFunctor χ hP).map p ≫ b.inv) (z : S.V) :
-    let E := t.comp ((N.parameterEvaluation hP χ X).comp (GKModule.linearMap b.hom))
-    E (GKModule.linearMap σ z) = q (E z) := by
+    let E := t.comp ((N.parameterEvaluation hP χ X).comp (Representations.linearMap b.hom))
+    E (Representations.linearMap σ z) = q (E z) := by
   subst σ
-  let w := GKModule.linearMap b.hom z
-  let v := GKModule.linearMap ((N.parameterFunctor χ hP).map p) w
-  have hc : GKModule.linearMap b.hom (GKModule.linearMap b.inv v) = v :=
-    LinearMap.congr_fun (congrArg GKModule.linearMap b.inv_hom_id) v
+  let w := Representations.linearMap b.hom z
+  let v := Representations.linearMap ((N.parameterFunctor χ hP).map p) w
+  have hc : Representations.linearMap b.hom (Representations.linearMap b.inv v) = v :=
+    LinearMap.congr_fun (congrArg Representations.linearMap b.inv_hom_id) v
   have hm := (congrArg (N.parameterEvaluation hP χ X) hc).trans
     (LinearMap.congr_fun (N.parameterEvaluation_map hP χ X p) w)
   exact (congrArg t hm).trans (hp (N.parameterEvaluation hP χ X w))

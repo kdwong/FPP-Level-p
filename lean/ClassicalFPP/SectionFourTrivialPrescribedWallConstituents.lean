@@ -1,9 +1,12 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourTrivialPrescribedWallTraces
 import ClassicalFPP.SectionFourTrivialActualWallRows
 import ClassicalFPP.SectionFourTrivialEndNativeTypes
 import ClassicalFPP.SectionFourTrivialEndReflectionNativeProjection
 
 noncomputable section
+open Langlands.HarishChandra
 
 set_option quotPrecheck false
 
@@ -65,12 +68,11 @@ variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin (n + 1))
     (d : Lemma47SplitBlock R j b → ℝ)
     (hd : ∀ p, 0 < d p) (he : Function.Injective d)
     (A : ℕ) (hA : 0 < A) (k : Fin R → ℕ) (hk : ∀ j, 0 < k j)
-    {U : Type} [AddCommGroup U] [Module ℂ U]
-    (H : HarishChandraAction (originalSymplecticCartanPair m) U) (hH : H.IsIrreducible)
-    (u₀ : U) (hu₀ : u₀ ≠ 0)
+    (H : HC.{0} (splitSymplecticPresentation m).pair) (hH : (ABPTV.inCoordinates (splitSymplecticPresentation m) H).IsIrreducible)
+    (u₀ : H.obj.V) (hu₀ : u₀ ≠ 0)
     (hscalar : ∀ M : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m H.compactAction M u₀ = ((A : ℂ) * M.trace) • u₀)
-    (hlower : ∀ M : symmetricMatrices (Fin m), H.lieAction
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) H).coaction M u₀ = ((A : ℂ) * M.trace) • u₀)
+    (hlower : ∀ M : symmetricMatrices (Fin m), H.obj.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower M)) u₀ = 0)
     (δ τ : CompactType (compactSymplecticCoordinateAlgebra (n + 1))) (μ ν : Fin (n + 1) → ℤ)
     (e₀ : EnlargedCompactWeight.Coordinates R j b m ≃ Fin (n + 1))
@@ -89,8 +91,8 @@ local notation "q₀" => lemma47NativePointOfMatrix r (lemma47CompactIsotropicFr
 local notation "f" => lemma47ProductBlockLabel (n := n) e
 local notation "ord" => lemma47WallOrder e
 
-private def endInducingCoefficient (H₀ : GKModule (originalSymplecticCartanPair m).pairCoordinates) :
-    GKModule (lemma47SplitLeviPair x) :=
+private def endInducingCoefficient (H₀ : Representations (originalSymplecticCartanPair m).pairCoordinates) :
+    Representations (lemma47SplitLeviPair x) :=
   lemma47SplitInducingCoefficient e d hd he A k hk H₀
 
 include hA hH u₀ hu₀ hscalar hlower δ μ ν e₀ hμ hμdom hνdom hcap hδ hτ hocc in
@@ -102,7 +104,7 @@ theorem prescribedEndWall_contributing_row (q : Fin b) :
     let L : Option J → Option {j : J // j ≠ q₀'} := ComplementaryRootSignature.endBlockMap q₀'
     let lab : Fin r → Option {j : J // j ≠ q₀'} := L ∘ lemma47ProductBlockLabel (n := n) e
     ∀ (D : Subrepresentation (matrixBlockPointRepresentation lab τ.action)), IsAtom D →
-    let Z₀ := endInducingCoefficient e d hd he A k hk H.toGKModule
+    let Z₀ := endInducingCoefficient e d hd he A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)
     ∀ (F : (Vec τ) →ₗ[ℂ] Z₀.V),
       (∃ u : Vec τ, u ∈ D.toSubmodule ∧
         F (endConstituentPointAction (n := n) τ (q₀).ofConv u) ≠ (0 : Z₀.V)) →
@@ -140,7 +142,7 @@ theorem prescribedEndWall_contributing_tensor (q : Fin b) :
       Matrix.GeneralLinearGroup {i : Fin r // lab i = j.val} ℂ
     let π : matrixBlockPoints lab →* G × K := (matrixBlockPoints_activeEquiv lab none).toMonoidHom
     ∀ (D : Subrepresentation (matrixBlockPointRepresentation lab τ.action)), IsAtom D →
-    let Z₀ := endInducingCoefficient e d hd he A k hk H.toGKModule
+    let Z₀ := endInducingCoefficient e d hd he A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)
     ∀ (F : (Vec τ) →ₗ[ℂ] Z₀.V),
       (∃ u : Vec τ, u ∈ D.toSubmodule ∧
         F (endConstituentPointAction (n := n) τ (q₀).ofConv u) ≠ (0 : Z₀.V)) →
@@ -241,7 +243,7 @@ theorem prescribedEndWall_contributing_tensor_fixedFrame (q : Fin b) :
     let π : matrixBlockPoints lab →* G × K := (matrixBlockPoints_activeEquiv lab none).toMonoidHom
     let E := prescribedEndActiveEquiv e q
     ∀ (D : Subrepresentation (matrixBlockPointRepresentation lab τ.action)), IsAtom D →
-    let Z₀ := endInducingCoefficient e d hd he A k hk H.toGKModule
+    let Z₀ := endInducingCoefficient e d hd he A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)
     ∀ (F : (Vec τ) →ₗ[ℂ] Z₀.V),
       (∃ u : Vec τ, u ∈ D.toSubmodule ∧
         F (endConstituentPointAction (n := n) τ (q₀).ofConv u) ≠ (0 : Z₀.V)) →
@@ -254,7 +256,7 @@ theorem prescribedEndWall_contributing_tensor_fixedFrame (q : Fin b) :
             ((MonoidHom.fst G K).comp π))
           (σ.ρ.comp ((MonoidHom.snd G K).comp π))).Equiv D.toRepresentation) := by
   intro q₀' L lab G K π E D hD Z₀ F hF hCov
-  obtain ⟨g,raised,ω,_,⟨U⟩⟩ := prescribedEndWall_contributing_tensor e d hd he A hA k hk H hH
+  obtain ⟨g,raised,ω,_,⟨H.obj.V⟩⟩ := prescribedEndWall_contributing_tensor e d hd he A hA k hk H hH
     u₀ hu₀ hscalar hlower δ τ μ ν e₀ hμ hμdom hνdom hcap hδ hτ hocc q D hD F hF hCov
   let Q (frame : Fin (m + 1) ≃ {i : Fin r // lab i = none}) :=
     (lemma47NativePointOfMatrixHom (m + 1)).comp
@@ -286,6 +288,6 @@ theorem prescribedEndWall_contributing_tensor_fixedFrame (q : Fin b) :
       change _ = _ at h
       rw [hp] at h
       exact h.symm)
-  exact ⟨raised,ω,⟨F₀.trans U⟩⟩
+  exact ⟨raised,ω,⟨F₀.trans H.obj.V⟩⟩
 
 end ClassicalFPP.SectionFour

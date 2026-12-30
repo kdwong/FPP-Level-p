@@ -40,7 +40,7 @@ local notation "χ" t => lemma47SplitDeterminantParameters (n := n) w d t
 /-- Evaluation on the fixed compact coefficient identifies the compact
 representations at all continuous determinant parameters. -/
 theorem lemma47Split_exists_compactEquiv_of_parameters
-    (Z : GKModule (lemma47SplitLeviPair (n := n) w)) (s t : J → ℂ) :
+    (Z : Representations (lemma47SplitLeviPair (n := n) w)) (s t : J → ℂ) :
     let S := ((N).parameterFunctor (χ s) (K).preservesBracket).obj Z
     let T := ((N).parameterFunctor (χ t) (K).preservesBracket).obj Z
     letI := S.coaction
@@ -57,7 +57,7 @@ theorem lemma47Split_exists_compactEquiv_of_parameters
 spaces of the normalized split flag coincide with those in the smooth
 compact picture used for the standard intertwining operators. -/
 theorem lemma47Split_exists_smoothCompactMultiplicityEquiv
-    (Z : GKModule (lemma47SplitLeviPair (n := n) w)) (t : J → ℂ)
+    (Z : Representations (lemma47SplitLeviPair (n := n) w)) (t : J → ℂ)
     {G L E H : Type} [Group G] [Group L] [TopologicalSpace G]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [ChartedSpace H G]
     (I : ModelWithCorners ℝ E H) (i : L →* G)

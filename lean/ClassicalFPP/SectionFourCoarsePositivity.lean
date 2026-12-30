@@ -1,8 +1,13 @@
+import AlgebraicFPP.Symplectic.TwistedOccurrence
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourCoarseFactors
 import ClassicalFPP.SectionFourOriginalUnitaryPositivity
 import ClassicalFPP.SectionFourFactorFormNormalization
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups WithConv TauCeti.Comodule
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
@@ -12,7 +17,7 @@ set_option quotPrecheck false
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 
@@ -24,9 +29,8 @@ private local instance (r : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symple
 variable (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
   (C : BottomLayerCartan (originalNativeCompactWeightData n)
     (coarseContentParabolic n μ hμ hc))
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
-  (I : BottomLayerInput C X) (h23 : Theorem23Statement (originalSymplecticCartanPair n))
+  (X : HC.{0} (splitSymplecticPresentation n).pair)
+  (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair n))
 
 local notation "s" => signContentGrading (signedContent μ)
 local notation "Q" => coarseContentParabolic n μ hμ hc
@@ -53,8 +57,8 @@ local notation "Factors" => CoarseSelectedLeviFactors n μ hμ hc C X I h23
 /-- Ambient positivity determines one common real normalization on every
 dominant lowest isotypic space of the actual coarse determinant twist. -/
 theorem coarse_twisted_lowest_isotypics_positive_scale
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (hpos : ∀ v ∈ X.firstNoncompactLevel (D), v ≠ 0 → 0 < (H.toForm v v).re)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation n) X) (hH : H.Nondegenerate)
+    (hpos : ∀ v ∈ ABPTV.firstLevel (splitSymplecticPresentation n) (D) X, v ≠ 0 → 0 < (H.toForm v v).re)
     (b : (T).InvariantHermitianForm ((Q).leviPairConjugation C.realAdjoint))
     (hb : b.toForm.Nondegenerate) :
     ∃ scale : ℝ, scale ≠ 0 ∧ ∀ (ν : Fin n → ℤ), Antitone ν →
@@ -85,7 +89,7 @@ theorem coarse_twisted_lowest_isotypics_positive_scale
     have hv' := Eq.mpr (congrArg (fun θ : LeviCompactType (Bfull) ↦
       v ∈ θ.isotypic (T).coaction) hcancel) hv
     exact Eq.mp (congrArg (fun S : Submodule ℂ (Z).inducing.V ↦ v ∈ S)
-      (characterTwistLeviType_isotypic (χ).value σ (Z).inducing.coaction)) hv'
+      (pairTwistLeviType_isotypic (χ) σ (Z).inducing)) hv'
   have hdom : C.compactDominant wν := originalCompactDominant_of_antitone_anyParabolic n C ν hν
   exact hp σ _ hlowσ (Eq.mpr (congrArg C.compactDominant hw) hdom) v hvσ hne
 

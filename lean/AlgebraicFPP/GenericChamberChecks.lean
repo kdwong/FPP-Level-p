@@ -1,0 +1,39 @@
+import AlgebraicFPP.GenericSplitChambers
+import AlgebraicFPP.GenericChamberOrder
+import AlgebraicFPP.GenericSplitOrder
+import AlgebraicFPP.OppositeEvaluationCriterion
+
+/- Axioms of the comparisons for two chambers and the specialization at an arbitrary parameter. -/
+#print axioms ClassicalFPP.Representations.HasAffineMotion.precompose
+#print axioms ClassicalFPP.SectionThree.GenericOrder.symm
+#print axioms ClassicalFPP.SectionThree.GenericOrder.congr
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.genericOrder_of_cartan_comparison
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.genericOrder_opposite
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.genericOrder_opposite_ray
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.compactRealFormPairing_of_opposite_evaluation
+#print axioms ClassicalFPP.OrdinaryGrading.genericOrder_of_split
+#print axioms ClassicalFPP.OrdinaryGrading.genericOrder_of_split_ray
+#print axioms ClassicalFPP.SectionThree.GenericOrder.of_generic_isomorphism
+#print axioms ClassicalFPP.SectionThree.genericOrder_of_ordinary_parameters
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.exists_initial_crossings
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.crossable_of_angular
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.partial_chamber
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.generic_change_of_chamber
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.genericOrder_of_chamber
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.positive_signed
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.signed_injective
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.half_reorient
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.compact_equiv
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.chamber_equiv
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.Represents.change_target
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.represents_chamber_equiv
+#print axioms ClassicalFPP.OrdinaryGrading.stabilizer_lift_of_regular
+#print axioms ClassicalFPP.OrdinaryGrading.stabilizer_same_image
+#print axioms ClassicalFPP.SectionThree.GenericOrder.of_generic_lifts
+#print axioms ClassicalFPP.OrdinaryGrading.splitVariation_surjective
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.varies_id
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.generic_reoriented_iso
+#print axioms ClassicalFPP.OrdinaryGrading.represents_principal
+#print axioms ClassicalFPP.OrdinaryGrading.generic_split_chambers
+#print axioms ClassicalFPP.OrdinaryGrading.genericOrder_of_split_chambers
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.adjacent_stage

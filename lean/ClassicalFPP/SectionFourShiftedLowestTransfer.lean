@@ -1,8 +1,11 @@
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.BottomLayerApplications
 import ClassicalFPP.SectionFourCharacterTwistTypes
 import ClassicalFPP.SectionFourCharacterTwistForms
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Module
 open scoped TensorProduct
 
@@ -12,20 +15,20 @@ set_option backward.isDefEq.respectTransparency.types false
 namespace ClassicalFPP.SectionFour
 
 universe u
-variable {A₀ B g₀ V : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
+variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
-  {P : CartanPair A₀ g₀} {D : CompactWeightData P}
-  {Q : ProperThetaStableParabolic P B} {C : BottomLayerCartan D Q}
-  {X : HarishChandraAction P V} (I : BottomLayerInput C X) (h23 : Theorem23Statement P)
+  [CommRing B] [HopfAlgebra ℂ B]
+  {P : CartanPair A₀ g₀} [ρP : P.pairCoordinates.Presentation] {D : CompactWeightData P}
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {C : BottomLayerCartan D Q}
+  {X : HC.{u} ρP.pair} (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement P)
 
 local notation "Z" => I.selectedLevi h23
 
 /-- The simultaneous signature inclusion transfers opposite signs when each
 lowest compact type has a neighbour of the prescribed shifted weight. -/
 theorem first_level_indefinite_of_shifted_lowest_of_exists_neighbor
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm ρP X) (hH : H.Nondegenerate)
     (b : (Z).LeviForm) (hb : b.toForm.Nondegenerate)
     (σ₀ σ₁ : LeviCompactType B) (η₀ η₁ : C.Weight)
     (h₀ : C.IsLeviLowest (Z).inducing σ₀ ((Z).lowestWeight + (η₀ - I.weight)))
@@ -37,7 +40,7 @@ theorem first_level_indefinite_of_shifted_lowest_of_exists_neighbor
       ∃ δ₁ : CompactType A₀, D.IsHighestWeight δ₁ η₁ ∧ D.IsNeighbor δ₀ δ₁)
     (u : σ₀.isotypic (Z).inducing.coaction) (v : σ₁.isotypic (Z).inducing.coaction)
     (hopposite : (b.toForm u u).re * (b.toForm v v).re < 0) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel ρP D X) := by
   obtain ⟨δ₀, hδ₀, hlow₀, _⟩ :=
     (Z).lowest_correspondence σ₀ ((Z).lowestWeight + (η₀ - I.weight)) h₀
   have hw : (Z).lowestWeight + (η₀ - I.weight) + C.noncompactShift = η₀ :=
@@ -57,19 +60,19 @@ theorem first_level_indefinite_of_shifted_lowest_of_exists_neighbor
     simpa only [← add_sub_assoc, add_sub_cancel_left] using hδ₁weight
   obtain ⟨e₀, _⟩ := (comparison σ₀ (η₀ - I.weight) h₀.1 h₀.2.1 hdom₀').2 δ₀ hδ₀'
   obtain ⟨e₁, _⟩ := (comparison σ₁ (η₁ - I.weight) h₁ h₁weight hdom₁').2 δ₁ hδ₁
-  let x : V := (e₀.map u).val
-  let y : V := (e₁.map v).val
-  have hx : x ∈ X.firstNoncompactLevel D :=
-    X.isotypic_le_firstNoncompactLevel D hlow₀ (Or.inl rfl) (e₀.map u).property
-  have hy : y ∈ X.firstNoncompactLevel D :=
-    X.isotypic_le_firstNoncompactLevel D hlow₀
+  let x : X.obj.V := (e₀.map u).val
+  let y : X.obj.V := (e₁.map v).val
+  have hx : x ∈ ABPTV.firstLevel ρP D X :=
+    ABPTV.isotypic_le_firstLevel ρP X D hlow₀ (Or.inl rfl) (e₀.map u).property
+  have hy : y ∈ ABPTV.firstLevel ρP D X :=
+    ABPTV.isotypic_le_firstLevel ρP X D hlow₀
       (Or.inr hneigh) (e₁.map v).property
   have hxform : (H.toForm x x).re = c * (b.toForm u u).re := by
-    change (H.toForm (e₀.map u : V) (e₀.map u : V)).re = _
+    change (H.toForm (e₀.map u : X.obj.V) (e₀.map u : X.obj.V)).re = _
     rw [e₀.form_eq]
     simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
   have hyform : (H.toForm y y).re = c * (b.toForm v v).re := by
-    change (H.toForm (e₁.map v : V) (e₁.map v : V)).re = _
+    change (H.toForm (e₁.map v : X.obj.V) (e₁.map v : X.obj.V)).re = _
     rw [e₁.form_eq]
     simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
   have hxy : (H.toForm x x).re * (H.toForm y y).re < 0 := by
@@ -82,7 +85,7 @@ theorem first_level_indefinite_of_shifted_lowest_of_exists_neighbor
 /-- The original assertion with a neighbour condition on every prescribed
 pair is a direct consequence of the existential-neighbour assertion. -/
 theorem first_level_indefinite_of_shifted_lowest
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm ρP X) (hH : H.Nondegenerate)
     (b : (Z).LeviForm) (hb : b.toForm.Nondegenerate)
     (σ₀ σ₁ : LeviCompactType B) (η₀ η₁ : C.Weight)
     (h₀ : C.IsLeviLowest (Z).inducing σ₀ ((Z).lowestWeight + (η₀ - I.weight)))
@@ -93,7 +96,7 @@ theorem first_level_indefinite_of_shifted_lowest
       D.IsHighestWeight δ₀ η₀ → D.IsHighestWeight δ₁ η₁ → D.IsNeighbor δ₀ δ₁)
     (u : σ₀.isotypic (Z).inducing.coaction) (v : σ₁.isotypic (Z).inducing.coaction)
     (hopposite : (b.toForm u u).re * (b.toForm v v).re < 0) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel ρP D X) := by
   have hdom₁' : C.compactDominant (I.weight + (η₁ - I.weight)) := by
     simpa only [← add_sub_assoc, add_sub_cancel_left] using hdom₁
   obtain ⟨_, _, comparison⟩ := I.selectedLevi_signatures h23 H b hH hb
@@ -109,7 +112,7 @@ lowest type in the selected Levi module. -/
 theorem first_level_indefinite_of_shifted_character_twist
     (χ : PairCharacter Q.leviPair)
     (hχ : χ.IsUnitary (Q.leviPairConjugation C.realAdjoint))
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm ρP X) (hH : H.Nondegenerate)
     (b : (pairCharacterTwist χ (Z).inducing).InvariantHermitianForm
       (Q.leviPairConjugation C.realAdjoint)) (hb : b.toForm.Nondegenerate)
     (σ₀ σ₁ : LeviCompactType B) (η₀ η₁ : C.Weight)
@@ -125,15 +128,16 @@ theorem first_level_indefinite_of_shifted_character_twist
     (v : (characterTwistLeviType χ.value σ₁).isotypic
       (pairCharacterTwist χ (Z).inducing).coaction)
     (hopposite : (b.toForm u u).re * (b.toForm v v).re < 0) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel ρP D X) := by
   let b₀ : (Z).LeviForm := pairCharacterUntwistForm χ
     (Q.leviPairConjugation C.realAdjoint) hχ (Z).inducing b
   have hU := characterTwistLeviType_isotypic χ.value σ₀ (Z).inducing.coaction
   have hT := characterTwistLeviType_isotypic χ.value σ₁ (Z).inducing.coaction
   let u₀ : σ₀.isotypic (Z).inducing.coaction :=
-    ⟨u.val, by rw [← hU]; exact u.property⟩
+    ⟨u.val, by rw [← hU, ← pairCharacterTwist_coaction χ (Z).inducing]; exact u.property⟩
   let v₀ : σ₁.isotypic (Z).inducing.coaction :=
-    ⟨v.val, by rw [← hT]; exact v.property⟩
+    ⟨v.val, by rw [← hT, ← pairCharacterTwist_coaction χ (Z).inducing]; exact v.property⟩
+  rw [pairCharacterTwist_coaction] at h₁
   have hocc := (characterTwistLeviType_occurs_iff χ.value σ₁ (Z).inducing.coaction).mp h₁
   exact first_level_indefinite_of_shifted_lowest I h23 H hH b₀ hb σ₀ σ₁ η₀ η₁
     h₀ hocc h₁weight hdom₀ hdom₁ hneighbor u₀ v₀ hopposite

@@ -1,9 +1,12 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourContentTransformGrading
 import ClassicalFPP.SectionFourCoarseBottomInput
 
 /-! Canonical original bottom-layer input for odd monotone content coarsenings. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -67,10 +70,10 @@ theorem contentTransformBottomCartan_contains :
 
 /-- The supplied Theorem 2.3 applies to this constructed original parabolic
 without an induction-in-stages or a selected-constituent identification hypothesis. -/
-def contentTransformBottomLayerInput {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction (P) V) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
-    (hX : X.IsIrreducible) (hlow : (D).IsLowest X.compactAction δ)
-    (hδ : (D).IsHighestWeight δ (ω (fun i ↦ (μ i : ℂ)))) : BottomLayerInput (C) X where
+def contentTransformBottomLayerInput
+    (X : HC.{0} (splitSymplecticPresentation n).pair) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible) (hlow : (D).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
+    (hδ : (D).IsHighestWeight δ (ω (fun i ↦ (μ i : ℂ)))) : ABPTV.BottomLayerInput (C) X where
   lowestType := δ
   weight := ω (fun i ↦ (μ i : ℂ))
   lambdaA := ω (fun i ↦ (signedContent μ i : ℂ))

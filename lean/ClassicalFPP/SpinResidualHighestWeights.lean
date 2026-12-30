@@ -12,7 +12,6 @@ open Langlands.RealCoveringGroups Langlands.ClassicalAndExceptionalGroups
 
 namespace ClassicalFPP.SpinClifford
 
-attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
 
 variable {I : Type} [Fintype I] [LinearOrder I]
   {X : Type*} [AddCommGroup X] [Module ℂ X] [Nontrivial X]

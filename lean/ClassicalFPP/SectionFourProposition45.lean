@@ -1,3 +1,7 @@
+import AlgebraicFPP.HCBottomLayerApplications
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.OrdinaryCompactReciprocity
 import ClassicalFPP.SectionFourMovingSignEvaluation
 import ClassicalFPP.SectionFourSignAmbient
@@ -29,6 +33,7 @@ the evaluated functional, and local parameter conditions for
 the moving sign case of Proposition 4.5. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct Classical
@@ -200,12 +205,12 @@ local notation "ω" => originalNativeCompactWeight (n + 1)
 
 /-- The bottom-layer compact type of the prescribed ambient weight
 occurs in the original Harish--Chandra module. -/
-def SignAmbientTypeOccurs {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction P V) (μ : Fin (n + 1) → ℤ)
+def SignAmbientTypeOccurs
+    (X : HC.{0} (splitSymplecticPresentation (n + 1)).pair) (μ : Fin (n + 1) → ℤ)
     {η τ₀ : Fin (centralRank μ) → ℤ} (hAmbient : SignAmbientOccurrence μ η τ₀) : Prop :=
   ∃ τ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)),
     (D).IsHighestWeight τ (ω (fun a ↦ (Classical.choose hAmbient a : ℂ))) ∧
-      τ.Occurs X.compactAction
+      τ.Occurs (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).coaction
 
 /-- Once the indicated detecting type in the selected Levi has a sign
 opposite to that of the lowest type, Theorem 2.3 gives ambient
@@ -213,12 +218,12 @@ indefiniteness. The ambient compact type is supplied by Theorem 2.3.
 Its dominance and first-level occurrence are given by the sign weight
 calculation. -/
 theorem moving_sign_ambient_detection_of_selected_signs
-    {B V : Type} [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
-    {Q : ProperThetaStableParabolic (P) B} {C : BottomLayerCartan (D) Q}
-    {X : HarishChandraAction (P) V} (I : BottomLayerInput C X) (h23 : Theorem23Statement (P))
+    {B : Type} [CommRing B] [HopfAlgebra ℂ B]
+    {Q : ProperThetaStableParabolic (P) B} [Q.ambientPair.Presentation] {C : BottomLayerCartan (D) Q}
+    {X : HC.{0} (splitSymplecticPresentation (n + 1)).pair} (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement (P))
     (μ : Fin (n + 1) → ℤ) (hμ : I.weight = ω (fun a ↦ (μ a : ℂ)))
     {η τ₀ : Fin (centralRank μ) → ℤ} (hAmbient : SignAmbientOccurrence μ η τ₀)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate)
     (b : (I.selectedLevi h23).LeviForm) (hb : b.toForm.Nondegenerate)
     (σ : LeviCompactType B) (hσ : σ.Occurs (I.selectedLevi h23).inducing.coaction)
     (hσweight : C.IsLeviHighestWeight σ ((I.selectedLevi h23).lowestWeight +
@@ -226,7 +231,7 @@ theorem moving_sign_ambient_detection_of_selected_signs
     (u : (I.selectedLevi h23).lowestType.isotypic (I.selectedLevi h23).inducing.coaction)
     (v : σ.isotypic (I.selectedLevi h23).inducing.coaction)
     (hopposite : (b.toForm u u).re * (b.toForm v v).re < 0) :
-    SignAmbientTypeOccurs X μ hAmbient ∧ IndefiniteOn H.toForm (X.firstNoncompactLevel (D)) := by
+    SignAmbientTypeOccurs X μ hAmbient ∧ IndefiniteOn H.toForm (ABPTV.firstLevel (splitSymplecticPresentation (n + 1)) (D) X) := by
   let ν := Classical.choose hAmbient
   let Δ := Sub.sub (α := C.Weight) (ω (fun a ↦ (ν a : ℂ))) I.weight
   have hΔ : I.weight + Δ = (ω (fun a ↦ (ν a : ℂ)) : C.Weight) :=
@@ -243,12 +248,12 @@ theorem moving_sign_ambient_detection_of_selected_signs
 
 /-- The indefiniteness consequence of the specified ambient detection. -/
 theorem moving_sign_first_level_of_selected_signs
-    {B V : Type} [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
-    {Q : ProperThetaStableParabolic (P) B} {C : BottomLayerCartan (D) Q}
-    {X : HarishChandraAction (P) V} (I : BottomLayerInput C X) (h23 : Theorem23Statement (P))
+    {B : Type} [CommRing B] [HopfAlgebra ℂ B]
+    {Q : ProperThetaStableParabolic (P) B} [Q.ambientPair.Presentation] {C : BottomLayerCartan (D) Q}
+    {X : HC.{0} (splitSymplecticPresentation (n + 1)).pair} (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement (P))
     (μ : Fin (n + 1) → ℤ) (hμ : I.weight = ω (fun a ↦ (μ a : ℂ)))
     {η τ₀ : Fin (centralRank μ) → ℤ} (hAmbient : SignAmbientOccurrence μ η τ₀)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate)
     (b : (I.selectedLevi h23).LeviForm) (hb : b.toForm.Nondegenerate)
     (σ : LeviCompactType B) (hσ : σ.Occurs (I.selectedLevi h23).inducing.coaction)
     (hσweight : C.IsLeviHighestWeight σ ((I.selectedLevi h23).lowestWeight +
@@ -256,7 +261,7 @@ theorem moving_sign_first_level_of_selected_signs
     (u : (I.selectedLevi h23).lowestType.isotypic (I.selectedLevi h23).inducing.coaction)
     (v : σ.isotypic (I.selectedLevi h23).inducing.coaction)
     (hopposite : (b.toForm u u).re * (b.toForm v v).re < 0) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel (D)) :=
+    IndefiniteOn H.toForm (ABPTV.firstLevel (splitSymplecticPresentation (n + 1)) (D) X) :=
   (moving_sign_ambient_detection_of_selected_signs I h23 μ hμ hAmbient H hH b hb σ hσ
     hσweight u v hopposite).2
 

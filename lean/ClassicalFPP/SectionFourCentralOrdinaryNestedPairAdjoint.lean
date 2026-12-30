@@ -37,7 +37,8 @@ theorem centralOriginalCommonAmbient_adjoint_differential
     (D : AlgebraicGroupLieAlgebra ℂ A) (x : g) :
     LinearMap.tensorComponent (tangentFunctional A D) ((P).adjoint.coact x) =
       ⁅(P).inclusion D, x⁆ :=
-  (LinearMap.congr_fun ((centralOriginalCommonAdjointModule s hs μ).differential D) x).symm
+  ABPTV.compactRestriction_differential («P» := originalSymplecticCartanPair n)
+    (centralOriginalCommonCompactPairRestriction s hs μ) D x
 
 /-- The full common compact rational action on the actual inner
 parabolic preserves its Lie bracket. -/

@@ -76,7 +76,7 @@ theorem lemma47_complexPlane_reflectedCharacter_injective (k : ℕ) (hk : 0 < k)
   · exact Subtype.ext (ha.trans hb.symm)
 
 variable {R j b m : ℕ}
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin m) ℝ) := isKilling_sp
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin m) ℝ) := isKilling_sp
 
 private def signProductCharacter (A : ℕ) : ((Fin j ⊕ Fin b) → rootsOfUnity 2 ℂ) →* ℂˣ where
   toFun s := ∏ i, (s i).val ^ Sum.elim (fun _ ↦ A) (fun _ ↦ A - 1) i

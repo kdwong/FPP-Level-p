@@ -58,7 +58,7 @@ variable
           (trivialLineMovingGrading (S.map (plateauTrivialLineAxis e))) v →
       OrdinaryInduction.splitDiagonalWeights (R := ℝ) (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ) (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : GKModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
 
 local notation:max "T" t:arg => ((N x).parameterFunctor (χ t) (P).preservesBracket).obj Z
 local notation:max "Std" t:arg v:arg a:arg =>
@@ -76,19 +76,19 @@ variable (U : Z.V ≃ₗ[ℂ] Z.V)
 section PairingTransport
 
 variable {A g K gReal : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing g]
-    [LieAlgebra ℂ g] [Group K] {AP : PairCoordinates A g}
+    [LieAlgebra ℂ g] [Group K] {AP : GKCoordinates A g} [AP.Presentation]
     (points : K →* WithConv (A →ₐ[ℂ] ℂ))
 
 local notation:max "ρ₀" action:arg => ((pointRepresentation action).comp points)
 
-private def compactPointEquivOfPairIso {X Y : GKModule AP} (D : X ≅ Y) :
+private def compactPointEquivOfPairIso {X Y : Representations AP} (D : X ≅ Y) :
     Representation.Equiv (ρ₀ X.coaction) (ρ₀ Y.coaction) := by
-  let f := GKModule.restrictMorphism points D.hom
-  let g := GKModule.restrictMorphism points D.inv
+  let f := Representations.restrictMorphism points D.hom
+  let g := Representations.restrictMorphism points D.inv
   have hfg : g.comp f = IntertwiningMap.id _ := by
-    rw [← GKModule.restrictMorphism_comp, D.hom_inv_id, GKModule.restrictMorphism_id]
+    rw [← Representations.restrictMorphism_comp, D.hom_inv_id, Representations.restrictMorphism_id]
   have hgf : f.comp g = IntertwiningMap.id _ := by
-    rw [← GKModule.restrictMorphism_comp, D.inv_hom_id, GKModule.restrictMorphism_id]
+    rw [← Representations.restrictMorphism_comp, D.inv_hom_id, Representations.restrictMorphism_id]
   let F : X.V ≃ₗ[ℂ] Y.V :=
     { f.toLinearMap with
       invFun := g
@@ -97,7 +97,7 @@ private def compactPointEquivOfPairIso {X Y : GKModule AP} (D : X ≅ Y) :
   exact Representation.Equiv.mk F f.isIntertwining'
 
 private theorem exists_mixedPairing_of_oppositeIso
-    (ι : gReal → g) {X W Y : GKModule AP}
+    (ι : gReal → g) {X W Y : Representations AP}
     (D : W ≅ Y) (A : W.V →ₗ⋆[ℂ] X.V →ₗ[ℂ] ℂ)
     (f : Representation.Equiv (ρ₀ X.coaction) (ρ₀ W.coaction))
     (H : X.V →ₗ⋆[ℂ] X.V →ₗ[ℂ] ℂ)
@@ -130,12 +130,25 @@ private theorem exists_mixedPairing_of_oppositeIso
   · intro a y u
     let a₀ := ι a
     have hF : F.symm (Y.action a₀ y) = W.action a₀ (F.symm y) :=
-      (GKModule.morphism_intertwines D.inv).1 a₀ y
+      (Representations.morphism_intertwines D.inv).1 a₀ y
     change A (F.symm (Y.action a₀ y)) u + A (F.symm y) (X.action a₀ u) = 0
     rw [hF]
     exact hL a (F.symm y) u
 
 end PairingTransport
+set_option backward.isDefEq.respectTransparency.types false
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
+open private prescribedComplementaryNativeStage from
+  ClassicalFPP.SectionFourTrivialPrescribedStageModules
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedComplementaryNativeStage prescribedComplementaryStandardModule
+  prescribedFineDeterminantGrades prescribedComplementaryFlags prescribedFineCoefficient
+set_option maxHeartbeats 1530000
+
 
 include U hU hUc in
 /-- The invariant mixed pairing on the prescribed opposite stage is
@@ -161,10 +174,13 @@ theorem exists_prescribedComplementaryMixedPairing
         B₀ y (X.action ((1 : ℂ) ⊗ₜ[ℝ] a) u) = 0 := by
   intro X Y
   let t' := plateauTrivialLineParameters S t v
-  obtain ⟨D⟩ := exists_prescribedComplementaryOppositeIso e d hd he S s href Z U hU hUc t v
-  obtain ⟨A, f, H, hA, hH, hHp, hf, hK, hL⟩ :=
-    exists_splitStandard_algebraicMixedNormalization x d Z b₀ t' ht hs hb hskew
+  refine (exists_prescribedComplementaryOppositeIso e d hd he S s href Z U hU hUc t v).elim
+    fun D ↦ ?_
+  refine (exists_splitStandard_algebraicMixedNormalization x d Z b₀ t' ht hs hb hskew).elim
+    fun A hA ↦ ?_
+  refine hA.elim fun f hf ↦ hf.elim fun H hH ↦ ?_
   exact exists_mixedPairing_of_oppositeIso κ (fun a : G ↦ (1 : ℂ) ⊗ₜ[ℝ] a)
-    D A f H hA hH hHp hf hK hL
+    (X := T t') (W := T (-t')) (Y := Y) D A f H hH.1 hH.2.1 hH.2.2.1
+    hH.2.2.2.1 hH.2.2.2.2.1 hH.2.2.2.2.2
 
 end ClassicalFPP.SectionFour

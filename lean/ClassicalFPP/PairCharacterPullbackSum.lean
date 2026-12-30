@@ -15,7 +15,7 @@ attribute [local instance] LieRing.ofAssociativeRing
 
 variable {B g h : Type*} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {P : PairCoordinates B g} {Q : PairCoordinates B h}
+  {P : GKCoordinates B g} {Q : GKCoordinates B h}
 
 /-- Pullback of a pair character along a rational Lie homomorphism
 preserving the prescribed compact tangent inclusion. -/

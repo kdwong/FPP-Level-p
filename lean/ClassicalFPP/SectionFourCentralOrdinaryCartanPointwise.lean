@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.SplitCommonMatrix
 import ClassicalFPP.SectionFourCentralOrdinaryCartanPairCompatibility
 import ClassicalFPP.MixedCartanJointCentralizerBaseChange
 
@@ -31,16 +32,6 @@ local notation "I" => Fin n ⊕ Fin n
 local notation "E" => MixedCartanCoordinates.element
   (centralPairedMatrix s hs) (centralPairedMatrix_transpose s hs)
   (centralPairedMatrix_square s hs)
-
-/-- The paper's mixed Cartan coordinates are literal conjugation by
-the chosen complex symplectic matrix. -/
-theorem centralCommonCoordinates_matrix (X : g) :
-    (centralCommonCoordinates s hs X).val =
-      ((E)⁻¹).val * (symplecticComplexification X).val * (E).val := by
-  change (MixedCartanCoordinates.lieCoordinates
-    (centralPairedMatrix s hs) (centralPairedMatrix_transpose s hs)
-    (centralPairedMatrix_square s hs) (symplecticComplexification X)).val = _
-  exact MixedCartanCoordinates.lieCoordinates_matrix _ _ _ _
 
 private def jointSplitWeights : I → ℂ :=
   Sum.elim (fun i ↦ ((centralRegularSplitCoefficient s hs i : ℝ) : ℂ))

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.LinearAlgebra.SymplecticGroup
 
 /-! General-linear blocks of block-diagonal symplectic matrices. -/

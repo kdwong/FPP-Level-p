@@ -151,7 +151,7 @@ theorem centralOriginal_lambda_eq_rhoM : (G).lambda = (J).rhoM := by
 prescribed fine differential zero. The compact character is retained. -/
 theorem centralOriginal_compensated_fine_zero
     (h42 : (K).Proposition42ForwardStatement)
-    (gamma : GKModule (J).cartanPair)
+    (gamma : Representations (J).cartanPair)
     (hgamma : OrdinaryInduction.IsFineAt gamma ((G).lambda - (G).rhoU)) :
     OrdinaryInduction.IsFineAt (pairCharacterTwist (K).tau gamma) 0 := by
   have h := (K).compensated_fine h42 gamma hgamma

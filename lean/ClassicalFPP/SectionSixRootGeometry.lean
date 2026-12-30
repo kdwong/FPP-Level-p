@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.AlgebraicGroups.RootData.StandardRootSets
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fintype.BigOperators

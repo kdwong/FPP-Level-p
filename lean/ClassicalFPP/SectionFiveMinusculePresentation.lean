@@ -23,8 +23,8 @@ local notation "P" => minusculePositiveAlgebra n
 
 local notation "N" H:max => positiveRootSubalgebra 𝔥 (-H)
 
-local instance : Module.Finite ℂ 𝔤 := inferInstance
-local instance : LieModule.IsTriangularizable ℂ 𝔥 𝔤 := inferInstance
+private local instance : Module.Finite ℂ 𝔤 := inferInstance
+private local instance : LieModule.IsTriangularizable ℂ 𝔥 𝔤 := inferInstance
 
 theorem exists_opposite_simple_power_quotient_equiv
     (base : (IsKilling.rootSystem 𝔥).Base) (s : base.support ≃ Fin (n + 1))

@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.FixedTangent
+import SharedGK.Modules.Subpairs
 import ClassicalFPP.SectionFourCentralOrdinaryCompactPair
 import ClassicalFPP.SectionFourOriginalGradedCompact
 
@@ -197,26 +199,12 @@ def centralOriginalOrdinaryLeviSubcomodule :
 theorem centralOriginalOrdinaryCompact_inclusion_mem_levi
     (D : AlgebraicGroupLieAlgebra ℂ B) :
     (P).inclusion D ∈ (G).levi := by
-  have h1 : tangentFunctional B D 1 = 0 := by
-    change Coalgebra.counit (R := ℂ) (D.val 1) = 0
-    rw [D.val.map_one_eq_zero, map_zero]
-  have hd := LinearMap.congr_fun
-    ((centralOriginalOrdinaryAdjointModule s hs).differential D)
-      (centralRegularComplexSplit s hs)
-  change ⁅(P).inclusion D, centralRegularComplexSplit s hs⁆ =
-    LinearMap.tensorComponent (tangentFunctional B D)
-      ((P).adjoint.coact (centralRegularComplexSplit s hs)) at hd
-  rw [centralOriginalOrdinaryAdjoint_fixes_split,
-    LinearMap.tensorComponent_tmul, h1, zero_smul] at hd
-  change ⁅centralRegularComplexSplit s hs, (P).inclusion D⁆ = 0
-  calc
-    ⁅centralRegularComplexSplit s hs, (P).inclusion D⁆ =
-        -⁅(P).inclusion D, centralRegularComplexSplit s hs⁆ :=
-      (lie_skew _ _).symm
-    _ = 0 := by rw [hd, neg_zero]
+  exact ABPTV.compactRestriction_commutes («P» := originalSymplecticCartanPair n)
+    (centralOriginalOrdinaryCompactPairRestriction s hs)
+    (centralRegularComplexSplit s hs) (centralOriginalOrdinaryAdjoint_fixes_split s hs) D
 
 /-- The actual ordinary Levi with the full compact stabilizer action. -/
-def centralOriginalOrdinaryLeviPair : PairCoordinates B (G).levi where
+def centralOriginalOrdinaryLeviPair : GKCoordinates B (G).levi where
   inclusion :=
     { toFun D := ⟨(P).inclusion D,
         centralOriginalOrdinaryCompact_inclusion_mem_levi
@@ -231,7 +219,7 @@ def centralOriginalOrdinaryLeviPair : PairCoordinates B (G).levi where
 /-- The actual central ordinary parabolic, with the same full compact
 stabilizer. -/
 def centralOriginalOrdinaryParabolicPair :
-    PairCoordinates B
+    GKCoordinates B
       (centralOriginalOrdinaryParabolic s hs hpos μ hμ hlen hform) where
   inclusion :=
     (LieSubalgebra.inclusion
@@ -279,5 +267,19 @@ theorem centralOriginalOrdinaryRadicalCoaction_adjoint :
         (positiveRootSubalgebra (G).cartan (G).splitGrading).incl.toLinearMap :=
   letI := (P).adjoint
   (centralOriginalOrdinaryRadicalSubcomodule s hs hpos μ hμ hlen hform).subtype.map_coact
+
+instance (priority := 100) centralOrdinaryLeviPresentation :
+    (centralOriginalOrdinaryLeviPair s hs hpos μ hμ hlen hform).Presentation :=
+  (centralOrdinaryAmbientPresentation s hs).subalgebra
+    (centralOriginalOrdinaryLeviPair s hs hpos μ hμ hlen hform)
+    (centralOriginalOrdinaryLeviPair_inclusion s hs hpos μ hμ hlen hform)
+    (centralOriginalOrdinaryLeviPair_adjoint s hs hpos μ hμ hlen hform)
+
+instance (priority := 100) centralOrdinaryParabolicPresentation :
+    (centralOriginalOrdinaryParabolicPair s hs hpos μ hμ hlen hform).Presentation :=
+  (centralOrdinaryAmbientPresentation s hs).subalgebra
+    (centralOriginalOrdinaryParabolicPair s hs hpos μ hμ hlen hform)
+    (centralOriginalOrdinaryParabolicPair_inclusion s hs hpos μ hμ hlen hform)
+    (centralOriginalOrdinaryParabolicPair_adjoint s hs hpos μ hμ hlen hform)
 
 end ClassicalFPP.SectionFour

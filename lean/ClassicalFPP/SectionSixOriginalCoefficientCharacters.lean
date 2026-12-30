@@ -1,3 +1,4 @@
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionSixOriginalInducingCoordinates
 import ClassicalFPP.SectionFourInducingCoefficientComparison
 import ClassicalFPP.SectionSixSignatureLevels
@@ -5,6 +6,7 @@ import ClassicalFPP.SectionSixSignatureLevels
 /-! The prescribed original positive-level coefficient coordinates. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Matrix Module LieAlgebra Langlands.RealCoveringGroups
 open scoped Classical TensorProduct
 set_option maxRecDepth 2048
@@ -30,7 +32,7 @@ variable (E I F K : Type u) [Fintype E] [DecidableEq E] [Fintype I] [DecidableEq
   [FiniteDimensional ℝ (SignatureRealLieAlgebra E I F K)]
   [IsSemisimple ℝ (SignatureRealLieAlgebra E I F K)]
   [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra E I F K)]
-  (P : CartanPair A₀ (SignatureRealLieAlgebra E I F K))
+  (P : CartanPair A₀ (SignatureRealLieAlgebra E I F K)) [ρP : P.pairCoordinates.Presentation]
   (hθ : P.theta = signatureRealCartan E I F K) (D : CompactWeightData P)
   (hD : D.h = signatureStandardCompactCartan E I F K P)
 
@@ -52,9 +54,9 @@ theorem signaturePositiveLevel_compact_rank_pos (a : I → ℝ) (b : K → ℝ)
   have hp : 0 < Fintype.card (I ⊕ K) := Fintype.card_pos_iff.mpr ⟨p⟩
   simpa only [Fintype.card_sum] using hp
 
-variable (Q : ProperThetaStableParabolic P B) (C : BottomLayerCartan D Q)
-  {V : Type u} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction P V} {μ lambdaA : C.Weight}
-  (Z : CorrespondingLeviDatum C X μ lambdaA)
+variable (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
+  {X : HC.{u} ρP.pair} {μ lambdaA : C.Weight}
+  (Z : ABPTV.CorrespondingLeviDatum C X μ lambdaA)
   (a : I → ℝ) (b : K → ℝ) (ha : ∀ i, 0 ≤ a i) (hb : ∀ k, 0 ≤ b k)
   (hgrading : (Q.grading : ℂ ⊗[ℝ] SignatureRealLieAlgebra E I F K) =
     Complex.I ⊗ₜ[ℝ] signatureRotation E I F K a b)

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInductionStages
 import Mathlib.RepresentationTheory.Coinduced
 

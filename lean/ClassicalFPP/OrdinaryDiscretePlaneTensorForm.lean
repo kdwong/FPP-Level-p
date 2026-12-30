@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.OrdinaryDiscretePlaneTensor
 import ClassicalFPP.SectionFourPlaneDiscreteRationalCompactPoints
 import ClassicalFPP.SectionFourPlaneDiscreteSeriesHermitian
@@ -26,7 +27,7 @@ attribute [local instance] LieRing.ofAssociativeRing
 
 variable {B g I : Type*} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [Fintype I] [DecidableEq I]
-  {P : PairCoordinates B g} {X : GKModule P} {k : I → ℕ}
+  {P : GKCoordinates B g} [P.Presentation] {X : Representations P} {k : I → ℕ}
   {plane : I → g →ₗ⁅ℂ⁆ planeLie}
   {compact : I → planeOrthogonalCoordinateAlgebra →ₐc[ℂ] B}
   {chi : GroupLike ℂ B}
@@ -157,15 +158,19 @@ theorem exists_cartanEquiv_on (E : Finset I) (θ : g →ₗ⁅ℂ⁆ g)
         by_cases hb : (u i).1 = true
         · let n := (u i).2
           have hu : u i = (true, n) := Prod.ext hb rfl
-          simp [hu, hp, hT, hUp u i hi true n hu, neg_smul, smul_neg]
+          simp only [hu, planeDiscreteE_positive,smul_neg]
+          rw [hp u i true (n+1), hT, hUp u i hi true n hu, neg_smul]
         · have hfalse : (u i).1 = false := by cases h : (u i).1 <;> simp_all
           cases hn : (u i).2 with
           | zero =>
             have hu : u i = (false, 0) := Prod.ext hfalse hn
-            simp [hu]
+            simp only [hu,planeDiscreteE_negative_zero,planeDiscreteF_positive_zero]
+            rw [map_zero (place u i), map_zero, neg_zero, smul_zero]
           | succ m =>
             have hu : u i = (false, m + 1) := Prod.ext hfalse hn
-            simp [hu, hp, hT, hDown u i hi false m hu, smul_smul] <;> congr 1 <;> ring
+            simp only [hu,planeDiscreteE_negative_succ,smul_neg]
+            rw [map_smul (place u i), hp u i false m, map_smul T, hT, hDown u i hi false m hu]
+            module
       · change (T.comp l) ((TauCeti.basisOfIsSl2Triple plane_sl2 plane_sl2_spans) (1 : Fin 3)) =
           (s u • (l.comp planeInverseTransposeLieEquiv.toLinearEquiv.toLinearMap))
             ((TauCeti.basisOfIsSl2Triple plane_sl2 plane_sl2_spans) (1 : Fin 3))
@@ -176,15 +181,19 @@ theorem exists_cartanEquiv_on (E : Finset I) (θ : g →ₗ⁅ℂ⁆ g)
         by_cases hb : (u i).1 = false
         · let n := (u i).2
           have hu : u i = (false, n) := Prod.ext hb rfl
-          simp [hu, hp, hT, hUp u i hi false n hu, neg_smul, smul_neg]
+          simp only [hu, planeDiscreteF_negative,smul_neg]
+          rw [hp u i false (n+1), hT, hUp u i hi false n hu, neg_smul]
         · have htrue : (u i).1 = true := by cases h : (u i).1 <;> simp_all
           cases hn : (u i).2 with
           | zero =>
             have hu : u i = (true, 0) := Prod.ext htrue hn
-            simp [hu]
+            simp only [hu,planeDiscreteE_negative_zero,planeDiscreteF_positive_zero]
+            rw [map_zero (place u i), map_zero, neg_zero, smul_zero]
           | succ m =>
             have hu : u i = (true, m + 1) := Prod.ext htrue hn
-            simp [hu, hp, hT, hDown u i hi true m hu, smul_smul] <;> congr 1 <;> ring
+            simp only [hu,planeDiscreteF_positive_succ,smul_neg]
+            rw [map_smul (place u i), hp u i true m, map_smul T, hT, hDown u i hi true m hu]
+            module
       · change (T.comp l) ((TauCeti.basisOfIsSl2Triple plane_sl2 plane_sl2_spans) (2 : Fin 3)) =
           (s u • (l.comp planeInverseTransposeLieEquiv.toLinearEquiv.toLinearMap))
             ((TauCeti.basisOfIsSl2Triple plane_sl2 plane_sl2_spans) (2 : Fin 3))

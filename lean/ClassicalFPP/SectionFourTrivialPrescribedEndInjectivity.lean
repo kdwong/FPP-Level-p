@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourTrivialEndCompactMultiplicity
 import ClassicalFPP.SectionFourTrivialPrescribedWallCommonEvaluation
 import ClassicalFPP.SectionFourTrivialEndLowestNormalization
@@ -15,6 +17,7 @@ import ClassicalFPP.SectionFourTrivialEndPointCovariance
 import ClassicalFPP.SectionFourTrivialEndTensorComparison
 
 noncomputable section
+open Langlands.HarishChandra
 
 set_option quotPrecheck false
 
@@ -23,16 +26,32 @@ open ClassicalFPP.RationalComodule ClassicalFPP.SplitSymplecticEnd
 open scoped TensorProduct
 
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
+open private prescribedComplementaryNativeStage from
+  ClassicalFPP.SectionFourTrivialPrescribedStageModules
+
 set_option allowUnsafeReducibility true in
-attribute [local irreducible] prescribedComplementaryStandardModule prescribedWallRelativeEvaluation
-  prescribedWallRelativeStandardModule prescribedWallOriginalCompactRestriction lemma47SplitInducingCoefficient
+attribute [local reducible] prescribedComplementaryNativeStage
+  prescribedComplementaryStandardModule prescribedComplementaryNativeEvaluation
+
+open private prescribedWallEvaluatedStandard from
+  ClassicalFPP.SectionFourTrivialPrescribedWallModules
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallEvaluatedStandard evaluatedNormalizedInduction
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallRelativeEvaluation prescribedWallRestrictionMap
+
 
 private local instance (s : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin s) ℝ) := isKilling_sp
 private local instance (s : ℕ) :
@@ -58,8 +77,7 @@ local notation "x" => lemma47SplitAxis I e d
 local notation "E" => S.map (plateauTrivialLineAxis e)
 local notation "N" => (complementaryWallTimes x E).card
 
-variable
-    (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) (S.map (plateauTrivialLineAxis e)))
+variable (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) (S.map (plateauTrivialLineAxis e)))
     (href : ∀ u v : Fin (n + 1) ⊕ Fin (n + 1),
       OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (trivialLineMovingGrading (S.map (plateauTrivialLineAxis e))) u <
@@ -110,12 +128,11 @@ theorem prescribedEndWall_adjacent_injective
       (ComplementaryRootSignature.end Jend).Crosses (prescribedWallLabel e u) (prescribedWallLabel e z))
     (hx : (m : ℝ) + 1 < (t' Jend).re)
     (k : Fin R → ℕ) (hk : ∀ j, 0 < k j)
-    {U : Type} [AddCommGroup U] [Module ℂ U]
-    (H : HarishChandraAction (originalSymplecticCartanPair m) U) (hH : H.IsIrreducible)
-    (u₀ : U) (hu₀ : u₀ ≠ 0)
+    (H : HC.{0} (splitSymplecticPresentation m).pair) (hH : (ABPTV.inCoordinates (splitSymplecticPresentation m) H).IsIrreducible)
+    (u₀ : H.obj.V) (hu₀ : u₀ ≠ 0)
     (hscalar : ∀ M : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m H.compactAction M u₀ = ((m + 1 : ℕ) * M.trace) • u₀)
-    (hlower : ∀ M : symmetricMatrices (Fin m), H.lieAction
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) H).coaction M u₀ = ((m + 1 : ℕ) * M.trace) • u₀)
+    (hlower : ∀ M : symmetricMatrices (Fin m), H.obj.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower M)) u₀ = 0)
     (δ τ : CompactType C) (μ ν : Fin r → ℤ)
     (e₀ : EnlargedCompactWeight.Coordinates R j b m ≃ Fin r)
@@ -124,14 +141,14 @@ theorem prescribedEndWall_adjacent_injective
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ (W μ))
     (hτ : (originalNativeCompactWeightData r).IsHighestWeight τ (W ν))
     (hocc : τ.Occurs (compactPieriTensorCoaction δ (lemma47SymmetricSquare r))) :
-    let Z := lemma47SplitInducingCoefficient e d hd he (m + 1) k hk H.toGKModule
-    ∀ (A : @Quiver.Hom (GKModule.{0} (originalSymplecticCartanPair r).pairCoordinates)
+    let Z := lemma47SplitInducingCoefficient e d hd he (m + 1) k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)
+    ∀ (A : @Quiver.Hom (Representations.{0} (originalSymplecticCartanPair r).pairCoordinates)
         inferInstance (X Z false) (X Z true))
-      (T : @Quiver.Hom (GKModule.{0} P) inferInstance (V Z false) (V Z true)),
+      (T : @Quiver.Hom (Representations.{0} P) inferInstance (V Z false) (V Z true)),
       (∀ u : (X Z false).V,
-        Rmap Z true (GKModule.linearMap A u) = GKModule.linearMap T (Rmap Z false u)) →
+        Rmap Z true (Representations.linearMap A u) = Representations.linearMap T (Rmap Z false u)) →
       PrescribedEndLowestNormalization e d hd he S s href i t v q Z (m + 1) T →
-      Function.Injective (GKModule.compactMultiplicityMap κ ((ρ τ.action).comp κ) A) := by
+      Function.Injective (Representations.compactMultiplicityMap κ ((ρ τ.action).comp κ) A) := by
   classical
   intro Z A T hKS hnorm
   let aNorm := m + 1
@@ -140,7 +157,7 @@ theorem prescribedEndWall_adjacent_injective
   let π₁ := ρ (V Z true).coaction
   have habs := prescribedWall_abs_eq_iff_endBlockMap e d S hd he s href i Jend hcross
   let hEvaluations := prescribedEndWall_relativeEvaluations (n := r) (m := m) (R := R)
-    (j := j) (b := b) e d hd he S s href i t v q hcross aNorm k hk H.toGKModule
+    (j := j) (b := b) e d hd he S s href i t v q hcross aNorm k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)
   let hzero := Classical.choose hEvaluations
   have hP := Classical.choose_spec hEvaluations
   have hActiveFrame (u : I₁) : axes (.inl u) = f (.inl u) := by
@@ -238,7 +255,7 @@ theorem prescribedEndWall_adjacent_injective
   have hFromMultiplicity {W' : Type} [AddCommGroup W'] [Module ℂ W']
       (σ : Representation ℂ K W') (equiv : σ.Equiv (D.toRepresentation.comp f₀))
       (h : Function.Injective (IntertwiningMap.llcomp σ π₀ π₁ iKS)) :
-      ∃ z ∈ D.toSubmodule, GKModule.linearMap T (g z) ≠ 0 := by
+      ∃ z ∈ D.toSubmodule, Representations.linearMap T (g z) ≠ 0 := by
     let gPoint : Representation.IntertwiningMap (θWall.comp f₀) π₀ :=
       ⟨g.toLinearMap, fun p ↦ LinearMap.ext fun z ↦ g.isIntertwining _ _ p z⟩
     let inc : Representation.IntertwiningMap (D.toRepresentation.comp f₀) (θWall.comp f₀) :=
@@ -248,7 +265,7 @@ theorem prescribedEndWall_adjacent_injective
     have hComp : IntertwiningMap.llcomp σ π₀ π₁ iKS lift = 0 := by
       ext v
       have hv : (equiv v).val ∈ D.toSubmodule := (equiv v).property
-      have hT : GKModule.linearMap T (g (equiv v).val) = 0 := by
+      have hT : Representations.linearMap T (g (equiv v).val) = 0 := by
         by_contra hT
         exact hZero ⟨(equiv v).val, hv, hT⟩
       change iKS (g (equiv v).val) = 0
@@ -441,7 +458,7 @@ theorem prescribedEndWall_adjacent_injective
       exact (show (-1 : ℂ) ≠ 1 by norm_num) (mul_left_cancel₀ hn (h.trans (mul_one _).symm))
     let ρZ : Representation ℂ K₀ Z.V := pointRepresentation («B» := B x) Z.coaction
     have hρℓ (z : Z.V) : ρZ pℓ z = (-1 : ℂ) ^ (aNorm - 1) • z :=
-      prescribedEndReflection_coefficient e d hd he q aNorm k hk H.toGKModule z
+      prescribedEndReflection_coefficient e d hd he q aNorm k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H) z
     have hReflection₀ (u : I₁ → ℂ) (hu : u i₀ = 0) :
         θ₀ (σ₀ pℓ) u = (-1 : ℂ) ^ aNorm • u :=
       endNativeCompactType_reflection_axisKernel aNorm false i₀ (G₀ (σ₀ pℓ)) hℓ u hu

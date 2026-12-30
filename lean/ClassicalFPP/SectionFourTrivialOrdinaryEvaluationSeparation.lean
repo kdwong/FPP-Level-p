@@ -9,7 +9,6 @@ set_option quotPrecheck false
 
 open WithConv Representation TauCeti.Comodule
 open ClassicalFPP.RationalComodule
-open ClassicalFPP.SectionFour (PairCharacter)
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -23,9 +22,9 @@ universe u
 variable {A B g l : Type u}
   [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-  {P : PairCoordinates A g} {L : PairCoordinates B l}
+  {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
   (N : NormalizedData P L) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-  (Z : GKModule.{u} L) (χ : PairCharacter N.parabolicData.parabolicPair)
+  (Z : Representations.{u} L) (χ : PairCharacter N.parabolicData.parabolicPair)
 
 local notation "S" => (N.parameterFunctor χ hP).obj Z
 

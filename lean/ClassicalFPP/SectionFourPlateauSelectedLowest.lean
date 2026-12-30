@@ -1,16 +1,20 @@
+import AlgebraicFPP.Symplectic.LowestForType
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourPlateauSelectedWeight
 import ClassicalFPP.SectionFourZeroFactorLowest
 
 /-! The actual lowest compact type on the enlarged plateau. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 
 set_option autoImplicit false
 set_option quotPrecheck false
-set_option maxHeartbeats 1800000
+set_option maxHeartbeats 670000
 set_option maxRecDepth 4096
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
@@ -106,7 +110,6 @@ theorem plateauCut_whole_enlarged_weight {n p s j b : ℕ}
   change μ (Fin.cast hrank (u i)) = _
   simpa only [he, hshift, sub_zero] using hu i
 
-
 section SelectedFactor
 
 variable {n p s j b : ℕ} (μ : Fin n → ℤ) (hμ : Antitone μ)
@@ -117,13 +120,12 @@ variable {n p s j b : ℕ} (μ : Fin n → ℤ) (hμ : Antitone μ)
     (hcut : ∀ i, plateauCutValue a (signedContent μ i) = 0 ↔
       (site μ i).natAbs ≤ centralRank μ + 2 * p + 1)
     (hc : plateauCutValue a ∘ signedContent μ ≠ 0)
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction (originalSymplecticCartanPair n) V)
-    (δ : CompactType (compactSymplecticCoordinateAlgebra n)) (hX : X.IsIrreducible)
-    (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)
+    (X : HC.{0} (splitSymplecticPresentation n).pair)
+    (δ : CompactType (compactSymplecticCoordinateAlgebra n)) (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible)
+    (hlow : (originalNativeCompactWeightData n).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
     (hw : (originalNativeCompactWeightData n).IsHighestWeight δ
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))))
-    (h23 : Theorem23Statement (originalSymplecticCartanPair n))
+    (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair n))
 
 local notation "F" => plateauCutValue a
 local notation "c" => F ∘ signedContent μ
@@ -153,31 +155,32 @@ variable (S : LeviTensorFactors (plateauCutValue a ∘ signedContent μ)
   ((contentTransformBottomLayerInput n μ hμ (plateauCutValue a)
     (plateauCutValue_monotone a) (plateauCutValue_odd a ha) hc X δ hX hlow hw).selectedLevi h23).inducing)
 
-local notation "Y" => zeroGradeHarishChandraAction (d₀) (hd₀) S.W S.W_harishChandra
+local notation "Y" => zeroGradeObject (d₀) (hd₀) S.W S.W_harishChandra
 
 include hp hcut hlen hform in
 /-- The actual symplectic factor of the selected plateau Levi has an
 irreducible Harish-Chandra module with a lowest type of the enlarged weight. -/
 theorem plateauCut_selected_prescribed_lowest :
-    (Y).IsIrreducible ∧
+    (ABPTV.inCoordinates (splitSymplecticPresentation r) (Y)).IsIrreducible ∧
       ∃ (τ : CompactType (compactSymplecticCoordinateAlgebra r))
         (u : EnlargedCompactWeight.Coordinates (s + q) j b m ≃ Fin r),
-        (D₀).IsLowest (Y).compactAction τ ∧
+        (D₀).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation r) (Y)).coaction τ ∧
         (D₀).IsHighestWeight τ
           (originalNativeCompactWeight r (fun i ↦ (((w).row (u.symm i)) : ℂ))) := by
   have hmin := originalAdapted_zeroFactor_lowest (U := S.Y.V) (W := S.W.V)
     n μ hμ c hc (originalContentTransform_adapted n μ hμ F hm ho) (C)
     S.Y.coaction S.W.coaction (Z).inducing S.E S.E_bijective
     (Z).lowestType (Z).lowestWeight (Z).lowest
-  obtain ⟨σ, _, hlow₀, hhighest⟩ := hmin
-  obtain ⟨u, hu⟩ := plateauCut_selected_enlarged_weight μ hμ hp hlen hform a ha hcut hc
-    X δ hX hlow hw h23
+  refine hmin.elim fun σ hσ ↦ ?_
+  have hlow₀ := hσ.2.1
+  have hhighest := hσ.2.2
+  refine (plateauCut_selected_enlarged_weight μ hμ hp hlen hform a ha hcut hc
+    X δ hX hlow hw h23).elim fun u hu ↦ ?_
   let E := u.trans (finCongr (plateauCut_zero_card μ hμ hp a hcut).symm)
   let τ := zeroGradeCompactType (d₀) (hd₀) σ
-  refine ⟨zeroGradeHarishChandraAction_irreducible (d₀) (hd₀) S.W S.W_harishChandra S.W_irreducible,
+  refine ⟨zeroGradeObject_irreducible (d₀) (hd₀) S.W S.W_harishChandra S.W_irreducible,
     τ, E, ?_, ?_⟩
-  · exact Eq.mpr (congrArg (fun d ↦ (D₀).IsLowest d τ)
-      (zeroGradeHarishChandraAction_compactAction (d₀) (hd₀) S.W S.W_harishChandra)) hlow₀
+  · exact lowest_type_on_zeroGradeObject (d₀) (hd₀) S.W S.W_harishChandra τ hlow₀
   · have hrow : originalNativeCompactWeightCoordinates n (Z).lowestWeight ∘ (e).symm ∘ Sum.inr =
         fun i : Fin r ↦ (((w).row (E.symm i)) : ℂ) := by
       funext i

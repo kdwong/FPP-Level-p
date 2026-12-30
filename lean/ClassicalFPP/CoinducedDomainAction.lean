@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.CoinducedDomainEquiv
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedGroupAdjoint
 import ClassicalFPP.RetainedSmoothLocallyFiniteDifferential

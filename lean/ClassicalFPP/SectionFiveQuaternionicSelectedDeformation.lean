@@ -1,3 +1,4 @@
+import ClassicalFPP.SectionFiveQuaternionicKnappSteinData
 import ClassicalFPP.SectionFiveQuaternionicProposition52
 import ClassicalFPP.SectionThreeAlgebraicDeformation
 import ClassicalFPP.SectionThreeRealization
@@ -50,17 +51,17 @@ private local instance (r t : ℕ) : IsKilling ℂ
 
 /-- The given equivalence intertwines the two compact coactions. -/
 def preservesCompactCoaction {B l : Type} [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing l] [LieAlgebra ℂ l] {Q : PairCoordinates B l}
-    (U V : GKModule.{0} Q) (e : U.V ≃ₗ[ℂ] V.V) : Prop :=
+    [LieRing l] [LieAlgebra ℂ l] {Q : GKCoordinates B l} [Q.Presentation]
+    (U V : Representations.{0} Q) (e : U.V ≃ₗ[ℂ] V.V) : Prop :=
   e.toLinearMap.rTensor B ∘ₗ U.coact = V.coact ∘ₗ e.toLinearMap
 
 section DeformationData
 
 variable {A₀ g₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀]
-  (P : PairCoordinates (ℂ ⊗[ℝ] A₀) (ℂ ⊗[ℝ] g₀))
+  (P : GKCoordinates (ℂ ⊗[ℝ] A₀) (ℂ ⊗[ℝ] g₀)) [P.Presentation]
   {K : Type} [Group K] (κ : K →* WithConv ((ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ))
-  (S : ℝ → GKModule.{0} P) (δ τ : CompactType A₀)
+  (S : ℝ → Representations.{0} P) (δ τ : CompactType A₀)
 local notation "g" => ℂ ⊗[ℝ] g₀
 local notation "ρ₀" => (pointRepresentation (S 0).coaction).comp κ
 local notation "lowestRep" => (pointRepresentation δ.action).comp κ
@@ -99,13 +100,13 @@ structure SelectedCompactFamily : Type 1 where
   detecting_form_symmetric : detecting_form.IsSymm
   detecting_form_positive : ∀ u, u ≠ 0 → 0 < (detecting_form u u).re
   detecting_form_invariant : ∀ k u w, detecting_form (ν k u) (ν k w) = detecting_form u w
-  selected : Ray → GKModule.{0} P
+  selected : Ray → Representations.{0} P
   selected_irreducible : ∀ t : Ray, (selected t).IsIrreducible
   selected_admissible : ∀ t : Ray, HasFiniteMultiplicities (selected t).coaction
-  selected_subquotient : ∀ t : Ray, GKModule.IsSubquotient (selected t) (S t.val)
+  selected_subquotient : ∀ t : Ray, Representations.IsSubquotient (selected t) (S t.val)
   selected_lowest : ∀ t : Ray, δ.Occurs (selected t).coaction
-  selected_unique : ∀ (t : Ray) (Y : GKModule.{0} P),
-    Y.IsIrreducible → GKModule.IsSubquotient Y (S t.val) →
+  selected_unique : ∀ (t : Ray) (Y : Representations.{0} P),
+    Y.IsIrreducible → Representations.IsSubquotient Y (S t.val) →
       δ.Occurs Y.coaction → Nonempty (selected t ≅ Y)
   selected_semisimple : ∀ t : Ray,
     IsSemisimpleRepresentation ((pointRepresentation (selected t).coaction).comp κ)
@@ -198,17 +199,26 @@ end DeformationData
 
 /-- Specialization to the two compact groups of real points. -/
 abbrev QuaternionicSelectedFamily (s m : ℕ)
-    (S : ℝ → GKModule.{0} (originalQuaternionicSymplecticCartanPair (s + m) s).pairCoordinates)
+    (S : ℝ → Representations.{0} (originalQuaternionicSymplecticCartanPair (s + m) s).pairCoordinates)
     (δ τ : CompactType (quaternionicCompactProductCoordinateAlgebra (s + m) s)) :=
   SelectedCompactFamily (originalQuaternionicSymplecticCartanPair (s + m) s).pairCoordinates
     (productPointHom R[s + m] R[s]
       (CompactRealPoints.pointHom R[s + m]) (CompactRealPoints.pointHom R[s])) S δ τ
 
-/-- The selected family for the ordinary standard modules along the given ray. -/
-abbrev QuaternionicSelectedDeformation (s m : ℕ) (lam : Weight s)
+/-- The selected deformation together with uniqueness of the constituent
+carrying the specified lowest type in every ordering of the inducing
+parameters. -/
+structure QuaternionicSelectedDeformation (s m : ℕ) (lam : Weight s)
     (F : QuaternionicDeformationParameters s m lam)
-    (δ τ : CompactType (quaternionicCompactProductCoordinateAlgebra (s + m) s)) :=
-  QuaternionicSelectedFamily s m
-    (fun v ↦ quaternionicResidualOrdinaryStandardModule s m lam (F.exponentsAt v)) δ τ
+    (δ τ : CompactType (quaternionicCompactProductCoordinateAlgebra (s + m) s))
+    extends SelectedCompactFamily (originalQuaternionicSymplecticCartanPair (s + m) s).pairCoordinates
+      (productPointHom R[s + m] R[s]
+        (CompactRealPoints.pointHom R[s + m]) (CompactRealPoints.pointHom R[s]))
+      (fun v ↦ quaternionicResidualOrdinaryStandardModule s m lam (F.exponentsAt v)) δ τ where
+  selected_unique_chamber : ∀ (t : Ray) (a : QuaternionicOrdinaryChamber s)
+      (Y : Representations.{0} (originalQuaternionicSymplecticCartanPair (s + m) s).pairCoordinates),
+    Y.IsIrreducible →
+    Representations.IsSubquotient Y (quaternionicChamberStandardModule s m lam (F.exponentsAt t.val) a) →
+    δ.Occurs Y.coaction → Nonempty (selected t ≅ Y)
 
 end ClassicalFPP.SectionFive

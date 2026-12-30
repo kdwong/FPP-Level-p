@@ -10,6 +10,7 @@ open scoped Quaternion
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 800000
+set_option synthInstance.maxHeartbeats 180000
 
 namespace ClassicalFPP.SectionFive
 
@@ -74,12 +75,15 @@ theorem endQuaternionIntertwiner_axis_scalar (hJ : Continuous J)
     _ = (2 * (x + m))⁻¹ • ((2 * (x + m)) • J (Qbar * ContinuousMap.const S w)) := by
       apply ContinuousMap.ext
       intro ζ
-      simp only [ContinuousMap.smul_apply, smul_smul, inv_mul_cancel₀ hc, one_smul]
+      change _ = (2 * (x + m))⁻¹ • ((2 * (x + m)) • J (Qbar * ContinuousMap.const S w) ζ)
+      rw [smul_smul, inv_mul_cancel₀ hc, one_smul]
     _ = (2 * (x + m))⁻¹ • ((2 * (m - x)) • (Qbar * ContinuousMap.const S w)) := by rw [h]
     _ = _ := by
       apply ContinuousMap.ext
       intro ζ
-      simp only [ContinuousMap.smul_apply, smul_smul, hcoef]
+      let v := (Qbar * ContinuousMap.const S w) ζ
+      change (2 * (x + m))⁻¹ • ((2 * (m - x)) • v) = ((m - x) / (m + x)) • v
+      rw [smul_smul, hcoef]
 
 theorem endQuaternionIntertwiner_column_scalar (hJ : Continuous J)
     (h0 : ∀ w, J (ContinuousMap.const S w) = ContinuousMap.const S w)

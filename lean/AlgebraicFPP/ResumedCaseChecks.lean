@@ -1,0 +1,15 @@
+import SharedGK.Modules.Basic
+import ClassicalFPP.SectionFiveQuaternionicLemma51Positive
+import AlgebraicFPP.RealFirstLevel
+import ClassicalFPP.SectionFourTrivialDescendingWallSequence
+import AlgebraicFPP.AngularOrdinaryExchange
+import AlgebraicFPP.StarSelectedComponent
+import AlgebraicFPP.Star
+
+#print axioms ClassicalFPP.SectionFive.original_lemma51_positive_ranks
+#print axioms ClassicalFPP.SectionNine.TypeBD.Matrices.firstLevel_of_spectral_transfer
+#print axioms ClassicalFPP.SectionFour.ComplementaryWallSequence.exists_descending_compactRefinements
+#print axioms ClassicalFPP.OrdinaryGrading.regular_split_exchange
+#print axioms ClassicalFPP.SectionEight.DiagonalChamber.selected_component
+#print axioms ClassicalFPP.ABPTV.star_whole
+#print axioms ClassicalFPP.ABPTV.star_proper

@@ -1,3 +1,6 @@
+import AlgebraicFPP.Symplectic.CanonicalRange
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCSectionThree
 import ClassicalFPP.SectionFiveUnitaryChain
 import ClassicalFPP.SectionFiveGap
 import ClassicalFPP.SectionFiveBlocks
@@ -7,6 +10,7 @@ import ClassicalFPP.SectionThreeGoodRangeRealization
 /-! From the absolute gap to the simultaneous deformation of the retained lines. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra ClassicalFPP.SectionThree ClassicalFPP.SectionFour
 open scoped TensorProduct Classical
 set_option autoImplicit false
@@ -16,38 +20,54 @@ set_option maxHeartbeats 500000
 namespace ClassicalFPP.SectionFive
 
 section Segments
-variable {A g V ι : Type} [CommRing A] [HopfAlgebra ℝ A]
+variable {A g ι : Type} [CommRing A] [HopfAlgebra ℝ A]
   [LieRing g] [LieAlgebra ℝ g] [FiniteDimensional ℝ g]
   [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)] [Fintype ι]
-  [AddCommGroup V] [Module ℂ V] {P : CartanPair A g} (X : HarishChandraAction P V)
+  {P : CartanPair A g} [ρP : P.pairCoordinates.Presentation] (X : HC.{0} ρP.pair)
 
 /-- Induction in stages for the nonempty initial segments of positive
 contents. The same signed parameter is used for every segment. -/
 def SelectedSegments (c v : ι → ℝ) : Prop :=
   ∀ t : ℝ, 0 < t → (∃ i, t ≤ c i) →
     ∃ (B : Type) (_ : CommRing B) (_ : HopfAlgebra ℂ B)
-      (Q : ProperThetaStableParabolic P B) (Z : SelectedCohomologicalDatum Q X)
-      (E : ClassicalSegmentCoordinates Q Z.parameter ι),
+      (Q : ProperThetaStableParabolic P B) (T : Q.ambientPair.Presentation),
+      letI := T
+      ∃ (Z : ABPTV.SelectedCohomologicalDatum Q X) (E : ClassicalSegmentCoordinates Q Z.parameter ι),
       (∀ i, i ∈ E.segment ↔ t ≤ c i) ∧
       ∀ i, (E.basis.repr (Z.parameter + Q.rhoU) i).re = v i
 
-theorem no_separated_segment (hX : X.IsIrreducible)
-    (hno : ¬ X.HasProperWeaklyGoodRangeRealization)
-    (hgood : ∀ (B : Type) [CommRing B] [HopfAlgebra ℂ B]
-      (Q : ProperThetaStableParabolic P B), GoodRangeInductionIrreducibilityStatement Q)
-    {c v : ι → ℝ} (hseg : SelectedSegments X c v)
+end Segments
+
+section Canonical
+variable {A g ι : Type} [CommRing A] [HopfAlgebra ℝ A]
+  [LieRing g] [LieAlgebra ℝ g] [FiniteDimensional ℝ g]
+  [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)] [Fintype ι]
+  [Algebra.FiniteType ℂ (ℂ ⊗[ℝ] A)] {P : CartanPair A g}
+  (ha : RationalComodule.IsLinearlyReductive.{0} (ℂ ⊗[ℝ] A))
+  (X : HC.{0} (ABPTV.ambient P ha))
+
+/-- Under the hypothesis excluding weakly good induction, the shifted
+coordinates cannot separate along the indicated compact segment. -/
+theorem no_separated_segment
+    (hX : letI := ABPTV.ambientPresentation P ha
+          (ABPTV.inCoordinates (P := P.pairCoordinates) (ABPTV.ambientPresentation P ha) X).IsIrreducible)
+    (hno : ¬ ABPTV.HasProperWeaklyGood ha X)
+    (hgood : ABPTV.GoodRangeSimple (P := P) ha)
+    {c v : ι → ℝ}
+    (hseg : SelectedSegments (ρP := ABPTV.ambientPresentation P ha) X c v)
     {ℓ h : ℝ} (gap : AbsoluteSpectralGap (Set.range fun i ↦ |v i|) ℓ h)
     (hb : ∀ i, (h ≤ c i → h ≤ v i) ∧ (c i < h → |v i| ≤ ℓ)) : False := by
   obtain ⟨i, hi⟩ := gap.upper_mem
   have hh : 0 < h := by linarith [gap.nonneg, gap.width]
   have hc : h ≤ c i := le_of_not_gt fun hlt ↦ by linarith [(hb i).2 hlt, gap.width]
-  obtain ⟨B, _, _, Q, Z, E, he, hv⟩ := hseg h hh ⟨i, hc⟩
-  exact hno (Z.separated_classical_realization E hX (hgood B Q) ⟨i, (he i).mpr hc⟩ hh
+  obtain ⟨B, _, _, Q, T, Z, E, he, hv⟩ := hseg h hh ⟨i, hc⟩
+  letI := T
+  exact hno (ABPTV.realization_of_separated_induction ha Z E hX hgood hh
     (show ℓ < h by linarith [gap.width])
     (fun j hj ↦ (hv j).symm ▸ (hb j).1 ((he j).mp hj))
-    (fun j hj ↦ (hv j).symm ▸ (hb j).2 (lt_of_not_ge fun ht ↦ hj ((he j).mpr ht)))).2
+    (fun j hj ↦ (hv j).symm ▸ (hb j).2 (lt_of_not_ge fun ht ↦ hj ((he j).mpr ht))))
 
-end Segments
+end Canonical
 
 /-- The second coordinate of a retained pair has content (k+1)/2.
 This includes the common zero tail. -/

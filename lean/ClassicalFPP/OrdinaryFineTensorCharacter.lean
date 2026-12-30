@@ -31,7 +31,7 @@ private theorem tensor_zero_of_basis_components
 variable {B g : Type} {U W J : Type*} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g]
   [AddCommGroup U] [Module ℂ U] [AddCommGroup W] [Module ℂ W]
-  {P : PairCoordinates B g}
+  {P : GKCoordinates B g} [P.Presentation]
 
 /-- A nonzero occurrence in a tensor product with a character basis
 has a single injective character component. At every point acting
@@ -39,7 +39,7 @@ trivially on the first factor, that character acts on the entire
 original fine representation. The character component is chosen once,
 before quantifying over the points. -/
 theorem fine_tensor_residual_character
-    (gamma : GKModule.{0} P) (weight : Module.Dual ℂ g)
+    (gamma : Representations.{0} P) (weight : Module.Dual ℂ g)
     (hgamma : IsFineAt gamma weight)
     (dU : TauCeti.Comodule ℂ B U) (dW : TauCeti.Comodule ℂ B W)
     (b : Module.Basis J ℂ W) (chi : J → GroupLike ℂ B)

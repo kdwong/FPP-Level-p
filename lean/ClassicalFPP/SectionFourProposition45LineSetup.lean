@@ -51,7 +51,7 @@ theorem zeroSignOrdinaryRay_exists_affine
     let Z := centralSubsetSignModule S.val
     let z := zeroMovingLineDirection (zeroSignRayLines ν h)
     let χ (t : ℂ) : PairCharacter (N).induction.parabolicData.parabolicPair := (N).split.character (ν + t • z)
-    let X (t : ℂ) : GKModule.{0} (P₀).pairCoordinates := ((N).induction.parameterFunctor (χ t) (P₀).preservesBracket).obj Z
+    let X (t : ℂ) : Representations.{0} (P₀).pairCoordinates := ((N).induction.parameterFunctor (χ t) (P₀).preservesBracket).obj Z
     let ev (t : ℂ) : (X t).V →ₗ[ℂ] Z.V := (N).induction.parameterEvaluation (P₀).preservesBracket (χ t) Z
     ∃ E : ∀ t, (X 0).V ≃ₗ[ℂ] (X t).V,
       (∀ t, (E t).toLinearMap.rTensor (ℂ ⊗[ℝ] compactCoordinates) ∘ₗ (X 0).coact =
@@ -131,7 +131,7 @@ theorem zeroSignOrdinaryRay_exists_detectingTensor
     let Z := centralSubsetSignModule S.val
     let z := zeroMovingLineDirection (zeroSignRayLines ν h)
     let χ (t : ℂ) : PairCharacter (N).induction.parabolicData.parabolicPair := (N).split.character (ν + t • z)
-    let X (t : ℂ) : GKModule.{0} (P₀).pairCoordinates := ((N).induction.parameterFunctor (χ t) (P₀).preservesBracket).obj Z
+    let X (t : ℂ) : Representations.{0} (P₀).pairCoordinates := ((N).induction.parameterFunctor (χ t) (P₀).preservesBracket).obj Z
     let ev (t : ℂ) : (X t).V →ₗ[ℂ] Z.V := (N).induction.parameterEvaluation (P₀).preservesBracket (χ t) Z
     ∀ E : ∀ t, (X 0).V ≃ₗ[ℂ] (X t).V,
     ∀ hE : ∀ t, (E t).toLinearMap.rTensor complexCompactCoordinates ∘ₗ (X 0).coact =
@@ -254,12 +254,12 @@ theorem zeroSignOrdinaryRay_exists_detectingTensor
     apply TensorProduct.ext'
     intro B u
     change ev 0 (π 1 (L B) (j₀ u) - π 0 (L B) (j₀ u)) = _
-    rw [map_sub, heval, heval, hl]
+    refine (map_sub (ev 0) _ _).trans ?_
+    refine (congrArg₂ Sub.sub (heval 1 B u) (heval 0 B u)).trans ?_
     simp only [LinearMap.sub_apply, zeroSignEvaluatedLowerAction_tmul]
-    run_tac Lean.Elab.Tactic.withMainContext do
-      let some (_, lhs, _) := (← Lean.Elab.Tactic.getMainTarget).eq?
-        | throwError "Expected an equality"
-      Lean.Elab.Tactic.closeMainGoal `rfl (← Lean.Meta.mkEqRefl lhs)
+    exact congrArg₂ Sub.sub
+      (congrArg (fun H ↦ ev 1 ((X 1).action H (b 1 u))) (hl B))
+      (congrArg (fun H ↦ ev 0 ((X 0).action H (b 0 u))) (hl B))
   have hval := LinearMap.congr_fun heq x.val
   have hyRange : y.val ∈ LinearMap.range (noncompact.subtype.rTensor (Fin δ.dim → ℂ)) :=
     movingSign_noncompactTensor_mem_range δ F.toLinearMap x.val
@@ -325,11 +325,11 @@ private def zeroSignKnappSteinRankOneRestriction {V : Type}
     let E (d : ZeroSignRegularFlag r) := (ε d).comp ((O).parameterEvaluation (P₀).preservesBracket χ (U d))
     let J := zeroSignFlagWallRankOneLieHom c hc (fun h ↦ (ne_of_lt hpq) (congrArg (w a'.val) h))
     ∀ (e : I v a ≅ T.obj (U a')) (e' : I v b ≅ T.obj (U b')),
-      (E a').comp (GKModule.linearMap e.hom) = ev v a →
-      (E b').comp (GKModule.linearMap e'.hom) = ev v b →
+      (E a').comp (Representations.linearMap e.hom) = ev v a →
+      (E b').comp (Representations.linearMap e'.hom) = ev v b →
       ∃ A₁ : U a' ⟶ U b',
         (∀ x ∈ ((U a').action (J RealPlane.planeH)).eigenspace
-          (zeroSignWallParity S p q : ℂ), ε b' (GKModule.linearMap A₁ x) = ε a' x) ∧
+          (zeroSignWallParity S p q : ℂ), ε b' (Representations.linearMap A₁ x) = ε a' x) ∧
         F.operator v a b hReg ≫ e'.hom = e.hom ≫ T.map A₁
 
 set_option maxRecDepth 4200 in
@@ -345,7 +345,10 @@ rank-one scalar denominators have no zeros in the closed positive
 half-plane. The cocycle and the regular values at parameter zero are
 the algebraic specializations of Knapp--Stein II, Lemma 8.3,
 Theorem 8.4 and Proposition 8.5. -/
-theorem zeroSignFlag_normalized_knappStein_family {V : Type}
+theorem zeroSignFlag_normalized_knappStein_family
+    (hIntegrals : SplitFlagSeries.NormalizedStandardIntegralsStatement)
+    (hSplitImage : PositiveSplitIntertwinerStatement)
+    {V : Type}
     (S : Finset (Fin r)) (rayParameter : V → Module.Dual ℂ (Fin r → ℂ))
     (hreal : ∀ v i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate (rayParameter v) i).im = 0) :
     let w := OrdinaryInduction.splitDiagonalWeights (R := ℝ) (I := Fin r)
@@ -385,9 +388,9 @@ theorem zeroSignFlag_normalized_knappStein_family {V : Type}
           ∀ (e : X v a ≅ G.obj U),
             ((M.parameterEvaluation hQ ξ Z).comp
               (outerData.parameterEvaluation (P₀).preservesBracket χ U)).comp
-                (GKModule.linearMap e.hom) = ev v a →
-            ∀ {k : ℕ} {T : Fin k → GKModule.{0} (lemma47SplitLeviPair c)}
-              (B : Bicone T), B.IsBilimit → (∀ t, (T t).IsIrreducible) →
+                (Representations.linearMap e.hom) = ev v a →
+            ∀ {k : ℕ} {T : Fin k → Representations.{0} (lemma47SplitLeviPair c)}
+              (B : Bicone T), (∀ t, (T t).IsIrreducible) →
               ∀ (eT : U ≅ B.pt) (t : Fin k),
                 SectionThree.PositiveLanglandsImage (originalNativeCompactWeightData r)
                   (G.map (B.ι t ≫ eT.inv) ≫ e.inv ≫ F.operator v a b hab) := by
@@ -398,7 +401,7 @@ theorem zeroSignFlag_normalized_knappStein_family {V : Type}
       (D.coeff a).projection (D.coeff a).module :=
     fun a ↦ DiscreteSplitFibre.minimal a.property _
   have hd : ∀ a, (D.coeff a).Discrete := fun a ↦ SplitFibre.Discrete.direct (C := D.coeff a) (hc a)
-  let R : D.NormalizedValues := Classical.choice (SplitFlagSeries.normalized_standard_integrals D
+  let R : D.NormalizedValues := Classical.choice (hIntegrals D
     (zeroSignRestriction_surjective r) hd)
   intro w Flag X x ev
   refine ⟨R.family, R.trans, R.forward, R.compactInvariant, ?_, ?_⟩
@@ -421,8 +424,8 @@ theorem zeroSignFlag_normalized_knappStein_family {V : Type}
       (congrArg (fun a : ℂ ↦ y ∈ (A.standard.action H).eigenspace a)
         (Int.cast_natCast (zeroSignWallParity S p q))) hy)
   · intro a Z v b hreg c hr hopp hpos f hf ψ hψ hu
-    intro _ _ _ _ _ _ _ e he k U B _ hi eT t
-    exact SplitFlagSeries.NormalizedValues.long_image D R (hc a)
+    intro _ _ _ _ _ _ _ e he k U B hi eT t
+    exact SplitFlagSeries.NormalizedValues.long_image (hSplitImage := hSplitImage) D R (hc a)
       (v := v) (a := a) (t := b) hreg hopp (minimalZeroStage c f hf hr Z)
       (minimalZeroStage_zero c f hf hr Z) hpos ψ hψ
       (fun i ↦ (hu i).symm.trans (Complex.ext rfl (hreal v i))) e he B hi eT t
@@ -430,7 +433,7 @@ theorem zeroSignFlag_normalized_knappStein_family {V : Type}
 set_option allowUnsafeReducibility true in
 attribute [local reducible] originalNativeCompactWeightData
 open scoped CategoryTheory.MonObj in
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 7500000 in
 theorem moving_sign_lines_compact_gallery
     (S : Set.powersetCard (Fin r) j)
     (ν : Module.Dual ℂ (Fin r → ℂ)) (hν : OrdinaryInduction.ZeroFinePrincipalData.IsDominant ν)
@@ -438,7 +441,7 @@ theorem moving_sign_lines_compact_gallery
     (ℓ h : ℝ) (hℓ : 0 ≤ ℓ) (hgap : ℓ + 1 < h)
     (hfixed : ∀ i, let x := (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).re
       0 ≤ x ∧ (x ≤ ℓ ∨ h ≤ x))
-    {S₁ S₂ : SignDeformationRay → GKModule.{0} (P₀).pairCoordinates}
+    {S₁ S₂ : SignDeformationRay → Representations.{0} (P₀).pairCoordinates}
     {δ : CompactType (compactSymplecticCoordinateAlgebra r)}
     (D₀ : MovingSignSelectedLong S₁ S₂ δ) :
     let Z₀ := centralSubsetSignModule S.val
@@ -455,7 +458,7 @@ theorem moving_sign_lines_compact_gallery
     let evFlag (v : SignDeformationRay) (a : Flag) :=
       (zeroSignFlagNormalizedData a.val).parameterEvaluation (P₀).preservesBracket
         (zeroSignFlagParameter a.val a.property (rayParameter v)) Z₀
-    let fibreHom (A B : GKModule.{0} (P₀).pairCoordinates) :=
+    let fibreHom (A B : Representations.{0} (P₀).pairCoordinates) :=
       letI := A.coaction
       letI := B.coaction
       TauCeti.Comodule.Hom ℂ (ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra r) A.V B.V
@@ -475,8 +478,8 @@ theorem moving_sign_lines_compact_gallery
     (∀ v a, Function.Bijective (jFlag v a)) →
     (∀ v a z, evFlag v₀ a (jFlag v a z) = evFlag v a z) →
     (∀ κ v (t : signMultiplicity κ (D₀.source v)) u,
-      jFlag v first (GKModule.linearMap (inc v) (t u)) =
-        GKModule.linearMap (inc v₀) (sq κ v t u)) →
+      jFlag v first (Representations.linearMap (inc v) (t u)) =
+        Representations.linearMap (inc v₀) (sq κ v t u)) →
     Nonempty (∀ κ : CompactType (compactSymplecticCoordinateAlgebra r),
       ExteriorTensorDetInverseEmbedding κ → MovingSignCompactGallery D₀ κ) := by
   classical
@@ -634,7 +637,7 @@ theorem moving_sign_lines_compact_gallery
         (XFlag v a).V (XFlag v₀ a).V _ _ _ _ _ _ (XFlag v a).coaction _ _ (XFlag v₀ a).coaction
         (jFlag v a))
   let mult (κ : CompactType (compactSymplecticCoordinateAlgebra r))
-      {X Y : GKModule.{0} (P₀).pairCoordinates} (F : X ⟶ Y) :=
+      {X Y : Representations.{0} (P₀).pairCoordinates} (F : X ⟶ Y) :=
     signMultiplicityMap κ F
   have hFirst (v : SignDeformationRay) : KS.regular v first (path 0) :=
     hRegCone v _ _ (fun p q hpq _ ↦ hStartDominant v p q hpq)
@@ -673,8 +676,8 @@ theorem moving_sign_lines_compact_gallery
           (congrArg (fun z ↦ -c k + z) (mul_neg t.val (d k)).symm))
     simp only [hShift, hEq, add_sub_add_right_eq_sub]
   have hMoveCompact (v : SignDeformationRay) (z : (XFlag v first).V) :
-      GKModule.linearMap (B v₀) (jFlag v first z) =
-        jFlag v (path 0) (GKModule.linearMap (B v) z) :=
+      Representations.linearMap (B v₀) (jFlag v first z) =
+        jFlag v (path 0) (Representations.linearMap (B v) z) :=
     hKSCompact v v₀ first (path 0) (hFirst v) (hFirst v₀)
       (hMoveEqual v) (jFlag v first) (jFlag v (path 0)) (heFlag v first) (heFlag v (path 0)) z
   have hB (κ : CompactType (compactSymplecticCoordinateAlgebra r)) (v : SignDeformationRay) :
@@ -685,10 +688,10 @@ theorem moving_sign_lines_compact_gallery
     apply DFunLike.ext
     intro u
     have hinc := hInc κ v t u
-    change jFlag v (path 0) (GKModule.linearMap (B v) (GKModule.linearMap (inc v) (t u))) =
-      GKModule.linearMap (B v₀) (GKModule.linearMap (inc v₀) (sq κ v t u))
-    exact (hMoveCompact v (GKModule.linearMap (inc v) (t u))).symm.trans
-      (congrArg (GKModule.linearMap (B v₀)) hinc)
+    change jFlag v (path 0) (Representations.linearMap (B v) (Representations.linearMap (inc v) (t u))) =
+      Representations.linearMap (B v₀) (Representations.linearMap (inc v₀) (sq κ v t u))
+    exact (hMoveCompact v (Representations.linearMap (inc v) (t u))).symm.trans
+      (congrArg (Representations.linearMap (B v₀)) hinc)
   have hForward (v : SignDeformationRay) (a b : Fin (nWall + 1)) (hab : a ≤ b) :=
     KS.regular_of_adjacent hRegularComp v path (hAdjacent v) a b hab
   have hLocal (κ : CompactType (compactSymplecticCoordinateAlgebra r))
@@ -704,16 +707,16 @@ theorem moving_sign_lines_compact_gallery
       p q (hpWall a) (hqWall a) (hAdjacent v a) (hPathLeft a) (hPathRight a)
       (hKeep t) (hSides a).1 (hSupport a) hpos (eL a v) (eR a v)
       (LinearMap.ext fun z ↦
-        (LinearMap.congr_fun (heWallLeft t v) (GKModule.linearMap (ePathLeft a v).hom z)).trans
+        (LinearMap.congr_fun (heWallLeft t v) (Representations.linearMap (ePathLeft a v).hom z)).trans
           (LinearMap.congr_fun (hePathLeft a v) z))
       (LinearMap.ext fun z ↦
-        (LinearMap.congr_fun (heWallRight t v) (GKModule.linearMap (ePathRight a v).hom z)).trans
+        (LinearMap.congr_fun (heWallRight t v) (Representations.linearMap (ePathRight a v).hom z)).trans
           (LinearMap.congr_fun (hePathRight a v) z))
     refine Exists.elim hComparison fun F hF ↦ ?_
     have hνu : zeroSignWallCorootParameter p q (rayParameter v) = (coroot (xRay v) p q : ℂ) :=
       zeroSignWallCorootParameter_of_real p q (rayParameter v) (hRayReal v)
     have hn := (WOut a).parameterEvaluation_map (P₀).preservesBracket (Wχ a) (ULeft a v) F
-    have hlift := congrArg GKModule.linearMap hF.2
+    have hlift := congrArg Representations.linearMap hF.2
     exact zeroSignFlagStage_outerFactor_injective (WL a) (wall a) (fWall t) (hfWall t)
       (hLeftRegular t) (fun i j hij ↦ (hKeep t i j hij).1) (hpWall a) (hqWall a) (hSupport a)
       (rayParameter v) S.val (coroot (xRay v) p q) (hBound v a) hνu κ
@@ -723,7 +726,7 @@ theorem moving_sign_lines_compact_gallery
       (LinearMap.ext fun z ↦
         (congrArg ((WOut a).parameterEvaluation (P₀).preservesBracket (Wχ a) (URight a v))
           (LinearMap.congr_fun hlift z)).trans
-            (LinearMap.congr_fun hn (GKModule.linearMap (eL a v).hom z)))
+            (LinearMap.congr_fun hn (Representations.linearMap (eL a v).hom z)))
   have gallery (κ : CompactType (compactSymplecticCoordinateAlgebra r))
       (hκ : ExteriorTensorDetInverseEmbedding κ) : MovingSignCompactGallery D₀ κ := by
     let e' (v : SignDeformationRay) : D₀.target v ≅ XFlag v (path (Fin.last nWall)) :=
@@ -749,9 +752,9 @@ private theorem zeroSign_conclusion_of_selected_fibre
     (hlen : r = j + b) (S : Set.powersetCard (Fin r) j)
     (ν : Module.Dual ℂ (Fin r → ℂ)) (h : ℝ)
     (hreal : ∀ i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).im = 0)
-    {Y : GKModule.{0} (P₀).pairCoordinates}
+    {Y : Representations.{0} (P₀).pairCoordinates}
     (q₀ : zeroSignOrdinaryRay S ν h 0 ⟶ Y)
-    (hq₀ : Function.Surjective (GKModule.linearMap q₀))
+    (hq₀ : Function.Surjective (Representations.linearMap q₀))
     (δ τ : CompactType (compactSymplecticCoordinateAlgebra r))
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ
       (originalNativeCompactWeight r (fun i ↦ ((if i.val < j then 1 else 0 : ℤ) : ℂ))))
@@ -768,14 +771,14 @@ private theorem zeroSign_conclusion_of_selected_fibre
       let Z := centralSubsetSignModule S.val
       let z := zeroMovingLineDirection (zeroSignRayLines ν h)
       let χ (t : ℂ) : PairCharacter (N).induction.parabolicData.parabolicPair := (N).split.character (ν + t • z)
-      let X (t : ℂ) : GKModule.{0} (P₀).pairCoordinates := ((N).induction.parameterFunctor (χ t) (P₀).preservesBracket).obj Z
+      let X (t : ℂ) : Representations.{0} (P₀).pairCoordinates := ((N).induction.parameterFunctor (χ t) (P₀).preservesBracket).obj Z
       let ev (t : ℂ) : (X t).V →ₗ[ℂ] Z.V := (N).induction.parameterEvaluation (P₀).preservesBracket (χ t) Z
       ∀ (E : ∀ t, (X 0).V ≃ₗ[ℂ] (X t).V),
         (∀ t, (E t).toLinearMap.rTensor (ℂ ⊗[ℝ] compactCoordinates) ∘ₗ (X 0).coact =
           (X t).coact ∘ₗ (E t).toLinearMap) →
         (∀ (t : ℂ) (x : (X 0).V), ev t (E t x) = ev 0 x) →
-        ∀ (v : SignDeformationRay) u, E (v.val : ℂ) ((E 0).symm (GKModule.linearMap (D.inclusion v₀) u)) =
-            GKModule.linearMap (D.inclusion v) (E' v u)) :
+        ∀ (v : SignDeformationRay) u, E (v.val : ℂ) ((E 0).symm (Representations.linearMap (D.inclusion v₀) u)) =
+            Representations.linearMap (D.inclusion v) (E' v u)) :
       MovingSignRayConclusion (fun v ↦ zeroSignOrdinaryRay S ν h v.val)
         (fun v ↦ zeroSignOppositeOrdinaryRay S ν h v.val) Y q₀ δ τ := by
   classical
@@ -851,9 +854,9 @@ theorem zeroSign_conclusion_of_gallery
     (hlen : r = j + b) (S : Set.powersetCard (Fin r) j)
     (ν : Module.Dual ℂ (Fin r → ℂ)) (h : ℝ)
     (hreal : ∀ i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).im = 0)
-    {Y : GKModule.{0} (P₀).pairCoordinates}
+    {Y : Representations.{0} (P₀).pairCoordinates}
     (q₀ : zeroSignOrdinaryRay S ν h 0 ⟶ Y)
-    (hq₀ : Function.Surjective (GKModule.linearMap q₀))
+    (hq₀ : Function.Surjective (Representations.linearMap q₀))
     (δ τ : CompactType (compactSymplecticCoordinateAlgebra r))
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ
       (originalNativeCompactWeight r (fun i ↦ ((if i.val < j then 1 else 0 : ℤ) : ℂ))))
@@ -878,24 +881,24 @@ theorem zeroSign_conclusion_of_gallery
       (zeroSignFlagParameter x hx (rayParameter v)) Z₀
     let evRay (v : SignDeformationRay) := (N).induction.parameterEvaluation (P₀).preservesBracket
       ((N).split.character (rayParameter v)) Z₀
-    let fibreHom (A B : GKModule.{0} (P₀).pairCoordinates) :=
+    let fibreHom (A B : Representations.{0} (P₀).pairCoordinates) :=
       letI := A.coaction
       letI := B.coaction
       TauCeti.Comodule.Hom ℂ (ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra r) A.V B.V
     ∀ (eStart : ∀ v, S_pos v ≅ F v),
-      (∀ v, (evFlag v).comp (GKModule.linearMap (eStart v).hom) = evRay v) →
+      (∀ v, (evFlag v).comp (Representations.linearMap (eStart v).hom) = evRay v) →
       ∀ (jFlag : ∀ v, fibreHom (F v) (F v₀)),
         (∀ v, Function.Bijective (jFlag v)) →
         (∀ v z, evFlag v₀ (jFlag v z) = evFlag v z) →
         ∀ (dFibre : ∀ v, fibreHom (D₀.source v₀) (D₀.source v)),
           (∀ v, Function.Bijective (dFibre v)) →
-          (∀ v u, jFlag v (GKModule.linearMap (D₀.inclusion v ≫ (eStart v).hom) (dFibre v u)) =
-            GKModule.linearMap (D₀.inclusion v₀ ≫ (eStart v₀).hom) u) →
+          (∀ v u, jFlag v (Representations.linearMap (D₀.inclusion v ≫ (eStart v).hom) (dFibre v u)) =
+            Representations.linearMap (D₀.inclusion v₀ ≫ (eStart v₀).hom) u) →
           MovingSignRayConclusion S_pos S_neg Y q₀ δ τ := by
   classical
   intro S_pos S_neg Z₀ rayParameter x hx F evFlag evRay fibreHom
   intro eStart heInitial jFlag hjFlag heFlag dFibre hFibre hIncNaturality
-  let fibreComp (A B C : GKModule.{0} (P₀).pairCoordinates)
+  let fibreComp (A B C : Representations.{0} (P₀).pairCoordinates)
       (g : fibreHom B C) (f : fibreHom A B) : fibreHom A C :=
     letI := A.coaction
     letI := B.coaction
@@ -930,15 +933,15 @@ theorem zeroSign_conclusion_of_gallery
       (dFibre v)) ?_
   intro compactCoordinates Z z χ X ev E hE he
   have hFlagE (v : SignDeformationRay) (z : (X 0).V) :
-      jFlag v (GKModule.linearMap (eStart v).hom (E (v.val : ℂ) z)) =
-        GKModule.linearMap (eStart v₀).hom (E 0 z) := by
+      jFlag v (Representations.linearMap (eStart v).hom (E (v.val : ℂ) z)) =
+        Representations.linearMap (eStart v₀).hom (E 0 z) := by
     let e (w : SignDeformationRay) : fibreHom (X 0) (S_pos w) :=
       @TauCeti.Comodule.Hom.mk ℂ (ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra r)
         (X 0).V (S_pos w).V _ _ _ _ _ _ (X 0).coaction _ _ (S_pos w).coaction
         (E (w.val : ℂ)).toLinearMap (hE (w.val : ℂ))
     let f (w : SignDeformationRay) :=
       fibreComp (X 0) (S_pos w) (F w)
-        (GKModule.toComoduleHom (GKModule.morphism_intertwines (eStart w).hom)) (e w)
+        (Representations.toComoduleHom (Representations.morphism_intertwines (eStart w).hom)) (e w)
     have hEval (w : SignDeformationRay) (y : (X 0).V) :
         evFlag w (f w y) = ev 0 y :=
       (LinearMap.congr_fun (heInitial w) (E (w.val : ℂ) y)).trans (he (w.val : ℂ) y)
@@ -950,12 +953,12 @@ theorem zeroSign_conclusion_of_gallery
     change jFlag v (f v z) = f v₀ z
     exact DFunLike.congr_fun hf z
   have hSelected (v : SignDeformationRay) (u : (D.selectedSource v₀).V) :
-      E (v.val : ℂ) ((E 0).symm (GKModule.linearMap (D.inclusion v₀) u)) =
-        GKModule.linearMap (D.inclusion v) (E' v u) := by
-    apply GKModule.injective_of_mono (eStart v).hom
+      E (v.val : ℂ) ((E 0).symm (Representations.linearMap (D.inclusion v₀) u)) =
+        Representations.linearMap (D.inclusion v) (E' v u) := by
+    apply Representations.injective_of_mono (eStart v).hom
     apply (hjFlag v).1
-    let w := GKModule.linearMap (D₀.inclusion v₀) u
-    have hw := congrArg (GKModule.linearMap (eStart v₀).hom) ((E 0).apply_symm_apply w)
+    let w := Representations.linearMap (D₀.inclusion v₀) u
+    have hw := congrArg (Representations.linearMap (eStart v₀).hom) ((E 0).apply_symm_apply w)
     exact (hFlagE v ((E 0).symm w)).trans (hw.trans (hIncNaturality v u).symm)
   exact hSelected
 

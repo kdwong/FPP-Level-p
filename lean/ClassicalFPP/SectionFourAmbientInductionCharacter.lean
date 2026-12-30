@@ -15,7 +15,7 @@ universe u
 
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {F : UnitarySignatureContext P p q}
   {C : UnitaryMatrixCoordinates F} {d : UnitaryBlockDatum p q}
   {B D : Type u} [CommRing B] [HopfAlgebra ℂ B] [CommRing D] [HopfAlgebra ℂ D]
 
@@ -81,7 +81,7 @@ theorem unitaryAmbientDeterminant_hasInducingCharacter
     (htrace : ∀ x, χ.differential x = (n : ℂ) * (C.lie x).trace)
     (hpoint : ∀ f : (ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ,
       f (χ.value : ℂ ⊗[ℝ] A₀) = (C.compactCoordinateMatrix.map f).det ^ n)
-    (W : GKModule.{u} Q.borelPair) (hW : Q.HasInducingCharacter W) :
+    (W : Representations.{u} Q.borelPair) (hW : Q.HasInducingCharacter W) :
     (translateUnitaryInductionCoordinates Q (n : ℤ)).HasInducingCharacter
       (pairCharacterTwist (unitaryInductionCharactersOfTrace Q χ n htrace).borel W) := by
   apply translateUnitaryInduction_hasInducingCharacter Q (n : ℤ) W hW
@@ -105,7 +105,7 @@ theorem unitaryAmbientDeterminant_selectedConstituent
     (htrace : ∀ x, χ.differential x = (n : ℂ) * (C.lie x).trace)
     (hpoint : ∀ f : (ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ,
       f (χ.value : ℂ ⊗[ℝ] A₀) = (C.compactCoordinateMatrix.map f).det ^ n)
-    (X : GKModule.{u} P) (hX : Q.Selects X) :
+    (X : Representations.{u} P) (hX : Q.Selects X) :
     (translateUnitaryInductionCoordinates Q (n : ℤ)).Selects (pairCharacterTwist χ X) :=
   unitarySelectedConstituent_characterTwist Q (unitaryInductionCharactersOfTrace Q χ n htrace) n
     (fun W hW ↦ unitaryAmbientDeterminant_hasInducingCharacter Q hd χ n htrace hpoint W hW) X hX

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.RepresentationTheory.Semisimple
 import Mathlib.RepresentationTheory.Irreducible
 import Mathlib.LinearAlgebra.Projection

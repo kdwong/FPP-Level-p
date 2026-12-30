@@ -20,9 +20,9 @@ open LieAlgebra
 variable {A g K : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℝ g]
   [FiniteDimensional ℝ g] [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)]
   [Group K] [TopologicalSpace K]
-  {P : CartanPair A g}
+  {P : CartanPair A g} [P.pairCoordinates.Presentation]
   {κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ)}
-  {S J : Ray → GKModule.{0} P.pairCoordinates} {δ : CompactType A}
+  {S J : Ray → Representations.{0} P.pairCoordinates} {δ : CompactType A}
 
 namespace Family
 
@@ -37,16 +37,7 @@ def Hermitian (t : Ray) : Prop :=
 
 theorem forms (ht : ∀ t, TwistInvariant (J t) (complexificationLieEquiv P.theta)) :
     ∀ t, F.Hermitian t := by
-  have hs : SeparatingPointFamily fun p : A →ₐ[ℝ] ℝ ↦ complexPoint A p := by
-    intro a b h
-    apply F.separates
-    intro k
-    obtain ⟨p, hp⟩ := F.points k
-    change (κ k).ofConv a = (κ k).ofConv b
-    rw [hp]
-    exact h p
-  exact fun t ↦ cartan_form F.real hs F.criterion (J t) (F.irreducible t)
-    (F.admissible t) (F.character t) (ht t)
+  exact fun t ↦ (F.criterion t).mp (ht t)
 
 theorem inner_forms (h : Inner P) : ∀ t, F.Hermitian t :=
   F.forms fun t ↦ h.twist (fun a b he ↦ F.separates a b fun k ↦ he (κ k).ofConv) (J t)
@@ -63,8 +54,7 @@ theorem line_forms (M : LineMotion d x I)
     (h : F.LineSymmetry d x I) : ∀ t, F.Hermitian t := by
   rcases h with h | ⟨rfl, hc, ⟨H, hH⟩, ⟨T⟩⟩
   · exact F.inner_forms h
-  have ht := twist_of_form F.real F.criterion (J origin) (F.irreducible origin)
-    (F.admissible origin) (F.character origin) H hH
+  have ht := (F.criterion origin).mpr ⟨H, hH⟩
   exact F.forms (T.twist M hc hm ht)
 
 end Family

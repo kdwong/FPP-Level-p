@@ -28,8 +28,8 @@ variable {A₁ A₂ G H g h : Type u}
 /-- The actual rational tensor equivalence is obtained from the separating
 compact product points; rational equivariance is a conclusion. -/
 theorem reductiveProduct_rational_tensor_decomposition
-    (Q₁ : PairCoordinates (ℂ ⊗[ℝ] A₁) g) (Q₂ : PairCoordinates (ℂ ⊗[ℝ] A₂) h)
-    (X : GKModule.{u} (productPairCoordinates Q₁ Q₂))
+    (Q₁ : GKCoordinates (ℂ ⊗[ℝ] A₁) g) [Q₁.Presentation] (Q₂ : GKCoordinates (ℂ ⊗[ℝ] A₂) h) [Q₂.Presentation]
+    (X : Representations.{u} (productPairCoordinates Q₁ Q₂))
     (hX : X.IsIrreducible) (hadm : HasFiniteMultiplicities X.coaction)
     (ε₁ : G →* WithConv ((ℂ ⊗[ℝ] A₁) →ₐ[ℂ] ℂ))
     (ε₂ : H →* WithConv ((ℂ ⊗[ℝ] A₂) →ₐ[ℂ] ℂ))
@@ -37,7 +37,7 @@ theorem reductiveProduct_rational_tensor_decomposition
     (hε₂ : SeparatingPointFamily fun l ↦ (ε₂ l).ofConv)
     (hc₁ : ∀ a, Continuous fun k ↦ (ε₁ k).ofConv a)
     (hc₂ : ∀ a, Continuous fun l ↦ (ε₂ l).ofConv a) :
-    ∃ (Y₁ : GKModule.{u} Q₁) (Y₂ : GKModule.{u} Q₂),
+    ∃ (Y₁ : Representations.{u} Q₁) (Y₂ : Representations.{u} Q₂),
       Y₁.IsHarishChandra ∧ Y₁.IsIrreducible ∧ Y₂.IsHarishChandra ∧ Y₂.IsIrreducible ∧
       letI := productRationalTensor Y₁.coaction Y₂.coaction
       letI := X.coaction

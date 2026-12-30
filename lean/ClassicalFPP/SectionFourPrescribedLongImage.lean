@@ -69,7 +69,7 @@ variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin n)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
     (t : Lemma47SplitBlock R j b → ℂ) (ht : ∀ i, conj (t i) = t i)
 
 local notation "x" => (orig e d)
@@ -107,13 +107,14 @@ local notation "long₀" v:max => (K.family.operator v none lastFlag (ord.initia
 /-- The positive image is taken after restriction to one
 irreducible summand of the zero-parameter induction. -/
 theorem prescribed_long_on_summand
+    (hSplitImage : PositiveSplitIntertwinerStatement)
     (hZ : DiscreteSplitFibre x (L x) (res x) LieHom.id Z)
-    (v : Ray) {k : ℕ} {V : Fin k → GKModule.{0} (L c₀)} (b' : Bicone V)
+    (v : Ray) {k : ℕ} {V : Fin k → Representations.{0} (L c₀)} (b' : Bicone V)
     (hi : ∀ i, (V i).IsIrreducible) (j' : U.inner.standard ≅ b'.pt) (i : Fin k) :
     let G := (N₀).parameterFunctor (χ₀ v) (P₀).preservesBracket
     SectionThree.PositiveLanglandsImage (originalNativeCompactWeightData n)
       (G.map (b'.ι i ≫ j'.inv) ≫ (U.iso v).inv ≫ long₀ v) :=
-  SplitFlagSeries.NormalizedValues.long_image D₀ K
+  SplitFlagSeries.NormalizedValues.long_image (hSplitImage := hSplitImage) D₀ K
     (v := v) (a := none) (t := lastFlag) hZ (ord.initial K v lastFlag)
     (prescribed_flag_opposition e d S s) U.inner U.zero (ord.constant v)
     (U.weight v) (U.odd v) (U.axis v) (U.iso v) (U.evaluation v) b' hi j' i
@@ -122,22 +123,23 @@ theorem prescribed_long_on_summand
 The comparison with the irreducible quotient is an equality of
 kernels in the original standard module. -/
 theorem prescribed_long_selected_projection
+    (hSplitImage : PositiveSplitIntertwinerStatement)
     (hZ : DiscreteSplitFibre x (L x) (res x) LieHom.id Z)
-    {Q : Ray → GKModule.{0} P}
+    {Q : Ray → Representations.{0} P}
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hQ : ∀ v, (Q v).IsIrreducible) (hδ : ∀ v, δ.Occurs (Q v).coaction)
     (hm : ∀ v, letI := δ.action; letI := (Y₀ v).coaction
       Module.finrank ℂ (TauCeti.Comodule.Hom ℂ A₀ (Fin δ.dim → ℂ) (Y₀ v).V) = 1)
-    (q : ∀ v, Y₀ v ⟶ Q v) (hq : ∀ v, Function.Surjective (GKModule.linearMap (q v))) :
+    (q : ∀ v, Y₀ v ⟶ Q v) (hq : ∀ v, Function.Surjective (Representations.linearMap (q v))) :
     ∃ p : U.inner.standard ⟶ U.inner.standard, p ≫ p = p ∧
       ∀ v, r₀ p v ≫ q v = q v ∧ r₀ p v ≫ long₀ v ≠ 0 ∧
-        (GKModule.linearMap (r₀ p v ≫ long₀ v)).ker = (GKModule.linearMap (q v)).ker := by
+        (Representations.linearMap (r₀ p v ≫ long₀ v)).ker = (Representations.linearMap (q v)).ker := by
   have hT := RelativeSplitInduction.decomposition (splitStage_levi_preservesBracket c₀)
     (U.inner.relative.at_zero hZ U.zero)
   exact split_selected_projection o c₀ U.inner.standard hT
     (fun v ↦ χ₀ v) (fun _ ↦ rfl)
     (X := Y₀) (Q := Q) (W := fun v ↦ (D₀).standard v lastFlag)
     δ hQ hδ hm q hq (fun v ↦ long₀ v) U.iso
-    (fun v {_} {_} b' hi j' i ↦ prescribed_long_on_summand ord K U hZ v b' hi j' i)
+    (fun v {_} {_} b' hi j' i ↦ prescribed_long_on_summand (hSplitImage := hSplitImage) ord K U hZ v b' hi j' i)
 
 end ClassicalFPP.SectionFour

@@ -34,7 +34,7 @@ theorem zeroPrincipalStage_decomposition_of_unitary
     (hg : letI := (U).envelopingModule
       Module.Finite (UniversalEnvelopingAlgebra ℂ (lemma47OriginalSplitLeviLie n c)) (U).V) :
     (U).HasFiniteIrreducibleSum :=
-  GKModule.finite_irreducible_sum_of_admissible (X := U)
+  Representations.finite_irreducible_sum_of_admissible (X := U)
     (lemma47WallCompactAlgebraicPointsSeparate c) hu
     (zeroPrincipalStage_compactAdmissible c f hf S h) hg
 
@@ -45,7 +45,7 @@ variable (d c : Fin n → ℝ)
     (f : C c →ₐc[ℂ] C d)
     (hf : f.comp (lemma47SplitCompactComplexRestriction c) = lemma47SplitCompactComplexRestriction d)
     (hB : AlgebraicPointsSeparate (C d))
-    (Z : GKModule.{0} (lemma47SplitLeviPair d))
+    (Z : Representations.{0} (lemma47SplitLeviPair d))
 local notation "M" => splitStageNormalizedData d c f hf hB
 local notation "ξ" => splitStageInnerParameter d c f hf hB (zeroPrincipalStageParameter d (fun _ ↦ 0))
 local notation "U" => (((M).parameterFunctor ξ (splitStage_levi_preservesBracket c)).obj Z)
@@ -59,7 +59,7 @@ theorem mixedSplitStage_decomposition_of_unitary
     (hg : letI := (U).envelopingModule
       Module.Finite (UniversalEnvelopingAlgebra ℂ (lemma47OriginalSplitLeviLie n c)) (U).V) :
     (U).HasFiniteIrreducibleSum :=
-  GKModule.finite_irreducible_sum_of_admissible (X := U)
+  Representations.finite_irreducible_sum_of_admissible (X := U)
     (lemma47WallCompactAlgebraicPointsSeparate c) hu
     (mixedSplitStage_compactAdmissible d c f hf hB (fun _ ↦ 0) Z hZ) hg
 

@@ -6,8 +6,6 @@ noncomputable section
 open MeasureTheory Metric
 open scoped Quaternion
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 800000
 
 namespace ClassicalFPP.SectionFive
@@ -33,20 +31,34 @@ def endQuaternionLargeAction (A : endQuaternionUnitaryGroup d) : C(S, ℍ) →�
 @[simp] theorem endQuaternionLargeAction_apply (A : endQuaternionUnitaryGroup d)
     (f : C(S, ℍ)) (z : S) : endQuaternionLargeAction A f z = f (endQuaternionLargeSphere A z) := rfl
 
+theorem endQuaternionLargeSphere_one (z : S) :
+    endQuaternionLargeSphere (1 : endQuaternionUnitaryGroup d) z = z := by
+  apply Subtype.ext
+  rw [endQuaternionLargeSphere_coe]
+  rfl
+
+theorem endQuaternionLargeSphere_mul (A B : endQuaternionUnitaryGroup d) (z : S) :
+    endQuaternionLargeSphere (A * B) z =
+      endQuaternionLargeSphere B (endQuaternionLargeSphere A z) := by
+  apply Subtype.ext
+  simp only [endQuaternionLargeSphere_coe]
+  rfl
+
+theorem endQuaternionLargeAction_one (f : C(S, ℍ)) :
+    endQuaternionLargeAction (1 : endQuaternionUnitaryGroup d) f = f :=
+  ContinuousMap.ext fun z ↦ (endQuaternionLargeAction_apply _ f z).trans
+    (congrArg f (endQuaternionLargeSphere_one z))
+
+theorem endQuaternionLargeAction_mul (A B : endQuaternionUnitaryGroup d) (f : C(S, ℍ)) :
+    endQuaternionLargeAction (A * B) f = endQuaternionLargeAction A (endQuaternionLargeAction B f) := by
+  refine ContinuousMap.ext fun z ↦ ?_
+  rw [endQuaternionLargeAction_apply, endQuaternionLargeAction_apply,
+    endQuaternionLargeAction_apply, endQuaternionLargeSphere_mul]
+
 def endQuaternionLargeRepresentation : Representation ℝ (endQuaternionUnitaryGroup d) C(S, ℍ) where
   toFun := endQuaternionLargeAction
-  map_one' := by
-    apply LinearMap.ext
-    intro f
-    apply ContinuousMap.ext
-    intro z
-    rfl
-  map_mul' A B := by
-    apply LinearMap.ext
-    intro f
-    apply ContinuousMap.ext
-    intro z
-    rfl
+  map_one' := LinearMap.ext endQuaternionLargeAction_one
+  map_mul' A B := LinearMap.ext (endQuaternionLargeAction_mul A B)
 
 def endQuaternionDefiningRepresentation : Representation ℝ (endQuaternionUnitaryGroup d) E where
   toFun A := A.val.toLinearMap
@@ -58,6 +70,7 @@ variable [NeZero d]
 def endQuaternionRealCoefficient (v : E) : C(S, ℍ) :=
   ∑ i, star (endQuaternionContinuous i) * ContinuousMap.const S (endQuaternion v i)
 
+omit [NeZero d] in
 @[simp] theorem endQuaternionRealCoefficient_apply (v : E) (z : S) :
     endQuaternionRealCoefficient v z = endQuaternionHermitian z v := by
   simp [endQuaternionRealCoefficient, endQuaternionHermitian, endQuaternionContinuous]
@@ -67,6 +80,7 @@ theorem endQuaternionRealCoefficient_toLp (v : E) :
       endQuaternionInsertion (fun i ↦ endQuaternion v i) := by
   simp [endQuaternionRealCoefficient, endQuaternionInsertion_apply, map_sum]
 
+omit [NeZero d] in
 theorem endQuaternionLargeAction_coefficient (A : endQuaternionUnitaryGroup d) (v : E) :
     endQuaternionLargeAction A (endQuaternionRealCoefficient v) =
       endQuaternionRealCoefficient (A.val v) := by

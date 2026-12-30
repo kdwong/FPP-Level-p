@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourLemma47RotationPoint
 import ClassicalFPP.SectionFourLemma47PlaneInducingWeight
 
@@ -45,17 +46,17 @@ local notation "indcoef" => (lemma47SplitInducingCoefficient (n := n) (m := m)
   (R := R) (j := j) (b := b) e d hd he)
 local notation "res" => (lemma47SplitResidualModule (n := n) (m := m) (Z := Fin m) (J := J₀)
   I₀ e d hd he (Equiv.refl (Fin m)))
-local notation "lines" => (fun {a : ℕ} (A : ℕ) (f : Fin a → Fin j ⊕ Fin b) (T : GKModule Levi) ↦
-  (List.ofFn (fun i ↦ line A (f i))).foldr GKModule.rationalTensorProduct T)
+local notation "lines" => (fun {a : ℕ} (A : ℕ) (f : Fin a → Fin j ⊕ Fin b) (T : Representations Levi) ↦
+  (List.ofFn (fun i ↦ line A (f i))).foldr Representations.rationalTensorProduct T)
 local notation "χ" => (lemma47LowestCompactCharacter (m := m) (j := j) (b := b))
 
 include e d hd he in
-private theorem lineTensorEquiv {a : ℕ} (A : ℕ) (s : Fin a → Fin j ⊕ Fin b) (T : GKModule Levi) :
+private theorem lineTensorEquiv {a : ℕ} (A : ℕ) (s : Fin a → Fin j ⊕ Fin b) (T : Representations Levi) :
     ∃ f : T.V ≃ₗ[ℂ] (lines A s T).V, ∀ (x : Rot) (y : T.V),
       atPoint (p x).ofConv (lines A s T).coaction (f y) =
         (∏ i, (lemma47RotationSign x (s i) : ℂ) ^
           Sum.elim (fun _ ↦ A) (fun _ ↦ A - 1) (s i)) • f (atPoint (p x).ofConv T.coaction y) := by
-  let X : Fin a → GKModule Levi := fun i ↦ line A (s i)
+  let X : Fin a → Representations Levi := fun i ↦ line A (s i)
   let v : ∀ i, (X i).V := fun _ ↦ (1 : ℂ)
   let e₀ : ∀ _ : Fin a, PEmpty → B →ₐ[ℂ] ℂ := fun _ z ↦ z.elim
   let a₀ : ∀ _ : Fin a, PEmpty → ℂ := fun _ z ↦ z.elim
@@ -72,11 +73,11 @@ private theorem lineTensorEquiv {a : ℕ} (A : ℕ) (s : Fin a → Fin j ⊕ Fin
     lemma47RotationPoint_line (n := n) (m := m) e d hd he x A (s i) 1) y
 
 include e d hd he in
-private theorem planeTail_probe (A : ℕ) (H : GKModule M) (i : Fin R) (z : ℂˣ) :
+private theorem planeTail_probe (A : ℕ) (H : Representations M) (i : Fin R) (z : ℂˣ) :
     atPoint (pprobe i z) (lines A Sum.inl (lines A Sum.inr (res H))).coaction = LinearMap.id := by
   let us := List.ofFn (fun l : Fin b ↦ line A (.inr l))
   let vs := List.ofFn (fun l : Fin j ↦ line A (.inl l))
-  have hU : atPoint (pprobe i z) (us.foldr GKModule.rationalTensorProduct (res H)).coaction =
+  have hU : atPoint (pprobe i z) (us.foldr Representations.rationalTensorProduct (res H)).coaction =
       LinearMap.id := by
     refine pairTensorFold_atPoint_eq_id _ us _ ?_ (lemma47PlaneProbe_residual e d hd he H i z)
     intro X hX
@@ -87,11 +88,21 @@ private theorem planeTail_probe (A : ℕ) (H : GKModule M) (i : Fin R) (z : ℂ�
   obtain ⟨l, rfl⟩ := List.mem_ofFn.mp hX
   exact lemma47PlaneProbe_line e d hd he A i z (.inl l)
 
+private theorem tensorLines_compose
+    {U V W X : Type} [AddCommGroup U] [Module ℂ U] [AddCommGroup V] [Module ℂ V]
+    [AddCommGroup W] [Module ℂ W] [AddCommGroup X] [Module ℂ X]
+    (F₁ : U ≃ₗ[ℂ] V) (F₂ : V ≃ₗ[ℂ] W) (F₃ : W →ₗ[ℂ] X)
+    (a₁ a₂ a₃ : ℂ) {u u' : U} {v : V} {w' : W} {x : X}
+    (h₃ : x = a₃ • F₃ w') (h₂ : w' = a₂ • F₂ v)
+    (h₁ : v = a₁ • F₁ u) (h₀ : u = u') :
+    x = (a₃ * (a₂ * a₁)) • F₃ (F₂ (F₁ u')) := by
+  rw [h₃, h₂, h₁, h₀, map_smul, map_smul, map_smul, smul_smul, smul_smul, mul_assoc]
+
 include e d hd he in
 /-- The vectors of the prescribed least positive degree in every plane
 are obtained by tensoring the positive plane vectors and scalar line
 vectors with a vector of the original residual representation. -/
-theorem lemma47InducingTensorLines (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : GKModule M) :
+theorem lemma47InducingTensorLines (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (H : Representations M) :
     ∃ f : H.V →ₗ[ℂ] (indcoef A k hk H).V, Function.Injective f ∧
       (∀ (x : Rot) (y : H.V),
         atPoint (p x).ofConv (indcoef A k hk H).coaction (f y) =
@@ -149,11 +160,11 @@ theorem lemma47InducingTensorLines (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 
           simpa only [v, a, if_true, mul_zero, add_zero] using
             planeDiscreteRationalCompact_diagonal_basis (k i) (hk i) (lemma47RotationParameter x i) true 0
     have h := hF (p x).ofConv (fun i ↦ a i (lemma47RotationParameter x i)) hplane (fJ (fB y))
-    change atPoint (p x).ofConv (indcoef A k hk H).coaction (f (fJ (fB y))) = _ at h
-    change atPoint (p x).ofConv (indcoef A k hk H).coaction (f (fJ (fB y))) =
-      _ • f (fJ (fB (atPoint x.2.2.ofConv H.coaction y)))
-    rw [h, hJ x (fB y), hB x y, lemma47RotationPoint_residual e d hd he x H y]
-    simp only [map_smul, smul_smul, a, Sum.elim_inl, Sum.elim_inr]
+    exact tensorLines_compose (U := H.V) (V := Q.V) (W := T.V) fB fJ f
+      (∏ i : Fin b, (lemma47RotationSign x (.inr i) : ℂ) ^ (A-1))
+      (∏ i : Fin j, (lemma47RotationSign x (.inl i) : ℂ) ^ A)
+      (∏ i, a i (lemma47RotationParameter x i))
+      h (hJ x (fB y)) (hB x y) (lemma47RotationPoint_residual e d hd he x H y)
   · intro z hz
     obtain ⟨t, ht⟩ := hS z hz
     refine ⟨fB.symm (fJ.symm t), ?_⟩

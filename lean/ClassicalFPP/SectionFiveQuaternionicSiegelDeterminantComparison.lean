@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.CoordinateCharacter
 import ClassicalFPP.SectionFiveQuaternionicSiegelDeterminant
 import ClassicalFPP.SectionFiveQuaternionicSiegelModuleComparison
 import ClassicalFPP.PairCategory
@@ -67,41 +68,15 @@ theorem quaternionicSiegel_determinant_differential (x : quaternionicSiegelCompl
 
 /-- On the identical vector space, transport of the full nilradical twist
 is the native unitary determinant twist to the power `p+q+1`, as a full joint module. -/
-def quaternionicSiegel_determinant_twist_iso (Z : GKModule.{0} (Q).leviPair) :
+def quaternionicSiegel_determinant_twist_iso (Z : Representations.{0} (Q).leviPair) :
     quaternionicSiegelUnitaryModule p q α β hα hβ i₀ (pairCharacterTwist (χ) Z) ≅
       pairCharacterTwist (η) (quaternionicSiegelUnitaryModule p q α β hα hβ i₀ Z) := by
   letI := quaternionicSiegelUnitaryTangent_finite p q
-  have hintertwines (X₁ X₂ : GKModule.{0} U) (f : X₁.V →ₗ[ℂ] X₂.V)
-      (hf : ∀ x v, f (X₁.action x v) = X₂.action x (f v)) : X₁.Intertwines X₂ f := by
-    letI := X₁.coaction
-    letI := X₂.coaction
-    refine ⟨hf, ?_⟩
-    change X₂.coact.comp f = (f.rTensor S).comp X₁.coact
-    symm
-    apply colinear_of_lieIntertwining_of_connected (compactUnitaryFactor_pointsSeparate p q)
-      (compactLeviComplexCoordinate_connected (p + q) (compactFactorSignedLevel p q 1)) f
-    intro D v
-    calc
-      _ = f (X₁.action ((U).inclusion D) v) :=
-        congrArg f (LinearMap.congr_fun (X₁.differential D) v).symm
-      _ = X₂.action ((U).inclusion D) (f v) := hf _ v
-      _ = _ := LinearMap.congr_fun (X₂.differential D) (f v)
-  let M := quaternionicSiegelUnitaryModule p q α β hα hβ i₀ (pairCharacterTwist (χ) Z)
-  let N := pairCharacterTwist (η) (quaternionicSiegelUnitaryModule p q α β hα hβ i₀ Z)
-  have ha (x : quaternionicSiegelComplexLie p q) (v : Z.V) :
-      (show Z.V from M.action x v) = (show Z.V from N.action x v) := by
-    calc
-      _ = Z.action ((J) x) v + (χ).differential ((J) x) • v :=
-        pairCharacterTwist_action (χ) Z ((J) x) v
-      _ = Z.action ((J) x) v + (η).differential x • v :=
-        congrArg (fun z : ℂ ↦ Z.action ((J) x) v + z • v)
-          (quaternionicSiegel_determinant_differential p q α β hα hβ i₀ x)
-      _ = _ := (pairCharacterTwist_action (η)
-        (quaternionicSiegelUnitaryModule p q α β hα hβ i₀ Z) x v).symm
-  let e : M.V ≃ₗ[ℂ] N.V := LinearEquiv.refl ℂ Z.V
-  apply GKModule.isoOfLinearEquiv e
-  apply hintertwines M N e.toLinearMap
-  intro x v
-  exact ha x v
+  exact characterInCoordinates (Q).leviPair (U) (quaternionicSiegelCompactHopfEquiv p q).toBialgHom
+    (J).toLieHom (quaternionicSiegelPairComparison_inclusion p q α β hα hβ i₀)
+    (quaternionicSiegelPairComparison_adjoint p q α β hα hβ i₀)
+    (compactUnitaryFactor_pointsSeparate p q)
+    (compactLeviComplexCoordinate_connected (p + q) (compactFactorSignedLevel p q 1))
+    (χ) (η) (quaternionicSiegel_determinant_differential p q α β hα hβ i₀) Z
 
 end ClassicalFPP.SectionFive

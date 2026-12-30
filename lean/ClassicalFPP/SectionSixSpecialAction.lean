@@ -9,8 +9,8 @@ open scoped Classical TensorProduct
 set_option autoImplicit false
 set_option maxHeartbeats 690000
 set_option maxRecDepth 2048
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 set_option quotPrecheck false
 
 namespace ClassicalFPP.SectionSix
@@ -28,7 +28,7 @@ theorem regular_constant {f : (Pts) → V} {v : V}
     (hf : HasRegularDifferential (MonoidHom.id (Pts)) 0 f 0)
     (he : ∀ k, f (κ k) = v) (q : Pts) : f q = v := by
   obtain ⟨x, hx, _⟩ := hf
-  obtain ⟨y, hy, _⟩ := HasRegularDifferential.constant (MonoidHom.id (Pts)) 0 v
+  obtain ⟨y, hy, _⟩ := HasRegularDifferential.constant (K := Pts) (C := Aℂ) (MonoidHom.id (Pts)) 0 v
   have hz : x = y := tensor_eq_of_separatingPoints _ hs (x := x) (y := y)
     (fun k ↦ (hx (κ k)).trans ((he k).trans (hy (κ k)).symm))
   subst y
@@ -46,7 +46,7 @@ variable (hq : ∀ k x y, R.smallForm (pointRepresentation (B := ℂ ⊗[ℝ] A)
 include hs hq in
 theorem small_form_at_points (q : Pts) (x y : R.SmallSpace) :
     R.smallForm ((act) q x) ((act) q y) = R.smallForm x y := by
-  have h := orbit_zero (C := Aℂ) (V := R.SmallSpace) (ρ := act)
+  have h := orbit_zero (K := Pts) (C := Aℂ) (V := R.SmallSpace) (ρ := act)
     (MonoidHom.id (Pts)) Z (fun _ ↦ rfl)
   have hf := ((h x).tensor (h y)).map (TensorProduct.lift R.smallForm)
   simp only [TensorProduct.zero_tmul, TensorProduct.tmul_zero, add_zero, map_zero,
@@ -74,33 +74,24 @@ theorem small_det_at_points (q : Pts) : ((act) q).det = 1 := by
   let d := fun k ↦ ((act) (κ k)).det
   have hd (k) : d k = 1 ∨ d k = -1 := by
     have h := polarPair_invariant R.smallForm ((act) (κ k)) (hq k) x y
-    rw [ht, LinearMap.smul_apply, LinearMap.smul_apply, LinearMap.id_apply, LinearMap.id_apply,
-      map_smul, LinearMap.smul_apply, map_smul, hz, smul_eq_mul, smul_eq_mul, mul_one] at h
+    simp only [ht, LinearMap.smul_apply, LinearMap.id_apply, map_smul, hz, smul_eq_mul, mul_one] at h
     exact sq_eq_one_iff.mp (by rw [sq]; exact h)
-  have hr : HasRegularDifferential (MonoidHom.id (Pts)) 0 (fun p ↦ ((act) p).det) 0 := by
-    have hu : HasRegularDifferential (MonoidHom.id (Pts)) 0
-        (fun p ↦ columnAction (act) n p x) 0 := by
-      unfold x b axisExteriorBasis
-      rw [exteriorPower.basis_apply]
-      exact HasRegularDifferential.exterior_zero _ (orbit_zero (MonoidHom.id (Pts))
-        (ρ := act) Z (fun _ ↦ rfl))
-    have he (p : Pts) : b.coord S (columnAction (act) n p x) = ((act) p).det := by
-      change b.coord S (exteriorPower.map n ((act) p) x) = _
-      rw [ht, LinearMap.smul_apply, LinearMap.id_apply, map_smul]
-      simp [x, Basis.coord_apply]
-    simpa only [he, map_zero] using hu.map (b.coord S)
-  have hc' : Continuous d := by
-    obtain ⟨t, ht', hv⟩ := hr
-    have hr' : HasRegularDifferential κ 0 d 0 := ⟨t, fun k ↦ ht' (κ k), hv⟩
-    exact hr'.continuous_coefficient hc LinearMap.id
+  letI := Z
+  let a : Aℂ := (TauCeti.Comodule.coefficientMatrix (C := Aℂ) (Module.finBasis ℂ R.SmallSpace)).det
+  have he (p : Pts) : ((act) p).det = p.ofConv a := det_atPoint p.ofConv Z
+  have hc' : Continuous d := (hc a).congr fun k ↦ (he (κ k)).symm
   have hfin : (Set.range d).Finite := by
     apply ((Set.finite_singleton (-1 : ℂ)).insert 1).subset
     rintro _ ⟨k, rfl⟩
     exact hd k
   have hh := (isPreconnected_range hc').isDiscrete_iff_subsingleton.mp hfin.isDiscrete
   have h1 : d 1 = 1 := by simp [d]
-  exact regular_constant κ hs hr
-    (fun k ↦ (hh (Set.mem_range_self k) (Set.mem_range_self 1)).trans h1) q
+  have ha : a = 1 := by
+    apply hs
+    intro k
+    rw [map_one, ← he]
+    exact (hh (Set.mem_range_self k) (Set.mem_range_self 1)).trans h1
+  rw [he, ha, map_one]
 
 end IntegralDatum
 end ClassicalFPP.SectionSix

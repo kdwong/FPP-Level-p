@@ -32,7 +32,6 @@ local notation "q" => quaternionicResidualOrdinaryParabolic s m d
 local notation "L" => quaternionicResidualOrdinaryLevi s m d
 local notation "B" => quaternionicResidualOrdinaryCompactCoordinates s m d
 local notation "K" => quaternionicLieCentralizerAmbientPair (s + m) s H
-local notation "X" => quaternionicResidualOrdinaryAdjointModule s m d
 local notation "Q" => quaternionicResidualOrdinaryParabolicPair s m d
 local notation "M" => quaternionicResidualOrdinaryLeviPair s m d
 
@@ -50,14 +49,15 @@ theorem quaternionicResidualOrdinaryAmbient_preservesBracket :
     (quaternionicLieCentralizerRestriction (s + m) s H).hom
 
 private theorem subpair_differential {a : LieSubalgebra ℂ G}
-    (Y : PairCoordinates B a) (hi : a.incl.comp Y.inclusion = (K).inclusion)
+    (Y : GKCoordinates B a) (hi : a.incl.comp Y.inclusion = (K).inclusion)
     (ha : (a.incl.toLinearMap.rTensor B).comp Y.adjoint.coact =
       (K).adjoint.coact.comp a.incl.toLinearMap)
     (D : AlgebraicGroupLieAlgebra ℂ B) (v : a) :
     LinearMap.tensorComponent (tangentFunctional B D) (Y.adjoint.coact v) =
       ⁅Y.inclusion D, v⁆ :=
   adjointDifferential_of_injective K Y a.incl Subtype.val_injective hi ha
-    (fun D v ↦ (LinearMap.congr_fun ((X).differential D) v).symm) D v
+    (ABPTV.compactRestriction_differential («P» := P)
+      (quaternionicLieCentralizerRestrictionPair (s + m) s H)) D v
 
 /-- The ordinary parabolic, its actual Levi retraction, and its adjoint radical,
 with the full compact centralizer, supplied by the general Section 4 theorem. -/

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourMatrixRootOperators
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeWeightWordBound
 import Mathlib.Data.Fin.Rev

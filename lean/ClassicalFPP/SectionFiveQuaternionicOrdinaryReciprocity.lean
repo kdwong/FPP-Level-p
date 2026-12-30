@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.OrdinaryEvaluationAll
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryNormalization
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryCompactTangent
 import ClassicalFPP.CartanOrdinaryReciprocity
@@ -39,6 +40,8 @@ private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
 
+private local instance : (M).Presentation := quaternionicResidualOrdinaryLeviPresentation s m d
+
 private theorem ordinaryNormalized_relative :
     (N).parabolicData = quaternionicResidualOrdinaryRelativeData s m d := rfl
 
@@ -46,24 +49,12 @@ attribute [local irreducible] quaternionicResidualOrdinaryNormalizedData
 
 /-- Evaluation at the identity gives compact Frobenius reciprocity for
 the actual normalized quaternionic ordinary parabolic, by Section 4. -/
-theorem quaternionicResidualOrdinaryParameterEvaluation_bijective
-    (χ : PairCharacter (N).parabolicData.parabolicPair) (Z : GKModule.{0} M)
-    {V : Type} [AddCommGroup V] [Module ℂ V] (c : TauCeti.Comodule ℂ A V) :
-    Function.Bijective ((N).parameterEvaluationCompactHom (P).preservesBracket χ Z c) := by
-  have hs : (N).parabolicData.parabolic.toSubmodule ⊔ (P).k.toSubmodule = ⊤ := by
-    have he := congrArg
-      (fun R : RelativeNormalizedInductionData (P).pairCoordinates M ↦
-        R.parabolic.toSubmodule ⊔ (P).k.toSubmodule = ⊤)
-      (ordinaryNormalized_relative s m d)
-    exact he.mpr (quaternionicResidualOrdinaryParabolic_compact_sum s m d)
-  have hi : ∀ x : (N).parabolicData.parabolic, x.val ∈ (P).k →
-      x ∈ (N).parabolicData.parabolicPair.inclusion.range := by
-    have he := congrArg
-      (fun R : RelativeNormalizedInductionData (P).pairCoordinates M ↦
-        ∀ x : R.parabolic, x.val ∈ (P).k → x ∈ R.parabolicPair.inclusion.range)
-      (ordinaryNormalized_relative s m d)
-    exact he.mpr (quaternionicResidualOrdinaryParabolic_tangent_intersection s m d)
-  exact (P).ordinaryParameterEvaluation_bijective M N
-    (quaternionicCompactProductAlgebraicPointsSeparate (s + m) s) hs hi χ Z c
+theorem quaternionicResidualOrdinaryParameterEvaluation_bijective :
+    (P).AllParameterEvaluations M N :=
+  (P).allParameterEvaluations_of_relative M (N)
+    (quaternionicResidualOrdinaryRelativeData s m d) (ordinaryNormalized_relative s m d)
+    (quaternionicCompactProductAlgebraicPointsSeparate (s + m) s)
+    (quaternionicResidualOrdinaryParabolic_compact_sum s m d)
+    (quaternionicResidualOrdinaryParabolic_tangent_intersection s m d)
 
 end ClassicalFPP.SectionFive

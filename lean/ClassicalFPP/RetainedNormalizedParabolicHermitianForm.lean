@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.RetainedNormalizedParabolicInducingAction
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic.Ring

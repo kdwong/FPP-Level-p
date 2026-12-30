@@ -29,8 +29,8 @@ local notation "γ" => fun i : Fin s ↦ centralOrdinaryPlaneIsotropicCoordinate
 each line determines a compact point with the indicated action on every
 basis vector of the inducing tensor. -/
 theorem centralOrdinaryInducing_exists_monomialPoint
-    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates O l}
-    {Z : GKModule P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
+    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates O l} [P.Presentation]
+    {Z : Representations P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
     (S : Finset Line)
     (R : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ : Fin s ↦ 2) π
       (γ) (centralOrdinarySubsetSign s hs S))

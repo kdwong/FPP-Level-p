@@ -1,4 +1,5 @@
-import ClassicalFPP.SectionFourCentralCorootCoordinates
+import SharedGK.Modules.Basic
+import ClassicalFPP.SymplecticAxisKilling
 import ClassicalFPP.SectionFiveExchangePlaneEmbedding
 
 /-! Section 4's diagonal Killing formula for arbitrary finite symplectic coordinate sets. -/

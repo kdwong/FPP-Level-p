@@ -12,7 +12,7 @@ open scoped TensorProduct
 set_option autoImplicit false
 set_option Elab.async false
 set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 2600
 
@@ -106,7 +106,7 @@ set_option hygiene true
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] prescribedWallRelativeStandardModule prescribedWallRelativeEvaluation
 
-set_option maxHeartbeats 28000000 in
+set_option maxHeartbeats 8650000 in
 set_option cleanup.letToHave false in
 /-- Raised degree at the prescribed plane wall. The inducing
 evaluation is preserved when the active type is replaced by the
@@ -126,7 +126,7 @@ theorem prescribedPlaneLineWall_raised_nonzero
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) w)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
     (i : Fin (complementaryWallTimes (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)
       (S.map (plateauTrivialLineAxis e))).card) (t : J → ℂ) (v : ℂ)
     (p : Fin R) (q : Fin b) (sgn : Bool)
@@ -331,7 +331,7 @@ theorem prescribedPlaneLineWall_raised_nonzero
     exact hAct.trans (congrArg (fun A ↦ (V Z false).action A (π g z))
       (hLie.trans (congrArg (j₀ hc) hMatrix.symm)))
   have hT (Y : Mat) (z : (V Z false).V) : T₀ (Γ Y z) = Γ' Y (T₀ z) :=
-    (GKModule.morphism_intertwines (X := V Z false) (Y := V Z true) T).1 (j₀ hc Y) z
+    (Representations.morphism_intertwines (X := V Z false) (Y := V Z true) T).1 (j₀ hc Y) z
   have hRaised : Function.Injective (IntertwiningMap.llcomp (τ'.tprod ω) π π' T₀) := by
     have hWall := prescribedPlaneLineWall_raised_after_fine_comparison (n := n)
       e d hd he S s href i t v p q sgn Z hc G hG (W₀ := W₀) ω jNew hjNew ω₀ hω

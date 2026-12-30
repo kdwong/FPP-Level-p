@@ -1,3 +1,4 @@
+import SharedGK.Modules.Subpairs
 import ClassicalFPP.InvariantPairCoordinates
 import ClassicalFPP.SectionFourContentStagesAmbient
 import ClassicalFPP.SectionFourContentStagesLie
@@ -20,6 +21,12 @@ private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   Langlands.RealCoveringGroups.isKilling_sp
 private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   Langlands.RealCoveringGroups.isKilling_complexification
+
+instance (priority := 100) contentStagesAmbientPresentation (d : Fin n → ℝ)
+    (hcd : ∀ i j, c i = c j → d i = d j) :
+    (contentStagesAmbientPair n c d hcd).Presentation :=
+  (originalCompactLeviAmbientPresentation n c).subalgebra (contentStagesAmbientPair n c d hcd)
+    (contentStagesAmbient_inclusion n c d hcd) (contentStagesAmbient_adjoint n c d hcd)
 
 local notation "g" => ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ
 local notation "B" => ℂ ⊗[ℝ] compactLeviCoordinateAlgebra n c
@@ -49,7 +56,7 @@ private theorem relative_parabolic_stable (p : B →ₐ[ℂ] ℂ) (x : L) (hx : 
 
 /-- The actual relative parabolic carries the restricted original fine
 compact action, with no additional rationality assumption. -/
-def contentStagesParabolicPair : PairCoordinates B S :=
+def contentStagesParabolicPair : GKCoordinates B S :=
   invariantSubalgebraPair (A) (S) (compactLeviComplexAlgebraicPointsSeparate n c)
     (relative_compact_inclusion n c F) (relative_parabolic_stable n c F)
 
@@ -79,5 +86,11 @@ theorem contentStagesParabolicLieMap_rational :
   have hQ := atPoint_natural p (originalGradedParabolic n c).incl.toLinearMap
     (originalGradedParabolicPair_adjoint n c) (contentStagesParabolicLieMap n c F x)
   exact ((congrArg (fun y : L ↦ (y : g)) hS).symm.trans hL.symm).trans hQ
+
+instance (priority := 100) contentStagesParabolicPresentation :
+    (contentStagesParabolicPair n c F).Presentation :=
+  (contentStagesAmbientPresentation n c (F ∘ c) (fun i j hij ↦ congrArg F hij)).subalgebra
+    (contentStagesParabolicPair n c F) (contentStagesParabolicPair_inclusion n c F)
+    (contentStagesParabolicPair_adjoint n c F)
 
 end ClassicalFPP.SectionFour

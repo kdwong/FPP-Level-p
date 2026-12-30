@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.ProjectionFromPresentation
 import ClassicalFPP.OrdinaryInductionKernelTrace
 import ClassicalFPP.SectionFourZeroPrincipalStages
 import ClassicalFPP.SectionFourStagedEvaluation
@@ -52,7 +53,7 @@ private local instance : Module.Flat ℂ C := Module.Flat.of_free
 
 /-- Continuous twists on an arbitrary split flag have the same
 ordinary compact fibre, with the identification specified by evaluation. -/
-theorem splitFlag_compactEquiv (Z : GKModule.{0} Kf)
+theorem splitFlag_compactEquiv (Z : Representations.{0} Kf)
     (χ χ' : PairCharacter (lemma47SplitNormalizedData d).parabolicData.parabolicPair)
     (hχ : (χ.value : B) = 1) (hχ' : (χ'.value : B) = 1) :
     let P := originalSymplecticCartanPair n
@@ -176,7 +177,7 @@ private theorem splitStageSubmodule_stable (p : B →ₐ[ℂ] ℂ) (X : Lc)
 
 /-- The actual relative parabolic with the full fine inducing compact
 group and its tangent inclusion. -/
-def splitStagePair : PairCoordinates B S where
+def splitStagePair : GKCoordinates B S where
   inclusion :=
     { toLinearMap := (Q).inclusion.toLinearMap.codRestrict (S).toSubmodule (fun D ↦ by
         change ((Q).inclusion D).val ∈ Df
@@ -196,6 +197,15 @@ theorem splitStagePair_adjoint :
   letI := (Q).adjoint
   (subcomoduleOfAlgebraicPoints («B» := B) (V := Lc) hB (Q).adjoint (S).toSubmodule
     (splitStageSubmodule_stable d c f hf)).subtype.map_coact
+
+def splitStageAmbientPresentation : (Q).Presentation :=
+  (lemma47SplitAmbientPresentation d).subalgebra (Q)
+    (LieHom.ext (splitStage_inclusion_tangent d c f hf))
+    (splitStage_ambient_adjoint d c f hf)
+
+instance (priority := 100) splitStageParabolicPresentation : (R).Presentation :=
+  (splitStageAmbientPresentation d c f hf).subalgebra (R) rfl
+    (splitStagePair_adjoint d c f hf hB)
 
 theorem splitStagePair_toFine_adjoint :
     ((splitStageToFine d c).toLinearMap.rTensor B).comp (R).adjoint.coact =
@@ -224,34 +234,14 @@ def splitStageRelativeData : RelativeNormalizedInductionData Kc Kf := by
   let p := (πf).comp i
   have h₁ := splitStagePair_adjoint d c f hf hB
   have h₂ := splitStagePair_toFine_adjoint d c f hf hB
-  have hP := lemma47SplitAmbient_preservesBracket d
-  have hQ := EnvelopingCoaction.preservesBracket_of_injective _ _ hP
-    (Lc).incl Subtype.val_injective (splitStage_ambient_adjoint d c f hf)
-  have hR := EnvelopingCoaction.preservesBracket_of_injective _ _ hQ (S).incl Subtype.val_injective h₁
-  have hK := EnvelopingCoaction.preservesBracket_of_injective _ _ hP
-    (Lf).incl Subtype.val_injective (lemma47SplitLeviPair_adjoint d)
+  letI := splitStageAmbientPresentation d c f hf
   have hi : i.comp (R).inclusion = (lemma47SplitParabolicPair d).inclusion := by
     apply LieHom.ext
     intro D
     apply Subtype.ext
     exact splitStage_inclusion_tangent d c f hf D
-  have hd (D : AlgebraicGroupLieAlgebra ℂ B) (X : S) :
-      LinearMap.tensorComponent (tangentFunctional B D) ((R).adjoint.coact X) = ⁅(R).inclusion D, X⁆ := by
-    let _ := (R).adjoint
-    let _ := (lemma47SplitParabolicPair d).adjoint
-    let j : Hom ℂ B S Df := ⟨i.toLinearMap, h₂⟩
-    have hinj : Function.Injective i :=
-      fun _ _ he ↦ Subtype.ext (Subtype.ext (congrArg (fun x : Df ↦ x.val) he))
-    apply hinj
-    have he := differential_natural D j X
-    have hx := split_adjoint_differential d (lemma47SplitParabolicPair d)
-      (lemma47SplitParabolicPair_inclusion d) (lemma47SplitParabolicPair_adjoint d) D (i X)
-    exact he.symm.trans (hx.trans
-      ((congrArg (fun y : Df ↦ ⁅y, i X⁆) (LieHom.congr_fun hi D)).symm.trans
-        (LieHom.map_lie i _ _).symm))
-  refine relativeDataOfProjection Kc Kf (Q) (coordinatePairRestriction Kc f) (S) (R) rfl h₁ p
-    ?_ ?_ hQ hR hd hK (split_adjoint_differential d Kf (lemma47SplitLeviPair_inclusion d)
-      (lemma47SplitLeviPair_adjoint d))
+  refine relativeDataFromPresentation Kc Kf (Q) (coordinatePairRestriction Kc f)
+    (S) (R) rfl h₁ p ?_ ?_
   · exact (congrArg (fun u : AlgebraicGroupLieAlgebra ℂ B →ₗ⁅ℂ⁆ Df ↦ (πf).comp u) hi).trans
       F.projection_inclusion
   · let _ := (R).adjoint
@@ -264,6 +254,7 @@ def splitStageRelativeData : RelativeNormalizedInductionData Kc Kf := by
 local notation "N" => splitStageRelativeData d c f hf hB
 local notation "iR" => (Lc).incl.toLinearMap.comp (N).radicalEmbedding
 
+set_option maxHeartbeats 1280000 in
 /-- The relative radical inside the coarse Levi is its intersection
 with the fine radical, as a subspace of the original ambient algebra. -/
 theorem splitStage_radical_range_iff (X : g) : X ∈ LinearMap.range (iR) ↔
@@ -271,19 +262,16 @@ theorem splitStage_radical_range_iff (X : g) : X ∈ LinearMap.range (iR) ↔
   constructor
   · rintro ⟨u, rfl⟩
     have hu : (N).radicalEmbedding u ∈ LinearMap.range (N).radicalEmbedding := ⟨u, rfl⟩
-    rw [(N).radical_range] at hu
-    obtain ⟨Y, hY, he⟩ := hu
+    obtain ⟨Y, hY, he⟩ := (N).radical_range.le hu
     constructor
-    · rw [(lemma47SplitRelativeData d).radical_range]
-      exact ⟨splitStageToFine d c Y, hY, congrArg Subtype.val he⟩
+    · exact (lemma47SplitRelativeData d).radical_range.ge
+        ⟨splitStageToFine d c Y, hY, congrArg Subtype.val he⟩
     · exact ((N).radicalEmbedding u).property
   · rintro ⟨hX, hL⟩
-    rw [(lemma47SplitRelativeData d).radical_range] at hX
-    obtain ⟨Y, hY, rfl⟩ := hX
+    obtain ⟨Y, hY, rfl⟩ := (lemma47SplitRelativeData d).radical_range.le hX
     let W : S := ⟨⟨Y.val, hL⟩, Y.property⟩
     have hw : W.val ∈ LinearMap.range (N).radicalEmbedding := by
-      rw [(N).radical_range]
-      exact ⟨W, hY, rfl⟩
+      exact (N).radical_range.ge ⟨W, hY, rfl⟩
     obtain ⟨u, hu⟩ := hw
     exact ⟨u, congrArg Subtype.val hu⟩
 
@@ -416,7 +404,7 @@ of the two evaluations at the identity. -/
 def SplitStageEvaluation
     (χ : PairCharacter (O).parabolicData.parabolicPair)
     (ν ξ : PairCharacter (F).parabolicData.parabolicPair)
-    (Z : GKModule.{0} Kf) : Prop :=
+    (Z : Representations.{0} Kf) : Prop :=
     let hP := (originalSymplecticCartanPair n).preservesBracket
     let hQ := splitStage_levi_preservesBracket c
     let μ := splitStageInnerParameter d c f hf hB ξ
@@ -436,7 +424,7 @@ theorem splitStage_exists_iso
     (ν ξ : PairCharacter (F).parabolicData.parabolicPair)
     (hχ : (χ.value : C) = 1) (hν : (ν.value : B) = 1) (hξ : (ξ.value : B) = 1)
     (hAdd : ∀ X : Df, ν.differential X = χ.differential (a X) + ξ.differential (toFine (b X)))
-    (Z : GKModule.{0} Kf) :
+    (Z : Representations.{0} Kf) :
     SplitStageEvaluation d c f hf hB χ ν ξ Z := by
   unfold SplitStageEvaluation
   intro hP hQ μ
@@ -503,7 +491,7 @@ through oddness of each of the three block functions. -/
 theorem splitStage_exists_iso_of_exponents
     (φ ψ ω : ℝ → ℂ)
     (hφ : ∀ t, φ (-t) = -φ t) (hψ : ∀ t, ψ (-t) = -ψ t) (hω : ∀ t, ω (-t) = -ω t)
-    (hAdd : ∀ i, φ (d i) = ψ (c i) + ω (d i)) (Z : GKModule.{0} Kf) :
+    (hAdd : ∀ i, φ (d i) = ψ (c i) + ω (d i)) (Z : Representations.{0} Kf) :
     SplitStageEvaluation d c f hf hB (zeroPrincipalStageParameter c ψ)
       (zeroPrincipalStageParameter d φ) (zeroPrincipalStageParameter d ω) Z := by
   have hd (X : Df) : (zeroPrincipalStageParameter d φ).differential X =
@@ -527,7 +515,7 @@ theorem splitStage_exists_iso_for_central_twist {Λ : Type*}
     (φ ψ : Λ → ℝ → ℂ) (ω : ℝ → ℂ)
     (hφ : ∀ v t, φ v (-t) = -φ v t) (hψ : ∀ v t, ψ v (-t) = -ψ v t)
     (hω : ∀ t, ω (-t) = -ω t)
-    (hAdd : ∀ v i, φ v (d i) = ψ v (c i) + ω (d i)) (Z : GKModule.{0} Kf) :
+    (hAdd : ∀ v i, φ v (d i) = ψ v (c i) + ω (d i)) (Z : Representations.{0} Kf) :
     ∃ (f₀ : C →ₐc[ℂ] B) (hf₀ : f₀.comp rc = rf),
       ∀ v, SplitStageEvaluation d c f₀ hf₀ hB (zeroPrincipalStageParameter c (ψ v))
         (zeroPrincipalStageParameter d (φ v)) (zeroPrincipalStageParameter d ω) Z := by

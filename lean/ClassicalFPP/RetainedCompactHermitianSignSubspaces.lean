@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.RepresentationTheory.Subrepresentation

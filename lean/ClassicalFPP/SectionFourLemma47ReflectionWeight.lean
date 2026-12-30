@@ -27,7 +27,7 @@ variable {n m R j b : ℕ}
 local notation "J₀" => Lemma47SplitBlock R j b
 local notation "I₀" => @lemma47SplitBlockAxes R j b
 local notation "U" => Fin m ⊕ Sigma I₀
-local instance (l : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin l) ℝ) := isKilling_sp
+private local instance (l : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin l) ℝ) := isKilling_sp
 
 private def reflectionPlanePoint (s : Bool) : planeOrthogonalCoordinateAlgebra →ₐ[ℂ] ℂ :=
   if s then planeOrthogonalReflectionPoint else planeOrthogonalDiagonalPoint 1

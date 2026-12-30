@@ -87,15 +87,15 @@ theorem zeroSignFlagStage_outerFactor_injective {p q : Idx}
     (∀ (weight : ℤ) (v : Fin τ.dim → ℂ), v ≠ 0 →
       atPoint (zeroSignWallCirclePoint c hc hn (Units.mk0 2 (by norm_num))) dτ v =
          ((2 : ℂ) ^ weight) • v → -2 ≤ weight ∧ weight ≤ 2) →
-    ∀ {Y : GKModule.{0} Q} (F : X ⟶ Y) (ε' : Y.V →ₗ[ℂ] ℂ),
+    ∀ {Y : Representations.{0} Q} (F : X ⟶ Y) (ε' : Y.V →ₗ[ℂ] ℂ),
       (∀ x ∈ (X.action (rankOne RealPlane.planeH)).eigenspace (parity : ℂ),
-        ε' (GKModule.linearMap F x) = ε x) →
-    ∀ {X' Y' : GKModule.{0} (P).pairCoordinates}
+        ε' (Representations.linearMap F x) = ε x) →
+    ∀ {X' Y' : Representations.{0} (P).pairCoordinates}
       (eX : X' ≅ G.obj X) (eY : Y' ≅ G.obj Y) (A₁ : X' ⟶ Y'),
-      (O).parameterEvaluation (P).preservesBracket χ Y ∘ₗ GKModule.linearMap (A₁ ≫ eY.hom) =
-        GKModule.linearMap F ∘ₗ ((O).parameterEvaluation (P).preservesBracket χ X ∘ₗ
-          GKModule.linearMap eX.hom) →
-      Function.Injective (GKModule.compactMultiplicityMap («A» := A) («P» := (P).pairCoordinates)
+      (O).parameterEvaluation (P).preservesBracket χ Y ∘ₗ Representations.linearMap (A₁ ≫ eY.hom) =
+        Representations.linearMap F ∘ₗ ((O).parameterEvaluation (P).preservesBracket χ X ∘ₗ
+          Representations.linearMap eX.hom) →
+      Function.Injective (Representations.compactMultiplicityMap («A» := A) («P» := (P).pairCoordinates)
         (MonoidHom.id (WithConv (A →ₐ[ℂ] ℂ))) (pointRepresentation («B» := A) τ.action) A₁) := by
   intro Z ξ hQ X ε hn rankOne parity dτ χ G hbound Y F ε' hnorm X' Y' eX eY A₁ hA₁
   have hin := zeroSignFlagStage_rankOneFactor_injective_of_pointTwo a c f hf ha h

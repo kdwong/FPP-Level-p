@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourLemma47Formalization
 import ClassicalFPP.SectionFourTrivialCoarseConstituents
 import ClassicalFPP.SectionFourTrivialLocalWeights
@@ -6,6 +8,7 @@ import ClassicalFPP.SectionFourTrivialWallOrder
 /-! Highest-weight bounds on the compact constituent contributing at a wall. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Matrix WithConv LieAlgebra LieModule Langlands.RealCoveringGroups ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
@@ -57,11 +60,11 @@ theorem lemma47_wall_highest_weight_bounds
     {G : Type} [Fintype G] [DecidableEq G] (φ : Option J₀ → G) (a : G)
     (hφ : ∀ {x y}, φ x ≠ a → φ x = φ y → x = y)
     (A : ℕ) (hA : 0 < A) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    {E : Type} [AddCommGroup E] [Module ℂ E] (Y : HarishChandraAction (originalSymplecticCartanPair m) E)
-    (hY : Y.IsIrreducible) (u₀ : E) (hu₀ : u₀ ≠ 0)
+    (Y : HC.{0} (splitSymplecticPresentation m).pair)
+    (hY : (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).IsIrreducible) (u₀ : Y.obj.V) (hu₀ : u₀ ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m Y.compactAction X u₀ = ((A : ℂ) * X.trace) • u₀)
-    (hlower : ∀ X : symmetricMatrices (Fin m), Y.lieAction
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction X u₀ = ((A : ℂ) * X.trace) • u₀)
+    (hlower : ∀ X : symmetricMatrices (Fin m), Y.obj.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower X)) u₀ = 0)
     (δ τ : CompactType K₀) (μ ν : I → ℤ) (e₀ : Row ≃ I)
     (hμ : ∀ i, μ i = (EnlargedCompactWeight.original (A : ℤ) k).row (e₀.symm i))
@@ -70,7 +73,7 @@ theorem lemma47_wall_highest_weight_bounds
     (hτ : (D).IsHighestWeight τ (originalNativeCompactWeight (n + 1) (fun i ↦ (ν i : ℂ))))
     (hocc : τ.Occurs (compactPieriTensorCoaction δ (lemma47SymmetricSquare (n + 1))))
     (U : Subrepresentation (matrixBlockPointRepresentation (φ ∘ fine) τ.action)) (hU : IsAtom U) :
-    let Z := indcoef A k hk Y.toGKModule
+    let Z := indcoef A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) Y)
     ∀ (F : (Vec τ) →ₗ[ℂ] Z.V), (∃ v ∈ U.toSubmodule, F (atPoint (a₀).ofConv τ.action v) ≠ 0) →
       (∀ (p : B₀ →ₐ[ℂ] ℂ) (v : Vec τ),
         F (atPoint (p.comp (lemma47SplitCompactComplexRestriction (n := n + 1) w).toAlgHom) τ.action v) =

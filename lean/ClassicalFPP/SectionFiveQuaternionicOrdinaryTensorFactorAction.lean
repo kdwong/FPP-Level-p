@@ -8,26 +8,28 @@ open scoped TensorProduct
 set_option autoImplicit false
 set_option quotPrecheck false
 set_option Elab.async false
-set_option maxHeartbeats 500000
+set_option maxHeartbeats 940000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP
 
-private theorem characterTwist_coordinates
-    {B g W₀ : Type*} [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing g] [LieAlgebra ℂ g] [AddCommGroup W₀] [Module ℂ W₀]
-    {P : PairCoordinates B g} (Z : GKModule P) (C : Z.V →ₗ[ℂ] W₀)
-    (χ : PairCharacter P) (X : g) (v : Z.V) :
-    C ((pairCharacterTwist χ Z).action X v) = C (Z.action X v) + χ.differential X • C v := by
-  rw [pairCharacterTwist_action, map_add, map_smul]
-
 namespace SectionFive
 
-attribute [local instance] LieRing.ofAssociativeRing
+attribute [local instance 100] LieRing.ofAssociativeRing
 attribute [local irreducible] quaternionicLieCentralizerHopfIdeal
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] quaternionicResidualOrdinaryLevi
 
 variable (s m : ℕ) (lam : Weight s)
+local notation "d" => quaternionicResidualRegularParameters s
+local notation "B" => quaternionicResidualOrdinaryCompactCoordinates s m d
+private local instance : CommRing B := inferInstance
+private local instance : Algebra ℂ B := inferInstance
+private local instance : Module ℂ B := Algebra.toModule
+private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 local notation "Z" => quaternionicResidualOrdinarySymmetricCoefficient s m lam
 local notation "C" => quaternionicResidualOrdinaryFullCoefficientCoordinates s m lam
 local notation "a" => LieAlgebra.SpecialLinear.sl (Fin 2) ℂ
@@ -41,7 +43,8 @@ theorem quaternionicOrdinaryCoefficientCoordinates_lineLift
       (quaternionicOrdinaryLineLift s m i (quaternionicCompactLineDefiningMatrix X)) v) =
         quaternionicSymmetricTensorFactorLieAction lam i X ((C) v) := by
   classical
-  rw [quaternionicResidualOrdinarySymmetricCoefficientCoordinates_action]
+  refine (quaternionicResidualOrdinarySymmetricCoefficientCoordinates_action s m lam
+    (quaternionicOrdinaryLineLift s m i (quaternionicCompactLineDefiningMatrix X)) v).trans ?_
   have he : piTensorProductDifferential
       (fun j ↦ quaternionicResidualOrdinaryRawLineDifferential s m j (lam j))
       (quaternionicOrdinaryLineLift s m i (quaternionicCompactLineDefiningMatrix X)) =
@@ -58,9 +61,6 @@ theorem quaternionicOrdinaryCoefficientCoordinates_lineLift
     · exact fun h ↦ (h (Finset.mem_univ i)).elim
   exact LinearMap.congr_fun he ((C) v)
 
-attribute [local irreducible] quaternionicResidualOrdinarySymmetricCoefficient
-  quaternionicResidualOrdinaryFullCoefficientCoordinates
-
 /-- For the normalized coefficient the same independent factor action
 differs only by its prescribed scalar character. -/
 theorem quaternionicOrdinaryNormalizedCoefficientCoordinates_lineLift
@@ -70,15 +70,12 @@ theorem quaternionicOrdinaryNormalizedCoefficientCoordinates_lineLift
       quaternionicSymmetricTensorFactorLieAction lam i X ((C) v) +
         (quaternionicResidualOrdinaryLeviParameters s m lam x).differential Y • (C) v := by
   intro Y
-  have he : (C) ((quaternionicResidualOrdinaryNormalizedCoefficient s m lam x).action Y v) =
-      (C) ((Z).action Y v) +
-        (quaternionicResidualOrdinaryLeviParameters s m lam x).differential Y • (C) v :=
-    characterTwist_coordinates (W₀ := W) Z (C).toLinearMap
-      (quaternionicResidualOrdinaryLeviParameters s m lam x) Y v
-  exact he.trans
-      (congrArg (fun w : W ↦ w +
-        (quaternionicResidualOrdinaryLeviParameters s m lam x).differential Y • (C) v)
-          (quaternionicOrdinaryCoefficientCoordinates_lineLift s m lam i X v))
+  have he := quaternionicResidualOrdinaryNormalizedCoefficientCoordinates_action s m lam x Y v
+  have hv := quaternionicResidualOrdinarySymmetricCoefficientCoordinates_action s m lam Y v
+  exact he.trans (congrArg₂ (fun u w : W ↦ u + w)
+    (hv.symm.trans (quaternionicOrdinaryCoefficientCoordinates_lineLift s m lam i X v))
+    (congrArg (fun c : ℂ ↦ c • (C) v)
+      (quaternionicResidualOrdinaryLeviParameters_differential s m lam x Y).symm))
 
 end SectionFive
 end ClassicalFPP

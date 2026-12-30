@@ -67,7 +67,7 @@ variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin n)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
     (t : Lemma47SplitBlock R j b → ℂ) (ht : ∀ i, conj (t i) = t i)
 
 local notation "x" => (orig e d)
@@ -91,9 +91,11 @@ local notation "D₀" => prescribedSplitSeries e d hd he S s href Z t ht
 include hd he ht in
 /-- The discrete coefficient can be transported to every flag,
 including the opposite flag. -/
-theorem prescribed_normalized_values (hZ : DiscreteSplitFibre x (L x) (res x) LieHom.id Z) :
+theorem prescribed_normalized_values
+    (hIntegrals : SplitFlagSeries.NormalizedStandardIntegralsStatement)
+    (hZ : DiscreteSplitFibre x (L x) (res x) LieHom.id Z) :
     Nonempty (D₀).NormalizedValues :=
-  SplitFlagSeries.normalized_standard_integrals D₀
+  hIntegrals D₀
     (lemma47SplitCompactComplexRestriction_surjective x)
     (fun a ↦ SplitFibre.Discrete.transport («x» := x) (d := g a)
       (Z := Z) (U := (Cf a).inducing) hZ (Cf a).equiv.symm ((Cf a).identifies e d))
@@ -132,8 +134,8 @@ theorem prescribed_initial_compact (v v' : Ray) (h : reg v none fstFlag)
       (j : TauCeti.Comodule.Hom ℂ A₀ ((D₀).standard v fstFlag).V ((D₀).standard v' fstFlag).V),
       (∀ y, (D₀).evaluation v' none (i y) = (D₀).evaluation v none y) →
       (∀ y, (D₀).evaluation v' fstFlag (j y) = (D₀).evaluation v fstFlag y) →
-      ∀ y, GKModule.linearMap (K.family.operator v' none fstFlag h') (i y) =
-        j (GKModule.linearMap (K.family.operator v none fstFlag h) y) := by
+      ∀ y, Representations.linearMap (K.family.operator v' none fstFlag h') (i y) =
+        j (Representations.linearMap (K.family.operator v none fstFlag h) y) := by
   intro i j hi hj
   exact K.compactInvariant v v' none fstFlag h h'
     (fun a b hab hba ↦ (neg_sub _ _).symm.trans ((congrArg Neg.neg

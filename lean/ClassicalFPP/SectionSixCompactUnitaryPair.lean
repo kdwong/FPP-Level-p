@@ -1,3 +1,8 @@
+import AlgebraicFPP.Symplectic.EndomorphismPair
+import ClassicalFPP.SectionFourOriginalCompactConnected
+import ClassicalFPP.SectionFourOriginalCompactAlgebraicSemisimple
+import ClassicalFPP.SectionFourTangentDualNumbers
+import ClassicalFPP.SectionFourRationalTangentComplexification
 import ClassicalFPP.SectionSixCompactUnitaryDefining
 import ClassicalFPP.SectionFourCompactFactorSeparation
 import ClassicalFPP.SectionFourHomDifferential
@@ -32,19 +37,63 @@ def compactUnitaryAdjointCoaction : TauCeti.Comodule ℂ B M :=
       (compactUnitaryFactor_pointsSeparate p q))
     (Matrix.toLinAlgEquiv' : M ≃ₐ[ℂ] Module.End ℂ V).toLinearEquiv
 
-def compactUnitaryMatrixPair : PairCoordinates B M where
+def compactUnitaryMatrixPair : GKCoordinates B M where
   inclusion :=
     letI := compactUnitaryDefiningRepresentation p q
     (LinearMap.toMatrixAlgEquiv' : Module.End ℂ V ≃ₐ[ℂ] M).toLieEquiv.toLieHom.comp
       (RationalComodule.lieAction V : AlgebraicGroupLieAlgebra ℂ B →ₗ⁅ℂ⁆ Module.End ℂ V)
   adjoint := compactUnitaryAdjointCoaction p q
 
-def compactUnitaryDefiningGKModule : GKModule (compactUnitaryMatrixPair p q) where
-  «V» := ModuleCat.of ℂ V
-  action := (Matrix.toLinAlgEquiv' : M ≃ₐ[ℂ] Module.End ℂ V).toLieEquiv.toLieHom
-  coaction := compactUnitaryDefiningRepresentation p q
-  compatible := by
-    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+open SectionFour TauCeti.GeneralLinear
+
+/-- In the defining basis restriction to the two general linear blocks
+is a closed immersion and hence faithful on tangent vectors. -/
+theorem compactUnitaryMatrixPair_tangent_injective :
+    Function.Injective (compactUnitaryMatrixPair p q).inclusion := by
+  let r := compactUnitaryFactorRestriction p q
+  have hs : Function.Surjective r := compactLeviGeneralLinearRestriction_surjective _ _
+  have hm (D : AlgebraicGroupLieAlgebra ℂ B) (i j : Fin (p + q)) :
+      (compactUnitaryMatrixPair p q).inclusion D i j =
+        tangentFunctional B D (r (genericMatrix ℂ (p + q) i j)) := by
+    have h := (rationalDefiningDifferentialMatrix_eq
+      (compactUnitaryDefiningRepresentation p q) D).symm
+    have hc := (compactUnitaryDefiningRepresentation_coefficients p q).trans
+      (compactUnitaryFactorRestriction_matrix p q).symm
+    exact congrArg (fun T ↦ T i j)
+      (h.trans (congrArg (fun T ↦ T.map (tangentFunctional B D)) hc))
+  intro D E h
+  have he : (tangentDualNumberPoint D).comp r.toAlgHom =
+      (tangentDualNumberPoint E).comp r.toAlgHom := by
+    apply coordinateHopfAlgebra_algHom_ext ℂ (p + q)
+    intro i j
+    apply TrivSqZeroExt.ext
+    · rfl
+    · exact (hm D i j).symm.trans
+        ((congrArg (fun T : M ↦ T i j) h).trans (hm E i j))
+  apply algebraicTangent_ext
+  intro b
+  obtain ⟨x,rfl⟩ := hs b
+  exact congrArg TrivSqZeroExt.snd (AlgHom.congr_fun he x)
+
+instance (priority := 100) compactUnitaryMatrixPresentation :
+    (compactUnitaryMatrixPair p q).Presentation := by
+  letI : Algebra.FiniteType ℂ B :=
+    compactLeviComplexCoordinate_finiteType (p + q) (compactFactorSignedLevel p q 1)
+  let c := compactUnitaryDefiningRepresentation p q
+  let d := homComodule c c (compactUnitaryFactor_pointsSeparate p q)
+  let e : M ≃ₐ[ℂ] Module.End ℂ V := Matrix.toLinAlgEquiv'
+  letI := d
+  letI := transport d e.toLinearEquiv
+  exact ABPTV.endomorphismPresentation (compactUnitaryMatrixPair p q) c
+    (compactUnitaryFactor_pointsSeparate p q) e.toLieEquiv
+    (compactUnitaryMatrixPair_tangent_injective p q)
+    (compactLevi_isLinearlyReductive_algebraic (p + q) (compactFactorSignedLevel p q 1))
+    (fun D ↦ Matrix.toLinAlgEquiv'_toMatrixAlgEquiv' _)
+    (transportHom d e.toLinearEquiv).map_coact
+
+def compactUnitaryDefiningGKModule : Representations (compactUnitaryMatrixPair p q) :=
+  Representations.ofCoefficients (ModuleCat.of ℂ V) ((Matrix.toLinAlgEquiv' : M ≃ₐ[ℂ] Module.End ℂ V).toLieEquiv.toLieHom) (compactUnitaryDefiningRepresentation p q) <| by
+    refine (GKCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
     · letI := compactUnitaryDefiningRepresentation p q
       intro D
       change Matrix.toLinAlgEquiv' (LinearMap.toMatrixAlgEquiv'
@@ -66,6 +115,11 @@ def compactUnitaryDefiningGKModule : GKModule (compactUnitaryMatrixPair p q) whe
       intro X v
       rfl
 
+@[simp] theorem compactUnitaryDefiningGKModule_coaction :
+    (compactUnitaryDefiningGKModule p q).coaction = compactUnitaryDefiningRepresentation p q := by
+  unfold compactUnitaryDefiningGKModule
+  rw [Representations.coaction_ofCoefficients]
+
 instance compactUnitaryDefiningGKModule_finite :
     FiniteDimensional ℂ (compactUnitaryDefiningGKModule p q).V :=
   inferInstanceAs (FiniteDimensional ℂ V)
@@ -76,8 +130,9 @@ theorem compactUnitaryDefiningGKModule_action (T : M) :
 
 theorem compactUnitaryDefiningGKModule_compact (f : B →ₐ[ℂ] ℂ) :
     LinearMap.toMatrixAlgEquiv' (atPoint f (compactUnitaryDefiningGKModule p q).coaction) =
-      (compactUnitaryFactorUniversal p q).val.map f :=
-  compactUnitaryDefiningRepresentation_point p q f
+      (compactUnitaryFactorUniversal p q).val.map f := by
+  rw [compactUnitaryDefiningGKModule_coaction]
+  exact compactUnitaryDefiningRepresentation_point p q f
 
 theorem compactUnitaryDeterminant_differential (n : ℕ) (T : M) :
     (pairDeterminantCharacter (compactUnitaryDefiningGKModule p q) n).differential T =

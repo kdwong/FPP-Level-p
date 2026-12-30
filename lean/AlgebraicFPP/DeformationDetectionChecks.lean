@@ -1,0 +1,11 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.DeformationDetection
+
+#print axioms ClassicalFPP.SectionThree.projectType_nonzero_iff
+#print axioms ClassicalFPP.SectionThree.exists_detecting_type
+#print axioms ClassicalFPP.SectionThree.direction_of_multiplicity_one
+#print axioms ClassicalFPP.SectionThree.evaluation_on_type_ne_zero
+#print axioms ClassicalFPP.SectionThree.direction_detects_type
+#print axioms ClassicalFPP.SectionThree.splitComponent_surjective
+#print axioms ClassicalFPP.SectionThree.ordinary_evaluation_ne_zero
+#print axioms ClassicalFPP.SectionThree.deformation_detects_a_type

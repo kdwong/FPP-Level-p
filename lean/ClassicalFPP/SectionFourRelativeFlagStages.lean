@@ -73,7 +73,7 @@ include hf h in
 common coarsening. The compact homomorphism is induced by the
 two actual compact restrictions. -/
 def splitRelativeWallStage
-    (Z : GKModule.{0} (L y)) (χ : PairCharacter (lemma47SplitParabolicPair y))
+    (Z : Representations.{0} (L y)) (χ : PairCharacter (lemma47SplitParabolicPair y))
     (hχ : (χ.value : B y) = 1) :
     SplitStage (fullLeviFibre y Z) c where
   data := lemma47SplitWallNormalizedData y c f hf hB h
@@ -89,9 +89,9 @@ def splitRelativeWallStage
 private theorem transport_inducing_evaluation
     {A C g₁ g₂ : Type} [CommRing A] [CommRing C] [HopfAlgebra ℂ A] [HopfAlgebra ℂ C]
     [LieRing g₁] [LieAlgebra ℂ g₁] [LieRing g₂] [LieAlgebra ℂ g₂]
-    {Q : PairCoordinates A g₁} {Q' : PairCoordinates C g₂}
+    {Q : GKCoordinates A g₁} [Q.Presentation] {Q' : GKCoordinates C g₂} [Q'.Presentation]
     (M : NormalizedData Q Q') (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-    (Z : GKModule.{0} Q') (χ χ' : PairCharacter M.parabolicData.parabolicPair) (hc : χ = χ')
+    (Z : Representations.{0} Q') (χ χ' : PairCharacter M.parabolicData.parabolicPair) (hc : χ = χ')
     (he : (M.parameterFunctor χ hQ).obj Z = (M.parameterFunctor χ' hQ).obj Z) :
     transportAmbientEvaluation he (M.parameterEvaluation hQ χ' Z) =
       M.parameterEvaluation hQ χ Z := by
@@ -114,7 +114,7 @@ variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin n)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
     (t : Lemma47SplitBlock R j b → ℂ) (ht : ∀ i, conj (t i) = t i)
 
 local notation "x" => (orig e d)

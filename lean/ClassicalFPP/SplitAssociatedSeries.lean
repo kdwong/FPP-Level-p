@@ -43,7 +43,7 @@ local notation "A₀" => (ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra n)
 local notation "E" => symplecticComplexification (I := Fin n)
 local notation "P" => (originalSymplecticCartanPair n).pairCoordinates
 
-abbrev fullLeviFibre (d : Fin n → ℝ) (Z : GKModule.{0} (L d)) :
+abbrev fullLeviFibre (d : Fin n → ℝ) (Z : Representations.{0} (L d)) :
     SplitFibre d where
   C := B d
   h := l d
@@ -52,7 +52,7 @@ abbrev fullLeviFibre (d : Fin n → ℝ) (Z : GKModule.{0} (L d)) :
   projection := LieHom.id
   module := Z
 
-theorem fullLeviFibre_induction (d : Fin n → ℝ) (Z : GKModule.{0} (L d)) :
+theorem fullLeviFibre_induction (d : Fin n → ℝ) (Z : Representations.{0} (L d)) :
     (fullLeviFibre d Z).Induction (lemma47SplitNormalizedData d) := by
   refine ⟨rfl, rfl, ?_⟩
   intro X Y h
@@ -68,7 +68,7 @@ theorem splitDiagonalWeights_factor (d u : Fin n → ℝ)
   · change φ (-d i) = ((-u i : ℝ) : ℂ)
     rw [hφ, h, Complex.ofReal_neg]
 
-theorem fullLeviFibre_exponent (d u : Fin n → ℝ) (Z : GKModule.{0} (L d))
+theorem fullLeviFibre_exponent (d u : Fin n → ℝ) (Z : Representations.{0} (L d))
     (φ : ℝ → ℂ) (hφ : ∀ t, φ (-t) = -φ t)
     (h : ∀ i, φ (d i) = (u i : ℂ)) :
     SplitExponent (D := fullLeviFibre d Z) (lemma47SplitNormalizedData d)
@@ -95,7 +95,7 @@ attribute [local reducible] lemma47AssociatedLeviTransport
 set_option maxHeartbeats 430000 in
 theorem associatedLevi_identifies (b d : Fin n → ℝ)
     (hd : ∀ i j, w b i = w b j ↔ w d i = w d j)
-    (f : B b →ₐc[ℂ] B d) (hf : f.comp (res b) = res d) (Z : GKModule.{0} (L b)) :
+    (f : B b →ₐc[ℂ] B d) (hf : f.comp (res b) = res d) (Z : Representations.{0} (L b)) :
     (fullLeviFibre b Z).Identifies
       (fullLeviFibre d ((lemma47AssociatedLeviTransport b d hd f hf).obj Z))
       (lemma47AssociatedLeviFibre b d hd f hf Z) := by
@@ -114,7 +114,7 @@ theorem associatedLevi_identifies (b d : Fin n → ℝ)
 
 /-- A family with a common discrete coefficient, expressed in the
 coordinates of each of the specified associated flags. -/
-def associatedSplitSeries {I V : Type} (b : Fin n → ℝ) (Z : GKModule.{0} (L b))
+def associatedSplitSeries {I V : Type} (b : Fin n → ℝ) (Z : Representations.{0} (L b))
     (d : I → Fin n → ℝ) (hd : ∀ a i j, w b i = w b j ↔ w (d a) i = w (d a) j)
     (f : ∀ a, B b →ₐc[ℂ] B (d a)) (hf : ∀ a, (f a).comp (res b) = res (d a))
     (u : V → Fin n → ℝ) (φ : V → I → ℝ → ℂ)

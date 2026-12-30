@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-! Equivariance after a change of basis in the second tensor factor. -/

@@ -32,8 +32,8 @@ private local instance : AddCommGroup W := TensorProduct.addCommGroup
 /-- An exterior monomial detected by the positive extremal inducing
 coefficient has degree two on every paired plane. -/
 theorem centralOrdinaryExteriorInducing_positiveCoordinate_planeDegree
-    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates O l}
-    {Z : GKModule P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
+    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates O l} [P.Presentation]
+    {Z : Representations P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
     (S : Finset Line)
     (R : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ : Fin s ↦ 2) π
       (γ) (centralOrdinarySubsetSign s hs S))
@@ -82,8 +82,8 @@ theorem centralOrdinaryExteriorInducing_positiveCoordinate_planeDegree
 /-- The positive extremal inducing coefficient has even exterior occupancy
 on a line carrying the sign character and odd occupancy on a trivial line. -/
 theorem centralOrdinaryExteriorInducing_positiveCoordinate_lineParity
-    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates O l}
-    {Z : GKModule P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
+    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates O l} [P.Presentation]
+    {Z : Representations P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
     (S : Finset Line)
     (R : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ : Fin s ↦ 2) π
       (γ) (centralOrdinarySubsetSign s hs S))

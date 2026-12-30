@@ -1,3 +1,6 @@
+import ClassicalFPP.LieIrreduciblePullbackEquiv
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourOriginalNoncompactRadical
 import ClassicalFPP.SectionFourPlaneFiberSpectrum
 import ClassicalFPP.ConnectedLieSubspaces
@@ -10,6 +13,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.HighestWeightLoweri
 Lemma 4.7. We use nonnegative increments and even trace increments. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra LieModule Langlands.RealCoveringGroups
 open scoped Classical BigOperators TensorProduct
 
@@ -251,6 +255,11 @@ theorem holomorphic_lowest_trace_space [LieModule.IsIrreducible ℂ G V]
     rintro _ ⟨rfl⟩
     exact Module.End.mem_eigenspace_iff.mpr (holomorphicWord_trace A v hlevi [])
 
+set_option maxHeartbeats 990000
+set_option maxRecDepth 3600
+set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency.types true
+
 section Original
 
 variable (m : ℕ)
@@ -261,73 +270,75 @@ local notation "Kₐ" => ℂ ⊗[ℝ] A₀
 local notation "P" => originalSymplecticCartanPair m
 local notation "Φ" => (originalNativeSymplecticMatrixCoordinates m).lie
 
-local instance : IsKilling ℝ spR := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] spR) := isKilling_complexification
+private local instance : IsKilling ℝ spR := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] spR) := isKilling_complexification
 
-private abbrev holomorphicLieAction {E : Type*} [AddCommGroup E] [Module ℂ E]
-    (Y : HarishChandraAction P E) : spC →ₗ⁅ℂ⁆ Module.End ℂ E := Y.lieAction.comp (Φ).symm.toLieHom
+private abbrev holomorphicLieAction
+    (Y : HC.{0} (splitSymplecticPresentation m).pair) : spC →ₗ⁅ℂ⁆ Module.End ℂ Y.obj.V := Y.obj.lieAction.comp (Φ).symm.toLieHom
 
-private theorem holomorphicLieAction_apply {E : Type*} [AddCommGroup E] [Module ℂ E]
-    (Y : HarishChandraAction P E) (X : ℂ ⊗[ℝ] spR) (x : E) : holomorphicLieAction m Y ((Φ) X) x = Y.lieAction X x := by
-  change Y.lieAction ((Φ).symm ((Φ) X)) x = _
-  rw [LieEquiv.symm_apply_apply]
+private theorem holomorphicLieAction_apply
+    (Y : HC.{0} (splitSymplecticPresentation m).pair) (X : ℂ ⊗[ℝ] spR) (x : Y.obj.V) : holomorphicLieAction m Y ((Φ) X) x = Y.obj.lieAction X x := by
+  exact congrArg (fun Z ↦ Y.obj.lieAction Z x) ((Φ).symm_apply_apply X)
 
-private theorem holomorphicLieAction_irreducible {E : Type*} [AddCommGroup E] [Module ℂ E]
-    (Y : HarishChandraAction P E) (hY : Y.IsIrreducible) :
-    letI : LieRingModule spC E := LieRingModule.compLieHom E (holomorphicLieAction m Y)
-    letI : LieModule ℂ spC E := LieModule.compLieHom E (holomorphicLieAction m Y)
-    LieModule.IsIrreducible ℂ spC E := by
-  letI : LieRingModule spC E := LieRingModule.compLieHom E (holomorphicLieAction m Y)
-  letI : LieModule ℂ spC E := LieModule.compLieHom E (holomorphicLieAction m Y)
-  letI := Y.compactAction
+private theorem irreducible_pullback {A g l : Type} [CommRing A] [HopfAlgebra ℂ A]
+    [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
+    {R : GKCoordinates A g} [R.Presentation]
+    [FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ A)]
+    (Y : Representations.{0} R) (hY : Y.IsIrreducible)
+    (hp : RationalComodule.AlgebraicPointsSeparate A)
+    (hc : ∀ e : A, e * e = e → e = 0 ∨ e = 1) (f : l ≃ₗ⁅ℂ⁆ g) :
+    letI : LieRingModule l Y.V := LieRingModule.compLieHom Y.V (Y.action.comp f.toLieHom)
+    letI : LieModule ℂ l Y.V := LieModule.compLieHom Y.V (Y.action.comp f.toLieHom)
+    LieModule.IsIrreducible ℂ l Y.V := by
+  letI : LieRingModule g Y.V := LieRingModule.compLieHom Y.V Y.action
+  letI : LieModule ℂ g Y.V := LieModule.compLieHom Y.V Y.action
+  letI : Nontrivial Y.V := hY.1
+  letI : LieModule.IsIrreducible ℂ g Y.V := Y.lieIrreducible_of_connected hp hc hY
+  exact lieIrreducible_pullback_equiv («M» := Y.V) f
+
+private theorem holomorphicLieAction_irreducible
+    (Y : HC.{0} (splitSymplecticPresentation m).pair) (hY : (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).IsIrreducible) :
+    letI : LieRingModule spC Y.obj.V := LieRingModule.compLieHom Y.obj.V (holomorphicLieAction m Y)
+    letI : LieModule ℂ spC Y.obj.V := LieModule.compLieHom Y.obj.V (holomorphicLieAction m Y)
+    LieModule.IsIrreducible ℂ spC Y.obj.V := by
   letI : FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ Kₐ) :=
     Module.Finite.of_injective (P).inclusion.toLinearMap (P).injective_inclusion
-  letI : Nontrivial E := hY.1
-  apply LieModule.IsIrreducible.mk
-  intro S hS
-  have hstable (X : ℂ ⊗[ℝ] spR) (x : E) (hx : x ∈ S.toSubmodule) :
-      Y.lieAction X x ∈ S.toSubmodule := by
-    rw [← holomorphicLieAction_apply m Y]
-    exact S.lie_mem (x := (Φ) X) hx
-  let N := RationalComodule.lieStableSubcomoduleOfConnected
-    (compactCoordinateAlgebraicPointsSeparate m) (compactOriginalCoordinate_connected m)
-    S.toSubmodule (fun D x hx ↦ by
-      change (TauCeti.Comodule.coactComponent (tangentFunctional Kₐ D)) x ∈ S.toSubmodule
-      rw [← Y.agreesOnLieK]
-      exact hstable _ _ hx)
-  rcases hY.2 N hstable with h | h
-  · exact (hS (LieSubmodule.toSubmodule_injective
-      (TauCeti.Subcomodule.toSubmodule_eq_bot.mpr h))).elim
-  · exact LieSubmodule.toSubmodule_injective (TauCeti.Subcomodule.toSubmodule_eq_top.mpr h)
+  exact irreducible_pullback (R := (P).pairCoordinates)
+    (ABPTV.inCoordinates (splitSymplecticPresentation m) Y) hY
+    (compactCoordinateAlgebraicPointsSeparate m) (compactOriginalCoordinate_connected m) (Φ).symm
 
-private theorem holomorphicLieAction_compact {E : Type*} [AddCommGroup E] [Module ℂ E]
-    (Y : HarishChandraAction P E) (B : Matrix (Fin m) (Fin m) ℂ) (x : E) :
-    holomorphicLieAction m Y (symplecticLevi B) x = originalCompactMatrixAction m Y.compactAction B x := by
+private theorem holomorphicLieAction_compact
+    (Y : HC.{0} (splitSymplecticPresentation m).pair) (B : Matrix (Fin m) (Fin m) ℂ) (x : Y.obj.V) :
+    holomorphicLieAction m Y (symplecticLevi B) x = originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction B x := by
   let Z := (originalNativeCompactLieEquiv m).symm B
   have he : (Φ) Z.val = symplecticLevi B := by
     rw [originalNativeCompactLieEquiv_coordinates, LieEquiv.apply_symm_apply]
-  letI := Y.compactAction
-  rw [← he, holomorphicLieAction_apply m Y, ← originalCompactTangentEquiv_inclusion m Z, Y.agreesOnLieK]
-  rfl
+  let W := ABPTV.inCoordinates (splitSymplecticPresentation m) Y
+  have hz := (congrArg (fun t ↦ holomorphicLieAction m Y t x) he.symm).trans
+    (holomorphicLieAction_apply m Y Z.val x)
+  have hi : (P).inclusion (originalCompactTangentEquiv m Z) = Z.val :=
+    originalCompactTangentEquiv_inclusion m Z
+  refine hz.trans ((congrArg (fun t ↦ Y.obj.lieAction t x) hi.symm).trans ?_)
+  exact LinearMap.congr_fun (W.differential (originalCompactTangentEquiv m Z)) x
 
 /-- The holomorphic spectrum bound in the original symplectic Cartan
 pair. The lowest-weight conditions are the determinant differential on
 the compact Lie algebra and annihilation by the lower noncompact
 radical in the native matrix coordinates. -/
 theorem original_holomorphic_weight_lower_and_even_trace
-    {E : Type*} [AddCommGroup E] [Module ℂ E]
-    (Y : HarishChandraAction P E) (hY : Y.IsIrreducible)
-    (A : ℤ) (v : E) (hv : v ≠ 0)
+
+    (Y : HC.{0} (splitSymplecticPresentation m).pair) (hY : (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).IsIrreducible)
+    (A : ℤ) (v : Y.obj.V) (hv : v ≠ 0)
     (hlevi : ∀ B : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m Y.compactAction B v = ((A : ℂ) * B.trace) • v)
-    (hlower : ∀ B : symmetricMatrices (Fin m), Y.lieAction ((Φ).symm (symplecticLower B)) v = 0)
-    (μ : Fin m → ℤ) (w : E) (hw : w ≠ 0)
-    (hdiag : ∀ f : Fin m → ℤ, originalCompactMatrixAction m Y.compactAction
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction B v = ((A : ℂ) * B.trace) • v)
+    (hlower : ∀ B : symmetricMatrices (Fin m), Y.obj.lieAction ((Φ).symm (symplecticLower B)) v = 0)
+    (μ : Fin m → ℤ) (w : Y.obj.V) (hw : w ≠ 0)
+    (hdiag : ∀ f : Fin m → ℤ, originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction
       (Matrix.diagonal (fun i ↦ (f i : ℂ))) w = ((∑ i, μ i * f i : ℤ) : ℂ) • w) :
     (∀ i, A ≤ μ i) ∧ ∃ d : ℕ, (∑ i, (μ i - A)) = 2 * (d : ℤ) := by
-  letI : LieRingModule spC E := LieRingModule.compLieHom E (holomorphicLieAction m Y)
-  letI : LieModule ℂ spC E := LieModule.compLieHom E (holomorphicLieAction m Y)
-  letI : LieModule.IsIrreducible ℂ spC E := holomorphicLieAction_irreducible m Y hY
+  letI : LieRingModule spC Y.obj.V := LieRingModule.compLieHom Y.obj.V (holomorphicLieAction m Y)
+  letI : LieModule ℂ spC Y.obj.V := LieModule.compLieHom Y.obj.V (holomorphicLieAction m Y)
+  letI : LieModule.IsIrreducible ℂ spC Y.obj.V := holomorphicLieAction_irreducible m Y hY
   exact holomorphic_weight_lower_and_even_trace A v hv
     (fun B ↦ (holomorphicLieAction_compact m Y B v).trans (hlevi B)) hlower μ w hw
     (fun f ↦ (holomorphicLieAction_compact m Y _ w).trans (hdiag f))
@@ -335,18 +346,18 @@ theorem original_holomorphic_weight_lower_and_even_trace
 /-- In the original scalar holomorphic module, the lowest trace
 eigenspace is the line generated by the specified vector. -/
 theorem original_holomorphic_lowest_trace_space
-    {E : Type*} [AddCommGroup E] [Module ℂ E]
-    (Y : HarishChandraAction P E) (hY : Y.IsIrreducible) (A : ℤ) (v : E) (hv : v ≠ 0)
+
+    (Y : HC.{0} (splitSymplecticPresentation m).pair) (hY : (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).IsIrreducible) (A : ℤ) (v : Y.obj.V) (hv : v ≠ 0)
     (hlevi : ∀ B : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m Y.compactAction B v = ((A : ℂ) * B.trace) • v)
-    (hlower : ∀ B : symmetricMatrices (Fin m), Y.lieAction ((Φ).symm (symplecticLower B)) v = 0) :
-    (originalCompactMatrixAction m Y.compactAction (1 : Matrix (Fin m) (Fin m) ℂ)).eigenspace
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction B v = ((A : ℂ) * B.trace) • v)
+    (hlower : ∀ B : symmetricMatrices (Fin m), Y.obj.lieAction ((Φ).symm (symplecticLower B)) v = 0) :
+    (originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction (1 : Matrix (Fin m) (Fin m) ℂ)).eigenspace
       ((A : ℂ) * (m : ℂ)) = Submodule.span ℂ {v} := by
-  letI : LieRingModule spC E := LieRingModule.compLieHom E (holomorphicLieAction m Y)
-  letI : LieModule ℂ spC E := LieModule.compLieHom E (holomorphicLieAction m Y)
-  letI : LieModule.IsIrreducible ℂ spC E := holomorphicLieAction_irreducible m Y hY
-  have e : LieModule.toEnd ℂ spC E (symplecticLevi (Matrix.diagonal fun _ : Fin m ↦ (1 : ℂ))) =
-      originalCompactMatrixAction m Y.compactAction (1 : Matrix (Fin m) (Fin m) ℂ) := by
+  letI : LieRingModule spC Y.obj.V := LieRingModule.compLieHom Y.obj.V (holomorphicLieAction m Y)
+  letI : LieModule ℂ spC Y.obj.V := LieModule.compLieHom Y.obj.V (holomorphicLieAction m Y)
+  letI : LieModule.IsIrreducible ℂ spC Y.obj.V := holomorphicLieAction_irreducible m Y hY
+  have e : LieModule.toEnd ℂ spC Y.obj.V (symplecticLevi (Matrix.diagonal fun _ : Fin m ↦ (1 : ℂ))) =
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction (1 : Matrix (Fin m) (Fin m) ℂ) := by
     rw [Matrix.diagonal_one]
     exact LinearMap.ext (holomorphicLieAction_compact m Y 1)
   have h := holomorphic_lowest_trace_space A v hv
@@ -358,31 +369,31 @@ theorem original_holomorphic_lowest_trace_space
 satisfied by the highest weight of every compact type occurring in the
 original scalar lowest-weight module. -/
 theorem original_holomorphic_compact_type_lower_and_even_trace
-    {E : Type*} [AddCommGroup E] [Module ℂ E]
-    (Y : HarishChandraAction P E) (hY : Y.IsIrreducible)
-    (A : ℤ) (v : E) (hv : v ≠ 0)
+
+    (Y : HC.{0} (splitSymplecticPresentation m).pair) (hY : (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).IsIrreducible)
+    (A : ℤ) (v : Y.obj.V) (hv : v ≠ 0)
     (hlevi : ∀ B : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m Y.compactAction B v = ((A : ℂ) * B.trace) • v)
-    (hlower : ∀ B : symmetricMatrices (Fin m), Y.lieAction ((Φ).symm (symplecticLower B)) v = 0)
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction B v = ((A : ℂ) * B.trace) • v)
+    (hlower : ∀ B : symmetricMatrices (Fin m), Y.obj.lieAction ((Φ).symm (symplecticLower B)) v = 0)
     (τ : CompactType A₀) (μ : Fin m → ℤ)
     (hτ : (originalNativeCompactWeightData m).IsHighestWeight τ
       (originalNativeCompactWeight m (fun i ↦ (μ i : ℂ))))
-    (hocc : τ.Occurs Y.compactAction) :
+    (hocc : τ.Occurs (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction) :
     (∀ i, A ≤ μ i) ∧ ∃ d : ℕ, (∑ i, (μ i - A)) = 2 * (d : ℤ) := by
   obtain ⟨u, hu, hdiagonal, _⟩ := originalCompactMatrixAction_hasHighestWeight m τ μ hτ
   obtain ⟨F, hF⟩ := hocc
   letI := τ.action
-  letI := Y.compactAction
+  letI := (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction
   have hF0 : F u ≠ 0 := by
     intro he
-    exact hu (simple_hom_injective τ.action Y.compactAction τ.simple.2 F hF
+    exact hu (simple_hom_injective τ.action (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction τ.simple.2 F hF
       (he.trans F.map_zero.symm))
   apply original_holomorphic_weight_lower_and_even_trace m Y hY A v hv hlevi hlower μ (F u) hF0
   intro f
   let B := Matrix.diagonal (fun i ↦ (f i : ℂ))
   have he := RationalComodule.differential_natural
     (originalCompactTangentEquiv m ((originalNativeCompactLieEquiv m).symm B)) F u
-  change originalCompactMatrixAction m Y.compactAction B (F u) =
+  change originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction B (F u) =
     F (originalCompactMatrixAction m τ.action B u) at he
   rw [he, hdiagonal, map_smul]
   push_cast

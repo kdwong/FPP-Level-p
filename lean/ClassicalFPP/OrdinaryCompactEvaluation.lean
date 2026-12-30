@@ -1,3 +1,6 @@
+import ClassicalFPP.RationalCofreeInclusion
+import ClassicalFPP.InducingFibreTwists
+import ClassicalFPP.LieRestrictionTensor
 import ClassicalFPP.OrdinaryInductionEvaluation
 import ClassicalFPP.OrdinaryCompactPBW
 
@@ -26,21 +29,14 @@ section CofreeEvaluation
 
 variable {A B g l : Type u} [CommRing A] [Bialgebra ℂ A] [CommRing B] [Bialgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-  {P : PairCoordinates A g} {Q : PairCoordinates B l}
+  {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B l} [Q.Presentation]
   {H X : Type u} [AddCommGroup H] [Module ℂ H] [AddCommGroup X] [Module ℂ X]
-  (W : GKModule.{u} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+  (W : Representations.{u} Q) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (σ : g →ₗ⁅ℂ⁆ Module.End ℂ H) (e : H →ₗ[ℂ] W.V) (r : A →ₗ[ℂ] B)
 
 local notation "M" => RationalAdjunction.module (P := P) W hP σ e r
 local notation "i" => RationalAdjunction.cofreeInclusion (P := P) W hP σ e r
 local notation "c" => (cofreeCounit (B := A) (H := H)).comp (i)
-
-/-- Inclusion into the cofree comodule retains the coaction of the
-rational right-adjoint construction. -/
-theorem RationalAdjunction.cofreeInclusion_coaction (x : (M).V) :
-    (i).rTensor A ((M).coact x) = (cofree (B := A) (H := H)).coact ((i) x) := by
-  let _ := cofree (B := A) (H := H)
-  exact (TauCeti.Subcomodule.subtype _).map_coact_apply x
 
 /-- The coefficient before applying the inducing evaluation intertwines
 the full ambient Lie action. -/
@@ -151,10 +147,10 @@ universe u
 
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
+    [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{u} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{u} L)
 
 local notation "W" => pairCharacterTwist χ (N.inflationFunctor.obj Z)
 local notation "D" => N.parabolicData.parabolic
@@ -168,19 +164,14 @@ local notation "S" => (M).zuckermanModule (P := P) hP (r)
 local notation "d" => EnvelopingCoinduction.action (D) (W).action
 local notation "e" => EnvelopingCoinduction.counit (D) (W).action
 
+
 /-- A continuous parameter trivial on the compact inducing group leaves
 the compact coaction of the inducing representation unchanged. -/
 theorem parameterFibre_coaction_eq (hχ : (χ.value : B) = 1) :
     (W).coaction = Z.coaction := by
-  have hshift : RationalComodule.shift Z.V (1 : B) = LinearMap.id := by
-    apply TensorProduct.ext'
-    intro v b
-    change v ⊗ₜ[ℂ] (b * 1) = v ⊗ₜ[ℂ] b
-    rw [mul_one]
-  apply TauCeti.Comodule.ext
-  change (RationalComodule.shift Z.V (χ.value : B)).comp
-    ((RationalComodule.shift Z.V (N.halfDensity.value : B)).comp Z.coact) = Z.coact
-  rw [hχ, N.compact_trivial, hshift, LinearMap.id_comp, LinearMap.id_comp]
+  exact eq_of_heq (fibre_coaction (P := L) (Q := N.parabolicData.parabolicPair)
+    N.parabolicData.projection N.parabolicData.projection_inclusion
+    N.parabolicData.projection_adjoint N.halfDensity χ N.compact_trivial hχ Z)
 
 /-- An intertwiner from a rational compact type to normalized ordinary
 induction vanishes if its evaluation in the inducing coefficient does.
@@ -242,13 +233,13 @@ theorem parameterEvaluation_compactMap_eq_zero
 and the parabolic Lie algebra, with the actual normalized inducing
 action on the target. -/
 theorem parameterEvaluation_intertwinesRestriction :
-    GKModule.IntertwinesRestriction (D).incl (r) (S) (W) (N.parameterEvaluation hP χ Z) := by
+    Representations.IntertwinesRestriction (D).incl (r) (S) (W) (N.parameterEvaluation hP χ Z) := by
   let e₁ : (S).V →ₗ[ℂ] (M).V := (M).zuckermanCounit hP (r)
   let e₂ : (M).V →ₗ[ℂ] (W).V := RationalAdjunction.counit (P := P₀) (W) (h₀) (d) (e) LinearMap.id
   have he₁ := ((M).isZuckerman_zuckermanModule (P := P) hP (r)).1
   have he₂ := RationalAdjunction.counit_intertwines (P := P₀) (W) (h₀) (d) (e) LinearMap.id
     (D).incl (EnvelopingCoinduction.counit_intertwines (D) (W).action)
-  change GKModule.IntertwinesRestriction (D).incl (r) (S) (W) (e₂.comp e₁)
+  change Representations.IntertwinesRestriction (D).incl (r) (S) (W) (e₂.comp e₁)
   constructor
   · intro X x
     change e₂ (e₁ ((S).action X.val x)) = (W).action X (e₂ (e₁ x))

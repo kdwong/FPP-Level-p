@@ -71,7 +71,7 @@ variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin n)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
     (t : Lemma47SplitBlock R j b → ℂ) (ht : ∀ i, conj (t i) = t i)
 
 local notation "x" => (orig e d)
@@ -107,7 +107,6 @@ local notation "first₀" v:max => (K.family.operator v none fstFlag (ord.initia
 local notation "A₁" a:max v:max => (prescribedIntermediateAmbientEvaluation e d hd he S s href Z a t v)
 local notation "L₁" a:max v:max => (prescribedIntermediateLocalStandard e d hd he S s href Z a t v)
 local notation "R₁" a:max v:max => (prescribedIntermediateRestriction e d hd he S s href Z a t v)
-local notation "E₁" a:max v:max => (prescribedIntermediateLocalShift e d hd he S s href Z a t v)
 local notation "F₁" a:max v:max => (prescribedIntermediateLocalEvaluation e d hd he S s href Z a t v)
 local notation "M₁" a:max v:max => (prescribedInitialStage e d hd he S s href Z t a v)
 

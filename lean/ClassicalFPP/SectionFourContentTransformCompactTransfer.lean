@@ -1,9 +1,14 @@
+import AlgebraicFPP.Symplectic.TwistedOccurrence
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourOriginalParabolicTransfer
 import ClassicalFPP.SectionFourOriginalPieriTheorem
 import ClassicalFPP.SectionFourOriginalCompactTypes
 import ClassicalFPP.SectionFourContentTransformFactors
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -26,13 +31,12 @@ local notation "D" => originalNativeCompactWeightData (n + 1)
 local notation "Q" => contentTransformParabolic (n + 1) μ hμ F hmono hodd hs
 local notation "B" => ℂ ⊗[ℝ] compactLeviCoordinateAlgebra (n + 1)
   (F ∘ signedContent μ)
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency.types false
 variable (C : BottomLayerCartan (originalNativeCompactWeightData (n + 1))
     (contentTransformParabolic (n + 1) μ hμ F hmono hodd hs))
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  {X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V}
-  (I : BottomLayerInput C X)
-  (h23 : Theorem23Statement (originalSymplecticCartanPair (n + 1)))
+  {X : HC.{0} (splitSymplecticPresentation (n + 1)).pair}
+  (I : ABPTV.BottomLayerInput C X)
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair (n + 1)))
 local notation "Z" => I.selectedLevi h23
 local notation "χ" => originalGradedCommonDeterminantCharacter (n + 1) (F ∘ signedContent μ)
 local notation "κ" => parabolicCharacterWeight C (χ)
@@ -46,7 +50,7 @@ set_option backward.isDefEq.respectTransparency.types true
 twist. The base row may be the original row or an independently obtained
 reversed lowest row of the same ambient representation. -/
 theorem contentTransform_lemma42_compact_transfer
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate)
     (b : (T).InvariantHermitianForm ((Q).leviPairConjugation C.realAdjoint))
     (hb : b.toForm.Nondegenerate)
     (ν : Fin (n + 1) → ℤ) (hν : Antitone ν)
@@ -60,7 +64,7 @@ theorem contentTransform_lemma42_compact_transfer
     (hopposite : (b.toForm u u).re * (b.toForm v v).re < 0) :
     Antitone (unfoldedDirectionalWeight ν ε i j) ∧
       IsDirectionalHorizontalTwoStrip ε ν (unfoldedDirectionalWeight ν ε i j) ∧
-      IndefiniteOn H.toForm (X.firstNoncompactLevel (D)) := by
+      IndefiniteOn H.toForm (ABPTV.firstLevel (splitSymplecticPresentation (n + 1)) (D) X) := by
   let w : (Fin (n + 1) → ℤ) → C.Weight :=
     fun ρ ↦ originalNativeCompactWeight (n + 1) (fun k ↦ (ρ k : ℂ))
   have hsurj : Function.Surjective (characterTwistLeviType (χ).value) :=
@@ -86,8 +90,8 @@ theorem contentTransform_lemma42_compact_transfer
     (contentTransformParabolic_compact_positive (n + 1) μ hμ F hmono hodd hs) (χ) σ₁ _).mp hweight'
   let b₀ : (Z).LeviForm := pairCharacterUntwistForm (χ) _
     (contentTransformCommonDeterminant_unitary (n + 1) μ hμ F hmono hodd hs C.realAdjoint) (Z).inducing b
-  have hU := characterTwistLeviType_isotypic (χ).value σ₀ (Z).inducing.coaction
-  have hV := characterTwistLeviType_isotypic (χ).value σ₁ (Z).inducing.coaction
+  have hU := pairTwistLeviType_isotypic (χ) σ₀ (Z).inducing
+  have hV := pairTwistLeviType_isotypic (χ) σ₁ (Z).inducing
   let u₀ : σ₀.isotypic (Z).inducing.coaction :=
     ⟨u.val, Eq.mp (congrArg (fun S : Submodule ℂ (Z).inducing.V ↦ u.val ∈ S) hU) u.property⟩
   let v₀ : σ₁.isotypic (Z).inducing.coaction :=

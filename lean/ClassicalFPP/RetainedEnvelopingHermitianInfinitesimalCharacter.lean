@@ -1,7 +1,7 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFinite
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionGenerators
 import ClassicalFPP.RetainedComplexEnvelopingAdjoint
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraModules
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.InfinitesimalCharacters
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.InvariantHermitianForms
 

@@ -106,9 +106,9 @@ theorem originalLowestSignedContent_chamber {n : ℕ} (μ : Fin n → ℤ) (hμ 
   exact ⟨hp.1, hp.2.1⟩
 
 variable (n : ℕ)
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   Langlands.RealCoveringGroups.isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   Langlands.RealCoveringGroups.isKilling_complexification
 
 /-- Euclidean projection onto dominance for the actual original full

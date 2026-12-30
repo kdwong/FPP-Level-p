@@ -1,7 +1,10 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourOriginalCommonTwist
 import ClassicalFPP.SectionFourOriginalNoncompactTrace
 
 noncomputable section
+open Langlands.HarishChandra
 open Matrix LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -14,8 +17,8 @@ namespace ClassicalFPP.SectionFour
 attribute [local instance] LieRing.ofAssociativeRing
 
 variable (n : ℕ)
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   isKilling_complexification
 local notation "P" => originalSymplecticCartanPair n
 local notation "D" => originalNativeCompactWeightData n
@@ -134,9 +137,9 @@ theorem originalCommonDeterminantWeight_coordinates (C : BottomLayerCartan (D) (
 /-- The compact Cartan weight after the actual common determinant twist
 is exactly the folded inducing weight on every positive-content axis. -/
 theorem originalSelectedLevi_twisted_folded_coordinates
-    {W : Type} [AddCommGroup W] [Module ℂ W]
-    (X : HarishChandraAction (P) W) (C : BottomLayerCartan (D) (Q)) (lambdaA : C.Weight)
-    (Z : CorrespondingLeviDatum C X
+
+    (X : HC.{0} (splitSymplecticPresentation n).pair) (C : BottomLayerCartan (D) (Q)) (lambdaA : C.Weight)
+    (Z : ABPTV.CorrespondingLeviDatum C X
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))) lambdaA)
     (i : Fin n) (hi : signedContent μ i ≠ 0) :
     (if originalFoldedRow μ i then

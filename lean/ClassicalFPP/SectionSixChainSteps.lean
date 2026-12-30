@@ -1,3 +1,4 @@
+import AlgebraicFPP.UnitaryChainSigns
 import ClassicalFPP.SectionSixChainSeparation
 import ClassicalFPP.SectionSixMovingLines
 
@@ -11,14 +12,14 @@ set_option maxHeartbeats 500000
 namespace ClassicalFPP.SectionSix
 
 variable {A g : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A) g} {p q : ℕ} {F : UnitarySignatureContext P p q}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A) g} [P.Presentation] {p q : ℕ} {F : UnitarySignatureContext P p q}
   {d : UnitaryBlockDatum p q} {H : (F.representation d).InvariantHermitianForm F.conjugation}
   {s : ℝ} {ι : Type*} {v : ι → ℝ}
 
 /-- Every prescribed occurrence of a signed spectral value belongs to a
 chain with gaps at most one. Selecting representatives of equal values
 retains that occurrence and gives an injection into the original Cartan. -/
-theorem chain_steps (L : F.UnitaryInputs) (hd : d.IsValid) (hc : d.IsFundamental)
+theorem chain_steps (L : F.ChainSigns) (hd : d.IsValid) (hc : d.IsFundamental)
     (norm : F.Normalized d H) (hn : ∀ ε i j, ¬ F.DirectionalWitness d H ε i j)
     (pos : ∀ k, s < (d.block k).content)
     (incl : ∀ x ∈ d.spectrum, ∃ j, v j = x - s)

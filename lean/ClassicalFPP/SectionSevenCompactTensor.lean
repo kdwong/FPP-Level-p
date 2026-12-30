@@ -1,3 +1,4 @@
+import ClassicalFPP.SectionSevenCartanTests
 import ClassicalFPP.SectionSevenReductiveTensor
 
 /-! A sufficient condition for occurrence in a compact tensor
@@ -37,13 +38,10 @@ variable {M E : Type} [AddCommGroup M] [Module ℂ M] [Module.Finite ℂ M]
   [LieRingModule P.k M] [LieModule ℂ P.k M]
   [AddCommGroup E] [Module ℂ E] [LieRingModule P.k E] [LieModule ℂ P.k E]
 
-theorem compact_highest_tensor
+theorem compact_highest_tensor_of_tests
     {χ ν : Module.Dual ℂ D.h} {v : M} (hv : IsHighestWeightVector D.h (pos) χ v)
     {u : E} (hu : u ≠ 0) (hw : ∀ Y : D.h, ⁅(Y : K),u⁆ = ν Y • u)
-    (bounds : ∀ α : D.h.root, 0 < (α.1 D.positiveElement).re →
-      0 ≤ ((χ + ν) (D.coroot α)).re ∧
-      ∀ (t : ℂ) (w : E), w ≠ 0 → ⁅(D.coroot α : K),w⁆ = t • w →
-        t.re < (χ (D.coroot α)).re + 2) :
+    (tests : CartanTests D χ ν E) :
     ∃ t : M ⊗[ℂ] E, IsHighestWeightVector D.h (pos) (χ + ν) t := by
   obtain ⟨Hₛ,e,he,heH⟩ := PositiveCartan.exists_derivedElement_rootComparison D.h D.positiveElement
   let C : PositiveCartan S := ⟨(b),Hₛ,fun β ↦ by
@@ -56,14 +54,21 @@ theorem compact_highest_tensor
     obtain ⟨z,hz,d,hd,hs⟩ := exists_mem_center_add_mem_cartan_comap D.h (S)
       center_sup_derived_toSubmodule Y
     exact ⟨⟨z,center_le_of_isCartanSubalgebra D.h hz⟩, ⟨d,hd⟩,hz, Subtype.ext hs⟩
-  apply raising_of_bounds C (ν := ν.comp (inclD)) (fun Y ↦ hw (inclD Y))
   intro β
   obtain ⟨α,rfl⟩ := e.surjective β
   change 0 < ((e α).1 Hₛ).re → _
   rw [heH]
   intro ha
-  have h := bounds α ha
-  rw [D.coroot_eq_derivedCoroot α (e α) (he α)] at h
-  exact h
+  exact root_power_of_tests D hw tests α ha (e α) (he α)
+
+theorem compact_highest_tensor
+    {χ ν : Module.Dual ℂ D.h} {v : M} (hv : IsHighestWeightVector D.h (pos) χ v)
+    {u : E} (hu : u ≠ 0) (hw : ∀ Y : D.h, ⁅(Y : K),u⁆ = ν Y • u)
+    (bounds : ∀ α : D.h.root, 0 < (α.1 D.positiveElement).re →
+      0 ≤ ((χ + ν) (D.coroot α)).re ∧
+      ∀ (t : ℂ) (w : E), w ≠ 0 → ⁅(D.coroot α : K),w⁆ = t • w →
+        t.re < (χ (D.coroot α)).re + 2) :
+    ∃ t : M ⊗[ℂ] E, IsHighestWeightVector D.h (pos) (χ + ν) t := by
+  exact compact_highest_tensor_of_tests D hv hu hw (cartanTests_of_bounds D bounds)
 
 end ClassicalFPP.SectionSeven

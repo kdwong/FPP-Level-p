@@ -1,0 +1,13 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.OrientedInitialSeries
+import AlgebraicFPP.OrientedStandardSeries
+
+open ClassicalFPP ClassicalFPP.SectionSix
+#print axioms ClassicalFPP.compactOperatorImage
+#print axioms image_contains_column
+#print axioms operator_image_subquotient
+#print axioms compactAtIso
+#print axioms IntegralDatum.OrderedColumnFactors.toLong
+#print axioms IntegralDatum.longProduct_of_ordered
+#print axioms IntegralDatum.longProduct_of_axes
+#print axioms IntegralDatum.ordinarySeries_of_initial_functional

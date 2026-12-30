@@ -31,11 +31,9 @@ abbrev ContentLeviLevelAxes := {i : Fin n // |c i| = a}
 
 local notation "E" => originalContentLeviEigenModule n c ((a : ℂ) * Complex.I)
 
-include ha in
-/-- An eigenvector at a positive level vanishes on every other level. -/
-theorem originalContentLeviEigen_support (v : (E).V) (i : Fin n)
-    (hi : |c i| ≠ a) : v.val (.inl i) = 0 ∧ v.val (.inr i) = 0 := by
-  have hv := (mem_originalContentLeviEigenspace n c ((a : ℂ) * Complex.I) v.val).mp v.property
+private theorem rotation_support (ha : 0 < a)
+    (v : Fin n ⊕ Fin n → ℂ) (hv : originalCompactRotation n c v = ((a : ℂ) * Complex.I) • v)
+    (i : Fin n) (hi : |c i| ≠ a) : v (.inl i) = 0 ∧ v (.inr i) = 0 := by
   have h₁ := congrFun hv (.inl i)
   have h₂ := congrFun hv (.inr i)
   rw [originalCompactRotation_inl] at h₁
@@ -46,6 +44,13 @@ theorem originalContentLeviEigen_support (v : (E).V) (i : Fin n)
     simpa only [sq_eq_sq_iff_abs_eq_abs, abs_of_pos ha] using h
   exact scalar_rotation_eigen_support (by exact_mod_cast ne_of_gt ha)
     (by exact_mod_cast hab) h₁ h₂
+
+include ha in
+/-- An eigenvector at a positive level vanishes on every other level. -/
+theorem originalContentLeviEigen_support (v : (E).V) (i : Fin n)
+    (hi : |c i| ≠ a) : v.val (.inl i) = 0 ∧ v.val (.inr i) = 0 :=
+  rotation_support n c a ha v.val
+    ((mem_originalContentLeviEigenspace n c ((a : ℂ) * Complex.I) v.val).mp v.property) i hi
 
 private def contentLevelExtend : (ContentLeviLevelAxes n c a → ℂ) →ₗ[ℂ] (Fin n → ℂ) where
   toFun x i := if h : |c i| = a then x ⟨i, h⟩ else 0
@@ -103,12 +108,12 @@ private theorem contentLevelEmbedding_eigen (x : ContentLeviLevelAxes n c a → 
           (Complex.I * Complex.I) := by rw [Complex.I_mul_I]; ring
       _ = _ := by ring
 
-/-- The full original eigenspace has exactly the coordinates at its
-absolute-content level, even in the presence of other or zero levels. -/
-def originalContentLeviEigenEquiv :
-    (ContentLeviLevelAxes n c a → ℂ) ≃ₗ[ℂ] (E).V where
+private def coordinateEquiv
+    (K : Submodule ℂ (Fin n ⊕ Fin n → ℂ))
+    (hK : ∀ v, v ∈ K ↔ originalCompactRotation n c v = ((a : ℂ) * Complex.I) • v) :
+    (ContentLeviLevelAxes n c a → ℂ) ≃ₗ[ℂ] K where
   toFun x := ⟨signedRotationEigenEmbedding n (fun i ↦ c i / a) (contentLevelExtend n c a x),
-    (mem_originalContentLeviEigenspace n c _ _).mpr (contentLevelEmbedding_eigen n c a ha x)⟩
+    (hK _).mpr (contentLevelEmbedding_eigen n c a ha x)⟩
   invFun v i := v.val (.inl i.val)
   left_inv x := funext fun i ↦ contentLevelExtend_axis n c a x i
   right_inv v := by
@@ -119,7 +124,7 @@ def originalContentLeviEigenEquiv :
       by_cases hi : |c i| = a
       · simp [contentLevelExtend, hi]
       · rw [contentLevelExtend_off n c a _ i hi]
-        exact (originalContentLeviEigen_support n c a ha v i hi).1.symm
+        exact (rotation_support n c a ha v₀ ((hK v₀).mp v.property) i hi).1.symm
     change (signedRotationEigenEmbedding n (fun i ↦ c i / a)
       (contentLevelExtend n c a (fun j ↦ v₀ (.inl j.val))) :
         Fin n ⊕ Fin n → ℂ) = v₀
@@ -131,7 +136,7 @@ def originalContentLeviEigenEquiv :
       rw [htop]
       exact (originalRotationEigen_lower n c (fun j ↦ c j / a) a (ne_of_gt ha)
         (fun j ↦ by field_simp [ne_of_gt ha]) v.val
-        ((mem_originalContentLeviEigenspace n c _ _).mp v.property) i).symm
+        ((hK _).mp v.property) i).symm
   map_add' x y := by
     apply Subtype.ext
     change signedRotationEigenEmbedding n (fun i ↦ c i / a) (contentLevelExtend n c a (x + y)) =
@@ -143,6 +148,16 @@ def originalContentLeviEigenEquiv :
     change signedRotationEigenEmbedding n (fun i ↦ c i / a) (contentLevelExtend n c a (z • x)) =
       z • signedRotationEigenEmbedding n (fun i ↦ c i / a) (contentLevelExtend n c a x)
     rw [map_smul, map_smul]
+
+/-- The full original eigenspace has exactly the coordinates at its
+absolute-content level, even in the presence of other or zero levels. -/
+def originalContentLeviEigenEquiv :
+    (ContentLeviLevelAxes n c a → ℂ) ≃ₗ[ℂ] (E).V :=
+  letI := (originalCompactLeviDefiningGKModule n c).coaction
+  coordinateEquiv n c a ha
+    (LinearMap.ker (originalRotationEigenHom n c (compactLeviComplexAlgebraicPointsSeparate n c)
+      ((a : ℂ) * Complex.I)).toLinearMap)
+    (mem_originalContentLeviEigenspace n c ((a : ℂ) * Complex.I))
 
 theorem originalContentLeviEigenEquiv_top (x : ContentLeviLevelAxes n c a → ℂ) (i : Fin n) :
     (originalContentLeviEigenEquiv n c a ha x).val (.inl i) =

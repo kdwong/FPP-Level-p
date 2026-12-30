@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.NormalizedParabolicInduction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSmoothSubrepresentation

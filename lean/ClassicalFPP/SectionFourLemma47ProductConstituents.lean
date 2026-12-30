@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourLemma47FramedProductRestriction
 import ClassicalFPP.SectionFourLemma47TargetDetection
 import ClassicalFPP.SectionFourLemma47ReflectionWeight
@@ -6,6 +8,7 @@ import ClassicalFPP.DiagonalWeightSubmodule
 /-! The first-level assertion for the actual contributing compact product constituents. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Matrix WithConv LieAlgebra LieModule Langlands.RealCoveringGroups ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
@@ -115,11 +118,11 @@ include e d hd he in
 neighbour has one of the two prescribed raised highest weights. -/
 theorem lemma47_original_product_constituent
     (A : ℕ) (hA : 0 < A) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    {E : Type} [AddCommGroup E] [Module ℂ E] (Y : HarishChandraAction (originalSymplecticCartanPair m) E)
-    (hY : Y.IsIrreducible) (u₀ : E) (hu₀ : u₀ ≠ 0)
+    (Y : HC.{0} (splitSymplecticPresentation m).pair)
+    (hY : (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).IsIrreducible) (u₀ : Y.obj.V) (hu₀ : u₀ ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m Y.compactAction X u₀ = ((A : ℂ) * X.trace) • u₀)
-    (hlower : ∀ X : symmetricMatrices (Fin m), Y.lieAction
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction X u₀ = ((A : ℂ) * X.trace) • u₀)
+    (hlower : ∀ X : symmetricMatrices (Fin m), Y.obj.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower X)) u₀ = 0)
     (δ τ : CompactType A₀) (c : RationalRepresentation A₀ (symmetricMatrices I))
     (hc : originalCompactMatrixAction (n + 1) c = symmetricMatrixLieHom)
@@ -133,7 +136,7 @@ theorem lemma47_original_product_constituent
     (κ : I → ℤ) (v : U.toSubmodule) (hv : (v : V τ) ≠ 0)
     (hvD : (v : V τ) ∈ weightSpace (V τ) (χ κ))
     (hvE : ∀ i j, label i = label j → pos i < pos j → (ρ τ) (Matrix.single i j (1 : ℂ)) v = 0) :
-    let Z := indcoef A k hk Y.toGKModule
+    let Z := indcoef A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) Y)
     lemma47ProductContributes e d hd he Z.coaction τ U →
       (lemma47ProductWeight e κ).RaisedOnce (A : ℤ) k := by
   intro Z hcon

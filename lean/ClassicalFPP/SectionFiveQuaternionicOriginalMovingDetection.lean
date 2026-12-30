@@ -79,6 +79,8 @@ private local instance : CommRing B₀ := inferInstance
 private local instance : Algebra ℂ B₀ := inferInstance
 private local instance : Module ℂ B₀ := Algebra.toModule
 private local instance : HopfAlgebra ℂ B₀ := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m (quaternionicResidualRegularParameters s)).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m (quaternionicResidualRegularParameters s)
 attribute [local irreducible] TauCeti.GeneralLinear.coordinateHopfAlgebra
 
 /-- Starting with the original type of highest weight (0 | μ), construct its

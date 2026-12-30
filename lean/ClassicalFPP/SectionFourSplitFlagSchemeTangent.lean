@@ -57,7 +57,7 @@ theorem SplitFlagSmoothScheme.tangent_factor_iff
     · exact (hf i k).trans (Matrix.one_apply_ne (fun he ↦ hik.ne (congrArg w he.symm)))
     · exact h hik
 
-attribute [local instance] filtrationSchemeOver filtrationSchemeGrpObj
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj
 
 local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)

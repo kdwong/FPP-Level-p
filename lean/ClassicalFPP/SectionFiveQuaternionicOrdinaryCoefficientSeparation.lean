@@ -115,6 +115,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m (quaternionicResidualRegularParameters s)).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m (quaternionicResidualRegularParameters s)
 
 /-- The enveloping translates of the prescribed nonzero Cartan
 coefficient separate the entire normalized original inducing representation,

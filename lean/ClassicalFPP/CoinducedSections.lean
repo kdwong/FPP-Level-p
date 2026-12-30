@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoinductionExactness
 import Mathlib.RepresentationTheory.Irreducible
 

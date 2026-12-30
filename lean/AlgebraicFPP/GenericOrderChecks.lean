@@ -1,0 +1,23 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.GenericStandardImage
+import AlgebraicFPP.OrderedOrdinarySigns
+import AlgebraicFPP.GenericParabolicLine
+import AlgebraicFPP.GenericInductionOrder
+import AlgebraicFPP.ResidualProductShift
+import AlgebraicFPP.TemperedRealizations
+import AlgebraicFPP.Lemma37Opposite
+
+#print axioms ClassicalFPP.SectionThree.lemma37_opposite
+#print axioms ClassicalFPP.SectionThree.lemma310_change_parabolic
+#print axioms ClassicalFPP.SectionThree.GenericOrder.of_iso
+#print axioms ClassicalFPP.SectionThree.GenericOrder.compact_multiplicity
+#print axioms ClassicalFPP.SectionThree.GenericOrder.of_standard_operators
+#print axioms ClassicalFPP.SectionThree.affine_motion_of_action
+#print axioms ClassicalFPP.SectionThree.ordinary_induction_motion
+#print axioms ClassicalFPP.SectionThree.GenericOrder.selected
+#print axioms ClassicalFPP.SectionThree.generic_standard_image
+#print axioms ClassicalFPP.SectionThree.negative_index_of_generic_order
+#print axioms ClassicalFPP.SectionThree.theorem312_residual
+#print axioms ClassicalFPP.SectionThree.first_level_of_product_weights
+#print axioms ClassicalFPP.SectionThree.CompactFactors.highest_of_factors
+#print axioms ClassicalFPP.SectionThree.first_level_of_residual_shift

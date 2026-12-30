@@ -67,7 +67,7 @@ variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin n)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
     (t : Lemma47SplitBlock R j b → ℂ) (ht : ∀ i, conj (t i) = t i)
 
 local notation "x" => (orig e d)
@@ -107,28 +107,30 @@ include ord K U in
 /-- Choose the initial quotient when the specified type is lowest
 in the initial standard representation. -/
 theorem initial_prescribed_quotient
+    (hSplitImage : PositiveSplitIntertwinerStatement)
     (hZ : DiscreteSplitFibre x (L x) (res x) LieHom.id Z)
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hδ : (D).IsLowest (Y₀ o).coaction δ) :
-    ∃ (Q : GKModule.{0} P) (q : Y₀ o ⟶ Q), Function.Surjective (GKModule.linearMap q) ∧
+    ∃ (Q : Representations.{0} P) (q : Y₀ o ⟶ Q), Function.Surjective (Representations.linearMap q) ∧
       Q.IsIrreducible ∧ HasFiniteMultiplicities Q.coaction ∧ (D).IsLowest Q.coaction δ := by
   have hT := RelativeSplitInduction.decomposition (splitStage_levi_preservesBracket c₀)
     (U.inner.relative.at_zero hZ U.zero)
   exact split_quotient_at_lowest c₀ U.inner.standard hT (χ₀ o) δ hδ
     (long₀ o) (U.iso o)
-    (fun {_} {_} b' hi j' i ↦ prescribed_long_on_summand ord K U hZ o b' hi j' i)
+    (fun {_} {_} b' hi j' i ↦ prescribed_long_on_summand (hSplitImage := hSplitImage) ord K U hZ o b' hi j' i)
 
 include ord K U in
 /-- The quotient at the initial parameter fixes the lowest type
 on one tempered summand. Its positive standard images realize
 the quotient for all remaining parameters. -/
 theorem extend_prescribed_quotient
+    (hSplitImage : PositiveSplitIntertwinerStatement)
     (hZ : DiscreteSplitFibre x (L x) (res x) LieHom.id Z)
-    (δ : CompactType (compactSymplecticCoordinateAlgebra n)) {Q₀ : GKModule.{0} P}
+    (δ : CompactType (compactSymplecticCoordinateAlgebra n)) {Q₀ : Representations.{0} P}
     (hQ : Q₀.IsIrreducible) (hδ : (D).IsLowest Q₀.coaction δ)
-    (q₀ : Y₀ o ⟶ Q₀) (hq : Function.Surjective (GKModule.linearMap q₀)) :
-    ∃ (Q : Ray → GKModule.{0} P) (q : ∀ v, Y₀ v ⟶ Q v),
-      Q o = Q₀ ∧ (∀ v, Function.Surjective (GKModule.linearMap (q v))) ∧
+    (q₀ : Y₀ o ⟶ Q₀) (hq : Function.Surjective (Representations.linearMap q₀)) :
+    ∃ (Q : Ray → Representations.{0} P) (q : ∀ v, Y₀ v ⟶ Q v),
+      Q o = Q₀ ∧ (∀ v, Function.Surjective (Representations.linearMap (q v))) ∧
       (∀ v, (Q v).IsIrreducible) ∧ (∀ v, HasFiniteMultiplicities (Q v).coaction) ∧
       (∀ v, (D).IsLowest (Q v).coaction δ) := by
   have hT := RelativeSplitInduction.decomposition (splitStage_levi_preservesBracket c₀)
@@ -137,6 +139,6 @@ theorem extend_prescribed_quotient
     (fun v ↦ χ₀ v) (fun _ ↦ rfl)
     (X := Y₀) (W := fun v ↦ (D₀).standard v lastFlag)
     δ hQ hδ q₀ hq (fun v ↦ long₀ v) U.iso
-    (fun v {_} {_} b' hi j' i ↦ prescribed_long_on_summand ord K U hZ v b' hi j' i)
+    (fun v {_} {_} b' hi j' i ↦ prescribed_long_on_summand (hSplitImage := hSplitImage) ord K U hZ v b' hi j' i)
 
 end ClassicalFPP.SectionFour

@@ -1,3 +1,6 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourContentChainExteriorBound
 import ClassicalFPP.SectionFourContentChainMargins
 import ClassicalFPP.SectionFourTranslatedSpectralSeparation
@@ -6,13 +9,14 @@ import ClassicalFPP.SectionFourUnitaryBlockSpectralCenters
 /-! Spectral separation on an actual component not attached to zero. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct Classical
 set_option quotPrecheck false
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 private abbrev nativeFullDual (m : ℕ) := Module.Dual ℂ (originalNativeFullCartan m)
@@ -31,13 +35,12 @@ local notation "c" => F ∘ signedContent μ
 local notation "Q" => contentTransformParabolic (n + 1) μ hμ (F) (hm) (ho) (hs)
 local notation "C" => contentTransformBottomLayerCartan (n + 1) μ hμ (F) (hm) (ho) (hs)
 
-variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
-  (I : BottomLayerInput
+variable (X : HC.{0} (splitSymplecticPresentation (n + 1)).pair)
+  (I : ABPTV.BottomLayerInput
     (contentTransformBottomLayerCartan (n + 1) μ hμ
       (contentChainGrading (signedContent μ)) (contentChainGrading_monotone (signedContent μ))
       (contentChainGrading_odd (signedContent μ)) (contentChainTransform_ne_zero (signedContent μ) hc)) X)
-  (h23 : Theorem23Statement (originalSymplecticCartanPair (n + 1))) (a : ℝ) (ha : 0 < a)
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair (n + 1))) (a : ℝ) (ha : 0 < a)
 
 local notation "p" => (contentLevelIndexSet c a).card
 local notation "q" => (contentLevelIndexSet c (-a)).card
@@ -54,12 +57,12 @@ exceeds one, ambient positivity puts its actual translated signed spectrum
 entirely above the gap or entirely in the low absolute interval.
 Neither absence of witnesses nor fundamentalness is an additional premise. -/
 theorem contentChain_signed_spectral_separation
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (hpos : ∀ v ∈ X.firstNoncompactLevel (originalNativeCompactWeightData (n + 1)),
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate)
+    (hpos : ∀ v ∈ ABPTV.firstLevel (splitSymplecticPresentation (n + 1)) (originalNativeCompactWeightData (n + 1)) X,
       v ≠ 0 → 0 < (H.toForm v v).re)
     (hI : I.weight = originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ)))
     (Λ : nativeFullDual (n + 1))
-    (hχ : X.HasInfinitesimalCharacter ((Q).C.centralCharacter Λ))
+    (hχ : HasInfinitesimalCharacter X.obj.lieAction ((Q).C.centralCharacter Λ))
     (hΛ : ∀ i, ((b).repr Λ i).im = 0)
     (S : Factors) (U : UnitarySignatureContext (P₁) p q) (hγ : U.conjugation = Γ₁)
     (hstandard : (contentLocalNativeUnitaryMatrixCoordinates c a ha U hγ).IsStandard)

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.ExternalTensorInvariants
 import ClassicalFPP.FirstLevel
 import ClassicalFPP.RetainedCoinducedProduct

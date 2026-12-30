@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.LowestParameterOccurrence
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryHighestNorm
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryOccurrence
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryMultiplicityOne
@@ -19,7 +21,6 @@ set_option backward.isDefEq.respectTransparency.types false
 namespace ClassicalFPP.SectionFive
 
 attribute [local irreducible] quaternionicLieCentralizerHopfIdeal
-attribute [local irreducible] quaternionicResidualOrdinaryStandardModule
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] quaternionicResidualOrdinaryLevi
 variable (s m : ℕ)
@@ -43,6 +44,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- The original type (0,lambda) is lowest in the actual normalized
 ordinary standard module, for every real continuous parameter and every rank. -/
@@ -50,32 +53,26 @@ theorem quaternionicResidualOrdinaryStandardModule_isLowest
     (δ : CompactType A₀) (lam : Weight s) (x : Fin s → ℝ)
     (hδ : (D).IsHighestWeight δ (originalQuaternionicRowWeight (s + m) s (0 : Weight (s + m)) lam))
     (hlam : Antitone lam) (hbound : ∀ i, lam i ≤ 2 * m + 1) :
-    let S := quaternionicResidualOrdinaryStandardModule s m lam x
+    let S := (P).ordinaryMember (quaternionicResidualOrdinaryLeviPair s m d)
+      (quaternionicResidualOrdinaryNormalizedData s m d)
+      (quaternionicResidualOrdinaryStandardParameters s m lam x) (Z lam)
     (D).IsLowest S.coaction δ := by
-  intro S
-  have hocc := (quaternionicResidualOrdinaryStandardModule_occurs_iff s m δ lam x).mpr
+  exact (P).isLowest_of_parameter_occurs
+    (quaternionicResidualOrdinaryLeviPair s m d)
+    (quaternionicResidualOrdinaryNormalizedData s m d)
+    (quaternionicResidualOrdinaryStandardParameters s m lam x) (r) (Z lam) (D) δ _ hδ
+    (fun σ ↦ quaternionicResidualOrdinaryStandardModule_occurs_iff s m σ lam x)
     (quaternionicResidualOrdinaryHom_nonzero s m δ lam hδ)
-  refine ⟨hocc, originalQuaternionicRowWeight (s + m) s (0 : Weight (s + m)) lam, hδ, ?_⟩
-  intro σ ν hσ hν
-  have hex := (quaternionicResidualOrdinaryStandardModule_occurs_iff s m σ lam x).mp hσ
-  exact quaternionicResidualOrdinaryHom_cost_minimum_of_highest s m σ lam ν hν hlam hbound
-    hex.choose hex.choose_spec
+    (fun σ ν hν ↦ quaternionicResidualOrdinaryHom_cost_minimum_of_highest s m σ lam ν hν hlam hbound)
 
 /-- The compact conclusions of Proposition 5.2 for the actual normalized
 ordinary standard module: the prescribed original type is lowest and occurs once. -/
-theorem quaternionicResidualOrdinaryStandardModule_lowest_multiplicity_one
+abbrev quaternionicResidualOrdinaryStandardModule_lowest_multiplicity_one
     (δ : CompactType A₀) (lam : Weight s) (x : Fin s → ℝ)
     (hδ : (D).IsHighestWeight δ (originalQuaternionicRowWeight (s + m) s (0 : Weight (s + m)) lam))
-    (hlam : Antitone lam) (hbound : ∀ i, lam i ≤ 2 * m + 1) :
-    letI := δ.action
-    let S := quaternionicResidualOrdinaryStandardModule s m lam x
-    letI := S.coaction
-    (D).IsLowest S.coaction δ ∧
-      Module.finrank ℂ (Hom ℂ (ℂ ⊗[ℝ] A₀) (Fin δ.dim → ℂ) S.V) = 1 := by
-  letI := δ.action
-  let S := quaternionicResidualOrdinaryStandardModule s m lam x
-  letI := S.coaction
-  exact ⟨quaternionicResidualOrdinaryStandardModule_isLowest s m δ lam x hδ hlam hbound,
-    quaternionicResidualOrdinaryStandardModule_multiplicity_one s m δ lam x hδ⟩
+    (hlam : Antitone lam) (hbound : ∀ i, lam i ≤ 2 * m + 1) :=
+  And.intro
+    (quaternionicResidualOrdinaryStandardModule_isLowest s m δ lam x hδ hlam hbound)
+    (quaternionicResidualOrdinaryStandardModule_multiplicity_one s m δ lam x hδ)
 
 end ClassicalFPP.SectionFive

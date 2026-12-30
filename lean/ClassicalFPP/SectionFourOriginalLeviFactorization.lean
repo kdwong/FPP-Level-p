@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.TransportProductForm
 import ClassicalFPP.SectionFourContentLeviProductHermitian
 import ClassicalFPP.SectionFourReductiveProductHermitian
 import ClassicalFPP.SectionFourCompactLeviRealPoints
@@ -12,7 +13,9 @@ open scoped TensorProduct ComplexConjugate
 open scoped ClassicalFPP.SectionFour.OriginalCompactLeviRealPoints
 
 set_option quotPrecheck false
-set_option maxHeartbeats 1400000
+set_option maxHeartbeats 980000
+set_option maxRecDepth 4096
+set_option synthInstance.maxHeartbeats 120000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
@@ -27,9 +30,10 @@ multiplicity; the assertion concerns all simple rational compact types. -/
 theorem pairCharacterTwist_hasFiniteMultiplicities
     {A g : Type u} [CommRing A] [HopfAlgebra ℝ A]
     [LieRing g] [LieAlgebra ℂ g]
-    {P : PairCoordinates (ℂ ⊗[ℝ] A) g}
-    (χ : PairCharacter P) (X : GKModule.{u} P) (h : HasFiniteMultiplicities X.coaction) :
+    {P : GKCoordinates (ℂ ⊗[ℝ] A) g} [P.Presentation]
+    (χ : PairCharacter P) (X : Representations.{u} P) (h : HasFiniteMultiplicities X.coaction) :
     HasFiniteMultiplicities (pairCharacterTwist χ X).coaction := by
+  rw [pairCharacterTwist_coaction]
   intro m τ hs
   exact characterTwist_finiteMultiplicities χ.value X.coaction
     (fun σ ↦ h σ.dim σ.action σ.simple) ⟨m, τ, hs⟩
@@ -56,6 +60,20 @@ local notation "Γ₂" => originalGradedLeviPairConjugation q (c₂)
 variable (hsep : ∀ (i : Fin p) (j : Fin q), c (e.symm (.inl i)) ≠ c (e.symm (.inr j)))
   (habs : ∀ (i : Fin p) (j : Fin q), |c (e.symm (.inl i))| ≠ |c (e.symm (.inr j))|)
 
+private theorem fixed_compact_point (r : ℕ) (d : Fin r → ℝ) (k : originalCompactLeviMatrixGroup r d ℝ) :
+    (originalGradedLeviPairConjugation r d).coordinate.point (compactLeviRealPointHom r d k) =
+      compactLeviRealPointHom r d k := by
+  rw [originalGradedLeviPairConjugation_coordinate]
+  exact compactLeviRealPointHom_fixed r d k
+
+private theorem product_coaction_for_factorization (X : Representations.{0} (P)) :
+    (originalGradedLeviProductModule c e hsep X).coaction = corestrictRationalComodule
+      (C := ℂ ⊗[ℝ] compactLeviCoordinateAlgebra n c)
+      (D := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
+      (compactLeviProductComplexHopfEquiv c e hsep).toBialgHom.toCoalgHom X.coaction := by
+  unfold originalGradedLeviProductModule
+  rw [pairCoordinateTransport_coaction]
+
 include habs
 
 /-- The actual original Levi representation is a rational tensor product
@@ -63,10 +81,10 @@ of irreducible factors, and its actual invariant Hermitian form is the
 tensor product of the two factor forms. All compact point conditions
 follow from the original real compact groups. -/
 theorem originalGradedLevi_hermitian_tensor_factorization
-    (X : GKModule.{0} (P)) (hX : X.IsIrreducible) (hfin : HasFiniteMultiplicities X.coaction)
+    (X : Representations.{0} (P)) (hX : X.IsIrreducible) (hfin : HasFiniteMultiplicities X.coaction)
     (H : X.InvariantHermitianForm (Γ)) (hH : H.toForm ≠ 0) :
     let T := originalGradedLeviProductModule c e hsep X
-    ∃ (Y : GKModule.{0} (P₁)) (W : GKModule.{0} (P₂)),
+    ∃ (Y : Representations.{0} (P₁)) (W : Representations.{0} (P₂)),
       Y.IsHarishChandra ∧ Y.IsIrreducible ∧ W.IsHarishChandra ∧ W.IsIrreducible ∧
       ∃ (HY : Y.InvariantHermitianForm (Γ₁)) (HW : W.InvariantHermitianForm (Γ₂)),
         HY.toForm ≠ 0 ∧ HW.toForm ≠ 0 ∧
@@ -82,36 +100,18 @@ theorem originalGradedLevi_hermitian_tensor_factorization
           ∀ y y' w w', H.toForm (F (y ⊗ₜ[ℂ] w)) (F (y' ⊗ₜ[ℂ] w')) =
             HY.toForm y y' * HW.toForm w w' := by
   intro T
-  obtain ⟨K, hK⟩ := exists_originalGradedLeviProductForm c e hsep habs X H
-  have hKne : K.toForm ≠ 0 := by
-    rw [hK]
-    exact hH
-  have hT : T.IsIrreducible := originalGradedLeviProductModule_irreducible c e hsep X hX habs
-  have hTfin : HasFiniteMultiplicities T.coaction :=
-    originalGradedLeviProductModule_finiteMultiplicities c e hsep X hfin
-  have he := reductiveProduct_hermitian_tensor_decomposition
+  exact reductiveProduct_factorization_at_coaction
+    (Q₁ := P₁) (Q₂ := P₂)
     (Γ₁) (Γ₂) (originalGradedLeviProductConjugation c e hsep habs)
     (originalGradedLeviProductConjugation_compatible c e hsep habs)
-    T hT hTfin K hKne
+    T (originalGradedLeviProductModule_irreducible c e hsep X hX habs)
+    (originalGradedLeviProductModule_finiteMultiplicities c e hsep X hfin)
+    _ (product_coaction_for_factorization c e hsep X)
+    H.toForm hH (exists_originalGradedLeviProductForm c e hsep habs X H)
     (compactLeviRealPointHom p (c₁)) (compactLeviRealPointHom q (c₂))
     (compactLeviRealPointHom_separating p (c₁)) (compactLeviRealPointHom_separating q (c₂))
     (continuous_compactLeviRealPointHom_evaluation p (c₁))
     (continuous_compactLeviRealPointHom_evaluation q (c₂))
-    (compactLeviRealPointHom_fixed p (c₁))
-  obtain ⟨Y, W, hYhc, hYirr, hWhc, hWirr, HY, HW, hHY, hHW, F, hF, hLie, hForm⟩ := he
-  letI := T.coaction
-  letI := productRationalTensor Y.coaction W.coaction
-  letI := corestrictRationalComodule
-    (C := ℂ ⊗[ℝ] compactLeviCoordinateAlgebra n c)
-    (D := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
-    (compactLeviProductComplexHopfEquiv c e hsep).toBialgHom.toCoalgHom X.coaction
-  let E : Hom ℂ (ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂)) (Y.V ⊗[ℂ] W.V) X.V :=
-    { toLinearMap := F.toLinearMap
-      map_coact := F.map_coact }
-  refine ⟨Y, W, hYhc, hYirr, hWhc, hWirr, HY, HW, hHY, hHW, E, hF, hLie, ?_⟩
-  intro y y' w w'
-  have hf := hForm y y' w w'
-  rw [hK] at hf
-  exact hf
+    (fixed_compact_point p (c₁))
 
 end ClassicalFPP.SectionFour

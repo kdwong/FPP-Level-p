@@ -1,12 +1,14 @@
+import AlgebraicFPP.HCHermitianCriterion
+import AlgebraicFPP.HCForms
 import ClassicalFPP.LeviChamberHalfSum
 import ClassicalFPP.PositiveCartanConjugateCharacter
 import ClassicalFPP.RootGradingTransportComplex
 import ClassicalFPP.SectionFourTrivialEnvelopingIntertwiner
-import ClassicalFPP.ExternalHermitianCriterion
 
 /-! Hermiticity and the ordinary Harish-Chandra character of the Cartan twist. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra LieModule Langlands.RealCoveringGroups
 open scoped Classical TensorProduct
 set_option autoImplicit false
@@ -23,7 +25,7 @@ open private ClassicalFPP.BottomLayerCartan.thetaCartan_coe from ClassicalFPP.Le
 variable {A B g V : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℝ g]
   [FiniteDimensional ℝ g] [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)]
   [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
-  {P : CartanPair A g} {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A g} [ρP : P.pairCoordinates.Presentation] {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   (C : BottomLayerCartan D Q)
 
 local notation "θ" => complexificationLieEquiv P.theta
@@ -74,16 +76,16 @@ theorem centralCharacter_cartan_twist (x : Dual ℂ Q.C.h) :
 
 /-- Isomorphism with the Cartan twist fixes the central character, by
 intertwining the action of every element of the enveloping algebra. -/
-theorem cartan_twist_character_fixed {X : HarishChandraAction P V} (hX : X.IsIrreducible)
-    (ht : X.IsIsomorphicToCartanTwist) (x : Dual ℂ Q.C.h)
-    (hx : X.HasInfinitesimalCharacter (Q.C.centralCharacter x)) :
+theorem cartan_twist_character_fixed {X : HC.{0} ρP.pair} (hX : (ABPTV.inCoordinates ρP X).IsIrreducible)
+    (ht : ABPTV.IsIsomorphicToCartanTwist (P := P) ρP X) (x : Dual ℂ Q.C.h)
+    (hx : HasInfinitesimalCharacter X.obj.lieAction (Q.C.centralCharacter x)) :
     Q.C.centralCharacter (x.comp C.thetaCartan) = Q.C.centralCharacter x := by
   obtain ⟨T, _, hT⟩ := ht
-  let π := X.lieAction.comp (θ).toLieHom
-  have hi (Z : 𝔤) (v : V) : T.toLinearMap (X.lieAction Z v) = π Z (T.toLinearMap v) := by
-    change T (X.lieAction Z v) = X.lieAction ((θ) Z) (T v)
+  let π := X.obj.lieAction.comp (θ).toLieHom
+  have hi (Z : 𝔤) (v : X.obj.V) : T.toLinearMap (X.obj.lieAction Z v) = π Z (T.toLinearMap v) := by
+    change T (X.obj.lieAction Z v) = X.obj.lieAction ((θ) Z) (T v)
     induction Z using TensorProduct.induction_on with
-    | zero => simp
+    | zero => simpa only [TensorProduct.tmul_zero, map_zero] using hT 0 v
     | add x y hx hy => simp only [map_add, LinearMap.add_apply, hx, hy]
     | tmul c Y =>
       have hs : c ⊗ₜ[ℝ] Y = c • ((1 : ℂ) ⊗ₜ[ℝ] Y) := by
@@ -93,21 +95,21 @@ theorem cartan_twist_character_fixed {X : HarishChandraAction P V} (hX : X.IsIrr
   have htχ : HasInfinitesimalCharacter π (Q.C.centralCharacter (x.comp C.thetaCartan)) := by
     rw [← centralCharacter_cartan_twist C x]
     exact HasInfinitesimalCharacter.comp_lieEquiv (θ) hx
-  let _ : Nontrivial V := hX.1
-  obtain ⟨v, hv⟩ := exists_ne (0 : V)
+  let _ : Nontrivial X.obj.V := hX.1
+  obtain ⟨v, hv⟩ := exists_ne (0 : X.obj.V)
   ext z
   apply smul_left_injective ℂ (show T.toLinearMap v ≠ 0 from fun h ↦ hv (T.injective (h.trans (map_zero T).symm)))
   dsimp only
   rw [← htχ z (T.toLinearMap v), ← SectionThree.intertwines_enveloping_lift
-    X.lieAction π T.toLinearMap hi, hx z v, map_smul]
+    X.obj.lieAction π T.toLinearMap hi, hx z v, map_smul]
 
 /-- The form of Theorem 2.4 used in the odd--odd case. -/
-theorem hermitian_central_character {X : HarishChandraAction P V}
-    (h24 : HarishChandraAction.HermitianCriterionStatement.{0,0,0} P) (hX : X.IsIrreducible)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (Λ : Q.C.DominantRealParameter) (hΛ : X.HasInfinitesimalCharacter Λ.centralCharacter)
-    (x : Dual ℂ Q.C.h) (hx : X.HasInfinitesimalCharacter (Q.C.centralCharacter x)) :
+theorem hermitian_central_character {X : HC.{0} ρP.pair}
+    (h24 : ABPTV.HermitianCriterionStatement.{0,0,0} P) (hX : (ABPTV.inCoordinates ρP X).IsIrreducible)
+    (H : ABPTV.InvariantHermitianForm ρP X) (hH : H.Nondegenerate)
+    (Λ : Q.C.DominantRealParameter) (hΛ : HasInfinitesimalCharacter X.obj.lieAction Λ.centralCharacter)
+    (x : Dual ℂ Q.C.h) (hx : HasInfinitesimalCharacter X.obj.lieAction (Q.C.centralCharacter x)) :
     Q.C.centralCharacter (x.comp C.thetaCartan) = Q.C.centralCharacter x :=
-  cartan_twist_character_fixed C hX ((h24 V X Q.C hX ⟨Λ, hΛ⟩).mpr ⟨H, hH⟩) x hx
+  cartan_twist_character_fixed C hX ((h24 X Q.C ((ABPTV.simple_iff_irreducible (P := P) ρP X).mpr hX) ⟨Λ, hΛ⟩).mpr ⟨H, hH⟩) x hx
 
 end ClassicalFPP.SectionSix

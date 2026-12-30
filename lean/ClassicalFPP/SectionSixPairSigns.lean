@@ -26,10 +26,10 @@ local notation "o" => (⟨0, Set.mem_Ici.mpr (le_refl (0 : ℝ))⟩ : Ray)
 local notation "oneRay" => (⟨1, by simp⟩ : Ray)
 
 variable {A g₀ K : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g₀] [LieAlgebra ℝ g₀]
-  [Group K] {P : PairCoordinates (ℂ ⊗[ℝ] A) (ℂ ⊗[ℝ] g₀)}
+  [Group K] {P : GKCoordinates (ℂ ⊗[ℝ] A) (ℂ ⊗[ℝ] g₀)} [P.Presentation]
   {κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ)}
   {γ : PairConjugation P}
-  {S J : Ray → GKModule.{0} P}
+  {S J : Ray → Representations.{0} P}
 
 namespace CompactAction
 
@@ -47,7 +47,7 @@ theorem residual_signs (C : CompactAction κ γ S)
     (δ τ : CompactType A)
     (hm : Module.finrank ℂ ((typeAt κ δ).IntertwiningMap (compactAt κ (S o))) = 1)
     (hirr : ∀ t, (J t).IsIrreducible)
-    (hsub : ∀ t, GKModule.IsSubquotient (J t) (S t))
+    (hsub : ∀ t, Representations.IsSubquotient (J t) (S t))
     (ho : ∀ t, δ.Occurs (J t).coaction)
     (hH : ∀ t, ∃ H : (J t).InvariantHermitianForm γ, H.toForm.Nondegenerate)
     (B : (S o).V →ₗ⋆[ℂ] (S o).V →ₗ[ℂ] ℂ)
@@ -89,7 +89,7 @@ theorem residual_signs (C : CompactAction κ γ S)
     (fun t ↦ lift ℂ (C.π t)) (C.π o).toLinearMap C.direction C.affine
     ((pointRepresentation P.adjoint).comp κ) η (fun t ↦ (J t).action)
     (fun t ↦ SectionThree.isSimpleModule_of_irreducible_pair (J t) κ hsep (hirr t))
-    (fun t k X x ↦ GKModule.atPoint_action (J t) (κ k).ofConv X x)
+    (fun t k X x ↦ Representations.atPoint_action (J t) (κ k).ofConv X x)
     (fun t ↦ (Q t).N) (fun t ↦ (Q t).q) (fun t ↦ (Q t).surj) hoc
     (fun t ↦ (Q t).contains) (fun t ↦ (Q t).stable) (fun t ↦ (Q t).intertwines)
     (fun t ↦ (H t).toForm) (fun t ↦ (H t).hermitian) hl

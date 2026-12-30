@@ -1,0 +1,6 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.DeformationNeighbor
+
+#print axioms ClassicalFPP.SectionThree.noncompactDirection_span
+#print axioms ClassicalFPP.SectionThree.noncompactDirection_coaction
+#print axioms ClassicalFPP.SectionThree.deformation_detects_neighbor

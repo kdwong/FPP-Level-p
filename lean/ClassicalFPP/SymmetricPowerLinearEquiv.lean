@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.EnvelopingSymmetrization
 
 /-! A linear equivalence induces an equivalence of symmetric powers. -/

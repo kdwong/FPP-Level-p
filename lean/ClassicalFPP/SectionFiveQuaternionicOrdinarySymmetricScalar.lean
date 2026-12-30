@@ -31,6 +31,7 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (M).Presentation := quaternionicResidualOrdinaryLeviPresentation s m d
 private local instance : FiniteDimensional ℂ (U).V :=
   quaternionicResidualOrdinaryFibreDefiningModule_finite s m d (d i)
 
@@ -39,14 +40,14 @@ two-dimensional inducing line. -/
 theorem quaternionicResidualOrdinaryFibre_split_action (v : (U).V) :
     (U).action H v = (d i : ℂ) • v := by
   unfold quaternionicResidualOrdinaryFibreDefiningModule at v ⊢
-  exact GKModule.centralActionEigenspace_self_action (P := M)
+  exact Representations.centralActionEigenspace_self_action (P := M)
     (quaternionicResidualOrdinaryLeviDefiningModule s m d) H
     (quaternionicResidualOrdinaryLeviSplitElement_central s m d)
     (quaternionicResidualOrdinaryLeviSplitElement_fixed s m d) (d i : ℂ) v
 
 /-- The actual line coefficient with its compensating continuous trace
 character. -/
-def quaternionicResidualOrdinaryNormalizedSymmetricLine (k : ℕ) (x : ℝ) : GKModule M :=
+def quaternionicResidualOrdinaryNormalizedSymmetricLine (k : ℕ) (x : ℝ) : Representations M :=
   pairCharacterTwist (quaternionicResidualOrdinaryLineParameter s m i (x - (k : ℝ) / 2))
     (quaternionicResidualOrdinarySymmetricLine s m i k)
 
@@ -61,7 +62,7 @@ theorem quaternionicResidualOrdinaryNormalizedSymmetricLine_split_action
     (v : (quaternionicResidualOrdinaryNormalizedSymmetricLine s m i k x).V) :
     (quaternionicResidualOrdinaryNormalizedSymmetricLine s m i k x).action H v =
       (2 * (x : ℂ) * (d i : ℂ)) • v := by
-  apply GKModule.symmetricHomogeneous_twist_action_scalar U
+  apply Representations.symmetricHomogeneous_twist_action_scalar U
     (quaternionicResidualRegularFibre_finrank s m i) k
     (quaternionicResidualOrdinaryLineParameter s m i (x - (k : ℝ) / 2))
     H (d i : ℂ) (x : ℂ) (quaternionicResidualOrdinaryFibre_split_action s m i)

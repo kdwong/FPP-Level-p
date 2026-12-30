@@ -19,15 +19,15 @@ universe u
 
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℝ A]
   [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A) g} {p q : ℕ}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A) g} [P.Presentation] {p q : ℕ}
   (F : UnitarySignatureContext P p q)
 
 /-- An isomorphism of actual joint modules preserves the entire set of
 lowest compact weights, including all equal minima. -/
-theorem actualUnitary_lowest_pairIso_iff {Y Z : GKModule.{u} P}
+theorem actualUnitary_lowest_pairIso_iff {Y Z : Representations.{u} P}
     (e : Y ≅ Z) (ζ : UnitaryWeight p q) :
     F.IsLowestOnModule Y ζ ↔ F.IsLowestOnModule Z ζ := by
-  have hf {Y Z : GKModule.{u} P} (e : Y ≅ Z)
+  have hf {Y Z : Representations.{u} P} (e : Y ≅ Z)
       (hlow : F.IsLowestOnModule Y ζ) : F.IsLowestOnModule Z ζ := by
     obtain ⟨hζ, hocc, hmin⟩ := hlow
     refine ⟨hζ, ?_, ?_⟩
@@ -44,7 +44,7 @@ theorem actualUnitary_lowest_pairIso_iff {Y Z : GKModule.{u} P}
 vectors in the corresponding full compact isotypic spaces of the same
 target module. No equality of infinitesimal characters is used. -/
 theorem actualUnitary_directional_sign_vectors_pairIso
-    {Y Z : GKModule.{u} P} (e : Y ≅ Z)
+    {Y Z : Representations.{u} P} (e : Y ≅ Z)
     (H : Z.InvariantHermitianForm F.conjugation)
     (ζ : UnitaryWeight p q) (ε : UnitaryDirection) (i : Fin p) (j : Fin q)
     (hpos : F.PositiveOnModule Y (H.pullback e.hom) ζ)
@@ -70,7 +70,7 @@ an isomorphism with that same factor. The exponent condition is imposed
 only on the chosen block. -/
 theorem actualUnitary_permitted_reversal_isomorphic
     (hrev : F.ParallelogramReversalStatement)
-    (Y : GKModule.{u} P) (d : UnitaryBlockDatum p q)
+    (Y : Representations.{u} P) (d : UnitaryBlockDatum p q)
     (e : Y ≅ F.representation d) (k : Fin d.length)
     (hd : d.IsValid) (hk : (d.block k).IsParallelogram)
     (hx : ∀ i, (d.block k).exponent i ≠ 0) :
@@ -85,7 +85,7 @@ hypothesis. -/
 theorem actualUnitary_permitted_reversal_lowest
     (C : UnitaryMatrixCoordinates F) (hstandard : C.IsStandard)
     (hrev : F.ParallelogramReversalStatement)
-    (Y : GKModule.{u} P) (d : UnitaryBlockDatum p q)
+    (Y : Representations.{u} P) (d : UnitaryBlockDatum p q)
     (e : Y ≅ F.representation d) (k : Fin d.length)
     (hd : d.IsValid) (hk : (d.block k).IsParallelogram)
     (hx : ∀ i, (d.block k).exponent i ≠ 0) :

@@ -1,9 +1,14 @@
+import AlgebraicFPP.Symplectic.TwistedOccurrence
+import AlgebraicFPP.Symplectic.QuaternionicLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFiveQuaternionicSiegelTwistLowest
 import ClassicalFPP.SectionFiveQuaternionicSignedSignatureTransfer
 
 /-! Opposite signs in the determinant twist of the actual selected Siegel module. -/
 
 noncomputable section
+open Langlands.HarishChandra
 set_option autoImplicit false
 set_option quotPrecheck false
 set_option maxHeartbeats 300000
@@ -31,10 +36,9 @@ private local instance : IsKilling ℂ (ℂ ⊗[ℝ] quaternionicSymplecticRealL
 
 variable (α : Weight (p + 1)) (β : Weight (q + 1)) (hα : Antitone α) (hβ : Antitone β)
   (i₀ : Fin (p + 1) ⊕ Fin (q + 1))
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalQuaternionicSymplecticCartanPair (p + 1) (q + 1)) V)
-  (I : BottomLayerInput (quaternionicSiegelBottomLayerCartan α β hα hβ i₀) X)
-  (h23 : Theorem23Statement (originalQuaternionicSymplecticCartanPair (p + 1) (q + 1)))
+  (X : HC.{0} (quaternionicSymplecticPresentation (p + 1) (q + 1)).pair)
+  (I : ABPTV.BottomLayerInput (quaternionicSiegelBottomLayerCartan α β hα hβ i₀) X)
+  (h23 : ABPTV.Theorem23Statement (originalQuaternionicSymplecticCartanPair (p + 1) (q + 1)))
 local notation "Q" => quaternionicSiegelProperParabolic (p + 1) (q + 1) α β hα hβ i₀
 local notation "C" => quaternionicSiegelBottomLayerCartan α β hα hβ i₀
 local notation "Z" => I.selectedLevi h23
@@ -49,7 +53,7 @@ theorem quaternionicSiegel_twisted_signed_shifted_indefinite
     (s : Fin (p + 1) ⊕ Fin (p + 1)) (t : Fin (q + 1) ⊕ Fin (q + 1))
     (hs : Antitone (minusculeShift a s) ∧ ∀ k, 0 ≤ minusculeShift a s k)
     (ht : Antitone (minusculeShift b t) ∧ ∀ k, 0 ≤ minusculeShift b t k)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm (quaternionicSymplecticPresentation (p + 1) (q + 1)) X) (hH : H.Nondegenerate)
     (f : (Z).LeviForm) (hf : f.toForm.Nondegenerate)
     (σ₀ σ₁ : LeviCompactType B)
     (h₀ : (C).IsLeviLowest (T) σ₀
@@ -66,7 +70,7 @@ theorem quaternionicSiegel_twisted_signed_shifted_indefinite
         (show (C).Weight from originalQuaternionicSignedShift (p + 1) (q + 1) s t)))
     (u : σ₀.isotypic (T).coaction) (v : σ₁.isotypic (T).coaction)
     (hopposite : (f.toForm u.val u.val).re * (f.toForm v.val v.val).re < 0) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel (quaternionicSymplecticPresentation (p + 1) (q + 1)) D X) := by
   let η₀ : (C).Weight := originalQuaternionicRowWeight (p + 1) (q + 1) a b
   let Δ : (C).Weight := originalQuaternionicSignedShift (p + 1) (q + 1) s t
   let ξ₀ := (Z).lowestWeight + (η₀ - I.weight)
@@ -85,13 +89,13 @@ theorem quaternionicSiegel_twisted_signed_shifted_indefinite
     (quaternionicSiegel_compact_positive α β hα hβ i₀) (χ) τ₁ ξ₁).mp hhighest
   have hocc : (characterTwistLeviType (χ).value τ₁).Occurs (T).coaction :=
     Eq.mpr (congrArg (fun σ : LeviCompactType B ↦ σ.Occurs (T).coaction) hc₁) h₁
-  have hocc₁ := (characterTwistLeviType_occurs_iff (χ).value τ₁ (Z).inducing.coaction).mp hocc
+  have hocc₁ := (pairTwistLeviType_occurs_iff (χ) τ₁ (Z).inducing).mp hocc
   have hU : σ₀.isotypic (T).coaction = τ₀.isotypic (Z).inducing.coaction :=
     (congrArg (fun σ : LeviCompactType B ↦ σ.isotypic (T).coaction) hc₀).symm.trans
-      (characterTwistLeviType_isotypic (χ).value τ₀ (Z).inducing.coaction)
+      (pairTwistLeviType_isotypic (χ) τ₀ (Z).inducing)
   have hV : σ₁.isotypic (T).coaction = τ₁.isotypic (Z).inducing.coaction :=
     (congrArg (fun σ : LeviCompactType B ↦ σ.isotypic (T).coaction) hc₁).symm.trans
-      (characterTwistLeviType_isotypic (χ).value τ₁ (Z).inducing.coaction)
+      (pairTwistLeviType_isotypic (χ) τ₁ (Z).inducing)
   let u₀ : τ₀.isotypic (Z).inducing.coaction :=
     ⟨u.val, Eq.mp (congrArg (fun S : Submodule ℂ (Z).inducing.V ↦ u.val ∈ S) hU) u.property⟩
   let v₀ : τ₁.isotypic (Z).inducing.coaction :=

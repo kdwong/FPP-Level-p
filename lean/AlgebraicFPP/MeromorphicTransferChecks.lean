@@ -1,0 +1,10 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.DeformationSignAtEquality
+
+#print axioms ClassicalFPP.SectionThree.meromorphic_limit_of_injective_image
+#print axioms ClassicalFPP.SectionThree.RegularMultiplicityProduct.remove_poles
+#print axioms ClassicalFPP.SectionThree.common_meromorphic_factor
+#print axioms ClassicalFPP.SectionThree.meromorphic_central_twist_germ
+#print axioms ClassicalFPP.SectionThree.common_factor_of_central_deformation
+#print axioms ClassicalFPP.SectionThree.negative_index_of_meromorphic_order
+#print axioms ClassicalFPP.SectionThree.theorem312_negative

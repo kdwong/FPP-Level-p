@@ -95,7 +95,7 @@ theorem NormalizedValues.on_restrictions {v : V} {a t : I}
   refine ⟨hf.choose, fun x ↦ ?_, hf.choose_spec.2⟩
   exact (LinearMap.congr_fun hs.choose_spec _).symm.trans
     ((LinearMap.congr_fun hf.choose_spec.1 x).trans
-      (congrArg (GKModule.linearMap hf.choose) (LinearMap.congr_fun hr.choose_spec x)))
+      (congrArg (Representations.linearMap hf.choose) (LinearMap.congr_fun hr.choose_spec x)))
 
 end SplitFlagSeries
 end ClassicalFPP.SectionFour

@@ -21,16 +21,16 @@ namespace ClassicalFPP.SectionSeven
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {A g K : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℝ g]
-  [Group K] {P : PairCoordinates (ℂ ⊗[ℝ] A) (ℂ ⊗[ℝ] g)}
+  [Group K] {P : GKCoordinates (ℂ ⊗[ℝ] A) (ℂ ⊗[ℝ] g)} [P.Presentation]
   {κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ)}
-  {γ : PairConjugation P} {S : Set.Ici (0 : ℝ) → GKModule.{0} P}
+  {γ : PairConjugation P} {S : Set.Ici (0 : ℝ) → Representations.{0} P}
 
 local notation "o" => (⟨0, by simp⟩ : Set.Ici (0 : ℝ))
 local notation "t" => (⟨1, by simp⟩ : Set.Ici (0 : ℝ))
 local notation "𝔤" => ℂ ⊗[ℝ] g
 
 abbrev adjointAt (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
-    (P : PairCoordinates (ℂ ⊗[ℝ] A) (𝔤)) : Representation ℂ K (𝔤) :=
+    (P : GKCoordinates (ℂ ⊗[ℝ] A) (𝔤)) [P.Presentation] : Representation ℂ K (𝔤) :=
   (pointRepresentation P.adjoint).comp κ
 
 /-- Covariance and the infinitesimal evaluation formula on the

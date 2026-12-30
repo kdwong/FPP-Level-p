@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.AssociatedFibreIso
 import ClassicalFPP.AlgebraicKnappStein
 import ClassicalFPP.SectionFourTrivialAssociatedOppositeTransport
 import ClassicalFPP.SectionFourTrivialOppositeFlagCoordinates
@@ -20,6 +21,20 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 2700000
 set_option cleanup.letToHave false
 set_option maxRecDepth 2200
+
+private theorem composite_coaction {A B V W : Type}
+    [AddCommGroup A] [Module ℂ A] [AddCommGroup B] [Module ℂ B]
+    [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
+    (c : V →ₗ[ℂ] V ⊗[ℂ] A) (d : W →ₗ[ℂ] W ⊗[ℂ] B)
+    (U : V ≃ₗ[ℂ] V) (F : V ≃ₗ[ℂ] W) (g : A →ₗ[ℂ] B)
+    (hU : c.comp U.toLinearMap = (U.toLinearMap.rTensor A).comp c)
+    (hF : d.comp F.toLinearMap = (TensorProduct.map F.toLinearMap g).comp c) :
+    d.comp (U.trans F).toLinearMap =
+      (TensorProduct.map (U.trans F).toLinearMap g).comp c := by
+  change (d.comp F.toLinearMap).comp U.toLinearMap = _
+  rw [hF, LinearMap.comp_assoc, hU, ← LinearMap.comp_assoc,
+    show U.toLinearMap.rTensor A = TensorProduct.map U.toLinearMap LinearMap.id from rfl,
+    ← TensorProduct.map_comp, LinearMap.comp_id] <;> rfl
 
 variable {n m R j b : ℕ}
 
@@ -59,7 +74,7 @@ variable
           (trivialLineMovingGrading (S.map (plateauTrivialLineAxis e))) v →
       OrdinaryInduction.splitDiagonalWeights (R := ℝ) (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ) (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : GKModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
 
 local notation:max "T" t:arg => ((N x).parameterFunctor (χ t) (P).preservesBracket).obj Z
 local notation:max "Std" t:arg v:arg a:arg =>
@@ -74,13 +89,17 @@ variable (U : Z.V ≃ₗ[ℂ] Z.V)
       (U.toLinearMap.rTensor (ℂ ⊗[ℝ] lemma47SplitCompactCoordinate
         (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d))).comp Z.coact)
 
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
 include U hU hUc in
+set_option maxHeartbeats 830000 in
 private theorem exists_associatedOppositeIso (y : Fin n → ℝ)
     (hpart : ∀ i j : Ax, w y i = w y j ↔ w x i = w x j)
     (D : AssociatedFineCoefficient (n := n) (m := m) (R := R) (j := j) (b := b) e d y hpart Z)
     (hy : y = -x) (t' : J → ℂ) :
-    let V : GKModule.{0} (P).pairCoordinates := T (-t')
-    let W : GKModule.{0} (P).pairCoordinates :=
+    let V : Representations.{0} (P).pairCoordinates := T (-t')
+    let W : Representations.{0} (P).pairCoordinates :=
       ((N y).parameterFunctor (lemma47AssociatedDeterminantParameters e y t')
         (P).preservesBracket).obj D.inducing
     Nonempty (V ≅ W) := by
@@ -96,59 +115,51 @@ private theorem exists_associatedOppositeIso (y : Fin n → ℝ)
     rw [h]
     exact D.lie (p (-x) Y) (U z)
   have hK : D.inducing.coact.comp H.toLinearMap =
-      (TensorProduct.map H.toLinearMap D.compact.toBialgHom.toAlgHom.toLinearMap).comp Z.coact := by
-    change (D.inducing.coact.comp D.equiv.toLinearMap).comp U.toLinearMap = _
-    rw [D.coact, LinearMap.comp_assoc, hUc, ← LinearMap.comp_assoc,
-      show U.toLinearMap.rTensor (B x) = TensorProduct.map U.toLinearMap LinearMap.id from rfl,
-      ← TensorProduct.map_comp, LinearMap.comp_id] <;> rfl
-  let X := pairCharacterTwist (χ (-t')) ((N x).inflationFunctor.obj Z)
-  let Y := pairCharacterTwist a ((N (-x)).inflationFunctor.obj D.inducing)
-  have hLie (Y' : q (-x)) (z : Z.V) : H (X.action (r Y') z) = Y.action Y' (H z) := by
-    let α₀ := (N x).halfDensity.differential (r Y') + (χ (-t')).differential (r Y')
-    let α₁ := (N (-x)).halfDensity.differential Y' + a.differential Y'
-    let u₀ := Z.action (p x (r Y')) z
-    let u₁ := D.inducing.action (p (-x) Y') (H z)
-    have hStart : H (X.action (r Y') z) = H (u₀ + α₀ • z) :=
-      congrArg (fun u : Z.V ↦ H u) ((N x).parameterFibre_action (χ (-t')) Z (r Y') z)
-    have hEnd : Y.action Y' (H z) = u₁ + α₁ • H z :=
-      (N (-x)).parameterFibre_action a D.inducing Y' (H z)
-    have hα : α₀ = α₁ := congrArg₂ (· + ·)
-      (lemma47SplitOpposite_halfDensity x Y') (lemma47SplitOpposite_parameter e d t' Y')
-    have hu : H u₀ = u₁ := hZ Y' z
-    calc
-      _ = H (u₀ + α₀ • z) := hStart
-      _ = u₁ + α₁ • H z := by rw [map_add, map_smul, hu, hα]
-      _ = _ := hEnd.symm
-  have hCoact : Y.coact.comp H.toLinearMap =
-      (TensorProduct.map H.toLinearMap D.compact.toBialgHom.toAlgHom.toLinearMap).comp X.coact := by
-    have hc₀ : X.coact = Z.coact :=
-      congrArg (fun c : TauCeti.Comodule ℂ (B x) Z.V ↦ c.coact)
-        ((N x).parameterFibre_coaction_eq (χ (-t')) Z rfl)
-    have hc₁ : Y.coact = D.inducing.coact :=
-      congrArg (fun c : TauCeti.Comodule ℂ (B (-x)) D.inducing.V ↦ c.coact)
-        ((N (-x)).parameterFibre_coaction_eq a D.inducing rfl)
-    let M := TensorProduct.map H.toLinearMap D.compact.toBialgHom.toAlgHom.toLinearMap
-    calc
-      _ = D.inducing.coact.comp H.toLinearMap :=
-        congrArg (fun f : D.inducing.V →ₗ[ℂ] (D.inducing.V ⊗[ℂ] B (-x)) ↦ f.comp H.toLinearMap) hc₁
-      _ = M.comp Z.coact := hK
-      _ = _ := congrArg (fun f : Z.V →ₗ[ℂ] (Z.V ⊗[ℂ] B x) ↦ M.comp f) hc₀.symm
-  have hIso := (N x).exists_parameterIso_of_associated_central_conjugacy
+      (TensorProduct.map H.toLinearMap D.compact.toBialgHom.toAlgHom.toLinearMap).comp Z.coact :=
+    composite_coaction Z.coact D.inducing.coact U D.equiv
+      D.compact.toBialgHom.toAlgHom.toLinearMap hUc D.coact
+  exact (N x).parameterIso_of_matched_fibres
     (N (-x)) (P).preservesBracket (χ (-t')) Z a D.inducing
     (compactCoordinateAlgebraicPointsSeparate n) (originalCartanCompactPoint n)
     (originalCartanCompactPoint_central n) D.compact.toLinearEquiv
     (congrArg (fun f ↦ f.toCoalgHom.toLinearMap) D.restriction)
-    r (fun Y' ↦ originalCartanCompactPoint_adjoint n Y'.val) H hLie hCoact
-  exact hIso.elim (fun F _ ↦ ⟨F⟩)
+    r (fun Y' ↦ originalCartanCompactPoint_adjoint n Y'.val) H rfl rfl
+    (fun Y' ↦ congrArg₂ (· + ·) (lemma47SplitOpposite_halfDensity x Y')
+      (lemma47SplitOpposite_parameter e d t' Y')) hZ hK
+
+open private prescribedComplementaryNativeStage from
+  ClassicalFPP.SectionFourTrivialPrescribedStageModules
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedComplementaryNativeStage prescribedComplementaryStandardModule
+  lemma47AssociatedDeterminantParameters prescribedFineDeterminantGrades prescribedComplementaryFlags
+
+include U hU hUc in
+set_option maxHeartbeats 540000 in
+private theorem at_associated_stage (stage : Option (Fin (slen + 1)))
+    (hy : prescribedComplementaryFlags e d S s stage = -x)
+    (hg : prescribedFineDeterminantGrades e d S s stage =
+      lemma47AssociatedDeterminantGrades e (prescribedComplementaryFlags e d S s stage))
+    (t : J → ℂ) (v : ℂ) :
+    Nonempty (T (-(plateauTrivialLineParameters S t v)) ≅ Std t v stage) := by
+  let y := prescribedComplementaryFlags e d S s stage
+  let D := prescribedFineCoefficient e d hd he S s href Z stage
+  let param := plateauTrivialLineParameters S t v
+  let W (u : J → ℝ) := ((N y).parameterFunctor (lemma47SplitDeterminantParameters y u param)
+    (P).preservesBracket).obj D.inducing
+  change Nonempty (T (-param) ≅ W (prescribedFineDeterminantGrades e d S s stage))
+  refine (congrArg (fun u ↦ Nonempty (T (-param) ≅ W u)) hg).mpr ?_
+  exact exists_associatedOppositeIso e d Z U hU hUc y
+    (prescribedComplementaryFlags_associated e d S s href stage) D hy param
+
+set_option maxHeartbeats 540000 in
 
 include U hU hUc in
 /-- The last member of the prescribed sequence is the Hermitian-dual
 standard module, expressed on its original opposite flag. -/
 theorem exists_prescribedComplementaryOppositeIso (t : J → ℂ) (v : ℂ) :
     Nonempty (T (-(plateauTrivialLineParameters S t v)) ≅ Std t v (.some (Fin.last slen))) :=
-  exists_associatedOppositeIso e d Z U hU hUc (s.descendingFlag (Fin.last slen))
-    (prescribedComplementaryFlags_associated e d S s href (.some (Fin.last slen)))
-    (prescribedFineCoefficient e d hd he S s href Z (.some (Fin.last slen)))
-    s.descendingFlag_last (plateauTrivialLineParameters S t v)
+  at_associated_stage e d hd he S s href Z U hU hUc (.some (Fin.last slen))
+    s.descendingFlag_last rfl t v
 
 end ClassicalFPP.SectionFour

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Structure
 import ClassicalFPP.SectionFourOriginalCompactStabilizer
 import ClassicalFPP.SectionFourOriginalParabolicGeometry
 import ClassicalFPP.AdjointPairAction
@@ -21,9 +22,9 @@ namespace ClassicalFPP.SectionFour
 attribute [local instance] LieRing.ofAssociativeRing
 
 variable (n : ℕ)
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   Langlands.RealCoveringGroups.isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   Langlands.RealCoveringGroups.isKilling_complexification
 local notation "P" => originalSymplecticCartanPair n
 local notation "g" => ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ
@@ -36,12 +37,11 @@ local notation "PLevi" => originalCompactLeviAmbientPair n c
 local notation "H" => originalNativeParameterElement n c
 
 /-- The original adjoint module restricted to the actual compact Levi. -/
-abbrev originalCompactLeviAdjointModule : GKModule PLevi :=
-  GKModule.restrictCompact (originalCompactLeviRestriction n c)
-    (GKModule.adjointModule (P).pairCoordinates (P).preservesBracket
+abbrev originalCompactLeviAdjointModule : Representations PLevi :=
+  Representations.restrictCompact (originalCompactLeviRestriction n c)
+    (Representations.adjointModule (P).pairCoordinates (P).preservesBracket
       (P).adjoint_differential)
 
-local notation "X" => originalCompactLeviAdjointModule n c
 local notation "d" => (PLevi).adjoint.coact
 
 set_option backward.isDefEq.respectTransparency false in
@@ -49,15 +49,7 @@ theorem originalCompactLeviAdjoint_bracket (x y : g) :
     d ⁅x, y⁆ =
       (TensorProduct.lift (LieAlgebra.ad ℂ g).toLinearMap).rTensor B
         (tensorCombine (d x ⊗ₜ[ℂ] d y)) := by
-  letI := (PLevi).adjoint
-  letI := (X).coaction
-  letI := tensor ℂ B g (X).V
-  obtain ⟨F, hF⟩ := (X).covariance
-  have he := (F.map_coact_apply (x ⊗ₜ[ℂ] y)).symm
-  change (X).coaction.coact (F.toLinearMap (x ⊗ₜ[ℂ] y)) =
-    F.toLinearMap.rTensor B ((tensor ℂ B g (X).V).coact (x ⊗ₜ[ℂ] y)) at he
-  rw [hF, tensor_coact, tensorCoact_tmul] at he
-  exact he
+  exact (inferInstance : (PLevi).Presentation).preservesBracket x y
 
 /-- The actual compact tangent inclusion takes values in the original Levi. -/
 theorem originalCompactLevi_inclusion_mem_gradedLevi (D : AlgebraicGroupLieAlgebra ℂ B) :
@@ -65,7 +57,7 @@ theorem originalCompactLevi_inclusion_mem_gradedLevi (D : AlgebraicGroupLieAlgeb
   have h1 : tangentFunctional B D 1 = 0 := by
     change Coalgebra.counit (R := ℂ) (D.val 1) = 0
     rw [D.val.map_one_eq_zero, map_zero]
-  have hd := LinearMap.congr_fun ((X).differential D) H
+  have hd := ((inferInstance : (PLevi).Presentation).adjoint_differential D H).symm
   change ⁅(PLevi).inclusion D, H⁆ =
     LinearMap.tensorComponent (tangentFunctional B D) (d H) at hd
   rw [originalCompactLeviAdjoint_fixes_grading, LinearMap.tensorComponent_tmul,
@@ -235,7 +227,7 @@ def originalGradedRadicalSubcomodule :
     {z | 0 < z.re} (originalGradedRadical_eq_gradingPart n c)
 
 /-- The original rotation Levi with its actual compact stabilizer action. -/
-def originalGradedLeviPair : PairCoordinates B (originalGradedLevi n c) where
+def originalGradedLeviPair : GKCoordinates B (originalGradedLevi n c) where
   inclusion :=
     { toFun D := ⟨(PLevi).inclusion D, originalCompactLevi_inclusion_mem_gradedLevi n c D⟩
       map_add' D E := Subtype.ext ((PLevi).inclusion.map_add D E)
@@ -246,7 +238,7 @@ def originalGradedLeviPair : PairCoordinates B (originalGradedLevi n c) where
     (originalGradedLeviSubcomodule n c).instComodule
 
 /-- The original nonnegative parabolic with the same compact stabilizer. -/
-def originalGradedParabolicPair : PairCoordinates B (originalGradedParabolic n c) where
+def originalGradedParabolicPair : GKCoordinates B (originalGradedParabolic n c) where
   inclusion := (LieSubalgebra.inclusion (originalGradedLevi_le_parabolic n c)).comp
     (originalGradedLeviPair n c).inclusion
   adjoint :=
@@ -285,5 +277,19 @@ theorem originalGradedRadicalCoaction_adjoint :
       (PLevi).adjoint.coact.comp (originalGradedRadical n c).incl.toLinearMap :=
   letI := (PLevi).adjoint
   (originalGradedRadicalSubcomodule n c).subtype.map_coact
+
+/-- The degree-zero and nonnegative Lie subalgebras are stable under
+the same compact centralizer. Both pairs inherit its rational action. -/
+instance (priority := 100) originalGradedLeviPresentation :
+    (originalGradedLeviPair n c).Presentation :=
+  (originalCompactLeviAmbientPresentation n c).subalgebra
+    (originalGradedLeviPair n c) (originalGradedLeviPair_inclusion n c)
+    (originalGradedLeviPair_adjoint n c)
+
+instance (priority := 100) originalGradedParabolicPresentation :
+    (originalGradedParabolicPair n c).Presentation :=
+  (originalCompactLeviAmbientPresentation n c).subalgebra
+    (originalGradedParabolicPair n c) (originalGradedParabolicPair_inclusion n c)
+    (originalGradedParabolicPair_adjoint n c)
 
 end ClassicalFPP.SectionFour

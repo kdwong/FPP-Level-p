@@ -50,8 +50,8 @@ private local instance exteriorTensorAddCommGroup (i j : ℕ) :
 coefficient is nonzero on the prescribed detecting isotypic component
 of the lower noncompact tensor with the lowest compact type. -/
 theorem centralSign_inducingFunctional_detected_on_lowest
-    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates O l}
-    {Z : GKModule P} {π : Fin s → l →ₗ⁅ℂ⁆ RealPlane.planeLie}
+    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates O l} [P.Presentation]
+    {Z : Representations P} {π : Fin s → l →ₗ⁅ℂ⁆ RealPlane.planeLie}
     (S : Finset Line) (L : Fin b ≃ S)
     (Z₀ : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ : Fin s ↦ 2) π
       (fun i ↦ centralOrdinaryPlaneIsotropicCoordinate s hs (centralOrdinaryPairedAxis s hs i) i.isLt)

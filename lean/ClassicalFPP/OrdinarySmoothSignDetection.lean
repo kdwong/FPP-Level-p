@@ -37,8 +37,8 @@ variable {A₀ B O Q₀ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [CommRing O] [HopfAlgebra ℂ O]
-  [CommRing Q₀] [HopfAlgebra ℂ Q₀] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P}
+  [CommRing Q₀] [HopfAlgebra ℂ Q₀] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P}
   {C₀ : BottomLayerCartan D Q} {alpha : Module.Dual ℂ D.h}
   {G : CartanGeometry Q D C₀ alpha} (J : InductionGeometry G O Q₀)
 
@@ -56,7 +56,7 @@ compact realization. One compact embedding realizes the given
 inducing evaluation for every parameter and every nonzero increment. -/
 theorem detectsInSmoothCompact_of_matchedTensorAction
     (hA : AlgebraicPointsSeparate A) (hspan : (p).toSubmodule ⊔ P.k.toSubmodule = ⊤)
-    (Z : GKModule.{u} J.leviPair) (ν₀ : νSpace)
+    (Z : Representations.{u} J.leviPair) (ν₀ : νSpace)
     {E H K C gP U M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     (IK : ModelWithCorners ℝ E H) [Group K] [TopologicalSpace K] [ChartedSpace H K]
     [Group C] [AddCommGroup gP] [Module ℝ gP] [AddCommGroup U] [Module ℂ U] [Module.Finite ℂ U]

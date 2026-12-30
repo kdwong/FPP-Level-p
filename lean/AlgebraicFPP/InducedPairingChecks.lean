@@ -1,0 +1,12 @@
+import AlgebraicFPP.HermitianInduced
+
+/- Axioms of the comparison and multiplicity theorems. -/
+#print axioms ClassicalFPP.CompactMultiplicity.exists_evaluation_integral_of_trace
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.outerLevi_trace_zero
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.outerProjection_surjective
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.outerParabolic_conjugate
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.outer_trace_coordinates
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.outerProjection_skew
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.hasPositiveEvaluationForm_of_levi
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.hermitian_iff_of_inducing_form
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.hasPositiveEvaluationForm_of_unimodular_levi

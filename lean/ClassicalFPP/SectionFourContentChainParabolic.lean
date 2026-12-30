@@ -1,9 +1,12 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourContentChainGrading
 import ClassicalFPP.SectionFourContentTransformInput
 
 /-! The actual parabolic whose unitary factors are the nonzero content components. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 set_option quotPrecheck false
@@ -47,10 +50,10 @@ def contentChainParabolic := contentTransformParabolic n μ hμ (F) (hm) (ho) (h
 def contentChainBottomLayerCartan := contentTransformBottomLayerCartan n μ hμ (F) (hm) (ho) (hs)
 
 /-- The original prescribed lowest type supplies the actual input of 2.3. -/
-def contentChainBottomLayerInput {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction (originalSymplecticCartanPair n) V)
+def contentChainBottomLayerInput
+    (X : HC.{0} (splitSymplecticPresentation n).pair)
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
-    (hX : X.IsIrreducible) (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible) (hlow : (originalNativeCompactWeightData n).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
     (hδ : (originalNativeCompactWeightData n).IsHighestWeight δ
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ)))) :=
   contentTransformBottomLayerInput n μ hμ (F) (hm) (ho) (hs) X δ hX hlow hδ

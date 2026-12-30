@@ -46,7 +46,7 @@ theorem finite_verma_simple
   intro V _ _ _ _ _ _ v hv hvc hvp ζ hζ ψ x hx hxc hxp
   exact highest_character_unique C χ ψ v x hv hx hvc hxc hvp hxp ζ hζ
 
-variable {M : Type} [AddCommGroup M] [Module ℂ M] [Module.Finite ℂ M]
+variable {M : Type*} [AddCommGroup M] [Module ℂ M] [Module.Finite ℂ M]
   [LieRingModule g M] [LieModule ℂ g M]
 
 theorem cyclic_simple (χ : Module.Dual ℂ C.h) (v : M)

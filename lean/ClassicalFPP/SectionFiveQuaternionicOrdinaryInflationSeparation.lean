@@ -24,21 +24,21 @@ coefficient space. -/
 def ordinaryInflatedEnvelopingAction
     {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {M : PairCoordinates B l}
-    (N : OrdinaryInduction.NormalizedData P M) (Z : GKModule.{u} M) :
+    {P : GKCoordinates A g} [P.Presentation] {M : GKCoordinates B l} [M.Presentation]
+    (N : OrdinaryInduction.NormalizedData P M) (Z : Representations.{u} M) :
     UniversalEnvelopingAlgebra ℂ N.parabolicData.parabolic →ₐ[ℂ] Module.End ℂ Z.V :=
   UniversalEnvelopingAlgebra.lift ℂ ((N).inflationFunctor.obj Z).action
 
 private theorem ordinaryInflation_action
     {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {M : PairCoordinates B l}
-    (N : OrdinaryInduction.NormalizedData P M) (Z : GKModule.{u} M)
+    {P : GKCoordinates A g} [P.Presentation] {M : GKCoordinates B l} [M.Presentation]
+    (N : OrdinaryInduction.NormalizedData P M) (Z : Representations.{u} M)
     (X : N.parabolicData.parabolic) (v : Z.V) :
     ((N).inflationFunctor.obj Z).action X v =
       Z.action (N.parabolicData.projection X) v + N.halfDensity.differential X • v := by
   change (pairCharacterTwist N.halfDensity
-    ((GKModule.restrictLieFunctor N.parabolicData.projection
+    ((Representations.restrictLieFunctor N.parabolicData.projection
       N.parabolicData.projection_inclusion N.parabolicData.projection_adjoint).obj Z)).action X v = _
   rw [pairCharacterTwist_action]
   rfl
@@ -46,8 +46,8 @@ private theorem ordinaryInflation_action
 private theorem ordinaryInflation_envelopingRange
     {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {M : PairCoordinates B l}
-    (N : OrdinaryInduction.NormalizedData P M) (Z : GKModule.{u} M)
+    {P : GKCoordinates A g} [P.Presentation] {M : GKCoordinates B l} [M.Presentation]
+    (N : OrdinaryInduction.NormalizedData P M) (Z : Representations.{u} M)
     (hp : Function.Surjective N.parabolicData.projection) :
     (UniversalEnvelopingAlgebra.lift ℂ Z.action).range ≤
       (ordinaryInflatedEnvelopingAction N Z).range := by
@@ -72,8 +72,8 @@ forces that vector to vanish, for the normalized inflated coefficient. -/
 def ordinaryInflatedCoefficientSeparatesAt
     {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {M : PairCoordinates B l}
-    (N : OrdinaryInduction.NormalizedData P M) (Z : GKModule.{u} M)
+    {P : GKCoordinates A g} [P.Presentation] {M : GKCoordinates B l} [M.Presentation]
+    (N : OrdinaryInduction.NormalizedData P M) (Z : Representations.{u} M)
     (F : Module.Dual ℂ Z.V) (v : Z.V) : Prop :=
   (∀ u : UniversalEnvelopingAlgebra ℂ N.parabolicData.parabolic,
     F (ordinaryInflatedEnvelopingAction N Z u v) = 0) → v = 0
@@ -81,8 +81,8 @@ def ordinaryInflatedCoefficientSeparatesAt
 private theorem ordinaryInflation_separates_of_levi
     {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {M : PairCoordinates B l}
-    (N : OrdinaryInduction.NormalizedData P M) (Z : GKModule.{u} M)
+    {P : GKCoordinates A g} [P.Presentation] {M : GKCoordinates B l} [M.Presentation]
+    (N : OrdinaryInduction.NormalizedData P M) (Z : Representations.{u} M)
     (hp : Function.Surjective N.parabolicData.projection) (F : Module.Dual ℂ Z.V)
     (hsep : ∀ v, (∀ u : UniversalEnvelopingAlgebra ℂ l,
       F (UniversalEnvelopingAlgebra.lift ℂ Z.action u v) = 0) → v = 0)
@@ -116,6 +116,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 private theorem normalized_relative : (N).parabolicData = R := rfl
 attribute [local irreducible] quaternionicResidualOrdinaryNormalizedData
@@ -130,8 +132,6 @@ theorem quaternionicOrdinaryProjection_surjective : Function.Surjective (N).para
   exact ⟨⟨Y.val, adjointCentralizer_le_nonnegative Hₛ Y.property⟩,
     quaternionicResidualOrdinaryLeviProjection_left s m d Y⟩
 
-set_option allowUnsafeReducibility true in
-attribute [local irreducible] quaternionicResidualOrdinaryLevi
 
 /-- The already proved coefficient separation survives actual normalized
 inflation to the original parabolic. This is the Section 4 scalar-shift

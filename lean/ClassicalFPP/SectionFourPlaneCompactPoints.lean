@@ -17,7 +17,7 @@ namespace ClassicalFPP.SectionFour
 of points has finite compact multiplicities. -/
 theorem compactAdmissible_of_diagonal_points
     {B g I J : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    {P : PairCoordinates B g} {X : GKModule.{0} P} [Fintype I]
+    {P : GKCoordinates B g} [P.Presentation] {X : Representations.{0} P} [Fintype I]
     (b : Basis J ℂ X.V) (w : I → J → ℂ)
     (hw : ∀ u z, (∀ i, w i u = w i z) → u = z)
     (hp : ∀ i, ∃ x : B →ₐ[ℂ] ℂ, ∀ u, atPoint x X.coaction (b u) = w i u • b u) :
@@ -79,16 +79,17 @@ local notation "Line" => centralOrdinaryLineIndices (n := n) s
 local notation "γ" => fun i : Fin s ↦ centralOrdinaryPlaneIsotropicCoordinate s hs
   (centralOrdinaryPairedAxis s hs i) i.isLt
 
+set_option maxHeartbeats 560000 in
 /-- Admissibility for the actual degree-two discrete planes and arbitrary
 line signs, including after an identification of the compact groups. -/
 theorem mixedPlaneCoefficient_compactAdmissible
-    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates O l}
-    {Z : GKModule P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
+    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates O l} [P.Presentation]
+    {Z : Representations P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
     (S : Finset Line)
     (R : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ : Fin s ↦ 2) π
       (γ) (centralOrdinarySubsetSign s hs S))
     {B g : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    {P' : PairCoordinates B g} {X : GKModule.{0} P'}
+    {P' : GKCoordinates B g} [P'.Presentation] {X : Representations.{0} P'}
     (E : Z.V ≃ₗ[ℂ] X.V)
     (hE : ∀ p : O →ₐ[ℂ] ℂ, ∃ x : B →ₐ[ℂ] ℂ, ∀ z,
       E (atPoint p Z.coaction z) = atPoint x X.coaction (E z)) : X.CompactAdmissible := by

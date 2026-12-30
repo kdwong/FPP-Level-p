@@ -1,8 +1,7 @@
 import ClassicalFPP.SectionFourContentStagesRelativeSelection
-import ClassicalFPP.SectionFourPacketStagesCorrespondence
-import ClassicalFPP.SectionFourContentStagesRho
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups CategoryTheory
 open scoped TensorProduct
 
@@ -13,17 +12,6 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types true
 
 namespace ClassicalFPP.SectionFour
-
-private theorem subquotient_transport_inducing_iso
-    {A g : Type*} [CommRing A] [Bialgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    {P : PairCoordinates A g} {Y U V : GKModule.{0} P} (e : U ≅ V)
-    (h : GKModule.IsSubquotient Y V) : GKModule.IsSubquotient Y U := by
-  obtain ⟨M, i, q, hi, hq⟩ := h
-  refine ⟨M, i ≫ e.inv, q, ?_, hq⟩
-  have he : Function.LeftInverse (GKModule.linearMap e.hom) (GKModule.linearMap e.inv) := by
-    intro v
-    exact LinearMap.congr_fun (congrArg (fun f ↦ GKModule.linearMap f) e.inv_hom_id) v
-  exact he.injective.comp hi
 
 variable (n : ℕ)
 private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
@@ -47,21 +35,22 @@ local notation "α" => originalNativeCompactWeight n (fun i ↦ (signedContent �
 local notation "α₁" => @Sub.sub (Wgt) inferInstance (α) ((Q₁).rhoU.comp (C₁).includeCompact)
 local notation "α₂" => @Sub.sub (Wgt) inferInstance (α) ((Q₂).rhoU.comp (C₂).includeCompact)
 
-/-- The actual selected outer module is the selected relative-induction
-subquotient of the originally selected fine module. The proof uses the
-supplied universal packet correspondence and its stages diagram, together
-with the proved actual relative half-sum identity. -/
-theorem contentTransform_selected_relative_compatibility
-    (h23 : Theorem23PacketStagesStatement (P))
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (P) V}
+/-- In the fine packet the relative subquotient relation singles out
+exactly one isomorphism class. -/
+theorem contentTransform_selected_outer_relative_inducing
+    {X : HC.{0} (splitSymplecticPresentation n).pair}
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
-    (hX : X.IsIrreducible) (hδ : (D).IsLowest X.compactAction δ)
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible) (hδ : (D).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
     (hweight : (D).IsHighestWeight δ (ωμ))
-    (Z₁ : CorrespondingLeviDatum (C₁) X (ωμ) (α))
-    (Z₂ : CorrespondingLeviDatum (C₂) X (ωμ) (α)) :
-    RelativePacketSubquotient (N) (C₂) (α₂) Z₁.inducing Z₂.inducing := by
-  obtain ⟨W, hW, hsub, _⟩ := contentTransform_selected_outer_relative_inducing
-    n μ hμ hc F hmono hodd hs h23.2.1 Z₂
+    (Z₂ : ABPTV.CorrespondingLeviDatum (C₂) X
+      (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ)))
+      (originalNativeCompactWeight n (fun i ↦ (signedContent μ i : ℂ)))) :
+    ∃ Z₁ : Representations.{0} (Q₁).leviPair,
+      InLeviAdmissiblePacket (C₁) ((α₂) - relativeCartanRho (N) (C₁)) Z₁ ∧
+        RelativePacketSubquotient (N) (C₂) (α₂) Z₁ Z₂.inducing ∧
+        ∀ Z₁' : Representations.{0} (Q₁).leviPair,
+          InLeviAdmissiblePacket (C₁) ((α₂) - relativeCartanRho (N) (C₁)) Z₁' →
+          RelativePacketSubquotient (N) (C₂) (α₂) Z₁' Z₂.inducing → Nonempty (Z₁ ≅ Z₁') := by
   have hparam : @Sub.sub (Wgt) inferInstance (α₂) (relativeCartanRho (N) (C₁)) = (α₁) := by
     apply LinearMap.ext
     intro T
@@ -73,15 +62,15 @@ theorem contentTransform_selected_relative_compatibility
       (Q₂).rhoU ((C₂).includeCompact T) at hρ
     rw [hρ]
     ring
-  have hW' : InLeviAdmissiblePacket (C₁) (α₁) W :=
-    Eq.mp (congrArg (fun ζ : Wgt ↦ InLeviAdmissiblePacket (C₁) ζ W) hparam) hW
-  obtain ⟨e⟩ := selectedFine_iso_relative_inducing h23 (N) δ hX hδ hweight
-    (originalContentBottomCartan_isLambdaA n μ hμ hc)
-    (originalContentBottomCartan_contains n μ hμ hc)
-    (contentTransformBottomCartan_contains n μ hμ F hmono hodd hs)
-    Z₁ Z₂ W hW' hsub
-  exact ⟨subquotient_transport_inducing_iso
-    (((N).relative.rightInductionFunctor (Q₂).levi_preservesBracket
-      (N).relative.degree).mapIso e) hsub.1, hsub.2⟩
+  let I := originalContentBottomLayerInput n μ hμ hc X δ hX hδ hweight
+  let Z₁ := I.selectedLevi (ABPTV.theorem23 (P))
+  have h₁ : InLeviAdmissiblePacket (C₁) (α₁) Z₁.inducing := correspondingLeviDatum_mem_packet Z₁
+  refine ⟨Z₁.inducing, ?_, contentTransform_selected_relative_compatibility
+    n μ hμ hc F hmono hodd hs δ hX hδ hweight Z₁ Z₂, ?_⟩
+  · exact Eq.mpr (congrArg (fun ζ : Wgt ↦ InLeviAdmissiblePacket (C₁) ζ Z₁.inducing) hparam) h₁
+  intro W hW hsW
+  exact selectedFine_iso_relative_inducing (N) δ hX hδ hweight I.projection I.contains
+    (contentTransformBottomCartan_contains n μ hμ F hmono hodd hs) Z₁ Z₂ W
+    (Eq.mp (congrArg (fun ζ : Wgt ↦ InLeviAdmissiblePacket (C₁) ζ W) hparam) hW) hsW
 
 end ClassicalFPP.SectionFour

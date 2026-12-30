@@ -44,8 +44,8 @@ private theorem signedSign (n : ℕ) (c : Fin n → ℝ) (p : Fin n ⊕ Fin n) :
   cases p <;> simp [signedRealDiagonal, originalGradingSignVector, gradingSign_neg]
 
 variable (n : ℕ)
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   isKilling_complexification
 local notation "g" => ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ
 local notation "C" => originalNativeSymplecticMatrixCoordinates n

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.RepresentationTheory.Coinduced
 import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.Data.Complex.Basic

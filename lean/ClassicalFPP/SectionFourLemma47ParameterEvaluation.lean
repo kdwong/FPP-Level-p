@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.SplitPair
 import ClassicalFPP.SectionFourLemma47ParabolicTangent
 import ClassicalFPP.OrdinaryCompactEvaluation
 
@@ -17,14 +18,14 @@ set_option autoImplicit false
 namespace ClassicalFPP.SectionFour
 
 variable {B l : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing l] [LieAlgebra ℂ l]
-  {L : PairCoordinates B l} {n : ℕ}
+  {L : GKCoordinates B l} [L.Presentation] {n : ℕ}
 
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   isKilling_complexification
 
 variable (N : OrdinaryInduction.NormalizedData (originalSymplecticCartanPair n).pairCoordinates L)
-  (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule L)
+  (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations L)
 
 /-- Evaluation at the identity determines a rational compact intertwiner
 into the normalized induction for the split flag parabolic. -/

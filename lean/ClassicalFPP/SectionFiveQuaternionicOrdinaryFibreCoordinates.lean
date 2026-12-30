@@ -18,6 +18,19 @@ namespace ClassicalFPP.SectionFive
 
 attribute [local irreducible] quaternionicLieCentralizerHopfIdeal
 
+private theorem central_eigenspace_eq {B g : Type} [CommRing B] [HopfAlgebra ℂ B]
+    [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation]
+    (X : Representations.{0} P) (H : g) (hc : ∀ x, ⁅H, x⁆ = 0)
+    (hf : P.adjoint.coact H = H ⊗ₜ[ℂ] (1 : B)) (z : ℂ) :
+    letI := X.coaction
+    (Representations.centralActionEigenspace X H hc hf z).carrier.toSubmodule =
+      Module.End.eigenspace (X.action H) z := by
+  letI := X.coaction
+  apply Submodule.ext
+  intro v
+  exact (OrdinaryInduction.mem_fixedActionEigenspace X H hf z v).trans
+    Module.End.mem_eigenspace_iff.symm
+
 variable (s m : ℕ) (d : Fin s → ℝ)
 local notation "ε" => signaturePlaneSign (Fin (s + m)) (Fin s)
 local notation "g₀" => quaternionicSymplecticRealLie ε
@@ -41,7 +54,7 @@ private local instance : HopfAlgebra ℂ B := inferInstance
 /-- The defining split eigenspace underlying the actual rational ordinary coefficient. -/
 abbrev quaternionicResidualOrdinaryFibreSpace (a : ℝ) : Submodule ℂ (X).V :=
   letI := (X).coaction
-  (GKModule.centralActionEigenspace (P := M) (X) T
+  (Representations.centralActionEigenspace (P := M) (X) T
     (quaternionicResidualOrdinaryLeviSplitElement_central s m d)
     (quaternionicResidualOrdinaryLeviSplitElement_fixed s m d) (a : ℂ)).carrier.toSubmodule
 
@@ -56,11 +69,10 @@ theorem quaternionicResidualOrdinaryFibreSpace_eq (a : ℝ) :
     change LinearMap.toMatrixAlgEquiv'.symm (((E) H).val) = _
     rw [hH]
     rfl
-  ext v
-  have he := OrdinaryInduction.mem_fixedActionEigenspace (P := M) (X) T
-    (quaternionicResidualOrdinaryLeviSplitElement_fixed s m d) (a : ℂ) v
-  rw [hA] at he
-  exact he.trans Module.End.mem_eigenspace_iff.symm
+  exact (central_eigenspace_eq (X) T
+    (quaternionicResidualOrdinaryLeviSplitElement_central s m d)
+    (quaternionicResidualOrdinaryLeviSplitElement_fixed s m d) (a : ℂ)).trans
+      (congrArg (fun f : Module.End ℂ V ↦ Module.End.eigenspace f (a : ℂ)) hA)
 
 /-- The actual pair coefficient has the ordinary matrix eigenspace as its underlying space. -/
 def quaternionicResidualOrdinaryFibreEigenspaceEquiv (a : ℝ) :

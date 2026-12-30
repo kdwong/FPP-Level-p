@@ -17,15 +17,15 @@ namespace ClassicalFPP.SectionFour
 
 private def LocalShiftEvaluation
     {B g W : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup W] [Module ℂ W] {P : PairCoordinates B g}
-    {X Y : GKModule P} (evX : X.V →ₗ[ℂ] W) (evY : Y.V →ₗ[ℂ] W)
+    [AddCommGroup W] [Module ℂ W] {P : GKCoordinates B g} [P.Presentation]
+    {X Y : Representations P} (evX : X.V →ₗ[ℂ] W) (evY : Y.V →ₗ[ℂ] W)
     (F : (pointRepresentation X.coaction).Equiv (pointRepresentation Y.coaction)) : Prop :=
   ∀ u : X.V, evY (F u) = evX u
 
 private def IntermediateShiftWitness.pointEquiv
     {B g W : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup W] [Module ℂ W] {P : PairCoordinates B g}
-    {X Y : GKModule P} {χ : PairCharacter P}
+    [AddCommGroup W] [Module ℂ W] {P : GKCoordinates B g} [P.Presentation]
+    {X Y : Representations P} {χ : PairCharacter P}
     {evX : X.V →ₗ[ℂ] W} {evY : Y.V →ₗ[ℂ] W}
     (F : IntermediateShiftWitness X Y χ evX evY) :
     (pointRepresentation X.coaction).Equiv (pointRepresentation Y.coaction) :=
@@ -35,16 +35,16 @@ private def IntermediateShiftWitness.pointEquiv
 
 private def IntermediateShiftWitness.twistIso
     {B g W : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup W] [Module ℂ W] {P : PairCoordinates B g}
-    {X Y : GKModule P} {χ : PairCharacter P}
+    [AddCommGroup W] [Module ℂ W] {P : GKCoordinates B g} [P.Presentation]
+    {X Y : Representations P} {χ : PairCharacter P}
     {evX : X.V →ₗ[ℂ] W} {evY : Y.V →ₗ[ℂ] W}
     (F : IntermediateShiftWitness X Y χ evX evY) : pairCharacterTwist χ X ≅ Y :=
-  GKModule.isoOfLinearEquiv (X := pairCharacterTwist χ X) (Y := Y) F.linear F.intertwines
+  Representations.isoOfLinearEquiv (X := pairCharacterTwist χ X) (Y := Y) F.linear F.intertwines
 
 private theorem IntermediateShiftWitness.evaluation_pointEquiv
     {B g W : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup W] [Module ℂ W] {P : PairCoordinates B g}
-    {X Y : GKModule P} {χ : PairCharacter P}
+    [AddCommGroup W] [Module ℂ W] {P : GKCoordinates B g} [P.Presentation]
+    {X Y : Representations P} {χ : PairCharacter P}
     {evX : X.V →ₗ[ℂ] W} {evY : Y.V →ₗ[ℂ] W}
     (F : IntermediateShiftWitness X Y χ evX evY) :
     LocalShiftEvaluation evX evY F.pointEquiv :=
@@ -84,7 +84,7 @@ variable (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxe
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : GKModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
 
 local notation "slen" => (complementaryWallTimes x E).card
 
@@ -109,19 +109,26 @@ local notation:max "Std" t:arg v:arg => prescribedComplementaryStandardModule e 
 
 local notation:max "T" t:arg v:arg => prescribedIntermediateLocalStandard e d hd he S s href Z bside t v
 
-set_option maxHeartbeats 850000 in
-set_option maxRecDepth 2500 in
-set_option cleanup.letToHave false in
-set_option backward.isDefEq.respectTransparency true in
-set_option backward.isDefEq.respectTransparency.types true in
-private opaque prescribedIntermediateShiftWitness (t : J → ℂ) (v : ℂ) :
-    IntermediateShiftWitness (T t 0) (T t v) (trivialLineMovingLeviCharacter E v)
-      (prescribedIntermediateLocalEvaluation e d hd he S s href Z bside t 0)
-      (prescribedIntermediateLocalEvaluation e d hd he S s href Z bside t v) :=
+open private prescribedIntermediateEvaluatedStandard from
+  ClassicalFPP.SectionFourTrivialPrescribedIntermediateModules
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedIntermediateEvaluatedStandard evaluatedNormalizedInduction
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
+set_option maxHeartbeats 900000
+set_option maxRecDepth 3300
+set_option cleanup.letToHave false
+private def prescribedIntermediateShiftWitness (t : J → ℂ) (v : ℂ) :=
   HasWallEvaluationPreservingShift.witness a c (φ).val (φ).property sep lt
     (χ t 0) (χ t v) (D).inducing (trivialLineMovingLeviCharacter E v)
     (exists_prescribedIntermediateLocalShift e d hd he S s href Z bside t v)
 
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] prescribedIntermediateShiftWitness
 
 abbrev prescribedIntermediateLocalShift (t : J → ℂ) (v : ℂ) :
     (pointRepresentation (T t 0).coaction).Equiv (pointRepresentation (T t v).coaction) :=

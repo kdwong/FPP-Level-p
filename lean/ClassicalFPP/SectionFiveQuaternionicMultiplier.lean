@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.Analysis.Quaternion
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv

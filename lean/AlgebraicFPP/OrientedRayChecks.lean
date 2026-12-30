@@ -1,0 +1,6 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.OrientedRetainedSeries
+
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.InducingColumns.of_same_weight
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.deformedSeries_of_axes
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.ordinarySeries_of_long

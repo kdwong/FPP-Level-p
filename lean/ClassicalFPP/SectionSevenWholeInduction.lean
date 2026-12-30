@@ -1,3 +1,4 @@
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionSevenGenuineRows
 import ClassicalFPP.SectionSevenPrincipalSeries
 
@@ -6,6 +7,7 @@ transfer. No identification of the detecting constituent with an
 ambient isotypic subspace is needed as a hypothesis. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra Langlands.RealCoveringGroups
 open ClassicalFPP.SectionSix
 open scoped Classical TensorProduct
@@ -21,7 +23,7 @@ variable {a b ε δ : ℕ}
   {A₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [FiniteDimensional ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
   [IsSemisimple ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
-  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b)))
+  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))) [ρP : P.pairCoordinates.Presentation]
   (hθ : P.theta = signatureRealCartan (Fin ε) (Fin a) (Fin δ) (Fin b))
   (D : CompactWeightData P)
   (hD : D.h = signatureStandardCompactCartan (Fin ε) (Fin a) (Fin δ) (Fin b) P)
@@ -35,9 +37,9 @@ local notation "J" => OrthogonalCompactIndex (Fin ε) (Fin a) (Fin δ) (Fin b)
 local notation "color" => orthogonalRowColor (Fin ε) (Fin a) (Fin δ) (Fin b)
 
 variable [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
-  {B V : Type} [CommRing B] [HopfAlgebra ℂ B]
-  [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction P V} {μ : CompactType A₀}
-  {Q : ProperThetaStableParabolic P B} (C : BottomLayerCartan D Q)
+  {B : Type} [CommRing B] [HopfAlgebra ℂ B]
+  {X : HC.{0} ρP.pair} {μ : CompactType A₀}
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
   {α : Weight a} {β : Weight b} {v : FullIndex a b ε δ → ℝ}
 
 include C in
@@ -50,7 +52,7 @@ theorem signature_shifted_chamber (hpos : D.positiveElement = T₀)
     Sum.elim_inl,Sum.elim_inr,Complex.ofReal_re] using h
 
 include C in
-theorem whole_minimal_induction (h23 : Theorem23Statement P)
+theorem whole_minimal_induction (h23 : ABPTV.Theorem23Statement P)
     (he : ε ≤ 1) (hd : δ ≤ 1) (hpos : D.positiveElement = T₀)
     (ha : Antitone α) (hb : Antitone β) (hz : ∀ i, contents α β ε δ i = 0)
     (L : WholeSeries (e₀) X μ α β ε δ v) :

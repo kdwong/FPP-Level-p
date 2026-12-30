@@ -128,7 +128,7 @@ theorem centralOriginalCommonLeviComplex_comp :
   | add x y hx hy => simp only [map_add, hx, hy]
 
 /-- The original Lie algebra with the full compact stabilizer of both grading elements. -/
-abbrev centralOriginalCommonAmbientPair : PairCoordinates B g :=
+abbrev centralOriginalCommonAmbientPair : GKCoordinates B g :=
   coordinateRestrictedPair (originalSymplecticCartanPair n).pairCoordinates
     (centralOriginalCommonComplexRestriction s hs μ)
 
@@ -248,16 +248,28 @@ theorem centralOriginalCommonVectorFixingIdeals_le_kernel :
 
 /-- Restriction of the original adjoint joint module to the full common stabilizer. -/
 def centralOriginalCommonCompactPairRestriction :
-    PairCoordinates.CompactRestriction
+    GKCoordinates.CompactRestriction
       (originalSymplecticCartanPair n).pairCoordinates
       (centralOriginalCommonAmbientPair s hs μ) :=
   coordinatePairRestriction (originalSymplecticCartanPair n).pairCoordinates
     (centralOriginalCommonComplexRestriction s hs μ)
 
+instance (priority := 100) centralCommonAmbientPresentation :
+    (centralOriginalCommonAmbientPair s hs μ).Presentation := by
+  letI : Algebra.FiniteType ℂ B :=
+    Algebra.FiniteType.of_surjective (centralOriginalCommonComplexRestriction s hs μ).toAlgHom
+      (centralOriginalCommonComplexRestriction_surjective s hs μ)
+  exact ABPTV.compactRestrictionPresentation
+    (P := originalSymplecticCartanPair n) (centralOriginalCommonCompactPairRestriction s hs μ)
+    (centralOriginalCommonComplexRestriction_surjective s hs μ)
+    ((splitCompactRealization n).real_quotient_reductive
+      (centralOriginalCommonCompactRestriction s hs μ).hom
+      (centralOriginalCommonComplexRestriction_surjective s hs μ))
+
 abbrev centralOriginalCommonAdjointModule :
-    GKModule (centralOriginalCommonAmbientPair s hs μ) :=
-  GKModule.restrictCompact (centralOriginalCommonCompactPairRestriction s hs μ)
-    (GKModule.adjointModule
+    Representations (centralOriginalCommonAmbientPair s hs μ) :=
+  Representations.restrictCompact (centralOriginalCommonCompactPairRestriction s hs μ)
+    (Representations.adjointModule
       (originalSymplecticCartanPair n).pairCoordinates
       (originalSymplecticCartanPair n).preservesBracket
       (originalSymplecticCartanPair n).adjoint_differential)
@@ -265,24 +277,8 @@ abbrev centralOriginalCommonAdjointModule :
 /-- The restricted rational adjoint action preserves the Lie bracket. -/
 theorem centralOriginalCommonAdjoint_preservesBracket :
     EnvelopingCoaction.PreservesBracket
-      (centralOriginalCommonAmbientPair s hs μ).adjoint := by
-  let P := centralOriginalCommonAmbientPair s hs μ
-  let X := centralOriginalCommonAdjointModule s hs μ
-  letI := P.adjoint
-  letI := X.coaction
-  letI := TauCeti.Comodule.tensor ℂ B g X.V
-  obtain ⟨F, hF⟩ := X.covariance
-  intro x y
-  have he := (F.map_coact_apply (x ⊗ₜ[ℂ] y)).symm
-  change X.coaction.coact (F.toLinearMap (x ⊗ₜ[ℂ] y)) =
-    F.toLinearMap.rTensor B ((TauCeti.Comodule.tensor ℂ B g X.V).coact
-      (x ⊗ₜ[ℂ] y)) at he
-  rw [hF] at he
-  change (centralOriginalCommonAmbientPair s hs μ).adjoint.coact ⁅x, y⁆ =
-    (TensorProduct.lift (LieAlgebra.ad ℂ g).toLinearMap).rTensor B
-      ((TauCeti.Comodule.tensor ℂ B g g).coact (x ⊗ₜ[ℂ] y)) at he
-  rw [TauCeti.Comodule.tensor_coact,
-    TauCeti.Comodule.tensorCoact_tmul] at he
-  exact he
+      (centralOriginalCommonAmbientPair s hs μ).adjoint :=
+  ABPTV.compactRestriction_bracket (P := originalSymplecticCartanPair n)
+    (centralOriginalCommonCompactPairRestriction s hs μ)
 
 end ClassicalFPP.SectionFour

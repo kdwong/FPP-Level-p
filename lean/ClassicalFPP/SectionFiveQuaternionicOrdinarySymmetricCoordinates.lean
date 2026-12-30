@@ -33,31 +33,32 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (M).Presentation := quaternionicResidualOrdinaryLeviPresentation s m d
 private local instance : FiniteDimensional ℂ (U).V :=
   quaternionicResidualOrdinaryFibreDefiningModule_finite s m d (d i)
-local notation "F" => GKModule.symmetricPowerHomogeneousEquiv U k
+local notation "F" => Representations.symmetricPowerHomogeneousEquiv U k
 
 /-- The actual homogeneous line coefficient is identified with the
 literal symmetric power of the prescribed two defining coordinates. -/
 def quaternionicResidualOrdinarySymmetricLineCoordinates :
     (Z).V ≃ₗ[ℂ] Sym[ℂ]^k (ℂ × ℂ) := by
-  let X : GKModule M := U
+  let X : Representations M := U
   let e : X.V ≃ₗ[ℂ] (ℂ × ℂ) := E
   unfold quaternionicResidualOrdinarySymmetricLine
-  exact GKModule.symmetricHomogeneousCoordinatesEquiv (P := M) X e k
+  exact Representations.symmetricHomogeneousCoordinatesEquiv (P := M) X e k
 
 local notation "C" => quaternionicResidualOrdinarySymmetricLineCoordinates s m i k
 
 theorem quaternionicResidualOrdinarySymmetricLineCoordinates_tprod (v : Fin k → (U).V) :
-    (C) (GKModule.symmetricPowerHomogeneousMap U k (SymmetricPower.tprod ℂ v)) =
+    (C) (Representations.symmetricPowerHomogeneousMap U k (SymmetricPower.tprod ℂ v)) =
       SymmetricPower.tprod ℂ ((E) ∘ v) :=
-  GKModule.symmetricHomogeneousCoordinatesEquiv_tprod (P := M) U E k v
+  Representations.symmetricHomogeneousCoordinatesEquiv_tprod (P := M) U E k v
 
 theorem quaternionicResidualOrdinarySymmetricLineCoordinates_symm_tprod
     (v : Fin k → ℂ × ℂ) :
     (((C).symm (SymmetricPower.tprod ℂ v)).val) =
       ∏ j, SymmetricAlgebra.ι ℂ (U).V ((E).symm (v j)) :=
-  GKModule.symmetricHomogeneousCoordinatesEquiv_symm_tprod (P := M) U E k v
+  Representations.symmetricHomogeneousCoordinatesEquiv_symm_tprod (P := M) U E k v
 
 /-- The distinguished line vector is the inverse image of the original
 highest symmetric tensor under the prescribed defining coordinates. -/

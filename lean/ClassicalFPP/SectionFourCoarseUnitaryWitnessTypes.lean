@@ -57,7 +57,7 @@ theorem coarseUnitary_directional_witness_types
     (F : UnitarySignatureContext (P₁) p q)
     (hcompact : ∀ κ hκ, (contentLocalNativeUnitaryCompactCoordinates c 1 zero_lt_one).HasHighestWeight
       (F.compactType κ hκ) κ)
-    (Y : GKModule.{0} (P₁)) (W : GKModule.{0} (P₂))
+    (Y : Representations.{0} (P₁)) (W : Representations.{0} (P₂))
     (HY : Y.InvariantHermitianForm F.conjugation)
     (HW : W.InvariantHermitianForm (originalGradedLeviPairConjugation r (c₂)))
     (hW : W.IsIrreducible) (hHW : HW.toForm ≠ 0)
@@ -117,7 +117,7 @@ theorem coarseUnitary_directional_witness_types
 gives an occurring original coarse Levi type with the exact highest
 weight, independently of the existence of directional sign witnesses. -/
 theorem coarseUnitary_type_occurrence
-    (Y : GKModule.{0} (P₁)) (W : GKModule.{0} (P₂))
+    (Y : Representations.{0} (P₁)) (W : Representations.{0} (P₂))
     {Z : Type} [AddCommGroup Z] [Module ℂ Z]
     (ρ : RationalRepresentation (compactLeviCoordinateAlgebra n c) Z)
     (E : letI := productRationalTensor Y.coaction W.coaction

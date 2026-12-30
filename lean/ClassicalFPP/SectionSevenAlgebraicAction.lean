@@ -65,10 +65,10 @@ theorem JointlyIrreducible.scalar (h : JointlyIrreducible ρ π)
     (show v ∈ E.toSubmodule by rw [ht]; exact Submodule.mem_top)⟩
 
 variable {A : Type} [CommRing A] [HopfAlgebra ℝ A]
-    {P : PairCoordinates (ℂ ⊗[ℝ] A) g}
+    {P : GKCoordinates (ℂ ⊗[ℝ] A) g} [P.Presentation]
     (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
     (hk : SeparatingPointFamily fun k ↦ (κ k).ofConv)
-    (X : GKModule.{0} P)
+    (X : Representations.{0} P)
 
 include hk in
 theorem joint_irreducible (hi : X.IsIrreducible) :

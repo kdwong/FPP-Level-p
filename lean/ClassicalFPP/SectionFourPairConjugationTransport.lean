@@ -22,7 +22,7 @@ theorem algebraicPointsSeparate_algEquiv
 variable {B C g h : Type u} [CommRing B] [HopfAlgebra ℂ B]
   [CommRing C] [HopfAlgebra ℂ C]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  (P : PairCoordinates B g) (Q : PairCoordinates C h)
+  (P : GKCoordinates B g) [P.Presentation] (Q : GKCoordinates C h) [Q.Presentation]
   (φ : B →ₐc[ℂ] C) (j : h →ₗ⁅ℂ⁆ g) (hj : Function.Injective j)
   (Γ : PairConjugation P) (γ : CoordinateConjugation C)
   (κ : h ≃ₛₗ[starRingEnd ℂ] h)
@@ -60,7 +60,7 @@ def pairCoordinateConjugation : PairConjugation Q where
 /-- The transported representation retains every value of the original
 invariant Hermitian form. -/
 theorem exists_pairCoordinateTransport_form
-    (hC : AlgebraicPointsSeparate C) (X : GKModule.{u} P)
+    (hC : AlgebraicPointsSeparate C) (X : Representations.{u} P)
     (H : X.InvariantHermitianForm Γ) :
     ∃ K : (pairCoordinateTransport P Q φ j hinc hadj hC X).InvariantHermitianForm
         (pairCoordinateConjugation P Q φ j hj Γ γ κ hκ hφ hinc hadj),
@@ -76,12 +76,11 @@ theorem exists_pairCoordinateTransport_form
     exact H.lieInvariant _ _ _
   · intro k v w
     change X.V at v w
-    change H.toForm
-      (atPoint (γ.point k).ofConv (corestrictRationalComodule φ.toCoalgHom X.coaction) v)
-      (atPoint k.ofConv (corestrictRationalComodule φ.toCoalgHom X.coaction) w) = _
-    rw [pairCoordinate_corestrict_atPoint φ, pairCoordinate_corestrict_atPoint φ]
+    rw [pairCoordinateTransport_coaction]
+    have ev := pairCoordinate_corestrict_atPoint φ X.coaction (γ.point k).ofConv v
+    have ew := pairCoordinate_corestrict_atPoint φ X.coaction k.ofConv w
     have he := H.compactInvariant (toConv (k.ofConv.comp φ.toAlgHom)) v w
     rw [coordinatePoint_pull_conjugation φ Γ.coordinate γ hφ] at he
-    exact he
+    exact (congrArg₂ (fun x y : X.V ↦ H.toForm x y) ev ew).trans he
 
 end ClassicalFPP.SectionFour

@@ -1,3 +1,5 @@
+import ClassicalFPP.InflatedKernelMembership
+import ClassicalFPP.InflatedKernel
 import ClassicalFPP.SectionFourOriginalCompactConnected
 import ClassicalFPP.SectionFourOriginalGradedCompact
 import ClassicalFPP.SectionFourOriginalNativeDefining
@@ -18,12 +20,35 @@ attribute [local instance] LieRing.ofAssociativeRing
 private theorem pairCoordinates_eq_of_fields {A g : Type*} [CommRing A] [Bialgebra ℂ A]
     [LieRing g] [LieAlgebra ℂ g] (P Q : GKCoordinates A g)
     (hi : P.inclusion = Q.inclusion) (hd : P.adjoint = Q.adjoint) :
-    PairCoordinates.mk P P.realization = PairCoordinates.mk Q Q.realization := by
+    P = Q := by
   cases P
   cases Q
   cases hi
   cases hd
   rfl
+
+section Restriction
+
+variable {A g h : Type*} [CommRing A] [Bialgebra ℂ A]
+    [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
+    {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates A h} [Q.Presentation]
+
+variable (p : g →ₗ⁅ℂ⁆ h) (hp : p.comp P.inclusion = Q.inclusion)
+    (ha : (p.toLinearMap.rTensor A).comp P.adjoint.coact = Q.adjoint.coact.comp p.toLinearMap)
+    (X : Representations Q)
+
+abbrev DefiningRestriction.LieActionAt (Y : g) : Prop :=
+  (Representations.inflate p hp ha X).action Y = X.action (p Y)
+
+private theorem lieRestrictionAt_eq (Y : g) : DefiningRestriction.LieActionAt p hp ha X Y := rfl
+
+abbrev DefiningRestriction.CompactAction : Prop :=
+  (Representations.inflate p hp ha X).coaction = X.coaction
+
+private theorem compactRestriction_eq : DefiningRestriction.CompactAction p hp ha X :=
+  Representations.inflate_coaction p hp ha X
+
+end Restriction
 
 variable (n : ℕ) (c : Fin n → ℝ)
 local notation "B" => ℂ ⊗[ℝ] compactLeviCoordinateAlgebra n c
@@ -41,8 +66,8 @@ local instance : TauCeti.Comodule ℂ B (originalCompactLeviDefiningGKModule n c
 centralizer pair used in the unitary factor formulas. -/
 theorem originalGradedLeviPair_eq_rotation :
     (PLevi) = originalRotationLeviPair n c hB := by
-  refine pairCoordinates_eq_of_fields (PLevi).toGKCoordinates
-    (originalRotationLeviPair n c hB).toGKCoordinates ?_ ?_
+  refine pairCoordinates_eq_of_fields (PLevi)
+    (originalRotationLeviPair n c hB) ?_ ?_
   · apply LieHom.ext
     intro D
     apply Subtype.ext
@@ -57,37 +82,73 @@ theorem originalGradedLeviPair_eq_rotation :
 
 /-- The actual original defining representation restricted to the full
 Levi pair in the parabolic. -/
-abbrev originalContentLeviDefiningModule : GKModule (PLevi) :=
-  GKModule.inflate (L).incl (originalGradedLeviPair_inclusion n c)
-    (originalGradedLeviPair_adjoint n c) (originalCompactLeviDefiningGKModule n c)
+abbrev originalContentLeviDefiningModule : Representations (PLevi) :=
+  Representations.inflate
+    (P := PLevi) (Q := originalCompactLeviAmbientPair n c)
+    (L).incl (originalGradedLeviPair_inclusion n c) (originalGradedLeviPair_adjoint n c)
+    (originalCompactLeviDefiningGKModule n c)
 
 local notation "V" => (originalContentLeviDefiningModule n c).V
 local notation "X" => originalContentLeviDefiningModule n c
 
 theorem originalContentLeviDefining_action (Y : L) :
-    (X).action Y = (originalCompactLeviDefiningGKModule n c).action Y.val := rfl
+    DefiningRestriction.LieActionAt
+    (P := PLevi) (Q := originalCompactLeviAmbientPair n c)
+    (L).incl (originalGradedLeviPair_inclusion n c) (originalGradedLeviPair_adjoint n c)
+    (originalCompactLeviDefiningGKModule n c) Y :=
+  lieRestrictionAt_eq
+    (P := PLevi) (Q := originalCompactLeviAmbientPair n c)
+    (L).incl (originalGradedLeviPair_inclusion n c) (originalGradedLeviPair_adjoint n c)
+    (originalCompactLeviDefiningGKModule n c) Y
 
 theorem originalContentLeviDefining_coaction :
-    (X).coaction = (originalCompactLeviDefiningGKModule n c).coaction := rfl
+    DefiningRestriction.CompactAction
+    (P := PLevi) (Q := originalCompactLeviAmbientPair n c)
+    (L).incl (originalGradedLeviPair_inclusion n c) (originalGradedLeviPair_adjoint n c)
+    (originalCompactLeviDefiningGKModule n c) :=
+  compactRestriction_eq
+    (P := PLevi) (Q := originalCompactLeviAmbientPair n c)
+    (L).incl (originalGradedLeviPair_inclusion n c) (originalGradedLeviPair_adjoint n c)
+    (originalCompactLeviDefiningGKModule n c)
 
 theorem originalContentLeviEigenHom_intertwines (z : ℂ) :
-    (X).Intertwines X (originalRotationEigenHom n c hB z).toLinearMap := by
-  constructor
-  · intro Y v
-    exact (originalRotationEigenHom_intertwines n c hB z).1 Y v
-  · exact (originalRotationEigenHom_intertwines n c hB z).2
+    Representations.restrictionIntertwines
+    (P := PLevi) (Q := originalCompactLeviAmbientPair n c)
+    (L).incl (originalGradedLeviPair_inclusion n c) (originalGradedLeviPair_adjoint n c)
+    (originalCompactLeviDefiningGKModule n c)
+    (originalRotationEigenHom n c hB z).toLinearMap :=
+  Representations.restriction_eigen
+    (P := PLevi) (Q := originalCompactLeviAmbientPair n c)
+    (L).incl (originalGradedLeviPair_inclusion n c) (originalGradedLeviPair_adjoint n c)
+    (originalCompactLeviDefiningGKModule n c) (originalCompactRotation n c)
+    (fun Z ↦ Z.property) z (originalRotationEigenHom n c hB z) rfl
 
 def originalContentLeviEigenspace (z : ℂ) : (X).StableSubmodule :=
-  GKModule.stableKernel (originalContentLeviEigenHom_intertwines n c z)
+  Representations.inflatedKernel
+    (P := PLevi) (Q := originalCompactLeviAmbientPair n c)
+    (L).incl (originalGradedLeviPair_inclusion n c) (originalGradedLeviPair_adjoint n c)
+    (originalCompactLeviDefiningGKModule n c)
+    (originalRotationEigenHom n c hB z).toLinearMap
+    (originalContentLeviEigenHom_intertwines n c z)
 
-set_option backward.isDefEq.respectTransparency false in
-theorem mem_originalContentLeviEigenspace (z : ℂ) (v : V) :
-    v ∈ (originalContentLeviEigenspace n c z).carrier ↔
-      originalCompactRotation n c v = z • v := by
-  exact mem_originalRotationEigenspace n c hB z v
+theorem mem_originalContentLeviEigenspace (z : ℂ) :
+    Representations.IsRestrictedEigenspace
+    (P := PLevi) (Q := originalCompactLeviAmbientPair n c)
+    (L).incl (originalGradedLeviPair_inclusion n c) (originalGradedLeviPair_adjoint n c)
+    (originalCompactLeviDefiningGKModule n c)
+    (originalRotationEigenHom n c hB z).toLinearMap
+    (originalContentLeviEigenHom_intertwines n c z)
+    (originalCompactRotation n c) z :=
+  Representations.isRestrictedEigenspace_of_sub
+    (P := PLevi) (Q := originalCompactLeviAmbientPair n c)
+    (L).incl (originalGradedLeviPair_inclusion n c) (originalGradedLeviPair_adjoint n c)
+    (originalCompactLeviDefiningGKModule n c)
+    (originalRotationEigenHom n c hB z).toLinearMap
+    (originalContentLeviEigenHom_intertwines n c z)
+    (originalCompactRotation n c) z rfl
 
-abbrev originalContentLeviEigenModule (z : ℂ) : GKModule (PLevi) :=
-  (originalContentLeviEigenspace n c z).asGKModule
+abbrev originalContentLeviEigenModule (z : ℂ) : Representations (PLevi) :=
+  (originalContentLeviEigenspace n c z).asGK
 
 instance originalContentLeviEigenModule_finite (z : ℂ) :
     FiniteDimensional ℂ (originalContentLeviEigenModule n c z).V := by
@@ -97,8 +158,8 @@ instance originalContentLeviEigenModule_finite (z : ℂ) :
 /-- The native positive defining module at a real content is the dual
 of the corresponding original positive-rotation eigenspace, inside
 the full actual Levi. -/
-abbrev originalContentLeviNativeModule (a : ℝ) : GKModule (PLevi) :=
-  GKModule.finiteDualModule hB (originalContentLeviEigenModule n c ((a : ℂ) * Complex.I))
+abbrev originalContentLeviNativeModule (a : ℝ) : Representations (PLevi) :=
+  Representations.finiteDualModule hB (originalContentLeviEigenModule n c ((a : ℂ) * Complex.I))
 
 instance originalContentLeviNativeModule_finite (a : ℝ) :
     FiniteDimensional ℂ (originalContentLeviNativeModule n c a).V :=
@@ -135,6 +196,7 @@ theorem originalContentLeviNativeModule_grading (a : ℝ) :
       (a : ℂ) • LinearMap.id := by
   apply LinearMap.ext
   intro f
+  change Module.Dual ℂ (originalContentLeviEigenModule n c ((a : ℂ) * Complex.I)).V at f
   apply LinearMap.ext
   intro v
   change -f ((originalContentLeviEigenModule n c ((a : ℂ) * Complex.I)).action

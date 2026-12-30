@@ -13,7 +13,7 @@ namespace ClassicalFPP.SectionFive
 universe u
 
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀] [LieRing g] [LieAlgebra ℂ g]
-  {r s : ℕ} {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P r s}
+  {r s : ℕ} {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {F : UnitarySignatureContext P r s}
   {C : UnitaryMatrixCoordinates F} {B D : Type u}
   [CommRing B] [HopfAlgebra ℂ B] [CommRing D] [HopfAlgebra ℂ D]
 
@@ -28,12 +28,12 @@ private theorem inducing_exponents_unique {d : UnitaryBlockDatum r s}
 
 private theorem inducing_coefficients_iso {d : UnitaryBlockDatum r s}
     (Q : C.BlockInductionCoordinates d B D) (hD : AlgebraicPointsSeparate D)
-    (W W' : GKModule.{u} Q.borelPair) (hW : Q.HasInducingCharacter W)
+    (W W' : Representations.{u} Q.borelPair) (hW : Q.HasInducingCharacter W)
     (hW' : Q.HasInducingCharacter W') : Nonempty (W ≅ W') := by
   letI : FiniteDimensional ℂ W.V := FiniteDimensional.of_finrank_pos (by rw [hW.1]; norm_num)
   letI : FiniteDimensional ℂ W'.V := FiniteDimensional.of_finrank_pos (by rw [hW'.1]; norm_num)
   let e := LinearEquiv.ofFinrankEq W.V W'.V (hW.1.trans hW'.1.symm)
-  refine ⟨GKModule.isoOfLinearEquiv e ⟨?_, ?_⟩⟩
+  refine ⟨Representations.isoOfLinearEquiv e ⟨?_, ?_⟩⟩
   · intro X v
     rw [hW.2.1, hW'.2.1, map_smul]
     rfl
@@ -55,7 +55,7 @@ theorem quaternionic_unitary_inducing_equiv (N : ℕ) (d : UnitaryBlockDatum r s
     (htrace : ∀ x, χ.differential x = ((N + 1 : ℕ) : ℂ) * (C.lie x).trace)
     (hpoint : ∀ f : (ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ,
       f (χ.value : ℂ ⊗[ℝ] A₀) = (C.compactCoordinateMatrix.map f).det ^ (N + 1))
-    (W W' : GKModule.{u} Q.borelPair) (hW : Q.HasInducingCharacter W)
+    (W W' : Representations.{u} Q.borelPair) (hW : Q.HasInducingCharacter W)
     (hW' : (translateUnitaryInductionCoordinates Q ((N + 1 : ℕ) : ℤ)).HasInducingCharacter W') :
     Nonempty (W' ≅ pairCharacterTwist
       (unitaryInductionCharactersOfTrace Q χ ((N + 1 : ℕ) : ℂ) htrace).borel W) :=

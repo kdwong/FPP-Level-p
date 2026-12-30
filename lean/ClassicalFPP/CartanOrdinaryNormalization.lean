@@ -22,7 +22,8 @@ variable {A₀ B g₀ l : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
 
 /-- A relative radical defined over the original real form has the ordinary
 half-density, by the compact trace theorem used in Section 4. -/
-def ordinaryNormalizedDataOfRealRadical (P : CartanPair A₀ g₀) (M : PairCoordinates B l)
+def ordinaryNormalizedDataOfRealRadical (P : CartanPair A₀ g₀) [P.pairCoordinates.Presentation]
+    (M : GKCoordinates B l) [M.Presentation]
     (N : SectionFour.RelativeNormalizedInductionData P.pairCoordinates M)
     (hreal : ∀ v ∈ LinearMap.range N.radicalEmbedding,
       complexificationConjugation g₀ v ∈ LinearMap.range N.radicalEmbedding) :

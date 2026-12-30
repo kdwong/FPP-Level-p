@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionThreeNilradicalNormalization
 import ClassicalFPP.SectionThreeModularDirections
 import ClassicalFPP.SectionThreeCompactPicture

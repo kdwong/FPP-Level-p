@@ -1,0 +1,17 @@
+import AlgebraicFPP.OrdinaryExchangeLine
+
+/- Axioms of the comparison and multiplicity theorems. -/
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.cartan_intertwines_iff
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.twisted_parameterEvaluation_intertwines
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.twisted_parameterEvaluation_existsUnique_lift
+#print axioms ClassicalFPP.Representations.iso_of_reciprocal_evaluations
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.twisted_parameterIso_of_conjugate_data
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.cartan_fixed_inducing_compact
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.cartanOppositeEquiv_apply
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.exists_cartanOpposite_iso
+#print axioms ClassicalFPP.exists_line_countable_exceptional
+#print axioms ClassicalFPP.exists_line_infinite_regular
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.cartan_ordinaryGrading
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.oppositeOrdinaryFrom_iso
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.hasRegularOppositeLine_of_hyperplanes
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.hasRegularOppositeLine_of_knappStein

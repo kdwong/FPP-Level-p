@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourCentralRadicalFiberCoordinates
 
 /-! The prescribed positive plane vectors span the actual relative
@@ -113,22 +114,29 @@ theorem centralOriginalRadicalFiberCoordinates_sum (v : (N).radical.V) :
       exact hq r.property
     simp only [centralOrdinaryPositivePlaneFiber, Pi.single_eq_of_ne hqr, smul_zero]
 
+private theorem sum_of_compatible_embeddings {V W Y ι : Type} [Fintype ι]
+    [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
+    [AddCommGroup Y] [Module ℂ Y]
+    (F : V →ₗ[ℂ] Y) (G : W →ₗ[ℂ] Y) (hf : Function.Injective F)
+    (x : V) (v : ι → V) (w : ι → W) (c : ι → ℂ) (z : W)
+    (hz : z = ∑ i, c i • w i) (hx : G z = F x) (hv : ∀ i, F (v i) = G (w i)) :
+    x = ∑ i, c i • v i := by
+  apply hf
+  rw [← hx,hz,map_sum,map_sum]
+  exact Finset.sum_congr rfl fun i _ ↦ by rw [map_smul,map_smul,hv]
+
 /-- Every vector of the actual nilradical is the specified linear
 combination of its genuine positive plane vectors. -/
 theorem centralOriginalPlaneRadicalVector_spans (v : (N).radical.V) :
     v = ∑ q : I, centralOriginalRadicalCoefficients s hs hpos mu hmu hlen hform v q •
       centralOriginalPlaneRadicalVector s hs hpos mu hmu hlen hform q.val q.property := by
-  apply (N).radical_injective
-  have h := congrArg (E).toLinearMap
+  exact sum_of_compatible_embeddings (N).radicalEmbedding (E).toLinearMap
+    (N).radical_injective v
+    (fun q : I ↦ centralOriginalPlaneRadicalVector s hs hpos mu hmu hlen hform q.val q.property)
+    (fun q : I ↦ centralOrdinaryPositivePlaneFiber s hs q.val q.property)
+    (centralOriginalRadicalCoefficients s hs hpos mu hmu hlen hform v) (F[v])
     (centralOriginalRadicalFiberCoordinates_sum s hs hpos mu hmu hlen hform v)
-  rw [map_sum] at h
-  simp only [map_smul] at h
-  change (E) (F[v]) = ∑ q : I,
-    centralOriginalRadicalCoefficients s hs hpos mu hmu hlen hform v q •
-      (E) (centralOrdinaryPositivePlaneFiber s hs q.val q.property) at h
-  rw [centralOriginalRadicalFiberCoordinates_embedding] at h
-  rw [map_sum]
-  simp only [map_smul, centralOriginalPlaneRadicalVector_embedding]
-  exact h
+    (centralOriginalRadicalFiberCoordinates_embedding s hs hpos mu hmu hlen hform v)
+    (fun q : I ↦ centralOriginalPlaneRadicalVector_embedding s hs hpos mu hmu hlen hform q.val q.property)
 
 end ClassicalFPP.SectionFour

@@ -10,26 +10,26 @@ universe u
 
 variable {A B g : Type*} [CommRing A] [HopfAlgebra ℂ A]
   [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} {Q : PairCoordinates B g}
+  {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B g} [Q.Presentation]
 
 /-- A cochain complex twisted term by term, with exactly the same differentials. -/
-def twistPairCochain (χ : PairCharacter P) (J : GKModule.Cochain.{u} P) :
-    GKModule.Cochain.{u} P where
+def twistPairCochain (χ : PairCharacter P) (J : Representations.Cochain.{u} P) :
+    Representations.Cochain.{u} P where
   term n := pairCharacterTwist χ (J.term n)
   d := J.d
   intertwines n := (pairCharacterTwist_intertwines_iff χ (J.term n) (J.term (n + 1)) (J.d n)).mpr
     (J.intertwines n)
   square_zero := J.square_zero
 
-private theorem twistPairCochain_boundaries (χ : PairCharacter P) (J : GKModule.Cochain.{u} P)
+private theorem twistPairCochain_boundaries (χ : PairCharacter P) (J : Representations.Cochain.{u} P)
     (n : ℕ) : (twistPairCochain χ J).boundaries n = J.boundaries n := by
   cases n <;> rfl
 
 /-- An actual injective resolution remains an injective resolution after
 twisting, with its original augmentation and all its original linear maps. -/
-def twistPairInjectiveResolution (χ : PairCharacter P) (X : GKModule.{u} P)
-    (I : GKModule.InjectiveResolution.{u} X) :
-    GKModule.InjectiveResolution.{u} (pairCharacterTwist χ X) where
+def twistPairInjectiveResolution (χ : PairCharacter P) (X : Representations.{u} P)
+    (I : Representations.InjectiveResolution.{u} X) :
+    Representations.InjectiveResolution.{u} (pairCharacterTwist χ X) where
   toCochain := twistPairCochain χ I.toCochain
   augmentation := I.augmentation
   augmentation_intertwines :=
@@ -41,8 +41,8 @@ def twistPairInjectiveResolution (χ : PairCharacter P) (X : GKModule.{u} P)
 
 /-- The original cycle inclusion and cohomology quotient map exhibit
 the cohomology of the twisted complex, including the full quotient. -/
-theorem pairCharacterTwist_cohomology (χ : PairCharacter P) (J : GKModule.Cochain.{u} P)
-    (n : ℕ) (X : GKModule.{u} P) (hX : J.IsCohomology n X) :
+theorem pairCharacterTwist_cohomology (χ : PairCharacter P) (J : Representations.Cochain.{u} P)
+    (n : ℕ) (X : Representations.{u} P) (hX : J.IsCohomology n X) :
     (twistPairCochain χ J).IsCohomology n (pairCharacterTwist χ X) := by
   obtain ⟨Z, i, p, hi, hp, hii, hcycle, hps, hboundary⟩ := hX
   refine ⟨pairCharacterTwist χ Z, i, p,
@@ -57,9 +57,9 @@ Zuckerman functor in every degree, retaining the chosen resolution,
 the termwise adjunction maps, and the original cohomology quotient. -/
 theorem pairCharacterTwist_derivedZuckerman (χ : PairCharacter P) (ψ : PairCharacter Q)
     (r : A →ₐ[ℂ] B) (hc : PairCharactersCompatible χ ψ LieHom.id r)
-    (n : ℕ) (M : GKModule.{u} Q) (X : GKModule.{u} P)
-    (hX : GKModule.IsDerivedZuckerman r.toLinearMap n M X) :
-    GKModule.IsDerivedZuckerman r.toLinearMap n
+    (n : ℕ) (M : Representations.{u} Q) (X : Representations.{u} P)
+    (hX : Representations.IsDerivedZuckerman r.toLinearMap n M X) :
+    Representations.IsDerivedZuckerman r.toLinearMap n
       (pairCharacterTwist ψ M) (pairCharacterTwist χ X) := by
   obtain ⟨I, J, e, he, hchain, hcohomology⟩ := hX
   refine ⟨twistPairInjectiveResolution ψ M I, twistPairCochain χ J, e,

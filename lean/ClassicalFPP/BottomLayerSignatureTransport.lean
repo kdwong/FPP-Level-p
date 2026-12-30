@@ -1,3 +1,5 @@
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCRealPointHermitianPairForm
 import ClassicalFPP.RightBottomLayerHighestWeightIsometry
 import ClassicalFPP.ExternalBottomLayerNormalization
 import ClassicalFPP.SectionFourReductiveProductWitness
@@ -5,7 +7,7 @@ import ClassicalFPP.SectionFourReductiveProductWitness
 noncomputable section
 
 open CategoryTheory Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
 
 set_option maxRecDepth 4500
@@ -13,15 +15,15 @@ set_option maxHeartbeats 2000000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace ClassicalFPP.CorrespondingLeviDatum
+namespace ClassicalFPP.ABPTV.CorrespondingLeviDatum
 
-variable {A₀ B g₀ V ι κ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
+variable {A₀ B g₀ ι κ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
+  [CommRing B] [HopfAlgebra ℂ B]
   [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B} {d : CompactWeightData P}
-  {C : BottomLayerCartan d Q} {X : HarishChandraAction P V} {μ lambdaA : C.Weight}
+  {P : CartanPair A₀ g₀} [ρX : P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {d : CompactWeightData P}
+  {C : BottomLayerCartan d Q} {X : Langlands.HarishChandra.HC.{0} ρX.pair} {μ lambdaA : C.Weight}
   (Z : CorrespondingLeviDatum C X μ lambdaA)
   (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
@@ -31,9 +33,9 @@ variable {A₀ B g₀ V ι κ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
   (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-  [EnoughProjectives (GKModule.{0} Q.ambientPair)]
-  [EnoughProjectives (GKModule.{0} (Q.compactOppositeParabolicPair C.ambientPoints C.leviPoints))]
-  [EnoughProjectives (GKModule.{0} (Q.compactLieAtLeviGroup C.ambientPoints))]
+  [EnoughProjectives (Representations.{0} Q.ambientPair)]
+  [EnoughProjectives (Representations.{0} (Q.compactOppositeParabolicPair C.ambientPoints C.leviPoints))]
+  [EnoughProjectives (Representations.{0} (Q.compactLieAtLeviGroup C.ambientPoints))]
 
 local notation "I" => Q.rightCohomologicalInduction Q.degree Z.inducing
 local notation "BL" => LinearMap.range (linearMap
@@ -62,8 +64,8 @@ ambient compact types. -/
 theorem hasBottomLayerSignatures_of_induced_realization_of_nondegenerate_lowest
     [IsIso (Q.normalizedOppositeToCoinduced Z.inducing)]
     (hsep : SeparatingPointFamily (fun k : A₀ →ₐ[ℝ] ℝ ↦ complexPoint A₀ k))
-    (hX : X.IsIrreducible)
-    (e : X.toGKModule ≅ (I))
+    (hX : (ABPTV.inCoordinates (P := P.pairCoordinates) ρX X).IsIrreducible)
+    (e : (ABPTV.inCoordinates (P := P.pairCoordinates) ρX X) ≅ (I))
     (himage : (BL).map (linearMap e.inv) ≤
       Z.realization.bottomLayerImage C.ambientPoints C.leviPoints)
     (φ : (⋀[ℂ]^Q.degree Q.compactOppositeNilradical) ≃ₗ[ℂ] ℂ)
@@ -83,7 +85,7 @@ theorem hasBottomLayerSignatures_of_induced_realization_of_nondegenerate_lowest
   obtain ⟨H, hH⟩ := Q.exists_rightBottomLayer_highestWeight_isometry
     D hD hDfin S hS hSfin C.ambientPoints C.leviPoints i₀ h₀ j₀ hj₀ Z.inducing C.realAdjoint
     b C φ hb href
-  let H₀ := HarishChandraAction.InvariantHermitianForm.ofPairForm X C.realAdjoint (H.pullback e.hom)
+  let H₀ := ABPTV.InvariantHermitianForm.ofPairForm X C.realAdjoint (H.pullback e.hom)
   have he (v : (I).V) : linearMap e.hom (linearMap e.inv v) = v := by
     have h := LinearMap.congr_fun (congrArg linearMap e.inv_hom_id) v
     simpa only [linearMap_comp, LinearMap.comp_apply, linearMap_id, LinearMap.id_apply] using h
@@ -106,7 +108,7 @@ theorem hasBottomLayerSignatures_of_induced_realization_of_nondegenerate_lowest
       _ = H₀.toForm (linearMap e.inv (j u : (I).V)) (linearMap e.inv (j v : (I).V)) :=
         (hH₀ _ _).symm
       _ = 0 := by rw [hzero, LinearMap.zero_apply, LinearMap.zero_apply]
-  obtain ⟨r, hr, hscale⟩ := HarishChandraAction.InvariantHermitianForm.scalar_of_finiteMultiplicity
+  obtain ⟨r, hr, hscale⟩ := ABPTV.InvariantHermitianForm.scalar_of_finiteMultiplicity
     X C.realAdjoint hsep D hD hDfin i₀ h₀ hX G H₀ hG hne
   refine ⟨r⁻¹, inv_ne_zero hr, ?_⟩
   intro τ Δ hτ hξ hdom
@@ -117,12 +119,12 @@ theorem hasBottomLayerSignatures_of_induced_realization_of_nondegenerate_lowest
       _ = _ := by abel
   have hσ (σ : CompactType A₀) (hσ : d.IsHighestWeight σ (μ + Δ)) :
       ∃ f : BottomLayerFormEmbedding b.toForm G.toForm r⁻¹
-          (τ.isotypic Z.inducing.coaction) (σ.isotypic X.compactAction),
-        ∀ v, (f.map v : V) ∈ Z.realization.bottomLayerImage C.ambientPoints C.leviPoints := by
+          (τ.isotypic Z.inducing.coaction) (σ.isotypic (ABPTV.inCoordinates (P := P.pairCoordinates) ρX X).coaction),
+        ∀ v, (f.map v : X.obj.V) ∈ Z.realization.bottomLayerImage C.ambientPoints C.leviPoints := by
     obtain ⟨j, hj, hbottom, hform⟩ := hH σ τ (μ + Δ) (Z.lowestWeight + Δ) hσ hξ hshift
     let k := (linearMap e.inv).comp ((σ.isotypic (I).coaction).subtype.comp j)
-    have hk (v : τ.isotypic Z.inducing.coaction) : k v ∈ σ.isotypic X.compactAction :=
-      SectionFour.rationalCompactType_isotypic_map_le (I).coaction X.compactAction
+    have hk (v : τ.isotypic Z.inducing.coaction) : k v ∈ σ.isotypic (ABPTV.inCoordinates (P := P.pairCoordinates) ρX X).coaction :=
+      SectionFour.rationalCompactType_isotypic_map_le (I).coaction (ABPTV.inCoordinates (P := P.pairCoordinates) ρX X).coaction
         (toComoduleHom (morphism_intertwines e.inv)) σ ⟨j v, (j v).property, rfl⟩
     let f := k.codRestrict _ hk
     have hf : Function.Injective f := by
@@ -141,8 +143,8 @@ theorem hasBottomLayerSignatures_of_induced_realization_of_nondegenerate_lowest
   obtain ⟨σ, hσ'⟩ := hweights τ Δ hτ hξ hdom
   obtain ⟨f, _⟩ := hσ σ hσ'
   obtain ⟨v, hv⟩ := Z.exists_ne_zero_of_levi_occurs τ hτ
-  have hfv : (f.map v : V) ≠ 0 := fun h ↦ hv (f.injective ((Subtype.ext h).trans f.map.map_zero.symm))
+  have hfv : (f.map v : X.obj.V) ≠ 0 := fun h ↦ hv (f.injective ((Subtype.ext h).trans f.map.map_zero.symm))
   exact ⟨⟨σ, hσ', SectionFour.rationalCompactType_occurs_of_isotypic_ne_zero
-    X.compactAction σ (f.map v).property hfv⟩, hσ⟩
+    (ABPTV.inCoordinates (P := P.pairCoordinates) ρX X).coaction σ (f.map v).property hfv⟩, hσ⟩
 
-end ClassicalFPP.CorrespondingLeviDatum
+end ClassicalFPP.ABPTV.CorrespondingLeviDatum

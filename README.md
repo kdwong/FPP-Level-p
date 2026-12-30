@@ -4,7 +4,7 @@ A Lean formalization of [*Vogan’s fundamental parallelepiped conjecture for cl
 
 [Paper blueprint](FPP.md) · [Progress](progress.html) · [Admitted results](docs/knowledge/paper/admissions.md) · [Statement catalogue](MAIN_THEOREM_PRESERVATION.md) · [Local reading instructions](docs/publishing.md)
 
-The [statement catalogue](MAIN_THEOREM_PRESERVATION.md) covers the 44 numbered entries in all ten sections. The six unnumbered family arguments appear at the ends of §§4–9. [Theorem 2.3](lean/verification/README.md) has been verified in Lean. [Theorem 1.1](docs/knowledge/paper/01.md) is stated in Lean. Its proof for all connected linear forms remains incomplete.
+The [statement catalogue](MAIN_THEOREM_PRESERVATION.md) covers the 44 numbered entries in all ten sections. The six unnumbered family arguments appear at the ends of §§4–9. [Theorem 2.3](lean/verification/README.md) has been verified in Lean. The [reduction of Theorem 1.1 to the classical cases and the product deduction of Corollary 10.2](lean/verification/ClassicalCases.md) have been verified in Lean under the hypotheses listed there. The full assertions remain open in the formalization.
 
 ## Milestones
 
@@ -50,4 +50,10 @@ cd lean
 lake build
 ```
 
-The default target `AlgebraicFPP` checks Theorem 2.3 and its prerequisites. The other sections have individual [formal sources](MAIN_THEOREM_PRESERVATION.md). The project uses Lean 4.33.0 and the [included ABPTV revision](lean/vendor/ABPTV/SOURCES.json).
+The default target `AlgebraicFPP` checks Theorem 2.3 and its prerequisites. The [statement catalogue](MAIN_THEOREM_PRESERVATION.md) records the scope of the numbered results. To check the [classical cases](lean/verification/ClassicalCases.md) and display the dependencies of the selected declarations, use the following target from the same directory.
+
+```sh
+lake build +AlgebraicFPP.Applications
+```
+
+The project uses Lean 4.33.0 and the [included ABPTV revision](lean/vendor/ABPTV/SOURCES.json).

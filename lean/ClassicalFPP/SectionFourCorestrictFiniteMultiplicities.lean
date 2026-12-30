@@ -1,5 +1,7 @@
 import ClassicalFPP.InjectiveCorestriction
 import SharedGK.Modules.Basic
+import TauCeti.Algebra.Coalgebra.Comodule.Hom
+import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
 import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 
 noncomputable section

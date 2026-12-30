@@ -1,12 +1,19 @@
+import ClassicalFPP.SectionFourProposition45Auxiliary
+import AlgebraicFPP.Symplectic.TwistedOccurrence
+import AlgebraicFPP.HCRealPointHermitianPairForm
+import AlgebraicFPP.Symplectic.Form
+import AlgebraicFPP.Symplectic.QuaternionicLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFiveConclusion
 import ClassicalFPP.SectionFourOriginalUnitaryPositivity
-import ClassicalFPP.RealPointHermitianPairForm
 import ClassicalFPP.HarishChandraForms
 import ClassicalFPP.LeviHighestWeightComparison
 
 /-! A single normalization for the actual selected Siegel representation. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups ClassicalFPP.SectionSix ClassicalFPP.SectionThree
 open ClassicalFPP.SectionFour TauCeti.Comodule
 open scoped TensorProduct Classical
@@ -20,6 +27,7 @@ set_option backward.isDefEq.respectTransparency true
 set_option backward.isDefEq.respectTransparency.types true
 
 namespace ClassicalFPP.SectionFive
+open ClassicalFPP.SectionFour
 
 private local instance (r t : ℕ) : IsKilling ℝ
     (quaternionicSymplecticRealLie (signaturePlaneSign (Fin r) (Fin t))) :=
@@ -37,10 +45,10 @@ private theorem untwist_isotypic
     {A₀ B g₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
     [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
     [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-    {P : CartanPair A₀ g₀}
-    {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B}
+    {P : CartanPair A₀ g₀} [ρP : P.pairCoordinates.Presentation]
+    {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
     (C : BottomLayerCartan D Q)
-    (χ : PairCharacter Q.leviPair) (Y : GKModule.{0} Q.leviPair)
+    (χ : PairCharacter Q.leviPair) (Y : Representations.{0} Q.leviPair)
     (τ δ : LeviCompactType B) (η : C.Weight)
     (hτ : C.IsLeviHighestWeight (characterTwistLeviType χ.value τ) η)
     (hδ : C.IsLeviHighestWeight δ η) :
@@ -51,14 +59,14 @@ private theorem untwist_isotypic
   obtain ⟨g, hg⟩ := C.exists_rationalEquiv_of_same_leviHighestWeight T.simple δ.simple η hτ hδ
   exact (leviCompactType_isotypic_le_of_type_surjection T δ (pairCharacterTwist χ Y)
     ⟨g.toLinearMap, hg⟩ g.surjective).trans
-      (characterTwistLeviType_isotypic χ.value τ Y.coaction).le
+      (pairTwistLeviType_isotypic χ τ Y).le
 
 section RealPoints
 open CategoryTheory AlgebraicGeometry Scheme Langlands.AlgebraicGeometry RationalComodule
 open scoped CategoryTheory.MonObj
 
 local notation "R[" r "]" => quaternionicCompactCoordinateAlgebra r
-local notation "G[" r "]" => points ℝ (Spec (CommRingCat.of R[r])) ℝ
+local notation "G[" r "]" => Langlands.AlgebraicGeometry.points ℝ (Spec (CommRingCat.of R[r])) ℝ
 private local instance (r : ℕ) : TopologicalSpace G[r] :=
   realPointsTopology (Spec (CommRingCat.of R[r]))
 private local instance (r : ℕ) : IsTopologicalGroup G[r] :=
@@ -68,12 +76,12 @@ private local instance (r : ℕ) : T2Space G[r] :=
 private local instance (r : ℕ) : CompactSpace G[r] := compactSpace_quaternionicCompactRealPoints r
 
 theorem quaternionic_positive_of_not_indefinite {p q : ℕ}
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (P[p,q]) V}
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (hn : ¬ IndefiniteOn H.toForm (X.firstNoncompactLevel (D[p,q]))) :
-    ∃ B : X.InvariantHermitianForm, B.Nondegenerate ∧ B.PositiveOnFirstNoncompactLevel (D[p,q]) := by
-  let _ := Module.restrictScalars ℝ ℂ V
-  let _ := IsScalarTower.restrictScalars ℝ ℂ V
+    {X : HC.{0} (quaternionicSymplecticPresentation p q).pair}
+    (H : ABPTV.InvariantHermitianForm (quaternionicSymplecticPresentation p q) X) (hH : H.Nondegenerate)
+    (hn : ¬ IndefiniteOn H.toForm (ABPTV.firstLevel (quaternionicSymplecticPresentation p q) (D[p,q]) X)) :
+    ∃ B : ABPTV.InvariantHermitianForm (quaternionicSymplecticPresentation p q) X, B.Nondegenerate ∧ B.PositiveOnFirstNoncompactLevel (D[p,q]) := by
+  let _ := Module.restrictScalars ℝ ℂ X.obj.V
+  let _ := IsScalarTower.restrictScalars ℝ ℂ X.obj.V
   let _ : MeasurableSpace (G[p] × G[q]) := borel _
   let _ : BorelSpace (G[p] × G[q]) := ⟨rfl⟩
   let e (r : ℕ) (k : G[r]) := ((Spec.mapMulEquiv (R := ℝ) («S» := R[r]) (T := ℝ)).symm k).ofConv
@@ -89,19 +97,19 @@ theorem quaternionic_positive_of_not_indefinite {p q : ℕ}
     (fun x y h ↦ sep x y fun u ↦ by
       change (ε u).ofConv x = (ε u).ofConv y
       rw [hk]; exact h _)
-  exact ⟨HarishChandraAction.InvariantHermitianForm.ofPairForm X (originalQuaternionicSymplecticCartanPair_real p q)
+  exact ⟨ABPTV.InvariantHermitianForm.ofPairForm X (originalQuaternionicSymplecticCartanPair_real p q)
     (pairFormRealScale b a), pairFormRealScale_nondegenerate b ha hH, hp⟩
 
 end RealPoints
 
 variable {p q : ℕ} (α : Weight p) (β : Weight q) (hα : Antitone α) (hβ : Antitone β)
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalQuaternionicSymplecticCartanPair p q) V)
-  (μ : CompactType (quaternionicCompactProductCoordinateAlgebra p q)) (hX : X.IsIrreducible)
-  (hlow : (originalQuaternionicCompactWeightData p q).IsLowest X.compactAction μ)
+
+  (X : HC.{0} (quaternionicSymplecticPresentation p q).pair)
+  (μ : CompactType (quaternionicCompactProductCoordinateAlgebra p q)) (hX : (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).IsIrreducible)
+  (hlow : (originalQuaternionicCompactWeightData p q).IsLowest (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).coaction μ)
   (hμ : (originalQuaternionicCompactWeightData p q).IsHighestWeight μ
     (originalQuaternionicRowWeight p q α β))
-  (h23 : Theorem23Statement (originalQuaternionicSymplecticCartanPair p q))
+  (h23 : ABPTV.Theorem23Statement (originalQuaternionicSymplecticCartanPair p q))
   (i₀ : Fin p ⊕ Fin q)
 
 attribute [local irreducible] quaternionicLieCentralizerHopfIdeal
@@ -128,26 +136,36 @@ theorem siegel_lowest :
 set_option maxHeartbeats 6500000 in
 /-- The real scale is chosen before the unitary compact type and applies
 on its entire isotypic space. -/
-theorem siegel_normalization (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (hn : ¬IndefiniteOn H.toForm (X.firstNoncompactLevel (D[p,q]))) :
+theorem siegel_normalization (H : ABPTV.InvariantHermitianForm (quaternionicSymplecticPresentation p q) X) (hH : H.Nondegenerate)
+    (hn : ¬IndefiniteOn H.toForm (ABPTV.firstLevel (quaternionicSymplecticPresentation p q) (D[p,q]) X)) :
     ∃ (b : (Z).LeviForm) (K : (Y).InvariantHermitianForm Γ),
       b.toForm.Nondegenerate ∧ K.toForm = b.toForm ∧
       ∀ (θ : CompactType (CompactUnitaryFactorAlgebra p q)),
         (compactUnitaryFactorCoordinates p q).HasHighestWeight θ (ν) →
         ∀ x ∈ θ.isotypic (Y).coaction, x ≠ 0 → 0 < (K.toForm x x).re := by
-  obtain ⟨B, hB, hp⟩ := quaternionic_positive_of_not_indefinite H hH hn
-  obtain ⟨f, hf⟩ := ((I).selectedLevi_hermiticity h23).mp ⟨H, hH⟩
-  obtain ⟨r, hr, pos⟩ := selectedLevi_lowest_isotypics_positive_scale (I) h23 B hB hp f hf
-  obtain ⟨K, he⟩ := exists_quaternionicSelectedTwistedSiegel_form α β hα hβ i₀ X μ hX hlow hμ h23
-    (pairFormRealScale f r)
-  refine ⟨_, K, pairFormRealScale_nondegenerate f hr hf, he, ?_⟩
+  proof_checkpoint "Siegel: positive"
+  refine (quaternionic_positive_of_not_indefinite H hH hn).elim fun B hB ↦ ?_
+  proof_checkpoint "Siegel: hermitian"
+  refine (((I).selectedLevi_hermiticity h23).mp ⟨H, hH⟩).elim fun f hf ↦ ?_
+  proof_checkpoint "Siegel: scale"
+  refine (selectedLevi_lowest_isotypics_positive_scale (I) h23 B hB.1 hB.2 f hf).elim
+    fun r hr ↦ ?_
+  proof_checkpoint "Siegel: unitary"
+  refine (exists_quaternionicSelectedTwistedSiegel_form α β hα hβ i₀ X μ hX hlow hμ h23
+    (pairFormRealScale f r)).elim fun K he ↦ ?_
+  refine ⟨pairFormRealScale f r, K, pairFormRealScale_nondegenerate f hr.1 hf, he, ?_⟩
+  proof_checkpoint "Siegel: dominance"
   have dom := (congrArg (L).compactDominant (Z).weight_shift).mp (I).dominant
   intro θ hw x hx hne
-  rw [he]
-  refine pos _ _ (Z).lowest dom x ?_ hne
+  proof_checkpoint "Siegel: form"
+  have eq := LinearMap.congr_fun (LinearMap.congr_fun he x) x
+  refine lt_of_lt_of_eq ?_ (congrArg Complex.re eq.symm)
+  refine hr.2 _ _ (Z).lowest dom x ?_ hne
+  proof_checkpoint "Siegel: untwist"
   refine untwist_isotypic (L) (χ) (Z).inducing (Z).lowestType (quaternionicSiegelLeviType p q θ)
     (λ₀) (siegel_lowest α β hα hβ X μ hX hlow hμ h23 i₀).2.1
     (quaternionicSiegelLeviType_highest p q α β hα hβ i₀ (L) θ _ hw) ?_
+  proof_checkpoint "Siegel: isotypic"
   exact (quaternionicSiegelLeviType_isotypic p q α β hα hβ i₀ θ (T)).ge hx
 
 end ClassicalFPP.SectionFive

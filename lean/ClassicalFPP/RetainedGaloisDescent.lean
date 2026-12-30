@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.Algebra.Group.End
 import Mathlib.LinearAlgebra.Dual.Lemmas
@@ -57,30 +58,26 @@ theorem linearIndependent_algEquiv :
   ext x
   exact DFunLike.congr_fun h x
 
-set_option maxHeartbeats 800000 in
-/-- **Step 1**: the evaluation vectors `(γ c)_γ`, `c ∈ E`, span the
-function space `Gal(E/k) → E` over `E`.
-
-Blueprint: forms.galois_descent_for_vector_spaces
--/
-theorem span_galEval_eq_top :
-    Submodule.span E
-      (Set.range fun c : E => fun γ : E ≃ₐ[k] E => γ c) = ⊤ := by
+/-- The vectors of values of a finite linearly independent family of functions
+span the space of columns. -/
+private theorem span_values_eq_top {ι : Type u} [Fintype ι]
+    (F : ι → E → E) (hF : LinearIndependent E F) :
+    Submodule.span E (Set.range fun c : E => fun γ : ι => F γ c) = ⊤ := by
   classical
-  set S : Submodule E ((E ≃ₐ[k] E) → E) :=
-    Submodule.span E (Set.range fun c : E => fun γ : E ≃ₐ[k] E => γ c)
+  set S : Submodule E (ι → E) :=
+    Submodule.span E (Set.range fun c : E => fun γ : ι => F γ c)
     with hS
   by_contra h
   have hlt : S < ⊤ := lt_top_iff_ne_top.mpr h
-  have hproj : Module.Projective E (((E ≃ₐ[k] E) → E) ⧸ S) := inferInstance
+  have hproj : Module.Projective E ((ι → E) ⧸ S) := inferInstance
   obtain ⟨f, hf0, hfmap⟩ :=
     Submodule.exists_dual_map_eq_bot_of_lt_top hlt hproj
   -- The coordinates of the functional `f`.
-  set a : (E ≃ₐ[k] E) → E := fun γ => f (Pi.single γ 1) with ha
+  set a : ι → E := fun γ => f (Pi.single γ 1) with ha
   -- Any functional on a finite product is the pairing with its
   -- coordinates.
-  have hf_eval : ∀ x : (E ≃ₐ[k] E) → E,
-      f x = ∑ γ : E ≃ₐ[k] E, x γ * a γ := by
+  have hf_eval : ∀ x : ι → E,
+      f x = ∑ γ : ι, x γ * a γ := by
     intro x
     conv_lhs => rw [← Finset.univ_sum_single x, map_sum]
     refine Finset.sum_congr rfl fun γ _ => ?_
@@ -88,30 +85,39 @@ theorem span_galEval_eq_top :
       rw [← Pi.single_smul, smul_eq_mul, mul_one]
     rw [this, map_smul, smul_eq_mul, ha]
   -- `f` kills the evaluation vectors.
-  have hkill : ∀ c : E, ∑ γ : E ≃ₐ[k] E, γ c * a γ = 0 := by
+  have hkill : ∀ c : E, ∑ γ : ι, F γ c * a γ = 0 := by
     intro c
-    have hmem : (fun γ : E ≃ₐ[k] E => γ c) ∈ S := by
+    have hmem : (fun γ : ι => F γ c) ∈ S := by
       rw [hS]
       exact Submodule.subset_span ⟨c, rfl⟩
-    have h0 : f (fun γ : E ≃ₐ[k] E => γ c) = 0 := by
+    have h0 : f (fun γ : ι => F γ c) = 0 := by
       have := Submodule.mem_map_of_mem (f := f) hmem
       rw [hfmap, Submodule.mem_bot] at this
       exact this
     rw [hf_eval] at h0
     exact h0
-  -- Hence a linear relation among the characters; Dedekind forces
-  -- all coordinates to vanish.
-  have hrel : ∑ γ : E ≃ₐ[k] E, a γ • (γ : E → E) = 0 := by
+  -- Linear independence forces all coordinates to vanish.
+  have hrel : ∑ γ : ι, a γ • F γ = 0 := by
     funext c
     have := hkill c
     simpa [Finset.sum_apply, mul_comm] using this
-  have hzero : ∀ γ : E ≃ₐ[k] E, a γ = 0 := fun γ =>
-    linearIndependent_iff'.mp linearIndependent_algEquiv Finset.univ a hrel γ
+  have hzero : ∀ γ : ι, a γ = 0 := fun γ =>
+    linearIndependent_iff'.mp hF Finset.univ a hrel γ
       (Finset.mem_univ γ)
   -- So `f = 0`, contradiction.
   refine hf0 (LinearMap.ext fun x => ?_)
   rw [hf_eval x]
   simp [hzero]
+
+/-- **Step 1**: the evaluation vectors `(γ c)_γ`, `c ∈ E`, span the
+function space `Gal(E/k) → E` over `E`.
+
+Blueprint: forms.galois_descent_for_vector_spaces
+-/
+theorem span_galEval_eq_top :
+    Submodule.span E
+      (Set.range fun c : E => fun γ : E ≃ₐ[k] E => γ c) = ⊤ :=
+  span_values_eq_top _ linearIndependent_algEquiv
 
 section Semilinear
 

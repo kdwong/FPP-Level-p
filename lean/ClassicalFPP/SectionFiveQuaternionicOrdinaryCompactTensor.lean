@@ -32,6 +32,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- The prescribed symmetric coordinates in every line identify the
 actual finite inducing coefficient with its original external tensor. -/
@@ -52,6 +54,20 @@ private theorem span_range_top_of_coordinates
   rw [Submodule.map_span, Submodule.map_top, LinearEquiv.range, ← Set.range_comp]
   exact h
 
+private theorem symmetric_at_unitary (i : Fin s) (k : ℕ)
+    (g : (Fin s → endQuaternionUnitaryGroup 1) × endQuaternionUnitaryGroup m)
+    (v : (quaternionicResidualOrdinarySymmetricLine s m i k).V) :
+    quaternionicResidualOrdinarySymmetricLineCoordinates s m i k
+      (atPoint (quaternionicResidualOrdinaryOriginalCompactEval s m g)
+        (quaternionicResidualOrdinarySymmetricLine s m i k).coaction v) =
+      quaternionicLineComplexSymmetricPower k (quaternionicCompactLineUnits (g.1 i))
+        (quaternionicResidualOrdinarySymmetricLineCoordinates s m i k v) :=
+  (congrArg (quaternionicResidualOrdinarySymmetricLineCoordinates s m i k)
+    (quaternionicResidualOrdinaryNormalizedSymmetricLine_atPoint s m i k 0
+      (quaternionicResidualOrdinaryOriginalCompactEval s m g) v)).symm.trans
+        (quaternionicResidualOrdinaryNormalizedSymmetricLineCoordinates_atOriginalCompact
+          s m i k 0 g v)
+
 /-- At the prescribed original compact factors, the actual coefficient
 has exactly the paper's quaternionic external tensor action. -/
 theorem quaternionicResidualOrdinarySymmetricCoefficientCoordinates_atOriginalCompact
@@ -66,11 +82,7 @@ theorem quaternionicResidualOrdinarySymmetricCoefficientCoordinates_atOriginalCo
     (fun i ↦ Sym[ℂ]^(lam i) (ℂ × ℂ))
     (fun i ↦ quaternionicResidualOrdinarySymmetricLineCoordinates s m i (lam i)) p
     (fun i ↦ quaternionicLineComplexSymmetricPower (lam i) (quaternionicCompactLineUnits (g.1 i)))
-    (fun i u ↦ by
-      have he := quaternionicResidualOrdinaryNormalizedSymmetricLineCoordinates_atOriginalCompact
-        s m i (lam i) (x i) g u
-      rw [quaternionicResidualOrdinaryNormalizedSymmetricLine_atPoint] at he
-      exact he)
+    (fun i ↦ symmetric_at_unitary s m i (lam i) g)
   exact (LinearMap.congr_fun h v).trans
     (congrArg (fun f ↦ f ((C) v)) (quaternionicResidualCompactCoefficient_apply lam x g)).symm
 

@@ -11,7 +11,7 @@ set_option autoImplicit false
 namespace ClassicalFPP.AlgebraicKnappSteinFamily
 
 variable {A g Λ ι I : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} {X : Λ → ι → GKModule.{0} P}
+  {P : GKCoordinates A g} [P.Presentation] {X : Λ → ι → Representations.{0} P}
   (d : ι → I → ℝ) (u : Λ → I → ℝ)
 
 /-- Ordered pairs of signed axes whose relative order changes. -/
@@ -41,10 +41,10 @@ def of_normalized_operators
     (h : ∀ a b p q, d a p = d a q ↔ d b p = d b q)
     (R : ∀ v a b, InPositiveCone d u v a b → (X v a ⟶ X v b))
     {J : Type} (z : ∀ v a, J → (X v a).V)
-    (norm : ∀ v a b h j, GKModule.linearMap (R v a b h) (z v a j) = z v b j)
+    (norm : ∀ v a b h j, Representations.linearMap (R v a b h) (z v a j) = z v b j)
     (det : ∀ v a b, InPositiveCone d u v a b →
-      ∀ L M : X v a ⟶ X v b, (∀ j, GKModule.linearMap L (z v a j) =
-        GKModule.linearMap M (z v a j)) → L = M) :
+      ∀ L M : X v a ⟶ X v b, (∀ j, Representations.linearMap L (z v a j) =
+        Representations.linearMap M (z v a j)) → L = M) :
     AlgebraicKnappSteinFamily X where
   regular := InPositiveCone d u
   operator := R
@@ -53,7 +53,7 @@ def of_normalized_operators
   cocycle v a b c hab hbc hac := by
     apply det v a c (inPositiveCone_trans d u h v a b c hab hbc)
     intro j
-    rw [norm, GKModule.linearMap_comp, LinearMap.comp_apply, norm, norm]
+    rw [norm, Representations.linearMap_comp, LinearMap.comp_apply, norm, norm]
 
 /-- No flag in the given family splits the set of crossings into two
 strictly smaller sets without introducing a new crossing. -/
@@ -74,8 +74,8 @@ def CompactComparison (a b : ι) : Prop :=
     ∀ (j₁ : TauCeti.Comodule.Hom ℂ A (X v a).V (X v' a).V)
       (j₂ : TauCeti.Comodule.Hom ℂ A (X v b).V (X v' b).V),
       (∀ x, ev v' a (j₁ x) = ev v a x) → (∀ x, ev v' b (j₂ x) = ev v b x) →
-      ∀ x, GKModule.linearMap (F.operator v' a b h') (j₁ x) =
-        j₂ (GKModule.linearMap (F.operator v a b h) x)
+      ∀ x, Representations.linearMap (F.operator v' a b h') (j₁ x) =
+        j₂ (Representations.linearMap (F.operator v a b h) x)
 
 /-- Compact invariance under changes of the uncrossed parameters follows by
 induction on the number of inversions. No genericity is required. -/
@@ -111,7 +111,7 @@ theorem compactInvariant_of_intermediate [Finite I]
     obtain ⟨i, hi⟩ := ident v v' c
     rw [F.cocycle v' a c b (sub hl.1 h') (sub hr.1 h') h',
       F.cocycle v a c b (sub hl.1 h) (sub hr.1 h) h,
-      GKModule.linearMap_comp, GKModule.linearMap_comp, LinearMap.comp_apply,
+      Representations.linearMap_comp, Representations.linearMap_comp, LinearMap.comp_apply,
       LinearMap.comp_apply, left v v' _ _ (eq hl.1) j i hj hi]
     exact right v v' _ _ (eq hr.1) i k hi hk _
 

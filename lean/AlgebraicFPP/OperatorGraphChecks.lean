@@ -1,0 +1,24 @@
+import AlgebraicFPP.GenericActionGraphs
+import AlgebraicFPP.OppositeIntertwinerCriterion
+import AlgebraicFPP.AngularPassage
+
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.Weights.quotient_weights
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.Weights.multiplier_commutes_mod
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.operators_multiplier
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.operators_span
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.operator_change
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.generic_operator_change
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.graph_iff_side
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.GenericChanges.refl
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.GenericChanges.trans
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.GenericChanges.adjacent
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.mem_operatorGraph
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.parameterFibre_iff_graph
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.represents_graph
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.operators_pullGraph
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.graph_equiv
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.graph_iso_of_change
+#print axioms ClassicalFPP.SectionThree.generic_iso_of_action_graphs
+#print axioms ClassicalFPP.SectionThree.genericOrder_of_action_graphs
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.hermitian_iff_of_evaluation_intertwiner
+#print axioms ClassicalFPP.OrdinaryInduction.Angular.wall_forward

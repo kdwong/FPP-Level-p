@@ -32,7 +32,7 @@ theorem loweredPair_antitone_of_strict {n : ℕ} (μ : Fin n → ℤ) (hμ : Ant
 
 universe u
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation]
 
 /-- A positive isolated parallelogram centred in a forbidden spectral
 interval contradicts the absence of ambient-dominant directional witnesses.

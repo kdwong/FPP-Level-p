@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.RationalComoduleExact
 
 /-! Equality of a coordinate kernel with an ideal from its universal factorization. -/

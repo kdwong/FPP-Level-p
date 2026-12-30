@@ -14,11 +14,31 @@ set_option autoImplicit false
 set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 4500000
+set_option maxHeartbeats 3500000
 set_option maxRecDepth 2400
 set_option cleanup.letToHave false
 
 namespace ClassicalFPP.SectionFour
+
+open private prescribedComplementaryNativeStage from
+  ClassicalFPP.SectionFourTrivialPrescribedStageModules
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedComplementaryNativeStage
+  prescribedComplementaryStandardModule prescribedComplementaryNativeEvaluation
+
+open private prescribedWallEvaluatedStandard from
+  ClassicalFPP.SectionFourTrivialPrescribedWallModules
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallEvaluatedStandard evaluatedNormalizedInduction
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallRelativeEvaluation prescribedWallRestrictionMap
+
 
 private local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
 private local instance (n : ℕ) :
@@ -52,7 +72,7 @@ variable
           (lemma47SplitAxis (@lemma47SplitBlockAxes R₀ j₀ b₀) e₀ g₀) a <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R₀ j₀ b₀) e₀ g₀) b)
-    (Z₀ : GKModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R₀ j₀ b₀) e₀ g₀)))
+    (Z₀ : Representations (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R₀ j₀ b₀) e₀ g₀)))
     (k₀ : Fin (complementaryWallTimes (lemma47SplitAxis (@lemma47SplitBlockAxes R₀ j₀ b₀) e₀ g₀)
       (S₀.map (plateauTrivialLineAxis e₀))).card)
     (t : Lemma47SplitBlock R₀ j₀ b₀ → ℂ) (v : ℂ)
@@ -74,7 +94,7 @@ theorem prescribedWall_adjacent_injective
       (label ∘ lemma47ProductBlockLabel (n := r₀) e₀) a =
         (label ∘ lemma47ProductBlockLabel (n := r₀) e₀) b)
     (τ : CompactType C₀) (A : (X false) ⟶ (X true)) (T : (V₀ false) ⟶ (V₀ true))
-    (hKS : ∀ u, R₀' true (GKModule.linearMap A u) = GKModule.linearMap T (R₀' false u))
+    (hKS : ∀ u, R₀' true (Representations.linearMap A u) = Representations.linearMap T (R₀' false u))
     (hLocal :
       let θ := matrixBlockPointRepresentation (label ∘ lemma47ProductBlockLabel (n := r₀) e₀) τ.action
       ∀ (j : WithConv ((B y₀) →ₐ[ℂ] ℂ) →* matrixBlockPoints
@@ -94,26 +114,29 @@ theorem prescribedWall_adjacent_injective
           (∀ u, ε (f u) = F ((ρ τ.action)
             (lemma47NativePointOfMatrix n₀ (lemma47CompactIsotropicFrame e₀)) u)) →
           (∃ u : Fin τ.dim → ℂ, u ∈ D.toSubmodule ∧ ε (f u) ≠ 0) →
-          ∃ u : Fin τ.dim → ℂ, u ∈ D.toSubmodule ∧ GKModule.linearMap T (f u) ≠ 0) :
-    Function.Injective (GKModule.compactMultiplicityMap
+          ∃ u : Fin τ.dim → ℂ, u ∈ D.toSubmodule ∧ Representations.linearMap T (f u) ≠ 0) :
+    Function.Injective (Representations.compactMultiplicityMap
       (P := (originalSymplecticCartanPair n₀).pairCoordinates)
       κ ((ρ τ.action).comp κ) («X» := X false) (Y := X true) A) := by
   let p := Option.some (complementaryFineIndex e₀ g₀ S₀ k₀ false)
   let a := prescribedComplementaryFlags e₀ g₀ S₀ s₀ p
   let D := prescribedFineCoefficient e₀ g₀ hg₀ hi₀ S₀ s₀ hr₀ Z₀ p
   let q := prescribedFineDeterminantGrades e₀ g₀ S₀ s₀ p
-  obtain ⟨j, E, hj, hE, h⟩ := lemma47_framed_wall_factor_injective e₀ a q label y₀ hlabel τ
-    (plateauTrivialLineParameters S₀ t v) D.inducing
+  refine (lemma47_framed_wall_factor_injective e₀ a q label y₀ hlabel τ
+    (plateauTrivialLineParameters S₀ t v) D.inducing).elim fun j hj ↦ ?_
+  refine hj.elim fun E hE ↦ ?_
   let ev := prescribedWallNativeEvaluation e₀ g₀ hg₀ hi₀ S₀ s₀ hr₀ Z₀ k₀ false t v
   let transport : D.inducing.V ≃ₗ[ℂ] Z₀.V := D.equiv.symm
-  obtain ⟨heval_transport, hev'⟩ :=
+  have hnative :=
     prescribedWallRestrictionMap_nativeEvaluation e₀ g₀ hg₀ hi₀ S₀ s₀ hr₀ Z₀ k₀ false t v
+  have heval_transport := hnative.1
+  have hev' := hnative.2
   let T₁ := restrictMorphismToAllPoints («X» := V₀ false) (Y := V₀ true) T
   let A₁ := restrictMorphismToAllPoints («X» := X false) (Y := X true) A
   have hKS₁ (u : (X false).V) : R₀' true (A₁ u) = T₁ (R₀' false u) := hKS u
   let θ := matrixBlockPointRepresentation (label ∘ lemma47ProductBlockLabel (n := r₀) e₀) τ.action
   let frame := (ρ τ.action) (lemma47NativePointOfMatrix n₀ (lemma47CompactIsotropicFrame e₀))
-  have hLocalAt := hLocal j E hj hE
+  have hLocalAt := hLocal j E hE.1 hE.2.1
   have hTransport (u : (V₀ false).V) : ε u = transport (ev u) :=
     LinearMap.congr_fun heval_transport u
   have hLocal' (f : Representation.IntertwiningMap (θ.comp j) (ρ (V₀ false).coaction))
@@ -129,13 +152,14 @@ theorem prescribedWall_adjacent_injective
       AssociatedFineCoefficient.originalEvaluation_equivariant e₀ g₀ D τ.action F hF p u
     have hE₀ (u : Fin τ.dim → ℂ) : ε (f u) = F₀ (frame u) :=
       (hTransport (f u)).trans (congrArg transport (hEv u))
-    obtain ⟨u, hu, hne⟩ := hu
+    refine hu.elim fun u hu ↦ ?_
+    have hne := hu.2
     have hne₀ : ε (f u) ≠ 0 := fun hz ↦
       hne (transport.map_eq_zero_iff.mp ((hTransport (f u)).symm.trans hz))
-    exact hLocalAt f U hU F₀ hF₀ hE₀ ⟨u, hu, hne₀⟩
+    exact hLocalAt f U hU F₀ hF₀ hE₀ ⟨u, hu.1, hne₀⟩
   have hinj : Function.Injective
       (IntertwiningMap.llcomp (ρ τ.action) (ρ (X false).coaction) (ρ (X true).coaction) A₁) :=
-    h (T := (X true).V) (U := (V₀ false).V) (V := (V₀ true).V)
+    hE.2.2 (T := (X true).V) (U := (V₀ false).V) (V := (V₀ true).V)
       (ρ (X true).coaction) (ρ (V₀ false).coaction) (ρ (V₀ true).coaction)
       (R₀' false) (R₀' true) T₁ A₁ ev hev' hKS₁ hLocal'
   exact compactMultiplicity_injective_of_pointMorphism κ

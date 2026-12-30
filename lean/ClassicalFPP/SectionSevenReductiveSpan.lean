@@ -24,8 +24,8 @@ variable {g : Type} [LieRing g] [LieAlgebra ℂ g] [Module.Finite ℂ g] [HasCen
 local notation "S" => derivedSeries ℂ g 1
 local notation "b" => h.comap (S).incl
 local notation "i" => PositiveCartan.derivedCartanIncl h
-local instance : (b).IsCartanSubalgebra := isCartanSubalgebra_comap_derivedSeries h
-local instance : IsKilling ℂ S := isKilling_derivedSeries
+private local instance : (b).IsCartanSubalgebra := isCartanSubalgebra_comap_derivedSeries h
+private local instance : IsKilling ℂ S := isKilling_derivedSeries
 
 variable {M : Type} [AddCommGroup M] [Module ℂ M] [Module.Finite ℂ M]
   [LieRingModule g M] [LieModule ℂ g M]

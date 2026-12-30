@@ -64,6 +64,8 @@ theorem centralOriginalHalfRootEmbedding_action
   rw [centralOriginalCompactAverageLie_apply] at h
   exact h
 
+open private compactAverageAdjoint_coaction from ClassicalFPP.SectionFourCentralHalfRootGKModule
+
 /-- The selected module carries the coaction obtained by restricting the
 original compact adjoint action to the entire common stabilizer. -/
 theorem centralOriginalHalfRootEmbedding_coaction :
@@ -80,11 +82,8 @@ theorem centralOriginalHalfRootEmbedding_coaction :
     exact centralOriginalCommonOrdinaryComplex_comp s hs μ
   rw [hc]
   have he := (S).inclusion_intertwines.2
-  change (corestrictRationalComodule
-    (centralOriginalCommonComplexRestriction s hs μ).toCoalgHom
-    (originalSymplecticCartanPair n).pairCoordinates.adjoint).coact.comp (E) =
-      ((E).rTensor B).comp
-        (centralOriginalHalfRootGKModule s hs hpos μ hμ hlen hform).coact at he
-  exact he.symm
+  have ht := congrArg (fun c : TauCeti.Comodule ℂ (B) (g) ↦ c.coact.comp (E))
+    (compactAverageAdjoint_coaction s hs hpos μ hμ hlen hform)
+  exact he.symm.trans ht
 
 end ClassicalFPP.SectionFour

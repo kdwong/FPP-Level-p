@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.ProjectedAction
 import ClassicalFPP.SectionFourLemma47FibreMatrixAction
 import ClassicalFPP.SectionFourLemma47ResidualCoordinate
 import ClassicalFPP.RationalMatrixPairMap
@@ -85,9 +86,15 @@ private theorem residual_action_matrices :
   rfl
 
 private theorem residual_coefficient_matrices :
-    (rationalDefiningCoefficientMatrix (compactSymplecticDefiningRepresentation m)).map (φ) =
+    (letI : TauCeti.Comodule ℂ C₀ (Fin m ⊕ Fin m → ℂ) := (Y).coaction
+     coefficientMatrix (C := C₀) (c)).map (φ) =
       (letI := (X).coaction; coefficientMatrix (C := B) (b)) := by
+  have hc : (Y).coaction = compactSymplecticDefiningRepresentation m := by
+    unfold originalSymplecticDefiningGKModule
+    exact Representations.coaction_ofCoefficients _ _ _ _
+  rw [hc]
   let _ := (X).coaction
+  change (rationalDefiningCoefficientMatrix (compactSymplecticDefiningRepresentation m)).map (φ) = _
   rw [compactSymplecticDefiningRepresentation_coefficients, lemma47SplitResidualCoordinate_matrix]
   have hb : (b) = ((lemma47SplitFibreDefiningBasis w 0).reindex
       (lemma47ZeroSplitFibreEquiv I e d hd).symm).reindex (Equiv.sumCongr f f) := by
@@ -107,22 +114,22 @@ private theorem residual_target_faithful :
 
 theorem lemma47SplitResidualOriginalLieProjection_inclusion :
     (p).comp (P).inclusion = (coordinateRestrictedPair (Q) (φ)).inclusion :=
-  GKModule.pairMap_inclusion_of_actionMatrix (X) (Y) (b) (c) (φ) (p)
+  Representations.pairMap_inclusion_of_actionMatrix (X) (Y) (b) (c) (φ) (p)
     (residual_coefficient_matrices I e d hd he f) (residual_action_matrices I e d hd f)
     (residual_target_faithful (m := m))
 
 theorem lemma47SplitResidualOriginalLieProjection_adjoint :
     ((p).toLinearMap.rTensor B).comp (P).adjoint.coact =
       (coordinateRestrictedPair (Q) (φ)).adjoint.coact.comp (p).toLinearMap :=
-  GKModule.pairMap_adjoint_of_actionMatrix (X) (Y) (b) (c) (φ) (p)
+  Representations.pairMap_adjoint_of_actionMatrix (X) (Y) (b) (c) (φ) (p)
     (residual_coefficient_matrices I e d hd he f) (residual_action_matrices I e d hd f)
     (residual_target_faithful (m := m))
 
 /-- A module for the original residual symplectic pair, pulled back to
 the actual split Levi. -/
-def lemma47SplitResidualModule (H : GKModule (Q)) : GKModule (P) :=
-  GKModule.inflate (p) (lemma47SplitResidualOriginalLieProjection_inclusion I e d hd he f)
+def lemma47SplitResidualModule (H : Representations (Q)) : Representations (P) :=
+  projectedModule (Q) (P) (φ) (p) (lemma47SplitResidualOriginalLieProjection_inclusion I e d hd he f)
     (lemma47SplitResidualOriginalLieProjection_adjoint I e d hd he f)
-    (GKModule.restrictCompact (coordinatePairRestriction (Q) (φ)) H)
+    H
 
 end ClassicalFPP.SectionFour

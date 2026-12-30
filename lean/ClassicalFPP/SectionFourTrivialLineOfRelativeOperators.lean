@@ -1,7 +1,10 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourPrescribedRelativeOperators
 import ClassicalFPP.SectionFourTrivialLineDeformation
 
 noncomputable section
+open Langlands.HarishChandra
 
 open LieAlgebra Langlands.RealCoveringGroups CategoryTheory Representation TauCeti.Comodule
 open ClassicalFPP.RationalComodule
@@ -58,13 +61,12 @@ identities, composition law and identification of the irreducible image
 follow from the indicated local operators and quotient criterion. -/
 theorem plateauTrivialLine_of_relative_operators
     (k : Fin R → ℕ) (hk₂ : ∀ i, 2 ≤ k i)
-    {W : Type} [AddCommGroup W] [Module ℂ W]
-    (H : HarishChandraAction (originalSymplecticCartanPair m) W) (hH : H.IsIrreducible)
-    (hHpos : H.IsUnitarizable)
-    (uH : W) (huH : uH ≠ 0)
+    (H : HC.{0} (splitSymplecticPresentation m).pair) (hH : (ABPTV.inCoordinates (splitSymplecticPresentation m) H).IsIrreducible)
+    (hHpos : ABPTV.IsUnitarizable (splitSymplecticPresentation m) H)
+    (uH : H.obj.V) (huH : uH ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m H.compactAction X uH = (((m + 1 : ℕ) : ℂ) * X.trace) • uH)
-    (hlower : ∀ X : symmetricMatrices (Fin m), H.lieAction
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) H).coaction X uH = (((m + 1 : ℕ) : ℂ) * X.trace) • uH)
+    (hlower : ∀ X : symmetricMatrices (Fin m), H.obj.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower X)) uH = 0)
     (δ : CompactType C) (η : Fin rank → ℤ)
     (hδ : (originalNativeCompactWeightData rank).IsHighestWeight δ (τweight η))
@@ -88,11 +90,11 @@ theorem plateauTrivialLine_of_relative_operators
         α.Crosses (prescribedWallLabel e u) (prescribedWallLabel e z)) ∧
       ∀ v ≥ (0 : ℝ), α.activeThreshold m k <
         (α.activeParameter (plateauTrivialLineParameters S t (v : ℂ))).re)
-    (Q : Ray → GKModule (P).pairCoordinates)
+    (Q : Ray → Representations (P).pairCoordinates)
     (hQ : ∀ v, (Q v).IsIrreducible)
     (hlowest : ∀ v, δ.Occurs (Q v).coaction) :
     let hk : ∀ i, 0 < k i := fun i ↦ lt_of_lt_of_le (by decide) (hk₂ i)
-    let Z := lemma47SplitInducingCoefficient e d hd he (m + 1) k hk H.toGKModule
+    let Z := lemma47SplitInducingCoefficient e d hd he (m + 1) k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)
     ∀ (M : prescribedIntermediateLocalStandard e d hd he S s href Z false t 0 ⟶
       prescribedIntermediateLocalStandard e d hd he S s href Z true t 0)
       (T : ∀ v : Ray, ∀ i : Fin N,
@@ -101,10 +103,10 @@ theorem plateauTrivialLine_of_relative_operators
     (∀ (v : Ray) (i : Fin N),
       PrescribedAdjacentLowestNormalization e d hd he S s href Z i t (v.val : ℂ) k (T v i)) →
     ∀ q : ∀ v : Ray, prescribedComplementaryStandardModule e d hd he S s href Z t (v.val : ℂ) none ⟶ Q v,
-    (∀ v, Function.Surjective (GKModule.linearMap (q v))) →
+    (∀ v, Function.Surjective (Representations.linearMap (q v))) →
     (∀ v, prescribedInducedProduct e d hd he S t s href Z M T v ≠ 0) →
-    (∀ v, (GKModule.linearMap (q v)).ker ≤
-      (GKModule.linearMap (prescribedInducedProduct e d hd he S t s href Z M T v)).ker) →
+    (∀ v, (Representations.linearMap (q v)).ker ≤
+      (Representations.linearMap (prescribedInducedProduct e d hd he S t s href Z M T v)).ker) →
     HasFiniteMultiplicities (Q zeroRay).coaction →
     (∀ i, conj (t i) = t i) → PrescribedTrivialLineSignConclusion δ Q η μ m p hlen := by
   intro hk Z M T hn q hq hne hker hfin ht

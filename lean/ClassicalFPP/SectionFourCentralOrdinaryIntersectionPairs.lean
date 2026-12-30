@@ -106,7 +106,7 @@ def centralOriginalCommonCartanParabolicCoaction :
 /-- The actual inner parabolic together with the full common compact
 stabilizer and its rational action. -/
 def centralOriginalCommonInnerParabolicPair :
-    PairCoordinates A (centralOriginalInnerParabolic s hs hpos μ hμ hlen hform) where
+    GKCoordinates A (centralOriginalInnerParabolic s hs hpos μ hμ hlen hform) where
   inclusion :=
     (centralOriginalInnerCartanLift s hs hpos μ hμ hlen hform).comp
       (centralOriginalCommonCartanPair s hs μ hlen hform).inclusion
@@ -115,7 +115,7 @@ def centralOriginalCommonInnerParabolicPair :
 /-- The actual compact-Cartan parabolic together with the full common
 compact stabilizer and its rational action. -/
 def centralOriginalCommonCartanParabolicPair :
-    PairCoordinates A (centralOriginalCartanParabolic s hs hpos μ hμ hlen hform) where
+    GKCoordinates A (centralOriginalCartanParabolic s hs hpos μ hμ hlen hform) where
   inclusion :=
     (centralOriginalCartanLift s hs hpos μ hμ hlen hform).comp
       (centralOriginalCommonCartanPair s hs μ hlen hform).inclusion

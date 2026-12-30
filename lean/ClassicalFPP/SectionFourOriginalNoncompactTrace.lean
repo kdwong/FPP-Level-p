@@ -1,8 +1,11 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourOriginalNoncompactRadical
 import ClassicalFPP.SectionFourFoldedNilradicalWeights
 import ClassicalFPP.SectionSixShift
 
 noncomputable section
+open Langlands.HarishChandra
 open Matrix LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct BigOperators
 
@@ -43,9 +46,9 @@ private theorem symplectic_coefficient_complex {I : Type*} [Fintype I] [Decidabl
   ring
 
 variable (n : ℕ)
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   Langlands.RealCoveringGroups.isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   Langlands.RealCoveringGroups.isKilling_complexification
 local notation "g" => ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ
 local notation "C" => originalNativeSymplecticMatrixCoordinates n
@@ -169,10 +172,10 @@ theorem originalContent_noncompactShift
 
 /-- Coordinates of the actual Levi lowest weight supplied by Theorem 2.3. -/
 theorem originalSelectedLevi_lowest_coordinates
-    {W : Type} [AddCommGroup W] [Module ℂ W]
-    (X : HarishChandraAction (originalSymplecticCartanPair n) W)
+
+    (X : HC.{0} (splitSymplecticPresentation n).pair)
     (C₀ : BottomLayerCartan (D₀) (Q)) (lambdaA : C₀.Weight)
-    (Z : CorrespondingLeviDatum C₀ X
+    (Z : ABPTV.CorrespondingLeviDatum C₀ X
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))) lambdaA) :
     originalNativeCompactWeightCoordinates n Z.lowestWeight =
       fun i ↦ (μ i : ℂ) - (symplecticRadicalWeightCoefficient (signedContent μ) i : ℂ) := by
@@ -204,10 +207,10 @@ theorem originalSelectedLevi_lowest_coordinates
 /-- The folded inducing weight is the native lowest weight of the
 actual selected Levi representation translated by n+1. -/
 theorem originalSelectedLevi_folded_weight_translation
-    {W : Type} [AddCommGroup W] [Module ℂ W]
-    (X : HarishChandraAction (originalSymplecticCartanPair n) W)
+
+    (X : HC.{0} (splitSymplecticPresentation n).pair)
     (C₀ : BottomLayerCartan (D₀) (Q)) (lambdaA : C₀.Weight)
-    (Z : CorrespondingLeviDatum C₀ X
+    (Z : ABPTV.CorrespondingLeviDatum C₀ X
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))) lambdaA)
     (i : Fin n) (hi : signedContent μ i ≠ 0) :
     (foldedUnitaryLeviWeightCoordinate (originalFoldedRow μ) (signedContent μ) μ i : ℂ) =

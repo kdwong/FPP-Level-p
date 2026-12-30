@@ -1,7 +1,10 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourOriginalLocalReversalLowest
 import ClassicalFPP.SectionFourOriginalLemma42Transfer
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -15,19 +18,18 @@ namespace ClassicalFPP.SectionFour
 attribute [local instance] LieRing.ofAssociativeRing
 
 variable {n : ℕ}
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) :=
   isKilling_complexification
 
 variable (μ : Fin (n + 1) → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
-variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
+variable (X : HC.{0} (splitSymplecticPresentation (n + 1)).pair)
   (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
-  (hX : X.IsIrreducible)
-  (hlowδ : (originalNativeCompactWeightData (n + 1)).IsLowest X.compactAction δ)
+  (hX : (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).IsIrreducible)
+  (hlowδ : (originalNativeCompactWeightData (n + 1)).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).coaction δ)
   (hδ : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
     (originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ))))
-  (h23 : Theorem23Statement (originalSymplecticCartanPair (n + 1)))
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair (n + 1)))
 
 local notation "D" => originalNativeCompactWeightData (n + 1)
 local notation "C" => originalContentBottomLayerCartan (n + 1) μ hμ hc
@@ -55,7 +57,7 @@ theorem original_lemma42_local_reversal_of_occurrence
     (C).IsLeviHighestWeight τ (((Z).lowestWeight + (wν - wμ)) + κ) →
     (C).IsLeviLowest (T) τ (((Z).lowestWeight + (wν - wμ)) + κ) ∧
     (∃ δ' : CompactType (compactSymplecticCoordinateAlgebra (n + 1)),
-      (D).IsHighestWeight δ' wν ∧ (D).IsLowest X.compactAction δ') ∧
+      (D).IsHighestWeight δ' wν ∧ (D).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).coaction δ') ∧
     absoluteSites ν = absoluteSites μ ∧ signedContent ν = c ∧ Antitone ν := by
   intro ν wν wμ hhighest
   have hlow := originalSelectedLevi_local_reversal_lowest_of_occurrence (n + 1) μ hμ hc

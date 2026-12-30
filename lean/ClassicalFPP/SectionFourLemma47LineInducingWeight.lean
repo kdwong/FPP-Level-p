@@ -25,7 +25,7 @@ local notation "J₀" => Lemma47SplitBlock R j b
 local notation "I₀" => @lemma47SplitBlockAxes R j b
 local notation "W" => Fin j ⊕ Fin b
 
-local instance (l : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin l) ℝ) := isKilling_sp
+private local instance (l : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin l) ℝ) := isKilling_sp
 
 variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin n)
   (d : Lemma47SplitBlock R j b → ℝ) (hd : ∀ i, 0 < d i) (he : Function.Injective d)
@@ -95,14 +95,14 @@ private theorem oneLineSign_product (A : ℕ) (i : W) :
 include e d hd he in
 /-- The line probe acts by the prescribed sign on the whole coefficient. -/
 theorem lemma47SplitInducingCoefficient_line_sign (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : GKModule M) (i : W) (v : (indcoef A k hk H).V) :
+    (H : Representations M) (i : W) (v : (indcoef A k hk H).V) :
     atPoint (lprobe i) (indcoef A k hk H).coaction v =
       (-1 : ℂ) ^ Sum.elim (fun _ ↦ A) (fun _ ↦ A - 1) i • v := by
   let L := lemma47SplitResidualModule I₀ e d hd he (Equiv.refl (Fin m)) H
   let ys := List.ofFn (fun l : Fin j ↦ line A (.inl l))
   let zs := List.ofFn (fun l : Fin b ↦ line A (.inr l))
-  let Q := zs.foldr GKModule.rationalTensorProduct L
-  let T := ys.foldr GKModule.rationalTensorProduct Q
+  let Q := zs.foldr Representations.rationalTensorProduct L
+  let T := ys.foldr Representations.rationalTensorProduct Q
   have hL : atPoint (lprobe i) L.coaction = (1 : ℂ) • LinearMap.id := by
     apply LinearMap.ext
     intro y
@@ -148,7 +148,7 @@ include e d hd he in
 /-- The line exponent of any nonzero diagonal eigenvector has the parity
 of the specified inducing sign. -/
 theorem lemma47SplitInducingCoefficient_line_parity (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    (H : GKModule M) (i : W) (a : ℤ) (v : (indcoef A k hk H).V) (hv : v ≠ 0)
+    (H : Representations M) (i : W) (a : ℤ) (v : (indcoef A k hk H).V) (hv : v ≠ 0)
     (h : atPoint (lprobe i) (indcoef A k hk H).coaction v = (((-1 : ℂˣ) ^ a).val : ℂ) • v) :
     ∃ r : ℤ, a = (Sum.elim (fun _ ↦ A) (fun _ ↦ A - 1) i : ℕ) + 2 * r := by
   apply lemma47_lineWeight_of_character

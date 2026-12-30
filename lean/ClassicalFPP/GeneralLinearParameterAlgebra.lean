@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 import Mathlib.RingTheory.Localization.Away.Basic
 import Mathlib.Data.Complex.Basic

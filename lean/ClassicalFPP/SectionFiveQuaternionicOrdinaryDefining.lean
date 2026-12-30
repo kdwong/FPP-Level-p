@@ -39,10 +39,10 @@ private local instance : Module.Flat ℂ B := by
   exact Module.Flat.of_free
 
 /-- The original defining pair representation restricted to the actual ordinary Levi. -/
-def quaternionicResidualOrdinaryLeviDefiningModule : GKModule M :=
-  GKModule.inflate (L).incl (quaternionicResidualOrdinaryLeviPair_inclusion s m d)
+def quaternionicResidualOrdinaryLeviDefiningModule : Representations M :=
+  Representations.inflate (L).incl (quaternionicResidualOrdinaryLeviPair_inclusion s m d)
     (quaternionicResidualOrdinaryLeviPair_adjoint s m d)
-    (GKModule.restrictCompact (quaternionicLieCentralizerRestrictionPair (s + m) s H)
+    (Representations.restrictCompact (quaternionicLieCentralizerRestrictionPair (s + m) s H)
       (originalQuaternionicDefiningGKModule (s + m) s))
 
 instance quaternionicResidualOrdinaryLeviDefiningModule_finite :
@@ -74,16 +74,16 @@ theorem quaternionicResidualOrdinaryLeviSplitElement_fixed :
 
 /-- The defining representation on an eigenspace of the original split element,
 with both the original Lie action and the full rational compact action. -/
-def quaternionicResidualOrdinaryFibreDefiningModule (a : ℝ) : GKModule M :=
-  (GKModule.centralActionEigenspace (quaternionicResidualOrdinaryLeviDefiningModule s m d)
+def quaternionicResidualOrdinaryFibreDefiningModule (a : ℝ) : Representations M :=
+  (Representations.centralActionEigenspace (quaternionicResidualOrdinaryLeviDefiningModule s m d)
     (quaternionicResidualOrdinaryLeviSplitElement s m d)
     (quaternionicResidualOrdinaryLeviSplitElement_central s m d)
-    (quaternionicResidualOrdinaryLeviSplitElement_fixed s m d) (a : ℂ)).asGKModule
+    (quaternionicResidualOrdinaryLeviSplitElement_fixed s m d) (a : ℂ)).asGK
 
 instance quaternionicResidualOrdinaryFibreDefiningModule_finite (a : ℝ) :
     FiniteDimensional ℂ (quaternionicResidualOrdinaryFibreDefiningModule s m d a).V :=
   FiniteDimensional.of_injective
-    (GKModule.centralActionEigenspace (quaternionicResidualOrdinaryLeviDefiningModule s m d)
+    (Representations.centralActionEigenspace (quaternionicResidualOrdinaryLeviDefiningModule s m d)
       (quaternionicResidualOrdinaryLeviSplitElement s m d)
       (quaternionicResidualOrdinaryLeviSplitElement_central s m d)
       (quaternionicResidualOrdinaryLeviSplitElement_fixed s m d) (a : ℂ)).inclusion

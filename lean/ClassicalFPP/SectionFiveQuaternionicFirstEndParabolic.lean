@@ -11,13 +11,21 @@ set_option Elab.async false
 set_option cleanup.letToHave false
 set_option maxRecDepth 2048
 set_option maxHeartbeats 300000
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFive
 attribute [local instance 100] LieRing.ofAssociativeRing
 attribute [local irreducible] quaternionicLieCentralizerHopfIdeal
   quaternionicResidualOrdinarySymmetricCoefficient TauCeti.GeneralLinear.coordinateHopfAlgebra
+
+private theorem restriction_eigenvalue
+    {L K V : Type*} [LieRing L] [LieAlgebra ℂ L] [LieRing K] [LieAlgebra ℂ K]
+    [AddCommGroup V] [Module ℂ V] (ρ : L →ₗ⁅ℂ⁆ Module.End ℂ V) (f : K →ₗ⁅ℂ⁆ L)
+    {X : K} {Y : L} (he : f X = Y) {a : ℂ} (hv : ∀ v, ρ Y v = a • v) (v : V) :
+    (ρ.comp f) X v = a • v :=
+  (congrArg (fun T ↦ ρ T v) he).trans (hv v)
+
 variable (n m : ℕ)
 local notation "s" => n + 1
 private abbrev firstEndAmbientLie (r t : ℕ) := ℂ ⊗[ℝ] quaternionicSymplecticRealLie
@@ -59,6 +67,8 @@ private local instance : CommRing Coord := inferInstance
 private local instance : Algebra ℂ Coord := inferInstance
 private local instance : Module ℂ Coord := Algebra.toModule
 private local instance : HopfAlgebra ℂ Coord := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d₀).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d₀
 
 private theorem firstEnd_regular_parameter : d₁ = ![d₀ 0] := by
   ext i
@@ -94,26 +104,22 @@ def quaternionicFirstEndNormalizedInducingAction (lam : Weight s) (x : Fin s →
     q₁ →ₗ⁅ℂ⁆ Module.End ℂ (Coeff lam).V :=
   (W lam x).action.comp (quaternionicFirstEndNormalizedParabolicHom n m)
 
-theorem quaternionicFirstEndNormalizedInducingAction_split
-    (lam : Weight s) (x : Fin s → ℝ) (z : (Coeff lam).V) :
-    quaternionicFirstEndNormalizedInducingAction n m lam x
-        (quaternionicResidualOrdinarySplitParabolicElement 1 m ![1]) z =
-      (2 * (x 0 : ℂ) + 2 * (m : ℂ) + 3) • z := by
-  exact (congrArg (fun X : (N).parabolicData.parabolic ↦ (W lam x).action X z)
-    (quaternionicFirstEndNormalizedParabolicHom_split n m)).trans
-      (quaternionicResidualOrdinaryNormalizedFibre_first_end s m (Nat.succ_pos n) lam x z)
+abbrev quaternionicFirstEndNormalizedInducingAction_split
+    (lam : Weight s) (x : Fin s → ℝ) :=
+  restriction_eigenvalue (W lam x).action (quaternionicFirstEndNormalizedParabolicHom n m)
+    (quaternionicFirstEndNormalizedParabolicHom_split n m)
+    (quaternionicResidualOrdinaryNormalizedFibre_first_end s m (Nat.succ_pos n) lam x)
 
 -- Keep the normalized parabolic transparent through the split calculation.
 attribute [local irreducible] quaternionicResidualOrdinaryNormalizedData
 
-theorem quaternionicFirstEndNormalizedInducingAction_radical
+abbrev quaternionicFirstEndNormalizedInducingAction_radical
     (lam : Weight s) (x : Fin s → ℝ) (X : q₁)
-    (hX : X.val ∈ quaternionicResidualOrdinaryRadical 1 m d₁) (z : (Coeff lam).V) :
-    quaternionicFirstEndNormalizedInducingAction n m lam x X z = 0 := by
-  have hrad := quaternionicFirstEndLieHom_radical n m d₀ X.val
-    (by simpa only [firstEnd_regular_parameter n] using hX)
-  exact quaternionicResidualOrdinaryNormalizedFibre_radical_zero s m d₀ (Coeff lam) (χ lam x)
-    (quaternionicFirstEndNormalizedParabolicHom n m X) hrad z
+    (hX : X.val ∈ quaternionicResidualOrdinaryRadical 1 m d₁) :=
+  quaternionicResidualOrdinaryNormalizedFibre_radical_zero s m d₀ (Coeff lam) (χ lam x)
+    (quaternionicFirstEndNormalizedParabolicHom n m X)
+    (quaternionicFirstEndLieHom_radical n m d₀ X.val
+      (by simpa only [firstEnd_regular_parameter n] using hX))
 
 end NormalizedEnd
 

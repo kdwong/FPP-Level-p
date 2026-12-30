@@ -30,8 +30,9 @@ theorem normalizedCoordinateRestriction_iso {A B C g h l : Type}
     [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [CommRing C] [HopfAlgebra ℂ C] [LieRing g] [LieAlgebra ℂ g]
     [LieRing h] [LieAlgebra ℂ h] [LieRing l] [LieAlgebra ℂ l]
-    (P : PairCoordinates A g) (Q : PairCoordinates B h) {L : PairCoordinates C l}
+    (P : GKCoordinates A g) [P.Presentation] (Q : GKCoordinates B h) [Q.Presentation] {L : GKCoordinates C l} [L.Presentation]
     (φ : A →ₐc[ℂ] B) (ψ : B →ₐc[ℂ] A) (e : g ≃ₗ⁅ℂ⁆ h)
+    [(coordinateRestrictedPair P φ).Presentation] [(coordinateRestrictedPair Q ψ).Presentation]
     (hi : e.symm.toLieHom.comp Q.inclusion = (coordinateRestrictedPair P φ).inclusion)
     (ha : (e.symm.toLinearMap.rTensor B).comp Q.adjoint.coact =
       (coordinateRestrictedPair P φ).adjoint.coact.comp e.symm.toLinearMap)
@@ -43,7 +44,7 @@ theorem normalizedCoordinateRestriction_iso {A B C g h l : Type}
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
     (χ : PairCharacter N.parabolicData.parabolicPair)
-    (ξ : PairCharacter M.parabolicData.parabolicPair) (Z : GKModule.{0} L)
+    (ξ : PairCharacter M.parabolicData.parabolicPair) (Z : Representations.{0} L)
     (E : N.parabolicData.parabolic ≃ₗ⁅ℂ⁆ M.parabolicData.parabolic)
     (hp : ∀ v : N.parabolicData.parabolic, e v.val = (E v).val)
     (hr : M.parabolicData.compact.coordinate.comp φ = N.parabolicData.compact.coordinate)
@@ -51,12 +52,12 @@ theorem normalizedCoordinateRestriction_iso {A B C g h l : Type}
     (hproj : ∀ v, N.parabolicData.projection v = M.parabolicData.projection (E v))
     (hd : ∀ v, N.halfDensity.differential v = M.halfDensity.differential (E v))
     (hc : ∀ v, χ.differential v = ξ.differential (E v)) :
-    let T := GKModule.restrictCompactFunctor (coordinatePairRestriction P φ) ⋙
-      GKModule.restrictLieFunctor e.symm.toLieHom hi ha
+    let T := Representations.restrictCompactFunctor (coordinatePairRestriction P φ) ⋙
+      Representations.restrictLieFunctor e.symm.toLieHom hi ha
     let X := (N.parameterFunctor χ hP).obj Z
     let Y := (M.parameterFunctor ξ hQ).obj Z
     ∃ a : T.obj X ≅ Y, ∀ z : X.V,
-      M.parameterEvaluation hQ ξ Z (GKModule.linearMap a.hom z) =
+      M.parameterEvaluation hQ ξ Z (Representations.linearMap a.hom z) =
         N.parameterEvaluation hP χ Z z := by
   intro T X Y
   have hp' (v : M.parabolicData.parabolic) : e.symm v.val = (E.symm v).val := by
@@ -93,13 +94,14 @@ theorem coarseStage_zero_iso {A B C H g : Type}
     [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [CommRing C] [HopfAlgebra ℂ C] [CommRing H] [HopfAlgebra ℂ H]
     [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
-    {R : PairCoordinates H g} {p q f : LieSubalgebra ℂ g}
-    {P : PairCoordinates A p} {Q : PairCoordinates B q} {L : PairCoordinates C f}
+    {R : GKCoordinates H g} [R.Presentation] {p q f : LieSubalgebra ℂ g}
+    {P : GKCoordinates A p} [P.Presentation] {Q : GKCoordinates B q} [Q.Presentation] {L : GKCoordinates C f} [L.Presentation]
     {N : OrdinaryInduction.NormalizedData R P} {M : OrdinaryInduction.NormalizedData R Q}
     {F : OrdinaryInduction.NormalizedData R L}
     (D : OrdinaryKnappSteinCoarseStage R p f P L N F)
     (D' : OrdinaryKnappSteinCoarseStage R q f Q L M F)
     (φ : A →ₐc[ℂ] B) (ψ : B →ₐc[ℂ] A) (e : p ≃ₗ⁅ℂ⁆ q)
+    [(coordinateRestrictedPair P φ).Presentation] [(coordinateRestrictedPair Q ψ).Presentation]
     (hi : e.symm.toLieHom.comp Q.inclusion = (coordinateRestrictedPair P φ).inclusion)
     (ha : (e.symm.toLinearMap.rTensor B).comp Q.adjoint.coact =
       (coordinateRestrictedPair P φ).adjoint.coact.comp e.symm.toLinearMap)
@@ -110,14 +112,14 @@ theorem coarseStage_zero_iso {A B C H g : Type}
     (he : ∀ x : p, (e x).val = x.val)
     (hq : Function.Surjective N.parabolicData.compact.coordinate)
     (hc : φ.comp N.parabolicData.compact.coordinate = M.parabolicData.compact.coordinate)
-    (Z : GKModule.{0} L) :
-    let T := GKModule.restrictCompactFunctor (coordinatePairRestriction P φ) ⋙
-      GKModule.restrictLieFunctor e.symm.toLieHom hi ha
+    (Z : Representations.{0} L) :
+    let T := Representations.restrictCompactFunctor (coordinatePairRestriction P φ) ⋙
+      Representations.restrictLieFunctor e.symm.toLieHom hi ha
     let X := (D.inner.parameterFunctor D.zeroCharacter D.coarse_bracket).obj Z
     let Y := (D'.inner.parameterFunctor D'.zeroCharacter D'.coarse_bracket).obj Z
     ∃ a : T.obj X ≅ Y, ∀ z : X.V,
       D'.inner.parameterEvaluation D'.coarse_bracket D'.zeroCharacter Z
-        (GKModule.linearMap a.hom z) =
+        (Representations.linearMap a.hom z) =
           D.inner.parameterEvaluation D.coarse_bracket D.zeroCharacter Z z := by
   have hc' : D'.inner.parabolicData.compact.coordinate.comp φ =
       D.inner.parabolicData.compact.coordinate := by

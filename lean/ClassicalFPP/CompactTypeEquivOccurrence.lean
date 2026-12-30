@@ -1,3 +1,4 @@
+import ClassicalFPP.CompactTypeTransport
 import ClassicalFPP.CompactTypeDescent
 import ClassicalFPP.SectionFourOriginalProductHighestFactors
 
@@ -26,7 +27,7 @@ theorem compactType_occurs_equiv_inverse
   have hE : E.symm.symm = E := by
     ext x
     rfl
-  have hc := SectionFour.corestrictRationalComodule_equiv_cancel E.symm d
+  have hc := corestrictRationalComodule_equiv_cancel E.symm d
   rw [hE] at hc
   rw [hc] at h
   exact h

@@ -1,0 +1,19 @@
+import AlgebraicFPP.CartanTwistConverse
+
+/- Axioms of the comparison and multiplicity theorems. -/
+#print axioms ClassicalFPP.ABPTV.bijective_of_twisted_intertwiner
+#print axioms ClassicalFPP.ABPTV.extend_real_intertwiner
+#print axioms ClassicalFPP.ABPTV.exists_cartan_twisted_dual_map
+#print axioms ClassicalFPP.ABPTV.cartanTwist_iff_iso_of_twisted_map
+#print axioms ClassicalFPP.ABPTV.cartan_dual_irreducible
+#print axioms ClassicalFPP.ABPTV.hermitian_iff_cartan_dual
+#print axioms ClassicalFPP.ABPTV.cartanTwist_iff_hermitian_of_pairing
+#print axioms ClassicalFPP.ABPTV.hermitianCriterion_of_compactRealForm
+#print axioms ClassicalFPP.ABPTV.cartanTwist_of_inner_commuting
+#print axioms ClassicalFPP.ABPTV.cartanTwist_of_inner_central
+#print axioms ClassicalFPP.ABPTV.cartanTwist_of_inner_connected
+#print axioms ClassicalFPP.ABPTV.hermitian_of_inner_cartan
+#print axioms ClassicalFPP.ABPTV.compactRealFormPairing_of_hermitian_twist
+#print axioms ClassicalFPP.ABPTV.compactRealFormPairing_iff_hermitian_of_twist
+#print axioms ClassicalFPP.ABPTV.compactRealFormPairing_iff_twist_of_hermitian
+#print axioms ClassicalFPP.ABPTV.compactRealFormPairing_iff_hermitian_of_inner

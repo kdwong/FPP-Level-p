@@ -59,14 +59,14 @@ theorem centralOriginalCommonCartanToContentLevi_inclusion :
 /-- Restrict any original content Levi representation first to the full
 common compact stabilizer and then to its common Cartan Lie algebra. -/
 def centralOriginalContentLeviModule_commonCartan
-    (Z : GKModule (R).leviPair) : GKModule (C) :=
-  GKModule.inflate
+    (Z : Representations (R).leviPair) : Representations (C) :=
+  Representations.inflate
     (LieSubalgebra.inclusion (G).cartan_le_levi)
     (centralOriginalCommonCartanToContentLevi_inclusion
       s hs hpos μ hμ hlen hform)
     (centralOriginalCommonCartanToContentLevi_adjoint
       s hs hpos μ hμ hlen hform)
-    (GKModule.restrictCompact
+    (Representations.restrictCompact
       (centralOriginalCommonContentLeviCompactRestriction
         s hs hpos μ hμ hlen hform) Z)
 

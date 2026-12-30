@@ -1,3 +1,7 @@
+import AlgebraicFPP.HCHermitianCriterion
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
+import AlgebraicFPP.HCSectionThree
 import ClassicalFPP.SectionSevenApplication
 import ClassicalFPP.SectionSevenSelection
 import ClassicalFPP.SectionSevenVectorRule
@@ -6,6 +10,7 @@ import ClassicalFPP.SectionSevenVectorRule
 Harish--Chandra modules. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra Langlands.RealCoveringGroups
   ClassicalFPP.RationalComodule ClassicalFPP.SectionSix
 open scoped TensorProduct Classical
@@ -23,10 +28,10 @@ variable {a b ε δ : ℕ} [Subsingleton (Fin ε)] [Subsingleton (Fin δ)]
   [FiniteDimensional ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
   [IsSemisimple ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
   [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
-  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b)))
+  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))) [ρP : P.pairCoordinates.Presentation]
   (hθ : P.theta = signatureRealCartan (Fin ε) (Fin a) (Fin δ) (Fin b))
-  {B V : Type} [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
-  (D : CompactWeightData P) (Q : ProperThetaStableParabolic P B) (C : BottomLayerCartan D Q)
+  {B : Type} [CommRing B] [HopfAlgebra ℂ B]
+  (D : CompactWeightData P) (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
   (hD : D.h = signatureStandardCompactCartan (Fin ε) (Fin a) (Fin δ) (Fin b) P)
 
 local notation "basis₀" => signatureChosenCompactDualBasis (Fin ε) (Fin a) (Fin δ) (Fin b)
@@ -36,15 +41,15 @@ local notation "basis₁" => signatureOriginalFullCartanDualBasis (Fin ε) (Fin 
 
 open ClassicalFPP.SectionThree
 
-variable {α : Weight a} {β : Weight b} {X : HarishChandraAction P V} {μ : CompactType A₀}
-  (h23 : Theorem23Statement P) (order : ε ≤ δ) (hδ : δ ≤ 1)
-  (hα : Antitone α) (hβ : Antitone β) (hX : X.IsIrreducible)
-  (hlow : D.IsLowest X.compactAction μ)
+variable {α : Weight a} {β : Weight b} {X : HC.{0} ρP.pair} {μ : CompactType A₀}
+  (h23 : ABPTV.Theorem23Statement P) (order : ε ≤ δ) (hδ : δ ≤ 1)
+  (hα : Antitone α) (hβ : Antitone β) (hX : (ABPTV.inCoordinates ρP X).IsIrreducible)
+  (hlow : D.IsLowest (ABPTV.inCoordinates ρP X).coaction μ)
   (hμ : D.IsHighestWeight μ (spinRows
     (signatureChosenCompactDualBasis (Fin ε) (Fin a) (Fin δ) (Fin b) P D hθ hD) α β))
   (hpos : D.positiveElement = signatureChosenPositiveElement (Fin ε) (Fin δ) P D hθ hD)
-  (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-  (Λ : Q.C.DominantRealParameter) (hχ : X.HasInfinitesimalCharacter Λ.centralCharacter)
+  (H : ABPTV.InvariantHermitianForm ρP X) (hH : H.Nondegenerate)
+  (Λ : Q.C.DominantRealParameter) (hχ : HasInfinitesimalCharacter X.obj.lieAction Λ.centralCharacter)
 
 include hα hβ order hδ hμ hX hlow hpos hH hχ in
 /-- The genuine spin conclusion with the even row first in mixed
@@ -54,9 +59,9 @@ block are those of the Levi selected by Theorem 2.3. The unitary
 factors, the minimal factor, and the exceptional factor are needed
 only at the corresponding signed coordinates. -/
 theorem sectionSevenConclusion
-    (h24 : HarishChandraAction.HermitianCriterionStatement.{0,0,0} P)
+    (h24 : ABPTV.HermitianCriterionStatement.{0,0,0} P)
     (hgood : ∀ {B' : Type} [CommRing B'] [HopfAlgebra ℂ B']
-      (Q' : ProperThetaStableParabolic P B'), GoodRangeInductionIrreducibilityStatement Q')
+      (Q' : ProperThetaStableParabolic P B') [Q'.ambientPair.Presentation], GoodRangeInductionIrreducibilityStatement Q')
     (hwhole : (∀ i, contents α β ε δ i = 0) →
       MinimalInduction (basis₀) X μ h23 α β ε δ (fun i ↦ ((basis₁).repr Λ.val.val i).re))
     (hproper : ¬ (∀ i, contents α β ε δ i = 0) →
@@ -73,8 +78,8 @@ theorem sectionSevenConclusion
         PositiveFactors (basis₀) X μ h23 α β ε δ v ∧
         MinimalInduction (basis₀) X μ h23 α β ε δ v ∧
         ExceptionalInduction (basis₀) X μ h23 α β ε δ v)
-    (hno : ¬ X.HasProperWeaklyGoodRangeRealization) (hout : Λ.OutsideFPP) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
+    (hno : ¬ ABPTV.HasProperWeaklyGoodRangeRealization ρP X) (hout : Λ.OutsideFPP) :
+    IndefiniteOn H.toForm (ABPTV.firstLevel ρP D X) := by
   have rule := standardSpinVectorRule P hθ D hD (order.trans hδ) hδ hpos C.ambientPoints C.ambientConnected
   have hr : RealRows (basis₀) := signature_real_rows P hθ D hD
   by_cases hz : ∀ i, contents α β ε δ i = 0

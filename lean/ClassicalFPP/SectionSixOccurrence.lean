@@ -18,10 +18,10 @@ namespace ClassicalFPP.SectionSix
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-open GKModule
+open Representations
 variable {A g₀ K V : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g₀] [LieAlgebra ℝ g₀]
   [Group K] [AddCommGroup V] [Module ℂ V]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A) (ℂ ⊗[ℝ] g₀)}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A) (ℂ ⊗[ℝ] g₀)} [P.Presentation]
   (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
   (hsep : SeparatingPointFamily fun k ↦ (κ k).ofConv)
 
@@ -32,8 +32,8 @@ include hsep in
 constituent to a nonzero compact map into the standard module. -/
 theorem occurs_in_source
     (hc : ∀ a, Continuous fun k ↦ (κ k).ofConv a)
-    (δ : CompactType A) {S J : GKModule.{0} P}
-    (hs : GKModule.IsSubquotient J S) (ho : δ.Occurs J.coaction) :
+    (δ : CompactType A) {S J : Representations.{0} P}
+    (hs : Representations.IsSubquotient J S) (ho : δ.Occurs J.coaction) :
     Occurs ((pointRepresentation δ.action).comp κ) ((pointRepresentation S.coaction).comp κ) := by
   obtain ⟨M, i, q, hi, hq⟩ := hs
   let _ := δ.action

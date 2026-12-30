@@ -28,6 +28,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 variable (g : (Fin s → Matrix.symplecticGroup (Fin 1) ℂ) × Matrix.symplecticGroup (Fin m) ℂ)
 local notation "p" => quaternionicOrdinaryCompactProductEval s m d g
@@ -74,23 +76,12 @@ def quaternionicResidualOrdinaryDiagonalPoint (z : Fin s → ℂˣ) (w : Fin m �
     (fun i ↦ ⟨symplecticDiagonalMatrix (fun _ : Fin 1 ↦ z i), symplecticDiagonalMatrix_mem _⟩,
       ⟨symplecticDiagonalMatrix w, symplecticDiagonalMatrix_mem _⟩)
 
-/-- The original highest tensor has its prescribed diagonal character
-at every point of the complex torus in the actual inducing group. -/
-theorem quaternionicResidualOrdinaryHighest_diagonal
-    (lam : Fin s → ℕ) (z : Fin s → ℂˣ) (w : Fin m → ℂˣ) :
-    let C := quaternionicResidualOrdinarySymmetricCoefficientCoordinates s m lam
-    let h := C.symm (quaternionicResidualCoefficientHighest lam)
-    atPoint (quaternionicResidualOrdinaryDiagonalPoint s m z w)
-      (quaternionicResidualOrdinarySymmetricCoefficient s m lam).coaction h =
-      (∏ i, (z i : ℂ) ^ lam i) • h := by
-  intro C h
-  apply C.injective
-  rw [map_smul]
-  have he := quaternionicResidualOrdinarySymmetricCoefficientCoordinates_atSymplecticProduct s m
-    (fun i ↦ ⟨symplecticDiagonalMatrix (fun _ : Fin 1 ↦ z i), symplecticDiagonalMatrix_mem _⟩,
-      ⟨symplecticDiagonalMatrix w, symplecticDiagonalMatrix_mem _⟩) lam h
-  refine he.trans ?_
-  rw [show C h = quaternionicResidualCoefficientHighest lam from C.apply_symm_apply _]
+
+private theorem diagonal_tensor (lam : Fin s → ℕ) (z : Fin s → ℂˣ) :
+    PiTensorProduct.map (fun i ↦ symmetricPowerLinearMap
+      (symplecticLinePairAction (symplecticDiagonalMatrix (fun _ : Fin 1 ↦ z i))) (lam i))
+        (quaternionicResidualCoefficientHighest lam) =
+      (∏ i, (z i : ℂ) ^ lam i) • quaternionicResidualCoefficientHighest lam := by
   simp only [quaternionicResidualCoefficientHighest, PiTensorProduct.map_tprod]
   have hl (i : Fin s) :
       symmetricPowerLinearMap
@@ -113,5 +104,32 @@ theorem quaternionicResidualOrdinaryHighest_diagonal
   simp only [hl]
   exact (PiTensorProduct.tprod ℂ).map_smul_univ (fun i ↦ (z i : ℂ) ^ lam i)
     (fun i ↦ quaternionicLineComplexHighest (lam i))
+
+private theorem eigen_preimage {V W : Type} [AddCommGroup V] [Module ℂ V]
+    [AddCommGroup W] [Module ℂ W] (C : V ≃ₗ[ℂ] W)
+    (f : V → V) (a : W → W) (v : W) (c : ℂ)
+    (he : ∀ x, C (f x) = a (C x)) (hv : a v = c • v) :
+    f (C.symm v) = c • C.symm v := by
+  apply C.injective
+  rw [he,map_smul,C.apply_symm_apply,hv]
+
+/-- The original highest tensor has its prescribed diagonal character
+at every point of the complex torus in the actual inducing group. -/
+theorem quaternionicResidualOrdinaryHighest_diagonal
+    (lam : Fin s → ℕ) (z : Fin s → ℂˣ) (w : Fin m → ℂˣ) :
+    let C := quaternionicResidualOrdinarySymmetricCoefficientCoordinates s m lam
+    let h := C.symm (quaternionicResidualCoefficientHighest lam)
+    atPoint (quaternionicResidualOrdinaryDiagonalPoint s m z w)
+      (quaternionicResidualOrdinarySymmetricCoefficient s m lam).coaction h =
+      (∏ i, (z i : ℂ) ^ lam i) • h := by
+  intro C h
+  exact eigen_preimage C
+    (atPoint (quaternionicResidualOrdinaryDiagonalPoint s m z w)
+      (quaternionicResidualOrdinarySymmetricCoefficient s m lam).coaction)
+    _ (quaternionicResidualCoefficientHighest lam) _
+    (quaternionicResidualOrdinarySymmetricCoefficientCoordinates_atSymplecticProduct s m
+      (fun i ↦ ⟨symplecticDiagonalMatrix (fun _ : Fin 1 ↦ z i), symplecticDiagonalMatrix_mem _⟩,
+        ⟨symplecticDiagonalMatrix w, symplecticDiagonalMatrix_mem _⟩) lam)
+    (diagonal_tensor s lam z)
 
 end ClassicalFPP.SectionFive

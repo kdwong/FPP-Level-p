@@ -1,3 +1,6 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.LeviHighestWeightComparison
 import ClassicalFPP.SectionFourProductWeightCost
 import ClassicalFPP.SectionFourGradedCompactRho
@@ -9,6 +12,7 @@ import ClassicalFPP.SectionFourCoarseUnitaryNormalization
 /-! Reciprocal normalization on actual chosen factors and every permitted reversal. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups WithConv TauCeti.Comodule
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
@@ -17,7 +21,7 @@ set_option quotPrecheck false
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 attribute [local instance] LieRing.ofAssociativeRing
@@ -27,27 +31,42 @@ private local instance (m : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symple
 
 private def unitaryNormalizationFormCast
     {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
-    {Y : GKModule P} {γ γ' : PairConjugation P}
+    [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation]
+    {Y : Representations P} {γ γ' : PairConjugation P}
     (h : γ = γ') (H : Y.InvariantHermitianForm γ') :
     Y.InvariantHermitianForm γ := h.symm ▸ H
 
 private theorem unitaryNormalizationFormCast_toForm
     {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
-    {Y : GKModule P} {γ γ' : PairConjugation P}
+    [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation]
+    {Y : Representations P} {γ γ' : PairConjugation P}
     (h : γ = γ') (H : Y.InvariantHermitianForm γ') :
     (unitaryNormalizationFormCast h H).toForm = H.toForm := by
   cases h
   rfl
 
+private theorem compact_occurs_of_surjective_intertwiner
+    {A V : Type} [CommRing A] [HopfAlgebra ℂ A] [AddCommGroup V] [Module ℂ V]
+    (τ σ : LeviCompactType A) (ρ : TauCeti.Comodule ℂ A V) (ho : σ.Occurs ρ) :
+    letI := τ.action
+    letI := σ.action
+    ∀ u : Hom ℂ A (Fin τ.dim → ℂ) (Fin σ.dim → ℂ),
+      Function.Surjective u → τ.Occurs ρ := by
+  intro u hu
+  letI : TauCeti.Comodule ℂ A (Fin τ.dim → ℂ) := τ.action
+  letI : TauCeti.Comodule ℂ A (Fin σ.dim → ℂ) := σ.action
+  letI : TauCeti.Comodule ℂ A V := ρ
+  obtain ⟨g,hg⟩ := ho
+  refine ⟨g.comp u, fun hz ↦ hg (LinearMap.ext fun x ↦ ?_)⟩
+  obtain ⟨z,rfl⟩ := hu x
+  exact LinearMap.congr_fun hz z
+
 variable (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (F : ℝ → ℝ)
   (hmono : Monotone F) (hodd : ∀ x, F (-x) = -F x) (hs : F ∘ signedContent μ ≠ 0)
   (C : BottomLayerCartan (originalNativeCompactWeightData n)
     (contentTransformParabolic n μ hμ F hmono hodd hs))
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
-  (I : BottomLayerInput C X) (h23 : Theorem23Statement (originalSymplecticCartanPair n))
+  (X : HC.{0} (splitSymplecticPresentation n).pair)
+  (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair n))
   (a : ℝ) (ha : 0 < a)
 local notation "c" => F ∘ signedContent μ
 local notation "Q" => contentTransformParabolic n μ hμ F hmono hodd hs
@@ -167,16 +186,8 @@ theorem contentTransformSelectedLevi_prescribed_unitary_lowest
   obtain ⟨f, hf⟩ := C.exists_rationalEquiv_of_same_leviHighestWeight θL.simple θ₀.simple
     (ζ μ) hh hmin.2.1
   have hθL : θL.Occurs (T).coaction := by
-    letI := (T).coaction
-    obtain ⟨g, hg⟩ := hmin.1
     let u : Hom ℂ Bfull (Fin θL.dim → ℂ) (Fin θ₀.dim → ℂ) := ⟨f.toLinearMap, hf⟩
-    refine ⟨g.comp u, ?_⟩
-    intro hz
-    apply hg
-    apply LinearMap.ext
-    intro x
-    obtain ⟨z, rfl⟩ := f.surjective x
-    exact LinearMap.congr_fun hz z
+    exact compact_occurs_of_surjective_intertwiner θL θ₀ (T).coaction hmin.1 u f.surjective
   let ρ := corestrictRationalComodule («C» := Bfull) («D» := Bprod)
     (Φ).toBialgHom.toCoalgHom (T).coaction
   have hoθ : θ.Occurs (productRationalTensor S.Y.coaction S.W.coaction) :=
@@ -243,8 +254,8 @@ unitary form is positive on the prescribed lowest type and on every
 permitted reversed prescribed type, and the original product form is
 unchanged. Occurrences and full-Levi minima are consequences. -/
 theorem contentTransformSelectedLevi_unitary_positive_normalization
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (hpos : ∀ v ∈ X.firstNoncompactLevel (D), v ≠ 0 → 0 < (H.toForm v v).re)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation n) X) (hH : H.Nondegenerate)
+    (hpos : ∀ v ∈ ABPTV.firstLevel (splitSymplecticPresentation n) (D) X, v ≠ 0 → 0 < (H.toForm v v).re)
     (hI : I.weight = originalNativeCompactWeight n (fun i ↦ (μ i : ℂ)))
     (S : Factors) (U : UnitarySignatureContext (P₁) p q) (hγ : U.conjugation = Γ₁)
     (hcompact : ∀ η hη, (contentLocalNativeUnitaryCompactCoordinates c a ha).HasHighestWeight
@@ -271,7 +282,7 @@ theorem contentTransformSelectedLevi_unitary_positive_normalization
   let HY := contentTransformUnitaryFactorForm n μ hμ F hmono hodd hs C X I h23 a ha Spos U hγ
   have hform : HY.toForm = Spos.HY.toForm :=
     contentTransformUnitaryFactorForm_toForm n μ hμ F hmono hodd hs C X I h23 a ha Spos U hγ
-  have hnd₀ := GKModule.InvariantHermitianForm.pair_nondegenerate_of_irreducible
+  have hnd₀ := Representations.InvariantHermitianForm.pair_nondegenerate_of_irreducible
     (compactLeviRealPointHom (p + q) (c₁)) (compactLeviRealPointHom_separating (p + q) (c₁))
     (fun k ↦ compactLeviRealPointHom_fixed (p + q) (c₁) k)
     Spos.HY Spos.Y_irreducible Spos.HY_ne_zero

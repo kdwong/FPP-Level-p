@@ -28,19 +28,14 @@ def ofClifford {I : Type} [Fintype I] (F : CliffordAlgebra (form I) →ₐ[ℂ] 
   square i := coordinate_square_apply F (e i)
   orthogonal h := coordinate_anti F (e.injective.ne h)
 
-open private Langlands.RealCoveringGroups.subsetOrderList
-  Langlands.RealCoveringGroups.subsetOrderList_mem
-  Langlands.RealCoveringGroups.subsetOrderList_nodup
-  from LanglandsLean.RepresentationTheory.RealCoveringGroups.CliffordVolumeDegrees
-
-def order (c : ℕ) : List (Fin c) := Langlands.RealCoveringGroups.subsetOrderList Finset.univ
+def order (c : ℕ) : List (Fin c) := Langlands.RealCoveringGroups.exteriorIndexList Finset.univ
 
 theorem prod_order {G : Type*} [CommMonoid G] (g : Fin c → G) :
     ((order c).map g).prod = ∏ i, g i := by
-  have hn : (order c).Nodup := Langlands.RealCoveringGroups.subsetOrderList_nodup (Finset.univ : Finset (Fin c))
+  have hn : (order c).Nodup := Langlands.RealCoveringGroups.nodup_exteriorIndexList (Finset.univ : Finset (Fin c))
   have h : (order c).toFinset = Finset.univ := by
     ext i
-    simp [order, Langlands.RealCoveringGroups.subsetOrderList_mem]
+    simp [order, Langlands.RealCoveringGroups.mem_exteriorIndexList]
   rw [← h, List.prod_toFinset _ hn]
 
 variable (C : Axes c X) (D : Axes c Y)

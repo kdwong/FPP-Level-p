@@ -22,10 +22,10 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {A g₀ K V : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g₀] [LieAlgebra ℝ g₀]
   [Group K] [AddCommGroup V] [Module ℂ V]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A) (ℂ ⊗[ℝ] g₀)}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A) (ℂ ⊗[ℝ] g₀)} [P.Presentation]
   (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
 
-variable {γ : PairConjugation P} {J : GKModule.{0} P}
+variable {γ : PairConjugation P} {J : Representations.{0} P}
 
 theorem form_at_real_points (hfixed : ∀ k, γ.coordinate.point (κ k) = κ k)
     (F : J.InvariantHermitianForm γ) (k : K) (x y : J.V) :

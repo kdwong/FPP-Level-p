@@ -19,9 +19,9 @@ universe u
 
 variable {A B g h : Type u} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℝ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A) g} {Q : PairCoordinates (ℂ ⊗[ℝ] B) h}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A) g} [P.Presentation] {Q : GKCoordinates (ℂ ⊗[ℝ] B) h} [Q.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] (A ⊗[ℝ] B)))
-  (X : GKModule.{u} P) (Y : GKModule.{u} Q)
+  (X : Representations.{u} P) (Y : Representations.{u} Q)
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ
 local notation "ι" => UniversalEnvelopingAlgebra.ι ℂ
@@ -39,7 +39,8 @@ private theorem productPairTensor_enveloping_inl (a : U g) (v : X.V) (w : Y.V) :
     dsimp only [F, AlgHom.comp_apply]
     rw [TauCeti.UniversalEnvelopingAlgebra.map_ι, UniversalEnvelopingAlgebra.lift_ι_apply,
       UniversalEnvelopingAlgebra.lift_ι_apply, productPairTensor_action_tmul P Q hC X Y]
-    simp
+    simp only [LieHom.inl_apply, LieHom.inr_apply, map_zero, LinearMap.zero_apply,
+      TensorProduct.tmul_zero, TensorProduct.zero_tmul, zero_add, add_zero]
   | algebraMap c =>
     simp only [Algebra.algebraMap_eq_smul_one, map_smul, map_one, LinearMap.smul_apply, Module.End.one_apply]
     exact TensorProduct.smul_tmul' c v w
@@ -58,7 +59,8 @@ private theorem productPairTensor_enveloping_inr (b : U h) (v : X.V) (w : Y.V) :
     dsimp only [F, AlgHom.comp_apply]
     rw [TauCeti.UniversalEnvelopingAlgebra.map_ι, UniversalEnvelopingAlgebra.lift_ι_apply,
       UniversalEnvelopingAlgebra.lift_ι_apply, productPairTensor_action_tmul P Q hC X Y]
-    simp
+    simp only [LieHom.inl_apply, LieHom.inr_apply, map_zero, LinearMap.zero_apply,
+      TensorProduct.tmul_zero, TensorProduct.zero_tmul, zero_add, add_zero]
   | algebraMap c =>
     simp only [Algebra.algebraMap_eq_smul_one, map_smul, map_one, LinearMap.smul_apply, Module.End.one_apply,
       TensorProduct.tmul_smul]

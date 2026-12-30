@@ -1,3 +1,5 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.Symplectic.PositivePlaneDirections
 import ClassicalFPP.OrdinaryDiscretePlaneTensorForm
 import ClassicalFPP.OrdinaryRealLeviProjection
 import ClassicalFPP.SectionFourCentralLinearLeviCoordinates
@@ -15,7 +17,7 @@ open scoped TensorProduct ComplexConjugate Manifold Matrix.Norms.Operator
 set_option autoImplicit false
 set_option Elab.async false
 set_option quotPrecheck false
-set_option maxHeartbeats 2000000
+set_option maxHeartbeats 650000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
@@ -101,7 +103,7 @@ private theorem centralOrdinary_plane_skew_of_real
 skew-invariant on every projected real tangent. Its compact
 invariance follows at points where the plane forms are invariant. -/
 theorem centralOrdinary_exists_positiveInducingForm
-    (J : SRV.InductionGeometry (G) O T) (Z : GKModule.{0} J.leviPair)
+    (J : SRV.InductionGeometry (G) O T) (Z : Representations.{0} J.leviPair)
     (S : Finset (centralOrdinaryLineIndices (n := n) s))
     (R : DiscretePlaneTensorRealization Z (fun _ ↦ 2) (plane) (C).compact
       (centralOrdinarySubsetSign s hs S)) :
@@ -117,19 +119,11 @@ theorem centralOrdinary_exists_positiveInducingForm
         let X : J.data.outer.parabolicData.parabolic := ⟨(1 : ℂ) ⊗ₜ[ℝ] Y.val, Y.property⟩
         let U := J.data.outer.parabolicData.projection X
         ∀ v w, B (Z.action U v) w + B v (Z.action U w) = 0 := by
-  obtain ⟨B, hsym, hposB, _, hcompact, hlie⟩ :=
-    R.exists_positiveForm_of_plane_forms (fun _ ↦ by decide)
-  refine ⟨B, hsym, hposB, ?_, ?_⟩
-  · intro p hp
-    apply hcompact p _ hp
-    have hsq := congrArg p (centralOrdinarySubsetSign_square s hs S)
-    rw [map_pow, map_one, sq_eq_one_iff] at hsq
-    rcases hsq with h | h <;> simp [h]
-  · intro Y X U
-    have hreal : ∃ W : LieAlgebra.Symplectic.sp (Fin n) ℝ,
-        U.val = (1 : ℂ) ⊗ₜ[ℝ] W := J.outerProjection_exists_real Y
-    obtain ⟨W, hW⟩ := hreal
-    exact hlie U (fun q v w ↦ centralOrdinary_plane_skew_of_real
-      hs hpos η hη hlen hform U W hW q v w)
+  refine R.positive_of_quadratic_twist (fun Y : J.outerRealParabolic ↦
+    J.data.outer.parabolicData.projection ⟨(1 : ℂ) ⊗ₜ[ℝ] Y.val, Y.property⟩)
+    (centralOrdinarySubsetSign_square s hs S) ?_
+  intro Y
+  obtain ⟨W,hW⟩ := J.outerProjection_exists_real Y
+  exact centralOrdinary_plane_skew_of_real hs hpos η hη hlen hform _ W hW
 
 end ClassicalFPP.SectionFour

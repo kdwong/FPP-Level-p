@@ -33,4 +33,4 @@ lean:
 
 The deduction uses the indicated unitary transfer and the identification of a proper good-range realization. These inputs are recorded separately from the content calculation.
 
-[`original_proposition43`](../../../../../lean/ClassicalFPP/SectionFourProposition43Theorem.lean#L253)
+[`original_proposition43`](../../../../../lean/ClassicalFPP/SectionFourProposition43Theorem.lean#L256)

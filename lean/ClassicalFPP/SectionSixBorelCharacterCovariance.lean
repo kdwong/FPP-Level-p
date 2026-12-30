@@ -18,7 +18,7 @@ universe u
 
 private theorem pairLieInclusion_point {A h l : Type u} [CommRing A] [HopfAlgebra ℂ A]
     [LieRing h] [LieAlgebra ℂ h] [LieRing l] [LieAlgebra ℂ l]
-    {Q : PairCoordinates A h} {R : PairCoordinates A l} (j : h →ₗ⁅ℂ⁆ l)
+    {Q : GKCoordinates A h} [Q.Presentation] {R : GKCoordinates A l} [R.Presentation] (j : h →ₗ⁅ℂ⁆ l)
     (hj : UnitaryMatrixCoordinates.PairLieInclusion Q R j) (k : A →ₐ[ℂ] ℂ) (X : h) :
     j (atPoint k Q.adjoint X) = atPoint k R.adjoint (j X) := by
   apply Eq.symm
@@ -27,7 +27,7 @@ private theorem pairLieInclusion_point {A h l : Type u} [CommRing A] [HopfAlgebr
 
 private theorem pairCompactRestriction_point {A B h : Type u}
     [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing h] [LieAlgebra ℂ h] {Q : PairCoordinates A h} {R : PairCoordinates B h}
+    [LieRing h] [LieAlgebra ℂ h] {Q : GKCoordinates A h} [Q.Presentation] {R : GKCoordinates B h} [R.Presentation]
     (r : A →ₐc[ℂ] B) (hr : UnitaryMatrixCoordinates.PairCompactRestriction Q R r)
     (k : B →ₐ[ℂ] ℂ) (X : h) :
     atPoint k R.adjoint X = atPoint (k.comp r.toAlgHom) Q.adjoint X := by
@@ -41,7 +41,7 @@ private theorem pairCompactRestriction_point {A B h : Type u}
 
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {F : UnitarySignatureContext P p q}
   {C : UnitaryMatrixCoordinates F} {d : UnitaryBlockDatum p q}
   {B D : Type u} [CommRing B] [HopfAlgebra ℂ B] [CommRing D] [HopfAlgebra ℂ D]
   (Q : C.BlockInductionCoordinates d B D)

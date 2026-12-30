@@ -12,7 +12,7 @@ namespace ClassicalFPP.SectionThree
 
 variable {A₀ g₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
-  {P : CartanPair A₀ g₀}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
 
 local notation "A" => ℂ ⊗[ℝ] A₀
 
@@ -24,7 +24,7 @@ set_option allowUnsafeReducibility true in
 attribute [local irreducible] NormalizedData.parameterFunctor
 
 variable {C l : Type} [CommRing C] [HopfAlgebra ℂ C] [LieRing l] [LieAlgebra ℂ l]
-    {L : PairCoordinates C l} {Λ I : Type} [Fintype I]
+    {L : GKCoordinates C l} [L.Presentation] {Λ I : Type} [Fintype I]
 
 /-- The chosen projection is induced by one and the same
 endomorphism of the inner induction. In particular it can be
@@ -35,10 +35,10 @@ theorem selected_inducing_summand
     (N : NormalizedData P.pairCoordinates L)
     (hP : EnvelopingCoaction.PreservesBracket P.pairCoordinates.adjoint)
     (χ : Λ → PairCharacter N.parabolicData.parabolicPair) (o : Λ)
-    {U : I → GKModule.{0} L} (b : Bicone U) (hb : b.IsBilimit)
-    {V : GKModule.{0} L} (f : V ≅ b.pt)
-    {X Y W : Λ → GKModule.{0} P.pairCoordinates}
-    (q : ∀ v, X v ⟶ Y v) (hq : ∀ v, Function.Surjective (GKModule.linearMap (q v)))
+    {U : I → Representations.{0} L} (b : Bicone U) (hb : b.IsBilimit)
+    {V : Representations.{0} L} (f : V ≅ b.pt)
+    {X Y W : Λ → Representations.{0} P.pairCoordinates}
+    (q : ∀ v, X v ⟶ Y v) (hq : ∀ v, Function.Surjective (Representations.linearMap (q v)))
     (hY : ∀ v, (Y v).IsIrreducible)
     (δ : CompactType A₀) (hδ : ∀ v, δ.Occurs (Y v).coaction)
     (hm : ∀ v, letI := δ.action; letI := (X v).coaction
@@ -52,7 +52,7 @@ theorem selected_inducing_summand
       (∀ v, δ.Occurs ((G v).obj (U i)).coaction) ∧
       ∀ v, let r := (e v).hom ≫ (G v).map p ≫ (e v).inv
         r ≫ q v = q v ∧ r ≫ a v ≠ 0 ∧
-        (GKModule.linearMap (r ≫ a v)).ker = (GKModule.linearMap (q v)).ker := by
+        (Representations.linearMap (r ≫ a v)).ker = (Representations.linearMap (q v)).ker := by
   intro G hc e ha
   have hs (v : Λ) := selected_projection_kernel D ((G v).mapBicone b)
     (N.parameterFunctor_tempered_bilimit (χ v) hP b hb) ((e v) ≪≫ (G v).mapIso f)
@@ -69,7 +69,7 @@ theorem selected_inducing_summand
   let r := ((e v).hom ≫ (G v).map f.hom) ≫ (G v).map (b.π i) ≫
     (G v).map (b.ι i) ≫ (G v).map f.inv ≫ (e v).inv
   change r ≫ q v = q v ∧ r ≫ a v ≠ 0 ∧
-    (GKModule.linearMap (r ≫ a v)).ker = (GKModule.linearMap (q v)).ker at he
+    (Representations.linearMap (r ≫ a v)).ker = (Representations.linearMap (q v)).ker at he
   simpa only [r, Functor.map_comp, Category.assoc] using he
 
 end ClassicalFPP.SectionThree

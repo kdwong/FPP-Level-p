@@ -1,5 +1,6 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.LanglandsIntertwinerForms
-import LanglandsLean.RepresentationTheory.HarishChandra.SimpleQuotients
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleMultiplicity
 
 /-! Irreducible quotients selected by a compact type of multiplicity one. -/
 

@@ -19,7 +19,8 @@ open scoped TensorProduct
 
 set_option autoImplicit false
 set_option Elab.async false
-set_option maxHeartbeats 700000
+set_option maxHeartbeats 1250000
+set_option backward.isDefEq.respectTransparency.types false
 set_option backward.isDefEq.respectTransparency false
 
 namespace ClassicalFPP.SectionFour
@@ -47,7 +48,7 @@ wall. -/
 theorem twoLineWall_nonzero_on_compact_summand
     (y : I → ℝ) (τ : CompactType C) (label : I → G)
     (U : Subrepresentation (matrixBlockPointRepresentation label τ.action))
-    (V W : GKModule (lemma47SplitLeviPair y))
+    (V W : Representations (lemma47SplitLeviPair y))
     {E : Type} [AddCommGroup E] [Module ℂ E]
     (ev : V.V →ₗ[ℂ] E) (ev' : W.V →ₗ[ℂ] E)
     (j : WithConv ((ℂ ⊗[ℝ] lemma47SplitCompactCoordinate y) →ₐ[ℂ] ℂ) →* matrixBlockPoints label)
@@ -72,9 +73,9 @@ theorem twoLineWall_nonzero_on_compact_summand
     (hpar : ∀ Y : planeLie, Y.val 1 0 = 0 →
       ev.comp ((V.action.comp (lemma47TwoLineWallLie e s y hc)) Y) = ((u + 1) * Y.val 0 0) • ev)
     (hnorm : ∀ v, V.action (lemma47TwoLineWallLie e s y hc planeH) v = (p : ℂ) • v →
-      ev' (GKModule.linearMap A v) = ev v)
+      ev' (Representations.linearMap A v) = ev v)
     (hdetect : ∃ w ∈ U.toSubmodule, ev (f w) ≠ 0) :
-    ∃ w ∈ U.toSubmodule, GKModule.linearMap A (f w) ≠ 0 := by
+    ∃ w ∈ U.toSubmodule, Representations.linearMap A (f w) ≠ 0 := by
   let J := lemma47TwoLineWallLie e s y hc
   let a := e (.inl 0)
   let b := e (.inl 1)
@@ -136,16 +137,17 @@ theorem twoLineWall_nonzero_on_compact_summand
     apply LinearMap.ext
     intro v
     change V.action (J planeH) (g v) = g (originalCompactMatrixAction (r + 1) τ.action M v)
-    rw [hg, hg, ← hJ]
-    exact lemma47WallFramedIntertwiner_differential y V τ.action f₀ D₀ (Q * B) M hM v
+    have hd := lemma47WallFramedIntertwiner_differential y V τ.action f₀ D₀ (Q * B) M hM v
+    exact (congrArg₂ (fun Z w ↦ V.action Z w) hJ.symm (hg v)).trans
+      (hd.trans (hg (originalCompactMatrixAction (r + 1) τ.action M v)).symm)
   by_contra hzero
   have hz (v : Vec τ) (hv : v ∈ U.toSubmodule) :
-      GKModule.linearMap A (g v) = 0 := by
+      Representations.linearMap A (g v) = 0 := by
     by_contra hv'
     exact hzero ⟨ρ B₀ v, U.apply_mem_toSubmodule B₀ hv, hv'⟩
   have hker := twoLine_wall_detected_constituent
     (V.action.comp J) (W.action.comp J) ev ev' u p hp hu hu₁ hpar
-    (GKModule.linearMap A) (fun Y v ↦ (GKModule.morphism_intertwines A).1 (J Y) v)
+    (Representations.linearMap A) (fun Y v ↦ (Representations.morphism_intertwines A).1 (J Y) v)
     hnorm (originalCompactMatrixAction (r + 1) τ.action M) U.toSubmodule g hCartan hz hweights
   obtain ⟨v, hv, hne⟩ := hdetect
   have h := hker (U.apply_mem_toSubmodule B₀⁻¹ hv)

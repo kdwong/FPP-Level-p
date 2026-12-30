@@ -18,7 +18,7 @@ open SectionFour.RealPlane
 
 variable {B g I : Type*} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [Fintype I] [DecidableEq I]
-  {P : PairCoordinates B g}
+  {P : GKCoordinates B g} [P.Presentation]
 
 /-- A literal tensor-product realization of discrete planes of lowest
 circle weights `±k i`, twisted by the full compact character `chi`.
@@ -26,7 +26,7 @@ The defining equations specify the action on every vector, since the
 displayed family is a basis. In particular all compact components are
 retained. -/
 structure DiscretePlaneTensorRealization
-    (X : GKModule P) (k : I → ℕ)
+    (X : Representations P) (k : I → ℕ)
     (plane : I → g →ₗ⁅ℂ⁆ planeLie)
     (compact : I → planeOrthogonalCoordinateAlgebra →ₐc[ℂ] B)
     (chi : GroupLike ℂ B) where
@@ -45,7 +45,7 @@ structure DiscretePlaneTensorRealization
 
 namespace DiscretePlaneTensorRealization
 
-variable {X : GKModule P} {k : I → ℕ}
+variable {X : Representations P} {k : I → ℕ}
   {plane : I → g →ₗ⁅ℂ⁆ planeLie}
   {compact : I → planeOrthogonalCoordinateAlgebra →ₐc[ℂ] B}
   {chi : GroupLike ℂ B}

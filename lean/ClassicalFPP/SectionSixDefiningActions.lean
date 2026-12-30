@@ -28,8 +28,8 @@ local notation "oneRay" => (⟨1, Set.mem_Ici.mpr (zero_le_one (α := ℝ))⟩ :
 variable {A B g₀ l K : Type} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [LieRing l] [LieAlgebra ℂ l] [Group K]
-  {P : CartanPair A g₀} {M : PairCoordinates B l}
-  (N : NormalizedData P.pairCoordinates M) (Z : GKModule.{0} M)
+  {P : CartanPair A g₀} [P.pairCoordinates.Presentation] {M : GKCoordinates B l} [M.Presentation]
+  (N : NormalizedData P.pairCoordinates M) (Z : Representations.{0} M)
   (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
@@ -52,7 +52,7 @@ local notation "AdK" => ((pointRepresentation P.adjoint).comp κ : Representatio
 adjoint representation and its values on the real split lines. -/
 structure DefiningActions
     (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
-    (s : Fin R.f → ℂ ⊗[ℝ] g₀) (P : CartanPair A g₀) where
+    (s : Fin R.f → ℂ ⊗[ℝ] g₀) (P : CartanPair A g₀) [P.pairCoordinates.Presentation] where
   large : Representation ℂ K R.LargeSpace
   small : Representation ℂ (WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ)) R.SmallSpace
   orthogonal : ∀ k x y, R.smallForm (small (κ k) x) (small (κ k) y) = R.smallForm x y
@@ -73,17 +73,22 @@ def realBlock : (ℂ ⊗[ℝ] g₀) →ₗ[ℂ] Fin R.f → Fin R.f → ℂ :=
     ((LinearMap.proj (.inl (R.realAxis j)) : R.LargeSpace →ₗ[ℂ] ℂ).smulRight b)).comp
       G.rectangle.toLinearMap
 
+omit [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [TopologicalSpace K] [IsTopologicalGroup K]
+  [T2Space K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K] in
 theorem entries (i j : Fin R.f) :
     G.realBlock (s i) j = if i = j then Pi.basisFun ℂ _ i else 0 := by
   ext k
   simp only [realBlock, LinearMap.pi_apply, LinearMap.comp_apply,
     IntertwiningMap.toLinearMap_apply, G.lines, TensorProduct.lift.tmul,
-    LinearMap.smulRight_apply, Pi.smul_apply, LinearMap.proj_apply, smul_eq_mul]
+    LinearMap.smulRight_apply, LinearMap.proj_apply]
   by_cases he : i = j
   · subst j
     simp [Pi.basisFun_apply, Pi.single_apply, realAxis]
-  simp [Pi.basisFun_apply, Pi.single_apply, realAxis, he, Ne.symm he]
+  simp [Pi.basisFun_apply, realAxis, he, Ne.symm he]
 
+omit [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [TopologicalSpace K] [IsTopologicalGroup K]
+  [T2Space K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K] in
+include G in
 theorem vector_ne_zero (i : Fin R.f) : s i ≠ 0 := by
   intro hz
   have h : G.realBlock (s i) i = Pi.basisFun ℂ _ i :=

@@ -1,4 +1,4 @@
-import ClassicalFPP.SectionFiveQuaternionicOrdinaryLowest
+import AlgebraicFPP.Symplectic.QuaternionicLowestMember
 import ClassicalFPP.SectionFiveSites
 
 /-! The lowest type and multiplicity for the canonically retained rows of Proposition 5.2. -/
@@ -50,7 +50,7 @@ theorem quaternionicRetainedOrdinaryStandardModule_lowest_multiplicity_one
             (Fin δ.dim → ℂ) S.V) = 1 := by
   intro a s m lam δ hδ x
   have hrow := retained_weight_bound hβ hab
-  exact quaternionicResidualOrdinaryStandardModule_lowest_multiplicity_one
+  exact quaternionic_standard_lowest_once
     s m δ lam x hδ hrow.1 hrow.2
 
 end ClassicalFPP.SectionFive

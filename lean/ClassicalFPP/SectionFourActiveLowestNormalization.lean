@@ -25,6 +25,11 @@ private local instance (n : ℕ) :
     IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_complexification
 
 
+private theorem normalize_on_vector {U D : Type} [AddCommMonoid U] [Module ℂ U]
+    [AddCommMonoid D] [Module ℂ D] (ε : U →ₗ[ℂ] D) (c : ℂ) (hc : c ≠ 0)
+    (v : U) (w : D) (h : ε v = c • w) : ε (c⁻¹ • v) = w := by
+  rw [map_smul, h, inv_smul_smul₀ hc]
+
 variable {r : ℕ}
 local notation "Ax" => Fin (r + 1) ⊕ Fin (r + 1)
 local notation "w" => splitDiagonalWeights (R := ℝ) («I» := Fin (r + 1))
@@ -67,7 +72,7 @@ variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin (r + 1))
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
     (t : Lemma47SplitBlock R j b → ℂ) (ht : ∀ i, conj (t i) = t i)
 
 local notation "x" => (orig e d)
@@ -90,7 +95,7 @@ factor. All evaluations take values in the original coefficient. -/
 theorem prescribed_lowest_of_active (v : Ray) (i : Fin N) (k : Fin R → ℕ)
     (T : V₁ i false v ⟶ V₁ i true v)
     (h : ∀ w', active i k v w' →
-      ev₁ i true v (GKModule.linearMap T w') = ev₁ i false v w') :
+      ev₁ i true v (Representations.linearMap T w') = ev₁ i false v w') :
     PrescribedAdjacentLowestNormalization e d hd he S s href Z i t (v.val : ℂ) k T := by
   constructor
   · intro p _ hroot c hc F u'
@@ -107,15 +112,17 @@ theorem prescribed_lowest_of_active (v : Ray) (i : Fin N) (k : Fin R → ℕ)
       (leastLineDegree_moving m p q) f σ h₀ h₁ hσ hσ' hc u' hu)
 
 
+set_option maxHeartbeats 1100000 in
 /-- Remove the common nonzero scalar on the active lowest type. -/
 theorem prescribed_normalize_active (v : Ray) (i : Fin N) (k : Fin R → ℕ)
     (T : V₁ i false v ⟶ V₁ i true v) (c : ℂ) (hc : c ≠ 0)
     (h : ∀ w', active i k v w' →
-      ev₁ i true v (GKModule.linearMap T w') = c • ev₁ i false v w') :
+      ev₁ i true v (Representations.linearMap T w') = c • ev₁ i false v w') :
     ∃ z : ℂ, z ≠ 0 ∧ PrescribedAdjacentLowestNormalization e d hd he S s href Z i t
       (v.val : ℂ) k (z • T) := by
   refine ⟨c⁻¹, inv_ne_zero hc, prescribed_lowest_of_active e d hd he S s href Z t v i k _ ?_⟩
   intro w' hw
-  rw [GKModule.linearMap_smul, LinearMap.smul_apply, map_smul, h w' hw, inv_smul_smul₀ hc]
+  exact normalize_on_vector (ev₁ i true v) c hc (Representations.linearMap T w')
+    (ev₁ i false v w') (h w' hw)
 
 end ClassicalFPP.SectionFour

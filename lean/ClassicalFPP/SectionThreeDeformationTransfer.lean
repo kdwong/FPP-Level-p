@@ -1,11 +1,15 @@
 import ClassicalFPP.SectionThreeDeformation
+import AlgebraicFPP.HCFirstLevel
 
 noncomputable section
 
+open Langlands.HarishChandra
 open Representation UniversalEnvelopingAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct InnerProductSpace
 
 namespace ClassicalFPP.SectionThree
+
+universe w
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -70,16 +74,16 @@ theorem deformation_and_bottom_layer_transfer
     (Y : g₀) (u : isotypic μ kV) (w : isotypic τ kV)
     (hB : ∀ x y, ⟪B ((1 : ℂ) ⊗ₜ[ℝ] Y) x, y⟫_ℂ = ⟪x, B ((1 : ℂ) ⊗ₜ[ℝ] Y) y⟫_ℂ)
     (hne : ⟪w.val, B ((1 : ℂ) ⊗ₜ[ℝ] Y) u.val⟫_ℂ ≠ 0)
-    {A₀ g₁ V₁ : Type*} [CommRing A₀] [HopfAlgebra ℝ A₀]
+    {A₀ g₁ : Type w} [CommRing A₀] [HopfAlgebra ℝ A₀]
     [LieRing g₁] [LieAlgebra ℝ g₁] [FiniteDimensional ℝ g₁]
-    [LieAlgebra.IsSemisimple ℝ g₁] [AddCommGroup V₁] [Module ℂ V₁]
-    {P : CartanPair A₀ g₁} (X : HarishChandraAction P V₁) (D : CompactWeightData P)
-    (HX : X.InvariantHermitianForm) (μX τX : CompactType A₀)
-    (hμX : D.IsLowest X.compactAction μX) (hτX : D.IsNeighbor μX τX)
-    (bottom : J zeroRay →ₗ[ℂ] V₁) (c : ℝ) (hcnz : c ≠ 0)
+    [LieAlgebra.IsSemisimple ℝ g₁]
+    {P : CartanPair A₀ g₁} [RX : P.pairCoordinates.Presentation] (X : HC.{w} RX.pair) (D : CompactWeightData P)
+    (HX : ABPTV.InvariantHermitianForm (P := P) RX X) (μX τX : CompactType A₀)
+    (hμX : D.IsLowest (ABPTV.inCoordinates (P := P.pairCoordinates) RX X).coaction μX) (hτX : D.IsNeighbor μX τX)
+    (bottom : J zeroRay →ₗ[ℂ] X.obj.V) (c : ℝ) (hcnz : c ≠ 0)
     (hbottomU : ∀ v : isotypic μ kV,
-      bottom (q zeroRay ⟨v, hj zeroRay v⟩) ∈ μX.isotypic X.compactAction)
-    (hbottomT : ∀ v : isotypic τ (κ zeroRay), bottom v ∈ τX.isotypic X.compactAction)
+      bottom (q zeroRay ⟨v, hj zeroRay v⟩) ∈ μX.isotypic (ABPTV.inCoordinates (P := P.pairCoordinates) RX X).coaction)
+    (hbottomT : ∀ v : isotypic τ (κ zeroRay), bottom v ∈ τX.isotypic (ABPTV.inCoordinates (P := P.pairCoordinates) RX X).coaction)
     (hformU : ∀ v : isotypic μ kV,
       (HX.toForm (bottom (q zeroRay ⟨v, hj zeroRay v⟩))
         (bottom (q zeroRay ⟨v, hj zeroRay v⟩))).re =
@@ -88,7 +92,7 @@ theorem deformation_and_bottom_layer_transfer
     (hformT : ∀ v : isotypic τ (κ zeroRay),
       (HX.toForm (bottom v) (bottom v)).re = c * (H zeroRay v v).re) :
     (∃ v : isotypic τ (κ zeroRay), (H zeroRay v v).re < 0) ∧
-      IndefiniteOn HX.toForm (X.firstNoncompactLevel D) := by
+      IndefiniteOn HX.toForm (ABPTV.firstLevel RX D X) := by
   have hdim := selected_detecting_dimension_constant τ κ long fixed complement image factor injective
   letI : ∀ t, FiniteDimensional ℂ (isotypic τ (κ t)) := fun t ↦ (hdim t).1
   obtain ⟨v, hv⟩ := exists_negative_on_selected_compact_family
@@ -102,8 +106,8 @@ theorem deformation_and_bottom_layer_transfer
       (q zeroRay ⟨v₀, hj zeroRay v₀⟩)).re := by
     rw [hnorm]
     exact (re_inner_self_pos (𝕜 := ℂ) (x := v₀.val)).mpr hv₀'
-  have humem := X.isotypic_le_firstNoncompactLevel D hμX (Or.inl rfl) (hbottomU v₀)
-  have hvmem := X.isotypic_le_firstNoncompactLevel D hμX (Or.inr hτX) (hbottomT v)
+  have humem := ABPTV.isotypic_le_firstLevel RX X D hμX (Or.inl rfl) (hbottomU v₀)
+  have hvmem := ABPTV.isotypic_le_firstLevel RX X D hμX (Or.inr hτX) (hbottomT v)
   rcases lt_or_gt_of_ne hcnz with hcn | hcp
   · refine ⟨bottom v, hvmem, bottom (q zeroRay ⟨v₀, hj zeroRay v₀⟩), humem, ?_, ?_⟩
     · rw [hformT]

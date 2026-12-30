@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.CoinducedSections
 
 /-! Evaluation at the identity separates compact intertwiners into any

@@ -100,7 +100,7 @@ theorem splitWallLevi_tangent (T : AlgebraicGroupLieAlgebra ℂ (B x)) :
 include hφ hBx in
 /-- The actual relative parabolic in the wall Levi, with its inherited
 fine rational compact group and tangent inclusion. -/
-def lemma47SplitWallParabolicPair : PairCoordinates (B x) D where
+def lemma47SplitWallParabolicPair : GKCoordinates (B x) D where
   inclusion :=
     { toLinearMap := (O).inclusion.toLinearMap.codRestrict (D).toSubmodule (fun T ↦ by
         change ((O).inclusion T : g) ∈ p x

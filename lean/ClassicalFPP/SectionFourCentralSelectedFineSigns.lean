@@ -41,8 +41,8 @@ theorem centralSelectedFine_residual_signs
     (xi : C.Weight) (htheta : C.IsLeviHighestWeight theta xi)
     (hshift : originalNativeCompactWeight n (fun i ↦ (mu i : ℂ)) = xi + C.noncompactShift)
     {t : Type} [LieRing t] [LieAlgebra ℂ t]
-    (P : PairCoordinates (ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs mu) t)
-    (gamma : GKModule.{0} P) (weight : Module.Dual ℂ t)
+    (P : GKCoordinates (ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs mu) t) [P.Presentation]
+    (gamma : Representations.{0} P) (weight : Module.Dual ℂ t)
     (hgamma : OrdinaryInduction.IsFineAt gamma weight)
     (f : gamma.V →ₗ[ℂ] (Fin theta.dim → ℂ)) (hf : f ≠ 0)
     (hocc : (corestrictRationalComodule (L).toCoalgHom theta.action).coact.comp f =

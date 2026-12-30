@@ -1,8 +1,12 @@
+import AlgebraicFPP.HCBottomLayerApplications
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourCharacterTwistTypes
 import ClassicalFPP.SectionFourCharacterTwistForms
 import ClassicalFPP.BottomLayerApplications
 
 noncomputable section
+open Langlands.HarishChandra
 
 set_option backward.isDefEq.respectTransparency false
 
@@ -13,13 +17,13 @@ namespace ClassicalFPP.SectionFour
 
 universe u
 
-variable {A₀ B g₀ V : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
+variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
-  {P : CartanPair A₀ g₀} {D : CompactWeightData P}
-  {Q : ProperThetaStableParabolic P B} {C : BottomLayerCartan D Q}
-  {X : HarishChandraAction P V} (I : BottomLayerInput C X) (h23 : Theorem23Statement P)
+  [CommRing B] [HopfAlgebra ℂ B]
+  {P : CartanPair A₀ g₀} [ρP : P.pairCoordinates.Presentation] {D : CompactWeightData P}
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {C : BottomLayerCartan D Q}
+  {X : HC.{u} ρP.pair} (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement P)
 
 local notation "Z" => (I.selectedLevi h23)
 local notation "γ" => (Q.leviPairConjugation C.realAdjoint)
@@ -29,7 +33,7 @@ constituent transfers to the original irreducible module. Both full isotypic
 spaces and the form normalization are constructed by untwisting. -/
 theorem first_level_indefinite_of_selected_character_twist
     (χ : PairCharacter Q.leviPair) (hχ : χ.IsUnitary γ)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm ρP X) (hH : H.Nondegenerate)
     (b : (pairCharacterTwist χ (Z).inducing).InvariantHermitianForm γ)
     (hb : b.toForm.Nondegenerate)
     (σ : LeviCompactType B) (τ : CompactType A₀) (Δ : C.Weight)
@@ -43,14 +47,15 @@ theorem first_level_indefinite_of_selected_character_twist
     (v : (characterTwistLeviType χ.value σ).isotypic
       (pairCharacterTwist χ (Z).inducing).coaction)
     (hopposite : (b.toForm u u).re * (b.toForm v v).re < 0) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel ρP D X) := by
   let b₀ : (Z).LeviForm := pairCharacterUntwistForm χ γ hχ (Z).inducing b
   have hU := characterTwistLeviType_isotypic χ.value (Z).lowestType (Z).inducing.coaction
   have hT := characterTwistLeviType_isotypic χ.value σ (Z).inducing.coaction
   let u₀ : (Z).lowestType.isotypic (Z).inducing.coaction :=
-    ⟨u.val, by rw [← hU]; exact u.property⟩
+    ⟨u.val, by rw [← hU, ← pairCharacterTwist_coaction χ (Z).inducing]; exact u.property⟩
   let v₀ : σ.isotypic (Z).inducing.coaction :=
-    ⟨v.val, by rw [← hT]; exact v.property⟩
+    ⟨v.val, by rw [← hT, ← pairCharacterTwist_coaction χ (Z).inducing]; exact v.property⟩
+  rw [pairCharacterTwist_coaction] at hσ
   have hocc : σ.Occurs (Z).inducing.coaction :=
     (characterTwistLeviType_occurs_iff χ.value σ (Z).inducing.coaction).mp hσ
   exact I.first_level_indefinite h23 H hH b₀ hb σ τ Δ hocc hσweight hdom hτweight

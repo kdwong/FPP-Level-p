@@ -32,7 +32,7 @@ private local instance : IsKilling ℂ G := isKilling_complexification
 content centralizer acting through the original adjoint coaction. -/
 def quaternionicContentCompactLeviAmbientPair
     (α : Weight p) (β : Weight q) :
-    PairCoordinates (quaternionicContentCompactLeviCoordinateAlgebra α β) G where
+    GKCoordinates (quaternionicContentCompactLeviCoordinateAlgebra α β) G where
   inclusion := (P).inclusion.comp
     (coordinateTangentMap (quaternionicContentCompactLeviRestriction α β).hom)
   adjoint := letI := (P).adjoint
@@ -40,7 +40,7 @@ def quaternionicContentCompactLeviAmbientPair
 
 def quaternionicContentCompactLeviRestrictionPair
     (α : Weight p) (β : Weight q) :
-    PairCoordinates.CompactRestriction (P).pairCoordinates
+    GKCoordinates.CompactRestriction (P).pairCoordinates
       (quaternionicContentCompactLeviAmbientPair α β) where
   coordinate := (quaternionicContentCompactLeviRestriction α β).hom
   tangent := coordinateTangentMap (quaternionicContentCompactLeviRestriction α β).hom

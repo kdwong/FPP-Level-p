@@ -1,3 +1,4 @@
+import ClassicalFPP.OrdinaryCompactMultiplicity
 import ClassicalFPP.SectionFourLemma47Normalization
 import ClassicalFPP.SectionFourLemma47CompactKernel
 import ClassicalFPP.OrdinaryCompactReciprocity
@@ -30,8 +31,8 @@ local notation "p" => lemma47OriginalSplitParabolicLie n d
 local notation "M" => lemma47SplitLeviPair d
 local notation "N" => lemma47SplitNormalizedData d
 
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
-local instance : IsKilling ℂ g := isKilling_complexification
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ g := isKilling_complexification
 
 /-- Each vector in the intersection of the parabolic and the ambient
 compact tangent algebras is a tangent vector of the compact stabilizer. -/
@@ -51,7 +52,7 @@ theorem lemma47SplitParabolic_tangent_intersection (x : (p))
 actual normalized split flag parabolic. -/
 theorem lemma47SplitParameterEvaluation_bijective
     (χ : PairCharacter (N).parabolicData.parabolicPair)
-    (Z : GKModule (M)) {V : Type} [AddCommGroup V] [Module ℂ V]
+    (Z : Representations (M)) {V : Type} [AddCommGroup V] [Module ℂ V]
     (c : TauCeti.Comodule ℂ A V) :
     Function.Bijective ((N).parameterEvaluationCompactHom (K).preservesBracket χ Z c) := by
   have hs : (p).toSubmodule ⊔ (K).inclusion.range.toSubmodule = ⊤ :=
@@ -62,6 +63,9 @@ theorem lemma47SplitParameterEvaluation_bijective
   have hspan : (p).toSubmodule ⊔ (K).k.toSubmodule = ⊤ := by
     rw [← show (K).inclusion.range = (K).k from (K).range_eq_fixed]
     exact hs
+  have hc : X.coaction = c := (K).compactRationalModule_coaction hA c
+  refine Eq.mp (congrArg (fun b : TauCeti.Comodule ℂ A V ↦
+    Function.Surjective ((N).parameterEvaluationCompactHom (K).preservesBracket χ Z b)) hc) ?_
   exact (N).parameterEvaluationCompactHom_surjective_of_tangent_intersection (K).preservesBracket χ Z
     (K).k ((K).compactLiePair hA) X ((K).compactLiePair_inclusion hA)
     ((K).compactLiePair_adjoint hA) (K).adjoint_differential hspan
@@ -73,7 +77,7 @@ stabilizer, the compact multiplicity in normalized induction is the
 dimension of the intertwiner space to the original inducing module. -/
 theorem lemma47SplitParameterEvaluation_finrank
     (χ : PairCharacter (N).parabolicData.parabolicPair) (hχ : (χ.value : B) = 1)
-    (Z : GKModule (M)) {V : Type} [AddCommGroup V] [Module ℂ V]
+    (Z : Representations (M)) {V : Type} [AddCommGroup V] [Module ℂ V]
     (c : TauCeti.Comodule ℂ A V) :
     letI := c
     letI : TauCeti.Comodule ℂ B V :=
@@ -82,24 +86,8 @@ theorem lemma47SplitParameterEvaluation_finrank
     letI := S.coaction
     letI := Z.coaction
     Module.finrank ℂ (TauCeti.Comodule.Hom ℂ A V S.V) =
-      Module.finrank ℂ (TauCeti.Comodule.Hom ℂ B V Z.V) := by
-  let _ := c
-  let _ : TauCeti.Comodule ℂ B V :=
-    Corestrict (lemma47SplitCompactComplexRestriction d).toCoalgHom
-  let S := ((N).parameterFunctor χ (K).preservesBracket).obj Z
-  let W := pairCharacterTwist χ ((N).inflationFunctor.obj Z)
-  let _ := S.coaction
-  let _ := W.coaction
-  let f : TauCeti.Comodule.Hom ℂ A V S.V →ₗ[ℂ] TauCeti.Comodule.Hom ℂ B V W.V :=
-    (N).parameterEvaluationCompactHom (K).preservesBracket χ Z c
-  have hBij : Function.Bijective f := lemma47SplitParameterEvaluation_bijective d χ Z c
-  have hc : W.coaction = Z.coaction :=
-    (N).parameterFibre_coaction_eq χ Z hχ
-  let dim (δ : TauCeti.Comodule ℂ B Z.V) : ℕ :=
-    letI := δ
-    Module.finrank ℂ (TauCeti.Comodule.Hom ℂ B V Z.V)
-  have he : Module.finrank ℂ (TauCeti.Comodule.Hom ℂ A V S.V) = dim W.coaction :=
-    (LinearEquiv.ofBijective f hBij).finrank_eq
-  exact he.trans (congrArg dim hc)
+      Module.finrank ℂ (TauCeti.Comodule.Hom ℂ B V Z.V) :=
+  (N).parameterEvaluation_finrank (K).preservesBracket χ hχ Z c
+    (lemma47SplitParameterEvaluation_bijective d χ Z c)
 
 end ClassicalFPP.SectionFour

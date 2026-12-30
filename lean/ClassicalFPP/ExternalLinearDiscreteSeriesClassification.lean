@@ -34,8 +34,8 @@ zero infinitesimal extension to the target Cartan pair. -/
 def squareOneModuleAlong
     {B T h : Type*} [CommRing B] [HopfAlgebra ℂ B]
     [CommRing T] [HopfAlgebra ℂ T] [LieRing h] [LieAlgebra ℂ h]
-    (P : PairCoordinates T h) (r : B →ₐc[ℂ] T) (chi : GroupLike ℂ B)
-    (hchi : (chi : B) ^ 2 = 1) : GKModule.{0} P :=
+    (P : GKCoordinates T h) [P.Presentation] (r : B →ₐc[ℂ] T) (chi : GroupLike ℂ B)
+    (hchi : (chi : B) ^ 2 = 1) : Representations.{0} P :=
   squareOneGKModule P ⟨r (chi : B), chi.isGroupLikeElem_val.map r⟩ (by
     change r (chi : B) ^ 2 = 1
     rw [← map_pow, hchi, map_one])
@@ -48,8 +48,8 @@ variable {A₀ B O₀ T g₀ QI : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [CommRing O₀] [HopfAlgebra ℝ O₀]
-  [CommRing T] [HopfAlgebra ℂ T] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P}
+  [CommRing T] [HopfAlgebra ℂ T] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P}
   {C : BottomLayerCartan D Q} {alpha : Module.Dual ℂ D.h}
   {G : CartanGeometry Q D C alpha}
   [Fintype QI] [DecidableEq QI]
@@ -62,7 +62,7 @@ whose paired-plane matrices are identities. The one-dimensional
 orthogonal factors give all its remaining components. -/
 def HasLineCharacter
     (coordinates : LinearLeviCoordinates F I.leviPair)
-    (K : HalfRootData I) (gamma : GKModule.{0} I.cartanPair)
+    (K : HalfRootData I) (gamma : Representations.{0} I.cartanPair)
     (chi : GroupLike ℂ (ℂ ⊗[ℝ] O₀)) : Prop :=
   ∀ p : T →ₐ[ℂ] ℂ,
     (∀ q : LinearLeviPlaneIndices F,
@@ -89,7 +89,7 @@ def LinearDiscreteSeriesClassificationStatement : Prop :=
         ((LinearLeviCoordinates.plane F I.leviPair coordinates q) (LieSubalgebra.inclusion G.cartan_le_ordinaryLevi H))
       X 0 1 = 0 ∧ X 1 0 = 0) →
     ∀ K : HalfRootData I, K.Proposition42ForwardStatement →
-    ∀ gamma : GKModule.{0} I.cartanPair,
+    ∀ gamma : Representations.{0} I.cartanPair,
       IsFineAt gamma (G.lambda - G.rhoU) →
     ∀ (chi : GroupLike ℂ (ℂ ⊗[ℝ] O₀)), (chi : ℂ ⊗[ℝ] O₀) ^ 2 = 1 →
       I.HasLineCharacter F coordinates K gamma chi →
@@ -112,11 +112,11 @@ theorem prescribed_quotient_with_discrete_planes
         ((LinearLeviCoordinates.plane F I.leviPair coordinates q) (LieSubalgebra.inclusion G.cartan_le_ordinaryLevi H))
       X 0 1 = 0 ∧ X 1 0 = 0)
     (K : HalfRootData I) (h42 : K.Proposition42ForwardStatement)
-    (gamma : GKModule.{0} I.cartanPair)
+    (gamma : Representations.{0} I.cartanPair)
     (hgamma : IsFineAt gamma (G.lambda - G.rhoU))
     (chi : GroupLike ℂ (ℂ ⊗[ℝ] O₀)) (hchi : (chi : ℂ ⊗[ℝ] O₀) ^ 2 = 1)
     (hcompensated : I.HasLineCharacter F coordinates K gamma chi)
-    (nu : Module.Dual ℂ G.splitSpace) (X : GKModule.{0} P.pairCoordinates)
+    (nu : Module.Dual ℂ G.splitSpace) (X : Representations.{0} P.pairCoordinates)
     (hquotient : ComparisonData.IsPrescribedQuotient X
       (I.data.ordinaryFrom (I.data.discreteCoefficient K.tau gamma) nu)) :
     Nonempty (DiscretePlaneTensorRealization

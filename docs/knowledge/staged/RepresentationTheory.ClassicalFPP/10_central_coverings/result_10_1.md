@@ -33,4 +33,4 @@ lean:
 
 The abstract descent argument requires compatibility of the induction complexes with inflation and descent of the simple inducing datum, also on weakly good walls.
 
-[`centralKernel_descent`](../../../../../lean/ClassicalFPP/CentralDescent.lean#L29)
+[`centralKernel_descent`](../../../../../lean/ClassicalFPP/CentralDescent.lean#L30)

@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourLemma44Compact
 import ClassicalFPP.ExternalFineLanglandsQuotient
 import ClassicalFPP.SectionFourCentralOrdinaryInductionGeometry
@@ -20,6 +22,7 @@ Reference: FPP_Classical_Revised.tex, Lemma `centralnormal`.
 -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped Classical TensorProduct BigOperators
@@ -62,11 +65,11 @@ signs and b trivial lines. The ordinary parabolic is chosen together with
 the dominant real continuous parameter. The Lie maps and full compact
 maps are those of the actual central ordinary Levi. -/
 def CentralPlaneInducingDatum
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HarishChandraAction (originalSymplecticCartanPair n) V) : Prop :=
+
+    (Y : HC.{0} (splitSymplecticPresentation n).pair) : Prop :=
   ∃ J : OrdinaryInduction.SRV.InductionGeometry (G) (O) (T),
     (I).SameCompactRestrictions J ∧
-    ∃ (Z : GKModule.{0} J.leviPair)
+    ∃ (Z : Representations.{0} J.leviPair)
       (S : Finset (centralOrdinaryLineIndices (n := n) s))
       (nu : Module.Dual ℂ (G).splitSpace),
       S.card = j ∧ J.IsDominant nu ∧
@@ -75,7 +78,7 @@ def CentralPlaneInducingDatum
       Nonempty (OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ ↦ 2)
         (OrdinaryInduction.LinearLeviCoordinates.plane (F) (P) (coordinates))
         (coordinates).compact (centralOrdinarySubsetSign s hs S)) ∧
-      OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule
+      OrdinaryInduction.ComparisonData.IsPrescribedQuotient (ABPTV.inCoordinates (splitSymplecticPresentation n) Y)
         (J.data.ordinaryFrom Z nu)
 
 end Planes
@@ -89,15 +92,15 @@ def CentralNormalInductionStatement
     (hlen : 2 * s + j + b = n)
     (hform : ∀ i, mu i =
       if i.val < s + j then 1 else if i.val < s + j + b then 0 else -1) : Prop :=
-  ∀ (V : Type) [AddCommGroup V] [Module ℂ V]
-    (Y : HarishChandraAction (originalSymplecticCartanPair n) V)
+  ∀
+    (Y : HC.{0} (splitSymplecticPresentation n).pair)
     (delta : CompactType (compactSymplecticCoordinateAlgebra n)),
-    Y.IsIrreducible →
-    (originalNativeCompactWeightData n).IsLowest Y.compactAction delta →
+    (ABPTV.inCoordinates (splitSymplecticPresentation n) Y).IsIrreducible →
+    (originalNativeCompactWeightData n).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) Y).coaction delta →
     (originalNativeCompactWeightData n).IsHighestWeight delta
       (originalNativeCompactWeight n (fun i ↦ (mu i : ℂ))) →
     ∀ psi : Module.Dual ℂ (originalNativeFullCartan n),
-      Y.HasInfinitesimalCharacter
+      HasInfinitesimalCharacter Y.obj.lieAction
         ((originalLowestPositiveCartan n mu hmu).centralCharacter psi) →
       (∀ i, ((originalNativeFullWeightBasis n).repr psi i).im = 0) →
       if hpos : 0 < s then
@@ -106,7 +109,7 @@ def CentralNormalInductionStatement
         ∃ (S : Set.powersetCard (Fin n) j) (nu : Module.Dual ℂ (Fin n → ℂ)),
           OrdinaryInduction.ZeroFinePrincipalData.IsDominant nu ∧
           (∀ i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate nu i).im = 0) ∧
-          OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule
+          OrdinaryInduction.ComparisonData.IsPrescribedQuotient (ABPTV.inCoordinates (splitSymplecticPresentation n) Y)
             ((originalZeroFinePrincipalData n).principal
               (zeroFineSignModule (zeroSignCartanPair n)
                 (∏ i ∈ S.val, Multiplicative.ofAdd (Pi.single i 1))) nu)

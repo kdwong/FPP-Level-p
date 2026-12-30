@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactHighestWeight
 
 /-! Comparison with a compact representation having a specified highest line.

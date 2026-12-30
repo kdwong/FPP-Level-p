@@ -115,26 +115,20 @@ theorem centralContentIntermediate_noncompactShift_coefficients :
     congrFun (zeroFirstProductAxes_zero_grading c) i
   have hm (i : Fin r) : m (a.symm (.inl i)) = signedContent ν i :=
     congrFun (centralContentIntermediate_central μ hμ) i
-  have hb (i : Fin r) : |m (a.symm (.inl i))| ≤ 1 / 2 := by
-    have h := hc i
-    change centralContentValue (d (a.symm (.inl i))) = 0 at h
-    change |centralContentIntermediateValue (d (a.symm (.inl i)))| ≤ 1 / 2
-    unfold centralContentValue centralContentIntermediateValue at *
-    split_ifs at * <;> simp_all [abs_le] <;> linarith
+  have hb (i : Fin r) : |m (a.symm (.inl i))| ≤ 1 / 2 :=
+    (centralContentValue_eq_zero (d (a.symm (.inl i)))).mp (hc i)
   have he (j : Fin k) : m (a.symm (.inr j)) = c (a.symm (.inr j)) :=
     congrFun (centralContentIntermediate_exterior μ) j
-  have hes (j : Fin k) : c (a.symm (.inr j)) = -1 ∨ c (a.symm (.inr j)) = 1 := by
-    have hn : c (a.symm (.inr j)) ≠ 0 := zeroContentProductAxes_nonzero c j
-    rcases centralContentValue_values (d (a.symm (.inr j))) with h | h | h
-    · exact Or.inl h
-    · exact (hn h).elim
-    · exact Or.inr h
-  have hsign {x y : ℝ} (hx : |x| ≤ 1 / 2) (hy : y = -1 ∨ y = 1) :
+  have hes (j : Fin k) : 1 / 2 < |c (a.symm (.inr j))| :=
+    centralContentValue_exterior (d (a.symm (.inr j))) (zeroContentProductAxes_nonzero c j)
+  have hsign {x y : ℝ} (hx : |x| ≤ 1 / 2) (hy : 1 / 2 < |y|) :
       gradingSign (x + y) = gradingSign y := by
     obtain ⟨hx₁, hx₂⟩ := abs_le.mp hx
-    rcases hy with rfl | rfl
-    · rw [gradingSign_of_neg (by linarith), gradingSign_of_neg (by norm_num)]
-    · rw [gradingSign_of_pos (by linarith), gradingSign_of_pos (by norm_num)]
+    rcases le_total 0 y with h | h
+    · rw [abs_of_nonneg h] at hy
+      rw [gradingSign_of_pos (by linarith), gradingSign_of_pos (by linarith)]
+    · rw [abs_of_nonpos h] at hy
+      rw [gradingSign_of_neg (by linarith), gradingSign_of_neg (by linarith)]
   have hsplit (z : Fin n → ℤ) : (∑ j, z j) =
       (∑ i : Fin r, z (a.symm (.inl i))) + (∑ j : Fin k, z (a.symm (.inr j))) := by
     rw [show (∑ j : Fin n, z j) = ∑ j : Fin r ⊕ Fin k, z (a.symm j) from
@@ -166,7 +160,7 @@ theorem centralContentIntermediate_noncompactShift_coefficients :
 include hμ in
 /-- The intermediate parabolic has the same restricted nilradical
 half-sum on the central Cartan as the original fine parabolic. The
-exterior axes have absolute intermediate grade one and their
+exterior axes have absolute content greater than one half, so their
 contributions on the central Cartan cancel. -/
 theorem centralContentIntermediate_rhoU
     (hm : m ≠ 0) (h₀ : signedContent ν ≠ 0) :
@@ -187,18 +181,7 @@ theorem centralContentIntermediate_rhoU
     rw [← zeroContentProductAxes_zero c i]
     exact (congrFun (centralContentIntermediate_central μ hμ) i).symm
   have he (i : Fin k) : 1 / 2 < |m ((e).symm (.inl i))| := by
-    have h := congrFun (centralContentIntermediate_exterior μ) i
-    change m ((e).symm (.inl i)) = c ((e).symm (.inl i)) at h
-    rw [h]
-    have hn := zeroContentProductAxes_nonzero c i
-    rcases centralContentValue_values (d ((e).symm (.inl i))) with h | h | h
-    · change c ((e).symm (.inl i)) = -1 at h
-      rw [h]
-      norm_num
-    · exact False.elim (hn h)
-    · change c ((e).symm (.inl i)) = 1 at h
-      rw [h]
-      norm_num
+    exact fineExterior_abs_gt_half μ i
   exact h₁.trans ((congrArg (fun t : ℤ ↦ (1 / 2 : ℂ) * (t : ℂ))
     (centralFineHalfSum_coordinates μ hμ m hc he a)).trans h₂.symm)
 

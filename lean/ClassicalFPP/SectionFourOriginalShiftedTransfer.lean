@@ -1,8 +1,12 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourShiftedLowestTransfer
 import ClassicalFPP.SectionFourOriginalDirectionalTransfer
 import ClassicalFPP.SectionFourOriginalTwistLowest
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -14,8 +18,8 @@ namespace ClassicalFPP.SectionFour
 attribute [local instance] LieRing.ofAssociativeRing
 
 variable {n : ℕ}
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) :=
   isKilling_complexification
 
 variable (μ : Fin (n + 1) → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
@@ -35,10 +39,10 @@ determinant twist transfers to the first noncompact level of the same
 ambient module. In particular, the initial lowest type need not be the
 one used to select the Levi datum in Theorem 2.3. -/
 theorem original_shifted_directional_first_level_indefinite
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction (P) V}
-    (I : BottomLayerInput (C) X) (h23 : Theorem23Statement (P))
+    {X : HC.{0} (splitSymplecticPresentation (n + 1)).pair}
+    (I : ABPTV.BottomLayerInput (C) X) (h23 : ABPTV.Theorem23Statement (P))
     (hPRV : OriginalRationalTensorOccurrenceStatement n)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate)
     (b : (pairCharacterTwist χ (I.selectedLevi h23).inducing).InvariantHermitianForm
       ((Q).leviPairConjugation (C).realAdjoint))
     (hb : b.toForm.Nondegenerate)
@@ -62,7 +66,7 @@ theorem original_shifted_directional_first_level_indefinite
     (v : (characterTwistLeviType (χ).value σ₁).isotypic
       (pairCharacterTwist χ (I.selectedLevi h23).inducing).coaction)
     (hopposite : (b.toForm u u).re * (b.toForm v v).re < 0),
-    IndefiniteOn H.toForm (X.firstNoncompactLevel (D)) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel (splitSymplecticPresentation (n + 1)) (D) X) := by
   intro w₀ w₁ hlow hσ₁ hweight₁ u v hopposite
   have hlow₀ := original_commonTwist_lowest_untwist (n + 1) μ hμ hc (C)
     (I.selectedLevi h23).inducing (I.selectedLevi h23).irreducible σ₀

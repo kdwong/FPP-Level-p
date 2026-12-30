@@ -16,7 +16,7 @@ variable {A₀ A₁ A₂ G H A V : Type u} {g : Type*}
   [CommRing A₂] [HopfAlgebra ℝ A₂] [Group G] [Group H]
   [Ring A] [Algebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
   [AddCommGroup V] [Module ℂ V] [Module A V] [IsScalarTower ℂ A V] [IsSimpleModule A V]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₂) g} (X : GKModule.{u} P)
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₂) g} [P.Presentation] (X : Representations.{u} P)
   [Module A X.V] [IsScalarTower ℂ A X.V]
   (ε₂ : H →* WithConv ((ℂ ⊗[ℝ] A₂) →ₐ[ℂ] ℂ))
   (hε₂ : SeparatingPointFamily fun h => (ε₂ h).ofConv)
@@ -43,8 +43,8 @@ theorem exists_irreducible_harishChandra_multiplicityFactor
     (h₁ : ∀ k m, κ₁ k • m = atPoint (ε (k, 1)).ofConv c m)
     (h₂ : ∀ k m, atPoint (ε₂ k).ofConv X.coaction m = atPoint (ε (1, k)).ofConv c m) :
     ∃ (v : V) (hv : v ≠ 0),
-      (multiplicityGKModule (A := A) (V := V) X ε₂ hε₂ v hv).IsHarishChandra ∧
-      (multiplicityGKModule (A := A) (V := V) X ε₂ hε₂ v hv).IsIrreducible := by
+      (multiplicityGK (A := A) (V := V) X ε₂ hε₂ v hv).IsHarishChandra ∧
+      (multiplicityGK (A := A) (V := V) X ε₂ hε₂ v hv).IsIrreducible := by
   let : Nontrivial V := IsSimpleModule.nontrivial A V
   obtain ⟨τ, hτ⟩ := exists_occurring_compactType d₁
   let _ := τ.action
@@ -59,8 +59,8 @@ theorem exists_irreducible_harishChandra_multiplicityFactor
     ⟨f.toLinearMap, fun k => LinearMap.ext fun w =>
       (atPoint_natural (ε₁ k).ofConv f.toLinearMap f.map_coact w).symm.trans (hd₁ k (f w))⟩
   exact ⟨f v, hv,
-    multiplicityGKModule_isHarishChandra (A := A) (V := V) X ε₂ hε₂
+    multiplicityGK_isHarishChandra (A := A) (V := V) X ε₂ hε₂
       (f v) hv c hadm ε hε hc κ₁ h₁ h₂ π ⟨F ⊗ₜ[ℂ] v, rfl⟩,
-    multiplicityGKModule_irreducible (A := A) (V := V) X ε₂ hε₂ (f v) hv⟩
+    multiplicityGK_irreducible (A := A) (V := V) X ε₂ hε₂ (f v) hv⟩
 
 end ClassicalFPP

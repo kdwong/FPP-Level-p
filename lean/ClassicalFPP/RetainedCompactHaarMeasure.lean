@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.MeasureTheory.Group.ModularCharacter
 
 /-! # Right invariance of Haar measure on a compact group -/

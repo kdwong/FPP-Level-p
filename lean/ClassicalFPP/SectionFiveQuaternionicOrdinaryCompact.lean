@@ -1,3 +1,8 @@
+import AlgebraicFPP.Symplectic.FixedTangent
+import AlgebraicFPP.Symplectic.QuaternionicLevis
+import AlgebraicFPP.Symplectic.RealStabilizer
+import AlgebraicFPP.SphericalStabilizerIntegral
+import SharedGK.Modules.Subpairs
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryParabolic
 import ClassicalFPP.SplitAdjointCompactIntersection
 import ClassicalFPP.SectionFiveQuaternionicLieCentralizer
@@ -56,13 +61,30 @@ local notation "K" => quaternionicLieCentralizerAmbientPair (s + m) s H
 local notation "r" => quaternionicLieCentralizerRestrictionPair (s + m) s H
 local notation "hH" => quaternionicLieCentralizerAmbientPair_fixes (s + m) s H
 
+open ABPTV
+
+/-- The real split element has a compact real stabilizer. -/
+instance (priority := 100) quaternionicResidualOrdinaryCompactPresentation :
+    (K).Presentation := by
+  let π := (quaternionicLieCentralizerRestriction (s + m) s H).hom
+  have hs : Function.Surjective π := quaternionicLieCentralizerRestriction_surjective _ _ _
+  letI := quaternionicCompactProductCoordinate_finiteType (p := s + m) («q» := s)
+  letI : Algebra.FiniteType ℂ B := Algebra.FiniteType.of_surjective π.toAlgHom hs
+  have hc := CompactMultiplicity.real_stabilizer_kernel
+    (originalQuaternionicSymplecticCartanPair_real (s + m) s) S π
+    (quaternionicLieCentralizerRestriction_kernel (s + m) s H)
+  let γ := CoordinateConjugation.complexification
+    (quaternionicCompactProductCoordinateAlgebra (s + m) s)
+  exact compactRestrictionPresentation («P» := P) (r) hs
+    ((quaternionicProductRealization (s + m) s).subgroup_reductive
+      (CompactRealization.quotient_points π hs) (γ.quotient π hs hc)
+      π hs (γ.quotient_apply π hs hc))
+
 /-- The original adjoint representation restricted to the full compact
 split-element centralizer. -/
-abbrev quaternionicResidualOrdinaryAdjointModule : GKModule K :=
-  GKModule.restrictedAdjoint (P).pairCoordinates K r
+abbrev quaternionicResidualOrdinaryAdjointModule : Representations K :=
+  Representations.restrictedAdjoint (P).pairCoordinates K r
     (P).preservesBracket (P).adjoint_differential
-
-local notation "X" => quaternionicResidualOrdinaryAdjointModule s m d
 
 /-- On the original compact algebra, the ordinary parabolic is exactly
 the centralizer of its split element. -/
@@ -76,19 +98,8 @@ theorem quaternionicResidualOrdinaryParabolic_compact_iff (x : G) (hx : x ∈ (P
 /-- The tangent algebra of the actual compact stabilizer centralizes
 the original ordinary split element. -/
 theorem quaternionicResidualOrdinaryCompact_inclusion_commutes
-    (D : AlgebraicGroupLieAlgebra ℂ B) : ⁅H, (K).inclusion D⁆ = 0 := by
-  have h1 : tangentFunctional B D 1 = 0 := by
-    change Coalgebra.counit (R := ℂ) (D.val 1) = 0
-    rw [D.val.map_one_eq_zero, map_zero]
-  have hd := LinearMap.congr_fun ((X).differential D) H
-  change ⁅(K).inclusion D, H⁆ =
-    LinearMap.tensorComponent (tangentFunctional B D) ((K).adjoint.coact H) at hd
-  have hc := congrArg
-    (fun z : G ⊗[ℂ] B ↦ LinearMap.tensorComponent (tangentFunctional B D) z) hH
-  have hz : LinearMap.tensorComponent (tangentFunctional B D) ((K).adjoint.coact H) = 0 :=
-    hc.trans (by rw [LinearMap.tensorComponent_tmul, h1, zero_smul])
-  exact (lie_skew H ((K).inclusion D)).symm.trans
-    ((congrArg Neg.neg (hd.trans hz)).trans (neg_zero))
+    (D : AlgebraicGroupLieAlgebra ℂ B) : ⁅H, (K).inclusion D⁆ = 0 :=
+  ABPTV.compactRestriction_commutes («P» := P) (r) H hH D
 
 private theorem ordinaryCompact_inclusion_mem (D : AlgebraicGroupLieAlgebra ℂ B) :
     (K).inclusion D ∈ q := by
@@ -103,25 +114,17 @@ def quaternionicResidualOrdinaryParabolicSubcomodule :
     letI := (K).adjoint
     TauCeti.Subcomodule ℂ B G := by
   letI := (K).adjoint
-  letI := (X).coaction
+  have hb := ABPTV.compactRestriction_bracket («P» := P) (r)
   let U := ⨆ a : {a : ℝ // 0 ≤ a},
-    OrdinaryInduction.fixedActionEigenspace X H hH (a.val : ℂ)
+    fixedAdjointEigenspace (K).adjoint hb H hH (a.val : ℂ)
   have hU : U.toSubmodule = (q).toSubmodule := by
-    simp only [U, TauCeti.Subcomodule.iSup_toSubmodule]
-    change (⨆ a : {a : ℝ // 0 ≤ a},
-      (OrdinaryInduction.fixedActionEigenspace X H hH (a.val : ℂ)).toSubmodule) =
-      ⨆ a : {a : ℝ // 0 ≤ a}, (LieAlgebra.ad ℂ G H).eigenspace (a.val : ℂ)
-    congr 1
-    funext a
-    ext v
-    exact (OrdinaryInduction.mem_fixedActionEigenspace X H hH (a.val : ℂ) v).trans
-      Module.End.mem_eigenspace_iff.symm
+    simp only [U, TauCeti.Subcomodule.iSup_toSubmodule, fixedAdjointEigenspace_toSubmodule] <;> rfl
   refine TauCeti.Subcomodule.ofSubmodule (q).toSubmodule ?_
   rw [← hU]
   exact fun _ hx ↦ U.coact_mem hx
 
 /-- The ordinary parabolic with the full actual rational compact stabilizer. -/
-def quaternionicResidualOrdinaryParabolicPair : PairCoordinates B q where
+def quaternionicResidualOrdinaryParabolicPair : GKCoordinates B q where
   inclusion :=
     { toFun D := ⟨(K).inclusion D, ordinaryCompact_inclusion_mem s m d D⟩
       map_add' D E := Subtype.ext ((K).inclusion.map_add D E)
@@ -140,5 +143,13 @@ theorem quaternionicResidualOrdinaryParabolicPair_adjoint :
         (K).adjoint.coact.comp (q).incl.toLinearMap :=
   letI := (K).adjoint
   (quaternionicResidualOrdinaryParabolicSubcomodule s m d).subtype.map_coact
+
+instance (priority := 100) quaternionicResidualOrdinaryParabolicPresentation :
+    (quaternionicResidualOrdinaryParabolicPair s m d).Presentation :=
+  GKCoordinates.Presentation.subalgebra («P» := K)
+    (quaternionicResidualOrdinaryCompactPresentation s m d)
+    (quaternionicResidualOrdinaryParabolicPair s m d)
+    (quaternionicResidualOrdinaryParabolicPair_inclusion s m d)
+    (quaternionicResidualOrdinaryParabolicPair_adjoint s m d)
 
 end ClassicalFPP.SectionFive

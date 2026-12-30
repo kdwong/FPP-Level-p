@@ -1,3 +1,6 @@
+import AlgebraicFPP.Symplectic.RelativeCartanParameter
+import AlgebraicFPP.Symplectic.RelativeCharacterAtProjection
+import AlgebraicFPP.NestedCharacter
 import ClassicalFPP.SectionFourContentTransformStages
 import ClassicalFPP.SectionFourNestedRelativeCharacters
 import ClassicalFPP.SectionFourNestedRelativeCartanProjection
@@ -54,10 +57,18 @@ def contentStagesNormalizedParameter (lam : Wgt) : Wgt :=
   @Sub.sub (Wgt) inferInstance
     (contentStagesNormalizedCartanWeight n μ hμ hc F hmono hodd hs lam) (Q₂).rhoL
 
+private theorem contentStages_transport_normalization (lam : Wgt) :
+    (N).transportWeight (@Add.add (Wgt) inferInstance
+      (@Add.add (Wgt) inferInstance lam (N).determinantWeight) (Q₁).rhoL) =
+      contentStagesNormalizedCartanWeight n μ hμ hc F hmono hodd hs lam := by
+  apply LinearMap.ext
+  intro H
+  rfl
+
 /-- The complete infinitesimal character of actual normalized rational
 relative coinduction, with its actual outer-Levi Cartan projection. -/
 theorem contentStages_normalizedCoinduction_cartanCharacter
-    (Z : GKModule.{0} (Q₁).leviPair) (lam : Module.Dual ℂ (originalNativeFullCartan n))
+    (Z : Representations.{0} (Q₁).leviPair) (lam : Module.Dual ℂ (originalNativeFullCartan n))
     (hZ : (Q₁).HasLeviInfinitesimalCharacter Z lam) :
     ∃ p : Subalgebra.center ℂ (U (Q₂).l) →ₐ[ℂ] U (Q₂).C.h,
       (∀ z : Subalgebra.center ℂ (U (Q₂).l), z.val -
@@ -67,71 +78,23 @@ theorem contentStages_normalizedCoinduction_cartanCharacter
               v = UniversalEnvelopingAlgebra.ι ℂ (x : (Q₂).l) * w}) ∧
       HasInfinitesimalCharacter (((N).relative.normalizedCoinductionFunctor).obj Z).action
         ((cartanEnvelopingEvaluation
-          (contentStagesNormalizedCartanWeight n μ hμ hc F hmono hodd hs lam)).comp p) := by
-  let η := contentStagesDeterminantLeviCharacter n μ hμ hc F hmono hodd hs
-  let κ := contentStagesDeterminantCartanShift n μ hμ hc F hmono hodd hs
-  obtain ⟨p, hp, hχ⟩ := (Q₁).exists_characterTwist_cartanCharacter Z lam hZ η 1
-  change HasInfinitesimalCharacter (characterTwistAt Z.V Z.action η 1)
-    ((cartanEnvelopingEvaluation (@Add.add (Wgt) inferInstance
-      (lam + (1 : ℂ) • κ) (Q₁).rhoL)).comp p) at hχ
-  rw [one_smul] at hχ
-  let R := nestedRelativeCentralProjection (N)
-  refine ⟨p.comp R, ?_, ?_⟩
-  · have he : inc (nestedRelativeCartanEquiv (N)).toLieHom =
-        AlgHom.id ℂ (U (Q₁).C.h) := by
-      apply UniversalEnvelopingAlgebra.hom_ext
-      apply LieHom.ext
-      intro x
-      change inc (nestedRelativeCartanEquiv (N)).toLieHom
-        (UniversalEnvelopingAlgebra.ι ℂ x) = UniversalEnvelopingAlgebra.ι ℂ x
-      rw [TauCeti.UniversalEnvelopingAlgebra.map_ι]
-      rfl
-    intro z
-    simpa only [he, AlgHom.id_comp] using
-      nestedRelativeCartanProjection_congruence (N) p hp z
-  · let Zp := ((N).relative.normalizedInflationFunctor).obj Z
-    have ha : Zp.action = (characterTwistAt Z.V Z.action η 1).comp
-        (nestedRelativeFineProjection (N)) := by
-      change characterTwistAt Z.V
-        (Z.action.comp (nestedRelativeFineProjection (N)))
-          (N).relative.determinant.differential 1 = _
-      exact nestedRelative_characterTwist_inflation (N) Z.action
-        (N).relative.determinant.differential
-    have he := nestedRelative_envelopingCoinduced_hasInfinitesimalCharacter (N)
-      (characterTwistAt Z.V Z.action η 1) _ hχ
-    rw [← ha] at he
-    have hr := RationalCoinduction.hasInfinitesimalCharacter_of_enveloping
-      (N).relative.parabolic Zp (N).relative.ambient_bracket he
-    change HasInfinitesimalCharacter
-      (((N).relative.normalizedCoinductionFunctor).obj Z).action
-        (((cartanEnvelopingEvaluation
-          (contentStagesNormalizedCartanWeight n μ hμ hc F hmono hodd hs lam)).comp p).comp R) at hr
-    simpa only [AlgHom.comp_assoc] using hr
+          (contentStagesNormalizedCartanWeight n μ hμ hc F hmono hodd hs lam)).comp p) :=
+  (N).relative_cartan_parameter Z lam hZ
+    (contentStagesNormalizedCartanWeight n μ hμ hc F hmono hodd hs lam)
+    (contentStages_transport_normalization n μ hμ hc F hmono hodd hs lam)
 
 /-- The derived Zuckerman functor preserves the complete relative
 character. The displayed parameter records both Cartan normalizations
 and the actual determinant differential. -/
 theorem contentStages_rightInduction_hasLeviInfinitesimalCharacter
-    (Z : GKModule.{0} (Q₁).leviPair) (lam : Module.Dual ℂ (originalNativeFullCartan n))
+    (Z : Representations.{0} (Q₁).leviPair) (lam : Module.Dual ℂ (originalNativeFullCartan n))
     (hZ : (Q₁).HasLeviInfinitesimalCharacter Z lam) (k : ℕ) :
     (Q₂).HasLeviInfinitesimalCharacter
       (((N).relative.rightInductionFunctor (Q₂).levi_preservesBracket k).obj Z)
-      (contentStagesNormalizedParameter n μ hμ hc F hmono hodd hs lam) := by
-  obtain ⟨p, hp, hχ⟩ := contentStages_normalizedCoinduction_cartanCharacter
-    n μ hμ hc F hmono hodd hs Z lam hZ
-  refine ⟨p, hp, ?_⟩
-  change HasInfinitesimalCharacter
-    (((N).relative.rightInductionFunctor (Q₂).levi_preservesBracket k).obj Z).action
-      ((cartanEnvelopingEvaluation
-        (@Add.add (Wgt) inferInstance
-          (contentStagesNormalizedParameter n μ hμ hc F hmono hodd hs lam) (Q₂).rhoL)).comp p)
-  have he : @Add.add (Wgt) inferInstance
-      (contentStagesNormalizedParameter n μ hμ hc F hmono hodd hs lam) (Q₂).rhoL =
-        contentStagesNormalizedCartanWeight n μ hμ hc F hmono hodd hs lam :=
-    sub_add_cancel _ _
-  rw [he]
-  exact contentStages_zuckermanDerived_hasInfinitesimalCharacter
-    n μ F
-      (((N).relative.normalizedCoinductionFunctor).obj Z) _ hχ k
+      (contentStagesNormalizedParameter n μ hμ hc F hmono hodd hs lam) :=
+  (N).relative_derived_parameter
+    (contentTransformBottomLayerCartan n μ hμ F hmono hodd hs) Z lam hZ k
+    (contentStagesNormalizedCartanWeight n μ hμ hc F hmono hodd hs lam)
+    (contentStages_transport_normalization n μ hμ hc F hmono hodd hs lam)
 
 end ClassicalFPP.SectionFour

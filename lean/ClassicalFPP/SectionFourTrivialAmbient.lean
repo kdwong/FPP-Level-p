@@ -1,3 +1,7 @@
+import AlgebraicFPP.HCBottomLayerApplications
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourPlateauSelection
 import ClassicalFPP.SectionFourTransfer
 import ClassicalFPP.SectionFourSignAmbient
@@ -5,6 +9,8 @@ import ClassicalFPP.SectionFourOriginalCompactTypes
 import ClassicalFPP.BottomLayerApplications
 
 /-! Restoration of the exterior coordinates in Proposition 4.10. -/
+
+open Langlands.HarishChandra
 
 namespace ClassicalFPP.SectionFour
 
@@ -271,14 +277,14 @@ the lowest and detecting Levi types yield ambient indefiniteness. The
 ambient type is furnished by Theorem 2.3 and its first-level occurrence
 follows from the restored horizontal strip. -/
 theorem trivialLine_first_level_of_selected_signs {n : ℕ}
-    {B V : Type} [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
+    {B : Type} [CommRing B] [HopfAlgebra ℂ B]
     {Q : ProperThetaStableParabolic (originalSymplecticCartanPair (n + 1)) B}
     {C : BottomLayerCartan (originalNativeCompactWeightData (n + 1)) Q}
-    {X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V}
-    (I : BottomLayerInput C X) (h23 : Theorem23Statement (originalSymplecticCartanPair (n + 1)))
+    {X : HC.{0} (splitSymplecticPresentation (n + 1)).pair}
+    (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair (n + 1)))
     {μ ν : Fin (n + 1) → ℤ} (hstrip : IsHorizontalTwoStrip μ ν)
     (hμ : I.weight = originalNativeCompactWeight (n + 1) (fun a ↦ (μ a : ℂ)))
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate)
     (b : (I.selectedLevi h23).LeviForm) (hb : b.toForm.Nondegenerate)
     (σ : LeviCompactType B) (hσ : σ.Occurs (I.selectedLevi h23).inducing.coaction)
     (hσweight : C.IsLeviHighestWeight σ ((I.selectedLevi h23).lowestWeight +
@@ -286,7 +292,7 @@ theorem trivialLine_first_level_of_selected_signs {n : ℕ}
     (u : (I.selectedLevi h23).lowestType.isotypic (I.selectedLevi h23).inducing.coaction)
     (v : σ.isotypic (I.selectedLevi h23).inducing.coaction)
     (hopposite : (b.toForm u u).re * (b.toForm v v).re < 0) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel (originalNativeCompactWeightData (n + 1))) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel (splitSymplecticPresentation (n + 1)) (originalNativeCompactWeightData (n + 1)) X) := by
   let w : C.Weight := originalNativeCompactWeight (n + 1) (fun a ↦ (ν a : ℂ))
   let Δ := Sub.sub (α := C.Weight) w I.weight
   have hΔ : I.weight + Δ = w := (add_comm _ _).trans (sub_add_cancel w I.weight)

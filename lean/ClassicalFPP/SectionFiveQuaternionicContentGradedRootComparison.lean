@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.FixedTangent
 import ClassicalFPP.SectionFiveQuaternionicContentGradedCompact
 import ClassicalFPP.SectionFiveQuaternionicContentRootAlgebras
 import ClassicalFPP.AdjointPairAction
@@ -141,35 +142,15 @@ def quaternionicContentFullRadicalSubcomodule :
       rw [← quaternionicContentRadical_eq_fullPositiveRoot α β]
       exact quaternionicContentRadical_eq_gradingPart α β)
 
-private abbrev quaternionicContentCompactAdjointModule : GKModule PLevi :=
-  GKModule.restrictCompact (quaternionicContentCompactLeviRestrictionPair α β)
-    (GKModule.adjointModule (P).pairCoordinates (P).preservesBracket
-      (P).adjoint_differential)
-
 /-- The tangent Lie algebra of the compact content centralizer lies in
 the zero-grade Levi algebra. -/
 theorem quaternionicContentCompactLevi_inclusion_mem_levi
     (D : AlgebraicGroupLieAlgebra ℂ B) :
     (PLevi).inclusion D ∈ quaternionicContentLevi α β := by
-  let X := quaternionicContentCompactAdjointModule α β
   let Y : G := (PLevi).inclusion D
-  have h1 : tangentFunctional B D 1 = 0 := by
-    change Coalgebra.counit (R := ℂ) (D.val 1) = 0
-    rw [D.val.map_one_eq_zero, map_zero]
-  have hd := LinearMap.congr_fun (X.differential D) (quaternionicContentGrading α β)
-  change ⁅(PLevi).inclusion D, quaternionicContentGrading α β⁆ =
-    LinearMap.tensorComponent (tangentFunctional B D)
-      ((PLevi).adjoint.coact (quaternionicContentGrading α β)) at hd
-  have hfixed := congrArg (LinearMap.tensorComponent (tangentFunctional B D))
-    (quaternionicContentCompactLeviAmbientPair_fixes_grading α β)
-  have hzero : LinearMap.tensorComponent (tangentFunctional B D)
-      (quaternionicContentGrading α β ⊗ₜ[ℂ] (1 : B)) = 0 := by
-    change tangentFunctional B D 1 • quaternionicContentGrading α β = 0
-    rw [h1, zero_smul]
-  have hd0 : ⁅Y, quaternionicContentGrading α β⁆ = 0 :=
-    (hd.trans hfixed).trans hzero
-  have hz : ⁅quaternionicContentGrading α β, Y⁆ = 0 := by
-    rw [← lie_skew, hd0, neg_zero]
+  have hz := ABPTV.compactRestriction_commutes («P» := P)
+    (quaternionicContentCompactLeviRestrictionPair α β) (quaternionicContentGrading α β)
+    (quaternionicContentCompactLeviAmbientPair_fixes_grading α β) D
   have he : Y ∈ (A).eigenspace 0 := by
     apply Module.End.mem_eigenspace_iff.mpr
     change ⁅quaternionicContentGrading α β, Y⁆ = (0 : ℂ) • Y

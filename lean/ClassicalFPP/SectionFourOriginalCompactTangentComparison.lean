@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.SplitPair
 import ClassicalFPP.SectionFourRealPointDifferential
 import ClassicalFPP.SectionFourOriginalCompactRealPoints
 import ClassicalFPP.SectionFourOriginalCartanPair
@@ -120,7 +121,7 @@ theorem originalCompactRealTangent_injective : Function.Injective (originalCompa
 
 /-- On a module for the original symplectic pair, the smooth compact action
 differentiates to its ambient Lie action on the original real compact tangent. -/
-theorem originalCompactRealTangent_action (S : GKModule (P₀).pairCoordinates)
+theorem originalCompactRealTangent_action (S : Representations (P₀).pairCoordinates)
     (Y : sk) (v : S.V) :
     S.action (1 ⊗ₜ[ℝ] originalCompactRealTangent n Y) v =
       smoothLocallyFiniteDifferential (isSmoothLocallyFinite A₀ S.coaction) Y v := by

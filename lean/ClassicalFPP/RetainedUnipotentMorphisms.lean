@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterPolynomialPowers
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.UnipotentMatrixRepresentation
 import ClassicalFPP.RetainedCocharacterFiltrationAlgebraPoints

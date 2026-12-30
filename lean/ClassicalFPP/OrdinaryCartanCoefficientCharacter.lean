@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.AlgebraicInductionCharacter
 import ClassicalFPP.EnvelopingAdjunction
 import ClassicalFPP.CentralShiftPolynomial

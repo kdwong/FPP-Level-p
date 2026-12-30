@@ -18,7 +18,7 @@ universe a g
 variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   {L S : Type*} [LieRing L] [LieAlgebra ℂ L] [FiniteDimensional ℂ L] [IsKilling ℂ L]
   [LieRing S] [LieAlgebra ℂ S]
   (C : PositiveCartan L) (e : (L × S) ≃ₗ⁅ℂ⁆ Q.l)
@@ -34,7 +34,7 @@ theorem positiveFactor_hasInfinitesimalCharacter
     (hN : ∀ x : positiveRootSubalgebra C.h C.positiveElement,
       (f) x.val ∈ Q.leviPositiveRootSubalgebra)
     (hρ : ∀ H, Q.rhoL (i H) = C.rho H)
-    (Z : GKModule Q.leviPair) (ψ : Module.Dual ℂ Q.C.h)
+    (Z : Representations Q.leviPair) (ψ : Module.Dual ℂ Q.C.h)
     (hZ : Q.HasLeviInfinitesimalCharacter Z ψ) :
     HasInfinitesimalCharacter (Z.action.comp (f))
       (C.centralCharacter (ψ.comp i.toLinearMap)) := by

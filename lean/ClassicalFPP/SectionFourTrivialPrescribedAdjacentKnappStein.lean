@@ -9,13 +9,33 @@ open scoped TensorProduct ComplexConjugate
 
 set_option autoImplicit false
 set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option maxHeartbeats 620000
+set_option maxRecDepth 3200
 
 namespace ClassicalFPP.SectionFour
 
+open private prescribedComplementaryNativeStage from
+  ClassicalFPP.SectionFourTrivialPrescribedStageModules
+
 set_option allowUnsafeReducibility true in
-attribute [local irreducible] prescribedComplementaryStandardModule prescribedWallRelativeStandardModule
+attribute [local reducible] prescribedComplementaryNativeStage
+  prescribedComplementaryStandardModule prescribedComplementaryNativeEvaluation
+
+open private prescribedWallEvaluatedStandard from
+  ClassicalFPP.SectionFourTrivialPrescribedWallModules
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallEvaluatedStandard evaluatedNormalizedInduction
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallRelativeStandardModule prescribedWallRelativeEvaluation prescribedWallRestrictionMap
+
+
 
 private local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
 private local instance (n : ℕ) :
@@ -24,8 +44,8 @@ private local instance (n : ℕ) :
 private def HasNormalizedRestriction
     {B C g l : Type} [CommRing B] [HopfAlgebra ℂ B] [CommRing C] [HopfAlgebra ℂ C]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates B g} {Q : PairCoordinates C l}
-    (X Y : GKModule.{0} P) (U V : GKModule.{0} Q)
+    {P : GKCoordinates B g} [P.Presentation] {Q : GKCoordinates C l} [Q.Presentation]
+    (X Y : Representations.{0} P) (U V : Representations.{0} Q)
     (A : X ⟶ Y) (R : X.V →ₗ[ℂ] U.V) (S : Y.V →ₗ[ℂ] V.V) (N : (U ⟶ V) → Prop) : Prop :=
   ∃ T : U ⟶ V, RestrictsToOperator X Y U V A T R S ∧ N T
 
@@ -71,7 +91,7 @@ def PrescribedAdjacentKnappStein
           (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d) z)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d)))
     (F : AlgebraicKnappSteinFamily
       (fun v : Ray ↦ prescribedComplementaryStandardModule e d hd he S s href Z t (v.val : ℂ)))
     (hreg : ∀ (v : Ray) (i j : Fin (N + 1)), i ≤ j → F.regular v (sidx i) (sidx j)) : Prop :=

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.Data.Matrix.Basis
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.Tactic.Abel

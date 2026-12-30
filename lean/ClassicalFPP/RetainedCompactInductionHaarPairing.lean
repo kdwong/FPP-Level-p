@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFinitePart
 import ClassicalFPP.RetainedCompactHaarTranslationDerivative
 import Mathlib.Analysis.Complex.RealDeriv

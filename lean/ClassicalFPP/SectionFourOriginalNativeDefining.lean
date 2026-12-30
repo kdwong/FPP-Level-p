@@ -9,7 +9,7 @@ open Matrix LieAlgebra WithConv HopfAlgebra
 open ClassicalFPP.RationalComodule TauCeti.Comodule
 open scoped TensorProduct ComplexConjugate
 
-set_option maxHeartbeats 500000
+set_option maxHeartbeats 1000000
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency true
 set_option backward.isDefEq.respectTransparency.types true
@@ -19,12 +19,12 @@ namespace ClassicalFPP.SectionFour
 attribute [local instance] LieRing.ofAssociativeRing
 
 private theorem finite_dual_action_matrix {A g : Type*} [CommRing A] [HopfAlgebra ℂ A]
-    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g}
-    (hA : AlgebraicPointsSeparate A) (T : GKModule P) [FiniteDimensional ℂ T.V]
+    [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates A g} [P.Presentation]
+    (hA : AlgebraicPointsSeparate A) (T : Representations P) [FiniteDimensional ℂ T.V]
     {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι ℂ T.V) (Y : g) :
-    LinearMap.toMatrix b.dualBasis b.dualBasis ((GKModule.finiteDualModule hA T).action Y) =
+    LinearMap.toMatrix b.dualBasis b.dualBasis ((Representations.finiteDualModule hA T).action Y) =
       -(LinearMap.toMatrix b b (T.action Y)).transpose := by
-  have he : (GKModule.finiteDualModule hA T).action Y =
+  have he : (Representations.finiteDualModule hA T).action Y =
       -(Module.Dual.transpose (T.action Y)) := by
     apply LinearMap.ext
     intro f
@@ -34,34 +34,66 @@ private theorem finite_dual_action_matrix {A g : Type*} [CommRing A] [HopfAlgebr
   rw [he, map_neg, LinearMap.toMatrix_transpose]
 
 private theorem finite_dual_point_matrix {A g : Type*} [CommRing A] [HopfAlgebra ℂ A]
-    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g}
-    (hA : AlgebraicPointsSeparate A) (T : GKModule P) [FiniteDimensional ℂ T.V]
+    [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates A g} [P.Presentation]
+    (hA : AlgebraicPointsSeparate A) (T : Representations P) [FiniteDimensional ℂ T.V]
     {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι ℂ T.V)
     (k : WithConv (A →ₐ[ℂ] ℂ)) :
     LinearMap.toMatrix b.dualBasis b.dualBasis
-      (atPoint k.ofConv (GKModule.finiteDualModule hA T).coaction) =
+      (atPoint k.ofConv (Representations.finiteDualModule hA T).coaction) =
         (LinearMap.toMatrix b b (atPoint (k⁻¹).ofConv T.coaction)).transpose := by
-  have he : atPoint k.ofConv (GKModule.finiteDualModule hA T).coaction =
+  have he : atPoint k.ofConv (Representations.finiteDualModule hA T).coaction =
       Module.Dual.transpose (atPoint (k⁻¹).ofConv T.coaction) := by
     apply LinearMap.ext
     intro f
     apply LinearMap.ext
     intro v
-    exact GKModule.finiteDualModule_atPoint hA T k f v
-  rw [he, LinearMap.toMatrix_transpose]
+    exact Representations.finiteDualModule_atPoint hA T k f v
+  exact (congrArg (LinearMap.toMatrix b.dualBasis b.dualBasis) he).trans
+    (by rw [LinearMap.toMatrix_transpose])
 
 private theorem finite_dual_scalar_action {A g : Type*} [CommRing A] [HopfAlgebra ℂ A]
-    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates A g}
-    (hA : AlgebraicPointsSeparate A) (T : GKModule P) [FiniteDimensional ℂ T.V]
+    [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates A g} [P.Presentation]
+    (hA : AlgebraicPointsSeparate A) (T : Representations P) [FiniteDimensional ℂ T.V]
     (Y : g) (z : ℂ) (hY : T.action Y = (-z) • LinearMap.id) :
-    (GKModule.finiteDualModule hA T).action Y = z • LinearMap.id := by
+    (Representations.finiteDualModule hA T).action Y = z • LinearMap.id := by
   apply LinearMap.ext
   intro f
   apply LinearMap.ext
   intro v
-  change -f (T.action Y v) = z * f v
+  let φ : Module.Dual ℂ T.V := f
+  change -φ (T.action Y v) = z * φ v
   rw [hY]
   simp [LinearMap.smul_apply, map_smul, smul_eq_mul]
+
+private theorem scalar_matrix {V ι : Type*} [AddCommGroup V] [Module ℂ V]
+    [Fintype ι] [DecidableEq ι] (b : Module.Basis ι ℂ V) {f : Module.End ℂ V}
+    {M : Matrix ι ι ℂ} {z : ℂ} (h : LinearMap.toMatrix b b f = M)
+    (hf : f = z • LinearMap.id) : M = z • 1 := by
+  rw [← h, hf, map_smul, LinearMap.toMatrix_id]
+
+private theorem finite_dual_determinant {A g : Type*} [CommRing A] [HopfAlgebra ℂ A]
+    [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates A g} [P.Presentation]
+    (hA : AlgebraicPointsSeparate A) (T : Representations P) [FiniteDimensional ℂ T.V]
+    {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι ℂ T.V)
+    (k : WithConv (A →ₐ[ℂ] ℂ)) (m : ℕ) :
+    letI : FiniteDimensional ℂ (Representations.finiteDualModule hA T).V :=
+      inferInstanceAs (FiniteDimensional ℂ (Module.Dual ℂ T.V))
+    k.ofConv (pairDeterminantCoefficient (Representations.finiteDualModule hA T) ^ m) =
+      (k⁻¹).ofConv (pairDeterminantCoefficient T ^ m) := by
+  letI : FiniteDimensional ℂ (Representations.finiteDualModule hA T).V :=
+    inferInstanceAs (FiniteDimensional ℂ (Module.Dual ℂ T.V))
+  have hp : k.ofConv (pairDeterminantCoefficient (Representations.finiteDualModule hA T)) =
+      (atPoint k.ofConv (Representations.finiteDualModule hA T).coaction).det := by
+    letI := (Representations.finiteDualModule hA T).coaction
+    exact (det_atPoint k.ofConv (Representations.finiteDualModule hA T).coaction).symm
+  have hq : (k⁻¹).ofConv (pairDeterminantCoefficient T) =
+      (atPoint (k⁻¹).ofConv T.coaction).det := by
+    letI := T.coaction
+    exact (det_atPoint (k⁻¹).ofConv T.coaction).symm
+  have h := congrArg Matrix.det (finite_dual_point_matrix hA T b k)
+  rw [Matrix.det_transpose, LinearMap.det_toMatrix, LinearMap.det_toMatrix] at h
+  rw [map_pow, map_pow]
+  exact congrArg (fun z : ℂ ↦ z ^ m) (hp.trans (h.trans hq.symm))
 
 variable (p q : ℕ) (a : ℝ) (ha : 0 < a)
 local notation "c" => compactFactorSignedLevel p q a
@@ -75,7 +107,7 @@ local notation "γ" => originalRotationLeviPairConjugation (p + q) c hB
 /-- The defining module for the positive native grading is the
 contragredient of the auxiliary positive-rotation eigenspace. -/
 abbrev originalNativePositiveDefiningModule :=
-  GKModule.finiteDualModule hB E
+  Representations.finiteDualModule hB E
 
 local notation "F" => originalNativePositiveDefiningModule p q a ha
 
@@ -92,23 +124,6 @@ theorem originalNativePositiveLieEquiv_apply (Y : L) :
     originalNativePositiveLieEquiv p q a ha Y =
       -(originalPositiveFactorLieEquiv p q a ha Y).transpose :=
   symplecticPhaseMatrixLieEquiv_apply _
-
-private theorem native_action_transpose (Y : L) :
-    (F).action Y = -(Module.Dual.transpose ((E).action Y)) := by
-  apply LinearMap.ext
-  intro f
-  apply LinearMap.ext
-  intro v
-  rfl
-
-private theorem native_point_transpose (k : WithConv (B →ₐ[ℂ] ℂ)) :
-    atPoint k.ofConv (F).coaction =
-      Module.Dual.transpose (atPoint (k⁻¹).ofConv (E).coaction) := by
-  apply LinearMap.ext
-  intro f
-  apply LinearMap.ext
-  intro v
-  exact GKModule.finiteDualModule_atPoint hB E k f v
 
 theorem originalNativePositiveDefining_action_matrix (Y : L) :
     LinearMap.toMatrix (originalNativePositiveDefiningBasis p q a ha)
@@ -161,8 +176,8 @@ theorem originalNativePositiveLieEquiv_grading :
       (a : ℂ) • (1 : Matrix (Fin (p + q)) (Fin (p + q)) ℂ) := by
   have h := originalNativePositiveDefining_action_matrix p q a ha
     (originalPositiveFactorNativeGrading p q a)
-  rw [originalNativePositiveDefining_grading, map_smul, LinearMap.toMatrix_id] at h
-  exact h.symm
+  exact scalar_matrix (originalNativePositiveDefiningBasis p q a ha) h
+    (originalNativePositiveDefining_grading p q a ha)
 
 def originalNativePositiveDeterminantCharacter (n : ℕ) :=
   pairDeterminantCharacter F (n + 1)
@@ -185,17 +200,7 @@ theorem originalNativePositiveDeterminant_point_inverse (n : ℕ)
     (k : WithConv (B →ₐ[ℂ] ℂ)) :
     k.ofConv ((originalNativePositiveDeterminantCharacter p q a ha n).value : B) =
       (k⁻¹).ofConv ((originalPositiveFactorDeterminantCharacter p q a ha n).value : B) := by
-  have hn : k.ofConv (pairDeterminantCoefficient F) = (atPoint k.ofConv (F).coaction).det := by
-    letI := (F).coaction
-    exact (det_atPoint k.ofConv (F).coaction).symm
-  have ho : (k⁻¹).ofConv (pairDeterminantCoefficient E) = (atPoint (k⁻¹).ofConv (E).coaction).det := by
-    letI := (E).coaction
-    exact (det_atPoint (k⁻¹).ofConv (E).coaction).symm
-  change k.ofConv (pairDeterminantCoefficient F ^ (n + 1)) =
-    (k⁻¹).ofConv (pairDeterminantCoefficient E ^ (n + 1))
-  rw [map_pow, map_pow, hn, ho, native_point_transpose]
-  change (atPoint (k⁻¹).ofConv (E).coaction).dualMap.det ^ (n + 1) = _
-  rw [LinearMap.det_dualMap]
+  exact finite_dual_determinant hB E (b) k (n + 1)
 
 /-- The full algebraic character, not just its infinitesimal character,
 is inverted by the actual native defining representation. -/

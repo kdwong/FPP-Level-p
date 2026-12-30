@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.QuaternionicLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFiveQuaternionicSiegelCompactComparison
 import ClassicalFPP.SectionFiveQuaternionicBottomInput
 import ClassicalFPP.CompactLeviCartanTangent
@@ -6,6 +8,7 @@ import ClassicalFPP.BottomLayerCartanComparison
 /-! The original lowest-type correspondence for the full quaternionic Siegel parabolic. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 set_option autoImplicit false
 set_option quotPrecheck false
@@ -105,11 +108,11 @@ theorem quaternionicSiegelBottomCartan_contains :
 
 /-- The original lowest type supplies the actual lowest-type datum for the full unitary Siegel Levi. -/
 def quaternionicSiegelBottomLayerInput
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction (P) V) (δ : CompactType (quaternionicCompactProductCoordinateAlgebra p q))
-    (hX : X.IsIrreducible) (hlow : (D).IsLowest X.compactAction δ)
+
+    (X : HC.{0} (quaternionicSymplecticPresentation p q).pair) (δ : CompactType (quaternionicCompactProductCoordinateAlgebra p q))
+    (hX : (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).IsIrreducible) (hlow : (D).IsLowest (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).coaction δ)
     (hδ : (D).IsHighestWeight δ (originalQuaternionicRowWeight p q α β)) :
-    BottomLayerInput (quaternionicSiegelBottomLayerCartan α β hα hβ i₀) X where
+    ABPTV.BottomLayerInput (quaternionicSiegelBottomLayerCartan α β hα hβ i₀) X where
   lowestType := δ
   weight := originalQuaternionicRowWeight p q α β
   lambdaA := originalQuaternionicContentWeight p q α β

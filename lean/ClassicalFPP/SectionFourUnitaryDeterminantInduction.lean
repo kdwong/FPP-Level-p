@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourUnitaryCartanDeterminant
 import ClassicalFPP.SectionFourPairDeterminantCharacter
 
@@ -14,7 +15,7 @@ universe u
 
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {F : UnitarySignatureContext P p q}
   {C : UnitaryMatrixCoordinates F} {d : UnitaryBlockDatum p q}
   {B D : Type u} [CommRing B] [HopfAlgebra ℂ B] [CommRing D] [HopfAlgebra ℂ D]
 
@@ -23,7 +24,7 @@ module. Its matrix action identifies the complete translated Borel inducing
 module, with no assumed character multiplier or nonvanishing assertion. -/
 theorem unitaryDefiningDeterminant_hasInducingCharacter
     (Q : C.BlockInductionCoordinates d B D) (hd : d.IsValid)
-    (E : GKModule.{u} Q.borelPair) [FiniteDimensional ℂ E.V]
+    (E : Representations.{u} Q.borelPair) [hE : FiniteDimensional ℂ E.V]
     (b : Module.Basis (Fin (p + q)) ℂ E.V)
     (hlie : ∀ X : Q.borel, LinearMap.toMatrix b b (E.action X) =
       (Q.splitBasis⁻¹ : UnitaryMatrixLie p q) * C.lie (X : g) *
@@ -31,11 +32,11 @@ theorem unitaryDefiningDeterminant_hasInducingCharacter
     (hpoint : ∀ k : D →ₐ[ℂ] ℂ, LinearMap.toMatrix b b (atPoint k E.coaction) =
       (C.splitCompactMatrix Q.splitBasis).map
         (k.comp (Q.cartanRestriction.comp Q.restriction).toAlgHom))
-    (W : GKModule.{u} Q.borelPair) (hW : Q.HasInducingCharacter W) (n : ℕ) :
+    (W : Representations.{u} Q.borelPair) (hW : Q.HasInducingCharacter W) (n : ℕ) :
     (translateUnitaryInductionCoordinates Q (n : ℤ)).HasInducingCharacter
-      (pairCharacterTwist (pairDeterminantCharacter E n) W) := by
+      (pairCharacterTwist (@pairDeterminantCharacter D Q.borel _ _ _ _ Q.borelPair _ E hE n) W) := by
   apply translateUnitaryInduction_hasInducingCharacter Q (n : ℤ) W hW
-    (pairDeterminantCharacter E n)
+    (@pairDeterminantCharacter D Q.borel _ _ _ _ Q.borelPair _ E hE n)
   · intro X
     change (n : ℂ) * LinearMap.trace ℂ E.V (E.action X) =
       ((n : ℤ) : ℂ) * (C.lie (X : g)).trace

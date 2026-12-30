@@ -21,8 +21,9 @@ open scoped CategoryTheory.MonObj ComplexConjugate ContDiff Manifold Matrix.Norm
 
 namespace ClassicalFPP.SectionFour
 
-attribute [local instance] kernelOver kernelGrpObj kernelTopology kernelSmooth kernelCharts
-  kernelLieGroup kernelT2 kernelMinSmoothness
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth originalCompactComponentsCharted
+  originalCompactComponentsLieGroup originalCompactComponentsT2
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {n : ℕ}
@@ -105,7 +106,7 @@ set_option maxHeartbeats 1000000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Retain the evaluation identity supplied by transport to the compact realization. -/
 private theorem compactAction_of_evaluation
-    (i : C →* K) (σ : Representation ℂ C V) (X : GKModule.{0} (P₀).pairCoordinates)
+    (i : C →* K) (σ : Representation ℂ C V) (X : Representations.{0} (P₀).pairCoordinates)
     (ev : X.V →ₗ[ℂ] V) (a : R → 𝔤₀) (D : R → Module.End ℂ V)
     (hP : ∀ Y v, ev (X.action (1 ⊗ₜ[ℝ] M (a Y)) v) = D Y (ev v)) :
     let π := (pointRepresentation X.coaction).comp κ
@@ -165,7 +166,7 @@ theorem symplectic_oppositeHaarPairing_of_evaluation
     (hai : Function.Injective (LieGroups.homLieHom p hp))
     (hspan : (LieGroups.homLieHom p hp).toLinearMap.range ⊔ (u).toLinearMap.range = ⊤)
     (i : C →* K) (σ : Representation ℂ C V)
-    (X : Λ → GKModule.{0} (P₀).pairCoordinates) (ev : ∀ t, (X t).V →ₗ[ℂ] V)
+    (X : Λ → Representations.{0} (P₀).pairCoordinates) (ev : ∀ t, (X t).V →ₗ[ℂ] V)
     (ν : Λ) [MeasurableSpace K] [BorelSpace K] [MeasurableMul K]
     («μ» : Measure K) [IsFiniteMeasure «μ»] [Measure.IsOpenPosMeasure «μ»]
     [Measure.IsMulLeftInvariant «μ»] [Measure.IsMulRightInvariant «μ»]

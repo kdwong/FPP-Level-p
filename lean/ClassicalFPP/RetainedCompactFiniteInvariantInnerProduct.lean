@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoinductionExactness
 import ClassicalFPP.RetainedCompactInductionHaarPairing
 import Mathlib.Analysis.InnerProductSpace.PiL2

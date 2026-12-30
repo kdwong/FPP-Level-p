@@ -1,7 +1,11 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourOriginalUnitaryWitnessTypes
 import ClassicalFPP.SectionFourOriginalLemma42Transfer
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups WithConv TauCeti.Comodule
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct
@@ -22,14 +26,13 @@ private local instance unitaryTransferComplexKilling (m : ℕ) :
   isKilling_complexification
 
 variable (μ : Fin (n + 1) → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
-variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
+variable (X : HC.{0} (splitSymplecticPresentation (n + 1)).pair)
   (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
-  (hX : X.IsIrreducible)
-  (hlowδ : (originalNativeCompactWeightData (n + 1)).IsLowest X.compactAction δ)
+  (hX : (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).IsIrreducible)
+  (hlowδ : (originalNativeCompactWeightData (n + 1)).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).coaction δ)
   (hδ : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
     (originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ))))
-  (h23 : Theorem23Statement (originalSymplecticCartanPair (n + 1)))
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair (n + 1)))
 
 local notation "D" => originalNativeCompactWeightData (n + 1)
 local notation "C" => originalContentBottomLayerCartan (n + 1) μ hμ hc
@@ -64,13 +67,13 @@ set_option maxHeartbeats 800000 in
 indefiniteness in the original representation. The original prescribed
 Levi minimum supplies lowestness of the constructed base compact type. -/
 theorem original_lemma42_actual_unitary_transfer
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate)
     (b : (T).InvariantHermitianForm ((Q).leviPairConjugation (C).realAdjoint))
     (hb : b.toForm.Nondegenerate)
     (F : UnitarySignatureContext (P₁) p q)
     (hcompact : ∀ η₀ hη₀, (contentLocalNativeUnitaryCompactCoordinates c a ha).HasHighestWeight
       (F.compactType η₀ hη₀) η₀)
-    (Y : GKModule.{0} (P₁)) (W : GKModule.{0} (P₂))
+    (Y : Representations.{0} (P₁)) (W : Representations.{0} (P₂))
     (HY : Y.InvariantHermitianForm F.conjugation)
     (HW : W.InvariantHermitianForm (originalGradedLeviPairConjugation r (c₂)))
     (hW : W.IsIrreducible) (hHW : HW.toForm ≠ 0)
@@ -94,7 +97,7 @@ theorem original_lemma42_actual_unitary_transfer
       | .minus => IsHorizontalTwoStrip ν μ) ∧
     (∀ k : Fin n, signedContent μ k.castSucc - signedContent μ k.succ ≤
       (μ k.castSucc : ℝ) - μ k.succ + 1) ∧
-    IndefiniteOn H.toForm (X.firstNoncompactLevel (D)) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel (splitSymplecticPresentation (n + 1)) (D) X) := by
   intro ν
   obtain ⟨hη₀, hshift, θ₀, θ₁, _, _, ho₀, _, hh₀, hh₁, u, v, hu, hv, hs, _⟩ :=
     originalUnitary_directional_witness_types (n + 1) μ hμ hc (C) a ha F hcompact Y W HY HW hW hHW

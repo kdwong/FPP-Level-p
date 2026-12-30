@@ -57,20 +57,20 @@ set_option maxHeartbeats 1500000 in
 quotient map using equality of the standard modules at every parameter. -/
 theorem quotient_signs_of_detected_affine_family
     {W : Type} [AddCommGroup W] [Module ℂ W]
-    {Y₀ : GKModule.{0} (P).pairCoordinates} {Y : ℂ → GKModule.{0} (P).pairCoordinates}
+    {Y₀ : Representations.{0} (P).pairCoordinates} {Y : ℂ → Representations.{0} (P).pairCoordinates}
     {ev₀ : Y₀.V →ₗ[ℂ] W} {ev : ∀ v, (Y v).V →ₗ[ℂ] W}
     (δ γ : CompactType C)
     (hfamily : PrescribedDetectedAffineFamily (r := r) Y₀ Y ev₀ ev δ γ)
     (hm₀ : Module.finrank ℂ (IntertwiningMap (ρ δ.action) (ρ Y₀.coaction)) = 1)
-    (S : Ray → GKModule.{0} (P).pairCoordinates)
+    (S : Ray → Representations.{0} (P).pairCoordinates)
     (hS : ∀ v, S v = Y (v.val : ℂ))
-    (Q : Ray → GKModule.{0} (P).pairCoordinates)
+    (Q : Ray → Representations.{0} (P).pairCoordinates)
     (hQ : ∀ v, (Q v).IsIrreducible) (hlowest : ∀ v, δ.Occurs (Q v).coaction)
-    (q : ∀ v, S v ⟶ Q v) (hq : ∀ v, Function.Surjective (GKModule.linearMap (q v)))
+    (q : ∀ v, S v ⟶ Q v) (hq : ∀ v, Function.Surjective (Representations.linearMap (q v)))
     (B : ∀ v, (Q v).InvariantHermitianForm SympConj)
     (hB : ∀ v, (B v).toForm.Nondegenerate)
     (hpositive : ∀ v (u : δ.isotypic (S v).coaction), u ≠ 0 →
-      let z := GKModule.linearMap (q v) u.val
+      let z := Representations.linearMap (q v) u.val
       0 < ((B v).toForm z z).re)
     (D : ℕ) (hdim : ∀ v, FiniteDimensional ℂ (γ.isotypic (Q v).coaction) ∧
       Module.finrank ℂ (γ.isotypic (Q v).coaction) = D) :
@@ -83,7 +83,7 @@ theorem quotient_signs_of_detected_affine_family
   obtain ⟨bδ, hsδ, hpδ, hiδ⟩ := exists_originalCompactInvariantPositiveForm δ.action
   obtain ⟨bγ, hsγ, hpγ, hiγ⟩ := exists_originalCompactInvariantPositiveForm γ.action
   have hpos (v : Ray) (a : δ.isotypic Y₀.coaction) (ha : a ≠ 0) :
-      let z := GKModule.linearMap (q v) (F₀ (v.val : ℂ) a.val)
+      let z := Representations.linearMap (q v) (F₀ (v.val : ℂ) a.val)
       0 < ((B v).toForm z z).re := by
     let f := F₀ (v.val : ℂ)
     have hf : f a.val ∈ δ.isotypic (Y (v.val : ℂ)).coaction :=

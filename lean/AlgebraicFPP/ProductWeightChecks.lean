@@ -1,0 +1,9 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.ResidualTypeShift
+
+#print axioms ClassicalFPP.SectionThree.CompactFactors.first_highest
+#print axioms ClassicalFPP.SectionThree.CompactFactors.second_highest
+#print axioms ClassicalFPP.SectionThree.CompactFactors.sum_of_selected_type
+#print axioms ClassicalFPP.SectionThree.CompactFactors.extendedWeight_eq
+#print axioms ClassicalFPP.SectionThree.CompactFactors.product_weight_change
+#print axioms ClassicalFPP.SectionThree.first_level_of_selected_product

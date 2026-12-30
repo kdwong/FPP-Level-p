@@ -118,6 +118,6 @@ def NormalizedOnCircle {W : Type} [AddCommGroup W] [Module ℂ W]
     FundamentalCircleDegree R h a →
       let J := zeroSignFlagWallRankOneLieHom c h.together h.distinct
       ∀ x ∈ (R.standard.action (J RealPlane.planeH)).eigenspace (a : ℂ),
-        j' (S.evaluation (GKModule.linearMap T x)) = j (R.evaluation x)
+        j' (S.evaluation (Representations.linearMap T x)) = j (R.evaluation x)
 
 end ClassicalFPP.SectionFour

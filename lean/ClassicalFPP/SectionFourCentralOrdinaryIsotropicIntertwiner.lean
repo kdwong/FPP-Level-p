@@ -31,8 +31,8 @@ local notation "compact" => fun i : Fin s ↦
 the highest-weight summand of the determinant-twisted exterior tensor.
 The map takes each oriented vector to the indicated flag. -/
 theorem centralOrdinaryIsotropicExterior_extremalIntertwiner
-    {l : Type*} [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates R l}
-    {Z : GKModule P} {π : Fin s → l →ₗ⁅ℂ⁆ RealPlane.planeLie}
+    {l : Type*} [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates R l} [P.Presentation]
+    {Z : Representations P} {π : Fin s → l →ₗ⁅ℂ⁆ RealPlane.planeLie}
     {X : Type} [AddCommGroup X] [Module ℂ X]
     (S : Finset Line) (L : Fin k ≃ S)
     (Z₀ : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ : Fin s ↦ 2) π

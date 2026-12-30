@@ -1,3 +1,6 @@
+import AlgebraicFPP.Symplectic.TwistedOccurrence
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourOriginalUnitaryPositivity
 import ClassicalFPP.SectionFourParabolicTwistLowest
 import ClassicalFPP.SectionFourCharacterTwistForms
@@ -5,6 +8,7 @@ import ClassicalFPP.SectionFourCharacterTwistForms
 /-! Positivity on all dominant lowest types after an actual unitary character twist. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 set_option autoImplicit false
@@ -17,13 +21,13 @@ namespace ClassicalFPP.SectionFour
 
 attribute [local instance] LieRing.ofAssociativeRing
 universe u
-variable {A₀ B g₀ V : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
+variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  [AddCommGroup V] [Module ℂ V] {P : CartanPair A₀ g₀}
-  {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B}
-  {C : BottomLayerCartan D Q} {X : HarishChandraAction P V}
-  (I : BottomLayerInput C X) (h23 : Theorem23Statement P)
+  {P : CartanPair A₀ g₀} [ρP : P.pairCoordinates.Presentation]
+  {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
+  {C : BottomLayerCartan D Q} {X : HC.{u} ρP.pair}
+  (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement P)
 local notation "Z" => I.selectedLevi h23
 
 /-- Ambient positivity fixes one real normalization on every dominant
@@ -35,8 +39,8 @@ theorem selectedLevi_characterTwist_lowest_positive_scale
       C.IsLeviLowest (pairCharacterTwist χ (Z).inducing)
         (characterTwistLeviType χ.value τ) (ξ + parabolicCharacterWeight C χ) ↔
           C.IsLeviLowest (Z).inducing τ ξ)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (hpos : ∀ v ∈ X.firstNoncompactLevel D, v ≠ 0 → 0 < (H.toForm v v).re)
+    (H : ABPTV.InvariantHermitianForm ρP X) (hH : H.Nondegenerate)
+    (hpos : ∀ v ∈ ABPTV.firstLevel ρP D X, v ≠ 0 → 0 < (H.toForm v v).re)
     (b : (pairCharacterTwist χ (Z).inducing).InvariantHermitianForm
       (Q.leviPairConjugation C.realAdjoint)) (hb : b.toForm.Nondegenerate) :
     ∃ r : ℝ, r ≠ 0 ∧ ∀ (τ : LeviCompactType B) (η : C.Weight),
@@ -60,7 +64,7 @@ theorem selectedLevi_characterTwist_lowest_positive_scale
     have hv' := Eq.mpr (congrArg (fun θ : LeviCompactType B ↦
       v ∈ θ.isotypic (pairCharacterTwist χ (Z).inducing).coaction) hcancel) hv
     exact Eq.mp (congrArg (fun S : Submodule ℂ (Z).inducing.V ↦ v ∈ S)
-      (characterTwistLeviType_isotypic χ.value σ (Z).inducing.coaction)) hv'
+      (pairTwistLeviType_isotypic χ σ (Z).inducing)) hv'
   exact hp σ ξ hlowσ hdom v hvσ hne
 
 end ClassicalFPP.SectionFour

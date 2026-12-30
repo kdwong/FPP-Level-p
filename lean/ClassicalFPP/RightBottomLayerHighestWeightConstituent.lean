@@ -5,7 +5,7 @@ import ClassicalFPP.SectionThreeRealization
 noncomputable section
 
 open CategoryTheory Opposite Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule ClassicalFPP.SectionFour
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule ClassicalFPP.SectionFour
 open scoped TensorProduct ComplexConjugate
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -21,7 +21,7 @@ variable {A₀ B g₀ ι κ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
@@ -31,11 +31,11 @@ variable {A₀ B g₀ ι κ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
   (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-  (Z : GKModule.{0} Q.leviPair) (hreal : P.AdjointDefinedOverReal)
+  (Z : Representations.{0} Q.leviPair) (hreal : P.AdjointDefinedOverReal)
   (bZ : Z.InvariantHermitianForm (Q.leviPairConjugation hreal))
-  [pA : EnoughProjectives (GKModule.{0} Q.ambientPair)]
-  [pQ : EnoughProjectives (GKModule.{0} (Q.compactOppositeParabolicPair hC hB))]
-  [pL : EnoughProjectives (GKModule.{0} (Q.compactLieAtLeviGroup hC))]
+  [pA : EnoughProjectives (Representations.{0} Q.ambientPair)]
+  [pQ : EnoughProjectives (Representations.{0} (Q.compactOppositeParabolicPair hC hB))]
+  [pL : EnoughProjectives (Representations.{0} (Q.compactLieAtLeviGroup hC))]
 
 local notation "X" => Q.rightCohomologicalInduction Q.degree Z
 local notation "γP" => P.pairCoordinatesConjugation hreal
@@ -58,8 +58,8 @@ theorem exists_rightCohomologicalInduction_subquotient_of_shifted_highestWeight
     (p : (P.compactTypeGKModule hC δ).InvariantHermitianForm
       (P.compactLiePairConjugation hC hreal))
     (hp : ∀ v : (P.compactTypeGKModule hC δ).V, v ≠ 0 → 0 < (p.toForm v v).re) :
-    ∃ Y : GKModule.{0} P.pairCoordinates, Y.IsIrreducible ∧
-      GKModule.IsSubquotient Y (X) ∧ δ.Occurs Y.coaction := by
+    ∃ Y : Representations.{0} P.pairCoordinates, Y.IsIrreducible ∧
+      Representations.IsSubquotient Y (X) ∧ δ.Occurs Y.coaction := by
   obtain ⟨j, hj, _⟩ := Q.exists_rightBottomLayer_highestWeight_embedding
     D hD hDfin S hS hSfin hC hB i₀ h₀ j₀ hj₀ Z hreal bZ C φ hZ δ τ μ ξ hδ hτ hshift p hp
   let _ := τ.action

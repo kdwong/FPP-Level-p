@@ -26,17 +26,16 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   {Q : ProperThetaStableParabolic P B} (C : BottomLayerCartan D Q)
   {I : Type*} [Fintype I] [DecidableEq I]
 
-private theorem symplectic_factor_shift_zero
+private theorem symplectic_factor_bracket
     (f : LieAlgebra.Symplectic.sp I ℂ →ₗ⁅ℂ⁆ P.k) (a : I → ℂ)
     (hf : ∀ X, ⁅(C.compactGrading : P.k), f X⁆ =
       f ⁅SectionFour.symplecticLevi (Matrix.diagonal a), X⁆)
     (i : I) (hi : a i = 0) (T : D.h)
     (hT : f (minusculeDiagonal (Pi.single i 1)).val = (T : P.k)) :
-    C.noncompactShift T = 0 := by
+    ∃ x y : P.k, (x : ℂ ⊗[ℝ] g₀) ∈ Q.l ∧ (y : ℂ ⊗[ℝ] g₀) ∈ Q.l ∧ ⁅x,y⁆ = (T : P.k) := by
   have hZ : (Q.grading : ℂ ⊗[ℝ] g₀) = ((C.compactGrading : P.k) : ℂ ⊗[ℝ] g₀) :=
     (congrArg Subtype.val C.grading_eq).symm.trans (C.include_eq C.compactGrading)
-  apply C.noncompactShift_eq_zero_of_bracket T
-    (f (minusculeLongRoot i)) (f (minusculeNegativeLongRoot i))
+  refine ⟨f (minusculeLongRoot i),f (minusculeNegativeLongRoot i),?_,?_,?_⟩
   · apply Q.mem_levi_iff_grading_lie_eq_zero.mpr
     rw [hZ]
     have he := hf (minusculeLongRoot i)
@@ -151,20 +150,29 @@ variable {B : Type} [CommRing B] [HopfAlgebra ℂ B]
   {Q : ProperThetaStableParabolic (originalQuaternionicSymplecticCartanPair p q) B}
   (C : BottomLayerCartan (originalQuaternionicCompactWeightData p q) Q)
 
+/-- The Cartan vector at a zero axis is the bracket of the two
+opposite long-root vectors of the compact Levi. -/
+theorem quaternionic_zero_coordinate_bracket (i : Fin p ⊕ Fin q)
+    (hi : Sum.elim (A C.compactGrading).1 (A C.compactGrading).2 i = 0) :
+    ∃ x y : (P).k, (x : ℂ ⊗[ℝ] quaternionicSymplecticRealLie ε) ∈ Q.l ∧
+      (y : ℂ ⊗[ℝ] quaternionicSymplecticRealLie ε) ∈ Q.l ∧ ⁅x,y⁆ = (b i : (P).k) := by
+  cases i with
+  | inl i =>
+    let G : originalQuaternionicCompactCartan p q := C.compactGrading
+    exact symplectic_factor_bracket C (leftCompactFactor (p := p) (q := q)) (A G).1
+      (leftCompactFactor_cartan G) i hi (b (.inl i)) (leftCompactFactor_diagonal i)
+  | inr i =>
+    let G : originalQuaternionicCompactCartan p q := C.compactGrading
+    exact symplectic_factor_bracket C (rightCompactFactor (p := p) (q := q)) (A G).2
+      (rightCompactFactor_cartan G) i hi (b (.inr i)) (rightCompactFactor_diagonal i)
+
 /-- At a zero coordinate of the grading, the actual noncompact
  determinant weight vanishes on the original compact coordinate vector. -/
 theorem quaternionic_noncompactShift_coordinate_zero (i : Fin p ⊕ Fin q)
     (hi : Sum.elim (A C.compactGrading).1 (A C.compactGrading).2 i = 0) :
     C.noncompactShift (b i) = 0 := by
-  cases i with
-  | inl i =>
-    let G : originalQuaternionicCompactCartan p q := C.compactGrading
-    exact symplectic_factor_shift_zero C (leftCompactFactor (p := p) (q := q)) (A G).1
-      (leftCompactFactor_cartan G) i hi (b (.inl i)) (leftCompactFactor_diagonal i)
-  | inr i =>
-    let G : originalQuaternionicCompactCartan p q := C.compactGrading
-    exact symplectic_factor_shift_zero C (rightCompactFactor (p := p) (q := q)) (A G).2
-      (rightCompactFactor_cartan G) i hi (b (.inr i)) (rightCompactFactor_diagonal i)
+  obtain ⟨x,y,hx,hy,he⟩ := quaternionic_zero_coordinate_bracket C i hi
+  exact C.noncompactShift_eq_zero_of_bracket (b i) x y hx hy he
 
 /-- The determinant weight vanishes on every compact Cartan direction
 supported on the zero coordinates of the grading. -/

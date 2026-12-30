@@ -498,7 +498,7 @@ end compact intertwining relation through the constructed inclusions. -/
 theorem quaternionicFirstEndCompactMap_intertwines
     {V : Type*} [AddCommGroup V] [Module ℂ V]
     [TauCeti.Comodule ℂ (ℂ ⊗[ℝ] quaternionicCompactProductCoordinateAlgebra (s + m) s) V]
-    (S : GKModule (originalQuaternionicSymplecticCartanPair (s + m) s).pairCoordinates)
+    (S : Representations (originalQuaternionicSymplecticCartanPair (s + m) s).pairCoordinates)
     (j : letI := S.coaction; TauCeti.Comodule.Hom ℂ
       (ℂ ⊗[ℝ] quaternionicCompactProductCoordinateAlgebra (s + m) s) V S.V)
     (Z : AlgebraicGroupLieAlgebra ℂ

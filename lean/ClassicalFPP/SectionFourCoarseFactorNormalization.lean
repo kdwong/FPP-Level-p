@@ -1,8 +1,13 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourCoarsePositivity
 
 /-! A common sign normalization for all dominant lowest product types. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups WithConv TauCeti.Comodule
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
@@ -25,9 +30,8 @@ private local instance (m : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symple
 variable (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
   (C : BottomLayerCartan (originalNativeCompactWeightData n)
     (coarseContentParabolic n μ hμ hc))
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
-  (I : BottomLayerInput C X) (h23 : Theorem23Statement (originalSymplecticCartanPair n))
+  (X : HC.{0} (splitSymplecticPresentation n).pair)
+  (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair n))
 
 local notation "s" => signContentGrading (signedContent μ)
 local notation "Q" => coarseContentParabolic n μ hμ hc
@@ -54,8 +58,8 @@ attribute [local reducible] LeviTensorFactors.realScale
 /-- One reciprocal sign normalization makes the first factor positive
 on every dominant lowest product type with the fixed spectator type. -/
 theorem coarseFactors_normalize_lowest_products
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (hpos : ∀ v ∈ X.firstNoncompactLevel (originalNativeCompactWeightData n),
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation n) X) (hH : H.Nondegenerate)
+    (hpos : ∀ v ∈ ABPTV.firstLevel (splitSymplecticPresentation n) (originalNativeCompactWeightData n) X,
       v ≠ 0 → 0 < (H.toForm v v).re)
     (S : Factors) (σ : CompactType A₂) (hσ : σ.Occurs S.W.coaction) :
     ∃ ε : ℝ, ∃ hε : ε ≠ 0, (ε = 1 ∨ ε = -1) ∧
@@ -65,19 +69,21 @@ theorem coarseFactors_normalize_lowest_products
         C.IsLeviLowest (T) (originalContentLocalProductLeviType s 1 zero_lt_one θ) (ζ ν) →
         ∀ y ∈ τ.isotypic S.Y.coaction, y ≠ 0 →
           0 < ((S.realScale ε hε).HY.toForm y y).re := by
-  letI := productRationalTensor S.Y.coaction S.W.coaction
-  letI := corestrictRationalComodule («C» := Bfull) («D» := Bprod)
+  let source := productRationalTensor S.Y.coaction S.W.coaction
+  let target := corestrictRationalComodule («C» := Bfull) («D» := Bprod)
     (Φ).toBialgHom.toCoalgHom (T).coaction
   refine Exists.elim (coarse_twisted_lowest_isotypics_positive_scale
     n μ hμ hc C X I h23 H hH hpos S.b S.b_nondegenerate) fun α hscale ↦ ?_
   have hα := hscale.1
   have hαpos := hscale.2
-  refine Exists.elim (GKModule.InvariantHermitianForm.pair_occurring_type_has_nonisotropic_vector
+  refine Exists.elim (Representations.InvariantHermitianForm.pair_occurring_type_has_nonisotropic_vector
     (compactLeviRealPointHom r (c₂)) (compactLeviRealPointHom_separating r (c₂))
     (fun k ↦ compactLeviRealPointHom_fixed r (c₂) k) S.HW
     (continuous_compactLeviRealPointHom_evaluation r (c₂)) S.W_irreducible S.HW_ne_zero σ hσ) fun w hw ↦ ?_
+  let E := @TauCeti.Comodule.Hom.toLinearMap ℂ Bprod (S.Y.V ⊗[ℂ] S.W.V) (T).V
+    _ _ _ _ _ _ source _ _ target S.E
   refine Exists.elim (tensorFactor_common_positive_sign
-    S.E.toLinearMap S.E_bijective.1 S.HY.toForm S.HW.toForm S.b.toForm
+    E S.E_bijective.1 S.HY.toForm S.HW.toForm S.b.toForm
     (fun u v ↦ S.E_form u u v v) α hα (pairFormRealScale S.HW α).hermitian
     (σ.isotypic S.W.coaction) w hw.1 hw.2) fun ε hsigned ↦ ?_
   refine ⟨ε, hsigned.1, hsigned.2.1, ?_⟩

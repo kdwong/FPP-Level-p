@@ -11,7 +11,7 @@ variable {B g : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra 
 
 /-- When the compact tangent algebra is zero, a scalar multiple of an
 invariant character differential extends with trivial compact character. -/
-def pairCharacterDifferentialScale (P : PairCoordinates B g)
+def pairCharacterDifferentialScale (P : GKCoordinates B g)
     (hD : ∀ D : AlgebraicGroupLieAlgebra ℂ B, D = 0) (χ : PairCharacter P) (z : ℂ) :
     PairCharacter P where
   value := 1
@@ -41,7 +41,7 @@ def pairCharacterDifferentialScale (P : PairCoordinates B g)
     rw [hi, map_zero, hf]
     rfl
 
-theorem pairCharacterDifferentialScale_differential (P : PairCoordinates B g)
+theorem pairCharacterDifferentialScale_differential (P : GKCoordinates B g)
     (hD : ∀ D : AlgebraicGroupLieAlgebra ℂ B, D = 0) (χ : PairCharacter P) (z : ℂ) (x : g) :
     (pairCharacterDifferentialScale P hD χ z).differential x = z * χ.differential x := rfl
 

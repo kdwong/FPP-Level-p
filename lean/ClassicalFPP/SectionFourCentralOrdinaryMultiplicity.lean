@@ -36,8 +36,8 @@ private local instance : AddCommGroup W := TensorProduct.addCommGroup
 /-- The positive extremal coefficient can detect only the two columns
 complementary to the negative plane axes and the trivial lines. -/
 theorem centralOrdinaryExteriorInducing_positiveCoordinate_support
-    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates O l}
-    {Z : GKModule P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
+    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates O l} [P.Presentation]
+    {Z : Representations P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
     (S : Finset Line)
     (R : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ : Fin s ↦ 2) π
       (γ) (centralOrdinarySubsetSign s hs S))
@@ -139,8 +139,8 @@ theorem centralOrdinaryExteriorInducing_positiveCoordinate_support
 /-- Evaluation of the positive extremal coefficient embeds the space of
 compact maps to the inducing tensor into the ground field. -/
 theorem centralOrdinaryExteriorInducing_exists_embedding
-    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates O l}
-    {Z : GKModule P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
+    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates O l} [P.Presentation]
+    {Z : Representations P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
     (S : Finset Line)
     (R : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ : Fin s ↦ 2) π
       (γ) (centralOrdinarySubsetSign s hs S))
@@ -189,8 +189,8 @@ theorem centralOrdinaryExteriorInducing_exists_embedding
 /-- On the determinant-twisted exterior tensor of the prescribed column
 lengths, the multiplicity of the discrete-plane and line tensor is at most one. -/
 theorem centralOrdinaryExteriorInducing_finrank_le_one
-    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates O l}
-    {Z : GKModule P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
+    {l : Type} [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates O l} [P.Presentation]
+    {Z : Representations P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
     (S : Finset Line)
     (R : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ : Fin s ↦ 2) π
       (γ) (centralOrdinarySubsetSign s hs S))

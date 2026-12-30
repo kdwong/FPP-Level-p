@@ -1,9 +1,12 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourTrivialPrescribedWallTraces
 import ClassicalFPP.SectionFourTrivialActualWallRows
 import ClassicalFPP.SectionFourTrivialWallRotationEigenvalue
 import ClassicalFPP.SectionFourLemma47ProductConstituents
 
 noncomputable section
+open Langlands.HarishChandra
 
 set_option quotPrecheck false
 
@@ -63,12 +66,11 @@ variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin (n + 1))
     (d : Lemma47SplitBlock R j b → ℝ)
     (hd : ∀ p, 0 < d p) (he : Function.Injective d)
     (A : ℕ) (hA : 0 < A) (k : Fin R → ℕ) (hk : ∀ j, 0 < k j)
-    {U : Type} [AddCommGroup U] [Module ℂ U]
-    (H : HarishChandraAction (originalSymplecticCartanPair m) U) (hH : H.IsIrreducible)
-    (u₀ : U) (hu₀ : u₀ ≠ 0)
+    (H : HC.{0} (splitSymplecticPresentation m).pair) (hH : (ABPTV.inCoordinates (splitSymplecticPresentation m) H).IsIrreducible)
+    (u₀ : H.obj.V) (hu₀ : u₀ ≠ 0)
     (hscalar : ∀ M : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m H.compactAction M u₀ = ((A : ℂ) * M.trace) • u₀)
-    (hlower : ∀ M : symmetricMatrices (Fin m), H.lieAction
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) H).coaction M u₀ = ((A : ℂ) * M.trace) • u₀)
+    (hlower : ∀ M : symmetricMatrices (Fin m), H.obj.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower M)) u₀ = 0)
     (δ τ : CompactType (compactSymplecticCoordinateAlgebra (n + 1))) (μ ν : Fin (n + 1) → ℤ)
     (e₀ : EnlargedCompactWeight.Coordinates R j b m ≃ Fin (n + 1))
@@ -87,8 +89,8 @@ local notation "q₀" => lemma47NativePointOfMatrix r (lemma47CompactIsotropicFr
 local notation "f" => lemma47ProductBlockLabel (n := n) e
 local notation "ord" => lemma47WallOrder e
 
-private def planeInducingCoefficient (H₀ : GKModule (originalSymplecticCartanPair m).pairCoordinates) :
-    GKModule (lemma47SplitLeviPair x) :=
+private def planeInducingCoefficient (H₀ : Representations (originalSymplecticCartanPair m).pairCoordinates) :
+    Representations (lemma47SplitLeviPair x) :=
   lemma47SplitInducingCoefficient e d hd he A k hk H₀
 
 include hA hH u₀ hu₀ hscalar hlower δ μ ν e₀ hμ hμdom hνdom hcap hδ hτ hocc in
@@ -102,7 +104,7 @@ theorem prescribedPlaneLineWall_contributing_degree (p : Fin R) (q : Fin b) :
     let L : Option J → Option {j : J // j ≠ q₀'} := ComplementaryRootSignature.exchangeBlockMap p₀ q₀' h
     let active := some (⟨p₀,h⟩ : {j : J // j ≠ q₀'})
     ∀ (D : Subrepresentation (matrixBlockPointRepresentation (L ∘ f) τ.action)), IsAtom D →
-    let Z := planeInducingCoefficient e d hd he A k hk H.toGKModule
+    let Z := planeInducingCoefficient e d hd he A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)
     ∀ (F : (Vec τ) →ₗ[ℂ] Z.V),
       (∃ u : Vec τ, u ∈ D.toSubmodule ∧
         F (planeConstituentPointAction (n := n) τ (q₀).ofConv u) ≠ (0 : Z.V)) →
@@ -147,7 +149,7 @@ theorem prescribedPlaneLineWall_rotation_bound
     let L : Option J → Option {j : J // j ≠ q₀'} := ComplementaryRootSignature.exchangeBlockMap p₀ q₀' h
     let active := some (⟨p₀,h⟩ : {j : J // j ≠ q₀'})
     ∀ (D : Subrepresentation (matrixBlockPointRepresentation (L ∘ f) τ.action)), IsAtom D →
-    let Z := planeInducingCoefficient e d hd he A k hk H.toGKModule
+    let Z := planeInducingCoefficient e d hd he A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)
     ∀ (F : (Vec τ) →ₗ[ℂ] Z.V),
       (∃ u : Vec τ, u ∈ D.toSubmodule ∧
         F (planeConstituentPointAction (n := n) τ (q₀).ofConv u) ≠ (0 : Z.V)) →

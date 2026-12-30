@@ -25,7 +25,7 @@ set_option maxHeartbeats 1200000
 
 namespace ClassicalFPP.SectionFour
 
-attribute [local instance] filtrationSchemeOver filtrationSchemeGrpObj
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj
 
 local notation "RR" => CommRingCat.of ℝ
 local notation "Base" => Spec RR
@@ -346,8 +346,10 @@ section DefiningDifferential
 open Scheme
 open scoped ContDiff Manifold Matrix.Norms.Operator
 
-attribute [local instance] kernelOver kernelGrpObj kernelTopology kernelSmooth kernelCharts
-  kernelLieGroup kernelT2 kernelMinSmoothness kernelFiniteDimensional
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth originalCompactComponentsCharted
+  originalCompactComponentsLieGroup originalCompactComponentsT2
+  finiteDimensionalGroupLieAlgebra
 
 local instance splitSymplecticDefiningSmooth (r : ℕ) : Smooth (symplecticGroupScheme ℝ r).X.hom :=
   symplecticGroupScheme_smooth ℝ r

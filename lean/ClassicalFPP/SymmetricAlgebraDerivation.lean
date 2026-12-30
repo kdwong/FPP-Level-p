@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
 import Mathlib.Algebra.TrivSqZeroExt.Basic
 import Mathlib.RingTheory.Derivation.Lie

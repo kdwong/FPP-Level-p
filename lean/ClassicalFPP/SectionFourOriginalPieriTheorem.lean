@@ -8,9 +8,9 @@ open scoped TensorProduct
 
 namespace ClassicalFPP.SectionFour
 
-local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) :=
+private local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) :=
   Langlands.RealCoveringGroups.isKilling_sp
-local instance (n : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) :=
+private local instance (n : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) :=
   Langlands.RealCoveringGroups.isKilling_complexification
 
 /-- The tensor-occurrence theorem for the original rational compact

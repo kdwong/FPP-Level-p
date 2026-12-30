@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.RotationEigenPoint
 import ClassicalFPP.SectionFourPositiveCompactCompression
 
 noncomputable section
@@ -59,16 +60,12 @@ local notation "eig" => originalSignedEigenEquiv r c hB ε hε a ha hc
 theorem originalSignedEigenEquiv_compact (f : B →ₐ[ℂ] ℂ) (x : Fin r → ℂ) :
     (eig).symm (atPoint f (E).coaction (eig x)) =
       signedCompactCompression r ε (originalCompactLeviPointUnit r c f) *ᵥ x := by
-  let S := originalRotationEigenspace r c hB ((a : ℂ) * Complex.I)
-  have hn := atPoint_natural f S.inclusion S.inclusion_intertwines.2.symm (eig x)
+  have hn := originalRotationEigenspace_point r c hB ((a : ℂ) * Complex.I) f (eig x)
+  have h := hn.symm.trans (originalCompactLeviPoint_defining_action r c f
+    (signedRotationEigenEmbedding r ε x))
   funext i
-  change (atPoint f (E).coaction (eig x)).val (.inl i) = _
-  have hi := congrArg (fun v : Fin r ⊕ Fin r → ℂ ↦ v (.inl i)) hn
-  change (atPoint f (originalCompactLeviDefiningGKModule r c).coaction
-      (signedRotationEigenEmbedding r ε x)) (.inl i) =
-    (atPoint f (E).coaction (eig x)).val (.inl i) at hi
-  rw [← hi, originalCompactLeviPoint_defining_action]
-  exact scalarCompactInverse_signedEigen_upper r ε (originalCompactLeviPointUnit r c f) x i
+  exact (congrFun h (.inl i)).trans
+    (scalarCompactInverse_signedEigen_upper r ε (originalCompactLeviPointUnit r c f) x i)
 
 def originalPositiveFactorCompactMatrix (p q : ℕ) (a : ℝ) (ha : 0 < a) :
     Matrix (Fin (p + q)) (Fin (p + q)) (ℂ ⊗[ℝ] compactFactorCoordinateAlgebra p q a) :=

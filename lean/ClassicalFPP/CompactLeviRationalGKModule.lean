@@ -24,7 +24,7 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieAlgebra.IsSemisimple ℝ g₀]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
   (hB : AlgebraicPointsSeparate B)
   (hinj : Function.Injective Q.ambientPair.inclusion)
@@ -71,7 +71,7 @@ variable {V : Type v} [AddCommGroup V] [Module ℂ V]
 /-- A rational compact Levi representation on its original vector space,
 with Lie action obtained by differentiating the same rational coaction. -/
 def compactLeviRationalModule :
-    GKModule.{v} (Q.compactLeviTangentPair hC hB) :=
+    Representations.{v} (Q.compactLeviTangentPair hC hB) :=
   (Q.compactLeviTangentPair hC hB).fullTangentRationalModule
     ⟨Q.compactLeviTangentPair_injective hC hB hinj,
       Q.compactLeviTangentPair_full hC hB⟩

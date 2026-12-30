@@ -1,3 +1,4 @@
+import ClassicalFPP.PairedRowCoordinates
 import ClassicalFPP.SectionSixOddPairing
 
 /-! The actual odd-odd full roots in the original normalized Cartan dual basis. -/
@@ -83,15 +84,6 @@ theorem signatureOddPairedComplexificationEquiv_val (X : ℂ ⊗[ℝ] SignatureR
     signatureMergedPairedLieEquiv_val]
 
 end OddMatrices
-
-theorem compactRowCoordinateRoots_reindex {E I J V : Type*} [AddCommGroup V]
-    (f : I ≃ J) (v : J → V) :
-    compactRowCoordinateRoots E (v ∘ f) = compactRowCoordinateRoots E v := by
-  rw [← compactRow_matrix_root_differences (v ∘ f), ← compactRow_matrix_root_differences v]
-  exact pairedWeightDifferences_reindex (compactRowOpposite E I) (compactRowOpposite E J)
-    ((Equiv.refl E).sumCongr (f.sumCongr f))
-    (by rintro (e | i | i) <;> rfl) (compactRowCartanWeight (v ∘ f)) (compactRowCartanWeight v)
-    (by rintro (e | i | i) <;> rfl)
 
 def subsingletonProductEquiv (S : Type*) [Subsingleton S] : S ≃ S × S where
   toFun s := (s, s)

@@ -1,8 +1,11 @@
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourUnfolding
 import ClassicalFPP.SectionFourOriginalDirectionalTransfer
 import ClassicalFPP.SectionFourShiftedLowestTransfer
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -24,13 +27,13 @@ def IsDirectionalHorizontalTwoStrip {m : ℕ} (ε : UnitaryDirection)
 
 section SelectedLowest
 universe u
-variable {A₀ B₀ g₀ U : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
+variable {A₀ B₀ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B₀] [HopfAlgebra ℂ B₀] [AddCommGroup U] [Module ℂ U]
-  {P₀ : CartanPair A₀ g₀} {D₀ : CompactWeightData P₀}
-  {Q₀ : ProperThetaStableParabolic P₀ B₀} {C₀ : BottomLayerCartan D₀ Q₀}
-  {X₀ : HarishChandraAction P₀ U} (I₀ : BottomLayerInput C₀ X₀) (h23₀ : Theorem23Statement P₀)
+  [CommRing B₀] [HopfAlgebra ℂ B₀]
+  {P₀ : CartanPair A₀ g₀} [ρP₀ : P₀.pairCoordinates.Presentation] {D₀ : CompactWeightData P₀}
+  {Q₀ : ProperThetaStableParabolic P₀ B₀} [Q₀.ambientPair.Presentation] {C₀ : BottomLayerCartan D₀ Q₀}
+  {X₀ : HC.{u} ρP₀.pair} (I₀ : ABPTV.BottomLayerInput C₀ X₀) (h23₀ : ABPTV.Theorem23Statement P₀)
 local notation "Z₀" => I₀.selectedLevi h23₀
 
 variable {r : ℕ} (label : (Fin (r + 1) → ℤ) → C₀.Weight)
@@ -44,7 +47,7 @@ variable {r : ℕ} (label : (Fin (r + 1) → ℤ) → C₀.Weight)
 include hDom hNeigh
 
 theorem parabolic_compact_transfer
-    (H : X₀.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm ρP₀ X₀) (hH : H.Nondegenerate)
     (b : (Z₀).LeviForm) (hb : b.toForm.Nondegenerate)
     (ν : Fin (r + 1) → ℤ) (hν : Antitone ν) (ε : UnitaryDirection) (i j : Fin (r + 1))
     (hp : 0 < signedContent ν i) (hn : signedContent ν j < 0)
@@ -58,7 +61,7 @@ theorem parabolic_compact_transfer
       (b.toForm u u).re * (b.toForm v v).re < 0 →
       Antitone ν ∧ Antitone (unfoldedDirectionalWeight ν ε i j) ∧
       IsDirectionalHorizontalTwoStrip ε ν (unfoldedDirectionalWeight ν ε i j) ∧
-      IndefiniteOn H.toForm (X₀.firstNoncompactLevel D₀) := by
+      IndefiniteOn H.toForm (ABPTV.firstLevel ρP₀ D₀ X₀) := by
   intro w₀ w₁ hlow hweight u v hopposite
   have hν₁ := unfoldedDirectionalWeight_dominant ν hν ε i j hp hn hrows
   have hij : i < j := by

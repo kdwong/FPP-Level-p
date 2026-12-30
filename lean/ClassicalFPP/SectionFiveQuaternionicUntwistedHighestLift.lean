@@ -39,6 +39,8 @@ private local instance : CommRing IndCoord := inferInstance
 private local instance : Algebra ℂ IndCoord := inferInstance
 private local instance : Module ℂ IndCoord := Algebra.toModule
 private local instance : HopfAlgebra ℂ IndCoord := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 private local instance coefficientTensorGroup (lam : Weight s) :
     AddCommGroup (⨂[ℂ] i : Fin s, Sym[ℂ]^(lam i) (ℂ × ℂ)) :=
   Module.addCommMonoidToAddCommGroup ℂ

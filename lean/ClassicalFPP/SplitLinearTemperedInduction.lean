@@ -42,16 +42,17 @@ local notation "P₀" => originalSymplecticCartanPair n
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] NormalizedData.parameterFunctor
 
-/-- The finite sum theorem for a discrete tensor induced at zero
+/-- Local finite decomposition for a discrete tensor induced at zero
 between the two specified flags. -/
-theorem linearDiscreteStage_decomposition (d c : Fin n → ℝ)
+theorem linearDiscreteStage_decomposition
+    (d c : Fin n → ℝ)
     (href : ∀ i j, w c i < w c j → w d i < w d j)
     (f : B c →ₐc[ℂ] B d)
     (hf : f.comp (r c) = r d) (hB : AlgebraicPointsSeparate (B d))
-    (Z : GKModule.{0} (L d)) (hZ : LinearDiscreteSeriesPresentation d Z) :
+    (Z : Representations.{0} (L d)) (hZ : LinearDiscreteSeriesPresentation d Z) :
     let M := splitStageNormalizedData d c f hf hB
     let ξ := splitStageInnerParameter d c f hf hB (zeroPrincipalStageParameter d (fun _ ↦ 0))
-    ((M.parameterFunctor ξ (splitStage_levi_preservesBracket c)).obj Z).HasFiniteIrreducibleSum := by
+    ((M.parameterFunctor ξ (splitStage_levi_preservesBracket c)).obj Z).LocallyFiniteSum := by
   let M := splitStageNormalizedData d c f hf hB
   let ξ := splitStageInnerParameter d c f hf hB (zeroPrincipalStageParameter d (fun _ ↦ 0))
   have hd : RelativeSplitInduction d c M ξ Z := by

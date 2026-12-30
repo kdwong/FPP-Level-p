@@ -26,9 +26,9 @@ local notation "o" => (⟨0, Set.mem_Ici.mpr (le_refl (0 : ℝ))⟩ : Ray)
 local notation "oneRay" => (⟨1, Set.mem_Ici.mpr (zero_le_one (α := ℝ))⟩ : Ray)
 
 variable {A g₀ K : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g₀] [LieAlgebra ℝ g₀]
-  [Group K] {P : PairCoordinates (ℂ ⊗[ℝ] A) (ℂ ⊗[ℝ] g₀)}
+  [Group K] {P : GKCoordinates (ℂ ⊗[ℝ] A) (ℂ ⊗[ℝ] g₀)} [P.Presentation]
   {κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ)}
-  {γ : PairConjugation P} {S : Ray → GKModule.{0} P}
+  {γ : PairConjugation P} {S : Ray → Representations.{0} P}
   (C : CompactAction κ γ S) (δ : CompactType A)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
@@ -68,7 +68,9 @@ theorem derivative_pairing (f : Dual ℂ C.F) (d : 𝔤 ⊗[ℂ] (U)) :
     f (C.ev (C.derivative δ d)) =
       TensorProduct.dualDistrib ℂ 𝔤 (U) (C.ζ ⊗ₜ[ℂ] (f.comp (C.ev.comp (U).subtype))) d := by
   induction d using TensorProduct.induction_on with
-  | zero => simp
+  | zero =>
+    change f (C.ev ((C.derivative δ).toLinearMap 0)) = _
+    rw [map_zero, map_zero, map_zero, map_zero]
   | add d d' hd hd' => simp only [map_add, hd, hd']
   | tmul x v =>
     rw [derivative_tmul, C.identity_action, map_smul, smul_eq_mul,

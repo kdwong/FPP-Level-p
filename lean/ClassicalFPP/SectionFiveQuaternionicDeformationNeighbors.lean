@@ -10,7 +10,6 @@ set_option autoImplicit false
 set_option quotPrecheck false
 set_option Elab.async false
 set_option maxHeartbeats 600000
-set_option diagnostics true
 set_option backward.isDefEq.respectTransparency true
 set_option backward.isDefEq.respectTransparency.types true
 

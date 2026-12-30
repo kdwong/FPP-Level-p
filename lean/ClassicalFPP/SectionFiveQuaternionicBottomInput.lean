@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.QuaternionicLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFiveQuaternionicLambdaAProjection
 import ClassicalFPP.SectionFiveHighestDominance
 import ClassicalFPP.ProductRationalHighestWeights
@@ -6,6 +8,7 @@ import ClassicalFPP.BottomLayerApplications
 /-! The actual original lowest-type datum for the quaternionic content parabolic. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 2048
@@ -27,7 +30,7 @@ integral values on every positive canonical coroot. -/
 theorem compactHighestWeight_coroot_nat
     {A₀ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
     [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
-    [LieAlgebra.IsSemisimple ℝ g₀] (P : CartanPair A₀ g₀) [IsKilling ℂ P.k]
+    [LieAlgebra.IsSemisimple ℝ g₀] (P : CartanPair A₀ g₀) [ρP : P.pairCoordinates.Presentation] [IsKilling ℂ P.k]
     (D : CompactWeightData P) (δ : CompactType A₀) (μ : Module.Dual ℂ D.h)
     (hδ : D.IsHighestWeight δ μ) (γ : D.h.root)
     (hγ : 0 < (γ.val D.positiveElement).re) :
@@ -98,12 +101,12 @@ theorem quaternionicContentBottomCartan_compactDominant
 compact type supply all hypotheses of the lowest-type correspondence. -/
 def quaternionicContentBottomLayerInput
     (α : Weight p) (β : Weight q) (hα : Antitone α) (hβ : Antitone β)
-    (i₀ : Fin p ⊕ Fin q) {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction (originalQuaternionicSymplecticCartanPair p q) V)
+    (i₀ : Fin p ⊕ Fin q)
+    (X : HC.{0} (quaternionicSymplecticPresentation p q).pair)
     (δ : CompactType (quaternionicCompactProductCoordinateAlgebra p q))
-    (hX : X.IsIrreducible) (hlow : (D).IsLowest X.compactAction δ)
+    (hX : (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).IsIrreducible) (hlow : (D).IsLowest (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).coaction δ)
     (hδ : (D).IsHighestWeight δ (originalQuaternionicRowWeight p q α β)) :
-    BottomLayerInput (quaternionicContentBottomLayerCartan α β hα hβ i₀) X where
+    ABPTV.BottomLayerInput (quaternionicContentBottomLayerCartan α β hα hβ i₀) X where
   lowestType := δ
   weight := originalQuaternionicRowWeight p q α β
   lambdaA := originalQuaternionicContentWeight p q α β

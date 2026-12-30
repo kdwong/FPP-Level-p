@@ -1,9 +1,14 @@
+import AlgebraicFPP.Symplectic.CanonicalRange
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCSectionThree
 import ClassicalFPP.SectionFourContentThresholdSupport
 import ClassicalFPP.SectionFourContentStagesSelectedCharacter
 
 /-! The proper good-range realization forced by low zero-factor coordinates. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped Classical TensorProduct BigOperators
 set_option autoImplicit false
@@ -30,21 +35,19 @@ local notation "b" => originalNativeFullWeightBasis n
 local notation "ωμ" => originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))
 local notation "α" => originalNativeCompactWeight n (fun i ↦ (signedContent μ i : ℂ))
 
-variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair n) V) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
-  (hX : X.IsIrreducible) (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)
+variable (X : HC.{0} (splitSymplecticPresentation n).pair) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
+  (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible) (hlow : (originalNativeCompactWeightData n).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
   (hweight : (originalNativeCompactWeightData n).IsHighestWeight δ
     (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))))
-  (h23 : Theorem23Statement (originalSymplecticCartanPair n))
-  (hpacket : Theorem23PacketStagesStatement (originalSymplecticCartanPair n))
-  (hIrred : ∀ (B : Type) [CommRing B] [HopfAlgebra ℂ B]
-    (Q : ProperThetaStableParabolic (originalSymplecticCartanPair n) B), SectionThree.GoodRangeInductionIrreducibilityStatement Q)
-  (Zfine : CorrespondingLeviDatum (originalContentBottomLayerCartan n μ hμ hc) X
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair n))
+  (hIrred : ABPTV.GoodRangeSimple («P» := originalSymplecticCartanPair n)
+      (originalCompact_isLinearlyReductive n))
+  (Zfine : ABPTV.CorrespondingLeviDatum (originalContentBottomLayerCartan n μ hμ hc) X
     (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ)))
     (originalNativeCompactWeight n (fun i ↦ (signedContent μ i : ℂ))))
 local notation "Ψ" => @Add.add (Wgt) inferInstance Zfine.parameter (Qfine).rhoU
 
-include n μ hμ hc X δ hX hlow hweight h23 hpacket hIrred Zfine
+include n μ hμ hc X δ hX hlow hweight h23 hIrred Zfine
 
 /-- If all zero-content coordinates of the common selected parameter are
 low, the actual threshold selected datum lies in good range. The retained
@@ -57,7 +60,8 @@ theorem threshold_proper_weaklyGood_realization_of_zero_low
       (|c i| < h → |((b).repr (Ψ) i).re| ≤ ℓ))
     (hzero : ∀ i : Fin n, c i = 0 → |((b).repr (Ψ) i).re| ≤ ℓ)
     (hhighocc : ∃ i : Fin n, h ≤ |((b).repr (Ψ) i).re|) :
-    X.HasProperWeaklyGoodRangeRealization := by
+    ABPTV.HasProperWeaklyGood («P» := originalSymplecticCartanPair n)
+      (originalCompact_isLinearlyReductive n) X := by
   have hhigh : ∃ i : Fin n, h ≤ |c i| := by
     obtain ⟨i, hi⟩ := hhighocc
     refine ⟨i, le_of_not_gt ?_⟩
@@ -71,16 +75,16 @@ theorem threshold_proper_weaklyGood_realization_of_zero_low
   let Q := thresholdContentParabolic n μ hμ h hh hhigh
   let C : BottomLayerCartan (originalNativeCompactWeightData n) Q :=
     thresholdContentBottomLayerCartan n μ hμ h hh hhigh
-  let I : BottomLayerInput C X :=
+  let I : ABPTV.BottomLayerInput C X :=
     thresholdContentBottomLayerInput n μ hμ h hh hhigh X δ hX hlow hweight
-  let Z : CorrespondingLeviDatum C X (ωμ) (α) := I.selectedLevi h23
-  let originalSelected : SectionThree.SelectedCohomologicalDatum Q X := Z.toSelectedCohomologicalDatum
+  let Z : ABPTV.CorrespondingLeviDatum C X (ωμ) (α) := I.selectedLevi h23
+  let originalSelected : ABPTV.SelectedCohomologicalDatum Q X := Z.toSelectedCohomologicalDatum
   let param : Wgt := @Sub.sub (Wgt) inferInstance (Ψ) Q.rhoU
   have hchar : Q.HasLeviInfinitesimalCharacter originalSelected.inducing param :=
     contentTransform_selected_character_common_ambient n μ hμ hc
       (thresholdContentValue h) (thresholdContentValue_monotone hh) (thresholdContentValue_odd hh) hs
-      hpacket δ hX hlow hweight Zfine Z
-  let S : SectionThree.SelectedCohomologicalDatum Q X :=
+      δ hX hlow hweight Zfine Z
+  let S : ABPTV.SelectedCohomologicalDatum Q X :=
     { originalSelected with parameter := param, character := hchar }
   let frame := thresholdContentSegmentCoordinates n μ hμ h hh hhigh param
   have hparam : S.parameter + Q.rhoU = (Ψ) := sub_add_cancel _ _
@@ -112,8 +116,7 @@ theorem threshold_proper_weaklyGood_realization_of_zero_low
     · exact hzero i hz
     · exact (hnonzero i hz).2
         (lt_of_not_ge (fun hn ↦ hi ((thresholdContentValue_nonzero_iff hh).mpr hn)))
-  exact (S.separated_classical_realization frame hX
-    (hIrred (ℂ ⊗[ℝ] compactLeviCoordinateAlgebra n (thresholdContentValue h ∘ c)) Q)
-    (thresholdContentSegment_nonempty n μ hμ h hh hhigh param) hh hlh hretained hremaining).2
+  exact ABPTV.realization_of_separated_induction («P» := originalSymplecticCartanPair n)
+    (originalCompact_isLinearlyReductive n) S frame hX hIrred hh hlh hretained hremaining
 
 end ClassicalFPP.SectionFour

@@ -45,6 +45,20 @@ variable (J : SRV.InductionGeometry
     (ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs)
     (ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs η))
 
+private local instance (priority := high)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) : J.leviPair.Presentation :=
+  J.leviPresentation
+
+private local instance (priority := high)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) : J.cartanPair.Presentation :=
+  J.cartanPresentation
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+set_option allowUnsafeReducibility true in
+attribute [local reducible] OrdinaryInduction.ComparisonData.ordinaryFrom
+
 local notation "N" => J.data.outer
 
 /-- The shifted parameter on the common Cartan is the continuous
@@ -162,13 +176,13 @@ private abbrev OrdinaryQuotientCharacter
     [CommRing D] [HopfAlgebra ℂ D] [CommRing E] [HopfAlgebra ℂ E]
     [LieRing l] [LieAlgebra ℂ l] [LieRing k] [LieAlgebra ℂ k]
     [AddCommGroup a] [Module ℂ a]
-    {Q : ProperThetaStableParabolic (originalSymplecticCartanPair n) B}
-    {M : PairCoordinates D l} {K : PairCoordinates E k}
-    (data : ComparisonData Q M K a) (Z : GKModule.{0} M) (ν : Module.Dual ℂ a)
+    {Q : ProperThetaStableParabolic (originalSymplecticCartanPair n) B} [Q.ambientPair.Presentation]
+    {M : GKCoordinates D l} [M.Presentation] {K : GKCoordinates E k} [K.Presentation]
+    (data : ComparisonData Q M K a) (Z : Representations.{0} M) (ν : Module.Dual ℂ a)
     (χ : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g) →ₐ[ℂ] ℂ)
     : Prop :=
-  ∀ {X : GKModule.{0} (originalSymplecticCartanPair n).pairCoordinates}
-    (q : data.ordinaryFrom Z ν ⟶ X), Function.Surjective (GKModule.linearMap q) →
+  ∀ {X : Representations.{0} (originalSymplecticCartanPair n).pairCoordinates}
+    (q : data.ordinaryFrom Z ν ⟶ X), Function.Surjective (Representations.linearMap q) →
     HasInfinitesimalCharacter X.action χ
 
 private theorem ordinaryFrom_quotient_character
@@ -176,24 +190,23 @@ private theorem ordinaryFrom_quotient_character
     [CommRing D] [HopfAlgebra ℂ D] [CommRing E] [HopfAlgebra ℂ E]
     [LieRing l] [LieAlgebra ℂ l] [LieRing k] [LieAlgebra ℂ k]
     [AddCommGroup a] [Module ℂ a]
-    {Q : ProperThetaStableParabolic (originalSymplecticCartanPair n) B}
-    {M : PairCoordinates D l} {K : PairCoordinates E k}
-    (data : ComparisonData Q M K a) (Z : GKModule.{0} M) (ν : Module.Dual ℂ a)
+    {Q : ProperThetaStableParabolic (originalSymplecticCartanPair n) B} [Q.ambientPair.Presentation]
+    {M : GKCoordinates D l} [M.Presentation] {K : GKCoordinates E k} [K.Presentation]
+    (data : ComparisonData Q M K a) (Z : Representations.{0} M) (ν : Module.Dual ℂ a)
     (χ : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g) →ₐ[ℂ] ℂ)
     (hind : HasInfinitesimalCharacter (EnvelopingCoinduction.action
       data.outer.parabolicData.parabolic
       (pairCharacterTwist (data.outerSplit.character ν) (data.outer.inflationFunctor.obj Z)).action) χ) :
     OrdinaryQuotientCharacter (n := n) data Z ν χ := by
-  intro X q hq
-  exact originalOrdinaryQuotient_hasInfinitesimalCharacter n data.outer
-    (data.outerSplit.character ν) Z (χ := χ) (X := X) hind q hq
+  exact fun {X} ↦ originalOrdinaryQuotient_hasInfinitesimalCharacter n (L := M) data.outer
+    (data.outerSplit.character ν) Z (χ := χ) (X := X) hind
 
 /-- Once the Harish--Chandra evaluations in the refined chambers
 have been identified with a single character, the actual prescribed
 quotient has that character. The Cartan eigenvalues, the positive
 root equations, and separation are supplied by the inducing tensor. -/
 theorem centralOrdinaryPlaneQuotient_hasInfinitesimalCharacter
-    {Z : GKModule.{0} J.leviPair} {γ : GroupLike ℂ O}
+    {Z : Representations.{0} J.leviPair} {γ : GroupLike ℂ O}
     (R : DiscretePlaneTensorRealization Z (fun _ : I ↦ 2)
       (LinearLeviCoordinates.plane (F) (P) (C)) (C).compact γ)
     (ν : Module.Dual ℂ (G).splitSpace)
@@ -212,8 +225,7 @@ theorem centralOrdinaryPlaneQuotient_hasInfinitesimalCharacter
   let C₀ (ε : Fin s → Bool) : PositiveCartan g := PositiveCartan.mk h (H₀ ε) (hreg ε)
   let lam := centralOrdinaryPlaneInfinitesimalParameter hs hpos η hη hlen hform J ν
   let f (ε : Fin s → Bool) := R.lowestCoefficient (ε ∘ e.symm)
-  intro X
-  refine ordinaryFrom_quotient_character (n := n) J.data Z ν χ ?_ (X := X)
+  refine fun {X} ↦ ordinaryFrom_quotient_character (n := n) (M := J.leviPair) J.data Z ν χ ?_ (X := X)
   refine EnvelopingCoinduction.hasInfinitesimalCharacter_of_cartan_functionals
     (N).parabolicData.parabolic W.action C₀ lam
     (fun _ ↦ (G).cartan_le_ordinaryLevi.trans J.levi_le_outer) hn f ?_ ?_ χ hχ ?_

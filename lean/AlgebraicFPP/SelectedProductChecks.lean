@@ -1,0 +1,6 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.SelectedProductType
+
+#print axioms ClassicalFPP.SectionThree.CompactFactors.HighestAlong.of_occurs
+#print axioms ClassicalFPP.SectionThree.CompactFactors.complementary_weight
+#print axioms ClassicalFPP.SectionThree.first_level_of_selected_occurrence

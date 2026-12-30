@@ -15,7 +15,6 @@ open scoped BigOperators ContDiff Manifold Matrix.Norms.Operator
 namespace ClassicalFPP.SpinClifford
 
 attribute [local instance] LieRing.ofAssociativeRing
-  canonicalComplexRealModule canonicalComplexScalarTower
 
 variable {n : ℕ} {L : Type*} [Group L] [TopologicalSpace L] [IsTopologicalGroup L]
   (C : AlgebraicDoubleCover (Matrix.specialOrthogonalGroup (Fin (n + 1)) ℝ) L)

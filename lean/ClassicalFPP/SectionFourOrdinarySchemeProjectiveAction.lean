@@ -14,7 +14,8 @@ open scoped CategoryTheory.MonObj ContDiff Manifold Matrix.Norms.Operator PiTens
 set_option autoImplicit false
 set_option quotPrecheck false
 set_option Elab.async false
-set_option maxHeartbeats 2000000
+set_option maxHeartbeats 2700000
+set_option maxRecDepth 6800
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
@@ -22,8 +23,9 @@ namespace ClassicalFPP.SectionFour
 
 open OrdinaryInduction RealPlane
 
-attribute [local instance] kernelOver kernelGrpObj kernelTopology kernelSmooth kernelCharts
-  kernelLieGroup kernelT2
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth originalCompactComponentsCharted
+  originalCompactComponentsLieGroup originalCompactComponentsT2
 
 local notation "Base" => Spec (CommRingCat.of ℝ)
 local notation "pt" => specOver ℝ ℝ
@@ -252,6 +254,12 @@ theorem centralOrdinarySchemeProjectiveAction_orbit_smooth
       exact contDiff_smul.contMDiff⟩
   exact hν.smul (hS.smul hp)
 
+private theorem hasDerivAt_congrNearZero {V : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (f g : ℝ → V) (v : V) (h : HasDerivAt f v 0)
+    (hg : g =ᶠ[𝓝 (0 : ℝ)] f) : HasDerivAt g v 0 :=
+  h.congr_of_eventuallyEq hg
+
 /-- The normalized inducing action on an elementary tensor differentiates
 to the sum of the ordinary plane actions, the algebraic half-density,
 and the split parameter. -/
@@ -284,7 +292,10 @@ theorem centralOrdinarySchemeProjectiveAction_exp_hasDerivAt
   simp only [zero_smul, P₀.parabolicRealExp_zero, map_one, Units.val_one, one_smul,
     Module.End.one_apply] at hprod
   rw [add_comm] at hprod
-  apply hprod.congr_of_eventuallyEq
+  refine hasDerivAt_congrNearZero (V := planeProductFunctions I)
+    (fun t ↦ (N (p t) : ℂ) • planeProductAction (curve t) w)
+    (fun t ↦ centralOrdinarySchemeProjectiveAction hs hpos mu hmu hlen hform J x hx P₀ S ν (p t) w)
+    _ hprod ?_
   filter_upwards [centralOrdinarySchemeLineSigns_eventually_eq_one hs hpos mu hmu hlen hform J x hx P₀ S p
     hp.continuous.continuousAt hp₀] with t ht
   change (N (p t) : ℂ) •

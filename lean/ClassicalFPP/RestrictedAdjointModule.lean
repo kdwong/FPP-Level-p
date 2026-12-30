@@ -12,7 +12,7 @@ set_option maxHeartbeats 500000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance] LieRing.ofAssociativeRing
 
@@ -23,28 +23,27 @@ that of the prescribed compact restriction. -/
 def restrictedAdjoint
     {A B g : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g]
-    (P : PairCoordinates A g) (K : PairCoordinates B g)
-    (r : PairCoordinates.CompactRestriction P K)
+    (P : GKCoordinates A g) [P.Presentation] (K : GKCoordinates B g) [K.Presentation]
+    (r : GKCoordinates.CompactRestriction P K)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hder : letI := P.adjoint
       ∀ (D : AlgebraicGroupLieAlgebra ℂ A) (x : g),
         TauCeti.Comodule.coactComponent (tangentFunctional A D) x = ⁅P.inclusion D, x⁆) :
-    GKModule.{u} K := by
-  let Y := GKModule.restrictCompact r (GKModule.adjointModule P hP hder)
-  have he : Y.coaction = K.adjoint := by
-    apply TauCeti.Comodule.ext
-    exact r.adjoint_eq.symm
-  exact { Y with
-    coaction := K.adjoint
-    compatible := by
-      refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
-      · exact by rw [← he]; exact Y.differential
-      · let cov (c : TauCeti.Comodule ℂ B Y.V) : Prop :=
-          letI := K.adjoint
-          letI := c
-          letI := TauCeti.Comodule.tensor ℂ B g Y.V
-          ∃ f : TauCeti.Comodule.Hom ℂ B (g ⊗[ℂ] Y.V) Y.V,
-            f.toLinearMap = TensorProduct.lift Y.action.toLinearMap
-        exact (congrArg cov he).mp Y.covariance }
+    Representations.{u} K :=
+  restrictCompact r (adjointModule P hP hder)
 
-end ClassicalFPP.GKModule
+@[simp] theorem restrictedAdjoint_coaction
+    {A B g : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
+    [LieRing g] [LieAlgebra ℂ g]
+    (P : GKCoordinates A g) [P.Presentation] (K : GKCoordinates B g) [K.Presentation]
+    (r : GKCoordinates.CompactRestriction P K)
+    (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
+    (hder : letI := P.adjoint
+      ∀ (D : AlgebraicGroupLieAlgebra ℂ A) (x : g),
+        TauCeti.Comodule.coactComponent (tangentFunctional A D) x = ⁅P.inclusion D, x⁆) :
+    (restrictedAdjoint P K r hP hder).coaction = K.adjoint := by
+  unfold restrictedAdjoint
+  rw [restrictCompact_coaction,adjointModule_coaction]
+  exact TauCeti.Comodule.ext r.adjoint_eq.symm
+
+end ClassicalFPP.Representations

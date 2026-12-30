@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.QuaternionicPair
 import ClassicalFPP.SectionFiveQuaternionicTotalCartan
 import ClassicalFPP.SectionFiveTotalWeightParity
 import ClassicalFPP.SectionFiveQuaternionicCompactWeightData

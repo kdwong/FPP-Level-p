@@ -1,3 +1,4 @@
+import ClassicalFPP.RationalCofreeInclusion
 import ClassicalFPP.OrdinaryFineWeightSpace
 import ClassicalFPP.PairSubquotients
 import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
@@ -16,7 +17,7 @@ universe u
 
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℂ A]
   [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
-  {P : PairCoordinates A g} (X : GKModule.{u} P)
+  {P : GKCoordinates A g} [P.Presentation] (X : Representations.{u} P)
   (hfixed : ∀ H : g, P.adjoint.coact H = H ⊗ₜ[ℂ] (1 : A))
   (weight : Module.Dual ℂ g)
 
@@ -62,7 +63,7 @@ subrepresentation. Its inclusion retains the original rational coaction. -/
 theorem exists_fine_constituent_of_weightSpace
     (hnonzero : letI := X.coaction;
       fixedActionWeightSpace X hfixed weight ≠ ⊥) :
-    ∃ γ : GKModule.{u} P, IsFineAt γ weight ∧
+    ∃ γ : Representations.{u} P, IsFineAt γ weight ∧
       ∃ f : γ.V →ₗ[ℂ] X.V, f ≠ 0 ∧ γ.Intertwines X f := by
   letI := X.coaction
   let W := fixedActionWeightSpace X hfixed weight
@@ -76,12 +77,17 @@ theorem exists_fine_constituent_of_weightSpace
       have hw := (mem_fixedActionWeightSpace X hfixed weight v).mp (hle hv) H
       rw [hw]
       exact S.carrier.smul_mem _ hv⟩
-  let γ := M.asGKModule
+  let γ := M.asGK
   have hγ : IsFineAt γ weight := by
     refine ⟨?_, ?_, ?_⟩
     · change Module.Finite ℂ S
       infer_instance
-    · refine ⟨?_, ?_⟩
+    · change JointlySimple γ.coaction γ.action
+      have hc : γ.coaction = S.instComodule := by
+        unfold γ Representations.StableSubmodule.asGK
+        exact Representations.ofStableSubcomodule_coaction _ _ _ _ _
+      rw [hc]
+      refine ⟨?_, ?_⟩
       · change Nontrivial S
         exact hsimple.1
       intro T _

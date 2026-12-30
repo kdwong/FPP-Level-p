@@ -14,13 +14,13 @@ set_option maxRecDepth 2048
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace ClassicalFPP.GKModule.InvariantHermitianForm
+namespace ClassicalFPP.Representations.InvariantHermitianForm
 
 universe u
 
 variable {A₀ g K : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] [Group K]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {X : GKModule.{u} P}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {X : Representations.{u} P}
   {γ : PairConjugation P}
   (ε : K →* WithConv ((ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ))
   (hε : SeparatingPointFamily fun k ↦ (ε k).ofConv)
@@ -257,17 +257,17 @@ theorem pair_exists_nonzero_real_scalar
     (restriction_semisimple ε hε (CompactHecke.isLinearlyReductive_of_compactPoints ε hc hε)
       X.coaction) τ hτ p hp hpinv hpos
 
-end ClassicalFPP.GKModule.InvariantHermitianForm
+end ClassicalFPP.Representations.InvariantHermitianForm
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {A₁ A₂ g h : Type u}
   [CommRing A₁] [HopfAlgebra ℝ A₁] [CommRing A₂] [HopfAlgebra ℝ A₂]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₁) g} {Q : PairCoordinates (ℂ ⊗[ℝ] A₂) h}
-  (X : GKModule.{u} P) (Y : GKModule.{u} Q)
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₁) g} [P.Presentation] {Q : GKCoordinates (ℂ ⊗[ℝ] A₂) h} [Q.Presentation]
+  (X : Representations.{u} P) (Y : Representations.{u} Q)
   (γ₁ : PairConjugation P) (γ₂ : PairConjugation Q)
 
 /-- Factorization of an invariant form through the algebraic scalar uniqueness
@@ -370,4 +370,4 @@ theorem pair_factor_invariantHermitianForm
     (fun H G hH hG ↦ InvariantHermitianForm.pair_exists_nonzero_real_scalar
       ε hε hreal H G hc hX hadm hH hG) b hb hne hK₁ hL₁ hK₂ hL₂
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

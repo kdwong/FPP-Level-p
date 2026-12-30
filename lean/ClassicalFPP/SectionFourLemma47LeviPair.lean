@@ -1,3 +1,5 @@
+import ClassicalFPP.RationalFixedAdjointEigenspace
+import SharedGK.Modules.Subpairs
 import ClassicalFPP.SectionFourLemma47CompactCoordinate
 import ClassicalFPP.RationalFixedLieAction
 
@@ -19,8 +21,8 @@ attribute [local instance] LieRing.ofAssociativeRing
 
 variable {n : ℕ} (d : Fin n → ℝ)
 
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_complexification
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_complexification
 
 local notation "g" => ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ
 local notation "B" => ℂ ⊗[ℝ] lemma47SplitCompactCoordinate d
@@ -33,9 +35,32 @@ local instance : Module.Flat ℂ B :=
   @Module.Flat.of_free ℂ B _ _ _ (Module.Free.of_divisionRing ℂ B)
 
 /-- The adjoint representation of the original ambient split pair. -/
-abbrev lemma47SplitAdjointModule : GKModule (Q) :=
-  GKModule.restrictCompact (lemma47SplitCompactPairRestriction d)
-    (GKModule.adjointModule (Psp).pairCoordinates (Psp).preservesBracket (Psp).adjoint_differential)
+abbrev lemma47SplitAdjointModule : Representations (Q) :=
+  Representations.restrictCompact (lemma47SplitCompactPairRestriction d)
+    (Representations.adjointModule (Psp).pairCoordinates (Psp).preservesBracket (Psp).adjoint_differential)
+
+theorem lemma47SplitAdjoint_bracket : EnvelopingCoaction.PreservesBracket (Q).adjoint :=
+  ABPTV.compactRestriction_bracket (P := Psp) (lemma47SplitCompactPairRestriction d)
+
+theorem lemma47SplitAmbient_differential (D : AlgebraicGroupLieAlgebra ℂ B) (X : g) :
+    LinearMap.tensorComponent (tangentFunctional B D) ((Q).adjoint.coact X) =
+      ⁅(Q).inclusion D, X⁆ :=
+  ABPTV.compactRestriction_differential (P := Psp) (lemma47SplitCompactPairRestriction d) D X
+
+/-- The rational adjoint eigenspaces of the split element. -/
+def lemma47SplitAdjointEigenspace (z : ℂ) :
+    letI := (Q).adjoint
+    TauCeti.Subcomodule ℂ B g :=
+  RationalComodule.fixedAdjointEigenspace (Q).adjoint (lemma47SplitAdjoint_bracket d)
+    H (lemma47SplitAmbientPair_adjoint_fixes_split d) z
+
+theorem lemma47SplitAdjointEigenspace_mem (z : ℂ) (X : g) :
+    letI := (Q).adjoint
+    X ∈ lemma47SplitAdjointEigenspace d z ↔ ⁅H, X⁆ = z • X := by
+  letI := (Q).adjoint
+  change X ∈ (lemma47SplitAdjointEigenspace d z).toSubmodule ↔ _
+  unfold lemma47SplitAdjointEigenspace
+  rw [RationalComodule.fixedAdjointEigenspace_toSubmodule, Module.End.mem_eigenspace_iff] <;> rfl
 
 private theorem mem_originalSplitLevi_iff_lie_eq_zero (X : g) :
     X ∈ L ↔ ⁅H, X⁆ = 0 := by
@@ -64,24 +89,19 @@ endomorphism of the adjoint representation. -/
 def lemma47SplitLeviSubcomodule :
     letI := (Q).adjoint
     TauCeti.Subcomodule ℂ B g := by
-  let _ := (Q).adjoint
-  let _ := (lemma47SplitAdjointModule d).coaction
-  let N : TauCeti.Subcomodule ℂ B g := OrdinaryInduction.fixedActionEigenspace (lemma47SplitAdjointModule d)
-    H (lemma47SplitAmbientPair_adjoint_fixes_split d) 0
+  letI := (Q).adjoint
+  let N := lemma47SplitAdjointEigenspace d 0
   have hN : N.toSubmodule = (L).toSubmodule := by
     ext X
-    have he := OrdinaryInduction.mem_fixedActionEigenspace (lemma47SplitAdjointModule d)
-      H (lemma47SplitAmbientPair_adjoint_fixes_split d) 0 X
-    change X ∈ N ↔ ⁅H, X⁆ = (0 : ℂ) • X at he
-    change X ∈ N ↔ X ∈ L
-    exact (he.trans (by rw [zero_smul])).trans (mem_originalSplitLevi_iff_lie_eq_zero d X).symm
+    change X ∈ lemma47SplitAdjointEigenspace d 0 ↔ X ∈ L
+    rw [lemma47SplitAdjointEigenspace_mem, zero_smul, mem_originalSplitLevi_iff_lie_eq_zero]
   refine TauCeti.Subcomodule.ofSubmodule (L).toSubmodule ?_
   rw [← hN]
   exact fun _ hx ↦ N.coact_mem hx
 
 /-- The actual Levi Lie algebra with the full rational compact
 stabilizer of the split element. -/
-def lemma47SplitLeviPair : PairCoordinates B L where
+def lemma47SplitLeviPair : GKCoordinates B L where
   inclusion :=
     { toFun := fun D ↦ ⟨(Q).inclusion D, lemma47SplitAmbientPair_inclusion_mem_levi d D⟩
       map_add' D E := Subtype.ext ((Q).inclusion.map_add D E)
@@ -99,5 +119,11 @@ theorem lemma47SplitLeviPair_adjoint :
       (Q).adjoint.coact.comp (L).incl.toLinearMap :=
   letI := (Q).adjoint
   (lemma47SplitLeviSubcomodule d).subtype.map_coact
+
+instance (priority := 100) lemma47SplitLeviPresentation :
+    (lemma47SplitLeviPair d).Presentation :=
+  (lemma47SplitAmbientPresentation d).subalgebra
+    (lemma47SplitLeviPair d) (lemma47SplitLeviPair_inclusion d)
+    (lemma47SplitLeviPair_adjoint d)
 
 end ClassicalFPP.SectionFour

@@ -1,3 +1,4 @@
+import Batteries.Tactic.OpenPrivate
 import ClassicalFPP.SectionFourContentLeviFactorAction
 import ClassicalFPP.SectionFourOriginalDeterminantUnitarity
 import ClassicalFPP.SectionFourOriginalContentParabolic
@@ -104,20 +105,39 @@ private theorem contentCompactForm_separating : (contentCompactForm n c a).Separ
   rw [matrixSesquilinear_apply, Matrix.one_mulVec] at hz
   exact dotProduct_star_self_eq_zero.mp hz
 
+open private eigen_point_val from ClassicalFPP.SectionFourContentLeviFactorAction
+
+private theorem content_matrix_invariant
+    (k : WithConv (B →ₐ[ℂ] ℂ)) (v w : Fin n ⊕ Fin n → ℂ) :
+    matrixSesquilinear (1 : N)
+      ((compactLeviComplexDefiningMatrix n c).map ((γB).point k).ofConv *ᵥ v)
+      ((compactLeviComplexDefiningMatrix n c).map k.ofConv *ᵥ w) =
+    matrixSesquilinear (1 : N) v w := by
+  have hm (f : B →ₐ[ℂ] ℂ) (u : Fin n ⊕ Fin n → ℂ) :
+      atPoint f (originalCompactLeviDefiningGKModule n c).coaction u =
+        (compactLeviComplexDefiningMatrix n c).map f *ᵥ u := by
+    rw [originalCompactLeviPoint_defining_action, ← originalCompactLeviPoint_defining_matrix]
+  have h := originalCompactLeviDefining_compact_form n c k v w
+  rw [hm, hm] at h
+  exact h
+
 private theorem contentCompactForm_invariant
     (k : WithConv (B →ₐ[ℂ] ℂ)) (v w : (E).V) :
     contentCompactForm n c a (atPoint ((γB).point k).ofConv (E).coaction v)
       (atPoint k.ofConv (E).coaction w) = contentCompactForm n c a v w := by
-  let S := originalContentLeviEigenspace n c ((a : ℂ) * Complex.I)
-  have hn (f : B →ₐ[ℂ] ℂ) (v : (E).V) :
-      atPoint f (originalCompactLeviDefiningGKModule n c).coaction v.val =
-        (atPoint f (E).coaction v).val :=
-    atPoint_natural f S.inclusion S.inclusion_intertwines.2.symm v
   change matrixSesquilinear (1 : N)
     (atPoint ((γB).point k).ofConv (E).coaction v).val
     (atPoint k.ofConv (E).coaction w).val = matrixSesquilinear (1 : N) v.val w.val
-  rw [← hn, ← hn]
-  exact originalCompactLeviDefining_compact_form n c k v.val w.val
+  exact (congrArg₂ (matrixSesquilinear (1 : N) · ·)
+    (eigen_point_val n c a ((γB).point k).ofConv v)
+    (eigen_point_val n c a k.ofConv w)).trans
+      (content_matrix_invariant n c k v.val w.val)
+
+private theorem inverse_power_unitary {G : Type*} [Inv G] (d : ℕ)
+    (x f : G → ℂ) (u v w : G) (hv : v⁻¹ = w)
+    (hd : ∀ y, x y = f y⁻¹ ^ d) (h : conj (f w) * f u⁻¹ = 1) :
+    conj (x v) * x u = 1 := by
+  rw [hd, hd, hv, map_pow, ← mul_pow, h, one_pow]
 
 include ha in
 /-- The determinant character at a positive content is unitary on the
@@ -144,10 +164,14 @@ theorem originalContentLeviDeterminant_unitary
       exact congrArg (fun z : B ↦ conj (k.ofConv z)) (hcoordinate x)
     have h := det_atPoint_conjugate_mul (E).coaction (γB) (contentCompactForm n c a)
       (contentCompactForm_separating n c a) (contentCompactForm_invariant n c a) k⁻¹
-    rw [hdet, hdet, hp, ← (γB).point_inv, map_pow, ← mul_pow, h, one_pow]
+    exact inverse_power_unitary (n + 1)
+      (fun q : WithConv (B →ₐ[ℂ] ℂ) ↦ q.ofConv ((χ).value : B))
+      (fun q ↦ (atPoint q.ofConv (E).coaction).det)
+      k (γ.coordinate.point k) ((γB).point k⁻¹)
+      ((congrArg Inv.inv hp).trans ((γB).point_inv k).symm) hdet h
 
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   isKilling_complexification
 
 variable (μ : Fin n → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)

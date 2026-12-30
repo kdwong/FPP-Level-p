@@ -8,10 +8,10 @@ noncomputable section
 open CategoryTheory ClassicalFPP.RationalComodule WithConv
 set_option autoImplicit false
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 variable {A g : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} {X Y : GKModule.{0} P} {γ : PairConjugation P}
+  {P : GKCoordinates A g} [P.Presentation] {X Y : Representations.{0} P} {γ : PairConjugation P}
   (H : X.InvariantHermitianForm γ) (hp : ∀ x : X.V, x ≠ 0 → 0 < (H.toForm x x).re)
 
 section Compact
@@ -168,4 +168,4 @@ theorem finite_irreducible_sum_of_admissible (hA : AlgebraicPointsSeparate A)
   finite_sum_of_retractions (finite_endomorphisms_of_generators ha hg)
     (fun f hf ↦ exists_orthogonal_retraction f hf hA hu (ha.of_injective f hf))
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

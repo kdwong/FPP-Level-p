@@ -28,7 +28,7 @@ local notation "J₀" => Lemma47SplitBlock R j b
 local notation "I₀" => @lemma47SplitBlockAxes R j b
 local notation "X₀" => Fin m ⊕ Sigma I₀
 
-local instance (l : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin l) ℝ) := isKilling_sp
+private local instance (l : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin l) ℝ) := isKilling_sp
 
 /-- The diagonal values on every nonzero split block in its isotropic
 or one-dimensional frame. -/

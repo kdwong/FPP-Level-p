@@ -18,7 +18,7 @@ namespace ClassicalFPP
 
 private theorem eigenfunctional_characterTwist
     {B g : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    {P : PairCoordinates B g} (χ : PairCharacter P) (Z : GKModule P)
+    {P : GKCoordinates B g} [P.Presentation] (χ : PairCharacter P) (Z : Representations P)
     (f : Module.Dual ℂ Z.V) (X : g) (a : ℂ)
     (hf : ∀ v, f (Z.action X v) = a * f v) (v : Z.V) :
     f ((pairCharacterTwist χ Z).action X v) = (a + χ.differential X) * f v := by
@@ -112,6 +112,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- The specified Cartan coefficient on the actual finite inducing module. -/
 def quaternionicResidualOrdinaryFirstCoefficient (lam : Weight s) :

@@ -12,14 +12,15 @@ open scoped TensorProduct
 set_option autoImplicit false
 set_option quotPrecheck false
 set_option Elab.async false
-set_option maxHeartbeats 100000
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option maxHeartbeats 800000
+set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFive
 
 attribute [local irreducible] quaternionicLieCentralizerHopfIdeal
-  quaternionicResidualBottomLayerCartan quaternionicResidualOrdinaryStandardModule
+  quaternionicResidualBottomLayerCartan
 
 private local instance (p q : ℕ) :
     IsKilling ℝ (quaternionicSymplecticRealLie (signaturePlaneSign (Fin p) (Fin q))) :=
@@ -29,6 +30,31 @@ private local instance (p q : ℕ) :
   isKilling_complexification
 private local instance (p q : ℕ) : IsKilling ℂ (originalQuaternionicSymplecticCartanPair p q).k :=
   originalQuaternionicCompact_isKilling p q
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] quaternionicResidualOrdinaryStandardModule
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] CartanPair.ordinaryMember OrdinaryInduction.NormalizedData.parameterFunctor
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] quaternionicResidualOrdinaryLevi
+
+private theorem retained_lowest_uniform (s m : ℕ) (lam : Weight s)
+    (hlam : Antitone lam) (hbound : ∀ i, lam i ≤ 2 * m + 1) :
+      ∃ δ : CompactType (quaternionicCompactProductCoordinateAlgebra (s + m) s),
+        (originalQuaternionicCompactWeightData (s + m) s).IsHighestWeight δ
+          (originalQuaternionicRowWeight (s + m) s (0 : Weight (s + m)) lam) ∧
+        ∀ x : Fin s → ℝ,
+          letI := δ.action
+          let S := quaternionicResidualOrdinaryStandardModule s m lam x
+          letI := S.coaction
+          (originalQuaternionicCompactWeightData (s + m) s).IsLowest S.coaction δ ∧
+            Module.finrank ℂ (Hom ℂ (ℂ ⊗[ℝ]
+              quaternionicCompactProductCoordinateAlgebra (s + m) s)
+              (Fin δ.dim → ℂ) S.V) = 1 := by
+  refine (exists_originalQuaternionic_zero_left_highest_row
+    (s + m) s (Nat.le_add_right s m) lam hlam).imp ?_
+  exact fun δ hδ ↦ ⟨hδ, fun x ↦ quaternionicResidualOrdinaryStandardModule_lowest_multiplicity_one
+    s m δ lam x hδ hlam hbound⟩
 
 /-- The retained sites form complete content blocks and contain every
 site of content at most one. Their first row is zero, the residual ranks
@@ -78,11 +104,6 @@ theorem original_proposition52 {p q : ℕ} (α : Weight p) (β : Weight q)
     exact quaternionicResidualBottomLayerCartan_shift_zero (p := p) (q := q)
       α β hα hβ i hi (T := T) hT
   · exact quaternionicResidualRadical_eq_bot α β
-  · obtain ⟨δ, hδ⟩ := exists_originalQuaternionic_zero_left_highest_row
-      (s + m) s (Nat.le_add_right s m) lam hb.1
-    refine ⟨δ, hδ, ?_⟩
-    intro x
-    exact quaternionicResidualOrdinaryStandardModule_lowest_multiplicity_one
-      s m δ lam x hδ hb.1 hb.2
+  · exact retained_lowest_uniform s m lam hb.1 hb.2
 
 end ClassicalFPP.SectionFive

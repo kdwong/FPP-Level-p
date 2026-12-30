@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitPair
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SplitRankOneCompactTypes
 import ClassicalFPP.SplitRelativeExponents
 
@@ -82,33 +84,33 @@ https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf
 https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf
 https://sites.math.unt.edu/~schmidt/papers/siegel_rep.pdf
 https://arxiv.org/pdf/math/0211289 -/
-axiom positive_relative_lowest_scalar
+def RelativeLowestScalarStatement : Prop :=
+  ∀ {r m R j b : ℕ}
     (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin (r + 1))
     (d : Lemma47SplitBlock R j b → ℝ) (hd : ∀ i, 0 < d i) (he : Function.Injective d)
     (A : ℕ) (hA : m < A) (a : ℕ)
     (k : Fin R → ℕ) (hk : ∀ i, 0 < k i) (hk₂ : ∀ i, 2 ≤ k i)
-    {W : Type} [AddCommGroup W] [Module ℂ W]
-    (H : HarishChandraAction (originalSymplecticCartanPair m) W)
-    (irreducible : H.IsIrreducible) (unitary : H.IsUnitarizable)
-    (z : W) (hz : z ≠ 0)
+    (H : Langlands.HarishChandra.HC.{0} (splitSymplecticPresentation m).pair)
+    (irreducible : (ABPTV.inCoordinates (splitSymplecticPresentation m) H).IsIrreducible) (unitary : ABPTV.IsUnitarizable (splitSymplecticPresentation m) H)
+    (z : H.obj.V) (hz : z ≠ 0)
     (scalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m H.compactAction X z = ((A : ℂ) * X.trace) • z)
-    (lower : ∀ X : symmetricMatrices (Fin m), H.lieAction
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) H).coaction X z = ((A : ℂ) * X.trace) • z)
+    (lower : ∀ X : symmetricMatrices (Fin m), H.obj.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower X)) z = 0)
     {d₁ d₂ y ν : Fin (r + 1) → ℝ}
-    {Z₁ : GKModule.{0} (lemma47SplitLeviPair d₁)}
-    {Z₂ : GKModule.{0} (lemma47SplitLeviPair d₂)}
+    {Z₁ : Representations.{0} (lemma47SplitLeviPair d₁)}
+    {Z₂ : Representations.{0} (lemma47SplitLeviPair d₂)}
     (M : SplitStage (fullLeviFibre d₁ Z₁) y) (M' : SplitStage (fullLeviFibre d₂ Z₂) y)
-    (j₁ : Z₁.V ≃ₗ[ℂ] (lemma47SplitInducingCoefficient e d hd he a k hk H.toGKModule).V)
-    (j₂ : Z₂.V ≃ₗ[ℂ] (lemma47SplitInducingCoefficient e d hd he a k hk H.toGKModule).V)
-    (h₁ : (fullLeviFibre (orig e d) (lemma47SplitInducingCoefficient e d hd he a k hk H.toGKModule)).Identifies
+    (j₁ : Z₁.V ≃ₗ[ℂ] (lemma47SplitInducingCoefficient e d hd he a k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)).V)
+    (j₂ : Z₂.V ≃ₗ[ℂ] (lemma47SplitInducingCoefficient e d hd he a k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)).V)
+    (h₁ : (fullLeviFibre (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) (lemma47SplitInducingCoefficient e d hd he a k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H))).Identifies
       (fullLeviFibre d₁ Z₁) j₁)
-    (h₂ : (fullLeviFibre (orig e d) (lemma47SplitInducingCoefficient e d hd he a k hk H.toGKModule)).Identifies
+    (h₂ : (fullLeviFibre (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) (lemma47SplitInducingCoefficient e d hd he a k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H))).Identifies
       (fullLeviFibre d₂ Z₂) j₂)
     (hM : M.HasExponent ν) (hM' : M'.HasExponent ν)
     (hop : StrictRelativeOpposition d₁ d₂ y ν)
-    (T : M.standard ⟶ M'.standard) (hT : T ≠ 0) :
+    (T : M.standard ⟶ M'.standard) (hT : T ≠ 0),
     ∃ c : ℂ, c ≠ 0 ∧ ∀ v, ActiveLowestVector e d₁ y a A k M.standard v →
-      j₂ (M'.evaluation (GKModule.linearMap T v)) = c • j₁ (M.evaluation v)
+      j₂ (M'.evaluation (Representations.linearMap T v)) = c • j₁ (M.evaluation v)
 
 end ClassicalFPP.SectionFour

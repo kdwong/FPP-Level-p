@@ -13,14 +13,16 @@ namespace ClassicalFPP.SectionFour
 representative with nonzero value at both exchange parameters throughout
 the nonnegative moving ray. The meromorphic scalar is the one supplied
 by the Knapp–Stein input for the plane. -/
-theorem planeExchange_regular_on_trivialLine_ray (p k : ℕ) (hk : 2 ≤ k)
+theorem planeExchange_regular_on_trivialLine_ray
+    (hPlaneIntegral : RealPlane.NormalizedPlaneIntertwinerStatement)
+    (p k : ℕ) (hk : 2 ≤ k)
     {ℓ h x t : ℝ} (hℓ : 0 ≤ ℓ) (hgap : ℓ + 1 < h) (hx : h ≤ x)
     (ht : |t| + ((k : ℝ) - 1) / 2 ≤ ℓ) :
     ∃ a : ℂ → ℂ, MeromorphicOn a Set.univ ∧
       ∀ v : ℝ, 0 ≤ v → ∀ s : ℝ, (s = t ∨ s = -t) →
         ∃ b : ℂ → ℂ, AnalyticAt ℂ b ((x + v + s : ℝ) : ℂ) ∧
           b ((x + v + s : ℝ) : ℂ) ≠ 0 ∧ a =ᶠ[𝓝[≠] ((x + v + s : ℝ) : ℂ)] b := by
-  obtain ⟨a, ha, htransition⟩ := RealPlane.planeKnappStein_Vk_meromorphic_scalar p k hk
+  obtain ⟨a, ha, htransition⟩ := RealPlane.planeKnappStein_Vk_meromorphic_scalar (hPlaneIntegral := hPlaneIntegral) p k hk
   refine ⟨a, ha, ?_⟩
   intro v hv s hs
   obtain ⟨_, hminus, hplus, _, _, _⟩ := moving_trivial_line_bounds (m := 0) (y := 0)

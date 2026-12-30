@@ -44,6 +44,7 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (M).Presentation := quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- The two diagonal coefficients of the defining line action in the
 original quaternionic coordinates. -/
@@ -63,7 +64,7 @@ theorem quaternionicResidualRegularFibreTrace_entries (X : L) :
     rw [← LinearMap.trace_conj' A K]
     change LinearMap.trace ℂ (Fin 2 → ℂ) T = _
     rw [he, Matrix.trace_toLin'_eq]
-    simp only [Matrix.trace, Fin.sum_univ_two, LinearMap.toMatrixAlgEquiv'_apply]
+    simp only [Matrix.trace, Fin.sum_univ_two]
     rfl
   have upper (A : Matrix Idx Idx ℂ) :
       A.mulVec (quaternionicResidualSplitVector s m i (1, 0)) p = A p p + A p n := by
@@ -98,6 +99,7 @@ theorem quaternionicResidualRegularFibreTrace_entries (X : L) :
   have h₂ : ((E) ((U).action X v)).2 = C p' p' - C p' n' :=
     hv'.trans ((congrArg (fun w : Idx → ℂ ↦ w p') (ha v)).trans
       ((congrArg (fun w : Idx → ℂ ↦ C.mulVec w p') hv).trans (lower C)))
+  letI : FiniteDimensional ℂ (U).V := FiniteDimensional.of_injective (E).toLinearMap (E).injective
   exact (tr₂ (U).V E ((U).action X)).trans (congrArg₂ (· + ·) h₁ h₂)
 
 /-- The logarithmic determinant of each actual quaternionic line is

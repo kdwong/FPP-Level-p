@@ -18,7 +18,7 @@ set_option backward.isDefEq.respectTransparency.types false
 namespace ClassicalFPP.SectionFour
 
 variable (n : ℕ)
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
 local notation "I" => Fin n
 local notation "A₀" => compactSymplecticCoordinateAlgebra n
 local notation "A" => ℂ ⊗[ℝ] A₀

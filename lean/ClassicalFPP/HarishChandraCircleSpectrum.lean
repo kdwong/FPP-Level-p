@@ -1,6 +1,6 @@
+import SharedGK.Modules.Basic
 import SharedGK.RationalRepresentations.SmoothRestriction
 import ClassicalFPP.Sl2PrimitiveSpectrum
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraModules
 import ClassicalFPP.RetainedSmoothLocallyFiniteDifferential
 
 noncomputable section
@@ -16,7 +16,7 @@ open scoped ContDiff Manifold TensorProduct
 namespace ClassicalFPP.Sl2Spectrum
 
 attribute [local instance] LieRing.ofAssociativeRing
-  canonicalComplexRealModule canonicalComplexScalarTower
+  complexModuleReal complexModuleScalarTower
 
 private local instance circleRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
   rw [minSmoothness_of_isRCLikeNormedField]

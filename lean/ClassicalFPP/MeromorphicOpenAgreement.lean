@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneScalarContinuation
 
 /-! A meromorphic identity on a nonempty open subset extends as an identity

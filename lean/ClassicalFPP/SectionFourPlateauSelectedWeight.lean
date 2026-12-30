@@ -1,8 +1,11 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourPlateauLevi
 import ClassicalFPP.SectionFourPlateauWeight
 import ClassicalFPP.SectionFourZeroPrescribedWeight
 
 noncomputable section
+open Langlands.HarishChandra
 
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped Classical TensorProduct
@@ -44,8 +47,8 @@ private theorem plateauCut_counts {n p : ℕ} (μ : Fin n → ℤ) (hμ : Antito
     have hn : c i ≠ 0 := fun h ↦ (not_le_of_gt hi) ((hzero i).mp h).1
     change 0 < plateauCutValue a (signedContent μ i)
     change plateauCutValue a (signedContent μ i) ≠ 0 at hn
-    unfold plateauCutValue at hn ⊢
-    split_ifs at hn ⊢ <;> first | contradiction | linarith
+    rw [(plateauCutValue_fixed hn).1]
+    linarith
   have hneg (i : Fin n) (hi : U ≤ i.val) : c i < 0 := by
     have hcontent : signedContent μ i < -1 / 2 :=
       (lowerLevel_card_iff _ (signedContent_antitone μ hμ) _ i).mpr
@@ -53,8 +56,8 @@ private theorem plateauCut_counts {n p : ℕ} (μ : Fin n → ℤ) (hμ : Antito
     have hn : c i ≠ 0 := fun h ↦ (not_lt_of_ge hi) ((hzero i).mp h).2
     change plateauCutValue a (signedContent μ i) < 0
     change plateauCutValue a (signedContent μ i) ≠ 0 at hn
-    unfold plateauCutValue at hn ⊢
-    split_ifs at hn ⊢ <;> first | contradiction | linarith
+    rw [(plateauCutValue_fixed hn).1]
+    linarith
   have hpiff (i : Fin n) : 0 < c i ↔ i.val < L := by
     refine ⟨fun hi ↦ ?_, hpos i⟩
     by_contra! h
@@ -109,13 +112,12 @@ theorem plateauCut_selected_enlarged_weight {n p s j b : ℕ}
     (hcut : ∀ i, plateauCutValue a (signedContent μ i) = 0 ↔
       (site μ i).natAbs ≤ centralRank μ + 2 * p + 1)
     (hc : plateauCutValue a ∘ signedContent μ ≠ 0)
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction (originalSymplecticCartanPair n) V)
-    (δ : CompactType (compactSymplecticCoordinateAlgebra n)) (hX : X.IsIrreducible)
-    (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)
+    (X : HC.{0} (splitSymplecticPresentation n).pair)
+    (δ : CompactType (compactSymplecticCoordinateAlgebra n)) (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible)
+    (hlow : (originalNativeCompactWeightData n).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
     (hw : (originalNativeCompactWeightData n).IsHighestWeight δ
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))))
-    (h23 : Theorem23Statement (originalSymplecticCartanPair n)) :
+    (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair n)) :
     let F := plateauCutValue a
     let I := contentTransformBottomLayerInput n μ hμ F (plateauCutValue_monotone a)
       (plateauCutValue_odd a ha) hc X δ hX hlow hw

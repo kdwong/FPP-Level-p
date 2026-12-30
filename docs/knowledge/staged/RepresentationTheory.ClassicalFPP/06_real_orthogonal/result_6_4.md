@@ -40,4 +40,4 @@ for every fixed line exponent $z$ and every plane $a$. Increasing the $x_i$ on $
 
 The column construction and local inequalities do not by themselves establish the identity of the selected quotient along the full ray.
 
-[`proposition64`](../../../../../lean/ClassicalFPP/SectionSixProposition64.lean#L88)
+[`proposition64`](../../../../../lean/ClassicalFPP/SectionSixProposition64.lean#L91)

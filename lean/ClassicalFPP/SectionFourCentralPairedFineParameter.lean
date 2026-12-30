@@ -1,8 +1,11 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourCentralPairedRhoActual
 
 /-! The fine differential on an actual paired compact circle. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct Classical
 
@@ -72,12 +75,11 @@ private theorem paired_compact_weight_evaluation
 /-- On an actual paired circle, the selected Levi lowest weight is exactly
 the fine differential prescribed by SR--V Proposition 4.1. -/
 theorem centralOriginalSelectedLevi_paired_fine_differential
-    (h23 : Theorem23Statement (originalSymplecticCartanPair n))
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction (originalSymplecticCartanPair n) V)
+    (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair n))
+    (X : HC.{0} (splitSymplecticPresentation n).pair)
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
-    (hX : X.IsIrreducible)
-    (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible)
+    (hlow : (originalNativeCompactWeightData n).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
     (hweight : (originalNativeCompactWeightData n).IsHighestWeight δ
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))))
     (i : Fin n) (hi : i.val < s) :

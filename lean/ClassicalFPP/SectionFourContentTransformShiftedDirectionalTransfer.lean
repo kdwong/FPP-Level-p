@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourContentTransformDirectionalTransfer
 import ClassicalFPP.SectionFourContentTransformReversedLowest
 import ClassicalFPP.SectionFourContentTransformReversalContents
@@ -6,6 +8,7 @@ import ClassicalFPP.SectionFourActualUnitaryPredicateTransport
 /-! Directional transfer from one actual transformed content factor. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups CategoryTheory
 open scoped TensorProduct
 
@@ -13,14 +16,14 @@ set_option quotPrecheck false
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 
 attribute [local instance] LieRing.ofAssociativeRing
 
 private theorem invariantForm_cast_toForm {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g} {Y : GKModule P}
+    [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation] {Y : Representations P}
     {γ γ' : PairConjugation P} (h : γ = γ') (H : Y.InvariantHermitianForm γ') :
     (h.symm ▸ H : Y.InvariantHermitianForm γ).toForm = H.toForm := by cases h; rfl
 
@@ -33,9 +36,8 @@ variable {n : ℕ} (μ : Fin (n + 1) → ℤ) (hμ : Antitone μ)
   (hs : F ∘ signedContent μ ≠ 0)
   (C : BottomLayerCartan (originalNativeCompactWeightData (n + 1))
     (contentTransformParabolic (n + 1) μ hμ F hmono hodd hs))
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
-  (I : BottomLayerInput C X) (h23 : Theorem23Statement (originalSymplecticCartanPair (n + 1)))
+  (X : HC.{0} (splitSymplecticPresentation (n + 1)).pair)
+  (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair (n + 1)))
   (a : ℝ) (ha : 0 < a)
 local notation "c" => F ∘ signedContent μ
 local notation "Q" => contentTransformParabolic (n + 1) μ hμ F hmono hodd hs
@@ -61,7 +63,7 @@ private theorem shiftedUnitaryForm_toForm
 selected module, while retaining the original prescribed spectator. -/
 theorem contentTransform_lemma42_shifted_directional_transfer
     (hI : I.weight = originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ)))
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate) (S : Factors)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate) (S : Factors)
     (U : UnitarySignatureContext (P₁) p q) (hγ : U.conjugation = Γ₁)
     (hcompact : ∀ κ hκ, (contentLocalNativeUnitaryCompactCoordinates c a ha).HasHighestWeight
       (U.compactType κ hκ) κ)
@@ -123,7 +125,7 @@ noncompact level. No whole-Levi occurrence, norm, minimum or grading
 assertion is assumed. -/
 theorem contentTransform_lemma42_permitted_reversal_transfer
     (hI : I.weight = originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ)))
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate) (S : Factors)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate) (S : Factors)
     (U : UnitarySignatureContext (P₁) p q) (hγ : U.conjugation = Γ₁)
     (hstandard : (contentLocalNativeUnitaryMatrixCoordinates c a ha U hγ).IsStandard)
     (hrev : U.ParallelogramReversalStatement)
@@ -139,7 +141,7 @@ theorem contentTransform_lemma42_permitted_reversal_transfer
       (∃ δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)),
         (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
           (originalNativeCompactWeight (n + 1) (fun i ↦ (ν i : ℂ))) ∧
-        (originalNativeCompactWeightData (n + 1)).IsLowest X.compactAction δ) ∧
+        (originalNativeCompactWeightData (n + 1)).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).coaction δ) ∧
       absoluteSites ν = absoluteSites μ ∧ F ∘ signedContent ν = c ∧ Antitone ν ∧
       ∀ ε i j, U.PositiveOn (d.reversed k) (HY.pullback f.hom) (d.reversed k).lowestWeight →
         U.DirectionalWitness (d.reversed k) (HY.pullback f.hom) ε i j →

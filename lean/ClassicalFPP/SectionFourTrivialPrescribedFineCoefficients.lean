@@ -84,8 +84,8 @@ structure AssociatedFineCoefficient
     (g : Lemma47SplitBlock R j b → ℝ) (y : Fin n → ℝ)
     (hpart : let original := lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g
       ∀ a₁ a₂ : Ax, w y a₁ = w y a₂ ↔ w original a₁ = w original a₂)
-    (Z : GKModule.{0} (L (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g))) where
-  inducing : GKModule.{0} (L y)
+    (Z : Representations.{0} (L (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g))) where
+  inducing : Representations.{0} (L y)
   compact : (B (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)) ≃ₐc[ℂ] (B y)
   equiv : Z.V ≃ₗ[ℂ] inducing.V
   restriction : compact.toBialgHom.comp (r (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)) = r y
@@ -98,7 +98,7 @@ structure AssociatedFineCoefficient
 theorem AssociatedFineCoefficient.atPoint
     {y : Fin n → ℝ}
     {hpart : ∀ a₁ a₂ : Ax, w y a₁ = w y a₂ ↔ w (originalFlag e g) a₁ = w (originalFlag e g) a₂}
-    {Z : GKModule.{0} (L (originalFlag e g))}
+    {Z : Representations.{0} (L (originalFlag e g))}
     (D : AssociatedFineCoefficient (n := n) (m := m) (R := R) (j := j) (b := b) e g y hpart Z)
     (p : (B y) →ₐ[ℂ] ℂ) (v : Z.V) :
     atPoint p D.inducing.coaction (D.equiv v) =
@@ -121,7 +121,7 @@ intertwines the original compact Levi with its original inclusion. -/
 theorem AssociatedFineCoefficient.originalEvaluation_equivariant
     {y : Fin n → ℝ}
     {hpart : ∀ a₁ a₂ : Ax, w y a₁ = w y a₂ ↔ w (originalFlag e g) a₁ = w (originalFlag e g) a₂}
-    {Z : GKModule.{0} (L (originalFlag e g))}
+    {Z : Representations.{0} (L (originalFlag e g))}
     (D : AssociatedFineCoefficient (n := n) (m := m) (R := R) (j := j) (b := b) e g y hpart Z)
     {U : Type} [AddCommGroup U] [Module ℂ U] (c : TauCeti.Comodule ℂ A U)
     (f : U →ₗ[ℂ] D.inducing.V)

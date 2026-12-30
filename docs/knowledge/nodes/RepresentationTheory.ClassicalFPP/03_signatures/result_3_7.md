@@ -37,4 +37,4 @@ verification:
 
 At a particular parameter one still checks regularity and injectivity after cancellation.
 
-[`transition_of_projected_actions`](../../../../../lean/ClassicalFPP/SectionThreeTransition.lean#L9) · [`compact_transition_meromorphic`](../../../../../lean/ClassicalFPP/CompactTransition.lean#L66)
+[`transition_of_projected_actions`](../../../../../lean/ClassicalFPP/SectionThreeTransition.lean#L9) · [`compact_transition_meromorphic`](../../../../../lean/ClassicalFPP/CompactTransition.lean#L67)

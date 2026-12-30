@@ -36,6 +36,14 @@ private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (F
 local notation "G" => centralOriginalCartanGeometry s hs hpos η hη hlen hform
 local notation "O" => ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs
 local notation "T" => ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs η
+
+private local instance (priority := high)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) : J.leviPair.Presentation :=
+  J.leviPresentation
+
+private local instance (priority := high)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) : J.cartanPair.Presentation :=
+  J.cartanPresentation
 local notation "P" => centralOriginalOrdinaryLeviPair s hs hpos η hη hlen hform
 local notation "C" => centralLinearLeviCoordinates s hs hpos η hη hlen hform
 local notation "Fib" => (fun q : Fin (n - s) ↦ {i : Fin n // centralSplitAxis s hs i = q})
@@ -212,12 +220,12 @@ set_option maxHeartbeats 600000 in
 is represented by the split parameter with the prescribed
 half-differences on the discrete planes. -/
 theorem centralOrdinaryPlaneQuotient_infinitesimalParameter
-    {Z : GKModule.{0} J.leviPair} {γ : GroupLike ℂ O}
+    {Z : Representations.{0} J.leviPair} {γ : GroupLike ℂ O}
     (R : DiscretePlaneTensorRealization Z (fun _ : I ↦ 2)
       (LinearLeviCoordinates.plane (Fib) (P) (C)) (C).compact γ)
     (ν : Module.Dual ℂ (G).splitSpace)
-    {X : GKModule.{0} (originalSymplecticCartanPair n).pairCoordinates}
-    (q : J.data.ordinaryFrom Z ν ⟶ X) (hq : Function.Surjective (GKModule.linearMap q)) :
+    {X : Representations.{0} (originalSymplecticCartanPair n).pairCoordinates}
+    (q : J.data.ordinaryFrom Z ν ⟶ X) (hq : Function.Surjective (Representations.linearMap q)) :
     ∃ (H : h) (hreg : ∀ (β : (h).root), (β.1 H).re ≠ 0),
       HasInfinitesimalCharacter X.action ((PositiveCartan.mk h H hreg).centralCharacter
         (centralOrdinaryPlaneInfinitesimalParameter hs hpos η hη hlen hform J ν s₀)) := by
@@ -234,12 +242,12 @@ theorem centralOrdinaryPlaneQuotient_infinitesimalParameter
 in the native Cartan. On every line the native weight coordinate is the
 original real inducing exponent. -/
 theorem centralOrdinaryPlaneQuotient_nativeParameter
-    {Z : GKModule.{0} J.leviPair} {γ : GroupLike ℂ O}
+    {Z : Representations.{0} J.leviPair} {γ : GroupLike ℂ O}
     (R : DiscretePlaneTensorRealization Z (fun _ : I ↦ 2)
       (LinearLeviCoordinates.plane (Fib) (P) (C)) (C).compact γ)
     (ν : Module.Dual ℂ (G).splitSpace)
-    {X : GKModule.{0} (originalSymplecticCartanPair n).pairCoordinates}
-    (q : J.data.ordinaryFrom Z ν ⟶ X) (hq : Function.Surjective (GKModule.linearMap q)) :
+    {X : Representations.{0} (originalSymplecticCartanPair n).pairCoordinates}
+    (q : J.data.ordinaryFrom Z ν ⟶ X) (hq : Function.Surjective (Representations.linearMap q)) :
     let lam := (centralOrdinaryPlaneInfinitesimalParameter hs hpos η hη hlen hform J ν s₀).comp
       (centralNativeFullCartanEquiv s hs).toLinearMap
     ∃ (H : originalNativeFullCartan n)
@@ -263,12 +271,12 @@ theorem centralOrdinaryPlaneQuotient_nativeParameter
 of its real absolute infinitesimal spectrum. This applies with the
 native positive system attached to its lowest type. -/
 theorem centralOrdinaryPlaneQuotient_line_gap
-    {Z : GKModule.{0} J.leviPair} {γ : GroupLike ℂ O}
+    {Z : Representations.{0} J.leviPair} {γ : GroupLike ℂ O}
     (R : DiscretePlaneTensorRealization Z (fun _ : I ↦ 2)
       (LinearLeviCoordinates.plane (Fib) (P) (C)) (C).compact γ)
     (ν : Module.Dual ℂ (G).splitSpace)
-    {X : GKModule.{0} (originalSymplecticCartanPair n).pairCoordinates}
-    (q : J.data.ordinaryFrom Z ν ⟶ X) (hq : Function.Surjective (GKModule.linearMap q))
+    {X : Representations.{0} (originalSymplecticCartanPair n).pairCoordinates}
+    (q : J.data.ordinaryFrom Z ν ⟶ X) (hq : Function.Surjective (Representations.linearMap q))
     (v : X.V) (hv : v ≠ 0)
     (Λ : Module.Dual ℂ (originalNativeFullCartan n))
     (hΛ : HasInfinitesimalCharacter X.action

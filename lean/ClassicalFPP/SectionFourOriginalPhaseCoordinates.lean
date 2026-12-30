@@ -19,7 +19,7 @@ variable (r : ℕ)
 local notation "K" => compactSymplecticCoordinateAlgebra r
 local notation "spR" => LieAlgebra.Symplectic.sp (Fin r) ℝ
 
-local instance : IsKilling ℝ spR := Langlands.RealCoveringGroups.isKilling_sp
+private local instance : IsKilling ℝ spR := Langlands.RealCoveringGroups.isKilling_sp
 
 /-- The full Cartan matrix coordinates are constructed on the original pair,
 using its actual compact defining points and actual rational adjoint action. -/

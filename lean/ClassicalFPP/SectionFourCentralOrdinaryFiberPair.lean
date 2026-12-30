@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.LieCoordinates
 import ClassicalFPP.SectionFourCentralOrdinaryFactorAdjoint
 import ClassicalFPP.SectionFourCentralSelectedDiscreteCoefficient
 import ClassicalFPP.SectionFourEnvelopingFiniteTransport
@@ -81,46 +82,37 @@ def centralOrdinaryComplexFiberCoefficient (q : Fin (n - s)) :
 
 /-- The actual ordinary-Levi algebraic pair in its general linear fiber
 coordinates. Its full rational compact coordinate algebra is retained. -/
-def centralOriginalOrdinaryFiberPair : PairCoordinates B L where
-  inclusion := (E).symm.toLieHom.comp (P).inclusion
-  adjoint := transport (P).adjoint (E).toLinearEquiv
+abbrev centralOriginalOrdinaryFiberPair : GKCoordinates B L :=
+  inLieCoordinates (P) (E)
 
 /-- The same representation space and full compact coaction with the
 Lie action expressed in the established split-axis fiber coordinates. -/
-def centralOriginalOrdinaryFiberModule (Z : GKModule (P)) :
-    GKModule (centralOriginalOrdinaryFiberPair s hs hpos μ hμ hlen hform) := by
-  letI := (P).adjoint
-  letI := transport (P).adjoint (E).toLinearEquiv
-  exact GKModule.inflate (E).toLieHom (by
-    apply DFunLike.ext
-    intro D
-    exact (E).apply_symm_apply ((P).inclusion D))
-    (transportHom (P).adjoint (E).toLinearEquiv).map_coact Z
+def centralOriginalOrdinaryFiberModule (Z : Representations (P)) :
+    Representations (centralOriginalOrdinaryFiberPair s hs hpos μ hμ hlen hform) :=
+  inLieCoordinateModule (P) (E) Z
 
 theorem centralOriginalOrdinaryFiberModule_action
-    (Z : GKModule (P)) (X : L) (v : Z.V) :
+    (Z : Representations (P)) (X : L) (v : Z.V) :
     (centralOriginalOrdinaryFiberModule s hs hpos μ hμ hlen hform Z).action X v =
       Z.action ((E) X) v := rfl
 
-theorem centralOriginalOrdinaryFiberModule_coaction (Z : GKModule (P)) :
+theorem centralOriginalOrdinaryFiberModule_coaction (Z : Representations (P)) :
     (centralOriginalOrdinaryFiberModule s hs hpos μ hμ hlen hform Z).coaction =
-      Z.coaction := rfl
+      Z.coaction :=
+  inLieCoordinateModule_coaction (P) (E) Z
 
 theorem centralOriginalOrdinaryFiberModule_irreducible
-    (Z : GKModule (P)) (hZ : Z.IsIrreducible) :
-    (centralOriginalOrdinaryFiberModule s hs hpos μ hμ hlen hform Z).IsIrreducible := by
-  refine ⟨hZ.1, ?_⟩
-  intro S hS
-  apply hZ.2 S
-  intro X v hv
-  obtain ⟨Y, rfl⟩ := (E).surjective X
-  exact hS Y v hv
+    (Z : Representations (P)) (hZ : Z.IsIrreducible) :
+    (centralOriginalOrdinaryFiberModule s hs hpos μ hμ hlen hform Z).IsIrreducible :=
+  inLieCoordinateModule_simple (P) (E) Z hZ
 
 theorem centralOriginalOrdinaryFiberModule_harishChandra
-    (Z : GKModule (P)) (hZ : Z.IsHarishChandra) :
+    (Z : Representations (P)) (hZ : Z.IsHarishChandra) :
     (centralOriginalOrdinaryFiberModule s hs hpos μ hμ hlen hform Z).IsHarishChandra := by
-  rw [GKModule.isHarishChandra_iff] at hZ ⊢
-  exact ⟨finite_enveloping_comp_lieEquiv (E) Z.action hZ.1, hZ.2⟩
+  rw [Representations.isHarishChandra_iff] at hZ ⊢
+  refine ⟨finite_enveloping_comp_lieEquiv (E) Z.action hZ.1, ?_⟩
+  rw [centralOriginalOrdinaryFiberModule_coaction]
+  exact hZ.2
 
 /-- The infinitesimal inclusion of the full compact stabilizer is the
 derivative of its actual original defining matrix. -/
@@ -209,7 +201,7 @@ theorem centralOriginalDiscreteCoefficient_fiber_properties
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
     (hδ : (originalNativeCompactWeightData n).IsHighestWeight δ
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))))
-    (γ : GKModule
+    (γ : Representations
       (centralOriginalInductionGeometry s hs hpos μ hμ hlen hform).cartanPair)
     (hγ : OrdinaryInduction.IsFineAt γ
       ((centralOriginalCartanGeometry s hs hpos μ hμ hlen hform).lambda -

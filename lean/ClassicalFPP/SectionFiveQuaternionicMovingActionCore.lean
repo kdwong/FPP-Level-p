@@ -1,3 +1,4 @@
+import ClassicalFPP.CompactMultiplicityOneSubquotients
 import ClassicalFPP.SectionFiveQuaternionicMovingRealCoefficient
 import ClassicalFPP.SectionFiveQuaternionicMovingCompactForm
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryFiniteMultiplicity
@@ -56,6 +57,8 @@ private local instance : CommRing Coord := inferInstance
 private local instance : Algebra ℂ Coord := inferInstance
 private local instance : Module ℂ Coord := Algebra.toModule
 private local instance : HopfAlgebra ℂ Coord := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m (quaternionicResidualRegularParameters s)).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m (quaternionicResidualRegularParameters s)
 private local instance sourceCoordinateCommRing : CommRing A := inferInstance
 private local instance sourceCoordinateAlgebra : Algebra ℂ A := inferInstance
 private local instance sourceCoordinateModule : Module ℂ A := Algebra.toModule
@@ -133,22 +136,22 @@ theorem quaternionicResidualOrdinaryStandard_exists_detecting_symmetric_family
             B (π 1 ((1 : ℂ) ⊗ₜ[ℝ] Y) u - π 0 ((1 : ℂ) ⊗ₜ[ℝ] Y) u) w =
               B u (π 1 ((1 : ℂ) ⊗ₜ[ℝ] Y) w - π 0 ((1 : ℂ) ⊗ₜ[ℝ] Y) w)) ∧
           (let := (S «μ» (F.exponentsAt 0)).coaction
-           (∃ J : ℝ → GKModule.{0} (P).pairCoordinates, ∀ v,
+           (∃ J : ℝ → Representations.{0} (P).pairCoordinates, ∀ v,
              (J v).IsIrreducible ∧ HasFiniteMultiplicities (J v).coaction ∧
-               GKModule.IsSubquotient (J v) (S «μ» (F.exponentsAt v)) ∧
+               Representations.IsSubquotient (J v) (S «μ» (F.exponentsAt v)) ∧
                δ.Occurs (J v).coaction ∧
-               (∀ Y : GKModule.{0} (P).pairCoordinates,
-                 Y.IsIrreducible → GKModule.IsSubquotient Y (S «μ» (F.exponentsAt v)) →
+               (∀ Y : Representations.{0} (P).pairCoordinates,
+                 Y.IsIrreducible → Representations.IsSubquotient Y (S «μ» (F.exponentsAt v)) →
                    δ.Occurs Y.coaction → Nonempty (CategoryTheory.Iso (J v) Y)) ∧
-               ∃ (M : GKModule.{0} (P).pairCoordinates)
+               ∃ (M : Representations.{0} (P).pairCoordinates)
                  (i : M ⟶ S «μ» (F.exponentsAt v)) (q : M ⟶ J v),
-                 Function.Injective (ClassicalFPP.GKModule.linearMap i) ∧
-                   Function.Surjective (ClassicalFPP.GKModule.linearMap q) ∧
+                 Function.Injective (ClassicalFPP.Representations.linearMap i) ∧
+                   Function.Surjective (ClassicalFPP.Representations.linearMap q) ∧
                    letI := M.coaction
                    ∃ j : Hom ℂ A U M.V,
-                     Function.Injective ((ClassicalFPP.GKModule.linearMap q).comp j.toLinearMap) ∧
+                     Function.Injective ((ClassicalFPP.Representations.linearMap q).comp j.toLinearMap) ∧
                      isotypic ((pointRepresentation δ.action).comp κ) (ρ «μ» (F.exponentsAt v)) =
-                       ((ClassicalFPP.GKModule.linearMap i).comp j.toLinearMap).range ∧
+                       ((ClassicalFPP.Representations.linearMap i).comp j.toLinearMap).range ∧
                      ∃ (N₀ : Subrepresentation (ρ «μ» (F.exponentsAt 0)))
                        (q₀ : N₀.toRepresentation.IntertwiningMap
                          ((pointRepresentation (J v).coaction).comp κ)),
@@ -323,22 +326,22 @@ theorem quaternionicResidualOrdinaryStandard_exists_detecting_symmetric_family
           s m δ «μ» (F.exponentsAt v) hδ)
   constructor
   · have hselected (v : ℝ) :
-        ∃ Y : GKModule.{0} (P).pairCoordinates,
+        ∃ Y : Representations.{0} (P).pairCoordinates,
           Y.IsIrreducible ∧ HasFiniteMultiplicities Y.coaction ∧
-            GKModule.IsSubquotient Y (S «μ» (F.exponentsAt v)) ∧
+            Representations.IsSubquotient Y (S «μ» (F.exponentsAt v)) ∧
             δ.Occurs Y.coaction ∧
-            (∀ W : GKModule.{0} (P).pairCoordinates,
-              W.IsIrreducible → GKModule.IsSubquotient W (S «μ» (F.exponentsAt v)) →
+            (∀ W : Representations.{0} (P).pairCoordinates,
+              W.IsIrreducible → Representations.IsSubquotient W (S «μ» (F.exponentsAt v)) →
                 δ.Occurs W.coaction → Nonempty (CategoryTheory.Iso Y W)) ∧
-            ∃ (M : GKModule.{0} (P).pairCoordinates)
+            ∃ (M : Representations.{0} (P).pairCoordinates)
               (i : M ⟶ S «μ» (F.exponentsAt v)) (q : M ⟶ Y),
-              Function.Injective (ClassicalFPP.GKModule.linearMap i) ∧
-                Function.Surjective (ClassicalFPP.GKModule.linearMap q) ∧
+              Function.Injective (ClassicalFPP.Representations.linearMap i) ∧
+                Function.Surjective (ClassicalFPP.Representations.linearMap q) ∧
                 letI := M.coaction
                 ∃ j : Hom ℂ A U M.V,
-                  Function.Injective ((ClassicalFPP.GKModule.linearMap q).comp j.toLinearMap) ∧
+                  Function.Injective ((ClassicalFPP.Representations.linearMap q).comp j.toLinearMap) ∧
                   isotypic ((pointRepresentation δ.action).comp κ) (ρ «μ» (F.exponentsAt v)) =
-                    ((ClassicalFPP.GKModule.linearMap i).comp j.toLinearMap).range ∧
+                    ((ClassicalFPP.Representations.linearMap i).comp j.toLinearMap).range ∧
                   ∃ (N₀ : Subrepresentation (ρ «μ» (F.exponentsAt 0)))
                     (q₀ : N₀.toRepresentation.IntertwiningMap
                       ((pointRepresentation Y.coaction).comp κ)),
@@ -359,7 +362,7 @@ theorem quaternionicResidualOrdinaryStandard_exists_detecting_symmetric_family
                                 UniversalEnvelopingAlgebra.lift ℂ Y.action D₀ (q₀ u) := by
       let := (S «μ» (F.exponentsAt v)).coaction
       refine (hocc v).elim fun f hf ↦ ?_
-      have selected := ClassicalFPP.GKModule.exists_irreducible_subquotient_preserving_compact_type
+      have selected := ClassicalFPP.Representations.exists_irreducible_subquotient_preserving_compact_type
         (S «μ» (F.exponentsAt v)) (quaternionicCompactProductAlgebraicPointsSeparate (s + m) s)
         δ.action δ.simple.2 f hf
       refine selected.elim fun Y hY₀ ↦ ?_
@@ -375,8 +378,8 @@ theorem quaternionicResidualOrdinaryStandard_exists_detecting_symmetric_family
       have hji := hj₀.1
       have hj := hj₀.2
       let jY : Hom ℂ A U Y.V :=
-        (ClassicalFPP.GKModule.toComoduleHom
-          (ClassicalFPP.GKModule.morphism_intertwines q)).comp j
+        (ClassicalFPP.Representations.toComoduleHom
+          (ClassicalFPP.Representations.morphism_intertwines q)).comp j
       have hjY : jY.toLinearMap ≠ 0 := by
         let : Nontrivial U := δ.simple.1
         obtain ⟨u, hu⟩ := exists_ne (0 : U)
@@ -391,21 +394,21 @@ theorem quaternionicResidualOrdinaryStandard_exists_detecting_symmetric_family
         let T := Hom ℂ A (Fin r → ℂ) (S «μ» (F.exponentsAt v)).V
         let : AddCommGroup T := Module.addCommMonoidToAddCommGroup ℂ
         let : Module.Finite ℂ T := hsource_admissible v r c hc
-        let iC := ClassicalFPP.GKModule.toComoduleHom
-          (ClassicalFPP.GKModule.morphism_intertwines i)
-        let qC := ClassicalFPP.GKModule.toComoduleHom
-          (ClassicalFPP.GKModule.morphism_intertwines q)
+        let iC := ClassicalFPP.Representations.toComoduleHom
+          (ClassicalFPP.Representations.morphism_intertwines i)
+        let qC := ClassicalFPP.Representations.toComoduleHom
+          (ClassicalFPP.Representations.morphism_intertwines q)
         let : Module.Finite ℂ (Hom ℂ A (Fin r → ℂ) M.V) :=
           Module.Finite.of_injective (RationalComodule.postcompose iC)
             (RationalComodule.postcompose_injective iC hi)
         exact Module.Finite.of_surjective (RationalComodule.postcompose qC)
           (RationalComodule.postcompose_surjective hred qC hq)
-      have hsub : GKModule.IsSubquotient Y (S «μ» (F.exponentsAt v)) :=
+      have hsub : Representations.IsSubquotient Y (S «μ» (F.exponentsAt v)) :=
         ⟨M, i, q, hi, hq⟩
       have hyocc : δ.Occurs Y.coaction := ⟨jY, hjY⟩
       refine ⟨Y, hY, hY_admissible, hsub, hyocc, ?_, M, i, q, hi, hq, j, hj, ?_, ?_⟩
       · intro W hW hWsub hWocc
-        exact ClassicalFPP.GKModule.nonempty_iso_of_irreducible_subquotients_of_compact_multiplicity_one
+        exact ClassicalFPP.Representations.nonempty_iso_of_irreducible_subquotients_of_compact_multiplicity_one
           (quaternionicCompactProductAlgebraicPointsSeparate (s + m) s)
           hred hY hW hsub hWsub δ.action δ.simple.2 hyocc hWocc
           (quaternionicResidualOrdinaryStandardModule_multiplicity_one
@@ -424,24 +427,24 @@ theorem quaternionicResidualOrdinaryStandard_exists_detecting_symmetric_family
         let ρM := (pointRepresentation M.coaction).comp κ
         let ρY := (pointRepresentation Y.coaction).comp κ
         let iK₀ := restrictionHomEquiv κ hsep M.coaction (S «μ» (F.exponentsAt v)).coaction
-          (ClassicalFPP.GKModule.toComoduleHom (ClassicalFPP.GKModule.morphism_intertwines i))
+          (ClassicalFPP.Representations.toComoduleHom (ClassicalFPP.Representations.morphism_intertwines i))
         let iK := EK.symm.toIntertwiningMap.comp iK₀
         let qK := restrictionHomEquiv κ hsep M.coaction Y.coaction
-          (ClassicalFPP.GKModule.toComoduleHom (ClassicalFPP.GKModule.morphism_intertwines q))
+          (ClassicalFPP.Representations.toComoduleHom (ClassicalFPP.Representations.morphism_intertwines q))
         have hiK : Function.Injective iK := by
           intro u w hu
           exact hi ((E v).symm.injective hu)
         have hiLie (X : g) (z : M.V) : iK (M.action X z) = π v X (iK z) := by
-          let L := ClassicalFPP.GKModule.linearMap i
+          let L := ClassicalFPP.Representations.linearMap i
           have h₁ := (E v).apply_symm_apply (L (M.action X z))
-          have h₂ := (ClassicalFPP.GKModule.morphism_intertwines i).1 X z
+          have h₂ := (ClassicalFPP.Representations.morphism_intertwines i).1 X z
           have h₃ := congrArg ((S «μ» (F.exponentsAt v)).action X) ((E v).apply_symm_apply (L z))
           exact (E v).injective ((h₁.trans h₂).trans
             (h₃.symm.trans (hπ v X ((E v).symm (L z))).symm))
         refine (hcompact_subquotient
           (ρ «μ» (F.exponentsAt 0)) ρM ρY iK hiK qK hq
           (π v) M.action Y.action hiLie
-          (ClassicalFPP.GKModule.morphism_intertwines q).1).elim fun N₀ hN₀ ↦ ?_
+          (ClassicalFPP.Representations.morphism_intertwines q).1).elim fun N₀ hN₀ ↦ ?_
         refine hN₀.elim fun q₀ hquot ↦ ?_
         let : Representation.IsIrreducible ((pointRepresentation δ.action).comp κ) :=
           restriction_irreducible κ (quaternionicCompactPair_real_points (s + m) s).1 δ.action δ.simple

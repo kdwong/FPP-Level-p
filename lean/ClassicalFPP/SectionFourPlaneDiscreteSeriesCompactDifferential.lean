@@ -1,3 +1,4 @@
+import ClassicalFPP.RetainedSmoothLocallyFiniteDifferential
 import ClassicalFPP.SectionFourPlaneDiscreteSeriesRotationTangent
 import ClassicalFPP.SectionFourPlaneDiscreteSeriesSmoothSum
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum

@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.RestrictedAdjointCoaction
 import ClassicalFPP.SectionFourCentralCompactAveragePair
 import ClassicalFPP.SectionFourCentralRootSubcomodules
 import ClassicalFPP.SectionFourCentralOrdinaryInductionGeometry
@@ -35,12 +36,23 @@ private local instance : (G).cartan.IsCartanSubalgebra := (G).isCartan
 
 /-- The adjoint module of the full common compact stabilizer, pulled back
 along the compact-average Lie map of the actual common Cartan. -/
-abbrev centralOriginalCompactAverageAdjointModule : GKModule (C) :=
-  GKModule.inflate
+abbrev centralOriginalCompactAverageAdjointModule : Representations (C) :=
+  Representations.inflate
     (centralOriginalCompactAverageLie s hs hpos μ hμ hlen hform)
     (centralOriginalCompactAverageLie_inclusion s hs hpos μ hμ hlen hform)
     (centralOriginalCompactAverageLie_coaction s hs hpos μ hμ hlen hform)
     (centralOriginalCommonAdjointModule s hs μ)
+
+private theorem compactAverageAdjoint_coaction :
+    (centralOriginalCompactAverageAdjointModule s hs hpos μ hμ hlen hform).coaction =
+      (P).adjoint :=
+  Representations.inflate_restrict_adjoint_coaction (T := C)
+    (centralOriginalCommonCompactPairRestriction s hs μ)
+    (originalSymplecticCartanPair n).preservesBracket
+    (originalSymplecticCartanPair n).adjoint_differential
+    (centralOriginalCompactAverageLie s hs hpos μ hμ hlen hform)
+    (centralOriginalCompactAverageLie_inclusion s hs hpos μ hμ hlen hform)
+    (centralOriginalCompactAverageLie_coaction s hs hpos μ hμ hlen hform)
 
 /-- The selected sum of actual root spaces is stable under the Cartan
 action by the compact-average map, as well as under the full compact
@@ -57,7 +69,11 @@ def centralOriginalHalfRootStableSubmodule :
         L.toSubmodule := by
     rw [centralOriginalHalfRootSubcomodule_carrier]
     simp only [L, LieSubmodule.iSup_toSubmodule]
-  refine ⟨centralOriginalHalfRootSubcomodule s hs hpos μ hμ hlen hform, ?_⟩
+  let T := centralOriginalHalfRootSubcomodule s hs hpos μ hμ hlen hform
+  letI := (centralOriginalCompactAverageAdjointModule s hs hpos μ hμ hlen hform).coaction
+  refine ⟨TauCeti.Subcomodule.ofSubmodule T.toSubmodule ?_,?_⟩
+  · rw [compactAverageAdjoint_coaction]
+    exact fun _ hx ↦ T.coact_mem hx
   intro H v hv
   let x : g := v
   have hvL : x ∈ L.toSubmodule := by
@@ -72,8 +88,8 @@ def centralOriginalHalfRootStableSubmodule :
   exact L.lie_mem hvL
 
 /-- The selected root-space sum with its actual Cartan pair action. -/
-abbrev centralOriginalHalfRootGKModule : GKModule (C) :=
-  (centralOriginalHalfRootStableSubmodule s hs hpos μ hμ hlen hform).asGKModule
+abbrev centralOriginalHalfRootGKModule : Representations (C) :=
+  (centralOriginalHalfRootStableSubmodule s hs hpos μ hμ hlen hform).asGK
 
 instance centralOriginalHalfRootGKModule_finite :
     FiniteDimensional ℂ

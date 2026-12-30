@@ -1,6 +1,10 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourOriginalShiftedTransfer
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -15,8 +19,8 @@ namespace ClassicalFPP.SectionFour
 attribute [local instance] LieRing.ofAssociativeRing
 
 variable {n : ℕ}
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) :=
   isKilling_complexification
 
 variable (μ : Fin (n + 1) → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
@@ -31,14 +35,13 @@ variable (C : BottomLayerCartan (originalNativeCompactWeightData (n + 1))
   (originalContentParabolic (n + 1) μ hμ hc))
 local notation "κ" => originalCommonDeterminantWeight (n + 1) μ hμ hc C
 
-variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  {X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V}
+variable {X : HC.{0} (splitSymplecticPresentation (n + 1)).pair}
 
 /-- The folded coordinates of any ambient weight variation on the
 nonzero-content axes, with the original Levi and its parabolic fixed. -/
 theorem originalSelectedLevi_twisted_folded_shifted_coordinates
     (lambdaA : C.Weight)
-    (Z : CorrespondingLeviDatum C X (ω (fun i ↦ (μ i : ℂ))) lambdaA)
+    (Z : ABPTV.CorrespondingLeviDatum C X (ω (fun i ↦ (μ i : ℂ))) lambdaA)
     (ν : Fin (n + 1) → ℤ) (i : Fin (n + 1)) (hi : signedContent μ i ≠ 0) :
     let w₀ : C.Weight := ω (fun j ↦ (μ j : ℂ))
     let w₁ : C.Weight := ω (fun j ↦ (ν j : ℂ))
@@ -71,11 +74,11 @@ theorem originalSelectedLevi_twisted_folded_shifted_coordinates
 /-- The actual twisted selected Levi module has a nondegenerate invariant
 Hermitian form whenever the original module does. -/
 theorem originalSelectedLevi_exists_twisted_form
-    (I : BottomLayerInput C X) (h23 : Theorem23Statement (P))
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate) :
+    (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement (P))
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate) :
     ∃ b : (pairCharacterTwist χ (I.selectedLevi h23).inducing).InvariantHermitianForm
       ((Q).leviPairConjugation C.realAdjoint), b.toForm.Nondegenerate := by
-  obtain ⟨b, hb⟩ := (BottomLayerInput.selectedLevi_hermiticity I h23).mp ⟨H, hH⟩
+  obtain ⟨b, hb⟩ := (ABPTV.BottomLayerInput.selectedLevi_hermiticity I h23).mp ⟨H, hH⟩
   exact ⟨pairCharacterTwistForm χ _ (originalCommonDeterminant_unitary (n + 1) μ hμ hc
     C.realAdjoint) (I.selectedLevi h23).inducing b, hb⟩
 
@@ -84,9 +87,9 @@ of the actual twisted selected Levi module. A shift is tested relative to
 any of its lowest types, and the two signs imply the shifted occurrence.
 The conclusion concerns the same original ambient representation. -/
 theorem original_folded_compact_witness_indefinite
-    (I : BottomLayerInput C X) (h23 : Theorem23Statement (P))
+    (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement (P))
     (hPRV : OriginalRationalTensorOccurrenceStatement n)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate)
     (b : (pairCharacterTwist χ (I.selectedLevi h23).inducing).InvariantHermitianForm
       ((Q).leviPairConjugation C.realAdjoint)) (hb : b.toForm.Nondegenerate)
     (ν : Fin (n + 1) → ℤ) (hν : Antitone ν)
@@ -105,7 +108,7 @@ theorem original_folded_compact_witness_indefinite
       (match ε with
       | .plus => IsHorizontalTwoStrip ν (unfoldedDirectionalWeight ν ε i j)
       | .minus => IsHorizontalTwoStrip (unfoldedDirectionalWeight ν ε i j) ν) ∧
-      IndefiniteOn H.toForm (X.firstNoncompactLevel (D)) := by
+      IndefiniteOn H.toForm (ABPTV.firstLevel (splitSymplecticPresentation (n + 1)) (D) X) := by
   intro T ξ w₀ w₁ hlow hτ₁ u v hopposite
   have hij : i < j := by
     by_contra! hji

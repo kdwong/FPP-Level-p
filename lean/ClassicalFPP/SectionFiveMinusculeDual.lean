@@ -22,8 +22,8 @@ local notation "P" => minusculePositiveAlgebra n
 local notation "U" => UniversalEnvelopingAlgebra ℂ P
 local notation "ι" => UniversalEnvelopingAlgebra.ι ℂ
 
-local instance : Module.Finite ℂ 𝔤 := inferInstance
-local instance : LieModule.IsTriangularizable ℂ 𝔥 𝔤 := inferInstance
+private local instance : Module.Finite ℂ 𝔤 := inferInstance
+private local instance : LieModule.IsTriangularizable ℂ 𝔥 𝔤 := inferInstance
 
 theorem nonempty_minuscule_linear_presentation
     (μ : Weight (n + 1)) (hμ : Antitone μ)

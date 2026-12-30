@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.UnipotentMatrixRepresentation
 import Mathlib.Algebra.Lie.AdjointAction.Basic
 import TauCeti.Algebra.Lie.Basic
@@ -77,6 +78,5 @@ theorem isNilpotent_ad_of_unipotent_realPointDifferential
   refine ⟨d, LinearMap.ext fun y ↦ hinj ?_⟩
   change ρ (((LieAlgebra.ad ℝ _ x) ^ d) y) = ρ 0
   rw [ρ.map_ad_pow, hd, LinearMap.zero_apply, map_zero]
-end LieDifferential
 
 end Langlands.RealCoveringGroups

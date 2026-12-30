@@ -12,13 +12,13 @@ set_option maxRecDepth 4096
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance] LieRing.ofAssociativeRing
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g} (X : GKModule.{u} P)
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation] (X : Representations.{u} P)
 
 local notation "S" => SymmetricAlgebra ℂ X.V
 local notation "ι" => SymmetricAlgebra.ι ℂ X.V
@@ -60,7 +60,12 @@ def symmetricEuler : symmetricAlgebra X ⟶ symmetricAlgebra X := by
     change E (SymmetricAlgebraDerivation.extension (X.action x) a) -
       SymmetricAlgebraDerivation.extension (X.action x) (E a) = 0 at ha
     exact sub_eq_zero.mp ha
-  · exact LinearMap.ext (euler_coaction X)
+  · have h : (symmetricAlgebra X).coaction = SymmetricAlgebraCoaction.comodule X.coaction := by
+      unfold symmetricAlgebra
+      exact coaction_ofCoefficients _ _ _ _
+    unfold coact
+    rw [h]
+    exact LinearMap.ext (euler_coaction X)
 
 /-- The homogeneous coefficient of degree $n$ is the eigenspace with
 eigenvalue $n$ of the Euler derivation on the symmetric algebra. -/
@@ -69,8 +74,8 @@ def symmetricHomogeneousSubmodule (n : ℕ) : (symmetricAlgebra X).StableSubmodu
 
 /-- The degree-$n$ symmetric coefficient inherits both actions of the
 original algebraic pair. -/
-def symmetricHomogeneous (n : ℕ) : GKModule.{u} P :=
-  (symmetricHomogeneousSubmodule X n).asGKModule
+def symmetricHomogeneous (n : ℕ) : Representations.{u} P :=
+  (symmetricHomogeneousSubmodule X n).asGK
 
 theorem mem_symmetricHomogeneousSubmodule (n : ℕ) (a : S) :
     a ∈ (symmetricHomogeneousSubmodule X n).carrier ↔ E a = (n : ℂ) • a := by
@@ -89,4 +94,4 @@ theorem symmetric_generator_pow_mem (n : ℕ) (v : X.V) :
     simp only [Nat.add_one_sub_one, smul_eq_mul, ← pow_succ]
     exact Nat.cast_smul_eq_nsmul ℂ (n + 1) ((ι v) ^ (n + 1)) |>.symm
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

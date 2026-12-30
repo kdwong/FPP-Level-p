@@ -1,0 +1,11 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.ProjectedRootContainment
+import AlgebraicFPP.SelectedGradingData
+import AlgebraicFPP.CartanInvariantOccurrence
+import AlgebraicFPP.OrientedDeterminantIntegral
+
+#print axioms ClassicalFPP.BottomLayerCartan.projected_contains_of_root_signs
+#print axioms ClassicalFPP.BottomLayerCartan.selected_grading_data
+#print axioms ClassicalFPP.SectionThree.HermitianOccurrence.of_cartan_invariant
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.internalSpan_eq_ker
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.CentralIntegral.of_determinant_one

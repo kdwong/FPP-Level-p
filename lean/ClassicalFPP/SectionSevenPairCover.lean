@@ -16,7 +16,7 @@ namespace ClassicalFPP.SectionSeven
 
 variable {B C g h : Type} [CommRing B] [HopfAlgebra ℂ B] [CommRing C] [HopfAlgebra ℂ C]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {P : PairCoordinates B g} {Q : PairCoordinates C h}
+  {P : GKCoordinates B g} [P.Presentation] {Q : GKCoordinates C h} [Q.Presentation]
   {Γ : PairConjugation P} {γ : PairConjugation Q}
 
 /-- A morphism of real algebraic pairs inducing an isomorphism
@@ -36,10 +36,10 @@ structure PairCover (Γ : PairConjugation P) (γ : PairConjugation Q) where
 
 namespace PairCover
 
-variable (F : PairCover Γ γ) (Z : GKModule.{0} P)
+variable (F : PairCover Γ γ) (Z : Representations.{0} P)
 
 /-- The original vector space with its action pulled back. -/
-abbrev pull : GKModule.{0} Q :=
+abbrev pull : Representations.{0} Q :=
   pairCoordinateTransport P Q F.coordinates F.lie.toLieHom F.inclusion F.adjoint F.points Z
 
 theorem pull_form (H : Z.InvariantHermitianForm Γ) :

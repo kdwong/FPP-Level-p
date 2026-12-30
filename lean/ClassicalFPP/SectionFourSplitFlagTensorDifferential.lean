@@ -18,8 +18,10 @@ set_option maxHeartbeats 1100000
 
 namespace ClassicalFPP.SectionFour
 
-attribute [local instance] kernelOver kernelGrpObj kernelTopology kernelSmooth kernelCharts
-  kernelLieGroup kernelT2 kernelMinSmoothness kernelFiniteDimensional
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth originalCompactComponentsCharted
+  originalCompactComponentsLieGroup originalCompactComponentsT2
+  finiteDimensionalGroupLieAlgebra
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 local notation "Base" => Spec (CommRingCat.of ℝ)
@@ -72,7 +74,7 @@ The hypotheses are the factor orbit derivatives and the formula for the
 normalized orbit on pure tensors, in the prescribed tensor coordinates. -/
 theorem SplitFlagSmoothScheme.tensor_normalizedInducingDifferential
     {J I : Type} [Fintype J] [Fintype I] [DecidableEq I]
-    (a : J → ℝ) (t : J → ℂ) (Z : GKModule L)
+    (a : J → ℝ) (t : J → ℂ) (Z : Representations L)
     {V W : I → Type} [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)]
     [∀ i, NormedAddCommGroup (W i)] [∀ i, NormedSpace ℂ (W i)]
     [∀ i, NormedSpace ℝ (W i)] [∀ i, IsScalarTower ℝ ℂ (W i)]

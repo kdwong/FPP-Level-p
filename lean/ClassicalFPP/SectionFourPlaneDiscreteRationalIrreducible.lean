@@ -27,6 +27,8 @@ irreducible, including the reflection interchanging the two strings. -/
 theorem planeDiscreteRationalModule_irreducible (k : ℕ) (hk : 0 < k) :
     (planeDiscreteRationalModule k hk).IsIrreducible := by
   letI := planeDiscreteRationalCompact k hk
+  unfold Representations.IsIrreducible
+  rw [planeDiscreteRationalModule_coaction]
   change Nontrivial V ∧ ∀ S : TauCeti.Subcomodule ℂ O V,
     (∀ X v, v ∈ S → planeDiscreteLieAction k X v ∈ S) → S = ⊥ ∨ S = ⊤
   refine ⟨inferInstance, ?_⟩

@@ -1,3 +1,4 @@
+import ClassicalFPP.CentralActionEigenspace
 import ClassicalFPP.SectionFourLemma47LieFibres
 import ClassicalFPP.SectionFourLemma47LeviPair
 import ClassicalFPP.SectionFourOriginalDefiningPair
@@ -36,9 +37,9 @@ local instance : Module.Flat ℂ B :=
   @Module.Flat.of_free ℂ B _ _ _ (Module.Free.of_divisionRing ℂ B)
 
 /-- The original defining joint module restricted to the actual split Levi. -/
-def lemma47SplitLeviDefiningModule : GKModule (M) :=
-  GKModule.inflate (L).incl (lemma47SplitLeviPair_inclusion d) (lemma47SplitLeviPair_adjoint d)
-    (GKModule.restrictCompact (lemma47SplitCompactPairRestriction d)
+def lemma47SplitLeviDefiningModule : Representations (M) :=
+  Representations.inflate (L).incl (lemma47SplitLeviPair_inclusion d) (lemma47SplitLeviPair_adjoint d)
+    (Representations.restrictCompact (lemma47SplitCompactPairRestriction d)
       (originalSymplecticDefiningGKModule n))
 
 local notation "X" => lemma47SplitLeviDefiningModule d
@@ -66,24 +67,13 @@ private theorem splitLeviElement_fixed :
   rw [h, LinearMap.rTensor_tmul, lemma47SplitAmbientPair_adjoint_fixes_split d]
   rfl
 
-private def splitDefiningStableSubmodule (a : ℝ) : (X).StableSubmodule := by
-  let _ := (X).coaction
-  let E := OrdinaryInduction.fixedActionEigenspace (X) (splitLeviElement d)
-    (splitLeviElement_fixed d) (a : ℂ)
-  refine ⟨E, ?_⟩
-  intro x v hv
-  have h (u : (X).V) := OrdinaryInduction.mem_fixedActionEigenspace (X) (splitLeviElement d)
-    (splitLeviElement_fixed d) (a : ℂ) u
-  apply (h _).mpr
-  have he := LinearMap.congr_fun ((X).action.map_lie (splitLeviElement d) x) v
-  rw [splitLeviElement_central d, map_zero] at he
-  change 0 = (X).action (splitLeviElement d) ((X).action x v) -
-    (X).action x ((X).action (splitLeviElement d) v) at he
-  rw [← (sub_eq_zero.mp he.symm).symm, (h v).mp hv, map_smul]
+private def splitDefiningStableSubmodule (a : ℝ) : (X).StableSubmodule :=
+  Representations.centralActionEigenspace (X) (splitLeviElement d)
+    (splitLeviElement_central d) (splitLeviElement_fixed d) a
 
 /-- The defining representation on the eigenspace of a specified split value. -/
-def lemma47SplitFibreDefiningModule (a : ℝ) : GKModule (M) :=
-  (splitDefiningStableSubmodule d a).asGKModule
+def lemma47SplitFibreDefiningModule (a : ℝ) : Representations (M) :=
+  (splitDefiningStableSubmodule d a).asGK
 
 private theorem splitDefiningStableSubmodule_support (a : ℝ) (v : V) :
     v ∈ (splitDefiningStableSubmodule d a).carrier ↔ ∀ i, w i ≠ a → v i = 0 := by
@@ -121,7 +111,7 @@ def lemma47SplitFibreDefiningEquiv (a : ℝ) :
     (lemma47SplitFibreDefiningModule d a).V ≃ₗ[ℂ] (lemma47SplitFibre d a → ℂ) := by
   classical
   let U := splitDefiningStableSubmodule d a
-  let f : U.asGKModule.V →ₗ[ℂ] (lemma47SplitFibre d a → ℂ) :=
+  let f : U.asGK.V →ₗ[ℂ] (lemma47SplitFibre d a → ℂ) :=
     { toFun := fun v i ↦ v.val i.val
       map_add' := fun _ _ ↦ rfl
       map_smul' := fun _ _ ↦ rfl }
@@ -213,6 +203,21 @@ private theorem fibreDefiningBasis_coord (a : ℝ) (i : lemma47SplitFibre d a) :
   · have hv : i.val ≠ j.val := fun he ↦ h (Subtype.ext he)
     simp [Basis.coord_apply, Basis.repr_self, h, hv]
 
+private theorem splitDefining_coact :
+    (X).coact =
+      (TensorProduct.map (LinearMap.id : V →ₗ[ℂ] V)
+        (lemma47SplitCompactComplexRestriction d).toCoalgHom.toLinearMap).comp
+        (definingMatrixCoact (compactComplexDefiningMatrix n)) := by
+  have hc : (originalSymplecticDefiningGKModule n).coaction =
+      compactSymplecticDefiningRepresentation n := by
+    unfold originalSymplecticDefiningGKModule
+    exact Representations.coaction_ofCoefficients _ _ _ _
+  unfold lemma47SplitLeviDefiningModule
+  rw [Representations.inflate_coact, Representations.restrictCompact_coact]
+  unfold Representations.coact
+  rw [hc]
+  rfl
+
 /-- The rational coefficient matrix of the defining eigenspace is the
 submatrix of the universal compact defining matrix on that eigenspace. -/
 theorem lemma47SplitFibreDefiningBasis_coefficients (a : ℝ) :
@@ -227,16 +232,16 @@ theorem lemma47SplitFibreDefiningBasis_coefficients (a : ℝ) :
     (lemma47SplitFibreDefiningModule d a).coaction
   ext i j
   rw [coefficientMatrix_apply, matrixCoefficient_def]
-  change TensorProduct.lid ℂ B ((b.coord i).rTensor B (U.asGKModule.coact (b j))) =
+  change TensorProduct.lid ℂ B ((b.coord i).rTensor B (U.asGK.coact (b j))) =
     lemma47SplitCompactDefiningMatrix d i.val j.val
   have h := LinearMap.congr_fun U.inclusion_intertwines.2 (b j)
   change (X).coact (U.inclusion (b j)) =
-    U.inclusion.rTensor B (U.asGKModule.coact (b j)) at h
+    U.inclusion.rTensor B (U.asGK.coact (b j)) at h
   rw [fibreDefiningBasis_coord d a i, LinearMap.rTensor_comp_apply]
   change TensorProduct.lid ℂ B ((b₀.coord i.val).rTensor B
-      (U.inclusion.rTensor B (U.asGKModule.coact (b j)))) = _
+      (U.inclusion.rTensor B (U.asGK.coact (b j)))) = _
   have hb : U.inclusion (b j) = b₀ j.val := fibreDefiningBasis_inclusion d a j
-  rw [← h, hb]
+  rw [← h, hb, splitDefining_coact]
   let ρ := (lemma47SplitCompactComplexRestriction d).toCoalgHom.toLinearMap
   change TensorProduct.lid ℂ B ((b₀.coord i.val).rTensor B
       (TensorProduct.map LinearMap.id ρ (definingMatrixCoact (compactComplexDefiningMatrix n) (b₀ j.val)))) =

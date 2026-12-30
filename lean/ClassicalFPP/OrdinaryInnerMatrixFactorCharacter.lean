@@ -25,7 +25,7 @@ variable {A B O T g₀ : Type u}
   [CommRing O] [HopfAlgebra ℂ O] [CommRing T] [HopfAlgebra ℂ T]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  {P : CartanPair A g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} {C : BottomLayerCartan D Q}
   {alpha : Module.Dual ℂ D.h} {G : CartanGeometry Q D C alpha}
   (J : InductionGeometry G O T)
@@ -105,7 +105,7 @@ theorem innerCartanCharacter_matrixFactor
     (hπM : IsMatrixLowerCartanProjection m πM)
     (π : Subalgebra.center ℂ (U Q.l) →ₐ[ℂ] U G.cartan)
     (hπ : ∀ z, z.val - inc j (π z) ∈ J.innerRadicalRightIdeal)
-    (X : GKModule.{u} Q.leviPair) (η : Module.Dual ℂ G.cartan)
+    (X : Representations.{u} Q.leviPair) (η : Module.Dual ℂ G.cartan)
     (hX : HasInfinitesimalCharacter X.action ((cartanEnvelopingEvaluation η).comp π)) :
     HasInfinitesimalCharacter
       (X.action.comp (e.toLieHom.comp (LieHom.inl ℂ (Matrix (Fin m) (Fin m) ℂ) S)))

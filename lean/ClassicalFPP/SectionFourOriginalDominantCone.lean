@@ -12,9 +12,9 @@ set_option backward.isDefEq.respectTransparency.types true
 namespace ClassicalFPP.SectionFour
 
 variable (n : ℕ)
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   Langlands.RealCoveringGroups.isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   Langlands.RealCoveringGroups.isKilling_complexification
 local notation "𝔱" => originalNativeFullCartan n
 local notation "W" => Module.Dual ℂ 𝔱

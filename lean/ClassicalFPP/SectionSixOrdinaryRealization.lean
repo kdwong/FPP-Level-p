@@ -1,3 +1,5 @@
+import AlgebraicFPP.HCHermitianCriterion
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionSixProposition64
 import ClassicalFPP.SectionSixMovingCovector
 import ClassicalFPP.SectionSixRayCharacter
@@ -8,6 +10,7 @@ import ClassicalFPP.SectionSixDefiningActions
 /-! The ordinary orthogonal induction in Proposition 6.4. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Representation UniversalEnvelopingAlgebra Langlands.RealCoveringGroups
   ClassicalFPP.RationalComodule
 open scoped TensorProduct Classical
@@ -30,8 +33,8 @@ local notation "oneRay" => (⟨1, Set.mem_Ici.mpr (zero_le_one (α := ℝ))⟩ :
 variable {A B g₀ l K : Type} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [LieRing l] [LieAlgebra ℂ l] [Group K]
-  {P : CartanPair A g₀} {M : PairCoordinates B l}
-  (N : NormalizedData P.pairCoordinates M) (Z : GKModule.{0} M)
+  {P : CartanPair A g₀} [ρP : P.pairCoordinates.Presentation] {M : GKCoordinates B l} [M.Presentation]
+  (N : NormalizedData P.pairCoordinates M) (Z : Representations.{0} M)
   (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
@@ -50,12 +53,11 @@ local notation "ξ₀" => R.lineDirection E I
 local notation "family" => ordinaryRay N Z (splitLine N S (ν₀) (ξ₀))
 
 variable {m n ε δ : ℕ} {α : Weight m} {β : Weight n}
-  {A₀ g V : Type} [CommRing A₀] [HopfAlgebra ℝ A₀] [LieRing g] [LieAlgebra ℝ g]
+  {A₀ g : Type} [CommRing A₀] [HopfAlgebra ℝ A₀] [LieRing g] [LieAlgebra ℝ g]
   [FiniteDimensional ℝ g] [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)]
-  [AddCommGroup V] [Module ℂ V]
-  {P₀ : CartanPair A₀ g} {D₀ : CompactWeightData P₀} {X : HarishChandraAction P₀ V}
+  {P₀ : CartanPair A₀ g} [ρP₀ : P₀.pairCoordinates.Presentation] {D₀ : CompactWeightData P₀} {X : HC.{0} ρP₀.pair}
   {e : Basis (Fin m ⊕ Fin n) ℂ (Dual ℂ D₀.h)} {μ : CompactType A₀}
-  {h23 : Theorem23Statement P₀}
+  {h23 : ABPTV.Theorem23Statement P₀}
   [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K] [CompactSpace K]
   [PreconnectedSpace K] [MeasurableSpace K] [BorelSpace K]
   {W : Type} [AddCommGroup W] [Module ℂ W]
@@ -70,7 +72,7 @@ and the adjoint evaluation are deduced from these data. -/
 theorem realization_of_ordinary
     (hI : R.Admissible I)
     (hP : P.AdjointDefinedOverReal)
-    (h24 : HarishChandraAction.HermitianCriterionStatement.{0,0,0} P)
+    (h24 : ABPTV.HermitianCriterionStatement.{0,0,0} P)
     (hsep : SeparatingPointFamily fun k ↦ (κ k).ofConv)
     (hc : ∀ a, Continuous fun k ↦ (κ k).ofConv a)
     (hK : ∀ k, ∃ w : A →ₐ[ℝ] ℝ, (κ k).ofConv = complexPoint A w)
@@ -80,10 +82,10 @@ theorem realization_of_ordinary
     (D : SplitAxes N S E)
     (d : InducingWeight N Z S (ν₀) (ξ₀))
     (hf : FrameSymmetry N Z S (ν₀) (ξ₀))
-    (J : Ray → GKModule.{0} P.pairCoordinates)
+    (J : Ray → Representations.{0} P.pairCoordinates)
     (hirr : ∀ t, (J t).IsIrreducible)
     (hadm : ∀ t, (J t).IsHarishChandra)
-    (hsub : ∀ t, GKModule.IsSubquotient (J t) ((family) t))
+    (hsub : ∀ t, Representations.IsSubquotient (J t) ((family) t))
     (U : CompactType A) (ho : ∀ t, U.Occurs (J t).coaction)
     (G₀ : DefiningActions (R := R) κ D.vector P)
     (Y : InducingColumns N Z U G₀.small hP)

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Sum

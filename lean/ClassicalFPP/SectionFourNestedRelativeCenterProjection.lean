@@ -28,8 +28,9 @@ variable {A₀ B₁ B₂ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B₁] [HopfAlgebra ℂ B₁] [CommRing B₂] [HopfAlgebra ℂ B₂]
-  {P : CartanPair A₀ g₀}
-  {Q₁ : ProperThetaStableParabolic P B₁} {Q₂ : ProperThetaStableParabolic P B₂}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q₁ : ProperThetaStableParabolic P B₁} [Q₁.ambientPair.Presentation]
+  {Q₂ : ProperThetaStableParabolic P B₂} [Q₂.ambientPair.Presentation]
 
 private abbrev relativeCenterData (N : NestedNormalizedParabolicData Q₁ Q₂) :=
   pbwCenterProjection (Q₁.q.comap Q₂.l.incl) (Q₁.l.comap Q₂.l.incl)

@@ -129,8 +129,8 @@ private local instance (n : ℕ) :
 initial parameter. The grading distinguishes equal blocks without
 perturbing their characters. -/
 abbrev orderedPlateauStandard (k : Fin R → ℕ) (hk₂ : ∀ i, 2 ≤ k i)
-    (H : GKModule.{0} (originalSymplecticCartanPair m).pairCoordinates) :
-    GKModule.{0} (originalSymplecticCartanPair n).pairCoordinates :=
+    (H : Representations.{0} (originalSymplecticCartanPair m).pairCoordinates) :
+    Representations.{0} (originalSymplecticCartanPair n).pairCoordinates :=
   lemma47SplitStandardModule e (orderedPlateauFlag e S u).grade
     (orderedPlateauFlag e S u).positive (orderedPlateauFlag e S u).injective
     (m + 1) k (fun i ↦ lt_of_lt_of_le (by decide) (hk₂ i)) H u

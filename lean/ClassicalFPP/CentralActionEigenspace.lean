@@ -10,17 +10,17 @@ open scoped TensorProduct
 set_option autoImplicit false
 set_option maxHeartbeats 500000
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance] LieRing.ofAssociativeRing
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation]
 
 /-- A rationally fixed central element has eigenspaces stable under both
 the Lie action and the full rational compact action. -/
-def centralActionEigenspace (X : GKModule P) (H : g)
+def centralActionEigenspace (X : Representations P) (H : g)
     (hc : ∀ x : g, ⁅H, x⁆ = 0)
     (hf : P.adjoint.coact H = H ⊗ₜ[ℂ] (1 : B)) (z : ℂ) : X.StableSubmodule := by
   letI := X.coaction
@@ -34,4 +34,4 @@ def centralActionEigenspace (X : GKModule P) (H : g)
   change 0 = X.action H (X.action x v) - X.action x (X.action H v) at he
   rw [← (sub_eq_zero.mp he.symm).symm, (h v).mp hv, map_smul]
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

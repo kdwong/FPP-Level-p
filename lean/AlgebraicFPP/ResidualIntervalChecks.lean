@@ -1,0 +1,7 @@
+import SharedGK.Modules.Basic
+import ClassicalFPP.SectionEightConclusion
+import AlgebraicFPP.QuaternionicLinearTheorem
+
+#print axioms ClassicalFPP.SectionEight.StarCoordinates.interval_alternative
+#print axioms ClassicalFPP.SectionEight.StarCoordinates.proper_interval
+#print axioms ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_quaternionic_linear

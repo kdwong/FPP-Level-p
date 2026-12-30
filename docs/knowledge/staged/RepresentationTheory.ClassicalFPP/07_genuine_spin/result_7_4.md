@@ -38,4 +38,4 @@ Negating the second coordinates gives the other orientation. The two normalized 
 
 The transition constants and the inverse identity on the lowest type have distinct roles at an equality of parameters.
 
-[`evaluationFibreEquiv`](../../../../../lean/ClassicalFPP/SpinCompactTransition.lean#L18)
+[`evaluationFibreEquiv`](../../../../../lean/ClassicalFPP/SpinCompactTransition.lean#L19)

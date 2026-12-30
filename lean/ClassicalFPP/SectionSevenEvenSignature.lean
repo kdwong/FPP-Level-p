@@ -1,3 +1,4 @@
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionSevenEvenRootSpectrum
 import ClassicalFPP.SectionSevenCompactParity
 import ClassicalFPP.SectionSixOriginalFullRoots
@@ -8,6 +9,7 @@ modulo two throughout a fixed irreducible module when both
 orthogonal spaces have even dimension. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra Langlands.RealCoveringGroups
 open ClassicalFPP.SectionSix
 open scoped Classical TensorProduct
@@ -23,7 +25,7 @@ variable {a b : ℕ}
   {A₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [FiniteDimensional ℝ (SignatureRealLieAlgebra (Fin 0) (Fin a) (Fin 0) (Fin b))]
   [IsSemisimple ℝ (SignatureRealLieAlgebra (Fin 0) (Fin a) (Fin 0) (Fin b))]
-  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin 0) (Fin a) (Fin 0) (Fin b)))
+  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin 0) (Fin a) (Fin 0) (Fin b))) [ρP : P.pairCoordinates.Presentation]
   (hθ : P.theta = signatureRealCartan (Fin 0) (Fin a) (Fin 0) (Fin b))
   (D : CompactWeightData P)
   (hD : D.h = signatureStandardCompactCartan (Fin 0) (Fin a) (Fin 0) (Fin b) P)
@@ -37,13 +39,13 @@ local notation "J" => OrthogonalCompactIndex (Fin 0) (Fin a) (Fin 0) (Fin b)
 local notation "color" => orthogonalRowColor (Fin 0) (Fin a) (Fin 0) (Fin b)
 
 variable [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra (Fin 0) (Fin a) (Fin 0) (Fin b))]
-  {B V : Type} [CommRing B] [HopfAlgebra ℂ B]
-  [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction P V} {μ ν : CompactType A₀}
-  {Q : ProperThetaStableParabolic P B} (C : BottomLayerCartan D Q)
+  {B : Type} [CommRing B] [HopfAlgebra ℂ B]
+  {X : HC.{0} ρP.pair} {μ ν : CompactType A₀}
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
 
 include C in
-theorem even_signature_coset (hX : X.IsIrreducible)
-    (ho : μ.Occurs X.compactAction) (ho' : ν.Occurs X.compactAction)
+theorem even_signature_coset (hX : (ABPTV.inCoordinates ρP X).IsIrreducible)
+    (ho : μ.Occurs (ABPTV.inCoordinates ρP X).coaction) (ho' : ν.Occurs (ABPTV.inCoordinates ρP X).coaction)
     {χ ψ : Dual ℂ D.h} (hχ : D.IsHighestWeight μ χ) (hψ : D.IsHighestWeight ν ψ)
     (T : D.h) (hs : ∀ i, e₀ i T = 1 ∨ e₀ i T = -1) :
     ∃ m : ℤ, ψ T = χ T + 2 * (m : ℂ) := by

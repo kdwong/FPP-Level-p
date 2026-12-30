@@ -1,3 +1,4 @@
+import ClassicalFPP.OrdinaryElementCentralizer
 import ClassicalFPP.OrdinaryCohomologicalComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootTriangularDecomposition
 
@@ -23,17 +24,6 @@ def vectorFixingIdeal {A V : Type u} [CommRing A] [HopfAlgebra ℂ A]
     [AddCommGroup V] [Module ℂ V] (d : TauCeti.Comodule ℂ A V) (v : V) : Ideal A :=
   Ideal.span (Set.range fun f : Module.Dual ℂ V ↦
     TensorProduct.lid ℂ A (f.rTensor A (d.coact v - v ⊗ₜ[ℂ] (1 : A))))
-
-/-- The actual Lie centralizer of one specified element. -/
-def elementCentralizer {g : Type u} [LieRing g] [LieAlgebra ℂ g] (x : g) :
-    LieSubalgebra ℂ g where
-  __ := (LieAlgebra.ad ℂ g x).ker
-  lie_mem' := by
-    intro y z hy hz
-    change ⁅x, ⁅y, z⁆⁆ = 0
-    change ⁅x, y⁆ = 0 at hy
-    change ⁅x, z⁆ = 0 at hz
-    rw [leibniz_lie, hy, hz, zero_lie, lie_zero, add_zero]
 
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]

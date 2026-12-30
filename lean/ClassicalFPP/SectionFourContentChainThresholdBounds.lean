@@ -1,3 +1,6 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourContentStagesSelectedCharacter
 import ClassicalFPP.SectionFourSelectedFactorCharacterSpectrum
 import ClassicalFPP.SectionFourChainCoordinateBounds
@@ -8,6 +11,7 @@ import ClassicalFPP.SectionFourContentChainSpectralSeparation
 /-! Threshold inequalities for one common selected fine-Levi parameter. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups CategoryTheory
 open scoped Classical TensorProduct
 set_option autoImplicit false
@@ -43,49 +47,47 @@ local notation "ωμ" => originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : 
 local notation "α" => originalNativeCompactWeight (n + 1) (fun i ↦ (signedContent μ i : ℂ))
 local notation "b" => originalNativeFullWeightBasis (n + 1)
 
-variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
+variable (X : HC.{0} (splitSymplecticPresentation (n + 1)).pair)
   (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
-  (hX : X.IsIrreducible)
-  (hlow : (originalNativeCompactWeightData (n + 1)).IsLowest X.compactAction δ)
+  (hX : (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).IsIrreducible)
+  (hlow : (originalNativeCompactWeightData (n + 1)).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).coaction δ)
   (hweight : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
     (originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ))))
-  (h23 : Theorem23Statement (originalSymplecticCartanPair (n + 1)))
-  (hpacket : Theorem23PacketStagesStatement (originalSymplecticCartanPair (n + 1)))
-  (Zfine : CorrespondingLeviDatum (originalContentBottomLayerCartan (n + 1) μ hμ hc) X
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair (n + 1)))
+  (Zfine : ABPTV.CorrespondingLeviDatum (originalContentBottomLayerCartan (n + 1) μ hμ hc) X
     (originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ)))
     (originalNativeCompactWeight (n + 1) (fun i ↦ (signedContent μ i : ℂ))))
-  (I : BottomLayerInput
+  (I : ABPTV.BottomLayerInput
     (contentTransformBottomLayerCartan (n + 1) μ hμ
       (contentChainGrading (signedContent μ)) (contentChainGrading_monotone (signedContent μ))
       (contentChainGrading_odd (signedContent μ)) (contentChainTransform_ne_zero (signedContent μ) hc)) X)
   (hI : I.weight = originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ)))
   (hIA : I.lambdaA = originalNativeCompactWeight (n + 1) (fun i ↦ (signedContent μ i : ℂ)))
-  (Iraw : BottomLayerInput
+  (Iraw : ABPTV.BottomLayerInput
     (contentTransformBottomLayerCartan (n + 1) μ hμ id monotone_id (fun _ ↦ rfl) hc) X)
   (hIraw : Iraw.weight = originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ)))
 
 local notation "Z" => I.selectedLevi h23
 local notation "Ψ" => @Add.add (Wgt) inferInstance Zfine.parameter (Qfine).rhoU
 
-include n μ hμ hc X δ hX hlow hweight h23 hpacket Zfine I hI hIA in
+include n μ hμ hc X δ hX hlow hweight h23 Zfine I hI hIA in
 /-- Every actual selected chain module is assigned the same full fine
 ambient parameter, with its own nilradical half-sum subtracted. -/
 theorem contentChain_selected_common_character :
     (Q).HasLeviInfinitesimalCharacter
       (Z).inducing (@Sub.sub (Wgt) inferInstance (Ψ) (Q).rhoU) := by
   have hcommon {ξ β : (C).Weight} (hξ : ξ = (ωμ)) (hβ : β = (α))
-      (Z₂ : CorrespondingLeviDatum (C) X ξ β) :
+      (Z₂ : ABPTV.CorrespondingLeviDatum (C) X ξ β) :
       (Q).HasLeviInfinitesimalCharacter Z₂.inducing (@Sub.sub (Wgt) inferInstance (Ψ) (Q).rhoU) := by
     subst ξ β
     exact contentTransform_selected_character_common_ambient (n + 1) μ hμ hc (F) (hm) (ho) (hs)
-      hpacket δ hX hlow hweight Zfine Z₂
+      δ hX hlow hweight Zfine Z₂
   exact hcommon hI hIA (Z)
 
-variable (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-  (hpos : ∀ v ∈ X.firstNoncompactLevel (originalNativeCompactWeightData (n + 1)), v ≠ 0 → 0 < (H.toForm v v).re)
+variable (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate)
+  (hpos : ∀ v ∈ ABPTV.firstLevel (splitSymplecticPresentation (n + 1)) (originalNativeCompactWeightData (n + 1)) X, v ≠ 0 → 0 < (H.toForm v v).re)
   (Λ : chainAmbientParameter (n + 1))
-  (hχ : X.HasInfinitesimalCharacter
+  (hχ : HasInfinitesimalCharacter X.obj.lieAction
     ((contentTransformParabolic (n + 1) μ hμ
       (contentChainGrading (signedContent μ)) (contentChainGrading_monotone (signedContent μ))
       (contentChainGrading_odd (signedContent μ))
@@ -97,7 +99,7 @@ variable (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
       X (Iraw) h23 t ht,
       Nonempty (ContentLevelUnitaryRealization (signedContent μ) t ht μ S₀.Y))
 
-include n μ hμ hc X δ hX hlow hweight h23 hpacket Zfine I hI hIA Iraw hIraw H hH hpos Λ hχ hΛ hrealRaw in
+include n μ hμ hc X δ hX hlow hweight h23 Zfine I hI hIA Iraw hIraw H hH hpos Λ hχ hΛ hrealRaw in
 /-- Every original axis on one actual chain satisfies its threshold
 inequality in the single full ambient parameter of the selected fine module. -/
 theorem contentChain_selected_factor_threshold
@@ -122,7 +124,7 @@ theorem contentChain_selected_factor_threshold
         (fun k hk ↦ lt_of_not_ge (fun hn ↦ hanchor ⟨k, hk, hn⟩))
   let lam : Module.Dual ℂ (Q).C.h := @Sub.sub (Wgt) inferInstance (Ψ) (Q).rhoU
   have hZ : (Q).HasLeviInfinitesimalCharacter (Z).inducing lam :=
-    contentChain_selected_common_character μ hμ hc X δ hX hlow hweight h23 hpacket Zfine I hI hIA
+    contentChain_selected_common_character μ hμ hc X δ hX hlow hweight h23 Zfine I hI hIA
   obtain ⟨row, hrow, π, hπ⟩ := contentTransformSelectedFactor_signed_ambient_spectrum_at
     (n + 1) μ hμ (F) (hm) (ho) (hs) a ha X (I) h23 lam hZ S
       R.unitary R.conjugation_eq R.standard.2.2 R.datum R.valid R.iso
@@ -145,7 +147,7 @@ theorem contentChain_selected_factor_threshold
   exact contentChain_signed_row_threshold_on_fibre μ hμ a ha R.datum R.valid R.local_weight
     row hrow (π.trans order) param hparam (by linarith) hsep i hi
 
-include n μ hμ hc X δ hX hlow hweight h23 hpacket Zfine I hI hIA Iraw hIraw H hH hpos Λ hχ hΛ hrealRaw in
+include n μ hμ hc X δ hX hlow hweight h23 Zfine I hI hIA Iraw hIraw H hH hpos Λ hχ hΛ hrealRaw in
 /-- All nonzero fine-content axes satisfy the threshold inequalities
 for one common fine-Levi parameter. Only genuine unitary realizations
 of the actual raw and chain factors are supplied. -/
@@ -165,10 +167,10 @@ theorem contentChain_nonzero_threshold_bounds
   obtain ⟨S⟩ := contentTransformSelectedLevi_factors_exist (n + 1) μ hμ (F) (hm) (ho) (hs)
     (C) X (I) h23 a ha H hH
   obtain ⟨R⟩ := hrealChain a ha ⟨i, rfl⟩ S
-  exact contentChain_selected_factor_threshold μ hμ hc X δ hX hlow hweight h23 hpacket Zfine I hI hIA Iraw hIraw
+  exact contentChain_selected_factor_threshold μ hμ hc X δ hX hlow hweight h23 Zfine I hI hIA Iraw hIraw
     H hH hpos Λ hχ hΛ hrealRaw a ha S R hℓ hwidth hgap i rfl
 
-include n μ hμ hc X δ hX hlow hweight h23 hpacket Zfine I hI hIA Iraw hIraw H hH hpos Λ hχ hΛ hrealRaw in
+include n μ hμ hc X δ hX hlow hweight h23 Zfine I hI hIA Iraw hIraw H hH hpos Λ hχ hΛ hrealRaw in
 /-- The half-content portion of the ambient fine character satisfies the
 low bound, with the same normalized parameter as in induction in stages. -/
 theorem contentChain_half_content_bound
@@ -178,7 +180,7 @@ theorem contentChain_half_content_bound
     {ℓ h : ℝ} (hℓ : 0 ≤ ℓ) (hwidth : 1 < h - ℓ)
     (hgap : ∀ i, |((b).repr Λ i).re| ≤ ℓ ∨ h ≤ |((b).repr Λ i).re|) :
     ∀ i, |signedContent μ i| = 1 / 2 → |((b).repr (Ψ) i).re| ≤ ℓ := by
-  have hbounds := contentChain_nonzero_threshold_bounds μ hμ hc X δ hX hlow hweight h23 hpacket
+  have hbounds := contentChain_nonzero_threshold_bounds μ hμ hc X δ hX hlow hweight h23
     Zfine I hI hIA Iraw hIraw H hH hpos Λ hχ hΛ hrealRaw hrealChain hℓ hwidth hgap
   intro i hi
   have hne : signedContent μ i ≠ 0 := by

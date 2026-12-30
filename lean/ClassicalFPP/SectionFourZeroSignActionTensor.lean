@@ -1,3 +1,9 @@
+import ClassicalFPP.SectionFourZeroMovingAction
+import AlgebraicFPP.Symplectic.MovingLineTensor
+import AlgebraicFPP.Symplectic.PrincipalTensorAction
+import AlgebraicFPP.Symplectic.EvaluationOnCopy
+import SharedGK.Modules.Basic
+import AlgebraicFPP.Symplectic.TensorEvaluation
 import ClassicalFPP.SectionFourZeroSignMovingAction
 import ClassicalFPP.SectionFourZeroSignDetectionTensor
 
@@ -10,11 +16,14 @@ open scoped TensorProduct
 
 set_option autoImplicit false
 set_option quotPrecheck false
-set_option maxHeartbeats 1000000
-set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 120000
+set_option Elab.async false
+set_option backward.isDefEq.respectTransparency true
 set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
+
+open private zeroMovingLine_on_parabolic from ClassicalFPP.SectionFourZeroMovingAction
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -31,71 +40,36 @@ local notation "V₀" => Fin n → ℂ
 local notation "E[" i "]" => (⋀[ℂ]^i V₀)
 local notation "B₀" => Pi.basisFun ℂ (Fin n)
 
-/-- Evaluation at the identity after the Lie algebra action on the
-specified compact copy in normalized induction. -/
-def zeroSignEvaluatedLowerAction {U : Type} [AddCommGroup U] [Module ℂ U]
+
+abbrev zeroSignEvaluatedLowerAction {U : Type} [AddCommGroup U] [Module ℂ U]
     (c : TauCeti.Comodule ℂ A U) (S : Set.powersetCard (Fin n) k)
-    (ν : Module.Dual ℂ V₀)
-    (f : letI := c; letI := ((N).principal (centralSubsetSignModule S.val) ν).coaction
-      Hom ℂ A U ((N).principal (centralSubsetSignModule S.val) ν).V) :
-    Module.Dual ℂ (M₀ ⊗[ℂ] U) :=
-  let Z := centralSubsetSignModule S.val
-  let X := (N).principal Z ν
-  let _ := c
-  let _ := X.coaction
-  let e := (N).induction.parameterEvaluation (P).preservesBracket ((N).split.character ν) Z
-  let j := ((originalNativeSymplecticMatrixCoordinates n).lie.symm.toLinearMap).comp symplecticLower
-  e.comp ((TensorProduct.lift X.action.toLinearMap).comp (TensorProduct.map j f.toLinearMap))
+    (ν : Module.Dual ℂ V₀) :=
+  (P).principalTensorAction (M := zeroSignCartanPair n) (N).induction (N).split
+    (centralSubsetSignModule S.val) c
+    (((originalNativeSymplecticMatrixCoordinates n).lie.symm.toLinearMap).comp symplecticLower)
+    (LinearMap.id : ℂ →ₗ[ℂ] ℂ) ν
 
-theorem zeroSignEvaluatedLowerAction_tmul
+abbrev zeroSignEvaluatedLowerAction_tmul
     {U : Type} [AddCommGroup U] [Module ℂ U]
-    (c : TauCeti.Comodule ℂ A U) (S : Set.powersetCard (Fin n) k) (ν : Module.Dual ℂ V₀)
-    (f : letI := c; letI := ((N).principal (centralSubsetSignModule S.val) ν).coaction
-      Hom ℂ A U ((N).principal (centralSubsetSignModule S.val) ν).V)
-    (B : M₀) (u : U) :
-    let Z := centralSubsetSignModule S.val
-    let X := (N).principal Z ν
-    let e := (N).induction.parameterEvaluation (P).preservesBracket ((N).split.character ν) Z
-    zeroSignEvaluatedLowerAction c S ν f (B ⊗ₜ[ℂ] u) =
-      e (X.action ((originalNativeSymplecticMatrixCoordinates n).lie.symm (symplecticLower B)) (f u)) := by
-  rfl
+    (c : TauCeti.Comodule ℂ A U) (S : Set.powersetCard (Fin n) k) (ν : Module.Dual ℂ V₀) :=
+  (P).principalTensorAction_pure (M := zeroSignCartanPair n) (N).induction (N).split
+    (centralSubsetSignModule S.val) c
+    (((originalNativeSymplecticMatrixCoordinates n).lie.symm.toLinearMap).comp symplecticLower)
+    (LinearMap.id : ℂ →ₗ[ℂ] ℂ) ν
 
-/-- The difference of the two evaluated actions factors through the
-trace functional and the one inducing coordinate of the lowest type. -/
-theorem zeroSignEvaluatedLowerAction_sub
+/-- The evaluated difference factors through the trace and the coordinate
+of the inducing sign line. -/
+abbrev zeroSignEvaluatedLowerAction_sub
     {U : Type} [AddCommGroup U] [Module ℂ U]
     (c : TauCeti.Comodule ℂ A U) (S : Set.powersetCard (Fin n) k) (J : Finset (Fin n))
-    (ν : Module.Dual ℂ V₀) (v : ℂ)
-    (f : ∀ w : Module.Dual ℂ V₀, letI := c
-      letI := ((N).principal (centralSubsetSignModule S.val) w).coaction
-      Hom ℂ A U ((N).principal (centralSubsetSignModule S.val) w).V)
-    (I : U →ₗ[ℂ] E[k])
-    (he : ∀ w (u : U),
-      (N).induction.parameterEvaluation (P).preservesBracket ((N).split.character w)
-        (centralSubsetSignModule S.val) (f w u) = ((B₀).exteriorPower k).coord S (I u)) :
-    let ν' := ν + v • zeroMovingLineDirection J
-    let φ := TensorProduct.dualDistrib ℂ M₀ E[k]
-      (symmetricTraceDualEquiv (signMovingDiagonal id J) ⊗ₜ[ℂ] ((B₀).exteriorPower k).coord S)
-    zeroSignEvaluatedLowerAction c S ν' (f ν') - zeroSignEvaluatedLowerAction c S ν (f ν) =
-      (v * -Complex.I) • φ.comp (TensorProduct.map LinearMap.id I) := by
-  intro ν' φ
-  apply TensorProduct.ext'
-  intro B u
-  rw [LinearMap.sub_apply, zeroSignEvaluatedLowerAction_tmul, zeroSignEvaluatedLowerAction_tmul]
-  let X := (originalNativeSymplecticMatrixCoordinates n).lie.symm (symplecticLower B)
-  have ha := zeroPrincipal_moving_evaluated_action_sub (centralSubsetSignModule S.val)
-    c ν J v (f ν) (f ν') (fun u ↦ (he ν u).trans (he ν' u).symm) X u
-  change _ =
-    (v * zeroMovingLineEvaluation J X) • ((N).induction.parameterEvaluation (P).preservesBracket
-      ((N).split.character ν) (centralSubsetSignModule S.val) (f ν u)) at ha
-  rw [he ν u, zeroMovingLineEvaluation_traceDual] at ha
-  change _ = (v * -Complex.I) • φ ((TensorProduct.map LinearMap.id I) (B ⊗ₜ[ℂ] u))
-  rw [ha]
-  simp only [φ, TensorProduct.map_tmul, LinearMap.id_apply, TensorProduct.dualDistrib_apply,
-    smul_eq_mul]
-  let z := symmetricTraceDualEquiv (signMovingDiagonal id J) B
-  let w := ((B₀).exteriorPower k).coord S (I u)
-  change (v * (-Complex.I * z)) * w = (v * -Complex.I) * (z * w)
-  ring
+    (ν : Module.Dual ℂ V₀) (v : ℂ) :=
+  (P).principalTensorAction_on_line (M := zeroSignCartanPair n) (N).induction (N).split
+    (centralSubsetSignModule S.val) c
+    (((originalNativeSymplecticMatrixCoordinates n).lie.symm.toLinearMap).comp symplecticLower)
+    (LinearMap.id : ℂ →ₗ[ℂ] ℂ) ν (zeroMovingLineDirection J) v (-Complex.I)
+    (zeroMovingLineEvaluation J) (symmetricTraceDualEquiv (signMovingDiagonal id J))
+    (((B₀).exteriorPower k).coord S) (fun _ _ h ↦ h) zeroSplitParabolic_tangent_sum
+    (zeroMovingLine_on_parabolic J) (zeroMovingLineEvaluation_compact_zero J)
+    (fun B ↦ zeroMovingLineEvaluation_traceDual J B)
 
 end ClassicalFPP.SectionFour

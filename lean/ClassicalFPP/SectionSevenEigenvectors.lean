@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Tactic.Module

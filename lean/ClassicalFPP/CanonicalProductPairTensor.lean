@@ -1,3 +1,4 @@
+import AlgebraicFPP.ProductPresentation
 import ClassicalFPP.CanonicalProductPair
 import ClassicalFPP.PairRationalTensor
 import ClassicalFPP.PairTensor
@@ -27,47 +28,15 @@ universe u
 
 variable {A B g h : Type u} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℝ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  (P : PairCoordinates (ℂ ⊗[ℝ] A) g) (Q : PairCoordinates (ℂ ⊗[ℝ] B) h)
+  (P : GKCoordinates (ℂ ⊗[ℝ] A) g) [P.Presentation] (Q : GKCoordinates (ℂ ⊗[ℝ] B) h) [Q.Presentation]
 
 local notation "Cprod" => ℂ ⊗[ℝ] (A ⊗[ℝ] B)
 local notation "R" => productPairCoordinates P Q
 local notation "i" => productCoordinateInl A B
 local notation "j" => productCoordinateInr A B
 
-private theorem evaluated_product
-    {D V W : Type*} [CommRing D] [Bialgebra ℂ D]
-    [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
-    (c : TauCeti.Comodule ℂ D V) (d : TauCeti.Comodule ℂ D W)
-    (k : D →ₐ[ℂ] ℂ) (z : V × W) :
-    atPoint k (product c d) z = (atPoint k c z.1, atPoint k d z.2) := by
-  let _ := c
-  let _ := d
-  let _ := product c d
-  apply Prod.ext
-  · exact (atPoint_natural k (productFst c d).toLinearMap (productFst c d).map_coact z).symm
-  · exact (atPoint_natural k (productSnd c d).toLinearMap (productSnd c d).map_coact z).symm
-
-/-- The adjoint action of a product point acts componentwise. -/
-theorem product_adjoint_atPoint (k : Cprod →ₐ[ℂ] ℂ) (z : g × h) :
-    atPoint (B := Cprod) k (R).adjoint z =
-      (atPoint (B := ℂ ⊗[ℝ] A) (k.comp (i).toAlgHom) P.adjoint z.1,
-        atPoint (B := ℂ ⊗[ℝ] B) (k.comp (j).toAlgHom) Q.adjoint z.2) := by
-  let c : TauCeti.Comodule ℂ Cprod g :=
-    corestrictRationalComodule (C := ℂ ⊗[ℝ] A) (D := Cprod) (i).toCoalgHom P.adjoint
-  let d : TauCeti.Comodule ℂ Cprod h :=
-    corestrictRationalComodule (C := ℂ ⊗[ℝ] B) (D := Cprod) (j).toCoalgHom Q.adjoint
-  have hl := SectionFour.pairCoordinate_corestrict_atPoint
-    (B := ℂ ⊗[ℝ] A) (C := Cprod) (i) P.adjoint k z.1
-  have hr := SectionFour.pairCoordinate_corestrict_atPoint
-    (B := ℂ ⊗[ℝ] B) (C := Cprod) (j) Q.adjoint k z.2
-  change atPoint (B := Cprod) k (product (A := Cprod) c d) z = _
-  rw [evaluated_product (D := Cprod) c d k z]
-  exact Prod.ext hl hr
-
-
-
-@[instance_reducible] private def firstProductModule (hSep : AlgebraicPointsSeparate Cprod) (M : GKModule.{u} P) :
-    GKModule.{u} (R) := by
+@[instance_reducible] private def firstProductModule (hSep : AlgebraicPointsSeparate Cprod) (M : Representations.{u} P) :
+    Representations.{u} (R) := by
   let f : g × h →ₗ⁅ℂ⁆ g := LieHom.fst ℂ g h
   have hi (D : AlgebraicGroupLieAlgebra ℂ Cprod) :
       f ((R).inclusion D) =
@@ -78,10 +47,10 @@ theorem product_adjoint_atPoint (k : Cprod →ₐ[ℂ] ℂ) (z : g × h) :
     congrArg Prod.fst (product_adjoint_atPoint P Q k z)
   exact @SectionFour.pairCoordinateTransport (ℂ ⊗[ℝ] A) Cprod g (g × h)
     inferInstance inferInstance inferInstance inferInstance
-    inferInstance inferInstance inferInstance inferInstance P (R) (i) f hi ha hSep M
+    inferInstance inferInstance inferInstance inferInstance P (R) (i) f hi ha hSep inferInstance inferInstance M
 
-@[instance_reducible] private def secondProductModule (hSep : AlgebraicPointsSeparate Cprod) (M : GKModule.{u} Q) :
-    GKModule.{u} (R) := by
+@[instance_reducible] private def secondProductModule (hSep : AlgebraicPointsSeparate Cprod) (M : Representations.{u} Q) :
+    Representations.{u} (R) := by
   let f : g × h →ₗ⁅ℂ⁆ h := LieHom.snd ℂ g h
   have hi (D : AlgebraicGroupLieAlgebra ℂ Cprod) :
       f ((R).inclusion D) =
@@ -92,30 +61,51 @@ theorem product_adjoint_atPoint (k : Cprod →ₐ[ℂ] ℂ) (z : g × h) :
     congrArg Prod.snd (product_adjoint_atPoint P Q k z)
   exact @SectionFour.pairCoordinateTransport (ℂ ⊗[ℝ] B) Cprod h (g × h)
     inferInstance inferInstance inferInstance inferInstance
-    inferInstance inferInstance inferInstance inferInstance Q (R) (j) f hi ha hSep M
+    inferInstance inferInstance inferInstance inferInstance Q (R) (j) f hi ha hSep inferInstance inferInstance M
 
 /-- The external tensor product with the actual product compact
 coaction and the action by the two Lie algebra factors. -/
 @[instance_reducible] def productPairTensor (hSep : AlgebraicPointsSeparate Cprod)
-    (M : GKModule.{u} P) (N : GKModule.{u} Q) : GKModule.{u} (R) :=
-  GKModule.rationalTensorProduct (A := Cprod) (g := g × h) (P := R)
+    (M : Representations.{u} P) (N : Representations.{u} Q) : Representations.{u} (R) :=
+  Representations.rationalTensorProduct (A := Cprod) (g := g × h) (P := R)
     (firstProductModule P Q hSep M) (secondProductModule P Q hSep N)
 
 theorem productPairTensor_action_tmul (hC : AlgebraicPointsSeparate Cprod)
-    (X : GKModule.{u} P) (Y : GKModule.{u} Q) (x : g × h) (v : X.V) (w : Y.V) :
+    (X : Representations.{u} P) (Y : Representations.{u} Q) (x : g × h) (v : X.V) (w : Y.V) :
     (productPairTensor P Q hC X Y).action x (v ⊗ₜ[ℂ] w) =
       X.action x.1 v ⊗ₜ[ℂ] w + v ⊗ₜ[ℂ] Y.action x.2 w := rfl
 
+/-- The algebraic compact action of the product is the external tensor action. -/
+theorem productPairTensor_coaction (hC : AlgebraicPointsSeparate Cprod)
+    (X : Representations.{u} P) (Y : Representations.{u} Q) :
+    (productPairTensor P Q hC X Y).coaction =
+      productRationalTensor (A₁ := A) (A₂ := B) X.coaction Y.coaction := by
+  let T : (productPairCoordinates P Q).Presentation := inferInstance
+  have hi : (firstProductModule P Q hC X).coaction =
+      pushCoaction (C := Cprod) X.coaction (i) :=
+    T.action_injective (Representations.action_coaction (firstProductModule P Q hC X))
+  have hj : (secondProductModule P Q hC Y).coaction =
+      pushCoaction (C := Cprod) Y.coaction (j) :=
+    T.action_injective (Representations.action_coaction (secondProductModule P Q hC Y))
+  have e := Representations.rationalTensorProduct_coaction (A := Cprod) (g := g × h) (P := R)
+    (firstProductModule P Q hC X) (secondProductModule P Q hC Y)
+  let F (u : TauCeti.Comodule ℂ Cprod X.V) (v : TauCeti.Comodule ℂ Cprod Y.V) :=
+    letI := u
+    letI := v
+    tensor ℂ Cprod X.V Y.V
+  exact e.trans (congrArg₂ F hi hj)
+
 theorem productPairTensor_atPoint (hC : AlgebraicPointsSeparate Cprod)
-    (X : GKModule.{u} P) (Y : GKModule.{u} Q) (k : Cprod →ₐ[ℂ] ℂ) (v : X.V) (w : Y.V) :
+    (X : Representations.{u} P) (Y : Representations.{u} Q) (k : Cprod →ₐ[ℂ] ℂ) (v : X.V) (w : Y.V) :
     atPoint (B := Cprod) k (productPairTensor P Q hC X Y).coaction (v ⊗ₜ[ℂ] w) =
       atPoint (B := ℂ ⊗[ℝ] A) (k.comp (i).toAlgHom) X.coaction v ⊗ₜ[ℂ]
         atPoint (B := ℂ ⊗[ℝ] B) (k.comp (j).toAlgHom) Y.coaction w := by
+  rw [productPairTensor_coaction]
   exact productRationalTensor_atPoint (A₁ := A) (A₂ := B) X.coaction Y.coaction k v w
 
 /-- The underlying vector space of the product pair tensor is the ordinary tensor product. -/
 def productPairTensorLinearEquiv (hC : AlgebraicPointsSeparate Cprod)
-    (X : GKModule.{u} P) (Y : GKModule.{u} Q) :
+    (X : Representations.{u} P) (Y : Representations.{u} Q) :
     X.V ⊗[ℂ] Y.V ≃ₗ[ℂ] (productPairTensor P Q hC X Y).V := by
   change X.V ⊗[ℂ] Y.V ≃ₗ[ℂ] X.V ⊗[ℂ] Y.V
   exact LinearEquiv.refl ℂ _
@@ -123,15 +113,15 @@ def productPairTensorLinearEquiv (hC : AlgebraicPointsSeparate Cprod)
 /-- The tensor product of two morphisms of algebraic joint modules,
 with the canonical product compact coaction. -/
 def productPairTensorMap (hC : AlgebraicPointsSeparate Cprod)
-    {X X' : GKModule.{u} P} {Y Y' : GKModule.{u} Q}
+    {X X' : Representations.{u} P} {Y Y' : Representations.{u} Q}
     (f : X ⟶ X') (g : Y ⟶ Y') :
     productPairTensor P Q hC X Y ⟶ productPairTensor P Q hC X' Y' := by
-  let F := GKModule.linearMap f
-  let G := GKModule.linearMap g
+  let F := Representations.linearMap f
+  let G := Representations.linearMap g
   let T := TensorProduct.map F G
-  have hf := GKModule.morphism_intertwines f
-  have hg := GKModule.morphism_intertwines g
-  refine GKModule.ofMap T ⟨?_, ?_⟩
+  have hf := Representations.morphism_intertwines f
+  have hg := Representations.morphism_intertwines g
+  refine Representations.ofMap T ⟨?_, ?_⟩
   · intro x
     have he : T.comp ((productPairTensor P Q hC X Y).action x) =
         ((productPairTensor P Q hC X' Y').action x).comp T := by
@@ -170,87 +160,87 @@ def productPairTensorMap (hC : AlgebraicPointsSeparate Cprod)
 
 /-- External tensor product of two equivariant isomorphisms. -/
 def productPairTensorIso (hC : AlgebraicPointsSeparate Cprod)
-    {X X' : GKModule.{u} P} {Y Y' : GKModule.{u} Q} (a : X ≅ X') (b : Y ≅ Y') :
+    {X X' : Representations.{u} P} {Y Y' : Representations.{u} Q} (a : X ≅ X') (b : Y ≅ Y') :
     productPairTensor P Q hC X Y ≅ productPairTensor P Q hC X' Y' where
   hom := productPairTensorMap P Q hC a.hom b.hom
   inv := productPairTensorMap P Q hC a.inv b.inv
-  hom_inv_id := GKModule.hom_ext (TensorProduct.ext' fun v w ↦ by
-    have ha := LinearMap.congr_fun (congrArg GKModule.linearMap a.hom_inv_id) v
-    have hb := LinearMap.congr_fun (congrArg GKModule.linearMap b.hom_inv_id) w
-    simp only [GKModule.linearMap_comp, LinearMap.comp_apply, GKModule.linearMap_id,
+  hom_inv_id := Representations.hom_ext (TensorProduct.ext' fun v w ↦ by
+    have ha := LinearMap.congr_fun (congrArg (Representations.linearMap (P := P)) a.hom_inv_id) v
+    have hb := LinearMap.congr_fun (congrArg (Representations.linearMap (P := Q)) b.hom_inv_id) w
+    simp only [Representations.linearMap_comp, LinearMap.comp_apply, Representations.linearMap_id,
       LinearMap.id_apply] at ha hb
-    change GKModule.linearMap a.inv (GKModule.linearMap a.hom v) ⊗ₜ[ℂ]
-      GKModule.linearMap b.inv (GKModule.linearMap b.hom w) = v ⊗ₜ[ℂ] w
+    change Representations.linearMap a.inv (Representations.linearMap a.hom v) ⊗ₜ[ℂ]
+      Representations.linearMap b.inv (Representations.linearMap b.hom w) = v ⊗ₜ[ℂ] w
     rw [ha, hb])
-  inv_hom_id := GKModule.hom_ext (TensorProduct.ext' fun v w ↦ by
-    have ha := LinearMap.congr_fun (congrArg GKModule.linearMap a.inv_hom_id) v
-    have hb := LinearMap.congr_fun (congrArg GKModule.linearMap b.inv_hom_id) w
-    simp only [GKModule.linearMap_comp, LinearMap.comp_apply, GKModule.linearMap_id,
+  inv_hom_id := Representations.hom_ext (TensorProduct.ext' fun v w ↦ by
+    have ha := LinearMap.congr_fun (congrArg (Representations.linearMap (P := P)) a.inv_hom_id) v
+    have hb := LinearMap.congr_fun (congrArg (Representations.linearMap (P := Q)) b.inv_hom_id) w
+    simp only [Representations.linearMap_comp, LinearMap.comp_apply, Representations.linearMap_id,
       LinearMap.id_apply] at ha hb
-    change GKModule.linearMap a.hom (GKModule.linearMap a.inv v) ⊗ₜ[ℂ]
-      GKModule.linearMap b.hom (GKModule.linearMap b.inv w) = v ⊗ₜ[ℂ] w
+    change Representations.linearMap a.hom (Representations.linearMap a.inv v) ⊗ₜ[ℂ]
+      Representations.linearMap b.hom (Representations.linearMap b.inv w) = v ⊗ₜ[ℂ] w
     rw [ha, hb])
 
 /-- Tensoring the two specified subquotients gives a subquotient for
 the canonical product pair. The inclusion and quotient are the
 external products of the original maps. -/
 theorem productPairTensor_isPairSubquotient (hC : AlgebraicPointsSeparate Cprod)
-    {X X' : GKModule.{u} P} {Y Y' : GKModule.{u} Q}
-    (hX : GKModule.IsSubquotient X X') (hY : GKModule.IsSubquotient Y Y') :
-    GKModule.IsSubquotient (productPairTensor P Q hC X Y)
+    {X X' : Representations.{u} P} {Y Y' : Representations.{u} Q}
+    (hX : Representations.IsSubquotient X X') (hY : Representations.IsSubquotient Y Y') :
+    Representations.IsSubquotient (productPairTensor P Q hC X Y)
       (productPairTensor P Q hC X' Y') := by
   obtain ⟨M, iM, qM, hiM, hqM⟩ := hX
   obtain ⟨N, iN, qN, hiN, hqN⟩ := hY
   refine ⟨productPairTensor P Q hC M N, productPairTensorMap P Q hC iM iN,
     productPairTensorMap P Q hC qM qN, ?_, ?_⟩
-  · change Function.Injective (TensorProduct.map (GKModule.linearMap iM) (GKModule.linearMap iN))
+  · change Function.Injective (TensorProduct.map (Representations.linearMap iM) (Representations.linearMap iN))
     exact TensorProduct.map_injective_of_flat_flat _ _ hiM hiN
-  · change Function.Surjective (TensorProduct.map (GKModule.linearMap qM) (GKModule.linearMap qN))
+  · change Function.Surjective (TensorProduct.map (Representations.linearMap qM) (Representations.linearMap qN))
     exact TensorProduct.map_surjective hqM hqN
 
 /-- Adjoining a fixed second factor by external tensor product. -/
 def productPairTensorRight (hC : AlgebraicPointsSeparate Cprod)
-    (Y : GKModule.{u} Q) : GKModule.{u} P ⥤ GKModule.{u} (R) where
+    (Y : Representations.{u} Q) : Representations.{u} P ⥤ Representations.{u} (R) where
   obj X := productPairTensor P Q hC X Y
   map f := productPairTensorMap P Q hC f (𝟙 Y)
   map_id X := by
-    apply GKModule.hom_ext
-    change TensorProduct.map (GKModule.linearMap (𝟙 X)) (GKModule.linearMap (𝟙 Y)) =
-      GKModule.linearMap (𝟙 (productPairTensor P Q hC X Y))
-    simp only [GKModule.linearMap_id, TensorProduct.map_id]
+    apply Representations.hom_ext
+    change TensorProduct.map (Representations.linearMap (𝟙 X)) (Representations.linearMap (𝟙 Y)) =
+      Representations.linearMap (𝟙 (productPairTensor P Q hC X Y))
+    simp only [Representations.linearMap_id, TensorProduct.map_id]
   map_comp f g := by
-    apply GKModule.hom_ext
+    apply Representations.hom_ext
     apply TensorProduct.ext'
     intro v w
-    change TensorProduct.map (GKModule.linearMap (f ≫ g)) (GKModule.linearMap (𝟙 Y))
+    change TensorProduct.map (Representations.linearMap (f ≫ g)) (Representations.linearMap (𝟙 Y))
         (v ⊗ₜ[ℂ] w) =
-      TensorProduct.map (GKModule.linearMap g) (GKModule.linearMap (𝟙 Y))
-        (TensorProduct.map (GKModule.linearMap f) (GKModule.linearMap (𝟙 Y)) (v ⊗ₜ[ℂ] w))
-    simp only [TensorProduct.map_tmul, GKModule.linearMap_comp, GKModule.linearMap_id,
+      TensorProduct.map (Representations.linearMap g) (Representations.linearMap (𝟙 Y))
+        (TensorProduct.map (Representations.linearMap f) (Representations.linearMap (𝟙 Y)) (v ⊗ₜ[ℂ] w))
+    simp only [TensorProduct.map_tmul, Representations.linearMap_comp, Representations.linearMap_id,
       LinearMap.comp_apply, LinearMap.id_apply]
 
 instance productPairTensorRight_preservesMonomorphisms (hC : AlgebraicPointsSeparate Cprod)
-    (Y : GKModule.{u} Q) : (productPairTensorRight P Q hC Y).PreservesMonomorphisms where
+    (Y : Representations.{u} Q) : (productPairTensorRight P Q hC Y).PreservesMonomorphisms where
   preserves f _ := by
-    apply GKModule.mono_of_injective
+    apply Representations.mono_of_injective
     change Function.Injective
-      (TensorProduct.map (GKModule.linearMap f) (GKModule.linearMap (𝟙 Y)))
-    rw [GKModule.linearMap_id]
-    exact TensorProduct.map_injective_of_flat_flat _ _ (GKModule.injective_of_mono f)
+      (TensorProduct.map (Representations.linearMap f) (Representations.linearMap (𝟙 Y)))
+    rw [Representations.linearMap_id]
+    exact TensorProduct.map_injective_of_flat_flat _ _ (Representations.injective_of_mono f)
       Function.injective_id
 
 instance productPairTensorRight_additive (hC : AlgebraicPointsSeparate Cprod)
-    (Y : GKModule.{u} Q) : (productPairTensorRight P Q hC Y).Additive where
+    (Y : Representations.{u} Q) : (productPairTensorRight P Q hC Y).Additive where
   map_add := by
     intro X Z f g
-    apply GKModule.hom_ext
+    apply Representations.hom_ext
     apply TensorProduct.ext'
     intro v w
-    change TensorProduct.map (GKModule.linearMap (f + g)) (LinearMap.id : Y.V →ₗ[ℂ] Y.V)
+    change TensorProduct.map (Representations.linearMap (f + g)) (LinearMap.id : Y.V →ₗ[ℂ] Y.V)
         (v ⊗ₜ[ℂ] w) =
-      TensorProduct.map (GKModule.linearMap f) LinearMap.id (v ⊗ₜ[ℂ] w) +
-        TensorProduct.map (GKModule.linearMap g) LinearMap.id (v ⊗ₜ[ℂ] w)
-    simp only [TensorProduct.map_tmul, GKModule.linearMap_add, LinearMap.add_apply,
+      TensorProduct.map (Representations.linearMap f) LinearMap.id (v ⊗ₜ[ℂ] w) +
+        TensorProduct.map (Representations.linearMap g) LinearMap.id (v ⊗ₜ[ℂ] w)
+    simp only [TensorProduct.map_tmul, Representations.linearMap_add, LinearMap.add_apply,
       TensorProduct.add_tmul]
     rfl
 
@@ -258,13 +248,13 @@ instance productPairTensorRight_additive (hC : AlgebraicPointsSeparate Cprod)
 complex field, with the same underlying maps as the ordinary tensor
 product of vector spaces. -/
 instance productPairTensorRight_preservesHomology (hC : AlgebraicPointsSeparate Cprod)
-    (Y : GKModule.{u} Q) : (productPairTensorRight P Q hC Y).PreservesHomology :=
+    (Y : Representations.{u} Q) : (productPairTensorRight P Q hC Y).PreservesHomology :=
   Functor.preservesHomology_of_map_exact _ (by
     intro T h
-    apply GKModule.shortComplex_exact_of_range
-    have he := LinearMap.exact_iff.mpr ((GKModule.shortComplex_exact_iff_range T).mp h).symm
-    change LinearMap.range ((GKModule.linearMap T.f).rTensor Y.V) =
-      LinearMap.ker ((GKModule.linearMap T.g).rTensor Y.V)
+    apply Representations.shortComplex_exact_of_range
+    have he := LinearMap.exact_iff.mpr ((Representations.shortComplex_exact_iff_range T).mp h).symm
+    change LinearMap.range ((Representations.linearMap T.f).rTensor Y.V) =
+      LinearMap.ker ((Representations.linearMap T.g).rTensor Y.V)
     exact (Module.Flat.rTensor_exact (M := Y.V) he).linearMap_ker_eq.symm)
 
 /-- Transport the product of two specified subquotients to the pair of
@@ -272,18 +262,18 @@ the normalized induction in stages. The isomorphisms specify both the
 constituent and the entire induced representation. -/
 theorem productPairTensor_isPairSubquotient_of_equiv
     {D b : Type u} [CommRing D] [Bialgebra ℂ D] [LieRing b] [LieAlgebra ℂ b]
-    {P' : PairCoordinates D b} (hC : AlgebraicPointsSeparate Cprod)
-    (E : GKModule.{u} (R) ≌ GKModule.{u} P')
-    {X X' : GKModule.{u} P} {Y Y' : GKModule.{u} Q}
-    {V W : GKModule.{u} P'}
+    {P' : GKCoordinates D b} [P'.Presentation] (hC : AlgebraicPointsSeparate Cprod)
+    (E : Representations.{u} (R) ≌ Representations.{u} P')
+    {X X' : Representations.{u} P} {Y Y' : Representations.{u} Q}
+    {V W : Representations.{u} P'}
     (eV : E.functor.obj (productPairTensor P Q hC X Y) ≅ V)
     (eW : E.functor.obj (productPairTensor P Q hC X' Y') ≅ W)
-    (hX : GKModule.IsSubquotient X X') (hY : GKModule.IsSubquotient Y Y') :
-    GKModule.IsSubquotient V W := by
+    (hX : Representations.IsSubquotient X X') (hY : Representations.IsSubquotient Y Y') :
+    Representations.IsSubquotient V W := by
   obtain ⟨M, iM, qM, hiM, hqM⟩ := productPairTensor_isPairSubquotient P Q hC hX hY
-  letI : Mono iM := GKModule.mono_of_injective iM hiM
-  letI : Epi qM := GKModule.epi_of_surjective qM hqM
+  letI : Mono iM := Representations.mono_of_injective iM hiM
+  letI : Epi qM := Representations.epi_of_surjective qM hqM
   exact ⟨E.functor.obj M, E.functor.map iM ≫ eW.hom, E.functor.map qM ≫ eV.hom,
-    GKModule.injective_of_mono _, GKModule.surjective_of_epi _⟩
+    Representations.injective_of_mono _, Representations.surjective_of_epi _⟩
 
 end ClassicalFPP

@@ -26,7 +26,7 @@ original zero-highest-weight compact type with the trivial representation. -/
 theorem compactType_zero_highest_trivial
     {A₀ g₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
     [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
-    [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] (P : CartanPair A₀ g₀) [IsKilling ℂ P.k]
+    [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] (P : CartanPair A₀ g₀) [P.pairCoordinates.Presentation] [IsKilling ℂ P.k]
     (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
     (hconn : ∀ e : ℂ ⊗[ℝ] A₀, e * e = e → e = 0 ∨ e = 1)
     (D : CompactWeightData P) (δ : CompactType A₀) (hδ : D.IsHighestWeight δ 0) :

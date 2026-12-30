@@ -1,9 +1,11 @@
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionSixOriginalNilradicalTrace
 import ClassicalFPP.SectionSixPlaneShiftCounts
 
 /-! The prescribed original lowest weights on positive orthogonal grading levels. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Matrix LieAlgebra Langlands.RealCoveringGroups
 open scoped Classical TensorProduct BigOperators
 set_option maxRecDepth 2048
@@ -21,7 +23,7 @@ variable (E I F K : Type u) [Fintype E] [DecidableEq E] [Fintype I] [DecidableEq
   {A₀ B : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀] [CommRing B] [HopfAlgebra ℂ B]
   [IsSemisimple ℝ (SignatureRealLieAlgebra E I F K)]
   [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra E I F K)]
-  {P : CartanPair A₀ (SignatureRealLieAlgebra E I F K)} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ (SignatureRealLieAlgebra E I F K)} [ρP : P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
 
 /-- The original noncompact determinant weight on a positive first-row plane. -/
@@ -58,8 +60,7 @@ theorem signature_bottomLayer_shift_positive_second_plane
   simpa only [Complex.ofReal_one, mul_one] using
     (rectangle_real_positive_second_plane (E := E) (F := F) a ha b k hk 1)
 
-variable {V : Type u} [AddCommGroup V] [Module ℂ V]
-  {X : HarishChandraAction P V} {μ lambdaA : C.Weight} (Z : CorrespondingLeviDatum C X μ lambdaA)
+variable {X : HC.{u} ρP.pair} {μ lambdaA : C.Weight} (Z : ABPTV.CorrespondingLeviDatum C X μ lambdaA)
 
 /-- The prescribed Levi lowest weight, rather than an independently chosen row weight. -/
 theorem signature_prescribed_lowest_positive_first_plane

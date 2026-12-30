@@ -36,8 +36,8 @@ to the two-string discrete-series plane and a real line.  The open set is a
 set of parameters at which the operator is regular and its scalar on the
 source type is nonzero.  The theorem does not prescribe its scalar on any
 other compact type. -/
-axiom exists_planeKnappStein_normalized_on_lowest
-    (m k : ℕ) (hk : 2 ≤ k) :
+def NormalizedPlaneIntertwinerStatement : Prop :=
+  ∀ (m k : ℕ) (hk : 2 ≤ k),
     letI : LieRingModule planeLie planeDiscreteCarrier :=
       LieRingModule.compLieHom planeDiscreteCarrier (planeDiscreteLieAction k)
     letI : LieModule ℂ planeLie planeDiscreteCarrier :=
@@ -84,7 +84,9 @@ axiom exists_planeKnappStein_normalized_on_lowest
 Knapp--Stein theorem, the normalized operator has the plane-and-line
 transition scalar `(x-t-(k+1)/2)/(x-t+(k+1)/2)`.  The target type and its
 nonzero inclusion are constructed, rather than assumed. -/
-theorem planeKnappStein_Vk_transition (m k : ℕ) (hk : 2 ≤ k) :
+theorem planeKnappStein_Vk_transition
+    (hPlaneIntegral : NormalizedPlaneIntertwinerStatement)
+    (m k : ℕ) (hk : 2 ≤ k) :
     letI : LieRingModule planeLie planeDiscreteCarrier :=
       LieRingModule.compLieHom planeDiscreteCarrier (planeDiscreteLieAction k)
     letI : LieModule ℂ planeLie planeDiscreteCarrier :=
@@ -141,7 +143,7 @@ theorem planeKnappStein_Vk_transition (m k : ℕ) (hk : 2 ≤ k) :
   obtain ⟨T, j, _, _, hT, hεT, hj, _, htrans⟩ :=
     planeDiscrete_fixedVk_transition m k hk
   obtain ⟨U, _a, hU, hUzero, _hUden, _hmero, hKS⟩ :=
-    exists_planeKnappStein_normalized_on_lowest m k hk
+    hPlaneIntegral m k hk
   refine ⟨U, T, j, hU, ⟨0, hUzero⟩, hT, hj, hεT, ?_⟩
   intro x t hu hden
   obtain ⟨A, hA, hAT, _hAj⟩ := hKS x t hu T hT j hj
@@ -151,7 +153,9 @@ theorem planeKnappStein_Vk_transition (m k : ℕ) (hk : 2 ≤ k) :
 constructed $V_{k+1}$ is the meromorphic continuation of
 `(u-(k+1)/2)/(u+(k+1)/2)`, with `u=x-t`.  Equality is stated at the level of
 meromorphic germs, so that it does not assign arbitrary values at poles. -/
-theorem planeKnappStein_Vk_meromorphic_scalar (m k : ℕ) (hk : 2 ≤ k) :
+theorem planeKnappStein_Vk_meromorphic_scalar
+    (hPlaneIntegral : NormalizedPlaneIntertwinerStatement)
+    (m k : ℕ) (hk : 2 ≤ k) :
     ∃ a : ℂ → ℂ, MeromorphicOn a Set.univ ∧
       ∀ z : ℂ,
         (fun w : ℂ ↦ (w + ((k : ℂ) + 1) / 2) * a w) =ᶠ[𝓝[≠] z]
@@ -178,7 +182,7 @@ theorem planeKnappStein_Vk_meromorphic_scalar (m k : ℕ) (hk : 2 ≤ k) :
   obtain ⟨T, j, _, _, hT, _, hj, _, htrans⟩ :=
     planeDiscrete_fixedVk_transition m k hk
   obtain ⟨U, a, hU, hUzero, hUden, hmero, hKS⟩ :=
-    exists_planeKnappStein_normalized_on_lowest m k hk
+    hPlaneIntegral m k hk
   refine ⟨a, hmero, ?_⟩
   have hj' : j.toLinearMap ≠ 0 := by
     intro hz

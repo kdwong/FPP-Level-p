@@ -29,10 +29,10 @@ set_option backward.isDefEq.respectTransparency.types false
 
 private theorem coefficientShift_coaction {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
+    [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : OrdinaryInduction.NormalizedData P L)
     (χ ψ : PairCharacter N.parabolicData.parabolicPair)
-    (ξ : PairCharacter L) (Z : GKModule.{0} L)
+    (ξ : PairCharacter L) (Z : Representations.{0} L)
     (hχ : (χ.value : B) = 1) (hψ : (ψ.value : B) = 1) (hξ : (ξ.value : B) = 1) :
     let W := pairCharacterTwist χ (N.inflationFunctor.obj Z)
     let W' := pairCharacterTwist ψ (N.inflationFunctor.obj (pairCharacterTwist ξ Z))
@@ -45,10 +45,10 @@ private theorem coefficientShift_coaction {A B g l : Type} [CommRing A] [HopfAlg
 
 private theorem coefficientShift_action {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
+    [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : OrdinaryInduction.NormalizedData P L)
     (χ ψ : PairCharacter N.parabolicData.parabolicPair)
-    (ξ : PairCharacter L) (Z : GKModule.{0} L)
+    (ξ : PairCharacter L) (Z : Representations.{0} L)
     (hd : ∀ v, χ.differential v =
       ξ.differential (N.parabolicData.projection v) + ψ.differential v) :
     let W := pairCharacterTwist χ (N.inflationFunctor.obj Z)
@@ -73,41 +73,41 @@ theorem identity_colinear_of_coaction_eq {B V : Type} [CommRing B] [HopfAlgebra 
 
 private theorem coefficientShift_fibre {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
+    [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : OrdinaryInduction.NormalizedData P L)
     (χ ψ : PairCharacter N.parabolicData.parabolicPair)
-    (ξ : PairCharacter L) (Z : GKModule.{0} L)
+    (ξ : PairCharacter L) (Z : Representations.{0} L)
     (hχ : (χ.value : B) = 1) (hψ : (ψ.value : B) = 1) (hξ : (ξ.value : B) = 1)
     (hd : ∀ v, χ.differential v =
       ξ.differential (N.parabolicData.projection v) + ψ.differential v) :
     let W := pairCharacterTwist χ (N.inflationFunctor.obj Z)
     let W' := pairCharacterTwist ψ (N.inflationFunctor.obj (pairCharacterTwist ξ Z))
-    ∃ a : W ≅ W', ∀ z : Z.V, GKModule.linearMap a.hom z = z := by
+    ∃ a : W ≅ W', ∀ z : Z.V, Representations.linearMap a.hom z = z := by
   intro W W'
   let Z' := pairCharacterTwist ξ Z
   have hc := coefficientShift_coaction N χ ψ ξ Z hχ hψ hξ
   have ha := coefficientShift_action N χ ψ ξ Z hd
-  let a : W ≅ W' := GKModule.isoOfLinearEquiv (LinearEquiv.refl ℂ Z.V)
+  let a : W ≅ W' := Representations.isoOfLinearEquiv (LinearEquiv.refl ℂ Z.V)
     ⟨ha, identity_colinear_of_coaction_eq hc⟩
   exact ⟨a, fun _ ↦ rfl⟩
 
 
 private theorem induced_counit_natural {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
+    [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    {W W' : GKModule.{0} N.parabolicData.parabolicPair}
+    {W W' : Representations.{0} N.parabolicData.parabolicPair}
     (a : W ≅ W') :
     let C := RationalCoinduction.lieCoinductionFunctor N.parabolicData.parabolic
       N.parabolicData.ambientPair N.parabolicData.parabolicPair N.parabolicData.ambient_bracket
       N.parabolicData.parabolic_adjoint N.parabolicData.parabolic_inclusion
     let r := N.parabolicData.compact.coordinate.toLinearMap
-    let F := C ⋙ GKModule.zuckermanFunctor hP r
+    let F := C ⋙ Representations.zuckermanFunctor hP r
     ∀ x : (F.obj W).V,
       RationalCoinduction.evaluation.{0,0,0} N.parabolicData.parabolic W' N.parabolicData.ambient_bracket
-        ((C.obj W').zuckermanCounit hP r (GKModule.linearMap (F.mapIso a).hom x)) =
-      GKModule.linearMap a.hom
+        ((C.obj W').zuckermanCounit hP r (Representations.linearMap (F.mapIso a).hom x)) =
+      Representations.linearMap a.hom
         (RationalCoinduction.evaluation.{0,0,0} N.parabolicData.parabolic W N.parabolicData.ambient_bracket
           ((C.obj W).zuckermanCounit hP r x)) := by
   intro C r F x
@@ -115,9 +115,9 @@ private theorem induced_counit_natural {A B g l : Type} [CommRing A] [HopfAlgebr
     N.parabolicData.parabolic N.parabolicData.ambientPair
     N.parabolicData.parabolicPair N.parabolicData.ambient_bracket
     N.parabolicData.parabolic_adjoint N.parabolicData.parabolic_inclusion a.hom
-  have hz := GKModule.IsZuckerman.counit_map
-    (GKModule.isZuckerman_zuckermanModule (C.obj W) hP r)
-    (GKModule.isZuckerman_zuckermanModule (C.obj W') hP r) (C.map a.hom)
+  have hz := Representations.IsZuckerman.counit_map
+    (Representations.isZuckerman_zuckermanModule (C.obj W) hP r)
+    (Representations.isZuckerman_zuckermanModule (C.obj W') hP r) (C.map a.hom)
   exact (congrArg (RationalCoinduction.evaluation.{0, 0, 0}
     N.parabolicData.parabolic W' N.parabolicData.ambient_bracket)
       (LinearMap.congr_fun hz x)).trans
@@ -129,24 +129,24 @@ private theorem induced_counit_natural {A B g l : Type} [CommRing A] [HopfAlgebr
 Levi representation preserves the inducing evaluation. -/
 theorem parameterIso_of_coefficientShift {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
+    [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (χ ψ : PairCharacter N.parabolicData.parabolicPair)
-    (ξ : PairCharacter L) (Z : GKModule.{0} L)
+    (ξ : PairCharacter L) (Z : Representations.{0} L)
     (hχ : (χ.value : B) = 1) (hψ : (ψ.value : B) = 1) (hξ : (ξ.value : B) = 1)
     (hd : ∀ v, χ.differential v =
       ξ.differential (N.parabolicData.projection v) + ψ.differential v) :
     ∃ e : (N.parameterFunctor χ hP).obj Z ≅
         (N.parameterFunctor ψ hP).obj (pairCharacterTwist ξ Z),
       (N.parameterEvaluation hP ψ (pairCharacterTwist ξ Z)).comp
-        (GKModule.linearMap e.hom) = N.parameterEvaluation hP χ Z := by
+        (Representations.linearMap e.hom) = N.parameterEvaluation hP χ Z := by
   refine (coefficientShift_fibre N χ ψ ξ Z hχ hψ hξ hd).elim fun a he ↦ ?_
   let C := RationalCoinduction.lieCoinductionFunctor N.parabolicData.parabolic
     N.parabolicData.ambientPair N.parabolicData.parabolicPair N.parabolicData.ambient_bracket
     N.parabolicData.parabolic_adjoint N.parabolicData.parabolic_inclusion
   let r := N.parabolicData.compact.coordinate.toLinearMap
-  let F := C ⋙ GKModule.zuckermanFunctor hP r
+  let F := C ⋙ Representations.zuckermanFunctor hP r
   refine ⟨F.mapIso a, ?_⟩
   refine LinearMap.ext fun x ↦ ?_
   exact (induced_counit_natural N hP a x).trans (he _)
@@ -157,24 +157,24 @@ set_option maxHeartbeats 2500000 in
 /-- The image multiplicity is computed before the complementary factor,
 which is injective on the detecting multiplicity space. -/
 theorem compactImageDimension {A g K : Type} [CommRing A] [HopfAlgebra ℂ A]
-    [LieRing g] [LieAlgebra ℂ g] [Group K] {P : PairCoordinates A g}
+    [LieRing g] [LieAlgebra ℂ g] [Group K] {P : GKCoordinates A g} [P.Presentation]
     (κ : K →* WithConv (A →ₐ[ℂ] ℂ))
     (hsep : SeparatingPointFamily (fun k ↦ (κ k).ofConv))
     {d : ℕ} (τ : TauCeti.Comodule ℂ A (Fin d → ℂ))
-    (V M O Y : GKModule.{0} P)
+    (V M O Y : Representations.{0} P)
     [Representation.IsIrreducible ((pointRepresentation τ).comp κ)]
     [IsSemisimpleRepresentation ((pointRepresentation V.coaction).comp κ)]
     (a : V ⟶ O) (b : V ⟶ M) (c : M ⟶ O)
-    (hLong : a = b ≫ c) (e : GKModule.intertwinerImage a ≅ Y) :
+    (hLong : a = b ≫ c) (e : Representations.intertwinerImage a ≅ Y) :
     letI := τ
     letI := V.coaction
     letI := M.coaction
     letI := O.coaction
     letI := Y.coaction
     let D := RationalComodule.postcompose (U := Fin d → ℂ)
-      (GKModule.toComoduleHom (GKModule.morphism_intertwines b))
+      (Representations.toComoduleHom (Representations.morphism_intertwines b))
     let C := RationalComodule.postcompose (U := Fin d → ℂ)
-      (GKModule.toComoduleHom (GKModule.morphism_intertwines c))
+      (Representations.toComoduleHom (Representations.morphism_intertwines c))
     let ν := (pointRepresentation τ).comp κ
     let ρY := (pointRepresentation Y.coaction).comp κ
     Function.Injective C →
@@ -199,20 +199,20 @@ theorem compactImageDimension {A g K : Type} [CommRing A] [HopfAlgebra ℂ A]
     letI := hfin
     letI : FiniteDimensional ℂ (Representation.IntertwiningMap ν (ρY)) :=
       Module.Finite.equiv (restrictionHomEquiv κ hsep τ Y.coaction)
-    let L := IntertwiningMap.llcomp ν ρV ρO (GKModule.restrictMorphism κ a)
+    let L := IntertwiningMap.llcomp ν ρV ρO (Representations.restrictMorphism κ a)
     let R := (restrictionHomEquiv κ hsep τ V.coaction).symm
     let S := (restrictionHomEquiv κ hsep τ O.coaction).symm
     have hFactor : S.toLinearMap.comp L =
         C.comp (D.comp R.toLinearMap) := by
       refine LinearMap.ext fun f ↦ ?_
       refine TauCeti.Comodule.Hom.ext fun z ↦ ?_
-      exact LinearMap.congr_fun (congrArg GKModule.linearMap hLong) (f z)
-    let eImage := (GKModule.intertwinerImageRestrictEquiv κ a).trans
-      (IntertwiningMap.ofBijective (GKModule.restrictMorphism κ e.hom)
-        (GKModule.forgetLinear.mapIso e).toLinearEquiv.bijective)
+      exact LinearMap.congr_fun (congrArg Representations.linearMap hLong) (f z)
+    let eImage := (Representations.intertwinerImageRestrictEquiv κ a).trans
+      (IntertwiningMap.ofBijective (Representations.restrictMorphism κ e.hom)
+        (Representations.forgetLinear.mapIso e).toLinearEquiv.bijective)
     have hdim := selected_detecting_dimension_of_sorted_factorization_of_imageFinite
       ν (ρY) L D C R S
-      (selectedImageMultiplicityEquiv ν (GKModule.restrictMorphism κ a) eImage)
+      (selectedImageMultiplicityEquiv ν (Representations.restrictMorphism κ a) eImage)
       hFactor hC.injOn
     exact hdim
 

@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactTangentGeometry
+import ClassicalFPP.ParabolicTangentSum
 import ClassicalFPP.RetainedParabolicCompactLieAction
 import ClassicalFPP.RetainedParabolicCompactEvaluationCovariance
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedGroupAdjointDifferential
@@ -160,7 +160,7 @@ theorem exists_originalParabolicCompactLieAction
       α k (1 ⊗ₜ[ℝ] dk Z) = 1 ⊗ₜ[ℝ] dk (LieGroups.lieAdjoint (I := Chart EK) k Z) := by
     change complexifiedGroupAdjoint (I := Chart EG) K.subtype k
       (1 ⊗ₜ[ℝ] LieGroups.homLieDifferential (I := Chart EK) (J := Chart EG) K.subtype Z) = _
-    rw [complexifiedGroupAdjoint_tmul, LieGroups.homLieDifferential_adjoint K.subtype hK] <;> rfl
+    rw [complexifiedGroupAdjoint_tmul, ← LieGroups.homLieDifferential_adjoint K.subtype hK] <;> rfl
   have ha := finiteRepresentationDifferential_complexifiedGroupAdjoint r hr hri K.subtype hK hA hα
   obtain ⟨L, hL⟩ := exists_parabolicCompactLieAction_of_evaluation i ρ α Dℂ hA hα hD
     (complexifiedGroupAdjoint_map_lie K.subtype) a b δ hSpanℂ hPℂ hb hKℂ ha

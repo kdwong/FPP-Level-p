@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.Data.Finset.Sort
 
 /-! A finite selection of one element from each nonfixed orbit of an

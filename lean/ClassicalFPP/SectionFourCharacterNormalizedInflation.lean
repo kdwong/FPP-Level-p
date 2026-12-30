@@ -13,7 +13,7 @@ universe u
 
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {F : UnitarySignatureContext P p q}
   {C : UnitaryMatrixCoordinates F} {d : UnitaryBlockDatum p q}
   {B D : Type u} [CommRing B] [HopfAlgebra ℂ B] [CommRing D] [HopfAlgebra ℂ D]
 
@@ -25,7 +25,7 @@ theorem unitaryNormalizedInflation_characterTwist
     (χ : PairCharacter Q.leviPair) (ψ : PairCharacter Q.parabolicPair)
     (hvalue : (χ.value : B) = (ψ.value : B))
     (hdifferential : ∀ X : Q.parabolic, χ.differential (Q.projection X) = ψ.differential X)
-    (Z : GKModule.{u} Q.leviPair) (W : GKModule.{u} Q.parabolicPair)
+    (Z : Representations.{u} Q.leviPair) (W : Representations.{u} Q.parabolicPair)
     (hW : Q.IsNormalizedInflation Z W) :
     Q.IsNormalizedInflation (pairCharacterTwist χ Z) (pairCharacterTwist ψ W) := by
   obtain ⟨e, ha, he⟩ := hW
@@ -47,6 +47,7 @@ theorem unitaryNormalizedInflation_characterTwist
       rw [← hvalue]
       congr 1
       ring
+    rw [pairCharacterTwist_coact, pairCharacterTwist_coact]
     change (RationalComodule.shift W.V (ψ.value : B)).comp (W.coact.comp e.toLinearMap) =
       T.comp ((RationalComodule.shift Z.V (χ.value : B)).comp Z.coact)
     rw [he, ← LinearMap.comp_assoc, hn, LinearMap.comp_assoc]

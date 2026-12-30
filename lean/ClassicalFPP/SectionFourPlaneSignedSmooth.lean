@@ -43,6 +43,8 @@ theorem isSmoothLocallyFinite_scalarCharacterTwist
     ext g w
     rfl
   rw [he]
-  exact isSmoothFiniteRepresentation_scalarCharacterTwist χ hχ hS _ hSmooth
+  exact @isSmoothFiniteRepresentation_scalarCharacterTwist E H K S.toSubmodule
+    _ _ _ I _ _ _ _ _ (complexModuleReal S.toSubmodule) (complexModuleScalarTower S.toSubmodule)
+    χ hχ hS S.toRepresentation hSmooth
 
 end Langlands.RealCoveringGroups

@@ -64,7 +64,7 @@ variable (t : Lemma47SplitBlock R l b → ℂ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d) v)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R l b) e d)))
 
 local notation "Std" => (fun v : Ray ↦
   prescribedComplementaryStandardModule e d hd he S s href Z t (v.val : ℂ))
@@ -93,9 +93,9 @@ def PrescribedIntermediateKnappStein (F : AlgebraicKnappSteinFamily Std)
 /-- The regular operators and the specified irreducible quotients
 for a family of algebraic standard modules. -/
 structure TrivialLineDeformationData (a : ℕ)
-    (Y : Ray → Option (Fin (a + 1)) → GKModule.{0} (P).pairCoordinates)
+    (Y : Ray → Option (Fin (a + 1)) → Representations.{0} (P).pairCoordinates)
     (first : ∀ F : AlgebraicKnappSteinFamily Y, (∀ v, F.regular v none (some 0)) → Prop)
-    (δ : CompactType C) (Q : Ray → GKModule.{0} (P).pairCoordinates) where
+    (δ : CompactType C) (Q : Ray → Representations.{0} (P).pairCoordinates) where
   family : AlgebraicKnappSteinFamily Y
   frontRegular : ∀ v, family.regular v none (some 0)
   longRegular : ∀ v, family.regular v none (some (Fin.last a))
@@ -103,15 +103,15 @@ structure TrivialLineDeformationData (a : ℕ)
     family.regular v (some i) (some j)
   intermediate : first family frontRegular
   quotient : ∀ v, Y v none ⟶ Q v
-  quotientSurjective : ∀ v, Function.Surjective (GKModule.linearMap (quotient v))
+  quotientSurjective : ∀ v, Function.Surjective (Representations.linearMap (quotient v))
   longImage : ∀ v, let A₀ := family.operator v none (some (Fin.last a)) (longRegular v)
-    (GKModule.intertwinerImage A₀).IsIrreducible ∧
-    δ.Occurs (GKModule.intertwinerImage A₀).coaction
+    (Representations.intertwinerImage A₀).IsIrreducible ∧
+    δ.Occurs (Representations.intertwinerImage A₀).coaction
 
 /-- The prescribed quotient and its normalized family. The first
 operator restricts to a common determinant twist. -/
 abbrev PrescribedTrivialLineDeformationData (δ : CompactType C)
-    (Q : Ray → GKModule.{0} (P).pairCoordinates) :=
+    (Q : Ray → Representations.{0} (P).pairCoordinates) :=
   TrivialLineDeformationData (r := r) N Std
     (PrescribedIntermediateKnappStein e d hd he S t s href Z) δ Q
 

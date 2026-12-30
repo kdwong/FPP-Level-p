@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.OrdinaryInnerMatrixHeight
 import ClassicalFPP.OrdinaryInnerMatrixFactorCharacter
 import ClassicalFPP.OrdinaryInnerHalfDensity
@@ -15,7 +16,7 @@ open scoped TensorProduct BigOperators
 
 set_option autoImplicit false
 set_option quotPrecheck false
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 1700000
 set_option maxRecDepth 4096
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
@@ -23,6 +24,19 @@ set_option backward.isDefEq.respectTransparency.types false
 namespace ClassicalFPP.SectionFour
 
 attribute [local instance] LieRing.ofAssociativeRing
+
+private theorem unpermute_factor_character {d : ℕ} {V : Type*} [AddCommGroup V] [Module ℂ V]
+    (ρ : Matrix (Fin d) (Fin d) ℂ →ₗ⁅ℂ⁆ Module.End ℂ V)
+    (χ : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ
+      (Matrix (Fin d) (Fin d) ℂ)) →ₐ[ℂ] ℂ)
+    (σ : Equiv.Perm (Fin d))
+    (hχ : HasInfinitesimalCharacter (ρ.comp (Matrix.reindexLieEquiv σ).toLieHom) χ) :
+    HasInfinitesimalCharacter ρ χ := by
+  have h := matrix_hasInfinitesimalCharacter_reindex _ _ hχ σ.symm
+  have e : (ρ.comp (Matrix.reindexLieEquiv σ).toLieHom).comp
+      (Matrix.reindexLieEquiv σ.symm).toLieHom = ρ :=
+    LieHom.ext fun A ↦ congrArg ρ ((Matrix.reindexLieEquiv σ).apply_symm_apply A)
+  exact e ▸ h
 
 variable {n s j b : ℕ} (hs : 2 * s ≤ n) (hpos : 0 < s)
   (μ : Fin n → ℤ) (hμ : Antitone μ) (hlen : 2 * s + j + b = n)
@@ -201,7 +215,7 @@ theorem centralFineLeviMixedMatrixCartan_diagonal (H : (G).cartan) :
       Matrix.diagonal_apply_ne _ hik]
 
 /-- The actual ordinary grading in the plane factor has real, distinct
-heights, and the same matrix axes admit an increasing order. -/
+heights, and one can order the same matrix axes increasingly. -/
 theorem centralFineLeviMixedMatrixOrder_exists
     (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) :
     ∃ v : Fin m → ℝ, ∃ σ : Equiv.Perm (Fin m), StrictMono (v ∘ σ) ∧
@@ -230,7 +244,7 @@ Permuting the shifted row and undoing the Cartan change preserve the
 character on the entire original matrix enveloping centre. -/
 theorem centralFineLeviNativeMatrixFactor_character
     (J : OrdinaryInduction.SRV.InductionGeometry (G) O T)
-    (X : GKModule.{0} (Q).leviPair) (ψ : Module.Dual ℂ (G).cartan)
+    (X : Representations.{0} (Q).leviPair) (ψ : Module.Dual ℂ (G).cartan)
     (π : Subalgebra.center ℂ (U (Q).l) →ₐ[ℂ] U (G).cartan)
     (hπ : ∀ z, z.val - TauCeti.UniversalEnvelopingAlgebra.map ℂ (jμ) (π z) ∈
       J.innerRadicalRightIdeal)
@@ -294,15 +308,9 @@ theorem centralFineLeviNativeMatrixFactor_character
   change HasInfinitesimalCharacter (X.action.comp (eσ.toLieHom.comp (f)))
     (matrixShiftedCartanCharacter m πM (row ∘ σ)) at hsigma
   rw [← matrixShiftedCartanCharacter_permutation m πM hπM row σ] at hsigma
-  have hmix := matrix_hasInfinitesimalCharacter_reindex _ _ hsigma σ.symm
-  have hm : (X.action.comp (eσ.toLieHom.comp (f))).comp
-      (Matrix.reindexLieEquiv σ.symm).toLieHom =
-      (X.action.comp (E).toLieHom).comp ((e₀).toLieHom.comp (f)) := by
-    apply LieHom.ext
-    intro A
-    change X.action ((E) ((e₀) (L (L.symm A), 0))) = X.action ((E) ((e₀) (A, 0)))
-    rw [L.apply_symm_apply]
-  rw [hm] at hmix
+  have hmix := unpermute_factor_character
+    ((X.action.comp (E).toLieHom).comp ((e₀).toLieHom.comp (f)))
+    (matrixShiftedCartanCharacter m πM row) σ hsigma
   let χ := (cartanEnvelopingEvaluation η).comp π
   have hE : χ.comp (envelopingCenterMapOfLieEquiv (E)) = χ := by
     ext z
@@ -316,7 +324,6 @@ theorem centralFineLeviNativeMatrixFactor_character
   have h₁ := parabolicProductFirst_hasInfinitesimalCharacter Q m (e₀) _ χ hχ
   have h₂ := parabolicProductFirst_hasInfinitesimalCharacter Q m (e₀) _ χ hX
   intro z w
-  rw [h₂ z w]
-  exact (h₁ z w).symm.trans (hmix z w)
+  exact (h₂ z w).trans ((h₁ z w).symm.trans (hmix z w))
 
 end ClassicalFPP.SectionFour

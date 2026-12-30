@@ -28,7 +28,9 @@ theorem submodule_invariant_of_smoothLocallyFiniteDifferential
       smoothLocallyFiniteDifferential hρ X d ∈ N) :
     ∀ (g : K) (d : D), d ∈ N → ρ g d ∈ N := by
   intro g d hd
-  obtain ⟨S, hdS, hS, hs⟩ := hρ d
+  obtain ⟨S, hdS, hS, hs₀⟩ := hρ d
+  have hs : IsSmoothFiniteRepresentation (I := 𝓘(ℝ, E)) hS S.toRepresentation :=
+    smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hs₀
   let T := N.comap S.toSubmodule.subtype
   have hT (X : GroupLieAlgebra 𝓘(ℝ, E) K) (z : S.toSubmodule) (hz : z ∈ T) :
       finiteRepresentationDifferential hS S.toRepresentation hs X z ∈ T := by

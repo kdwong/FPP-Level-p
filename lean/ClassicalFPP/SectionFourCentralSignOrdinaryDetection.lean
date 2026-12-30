@@ -53,7 +53,7 @@ actions differ on a fixed tensor in the detecting isotypic space. -/
 theorem centralSign_ordinaryTensorDetection
     (J : OrdinaryInduction.SRV.InductionGeometry (G) O T)
     (hJ : (I₀).SameCompactRestrictions J)
-    (Z : GKModule.{0} J.leviPair)
+    (Z : Representations.{0} J.leviPair)
     {π : Fin s → (G).levi →ₗ⁅ℂ⁆ RealPlane.planeLie}
     (S : Finset Line) (L : Fin b ≃ S)
     (Z₀ : OrdinaryInduction.DiscretePlaneTensorRealization (P := J.leviPair) Z (fun _ : Fin s ↦ 2)

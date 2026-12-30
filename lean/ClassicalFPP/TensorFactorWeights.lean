@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 
 /-! Detection of diagonal weight conditions on the factors of a tensor product. -/

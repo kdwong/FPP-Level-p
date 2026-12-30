@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCompactIntertwinerLifting
 import SharedGK.RationalRepresentations.SmoothRestriction
 import ClassicalFPP.TypeATwoBlockEvaluation

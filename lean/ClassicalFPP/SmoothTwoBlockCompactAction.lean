@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SmoothParabolicCompactCompatibility
 import ClassicalFPP.CoinducedCompatibleDomainEquiv
 import ClassicalFPP.CompactActionEquivTransport
@@ -112,7 +113,6 @@ def HasSmoothTwoBlockCompactLieAction
         (I := I_P[e]) (J := I_G) (P[e]).subtype Y) v).val.val 1 =
         δ (1 ⊗ₜ[ℝ] Y) (v.val.val 1))
 
-set_option diagnostics true in
 /-- The outer normalized action uses only smooth compact compatibility and covariance. -/
 theorem exists_smoothTwoBlockCompactLieAction
     {V : Type*} [AddCommGroup V] [Module ℂ V]

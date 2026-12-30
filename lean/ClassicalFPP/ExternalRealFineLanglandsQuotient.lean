@@ -29,8 +29,8 @@ variable {A₀ B O T g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [CommRing O] [HopfAlgebra ℂ O]
-  [CommRing T] [HopfAlgebra ℂ T] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P}
+  [CommRing T] [HopfAlgebra ℂ T] {P : CartanPair A₀ g₀} [ρX : P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P}
   {C : BottomLayerCartan D Q} {alpha : Module.Dual ℂ D.h}
   {G : CartanGeometry Q D C alpha}
 
@@ -41,23 +41,23 @@ actual real continuous inducing parameter on the actual real split space.
 The ordinary parabolic is chosen with this parameter, including parameters
 on walls of its closed positive chamber. -/
 def RealLanglandsRealizationStatement (I : InductionGeometry G O T) : Prop :=
-  ∀ (h23 : Theorem23Statement P)
-    (V : Type u) [AddCommGroup V] [Module ℂ V] (X : HarishChandraAction P V)
-    (L : BottomLayerInput C X), L.lambdaA = alpha →
+  ∀ (h23 : ABPTV.Theorem23Statement P)
+    (X : Langlands.HarishChandra.HC.{u} ρX.pair)
+    (L : ABPTV.BottomLayerInput C X), L.lambdaA = alpha →
     ∀ psi : Module.Dual ℂ Q.C.h,
-      X.HasInfinitesimalCharacter (Q.C.centralCharacter psi) →
+      Langlands.RealCoveringGroups.HasInfinitesimalCharacter X.obj.lieAction (Q.C.centralCharacter psi) →
       psi ∈ Q.C.rootSystem.rootSpan ℝ →
       ∃ J : InductionGeometry G O T,
         I.SameCompactRestrictions J ∧
         ∃ K : HalfRootData J,
           K.Proposition42ForwardStatement ∧ K.Theorem43QuotientStatement ∧
-          ∃ gamma : GKModule.{u} J.cartanPair,
+          ∃ gamma : Representations.{u} J.cartanPair,
             IsFineAt gamma (G.lambda - G.rhoU) ∧
             J.FineOccurs gamma (L.selectedLevi h23).lowestType ∧
             ∃ nu : Module.Dual ℂ G.splitSpace, J.IsDominant nu ∧
               (∀ (H : G.splitSpace) (H₀ : g₀),
                 H.val.val = (1 : ℂ) ⊗ₜ[ℝ] H₀ → (nu H).im = 0) ∧
               ∃ f : J.data.innerPrincipal gamma nu ⟶ (L.selectedLevi h23).inducing,
-                Function.Surjective (GKModule.linearMap f)
+                Function.Surjective (Representations.linearMap f)
 
 end ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry

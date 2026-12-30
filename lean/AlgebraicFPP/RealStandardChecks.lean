@@ -1,0 +1,24 @@
+import AlgebraicFPP.RealStandardGroups
+
+/- Axioms of the comparison and multiplicity theorems. -/
+#print axioms ClassicalFPP.conjugate_parabolic_parts
+#print axioms ClassicalFPP.parabolic_character_conjugate
+#print axioms ClassicalFPP.parabolic_action_skew
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.opposite_pairing_of_conjugate_differentials
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.split_affine_motion
+#print axioms ClassicalFPP.Representations.HasAffineMotion.cartan
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.twisted_subquotient_of_regular_comparison
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.split_opposite_pairing
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.compactRealFormPairing_of_ordinary
+#print axioms ClassicalFPP.CartanPair.cartan_split_neg
+#print axioms ClassicalFPP.CartanPair.real_parabolic_sup_compact
+#print axioms ClassicalFPP.CartanPair.real_parabolic_trace_data
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.splitOpposite_iso
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.regular_cartan_comparison_of_exchange
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.compactRealFormPairing_of_split_induction
+#print axioms ClassicalFPP.ABPTV.RealStandardSubquotient.compactPairing
+#print axioms ClassicalFPP.ABPTV.CompactRealization.pairing_of_real_standards
+#print axioms ClassicalFPP.ABPTV.CompactRealization.hermitianCriterion_of_real_standards
+#print axioms ClassicalFPP.ABPTV.CompactRealization.pairing_of_preconnected_standards
+#print axioms ClassicalFPP.ClassicalLinearRealGroup.HasCompactPair.pairing_of_real_standards
+#print axioms ClassicalFPP.ClassicalLinearRealGroup.HasCompactPair.hermitianCriterion_of_real_standards

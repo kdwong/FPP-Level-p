@@ -10,14 +10,14 @@ namespace ClassicalFPP.AlgebraicKnappSteinFamily
 
 variable {A B g l Λ ι I : Type} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
-    {X : Λ → ι → GKModule.{0} P}
+    [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
+    {X : Λ → ι → Representations.{0} P}
     (d : ι → I → ℝ) (u : Λ → I → ℝ) (F : AlgebraicKnappSteinFamily X)
-    (v : Λ) (G : GKModule.{0} L ⥤ GKModule.{0} P)
+    (v : Λ) (G : Representations.{0} L ⥤ Representations.{0} P)
 
 /-- The stated comparison is induced from an intertwiner on the common Levi. -/
 def InducedComparison (a b : ι) (h : F.regular v a b)
-    {U V : GKModule.{0} L} (e : X v a ≅ G.obj U) (f : X v b ≅ G.obj V) : Prop :=
+    {U V : Representations.{0} L} (e : X v a ≅ G.obj U) (f : X v b ≅ G.obj V) : Prop :=
   ∃ T : U ⟶ V, F.operator v a b h ≫ f.hom = e.hom ≫ G.map T
 
 /-- For a fixed parameter and outer induction, comparison in stages
@@ -26,7 +26,7 @@ isomorphisms can be prescribed independently. This includes singular
 parameters and arbitrary multiplicities of the inducing representation. -/
 theorem inducedComparison_of_steps [Finite I]
     (reg : ∀ a b, F.regular v a b ↔ InPositiveCone d u v a b)
-    (E : ∀ a, ∀ U : GKModule.{0} L, (X v a ≅ G.obj U) → Prop)
+    (E : ∀ a, ∀ U : Representations.{0} L, (X v a ≅ G.obj U) → Prop)
     (existsIso : ∀ a, ∃ U e, E a U e)
     (step : ∀ a b, NoIntermediate d a b → ∀ h : F.regular v a b,
       ∀ U V e f, E a U e → E b V f → F.InducedComparison v G a b h e f) :

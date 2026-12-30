@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.OrdinaryCentralConjugacy
+import AlgebraicFPP.Symplectic.SplitPair
 import ClassicalFPP.OrdinaryConjugateParabolicData
 import ClassicalFPP.CartanPointInducingCompact
 import ClassicalFPP.SectionFourOriginalCartanPoint
@@ -29,20 +31,20 @@ open OrdinaryInduction
 def OppositeInductionComparison
     {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {L : PairCoordinates B l}
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N N' : NormalizedData P L) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (χ : PairCharacter N.parabolicData.parabolicPair)
-    (χ' : PairCharacter N'.parabolicData.parabolicPair) (Z : GKModule.{0} L)
+    (χ' : PairCharacter N'.parabolicData.parabolicPair) (Z : Representations.{0} L)
     (k : WithConv (A →ₐ[ℂ] ℂ)) : Prop :=
   let S := (N.parameterFunctor χ hP).obj Z
   let S' := (N'.parameterFunctor χ' hP).obj Z
-  ∃ E : S ≅ S', (N'.parameterEvaluation hP χ' Z).comp (GKModule.linearMap E.hom) =
+  ∃ E : S ≅ S', (N'.parameterEvaluation hP χ' Z).comp (Representations.linearMap E.hom) =
     (N.parameterEvaluation hP χ Z).comp (atPoint k.ofConv S.coaction)
 
 private theorem oppositeInductionComparison_of_conjugacy
     {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {L : PairCoordinates B l}
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : NormalizedData P L) (D' : LieSubalgebra ℂ g)
     (p : D' ≃ₗ⁅ℂ⁆ N.parabolicData.parabolic)
     (θ : g ≃ₗ⁅ℂ⁆ g) (hθ : Function.Involutive θ)
@@ -53,7 +55,7 @@ private theorem oppositeInductionComparison_of_conjugacy
       (N.parabolicData.ambientPair.adjoint.coact : g →ₗ[ℂ] g ⊗[ℂ] B) =
       (N.parabolicData.ambientPair.adjoint.coact : g →ₗ[ℂ] g ⊗[ℂ] B).comp θ.toLinearEquiv.toLinearMap)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{0} L)
     (hA : AlgebraicPointsSeparate A) (k : WithConv (A →ₐ[ℂ] ℂ))
     (hk₀ : ∀ q, k * q = q * k) (hkθ : ∀ x, atPoint k.ofConv P.adjoint x = θ x)
     (hχ : (χ.value : B) = 1) :
@@ -62,8 +64,6 @@ private theorem oppositeInductionComparison_of_conjugacy
   N.exists_parameterIso_conjugate D' p θ hθ hp hk ha hP χ Z hA k hk₀ hkθ hχ
 
 attribute [local instance] LieRing.ofAssociativeRing
-set_option allowUnsafeReducibility true in
-attribute [local reducible] originalSymplecticCartanPair
 
 private local instance oppositeRealKilling (r : ℕ) :
     IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin r) ℝ) := isKilling_sp
@@ -99,7 +99,7 @@ open OrdinaryInduction
 section ConjugateData
 
 variable {B l : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing l] [LieAlgebra ℂ l]
-  {L : PairCoordinates B l}
+  {L : GKCoordinates B l} [L.Presentation]
 
 local notation "θ" => complexificationLieEquiv (P).theta
 
@@ -181,7 +181,7 @@ theorem originalOrdinaryOppositeData_exists_iso
     (N : NormalizedData (P).pairCoordinates L) (H : g)
     (hH : complexificationLieEquiv (P).theta H = -H)
     (hN : N.parabolicData.parabolic = nonnegativeAdjointSubalgebra H)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L) (hχ : (χ.value : B) = 1) :
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{0} L) (hχ : (χ.value : B) = 1) :
     OppositeInductionComparison N (originalOrdinaryOppositeData n N H hH hN)
       (P).preservesBracket χ (originalOrdinaryOppositeParameter n N H hH hN χ)
       Z (originalCartanCompactPoint n) := by
@@ -207,10 +207,10 @@ differentials and compact coactions are identified. The equation records
 the induced map on the specified parabolic evaluations. -/
 theorem exists_originalOrdinaryOppositeIso
     {B l l' : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing l] [LieAlgebra ℂ l]
-    [LieRing l'] [LieAlgebra ℂ l'] {L : PairCoordinates B l} {L' : PairCoordinates B l'}
+    [LieRing l'] [LieAlgebra ℂ l'] {L : GKCoordinates B l} [L.Presentation] {L' : GKCoordinates B l'} [L'.Presentation]
     (N : NormalizedData (P).pairCoordinates L) (N' : NormalizedData (P).pairCoordinates L')
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
-    (χ' : PairCharacter N'.parabolicData.parabolicPair) (Z' : GKModule.{0} L')
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{0} L)
+    (χ' : PairCharacter N'.parabolicData.parabolicPair) (Z' : Representations.{0} L')
     (hr : N.parabolicData.compact.coordinate.toCoalgHom.toLinearMap =
       N'.parabolicData.compact.coordinate.toCoalgHom.toLinearMap)
     (p : N'.parabolicData.parabolic ≃ₗ⁅ℂ⁆ N.parabolicData.parabolic)
@@ -225,29 +225,13 @@ theorem exists_originalOrdinaryOppositeIso
     let hP := (P).preservesBracket
     let S := (N.parameterFunctor χ hP).obj Z
     let S' := (N'.parameterFunctor χ' hP).obj Z'
-    ∃ E : S ≅ S', (N'.parameterEvaluation hP χ' Z').comp (GKModule.linearMap E.hom) =
+    ∃ E : S ≅ S', (N'.parameterEvaluation hP χ' Z').comp (Representations.linearMap E.hom) =
       U.toLinearMap.comp ((N.parameterEvaluation hP χ Z).comp
         (atPoint (originalCartanCompactPoint n).ofConv S.coaction)) := by
-  intro hP S S'
-  apply N.exists_parameterIso_of_central_conjugacy
-    («A» := A) (B := B) («g» := g) (l := l) (l' := l')
-    («P» := (P).pairCoordinates) (L := L) (L' := L') N' hP χ Z χ' Z'
+  exact ordinaryIso_of_levi_conjugacy («P» := (P).pairCoordinates) (P).preservesBracket
     (compactCoordinateAlgebraicPointsSeparate n) (originalCartanCompactPoint n)
-    (originalCartanCompactPoint_central n) hr p
-    (fun x ↦ (originalCartanCompactPoint_adjoint n x.val).trans (hp x)) U
-  · intro x z
-    have hs := N.parameterFibre_action («A» := A) (B := B) («g» := g) (l := l)
-      («P» := (P).pairCoordinates) (L := L) χ Z (p x) z
-    have ht := N'.parameterFibre_action («A» := A) (B := B) («g» := g) (l := l')
-      («P» := (P).pairCoordinates) (L := L') χ' Z' x (U z)
-    exact (congrArg (fun w : Z.V ↦ U w) hs).trans
-      ((map_add U _ _).trans
-        ((congrArg₂ (fun a b : Z'.V ↦ a + b) (hZ x z)
-          ((map_smul U _ _).trans (congrArg (fun a : ℂ ↦ a • U z) (hD x)))).trans ht.symm))
-  · have h₁ := congrArg (fun d : TauCeti.Comodule ℂ B Z.V ↦
-        (U.toLinearMap.rTensor B).comp d.coact) (N.parameterFibre_coaction_eq («A» := A) (B := B) («g» := g) (l := l) («P» := (P).pairCoordinates) (L := L) χ Z hχ)
-    have h₂ := congrArg (fun d : TauCeti.Comodule ℂ B Z'.V ↦
-        d.coact.comp U.toLinearMap) (N'.parameterFibre_coaction_eq («A» := A) (B := B) («g» := g) (l := l') («P» := (P).pairCoordinates) (L := L') χ' Z' hχ')
-    exact h₂.trans (hUc.trans h₁.symm)
+    (originalCartanCompactPoint_central n) N N' χ Z χ' Z' hr p
+    (fun x ↦ (originalCartanCompactPoint_adjoint n x.val).trans (hp x))
+    U hχ hχ' hUc hZ hD
 
 end ClassicalFPP.SectionFour

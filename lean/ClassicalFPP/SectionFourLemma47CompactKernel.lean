@@ -226,22 +226,8 @@ local notation "g" => ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ
 local notation "K" => originalSymplecticCartanPair n
 local notation "r" => lemma47SplitCompactComplexRestriction d
 
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
-local instance : IsKilling ℂ g := isKilling_complexification
-
-/-- The restriction to the split stabilizer remains surjective after
-extension of scalars. -/
-theorem lemma47SplitCompactComplexRestriction_surjective : Function.Surjective (r) := by
-  intro x
-  induction x using TensorProduct.induction_on with
-  | zero => exact ⟨0, map_zero _⟩
-  | tmul z x =>
-      obtain ⟨y, rfl⟩ := lemma47SplitCompactRestriction_surjective d x
-      exact ⟨z ⊗ₜ[ℝ] y, rfl⟩
-  | add x y hx hy =>
-      obtain ⟨a, rfl⟩ := hx
-      obtain ⟨b, rfl⟩ := hy
-      exact ⟨a + b, map_add _ _ _⟩
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ g := isKilling_complexification
 
 /-- A compact restriction whose defining matrix fixes the split element
 factors through the full compact stabilizer as a bialgebra morphism. -/

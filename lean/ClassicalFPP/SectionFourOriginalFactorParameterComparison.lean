@@ -41,9 +41,9 @@ parameter coincide up to permutation on the same actual unitary factor.
 The matrix-coordinate equality is a structural comparison of the full
 Lie equivalences; it is not an assumed infinitesimal-character equality. -/
 theorem originalFactor_selected_parameter_permutation
-    (Z : GKModule (Q).leviPair) (param : Module.Dual ℂ (Q).C.h)
+    (Z : Representations (Q).leviPair) (param : Module.Dual ℂ (Q).C.h)
     (hZ : (Q).HasLeviInfinitesimalCharacter Z param)
-    (Y : GKModule (P₁)) {W : Type*} [AddCommGroup W] [Module ℂ W]
+    (Y : Representations (P₁)) {W : Type*} [AddCommGroup W] [Module ℂ W]
     (T : Y.V ⊗[ℂ] W →ₗ[ℂ] Z.V) (hT : Function.Injective T)
     (hLie : ∀ (x : originalRotationLeviLie m (t)) (y : Y.V) (w : W),
       T (Y.action x y ⊗ₜ[ℂ] w) =
@@ -71,11 +71,13 @@ theorem originalFactor_selected_parameter_permutation
     (contentLocalNativeHeightOrder s 1 zero_lt_one μ hμ)
   have he : (M.matrixAction Y).comp
       (Matrix.reindexLieEquiv (contentLocalNativeHeightOrder s 1 zero_lt_one μ hμ)).toLieHom = d := by
-    have hs := congrArg LieEquiv.symm hM
-    rw [UnitaryMatrixCoordinates.matrixAction, hs]
-    rfl
+    exact congrArg (fun L : originalRotationLeviLie m (t) ≃ₗ⁅ℂ⁆ Matrix (Fin m) (Fin m) ℂ ↦
+      (Y.action.comp L.symm.toLieHom).comp
+        (Matrix.reindexLieEquiv (contentLocalNativeHeightOrder s 1 zero_lt_one μ hμ)).toLieHom) hM
   have hdo : HasInfinitesimalCharacter d
-      (matrixShiftedCartanCharacter m π (fun i ↦ (Λ i : ℂ))) := he ▸ ho
+      (matrixShiftedCartanCharacter m π (fun i ↦ (Λ i : ℂ))) :=
+    Eq.mp (congrArg (fun u ↦ HasInfinitesimalCharacter u
+      (matrixShiftedCartanCharacter m π (fun i ↦ (Λ i : ℂ)))) he) ho
   exact coarseContentFactor_matrix_parameter_permutation μ hμ hc d y hy
     (productMatrixParameterRow (Q) m (E) (r) rfl param) (fun i ↦ (Λ i : ℂ)) π hπ hd hdo
 

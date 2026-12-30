@@ -1,3 +1,8 @@
+import AlgebraicFPP.HCRealPointHermitianPairForm
+import AlgebraicFPP.Symplectic.Form
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourSelectedLines
 import ClassicalFPP.RationalTensorOccurrenceTransport
 import Batteries.Tactic.OpenPrivate
@@ -5,6 +10,7 @@ import Batteries.Tactic.OpenPrivate
 /-! The first noncompact level under the symplectic reflection. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped Classical TensorProduct
@@ -15,7 +21,7 @@ set_option maxHeartbeats 2500000
 set_option cleanup.letToHave false
 set_option maxRecDepth 4096
 set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 
@@ -76,18 +82,18 @@ private theorem dual_neighbor {τ σ : CompactType A} (h : (D).IsNeighbor τ σ)
     (@TauCeti.Comodule.Hom.mk ℂ _ _ _ _ _ _ _ _ _ ρ _ _ ρ' f hcol) hf.bijective (centralDualCompactType σ)).mpr
       ((compactType_occurs_tensor_corestrict_iff (Φ).toBialgHom (Φ).injective σ τ.action ρ).mpr h)
 
-variable {V : Type} [AddCommGroup V] [Module ℂ V] (X : HarishChandraAction (originalSymplecticCartanPair r) V)
+variable (X : HC.{0} (splitSymplecticPresentation r).pair)
 
-theorem centralDual_invariant_form (H : X.InvariantHermitianForm) (hH : H.Nondegenerate) :
-    ∃ F : (centralDualHarishChandraAction r X).InvariantHermitianForm, F.Nondegenerate ∧ F.toForm = H.toForm := by
+theorem centralDual_invariant_form (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation r) X) (hH : H.Nondegenerate) :
+    ∃ F : ABPTV.InvariantHermitianForm (splitSymplecticPresentation r) (centralDualObject r X), F.Nondegenerate ∧ F.toForm = H.toForm := by
   let b := H.toPairForm X (originalSymplecticCartanPair_real r) (compactOriginalRealPoints_separating r)
-  have h : ∃ G : (centralDualHarishChandraAction r X).toGKModule.InvariantHermitianForm Γ, G.toForm = H.toForm :=
+  have h : ∃ G : (ABPTV.inCoordinates (splitSymplecticPresentation r) (centralDualObject r X)).InvariantHermitianForm Γ, G.toForm = H.toForm :=
     exists_pairCoordinateTransport_form (P).pairCoordinates (P).pairCoordinates
     (Φ).toBialgHom (J).toLieHom (J).injective Γ (Γ).coordinate (Γ).lie
     (centralDualLie_conjugation r) (centralDualCompactCoordinate_conjugation r)
-    (centralDualPair_inclusion r) (centralDualPair_adjoint r) sep X.toGKModule b
+    (centralDualPair_inclusion r) (centralDualPair_adjoint r) sep (ABPTV.inCoordinates (splitSymplecticPresentation r) X) b
   obtain ⟨G, he⟩ := h
-  refine ⟨HarishChandraAction.InvariantHermitianForm.ofPairForm (centralDualHarishChandraAction r X)
+  refine ⟨ABPTV.InvariantHermitianForm.ofPairForm (centralDualObject r X)
     (originalSymplecticCartanPair_real r) G, ?_, he⟩
   change G.toForm.Nondegenerate
   rw [he]
@@ -96,26 +102,26 @@ theorem centralDual_invariant_form (H : X.InvariantHermitianForm) (hH : H.Nondeg
 /-- Every lowest type and every noncompact neighbour in the reflected
 representation contributes the same isotypic subspace before reflection. -/
 theorem centralDual_firstLevel_le :
-    (centralDualHarishChandraAction r X).firstNoncompactLevel D ≤ X.firstNoncompactLevel D := by
+    ABPTV.firstLevel (splitSymplecticPresentation r) D (centralDualObject r X) ≤ ABPTV.firstLevel (splitSymplecticPresentation r) D X := by
   have hφ : (Φ).symm = Φ := DFunLike.ext _ _ fun a ↦
     (congrArg (fun y ↦ (Φ).symm y) (centralDualCompactCoordinate_involutive r a).symm).trans
       ((Φ).symm_apply_apply (Φ a))
-  have hc : corestrictRationalComodule (U := V) (Φ).toCoalgHom (centralDualHarishChandraAction r X).compactAction =
-      X.compactAction := by
-    change corestrictRationalComodule (U := V) (Φ).toBialgHom.toCoalgHom
-      (corestrictRationalComodule (U := V) (Φ).toBialgHom.toCoalgHom X.compactAction) = X.compactAction
-    simpa only [hφ] using corestrictRationalComodule_equiv_cancel (V := V) Φ X.compactAction
+  have hc : corestrictRationalComodule (U := X.obj.V) (Φ).toCoalgHom (ABPTV.inCoordinates (splitSymplecticPresentation r) (centralDualObject r X)).coaction =
+      (ABPTV.inCoordinates (splitSymplecticPresentation r) X).coaction := by
+    rw [centralDualObject_coaction]
+    simpa only [hφ] using! corestrictRationalComodule_equiv_cancel (V := X.obj.V) Φ (ABPTV.inCoordinates (splitSymplecticPresentation r) X).coaction
+  rw [ABPTV.InvariantHermitianForm.firstLevel_sum (X := centralDualObject r X)]
   apply iSup_le
   intro σ
   apply iSup_le
   rintro ⟨τ, hτ, hσ⟩
-  have ht := centralDualCompact_lowest r (U := V) (centralDualHarishChandraAction r X).compactAction τ hτ
+  have ht := centralDualCompact_lowest r (U := X.obj.V) (ABPTV.inCoordinates (splitSymplecticPresentation r) (centralDualObject r X)).coaction τ hτ
   rw [hc] at ht
-  have his := compactType_isotypic_corestrict_eq (U := V) (Φ).toCoalgHom (Φ).injective σ
-    (centralDualHarishChandraAction r X).compactAction
+  have his := compactType_isotypic_corestrict_eq (U := X.obj.V) (Φ).toCoalgHom (Φ).injective σ
+    (ABPTV.inCoordinates (splitSymplecticPresentation r) (centralDualObject r X)).coaction
   rw [hc] at his
-  rw [← his]
-  exact X.isotypic_le_firstNoncompactLevel D ht
+  refine his.symm.le.trans ?_
+  exact ABPTV.isotypic_le_firstLevel (splitSymplecticPresentation r) X D ht
     (hσ.imp (congrArg centralDualCompactType) dual_neighbor)
 
 end ClassicalFPP.SectionFour

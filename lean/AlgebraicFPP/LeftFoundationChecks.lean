@@ -1,0 +1,39 @@
+import SharedGK.BottomLayer.LeftSelection
+import SharedGK.MultiplicitySpaces.MultiplicityDimension
+import SharedGK.MultiplicitySpaces.MultiplicityVectors
+import SharedGK.HermitianForms.DefiniteIndexBounds
+import AlgebraicFPP.LeftOrdinaryComparison
+
+/- Axioms of the comparison and multiplicity theorems. -/
+#print axioms ClassicalFPP.ABPTV.prescribed_pullback
+#print axioms ClassicalFPP.ABPTV.prescribed_image
+#print axioms ClassicalFPP.ABPTV.leftImageInQuotient_eq
+#print axioms ClassicalFPP.ABPTV.rightImageInQuotient_eq
+#print axioms ClassicalFPP.ABPTV.compact_range_of_square
+#print axioms ClassicalFPP.ABPTV.ComparesBottomLayers.select
+#print axioms ClassicalFPP.ABPTV.selectedLeft_of_comparison
+#print axioms ClassicalFPP.ProperThetaStableParabolic.lie_oppositeProducts_mem
+#print axioms ClassicalFPP.ProperThetaStableParabolic.exists_oppositeProducts_weight_basis
+#print axioms ClassicalFPP.ABPTV.contragredientLie_basis
+#print axioms ClassicalFPP.ABPTV.dualTensorEvaluation
+#print axioms ClassicalFPP.ProperThetaStableParabolic.eq_top_of_graded_evaluation
+#print axioms ClassicalFPP.polynomial_on_class
+#print axioms ClassicalFPP.ProperThetaStableParabolic.centralProjection_on_class
+#print axioms ClassicalFPP.ProperThetaStableParabolic.grading_central_polynomial
+#print axioms ClassicalFPP.ProperThetaStableParabolic.exists_evaluation_annihilator
+#print axioms ClassicalFPP.ProperThetaStableParabolic.eq_top_of_weaklyGood_evaluation
+#print axioms ClassicalFPP.ProperThetaStableParabolic.normalizedOppositeToCoinduced_surjective_of_weaklyGood
+#print axioms ClassicalFPP.ProperThetaStableParabolic.normalizedOppositeToCoinduced_isIso_of_weaklyGood
+#print axioms ClassicalFPP.ABPTV.IsMultiplicityForm.exists_pos_smul
+#print axioms ClassicalFPP.ABPTV.IsMultiplicityForm.inertia_eq
+#print axioms ClassicalFPP.ABPTV.invariant_reference_of_nonzero
+#print axioms ClassicalFPP.exists_hermitianSignatureDecomposition
+#print axioms ClassicalFPP.inertia_add_eq_finrank
+#print axioms ClassicalFPP.ABPTV.IsMultiplicityForm.nondegenerate_of_compact
+#print axioms ClassicalFPP.ABPTV.compact_signature_dimension
+#print axioms ClassicalFPP.ABPTV.IsMultiplicityForm.exists_signed_vector
+#print axioms ClassicalFPP.ABPTV.IsMultiplicityForm.negative_in_layer
+#print axioms ClassicalFPP.ABPTV.IsMultiplicityForm.negative_in_isotypic
+#print axioms ClassicalFPP.definiteIndex_attained
+#print axioms ClassicalFPP.finrank_le_definiteIndex
+#print axioms ClassicalFPP.inertia_add_le_finrank

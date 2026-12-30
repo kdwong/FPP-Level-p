@@ -1,3 +1,4 @@
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionSixOriginalPositiveIntervalShift
 import ClassicalFPP.SectionSixUnitaryPlaneShifts
 import ClassicalFPP.SectionSixUnitaryNilradical
@@ -5,6 +6,7 @@ import ClassicalFPP.SectionSixUnitaryNilradical
 /-! The unitary nilradical comparison for the prescribed original Levi lowest weight. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Matrix LieAlgebra Langlands.RealCoveringGroups
 open scoped Classical TensorProduct BigOperators
 set_option maxRecDepth 2048
@@ -22,10 +24,10 @@ variable (E I F K : Type u) [Fintype E] [DecidableEq E] [Fintype I] [DecidableEq
   {A₀ B : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀] [CommRing B] [HopfAlgebra ℂ B]
   [IsSemisimple ℝ (SignatureRealLieAlgebra E I F K)]
   [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra E I F K)]
-  {P : CartanPair A₀ (SignatureRealLieAlgebra E I F K)} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ (SignatureRealLieAlgebra E I F K)} [ρP : P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   {D : CompactWeightData P} (C : BottomLayerCartan D Q)
-  {V : Type u} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction P V} {μ lambdaA : C.Weight}
-  (Z : CorrespondingLeviDatum C X μ lambdaA)
+  {X : HC.{u} ρP.pair} {μ lambdaA : C.Weight}
+  (Z : ABPTV.CorrespondingLeviDatum C X μ lambdaA)
 
 /-- The common translation on an actual first-row Cartan plane. Both shifts
 are traces of the respective noncompact nilradical actions. -/

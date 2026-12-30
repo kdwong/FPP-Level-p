@@ -19,6 +19,41 @@ namespace ClassicalFPP.SectionFive
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
+open Representation in
+private theorem real_detecting_of_tensor_component
+    {K g U V L F : Type} [Group K] [AddCommGroup g] [Module ℝ g]
+    [AddCommGroup U] [Module ℂ U] [AddCommGroup V] [Module ℂ V]
+    [AddCommGroup L] [Module ℂ L] [AddCommGroup F] [Module ℂ F] [FiniteDimensional ℂ F]
+    (τ : Representation ℂ K F) (α : Representation ℂ K (ℂ ⊗[ℝ] g))
+    (μ : Representation ℂ K U) (β : Representation ℂ K L) (ρ : Representation ℂ K V)
+    [IsIrreducible τ] [IsSemisimpleRepresentation ρ]
+    (j : μ.IntertwiningMap ρ) (D : (ℂ ⊗[ℝ] g) →ₗ[ℂ] Module.End ℂ V)
+    (hD : ∀ k X u, ρ k (D X u) = D (α k X) (ρ k u))
+    (f : τ.IntertwiningMap (μ.tprod β)) (i : β.IntertwiningMap α)
+    (hne : ((TensorProduct.lift D).comp ((TensorProduct.map i.toLinearMap j.toLinearMap).comp
+      (TensorProduct.comm ℂ U L).toLinearMap)).comp f.toLinearMap ≠ 0)
+    (b : F →ₗ⋆[ℂ] F →ₗ[ℂ] ℂ) (hb : b.IsSymm)
+    (hbp : ∀ x ≠ 0, 0 < (b x x).re) (hbi : ∀ k x y, b (τ k x) (τ k y) = b x y)
+    (H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ) (hs : H.IsSymm)
+    (hp : ∀ x ≠ 0, 0 < (H x x).re) (hi : ∀ k x y, H (ρ k x) (ρ k y) = H x y) :
+    ∃ (X : g) (u : isotypic μ ρ) (w : isotypic τ ρ), H w (D (1 ⊗ₜ[ℝ] X) u) ≠ 0 := by
+  let T := SectionThree.algebraicCompactDirectionTensorMap ρ μ j α D hD
+  let Q := (i.rTensor μ).comp (Representation.TensorProduct.comm μ β).toIntertwiningMap
+  let J := Q.comp f
+  let M := (TensorProduct.lift D).comp ((TensorProduct.map i.toLinearMap j.toLinearMap).comp
+    (TensorProduct.comm ℂ U L).toLinearMap)
+  have he : T.toLinearMap.comp Q.toLinearMap = M := by
+    apply TensorProduct.ext'
+    intro u X
+    rfl
+  have h₀ : ∃ x : isotypic τ (α.tprod μ), T x ≠ 0 := by
+    by_contra h
+    have hz (t : F) : T (J t) = 0 :=
+      not_ne_iff.mp (fun hn ↦ h ⟨⟨J t, ⟨J ⊗ₜ[ℂ] t, rfl⟩⟩, hn⟩)
+    exact hne (LinearMap.ext fun t ↦ (LinearMap.congr_fun he (f t)).symm.trans (hz t))
+  exact exists_real_detecting_coefficient_of_evaluated_tensor τ α μ ρ j D T (fun _ _ ↦ rfl)
+    (LinearMap.id : V →ₗ[ℂ] V) h₀ b hb hbp hbi H hs hp hi
+
 private local instance (p q : ℕ) : AddCommMonoid
     (quaternionicSymplecticRealLie (signaturePlaneSign (Fin p) (Fin q))) :=
   (quaternionicSymplecticRealLie _).toSubmodule.addCommMonoid
@@ -55,6 +90,8 @@ private local instance : CommRing Coord := inferInstance
 private local instance : Algebra ℂ Coord := inferInstance
 private local instance : Module ℂ Coord := Algebra.toModule
 private local instance : HopfAlgebra ℂ Coord := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m (quaternionicResidualRegularParameters s)).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m (quaternionicResidualRegularParameters s)
 private local instance sourceCoordinateCommRing : CommRing A := inferInstance
 private local instance sourceCoordinateAlgebra : Algebra ℂ A := inferInstance
 private local instance sourceCoordinateModule : Module ℂ A := Algebra.toModule
@@ -75,7 +112,7 @@ private local instance originalTensorComodule : TauCeti.Comodule ℂ A (U ⊗[�
 
 section OriginalCompactReference
 
-set_option maxHeartbeats 3000000
+set_option maxHeartbeats 1580000
 set_option synthInstance.maxHeartbeats 100000
 
 attribute [local irreducible] quaternionicResidualOrdinaryNormalizedData
@@ -152,12 +189,11 @@ theorem quaternionicResidualOrdinaryStandard_exists_real_detecting_coefficient
   intro j hj
   have detected := quaternionicResidualOrdinaryMovingAction_exists_detecting_neighbor
     n m δ «μ» hμ hδ F π hEval j hj
-  let θ := detected.choose_spec.2.2.choose
-  have hθ := detected.choose_spec.2.2.choose_spec
+  refine detected.elim fun σ hσ ↦ ?_
+  refine hσ.2.2.elim fun θ hθ ↦ ?_
   letI := θ.action
-  let H := hθ.2.2.choose
-  have hne := hθ.2.2.choose_spec
-  refine ⟨detected.choose, detected.choose_spec.1, detected.choose_spec.2.1, θ, hθ.1, hθ.2.1, ?_⟩
+  refine hθ.2.2.elim fun H hne ↦ ?_
+  refine ⟨σ, hσ.1, hσ.2.1, θ, hθ.1, hθ.2.1, ?_⟩
   have hκ := (quaternionicCompactPair_real_points (s + m) s).1
   have hκcont : ∀ a : A, Continuous fun k : K₀ ↦ (κ k).ofConv a :=
     continuous_productPointHom R[s + m] R[s] _ _
@@ -181,8 +217,6 @@ theorem quaternionicResidualOrdinaryStandard_exists_real_detecting_coefficient
       ρ «μ» (F.exponentsAt 0) k (Δ X u) = Δ (α k X) (ρ «μ» (F.exponentsAt 0) k u) := by
     exact (map_sub (ρ «μ» (F.exponentsAt 0) k) (π 1 X u) (π 0 X u)).trans
       (congrArg₂ (· - ·) (hcov 1 k X u) (hcov 0 k X u))
-  let T := SectionThree.algebraicCompactDirectionTensorMap
-    (ρ «μ» (F.exponentsAt 0)) μK jK α Δ hΔ
   have hTensor (k : K₀) (z : U ⊗[ℂ] (P).p) :
       atPoint (κ k).ofConv (originalTensorComodule n m δ) z = (μK.tprod β) k z := by
     induction z using TensorProduct.induction_on with
@@ -199,27 +233,10 @@ theorem quaternionicResidualOrdinaryStandard_exists_real_detecting_coefficient
       (atPoint_natural (κ k).ofConv (P).p.subtype
         ((P).noncompactAdjointComodule_inclusion
           (quaternionicCompactProductAlgebraicPointsSeparate (s + m) s)) X).symm⟩
-  let Q := (i.rTensor μK).comp (Representation.TensorProduct.comm μK β).toIntertwiningMap
-  let J := Q.comp HK
-  let Λ := quaternionicResidualOrdinaryMovingActionTensor n m δ «μ» F π j.toLinearMap
-  have hQ (z : U ⊗[ℂ] (P).p) : T (Q z) = Λ z := by
-    have he : T.toLinearMap.comp Q.toLinearMap = Λ := by
-      apply TensorProduct.ext'
-      intro u X
-      rfl
-    exact LinearMap.congr_fun he z
-  have hD4 : ∃ x : isotypic τ (α.tprod μK), T x ≠ 0 := by
-    by_contra h
-    have hz (t : Fin θ.dim → ℂ) : T (J t) = 0 :=
-      not_ne_iff.mp (fun hn ↦ h ⟨⟨J t, ⟨J ⊗ₜ[ℂ] t, rfl⟩⟩, hn⟩)
-    exact hne (LinearMap.ext fun t ↦ (hQ (H t)).symm.trans (hz t))
   have hex := exists_positive_invariant_form_of_compactPoints κ hκcont θ.action
-  let b := Classical.choose hex
-  have hb := Classical.choose_spec hex
-  exact exists_real_detecting_coefficient_of_evaluated_tensor
-    τ α μK (ρ «μ» (F.exponentsAt 0)) jK Δ T (fun _ _ ↦ rfl)
-    (LinearMap.id : (S «μ» (F.exponentsAt 0)).V →ₗ[ℂ] (S «μ» (F.exponentsAt 0)).V)
-    hD4 b hb.1 hb.2.2 hb.2.1 B hsB hpB hKB
+  refine hex.elim fun b hb ↦ ?_
+  exact real_detecting_of_tensor_component τ α μK β (ρ «μ» (F.exponentsAt 0)) jK
+    Δ hΔ HK i hne b hb.1 hb.2.2 hb.2.1 B hsB hpB hKB
 
 end OriginalCompactReference
 end ClassicalFPP.SectionFive

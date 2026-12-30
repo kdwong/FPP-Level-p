@@ -43,7 +43,7 @@ universe a g
 variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   {L S : Type*} [LieRing L] [LieAlgebra ℂ L] [LieRing S] [LieAlgebra ℂ S]
   (e : (L × S) ≃ₗ⁅ℂ⁆ Q.l)
 
@@ -139,7 +139,7 @@ universe a₁ g₁ w
 variable {A₁ B₁ : Type a₁} {g₁ : Type g₁} [CommRing A₁] [HopfAlgebra ℝ A₁]
   [LieRing g₁] [LieAlgebra ℝ g₁] [FiniteDimensional ℝ g₁] [IsSemisimple ℝ g₁]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₁)] [CommRing B₁] [HopfAlgebra ℂ B₁]
-  {P₁ : CartanPair A₁ g₁} (Q₁ : ProperThetaStableParabolic P₁ B₁)
+  {P₁ : CartanPair A₁ g₁} [P₁.pairCoordinates.Presentation] (Q₁ : ProperThetaStableParabolic P₁ B₁) [Q₁.ambientPair.Presentation]
 
 /-- Let the Levi of `Q₁` be a direct factor of the Levi of `Q`. If
 inclusion and projection preserve the positive subalgebras and the
@@ -157,9 +157,9 @@ theorem leviCharacter_of_productFactor
     (hNr : ∀ x : Q.leviPositiveRootSubalgebra,
       (E.symm x.val).1 ∈ Q₁.leviPositiveRootSubalgebra)
     (hρ : ∀ H, Q.rhoL (i H) = Q₁.rhoL H)
-    (Z : GKModule.{w} Q.leviPair) (ψ : Module.Dual ℂ Q.C.h)
+    (Z : Representations.{w} Q.leviPair) (ψ : Module.Dual ℂ Q.C.h)
     (hZ : Q.HasLeviInfinitesimalCharacter Z ψ)
-    (M : GKModule.{w} Q₁.leviPair) (T : M.V →ₗ[ℂ] Z.V) (hT : Function.Injective T)
+    (M : Representations.{w} Q₁.leviPair) (T : M.V →ₗ[ℂ] Z.V) (hT : Function.Injective T)
     (hLie : ∀ (x : Q₁.l) (v : M.V), T (M.action x v) = Z.action (E (x, 0)) (T v)) :
     Q₁.HasLeviInfinitesimalCharacter M (ψ.comp i.toLinearMap) := by
   obtain ⟨p, hp, hχ⟩ := hZ

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.CoinducedSections
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothFiniteCoinduction
 

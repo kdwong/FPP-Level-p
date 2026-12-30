@@ -45,7 +45,7 @@ universe a g w
 variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 local notation "U" => UniversalEnvelopingAlgebra ℂ
 local notation "Umap" => TauCeti.UniversalEnvelopingAlgebra.map ℂ
@@ -126,7 +126,7 @@ positive subalgebra to the prescribed one gives the native infinitesimal
 character with the corresponding half-sum shift. -/
 theorem leviCharacter_of_innerCartanComparison
     {h : Type*} [LieRing h] [LieAlgebra ℂ h] [LieModule.IsTrivial h h]
-    (X : GKModule.{w} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
+    (X : Representations.{w} Q.leviPair) (lam : Module.Dual ℂ Q.C.h)
     (i : h →ₗ⁅ℂ⁆ Q.l) (N : LieSubalgebra ℂ Q.l)
     (e : Q.l →ₗ⁅ℂ⁆ Q.l) (c : h →ₗ⁅ℂ⁆ Q.C.h)
     (hc : e.comp i = (j).comp c)

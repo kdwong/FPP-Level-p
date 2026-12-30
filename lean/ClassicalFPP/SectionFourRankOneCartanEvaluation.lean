@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeHarishChandraReflection
 
 /-! Rank-one Cartan evaluation with an arbitrary abelian Cartan factor.

@@ -1,3 +1,9 @@
+import ClassicalFPP.OrdinaryParameterFamilyMultiplicity
+import ClassicalFPP.InducingMultiplicityOne
+import ClassicalFPP.OrdinaryParameterMultiplicityOne
+import ClassicalFPP.ParameterCompactIdentifications
+import ClassicalFPP.OrdinaryEvaluationEquivalence
+import ClassicalFPP.HomAlongCoaction
 import ClassicalFPP.OrdinaryInductionGeometry
 import ClassicalFPP.CartanSplitSpectrum
 import ClassicalFPP.SplitAdjointCompactIntersection
@@ -13,7 +19,7 @@ open scoped TensorProduct
 
 set_option autoImplicit false
 set_option quotPrecheck false
-set_option maxHeartbeats 1100000
+set_option maxHeartbeats 165000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
@@ -27,8 +33,8 @@ variable {A₀ B O T g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [CommRing O] [HopfAlgebra ℂ O]
-  [CommRing T] [HopfAlgebra ℂ T] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P}
+  [CommRing T] [HopfAlgebra ℂ T] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P}
   {C : BottomLayerCartan D Q} {alpha : Module.Dual ℂ D.h}
   {G : CartanGeometry Q D C alpha} (J : InductionGeometry G O T)
 
@@ -103,58 +109,26 @@ compact restriction of the inducing representation. -/
 theorem outer_exists_evaluationEquiv
     (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
     (hspan : (N).parabolic.toSubmodule ⊔ P.k.toSubmodule = ⊤)
-    (Z : GKModule.{u} J.leviPair) (ν : Module.Dual ℂ G.splitSpace)
+    (Z : Representations.{u} J.leviPair) (ν : Module.Dual ℂ G.splitSpace)
     {U : Type u} [AddCommGroup U] [Module ℂ U]
     (c : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) U) :
-    let S := J.data.ordinaryFrom Z ν
-    letI := c
-    letI := S.coaction
-    letI : TauCeti.Comodule ℂ O U := TauCeti.Comodule.Corestrict (N).compact.coordinate.toCoalgHom
-    letI := Z.coaction
-    ∃ F : TauCeti.Comodule.Hom ℂ (ℂ ⊗[ℝ] A₀) U S.V ≃ₗ[ℂ] TauCeti.Comodule.Hom ℂ O U Z.V,
-      ∀ f x, F f x = J.data.outer.parameterEvaluation P.preservesBracket
-        (J.data.outerSplit.character ν) Z (f x) := by
-  intro S
-  let χ := J.data.outerSplit.character ν
-  let W := pairCharacterTwist χ (J.data.outer.inflationFunctor.obj Z)
-  let _ := c
-  let _ := S.coaction
-  let _ : TauCeti.Comodule ℂ O U := TauCeti.Comodule.Corestrict (N).compact.coordinate.toCoalgHom
-  let e := J.data.outer.parameterEvaluationCompactHom P.preservesBracket χ Z c
-  have hb := P.ordinaryParameterEvaluation_bijective J.leviPair J.data.outer hA hspan
-    (J.outer_tangent_intersection) χ Z c
-  have he : ∃ F : letI := W.coaction
-        TauCeti.Comodule.Hom ℂ (ℂ ⊗[ℝ] A₀) U S.V ≃ₗ[ℂ] TauCeti.Comodule.Hom ℂ O U W.V,
-      ∀ f x, F f x = J.data.outer.parameterEvaluation P.preservesBracket χ Z (f x) :=
-    ⟨LinearEquiv.ofBijective e hb, fun _ _ ↦ rfl⟩
-  have hc : W.coaction = Z.coaction :=
-    J.data.outer.parameterFibre_coaction_eq χ Z (J.data.outerSplit.compact_trivial ν)
-  rw [hc] at he
-  exact he
+    P.EvaluationIdentifies J.leviPair J.data.outer Z (J.data.outerSplit.character ν) c := by
+  exact P.parameter_evaluation_equiv_at J.leviPair J.data.outer hA hspan J.outer_tangent_intersection
+    Z (J.data.outerSplit.character ν) (J.data.outerSplit.compact_trivial ν) c
 
 /-- An inducing compact map lifts to the ordinary induction with its
 evaluation at the identity prescribed. -/
 theorem outer_exists_compactLift
     (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
     (hspan : (N).parabolic.toSubmodule ⊔ P.k.toSubmodule = ⊤)
-    (Z : GKModule.{u} J.leviPair) (ν : Module.Dual ℂ G.splitSpace)
+    (Z : Representations.{u} J.leviPair) (ν : Module.Dual ℂ G.splitSpace)
     {U : Type u} [AddCommGroup U] [Module ℂ U]
     (c : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) U) (F : U →ₗ[ℂ] Z.V)
     (hF : F.rTensor O ∘ₗ (corestrictRationalComodule (N).compact.coordinate.toCoalgHom c).coact =
       Z.coact ∘ₗ F) :
-    let S := J.data.ordinaryFrom Z ν
-    ∃ f : U →ₗ[ℂ] S.V, f.rTensor (ℂ ⊗[ℝ] A₀) ∘ₗ c.coact = S.coact ∘ₗ f ∧
-      (J.data.outer.parameterEvaluation P.preservesBracket (J.data.outerSplit.character ν) Z).comp f = F := by
-  intro S
-  let _ := c
-  let _ := S.coaction
-  let _ := corestrictRationalComodule (N).compact.coordinate.toCoalgHom c
-  let _ := Z.coaction
-  let F₀ : TauCeti.Comodule.Hom ℂ O U Z.V := ⟨F, hF⟩
-  obtain ⟨E, hE⟩ := J.outer_exists_evaluationEquiv hA hspan Z ν c
-  let I := E.symm F₀
-  refine ⟨I.toLinearMap, I.map_coact, LinearMap.ext fun x ↦ ?_⟩
-  exact (hE I x).symm.trans (congrArg (fun H : TauCeti.Comodule.Hom ℂ O U Z.V ↦ H x) (E.apply_symm_apply F₀))
+    P.EvaluationLifts J.leviPair J.data.outer Z (J.data.outerSplit.character ν) c F := by
+  exact P.parameter_evaluation_lift_at J.leviPair J.data.outer hA hspan J.outer_tangent_intersection
+    Z (J.data.outerSplit.character ν) (J.data.outerSplit.compact_trivial ν) c F hF
 
 /-- The compact multiplicity in ordinary induction equals the inducing
 multiplicity computed with any coordinate restriction equal to the
@@ -163,45 +137,32 @@ theorem outer_compactMultiplicity_eq
     (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
     (hspan : (N).parabolic.toSubmodule ⊔ P.k.toSubmodule = ⊤)
     (β : (ℂ ⊗[ℝ] A₀) →ₐc[ℂ] O) (hβ : (N).compact.coordinate = β)
-    (Z : GKModule.{u} J.leviPair) (ν : Module.Dual ℂ G.splitSpace)
+    (Z : Representations.{u} J.leviPair) (ν : Module.Dual ℂ G.splitSpace)
     {U : Type u} [AddCommGroup U] [Module ℂ U]
     (c : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) U) :
-    let S := J.data.ordinaryFrom Z ν
-    letI := c
-    letI := S.coaction
-    letI := corestrictRationalComodule β.toCoalgHom c
-    letI := Z.coaction
-    Module.finrank ℂ (TauCeti.Comodule.Hom ℂ (ℂ ⊗[ℝ] A₀) U S.V) =
-      Module.finrank ℂ (TauCeti.Comodule.Hom ℂ O U Z.V) := by
-  have h := J.outer_exists_evaluationEquiv hA hspan Z ν c
-  rw [hβ] at h
-  obtain ⟨E, _⟩ := h
-  exact E.finrank_eq
+    P.MultiplicityAgrees J.leviPair J.data.outer Z (J.data.outerSplit.character ν) β c := by
+  exact P.parameter_multiplicity_eq_at J.leviPair J.data.outer hA hspan J.outer_tangent_intersection β hβ
+    Z (J.data.outerSplit.character ν) (J.data.outerSplit.compact_trivial ν) c
 
 /-- The specified compact representation has multiplicity one in the
 outer ordinary induction at every continuous parameter. -/
 def HasOuterCompactMultiplicityOne
-    (Z : GKModule.{u} J.leviPair) {U : Type u} [AddCommGroup U] [Module ℂ U]
+    (Z : Representations.{u} J.leviPair) {U : Type u} [AddCommGroup U] [Module ℂ U]
     (c : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) U) : Prop :=
-  ∀ ν : Module.Dual ℂ G.splitSpace,
-    let S := J.data.ordinaryFrom Z ν
-    letI := c
-    letI := S.coaction
-    Module.finrank ℂ (TauCeti.Comodule.Hom ℂ (ℂ ⊗[ℝ] A₀) U S.V) = 1
+  P.HasParameterFamilyMultiplicityOne J.leviPair J.data.outer Z J.data.outerSplit.character c
 
+set_option diagnostics true in
 /-- Multiplicity one for the inducing compact restriction gives
 multiplicity one throughout the ordinary family. -/
 theorem hasOuterCompactMultiplicityOne_of_inducing
     (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
     (hspan : (N).parabolic.toSubmodule ⊔ P.k.toSubmodule = ⊤)
     (β : (ℂ ⊗[ℝ] A₀) →ₐc[ℂ] O) (hβ : (N).compact.coordinate = β)
-    (Z : GKModule.{u} J.leviPair) {U : Type u} [AddCommGroup U] [Module ℂ U]
+    (Z : Representations.{u} J.leviPair) {U : Type u} [AddCommGroup U] [Module ℂ U]
     (c : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) U)
-    (h : letI := corestrictRationalComodule β.toCoalgHom c
-         letI := Z.coaction
-         Module.finrank ℂ (TauCeti.Comodule.Hom ℂ O U Z.V) = 1) :
-    J.HasOuterCompactMultiplicityOne Z c := by
-  intro ν
-  exact (J.outer_compactMultiplicity_eq hA hspan β hβ Z ν c).trans h
+    (h : CartanPair.InducingMultiplicityOne J.leviPair β Z c) :
+    J.HasOuterCompactMultiplicityOne Z c :=
+  P.parameter_family_multiplicity_one J.leviPair J.data.outer hA hspan J.outer_tangent_intersection
+    β hβ Z J.data.outerSplit.character J.data.outerSplit.compact_trivial c h
 
 end ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry

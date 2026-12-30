@@ -11,13 +11,13 @@ set_option maxHeartbeats 500000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance] LieRing.ofAssociativeRing
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g} (X : GKModule.{u} P)
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation] (X : Representations.{u} P)
 
 /-- A scalar action on the defining coefficient acts with the prescribed
 scalar degree on its homogeneous symmetric coefficient. -/
@@ -56,4 +56,4 @@ theorem symmetricHomogeneous_twist_action_scalar [FiniteDimensional ℂ X.V]
   congr 1
   ring
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

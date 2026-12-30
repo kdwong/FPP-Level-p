@@ -38,7 +38,7 @@ private theorem permutation_unit_diagonal {I : Type*} [Fintype I] [DecidableEq I
   simp only [Matrix.submatrix_apply, id_eq, Matrix.diagonal_apply, σ.symm.injective.eq_iff]
 
 variable (n : ℕ)
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
 local notation "A₀" => compactSymplecticCoordinateAlgebra n
 local notation "A" => ℂ ⊗[ℝ] A₀
 local notation "I" => Fin n

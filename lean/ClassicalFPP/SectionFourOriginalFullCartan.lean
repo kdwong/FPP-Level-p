@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.SignedSymplecticDiagonal
 import ClassicalFPP.SectionFourOriginalCompactWeightData
 
 noncomputable section
@@ -12,15 +13,6 @@ set_option backward.isDefEq.respectTransparency.types true
 namespace ClassicalFPP.SectionFour
 
 attribute [local instance] LieRing.ofAssociativeRing
-
-def nativeSignedDiagonal {I : Type*} (v : I → ℂ) : I ⊕ I → ℂ :=
-  Sum.elim v (fun i ↦ -v i)
-
-theorem symplecticLevi_diagonal_matrix {I : Type*} [Fintype I] [DecidableEq I] (v : I → ℂ) :
-    (symplecticLevi (Matrix.diagonal v)).val = Matrix.diagonal (nativeSignedDiagonal v) := by
-  change Matrix.fromBlocks (Matrix.diagonal v) 0 0 (-(Matrix.diagonal v).transpose) = _
-  rw [Matrix.diagonal_transpose, Matrix.diagonal_neg, Matrix.fromBlocks_diagonal]
-  rfl
 
 def complexSymplecticDiagonalCartan (I : Type*) [Fintype I] [DecidableEq I] :
     LieSubalgebra ℂ (LieAlgebra.Symplectic.sp I ℂ) where
@@ -52,13 +44,6 @@ private theorem signed_diagonal_separates {I : Type*} [DecidableEq I]
   · have hij : i ≠ j := fun he ↦ hpq (congrArg Sum.inr he)
     exact ⟨Pi.single i 1, by simp [nativeSignedDiagonal, hij.symm]⟩
 
-private theorem diagonal_matrix_bracket {I : Type*} [Fintype I] [DecidableEq I]
-    (v : I → ℂ) (X : Matrix I I ℂ) (p q : I) :
-    ⁅Matrix.diagonal v, X⁆ p q = (v p - v q) * X p q := by
-  change (Matrix.diagonal v * X - X * Matrix.diagonal v) p q = _
-  rw [Matrix.sub_apply, Matrix.diagonal_mul, Matrix.mul_diagonal]
-  ring
-
 theorem complexSymplecticDiagonalCartan_isCartan (I : Type*) [Fintype I] [DecidableEq I] :
     (complexSymplecticDiagonalCartan I).IsCartanSubalgebra := by
   let a := complexSymplecticDiagonalCartan I
@@ -76,7 +61,7 @@ theorem complexSymplecticDiagonalCartan_isCartan (I : Type*) [Fintype I] [Decida
     (a.mem_normalizer_iff' X).mp hX Y hY
   have hz := hYX hpq
   change ⁅Y.val, X.val⁆ p q = 0 at hz
-  rw [symplecticLevi_diagonal_matrix, diagonal_matrix_bracket] at hz
+  rw [symplecticLevi_diagonal_matrix, symplectic_diagonal_bracket] at hz
   exact (mul_eq_zero.mp hz).resolve_left (sub_ne_zero.mpr hv)
 
 private theorem cartan_comap_complex_equiv {V W : Type*}

@@ -281,7 +281,7 @@ theorem lemma47TwoLineWall_normalizedEvaluation
     (hx : w x (σ (.inl b)) < w x (σ (.inl a)))
     {J₀ : Type} [Fintype J₀] (c : J₀ → ℝ) (hcpos : ∀ k, 0 < c k) (t : J₀ → ℂ)
     (hpos₀ : 0 < w x (σ (.inl a))) (hpos₁ : 0 < w x (σ (.inl b)))
-    (Z : GKModule (L x))
+    (Z : Representations (L x))
     (hZ : ∀ (Y : planeLie) (hY : Y.val 1 0 = 0) z,
       Z.action ((N).parabolicData.projection ⟨(lemma47TwoLineWallLie e ε y hc) Y, lemma47TwoLineWallLie_upper e ε x y hc hx Y hY⟩) z = 0) :
     let hL := lemma47SplitWallLevi_preservesBracket y

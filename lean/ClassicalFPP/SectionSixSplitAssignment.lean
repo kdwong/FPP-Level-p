@@ -19,7 +19,7 @@ open SectionFour
 universe u
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {F : UnitarySignatureContext P p q}
   {C : UnitaryMatrixCoordinates F} {d : UnitaryBlockDatum p q}
   {B D : Type u} [CommRing B] [HopfAlgebra ℂ B] [CommRing D] [HopfAlgebra ℂ D]
   (Q : C.BlockInductionCoordinates d B D)
@@ -80,15 +80,15 @@ theorem splitElement_differential :
   push_cast
   ring
 
-theorem splitElement_action {W : GKModule.{u} Q.borelPair} (hW : Q.HasInducingCharacter W)
+theorem splitElement_action {W : Representations.{u} Q.borelPair} (hW : Q.HasInducingCharacter W)
     (w : W.V) : W.action (splitElement Q k r) w =
       ((2 : ℂ) * (((d.block k).exponent r + d.splitRho (upperSlot k r) : ℝ) : ℂ)) • w := by
   rw [← splitElement_differential Q k r]
   exact hW.2.1 _ w
 
 theorem genuine_splitElement_action {T : Type u} [CommRing T] [HopfAlgebra ℂ T]
-    {R : PairCoordinates T Q.borel} {π : PairCoordinates.CompactRestriction Q.borelPair R}
-    {z : GroupLike ℂ T} {V : GKModule.{u} R} (hV : HasGenuineInducingCharacter Q π z V)
+    {R : GKCoordinates T Q.borel} [R.Presentation] {π : GKCoordinates.CompactRestriction Q.borelPair R}
+    {z : GroupLike ℂ T} {V : Representations.{u} R} (hV : HasGenuineInducingCharacter Q π z V)
     (w : V.V) : V.action (splitElement Q k r) w =
       ((2 : ℂ) * (((d.block k).exponent r + d.splitRho (upperSlot k r) : ℝ) : ℂ)) • w := by
   rw [hV.2.1, splitElement_trace, zero_div, add_zero, splitElement_differential]

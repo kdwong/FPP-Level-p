@@ -6,7 +6,7 @@ import ClassicalFPP.SectionFourOriginalProductHighestFactors
 
 noncomputable section
 set_option autoImplicit false
-set_option maxHeartbeats 200000
+set_option maxHeartbeats 500000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
@@ -59,9 +59,11 @@ variable (α : Weight p) (β : Weight q) (hα : Antitone α) (hβ : Antitone β)
 local notation "Q" => quaternionicSiegelProperParabolic p q α β hα hβ i₀
 
 theorem quaternionicSiegelLeviType_occurs
-    (θ : CompactType (CompactUnitaryFactorAlgebra p q)) (Z : GKModule.{0} (Q).leviPair) :
+    (θ : CompactType (CompactUnitaryFactorAlgebra p q)) (Z : Representations.{0} (Q).leviPair) :
     (quaternionicSiegelLeviType p q θ).Occurs Z.coaction ↔
       θ.Occurs (quaternionicSiegelUnitaryModule p q α β hα hβ i₀ Z).coaction := by
+  unfold quaternionicSiegelUnitaryModule
+  rw [pairCoordinateTransport_coaction]
   change (quaternionicSiegelLeviType p q θ).Occurs Z.coaction ↔
     (show LeviCompactType S from ⟨θ.dim, θ.action, θ.simple⟩).Occurs
       (corestrictRationalComodule (φ).toBialgHom.toCoalgHom Z.coaction)
@@ -72,9 +74,11 @@ theorem quaternionicSiegelLeviType_occurs
   exact h
 
 theorem quaternionicSiegelLeviType_isotypic
-    (θ : CompactType (CompactUnitaryFactorAlgebra p q)) (Z : GKModule.{0} (Q).leviPair) :
+    (θ : CompactType (CompactUnitaryFactorAlgebra p q)) (Z : Representations.{0} (Q).leviPair) :
     (quaternionicSiegelLeviType p q θ).isotypic Z.coaction =
       θ.isotypic (quaternionicSiegelUnitaryModule p q α β hα hβ i₀ Z).coaction := by
+  unfold quaternionicSiegelUnitaryModule
+  rw [pairCoordinateTransport_coaction]
   change (quaternionicSiegelLeviType p q θ).isotypic Z.coaction =
     (show LeviCompactType S from ⟨θ.dim, θ.action, θ.simple⟩).isotypic
       (corestrictRationalComodule (φ).toBialgHom.toCoalgHom Z.coaction)

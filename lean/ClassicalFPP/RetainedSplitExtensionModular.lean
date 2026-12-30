@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Group.ModularCharacter
 import Mathlib.MeasureTheory.Measure.Haar.MulEquivHaarChar

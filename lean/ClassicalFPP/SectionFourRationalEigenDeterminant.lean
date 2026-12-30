@@ -74,12 +74,12 @@ end Matrices
 
 variable {B g I : Type*} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [Fintype I] [DecidableEq I]
-  {P : PairCoordinates B g}
+  {P : GKCoordinates B g} [P.Presentation]
 
 /-- The actual determinant coefficient is the product of the full
 rational eigencharacters, without a point-separation hypothesis. -/
 theorem pairDeterminantCoefficient_eq_prod_eigenbasis
-    (X : GKModule P) [FiniteDimensional ℂ X.V]
+    (X : Representations P) [FiniteDimensional ℂ X.V]
     (b : Basis I ℂ X.V) (chi : I → B)
     (hb : ∀ i, X.coact (b i) = b i ⊗ₜ[ℂ] chi i) :
     pairDeterminantCoefficient X = ∏ i, chi i := by

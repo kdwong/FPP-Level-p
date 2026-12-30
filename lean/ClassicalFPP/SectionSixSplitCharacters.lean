@@ -23,7 +23,7 @@ universe u
 
 section Determinant
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} (E : GKModule.{u} P) [FiniteDimensional ℂ E.V]
+  {P : GKCoordinates A g} [P.Presentation] (E : Representations.{u} P) [FiniteDimensional ℂ E.V]
   {J : Type u} [Fintype J] [DecidableEq J] (b : Basis J ℂ E.V)
 
 /-- The differential of the constructed determinant power on an actual split matrix. -/
@@ -47,7 +47,7 @@ theorem pair_determinant_split_action_unchanged (s : (Matrix J J ℂ)ˣ)
     (r : J → J) (hr : Function.Involutive r) (t : J → ℝ)
     (ht : ∀ i, t (r i) = -t i) (n : ℕ) (x : g)
     (hx : LinearMap.toMatrix b b (E.action x) = splitCartanMatrix s t)
-    (W : GKModule.{u} P) (v : W.V) :
+    (W : Representations.{u} P) (v : W.V) :
     (pairCharacterTwist (pairDeterminantCharacter E n) W).action x v =
       W.action x v := by
   rw [pairCharacterTwist_action,
@@ -61,8 +61,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (E : GKModule.{u} Q.leviPair) [FiniteDimensional ℂ E.V]
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (E : Representations.{u} Q.leviPair) [FiniteDimensional ℂ E.V]
   {J : Type u} [Fintype J] [DecidableEq J] (b : Basis J ℂ E.V)
 
 /-- The original nilradical normalization and the actual determinant differential

@@ -40,4 +40,4 @@ The comparisons $0\to2$ and $-1\to1$ give constants $1$ and $0$ respectively.
 
 The raising-vector calculation and the ratio of consecutive coefficients are established in the rank-one model.
 
-[`normalized_principal_series_raising_vector`](../../../../../lean/ClassicalFPP/SectionThreeRankOneAction.lean#L247) · [`sl2_upperTriangular_rotation_factorization`](../../../../../lean/ClassicalFPP/SectionThreeSl2Factorization.lean#L24) · [`real_line_pair_degrees`](../../../../../lean/ClassicalFPP/SectionThreeCircle.lean#L53)
+[`normalized_principal_series_raising_vector`](../../../../../lean/ClassicalFPP/SectionThreeRankOneAction.lean#L247) · [`sl2_upperTriangular_rotation_factorization`](../../../../../lean/ClassicalFPP/SectionThreeSl2Factorization.lean#L24) · [`real_line_pair_degrees`](../../../../../lean/ClassicalFPP/SectionThreeCircle.lean#L54)

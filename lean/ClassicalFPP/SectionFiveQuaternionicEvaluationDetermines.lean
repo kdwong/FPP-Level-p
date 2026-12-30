@@ -23,7 +23,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 /-- Evaluation distinguishes compact intertwiners into the given joint module. -/
 def CompactEvaluationDetermines {A g W : Type} [CommRing A] [HopfAlgebra ℂ A]
     [LieRing g] [LieAlgebra ℂ g] [AddCommMonoid W] [Module ℂ W]
-    {P : PairCoordinates A g} (S : GKModule.{0} P) (E : S.V →ₗ[ℂ] W) : Prop :=
+    {P : GKCoordinates A g} [P.Presentation] (S : Representations.{0} P) (E : S.V →ₗ[ℂ] W) : Prop :=
   ∀ (V : Type) [AddCommGroup V] [Module ℂ V] (c : TauCeti.Comodule ℂ A V),
     letI := c
     letI := S.coaction
@@ -32,10 +32,10 @@ def CompactEvaluationDetermines {A g W : Type} [CommRing A] [HopfAlgebra ℂ A]
 private theorem normalizedDetermines {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
     [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {L : PairCoordinates B l}
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{0} L)
     (hs : N.parabolicData.parabolic.toSubmodule ⊔ P.inclusion.range.toSubmodule = ⊤) :
     CompactEvaluationDetermines ((N.parameterFunctor χ hP).obj Z) (N.parameterEvaluation hP χ Z) := by
   intro V _ _ c
@@ -43,7 +43,7 @@ private theorem normalizedDetermines {A B g l : Type} [CommRing A] [HopfAlgebra 
 
 private theorem coordinatesDetermine {A g W U : Type} [CommRing A] [HopfAlgebra ℂ A]
     [LieRing g] [LieAlgebra ℂ g] [AddCommMonoid W] [Module ℂ W] [AddCommMonoid U] [Module ℂ U]
-    {P : PairCoordinates A g} (S : GKModule.{0} P) (E : S.V →ₗ[ℂ] W) (k : W ≃ₗ[ℂ] U)
+    {P : GKCoordinates A g} [P.Presentation] (S : Representations.{0} P) (E : S.V →ₗ[ℂ] W) (k : W ≃ₗ[ℂ] U)
     (h : CompactEvaluationDetermines S E) : CompactEvaluationDetermines S (k.toLinearMap.comp E) := by
   intro V _ _ c f g he
   exact h V c f g fun z ↦ k.injective (he z)

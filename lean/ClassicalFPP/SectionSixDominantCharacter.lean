@@ -51,20 +51,20 @@ theorem dominant_character_of_real_weight (C : PositiveCartan g)
 omit [FiniteDimensional ℂ g] [IsKilling ℂ g] in
 /-- A subquotient inherits the whole central character. -/
 theorem subquotient_character {A : Type} [CommRing A] [HopfAlgebra ℂ A]
-    {P : PairCoordinates A g} {Y X : GKModule.{0} P}
+    {P : GKCoordinates A g} [P.Presentation] {Y X : Representations.{0} P}
     {χ : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ g) →ₐ[ℂ] ℂ}
     (hχ : HasInfinitesimalCharacter X.action χ)
-    (h : GKModule.IsSubquotient Y X) :
+    (h : Representations.IsSubquotient Y X) :
     HasInfinitesimalCharacter Y.action χ := by
   obtain ⟨W, i, q, hi, hq⟩ := h
   have hw : HasInfinitesimalCharacter W.action χ := by
-    refine hχ.of_injective (GKModule.linearMap i) hi (fun u v ↦ ?_)
+    refine hχ.of_injective (Representations.linearMap i) hi (fun u v ↦ ?_)
     let _ := W.envelopingModule
     let _ := X.envelopingModule
-    exact (GKModule.envelopingLinearMap (GKModule.morphism_intertwines i)).map_smul u v
-  refine hw.of_surjective (GKModule.linearMap q) hq (fun u v ↦ ?_)
+    exact (Representations.envelopingLinearMap (Representations.morphism_intertwines i)).map_smul u v
+  refine hw.of_surjective (Representations.linearMap q) hq (fun u v ↦ ?_)
   let _ := W.envelopingModule
   let _ := Y.envelopingModule
-  exact (GKModule.envelopingLinearMap (GKModule.morphism_intertwines q)).map_smul u v
+  exact (Representations.envelopingLinearMap (Representations.morphism_intertwines q)).map_smul u v
 
 end ClassicalFPP.SectionSix

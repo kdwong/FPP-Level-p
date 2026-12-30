@@ -1,0 +1,19 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.OrthogonalLabelCharacters
+
+#print axioms ClassicalFPP.BottomLayerCartan.occurs_of_highest_vector
+#print axioms ClassicalFPP.CartanPair.compactDifferential_conjugate
+#print axioms ClassicalFPP.ABPTV.ReflectionPair.coordinate_tangent_onto
+#print axioms ClassicalFPP.ABPTV.ReflectionPair.restricted_action
+#print axioms ClassicalFPP.SectionNine.compact_swap_matrix
+#print axioms ClassicalFPP.SectionNine.compact_swap_equiv
+#print axioms ClassicalFPP.SectionNine.TypeBD.Matrices.lastCartan_weight
+#print axioms ClassicalFPP.SectionNine.TypeBD.Matrices.positive_lastCartan
+#print axioms ClassicalFPP.SectionNine.TypeBD.Matrices.lastReflection_cartan
+#print axioms ClassicalFPP.SectionNine.TypeBD.Matrices.lastReflection_positive
+#print axioms ClassicalFPP.SectionNine.TypeBD.Matrices.last_reflection_of_matrix
+#print axioms ClassicalFPP.SectionNine.TypeBD.Matrices.reflected_highest_vector
+#print axioms ClassicalFPP.SectionNine.TypeBD.Matrices.occurrence_in_orthogonal_restriction
+#print axioms ClassicalFPP.SectionNine.TypeBD.Matrices.opposite_orientation_of_label
+#print axioms ClassicalFPP.SectionNine.TypeBD.Matrices.shortBranching_of_labels
+#print axioms ClassicalFPP.ABPTV.OrthogonalLabelCharacters.characters

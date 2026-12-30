@@ -94,6 +94,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- The actual diagonal point varying only the prescribed paired line. -/
 def quaternionicResidualOrdinaryAxisPoint (i : Fin s) (z : ℂˣ) : B →ₐ[ℂ] ℂ :=

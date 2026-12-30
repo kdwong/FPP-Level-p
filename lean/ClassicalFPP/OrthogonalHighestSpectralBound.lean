@@ -1,3 +1,4 @@
+import ClassicalFPP.HighestGradingCoinvariants
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalIsotropicHighestWeights
 
 noncomputable section
@@ -105,6 +106,6 @@ theorem orthogonal_highest_diagonal_weight_upper [LieModule.IsIrreducible ℂ �
       ⨆ p, (LieModule.toEnd ℂ 𝔤[opp] 𝔤[opp] G).eigenspace (-α p) := by
     simpa only [α, neg_sub] using orthogonal_negative_le_diagonal_eigenspaces opp ho h g hg
   exact realPart_le_of_nonnegative_lowering_weights _ _ (orthogonalPairingNegative_sup_borel opp h hh)
-    G α hα hn z v hv hvG (orthogonal_borel_eigenline_of_highest opp ho h hh hinj v hd hp) u w hw hwG
+    G α hn z v hv hvG (orthogonal_borel_eigenline_of_highest opp ho h hh hinj v hd hp) hα u w hw hwG
 
 end ClassicalFPP

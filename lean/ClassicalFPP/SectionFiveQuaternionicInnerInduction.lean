@@ -1,73 +1,22 @@
-import ClassicalFPP.SectionFiveQuaternionicFamilyTransport
-import ClassicalFPP.SectionFiveQuaternionicFamilyParabolic
-import ClassicalFPP.CorestrictionTensor
-import ClassicalFPP.SectionFiveExchangeHighestCasimir
-import ClassicalFPP.SectionFiveQuaternionicMovingReference
-import ClassicalFPP.SectionFiveQuaternionicOrdinaryTensorFactorAction
-import ClassicalFPP.SectionFiveQuaternionicOrdinaryFiniteMultiplicity
-import ClassicalFPP.SectionFiveQuaternionicCompactRealPair
-import ClassicalFPP.SectionFiveExchangeReverseFibre
-import ClassicalFPP.SectionFiveExchangeLowestFrobenius
-import ClassicalFPP.SectionFiveExchangeOrderedCasimir
-import ClassicalFPP.SectionFiveQuaternionicEndLineCorrection
-import ClassicalFPP.SectionFiveQuaternionicSelectedDeformation
-import ClassicalFPP.SectionFiveQuaternionicProposition52
-import ClassicalFPP.SectionFiveQuaternionicMovingActionCore
-import ClassicalFPP.SectionThreeAlgebraicDeformation
-import ClassicalFPP.SectionThreeSelectedQuotientForm
-import ClassicalFPP.SectionFiveQuaternionicKnappSteinInput
-import ClassicalFPP.SectionFiveQuaternionicOrdinaryCanonicalLevi
-import ClassicalFPP.SectionFiveQuaternionicOrdinaryCompactPointSeparation
-import ClassicalFPP.SectionFiveQuaternionicOrdinaryMatrixTrace
-import ClassicalFPP.SectionFiveQuaternionicOrdinaryCoefficientInduction
-import ClassicalFPP.SectionFiveExchangeSignedDegree
-import ClassicalFPP.SectionFiveExchangeComplementCartan
-import ClassicalFPP.SectionFiveExchangeAmbientCore
-import ClassicalFPP.SectionFiveQuaternionicFirstEndCore
-import ClassicalFPP.SectionFiveQuaternionicEndFrobeniusTypes
-import ClassicalFPP.SectionFiveQuaternionicDefiningIrreducible
-import ClassicalFPP.SectionFiveQuaternionicCompactFactorPoints
-import ClassicalFPP.SectionFiveQuaternionicCompactness
-import ClassicalFPP.SectionFiveQuaternionicProductDecompositionAllRanks
-import ClassicalFPP.SectionFiveQuaternionicFactorHighestAllRanks
-import ClassicalFPP.SectionFiveQuaternionicFrobeniusDetectingFactor
-import ClassicalFPP.SectionFiveQuaternionicOrdinarySymplecticAction
-import ClassicalFPP.SectionFiveQuaternionicOrdinaryCompactProductIntertwiners
+import AlgebraicFPP.Symplectic.QuaternionicCoarseData
+import AlgebraicFPP.Symplectic.LeviRestrictionSquare
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryRestriction
-import ClassicalFPP.SectionFiveQuaternionicUntwistedHighestLift
-import ClassicalFPP.SectionFiveQuaternionicLocalFrobeniusRestriction
-import ClassicalFPP.SectionFiveQuaternionicDetectedLocalTypes
-import ClassicalFPP.RationalKillingFixed
-import ClassicalFPP.RationalCompactGKModule
-import TauCeti.Algebra.Lie.Sl2.Classification
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.WeylWeightMultiplicity
-import ClassicalFPP.SymplecticFiniteDiagonalKilling
-import ClassicalFPP.SectionFourLemma47ParabolicTangent
-import ClassicalFPP.OrdinaryInductionKernelTrace
-import ClassicalFPP.OrdinaryInductionStages
+import ClassicalFPP.SectionFiveQuaternionicOrdinaryCompactPointSeparation
 import ClassicalFPP.SectionFourContentStagesRelativeData
-import ClassicalFPP.SectionFourFilteredDeterminant
 import ClassicalFPP.SectionFourPairCoordinateTransport
-import ClassicalFPP.SectionFourSplitFlagCrossings
-import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Data.Fin.Rev
-import Mathlib.Order.Preorder.Finite
-import Mathlib.Order.Interval.Finset.Fin
-import Mathlib.Algebra.Group.End
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.Tactic.Module
-import ClassicalFPP.TensorColinearFactor
-import ClassicalFPP.SectionFiveInductionMultiplicity
+import ClassicalFPP.SectionFiveQuaternionicFamilyParabolic
+import ClassicalFPP.OrdinaryHalfDensityFromTrace
+import ClassicalFPP.CorestrictionTensor
+import SharedGK.Modules.Subpairs
+
 noncomputable section
 open CategoryTheory CategoryTheory.Limits LieAlgebra Representation UniversalEnvelopingAlgebra
 open Langlands.RealCoveringGroups ClassicalFPP.SectionSix ClassicalFPP.RationalComodule
 open ClassicalFPP.SectionFour
-open AlgebraicGeometry Scheme Langlands.AlgebraicGeometry
-open scoped TensorProduct CategoryTheory.MonObj BigOperators Quaternion DirectSum
+open scoped TensorProduct CategoryTheory.MonObj BigOperators Classical
 
 set_option autoImplicit false
 set_option quotPrecheck false
-set_option Elab.async false
 set_option cleanup.letToHave false
 set_option maxRecDepth 4096
 set_option backward.isDefEq.respectTransparency true
@@ -96,8 +45,8 @@ compact restriction determines the inner normalized induction. -/
 private theorem stage_of_relative_parabolic
     {A B C g : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [CommRing C] [HopfAlgebra ℂ C] [LieRing g] [LieAlgebra ℂ g]
-    {P : PairCoordinates A g} {coarse fine : LieSubalgebra ℂ g}
-    {Kc : PairCoordinates B coarse} {Kf : PairCoordinates C fine}
+    {P : GKCoordinates A g} [P.Presentation] {coarse fine : LieSubalgebra ℂ g}
+    {Kc : GKCoordinates B coarse} [Kc.Presentation] {Kf : GKCoordinates C fine} [Kf.Presentation]
     (Nc : OrdinaryInduction.NormalizedData P Kc)
     (Nf : OrdinaryInduction.NormalizedData P Kf)
     (R : SectionFour.RelativeNormalizedInductionData
@@ -117,7 +66,7 @@ private theorem stage_of_relative_parabolic
   let inner := OrdinaryInduction.normalizedDataOfTraceZero
     (A := B) (B := C) (g := coarse) (l := fine) (P := Kc) (L := Kf) R ht
   let trivialCharacter {B L : Type} [CommRing B] [HopfAlgebra ℂ B]
-      [LieRing L] [LieAlgebra ℂ L] (P : PairCoordinates B L) : PairCharacter P :=
+      [LieRing L] [LieAlgebra ℂ L] (P : GKCoordinates B L) : PairCharacter P :=
     { value := 1
       differential := 0
       adjoint := by
@@ -147,7 +96,7 @@ private theorem stage_of_relative_parabolic
       zeroCharacter_differential := fun _ ↦ rfl }
   exact ⟨stage, rfl⟩
 
-set_option maxHeartbeats 18000000 in
+set_option maxHeartbeats 2900000 in
 /-- Nested parabolics and the corresponding inclusion of compact
 centralizer ideals yield the normalized ordinary induction in the
 coarse Levi with the prescribed fine inclusion. -/
@@ -161,29 +110,10 @@ theorem quaternionicOrdinary_exists_inner_induction (s m : ℕ) (c : Fin s → �
     let d₀ := quaternionicResidualRegularParameters s
     quaternionicLieCentralizerHopfIdeal (s + m) s (H c) ≤
       quaternionicLieCentralizerHopfIdeal (s + m) s (H d₀) →
-    (∀ {B C D V : Type} [CommRing B] [HopfAlgebra ℂ B]
-        [CommRing C] [HopfAlgebra ℂ C] [CommRing D] [HopfAlgebra ℂ D]
-        [AddCommGroup V] [Module ℂ V] (φ : B →ₐc[ℂ] C) (ψ : C →ₐc[ℂ] D)
-        (χ : B →ₐc[ℂ] D) (he : ψ.comp φ = χ) (c : TauCeti.Comodule ℂ B V),
-        corestrictRationalComodule ψ.toCoalgHom (corestrictRationalComodule φ.toCoalgHom c) =
-          corestrictRationalComodule χ.toCoalgHom c) →
-    (∀ {B C D : Type} [CommRing B] [HopfAlgebra ℂ B]
-        [CommRing C] [HopfAlgebra ℂ C] [CommRing D] [HopfAlgebra ℂ D]
-        (φ : B →ₐc[ℂ] C) (ψ : C →ₐc[ℂ] D) (χ : B →ₐc[ℂ] D)
-        (he : ψ.comp φ = χ) (z : AlgebraicGroupLieAlgebra ℂ D),
-        coordinateTangentMap φ (coordinateTangentMap ψ z) = coordinateTangentMap χ z) →
-    (∀ {B C V W : Type} [CommRing B] [HopfAlgebra ℂ B]
-        [CommRing C] [HopfAlgebra ℂ C] [AddCommGroup V] [Module ℂ V]
-        [AddCommGroup W] [Module ℂ W] (φ : B →ₐc[ℂ] C)
-        (c : TauCeti.Comodule ℂ B V) (d : TauCeti.Comodule ℂ B W)
-        (j : V →ₗ[ℂ] W) (hj : (j.rTensor B).comp c.coact = d.coact.comp j),
-        (j.rTensor C).comp (corestrictRationalComodule φ.toCoalgHom c).coact =
-          (corestrictRationalComodule φ.toCoalgHom d).coact.comp j) →
     ∃ stage : QuaternionicOrdinaryCoarseStage s m c,
       stage.fineInclusion = LieSubalgebra.inclusion hFineLeCoarse := by
   classical
   intro g₀ g H d₀ hIdeal
-  intro hCorestrictComp hTangentComp hRestrictAdjoint
   have hComposeColinear {B V W Z : Type} [AddCommGroup B] [Module ℂ B]
       [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
       [AddCommGroup Z] [Module ℂ Z] (f : V →ₗ[ℂ] W) (j : W →ₗ[ℂ] Z)
@@ -232,17 +162,17 @@ theorem quaternionicOrdinary_exists_inner_induction (s m : ℕ) (c : Fin s → �
     @Module.Flat.of_free ℂ Bfine _ _ _ (Module.Free.of_divisionRing ℂ Bfine)
   have hLcAdjoint : (Lc.incl.toLinearMap.rTensor Bfine).comp Qc.adjoint.coact =
       Af.adjoint.coact.comp Lc.incl.toLinearMap := by
-    have hj := hRestrictAdjoint compactRestriction Kc.adjoint
+    have hj := QuaternionicRay.restrict_adjoint compactRestriction Kc.adjoint
       (quaternionicLieCentralizerAmbientPair (s + m) s (H c)).adjoint Lc.incl.toLinearMap
       (quaternionicResidualOrdinaryLeviPair_adjoint s m c)
-    have he := hCorestrictComp _ compactRestriction rfine hCompactSquare
+    have he := QuaternionicRay.corestrict_comp _ compactRestriction rfine hCompactSquare
       (originalQuaternionicSymplecticCartanPair (s + m) s).adjoint
     exact hj.trans (congrArg (fun c : TauCeti.Comodule ℂ Bfine g ↦
       c.coact.comp Lc.incl.toLinearMap) he)
   have hLcTangent (D : AlgebraicGroupLieAlgebra ℂ Bfine) :
       (Qc.inclusion D).val = Af.inclusion D :=
     congrArg (originalQuaternionicSymplecticCartanPair (s + m) s).inclusion
-      (hTangentComp _ compactRestriction rfine hCompactSquare D)
+      (QuaternionicRay.tangent_comp _ compactRestriction rfine hCompactSquare D)
   have hStable (point : Bfine →ₐ[ℂ] ℂ) (v : Lc) (hv : v ∈ Srel) :
       atPoint point Qc.adjoint v ∈ Srel := by
     let vf : Df := ⟨v.val, hv⟩
@@ -252,7 +182,7 @@ theorem quaternionicOrdinary_exists_inner_induction (s m : ℕ) (c : Fin s → �
       Df.incl.toLinearMap (quaternionicResidualOrdinaryParabolicPair_adjoint s m d₀) vf
     exact (congrArg (fun z : g ↦ z ∈ Df) (hc.symm.trans hf)).mpr
       (atPoint point Pf.adjoint vf).property
-  let relativePair : PairCoordinates Bfine Srel :=
+  let relativePair : GKCoordinates Bfine Srel :=
     { inclusion :=
         { toLinearMap := Qc.inclusion.toLinearMap.codRestrict Srel.toSubmodule (fun D ↦ by
             change (Qc.inclusion D).val ∈ Df
@@ -280,8 +210,9 @@ theorem quaternionicOrdinary_exists_inner_induction (s m : ℕ) (c : Fin s → �
   have hAmbientDifferential (D : AlgebraicGroupLieAlgebra ℂ Bfine) (v : g) :
       LinearMap.tensorComponent (tangentFunctional Bfine D) (Af.adjoint.coact v) =
         ⁅Af.inclusion D, v⁆ :=
-    (LinearMap.congr_fun
-      ((quaternionicResidualOrdinaryAdjointModule s m d₀).differential D) v).symm
+    ABPTV.compactRestriction_differential
+      (P := originalQuaternionicSymplecticCartanPair (s + m) s)
+      (quaternionicLieCentralizerRestrictionPair (s + m) s (H d₀)) D v
   have hFineDifferential := adjointDifferential_of_injective Af Pf Df.incl
     Subtype.val_injective (quaternionicResidualOrdinaryParabolicPair_inclusion s m d₀)
       (quaternionicResidualOrdinaryParabolicPair_adjoint s m d₀) hAmbientDifferential
@@ -296,6 +227,11 @@ theorem quaternionicOrdinary_exists_inner_induction (s m : ℕ) (c : Fin s → �
     EnvelopingCoaction.preservesBracket_of_injective _ _
       (quaternionicResidualOrdinaryAmbient_preservesBracket s m d₀)
         Lc.incl Subtype.val_injective hLcAdjoint
+  letI : Qc.Presentation := GKCoordinates.Presentation.subalgebra
+    (P := Af) (U := Lc) (quaternionicResidualOrdinaryCompactPresentation s m d₀)
+    Qc (LieHom.ext hLcTangent) hLcAdjoint
+  letI : relativePair.Presentation := GKCoordinates.Presentation.subalgebra
+    (P := Qc) (U := Srel) inferInstance relativePair (LieHom.ext fun _ ↦ rfl) hRelativeAdjoint
   let relativeProjection := (quaternionicResidualOrdinaryLeviProjection s m d₀).comp toFine
   let relativeData : SectionFour.RelativeNormalizedInductionData
       (A := quaternionicResidualOrdinaryCompactCoordinates s m c) (B := Bfine)

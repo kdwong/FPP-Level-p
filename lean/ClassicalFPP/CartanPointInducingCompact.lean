@@ -1,4 +1,5 @@
-import ClassicalFPP.OrdinaryConjugateGeometry
+import SharedGK.Modules.Basic
+import AlgebraicFPP.OrdinaryFlagGeometry
 import ClassicalFPP.PointTangentConjugation
 import ClassicalFPP.CartanCompactKillingForm
 
@@ -20,8 +21,8 @@ theorem cartanPoint_fixedInducingCompact
     [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
     [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
     [CommRing B] [HopfAlgebra ℂ B]
-    (P : CartanPair A₀ g₀) {P₁ : PairCoordinates B (ℂ ⊗[ℝ] g₀)}
-    (r : PairCoordinates.CompactRestriction P.pairCoordinates P₁)
+    (P : CartanPair A₀ g₀) {P₁ : GKCoordinates B (ℂ ⊗[ℝ] g₀)}
+    (r : GKCoordinates.CompactRestriction P.pairCoordinates P₁)
     (e : (ℂ ⊗[ℝ] g₀) ≃ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] g₀))
     (k : WithConv ((ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ)) (hB : AlgebraicPointsSeparate B)
     (he : ∀ x, e x = atPoint k.ofConv P.pairCoordinates.adjoint x)
@@ -49,8 +50,8 @@ theorem cartanInvolution_fixedInducingCompact
     [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
     [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
     [CommRing B] [HopfAlgebra ℂ B]
-    (P : CartanPair A₀ g₀) {P₁ : PairCoordinates B (ℂ ⊗[ℝ] g₀)}
-    (r : PairCoordinates.CompactRestriction P.pairCoordinates P₁)
+    (P : CartanPair A₀ g₀) {P₁ : GKCoordinates B (ℂ ⊗[ℝ] g₀)}
+    (r : GKCoordinates.CompactRestriction P.pairCoordinates P₁)
     (k : WithConv ((ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ))
     (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
     (hk : ∀ q, k * q = q * k)

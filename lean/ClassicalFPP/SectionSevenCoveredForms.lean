@@ -21,10 +21,10 @@ variable {A₁ A₂ B g₁ g₂ g : Type}
   [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g₁] [LieAlgebra ℂ g₁] [LieRing g₂] [LieAlgebra ℂ g₂]
   [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g}
-  {P₁ : PairCoordinates (ℂ ⊗[ℝ] A₁) g₁} {P₂ : PairCoordinates (ℂ ⊗[ℝ] A₂) g₂}
+  {P : GKCoordinates B g} [P.Presentation]
+  {P₁ : GKCoordinates (ℂ ⊗[ℝ] A₁) g₁} [P₁.Presentation] {P₂ : GKCoordinates (ℂ ⊗[ℝ] A₂) g₂} [P₂.Presentation]
   {Γ : PairConjugation P} {γ₁ : PairConjugation P₁} {γ₂ : PairConjugation P₂}
-  {Z : GKModule.{0} P} {J : GKModule.{0} P₁} {W : GKModule.{0} P₂}
+  {Z : Representations.{0} P} {J : Representations.{0} P₁} {W : Representations.{0} P₂}
 
 local notation "Bprod" => ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂)
 local notation "Pprod" => productPairCoordinates P₁ P₂
@@ -44,7 +44,7 @@ theorem factor_form :
   obtain ⟨k,hs,hc,hr⟩ := points
   obtain ⟨F,_,hF,_⟩ := reductiveProduct_hermitian_forms_of_equiv γ₁ γ₂ L.conjugation
     L.compatible L.pull G (by rwa [he]) k hs hc hr J W hJ ha L.tensor L.bijective L.action
-  exact ⟨F,GKModule.InvariantHermitianForm.pair_nondegenerate_of_irreducible k hs hr F hJ hF⟩
+  exact ⟨F,Representations.InvariantHermitianForm.pair_nondegenerate_of_irreducible k hs hr F hJ hF⟩
 
 include hb hJ ha points in
 /-- The same exterior vector and the same real scalar compare the

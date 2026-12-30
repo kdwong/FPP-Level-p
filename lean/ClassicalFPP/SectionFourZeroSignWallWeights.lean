@@ -11,8 +11,9 @@ open scoped TensorProduct
 set_option quotPrecheck false
 set_option autoImplicit false
 set_option cleanup.letToHave false
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option Elab.async false
 
 namespace ClassicalFPP.SectionFour
 
@@ -22,15 +23,52 @@ private local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin 
 private local instance (n : ℕ) :
     IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_complexification
 
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
+set_option maxHeartbeats 620000
+
 private theorem wallParity_cases (k : ℕ) (hk : k < 2) : (k : ℤ) = 0 ∨ (k : ℤ) = 1 := by
   omega
+
+/-- Injectivity of the operator on a given compact multiplicity space
+under the normalization on the weight space of weight $b$. -/
+abbrev WallMultiplicityInjective
+    {A g : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
+    {P : GKCoordinates A g} [P.Presentation] (X : Representations.{0} P)
+    {W : Type} [AddCommGroup W] [Module ℂ W] (ε : X.V →ₗ[ℂ] W)
+    (j : RealPlane.planeLie →ₗ⁅ℂ⁆ g) (b : ℤ)
+    {V : Type} [AddCommGroup V] [Module ℂ V] (c : TauCeti.Comodule ℂ A V) : Prop :=
+    ∀ {Y : Representations.{0} P} (F : X ⟶ Y) (ε' : Y.V →ₗ[ℂ] W),
+      (∀ x ∈ (X.action (j RealPlane.planeH)).eigenspace (b : ℂ),
+        ε' (Representations.linearMap F x) = ε x) →
+      letI := c
+      letI := X.coaction
+      ∀ G G' : TauCeti.Comodule.Hom ℂ A V X.V,
+        (∀ v, Representations.linearMap F (G v) = Representations.linearMap F (G' v)) → G = G'
+
+abbrev WallCircleCriterion
+    {A g : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
+    {P : GKCoordinates A g} [P.Presentation] (X : Representations.{0} P)
+    {W : Type} [AddCommGroup W] [Module ℂ W] (ε : X.V →ₗ[ℂ] W)
+    (j : RealPlane.planeLie →ₗ⁅ℂ⁆ g) (d : AlgebraicGroupLieAlgebra ℂ A)
+    (b : ℤ)
+    {V : Type} [AddCommGroup V] [Module ℂ V] (c : TauCeti.Comodule ℂ A V)
+    (point : ℂˣ → (A →ₐ[ℂ] ℂ)) : Prop :=
+    let E : Module.End ℂ V := letI := c; coactComponent (tangentFunctional A d) (M := V)
+    P.inclusion d = j RealPlane.planeH →
+    (⨆ k : ℤ, ⨆ _ : -2 ≤ k ∧ k ≤ 2, E.eigenspace (k : ℂ)) = ⊤ →
+    (∀ (k : ℤ) (v : V), v ∈ E.eigenspace (k : ℂ) → ∀ z : ℂˣ,
+      atPoint (point z) c v = ((z : ℂ) ^ k) • v) →
+    WallMultiplicityInjective X ε j b c
 
 /-- On each circle character, inducing evaluation detects the image
 of a compact map and the opposite parity contributes zero. Apply the
 rank-one criterion with the coefficient space still arbitrary. -/
 private theorem rankOne_of_circleEvaluation
     {A g : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    {P : PairCoordinates A g} (X : GKModule.{0} P)
+    {P : GKCoordinates A g} [P.Presentation] (X : Representations.{0} P)
     {W : Type} [AddCommGroup W] [Module ℂ W] (ε : X.V →ₗ[ℂ] W)
     (j : RealPlane.planeLie →ₗ⁅ℂ⁆ g) (d : AlgebraicGroupLieAlgebra ℂ A)
     (b : ℤ) (hb : b = 0 ∨ b = 1) (u : ℝ) (hu : 1 < u) {s : ℂ} (hs : s = (u : ℂ))
@@ -43,20 +81,9 @@ private theorem rankOne_of_circleEvaluation
       letI := X.coaction
       ∀ G : TauCeti.Comodule.Hom ℂ A V X.V,
         (ε (G v) = 0 → G v = 0) ∧ (k % 2 ≠ b → G v = 0)) :
-    let E : Module.End ℂ V := letI := c; coactComponent (tangentFunctional A d) (M := V)
-    P.inclusion d = j RealPlane.planeH →
-    (⨆ k : ℤ, ⨆ _ : -2 ≤ k ∧ k ≤ 2, E.eigenspace (k : ℂ)) = ⊤ →
-    (∀ (k : ℤ) (v : V), v ∈ E.eigenspace (k : ℂ) → ∀ z : ℂˣ,
-      atPoint (point z) c v = ((z : ℂ) ^ k) • v) →
-    ∀ {Y : GKModule.{0} P} (F : X ⟶ Y) (ε' : Y.V →ₗ[ℂ] W),
-      (∀ x ∈ (X.action (j RealPlane.planeH)).eigenspace (b : ℂ),
-        ε' (GKModule.linearMap F x) = ε x) →
-      letI := c
-      letI := X.coaction
-      ∀ G G' : TauCeti.Comodule.Hom ℂ A V X.V,
-        (∀ v, GKModule.linearMap F (G v) = GKModule.linearMap F (G' v)) → G = G' := by
+    WallCircleCriterion X ε j d b c point := by
   subst s
-  intro E hd hspan hcharacters Y F ε' hnorm
+  refine fun hd hspan hcharacters {Y} F ε' hnorm ↦ ?_
   refine signRankOne_compactMultiplicity_injective_of_sourceEvaluation
     F j d hd b hb u hu ε ε' hsource c hspan ?_ ?_ ?_
   · exact fun G k v hv ↦ (hweight k v (hcharacters k v hv) G).1
@@ -141,18 +168,8 @@ theorem zeroSignFlagStage_rankOneFactor_injective {p q : Idx}
     let hn : p ≠ q := fun h ↦ (ne_of_lt hpq) (congrArg (w a) h)
     let rankOne := zeroSignFlagWallRankOneLieHom c hc hn
     let b : ℤ := zeroSignWallParity U p q
-    let E : Module.End ℂ V := letI := dV; TauCeti.Comodule.coactComponent (tangentFunctional C tangent) («M» := V)
-    (Q).inclusion tangent = rankOne RealPlane.planeH →
-    (⨆ k : ℤ, ⨆ _ : -2 ≤ k ∧ k ≤ 2, E.eigenspace (k : ℂ)) = ⊤ →
-    (∀ (k : ℤ) (v : V), v ∈ E.eigenspace (k : ℂ) → ∀ z : ℂˣ,
-      atPoint (zeroSignWallCirclePoint c hc hn z) dV v = ((z : ℂ) ^ k) • v) →
-    ∀ {Y : GKModule.{0} Q} (F : X ⟶ Y) (ε' : Y.V →ₗ[ℂ] ℂ),
-      (∀ x ∈ (X.action (rankOne RealPlane.planeH)).eigenspace (b : ℂ),
-        ε' (GKModule.linearMap F x) = ε x) →
-      letI := dV
-      letI := X.coaction
-      ∀ g g' : TauCeti.Comodule.Hom ℂ C V X.V,
-        (∀ v, GKModule.linearMap F (g v) = GKModule.linearMap F (g' v)) → g = g' := by
+    WallCircleCriterion («A» := C) («g» := ↥(L)) («P» := Q) X (W := Z.V)
+      ε rankOne tangent b dV (zeroSignWallCirclePoint c hc hn) := by
   intro Z ξ hQ X ε hn rankOne b
   have hb := wallParity_cases _ (zeroSignWallParity_lt_two U p q)
   have hsource := zeroSignFlagStageInner_upperTriangular_evaluation a c f hf ha
@@ -160,9 +177,10 @@ theorem zeroSignFlagStage_rankOneFactor_injective {p q : Idx}
   have hweight := zeroSignFlagStage_compactMap_circleWeight a c f hf ha h
     (p := p) (q := q) hpq hc hs ν U dV
   unfold zeroSignWallCorootParameter at huν
-  have htest := rankOne_of_circleEvaluation («P» := Q) X (W := Z.V) ε rankOne tangent b hb u hu huν
-    dV (zeroSignWallCirclePoint c hc hn) hsource hweight
-  exact htest
+  refine rankOne_of_circleEvaluation («P» := Q) («A» := C) («g» := ↥(L)) X (W := Z.V) ε rankOne tangent b hb u hu huν
+    dV (zeroSignWallCirclePoint c hc hn) hsource ?_
+  intro k v hv
+  exact hweight k v hv
 
 include h in
 /-- At an actual complementary wall the bound can be checked at one
@@ -187,13 +205,8 @@ theorem zeroSignFlagStage_rankOneFactor_injective_of_pointTwo {p q : Idx}
     (∀ (k : ℤ) (v : V), v ≠ 0 →
       atPoint (zeroSignWallCirclePoint c hc hn (Units.mk0 2 (by norm_num))) dV v =
         ((2 : ℂ) ^ k) • v → -2 ≤ k ∧ k ≤ 2) →
-    ∀ {Y : GKModule.{0} Q} (F : X ⟶ Y) (ε' : Y.V →ₗ[ℂ] ℂ),
-      (∀ x ∈ (X.action (rankOne RealPlane.planeH)).eigenspace (b : ℂ),
-        ε' (GKModule.linearMap F x) = ε x) →
-      letI := dV
-      letI := X.coaction
-      ∀ g g' : TauCeti.Comodule.Hom ℂ C V X.V,
-        (∀ v, GKModule.linearMap F (g v) = GKModule.linearMap F (g' v)) → g = g' := by
+    WallMultiplicityInjective («A» := C) («g» := ↥(L)) («P» := Q) X (W := Z.V)
+      ε rankOne b dV := by
   intro Z ξ hQ X ε hn rankOne b hbound
   let φ := zeroSignWallCircleCoordinate c hc hn
   let d := coordinateTangentMap φ (diagonalLaurentTangent (0 : Fin 1))

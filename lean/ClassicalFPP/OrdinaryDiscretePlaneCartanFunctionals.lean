@@ -24,7 +24,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 namespace DiscretePlaneTensorRealization
 
 variable {B g I : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [Fintype I] [DecidableEq I] {P : PairCoordinates B g} {Z : GKModule P}
+    [Fintype I] [DecidableEq I] {P : GKCoordinates B g} [P.Presentation] {Z : Representations P}
     {k : I → ℕ} {plane : I → g →ₗ⁅ℂ⁆ planeLie}
     {compact : I → planeOrthogonalCoordinateAlgebra →ₐc[ℂ] B} {chi : GroupLike ℂ B}
     (R : DiscretePlaneTensorRealization Z k plane compact chi)
@@ -221,7 +221,7 @@ universe u
 variable {O g Q : Type u} [CommRing O] [HopfAlgebra ℝ O]
     [LieRing g] [LieAlgebra ℂ g] [Fintype Q] [DecidableEq Q]
     (F : Q → Type u) [∀ q, Fintype (F q)] [∀ q, DecidableEq (F q)]
-    {P : PairCoordinates (ℂ ⊗[ℝ] O) g} (D : LinearLeviCoordinates F P)
+    {P : GKCoordinates (ℂ ⊗[ℝ] O) g} [P.Presentation] (D : LinearLeviCoordinates F P)
 
 /-- Each traceless plane operator has a lift supported in its own
 actual ordinary Levi factor. -/

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.Algebra.Lie.Classical
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.Data.Real.Basic

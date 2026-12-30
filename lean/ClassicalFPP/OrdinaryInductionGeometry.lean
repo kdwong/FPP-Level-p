@@ -20,8 +20,8 @@ variable {A₀ B O T g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [CommRing O] [HopfAlgebra ℂ O]
-  [CommRing T] [HopfAlgebra ℂ T] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P}
+  [CommRing T] [HopfAlgebra ℂ T] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P}
   {C : BottomLayerCartan D Q} {alpha : Module.Dual ℂ D.h}
 
 local notation "g" => ℂ ⊗[ℝ] g₀
@@ -35,8 +35,10 @@ The split projection is the same Killing-orthogonal projection on both
 ordinary parabolics. No representation-theoretic comparison is a field. -/
 structure InductionGeometry (G : CartanGeometry Q D C alpha)
     (O T : Type u) [CommRing O] [HopfAlgebra ℂ O] [CommRing T] [HopfAlgebra ℂ T] where
-  leviPair : PairCoordinates O G.levi
-  cartanPair : PairCoordinates T G.cartan
+  leviPair : GKCoordinates O G.levi
+  cartanPair : GKCoordinates T G.cartan
+  [leviPresentation : leviPair.Presentation]
+  [cartanPresentation : cartanPair.Presentation]
   data : ComparisonData Q leviPair cartanPair G.splitSpace
   ordinaryGrading : G.cartan
   ordinaryGrading_real : ∃ Y : g₀, ordinaryGrading.val = (1 : ℂ) ⊗ₜ[ℝ] Y
@@ -102,6 +104,8 @@ structure InductionGeometry (G : CartanGeometry Q D C alpha)
     data.outerSplit.projection X = splitProjection X.val
 
 namespace InductionGeometry
+
+attribute [instance] leviPresentation cartanPresentation
 
 variable {G : CartanGeometry Q D C alpha} (I : InductionGeometry G O T)
 

@@ -1,6 +1,6 @@
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryStandardModule
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryFullCoefficientCoordinates
-import ClassicalFPP.OrdinaryInductionCoefficientTwist
+import AlgebraicFPP.Symplectic.QuaternionicMemberTransport
 
 /-! The actual standard module is normalized induction of the full Levi coefficient. -/
 
@@ -21,7 +21,7 @@ namespace ClassicalFPP.SectionFive
 attribute [local instance] LieRing.ofAssociativeRing
 
 private theorem pairCharacter_eq {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g} (χ ψ : PairCharacter P)
+    [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} (χ ψ : PairCharacter P)
     (hv : χ.value = ψ.value) (hd : χ.differential = ψ.differential) : χ = ψ := by
   cases χ
   cases ψ
@@ -32,7 +32,7 @@ private theorem pairCharacter_eq {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
 private theorem finiteSum_pullback
     {B g l J : Type*} [CommRing B] [HopfAlgebra ℂ B] [Fintype J]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates B g} {Q : PairCoordinates B l}
+    {P : GKCoordinates B g} {Q : GKCoordinates B l}
     (χ : J → PairCharacter Q) (hχ : ∀ j, ((χ j).value : B) = 1)
     (p : g →ₗ⁅ℂ⁆ l) (hp : p.comp P.inclusion = Q.inclusion)
     (ha : (p.toLinearMap.rTensor B).comp P.adjoint.coact = Q.adjoint.coact.comp p.toLinearMap) :
@@ -69,6 +69,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- The prescribed parabolic parameter is exactly the pullback of the
 full actual Levi character, with the compensating degree in every line. -/
@@ -86,15 +88,11 @@ theorem quaternionicResidualOrdinaryStandardParameters_eq_levi_pullback
 /-- The previously constructed actual standard module is normalized
 ordinary induction of the full actual Levi coefficient. The isomorphism
 quotes the character-twist identity for the existing induction functor. -/
-def quaternionicResidualOrdinaryStandardModule_coefficientIso
-    (lam : Weight s) (x : Fin s → ℝ) :
-    quaternionicResidualOrdinaryStandardModule s m lam x ≅
-      ((N).functor (P).preservesBracket).obj
-        (quaternionicResidualOrdinaryNormalizedCoefficient s m lam x) := by
-  change (((N).parameterFunctor (quaternionicResidualOrdinaryStandardParameters s m lam x)
-    (P).preservesBracket).obj (Z lam)) ≅ _
-  rw [quaternionicResidualOrdinaryStandardParameters_eq_levi_pullback s m lam x]
-  exact (N).parameterInductionTwistIso (P).preservesBracket
-    (quaternionicResidualOrdinaryLeviParameters s m lam x) (Z lam)
+abbrev quaternionicResidualOrdinaryStandardModule_coefficientIso
+    (lam : Weight s) (x : Fin s → ℝ) :=
+  quaternionicOrdinaryMemberIso s m d
+    (quaternionicResidualOrdinaryLeviParameters s m lam x)
+    (quaternionicResidualOrdinaryStandardParameters s m lam x)
+    (quaternionicResidualOrdinaryStandardParameters_eq_levi_pullback s m lam x) (Z lam)
 
 end ClassicalFPP.SectionFive

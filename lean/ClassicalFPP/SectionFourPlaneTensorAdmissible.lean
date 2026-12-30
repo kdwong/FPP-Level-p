@@ -15,7 +15,7 @@ open SectionFour.RealPlane
 
 variable {B g I : Type} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [Fintype I] [DecidableEq I]
-  {P : PairCoordinates B g} {X : GKModule.{0} P}
+  {P : GKCoordinates B g} [P.Presentation] {X : Representations.{0} P}
   {plane : I → g →ₗ⁅ℂ⁆ planeLie}
   {compact : I → planeOrthogonalCoordinateAlgebra →ₐc[ℂ] B} {χ : GroupLike ℂ B}
 

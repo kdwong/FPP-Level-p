@@ -42,6 +42,6 @@ Ordering the two rows, pairing the additional sites and cancelling the residual 
 
 ## Lean verification
 
-[`original_lemma51_all_ranks`](../../../../../lean/ClassicalFPP/SectionFiveQuaternionicLemma51.lean#L72) · [`original_proposition52`](../../../../../lean/ClassicalFPP/SectionFiveQuaternionicProposition52.lean#L40) · [`realPart_le_of_nonnegative_lowering_weights`](../../../../../lean/ClassicalFPP/HighestGradingCoinvariants.lean#L124) · [`tensor_sum_eigenvalue_realPart_le`](../../../../../lean/ClassicalFPP/TensorEigenvalueBound.lean#L65) · [`exists_moving_line`](../../../../../lean/ClassicalFPP/SectionFiveGap.lean#L27) · [`moving_line_bound`](../../../../../lean/ClassicalFPP/SectionFiveGap.lean#L59)
+[`original_lemma51_all_ranks`](../../../../../lean/ClassicalFPP/SectionFiveQuaternionicLemma51.lean#L101) · [`original_proposition52`](../../../../../lean/ClassicalFPP/SectionFiveQuaternionicProposition52.lean#L66) · [`realPart_le_of_nonnegative_lowering_weights`](../../../../../lean/ClassicalFPP/HighestGradingCoinvariants.lean#L124) · [`tensor_sum_eigenvalue_realPart_le`](../../../../../lean/ClassicalFPP/TensorEigenvalueBound.lean#L65) · [`exists_moving_line`](../../../../../lean/ClassicalFPP/SectionFiveGap.lean#L27) · [`moving_line_bound`](../../../../../lean/ClassicalFPP/SectionFiveGap.lean#L59)
 
 [Detailed supporting calculations in the previous edition](https://github.com/kdwong/FPP-Level-p/blob/a154e110e38b134a0390572b1a9e6cd74979d71c/docs/knowledge/nodes/ClassicalFPP.Foundations/section_five_proofs.md)

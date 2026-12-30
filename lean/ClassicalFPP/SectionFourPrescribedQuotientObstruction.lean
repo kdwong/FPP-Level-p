@@ -1,6 +1,9 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourTrivialLineDeformation
 
 noncomputable section
+open Langlands.HarishChandra
 
 open LieAlgebra Langlands.RealCoveringGroups CategoryTheory Representation TauCeti.Comodule
 open ClassicalFPP.RationalComodule
@@ -38,12 +41,13 @@ local notation "g₀" => LieAlgebra.Symplectic.sp (Fin rank) ℝ
 local notation "Ray" => Set.Ici (0 : ℝ)
 local notation "zeroRay" => (⟨0, Set.mem_Ici.mpr (le_refl (0 : ℝ))⟩ : Ray)
 
-
+set_option maxHeartbeats 1250000 in
+set_option maxRecDepth 2400 in
 /-- An irreducible family containing the stated compact type cannot be
 substituted for the prescribed quotient solely on the basis of occurrence.
 The signs in the conclusion exclude every one-dimensional initial term. -/
 theorem PrescribedTrivialLineSignConclusion.finrank_ne_one
-    {δ : CompactType C} {Q : Ray → GKModule (P).pairCoordinates}
+    {δ : CompactType C} {Q : Ray → Representations (P).pairCoordinates}
     {η : Fin rank → ℤ} {μ : Fin n → ℤ}
     {hlen : (positiveIndices μ).card - p + rank ≤ n}
     (h : PrescribedTrivialLineSignConclusion δ Q η μ m p hlen) :
@@ -71,13 +75,12 @@ set_option maxRecDepth 2400 in
 restriction on the selected family even under the separation inequalities. -/
 theorem prescribedKnappStein_initial_finrank_ne_one
     (k : Fin R → ℕ) (hk₂ : ∀ i, 2 ≤ k i)
-    {W : Type} [AddCommGroup W] [Module ℂ W]
-    (H : HarishChandraAction (originalSymplecticCartanPair m) W) (hH : H.IsIrreducible)
-    (hHpos : H.IsUnitarizable)
-    (uH : W) (huH : uH ≠ 0)
+    (H : HC.{0} (splitSymplecticPresentation m).pair) (hH : (ABPTV.inCoordinates (splitSymplecticPresentation m) H).IsIrreducible)
+    (hHpos : ABPTV.IsUnitarizable (splitSymplecticPresentation m) H)
+    (uH : H.obj.V) (huH : uH ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m H.compactAction X uH = (((m + 1 : ℕ) : ℂ) * X.trace) • uH)
-    (hlower : ∀ X : symmetricMatrices (Fin m), H.lieAction
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) H).coaction X uH = (((m + 1 : ℕ) : ℂ) * X.trace) • uH)
+    (hlower : ∀ X : symmetricMatrices (Fin m), H.obj.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower X)) uH = 0)
     (δ : CompactType C) (η : Fin rank → ℤ)
     (hδ : (originalNativeCompactWeightData rank).IsHighestWeight δ (τweight η))
@@ -97,7 +100,7 @@ theorem prescribedKnappStein_initial_finrank_ne_one
     (hsign : ∀ i, |(t (.inr (.inl i))).re| ≤ ℓ)
     (hfixed : ∀ i ∉ S, |(t (.inr (.inr i))).re| ≤ ℓ)
     (ht : ∀ i, conj (t i) = t i)
-    (Q : Ray → GKModule (P).pairCoordinates)
+    (Q : Ray → Representations (P).pairCoordinates)
     (hQ : ∀ v, (Q v).IsIrreducible)
     (hlowest : ∀ v, δ.Occurs (Q v).coaction)
     (hfin : HasFiniteMultiplicities (Q zeroRay).coaction)
@@ -108,7 +111,7 @@ theorem prescribedKnappStein_initial_finrank_ne_one
           w (lemma47SplitAxis I e d) i < w (lemma47SplitAxis I e d) j),
       let hk : ∀ i, 0 < k i := fun i ↦ lt_of_lt_of_le (by decide) (hk₂ i)
       Nonempty (PrescribedTrivialLineKnappSteinData e d hd he S k t s href
-        (lemma47SplitInducingCoefficient e d hd he (m + 1) k hk H.toGKModule) δ Q)) :
+        (lemma47SplitInducingCoefficient e d hd he (m + 1) k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)) δ Q)) :
     Module.finrank ℂ (Q zeroRay).V ≠ 1 := by
   exact (proposition410_trivialLine_algebraic e k hk₂ H hH hHpos uH huH hscalar hlower
     δ η hδ e₀ hη S a ha t μ hμ hp hm hlen hηshift ℓ h hℓ hgap hmℓ hmoving hplane hsign

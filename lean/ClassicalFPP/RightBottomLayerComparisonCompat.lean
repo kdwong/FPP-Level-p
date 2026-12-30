@@ -3,7 +3,7 @@ import ClassicalFPP.AmbientBottomLayerImagePositive
 noncomputable section
 
 open CategoryTheory Opposite Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -17,7 +17,7 @@ variable {A₀ B g₀ ι κ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
@@ -27,11 +27,11 @@ variable {A₀ B g₀ ι κ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) (hB : AlgebraicPointsSeparate B)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
   (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-  (Z : GKModule.{0} Q.leviPair) (hreal : P.AdjointDefinedOverReal)
+  (Z : Representations.{0} Q.leviPair) (hreal : P.AdjointDefinedOverReal)
   (bZ : Z.InvariantHermitianForm (Q.leviPairConjugation hreal))
-  [EnoughProjectives (GKModule.{0} Q.ambientPair)]
-  [EnoughProjectives (GKModule.{0} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (GKModule.{0} (Q.compactLieAtLeviGroup hC))]
+  [EnoughProjectives (Representations.{0} Q.ambientPair)]
+  [EnoughProjectives (Representations.{0} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (Representations.{0} (Q.compactLieAtLeviGroup hC))]
 
 local notation "BP" => PairHecke.bernsteinDerived D hD hDfin S hS hSfin
   Q.compactPairRestriction P.preservesBracket Q.ambient_preservesBracket Q.degree
@@ -63,7 +63,7 @@ local notation "δP" => PairHecke.derivedHermitianComparisonNatIso D hD hDfin S 
   (CompactHecke.integralAtTrivial_one D hD i₀ h₀)
   ℓB (CompactHecke.integralAtTrivial_left S hS j₀ hj₀)
   (CompactHecke.integralAtTrivial_one S hS j₀ hj₀)
-  (GKModule.hermitianInductionComparison Q.compactPairRestriction
+  (Representations.hermitianInductionComparison Q.compactPairRestriction
     P.preservesBracket Q.ambient_preservesBracket γP hC γQ hB
     (fun _ ↦ rfl) (fun a ↦ Eq.symm (Q.compactLeviCoordinateConjugation_apply hreal a))
     (PairHecke.bernsteinCompletedAdjunction D hD hDfin S hS hSfin
@@ -75,7 +75,7 @@ local notation "FP" => PairHecke.bernsteinDerivedFormMap D hD hDfin S hS hSfin
   Q.compactPairRestriction P.preservesBracket Q.ambient_preservesBracket γP hC γQ hB
 local notation "HP" => restrictedHermitianDualFunctor γP hC P.preservesBracket
 
-omit [EnoughProjectives (GKModule.{0} (Q.compactOppositeParabolicPair hC hB))] in
+omit [EnoughProjectives (Representations.{0} (Q.compactOppositeParabolicPair hC hB))] in
 /-- The ambient and compact middle-degree comparisons commute with
 restriction for the fixed determinant normalization. -/
 theorem compactMiddleComparison_compatible
@@ -84,11 +84,11 @@ theorem compactMiddleComparison_compatible
     (hE₀ : Q.IsMiddleCompactComparison D hD hDfin S hS hSfin hC hB
       i₀ h₀ j₀ hj₀ (Q.compactLeviOppositeDualDeterminant hC hB φ) E₀)
     (E : BP ≅ RP)
-    (hE : ∀ Y : GKModule.{0} Q.ambientPair,
+    (hE : ∀ Y : Representations.{0} Q.ambientPair,
       (ResK).map (E.hom.app Y) =
         (Q.bernsteinZuckermanMiddle_compactNatIso D hD hDfin S hS hSfin
           hC hB i₀ h₀ j₀ hj₀ (Q.compactLeviOppositeDualDeterminant hC hB φ)).hom.app Y)
-    (I : GKModule.{0} Q.ambientPair) :
+    (I : Representations.{0} Q.ambientPair) :
     (ResK).map (E.hom.app I) ≫ ((zD) Q.degree).hom.app I =
       ((bD) Q.degree).hom.app I ≫ E₀.hom.app ((ResM).obj I) := by
   have hrest := Q.bernsteinZuckermanMiddle_compactCoefficient_restriction

@@ -1,3 +1,7 @@
+import AlgebraicFPP.Symplectic.LeviTensorLinearMap
+import SharedGK.Modules.Basic
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourAdaptedNativeBlockSpectrum
 import ClassicalFPP.SectionFourContentTransformParameterShift
 import ClassicalFPP.SectionFourContentTransformFactors
@@ -7,6 +11,7 @@ import ClassicalFPP.SectionFourCoarseSelectedSpectralGap
 /-! The ambient spectral gap on an actual chosen transformed-content factor. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Matrix Module LieAlgebra Langlands.RealCoveringGroups CategoryTheory
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct Classical
@@ -23,6 +28,30 @@ attribute [local instance] LieRing.ofAssociativeRing
 private local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
 private local instance (n : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   isKilling_complexification
+
+private theorem real_matrix_character_of_affine_row
+    {m : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]
+    (d : Matrix (Fin m) (Fin m) ℂ →ₗ⁅ℂ⁆ Module.End ℂ V)
+    (z : Fin m → ℂ) (a : Fin m → ℝ) (x : Fin m → ℂ) (b : ℝ)
+    (hx : ∀ i, (x i).im = 0) (hz : ∀ i, z i = (a i : ℂ) * x i + (b : ℂ))
+    (h : ∃ π : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ (Matrix (Fin m) (Fin m) ℂ)) →ₐ[ℂ]
+        UniversalEnvelopingAlgebra ℂ (matrixDiagonalLie m),
+      IsMatrixLowerCartanProjection m π ∧ HasInfinitesimalCharacter d (matrixShiftedCartanCharacter m π z)) :
+    ∃ (π : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ (Matrix (Fin m) (Fin m) ℂ)) →ₐ[ℂ]
+        UniversalEnvelopingAlgebra ℂ (matrixDiagonalLie m)) (row : Fin m → ℝ),
+      IsMatrixLowerCartanProjection m π ∧
+      HasInfinitesimalCharacter d (matrixShiftedCartanCharacter m π (fun i ↦ (row i : ℂ))) ∧
+      ∀ i, (row i : ℂ) = (a i : ℂ) * x i + (b : ℂ) := by
+  obtain ⟨π,hπ,hchar⟩ := h
+  let y := fun i ↦ (z i).re
+  have he (i : Fin m) : (y i : ℂ) = z i := by
+    apply Complex.ext
+    · rfl
+    · rw [hz, Complex.add_im, Complex.mul_im]
+      simp only [Complex.ofReal_im, hx, mul_zero, zero_mul, add_zero]
+  refine ⟨π, y, hπ, ?_, fun i ↦ (he i).trans (hz i)⟩
+  rw [show (fun i ↦ (y i : ℂ)) = z from funext he]
+  exact hchar
 
 variable (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (F : ℝ → ℝ)
   (hmono : Monotone F) (hodd : ∀ x, F (-x) = -F x)
@@ -44,9 +73,9 @@ local notation "δ" => contentLevelDelta c a
 /-- The actual twisted factor's signed block coordinates are the signed
 ambient parameter coordinates plus the proved exterior-level translation. -/
 theorem contentTransformFactor_signed_ambient_spectrum
-    (Z : GKModule (Q).leviPair) (lam : Module.Dual ℂ (Q).C.h)
+    (Z : Representations (Q).leviPair) (lam : Module.Dual ℂ (Q).C.h)
     (hZ : (Q).HasLeviInfinitesimalCharacter Z lam)
-    (Y : GKModule.{0} (P₁)) {W : Type*} [AddCommGroup W] [Module ℂ W]
+    (Y : Representations.{0} (P₁)) {W : Type*} [AddCommGroup W] [Module ℂ W]
     (T : Y.V ⊗[ℂ] W →ₗ[ℂ] (pairCharacterTwist χ Z).V) (hT : Function.Injective T)
     (hLie : ∀ (x : originalRotationLeviLie m (t)) (y : Y.V) (w : W),
       T (Y.action x y ⊗ₜ[ℂ] w) =
@@ -71,43 +100,25 @@ theorem contentTransformFactor_signed_ambient_spectrum
   push_cast
   exact eq_sub_of_add_eq hi
 
-variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
-  (I : BottomLayerInput (contentTransformBottomLayerCartan n μ hμ F hmono hodd hs) X)
-  (h23 : Theorem23Statement (originalSymplecticCartanPair n))
+variable (X : HC.{0} (splitSymplecticPresentation n).pair)
+  (I : ABPTV.BottomLayerInput (contentTransformBottomLayerCartan n μ hμ F hmono hodd hs) X)
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair n))
 local notation "Z" => I.selectedLevi h23
 local notation "Ψ" => (Z).parameter + (Q).rhoU
 local notation "Factors" => ContentTransformSelectedLeviFactors n μ hμ F hmono hodd hs (C) X I h23 a ha
 
-/-- The actual selected twisted factor has real infinitesimal character
-before any choice of unitary block datum. The row is given in the native
-height order; its central character acts through the standard matrix
-coordinates of the original factor. -/
-theorem contentTransformSelectedFactor_real_matrix_character
-    (Λ : Module.Dual ℂ (originalNativeFullCartan n))
-    (hχ : X.HasInfinitesimalCharacter ((Q).C.centralCharacter Λ))
-    (hΛ : ∀ i, ((b).repr Λ i).im = 0)
-    (S : Factors) :
-    ∃ (π : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ (Matrix (Fin m) (Fin m) ℂ)) →ₐ[ℂ]
-        UniversalEnvelopingAlgebra ℂ (matrixDiagonalLie m))
-      (row : Fin m → ℝ),
+set_option maxHeartbeats 2950000 in
+private theorem selected_ordered_character (S : Factors) :
+    let lam := (Z).parameter + pairCharacterCartanShift (Q) (χ)
+    let E := contentLocalNativeOrderedProductLieEquiv c a ha μ hμ
+    let C₁ := contentLocalNativeOrderedCartan c a ha μ hμ
+    let Λ₁ := productMatrixParameterRow (Q) m E C₁ rfl lam
+    ∃ π : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ (Matrix (Fin m) (Fin m) ℂ)) →ₐ[ℂ]
+        UniversalEnvelopingAlgebra ℂ (matrixDiagonalLie m),
       IsMatrixLowerCartanProjection m π ∧
       HasInfinitesimalCharacter (S.Y.action.comp (contentLocalNativeFactorLieEquiv c a ha).symm.toLieHom)
-        (matrixShiftedCartanCharacter m π (fun i ↦ (row i : ℂ))) ∧
-      ∀ i, (row i : ℂ) = (compactFactorSigns p q (order i) : ℂ) *
-        (b).repr (Ψ) ((axes).symm (.inl (order i))) + (δ : ℂ) := by
+        (matrixShiftedCartanCharacter m π Λ₁) := by
   let Z₁ := pairCharacterTwist χ (Z).inducing
-  let hsep : ∀ (i : Fin m) (j : Fin (contentLocalComplementSet c a).card),
-      c ((axes).symm (.inl i)) ≠ c ((axes).symm (.inr j)) :=
-    fun i j hij ↦ contentLocalProductAxes_abs_disjoint c a ha i j (congrArg abs hij)
-  let φ := compactLeviProductComplexHopfEquiv c (axes) hsep
-  letI := productRationalTensor S.Y.coaction S.W.coaction
-  letI := corestrictRationalComodule
-    («C» := ℂ ⊗[ℝ] compactLeviCoordinateAlgebra n c)
-    («D» := ℂ ⊗[ℝ] (compactLeviCoordinateAlgebra m (t) ⊗[ℝ]
-      compactLeviCoordinateAlgebra (contentLocalComplementSet c a).card
-        (c ∘ (axes).symm ∘ Sum.inr))) φ.toBialgHom.toCoalgHom
-    Z₁.coaction
   let lam := (Z).parameter + pairCharacterCartanShift (Q) (χ)
   let E := contentLocalNativeOrderedProductLieEquiv c a ha μ hμ
   let C₁ := contentLocalNativeOrderedCartan c a ha μ hμ
@@ -122,37 +133,16 @@ theorem contentTransformSelectedFactor_real_matrix_character
   have hY : HasInfinitesimalCharacter d (matrixShiftedCartanCharacter m π Λ₁) := by
     apply tensorFactor_hasInfinitesimalCharacter d
       (Z₁.action.comp (E.toLieHom.comp (LieHom.inl ℂ (Matrix (Fin m) (Fin m) ℂ) _)))
-      S.E.toLinearMap S.E_bijective.1 ?_ w hw _ hchar
+      S.tensorLinearMap S.tensorLinearMap_bijective.1 ?_ w hw _ hchar
     intro A u v
     let x := (contentLocalNativeOrderedFactorLieEquiv c a ha μ hμ).symm A
     have hE : E (A, 0) = contentLeviProductLieJoin c axes (x, 0) := by
       change contentLeviProductLieJoin c axes
         ((contentLocalNativeFactorLieEquiv c a ha).symm (Matrix.reindexLieEquiv (order) A), 0) = _
       simp [x, contentLocalNativeOrderedFactorLieEquiv, LieEquiv.symm_trans]
-    have he := S.E_lie x 0 u v
-    change (S.E.toLinearMap (S.Y.action x u ⊗ₜ[ℂ] v + u ⊗ₜ[ℂ] S.W.action 0 v) : Z₁.V) =
-      Z₁.action (contentLeviProductLieJoin c axes (x, 0))
-        (S.E.toLinearMap (u ⊗ₜ[ℂ] v)) at he
-    simp only [map_zero, LinearMap.zero_apply, TensorProduct.tmul_zero, add_zero] at he
-    simp only [d, LieHom.comp_apply, LieEquiv.coe_toLieHom, LieHom.inl_apply, hE]
-    change S.E.toLinearMap (S.Y.action x u ⊗ₜ[ℂ] v) =
-      Z₁.action (contentLeviProductLieJoin c axes (x, 0))
-        (S.E.toLinearMap (u ⊗ₜ[ℂ] v))
-    exact he
-  have hΨ := (contentTransform_selected_real_absoluteSpectrum n μ hμ F hmono hodd hs
-    X I h23 I.irreducible Λ hχ hΛ).1
-  have hrow (i : Fin m) : Λ₁ i = (compactFactorSigns p q (order i) : ℂ) *
-      (b).repr (Ψ) ((axes).symm (.inl (order i))) + (δ : ℂ) :=
-    contentTransformFullParameter_matrix_row n μ hμ F hmono hodd hs a ha (Z).parameter i
-  have him (i : Fin m) : (Λ₁ i).im = 0 := by
-    rw [hrow, Complex.add_im, Complex.mul_im]
-    simp [hΨ]
-  let row := fun i ↦ (Λ₁ i).re
-  have hreal (i : Fin m) : (row i : ℂ) = Λ₁ i := by
-    apply Complex.ext
-    · simp [row]
-    · simp [him]
-  refine ⟨π, row, hπ, ?_, fun i ↦ (hreal i).trans (hrow i)⟩
+    have he := S.tensorLinearMap_left x u v
+    have hh := congrArg (fun z ↦ Z₁.action z (S.tensorLinearMap (u ⊗ₜ[ℂ] v))) hE
+    exact he.trans hh.symm
   have hstandard := matrix_hasInfinitesimalCharacter_reindex d _ hY (order).symm
   have hd : d.comp (Matrix.reindexLieEquiv (order).symm).toLieHom =
       S.Y.action.comp (contentLocalNativeFactorLieEquiv c a ha).symm.toLieHom := by
@@ -162,7 +152,40 @@ theorem contentTransformSelectedFactor_real_matrix_character
         S.Y.action ((contentLocalNativeFactorLieEquiv c a ha).symm A) u
     simp [contentLocalNativeOrderedFactorLieEquiv, LieEquiv.symm_trans]
   rw [hd] at hstandard
-  simpa only [hreal] using hstandard
+  exact ⟨π, hπ, hstandard⟩
+
+/-- The actual selected twisted factor has real infinitesimal character
+before any choice of unitary block datum. The row is given in the native
+height order; its central character acts through the standard matrix
+coordinates of the original factor. -/
+theorem contentTransformSelectedFactor_real_matrix_character
+    (Λ : Module.Dual ℂ (originalNativeFullCartan n))
+    (hχ : HasInfinitesimalCharacter X.obj.lieAction ((Q).C.centralCharacter Λ))
+    (hΛ : ∀ i, ((b).repr Λ i).im = 0)
+    (S : Factors) :
+    ∃ (π : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ (Matrix (Fin m) (Fin m) ℂ)) →ₐ[ℂ]
+        UniversalEnvelopingAlgebra ℂ (matrixDiagonalLie m))
+      (row : Fin m → ℝ),
+      IsMatrixLowerCartanProjection m π ∧
+      HasInfinitesimalCharacter (S.Y.action.comp (contentLocalNativeFactorLieEquiv c a ha).symm.toLieHom)
+        (matrixShiftedCartanCharacter m π (fun i ↦ (row i : ℂ))) ∧
+      ∀ i, (row i : ℂ) = (compactFactorSigns p q (order i) : ℂ) *
+        (b).repr (Ψ) ((axes).symm (.inl (order i))) + (δ : ℂ) := by
+  let lam := (Z).parameter + pairCharacterCartanShift (Q) (χ)
+  let E := contentLocalNativeOrderedProductLieEquiv c a ha μ hμ
+  let C₁ := contentLocalNativeOrderedCartan c a ha μ hμ
+  let Λ₁ := productMatrixParameterRow (Q) m E C₁ rfl lam
+  have hstandard := selected_ordered_character n μ hμ F hmono hodd hs a ha X I h23 S
+  have hΨ := (contentTransform_selected_real_absoluteSpectrum n μ hμ F hmono hodd hs
+    X I h23 I.irreducible Λ hχ hΛ).1
+  have hrow (i : Fin m) : Λ₁ i = (compactFactorSigns p q (order i) : ℂ) *
+      (b).repr (Ψ) ((axes).symm (.inl (order i))) + (δ : ℂ) :=
+    contentTransformFullParameter_matrix_row n μ hμ F hmono hodd hs a ha (Z).parameter i
+  exact real_matrix_character_of_affine_row
+    (S.Y.action.comp (contentLocalNativeFactorLieEquiv c a ha).symm.toLieHom) Λ₁
+    (fun i ↦ compactFactorSigns p q (order i))
+    (fun i ↦ (b).repr (Ψ) ((axes).symm (.inl (order i)))) δ
+    (fun i ↦ hΨ _) hrow hstandard
 
 /-- The genuine selected tensor isomorphism discharges every tensor
 action and translated-character condition in the parameter comparison. -/
@@ -175,39 +198,24 @@ theorem contentTransformSelectedFactor_signed_ambient_spectrum
       ∃ π : Equiv.Perm (Fin m), ∀ i,
         (compactFactorSigns p q ((order) (π i)) : ℂ) *
           (b).repr (Ψ) ((axes).symm (.inl ((order) (π i)))) = ((row i - δ : ℝ) : ℂ) := by
-  let hsep : ∀ (i : Fin m) (j : Fin (contentLocalComplementSet c a).card),
-      c ((axes).symm (.inl i)) ≠ c ((axes).symm (.inr j)) :=
-    fun i j hij ↦ contentLocalProductAxes_abs_disjoint c a ha i j (congrArg abs hij)
-  let φ := compactLeviProductComplexHopfEquiv c (axes) hsep
-  letI := productRationalTensor S.Y.coaction S.W.coaction
-  letI := corestrictRationalComodule
-    («C» := ℂ ⊗[ℝ] compactLeviCoordinateAlgebra n c)
-    («D» := ℂ ⊗[ℝ] (compactLeviCoordinateAlgebra m (t) ⊗[ℝ]
-      compactLeviCoordinateAlgebra (contentLocalComplementSet c a).card
-        (c ∘ (axes).symm ∘ Sum.inr))) φ.toBialgHom.toCoalgHom
-    (pairCharacterTwist χ (Z).inducing).coaction
   letI : Nontrivial S.Y.V := S.Y_irreducible.1
   letI : Nontrivial S.W.V := S.W_irreducible.1
   obtain ⟨y, hy⟩ := exists_ne (0 : S.Y.V)
   obtain ⟨w, hw⟩ := exists_ne (0 : S.W.V)
   have hLie (x : originalRotationLeviLie m (t)) (y : S.Y.V) (w : S.W.V) :
-      S.E (S.Y.action x y ⊗ₜ[ℂ] w) =
+      S.tensorLinearMap (S.Y.action x y ⊗ₜ[ℂ] w) =
         (pairCharacterTwist χ (Z).inducing).action (contentLeviProductLieJoin c (axes) (x, 0))
-          (S.E (y ⊗ₜ[ℂ] w)) := by
-    have he := S.E_lie x 0 y w
-    change S.E (S.Y.action x y ⊗ₜ[ℂ] w + y ⊗ₜ[ℂ] S.W.action 0 w) =
-      (pairCharacterTwist χ (Z).inducing).action (contentLeviProductLieJoin c (axes) (x, 0))
-        (S.E (y ⊗ₜ[ℂ] w)) at he
-    simpa only [map_zero, LinearMap.zero_apply, TensorProduct.tmul_zero, add_zero] using he
+          (S.tensorLinearMap (y ⊗ₜ[ℂ] w)) := by
+    exact S.tensorLinearMap_left x y w
   exact contentTransformFactor_signed_ambient_spectrum n μ hμ F hmono hodd hs a ha
-    (Z).inducing (Z).parameter (Z).character S.Y S.E.toLinearMap S.E_bijective.1
+    (Z).inducing (Z).parameter (Z).character S.Y S.tensorLinearMap S.tensorLinearMap_bijective.1
     hLie w hw y hy U hγ hU d hd e
 
 /-- The actual chosen factor of the same selected original module
 inherits every absolute ambient gap about its exact central translation. -/
 theorem contentTransformSelectedFactor_absolute_spectral_gap
     (Λ : Module.Dual ℂ (originalNativeFullCartan n))
-    (hχ : X.HasInfinitesimalCharacter ((Q).C.centralCharacter Λ))
+    (hχ : HasInfinitesimalCharacter X.obj.lieAction ((Q).C.centralCharacter Λ))
     (hΛ : ∀ i, ((b).repr Λ i).im = 0)
     (S : Factors) (U : UnitarySignatureContext (P₁) p q)
     (hγ : U.conjugation = originalGradedLeviPairConjugation m (t))
@@ -234,7 +242,7 @@ theorem contentTransformSelectedFactor_absolute_spectral_gap
 constant, with no assumed local parameter identification. -/
 theorem contentTransformSelectedFactor_avoidsGap
     (Λ : Module.Dual ℂ (originalNativeFullCartan n))
-    (hχ : X.HasInfinitesimalCharacter ((Q).C.centralCharacter Λ))
+    (hχ : HasInfinitesimalCharacter X.obj.lieAction ((Q).C.centralCharacter Λ))
     (hΛ : ∀ i, ((b).repr Λ i).im = 0)
     (S : Factors) (U : UnitarySignatureContext (P₁) p q)
     (hγ : U.conjugation = originalGradedLeviPairConjugation m (t))

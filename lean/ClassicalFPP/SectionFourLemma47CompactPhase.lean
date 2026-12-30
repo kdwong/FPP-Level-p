@@ -33,7 +33,7 @@ private theorem cayley_lower_of_blocks {I : Type} [Fintype I] [LinearOrder I]
 
 variable {n : ℕ}
 
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
 
 /-- The native compact phase is the lower block in the symplectic
 Cayley frame. In the original real basis it is $X_{11}+iX_{12}$. -/

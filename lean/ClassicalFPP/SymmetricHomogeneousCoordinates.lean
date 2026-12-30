@@ -11,11 +11,11 @@ set_option maxHeartbeats 500000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g} (X : GKModule.{u} P)
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation] (X : Representations.{u} P)
   [FiniteDimensional ℂ X.V] {W : Type*} [AddCommGroup W] [Module ℂ W]
   (e : X.V ≃ₗ[ℂ] W) (n : ℕ)
 
@@ -76,4 +76,4 @@ theorem symmetricHomogeneousCoordinatesEquiv_atPoint (p : B →ₐ[ℂ] ℂ)
   exact symmetricEquiv_natural X e n (atPoint p X.coaction)
     ((symmetricPowerHomogeneousEquiv X n).symm a)
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

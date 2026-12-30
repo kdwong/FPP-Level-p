@@ -32,6 +32,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- The differential of a raw symmetric line coefficient in its
 prescribed complex symmetric tensor coordinates. -/
@@ -48,11 +50,12 @@ theorem quaternionicResidualOrdinaryRawLineDifferential_apply
       symmetricPowerDerivation ((LinearEquiv.finTwoArrow ℂ ℂ).conj
         (Matrix.toLinAlgEquiv' (quaternionicResidualOrdinaryPositiveLineMatrix s m i X))) k z := by
   let U := quaternionicResidualOrdinaryFibreDefiningModule s m d (d i)
+  letI : FiniteDimensional ℂ U.V := quaternionicResidualOrdinaryFibreDefiningModule_finite s m d (d i)
   let E := quaternionicResidualRegularFibreCoordinates s m i
   let C := quaternionicResidualOrdinarySymmetricLineCoordinates s m i k
   have h : C ((quaternionicResidualOrdinarySymmetricLine s m i k).action X (C.symm z)) =
       symmetricPowerDerivation (E.conj (U.action X)) k (C (C.symm z)) :=
-    GKModule.symmetricHomogeneousCoordinatesEquiv_action U E k X (C.symm z)
+    Representations.symmetricHomogeneousCoordinatesEquiv_action U E k X (C.symm z)
   change C ((quaternionicResidualOrdinarySymmetricLine s m i k).action X (C.symm z)) = _
   exact h.trans ((congrArg (symmetricPowerDerivation (E.conj (U.action X)) k)
     (C.apply_symm_apply z)).trans
@@ -96,7 +99,7 @@ theorem quaternionicResidualOrdinaryLeviParameters_differential
 /-- The actual finite inducing joint module, including every continuous
 line parameter and the trivial residual factor. -/
 abbrev quaternionicResidualOrdinaryNormalizedCoefficient (lam : Weight s) (x : Fin s → ℝ) :
-    GKModule M :=
+    Representations M :=
   pairCharacterTwist (quaternionicResidualOrdinaryLeviParameters s m lam x) (Z lam)
 
 /-- The unnormalized finite coefficient has the full external tensor
@@ -141,6 +144,8 @@ theorem quaternionicResidualOrdinaryNormalizedCoefficientCoordinates_action
       (((C lam).map_smul _ _).trans (congrArg (fun c : ℂ ↦ c • (C lam) v)
         (quaternionicResidualOrdinaryLeviParameters_differential s m lam x X)))))
 
+open private symmetric_at_unitary from ClassicalFPP.SectionFiveQuaternionicOrdinaryCompactTensor
+
 /-- On the prescribed original compact product, the normalized finite
 coefficient has exactly the literal quaternionic external tensor action. -/
 theorem quaternionicResidualOrdinaryNormalizedCoefficientCoordinates_atOriginalCompact
@@ -162,11 +167,7 @@ theorem quaternionicResidualOrdinaryNormalizedCoefficientCoordinates_atOriginalC
     (fun i ↦ Sym[ℂ]^(lam i) (ℂ × ℂ))
     (fun i ↦ quaternionicResidualOrdinarySymmetricLineCoordinates s m i (lam i))).property.1 p
     (fun i ↦ quaternionicLineComplexSymmetricPower (lam i) (quaternionicCompactLineUnits (g.1 i)))
-    (fun i u ↦ by
-      have he := quaternionicResidualOrdinaryNormalizedSymmetricLineCoordinates_atOriginalCompact
-        s m i (lam i) (x i) g u
-      rw [quaternionicResidualOrdinaryNormalizedSymmetricLine_atPoint] at he
-      exact he)
+    (fun i ↦ symmetric_at_unitary s m i (lam i) g)
   exact (LinearMap.congr_fun he v).trans
     (congrArg (fun f ↦ f ((C lam) v)) (quaternionicResidualCompactCoefficient_apply lam x g)).symm
 

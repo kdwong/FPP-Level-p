@@ -1,13 +1,15 @@
+import AlgebraicFPP.HCRealPointHermitianPairForm
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionSixProductCartan
-import ClassicalFPP.SectionFiveLeviFactors
+import ClassicalFPP.LeviProductPositions
 import ClassicalFPP.SectionSevenHighestComparison
 import ClassicalFPP.SectionFourReversalTransport
 import ClassicalFPP.HermitianFormRestriction
-import ClassicalFPP.RealPointHermitianPairForm
 
 /-! The retained orthogonal factor of the selected module. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra Langlands.RealCoveringGroups ClassicalFPP.RationalComodule
 open ClassicalFPP.SectionThree ClassicalFPP.SectionFour TauCeti.Comodule
 open scoped Classical TensorProduct
@@ -24,39 +26,37 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 open ClassicalFPP.SectionFive
 
-open private ClassicalFPP.SectionFive.product_positions from ClassicalFPP.SectionFiveLeviFactors
-
-variable {A₀ g₀ V : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
+variable {A₀ g₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
-  [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [AddCommGroup V] [Module ℂ V]
-  {P : CartanPair A₀ g₀} {D : CompactWeightData P}
-  {X : HarishChandraAction P V} {μ : CompactType A₀} {η : Dual ℂ D.h} {h23 : Theorem23Statement P}
+  [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
+  {P : CartanPair A₀ g₀} [ρP : P.pairCoordinates.Presentation] {D : CompactWeightData P}
+  {X : HC.{0} ρP.pair} {μ : CompactType A₀} {η : Dual ℂ D.h} {h23 : ABPTV.Theorem23Statement P}
 
 /-- Either the retained module is the original module, or it is the
 orthogonal factor of the selected Levi module. In the latter case the
 fixed exterior highest vector has weight equal to the complementary
 part of the selected lowest weight. -/
-inductive RetainedFactor (D : CompactWeightData P) (X : HarishChandraAction P V)
-    (μ : CompactType A₀) (η : Dual ℂ D.h) (h23 : Theorem23Statement P) :
+inductive RetainedFactor (D : CompactWeightData P) (X : HC.{0} ρP.pair)
+    (μ : CompactType A₀) (η : Dual ℂ D.h) (h23 : ABPTV.Theorem23Statement P) :
     ∀ {A g : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℝ g]
-      [FiniteDimensional ℝ g] [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)] {P' : CartanPair A g}
+      [FiniteDimensional ℝ g] [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)] {P' : CartanPair A g} [P'.pairCoordinates.Presentation]
       (D' : CompactWeightData P'), (D.h →ₗ[ℂ] D'.h) → Dual ℂ D'.h →
-        P'.AdjointDefinedOverReal → GKModule.{0} P'.pairCoordinates → Prop where
-  | whole {B : Type} [CommRing B] [HopfAlgebra ℂ B] {Q : ProperThetaStableParabolic P B}
+        P'.AdjointDefinedOverReal → Representations.{0} P'.pairCoordinates → Prop where
+  | whole {B : Type} [CommRing B] [HopfAlgebra ℂ B] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
       (C : BottomLayerCartan D Q) (hP : P.AdjointDefinedOverReal)
-      (J : GKModule.{0} P.pairCoordinates) (E : J.V ≃ₗ[ℂ] V)
-      (he : J.Intertwines X.toGKModule E.toLinearMap) :
+      (J : Representations.{0} P.pairCoordinates) (E : J.V ≃ₗ[ℂ] X.obj.V)
+      (he : J.Intertwines (ABPTV.inCoordinates ρP X) E.toLinearMap) :
       RetainedFactor D X μ η h23 D LinearMap.id η hP J
   | product {A g B A₂ l₂ : Type}
       [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℝ g]
-      [FiniteDimensional ℝ g] [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)] {P' : CartanPair A g}
+      [FiniteDimensional ℝ g] [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)] {P' : CartanPair A g} [P'.pairCoordinates.Presentation]
       [CommRing B] [HopfAlgebra ℂ B] [CommRing A₂] [HopfAlgebra ℝ A₂]
-      [LieRing l₂] [LieAlgebra ℂ l₂] {R₂ : PairCoordinates (ℂ ⊗[ℝ] A₂) l₂}
-      {γ₂ : PairConjugation R₂} {W : GKModule.{0} R₂}
-      {Q : ProperThetaStableParabolic P B} {C : BottomLayerCartan D Q}
+      [LieRing l₂] [LieAlgebra ℂ l₂] {R₂ : GKCoordinates (ℂ ⊗[ℝ] A₂) l₂} [R₂.Presentation]
+      {γ₂ : PairConjugation R₂} {W : Representations.{0} R₂}
+      {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {C : BottomLayerCartan D Q}
       {D' : CompactWeightData P'} {r : D.h →ₗ[ℂ] D'.h} {η' : Dual ℂ D'.h}
-      {hP : P'.AdjointDefinedOverReal} {J : GKModule.{0} P'.pairCoordinates}
-      (I : BottomLayerInput C X) (hμ : I.lowestType = μ) (hη : I.weight = η)
+      {hP : P'.AdjointDefinedOverReal} {J : Representations.{0} P'.pairCoordinates}
+      (I : ABPTV.BottomLayerInput C X) (hμ : I.lowestType = μ) (hη : I.weight = η)
       (L : LeviProductPresentation (Q.leviPairConjugation C.realAdjoint)
         (P'.pairCoordinatesConjugation hP) γ₂ (I.selectedLevi h23).inducing J W)
       (real : CompactRealization γ₂) (irr : W.IsIrreducible) (σ : CompactType A₂)
@@ -65,14 +65,14 @@ inductive RetainedFactor (D : CompactWeightData P) (X : HarishChandraAction P V)
       RetainedFactor D X μ η h23 D' r η' hP J
 
 variable {A g : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℝ g]
-  [FiniteDimensional ℝ g] [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)] {P' : CartanPair A g} {D' : CompactWeightData P'}
+  [FiniteDimensional ℝ g] [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)] {P' : CartanPair A g} [P'.pairCoordinates.Presentation] {D' : CompactWeightData P'}
   {r : D.h →ₗ[ℂ] D'.h} {η' : Dual ℂ D'.h} {hP : P'.AdjointDefinedOverReal}
-  {J : GKModule.{0} P'.pairCoordinates} {U : CompactType A}
+  {J : Representations.{0} P'.pairCoordinates} {U : CompactType A}
 
 /-- The same embedding of the retained factor applies to all compact
 constituents. The shift is the pullback of the weight difference. -/
 theorem RetainedFactor.positions (F : RetainedFactor D X μ η h23 D' r η' hP J)
-    (low : D.IsLowest X.compactAction μ) (hw : D.IsHighestWeight μ η)
+    (low : D.IsLowest (ABPTV.inCoordinates ρP X).coaction μ) (hw : D.IsHighestWeight μ η)
     (hU : D'.IsHighestWeight U η')
     (pts : CompactRealization (P'.pairCoordinatesConjugation hP))
     (sep : SeparatingPointFamily fun k : A →ₐ[ℝ] ℝ ↦ complexPoint A k) :
@@ -81,27 +81,27 @@ theorem RetainedFactor.positions (F : RetainedFactor D X μ η h23 D' r η' hP J
         h23 (P'.pairCoordinatesConjugation hP) J U τ := by
   cases F with
   | whole C hP J E he =>
-    let e := GKModule.isoOfLinearEquiv (X := J) (Y := X.toGKModule) E he
+    let e := Representations.isoOfLinearEquiv (X := J) (Y := (ABPTV.inCoordinates ρP X)) E he
     have hf (τ : CompactType A₀) (x : J.V) (hx : x ∈ τ.isotypic J.coaction) :
-        E x ∈ τ.isotypic X.compactAction :=
+        E x ∈ τ.isotypic (ABPTV.inCoordinates ρP X).coaction :=
       leviType_isotypic_map_le e.hom ⟨τ.dim, τ.action, τ.simple⟩ ⟨x, hx, rfl⟩
     constructor
-    · let _ := μ.isotypic_nontrivial_of_occurs X.compactAction low.1
-      obtain ⟨⟨v, hv⟩, hn⟩ := exists_ne (0 : μ.isotypic X.compactAction)
-      have hu : v ∈ U.isotypic X.compactAction :=
-        SectionSeven.same_highest_isotypic C hw hU X.compactAction hv
+    · let _ := μ.isotypic_nontrivial_of_occurs (ABPTV.inCoordinates ρP X).coaction low.1
+      obtain ⟨⟨v, hv⟩, hn⟩ := exists_ne (0 : μ.isotypic (ABPTV.inCoordinates ρP X).coaction)
+      have hu : v ∈ U.isotypic (ABPTV.inCoordinates ρP X).coaction :=
+        SectionSeven.same_highest_isotypic C hw hU (ABPTV.inCoordinates ρP X).coaction hv
       exact (leviType_occurs_pairIso_iff e ⟨U.dim, U.action, U.simple⟩).mpr
-        (leviType_occurs_of_mem_isotypic ⟨U.dim, U.action, U.simple⟩ X.compactAction
+        (leviType_occurs_of_mem_isotypic ⟨U.dim, U.action, U.simple⟩ (ABPTV.inCoordinates ρP X).coaction
           hu (fun hz ↦ hn (Subtype.ext hz)))
     intro τ ν ht
     refine .whole E (fun H ↦ ⟨(H.toPairForm X hP sep).pullback e.hom, fun _ _ ↦ rfl⟩)
-      (fun x hx ↦ SectionSeven.same_highest_isotypic C hU hw X.compactAction (hf U x hx)) ?_
+      (fun x hx ↦ SectionSeven.same_highest_isotypic C hU hw (ABPTV.inCoordinates ρP X).coaction (hf U x hx)) ?_
     intro θ hθ x hx
     have heq : η + (ν - η).comp LinearMap.id = ν := by
       rw [LinearMap.comp_id]
       abel
     rw [heq] at hθ
-    exact SectionSeven.same_highest_isotypic C ht hθ X.compactAction (hf τ x hx)
+    exact SectionSeven.same_highest_isotypic C ht hθ (ABPTV.inCoordinates ρP X).coaction (hf τ x hx)
   | product I hμ hη L real irr σ S =>
     have hbase := S.tensor_highest hU
     rw [add_comm (η'.comp r), sub_add_cancel] at hbase

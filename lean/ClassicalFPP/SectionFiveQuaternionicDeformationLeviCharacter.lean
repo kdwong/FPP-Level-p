@@ -31,6 +31,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 private theorem twist_action_difference {V : Type*} [AddCommGroup V] [Module ℂ V]
     (a : V) (c e : ℂ) (z : V) : (a + c • z) - (a + e • z) = (c - e) • z := by

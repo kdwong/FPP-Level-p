@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.TwistedOccurrence
 import ClassicalFPP.SectionFourOriginalCentralSign
 import ClassicalFPP.SectionFourCentralWeights
 import ClassicalFPP.SectionFourOriginalTwistHighestWeight
@@ -24,8 +25,8 @@ private theorem norm_shift_le_iff {W : Type*} [AddCommGroup W] [Module ℝ W]
   constructor <;> intro h <;> linarith
 
 variable (n : ℕ)
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   isKilling_complexification
 variable (μ : Fin n → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
 local notation "D" => originalNativeCompactWeightData n
@@ -46,7 +47,7 @@ private theorem sign_tangent_eq :
   Subtype.ext (C₀.tangent_eq Hsign)
 
 /-- Every occurring compact Levi highest weight has the same value on the sign-central element. -/
-theorem originalLevi_highestWeights_sign_eq (Z : GKModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
+theorem originalLevi_highestWeights_sign_eq (Z : Representations.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
     (τ σ : LeviCompactType B) (ξ η : C₀.Weight)
     (hτ : τ.Occurs Z.coaction) (hσ : σ.Occurs Z.coaction)
     (hξ : C₀.IsLeviHighestWeight τ ξ) (hη : C₀.IsLeviHighestWeight σ η) :
@@ -92,12 +93,12 @@ theorem originalCommonTwistWeight_form (η : W) :
 /-- A lowest type of the common determinant twist untwists to a lowest type
 of the same original irreducible Levi module. -/
 theorem original_commonTwist_lowest_untwist
-    (Z : GKModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
+    (Z : Representations.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
     (τ : LeviCompactType B) (ξ : C₀.Weight)
     (hlow : C₀.IsLeviLowest (pairCharacterTwist χ Z)
       (characterTwistLeviType (χ).value τ) (ξ + κ)) :
     C₀.IsLeviLowest Z τ ξ := by
-  have hτ := (characterTwistLeviType_occurs_iff (χ).value τ Z.coaction).mp hlow.1
+  have hτ := (pairTwistLeviType_occurs_iff (χ) τ Z).mp hlow.1
   have hξ := (originalCommonTwist_highestWeight_iff n μ hμ hc C₀ τ ξ).mp hlow.2.1
   refine ⟨hτ, hξ, ?_⟩
   intro σ η hσ hη
@@ -107,7 +108,7 @@ theorem original_commonTwist_lowest_untwist
       ((congrArg (fun z : ℂ ↦ ((n + 1 : ℕ) : ℝ) * z.re) he).trans
         (originalCommonTwistWeight_form n μ hμ hc C₀ η).symm)
   have hcompare := hlow.2.2 (characterTwistLeviType (χ).value σ) (η + κ)
-    ((characterTwistLeviType_occurs_iff (χ).value σ Z.coaction).mpr hσ)
+    ((pairTwistLeviType_occurs_iff (χ) σ Z).mpr hσ)
     ((originalCommonTwist_highestWeight_iff n μ hμ hc C₀ σ η).mpr hη)
   exact (norm_shift_le_iff (originalNativeCompactWeightForm n)
     (originalNativeCompactWeightForm_symmetric n) ξ η (2 • C₀.leviRhoCompact) κ hcross).mp hcompare
@@ -115,13 +116,13 @@ theorem original_commonTwist_lowest_untwist
 /-- The common determinant twist identifies the lowest compact types in
 both directions, including equal values of the lowest-type norm. -/
 theorem original_commonTwist_lowest_iff
-    (Z : GKModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
+    (Z : Representations.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
     (τ : LeviCompactType B) (ξ : C₀.Weight) :
     C₀.IsLeviLowest (pairCharacterTwist χ Z)
       (characterTwistLeviType (χ).value τ) (ξ + κ) ↔ C₀.IsLeviLowest Z τ ξ := by
   refine ⟨original_commonTwist_lowest_untwist n μ hμ hc C₀ Z hZ τ ξ, ?_⟩
   intro hlow
-  refine ⟨(characterTwistLeviType_occurs_iff (χ).value τ Z.coaction).mpr hlow.1,
+  refine ⟨(pairTwistLeviType_occurs_iff (χ) τ Z).mpr hlow.1,
     (originalCommonTwist_highestWeight_iff n μ hμ hc C₀ τ ξ).mpr hlow.2.1, ?_⟩
   intro ρ ζ hρ hζ
   let σ := characterTwistLeviType (χ).value⁻¹ ρ
@@ -130,7 +131,7 @@ theorem original_commonTwist_lowest_iff
     characterTwistLeviType_cancel (χ).value ρ
   have hηκ : η + κ = ζ := sub_add_cancel ζ κ
   have hσ : σ.Occurs Z.coaction :=
-    (characterTwistLeviType_occurs_iff (χ).value σ Z.coaction).mp (he.symm ▸ hρ)
+    (pairTwistLeviType_occurs_iff (χ) σ Z).mp (he.symm ▸ hρ)
   have hη : C₀.IsLeviHighestWeight σ η :=
     (originalCommonTwist_highestWeight_iff n μ hμ hc C₀ σ η).mp
       ((he.symm ▸ hηκ.symm ▸ hζ))

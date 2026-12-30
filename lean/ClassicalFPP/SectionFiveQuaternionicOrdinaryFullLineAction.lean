@@ -30,6 +30,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 private local instance : FiniteDimensional ℂ (U).V :=
   quaternionicResidualOrdinaryFibreDefiningModule_finite s m d (d i)
 
@@ -38,7 +40,7 @@ for every element of the actual ordinary Levi algebra. -/
 theorem quaternionicResidualOrdinaryFibre_tracefree (X : L) :
     LinearMap.trace ℂ (U).V
       ((U).action X - ((tr X) / 2) • (LinearMap.id : Module.End ℂ (U).V)) = 0 := by
-  exact GKModule.actionTrace_sub_half U (quaternionicResidualRegularFibre_finrank s m i) X
+  exact Representations.actionTrace_sub_half U (quaternionicResidualRegularFibre_finrank s m i) X
 
 /-- For every Levi element, the normalized line action is the symmetric
 action of its traceless defining operator plus $x$ times its line trace.
@@ -46,7 +48,7 @@ Thus the compensating degree removes the scalar part on the entire Levi,
 not only on the chosen regular split element. -/
 theorem quaternionicResidualOrdinaryNormalizedSymmetricLine_action
     (k : ℕ) (x : ℝ) (X : L)
-    (v : (GKModule.symmetricHomogeneous U k).V) :
+    (v : (Representations.symmetricHomogeneous U k).V) :
     let a : SymmetricAlgebra ℂ (U).V := v.val
     ((quaternionicResidualOrdinaryNormalizedSymmetricLine s m i k x).action X v).val =
       SymmetricAlgebraDerivation.extension
@@ -57,7 +59,7 @@ theorem quaternionicResidualOrdinaryNormalizedSymmetricLine_action
       ((x : ℂ) - (k : ℂ) / 2) * tr X := by
     rw [quaternionicResidualOrdinaryLineParameter_differential]
     simp only [Complex.ofReal_sub, Complex.ofReal_div, Complex.ofReal_natCast, Complex.ofReal_ofNat]
-  exact GKModule.symmetricHomogeneous_twist_action_trace_compensation U k
+  exact Representations.symmetricHomogeneous_twist_action_trace_compensation U k
     (quaternionicResidualOrdinaryLineParameter s m i (x - (k : ℝ) / 2)) X (tr X) (x : ℂ) hχ v
 
 end ClassicalFPP.SectionFive

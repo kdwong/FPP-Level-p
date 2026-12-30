@@ -9,7 +9,6 @@ set_option quotPrecheck false
 
 open WithConv Representation TauCeti.Comodule
 open ClassicalFPP.RationalComodule
-open ClassicalFPP.SectionFour (PairCharacter)
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -46,8 +45,8 @@ private theorem affineAction_of_transport
 /-- An evaluation-preserving compact identification with affine Lie action. -/
 abbrev HasAffineAlgebraicAction
     {A g W : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup W] [Module ℂ W] {P : PairCoordinates A g}
-    (S : GKModule.{0} P) (Y : ℂ → GKModule.{0} P)
+    [AddCommGroup W] [Module ℂ W] {P : GKCoordinates A g} [P.Presentation]
+    (S : Representations.{0} P) (Y : ℂ → Representations.{0} P)
     (ε₀ : S.V →ₗ[ℂ] W) (ε : ∀ v, (Y v).V →ₗ[ℂ] W)
     (ζ : Module.Dual ℂ g) : Prop :=
   let ρ := pointRepresentation S.coaction
@@ -64,9 +63,9 @@ section NormalizedAffine
 
 variable {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {L : PairCoordinates B l}
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : OrdinaryInduction.NormalizedData P L) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (Z : GKModule.{0} L) (ψ : ℂ → PairCharacter N.parabolicData.parabolicPair)
+    (Z : Representations.{0} L) (ψ : ℂ → PairCharacter N.parabolicData.parabolicPair)
 
 local notation:max "Standard" v:arg => ((N.parameterFunctor (ψ v) hP).obj Z)
 local notation:max "Evaluate" v:arg => (N.parameterEvaluation hP (ψ v) Z)

@@ -1,13 +1,16 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.NormalizedParabolicCoinvariantAdjunction
 import ClassicalFPP.ExternalBottomLayer
 import ClassicalFPP.CompactTypePairLift
+import ClassicalFPP.HomAlongCoaction
 
 noncomputable section
 
 set_option quotPrecheck false
 
 open CategoryTheory CategoryTheory.Limits WithConv LieAlgebra Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -19,7 +22,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [ρX : P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 
 local notation "Res" => restrictCompactFunctor Q.compactPairRestriction
@@ -32,20 +35,20 @@ local notation "Rk" hC => restrictLieFunctor P.k.incl (P.compactLiePair_inclusio
 the full compact pair. -/
 abbrev ambientCompactInduction
     (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀)) :
-    GKModule.{u} (K hC) ⥤ GKModule.{u} P.pairCoordinates :=
+    Representations.{u} (K hC) ⥤ Representations.{u} P.pairCoordinates :=
   RationalInduction.lieInductionFunctor P.k P.pairCoordinates (K hC) P.preservesBracket
     (P.compactLiePair_adjoint hC) (P.compactLiePair_inclusion hC) P.adjoint_differential
 
 /-- A specified compact coefficient in the selected constituent detects a
 nonzero parabolic Ext class of its ambient induced projective. -/
 theorem exists_nonzero_parabolicExt_of_selected_compactType
-    [HasExt.{u} (GKModule.{u} Q.parabolicPair)] (hB : AlgebraicPointsSeparate B) (l : WithConv (B →ₗ[ℂ] ℂ))
+    [HasExt.{u} (Representations.{u} Q.parabolicPair)] (hB : AlgebraicPointsSeparate B) (l : WithConv (B →ₗ[ℂ] ℂ))
     (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
     (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
     (hred : IsLinearlyReductive.{u} (ℂ ⊗[ℝ] A₀))
-    (T : GKModule.{u} (K hC)) [FiniteDimensional ℂ T.V]
-    {W X : GKModule.{u} P.pairCoordinates}
-    (n : ℕ) (Z : (GKModule.{u} Q.leviPair)) (i : W ⟶ Q.rightCohomologicalInduction n Z)
+    (T : Representations.{u} (K hC)) [FiniteDimensional ℂ T.V]
+    {W X : Representations.{u} P.pairCoordinates}
+    (n : ℕ) (Z : (Representations.{u} Q.leviPair)) (i : W ⟶ Q.rightCohomologicalInduction n Z)
     (hi : Function.Injective (linearMap i))
     (p : W ⟶ X) (hp : Function.Surjective (linearMap p))
     (f : T ⟶ (Rk hC).obj X) (hf : f ≠ 0) :
@@ -72,13 +75,12 @@ theorem exists_nonzero_parabolicExt_of_selected_compactType
 /-- A prescribed compact type of the selected irreducible yields a
 nonzero parabolic Ext class in the cohomological induction degree. -/
 theorem BottomLayerSubquotient.exists_nonzero_parabolicExt_of_occurs
-    [HasExt.{u} (GKModule.{u} Q.parabolicPair)] (hB : AlgebraicPointsSeparate B)
+    [HasExt.{u} (Representations.{u} Q.parabolicPair)] (hB : AlgebraicPointsSeparate B)
     (l : WithConv (B →ₗ[ℂ] ℂ)) (hl : CompactHecke.IsLeftIntegral l) (h₁ : l (1 : B) = 1)
     (hC : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
     (hred : IsLinearlyReductive.{u} (ℂ ⊗[ℝ] A₀))
-    {V : Type u} [AddCommGroup V] [Module ℂ V]
-    {X : HarishChandraAction P V} {Z : (GKModule.{u} Q.leviPair)} (S : ClassicalFPP.BottomLayerSubquotient Q Z X)
-    (δ : CompactType A₀) (hδ : δ.Occurs X.compactAction) :
+    {X : Langlands.HarishChandra.HC.{u} ρX.pair} {Z : (Representations.{u} Q.leviPair)} (S : ClassicalFPP.ABPTV.BottomLayerSubquotient Q Z X)
+    (δ : CompactType A₀) (hδ : δ.Occurs (ABPTV.inCoordinates (P := P.pairCoordinates) ρX X).coaction) :
     ∃ c : Abelian.Ext (Q.parabolicRestriction.obj ((Res).obj
         ((ambientCompactInduction (P := P) hC).obj (P.compactTypePairLift hC δ))))
       (Q.normalizedParabolic Z) Q.degree, c ≠ 0 := by
@@ -86,21 +88,32 @@ theorem BottomLayerSubquotient.exists_nonzero_parabolicExt_of_occurs
   let T := P.compactTypePairLift hC δ
   let e : T.V ≃ₗ[ℂ] (Fin δ.dim → ℂ) := ULift.moduleEquiv
   letI : FiniteDimensional ℂ T.V := Module.Finite.equiv e.symm
-  let Y := (Rk hC).obj X.toGKModule
-  letI := δ.action
-  letI : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) V := X.compactAction
-  letI := T.coaction
+  let X₀ := ABPTV.inCoordinates (P := P.pairCoordinates) ρX X
+  let Y := (Rk hC).obj X₀
+  have hT : T.coaction = transport δ.action e :=
+    P.compactRationalModule_coaction hC (transport δ.action e)
+  have hY : Y.coaction = X₀.coaction :=
+    inflate_coaction P.k.incl (P.compactLiePair_inclusion hC) (P.compactLiePair_adjoint hC) X₀
   let F := fullCompactHomEquiv (P.compactLiePair_full hC) T Y
-  let b := g.comp (transportHom δ.action e)
+  let b₀ : linearIntertwiners (transport δ.action e) X₀.coaction := by
+    letI := δ.action
+    letI := transport δ.action e
+    letI := X₀.coaction
+    exact g.comp (transportHom δ.action e)
+  let b := homAlongCoaction hT.symm hY.symm b₀
   let f := F.symm b
   have hf : f ≠ 0 := by
     intro hz
-    have hb : b = 0 := (F.apply_symm_apply b).symm.trans
+    letI := T.coaction
+    letI := Y.coaction
+    let z₀ : TauCeti.Comodule.Hom ℂ (ℂ ⊗[ℝ] A₀) T.V Y.V := 0
+    have hb : b = z₀ :=
+      (F.apply_symm_apply b).symm.trans
       ((congrArg F hz).trans (map_zero F))
     apply hg
     apply LinearMap.ext
     intro v
-    have hh := congrArg (fun k ↦ k.toLinearMap (e.symm v)) hb
+    have hh := congrArg (fun k : linearIntertwiners T.coaction Y.coaction ↦ k.toLinearMap (e.symm v)) hb
     change g (e (e.symm v)) = 0 at hh
     exact (congrArg (fun w ↦ g w) (e.apply_symm_apply v)).symm.trans hh
   exact Q.exists_nonzero_parabolicExt_of_selected_compactType hB l hl h₁ hC hred

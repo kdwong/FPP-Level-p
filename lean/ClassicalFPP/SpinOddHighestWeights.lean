@@ -15,7 +15,6 @@ open scoped ContDiff Manifold Matrix.Norms.Operator
 namespace ClassicalFPP.SpinClifford
 
 attribute [local instance] LieRing.ofAssociativeRing
-  canonicalComplexRealModule canonicalComplexScalarTower
 
 private local instance exteriorFinite (k : ℕ) :
     Module.Finite ℂ (ExteriorAlgebra ℂ (Fin k → ℂ)) :=

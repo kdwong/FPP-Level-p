@@ -1,8 +1,15 @@
+import AlgebraicFPP.Symplectic.QuaternionicGradingRoots
+import AlgebraicFPP.Symplectic.QuaternionicFineSymmetry
+import AlgebraicFPP.Symplectic.QuaternionicRows
+import AlgebraicFPP.Symplectic.SelectedParameter
+import AlgebraicFPP.Symplectic.QuaternionicLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.ExternalQuaternionicParameters
 
 /-! Common signed coordinates for the fine Cartan and its singularizations. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups ClassicalFPP.SectionSix ClassicalFPP.SectionThree
 open ClassicalFPP.SectionFour TauCeti.Comodule
 open scoped TensorProduct Classical
@@ -30,13 +37,13 @@ local notation "D[" r "," t "]" => originalQuaternionicCompactWeightData r t
 local notation "P[" r "," t "]" => originalQuaternionicSymplecticCartanPair r t
 
 variable {p q : ℕ} (α : Weight p) (β : Weight q) (hα : Antitone α) (hβ : Antitone β)
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalQuaternionicSymplecticCartanPair p q) V)
-  (μ : CompactType (quaternionicCompactProductCoordinateAlgebra p q)) (hX : X.IsIrreducible)
-  (hlow : (originalQuaternionicCompactWeightData p q).IsLowest X.compactAction μ)
+
+  (X : HC.{0} (quaternionicSymplecticPresentation p q).pair)
+  (μ : CompactType (quaternionicCompactProductCoordinateAlgebra p q)) (hX : (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).IsIrreducible)
+  (hlow : (originalQuaternionicCompactWeightData p q).IsLowest (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).coaction μ)
   (hμ : (originalQuaternionicCompactWeightData p q).IsHighestWeight μ
     (originalQuaternionicRowWeight p q α β))
-  (h23 : Theorem23Statement (originalQuaternionicSymplecticCartanPair p q))
+  (h23 : ABPTV.Theorem23Statement (originalQuaternionicSymplecticCartanPair p q))
   (i₀ : Fin p ⊕ Fin q)
 local notation "I" => quaternionicContentBottomLayerInput α β hα hβ i₀ X μ hX hlow hμ
 local notation "v" => selectedCoordinates (I) h23 (originalQuaternionicFullWeightBasis p q)
@@ -44,23 +51,20 @@ local notation "c" => quaternionicContentCoordinates α β
 local notation "C" => quaternionicContentCompatiblePositiveCartan α β hα hβ
 local notation "b" => originalQuaternionicFullWeightBasis p q
 local notation "Q" => quaternionicContentProperParabolic α β hα hβ i₀
-local notation "Z" => (I).selectedLevi h23
+local notation "T₀" => quaternionicContentBottomLayerCartan α β hα hβ i₀
+local notation "Z" => (T₀).selectedAtFineParameter (I) h23
 
-/-- Restore the half-sum and remove the fine Weyl permutation. -/
-theorem fine_coordinates {R : QuaternionicParameterRelation} (hf : FineCharacterStatement R)
+/-- The restored joint character determines a unique multiset of pairs
+and of unmatched entries. The Weyl permutation and the ordering of
+parameters of equal compact weight do not affect these multisets. -/
+theorem fine_coordinates
     (hr : ∀ i, ((b).repr ((Z).parameter + (Q).rhoU) i).im = 0) :
-    ∃ f, R p q X.toGKModule f ∧ f.Rows (c) ∧ f.Spectrum (c) (v) := by
-  obtain ⟨f, h, rows, ν, σ, he, hs⟩ := hf α β hα hβ i₀ (I) rfl (Z) hr
-  refine ⟨f, h, rows, he.trans ?_⟩
-  conv_rhs => rw [← Multiset.map_univ_val_equiv σ, Multiset.map_map]
-  refine Multiset.map_congr rfl fun i _ ↦ Prod.ext (hs i).1.symm ?_
-  change ν i = ((b).repr ((Z).parameter + (Q).rhoU) (σ i)).re - (c) (σ i)
-  have add := congrArg (fun w : (Fin p ⊕ Fin q) →₀ ℂ ↦ (w (σ i)).re)
-    (map_add (b).repr (Z).parameter (Q).rhoU)
-  change ((b).repr ((Z).parameter + (Q).rhoU) (σ i)).re =
-    ((b).repr (Z).parameter (σ i)).re + ((b).repr (Q).rhoU (σ i)).re at add
-  rw [add, (hs i).2, (hs i).1]
-  ring
+    ∃! f : CartanData, HasFineRows α β hα hβ X f ∧ f.Rows (c) ∧ f.Spectrum (c) (v) := by
+  obtain ⟨f,⟨rows,spec⟩,_⟩ :=
+    Contents.fine_cartan α β hα hβ i₀ (X := X)
+      (lam := originalQuaternionicContentWeight p q α β) (Z)
+  have hf : HasFineRows α β hα hβ X f := ⟨i₀,(Z),hr,rows,spec⟩
+  exact ⟨f,⟨hf,rows,spec⟩,fun g hg ↦ CartanData.eq_of_spectrum hg.2.1 rows hg.2.2 spec⟩
 
 local notation "ε" => signaturePlaneSign (Fin p) (Fin q)
 local notation "hε" => signaturePlaneSign_square (Fin p) (Fin q)
@@ -70,32 +74,23 @@ private theorem cut_nonnegative (t : ℝ) (a : (C).h.root)
     (ha : 0 ≤ (a.1 (quaternionicFullCartanParameter ε hε (c))).re) :
     0 ≤ (a.1 (quaternionicFullCartanParameter ε hε
       (fun j ↦ if t ≤ (c) j then 1 else 0))).re := by
-  have hx : a.1.toLinear ∈ symplecticCoordinateRoots (b) :=
-    (originalQuaternionicFull_rootSystem_range p q) ▸ ⟨a, rfl⟩
-  obtain ⟨i, j, _, he⟩ := hx
-  have eval (d : Fin p ⊕ Fin q → ℝ) :
-      a.1 (quaternionicFullCartanParameter ε hε d) =
-      signedCoordinateVector (b) i (quaternionicFullCartanParameter ε hε d) -
-      signedCoordinateVector (b) j (quaternionicFullCartanParameter ε hε d) :=
-    DFunLike.congr_fun he _
-  rw [eval] at ha ⊢
-  cases i with
-  | inl i | inr i =>
-    cases j with
-    | inl j | inr j =>
-      simp only [signedCoordinateVector, Sum.elim_inl, Sum.elim_inr,
-        LinearMap.neg_apply, Complex.sub_re, Complex.neg_re,
-        originalQuaternionicFullWeightBasis_parameter, Complex.ofReal_re] at ha ⊢
-      split_ifs <;> linarith [quaternionicContentCoordinates_pos hα hβ i,
-        quaternionicContentCoordinates_pos hα hβ j]
+  refine LowerAxes.root_nonnegative α β hα hβ _ (fun i ↦ ?_) ?_ a ha
+  · split <;> norm_num
+  intro i j hij
+  split_ifs <;> linarith
 
-theorem parameter_stages (hs : SingularizationStatement (P[p,q])) :
+/-- Simultaneously realize the shifted parameter of the selected inducing
+module at every proper coarsening determined by a cut of the compact
+coordinates. -/
+theorem parameter_stages :
     QuaternionicStages α β hα hβ X (v) := by
   intro t _ d hp
   rw [quaternionicGradedParabolic_eq_fullRoot] at hp
-  obtain ⟨B, _, _, Q', Z', e, hg, he⟩ := hs (I) (Z) (quaternionicFullCartanParameter ε hε d)
+  obtain ⟨B, _, _, Q', T, Z', e, hg, he⟩ :=
+    (T₀).selected_outer_stages (I) h23 (quaternionicFullCartanParameter ε hε d)
     (quaternionicDiagonalGrading_imaginary_compact ε hε d)
     (quaternionicFullCartan_root_grading_real ε hε d) (cut_nonnegative α β hα hβ t) hp
-  exact ⟨B, _, _, Q', Z', e, hg, fun j ↦ congrArg (fun w ↦ ((b).repr w j).re) he⟩
+  letI := T
+  exact ⟨B, _, _, Q', T, Z', e, hg, fun j ↦ congrArg (fun w ↦ ((b).repr w j).re) he⟩
 
 end ClassicalFPP.SectionFive

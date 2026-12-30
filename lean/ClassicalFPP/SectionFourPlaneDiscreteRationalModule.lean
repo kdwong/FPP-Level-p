@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.PlanePresentation
 import ClassicalFPP.SectionFourPlaneRationalPair
 
 /-! The constructed real plane discrete series as a module for the full
@@ -99,16 +100,18 @@ def planeDiscreteRationalActionHom (k : ℕ) (hk : 0 < k) :
 /-- The full rational plane discrete-series module. The vector space,
 Cartan operator and ladder operators are exactly the existing ones. -/
 def planeDiscreteRationalModule (k : ℕ) (hk : 0 < k) :
-    GKModule planeRationalPair where
-  «V» := ModuleCat.of ℂ V
-  action := planeDiscreteLieAction k
-  coaction := planeDiscreteRationalCompact k hk
-  compatible := by
-    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+    Representations planeRationalPair :=
+  Representations.ofCoefficients (ModuleCat.of ℂ V) (planeDiscreteLieAction k) (planeDiscreteRationalCompact k hk) <| by
+    refine (GKCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
     · intro D
       change planeDiscreteLieAction k (planeOrthogonalTangentCoefficient D • planeH) = _
       rw [map_smul, planeDiscreteLieAction_H]
       exact (planeDiscreteRationalCompact_differential k hk D).symm
     · exact ⟨planeDiscreteRationalActionHom k hk, rfl⟩
+
+@[simp] theorem planeDiscreteRationalModule_coaction (k : ℕ) (hk : 0 < k) :
+    (planeDiscreteRationalModule k hk).coaction = planeDiscreteRationalCompact k hk := by
+  unfold planeDiscreteRationalModule
+  rw [Representations.coaction_ofCoefficients]
 
 end ClassicalFPP.SectionFour.RealPlane

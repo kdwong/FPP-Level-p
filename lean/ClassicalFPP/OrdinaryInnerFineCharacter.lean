@@ -1,3 +1,5 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.OrdinaryCartanCoinduction
 import ClassicalFPP.OrdinaryFineInducingDifferential
 import ClassicalFPP.OrdinaryInnerCentralProjection
 import ClassicalFPP.OrdinaryInnerHalfDensity
@@ -29,7 +31,7 @@ variable {A B O T g₀ : Type u}
   [CommRing O] [HopfAlgebra ℂ O] [CommRing T] [HopfAlgebra ℂ T]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  {P : CartanPair A g₀} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A g₀} [P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
   {D : CompactWeightData P} {C : BottomLayerCartan D Q}
   {alpha : Module.Dual ℂ D.h} {G : CartanGeometry Q D C alpha}
   (J : InductionGeometry G O T)
@@ -42,21 +44,7 @@ local notation "p" => (N).parabolicData.parabolic
 local notation "uPlus" => (positiveRootSubalgebra h Y).comap Q.l.incl
 local notation "U" => UniversalEnvelopingAlgebra ℂ
 local notation "ι" => UniversalEnvelopingAlgebra.ι ℂ
-local notation "lift" => UniversalEnvelopingAlgebra.lift ℂ
 local notation "inc" => TauCeti.UniversalEnvelopingAlgebra.map ℂ
-
-private theorem envelopingCoinduction_lift_eq_lsmul
-    {L V : Type u} [LieRing L] [LieAlgebra ℂ L] [AddCommGroup V] [Module ℂ V]
-    (p₀ : LieSubalgebra ℂ L) (d₀ : p₀ →ₗ⁅ℂ⁆ Module.End ℂ V) :
-    lift (EnvelopingCoinduction.action p₀ d₀) =
-      Algebra.lsmul ℂ ℂ (envelopingCoinduced p₀ d₀) := by
-  apply UniversalEnvelopingAlgebra.hom_ext
-  apply LieHom.ext
-  intro x
-  change lift (EnvelopingCoinduction.action p₀ d₀) (ι x) =
-    (Algebra.lsmul ℂ ℂ (envelopingCoinduced p₀ d₀)) (ι x)
-  rw [UniversalEnvelopingAlgebra.lift_ι_apply]
-  rfl
 
 private theorem innerRadical_annihilated_of_brackets
     {V : Type u} [AddCommGroup V] [Module ℂ V]
@@ -100,7 +88,7 @@ private theorem innerRadical_annihilated_of_brackets
   have hxy : y = x := Subtype.ext (Subtype.ext he)
   exact LinearMap.mem_ker.mp (hxy ▸ hy : x ∈ F.ker)
 
-variable (gamma : GKModule.{u} J.cartanPair) (hgamma : IsFineAt gamma (G.lambda - G.rhoU))
+variable (gamma : Representations.{u} J.cartanPair) (hgamma : IsFineAt gamma (G.lambda - G.rhoU))
   (nu : Module.Dual ℂ G.splitSpace)
 
 local notation "W" => pairCharacterTwist (J.data.innerSplit.character nu) ((N).inflationFunctor.obj gamma)
@@ -123,6 +111,18 @@ def innerFineParameter : Module.Dual ℂ h :=
   G.lambda - G.rhoU + nu.comp (J.splitProjection.comp G.cartan.incl.toLinearMap)
 
 include hgamma in
+private theorem innerFineCoefficient_weight (H : h) (v : gamma.V) :
+    (W).action (J.innerCartanLift H) v =
+      ((J.innerFineParameter nu + (1 / 2 : ℂ) •
+        ∑ β ∈ J.innerRadicalRoots, β.1.toLinear) H) • v := by
+  refine (J.innerFineCoefficient_action_cartan gamma hgamma nu H v).trans ?_
+  apply congrArg (fun c : ℂ ↦ c • v)
+  rw [J.inner_halfDensity_cartan H]
+  simp only [innerFineParameter, LinearMap.comp_apply, LinearMap.add_apply,
+    LinearMap.smul_apply, LinearMap.sum_apply, smul_eq_mul]
+  rfl
+
+include hgamma in
 /-- The specified quotient inherits the complete infinitesimal character
 on the fine Levi. The modular half-density cancels the positive half-sum
 of that Levi in the opposite Cartan evaluation. -/
@@ -130,8 +130,8 @@ theorem innerFineQuotient_hasInfinitesimalCharacter
     (hcentre : ∀ z : Subalgebra.center ℂ (U Q.l),
       (EnvelopingCoaction.comodule Q.leviPair.adjoint Q.levi_preservesBracket).coact z.val =
         z.val ⊗ₜ[ℂ] (1 : B))
-    {X : GKModule.{u} Q.leviPair} (q : J.data.innerPrincipal gamma nu ⟶ X)
-    (hq : Function.Surjective (GKModule.linearMap q)) :
+    {X : Representations.{u} Q.leviPair} (q : J.data.innerPrincipal gamma nu ⟶ X)
+    (hq : Function.Surjective (Representations.linearMap q)) :
     ∃ π : Subalgebra.center ℂ (U Q.l) →ₐ[ℂ] U h,
       (∀ z : Subalgebra.center ℂ (U Q.l),
         z.val - inc (LieSubalgebra.inclusion G.cartan_le_levi) (π z) ∈
@@ -141,76 +141,20 @@ theorem innerFineQuotient_hasInfinitesimalCharacter
         ((cartanEnvelopingEvaluation
           (J.innerFineParameter nu + (1 / 2 : ℂ) • ∑ β ∈ J.innerRadicalRoots, β.1.toLinear)).comp π) := by
   obtain ⟨π, hπ⟩ := J.exists_innerCartanProjection
-  let ev := cartanEnvelopingEvaluation
-    (J.innerFineParameter nu + (1 / 2 : ℂ) • ∑ β ∈ J.innerRadicalRoots, β.1.toLinear)
   refine ⟨π, hπ, (N).quotient_hasInfinitesimalCharacter (J.data.innerSplit.character nu)
     Q.levi_preservesBracket hcentre gamma ?_ q hq⟩
-  let j := inc (p).incl
-  let i := inc J.innerCartanLift
-  let d := (W).action
-  let S := {x : p | x.val ∈ uPlus}
-  let R := (fun x : p ↦ (ι x : U p)) '' S
-  have hEval : (lift d).comp i = (Algebra.lsmul ℂ ℂ (W).V).comp ev := by
-    apply UniversalEnvelopingAlgebra.hom_ext
-    apply LieHom.ext
-    intro H
-    have hι : i (ι H) = ι (J.innerCartanLift H) :=
-      TauCeti.UniversalEnvelopingAlgebra.map_ι ℂ J.innerCartanLift H
-    change lift d (i (ι H)) = Algebra.lsmul ℂ ℂ (W).V (ev (ι H))
-    rw [hι, UniversalEnvelopingAlgebra.lift_ι_apply]
-    apply LinearMap.ext
-    intro v
-    change (W).action (J.innerCartanLift H) v = ev (ι H) • v
-    rw [J.innerFineCoefficient_action_cartan gamma hgamma nu H v,
-      J.inner_halfDensity_cartan H]
-    simp only [ev, cartanEnvelopingEvaluation_ι, innerFineParameter, LinearMap.comp_apply,
-      LinearMap.add_apply, LinearMap.smul_apply, LinearMap.sum_apply, smul_eq_mul]
-    rfl
-  let : Module (U p) (W).V := Module.compHom (W).V (lift d).toRingHom
-  have hi (a : U h) (v : (W).V) : i a • v = algebraMap ℂ (U p) (ev a) • v := by
-    change lift d (i a) v = lift d (algebraMap ℂ (U p) (ev a)) v
-    calc
-      _ = ev a • v :=
-        congrArg (fun T : Module.End ℂ (W).V ↦ T v) (DFunLike.congr_fun hEval a)
-      _ = _ :=
-        (congrArg (fun T : Module.End ℂ (W).V ↦ T v) ((lift d).commutes (ev a))).symm
-  have hzero (r : U p) (hr : r ∈ R) (v : (W).V) : r • v = 0 := by
-    obtain ⟨x, hx, rfl⟩ := hr
-    change lift d (ι x) v = 0
-    rw [UniversalEnvelopingAlgebra.lift_ι_apply]
-    change (W).action x v = 0
-    rw [J.innerFineCoefficient_radical_zero gamma hgamma nu x hx, LinearMap.zero_apply]
-  have hji : j.comp i = inc (LieSubalgebra.inclusion G.cartan_le_levi) := by
-    dsimp only [i, j]
-    rw [← TauCeti.UniversalEnvelopingAlgebra.map_comp]
-    congr 1
-    apply LieHom.ext
-    intro H
-    exact Subtype.ext (J.innerCartanLift_include H)
-  have hrel (z : Subalgebra.center ℂ (U Q.l)) :
-      z.val - j (i (π z)) ∈ Submodule.span ℂ {s : U Q.l | ∃ r ∈ R, ∃ a : U Q.l, s = j r * a} := by
-    rw [show j (i (π z)) = _ from DFunLike.congr_fun hji (π z)]
-    refine (Submodule.span_mono ?_) (hπ z)
-    rintro _ ⟨x, a, rfl⟩
-    have hx : x.val ∈ LinearMap.range (N).parabolicData.radicalEmbedding := by
-      rw [J.innerRadicalEmbedding_range]
-      exact x.property
-    rw [(N).parabolicData.radical_range] at hx
-    obtain ⟨y, _, he⟩ := hx
-    change y.val = x.val at he
-    refine ⟨ι y, ⟨y, ?_, rfl⟩, a, ?_⟩
-    · change y.val ∈ uPlus
-      rw [he]
-      exact x.property
-    · rw [TauCeti.UniversalEnvelopingAlgebra.map_ι]
-      exact congrArg (fun t : Q.l ↦ ι t * a) he.symm
-  intro z v
-  change lift (EnvelopingCoinduction.action p d) z.val v = (ev (π z)) • v
-  calc
-    _ = (z.val : U Q.l) • v :=
-      congrArg (fun T : Module.End ℂ (envelopingCoinduced p d) ↦ T v)
-        (DFunLike.congr_fun (envelopingCoinduction_lift_eq_lsmul p d) z.val)
-    _ = _ := coextendScalars_central_scalar j (ModuleCat.of (U p) (W).V) R hzero z
-      (i (π z)) (ev (π z)) (hi (π z)) (hrel z) v
+  refine coinduction_character_of_cartan p uPlus (W).action J.innerCartanLift
+    (LieSubalgebra.inclusion G.cartan_le_levi)
+    (fun H ↦ Subtype.ext (J.innerCartanLift_include H)) ?_
+    (J.innerFineParameter nu + (1 / 2 : ℂ) • ∑ β ∈ J.innerRadicalRoots, β.1.toLinear)
+    (J.innerFineCoefficient_weight gamma hgamma nu)
+    (J.innerFineCoefficient_radical_zero gamma hgamma nu) π hπ
+  intro x
+  have hx : x.val ∈ LinearMap.range (N).parabolicData.radicalEmbedding := by
+    rw [J.innerRadicalEmbedding_range]
+    exact x.property
+  rw [(N).parabolicData.radical_range] at hx
+  obtain ⟨y, _, he⟩ := hx
+  exact ⟨y,he⟩
 
 end ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry

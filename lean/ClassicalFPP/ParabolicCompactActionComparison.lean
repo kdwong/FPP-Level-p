@@ -58,7 +58,9 @@ theorem smoothCompactFiniteSections_intertwines_of_parabolicEval
   let D := smoothCompactFiniteSectionsLieAction (I := IG) p k σ hσ
   have hcompact (Y : GroupLieAlgebra IK K) (v : U) :
       Q (T (1 ⊗ₜ[ℝ] dK Y) v) = D (1 ⊗ₜ[ℝ] dK Y) (Q v) := by
-    obtain ⟨S, hv, hfin, hsmooth⟩ := hρ v
+    obtain ⟨S, hv, hfin, hs⟩ := hρ v
+    have hsmooth : IsSmoothFiniteRepresentation (I := IK) hfin S.toRepresentation :=
+      smoothFiniteRepresentation_change_realScalars hfin S.toRepresentation hs
     let j : S.toRepresentation.IntertwiningMap ρ :=
       ⟨S.toSubmodule.subtype, fun _ ↦ rfl⟩
     let x : S.toSubmodule := ⟨v, hv⟩

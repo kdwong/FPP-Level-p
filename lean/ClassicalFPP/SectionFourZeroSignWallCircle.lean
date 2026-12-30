@@ -817,6 +817,7 @@ theorem zeroSignWallCirclePoint_neg_one {p q : Idx} (hc : w c p = w c q) (hne : 
         Matrix.one_apply, zeroSignPointOfSubset_coordinate, hi]
   · norm_num [wallCircleMatrix, wallActiveProjection, Matrix.diagonal_apply_ne _ h, Matrix.one_apply, h]
 
+set_option maxHeartbeats 670000 in
 /-- Evaluation of the actual wall induction intertwines its circle
 order-two action with the parity of the prescribed sign subset. -/
 theorem zeroSignFlagStageCircle_evaluation_neg_one {p q : Idx}
@@ -830,11 +831,11 @@ theorem zeroSignFlagStageCircle_evaluation_neg_one {p q : Idx}
     ∀ v : X.V, ε (atPoint (zeroSignWallCirclePoint c hc hne (-1)) X.coaction v) =
       (-1 : ℂ) ^ zeroSignWallParity U p q • ε v := by
   intro Z ξ hQ X ε v
-  rw [zeroSignWallCirclePoint_neg_one c f hf hc hne]
   let u := zeroSignPointOfSubset (zeroSignWallActiveAxes p q)
-  change ε (atPoint (u.comp (M).parabolicData.compact.coordinate.toAlgHom) X.coaction v) = _
-  rw [← (M).parameterEvaluation_atPoint hQ ξ Z rfl]
-  exact zeroSignWallParity_evaluation U p q (ε v)
+  have he := (M).parameterEvaluation_atPoint hQ ξ Z rfl u v
+  exact (congrArg (fun z : C →ₐ[ℂ] ℂ ↦ ε (atPoint z X.coaction v))
+      (zeroSignWallCirclePoint_neg_one c f hf hc hne)).trans
+    (he.symm.trans (zeroSignWallParity_evaluation U p q (ε v)))
 
 private theorem wallCompact_commute_iff (X : Matrix Idx Idx ℂ) :
     Commute X ((symplecticComplexification

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.CompactBottomLayerUniformPositive
 import ClassicalFPP.RationalCompactAlgebraicPositivity
 import ClassicalFPP.FullCompactTensorRange
@@ -13,7 +14,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
 open CategoryTheory Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
 namespace ClassicalFPP.ProperThetaStableParabolic
@@ -22,7 +23,7 @@ variable {A₀ B g₀ ι κ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
   (hDfin : ∀ i, FiniteDimensional ℂ (D i).toSubmodule)
@@ -33,10 +34,10 @@ variable {A₀ B g₀ ι κ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   (hB : AlgebraicPointsSeparate B)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
   (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-  (Z : GKModule.{0} Q.leviPair) (hreal : P.AdjointDefinedOverReal)
+  (Z : Representations.{0} Q.leviPair) (hreal : P.AdjointDefinedOverReal)
   (bZ : Z.InvariantHermitianForm (Q.leviPairConjugation hreal))
-  [hProj : EnoughProjectives (GKModule.{0} (Q.compactOppositeParabolicPair hC hB))]
-  [EnoughProjectives (GKModule.{0} (Q.compactLieAtLeviGroup hC))]
+  [hProj : EnoughProjectives (Representations.{0} (Q.compactOppositeParabolicPair hC hB))]
+  [EnoughProjectives (Representations.{0} (Q.compactLieAtLeviGroup hC))]
 
 local notation "BK" => PairHecke.bernsteinDerived D hD hDfin S hS hSfin
   (Q.compactLiePairRestriction hC) (P.compactLiePair_preservesBracket hC)
@@ -44,7 +45,7 @@ local notation "BK" => PairHecke.bernsteinDerived D hD hDfin S hS hSfin
 local notation "RK" => zuckermanDerived (P.compactLiePair_preservesBracket hC)
   (Q.compactLieAtLeviGroup_preservesBracket hC)
   Q.restriction.toCoalgHom.toLinearMap Q.degree
-local notation "UM" => StableSubmodule.asGKModule (Q.oppositeInducedCompactSubmodule hC Z)
+local notation "UM" => StableSubmodule.asGK (Q.oppositeInducedCompactSubmodule hC Z)
 local notation "γK" => P.compactLiePairConjugation hC hreal
 local notation "K" => (γK).coordinate.fixedPointSubgroup
 
@@ -93,7 +94,7 @@ theorem exists_signedDerivedForm_positive
     intro k v w
     have h := bT.compactInvariant (ε k) v w
     have hk : (γK).coordinate.point (ε k) = ε k := k.property
-    rw [hk] at h
+    rw [hk, P.compactRationalModule_coaction hC τ.action] at h
     exact h
   have hbinv (k : K) (v w : X.V) :
       (Q.compactBottomLayerSignedDerivedForm D hD hDfin S hS hSfin
@@ -124,9 +125,15 @@ theorem exists_signedDerivedForm_positive
       simpa only [ht t, Complex.zero_re, lt_self_iff_false] using hposT t hne
   have hd : 0 < Module.finrank ℂ T.V := Module.finrank_pos
   have hy' : y ∈ LinearMap.range (homTensorEvaluation T X) := by
-    have hr := GKModule.range_homTensorEvaluation_eq_rationalEvaluation T X
+    have hr := Representations.range_homTensorEvaluation_eq_rationalEvaluation T X
       (P.compactLiePair_full hC)
-    rw [hr, τ.evaluation_range X.coaction]
+    rw [hr]
+    change letI : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) (Fin τ.dim → ℂ) := T.coaction
+      letI : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) X.V := X.coaction
+      y ∈ LinearMap.range (RationalComodule.evaluation
+        (A := ℂ ⊗[ℝ] A₀) (U := Fin τ.dim → ℂ) (V := X.V))
+    rw [show T.coaction = τ.action from P.compactRationalModule_coaction hC τ.action,
+      τ.evaluation_range X.coaction]
     exact hy
   exact hposRange T hT bT hnd hposT hd y hy' hne
 

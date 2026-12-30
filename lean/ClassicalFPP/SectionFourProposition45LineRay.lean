@@ -36,12 +36,14 @@ open scoped CategoryTheory.MonObj in
 set_option maxHeartbeats 1000000 in
 /-- Proposition 4.5 on the prescribed line-only quotient. -/
 theorem moving_sign_lines_prescribed_quotient
+    (hIntegrals : SplitFlagSeries.NormalizedStandardIntegralsStatement)
+    (hSplitImage : PositiveSplitIntertwinerStatement)
     (hlen : r = j + b) (S : Set.powersetCard (Fin r) j)
     (ν : Module.Dual ℂ (Fin r → ℂ)) (hν : OrdinaryInduction.ZeroFinePrincipalData.IsDominant ν)
     (hreal : ∀ i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).im = 0)
-    {Y : GKModule.{0} (P₀).pairCoordinates}
+    {Y : Representations.{0} (P₀).pairCoordinates}
     (hY : Y.IsIrreducible)
-    (q : (originalZeroFinePrincipalData r).principal (centralSubsetSignModule S.val) ν ⟶ Y) (hqs : Function.Surjective (GKModule.linearMap q))
+    (q : (originalZeroFinePrincipalData r).principal (centralSubsetSignModule S.val) ν ⟶ Y) (hqs : Function.Surjective (Representations.linearMap q))
     (δ τ : CompactType (compactSymplecticCoordinateAlgebra r))
     (hδLowest : (originalNativeCompactWeightData r).IsLowest Y.coaction δ)
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ
@@ -55,14 +57,15 @@ theorem moving_sign_lines_prescribed_quotient
     ∃ (q₀ : zeroSignOrdinaryRay S ν h 0 ⟶ Y),
       (∃ e : (originalZeroFinePrincipalData r).principal (centralSubsetSignModule S.val) ν ≅ zeroSignOrdinaryRay S ν h 0,
         e.hom ≫ q₀ = q) ∧
-      Function.Surjective (GKModule.linearMap q₀) ∧
+      Function.Surjective (Representations.linearMap q₀) ∧
       MovingSignRayConclusion (fun v ↦ zeroSignOrdinaryRay S ν h v.val)
         (fun v ↦ zeroSignOppositeOrdinaryRay S ν h v.val) Y q₀ δ τ := by
   let S_pos := fun v : SignDeformationRay ↦ zeroSignOrdinaryRay S ν h v.val
   let S_neg := fun v : SignDeformationRay ↦ zeroSignOppositeOrdinaryRay S ν h v.val
   exact prescribedQuotient_transport (eqToIso (zeroSignOrdinaryRay_zero S ν h)).symm q hqs
     (fun q₀ ↦ MovingSignRayConclusion S_pos S_neg Y q₀ δ τ)
-    (fun q₀ hq₀ ↦ moving_sign_lines_conclusion_for_quotient hlen S ν hν hreal hY δ τ hδLowest hδ hτ
+    (fun q₀ hq₀ ↦ moving_sign_lines_conclusion_for_quotient
+      (hIntegrals := hIntegrals) (hSplitImage := hSplitImage) hlen S ν hν hreal hY δ τ hδLowest hδ hτ
       ℓ h hℓ hgap hfixed hmoving q₀ hq₀)
 
 end Lines

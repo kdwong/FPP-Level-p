@@ -37,19 +37,19 @@ theorem exists_quaternionicSiegel_full_coefficients (d : UnitaryBlockDatum p q)
         intro x
         simpa only [χ, Nat.cast_add, Nat.cast_one] using
           unitaryCoordinateDeterminantCharacter_differential C n x)
-    ∃ W What : GKModule.{0} Q.borelPair,
+    ∃ W What : Representations.{0} Q.borelPair,
       Q.HasInducingCharacter W ∧
       (translateUnitaryInductionCoordinates Q (n : ℤ)).HasInducingCharacter What ∧
       Nonempty (What ≅ pairCharacterTwist ψ.borel W) ∧
       χ.IsUnitary F.conjugation ∧
-      ∀ X : GKModule.{0} (originalQuaternionicSiegelPair p q), Q.Selects X →
+      ∀ X : Representations.{0} (originalQuaternionicSiegelPair p q), Q.Selects X →
         (translateUnitaryInductionCoordinates Q (n : ℤ)).Selects (pairCharacterTwist χ X) := by
   intro χ ψ
-  have hWexists : ∃ W : GKModule.{0} Q.borelPair, Q.HasInducingCharacter W :=
+  have hWexists : ∃ W : Representations.{0} Q.borelPair, Q.HasInducingCharacter W :=
     exists_unitary_full_inducing_coefficient (C := C) Q hD hd
   obtain ⟨W, hW⟩ := hWexists
   have hdhat := (translateUnitaryDatum_valid_iff (quaternionicUnitaryLeviDatum N d) (n : ℤ)).mpr hd
-  have hWhatexists : ∃ What : GKModule.{0} Q.borelPair,
+  have hWhatexists : ∃ What : Representations.{0} Q.borelPair,
       (translateUnitaryInductionCoordinates Q (n : ℤ)).HasInducingCharacter What :=
     exists_unitary_full_inducing_coefficient (C := C)
       (translateUnitaryInductionCoordinates Q (n : ℤ)) hD hdhat

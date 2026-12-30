@@ -1,3 +1,5 @@
+import AlgebraicFPP.HCHermitianCriterion
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionSixOrdinaryRealization
 import ClassicalFPP.SectionSixRotationCoordinates
 import ClassicalFPP.SectionSixInducingAxes
@@ -7,6 +9,7 @@ import ClassicalFPP.SectionSixRetainedFactor
 /-! The ordinary induced module of the retained orthogonal datum. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Representation UniversalEnvelopingAlgebra Langlands.RealCoveringGroups
   ClassicalFPP.RationalComodule
 open scoped TensorProduct Classical
@@ -28,8 +31,8 @@ local notation "o" => (⟨0, Set.mem_Ici.mpr (le_refl (0 : ℝ))⟩ : Ray)
 variable {A B g₀ l K : Type} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [LieRing l] [LieAlgebra ℂ l] [Group K]
-  {P : CartanPair A g₀} {M : PairCoordinates B l}
-  (N : NormalizedData P.pairCoordinates M) (Z : GKModule.{0} M)
+  {P : CartanPair A g₀} [ρP : P.pairCoordinates.Presentation] {M : GKCoordinates B l} [M.Presentation]
+  (N : NormalizedData P.pairCoordinates M) (Z : Representations.{0} M)
   (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
 
 variable {a : Type} [AddCommGroup a] [Module ℂ a] (S : SplitData N a)
@@ -39,26 +42,25 @@ variable {R : IntegralDatum} {I : Finset (Fin R.f)}
   (E : R.SplitCoordinates a)
 
 variable {m n ε δ : ℕ} {α : Weight m} {β : Weight n}
-  {A₀ g V : Type} [CommRing A₀] [HopfAlgebra ℝ A₀] [LieRing g] [LieAlgebra ℝ g]
+  {A₀ g : Type} [CommRing A₀] [HopfAlgebra ℝ A₀] [LieRing g] [LieAlgebra ℝ g]
   [FiniteDimensional ℝ g] [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)]
-  [AddCommGroup V] [Module ℂ V]
-  {P₀ : CartanPair A₀ g} {D₀ : CompactWeightData P₀} {X : HarishChandraAction P₀ V}
+  {P₀ : CartanPair A₀ g} [ρP₀ : P₀.pairCoordinates.Presentation] {D₀ : CompactWeightData P₀} {X : HC.{0} ρP₀.pair}
   {e : Basis (Fin m ⊕ Fin n) ℂ (Dual ℂ D₀.h)} {μ : CompactType A₀}
-  {h23 : Theorem23Statement P₀}
+  {h23 : ABPTV.Theorem23Statement P₀}
 
 /-- A family of irreducible subquotients through the given module at
 the origin. The long operators act on the fixed compact picture. -/
-inductive DeformedSeries (N : NormalizedData P.pairCoordinates M) (Z : GKModule.{0} M)
+inductive DeformedSeries (N : NormalizedData P.pairCoordinates M) (Z : Representations.{0} M)
     (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
     (S : SplitData N a) (E : R.SplitCoordinates a) (D : SplitAxes N S E)
     (G : DefiningActions (R := R) κ D.vector P) (U : CompactType A)
-    (J₀ : GKModule.{0} P.pairCoordinates) (I : Finset (Fin R.f)) : Prop where
+    (J₀ : Representations.{0} P.pairCoordinates) (I : Finset (Fin R.f)) : Prop where
   | mk {W : Type} [AddCommGroup W] [Module ℂ W]
       (d : InducingWeight N Z S (R.parameterAt E R.x) (R.lineDirection E I))
       (hf : FrameSymmetry N Z S (R.parameterAt E R.x) (R.lineDirection E I))
-      (J : Ray → GKModule.{0} P.pairCoordinates) (init : J o = J₀)
+      (J : Ray → Representations.{0} P.pairCoordinates) (init : J o = J₀)
       (hirr : ∀ t, (J t).IsIrreducible) (hadm : ∀ t, (J t).IsHarishChandra)
-      (hsub : ∀ t, GKModule.IsSubquotient (J t)
+      (hsub : ∀ t, Representations.IsSubquotient (J t)
         (ordinaryRay N Z (splitLine N S (R.parameterAt E R.x) (R.lineDirection E I)) t))
       (ho : ∀ t, t ≠ o → U.Occurs (J t).coaction)
       (ω : Representation ℂ K W)
@@ -71,8 +73,8 @@ inductive DeformedSeries (N : NormalizedData P.pairCoordinates M) (Z : GKModule.
 /-- The parabolic, inducing representation, compact coordinates and
 selected module are fixed before a set of moving lines is chosen. -/
 inductive OrdinarySeries (R : IntegralDatum)
-    (e : Basis (Fin m ⊕ Fin n) ℂ (Dual ℂ D₀.h)) (X : HarishChandraAction P₀ V)
-    (μ : CompactType A₀) (h23 : Theorem23Statement P₀)
+    (e : Basis (Fin m ⊕ Fin n) ℂ (Dual ℂ D₀.h)) (X : HC.{0} ρP₀.pair)
+    (μ : CompactType A₀) (h23 : ABPTV.Theorem23Statement P₀)
     (α : Weight m) (β : Weight n) (ε δ : ℕ) : Prop where
   | mk {A B g₀ l K a : Type} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℂ B]
       [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
@@ -80,12 +82,12 @@ inductive OrdinarySeries (R : IntegralDatum)
       [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K] [CompactSpace K]
       [PreconnectedSpace K] [MeasurableSpace K] [BorelSpace K]
       [AddCommGroup a] [Module ℂ a]
-      {P : CartanPair A g₀} {M : PairCoordinates B l}
-      (N : NormalizedData P.pairCoordinates M) (Z : GKModule.{0} M)
+      {P : CartanPair A g₀} [ρP : P.pairCoordinates.Presentation] {M : GKCoordinates B l} [M.Presentation]
+      (N : NormalizedData P.pairCoordinates M) (Z : Representations.{0} M)
       (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
       (S : SplitData N a) (E : R.SplitCoordinates a)
       (hP : P.AdjointDefinedOverReal)
-      (h24 : HarishChandraAction.HermitianCriterionStatement.{0,0,0} P)
+      (h24 : ABPTV.HermitianCriterionStatement.{0,0,0} P)
       (hsep : SeparatingPointFamily fun k ↦ (κ k).ofConv)
       (hc : ∀ a, Continuous fun k ↦ (κ k).ofConv a)
       (hK : ∀ k, ∃ w : A →ₐ[ℝ] ℝ, (κ k).ofConv = complexPoint A w)
@@ -107,7 +109,7 @@ inductive OrdinarySeries (R : IntegralDatum)
       (small : SmallRowAxes e' G.large X₂ δ)
       (r : D₀.h →ₗ[ℂ] D'.h)
       (cartan : TailCartan e e' (SectionFive.zeroLength_le α) (retained_le β (zeroLength α) ε δ) r)
-      (J₀ : GKModule.{0} P.pairCoordinates)
+      (J₀ : Representations.{0} P.pairCoordinates)
       (F : RetainedFactor D₀ X μ (integralRows e α β) h23 D' r
         (integralRows e' (tailWeight α (SectionFive.zeroLength_le α))
           (smallRow β (zeroLength α) ε δ)) hP J₀)
@@ -119,7 +121,7 @@ inductive OrdinarySeries (R : IntegralDatum)
 /-- The signed highest weights of the compact tensor determine their
 positions in the selected module for every admissible deformation. -/
 theorem OrdinarySeries.realizes (data : R.OrdinarySeries e X μ h23 α β ε δ)
-    (hα : Antitone α) (hε : ε ≤ 1) (hδ : δ ≤ 1) (hlow : D₀.IsLowest X.compactAction μ)
+    (hα : Antitone α) (hε : ε ≤ 1) (hδ : δ ≤ 1) (hlow : D₀.IsLowest (ABPTV.inCoordinates ρP₀ X).coaction μ)
     (hμ : D₀.IsHighestWeight μ (integralRows e α β))
     (shape : R.HasShape (smallRow β (zeroLength α) ε δ) (zeroLength α) ε δ)
     (hI : R.Admissible I) :
@@ -134,7 +136,7 @@ theorem OrdinarySeries.realizes (data : R.OrdinarySeries e X μ h23 α β ε δ)
       right small (Nat.zero_lt_of_lt T.i.isLt) shape
     have hU : D'.IsHighestWeight U (integralRows e' (tailWeight α (SectionFive.zeroLength_le α))
         (smallRow β (zeroLength α) ε δ)) := by
-      rw [SectionFive.zero_tailWeight hα]
+      rw [tailWeight, SectionFive.zero_tailWeight hα]
       exact h₀
     obtain ⟨hu, positions⟩ := F.positions hlow hμ hU
       (.mk κ hsep hc (conjugation_fixes_points hP hK)) (by

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Subpairs
 import ClassicalFPP.SectionFourTrivialRelativeCompactSpan
 import ClassicalFPP.SectionFourTrivialWallPointSeparation
 import ClassicalFPP.FullTangentRationalGKModule
@@ -24,17 +25,17 @@ section Reciprocity
 
 variable {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {L : PairCoordinates B l}
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{0} L)
 
 private def RelativeEvaluationBijective
     {V : Type} [AddCommGroup V] [Module ℂ V] (c : TauCeti.Comodule ℂ A V) : Prop :=
   Function.Bijective (N.parameterEvaluationCompactHom hP χ Z c)
 
 private theorem relativeEvaluationBijective_of_tangent_intersection
-    (Q : PairCoordinates A P.inclusion.range) (V : GKModule.{0} Q)
+    (Q : GKCoordinates A P.inclusion.range) [Q.Presentation] (V : Representations.{0} Q)
     (hinc : P.inclusion.range.incl.comp Q.inclusion = P.inclusion)
     (hco : (P.inclusion.range.incl.toLinearMap.rTensor A).comp Q.adjoint.coact =
       P.adjoint.coact.comp P.inclusion.range.incl.toLinearMap)
@@ -77,7 +78,7 @@ private theorem splitLevi_tangent_conjugation
     (lemma47SplitLeviPair_adjoint y) ((L y).inclusion D)).symm
   exact he.trans ((A y).inclusion_conjugateTangent
     (lemma47SplitAmbient_preservesBracket y)
-    (fun T X ↦ (LinearMap.congr_fun ((lemma47SplitAdjointModule y).differential T) X).symm)
+    (lemma47SplitAmbient_differential y)
     (LieAlgebra.center_eq_bot ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ)) z D)
 
 local notation "k" => (L y).inclusion.range
@@ -91,7 +92,7 @@ private def splitLeviCompactSubcomodule (hBy : AlgebraicPointsSeparate (B y)) :
     exact ⟨conjugateTangent (toConv a) D, (splitLevi_tangent_conjugation y (toConv a) D).symm⟩)
 
 private def splitLeviCompactPair (hBy : AlgebraicPointsSeparate (B y)) :
-    PairCoordinates (B y) (k) where
+    GKCoordinates (B y) (k) where
   inclusion := (L y).inclusion.rangeRestrict
   adjoint :=
     let _ := (L y).adjoint
@@ -150,14 +151,21 @@ set_option maxHeartbeats 550000 in
 module. Its isomorphism is given by the original inducing evaluation. -/
 theorem lemma47SplitWall_parameterEvaluation_bijective
     (χ : PairCharacter (lemma47SplitWallNormalizedData x y φ hφ hBx hxy).parabolicData.parabolicPair)
-    (Z : GKModule.{0} (lemma47SplitLeviPair x))
+    (Z : Representations.{0} (lemma47SplitLeviPair x))
     {V : Type} [AddCommGroup V] [Module ℂ V] (c : TauCeti.Comodule ℂ (B y) V) :
     RelativeEvaluationBijective («P» := lemma47SplitLeviPair y) («L» := lemma47SplitLeviPair x)
       (lemma47SplitWallNormalizedData x y φ hφ hBx hxy) (lemma47SplitWallLevi_preservesBracket y) χ Z c := by
   let hBy := lemma47WallCompactAlgebraicPointsSeparate y
   let Q := splitLeviCompactPair y hBy
+  letI : Q.Presentation := GKCoordinates.Presentation.subalgebra
+    (P := lemma47SplitLeviPair y) (U := (lemma47SplitLeviPair y).inclusion.range)
+    inferInstance Q (LieHom.ext fun _ ↦ rfl) (splitLeviCompact_adjoint_map y hBy)
   let V₀ := Q.fullTangentRationalModule (splitLeviCompact_inclusion_bijective y hBy) hBy
     (splitLeviCompact_inclusion_conjugateTangent y hBy) c
+  have he : V₀.coaction = c :=
+    Q.fullTangentRationalModule_coaction (splitLeviCompact_inclusion_bijective y hBy)
+      hBy (splitLeviCompact_inclusion_conjugateTangent y hBy) c
+  rw [← he]
   refine relativeEvaluationBijective_of_tangent_intersection
     («P» := lemma47SplitLeviPair y) («L» := lemma47SplitLeviPair x)
     (N) hL χ Z Q V₀ rfl (splitLeviCompact_adjoint_map y hBy)

@@ -1,3 +1,6 @@
+import AlgebraicFPP.Symplectic.QuaternionicLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFiveQuaternionicSelectedSiegel
 import ClassicalFPP.SectionFiveQuaternionicReversedLowest
 import ClassicalFPP.SectionFiveQuaternionicReversedRows
@@ -7,6 +10,7 @@ import ClassicalFPP.SectionFourActualUnitaryPredicateTransport
 /-! The original quaternionic directional transfer, including permitted reversals. -/
 
 noncomputable section
+open Langlands.HarishChandra
 set_option autoImplicit false
 set_option quotPrecheck false
 set_option maxHeartbeats 600000
@@ -47,14 +51,13 @@ private local instance : IsKilling ℂ (ℂ ⊗[ℝ] quaternionicSymplecticRealL
 
 variable (α : Weight p) (β : Weight q) (hα : Antitone α) (hβ : Antitone β)
   (i₀ : Fin p ⊕ Fin q)
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalQuaternionicSymplecticCartanPair p q) V)
+  (X : HC.{0} (quaternionicSymplecticPresentation p q).pair)
   (δ : CompactType (quaternionicCompactProductCoordinateAlgebra p q))
-  (hX : X.IsIrreducible)
-  (hlow : (originalQuaternionicCompactWeightData p q).IsLowest X.compactAction δ)
+  (hX : (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).IsIrreducible)
+  (hlow : (originalQuaternionicCompactWeightData p q).IsLowest (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).coaction δ)
   (hδ : (originalQuaternionicCompactWeightData p q).IsHighestWeight δ
     (originalQuaternionicRowWeight p q α β))
-  (h23 : Theorem23Statement (originalQuaternionicSymplecticCartanPair p q))
+  (h23 : ABPTV.Theorem23Statement (originalQuaternionicSymplecticCartanPair p q))
 local notation "C" => quaternionicSiegelBottomLayerCartan α β hα hβ i₀
 local notation "I" => quaternionicSiegelBottomLayerInput α β hα hβ i₀ X δ hX hlow hδ
 local notation "Q" => quaternionicSiegelProperParabolic p q α β hα hβ i₀
@@ -66,7 +69,7 @@ local notation "Y" => quaternionicSelectedTwistedSiegelModule α β hα hβ i₀
 local notation "Γ" => quaternionicSiegelUnitaryConjugation p q α β hα hβ i₀
 
 /-- Directional transfer for the actual selected representation and all permitted reversals. -/
-def QuaternionicLemma51Transfer (H : X.InvariantHermitianForm)
+def QuaternionicLemma51Transfer (H : ABPTV.InvariantHermitianForm (quaternionicSymplecticPresentation p q) X)
     (K : (Y).InvariantHermitianForm Γ) : Prop :=
   ∀ (F : UnitarySignatureContext (originalQuaternionicSiegelPair p q) p q)
     (hγ : F.conjugation = Γ),
@@ -77,7 +80,7 @@ def QuaternionicLemma51Transfer (H : X.InvariantHermitianForm)
       F.PositiveOnModule (Y) HY (quaternionicUnitaryWeight α β) →
       F.DirectionalWitnessOnModule (Y) HY (quaternionicUnitaryWeight α β) direction i j →
       1 < content (sites α β) (if direction = .plus then site β j else site α i) →
-      IndefiniteOn H.toForm (X.firstNoncompactLevel D)) ∧
+      IndefiniteOn H.toForm (ABPTV.firstLevel (quaternionicSymplecticPresentation p q) D X)) ∧
     (∀ (M : UnitaryMatrixCoordinates F), M.RealizesBlockData → F.ParallelogramReversalStatement →
       ∀ (d : UnitaryBlockDatum p q) (k : Fin d.length),
         d.IsValid → (d.block k).IsParallelogram → quaternionicUnitaryWeight α β = d.lowestWeight →
@@ -89,16 +92,16 @@ def QuaternionicLemma51Transfer (H : X.InvariantHermitianForm)
             sites a b = sites α β ∧
             (∃ δ' : CompactType (quaternionicCompactProductCoordinateAlgebra p q),
               (D).IsHighestWeight δ' (originalQuaternionicRowWeight p q a b) ∧
-                (D).IsLowest X.compactAction δ') ∧
+                (D).IsLowest (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).coaction δ') ∧
             ∀ direction i j,
               F.PositiveOn (d.reversed k) (HY.pullback f.hom) (d.reversed k).lowestWeight →
               F.DirectionalWitness (d.reversed k) (HY.pullback f.hom) direction i j →
               1 < content (sites a b) (if direction = .plus then site b j else site a i) →
-              IndefiniteOn H.toForm (X.firstNoncompactLevel D)))
+              IndefiniteOn H.toForm (ABPTV.firstLevel (quaternionicSymplecticPresentation p q) D X)))
 
 /-- An empty row excludes every directional witness and every valid parallelogram block. -/
 theorem quaternionicLemma51Transfer_of_empty_row (hempty : p = 0 ∨ q = 0)
-    (H : X.InvariantHermitianForm) (K : (Y).InvariantHermitianForm Γ) :
+    (H : ABPTV.InvariantHermitianForm (quaternionicSymplecticPresentation p q) X) (K : (Y).InvariantHermitianForm Γ) :
     QuaternionicLemma51Transfer α β hα hβ i₀ X δ hX hlow hδ h23 H K := by
   intro F hγ hcompact
   constructor

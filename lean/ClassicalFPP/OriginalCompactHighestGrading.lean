@@ -41,11 +41,7 @@ include hA
 action through the original compact Lie equivalence. -/
 theorem originalCompactType_pairAction_matrix (Y : (P).k) :
     (ρ) ((F) Y) = (T).action Y := by
-  letI := δ.action
-  change lieAction (B := A) (Fin δ.dim → ℂ)
-    (originalCompactTangentEquiv (n + 1) ((F).symm ((F) Y))) = _
-  rw [(F).symm_apply_apply]
-  rfl
+  exact congrArg (fun X : (P).k ↦ (aK) X) ((F).symm_apply_apply Y)
 
 /-- Every original compact type has an irreducible native matrix
 differential, proved from algebraic connectedness alone. -/

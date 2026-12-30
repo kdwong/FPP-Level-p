@@ -1,0 +1,6 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.RealSelectedTransfer
+import AlgebraicFPP.QuaternionicSelectedTransfer
+
+#print axioms ClassicalFPP.SectionNine.TypeBD.Matrices.proposition92_real_of_inducing_spectrum
+#print axioms ClassicalFPP.SectionNine.TypeC.Matrices.proposition92_quaternionic_of_inducing_spectrum

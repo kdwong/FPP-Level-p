@@ -1,3 +1,4 @@
+import AlgebraicFPP.CompactRestrictionQuotient
 import ClassicalFPP.SectionFourLemma47Reciprocity
 import ClassicalFPP.SectionFourLemma47CompactKernel
 
@@ -46,9 +47,9 @@ open TauCeti.Comodule
 private theorem surj_from_compact_hom
     {A J g₁ g₂ : Type} [CommRing A] [CommRing J] [HopfAlgebra ℂ A] [HopfAlgebra ℂ J]
     [LieRing g₁] [LieAlgebra ℂ g₁] [LieRing g₂] [LieAlgebra ℂ g₂]
-    {Q : PairCoordinates A g₁} {Q' : PairCoordinates J g₂} (N : NormalizedData Q Q')
+    {Q : GKCoordinates A g₁} [Q.Presentation] {Q' : GKCoordinates J g₂} [Q'.Presentation] (N : NormalizedData Q Q')
     (hP : EnvelopingCoaction.PreservesBracket Q.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} Q')
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{0} Q')
     (hs : ∀ (k : ℕ) (σ : TauCeti.Comodule ℂ A (Fin k → ℂ)),
       Function.Surjective (N.parameterEvaluationCompactHom hP χ Z σ))
     (h : ∀ {V : Type} [AddCommGroup V] [Module ℂ V] (ρ : TauCeti.Comodule ℂ J V) (v : V),
@@ -87,7 +88,7 @@ Apply the embedding assertion to the dual of a finite-dimensional
 submodule containing the specified vector, dualize and compose with
 its inclusion. The coordinate surjection records closedness.
 https://arxiv.org/pdf/math/0506430 -/
-axiom split_compact_restriction_quotient (d : Fin n → ℝ)
+theorem split_compact_restriction_quotient (d : Fin n → ℝ)
     (hs : Function.Surjective (res d))
     {V : Type} [AddCommGroup V] [Module ℂ V] (ρ : TauCeti.Comodule ℂ (B d) V) (v : V) :
     ∃ (k : ℕ) (σ : TauCeti.Comodule ℂ A₀ (Fin k → ℂ)),
@@ -95,13 +96,15 @@ axiom split_compact_restriction_quotient (d : Fin n → ℝ)
       letI : TauCeti.Comodule ℂ (B d) (Fin k → ℂ) :=
         Corestrict (lemma47SplitCompactComplexRestriction d).toCoalgHom
       letI := ρ
-      ∃ (f : Hom ℂ (B d) (Fin k → ℂ) V) (z : Fin k → ℂ), f z = v
+      ∃ (f : Hom ℂ (B d) (Fin k → ℂ) V) (z : Fin k → ℂ), f z = v :=
+  exists_finite_restriction_preimage (lemma47SplitCompactComplexRestriction d).toCoalgHom hs
+    (lemma47SplitAmbientPresentation d).separates (lemma47SplitCompact_reductive d) ρ v
 
 /-- Frobenius reciprocity lifts the compact map, so evaluation
 on the actual normalized induction reaches every inducing vector. -/
 theorem split_parameterEvaluation_surjective (d : Fin n → ℝ)
     (χ : PairCharacter (lemma47SplitNormalizedData d).parabolicData.parabolicPair)
-    (Z : GKModule.{0} (L d)) :
+    (Z : Representations.{0} (L d)) :
     Function.Surjective ((lemma47SplitNormalizedData d).parameterEvaluation
       (P₀).preservesBracket χ Z) :=
   surj_from_compact_hom (lemma47SplitNormalizedData d) (P₀).preservesBracket χ Z

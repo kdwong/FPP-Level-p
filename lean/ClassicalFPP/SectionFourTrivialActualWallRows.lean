@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourTrivialWallBranching
 import ClassicalFPP.SectionFourTrivialWallFineWitness
 import ClassicalFPP.SectionFourTrivialWallWeylWeights
@@ -5,6 +7,7 @@ import ClassicalFPP.SectionFourTrivialWallRowBounds
 import Mathlib.Data.Finset.Sort
 
 noncomputable section
+open Langlands.HarishChandra
 
 set_option quotPrecheck false
 
@@ -149,12 +152,11 @@ theorem lemma47_wall_row_of_contributing_atom
     (hbase : (∑ i, if (label ∘ fine) i = a then
       (EnlargedCompactWeight.original (A : ℤ) k).row
         ((lemma47ProductAxes.trans e).symm i) else 0) = trace)
-    {E : Type} [AddCommGroup E] [Module ℂ E]
-    (Y : HarishChandraAction (originalSymplecticCartanPair m) E) (hY : Y.IsIrreducible)
-    (u₀ : E) (hu₀ : u₀ ≠ 0)
+    (Y : HC.{0} (splitSymplecticPresentation m).pair) (hY : (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).IsIrreducible)
+    (u₀ : Y.obj.V) (hu₀ : u₀ ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m Y.compactAction X u₀ = ((A : ℂ) * X.trace) • u₀)
-    (hlower : ∀ X : symmetricMatrices (Fin m), Y.lieAction
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction X u₀ = ((A : ℂ) * X.trace) • u₀)
+    (hlower : ∀ X : symmetricMatrices (Fin m), Y.obj.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower X)) u₀ = 0)
     (δ τ : CompactType C) (μ ν : I → ℤ) (e₀ : EnlargedCompactWeight.Coordinates R j b m ≃ I)
     (hμ : ∀ i, μ i = (EnlargedCompactWeight.original (A : ℤ) k).row (e₀.symm i))
@@ -166,7 +168,7 @@ theorem lemma47_wall_row_of_contributing_atom
     (hocc : τ.Occurs (compactPieriTensorCoaction δ (lemma47SymmetricSquare (r + 1))))
     (U : Subrepresentation (matrixBlockPointRepresentation (label ∘ fine) τ.action)) (hU : IsAtom U) :
     let Z := lemma47SplitInducingCoefficient (n := r + 1) (m := m)
-      (R := R) (j := j) (b := b) e d hd he A k hk Y.toGKModule
+      (R := R) (j := j) (b := b) e d hd he A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) Y)
     ∀ (F : (Vec τ) →ₗ[ℂ] Z.V),
       (∃ v ∈ U.toSubmodule, F (atPoint (framePoint).ofConv τ.action v) ≠ 0) →
       (∀ (p : splitCoord d →ₐ[ℂ] ℂ) (v : Vec τ),

@@ -775,7 +775,7 @@ section CompactMultiplicity
 open Langlands.AlgebraicGeometry Langlands.ClassicalAndExceptionalGroups
 open scoped CategoryTheory.MonObj
 
-attribute [local instance] kernelOver kernelGrpObj
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj
 
 /-- For the original wall between two lines, the normalized opposite
 unipotent integral is injective on an ambient compact multiplicity

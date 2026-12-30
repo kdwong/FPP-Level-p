@@ -42,13 +42,14 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 private theorem splitWeighted_single {s : ℕ} (c : Fin s → ℂ) (i : Fin s) :
     (∑ k, c k * (((Pi.single i (1 : ℝ) : Fin s → ℝ) k : ℝ) : ℂ)) = c i := by
   simp [Pi.single_apply, apply_ite, mul_ite]
 
 set_option maxHeartbeats 400000 in
-set_option diagnostics true in
 /-- Every adjacent exchange in the original ascending split flag has
 the same normalized split scalar, independently of all other lines and
 the residual quaternionic rank. -/
@@ -73,7 +74,7 @@ theorem quaternionicResidualOrdinaryNormalizedFibre_adjacent_split
   conv_rhs at hsplit => arg 1; rw [hs]
   let Y := quaternionicResidualOrdinarySplitParabolicElement s m
     (Pi.single j (1 : ℝ) - Pi.single i (1 : ℝ))
-  let M := (GKModule.restrictLieFunctor (N).parabolicData.projection
+  let M := (Representations.restrictLieFunctor (N).parabolicData.projection
     (N).parabolicData.projection_inclusion (N).parabolicData.projection_adjoint).obj (Z lam)
   have hi : ((N).inflationFunctor.obj (Z lam)).action Y z =
       (Z lam).action ((N).parabolicData.projection Y) z +
@@ -100,7 +101,7 @@ theorem quaternionicResidualOrdinaryNormalizedFibre_first_end
       (⟨0, hs⟩ : Fin s)
   let Y := quaternionicResidualOrdinarySplitParabolicElement s m
     (Pi.single (⟨0, hs⟩ : Fin s) (1 : ℝ))
-  let M := (GKModule.restrictLieFunctor (N).parabolicData.projection
+  let M := (Representations.restrictLieFunctor (N).parabolicData.projection
     (N).parabolicData.projection_inclusion (N).parabolicData.projection_adjoint).obj (Z lam)
   have hi : ((N).inflationFunctor.obj (Z lam)).action Y z =
       (Z lam).action ((N).parabolicData.projection Y) z +

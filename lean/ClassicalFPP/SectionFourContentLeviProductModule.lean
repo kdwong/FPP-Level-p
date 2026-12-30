@@ -1,3 +1,4 @@
+import AlgebraicFPP.ProductPresentation
 import ClassicalFPP.SectionFourContentLeviProductCompatibility
 import ClassicalFPP.SectionFourOriginalCompactConnected
 import ClassicalFPP.SectionFourPairCoordinateTransport
@@ -49,7 +50,7 @@ private theorem product_algebraicPointsSeparate :
 
 /-- Express a module for the original Levi on the product pair, keeping
 the underlying space, with its actual Lie and compact actions. -/
-def originalGradedLeviProductModule (X : GKModule.{0} (P)) : GKModule.{0} (Pprod) :=
+def originalGradedLeviProductModule (X : Representations.{0} (P)) : Representations.{0} (Pprod) :=
   pairCoordinateTransport (P) (Pprod) (Φ).toBialgHom (J)
     (fun D ↦ originalGradedLevi_product_inclusion c e hsep D)
     (fun k Z ↦ originalGradedLevi_product_adjoint_atPoint c e hsep (toConv k) Z)
@@ -59,7 +60,7 @@ def originalGradedLeviProductModule (X : GKModule.{0} (P)) : GKModule.{0} (Pprod
 and their morphisms in both directions on the original vector spaces. -/
 def originalGradedLeviProductEquivalence
     (habs : ∀ (i : Fin p) (j : Fin q), |c (e.symm (.inl i))| ≠ |c (e.symm (.inr j))|) :
-    GKModule.{0} (P) ≌ GKModule.{0} (Pprod) :=
+    Representations.{0} (P) ≌ Representations.{0} (Pprod) :=
   pairCoordinateEquivalenceOfIso (P) (Pprod) (product_algebraicPointsSeparate c e hsep)
     (Φ) (contentLeviProductLieEquiv c e habs)
     (fun D ↦ originalGradedLevi_product_inclusion c e hsep D)
@@ -67,7 +68,7 @@ def originalGradedLeviProductEquivalence
 
 theorem originalGradedLeviProductEquivalence_inverse_admissibility
     (habs : ∀ (i : Fin p) (j : Fin q), |c (e.symm (.inl i))| ≠ |c (e.symm (.inr j))|)
-    (Y : GKModule.{0} (Pprod)) (hY : Y.IsHarishChandra) (hI : Y.IsIrreducible) :
+    (Y : Representations.{0} (Pprod)) (hY : Y.IsHarishChandra) (hI : Y.IsIrreducible) :
     let W := (originalGradedLeviProductEquivalence c e hsep habs).inverse.obj Y
     W.IsHarishChandra ∧ W.IsIrreducible :=
   pairCoordinateEquivalenceOfIso_inverse_admissibility (P) (Pprod)
@@ -80,7 +81,7 @@ gradings with the specified factor gradings. -/
 def originalGradedLeviProductAdmissibleEquivalenceOn
     (habs : ∀ (i : Fin p) (j : Fin q), |c (e.symm (.inl i))| ≠ |c (e.symm (.inr j))|)
     (d₁ : Fin p → ℝ) (d₂ : Fin q → ℝ) (h₁ : c₁ = d₁) (h₂ : c₂ = d₂) :
-    {T : GKModule.{0} (P) ≌ GKModule.{0}
+    {T : Representations.{0} (P) ≌ Representations.{0}
       (productPairCoordinates (originalGradedLeviPair p d₁) (originalGradedLeviPair q d₂)) //
       ∀ Y, Y.IsHarishChandra → Y.IsIrreducible →
         (T.inverse.obj Y).IsHarishChandra ∧ (T.inverse.obj Y).IsIrreducible} := by
@@ -89,18 +90,18 @@ def originalGradedLeviProductAdmissibleEquivalenceOn
   exact ⟨originalGradedLeviProductEquivalence c e hsep habs,
     originalGradedLeviProductEquivalence_inverse_admissibility c e hsep habs⟩
 
-theorem originalGradedLeviProductModule_atPoint (X : GKModule.{0} (P))
+theorem originalGradedLeviProductModule_atPoint (X : Representations.{0} (P))
     (f : U →ₐ[ℂ] ℂ) (v : X.V) :
     @atPoint U X.V _ _ _ _ f (originalGradedLeviProductModule c e hsep X).coaction v =
       @atPoint Coord X.V _ _ _ _ (f.comp (Φ).toAlgEquiv.toAlgHom) X.coaction v := by
-  change @atPoint U X.V _ _ _ _ f
-    (@corestrictRationalComodule Coord U X.V _ _ _ _ _ _ (Φ).toBialgHom.toCoalgHom X.coaction) v = _
+  unfold originalGradedLeviProductModule
+  rw [pairCoordinateTransport_coaction]
   have h := @pairCoordinate_corestrict_atPoint Coord U _ _ _ _ (Φ).toBialgHom X.V _ _ X.coaction f v
   have hcomp : f.comp (Φ).toBialgHom.toAlgHom = f.comp (Φ).toAlgEquiv.toAlgHom :=
     AlgHom.ext (fun _ ↦ rfl)
   exact h.trans (congrArg (fun k : Coord →ₐ[ℂ] ℂ ↦ @atPoint Coord X.V _ _ _ _ k X.coaction v) hcomp)
 
-theorem originalGradedLeviProductModule_irreducible (X : GKModule.{0} (P))
+theorem originalGradedLeviProductModule_irreducible (X : Representations.{0} (P))
     (hX : X.IsIrreducible)
     (habs : ∀ (i : Fin p) (k : Fin q), |c (e.symm (.inl i))| ≠ |c (e.symm (.inr k))|) :
     (originalGradedLeviProductModule c e hsep X).IsIrreducible := by
@@ -112,13 +113,15 @@ theorem originalGradedLeviProductModule_irreducible (X : GKModule.{0} (P))
     (contentLeviProductLieEquiv c e habs).surjective
 
 /-- The change to the product coordinates retains finite compact multiplicities. -/
-theorem originalGradedLeviProductModule_finiteMultiplicities (X : GKModule.{0} (P))
+theorem originalGradedLeviProductModule_finiteMultiplicities (X : Representations.{0} (P))
     (hX : HasFiniteMultiplicities X.coaction) :
-    HasFiniteMultiplicities (originalGradedLeviProductModule c e hsep X).coaction :=
-  @corestrict_finiteMultiplicities_of_bialgEquiv L (A ⊗[ℝ] B) X.V _ _ _ _ _ _
+    HasFiniteMultiplicities (originalGradedLeviProductModule c e hsep X).coaction := by
+  unfold originalGradedLeviProductModule
+  rw [pairCoordinateTransport_coaction]
+  exact @corestrict_finiteMultiplicities_of_bialgEquiv L (A ⊗[ℝ] B) X.V _ _ _ _ _ _
     Φ X.coaction hX
 
-theorem originalGradedLeviProductModule_admissible (X : GKModule.{0} (P))
+theorem originalGradedLeviProductModule_admissible (X : Representations.{0} (P))
     (hX : X.IsHarishChandra) : HasFiniteMultiplicities (originalGradedLeviProductModule c e hsep X).coaction :=
   originalGradedLeviProductModule_finiteMultiplicities c e hsep X (X.admissible hX)
 

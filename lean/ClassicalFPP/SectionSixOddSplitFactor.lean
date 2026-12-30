@@ -1,3 +1,7 @@
+import ClassicalFPP.SectionSixPositiveChains
+import AlgebraicFPP.HCHermitianCriterion
+import AlgebraicFPP.HCRealPointHermitianPairForm
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionSixLeviFactorForm
 import ClassicalFPP.SectionSixOddHermitian
 import ClassicalFPP.SectionSixRetainedCoordinates
@@ -5,6 +9,7 @@ import ClassicalFPP.SectionSixRetainedCoordinates
 /-! Hermiticity of the retained split factor, including SO₀(1,1). -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Representation UniversalEnvelopingAlgebra Langlands.RealCoveringGroups
   ClassicalFPP.RationalComodule
 open scoped TensorProduct Classical
@@ -23,7 +28,7 @@ open Module LieAlgebra SectionFive
 set_option quotPrecheck false
 
 variable {B g : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g} {Γ : PairConjugation P} {Z : GKModule.{0} P}
+  {P : GKCoordinates B g} [P.Presentation] {Γ : PairConjugation P} {Z : Representations.{0} P}
 
 /-- A real infinitesimal scalar on a Hermitian joint module vanishes. -/
 theorem real_scalar_zero (hZ : Z.IsIrreducible)
@@ -47,27 +52,27 @@ in odd split rank. For the split torus one reads its infinitesimal
 scalar on the inducing module. In higher rank one identifies the
 Harish--Chandra module of the split factor and its infinitesimal
 character. No Hermitian form on that factor is specified. -/
-inductive OddSplitFactor (R : IntegralDatum) (Γ : PairConjugation P) (Z : GKModule.{0} P) :
+inductive OddSplitFactor (R : IntegralDatum) (Γ : PairConjugation P) (Z : Representations.{0} P) :
     Prop where
   | torus (hc : R.c = 1) (i : Fin R.f)
       (A : g) (hA : Γ.lie A = A) (t : ℝ) (hi : |t| = R.x i)
       (act : ∀ v, Z.action A v = (t : ℂ) • v)
-  | orthogonal {A B' V : Type} [CommRing A] [HopfAlgebra ℝ A]
-      [CommRing B'] [HopfAlgebra ℂ B'] [AddCommGroup V] [Module ℂ V]
+  | orthogonal {A B' : Type} [CommRing A] [HopfAlgebra ℝ A]
+      [CommRing B'] [HopfAlgebra ℂ B']
       {n : ℕ} (hn : 0 < n) (hc : R.c = 2 * n + 1)
       [FiniteDimensional ℝ (splitLie n)] [IsSemisimple ℝ (splitLie n)]
       [IsKilling ℂ (ℂ ⊗[ℝ] splitLie n)]
-      (P' : CartanPair A (splitLie n))
+      (P' : CartanPair A (splitLie n)) [ρP' : P'.pairCoordinates.Presentation]
       (hθ : P'.theta = signatureRealCartan (Fin 1) (Fin n) (Fin 1) (Fin n))
-      (D : CompactWeightData P') (Q : ProperThetaStableParabolic P' B')
+      (D : CompactWeightData P') (Q : ProperThetaStableParabolic P' B') [Q.ambientPair.Presentation]
       (C : BottomLayerCartan D Q)
       (hD : D.h = signatureStandardCompactCartan (Fin 1) (Fin n) (Fin 1) (Fin n) P')
       (hP : P'.AdjointDefinedOverReal)
-      (J : HarishChandraAction P' V) (hirr : J.IsIrreducible)
-      (L : IsLeviFactor Γ Z (P'.pairCoordinatesConjugation hP) J.toGKModule)
+      (J : HC.{0} ρP'.pair) (hirr : (ABPTV.inCoordinates ρP' J).IsIrreducible)
+      (L : IsLeviFactor Γ Z (P'.pairCoordinatesConjugation hP) (ABPTV.inCoordinates ρP' J))
       (points : CompactRealization (P'.pairCoordinatesConjugation hP))
-      (h24 : HarishChandraAction.HermitianCriterionStatement.{0,0,0} P')
-      (Λ : Q.C.DominantRealParameter) (hχ : J.HasInfinitesimalCharacter Λ.centralCharacter)
+      (h24 : ABPTV.HermitianCriterionStatement.{0,0,0} P')
+      (Λ : Q.C.DominantRealParameter) (hχ : Langlands.RealCoveringGroups.HasInfinitesimalCharacter J.obj.lieAction Λ.centralCharacter)
       (e : R.Index ≃ ((Fin n ⊕ Fin n) ⊕ (Fin 1 × Fin 1)))
       (spectrum : R.Character fun i ↦
         ((signatureOriginalFullCartanDualBasis (Fin 1) (Fin n) (Fin 1) (Fin n)
@@ -88,21 +93,21 @@ theorem OddSplitFactor.zero {R : IntegralDatum} (h : R.OddSplitFactor Γ Z)
     have he := real_scalar_zero hZ H hH A hA t act
     exact fun _ _ ↦ ⟨i, by rw [← hi, he, abs_zero]⟩
   | orthogonal hn hc P' hθ D Q C hD hP J hirr L points h24 Λ hχ e spectrum =>
-    obtain ⟨F, hF⟩ := L.hermitian hZ H hH hirr J.admissible points
+    obtain ⟨F, hF⟩ := L.hermitian hZ H hH hirr (ABPTV.admissible _ J) points
     have hz := signature_odd_hermitian_zero hθ C hD rfl rfl h24 hirr
-      (HarishChandraAction.InvariantHermitianForm.ofPairForm J hP F) hF Λ hχ Λ.val.val hχ
+      (ABPTV.InvariantHermitianForm.ofPairForm J hP F) hF Λ hχ Λ.val.val hχ
     exact zero_of_character_equiv e _ spectrum hz
 
 end IntegralDatum
 
 section Selected
-variable {A g₀ V : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g₀] [LieAlgebra ℝ g₀]
+variable {A g₀ : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g₀] [LieAlgebra ℝ g₀]
   [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [AddCommGroup V] [Module ℂ V] {P₀ : CartanPair A g₀} {D : CompactWeightData P₀}
-  {Q : ProperThetaStableParabolic P₀ B} {C : BottomLayerCartan D Q} {X : HarishChandraAction P₀ V}
+  {P₀ : CartanPair A g₀} [ρP₀ : P₀.pairCoordinates.Presentation] {D : CompactWeightData P₀}
+  {Q : ProperThetaStableParabolic P₀ B} [Q.ambientPair.Presentation] {C : BottomLayerCartan D Q} {X : HC.{0} ρP₀.pair}
 
-theorem selected_split_zero (I : BottomLayerInput C X) (h23 : Theorem23Statement P₀)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate) (R : IntegralDatum)
+theorem selected_split_zero (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement P₀)
+    (H : ABPTV.InvariantHermitianForm ρP₀ X) (hH : H.Nondegenerate) (R : IntegralDatum)
     (h : R.d = 0 → R.c % 2 = 1 → R.OddSplitFactor
       (Q.leviPairConjugation C.realAdjoint) (I.selectedLevi h23).inducing) :
     R.SplitZero := by

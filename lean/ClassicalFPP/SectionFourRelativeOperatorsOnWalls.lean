@@ -69,7 +69,7 @@ variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin n)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
     (t : Lemma47SplitBlock R j b → ℂ) (ht : ∀ i, conj (t i) = t i)
 
 local notation "x" => (orig e d)
@@ -100,12 +100,10 @@ variable {e d hd he S s href Z t ht}
 local notation "reg" => K.family.regular
 
 local notation:max "side₀" a:max => prescribedIntermediateSide e d S a
-local notation:max "shift₀" a:max v:max => (prescribedIntermediateAmbientShift e d hd he S s href Z a t v)
 local notation:max "first₀" v:max => (K.family.operator v none fstFlag (ord.initial K v fstFlag))
 local notation:max "A₁" a:max v:max => (prescribedIntermediateAmbientEvaluation e d hd he S s href Z a t v)
 local notation:max "L₁" a:max v:max => (prescribedIntermediateLocalStandard e d hd he S s href Z a t v)
 local notation:max "R₁" a:max v:max => (prescribedIntermediateRestriction e d hd he S s href Z a t v)
-local notation:max "E₁" a:max v:max => (prescribedIntermediateLocalShift e d hd he S s href Z a t v)
 local notation:max "F₁" a:max v:max => (prescribedIntermediateLocalEvaluation e d hd he S s href Z a t v)
 local notation:max "M₁" a:max v:max => (prescribedInitialStage e d hd he S s href Z t a v)
 
@@ -161,7 +159,7 @@ theorem prescribed_adjacent_relative_operator (v : Ray) (i : Fin N) (hne : op₁
   intro y
   apply congrArg ((D₀).fibre (some i.succ))
   refine (hev true _).symm.trans ((congrArg (st₁ i true v).evaluation (h.choose_spec.1 y)).trans ?_)
-  exact (congrArg (fun T ↦ (st₁ i true v).evaluation (GKModule.linearMap T (res₁ i false v y)))
+  exact (congrArg (fun T ↦ (st₁ i true v).evaluation (Representations.linearMap T (res₁ i false v y)))
     hzero).trans ((map_zero (st₁ i true v).evaluation).trans
       (map_zero ((D₀).evaluation v (some i.succ))).symm)
 

@@ -39,4 +39,4 @@ lean:
 
 The inequalities are established in classical coordinates. To identify the selected constituent with the entire induced module one also uses good-range irreducibility.
 
-[`separated_classical_parabolic_good_range`](../../../../../lean/ClassicalFPP/SectionThreeClassicalRange.lean#L122) · [`separated_typeA_parabolic_good_range`](../../../../../lean/ClassicalFPP/SectionThreeTypeARange.lean#L82) · [`separated_classical_realization_of_theorem23`](../../../../../lean/ClassicalFPP/SectionThreeSelectedRealization.lean#L32) · [`separated_typeA_realization_of_theorem23`](../../../../../lean/ClassicalFPP/SectionThreeSelectedRealization.lean#L43)
+[`separated_classical_parabolic_good_range`](../../../../../lean/ClassicalFPP/SectionThreeClassicalRange.lean#L122) · [`separated_typeA_parabolic_good_range`](../../../../../lean/ClassicalFPP/SectionThreeTypeARange.lean#L82) · [`separated_classical_realization_of_theorem23`](../../../../../lean/ClassicalFPP/SectionThreeSelectedRealization.lean#L36) · [`separated_typeA_realization_of_theorem23`](../../../../../lean/ClassicalFPP/SectionThreeSelectedRealization.lean#L48)

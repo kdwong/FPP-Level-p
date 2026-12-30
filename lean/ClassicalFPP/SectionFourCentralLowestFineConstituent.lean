@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourCentralLowestCompactPair
 import ClassicalFPP.SectionFourCentralLowestFineVector
 import ClassicalFPP.OrdinaryFineConstituent
@@ -5,6 +7,7 @@ import ClassicalFPP.OrdinaryFineConstituent
 /-! Fine constituents in the selected compact Levi lowest type. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 open LieAlgebra Langlands.RealCoveringGroups TauCeti.Subcomodule
 open scoped TensorProduct Classical
@@ -42,8 +45,8 @@ private local instance : (G).cartan.IsCartanSubalgebra := (G).isCartan
 and the full rational common compact group action. -/
 def centralOriginalLowestFineGKModule
     (τ : LeviCompactType (ℂ ⊗[ℝ] compactLeviCoordinateAlgebra n (signedContent μ))) :
-    GKModule (C) :=
-  GKModule.inflate
+    Representations (C) :=
+  Representations.inflate
     (centralOriginalLowestCompactLie s hs hpos μ hμ hlen hform)
     (centralOriginalLowestCompactLie_inclusion s hs hpos μ hμ hlen hform)
     (centralOriginalLowestCompactLie_adjoint s hs hpos μ hμ hlen hform)
@@ -76,18 +79,17 @@ theorem centralOriginalLowestFineGKModule_action
 /-- A fine constituent occurs in the same selected compact Levi lowest type. -/
 theorem centralOriginalSelectedLevi_exists_fine_constituent
     (h42 : (centralOriginalHalfRootData s hs hpos μ hμ hlen hform).Proposition42ForwardStatement)
-    (h23 : Theorem23Statement (P))
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction (P) V)
+    (h23 : ABPTV.Theorem23Statement (P))
+    (X : HC.{0} (splitSymplecticPresentation n).pair)
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
-    (hX : X.IsIrreducible)
-    (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction δ)
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible)
+    (hlow : (originalNativeCompactWeightData n).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
     (hweight : (originalNativeCompactWeightData n).IsHighestWeight δ
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ)))) :
     let Z := (originalContentBottomLayerInput n μ hμ
       (central_signedContent_ne_zero s hpos μ hlen hform)
       X δ hX hlow hweight).selectedLevi h23
-    ∃ γ : GKModule (C),
+    ∃ γ : Representations (C),
       OrdinaryInduction.IsFineAt γ ((G).lambda - (G).rhoU) ∧
       ∃ f : γ.V →ₗ[ℂ] (Fin Z.lowestType.dim → ℂ), f ≠ 0 ∧
         γ.Intertwines

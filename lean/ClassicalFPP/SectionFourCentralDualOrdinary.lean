@@ -1,12 +1,6 @@
-import SharedGK.CharacterTwists.CharacterRestriction
-import ClassicalFPP.SectionFourCentralDualPair
-import ClassicalFPP.OrdinaryOppositeTransport
-import ClassicalFPP.SectionFourZeroPrincipalData
-import ClassicalFPP.SectionFourCentralSplitSpace
-import ClassicalFPP.SectionFourOrdinaryOppositeTransport
+import AlgebraicFPP.Symplectic.DualOrdinaryTransport
 
-/-! Identity evaluation under conjugation of an algebraic ordinary
-induction by the real sign automorphism. -/
+/-! The split parabolic and the mixed frame under sign reversal. -/
 
 noncomputable section
 
@@ -25,214 +19,6 @@ namespace ClassicalFPP.SectionFour
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-/-- An involution of an algebraic pair moves from the target to the source
-of an intertwiner. The natural isomorphism of the square with the identity
-has the identity linear map on every module. -/
-private theorem dualTransportIntertwines_iff
-    {A g : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    (P : PairCoordinates A g) (φ : A →ₐc[ℂ] A) (θ : g →ₗ⁅ℂ⁆ g)
-    (hi : ∀ z, θ (P.inclusion z) = P.inclusion (coordinateTangentMap φ z))
-    (ha : ∀ (p : A →ₐ[ℂ] ℂ) (x : g),
-      θ (atPoint p P.adjoint x) = atPoint (p.comp φ.toAlgHom) P.adjoint (θ x))
-    (hA : AlgebraicPointsSeparate A) (hφ : Function.Involutive φ) (hθ : Function.Involutive θ)
-    (X Y : GKModule.{0} P) (f : X.V →ₗ[ℂ] Y.V) :
-    X.Intertwines ((pairCoordinateTransportFunctor P P φ θ hi ha hA).obj Y) f ↔
-      ((pairCoordinateTransportFunctor P P φ θ hi ha hA).obj X).Intertwines Y f := by
-  let F := pairCoordinateTransportFunctor P P φ θ hi ha hA
-  let T : F ⋙ F ≅ 𝟭 (GKModule.{0} P) :=
-    pairCoordinateTransportCompIso P P φ θ (ψ := φ) (i := θ) hi ha hA hi ha hA
-      (DFunLike.ext _ _ hφ) (LieHom.ext hθ)
-  constructor
-  · intro h
-    let a : X ⟶ F.obj Y := GKModule.ofMap f h
-    exact GKModule.morphism_intertwines (F.map a ≫ T.hom.app Y)
-  · intro h
-    let a : F.obj X ⟶ Y := GKModule.ofMap f h
-    exact GKModule.morphism_intertwines (T.inv.app X ≫ F.map a)
-
-/-- The two restricted Lie actions give the same equation after a
-surjective change of the variable in the parabolic Lie algebra. -/
-private theorem dualRestrictionAction_iff
-    {g d d' V U : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup U] [Module ℂ U]
-    (θ : g → g) (i : d → g) (i' : d' → g) (j : d' → d)
-    (hs : Function.Surjective j) (hj : ∀ x, θ (i' x) = i (j x))
-    (a : g → Module.End ℂ V) (b : d → Module.End ℂ U) (b' : d' → Module.End ℂ U)
-    (hb : ∀ x, b' x = b (j x)) (f : V →ₗ[ℂ] U) :
-    (∀ x v, f (a (θ (i' x)) v) = b' x (f v)) ↔
-      (∀ y v, f (a (i y) v) = b y (f v)) := by
-  constructor
-  · intro h y v
-    obtain ⟨x, rfl⟩ := hs y
-    rw [← hj x, ← hb x]
-    exact h x v
-  · intro h x v
-    rw [hj x, hb x]
-    exact h (j x) v
-
-/-- In a commuting square of coordinate maps, the new colinearity equation
-is the old equation composed with the injective map $1\otimes\psi$. -/
-private theorem dualRestrictionCompact_iff
-    {A B V U : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
-    [AddCommGroup V] [Module ℂ V] [AddCommGroup U] [Module ℂ U]
-    (φ : A →ₐc[ℂ] A) (ψ : B ≃ₐc[ℂ] B) (r r' : A →ₐc[ℂ] B)
-    (hr : r'.comp φ = ψ.toBialgHom.comp r)
-    (c : TauCeti.Comodule ℂ A V) (d d' : TauCeti.Comodule ℂ B U)
-    (hd : d' = corestrictRationalComodule ψ.toBialgHom.toCoalgHom d) (f : V →ₗ[ℂ] U) :
-    d'.coact.comp f = (TensorProduct.map f r'.toCoalgHom.toLinearMap).comp
-      (corestrictRationalComodule φ.toCoalgHom c).coact ↔
-    d.coact.comp f = (TensorProduct.map f r.toCoalgHom.toLinearMap).comp c.coact := by
-  let u := ψ.toBialgHom.toCoalgHom.toLinearMap
-  let T := u.lTensor U
-  have hinj : Function.Injective T :=
-    Module.Flat.lTensor_preserves_injective_linearMap (M := U) u ψ.injective
-  have he : r'.toCoalgHom.toLinearMap.comp φ.toCoalgHom.toLinearMap =
-      u.comp r.toCoalgHom.toLinearMap := LinearMap.ext fun z ↦ DFunLike.congr_fun hr z
-  have hs (z : V ⊗[ℂ] A) :
-      TensorProduct.map f r'.toCoalgHom.toLinearMap
-        (TensorProduct.map LinearMap.id φ.toCoalgHom.toLinearMap z) =
-      TensorProduct.map LinearMap.id u (TensorProduct.map f r.toCoalgHom.toLinearMap z) := by
-    rw [TensorProduct.map_map, TensorProduct.map_map, LinearMap.comp_id, LinearMap.id_comp, he]
-  rw [hd]
-  constructor
-  · intro h
-    exact LinearMap.ext fun v ↦ hinj ((LinearMap.congr_fun h v).trans (hs (c.coact v)))
-  · intro h
-    exact LinearMap.ext fun v ↦ (congrArg T (LinearMap.congr_fun h v)).trans (hs (c.coact v)).symm
-
-section InvolutiveTransport
-
-variable {A g : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    (P : PairCoordinates A g) (φ : A →ₐc[ℂ] A) (θ : g →ₗ⁅ℂ⁆ g)
-    (hi : ∀ z, θ (P.inclusion z) = P.inclusion (coordinateTangentMap φ z))
-    (ha : ∀ (p : A →ₐ[ℂ] ℂ) (x : g),
-      θ (atPoint p P.adjoint x) = atPoint (p.comp φ.toAlgHom) P.adjoint (θ x))
-    (hA : AlgebraicPointsSeparate A) (hφ : Function.Involutive φ) (hθ : Function.Involutive θ)
-
-local notation "F" => pairCoordinateTransportFunctor P P φ θ hi ha hA
-
-include hφ hθ in
-/-- Two lifts through the inducing evaluations are inverse as soon as
-each evaluation has a unique endomorphism over itself. -/
-private theorem centralDualEvaluation_iso {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X Y : GKModule.{0} P) (a : X.V →ₗ[ℂ] V) (b : Y.V →ₗ[ℂ] V)
-    (hf : ∃! f : X.V →ₗ[ℂ] Y.V, ((F).obj X).Intertwines Y f ∧ b.comp f = a)
-    (hg : ∃! g : Y.V →ₗ[ℂ] X.V, ((F).obj Y).Intertwines X g ∧ a.comp g = b)
-    (hx : ∃! f : X.V →ₗ[ℂ] X.V, X.Intertwines X f ∧ a.comp f = a)
-    (hy : ∃! g : Y.V →ₗ[ℂ] Y.V, Y.Intertwines Y g ∧ b.comp g = b) :
-    ∃ I : (F).obj X ≅ Y, b.comp (GKModule.linearMap I.hom) = a := by
-  obtain ⟨f, hfx, hfa⟩ := hf.exists
-  obtain ⟨g, hgy, hgb⟩ := hg.exists
-  have hgf : g.comp f = LinearMap.id := by
-    apply hx.unique
-    · exact ⟨GKModule.intertwines_comp (Y := (F).obj Y) (f := f) (k := g) hgy ((dualTransportIntertwines_iff P φ θ hi ha hA hφ hθ X Y f).mpr hfx),
-        (congrArg (fun k : Y.V →ₗ[ℂ] V ↦ k.comp f) hgb).trans hfa⟩
-    · exact ⟨GKModule.intertwines_id X, LinearMap.comp_id _⟩
-  have hfg : f.comp g = LinearMap.id := by
-    apply hy.unique
-    · exact ⟨GKModule.intertwines_comp (Y := (F).obj X) (f := g) (k := f) hfx ((dualTransportIntertwines_iff P φ θ hi ha hA hφ hθ Y X g).mpr hgy),
-        (congrArg (fun k : X.V →ₗ[ℂ] V ↦ k.comp g) hfa).trans hgb⟩
-    · exact ⟨GKModule.intertwines_id Y, LinearMap.comp_id _⟩
-  exact ⟨GKModule.isoOfLinearEquiv (X := (F).obj X) (Y := Y) (LinearEquiv.ofLinearMap f g hfg hgf) hfx, hfa⟩
-
-variable (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-variable {B l : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing l] [LieAlgebra ℂ l]
-    {L : PairCoordinates B l}
-    (N N' : OrdinaryInduction.NormalizedData P L)
-    (χ : PairCharacter N.parabolicData.parabolicPair)
-    (χ' : PairCharacter N'.parabolicData.parabolicPair) (Z : GKModule.{0} L)
-
-local notation "D" => N.parabolicData.parabolic
-local notation "D'" => N'.parabolicData.parabolic
-local notation "R" => N.parabolicData.compact.coordinate
-local notation "R'" => N'.parabolicData.compact.coordinate
-local notation "W" => pairCharacterTwist χ (N.inflationFunctor.obj Z)
-local notation "W'" => pairCharacterTwist χ' (N'.inflationFunctor.obj Z)
-local notation "S" => (N.parameterFunctor χ hP).obj Z
-local notation "S'" => (N'.parameterFunctor χ' hP).obj Z
-local notation "e" => N.parameterEvaluation hP χ Z
-local notation "e'" => N'.parameterEvaluation hP χ' Z
-
-/-- Transport preserves the identity evaluation on each induced module. -/
-abbrev OrdinaryTransportEvaluation : Prop :=
-    ∃ I : (F).obj (S) ≅ (S'), (e').comp (GKModule.linearMap I.hom) = e
-
-/-- The isomorphism of induced modules also transports the chosen quotient. -/
-abbrev OrdinaryTransportQuotient : Prop :=
-  ∀ {Y : GKModule.{0} P} (q : (S) ⟶ Y), Function.Surjective (GKModule.linearMap q) →
-    ∃ (I : (F).obj (S) ≅ (S')) (q' : (S') ⟶ (F).obj Y),
-      (e').comp (GKModule.linearMap I.hom) = e ∧
-      Function.Surjective (GKModule.linearMap q') ∧ I.hom ≫ q' = (F).map q
-
-variable (ψ : B ≃ₐc[ℂ] B)
-    (j : N'.parabolicData.parabolic ≃ₗ⁅ℂ⁆ N.parabolicData.parabolic)
-    (hj : ∀ x : N'.parabolicData.parabolic, θ x.val = (j x).val)
-    (hR : N'.parabolicData.compact.coordinate.comp φ =
-      ψ.toBialgHom.comp N.parabolicData.compact.coordinate)
-    (hL : ∀ x : N'.parabolicData.parabolic,
-      (pairCharacterTwist χ' (N'.inflationFunctor.obj Z)).action x =
-      (pairCharacterTwist χ (N.inflationFunctor.obj Z)).action (j x))
-    (hK : (pairCharacterTwist χ' (N'.inflationFunctor.obj Z)).coaction =
-      corestrictRationalComodule ψ.toBialgHom.toCoalgHom
-        (pairCharacterTwist χ (N.inflationFunctor.obj Z)).coaction)
-
-include ψ j hj hR hL hK
-
-private theorem centralDualOrdinaryRestriction_iff
-    (X : GKModule.{0} P) (f : X.V →ₗ[ℂ] Z.V) :
-    GKModule.IntertwinesRestriction (D').incl (R').toCoalgHom.toLinearMap ((F).obj X) (W') f ↔
-      GKModule.IntertwinesRestriction (D).incl (R).toCoalgHom.toLinearMap X (W) f :=
-  and_congr
-    (dualRestrictionAction_iff (V := X.V) (U := Z.V) θ (D).incl (D').incl j j.surjective hj
-      X.action (W).action (W').action hL f)
-    (dualRestrictionCompact_iff (V := X.V) (U := Z.V) φ ψ R R' hR
-      X.coaction (W).coaction (W').coaction hK f)
-
-include hφ hθ in
-/-- The two universal evaluation properties suffice for transport. -/
-private theorem dualOrdinaryReciprocity_iso (X Y : GKModule.{0} P)
-    (a : X.V →ₗ[ℂ] Z.V) (b : Y.V →ₗ[ℂ] Z.V)
-    (ha₀ : GKModule.IntertwinesRestriction (D).incl (R).toCoalgHom.toLinearMap X (W) a)
-    (hb₀ : GKModule.IntertwinesRestriction (D').incl (R').toCoalgHom.toLinearMap Y (W') b)
-    (ha₁ : ∀ (U : GKModule.{0} P) (f : U.V →ₗ[ℂ] Z.V),
-      GKModule.IntertwinesRestriction (D).incl (R).toCoalgHom.toLinearMap U (W) f →
-      ∃! k : U.V →ₗ[ℂ] X.V, U.Intertwines X k ∧ a.comp k = f)
-    (hb₁ : ∀ (U : GKModule.{0} P) (f : U.V →ₗ[ℂ] Z.V),
-      GKModule.IntertwinesRestriction (D').incl (R').toCoalgHom.toLinearMap U (W') f →
-      ∃! k : U.V →ₗ[ℂ] Y.V, U.Intertwines Y k ∧ b.comp k = f) :
-    ∃ I : (F).obj X ≅ Y, b.comp (GKModule.linearMap I.hom) = a := by
-  have rel := centralDualOrdinaryRestriction_iff P φ θ hi ha hA N N' χ χ' Z ψ j hj hR hL hK
-  have hsq : ((F).obj ((F).obj Y)).Intertwines Y LinearMap.id :=
-    (dualTransportIntertwines_iff P φ θ hi ha hA hφ hθ ((F).obj Y) Y LinearMap.id).mp
-      (GKModule.intertwines_id _)
-  have back := (rel ((F).obj Y) b).mp
-    (pairRestriction_comp_source (D').incl (R').toCoalgHom.toLinearMap
-      (X := (F).obj ((F).obj Y)) (X' := Y) (f := LinearMap.id) hb₀ hsq)
-  exact centralDualEvaluation_iso P φ θ hi ha hA hφ hθ (V := Z.V) X Y a b
-    (hb₁ ((F).obj X) a ((rel X a).mpr ha₀))
-    (ha₁ ((F).obj Y) b back) (ha₁ X a ha₀) (hb₁ Y b hb₀)
-
-set_option maxHeartbeats 1200000 in
-include hφ hθ in
-private theorem involutiveOrdinary_existsIso :
-    OrdinaryTransportEvaluation P φ θ hi ha hA hP N N' χ χ' Z :=
-  dualOrdinaryReciprocity_iso P φ θ hi ha hA hφ hθ N N' χ χ' Z ψ j hj hR hL hK
-    (S) (S') e e'
-    (N.parameterEvaluation_intertwinesRestriction hP χ Z)
-    (N'.parameterEvaluation_intertwinesRestriction hP χ' Z)
-    (N.parameterEvaluation_existsUnique_lift hP χ Z)
-    (N'.parameterEvaluation_existsUnique_lift hP χ' Z)
-
-include hφ hθ in
-private theorem involutiveOrdinary_prescribedQuotient :
-    OrdinaryTransportQuotient P φ θ hi ha hA hP N N' χ χ' Z := by
-  intro Y q hq
-  obtain ⟨I, hI⟩ := involutiveOrdinary_existsIso P φ θ hi ha hA hφ hθ hP N N' χ χ' Z ψ j hj hR hL hK
-  refine ⟨I, I.inv ≫ (F).map q, hI, ?_, I.hom_inv_id_assoc _⟩
-  rw [GKModule.linearMap_comp]
-  exact hq.comp (GKModule.forgetLinear.mapIso I.symm).toLinearEquiv.surjective
-
-end InvolutiveTransport
-
 private local instance dualOrdinaryRealKilling (r : ℕ) :
     IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin r) ℝ) := isKilling_sp
 private local instance dualOrdinaryComplexKilling (r : ℕ) :
@@ -245,56 +31,6 @@ local notation "P" => (P₀).pairCoordinates
 local notation "Φ" => centralDualCompactCoordinate r
 local notation "J" => centralDualLie r
 local notation "F" => centralDualFunctor r
-
-section Ordinary
-
-variable {B l : Type} [CommRing B] [HopfAlgebra ℂ B] [LieRing l] [LieAlgebra ℂ l]
-    {L : PairCoordinates B l}
-    (N N' : OrdinaryInduction.NormalizedData (originalSymplecticCartanPair r).pairCoordinates L)
-    (χ : PairCharacter N.parabolicData.parabolicPair)
-    (χ' : PairCharacter N'.parabolicData.parabolicPair) (Z : GKModule.{0} L)
-
-
-variable (ψ : B ≃ₐc[ℂ] B)
-    (j : N'.parabolicData.parabolic ≃ₗ⁅ℂ⁆ N.parabolicData.parabolic)
-    (hB : AlgebraicPointsSeparate B)
-    (hj : ∀ x : N'.parabolicData.parabolic, centralDualLie r x.val = (j x).val)
-    (hR : N'.parabolicData.compact.coordinate.comp (centralDualCompactCoordinate r).toBialgHom =
-      ψ.toBialgHom.comp N.parabolicData.compact.coordinate)
-    (hL : ∀ x : N'.parabolicData.parabolic,
-      (pairCharacterTwist χ' (N'.inflationFunctor.obj Z)).action x =
-      (pairCharacterTwist χ (N.inflationFunctor.obj Z)).action (j x))
-    (hK : (pairCharacterTwist χ' (N'.inflationFunctor.obj Z)).coaction =
-      corestrictRationalComodule ψ.toBialgHom.toCoalgHom
-        (pairCharacterTwist χ (N.inflationFunctor.obj Z)).coaction)
-
-include ψ j hB hj hR hL hK
-
-/-- If conjugation identifies the two normalized inducing coefficients,
-then it identifies the ordinary inductions by an isomorphism commuting
-with their actual compact identity evaluations. -/
-theorem centralDualOrdinary_existsIso :
-    OrdinaryTransportEvaluation P (Φ).toBialgHom (J).toLieHom
-      (centralDualPair_inclusion r) (centralDualPair_adjoint r) (compactCoordinateAlgebraicPointsSeparate r)
-      (P₀).preservesBracket N N' χ χ' Z :=
-  involutiveOrdinary_existsIso P (Φ).toBialgHom (J).toLieHom
-    (centralDualPair_inclusion r) (centralDualPair_adjoint r) (compactCoordinateAlgebraicPointsSeparate r)
-    (centralDualCompactCoordinate_involutive r) (centralDualLie_involutive r) (P₀).preservesBracket
-    N N' χ χ' Z ψ j hj hR hL hK
-
-/-- The isomorphism of the two actual ordinary inductions transports
-the given quotient itself. The equality of morphisms singles out the
-chosen quotient at parameter zero. -/
-theorem centralDualOrdinary_prescribedQuotient :
-    OrdinaryTransportQuotient P (Φ).toBialgHom (J).toLieHom
-      (centralDualPair_inclusion r) (centralDualPair_adjoint r) (compactCoordinateAlgebraicPointsSeparate r)
-      (P₀).preservesBracket N N' χ χ' Z :=
-  involutiveOrdinary_prescribedQuotient P (Φ).toBialgHom (J).toLieHom
-    (centralDualPair_inclusion r) (centralDualPair_adjoint r) (compactCoordinateAlgebraicPointsSeparate r)
-    (centralDualCompactCoordinate_involutive r) (centralDualLie_involutive r) (P₀).preservesBracket
-    N N' χ χ' Z ψ j hj hR hL hK
-
-end Ordinary
 
 section SplitLines
 
@@ -349,32 +85,18 @@ theorem centralDual_splitProjection (x : Q) :
 /-- On the line-only principal series the ordinary split character,
 compact signs, and half-density are all retained. This assertion
 compares the original principal series at the very same parameter. -/
-theorem centralDual_zeroPrincipal_prescribedQuotient (Z : GKModule.{0} (γ))
+theorem centralDual_zeroPrincipal_prescribedQuotient (Z : Representations.{0} (γ))
     (ν : Module.Dual ℂ (Fin r → ℂ)) :
     OrdinaryTransportQuotient P (Φ).toBialgHom (J).toLieHom
       (centralDualPair_inclusion r) (centralDualPair_adjoint r) (compactCoordinateAlgebraicPointsSeparate r)
       (P₀).preservesBracket (N) (N) (zeroSplitParameterCharacter r ν) (zeroSplitParameterCharacter r ν) Z := by
-  let j := centralDual_splitParabolicEquiv (r := r)
-  let χ := zeroSplitParameterCharacter r ν
-  intro Y
-  refine centralDualOrdinary_prescribedQuotient (Y := Y) (N) (N) χ χ Z
-    (BialgEquiv.refl ℂ B) j (zeroSign_algebraicPointsSeparate r) (fun _ ↦ rfl) ?_ ?_ ?_
-  · change (σ).comp (Φ).toBialgHom = (BialgHom.id ℂ B).comp (σ)
-    rw [BialgHom.id_comp, centralDual_zeroSignRestriction]
-  · intro x
-    apply LinearMap.ext
-    intro v
-    rw [(N).parameterFibre_action χ Z, (N).parameterFibre_action χ Z]
-    have hd := (N).halfDensity_eq_of_conjugate_kernel (N) J j (fun _ ↦ rfl)
-      (fun _ ↦ Iff.rfl) x
-    have hν : χ.differential (j x) = χ.differential x := congrArg ν (centralDual_splitProjection x)
-    rw [hd]
-    exact congrArg (fun t : ℂ ↦ Z.action ((N).parabolicData.projection x) v +
-      ((N).halfDensity.differential x + t) • (show Z.V from v)) hν.symm
-  · rw [(N).parameterFibre_coaction_eq χ Z (by rfl)]
-    apply TauCeti.Comodule.ext
-    change Z.coact = (TensorProduct.map LinearMap.id LinearMap.id).comp Z.coact
-    rw [TensorProduct.map_id, LinearMap.id_comp]
+  exact ordinary_preserved_character P (Φ).toBialgHom (J)
+    (centralDualPair_inclusion r) (centralDualPair_adjoint r)
+    (compactCoordinateAlgebraicPointsSeparate r)
+    (centralDualCompactCoordinate_involutive r) (centralDualLie_involutive r) (P₀).preservesBracket
+    (N) (zeroSplitParameterCharacter r ν) Z centralDual_splitParabolicEquiv (fun _ ↦ rfl)
+    (centralDual_zeroSignRestriction (r := r)) (fun _ ↦ rfl)
+    (fun x ↦ congrArg ν (centralDual_splitProjection x))
 
 end SplitLines
 

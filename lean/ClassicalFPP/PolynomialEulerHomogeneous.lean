@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.RingTheory.MvPolynomial.EulerIdentity
 import Mathlib.Data.Complex.Basic
 

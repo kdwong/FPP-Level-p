@@ -1,10 +1,11 @@
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.BottomLayerSignatureTransport
 import ClassicalFPP.BottomLayerInducingIsotypicForm
 
 noncomputable section
 
 open CategoryTheory Langlands.RealCoveringGroups
-open ClassicalFPP.GKModule ClassicalFPP.RationalComodule
+open ClassicalFPP.Representations ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
 
 set_option maxRecDepth 4500
@@ -12,15 +13,15 @@ set_option maxHeartbeats 2000000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace ClassicalFPP.CorrespondingLeviDatum
+namespace ClassicalFPP.ABPTV.CorrespondingLeviDatum
 
-variable {A₀ B g₀ V ι κ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
+variable {A₀ B g₀ ι κ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [LieAlgebra.IsSemisimple ℝ g₀] [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
+  [CommRing B] [HopfAlgebra ℂ B]
   [DecidableEq ι] [DecidableEq κ]
-  {P : CartanPair A₀ g₀} {Q : ProperThetaStableParabolic P B} {d : CompactWeightData P}
-  {C : BottomLayerCartan d Q} {X : HarishChandraAction P V} {μ lambdaA : C.Weight}
+  {P : CartanPair A₀ g₀} [ρX : P.pairCoordinates.Presentation] {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {d : CompactWeightData P}
+  {C : BottomLayerCartan d Q} {X : Langlands.HarishChandra.HC.{0} ρX.pair} {μ lambdaA : C.Weight}
   (Z : CorrespondingLeviDatum C X μ lambdaA)
   (D : ι → TauCeti.Subcoalgebra ℂ (ℂ ⊗[ℝ] A₀))
   (hD : DirectSum.IsInternal (fun i ↦ (D i).toSubmodule))
@@ -30,9 +31,9 @@ variable {A₀ B g₀ V ι κ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   (hSfin : ∀ i, FiniteDimensional ℂ (S i).toSubmodule)
   (i₀ : ι) (h₀ : (D i₀).toSubmodule = ℂ ∙ (1 : ℂ ⊗[ℝ] A₀))
   (j₀ : κ) (hj₀ : (S j₀).toSubmodule = ℂ ∙ (1 : B))
-  [EnoughProjectives (GKModule.{0} Q.ambientPair)]
-  [EnoughProjectives (GKModule.{0} (Q.compactOppositeParabolicPair C.ambientPoints C.leviPoints))]
-  [EnoughProjectives (GKModule.{0} (Q.compactLieAtLeviGroup C.ambientPoints))]
+  [EnoughProjectives (Representations.{0} Q.ambientPair)]
+  [EnoughProjectives (Representations.{0} (Q.compactOppositeParabolicPair C.ambientPoints C.leviPoints))]
+  [EnoughProjectives (Representations.{0} (Q.compactLieAtLeviGroup C.ambientPoints))]
 
 local notation "I" => Q.rightCohomologicalInduction Q.degree Z.inducing
 local notation "BL" => LinearMap.range (linearMap
@@ -47,8 +48,8 @@ ambient compact types. -/
 theorem hasBottomLayerSignatures_of_induced_realization
     [IsIso (Q.normalizedOppositeToCoinduced Z.inducing)]
     (hsep : SeparatingPointFamily (fun k : A₀ →ₐ[ℝ] ℝ ↦ complexPoint A₀ k))
-    (hX : X.IsIrreducible)
-    (e : X.toGKModule ≅ (I))
+    (hX : (ABPTV.inCoordinates (P := P.pairCoordinates) ρX X).IsIrreducible)
+    (e : (ABPTV.inCoordinates (P := P.pairCoordinates) ρX X) ≅ (I))
     (himage : (BL).map (linearMap e.inv) ≤
       Z.realization.bottomLayerImage C.ambientPoints C.leviPoints)
     (φ : (⋀[ℂ]^Q.degree Q.compactOppositeNilradical) ≃ₗ[ℂ] ℂ)
@@ -69,4 +70,4 @@ theorem hasBottomLayerSignatures_of_induced_realization
     C.ambientPoints C.leviPoints j₀ hj₀ Z.inducing C.realAdjoint b C φ hb δ₀ Z.lowestType
     μ Z.lowestWeight hδ₀ Z.lowest.2.1 Z.weight_shift p hp
 
-end ClassicalFPP.CorrespondingLeviDatum
+end ClassicalFPP.ABPTV.CorrespondingLeviDatum

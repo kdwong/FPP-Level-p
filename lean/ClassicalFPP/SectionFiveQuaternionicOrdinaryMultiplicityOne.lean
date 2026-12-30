@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.QuaternionicCompactMultiplicities
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryNonzeroHom
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryStandardMultiplicity
 
@@ -38,6 +39,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- The original compact type of highest weight (0 to the power s+m,
 lambda) has rational branching multiplicity exactly one in the actual
@@ -67,17 +70,8 @@ theorem quaternionicResidualOrdinaryHom_finrank_eq_one
 
 /-- The type (0 to the power s+m, lambda) occurs with multiplicity one
 in the actual normalized standard module for every real continuous parameter. -/
-theorem quaternionicResidualOrdinaryStandardModule_multiplicity_one
-    (δ : CompactType A) (lam : Weight s) (x : Fin s → ℝ)
-    (hδ : (D).IsHighestWeight δ (originalQuaternionicRowWeight (s + m) s (fun _ ↦ 0) lam)) :
-    letI := δ.action
-    let S := quaternionicResidualOrdinaryStandardModule s m lam x
-    letI := S.coaction
-    Module.finrank ℂ (Hom ℂ (ℂ ⊗[ℝ] A) (Fin δ.dim → ℂ) S.V) = 1 := by
-  letI := δ.action
-  let S := quaternionicResidualOrdinaryStandardModule s m lam x
-  letI := S.coaction
-  exact (quaternionicResidualOrdinaryStandardModule_finrank s m lam x δ.action).trans
-    (quaternionicResidualOrdinaryHom_finrank_eq_one s m δ lam hδ)
+abbrev quaternionicResidualOrdinaryStandardModule_multiplicity_one :=
+  quaternionicResidualMultiplicityLaw s m (fun n ↦ n = 1)
+    (quaternionicResidualOrdinaryHom_finrank_eq_one s m)
 
 end ClassicalFPP.SectionFive

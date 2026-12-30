@@ -50,7 +50,7 @@ prescribed ordinary induction at every continuous parameter. -/
 theorem centralOrdinaryLowestMultiplicityOne
     (J : OrdinaryInduction.SRV.InductionGeometry (G₀) O T)
     (hJ : (J₀).SameCompactRestrictions J)
-    (Z : GKModule.{0} J.leviPair)
+    (Z : Representations.{0} J.leviPair)
     {π : Fin s → (G₀).levi →ₗ⁅ℂ⁆ RealPlane.planeLie}
     (S : Finset Line) (L : Fin b ≃ S)
     (Z₀ : OrdinaryInduction.DiscretePlaneTensorRealization (P := J.leviPair) Z (fun _ : Fin s ↦ 2)

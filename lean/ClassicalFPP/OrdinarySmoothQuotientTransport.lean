@@ -21,24 +21,24 @@ composition with the inverse comparison. The target and the original quotient
 map are identified by the displayed equality. -/
 theorem prescribedQuotient_through_smoothComparison
     {A g K W : Type u} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g] [Group K]
-    [AddCommGroup W] [Module ℂ W] {P : PairCoordinates A g}
-    (S Q : GKModule.{u} P) (κ : K →* WithConv (A →ₐ[ℂ] ℂ))
+    [AddCommGroup W] [Module ℂ W] {P : GKCoordinates A g} [P.Presentation]
+    (S Q : Representations.{u} P) (κ : K →* WithConv (A →ₐ[ℂ] ℂ))
     (π : Representation ℂ K W) (Γ : g →ₗ[ℂ] Module.End ℂ W)
     (e : Representation.Equiv ((pointRepresentation S.coaction).comp κ) π)
     (he : ∀ Y x, e (S.action Y x) = Γ Y (e x))
-    (q : S ⟶ Q) (hq : Function.Surjective (GKModule.linearMap q)) :
+    (q : S ⟶ Q) (hq : Function.Surjective (Representations.linearMap q)) :
     ∃ q' : π.IntertwiningMap ((pointRepresentation Q.coaction).comp κ),
       Function.Surjective q' ∧ (∀ Y w, q' (Γ Y w) = Q.action Y (q' w)) ∧
-        ∀ x, q' (e x) = GKModule.linearMap q x := by
+        ∀ x, q' (e x) = Representations.linearMap q x := by
   let qK : Representation.IntertwiningMap ((pointRepresentation S.coaction).comp κ)
       ((pointRepresentation Q.coaction).comp κ) :=
-    ⟨GKModule.linearMap q, fun k ↦ LinearMap.ext fun x ↦
-      (atPoint_natural (κ k).ofConv (GKModule.linearMap q)
-        (GKModule.morphism_intertwines q).2.symm x).symm⟩
+    ⟨Representations.linearMap q, fun k ↦ LinearMap.ext fun x ↦
+      (atPoint_natural (κ k).ofConv (Representations.linearMap q)
+        (Representations.morphism_intertwines q).2.symm x).symm⟩
   let q' := qK.comp e.symm.toIntertwiningMap
-  have hc (x : S.V) : q' (e x) = GKModule.linearMap q x := by
-    change GKModule.linearMap q (e.toLinearEquiv.symm (e.toLinearEquiv x)) =
-      GKModule.linearMap q x
+  have hc (x : S.V) : q' (e x) = Representations.linearMap q x := by
+    change Representations.linearMap q (e.toLinearEquiv.symm (e.toLinearEquiv x)) =
+      Representations.linearMap q x
     rw [e.toLinearEquiv.symm_apply_apply]
   refine ⟨q', ?_, ?_, hc⟩
   · intro y
@@ -48,6 +48,6 @@ theorem prescribedQuotient_through_smoothComparison
     obtain ⟨x, rfl⟩ := e.toLinearEquiv.surjective w
     change q' (Γ Y (e x)) = Q.action Y (q' (e x))
     rw [← he, hc, hc]
-    exact (GKModule.morphism_intertwines q).1 Y x
+    exact (Representations.morphism_intertwines q).1 Y x
 
 end ClassicalFPP.OrdinaryInduction

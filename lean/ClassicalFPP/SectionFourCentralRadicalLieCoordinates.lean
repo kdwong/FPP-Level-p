@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourCentralRadicalEigenbasis
 import ClassicalFPP.SectionFourPlanePositiveRootBracket
 
@@ -20,7 +21,8 @@ namespace ClassicalFPP.SectionFour
 theorem relativeDeterminant_differential_trace
     {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {Q : PairCoordinates B l}
+    [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates A g} {Q : GKCoordinates B l}
+    [P.Presentation] [Q.Presentation]
     (N : RelativeNormalizedInductionData P Q) (x : N.parabolic) :
     N.determinant.differential x = LinearMap.trace ℂ N.radical.V (N.radical.action x) := by
   exact pairDeterminantCharacter_one_apply N.radical x

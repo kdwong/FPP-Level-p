@@ -42,4 +42,4 @@ where $a_1\geq\cdots\geq a_n$ are the absolute spectral coordinates. The odd row
 
 The reduction requires all parity cases and the permitted choice of lowest type at the last coordinate.
 
-[`proposition72`](../../../../../lean/ClassicalFPP/SectionSevenCases.lean#L66) · [`proposition72_signature`](../../../../../lean/ClassicalFPP/SectionSevenExposed.lean#L47)
+[`proposition72`](../../../../../lean/ClassicalFPP/SectionSevenCases.lean#L68) · [`proposition72_signature`](../../../../../lean/ClassicalFPP/SectionSevenExposed.lean#L50)

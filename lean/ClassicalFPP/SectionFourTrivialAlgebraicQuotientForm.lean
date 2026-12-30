@@ -14,6 +14,8 @@ open ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
 
 set_option autoImplicit false
+set_option maxHeartbeats 850000
+set_option maxRecDepth 3600
 set_option backward.isDefEq.respectTransparency false
 
 namespace ClassicalFPP.SectionFour
@@ -33,19 +35,19 @@ local notation:max "ρ" c:arg => (pointRepresentation c).comp κ
 /-- The occurrence of the lowest compact type in the long image gives
 a lowest-type vector on which the long operator is nonzero. -/
 theorem original_longOperator_nonzero_on_lowest
-    {X Y : GKModule.{0} P} (A : X ⟶ Y) (δ : CompactType K₀)
-    (hδ : δ.Occurs (GKModule.intertwinerImage A).coaction) :
-    ∃ u : isotypic (ρ δ.action) (ρ X.coaction), GKModule.linearMap A u ≠ 0 := by
+    {X Y : Representations.{0} P} (A : X ⟶ Y) (δ : CompactType K₀)
+    (hδ : δ.Occurs (Representations.intertwinerImage A).coaction) :
+    ∃ u : isotypic (ρ δ.action) (ρ X.coaction), Representations.linearMap A u ≠ 0 := by
   let := δ.action
   let := X.coaction
-  let := (GKModule.intertwinerImage A).coaction
+  let := (Representations.intertwinerImage A).coaction
   let hκ := compactOriginalRealPoints_separating_family n
-  let f := GKModule.intertwinerToImage A
-  let fC : Hom ℂ (ℂ ⊗[ℝ] K₀) X.V (GKModule.intertwinerImage A).V :=
-    GKModule.toComoduleHom (GKModule.morphism_intertwines f)
+  let f := Representations.intertwinerToImage A
+  let fC : Hom ℂ (ℂ ⊗[ℝ] K₀) X.V (Representations.intertwinerImage A).V :=
+    Representations.toComoduleHom (Representations.morphism_intertwines f)
   obtain ⟨j, hj⟩ := hδ
   obtain ⟨i, hi⟩ := RationalComodule.postcompose_surjective
-    (originalCompact_isLinearlyReductive_algebraic n) fC (GKModule.intertwinerToImage_surjective A) j
+    (originalCompact_isLinearlyReductive_algebraic n) fC (Representations.intertwinerToImage_surjective A) j
   obtain ⟨v, hv⟩ : ∃ v, j v ≠ 0 := by
     by_contra! h
     exact hj (LinearMap.ext h)
@@ -55,7 +57,7 @@ theorem original_longOperator_nonzero_on_lowest
   refine ⟨⟨i v, (compactType_isotypic_eq_point_isotypic κ hκ δ X.coaction) ▸ hu⟩, ?_⟩
   intro hz
   apply hv
-  have hi' : GKModule.linearMap f (i v) = j v := DFunLike.congr_fun hi v
+  have hi' : Representations.linearMap f (i v) = j v := DFunLike.congr_fun hi v
   rw [← hi']
   apply Subtype.ext
   exact hz
@@ -63,13 +65,13 @@ theorem original_longOperator_nonzero_on_lowest
 /-- The normalized form on the selected algebraic quotient, with the
 given quotient map and its sign fixed on the lowest compact type. -/
 theorem original_normalizedQuotientForm_of_mixed_pairing
-    {X Y Q : GKModule.{0} P} (hQ : Q.IsIrreducible)
-    (A : X ⟶ Y) (q : X ⟶ Q) (hq : Function.Surjective (GKModule.linearMap q))
-    (E : GKModule.intertwinerImage A ≅ Q)
-    (hE : GKModule.intertwinerToImage A ≫ E.hom = q)
+    {X Y Q : Representations.{0} P} (hQ : Q.IsIrreducible)
+    (A : X ⟶ Y) (q : X ⟶ Q) (hq : Function.Surjective (Representations.linearMap q))
+    (E : Representations.intertwinerImage A ≅ Q)
+    (hE : Representations.intertwinerToImage A ≫ E.hom = q)
     (δ : CompactType K₀)
     (hm : Module.finrank ℂ (Representation.IntertwiningMap (ρ δ.action) (ρ X.coaction)) = 1)
-    (hδ : ∃ x : isotypic (ρ δ.action) (ρ X.coaction), GKModule.linearMap A x ≠ 0)
+    (hδ : ∃ x : isotypic (ρ δ.action) (ρ X.coaction), Representations.linearMap A x ≠ 0)
     (B : Y.V →ₗ⋆[ℂ] X.V →ₗ[ℂ] ℂ) (hB : B.SeparatingLeft)
     (hBK : ∀ k y x, B (ρ Y.coaction k y) (ρ X.coaction k x) = B y x)
     (hBL : ∀ (a : g₀) y x,
@@ -81,17 +83,17 @@ theorem original_normalizedQuotientForm_of_mixed_pairing
     ∃ H : Q.InvariantHermitianForm (originalSymplecticPairConjugation n),
       H.toForm.Nondegenerate ∧
       ∀ x : δ.isotypic X.coaction, x ≠ 0 →
-        let u := GKModule.linearMap q x.val
+        let u := Representations.linearMap q x.val
         0 < (H.toForm u u).re := by
   let hκ := compactOriginalRealPoints_separating_family n
-  have hEi : Function.Injective (GKModule.linearMap E.hom) := by
-    apply Function.LeftInverse.injective (g := GKModule.linearMap E.inv)
+  have hEi : Function.Injective (Representations.linearMap E.hom) := by
+    apply Function.LeftInverse.injective (g := Representations.linearMap E.inv)
     intro v
-    exact DFunLike.congr_fun (congrArg GKModule.linearMap E.hom_inv_id) v
-  have hker : (GKModule.linearMap A).ker = (GKModule.linearMap q).ker := by
-    rw [← GKModule.ker_intertwinerToImage, ← hE]
+    exact DFunLike.congr_fun (congrArg Representations.linearMap E.hom_inv_id) v
+  have hker : (Representations.linearMap A).ker = (Representations.linearMap q).ker := by
+    rw [← Representations.ker_intertwinerToImage, ← hE]
     ext v
-    simp only [LinearMap.mem_ker, GKModule.linearMap_comp, LinearMap.comp_apply]
+    simp only [LinearMap.mem_ker, Representations.linearMap_comp, LinearMap.comp_apply]
     exact ⟨fun h ↦ by rw [h, map_zero], fun h ↦ hEi (h.trans (map_zero _).symm)⟩
   letI : IsIrreducible (ρ δ.action) := restriction_irreducible κ hκ δ.action δ.simple
   letI : IsSemisimpleRepresentation (ρ X.coaction) :=
@@ -119,7 +121,7 @@ theorem original_normalizedQuotientForm_of_mixed_pairing
   intro x hx
   let x₀ : isotypic (ρ δ.action) (ρ X.coaction) :=
     ⟨x.val, (compactType_isotypic_eq_point_isotypic κ hκ δ X.coaction) ▸ x.property⟩
-  change 0 < (F (GKModule.linearMap q x₀.val) (GKModule.linearMap q x₀.val)).re
+  change 0 < (F (Representations.linearMap q x₀.val) (Representations.linearMap q x₀.val)).re
   rw [hnorm x₀ x₀]
   exact hp₀ x.val (fun h ↦ hx (Subtype.ext h))
 

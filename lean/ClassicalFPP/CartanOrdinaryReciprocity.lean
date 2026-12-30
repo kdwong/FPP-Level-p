@@ -1,3 +1,4 @@
+import AlgebraicFPP.OrdinaryImageReciprocity
 import ClassicalFPP.OrdinaryCompactReciprocity
 import ClassicalFPP.RationalCompactGKModule
 
@@ -24,13 +25,13 @@ variable {A₀ B g₀ l : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
 /-- The Section 4 injectivity and surjectivity theorems give compact
 Frobenius reciprocity whenever the compact and parabolic tangent algebras
 span and their intersection is the actual compact inducing tangent. -/
-theorem ordinaryParameterEvaluation_bijective (P : CartanPair A₀ g₀)
-    (M : PairCoordinates B l) (N : OrdinaryInduction.NormalizedData P.pairCoordinates M)
+theorem ordinaryParameterEvaluation_bijective (P : CartanPair A₀ g₀) [P.pairCoordinates.Presentation]
+    (M : GKCoordinates B l) [M.Presentation] (N : OrdinaryInduction.NormalizedData P.pairCoordinates M)
     (hA : AlgebraicPointsSeparate (ℂ ⊗[ℝ] A₀))
     (hspan : N.parabolicData.parabolic.toSubmodule ⊔ P.k.toSubmodule = ⊤)
     (hinter : ∀ x : N.parabolicData.parabolic, x.val ∈ P.k →
       x ∈ N.parabolicData.parabolicPair.inclusion.range)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule M)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations M)
     {V : Type u} [AddCommGroup V] [Module ℂ V]
     (c : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A₀) V) :
     Function.Bijective (N.parameterEvaluationCompactHom P.preservesBracket χ Z c) := by
@@ -38,10 +39,10 @@ theorem ordinaryParameterEvaluation_bijective (P : CartanPair A₀ g₀)
     have he : P.inclusion.range = P.k := P.range_eq_fixed
     exact (congrArg (fun a : LieSubalgebra ℂ (ℂ ⊗[ℝ] g₀) ↦
       N.parabolicData.parabolic.toSubmodule ⊔ a.toSubmodule = ⊤) he).mpr hspan
-  refine ⟨N.parameterEvaluationCompactHom_injective P.preservesBracket χ Z hs c, ?_⟩
-  let X := P.compactRationalModule hA c
-  exact N.parameterEvaluationCompactHom_surjective_of_tangent_intersection P.preservesBracket χ Z
-    P.k (P.compactLiePair hA) X (P.compactLiePair_inclusion hA)
-    (P.compactLiePair_adjoint hA) P.adjoint_differential hspan hinter
+  refine N.compactEvaluation_bijective P.preservesBracket χ Z hs ?_ c
+  intro x hx
+  apply hinter x
+  exact (show P.inclusion.range = P.k from P.range_eq_fixed) ▸
+    (show x.val ∈ P.inclusion.range from hx)
 
 end ClassicalFPP.CartanPair

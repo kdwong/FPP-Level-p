@@ -43,15 +43,15 @@ theorem noncompact_differential (Y : K) :
   rw [P.adjoint_differential, P.compactTangentEquiv_inclusion] at he
   exact he.symm
 
-theorem compact_neighbor
+theorem compact_neighbor_of_tests
     (hA : AlgebraicPointsSeparate (A))
     (hconn : ∀ e : A, e * e = e → e = 0 ∨ e = 1)
     (μ : CompactType A₀) {χ ν : Module.Dual ℂ D.h} (hμ : D.IsHighestWeight μ χ)
     (weight : ∃ u : 𝔤, u ∈ P.p ∧ u ≠ 0 ∧ ∀ Y : D.h, ⁅((Y : K) : 𝔤),u⁆ = ν Y • u)
-    (bounds : ∀ α : D.h.root, 0 < (α.1 D.positiveElement).re →
-      0 ≤ ((χ + ν) (D.coroot α)).re ∧
-      ∀ (t : ℂ) (w : 𝔤), w ∈ P.p → w ≠ 0 → ⁅((D.coroot α : K) : 𝔤),w⁆ = t • w →
-        t.re < (χ (D.coroot α)).re + 2) :
+    (tests : ∀ α : D.h.root, 0 < (α.1 D.positiveElement).re →
+      ∀ m : ℕ, χ (D.coroot α) = (m : ℂ) → ∃ Y : D.h,
+        ∀ (t : ℂ) (w : 𝔤), w ∈ P.p → w ≠ 0 → ⁅((Y : K) : 𝔤),w⁆ = t • w →
+          t.re < (ν Y + ((m : ℂ) + 1) * α.1 Y).re) :
     ∃ τ : CompactType A₀, D.IsHighestWeight τ (χ + ν) ∧ D.IsNeighbor μ τ := by
   let _ := P.adjoint
   let _ := μ.action
@@ -73,16 +73,14 @@ theorem compact_neighbor
   have hu : u ≠ 0 := fun h ↦ hn (congrArg Subtype.val h)
   have hw' (Y : D.h) : ⁅(Y : K),u⁆ = ν Y • u :=
     Subtype.ext ((noncompact_differential D Y u).trans (hw Y))
-  have hb (α : D.h.root) (ha : 0 < (α.1 D.positiveElement).re) :
-      0 ≤ ((χ + ν) (D.coroot α)).re ∧
-      ∀ (t : ℂ) (w : E), w ≠ 0 → ⁅(D.coroot α : K),w⁆ = t • w →
-        t.re < (χ (D.coroot α)).re + 2 := by
-    obtain ⟨h₁,h₂⟩ := bounds α ha
-    refine ⟨h₁,fun t w hn he ↦ h₂ t w ?_ (fun h ↦ hn (Subtype.ext h)) ?_⟩
+  have hb : CartanTests D χ ν E := by
+    intro α ha m hm
+    obtain ⟨Y,hY⟩ := tests α ha m hm
+    refine ⟨Y,fun t w hn he ↦ hY t w ?_ (fun h ↦ hn (Subtype.ext h)) ?_⟩
     · rw [← D.noncompact_carrier]
       exact w.property
-    exact (noncompact_differential D (D.coroot α) w).symm.trans (congrArg Subtype.val he)
-  obtain ⟨t,ht⟩ := compact_highest_tensor D hv' hu hw' hb
+    exact (noncompact_differential D Y w).symm.trans (congrArg Subtype.val he)
+  obtain ⟨t,ht⟩ := compact_highest_tensor_of_tests D hv' hu hw' hb
   let c := TauCeti.Comodule.tensor ℂ (A) (Fin μ.dim → ℂ) D.noncompact
   have hc (Y : K) (z : M ⊗[ℂ] E) : P.compactRationalAction c Y z = ⁅Y,z⁆ := by
     induction z using TensorProduct.induction_on with
@@ -92,5 +90,24 @@ theorem compact_neighbor
       rw [TensorProduct.LieModule.lie_tmul_right]
       exact differential_tensor (P.compactTangentEquiv Y) x y
   exact rational_highest D hA hconn c hc ht
+
+theorem compact_neighbor
+    (hA : AlgebraicPointsSeparate (A))
+    (hconn : ∀ e : A, e * e = e → e = 0 ∨ e = 1)
+    (μ : CompactType A₀) {χ ν : Module.Dual ℂ D.h} (hμ : D.IsHighestWeight μ χ)
+    (weight : ∃ u : 𝔤, u ∈ P.p ∧ u ≠ 0 ∧ ∀ Y : D.h, ⁅((Y : K) : 𝔤),u⁆ = ν Y • u)
+    (bounds : ∀ α : D.h.root, 0 < (α.1 D.positiveElement).re →
+      0 ≤ ((χ + ν) (D.coroot α)).re ∧
+      ∀ (t : ℂ) (w : 𝔤), w ∈ P.p → w ≠ 0 → ⁅((D.coroot α : K) : 𝔤),w⁆ = t • w →
+        t.re < (χ (D.coroot α)).re + 2) :
+    ∃ τ : CompactType A₀, D.IsHighestWeight τ (χ + ν) ∧ D.IsNeighbor μ τ := by
+  apply compact_neighbor_of_tests D hA hconn μ hμ weight
+  intro α ha m hm
+  obtain ⟨h₁,h₂⟩ := bounds α ha
+  refine ⟨D.coroot α,fun t w hp hw he ↦ ?_⟩
+  have h := h₂ _ _ hp hw he
+  rw [D.coroot_normalized]
+  norm_num [hm,Complex.mul_re] at h₁ h ⊢
+  linarith
 
 end ClassicalFPP.SectionSeven

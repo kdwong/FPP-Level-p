@@ -46,6 +46,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- The differential includes precisely the degree compensation of the
 original inducing coefficient $\sigma_{\lambda_i}\operatorname{Nrd}^{x_i}$. -/

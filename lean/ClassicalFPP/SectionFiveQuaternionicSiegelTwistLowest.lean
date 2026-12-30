@@ -57,7 +57,7 @@ theorem quaternionicSiegel_compact_positive :
 
 /-- Every occurring compact highest weight has the same value on the central Siegel grading. -/
 theorem quaternionicSiegel_highestWeights_grading_eq
-    (Z : GKModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
+    (Z : Representations.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
     (τ σ : LeviCompactType Coord) (ξ η : (C).Weight)
     (hτ : τ.Occurs Z.coaction) (hσ : σ.Occurs Z.coaction)
     (hξ : (C).IsLeviHighestWeight τ ξ) (hη : (C).IsLeviHighestWeight σ η) :
@@ -90,7 +90,7 @@ theorem quaternionicSiegel_highestWeights_grading_eq
 
 /-- The determinant cross term is constant on all occurring compact highest weights. -/
 theorem quaternionicSiegel_determinant_cross
-    (Z : GKModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
+    (Z : Representations.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
     (τ σ : LeviCompactType Coord) (ξ η : (C).Weight)
     (hτ : τ.Occurs Z.coaction) (hσ : σ.Occurs Z.coaction)
     (hξ : (C).IsLeviHighestWeight τ ξ) (hη : (C).IsLeviHighestWeight σ η) :
@@ -123,7 +123,7 @@ theorem quaternionicSiegel_determinant_cross
 
 /-- The determinant twist identifies all lowest compact types in both directions, with every tie retained. -/
 theorem quaternionicSiegel_twist_lowest_iff
-    (Z : GKModule.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
+    (Z : Representations.{0} (Q).leviPair) (hZ : Z.IsIrreducible)
     (τ : LeviCompactType Coord) (ξ : (C).Weight) :
     (C).IsLeviLowest (pairCharacterTwist (χ) Z)
       (characterTwistLeviType (χ).value τ) (ξ + κ) ↔ (C).IsLeviLowest Z τ ξ :=

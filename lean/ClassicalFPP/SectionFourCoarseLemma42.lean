@@ -1,3 +1,6 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourSymplecticTheorem23
 import ClassicalFPP.SectionFourCoarseBottomInput
 import ClassicalFPP.SectionFourCoarseCompactTransfer
@@ -7,16 +10,19 @@ import ClassicalFPP.SectionFourCoarseReversedLowest
 import ClassicalFPP.SectionFourActualUnitaryPredicateTransport
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 
 set_option quotPrecheck false
 set_option autoImplicit false
-set_option maxHeartbeats 1800000
+set_option maxHeartbeats 460000
+set_option diagnostics true
+set_option Elab.async false
 set_option maxRecDepth 4096
 set_option synthInstance.maxHeartbeats 120000
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency.types true
 
 namespace ClassicalFPP.SectionFour
 
@@ -26,15 +32,15 @@ private local instance (m : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin 
 private local instance (m : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin m) ℝ) :=
   isKilling_complexification
 
-variable {n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
+variable {n : ℕ}
+  (X : HC.{0} (splitSymplecticPresentation (n + 1)).pair)
   (μ : Fin (n + 1) → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
   (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
-  (hX : X.IsIrreducible)
-  (hlowδ : (originalNativeCompactWeightData (n + 1)).IsLowest X.compactAction δ)
+  (hX : (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).IsIrreducible)
+  (hlowδ : (originalNativeCompactWeightData (n + 1)).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).coaction δ)
   (hδ : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
     (originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ))))
-  (h23 : Theorem23Statement (originalSymplecticCartanPair (n + 1)))
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair (n + 1)))
 
 set_option backward.isDefEq.respectTransparency.types true
 
@@ -69,12 +75,12 @@ def CoarseLemma42ReversedLowest (ν : Fin (n + 1) → ℤ) : Prop :=
   (∃ τ : LeviCompactType Bfull, (C).IsLeviLowest (T) τ (ζ ν)) ∧
   (∃ δ' : CompactType (compactSymplecticCoordinateAlgebra (n + 1)),
     (D).IsHighestWeight δ' (originalNativeCompactWeight (n + 1) (fun i ↦ (ν i : ℂ))) ∧
-      (D).IsLowest X.compactAction δ') ∧
+      (D).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).coaction δ') ∧
   absoluteSites ν = absoluteSites μ ∧ signContentGrading (signedContent ν) = s ∧ Antitone ν
 
 /-- Transfer on the full merged unitary factor, including witnesses whose
 two indices belong to distinct nonzero absolute-content levels. -/
-def CoarseLemma42Transfer (S : Factors) (H : X.InvariantHermitianForm) : Prop :=
+def CoarseLemma42Transfer (S : Factors) (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) : Prop :=
   ∀ (F : UnitarySignatureContext (P₁) p q) (hγ : F.conjugation = Γ₁),
     (∀ weight hweight, (contentLocalNativeUnitaryCompactCoordinates s 1 zero_lt_one).HasHighestWeight
       (F.compactType weight hweight) weight) →
@@ -104,7 +110,7 @@ def CoarseLemma42Transfer (S : Factors) (H : X.InvariantHermitianForm) : Prop :=
 
 /-- Transfer for any actual tensor factorization, including reciprocal
 real rescalings of its factor forms. -/
-theorem coarse_lemma42_transfer_factors (H : X.InvariantHermitianForm)
+theorem coarse_lemma42_transfer_factors (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X)
     (hH : H.Nondegenerate) (S : Factors) :
     CoarseLemma42Transfer X μ hμ hc δ hX hlowδ hδ h23 S H := by
   obtain ⟨σ, hσ, w, hw⟩ := coarseSelectedLevi_prescribed_spectator
@@ -158,14 +164,30 @@ theorem coarse_lemma42_transfer_factors (H : X.InvariantHermitianForm)
     have hνlocal : contentLocalTwistedWeight s 1 ν = (d.reversed k).lowestWeight :=
       contentLocalReversedRow_twistedWeight s 1 d k zero_lt_one μ hlocal
     have hout := contentLocalReversedRow_outside_abs_level s 1 d k zero_lt_one μ
-    obtain ⟨f, ⟨hκ, hocc, _⟩, hpositive, hwitness⟩ :=
-      F.actualModule_permitted_reversal S.Y HY M hM hrev d k hd hk hx e
-    obtain ⟨θ, _, ho, hh⟩ := coarseUnitary_type_occurrence (n + 1) μ hμ hc (C)
-      S.Y S.W (T).coaction S.E S.E_bijective ν (d.reversed k).lowestWeight hνlocal hout
-      (F.compactType (d.reversed k).lowestWeight hκ) (hcompact _ hκ) hocc σ hσ w hw
+    let rev := F.actualModule_permitted_reversal S.Y HY M hM hrev d k hd hk hx e
+    let f := rev.choose
+    let hrevData := rev.choose_spec
+    let hκ := hrevData.1.1
+    let hocc := hrevData.1.2.1
+    let hpositive := hrevData.2.1
+    let hwitness := hrevData.2.2
+    let lift := coarseUnitary_type_occurrence (n + 1) μ hμ hc (C)
+      S.Y S.W («Z» := (T).V) (T).coaction S.E S.E_bijective
+    let κ := (d.reversed k).lowestWeight
+    let τₐ := F.compactType κ hκ
+    have hτₐ := hcompact κ hκ
+    have hθ := lift ν κ hνlocal hout τₐ hτₐ hocc σ hσ w hw
+    obtain ⟨θ, _, ho, hh⟩ := hθ
     let τ := originalContentLocalProductLeviType s 1 zero_lt_one θ
-    obtain ⟨hmin, hδ', hsites, hsign, hν⟩ := coarseSelectedLevi_reversed_lowest_of_occurrence
-      (n + 1) μ hμ hc (C) X (I) h23 rfl d k hd hk hlocal τ ho hh
+    have hI : (I).weight = originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ)) := rfl
+    let minimum := coarseSelectedLevi_reversed_lowest_of_occurrence (n + 1) μ hμ hc (C)
+      X (I) h23 hI d k hd hk hlocal τ ho
+    let proof := minimum hh
+    let hmin := proof.1
+    let hδ' := proof.2.1
+    let hsites := proof.2.2.1
+    let hsign := proof.2.2.2.1
+    let hν := proof.2.2.2.2
     refine ⟨f, ⟨⟨τ, hmin⟩, hδ', hsites, hsign, hν⟩, ?_⟩
     intro ε i j hpos hwit hrows
     exact htransfer ν hν hsign hout τ hmin ε i j
@@ -174,7 +196,7 @@ theorem coarse_lemma42_transfer_factors (H : X.InvariantHermitianForm)
 
 /-- Lemma 4.2 for all nonzero content levels. The actual factorization
 is constructed, and no whole-Levi occurrence or reversed minimum is assumed. -/
-theorem original_lemma42_all_content_levels (H : X.InvariantHermitianForm) (hH : H.Nondegenerate) :
+theorem original_lemma42_all_content_levels (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate) :
     (∀ a : Fin n, signedContent μ a.castSucc - signedContent μ a.succ ≤
       (μ a.castSucc : ℝ) - μ a.succ + 1) ∧
     ∃ S : CoarseSelectedLeviFactors (n + 1) μ hμ hc (C) X (I) (symplecticTheorem23 (n + 1)),

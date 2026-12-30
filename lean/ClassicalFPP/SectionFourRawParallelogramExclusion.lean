@@ -1,16 +1,20 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourRawParallelogramSignature
 import ClassicalFPP.SectionFourContentTransformSelectedSpectralGap
 
 /-! Exclusion of an interior raw-content parallelogram in the actual selected factor. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped Classical TensorProduct
 set_option quotPrecheck false
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 
@@ -41,11 +45,10 @@ local notation "c" => signedContent μ
 local notation "Q" => contentTransformParabolic (n + 1) μ hμ id monotone_id (fun _ ↦ rfl) hc
 local notation "C" => contentTransformBottomLayerCartan (n + 1) μ hμ id monotone_id (fun _ ↦ rfl) hc
 
-variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
-  (I : BottomLayerInput
+variable (X : HC.{0} (splitSymplecticPresentation (n + 1)).pair)
+  (I : ABPTV.BottomLayerInput
     (contentTransformBottomLayerCartan (n + 1) μ hμ id monotone_id (fun _ ↦ rfl) hc) X)
-  (h23 : Theorem23Statement (originalSymplecticCartanPair (n + 1))) (a : ℝ) (ha : 0 < a)
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair (n + 1))) (a : ℝ) (ha : 0 < a)
 
 local notation "p" => (contentLevelIndexSet c a).card
 local notation "q" => (contentLevelIndexSet c (-a)).card
@@ -63,11 +66,11 @@ actual raw-content parallelogram can have its original centre inside
 an absolute spectral gap of width greater than one. Reversal retains
 the same original representation and the exact normalized factor form. -/
 theorem rawContentSelectedFactor_parallelogram_no_interior
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (hpos : ∀ v ∈ X.firstNoncompactLevel (originalNativeCompactWeightData (n + 1)),
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate)
+    (hpos : ∀ v ∈ ABPTV.firstLevel (splitSymplecticPresentation (n + 1)) (originalNativeCompactWeightData (n + 1)) X,
       v ≠ 0 → 0 < (H.toForm v v).re)
     (hI : I.weight = originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ)))
-    (Λ : nativeFullDual (n + 1)) (hχ : X.HasInfinitesimalCharacter ((Q).C.centralCharacter Λ))
+    (Λ : nativeFullDual (n + 1)) (hχ : HasInfinitesimalCharacter X.obj.lieAction ((Q).C.centralCharacter Λ))
     (hΛ : ∀ i, ((b).repr Λ i).im = 0)
     (S : Factors) (U : UnitarySignatureContext (P₁) p q) (hγ : U.conjugation = Γ₁)
     (hstandard : (contentLocalNativeUnitaryMatrixCoordinates c a ha U hγ).IsStandard)

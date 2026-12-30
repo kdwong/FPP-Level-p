@@ -52,7 +52,7 @@ variable
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g) v)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)))
 
 def complementaryFineIndex (k : Fin N) (target : Bool) : Fin (N + 1) :=
   if target then k.succ else k.castSucc

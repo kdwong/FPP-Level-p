@@ -19,7 +19,7 @@ local notation "O" => planeOrthogonalCoordinateAlgebra
 /-- The compact Cartan and the reflection characterize algebraic
 orthogonal-plane equivariance for the original pair. -/
 theorem planeColinear_of_cartan_and_reflection
-    {S D : GKModule planeRationalPair} (f : S.V →ₗ[ℂ] D.V)
+    {S D : Representations planeRationalPair} (f : S.V →ₗ[ℂ] D.V)
     (hH : ∀ v, f (S.action planeH v) = D.action planeH (f v))
     (hR : ∀ v, f (atPoint planeOrthogonalReflectionPoint S.coaction v) =
       atPoint planeOrthogonalReflectionPoint D.coaction (f v)) :

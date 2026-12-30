@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.SplitFactorPositive
 import ClassicalFPP.SectionFourCentralCutParameter
 import ClassicalFPP.SectionFourOriginalPositiveCartanMap
 
@@ -38,7 +39,7 @@ theorem centralContentFactorWeight_antitone : Antitone ν :=
   fun _ _ hij ↦ centralWeight_antitone μ hμ hij
 
 include hμ in
-private theorem centralContentFactorWeight_site (a : Fin r) : site ν a = site μ (ax a) := by
+theorem centralContentFactorWeight_site (a : Fin r) : site ν a = site μ (ax a) := by
   let w := centralContentValue_zero_card μ
   calc
     _ = site (centralWeight μ) (Fin.cast w a) := by
@@ -104,29 +105,6 @@ theorem centralContentFactor_fineGrading_restriction :
   exact congrArg (originalNativeFullCartanParameter r)
     (funext (fun a ↦ (centralContentFactor_signedContent μ hμ a).symm))
 
-private theorem positiveVector_sum_signs {m : ℕ} (wt : Fin m → ℤ) (a b : Fin m) :
-    (0 < originalLowestPositiveVector wt a + originalLowestPositiveVector wt b ↔
-      0 ≤ site wt a + site wt b) ∧
-    (originalLowestPositiveVector wt a + originalLowestPositiveVector wt b < 0 ↔
-      site wt a + site wt b < 0) := by
-  have ha := originalLowestPerturbation_bounds m a
-  have hb := originalLowestPerturbation_bounds m b
-  have hp (h : 0 ≤ site wt a + site wt b) :
-      0 < originalLowestPositiveVector wt a + originalLowestPositiveVector wt b := by
-    have hz : 0 ≤ ((site wt a + site wt b : ℤ) : ℝ) := by exact_mod_cast h
-    push_cast at hz
-    unfold originalLowestPositiveVector
-    linarith [ha.1, hb.1]
-  have hn (h : site wt a + site wt b < 0) :
-      originalLowestPositiveVector wt a + originalLowestPositiveVector wt b < 0 := by
-    have hi : site wt a + site wt b ≤ -1 := by omega
-    have hz : ((site wt a + site wt b : ℤ) : ℝ) ≤ -1 := by exact_mod_cast hi
-    push_cast at hz
-    unfold originalLowestPositiveVector
-    linarith [ha.2, hb.2]
-  exact ⟨⟨fun h ↦ le_of_not_gt (fun hn₀ ↦ (not_lt_of_ge (hn hn₀).le) h), hp⟩,
-    ⟨fun h ↦ lt_of_not_ge (fun hp₀ ↦ (not_lt_of_ge (hp hp₀).le) h), hn⟩⟩
-
 include hμ in
 /-- The intrinsic and inherited choices of positive roots on the
 central factor give the same order on its signed defining axes. -/
@@ -134,56 +112,14 @@ theorem centralContentFactor_signed_order (a b : Fin r ⊕ Fin r) :
     signedRealDiagonal (originalLowestPositiveVector ν) a <
       signedRealDiagonal (originalLowestPositiveVector ν) b ↔
     signedRealDiagonal (originalLowestPositiveVector μ) (Sum.map ax ax a) <
-      signedRealDiagonal (originalLowestPositiveVector μ) (Sum.map ax ax b) := by
-  have hord (i j : Fin r) : originalLowestPositiveVector ν i < originalLowestPositiveVector ν j ↔
-      originalLowestPositiveVector μ (ax i) < originalLowestPositiveVector μ (ax j) := by
-    rw [(originalLowestPositiveVector_strictAnti ν (centralContentFactorWeight_antitone μ hμ)).lt_iff_gt,
-      (originalLowestPositiveVector_strictAnti μ hμ).lt_iff_gt, (ax).lt_iff_lt]
-  have hsum (i j : Fin r) :
-      (0 < originalLowestPositiveVector ν i + originalLowestPositiveVector ν j ↔
-        0 < originalLowestPositiveVector μ (ax i) + originalLowestPositiveVector μ (ax j)) ∧
-      (originalLowestPositiveVector ν i + originalLowestPositiveVector ν j < 0 ↔
-        originalLowestPositiveVector μ (ax i) + originalLowestPositiveVector μ (ax j) < 0) := by
-    obtain ⟨hp, hn⟩ := positiveVector_sum_signs ν i j
-    obtain ⟨hp', hn'⟩ := positiveVector_sum_signs μ (ax i) (ax j)
-    rw [centralContentFactorWeight_site μ hμ i, centralContentFactorWeight_site μ hμ j] at hp hn
-    exact ⟨hp.trans hp'.symm, hn.trans hn'.symm⟩
-  rcases a with i | i <;> rcases b with j | j
-  · exact hord i j
-  · simpa only [signedRealDiagonal, Sum.map_inl, Sum.map_inr, Sum.elim_inl, Sum.elim_inr,
-      lt_neg_iff_add_neg] using (hsum i j).2
-  · simpa only [signedRealDiagonal, Sum.map_inl, Sum.map_inr, Sum.elim_inl, Sum.elim_inr,
-      neg_lt_iff_pos_add] using (hsum j i).1
-  · simpa only [signedRealDiagonal, Sum.map_inr, Sum.elim_inr, neg_lt_neg_iff] using hord j i
+      signedRealDiagonal (originalLowestPositiveVector μ) (Sum.map ax ax b) :=
+  Retained.signed_order μ hμ c ν (centralContentFactorWeight_antitone μ hμ)
+    (centralContentFactorWeight_site μ hμ) a b
 
 local notation "g₀" => ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin r) ℝ
 local notation "S" => originalGradedLevi k (c ∘ (zeroFirstProductAxes c).symm ∘ Sum.inr)
 local notation "E" => zeroFactorProductLieEquiv c
 local notation "f" => (originalGradedLevi n c).incl.comp ((E).toLieHom.comp (LieHom.inl ℂ g₀ S))
-
-private theorem centralFactor_inclusion_injective : Function.Injective (f) := by
-  intro u v h
-  have he : (E) (u, 0) = (E) (v, 0) := Subtype.ext h
-  exact congrArg Prod.fst ((E).injective he)
-
-private theorem centralFactor_Cartan_inclusion (H : originalNativeFullCartan r) :
-    (f) H.val = (zeroFactorCartanInclusion c H).val :=
-  (congrArg (fun X : originalGradedLevi n c ↦ X.val)
-    (DFunLike.congr_fun (zeroFactorCartanInclusion_square c) H)).symm
-
-private theorem centralFactor_Cartan_bracket (H : originalNativeFullCartan n) (x : g₀) :
-    ⁅H.val, (f) x⁆ = (f) ⁅(zeroFactorCartanRestriction c H).val, x⁆ := by
-  let j := LieSubalgebra.inclusion (originalFullCartan_le_gradedLevi n c)
-  have he : ⁅j H, (E) (x, 0)⁆ = (E) (⁅(zeroFactorCartanRestriction c H).val, x⁆, 0) := by
-    apply (E).symm.injective
-    change (E).symm ⁅j H, (E) (x, 0)⁆ =
-      (E).symm ((E) (⁅(zeroFactorCartanRestriction c H).val, x⁆, 0))
-    rw [LieEquiv.map_lie, LieEquiv.symm_apply_apply, LieEquiv.symm_apply_apply]
-    have hp : (zeroFactorCartanRestriction c H).val = ((E).symm (j H)).1 :=
-      DFunLike.congr_fun (zeroFactorCartanRestriction_square c) H
-    change (⁅((E).symm (j H)).1, x⁆, ⁅((E).symm (j H)).2, (0 : S)⁆) = _
-    rw [← hp, lie_zero]
-  exact congrArg (fun X : originalGradedLevi n c ↦ X.val) he
 
 include hμ in
 /-- The actual central inclusion identifies the intrinsic fine Levi
@@ -194,10 +130,10 @@ theorem centralContentFactor_fineLevi_iff (x : g₀) :
   rw [← originalNativeParameterElement_centralizer n, ← originalNativeParameterElement_centralizer r]
   change ⁅(originalNativeFullCartanParameter n (signedContent μ)).val, (f) x⁆ = 0 ↔
     ⁅(originalNativeFullCartanParameter r (signedContent ν)).val, x⁆ = 0
-  rw [centralFactor_Cartan_bracket μ, centralContentFactor_fineGrading_restriction μ hμ]
+  rw [Retained.Cartan_bracket c, centralContentFactor_fineGrading_restriction μ hμ]
   constructor
   · intro hx
-    exact centralFactor_inclusion_injective μ (hx.trans (map_zero (f)).symm)
+    exact Retained.inclusion_injective c (hx.trans (map_zero (f)).symm)
   · intro hx
     rw [hx, map_zero]
 
@@ -208,9 +144,9 @@ theorem centralContentFactor_fineRadical_iff (x : g₀) :
     (f) x ∈ originalGradedRadical n (signedContent μ) ↔
       x ∈ originalGradedRadical r (signedContent ν) := by
   exact originalPositiveCartanMap_mem_iff (signedContent ν) (signedContent μ) (f)
-    (centralFactor_inclusion_injective μ) (zeroFactorCartanInclusion c)
-    (zeroFactorCartanRestriction c) (centralFactor_Cartan_inclusion μ)
-    (centralFactor_Cartan_bracket μ)
+    (Retained.inclusion_injective c) (zeroFactorCartanInclusion c)
+    (zeroFactorCartanRestriction c) (Retained.Cartan_inclusion c)
+    (Retained.Cartan_bracket c)
     (fun α ↦ by rw [centralContentFactor_fineGrading_restriction μ hμ]) x
 
 include hμ in
@@ -242,29 +178,9 @@ root subalgebra with the intersection with the original positive root
 subalgebra. -/
 theorem centralContentFactor_positive_iff (x : g₀) :
     (f) x ∈ originalGradedRadical n (originalLowestPositiveVector μ) ↔
-      x ∈ originalGradedRadical r (originalLowestPositiveVector ν) := by
-  let R := zeroFactorCartanRestriction c
-  have hsign (α : (originalNativeFullCartan r).root) :
-      0 < (α.1 (originalNativeFullCartanParameter r (originalLowestPositiveVector ν))).re ↔
-      0 < (α.1 (R (originalNativeFullCartanParameter n (originalLowestPositiveVector μ)))).re := by
-    obtain ⟨a, b, _, he⟩ := originalNativeFull_root_coordinates r α
-    have hR : R (originalNativeFullCartanParameter n (originalLowestPositiveVector μ)) =
-        originalNativeFullCartanParameter r (originalLowestPositiveVector μ ∘ (ax)) :=
-      originalFullCartanRestriction_parameter _ _
-    rw [hR, he, he, originalNativeFullCartanCoordinates_parameter,
-      originalNativeFullCartanCoordinates_parameter]
-    have hr {m : ℕ} (v : Fin m → ℝ) (a : Fin m ⊕ Fin m) :
-        (nativeSignedDiagonal (fun i ↦ (v i : ℂ)) a).re = signedRealDiagonal v a := by
-      cases a <;> rfl
-    have ha (a : Fin r ⊕ Fin r) :
-        signedRealDiagonal (originalLowestPositiveVector μ ∘ (ax)) a =
-          signedRealDiagonal (originalLowestPositiveVector μ) (Sum.map ax ax a) := by
-      cases a <;> rfl
-    simpa only [Complex.sub_re, hr, ha, sub_pos] using centralContentFactor_signed_order μ hμ b a
-  exact originalPositiveCartanMap_mem_iff (originalLowestPositiveVector ν)
-    (originalLowestPositiveVector μ) (f) (centralFactor_inclusion_injective μ)
-    (zeroFactorCartanInclusion c) R (centralFactor_Cartan_inclusion μ)
-    (centralFactor_Cartan_bracket μ) hsign x
+      x ∈ originalGradedRadical r (originalLowestPositiveVector ν) :=
+  Retained.positive_iff μ hμ c ν (centralContentFactorWeight_antitone μ hμ)
+    (centralContentFactorWeight_site μ hμ) x
 
 private theorem productLeviEquiv_first_val_eq {rank leftRank rightRank : ℕ}
     (u v : Fin rank → ℝ) (axes : Fin rank ≃ Fin leftRank ⊕ Fin rightRank)
@@ -404,7 +320,7 @@ theorem centralContentFineCartanInclusion_square :
     (centralContentFineLieEquiv μ hμ
       (LieSubalgebra.inclusion (originalFullCartan_le_gradedLevi r (signedContent ν)) t, 0)).val
   rw [centralContentFineLieEquiv_include]
-  exact (centralFactor_Cartan_inclusion μ t).symm
+  exact (Retained.Cartan_inclusion c t).symm
 
 /-- Restricting the ambient full Cartan to the central axes agrees with
 projection to the Cartan of the intrinsic fine Levi. -/
@@ -423,25 +339,20 @@ theorem centralContentFineCartanRestriction_square :
   exact DFunLike.congr_fun
     (originalProductFirstCartanProjection_square d (e) (centralFineGrade_disjoint μ)) t
 
-/-- The intermediate coarsening which groups the exterior axes and
-retains the signed contents on the central interval. -/
-def centralContentIntermediateValue (x : ℝ) : ℝ :=
-  if 1 / 2 < x then 1 else if x < -1 / 2 then -1 else x
+/-- The central cut preserves the exterior contents. The finer
+grading is therefore the original compact parameter. -/
+def centralContentIntermediateValue (x : ℝ) : ℝ := x
 
 theorem centralContentIntermediateValue_monotone : Monotone centralContentIntermediateValue := by
-  intro x y hxy
-  unfold centralContentIntermediateValue
-  split_ifs <;> linarith
+  exact fun _ _ h ↦ h
 
 theorem centralContentIntermediateValue_odd (x : ℝ) :
     centralContentIntermediateValue (-x) = -centralContentIntermediateValue x := by
-  unfold centralContentIntermediateValue
-  split_ifs <;> linarith
+  rfl
 
 theorem centralContentValue_intermediate (x : ℝ) :
     centralContentValue (centralContentIntermediateValue x) = centralContentValue x := by
-  unfold centralContentIntermediateValue centralContentValue
-  split_ifs <;> linarith
+  rfl
 
 /-- A proper central cut gives a nonzero intermediate grading as well. -/
 theorem centralContentIntermediate_ne_zero (hc : c ≠ 0) :
@@ -457,8 +368,7 @@ theorem centralContentIntermediate_ne_zero (hc : c ≠ 0) :
 private theorem centralContentIntermediateValue_of_exterior (x : ℝ)
     (hx : centralContentValue x ≠ 0) :
     centralContentIntermediateValue x = centralContentValue x := by
-  unfold centralContentIntermediateValue centralContentValue at *
-  split_ifs at * <;> simp_all
+  exact (centralContentValue_fixed x hx).symm
 
 /-- The second factor, consisting of the exterior axes, has exactly
 the same grading in the intermediate and final parabolics. -/
@@ -476,10 +386,8 @@ theorem centralContentIntermediate_central :
     centralContentIntermediateValue ∘ d ∘ (e).symm ∘ Sum.inl = signedContent ν := by
   funext i
   change centralContentIntermediateValue (d ((e).symm (.inl i))) = signedContent ν i
-  rw [zeroFirstProductAxes_zero, centralContentFactor_signedContent μ hμ]
-  have h : centralContentValue (d (ax i)) = 0 := contentLevelIndex_level c 0 i
-  unfold centralContentIntermediateValue centralContentValue at *
-  split_ifs at * <;> simp_all
+  rw [zeroFirstProductAxes_zero]
+  exact (centralContentFactor_signedContent μ hμ i).symm
 
 local notation "m" => centralContentIntermediateValue ∘ d
 
@@ -543,7 +451,7 @@ theorem centralContentIntermediateCartanInclusion_square :
     (centralContentIntermediateLieEquiv μ hμ
       (LieSubalgebra.inclusion (originalFullCartan_le_gradedLevi r (signedContent ν)) t, 0)).val
   rw [centralContentIntermediateLieEquiv_include]
-  exact (centralFactor_Cartan_inclusion μ t).symm
+  exact (Retained.Cartan_inclusion c t).symm
 
 theorem centralContentIntermediateCartanRestriction_square :
     (LieSubalgebra.inclusion (originalFullCartan_le_gradedLevi r (signedContent ν))).comp

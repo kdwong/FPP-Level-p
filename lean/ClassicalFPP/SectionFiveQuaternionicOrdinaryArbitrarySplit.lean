@@ -83,6 +83,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 set_option maxHeartbeats 400000 in
 /-- On each actual defining inducing line, every original split direction
 acts by its corresponding coordinate. -/
@@ -122,7 +124,7 @@ theorem quaternionicResidualOrdinarySymmetricLine_arbitrary_split_action
     (quaternionicResidualOrdinarySymmetricLine s m i k).action
       (quaternionicResidualOrdinarySplitLeviElement s m t) v =
       ((k : ℂ) * (t i : ℂ)) • v :=
-  GKModule.symmetricHomogeneous_action_scalar U k
+  Representations.symmetricHomogeneous_action_scalar U k
     (quaternionicResidualOrdinarySplitLeviElement s m t) (t i : ℂ)
     (quaternionicResidualOrdinaryFibre_arbitrary_split_action s m i t) v
 
@@ -147,7 +149,7 @@ theorem quaternionicResidualOrdinaryNormalizedSymmetricLine_arbitrary_split_acti
     (quaternionicResidualOrdinaryNormalizedSymmetricLine s m i k x).action
       (quaternionicResidualOrdinarySplitLeviElement s m t) v =
       (2 * (x : ℂ) * (t i : ℂ)) • v := by
-  apply GKModule.symmetricHomogeneous_twist_action_scalar U
+  apply Representations.symmetricHomogeneous_twist_action_scalar U
     (quaternionicResidualRegularFibre_finrank s m i) k
     (quaternionicResidualOrdinaryLineParameter s m i (x - (k : ℝ) / 2))
     (quaternionicResidualOrdinarySplitLeviElement s m t) (t i : ℂ) (x : ℂ)

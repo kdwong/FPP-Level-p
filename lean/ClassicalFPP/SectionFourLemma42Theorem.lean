@@ -1,3 +1,6 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourSymplecticTheorem23
 import ClassicalFPP.SectionFourLeviTensorFactors
 import ClassicalFPP.SectionFourOriginalProductHighestFactors
@@ -8,6 +11,7 @@ import ClassicalFPP.SectionFourActualUnitaryPredicateTransport
 /-! The original Lemma 4.2, including independent permitted reversals. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups WithConv TauCeti.Comodule
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct ComplexConjugate
@@ -19,7 +23,7 @@ set_option maxHeartbeats 300000
 set_option maxRecDepth 4096
 set_option synthInstance.maxHeartbeats 120000
 set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 
@@ -30,15 +34,15 @@ attribute [local reducible] originalNativeCompactWeightData
 /-- Equal real conjugations give the same invariant Hermitian forms. -/
 def formOfConjugationEq
     {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
-    {Y : GKModule P} {γ γ' : PairConjugation P}
+    [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation]
+    {Y : Representations P} {γ γ' : PairConjugation P}
     (h : γ = γ') (H : Y.InvariantHermitianForm γ') :
     Y.InvariantHermitianForm γ := h.symm ▸ H
 
 theorem formOfConjugationEq_toForm
     {B g : Type*} [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g}
-    {Y : GKModule P} {γ γ' : PairConjugation P}
+    [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation]
+    {Y : Representations P} {γ γ' : PairConjugation P}
     (h : γ = γ') (H : Y.InvariantHermitianForm γ') :
     (formOfConjugationEq h H).toForm = H.toForm := by
   cases h
@@ -60,7 +64,6 @@ private local instance lemma42ComplexKilling (m : ℕ) :
     IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin m) ℝ) :=
   isKilling_complexification
 
-
 /-- The restriction of the prescribed twisted weight to the spectator axes. -/
 def originalLemma42_spectatorWeight
     {m : ℕ} (ν : Fin m → ℤ) (hν : Antitone ν) (hcν : signedContent ν ≠ 0)
@@ -69,7 +72,6 @@ def originalLemma42_spectatorWeight
   fun i ↦ originalNativeCompactWeightCoordinates m
     (originalContentTwistedWeight m ν hν hcν (originalContentBottomLayerCartan m ν hν hcν) ν)
     ((contentLocalProductAxes (signedContent ν) a₀ ha₀).symm (.inr i))
-
 
 /-- Occurrence of a compact type with a nonzero native highest vector of the prescribed weight. -/
 def HasNativeSpectatorWeight {m : ℕ} {U : Type} [AddCommGroup U] [Module ℂ U]
@@ -80,19 +82,13 @@ def HasNativeSpectatorWeight {m : ℕ} {U : Type} [AddCommGroup U] [Module ℂ U
     σ.Occurs (A₀ := (compactLeviCoordinateAlgebra m c₀ : Type)) (V := U) d ∧
       ∃ w : Fin σ.dim → ℂ, OriginalNativeMatrixHighestVector c₀ σ.action α w
 
-
-
 set_option backward.isDefEq.respectTransparency.types true
 
-variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction
-    (A₀ := (compactSymplecticCoordinateAlgebra (n + 1) : Type))
-    (g₀ := LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ)
-    (originalSymplecticCartanPair (n + 1)) V)
+variable (X : HC.{0} (splitSymplecticPresentation (n + 1)).pair)
 
 /-- The ambient dominance, horizontal strip, adjacent-content bound,
 and indefinite first noncompact level associated with a directional change. -/
-def OriginalLemma42Conclusion (H : X.InvariantHermitianForm)
+def OriginalLemma42Conclusion (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X)
     (ν : Fin (n + 1) → ℤ) (ε : UnitaryDirection) (i j : Fin (n + 1)) : Prop :=
   Antitone ν ∧ Antitone (unfoldedDirectionalWeight ν ε i j) ∧
     (match ε with
@@ -100,15 +96,15 @@ def OriginalLemma42Conclusion (H : X.InvariantHermitianForm)
       | .minus => IsHorizontalTwoStrip (unfoldedDirectionalWeight ν ε i j) ν) ∧
     (∀ s : Fin n, signedContent ν s.castSucc - signedContent ν s.succ ≤
       (ν s.castSucc : ℝ) - ν s.succ + 1) ∧
-    IndefiniteOn H.toForm (X.firstNoncompactLevel (originalNativeCompactWeightData (n + 1)))
+    IndefiniteOn H.toForm (ABPTV.firstLevel (splitSymplecticPresentation (n + 1)) (originalNativeCompactWeightData (n + 1)) X)
 
 variable (μ : Fin (n + 1) → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
   (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
-  (hX : X.IsIrreducible)
-  (hlowδ : (originalNativeCompactWeightData (n + 1)).IsLowest (A₀ := (compactSymplecticCoordinateAlgebra (n + 1) : Type)) (g₀ := LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) (P := originalSymplecticCartanPair (n + 1)) X.compactAction δ)
+  (hX : (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).IsIrreducible)
+  (hlowδ : (originalNativeCompactWeightData (n + 1)).IsLowest (A₀ := (compactSymplecticCoordinateAlgebra (n + 1) : Type)) (g₀ := LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) (P := originalSymplecticCartanPair (n + 1)) (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).coaction δ)
   (hδ : (originalNativeCompactWeightData (n + 1)).IsHighestWeight (A₀ := (compactSymplecticCoordinateAlgebra (n + 1) : Type)) (g₀ := LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) (P := originalSymplecticCartanPair (n + 1)) δ
     (originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ))))
-  (h23 : Theorem23Statement (A₀ := (compactSymplecticCoordinateAlgebra (n + 1) : Type)) (g₀ := LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) (originalSymplecticCartanPair (n + 1)))
+  (h23 : ABPTV.Theorem23Statement (A₀ := (compactSymplecticCoordinateAlgebra (n + 1) : Type)) (g₀ := LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) (originalSymplecticCartanPair (n + 1)))
 
 set_option backward.isDefEq.respectTransparency.types true
 
@@ -152,7 +148,7 @@ local notation "Factors" => OriginalLemma42Factors X μ hμ hc δ hX hlowδ hδ 
 /-- The supplied Theorem 2.3 and the proved original Levi product
 decomposition produce the actual tensor factors and their exact form. -/
 theorem original_lemma42_factors_exist
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate) : Nonempty (Factors) := by
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate) : Nonempty (Factors) := by
   obtain ⟨b, hb⟩ := originalSelectedLevi_exists_twisted_form μ hμ hc (C) (I) h23 H hH
   have hTirr : (T).IsIrreducible := pairCharacterTwist_irreducible χ (Z).inducing (Z).irreducible
   have hTfin : HasFiniteMultiplicities (T).coaction :=
@@ -208,13 +204,13 @@ def OriginalLemma42ReversedLowest (ν : Fin (n + 1) → ℤ) : Prop :=
   (∃ τ : LeviCompactType Bfull, (C).IsLeviLowest (T) τ (ζ ν)) ∧
   (∃ δ' : CompactType (compactSymplecticCoordinateAlgebra (n + 1)),
     (D).IsHighestWeight (A₀ := (compactSymplecticCoordinateAlgebra (n + 1) : Type)) (g₀ := LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) (P := originalSymplecticCartanPair (n + 1)) δ' (originalNativeCompactWeight (n + 1) (fun i ↦ (ν i : ℂ))) ∧
-    (D).IsLowest (A₀ := (compactSymplecticCoordinateAlgebra (n + 1) : Type)) (g₀ := LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) (P := originalSymplecticCartanPair (n + 1)) X.compactAction δ') ∧
+    (D).IsLowest (A₀ := (compactSymplecticCoordinateAlgebra (n + 1) : Type)) (g₀ := LieAlgebra.Symplectic.sp (Fin (n + 1)) ℝ) (P := originalSymplecticCartanPair (n + 1)) (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).coaction δ') ∧
   absoluteSites ν = absoluteSites μ ∧ signedContent ν = c ∧ Antitone ν
 
 /-- The two transfer assertions for actual tensor factors. The chosen
 block alone is required to have nonzero paired exponents. The reversed
 lowest assertion precedes every directional or sign hypothesis. -/
-def OriginalLemma42Transfer (S : Factors) (H : X.InvariantHermitianForm) : Prop :=
+def OriginalLemma42Transfer (S : Factors) (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) : Prop :=
   ∀ (F : UnitarySignatureContext (P₁) p q) (hγ : F.conjugation = Γ₁),
     (∀ η₀ hη₀, (contentLocalNativeUnitaryCompactCoordinates c a ha).HasHighestWeight
       (F.compactType η₀ hη₀) η₀) →
@@ -254,7 +250,7 @@ unitary input. The tensor factors and prescribed spectator are derived;
 no compact occurrence, highest-vector, minimum, or Pieri occurrence is
 assumed for the full Levi. -/
 theorem original_lemma42
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate) :
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate) :
     (∀ s : Fin n, signedContent μ s.castSucc - signedContent μ s.succ ≤
       (μ s.castSucc : ℝ) - μ s.succ + 1) ∧
     ∃ S : OriginalLemma42Factors X μ hμ hc δ hX hlowδ hδ (symplecticTheorem23 (n + 1)) a ha,
@@ -286,7 +282,7 @@ theorem original_lemma42
   constructor
   · intro ε i j hpos hwit hrows
     obtain ⟨hnext, hstrip, _, hindef⟩ :=
-      original_lemma42_actual_unitary_transfer (n := n) (V := V) μ hμ hc X δ hX hlowδ hδ hsel a ha
+      original_lemma42_actual_unitary_transfer (n := n) μ hμ hc X δ hX hlowδ hδ hsel a ha
         H hH S.b S.b_nondegenerate F hcompact S.Y S.W HYF S.HW
         S.W_irreducible S.HW_ne_zero S.E hform σ hσ w hw ε i j hpos hwit hrows
     exact ⟨hμ, hnext, (by cases ε <;> simpa using hstrip),
@@ -295,7 +291,7 @@ theorem original_lemma42
     refine ⟨F.actualModule_reversal_pairIso_iff S.Y hrev d k hd hk e, ?_⟩
     intro hx
     let ν := contentLocalReversedRow c a d k μ
-    have hbase := original_lemma42_reversed_base (n := n) (V := V)
+    have hbase := original_lemma42_reversed_base (n := n)
       μ hμ hc X δ hX hlowδ hδ hsel a ha
       F M hM hcompact hrev S.Y S.W S.E S.E_bijective σ hσ w hw
       d k hd hk hx hlocal e

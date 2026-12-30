@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.OrdinaryInductionEvaluation
 import ClassicalFPP.ClassicalGroup
 import ClassicalFPP.PointRepresentation
@@ -33,7 +34,7 @@ universe u
 variable {A₀ B g₀ l : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing l] [LieAlgebra ℂ l] {P : CartanPair A₀ g₀} {L : PairCoordinates B l}
+  [LieRing l] [LieAlgebra ℂ l] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {L : GKCoordinates B l} [L.Presentation]
   (N : NormalizedData P.pairCoordinates L)
 
 local notation "A" => ℂ ⊗[ℝ] A₀
@@ -46,7 +47,7 @@ parabolic and the compact type differential coincide in the two
 realizations, compact embeddings with the same evaluation at the
 identity also have equal evaluations after the ambient Lie action. -/
 theorem parameterEvaluation_eq_smoothCompactLieEvaluation
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{u} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{u} L)
     {E H K C gP U : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {IK : ModelWithCorners ℝ E H} [Group K] [TopologicalSpace K] [ChartedSpace H K]
     [Group C] [AddCommGroup gP] [Module ℝ gP] [AddCommGroup U] [Module ℂ U] [Module.Finite ℂ U]
@@ -101,7 +102,7 @@ theorem parameterEvaluation_eq_smoothCompactLieEvaluation
     exact congrArg₂ (· + ·) (hpa Yp u) (hka Yk u)
   intro Y u
   induction Y using TensorProduct.induction_on with
-  | zero => simp
+  | zero => simp only [map_zero, LinearMap.zero_apply] <;> rfl
   | tmul z Y =>
     rw [show z ⊗ₜ[ℝ] Y = z • ((1 : ℂ) ⊗ₜ[ℝ] Y) by simp [TensorProduct.smul_tmul']]
     simp only [map_smul, LinearMap.smul_apply]
@@ -114,7 +115,7 @@ theorem parameterEvaluation_eq_smoothCompactLieEvaluation
 when the compact differential, the normalized inducing differential, and the adjoint
 action on the tangent algebra coincide in the two realizations. -/
 theorem parameterSmoothCompactComparison_intertwines
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{u} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{u} L)
     {E H K C gP : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {IK : ModelWithCorners ℝ E H} [Group K] [TopologicalSpace K] [ChartedSpace H K]
     [Group C] [AddCommGroup gP] [Module ℝ gP]
@@ -158,7 +159,7 @@ theorem parameterSmoothCompactComparison_intertwines
       simp only [map_add, LinearMap.add_apply]
       exact congrArg₂ (· + ·) (hp Yp) (hk Yk)
     induction Y using TensorProduct.induction_on with
-    | zero => simp
+    | zero => simp only [map_zero, LinearMap.zero_apply] <;> rfl
     | tmul z Y =>
       rw [show z ⊗ₜ[ℝ] Y = z • ((1 : ℂ) ⊗ₜ[ℝ] Y) by simp [TensorProduct.smul_tmul']]
       simp only [map_smul, LinearMap.smul_apply]

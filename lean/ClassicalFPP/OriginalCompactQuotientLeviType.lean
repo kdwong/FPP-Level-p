@@ -1,3 +1,5 @@
+import SharedGK.Modules.Basic
+import ClassicalFPP.OriginalCompactQuotientHighestWeight
 import ClassicalFPP.LeviHighestWeightComparison
 import ClassicalFPP.NoncompactDeterminantHighestWeight
 

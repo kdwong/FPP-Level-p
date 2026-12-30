@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.StdBasis

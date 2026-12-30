@@ -37,9 +37,9 @@ algebra and are fixed by the real structure. -/
 theorem quaternionicSelectedFamily_rationalSigns
     {A₀ g₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
     [LieRing g₀] [LieAlgebra ℝ g₀]
-    {P : PairCoordinates (ℂ ⊗[ℝ] A₀) (ℂ ⊗[ℝ] g₀)}
+    {P : GKCoordinates (ℂ ⊗[ℝ] A₀) (ℂ ⊗[ℝ] g₀)} [P.Presentation]
     {K : Type} [Group K] {κ : K →* WithConv ((ℂ ⊗[ℝ] A₀) →ₐ[ℂ] ℂ)}
-    {S : ℝ → GKModule.{0} P} {δ τ : CompactType A₀}
+    {S : ℝ → Representations.{0} P} {δ τ : CompactType A₀}
     (W : SelectedCompactFamily P κ S δ τ) (conjPair : PairConjugation P)
     (hsep : SeparatingPointFamily fun k ↦ (κ k).ofConv)
     (hfixed : ∀ k, conjPair.coordinate.point (κ k) = κ k)

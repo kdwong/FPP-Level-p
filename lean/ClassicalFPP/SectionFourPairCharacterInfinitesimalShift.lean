@@ -19,7 +19,7 @@ universe a g v
 variable {A₀ B : Type a} {g₀ : Type g} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 /-- The full Cartan restriction of the actual pair-character differential. -/
 def pairCharacterCartanShift (χ : PairCharacter Q.leviPair) : Module.Dual ℂ Q.C.h :=
@@ -29,7 +29,7 @@ def pairCharacterCartanShift (χ : PairCharacter Q.leviPair) : Module.Dual ℂ Q
 its actual differential on the original full Cartan. The assertion
 retains the Harish--Chandra projection witness, including the center. -/
 theorem pairCharacterTwist_hasLeviInfinitesimalCharacter
-    (χ : PairCharacter Q.leviPair) (Z : GKModule.{v} Q.leviPair)
+    (χ : PairCharacter Q.leviPair) (Z : Representations.{v} Q.leviPair)
     (lam : Module.Dual ℂ Q.C.h) (hZ : Q.HasLeviInfinitesimalCharacter Z lam) :
     Q.HasLeviInfinitesimalCharacter (pairCharacterTwist χ Z)
       (lam + pairCharacterCartanShift Q χ) := by
@@ -51,7 +51,7 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
 
 /-- The same full Cartan shift restricts to the already constructed
 compact highest-weight shift, through the actual Cartan and tangent maps. -/

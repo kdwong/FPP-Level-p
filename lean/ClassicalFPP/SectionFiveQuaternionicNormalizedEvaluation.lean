@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.OrdinaryEvaluationMotion
 import ClassicalFPP.SectionFiveQuaternionicNormalizedMovingTrace
 import ClassicalFPP.SectionFiveQuaternionicDeformationLeviCharacter
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryCoefficientInduction
@@ -54,6 +55,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 private local instance sourceCoordinateCommRing : CommRing A := inferInstance
 private local instance sourceCoordinateAlgebra : Algebra ℂ A := inferInstance
 private local instance sourceCoordinateModule : Module ℂ A := Algebra.toModule
@@ -89,34 +92,14 @@ set_option backward.isDefEq.respectTransparency.types true in
 ambient action difference on matched original compact intertwiners.
 All parabolic, compact and differential identities are established for
 the actual quaternionic induction datum. -/
-theorem normalizedStandardEvaluation_action_sub
-    {U : Type} [AddCommGroup U] [Module ℂ U] [TauCeti.Comodule ℂ A U]
-    (v : ℝ)
-    (j₀ : letI := (S D.exponents).coaction; Hom ℂ A U (S D.exponents).V)
-    (jᵥ : letI := (S (D.exponentsAt v)).coaction; Hom ℂ A U (S (D.exponentsAt v)).V)
-    (he : ∀ u : U, (N).parameterEvaluation (P).preservesBracket (χ D.exponents) (Z lam) (j₀ u) =
-      (N).parameterEvaluation (P).preservesBracket (χ (D.exponentsAt v)) (Z lam) (jᵥ u))
-    (X : g) (u : U) :
-    (N).parameterEvaluation (P).preservesBracket (χ (D.exponentsAt v)) (Z lam)
-        ((S (D.exponentsAt v)).action X (jᵥ u)) -
-      (N).parameterEvaluation (P).preservesBracket (χ D.exponents) (Z lam)
-        ((S D.exponents).action X (j₀ u)) =
-      ((v : ℂ) * quaternionicMovingBlockTrace m D.moving X) •
-        (N).parameterEvaluation (P).preservesBracket (χ D.exponents) (Z lam) (j₀ u) := by
-  have hspan : (N).parabolicData.parabolic.toSubmodule ⊔
-      (P).pairCoordinates.inclusion.range.toSubmodule = ⊤ := by
-    exact (congrArg (fun Q : LieSubalgebra ℂ g ↦
-      (N).parabolicData.parabolic.toSubmodule ⊔ Q.toSubmodule = ⊤)
-      (P).range_eq_fixed).mpr
-        (quaternionicNormalizedParabolic_compact_sum (s := s) m)
-  exact (N).parameterEvaluation_action_sub_of_matched_compact_maps
-    (P).preservesBracket (Z lam) (χ₁ := χ D.exponents) (χ₂ := χ (D.exponentsAt v)) j₀ jᵥ he
-    ((v : ℂ) • quaternionicMovingBlockTrace m D.moving)
-    (fun Y ↦ D.normalizedStandardParametersAt_differential v Y)
-    (fun T ↦ (congrArg (fun z : ℂ ↦ (v : ℂ) * z)
-      (quaternionicMovingBlockTrace_compact_zero m D.moving T)).trans (mul_zero _))
-    hspan X u
-
+abbrev normalizedStandardEvaluation_action_sub
+    {U : Type} [AddCommGroup U] [Module ℂ U] [TauCeti.Comodule ℂ A U] (v : ℝ) :=
+  (P).ordinary_evaluation_motion (quaternionicResidualOrdinaryLeviPair s m d) (N)
+    (χ D.exponents) (χ (D.exponentsAt v)) (Z lam) (v : ℂ)
+    (quaternionicMovingBlockTrace m D.moving)
+    (D.normalizedStandardParametersAt_differential v)
+    (quaternionicMovingBlockTrace_compact_zero m D.moving)
+    (quaternionicNormalizedParabolic_compact_sum (s := s) m) (U := U)
 
 end QuaternionicDeformationParameters
 end ClassicalFPP.SectionFive

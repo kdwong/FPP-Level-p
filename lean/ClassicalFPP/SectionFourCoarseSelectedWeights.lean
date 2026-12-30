@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourCoarseContentParabolic
 import ClassicalFPP.SectionFourGradedShiftComparison
 import ClassicalFPP.SectionFourGradedDeterminantWeight
@@ -6,6 +8,7 @@ import ClassicalFPP.SectionFourParabolicCharacterHighest
 import ClassicalFPP.SectionFourContentLevelProductAxes
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct ComplexConjugate
 
@@ -169,9 +172,9 @@ theorem coarseContentTwistedWeight_complement_coordinates (ν : Fin n → ℤ)
 
 /-- The coarse twisted weight relative to the starting weight of the selected datum. -/
 theorem coarseContentTwistedWeight_shift
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    {X : HarishChandraAction (originalSymplecticCartanPair n) V} {weight lambdaA : C.Weight}
-    (Z : CorrespondingLeviDatum C X weight lambdaA)
+
+    {X : HC.{0} (splitSymplecticPresentation n).pair} {weight lambdaA : C.Weight}
+    (Z : ABPTV.CorrespondingLeviDatum C X weight lambdaA)
     (ν : Fin n → ℤ) :
     let wν : C.Weight := originalNativeCompactWeight n (fun i ↦ (ν i : ℂ))
     coarseContentTwistedWeight n μ hμ hc C ν = (Z.lowestWeight + (wν - weight)) + κ := by
@@ -182,9 +185,9 @@ theorem coarseContentTwistedWeight_shift
   abel
 
 theorem coarseContentTwistedWeight_selected
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    {X : HarishChandraAction (originalSymplecticCartanPair n) V} {lambdaA : C.Weight}
-    (Z : CorrespondingLeviDatum C X
+
+    {X : HC.{0} (splitSymplecticPresentation n).pair} {lambdaA : C.Weight}
+    (Z : ABPTV.CorrespondingLeviDatum C X
       (originalNativeCompactWeight n (fun i ↦ (μ i : ℂ))) lambdaA)
     (ν : Fin n → ℤ) :
     let wν : C.Weight := originalNativeCompactWeight n (fun i ↦ (ν i : ℂ))

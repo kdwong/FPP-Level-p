@@ -1,3 +1,7 @@
+import AlgebraicFPP.Symplectic.QuaternionicEvaluationTarget
+import AlgebraicFPP.Symplectic.PositiveLanglandsStage
+import AlgebraicFPP.Symplectic.QuaternionicCoarseData
+import AlgebraicFPP.Symplectic.OppositeIntegral
 import ClassicalFPP.SectionFiveQuaternionicRankOneRestriction
 import ClassicalFPP.AlgebraicKnappStein
 import ClassicalFPP.ProductCompactPoints
@@ -14,26 +18,17 @@ are the original symmetric quaternionic line coefficients with their
 compensating reduced-norm parameters. The forward normalization is chosen
 regular in the positive direction; regularity at zero is the unitary
 regularity in Proposition8.5(v).
-The opposite-parameter pairing is the standard compact L2 pairing for
-normalized ordinary induction, in the compact realization of Section1,
-equation(1.6), printed page15. It is a statement for arbitrary real
-parameters and finite inducing degrees, independent of a detecting type
-or a deformation. No Hermitian form on a selected quotient is admitted.
-Reference: https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf
+See https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf
 
-The finite decomposition at zero uses Knapp--Stein II, Theorem13.4.
-The positive-image assertion is the Langlands classification and retention
-of lowest compact types: Adams--van Leeuwen--Trapa--Vogan, Theorem6.1 and
-Proposition6.6(2). It is asserted on each irreducible tempered summand,
-after an evaluation-preserving identification with the actual induction
-in stages, rather than on the unselected fine induction.
-Reference: https://math.mit.edu/~dav/hermitianFormsSMFrefC.pdf
+The positive-image assertion on each irreducible direct summand uses
+the Langlands classification and retention of lowest compact types
+(Adams--van Leeuwen--Trapa--Vogan, Theorem 6.1 and Proposition 6.6(2)).
+The irreducible summand is taken in the actual zero induction before
+inducing in stages. See https://math.mit.edu/~dav/hermitianFormsSMFrefC.pdf
 
-Associated-parabolic reordering also supplies the common compact
-representation and equality of the sets of irreducible subquotients.
-These are the standard compact realization and Weyl-invariance of
-normalized induced characters; they are additional general-theory input,
-not consequences of an abstract regular cocycle alone.
+The assertion about the selected constituent in different chambers
+follows by factoring the long operator through each chamber and using
+multiplicity one for the prescribed lowest compact type.
 -/
 
 noncomputable section
@@ -44,6 +39,8 @@ open ClassicalFPP.SectionFour
 open scoped TensorProduct
 
 set_option autoImplicit false
+set_option maxHeartbeats 650000
+set_option maxRecDepth 3500
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency true
 set_option backward.isDefEq.respectTransparency.types true
@@ -51,58 +48,9 @@ set_option backward.isDefEq.respectTransparency.types true
 namespace ClassicalFPP.SectionFive
 
 attribute [local instance 100] LieRing.ofAssociativeRing
-attribute [local irreducible] quaternionicResidualOrdinaryNormalizedData
-  quaternionicResidualOrdinarySymmetricCoefficient quaternionicResidualOrdinaryStandardModule
-
-/-- Ordinary opposite-parameter duality on specified algebraic joint modules. -/
-structure OrdinaryKnappSteinOppositePairing {A g₀ K : Type}
-    [CommRing A] [HopfAlgebra ℂ A] [LieRing g₀] [LieAlgebra ℝ g₀] [Group K]
-    (P : PairCoordinates A (ℂ ⊗[ℝ] g₀))
-    (κ : K →* WithConv (A →ₐ[ℂ] ℂ)) (X Y : GKModule.{0} P) where
-  compactEquiv : Representation.Equiv
-    ((pointRepresentation X.coaction).comp κ) ((pointRepresentation Y.coaction).comp κ)
-  mixed : Y.V →ₗ⋆[ℂ] X.V →ₗ[ℂ] ℂ
-  separating : mixed.SeparatingLeft
-  compact_invariant : ∀ k v w,
-    mixed (((pointRepresentation Y.coaction).comp κ) k v)
-      (((pointRepresentation X.coaction).comp κ) k w) = mixed v w
-  real_invariant : ∀ (Z : g₀) v w,
-    mixed (Y.action ((1 : ℂ) ⊗ₜ[ℝ] Z) v) w + mixed v (X.action ((1 : ℂ) ⊗ₜ[ℝ] Z) w) = 0
-  reference : X.V →ₗ⋆[ℂ] X.V →ₗ[ℂ] ℂ
-  reference_symmetric : reference.IsSymm
-  reference_positive : ∀ v, v ≠ 0 → 0 < (reference v v).re
-  reference_invariant : ∀ k v w,
-    reference (((pointRepresentation X.coaction).comp κ) k v)
-      (((pointRepresentation X.coaction).comp κ) k w) = reference v w
-  normalization : ∀ v w, mixed (compactEquiv v) w = reference v w
-
-/-- Relative inducing data between two specified Levi subalgebras, with
-the original inclusions, projections and compact-coordinate identity. -/
-structure OrdinaryKnappSteinCoarseStage {A B C g : Type}
-    [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
-    [CommRing C] [HopfAlgebra ℂ C] [LieRing g] [LieAlgebra ℂ g]
-    (P : PairCoordinates A g) (coarse fine : LieSubalgebra ℂ g)
-    (Kc : PairCoordinates B coarse) (Kf : PairCoordinates C fine)
-    (Nc : OrdinaryInduction.NormalizedData P Kc)
-    (Nf : OrdinaryInduction.NormalizedData P Kf) where
-  inner : OrdinaryInduction.NormalizedData (A := B) (B := C)
-    (g := coarse) (l := fine) Kc Kf
-  coarse_bracket : EnvelopingCoaction.PreservesBracket Kc.adjoint
-  fineInclusion : Nf.parabolicData.parabolic →ₗ⁅ℂ⁆ Nc.parabolicData.parabolic
-  fineInclusion_val : ∀ X, (fineInclusion X).val = X.val
-  inner_parabolic : inner.parabolicData.parabolic = Nf.parabolicData.parabolic.comap coarse.incl
-  inner_projection : ∀ X : inner.parabolicData.parabolic,
-    (inner.parabolicData.projection X).val =
-      (Nf.parabolicData.projection ⟨X.val.val, by
-        change X.val ∈ Nf.parabolicData.parabolic.comap coarse.incl
-        rw [← inner_parabolic]
-        exact X.property⟩).val
-  compact_square : ∀ z : A,
-    inner.parabolicData.compact.coordinate (Nc.parabolicData.compact.coordinate z) =
-      Nf.parabolicData.compact.coordinate z
-  zeroCharacter : PairCharacter inner.parabolicData.parabolicPair
-  zeroCharacter_value : zeroCharacter.value = 1
-  zeroCharacter_differential : ∀ X, zeroCharacter.differential X = 0
+attribute [local irreducible] quaternionicResidualOrdinaryNormalizedData quaternionicLieCentralizerHopfIdeal
+  TauCeti.GeneralLinear.coordinateHopfAlgebra
+  quaternionicResidualOrdinarySymmetricCoefficient OrdinaryInduction.NormalizedData.parameterFunctor
 
 variable (s m : ℕ)
 local notation "ε" => signaturePlaneSign (Fin (s + m)) (Fin s)
@@ -125,32 +73,20 @@ local notation "N[" c "]" => quaternionicResidualOrdinaryNormalizedData s m c
 local notation "d₀" => quaternionicResidualRegularParameters s
 local notation "P" => originalQuaternionicSymplecticCartanPair (s + m) s
 
+private local instance (c : Fin s → ℝ) :
+    CommRing (quaternionicResidualOrdinaryCompactCoordinates s m c) := inferInstance
+private local instance (c : Fin s → ℝ) :
+    Algebra ℂ (quaternionicResidualOrdinaryCompactCoordinates s m c) := inferInstance
+private local instance (c : Fin s → ℝ) :
+    Module ℂ (quaternionicResidualOrdinaryCompactCoordinates s m c) := Algebra.toModule
+private local instance (c : Fin s → ℝ) :
+    HopfAlgebra ℂ (quaternionicResidualOrdinaryCompactCoordinates s m c) := inferInstance
+private local instance (c : Fin s → ℝ) : (quaternionicResidualOrdinaryLeviPair s m c).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m c
+
 /-- The chamber with all split signs reversed. -/
 def quaternionicOppositeChamber (a : QuaternionicOrdinaryChamber s) :
     QuaternionicOrdinaryChamber s := (a.1, fun i ↦ -a.2 i)
-
-set_option backward.isDefEq.respectTransparency false in
-set_option backward.isDefEq.respectTransparency.types false in
-/-- An actual relative ordinary datum inside the coarse Levi. Existence
-of this datum, the indicated inclusions and the induction-in-stages
-identification are application constructions; they are not admitted by
-the general theorem below. -/
-abbrev QuaternionicOrdinaryCoarseStage (c : Fin s → ℝ) :=
-  OrdinaryKnappSteinCoarseStage
-    (A := ℂ ⊗[ℝ] quaternionicCompactProductCoordinateAlgebra (s + m) s)
-    (B := quaternionicResidualOrdinaryCompactCoordinates s m c)
-    (C := quaternionicResidualOrdinaryCompactCoordinates s m d₀)
-    (g := ℂ ⊗[ℝ] quaternionicSymplecticRealLie ε)
-    («P» := (P).pairCoordinates) (coarse := L[c]) (fine := L[d₀])
-    (Kc := Lp[c]) (Kf := Lp[d₀]) (Nc := N[c]) (Nf := N[d₀])
-
-/-- The actual zero-parameter induction in the coarse Levi, with the
-compensated finite quaternionic coefficient. -/
-def quaternionicCoarseZeroInduction (c : Fin s → ℝ)
-    (stage : QuaternionicOrdinaryCoarseStage s m c) (lam : Fin s → ℕ) :
-    GKModule.{0} Lp[c] :=
-  (stage.inner.parameterFunctor stage.zeroCharacter stage.coarse_bracket).obj
-    (quaternionicResidualOrdinaryNormalizedCoefficient s m lam 0)
 
 /-- The standard duality of normalized induction at opposite real
 parameters. This is a pairing between the original ordinary modules,
@@ -160,10 +96,11 @@ abbrev QuaternionicOrdinaryOppositePairing (lam : Fin s → ℕ) (x : Fin s → 
     (A := ℂ ⊗[ℝ] quaternionicCompactProductCoordinateAlgebra (s + m) s)
     (g₀ := quaternionicSymplecticRealLie ε) (P).pairCoordinates κ (Std lam x) (Std lam (-x))
 
-/-- The two cited general image assertions, on the same family of
-operators. The finite decomposition occurs only in the actual coarse
-Levi at zero. The positive image assertion is conditional on a genuine
-stages isomorphism preserving the original inducing evaluation. -/
+set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency.types false in
+/-- The positive-image assertion on an irreducible direct summand of
+the actual zero-parameter induction. The isomorphism for induction in
+stages is required to preserve the inducing evaluation. -/
 def QuaternionicPositiveLanglandsInput {Λ : Type*} (lam : Fin s → ℕ)
     (x : Λ → Fin s → ℝ)
     (F : AlgebraicKnappSteinFamily (quaternionicChamberStandardFamily s m lam x)) : Prop :=
@@ -172,47 +109,24 @@ def QuaternionicPositiveLanglandsInput {Λ : Type*} (lam : Fin s → ℕ)
     let degrees := quaternionicChamberDegrees a lam
     (∀ i, 0 ≤ c i) → Monotone c →
     ∀ stage : QuaternionicOrdinaryCoarseStage s m c,
-      let Z := quaternionicResidualOrdinaryNormalizedCoefficient s m degrees 0
-      let U₀ := quaternionicCoarseZeroInduction s m c stage degrees
-      (∃ (k : ℕ) (U : Fin k → GKModule.{0} Lp[c]) (b : Bicone U),
-        Nonempty b.IsBilimit ∧ (∀ i, (U i).IsIrreducible) ∧ Nonempty (U₀ ≅ b.pt)) ∧
-      ∀ χ : PairCharacter (N[c]).parabolicData.parabolicPair,
-        χ.value = 1 →
-        (∀ X : (N[d₀]).parabolicData.parabolic,
-          χ.differential (stage.fineInclusion X) =
-            (quaternionicResidualOrdinaryStandardParameters s m (0 : Fin s → ℕ) c).differential X) →
-        let O := (N[c]).parameterFunctor χ (P).preservesBracket
-        ∀ e : quaternionicChamberStandardFamily s m lam x v a ≅ O.obj U₀,
-          (quaternionicChamberFibreCoordinates s m lam a).toLinearMap.comp
-              ((stage.inner.parameterEvaluation stage.coarse_bracket stage.zeroCharacter Z).comp
-                (((N[c]).parameterEvaluation (P).preservesBracket χ U₀).comp
-                  (GKModule.linearMap e.hom))) = quaternionicChamberEvaluation s m lam (x v) a →
-          ∀ hlong : F.regular v a (quaternionicOppositeChamber s a),
-            ∀ {k : ℕ} {U : Fin k → GKModule.{0} Lp[c]}
-              (b : Bicone U), b.IsBilimit → (∀ i, (U i).IsIrreducible) →
-              ∀ (eT : U₀ ≅ b.pt) (i : Fin k),
-                SectionThree.PositiveLanglandsImage
-                  (originalQuaternionicCompactWeightData (s + m) s)
-                  (O.map (b.ι i ≫ eT.inv) ≫ e.inv ≫
-                    F.operator v a (quaternionicOppositeChamber s a) hlong)
-
-/-- The general associated-parabolic reordering assertions. The first
-comparison is compact-equivariant and is not asserted to intertwine the
-Lie actions. The second concerns irreducible subquotients, not a quotient
-map from one entire induction to another. -/
-def QuaternionicAssociatedOrdinaryInput {Λ : Type*} (lam : Fin s → ℕ)
-    (x : Λ → Fin s → ℝ) : Prop :=
-  (∀ v a b,
-    let X := quaternionicChamberStandardFamily s m lam x v a
-    let Y := quaternionicChamberStandardFamily s m lam x v b
-    letI := X.coaction
-    letI := Y.coaction
-    ∃ j : TauCeti.Comodule.Hom ℂ
-        (ℂ ⊗[ℝ] quaternionicCompactProductCoordinateAlgebra (s + m) s) X.V Y.V,
-      Function.Bijective j) ∧
-  (∀ v a b (Y : GKModule.{0} (P).pairCoordinates), Y.IsIrreducible →
-    (GKModule.IsSubquotient Y (quaternionicChamberStandardFamily s m lam x v a) ↔
-      GKModule.IsSubquotient Y (quaternionicChamberStandardFamily s m lam x v b)))
+      OrdinaryKnappSteinCoarseStage.Positive
+        (A₀ := quaternionicCompactProductCoordinateAlgebra (s + m) s)
+        (B := quaternionicResidualOrdinaryCompactCoordinates s m c)
+        (C := quaternionicResidualOrdinaryCompactCoordinates s m d₀)
+        (g₀ := quaternionicSymplecticRealLie ε)
+        (coarse := L[c]) (fine := L[d₀])
+        (E := ⨂[ℂ] i : Fin s, Sym[ℂ]^(lam i) (ℂ × ℂ))
+        («P» := P) (Kc := Lp[c]) (Kf := Lp[d₀])
+        (Nc := N[c]) (Nf := N[d₀]) stage
+        (originalQuaternionicCompactWeightData (s + m) s)
+        (quaternionicResidualOrdinaryNormalizedCoefficient s m degrees 0)
+        (quaternionicResidualOrdinaryStandardParameters s m (0 : Fin s → ℕ) c)
+        (quaternionicNormalizedChamberFibre s m lam a)
+        (quaternionicChamberStandardFamily s m lam x v a)
+        (quaternionicChamberStandardFamily s m lam x v (quaternionicOppositeChamber s a))
+        (quaternionicFamilyEvaluation s m lam x v a)
+        (F.regular v a (quaternionicOppositeChamber s a))
+        (F.operator v a (quaternionicOppositeChamber s a))
 
 /-- Rank-one restriction in Knapp--Stein II, Proposition 7.5, expressed
 on the actual coefficient images. An adjacent normalized operator
@@ -228,22 +142,22 @@ def QuaternionicKnappSteinRankOneLocality {Λ : Type*} (lam : Fin s → ℕ)
         (exchangeAmbientLieHom s m e)).ker ≤
       ((quaternionicChamberCoefficientRestriction s m lam x v
         (quaternionicExchangeChamber s e a) (exchangeAmbientLieHom s m e)).comp
-          (GKModule.linearMap (F.operator v a (quaternionicExchangeChamber s e a) h))).ker) ∧
+          (Representations.linearMap (F.operator v a (quaternionicExchangeChamber s e a) h))).ker) ∧
   (∀ (hs : 0 < s) v a (h : F.regular v a (quaternionicFirstEndChamber s a)),
       (quaternionicChamberCoefficientRestriction s m lam x v a
         (quaternionicFirstEndInclusion s m hs)).ker ≤
       ((quaternionicChamberCoefficientRestriction s m lam x v
         (quaternionicFirstEndChamber s a) (quaternionicFirstEndInclusion s m hs)).comp
-          (GKModule.linearMap (F.operator v a (quaternionicFirstEndChamber s a) h))).ker)
+          (Representations.linearMap (F.operator v a (quaternionicFirstEndChamber s a) h))).ker)
 
 /-- The cited general normalized Knapp--Stein theorem on the actual
 ordinary modules. The regular cocycle, forward regularity, and dependence
 on crossed-root parameters are recorded separately. Rank-one transition
 constants and detecting-space injectivity are application results. -/
-axiom quaternionicOrdinary_normalized_knappStein_family
-    {Λ : Type*} (lam : Fin s → ℕ) (x : Λ → Fin s → ℝ) :
+def QuaternionicStandardIntertwinersStatement.{w} : Prop :=
+  ∀ (s m : ℕ)
+    {Λ : Type w} (lam : Fin s → ℕ) (x : Λ → Fin s → ℝ),
     ∃ F : AlgebraicKnappSteinFamily (quaternionicChamberStandardFamily s m lam x),
-      (∀ v a b c, F.regular v a b → F.regular v b c → F.regular v a c) ∧
       (∀ v a b,
         (∀ p q : Fin s ⊕ Fin s,
           OrdinaryInduction.splitDiagonalWeights (R := ℝ) (quaternionicChamberGrading a) p <
@@ -254,13 +168,11 @@ axiom quaternionicOrdinary_normalized_knappStein_family
             OrdinaryInduction.splitDiagonalWeights (R := ℝ) (x v) q) →
         F.regular v a b) ∧
       F.CompactInvariantOfCrossedParameters
+        (W := ⨂[ℂ] i : Fin s, Sym[ℂ]^(lam i) (ℂ × ℂ))
         (fun a ↦ OrdinaryInduction.splitDiagonalWeights (R := ℝ) (quaternionicChamberGrading a))
         (fun v ↦ OrdinaryInduction.splitDiagonalWeights (R := ℝ) (x v))
-        (fun v a ↦ quaternionicChamberEvaluation s m lam (x v) a) ∧
-      (∀ v a, Nonempty (QuaternionicOrdinaryOppositePairing s m
-        (quaternionicChamberDegrees a lam) (quaternionicChamberExponents a (x v)))) ∧
+        (fun v a ↦ quaternionicFamilyEvaluation s m lam x v a) ∧
       QuaternionicPositiveLanglandsInput s m lam x F ∧
-      QuaternionicAssociatedOrdinaryInput s m lam x ∧
       QuaternionicKnappSteinRankOneLocality s m lam x F
 
 end ClassicalFPP.SectionFive

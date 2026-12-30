@@ -12,23 +12,23 @@ namespace ClassicalFPP.SectionFour
 
 variable {B C g l : Type} [CommRing B] [HopfAlgebra ℂ B] [CommRing C] [HopfAlgebra ℂ C]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates B g} {Q : PairCoordinates C l}
+    {P : GKCoordinates B g} [P.Presentation] {Q : GKCoordinates C l} [Q.Presentation]
 
 /-- Compatibility of the algebraic operators with restriction to the Levi. -/
-def RestrictsToOperator (X Y : GKModule.{0} P) (U V : GKModule.{0} Q)
+def RestrictsToOperator (X Y : Representations.{0} P) (U V : Representations.{0} Q)
     (A : X ⟶ Y) (M : U ⟶ V) (R : X.V →ₗ[ℂ] U.V) (S : Y.V →ₗ[ℂ] V.V) : Prop :=
-  ∀ u, S (GKModule.linearMap A u) = GKModule.linearMap M (R u)
+  ∀ u, S (Representations.linearMap A u) = Representations.linearMap M (R u)
 
 /-- Equality of two operators after the indicated compact identifications. -/
-def IntertwinesCompactShifts (X Y X' Y' : GKModule.{0} P) (A : X ⟶ Y) (A' : X' ⟶ Y')
+def IntertwinesCompactShifts (X Y X' Y' : Representations.{0} P) (A : X ⟶ Y) (A' : X' ⟶ Y')
     (E : (pointRepresentation X.coaction).Equiv (pointRepresentation X'.coaction)) (F : (pointRepresentation Y.coaction).Equiv (pointRepresentation Y'.coaction)) : Prop :=
-  ∀ u, GKModule.linearMap A' (E u) = F (GKModule.linearMap A u)
+  ∀ u, Representations.linearMap A' (E u) = F (Representations.linearMap A u)
 
 /-- If the source restrictions commute with the compact identifications,
 the corresponding assertion for the ambient operator follows from the
 one on the Levi by separation of the target evaluation. -/
 theorem intertwinesCompactShifts_of_restriction
-    (X Y X' Y' : GKModule.{0} P) (U V U' V' : GKModule.{0} Q)
+    (X Y X' Y' : Representations.{0} P) (U V U' V' : Representations.{0} Q)
     (A : X ⟶ Y) (A' : X' ⟶ Y') (M : U ⟶ V) (M' : U' ⟶ V')
     (R : X.V →ₗ[ℂ] U.V) (S : Y.V →ₗ[ℂ] V.V)
     (R' : X'.V →ₗ[ℂ] U'.V) (S' : Y'.V →ₗ[ℂ] V'.V)
@@ -47,7 +47,7 @@ theorem intertwinesCompactShifts_of_restriction
   let L := (restrictMorphismToAllPoints A').comp E.toIntertwiningMap
   let L' := F.toIntertwiningMap.comp (restrictMorphismToAllPoints A)
   have hev (u : X.V) : ε' (L u) = ε' (L' u) := by
-    change ε' (GKModule.linearMap A' (E u)) = ε' (F (GKModule.linearMap A u))
+    change ε' (Representations.linearMap A' (E u)) = ε' (F (Representations.linearMap A u))
     rw [← hS', hA' (E u), hR, hM (R u), hH, ← hA u, hS, hF]
   have h := compactIntertwiner_eq_of_orbit_separating_evaluation
     (pointRepresentation X.coaction) (pointRepresentation Y'.coaction) ε' hsep L L' hev
@@ -55,7 +55,7 @@ theorem intertwinesCompactShifts_of_restriction
 
 /-- A compact identification at the initial parameter is the identity
 when it leaves the separating inducing evaluation unchanged. -/
-theorem compactEquiv_apply_eq_self_of_evaluation (X : GKModule.{0} P)
+theorem compactEquiv_apply_eq_self_of_evaluation (X : Representations.{0} P)
     {D : Type} [AddCommGroup D] [Module ℂ D] (ev : X.V →ₗ[ℂ] D)
     (hsep : ∀ u, (∀ k : WithConv (B →ₐ[ℂ] ℂ), ev (atPoint k.ofConv X.coaction u) = 0) → u = 0)
     (E : (pointRepresentation X.coaction).Equiv (pointRepresentation X.coaction)) (hEval : ∀ u, ev (E u) = ev u) :

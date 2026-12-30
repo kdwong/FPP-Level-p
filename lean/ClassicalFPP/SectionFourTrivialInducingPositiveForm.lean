@@ -1,9 +1,13 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourTrivialParabolicComparison
 import ClassicalFPP.SectionFourLemma47StandardModule
 import ClassicalFPP.SectionFourPlaneDiscreteSeriesHermitian
 import Mathlib.Analysis.InnerProductSpace.TensorProduct
 
 noncomputable section
+open Langlands.HarishChandra
 
 open Matrix LieAlgebra Langlands.RealCoveringGroups
 open ClassicalFPP.SectionFour.RealPlane
@@ -32,7 +36,7 @@ local notation "l" => lemma47OriginalSplitLeviLie n x
 local notation:max "Yℓ" Y:arg =>
   lemma47OriginalSplitLeviProjection n x (lemma47SplitRealParabolicTangent x Y)
 
-private def HasPositiveRealForm (Z : GKModule L) : Prop :=
+private def HasPositiveRealForm (Z : Representations L) : Prop :=
   ∃ h : Z.V →ₗ⋆[ℂ] Z.V →ₗ[ℂ] ℂ, h.IsSymm ∧
     (∀ v ≠ 0, 0 < (h v v).re) ∧
     ∀ (Y : q) v w, h (Z.action (Yℓ Y) v) w + h v (Z.action (Yℓ Y) w) = 0
@@ -59,9 +63,9 @@ private def innerCoreOfPositiveForm {V : Type} [AddCommGroup V] [Module ℂ V]
     exact (lt_irrefl 0) hpos
 
 set_option maxHeartbeats 800000 in
-private theorem hasPositiveRealForm_tensor {V W : GKModule L}
+private theorem hasPositiveRealForm_tensor {V W : Representations L}
     (hV : HasPositiveRealForm e d V) (hW : HasPositiveRealForm e d W) :
-    HasPositiveRealForm e d (GKModule.rationalTensorProduct V W) := by
+    HasPositiveRealForm e d (Representations.rationalTensorProduct V W) := by
   obtain ⟨f, hfs, hfp, hfa⟩ := hV
   obtain ⟨g, hgs, hgp, hga⟩ := hW
   let F := innerCoreOfPositiveForm f hfs hfp
@@ -80,11 +84,11 @@ private theorem hasPositiveRealForm_tensor {V W : GKModule L}
   refine ⟨h, hs, hp, ?_⟩
   intro Y u v
   let A : Module.End ℂ (V.V ⊗[ℂ] W.V) :=
-    (GKModule.rationalTensorProduct V W).action (Yℓ Y)
+    (Representations.rationalTensorProduct V W).action (Yℓ Y)
   change h (A u) v + h u (A v) = 0
   have hA (a : V.V) (b : W.V) :
       A (a ⊗ₜ[ℂ] b) = V.action (Yℓ Y) a ⊗ₜ[ℂ] b + a ⊗ₜ[ℂ] W.action (Yℓ Y) b :=
-    GKModule.rationalTensorProduct_action_tmul V W (Yℓ Y) a b
+    Representations.rationalTensorProduct_action_tmul V W (Yℓ Y) a b
   have hsimple (a c : V.V) (b d : W.V) :
       h (A (a ⊗ₜ[ℂ] b)) (c ⊗ₜ[ℂ] d) +
         h (a ⊗ₜ[ℂ] b) (A (c ⊗ₜ[ℂ] d)) = 0 := by
@@ -105,9 +109,9 @@ private theorem hasPositiveRealForm_tensor {V W : GKModule L}
     exact DFunLike.congr_fun (hrow a b) v
   exact DFunLike.congr_fun hcol u
 
-private theorem hasPositiveRealForm_fold (xs : List (GKModule L)) (Z : GKModule L)
+private theorem hasPositiveRealForm_fold (xs : List (Representations L)) (Z : Representations L)
     (hZ : HasPositiveRealForm e d Z) (hxs : ∀ X ∈ xs, HasPositiveRealForm e d X) :
-    HasPositiveRealForm e d (xs.foldr GKModule.rationalTensorProduct Z) := by
+    HasPositiveRealForm e d (xs.foldr Representations.rationalTensorProduct Z) := by
   induction xs with
   | nil => exact hZ
   | cons X xs ih =>
@@ -193,21 +197,21 @@ private theorem hasPositiveRealForm_line (A : ℕ) (i : Fin j ⊕ Fin b) :
     intro u
     let χ := lemma47SplitLineParity I e d hd he (.inr i) (Sum.elim (fun _ ↦ A) (fun _ ↦ A - 1) i)
     change (pairCharacterTwist χ
-      (GKModule.trivialCoefficients L (ModuleCat.of ℂ ℂ))).action (Yℓ Y) u = 0
+      (Representations.trivialCoefficients L (ModuleCat.of ℂ ℂ))).action (Yℓ Y) u = 0
     rw [pairCharacterTwist_action]
     let u₀ : ℂ := u
     change (0 : ℂ) + (0 : ℂ) • u₀ = 0
     simp
-  simp [haction]
+  have hz (z : ℂ) : (lemma47SplitInducingLine e d hd he A i).action (Yℓ Y) z = (0 : ℂ) :=
+    LinearMap.congr_fun haction z
+  exact (congrArg₂ (· + ·) (congrArg (fun a : ℂ ↦ h a v) (hz u))
+    (congrArg (h u) (hz v))).trans (by simp)
 
-private theorem hasPositiveRealForm_residual
-    {W : Type} [AddCommGroup W] [Module ℂ W] (H : HarishChandraAction (P m) W)
-    (hH : H.IsUnitarizable) :
-    HasPositiveRealForm e d (lemma47SplitResidualModule I e d hd he (Equiv.refl (Fin m))
-      H.toGKModule) := by
-  obtain ⟨h, hp⟩ := hH
-  refine ⟨h.toForm, h.property.1, hp, ?_⟩
-  intro Y u v
+set_option maxHeartbeats 520000 in
+private theorem residualProjection_real (Y : q) :
+    ∃ X : LieAlgebra.Symplectic.sp (Fin m) ℝ,
+      lemma47SplitResidualOriginalLieProjection I e d hd (Equiv.refl (Fin m)) (Yℓ Y) =
+        (1 : ℂ) ⊗ₜ[ℝ] X := by
   let f := lemma47ZeroSplitFibreEquiv I e d hd
   let D := (lemma47SplitLeviProjection (S := ℝ) x Y).val.val.submatrix
     (fun i ↦ (f i).val) (fun i ↦ (f i).val)
@@ -243,7 +247,22 @@ private theorem hasPositiveRealForm_residual
     apply Subtype.ext
     change (M m (g (Yℓ Y))).val = (M m ((1 : ℂ) ⊗ₜ[ℝ] X)).val
     rw [hD, symplecticComplexification_tmul, one_smul] <;> rfl
-  change h.toForm (H.lieAction (g (Yℓ Y)) u) v + h.toForm u (H.lieAction (g (Yℓ Y)) v) = 0
+  exact ⟨X,hX⟩
+
+set_option backward.isDefEq.respectTransparency.types false in
+set_option maxHeartbeats 1050000 in
+private theorem hasPositiveRealForm_residual
+    (H : HC.{0} (splitSymplecticPresentation m).pair)
+    (hH : ABPTV.IsUnitarizable (splitSymplecticPresentation m) H) :
+    HasPositiveRealForm e d (lemma47SplitResidualModule I e d hd he (Equiv.refl (Fin m))
+      (ABPTV.inCoordinates (splitSymplecticPresentation m) H)) := by
+  obtain ⟨h, hp⟩ := hH
+  refine ⟨h.toForm, h.property.1, hp, ?_⟩
+  intro Y u v
+  let g := lemma47SplitResidualOriginalLieProjection I e d hd (Equiv.refl (Fin m))
+  obtain ⟨X,hX⟩ := residualProjection_real e d hd Y
+  change g (Yℓ Y) = (1 : ℂ) ⊗ₜ[ℝ] X at hX
+  change h.toForm (H.obj.lieAction (g (Yℓ Y)) u) v + h.toForm u (H.obj.lieAction (g (Yℓ Y)) v) = 0
   rw [hX]
   exact h.property.2.2 X u v
 
@@ -253,13 +272,12 @@ set_option maxHeartbeats 950000 in
 product of the discrete-series forms and the one-dimensional forms. -/
 theorem exists_lemma47SplitInducingCoefficient_positiveRealForm
     (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    {W : Type} [AddCommGroup W] [Module ℂ W]
-    (H : HarishChandraAction (P m) W) (hH : H.IsUnitarizable) :
-    let Z := lemma47SplitInducingCoefficient e d hd he A k hk H.toGKModule
+    (H : HC.{0} (splitSymplecticPresentation m).pair) (hH : ABPTV.IsUnitarizable (splitSymplecticPresentation m) H) :
+    let Z := lemma47SplitInducingCoefficient e d hd he A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)
     ∃ h : Z.V →ₗ⋆[ℂ] Z.V →ₗ[ℂ] ℂ, h.IsSymm ∧
       (∀ v ≠ 0, 0 < (h v v).re) ∧
       ∀ (Y : q) v w, h (Z.action (Yℓ Y) v) w + h v (Z.action (Yℓ Y) w) = 0 := by
-  change HasPositiveRealForm e d (lemma47SplitInducingCoefficient e d hd he A k hk H.toGKModule)
+  change HasPositiveRealForm e d (lemma47SplitInducingCoefficient e d hd he A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H))
   unfold lemma47SplitInducingCoefficient
   apply hasPositiveRealForm_fold e d
   · apply hasPositiveRealForm_fold e d

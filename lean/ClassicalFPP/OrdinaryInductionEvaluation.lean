@@ -1,4 +1,4 @@
-import ClassicalFPP.ExternalOrdinaryInduction
+import ClassicalFPP.OrdinaryNormalizedData
 
 /-! Evaluation of normalized ordinary algebraic induction on the inducing fibre. -/
 
@@ -20,11 +20,11 @@ universe u
 
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
+    [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : NormalizedData P L)
 
 variable (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{u} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{u} L)
 
 local notation "W" => pairCharacterTwist χ (N.inflationFunctor.obj Z)
 local notation "M" => (RationalCoinduction.lieCoinductionFunctor N.parabolicData.parabolic
@@ -51,31 +51,31 @@ def parameterEvaluation : ((N.parameterFunctor χ hP).obj Z).V →ₗ[ℂ] Z.V :
 
 /-- The ordinary induction functor evaluates an induced morphism as
 the given morphism of inducing coefficients. -/
-theorem parameterEvaluation_map {Z' : GKModule.{u} L} (f : Z ⟶ Z') :
-    (N.parameterEvaluation hP χ Z').comp (GKModule.linearMap ((N.parameterFunctor χ hP).map f)) =
-      (GKModule.linearMap f).comp (N.parameterEvaluation hP χ Z) := by
+theorem parameterEvaluation_map {Z' : Representations.{u} L} (f : Z ⟶ Z') :
+    (N.parameterEvaluation hP χ Z').comp (Representations.linearMap ((N.parameterFunctor χ hP).map f)) =
+      (Representations.linearMap f).comp (N.parameterEvaluation hP χ Z) := by
   let W' := pairCharacterTwist χ (N.inflationFunctor.obj Z')
   let C := RationalCoinduction.lieCoinductionFunctor N.parabolicData.parabolic
     N.parabolicData.ambientPair N.parabolicData.parabolicPair N.parabolicData.ambient_bracket
     N.parabolicData.parabolic_adjoint N.parabolicData.parabolic_inclusion
   let a : W ⟶ W' := (characterTwistFunctor χ).map (N.inflationFunctor.map f)
   let b := C.map a
-  have hb : (N.coefficientEvaluation χ Z').comp (GKModule.linearMap b) =
-      (GKModule.linearMap f).comp (N.coefficientEvaluation χ Z) :=
+  have hb : (N.coefficientEvaluation χ Z').comp (Representations.linearMap b) =
+      (Representations.linearMap f).comp (N.coefficientEvaluation χ Z) :=
     RationalCoinduction.lieCoinduction_map_counit
       N.parabolicData.parabolic N.parabolicData.ambientPair
       N.parabolicData.parabolicPair N.parabolicData.ambient_bracket
       N.parabolicData.parabolic_adjoint N.parabolicData.parabolic_inclusion a
-  have hz := GKModule.IsZuckerman.counit_map
-    (GKModule.isZuckerman_zuckermanModule (M) hP (r))
-    (GKModule.isZuckerman_zuckermanModule (C.obj W') hP (r)) b
+  have hz := Representations.IsZuckerman.counit_map
+    (Representations.isZuckerman_zuckermanModule (M) hP (r))
+    (Representations.isZuckerman_zuckermanModule (C.obj W') hP (r)) b
   apply LinearMap.ext
   intro x
   change N.coefficientEvaluation χ Z'
-      ((C.obj W').zuckermanCounit hP (r) (GKModule.linearMap ((N.parameterFunctor χ hP).map f) x)) =
-    GKModule.linearMap f (N.coefficientEvaluation χ Z ((M).zuckermanCounit hP (r) x))
-  rw [show (C.obj W').zuckermanCounit hP (r) (GKModule.linearMap ((N.parameterFunctor χ hP).map f) x) =
-      GKModule.linearMap b ((M).zuckermanCounit hP (r) x) from LinearMap.congr_fun hz x]
+      ((C.obj W').zuckermanCounit hP (r) (Representations.linearMap ((N.parameterFunctor χ hP).map f) x)) =
+    Representations.linearMap f (N.coefficientEvaluation χ Z ((M).zuckermanCounit hP (r) x))
+  rw [show (C.obj W').zuckermanCounit hP (r) (Representations.linearMap ((N.parameterFunctor χ hP).map f) x) =
+      Representations.linearMap b ((M).zuckermanCounit hP (r) x) from LinearMap.congr_fun hz x]
   exact LinearMap.congr_fun hb ((M).zuckermanCounit hP (r) x)
 
 /-- The half-density and the continuous character contribute the two
@@ -85,7 +85,7 @@ theorem parameterFibre_action (X : N.parabolicData.parabolic) (z : Z.V) :
     (W).action X z = Z.action (N.parabolicData.projection X) z +
       (N.halfDensity.differential X + χ.differential X) • z := by
   rw [pairCharacterTwist_action]
-  let I := (GKModule.restrictLieFunctor N.parabolicData.projection
+  let I := (Representations.restrictLieFunctor N.parabolicData.projection
     N.parabolicData.projection_inclusion N.parabolicData.projection_adjoint).obj Z
   have hI : (show Z.V from (pairCharacterTwist N.halfDensity I).action X z) =
       Z.action (N.parabolicData.projection X) z + N.halfDensity.differential X • z :=
@@ -105,7 +105,7 @@ theorem parameterEvaluation_action (X : N.parabolicData.parabolic)
   let e₂ := N.coefficientEvaluation χ Z
   have h₁ : e₁ (((N.parameterFunctor χ hP).obj Z).action X.val f) =
       (M).action X.val (e₁ f) :=
-    (GKModule.isZuckerman_zuckermanModule (M) hP (r)).1.1 X.val f
+    (Representations.isZuckerman_zuckermanModule (M) hP (r)).1.1 X.val f
   have h₂ : e₂ ((M).action X.val (e₁ f)) = (W).action X (e₂ (e₁ f)) :=
     N.coefficientEvaluation_action χ Z X (e₁ f)
   change e₂ (e₁ (((N.parameterFunctor χ hP).obj Z).action X.val f)) = _
@@ -188,7 +188,7 @@ theorem parameterEvaluation_action_sub_of_matched_compact_maps
       ζ X • N.parameterEvaluation hP χ₁ Z (j₁ u) := by
   refine N.parameterEvaluation_action_sub_of_span hP Z (j₁ u) (j₂ u) (he u)
     ζ hparabolic hζ (fun D ↦ ?_) hspan X
-  have heq (Y : GKModule.{u} P)
+  have heq (Y : Representations.{u} P)
       (j : letI := Y.coaction; Hom ℂ A U Y.V) :
       Y.action (P.inclusion D) (j u) = j (coactComponent (tangentFunctional A D) u) := by
     let _ := Y.coaction

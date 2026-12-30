@@ -21,8 +21,8 @@ attribute [local irreducible] quaternionicLieCentralizerHopfIdeal
 private theorem compactRestriction_range_eq
     {C B g : Type} [CommRing C] [HopfAlgebra ℂ C] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g]
-    (P₀ : PairCoordinates C g) (K₀ : PairCoordinates B g)
-    (f : PairCoordinates.CompactRestriction P₀ K₀) (a : LieSubalgebra ℂ g)
+    (P₀ : GKCoordinates C g) (K₀ : GKCoordinates B g)
+    (f : GKCoordinates.CompactRestriction P₀ K₀) (a : LieSubalgebra ℂ g)
     (hK : ∀ D, K₀.inclusion D ∈ a)
     (hlift : ∀ D, P₀.inclusion D ∈ a → ∃ E, f.tangent E = D) :
     K₀.inclusion.range = P₀.inclusion.range ⊓ a := by

@@ -34,13 +34,13 @@ private def nativeUpperMap : B →ₗ[ℂ] g :=
 
 /-- The upper noncompact action after a compact map into a module,
 followed by a specified linear evaluation from the module. -/
-def upperTensorActionEvaluation (Y : GKModule (K).pairCoordinates)
+def upperTensorActionEvaluation (Y : Representations (K).pairCoordinates)
     {U F : Type} [AddCommGroup U] [Module ℂ U] [AddCommGroup F] [Module ℂ F]
     (j : U →ₗ[ℂ] Y.V) (ε : Y.V →ₗ[ℂ] F) : U ⊗[ℂ] B →ₗ[ℂ] F :=
   ε.comp ((TensorProduct.lift Y.action.toLinearMap).comp
     ((TensorProduct.map (nativeUpperMap (n := n)) j).comp (TensorProduct.comm ℂ U B).toLinearMap))
 
-@[simp] theorem upperTensorActionEvaluation_tmul (Y : GKModule (K).pairCoordinates)
+@[simp] theorem upperTensorActionEvaluation_tmul (Y : Representations (K).pairCoordinates)
     {U F : Type} [AddCommGroup U] [Module ℂ U] [AddCommGroup F] [Module ℂ F]
     (j : U →ₗ[ℂ] Y.V) (ε : Y.V →ₗ[ℂ] F) (u : U) (X : B) :
     upperTensorActionEvaluation (n := n) Y j ε (u ⊗ₜ[ℂ] X) =
@@ -55,7 +55,7 @@ end UpperEvaluation
 /-- A pointwise difference proportional to the moving diagonal trace gives
 the corresponding difference of linear maps on the tensor product. -/
 theorem upperTensorActionEvaluation_sub_of_tmul {r : ℕ}
-    (Y₀ Y₁ : GKModule (originalSymplecticCartanPair (r + 1)).pairCoordinates)
+    (Y₀ Y₁ : Representations (originalSymplecticCartanPair (r + 1)).pairCoordinates)
     {U F : Type} [AddCommGroup U] [Module ℂ U] [AddCommGroup F] [Module ℂ F]
     (i₀ : U →ₗ[ℂ] Y₀.V) (i₁ : U →ₗ[ℂ] Y₁.V)
     (ε₀ : Y₀.V →ₗ[ℂ] F) (ε₁ : Y₁.V →ₗ[ℂ] F)

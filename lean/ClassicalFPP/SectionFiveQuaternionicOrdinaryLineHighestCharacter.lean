@@ -9,8 +9,9 @@ set_option autoImplicit false
 set_option quotPrecheck false
 set_option Elab.async false
 set_option maxHeartbeats 700000
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option maxRecDepth 4096
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFive
 
@@ -44,43 +45,50 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
+
+private theorem triangular_symmetric_character (k : ℕ) (x : ℝ)
+    (A : Matrix (Fin 2) (Fin 2) ℂ) (htri : A 1 0 = 0) :
+    let T := (LinearEquiv.finTwoArrow ℂ ℂ).conj (Matrix.toLinAlgEquiv' A)
+    symmetricPowerDerivation T k (quaternionicLineComplexHighest k) +
+      (((x : ℂ) - (k : ℂ) / 2) * A.trace) • quaternionicLineComplexHighest k =
+      (((x : ℂ) + (k : ℂ) / 2) * A 0 0 + ((x : ℂ) - (k : ℂ) / 2) * A 1 1) •
+        quaternionicLineComplexHighest k := by
+  intro T
+  have hT : T (1, 0) = A 0 0 • (1, 0) := by
+    change (LinearEquiv.finTwoArrow ℂ ℂ) (A.mulVec
+      ((LinearEquiv.finTwoArrow ℂ ℂ).symm (1, 0))) = _
+    simp [Matrix.mulVec, Fin.sum_univ_two, T, htri]
+  rw [symmetricPowerDerivation_highest T (A 0 0) hT k, ← add_smul]
+  congr 1
+  simp only [Matrix.trace, Matrix.diag_apply, Fin.sum_univ_two]
+  ring
+
+private theorem highest_of_line_coordinates {V : Type} [AddCommGroup V] [Module ℂ V]
+    (k : ℕ) (x : ℝ) (A : Matrix (Fin 2) (Fin 2) ℂ)
+    (C : V ≃ₗ[ℂ] Sym[ℂ]^k (ℂ × ℂ)) (ρ : Module.End ℂ V)
+    (hρ : ∀ v, C (ρ v) =
+      symmetricPowerDerivation ((LinearEquiv.finTwoArrow ℂ ℂ).conj (Matrix.toLinAlgEquiv' A)) k (C v) +
+        (((x : ℂ) - (k : ℂ) / 2) * A.trace) • C v)
+    (htri : A 1 0 = 0) :
+    let v := C.symm (quaternionicLineComplexHighest k)
+    ρ v = (((x : ℂ) + (k : ℂ) / 2) * A 0 0 + ((x : ℂ) - (k : ℂ) / 2) * A 1 1) • v := by
+  intro v
+  have hv : C v = quaternionicLineComplexHighest k := C.apply_symm_apply _
+  apply C.injective
+  rw [hρ, map_smul, hv]
+  exact triangular_symmetric_character k x A htri
 
 /-- For every upper triangular positive Levi block, the original
 highest line has eigencharacter with diagonal weights
 $(x+k/2,x-k/2)$. Both the vector and the Levi homomorphism are prescribed. -/
-theorem quaternionicResidualOrdinaryNormalizedSymmetricLine_highest_character
+abbrev quaternionicResidualOrdinaryNormalizedSymmetricLine_highest_character
     (k : ℕ) (x : ℝ) (X : L)
-    (htri : quaternionicResidualOrdinaryPositiveLineMatrix s m i X 1 0 = 0) :
-    let Z := pairCharacterTwist
-      (quaternionicResidualOrdinaryLineParameter s m i (x - (k : ℝ) / 2))
-      (quaternionicResidualOrdinarySymmetricLine s m i k)
-    let C : Z.V ≃ₗ[ℂ] Sym[ℂ]^k (ℂ × ℂ) :=
-      quaternionicResidualOrdinarySymmetricLineCoordinates s m i k
-    let A := quaternionicResidualOrdinaryPositiveLineMatrix s m i X
-    let v := C.symm (quaternionicLineComplexHighest k)
-    let a := (x : ℂ) + (k : ℂ) / 2
-    let b := (x : ℂ) - (k : ℂ) / 2
-    let ρ : Module.End ℂ Z.V := Z.action X
-    ρ v =
-      (a * A 0 0 + b * A 1 1) • v := by
-  intro Z C A v a b ρ
-  let T := (LinearEquiv.finTwoArrow ℂ ℂ).conj (Matrix.toLinAlgEquiv' A)
-  have hT : T (1, 0) = A 0 0 • (1, 0) := by
-    change (LinearEquiv.finTwoArrow ℂ ℂ) (A.mulVec
-      ((LinearEquiv.finTwoArrow ℂ ℂ).symm (1, 0))) = _
-    simp [Matrix.mulVec, Fin.sum_univ_two, T, A, htri]
-  have hC : C v = quaternionicLineComplexHighest k := C.apply_symm_apply _
-  have h := quaternionicResidualOrdinaryNormalizedSymmetricLineCoordinates_action s m i k x X v
-  have hD := symmetricPowerDerivation_highest T (A 0 0) hT k
-  apply C.injective
-  rw [map_smul, hC]
-  change C ((quaternionicResidualOrdinaryNormalizedSymmetricLine s m i k x).action X v) = _
-  refine h.trans ?_
-  change symmetricPowerDerivation T k (C v) +
-    (((x : ℂ) - (k : ℂ) / 2) * A.trace) • C v = _
-  rw [hC, hD, ← add_smul]
-  congr 1
-  simp only [Matrix.trace, Matrix.diag_apply, Fin.sum_univ_two, a, b]
-  ring
+    (htri : quaternionicResidualOrdinaryPositiveLineMatrix s m i X 1 0 = 0) :=
+  highest_of_line_coordinates k x (quaternionicResidualOrdinaryPositiveLineMatrix s m i X)
+    (quaternionicResidualOrdinarySymmetricLineCoordinates s m i k)
+    ((quaternionicResidualOrdinaryNormalizedSymmetricLine s m i k x).action X)
+    (quaternionicResidualOrdinaryNormalizedSymmetricLineCoordinates_action s m i k x X) htri
 
 end ClassicalFPP.SectionFive

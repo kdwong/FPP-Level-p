@@ -69,7 +69,7 @@ variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin (r + 1))
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
     (t : Lemma47SplitBlock R j b → ℂ) (ht : ∀ i, conj (t i) = t i)
 
 local notation "x" => (orig e d)
@@ -132,12 +132,12 @@ individually normalized wall operators has the prescribed
 Langlands quotient as its image. -/
 theorem prescribed_factors_from_selected_projection
     (k : Fin R → ℕ) (δ : CompactType (compactSymplecticCoordinateAlgebra (r + 1)))
-    (Q : Ray → GKModule.{0} P)
+    (Q : Ray → Representations.{0} P)
     (hQ : ∀ v, (Q v).IsIrreducible) (hδ : ∀ v, δ.Occurs (Q v).coaction)
-    (q : ∀ v, Y₀ v ⟶ Q v) (hq : ∀ v, Function.Surjective (GKModule.linearMap (q v)))
+    (q : ∀ v, Y₀ v ⟶ Q v) (hq : ∀ v, Function.Surjective (Representations.linearMap (q v)))
     (p : U.inner.standard ⟶ U.inner.standard)
     (hp : ∀ v, r₀ p v ≫ q v = q v ∧ r₀ p v ≫ long₀ v ≠ 0 ∧
-      (GKModule.linearMap (r₀ p v ≫ long₀ v)).ker = (GKModule.linearMap (q v)).ker)
+      (Representations.linearMap (r₀ p v ≫ long₀ v)).ker = (Representations.linearMap (q v)).ker)
     (hn : ∀ v i (T : V₁ i false v ⟶ V₁ i true v), T ≠ 0 →
       ∃ z : ℂ, z ≠ 0 ∧ PrescribedAdjacentLowestNormalization e d hd he S s href Z i t
         (v.val : ℂ) k (z • T)) :
@@ -167,21 +167,23 @@ include ord in
 /-- The quotient and the multiplicity-one occurrence select the
 summand. No long-image assumption is needed. -/
 theorem prescribed_family_from_relative_normalizations
+    (hIntegrals : SplitFlagSeries.NormalizedStandardIntegralsStatement)
+    (hSplitImage : PositiveSplitIntertwinerStatement)
     (hZ : DiscreteSplitFibre x (L x) (res x) LieHom.id Z)
     (k : Fin R → ℕ) (δ : CompactType (compactSymplecticCoordinateAlgebra (r + 1)))
-    (Q : Ray → GKModule.{0} P)
+    (Q : Ray → Representations.{0} P)
     (hQ : ∀ v, (Q v).IsIrreducible) (hδ : ∀ v, δ.Occurs (Q v).coaction)
     (hm : ∀ v, letI := δ.action; letI := (Y₀ v).coaction
       Module.finrank ℂ (TauCeti.Comodule.Hom ℂ A₀ (Fin δ.dim → ℂ) (Y₀ v).V) = 1)
-    (q : ∀ v, Y₀ v ⟶ Q v) (hq : ∀ v, Function.Surjective (GKModule.linearMap (q v)))
+    (q : ∀ v, Y₀ v ⟶ Q v) (hq : ∀ v, Function.Surjective (Representations.linearMap (q v)))
     (hn : ∀ v i (T : V₁ i false v ⟶ V₁ i true v), T ≠ 0 →
       ∃ z : ℂ, z ≠ 0 ∧ PrescribedAdjacentLowestNormalization e d hd he S s href Z i t
         (v.val : ℂ) k (z • T)) :
     Nonempty (PrescribedTrivialLineKnappSteinData e d hd he S k t s href Z δ Q) := by
-  let K' := Classical.choice (prescribed_normalized_values e d hd he S s href Z t ht hZ)
+  let K' := Classical.choice (prescribed_normalized_values (hIntegrals := hIntegrals) e d hd he S s href Z t ht hZ)
   let U' := Classical.choice (PrescribedRayOrder.zero_stage (hd := hd) (he := he)
     (s := s) (href := href) (Z := Z) (ht := ht) ord)
-  have hp := prescribed_long_selected_projection ord K' U' hZ δ hQ hδ hm q hq
+  have hp := prescribed_long_selected_projection (hSplitImage := hSplitImage) ord K' U' hZ δ hQ hδ hm q hq
   exact prescribed_factors_from_selected_projection ord K' U' k δ Q hQ hδ q hq
     hp.choose hp.choose_spec.2 hn
 

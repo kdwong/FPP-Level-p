@@ -69,7 +69,7 @@ theorem centralOrdinaryDiscretePlane_degree_two_eigenvector
     (q : Fin (n - s)) (hq : q.val < s) (X : centralOrdinaryFiberLieAlgebras s hs)
     (hX : centralOrdinaryDerivedPlaneProjection s hs q hq X = planeH)
     {d : ℤ} (hd : |d| ≤ 2) {v : planeDiscreteCarrier} (hne : v ≠ 0)
-    (hv : (centralOrdinaryDiscretePlaneModule s hs hpos μ hμ hlen hform q hq 2 (by decide)).action
+    (hv : (centralOrdinaryDiscretePlaneModule s hs hpos μ hμ hlen hform q hq 2 (by decide)).lieAction
       X v = (d : ℂ) • v) :
     (d = 2 ∧ v = v (true, 0) • planeDiscreteBasis true 0) ∨
       (d = -2 ∧ v = v (false, 0) • planeDiscreteBasis false 0) := by

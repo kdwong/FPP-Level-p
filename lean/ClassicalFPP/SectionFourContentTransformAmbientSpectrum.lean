@@ -1,9 +1,12 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourContentSegmentCoordinates
 import ClassicalFPP.SectionFourOriginalAmbientParameterSpectrum
 
 /-! The original ambient spectral gap for every actual transformed selected datum. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct Classical
 
@@ -23,10 +26,9 @@ private local instance (n : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symple
 variable (n : ℕ) (μ : Fin n → ℤ) (hμ : Antitone μ) (F : ℝ → ℝ)
   (hmono : Monotone F) (hodd : ∀ x, F (-x) = -F x)
   (hs : F ∘ signedContent μ ≠ 0)
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
-  (I : BottomLayerInput (contentTransformBottomLayerCartan n μ hμ F hmono hodd hs) X)
-  (h23 : Theorem23Statement (originalSymplecticCartanPair n))
+  (X : HC.{0} (splitSymplecticPresentation n).pair)
+  (I : ABPTV.BottomLayerInput (contentTransformBottomLayerCartan n μ hμ F hmono hodd hs) X)
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair n))
 local notation "Q" => contentTransformParabolic n μ hμ F hmono hodd hs
 local notation "Z" => I.selectedLevi h23
 local notation "Ψ" => (Z).parameter + (Q).rhoU
@@ -35,13 +37,13 @@ local notation "e" => originalNativeFullWeightBasis n
 /-- The actual parameter selected by 2.3 is real and has exactly the
 absolute native spectrum of the given ambient infinitesimal character. -/
 theorem contentTransform_selected_real_absoluteSpectrum
-    (hX : X.IsIrreducible) (Λ : Module.Dual ℂ (originalNativeFullCartan n))
-    (hχ : X.HasInfinitesimalCharacter ((Q).C.centralCharacter Λ))
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible) (Λ : Module.Dual ℂ (originalNativeFullCartan n))
+    (hχ : HasInfinitesimalCharacter X.obj.lieAction ((Q).C.centralCharacter Λ))
     (hΛ : ∀ i, ((e).repr Λ i).im = 0) :
     (∀ i, ((e).repr (Ψ) i).im = 0) ∧
       coordinateAbsoluteRealSpectrum (e) (Ψ) = coordinateAbsoluteRealSpectrum (e) Λ := by
-  letI : Nontrivial V := hX.1
-  obtain ⟨v, hv⟩ := exists_ne (0 : V)
+  letI : Nontrivial X.obj.V := hX.1
+  obtain ⟨v, hv⟩ := exists_ne (0 : X.obj.V)
   have hchar : (Q).C.centralCharacter (Ψ) = (Q).C.centralCharacter Λ := by
     ext z
     exact smul_left_injective ℂ hv (((Z).character_shift z v).symm.trans (hχ z v))
@@ -50,8 +52,8 @@ theorem contentTransform_selected_real_absoluteSpectrum
 /-- Every coordinate in the constructed signed root frame satisfies the
 original ambient gap alternative. No local spectral matching is assumed. -/
 theorem contentTransform_selected_gap
-    (hX : X.IsIrreducible) (Λ : Module.Dual ℂ (originalNativeFullCartan n))
-    (hχ : X.HasInfinitesimalCharacter ((Q).C.centralCharacter Λ))
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible) (Λ : Module.Dual ℂ (originalNativeFullCartan n))
+    (hχ : HasInfinitesimalCharacter X.obj.lieAction ((Q).C.centralCharacter Λ))
     (hΛ : ∀ i, ((e).repr Λ i).im = 0)
     (hvalues : ∀ i, (F ∘ signedContent μ) i = -1 ∨
       (F ∘ signedContent μ) i = 0 ∨ (F ∘ signedContent μ) i = 1)

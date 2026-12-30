@@ -25,6 +25,7 @@ private local instance (r t : ℕ) : IsKilling ℂ
 /-- The normalized residual family for an antitone row with its original
 lowest type. Proposition 5.2 supplies the two hypotheses on this type. -/
 theorem quaternionicResidualSelectedFamily
+    (hQuaternionicKS : QuaternionicStandardIntertwinersStatement.{0})
     (s m : ℕ) (lam : Weight s) (hlam : Antitone lam)
     (F : QuaternionicDeformationParameters s m lam) (hs : 0 < s)
     (δ : CompactType (quaternionicCompactProductCoordinateAlgebra (s + m) s))
@@ -49,7 +50,7 @@ theorem quaternionicResidualSelectedFamily
       (originalQuaternionicCompactWeightData (s + m) s).IsNeighbor δ τ ∧
       Nonempty (QuaternionicSelectedDeformation s m lam F δ τ) := by
   with_reducible_and_instances
-    exact quaternionicResidualSelectedFamily_of_chamberInjectivity
+    exact quaternionicResidualSelectedFamily_of_chamberInjectivity (hQuaternionicKS := hQuaternionicKS)
       quaternionicChamber_detecting_injective s m lam hlam F hs δ hδ hlowest
 
 end ClassicalFPP.SectionFive

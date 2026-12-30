@@ -1,3 +1,4 @@
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionSixOriginalCoefficientCharacters
 import ClassicalFPP.SectionSixCanonicalInducingCoefficient
 import ClassicalFPP.SectionSixUnitaryDefiningPair
@@ -7,6 +8,7 @@ coefficient comparison. The angular exponents include both paired and
 unmatched coordinates, and the original assigned split parameters are retained. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open CategoryTheory Matrix Module LieAlgebra ClassicalFPP.SectionFour ClassicalFPP.RationalComodule
 open scoped Classical TensorProduct
 set_option quotPrecheck false
@@ -33,18 +35,18 @@ variable (E I F K : Type u) [Fintype E] [DecidableEq E] [Fintype I] [DecidableEq
   [FiniteDimensional ℝ (SignatureRealLieAlgebra E I F K)]
   [IsSemisimple ℝ (SignatureRealLieAlgebra E I F K)]
   [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra E I F K)]
-  (P₀ : CartanPair A₀ (SignatureRealLieAlgebra E I F K))
+  (P₀ : CartanPair A₀ (SignatureRealLieAlgebra E I F K)) [ρP₀ : P₀.pairCoordinates.Presentation]
   (hθ : P₀.theta = signatureRealCartan E I F K) (D₀ : CompactWeightData P₀)
   (hD₀ : D₀.h = signatureStandardCompactCartan E I F K P₀)
-  (Q₀ : ProperThetaStableParabolic P₀ B₀) (C₀ : BottomLayerCartan D₀ Q₀)
-  {V₀ : Type u} [AddCommGroup V₀] [Module ℂ V₀] {X₀ : HarishChandraAction P₀ V₀} {μ lambdaA : C₀.Weight}
-  (Z₀ : CorrespondingLeviDatum C₀ X₀ μ lambdaA)
+  (Q₀ : ProperThetaStableParabolic P₀ B₀) [Q₀.ambientPair.Presentation] (C₀ : BottomLayerCartan D₀ Q₀)
+  {X₀ : HC.{u} ρP₀.pair} {μ lambdaA : C₀.Weight}
+  (Z₀ : ABPTV.CorrespondingLeviDatum C₀ X₀ μ lambdaA)
   (a : I → ℝ) (b : K → ℝ) (ha : ∀ i, 0 ≤ a i) (hb : ∀ k, 0 ≤ b k)
   (hgrading : (Q₀.grading : ℂ ⊗[ℝ] SignatureRealLieAlgebra E I F K) =
     Complex.I ⊗ₜ[ℝ] signatureRotation E I F K a b)
   (v : RotationPositiveLevel (Sum.elim a b))
   {A g : Type u} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℂ g]
-  {p q : ℕ} {P : PairCoordinates (ℂ ⊗[ℝ] A) g} {U : UnitarySignatureContext P p q}
+  {p q : ℕ} {P : GKCoordinates (ℂ ⊗[ℝ] A) g} [P.Presentation] {U : UnitarySignatureContext P p q}
   {C : UnitaryMatrixCoordinates U} {d : UnitaryBlockDatum p q}
   {B D : Type u} [CommRing B] [HopfAlgebra ℂ B] [CommRing D] [HopfAlgebra ℂ D]
   (Q : C.BlockInductionCoordinates d B D)
@@ -64,14 +66,14 @@ module through both inductions for this original translation. -/
 theorem signaturePositiveLevel_full_coefficient_comparison
     (hD : AlgebraicPointsSeparate D) (hd : d.IsValid)
     (hlowest : ∀ i, (unitaryBlockLowestCoordinate d i : ℂ) = Z₀.lowestWeight (plane (e i).val)) :
-    ∃ W What : GKModule.{u} Q.borelPair,
+    ∃ W What : Representations.{u} Q.borelPair,
       Q.HasInducingCharacter W ∧
       (translateUnitaryInductionCoordinates Q (N : ℤ)).HasInducingCharacter What ∧
       (∀ i, (unitaryBlockLowestCoordinate (translateUnitaryDatum d (N : ℤ)) i : ℂ) = α i) ∧
       Nonempty (What ≅ pairCharacterTwist
         (unitaryInductionCharactersOfTrace Q (unitaryCoordinateDeterminantCharacter C N) N
           (unitaryCoordinateDeterminantCharacter_differential C N)).borel W) ∧
-      ∀ X : GKModule.{u} P, Q.Selects X →
+      ∀ X : Representations.{u} P, Q.Selects X →
         (translateUnitaryInductionCoordinates Q (N : ℤ)).Selects
           (pairCharacterTwist (unitaryCoordinateDeterminantCharacter C N) X) := by
   obtain ⟨W, hW⟩ := exists_unitary_full_inducing_coefficient Q hD hd

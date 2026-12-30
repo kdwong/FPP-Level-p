@@ -19,7 +19,7 @@ universe u
 variable {A₁ A₂ g h : Type u}
   [CommRing A₁] [HopfAlgebra ℝ A₁] [CommRing A₂] [HopfAlgebra ℝ A₂]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {Q₁ : PairCoordinates (ℂ ⊗[ℝ] A₁) g} {Q₂ : PairCoordinates (ℂ ⊗[ℝ] A₂) h}
+  {Q₁ : GKCoordinates (ℂ ⊗[ℝ] A₁) g} [Q₁.Presentation] {Q₂ : GKCoordinates (ℂ ⊗[ℝ] A₂) h} [Q₂.Presentation]
 
 /-- The product real conjugation is componentwise on both the algebraic
 point group and the complex Lie algebra. -/
@@ -62,9 +62,9 @@ theorem reductiveProduct_hermitian_forms_of_equiv_of_scalar
     (γ : PairConjugation (B := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
       (g := g × h) (productPairCoordinates Q₁ Q₂))
     (hγ : ProductConjugationCompatibility γ₁ γ₂ γ)
-    (X : GKModule.{u} (productPairCoordinates Q₁ Q₂))
+    (X : Representations.{u} (productPairCoordinates Q₁ Q₂))
     (HX : X.InvariantHermitianForm γ) (hHX : HX.toForm ≠ 0)
-    (Y₁ : GKModule.{u} Q₁) (Y₂ : GKModule.{u} Q₂)
+    (Y₁ : Representations.{u} Q₁) (Y₂ : Representations.{u} Q₂)
     (hscalar : ∀ H G : Y₁.InvariantHermitianForm γ₁,
       H.toForm ≠ 0 → G.toForm ≠ 0 → ∃ r : ℝ, r ≠ 0 ∧ G.toForm = (r : ℂ) • H.toForm)
     (F : letI := productRationalTensor Y₁.coaction Y₂.coaction; letI := X.coaction
@@ -114,7 +114,7 @@ theorem reductiveProduct_hermitian_forms_of_equiv_of_scalar
       F (v ⊗ₜ[ℂ] Y₂.action t w) = X.action (0, t) (F (v ⊗ₜ[ℂ] w)) := by
     simpa only [map_zero, LinearMap.zero_apply, TensorProduct.zero_tmul, zero_add] using hL 0 t v w
   obtain ⟨H₁, H₂, hH₁, hH₂, hform⟩ :=
-    GKModule.pair_factor_invariantHermitianForm_of_scalar Y₁ Y₂ γ₁ γ₂ hscalar B hsym hne
+    Representations.pair_factor_invariantHermitianForm_of_scalar Y₁ Y₂ γ₁ γ₂ hscalar B hsym hne
       (by
         intro p v v' w w'
         simpa only [CoordinateConjugation.point_one, point_one] using hKB p 1 v v' w w')
@@ -146,13 +146,13 @@ theorem reductiveProduct_hermitian_forms_of_equiv
     (γ : PairConjugation (B := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
       (g := g × h) (productPairCoordinates Q₁ Q₂))
     (hγ : ProductConjugationCompatibility γ₁ γ₂ γ)
-    (X : GKModule.{u} (productPairCoordinates Q₁ Q₂))
+    (X : Representations.{u} (productPairCoordinates Q₁ Q₂))
     (HX : X.InvariantHermitianForm γ) (hHX : HX.toForm ≠ 0)
     (ε₁ : G →* WithConv ((ℂ ⊗[ℝ] A₁) →ₐ[ℂ] ℂ))
     (hε₁ : SeparatingPointFamily fun k ↦ (ε₁ k).ofConv)
     (hc₁ : ∀ a, Continuous fun k ↦ (ε₁ k).ofConv a)
     (hreal : ∀ k, γ₁.coordinate.point (ε₁ k) = ε₁ k)
-    (Y₁ : GKModule.{u} Q₁) (Y₂ : GKModule.{u} Q₂)
+    (Y₁ : Representations.{u} Q₁) (Y₂ : Representations.{u} Q₂)
     (hI₁ : Y₁.IsIrreducible) (hadm₁ : HasFiniteMultiplicities Y₁.coaction)
     (F : letI := productRationalTensor Y₁.coaction Y₂.coaction; letI := X.coaction
       Hom ℂ (ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂)) (Y₁.V ⊗[ℂ] Y₂.V) X.V)
@@ -164,7 +164,7 @@ theorem reductiveProduct_hermitian_forms_of_equiv
       ∀ v v' w w', HX.toForm (F (v ⊗ₜ[ℂ] w)) (F (v' ⊗ₜ[ℂ] w')) =
         H₁.toForm v v' * H₂.toForm w w' :=
   reductiveProduct_hermitian_forms_of_equiv_of_scalar γ₁ γ₂ γ hγ X HX hHX Y₁ Y₂
-    (fun H G hH hG ↦ GKModule.InvariantHermitianForm.pair_exists_nonzero_real_scalar
+    (fun H G hH hG ↦ Representations.InvariantHermitianForm.pair_exists_nonzero_real_scalar
       ε₁ hε₁ hreal H G hc₁ hI₁ hadm₁ hH hG) F hF hL
 
 /-- One actual rational tensor isomorphism realizes the irreducible
@@ -175,7 +175,7 @@ theorem reductiveProduct_hermitian_tensor_decomposition
     (γ : PairConjugation (B := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
       (g := g × h) (productPairCoordinates Q₁ Q₂))
     (hγ : ProductConjugationCompatibility γ₁ γ₂ γ)
-    (X : GKModule.{u} (productPairCoordinates Q₁ Q₂))
+    (X : Representations.{u} (productPairCoordinates Q₁ Q₂))
     (hX : X.IsIrreducible) (hadm : HasFiniteMultiplicities X.coaction)
     (HX : X.InvariantHermitianForm γ) (hHX : HX.toForm ≠ 0)
     (ε₁ : G →* WithConv ((ℂ ⊗[ℝ] A₁) →ₐ[ℂ] ℂ))
@@ -185,7 +185,7 @@ theorem reductiveProduct_hermitian_tensor_decomposition
     (hc₁ : ∀ a, Continuous fun k ↦ (ε₁ k).ofConv a)
     (hc₂ : ∀ a, Continuous fun l ↦ (ε₂ l).ofConv a)
     (hreal : ∀ k, γ₁.coordinate.point (ε₁ k) = ε₁ k) :
-    ∃ (Y₁ : GKModule.{u} Q₁) (Y₂ : GKModule.{u} Q₂),
+    ∃ (Y₁ : Representations.{u} Q₁) (Y₂ : Representations.{u} Q₂),
       Y₁.IsHarishChandra ∧ Y₁.IsIrreducible ∧ Y₂.IsHarishChandra ∧ Y₂.IsIrreducible ∧
       ∃ (H₁ : Y₁.InvariantHermitianForm γ₁) (H₂ : Y₂.InvariantHermitianForm γ₂),
         H₁.toForm ≠ 0 ∧ H₂.toForm ≠ 0 ∧

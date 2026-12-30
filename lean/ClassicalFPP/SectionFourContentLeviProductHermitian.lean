@@ -96,7 +96,7 @@ set_option maxHeartbeats 800000 in
 /-- The actual product identification retains every value of the
 original invariant Hermitian form. -/
 theorem exists_originalGradedLeviProductForm
-    (X : GKModule.{0} (P)) (H : X.InvariantHermitianForm (Γ)) :
+    (X : Representations.{0} (P)) (H : X.InvariantHermitianForm (Γ)) :
     ∃ K : (originalGradedLeviProductModule c e hsep X).InvariantHermitianForm
         (originalGradedLeviProductConjugation c e hsep habs), K.toForm = H.toForm := by
   simpa only [originalGradedLeviProductModule, originalGradedLeviProductConjugation] using

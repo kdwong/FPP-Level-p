@@ -1,3 +1,7 @@
+import AlgebraicFPP.HCBottomLayerApplications
+import AlgebraicFPP.Symplectic.QuaternionicLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFiveQuaternionicContentParabolicStructure
 import ClassicalFPP.SectionFiveQuaternionicSignedHighestNeighbor
 import ClassicalFPP.BottomLayerApplications
@@ -8,6 +12,7 @@ import ClassicalFPP.SectionFourShiftedLowestTransfer
 /-! First-level signature transfer for an admissible signed quaternionic compact neighbour. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 set_option quotPrecheck false
 set_option maxHeartbeats 4000000
@@ -67,8 +72,8 @@ the first noncompact level whenever its shifted compact weight comes from
 an admissible signed change in the two quaternionic rows. -/
 theorem originalQuaternionic_signed_first_level_indefinite
     (C : BottomLayerCartan D Q)
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction P V}
-    (I : BottomLayerInput C X) (h23 : Theorem23Statement P)
+    {X : HC.{0} (quaternionicSymplecticPresentation (p + 1) (q + 1)).pair}
+    (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement P)
     (τ : CompactType (quaternionicCompactCoordinateAlgebra (p + 1)))
     (η : CompactType (quaternionicCompactCoordinateAlgebra (q + 1)))
     (hprod : SectionFour.IsRationalProductCompactType τ η I.lowestType)
@@ -83,7 +88,7 @@ theorem originalQuaternionic_signed_first_level_indefinite
       ∀ k, 0 ≤ minusculeShift α s k)
     (ht : Antitone (minusculeShift β t) ∧
       ∀ k, 0 ≤ minusculeShift β t k)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm (quaternionicSymplecticPresentation (p + 1) (q + 1)) X) (hH : H.Nondegenerate)
     (b : (I.selectedLevi h23).LeviForm) (hb : b.toForm.Nondegenerate)
     (σ : LeviCompactType B)
     (hσ : σ.Occurs (I.selectedLevi h23).inducing.coaction)
@@ -97,7 +102,7 @@ theorem originalQuaternionic_signed_first_level_indefinite
       (I.selectedLevi h23).inducing.coaction)
     (v : σ.isotypic (I.selectedLevi h23).inducing.coaction)
     (hopposite : (b.toForm u u).re * (b.toForm v v).re < 0) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel (quaternionicSymplecticPresentation (p + 1) (q + 1)) D X) := by
   obtain ⟨θ, hθ, hn⟩ := originalQuaternionic_signed_highest_neighbor_of_base
     p q τ η I.lowestType hprod α β hα hβ hτ hη s t hs ht
   have hw : I.weight + (show C.Weight from originalQuaternionicSignedShift
@@ -125,12 +130,12 @@ include hα hβ in
 Levi module; a rational product factorization is constructed internally. -/
 theorem originalQuaternionic_signed_shifted_first_level_indefinite
     (C : BottomLayerCartan D Q)
-    {V : Type} [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction P V}
-    (I : BottomLayerInput C X) (h23 : Theorem23Statement P)
+    {X : HC.{0} (quaternionicSymplecticPresentation (p + 1) (q + 1)).pair}
+    (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement P)
     (s : Fin (p + 1) ⊕ Fin (p + 1)) (t : Fin (q + 1) ⊕ Fin (q + 1))
     (hs : Antitone (minusculeShift α s) ∧ ∀ k, 0 ≤ minusculeShift α s k)
     (ht : Antitone (minusculeShift β t) ∧ ∀ k, 0 ≤ minusculeShift β t k)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm (quaternionicSymplecticPresentation (p + 1) (q + 1)) X) (hH : H.Nondegenerate)
     (b : (I.selectedLevi h23).LeviForm) (hb : b.toForm.Nondegenerate)
     (σ₀ σ₁ : LeviCompactType B)
     (h₀ : C.IsLeviLowest (I.selectedLevi h23).inducing σ₀
@@ -148,7 +153,7 @@ theorem originalQuaternionic_signed_shifted_first_level_indefinite
     (u : σ₀.isotypic (I.selectedLevi h23).inducing.coaction)
     (v : σ₁.isotypic (I.selectedLevi h23).inducing.coaction)
     (hopposite : (b.toForm u u).re * (b.toForm v v).re < 0) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel (quaternionicSymplecticPresentation (p + 1) (q + 1)) D X) := by
   let η₀ : C.Weight := originalQuaternionicRowWeight (p + 1) (q + 1) α β
   let Δ : C.Weight := originalQuaternionicSignedShift (p + 1) (q + 1) s t
   have hw : η₀ + Δ = originalQuaternionicCompactWeightEquiv (p + 1) (q + 1)

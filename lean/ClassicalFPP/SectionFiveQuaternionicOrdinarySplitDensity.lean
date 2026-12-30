@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.OrdinaryFibreEigenvalue
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryFullSplitAction
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryDensityCoordinates
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryLeviCartan
@@ -50,6 +51,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- The existing full-Cartan parameter is the original real split
 direction in the same ambient algebra. -/
@@ -151,21 +154,15 @@ theorem quaternionicResidualOrdinarySplitFibre_action
 
 /-- Evaluation of the actual normalized induced action has the computed
 split scalar, by the established ordinary-induction evaluation theorem. -/
-theorem quaternionicResidualOrdinaryStandardEvaluation_split
-    (lam : Weight s) (x t : Fin s → ℝ)
-    (w : (((N).parameterFunctor (χ lam x) (P).preservesBracket).obj (Z lam)).V) :
-    (N).parameterEvaluation (P).preservesBracket (χ lam x) (Z lam)
-        (((((N).parameterFunctor (χ lam x) (P).preservesBracket).obj (Z lam)).action)
-          ((1 : ℂ) ⊗ₜ[ℝ] quaternionicResidualSplitElement s m t) w) =
-      (∑ i : Fin s, (2 * (x i : ℂ) + 4 * (i.val : ℂ) + 2 * (m : ℂ) + 3) * (t i : ℂ)) •
-        (N).parameterEvaluation (P).preservesBracket (χ lam x) (Z lam) w := by
-  have he := (N).parameterEvaluation_action (P).preservesBracket (χ lam x) (Z lam)
-    (quaternionicResidualOrdinarySplitParabolicElement s m t) w
-  let S := ((N).parameterFunctor (χ lam x) (P).preservesBracket).obj (Z lam)
-  have hv := congrArg (fun Y : g ↦
-    (N).parameterEvaluation (P).preservesBracket (χ lam x) (Z lam) (S.action Y w))
-      (quaternionicResidualOrdinarySplitParabolicElement_val s m t)
-  exact hv.symm.trans (he.trans (quaternionicResidualOrdinarySplitFibre_action s m lam x t _))
+abbrev quaternionicResidualOrdinaryStandardEvaluation_split
+    (lam : Weight s) (x t : Fin s → ℝ) :=
+  (P).ordinary_evaluation_of_scalar (quaternionicResidualOrdinaryLeviPair s m d)
+    (N) (χ lam x) (Z lam)
+    (quaternionicResidualOrdinarySplitParabolicElement s m t)
+    ((1 : ℂ) ⊗ₜ[ℝ] quaternionicResidualSplitElement s m t)
+    (quaternionicResidualOrdinarySplitParabolicElement_val s m t)
+    (∑ i : Fin s, (2 * (x i : ℂ) + 4 * (i.val : ℂ) + 2 * (m : ℂ) + 3) * (t i : ℂ))
+    (quaternionicResidualOrdinarySplitFibre_action s m lam x t)
 
 /-- The half-density contribution in the reversed two-line exchange
 is four, independently of the residual quaternionic rank. -/

@@ -25,8 +25,8 @@ set_option quotPrecheck false
 variable {A B g₀ l K : Type} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [LieRing l] [LieAlgebra ℂ l] [Group K]
-  {P : CartanPair A g₀} {M : PairCoordinates B l}
-  (N : NormalizedData P.pairCoordinates M) (Z : GKModule.{0} M)
+  {P : CartanPair A g₀} [P.pairCoordinates.Presentation] {M : GKCoordinates B l} [M.Presentation]
+  (N : NormalizedData P.pairCoordinates M) (Z : Representations.{0} M)
   (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
 
 
@@ -40,7 +40,7 @@ local notation "pts" => WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ)
 
 /-- The compact actions of the inducing subgroup in the defining
 representation. There is no choice of harmonic inclusion or Hodge sign. -/
-structure InducingAxes (N : NormalizedData P.pairCoordinates M) (Z : GKModule.{0} M)
+structure InducingAxes (N : NormalizedData P.pairCoordinates M) (Z : Representations.{0} M)
     (ρ : Representation ℂ (pts) R.SmallSpace) (hP : P.AdjointDefinedOverReal) where
   fibre : R.OrientedFibre (pointRepresentation (B := B) (V := Z.V) Z.coaction)
   planes : ∀ i a, ρ (inducingPoints N (fibre.torus i)) (Pi.basisFun ℂ _ a) =

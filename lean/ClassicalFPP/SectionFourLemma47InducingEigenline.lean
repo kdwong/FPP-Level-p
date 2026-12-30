@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourLemma47InducingTensorLines
 import ClassicalFPP.SectionFourLemma47Multiplicity
 import ClassicalFPP.PointRepresentation
@@ -5,6 +7,7 @@ import ClassicalFPP.PointRepresentation
 /-! The distinguished eigenspace of the actual inducing coefficient. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 open Matrix LieAlgebra WithConv Langlands.RealCoveringGroups ClassicalFPP.RationalComodule
 open scoped TensorProduct
@@ -46,8 +49,8 @@ local notation "indcoef" => (lemma47SplitInducingCoefficient (n := n) (m := m)
   (R := R) (j := j) (b := b) e d hd he)
 local notation "res" => (lemma47SplitResidualModule (n := n) (m := m) (Z := Fin m) (J := J₀)
   I₀ e d hd he (Equiv.refl (Fin m)))
-local notation "lines" => (fun {a : ℕ} (A : ℕ) (f : Fin a → Fin j ⊕ Fin b) (T : GKModule Levi) ↦
-  (List.ofFn (fun i ↦ line A (f i))).foldr GKModule.rationalTensorProduct T)
+local notation "lines" => (fun {a : ℕ} (A : ℕ) (f : Fin a → Fin j ⊕ Fin b) (T : Representations Levi) ↦
+  (List.ofFn (fun i ↦ line A (f i))).foldr Representations.rationalTensorProduct T)
 local notation "χ" => (lemma47LowestCompactCharacter (m := m) (j := j) (b := b))
 
 private def planeRotationProbe (i : Fin R) (z : ℂˣ) : Rot :=
@@ -96,19 +99,19 @@ theorem mem_lemma47InducingCharacterSubspace {U : Type} [AddCommGroup U] [Module
 
 include e d hd he in
 private theorem inducingCharacterSpace_finrank (A : ℕ) (k : Fin R → ℕ)
-    {E : Type} [AddCommGroup E] [Module ℂ E] (Y : HarishChandraAction (originalSymplecticCartanPair m) E)
-    (hY : Y.IsIrreducible) (u : E) (hu : u ≠ 0)
+    (Y : HC.{0} (splitSymplecticPresentation m).pair)
+    (hY : (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).IsIrreducible) (u : Y.obj.V) (hu : u ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m Y.compactAction X u = ((A : ℂ) * X.trace) • u)
-    (hlower : ∀ X : symmetricMatrices (Fin m), Y.lieAction
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction X u = ((A : ℂ) * X.trace) • u)
+    (hlower : ∀ X : symmetricMatrices (Fin m), Y.obj.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower X)) u = 0)
-    {U : Type} [AddCommGroup U] [Module ℂ U] (Z : TauCeti.Comodule ℂ B U) (f : E →ₗ[ℂ] U)
+    {U : Type} [AddCommGroup U] [Module ℂ U] (Z : TauCeti.Comodule ℂ B U) (f : Y.obj.V →ₗ[ℂ] U)
     (hf : Function.Injective f)
-    (heval : ∀ (x : Rot) (y : E), atPoint (p x).ofConv Z (f y) =
+    (heval : ∀ (x : Rot) (y : Y.obj.V), atPoint (p x).ofConv Z (f y) =
       ((∏ i, (lemma47RotationParameter x i : ℂ) ^ k i) *
         ((∏ i, (lemma47RotationSign x (.inl i) : ℂ) ^ A) *
           (∏ i, (lemma47RotationSign x (.inr i) : ℂ) ^ (A - 1)))) •
-        f (atPoint x.2.2.ofConv Y.compactAction y))
+        f (atPoint x.2.2.ofConv (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction y))
     (hsupp : ∀ v : U, (∀ (i : Fin R) (z : ℂˣ), atPoint (pprobe i z) Z v = (z.val ^ k i) • v) →
       ∃ y, v = f y) :
     Module.finrank ℂ (lemma47InducingCharacterSubspace e d hd he Z A k) = 1 := by
@@ -124,7 +127,7 @@ private theorem inducingCharacterSpace_finrank (A : ℕ) (k : Fin R → ℕ)
         rw [planeRotationProbe_point e d hd he, planeRotationProbe_character] at h
         exact h
       have hyres (q : WithConv ((ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra m) →ₐ[ℂ] ℂ)) :
-          atPoint q.ofConv Y.compactAction y =
+          atPoint q.ofConv (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction y =
             (((originalNativeSymplecticMatrixCoordinates m).points q).val.det ^ A) • y := by
         let g : Rot := (1, (1, q))
         have hpar (i : Fin R) : lemma47RotationParameter g i = 1 := map_one _
@@ -136,7 +139,7 @@ private theorem inducingCharacterSpace_finrank (A : ℕ) (k : Fin R → ℕ)
         apply hf
         rw [map_smul]
         exact h
-      have hyD := lemma47OriginalDiagonalWeight_of_atPoint m Y.compactAction (fun _ ↦ (A : ℤ)) y (by
+      have hyD := lemma47OriginalDiagonalWeight_of_atPoint m (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction (fun _ ↦ (A : ℤ)) y (by
         intro z
         let q := toConv (lemma47NativeDiagonalPoint m z)
         have hQ : ((originalNativeSymplecticMatrixCoordinates m).points q).val =
@@ -145,7 +148,7 @@ private theorem inducingCharacterSpace_finrank (A : ℕ) (k : Fin R → ℕ)
         have h := hyres q
         rw [hQ, Matrix.det_diagonal, ← Finset.prod_pow] at h
         simpa only [zpow_natCast, Units.val_pow_eq_pow_val] using h)
-      have htrace : originalCompactMatrixAction m Y.compactAction (1 : Matrix (Fin m) (Fin m) ℂ) y =
+      have htrace : originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction (1 : Matrix (Fin m) (Fin m) ℂ) y =
           ((A : ℂ) * (m : ℂ)) • y := by
         rw [← Matrix.diagonal_one, ← Matrix.sum_single_eq_diagonal, map_sum, LinearMap.sum_apply]
         simp only [hyD, Int.cast_natCast, ← Finset.sum_smul, Finset.sum_const, Finset.card_univ,
@@ -164,7 +167,7 @@ private theorem inducingCharacterSpace_finrank (A : ℕ) (k : Fin R → ℕ)
       apply (mem_lemma47InducingCharacterSubspace e d hd he Z A k (f u)).mpr
       intro g
       change atPoint (p g).ofConv Z (f u) = _
-      rw [heval g u, lemma47OriginalScalarVector_atPoint m Y.compactAction A u hscalar,
+      rw [heval g u, lemma47OriginalScalarVector_atPoint m (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction A u hscalar,
         map_smul, smul_smul, lemma47LowestCompactCharacter_apply]
       simp only [mul_assoc]
   change Module.finrank ℂ L = 1
@@ -174,17 +177,17 @@ include e d hd he in
 /-- The distinguished eigenline is one-dimensional for the restriction
 of the original compact inducing coefficient to the rotation subgroup. -/
 theorem lemma47InducingCharacterSpace (A : ℕ) (k : Fin R → ℕ) (hk : ∀ i, 0 < k i)
-    {E : Type} [AddCommGroup E] [Module ℂ E] (Y : HarishChandraAction (originalSymplecticCartanPair m) E)
-    (hY : Y.IsIrreducible) (u : E) (hu : u ≠ 0)
+    (Y : HC.{0} (splitSymplecticPresentation m).pair)
+    (hY : (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).IsIrreducible) (u : Y.obj.V) (hu : u ≠ 0)
     (hscalar : ∀ X : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m Y.compactAction X u = ((A : ℂ) * X.trace) • u)
-    (hlower : ∀ X : symmetricMatrices (Fin m), Y.lieAction
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) Y).coaction X u = ((A : ℂ) * X.trace) • u)
+    (hlower : ∀ X : symmetricMatrices (Fin m), Y.obj.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower X)) u = 0) :
-    let Z := indcoef A k hk Y.toGKModule
+    let Z := indcoef A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) Y)
     Module.finrank ℂ (lemma47InducingCharacterSubspace e d hd he Z.coaction A k) = 1 := by
   intro Z
   obtain ⟨f, hf, heval, hsupp⟩ := lemma47InducingTensorLines (n := n) (m := m) (R := R) (j := j) (b := b)
-    e d hd he A k hk Y.toGKModule
+    e d hd he A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) Y)
   exact inducingCharacterSpace_finrank (n := n) (m := m) (R := R) (j := j) (b := b)
     e d hd he A k Y hY u hu hscalar hlower Z.coaction f hf heval hsupp
 

@@ -1,0 +1,15 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.OrientedWeightFamily
+import AlgebraicFPP.OrientedReflection
+
+#print axioms ClassicalFPP.PositiveCartan.killing_weight_real
+#print axioms ClassicalFPP.PositiveCartan.split_killing_weight
+#print axioms ClassicalFPP.SectionSix.InducingWeight.of_initial_functional
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.SplitAxes.coordinate_mem_rootSpan
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.SplitAxes.direction_mem_rootSpan
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.CartanSigns.fixes_line
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.CartanSigns.moving_sign
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.CartanSigns.fixed_parameters
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.frame_of_orthogonal_correction
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.weights_of_initial_functional
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.weights_of_initial_line

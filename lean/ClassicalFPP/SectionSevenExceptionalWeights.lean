@@ -1,9 +1,11 @@
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionSevenResidualWeights
 
 /-! The compact weights of the inducing representations after
 removing the exterior determinant shift. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra Langlands.RealCoveringGroups
 open ClassicalFPP.SectionSix
 open scoped Classical TensorProduct
@@ -19,7 +21,7 @@ variable {a b : ℕ}
   {A₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [FiniteDimensional ℝ (SignatureRealLieAlgebra (Fin 0) (Fin a) (Fin 1) (Fin b))]
   [IsSemisimple ℝ (SignatureRealLieAlgebra (Fin 0) (Fin a) (Fin 1) (Fin b))]
-  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin 0) (Fin a) (Fin 1) (Fin b)))
+  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin 0) (Fin a) (Fin 1) (Fin b))) [ρP : P.pairCoordinates.Presentation]
   (hθ : P.theta = signatureRealCartan (Fin 0) (Fin a) (Fin 1) (Fin b))
   (D : CompactWeightData P)
   (hD : D.h = signatureStandardCompactCartan (Fin 0) (Fin a) (Fin 1) (Fin b) P)
@@ -33,16 +35,16 @@ local notation "J" => OrthogonalCompactIndex (Fin 0) (Fin a) (Fin 1) (Fin b)
 local notation "color" => orthogonalRowColor (Fin 0) (Fin a) (Fin 1) (Fin b)
 
 variable [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra (Fin 0) (Fin a) (Fin 1) (Fin b))]
-  {B V : Type} [CommRing B] [HopfAlgebra ℂ B]
-  [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction P V}
-  {Q : ProperThetaStableParabolic P B} (C : BottomLayerCartan D Q)
+  {B : Type} [CommRing B] [HopfAlgebra ℂ B]
+  {X : HC.{0} ρP.pair}
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
   {α : Weight a} {β : Weight b} {lam : Dual ℂ D.h}
 
 /-- The exceptional bottom-layer weight on the retained Levi.
 Every retained coordinate has zero shift. The two terminal rows
 are exactly the degree row minus a half and the spin row. -/
 theorem exceptional_residual_weight (U : Cut α β)
-    (Z : CorrespondingLeviDatum C X (spinRows (e₀) α β) lam)
+    (Z : ABPTV.CorrespondingLeviDatum C X (spinRows (e₀) α β) lam)
     (hg : ∀ i : Fin a ⊕ Fin b, Retained α β (.inl i) → ((e₀) i C.compactGrading).re = 0) :
     (∀ i : Fin a ⊕ Fin b, Retained α β (.inl i) → (e₀).repr C.noncompactShift i = 0) ∧
     (∀ i, (e₀).repr Z.lowestWeight (.inl (tailIndex U.size i)) = (U.degree i : ℂ) - 1/2) ∧

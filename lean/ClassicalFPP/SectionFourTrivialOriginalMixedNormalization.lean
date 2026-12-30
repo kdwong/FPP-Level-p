@@ -39,7 +39,7 @@ local notation "q" => lemma47SplitParabolicMatrixLie (S := ℝ) d
 local notation:max "rT" Y:arg => lemma47SplitRealParabolicTangent d Y
 
 /-- The invariant mixed form together with its positive compact normalization. -/
-def HasOriginalMixedNormalization (X Y : GKModule.{0} (P).pairCoordinates) : Prop :=
+def HasOriginalMixedNormalization (X Y : Representations.{0} (P).pairCoordinates) : Prop :=
   let ρX := ρ X.coaction
   let ρY := ρ Y.coaction
   ∃ (B : X.V →ₗ⋆[ℂ] Y.V →ₗ[ℂ] ℂ)
@@ -52,10 +52,10 @@ def HasOriginalMixedNormalization (X Y : GKModule.{0} (P).pairCoordinates) : Pro
       B (X.action ((1 : ℂ) ⊗ₜ[ℝ] U) x) y +
         B x (Y.action ((1 : ℂ) ⊗ₜ[ℝ] U) y) = 0
 
-set_option maxHeartbeats 600000 in
+set_option maxHeartbeats 1380000 in
 set_option cleanup.letToHave false in
 theorem hasOriginalMixedNormalization_of_parabolicTrace
-    (X Y : GKModule.{0} (P).pairCoordinates)
+    (X Y : Representations.{0} (P).pairCoordinates)
     {V : Type} [AddCommGroup V] [Module ℂ V]
     (εX : X.V →ₗ[ℂ] V) (εY : Y.V →ₗ[ℂ] V) (b : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ)
     (hs : b.IsSymm) (hb : ∀ v ≠ 0, 0 < (b v v).re)
@@ -73,11 +73,11 @@ theorem hasOriginalMixedNormalization_of_parabolicTrace
   have hfix (k : K) : Γ.coordinate.point (κ k) = κ k :=
     complexificationConjugation_fixed_realPoint k.ofConv
   have hleft := (compactCoordinateFunctional_convolution (fun k ↦ κ k) hκ Λ hΛ₁ hΛtr).1
-  let B := PairCoordinates.algebraicMixedEvaluationForm X Y Γ.coordinate hA εX εY b Λ
+  let B := GKCoordinates.algebraicMixedEvaluationForm X Y Γ.coordinate hA εX εY b Λ
   have he' (x : X.V) : εY (E.symm x) = εX x :=
     (hE (E.symm x)).symm.trans (congrArg εX (E.apply_symm_apply x))
   obtain ⟨H, hHs, hHp, hBnorm, hBleft, hBK⟩ :=
-    PairCoordinates.algebraicMixedEvaluationForm_compact_normalization X Y Γ.coordinate hA
+    GKCoordinates.algebraicMixedEvaluationForm_compact_normalization X Y Γ.coordinate hA
       εX εY b Λ κ hκ hfix (compactOriginalRealPoint_conjugate n)
       hΛtr hΛreal hΛpos hs hb hsep E.symm he'
   let H₀ := (H.comp E.toLinearEquiv.toLinearMap).compl₂ E.toLinearEquiv.toLinearMap
@@ -91,7 +91,7 @@ theorem hasOriginalMixedNormalization_of_parabolicTrace
     obtain ⟨m, D, r, a, c, tr, hD, ha, hc, htr, hsplit, htrace⟩ :=
       exists_lemma47Split_traceCoordinates d
     choose Z hZ using fun k : K ↦ originalCompact_adjoint_real_tmul k Z₀
-    refine PairCoordinates.algebraicMixedEvaluationForm_lieInvariant X Y Γ.coordinate hA
+    refine GKCoordinates.algebraicMixedEvaluationForm_lieInvariant X Y Γ.coordinate hA
       εX εY b Λ (fun k : K ↦ κ k) hκ hfix hleft D hD
       (fun i W ↦ (P).adjoint_differential (D i) W) a c tr hsplit htrace
       ((1 : ℂ) ⊗ₜ[ℝ] Z₀) (fun i k ↦ ?_) (fun k u v ↦ ?_) x y

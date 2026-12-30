@@ -110,15 +110,20 @@ theorem planeDiscrete_isUnitarizable (k : ℕ) (hk : 0 < k) :
   · intro X v w
     exact planeDiscrete_realLie_skew k X v w
 
-/-- The constructed two-string module is a unitarizable Harish--Chandra
-module for the original orthogonal plane in the real general linear group. -/
-theorem planeDiscrete_isUnitarizableHarishChandra (k : ℕ) (hk : 0 < k) :
-    IsUnitarizableHarishChandraModule
-      (IG := I₂) (IK := 𝓘(ℝ, planeOriginalPlaneCompactModel))
-      planeOriginalPlaneCompact.subtype
-      (planeDiscreteCompactAction k hk)
-      (planeDiscreteActualLieAction k) :=
-  ⟨planeDiscreteActualCompactCompatibility k hk,
-    planeDiscrete_isUnitarizable k hk⟩
+/-- On every complexification of the original orthogonal plane group,
+the algebraic action extending the compact action is unique and the
+resulting Harish–Chandra module is unitarizable. -/
+theorem planeDiscrete_isUnitarizableHarishChandra
+    (A : ComplexifiedPair
+      (IC := 𝓘(ℝ, planeOriginalPlaneCompactModel)) (IG := I₂)
+      planeOriginalPlaneCompact.subtype)
+    (k : ℕ) (hk : 0 < k) :
+    ∃! π : Representation ℂ A.K planeDiscreteCarrier,
+      IsUnitarizableHarishChandraModule A.pair A.r π (planeDiscreteActualLieAction k) ∧
+      π.comp A.r = planeDiscreteCompactAction k hk := by
+  obtain ⟨π,⟨hπ,he⟩,hu⟩ := planeDiscreteActual_unique_algebraic_action A k hk
+  refine ⟨π,⟨⟨hπ,?_⟩,he⟩,fun ρ hρ ↦ hu ρ ⟨hρ.1.1,hρ.2⟩⟩
+  rw [he]
+  exact planeDiscrete_isUnitarizable k hk
 
 end ClassicalFPP.SectionFour.RealPlane

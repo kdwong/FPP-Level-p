@@ -64,7 +64,7 @@ theorem quaternionicSiegelUnitaryConjugation_lie (x : quaternionicSiegelComplexL
     (quaternionicSiegelUnitaryConjugation p q α β hα hβ i₀).lie x = (κ) x := rfl
 
 /-- Section 4's form transport preserves every value of the actual inducing form. -/
-theorem exists_quaternionicSiegelUnitaryForm (Z : GKModule.{0} (Q).leviPair)
+theorem exists_quaternionicSiegelUnitaryForm (Z : Representations.{0} (Q).leviPair)
     (H : Z.InvariantHermitianForm Γ) :
     ∃ K : (quaternionicSiegelUnitaryModule p q α β hα hβ i₀ Z).InvariantHermitianForm
         (quaternionicSiegelUnitaryConjugation p q α β hα hβ i₀),

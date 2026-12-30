@@ -17,7 +17,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 universe u
 
 variable {A g : Type*} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g}
+  {P : GKCoordinates A g} [P.Presentation]
 
 /-- The low degrees needed for a two-line exchange. The end degrees at
 rank one are contained in the same sets, with the given parity. -/
@@ -29,7 +29,7 @@ determined by its inducing evaluation on the normalizing compact line.
 This compares the normalized Knapp--Stein operator with a separately
 constructed algebraic rank-one morphism. -/
 theorem signRankOne_morphism_unique_of_normalized_evaluation
-    {X X' : GKModule.{u} P} (A₁ A₂ : X ⟶ X') (j : planeLie →ₗ⁅ℂ⁆ g)
+    {X X' : Representations.{u} P} (A₁ A₂ : X ⟶ X') (j : planeLie →ₗ⁅ℂ⁆ g)
     (a : ℤ) (ha : 0 ≤ a ∧ a ≤ 1) (u : ℝ) (hu : 0 < u)
     (ε : X.V →ₗ[ℂ] ℂ) (ε' : X'.V →ₗ[ℂ] ℂ)
     (hp : ∀ Y : planeLie, Y.val 1 0 = 0 →
@@ -40,7 +40,7 @@ theorem signRankOne_morphism_unique_of_normalized_evaluation
     (⨆ r : ℤ, H.eigenspace (w r)) = ⊤ →
     (∀ r : ℤ, Function.Bijective (ε.comp (H.eigenspace (w r)).subtype)) →
     Function.Injective (ε'.comp (H'.eigenspace (w 0)).subtype) →
-    (∀ x ∈ H.eigenspace (w 0), ε' (GKModule.linearMap A₁ x) = ε' (GKModule.linearMap A₂ x)) →
+    (∀ x ∈ H.eigenspace (w 0), ε' (Representations.linearMap A₁ x) = ε' (Representations.linearMap A₂ x)) →
     A₁ = A₂ := by
   intro H H' w hspan hev hev' hnorm
   obtain ⟨e, he, hH⟩ := exists_rankOneCompact_basis_of_evaluation a H ε hspan hev
@@ -55,31 +55,31 @@ theorem signRankOne_morphism_unique_of_normalized_evaluation
       e (rankOneCompactCartan a (rankOneCompactWeightVector 0)) at h
     rw [rankOneCompactCartan_weightVector, map_smul] at h
     exact h
-  have hz' (A : X ⟶ X') : GKModule.linearMap A z ∈ H'.eigenspace (w 0) := by
+  have hz' (A : X ⟶ X') : Representations.linearMap A z ∈ H'.eigenspace (w 0) := by
     apply Module.End.mem_eigenspace_iff.mpr
-    have h : GKModule.linearMap A (H z) = H' (GKModule.linearMap A z) :=
-      (GKModule.morphism_intertwines A).1 (j planeH) z
+    have h : Representations.linearMap A (H z) = H' (Representations.linearMap A z) :=
+      (Representations.morphism_intertwines A).1 (j planeH) z
     rw [← h, Module.End.mem_eigenspace_iff.mp hz, map_smul]
-  have hn : GKModule.linearMap A₁ z = GKModule.linearMap A₂ z := by
-    have h : (⟨GKModule.linearMap A₁ z, hz' A₁⟩ : H'.eigenspace (w 0)) =
-        ⟨GKModule.linearMap A₂ z, hz' A₂⟩ := hev' (hnorm z hz)
+  have hn : Representations.linearMap A₁ z = Representations.linearMap A₂ z := by
+    have h : (⟨Representations.linearMap A₁ z, hz' A₁⟩ : H'.eigenspace (w 0)) =
+        ⟨Representations.linearMap A₂ z, hz' A₂⟩ := hev' (hnorm z hz)
     exact congrArg Subtype.val h
   have hstep (A : X ⟶ X') (Y : planeLie) (B : (ℤ →₀ ℂ) →ₗ[ℂ] (ℤ →₀ ℂ))
       (hB : (Γ Y).comp e.toLinearMap = e.toLinearMap.comp B) :
-      ((GKModule.linearMap A).comp e.toLinearMap).comp B =
-        (Γ' Y).comp ((GKModule.linearMap A).comp e.toLinearMap) := by
+      ((Representations.linearMap A).comp e.toLinearMap).comp B =
+        (Γ' Y).comp ((Representations.linearMap A).comp e.toLinearMap) := by
     apply LinearMap.ext
     intro v
-    change GKModule.linearMap A (e (B v)) =
-      X'.action (j Y) (GKModule.linearMap A (e v))
+    change Representations.linearMap A (e (B v)) =
+      X'.action (j Y) (Representations.linearMap A (e v))
     have hv : X.action (j Y) (e v) = e (B v) := LinearMap.congr_fun hB v
-    exact (congrArg (fun x : X.V ↦ GKModule.linearMap A x) hv.symm).trans
-      ((GKModule.morphism_intertwines A).1 (j Y) (e v))
+    exact (congrArg (fun x : X.V ↦ Representations.linearMap A x) hv.symm).trans
+      ((Representations.morphism_intertwines A).1 (j Y) (e v))
   have hAe := rankOneCompact_hom_eq_of_lowest a ha u hu (Γ' planeE) (Γ' planeF)
-    ((GKModule.linearMap A₁).comp e.toLinearMap) ((GKModule.linearMap A₂).comp e.toLinearMap)
+    ((Representations.linearMap A₁).comp e.toLinearMap) ((Representations.linearMap A₂).comp e.toLinearMap)
     (hstep A₁ planeE _ hE) (hstep A₂ planeE _ hE)
     (hstep A₁ planeF _ hF) (hstep A₂ planeF _ hF) hn
-  apply GKModule.hom_ext
+  apply Representations.hom_ext
   apply LinearMap.ext
   intro x
   obtain ⟨v, rfl⟩ := e.surjective x
@@ -89,7 +89,7 @@ theorem signRankOne_morphism_unique_of_normalized_evaluation
 specified compact eigenspaces. The hypotheses are written in terms of
 parabolic evaluation and the one-dimensional compact weight spaces. -/
 theorem signRankOne_injOn_of_parabolicEvaluation
-    {X X' : GKModule.{u} P} (A₁ : X ⟶ X') (j : planeLie →ₗ⁅ℂ⁆ g)
+    {X X' : Representations.{u} P} (A₁ : X ⟶ X') (j : planeLie →ₗ⁅ℂ⁆ g)
     (a : ℤ) (ha : a = 0 ∨ a = 1) (u : ℝ) (hu : 1 < u)
     (ε : X.V →ₗ[ℂ] ℂ) (ε' : X'.V →ₗ[ℂ] ℂ)
     (hp : ∀ Y : planeLie, Y.val 1 0 = 0 →
@@ -103,8 +103,8 @@ theorem signRankOne_injOn_of_parabolicEvaluation
     (⨆ r : ℤ, H'.eigenspace (w r)) = ⊤ →
     (∀ r : ℤ, Function.Bijective (ε.comp (H.eigenspace (w r)).subtype)) →
     (∀ r : ℤ, Function.Bijective (ε'.comp (H'.eigenspace (w r)).subtype)) →
-    (∀ x ∈ H.eigenspace (w 0), ε' (GKModule.linearMap A₁ x) = ε x) →
-    Set.InjOn (GKModule.linearMap A₁)
+    (∀ x ∈ H.eigenspace (w 0), ε' (Representations.linearMap A₁ x) = ε x) →
+    Set.InjOn (Representations.linearMap A₁)
       ((⨆ r ∈ signRankOneCompactIndices a, H.eigenspace (w r)) : Submodule ℂ X.V) := by
   intro H H' w hspan hspan' hev hev' hn
   obtain ⟨e, he, hH⟩ := exists_rankOneCompact_basis_of_evaluation a H ε hspan hev
@@ -120,13 +120,13 @@ theorem signRankOne_injOn_of_parabolicEvaluation
     have h := LinearMap.congr_fun hH' (W r)
     change H' (f (W r)) = f (rankOneCompactCartan a (W r)) at h
     simpa only [W, rankOneCompactCartan_weightVector, map_smul] using h
-  let A := GKModule.linearMap A₁
+  let A := Representations.linearMap A₁
   have hnorm : A (e (W 0)) = f (W 0) := by
     have hmem : A (e (W 0)) ∈ H'.eigenspace (w 0) := by
       apply Module.End.mem_eigenspace_iff.mpr
       have h := Module.End.mem_eigenspace_iff.mp (hweight 0)
       have hA : A (H (e (W 0))) = H' (A (e (W 0))) :=
-        (GKModule.morphism_intertwines A₁).1 (j planeH) (e (W 0))
+        (Representations.morphism_intertwines A₁).1 (j planeH) (e (W 0))
       rw [← hA, h, map_smul]
     have hε : ε' (A (e (W 0))) = ε' (f (W 0)) := by
       rw [hn _ (hweight 0), he, hf]
@@ -140,7 +140,7 @@ theorem signRankOne_injOn_of_parabolicEvaluation
   have hU : Set.InjOn A (e '' (U : Set (ℤ →₀ ℂ))) :=
     rankOneCompact_wall_injOn a ha (u : ℂ) hu₀ hu₁ hu₂ e f
       (X.action.comp j) (X'.action.comp j) ε ε' he hf hH hH' hp hp' A
-      (fun Y ↦ LinearMap.ext ((GKModule.morphism_intertwines A₁).1 (j Y))) hnorm
+      (fun Y ↦ LinearMap.ext ((Representations.morphism_intertwines A₁).1 (j Y))) hnorm
   apply hU.mono
   change (⨆ r ∈ signRankOneCompactIndices a, H.eigenspace (w r)) ≤ U.map e.toLinearMap
   refine iSup₂_le fun r hr x hx ↦ ?_
@@ -155,7 +155,7 @@ theorem signRankOne_injOn_of_parabolicEvaluation
 compact multiplicity. Compact covariance here is the algebraic coaction
 identity and its differential. -/
 theorem signRankOne_compactMultiplicity_injective
-    {X X' : GKModule.{u} P} (A₁ : X ⟶ X')
+    {X X' : Representations.{u} P} (A₁ : X ⟶ X')
     (h : AlgebraicGroupLieAlgebra ℂ A) (a : ℤ)
     {T : Type*} [AddCommGroup T] [Module ℂ T] (c : TauCeti.Comodule ℂ A T) :
     letI := c
@@ -164,10 +164,10 @@ theorem signRankOne_compactMultiplicity_injective
     let H := X.action (P.inclusion h)
     let w (r : ℤ) := ((a + 2 * r : ℤ) : ℂ)
     (⨆ r ∈ signRankOneCompactIndices a, D.eigenspace (w r)) = ⊤ →
-    Set.InjOn (GKModule.linearMap A₁)
+    Set.InjOn (Representations.linearMap A₁)
       ((⨆ r ∈ signRankOneCompactIndices a, H.eigenspace (w r)) : Submodule ℂ X.V) →
     ∀ f g : TauCeti.Comodule.Hom ℂ A T X.V,
-      (∀ v, GKModule.linearMap A₁ (f v) = GKModule.linearMap A₁ (g v)) → f = g := by
+      (∀ v, Representations.linearMap A₁ (f v) = Representations.linearMap A₁ (g v)) → f = g := by
   intro D H w hspan hA f g hfg
   letI := c
   letI := X.coaction
@@ -199,7 +199,7 @@ The kernel is stable under the two noncompact root operators. Each
 non-normalizing weight in the stated range reaches the normalizing
 weight by one such operator with nonzero evaluated coefficient. -/
 theorem signRankOne_compactMultiplicity_injective_of_sourceEvaluation
-    {X X' : GKModule.{u} P} (A₁ : X ⟶ X') (j : planeLie →ₗ⁅ℂ⁆ g)
+    {X X' : Representations.{u} P} (A₁ : X ⟶ X') (j : planeLie →ₗ⁅ℂ⁆ g)
     (d : AlgebraicGroupLieAlgebra ℂ A) (hj : P.inclusion d = j planeH)
     (a : ℤ) (ha : a = 0 ∨ a = 1) (u : ℝ) (hu : 1 < u)
     {W : Type*} [AddCommGroup W] [Module ℂ W]
@@ -217,19 +217,19 @@ theorem signRankOne_compactMultiplicity_injective_of_sourceEvaluation
       ∀ x ∈ C.eigenspace (k : ℂ), ε (f x) = 0 → f x = 0) →
     (∀ (f : TauCeti.Comodule.Hom ℂ A T X.V) (k : ℤ), k % 2 ≠ a →
       ∀ x ∈ C.eigenspace (k : ℂ), f x = 0) →
-    (∀ x ∈ H.eigenspace (w 0), ε' (GKModule.linearMap A₁ x) = ε x) →
+    (∀ x ∈ H.eigenspace (w 0), ε' (Representations.linearMap A₁ x) = ε x) →
     ∀ f g : TauCeti.Comodule.Hom ℂ A T X.V,
-      (∀ v, GKModule.linearMap A₁ (f v) = GKModule.linearMap A₁ (g v)) → f = g := by
+      (∀ v, Representations.linearMap A₁ (f v) = Representations.linearMap A₁ (g v)) → f = g := by
   intro C H w hspan hev hparity hnorm f g hfg
   letI := c
   letI := X.coaction
   let Γ := X.action.comp j
-  let L := GKModule.linearMap A₁
+  let L := Representations.linearMap A₁
   have hbase (x : X.V) (hx : x ∈ H.eigenspace (w 0)) (hk : L x = 0) : ε x = 0 := by
     rw [← hnorm x hx, hk, map_zero]
   have hstable (Y : planeLie) (x : X.V) (hx : L x = 0) : L (Γ Y x) = 0 := by
     have hi : L (X.action (j Y) x) = X'.action (j Y) (L x) :=
-      (GKModule.morphism_intertwines A₁).1 (j Y) x
+      (Representations.morphism_intertwines A₁).1 (j Y) x
     exact hi.trans (by rw [hx, map_zero])
   have hshift (Y : planeLie) (b c : ℂ) (hY : ⁅planeH, Y⁆ = c • Y)
       (x : X.V) (hx : x ∈ H.eigenspace b) : Γ Y x ∈ H.eigenspace (b + c) := by
@@ -327,13 +327,13 @@ universe u
 
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A]
   [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
+  [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
 
 /-- The rank-one upper triangular evaluation identity follows from the
 ordinary algebraic inducing differential, including the half-density. -/
 theorem parameterEvaluation_rankOne_upperTriangular
     (N : NormalizedData P L) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{u} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{u} L)
     (e : Z.V ≃ₗ[ℂ] ℂ) (ξ : Module.Dual ℂ N.parabolicData.parabolic)
     (hξ : ∀ x z, e (Z.action (N.parabolicData.projection x) z) = ξ x * e z)
     (j : planeLie →ₗ⁅ℂ⁆ g)
@@ -359,7 +359,7 @@ spectators, the actual ordinary evaluation has the required
 vector-valued upper triangular character. -/
 theorem parameterEvaluation_rankOne_upperTriangular_fibre
     (N : NormalizedData P L) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{u} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{u} L)
     (j : planeLie →ₗ⁅ℂ⁆ g)
     (hj : ∀ Y : planeLie, Y.val 1 0 = 0 → j Y ∈ N.parabolicData.parabolic)
     (hZ : ∀ (Y : planeLie) (hY : Y.val 1 0 = 0) (z : Z.V),
@@ -385,7 +385,7 @@ entire inducing fibre, so the result includes arbitrary spectator
 factors. -/
 theorem parameterEvaluation_rankOneFactor_injective
     (N : NormalizedData P L) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{u} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{u} L)
     (hχ : (χ.value : B) = 1) (hA : AlgebraicPointsSeparate A)
     (hspan : N.parabolicData.parabolic.toSubmodule ⊔ P.inclusion.range.toSubmodule = ⊤)
     (T₁ : ℂˣ →* WithConv (A →ₐ[ℂ] ℂ))
@@ -405,13 +405,13 @@ theorem parameterEvaluation_rankOneFactor_injective
     (⨆ k : ℤ, ⨆ _ : -2 ≤ k ∧ k ≤ 2, C.eigenspace (k : ℂ)) = ⊤ →
     (∀ (k : ℤ) (v : V), v ∈ C.eigenspace (k : ℂ) → ∀ z : ℂˣ,
       atPoint (T₁ z).ofConv c v = (z : ℂ) ^ k • v) →
-    ∀ {X' : GKModule.{u} P} (F : X ⟶ X') (ε' : X'.V →ₗ[ℂ] Z.V),
+    ∀ {X' : Representations.{u} P} (F : X ⟶ X') (ε' : X'.V →ₗ[ℂ] Z.V),
       (∀ x ∈ (X.action (j planeH)).eigenspace (a : ℂ),
-        ε' (GKModule.linearMap F x) = ε x) →
+        ε' (Representations.linearMap F x) = ε x) →
       letI := c
       letI := X.coaction
       ∀ f g : TauCeti.Comodule.Hom ℂ A V X.V,
-        (∀ v, GKModule.linearMap F (f v) = GKModule.linearMap F (g v)) → f = g := by
+        (∀ v, Representations.linearMap F (f v) = Representations.linearMap F (g v)) → f = g := by
   intro X ε C hp hC hweights X' F ε' hnorm
   letI := c
   letI := X.coaction

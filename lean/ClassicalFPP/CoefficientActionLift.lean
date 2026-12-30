@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.Algebra.Module.LinearMap.End
 
 noncomputable section

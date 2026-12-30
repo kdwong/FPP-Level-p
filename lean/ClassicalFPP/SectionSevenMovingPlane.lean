@@ -1,3 +1,6 @@
+import AlgebraicFPP.Symplectic.Form
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionSevenAmbient
 import ClassicalFPP.SectionSevenExceptionalWeights
 import ClassicalFPP.SectionSevenVectorRule
@@ -8,6 +11,7 @@ The first noncompact level is that of the given Harish--Chandra
 module. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra Langlands.RealCoveringGroups
 open ClassicalFPP.SectionSix
 open scoped Classical TensorProduct
@@ -23,7 +27,7 @@ variable {a b : ℕ}
   {A₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [FiniteDimensional ℝ (SignatureRealLieAlgebra (Fin 0) (Fin a) (Fin 1) (Fin b))]
   [IsSemisimple ℝ (SignatureRealLieAlgebra (Fin 0) (Fin a) (Fin 1) (Fin b))]
-  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin 0) (Fin a) (Fin 1) (Fin b)))
+  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin 0) (Fin a) (Fin 1) (Fin b))) [ρP : P.pairCoordinates.Presentation]
   (hθ : P.theta = signatureRealCartan (Fin 0) (Fin a) (Fin 1) (Fin b))
   (D : CompactWeightData P)
   (hD : D.h = signatureStandardCompactCartan (Fin 0) (Fin a) (Fin 1) (Fin b) P)
@@ -37,20 +41,20 @@ local notation "J" => OrthogonalCompactIndex (Fin 0) (Fin a) (Fin 1) (Fin b)
 local notation "color" => orthogonalRowColor (Fin 0) (Fin a) (Fin 1) (Fin b)
 
 variable [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra (Fin 0) (Fin a) (Fin 1) (Fin b))]
-  {B V : Type} [CommRing B] [HopfAlgebra ℂ B]
-  [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction P V}
-  {Q : ProperThetaStableParabolic P B} (C : BottomLayerCartan D Q)
+  {B : Type} [CommRing B] [HopfAlgebra ℂ B]
+  {X : HC.{0} ρP.pair}
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
   {α : Weight a} {β : Weight b} {lam : Dual ℂ D.h}
 
-variable {h23 : Theorem23Statement P} {μ : CompactType A₀}
+variable {h23 : ABPTV.Theorem23Statement P} {μ : CompactType A₀}
 
 /-- The first plane of least moving degree, after reordering
 equal degrees. The resulting highest weight is compact
 dominant and belongs to the tensor of the lowest type with the
 noncompact tangent representation. -/
 theorem lemma73_ambient (hpos : D.positiveElement = T₀)
-    (hμ : D.IsHighestWeight μ (spinRows (e₀) α β)) (hlow : D.IsLowest X.compactAction μ)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (hμ : D.IsHighestWeight μ (spinRows (e₀) α β)) (hlow : D.IsLowest (ABPTV.inCoordinates ρP X).coaction μ)
+    (H : ABPTV.InvariantHermitianForm ρP X) (hH : H.Nondegenerate)
     {w : FullIndex a b 0 1 → ℝ} {h : ℝ} {U : Cut α β} {x : Fin (rank α β) → ℝ}
     (E : Exceptional (contents α β 0 1) w h) (R : Parameters U w x)
     (good : ¬ IntegralDatum.Separated (contents α β 0 1) w)
@@ -62,7 +66,7 @@ theorem lemma73_ambient (hpos : D.positiveElement = T₀)
       let ψ := spinRows (e₀) α β + e₀ (.inl (tailIndex U.size j))
       C.compactDominant ψ ∧
         ∃ τ, D.IsHighestWeight τ ψ ∧ D.IsNeighbor μ τ ∧
-          τ.isotypic X.compactAction ≤ X.firstNoncompactLevel D := by
+          τ.isotypic (ABPTV.inCoordinates ρP X).coaction ≤ ABPTV.firstLevel ρP D X := by
   have hr : RealRows (e₀) := signature_real_rows P hθ D hD
   have rule := standardSpinVectorRule P hθ D hD (by decide) (by decide) hpos
     C.ambientPoints C.ambientConnected

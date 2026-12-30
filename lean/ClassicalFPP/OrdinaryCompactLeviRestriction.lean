@@ -1,3 +1,4 @@
+import ClassicalFPP.CompactTwistedRestriction
 import ClassicalFPP.PointRepresentation
 import ClassicalFPP.OrdinaryCompactReciprocity
 import ClassicalFPP.OrdinaryInductionAffineAction
@@ -26,13 +27,13 @@ variable {A B C g h l : Type u}
     [CommRing C] [HopfAlgebra ℂ C]
     [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
     [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {Q₀ : PairCoordinates C g} {Q : PairCoordinates C h}
-    {L : PairCoordinates B l}
+    {P : GKCoordinates A g} [P.Presentation] {Q₀ : GKCoordinates C g} [Q₀.Presentation] {Q : GKCoordinates C h} [Q.Presentation]
+    {L : GKCoordinates B l} [L.Presentation]
     (N : NormalizedData P L) (M : NormalizedData Q L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
     (χ : PairCharacter N.parabolicData.parabolicPair)
-    (ξ : PairCharacter M.parabolicData.parabolicPair) (Z : GKModule.{u} L)
+    (ξ : PairCharacter M.parabolicData.parabolicPair) (Z : Representations.{u} L)
 
 local notation "S" => (N.parameterFunctor χ hP).obj Z
 local notation "T" => (M.parameterFunctor ξ hQ).obj Z
@@ -118,7 +119,7 @@ has a unique morphism to the local normalized standard module preserving
 the inducing evaluation. The root half-density and continuous parameters
 enter through the stated equality of inducing differentials. -/
 theorem existsUnique_parameterEvaluation_restriction
-    (r : PairCoordinates.CompactRestriction P Q₀) (j : h →ₗ⁅ℂ⁆ g)
+    (r : GKCoordinates.CompactRestriction P Q₀) (j : h →ₗ⁅ℂ⁆ g)
     (hj : j.comp Q.inclusion = Q₀.inclusion)
     (hja : (j.toLinearMap.rTensor C).comp Q.adjoint.coact =
       Q₀.adjoint.coact.comp j.toLinearMap)
@@ -130,7 +131,7 @@ theorem existsUnique_parameterEvaluation_restriction
     (hχ : (χ.value : B) = 1) (hξ : (ξ.value : B) = 1)
     (hdiff : ∀ X : Qp, M.halfDensity.differential X + ξ.differential X =
       N.halfDensity.differential (a X) + χ.differential (a X) + ψ.differential X.val) :
-    let X₀ := (GKModule.restrictLieFunctor j hj hja).obj (GKModule.restrictCompact r (S))
+    let X₀ := (Representations.restrictLieFunctor j hj hja).obj (Representations.restrictCompact r (S))
     let X := pairCharacterTwist ψ X₀
     ∃! F : X.V →ₗ[ℂ] (T).V, X.Intertwines (T) F ∧ (ε₁).comp F = (ε) := by
   intro X₀ X
@@ -145,7 +146,7 @@ theorem existsUnique_parameterEvaluation_restriction
     have hpr : N.parabolicData.projection (a Y) = M.parabolicData.projection Y :=
       DFunLike.congr_fun hproj Y
     rw [map_add, map_smul, hY, N.parameterEvaluation_action, hpr]
-    let Z₀ := (GKModule.restrictLieFunctor M.parabolicData.projection
+    let Z₀ := (Representations.restrictLieFunctor M.parabolicData.projection
       M.parabolicData.projection_inclusion M.parabolicData.projection_adjoint).obj Z
     have hbase (z : Z.V) : (show Z.V from (κ₁).action Y z) =
         Z.action (M.parabolicData.projection Y) z + M.halfDensity.differential Y • z :=
@@ -161,17 +162,17 @@ theorem existsUnique_parameterEvaluation_restriction
       (fun c : ℂ ↦ Z.action (M.parabolicData.projection Y) ((ε) v₀) + c • (ε) v₀) (hdiff Y).symm
     exact Eq.trans (by simpa only [add_smul, add_assoc] using heq) (hlocal ((ε) v₀)).symm
 
-  · have hshift : RationalComodule.shift (S).V (1 : C) = LinearMap.id := by
-      apply TensorProduct.ext'
-      intro v c
-      change v ⊗ₜ[ℂ] (c * 1) = v ⊗ₜ[ℂ] c
-      rw [mul_one]
+  · have hx := Representations.trivial_twist_restriction_coact r j hj hja ψ hψ (S)
     apply LinearMap.ext
     intro v
-    change (W₁).coact ((ε) v) = TensorProduct.map (ε) rM
-      (RationalComodule.shift (S).V (ψ.value : C)
-        (TensorProduct.map LinearMap.id r.coordinate.toCoalgHom.toLinearMap ((S).coact v)))
-    rw [hψ, hshift, LinearMap.id_apply, TensorProduct.map_map, LinearMap.comp_id, hcoord]
+    change (W₁).coact ((ε) v) = TensorProduct.map (ε) rM (X.coact v)
+    rw [show X.coact = (TensorProduct.map LinearMap.id
+        r.coordinate.toCoalgHom.toLinearMap).comp (S).coact from hx]
+    let v₀ : (S).V := v
+    change (W₁).coact ((ε) v₀) = TensorProduct.map (ε) rM
+      (TensorProduct.map (LinearMap.id : (S).V →ₗ[ℂ] (S).V)
+        r.coordinate.toCoalgHom.toLinearMap ((S).coact v₀))
+    rw [TensorProduct.map_map, LinearMap.comp_id, hcoord]
     have hw := (M.parameterFibre_coaction_eq ξ Z hξ).trans (N.parameterFibre_coaction_eq χ Z hχ).symm
     exact (congrArg (fun c : TauCeti.Comodule ℂ B Z.V ↦ c.coact ((ε) v)) hw).trans
       (LinearMap.congr_fun (N.parameterEvaluation_intertwinesRestriction hP χ Z).2 v)

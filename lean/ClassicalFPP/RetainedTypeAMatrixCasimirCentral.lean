@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Analysis.Complex.Basic

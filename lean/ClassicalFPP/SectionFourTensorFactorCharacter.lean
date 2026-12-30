@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.InfinitesimalCharacters
 import TauCeti.Algebra.Lie.UniversalEnveloping.Functoriality
 import Mathlib.LinearAlgebra.Dual.Lemmas

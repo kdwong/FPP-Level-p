@@ -16,6 +16,12 @@ source:
   spans:
   - artifact: classical-fpp-70
     locator: p. 69, Corollary 10.2
+lean:
+  repository: fpp
+  modules:
+  - AlgebraicFPP.ClassicalCasesCorollary102
+  declarations:
+  - ClassicalFPP.ABPTV.corollary102_of_classical_cases
 ---
 
 # 10.2 — Finite central quotients of products
@@ -26,4 +32,6 @@ source:
 
 ## Lean verification
 
-The tensor-product deduction is conditional on the simple-factor theorem and the covering assertion. A proof of [Theorem 1.1](../../../paper/01.md#L12) for all the factors remains necessary.
+For a nonempty finite product the first-level assertion follows under the hypotheses of the classical cases and the specified compatibility of the compact covering. These conditions remain in the Lean theorem.
+
+[`corollary102_of_classical_cases`](../../../../../lean/AlgebraicFPP/ClassicalCasesCorollary102.lean#L24) · [Hypotheses and proof](../../../../../lean/verification/ClassicalCases.md)

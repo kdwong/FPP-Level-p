@@ -53,7 +53,7 @@ variable
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g) v)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)))
 
 variable (k : Fin ((complementaryWallTimes (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)
     (S.map (plateauTrivialLineAxis e))).card)) (target : Bool)
@@ -76,13 +76,13 @@ local notation:max "ξ" t:arg v:arg => (χ t v).pullbackAlong (lemma47SplitWallP
 local notation "hL" => lemma47SplitWallLevi_preservesBracket y
 
 private def prescribedWallEvaluatedStandard (t : J → ℂ) (v : ℂ) :
-    Σ M : GKModule.{0} (L y), M.V →ₗ[ℂ] (fineCoefficient).inducing.V :=
+    Σ M : Representations.{0} (L y), M.V →ₗ[ℂ] (fineCoefficient).inducing.V :=
   evaluatedNormalizedInduction («P» := L y) («L» := L fineGrading)
     (N₀) hL (ξ t v) (fineCoefficient).inducing
 
 /-- The two local standard modules of an adjacent wall, obtained with the
 original coefficients and the restricted determinant differentials. -/
-abbrev prescribedWallRelativeStandardModule (t : J → ℂ) (v : ℂ) : GKModule.{0} (L y) :=
+abbrev prescribedWallRelativeStandardModule (t : J → ℂ) (v : ℂ) : Representations.{0} (L y) :=
   (prescribedWallEvaluatedStandard e g hg hi S s href Z k target t v).1
 
 abbrev prescribedWallNativeEvaluation (t : J → ℂ) (v : ℂ) :

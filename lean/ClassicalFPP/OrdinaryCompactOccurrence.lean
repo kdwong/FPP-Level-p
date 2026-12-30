@@ -17,7 +17,7 @@ namespace ClassicalFPP.OrdinaryInduction.NormalizedData
 universe u
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A]
   [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
+  [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
 
 /-- Frobenius reciprocity identifies occurrence with a nonzero map to
 the fixed inducing coefficient when the parameter is compact-trivial. -/
@@ -25,7 +25,7 @@ theorem parameterEvaluation_nonzero_iff
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (χ : PairCharacter N.parabolicData.parabolicPair) (hχ : (χ.value : B) = 1)
-    (Z : GKModule.{u} L) {V : Type u} [AddCommGroup V] [Module ℂ V]
+    (Z : Representations.{u} L) {V : Type u} [AddCommGroup V] [Module ℂ V]
     (c : TauCeti.Comodule ℂ A V)
     (hbij : Function.Bijective (N.parameterEvaluationCompactHom hP χ Z c)) :
     letI := c

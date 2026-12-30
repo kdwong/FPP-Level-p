@@ -64,14 +64,16 @@ def zariskiClosurePointHom : K →* WithConv (zariskiClosureCoordinates ε →�
 theorem zariskiClosurePointHom_separates (a b : zariskiClosureCoordinates ε)
     (hab : ∀ k, (zariskiClosurePointHom ε k).ofConv a =
       (zariskiClosurePointHom ε k).ofConv b) : a = b := by
-  obtain ⟨c, hc⟩ := Ideal.Quotient.mkₐ_surjective ℂ _ (a - b)
+  obtain ⟨c, hc⟩ := Ideal.Quotient.mkₐ_surjective ℂ
+    (rationalSubgroupVanishingHopfIdeal ε.range).toIdeal (a - b)
   apply sub_eq_zero.mp
   rw [← hc, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem]
   change c ∈ rationalSubgroupVanishingIdeal ε.range
   rw [mem_rationalSubgroupVanishingIdeal]
   rintro ⟨_, k, rfl⟩
-  rw [← closureEvaluation_mk ε k, hc, map_sub]
-  exact sub_eq_zero.mpr (hab k)
+  exact (closureEvaluation_mk ε k c).symm.trans
+    ((congrArg (fun z ↦ closureEvaluation ε k z) hc).trans
+      ((map_sub (closureEvaluation ε k) a b).trans (sub_eq_zero.mpr (hab k))))
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 
@@ -94,7 +96,8 @@ theorem zariskiClosure_pointRepresentation (c : TauCeti.Comodule ℂ C V) :
   change LinearMap.tensorComponent (closureEvaluation ε k).toLinearMap
     (TensorProduct.map LinearMap.id q.toCoalgHom.toLinearMap (c.coact v)) =
     LinearMap.tensorComponent (ε k).ofConv.toLinearMap (c.coact v)
-  rw [LinearMap.tensorComponent_map, LinearMap.id_apply]
+  refine (LinearMap.tensorComponent_map (closureEvaluation ε k).toLinearMap
+    (LinearMap.id : V →ₗ[ℂ] V) q.toCoalgHom.toLinearMap (c.coact v)).trans ?_
   have he : (closureEvaluation ε k).toLinearMap.comp q.toLinearMap = (ε k).ofConv.toLinearMap :=
     LinearMap.ext (closureEvaluation_mk ε k)
   exact congrArg (fun f ↦ LinearMap.tensorComponent f (c.coact v)) he

@@ -1,3 +1,4 @@
+import ClassicalFPP.SectionFiveExchangeUpperFibre
 import ClassicalFPP.SectionFiveExchangeAmbientGeometry
 
 /-! The normalized parabolic action on the two exchange planes. -/
@@ -15,7 +16,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFive
-attribute [local instance 100] LieRing.ofAssociativeRing
+attribute [local instance] LieRing.ofAssociativeRing
 attribute [local irreducible] quaternionicResidualOrdinarySymmetricCoefficient
 attribute [local irreducible] quaternionicLieCentralizerHopfIdeal
   TauCeti.GeneralLinear.coordinateHopfAlgebra
@@ -23,12 +24,6 @@ set_option allowUnsafeReducibility true in
 attribute [local irreducible] quaternionicResidualOrdinaryLevi
 
 variable (s m : ℕ) (e : Fin 2 ↪ Fin s)
-private local instance (r t : ℕ) : AddCommMonoid
-    (quaternionicSymplecticRealLie (signaturePlaneSign (Fin (r + t)) (Fin r))) :=
-  (quaternionicSymplecticRealLie _).toSubmodule.addCommMonoid
-private local instance (r t : ℕ) : AddCommGroup
-    (quaternionicSymplecticRealLie (signaturePlaneSign (Fin (r + t)) (Fin r))) :=
-  (quaternionicSymplecticRealLie _).toSubmodule.addCommGroup
 private local instance (r t : ℕ) : IsKilling ℝ
     (quaternionicSymplecticRealLie (signaturePlaneSign (Fin (r + t)) (Fin r))) :=
   quaternionicSymplecticRealLie_isKilling _ (signaturePlaneSign_square _ _)
@@ -42,13 +37,13 @@ section NormalizedCoefficient
 local notation "d₀" => quaternionicResidualRegularParameters s
 local notation "N" => quaternionicResidualOrdinaryNormalizedData s m d₀
 local notation "Z" lam => quaternionicResidualOrdinarySymmetricCoefficient s m lam
-local notation "χ" lam:max x:max => quaternionicResidualOrdinaryStandardParameters s m lam x
-local notation "W" lam:max x:max => pairCharacterTwist (χ lam x) ((N).inflationFunctor.obj (Z lam))
 local notation "Coord" => quaternionicResidualOrdinaryCompactCoordinates s m d₀
 private local instance : CommRing Coord := inferInstance
 private local instance : Algebra ℂ Coord := inferInstance
 private local instance : Module ℂ Coord := Algebra.toModule
 private local instance : HopfAlgebra ℂ Coord := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d₀).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d₀
 
 /-- The upper exchange parabolic maps to the actual normalized ordinary
 parabolic in arbitrary rank, with its original ambient inclusion. -/
@@ -82,19 +77,24 @@ theorem exchangeAmbientNormalizedParabolicHom_split
     quaternionicResidualOrdinarySplitParabolicElement_val] using
       exchangeAmbientLieHom_split s m e ![1, -1]
 
-attribute [local irreducible] quaternionicResidualOrdinaryNormalizedData
-
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
-
 /-- The normalized exchange action is the restriction of the actual
 inducing coefficient, including its original half-density and character. -/
-def exchangeAmbientNormalizedInducingAction
+abbrev exchangeAmbientNormalizedInducingAction
     (horder : Antitone (fun i ↦ d₀ (e i))) (lam : Weight s) (x : Fin s → ℝ) :
     exchangeUpperParabolic →ₗ⁅ℂ⁆ Module.End ℂ (Z lam).V :=
-  (W lam x).action.comp (exchangeAmbientNormalizedParabolicHom s m e horder)
+  exchangeUpperFibre s m (exchangeAmbientNormalizedParabolicHom s m e horder) lam x
 
-section NormalizedFibreScalar
+private theorem adjacent_parameters :
+    exchangeAmbientSplitParameters s e ![1, -1] =
+      Pi.single (e 0) (1 : ℝ) - Pi.single (e 1) (1 : ℝ) := by
+  simp [exchangeAmbientSplitParameters, Fin.sum_univ_two, Pi.single_neg, sub_eq_add_neg]
+
+private theorem split_adjacent_element (horder : Antitone (fun i ↦ d₀ (e i))) :
+    exchangeAmbientNormalizedParabolicHom s m e horder exchangeUpperSplit =
+      quaternionicResidualOrdinarySplitParabolicElement s m
+        (Pi.single (e 0) (1 : ℝ) - Pi.single (e 1) (1 : ℝ)) :=
+  (exchangeAmbientNormalizedParabolicHom_split s m e horder).trans
+    (congrArg (quaternionicResidualOrdinarySplitParabolicElement s m) (adjacent_parameters s e))
 
 /-- Every adjacent pair in the ascending original flag has the same
 normalized exchange scalar; all other inducing lines remain present. -/
@@ -102,20 +102,9 @@ theorem exchangeAmbientNormalizedInducingAction_adjacent_split
     (horder : Antitone (fun i ↦ d₀ (e i)))
     (hadj : (e 0).val = (e 1).val + 1) (lam : Weight s) (x : Fin s → ℝ) (z : (Z lam).V) :
     exchangeAmbientNormalizedInducingAction s m e horder lam x exchangeUpperSplit z =
-      (2 * ((x (e 0) : ℂ) - (x (e 1) : ℂ) + 2)) • z := by
-  have ht : exchangeAmbientSplitParameters s e ![1, -1] =
-      Pi.single (e 0) (1 : ℝ) - Pi.single (e 1) (1 : ℝ) := by
-    simp [exchangeAmbientSplitParameters, Fin.sum_univ_two, Pi.single_neg, sub_eq_add_neg]
-  have hs : (W lam x).action
-      (quaternionicResidualOrdinarySplitParabolicElement s m
-        (exchangeAmbientSplitParameters s e ![1, -1])) z =
-        (2 * ((x (e 0) : ℂ) - (x (e 1) : ℂ) + 2)) • z := by
-    simpa only [ht] using
-      quaternionicResidualOrdinaryNormalizedFibre_adjacent_split s m lam x (e 1) (e 0) hadj z
-  exact (congrArg (fun Y : (N).parabolicData.parabolic ↦ (W lam x).action Y z)
-    (exchangeAmbientNormalizedParabolicHom_split s m e horder)).trans hs
-
-end NormalizedFibreScalar
+      (2 * ((x (e 0) : ℂ) - (x (e 1) : ℂ) + 2)) • z :=
+  exchangeUpperFibre_split s m (exchangeAmbientNormalizedParabolicHom s m e horder)
+    lam x (e 1) (e 0) hadj z (split_adjacent_element s m e horder)
 
 /-- The entire upper exchange radical annihilates the same original
 normalized coefficient in arbitrary rank. -/
@@ -124,10 +113,8 @@ theorem exchangeAmbientNormalizedInducingAction_nil
     (lam : Weight s) (x : Fin s → ℝ) (Y : exchangeUpperNilradical) (z : (Z lam).V) :
     exchangeAmbientNormalizedInducingAction s m e horder.antitone lam x
       (LieSubalgebra.inclusion exchangeUpperNilradical_le Y) z = 0 := by
-  exact quaternionicResidualOrdinaryNormalizedFibre_radical_zero s m d₀ (Z lam) (χ lam x)
-    (exchangeAmbientNormalizedParabolicHom s m e horder.antitone
-      (LieSubalgebra.inclusion exchangeUpperNilradical_le Y))
-    (exchangeAmbientLieHom_nil_mem_radical s m e d₀ horder Y) z
+  exact exchangeUpperFibre_nil s m (exchangeAmbientNormalizedParabolicHom s m e horder.antitone)
+    lam x Y z (exchangeAmbientLieHom_nil_mem_radical s m e d₀ horder Y)
 
 end NormalizedCoefficient
 

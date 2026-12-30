@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.EnvelopingCoaction
 import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
 

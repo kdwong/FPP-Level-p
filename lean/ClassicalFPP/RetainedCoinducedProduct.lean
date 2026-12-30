@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoinductionExactness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothFiniteCoinduction
 import Mathlib.LinearAlgebra.TensorProduct.Map

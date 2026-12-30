@@ -1,5 +1,5 @@
 import ClassicalFPP.PositiveLowestQuotients
-import ClassicalFPP.SelectedInducingSummand
+import AlgebraicFPP.Symplectic.SupportedQuotient
 import ClassicalFPP.SectionFourSplitFlagEvaluation
 import ClassicalFPP.SectionFourOriginalCompactSemisimple
 import ClassicalFPP.SectionFourOriginalCompactWeightData
@@ -19,7 +19,7 @@ set_option cleanup.letToHave false
 set_option Elab.async false
 set_option backward.isDefEq.respectTransparency true
 set_option backward.isDefEq.respectTransparency.types true
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 680000
 set_option maxRecDepth 3000
 
 namespace ClassicalFPP.SectionFour
@@ -58,29 +58,26 @@ local notation "D" => originalNativeCompactWeightData n
 local notation "G" c:max χ:max =>
   ((lemma47SplitNormalizedData c).parameterFunctor χ (P₀).preservesBracket)
 
-variable (c : Fin n → ℝ) (T : GKModule.{0} (lemma47SplitLeviPair c))
-    (hT : T.HasFiniteIrreducibleSum)
+variable (c : Fin n → ℝ) (T : Representations.{0} (lemma47SplitLeviPair c))
+    (hT : T.LocallyFiniteSum)
 
 include hT in
 /-- At the initial parameter, a lowest type of a standard module
 already suffices to select a Langlands quotient. -/
 theorem split_quotient_at_lowest
     (χ : PairCharacter (lemma47SplitNormalizedData c).parabolicData.parabolicPair)
-    {X W : GKModule.{0} P}
+    {X W : Representations.{0} P}
     (δ : CompactType K) (hδ : (D).IsLowest X.coaction δ)
     (a : X ⟶ W) (e : X ≅ (G c χ).obj T)
-    (ha : ∀ {k : ℕ} {U : Fin k → GKModule.{0} (L c)} (b : Bicone U),
+    (ha : ∀ {k : ℕ} {U : Fin k → Representations.{0} (L c)} (b : Bicone U),
       (∀ i, (U i).IsIrreducible) → ∀ (f : T ≅ b.pt) (i : Fin k),
       PositiveLanglandsImage D
         ((G c χ).map (b.ι i ≫ f.inv) ≫ e.inv ≫ a)) :
-    ∃ (Q : GKModule.{0} P) (q : X ⟶ Q), Function.Surjective (GKModule.linearMap q) ∧
+    ∃ (Q : Representations.{0} P) (q : X ⟶ Q), Function.Surjective (Representations.linearMap q) ∧
       Q.IsIrreducible ∧ HasFiniteMultiplicities Q.coaction ∧ (D).IsLowest Q.coaction δ := by
-  obtain ⟨k, U, b, ⟨hb⟩, hi, ⟨f⟩⟩ := hT
+  obtain ⟨k, U, b, f, hi, i, h⟩ := split_summand_for_lowest c T hT χ e hδ
   let E' := e ≪≫ (G c χ).mapIso f
   have hred := originalCompact_isLinearlyReductive n
-  obtain ⟨i, h⟩ := initial_lowest_summand ((G c χ).mapBicone b)
-    ((lemma47SplitNormalizedData c).parameterFunctor_tempered_bilimit χ (P₀).preservesBracket b hb)
-    E' hred hδ
   refine quotient_on_lowest_summand ((G c χ).mapBicone b) E' hred i a ?_ h
   change PositiveLanglandsImage D
     ((G c χ).map (b.ι i) ≫ ((G c χ).map f.inv ≫ e.inv) ≫ a)
@@ -94,21 +91,22 @@ literally the given representation. -/
 theorem split_extend_lowest_quotient {V : Type} (o : V)
     (χ : V → PairCharacter (lemma47SplitNormalizedData c).parabolicData.parabolicPair)
     (hχ : ∀ v, ((χ v).value : B c) = 1)
-    {X W : V → GKModule.{0} P} {Q₀ : GKModule.{0} P}
+    {X W : V → Representations.{0} P} {Q₀ : Representations.{0} P}
     (δ : CompactType K) (hQ : Q₀.IsIrreducible)
     (hδ : (D).IsLowest Q₀.coaction δ)
-    (q₀ : X o ⟶ Q₀) (hq : Function.Surjective (GKModule.linearMap q₀))
+    (q₀ : X o ⟶ Q₀) (hq : Function.Surjective (Representations.linearMap q₀))
     (a : ∀ v, X v ⟶ W v) (e : ∀ v, X v ≅ (G c (χ v)).obj T)
-    (ha : ∀ v {k : ℕ} {U : Fin k → GKModule.{0} (L c)} (b : Bicone U),
+    (ha : ∀ v {k : ℕ} {U : Fin k → Representations.{0} (L c)} (b : Bicone U),
       (∀ i, (U i).IsIrreducible) → ∀ (f : T ≅ b.pt) (i : Fin k),
       PositiveLanglandsImage D
         ((G c (χ v)).map (b.ι i ≫ f.inv) ≫ (e v).inv ≫ a v)) :
-    ∃ (Q : V → GKModule.{0} P) (q : ∀ v, X v ⟶ Q v),
-      Q o = Q₀ ∧ (∀ v, Function.Surjective (GKModule.linearMap (q v))) ∧
+    ∃ (Q : V → Representations.{0} P) (q : ∀ v, X v ⟶ Q v),
+      Q o = Q₀ ∧ (∀ v, Function.Surjective (Representations.linearMap (q v))) ∧
       (∀ v, (Q v).IsIrreducible) ∧ (∀ v, HasFiniteMultiplicities (Q v).coaction) ∧
       (∀ v, (D).IsLowest (Q v).coaction δ) := by
   classical
-  obtain ⟨k, U, b, ⟨hb⟩, hi, ⟨f⟩⟩ := hT
+  obtain ⟨k, U, b, f, hi, i, hs⟩ :=
+    split_summand_for_quotient c T hT (χ o) (e o) q₀ hq hQ
   let F := fun v ↦ G c (χ v)
   let E' := fun v ↦ e v ≪≫ (F v).mapIso f
   have hred := originalCompact_isLinearlyReductive n
@@ -116,12 +114,11 @@ theorem split_extend_lowest_quotient {V : Type} (o : V)
       PositiveLanglandsImage D (((F v).mapBicone b).ι i ≫ (E' v).inv ≫ a v) := by
     change PositiveLanglandsImage D ((F v).map (b.ι i) ≫ ((F v).map f.inv ≫ (e v).inv) ≫ a v)
     simpa only [F, Functor.map_comp, Category.assoc] using ha v b hi f i
-  obtain ⟨hfin, i, h⟩ := initial_lowest_summand_of_quotient ((F o).mapBicone b)
-    ((lemma47SplitNormalizedData c).parameterFunctor_tempered_bilimit (χ o) (P₀).preservesBracket b hb)
-    (E' o) hred (a o) (hl o) q₀ hq hQ hδ
+  have hfin := (hl o i).quotient_admissible _ hs hQ
+  have h := (hl o i).sourceLowest_of_quotient _ hs hQ hred δ hδ
   have hv (v : V) :
-      ∃ (Y : GKModule.{0} P) (q : X v ⟶ Y),
-        (v = o → Y = Q₀) ∧ Function.Surjective (GKModule.linearMap q) ∧
+      ∃ (Y : Representations.{0} P) (q : X v ⟶ Y),
+        (v = o → Y = Q₀) ∧ Function.Surjective (Representations.linearMap q) ∧
         Y.IsIrreducible ∧ HasFiniteMultiplicities Y.coaction ∧ (D).IsLowest Y.coaction δ := by
     by_cases ho : v = o
     · subst v

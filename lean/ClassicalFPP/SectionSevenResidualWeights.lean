@@ -1,3 +1,4 @@
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionSevenRetained
 import ClassicalFPP.SectionSevenResidualShift
 import ClassicalFPP.SectionSevenTransfer
@@ -6,6 +7,7 @@ import ClassicalFPP.SectionSevenTransfer
 removing the exterior determinant shift. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra Langlands.RealCoveringGroups
 open ClassicalFPP.SectionSix
 open scoped Classical TensorProduct
@@ -24,18 +26,18 @@ theorem coordinate_of_vanishing {H : Type} [AddCommGroup H] [Module ℂ H]
 
 theorem spin_rows_repr {a b : ℕ} {A g : Type}
     [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℝ g]
-    [FiniteDimensional ℝ g] [IsSemisimple ℝ g] {P : CartanPair A g}
+    [FiniteDimensional ℝ g] [IsSemisimple ℝ g] {P : CartanPair A g} [ρP : P.pairCoordinates.Presentation]
     {D : CompactWeightData P} (e : Basis (Fin a ⊕ Fin b) ℂ (Dual ℂ D.h))
     (α : Weight a) (β : Weight b) (i : Fin a ⊕ Fin b) :
     e.repr (spinRows e α β) i = ((Sum.elim α β i : ℕ) : ℂ) + 1/2 := by
   rw [spinRows,shiftedRows,realCoordinateWeightMap_coefficients]
   rcases i with i | j <;> simp
 
-variable {a b ε δ : ℕ} 
+variable {a b ε δ : ℕ}
   {A₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [FiniteDimensional ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
   [IsSemisimple ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
-  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b)))
+  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))) [ρP : P.pairCoordinates.Presentation]
   (hθ : P.theta = signatureRealCartan (Fin ε) (Fin a) (Fin δ) (Fin b))
   (D : CompactWeightData P)
   (hD : D.h = signatureStandardCompactCartan (Fin ε) (Fin a) (Fin δ) (Fin b) P)
@@ -49,12 +51,12 @@ local notation "J" => OrthogonalCompactIndex (Fin ε) (Fin a) (Fin δ) (Fin b)
 local notation "color" => orthogonalRowColor (Fin ε) (Fin a) (Fin δ) (Fin b)
 
 variable [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
-  {B V : Type} [CommRing B] [HopfAlgebra ℂ B]
-  [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction P V}
-  {Q : ProperThetaStableParabolic P B} (C : BottomLayerCartan D Q)
+  {B : Type} [CommRing B] [HopfAlgebra ℂ B]
+  {X : HC.{0} ρP.pair}
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
   {α : Weight a} {β : Weight b} {lam : Dual ℂ D.h}
 
-theorem residual_coordinate (Z : CorrespondingLeviDatum C X (spinRows (e₀) α β) lam)
+theorem residual_coordinate (Z : ABPTV.CorrespondingLeviDatum C X (spinRows (e₀) α β) lam)
     (i : Fin a ⊕ Fin b) (hi : ((e₀) i C.compactGrading).re = 0) :
     (e₀).repr Z.lowestWeight i = ((Sum.elim α β i : ℕ) : ℂ) + 1/2 := by
   have hs := exterior_shift_coordinate (Fin ε) (Fin a) (Fin δ) (Fin b) P D hθ hD Q C i hi
@@ -63,7 +65,7 @@ theorem residual_coordinate (Z : CorrespondingLeviDatum C X (spinRows (e₀) α 
 /-- On the entire zero block the corresponding Levi weight is
 spin, including the two even half-spin cases in the chosen orientations. -/
 theorem minimal_residual_weight (ha : Antitone α) (hb : Antitone β) (hε : ε ≤ 1) (hδ : δ ≤ 1)
-    (Z : CorrespondingLeviDatum C X (spinRows (e₀) α β) lam)
+    (Z : ABPTV.CorrespondingLeviDatum C X (spinRows (e₀) α β) lam)
     (hg : ∀ i, ((e₀) i C.compactGrading).re = contents α β ε δ (.inl i))
     (i : Fin a ⊕ Fin b) (hi : contents α β ε δ (.inl i) = 0) :
     (e₀).repr C.noncompactShift i = 0 ∧ (e₀).repr Z.lowestWeight i = 1/2 := by

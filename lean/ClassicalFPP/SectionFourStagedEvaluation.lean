@@ -17,12 +17,12 @@ universe u
 variable {A B C g h l : Type u}
   [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B] [CommRing C] [HopfAlgebra ℂ C]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h] [LieRing l] [LieAlgebra ℂ l]
-  {P : PairCoordinates A g} {Q : PairCoordinates C h} {L : PairCoordinates B l}
+  {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates C h} [Q.Presentation] {L : GKCoordinates B l} [L.Presentation]
   (O : NormalizedData P Q) (M : NormalizedData Q L)
   (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
   (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
   (χ : PairCharacter O.parabolicData.parabolicPair)
-  (ξ : PairCharacter M.parabolicData.parabolicPair) (Z : GKModule.{u} L)
+  (ξ : PairCharacter M.parabolicData.parabolicPair) (Z : Representations.{u} L)
 
 local notation "T" => (M.parameterFunctor ξ hQ).obj Z
 local notation "S" => (O.parameterFunctor χ hP).obj (T)
@@ -46,7 +46,7 @@ local notation:arg "dN" x:arg => N.halfDensity.differential x + ν.differential 
 /-- An isomorphism of normalized inductions taking direct evaluation to
 the composite of the two inducing evaluations. -/
 def StagedEvaluation : Prop :=
-  ∃ E : S₀ ≅ S, ((e₁).comp (e₂)).comp (GKModule.linearMap E.hom) = e₀
+  ∃ E : S₀ ≅ S, ((e₁).comp (e₂)).comp (Representations.linearMap E.hom) = e₀
 
 /-- The normalized induction-in-stages theorem with its evaluation identity
 kept together under specialization to a split flag. -/

@@ -13,7 +13,7 @@ attribute [local instance] LieRing.ofAssociativeRing
 universe u v
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-  {P : PairCoordinates A g} {L : PairCoordinates B l}
+  {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
   {h : Type v} [LieRing h] [LieAlgebra ℂ h]
 
 /-- Half the trace on the actual relative nilradical along a specified

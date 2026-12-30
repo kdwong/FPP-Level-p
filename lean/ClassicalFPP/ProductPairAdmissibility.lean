@@ -25,7 +25,7 @@ universe u
 section OnePair
 
 variable {A g G : Type u} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℂ g] [Group G]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A) g} (M : GKModule.{u} P)
+  {P : GKCoordinates (ℂ ⊗[ℝ] A) g} [R : P.Presentation] (M : Representations.{u} P)
   (ε : G →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
   (hε : SeparatingPointFamily fun k ↦ (ε k).ofConv)
 
@@ -72,7 +72,14 @@ private theorem pair_finiteGeneration_of_irreducible (hM : M.IsIrreducible) :
     exact ⟨atPoint (ε k).ofConv P.adjoint X,
       LinearMap.ext fun v ↦ M.atPoint_action (ε k).ofConv X v⟩
   · rw [algebraActionRepresentation_jointActionCompactHom]
-    exact rationalRestriction_locallyFinite M.coaction ε
+    apply ComplexAffineGroup.locallyFinite_of_orbits
+    intro v
+    obtain ⟨S,hv,hS⟩ := M.isGK.1.1 v
+    refine ⟨S.toSubmodule,hS,fun k ↦ ?_⟩
+    obtain ⟨a,ha⟩ := R.point_surjective (ε k).ofConv
+    change atPoint (ε k).ofConv M.coaction v ∈ S.toSubmodule
+    rw [← ha,← R.action_apply,Representations.action_coaction]
+    exact S.apply_mem_toSubmodule a hv
 
 end OnePair
 
@@ -80,8 +87,8 @@ section Product
 
 variable {A B g h G H : Type u} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℝ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h] [Group G] [Group H]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A) g} {Q : PairCoordinates (ℂ ⊗[ℝ] B) h}
-  (M : GKModule.{u} P) (N : GKModule.{u} Q)
+  {P : GKCoordinates (ℂ ⊗[ℝ] A) g} [P.Presentation] {Q : GKCoordinates (ℂ ⊗[ℝ] B) h} [Q.Presentation]
+  (M : Representations.{u} P) (N : Representations.{u} Q)
   (ε₁ : G →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
   (ε₂ : H →* WithConv ((ℂ ⊗[ℝ] B) →ₐ[ℂ] ℂ))
   (h₁ : SeparatingPointFamily fun k ↦ (ε₁ k).ofConv)

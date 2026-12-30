@@ -90,9 +90,9 @@ universe u
 
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-  {P : PairCoordinates A g} {L : PairCoordinates B l}
+  {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
   (N : NormalizedData P L) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-  (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{u} L)
+  (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{u} L)
   {K C E H : Type*} [Group K] [Group C] [TopologicalSpace K]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [ChartedSpace H K]
   {U : Type u} [AddCommGroup U] [Module ℂ U]

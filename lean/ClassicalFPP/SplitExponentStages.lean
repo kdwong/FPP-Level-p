@@ -58,7 +58,7 @@ local notation "M" => lemma47SplitNormalizedData c
 entire parameter is an outer twist. The relative inducing
 character then has zero differential. -/
 theorem splitStage_iso_of_outer_exponent (h : ∀ i j, w c i < w c j → w d i < w d j)
-    (Z : GKModule.{0} (L d)) (u : Fin n → ℝ)
+    (Z : Representations.{0} (L d)) (u : Fin n → ℝ)
     (ν : PairCharacter (N).parabolicData.parabolicPair)
     (hν : SplitExponent (D := fullLeviFibre d Z) (N) ν u)
     (ψ : ℝ → ℂ) (hψ : ∀ t, ψ (-t) = -ψ t) (hu : ∀ i, ψ (c i) = (u i : ℂ)) :

@@ -1,5 +1,5 @@
 import ClassicalFPP.AlgebraicKnappStein
-import ClassicalFPP.CompactMultiplicityOneQuotients
+import ClassicalFPP.PrescribedMultiplicityOneQuotients
 import ClassicalFPP.ExternalOrdinaryInduction
 import ClassicalFPP.RationalFirstLevelTransport
 import ClassicalFPP.SectionThreePrescribedLongImage
@@ -14,20 +14,20 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits TauCeti.Comodule
 open scoped TensorProduct
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 
 variable {A₀ : Type*} [CommRing A₀] [HopfAlgebra ℝ A₀]
   {g : Type*} [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation]
 
 local notation "A" => ℂ ⊗[ℝ] A₀
 
 /-- Compact multiplicity is preserved by an isomorphism of the actual
 algebraic joint modules. -/
 theorem compactMultiplicity_finrank_eq_of_iso (δ : CompactType A₀)
-    {X Y : GKModule.{u} P} (e : X ≅ Y) :
+    {X Y : Representations.{u} P} (e : X ≅ Y) :
     letI := δ.action
     letI := X.coaction
     letI := Y.coaction
@@ -52,8 +52,8 @@ theorem compactMultiplicity_finrank_eq_of_iso (δ : CompactType A₀)
 retaining the lowest compact type. The factorization commutes with the
 given quotient map. -/
 theorem prescribedQuotient_selects_summand
-    {I : Type*} [Fintype I] {S : I → GKModule.{u} P} (b : Bicone S) (hb : b.IsBilimit)
-    {J : GKModule.{u} P} (q : b.pt ⟶ J) (hq : Function.Surjective (linearMap q))
+    {I : Type*} [Fintype I] {S : I → Representations.{u} P} (b : Bicone S) (hb : b.IsBilimit)
+    {J : Representations.{u} P} (q : b.pt ⟶ J) (hq : Function.Surjective (linearMap q))
     (hJ : J.IsIrreducible) (hred : RationalComodule.IsLinearlyReductive.{u} A)
     (δ : CompactType A₀) (hδ : δ.Occurs J.coaction)
     (hm : letI := δ.action; letI := b.pt.coaction
@@ -153,13 +153,13 @@ theorem prescribedQuotient_selects_summand
 /-- The direct sum of morphisms between the corresponding summands
 of two finite bicones. -/
 def biconeSummandMap
-    {I : Type*} [Fintype I] {S T : I → GKModule.{u} P}
+    {I : Type*} [Fintype I] {S T : I → Representations.{u} P}
     (b : Bicone S) (c : Bicone T) (f : ∀ i, S i ⟶ T i) : b.pt ⟶ c.pt :=
   ∑ i : I, b.π i ≫ f i ≫ c.ι i
 
 @[reassoc]
 theorem biconeSummandMap_inclusion
-    {I : Type*} [Fintype I] {S T : I → GKModule.{u} P}
+    {I : Type*} [Fintype I] {S T : I → Representations.{u} P}
     (b : Bicone S) (c : Bicone T) (f : ∀ i, S i ⟶ T i) (i : I) :
     b.ι i ≫ biconeSummandMap b c f = f i ≫ c.ι i := by
   classical
@@ -172,7 +172,7 @@ theorem biconeSummandMap_inclusion
 /-- A parabolic operator commuting with the projection onto the selected
 summand restricts to a morphism on that summand. -/
 theorem restrict_to_tempered_summand
-    {I : Type*} {S S' : I → GKModule.{u} P} (b : Bicone S) (b' : Bicone S') (i : I)
+    {I : Type*} {S S' : I → Representations.{u} P} (b : Bicone S) (b' : Bicone S') (i : I)
     (a : b.pt ⟶ b'.pt)
     (h : (b.π i ≫ b.ι i) ≫ a = a ≫ (b'.π i ≫ b'.ι i)) :
     ∃ aᵢ : S i ⟶ S' i, b.ι i ≫ a = aᵢ ≫ b'.ι i := by
@@ -184,7 +184,7 @@ theorem restrict_to_tempered_summand
 /-- Naturality on the tempered coefficient gives the two equivalent
 descriptions of the full operator projected onto the selected image. -/
 theorem project_to_tempered_summand
-    {I : Type*} {S S' : I → GKModule.{u} P} (b : Bicone S) (b' : Bicone S') (i : I)
+    {I : Type*} {S S' : I → Representations.{u} P} (b : Bicone S) (b' : Bicone S') (i : I)
     (f : b.pt ⟶ b'.pt)
     (h : (b.π i ≫ b.ι i) ≫ f = f ≫ (b'.π i ≫ b'.ι i)) :
     let a := b.ι i ≫ f ≫ b'.π i
@@ -206,8 +206,8 @@ long quotient by the projection onto the selected summand. The extended
 quotient is identified with the originally prescribed quotient, with
 equality of the maps from the whole induced module. -/
 theorem exists_prescribedQuotientIso_of_selected_longImage
-    {I : Type*} [Fintype I] {S W : I → GKModule.{u} P} (b : Bicone S) (hb : b.IsBilimit)
-    {J : GKModule.{u} P} (q : b.pt ⟶ J) (hq : Function.Surjective (linearMap q))
+    {I : Type*} [Fintype I] {S W : I → Representations.{u} P} (b : Bicone S) (hb : b.IsBilimit)
+    {J : Representations.{u} P} (q : b.pt ⟶ J) (hq : Function.Surjective (linearMap q))
     (hJ : J.IsIrreducible) (hred : RationalComodule.IsLinearlyReductive.{u} A)
     (δ : CompactType A₀) (hδ : δ.Occurs J.coaction)
     (hm : letI := δ.action; letI := b.pt.coaction
@@ -247,7 +247,7 @@ theorem exists_prescribedQuotientIso_of_selected_longImage
   rw [← hqv, ← hImage, ← map_zero (linearMap E.hom)]
   exact hEinj.eq_iff.symm
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations
 
 namespace ClassicalFPP.OrdinaryInduction.NormalizedData
 
@@ -256,14 +256,14 @@ universe u
 
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A]
   [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-  {P : PairCoordinates A g} {L : PairCoordinates B l}
+  {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
 
 /-- A finite tempered decomposition in the inducing Levi induces the
 corresponding decomposition of the ordinary algebraic module. -/
 def parameterFunctor_tempered_bilimit
     (N : NormalizedData P L) (χ : PairCharacter N.parabolicData.parabolicPair)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    {I : Type*} [Fintype I] {Z : I → GKModule.{u} L} (b : Bicone Z) (hb : b.IsBilimit) :
+    {I : Type*} [Fintype I] {Z : I → Representations.{u} L} (b : Bicone Z) (hb : b.IsBilimit) :
     ((N.parameterFunctor χ hP).mapBicone b).IsBilimit := by
   classical
   let F := N.parameterFunctor χ hP
@@ -276,10 +276,10 @@ def parameterFunctor_tempered_bilimit
 /-- The finite direct-sum conclusion of the tempered decomposition
 theorem for the indicated actual ordinary module at zero. A witness is
 supplied only for a datum in the scope of the real Knapp–Stein theorem. -/
-def KnappSteinTemperedDecomposition {P : PairCoordinates A g} {L : PairCoordinates B l}
+def KnappSteinTemperedDecomposition {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : NormalizedData P L) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    {a : Type u} [AddCommGroup a] [Module ℂ a] (S : SplitData N a) (Z : GKModule.{u} L) : Prop :=
-  ∃ (d : ℕ) (U : Fin d → GKModule.{u} P) (b : Bicone U),
+    {a : Type u} [AddCommGroup a] [Module ℂ a] (S : SplitData N a) (Z : Representations.{u} L) : Prop :=
+  ∃ (d : ℕ) (U : Fin d → Representations.{u} P) (b : Bicone U),
     Nonempty b.IsBilimit ∧ (∀ i, (U i).IsIrreducible) ∧
       Nonempty (((N.parameterFunctor (S.character 0) hP).obj Z) ≅ b.pt)
 
@@ -289,17 +289,17 @@ Each ambient inclusion and projection is induced by the same map of
 the intermediate coefficient. -/
 theorem parameterFunctor_exists_tempered_bicone
     {D k : Type u} [CommRing D] [HopfAlgebra ℂ D] [LieRing k] [LieAlgebra ℂ k]
-    {Q : PairCoordinates D k} {P : PairCoordinates A g} {L : PairCoordinates B l}
+    {Q : GKCoordinates D k} [Q.Presentation] {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : NormalizedData P Q) (M : NormalizedData Q L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
-    {a : Type u} [AddCommGroup a] [Module ℂ a] (S : SplitData M a) (Z : GKModule.{u} L)
+    {a : Type u} [AddCommGroup a] [Module ℂ a] (S : SplitData M a) (Z : Representations.{u} L)
     (hKS : KnappSteinTemperedDecomposition M hQ S Z)
     {Λ : Type*} (χ : Λ → PairCharacter N.parabolicData.parabolicPair)
-    (X : Λ → GKModule.{u} P)
+    (X : Λ → Representations.{u} P)
     (hs : ∀ v, Nonempty (X v ≅ (N.parameterFunctor (χ v) hP).obj
       ((M.parameterFunctor (S.character 0) hQ).obj Z))) :
-    ∃ (d : ℕ) (U : Fin d → GKModule.{u} Q) (b : Bicone U),
+    ∃ (d : ℕ) (U : Fin d → Representations.{u} Q) (b : Bicone U),
       (∀ i, (U i).IsIrreducible) ∧
       ∃ e : ∀ v, X v ≅ ((N.parameterFunctor (χ v) hP).mapBicone b).pt,
         ∀ v, Nonempty (((N.parameterFunctor (χ v) hP).mapBicone b).IsBilimit) := by
@@ -315,7 +315,7 @@ universe u
 
 variable {A₀ g₀ : Type*} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
-  {P : CartanPair A₀ g₀}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
 
 local notation "A" => ℂ ⊗[ℝ] A₀
 
@@ -324,41 +324,41 @@ deformation. The kernel is the unique maximal proper pair submodule of
 the standard module. Existence and retention of lowest compact types
 are the Langlands--Vogan input (AVTV, Proposition 6.6(2)). -/
 structure PositiveLanglandsImage (D : CompactWeightData P)
-    {X W : GKModule.{u} P.pairCoordinates} (a : X ⟶ W) : Prop where
-  irreducible : (GKModule.intertwinerImage a).IsIrreducible
-  admissible : HasFiniteMultiplicities (GKModule.intertwinerImage a).coaction
-  uniqueKernel : ∀ {Y : GKModule.{u} P.pairCoordinates} (q : X ⟶ Y),
-    Function.Surjective (GKModule.linearMap q) → Y.IsIrreducible →
-      (GKModule.linearMap a).ker = (GKModule.linearMap q).ker
+    {X W : Representations.{u} P.pairCoordinates} (a : X ⟶ W) : Prop where
+  irreducible : (Representations.intertwinerImage a).IsIrreducible
+  admissible : HasFiniteMultiplicities (Representations.intertwinerImage a).coaction
+  uniqueKernel : ∀ {Y : Representations.{u} P.pairCoordinates} (q : X ⟶ Y),
+    Function.Surjective (Representations.linearMap q) → Y.IsIrreducible →
+      (Representations.linearMap a).ker = (Representations.linearMap q).ker
   existsLowest : ∃ σ, D.IsLowest X.coaction σ
   retainsLowest : ∀ σ, D.IsLowest X.coaction σ →
-    σ.Occurs (GKModule.intertwinerImage a).coaction
+    σ.Occurs (Representations.intertwinerImage a).coaction
 
 namespace PositiveLanglandsImage
 
-variable {D : CompactWeightData P} {X W Y : GKModule.{u} P.pairCoordinates} {a : X ⟶ W}
+variable {D : CompactWeightData P} {X W Y : Representations.{u} P.pairCoordinates} {a : X ⟶ W}
 
 /-- The positive standard image can be viewed in the full opposite
 induction by composing with the injective map of the inducing summand. -/
 theorem comp_injective (ha : PositiveLanglandsImage D a) (i : W ⟶ Y)
-    (hi : Function.Injective (GKModule.linearMap i)) : PositiveLanglandsImage D (a ≫ i) := by
-  obtain ⟨e, _⟩ := GKModule.exists_intertwinerImageIso_of_factorization (𝟙 X) a i
-    (by rw [GKModule.linearMap_id]; exact Function.surjective_id) hi
-  let W₁ := GKModule.intertwinerImage (a ≫ i)
-  let W₀ := GKModule.intertwinerImage a
+    (hi : Function.Injective (Representations.linearMap i)) : PositiveLanglandsImage D (a ≫ i) := by
+  obtain ⟨e, _⟩ := Representations.exists_intertwinerImageIso_of_factorization (𝟙 X) a i
+    (by rw [Representations.linearMap_id]; exact Function.surjective_id) hi
+  let W₁ := Representations.intertwinerImage (a ≫ i)
+  let W₀ := Representations.intertwinerImage a
   have e' : W₁ ≅ W₀ := by simpa only [W₁, W₀, Category.id_comp] using e
   letI := W₀.coaction
   letI := W₁.coaction
-  let l := GKModule.toComoduleHom (GKModule.morphism_intertwines e'.hom)
-  let r := GKModule.toComoduleHom (GKModule.morphism_intertwines e'.inv)
+  let l := Representations.toComoduleHom (Representations.morphism_intertwines e'.hom)
+  let r := Representations.toComoduleHom (Representations.morphism_intertwines e'.inv)
   have hr : Function.LeftInverse r l := fun v ↦
-    LinearMap.congr_fun (congrArg GKModule.linearMap e'.hom_inv_id) v
+    LinearMap.congr_fun (congrArg Representations.linearMap e'.hom_inv_id) v
   have hl : Function.RightInverse r l := fun v ↦
-    LinearMap.congr_fun (congrArg GKModule.linearMap e'.inv_hom_id) v
-  have hk : (GKModule.linearMap (a ≫ i)).ker = (GKModule.linearMap a).ker := by
+    LinearMap.congr_fun (congrArg Representations.linearMap e'.inv_hom_id) v
+  have hk : (Representations.linearMap (a ≫ i)).ker = (Representations.linearMap a).ker := by
     ext v
-    change GKModule.linearMap i (GKModule.linearMap a v) = 0 ↔ GKModule.linearMap a v = 0
-    rw [← map_zero (GKModule.linearMap i), hi.eq_iff]
+    change Representations.linearMap i (Representations.linearMap a v) = 0 ↔ Representations.linearMap a v = 0
+    rw [← map_zero (Representations.linearMap i), hi.eq_iff]
   refine ⟨?_, ?_, fun q hq hY ↦ hk.trans (ha.uniqueKernel q hq hY), ha.existsLowest, ?_⟩
   · letI : Nontrivial W₀.V := ha.irreducible.1
     refine ⟨(Function.LeftInverse.injective hl).nontrivial, fun S hS ↦ ?_⟩
@@ -366,7 +366,7 @@ theorem comp_injective (ha : PositiveLanglandsImage D a) (i : W ⟶ Y)
       intro Z v hv
       obtain ⟨w, hw, rfl⟩ := TauCeti.Subcomodule.mem_map.mp hv
       exact TauCeti.Subcomodule.mem_map.mpr ⟨W₁.action Z w, hS Z w hw,
-        (GKModule.morphism_intertwines e'.hom).1 Z w⟩
+        (Representations.morphism_intertwines e'.hom).1 Z w⟩
     rcases ha.irreducible.2 (S.map l) hs with hb | ht
     · left
       apply le_antisymm _ bot_le
@@ -398,36 +398,36 @@ standard module. Indeed its cost is bounded above by that of a lowest
 standard type, which survives the long operator. The isomorphism with
 the prescribed quotient is induced by equality of the actual kernels. -/
 theorem sourceLowest_of_quotient (ha : PositiveLanglandsImage D a)
-    (q : X ⟶ Y) (hq : Function.Surjective (GKModule.linearMap q))
+    (q : X ⟶ Y) (hq : Function.Surjective (Representations.linearMap q))
     (hY : Y.IsIrreducible) (hred : RationalComodule.IsLinearlyReductive.{u} A)
     (δ : CompactType A₀) (hδ : D.IsLowest Y.coaction δ) : D.IsLowest X.coaction δ := by
-  obtain ⟨e, _⟩ := GKModule.exists_quotientIso_of_ker_eq (GKModule.intertwinerToImage a) q
-    (GKModule.intertwinerToImage_surjective a) hq
-    ((GKModule.ker_intertwinerToImage a).trans (ha.uniqueKernel q hq hY))
-  let k := GKModule.toComoduleHom (GKModule.morphism_intertwines e.hom)
+  obtain ⟨e, _⟩ := Representations.exists_quotientIso_of_ker_eq (Representations.intertwinerToImage a) q
+    (Representations.intertwinerToImage_surjective a) hq
+    ((Representations.ker_intertwinerToImage a).trans (ha.uniqueKernel q hq hY))
+  let k := Representations.toComoduleHom (Representations.morphism_intertwines e.hom)
   have hk : Function.Bijective k := by
     constructor
     · intro x y h
-      have h₁ (z : (GKModule.intertwinerImage a).V) :
-          GKModule.linearMap e.inv (k z) = z :=
-        LinearMap.congr_fun (congrArg GKModule.linearMap e.hom_inv_id) z
+      have h₁ (z : (Representations.intertwinerImage a).V) :
+          Representations.linearMap e.inv (k z) = z :=
+        LinearMap.congr_fun (congrArg Representations.linearMap e.hom_inv_id) z
       rw [← h₁ x, ← h₁ y, h]
     · intro y
-      exact ⟨GKModule.linearMap e.inv y,
-        LinearMap.congr_fun (congrArg GKModule.linearMap e.inv_hom_id) y⟩
-  have h: D.IsLowest (GKModule.intertwinerImage a).coaction δ :=
-    (isLowest_iff_of_bijectiveRationalHom D (GKModule.intertwinerImage a).coaction Y.coaction k hk δ).mpr hδ
+      exact ⟨Representations.linearMap e.inv y,
+        LinearMap.congr_fun (congrArg Representations.linearMap e.inv_hom_id) y⟩
+  have h: D.IsLowest (Representations.intertwinerImage a).coaction δ :=
+    (isLowest_iff_of_bijectiveRationalHom D (Representations.intertwinerImage a).coaction Y.coaction k hk δ).mpr hδ
   obtain ⟨hI, μ, hμ, hmin⟩ := h
   obtain ⟨σ, hσ⟩ := ha.existsLowest
   have hσI := ha.retainsLowest σ hσ
   obtain ⟨_, β, hβ, hminX⟩ := hσ
   letI := δ.action
   letI := X.coaction
-  letI := (GKModule.intertwinerImage a).coaction
+  letI := (Representations.intertwinerImage a).coaction
   obtain ⟨j, hj⟩ := hI
   obtain ⟨l, hl⟩ := RationalComodule.postcompose_surjective hred
-    (GKModule.toComoduleHom (GKModule.morphism_intertwines (GKModule.intertwinerToImage a)))
-    (GKModule.intertwinerToImage_surjective a) j
+    (Representations.toComoduleHom (Representations.morphism_intertwines (Representations.intertwinerToImage a)))
+    (Representations.intertwinerToImage_surjective a) j
   have hl₀ : l.toLinearMap ≠ 0 := by
     intro hzero
     have hl₁ : l = 0 := Hom.ext fun x ↦ by

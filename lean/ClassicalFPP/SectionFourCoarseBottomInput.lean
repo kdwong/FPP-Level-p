@@ -1,7 +1,10 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourCoarseBottomLayer
 import ClassicalFPP.SectionFourOriginalBottomInput
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped Classical TensorProduct
 
@@ -14,8 +17,8 @@ namespace ClassicalFPP.SectionFour
 
 attribute [local instance] LieRing.ofAssociativeRing
 variable (n : ℕ)
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   isKilling_complexification
 local notation "P" => originalSymplecticCartanPair n
 local notation "D" => originalNativeCompactWeightData n
@@ -42,10 +45,10 @@ theorem coarseContentBottomCartan_contains :
   exact (originalNativeCompactWeightForm_full_root n (signedContent μ) α) ▸ hα
 
 /-- The supplied Theorem 2.3 applies directly to the merged unitary Levi. -/
-def coarseContentBottomLayerInput {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction (P) V) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
-    (hX : X.IsIrreducible) (hlow : (D).IsLowest X.compactAction δ)
-    (hδ : (D).IsHighestWeight δ (ω (fun i ↦ (μ i : ℂ)))) : BottomLayerInput (C) X where
+def coarseContentBottomLayerInput
+    (X : HC.{0} (splitSymplecticPresentation n).pair) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible) (hlow : (D).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
+    (hδ : (D).IsHighestWeight δ (ω (fun i ↦ (μ i : ℂ)))) : ABPTV.BottomLayerInput (C) X where
   lowestType := δ
   weight := ω (fun i ↦ (μ i : ℂ))
   lambdaA := ω (fun i ↦ (signedContent μ i : ℂ))

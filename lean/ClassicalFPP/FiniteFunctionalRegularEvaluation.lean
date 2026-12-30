@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.Algebra.Module.Submodule.Union
 
 /-! A finite family of distinct linear functionals can be separated at one vector. -/

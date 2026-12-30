@@ -1,3 +1,4 @@
+import AlgebraicFPP.UnitaryChainSigns
 import ClassicalFPP.SectionSevenChains
 import ClassicalFPP.SectionSevenNeighbors
 import ClassicalFPP.SectionThreeUnitary
@@ -37,13 +38,13 @@ theorem reflected_gap (hc : d.IsFundamental) {l r : ℝ} (gap : d.AvoidsGap l r)
   exact neg_le_neg (high _)
 
 variable {A g : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A) g} {F : UnitarySignatureContext P p q}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A) g} [P.Presentation] {F : UnitarySignatureContext P p q}
   {H : (F.representation d).InvariantHermitianForm F.conjugation}
 
 /-- The prescribed boundary theorem on the contragredient gives an
 actual witness on the original unitary module. Its lowered row is
 constant from the crossing block to the endpoint of the interval. -/
-theorem reflected_crossing (L : F.UnitaryInputs) (hd : d.IsValid)
+theorem reflected_crossing (L : F.ChainSigns) (hd : d.IsValid)
     (hc : d.IsFundamental) (norm : F.Normalized d H)
     {l r : ℝ} (gap : d.AvoidsGap l r) (high : ∀ k, r ≤ (d.block k).content)
     {k : Fin d.dual.length} (hit : d.dual.Reaches k (-l))

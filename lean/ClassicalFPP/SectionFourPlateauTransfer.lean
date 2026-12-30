@@ -1,3 +1,8 @@
+import AlgebraicFPP.Symplectic.LowestForType
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.Symplectic.SplitPlateauStages
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourPlateauProfile
 import ClassicalFPP.SectionFourPlateauDeformation
 import ClassicalFPP.SectionFourPlateauParameters
@@ -7,6 +12,7 @@ import Batteries.Tactic.OpenPrivate
 /-! Bottom-layer comparison for the enlarged symplectic factor. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped Classical TensorProduct
@@ -38,35 +44,36 @@ local notation "n" => Nat.succ m
 local notation "P" => originalSymplecticCartanPair n
 local notation "D" => originalNativeCompactWeightData n
 local notation "B" => originalNativeFullWeightBasis n
-variable {V : Type} [AddCommGroup V] [Module ℂ V]
 
 variable (μ : Fin (Nat.succ m) → ℤ) (hμ : Antitone μ)
-    (X : HarishChandraAction (originalSymplecticCartanPair (Nat.succ m)) V)
-    (δ : CompactType (compactSymplecticCoordinateAlgebra (Nat.succ m))) (hX : X.IsIrreducible)
-    (hδ : (originalNativeCompactWeightData (Nat.succ m)).IsLowest X.compactAction δ)
+    (X : HC.{0} (splitSymplecticPresentation (Nat.succ m)).pair)
+    (δ : CompactType (compactSymplecticCoordinateAlgebra (Nat.succ m))) (hX : (ABPTV.inCoordinates (splitSymplecticPresentation (Nat.succ m)) X).IsIrreducible)
+    (hδ : (originalNativeCompactWeightData (Nat.succ m)).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation (Nat.succ m)) X).coaction δ)
     (hw : (originalNativeCompactWeightData (Nat.succ m)).IsHighestWeight δ (originalNativeCompactWeight (Nat.succ m) (fun i ↦ (μ i : ℂ))))
-    (h23 : Theorem23Statement (originalSymplecticCartanPair (Nat.succ m)))
-    (hpacket : Theorem23PacketStagesStatement (originalSymplecticCartanPair (Nat.succ m)))
+    (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair (Nat.succ m)))
 
-variable {paramRel : SymplecticParameterRelation} {Δ : DiscreteSeriesParameter}
-    (srv : SymplecticParameterLaws paramRel) (hhol : HolomorphicDiscreteSeriesStatement Δ)
-    (hord : OrdinaryCorrespondenceStatement paramRel Δ)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+variable (hord : OrdinaryCorrespondenceStatement HasSplitParameter scalarDiscreteParameter)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (Nat.succ m)) X) (hH : H.Nondegenerate)
     {s j b : ℕ} (hlen : 2 * s + j + b = centralRank μ)
     (hform : CentralShape (centralWeight μ) s j b)
-    {d : RealFineSupport} (hd : paramRel (Nat.succ m) X.toGKModule d)
+    {d : RealFineSupport} (hd : RealFineAt μ hμ X δ hX hδ hw h23 d)
 
 section Proper
 variable {p : ℕ} (hp : IsUpperPlateau μ p) (a : ℝ) (ha : 0 ≤ a)
     (hcut : ∀ i, plateauCutValue a (signedContent μ i) = 0 ↔ (site μ i).natAbs ≤ centralRank μ + 2 * p + 1)
     (hc : plateauCutValue a ∘ signedContent μ ≠ 0)
+    (hinner : plateauCutValue a = centralContentValue ∨
+      centralContentValue ∘ signedContent (retainedRow μ (plateauCutValue a)) ≠ 0)
 
-include hμ hX hδ hw h23 hpacket srv hhol hord hH hlen hform hd hp ha hcut hc in
+include hμ hX hδ hw h23 hord hH hlen hform hd hp ha hcut hc hinner in
 private theorem proper_plateau_induction
+    (hRelScalar : RelativeLowestScalarStatement)
+    (hIntegrals : SplitFlagSeries.NormalizedStandardIntegralsStatement)
+    (hSplitImage : PositiveSplitIntertwinerStatement)
     (hcomp : (d.restrict (plateauCutValue a)).compact = splitCompactProfile (p - retainedNegativeCount μ p) j b (enlargedPlaneDegrees μ p s))
     (counts : d.Counts j b) {ℓ h : ℝ} (low : ∀ z ∈ (d.restrict (plateauCutValue a)).blocks, z.2 ≤ ℓ)
     (lines : d.AtGap ℓ h) (hℓ : 0 ≤ ℓ) (hgap : ℓ + 1 < h) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel (splitSymplecticPresentation (Nat.succ m)) D X) := by
   let F := plateauCutValue a
   let c := F ∘ signedContent μ
   let hm := plateauCutValue_monotone a
@@ -96,9 +103,8 @@ private theorem proper_plateau_induction
   let hε₀ := compactLeviRealPointHom_separating r d₀
   let θ₀ := (⟨(Z).lowestType.dim, (Z).lowestType.action, (Z).lowestType.simple⟩ :
     CompactType (compactLeviCoordinateAlgebra n c))
-  obtain ⟨S⟩ := plateauCut_selected_factors_exist μ hμ a ha hc X δ hX hδ hw h23 H hH
-  let Y := zeroGradeHarishChandraAction (d₀) (h₀) S.W S.W_harishChandra
-  have hY := srv.stages n μ hμ V X δ hX hδ hw h23 hpacket d hd F hm ho hc S
+  obtain ⟨S,hY⟩ := Retained.plateau_stages μ hμ X δ hX hδ hw h23 d hd a ha hc H hH hinner
+  let Y := zeroGradeObject (d₀) (h₀) S.W S.W_harishChandra
   let hAdapt := originalContentTransform_adapted n μ hμ F hm ho
   have hsep : ∀ i j, c ((e).symm (.inl i)) ≠ c ((e).symm (.inr j)) :=
     fun i j hij ↦ zeroContentProductAxes_abs_disjoint c i j (congrArg abs hij)
@@ -118,9 +124,8 @@ private theorem proper_plateau_induction
     S.Y.coaction S.W.coaction (Z).inducing S.E S.E_bijective (Z).lowestType (Z).lowestWeight (Z).lowest
     τ σ hτ hσ v w hv h₁
   let δ₀ := zeroGradeCompactType d₀ h₀ σ
-  have hlow₀ : (D₀).IsLowest Y.compactAction δ₀ :=
-    Eq.mpr (congrArg (fun f ↦ (D₀).IsLowest f δ₀)
-      (zeroGradeHarishChandraAction_compactAction d₀ h₀ S.W S.W_harishChandra)) hlow
+  have hlow₀ : (D₀).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation r) Y).coaction δ₀ :=
+    lowest_type_on_zeroGradeObject d₀ h₀ S.W S.W_harishChandra δ₀ hlow
   have hr := plateauCut_zero_card μ hμ hp a hcut
   have hp' := hp.1
   have hPQ := exterior_counts_le μ
@@ -170,7 +175,8 @@ private theorem proper_plateau_induction
     rw [← ix i]
     exact_mod_cast hz
   obtain ⟨γ, τ', ν, hγ, _, hν, hdiff, hout, hres⟩ :=
-    plateau_deformation hhol hord hrpos Y δ₀ hlow₀ η hw₀ degrees
+    plateau_deformation
+      (hRelScalar := hRelScalar) (hIntegrals := hIntegrals) (hSplitImage := hSplitImage) hord hrpos Y δ₀ hlow₀ η hw₀ degrees
       (enlargedPlaneDegrees_ge_two μ p s) E (by intro i; simp [η, m₀, q]; rfl) μ hμ hp rfl hsize hsh
       hY hcomp counts low lines hℓ hgap
   let ξ : (C).Weight := (Z).lowestWeight + Sub.sub (α := (C).Weight) (ω (fun i ↦ (ν i : ℂ))) (I).weight
@@ -211,14 +217,17 @@ private theorem proper_plateau_induction
 
 end Proper
 
-include hμ hX hδ hw h23 hpacket srv hhol hord hH hlen hform hd in
+include hμ hX hδ hw h23 hord hH hlen hform hd in
 theorem oriented_enlarged_induction
+    (hRelScalar : RelativeLowestScalarStatement)
+    (hIntegrals : SplitFlagSeries.NormalizedStandardIntegralsStatement)
+    (hSplitImage : PositiveSplitIntertwinerStatement)
     (hcomp : d.compact = Finset.univ.val.map (signedContent μ))
     {ℓ h : ℝ} (bound : d.ChainBound μ ℓ) (counts : d.Counts j b)
     (lines : d.AtGap ℓ h) (hℓ : 0 ≤ ℓ) (hgap : ℓ + 1 < h) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel (splitSymplecticPresentation (Nat.succ m)) D X) := by
   obtain ⟨p, hp⟩ := exists_upperPlateau μ hμ
-  obtain ⟨a, ha, hcut⟩ := exists_plateau_content_cut μ hμ hp
+  obtain ⟨a, ha, hcut, hinner⟩ := exists_plateau_cut_with_inner μ hμ hp
   let F := plateauCutValue a
   have profile := plateau_restricted_profile μ hμ hp a hcut hlen hform
   have hcpt : (d.restrict F).compact =
@@ -232,8 +241,9 @@ theorem oriented_enlarged_induction
     obtain ⟨u, hu, hv⟩ := plateau_retained_content_chain_anchor μ hμ hp i ((hcut i).mp hi₀)
     exact hb u hu hv
   by_cases hc : F ∘ signedContent μ ≠ 0
-  · refine proper_plateau_induction μ hμ X δ hX hδ hw h23 hpacket srv hhol hord H hH hlen hform hd
-      hp a ha hcut hc hcpt counts ?_ lines hℓ hgap
+  · refine proper_plateau_induction
+      (hRelScalar := hRelScalar) (hIntegrals := hIntegrals) (hSplitImage := hSplitImage) μ hμ X δ hX hδ hw h23 hord H hH hlen hform hd
+      hp a ha hcut hc hinner hcpt counts ?_ lines hℓ hgap
     rintro ⟨x, y⟩ hz
     rw [RealFineSupport.restrict_blocks d F (plateauCutValue_odd a ha)] at hz
     exact small x y (Multiset.mem_filter.mp hz).1 (Multiset.mem_filter.mp hz).2
@@ -260,9 +270,10 @@ theorem oriented_enlarged_induction
     rw [show (⟨(positiveIndices μ).card - p + i.val, by omega⟩ : Fin n) = i from Fin.ext (by dsimp; omega)]
     omega
   obtain ⟨γ, _, _, hγ, hstrip, _, _, _, F₀, _, ⟨u, hu⟩, v, hv⟩ :=
-    plateau_deformation hhol hord (Nat.succ_pos m) X δ hδ μ hw (enlargedPlaneDegrees μ p s)
+    plateau_deformation
+      (hRelScalar := hRelScalar) (hIntegrals := hIntegrals) (hSplitImage := hSplitImage) hord (Nat.succ_pos m) X δ hδ μ hw (enlargedPlaneDegrees μ p s)
       (enlargedPlaneDegrees_ge_two μ p s) E (by intro i; simpa using hE (E.symm i))
-      μ hμ hp rfl hs hshift hd (hcpt'.trans hcpt) counts low lines hℓ hgap
+      μ hμ hp rfl hs hshift (RealFineAt.parameter n μ hμ X δ hX hδ hw h23 hd) (hcpt'.trans hcpt) counts low lines hℓ hgap
   exact original_first_level_of_pair_signs hX H hH hδ
     (original_horizontalTwoStrip_neighbor _ γ hstrip hw hγ) F₀ u v hu hv
 

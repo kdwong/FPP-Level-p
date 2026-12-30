@@ -40,6 +40,14 @@ local notation "r" => m + 1
 local notation "G" => centralOriginalCartanGeometry s hs hp η hη hlen hform
 local notation "T" => ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs η
 local notation "O" => ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs
+
+private local instance (priority := high)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) : J.leviPair.Presentation :=
+  J.leviPresentation
+
+private local instance (priority := high)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) : J.cartanPair.Presentation :=
+  J.cartanPresentation
 local notation "L" => centralOrdinaryLineIndices (n := r) s
 local notation "P₀" => originalSymplecticCartanPair r
 local notation "I₀" => centralOriginalInductionGeometry s hs hp η hη hlen hform

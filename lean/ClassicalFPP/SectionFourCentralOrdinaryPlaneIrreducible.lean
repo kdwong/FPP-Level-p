@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.ProjectedAction
 import ClassicalFPP.SectionFourCentralOrdinaryPlanePair
 import ClassicalFPP.SectionFourPlaneDiscreteRationalIrreducible
 
@@ -19,6 +20,11 @@ namespace ClassicalFPP.SectionFour
 
 open RealPlane
 attribute [local instance 100] LieRing.ofAssociativeRing
+
+private theorem discreteModule_reflection (k : ℕ) (hk : 0 < k) :
+    atPoint planeOrthogonalReflectionPoint (planeDiscreteRationalModule k hk).coaction =
+      planeDiscreteReflection := by
+  rw [planeDiscreteRationalModule_coaction, planeDiscreteRationalCompact_reflection]
 
 variable {n : ℕ} (s : ℕ) (hs : 2 * s ≤ n)
 
@@ -161,9 +167,12 @@ theorem centralOrdinaryDiscretePlaneModule_irreducible
   · intro v hv
     obtain ⟨p, hp⟩ := centralOrdinaryPlane_reflection_point s hs q hq
     have h := S.rid_lTensor_coact_mem p.toLinearMap hv
-    change atPoint p (corestrictRationalComodule f.toCoalgHom
-      (planeDiscreteRationalCompact k hk)) v ∈ S at h
-    rw [pairCoordinate_corestrict_atPoint, hp, planeDiscreteRationalCompact_reflection] at h
+    have he : atPoint p D.coaction v = planeDiscreteReflection v := by
+      unfold D centralOrdinaryDiscretePlaneModule
+      rw [projectedModule_atPoint, hp]
+      exact LinearMap.congr_fun (discreteModule_reflection k hk) v
+    change atPoint p D.coaction v ∈ S at h
+    rw [he] at h
     exact h
   · exact TauCeti.Subcomodule.ne_bot_iff.mp hzero
 

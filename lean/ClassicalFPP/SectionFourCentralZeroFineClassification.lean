@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.ExternalFineLanglandsQuotient
 import ClassicalFPP.SectionFourCentralZeroPrescribedFine
 import ClassicalFPP.SectionFourZeroFineOccurrence
@@ -7,6 +9,7 @@ import ClassicalFPP.SectionThreeRealization
 prescribed number of sign coordinates, including rank zero. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 open CategoryTheory Module Matrix LieAlgebra Langlands.RealCoveringGroups
 open TauCeti.Comodule ClassicalFPP.RationalComodule
@@ -24,7 +27,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 /-- The actual finite-Cartan character with sign on S and trivial
 character on its complement. -/
 abbrev centralSubsetSignModule {r : ℕ} (S : Finset (Fin r)) :
-    GKModule (zeroSignCartanPair r) :=
+    Representations (zeroSignCartanPair r) :=
   zeroFineSignModule (zeroSignCartanPair r)
     (∏ i ∈ S, Multiplicative.ofAdd (Pi.single i 1))
 
@@ -111,7 +114,7 @@ theorem centralZero_fine_occurrence_sign_subset {r k : ℕ} (hk : k ≤ r)
     (delta : CompactType (compactSymplecticCoordinateAlgebra r))
     (hdelta : (originalNativeCompactWeightData r).IsHighestWeight delta
       (originalNativeCompactWeight r (fun i ↦ ((if i.val < k then 1 else 0 : ℤ) : ℂ))))
-    (gamma : GKModule (zeroSignCartanPair r))
+    (gamma : Representations (zeroSignCartanPair r))
     (hgamma : OrdinaryInduction.IsFineAt gamma 0)
     (hdim : Module.finrank ℂ gamma.V = 1)
     (hocc : (originalZeroFinePrincipalData r).FineOccurs gamma delta) :
@@ -172,6 +175,7 @@ theorem centralZero_fine_occurrence_sign_subset {r k : ℕ} (hk : k ≤ r)
     · intro X z
       rw [hsource.2.2, hgamma.2.2]
       simp
+      exact map_zero l
     · apply LinearMap.ext
       intro z
       change ℂ at z
@@ -179,14 +183,66 @@ theorem centralZero_fine_occurrence_sign_subset {r k : ℕ} (hk : k ≤ r)
         l.rTensor (ZeroSignCoordinateAlgebra r) ((centralSubsetSignModule S.val).coact z)
       rw [map_smul, hgv, centralSubsetSignModule_coact, LinearMap.rTensor_tmul]
       rfl
-  let F := GKModule.ofMap l hl
+  let F := Representations.ofMap l hl
   have hF : F ≠ 0 := by
     intro h
-    have hz := LinearMap.congr_fun (congrArg GKModule.linearMap h) (1 : ℂ)
+    have hz := LinearMap.congr_fun (congrArg Representations.linearMap h) (1 : ℂ)
     change (1 : ℂ) • v = 0 at hz
     apply hv
     exact (one_smul ℂ v).symm.trans hz
   exact ⟨S, ⟨SectionThree.irreduciblePairComparisonIso hsource.2.1 hgamma.2.1 F hF⟩⟩
+
+section Coefficient
+variable {A B g t : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
+  [LieRing g] [LieAlgebra ℂ g] [LieRing t] [LieAlgebra ℂ t]
+  {P : GKCoordinates A g} [P.Presentation] {T : GKCoordinates B t} [T.Presentation]
+
+private theorem surjection_of_coefficient_iso
+    (L : Representations.{0} T ⥤ Representations.{0} P)
+    {Z Z' : Representations.{0} T} (e : Z' ≅ Z) (Y : Representations.{0} P)
+    (hq : ∃ q : L.obj Z ⟶ Y, Function.Surjective (Representations.linearMap q)) :
+    ∃ q : L.obj Z' ⟶ Y, Function.Surjective (Representations.linearMap q) := by
+  obtain ⟨q,hq⟩ := hq
+  let a := L.mapIso e
+  refine ⟨a.hom ≫ q,?_⟩
+  have h : Function.Surjective (Representations.linearMap a.hom) := by
+    intro v
+    refine ⟨Representations.linearMap a.inv v,?_⟩
+    exact LinearMap.congr_fun (congrArg Representations.linearMap a.inv_hom_id) v
+  exact hq.comp h
+
+private theorem change_of_iso_of_functorial
+    (G : Representations.{0} T → Representations.{0} P)
+    (hG : ∃ L : Representations.{0} T ⥤ Representations.{0} P, L.obj = G)
+    {Z Z' : Representations.{0} T} (e : Z' ≅ Z) (Y : Representations.{0} P)
+    (hq : ∃ q : G Z ⟶ Y, Function.Surjective (Representations.linearMap q)) :
+    ∃ q : G Z' ⟶ Y, Function.Surjective (Representations.linearMap q) := by
+  obtain ⟨L,rfl⟩ := hG
+  exact surjection_of_coefficient_iso L e Y hq
+
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+
+private theorem fine_functorial {r : ℕ}
+    (N : OrdinaryInduction.ZeroFinePrincipalData r T)
+    (ν : Module.Dual ℂ (Fin r → ℂ)) :
+    ∃ L : Representations.{0} T ⥤
+        Representations.{0} (originalSymplecticCartanPair r).pairCoordinates,
+      L.obj = fun Z ↦ N.principal Z ν :=
+  ⟨N.induction.parameterFunctor (N.split.character ν)
+    (originalSymplecticCartanPair r).preservesBracket, rfl⟩
+
+attribute [local irreducible] OrdinaryInduction.ZeroFinePrincipalData.principal
+
+private theorem change_fine_character {r : ℕ}
+    (N : OrdinaryInduction.ZeroFinePrincipalData r T)
+    (ν : Module.Dual ℂ (Fin r → ℂ)) {Z Z' : Representations.{0} T} (e : Z' ≅ Z)
+    (Y : Representations.{0} (originalSymplecticCartanPair r).pairCoordinates)
+    (hq : ∃ q : N.principal Z ν ⟶ Y, Function.Surjective (Representations.linearMap q)) :
+    ∃ q : N.principal Z' ν ⟶ Y, Function.Surjective (Representations.linearMap q) :=
+  change_of_iso_of_functorial (P := (originalSymplecticCartanPair r).pairCoordinates)
+    (T := T) (fun W ↦ N.principal W ν) (fine_functorial N ν) e Y hq
+
+end Coefficient
 
 /-- The all-zero-content case has exactly k actual sign lines and r-k
 trivial lines in a principal series surjecting onto the SAME prescribed
@@ -194,17 +250,16 @@ representation. Its actual split parameters are real, ordered and
 nonnegative, with the original absolute infinitesimal spectrum. -/
 theorem centralZero_exists_prescribed_sign_quotient {r k : ℕ} (hk : k ≤ r)
     (hSRV : (originalZeroFinePrincipalData r).Proposition41LanglandsStatement)
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
+    (Y : HC.{0} (splitSymplecticPresentation r).pair)
     (mu : Fin r → ℤ) (hmu : Antitone mu)
     (hform : ∀ i, mu i = if i.val < k then 1 else 0)
     (delta : CompactType (compactSymplecticCoordinateAlgebra r))
-    (hY : Y.IsIrreducible)
-    (hlow : (originalNativeCompactWeightData r).IsLowest Y.compactAction delta)
+    (hY : (ABPTV.inCoordinates (splitSymplecticPresentation r) Y).IsIrreducible)
+    (hlow : (originalNativeCompactWeightData r).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation r) Y).coaction delta)
     (hdelta : (originalNativeCompactWeightData r).IsHighestWeight delta
       (originalNativeCompactWeight r (fun i ↦ (mu i : ℂ))))
     (psi : Module.Dual ℂ (originalNativeFullCartan r))
-    (hpsi : Y.HasInfinitesimalCharacter
+    (hpsi : HasInfinitesimalCharacter Y.obj.lieAction
       ((originalLowestPositiveCartan r mu hmu).centralCharacter psi))
     (hreal : ∀ i, ((originalNativeFullWeightBasis r).repr psi i).im = 0) :
     ∃ (S : Set.powersetCard (Fin r) k) (nu : Module.Dual ℂ (Fin r → ℂ)),
@@ -213,7 +268,7 @@ theorem centralZero_exists_prescribed_sign_quotient {r k : ℕ} (hk : k ≤ r)
       coordinateAbsoluteRealSpectrum (originalNativeFullWeightBasis r) psi =
         Finset.univ.val.map
           (fun i ↦ (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate nu i).re) ∧
-      OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule
+      OrdinaryInduction.ComparisonData.IsPrescribedQuotient (ABPTV.inCoordinates (splitSymplecticPresentation r) Y)
         ((originalZeroFinePrincipalData r).principal (centralSubsetSignModule S.val) nu) := by
   obtain ⟨gamma, nu, hgamma, hdim, hocc, hdom, hquot, hnureal, hspectrum⟩ :=
     (originalZeroFinePrincipalData r).exists_quotient_real_spectrum hSRV Y mu hmu
@@ -227,16 +282,8 @@ theorem centralZero_exists_prescribed_sign_quotient {r k : ℕ} (hk : k ≤ r)
     simpa only [hform] using hdelta
   obtain ⟨S, ⟨e⟩⟩ := centralZero_fine_occurrence_sign_subset hk delta hdeltaline
     gamma hgamma hdim hocc
-  let N := originalZeroFinePrincipalData r
-  let eI : N.principal (centralSubsetSignModule S.val) nu ≅ N.principal gamma nu :=
-    (N.induction.parameterFunctor (N.split.character nu)
-      (originalSymplecticCartanPair r).preservesBracket).mapIso e
-  obtain ⟨q, hq⟩ := hquot
-  refine ⟨S, nu, hdom, hnureal, hspectrum, hY, eI.hom ≫ q, ?_⟩
-  have heI : Function.Surjective (GKModule.linearMap eI.hom) := by
-    intro v
-    refine ⟨GKModule.linearMap eI.inv v, ?_⟩
-    exact LinearMap.congr_fun (congrArg GKModule.linearMap eI.inv_hom_id) v
-  exact hq.comp heI
+  exact ⟨S, nu, hdom, hnureal, hspectrum, hY,
+    change_fine_character (originalZeroFinePrincipalData r) nu e
+      (ABPTV.inCoordinates (splitSymplecticPresentation r) Y) hquot⟩
 
 end ClassicalFPP.SectionFour

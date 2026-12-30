@@ -19,16 +19,28 @@ set_option maxHeartbeats 1600000
 
 namespace ClassicalFPP.SectionFour
 
+open private prescribedWallEvaluatedStandard from
+  ClassicalFPP.SectionFourTrivialPrescribedWallModules
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallEvaluatedStandard evaluatedNormalizedInduction
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallRelativeEvaluation
+
 section CoordinateChange
 
 variable {A B B₀ g l U₀ : Type}
     [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [CommRing B₀] [HopfAlgebra ℂ B₀] [LieRing g] [LieAlgebra ℂ g]
     [LieRing l] [LieAlgebra ℂ l] [AddCommGroup U₀] [Module ℂ U₀]
-    {P : PairCoordinates A g} {L : PairCoordinates B l}
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : OrdinaryInduction.NormalizedData P L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{0} L)
     (c₀ : TauCeti.Comodule ℂ B₀ U₀) (E : U₀ ≃ₗ[ℂ] Z.V) (C : B₀ ≃ₐc[ℂ] B)
     (hE : ∀ (q : B →ₐ[ℂ] ℂ) u, atPoint q Z.coaction (E u) =
       E (atPoint (q.comp C.toBialgHom.toAlgHom) c₀ u))
@@ -98,7 +110,7 @@ variable
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g) v)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)))
 
 variable (k : Fin ((complementaryWallTimes (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)
     (S.map (plateauTrivialLineAxis e))).card)) (target : Bool)

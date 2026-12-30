@@ -17,7 +17,7 @@ open SectionFour.RealPlane
 
 variable {B g I : Type*} [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g] [LieAlgebra ℂ g] [Fintype I] [DecidableEq I]
-  {P : PairCoordinates B g} {X : GKModule P}
+  {P : GKCoordinates B g} [P.Presentation] {X : Representations P}
   {plane : I → g →ₗ⁅ℂ⁆ planeLie}
   {compact : I → planeOrthogonalCoordinateAlgebra →ₐc[ℂ] B} {χ : GroupLike ℂ B}
 
@@ -136,7 +136,7 @@ universe u
 variable {O g Q : Type u} [CommRing O] [HopfAlgebra ℝ O]
     [LieRing g] [LieAlgebra ℂ g] [DecidableEq Q]
     {F : Q → Type u} [∀ q, Fintype (F q)] [∀ q, DecidableEq (F q)]
-    {P : PairCoordinates (ℂ ⊗[ℝ] O) g}
+    {P : GKCoordinates (ℂ ⊗[ℝ] O) g} [P.Presentation]
 
 /-- In the original Levi coordinates each plane circle generator has a
 lift supported on that plane alone. -/

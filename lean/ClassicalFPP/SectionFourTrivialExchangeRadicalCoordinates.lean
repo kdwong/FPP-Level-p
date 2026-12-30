@@ -9,7 +9,7 @@ set_option quotPrecheck false
 open Matrix LieAlgebra Langlands.RealCoveringGroups
 open scoped Matrix TensorProduct
 set_option autoImplicit false
-set_option Elab.async false
+set_option maxHeartbeats 550000
 
 namespace ClassicalFPP.SectionFour
 
@@ -59,23 +59,32 @@ theorem signedExchangeBlock_mem_relativeRadical (hwall : wallSupport) (Y : M)
     obtain ⟨p,q,hp,hq,hn⟩ := exchangeBlockMatrix_nonzero e Y j i (neg_ne_zero.mp hn)
     exact ⟨p,q,hY p q hn,Or.inr ⟨congrArg Sum.inr hq, congrArg Sum.inr hp⟩⟩
 
+private def equivalenceOnSupport {V E M₀ : Type*} [AddCommGroup V] [Module ℂ V]
+    [AddCommGroup E] [Module ℂ E] [AddCommGroup M₀] [Module ℂ M₀]
+    (U : Submodule ℂ E) (R : M₀ → Prop) (j : M₀ →ₗ[ℂ] E) (hj : Function.Injective j)
+    (hin : ∀ Y, R Y → j Y ∈ U) (hout : ∀ X ∈ U, ∃ Y, R Y ∧ j Y = X)
+    (k : V →ₗ[ℂ] M₀) (hk : Function.Injective k)
+    (h₁ : ∀ v, R (k v)) (h₂ : ∀ Y, R Y → ∃ v, k v = Y) : V ≃ₗ[ℂ] U :=
+  LinearEquiv.ofBijective ((j.comp k).codRestrict U (fun v ↦ hin _ (h₁ v))) (by
+    constructor
+    · exact fun _ _ h ↦ hk (hj (congrArg Subtype.val h))
+    · intro X
+      obtain ⟨Y,hY,hXY⟩ := hout X.val X.property
+      obtain ⟨v,rfl⟩ := h₂ Y hY
+      exact ⟨v, Subtype.ext hXY⟩)
+
 /-- An injective parametrization of the active root matrices gives a
 linear equivalence onto the original relative radical. -/
 def signedExchangeRadicalCoordinates {V : Type*} [AddCommGroup V] [Module ℂ V]
     (hwall : wallSupport) (K : V →ₗ[ℂ] M) (hK : Function.Injective K)
     (hK₁ : ∀ v p q, K v p q ≠ 0 → S p q)
     (hK₂ : ∀ Y : M, (∀ p q, Y p q ≠ 0 → S p q) → ∃ v, K v = Y) : V ≃ₗ[ℂ] ↥(W) :=
-  LinearEquiv.ofBijective
-    (((J).toLinearMap.comp K).codRestrict W
-      (fun v ↦ signedExchangeBlock_mem_relativeRadical e ε x y S hwall (K v) (hK₁ v))) (by
-    constructor
-    · intro v v' h
-      exact hK (signedExchangeSymplecticLieBlock_injective e ε (congrArg Subtype.val h))
-    · intro X
-      obtain ⟨Y, hY, hXY⟩ := exists_signedExchangeSymplecticLieBlock_of_support e ε S X.val
-        (fun i j hn ↦ (hwall i j).mp ((splitRelativeWallRadical_mem_iff x y X.val).mp X.property _ _ hn))
-      obtain ⟨v, rfl⟩ := hK₂ Y hY
-      exact ⟨v, Subtype.ext hXY⟩)
+  equivalenceOnSupport W (fun Y : M ↦ ∀ p q, Y p q ≠ 0 → S p q)
+    (J).toLinearMap (signedExchangeSymplecticLieBlock_injective e ε)
+    (signedExchangeBlock_mem_relativeRadical e ε x y S hwall)
+    (fun X hX ↦ exists_signedExchangeSymplecticLieBlock_of_support e ε S X
+      (fun i j hn ↦ (hwall i j).mp ((splitRelativeWallRadical_mem_iff x y X).mp hX _ _ hn)))
+    K hK hK₁ hK₂
 
 theorem signedExchangeRadicalCoordinates_apply {V : Type*} [AddCommGroup V] [Module ℂ V]
     (hwall : wallSupport) (K : V →ₗ[ℂ] M) (hK : Function.Injective K)

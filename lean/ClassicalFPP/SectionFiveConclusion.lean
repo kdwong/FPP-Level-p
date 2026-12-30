@@ -1,3 +1,8 @@
+import AlgebraicFPP.Symplectic.CanonicalRange
+import AlgebraicFPP.Symplectic.QuaternionicLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
+import AlgebraicFPP.HCSectionThree
 import ClassicalFPP.HarishChandraSubquotients
 import ClassicalFPP.SectionFiveQuaternionicHighestRowsAllRanks
 import ClassicalFPP.SectionFiveQuaternionicCompactNorm
@@ -14,6 +19,7 @@ import ClassicalFPP.SectionFiveTailOrder
 /-! The conclusion of Section 5 for the original quaternionic Cartan pair. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups ClassicalFPP.SectionSix ClassicalFPP.SectionThree
 open ClassicalFPP.SectionFour TauCeti.Comodule
 open scoped TensorProduct
@@ -39,11 +45,11 @@ local notation "K[" r "," t "]" => quaternionicCompactProductCoordinateAlgebra r
 local notation "D[" r "," t "]" => originalQuaternionicCompactWeightData r t
 local notation "P[" r "," t "]" => originalQuaternionicSymplecticCartanPair r t
 
-private theorem segment_coordinates {A B g V ι : Type} [CommRing A] [HopfAlgebra ℝ A]
+private theorem segment_coordinates {A B g ι : Type} [CommRing A] [HopfAlgebra ℝ A]
     [LieRing g] [LieAlgebra ℝ g] [FiniteDimensional ℝ g]
     [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)] [Fintype ι] [DecidableEq ι]
-    [AddCommGroup V] [Module ℂ V] [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A g}
-    {X : HarishChandraAction P V} {Q : ProperThetaStableParabolic P B} (Z : SelectedCohomologicalDatum Q X)
+    [CommRing B] [HopfAlgebra ℂ B] {P : CartanPair A g} [ρP : P.pairCoordinates.Presentation]
+    {X : HC.{0} ρP.pair} {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] (Z : ABPTV.SelectedCohomologicalDatum Q X)
     (C : PositiveCartan (ℂ ⊗[ℝ] g)) (e : Q.C = C)
     (b : Module.Basis ι ℂ (Module.Dual ℂ C.h))
     (hr : Set.range C.rootSystem.root = symplecticCoordinateRoots b) (a : ι)
@@ -64,14 +70,14 @@ private theorem segment_coordinates {A B g V ι : Type} [CommRing A] [HopfAlgebr
 
 /-- The squared shifted norm of a highest weight is a sum of squares of natural sites.
 Its least value gives a lowest type with two dominant rows. -/
-theorem exists_lowest_rows {p q : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction (P[p,q]) V) (hX : X.IsIrreducible) :
+theorem exists_lowest_rows {p q : ℕ}
+    (X : HC.{0} (quaternionicSymplecticPresentation p q).pair) (hX : (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).IsIrreducible) :
     ∃ (α : Weight p) (β : Weight q) (μ : CompactType K[p,q]), Antitone α ∧ Antitone β ∧
-      (D[p,q]).IsLowest X.compactAction μ ∧
+      (D[p,q]).IsLowest (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).coaction μ ∧
       (D[p,q]).IsHighestWeight μ (originalQuaternionicRowWeight p q α β) := by
   classical
-  let _ : Nontrivial V := hX.1
-  obtain ⟨μ, hμ⟩ := exists_lowest_rational_compact_type (D[p,q]) X.compactAction (by
+  let _ : Nontrivial X.obj.V := hX.1
+  obtain ⟨μ, hμ⟩ := exists_lowest_rational_compact_type (D[p,q]) (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).coaction (by
     intro r
     refine ((Set.finite_Iic ⌊r⌋₊).image (Nat.cast : ℕ → ℝ)).subset ?_
     rintro _ ⟨⟨⟨τ, ψ⟩, ⟨_, hw⟩, rfl⟩, hr⟩
@@ -114,33 +120,35 @@ def ResidualDeformationStatement (s m : ℕ) (lam : Weight s) : Prop :=
 
 open CategoryTheory ClassicalFPP.RationalComodule in
 private theorem admissible_of_iso {A l : Type} [CommRing A] [HopfAlgebra ℝ A]
-    [LieRing l] [LieAlgebra ℂ l] {R : PairCoordinates (ℂ ⊗[ℝ] A) l}
-    {J L : GKModule.{0} R} (e : J ≅ L) (h : HasFiniteMultiplicities J.coaction) :
+    [LieRing l] [LieAlgebra ℂ l] {R : GKCoordinates (ℂ ⊗[ℝ] A) l} [R.Presentation]
+    {J L : Representations.{0} R} (e : J ≅ L) (h : HasFiniteMultiplicities J.coaction) :
     HasFiniteMultiplicities L.coaction := by
   let _ := J.coaction
   let _ := L.coaction
   intro n τ hτ
   let _ := τ
   let _ : Module.Finite ℂ (TauCeti.Comodule.Hom ℂ (ℂ ⊗[ℝ] A) (Fin n → ℂ) J.V) := h n τ hτ
-  let f := GKModule.toComoduleHom (GKModule.morphism_intertwines e.hom)
-  let g := GKModule.toComoduleHom (GKModule.morphism_intertwines e.inv)
+  let f := Representations.toComoduleHom (Representations.morphism_intertwines e.hom)
+  let g := Representations.toComoduleHom (Representations.morphism_intertwines e.inv)
   refine Module.Finite.of_surjective (postcompose (U := Fin n → ℂ) f) ?_
   intro a
   exact ⟨g.comp a, TauCeti.Comodule.Hom.ext fun u ↦
-    LinearMap.congr_fun (congrArg GKModule.linearMap e.inv_hom_id) (a u)⟩
+    LinearMap.congr_fun (congrArg Representations.linearMap e.inv_hom_id) (a u)⟩
 
 /-- Uniqueness of the constituent carrying δ identifies the selected
 member of the ray at zero with the residual factor of the given module. -/
 theorem selected_residual_signs {s m : ℕ} {lam : Weight s}
     {F : QuaternionicDeformationParameters s m lam} {δ τ : CompactType K[s + m,s]}
     (W : QuaternionicSelectedDeformation s m lam F δ τ)
-    (J : GKModule.{0} (P[s + m,s]).pairCoordinates) (hJ : J.IsIrreducible)
-    (hsub : GKModule.IsSubquotient J (quaternionicResidualOrdinaryStandardModule s m lam (F.exponentsAt 0)))
+    (J : Representations.{0} (P[s + m,s]).pairCoordinates) (hJ : J.IsIrreducible)
+    (hsub : ∃ a, Representations.IsSubquotient J
+      (quaternionicChamberStandardModule s m lam (F.exponentsAt 0) a))
     (hocc : δ.Occurs J.coaction) :
     HasFiniteMultiplicities J.coaction ∧ ResidualSigns (quaternionicRealStructure (s + m) s) J δ τ := by
-  obtain ⟨e⟩ := W.selected_unique ⟨0, by simp⟩ J hJ hsub hocc
+  obtain ⟨a, ha⟩ := hsub
+  obtain ⟨e⟩ := W.selected_unique_chamber ⟨0, by simp⟩ a J hJ ha hocc
   obtain ⟨hsep, hreal⟩ := quaternionicCompactPair_real_points (s + m) s
-  obtain ⟨G, _, _, ⟨u, hu⟩, ⟨v, hv⟩⟩ := quaternionicSelectedFamily_rationalSigns W
+  obtain ⟨G, _, _, ⟨u, hu⟩, ⟨v, hv⟩⟩ := quaternionicSelectedFamily_rationalSigns W.toSelectedCompactFamily
     (quaternionicRealStructure (s + m) s) hsep hreal (fun _ ↦ rfl)
   exact ⟨admissible_of_iso e (W.selected_admissible _), G.pullback e.inv,
     (leviType_opposite_signs_pairIso_iff e.symm G
@@ -148,13 +156,13 @@ theorem selected_residual_signs {s m : ℕ} {lam : Weight s}
       ⟨u, v, mul_neg_of_pos_of_neg hu hv⟩⟩
 
 variable {p q : ℕ} (α : Weight p) (β : Weight q) (hα : Antitone α) (hβ : Antitone β)
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalQuaternionicSymplecticCartanPair p q) V)
-  (μ : CompactType (quaternionicCompactProductCoordinateAlgebra p q)) (hX : X.IsIrreducible)
-  (hlow : (originalQuaternionicCompactWeightData p q).IsLowest X.compactAction μ)
+
+  (X : HC.{0} (quaternionicSymplecticPresentation p q).pair)
+  (μ : CompactType (quaternionicCompactProductCoordinateAlgebra p q)) (hX : (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).IsIrreducible)
+  (hlow : (originalQuaternionicCompactWeightData p q).IsLowest (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).coaction μ)
   (hμ : (originalQuaternionicCompactWeightData p q).IsHighestWeight μ
     (originalQuaternionicRowWeight p q α β))
-  (h23 : Theorem23Statement (originalQuaternionicSymplecticCartanPair p q))
+  (h23 : ABPTV.Theorem23Statement (originalQuaternionicSymplecticCartanPair p q))
   {u w : ℕ} {γ : Weight u} {η : Weight w} (o : TailOrder α β γ η)
 
 local notation "c" => quaternionicContentCoordinates α β
@@ -169,7 +177,9 @@ def QuaternionicStages (v₀ : Fin p ⊕ Fin q → ℝ) : Prop :=
     let d := fun i ↦ if t ≤ (c) i then (1 : ℝ) else 0
     quaternionicGradedParabolic ε₀ hε₀ d ≠ ⊤ →
     ∃ (B : Type) (_ : CommRing B) (_ : HopfAlgebra ℂ B)
-      (Q : ProperThetaStableParabolic (P[p,q]) B) (Z : SelectedCohomologicalDatum Q X)
+      (Q : ProperThetaStableParabolic (P[p,q]) B) (T : Q.ambientPair.Presentation),
+      letI := T
+      ∃ (Z : ABPTV.SelectedCohomologicalDatum Q X)
       (e : Q.C = (C)), (e ▸ Q.grading : (C).h) = quaternionicFullCartanParameter ε₀ hε₀ d ∧
       ∀ i, ((originalQuaternionicFullWeightBasis p q).repr
         (e ▸ (Z.parameter + Q.rhoU) : Module.Dual ℂ (C).h) i).re = v₀ i
@@ -180,8 +190,9 @@ theorem selected_segments {v₀ : Fin p ⊕ Fin q → ℝ}
   rintro t hpos ⟨i, hi⟩
   let d := fun j ↦ if t ≤ (c) j then (1 : ℝ) else 0
   have hp := quaternionicGradedParabolic_proper_of_coordinate ε₀ hε₀ d i (by simp [d, hi])
-  obtain ⟨B, _, _, Q, Z, e, hg, hv⟩ := hst t hpos hp
-  refine ⟨B, _, _, Q, Z, segment_coordinates Z (C) e (originalQuaternionicFullWeightBasis p q)
+  obtain ⟨B, _, _, Q, T, Z, e, hg, hv⟩ := hst t hpos hp
+  letI := T
+  refine ⟨B, _, _, Q, T, Z, segment_coordinates Z (C) e (originalQuaternionicFullWeightBasis p q)
     (originalQuaternionicFull_rootSystem_range p q) i (c) v₀ t ?_ hv⟩
   intro j
   exact (congrArg (fun H ↦ (originalQuaternionicFullWeightBasis p q) j H) hg).trans
@@ -202,8 +213,8 @@ def HasRetainedFactor (x : Fin (s) → ℝ) : Prop :=
   ∀ δ : CompactType K[(s) + (m),s],
     (D[(s) + (m),s]).IsHighestWeight δ
       (originalQuaternionicRowWeight ((s) + (m)) (s) 0 (lam)) →
-    ∃ J : GKModule.{0} (P[(s) + (m),s]).pairCoordinates, J.IsIrreducible ∧
-      GKModule.IsSubquotient J (quaternionicResidualOrdinaryStandardModule (s) (m) (lam) x) ∧
+    ∃ J : Representations.{0} (P[(s) + (m),s]).pairCoordinates, J.IsIrreducible ∧
+      (∃ chamber, Representations.IsSubquotient J (quaternionicChamberStandardModule (s) (m) (lam) x chamber)) ∧
       δ.Occurs J.coaction ∧
       ∀ (hs : 0 < (s)) (σ : Fin (s) ⊕ Fin (s)) (τ : CompactType K[(s) + (m),s]),
         DetectingChange (lam) σ →
@@ -233,11 +244,11 @@ include hlow hμ in
 /-- Proposition 5.2 supplies a single lowest type for the whole ray.
 The two signs in Proposition 5.3 pass to the actual first level. -/
 theorem retained_first_level
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm (quaternionicSymplecticPresentation p q) X) (hH : H.Nondegenerate)
     (h53 : ResidualDeformationStatement (s) (m) (lam))
     (F : QuaternionicDeformationParameters (s) (m) (lam))
     (hfactor : HasRetainedFactor α β hα hβ X μ h23 o (F.exponentsAt 0)) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel (D[p,q])) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel (quaternionicSymplecticPresentation p q) (D[p,q]) X) := by
   obtain ⟨_, _, hlam, _, _, _, _, _, δ, hδ, hmult⟩ :=
     original_proposition52 γ η (ho).1 (ho).2.1 (ho).2.2
   obtain ⟨i, _⟩ := F.moving_nonempty
@@ -265,16 +276,18 @@ local notation "E" => content (sites γ η) ''
 The inducing identifications concern the selected parameter before the
 gap and the moving set are chosen. -/
 theorem sectionFiveConclusion
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (hgood : ∀ (B : Type) [CommRing B] [HopfAlgebra ℂ B]
-      (Q : ProperThetaStableParabolic (P[p,q]) B), GoodRangeInductionIrreducibilityStatement Q)
+    (hQuaternionicKS : QuaternionicStandardIntertwinersStatement.{0})
+    (H : ABPTV.InvariantHermitianForm (quaternionicSymplecticPresentation p q) X) (hH : H.Nondegenerate)
+    (hgood : ABPTV.GoodRangeSimple (P := originalQuaternionicSymplecticCartanPair p q)
+      (quaternionicCompact_isLinearlyReductive p q))
     (hdata : ∃ (x : Fin (s) → ℝ) (S : QuaternionicSpectrum (c) (v) (r) (E) x),
       S.MatchesUnpaired γ η (ho).2.1 (ho).2.2 ∧
       (∀ j, SiegelComparison α β hα hβ i₀ X μ hX hlow hμ h23 (S.chain j)) ∧
       QuaternionicStages α β hα hβ X (v) ∧ HasRetainedFactor α β hα hβ X μ h23 o x)
-    (Λ : (C).DominantRealParameter) (hχ : X.HasInfinitesimalCharacter Λ.centralCharacter)
-    (hno : ¬ X.HasProperWeaklyGoodRangeRealization) (hout : Λ.OutsideFPP) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel (D[p,q])) := by
+    (Λ : (C).DominantRealParameter) (hχ : HasInfinitesimalCharacter X.obj.lieAction Λ.centralCharacter)
+    (hno : ¬ ABPTV.HasProperWeaklyGood (P := originalQuaternionicSymplecticCartanPair p q)
+      (quaternionicCompact_isLinearlyReductive p q) X) (hout : Λ.OutsideFPP) :
+    IndefiniteOn H.toForm (ABPTV.firstLevel (quaternionicSymplecticPresentation p q) (D[p,q]) X) := by
   obtain ⟨_, ℓ, h, gap⟩ :=
     selected_absolute_gap (I) h23 (originalQuaternionicFullWeightBasis p q)
       (originalQuaternionicFull_rootSystem_range p q) i₀ Λ hχ hout
@@ -289,8 +302,9 @@ theorem sectionFiveConclusion
     (fun j ↦ (o.second_content _).trans (retained_content (ho).1 (ho).2.1 (ho).2.2 j))
     hex gap hunit (S.fixed_coordinates (ho).1 (ho).2.1 (ho).2.2 hfixed)
     (retained_weight_bound (ho).2.1 (ho).2.2).2
-    (no_separated_segment X hX hno hgood (selected_segments α β hα hβ X hseg) gap)
+    (no_separated_segment (P := originalQuaternionicSymplecticCartanPair p q)
+      (quaternionicCompact_isLinearlyReductive p q) X hX hno hgood (selected_segments α β hα hβ X hseg) gap)
   exact hdef (retained_first_level α β hα hβ X μ hlow hμ h23 o H hH
-    (quaternionicResidualSelectedFamily _ _ _) F (by rw [hF]; exact hfactor))
+    (quaternionicResidualSelectedFamily (hQuaternionicKS := hQuaternionicKS) _ _ _) F (by rw [hF]; exact hfactor))
 
 end ClassicalFPP.SectionFive

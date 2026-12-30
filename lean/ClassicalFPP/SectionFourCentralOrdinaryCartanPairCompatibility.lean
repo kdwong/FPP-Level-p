@@ -1,3 +1,4 @@
+import SharedGK.Modules.Subpairs
 import ClassicalFPP.SectionFourCentralOrdinaryCartanPair
 import ClassicalFPP.SectionFourCentralOrdinaryCommonCompactKernel
 
@@ -48,6 +49,11 @@ theorem centralOriginalCommonCartanPair_adjoint :
       (P).adjoint.coact.comp (H).incl.toLinearMap :=
   letI := (P).adjoint
   (centralOriginalCommonCartanRational s hs μ hlen hform).subtype.map_coact
+
+instance (priority := 100) centralCommonCartanPresentation : (C).Presentation :=
+  (centralCommonAmbientPresentation s hs μ).subalgebra (C)
+    (centralOriginalCommonCartanPair_inclusion s hs μ hlen hform)
+    (centralOriginalCommonCartanPair_adjoint s hs μ hlen hform)
 
 /-- The tangent inclusion of the common Cartan is the original compact
 tangent inclusion after restriction to the full common stabilizer. -/

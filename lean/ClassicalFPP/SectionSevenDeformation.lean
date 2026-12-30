@@ -24,9 +24,9 @@ variable {A g K : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra
   [FiniteDimensional ℝ g] [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)]
   [Group K] [TopologicalSpace K] [IsTopologicalGroup K]
   [T2Space K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
-  {P : CartanPair A g}
+  {P : CartanPair A g} [P.pairCoordinates.Presentation]
   {κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ)}
-  {S J : Ray → GKModule.{0} P.pairCoordinates} {δ τ : CompactType A}
+  {S J : Ray → Representations.{0} P.pairCoordinates} {δ τ : CompactType A}
 
 namespace Family
 variable (F : Family P κ S J δ)
@@ -69,16 +69,16 @@ theorem exceptional_deformation (B : Planes m l y h) (D : FirstDegree l y h j)
 end Family
 
 variable {c d : ℕ} {x : Fin c → ℝ} {allowed : CompactType A → Prop}
-    {J₀ : GKModule.{0} P.pairCoordinates} (real : P.AdjointDefinedOverReal)
+    {J₀ : Representations.{0} P.pairCoordinates} (real : P.AdjointDefinedOverReal)
 
 /-- Compact and Langlands realizations of the minimal principal series
 with fixed initial constituent. The allowed types are the constituents
 of the Clifford target. -/
 def MinimalSeries (x : Fin c → ℝ) (d : ℕ) (δ : CompactType A)
-    (allowed : CompactType A → Prop) (J₀ : GKModule.{0} P.pairCoordinates)
+    (allowed : CompactType A → Prop) (J₀ : Representations.{0} P.pairCoordinates)
     (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ)) : Prop :=
   ∀ I, LineMotion d x I →
-    ∃ (S J : Ray → GKModule.{0} P.pairCoordinates) (F : Family P κ S J δ),
+    ∃ (S J : Ray → Representations.{0} P.pairCoordinates) (F : Family P κ S J δ),
       J origin = J₀ ∧ F.LineSymmetry d x I ∧ LineTest (n := CompactType.dim) d I (restriction F.action) (typeAt κ δ) (typeAt κ) allowed ∧
       ∀ ν, allowed ν → Nonempty (Intertwiners x I (typeAt κ ν)
         (fun t ↦ compactAt κ (J t)) (LineFactor d x I) (fun _ _ _ ↦ False))

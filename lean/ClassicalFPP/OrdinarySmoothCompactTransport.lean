@@ -27,7 +27,7 @@ universe u
 
 variable {A₀ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
-  {P : CartanPair A₀ g₀}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
   {E H K C V B : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {IK : ModelWithCorners ℝ E H} [Group K] [TopologicalSpace K] [ChartedSpace H K]
   [Group C] [AddCommGroup V] [Module ℂ V]
@@ -42,7 +42,7 @@ differential, the smooth compact realization carries the corresponding Lie actio
 Its parabolic evaluation, compact differential, and covariance are preserved by
 this identification, as is each prescribed quotient. -/
 theorem exists_smoothCompactLieAction
-    (X : GKModule.{u} P.pairCoordinates)
+    (X : Representations.{u} P.pairCoordinates)
     (iK : C →* K) (ρ : Representation ℂ C V)
     (κ : K →* WithConv (A →ₐ[ℂ] ℂ)) (ev : X.V →ₗ[ℂ] V)
     (b : GroupLieAlgebra IK K →ₗ[ℝ] g₀)
@@ -63,11 +63,11 @@ theorem exists_smoothCompactLieAction
           smoothLocallyFiniteDifferential
             (isSmoothLocallyFinite_smoothLocallyFinitePart (I := IK) (coind iK ρ)) Y w) ∧
         (∀ Y w, (Γ (1 ⊗ₜ[ℝ] a Y) w).val.val 1 = δ Y (w.val.val 1)) ∧
-        ∀ (Q : GKModule P.pairCoordinates) (q : X ⟶ Q)
-          (_ : Function.Surjective (GKModule.linearMap q)),
+        ∀ (Q : Representations P.pairCoordinates) (q : X ⟶ Q)
+          (_ : Function.Surjective (Representations.linearMap q)),
           ∃ q' : W.toRepresentation.IntertwiningMap ((pointRepresentation Q.coaction).comp κ),
             Function.Surjective q' ∧ (∀ Y w, q' (Γ Y w) = Q.action Y (q' w)) ∧
-              ∀ x, q' (e x) = GKModule.linearMap q x := by
+              ∀ x, q' (e x) = Representations.linearMap q x := by
   intro π W _ hπ hK e he
   let Γ := e.toLinearEquiv.lieConj.toLieHom.comp X.action
   have hΓ (Y : g) (x : X.V) : e (X.action Y x) = Γ Y (e x) := by

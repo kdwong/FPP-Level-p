@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import SharedGK.RationalRepresentations.SmoothRestriction
 import ClassicalFPP.NestedLeviCompactAction
 import ClassicalFPP.SmoothTwoBlockCompactAction
@@ -74,7 +75,6 @@ local notation "c_M[" e "," f "]" => Subgroup.inclusion
 
 attribute [local irreducible] HasSmoothTwoBlockCompactLieAction smoothLocallyFinitePart
 
-set_option diagnostics true in
 /-- The complete iterated ambient action exists without finite generation of the intermediate module. -/
 theorem exists_iteratedNormalizedCompactLieActions
     {V : Type*} [AddCommGroup V] [Module ℂ V]

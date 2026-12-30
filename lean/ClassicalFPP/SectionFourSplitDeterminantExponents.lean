@@ -119,7 +119,7 @@ include hd he in
 the same real exponent on the original diagonal coordinates. -/
 theorem splitAxis_associated_exponent (y : Fin n → ℝ)
     (hpart : ∀ a c, w y a = w y c ↔ w (orig e d) a = w (orig e d) c)
-    (Z : GKModule.{0} (L y)) (t : J → ℂ) (ht : ∀ i, conj (t i) = t i) :
+    (Z : Representations.{0} (L y)) (t : J → ℂ) (ht : ∀ i, conj (t i) = t i) :
     SplitExponent (D := fullLeviFibre y Z) (lemma47SplitNormalizedData y)
       (lemma47AssociatedDeterminantParameters e y t) (orig e (fun i ↦ (t i).re)) := by
   refine ⟨fun a c h ↦ splitAxis_const_on_fibres e d hd he _ a c ((hpart a c).mp h), rfl, ?_⟩

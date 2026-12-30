@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import SharedGK.RationalRepresentations.SmoothRestriction
 import ClassicalFPP.SectionFourPlaneOriginalFibreSource
 import ClassicalFPP.CoinducedSections

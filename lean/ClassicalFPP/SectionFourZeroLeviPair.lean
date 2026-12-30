@@ -108,13 +108,13 @@ theorem originalZeroLeviPair_inverse_adjoint
 
 /-- The given residual module, with its same vector space, is transported
 to the actual original symplectic pair by the proved zero-Levi equivalence. -/
-@[instance_reducible] def originalZeroLeviModule (Y : GKModule.{0} (L)) : GKModule.{0} (P) :=
+@[instance_reducible] def originalZeroLeviModule (Y : Representations.{0} (L)) : Representations.{0} (P) :=
   pairCoordinateTransport (L) (P) (φ).symm.toBialgHom (originalZeroLeviLieEquiv n).symm.toLieHom
     (originalZeroLeviPair_inverse_inclusion n) (originalZeroLeviPair_inverse_adjoint n)
     (compactCoordinateAlgebraicPointsSeparate n) Y
 
 /-- Irreducibility of the same residual module is retained. -/
-theorem originalZeroLeviModule_irreducible (Y : GKModule.{0} (L)) (hY : Y.IsIrreducible) :
+theorem originalZeroLeviModule_irreducible (Y : Representations.{0} (L)) (hY : Y.IsIrreducible) :
     (originalZeroLeviModule n Y).IsIrreducible :=
   pairCoordinateTransport_irreducible (L) (P) (φ).symm.toBialgHom
     (originalZeroLeviLieEquiv n).symm.toLieHom

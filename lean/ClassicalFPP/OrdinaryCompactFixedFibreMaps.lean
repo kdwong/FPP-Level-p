@@ -12,9 +12,9 @@ open ClassicalFPP.SectionFour
 universe u
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A]
   [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
+  [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
   (N : NormalizedData P L) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-  (χ χ' : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{u} L)
+  (χ χ' : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{u} L)
   {U : Type u} [AddCommGroup U] [Module ℂ U] (c : TauCeti.Comodule ℂ A U)
 local notation "S" => ((N.parameterFunctor χ hP).obj Z)
 local notation "T" => ((N.parameterFunctor χ' hP).obj Z)

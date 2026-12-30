@@ -1,0 +1,12 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.OrientedInitialSeries
+
+#print axioms ClassicalFPP.SectionThree.tensor_factor_simple_left
+#print axioms ClassicalFPP.SectionThree.LeviProductPresentation.first_irreducible_of_connected
+#print axioms ClassicalFPP.SectionSix.RetainedFactor.irreducible
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.CartanSigns.scalarSign_sq
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.SplitAxes.split_ext
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.SplitAxes.correct_projection
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.frame_of_axis_action
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.symmetry_of_initial_axes
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.ordinarySeries_of_initial_functional

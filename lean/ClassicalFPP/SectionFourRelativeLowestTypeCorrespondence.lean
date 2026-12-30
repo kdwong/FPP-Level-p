@@ -1,6 +1,8 @@
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourNormalizedStagesInput
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra CategoryTheory ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
@@ -18,29 +20,29 @@ variable {A₀ B₁ B₂ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B₁] [HopfAlgebra ℂ B₁] [CommRing B₂] [HopfAlgebra ℂ B₂]
-  {P : CartanPair A₀ g₀} {D : CompactWeightData P}
-  {Q₁ : ProperThetaStableParabolic P B₁} {Q₂ : ProperThetaStableParabolic P B₂}
+  {P : CartanPair A₀ g₀} [ρP : P.pairCoordinates.Presentation] {D : CompactWeightData P}
+  {Q₁ : ProperThetaStableParabolic P B₁} [Q₁.ambientPair.Presentation] {Q₂ : ProperThetaStableParabolic P B₂} [Q₂.ambientPair.Presentation]
 
 /-- A lowest-type parameter belongs to the parameter set precisely when
 it is attained by an actual rational compact highest weight. This is
 the condition that the label lie in `Λa` in SRV, Definition 2.5. -/
 def IsLeviPacketParameter {B : Type u} [CommRing B] [HopfAlgebra ℂ B]
-    {Q : ProperThetaStableParabolic P B} (C : BottomLayerCartan D Q) (α : C.Weight) : Prop :=
+    {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q) (α : C.Weight) : Prop :=
   ∃ (τ : LeviCompactType B) (ξ : C.Weight), C.IsLeviHighestWeight τ ξ ∧ C.IsLeviLambdaA ξ α
 
 /-- An occurring compact type whose highest weight has the specified
 Levi lowest-type parameter, in the sense of SRV, Definition 2.5. -/
 def HasLeviPacketType {B : Type u} [CommRing B] [HopfAlgebra ℂ B]
-    {Q : ProperThetaStableParabolic P B} (C : BottomLayerCartan D Q)
-    (α : C.Weight) (Z : GKModule.{u} Q.leviPair) : Prop :=
+    {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
+    (α : C.Weight) (Z : Representations.{u} Q.leviPair) : Prop :=
   ∃ (τ : LeviCompactType B) (ξ : C.Weight), τ.Occurs Z.coaction ∧
     C.IsLeviHighestWeight τ ξ ∧ C.IsLeviLambdaA ξ α
 
 /-- The admissible packet consists of irreducible Harish--Chandra modules
 having a lowest compact type with the prescribed Levi parameter. -/
 def InLeviAdmissiblePacket {B : Type u} [CommRing B] [HopfAlgebra ℂ B]
-    {Q : ProperThetaStableParabolic P B} (C : BottomLayerCartan D Q)
-    (α : C.Weight) (Z : GKModule.{u} Q.leviPair) : Prop :=
+    {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
+    (α : C.Weight) (Z : Representations.{u} Q.leviPair) : Prop :=
   Z.IsHarishChandra ∧ Z.IsIrreducible ∧
     ∃ (τ : LeviCompactType B) (ξ : C.Weight), C.IsLeviLowest Z τ ξ ∧ C.IsLeviLambdaA ξ α
 
@@ -68,51 +70,16 @@ Its compact-type condition concerns the whole occurring compact type,
 with the prescribed highest weight and Levi parameter. -/
 def RelativePacketSubquotient (N : NestedNormalizedParabolicData Q₁ Q₂)
     (C₂ : BottomLayerCartan D Q₂) (α : C₂.Weight)
-    (Z : GKModule.{u} Q₁.leviPair) (Y : GKModule.{u} Q₂.leviPair) : Prop :=
-  GKModule.IsSubquotient Y
+    (Z : Representations.{u} Q₁.leviPair) (Y : Representations.{u} Q₂.leviPair) : Prop :=
+  Representations.IsSubquotient Y
     ((N.relative.rightInductionFunctor Q₂.levi_preservesBracket N.relative.degree).obj Z) ∧
       HasLeviPacketType C₂ α Y
 
-/-- The selected-subquotient bijection of SRV, Theorem 2.9 (equivalently
-the minimal-parabolic case of Theorem 2.13(b)), for the actual reductive
-outer Levi. This statement introduces no original ambient module.
-Both the forward and inverse uniqueness assertions are up to actual
-isomorphism of algebraic-joint modules. -/
-def RelativeLowestTypeCorrespondence (N : NestedNormalizedParabolicData Q₁ Q₂)
-    (C₁ : BottomLayerCartan D Q₁) (C₂ : BottomLayerCartan D Q₂) (α : C₂.Weight) : Prop :=
-  (∀ Z : GKModule.{u} Q₁.leviPair,
-    InLeviAdmissiblePacket C₁ (α - relativeCartanRho N C₁) Z →
-      ∃ Y : GKModule.{u} Q₂.leviPair, InLeviAdmissiblePacket C₂ α Y ∧
-        RelativePacketSubquotient N C₂ α Z Y ∧
-        ∀ Y' : GKModule.{u} Q₂.leviPair, Y'.IsHarishChandra → Y'.IsIrreducible →
-          RelativePacketSubquotient N C₂ α Z Y' → Nonempty (Y ≅ Y')) ∧
-  (∀ Y : GKModule.{u} Q₂.leviPair, InLeviAdmissiblePacket C₂ α Y →
-    ∃ Z : GKModule.{u} Q₁.leviPair,
-      InLeviAdmissiblePacket C₁ (α - relativeCartanRho N C₁) Z ∧
-        RelativePacketSubquotient N C₂ α Z Y ∧
-        ∀ Z' : GKModule.{u} Q₁.leviPair,
-          InLeviAdmissiblePacket C₁ (α - relativeCartanRho N C₁) Z' →
-          RelativePacketSubquotient N C₂ α Z' Y → Nonempty (Z ≅ Z'))
-
-/-- The reductive lowest-type correspondence explicitly supplied by
-the paper's Theorem 2.3, separately from its existing semisimple-ambient
-statement. Applicability requires the genuine relative root condition.
-This is a statement of the external input, not an axiom or a proof. -/
-def Theorem23ReductiveLowestTypeStatement (P : CartanPair A₀ g₀) : Prop :=
-  ∀ (B₁ B₂ : Type u) [CommRing B₁] [HopfAlgebra ℂ B₁]
-    [CommRing B₂] [HopfAlgebra ℂ B₂] (D : CompactWeightData P)
-    (Q₁ : ProperThetaStableParabolic P B₁) (Q₂ : ProperThetaStableParabolic P B₂)
-    (C₁ : BottomLayerCartan D Q₁) (C₂ : BottomLayerCartan D Q₂)
-    (N : NestedNormalizedParabolicData Q₁ Q₂) (α : C₂.Weight),
-      IsRelativeLambdaAParabolic N C₂ α → IsLeviPacketParameter C₂ α →
-        RelativeLowestTypeCorrespondence N C₁ C₂ α
-
-/-- Every already-selected original Levi datum belongs to precisely the
-packet prescribed in the supplied lowest-type correspondence. -/
+/-- The corresponding Levi module belongs to the packet specified by the shifted parameter. -/
 theorem correspondingLeviDatum_mem_packet
-    {B V : Type u} [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
-    {Q : ProperThetaStableParabolic P B} {C : BottomLayerCartan D Q}
-    {X : HarishChandraAction P V} {μ lambdaA : C.Weight} (Z : CorrespondingLeviDatum C X μ lambdaA) :
+    {B : Type u} [CommRing B] [HopfAlgebra ℂ B]
+    {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {C : BottomLayerCartan D Q}
+    {X : HC.{u} ρP.pair} {μ lambdaA : C.Weight} (Z : ABPTV.CorrespondingLeviDatum C X μ lambdaA) :
     InLeviAdmissiblePacket C (lambdaA - Q.rhoU.comp C.includeCompact) Z.inducing :=
   ⟨Z.harishChandra, Z.irreducible, Z.lowestType, Z.lowestWeight, Z.lowest, Z.levi_lambda⟩
 

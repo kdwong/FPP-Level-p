@@ -31,8 +31,8 @@ theorem normalizedSymplecticInvariantForm_compact {I H K N ι : Type*} [Fintype 
     LieEquiv.symm_apply_apply] using h
 
 variable (n : ℕ)
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   isKilling_complexification
 local notation "h" => originalNativeFullCartan n
 local notation "hc" => originalNativeCompactCartan n

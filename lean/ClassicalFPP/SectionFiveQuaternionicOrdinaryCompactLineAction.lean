@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.QuaternionicDefiningPoint
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryCompactEvaluation
 import ClassicalFPP.SectionFiveQuaternionicOrdinarySymmetricPoints
 import ClassicalFPP.SectionFourPairCoordinateTransport
@@ -40,6 +41,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 variable (g : (Fin s → Matrix.symplecticGroup (Fin 1) ℂ) × Matrix.symplecticGroup (Fin m) ℂ)
 local notation "p" => quaternionicOrdinaryCompactProductEval s m d g
@@ -91,7 +94,7 @@ local notation "E" => quaternionicResidualRegularFibreCoordinates s m i
 its corresponding rank-one symplectic matrix. -/
 theorem quaternionicResidualRegularFibreCoordinates_atProductPoint (v : (U).V) :
     (E) (atPoint p (U).coaction v) = symplecticLinePairAction (g.1 i).val ((E) v) := by
-  let S := GKModule.centralActionEigenspace X
+  let S := Representations.centralActionEigenspace X
     (quaternionicResidualOrdinaryLeviSplitElement s m d)
     (quaternionicResidualOrdinaryLeviSplitElement_central s m d)
     (quaternionicResidualOrdinaryLeviSplitElement_fixed s m d) (d i : ℂ)
@@ -99,14 +102,8 @@ theorem quaternionicResidualRegularFibreCoordinates_atProductPoint (v : (U).V) :
   have hv : v.val = quaternionicResidualSplitVector s m i ((E) v) := by
     exact (congrArg (fun w : (U).V ↦ w.val) ((E).symm_apply_apply v)).symm
   have hc : (atPoint p (U).coaction v).val = (A).mulVec v.val := by
-    change _ = _ at hn
-    have hq : atPoint p (X).coaction v.val =
-        atPoint ((p).comp (quaternionicLieCentralizerRestriction (s + m) s H).hom.toAlgHom)
-          (quaternionicCompactProductDefining (s + m) s) v.val :=
-      pairCoordinate_corestrict_atPoint
-        (quaternionicLieCentralizerRestriction (s + m) s H).hom
-        (quaternionicCompactProductDefining (s + m) s) p v.val
-    exact hn.symm.trans (hq.trans (defining_point_action s m g v.val))
+    exact hn.symm.trans ((quaternionicResidualOrdinaryLeviDefining_atPoint s m d p v.val).trans
+      (defining_point_action s m g v.val))
   have he := quaternionicResidualOrdinaryFibreCoordinates_apply s m d i
     (ne_of_gt (quaternionicResidualRegularParameters_positive s i))
     (quaternionicResidualRegularParameters_square_injective s) (atPoint p (U).coaction v)

@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.Form
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionSevenAmbient
 import ClassicalFPP.SectionSevenVectorRule
 import ClassicalFPP.SectionSevenBottom
@@ -6,6 +8,7 @@ import ClassicalFPP.SectionSevenBottom
 Cartan of the original Harish--Chandra module. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra Langlands.RealCoveringGroups
 open ClassicalFPP.SectionSix
 open scoped Classical TensorProduct
@@ -21,7 +24,7 @@ variable {a b ε δ : ℕ} [Subsingleton (Fin ε)] [Subsingleton (Fin δ)]
   {A₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [FiniteDimensional ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
   [IsSemisimple ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
-  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b)))
+  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))) [ρP : P.pairCoordinates.Presentation]
   (hθ : P.theta = signatureRealCartan (Fin ε) (Fin a) (Fin δ) (Fin b))
   (D : CompactWeightData P)
   (hD : D.h = signatureStandardCompactCartan (Fin ε) (Fin a) (Fin δ) (Fin b) P)
@@ -35,20 +38,20 @@ local notation "J" => OrthogonalCompactIndex (Fin ε) (Fin a) (Fin δ) (Fin b)
 local notation "color" => orthogonalRowColor (Fin ε) (Fin a) (Fin δ) (Fin b)
 
 variable [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
-  {B V : Type} [CommRing B] [HopfAlgebra ℂ B]
-  [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction P V}
-  {Q : ProperThetaStableParabolic P B} (C : BottomLayerCartan D Q)
+  {B : Type} [CommRing B] [HopfAlgebra ℂ B]
+  {X : HC.{0} ρP.pair}
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
   {α : Weight a} {β : Weight b} {lam : Dual ℂ D.h}
 
-variable {h23 : Theorem23Statement P} {μ : CompactType A₀}
+variable {h23 : ABPTV.Theorem23Statement P} {μ : CompactType A₀}
 
 include C in
 /-- Proposition 7.2 on the selected signed parameter. -/
 theorem proposition72_signature [Nonempty (FullIndex a b ε δ)]
     (order : ε ≤ δ) (hd : δ ≤ 1) (hpos : D.positiveElement = T₀)
     (hα : Antitone α) (hβ : Antitone β)
-    (hμ : D.IsHighestWeight μ (spinRows (e₀) α β)) (hlow : D.IsLowest X.compactAction μ)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (hμ : D.IsHighestWeight μ (spinRows (e₀) α β)) (hlow : D.IsLowest (ABPTV.inCoordinates ρP X).coaction μ)
+    (H : ABPTV.InvariantHermitianForm ρP X) (hH : H.Nondegenerate)
     {v : FullIndex a b ε δ → ℝ}
     (hz : (lines ((ε + δ) % 2) (contents α β ε δ) v).SplitZero)
     (out : IntegralDatum.Violation ((ε + δ) % 2) v)

@@ -8,16 +8,16 @@ import Mathlib.CategoryTheory.Preadditive.Biproducts
 noncomputable section
 open CategoryTheory CategoryTheory.Limits ClassicalFPP.RationalComodule
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 universe u
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates A g} {X Y Z : GKModule.{u} P}
+  {P : GKCoordinates A g} [P.Presentation] {X Y Z : Representations.{u} P}
 
 local notation "HomK" => TauCeti.Comodule.Hom ℂ A
 
 /-- Finite multiplicity for every finite-dimensional compact source. -/
-def CompactAdmissible (X : GKModule.{u} P) : Prop :=
+def CompactAdmissible (X : Representations.{u} P) : Prop :=
   ∀ (T : Type u) [AddCommGroup T] [Module ℂ T] [FiniteDimensional ℂ T]
     (ρ : TauCeti.Comodule ℂ A T), letI := ρ; letI := X.coaction
     Module.Finite ℂ (HomK T X.V)
@@ -94,8 +94,8 @@ theorem exists_retraction_of_unitary (hu : X.IsUnitarizable γ) (hadm : X.Compac
 end Orthogonal
 
 /-- A finite decomposition with its projections and inclusions. -/
-def HasFiniteIrreducibleSum (X : GKModule.{u} P) : Prop :=
-  ∃ (d : ℕ) (U : Fin d → GKModule.{u} P) (b : Bicone U),
+def HasFiniteIrreducibleSum (X : Representations.{u} P) : Prop :=
+  ∃ (d : ℕ) (U : Fin d → Representations.{u} P) (b : Bicone U),
     Nonempty b.IsBilimit ∧ (∀ i, (U i).IsIrreducible) ∧ Nonempty (X ≅ b.pt)
 
 /-- The direct sum of two modules with finite irreducible decompositions. -/
@@ -168,10 +168,10 @@ private theorem end_rank_lt [FiniteDimensional ℂ (X ⟶ X)]
 as soon as its commuting algebra is finite-dimensional. -/
 theorem finite_sum_of_retractions
     (hf : FiniteDimensional ℂ (X ⟶ X))
-    (hs : ∀ {Y : GKModule.{u} P} (i : Y ⟶ X), Function.Injective (linearMap i) →
+    (hs : ∀ {Y : Representations.{u} P} (i : Y ⟶ X), Function.Injective (linearMap i) →
       ∃ p : X ⟶ Y, i ≫ p = 𝟙 Y) : X.HasFiniteIrreducibleSum := by
   classical
-  suffices h : ∀ n : ℕ, ∀ (W : GKModule.{u} P) (k : W ⟶ X), Function.Injective (linearMap k) →
+  suffices h : ∀ n : ℕ, ∀ (W : Representations.{u} P) (k : W ⟶ X), Function.Injective (linearMap k) →
       FiniteDimensional ℂ (W ⟶ W) → Module.finrank ℂ (W ⟶ W) = n → W.HasFiniteIrreducibleSum from
     h _ X (𝟙 X) Function.injective_id hf rfl
   intro n
@@ -193,7 +193,7 @@ theorem finite_sum_of_retractions
       apply hirr
       exact ⟨hne, fun T hT ↦ or_iff_not_imp_left.mpr (ht ⟨T, hT⟩)⟩
     obtain ⟨T, hb, ht⟩ := hsub
-    let i : T.asGKModule ⟶ W := ofMap T.inclusion T.inclusion_intertwines
+    let i : T.asGK ⟶ W := ofMap T.inclusion T.inclusion_intertwines
     have hi : Function.Injective (linearMap i) := Subtype.val_injective
     obtain ⟨r, hr⟩ := hs (i ≫ k) (hk.comp hi)
     let p := k ≫ r
@@ -230,7 +230,7 @@ theorem finite_sum_of_retractions
       apply le_bot_iff.mp
       intro w hw
       exact TauCeti.Subcomodule.mem_bot.mpr
-        (LinearMap.congr_fun (congrArg linearMap hz) (⟨w, hw⟩ : T.asGKModule.V))
+        (LinearMap.congr_fun (congrArg linearMap hz) (⟨w, hw⟩ : T.asGK.V))
     obtain ⟨f₁, d₁⟩ := end_rank_lt i p hip hproper
     obtain ⟨f₂, d₂⟩ := end_rank_lt j q hjq hproper'
     exact join_irreducible_sums i p j q hip hjq hiq hjp (by rw [hq]; abel)
@@ -250,4 +250,4 @@ theorem finite_irreducible_sum_of_unitary
     (X.isHarishChandra_iff.mp hX).1)
     (fun i hi ↦ exists_retraction_of_unitary γ hA hP D hD hfin i₀ h₀ hu ha i hi)
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

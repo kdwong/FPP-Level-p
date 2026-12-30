@@ -1,6 +1,5 @@
 import ClassicalFPP.SectionSixOriginalLeviProduct
-import ClassicalFPP.ParabolicInflation
-import ClassicalFPP.RationalComoduleProduct
+import AlgebraicFPP.Symplectic.LieCoordinates
 
 /-! The original rational Levi module in the proved product Lie coordinates. -/
 
@@ -22,7 +21,7 @@ variable (E I F K : Type u) [Fintype E] [DecidableEq E] [Fintype I] [DecidableEq
   [FiniteDimensional ℝ (SignatureRealLieAlgebra E I F K)]
   [LieAlgebra.IsSemisimple ℝ (SignatureRealLieAlgebra E I F K)]
   [LieAlgebra.IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra E I F K)]
-  {P : CartanPair A₀ (SignatureRealLieAlgebra E I F K)} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ (SignatureRealLieAlgebra E I F K)} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
   (a : I → ℝ) (b : K → ℝ) (ha : ∀ i, 0 ≤ a i) (hb : ∀ k, 0 ≤ b k)
   (hgrading : (Q.grading : ℂ ⊗[ℝ] SignatureRealLieAlgebra E I F K) =
     Complex.I ⊗ₜ[ℝ] signatureRotation E I F K a b)
@@ -32,33 +31,21 @@ local notation "e" => signatureOriginalLeviProductEquiv I K E F Q a b ha hb hgra
 
 /-- The original compact Levi and its full adjoint coaction are retained;
 only the Lie coordinates are changed by the established equivalence. -/
-def signatureOriginalLeviProductPair : PairCoordinates B L where
-  inclusion := (e).symm.toLieHom.comp Q.leviPair.inclusion
-  adjoint := transport Q.leviPair.adjoint (e).toLinearEquiv
+abbrev signatureOriginalLeviProductPair : GKCoordinates B L :=
+  inLieCoordinates Q.leviPair (e)
 
-def signatureOriginalLeviProductModule (Z : GKModule.{u} Q.leviPair) :
-    GKModule.{u} (signatureOriginalLeviProductPair E I F K Q a b ha hb hgrading) := by
-  letI := Q.leviPair.adjoint
-  letI := transport Q.leviPair.adjoint (e).toLinearEquiv
-  exact GKModule.inflate (e).toLieHom (by
-    apply DFunLike.ext
-    intro D
-    exact (e).apply_symm_apply (Q.leviPair.inclusion D))
-    (transportHom Q.leviPair.adjoint (e).toLinearEquiv).map_coact Z
+def signatureOriginalLeviProductModule (Z : Representations.{u} Q.leviPair) :
+    Representations.{u} (signatureOriginalLeviProductPair E I F K Q a b ha hb hgrading) :=
+  inLieCoordinateModule Q.leviPair (e) Z
 
-theorem signatureOriginalLeviProductModule_action (Z : GKModule.{u} Q.leviPair)
+theorem signatureOriginalLeviProductModule_action (Z : Representations.{u} Q.leviPair)
     (X : L) (z : Z.V) :
     (signatureOriginalLeviProductModule E I F K Q a b ha hb hgrading Z).action X z =
       Z.action (e X) z := rfl
 
-theorem signatureOriginalLeviProductModule_irreducible (Z : GKModule.{u} Q.leviPair)
+theorem signatureOriginalLeviProductModule_irreducible (Z : Representations.{u} Q.leviPair)
     (hZ : Z.IsIrreducible) :
-    (signatureOriginalLeviProductModule E I F K Q a b ha hb hgrading Z).IsIrreducible := by
-  refine ⟨hZ.1, ?_⟩
-  intro S hS
-  apply hZ.2 S
-  intro X z hz
-  obtain ⟨X', rfl⟩ := (e).surjective X
-  exact hS X' z hz
+    (signatureOriginalLeviProductModule E I F K Q a b ha hb hgrading Z).IsIrreducible :=
+  inLieCoordinateModule_simple Q.leviPair (e) Z hZ
 
 end ClassicalFPP.SectionSix

@@ -1,3 +1,4 @@
+import ClassicalFPP.CartanRootHalfSum
 import ClassicalFPP.SectionSixNonnegativePositiveRows
 import ClassicalFPP.SectionSixSignedRootCoordinates
 
@@ -16,9 +17,6 @@ namespace ClassicalFPP.SectionSix
 section Cartan
 variable {M I : Type*} [LieRing M] [LieAlgebra ℂ M] [FiniteDimensional ℂ M]
   (h : LieSubalgebra ℂ M) [h.IsCartanSubalgebra]
-
-def cartanRootHalfSum (positive : h.root → Prop) : Module.Dual ℂ h :=
-  (1 / 2 : ℂ) • ∑ α ∈ Finset.univ.filter positive, α.val.toLinear
 
 variable [Fintype I] [DecidableEq I] (E : Type*) (e : Basis I ℂ (Module.Dual ℂ h)) (T : h)
 
@@ -88,13 +86,6 @@ variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [CommRing B] [HopfAlgebra ℂ B]
   {P : CartanPair A₀ g₀} {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B}
   (C : BottomLayerCartan D Q)
-
-theorem bottomLayer_rho_all_eq_full_restriction :
-    C.rho (fun _ ↦ True) = (cartanRootHalfSum Q.C.h Q.C.rootBase.IsPos).comp C.includeCompact := by
-  ext T
-  simp only [BottomLayerCartan.rho, cartanRootHalfSum, true_and,
-    LinearMap.smul_apply, LinearMap.sum_apply, LinearMap.comp_apply, BottomLayerCartan.root]
-  rfl
 
 variable {I : Type*} [Fintype I] [DecidableEq I]
 

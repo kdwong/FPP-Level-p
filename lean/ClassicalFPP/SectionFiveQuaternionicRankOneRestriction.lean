@@ -13,14 +13,16 @@ open scoped TensorProduct
 
 set_option autoImplicit false
 set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option maxRecDepth 4096
+set_option maxHeartbeats 400000
 
 namespace ClassicalFPP.SectionFive
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 attribute [local irreducible] quaternionicResidualOrdinaryNormalizedData
-  quaternionicResidualOrdinarySymmetricCoefficient quaternionicResidualOrdinaryStandardModule
+  quaternionicResidualOrdinarySymmetricCoefficient
 
 private def coefficientImageOperator {U V W Z : Type*}
     [AddCommGroup U] [Module ℂ U] [AddCommGroup V] [Module ℂ V]
@@ -63,6 +65,15 @@ def quaternionicFirstEndInclusion (hs : 0 < s) :
   | zero => omega
   | succ n => exact quaternionicFirstEndLieHom n m
 
+private def restrictedCoefficient {V W l : Type*}
+    [AddCommGroup V] [Module ℂ V] [AddCommMonoid W] [Module ℂ W]
+    [LieRing l] [LieAlgebra ℂ l] (ρ : l →ₗ⁅ℂ⁆ Module.End ℂ V) (e : V →ₗ[ℂ] W) :
+    V →ₗ[ℂ] (UniversalEnvelopingAlgebra ℂ l →ₗ[ℂ] W) :=
+  ((LinearMap.llcomp ℂ V V W e).comp (UniversalEnvelopingAlgebra.lift ℂ ρ).toLinearMap).flip
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] CartanPair.ordinaryMember
+
 /-- Restrict the actual original coefficient to the indicated Lie algebra.
 The local coefficient space is the image in the linear maps from its
 enveloping algebra to the original finite inducing coefficient. -/
@@ -72,9 +83,8 @@ def quaternionicChamberCoefficientRestriction {Λ : Type*}
     (i : l →ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] quaternionicSymplecticRealLie ε)) :
     (quaternionicChamberStandardFamily s m lam x v a).V →ₗ[ℂ]
       (UniversalEnvelopingAlgebra ℂ l →ₗ[ℂ] ⨂[ℂ] j : Fin s, Sym[ℂ]^(lam j) (ℂ × ℂ)) :=
-  ((LinearMap.llcomp ℂ _ _ _ (quaternionicChamberEvaluation s m lam (x v) a)).comp
-    (UniversalEnvelopingAlgebra.lift ℂ
-      ((quaternionicChamberStandardFamily s m lam x v a).action.comp i)).toLinearMap).flip
+  restrictedCoefficient ((quaternionicChamberStandardFamily s m lam x v a).action.comp i)
+    (quaternionicChamberEvaluation s m lam (x v) a)
 
 attribute [local irreducible] quaternionicChamberCoefficientRestriction
 
@@ -89,11 +99,11 @@ def quaternionicChamberRestrictionOperator {Λ : Type*}
     (i : l →ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] quaternionicSymplecticRealLie ε))
     (hlocal : (quaternionicChamberCoefficientRestriction s m lam x v a i).ker ≤
       ((quaternionicChamberCoefficientRestriction s m lam x v b i).comp
-        (GKModule.linearMap A)).ker) :
+        (Representations.linearMap A)).ker) :
     (quaternionicChamberCoefficientRestriction s m lam x v a i).range →ₗ[ℂ]
       (quaternionicChamberCoefficientRestriction s m lam x v b i).range :=
   coefficientImageOperator
     (quaternionicChamberCoefficientRestriction s m lam x v a i)
-    (quaternionicChamberCoefficientRestriction s m lam x v b i) (GKModule.linearMap A) hlocal
+    (quaternionicChamberCoefficientRestriction s m lam x v b i) (Representations.linearMap A) hlocal
 
 end ClassicalFPP.SectionFive

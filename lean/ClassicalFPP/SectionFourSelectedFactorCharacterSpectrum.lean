@@ -1,8 +1,13 @@
+import AlgebraicFPP.Symplectic.LeviTensorLinearMap
+import SharedGK.Modules.Basic
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourContentTransformSelectedSpectralGap
 
 /-! The full signed spectrum at any proved character of the same selected factor. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Matrix Module LieAlgebra Langlands.RealCoveringGroups CategoryTheory
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct Classical
@@ -37,10 +42,9 @@ local notation "order" => contentLocalNativeHeightOrder c a ha μ hμ
 local notation "b" => originalNativeFullWeightBasis n
 local notation "δ" => contentLevelDelta c a
 
-variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair n) V)
-  (I : BottomLayerInput (contentTransformBottomLayerCartan n μ hμ F hmono hodd hs) X)
-  (h23 : Theorem23Statement (originalSymplecticCartanPair n))
+variable (X : HC.{0} (splitSymplecticPresentation n).pair)
+  (I : ABPTV.BottomLayerInput (contentTransformBottomLayerCartan n μ hμ F hmono hodd hs) X)
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair n))
 local notation "Z" => I.selectedLevi h23
 local notation "Ψ" => (Z).parameter + (Q).rhoU
 local notation "Factors" => ContentTransformSelectedLeviFactors n μ hμ F hmono hodd hs (C) X I h23 a ha
@@ -62,29 +66,17 @@ theorem contentTransformSelectedFactor_signed_ambient_spectrum_at
       c ((axes).symm (.inl i)) ≠ c ((axes).symm (.inr j)) :=
     fun i j hij ↦ contentLocalProductAxes_abs_disjoint c a ha i j (congrArg abs hij)
   let φ := compactLeviProductComplexHopfEquiv c (axes) hsep
-  letI := productRationalTensor S.Y.coaction S.W.coaction
-  letI := corestrictRationalComodule
-    («C» := ℂ ⊗[ℝ] compactLeviCoordinateAlgebra n c)
-    («D» := ℂ ⊗[ℝ] (compactLeviCoordinateAlgebra m (t) ⊗[ℝ]
-      compactLeviCoordinateAlgebra (contentLocalComplementSet c a).card
-        (c ∘ (axes).symm ∘ Sum.inr))) φ.toBialgHom.toCoalgHom
-    (pairCharacterTwist χ (Z).inducing).coaction
   letI : Nontrivial S.Y.V := S.Y_irreducible.1
   letI : Nontrivial S.W.V := S.W_irreducible.1
   obtain ⟨y, hy⟩ := exists_ne (0 : S.Y.V)
   obtain ⟨w, hw⟩ := exists_ne (0 : S.W.V)
   have hLie (x : originalRotationLeviLie m (t)) (y : S.Y.V) (w : S.W.V) :
-      S.E (S.Y.action x y ⊗ₜ[ℂ] w) =
+      S.tensorLinearMap (S.Y.action x y ⊗ₜ[ℂ] w) =
         (pairCharacterTwist χ (Z).inducing).action (contentLeviProductLieJoin c (axes) (x, 0))
-          (S.E (y ⊗ₜ[ℂ] w)) := by
-    have he := S.E_lie x 0 y w
-    change S.E (S.Y.action x y ⊗ₜ[ℂ] w + y ⊗ₜ[ℂ] S.W.action 0 w) =
-      (pairCharacterTwist χ (Z).inducing).action (contentLeviProductLieJoin c (axes) (x, 0))
-        (S.E (y ⊗ₜ[ℂ] w)) at he
-    simpa only [map_zero, LinearMap.zero_apply, TensorProduct.tmul_zero, add_zero] using he
+          (S.tensorLinearMap (y ⊗ₜ[ℂ] w)) := by
+    exact S.tensorLinearMap_left x y w
   exact contentTransformFactor_signed_ambient_spectrum n μ hμ F hmono hodd hs a ha
-    (Z).inducing lam hZ S.Y S.E.toLinearMap S.E_bijective.1
+    (Z).inducing lam hZ S.Y S.tensorLinearMap S.tensorLinearMap_bijective.1
     hLie w hw y hy U hγ hU d hd e
-
 
 end ClassicalFPP.SectionFour

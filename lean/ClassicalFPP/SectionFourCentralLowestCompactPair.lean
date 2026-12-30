@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.IntermediateLie
 import ClassicalFPP.CompactLeviRationalGKModule
 import ClassicalFPP.SectionFourCentralLowestCommonTangent
 import ClassicalFPP.SectionFourPairCoordinateTransport
@@ -15,6 +16,7 @@ open scoped TensorProduct Classical
 set_option autoImplicit false
 set_option quotPrecheck false
 set_option maxHeartbeats 1000000
+set_option maxRecDepth 4096
 set_option synthInstance.maxHeartbeats 1000000
 set_option backward.isDefEq.respectTransparency false
 
@@ -48,11 +50,11 @@ private local instance : (G).cartan.IsCartanSubalgebra := (G).isCartan
 /-- The actual compact Levi tangent algebra under the entire common
 compact stabilizer, including disconnected components. -/
 def centralOriginalLowestCompactPair :
-    PairCoordinates T ((R).compactLeviTangent hK) :=
+    GKCoordinates T ((R).compactLeviTangent hK) :=
   coordinateRestrictedPair (Q) (q)
 
 def centralOriginalLowestCompactRestriction :
-    PairCoordinates.CompactRestriction (Q)
+    GKCoordinates.CompactRestriction (Q)
       (centralOriginalLowestCompactPair s hs hpos μ hμ hlen hform) :=
   coordinatePairRestriction (Q) (q)
 
@@ -187,12 +189,36 @@ theorem centralOriginalLowestCompactLie_adjoint :
             exact hfix.symm
     _ = _ := hco.symm
 
+/-- The common compact action on the Levi tangent algebra is the
+restriction of the ambient adjoint action along its actual inclusion. -/
+instance (priority := 100) centralLowestCompactPresentation :
+    (centralOriginalLowestCompactPair s hs hpos μ hμ hlen hform).Presentation := by
+  let j₀ := (P).k.incl.comp ((R).compactLeviTangent hK).incl
+  have hj : j₀.comp (centralOriginalLowestCompactPair s hs hpos μ hμ hlen hform).inclusion =
+      (centralOriginalCommonAmbientPair s hs μ).inclusion := by
+    rw [← centralOriginalLowestCompactLie_inclusion s hs hpos μ hμ hlen hform]
+    have hc : j₀.comp (centralOriginalLowestCompactLie s hs hpos μ hμ hlen hform) =
+        centralOriginalCompactAverageLie s hs hpos μ hμ hlen hform := by
+      apply LieHom.ext
+      intro H
+      exact centralOriginalLowestCompactLie_ambient s hs hpos μ hμ hlen hform H
+    exact (congrArg (fun f : (G).cartan →ₗ⁅ℂ⁆ g ↦ f.comp (C).inclusion) hc).trans
+      (centralOriginalCompactAverageLie_inclusion s hs hpos μ hμ hlen hform)
+  exact (centralCommonCartanPresentation s hs μ hlen hform).intermediateLie
+    (centralCommonAmbientPresentation s hs μ)
+    (centralOriginalLowestCompactPair s hs hpos μ hμ hlen hform)
+    (centralOriginalLowestCompactLie s hs hpos μ hμ hlen hform)
+    (centralOriginalLowestCompactLie_inclusion s hs hpos μ hμ hlen hform)
+    (centralOriginalLowestCompactLie_adjoint s hs hpos μ hμ hlen hform)
+    j₀ (fun _ _ h ↦ Subtype.val_injective (Subtype.val_injective h)) hj
+    (centralOriginalLowestCompactPair_ambient_adjoint s hs hpos μ hμ hlen hform)
+
 /-- The same selected lowest compact Levi type, restricted as a rational
 representation of the full common compact stabilizer. -/
 def centralOriginalLowestTypeRestricted
     (τ : LeviCompactType B) :
-    GKModule (centralOriginalLowestCompactPair s hs hpos μ hμ hlen hform) :=
-  GKModule.restrictCompact
+    Representations (centralOriginalLowestCompactPair s hs hpos μ hμ hlen hform) :=
+  Representations.restrictCompact
     (centralOriginalLowestCompactRestriction s hs hpos μ hμ hlen hform)
     ((R).compactLeviRationalModule hK hB
       (originalCompactLeviAmbient_inclusion_injective n (signedContent μ))

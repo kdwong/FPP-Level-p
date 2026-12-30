@@ -1,3 +1,4 @@
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionSevenTransfer
 import ClassicalFPP.SectionSevenChains
 import ClassicalFPP.SectionSixBottomInput
@@ -6,6 +7,7 @@ import ClassicalFPP.SectionSixBottomInput
 on the original Cartan of the real orthogonal Lie algebra. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra Langlands.RealCoveringGroups
   ClassicalFPP.RationalComodule ClassicalFPP.SectionSix
 open scoped TensorProduct Classical
@@ -23,10 +25,10 @@ variable {a b ε δ : ℕ} [Subsingleton (Fin ε)] [Subsingleton (Fin δ)]
   [FiniteDimensional ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
   [IsSemisimple ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
   [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
-  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b)))
+  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))) [ρP : P.pairCoordinates.Presentation]
   (hθ : P.theta = signatureRealCartan (Fin ε) (Fin a) (Fin δ) (Fin b))
-  {B V : Type} [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
-  (D : CompactWeightData P) (Q : ProperThetaStableParabolic P B) (C : BottomLayerCartan D Q)
+  {B : Type} [CommRing B] [HopfAlgebra ℂ B]
+  (D : CompactWeightData P) (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
   (hD : D.h = signatureStandardCompactCartan (Fin ε) (Fin a) (Fin δ) (Fin b) P)
 
 local notation "basis₀" => signatureChosenCompactDualBasis (Fin ε) (Fin a) (Fin δ) (Fin b)
@@ -43,14 +45,14 @@ variable {α : Weight a} {β : Weight b}
     (2 : ℂ) • D.rho))
   (hg : ∀ i, ((signatureChosenCompactDualBasis (Fin ε) (Fin a) (Fin δ) (Fin b)
     P D hθ hD) i C.compactGrading).re = contents α β ε δ (.inl i))
-  (X : HarishChandraAction P V) (μ : CompactType A₀)
-  (hX : X.IsIrreducible) (hlow : D.IsLowest X.compactAction μ)
+  (X : HC.{0} ρP.pair) (μ : CompactType A₀)
+  (hX : (ABPTV.inCoordinates ρP X).IsIrreducible) (hlow : D.IsLowest (ABPTV.inCoordinates ρP X).coaction μ)
   (hμ : D.IsHighestWeight μ (spinRows
     (signatureChosenCompactDualBasis (Fin ε) (Fin a) (Fin δ) (Fin b) P D hθ hD) α β))
 
 /-- The compact projection and the inclusion of the parabolic of
 the content weight into the chosen parabolic, for Theorem 2.3. -/
-def spinBottomInput : BottomLayerInput C X := by
+def spinBottomInput : ABPTV.BottomLayerInput C X := by
   let w := spinRows (basis₀) α β
   let c : Fin a ⊕ Fin b → ℝ := Sum.elim (spinContent α β ε δ) (spinContent β α δ ε)
   have hw : C.compactDominant w :=

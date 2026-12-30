@@ -49,8 +49,8 @@ def contentLocalNativeUnitaryCompactCoordinates :
 section Original
 
 variable (N : ℕ)
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin N) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin N) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin N) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin N) ℝ) :=
   isKilling_complexification
 variable (μ : Fin N → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
   (C : BottomLayerCartan (originalNativeCompactWeightData N)

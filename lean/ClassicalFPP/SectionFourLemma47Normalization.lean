@@ -1,3 +1,4 @@
+import ClassicalFPP.CartanOrdinaryNormalization
 import ClassicalFPP.SectionFourLemma47ParabolicPair
 import ClassicalFPP.OrdinaryHalfDensityFromTrace
 import ClassicalFPP.ProductAdjointAction
@@ -32,20 +33,19 @@ local notation "Pp" => lemma47SplitParabolicPair d
 local notation "M" => lemma47SplitLeviPair d
 local notation "π" => lemma47OriginalSplitLeviProjection n d
 
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
-local instance : IsKilling ℂ g := isKilling_complexification
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ g := isKilling_complexification
 local instance : Module.Flat ℂ B :=
   @Module.Flat.of_free ℂ B _ _ _ (Module.Free.of_divisionRing ℂ B)
 
 theorem lemma47SplitAmbient_preservesBracket :
     EnvelopingCoaction.PreservesBracket (Q).adjoint :=
-  corestrict_preserves_bracket (K).adjoint (K).preservesBracket
-    (lemma47SplitCompactComplexRestriction d)
+  lemma47SplitAdjoint_bracket d
 
 /-- The differential on a rational Lie subalgebra of a split compact
 restriction is the bracket with its compact tangent. -/
 theorem split_adjoint_differential {s : LieSubalgebra ℂ g}
-    (S : PairCoordinates B s) (hS : s.incl.comp S.inclusion = (Q).inclusion)
+    (S : GKCoordinates B s) [S.Presentation] (hS : s.incl.comp S.inclusion = (Q).inclusion)
     (hS' : (s.incl.toLinearMap.rTensor B).comp S.adjoint.coact =
       (Q).adjoint.coact.comp s.incl.toLinearMap)
     (D : AlgebraicGroupLieAlgebra ℂ B) (x : s) :
@@ -56,25 +56,35 @@ theorem split_adjoint_differential {s : LieSubalgebra ℂ g}
   let _ := (Q).adjoint
   let f : TauCeti.Comodule.Hom ℂ B s g := ⟨s.incl.toLinearMap, hS'⟩
   have he := differential_natural D f x
-  have hx := (LinearMap.congr_fun ((lemma47SplitAdjointModule d).differential D) (x : g)).symm
+  have hx := lemma47SplitAmbient_differential d D (x : g)
   have hinc := DFunLike.congr_fun hS D
   exact he.symm.trans (hx.trans
     ((congrArg (fun y : g ↦ ⁅y, (x : g)⁆) hinc).symm.trans
       (LieHom.map_lie s.incl _ _).symm))
 
-private def splitParabolicAdjoint : GKModule (Pp) :=
-  GKModule.adjointModule (Pp)
+private def splitParabolicAdjoint : Representations (Pp) :=
+  Representations.adjointModule (Pp)
     (EnvelopingCoaction.preservesBracket_of_injective _ _ (lemma47SplitAmbient_preservesBracket d)
       (p).incl Subtype.val_injective (lemma47SplitParabolicPair_adjoint d))
     (split_adjoint_differential d (Pp) (lemma47SplitParabolicPair_inclusion d)
       (lemma47SplitParabolicPair_adjoint d))
 
-private def splitLeviAdjoint : GKModule (M) :=
-  GKModule.adjointModule (M)
+private def splitLeviAdjoint : Representations (M) :=
+  Representations.adjointModule (M)
     (EnvelopingCoaction.preservesBracket_of_injective _ _ (lemma47SplitAmbient_preservesBracket d)
       (L).incl Subtype.val_injective (lemma47SplitLeviPair_adjoint d))
     (split_adjoint_differential d (M) (lemma47SplitLeviPair_inclusion d)
       (lemma47SplitLeviPair_adjoint d))
+
+private theorem parabolicAdjoint_coact :
+    (splitParabolicAdjoint d).coact = (Pp).adjoint.coact := by
+  unfold splitParabolicAdjoint Representations.coact
+  rw [Representations.adjointModule_coaction]
+
+private theorem leviAdjoint_coact :
+    (splitLeviAdjoint d).coact = (M).adjoint.coact := by
+  unfold splitLeviAdjoint Representations.coact
+  rw [Representations.adjointModule_coaction]
 
 private theorem splitProjection_inclusion : (π).comp (Pp).inclusion = (M).inclusion := by
   apply LieHom.ext
@@ -83,11 +93,14 @@ private theorem splitProjection_inclusion : (π).comp (Pp).inclusion = (M).inclu
 
 private def splitRadicalSubmodule : (splitParabolicAdjoint d).StableSubmodule := by
   let X := splitParabolicAdjoint d
-  let Y := GKModule.inflate (π) (splitProjection_inclusion d)
+  let Y := Representations.inflate (π) (splitProjection_inclusion d)
     (lemma47SplitParabolicProjection_adjoint d) (splitLeviAdjoint d)
   have hf : X.Intertwines Y (π).toLinearMap :=
-    ⟨fun x v ↦ (π).map_lie x v, (lemma47SplitParabolicProjection_adjoint d).symm⟩
-  exact GKModule.stableKernel hf
+    ⟨fun x v ↦ (π).map_lie x v, by
+      dsimp only [X, Y]
+      rw [Representations.inflate_coact, leviAdjoint_coact, parabolicAdjoint_coact]
+      exact (lemma47SplitParabolicProjection_adjoint d).symm⟩
+  exact Representations.stableKernel hf
 
 /-- The radical is the kernel of the split parabolic projection, with
 its original adjoint action. -/
@@ -107,7 +120,7 @@ def lemma47SplitRelativeData :
       projection := (π)
       projection_inclusion := splitProjection_inclusion d
       projection_adjoint := lemma47SplitParabolicProjection_adjoint d
-      radical := U.asGKModule
+      radical := U.asGK
       radical_finite := FiniteDimensional.of_injective i hi
       radicalEmbedding := i
       radical_injective := hi
@@ -122,9 +135,10 @@ def lemma47SplitRelativeData :
     · rintro ⟨u, hu, rfl⟩
       exact ⟨⟨u, hu⟩, rfl⟩
   · have he := U.inclusion_intertwines.2.symm
-    change (U.inclusion.rTensor B).comp U.asGKModule.coact =
+    rw [parabolicAdjoint_coact] at he
+    change (U.inclusion.rTensor B).comp U.asGK.coact =
       (Pp).adjoint.coact.comp U.inclusion at he
-    change ((j.comp U.inclusion).rTensor B).comp U.asGKModule.coact =
+    change ((j.comp U.inclusion).rTensor B).comp U.asGK.coact =
       (Q).adjoint.coact.comp (j.comp U.inclusion)
     rw [LinearMap.rTensor_comp, LinearMap.comp_assoc, he, ← LinearMap.comp_assoc,
       lemma47SplitParabolicPair_adjoint d, LinearMap.comp_assoc]
@@ -179,30 +193,8 @@ theorem lemma47SplitRadical_conjugation (v : g)
   exact (congrArg (starRingEnd ℂ) hy').trans (map_zero _)
 
 /-- The ordinary half-density of the actual split flag parabolic. -/
-def lemma47SplitNormalizedData : OrdinaryInduction.NormalizedData (K).pairCoordinates (M) := by
-  let N := lemma47SplitRelativeData d
-  apply OrdinaryInduction.normalizedDataOfTraceZero N
-  intro D
-  let T := LinearMap.range N.radicalEmbedding
-  let E := LinearEquiv.ofInjective N.radicalEmbedding N.radical_injective
-  let x : g := (Q).inclusion D
-  have hx : complexificationLieEquiv (K).theta x = x :=
-    (cartan_compact_iff_theta_fixed (P := (K)) x).mp
-      (by
-        change x ∈ complexifiedLieSubalgebra (fixedLieSubalgebra (K).theta)
-        rw [← (K).range_eq_fixed]
-        exact ⟨coordinateTangentMap (lemma47SplitCompactComplexRestriction d) D, rfl⟩)
-  let A := N.radical.action (N.parabolicPair.inclusion D)
-  let A' := E.conj A
-  have hA (t : T) : (A' t : g) = ⁅x, t.val⁆ := by
-    have h := N.radical_action (N.parabolicPair.inclusion D) (E.symm t)
-    rw [show ((N.parabolicPair.inclusion D : N.parabolic) : g) = x from rfl] at h
-    change N.radicalEmbedding (A (E.symm t)) = ⁅x, t.val⁆
-    rw [← show N.radicalEmbedding (E.symm t) = t.val from congrArg Subtype.val (E.apply_symm_apply t)]
-    exact h
-  have htrace := (K).compact_trace_zero_on_real_subspace T
-    (lemma47SplitRadical_conjugation d) x hx A' hA
-  rw [LinearMap.trace_conj' A E] at htrace
-  exact htrace
+def lemma47SplitNormalizedData : OrdinaryInduction.NormalizedData (K).pairCoordinates (M) :=
+  (K).ordinaryNormalizedDataOfRealRadical (M) (lemma47SplitRelativeData d)
+    (lemma47SplitRadical_conjugation d)
 
 end ClassicalFPP.SectionFour

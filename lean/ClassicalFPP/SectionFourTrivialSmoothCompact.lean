@@ -15,7 +15,7 @@ set_option quotPrecheck false
 set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 2700000
+set_option maxHeartbeats 6900000
 set_option synthInstance.maxHeartbeats 50000
 
 namespace ClassicalFPP.SectionFour
@@ -96,12 +96,15 @@ local notation "χ" t => lemma47SplitDeterminantParameters (n := n) w d t
 local notation "G" => lemma47SplitCompactCoordinate w
 local notation "i₀" => lemma47SplitCompactRealInclusion w
 
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
 include hd he in
 /-- Evaluation on compact translates identifies the full enlarged
 normalized standard module on the actual real compact subgroup with
 the smooth locally finite compact realization. -/
 theorem lemma47Split_exists_real_smoothCompactEquiv
-    (Z : GKModule (lemma47SplitLeviPair (n := n) w)) (t : J₀ → ℂ) :
+    (Z : Representations (lemma47SplitLeviPair (n := n) w)) (t : J₀ → ℂ) :
     let S := ((N).parameterFunctor (χ t) (P₀).preservesBracket).obj Z
     let π : Representation ℂ K S.V := (pointRepresentation S.coaction).comp ε
     let σ := (pointRepresentation Z.coaction).comp (complexPointHom G)
@@ -120,13 +123,13 @@ theorem lemma47Split_exists_real_smoothCompactEquiv
     intro x y h
     exact lemma47SplitCompactRealPoints_separating (m := m) (R := R) (j := j) (b := b)
       e d hd he x y (fun p ↦ h (toConv p))
-  obtain ⟨F, hinj, hF, hsurj⟩ := (N).exists_parameterSmoothCompactComparison
+  refine ((N).exists_parameterSmoothCompactComparison
     (P₀).preservesBracket (χ t) Z I (i₀) ε (complexPointHom G)
     (lemma47SplitCompactRealInclusion_evaluation w) hε hη
     (CompactRealPoints.contMDiff_evaluation A₀) (by rfl)
-    (fun _ _ _ c ↦ lemma47SplitParameterEvaluation_bijective w (χ t) Z c)
-  exact ⟨F, ⟨hinj, hsurj (fun _ _ _ ρ hV hρ ↦
-    compactOriginal_exists_comodule_of_smoothFinite n I ρ hV hρ)⟩, hF⟩
+    (fun _ _ _ c ↦ lemma47SplitParameterEvaluation_bijective w (χ t) Z c)).elim fun F hF ↦ ?_
+  exact ⟨F, ⟨hF.1, hF.2.2 (fun _ _ _ ρ hV hρ ↦
+    compactOriginal_exists_comodule_of_smoothFinite n I ρ hV hρ)⟩, hF.2.1⟩
 
 end Enlarged
 end ClassicalFPP.SectionFour

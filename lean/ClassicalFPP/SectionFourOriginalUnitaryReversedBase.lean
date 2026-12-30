@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourOriginalUnitaryTypeOccurrence
 import ClassicalFPP.SectionFourActualUnitaryPredicateTransport
 import ClassicalFPP.SectionFourOriginalLocalReversalTransfer
@@ -6,6 +8,7 @@ import ClassicalFPP.SectionFourOriginalLocalReversalTransfer
 representation, obtained before any directional or signature assertion. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open CategoryTheory LieAlgebra Langlands.RealCoveringGroups WithConv TauCeti.Comodule
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct
@@ -28,14 +31,13 @@ private local instance reversedBaseComplexKilling :
   isKilling_complexification
 
 variable (μ : Fin (n + 1) → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
-variable {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
+variable (X : HC.{0} (splitSymplecticPresentation (n + 1)).pair)
   (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
-  (hX : X.IsIrreducible)
-  (hlowδ : (originalNativeCompactWeightData (n + 1)).IsLowest X.compactAction δ)
+  (hX : (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).IsIrreducible)
+  (hlowδ : (originalNativeCompactWeightData (n + 1)).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).coaction δ)
   (hδ : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
     (originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ))))
-  (h23 : Theorem23Statement (originalSymplecticCartanPair (n + 1)))
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair (n + 1)))
 
 local notation "D" => originalNativeCompactWeightData (n + 1)
 local notation "C" => originalContentBottomLayerCartan (n + 1) μ hμ hc
@@ -73,7 +75,7 @@ theorem original_lemma42_reversed_base
     (hcompact : ∀ η₀ hη₀, (contentLocalNativeUnitaryCompactCoordinates c a ha).HasHighestWeight
       (F.compactType η₀ hη₀) η₀)
     (hrev : F.ParallelogramReversalStatement)
-    (Y : GKModule.{0} (P₁)) (W : GKModule.{0} (P₂))
+    (Y : Representations.{0} (P₁)) (W : Representations.{0} (P₂))
     (E : letI := productRationalTensor Y.coaction W.coaction
       letI := corestrictRationalComodule («C» := Bfull) («D» := Bprod)
         (Φ).toBialgHom.toCoalgHom (T).coaction
@@ -94,7 +96,7 @@ theorem original_lemma42_reversed_base
       (C).IsLeviLowest (T) τ (ζ ν) ∧
       (∃ δ' : CompactType (compactSymplecticCoordinateAlgebra (n + 1)),
         (D).IsHighestWeight δ' (originalNativeCompactWeight (n + 1) (fun i ↦ (ν i : ℂ))) ∧
-        (D).IsLowest X.compactAction δ') ∧
+        (D).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).coaction δ') ∧
       absoluteSites ν = absoluteSites μ ∧ signedContent ν = c ∧ Antitone ν := by
   intro ν
   obtain ⟨f⟩ := (F.actualModule_reversal_pairIso_iff Y hrev d k hd hk e).mpr hx

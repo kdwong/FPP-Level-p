@@ -1,0 +1,8 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.RealHermitianTransfer
+import AlgebraicFPP.QuaternionicHermitianTransfer
+
+#print axioms ClassicalFPP.SectionNine.TypeBD.Matrices.real_transfer_of_hermitian_factors
+#print axioms ClassicalFPP.SectionNine.TypeC.Matrices.quaternionic_transfer_of_hermitian_factors
+#print axioms ClassicalFPP.SectionNine.TypeBD.Matrices.real_general_linear_transfer
+#print axioms ClassicalFPP.SectionNine.TypeC.Matrices.quaternionic_general_linear_transfer

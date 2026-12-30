@@ -73,7 +73,7 @@ variable (y c : Fin n → ℝ)
 
 include hf h in
 theorem splitRelativeWallStage_exponent
-    (Z : GKModule.{0} (L y)) (χ : PairCharacter (lemma47SplitParabolicPair y))
+    (Z : Representations.{0} (L y)) (χ : PairCharacter (lemma47SplitParabolicPair y))
     (hχ : (χ.value : B y) = 1) (u : Fin n → ℝ)
     (hν : SplitExponent (D := fullLeviFibre y Z) (lemma47SplitNormalizedData y) χ u) :
     (splitRelativeWallStage y c f hf hB h Z χ hχ).HasExponent u :=
@@ -105,7 +105,7 @@ variable (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin n)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
     (t : Lemma47SplitBlock R j b → ℂ) (ht : ∀ i, conj (t i) = t i)
 
 local notation "x" => (orig e d)

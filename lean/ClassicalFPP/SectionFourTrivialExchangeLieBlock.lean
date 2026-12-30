@@ -623,6 +623,7 @@ private theorem halfTrace_of_line {U : Type*} [AddCommGroup U] [Module ℂ U]
   rw [← LinearMap.trace_conj' T f.symm, ht]
   exact rankOneCompact_nilradical_halfTrace d
 
+set_option maxHeartbeats 640000 in
 /-- The normalized half trace of an actual two-line relative radical
 is the diagonal coordinate of the traceless split Cartan element. -/
 theorem signedTwoLineRelativeRadical_halfTrace

@@ -38,8 +38,8 @@ private theorem tangent_conjugation_natural {C D : Type*}
 
 private def compact_restriction_conjugation {C D G : Type*}
     [CommRing C] [HopfAlgebra ℂ C] [CommRing D] [HopfAlgebra ℂ D]
-    [LieRing G] [LieAlgebra ℂ G] {P₀ : PairCoordinates C G} {Q₀ : PairCoordinates D G}
-    (R₀ : PairCoordinates.CompactRestriction P₀ Q₀) (γ₀ : PairConjugation P₀)
+    [LieRing G] [LieAlgebra ℂ G] {P₀ : GKCoordinates C G} {Q₀ : GKCoordinates D G}
+    (R₀ : GKCoordinates.CompactRestriction P₀ Q₀) (γ₀ : PairConjugation P₀)
     (δ : CoordinateConjugation D)
     (hcoord : ∀ x, R₀.coordinate (γ₀.coordinate.equiv x) = δ.equiv (R₀.coordinate x))
     (htangent : ∀ Z, R₀.tangent (δ.tangent Z) = γ₀.coordinate.tangent (R₀.tangent Z)) :

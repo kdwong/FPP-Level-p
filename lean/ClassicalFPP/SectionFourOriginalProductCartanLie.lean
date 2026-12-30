@@ -110,7 +110,6 @@ theorem contentLeviProductLieEquiv_cartan
   rw [LieEquiv.apply_symm_apply]
   exact (contentLeviProductLieJoin_fullCartan c e H).symm
 
-#check contentLeviProductLieEquiv_cartan
 
 /-- Inclusion of the first full Cartan into the original full Cartan. -/
 def originalProductFirstCartanInclusion :
@@ -149,7 +148,5 @@ theorem originalProductFirstCartanProjection_square
   intro H
   exact (congrArg Prod.fst (contentLeviProductLieEquiv_cartan c e habs H)).symm
 
-#check originalProductFirstCartanInclusion_square
-#check originalProductFirstCartanProjection_square
 
 end ClassicalFPP.SectionFour

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.OrdinaryDiscretePlaneCartanFunctionals
 import ClassicalFPP.SectionFourCentralLinearLeviParameters
 import ClassicalFPP.SectionFourOrdinaryPlaneRho
@@ -18,7 +19,7 @@ set_option Elab.async false
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 4096
 set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 
@@ -27,7 +28,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 private theorem lowestCoefficient_oriented_zero
     {B g I : Type*} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [Fintype I] [DecidableEq I] {P : PairCoordinates B g} {Z : GKModule P}
+    [Fintype I] [DecidableEq I] {P : GKCoordinates B g} [P.Presentation] {Z : Representations P}
     {k : I → ℕ} {plane : I → g →ₗ⁅ℂ⁆ planeLie}
     {compact : I → planeOrthogonalCoordinateAlgebra →ₐc[ℂ] B} {χ : GroupLike ℂ B}
     (R : DiscretePlaneTensorRealization Z k plane compact χ) (ε : I → Bool)
@@ -43,8 +44,8 @@ private theorem lowestCoefficient_oriented_zero
 private theorem normalizedCoefficient_action_generic
     {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {L : PairCoordinates B l}
-    (N : NormalizedData P L) (Z : GKModule.{0} L)
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
+    (N : NormalizedData P L) (Z : Representations.{0} L)
     (χ : PairCharacter N.parabolicData.parabolicPair)
     (X : N.parabolicData.parabolic) (v : Z.V) :
     (pairCharacterTwist χ (N.inflationFunctor.obj Z)).action X v =
@@ -52,15 +53,15 @@ private theorem normalizedCoefficient_action_generic
         χ.differential X • v := by
   have hfirst := pairCharacterTwist_action χ (N.inflationFunctor.obj Z) X v
   have hsecond := pairCharacterTwist_action N.halfDensity
-    ((GKModule.restrictLieFunctor N.parabolicData.projection
+    ((Representations.restrictLieFunctor N.parabolicData.projection
       N.parabolicData.projection_inclusion N.parabolicData.projection_adjoint).obj Z) X v
   exact hfirst.trans (congrArg (fun w : Z.V ↦ w + χ.differential X • v) hsecond)
 
 private theorem normalizedCoefficient_action
     {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {L : PairCoordinates B l}
-    (N : NormalizedData P L) (Z : GKModule.{0} L)
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
+    (N : NormalizedData P L) (Z : Representations.{0} L)
     (χ : PairCharacter N.parabolicData.parabolicPair)
     (X : N.parabolicData.parabolic) (Y : l) (hp : N.parabolicData.projection X = Y)
     (F : Z.V →ₗ[ℂ] ℂ) (v : Z.V) (a b c : ℂ)
@@ -74,8 +75,8 @@ private theorem normalizedCoefficient_action
 private theorem separate_normalized_action
     {A B g l I S : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l] [Fintype I] [DecidableEq I]
-    {P : PairCoordinates A g} {L : PairCoordinates B l}
-    (N : NormalizedData P L) (Z : GKModule.{0} L)
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
+    (N : NormalizedData P L) (Z : Representations.{0} L)
     (χ : PairCharacter N.parabolicData.parabolicPair)
     (i : l → N.parabolicData.parabolic) (hi : ∀ Y, N.parabolicData.projection (i Y) = Y)
     {plane : I → l →ₗ⁅ℂ⁆ planeLie} {compact : I → planeOrthogonalCoordinateAlgebra →ₐc[ℂ] B}
@@ -135,7 +136,7 @@ variable (J : SRV.InductionGeometry
     (centralOriginalCartanGeometry s hs hpos η hη hlen hform)
     (ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs)
     (ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs η))
-    {Z : GKModule.{0} J.leviPair} {χ : GroupLike ℂ (ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs)}
+    {Z : Representations.{0} J.leviPair} {χ : GroupLike ℂ (ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs)}
     (R : DiscretePlaneTensorRealization Z (fun _ ↦ 2)
       (LinearLeviCoordinates.plane
         (fun q : Fin (n - s) ↦ {i : Fin n // centralSplitAxis s hs i = q})
@@ -161,16 +162,18 @@ private theorem bracket_eq_smul_of_root
     ⁅H.val, X⁆ = α H • X :=
   IsKilling.lie_eq_smul_of_mem_rootSpace hX H
 
-private theorem normalizedCoefficient_strictRoot_generic
+/-- Each strict root of the ordinary grading kills the normalized inducing
+coefficient, including both its characters, for arbitrary inducing geometry. -/
+theorem centralOrdinary_normalizedCoefficient_strictRoot
     {Areal B Oc Tc g₀ : Type} [CommRing Areal] [HopfAlgebra ℝ Areal]
     [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
     [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
     [CommRing B] [HopfAlgebra ℂ B] [CommRing Oc] [HopfAlgebra ℂ Oc]
-    [CommRing Tc] [HopfAlgebra ℂ Tc] {P₀ : CartanPair Areal g₀}
-    {Q : ProperThetaStableParabolic P₀ B} {D : CompactWeightData P₀}
+    [CommRing Tc] [HopfAlgebra ℂ Tc] {P₀ : CartanPair Areal g₀} [P₀.pairCoordinates.Presentation]
+    {Q : ProperThetaStableParabolic P₀ B} [Q.ambientPair.Presentation] {D : CompactWeightData P₀}
     {C₀ : BottomLayerCartan D Q} {α₀ : Module.Dual ℂ D.h}
     {G₀ : SRV.CartanGeometry Q D C₀ α₀} (J₀ : SRV.InductionGeometry G₀ Oc Tc)
-    (Z₀ : GKModule.{0} J₀.leviPair) (ν : Module.Dual ℂ G₀.splitSpace)
+    (Z₀ : Representations.{0} J₀.leviPair) (ν : Module.Dual ℂ G₀.splitSpace)
     (β : G₀.cartan.root) (hβ : 0 < (β.1 J₀.ordinaryGrading).re)
     (X : J₀.data.outer.parabolicData.parabolic) (hX : X.val ∈ rootSpace G₀.cartan β.1)
     (v : Z₀.V) :
@@ -187,16 +190,6 @@ private theorem normalizedCoefficient_strictRoot_generic
     hχ J₀.data.outer.halfDensity.differential, hχ (J₀.data.outerSplit.character ν).differential]
   change Z₀.action 0 v + (0 : ℂ) • v + (0 : ℂ) • v = (0 : Z₀.V)
   simp only [map_zero, LinearMap.zero_apply, zero_smul, add_zero]
-
-/-- The nilradical of the ordinary parabolic annihilates the inducing
-coefficient, including both characters used in its normalization. -/
-theorem centralOrdinary_normalizedCoefficient_strictRoot
-    (ν : Module.Dual ℂ (G).splitSpace) (β : (G).cartan.root)
-    (hβ : 0 < (β.1 J.ordinaryGrading).re)
-    (X : (N).parabolicData.parabolic) (hX : X.val ∈ rootSpace (G).cartan β.1)
-    (v : Z.V) :
-    (pairCharacterTwist (J.data.outerSplit.character ν) ((N).inflationFunctor.obj Z)).action X v = 0 :=
-  normalizedCoefficient_strictRoot_generic J Z ν β hβ X hX v
 
 /-- The compact parameter of an actual paired plane is half the
 difference of the two common Cartan coordinates on that plane. -/
@@ -279,7 +272,7 @@ theorem centralOrdinary_normalizedLowestCoefficient_leviRoot
     (X : (N).parabolicData.parabolic) (hX : X.val ∈ rootSpace (G).cartan β.1)
     (v : Z.V) :
     let e : Fin s ≃ I := centralLinearLeviPlaneEquiv s hs hpos hlen
-    let W : GKModule.{0} ((N).parabolicData.parabolicPair) :=
+    let W : Representations.{0} ((N).parabolicData.parabolicPair) :=
       pairCharacterTwist (J.data.outerSplit.character ν) ((N).inflationFunctor.obj Z)
     R.lowestCoefficient (ε ∘ e.symm) (W.action X v) = 0 := by
   intro e W
@@ -336,7 +329,7 @@ theorem centralOrdinary_normalizedLowestCoefficient_cartan
     (H : (G).cartan) (v : Z.V) :
     let Y : (N).parabolicData.parabolic := J.outerCartanLift H
     let L : (G).levi := LieSubalgebra.inclusion (G).cartan_le_ordinaryLevi H
-    let W : GKModule.{0} ((N).parabolicData.parabolicPair) :=
+    let W : Representations.{0} ((N).parabolicData.parabolicPair) :=
       pairCharacterTwist (J.data.outerSplit.character ν) ((N).inflationFunctor.obj Z)
     R.lowestCoefficient ε (W.action Y v) =
       ((∑ q : I, (if ε q then (2 : ℂ) else -2) *
@@ -372,7 +365,7 @@ theorem centralOrdinary_normalizedLowestCoefficient_refinedCartan
     let a : Fin s → Fin n := centralOrdinaryPlaneAxis hs
     let e : Fin s ≃ I := centralLinearLeviPlaneEquiv s hs hpos hlen
     let f : Z.V →ₗ[ℂ] ℂ := R.lowestCoefficient (ε ∘ e.symm)
-    let W : GKModule.{0} ((N).parabolicData.parabolicPair) :=
+    let W : Representations.{0} ((N).parabolicData.parabolicPair) :=
       pairCharacterTwist (J.data.outerSplit.character ν) ((N).inflationFunctor.obj Z)
     f (W.action (J.outerCartanLift H) v) =
       (ν (J.splitProjection H.val) + (1 / 2 : ℂ) * (∑ q : Fin s,
@@ -447,7 +440,7 @@ theorem centralOrdinary_normalizedLowestCoefficient_positive
         0 < (β.1 (centralOrdinaryPlaneOrientation hs ε)).re)
     (X : positiveRootSubalgebra (G).cartan H₀) (v : Z.V) :
     let e : Fin s ≃ I := centralLinearLeviPlaneEquiv s hs hpos hlen
-    let W : GKModule.{0} ((N).parabolicData.parabolicPair) :=
+    let W : Representations.{0} ((N).parabolicData.parabolicPair) :=
       pairCharacterTwist (J.data.outerSplit.character ν) ((N).inflationFunctor.obj Z)
     R.lowestCoefficient (ε ∘ e.symm) (W.action (LieSubalgebra.inclusion hn X) v) = 0 := by
   intro e W
@@ -459,8 +452,8 @@ theorem centralOrdinary_normalizedLowestCoefficient_positive
   have hcase := (hsign β).mp hβ
   rcases hcase with h₁ | ⟨h₀, h₂⟩
   · have hz : D Y v = 0 :=
-      centralOrdinary_normalizedCoefficient_strictRoot hs hpos η hη hlen hform J
-        (Z := Z) ν β h₁ Y hY v
+      centralOrdinary_normalizedCoefficient_strictRoot (G₀ := (G)) (Oc := (O)) (Tc := (T))
+        J Z ν β h₁ Y hY v
     exact (congrArg F₀ hz).trans (map_zero F₀)
   · exact centralOrdinary_normalizedLowestCoefficient_leviRoot hs hpos η hη hlen hform
       J R ε ν β h₀ h₂ Y hY v
@@ -472,7 +465,7 @@ of the coefficients vanish. -/
 theorem centralOrdinary_normalizedLowestCoefficients_separate
     (ν : Module.Dual ℂ (G).splitSpace) (v : Z.V) :
     let e : Fin s ≃ I := centralLinearLeviPlaneEquiv s hs hpos hlen
-    let W : GKModule.{0} ((N).parabolicData.parabolicPair) :=
+    let W : Representations.{0} ((N).parabolicData.parabolicPair) :=
       pairCharacterTwist (J.data.outerSplit.character ν) ((N).inflationFunctor.obj Z)
     (∀ (ε : Fin s → Bool) (u : UniversalEnvelopingAlgebra ℂ (N).parabolicData.parabolic),
       R.lowestCoefficient (ε ∘ e.symm) (UniversalEnvelopingAlgebra.lift ℂ W.action u v) = 0) →

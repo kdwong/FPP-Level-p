@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothSymmetricPower
 
 /-! Continuity of the matrix coefficients of a symmetric power. -/

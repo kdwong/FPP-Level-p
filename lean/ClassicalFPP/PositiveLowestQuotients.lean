@@ -12,14 +12,14 @@ namespace ClassicalFPP.SectionThree
 
 variable {A₀ g₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
-  {P : CartanPair A₀ g₀}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
 
 local notation "A" => ℂ ⊗[ℝ] A₀
 
 
-open GKModule
+open Representations
 
-variable {X Y W : GKModule.{0} P.pairCoordinates}
+variable {X Y W : Representations.{0} P.pairCoordinates}
     {D : CompactWeightData P} {a : X ⟶ W} {δ : CompactType A₀}
 
 /-- Every irreducible quotient is admissible, by comparison with
@@ -43,7 +43,7 @@ theorem PositiveLanglandsImage.quotient_admissible (ha : PositiveLanglandsImage 
   intro x
   exact LinearMap.congr_fun (congrArg linearMap e.inv_hom_id) (f x)
 
-variable {I : Type} [Fintype I] {U : I → GKModule.{0} P.pairCoordinates}
+variable {I : Type} [Fintype I] {U : I → Representations.{0} P.pairCoordinates}
     (b : Bicone U) (hb : b.IsBilimit) (e : X ≅ b.pt)
 
 include hb in
@@ -113,7 +113,7 @@ theorem quotient_on_lowest_summand (hred : RationalComodule.IsLinearlyReductive.
     (i : I) (a : X ⟶ W)
     (ha : PositiveLanglandsImage D (b.ι i ≫ e.inv ≫ a))
     (hδ : D.IsLowest (U i).coaction δ) :
-    ∃ (Q : GKModule.{0} P.pairCoordinates) (q : X ⟶ Q),
+    ∃ (Q : Representations.{0} P.pairCoordinates) (q : X ⟶ Q),
       Function.Surjective (linearMap q) ∧ Q.IsIrreducible ∧
       HasFiniteMultiplicities Q.coaction ∧ D.IsLowest Q.coaction δ := by
   let t := b.ι i ≫ e.inv ≫ a

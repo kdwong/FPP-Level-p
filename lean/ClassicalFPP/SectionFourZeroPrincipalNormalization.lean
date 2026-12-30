@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.SignPresentation
 import ClassicalFPP.SectionFourZeroSplitPair
 import ClassicalFPP.ExternalOrdinaryInduction
 import ClassicalFPP.ParabolicEnvelopingAction
@@ -30,23 +31,9 @@ local notation "S" => zeroSplitParabolic r
 local notation "Q" => zeroSplitParabolicPair r
 local notation "T" => zeroSignCartanPair r
 
-private abbrev signAdjointModule : GKModule (P) :=
-  GKModule.restrictCompact (coordinatePairRestriction (P₀) (zeroSignRestriction r))
-    (GKModule.adjointModule (P₀) (originalSymplecticCartanPair r).preservesBracket
-      (originalSymplecticCartanPair r).adjoint_differential)
-
-theorem zeroSignAmbient_preservesBracket : EnvelopingCoaction.PreservesBracket (P).adjoint := by
-  intro x y
-  let X := signAdjointModule r
-  letI := (P).adjoint
-  letI := X.coaction
-  letI := tensor ℂ B g X.V
-  obtain ⟨F, hF⟩ := X.covariance
-  have he := (F.map_coact_apply (x ⊗ₜ[ℂ] y)).symm
-  change X.coaction.coact (F.toLinearMap (x ⊗ₜ[ℂ] y)) =
-    F.toLinearMap.rTensor B ((tensor ℂ B g X.V).coact (x ⊗ₜ[ℂ] y)) at he
-  rw [hF, tensor_coact, tensorCoact_tmul] at he
-  exact he
+theorem zeroSignAmbient_preservesBracket : EnvelopingCoaction.PreservesBracket (P).adjoint :=
+  ABPTV.compactRestriction_bracket («P» := originalSymplecticCartanPair r)
+    (coordinatePairRestriction (P₀) (zeroSignRestriction r))
 
 theorem zeroSplitParabolic_preservesBracket : EnvelopingCoaction.PreservesBracket (Q).adjoint :=
   EnvelopingCoaction.preservesBracket_of_injective _ _ (zeroSignAmbient_preservesBracket r)
@@ -62,8 +49,8 @@ private theorem split_adjoint_differential (D : AlgebraicGroupLieAlgebra ℂ B) 
 
 /-- The actual adjoint module of `A N`, the kernel of the projection
 from the minimal real parabolic to its finite compact inducing Cartan. -/
-def zeroSplitAdjointModule : GKModule.{0} (Q) :=
-  GKModule.adjointModule (Q) (zeroSplitParabolic_preservesBracket r) (split_adjoint_differential r)
+def zeroSplitAdjointModule : Representations.{0} (Q) :=
+  Representations.adjointModule (Q) (zeroSplitParabolic_preservesBracket r) (split_adjoint_differential r)
 
 private local instance : FiniteDimensional ℂ (zeroSplitAdjointModule r).V :=
   inferInstanceAs (FiniteDimensional ℂ S)
@@ -94,7 +81,10 @@ def zeroSplitInductionData : RelativeNormalizedInductionData (P₀) (T) where
     change LinearMap.range ((S).incl.toLinearMap) =
       ((0 : S →ₗ[ℂ] (Fin 0 → ℂ)).ker).map (S).incl.toLinearMap
     rw [LinearMap.ker_zero, Submodule.map_top]
-  radical_adjoint := zeroSplitParabolicPair_adjoint r
+  radical_adjoint := by
+    unfold Representations.coact zeroSplitAdjointModule
+    rw [Representations.adjointModule_coaction]
+    exact zeroSplitParabolicPair_adjoint r
   radical_action := fun _ _ ↦ rfl
   ambient_bracket := zeroSignAmbient_preservesBracket r
 

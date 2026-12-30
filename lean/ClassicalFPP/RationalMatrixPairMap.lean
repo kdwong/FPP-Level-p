@@ -15,7 +15,7 @@ set_option maxHeartbeats 850000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance] LieRing.ofAssociativeRing
 
@@ -23,8 +23,8 @@ universe u
 
 variable {B C g h I : Type u} [CommRing B] [HopfAlgebra ℂ B] [CommRing C] [HopfAlgebra ℂ C]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  {P : PairCoordinates B g} {Q : PairCoordinates C h} [Fintype I] [DecidableEq I]
-  (X : GKModule P) (Y : GKModule Q) (b : Module.Basis I ℂ X.V) (c : Module.Basis I ℂ Y.V)
+  {P : GKCoordinates B g} [P.Presentation] {Q : GKCoordinates C h} [Q.Presentation] [Fintype I] [DecidableEq I]
+  (X : Representations P) (Y : Representations Q) (b : Module.Basis I ℂ X.V) (c : Module.Basis I ℂ Y.V)
   (f : C →ₐc[ℂ] B) (p : g →ₗ⁅ℂ⁆ h)
 
 local notation "S" => (letI := X.coaction; coefficientMatrix (C := B) b)
@@ -82,4 +82,4 @@ theorem pairMap_adjoint_of_actionMatrix
     (matrixScalarExtension (N) (Q.adjoint.coact (p x))).map f
   simpa only [Matrix.mul_assoc, hr, mul_one] using he
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

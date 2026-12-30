@@ -114,7 +114,7 @@ variable {A₀ B : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀] [CommRing B] [
   [FiniteDimensional ℝ (SignatureRealLieAlgebra E I F K)]
   [IsSemisimple ℝ (SignatureRealLieAlgebra E I F K)]
   [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra E I F K)]
-  {P : CartanPair A₀ (SignatureRealLieAlgebra E I F K)} (Q : ProperThetaStableParabolic P B)
+  {P : CartanPair A₀ (SignatureRealLieAlgebra E I F K)} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
 
 local instance originalLeviRealLieAlgebra : LieAlgebra ℝ Q.l where
   lie_smul c X Y := by
@@ -193,7 +193,7 @@ def signatureOriginalUnitaryFactorAction (a : I → ℝ) (b : K → ℝ)
     (ha : ∀ i, 0 ≤ a i) (hb : ∀ k, 0 ≤ b k)
     (hgrading : (Q.grading : ℂ ⊗[ℝ] SignatureRealLieAlgebra E I F K) =
       Complex.I ⊗ₜ[ℝ] signatureRotation E I F K a b)
-    (v : RotationPositiveLevel (Sum.elim a b)) (Z : GKModule Q.leviPair) :
+    (v : RotationPositiveLevel (Sum.elim a b)) (Z : Representations Q.leviPair) :
     Matrix (RotationLevelIndex (Sum.elim a b) v) (RotationLevelIndex (Sum.elim a b) v) ℂ →ₗ⁅ℂ⁆
       Module.End ℂ Z.V :=
   Z.action.comp (signatureUnitaryFactorOriginalLeviHom E I F K Q a b ha hb hgrading v)
@@ -202,7 +202,7 @@ theorem signatureOriginalUnitaryFactorAction_real (a : I → ℝ) (b : K → ℝ
     (ha : ∀ i, 0 ≤ a i) (hb : ∀ k, 0 ≤ b k)
     (hgrading : (Q.grading : ℂ ⊗[ℝ] SignatureRealLieAlgebra E I F K) =
       Complex.I ⊗ₜ[ℝ] signatureRotation E I F K a b)
-    (v : RotationPositiveLevel (Sum.elim a b)) (Z : GKModule Q.leviPair)
+    (v : RotationPositiveLevel (Sum.elim a b)) (Z : Representations Q.leviPair)
     (X : unitarySignatureLie (rotationLevelForm (Sum.elim a b) (signaturePlaneSign I K) v)) :
     signatureOriginalUnitaryFactorAction E I F K Q a b ha hb hgrading v Z X.val =
       Z.action (signatureUnitaryOriginalLeviElement E I F K Q a b ha hb hgrading (Pi.single v X)) := by

@@ -40,8 +40,8 @@ private local instance exteriorTensorAddCommGroup (i j : ℕ) : AddCommGroup (E[
 /-- The compact inducing map has the two-volume functional of the
 opposite exterior flag as its positive extremal coefficient. -/
 theorem centralOrdinaryIsotropicExterior_exists_inducingCoefficient
-    {l : Type*} [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates O l}
-    {Z : GKModule P} {π : Fin s → l →ₗ⁅ℂ⁆ RealPlane.planeLie}
+    {l : Type*} [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates O l} [P.Presentation]
+    {Z : Representations P} {π : Fin s → l →ₗ⁅ℂ⁆ RealPlane.planeLie}
     (S : Finset Line) (L : Fin k ≃ S)
     (Z₀ : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ : Fin s ↦ 2) π
       (γ) (centralOrdinarySubsetSign s hs Sᶜ))
@@ -97,8 +97,8 @@ is a nonzero multiple of the complementary exterior coordinate. The
 sign lines are precisely the unpaired axes omitted by the larger dual
 column. -/
 theorem centralOrdinaryIsotropicExterior_exists_inducingCoordinate
-    {l : Type*} [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates O l}
-    {Z : GKModule P} {π : Fin s → l →ₗ⁅ℂ⁆ RealPlane.planeLie}
+    {l : Type*} [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates O l} [P.Presentation]
+    {Z : Representations P} {π : Fin s → l →ₗ⁅ℂ⁆ RealPlane.planeLie}
     (S : Finset Line) (L : Fin k ≃ S)
     (Z₀ : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ : Fin s ↦ 2) π
       (γ) (centralOrdinarySubsetSign s hs Sᶜ))

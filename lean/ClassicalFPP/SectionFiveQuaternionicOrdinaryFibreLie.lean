@@ -39,26 +39,26 @@ local notation "E" => quaternionicResidualRegularFibreMatrixCoordinates s m i
 
 /-- The actual ordinary Levi action on a single quaternionic line. -/
 def quaternionicResidualRegularFibreLieHom : L →ₗ⁅ℂ⁆ Matrix (Fin 2) (Fin 2) ℂ :=
-  GKModule.matrixLieAction U E
+  Representations.matrixLieAction U E
 
 theorem quaternionicResidualRegularFibreLieHom_action (X : L) (v : (U).V) :
     (E) ((U).action X v) = (quaternionicResidualRegularFibreLieHom s m i X).mulVec ((E) v) :=
-  GKModule.matrixLieAction_apply U E X v
+  Representations.matrixLieAction_apply U E X v
 
 /-- The logarithmic determinant differential of the actual defining line coefficient. -/
 def quaternionicResidualRegularFibreTrace : L →ₗ[ℂ] ℂ :=
-  GKModule.actionTrace U
+  Representations.actionTrace U
 
 theorem quaternionicResidualRegularFibreTrace_matrix (X : L) :
     quaternionicResidualRegularFibreTrace s m i X =
       (quaternionicResidualRegularFibreLieHom s m i X).trace :=
-  GKModule.actionTrace_matrix U E X
+  Representations.actionTrace_matrix U E X
 
 /-- The determinant differential is rationally invariant under the full
 actual compact stabilizer, by the existing pair determinant character. -/
 theorem quaternionicResidualRegularFibreTrace_adjoint (X : L) :
     (quaternionicResidualRegularFibreTrace s m i).rTensor B ((M).adjoint.coact X) =
       quaternionicResidualRegularFibreTrace s m i X ⊗ₜ[ℂ] (1 : B) :=
-  GKModule.actionTrace_adjoint U X
+  Representations.actionTrace_adjoint U X
 
 end ClassicalFPP.SectionFive

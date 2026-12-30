@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourSignCompactMultiplicity
 import ClassicalFPP.SectionFourSignExteriorIntegrals
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACayleyRotations

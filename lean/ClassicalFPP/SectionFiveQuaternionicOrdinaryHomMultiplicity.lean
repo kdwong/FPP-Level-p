@@ -56,6 +56,38 @@ private theorem restricted_hom_atPoint
     rfl
   exact (congrArg f hc).symm.trans (atPoint_natural p f.toLinearMap f.map_coact v).symm
 
+private theorem hom_dimension_of_detection
+    {B V W : Type*} [CommRing B] [HopfAlgebra ℂ B]
+    [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
+    (c : TauCeti.Comodule ℂ B V) (e : TauCeti.Comodule ℂ B W)
+    (L : Submodule ℂ V) (K : Submodule ℂ W)
+    (hdim : Module.finrank ℂ L = 1) (ht : Module.finrank ℂ K = 1) :
+    letI := c
+    letI := e
+    (∀ u ∈ L, u ≠ 0 → ∀ f : Hom ℂ B V W, f ≠ 0 → f u ≠ 0) →
+    (∀ u ∈ L, ∀ f : Hom ℂ B V W, f u ∈ K) → Module.finrank ℂ (Hom ℂ B V W) ≤ 1 := by
+  letI := c
+  letI := e
+  letI : AddCommGroup (Hom ℂ B V W) := Module.addCommMonoidToAddCommGroup ℂ
+  intro hdet hmem
+  have hL : L ≠ ⊥ := by intro hz; rw [hz] at hdim; simp at hdim
+  obtain ⟨u,hu,hu0⟩ := L.ne_bot_iff.mp hL
+  let J : Hom ℂ B V W →ₗ[ℂ] K :=
+    { toFun := fun f ↦ ⟨f u,hmem u hu f⟩
+      map_add' := fun _ _ ↦ Subtype.ext rfl
+      map_smul' := fun _ _ ↦ Subtype.ext rfl }
+  have hJ : Function.Injective J := by
+    apply (LinearMap.ker_eq_bot (f := J)).mp
+    apply le_antisymm _ bot_le
+    intro f hf
+    change f = 0
+    by_contra hf0
+    exact hdet u hu hu0 f hf0 (congrArg Subtype.val (LinearMap.mem_ker.mp hf))
+  letI : Module.Finite ℂ K := Module.finite_of_finrank_eq_succ ht
+  letI : Module.Finite ℂ (Hom ℂ B V W) := Module.Finite.of_injective J hJ
+  exact (LinearMap.finrank_le_finrank_of_injective hJ).trans_eq ht
+
+
 section Factor
 variable (a b : ℕ)
 local notation "ε" => signaturePlaneSign (Fin a) (Fin b)
@@ -112,6 +144,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 private theorem zero_source_dimension (hs : s = 0)
     (δ : CompactType A) (lam : Weight s)
@@ -215,44 +249,24 @@ theorem quaternionicResidualOrdinaryHom_finrank_le_one
     Module.finrank ℂ (Hom ℂ B (Fin δ.dim → ℂ) (Z lam).V) ≤ 1 := by
   letI := c δ
   letI := (Z lam).coaction
-  letI : AddCommGroup (Hom ℂ B (Fin δ.dim → ℂ) (Z lam).V) :=
-    Module.addCommMonoidToAddCommGroup ℂ
-  have hdim := quaternionicResidualOrdinarySourceHighestSpace_finrank_all_ranks s m δ lam hδ
-  have hL : L δ (fun i ↦ (lam i : ℤ)) ≠ ⊥ := by intro hz; rw [hz] at hdim; simp at hdim
-  obtain ⟨u, hu, hu0⟩ := (L δ (fun i ↦ (lam i : ℤ))).ne_bot_iff.mp hL
-  have hmem (f : Hom ℂ B (Fin δ.dim → ℂ) (Z lam).V) :
-      f u ∈ quaternionicResidualOrdinaryHighestSpace s m lam := by
-    apply (Submodule.mem_iInf _).mpr
-    intro z
-    apply (Submodule.mem_iInf _).mpr
-    intro w
-    apply Module.End.mem_eigenspace_iff.mpr
-    have huz := Module.End.mem_eigenspace_iff.mp
-      ((Submodule.mem_iInf _).mp ((Submodule.mem_iInf _).mp hu z) w)
-    have hn := restricted_hom_atPoint (r) δ.action (Z lam).coaction f
-      (quaternionicResidualOrdinaryDiagonalPoint s m z w) u
-    have hs : (∏ i, (((z i) ^ (lam i : ℤ) : ℂˣ) : ℂ)) = ∏ i, (z i : ℂ) ^ lam i := by
-      simp only [Units.val_zpow_eq_zpow_val, zpow_natCast, Units.val_pow_eq_pow_val]
-    exact hn.symm.trans ((congrArg f huz).trans ((f.toLinearMap.map_smul _ u).trans
-      (congrArg (fun a : ℂ ↦ a • f u) hs)))
-  let J : Hom ℂ B (Fin δ.dim → ℂ) (Z lam).V →ₗ[ℂ]
-      quaternionicResidualOrdinaryHighestSpace s m lam :=
-    { toFun := fun f ↦ ⟨f u, hmem f⟩
-      map_add' := fun _ _ ↦ Subtype.ext rfl
-      map_smul' := fun _ _ ↦ Subtype.ext rfl }
-  have hJ : Function.Injective J := by
-    apply (LinearMap.ker_eq_bot (f := J)).mp
-    apply le_antisymm _ bot_le
-    intro f hf
-    change f = 0
-    by_contra hf0
-    exact quaternionicResidualOrdinaryHom_detects_highest s m δ lam hδ u hu hu0 f hf0
-      (congrArg Subtype.val (LinearMap.mem_ker.mp hf))
-  have ht := quaternionicResidualOrdinaryHighestSpace_finrank s m lam
-  letI : Module.Finite ℂ (quaternionicResidualOrdinaryHighestSpace s m lam) :=
-    Module.finite_of_finrank_eq_succ ht
-  letI : Module.Finite ℂ (Hom ℂ B (Fin δ.dim → ℂ) (Z lam).V) :=
-    Module.Finite.of_injective J hJ
-  exact (LinearMap.finrank_le_finrank_of_injective hJ).trans_eq ht
+  refine hom_dimension_of_detection (c δ) (Z lam).coaction (L δ (fun i ↦ (lam i : ℤ)))
+    (quaternionicResidualOrdinaryHighestSpace s m lam)
+    (quaternionicResidualOrdinarySourceHighestSpace_finrank_all_ranks s m δ lam hδ)
+    (quaternionicResidualOrdinaryHighestSpace_finrank s m lam)
+    (quaternionicResidualOrdinaryHom_detects_highest s m δ lam hδ) ?_
+  intro u hu f
+  apply (Submodule.mem_iInf _).mpr
+  intro z
+  apply (Submodule.mem_iInf _).mpr
+  intro w
+  apply Module.End.mem_eigenspace_iff.mpr
+  have huz := Module.End.mem_eigenspace_iff.mp
+    ((Submodule.mem_iInf _).mp ((Submodule.mem_iInf _).mp hu z) w)
+  have hn := restricted_hom_atPoint (r) δ.action (Z lam).coaction f
+    (quaternionicResidualOrdinaryDiagonalPoint s m z w) u
+  have hs : (∏ i, (((z i) ^ (lam i : ℤ) : ℂˣ) : ℂ)) = ∏ i, (z i : ℂ) ^ lam i := by
+    simp only [Units.val_zpow_eq_zpow_val, zpow_natCast, Units.val_pow_eq_pow_val]
+  exact hn.symm.trans ((congrArg f huz).trans ((f.toLinearMap.map_smul _ u).trans
+    (congrArg (fun a : ℂ ↦ a • f u) hs)))
 
 end ClassicalFPP.SectionFive

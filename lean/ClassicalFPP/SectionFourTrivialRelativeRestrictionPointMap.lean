@@ -1,4 +1,5 @@
 import ClassicalFPP.OrdinaryAlgebraicCharacterTwist
+import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 import ClassicalFPP.OrdinaryCompactLeviRestriction
 import ClassicalFPP.SectionFourPairCoordinateTransport
 
@@ -22,13 +23,13 @@ variable {A B C g h l : Type u}
     [CommRing C] [HopfAlgebra ℂ C]
     [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
     [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {Q₀ : PairCoordinates C g} {Q : PairCoordinates C h}
-    {L : PairCoordinates B l}
+    {P : GKCoordinates A g} [P.Presentation] {Q₀ : GKCoordinates C g} [Q₀.Presentation] {Q : GKCoordinates C h} [Q.Presentation]
+    {L : GKCoordinates B l} [L.Presentation]
     (N : NormalizedData P L) (M : NormalizedData Q L)
     (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
     (hQ : EnvelopingCoaction.PreservesBracket Q.adjoint)
     (χ : PairCharacter N.parabolicData.parabolicPair)
-    (ξ : PairCharacter M.parabolicData.parabolicPair) (Z : GKModule.{u} L)
+    (ξ : PairCharacter M.parabolicData.parabolicPair) (Z : Representations.{u} L)
 
 local notation "S" => (N.parameterFunctor χ hP).obj Z
 local notation "T" => (M.parameterFunctor ξ hQ).obj Z
@@ -40,7 +41,7 @@ local notation "ε₁" => M.parameterEvaluation hQ ξ Z
 /-- Evaluating the normalized restriction on compact algebraic points
 retains the inducing evaluation and the twisted Lie action. -/
 theorem exists_parameterEvaluation_restriction_pointMap
-    (r : PairCoordinates.CompactRestriction P Q₀) (j : h →ₗ⁅ℂ⁆ g)
+    (r : GKCoordinates.CompactRestriction P Q₀) (j : h →ₗ⁅ℂ⁆ g)
     (hj : j.comp Q.inclusion = Q₀.inclusion)
     (hja : (j.toLinearMap.rTensor C).comp Q.adjoint.coact =
       Q₀.adjoint.coact.comp j.toLinearMap)
@@ -59,12 +60,14 @@ theorem exists_parameterEvaluation_restriction_pointMap
       (ε₁).comp F.toLinearMap = (ε) ∧
       ∀ (X : h) (v : (S).V), F ((S).action (j X) v + ψ.differential X • v) =
         (T).action X (F v) := by
-  let S₀ := (GKModule.restrictLieFunctor j hj hja).obj (GKModule.restrictCompact r (S))
+  let S₀ := (Representations.restrictLieFunctor j hj hja).obj (Representations.restrictCompact r (S))
   let S₁ := pairCharacterTwist ψ S₀
   obtain ⟨F, ⟨hF, hE⟩, _⟩ := N.existsUnique_parameterEvaluation_restriction M hP hQ χ ξ Z
     r j hj hja a hinc hproj hcoord ψ hψ hχ hξ hdiff
   have hc : S₁.coaction = corestrictRationalComodule r.coordinate.toCoalgHom (S).coaction :=
-    twist_coaction_of_compact_value_one ψ S₀ hψ
+    (twist_coaction_of_compact_value_one ψ S₀ hψ).trans
+      ((Representations.inflate_coaction j hj hja (Representations.restrictCompact r (S))).trans
+        (Representations.restrictCompact_coaction r (S)))
   have hp (k : WithConv (C →ₐ[ℂ] ℂ)) (v : (S).V) :
       F (atPoint ((BialgHom.mapDomain r.coordinate) k).ofConv (S).coaction v) =
         atPoint k.ofConv (T).coaction (F v) := by

@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourCentralPrincipalSeries
 import ClassicalFPP.SectionFourZeroPrincipalData
 
@@ -5,6 +7,7 @@ import ClassicalFPP.SectionFourZeroPrincipalData
 of Lemma 4.4, obtained from the existing zero-factor constructions. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 open Matrix LieAlgebra Langlands.RealCoveringGroups
 open ClassicalFPP.RationalComodule
@@ -72,20 +75,19 @@ the explicit character consisting of k sign lines and r-k trivial lines.
 The conclusion is the authorized subquotient realization. -/
 theorem centralZero_prescribed_sign_principal_parameter
     (h41 : (originalZeroFinePrincipalData r).Proposition41cStatement)
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
+    (Y : HC.{0} (splitSymplecticPresentation r).pair)
     (μ : Fin r → ℤ) (hμ : Antitone μ)
     (hform : ∀ i, μ i = if i.val < k then 1 else 0)
     (δ : CompactType (compactSymplecticCoordinateAlgebra r))
-    (hY : Y.IsIrreducible)
-    (hlow : (originalNativeCompactWeightData r).IsLowest Y.compactAction δ)
+    (hY : (ABPTV.inCoordinates (splitSymplecticPresentation r) Y).IsIrreducible)
+    (hlow : (originalNativeCompactWeightData r).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation r) Y).coaction δ)
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ
       (originalNativeCompactWeight r (fun i ↦ (μ i : ℂ)))) :
     ∃ ν : Module.Dual ℂ (Fin r → ℂ),
-      GKModule.IsSubquotient Y.toGKModule
+      Representations.IsSubquotient (ABPTV.inCoordinates (splitSymplecticPresentation r) Y)
         ((originalZeroFinePrincipalData r).principal
           (centralFineCharacter (zeroSignCartanPair r) hk) ν) ∧
-      Y.HasInfinitesimalCharacter
+      HasInfinitesimalCharacter Y.obj.lieAction
         ((originalLowestPositiveCartan r μ hμ).centralCharacter
           (OrdinaryInduction.ZeroFinePrincipalData.parameterWeight ν)) := by
   have he : μ = centralLineWeight r k := funext hform
@@ -94,7 +96,7 @@ theorem centralZero_prescribed_sign_principal_parameter
     exact centralLineWeight_compactParameter hk
   have hw := hδ
   rw [he] at hw
-  exact h41 V Y μ hμ δ hY hlow hδ hzero
+  exact h41 Y μ hμ δ hY hlow hδ hzero
     (centralFineCharacter (zeroSignCartanPair r) hk)
     (centralFineCharacter_fine (zeroSignCartanPair r) hk) (Module.finrank_self ℂ)
     (centralFineCharacter_zeroPrincipal_occurs hk δ hw)
@@ -104,21 +106,20 @@ with exactly the absolute infinitesimal spectrum of the same module.
 No replacement of the selected module by its numerical invariants occurs. -/
 theorem centralZero_prescribed_sign_principal_real_spectrum
     (h41 : (originalZeroFinePrincipalData r).Proposition41cStatement)
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
+    (Y : HC.{0} (splitSymplecticPresentation r).pair)
     (μ : Fin r → ℤ) (hμ : Antitone μ)
     (hform : ∀ i, μ i = if i.val < k then 1 else 0)
     (δ : CompactType (compactSymplecticCoordinateAlgebra r))
-    (hY : Y.IsIrreducible)
-    (hlow : (originalNativeCompactWeightData r).IsLowest Y.compactAction δ)
+    (hY : (ABPTV.inCoordinates (splitSymplecticPresentation r) Y).IsIrreducible)
+    (hlow : (originalNativeCompactWeightData r).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation r) Y).coaction δ)
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ
       (originalNativeCompactWeight r (fun i ↦ (μ i : ℂ))))
     (ψ : Module.Dual ℂ (originalNativeFullCartan r))
-    (hψ : Y.HasInfinitesimalCharacter
+    (hψ : HasInfinitesimalCharacter Y.obj.lieAction
       ((originalLowestPositiveCartan r μ hμ).centralCharacter ψ))
     (hreal : ∀ i, ((originalNativeFullWeightBasis r).repr ψ i).im = 0) :
     ∃ ν : Module.Dual ℂ (Fin r → ℂ),
-      GKModule.IsSubquotient Y.toGKModule
+      Representations.IsSubquotient (ABPTV.inCoordinates (splitSymplecticPresentation r) Y)
         ((originalZeroFinePrincipalData r).principal
           (centralFineCharacter (zeroSignCartanPair r) hk) ν) ∧
       (∀ i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).im = 0) ∧

@@ -1,3 +1,4 @@
+import AlgebraicFPP.UnitaryChainSigns
 import ClassicalFPP.SectionSixPermittedDirections
 import ClassicalFPP.SectionFourTranslatedSpectralSeparation
 
@@ -24,7 +25,7 @@ theorem upper_coordinate (hd : d.IsValid) (k : Fin d.length) :
 namespace LowerBoundary
 universe u
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates (ℂ ⊗[ℝ] A) g} {F : UnitarySignatureContext P p q}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A) g} [P.Presentation] {F : UnitarySignatureContext P p q}
   {H : (F.representation d).InvariantHermitianForm F.conjugation}
   (W : LowerBoundary d s)
 
@@ -36,7 +37,7 @@ def OnlyBlocked (F : UnitarySignatureContext P p q)
     W.blocked (if ε = .plus then false else true)
       (if ε = .plus then d.bottomBlock j else d.topBlock i)
 
-variable {W} (L : F.UnitaryInputs) (hd : d.IsValid) (chain : d.IsFundamental)
+variable {W} (L : F.ChainSigns) (hd : d.IsValid) (chain : d.IsFundamental)
   (norm : F.Normalized d H) (excl : W.OnlyBlocked F H)
 
 include excl in

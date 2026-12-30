@@ -1,7 +1,7 @@
 import ClassicalFPP.SectionFiveQuaternionicCompactWeightData
 import ClassicalFPP.SectionFiveMinusculeHalfSum
 import ClassicalFPP.PositiveRootSubalgebraSigns
-import ClassicalFPP.SectionSixOriginalFullRho
+import ClassicalFPP.CartanRootHalfSum
 import ClassicalFPP.ProductCompactRho
 
 /-! The compact half-sum in the original quaternionic Cartan coordinates. -/

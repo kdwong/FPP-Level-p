@@ -26,18 +26,9 @@ local notation "c" => centralContentValue ∘ signedContent μ
 /-- The zero axes of the coarse grading are exactly the retained central
 interval in the original defining coordinates. -/
 theorem centralContentValue_zero_set : contentLevelIndexSet c 0 = centralIndices μ := by
-  ext a
+  ext i
   simp only [contentLevelIndexSet, centralIndices, Finset.mem_filter, Finset.mem_univ,
-    true_and, Function.comp_apply, centralContentValue, abs_le]
-  split_ifs with hp hn
-  · constructor
-    · intro h; norm_num at h
-    · intro h; exact (not_lt_of_ge h.2 hp).elim
-  · constructor
-    · intro h; norm_num at h
-    · intro h; linarith [h.1]
-  · exact ⟨fun _ ↦ ⟨by simpa only [neg_div] using le_of_not_gt hn, le_of_not_gt hp⟩,
-      fun _ ↦ rfl⟩
+    true_and, Function.comp_apply, centralContentValue_eq_zero]
 
 theorem centralContentValue_zero_card : (contentLevelIndexSet c 0).card = centralRank μ := by
   rw [centralContentValue_zero_set]

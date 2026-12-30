@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionThreeCompactDirection
 import ClassicalFPP.ParabolicParameterDifferential
 import Mathlib.Tactic.Module

@@ -13,7 +13,7 @@ namespace ClassicalFPP.SectionFour
 
 universe u
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {p q : ℕ}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {p q : ℕ}
 
 /-- Absence of directional witnesses confines the translated actual
 spectrum of a fundamental unitary datum to its positive high component

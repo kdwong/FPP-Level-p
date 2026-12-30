@@ -14,13 +14,13 @@ set_option maxHeartbeats 700000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-namespace ClassicalFPP.GKModule
+namespace ClassicalFPP.Representations
 
 attribute [local instance] LieRing.ofAssociativeRing
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates B g} (X : GKModule.{u} P)
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates B g} [P.Presentation] (X : Representations.{u} P)
 
 local notation "S" => SymmetricAlgebra ℂ X.V
 local notation "ι" => SymmetricAlgebra.ι ℂ X.V
@@ -39,14 +39,14 @@ private theorem coefficientDerivation_ι (z : g ⊗[ℂ] B) (w : X.V ⊗[ℂ] B)
       (ι).rTensor B ((TensorProduct.lift X.action.toLinearMap).rTensor B
         (tensorCombine (z ⊗ₜ[ℂ] w))) := by
   induction z using TensorProduct.induction_on with
-  | zero => simp [coefficientDerivation]
+  | zero => simp only [coefficientDerivation, map_zero, TensorProduct.zero_tmul, Derivation.zero_apply]
   | add z t hz ht =>
     simp only [coefficientDerivation] at hz ht
     simp only [coefficientDerivation, map_add, Derivation.add_apply,
       TensorProduct.add_tmul, hz, ht]
   | tmul x b =>
     induction w using TensorProduct.induction_on with
-    | zero => simp
+    | zero => simp only [map_zero, TensorProduct.tmul_zero]
     | add w t hw ht =>
       simp only [map_add, TensorProduct.tmul_add, hw, ht]
     | tmul v c =>
@@ -127,14 +127,14 @@ private theorem coefficientDerivation_eq (z : g ⊗[ℂ] B) (w : S ⊗[ℂ] B) :
       (TensorProduct.lift (symmetricAction X).toLinearMap).rTensor B
         (tensorCombine (z ⊗ₜ[ℂ] w)) := by
   induction z using TensorProduct.induction_on with
-  | zero => simp [coefficientDerivation]
+  | zero => simp only [coefficientDerivation, map_zero, TensorProduct.zero_tmul, Derivation.zero_apply]
   | add z t hz ht =>
     simp only [coefficientDerivation] at hz ht
     simp only [coefficientDerivation, map_add, Derivation.add_apply,
       TensorProduct.add_tmul, hz, ht]
   | tmul x b =>
     induction w using TensorProduct.induction_on with
-    | zero => simp
+    | zero => simp only [map_zero, TensorProduct.tmul_zero]
     | add w t hw ht => simp only [map_add, TensorProduct.tmul_add, hw, ht]
     | tmul a c =>
       simp only [coefficientDerivation, LinearMap.rTensor_tmul,
@@ -144,12 +144,10 @@ private theorem coefficientDerivation_eq (z : g ⊗[ℂ] B) (w : S ⊗[ℂ] B) :
 
 /-- The symmetric algebra carries the derivation action and the
 multiplicative rational coaction of the original algebraic pair. -/
-def symmetricAlgebra : GKModule.{u} P where
-  V := ModuleCat.of ℂ S
-  action := symmetricAction X
-  coaction := SymmetricAlgebraCoaction.comodule X.coaction
-  compatible := by
-    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+def symmetricAlgebra : Representations.{u} P :=
+  Representations.ofCoefficients (ModuleCat.of ℂ S) (symmetricAction X)
+    (SymmetricAlgebraCoaction.comodule X.coaction) <| by
+    refine (GKCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
     · exact fun D ↦ LinearMap.ext (symmetric_differential X D)
     · let _ := P.adjoint
       let _ := SymmetricAlgebraCoaction.comodule X.coaction
@@ -169,4 +167,4 @@ def symmetricAlgebra : GKModule.{u} P where
     (symmetricAlgebra X).action x (ι v) = ι (X.action x v) :=
   SymmetricAlgebraDerivation.extension_ι (X.action x) v
 
-end ClassicalFPP.GKModule
+end ClassicalFPP.Representations

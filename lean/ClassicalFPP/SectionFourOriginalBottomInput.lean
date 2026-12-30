@@ -1,8 +1,12 @@
+import ClassicalFPP.CartanRootHalfSum
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourOriginalBottomCartan
 import ClassicalFPP.SectionFourOriginalCompactTypes
 import ClassicalFPP.BottomLayerApplications
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped Classical TensorProduct
 
@@ -15,8 +19,8 @@ namespace ClassicalFPP.SectionFour
 attribute [local instance] LieRing.ofAssociativeRing
 
 variable (n : ℕ)
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_sp
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   isKilling_complexification
 variable (μ : Fin n → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
 local notation "P" => originalSymplecticCartanPair n
@@ -85,10 +89,10 @@ theorem originalContentBottomCartan_contains :
   exact (originalNativeCompactWeightForm_full_root n (signedContent μ) α) ▸ hα
 
 /-- The hypotheses of 2.3 for an actual original lowest compact type. -/
-def originalContentBottomLayerInput {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction (P) V) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
-    (hX : X.IsIrreducible) (hlow : (D).IsLowest X.compactAction δ)
-    (hδ : (D).IsHighestWeight δ (ω (fun i ↦ (μ i : ℂ)))) : BottomLayerInput (C) X where
+def originalContentBottomLayerInput
+    (X : HC.{0} (splitSymplecticPresentation n).pair) (δ : CompactType (compactSymplecticCoordinateAlgebra n))
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible) (hlow : (D).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
+    (hδ : (D).IsHighestWeight δ (ω (fun i ↦ (μ i : ℂ)))) : ABPTV.BottomLayerInput (C) X where
   lowestType := δ
   weight := ω (fun i ↦ (μ i : ℂ))
   lambdaA := ω (fun i ↦ (signedContent μ i : ℂ))

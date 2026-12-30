@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourZeroSplitCharacters
 import ClassicalFPP.SectionFourZeroSplitCartan
 import ClassicalFPP.SectionFourZeroFineOccurrence
@@ -5,6 +7,7 @@ import ClassicalFPP.SectionFourZeroFineOccurrence
 /-! Canonical ordinary fine principal-series data for the actual original zero factor. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Matrix LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 set_option maxHeartbeats 800000
@@ -60,22 +63,21 @@ resulting split inducing coordinates have precisely its original absolute
 infinitesimal spectrum. No remaining-coordinate assignment is assumed. -/
 theorem originalZero_exists_actual_principal_parameter
     (h41 : (originalZeroFinePrincipalData r).Proposition41cStatement)
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
+    (Y : HC.{0} (splitSymplecticPresentation r).pair)
     (μ : Fin r → ℤ) (hμ : Antitone μ)
     (δ : CompactType (compactSymplecticCoordinateAlgebra r))
-    (hY : Y.IsIrreducible)
-    (hlow : (originalNativeCompactWeightData r).IsLowest Y.compactAction δ)
+    (hY : (ABPTV.inCoordinates (splitSymplecticPresentation r) Y).IsIrreducible)
+    (hlow : (originalNativeCompactWeightData r).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation r) Y).coaction δ)
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ
       (originalNativeCompactWeight r (fun i ↦ (μ i : ℂ))))
     (hzero : IsCompactParameter μ 0)
     (ψ : Module.Dual ℂ (originalNativeFullCartan r))
-    (hψ : Y.HasInfinitesimalCharacter ((originalLowestPositiveCartan r μ hμ).centralCharacter ψ))
+    (hψ : HasInfinitesimalCharacter Y.obj.lieAction ((originalLowestPositiveCartan r μ hμ).centralCharacter ψ))
     (hreal : ∀ i, ((originalNativeFullWeightBasis r).repr ψ i).im = 0) :
-    ∃ (γ : GKModule.{0} (zeroSignCartanPair r)) (ν : Module.Dual ℂ (Fin r → ℂ)),
+    ∃ (γ : Representations.{0} (zeroSignCartanPair r)) (ν : Module.Dual ℂ (Fin r → ℂ)),
       OrdinaryInduction.IsFineAt γ 0 ∧ Module.finrank ℂ γ.V = 1 ∧
       (originalZeroFinePrincipalData r).FineOccurs γ δ ∧
-      GKModule.IsSubquotient Y.toGKModule ((originalZeroFinePrincipalData r).principal γ ν) ∧
+      Representations.IsSubquotient (ABPTV.inCoordinates (splitSymplecticPresentation r) Y) ((originalZeroFinePrincipalData r).principal γ ν) ∧
       (∀ i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).im = 0) ∧
       coordinateAbsoluteRealSpectrum (originalNativeFullWeightBasis r) ψ =
         Finset.univ.val.map (fun i ↦ |(OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).re|) := by
@@ -91,21 +93,20 @@ actual split inducing coordinate in a principal series containing the
 same given residual module. This includes the all-zero compact grading. -/
 theorem originalZero_principal_high_coordinate
     (h41 : (originalZeroFinePrincipalData r).Proposition41cStatement)
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (Y : HarishChandraAction (originalSymplecticCartanPair r) V)
+    (Y : HC.{0} (splitSymplecticPresentation r).pair)
     (μ : Fin r → ℤ) (hμ : Antitone μ)
     (δ : CompactType (compactSymplecticCoordinateAlgebra r))
-    (hY : Y.IsIrreducible)
-    (hlow : (originalNativeCompactWeightData r).IsLowest Y.compactAction δ)
+    (hY : (ABPTV.inCoordinates (splitSymplecticPresentation r) Y).IsIrreducible)
+    (hlow : (originalNativeCompactWeightData r).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation r) Y).coaction δ)
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ
       (originalNativeCompactWeight r (fun i ↦ (μ i : ℂ))))
     (hzero : IsCompactParameter μ 0)
     (ψ : Module.Dual ℂ (originalNativeFullCartan r))
-    (hψ : Y.HasInfinitesimalCharacter ((originalLowestPositiveCartan r μ hμ).centralCharacter ψ))
+    (hψ : HasInfinitesimalCharacter Y.obj.lieAction ((originalLowestPositiveCartan r μ hμ).centralCharacter ψ))
     (hreal : ∀ i, ((originalNativeFullWeightBasis r).repr ψ i).im = 0)
     (h : ℝ) (hh : h ∈ coordinateAbsoluteRealSpectrum (originalNativeFullWeightBasis r) ψ) :
-    ∃ (γ : GKModule.{0} (zeroSignCartanPair r)) (ν : Module.Dual ℂ (Fin r → ℂ)) (i : Fin r),
-      GKModule.IsSubquotient Y.toGKModule ((originalZeroFinePrincipalData r).principal γ ν) ∧
+    ∃ (γ : Representations.{0} (zeroSignCartanPair r)) (ν : Module.Dual ℂ (Fin r → ℂ)) (i : Fin r),
+      Representations.IsSubquotient (ABPTV.inCoordinates (splitSymplecticPresentation r) Y) ((originalZeroFinePrincipalData r).principal γ ν) ∧
       h = |(OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).re| := by
   obtain ⟨γ, ν, _, _, _, hselected, _, hspectrum⟩ :=
     originalZero_exists_actual_principal_parameter r h41 Y μ hμ δ hY hlow hδ hzero ψ hψ hreal

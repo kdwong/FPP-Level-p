@@ -23,21 +23,21 @@ section AmbientTransport
 variable {A B g l E : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
     [AddCommGroup E] [Module ℂ E]
-    {P : PairCoordinates A g} {Q : PairCoordinates B l}
+    {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B l} [Q.Presentation]
 
-def HasAmbientEvaluationShift (X Y : GKModule P)
+def HasAmbientEvaluationShift (X Y : Representations P)
     (εX : X.V →ₗ[ℂ] E) (εY : Y.V →ₗ[ℂ] E) : Prop :=
   ∃ F : (pointRepresentation X.coaction).Equiv (pointRepresentation Y.coaction),
     ∀ z, εY (F z) = εX z
 
-def HasAmbientEvaluationShift.witness {X Y : GKModule P}
+def HasAmbientEvaluationShift.witness {X Y : Representations P}
     {εX : X.V →ₗ[ℂ] E} {εY : Y.V →ₗ[ℂ] E}
     (h : HasAmbientEvaluationShift X Y εX εY) :
     {F : (pointRepresentation X.coaction).Equiv (pointRepresentation Y.coaction) //
       ∀ u : X.V, εY (F u) = εX u} :=
   ⟨Classical.choose h, Classical.choose_spec h⟩
 
-private theorem hasAmbientEvaluationShift_of_colinear {X Y : GKModule P}
+private theorem hasAmbientEvaluationShift_of_colinear {X Y : Representations P}
     (εX : X.V →ₗ[ℂ] E) (εY : Y.V →ₗ[ℂ] E)
     (F : X.V →ₗ[ℂ] Y.V) (hF : Function.Bijective F)
     (hcoact : (F.rTensor A).comp X.coact = Y.coact.comp F)
@@ -46,7 +46,7 @@ private theorem hasAmbientEvaluationShift_of_colinear {X Y : GKModule P}
   ⟨Representation.Equiv.mk (LinearEquiv.ofBijective F hF)
     (fun k ↦ LinearMap.ext fun u ↦ (atPoint_natural k.ofConv F hcoact u).symm), heval⟩
 
-private theorem transportAmbientEvaluation_shift {X Y X' Y' : GKModule P}
+private theorem transportAmbientEvaluation_shift {X Y X' Y' : Representations P}
     (hX : X = X') (hY : Y = Y') (εX : X'.V →ₗ[ℂ] E) (εY : Y'.V →ₗ[ℂ] E)
     (shift : HasAmbientEvaluationShift X' Y' εX εY) :
     HasAmbientEvaluationShift X Y (transportAmbientEvaluation hX εX)
@@ -54,6 +54,20 @@ private theorem transportAmbientEvaluation_shift {X Y X' Y' : GKModule P}
   cases hX
   cases hY
   exact shift
+
+private theorem transportAmbientEvaluation_bijective {X Y X' Y' : Representations P}
+    (hX : X = X') (hY : Y = Y') (εX : X'.V →ₗ[ℂ] E) (εY : Y'.V →ₗ[ℂ] E)
+    (h : letI := X'.coaction; letI := Y'.coaction
+         ∃ f : TauCeti.Comodule.Hom ℂ A X'.V Y'.V, Function.Bijective f ∧
+           ∀ u, εY (f u) = εX u) :
+    HasAmbientEvaluationShift X Y (transportAmbientEvaluation hX εX)
+      (transportAmbientEvaluation hY εY) := by
+  letI := X'.coaction
+  letI := Y'.coaction
+  obtain ⟨f,hf,he⟩ := h
+  exact transportAmbientEvaluation_shift hX hY εX εY
+    (hasAmbientEvaluationShift_of_colinear (X := X') (Y := Y') εX εY
+      f.toLinearMap hf f.map_coact he)
 
 end AmbientTransport
 
@@ -91,7 +105,7 @@ variable (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxe
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : GKModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
 
 local notation "slen" => (complementaryWallTimes x E).card
 
@@ -124,25 +138,20 @@ local notation:max "nativeStd" t:arg v:arg =>
 local notation:max "nativeEval" t:arg v:arg =>
   (lemma47SplitNormalizedData a).parameterEvaluation (P).preservesBracket (χ t v) (D).inducing
 
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation transportAmbientEvaluation
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedIntermediateAmbientEvaluation lemma47AssociatedDeterminantParameters
+
 theorem exists_prescribedIntermediateAmbientShift (t : J → ℂ) (v : ℂ) :
     HasAmbientEvaluationShift (Std t 0) (Std t v)
       (prescribedIntermediateAmbientEvaluation e d hd he S s href Z bside t 0)
       (prescribedIntermediateAmbientEvaluation e d hd he S s href Z bside t v) := by
-  have hShift : HasAmbientEvaluationShift (nativeStd t 0) (nativeStd t v)
-      (nativeEval t 0) (nativeEval t v) := by
-    let X := nativeStd t 0
-    let Y := nativeStd t v
-    letI : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] C) X.V := X.coaction
-    letI : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] C) Y.V := Y.coaction
-    have hCompact : ∃ F : TauCeti.Comodule.Hom ℂ (ℂ ⊗[ℝ] C) X.V Y.V,
-        Function.Bijective F ∧ ∀ z, nativeEval t v (F z) = nativeEval t 0 z :=
-      lemma47Split_exists_compactEquiv_of_parameters a
-        (lemma47AssociatedDeterminantGrades e a) (D).inducing
-        (plateauTrivialLineParameters S t 0) (plateauTrivialLineParameters S t v)
-    obtain ⟨F, hF, heval⟩ := hCompact
-    exact hasAmbientEvaluationShift_of_colinear (X := X) (Y := Y)
-      (nativeEval t 0) (nativeEval t v) F.toLinearMap hF F.map_coact heval
-  exact transportAmbientEvaluation_shift (ambientEq t 0) (ambientEq t v)
-    (nativeEval t 0) (nativeEval t v) hShift
+  exact transportAmbientEvaluation_bijective (ambientEq t 0) (ambientEq t v)
+    (nativeEval t 0) (nativeEval t v)
+    (lemma47Split_exists_compactEquiv_of_parameters a
+      (lemma47AssociatedDeterminantGrades e a) (D).inducing
+      (plateauTrivialLineParameters S t 0) (plateauTrivialLineParameters S t v))
 
 end ClassicalFPP.SectionFour

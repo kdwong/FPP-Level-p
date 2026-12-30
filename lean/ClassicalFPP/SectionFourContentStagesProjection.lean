@@ -12,6 +12,18 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types true
 
 namespace ClassicalFPP.SectionFour
+
+private theorem restricted_projection_kernel {A : Type*} [LieRing A] [LieAlgebra ℂ A]
+    {S T L : LieSubalgebra ℂ A} {Q : LieSubalgebra ℂ L}
+    (h : S ≤ T) (p : T →ₗ⁅ℂ⁆ L) (q : S →ₗ⁅ℂ⁆ Q)
+    (hq : ∀ x, (q x : L) = p (LieSubalgebra.inclusion h x))
+    (R : A → Prop) (hp : ∀ y, p y = 0 ↔ R (y : A))
+    (x : S) : q x = 0 ↔ R (x : A) := by
+  have hz : q x = 0 ↔ (q x : L) = 0 :=
+    ⟨fun h₀ ↦ congrArg Subtype.val h₀, fun h₀ ↦ Subtype.ext h₀⟩
+  rw [hz,hq]
+  exact hp (LieSubalgebra.inclusion h x)
+
 attribute [local instance] LieRing.ofAssociativeRing
 
 variable (n : ℕ)
@@ -67,15 +79,12 @@ theorem contentStagesOuterProjection_apply (x : originalGradedParabolic n c) :
         (LieSubalgebra.inclusion (originalGradedParabolic_le_contentTransform n F hmono hodd c) x) := rfl
 
 /-- The quotient-direction map kills exactly the outer nilradical. -/
-theorem contentStagesOuterProjection_kernel (x : originalGradedParabolic n c) :
-    contentStagesOuterProjection n c F hmono hodd x = 0 ↔
-      (x : g) ∈ originalGradedRadical n (F ∘ c) := by
-  constructor
-  · intro hx
-    have he := congrArg Subtype.val hx
-    exact (originalGradedLeviProjection_kernel n (F ∘ c) _).mp he
-  · intro hx
-    apply Subtype.ext
-    exact (originalGradedLeviProjection_kernel n (F ∘ c) _).mpr hx
+abbrev contentStagesOuterProjection_kernel (hm : Monotone F) (ho : ∀ x, F (-x) = -F x) :=
+  restricted_projection_kernel
+    (originalGradedParabolic_le_contentTransform n F hm ho c)
+    (originalGradedLeviProjection n (F ∘ c)) (contentStagesOuterProjection n c F hm ho)
+    (contentStagesOuterProjection_apply n c F hm ho)
+    (fun x ↦ x ∈ originalGradedRadical n (F ∘ c))
+    (originalGradedLeviProjection_kernel n (F ∘ c))
 
 end ClassicalFPP.SectionFour

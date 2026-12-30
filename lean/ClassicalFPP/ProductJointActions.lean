@@ -38,7 +38,7 @@ private theorem commute_jointActionAlgebras
 
 variable {C g h G H : Type*} [CommRing C] [HopfAlgebra ℂ C]
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h] [Group G] [Group H]
-  {P : PairCoordinates C (g × h)} (X : GKModule P)
+  {P : GKCoordinates C (g × h)} [P.Presentation] (X : Representations P)
   (ε : G × H →* WithConv (C →ₐ[ℂ] ℂ))
 
 set_option quotPrecheck false

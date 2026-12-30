@@ -1,3 +1,5 @@
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCSectionThree
 import ClassicalFPP.SectionSixCutGrading
 import ClassicalFPP.SectionSixCutInduction
 import ClassicalFPP.SectionSixMovingLines
@@ -5,6 +7,7 @@ import ClassicalFPP.SectionSixMovingLines
 /-! Ordinary and terminal violations for the parameter selected by Theorem 2.3. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra Langlands.RealCoveringGroups ClassicalFPP.SectionThree
 open scoped Classical TensorProduct
 set_option autoImplicit false
@@ -21,12 +24,12 @@ variable {a b ε δ : ℕ} [Subsingleton (Fin ε)] [Subsingleton (Fin δ)]
   [FiniteDimensional ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
   [IsSemisimple ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
   [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
-  (P : CartanPair A (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b)))
+  (P : CartanPair A (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))) [ρP : P.pairCoordinates.Presentation]
   (hθ : P.theta = signatureRealCartan (Fin ε) (Fin a) (Fin δ) (Fin b))
-  {B V : Type} [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
-  (D : CompactWeightData P) (Q : ProperThetaStableParabolic P B) (C : BottomLayerCartan D Q)
+  {B : Type} [CommRing B] [HopfAlgebra ℂ B]
+  (D : CompactWeightData P) (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
   (hD : D.h = signatureStandardCompactCartan (Fin ε) (Fin a) (Fin δ) (Fin b) P)
-  {X : HarishChandraAction P V} (I : BottomLayerInput C X) (h23 : Theorem23Statement P)
+  {X : HC.{0} ρP.pair} (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement P)
 
 local notation "Idx" => (Fin a ⊕ Fin b) ⊕ Fin ε × Fin δ
 local notation "e" => signatureOriginalFullCartanDualBasis (Fin ε) (Fin a) (Fin δ) (Fin b)
@@ -44,9 +47,9 @@ theorem selected_moving_lines (hε : ε ≤ 1) (hδ : δ ≤ 1)
     (hc : R.InCoordinates c (v)) (hu : PositiveEstimates R.d c (v))
     (hs : SingularizationAt X Q (ψ))
     (hi : ∀ {B' : Type} [CommRing B'] [HopfAlgebra ℂ B']
-      (Q' : ProperThetaStableParabolic P B'), GoodRangeInductionIrreducibilityStatement Q')
-    (Λ : Q.C.DominantRealParameter) (hχ : X.HasInfinitesimalCharacter Λ.centralCharacter)
-    (hno : ¬ X.HasProperWeaklyGoodRangeRealization) (hout : Λ.OutsideFPP) :
+      (Q' : ProperThetaStableParabolic P B') [Q'.ambientPair.Presentation], GoodRangeInductionIrreducibilityStatement Q')
+    (Λ : Q.C.DominantRealParameter) (hχ : HasInfinitesimalCharacter X.obj.lieAction Λ.centralCharacter)
+    (hno : ¬ ABPTV.HasProperWeaklyGoodRangeRealization ρP X) (hout : Λ.OutsideFPP) :
     ∃ S, R.Admissible S := by
   have he : Set.range Q.C.rootSystem.root = compactRowCoordinateRoots (Fin (R.d % 2)) (e) := by
     rw [hd]

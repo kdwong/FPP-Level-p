@@ -66,7 +66,7 @@ the other factor as a fixed compact type in the norm comparison. -/
 theorem originalAdapted_zeroFactor_lowest_of_factors
     {U W : Type} [AddCommGroup U] [Module ℂ U] [AddCommGroup W] [Module ℂ W]
     (d₁ : RationalRepresentation A₁ U) (d₂ : RationalRepresentation A₂ W)
-    (M : GKModule.{0} (originalAdaptedGradingParabolic n μ hμ c hc hadapt).leviPair)
+    (M : Representations.{0} (originalAdaptedGradingParabolic n μ hμ c hc hadapt).leviPair)
     (E : letI := productRationalTensor d₁ d₂
       letI := corestrictRationalComodule («C» := ℂ ⊗[ℝ] A₀) (D := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
         (Φ).toBialgHom.toCoalgHom M.coaction
@@ -185,7 +185,7 @@ The other compact factor is kept fixed throughout the comparison. -/
 theorem originalAdapted_zeroFactor_lowest
     {U W : Type} [AddCommGroup U] [Module ℂ U] [AddCommGroup W] [Module ℂ W]
     (d₁ : RationalRepresentation A₁ U) (d₂ : RationalRepresentation A₂ W)
-    (M : GKModule.{0} (originalAdaptedGradingParabolic n μ hμ c hc hadapt).leviPair)
+    (M : Representations.{0} (originalAdaptedGradingParabolic n μ hμ c hc hadapt).leviPair)
     (E : letI := productRationalTensor d₁ d₂
       letI := corestrictRationalComodule («C» := ℂ ⊗[ℝ] A₀) (D := ℂ ⊗[ℝ] (A₁ ⊗[ℝ] A₂))
         (Φ).toBialgHom.toCoalgHom M.coaction

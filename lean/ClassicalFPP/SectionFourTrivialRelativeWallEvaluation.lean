@@ -25,8 +25,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 private theorem compactIntertwiner_differential_of_separation
     {A B g U : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [AddCommGroup U] [Module ℂ U]
-    {L : PairCoordinates B g} (r : A →ₐc[ℂ] B) (hB : AlgebraicPointsSeparate B)
-    (V : GKModule L) (c : TauCeti.Comodule ℂ A U)
+    {L : GKCoordinates B g} [L.Presentation] (r : A →ₐc[ℂ] B) (hB : AlgebraicPointsSeparate B)
+    (V : Representations L) (c : TauCeti.Comodule ℂ A U)
     (F : Representation.IntertwiningMap ((pointRepresentation c).comp (BialgHom.mapDomain r))
       (pointRepresentation V.coaction))
     (D : AlgebraicGroupLieAlgebra ℂ B) (u : U) :
@@ -61,7 +61,7 @@ for its compact tangent Lie algebra. The action on the ambient compact
 type uses the same inclusion of the wall group. -/
 theorem lemma47WallCompactIntertwiner_differential
     {U : Type} [AddCommGroup U] [Module ℂ U]
-    (V : GKModule (L y))
+    (V : Representations (L y))
     (c : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra n) U)
     (F : Representation.IntertwiningMap ((pointRepresentation c).comp (BialgHom.mapDomain (r y)))
       (pointRepresentation V.coaction))
@@ -77,7 +77,7 @@ set_option maxHeartbeats 450000 in
 identifies the wall action with the matrix action in that frame. -/
 theorem lemma47WallFramedIntertwiner_differential
     {U : Type} [AddCommGroup U] [Module ℂ U]
-    (V : GKModule (L y))
+    (V : Representations (L y))
     (c : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra n) U)
     (F : Representation.IntertwiningMap ((pointRepresentation c).comp (BialgHom.mapDomain (r y)))
       (pointRepresentation V.coaction))

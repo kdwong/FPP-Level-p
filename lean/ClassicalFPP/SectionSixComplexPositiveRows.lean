@@ -1,5 +1,5 @@
 import ClassicalFPP.SectionSixComplexRootSums
-import ClassicalFPP.SectionSixCompactRootCoordinates
+import ClassicalFPP.PairedRowCoordinates
 
 /-! Positivity and half-sums of the two complex compact orthogonal rows. -/
 
@@ -52,9 +52,8 @@ theorem complexPositiveRowRoots_mem_iff (η : V →+ ℝ)
     · subst ν
       exact Or.inl ⟨hE, Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩⟩
     · subst ν
-      have hi := hpos i
       simp only [map_neg, Function.comp_apply] at hp
-      linarith
+      exact (not_lt_of_ge (neg_nonpos.mpr (hpos i).le) hp).elim
     · subst ν
       have hij' : i < j := by
         have hi : η (e (f j)) < η (e (f i)) := by
@@ -68,10 +67,8 @@ theorem complexPositiveRowRoots_mem_iff (η : V →+ ℝ)
       · exact Or.inr (Finset.mem_image.mpr ⟨⟨j, ⟨i, hji⟩, true⟩, Finset.mem_univ _, by
           simp [signedPositivePairRoot, add_comm]⟩)
     · subst ν
-      have hi := hpos i
-      have hj := hpos j
       simp only [map_neg, map_add, Function.comp_apply] at hp
-      linarith
+      exact (not_lt_of_ge (neg_nonpos.mpr (add_pos (hpos i) (hpos j)).le) hp).elim
 
 theorem complexPositiveRowRoots_halfSum (hf : Function.Injective f) :
     (1 / 2 : ℂ) • ∑ ν ∈ complexPositiveRowRoots E e f, ν =

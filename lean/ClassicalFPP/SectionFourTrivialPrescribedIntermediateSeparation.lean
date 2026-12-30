@@ -25,23 +25,33 @@ set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 
+open private prescribedIntermediateEvaluatedStandard from
+  ClassicalFPP.SectionFourTrivialPrescribedIntermediateModules
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedIntermediateEvaluatedStandard evaluatedNormalizedInduction
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
+
 section AmbientTransport
 
 variable {A B g l E : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
     [AddCommGroup E] [Module ℂ E]
-    {P : PairCoordinates A g} {Q : PairCoordinates B l}
+    {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B l} [Q.Presentation]
 
-private def AmbientEvaluationSeparates (X : GKModule P)
+private def AmbientEvaluationSeparates (X : Representations P)
     (ε : X.V →ₗ[ℂ] E) : Prop :=
   ∀ z, (∀ k : WithConv (A →ₐ[ℂ] ℂ), ε (atPoint k.ofConv X.coaction z) = 0) → z = 0
 
 private theorem transportedParameterEvaluation_separates
     (N : OrdinaryInduction.NormalizedData P Q)
-    (hP : EnvelopingCoaction.PreservesBracket P.adjoint) (Z : GKModule Q)
+    (hP : EnvelopingCoaction.PreservesBracket P.adjoint) (Z : Representations Q)
     (hspan : N.parabolicData.parabolic.toSubmodule ⊔ P.inclusion.range.toSubmodule = ⊤)
     (hA : AlgebraicPointsSeparate A) (χ : PairCharacter N.parabolicData.parabolicPair)
-    {X : GKModule P} (hX : X = (N.parameterFunctor χ hP).obj Z) :
+    {X : Representations P} (hX : X = (N.parameterFunctor χ hP).obj Z) :
     AmbientEvaluationSeparates X (transportAmbientEvaluation hX (N.parameterEvaluation hP χ Z)) := by
   cases hX
   intro z hz
@@ -85,7 +95,7 @@ variable (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxe
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : GKModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
 
 local notation "slen" => (complementaryWallTimes x E).card
 

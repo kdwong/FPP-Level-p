@@ -18,8 +18,8 @@ universe u
 section Square
 variable {D T g : Type u} [CommRing D] [HopfAlgebra ℂ D]
   [CommRing T] [HopfAlgebra ℂ T] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates D g} {R : PairCoordinates T g}
-  (π : PairCoordinates.CompactRestriction P R) (χ : PairCharacter P)
+  {P : GKCoordinates D g} [P.Presentation] {R : GKCoordinates T g} [R.Presentation]
+  (π : GKCoordinates.CompactRestriction P R) (χ : PairCharacter P)
   (z : GroupLike ℂ T) (hz : (z : T) ^ 2 = π.coordinate (χ.value : D))
 
 /-- A rational square root on the covering compact group extends to
@@ -65,11 +65,11 @@ end Square
 section Borel
 variable {A g : Type u} [CommRing A] [HopfAlgebra ℝ A]
   [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-  {P : PairCoordinates (ℂ ⊗[ℝ] A) g} {F : UnitarySignatureContext P p q}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A) g} [P.Presentation] {F : UnitarySignatureContext P p q}
   {C : UnitaryMatrixCoordinates F} {d : UnitaryBlockDatum p q}
   {B D T : Type u} [CommRing B] [HopfAlgebra ℂ B] [CommRing D] [HopfAlgebra ℂ D]
   [CommRing T] [HopfAlgebra ℂ T] (Q : C.BlockInductionCoordinates d B D)
-  {R : PairCoordinates T Q.borel} (π : PairCoordinates.CompactRestriction Q.borelPair R)
+  {R : GKCoordinates T Q.borel} [R.Presentation] (π : GKCoordinates.CompactRestriction Q.borelPair R)
   (z : GroupLike ℂ T)
 
 /-- The determinant restricted from the defining representation to the
@@ -92,7 +92,7 @@ theorem inducingHalfDeterminant_differential (X : Q.borel) :
 /-- The genuine inducing line is specified by its normalized infinitesimal
 action and by its values on the covering compact Cartan. The integer
 angular exponents are those of the weight after the common half shift. -/
-def HasGenuineInducingCharacter (V : GKModule.{u} R) : Prop :=
+def HasGenuineInducingCharacter (V : Representations.{u} R) : Prop :=
   Module.finrank ℂ V.V = 1 ∧
     (∀ X w, V.action X w =
       (unitaryNormalizedBorelDifferential Q X + (C.lie (X : g)).trace / 2) • w) ∧
@@ -101,42 +101,42 @@ def HasGenuineInducingCharacter (V : GKModule.{u} R) : Prop :=
         (k (z : T) * ∏ i, unitaryInducingCartanCoordinate Q
           (k.comp π.coordinate.toAlgHom) i ^ a i) • w
 
-theorem inducingHalfDeterminant_lift (W : GKModule.{u} Q.borelPair)
+theorem inducingHalfDeterminant_lift (W : Representations.{u} Q.borelPair)
     (hW : Q.HasInducingCharacter W) :
     HasGenuineInducingCharacter Q π z
       (pairCharacterTwist (squareRootPairCharacter π (inducingDeterminant Q) z hz)
-        (GKModule.restrictCompact π W)) := by
+        (Representations.restrictCompact π W)) := by
   obtain ⟨h₁, h₂, a, ha, hK⟩ := hW
   refine ⟨h₁, ?_, a, ha, ?_⟩
   · intro X w
     refine (pairCharacterTwist_action (squareRootPairCharacter π (inducingDeterminant Q) z hz)
-      (GKModule.restrictCompact π W) X w).trans ?_
+      (Representations.restrictCompact π W) X w).trans ?_
     rw [inducingHalfDeterminant_differential, add_smul]
     exact congrArg (fun y : W.V ↦ y + ((C.lie (X : g)).trace / 2) • (id (α := W.V) w)) (h₂ X w)
   · intro k w
     refine (pairCharacterTwist_atPoint (squareRootPairCharacter π (inducingDeterminant Q) z hz)
-      (GKModule.restrictCompact π W) k w).trans ?_
+      (Representations.restrictCompact π W) k w).trans ?_
     exact (congrArg (fun y : W.V ↦ k (z : T) • y)
-      ((GKModule.restrictCompact_atPoint π W k w).trans (hK _ w))).trans
+      ((Representations.restrictCompact_atPoint π W k w).trans (hK _ w))).trans
         (mul_smul (k (z : T)) _ (w : W.V)).symm
 
 /-- Division by the half-determinant gives the actual rational inducing
 coefficient up to isomorphism of pairs. No condition is imposed on the
 vanishing or distinctness of any assigned split exponent. -/
 theorem genuine_inducing_coefficient_descent (hT : AlgebraicPointsSeparate T)
-    (V : GKModule.{u} R) (hV : HasGenuineInducingCharacter Q π z V)
-    (W : GKModule.{u} Q.borelPair) (hW : Q.HasInducingCharacter W) :
+    (V : Representations.{u} R) (hV : HasGenuineInducingCharacter Q π z V)
+    (W : Representations.{u} Q.borelPair) (hW : Q.HasInducingCharacter W) :
     Nonempty (V ≅ pairCharacterTwist (squareRootPairCharacter π (inducingDeterminant Q) z hz)
-      (GKModule.restrictCompact π W)) := by
+      (Representations.restrictCompact π W)) := by
   let W' := pairCharacterTwist (squareRootPairCharacter π (inducingDeterminant Q) z hz)
-    (GKModule.restrictCompact π W)
+    (Representations.restrictCompact π W)
   have h' : HasGenuineInducingCharacter Q π z W' :=
     inducingHalfDeterminant_lift Q π z hz W hW
   let : FiniteDimensional ℂ V.V := Module.finite_of_finrank_pos (by rw [hV.1]; norm_num)
   let : FiniteDimensional ℂ W'.V := Module.finite_of_finrank_pos (by rw [h'.1]; norm_num)
   obtain ⟨e⟩ := FiniteDimensional.nonempty_linearEquiv_of_finrank_eq (hV.1.trans h'.1.symm)
   change Nonempty (V ≅ W')
-  refine ⟨GKModule.isoOfLinearEquiv e ⟨?_, ?_⟩⟩
+  refine ⟨Representations.isoOfLinearEquiv e ⟨?_, ?_⟩⟩
   · intro X w
     rw [hV.2.1, h'.2.1]
     exact e.map_smul _ _

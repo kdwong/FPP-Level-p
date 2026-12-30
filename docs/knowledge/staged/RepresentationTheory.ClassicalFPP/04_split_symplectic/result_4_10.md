@@ -42,4 +42,4 @@ lean:
 
 The proof uses the indicated compact restriction, relative normalization, standard integral and image assumptions. These concern the actual induced family.
 
-[`original_proposition410`](../../../../../lean/ClassicalFPP/SectionFourProposition410Proof.lean#L131) · [`proposition410_prescribed_family`](../../../../../lean/ClassicalFPP/SectionFourProposition410Proof.lean#L85) · [`exists_proposition410_on_lowest`](../../../../../lean/ClassicalFPP/SectionFourProposition410Proof.lean#L145) · [`proposition410_trivialLine_first_level`](../../../../../lean/ClassicalFPP/SectionFourTrivialFirstLevel.lean#L68)
+[`original_proposition410`](../../../../../lean/ClassicalFPP/SectionFourProposition410Proof.lean#L138) · [`proposition410_prescribed_family`](../../../../../lean/ClassicalFPP/SectionFourProposition410Proof.lean#L87) · [`exists_proposition410_on_lowest`](../../../../../lean/ClassicalFPP/SectionFourProposition410Proof.lean#L156) · [`proposition410_trivialLine_first_level`](../../../../../lean/ClassicalFPP/SectionFourTrivialFirstLevel.lean#L74)

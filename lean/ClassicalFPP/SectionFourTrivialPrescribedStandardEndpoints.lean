@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourTrivialPrescribedStageModules
 
 noncomputable section
@@ -15,6 +16,8 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 300000
 
 namespace ClassicalFPP.SectionFour
+
+open private prescribedComplementaryNativeStage from ClassicalFPP.SectionFourTrivialPrescribedStageModules
 
 variable {n m R j b : ℕ}
 
@@ -52,14 +55,14 @@ local notation:max "Refines" frame:arg grades:arg lines:arg =>
 include hg hi in
 theorem prescribedComplementaryStandardModule_original
     (s : ComplementaryWallSequence (originalFlag e g) (movingAxes e S))
-    (href : Refines e g S) (Z : GKModule.{0} (L (originalFlag e g)))
+    (href : Refines e g S) (Z : Representations.{0} (L (originalFlag e g)))
     (t : J → ℂ) (v : ℂ) :
     prescribedComplementaryStandardModule e g hg hi S s href Z t v none =
     ((lemma47SplitNormalizedData (originalFlag e g)).parameterFunctor
       (lemma47SplitDeterminantParameters (originalFlag e g) g (plateauTrivialLineParameters S t v))
       (P).preservesBracket).obj Z := by
-  dsimp only [prescribedComplementaryStandardModule, prescribedComplementaryFlags,
-    prescribedFineDeterminantGrades, prescribedFineCoefficient, id]
+  dsimp only [prescribedComplementaryStandardModule, prescribedComplementaryNativeStage,
+    prescribedComplementaryFlags, prescribedFineDeterminantGrades, prescribedFineCoefficient, id]
 
 /-- The two endpoint inclusions of the decomposition are the
 intermediate and the opposite parabolic of the prescribed fine flag. -/

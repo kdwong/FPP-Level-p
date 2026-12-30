@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionSevenSplitting
 import ClassicalFPP.InvolutionProjection
 import Mathlib.RepresentationTheory.Coinduced

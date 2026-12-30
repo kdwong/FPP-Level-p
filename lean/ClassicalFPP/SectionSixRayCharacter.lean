@@ -27,8 +27,8 @@ local notation "oneRay" => (⟨1, Set.mem_Ici.mpr (zero_le_one (α := ℝ))⟩ :
 variable {A B g₀ l K : Type} [CommRing A] [HopfAlgebra ℝ A] [CommRing B] [HopfAlgebra ℂ B]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [LieRing l] [LieAlgebra ℂ l] [Group K]
-  {P : CartanPair A g₀} {M : PairCoordinates B l}
-  (N : NormalizedData P.pairCoordinates M) (Z : GKModule.{0} M)
+  {P : CartanPair A g₀} [P.pairCoordinates.Presentation] {M : GKCoordinates B l} [M.Presentation]
+  (N : NormalizedData P.pairCoordinates M) (Z : Representations.{0} M)
   (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
@@ -44,7 +44,7 @@ local notation "family" => ordinaryRay N Z (splitLine N S ν ξ)
 /-- Cartan data at the initial point, for a functional on the
 untwisted inducing module. The two real weights are the initial
 Harish-Chandra parameter and the direction of translation. -/
-structure InducingWeight (N : NormalizedData P.pairCoordinates M) (Z : GKModule.{0} M)
+structure InducingWeight (N : NormalizedData P.pairCoordinates M) (Z : Representations.{0} M)
     (S : SplitData N a) (ν ξ : Module.Dual ℂ a) where
   C : PositiveCartan (ℂ ⊗[ℝ] g₀)
   hh : C.h ≤ N.parabolicData.parabolic
@@ -71,8 +71,8 @@ theorem InducingWeight.real_character
     (hZ : Z.IsIrreducible) (hproj : Function.Surjective N.parabolicData.projection)
     (hspan : (p).toSubmodule ⊔ P.k.toSubmodule = ⊤)
     (d : InducingWeight N Z S ν ξ) (t : Ray)
-    {J : GKModule.{0} P.pairCoordinates}
-    (hj : GKModule.IsSubquotient J ((family) t)) :
+    {J : Representations.{0} P.pairCoordinates}
+    (hj : Representations.IsSubquotient J ((family) t)) :
     d.C.HasRealInfinitesimalCharacter J.action := by
   let l := ξ.comp (S.projection.comp (LieSubalgebra.inclusion d.hh).toLinearMap)
   let w : d.C.rootSystem.rootSpan ℝ :=

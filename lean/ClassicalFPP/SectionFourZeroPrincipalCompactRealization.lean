@@ -1,3 +1,5 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.Symplectic.PrincipalCompactSections
 import ClassicalFPP.OrdinaryCompactSmoothComparison
 import ClassicalFPP.CartanOrdinaryReciprocity
 import ClassicalFPP.SectionFourZeroCompactReciprocity
@@ -41,39 +43,6 @@ private theorem compactPointHom_injective_generic
   have ha := AlgHom.congr_fun (congrArg WithConv.ofConv h) ((1 : ℂ) ⊗ₜ[ℝ] a)
   apply Complex.ofReal_injective
   simpa only [CompactRealPoints.pointHom_apply, complexPoint_tmul, one_mul] using ha
-
-private theorem exists_parameterSmoothCompactEquiv
-    {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
-    [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {L : PairCoordinates B l}
-    (N : OrdinaryInduction.NormalizedData P L)
-    (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : GKModule.{0} L)
-    {K₀ C E H : Type} [Group K₀] [Group C] [TopologicalSpace K₀]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [ChartedSpace H K₀]
-    (I : ModelWithCorners ℝ E H) (i : C →* K₀)
-    (ε : K₀ →* WithConv (A →ₐ[ℂ] ℂ)) (ηC : C →* WithConv (B →ₐ[ℂ] ℂ))
-    (hcompat : ∀ k, (ε (i k)).ofConv =
-      (ηC k).ofConv.comp N.parabolicData.compact.coordinate.toAlgHom)
-    (hε : SeparatingPointFamily fun k ↦ (ε k).ofConv)
-    (hη : SeparatingPointFamily fun k ↦ (ηC k).ofConv)
-    (hsmooth : ∀ a : A, ContMDiff I 𝓘(ℝ, ℂ) ∞ (fun k ↦ (ε k).ofConv a))
-    (hχ : (χ.value : B) = 1)
-    (hF : ∀ (V : Type) [AddCommGroup V] [Module ℂ V]
-      (d : TauCeti.Comodule ℂ A V),
-      Function.Bijective (N.parameterEvaluationCompactHom hP χ Z d))
-    (hRat : ∀ (V : Type) [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ K₀ V)
-      (hV : Module.Finite ℂ V), IsSmoothFiniteRepresentation (I := I) hV ρ →
-      ∃ d : TauCeti.Comodule ℂ A V, (pointRepresentation d).comp ε = ρ) :
-    let S := (N.parameterFunctor χ hP).obj Z
-    let π : Representation ℂ K₀ S.V := (pointRepresentation S.coaction).comp ε
-    let σ : Representation ℂ C Z.V := (pointRepresentation Z.coaction).comp ηC
-    let W := smoothLocallyFinitePart I (coind i σ)
-    ∃ e : Representation.Equiv π W.toRepresentation,
-      ∀ x k, (e x).val.val k = N.parameterEvaluation hP χ Z (π k x) := by
-  obtain ⟨f, hi, he, hs⟩ :=
-    N.exists_parameterSmoothCompactComparison hP χ Z I i ε ηC hcompat hε hη hsmooth hχ hF
-  exact ⟨f.ofBijective ⟨hi, hs hRat⟩, he⟩
 
 variable (n : ℕ)
 
@@ -200,59 +169,41 @@ private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (F
 local notation "IK" => 𝓘(ℝ, Fin (realPointsDimension X) → ℝ)
 local notation "P₀" => originalSymplecticCartanPair n
 
-set_option maxHeartbeats 650000 in
+private theorem zeroPrincipal_points_separate : SeparatingPointFamily fun k ↦ (κ k).ofConv := by
+  intro a b h
+  apply compactOriginalRealPoints_separating n
+  intro p
+  have hpoint := compactPointHom_specApply (A₀ : Type) p
+  exact (AlgHom.congr_fun hpoint a).symm.trans
+    ((h (φ (toConv p))).trans (AlgHom.congr_fun hpoint b))
+
+private theorem zeroPrincipal_sign_points_separate : SeparatingPointFamily fun p : C ↦ p.ofConv := by
+  intro a b h
+  exact zeroSign_algebraicPointsSeparate n a b (fun p ↦ h (toConv p))
+
+private theorem zeroPrincipal_smooth_evaluation (a : A) : ContMDiff IK 𝓘(ℝ, ℂ) ∞ (fun k ↦ (κ k).ofConv a) :=
+  CompactRealPoints.contMDiff_evaluation A₀ a
+
+private theorem zeroPrincipal_rational_of_smooth (V : Type) [AddCommGroup V] [Module ℂ V]
+    (ρ : Representation ℂ K V) (hV : Module.Finite ℂ V)
+    (hρ : IsSmoothFiniteRepresentation (I := IK) hV ρ) :
+    ∃ d : TauCeti.Comodule ℂ A V, (pointRepresentation d).comp κ = ρ :=
+  compactOriginal_exists_comodule_of_smoothFinite n IK ρ hV hρ
+
+set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency.types false in
+set_option maxHeartbeats 420000 in
 /-- Evaluation on compact translates identifies the actual minimal
 ordinary induction with the compact sections for its finite sign Cartan. -/
-theorem zeroPrincipal_exists_compactRealization
-    (Z : GKModule.{0} (zeroSignCartanPair n)) (ν : Module.Dual ℂ (Fin n → ℂ)) :
-    let N : OrdinaryInduction.ZeroFinePrincipalData n (zeroSignCartanPair n) :=
-      originalZeroFinePrincipalData n
-    let S : GKModule.{0} (P₀).pairCoordinates := N.principal Z ν
-    let π : Representation ℂ K S.V := (pointRepresentation S.coaction).comp κ
-    let σ : Representation ℂ C Z.V := pointRepresentation Z.coaction
-    let W := smoothLocallyFinitePart IK (coind (zeroSignCompactRealInclusion n) σ)
-    ∃ e : Representation.Equiv π W.toRepresentation,
-      ∀ x k, (e x).val.val k =
-        N.induction.parameterEvaluation (P₀).preservesBracket (N.split.character ν) Z (π k x) := by
-  intro N S π σ W
-  let χ := N.split.character ν
-  let I := N.induction
-  have hκ : SeparatingPointFamily fun k ↦ (κ k).ofConv := by
-    intro a b h
-    apply compactOriginalRealPoints_separating n
-    intro p
-    have hpoint := compactPointHom_specApply (A₀ : Type) p
-    exact (AlgHom.congr_fun hpoint a).symm.trans
-      ((h (φ (toConv p))).trans (AlgHom.congr_fun hpoint b))
-  have hC : SeparatingPointFamily fun p : C ↦ p.ofConv := by
-    intro a b h
-    exact zeroSign_algebraicPointsSeparate n a b (fun p ↦ h (toConv p))
-  have hinter (Y : I.parabolicData.parabolic) (hY : Y.val ∈ (P₀).k) :
-      Y ∈ I.parabolicData.parabolicPair.inclusion.range := by
-    have hz : Y.val = 0 := Submodule.disjoint_def.mp zeroSplitParabolic_tangent_disjoint
-      Y.val Y.property hY
-    exact ⟨0, (map_zero _).trans (Subtype.ext hz).symm⟩
-  have hF (V : Type) [AddCommGroup V] [Module ℂ V] (d : TauCeti.Comodule ℂ A V) :
-      Function.Bijective (I.parameterEvaluationCompactHom (P₀).preservesBracket χ Z d) :=
-    (P₀).ordinaryParameterEvaluation_bijective (zeroSignCartanPair n) I
-      (compactCoordinateAlgebraicPointsSeparate n) zeroSplitParabolic_tangent_sum hinter χ Z d
-  have hSmooth (a : A) : ContMDiff IK 𝓘(ℝ, ℂ) ∞ (fun k ↦ (κ k).ofConv a) :=
-    CompactRealPoints.contMDiff_evaluation A₀ a
-  have hRat (V : Type) [AddCommGroup V] [Module ℂ V]
-      (ρ : Representation ℂ K V) (hV : Module.Finite ℂ V)
-      (hρ : IsSmoothFiniteRepresentation (I := IK) hV ρ) :
-      ∃ d : TauCeti.Comodule ℂ A V, (pointRepresentation d).comp κ = ρ :=
-    compactOriginal_exists_comodule_of_smoothFinite n IK ρ hV hρ
-  have comparison := exists_parameterSmoothCompactEquiv
-    («A» := (A : Type)) («B» := (B : Type))
-    (g := ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) (l := Fin 0 → ℂ)
-    (P := (P₀).pairCoordinates) (L := zeroSignCartanPair n) I (P₀).preservesBracket χ Z
+abbrev zeroPrincipal_exists_compactRealization
+    (Z : Representations.{0} (zeroSignCartanPair n)) (ν : Module.Dual ℂ (Fin n → ℂ)) :=
+  exists_principalCompactSections (P₀) (L := zeroSignCartanPair n)
+    (originalZeroFinePrincipalData n).induction (originalZeroFinePrincipalData n).split
+    (zeroSignRestriction n) rfl (compactCoordinateAlgebraicPointsSeparate n)
+    zeroSplitParabolic_tangent_sum zeroSplitParabolic_tangent_disjoint Z
     (K₀ := K) («C» := C) (E := Fin (realPointsDimension X) → ℝ) (H := Fin (realPointsDimension X) → ℝ)
     IK (zeroSignCompactRealInclusion n) κ (MonoidHom.id C) (zeroSignCompactRealInclusion_evaluation n)
-    hκ hC hSmooth (N.split.compact_trivial ν) hF hRat
-  obtain ⟨equiv, eval⟩ := comparison
-  refine ⟨equiv, ?_⟩
-  intro x k
-  exact eval x k
+    (zeroPrincipal_points_separate n) (zeroPrincipal_sign_points_separate n) (zeroPrincipal_smooth_evaluation n)
+    (zeroPrincipal_rational_of_smooth n) ν
 
 end ClassicalFPP.SectionFour

@@ -1,0 +1,18 @@
+import AlgebraicFPP.HermitianRealQuotient
+
+/- Axioms of the comparison and multiplicity theorems. -/
+#print axioms ClassicalFPP.Representations.restrictedHermitianTranspose_ne_zero
+#print axioms ClassicalFPP.Representations.exists_dualMap_of_transpose_kernel
+#print axioms ClassicalFPP.Representations.exists_invariantHermitianForm_of_spanning_intertwiner
+#print axioms ClassicalFPP.ABPTV.compactConjugation_lie_real
+#print axioms ClassicalFPP.ABPTV.compactRealFormPairing_of_invariantForm
+#print axioms ClassicalFPP.ABPTV.compactConjugation_dual_simple
+#print axioms ClassicalFPP.ABPTV.compactType_occurs_in_compactConjugationDual
+#print axioms ClassicalFPP.ABPTV.compactRealFormPairing_of_standard_quotient
+#print axioms ClassicalFPP.ABPTV.compactRealFormPairing_of_spanning_operator
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.outerParabolic_sup_compact
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.outerRealParabolic_surjective
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.outerMultiplicityOne
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.exists_real_prescribed_quotient_of_srv
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.hermitian_iff_of_ordinary_embedding
+#print axioms ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry.hermitian_iff_of_real_srv

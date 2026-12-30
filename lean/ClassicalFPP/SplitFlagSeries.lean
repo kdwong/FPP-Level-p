@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SplitDiscreteSeries
 import ClassicalFPP.SplitFlagKnappSteinComposition
 import ClassicalFPP.SectionThreeAlgebraicTemperedSelection
@@ -15,8 +16,8 @@ set_option autoImplicit false
 set_option quotPrecheck false
 set_option cleanup.letToHave false
 set_option Elab.async false
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 400000
 set_option maxRecDepth 3000
 
@@ -52,12 +53,13 @@ structure SplitFibre (d : Fin n → ℝ) where
   [hopf : HopfAlgebra ℂ C]
   [lie : LieRing h]
   [algebra : LieAlgebra ℂ h]
-  pair : PairCoordinates C h
+  pair : GKCoordinates C h
+  [presentation : pair.Presentation]
   compact : A₀ →ₐc[ℂ] C
   projection : l d →ₗ⁅ℂ⁆ h
-  module : GKModule.{0} pair
+  module : Representations.{0} pair
 
-attribute [instance] SplitFibre.comm SplitFibre.hopf SplitFibre.lie SplitFibre.algebra
+attribute [instance] SplitFibre.comm SplitFibre.hopf SplitFibre.lie SplitFibre.algebra SplitFibre.presentation
 
 variable {d b c : Fin n → ℝ}
 
@@ -109,13 +111,13 @@ namespace SplitFlagSeries
 variable {I V : Type} {F : SplitFibre b}
     {grade : I → Fin n → ℝ} {u : V → Fin n → ℝ} (D : SplitFlagSeries F grade u)
 
-abbrev standard (v : V) (a : I) : GKModule.{0} P :=
+abbrev standard (v : V) (a : I) : Representations.{0} P :=
   ((D.induction a).parameterFunctor (D.character v a) (P₀).preservesBracket).obj (D.coeff a).module
 
-abbrev evaluation (v : V) (a : I) : (D.standard v a).V →ₗ[ℂ] (D.coeff a).module.V :=
+abbrev evaluation (v : V) (a : I) :=
   (D.induction a).parameterEvaluation (P₀).preservesBracket (D.character v a) (D.coeff a).module
 
-abbrev commonEvaluation (v : V) (a : I) : (D.standard v a).V →ₗ[ℂ] F.module.V :=
+abbrev commonEvaluation (v : V) (a : I) :=
   (D.fibre a).toLinearMap.comp (D.evaluation v a)
 
 include D in

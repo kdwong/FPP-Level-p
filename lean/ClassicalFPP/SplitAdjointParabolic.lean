@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.Algebra.Lie.AdjointAction.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Basic

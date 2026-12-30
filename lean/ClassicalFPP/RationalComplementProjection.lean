@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.RationalComoduleExact
 
 /-! Equivariance of a projection along two rationally stable summands. -/

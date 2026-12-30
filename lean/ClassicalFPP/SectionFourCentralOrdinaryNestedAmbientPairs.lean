@@ -1,3 +1,4 @@
+import SharedGK.Modules.Subpairs
 import ClassicalFPP.SectionFourCentralOrdinaryNestedPairAdjoint
 import ClassicalFPP.SectionFourPairCoordinateTransport
 
@@ -35,27 +36,27 @@ local notation "J" => centralOriginalCartanParabolic s hs hpos μ hμ hlen hform
 
 /-- The original content Levi with the full common compact group,
 obtained by restricting its actual original compact Levi pair. -/
-def centralOriginalCommonContentLeviAmbientPair : PairCoordinates A (R).l :=
+def centralOriginalCommonContentLeviAmbientPair : GKCoordinates A (R).l :=
   coordinateRestrictedPair (R).leviPair
     (centralOriginalCommonLeviComplexRestriction s hs μ)
 
 /-- The ordinary Levi with the same full common compact group,
 obtained by restricting its actual ordinary compact Levi pair. -/
-def centralOriginalCommonOrdinaryLeviAmbientPair : PairCoordinates A (G).levi :=
+def centralOriginalCommonOrdinaryLeviAmbientPair : GKCoordinates A (G).levi :=
   coordinateRestrictedPair
     (centralOriginalOrdinaryLeviPair s hs hpos μ hμ hlen hform)
     (centralOriginalCommonOrdinaryComplexRestriction s hs μ)
 
 /-- The original content Levi retains its exact compact restriction. -/
 def centralOriginalCommonContentLeviCompactRestriction :
-    PairCoordinates.CompactRestriction (R).leviPair
+    GKCoordinates.CompactRestriction (R).leviPair
       (centralOriginalCommonContentLeviAmbientPair s hs hpos μ hμ hlen hform) :=
   coordinatePairRestriction (R).leviPair
     (centralOriginalCommonLeviComplexRestriction s hs μ)
 
 /-- The ordinary Levi retains its exact compact restriction. -/
 def centralOriginalCommonOrdinaryLeviCompactRestriction :
-    PairCoordinates.CompactRestriction
+    GKCoordinates.CompactRestriction
       (centralOriginalOrdinaryLeviPair s hs hpos μ hμ hlen hform)
       (centralOriginalCommonOrdinaryLeviAmbientPair s hs hpos μ hμ hlen hform) :=
   coordinatePairRestriction
@@ -210,5 +211,33 @@ theorem centralOriginalCommonOrdinaryLevi_adjoint_differential
     (centralOriginalCommonOrdinaryLeviAmbientPair_inclusion s hs hpos μ hμ hlen hform)
     (centralOriginalCommonOrdinaryLeviInclusion_adjoint s hs hpos μ hμ hlen hform)
     (centralOriginalCommonAmbient_adjoint_differential s hs μ) D x
+
+instance (priority := 100) centralCommonContentLeviPresentation :
+    (centralOriginalCommonContentLeviAmbientPair s hs hpos μ hμ hlen hform).Presentation :=
+  (centralCommonAmbientPresentation s hs μ).subalgebra
+    (centralOriginalCommonContentLeviAmbientPair s hs hpos μ hμ hlen hform)
+    (centralOriginalCommonContentLeviAmbientPair_inclusion s hs hpos μ hμ hlen hform)
+    (centralOriginalCommonContentLeviInclusion_adjoint s hs hpos μ hμ hlen hform)
+
+instance (priority := 100) centralCommonInnerParabolicPresentation :
+    (centralOriginalCommonInnerParabolicPair s hs hpos μ hμ hlen hform).Presentation :=
+  (centralCommonContentLeviPresentation s hs hpos μ hμ hlen hform).subalgebra
+    (centralOriginalCommonInnerParabolicPair s hs hpos μ hμ hlen hform)
+    (centralOriginalCommonInner_inContentLevi_inclusion s hs hpos μ hμ hlen hform)
+    (centralOriginalCommonInner_inContentLevi_adjoint s hs hpos μ hμ hlen hform)
+
+instance (priority := 100) centralCommonOrdinaryLeviPresentation :
+    (centralOriginalCommonOrdinaryLeviAmbientPair s hs hpos μ hμ hlen hform).Presentation :=
+  (centralCommonAmbientPresentation s hs μ).subalgebra
+    (centralOriginalCommonOrdinaryLeviAmbientPair s hs hpos μ hμ hlen hform)
+    (centralOriginalCommonOrdinaryLeviAmbientPair_inclusion s hs hpos μ hμ hlen hform)
+    (centralOriginalCommonOrdinaryLeviInclusion_adjoint s hs hpos μ hμ hlen hform)
+
+instance (priority := 100) centralCommonCartanParabolicPresentation :
+    (centralOriginalCommonCartanParabolicPair s hs hpos μ hμ hlen hform).Presentation :=
+  (centralCommonOrdinaryLeviPresentation s hs hpos μ hμ hlen hform).subalgebra
+    (centralOriginalCommonCartanParabolicPair s hs hpos μ hμ hlen hform)
+    (centralOriginalCommonCartan_inOrdinaryLevi_inclusion s hs hpos μ hμ hlen hform)
+    (centralOriginalCommonCartan_inOrdinaryLevi_adjoint s hs hpos μ hμ hlen hform)
 
 end ClassicalFPP.SectionFour

@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourSymplecticHaarPairing
 import ClassicalFPP.SectionFourZeroPrincipalCompactRealization
 import ClassicalFPP.SectionFourZeroPrincipalHaarTrace
@@ -19,8 +20,9 @@ namespace ClassicalFPP.SectionFour
 
 open scoped SymplecticHaar
 
-attribute [local instance] kernelOver kernelGrpObj kernelTopology kernelSmooth kernelCharts
-  kernelLieGroup kernelT2 kernelMinSmoothness
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth originalCompactComponentsCharted
+  originalCompactComponentsLieGroup originalCompactComponentsT2
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (n : ℕ)
@@ -45,13 +47,19 @@ variable [MeasurableSpace (specOver ℝ ℝ ⟶ (originalSymplecticCompactScheme
   [BorelSpace (specOver ℝ ℝ ⟶ (originalSymplecticCompactScheme n).X)]
   [MeasurableMul (specOver ℝ ℝ ⟶ (originalSymplecticCompactScheme n).X)]
 
-set_option maxHeartbeats 1000000 in
-set_option backward.isDefEq.respectTransparency false in
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
+set_option maxHeartbeats 450000 in
+set_option diagnostics true in
+set_option backward.isDefEq.respectTransparency.types true in
+set_option backward.isDefEq.respectTransparency true in
 /-- For the prescribed minimal principal series, the actual modules at
 opposite real parameters have the invariant normalized compact Haar
 pairing and the corresponding positive compact reference form. -/
 theorem zeroPrincipal_exists_oppositeHaarPairing
-    (Z : GKModule.{0} (zeroSignCartanPair n)) (ν : Module.Dual ℂ (Fin n → ℂ))
+    (Z : Representations.{0} (zeroSignCartanPair n)) (ν : Module.Dual ℂ (Fin n → ℂ))
     (hν : ∀ i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).im = 0)
     («μ» : Measure K) [IsFiniteMeasure «μ»] [Measure.IsOpenPosMeasure «μ»]
     [Measure.IsMulLeftInvariant «μ»] [Measure.IsMulRightInvariant «μ»]
@@ -109,8 +117,8 @@ theorem zeroPrincipal_exists_oppositeHaarPairing
     rw [← LieAlgebra.conj_ad_apply iP Y, LinearMap.trace_conj'] at h
     exact h
   · intro t Y v
-    rw [ha]
-    exact (N).induction.parameterEvaluation_action (P₀).preservesBracket
-      ((N).split.character t) Z (X Y) v
+    have hl := congrArg (fun T : spR ↦ ev t (((N).principal Z t).action (1 ⊗ₜ[ℝ] T) v)) (ha Y)
+    exact hl.trans ((N).induction.parameterEvaluation_action (P₀).preservesBracket
+      ((N).split.character t) Z (X Y) v)
 
 end ClassicalFPP.SectionFour

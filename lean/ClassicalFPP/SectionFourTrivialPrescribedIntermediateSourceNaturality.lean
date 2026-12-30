@@ -22,8 +22,8 @@ section Restriction
 
 variable {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {Q : PairCoordinates B l}
-    (X X' : GKModule.{0} P) (Y Y' : GKModule.{0} Q)
+    {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B l} [Q.Presentation]
+    (X X' : Representations.{0} P) (Y Y' : Representations.{0} Q)
     (i : WithConv (B →ₐ[ℂ] ℂ) →* WithConv (A →ₐ[ℂ] ℂ))
     (R : IntertwiningMap ((pointRepresentation X.coaction).comp i) (pointRepresentation Y.coaction))
     (R' : IntertwiningMap ((pointRepresentation X'.coaction).comp i) (pointRepresentation Y'.coaction))
@@ -85,7 +85,7 @@ variable (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxe
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
 
 section Constancy
 

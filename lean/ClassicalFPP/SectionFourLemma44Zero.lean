@@ -30,7 +30,7 @@ theorem centralNormalInductionStatement_zero
       if i.val < 0 + j then 1 else if i.val < 0 + j + b then 0 else -1)
     (hSRV : (originalZeroFinePrincipalData n).Proposition41LanglandsStatement) :
     CentralNormalInductionStatement mu hmu hlen hform := by
-  intro V _ _ Y delta hY hlow hdelta psi hpsi hreal
+  intro Y delta hY hlow hdelta psi hpsi hreal
   have hline (i : Fin n) : mu i = if i.val < j then 1 else 0 := by
     have hi : i.val < j + b := by omega
     simpa only [Nat.zero_add, if_pos hi] using hform i
@@ -41,7 +41,7 @@ theorem centralNormalInductionStatement_zero
     (show ∃ (S : Set.powersetCard (Fin n) j) (nu : Module.Dual ℂ (Fin n → ℂ)),
       OrdinaryInduction.ZeroFinePrincipalData.IsDominant nu ∧
       (∀ i, (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate nu i).im = 0) ∧
-      OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule
+      OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.obj
         ((originalZeroFinePrincipalData n).principal (centralSubsetSignModule S.val) nu)
       from ⟨S, nu, hdom, hnureal, hquotient⟩)
 

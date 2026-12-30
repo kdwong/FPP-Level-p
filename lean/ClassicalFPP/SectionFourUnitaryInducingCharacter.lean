@@ -14,7 +14,7 @@ universe u
 
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g] [LieAlgebra ℂ g] {p q : ℕ}
-  {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g} {F : UnitarySignatureContext P p q}
+  {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation] {F : UnitarySignatureContext P p q}
   {C : UnitaryMatrixCoordinates F} {d : UnitaryBlockDatum p q}
   {B D : Type u} [CommRing B] [HopfAlgebra ℂ B] [CommRing D] [HopfAlgebra ℂ D]
 
@@ -62,7 +62,7 @@ inducing character. The hypotheses compare the group character and its trace
 differential; no infinitesimal-character uniqueness assertion is used. -/
 theorem translateUnitaryInduction_hasInducingCharacter
     (Q : C.BlockInductionCoordinates d B D) (a : ℤ)
-    (W : GKModule.{u} Q.borelPair) (hW : Q.HasInducingCharacter W)
+    (W : Representations.{u} Q.borelPair) (hW : Q.HasInducingCharacter W)
     (χ : PairCharacter Q.borelPair)
     (htrace : ∀ X : Q.borel, χ.differential X = (a : ℂ) * (C.lie (X : g)).trace)
     (hcharacter : ∀ k : D →ₐ[ℂ] ℂ, k (χ.value : D) = unitaryCompactTranslationCharacter Q a k)

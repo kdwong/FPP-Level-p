@@ -55,7 +55,7 @@ theorem exists_originalAdaptedLeviForm
       (originalLowestPositiveCartan r μ hμ).rootBase.IsPos α →
         0 ≤ (α.1 (originalNativeFullCartanParameter r c)).re)
     (hP : (originalSymplecticCartanPair r).AdjointDefinedOverReal)
-    (X : GKModule (originalGradedLeviPair r c))
+    (X : Representations (originalGradedLeviPair r c))
     (H : X.InvariantHermitianForm ((originalAdaptedGradingParabolic r μ hμ c hc ha).leviPairConjugation hP)) :
     ∃ K : X.InvariantHermitianForm (originalGradedLeviPairConjugation r c),
       K.toForm = H.toForm := by
@@ -78,7 +78,7 @@ theorem originalAdaptedLevi_factors_exist
     (hsep : ∀ i j, c (e.symm (.inl i)) ≠ c (e.symm (.inr j)))
     (habs : ∀ i j, |c (e.symm (.inl i))| ≠ |c (e.symm (.inr j))|)
     (hP : (originalSymplecticCartanPair r).AdjointDefinedOverReal)
-    (M : GKModule.{0} (originalGradedLeviPair r c)) (hM : M.IsIrreducible)
+    (M : Representations.{0} (originalGradedLeviPair r c)) (hM : M.IsIrreducible)
     (hfin : HasFiniteMultiplicities M.coaction)
     (b : M.InvariantHermitianForm
       ((originalAdaptedGradingParabolic r μ hμ c hc ha).leviPairConjugation hP))

@@ -1,14 +1,22 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.Symplectic.TwistedOccurrence
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourLemma42Theorem
 import ClassicalFPP.SectionFourPairFormScaling
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 
 set_option quotPrecheck false
-set_option maxHeartbeats 900000
+set_option maxHeartbeats 340000
+set_option diagnostics true
+set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.types true
 
 namespace ClassicalFPP.SectionFour
 
@@ -17,21 +25,21 @@ attribute [local instance] LieRing.ofAssociativeRing
 section General
 
 universe u
-variable {A₀ B g₀ V : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
+variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
-  [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
-  {P : CartanPair A₀ g₀} {D : CompactWeightData P}
-  {Q : ProperThetaStableParabolic P B} {C : BottomLayerCartan D Q}
-  {X : HarishChandraAction P V} (I : BottomLayerInput C X) (h23 : Theorem23Statement P)
+  [CommRing B] [HopfAlgebra ℂ B]
+  {P : CartanPair A₀ g₀} [ρP : P.pairCoordinates.Presentation] {D : CompactWeightData P}
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {C : BottomLayerCartan D Q}
+  {X : HC.{u} ρP.pair} (I : ABPTV.BottomLayerInput C X) (h23 : ABPTV.Theorem23Statement P)
 
 local notation "Z" => I.selectedLevi h23
 
 /-- Ambient first-level positivity determines one real normalization
 on all dominant lowest isotypic spaces of the selected Levi module. -/
 theorem selectedLevi_lowest_isotypics_positive_scale
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (hpos : ∀ v ∈ X.firstNoncompactLevel D, v ≠ 0 → 0 < (H.toForm v v).re)
+    (H : ABPTV.InvariantHermitianForm ρP X) (hH : H.Nondegenerate)
+    (hpos : ∀ v ∈ ABPTV.firstLevel ρP D X, v ≠ 0 → 0 < (H.toForm v v).re)
     (b : (Z).LeviForm) (hb : b.toForm.Nondegenerate) :
     ∃ r : ℝ, r ≠ 0 ∧ ∀ (τ : LeviCompactType B) (η : C.Weight),
       C.IsLeviLowest (Z).inducing τ η → C.compactDominant (η + C.noncompactShift) →
@@ -53,7 +61,7 @@ theorem selectedLevi_lowest_isotypics_positive_scale
   apply bottomLayerFormEmbedding_positive_scale e ?_ ⟨v, hv⟩
     (fun hz ↦ hne (congrArg Subtype.val hz))
   intro w hwne
-  exact hpos w (X.isotypic_le_firstNoncompactLevel D hσlow (Or.inl rfl) w.property)
+  exact hpos w (ABPTV.isotypic_le_firstLevel ρP X D hσlow (Or.inl rfl) w.property)
     (fun hz ↦ hwne (Subtype.ext hz))
 
 end General
@@ -64,13 +72,13 @@ private local instance (m : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symple
   isKilling_complexification
 
 variable {n : ℕ} (μ : Fin (n + 1) → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
-  (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1))) (hX : X.IsIrreducible)
-  (hlowδ : (originalNativeCompactWeightData (n + 1)).IsLowest X.compactAction δ)
+
+  (X : HC.{0} (splitSymplecticPresentation (n + 1)).pair)
+  (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1))) (hX : (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).IsIrreducible)
+  (hlowδ : (originalNativeCompactWeightData (n + 1)).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).coaction δ)
   (hδ : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
     (originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ))))
-  (h23 : Theorem23Statement (originalSymplecticCartanPair (n + 1)))
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair (n + 1)))
 
 set_option backward.isDefEq.respectTransparency.types true
 
@@ -89,16 +97,21 @@ local notation "ω" => originalNativeCompactWeight (n + 1)
 /-- The same common normalization applies after the actual determinant
 twist, including every permitted reversed lowest type. -/
 theorem original_twisted_lowest_isotypics_positive_scale
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (hpos : ∀ v ∈ X.firstNoncompactLevel (D), v ≠ 0 → 0 < (H.toForm v v).re)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate)
+    (hpos : ∀ v ∈ ABPTV.firstLevel (splitSymplecticPresentation (n + 1)) (D) X, v ≠ 0 → 0 < (H.toForm v v).re)
     (b : (T).InvariantHermitianForm ((Q).leviPairConjugation (C).realAdjoint))
     (hb : b.toForm.Nondegenerate) :
     ∃ r : ℝ, r ≠ 0 ∧ ∀ (ν : Fin (n + 1) → ℤ), Antitone ν →
       ∀ τ : LeviCompactType (Bfull), (C).IsLeviLowest (T) τ (ζ ν) →
       ∀ v ∈ τ.isotypic (T).coaction, v ≠ 0 → 0 < (((r : ℂ) • b.toForm) v v).re := by
-  let b₀ := pairCharacterUntwistForm χ ((Q).leviPairConjugation (C).realAdjoint)
+  let b₀ : (Z).LeviForm := pairCharacterUntwistForm χ ((Q).leviPairConjugation (C).realAdjoint)
     (originalCommonDeterminant_unitary (n + 1) μ hμ hc (C).realAdjoint) (Z).inducing b
-  obtain ⟨r, hr, hp⟩ := selectedLevi_lowest_isotypics_positive_scale (I) h23 H hH hpos b₀ hb
+  have hb₀ : b₀.toForm.Nondegenerate := hb
+  let normalization := selectedLevi_lowest_isotypics_positive_scale
+    (P := originalSymplecticCartanPair (n + 1)) (ρP := splitSymplecticPresentation (n + 1))
+    («D» := (D)) («Q» := (Q)) («C» := (C)) (X := X)
+  let hp₀ := normalization (I) h23 H hH hpos b₀ hb₀
+  obtain ⟨r, hr, hp⟩ := hp₀
   refine ⟨r, hr, ?_⟩
   intro ν hν τ hlow v hv hne
   let wν : (C).Weight := ω (fun i ↦ (ν i : ℂ))
@@ -120,7 +133,7 @@ theorem original_twisted_lowest_isotypics_positive_scale
     have hv' := Eq.mpr (congrArg (fun θ : LeviCompactType (Bfull) ↦
       v ∈ θ.isotypic (T).coaction) hcancel) hv
     exact Eq.mp (congrArg (fun S : Submodule ℂ (Z).inducing.V ↦ v ∈ S)
-      (characterTwistLeviType_isotypic (χ).value σ (Z).inducing.coaction)) hv'
+      (pairTwistLeviType_isotypic (χ) σ (Z).inducing)) hv'
   have hdom : (C).compactDominant wν :=
     originalCompactDominant_of_antitone (n + 1) μ hμ hc (C) ν hν
   exact hp σ _ hlowσ (Eq.mpr (congrArg (C).compactDominant hw) hdom) v hvσ hne

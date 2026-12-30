@@ -15,7 +15,7 @@ universe u
 
 variable {A₀ g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [LieAlgebra.IsSemisimple ℝ g₀]
-  {P : CartanPair A₀ g₀}
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
   {E H K C V : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [TopologicalSpace H] {IK : ModelWithCorners ℝ E H} [Group K] [TopologicalSpace K]
   [ChartedSpace H K] [LieGroup IK ∞ K] [BoundarylessManifold IK K] [T2Space K]
@@ -29,7 +29,7 @@ local notation "g" => ℂ ⊗[ℝ] g₀
 realization to two ordinary modules. The same positive compact form on
 the source supplies the normalization of the long operator. -/
 theorem exists_ordinaryMixedPairing_of_compactHaar
-    (X_neg X_pos : GKModule.{u} P.pairCoordinates)
+    (X_neg X_pos : Representations.{u} P.pairCoordinates)
     (κ : K →* WithConv (A →ₐ[ℂ] ℂ))
     (ev_neg : X_neg.V →ₗ[ℂ] V) (ev_pos : X_pos.V →ₗ[ℂ] V)
     (i : C →* K) (σ : Representation ℂ C V)

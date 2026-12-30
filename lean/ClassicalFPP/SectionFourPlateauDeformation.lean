@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourProposition410Proof
 import ClassicalFPP.SectionFourFineCoordinates
 import ClassicalFPP.SectionFourProposition45Transfer
@@ -5,9 +7,10 @@ import ClassicalFPP.SectionFourProposition45Transfer
 /-! Proposition 4.10 on the actual retained symplectic factor. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 open LieAlgebra Langlands.RealCoveringGroups
-open scoped Classical TensorProduct
+open scoped Classical TensorProduct ComplexConjugate
 
 set_option autoImplicit false
 set_option quotPrecheck false
@@ -26,7 +29,7 @@ private local instance (n : ℕ) :
 
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
-  OrdinaryInduction.NormalizedData.parameterEvaluation
+  OrdinaryInduction.NormalizedData.parameterEvaluation lemma47SplitStandardModule
 
 def RealFineSupport.AtGap (d : RealFineSupport) (ℓ h : ℝ) : Prop :=
   ∃ L : OrdinaryLines, d.HasLines L ∧ (∀ i, 0 ≤ L.x i ∧ (L.x i ≤ ℓ ∨ h ≤ L.x i)) ∧
@@ -68,7 +71,7 @@ theorem RealFineSupport.HasLines.matching {d : RealFineSupport} {L : OrdinaryLin
   have hx := Equiv.ofFiberEquiv_map E i
   exact ⟨by simpa [g, f] using iff_of_eq (congrArg (fun x ↦ x.1 = true) hx), congrArg Prod.snd hx⟩
 
-open GKModule EnlargedCompactWeight
+open Representations EnlargedCompactWeight
 local notation "G[" r "]" => (originalSymplecticCartanPair r).pairCoordinates
 
 variable {n p r m R j b : ℕ}
@@ -78,7 +81,7 @@ local notation "line" i => (Sum.inr (Sum.inr i) : J)
 
 /-- Residual signs and the change of highest weight in the original
 coordinates, before tensoring with the exterior representation. -/
-def RetainedSigns (Y : GKModule.{0} G[r]) (δ : CompactType (compactSymplecticCoordinateAlgebra r))
+def RetainedSigns (Y : Representations.{0} G[r]) (δ : CompactType (compactSymplecticCoordinateAlgebra r))
     (η : Fin r → ℤ) (μ : Fin n → ℤ) (p : ℕ) (hlen : (positiveIndices μ).card - p + r ≤ n) : Prop :=
   ∃ (γ : CompactType (compactSymplecticCoordinateAlgebra r)) (τ : Fin r → ℤ) (ν : Fin n → ℤ),
     (originalNativeCompactWeightData r).IsHighestWeight γ (originalNativeCompactWeight r (fun i ↦ (τ i : ℂ))) ∧
@@ -88,17 +91,49 @@ def RetainedSigns (Y : GKModule.{0} G[r]) (δ : CompactType (compactSymplecticCo
     (∀ i, i.val < (positiveIndices μ).card - p ∨ (positiveIndices μ).card - p + r ≤ i.val →
       ν i = μ i) ∧ MovingSignResidualSigns Y δ γ
 
-set_option maxHeartbeats 6500000 in
+set_option maxHeartbeats 4350000 in
+private theorem prescribed_quotient_of_plateau_parameters
+    {paramRel : SymplecticParameterRelation}
+    (hord : OrdinaryCorrespondenceStatement paramRel scalarDiscreteParameter)
+    (Y : Representations.{0} G[r]) (D : RealFineSupport) (hd : paramRel r Y D)
+    (e : Fin m ⊕ Sigma (@lemma47SplitBlockAxes R j b) ≃ Fin r)
+    (S : Finset (Fin b)) (t : J → ℂ) (k : Fin R → ℕ) (hk : ∀ i, 2 ≤ k i)
+    (H : Representations.{0} G[m])
+    (hDisc : HasDiscreteParameter scalarDiscreteParameter m H D.single)
+    (ht : ∀ i, conj (t i) = t i) (hnn : ∀ i, 0 ≤ (t i).re)
+    (hplanes : D.planes = Finset.univ.val.map
+      (fun i ↦ (((k i : ℝ) - 1) / 2, (t (.inl i)).re)))
+    (htwist : D.lines.map (fun l ↦ (D.lineShift * (-1 : ℂ) ^ l.1.toNat, l.2)) =
+      Finset.univ.val.map (fun i : Fin j ⊕ Fin b ↦
+        ((-1 : ℂ) ^ Sum.elim (fun _ ↦ m + 1) (fun _ ↦ m + 1 - 1) i, (t (.inr i)).re))) :
+    OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y (orderedPlateauStandard e S t k hk H) := by
+  let F := orderedPlateauFlag e S t
+  have htord (i v : J) (hlt : F.grade i < F.grade v) : (t i).re ≤ (t v).re :=
+    le_of_not_gt fun h ↦ hlt.not_ge (F.ordered v i h).le
+  have hprescribed := hord r Y D hd m R j b (m + 1) k hk H hDisc t ht hnn hplanes htwist
+    e F.grade F.positive F.injective htord
+  let V (u : J → ℂ) := lemma47SplitStandardModule e (orderedPlateauFlag e S u).grade
+    (orderedPlateauFlag e S u).positive (orderedPlateauFlag e S u).injective
+    (m + 1) k (fun i ↦ lt_of_lt_of_le (by decide) (hk i)) H u
+  have he : plateauDominantParameters t = t := plateauDominantParameters_eq t hnn
+  exact Eq.mpr (congrArg (fun u ↦ OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y (V u)) he)
+    hprescribed
+
+set_option maxHeartbeats 9300000 in
 set_option maxRecDepth 6000 in
 /-- The retained discrete parameters and the actual fine characters give
 the ordinary quotient, the moving subset, and all the inequalities of
 Proposition 4.10 on a single separated dominant order. -/
-theorem plateau_deformation {paramRel : SymplecticParameterRelation} {Δ : DiscreteSeriesParameter}
-    (hhol : HolomorphicDiscreteSeriesStatement Δ) (hord : OrdinaryCorrespondenceStatement paramRel Δ)
+theorem plateau_deformation
+    (hRelScalar : RelativeLowestScalarStatement)
+    (hIntegrals : SplitFlagSeries.NormalizedStandardIntegralsStatement)
+    (hSplitImage : PositiveSplitIntertwinerStatement)
+    {paramRel : SymplecticParameterRelation}
+    (hord : OrdinaryCorrespondenceStatement paramRel scalarDiscreteParameter)
     (hr : 0 < r)
-    {W : Type} [AddCommGroup W] [Module ℂ W] (Y : HarishChandraAction (originalSymplecticCartanPair r) W)
+    (Y : HC.{0} (splitSymplecticPresentation r).pair)
     (δ : CompactType (compactSymplecticCoordinateAlgebra r))
-    (hδ : (originalNativeCompactWeightData r).IsLowest Y.compactAction δ)
+    (hδ : (originalNativeCompactWeightData r).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation r) Y).coaction δ)
     (η : Fin r → ℤ) (hw : (originalNativeCompactWeightData r).IsHighestWeight δ
       (originalNativeCompactWeight r (fun i ↦ (η i : ℂ))))
     (k : Fin R → ℕ) (hk : ∀ i, 2 ≤ k i) (e₀ : Coordinates R j b m ≃ Fin r)
@@ -108,11 +143,11 @@ theorem plateau_deformation {paramRel : SymplecticParameterRelation} {Δ : Discr
     (hlen : (positiveIndices μ).card - p + r ≤ n)
     (hshift : ∀ i : Fin r, μ ⟨(positiveIndices μ).card - p + i.val, by omega⟩ = η i +
       (((positiveIndices μ).card : ℤ) - (negativeIndices μ).card - (p - retainedNegativeCount μ p : ℕ)))
-    {D : RealFineSupport} (hd : paramRel r Y.toGKModule D)
+    {D : RealFineSupport} (hd : paramRel r (ABPTV.inCoordinates (splitSymplecticPresentation r) Y) D)
     (hcomp : D.compact = splitCompactProfile m j b k) (counts : D.Counts j b)
     {ℓ h : ℝ} (low : ∀ z ∈ D.blocks, z.2 ≤ ℓ) (lines : D.AtGap ℓ h)
     (hℓ : 0 ≤ ℓ) (hgap : ℓ + 1 < h) :
-    RetainedSigns Y.toGKModule δ η μ p hlen := by
+    RetainedSigns (ABPTV.inCoordinates (splitSymplecticPresentation r) Y) δ η μ p hlen := by
   obtain _ | r := r
   · omega
   obtain ⟨hs, t, ht, planes, labels, twist⟩ := D.ordinary_parameters hk hcomp counts
@@ -153,21 +188,19 @@ theorem plateau_deformation {paramRel : SymplecticParameterRelation} {Δ : Discr
     · exact (hsign₀ ⟨_, (hax (.inl i)).1.mpr rfl, hu⟩).elim
     exact ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hu⟩⟩
   let e := ordinarySplitFrame e₀
-  obtain ⟨H, hH⟩ := holomorphic_series hhol m
-  have hq : OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule
-      (orderedPlateauStandard e S t k hk H.H.toGKModule) := by
-    let u := plateauDominantParameters t
-    let F := orderedPlateauFlag e S u
-    have hu : u = t := plateauDominantParameters_eq t hnn
-    exact hord _ _ D hd m R j b (m + 1) k hk H.H.toGKModule (hs.symm ▸ hH)
-      u (hu.symm ▸ ht) (hu.symm ▸ hnn) (hu.symm ▸ planes) (hu.symm ▸ twist)
-      e F.grade F.positive F.injective
-      (fun i v hlt ↦ le_of_not_gt fun h ↦ hlt.not_ge (F.ordered v i h).le)
-  obtain ⟨hirr, q₀, hq₀⟩ := hq
+  obtain ⟨H, hH⟩ := holomorphic_series scalar_holomorphic_parameter m
+  have hDisc : HasDiscreteParameter scalarDiscreteParameter m H.H.obj D.single :=
+    (congrArg (HasDiscreteParameter scalarDiscreteParameter m H.H.obj) hs.symm).mp hH
+  have hq := prescribed_quotient_of_plateau_parameters hord
+    (ABPTV.inCoordinates (splitSymplecticPresentation (r + 1)) Y) D hd
+    e S t k hk H.H.obj hDisc ht hnn planes twist
+  refine hq.2.elim fun q₀ hq₀ ↦ ?_
+  have hirr := hq.1
   obtain ⟨a, ha⟩ := hS
-  have hr := (original_proposition410 e k hk H.H H.simple H.positive H.v H.ne H.scalar H.lower
+  have hr := (original_proposition410
+    (hRelScalar := hRelScalar) (hIntegrals := hIntegrals) (hSplitImage := hSplitImage) e k hk H.H H.simple H.positive H.v H.ne H.scalar H.lower
     δ η hw e₀ hη S a ha t μ hμ hp hm hlen hshift ℓ h hℓ hgap hmℓ
-    (fun i ↦ (cut i).mp) hplane hsign hfixed ht Y.toGKModule hirr hδ q₀ hq₀).2
+    (fun i ↦ (cut i).mp) hplane hsign hfixed ht (ABPTV.inCoordinates (splitSymplecticPresentation (r + 1)) Y) hirr hδ q₀ hq₀).2
   obtain ⟨γ, τ, ν, F, hF, hγ, _, _, hstrip, hν, hdiff, hout, u, v, hu, hv⟩ := hr
   exact ⟨γ, τ, ν, hγ, hstrip, hν, hdiff, hout, F, hF, ⟨u, hu⟩, v, hv⟩
 

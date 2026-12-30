@@ -60,9 +60,9 @@ theorem signedCoordinateChange_signedDiagonal {n : ℕ} (σ : Equiv.Perm (Fin n)
       simp [nativeSignedDiagonal, signedCoordinateChange, signedAxisEquiv, he]
 
 variable (n : ℕ)
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   Langlands.RealCoveringGroups.isKilling_sp
-local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
+private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) :=
   Langlands.RealCoveringGroups.isKilling_complexification
 local notation "𝔱" => originalNativeFullCartan n
 local notation "W" => Module.Dual ℂ 𝔱

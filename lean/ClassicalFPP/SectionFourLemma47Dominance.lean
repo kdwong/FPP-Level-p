@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourMatrixHighestModule
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.WeylWeightMultiplicity
 import Mathlib.Algebra.Lie.Weights.Chain

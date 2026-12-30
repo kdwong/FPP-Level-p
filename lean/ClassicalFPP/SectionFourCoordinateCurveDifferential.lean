@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.RationalTangent
 import ClassicalFPP.PointRepresentation
 import Mathlib.Analysis.Calculus.Deriv.Mul

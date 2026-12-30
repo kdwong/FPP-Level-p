@@ -47,25 +47,25 @@ theorem piTensorHeadTail_differential {r : ℕ} (V : Fin (r + 1) → Type)
     hzero, hhead, htail, LinearMap.add_apply, TensorProduct.map_tmul,
     LinearMap.id_apply, TensorProduct.tmul_sum]
 
-variable {B : Type} [CommRing B] [HopfAlgebra ℂ B] {P : PairCoordinates B g}
+variable {B : Type} [CommRing B] [HopfAlgebra ℂ B] {P : GKCoordinates B g} [P.Presentation]
 
 /-- Applying the prescribed line equivalences gives a finite tensor
 equivalence intertwining both the compact and the Lie actions. -/
-def pairTensorFoldEquivariantCoordinates {r : ℕ} (X : Fin r → GKModule.{0} P)
+def pairTensorFoldEquivariantCoordinates {r : ℕ} (X : Fin r → Representations.{0} P)
     (V : Fin r → Type) [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)]
     (e : ∀ i, (X i).V ≃ₗ[ℂ] V i) :
-    { E : ((List.ofFn X).foldr GKModule.rationalTensorProduct
-        (GKModule.trivialCoefficients P (ModuleCat.of ℂ ℂ))).V ≃ₗ[ℂ] (⨂[ℂ] i, V i) //
+    { E : ((List.ofFn X).foldr Representations.rationalTensorProduct
+        (Representations.trivialCoefficients P (ModuleCat.of ℂ ℂ))).V ≃ₗ[ℂ] (⨂[ℂ] i, V i) //
       (∀ (p : B →ₐ[ℂ] ℂ) (f : ∀ i, Module.End ℂ (V i)),
         (∀ i v, e i (RationalComodule.atPoint p (X i).coaction v) = f i (e i v)) →
         E.toLinearMap.comp (RationalComodule.atPoint p
-          ((List.ofFn X).foldr GKModule.rationalTensorProduct
-            (GKModule.trivialCoefficients P (ModuleCat.of ℂ ℂ))).coaction) =
+          ((List.ofFn X).foldr Representations.rationalTensorProduct
+            (Representations.trivialCoefficients P (ModuleCat.of ℂ ℂ))).coaction) =
           (PiTensorProduct.map f).comp E.toLinearMap) ∧
       ∀ (d : ∀ i, g →ₗ[ℂ] Module.End ℂ (V i)),
         (∀ i x v, e i ((X i).action x v) = d i x (e i v)) →
-        ∀ x v, E (((List.ofFn X).foldr GKModule.rationalTensorProduct
-          (GKModule.trivialCoefficients P (ModuleCat.of ℂ ℂ))).action x v) =
+        ∀ x v, E (((List.ofFn X).foldr Representations.rationalTensorProduct
+          (Representations.trivialCoefficients P (ModuleCat.of ℂ ℂ))).action x v) =
             piTensorProductDifferential d x (E v) } := by
   induction r with
   | zero =>
@@ -75,18 +75,18 @@ def pairTensorFoldEquivariantCoordinates {r : ℕ} (X : Fin r → GKModule.{0} P
       rw [hf, PiTensorProduct.map_id, LinearMap.id_comp]
       apply LinearMap.ext
       intro z
-      change (PiTensorProduct.isEmptyEquiv (Fin 0)).symm
+      change (PiTensorProduct.isEmptyEquiv (R := ℂ) (Fin 0)).symm
         (RationalComodule.atPoint p
-          (GKModule.trivialCoefficients P (ModuleCat.of ℂ ℂ)).coaction z) = _
-      rw [GKModule.trivialCoefficients_atPoint]
+          (Representations.trivialCoefficients P (ModuleCat.of ℂ ℂ)).coaction z) = _
+      rw [Representations.trivialCoefficients_atPoint]
       rfl
     · intro d h x v
       simp only [piTensorProductDifferential, Fin.sum_univ_zero, LinearMap.zero_apply]
       change (PiTensorProduct.isEmptyEquiv (R := ℂ) (s := V) (Fin 0)).symm (0 : ℂ) = 0
       exact map_zero _
   | succ r ih =>
-    let Y := (List.ofFn (fun i : Fin r ↦ X i.succ)).foldr GKModule.rationalTensorProduct
-      (GKModule.trivialCoefficients P (ModuleCat.of ℂ ℂ))
+    let Y := (List.ofFn (fun i : Fin r ↦ X i.succ)).foldr Representations.rationalTensorProduct
+      (Representations.trivialCoefficients P (ModuleCat.of ℂ ℂ))
     let D := ih (fun i : Fin r ↦ X i.succ)
       (fun i : Fin r ↦ V i.succ) (fun i : Fin r ↦ e i.succ)
     rw [List.ofFn_succ]
@@ -113,14 +113,14 @@ def pairTensorFoldEquivariantCoordinates {r : ℕ} (X : Fin r → GKModule.{0} P
       have hi (w : Y.V) : D.val (Y.action x w) =
           piTensorProductDifferential (fun i : Fin r ↦ d i.succ) x (D.val w) :=
         D.property.2 (fun i ↦ d i.succ) (fun i ↦ h i.succ) x w
-      change C ((GKModule.rationalTensorProduct (X 0) Y).action x v) =
+      change C ((Representations.rationalTensorProduct (X 0) Y).action x v) =
         piTensorProductDifferential d x (C v)
       induction v using TensorProduct.induction_on with
-      | zero => simp
+      | zero => simp only [map_zero]
       | add u v hu hv => simp only [map_add, hu, hv]
       | tmul u w =>
         apply (piTensorHeadTail V).injective
-        rw [GKModule.rationalTensorProduct_action_tmul, map_add, map_add, hC, hC]
+        rw [Representations.rationalTensorProduct_action_tmul, map_add, map_add, hC, hC]
         simp only [TensorProduct.congr_tmul]
         rw [h 0 x u, hi w]
         have he := LinearMap.congr_fun (piTensorHeadTail_differential V d x) (C (u ⊗ₜ[ℂ] w))

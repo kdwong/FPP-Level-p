@@ -21,19 +21,19 @@ namespace ClassicalFPP.SectionFour
 section AmbientShiftWitness
 
 variable {A g D : Type} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup D] [Module ℂ D] {P : PairCoordinates A g}
+    [AddCommGroup D] [Module ℂ D] {P : GKCoordinates A g} [P.Presentation]
 
-private def AmbientShiftEvaluation {X Y : GKModule P}
+private def AmbientShiftEvaluation {X Y : Representations P}
     (evX : X.V →ₗ[ℂ] D) (evY : Y.V →ₗ[ℂ] D)
     (F : (pointRepresentation X.coaction).Equiv (pointRepresentation Y.coaction)) : Prop :=
   ∀ u : X.V, evY (F u) = evX u
 
-private structure AmbientShiftWitness (X Y : GKModule P)
+private structure AmbientShiftWitness (X Y : Representations P)
     (evX : X.V →ₗ[ℂ] D) (evY : Y.V →ₗ[ℂ] D) where
   equiv : (pointRepresentation X.coaction).Equiv (pointRepresentation Y.coaction)
   evaluation : AmbientShiftEvaluation evX evY equiv
 
-private def chooseAmbientShift (X Y : GKModule P)
+private def chooseAmbientShift (X Y : Representations P)
     (evX : X.V →ₗ[ℂ] D) (evY : Y.V →ₗ[ℂ] D)
     (h : HasAmbientEvaluationShift X Y evX evY) : AmbientShiftWitness X Y evX evY :=
   let chosen := HasAmbientEvaluationShift.witness h
@@ -63,7 +63,7 @@ variable (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxe
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) v)
-    (Z : GKModule (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
+    (Z : Representations (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d)))
 
 variable (bside : Bool)
 

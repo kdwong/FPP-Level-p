@@ -15,8 +15,8 @@ namespace ClassicalFPP.SectionFour
 
 variable {A B g l : Type} [CommRing A] [CommRing B] [HopfAlgebra ℂ A] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {Q : PairCoordinates B l}
-    {X : GKModule.{0} P} {Y : GKModule.{0} Q}
+    {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B l} [Q.Presentation]
+    {X : Representations.{0} P} {Y : Representations.{0} Q}
 
 
 open OrdinaryInduction
@@ -26,8 +26,8 @@ attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
 
 
 variable {C l' E : Type} [CommRing C] [HopfAlgebra ℂ C]
-    [LieRing l'] [LieAlgebra ℂ l'] {Q' : PairCoordinates C l'}
-    {Z : GKModule.{0} Q'} [AddCommGroup E] [Module ℂ E]
+    [LieRing l'] [LieAlgebra ℂ l'] {Q' : GKCoordinates C l'} [Q'.Presentation]
+    {Z : Representations.{0} Q'} [AddCommGroup E] [Module ℂ E]
 
 /-- Let the parabolic of the smaller Levi refine the parabolic of
 the larger Levi. A morphism induced from the smaller Levi acts by
@@ -48,11 +48,11 @@ theorem IsStageRestriction.descend_from_refinement
     (a : Y.V →ₗ[ℂ] E) (b : Z.V →ₗ[ℂ] E)
     (ha : ∀ z, (∀ k : WithConv (B →ₐ[ℂ] ℂ), a (atPoint k.ofConv Y.coaction z) = 0) → z = 0)
     (hb : ∀ z, (∀ k : WithConv (C →ₐ[ℂ] ℂ), b (atPoint k.ofConv Z.coaction z) = 0) → z = 0)
-    (h : a.comp R = (b.comp (N.parameterEvaluation hP ψ Z)).comp (GKModule.linearMap e.hom))
+    (h : a.comp R = (b.comp (N.parameterEvaluation hP ψ Z)).comp (Representations.linearMap e.hom))
     (p : Z ⟶ Z) :
-    ∃ t : Y ⟶ Y, ∀ v, R (GKModule.linearMap (inducedThroughStage N hP ψ e p) v) =
-      GKModule.linearMap t (R v) := by
-  let S := (N.parameterEvaluation hP ψ Z).comp (GKModule.linearMap e.hom)
+    ∃ t : Y ⟶ Y, ∀ v, R (Representations.linearMap (inducedThroughStage N hP ψ e p) v) =
+      Representations.linearMap t (R v) := by
+  let S := (N.parameterEvaluation hP ψ Z).comp (Representations.linearMap e.hom)
   have hS : IsStageRestriction N hP ψ (X := X) (U := Z) S := ⟨e, rfl⟩
   apply descends_to_levi (X := X) (Y := Y) M.parabolicData.compact.coordinate.toAlgHom hB
     R (hR.surjective hs) (hR.compact hχ) (hR.lie hπ)

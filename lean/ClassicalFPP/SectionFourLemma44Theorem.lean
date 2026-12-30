@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourSymplecticTheorem23
 import ClassicalFPP.SectionFourLemma44Planes
 import ClassicalFPP.SectionFourLemma44Zero
@@ -8,6 +10,7 @@ import ClassicalFPP.ExternalSymplecticClassification
 SR--V/Langlands classification inputs. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct Classical
 set_option autoImplicit false
@@ -28,7 +31,7 @@ theorem centralNormalInductionStatement_of_classification
     (hlen : 2 * s + j + b = n)
     (hform : ∀ i, mu i =
       if i.val < s + j then 1 else if i.val < s + j + b then 0 else -1)
-    (h23 : Theorem23Statement (originalSymplecticCartanPair n))
+    (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair n))
     (hSRV : OrdinaryInduction.SRV.SymplecticClassificationStatements) :
     CentralNormalInductionStatement mu hmu hlen hform := by
   by_cases hs0 : s = 0
@@ -36,7 +39,7 @@ theorem centralNormalInductionStatement_of_classification
     exact centralNormalInductionStatement_zero mu hmu hlen hform (hSRV.zero n)
   · have hpos : 0 < s := Nat.pos_of_ne_zero hs0
     have hs : 2 * s ≤ n := by omega
-    intro V _ _ X delta hX hlow hdelta psi hpsi hreal
+    intro X delta hX hlow hdelta psi hpsi hreal
     rw [dif_pos hpos]
     exact centralPlaneInducingDatum_of_srv s hs hpos mu hmu hlen hform
       h23 (hSRV.real n s j b hs hpos mu hmu hlen hform)

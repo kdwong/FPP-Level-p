@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.OrdinaryOuterCompactTangent
 import ClassicalFPP.SeparatingPointRestriction
 import ClassicalFPP.SmoothLocallyFiniteFrobenius
@@ -13,9 +14,10 @@ open scoped TensorProduct Manifold
 set_option autoImplicit false
 set_option Elab.async false
 set_option quotPrecheck false
-set_option maxHeartbeats 2400000
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
+set_option maxHeartbeats 220000
+set_option diagnostics true
+set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency.types true
 
 namespace ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry
 
@@ -26,8 +28,8 @@ variable {A₀ B O T g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
   [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing B] [HopfAlgebra ℂ B] [CommRing O] [HopfAlgebra ℂ O]
-  [CommRing T] [HopfAlgebra ℂ T] {P : CartanPair A₀ g₀}
-  {Q : ProperThetaStableParabolic P B} {D : CompactWeightData P}
+  [CommRing T] [HopfAlgebra ℂ T] {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation]
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] {D : CompactWeightData P}
   {C : BottomLayerCartan D Q} {alpha : Module.Dual ℂ D.h}
   {G : CartanGeometry Q D C alpha} (J : InductionGeometry G O T)
 
@@ -41,7 +43,7 @@ evaluations in the same inducing representation. The point homomorphism
 of the compact inducing group must separate its coordinate functions. -/
 theorem outer_exists_smoothCompactHomEquiv
     (hA : AlgebraicPointsSeparate A) (hspan : (p).toSubmodule ⊔ P.k.toSubmodule = ⊤)
-    (Z : GKModule.{u} J.leviPair) (ν : Module.Dual ℂ G.splitSpace)
+    (Z : Representations.{u} J.leviPair) (ν : Module.Dual ℂ G.splitSpace)
     {E H K M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
     [Group K] [TopologicalSpace K] [ChartedSpace H K] [Group M]
@@ -69,7 +71,9 @@ theorem outer_exists_smoothCompactHomEquiv
   let cO := corestrictRationalComodule (β).toCoalgHom c
   let _ := cO
   let _ := Z.coaction
-  obtain ⟨e, he⟩ := J.outer_exists_evaluationEquiv hA hspan Z ν c
+  let hE := J.outer_exists_evaluationEquiv hA hspan Z ν c
+  let e := hE.choose
+  let he := hE.choose_spec
   let R := restrictionHomEquiv ε hε cO Z.coaction
   have h : (pointRepresentation cO).comp ε = μ.comp i := hc
   let eqHom : IntertwiningMap ((pointRepresentation cO).comp ε) σ ≃ₗ[ℂ]
@@ -81,11 +85,13 @@ theorem outer_exists_smoothCompactHomEquiv
       map_add' := fun _ _ ↦ IntertwiningMap.ext rfl
       map_smul' := fun _ _ ↦ IntertwiningMap.ext rfl }
   let F := CompactSections.smoothLocallyFiniteFrobenius I i μ σ hU hμ
-  refine ⟨e.trans (R.trans (eqHom.trans F.symm)), ?_⟩
+  let G := e.trans (R.trans (eqHom.trans F.symm))
+  refine ⟨G, ?_⟩
   intro f u
-  rw [← CompactSections.smoothLocallyFiniteFrobenius_apply I i μ σ hU hμ]
-  change F (F.symm (eqHom (R (e f)))) u = _
-  rw [F.apply_symm_apply]
-  exact he f u
+  let w := eqHom (R (e f))
+  have hF := CompactSections.smoothLocallyFiniteFrobenius_apply I i μ σ hU hμ (F.symm w) u
+  have hEval : (F (F.symm w)) u = w u :=
+    congrArg (fun e : IntertwiningMap (μ.comp i) σ ↦ e u) (F.apply_symm_apply w)
+  exact hF.symm.trans (hEval.trans (he f u))
 
 end ClassicalFPP.OrdinaryInduction.SRV.InductionGeometry

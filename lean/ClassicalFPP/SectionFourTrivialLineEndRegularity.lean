@@ -21,13 +21,15 @@ attribute [local instance] SplitSymplecticEnd.endCompactIndexLinearOrder
 
 /-- The normalized positive-rank end scalar of Lemma 4.8 is regular and
 nonzero throughout the nonnegative ray of Proposition 4.10. -/
-theorem symplecticEnd_regular_on_trivialLine_ray (m : ℕ) (hm : 0 < m)
+theorem symplecticEnd_regular_on_trivialLine_ray
+    (hEndIntegral : ClassicalFPP.SplitSymplecticEnd.HolomorphicIntertwinerStatement)
+    (m : ℕ) (hm : 0 < m)
     {ℓ h x : ℝ} (hgap : ℓ + 1 < h) (hx : h ≤ x) (hbound : (m : ℝ) ≤ ℓ) :
     ∃ a : ℂ → ℂ, ∀ v : ℝ, 0 ≤ v →
       ∃ b : ℂ → ℂ, AnalyticAt ℂ b ((x + v : ℝ) : ℂ) ∧
         b ((x + v : ℝ) : ℂ) ≠ 0 ∧ a =ᶠ[𝓝[≠] ((x + v : ℝ) : ℂ)] b := by
   obtain ⟨D, d, c, hLie, σ, T, j, F, _, _, _, _, _, htransition⟩ :=
-    SplitSymplecticEnd.symplectic_end_original_knappStein_transition m hm
+    SplitSymplecticEnd.symplectic_end_original_knappStein_transition (hEndIntegral := hEndIntegral) m hm
   letI := D.addCommGroup
   letI := D.module
   letI := c

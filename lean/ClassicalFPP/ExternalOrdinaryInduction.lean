@@ -1,3 +1,6 @@
+import ClassicalFPP.OrdinaryFineCharacters
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourRelativeNormalizedInduction
 import ClassicalFPP.PairTrivialCoefficients
 import ClassicalFPP.SectionFourNormalizedStagesInput
@@ -17,6 +20,7 @@ cohomological induction uses the full nilradical determinant.
 -/
 
 noncomputable section
+open Langlands.HarishChandra ClassicalFPP.SectionFour
 open CategoryTheory
 open scoped TensorProduct
 set_option maxHeartbeats 700000
@@ -31,112 +35,6 @@ variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A]
   [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
   [LieRing l] [LieAlgebra ℂ l]
 
-/-- The actual relative real parabolic and its positive modular half-density.
-The latter is trivial on the compact inducing group. Its differential is
-half the adjoint trace on the kernel of the projection to the discrete
-Levi. This kernel is the solvable real inducing radical `A N`; its split
-Cartan summand contributes zero to the trace. -/
-structure NormalizedData (P : PairCoordinates A g) (L : PairCoordinates B l) where
-  parabolicData : RelativeNormalizedInductionData P L
-  halfDensity : PairCharacter parabolicData.parabolicPair
-  compact_trivial : (halfDensity.value : B) = 1
-  halfTrace : ∀ x, halfDensity.differential x = (1 / 2 : ℂ) *
-    LinearMap.trace ℂ parabolicData.radical.V (parabolicData.radical.action x)
-
-namespace NormalizedData
-
-variable {P : PairCoordinates A g} {L : PairCoordinates B l} (N : NormalizedData P L)
-
-/-- Inflation of the inducing representation followed by the actual
-ordinary half-density normalization. -/
-def inflationFunctor : GKModule.{u} L ⥤ GKModule.{u} N.parabolicData.parabolicPair :=
-  GKModule.restrictLieFunctor N.parabolicData.projection
-    N.parabolicData.projection_inclusion N.parabolicData.projection_adjoint ⋙
-      characterTwistFunctor N.halfDensity
-
-/-- Normalized ordinary algebraic coinduction before taking compact-finite vectors. -/
-def coinductionFunctor : GKModule.{u} L ⥤ GKModule.{u} N.parabolicData.ambientPair :=
-  N.inflationFunctor ⋙ RationalCoinduction.lieCoinductionFunctor
-    N.parabolicData.parabolic N.parabolicData.ambientPair N.parabolicData.parabolicPair
-    N.parabolicData.ambient_bracket N.parabolicData.parabolic_adjoint
-    N.parabolicData.parabolic_inclusion
-
-/-- The Harish--Chandra module of normalized ordinary parabolic induction:
-normalized coinduction followed by the ordinary Zuckerman functor. -/
-def functor (hP : EnvelopingCoaction.PreservesBracket P.adjoint) :
-    GKModule.{u} L ⥤ GKModule.{u} P :=
-  N.coinductionFunctor ⋙ GKModule.zuckermanFunctor hP
-    N.parabolicData.compact.coordinate.toCoalgHom.toLinearMap
-
-/-- Ordinary normalized induction with the specified actual inducing
-character, before and after taking compact-finite vectors. -/
-def parameterFunctor (χ : PairCharacter N.parabolicData.parabolicPair)
-    (hP : EnvelopingCoaction.PreservesBracket P.adjoint) :
-    GKModule.{u} L ⥤ GKModule.{u} P :=
-  N.inflationFunctor ⋙ characterTwistFunctor χ ⋙ RationalCoinduction.lieCoinductionFunctor
-    N.parabolicData.parabolic N.parabolicData.ambientPair N.parabolicData.parabolicPair
-    N.parabolicData.ambient_bracket N.parabolicData.parabolic_adjoint
-    N.parabolicData.parabolic_inclusion ⋙ GKModule.zuckermanFunctor hP
-      N.parabolicData.compact.coordinate.toCoalgHom.toLinearMap
-
-instance (χ : PairCharacter N.parabolicData.parabolicPair)
-    (hP : EnvelopingCoaction.PreservesBracket P.adjoint) : (N.parameterFunctor χ hP).Additive := by
-  letI := (RationalCoinduction.lieCoinductionAdjunction N.parabolicData.parabolic
-    N.parabolicData.ambientPair N.parabolicData.parabolicPair N.parabolicData.ambient_bracket
-    N.parabolicData.parabolic_adjoint N.parabolicData.parabolic_inclusion).right_adjoint_additive
-  unfold parameterFunctor inflationFunctor
-  infer_instance
-
-end NormalizedData
-
-/-- The continuous parameter is an actual character on the ordinary real
-parabolic. Its differential is evaluation on the specified surjective
-split-Cartan projection; its compact restriction is trivial. -/
-structure SplitData {P : PairCoordinates A g} {L : PairCoordinates B l}
-    (N : NormalizedData P L) (a : Type u) [AddCommGroup a] [Module ℂ a] where
-  projection : N.parabolicData.parabolic →ₗ[ℂ] a
-  projection_surjective : Function.Surjective projection
-  character : Module.Dual ℂ a → PairCharacter N.parabolicData.parabolicPair
-  compact_trivial : ∀ ν, ((character ν).value : B) = 1
-  differential : ∀ ν x, (character ν).differential x = ν (projection x)
-
-/-- A finite irreducible compact-Cartan representation of the specified
-scalar differential. The compact Cartan may have nonabelian components. -/
-def IsFineAt {T : PairCoordinates B l} (γ : GKModule.{u} T)
-    (weight : Module.Dual ℂ l) : Prop :=
-  Module.Finite ℂ γ.V ∧ γ.IsIrreducible ∧ ∀ x v, γ.action x v = weight x • v
-
-/-- The character in SRV, Proposition 4.2(a)--(b), gives the stated
-differential shift on the same finite representation space. -/
-theorem fine_twist {T : PairCoordinates B l} (τ : PairCharacter T)
-    (source target : Module.Dual ℂ l)
-    (hτ : ∀ x, τ.differential x = target x - source x)
-    (γ : GKModule.{u} T) (hγ : IsFineAt γ source) :
-    IsFineAt (pairCharacterTwist τ γ) target := by
-  refine ⟨hγ.1, pairCharacterTwist_irreducible τ γ hγ.2.1, ?_⟩
-  change ∀ (x : l) (v : γ.V), (pairCharacterTwist τ γ).action x v = target x • v
-  intro x v
-  rw [pairCharacterTwist_action τ γ x v, hγ.2.2, hτ, ← add_smul]
-  congr 1
-  ring
-
-/-- Every target fine representation is obtained by the same actual
-character twist. Thus this operation gives a bijection on isomorphism
-classes of fine representations, with inverse the inverse-character twist. -/
-theorem fine_twist_surjective {T : PairCoordinates B l} (τ : PairCharacter T)
-    (source target : Module.Dual ℂ l)
-    (hτ : ∀ x, τ.differential x = target x - source x)
-    (γ : GKModule.{u} T) (hγ : IsFineAt γ target) :
-    ∃ γ₀ : GKModule.{u} T, IsFineAt γ₀ source ∧ Nonempty (pairCharacterTwist τ γ₀ ≅ γ) := by
-  refine ⟨pairCharacterTwist (inversePairCharacter τ) γ, ?_, ?_⟩
-  · apply fine_twist (inversePairCharacter τ) target source _ γ hγ
-    intro x
-    change -τ.differential x = _
-    rw [hτ]
-    ring
-  · exact ⟨GKModule.isoOfLinearEquiv (LinearEquiv.refl ℂ γ.V)
-      (pairCharacterTwist_reverse_inverse_intertwines τ γ).1⟩
-
 section ZeroFinePrincipal
 
 open LieAlgebra Langlands.RealCoveringGroups
@@ -149,7 +47,7 @@ local notation "D₀" => originalNativeCompactWeightData r
 local notation "b₀" => originalNativeFullWeightBasis r
 
 variable {B₀ t : Type} [CommRing B₀] [HopfAlgebra ℂ B₀]
-  [LieRing t] [LieAlgebra ℂ t] (T : PairCoordinates B₀ t)
+  [LieRing t] [LieAlgebra ℂ t] (T : GKCoordinates B₀ t) [T.Presentation]
 
 /-- Structural ordinary-induction coordinates for a zero-content original
 symplectic factor. The compact inducing Cartan is finite. Its continuous
@@ -191,8 +89,8 @@ variable {r T} (N : ZeroFinePrincipalData r T)
 
 /-- The actual normalized fine principal-series Harish--Chandra module
 at the specified continuous inducing character. -/
-def principal (γ : GKModule.{0} T) (ν : Module.Dual ℂ (Fin r → ℂ)) :
-    GKModule.{0} (P₀).pairCoordinates :=
+def principal (γ : Representations.{0} T) (ν : Module.Dual ℂ (Fin r → ℂ)) :
+    Representations.{0} (P₀).pairCoordinates :=
   (N.induction.parameterFunctor (N.split.character ν) (P₀).preservesBracket).obj γ
 
 /-- Coordinates of the actual split inducing differential. -/
@@ -212,7 +110,7 @@ theorem parameterWeight_coordinates (ν : Module.Dual ℂ (Fin r → ℂ)) (i : 
 
 /-- Actual occurrence of the fine inducing character in the restriction
 of the prescribed compact type to the finite compact inducing Cartan. -/
-def FineOccurs (γ : GKModule.{0} T)
+def FineOccurs (γ : Representations.{0} T)
     (δ : CompactType (compactSymplecticCoordinateAlgebra r)) : Prop :=
   ∃ f : γ.V →ₗ[ℂ] (Fin δ.dim → ℂ), f ≠ 0 ∧
     (corestrictRationalComodule N.induction.parabolicData.compact.coordinate.toCoalgHom
@@ -226,16 +124,16 @@ Harish--Chandra parameter `(0,ν)`. No assertion is made here for modules
 identified only by lowest weights or central characters. This proposition
 is an external input; no axiom asserting it is introduced. -/
 def Proposition41cStatement : Prop :=
-  ∀ (V : Type) [AddCommGroup V] [Module ℂ V] (Y : HarishChandraAction (P₀) V)
+  ∀ (Y : HC.{0} (splitSymplecticPresentation r).pair)
     (μ : Fin r → ℤ) (hμ : Antitone μ)
     (δ : CompactType (compactSymplecticCoordinateAlgebra r)),
-    Y.IsIrreducible → (D₀).IsLowest Y.compactAction δ →
+    (ABPTV.inCoordinates (splitSymplecticPresentation r) Y).IsIrreducible → (D₀).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation r) Y).coaction δ →
     (D₀).IsHighestWeight δ (originalNativeCompactWeight r (fun i ↦ (μ i : ℂ))) →
     IsCompactParameter μ 0 →
-    ∀ (γ : GKModule.{0} T), IsFineAt γ 0 → Module.finrank ℂ γ.V = 1 → N.FineOccurs γ δ →
+    ∀ (γ : Representations.{0} T), IsFineAt γ 0 → Module.finrank ℂ γ.V = 1 → N.FineOccurs γ δ →
       ∃ ν : Module.Dual ℂ (Fin r → ℂ),
-        GKModule.IsSubquotient Y.toGKModule (N.principal γ ν) ∧
-          Y.HasInfinitesimalCharacter
+        Representations.IsSubquotient (ABPTV.inCoordinates (splitSymplecticPresentation r) Y) (N.principal γ ν) ∧
+          HasInfinitesimalCharacter Y.obj.lieAction
             ((originalLowestPositiveCartan r μ hμ).centralCharacter (parameterWeight ν))
 
 /-- The authorized principal-series existence theorem identifies the
@@ -243,25 +141,25 @@ absolute residual spectrum with genuine split inducing coordinates.
 Reality is deduced from the given real infinitesimal parameter. -/
 theorem exists_actual_split_parameter_absoluteSpectrum
     (h41 : N.Proposition41cStatement)
-    {V : Type} [AddCommGroup V] [Module ℂ V] (Y : HarishChandraAction (P₀) V)
+    (Y : HC.{0} (splitSymplecticPresentation r).pair)
     (μ : Fin r → ℤ) (hμ : Antitone μ)
     (δ : CompactType (compactSymplecticCoordinateAlgebra r))
-    (hY : Y.IsIrreducible) (hlow : (D₀).IsLowest Y.compactAction δ)
+    (hY : (ABPTV.inCoordinates (splitSymplecticPresentation r) Y).IsIrreducible) (hlow : (D₀).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation r) Y).coaction δ)
     (hδ : (D₀).IsHighestWeight δ (originalNativeCompactWeight r (fun i ↦ (μ i : ℂ))))
     (hzero : IsCompactParameter μ 0)
-    (γ : GKModule.{0} T) (hγ : IsFineAt γ 0)
+    (γ : Representations.{0} T) (hγ : IsFineAt γ 0)
     (hdim : Module.finrank ℂ γ.V = 1) (hocc : N.FineOccurs γ δ)
     (ψ : Module.Dual ℂ (originalNativeFullCartan r))
-    (hψ : Y.HasInfinitesimalCharacter ((originalLowestPositiveCartan r μ hμ).centralCharacter ψ))
+    (hψ : HasInfinitesimalCharacter Y.obj.lieAction ((originalLowestPositiveCartan r μ hμ).centralCharacter ψ))
     (hreal : ∀ i, ((b₀).repr ψ i).im = 0) :
     ∃ ν : Module.Dual ℂ (Fin r → ℂ),
-      GKModule.IsSubquotient Y.toGKModule (N.principal γ ν) ∧
+      Representations.IsSubquotient (ABPTV.inCoordinates (splitSymplecticPresentation r) Y) (N.principal γ ν) ∧
       (∀ i, (splitCoordinate ν i).im = 0) ∧
       coordinateAbsoluteRealSpectrum (b₀) ψ =
         Finset.univ.val.map (fun i ↦ |(splitCoordinate ν i).re|) := by
-  obtain ⟨ν, hselected, hν⟩ := h41 V Y μ hμ δ hY hlow hδ hzero γ hγ hdim hocc
-  letI : Nontrivial V := hY.1
-  obtain ⟨v, hv⟩ := exists_ne (0 : V)
+  obtain ⟨ν, hselected, hν⟩ := h41 Y μ hμ δ hY hlow hδ hzero γ hγ hdim hocc
+  letI : Nontrivial Y.obj.V := hY.1
+  obtain ⟨v, hv⟩ := exists_ne (0 : Y.obj.V)
   have he : (originalLowestPositiveCartan r μ hμ).centralCharacter ψ =
       (originalLowestPositiveCartan r μ hμ).centralCharacter (parameterWeight ν) := by
     ext z

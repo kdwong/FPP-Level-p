@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.ExternalFineLanglandsQuotient
 import ClassicalFPP.SectionFourCentralPrescribedQuotient
 
@@ -5,6 +7,7 @@ import ClassicalFPP.SectionFourCentralPrescribedQuotient
 representation in Lemma 4.4, with nonzero paired content. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 open CategoryTheory LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct Classical
@@ -40,26 +43,26 @@ same selected lowest type, and the actual discrete coefficient is an
 irreducible Harish--Chandra module. No inner quotient premise remains. -/
 theorem centralOriginal_exists_srv_ordinary_quotient
     (hSRV : (I).LanglandsRealizationStatement)
-    (h23 : Theorem23Statement (P))
-    {V : Type} [AddCommGroup V] [Module ℂ V] (X : HarishChandraAction (P) V)
+    (h23 : ABPTV.Theorem23Statement (P))
+    (X : HC.{0} (splitSymplecticPresentation n).pair)
     (delta : CompactType (compactSymplecticCoordinateAlgebra n))
-    (hX : X.IsIrreducible)
-    (hlow : (originalNativeCompactWeightData n).IsLowest X.compactAction delta)
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible)
+    (hlow : (originalNativeCompactWeightData n).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction delta)
     (hdelta : (originalNativeCompactWeightData n).IsHighestWeight delta
       (originalNativeCompactWeight n (fun i ↦ (mu i : ℂ)))) :
     let L := originalContentBottomLayerInput n mu hmu
       (central_signedContent_ne_zero s hpos mu hlen hform) X delta hX hlow hdelta
     ∃ J : OrdinaryInduction.SRV.InductionGeometry (G) (O) (T),
       (I).SameCompactRestrictions J ∧
-      ∃ (K : OrdinaryInduction.SRV.HalfRootData J) (gamma : GKModule J.cartanPair),
+      ∃ (K : OrdinaryInduction.SRV.HalfRootData J) (gamma : Representations J.cartanPair),
         OrdinaryInduction.IsFineAt gamma ((G).lambda - (G).rhoU) ∧
         J.FineOccurs gamma (L.selectedLevi h23).lowestType ∧
         (J.data.discreteCoefficient K.tau gamma).IsHarishChandra ∧
         (J.data.discreteCoefficient K.tau gamma).IsIrreducible ∧
         ∃ nu : Module.Dual ℂ (G).splitSpace, J.IsDominant nu ∧
           (∃ f : J.data.innerPrincipal gamma nu ⟶ (L.selectedLevi h23).inducing,
-            Function.Surjective (GKModule.linearMap f)) ∧
-          OrdinaryInduction.ComparisonData.IsPrescribedQuotient X.toGKModule
+            Function.Surjective (Representations.linearMap f)) ∧
+          OrdinaryInduction.ComparisonData.IsPrescribedQuotient (ABPTV.inCoordinates (splitSymplecticPresentation n) X)
             (J.data.ordinaryFrom (J.data.discreteCoefficient K.tau gamma) nu) := by
   exact (I).exists_prescribed_quotient_of_srv hSRV h23 X
     (originalContentBottomLayerInput n mu hmu

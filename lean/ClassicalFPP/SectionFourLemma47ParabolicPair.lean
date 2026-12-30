@@ -1,3 +1,4 @@
+import SharedGK.Modules.Subpairs
 import ClassicalFPP.SectionFourLemma47LeviPair
 import ClassicalFPP.SplitAdjointParabolic
 import TauCeti.Algebra.Coalgebra.Subcomodule.Lattice
@@ -74,14 +75,12 @@ private theorem split_eigen_entry_zero (r : ℝ) (v : g)
 private def lemma47SplitRationalEigenspace (r : ℝ) :
     letI := (Q).adjoint
     TauCeti.Subcomodule ℂ B g :=
-  OrdinaryInduction.fixedActionEigenspace (lemma47SplitAdjointModule d)
-    H (lemma47SplitAmbientPair_adjoint_fixes_split d) (r : ℂ)
+  lemma47SplitAdjointEigenspace d (r : ℂ)
 
 private theorem mem_lemma47SplitRationalEigenspace (r : ℝ) (v : g) :
     letI := (Q).adjoint
     v ∈ lemma47SplitRationalEigenspace d r ↔ ⁅H, v⁆ = (r : ℂ) • v :=
-  OrdinaryInduction.mem_fixedActionEigenspace (lemma47SplitAdjointModule d)
-    H (lemma47SplitAmbientPair_adjoint_fixes_split d) (r : ℂ) v
+  lemma47SplitAdjointEigenspace_mem d (r : ℂ) v
 
 /-- The nonnegative adjoint grading of a real split diagonal gives the
 Lie algebra of its descending flag. This includes repeated split values. -/
@@ -148,7 +147,7 @@ def lemma47SplitParabolicSubcomodule :
 
 /-- The split flag parabolic with the rational compact group used in
 ordinary induction. -/
-def lemma47SplitParabolicPair : PairCoordinates B p where
+def lemma47SplitParabolicPair : GKCoordinates B p where
   inclusion := (LieSubalgebra.inclusion (lemma47OriginalSplitLevi_le_parabolic n d)).comp
     (lemma47SplitLeviPair d).inclusion
   adjoint :=
@@ -169,7 +168,7 @@ private def splitZeroFactor (r : ℝ) :
     TauCeti.Comodule.Hom ℂ B g g := by
   letI := (Q).adjoint
   let F : TauCeti.Comodule.Hom ℂ B g g :=
-    OrdinaryInduction.fixedActionShiftHom (lemma47SplitAdjointModule d)
+    RationalComodule.fixedAdjointShiftHom (Q).adjoint (lemma47SplitAdjoint_bracket d)
       H (lemma47SplitAmbientPair_adjoint_fixes_split d) (r : ℂ)
   refine ⟨(-(r : ℂ))⁻¹ • F.toLinearMap, ?_⟩
   apply LinearMap.ext
@@ -367,5 +366,11 @@ theorem lemma47SplitParabolicProjection_adjoint :
     LinearMap.congr_fun (lemma47SplitLeviPair_adjoint d) (P v)]
   rw [show i (P v) = F (j v) from (LinearMap.congr_fun hF v).symm]
   exact (splitZeroProjection d).map_coact_apply (j v)
+
+instance (priority := 100) lemma47SplitParabolicPresentation :
+    (lemma47SplitParabolicPair d).Presentation :=
+  (lemma47SplitAmbientPresentation d).subalgebra
+    (lemma47SplitParabolicPair d) (lemma47SplitParabolicPair_inclusion d)
+    (lemma47SplitParabolicPair_adjoint d)
 
 end ClassicalFPP.SectionFour

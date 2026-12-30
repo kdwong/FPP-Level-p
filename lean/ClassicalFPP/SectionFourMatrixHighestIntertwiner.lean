@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFourMatrixHighestModule
 
 /-! A nonzero highest vector of the prescribed dominant weight gives

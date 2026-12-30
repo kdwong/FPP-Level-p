@@ -42,6 +42,7 @@ private local instance deformationDomainGroup
 in Proposition 5.3. The identification with the selected ambient Levi
 product is a separate assertion. -/
 theorem quaternionic_proposition53_deformation
+    (hQuaternionicKS : QuaternionicStandardIntertwinersStatement.{0})
     {p q : ℕ} (a : Weight p) (b : Weight q)
     (ha : Antitone a) (hb : Antitone b) (hab : zeroLength b ≤ zeroLength a)
     (F : QuaternionicDeformationParameters (retainedRank b (zeroLength a))
@@ -97,7 +98,7 @@ theorem quaternionic_proposition53_deformation
   have h₅₂ := original_proposition52 a b ha hb hab
   have hs : 0 < s := Nat.zero_lt_of_lt F.moving_nonempty.choose.isLt
   refine h₅₂.2.2.2.2.2.2.2.2.elim fun δ hδ ↦ ?_
-  refine (quaternionicResidualSelectedFamily s m lam h₅₂.2.2.1 F hs δ hδ.1 hδ.2).elim
+  refine (quaternionicResidualSelectedFamily (hQuaternionicKS := hQuaternionicKS) s m lam h₅₂.2.2.1 F hs δ hδ.1 hδ.2).elim
     fun σ hσ ↦ ?_
   refine hσ.elim fun τ hτ ↦ ?_
   let W := Classical.choice hτ.2.2.2
@@ -106,7 +107,7 @@ theorem quaternionic_proposition53_deformation
       (originalQuaternionicSymplecticCartanPair (s + m) s).pairCoordinates
       (productPointHom R[s + m] R[s]
         (CompactRealPoints.pointHom R[s + m]) (CompactRealPoints.pointHom R[s]))
-      (fun v ↦ quaternionicResidualOrdinaryStandardModule s m lam (F.exponentsAt v)) δ τ W
+      (fun v ↦ quaternionicResidualOrdinaryStandardModule s m lam (F.exponentsAt v)) δ τ W.toSelectedCompactFamily
   · intro δX hδX
     cases p with
     | zero =>

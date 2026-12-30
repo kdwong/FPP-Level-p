@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourCentralPairedRadical
 import ClassicalFPP.SectionFourOriginalLocalReversalLowest
 import ClassicalFPP.SectionFourCentralPairedCircleParameter
@@ -5,6 +7,7 @@ import ClassicalFPP.SectionFourCentralPairedCircleParameter
 /-! The actual selected Levi lowest weight on each paired compact circle. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct Classical
 
@@ -35,12 +38,11 @@ local notation "ω" => originalNativeCompactWeight n
 `-2(n-s)` on every actual paired compact circle. This uses the selected
 representation, rather than the original lowest compact type. -/
 theorem centralOriginalSelectedLevi_paired_lowestWeight
-    (h23 : Theorem23Statement (P))
-    {V : Type} [AddCommGroup V] [Module ℂ V]
-    (X : HarishChandraAction (P) V)
+    (h23 : ABPTV.Theorem23Statement (P))
+    (X : HC.{0} (splitSymplecticPresentation n).pair)
     (δ : CompactType (compactSymplecticCoordinateAlgebra n))
-    (hX : X.IsIrreducible)
-    (hlow : (D).IsLowest X.compactAction δ)
+    (hX : (ABPTV.inCoordinates (splitSymplecticPresentation n) X).IsIrreducible)
+    (hlow : (D).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation n) X).coaction δ)
     (hweight : (D).IsHighestWeight δ (ω (fun i ↦ (μ i : ℂ))))
     (i : Fin n) (hi : i.val < s) :
     originalNativeCompactWeightCoordinates n

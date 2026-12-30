@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Lean.Elab.Tactic.AsAuxLemma
 import Lean.Util.CollectFVars
 import Lean.Meta.Closure

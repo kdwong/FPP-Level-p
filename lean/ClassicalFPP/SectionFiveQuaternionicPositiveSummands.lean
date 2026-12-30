@@ -30,7 +30,11 @@ private local instance : IsKilling ℝ (quaternionicSymplecticRealLie ε) :=
 private local instance : IsKilling ℂ (ℂ ⊗[ℝ] quaternionicSymplecticRealLie ε) :=
   isKilling_complexification
 
-set_option maxHeartbeats 5000000 in
+private local instance chamberFibreAddGroup (lam : Fin s → ℕ) :
+    AddCommGroup (⨂[ℂ] i : Fin s, Sym[ℂ]^(lam i) (ℂ × ℂ)) :=
+  Module.addCommMonoidToAddCommGroup ℂ
+
+set_option maxHeartbeats 1200000 in
 /-- Choose the induction in stages together with its evaluation formula
 and the positive-image theorem on every irreducible tempered summand.
 These properties must concern the same choice of the stages isomorphism. -/
@@ -55,12 +59,12 @@ theorem quaternionicChamber_positive_summands {Λ : Type}
         let O := (quaternionicResidualOrdinaryNormalizedData s m c).parameterFunctor χ
           (originalQuaternionicSymplecticCartanPair (s + m) s).preservesBracket
         ∃ e : X ≅ O.obj U₀,
-          (quaternionicChamberFibreCoordinates s m lam a).toLinearMap.comp
+          (quaternionicNormalizedChamberFibre s m lam a).comp
               ((stage.inner.parameterEvaluation stage.coarse_bracket stage.zeroCharacter Z₀).comp
                 (((quaternionicResidualOrdinaryNormalizedData s m c).parameterEvaluation
                   (originalQuaternionicSymplecticCartanPair (s + m) s).preservesBracket χ U₀).comp
-                    (GKModule.linearMap e.hom))) =
-            quaternionicChamberEvaluation s m lam (x p₀) a ∧
+                    (Representations.linearMap e.hom))) =
+            quaternionicFamilyEvaluation s m lam x p₀ a ∧
             stage.inner.parabolicData.parabolic.toSubmodule ⊔
               (quaternionicResidualOrdinaryLeviPair s m c).inclusion.range.toSubmodule = ⊤) →
     ∃ stage : QuaternionicOrdinaryCoarseStage s m c,
@@ -71,28 +75,27 @@ theorem quaternionicChamber_positive_summands {Λ : Type}
         let O := (quaternionicResidualOrdinaryNormalizedData s m c).parameterFunctor χ
           (originalQuaternionicSymplecticCartanPair (s + m) s).preservesBracket
         ∃ e : X ≅ O.obj U₀,
-          (quaternionicChamberFibreCoordinates s m lam a).toLinearMap.comp
+          (quaternionicNormalizedChamberFibre s m lam a).comp
               ((stage.inner.parameterEvaluation stage.coarse_bracket stage.zeroCharacter Z₀).comp
                 (((quaternionicResidualOrdinaryNormalizedData s m c).parameterEvaluation
                   (originalQuaternionicSymplecticCartanPair (s + m) s).preservesBracket χ U₀).comp
-                    (GKModule.linearMap e.hom))) =
-            quaternionicChamberEvaluation s m lam (x p₀) a ∧
+                    (Representations.linearMap e.hom))) =
+            quaternionicFamilyEvaluation s m lam x p₀ a ∧
             stage.inner.parabolicData.parabolic.toSubmodule ⊔
               (quaternionicResidualOrdinaryLeviPair s m c).inclusion.range.toSubmodule = ⊤ ∧
-          ∀ {k : ℕ} {U : Fin k → GKModule.{0} (quaternionicResidualOrdinaryLeviPair s m c)}
-            (b : Bicone U), b.IsBilimit → (∀ i, (U i).IsIrreducible) →
-              ∀ (eT : U₀ ≅ b.pt) (i : Fin k),
+          ∀ {U : Representations.{0} (quaternionicResidualOrdinaryLeviPair s m c)}
+            (j : U ⟶ U₀), U.IsIrreducible → (∃ p : U₀ ⟶ U, j ≫ p = 𝟙 U) →
                 SectionThree.PositiveLanglandsImage
                   (originalQuaternionicCompactWeightData (s + m) s)
-                  (O.map (b.ι i ≫ eT.inv) ≫ e.inv ≫
+                  (O.map j ≫ e.inv ≫
                     F.operator p₀ a (quaternionicOppositeChamber s a) hlong) := by
   intro X degrees c hs
   refine hs.elim fun stage hstage ↦ ?_
   refine hstage.elim fun χ hχ ↦ ?_
   refine hχ.2.2.elim fun e he ↦ ?_
   refine ⟨stage, χ, hχ.1, e, he.1, he.2, ?_⟩
-  intro k U b hb hi eT i
-  exact (hp p₀ a hpos.1 hpos.2 stage).2 χ hχ.1 hχ.2.1 e he.1 hlong
-    (U := U) b hb hi eT i
+  intro U j hi hj
+  exact hp p₀ a hpos.1 hpos.2 stage χ hχ.1 hχ.2.1 e he.1 hlong
+    (U := U) j hi hj
 
 end ClassicalFPP.SectionFive

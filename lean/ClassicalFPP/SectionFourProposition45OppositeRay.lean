@@ -318,11 +318,11 @@ end Frame
 private def oppositeInductionIso
     {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {L : PairCoordinates B l}
+    {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     {N N' : OrdinaryInduction.NormalizedData P L}
     {hP : EnvelopingCoaction.PreservesBracket P.adjoint}
     {χ : PairCharacter N.parabolicData.parabolicPair}
-    {χ' : PairCharacter N'.parabolicData.parabolicPair} {Z : GKModule.{0} L}
+    {χ' : PairCharacter N'.parabolicData.parabolicPair} {Z : Representations.{0} L}
     {k : WithConv (A →ₐ[ℂ] ℂ)} (h : OppositeInductionComparison N N' hP χ χ' Z k) :
     (N.parameterFunctor χ hP).obj Z ≅ (N'.parameterFunctor χ' hP).obj Z :=
   Classical.choose h
@@ -336,12 +336,20 @@ variable {r s j b : ℕ} (hs : 2 * s ≤ r) (hp : 0 < s)
 local notation "G" => centralOriginalCartanGeometry s hs hp η hη hlen hform
 local notation "T" => ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs η
 local notation "O" => ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs
+
+private local instance (priority := high)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) : J.leviPair.Presentation :=
+  J.leviPresentation
+
+private local instance (priority := high)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) : J.cartanPair.Presentation :=
+  J.cartanPresentation
 local notation "P" => originalSymplecticCartanPair r
 
 variable (J : OrdinaryInduction.SRV.InductionGeometry
     (centralOriginalCartanGeometry s hs hp η hη hlen hform)
     (ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs)
-    (ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs η)) (Z : GKModule.{0} J.leviPair)
+    (ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs η)) (Z : Representations.{0} J.leviPair)
 
 private theorem centralSignOrdinaryGrading_theta :
     complexificationLieEquiv (P).theta J.ordinaryGrading.val = -J.ordinaryGrading.val := by
@@ -418,7 +426,7 @@ theorem centralSignOppositeProjection_exists
 /-- The genuine opposite-parabolic module with coefficient and parameter
 obtained by Cartan transport from the negative ordinary parameter. -/
 def centralSignOppositeParabolicRay (ν : Module.Dual ℂ (G).splitSpace) (a v : ℝ) :
-    GKModule.{0} (P).pairCoordinates :=
+    Representations.{0} (P).pairCoordinates :=
   let oppositeParameter := -(ν + (v : ℂ) • centralMovingLineDirection hs hp η hη hlen hform
     (centralSignRayLines hs hp η hη hlen hform ν a))
   ((originalOrdinaryOppositeData r N H ht hD).parameterFunctor
@@ -480,7 +488,7 @@ local notation "hD" => zeroSignOrdinaryParabolic_eq_nonnegativeAdjoint (r := r)
 
 /-- Opposite-parabolic target for the line-only ray. -/
 def zeroSignOppositeParabolicRay (S : Set.powersetCard (Fin r) j)
-    (ν : Module.Dual ℂ (Fin r → ℂ)) (a v : ℝ) : GKModule.{0} (P).pairCoordinates :=
+    (ν : Module.Dual ℂ (Fin r → ℂ)) (a v : ℝ) : Representations.{0} (P).pairCoordinates :=
   let oppositeParameter := -(ν + (v : ℂ) • zeroMovingLineDirection (zeroSignRayLines ν a))
   ((originalOrdinaryOppositeData r (N).induction H ht hD).parameterFunctor
     (originalOrdinaryOppositeParameter r (N).induction H ht hD ((N).split.character oppositeParameter))
@@ -523,25 +531,16 @@ private theorem oppositeSplitParameter_diagonal
   (originalOrdinaryOppositeParameter_differential r (N).induction H ht hD
     ((N).split.character (-ν₀)) X).trans (oppositeSplitDiagonal_character ν₀ X.val)
 
-private theorem oppositeFlagComparison
-    (b : Fin r → ℝ) (hb : Function.Injective (OrdinaryInduction.splitDiagonalWeights (R := ℝ) b))
-    (M : OrdinaryInduction.NormalizedData (P).pairCoordinates (zeroSignCartanPair r))
-    (χ : PairCharacter M.parabolicData.parabolicPair) (hχ : (χ.value : ZeroSignCoordinateAlgebra r) = 1)
-    (Z : GKModule.{0} (zeroSignCartanPair r)) (ν : Module.Dual ℂ (Fin r → ℂ))
-    (hF : M.parabolicData.parabolic = lemma47OriginalSplitParabolicLie r b)
-    (hr : M.parabolicData.compact.coordinate = zeroSignRestriction r)
-    (hπ : M.parabolicData.projection = 0) (hd : ∀ X : M.parabolicData.parabolic,
-      χ.differential X = ν (fun i ↦ (symplecticComplexification X.val).val (.inl i) (.inl i))) :
-    ∃ E : (M.parameterFunctor χ (P).preservesBracket).obj Z ≅ zeroSignFlagPrincipal b hb Z ν,
-      ((zeroSignFlagNormalizedData b).parameterEvaluation (P).preservesBracket
-        (zeroSignFlagParameter b hb ν) Z).comp (GKModule.linearMap E.hom) =
-          M.parameterEvaluation (P).preservesBracket χ Z :=
-  zeroSignFlagPrincipal_exists_iso b hb M χ hχ Z ν hF hr hπ hd
+set_option allowUnsafeReducibility true in
+attribute [local reducible] zeroSignFlagPrincipal
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 850000 in
-set_option backward.isDefEq.respectTransparency true in
-set_option backward.isDefEq.respectTransparency.types true in
+set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The last signed chamber induces the same module as the actual
 opposite target. The negative parameter in the Cartan-conjugate
 description becomes the original parameter on the fixed split Cartan.
@@ -564,7 +563,7 @@ theorem zeroSignOppositeParabolicRay_exists_flagIso (S : Set.powersetCard (Fin r
     ∃ E : (M.parameterFunctor χ (P).preservesBracket).obj Z ≅
         zeroSignFlagPrincipal (-x) hOpp Z oppositeParameter,
       ((zeroSignFlagNormalizedData (-x)).parameterEvaluation (P).preservesBracket
-        (zeroSignFlagParameter (-x) hOpp oppositeParameter) Z).comp (GKModule.linearMap E.hom) =
+        (zeroSignFlagParameter (-x) hOpp oppositeParameter) Z).comp (Representations.linearMap E.hom) =
           M.parameterEvaluation (P).preservesBracket χ Z := by
   intro x hx hOpp oppositeParameter M χ Z
   have hneg : lemma47OriginalSplitElement (-x) = -lemma47OriginalSplitElement x := by
@@ -582,7 +581,7 @@ theorem zeroSignOppositeParabolicRay_exists_flagIso (S : Set.powersetCard (Fin r
     apply LieHom.ext
     intro X
     exact Subsingleton.elim _ _
-  have hiso := oppositeFlagComparison (-x) hOpp M χ rfl Z oppositeParameter hF rfl hπ
+  have hiso := zeroSignFlagPrincipal_exists_iso (-x) hOpp M χ rfl Z oppositeParameter hF rfl hπ
     (oppositeSplitParameter_diagonal oppositeParameter)
   with_reducible assumption
 

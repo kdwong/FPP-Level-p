@@ -94,11 +94,18 @@ theorem quaternionicResidualRegularFibreCoordinates_canonical_vector (v : (U).V)
       (ne_of_gt (quaternionicResidualRegularParameters_positive s i))
       (quaternionicResidualRegularParameters_square_injective s) v
 
+private theorem pair_coordinates {ι : Type} [DecidableEq ι] (a b : ι)
+    (hne : a ≠ b) (x : ι → ℂ) (y : ℂ × ℂ)
+    (h : x = Pi.single a y.1 + Pi.single b y.2) :
+    (x a, x b) = y := by
+  rw [h]
+  simp [Pi.single_apply, hne, Ne.symm hne]
+
 /-- The actual two defining coordinates of each inducing coefficient
 are the two positive axes in the prescribed canonical symplectic frame. -/
 theorem quaternionicResidualRegularFibreCoordinates_canonical (v : (U).V) :
     ((F) v.val (.inl (.inr (.inl i))), (F) v.val (.inl (.inr (.inr i)))) = (E) v := by
-  rw [quaternionicResidualRegularFibreCoordinates_canonical_vector]
-  simp
+  exact pair_coordinates _ _ (by simp) ((F) v.val) ((E) v)
+    (quaternionicResidualRegularFibreCoordinates_canonical_vector s m i v)
 
 end ClassicalFPP.SectionFive

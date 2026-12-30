@@ -152,7 +152,7 @@ universe v
 private theorem halfDensity_eq_trace_range
     {A₁ B₁ 𝔞 𝔩 : Type v} [CommRing A₁] [HopfAlgebra ℂ A₁] [CommRing B₁] [HopfAlgebra ℂ B₁]
     [LieRing 𝔞] [LieAlgebra ℂ 𝔞] [LieRing 𝔩] [LieAlgebra ℂ 𝔩]
-    {P₁ : PairCoordinates A₁ 𝔞} {L₁ : PairCoordinates B₁ 𝔩}
+    {P₁ : GKCoordinates A₁ 𝔞} [P₁.Presentation] {L₁ : GKCoordinates B₁ 𝔩} [L₁.Presentation]
     (D : OrdinaryInduction.NormalizedData P₁ L₁) (X : D.parabolicData.parabolic)
     (f : Module.End ℂ (LinearMap.range D.parabolicData.radicalEmbedding))
     (hf : ∀ z, (f z).val = ⁅X.val, z.val⁆) :

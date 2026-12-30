@@ -363,7 +363,7 @@ private local instance residualKilling : IsKilling ℝ (LieAlgebra.Symplectic.sp
 /-- On every real parabolic tangent the inflated residual coefficient acts
 through the differential of the actual residual symplectic projection. -/
 theorem lemma47SplitResidualModule_real_action
-    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates) (X : T.RealParabolicLie) :
+    (H : Representations (originalSymplecticCartanPair m).pairCoordinates) (X : T.RealParabolicLie) :
     let Y := lemma47OriginalSplitLeviProjection n axis
       (lemma47SplitRealParabolicTangent axis (T.parabolicRealLieEquiv X))
     let D := LieGroups.homLieDifferential (I := Chart P′) (J := Chart G₀)

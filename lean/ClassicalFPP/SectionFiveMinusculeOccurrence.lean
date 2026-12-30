@@ -43,10 +43,10 @@ local notation "U" => UniversalEnvelopingAlgebra ℂ 𝔤
 local notation "𝔈" => (Fin (n + 1) ⊕ Fin (n + 1) → ℂ)
 local notation "ι" => UniversalEnvelopingAlgebra.ι ℂ
 
-local instance : Module.Finite ℂ 𝔤 := inferInstance
-local instance : LieModule.IsTriangularizable ℂ 𝔥 𝔤 := inferInstance
-local instance : LieRingModule 𝔤 𝔈 := LieRingModule.compLieHom 𝔈 minusculeDefiningLieHom
-local instance : LieModule ℂ 𝔤 𝔈 := LieModule.compLieHom 𝔈 minusculeDefiningLieHom
+private local instance : Module.Finite ℂ 𝔤 := inferInstance
+private local instance : LieModule.IsTriangularizable ℂ 𝔥 𝔤 := inferInstance
+private local instance : LieRingModule 𝔤 𝔈 := LieRingModule.compLieHom 𝔈 minusculeDefiningLieHom
+private local instance : LieModule ℂ 𝔤 𝔈 := LieModule.compLieHom 𝔈 minusculeDefiningLieHom
 
 theorem exists_minuscule_tensor_highest
     {M : Type*} [AddCommGroup M] [Module ℂ M] [LieRingModule 𝔤 M] [LieModule ℂ 𝔤 M]

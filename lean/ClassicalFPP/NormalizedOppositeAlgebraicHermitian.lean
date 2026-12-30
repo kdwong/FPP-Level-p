@@ -16,8 +16,8 @@ universe u
 variable {A₀ B g₀ : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀]
   [IsKilling ℂ (ℂ ⊗[ℝ] g₀)] [CommRing B] [HopfAlgebra ℂ B]
-  {P : CartanPair A₀ g₀} (Q : ProperThetaStableParabolic P B)
-  (hP : P.AdjointDefinedOverReal) (Z : GKModule.{u} Q.leviPair)
+  {P : CartanPair A₀ g₀} [P.pairCoordinates.Presentation] (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation]
+  (hP : P.AdjointDefinedOverReal) (Z : Representations.{u} Q.leviPair)
 
 local notation "𝔤" => ℂ ⊗[ℝ] g₀
 local notation "I" => Q.oppositeInducedPair (Q.normalizedLevi Z)
@@ -59,23 +59,23 @@ theorem exists_nondegenerate_normalizedOppositeAlgebraicHermitian :
 
 variable (hB : AlgebraicPointsSeparate B)
 
-local notation "D" => GKModule.restrictedHermitianDual (I) γ hB Q.ambient_preservesBracket
-local notation "ev" => GKModule.restrictedHermitianEvaluation (I) γ hB Q.ambient_preservesBracket
+local notation "D" => Representations.restrictedHermitianDual (I) γ hB Q.ambient_preservesBracket
+local notation "ev" => Representations.restrictedHermitianEvaluation (I) γ hB Q.ambient_preservesBracket
 
 set_option maxHeartbeats 750000 in
 /-- The weakly good normalized form embeds the induced module in its rational
 Hermitian dual and recovers the inducing form by evaluation. -/
 theorem exists_injective_normalizedOppositeHermitianMap :
-    ∃ F : (I) ⟶ D, Function.Injective (GKModule.linearMap F) ∧
-      ∀ v w, ev (GKModule.linearMap F (j w)) (j v) = b.toForm v w := by
+    ∃ F : (I) ⟶ D, Function.Injective (Representations.linearMap F) ∧
+      ∀ v w, ev (Representations.linearMap F (j w)) (j v) = b.toForm v w := by
   obtain ⟨H, hH, hbase⟩ :=
     Q.exists_nondegenerate_normalizedOppositeAlgebraicHermitian hP Z lam hgood hχ b hb
-  refine ⟨GKModule.formToRestrictedHermitianDual (I) γ hB Q.ambient_preservesBracket H.toForm
+  refine ⟨Representations.formToRestrictedHermitianDual (I) γ hB Q.ambient_preservesBracket H.toForm
       H.lieInvariant H.compactInvariant, ?_, ?_⟩
-  · exact GKModule.formToRestrictedHermitianDual_injective (I) γ hB Q.ambient_preservesBracket
+  · exact Representations.formToRestrictedHermitianDual_injective (I) γ hB Q.ambient_preservesBracket
       H.toForm H.lieInvariant H.compactInvariant hH
   · intro v w
-    exact (GKModule.formToRestrictedHermitianDual_evaluation (I) γ hB Q.ambient_preservesBracket
+    exact (Representations.formToRestrictedHermitianDual_evaluation (I) γ hB Q.ambient_preservesBracket
       H.toForm H.lieInvariant H.compactInvariant (j v) (j w)).trans (hbase v w)
 
 end ClassicalFPP.ProperThetaStableParabolic

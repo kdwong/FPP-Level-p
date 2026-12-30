@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.RestrictedParameterLift
+import AlgebraicFPP.Symplectic.RestrictedParameterAction
 import ClassicalFPP.SectionFiveExchangeAmbientParabolic
 
 /-! The normalized adjacent exchange and its Casimir transition in arbitrary rank. -/
@@ -16,6 +18,89 @@ set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFive
 attribute [local instance 100] LieRing.ofAssociativeRing
+
+private theorem restricted_exchange_evaluation
+    {A₀ B g₀ l : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
+    [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
+    [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
+    [CommRing B] [HopfAlgebra ℂ B] [LieRing l] [LieAlgebra ℂ l]
+    (P : CartanPair A₀ g₀) [P.pairCoordinates.Presentation]
+    (M : GKCoordinates B l) [M.Presentation]
+    (N : OrdinaryInduction.NormalizedData P.pairCoordinates M)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{0} M)
+    (i : exchangeMatrix (Fin 2) →ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] g₀))
+    (k : exchangeUpperParabolic →ₗ⁅ℂ⁆ N.parabolicData.parabolic)
+    (hk : ∀ X, (k X).val = i X.val)
+    {V : Type*} [AddCommGroup V] [Module ℂ V]
+    [LieRingModule exchangeLie V] [LieModule ℂ exchangeLie V]
+    (f : V →ₗ[ℂ] (P.ordinaryMember M N χ Z).V) :
+    let d : exchangeUpperParabolic →ₗ⁅ℂ⁆ Module.End ℂ Z.V :=
+      (pairCharacterTwist χ (N.inflationFunctor.obj Z)).action.comp k
+    let T := P.restrictedInductionLift M N χ Z exchangeUpperParabolic i k hk
+    let π := (P.ordinaryMember M N χ Z).action.comp i
+    exchangeCoinducedEvaluatedAction d (T.comp f) =
+      (N.parameterEvaluation P.preservesBracket χ Z).comp
+        ((TensorProduct.lift π.toLinearMap).comp
+          (TensorProduct.map (exchangeNoncompact (Fin 2)).incl.toLinearMap f)) := by
+  intro d T π
+  apply TensorProduct.ext'
+  intro Y v
+  exact (congrArg (EnvelopingCoinduction.counit exchangeUpperParabolic d)
+    (P.restrictedInductionLift_action M N χ Z exchangeUpperParabolic i k hk Y.val (f v)).symm).trans
+    (P.restrictedInductionLift_counit M N χ Z exchangeUpperParabolic i k hk (π Y.val (f v)))
+
+set_option maxHeartbeats 880000 in
+private theorem restricted_exchange_transition
+    {A₀ B g₀ l : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
+    [LieRing g₀] [LieAlgebra ℝ g₀] [FiniteDimensional ℝ g₀]
+    [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
+    [CommRing B] [HopfAlgebra ℂ B] [LieRing l] [LieAlgebra ℂ l]
+    (P : CartanPair A₀ g₀) [P.pairCoordinates.Presentation]
+    (M : GKCoordinates B l) [M.Presentation]
+    (N : OrdinaryInduction.NormalizedData P.pairCoordinates M)
+    (χ : PairCharacter N.parabolicData.parabolicPair) (Z : Representations.{0} M)
+    (i : exchangeMatrix (Fin 2) →ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] g₀))
+    (k : exchangeUpperParabolic →ₗ⁅ℂ⁆ N.parabolicData.parabolic)
+    (hk : ∀ X, (k X).val = i X.val)
+    {U : Type*} [AddCommGroup U] [Module ℂ U]
+    [LieRingModule exchangeLie U] [LieModule ℂ exchangeLie U]
+    (r cU cT : ℂ)
+    (hD : ∀ z : Z.V,
+      (pairCharacterTwist χ (N.inflationFunctor.obj Z)).action (k exchangeUpperSplit) z =
+        (2 * (r + 2)) • z)
+    (hN : ∀ X : exchangeUpperNilradical, ∀ z : Z.V,
+      (pairCharacterTwist χ (N.inflationFunctor.obj Z)).action
+        (k (LieSubalgebra.inclusion exchangeUpperNilradical_le X)) z = 0)
+    (j : U →ₗ[ℂ] (P.ordinaryMember M N χ Z).V)
+    (hK : ∀ (X : exchangeLie) (u : U),
+      (P.ordinaryMember M N χ Z).action (i X.val) (j u) = j ⁅X, u⁆)
+    (hU : ∀ u : U, exchangeCompactCasimir u = cU • u)
+    {T : Type*} [AddCommGroup T] [Module ℂ T]
+    [LieRingModule exchangeLie T] [LieModule ℂ exchangeLie T]
+    (b : T →ₗ⁅ℂ,exchangeLie⁆ (exchangeNoncompact (Fin 2) ⊗[ℂ] U))
+    (hT : ∀ t : T, exchangeCompactCasimir t = cT • t) (t : T) :
+    let π := (P.ordinaryMember M N χ Z).action.comp i
+    let ev := N.parameterEvaluation P.preservesBracket χ Z
+    ev ((TensorProduct.lift π.toLinearMap)
+      (TensorProduct.map (exchangeNoncompact (Fin 2)).incl.toLinearMap j (b t))) =
+      (r + (cT - cU) / 2) • exchangeTraceCoefficient (ev.comp j) (b t) := by
+  intro π ev
+  let D := (pairCharacterTwist χ (N.inflationFunctor.obj Z)).action.comp k
+  let L := P.restrictedInductionLift M N χ Z exchangeUpperParabolic i k hk
+  have hK' (X : exchangeLie) (u : U) :
+      EnvelopingCoinduction.action exchangeUpperParabolic D X.val (L.comp j u) =
+        L.comp j ⁅X,u⁆ :=
+    (P.restrictedInductionLift_action M N χ Z exchangeUpperParabolic i k hk X.val (j u)).symm.trans
+      (congrArg L (hK X u))
+  have he : (EnvelopingCoinduction.counit exchangeUpperParabolic D).comp (L.comp j) =
+      ev.comp j := LinearMap.ext fun u ↦
+    P.restrictedInductionLift_counit M N χ Z exchangeUpperParabolic i k hk (j u)
+  have hh := exchangeCoinducedEvaluatedAction_transition D r cU cT hD hN
+    (L.comp j) hK' hU b hT t
+  exact (LinearMap.congr_fun (restricted_exchange_evaluation P M N χ Z i k hk j) (b t)).symm.trans
+    (hh.trans (congrArg (fun F : U →ₗ[ℂ] Z.V ↦
+      (r + (cT - cU) / 2) • exchangeTraceCoefficient F (b t)) he))
+
 attribute [local irreducible] quaternionicResidualOrdinarySymmetricCoefficient
 attribute [local irreducible] quaternionicLieCentralizerHopfIdeal
   TauCeti.GeneralLinear.coordinateHopfAlgebra
@@ -49,6 +134,8 @@ private local instance : CommRing Coord := inferInstance
 private local instance : Algebra ℂ Coord := inferInstance
 private local instance : Module ℂ Coord := Algebra.toModule
 private local instance : HopfAlgebra ℂ Coord := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d₀).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d₀
 
 -- Both actions are compared through their evaluation theorems.
 attribute [local irreducible] quaternionicResidualOrdinaryNormalizedData
@@ -69,52 +156,35 @@ def exchangeAmbientRestrictedStandardAction (lam : Weight s) (x : Fin s → ℝ)
 
 /-- The original normalized evaluation intertwines the embedded upper
 exchange parabolic, by the existing normalized induction identity. -/
-theorem exchangeAmbientEvaluation_parabolic
-    (horder : Antitone (fun i ↦ d₀ (e i))) (lam : Weight s) (x : Fin s → ℝ)
-    (X : exchangeUpperParabolic) (w : (S lam x).V) :
-    (ev lam x) (exchangeAmbientRestrictedStandardAction s m e lam x X.val w) =
-      exchangeAmbientNormalizedInducingAction s m e horder lam x X ((ev lam x) w) := by
-  let Y := exchangeAmbientNormalizedParabolicHom s m e horder X
-  change (ev lam x) ((S lam x).action Y.val w) = (W lam x).action Y ((ev lam x) w)
-  exact ((N).parameterEvaluation_action (P).preservesBracket (χ lam x) (Z lam) Y w).trans
-    ((N).parameterFibre_action (χ lam x) (Z lam) Y ((ev lam x) w)).symm
+abbrev exchangeAmbientEvaluation_parabolic
+    (horder : Antitone (fun i ↦ d₀ (e i))) (lam : Weight s) (x : Fin s → ℝ) :=
+  (P).restricted_parameter_action (quaternionicResidualOrdinaryLeviPair s m d₀)
+    (N) (χ lam x) (Z lam) exchangeUpperParabolic (exchangeAmbientLieHom s m e)
+    (exchangeAmbientNormalizedParabolicHom s m e horder)
+    (exchangeAmbientNormalizedParabolicHom_val s m e horder)
 
 /-- The original standard module maps to the actual exchange coinduction
 through the established adjunction. No comparison map is assumed. -/
-def exchangeAmbientToLocalCoinduction
-    (horder : Antitone (fun i ↦ d₀ (e i))) (lam : Weight s) (x : Fin s → ℝ) :
-    (S lam x).V →ₗ[ℂ] envelopingCoinduced exchangeUpperParabolic
-      (exchangeAmbientNormalizedInducingAction s m e horder lam x) :=
-  EnvelopingCoinduction.lift exchangeUpperParabolic
-    (exchangeAmbientNormalizedInducingAction s m e horder lam x)
-    (exchangeAmbientRestrictedStandardAction s m e lam x) (ev lam x)
-    (exchangeAmbientEvaluation_parabolic s m e horder lam x)
+abbrev exchangeAmbientToLocalCoinduction
+    (horder : Antitone (fun i ↦ d₀ (e i))) (lam : Weight s) (x : Fin s → ℝ) :=
+  (P).restrictedInductionLift (quaternionicResidualOrdinaryLeviPair s m d₀)
+    (N) (χ lam x) (Z lam) exchangeUpperParabolic (exchangeAmbientLieHom s m e)
+    (exchangeAmbientNormalizedParabolicHom s m e horder)
+    (exchangeAmbientNormalizedParabolicHom_val s m e horder)
 
-theorem exchangeAmbientToLocalCoinduction_evaluation
-    (horder : Antitone (fun i ↦ d₀ (e i))) (lam : Weight s) (x : Fin s → ℝ)
-    (w : (S lam x).V) :
-    EnvelopingCoinduction.counit exchangeUpperParabolic
-      (exchangeAmbientNormalizedInducingAction s m e horder lam x)
-      (exchangeAmbientToLocalCoinduction s m e horder lam x w) = (ev lam x) w := by
-  unfold exchangeAmbientToLocalCoinduction
-  exact EnvelopingCoinduction.counit_lift exchangeUpperParabolic
-    (exchangeAmbientNormalizedInducingAction s m e horder lam x)
-    (exchangeAmbientRestrictedStandardAction s m e lam x) (ev lam x)
-    (exchangeAmbientEvaluation_parabolic s m e horder lam x) w
+abbrev exchangeAmbientToLocalCoinduction_evaluation
+    (horder : Antitone (fun i ↦ d₀ (e i))) (lam : Weight s) (x : Fin s → ℝ) :=
+  (P).restrictedInductionLift_counit (quaternionicResidualOrdinaryLeviPair s m d₀)
+    (N) (χ lam x) (Z lam) exchangeUpperParabolic (exchangeAmbientLieHom s m e)
+    (exchangeAmbientNormalizedParabolicHom s m e horder)
+    (exchangeAmbientNormalizedParabolicHom_val s m e horder)
 
-theorem exchangeAmbientToLocalCoinduction_action
-    (horder : Antitone (fun i ↦ d₀ (e i))) (lam : Weight s) (x : Fin s → ℝ)
-    (Y : exchangeMatrix (Fin 2)) (w : (S lam x).V) :
-    exchangeAmbientToLocalCoinduction s m e horder lam x
-        (exchangeAmbientRestrictedStandardAction s m e lam x Y w) =
-      EnvelopingCoinduction.action exchangeUpperParabolic
-        (exchangeAmbientNormalizedInducingAction s m e horder lam x) Y
-        (exchangeAmbientToLocalCoinduction s m e horder lam x w) := by
-  unfold exchangeAmbientToLocalCoinduction
-  exact EnvelopingCoinduction.lift_intertwines exchangeUpperParabolic
-    (exchangeAmbientNormalizedInducingAction s m e horder lam x)
-    (exchangeAmbientRestrictedStandardAction s m e lam x) (ev lam x)
-    (exchangeAmbientEvaluation_parabolic s m e horder lam x) Y w
+abbrev exchangeAmbientToLocalCoinduction_action
+    (horder : Antitone (fun i ↦ d₀ (e i))) (lam : Weight s) (x : Fin s → ℝ) :=
+  (P).restrictedInductionLift_action (quaternionicResidualOrdinaryLeviPair s m d₀)
+    (N) (χ lam x) (Z lam) exchangeUpperParabolic (exchangeAmbientLieHom s m e)
+    (exchangeAmbientNormalizedParabolicHom s m e horder)
+    (exchangeAmbientNormalizedParabolicHom_val s m e horder)
 
 variable {U : Type*} [AddCommGroup U] [Module ℂ U]
 local notation "p" => exchangeNoncompact (Fin 2)
@@ -125,24 +195,20 @@ def exchangeAmbientEvaluatedAction (lam : Weight s) (x : Fin s → ℝ)
     (exchangeAmbientRestrictedStandardAction s m e lam x).toLinearMap).comp
       (TensorProduct.map (p).incl.toLinearMap j))
 
-theorem exchangeAmbientToLocalCoinduction_evaluated_action
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] exchangeAmbientEvaluatedAction exchangeAmbientRestrictedStandardAction
+
+abbrev exchangeAmbientToLocalCoinduction_evaluated_action
     [LieRingModule exchangeLie U] [LieModule ℂ exchangeLie U]
     (horder : Antitone (fun i ↦ d₀ (e i))) (lam : Weight s) (x : Fin s → ℝ)
-    (j : U →ₗ[ℂ] (S lam x).V) :
-    exchangeCoinducedEvaluatedAction
-        (exchangeAmbientNormalizedInducingAction s m e horder lam x)
-        ((exchangeAmbientToLocalCoinduction s m e horder lam x).comp j) =
-      exchangeAmbientEvaluatedAction s m e lam x j := by
-  apply TensorProduct.ext'
-  intro Y u
-  rw [exchangeCoinducedEvaluatedAction_tmul]
-  simp only [exchangeAmbientEvaluatedAction, LinearMap.comp_apply, TensorProduct.map_tmul,
-    TensorProduct.lift.tmul, LieHom.coe_toLinearMap, LieSubmodule.incl_apply]
-  exact (congrArg (EnvelopingCoinduction.counit exchangeUpperParabolic
-    (exchangeAmbientNormalizedInducingAction s m e horder lam x))
-      (exchangeAmbientToLocalCoinduction_action s m e horder lam x Y.val (j u)).symm).trans
-        (exchangeAmbientToLocalCoinduction_evaluation s m e horder lam x
-          (exchangeAmbientRestrictedStandardAction s m e lam x Y.val (j u)))
+    (j : U →ₗ[ℂ] (S lam x).V) :=
+  restricted_exchange_evaluation (P) (quaternionicResidualOrdinaryLeviPair s m d₀)
+    (N) (χ lam x) (Z lam) (exchangeAmbientLieHom s m e)
+    (exchangeAmbientNormalizedParabolicHom s m e horder)
+    (exchangeAmbientNormalizedParabolicHom_val s m e horder) j
 
 set_option maxHeartbeats 800000 in
 /-- The original adjacent exchange transition in arbitrary ambient
@@ -172,30 +238,13 @@ theorem exchangeAmbientEvaluatedAction_transition
     have hij : ((e 1).val : ℝ) < ((e 0).val : ℝ) := by
       exact_mod_cast (show (e 1).val < (e 0).val by omega)
     exact add_lt_add_of_lt_of_le hij le_rfl
-  let D := exchangeAmbientNormalizedInducingAction s m e horder.antitone lam x
-  let j' := (exchangeAmbientToLocalCoinduction s m e horder.antitone lam x).comp j
-  have hK' (X : exchangeLie) (u : U) :
-      EnvelopingCoinduction.action exchangeUpperParabolic D X.val (j' u) = j' ⁅X, u⁆ := by
-    change EnvelopingCoinduction.action exchangeUpperParabolic D X.val
-        (exchangeAmbientToLocalCoinduction s m e horder.antitone lam x (j u)) = _
-    exact (exchangeAmbientToLocalCoinduction_action s m e horder.antitone lam x
-      X.val (j u)).symm.trans
-        (congrArg (exchangeAmbientToLocalCoinduction s m e horder.antitone lam x) (hK X u))
-  have he : (EnvelopingCoinduction.counit exchangeUpperParabolic D).comp j' =
-      (ev lam x).comp j := by
-    apply LinearMap.ext
-    intro u
-    exact exchangeAmbientToLocalCoinduction_evaluation s m e horder.antitone lam x (j u)
-  have h := exchangeCoinducedEvaluatedAction_transition D
+  exact restricted_exchange_transition (P) (quaternionicResidualOrdinaryLeviPair s m d₀)
+    (N) (χ lam x) (Z lam) (exchangeAmbientLieHom s m e)
+    (exchangeAmbientNormalizedParabolicHom s m e horder.antitone)
+    (exchangeAmbientNormalizedParabolicHom_val s m e horder.antitone)
     ((x (e 0) : ℂ) - (x (e 1) : ℂ)) cU cT
     (exchangeAmbientNormalizedInducingAction_adjacent_split s m e horder.antitone hadj lam x)
-    (exchangeAmbientNormalizedInducingAction_nil s m e horder lam x) j' hK' hU i hT t
-  exact (LinearMap.congr_fun
-    (exchangeAmbientToLocalCoinduction_evaluated_action s m e horder.antitone lam x j)
-      (i t)).symm.trans
-        (h.trans (congrArg (fun F : U →ₗ[ℂ] (Z lam).V ↦
-          ((x (e 0) : ℂ) - (x (e 1) : ℂ) + (cT - cU) / 2) •
-            exchangeTraceCoefficient F (i t)) he))
+    (exchangeAmbientNormalizedInducingAction_nil s m e horder lam x) j hK hU i hT t
 
 end NormalizedCoefficient
 

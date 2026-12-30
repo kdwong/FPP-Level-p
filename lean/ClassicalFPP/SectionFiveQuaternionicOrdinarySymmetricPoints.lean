@@ -33,6 +33,8 @@ private local instance : CommRing B := inferInstance
 private local instance : Algebra ℂ B := inferInstance
 private local instance : Module ℂ B := Algebra.toModule
 private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 private local instance : FiniteDimensional ℂ (U).V :=
   quaternionicResidualOrdinaryFibreDefiningModule_finite s m d (d i)
 
@@ -42,7 +44,7 @@ theorem quaternionicResidualOrdinarySymmetricLineCoordinates_atPoint
     (p : B →ₐ[ℂ] ℂ) (v : (Z).V) :
     (C) (atPoint p (Z).coaction v) =
       symmetricPowerLinearMap ((E).conj (atPoint p (U).coaction)) k ((C) v) :=
-  GKModule.symmetricHomogeneousCoordinatesEquiv_atPoint (P := M) U E k p v
+  Representations.symmetricHomogeneousCoordinatesEquiv_atPoint (P := M) U E k p v
 
 /-- The compensating continuous parameter disappears at every point
 of the full actual compact inducing group. -/

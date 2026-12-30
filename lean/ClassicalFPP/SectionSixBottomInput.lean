@@ -1,3 +1,4 @@
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionSixRootGradingSign
 import ClassicalFPP.SectionSixLemma61
 import ClassicalFPP.SectionSixFactorTransfer
@@ -7,6 +8,7 @@ import ClassicalFPP.SectionSixRestrictedRootSets
 /-! The lowest-type correspondence at the content grading. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Representation UniversalEnvelopingAlgebra Langlands.RealCoveringGroups
   ClassicalFPP.RationalComodule
 open scoped TensorProduct Classical
@@ -18,8 +20,6 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionSix
-
-
 
 open Module LieAlgebra
 private theorem grading_orthogonality {a b ε δ : ℕ}
@@ -65,8 +65,8 @@ private theorem grading_metric {I E H : Type} [Fintype I] [DecidableEq I]
 private theorem root_grading_metric {A B g I E : Type} [CommRing A] [HopfAlgebra ℝ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℝ g]
     [FiniteDimensional ℝ g] [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)]
-    [Fintype I] [DecidableEq I] {P : CartanPair A g} {D : CompactWeightData P}
-    {Q : ProperThetaStableParabolic P B} (C : BottomLayerCartan D Q)
+    [Fintype I] [DecidableEq I] {P : CartanPair A g} [ρP : P.pairCoordinates.Presentation] {D : CompactWeightData P}
+    {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
     (e : Basis I ℂ (Dual ℂ D.h))
     (hd : ∀ i j, D.weightForm (e i) (e i) = D.weightForm (e j) (e j))
     (hoff : Nonempty E ∨ 3 ≤ Fintype.card I →
@@ -84,10 +84,10 @@ variable {a b ε δ : ℕ} [Subsingleton (Fin ε)] [Subsingleton (Fin δ)]
   [FiniteDimensional ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
   [IsSemisimple ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
   [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
-  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b)))
+  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))) [ρP : P.pairCoordinates.Presentation]
   (hθ : P.theta = signatureRealCartan (Fin ε) (Fin a) (Fin δ) (Fin b))
-  {B V : Type} [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
-  (D : CompactWeightData P) (Q : ProperThetaStableParabolic P B) (C : BottomLayerCartan D Q)
+  {B : Type} [CommRing B] [HopfAlgebra ℂ B]
+  (D : CompactWeightData P) (Q : ProperThetaStableParabolic P B) [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
   (hD : D.h = signatureStandardCompactCartan (Fin ε) (Fin a) (Fin δ) (Fin b) P)
 
 local notation "basis₀" => signatureChosenCompactDualBasis (Fin ε) (Fin a) (Fin δ) (Fin b) P D hθ hD
@@ -115,13 +115,13 @@ variable {α : Weight a} {β : Weight b}
   (hα : Antitone α) (hβ : Antitone β)
   (hdom : C.Dominant (fun _ ↦ True) (integralRows (signatureChosenCompactDualBasis (Fin ε) (Fin a) (Fin δ) (Fin b) P D hθ hD) α β + (2 : ℂ) • D.rho))
   (hg : ∀ i, ((signatureChosenCompactDualBasis (Fin ε) (Fin a) (Fin δ) (Fin b) P D hθ hD) i C.compactGrading).re = integralContents α β ε δ (.inl i))
-  (X : HarishChandraAction P V) (μ : CompactType A₀)
-  (hX : X.IsIrreducible) (hlow : D.IsLowest X.compactAction μ)
+  (X : HC.{0} ρP.pair) (μ : CompactType A₀)
+  (hX : (ABPTV.inCoordinates ρP X).IsIrreducible) (hlow : D.IsLowest (ABPTV.inCoordinates ρP X).coaction μ)
   (hμ : D.IsHighestWeight μ (integralRows (signatureChosenCompactDualBasis (Fin ε) (Fin a) (Fin δ) (Fin b) P D hθ hD) α β))
 
 /-- The dependent input to Theorem 2.3, with the actual compact
 projection and the containment of the corresponding parabolic proved. -/
-def signatureBottomInput : BottomLayerInput C X := by
+def signatureBottomInput : ABPTV.BottomLayerInput C X := by
   let w := integralRows (basis₀) α β
   let c : Fin a ⊕ Fin b → ℝ := Sum.elim (rowContent α β ε δ 0) (rowContent β α δ ε 0)
   have hw : C.compactDominant w :=

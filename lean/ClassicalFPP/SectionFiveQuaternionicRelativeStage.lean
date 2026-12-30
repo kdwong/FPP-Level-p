@@ -1,73 +1,20 @@
-import ClassicalFPP.SectionFiveQuaternionicFamilyTransport
-import ClassicalFPP.SectionFiveQuaternionicFamilyParabolic
-import ClassicalFPP.CorestrictionTensor
-import ClassicalFPP.SectionFiveExchangeHighestCasimir
-import ClassicalFPP.SectionFiveQuaternionicMovingReference
-import ClassicalFPP.SectionFiveQuaternionicOrdinaryTensorFactorAction
-import ClassicalFPP.SectionFiveQuaternionicOrdinaryFiniteMultiplicity
-import ClassicalFPP.SectionFiveQuaternionicCompactRealPair
-import ClassicalFPP.SectionFiveExchangeReverseFibre
-import ClassicalFPP.SectionFiveExchangeLowestFrobenius
-import ClassicalFPP.SectionFiveExchangeOrderedCasimir
-import ClassicalFPP.SectionFiveQuaternionicEndLineCorrection
-import ClassicalFPP.SectionFiveQuaternionicSelectedDeformation
-import ClassicalFPP.SectionFiveQuaternionicProposition52
-import ClassicalFPP.SectionFiveQuaternionicMovingActionCore
-import ClassicalFPP.SectionThreeAlgebraicDeformation
-import ClassicalFPP.SectionThreeSelectedQuotientForm
-import ClassicalFPP.SectionFiveQuaternionicKnappSteinInput
+import AlgebraicFPP.Symplectic.QuaternionicCoarseData
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryCanonicalLevi
-import ClassicalFPP.SectionFiveQuaternionicOrdinaryCompactPointSeparation
-import ClassicalFPP.SectionFiveQuaternionicOrdinaryMatrixTrace
-import ClassicalFPP.SectionFiveQuaternionicOrdinaryCoefficientInduction
-import ClassicalFPP.SectionFiveExchangeSignedDegree
-import ClassicalFPP.SectionFiveExchangeComplementCartan
-import ClassicalFPP.SectionFiveExchangeAmbientCore
-import ClassicalFPP.SectionFiveQuaternionicFirstEndCore
-import ClassicalFPP.SectionFiveQuaternionicEndFrobeniusTypes
-import ClassicalFPP.SectionFiveQuaternionicDefiningIrreducible
-import ClassicalFPP.SectionFiveQuaternionicCompactFactorPoints
-import ClassicalFPP.SectionFiveQuaternionicCompactness
-import ClassicalFPP.SectionFiveQuaternionicProductDecompositionAllRanks
-import ClassicalFPP.SectionFiveQuaternionicFactorHighestAllRanks
-import ClassicalFPP.SectionFiveQuaternionicFrobeniusDetectingFactor
-import ClassicalFPP.SectionFiveQuaternionicOrdinarySymplecticAction
-import ClassicalFPP.SectionFiveQuaternionicOrdinaryCompactProductIntertwiners
-import ClassicalFPP.SectionFiveQuaternionicOrdinaryRestriction
-import ClassicalFPP.SectionFiveQuaternionicUntwistedHighestLift
-import ClassicalFPP.SectionFiveQuaternionicLocalFrobeniusRestriction
-import ClassicalFPP.SectionFiveQuaternionicDetectedLocalTypes
-import ClassicalFPP.RationalKillingFixed
-import ClassicalFPP.RationalCompactGKModule
-import TauCeti.Algebra.Lie.Sl2.Classification
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.WeylWeightMultiplicity
-import ClassicalFPP.SymplecticFiniteDiagonalKilling
-import ClassicalFPP.SectionFourLemma47ParabolicTangent
+import ClassicalFPP.SectionFiveQuaternionicFamilyParabolic
 import ClassicalFPP.OrdinaryInductionKernelTrace
-import ClassicalFPP.OrdinaryInductionStages
-import ClassicalFPP.SectionFourContentStagesRelativeData
 import ClassicalFPP.SectionFourFilteredDeterminant
-import ClassicalFPP.SectionFourPairCoordinateTransport
 import ClassicalFPP.SectionFourSplitFlagCrossings
-import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Data.Fin.Rev
-import Mathlib.Order.Preorder.Finite
-import Mathlib.Order.Interval.Finset.Fin
-import Mathlib.Algebra.Group.End
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.Tactic.Module
-import ClassicalFPP.TensorColinearFactor
-import ClassicalFPP.SectionFiveInductionMultiplicity
+import ClassicalFPP.SectionFourLemma47ParabolicTangent
+import ClassicalFPP.SectionFiveQuaternionicOrdinaryRestriction
+
 noncomputable section
 open CategoryTheory CategoryTheory.Limits LieAlgebra Representation UniversalEnvelopingAlgebra
 open Langlands.RealCoveringGroups ClassicalFPP.SectionSix ClassicalFPP.RationalComodule
 open ClassicalFPP.SectionFour
-open AlgebraicGeometry Scheme Langlands.AlgebraicGeometry
-open scoped TensorProduct CategoryTheory.MonObj BigOperators Quaternion DirectSum
+open scoped TensorProduct CategoryTheory.MonObj BigOperators Classical
 
 set_option autoImplicit false
 set_option quotPrecheck false
-set_option Elab.async false
 set_option cleanup.letToHave false
 set_option maxRecDepth 4096
 set_option backward.isDefEq.respectTransparency true
@@ -124,7 +71,7 @@ private theorem halfDensity_of_nested_projections
     {A B C g h l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [CommRing C] [HopfAlgebra ℂ C] [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
     [LieRing h] [LieAlgebra ℂ h] [FiniteDimensional ℂ h] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {Q : PairCoordinates B h} {K : PairCoordinates C l}
+    {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B h} [Q.Presentation] {K : GKCoordinates C l} [K.Presentation]
     (F : OrdinaryInduction.NormalizedData P K) (O : OrdinaryInduction.NormalizedData P Q)
     (I : OrdinaryInduction.NormalizedData Q K)
     (a : F.parabolicData.parabolic →ₗ⁅ℂ⁆ O.parabolicData.parabolic)
@@ -198,8 +145,8 @@ private theorem relative_stage_in_split_coordinates
     {A B C g J : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [CommRing C] [HopfAlgebra ℂ C] [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
     [Fintype J] [DecidableEq J]
-    {P : PairCoordinates A g} {Lc Lf : LieSubalgebra ℂ g}
-    {Kc : PairCoordinates B Lc} {Kf : PairCoordinates C Lf}
+    {P : GKCoordinates A g} [P.Presentation] {Lc Lf : LieSubalgebra ℂ g}
+    {Kc : GKCoordinates B Lc} [Kc.Presentation] {Kf : GKCoordinates C Lf} [Kf.Presentation]
     (O : OrdinaryInduction.NormalizedData P Kc) (N : OrdinaryInduction.NormalizedData P Kf)
     (stage : OrdinaryKnappSteinCoarseStage P Lc Lf Kc Kf O N)
     (e : g ≃ₗ⁅ℂ⁆ LieAlgebra.Symplectic.sp J ℂ) (d c : J → ℝ)
@@ -306,7 +253,7 @@ private theorem span_in_coarse_levi {g : Type} [LieRing g] [LieAlgebra ℂ g]
   exact Subtype.ext ((congrArg (fun u : g ↦ y + u) he).trans hyz)
 
 
-set_option maxHeartbeats 30000000 in
+set_option maxHeartbeats 2900000 in
 /-- For a nonnegative monotone exponent, the fine parabolic induces a
 relative parabolic in its Levi. The projections commute, the half-densities
 add, and the relative parabolic and the compact Lie algebra span the Levi. -/

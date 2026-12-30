@@ -13,6 +13,19 @@ set_option maxHeartbeats 800000
 
 namespace ClassicalFPP.SectionFive
 
+theorem restricted_span_mem {K G V W : Type} [Monoid K] [Monoid G]
+    [AddCommGroup V] [Module ℂ V] (π : G →* Module.End ℂ V) (ι : K →* G) (b : W → V)
+    (R : Submodule ℂ V)
+    (hR : R = Submodule.span ℂ (Set.range (fun p : K × W ↦ π (ι p.1) (b p.2))))
+    (k : K) {v : V} (hv : v ∈ R) : π (ι k) v ∈ R := by
+  subst R
+  let M := Submodule.span ℂ (Set.range (fun p : K × W ↦ π (ι p.1) (b p.2)))
+  have he : M ≤ M.comap (π (ι k)) := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨⟨h,w⟩,rfl⟩
+    exact Submodule.subset_span ⟨(k*h,w),by simp only [map_mul,Module.End.mul_apply]⟩
+  exact he hv
+
 variable (m : ℕ) (x : ℝ)
 local notation "E" => EuclideanSpace ℝ (Fin (m + 1) × Fin 4)
 local notation "S" => sphere (0 : E) 1
@@ -47,16 +60,14 @@ theorem endQuaternionEndFirstSpace_generator (k : K) (w : ℍ) :
       (endQuaternionEndVariation x (EuclideanSpace.single (0, 0) 1 : E) w) ∈
         endQuaternionEndFirstSpace m x := Submodule.subset_span ⟨(k, w), rfl⟩
 
-theorem endQuaternionEndFirstSpace_stable (k : K) {f : C(S, ℍ)}
-    (hf : f ∈ endQuaternionEndFirstSpace m x) :
-    endQuaternionInducedRepresentation x (endQuaternionCompactEmbedding k) f ∈
-      endQuaternionEndFirstSpace m x := by
-  have h : endQuaternionEndFirstSpace m x ≤ (endQuaternionEndFirstSpace m x).comap
-      (endQuaternionInducedRepresentation x (endQuaternionCompactEmbedding k)) := by
-    apply Submodule.span_le.mpr
-    rintro _ ⟨⟨h, w⟩, rfl⟩
-    exact Submodule.subset_span ⟨(k * h, w), by simp only [map_mul, Module.End.mul_apply]⟩
-  exact h hf
+abbrev endQuaternionEndFirstSpace_stable :=
+  restricted_span_mem («K» := K) (G := endQuaternionRankOneGroup (m + 1))
+    (V := C(S, ℍ)) (W := ℍ)
+    (endQuaternionInducedRepresentation (d := m + 1) x)
+    (endQuaternionCompactEmbedding (d := m + 1))
+    (endQuaternionEndVariation (d := m + 1) x (EuclideanSpace.single (0, 0) 1 : E))
+    (endQuaternionEndFirstSpace m x) rfl
+
 
 theorem endQuaternionEndFirstSpace_axis (hx : x + m ≠ 0) (w : ℍ) :
     star (endQuaternionContinuous (d := m + 1) 0) * ContinuousMap.const S w ∈

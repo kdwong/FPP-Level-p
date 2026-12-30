@@ -47,4 +47,4 @@ The deformation $x_i(v)=x_i+v\mathbf1_I(i)$, $v\geq0$, satisfies [Theorem 3.12](
 
 The deformation and its transfer use the normalized quaternionic intertwining operators. The estimate on every fixed index is required even if its compact degree is zero or one.
 
-[`quaternionic_proposition53_deformation`](../../../../../lean/ClassicalFPP/SectionFiveQuaternionicProposition53.lean#L44) · [`quaternionic_proposition53_first_level`](../../../../../lean/ClassicalFPP/SectionFiveQuaternionicProposition53Transfer.lean#L37)
+[`quaternionic_proposition53_deformation`](../../../../../lean/ClassicalFPP/SectionFiveQuaternionicProposition53.lean#L44) · [`quaternionic_proposition53_first_level`](../../../../../lean/ClassicalFPP/SectionFiveQuaternionicProposition53Transfer.lean#L41)

@@ -51,6 +51,8 @@ private local instance : CommRing Coord := inferInstance
 private local instance : Algebra ℂ Coord := inferInstance
 private local instance : Module ℂ Coord := Algebra.toModule
 private local instance : HopfAlgebra ℂ Coord := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d₀).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d₀
 
 attribute [local irreducible] quaternionicResidualOrdinaryNormalizedData
 local notation "P" => originalQuaternionicSymplecticCartanPair (s + m) s

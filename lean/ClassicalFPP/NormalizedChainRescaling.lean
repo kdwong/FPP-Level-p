@@ -12,8 +12,8 @@ namespace ClassicalFPP.AlgebraicKnappSteinFamily
 
 universe u
 variable {A g Λ : Type*} [CommRing A] [HopfAlgebra ℂ A] [LieRing g] [LieAlgebra ℂ g]
-    {P : PairCoordinates A g} {n : ℕ}
-    {Y : Λ → Option (Fin (n + 1)) → GKModule.{u} P}
+    {P : GKCoordinates A g} [P.Presentation] {n : ℕ}
+    {Y : Λ → Option (Fin (n + 1)) → Representations.{u} P}
     (F : AlgebraicKnappSteinFamily Y)
     (r : ∀ v, Y v none ⟶ Y v none)
     (h : ∀ v i, F.regular v none (some i))
@@ -64,10 +64,10 @@ include hc in
 theorem initialProduct_selected_kernel
     (v : Λ) (hne : long v (Fin.last n) ≠ 0) :
     initialProduct Y B C v (Fin.last n) ≠ 0 ∧
-    (GKModule.linearMap (initialProduct Y B C v (Fin.last n))).ker =
-      (GKModule.linearMap (long v (Fin.last n))).ker := by
+    (Representations.linearMap (initialProduct Y B C v (Fin.last n))).ker =
+      (Representations.linearMap (long v (Fin.last n))).ker := by
   obtain ⟨z, hz, he⟩ := F.initialProduct_proportional r h ha C hc v (Fin.last n)
-  rw [he, GKModule.linearMap_smul]
+  rw [he, Representations.linearMap_smul]
   refine ⟨smul_ne_zero hz hne, ?_⟩
   ext y
   simp only [LinearMap.mem_ker, LinearMap.smul_apply, smul_eq_zero, hz, false_or]
@@ -78,15 +78,15 @@ namespace ClassicalFPP.SectionFour
 
 variable {A B g l : Type} [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates A g} {Q : PairCoordinates B l}
-    {X Y : GKModule.{0} P} {U V : GKModule.{0} Q}
+    {P : GKCoordinates A g} [P.Presentation] {Q : GKCoordinates B l} [Q.Presentation]
+    {X Y : Representations.{0} P} {U V : Representations.{0} Q}
 
 theorem RestrictsToOperator.smul {a : X ⟶ Y} {m : U ⟶ V}
     {r : X.V →ₗ[ℂ] U.V} {s : Y.V →ₗ[ℂ] V.V}
     (h : RestrictsToOperator X Y U V a m r s) (z : ℂ) :
     RestrictsToOperator X Y U V (z • a) (z • m) r s := by
   intro u
-  rw [GKModule.linearMap_smul, GKModule.linearMap_smul, LinearMap.smul_apply,
+  rw [Representations.linearMap_smul, Representations.linearMap_smul, LinearMap.smul_apply,
     LinearMap.smul_apply, map_smul, h u]
 
 end ClassicalFPP.SectionFour

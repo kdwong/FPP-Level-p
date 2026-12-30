@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.QuaternionicPair
 import ClassicalFPP.SectionFiveQuaternionicAdjointCompatibility
 import ClassicalFPP.PairCategory
 
@@ -61,12 +62,9 @@ private theorem definingAction_differential (Z : AlgebraicGroupLieAlgebra ℂ B)
     (SectionFour.rationalDefiningDifferentialMatrix_eq D Z)
 
 /-- The defining representation with its original Lie action and rational compact action. -/
-def originalQuaternionicDefiningGKModule : GKModule (P).pairCoordinates where
-  «V» := ModuleCat.of ℂ V
-  action := originalQuaternionicDefiningAction p q
-  coaction := D
-  compatible := by
-    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+def originalQuaternionicDefiningGKModule : Representations (P).pairCoordinates :=
+  Representations.ofCoefficients (ModuleCat.of ℂ V) (originalQuaternionicDefiningAction p q) (D) <| by
+    refine (GKCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
     · exact definingAction_differential p q
     · letI := D
       letI := (P).adjoint

@@ -15,11 +15,11 @@ namespace ClassicalFPP.SectionFour
 attribute [local instance] LieRing.ofAssociativeRing
 
 variable {r : ℕ} {t : Type} [LieRing t] [LieAlgebra ℂ t]
-  (T : PairCoordinates (ZeroSignCoordinateAlgebra r) t)
+  (T : GKCoordinates (ZeroSignCoordinateAlgebra r) t) [T.Presentation]
 
 /-- The one-dimensional fine representation belonging to a literal
 character of the finite diagonal sign Cartan. -/
-abbrev zeroFineSignModule (g : ZeroSignCharacters r) : GKModule.{0} T :=
+abbrev zeroFineSignModule (g : ZeroSignCharacters r) : Representations.{0} T :=
   squareOneGKModule T
     ⟨MonoidAlgebra.of ℂ (ZeroSignCharacters r) g, MonoidAlgebra.isGroupLikeElem_of g⟩
     (by rw [pow_two, ← map_mul, zeroSignCharacter_mul_self, map_one])
@@ -66,10 +66,10 @@ private local instance : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (F
 /-- Fine-character occurrence in the prescribed original compact type
 is derived from its actual restriction, without an occurrence hypothesis. -/
 theorem zeroPrincipal_fine_occurs
-    (T : PairCoordinates (ZeroSignCoordinateAlgebra r) t)
+    (T : GKCoordinates (ZeroSignCoordinateAlgebra r) t) [T.Presentation]
     (N : OrdinaryInduction.ZeroFinePrincipalData r T)
     (δ : CompactType (compactSymplecticCoordinateAlgebra r)) :
-    ∃ γ : GKModule.{0} T, OrdinaryInduction.IsFineAt γ 0 ∧
+    ∃ γ : Representations.{0} T, OrdinaryInduction.IsFineAt γ 0 ∧
       Module.finrank ℂ γ.V = 1 ∧ N.FineOccurs γ δ := by
   let d := corestrictRationalComodule N.induction.parabolicData.compact.coordinate.toCoalgHom
     δ.action

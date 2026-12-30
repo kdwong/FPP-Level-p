@@ -1,3 +1,4 @@
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionSevenCoveredFactor
 import ClassicalFPP.SectionSevenSource
 import ClassicalFPP.SectionSevenProjectedRows
@@ -6,6 +7,7 @@ import ClassicalFPP.SectionSevenProjectedRows
 Cartan of the original group. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra Langlands.RealCoveringGroups
 open ClassicalFPP.SectionFour ClassicalFPP.SectionFive ClassicalFPP.RationalComodule
 open scoped TensorProduct Classical
@@ -17,17 +19,17 @@ set_option backward.isDefEq.respectTransparency.types true
 
 namespace ClassicalFPP.SectionSeven
 
-variable {A₀ A₁ B g₀ g₁ V : Type}
+variable {A₀ A₁ B g₀ g₁ : Type}
   [CommRing A₀] [HopfAlgebra ℝ A₀] [LieRing g₀] [LieAlgebra ℝ g₀]
   [FiniteDimensional ℝ g₀] [IsSemisimple ℝ g₀] [IsKilling ℂ (ℂ ⊗[ℝ] g₀)]
   [CommRing A₁] [HopfAlgebra ℝ A₁] [LieRing g₁] [LieAlgebra ℝ g₁]
   [FiniteDimensional ℝ g₁] [IsSemisimple ℝ g₁] [IsKilling ℂ (ℂ ⊗[ℝ] g₁)]
-  [CommRing B] [HopfAlgebra ℂ B] [AddCommGroup V] [Module ℂ V]
-  {P : CartanPair A₀ g₀} {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B}
-  {C : BottomLayerCartan D Q} {X : HarishChandraAction P V} {μ : CompactType A₀} {η : Dual ℂ D.h}
-  {P₁ : CartanPair A₁ g₁} {D₁ : CompactWeightData P₁} {U τ : CompactType A₁}
-  {γ : PairConjugation P₁.pairCoordinates} {J : GKModule.{0} P₁.pairCoordinates}
-  {h23 : Theorem23Statement P} {r : D.h →ₗ[ℂ] D₁.h}
+  [CommRing B] [HopfAlgebra ℂ B]
+  {P : CartanPair A₀ g₀} [ρP : P.pairCoordinates.Presentation] {D : CompactWeightData P} {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation]
+  {C : BottomLayerCartan D Q} {X : HC.{0} ρP.pair} {μ : CompactType A₀} {η : Dual ℂ D.h}
+  {P₁ : CartanPair A₁ g₁} [P₁.pairCoordinates.Presentation] {D₁ : CompactWeightData P₁} {U τ : CompactType A₁}
+  {γ : PairConjugation P₁.pairCoordinates} {J : Representations.{0} P₁.pairCoordinates}
+  {h23 : ABPTV.Theorem23Statement P} {r : D.h →ₗ[ℂ] D₁.h}
   {ν ψ : Dual ℂ D₁.h}
 
 open ClassicalFPP.SectionSix
@@ -37,10 +39,10 @@ theorem CoveredFactor.atOrigin (F : CoveredFactor D X μ η h23 D₁ r ν γ J) 
   cases F with
   | mk I _ _ L _ _ _ _ _ => exact .cover I L
 
-variable {a b m n ε δ : ℕ} {α : Weight a} {β : Weight b}
+variable {a b m n ε δ : ℕ} {α : SectionSix.Weight a} {β : SectionSix.Weight b}
   {e : Basis (Fin a ⊕ Fin b) ℂ (Dual ℂ D.h)}
   {f : Basis (Fin m ⊕ Fin n) ℂ (Dual ℂ D₁.h)}
-  {hm : m ≤ a} {hn : n ≤ b} {Q₁ : ProperThetaStableParabolic P₁ B}
+  {hm : m ≤ a} {hn : n ≤ b} {Q₁ : ProperThetaStableParabolic P₁ B} [Q₁.ambientPair.Presentation]
   (C₁ : BottomLayerCartan D₁ Q₁)
 
 include C₁ in

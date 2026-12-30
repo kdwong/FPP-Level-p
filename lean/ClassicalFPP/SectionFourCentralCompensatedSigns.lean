@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.ExternalLinearDiscreteSeriesClassification
 import ClassicalFPP.SectionFourCentralLinearLeviCoordinates
 import ClassicalFPP.SectionFourCentralHalfRootResidualTau
@@ -11,7 +12,7 @@ open Matrix LieAlgebra Langlands.RealCoveringGroups ClassicalFPP.RationalComodul
 open scoped TensorProduct Classical
 set_option autoImplicit false
 set_option quotPrecheck false
-set_option maxHeartbeats 600000
+set_option maxHeartbeats 1600000
 set_option backward.isDefEq.respectTransparency true
 set_option backward.isDefEq.respectTransparency.types true
 
@@ -30,6 +31,11 @@ local notation "O" => ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgeb
 local notation "T" => ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs mu
 local notation "Fib" => (fun q : Fin (n - s) ↦ {i : Fin n // centralSplitAxis s hs i = q})
 
+private local instance (J : OrdinaryInduction.SRV.InductionGeometry (G) (O) (T)) :
+    J.leviPair.Presentation := J.leviPresentation
+private local instance (J : OrdinaryInduction.SRV.InductionGeometry (G) (O) (T)) :
+    J.cartanPair.Presentation := J.cartanPresentation
+
 /-- The residual character of the prescribed fine representation is
 unchanged by the actual SR--V determinant compensation. Its values satisfy
 the exact full-compact hypothesis of the discrete-series classification. -/
@@ -39,7 +45,7 @@ theorem centralLinearLevi_hasLineCharacter_of_residual
     (hmatrix : ∀ q, coordinates.matrix q = centralOrdinaryRealFiberCoefficient s hs q)
     (houter : J.data.outer.parabolicData.compact.coordinate =
       centralOriginalOrdinaryComplexRestriction s hs)
-    (K : OrdinaryInduction.SRV.HalfRootData J) (gamma : GKModule.{0} J.cartanPair)
+    (K : OrdinaryInduction.SRV.HalfRootData J) (gamma : Representations.{0} J.cartanPair)
     (S : Finset (centralOrdinaryLineIndices (n := n) s))
     (hsign : ∀ p : T →ₐ[ℂ] ℂ,
       (∀ q : Fin (n - s), q.val < s →
@@ -66,8 +72,8 @@ theorem centralLinearLevi_hasLineCharacter_of_residual
     exact he.symm.trans (hp q')
   have htau := centralHalfRoot_tau_residual_point s hs hpos mu hmu hlen hform
     J houter K p hpaired
-  change atPoint p (pairCharacterTwist K.tau gamma).coaction v = _
-  rw [pairCharacterTwist_atPoint, htau, one_smul]
-  exact hsign p hpaired v
+  exact (pairCharacterTwist_atPoint K.tau gamma p v).trans
+    ((congrArg (fun z : ℂ ↦ z • atPoint p gamma.coaction v) htau).trans
+      ((one_smul ℂ _).trans (hsign p hpaired v)))
 
 end ClassicalFPP.SectionFour

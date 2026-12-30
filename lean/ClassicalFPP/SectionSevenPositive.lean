@@ -1,3 +1,5 @@
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionSevenChains
 import ClassicalFPP.SectionSevenTransfer
 import ClassicalFPP.SectionFourActualUnitarySigns
@@ -5,6 +7,7 @@ import ClassicalFPP.SectionFourActualUnitarySigns
 /-! Transfer at the positive blocks in Proposition 7.2. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra
 open ClassicalFPP.SectionFive (CompactRealization)
 open scoped Classical TensorProduct
@@ -17,19 +20,18 @@ namespace ClassicalFPP.SectionSeven
 
 variable {a b ε δ : ℕ} {α : Weight a} {β : Weight b}
   {v : FullIndex a b ε δ → ℝ}
-  {A g V : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℝ g]
+  {A g : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℝ g]
   [FiniteDimensional ℝ g] [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)]
-  [AddCommGroup V] [Module ℂ V]
-  {P : CartanPair A g} {D : CompactWeightData P} {X : HarishChandraAction P V}
+  {P : CartanPair A g} [ρP : P.pairCoordinates.Presentation] {D : CompactWeightData P} {X : HC.{0} ρP.pair}
   {e : Basis (Fin a ⊕ Fin b) ℂ (Dual ℂ D.h)} {μ : CompactType A}
-  {h23 : Theorem23Statement P}
+  {h23 : ABPTV.Theorem23Statement P}
 
 /-- Position of the unitary factor in the Levi product. The spectator
 type and the compact weight identifications concern all occurring
 directions, independently of the sign of the forms. -/
 def Chain.Located (T : Chain α β ε δ v)
-    (e : Basis (Fin a ⊕ Fin b) ℂ (Dual ℂ D.h)) (X : HarishChandraAction P V)
-    (μ : CompactType A) (h23 : Theorem23Statement P) : Prop :=
+    (e : Basis (Fin a ⊕ Fin b) ℂ (Dual ℂ D.h)) (X : HC.{0} ρP.pair)
+    (μ : CompactType A) (h23 : ABPTV.Theorem23Statement P) : Prop :=
   CompactRealization T.F.conjugation ∧
   ∀ (u : UnitaryDirection) (i : Fin T.p) (j : Fin T.q)
     (hτ : (T.d.lowestWeight.shift u i j).IsDominantIntegral),
@@ -43,8 +45,8 @@ def Chain.Located (T : Chain α β ε δ v)
 variable (hr : RealRows e) (rule : SpinVectorRule e ε δ)
   (hα : Antitone α) (hβ : Antitone β)
   (hμ : D.IsHighestWeight μ (spinRows e α β))
-  (hlow : D.IsLowest X.compactAction μ)
-  (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+  (hlow : D.IsLowest (ABPTV.inCoordinates ρP X).coaction μ)
+  (H : ABPTV.InvariantHermitianForm ρP X) (hH : H.Nondegenerate)
 
 include hr rule hα hβ hμ hlow hH in
 /-- The transfer for a permitted direction. The compact vector tensor
@@ -53,7 +55,7 @@ The passage to the ambient Hermitian form uses Theorem 2.3. -/
 theorem positive_indefinite (hδ : δ ≤ 1) {T : Chain α β ε δ v}
     (loc : T.Located e X μ h23) {u : UnitaryDirection} {i : Fin T.p} {j : Fin T.q}
     (ok : T.rows.permitted u i j) (w : T.F.DirectionalWitness T.d T.H u i j) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel ρP D X) := by
   obtain ⟨h₀, hτ, x, hx, y, hy, _, hneg, hop⟩ :=
     SectionFour.actualUnitary_directional_sign_vectors T.F (T.F.representation T.d)
       T.H T.d.lowestWeight u i j T.normalized.2.2 w
@@ -75,7 +77,7 @@ theorem positive_estimates_of_factors (hε : ε ≤ 1) (hδ : δ ≤ 1)
     {m : ℕ} (hd : m % 2 = (ε + δ) % 2)
     (chains : ∀ i, 0 < contents α β ε δ i →
       ∃ T : Chain α β ε δ v, T.Contains i ∧ T.Located e X μ h23)
-    (hn : ¬ IndefiniteOn H.toForm (X.firstNoncompactLevel D)) :
+    (hn : ¬ IndefiniteOn H.toForm (ABPTV.firstLevel ρP D X)) :
     ChainEstimates m (contents α β ε δ) v (Exposed α β ε δ) := by
   refine positive_estimates_of_chains hε hδ hα hβ hd ?_
   intro i hi

@@ -17,6 +17,24 @@ namespace ClassicalFPP.SectionFour
 
 open RealPlane
 
+private theorem coord_diagonal {ι : Type} {V : Type*} [AddCommGroup V] [Module ℂ V]
+    (b : Basis ι ℂ V) (T : V →ₗ[ℂ] V) (c : ι → ℂ) (h : ∀ t, T (b t) = c t • b t)
+    (u : ι) : (b.coord u).comp T = c u • b.coord u := by
+  classical
+  apply b.ext
+  intro t
+  rw [LinearMap.comp_apply,h,map_smul,LinearMap.smul_apply]
+  by_cases ht : t = u
+  · rw [ht]
+  simp [Basis.coord_apply,ht]
+
+private theorem two_zpow_eq {a b : ℤ} {c : ℂ} (hc : c ≠ 0)
+    (h : (2 : ℂ) ^ a • c = (2 : ℂ) ^ b • c) : a = b := by
+  have hp := mul_right_cancel₀ hc (show (2 : ℂ) ^ a * c = (2 : ℂ) ^ b * c from h)
+  have hp' : (2 : ℝ) ^ a = (2 : ℝ) ^ b := by
+    simpa only [norm_zpow, Complex.norm_ofNat] using congrArg norm hp
+  exact (zpow_right_injective₀ (by norm_num : (0 : ℝ) < 2) (by norm_num : (2 : ℝ) ≠ 1)) hp'
+
 variable {n s : ℕ} (hs : 2 * s ≤ n)
 local notation "O" => ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs
 local notation "Line" => centralOrdinaryLineIndices (n := n) s
@@ -31,8 +49,8 @@ def centralOrdinarySinglePlaneDiagonal (i k : Fin s) : ℂˣ :=
 minus two and two, an intertwiner into the prescribed inducing representation
 is determined by its coefficient at the tensor of positive lowest vectors. -/
 theorem centralOrdinaryInducing_zero_of_positiveCoordinate_zero
-    {l W Q : Type} [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates O l}
-    {Z : GKModule P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
+    {l W Q : Type} [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates O l} [P.Presentation]
+    {Z : Representations P} {π : Fin s → l →ₗ⁅ℂ⁆ planeLie}
     [AddCommGroup W] [Module ℂ W] (d : TauCeti.Comodule ℂ O W) (B : Basis Q ℂ W)
     (S : Finset Line)
     (R : OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ : Fin s ↦ 2) π
@@ -117,22 +135,16 @@ theorem centralOrdinaryInducing_zero_of_positiveCoordinate_zero
     let w (t : Fin s → Bool × ℕ) : ℤ :=
       if (t k).1 then (2 + 2 * (t k).2 : ℤ) else -(2 + 2 * (t k).2 : ℤ)
     have hc : (R.basis.coord u).comp (atPoint x Z.coaction) =
-        (2 : ℂ) ^ w u • R.basis.coord u := by
-      apply R.basis.ext
-      intro t
-      change R.basis.coord u (atPoint x Z.coaction (R.basis t)) = _
-      rw [hZ, map_smul]
-      by_cases ht : t = u
-      · subst t
-        rfl
-      · simp [Basis.coord_apply, ht]
-    have he := LinearMap.congr_fun hc (F (B b))
-    rw [LinearMap.comp_apply, atPoint_natural x F hF, hb, map_smul, map_smul] at he
+        (2 : ℂ) ^ w u • R.basis.coord u :=
+      coord_diagonal R.basis _ (fun t ↦ (2 : ℂ) ^ w t) hZ u
+    have he : atPoint x Z.coaction (F (B b)) = (2 : ℂ) ^ v • F (B b) :=
+      (atPoint_natural x F hF (B b)).trans
+        ((congrArg F hb).trans (F.map_smul _ (B b)))
     by_contra hne
-    have hp := mul_right_cancel₀ hne (show (2 : ℂ) ^ v * _ = (2 : ℂ) ^ w u * _ from he)
-    have hp' : (2 : ℝ) ^ v = (2 : ℝ) ^ w u := by
-      simpa only [norm_zpow, Complex.norm_ofNat] using congrArg norm hp
-    have hw := (zpow_right_injective₀ (by norm_num : (0 : ℝ) < 2) (by norm_num : (2 : ℝ) ≠ 1)) hp'
+    have hw : v = w u := by
+      apply two_zpow_eq hne
+      exact ((R.basis.coord u).map_smul _ (F (B b))).symm.trans
+        ((congrArg (R.basis.coord u) he.symm).trans (LinearMap.congr_fun hc (F (B b))))
     have hv' := abs_le.mp hv
     cases h : (u k).1 <;> simp only [w, h, Bool.false_eq_true, if_false, if_true] at hw <;> omega
 

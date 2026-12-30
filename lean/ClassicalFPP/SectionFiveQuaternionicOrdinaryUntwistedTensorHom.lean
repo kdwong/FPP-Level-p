@@ -86,6 +86,8 @@ private local instance : CommRing IndCoord := inferInstance
 private local instance : Algebra ℂ IndCoord := inferInstance
 private local instance : Module ℂ IndCoord := Algebra.toModule
 private local instance : HopfAlgebra ℂ IndCoord := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- The original Frobenius map in its prescribed tensor coordinates,
 precomposed only by the fixed quarter-turn on the negative compact factor. -/

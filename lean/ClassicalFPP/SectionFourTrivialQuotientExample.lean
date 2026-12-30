@@ -1,3 +1,6 @@
+import AlgebraicFPP.Symplectic.HCLines
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourPrescribedQuotientObstruction
 import ClassicalFPP.PairTrivialCoefficients
 import Mathlib.RingTheory.SimpleModule.Rank
@@ -6,14 +9,15 @@ import Mathlib.RingTheory.SimpleModule.Rank
 have the sign conclusion in the enlarged trivial-line case. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups TauCeti.Comodule
 open ClassicalFPP.RationalComodule
 open scoped TensorProduct
 set_option autoImplicit false
 set_option quotPrecheck false
 set_option cleanup.letToHave false
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 
@@ -21,29 +25,16 @@ private local instance (n : ℕ) : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin 
 private local instance (n : ℕ) :
     IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symplectic.sp (Fin n) ℝ) := isKilling_complexification
 
-private theorem finiteMultiplicity_of_finite_space {A V : Type}
-    [CommRing A] [HopfAlgebra ℝ A] [AddCommGroup V] [Module ℂ V]
-    [Module.Finite ℂ V] (c : RationalRepresentation A V) :
-    HasFiniteMultiplicities c := by
-  let _ := c
-  intro n τ _
-  let _ := τ
-  let T := TauCeti.Comodule.Hom ℂ (ℂ ⊗[ℝ] A) (Fin n → ℂ) V
-  let J : T →ₗ[ℂ] ((Fin n → ℂ) →ₗ[ℂ] V) :=
-    { toFun := fun f ↦ f.toLinearMap
-      map_add' := fun _ _ ↦ rfl
-      map_smul' := fun _ _ ↦ rfl }
-  exact Module.Finite.of_injective J TauCeti.Comodule.Hom.toLinearMap_injective
-
 private theorem trivial_type_and_action {A g : Type}
     [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℝ g] [FiniteDimensional ℝ g]
-    [LieAlgebra.IsSemisimple ℝ g] {P : CartanPair A g} (D : CompactWeightData P) :
-    ∃ (δ : CompactType A) (Y : GKModule.{0} P.pairCoordinates),
+    [LieAlgebra.IsSemisimple ℝ g] {P : CartanPair A g} [ρP : P.pairCoordinates.Presentation] (D : CompactWeightData P) :
+    ∃ (δ : CompactType A) (Y : Representations.{0} P.pairCoordinates),
       D.IsHighestWeight δ 0 ∧ Y.IsIrreducible ∧ δ.Occurs Y.coaction ∧
         HasFiniteMultiplicities Y.coaction ∧ Module.finrank ℂ Y.V = 1 := by
   let V := Fin 1 → ℂ
-  let Y := GKModule.trivialCoefficients P.pairCoordinates (ModuleCat.of ℂ V)
-  let _ : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A) V := TauCeti.Comodule.trivial
+  let Y := Representations.trivialCoefficients P.pairCoordinates (ModuleCat.of ℂ V)
+  letI : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A) V := Y.coaction
+  letI : Module.Finite ℂ V := inferInstanceAs (Module.Finite ℂ (Fin 1 → ℂ))
   have hs : ∀ S : TauCeti.Subcomodule ℂ (ℂ ⊗[ℝ] A) V, S = ⊥ ∨ S = ⊤ := by
     let _ : IsSimpleModule ℂ V := isSimpleModule_iff_finrank_eq_one.mpr (by simp [V])
     intro S
@@ -60,17 +51,18 @@ private theorem trivial_type_and_action {A g : Type}
       simp [h]
   let inc := (LieEquiv.ofInjective P.inclusion P.injective_inclusion).symm.toLieHom.comp
     (LieEquiv.ofEq P.k P.inclusion.range (congrArg SetLike.coe P.range_eq_fixed.symm)).toLieHom
-  let δ : CompactType A := ⟨1, TauCeti.Comodule.trivial, inferInstance, hs⟩
+  let δ : CompactType A := ⟨1, Y.coaction, inferInstance, hs⟩
   let u : V := fun _ ↦ 1
   have hu : u ≠ 0 := fun h ↦ one_ne_zero (congrFun h 0)
-  refine ⟨δ, Y, ?_, ⟨inferInstanceAs (Nontrivial V), fun S _ ↦ hs S⟩, ?_,
+  have hzero (X) (v : V) : Y.action X v = (0 : V) := rfl
+  refine ⟨δ, Y, ?_, Representations.irreducible_of_line _ (by change Module.finrank ℂ V = 1; simp [V]), ?_,
     finiteMultiplicity_of_finite_space (V := V) Y.coaction, by change Module.finrank ℂ V = 1; simp [V]⟩
   · refine ⟨u, hu, ?_, ?_⟩
     · intro H
-      exact (LinearMap.congr_fun (Y.differential (inc H)) u).symm.trans
-        (zero_smul ℂ u).symm
+      exact (LinearMap.congr_fun (Representations.differential (P := P.pairCoordinates) Y (inc H)) u).symm.trans
+        ((hzero _ _).trans (zero_smul ℂ u).symm)
     · intro U
-      exact (LinearMap.congr_fun (Y.differential (inc U)) u).symm
+      exact (LinearMap.congr_fun (Representations.differential (P := P.pairCoordinates) Y (inc U)) u).symm.trans (hzero _ _)
   · exact ⟨TauCeti.Comodule.Hom.id ℂ (ℂ ⊗[ℝ] A) V, fun h ↦ hu (LinearMap.congr_fun h u)⟩
 
 local notation "C" => compactSymplecticCoordinateAlgebra 1
@@ -82,7 +74,7 @@ local notation "zeroRay" => (⟨0, Set.mem_Ici.mpr (le_refl (0 : ℝ))⟩ : Ray)
 weight zero, irreducibility and finite compact multiplicities, but it
 cannot have both signs, even for the zero ambient weight. -/
 theorem exists_trivial_family_without_prescribed_signs :
-    ∃ (δ : CompactType C) (Q : Ray → GKModule.{0} (P).pairCoordinates),
+    ∃ (δ : CompactType C) (Q : Ray → Representations.{0} (P).pairCoordinates),
       (originalNativeCompactWeightData 1).IsHighestWeight δ
         (originalNativeCompactWeight 1 (fun _ ↦ 0)) ∧
       (∀ v, (Q v).IsIrreducible) ∧ (∀ v, δ.Occurs (Q v).coaction) ∧
@@ -105,55 +97,33 @@ section Trivial
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {A g : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℝ g]
-    [FiniteDimensional ℝ g] [LieAlgebra.IsSemisimple ℝ g] (P₀ : CartanPair A g)
+    [FiniteDimensional ℝ g] [LieAlgebra.IsSemisimple ℝ g] (P₀ : CartanPair A g) [ρP₀ : P₀.pairCoordinates.Presentation]
 
-private def trivialLineHC : HarishChandraAction P₀ ℂ where
-  compactAction := TauCeti.Comodule.trivial
-  lieAction := 0
-  harishChandra := by
-    refine (PairCoordinates.harishChandra_iff _ _ _).mpr
-      ⟨(PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩, ?_, ?_⟩
-    · exact (GKModule.trivialCoefficients P₀.pairCoordinates (ModuleCat.of ℂ ℂ)).differential
-    · exact (GKModule.trivialCoefficients P₀.pairCoordinates (ModuleCat.of ℂ ℂ)).covariance
-    · exact finiteMultiplicity_of_finite_space _
-    · let _ := Module.compHom ℂ
-        (UniversalEnvelopingAlgebra.lift ℂ (0 : (ℂ ⊗[ℝ] g) →ₗ⁅ℂ⁆ Module.End ℂ ℂ)).toRingHom
-      let _ : IsScalarTower ℂ (UniversalEnvelopingAlgebra ℂ (ℂ ⊗[ℝ] g)) ℂ :=
-        ⟨fun c r v ↦ by
-          let f := UniversalEnvelopingAlgebra.lift ℂ (0 : (ℂ ⊗[ℝ] g) →ₗ⁅ℂ⁆ Module.End ℂ ℂ)
-          change f (c • r) v = c • f r v
-          rw [map_smul, LinearMap.smul_apply]⟩
-      exact Module.Finite.of_restrictScalars_finite ℂ _ _
+private abbrev trivialLineHC : HC.{0} ρP₀.pair :=
+  let M := Representations.trivialCoefficients P₀.pairCoordinates (ModuleCat.of ℂ ℂ)
+  ⟨M, M.isHC_iff.mpr (M.harishChandra_of_line (by
+    change Module.finrank ℂ ℂ = 1
+    exact Module.finrank_self ℂ))⟩
 
-private theorem trivialLineHC_simple : (trivialLineHC P₀).IsIrreducible := by
-  let _ := (trivialLineHC P₀).compactAction
-  refine ⟨inferInstance, fun S _ ↦ ?_⟩
-  rcases eq_bot_or_eq_top S.carrier with h | h
-  · left
-    apply TauCeti.Subcomodule.ext
-    intro z
-    change z ∈ S.carrier ↔ z = 0
-    rw [h, Submodule.mem_bot]
-  · right
-    apply TauCeti.Subcomodule.ext
-    intro z
-    change z ∈ S.carrier ↔ True
-    simp [h]
+private theorem trivialLineHC_simple : (ABPTV.inCoordinates ρP₀ (trivialLineHC P₀)).IsIrreducible := by
+  apply Representations.irreducible_of_line
+  change Module.finrank ℂ ℂ = 1
+  exact Module.finrank_self ℂ
 
-private theorem trivialLineHC_unitary : (trivialLineHC P₀).IsUnitarizable := by
+private theorem trivialLineHC_unitary : ABPTV.IsUnitarizable ρP₀ (trivialLineHC P₀) := by
   let H := trivialLineHC P₀
-  have he (k : A →ₐ[ℝ] ℝ) (v : ℂ) : H.actAtRealPoint k v = v :=
-    GKModule.trivialCoefficients_atPoint P₀.pairCoordinates (complexPoint A k) (ModuleCat.of ℂ ℂ) v
-  refine ⟨⟨innerₛₗ ℂ, ?_, ?_, ?_⟩, ?_⟩
-  · exact ⟨fun x y ↦ inner_conj_symm (𝕜 := ℂ) y x⟩
+  have he (k : A →ₐ[ℝ] ℝ) (v : ℂ) : ABPTV.actAtRealPoint ρP₀ H k v = v :=
+    Representations.trivialCoefficients_atPoint P₀.pairCoordinates (complexPoint A k) (ModuleCat.of ℂ ℂ) v
+  let b : ℂ →ₗ⋆[ℂ] ℂ →ₗ[ℂ] ℂ := innerₛₗ ℂ
+  have hb (x : ℂ) (hx : x ≠ 0) : 0 < (b x x).re := (re_inner_self_pos (𝕜 := ℂ)).mpr hx
+  refine ⟨⟨b, ?_, ?_, ?_⟩, ?_⟩
+  · exact ⟨fun (x y : ℂ) ↦ inner_conj_symm (𝕜 := ℂ) y x⟩
   · intro k v w
     rw [he, he]
   · intro Y v w
-    change innerₛₗ ℂ 0 w + innerₛₗ ℂ v 0 = 0
+    change b 0 w + b v 0 = 0
     simp
-  · intro v hv
-    change 0 < (innerₛₗ ℂ v v).re
-    exact (re_inner_self_pos (𝕜 := ℂ)).mpr hv
+  · exact fun v hv ↦ hb v hv
 
 end Trivial
 
@@ -187,9 +157,9 @@ algebraic Proposition 4.10 do not imply that the prescribed normalized
 intertwining data exist for an arbitrary family containing the trivial
 compact type. The trivial family is one such counterexample. -/
 theorem exists_family_without_prescribed_intertwiners :
-    ∃ (e : Fin 0 ⊕ Sigma I ≃ Fin 1) (H : HarishChandraAction (originalSymplecticCartanPair 0) ℂ)
-      (δ : CompactType C) (Q : Ray → GKModule.{0} (P).pairCoordinates),
-      H.IsIrreducible ∧ H.IsUnitarizable ∧
+    ∃ (e : Fin 0 ⊕ Sigma I ≃ Fin 1) (H : HC.{0} (splitSymplecticPresentation 0).pair)
+      (δ : CompactType C) (Q : Ray → Representations.{0} (P).pairCoordinates),
+      (ABPTV.inCoordinates (splitSymplecticPresentation 0) H).IsIrreducible ∧ ABPTV.IsUnitarizable (splitSymplecticPresentation 0) H ∧
       (originalNativeCompactWeightData 1).IsHighestWeight δ
         (originalNativeCompactWeight 1 (fun _ ↦ 0)) ∧
       (∀ v, (Q v).IsIrreducible) ∧ (∀ v, δ.Occurs (Q v).coaction) ∧
@@ -205,11 +175,11 @@ theorem exists_family_without_prescribed_intertwiners :
             w (trivialLineMovingGrading (S.map (plateauTrivialLineAxis e))) j →
           w (lemma47SplitAxis I e d) i < w (lemma47SplitAxis I e d) j),
         Nonempty (PrescribedTrivialLineKnappSteinData e d hd he S k t s href
-          (lemma47SplitInducingCoefficient e d hd he 1 k (fun i ↦ Fin.elim0 i) H.toGKModule) δ Q) := by
+          (lemma47SplitInducingCoefficient e d hd he 1 k (fun i ↦ Fin.elim0 i) (ABPTV.inCoordinates (splitSymplecticPresentation 0) H)) δ Q) := by
   let H := trivialLineHC (originalSymplecticCartanPair 0)
   obtain ⟨δ, Q, hd, hQ, hδ, hf, hdim, _⟩ := exists_trivial_family_without_prescribed_signs
-  have hi : H.IsIrreducible := trivialLineHC_simple _
-  have hu : H.IsUnitarizable := trivialLineHC_unitary _
+  have hi : (ABPTV.inCoordinates (splitSymplecticPresentation 0) H).IsIrreducible := trivialLineHC_simple _
+  have hu : ABPTV.IsUnitarizable (splitSymplecticPresentation 0) H := trivialLineHC_unitary _
   refine ⟨singleAxis, H, δ, Q, hi, hu, hd, hQ, hδ, hf, hdim, ?_⟩
   intro S k t hKS
   let μ : Fin 1 → ℤ := fun _ ↦ 0
@@ -222,7 +192,7 @@ theorem exists_family_without_prescribed_intertwiners :
     fin_cases i
     norm_num [μ, negativeIndices, signedContent, site]
   have hs : ∀ X : Matrix (Fin 0) (Fin 0) ℂ,
-      originalCompactMatrixAction 0 H.compactAction X 1 =
+      originalCompactMatrixAction 0 (ABPTV.inCoordinates (splitSymplecticPresentation 0) H).coaction X (1 : ℂ) =
         ((((0 + 1 : ℕ) : ℂ)) * X.trace) • (1 : ℂ) := by
     intro X
     have hx : X = 0 := by ext i; exact Fin.elim0 i
@@ -239,7 +209,7 @@ theorem exists_family_without_prescribed_intertwiners :
   have hd' : (originalNativeCompactWeightData 1).IsHighestWeight δ
       (originalNativeCompactWeight 1 (fun _ ↦ ((0 : ℤ) : ℂ))) := by simpa using hd
   exact prescribedKnappStein_initial_finrank_ne_one (r := 0) (p := 0) singleAxis k
-    (fun i ↦ Fin.elim0 i) H hi hu 1 one_ne_zero hs (fun _ ↦ rfl) δ (fun _ ↦ 0) hd'
+    (fun i ↦ Fin.elim0 i) H hi hu (1 : ℂ) (one_ne_zero : (1 : ℂ) ≠ 0) hs (fun _ ↦ rfl) δ (fun _ ↦ 0) hd'
     singleSlot he S 0 (Finset.mem_univ _) t μ (fun _ _ _ ↦ le_rfl)
     (by simp [IsUpperPlateau, hpos]) (by simp) (by simp [hpos])
     (by simp [μ, show positiveIndices (fun _ : Fin 1 ↦ (0 : ℤ)) = ∅ from hpos,

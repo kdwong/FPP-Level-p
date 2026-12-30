@@ -23,17 +23,18 @@ private theorem zeroTransportEvaluation {A B C H g : Type}
     [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [CommRing C] [HopfAlgebra ℂ C] [CommRing H] [HopfAlgebra ℂ H]
     [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
-    {R : PairCoordinates H g} {p q f : LieSubalgebra ℂ g}
-    {P : PairCoordinates A p} {Q : PairCoordinates B q} {L : PairCoordinates C f}
+    {R : GKCoordinates H g} [R.Presentation] {p q f : LieSubalgebra ℂ g}
+    {P : GKCoordinates A p} [P.Presentation] {Q : GKCoordinates B q} [Q.Presentation] {L : GKCoordinates C f} [L.Presentation]
     {N : OrdinaryInduction.NormalizedData R P} {M : OrdinaryInduction.NormalizedData R Q}
     {F : OrdinaryInduction.NormalizedData R L}
     {D : OrdinaryKnappSteinCoarseStage R p f P L N F}
     {D' : OrdinaryKnappSteinCoarseStage R q f Q L M F}
     {φ : A →ₐc[ℂ] B} {e : p ≃ₗ⁅ℂ⁆ q}
+    [(coordinateRestrictedPair P φ).Presentation]
     {hi : e.symm.toLieHom.comp Q.inclusion = (coordinateRestrictedPair P φ).inclusion}
     {ha : (e.symm.toLinearMap.rTensor B).comp Q.adjoint.coact =
       (coordinateRestrictedPair P φ).adjoint.coact.comp e.symm.toLinearMap}
-    {Z : GKModule.{0} L}
+    {Z : Representations.{0} L}
     (a : CoarseZeroTransport D D' φ e hi ha Z) :
     let X := (D.inner.parameterFunctor D.zeroCharacter D.coarse_bracket).obj Z
     let Y := (D'.inner.parameterFunctor D'.zeroCharacter D'.coarse_bracket).obj Z
@@ -64,6 +65,8 @@ private local instance (v : Fin s → ℝ) : CommRing (quaternionicResidualOrdin
 private local instance (v : Fin s → ℝ) : Algebra ℂ (quaternionicResidualOrdinaryCompactCoordinates s m v) := inferInstance
 private local instance (v : Fin s → ℝ) : Module ℂ (quaternionicResidualOrdinaryCompactCoordinates s m v) := Algebra.toModule
 private local instance (v : Fin s → ℝ) : HopfAlgebra ℂ (quaternionicResidualOrdinaryCompactCoordinates s m v) := inferInstance
+private local instance (v : Fin s → ℝ) : (quaternionicResidualOrdinaryLeviPair s m v).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m v
 
 set_option maxHeartbeats 1400000 in
 /-- Evaluation on the intermediate quaternionic module commutes with
@@ -72,6 +75,7 @@ theorem quaternionicCoarseZeroTransport_evaluation
     (D : QuaternionicOrdinaryCoarseStage s m c)
     (D' : QuaternionicOrdinaryCoarseStage s m d)
     (φ : (aK) →ₐc[ℂ] (bK)) (e : (aL) ≃ₗ⁅ℂ⁆ (bL))
+    [(coordinateRestrictedPair (aP) φ).Presentation]
     (hi : e.symm.toLieHom.comp (bP).inclusion = (coordinateRestrictedPair (aP) φ).inclusion)
     (ha : (e.symm.toLinearMap.rTensor (bK)).comp (bP).adjoint.coact =
       (coordinateRestrictedPair (aP) φ).adjoint.coact.comp e.symm.toLinearMap)

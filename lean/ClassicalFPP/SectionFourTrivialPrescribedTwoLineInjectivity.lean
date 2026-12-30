@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourTrivialPrescribedTwoLineCoordinates
 import ClassicalFPP.SectionFourTrivialPrescribedWallCases
 import ClassicalFPP.SectionFourTrivialTwoLineAssociatedEvaluation
@@ -6,6 +8,7 @@ import ClassicalFPP.SectionFourTrivialPrescribedWallInjectivity
 import ClassicalFPP.SectionFourLemma47ProductConstituents
 
 noncomputable section
+open Langlands.HarishChandra
 
 set_option quotPrecheck false
 
@@ -15,11 +18,33 @@ open scoped TensorProduct
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 1600000
+set_option backward.isDefEq.respectTransparency.types false
+set_option maxHeartbeats 1020000
 set_option maxRecDepth 2600
 set_option cleanup.letToHave false
 
 namespace ClassicalFPP.SectionFour
+
+open private prescribedComplementaryNativeStage from
+  ClassicalFPP.SectionFourTrivialPrescribedStageModules
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedComplementaryNativeStage
+  prescribedComplementaryStandardModule prescribedComplementaryNativeEvaluation
+
+open private prescribedWallEvaluatedStandard from
+  ClassicalFPP.SectionFourTrivialPrescribedWallModules
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallEvaluatedStandard evaluatedNormalizedInduction
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallRelativeEvaluation prescribedWallRestrictionMap
+
+
 
 open RealPlane
 
@@ -50,8 +75,7 @@ local notation "x" => lemma47SplitAxis I e d
 local notation "E" => S.map (plateauTrivialLineAxis e)
 local notation "N" => (complementaryWallTimes x E).card
 
-variable
-    (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) (S.map (plateauTrivialLineAxis e)))
+variable (s : ComplementaryWallSequence (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e d) (S.map (plateauTrivialLineAxis e)))
     (href : ∀ u v : Fin (n + 1) ⊕ Fin (n + 1),
       OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (trivialLineMovingGrading (S.map (plateauTrivialLineAxis e))) u <
@@ -75,7 +99,7 @@ local notation:max "X" Z:arg side:arg => prescribedComplementaryStandardModule e
 /-- The lowest rotation normalization of a two-line exchange in
 the original inducing coefficient. -/
 def PrescribedTwoLineLowestNormalization
-    (Z : GKModule (L x)) (T : V Z false ⟶ V Z true)
+    (Z : Representations (L x)) (T : V Z false ⟶ V Z true)
     (p : Fin b) (q : Fin j ⊕ Fin b) (opposite : Bool) : Prop :=
   ∀ {K : Type} [Fintype K] [DecidableEq K] (f₂ : Fin 2 ⊕ K ≃ Fin r) (sgn : Fin r → Bool),
     f₂ (.inl 0) = prescribedLineAxis e (.inr p) →
@@ -85,7 +109,7 @@ def PrescribedTwoLineLowestNormalization
       w y (exchangeSignedAxes sgn (.inl (f₂ (.inl 1)))),
     ∀ u, (V Z false).action (lemma47TwoLineWallLie f₂ sgn y hco planeH) u =
       (prescribedTwoLineParity q : ℂ) • u →
-    ε Z true (GKModule.linearMap T u) = ε Z false u
+    ε Z true (Representations.linearMap T u) = ε Z false u
 
 /-- At the prescribed exchange of two line blocks, algebraic compact
 branching and the rank-one recurrence give injectivity on the full
@@ -101,12 +125,11 @@ theorem prescribedTwoLineWall_adjacent_injective
     (hz : 1 < (if opposite then t' (.inr (.inr p)) + t' (.inr q)
       else t' (.inr (.inr p)) - t' (.inr q)).re)
     (A : ℕ) (hA : 0 < A) (k : Fin R → ℕ) (hk : ∀ l, 0 < k l)
-    {U : Type} [AddCommGroup U] [Module ℂ U]
-    (H : HarishChandraAction (originalSymplecticCartanPair m) U) (hH : H.IsIrreducible)
-    (u₀ : U) (hu₀ : u₀ ≠ 0)
+    (H : HC.{0} (splitSymplecticPresentation m).pair) (hH : (ABPTV.inCoordinates (splitSymplecticPresentation m) H).IsIrreducible)
+    (u₀ : H.obj.V) (hu₀ : u₀ ≠ 0)
     (hscalar : ∀ M : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m H.compactAction M u₀ = ((A : ℂ) * M.trace) • u₀)
-    (hlower : ∀ M : symmetricMatrices (Fin m), H.lieAction
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) H).coaction M u₀ = ((A : ℂ) * M.trace) • u₀)
+    (hlower : ∀ M : symmetricMatrices (Fin m), H.obj.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower M)) u₀ = 0)
     (δ τ : CompactType C) (μ ν : Fin r → ℤ)
     (e₀ : EnlargedCompactWeight.Coordinates R j b m ≃ Fin r)
@@ -115,11 +138,11 @@ theorem prescribedTwoLineWall_adjacent_injective
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ (W μ))
     (hτ : (originalNativeCompactWeightData r).IsHighestWeight τ (W ν))
     (hocc : τ.Occurs (compactPieriTensorCoaction δ (lemma47SymmetricSquare r))) :
-    let Z := lemma47SplitInducingCoefficient e d hd he A k hk H.toGKModule
+    let Z := lemma47SplitInducingCoefficient e d hd he A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)
     ∀ (F : X Z false ⟶ X Z true) (T : V Z false ⟶ V Z true),
-      (∀ u, Rmap Z true (GKModule.linearMap F u) = GKModule.linearMap T (Rmap Z false u)) →
+      (∀ u, Rmap Z true (Representations.linearMap F u) = Representations.linearMap T (Rmap Z false u)) →
       PrescribedTwoLineLowestNormalization e d hd he S s href i t v Z T p q opposite →
-      Function.Injective (GKModule.compactMultiplicityMap κ ((pointRepresentation τ.action).comp κ) F) := by
+      Function.Injective (Representations.compactMultiplicityMap κ ((pointRepresentation τ.action).comp κ) F) := by
   intro Z F T hKS hnorm
   have hpq' : (.inr (.inr p) : J) ≠ .inr q := fun h ↦ hpq (Sum.inr.inj h)
   let label := ComplementaryRootSignature.exchangeBlockMap (.inr (.inr p) : J) (.inr q) hpq'
@@ -196,7 +219,7 @@ theorem prescribedTwoLineWall_adjacent_injective
         (prescribedWallGrade_lt e d S s i false) hc hwall hlt b c
         (by intro j; fin_cases j <;> cases opposite <;> simp [c])
         (by intro j; fin_cases j <;> cases opposite <;> simp [b,c,hg₀,hg₁])
-        A k hk H.toGKModule t' (D Z).inducing (D Z).equiv (D Z).lie Y hY
+        A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H) t' (D Z).inducing (D Z).equiv (D Z).lie Y hY
     change (transport.comp ev₀).comp action = scalar z • transport.comp ev₀
     calc
       _ = transport.comp (ev₀.comp action) := LinearMap.comp_assoc action ev₀ transport
@@ -230,12 +253,11 @@ theorem prescribedWall_adjacent_injective_of_end_and_plane
       r₀.Crosses (prescribedWallLabel e u) (prescribedWallLabel e z))
     (A : ℕ) (hA : 0 < A) (k : Fin R → ℕ) (hk : ∀ l, 0 < k l)
     (hz : r₀.activeThreshold m k < (r₀.activeParameter t').re)
-    {U : Type} [AddCommGroup U] [Module ℂ U]
-    (H : HarishChandraAction (originalSymplecticCartanPair m) U) (hH : H.IsIrreducible)
-    (u₀ : U) (hu₀ : u₀ ≠ 0)
+    (H : HC.{0} (splitSymplecticPresentation m).pair) (hH : (ABPTV.inCoordinates (splitSymplecticPresentation m) H).IsIrreducible)
+    (u₀ : H.obj.V) (hu₀ : u₀ ≠ 0)
     (hscalar : ∀ M : Matrix (Fin m) (Fin m) ℂ,
-      originalCompactMatrixAction m H.compactAction M u₀ = ((A : ℂ) * M.trace) • u₀)
-    (hlower : ∀ M : symmetricMatrices (Fin m), H.lieAction
+      originalCompactMatrixAction m (ABPTV.inCoordinates (splitSymplecticPresentation m) H).coaction M u₀ = ((A : ℂ) * M.trace) • u₀)
+    (hlower : ∀ M : symmetricMatrices (Fin m), H.obj.lieAction
       ((originalNativeSymplecticMatrixCoordinates m).lie.symm (symplecticLower M)) u₀ = 0)
     (δ τ : CompactType C) (μ ν : Fin r → ℤ)
     (e₀ : EnlargedCompactWeight.Coordinates R j b m ≃ Fin r)
@@ -244,10 +266,10 @@ theorem prescribedWall_adjacent_injective_of_end_and_plane
     (hδ : (originalNativeCompactWeightData r).IsHighestWeight δ (W μ))
     (hτ : (originalNativeCompactWeightData r).IsHighestWeight τ (W ν))
     (hocc : τ.Occurs (compactPieriTensorCoaction δ (lemma47SymmetricSquare r))) :
-    let Z := lemma47SplitInducingCoefficient e d hd he A k hk H.toGKModule
+    let Z := lemma47SplitInducingCoefficient e d hd he A k hk (ABPTV.inCoordinates (splitSymplecticPresentation m) H)
     ∀ (F : X Z false ⟶ X Z true) (T : V Z false ⟶ V Z true),
-      (∀ u, Rmap Z true (GKModule.linearMap F u) = GKModule.linearMap T (Rmap Z false u)) →
-      let InjectiveOnType := Function.Injective (GKModule.compactMultiplicityMap κ
+      (∀ u, Rmap Z true (Representations.linearMap F u) = Representations.linearMap T (Rmap Z false u)) →
+      let InjectiveOnType := Function.Injective (Representations.compactMultiplicityMap κ
         ((pointRepresentation τ.action).comp κ) F)
       (∀ p ∈ S, r₀ = .end (.inr (.inr p)) → (m : ℝ) + 1 < (t' (.inr (.inr p))).re → InjectiveOnType) →
       (∀ p ∈ S, ∀ (q : Fin R) (s : Bool), r₀ = prescribedPlaneLineRoot q p s →

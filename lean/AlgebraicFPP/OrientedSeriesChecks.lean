@@ -1,0 +1,9 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.OrientedOrdinarySeries
+
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.OrientedFibre.finite_multiplicity
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.OrientedFibre.finite_types
+#print axioms ClassicalFPP.SectionSix.oriented_multiplicity_one
+#print axioms ClassicalFPP.SectionSix.oriented_unique
+#print axioms ClassicalFPP.SectionSix.oriented_constituents
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.deformedSeries_of_long

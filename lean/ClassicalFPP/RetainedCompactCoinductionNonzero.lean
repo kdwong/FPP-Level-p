@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.RetainedCompactScalarMatrixCoefficients
 import ClassicalFPP.RetainedCompactPeakIntegral
 import Mathlib.Analysis.InnerProductSpace.Continuous

@@ -136,7 +136,7 @@ private local instance residualKilling : IsKilling ℝ (LieAlgebra.Symplectic.sp
 /-- The compact action on the residual inducing coefficient is the
 pullback of the action of the original compact symplectic group. -/
 theorem lemma47SplitResidualModule_real_compact_action
-    (H : GKModule (originalSymplecticCartanPair m).pairCoordinates)
+    (H : Representations (originalSymplecticCartanPair m).pairCoordinates)
     (x : pt ⟶ (P′).X) (p : B →ₐ[ℂ] ℂ)
     (hp : (lemma47SplitCompactPointsEquiv axis p).val =
       (T.parabolicRealEquiv x).val.val.map realToComplex) :
@@ -183,7 +183,7 @@ theorem lemma47SplitLineParity_real_compact_action [Unique (I j)]
     (hp : (lemma47SplitCompactPointsEquiv axis p).val =
       (T.parabolicRealEquiv x).val.val.map realToComplex) (v : ℂ) :
     let U := pairCharacterTwist (lemma47SplitLineParity I e d hd he j a)
-      (GKModule.trivialCoefficients (lemma47SplitLeviPair axis) (ModuleCat.of ℂ ℂ))
+      (Representations.trivialCoefficients (lemma47SplitLeviPair axis) (ModuleCat.of ℂ ℂ))
     atPoint p U.coaction v = ((T.fibreRealProjection fibre x).val default default : ℂ) ^ a • v := by
   intro U
   rw [lemma47SplitLineParity_atPoint]
@@ -250,6 +250,7 @@ theorem lemma47SplitDiscretePlaneModule_real_compact_action
       (lemma47SplitPlaneCoordinate I e d hd he j f).toAlgHom) = _
     rw [lemma47SplitPlaneCoordinate_point I e d hd he j f p, hA]
     rfl
+  rw [planeDiscreteRationalModule_coaction k hk]
   exact LinearMap.congr_fun (planeRationalCompact_atPoint_realAction k hk (p.comp φ) g h) v
 
 end DiscretePlane

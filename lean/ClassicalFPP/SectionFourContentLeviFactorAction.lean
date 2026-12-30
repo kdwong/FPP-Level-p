@@ -4,7 +4,7 @@ noncomputable section
 open Matrix LieAlgebra ClassicalFPP.RationalComodule
 open scoped TensorProduct
 
-set_option maxHeartbeats 500000
+set_option maxHeartbeats 1200000
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
@@ -79,6 +79,18 @@ theorem originalContentLeviEigen_action_matrix (Y : L) (i k : J) :
 def originalContentLeviNativeBasis : Module.Basis J ℂ (F).V :=
   (b).dualBasis
 
+private theorem dual_matrix {ι V : Type} [Fintype ι] [DecidableEq ι] [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] (basisV : Module.Basis ι ℂ V) (T : Module.End ℂ V)
+    (U : Module.End ℂ (Module.Dual ℂ V)) (h : U = Module.Dual.transpose T) :
+    LinearMap.toMatrix basisV.dualBasis basisV.dualBasis U = (LinearMap.toMatrix basisV basisV T).transpose := by
+  rw [h,LinearMap.toMatrix_transpose]
+
+private theorem neg_dual_matrix {ι V : Type} [Fintype ι] [DecidableEq ι] [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] (basisV : Module.Basis ι ℂ V) (T : Module.End ℂ V)
+    (U : Module.End ℂ (Module.Dual ℂ V)) (h : U = -(Module.Dual.transpose T)) :
+    LinearMap.toMatrix basisV.dualBasis basisV.dualBasis U = -(LinearMap.toMatrix basisV basisV T).transpose := by
+  rw [h,map_neg,LinearMap.toMatrix_transpose]
+
 /-- The actual native unitary factor action on the full Levi. -/
 def originalContentLeviFactorLie : L →ₗ⁅ℂ⁆ Matrix J J ℂ :=
   (LinearMap.toMatrixAlgEquiv (originalContentLeviNativeBasis n c a ha)).toLieEquiv.toLieHom.comp
@@ -94,7 +106,7 @@ theorem originalContentLeviFactorLie_matrix (Y : L) :
     apply LinearMap.ext
     intro v
     rfl
-  rw [hf, map_neg, LinearMap.toMatrix_transpose]
+  exact neg_dual_matrix (b) ((E).action Y) ((F).action Y) hf
 
 theorem originalContentLeviFactorLie_entry (Y : L) (i k : J) :
     originalContentLeviFactorLie n c a ha Y i k =
@@ -120,6 +132,9 @@ private theorem eigen_point_val (f : B →ₐ[ℂ] ℂ) (v : (E).V) :
       (compactLeviComplexDefiningMatrix n c).map f *ᵥ v.val := by
   let S := originalContentLeviEigenspace n c ((a : ℂ) * Complex.I)
   have hn := atPoint_natural f S.inclusion S.inclusion_intertwines.2.symm v
+  have hco : (originalContentLeviDefiningModule n c).coaction =
+      (originalCompactLeviDefiningGKModule n c).coaction := originalContentLeviDefining_coaction n c
+  rw [hco] at hn
   change atPoint f (originalCompactLeviDefiningGKModule n c).coaction v.val =
     (atPoint f (E).coaction v).val at hn
   have hm := congrArg (fun M : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ ↦
@@ -154,10 +169,10 @@ theorem originalContentLeviFactorCompact_matrix (k : WithConv (B →ₐ[ℂ] ℂ
     intro f
     apply LinearMap.ext
     intro v
-    exact GKModule.finiteDualModule_atPoint (compactLeviComplexAlgebraicPointsSeparate n c)
+    exact Representations.finiteDualModule_atPoint (compactLeviComplexAlgebraicPointsSeparate n c)
       E k f v
   change LinearMap.toMatrix (b).dualBasis (b).dualBasis (atPoint k.ofConv (F).coaction) = _
-  rw [hf, LinearMap.toMatrix_transpose]
+  exact dual_matrix (b) (atPoint (k⁻¹).ofConv (E).coaction) (atPoint k.ofConv (F).coaction) hf
 
 /-- The determinant power has its full compact character on the actual
 native factor, with no additional choice of an inducing character. -/

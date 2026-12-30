@@ -27,7 +27,7 @@ local notation "ρ" => UniversalEnvelopingAlgebra.lift ℂ
 local notation "Umap" => TauCeti.UniversalEnvelopingAlgebra.map ℂ
 
 private theorem enveloping_action_atPoint_of_fixed
-    {P : PairCoordinates C g} (X : GKModule.{u} P) (k : C →ₐ[ℂ] ℂ) (j : h →ₗ⁅ℂ⁆ g)
+    {P : GKCoordinates C g} [P.Presentation] (X : Representations.{u} P) (k : C →ₐ[ℂ] ℂ) (j : h →ₗ⁅ℂ⁆ g)
     (hj : ∀ y, atPoint k P.adjoint (j y) = j y) (u : U h) (v : X.V) :
     atPoint k X.coaction (ρ X.action (Umap j u) v) =
       ρ X.action (Umap j u) (atPoint k X.coaction v) := by
@@ -45,12 +45,12 @@ private theorem enveloping_action_atPoint_of_fixed
   | add u w hu hw => simp only [map_add, LinearMap.add_apply, hu, hw]
   | mul u w hu hw => simp only [map_mul, Module.End.mul_apply, hu, hw]
 
-variable {P : PairCoordinates C (g × h)} (X : GKModule.{u} P)
+variable {P : GKCoordinates C (g × h)} [P.Presentation] (X : Representations.{u} P)
 
 /-- The enveloping action of the second Lie factor is an endomorphism
 of the module restricted to the first algebraic pair. -/
 theorem rightEnvelopingAction_intertwines_leftProductRestriction
-    (Q : PairCoordinates D g) (r : PairCoordinates.CompactRestriction P (leftProductPair (h := h) Q))
+    (Q : GKCoordinates D g) [R : Q.Presentation] (r : GKCoordinates.CompactRestriction P (leftProductPair (h := h) Q))
     (hD : AlgebraicPointsSeparate D) (u : U h) :
     (leftProductPairRestriction Q r X).Intertwines (leftProductPairRestriction Q r X)
       (ρ X.action (Umap (LieHom.inr ℂ g h) u)) := by
@@ -63,16 +63,20 @@ theorem rightEnvelopingAction_intertwines_leftProductRestriction
     apply colinear_of_algebraicPoints hD
     intro k v
     let F := ρ X.action (Umap (LieHom.inr ℂ g h) u)
-    change F (atPoint k (GKModule.restrictCompact r X).coaction v) =
-      atPoint k (GKModule.restrictCompact r X).coaction (F v)
-    simp only [GKModule.restrictCompact_atPoint]
+    change F (atPoint k (leftProductPairRestriction Q r X).coaction v) =
+      atPoint k (leftProductPairRestriction Q r X).coaction (F v)
+    have e : (leftProductPairRestriction Q r X).coaction =
+        corestrictRationalComodule r.coordinate.toCoalgHom X.coaction :=
+      R.action_injective (Representations.action_coaction (leftProductPairRestriction Q r X))
+    rw [e,
+      SectionFour.pairCoordinate_corestrict_atPoint, SectionFour.pairCoordinate_corestrict_atPoint]
     exact (enveloping_action_atPoint_of_fixed X (k.comp r.coordinate.toAlgHom)
       (LieHom.inr ℂ g h) (leftProductPairRestriction_mixed_adjoint Q r k) u v).symm
 
 /-- The enveloping action of the first Lie factor is an endomorphism
 of the module restricted to the second algebraic pair. -/
 theorem leftEnvelopingAction_intertwines_rightProductRestriction
-    (Q : PairCoordinates D h) (r : PairCoordinates.CompactRestriction P (rightProductPair (g := g) Q))
+    (Q : GKCoordinates D h) [R : Q.Presentation] (r : GKCoordinates.CompactRestriction P (rightProductPair (g := g) Q))
     (hD : AlgebraicPointsSeparate D) (u : U g) :
     (rightProductPairRestriction Q r X).Intertwines (rightProductPairRestriction Q r X)
       (ρ X.action (Umap (LieHom.inl ℂ g h) u)) := by
@@ -85,9 +89,13 @@ theorem leftEnvelopingAction_intertwines_rightProductRestriction
     apply colinear_of_algebraicPoints hD
     intro k v
     let F := ρ X.action (Umap (LieHom.inl ℂ g h) u)
-    change F (atPoint k (GKModule.restrictCompact r X).coaction v) =
-      atPoint k (GKModule.restrictCompact r X).coaction (F v)
-    simp only [GKModule.restrictCompact_atPoint]
+    change F (atPoint k (rightProductPairRestriction Q r X).coaction v) =
+      atPoint k (rightProductPairRestriction Q r X).coaction (F v)
+    have e : (rightProductPairRestriction Q r X).coaction =
+        corestrictRationalComodule r.coordinate.toCoalgHom X.coaction :=
+      R.action_injective (Representations.action_coaction (rightProductPairRestriction Q r X))
+    rw [e,
+      SectionFour.pairCoordinate_corestrict_atPoint, SectionFour.pairCoordinate_corestrict_atPoint]
     exact (enveloping_action_atPoint_of_fixed X (k.comp r.coordinate.toAlgHom)
       (LieHom.inl ℂ g h) (rightProductPairRestriction_mixed_adjoint Q r k) u v).symm
 

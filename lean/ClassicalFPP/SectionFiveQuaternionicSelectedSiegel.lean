@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.QuaternionicLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFiveQuaternionicSiegelBottomInput
 import ClassicalFPP.SectionFiveQuaternionicSiegelHermitianComparison
 import ClassicalFPP.SectionFiveQuaternionicSiegelShift
@@ -6,6 +8,7 @@ import ClassicalFPP.SectionFiveQuaternionicSiegelTwistLowest
 /-! The unitary representation selected from the original quaternionic lowest type. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 set_option autoImplicit false
 set_option quotPrecheck false
@@ -36,14 +39,14 @@ private local instance : IsKilling ℂ (ℂ ⊗[ℝ] quaternionicSymplecticRealL
 private local instance : IsKilling ℂ (P).k := originalQuaternionicCompact_isKilling p q
 
 variable (α : Weight p) (β : Weight q) (hα : Antitone α) (hβ : Antitone β)
-  (i₀ : Fin p ⊕ Fin q) {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalQuaternionicSymplecticCartanPair p q) V)
+  (i₀ : Fin p ⊕ Fin q)
+  (X : HC.{0} (quaternionicSymplecticPresentation p q).pair)
   (δ : CompactType (quaternionicCompactProductCoordinateAlgebra p q))
-  (hX : X.IsIrreducible)
-  (hlow : (originalQuaternionicCompactWeightData p q).IsLowest X.compactAction δ)
+  (hX : (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).IsIrreducible)
+  (hlow : (originalQuaternionicCompactWeightData p q).IsLowest (ABPTV.inCoordinates (quaternionicSymplecticPresentation p q) X).coaction δ)
   (hδ : (originalQuaternionicCompactWeightData p q).IsHighestWeight δ
     (originalQuaternionicRowWeight p q α β))
-  (h23 : Theorem23Statement (originalQuaternionicSymplecticCartanPair p q))
+  (h23 : ABPTV.Theorem23Statement (originalQuaternionicSymplecticCartanPair p q))
 
 local notation "C" => quaternionicSiegelBottomLayerCartan α β hα hβ i₀
 local notation "I" => quaternionicSiegelBottomLayerInput α β hα hβ i₀ X δ hX hlow hδ
@@ -53,7 +56,7 @@ local notation "χ" => (Q).determinantPairCharacter
 
 /-- The actual irreducible unitary-pair representation selected from the prescribed lowest type. -/
 @[instance_reducible] def quaternionicSelectedSiegelModule :
-    GKModule.{0} (originalQuaternionicSiegelPair p q) :=
+    Representations.{0} (originalQuaternionicSiegelPair p q) :=
   quaternionicSiegelUnitaryModule p q α β hα hβ i₀ (Z).inducing
 
 theorem quaternionicSelectedSiegelModule_irreducible :
@@ -89,7 +92,7 @@ theorem quaternionicSelectedSiegel_lowestWeight_coordinates :
 
 /-- The actual selected representation after twisting by the full Siegel nilradical determinant. -/
 @[instance_reducible] def quaternionicSelectedTwistedSiegelModule :
-    GKModule.{0} (originalQuaternionicSiegelPair p q) :=
+    Representations.{0} (originalQuaternionicSiegelPair p q) :=
   quaternionicSiegelUnitaryModule p q α β hα hβ i₀ (pairCharacterTwist (χ) (Z).inducing)
 
 theorem quaternionicSelectedTwistedSiegelModule_irreducible :

@@ -23,7 +23,7 @@ namespace ClassicalFPP.SectionFour
 attribute [local instance] LieRing.ofAssociativeRing
 
 variable (m : ℕ)
-local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin m) ℝ) := isKilling_sp
+private local instance : IsKilling ℝ (LieAlgebra.Symplectic.sp (Fin m) ℝ) := isKilling_sp
 local notation "B₀" => compactSymplecticCoordinateAlgebra m
 local notation "B" => ℂ ⊗[ℝ] B₀
 local notation "E" => originalCompactTangentEquiv m

@@ -273,7 +273,9 @@ theorem smoothCompactFiniteSectionsLieAction_compact_of_locallyFinite
     j (smoothLocallyFiniteDifferential hτ Y v) =
       smoothCompactFiniteSectionsLieAction p k σ hσ
         (1 ⊗ₜ[ℝ] LieGroups.homLieDifferential (I := IK) (J := I) k Y) (j v) := by
-  obtain ⟨S, hv, hS, hs⟩ := hτ v
+  obtain ⟨S, hv, hS, hs₀⟩ := hτ v
+  have hs : IsSmoothFiniteRepresentation (I := IK) hS S.toRepresentation :=
+    smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hs₀
   let w : S.toSubmodule := ⟨v, hv⟩
   let a : S.toRepresentation.IntertwiningMap τ :=
     ⟨S.toSubmodule.subtype, fun _ ↦ rfl⟩

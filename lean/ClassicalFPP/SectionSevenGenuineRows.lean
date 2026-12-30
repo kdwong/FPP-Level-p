@@ -1,3 +1,4 @@
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionSevenPairCoroot
 import ClassicalFPP.SectionSevenCompactRows
 
@@ -5,6 +6,7 @@ import ClassicalFPP.SectionSevenCompactRows
 module in the signature Cartan. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open Module LieAlgebra Langlands.RealCoveringGroups
 open ClassicalFPP.SectionSix
 open scoped Classical TensorProduct
@@ -20,7 +22,7 @@ variable {a b ε δ : ℕ}
   {A₀ : Type} [CommRing A₀] [HopfAlgebra ℝ A₀]
   [FiniteDimensional ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
   [IsSemisimple ℝ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
-  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b)))
+  (P : CartanPair A₀ (SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))) [ρP : P.pairCoordinates.Presentation]
   (hθ : P.theta = signatureRealCartan (Fin ε) (Fin a) (Fin δ) (Fin b))
   (D : CompactWeightData P)
   (hD : D.h = signatureStandardCompactCartan (Fin ε) (Fin a) (Fin δ) (Fin b) P)
@@ -34,9 +36,9 @@ local notation "J" => OrthogonalCompactIndex (Fin ε) (Fin a) (Fin δ) (Fin b)
 local notation "color" => orthogonalRowColor (Fin ε) (Fin a) (Fin δ) (Fin b)
 
 variable [IsKilling ℂ (ℂ ⊗[ℝ] SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))]
-  {B V : Type} [CommRing B] [HopfAlgebra ℂ B]
-  [AddCommGroup V] [Module ℂ V] {X : HarishChandraAction P V} {μ : CompactType A₀}
-  {Q : ProperThetaStableParabolic P B} (C : BottomLayerCartan D Q)
+  {B : Type} [CommRing B] [HopfAlgebra ℂ B]
+  {X : HC.{0} ρP.pair} {μ : CompactType A₀}
+  {Q : ProperThetaStableParabolic P B} [Q.ambientPair.Presentation] (C : BottomLayerCartan D Q)
 
 include C in
 theorem signature_row_bounds (hpos : D.positiveElement = T₀)
@@ -76,7 +78,7 @@ theorem signature_row_bounds (hpos : D.positiveElement = T₀)
 include C in
 theorem signed_genuine_rows (hε : ε ≤ 1) (hδ : δ ≤ 1) (hpos : D.positiveElement = T₀)
     (R : SpinTorus D (Basis.ofEquivFun (coords))) (hg : R.Genuine X)
-    (ho : μ.Occurs X.compactAction) {χ : Dual ℂ D.h} (hχ : D.IsHighestWeight μ χ) :
+    (ho : μ.Occurs (ABPTV.inCoordinates ρP X).coaction) {χ : Dual ℂ D.h} (hχ : D.IsHighestWeight μ χ) :
     (∃ α, SignedSpinRow ε (fun i ↦ (e₀).repr χ (.inl i)) α) ∧
     (∃ β, SignedSpinRow δ (fun j ↦ (e₀).repr χ (.inr j)) β) := by
   obtain ⟨⟨ha,ha'⟩,⟨hb,hb'⟩⟩ := signature_row_bounds P hθ D hD C hpos hχ
@@ -91,7 +93,7 @@ theorem signed_genuine_rows (hε : ε ≤ 1) (hδ : δ ≤ 1) (hpos : D.positive
 include C in
 theorem oriented_genuine_rows (hε : ε ≤ 1) (hδ : δ ≤ 1) (hpos : D.positiveElement = T₀)
     (R : SpinTorus D (Basis.ofEquivFun (coords))) (hg : R.Genuine X)
-    (ho : μ.Occurs X.compactAction) (hor : OrientedHighest (e₀) ε δ μ) :
+    (ho : μ.Occurs (ABPTV.inCoordinates ρP X).coaction) (hor : OrientedHighest (e₀) ε δ μ) :
     ∃ α β, Antitone α ∧ Antitone β ∧ D.IsHighestWeight μ (spinRows (e₀) α β) := by
   obtain ⟨χ,hχ,h₁,h₂⟩ := hor
   obtain ⟨⟨α,ha⟩,⟨β,hb⟩⟩ := signed_genuine_rows P hθ D hD C hε hδ hpos R hg ho hχ

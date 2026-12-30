@@ -1,0 +1,25 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.RealFormCoordinates
+
+#print axioms ClassicalFPP.ABPTV.Complexification.cartan_of_adjoint_closed
+#print axioms ClassicalFPP.ABPTV.Complexification.matrix_real_form_cartan
+#print axioms ClassicalFPP.ABPTV.Complexification.adapted_matrix_real_form
+#print axioms ClassicalFPP.ABPTV.Complexification.adapted_typeA
+#print axioms ClassicalFPP.ABPTV.Complexification.pairedTranspose_star
+#print axioms ClassicalFPP.ABPTV.Complexification.signature_selfAdjoint
+#print axioms ClassicalFPP.ABPTV.Complexification.signature_star
+#print axioms ClassicalFPP.ABPTV.Complexification.matrixTheta_adjoint
+#print axioms ClassicalFPP.ABPTV.Complexification.orthogonal_adjoint_closed
+#print axioms ClassicalFPP.ABPTV.Complexification.adapted_star
+#print axioms ClassicalFPP.ABPTV.Complexification.RealMatrixForm.coordinates
+#print axioms ClassicalFPP.ABPTV.Complexification.ClassicalLieClassification.cartan
+#print axioms ClassicalFPP.ABPTV.Complexification.extendReal_conj
+#print axioms ClassicalFPP.ABPTV.Complexification.extendReal_injective
+#print axioms ClassicalFPP.ABPTV.Complexification.extendReal_mem_of_fixed
+#print axioms ClassicalFPP.ABPTV.Complexification.extendReal_lands
+#print axioms ClassicalFPP.ABPTV.Complexification.IsFixedSpecialLinear.realization
+#print axioms ClassicalFPP.ABPTV.Complexification.IsFixedMatrixLie.realization
+#print axioms ClassicalFPP.ABPTV.Complexification.complex_linear_of_signature
+#print axioms ClassicalFPP.ABPTV.Complexification.complex_linear_of_real
+#print axioms ClassicalFPP.ABPTV.Complexification.complex_linear_of_quaternionic
+#print axioms ClassicalFPP.ABPTV.Complexification.complex_orthogonal_of_real_skew

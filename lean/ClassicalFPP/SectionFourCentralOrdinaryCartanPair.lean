@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.FixedTangent
 import ClassicalFPP.SectionFourCentralOrdinaryCommonPair
 
 /-! The actual rational common Cartan under the full compact stabilizer. -/
@@ -78,19 +79,10 @@ theorem centralOriginalCommonCompact_inclusion_mem_cartan {j b : ℕ}
       if i.val < s + j then 1 else if i.val < s + j + b then 0 else -1)
     (D : AlgebraicGroupLieAlgebra ℂ B) :
     (P).inclusion D ∈ centralCommonCartan s hs := by
-  have h1 : tangentFunctional B D 1 = 0 := by
-    change Coalgebra.counit (R := ℂ) (D.val 1) = 0
-    rw [D.val.map_one_eq_zero, map_zero]
   have hcomm (W : g) (hW : (P).adjoint.coact W = W ⊗ₜ[ℂ] (1 : B)) :
-      ⁅W, (P).inclusion D⁆ = 0 := by
-    have hd := LinearMap.congr_fun
-      ((centralOriginalCommonAdjointModule s hs μ).differential D) W
-    change ⁅(P).inclusion D, W⁆ =
-      LinearMap.tensorComponent (tangentFunctional B D) ((P).adjoint.coact W) at hd
-    rw [hW, LinearMap.tensorComponent_tmul, h1, zero_smul] at hd
-    calc
-      ⁅W, (P).inclusion D⁆ = -⁅(P).inclusion D, W⁆ := (lie_skew _ _).symm
-      _ = 0 := by rw [hd, neg_zero]
+      ⁅W, (P).inclusion D⁆ = 0 :=
+    ABPTV.compactRestriction_commutes («P» := originalSymplecticCartanPair n)
+      (centralOriginalCommonCompactPairRestriction s hs μ) W hW D
   exact (central_joint_centralizer_iff_commonCartan s hs μ hlen hform
     ((P).inclusion D)).mp
       ⟨hcomm Y (centralOriginalCommonAdjoint_fixes_split s hs μ),
@@ -102,7 +94,7 @@ def centralOriginalCommonCartanPair {j b : ℕ}
     (hlen : 2 * s + j + b = n)
     (hform : ∀ i, μ i =
       if i.val < s + j then 1 else if i.val < s + j + b then 0 else -1) :
-    PairCoordinates B (centralCommonCartan s hs) where
+    GKCoordinates B (centralCommonCartan s hs) where
   inclusion :=
     { toFun D := ⟨(P).inclusion D,
         centralOriginalCommonCompact_inclusion_mem_cartan s hs μ hlen hform D⟩

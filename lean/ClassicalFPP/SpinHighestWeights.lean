@@ -13,7 +13,6 @@ open scoped Matrix.Norms.Operator
 
 namespace ClassicalFPP.SpinClifford
 
-attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
 
 private local instance exteriorFinite (k : ℕ) :
     Module.Finite ℂ (ExteriorAlgebra ℂ (Fin k → ℂ)) :=

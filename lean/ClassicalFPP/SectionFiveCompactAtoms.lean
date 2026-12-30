@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.RepresentationTheory.Irreducible
 import Mathlib.RingTheory.SimpleModule.Basic
 

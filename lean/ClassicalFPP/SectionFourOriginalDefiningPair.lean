@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.SplitPair
 import ClassicalFPP.SectionFourOriginalCartanPair
 import ClassicalFPP.SectionFourHomDifferential
 import ClassicalFPP.PairCategory
@@ -73,12 +74,9 @@ theorem originalSymplecticDefiningAction_differential (D : AlgebraicGroupLieAlge
 
 /-- The original finite-dimensional symplectic defining representation,
 with its actual Lie action, original compact coaction and full pair compatibility. -/
-def originalSymplecticDefiningGKModule : GKModule (originalSymplecticCartanPair r).pairCoordinates where
-  «V» := ModuleCat.of ℂ V
-  action := originalSymplecticDefiningAction r
-  coaction := compactSymplecticDefiningRepresentation r
-  compatible := by
-    refine (PairCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
+def originalSymplecticDefiningGKModule : Representations (originalSymplecticCartanPair r).pairCoordinates :=
+  Representations.ofCoefficients (ModuleCat.of ℂ V) (originalSymplecticDefiningAction r) (compactSymplecticDefiningRepresentation r) <| by
+    refine (GKCoordinates.compatible_iff _ _ _).mpr ⟨?_, ?_⟩
     · exact originalSymplecticDefiningAction_differential r
     · let E := compactSymplecticDefiningRepresentation r
       let c := homComodule E E (compactCoordinateAlgebraicPointsSeparate r)
@@ -109,6 +107,11 @@ theorem originalSymplecticDefiningGKModule_action (X : g) :
 theorem originalSymplecticDefiningGKModule_compact (f : A →ₐ[ℂ] ℂ) :
     LinearMap.toMatrixAlgEquiv' (atPoint f (originalSymplecticDefiningGKModule r).coaction) =
       (compactComplexDefiningMatrix r).map f := by
+  have hc : (originalSymplecticDefiningGKModule r).coaction =
+      compactSymplecticDefiningRepresentation r := by
+    unfold originalSymplecticDefiningGKModule
+    exact Representations.coaction_ofCoefficients _ _ _ _
+  rw [hc]
   have h := rationalDefiningPointMatrix_eq (compactSymplecticDefiningRepresentation r) (WithConv.toConv f)
   rw [compactSymplecticDefiningRepresentation_coefficients] at h
   exact h

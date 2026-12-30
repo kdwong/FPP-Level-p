@@ -42,4 +42,4 @@ Here $S$ is the spin representation of $\mathrm{Spin}(2s+1)$. The real data are 
 
 The argument requires nonemptiness of the moving set and dominance in the full ambient rows in addition to the first-plane inequalities.
 
-[`lemma73`](../../../../../lean/ClassicalFPP/SectionSevenCases.lean#L99) · [`lemma73_ambient`](../../../../../lean/ClassicalFPP/SectionSevenMovingPlane.lean#L51)
+[`lemma73`](../../../../../lean/ClassicalFPP/SectionSevenCases.lean#L101) · [`lemma73_ambient`](../../../../../lean/ClassicalFPP/SectionSevenMovingPlane.lean#L55)

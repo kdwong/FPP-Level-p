@@ -1,3 +1,4 @@
+import ClassicalFPP.OrdinarySplitData
 import ClassicalFPP.OrdinaryCompactEvaluation
 import ClassicalFPP.SeparatingPointRestriction
 import ClassicalFPP.SectionThreeAlgebraicDeformation
@@ -13,6 +14,8 @@ open scoped TensorProduct
 set_option quotPrecheck false
 set_option maxHeartbeats 800000
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -22,9 +25,9 @@ universe u
 
 variable {A B g l : Type u} [CommRing A] [HopfAlgebra ℂ A]
     [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-    [LieRing l] [LieAlgebra ℂ l] {P : PairCoordinates A g} {L : PairCoordinates B l}
+    [LieRing l] [LieAlgebra ℂ l] {P : GKCoordinates A g} [P.Presentation] {L : GKCoordinates B l} [L.Presentation]
     (N : NormalizedData P L) (hP : EnvelopingCoaction.PreservesBracket P.adjoint)
-    (Z : GKModule.{u} L)
+    (Z : Representations.{u} L)
 
 local notation "p" => N.parabolicData.parabolic
 local notation "I" χ:max => ((N.parameterFunctor χ hP).obj Z)
@@ -133,14 +136,8 @@ theorem parameterEvaluation_compactTransport_twist
     (he : ∀ x, (ev χ₁) (E x) = (ev χ₀) x) :
     (pairCharacterTwist ψ (I χ₀)).Intertwines (I χ₁) E.toLinearMap := by
   have hcompact : (pairCharacterTwist ψ (I χ₀)).coact = (I χ₀).coact := by
-    change (RationalComodule.shift (I χ₀).V (ψ.value : A)).comp (I χ₀).coact = _
-    rw [hψ]
-    have h : RationalComodule.shift (I χ₀).V (1 : A) = LinearMap.id := by
-      apply TensorProduct.ext'
-      intro x a
-      change x ⊗ₜ[ℂ] (a * 1) = x ⊗ₜ[ℂ] a
-      rw [mul_one]
-    rw [h, LinearMap.id_comp]
+    exact congrArg (fun c : TauCeti.Comodule ℂ A (I χ₀).V ↦ c.coact)
+      (twist_coaction_of_compact_value_one ψ (I χ₀) hψ)
   refine ⟨?_, by rw [hcompact]; exact hE.symm⟩
   intro X x'
   let x : (I χ₀).V := x'
@@ -174,7 +171,7 @@ theorem parameterEvaluation_compactTransport_twist
     atPoint_natural (κ k).ofConv E.toLinearMap hE w
   change (ev χ₁) (atPoint (κ k).ofConv (I χ₁).coaction
     (E ((I χ₀).action X x) + ψ.differential X • E x - (I χ₁).action X (E x))) = 0
-  simp only [map_sub, map_add, map_smul, hNatural, GKModule.atPoint_action, he]
+  simp only [map_sub, map_add, map_smul, hNatural, Representations.atPoint_action, he]
   have h := hEval Y u
   change (ev χ₁) ((I χ₁).action Y (E u)) - (ev χ₀) ((I χ₀).action Y u) =
     ψ.differential Y • (ev χ₀) u at h

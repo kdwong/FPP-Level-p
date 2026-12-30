@@ -25,7 +25,9 @@ private local instance endOriginalSubmoduleAddCommGroup
 realization and Knapp--Stein input. The source and target inclusions are
 constructed by the proved compact occurrence theorems. The negative target
 identification gives the manuscript's factor `(x-(m+1))/(x+(m+1))`. -/
-theorem symplectic_end_original_knappStein_transition (m : ℕ) (hm : 0 < m) :
+theorem symplectic_end_original_knappStein_transition
+    (hEndIntegral : HolomorphicIntertwinerStatement)
+    (m : ℕ) (hm : 0 < m) :
     ∃ D : EndHolomorphicDiscreteSeries m,
       letI := D.addCommGroup
       letI := D.module
@@ -55,7 +57,7 @@ theorem symplectic_end_original_knappStein_transition (m : ℕ) (hm : 0 < m) :
               (fun x : ℂ ↦ (x + (m + 1 : ℂ)) * (-F.scalar x)) =ᶠ[𝓝[≠] z]
                 (fun x : ℂ ↦ x - (m + 1 : ℂ))) := by
   obtain ⟨D, d, c, hLie, σ, hSmooth, hKS⟩ :=
-    exists_endHolomorphicKnappStein_realization m hm
+    hEndIntegral m hm
   letI := D.addCommGroup
   letI := D.module
   letI := c

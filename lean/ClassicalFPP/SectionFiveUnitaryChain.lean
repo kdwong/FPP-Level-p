@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.SectionFiveUnitaryBoundary
 import ClassicalFPP.SectionFiveQuaternionicSiegelPair
 import ClassicalFPP.SectionFourTranslatedUnitaryChain
@@ -11,8 +12,17 @@ import ClassicalFPP.SymplecticSpectralGap
 noncomputable section
 open ClassicalFPP.SectionFour
 set_option autoImplicit false
+set_option maxHeartbeats 820000
+set_option maxRecDepth 4096
+set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency.types true
 
 namespace ClassicalFPP.SectionFive
+
+attribute [local instance 100] LieRing.ofAssociativeRing
+
+private local instance (p q : ℕ) : (originalQuaternionicSiegelPair p q).Presentation :=
+  inLieCoordinatesPresentation (SectionSix.compactUnitaryMatrixPair p q) (quaternionicSiegelMatrixCoordinates p q)
 
 /-- A translated fundamental unitary chain in the absolute spectrum S. -/
 structure UnitaryChain (S : Set ℝ) where

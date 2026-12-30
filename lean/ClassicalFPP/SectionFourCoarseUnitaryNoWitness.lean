@@ -1,3 +1,6 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFourCoarseLemma42
 import ClassicalFPP.SectionFourCoarseUnitaryNormalization
 import ClassicalFPP.SectionFourCoarseDirectionalRows
@@ -5,6 +8,7 @@ import ClassicalFPP.SectionFourCoarseDirectionalRows
 /-! Ambient positivity excludes actual unitary directional witnesses. -/
 
 noncomputable section
+open Langlands.HarishChandra
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped TensorProduct
 
@@ -13,7 +17,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 4096
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 
@@ -28,7 +32,7 @@ private theorem positive_excludes_indefinite {V : Type*} [AddCommGroup V] [Modul
 
 universe u
 variable {A₀ g : Type u} [CommRing A₀] [HopfAlgebra ℝ A₀]
-  [LieRing g] [LieAlgebra ℂ g] {P : PairCoordinates (ℂ ⊗[ℝ] A₀) g}
+  [LieRing g] [LieAlgebra ℂ g] {P : GKCoordinates (ℂ ⊗[ℝ] A₀) g} [P.Presentation]
 
 /-- No directional negative type satisfying the original outer row inequalities. -/
 def UnitaryNoWitnessOnOuterRows {p q n : ℕ} (F : UnitarySignatureContext P p q)
@@ -41,7 +45,7 @@ def UnitaryNoWitnessOnOuterRows {p q n : ℕ} (F : UnitarySignatureContext P p q
 all permitted reversals, each with the same original outer row condition. -/
 def UnitaryOuterWitnessExclusion {n : ℕ} (s : Fin (n + 1) → ℝ)
     (F : UnitarySignatureContext P (contentLevelIndexSet s 1).card (contentLevelIndexSet s (-1)).card)
-    (Y : GKModule.{u} P) (B : Y.InvariantHermitianForm F.conjugation)
+    (Y : Representations.{u} P) (B : Y.InvariantHermitianForm F.conjugation)
     (d : UnitaryBlockDatum (contentLevelIndexSet s 1).card (contentLevelIndexSet s (-1)).card)
     (e : F.representation d ≅ Y) (μ : Fin (n + 1) → ℤ) : Prop :=
   UnitaryPrescribedLowestPositivity F Y B d ∧
@@ -61,15 +65,15 @@ private local instance (m : ℕ) : IsKilling ℂ (ℂ ⊗[ℝ] LieAlgebra.Symple
   isKilling_complexification
 
 set_option backward.isDefEq.respectTransparency.types false
-variable {n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalSymplecticCartanPair (n + 1)) V)
+variable {n : ℕ}
+  (X : HC.{0} (splitSymplecticPresentation (n + 1)).pair)
   (μ : Fin (n + 1) → ℤ) (hμ : Antitone μ) (hc : signedContent μ ≠ 0)
   (δ : CompactType (compactSymplecticCoordinateAlgebra (n + 1)))
-  (hX : X.IsIrreducible)
-  (hlowδ : (originalNativeCompactWeightData (n + 1)).IsLowest X.compactAction δ)
+  (hX : (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).IsIrreducible)
+  (hlowδ : (originalNativeCompactWeightData (n + 1)).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation (n + 1)) X).coaction δ)
   (hδ : (originalNativeCompactWeightData (n + 1)).IsHighestWeight δ
     (originalNativeCompactWeight (n + 1) (fun i ↦ (μ i : ℂ))))
-  (h23 : Theorem23Statement (originalSymplecticCartanPair (n + 1)))
+  (h23 : ABPTV.Theorem23Statement (originalSymplecticCartanPair (n + 1)))
 set_option backward.isDefEq.respectTransparency.types true
 
 local notation "C" => coarseContentBottomLayerCartan (n + 1) μ hμ hc
@@ -97,8 +101,8 @@ set_option maxHeartbeats 5200000 in
 normalization excluding all original and permitted reversed witnesses
 which satisfy the genuine outer row inequalities. -/
 theorem coarseSelectedLevi_positive_no_outer_witness
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
-    (hpos : ∀ v ∈ X.firstNoncompactLevel (originalNativeCompactWeightData (n + 1)),
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (n + 1)) X) (hH : H.Nondegenerate)
+    (hpos : ∀ v ∈ ABPTV.firstLevel (splitSymplecticPresentation (n + 1)) (originalNativeCompactWeightData (n + 1)) X,
       v ≠ 0 → 0 < (H.toForm v v).re)
     (S : Factors) (F : UnitarySignatureContext (P₁) p q) (hγ : F.conjugation = Γ₁)
     (hcompact : ∀ weight hweight,
@@ -127,7 +131,7 @@ theorem coarseSelectedLevi_positive_no_outer_witness
   have htransferAll :=
     coarse_lemma42_transfer_factors X μ hμ hc δ hX hlowδ hδ h23 H hH Spos F hγ hcompact
   have hn := positive_excludes_indefinite H.toForm
-    (X.firstNoncompactLevel (originalNativeCompactWeightData (n + 1))) hpos
+    (ABPTV.firstLevel (splitSymplecticPresentation (n + 1)) (originalNativeCompactWeightData (n + 1)) X) hpos
   refine ⟨scale, hscale, hscaled.1, hscaled.2.1, hnorm', ?_, ?_⟩
   · intro ε i j hrows hwit
     have hpY := Eq.mpr (congrArg (F.PositiveOnModule S.Y HY) hlocal) hnorm'.2.1

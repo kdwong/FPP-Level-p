@@ -1,5 +1,6 @@
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryStandardModule
 import ClassicalFPP.SectionFiveQuaternionicOrdinaryFullCoefficientCoordinates
+import AlgebraicFPP.Symplectic.QuaternionicMemberTransport
 import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 
 /-! The original quaternionic ordinary modules in signed inducing coordinates.
@@ -16,9 +17,9 @@ open scoped TensorProduct
 
 set_option autoImplicit false
 set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
-set_option maxHeartbeats 300000
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option maxHeartbeats 750000
 
 namespace ClassicalFPP.SectionFive
 
@@ -61,6 +62,15 @@ local notation "P" => originalQuaternionicSymplecticCartanPair (s + m) s
 local notation "N" => quaternionicResidualOrdinaryNormalizedData s m
   (quaternionicResidualRegularParameters s)
 local notation "Z" lam => quaternionicResidualOrdinarySymmetricCoefficient s m lam
+local notation "d" => quaternionicResidualRegularParameters s
+local notation "B" => quaternionicResidualOrdinaryCompactCoordinates s m d
+local notation "M" => quaternionicResidualOrdinaryLeviPair s m d
+private local instance : CommRing B := inferInstance
+private local instance : Algebra ℂ B := inferInstance
+private local instance : Module ℂ B := Algebra.toModule
+private local instance : HopfAlgebra ℂ B := inferInstance
+private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentation :=
+  quaternionicResidualOrdinaryLeviPresentation s m d
 
 private local instance : IsKilling ℝ (quaternionicSymplecticRealLie ε) :=
   quaternionicSymplecticRealLie_isKilling ε (signaturePlaneSign_square _ _)
@@ -71,7 +81,7 @@ private local instance : IsKilling ℂ
 compact coefficients and signed continuous parameters. -/
 def quaternionicChamberStandardModule
     (lam : Fin s → ℕ) (x : Fin s → ℝ) (a : QuaternionicOrdinaryChamber s) :
-    GKModule.{0} (P).pairCoordinates :=
+    Representations.{0} (P).pairCoordinates :=
   quaternionicResidualOrdinaryStandardModule s m
     (quaternionicChamberDegrees a lam) (quaternionicChamberExponents a x)
 
@@ -89,21 +99,22 @@ def quaternionicChamberFibreCoordinates
 /-- Original inducing evaluation in the common finite tensor coordinates.
 Both the half-density and the compensating degree shifts remain those of
 the original normalized ordinary standard module. -/
-def quaternionicChamberEvaluation
-    (lam : Fin s → ℕ) (x : Fin s → ℝ) (a : QuaternionicOrdinaryChamber s) :
-    (quaternionicChamberStandardModule s m lam x a).V →ₗ[ℂ]
-      (⨂[ℂ] i : Fin s, Sym[ℂ]^(lam i) (ℂ × ℂ)) :=
-  (quaternionicChamberFibreCoordinates s m lam a).toLinearMap.comp
-    ((N).parameterEvaluation (P).preservesBracket
-      (quaternionicResidualOrdinaryStandardParameters s m
-        (quaternionicChamberDegrees a lam) (quaternionicChamberExponents a x))
-      (Z (quaternionicChamberDegrees a lam)))
+abbrev quaternionicChamberEvaluation
+    (lam : Fin s → ℕ) (x : Fin s → ℝ) (a : QuaternionicOrdinaryChamber s) :=
+  letI : AddCommGroup (⨂[ℂ] i : Fin s, Sym[ℂ]^(lam i) (ℂ × ℂ)) :=
+    Module.addCommMonoidToAddCommGroup ℂ
+  quaternionicOrdinaryMemberEvaluation s m d
+    (V := (⨂[ℂ] i : Fin s, Sym[ℂ]^(lam i) (ℂ × ℂ)))
+    (quaternionicResidualOrdinaryStandardParameters s m
+      (quaternionicChamberDegrees a lam) (quaternionicChamberExponents a x))
+    (Z (quaternionicChamberDegrees a lam))
+    (quaternionicChamberFibreCoordinates s m lam a)
 
 /-- The actual ordinary modules for a parameter family in all chambers.
 The empty inducing set and every residual rank are included. -/
 def quaternionicChamberStandardFamily {Λ : Type*}
     (lam : Fin s → ℕ) (x : Λ → Fin s → ℝ) :
-    Λ → QuaternionicOrdinaryChamber s → GKModule.{0} (P).pairCoordinates :=
+    Λ → QuaternionicOrdinaryChamber s → Representations.{0} (P).pairCoordinates :=
   fun v a ↦ quaternionicChamberStandardModule s m lam (x v) a
 
 end ClassicalFPP.SectionFive

@@ -61,6 +61,8 @@ theorem centralOrdinaryDiscretePlaneModule_lowest_functional_compact
   let f := centralOrdinaryPlaneIsotropicCoordinate s hs q hq
   have h := planeDiscreteLowestFunctional_rational_restriction
     (r.comp f.toAlgHom) hr k hk
+  unfold Representations.coact centralOrdinaryDiscretePlaneModule
+  rw [projectedModule_coaction, planeDiscreteRationalModule_coaction]
   change (TensorProduct.map planeDiscreteLowestFunctional r.toLinearMap).comp
       ((TensorProduct.map LinearMap.id f.toCoalgHom.toLinearMap).comp
         (planeDiscreteRationalCompactCoact k)) = _

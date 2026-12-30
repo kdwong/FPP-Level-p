@@ -1,3 +1,4 @@
+import AlgebraicFPP.Symplectic.InductionTransportIso
 import ClassicalFPP.SectionFourSplitFlagEvaluation
 
 /-! Comparison of relative parabolics for associated split flags. -/
@@ -11,8 +12,8 @@ open scoped TensorProduct
 set_option quotPrecheck false
 set_option autoImplicit false
 set_option cleanup.letToHave false
-set_option backward.isDefEq.respectTransparency true
-set_option backward.isDefEq.respectTransparency.types true
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace ClassicalFPP.SectionFour
 
@@ -77,100 +78,6 @@ private theorem splitStage_kernel_trace_eq
     rw [h₀, LieEquiv.map_lie, h₁]
     exact congrArg (fun z : p₁ ↦ ⁅e x, z⁆) (e.apply_symm_apply y.val)
   rw [← hconj, LinearMap.trace_conj']
-
-/-- Composition of coefficient and evaluation maps along a commutative
-square of compact coordinate maps. -/
-private theorem splitStage_coaction_comp
-    {A₀ A₁ B₀ B₁ V₀ V₁ X : Type}
-    [AddCommGroup A₀] [Module ℂ A₀] [AddCommGroup A₁] [Module ℂ A₁]
-    [AddCommGroup B₀] [Module ℂ B₀] [AddCommGroup B₁] [Module ℂ B₁]
-    [AddCommGroup V₀] [Module ℂ V₀] [AddCommGroup V₁] [Module ℂ V₁]
-    [AddCommGroup X] [Module ℂ X]
-    (r₀ : A₀ →ₗ[ℂ] B₀) (r₁ : A₁ →ₗ[ℂ] B₁)
-    (α : A₀ →ₗ[ℂ] A₁) (β : B₀ →ₗ[ℂ] B₁) (hsq : β.comp r₀ = r₁.comp α)
-    (ε : X →ₗ[ℂ] V₀) (u : V₀ →ₗ[ℂ] V₁)
-    (ρ : X →ₗ[ℂ] X ⊗[ℂ] A₀) (δ₀ : V₀ →ₗ[ℂ] V₀ ⊗[ℂ] B₀) (δ₁ : V₁ →ₗ[ℂ] V₁ ⊗[ℂ] B₁)
-    (hε : δ₀.comp ε = (TensorProduct.map ε r₀).comp ρ)
-    (hu : δ₁.comp u = (TensorProduct.map u β).comp δ₀) :
-    δ₁.comp (u.comp ε) = (TensorProduct.map (u.comp ε) r₁).comp
-      ((TensorProduct.map LinearMap.id α).comp ρ) := by
-  apply LinearMap.ext
-  intro x
-  have hu' := LinearMap.congr_fun hu (ε x)
-  have hε' := LinearMap.congr_fun hε x
-  simp only [LinearMap.comp_apply] at hu' hε' ⊢
-  rw [hu', hε', TensorProduct.map_map, TensorProduct.map_map, LinearMap.comp_id, hsq]
-
-private theorem splitStage_coaction_inverse
-    {B₀ B₁ V₀ V₁ : Type}
-    [AddCommGroup B₀] [Module ℂ B₀] [AddCommGroup B₁] [Module ℂ B₁]
-    [AddCommGroup V₀] [Module ℂ V₀] [AddCommGroup V₁] [Module ℂ V₁]
-    (e : V₀ ≃ₗ[ℂ] V₁) (α : B₀ →ₗ[ℂ] B₁) (β : B₁ →ₗ[ℂ] B₀)
-    (hβα : β.comp α = LinearMap.id)
-    (δ₀ : V₀ →ₗ[ℂ] V₀ ⊗[ℂ] B₀) (δ₁ : V₁ →ₗ[ℂ] V₁ ⊗[ℂ] B₁)
-    (he : δ₁.comp e.toLinearMap = (TensorProduct.map e.toLinearMap α).comp δ₀) :
-    δ₀.comp e.symm.toLinearMap = (TensorProduct.map e.symm.toLinearMap β).comp δ₁ := by
-  have hi : e.symm.toLinearMap.comp e.toLinearMap = LinearMap.id :=
-    LinearMap.ext e.symm_apply_apply
-  apply LinearMap.ext
-  intro v
-  have h := LinearMap.congr_fun he (e.symm v)
-  change δ₁ (e (e.symm v)) = TensorProduct.map e.toLinearMap α (δ₀ (e.symm v)) at h
-  rw [e.apply_symm_apply] at h
-  change δ₀ (e.symm v) = TensorProduct.map e.symm.toLinearMap β (δ₁ v)
-  rw [h, TensorProduct.map_map, hi, hβα, TensorProduct.map_id, LinearMap.id_apply]
-
-/-- The two lifts are mutually inverse as soon as their evaluations
-compose to the original evaluation. -/
-private theorem splitStage_lift_comp_id
-    {A₀ B₀ g₀ l₀ V : Type}
-    [CommRing A₀] [HopfAlgebra ℂ A₀] [CommRing B₀] [HopfAlgebra ℂ B₀]
-    [LieRing g₀] [LieAlgebra ℂ g₀] [LieRing l₀] [LieAlgebra ℂ l₀]
-    [AddCommGroup V] [Module ℂ V]
-    {P₀ : PairCoordinates A₀ g₀} {L₀ : PairCoordinates B₀ l₀}
-    (N₀ : OrdinaryInduction.NormalizedData P₀ L₀)
-    (hP : EnvelopingCoaction.PreservesBracket P₀.adjoint)
-    (χ : PairCharacter N₀.parabolicData.parabolicPair) (Z₀ : GKModule.{0} L₀)
-    (Y : GKModule.{0} P₀) (u : Z₀.V ≃ₗ[ℂ] V) (η : Y.V →ₗ[ℂ] V) :
-    let X := (N₀.parameterFunctor χ hP).obj Z₀
-    let ε := N₀.parameterEvaluation hP χ Z₀
-    ∀ (j : X.V →ₗ[ℂ] Y.V) (k : Y.V →ₗ[ℂ] X.V), X.Intertwines Y j → Y.Intertwines X k →
-      η.comp j = u.toLinearMap.comp ε → ε.comp k = u.symm.toLinearMap.comp η →
-      k.comp j = LinearMap.id := by
-  intro X ε j k hj hk hje hke
-  have he : ε.comp (k.comp j) = ε := by
-    have hi : u.symm.toLinearMap.comp u.toLinearMap = LinearMap.id :=
-      LinearMap.ext u.symm_apply_apply
-    rw [← LinearMap.comp_assoc, hke, LinearMap.comp_assoc, hje, ← LinearMap.comp_assoc,
-      hi, LinearMap.id_comp]
-  have hm := N₀.parameterEvaluation_existsUnique_lift hP χ Z₀ X ε
-    (N₀.parameterEvaluation_intertwinesRestriction hP χ Z₀)
-  exact hm.unique ⟨GKModule.intertwines_comp hk hj, he⟩
-    ⟨GKModule.intertwines_id X, LinearMap.comp_id _⟩
-
-section
-
-variable {A₀ g₀ U₀ : Type} [CommRing A₀] [HopfAlgebra ℂ A₀]
-  [LieRing g₀] [LieAlgebra ℂ g₀] [AddCommGroup U₀] [Module ℂ U₀]
-  {P₀ : PairCoordinates A₀ g₀} (X Y : GKModule.{0} P₀)
-  (η : Y.V →ₗ[ℂ] U₀) (ψ : X.V →ₗ[ℂ] U₀)
-
-private theorem splitStage_morphism_of_lift
-    (hl : ∃ f : X.V →ₗ[ℂ] Y.V, X.Intertwines Y f ∧ η.comp f = ψ) :
-    ∃ j : X ⟶ Y, η.comp (GKModule.linearMap j) = ψ := by
-  obtain ⟨f, hf, he⟩ := hl
-  exact ⟨GKModule.ofMap f hf, he⟩
-
-private theorem splitStage_iso_of_lift
-    (j : X ⟶ Y) (k : Y.V →ₗ[ℂ] X.V)
-    (he : η.comp (GKModule.linearMap j) = ψ)
-    (hjk : (GKModule.linearMap j).comp k = LinearMap.id)
-    (hkj : k.comp (GKModule.linearMap j) = LinearMap.id) :
-    ∃ e : X ≅ Y, η.comp (GKModule.linearMap e.hom) = ψ :=
-  ⟨GKModule.isoOfLinearEquiv (LinearEquiv.ofLinearMap (GKModule.linearMap j) k hjk hkj)
-    (GKModule.morphism_intertwines j), he⟩
-
-end
 
 variable (d' c' : Fin n → ℝ)
 variable (hc : ∀ i j : Fin n ⊕ Fin n, w c i = w c j ↔ w c' i = w c' j)
@@ -302,11 +209,17 @@ variable (eC : (ℂ ⊗[ℝ] lemma47SplitCompactCoordinate c) ≃ₐc[ℂ]
 variable (eF : (ℂ ⊗[ℝ] lemma47SplitCompactCoordinate d) ≃ₐc[ℂ]
     (ℂ ⊗[ℝ] lemma47SplitCompactCoordinate d'))
   (heF : eF.toBialgHom.comp (lemma47SplitCompactComplexRestriction d) = lemma47SplitCompactComplexRestriction d')
-variable (Z : GKModule.{0} (lemma47SplitLeviPair d)) (Z' : GKModule.{0} (lemma47SplitLeviPair d'))
+variable (Z : Representations.{0} (lemma47SplitLeviPair d)) (Z' : Representations.{0} (lemma47SplitLeviPair d'))
 variable (U : Z.V ≃ₗ[ℂ] Z'.V)
 variable (hU : ∀ X v, U (Z.action (lemma47AssociatedLeviLieMap d d' hfine X) v) = Z'.action X (U v))
 variable (hUK : Z'.coact.comp U.toLinearMap =
   (TensorProduct.map U.toLinearMap eF.toBialgHom.toCoalgHom.toLinearMap).comp Z.coact)
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] splitStageNormalizedData splitStageInnerParameter
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
 
 local notation "tr" => lemma47AssociatedLeviTransport c c' hc eC.toBialgHom heC
 local notation "X₀" => ((M).parameterFunctor (ξ₀) (splitStage_levi_preservesBracket c)).obj Z
@@ -342,13 +255,21 @@ private theorem splitStage_associated_fibre_action (y : splitStageParabolic d' c
   exact (congrArg U h₀).trans ((U.map_add _ _).trans
     ((congrArg₂ (fun a b : Z'.V ↦ a + b) hz hsmul).trans h₁.symm))
 
-set_option maxHeartbeats 650000 in
+set_option maxHeartbeats 1040000 in
 include hd hfine eF heF hU hUK in
-/-- Lift the coefficient comparison to the relative ordinary induction
-at zero by algebraic reciprocity and retain the specified evaluation. -/
-private theorem splitStage_associated_zero_lift :
-    ∃ liftMap : (tr).obj (X₀) ⟶ (X₁),
-      (ev₁).comp (GKModule.linearMap liftMap) = U.toLinearMap.comp (ev₀) := by
+/-- Opposite coarse flags with the same relative parabolic induce
+isomorphic modules in their common Levi at zero continuous parameter.
+The isomorphism preserves evaluation under the identity of Levi fibres. -/
+theorem splitStage_associated_zeroIso :
+    ∃ E : (tr).obj (X₀) ≅ (X₁),
+      (ev₁).comp (Representations.linearMap E.hom) =
+        (U.toLinearMap.comp (ev₀)).comp
+          (lemma47AssociatedLeviFibre c c' hc eC.toBialgHom heC (X₀)).toLinearMap := by
+  let hc' (i column : Fin n ⊕ Fin n) := (hc i column).symm
+  let heC' := lemma47AssociatedLevi_inverse_compact c c' eC heC
+  let heF' := lemma47AssociatedLevi_inverse_compact d d' eF heF
+  let α' := eC.symm.toBialgHom.toCoalgHom.toLinearMap
+  let β' := eF.symm.toBialgHom.toCoalgHom.toLinearMap
   let r₀ := f.toCoalgHom.toLinearMap
   let r₁ := f'.toCoalgHom.toLinearMap
   let α := eC.toBialgHom.toCoalgHom.toLinearMap
@@ -357,8 +278,10 @@ private theorem splitStage_associated_zero_lift :
     have h := splitStage_associatedCompact_square d c f hf d' c' f' hf'
       eC.toBialgHom heC eF.toBialgHom heF
     exact (congrArg (fun φ : C →ₐc[ℂ] B' ↦ φ.toCoalgHom.toLinearMap) h).symm
-  have hev := (M).parameterEvaluation_intertwinesRestriction
-    (splitStage_levi_preservesBracket c) (ξ₀) Z
+  have hK' : β'.comp r₁ = r₀.comp α' := by
+    have he := splitStage_associatedCompact_square d' c' f' hf' d c f hf
+      eC.symm.toBialgHom heC' eF.symm.toBialgHom heF'
+    exact (congrArg (fun φ : C' →ₐc[ℂ] B ↦ φ.toCoalgHom.toLinearMap) he).symm
   have hco : (W₁).coact.comp U.toLinearMap =
       (TensorProduct.map U.toLinearMap β).comp (W₀).coact := by
     have hw₀ := (M).parameterFibre_coaction_eq (ξ₀) Z rfl
@@ -366,61 +289,20 @@ private theorem splitStage_associated_zero_lift :
     exact (congrArg (fun t : TauCeti.Comodule ℂ B' Z'.V ↦ t.coact.comp U.toLinearMap) hw₁).trans
       (hUK.trans (congrArg (fun t : TauCeti.Comodule ℂ B Z.V ↦
         (TensorProduct.map U.toLinearMap β).comp t.coact) hw₀.symm))
-  have hcomp := splitStage_coaction_comp r₀ r₁ α β hK (ev₀) U.toLinearMap
-    (X₀).coact (W₀).coact (W₁).coact hev.2 hco
   have hact := splitStage_associated_fibre_action d c f hf hB d' c' hc hd hfine f' hf' hB'
     Z Z' U hU
-  have hres : GKModule.IntertwinesRestriction
-      (M').parabolicData.parabolic.incl r₁ ((tr).obj (X₀)) (W₁)
-        (U.toLinearMap.comp (ev₀)) := by
-    refine ⟨fun y v ↦ ?_, hcomp⟩
-    exact (congrArg U (hev.1 ((p₀₁).symm y) v)).trans (hact y ((ev₀) v))
-  have hlift := (M').parameterEvaluation_exists_lift
-    (splitStage_levi_preservesBracket c') (ξ₁) Z' ((tr).obj (X₀)) (U.toLinearMap.comp (ev₀)) hres
-  exact splitStage_morphism_of_lift ((tr).obj (X₀)) (X₁) (ev₁) (U.toLinearMap.comp (ev₀)) hlift
-
-set_option maxHeartbeats 650000 in
-include hd hfine eF heF hU hUK in
-/-- Opposite coarse flags with the same relative parabolic induce
-isomorphic modules in their common Levi at zero continuous parameter.
-The comparison is characterized by the original inducing evaluations. -/
-theorem splitStage_associated_zeroIso :
-    ∃ E : (tr).obj (X₀) ≅ (X₁),
-      (ev₁).comp (GKModule.linearMap E.hom) = U.toLinearMap.comp (ev₀) := by
-  let hc' (i column : Fin n ⊕ Fin n) := (hc i column).symm
-  let hd' (i column : Fin n ⊕ Fin n) (he : w c' i = w c' column) :=
-    (hd i column ((hc i column).mpr he)).symm
-  let hfine' (i column : Fin n ⊕ Fin n) := (hfine i column).symm
-  let heC' := lemma47AssociatedLevi_inverse_compact c c' eC heC
-  let heF' := lemma47AssociatedLevi_inverse_compact d d' eF heF
-  let tr' := lemma47AssociatedLeviTransport c' c hc' eC.symm.toBialgHom heC'
-  have hU' (x : lemma47OriginalSplitLeviLie n d) (v : Z'.V) :
-      U.symm (Z'.action (lemma47AssociatedLeviLieMap d' d hfine' x) v) =
-        Z.action x (U.symm v) := by
-    apply U.injective
-    have hLie : lemma47AssociatedLeviLieMap d d' hfine
-        (lemma47AssociatedLeviLieMap d' d hfine' x) = x := Subtype.ext rfl
-    have he := hU (lemma47AssociatedLeviLieMap d' d hfine' x) (U.symm v)
-    rw [hLie, U.apply_symm_apply] at he
-    exact (U.apply_symm_apply _).trans he.symm
-  have hUK' := splitStage_coaction_inverse U eF.toBialgHom.toCoalgHom.toLinearMap
-    eF.symm.toBialgHom.toCoalgHom.toLinearMap (LinearMap.ext eF.symm_apply_apply) Z.coact Z'.coact hUK
-  obtain ⟨forwardMap, hF⟩ := splitStage_associated_zero_lift d c f hf hB d' c' hc hd hfine f' hf' hB'
-    eC heC eF heF Z Z' U hU hUK
-  obtain ⟨G, hG⟩ := splitStage_associated_zero_lift d' c' f' hf' hB' d c hc' hd' hfine' f hf hB
-    eC.symm heC' eF.symm heF' Z' Z U.symm hU' hUK'
-  let Jlin := GKModule.linearMap forwardMap
-  let k := GKModule.linearMap G
-  have hj := GKModule.morphism_intertwines forwardMap
-  have hk := GKModule.morphism_intertwines G
-  have hj' := lemma47AssociatedLeviTransport_intertwines_inverse c c' hc eC heC (X₀) (X₁) Jlin hj
-  have hk' := lemma47AssociatedLeviTransport_intertwines_inverse c' c hc' eC.symm heC' (X₁) (X₀) k hk
-  have hkj := splitStage_lift_comp_id (M) (splitStage_levi_preservesBracket c) (ξ₀) Z
-    (tr'.obj (X₁)) U (ev₁) Jlin k hj' hk hF hG
-  have hjk := splitStage_lift_comp_id (M') (splitStage_levi_preservesBracket c') (ξ₁) Z'
-    ((tr).obj (X₀)) U.symm (ev₀) k Jlin hk' hj hG hF
-  exact splitStage_iso_of_lift ((tr).obj (X₀)) (X₁) (ev₁) (U.toLinearMap.comp (ev₀))
-    forwardMap k hF hjk hkj
+  exact associatedInductionIso (A₀ := compactSymplecticCoordinateAlgebra n)
+    (B₀ := lemma47SplitCompactCoordinate c) (C₀ := lemma47SplitCompactCoordinate c')
+    («g» := g) (originalSymplecticCartanPair n).pairCoordinates (Lc)
+    (lemma47OriginalSplitLeviLie n c') (Kc) (lemma47SplitLeviPair c')
+    (rc) (lemma47SplitCompactComplexRestriction c') eC heC heC'
+    (lemma47AssociatedLeviLieMap c c' hc) (LieHom.ext fun _ ↦ rfl)
+    (lemma47AssociatedLeviLieMap c' c hc') (LieHom.ext fun _ ↦ rfl)
+    (lemma47SplitLeviPair_inclusion c) (lemma47SplitLeviPair_inclusion c')
+    (lemma47SplitLeviPair_adjoint c) (lemma47SplitLeviPair_adjoint c')
+    (M) (M') (splitStage_levi_preservesBracket c) (splitStage_levi_preservesBracket c')
+    (ξ₀) (ξ₁) Z Z' U (p₀₁).symm (fun _ ↦ Subtype.ext rfl) hact
+    β hK hco β' (LinearMap.ext eF.symm_apply_apply) hK'
 
 end AssociatedRelative
 

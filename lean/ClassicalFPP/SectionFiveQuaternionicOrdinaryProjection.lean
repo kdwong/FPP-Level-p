@@ -33,7 +33,6 @@ local notation "L" => quaternionicResidualOrdinaryLevi s m d
 local notation "u" => quaternionicResidualOrdinaryRadical s m d
 local notation "B" => quaternionicResidualOrdinaryCompactCoordinates s m d
 local notation "K" => quaternionicLieCentralizerAmbientPair (s + m) s H
-local notation "X" => quaternionicResidualOrdinaryAdjointModule s m d
 local notation "hH" => quaternionicLieCentralizerAmbientPair_fixes (s + m) s H
 local notation "Q" => quaternionicResidualOrdinaryParabolicPair s m d
 local notation "M" => quaternionicResidualOrdinaryLeviPair s m d
@@ -75,19 +74,14 @@ def quaternionicResidualOrdinaryRadicalSubcomodule :
     letI := (K).adjoint
     TauCeti.Subcomodule ℂ B G := by
   letI := (K).adjoint
-  letI := (X).coaction
+  have hb := ABPTV.compactRestriction_bracket («P» := P)
+    (quaternionicLieCentralizerRestrictionPair (s + m) s H)
   let U := ⨆ a : {a : ℝ // 0 < a},
-    OrdinaryInduction.fixedActionEigenspace X H hH (a.val : ℂ)
+    fixedAdjointEigenspace (K).adjoint hb H hH (a.val : ℂ)
   have hU : U.toSubmodule = (u).toSubmodule := by
     rw [quaternionicResidualOrdinaryRadical_eigenspaces]
-    simp only [U, TauCeti.Subcomodule.iSup_toSubmodule, iSup_subtype]
-    congr 1
-    funext r
-    congr 1
-    funext hr
-    ext v
-    exact (OrdinaryInduction.mem_fixedActionEigenspace X H hH (r : ℂ) v).trans
-      Module.End.mem_eigenspace_iff.symm
+    simp only [U, TauCeti.Subcomodule.iSup_toSubmodule, fixedAdjointEigenspace_toSubmodule,
+      iSup_subtype]
   refine TauCeti.Subcomodule.ofSubmodule (u).toSubmodule ?_
   rw [← hU]
   exact fun _ hv ↦ U.coact_mem hv

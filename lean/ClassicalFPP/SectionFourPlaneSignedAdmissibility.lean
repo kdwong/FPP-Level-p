@@ -24,23 +24,6 @@ variable {K V W : Type*} [Group K]
   [AddCommGroup V] [Module ℂ V]
   [AddCommGroup W] [Module ℂ W]
 
-/-- Irreducibility is preserved by a scalar character twist. -/
-theorem scalarCharacterTwist_irreducible
-    (χ : K →* ℂˣ) (ρ : Representation ℂ K V)
-    [Representation.IsIrreducible ρ] :
-    Representation.IsIrreducible (scalarCharacterTwist χ ρ) := by
-  let e : Subrepresentation (scalarCharacterTwist χ ρ) ≃o Subrepresentation ρ := {
-    toFun := fun S ↦ ⟨S.toSubmodule, fun k v hv ↦ by
-      have h := S.toSubmodule.smul_mem (↑((χ k)⁻¹) : ℂ) (S.apply_mem_toSubmodule k hv)
-      change (↑((χ k)⁻¹) : ℂ) • ((χ k : ℂ) • ρ k v) ∈ S.toSubmodule at h
-      rwa [smul_smul, ← Units.val_mul, inv_mul_cancel, Units.val_one, one_smul] at h⟩
-    invFun := fun S ↦ ⟨S.toSubmodule, fun k v hv ↦
-      S.toSubmodule.smul_mem (χ k : ℂ) (S.apply_mem_toSubmodule k hv)⟩
-    left_inv := fun _ ↦ Subrepresentation.toSubmodule_injective rfl
-    right_inv := fun _ ↦ Subrepresentation.toSubmodule_injective rfl
-    map_rel_iff' := Iff.rfl }
-  exact e.isSimpleOrder_iff.mpr inferInstance
-
 /-- Twisting source and target preserves the intertwining condition. -/
 theorem scalarCharacterTwist_intertwines (χ : K →* ℂˣ)
     (ρ : Representation ℂ K V) (τ : Representation ℂ K W) (f : V →ₗ[ℂ] W) :
@@ -100,7 +83,7 @@ theorem isAdmissible_scalarCharacterTwist
       (inferInstance : Module.Finite ℂ τ') τ'.ρ :=
     isSmoothFiniteRepresentation_scalarCharacterTwist χ⁻¹ hχinv _ τ.ρ hτ
   have hτ'irr : Representation.IsIrreducible τ'.ρ :=
-    scalarCharacterTwist_irreducible χ⁻¹ τ.ρ
+    scalarCharacterTwist_irreducible χ⁻¹ τ.ρ hτirr
   have hfinite := hρ τ' hτ'smooth hτ'irr
   let e := scalarCharacterTwist_intertwiningEquiv χ τ'.ρ ρ
   have he : scalarCharacterTwist χ τ'.ρ = τ.ρ :=

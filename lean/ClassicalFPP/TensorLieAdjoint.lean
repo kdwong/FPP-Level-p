@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import Mathlib.Algebra.Lie.TensorProduct
 import Mathlib.Analysis.InnerProductSpace.TensorProduct
 

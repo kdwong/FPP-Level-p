@@ -1,3 +1,6 @@
+import AlgebraicFPP.Symplectic.QuaternionicLevis
+import AlgebraicFPP.HCBottomLayer
+import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionFiveQuaternionicSiegelTwistedTransfer
 import ClassicalFPP.SectionFiveQuaternionicUnitaryWitnessTypes
 import ClassicalFPP.SectionFiveQuaternionicSignedDominance
@@ -5,6 +8,7 @@ import ClassicalFPP.SectionFiveQuaternionicSignedDominance
 /-! Unitary directional witnesses and the actual selected quaternionic Siegel module. -/
 
 noncomputable section
+open Langlands.HarishChandra
 set_option autoImplicit false
 set_option quotPrecheck false
 set_option maxHeartbeats 400000
@@ -43,10 +47,9 @@ private local instance : IsKilling ℂ (ℂ ⊗[ℝ] quaternionicSymplecticRealL
 
 variable (α : Weight (p + 1)) (β : Weight (q + 1)) (hα : Antitone α) (hβ : Antitone β)
   (i₀ : Fin (p + 1) ⊕ Fin (q + 1))
-  {V : Type} [AddCommGroup V] [Module ℂ V]
-  (X : HarishChandraAction (originalQuaternionicSymplecticCartanPair (p + 1) (q + 1)) V)
-  (I : BottomLayerInput (quaternionicSiegelBottomLayerCartan α β hα hβ i₀) X)
-  (h23 : Theorem23Statement (originalQuaternionicSymplecticCartanPair (p + 1) (q + 1)))
+  (X : HC.{0} (quaternionicSymplecticPresentation (p + 1) (q + 1)).pair)
+  (I : ABPTV.BottomLayerInput (quaternionicSiegelBottomLayerCartan α β hα hβ i₀) X)
+  (h23 : ABPTV.Theorem23Statement (originalQuaternionicSymplecticCartanPair (p + 1) (q + 1)))
 local notation "Q" => quaternionicSiegelProperParabolic (p + 1) (q + 1) α β hα hβ i₀
 local notation "C" => quaternionicSiegelBottomLayerCartan α β hα hβ i₀
 local notation "Z" => I.selectedLevi h23
@@ -91,13 +94,13 @@ theorem quaternionicSiegel_twisted_weight_coordinates (a : Weight (p + 1)) (b : 
         (fun j ↦ (b j : ℂ) + (q + 1 + 1 : ℕ))) := congrArg L hrows
     _ = _ := (folded_coordinates a b).symm
 
-/-- Above content one, a directional witness transfers from the actual unitary module
+/-- Above content one, a negative shifted type transfers from the actual unitary module
 whenever its prescribed compact weight is lowest in the same selected determinant twist. -/
-theorem quaternionicSiegel_unitary_directional_transfer
+theorem quaternionicSiegel_unitary_negative_transfer
     (a : Weight (p + 1)) (b : Weight (q + 1)) (ha : Antitone a) (hb : Antitone b)
     (hlow : ∃ σ : LeviCompactType B, (C).IsLeviLowest (T) σ
       (quaternionicUnitaryCoordinateWeight (p + 1) (q + 1) (quaternionicUnitaryWeight a b)))
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate)
+    (H : ABPTV.InvariantHermitianForm (quaternionicSymplecticPresentation (p + 1) (q + 1)) X) (hH : H.Nondegenerate)
     (f : (Z).LeviForm) (hf : f.toForm.Nondegenerate)
     (F : UnitarySignatureContext (originalQuaternionicSiegelPair (p + 1) (q + 1)) (p + 1) (q + 1))
     (hcompact : ∀ μ hμ, (compactUnitaryFactorCoordinates (p + 1) (q + 1)).HasHighestWeight
@@ -106,9 +109,9 @@ theorem quaternionicSiegel_unitary_directional_transfer
     (hform : ∀ x y : (Z).inducing.V, K.toForm x y = f.toForm x y)
     (direction : UnitaryDirection) (i : Fin (p + 1)) (j : Fin (q + 1))
     (hpos : F.PositiveOnModule (Y) K (quaternionicUnitaryWeight a b))
-    (hwit : F.DirectionalWitnessOnModule (Y) K (quaternionicUnitaryWeight a b) direction i j)
+    (hwit : F.NegativeOnModule (Y) K ((quaternionicUnitaryWeight a b).shift direction i j))
     (hc : 1 < content (sites a b) (if direction = .plus then site b j else site a i)) :
-    IndefiniteOn H.toForm (X.firstNoncompactLevel D) := by
+    IndefiniteOn H.toForm (ABPTV.firstLevel (quaternionicSymplecticPresentation (p + 1) (q + 1)) D X) := by
   let hall := quaternionicSiegel_directional_witness_types (p + 1) (q + 1) α β hα hβ i₀
     (C) (T) F hcompact K (quaternionicUnitaryWeight a b) direction i j hpos hwit
   have hshift := hall.choose_spec.choose
@@ -153,5 +156,26 @@ theorem quaternionicSiegel_unitary_directional_transfer
     (originalQuaternionicRowWeight_compactDominant (p + 1) (q + 1) (C) a b ha hb)
     (originalQuaternionicSignedWeight_compactDominant (p + 1) (q + 1) (C) a b s t
       hadmissible.1 hadmissible.2) u₀ v₀ hopposite
+
+/-- Above content one, a directional witness transfers from the actual unitary module
+whenever its prescribed compact weight is lowest in the same selected determinant twist. -/
+theorem quaternionicSiegel_unitary_directional_transfer
+    (a : Weight (p + 1)) (b : Weight (q + 1)) (ha : Antitone a) (hb : Antitone b)
+    (hlow : ∃ σ : LeviCompactType B, (C).IsLeviLowest (T) σ
+      (quaternionicUnitaryCoordinateWeight (p + 1) (q + 1) (quaternionicUnitaryWeight a b)))
+    (H : ABPTV.InvariantHermitianForm (quaternionicSymplecticPresentation (p + 1) (q + 1)) X) (hH : H.Nondegenerate)
+    (f : (Z).LeviForm) (hf : f.toForm.Nondegenerate)
+    (F : UnitarySignatureContext (originalQuaternionicSiegelPair (p + 1) (q + 1)) (p + 1) (q + 1))
+    (hcompact : ∀ μ hμ, (compactUnitaryFactorCoordinates (p + 1) (q + 1)).HasHighestWeight
+      (F.compactType μ hμ) μ)
+    (K : (Y).InvariantHermitianForm F.conjugation)
+    (hform : ∀ x y : (Z).inducing.V, K.toForm x y = f.toForm x y)
+    (direction : UnitaryDirection) (i : Fin (p + 1)) (j : Fin (q + 1))
+    (hpos : F.PositiveOnModule (Y) K (quaternionicUnitaryWeight a b))
+    (hwit : F.DirectionalWitnessOnModule (Y) K (quaternionicUnitaryWeight a b) direction i j)
+    (hc : 1 < content (sites a b) (if direction = .plus then site b j else site a i)) :
+    IndefiniteOn H.toForm (ABPTV.firstLevel (quaternionicSymplecticPresentation (p + 1) (q + 1)) D X) :=
+  quaternionicSiegel_unitary_negative_transfer p q α β hα hβ i₀ X I h23 a b ha hb hlow
+    H hH f hf F hcompact K hform direction i j hpos hwit.1 hc
 
 end ClassicalFPP.SectionFive

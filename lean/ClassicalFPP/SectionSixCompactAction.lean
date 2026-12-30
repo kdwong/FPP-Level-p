@@ -25,13 +25,13 @@ local notation "o" => (⟨0, by simp⟩ : Ray)
 local notation "oneRay" => (⟨1, by simp⟩ : Ray)
 
 variable {A g₀ K : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing g₀] [LieAlgebra ℝ g₀]
-  [Group K] {P : PairCoordinates (ℂ ⊗[ℝ] A) (ℂ ⊗[ℝ] g₀)}
+  [Group K] {P : GKCoordinates (ℂ ⊗[ℝ] A) (ℂ ⊗[ℝ] g₀)} [P.Presentation]
   {κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ)}
   {γ : PairConjugation P}
-  {S J : Ray → GKModule.{0} P}
+  {S J : Ray → Representations.{0} P}
 
 abbrev compactAt (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
-    (D : GKModule.{0} P) : Representation ℂ K D.V :=
+    (D : Representations.{0} P) : Representation ℂ K D.V :=
   (pointRepresentation D.coaction).comp κ
 
 abbrev typeAt (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
@@ -43,7 +43,7 @@ The formula at the identity involves only the change in the inducing
 differential. Compact translates of evaluation separate the sections. -/
 structure CompactAction
     (κ : K →* WithConv ((ℂ ⊗[ℝ] A) →ₐ[ℂ] ℂ))
-    (γ : PairConjugation P) (S : Ray → GKModule.{0} P) where
+    (γ : PairConjugation P) (S : Ray → Representations.{0} P) where
   E : ∀ t, (compactAt κ (S o)).Equiv (compactAt κ (S t))
   π : Ray → (ℂ ⊗[ℝ] g₀) →ₗ⁅ℂ⁆ Module.End ℂ (S o).V
   intertwines : ∀ t X v, E t (π t X v) = (S t).action X (E t v)
@@ -74,7 +74,7 @@ theorem equivariant (t : Ray) (k : K) (X : ℂ ⊗[ℝ] g₀) (v : (S o).V) :
     (C.E t).toIntertwiningMap.isIntertwining _ _ k u
   change C.E t _ = C.E t _
   rw [he, C.intertwines, C.intertwines, he]
-  exact GKModule.atPoint_action (S t) (κ k).ofConv X _
+  exact Representations.atPoint_action (S t) (κ k).ofConv X _
 
 theorem translated (k : K) (X : ℂ ⊗[ℝ] g₀) (v : (S o).V) :
     C.ev (compactAt κ (S o) k (C.direction X v)) =

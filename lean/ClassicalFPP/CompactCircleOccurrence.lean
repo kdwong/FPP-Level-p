@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.CoinducedFibreDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -14,7 +15,7 @@ open scoped ContDiff Manifold
 
 namespace ClassicalFPP.CompactSections
 
-attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 variable {E H F J M L V : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]

@@ -1,0 +1,8 @@
+import SharedGK.Modules.Basic
+import AlgebraicFPP.DeformationNormalization
+
+#print axioms ClassicalFPP.SectionThree.selected_occurs_once
+#print axioms ClassicalFPP.SectionThree.positive_on_selected_type
+#print axioms ClassicalFPP.SectionThree.ordinary_line_occurs_once
+#print axioms ClassicalFPP.SectionThree.ordinary_positive_choice
+#print axioms ClassicalFPP.SectionThree.normalize_deformation

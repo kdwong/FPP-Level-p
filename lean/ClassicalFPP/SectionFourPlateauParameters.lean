@@ -1,3 +1,6 @@
+import AlgebraicFPP.Symplectic.Form
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCBottomLayer
 import ClassicalFPP.SectionFourFineStages
 import ClassicalFPP.SectionFourOrderedBlockGrading
 import ClassicalFPP.SectionFourConclusionAtCut
@@ -7,6 +10,7 @@ import Batteries.Tactic.OpenPrivate
 /-! The actual ordinary line characters and the common fine parameter. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 open LieAlgebra Langlands.RealCoveringGroups
 open scoped Classical TensorProduct
@@ -58,86 +62,38 @@ theorem fineCompact_dual {r : ℕ} (μ : Fin r → ℤ) (d : RealFineSupport)
   conv_lhs => rw [← Multiset.map_univ_val_equiv (Fin.revPerm : Equiv.Perm (Fin r)), Multiset.map_map]
   exact Multiset.map_congr rfl fun i _ ↦ (dualWeight_signedContent μ i).symm
 
-/-- A second dominant ordinary presentation of the central factor,
-obtained from its fine character. Its discrete planes all have degree
-two, its residual group has rank zero and its line twist is trivial. -/
-theorem central_ordinary_presentation {r s j b : ℕ}
-    {Y : GKModule.{0} (originalSymplecticCartanPair r).pairCoordinates}
-    {paramRel : SymplecticParameterRelation} {Δ : DiscreteSeriesParameter}
-    (hord : OrdinaryCorrespondenceStatement paramRel Δ)
-    (η : Fin r → ℤ) (hlen : 2 * s + j + b = r) (hf : CentralShape η s j b)
-    {d : RealFineSupport} (hd : paramRel r Y d)
-    (hc : d.compact = Finset.univ.val.map (signedContent η)) (hn : ∀ z ∈ d.lines, 0 ≤ z.2) :
-    OrdinaryRealLines Y d.lines := by
-  obtain ⟨x, y, counts, hlen', hprof⟩ := d.central_profile η hlen hf hc
-  let k : Fin s → ℕ := fun _ ↦ 2
-  have hk : ∀ i, 2 ≤ k i := fun _ ↦ le_rfl
-  obtain ⟨hs, t, ht, planes, labels, twist⟩ := d.ordinary_parameters hk hprof counts
-  have hnn : ∀ i, 0 ≤ (t i).re := by
-    rintro (i | i)
-    · exact d.dominant (((k i : ℝ) - 1) / 2, (t (.inl i)).re)
-        (by rw [planes]; exact Multiset.mem_map_of_mem _ (Finset.mem_val.mpr (Finset.mem_univ i)))
-    · exact hn (i.isLeft, (t (.inr i)).re)
-        (by rw [labels]; exact Multiset.mem_map_of_mem _ (Finset.mem_val.mpr (Finset.mem_univ i)))
-  let e₀ : EnlargedCompactWeight.Coordinates s x y 0 ≃ Fin r :=
-    Fintype.equivOfCardEq (by simp [EnlargedCompactWeight.Coordinates]; omega)
-  let e := ordinarySplitFrame e₀
-  obtain ⟨g, hg, hi, hlt⟩ := exists_positive_order_refinement (fun i ↦ (t i).re)
-  have ho : ∀ i u, g i < g u → (t i).re ≤ (t u).re :=
-    fun i u h ↦ le_of_not_gt fun h' ↦ h.not_ge (hlt u i h').le
-  let H := GKModule.trivialCoefficients (originalSymplecticCartanPair 0).pairCoordinates
-    (ModuleCat.of ℂ ℂ)
-  have h₀ : HasDiscreteParameter Δ 0 H d.single := by
-    rw [HasDiscreteParameter, if_pos rfl, hs]
-    exact ⟨by simp [holomorphicParameter], ⟨CategoryTheory.Iso.refl _⟩⟩
-  rw [labels]
-  exact .flag k hk e g hg hi t ht hnn ho
-    (hord r Y d hd 0 s x y 1 k hk H h₀ t ht hnn planes twist e g hg hi ho)
-
-private theorem normalLines_parameters {r : ℕ} {W : Type} [AddCommGroup W] [Module ℂ W]
-    {Y : HarishChandraAction (originalSymplecticCartanPair r) W} {η : Fin r → ℤ} {hη : Antitone η}
-    {paramRel : SymplecticParameterRelation} {d : RealFineSupport} {L : OrdinaryLines}
-    {Δ : DiscreteSeriesParameter} (hord : OrdinaryCorrespondenceStatement paramRel Δ)
-    (hu : RealLineSupportUniqueness) (hd : paramRel r Y.toGKModule d)
-    (hc : d.compact = Finset.univ.val.map (signedContent η)) (hn : ∀ z ∈ d.lines, 0 ≤ z.2)
-    (h : NormalLines Y η hη L) :
-    d.HasLines L ∧ ∃ s j b, d.Counts j b ∧ 2 * s + j + b = r ∧ CentralShape η s j b := by
-  obtain ⟨s, j, b, hlen, hf, h⟩ := h
-  have presentation := central_ordinary_presentation hord η hlen hf hd hc hn
+/-- Record the labels of the prescribed ordinary quotient itself. -/
+private theorem normalLines_labels {r : ℕ}
+    {Y : HC.{0} (splitSymplecticPresentation r).pair} {η : Fin r → ℤ} {hη : Antitone η}
+    {L : OrdinaryLines} (h : NormalLines Y η hη L) :
+    ∃ (l : Multiset (Bool × ℝ)) (s j b : ℕ), l.card = j + b ∧
+      2 * s + j + b = r ∧ CentralShape η s j b ∧
+      ∀ d : RealFineSupport, d.lines = l → d.HasLines L ∧ d.Counts j b := by
+  obtain ⟨s,j,b,hlen,hf,h⟩ := h
   split at h
   · rename_i hp
-    obtain ⟨J, Z, S, ν, hJ, hdom, hc, hreal, hpos, hZ, hq, rfl⟩ := h
-    have he := hu r _ _ _ presentation (.linear s j b (by omega) hp η hη hlen hf
-      (fun _ ↦ 2) J Z S ν hJ (fun _ ↦ le_rfl) hdom hreal hpos hZ hq)
-    have hn := (Fintype.card_congr (centralOrdinaryLineEquiv s (by omega) hlen)).symm.trans (Fintype.card_fin _)
-    refine ⟨hasLines_of_labels d S _ he, s, j, b, counts_of_labels d S _ he hc hn, hlen, hf⟩
+    obtain ⟨J,Z,S,ν,hJ,hdom,hc,hreal,hpos,hZ,hq,rfl⟩ := h
+    let x (i : centralOrdinaryLineIndices (n := r) s) :=
+      centralOrdinaryFactorExponent (by omega) hp η hη hlen hf ν i.val
+    have hn := (Fintype.card_congr (centralOrdinaryLineEquiv s (by omega) hlen)).symm.trans
+      (Fintype.card_fin _)
+    refine ⟨Finset.univ.val.map (fun i ↦ (decide (i ∈ S),x i)),s,j,b,?_,hlen,hf,
+      fun d he ↦ ⟨hasLines_of_labels d S x he, counts_of_labels d S x he hc hn⟩⟩
+    rw [Multiset.card_map,Finset.card_val,Finset.card_univ,hn]
   · rename_i hp
-    obtain ⟨S, ν, hdom, hreal, hq, rfl⟩ := h
-    have he := hu r _ _ _ presentation (.principal j S ν hdom hreal hq)
-    refine ⟨hasLines_of_labels d S.val _ he, s, j, b, counts_of_labels d S.val _ he S.property
-      (by rw [Fintype.card_fin]; omega), hlen, hf⟩
+    obtain ⟨S,ν,hdom,hreal,hq,rfl⟩ := h
+    let x (i : Fin r) := (OrdinaryInduction.ZeroFinePrincipalData.splitCoordinate ν i).re
+    refine ⟨Finset.univ.val.map (fun i ↦ (decide (i ∈ S.val),x i)),s,j,b,?_,hlen,hf,
+      fun d he ↦ ⟨hasLines_of_labels d S.val x he, counts_of_labels d S.val x he S.property
+        (by rw [Fintype.card_fin]; omega)⟩⟩
+    rw [Multiset.card_map,Finset.card_val,Finset.card_univ,Fintype.card_fin]
+    omega
 
-private theorem orientedLines_parameters {r k : ℕ} {W : Type} [AddCommGroup W] [Module ℂ W]
-    {Y : HarishChandraAction (originalSymplecticCartanPair r) W} {η : Fin r → ℤ} {hη : Antitone η}
-    {paramRel : SymplecticParameterRelation} {d : RealFineSupport} {L : OrdinaryLines}
-    (srv : SymplecticParameterLaws paramRel) {Δ : DiscreteSeriesParameter}
-    (hord : OrdinaryCorrespondenceStatement paramRel Δ) (hu : RealLineSupportUniqueness)
-    (hd : paramRel r Y.toGKModule d)
-    (hc : d.compact = Finset.univ.val.map (signedContent η)) (hn : ∀ z ∈ d.lines, 0 ≤ z.2)
-    (h : OrientedLines Y η hη L)
-    (ν : Fin k → ℤ) (e : k = r) (he : ∀ i, ν i = η (Fin.cast e i)) :
-    d.HasLines L ∧ ∃ s j b, d.Counts j b ∧ 2 * s + j + b = k ∧
-      (CentralShape ν s j b ∨ CentralShape (dualWeight ν) s j b) := by
+private theorem cast_shape {r k : ℕ} {η : Fin r → ℤ} {ν : Fin k → ℤ}
+    (e : k = r) (he : ∀ i, ν i = η (Fin.cast e i)) {s j b : ℕ} (h : CentralShape η s j b) :
+    CentralShape ν s j b := by
   subst k
-  have : ν = η := funext he
-  subst ν
-  rcases h with h | h
-  · obtain ⟨hL, s, j, b, hc, hl, hf⟩ := normalLines_parameters hord hu hd hc hn h
-    exact ⟨hL, s, j, b, hc, hl, Or.inl hf⟩
-  obtain ⟨hL, s, j, b, hc, hl, hf⟩ :=
-    normalLines_parameters (Y := centralDualHarishChandraAction r Y) hord hu (srv.dual r _ d hd)
-      (fineCompact_dual η d hc) hn h
-  exact ⟨hL, s, j, b, hc, hl, Or.inr hf⟩
+  exact (funext he : ν = η).symm ▸ h
 
 def RealFineSupport.ChainBound {r : ℕ} (d : RealFineSupport) (μ : Fin r → ℤ) (ℓ : ℝ) : Prop :=
   ∀ a z, (a, z) ∈ d.blocks → ∃ i, |signedContent μ i| = a ∧
@@ -166,53 +122,65 @@ local notation "n" => Nat.succ m
 local notation "P" => originalSymplecticCartanPair n
 local notation "D" => originalNativeCompactWeightData n
 local notation "B" => originalNativeFullWeightBasis n
-variable {V : Type} [AddCommGroup V] [Module ℂ V]
 
 variable (μ : Fin (Nat.succ m) → ℤ) (hμ : Antitone μ)
-    (X : HarishChandraAction (originalSymplecticCartanPair (Nat.succ m)) V)
-    (δ : CompactType (compactSymplecticCoordinateAlgebra (Nat.succ m))) (hX : X.IsIrreducible)
-    (hδ : (originalNativeCompactWeightData (Nat.succ m)).IsLowest X.compactAction δ)
+    (X : HC.{0} (splitSymplecticPresentation (Nat.succ m)).pair)
+    (δ : CompactType (compactSymplecticCoordinateAlgebra (Nat.succ m))) (hX : (ABPTV.inCoordinates (splitSymplecticPresentation (Nat.succ m)) X).IsIrreducible)
+    (hδ : (originalNativeCompactWeightData (Nat.succ m)).IsLowest (ABPTV.inCoordinates (splitSymplecticPresentation (Nat.succ m)) X).coaction δ)
     (hw : (originalNativeCompactWeightData (Nat.succ m)).IsHighestWeight δ (originalNativeCompactWeight (Nat.succ m) (fun i ↦ (μ i : ℂ))))
 
-theorem selectedLines_parameters (h23 : Theorem23Statement P) {paramRel : SymplecticParameterRelation}
-    (hp : Theorem23PacketStagesStatement P) (srv : SymplecticParameterLaws paramRel)
-    {Δ : DiscreteSeriesParameter} (hord : OrdinaryCorrespondenceStatement paramRel Δ)
-    (hu : RealLineSupportUniqueness)
-    {d : RealFineSupport} (hd : paramRel n X.toGKModule d)
-    (hcpt : d.compact = Finset.univ.val.map (signedContent μ)) (hn : ∀ z ∈ d.lines, 0 ≤ z.2)
-    (L : OrdinaryLines)
-    (hL : SelectedLines μ hμ X δ hX hδ hw h23 L) :
-    d.HasLines L ∧ ∃ s j b, d.Counts j b ∧ 2 * s + j + b = centralRank μ ∧
-      (CentralShape (centralWeight μ) s j b ∨ CentralShape (dualWeight (centralWeight μ)) s j b) := by
+include hμ in
+theorem zero_card_centralContentFactor :
+    (Finset.univ.filter fun i ↦ signedContent (centralContentFactorWeight μ) i = 0).card =
+      (Finset.univ.filter fun i ↦ signedContent μ i = 0).card := by
+  let c := centralContentValue ∘ signedContent μ
+  let A := contentLevelIndexSet c 0
+  have he : (A.filter fun i ↦ signedContent μ i = 0) =
+      (Finset.univ.filter fun i ↦ signedContent μ i = 0) := by
+    ext i
+    simp only [A, contentLevelIndexSet, Finset.mem_filter,Finset.mem_univ,true_and,
+      c,Function.comp_apply]
+    exact ⟨And.right, fun h ↦ ⟨by norm_num [h,centralContentValue],h⟩⟩
+  have hm := congrArg (fun T ↦ (Finset.filter (fun i ↦ signedContent μ i = 0) T).card)
+    (Finset.map_orderEmbOfFin_univ A rfl)
+  rw [Finset.filter_map,Finset.card_map,he] at hm
+  rw [← hm]
+  apply congrArg Finset.card
+  ext i
+  simp only [Finset.mem_filter,Finset.mem_univ,true_and,centralContentFactor_signedContent μ hμ]
+  <;> rfl
+
+/-- The zero compact entries carry precisely the real line labels of
+the chosen ordinary quotient, with their original sign characters. -/
+theorem selectedLines_labels (h23 : ABPTV.Theorem23Statement P) (L : OrdinaryLines)
+    (hL : SelectedLines μ hμ X δ hX hδ hw h23 L (R := fun k ↦ @NormalLines k)) :
+    ∃ (l : Multiset (Bool × ℝ)) (s j b : ℕ),
+      l.card = (Finset.univ.filter fun i ↦ signedContent μ i = 0).card ∧
+      2 * s + j + b = centralRank μ ∧ CentralShape (centralWeight μ) s j b ∧
+      ∀ d : RealFineSupport, d.lines = l → d.HasLines L ∧ d.Counts j b := by
   by_cases hc : centralContentValue ∘ signedContent μ ≠ 0
   · simp only [SelectedLines, dif_pos hc] at hL
-    obtain ⟨S, hs⟩ := hL
-    have hS := srv.stages n μ hμ V X δ hX hδ hw h23 hp d hd centralContentValue
-      centralContentValue_monotone centralContentValue_odd hc S
-    have hr : (d.restrict centralContentValue).compact =
-        Finset.univ.val.map (signedContent (centralContentFactorWeight μ)) := by
-      let c := centralContentValue ∘ signedContent μ
-      have ha : Finset.univ.val.map (contentLevelIndex c 0) = (contentLevelIndexSet c 0).val :=
-        congrArg Finset.val (Finset.map_orderEmbOfFin_univ (contentLevelIndexSet c 0) rfl)
-      rw [d.restrict_compact _ centralContentValue_odd, hcpt, Multiset.filter_map]
-      change (contentLevelIndexSet c 0).val.map (signedContent μ) = _
-      rw [← ha, Multiset.map_map]
-      exact Multiset.map_congr rfl fun i _ ↦ (centralContentFactor_signedContent μ hμ i).symm
-    exact orientedLines_parameters srv hord hu hS hr hn hs (centralWeight μ) (centralContentValue_zero_card μ).symm
-      (fun i ↦ by simp [centralContentFactorWeight])
+    obtain ⟨S,hs⟩ := hL
+    obtain ⟨l,s,j,b,hl,hlen,hf,ht⟩ := normalLines_labels hs
+    have he := centralContentValue_zero_card μ
+    refine ⟨l,s,j,b,?_,hlen.trans he,cast_shape he.symm
+      (fun i ↦ by simp [centralContentFactorWeight]) hf,ht⟩
+    rw [hl, ← zero_card_centralContentFactor μ hμ]
+    exact (central_normal_content_counts (centralContentFactorWeight μ) hlen hf).2.2.symm
   · simp only [SelectedLines, dif_neg hc] at hL
+    obtain ⟨l,s,j,b,hl,hlen,hf,ht⟩ := normalLines_labels hL
     have he := not_ne_iff.mp hc
-    exact orientedLines_parameters srv hord hu hd hcpt hn hL (centralWeight μ) (proposition45_whole_rank μ he)
-      (proposition45_whole_central μ he)
+    refine ⟨l,s,j,b,?_,hlen.trans (proposition45_whole_rank μ he).symm,
+      cast_shape (proposition45_whole_rank μ he) (proposition45_whole_central μ he) hf,ht⟩
+    exact hl.trans (central_normal_content_counts μ hlen hf).2.2.symm
 
 /-- A small absolute content on a chain bounds the centre of every
 one of its blocks and hence its actual restored coordinate. -/
-theorem fineParameters_chain_bound (h23 : Theorem23Statement P)
-    (hpacket : Theorem23PacketStagesStatement P)
+theorem fineParameters_chain_bound (h23 : ABPTV.Theorem23Statement P)
     (hU : ∀ (f : Fin n → ℝ) (a : ℝ) (ha : 0 < a), (∃ i, |f i| = a) → ContentLevelUnitaryTheorems f a ha)
-    (H : X.InvariantHermitianForm) (hH : H.Nondegenerate) (hp : H.PositiveOnFirstNoncompactLevel D)
+    (H : ABPTV.InvariantHermitianForm (splitSymplecticPresentation (Nat.succ m)) X) (hH : H.Nondegenerate) (hp : H.PositiveOnFirstNoncompactLevel D)
     (Λ : Module.Dual ℂ (originalNativeFullCartan n))
-    (hχ : X.HasInfinitesimalCharacter ((originalLowestPositiveCartan n μ hμ).centralCharacter Λ))
+    (hχ : HasInfinitesimalCharacter X.obj.lieAction ((originalLowestPositiveCartan n μ hμ).centralCharacter Λ))
     (hr : ∀ i, ((B).repr Λ i).im = 0) {ℓ h : ℝ}
     (gap : AbsoluteSpectralGap (Set.range fun i ↦ |((B).repr Λ i).re|) ℓ h)
     (d : RealFineSupport) (hb : HasRestoredCoordinates μ hμ X δ hX hδ hw h23 d) :
@@ -241,7 +209,7 @@ theorem fineParameters_chain_bound (h23 : Theorem23Statement P)
   have ha : 0 < a := abs_pos.mpr ((contentChainGrading_ne_zero_iff c i).mpr hi₀)
   have hwidth : 1 < h - ℓ := by linarith only [gap.width]
   have hgap (i) := gap.separates _ (Set.mem_range_self i)
-  obtain ⟨raw, chain⟩ := proposition43UnitaryInputs_of_classification n μ hμ X δ hX hδ hw h23 hc hU Λ hχ hr
+  obtain ⟨raw, chain⟩ := proposition43UnitaryInputs_of_classification n μ hμ X δ hX hδ hw h23 hc H hH hU Λ hχ hr
   obtain ⟨S⟩ := contentTransformSelectedLevi_factors_exist n μ hμ F hm ho hs C X I h23 a ha H hH
   obtain ⟨R⟩ := chain a ha ⟨i, rfl⟩ S
   have hb₀ := contentChain_absolute_spectrum_bound μ hμ hc X I h23 a ha J H hH hp rfl rfl
@@ -253,7 +221,7 @@ theorem fineParameters_chain_bound (h23 : Theorem23Statement P)
   have hk' := unitaryBlock_center_abs_le R.datum R.valid _ ℓ hb₀ k
   rw [hk, abs_abs] at hk'
   have hlt : |c i| < h := by linarith only [hk', gap.width]
-  have hbound := contentChain_selected_factor_threshold μ hμ hc X δ hX hδ hw h23 hpacket Z I rfl rfl J rfl
+  have hbound := contentChain_selected_factor_threshold μ hμ hc X δ hX hδ hw h23 Z I rfl rfl J rfl
     H hH hp Λ hχ hr raw a ha S R gap.nonneg hwidth hgap i rfl
   exact (congrArg Prod.snd he).symm.trans_le (hbound.2 hlt)
 

@@ -171,7 +171,7 @@ private def symplecticDiagonalTorusEval (A : Type u) [CommRing A] [Algebra K A]
       map_mul' w v := by
         change (∏ i, d i ^ (w.toAdd i + v.toAdd i) : Aˣ).val =
           (∏ i, d i ^ w.toAdd i : Aˣ).val * (∏ i, d i ^ v.toAdd i : Aˣ).val
-        simp only [zpow_add, Finset.prod_mul_distrib, Units.val_mul] }
+        simp only [_root_.zpow_add, Finset.prod_mul_distrib, Units.val_mul] }
 
 private theorem symplecticDiagonalTorusEval_single
     (A : Type u) [CommRing A] [Algebra K A] (d : Fin r → Aˣ) (w : Lattice) :

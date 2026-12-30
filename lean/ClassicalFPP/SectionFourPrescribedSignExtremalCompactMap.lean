@@ -1,3 +1,5 @@
+import AlgebraicFPP.Symplectic.SplitLevis
+import AlgebraicFPP.HCForms
 import ClassicalFPP.SectionFourCentralOrdinaryIsotropicIntertwiner
 import ClassicalFPP.OrdinaryDiscretePlaneTensorReindex
 import ClassicalFPP.SectionFourLemma44Statement
@@ -5,6 +7,7 @@ import ClassicalFPP.SectionFourLemma44Statement
 /-! The compact map for the actual tensor specified in Lemma 4.4. -/
 
 noncomputable section
+open Langlands.HarishChandra
 
 open Module LieAlgebra Langlands.RealCoveringGroups TauCeti.Comodule
 open scoped TensorProduct Classical
@@ -33,6 +36,14 @@ local notation "A" => ℂ ⊗[ℝ] compactSymplecticCoordinateAlgebra n
 local notation "O" => ℂ ⊗[ℝ] centralOriginalOrdinaryCompactCoordinateAlgebra s hs
 local notation "T" => ℂ ⊗[ℝ] centralOriginalCommonCompactCoordinateAlgebra s hs μ
 local notation "G" => centralOriginalCartanGeometry s hs hpos μ hμ hlen hform
+
+private local instance (priority := high)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) : J.leviPair.Presentation :=
+  J.leviPresentation
+
+private local instance (priority := high)
+    (J : OrdinaryInduction.SRV.InductionGeometry (G) O T) : J.cartanPair.Presentation :=
+  J.cartanPresentation
 local notation "I" => centralOriginalInductionGeometry s hs hpos μ hμ hlen hform
 local notation "P" => centralOriginalOrdinaryLeviPair s hs hpos μ hμ hlen hform
 local notation "F" => fun q : Fin (n - s) ↦ {i : Fin n // centralSplitAxis s hs i = q}
@@ -45,8 +56,8 @@ local notation "E" => (⋀[ℂ]^(s + b) V) ⊗[ℂ] (⋀[ℂ]^s V)
 representation admits a nonzero map into the irreducible summand
 containing the highest tensor of exterior degrees `s + b` and `s`. -/
 theorem centralPlaneInducingDatum_exists_extremalCompactMap
-    {U X : Type} [AddCommGroup U] [Module ℂ U] [AddCommGroup X] [Module ℂ X]
-    (Y : HarishChandraAction (originalSymplecticCartanPair n) U)
+    {X : Type} [AddCommGroup X] [Module ℂ X]
+    (Y : HC.{0} (splitSymplecticPresentation n).pair)
     (hdatum : CentralPlaneInducingDatum hs hpos μ hμ hlen hform Y)
     (c : TauCeti.Comodule ℂ A X) (h : s + b ≤ n) (f : X →ₗ[ℂ] E) (hf : Function.Injective f)
     (hcol : f.rTensor A ∘ₗ c.coact =
@@ -55,14 +66,14 @@ theorem centralPlaneInducingDatum_exists_extremalCompactMap
       centralExteriorHighestVector ((Nat.le_add_right s b).trans h) ∈ f.range) :
     ∃ J : OrdinaryInduction.SRV.InductionGeometry (G) O T,
       (I).SameCompactRestrictions J ∧
-      ∃ (Z : GKModule.{0} J.leviPair) (S : Finset Line) (ν : Module.Dual ℂ (G).splitSpace),
+      ∃ (Z : Representations.{0} J.leviPair) (S : Finset Line) (ν : Module.Dual ℂ (G).splitSpace),
         S.card = j ∧ J.IsDominant ν ∧
         (∀ (H : (G).splitSpace) (H₀ : LieAlgebra.Symplectic.sp (Fin n) ℝ),
           H.val.val = (1 : ℂ) ⊗ₜ[ℝ] H₀ → (ν H).im = 0) ∧
         Nonempty (OrdinaryInduction.DiscretePlaneTensorRealization Z (fun _ ↦ 2)
           (OrdinaryInduction.LinearLeviCoordinates.plane (F) (P) (coordinates))
           (coordinates).compact (centralOrdinarySubsetSign s hs S)) ∧
-        OrdinaryInduction.ComparisonData.IsPrescribedQuotient Y.toGKModule (J.data.ordinaryFrom Z ν) ∧
+        OrdinaryInduction.ComparisonData.IsPrescribedQuotient (ABPTV.inCoordinates (splitSymplecticPresentation n) Y) (J.data.ordinaryFrom Z ν) ∧
         ∃ M : Z.V →ₗ[ℂ] X, M ≠ 0 ∧ M.rTensor O ∘ₗ Z.coact =
           (ClassicalFPP.corestrictRationalComodule
             (centralOriginalOrdinaryComplexRestriction s hs).toCoalgHom c).coact ∘ₗ M := by

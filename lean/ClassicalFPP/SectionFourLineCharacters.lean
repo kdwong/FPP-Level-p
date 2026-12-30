@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorSignInvariants
 import Mathlib.RepresentationTheory.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic

@@ -1,6 +1,7 @@
 import ClassicalFPP.SectionFiveQuaternionicSiegelComplexification
 import ClassicalFPP.SectionSixCompactUnitaryPair
-import ClassicalFPP.ParabolicInflation
+import AlgebraicFPP.Symplectic.LieCoordinates
+import SharedGK.CharacterTwists.Determinant
 
 /-! The actual unitary Siegel pair and its full determinant characters. -/
 
@@ -17,7 +18,7 @@ namespace ClassicalFPP.SectionFive
 attribute [local instance] LieRing.ofAssociativeRing
 
 variable (p q : ℕ)
-local instance : LinearOrder (Fin p ⊕ Fin q) := inferInstanceAs (LinearOrder (Fin p ⊕ₗ Fin q))
+private local instance : LinearOrder (Fin p ⊕ Fin q) := inferInstanceAs (LinearOrder (Fin p ⊕ₗ Fin q))
 local notation "ε" => signaturePlaneSign (Fin p) (Fin q)
 local notation "hε" => signaturePlaneSign_square (Fin p) (Fin q)
 local notation "l₀" => quaternionicSiegelRealLie ε hε
@@ -36,18 +37,16 @@ def quaternionicSiegelMatrixCoordinates : g ≃ₗ⁅ℂ⁆ UnitaryMatrixLie p q
 
 local notation "E" => quaternionicSiegelMatrixCoordinates p q
 
-def originalQuaternionicSiegelPair : PairCoordinates B g where
-  inclusion := (E).symm.toLieHom.comp (P).inclusion
-  adjoint := transport (P).adjoint (E).toLinearEquiv
+abbrev originalQuaternionicSiegelPair : GKCoordinates B g :=
+  inLieCoordinates (P) (E)
 
-def quaternionicSiegelDefiningGKModule : GKModule (originalQuaternionicSiegelPair p q) := by
-  letI := (P).adjoint
-  letI := (originalQuaternionicSiegelPair p q).adjoint
-  exact GKModule.inflate (E).toLieHom (by
-    apply DFunLike.ext
-    intro Z
-    exact (E).apply_symm_apply ((P).inclusion Z))
-    (transportHom (P).adjoint (E).toLinearEquiv).map_coact (compactUnitaryDefiningGKModule p q)
+def quaternionicSiegelDefiningGKModule : Representations.{0} (originalQuaternionicSiegelPair p q) :=
+  inLieCoordinateModule (P) (E) (compactUnitaryDefiningGKModule p q)
+
+theorem quaternionicSiegelDefiningGKModule_coaction :
+    (quaternionicSiegelDefiningGKModule p q).coaction =
+      (compactUnitaryDefiningGKModule p q).coaction :=
+  inLieCoordinateModule_coaction (P) (E) (compactUnitaryDefiningGKModule p q)
 
 instance quaternionicSiegelDefiningGKModule_finite :
     FiniteDimensional ℂ (quaternionicSiegelDefiningGKModule p q).V :=
@@ -59,8 +58,9 @@ theorem quaternionicSiegelDefiningGKModule_action (X : g) :
 
 theorem quaternionicSiegelDefiningGKModule_compact (k : B →ₐ[ℂ] ℂ) :
     LinearMap.toMatrixAlgEquiv' (atPoint k (quaternionicSiegelDefiningGKModule p q).coaction) =
-      (compactUnitaryFactorUniversal p q).val.map k :=
-  compactUnitaryDefiningGKModule_compact p q k
+      (compactUnitaryFactorUniversal p q).val.map k := by
+  rw [quaternionicSiegelDefiningGKModule_coaction]
+  exact compactUnitaryDefiningGKModule_compact p q k
 
 def quaternionicSiegelDeterminantCharacter (n : ℕ) : PairCharacter (originalQuaternionicSiegelPair p q) :=
   pairDeterminantCharacter (quaternionicSiegelDefiningGKModule p q) n
@@ -72,7 +72,9 @@ theorem quaternionicSiegelDeterminantCharacter_differential (n : ℕ) (X : g) :
 
 theorem quaternionicSiegelDeterminantCharacter_point (n : ℕ) (k : B →ₐ[ℂ] ℂ) :
     k ((quaternionicSiegelDeterminantCharacter p q n).value : B) =
-      ((compactUnitaryFactorUniversal p q).val.map k).det ^ n :=
-  compactUnitaryDeterminant_point p q n k
+      ((compactUnitaryFactorUniversal p q).val.map k).det ^ n := by
+  change k (GKCoordinates.determinantCoefficient (quaternionicSiegelDefiningGKModule p q).coaction ^ n) = _
+  rw [quaternionicSiegelDefiningGKModule_coaction]
+  exact compactUnitaryDeterminant_point p q n k
 
 end ClassicalFPP.SectionFive

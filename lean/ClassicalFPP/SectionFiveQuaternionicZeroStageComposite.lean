@@ -26,17 +26,18 @@ theorem coarseZeroTransport_composite {A B C H g : Type}
     [CommRing A] [HopfAlgebra ℂ A] [CommRing B] [HopfAlgebra ℂ B]
     [CommRing C] [HopfAlgebra ℂ C] [CommRing H] [HopfAlgebra ℂ H]
     [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]
-    {R : PairCoordinates H g} {p q f : LieSubalgebra ℂ g}
-    {P : PairCoordinates A p} {Q : PairCoordinates B q} {L : PairCoordinates C f}
+    {R : GKCoordinates H g} [R.Presentation] {p q f : LieSubalgebra ℂ g}
+    {P : GKCoordinates A p} [P.Presentation] {Q : GKCoordinates B q} [Q.Presentation] {L : GKCoordinates C f} [L.Presentation]
     {N : OrdinaryInduction.NormalizedData R P} {M : OrdinaryInduction.NormalizedData R Q}
     {F : OrdinaryInduction.NormalizedData R L}
     {D : OrdinaryKnappSteinCoarseStage R p f P L N F}
     {D' : OrdinaryKnappSteinCoarseStage R q f Q L M F}
     {φ : A →ₐc[ℂ] B} {e : p ≃ₗ⁅ℂ⁆ q}
+    [(coordinateRestrictedPair P φ).Presentation]
     {hi : e.symm.toLieHom.comp Q.inclusion = (coordinateRestrictedPair P φ).inclusion}
     {ha : (e.symm.toLinearMap.rTensor B).comp Q.adjoint.coact =
       (coordinateRestrictedPair P φ).adjoint.coact.comp e.symm.toLinearMap}
-    {Z : GKModule.{0} L}
+    {Z : Representations.{0} L}
     (a : CoarseZeroTransport D D' φ e hi ha Z)
     {V W : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
     (r : V →ₗ[ℂ] ((D.inner.parameterFunctor D.zeroCharacter D.coarse_bracket).obj Z).V)

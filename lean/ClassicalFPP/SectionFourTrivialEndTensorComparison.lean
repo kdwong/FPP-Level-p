@@ -34,7 +34,7 @@ section EndEvaluations
 
 variable {D E g l : Type} [CommRing D] [HopfAlgebra ℂ D] [CommRing E] [HopfAlgebra ℂ E]
     [LieRing g] [LieAlgebra ℂ g] [LieRing l] [LieAlgebra ℂ l]
-    {P : PairCoordinates D g} {Q : PairCoordinates E l}
+    {P : GKCoordinates D g} [P.Presentation] {Q : GKCoordinates E l} [Q.Presentation]
 
 local notation "K" => WithConv (D →ₐ[ℂ] ℂ)
 local notation "C" => WithConv (E →ₐ[ℂ] ℂ)
@@ -43,7 +43,7 @@ local notation "C" => WithConv (E →ₐ[ℂ] ℂ)
 On the source side compact reciprocity also gives a lift with that axis. -/
 theorem endTensorEvaluations
     {I W : Type} [Fintype I] [LinearOrder I] [AddCommGroup W] [Module ℂ W]
-    (i : I) (Z : GKModule.{0} Q) (V : Bool → GKModule.{0} P)
+    (i : I) (Z : Representations.{0} Q) (V : Bool → Representations.{0} P)
     (res : D →ₐc[ℂ] E) (ev : ∀ d : Bool, (V d).V →ₗ[ℂ] Z.V)
     (τ₀ τ₁ : Representation ℂ K (I → ℂ)) (ω : Representation ℂ K W)
     (hε : ∀ (d : Bool) (p : E →ₐ[ℂ] ℂ) (u : (V d).V),
@@ -78,7 +78,7 @@ set_option maxHeartbeats 1400000 in
 normalization and the required sign on the upper symmetric operators. -/
 theorem endTensorRaisedAfterTurn
     {W : Type} [AddCommGroup W] [Module ℂ W] {m : ℕ} (i₀ : Fin (m + 1))
-    (Z : GKModule.{0} Q) (V : Bool → GKModule.{0} P) (T : V false ⟶ V true)
+    (Z : Representations.{0} Q) (V : Bool → Representations.{0} P) (T : V false ⟶ V true)
     (ev : ∀ d : Bool, (V d).V →ₗ[ℂ] Z.V)
     (θ₀ θ₁ : Representation ℂ K (Fin (m + 1) → ℂ)) (η : Representation ℂ K W)
     (coeff : LieAlgebra.Symplectic.sp {j : Fin (m + 1) // j ≠ i₀} ℂ →ₗ⁅ℂ⁆ Module.End ℂ Z.V)
@@ -144,7 +144,7 @@ theorem endTensorRaisedAfterTurn
   have hInt (B₀ : symmetricMatrices (Fin (m + 1))) (u : (V false).V) :
       iKS (((V false).action.comp j₀) (upperRightSymmetricLieMap B₀) u) =
         (-1 : ℂ) • (((V true).action.comp j') (upperRightSymmetricLieMap B₀) (iKS u)) := by
-    refine ((GKModule.morphism_intertwines T).1 (j₀ (upperRightSymmetricLieMap B₀)) u).trans ?_
+    refine ((Representations.morphism_intertwines T).1 (j₀ (upperRightSymmetricLieMap B₀)) u).trans ?_
     change (V true).action (j₀ (upperRightSymmetricLieMap B₀)) (iKS u) =
       (-1 : ℂ) • (V true).action
         (j₀ (endCompactQuarterTurnLieEquiv (Fin (m + 1)) (upperRightSymmetricLieMap B₀))) (iKS u)

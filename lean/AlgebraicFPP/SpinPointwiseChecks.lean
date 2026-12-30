@@ -1,0 +1,49 @@
+import AlgebraicFPP.SpinRegularCriterion
+import AlgebraicFPP.SpinLineExchange
+import AlgebraicFPP.SpinOrdinaryPrincipal
+import ClassicalFPP.SectionSevenHermitian
+
+/- Dependencies of the criterion on the selected spin line and its consequences. -/
+#print axioms ClassicalFPP.SectionSeven.twistInvariant_iff_cartan
+#print axioms ClassicalFPP.SectionSeven.hermitianCriterionAt_iff
+#print axioms ClassicalFPP.SectionSeven.hermitianCriterionAt_of_statement
+#print axioms ClassicalFPP.SectionSeven.inducingMultiplicityOne_of_point_multiplicity
+#print axioms ClassicalFPP.SectionSeven.OrdinarySpinRows.inducingMultiplicityOne
+#print axioms ClassicalFPP.Representations.compactAdmissible_of_finite_space
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.exists_parabolic_form_of_imaginary_scalars
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.real_split_line
+#print axioms ClassicalFPP.SectionSeven.hermitianCriterionOnLine_of_multiplicity
+#print axioms ClassicalFPP.SectionSeven.OrdinarySpinRows.hermitianCriterionOnLine
+#print axioms ClassicalFPP.CartanPair.adjointCartan_real_weight
+#print axioms ClassicalFPP.CartanPair.adjointCartan_normalized_weight
+#print axioms ClassicalFPP.SectionSix.exists_line_differential
+#print axioms ClassicalFPP.SectionSix.scalarInducingDifferential_real
+#print axioms ClassicalFPP.OrdinaryInduction.splitPart_apply
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.parameterFibre_iso_of_shift
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.parameterIso_of_shift
+#print axioms ClassicalFPP.OrdinaryGrading.splitLeviTheta_fixes
+#print axioms ClassicalFPP.OrdinaryGrading.splitLeviTheta_quotient
+#print axioms ClassicalFPP.OrdinaryGrading.split_projection_real
+#print axioms ClassicalFPP.trace_ad_of_abelian
+#print axioms ClassicalFPP.split_scalar_identities
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.halfDensity_real
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.halfDensity_eq_of_compact_difference
+#print axioms ClassicalFPP.OrdinaryGrading.regular_scalar_adjoint
+#print axioms ClassicalFPP.OrdinaryGrading.regular_split_scalar_conditions
+#print axioms ClassicalFPP.SectionSeven.spinLineCriterion_of_exchange
+#print axioms ClassicalFPP.SectionSeven.inducingMultiplicityOne_of_trivial_compact_twist
+#print axioms ClassicalFPP.SectionSeven.ordinaryRay_iso_of_coefficient_shift
+#print axioms ClassicalFPP.SectionSeven.ordinaryRay_subquotient_of_coefficient_shift
+#print axioms ClassicalFPP.OrdinaryGrading.angularCoefficientCharacter_trivial
+#print axioms ClassicalFPP.OrdinaryGrading.angularCoefficientCharacter_differential
+#print axioms ClassicalFPP.OrdinaryGrading.angularCoefficient_noncompact
+#print axioms ClassicalFPP.OrdinaryGrading.angularCoefficient_real_parameters
+#print axioms ClassicalFPP.SectionSeven.OrdinarySpinRows.hermitianCriterionOnLine_of_shift
+#print axioms ClassicalFPP.SectionSeven.spinLineCriterion_of_regular_split
+#print axioms ClassicalFPP.SectionSeven.Family.forms
+#print axioms ClassicalFPP.SectionSeven.Family.line_forms
+#print axioms ClassicalFPP.SectionSeven.hermitianCriterionOnLine_of_statement
+#print axioms ClassicalFPP.SectionSeven.OrdinarySpinRows.family_of_pointwise
+#print axioms ClassicalFPP.SectionSeven.OrdinarySpinRows.family
+#print axioms ClassicalFPP.SectionSeven.OrdinaryLineData.mk
+#print axioms ClassicalFPP.SectionSeven.OrdinaryLineData.principal

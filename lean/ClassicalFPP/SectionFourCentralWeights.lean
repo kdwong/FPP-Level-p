@@ -1,7 +1,6 @@
 import ClassicalFPP.SectionFourCentralEigenvalue
 import ClassicalFPP.ExternalBottomLayer
-import ClassicalFPP.RationalComoduleExact
-import ClassicalFPP.RationalTangent
+import AlgebraicFPP.SimpleCoefficient
 
 noncomputable section
 open ClassicalFPP.RationalComodule TauCeti.Comodule
@@ -13,24 +12,11 @@ attribute [local instance] LieRing.ofAssociativeRing
 
 universe u
 variable {B g : Type u} [CommRing B] [HopfAlgebra ℂ B] [LieRing g] [LieAlgebra ℂ g]
-  {P : PairCoordinates B g}
+  {P : GKCoordinates B g} [P.Presentation]
 
-private theorem simple_type_map_injective (τ : LeviCompactType B) (X : GKModule.{u} P) :
-    letI := τ.action
-    letI := X.coaction
-    ∀ f : Hom ℂ B (Fin τ.dim → ℂ) X.V, f.toLinearMap ≠ 0 → Function.Injective f.toLinearMap := by
-  letI := τ.action
-  letI := X.coaction
-  intro f hf
-  rcases τ.simple.2 (kernel f) with h | h
-  · apply LinearMap.ker_eq_bot.mp
-    simpa only [kernel_toSubmodule, TauCeti.Subcomodule.bot_toSubmodule] using
-      congrArg TauCeti.Subcomodule.toSubmodule h
-  · exact (hf (LinearMap.ker_eq_top.mp (by
-      simpa only [kernel_toSubmodule, TauCeti.Subcomodule.top_toSubmodule] using
-        congrArg TauCeti.Subcomodule.toSubmodule h))).elim
-
-private theorem exists_occurring_tangent_eigenvector (X : GKModule.{u} P)
+/-- A tangent eigenvector in an occurring compact type gives an eigenvector
+in the ambient module for the corresponding Lie algebra element. -/
+theorem exists_occurring_tangent_eigenvector (X : Representations.{u} P)
     (τ : LeviCompactType B) (hτ : τ.Occurs X.coaction)
     (T : AlgebraicGroupLieAlgebra ℂ B) (a : ℂ) (u : Fin τ.dim → ℂ) (hu : u ≠ 0)
     (heig : LinearMap.tensorComponent (tangentFunctional B T) (τ.action.coact u) = a • u) :
@@ -38,7 +24,7 @@ private theorem exists_occurring_tangent_eigenvector (X : GKModule.{u} P)
   letI := τ.action
   letI := X.coaction
   obtain ⟨f, hf⟩ := hτ
-  have hinj := simple_type_map_injective τ X f hf
+  have hinj := simple_hom_injective τ.simple.2 f hf
   refine ⟨f u, fun hz ↦ hu (hinj (hz.trans (map_zero f.toLinearMap).symm)), ?_⟩
   calc
     X.action (P.inclusion T) (f u) = coactComponent (tangentFunctional B T) (f u) :=
@@ -48,7 +34,7 @@ private theorem exists_occurring_tangent_eigenvector (X : GKModule.{u} P)
     _ = a • f u := f.toLinearMap.map_smul a u
 
 /-- All occurring compact types have the same eigenvalue at a compact-fixed central tangent. -/
-theorem occurring_central_tangent_weights_eq (X : GKModule.{u} P) (hX : X.IsIrreducible)
+theorem occurring_central_tangent_weights_eq (X : Representations.{u} P) (hX : X.IsIrreducible)
     (hB : AlgebraicPointsSeparate B) (T : AlgebraicGroupLieAlgebra ℂ B)
     (hz : ∀ Y : g, ⁅P.inclusion T, Y⁆ = 0)
     (hfix : ∀ p : B →ₐ[ℂ] ℂ, atPoint p P.adjoint (P.inclusion T) = P.inclusion T)

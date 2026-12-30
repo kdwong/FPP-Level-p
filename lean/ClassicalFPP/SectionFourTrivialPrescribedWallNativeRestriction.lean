@@ -13,7 +13,7 @@ set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxRecDepth 2200
-set_option maxHeartbeats 1400000
+set_option maxHeartbeats 500000
 
 namespace ClassicalFPP.SectionFour
 
@@ -52,7 +52,7 @@ variable
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g) u <
         OrdinaryInduction.splitDiagonalWeights (R := ℝ)
           (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g) v)
-    (Z : GKModule.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)))
+    (Z : Representations.{0} (lemma47SplitLeviPair (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)))
 
 variable (k : Fin ((complementaryWallTimes (lemma47SplitAxis (@lemma47SplitBlockAxes R j b) e g)
     (S.map (plateauTrivialLineAxis e))).card)) (target : Bool)
@@ -64,21 +64,50 @@ local notation "fineCoefficient" => prescribedFineCoefficient e g hg hi S s href
 local notation:max "fineEval" t:arg v:arg =>
   prescribedComplementaryNativeEvaluation e g hg hi S s href Z t v fineIndex
 
+private abbrev nativeWallEvaluationLaws {U V W T : Type}
+    [AddCommGroup U] [Module ℂ U] [AddCommGroup V] [Module ℂ V]
+    [AddCommGroup W] [Module ℂ W] [AddCommGroup T] [Module ℂ T]
+    (e : W ≃ₗ[ℂ] T) (f : V →ₗ[ℂ] W) {i : U →ₗ[ℂ] V} {g : U →ₗ[ℂ] W}
+    {j : V →ₗ[ℂ] T} (_h : j.comp i = e.toLinearMap.comp g)
+    : Prop := j = e.toLinearMap.comp f ∧ f.comp i = g
+
+private theorem cancel_evaluation_transport {U V W T : Type}
+    [AddCommGroup U] [Module ℂ U] [AddCommGroup V] [Module ℂ V]
+    [AddCommGroup W] [Module ℂ W] [AddCommGroup T] [Module ℂ T]
+    (e : W ≃ₗ[ℂ] T) (f : V →ₗ[ℂ] W) {i : U →ₗ[ℂ] V} {g : U →ₗ[ℂ] W}
+    {j : V →ₗ[ℂ] T} (h : j.comp i = e.toLinearMap.comp g)
+    (hj : j = e.toLinearMap.comp f) : j = e.toLinearMap.comp f ∧ f.comp i = g := by
+  refine ⟨hj, ?_⟩
+  subst j
+  exact LinearMap.ext fun z ↦ e.injective (LinearMap.congr_fun h z)
+
+open private prescribedComplementaryNativeStage from
+  ClassicalFPP.SectionFourTrivialPrescribedStageModules
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedComplementaryNativeStage
+  prescribedComplementaryStandardModule prescribedComplementaryNativeEvaluation
+
+open private prescribedWallEvaluatedStandard from
+  ClassicalFPP.SectionFourTrivialPrescribedWallModules
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallEvaluatedStandard evaluatedNormalizedInduction
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] OrdinaryInduction.NormalizedData.parameterFunctor
+  OrdinaryInduction.NormalizedData.parameterEvaluation
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] prescribedWallRelativeEvaluation prescribedWallRestrictionMap
+
 /-- Restriction preserves the inducing evaluation before and after
 transport to the original coefficient. -/
 theorem prescribedWallRestrictionMap_nativeEvaluation (t : J → ℂ) (v : ℂ) :
-    let ev := prescribedWallNativeEvaluation e g hg hi S s href Z k target t v
-    let E := (fineCoefficient).equiv.symm
-    let R := prescribedWallRestrictionMap e g hg hi S s href Z k target t v
-    prescribedWallRelativeEvaluation e g hg hi S s href Z k target t v = E.toLinearMap.comp ev ∧
-      ev.comp R.toLinearMap = fineEval t v := by
-  intro ev E R
-  have hEval : prescribedWallRelativeEvaluation e g hg hi S s href Z k target t v =
-      E.toLinearMap.comp ev := rfl
-  refine ⟨hEval, LinearMap.ext fun u ↦ E.injective ?_⟩
-  have h := LinearMap.congr_fun
-    (prescribedWallRestrictionMap_evaluation e g hg hi S s href Z k target t v) u
-  rw [hEval] at h
-  exact h
+    nativeWallEvaluationLaws (fineCoefficient).equiv.symm
+      (prescribedWallNativeEvaluation e g hg hi S s href Z k target t v)
+      (prescribedWallRestrictionMap_evaluation e g hg hi S s href Z k target t v) :=
+  cancel_evaluation_transport (fineCoefficient).equiv.symm
+    (prescribedWallNativeEvaluation e g hg hi S s href Z k target t v)
+    (prescribedWallRestrictionMap_evaluation e g hg hi S s href Z k target t v) rfl
 
 end ClassicalFPP.SectionFour

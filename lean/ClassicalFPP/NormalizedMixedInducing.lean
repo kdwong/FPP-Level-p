@@ -1,3 +1,4 @@
+import SharedGK.Modules.Basic
 import ClassicalFPP.ParabolicParameterCharacters
 import ClassicalFPP.RetainedNormalizedParabolicHermitianForm
 
