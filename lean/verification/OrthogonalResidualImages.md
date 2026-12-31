@@ -649,14 +649,24 @@ The simultaneous eigenspaces for the paired signs in the dual spin tensor have d
 
 For the irreducible module itself, [the lowest weight calculation](../AlgebraicFPP/PrincipalSpinWeight.lean) and [the projection calculation](../AlgebraicFPP/PrincipalZeroProjection.lean) give the fine weight and its zero projection. The choice of [orientation](../AlgebraicFPP/PrincipalFrameOrder.lean) leaves the short side unchanged.
 
-## Scope of the two remaining hypotheses
+## The genuine principal images in §7.1
+
+**Proposition.** Assume the [ordinary correspondence for a fine principal series and the properties of the normalized integrals](../AlgebraicFPP/PrincipalCorrespondence.lean). If the prescribed genuine lowest weight has at least one site of content zero, its principal images have the prescribed compact types and infinitesimal character, for each admissible motion.
+
+**Proof.** Suppose first that all contents vanish. The [full Cartan coordinates](../AlgebraicFPP/PrincipalWholeSpectrum.lean) give the absolute values of the split parameters. The signed eigenvectors on the paired planes give a change of basis to the split Cartan. When there is an unpaired axis, the corresponding entry is read in the normalized coordinate. A permutation of the longer row makes [the determinant of the change of basis](../AlgebraicFPP/PrincipalOriented.lean) equal to one. Indeed the existence of the moving set implies that the total dimension exceeds two, so the longer row admits both signs of permutations. Apply [the ordinary correspondence in that orientation](../AlgebraicFPP/PrincipalInitialChoice.lean) and [the image calculation on the ordered face](../AlgebraicFPP/PrincipalAtOrientedAxes.lean).
+
+Suppose next that some but not all contents vanish. On the selected Levi the [orthogonal ideal](../AlgebraicFPP/PrincipalFactorAxis.lean) has exactly the axes of the retained signature. The [order of the zero sites](../AlgebraicFPP/PrincipalZeroOrder.lean) identifies its infinitesimal character with [the restriction of the shifted parameter](../AlgebraicFPP/PrincipalTailSpectrum.lean). Use [the same choice of orientation on this factor](../AlgebraicFPP/PrincipalRetainedProjection.lean), preserving the prescribed short side. The [normalized coordinates](../AlgebraicFPP/PrincipalAxisReading.lean) are intrinsic to the embedded Cartan subalgebra. Hence [the two changes of grading](../AlgebraicFPP/PrincipalAfterProjection.lean) preserve the computed parameter. This proves [the assertion in both cases](../AlgebraicFPP/PrincipalGenuineLines.lean). $\square$
+
+The [ordinary correspondence](../AlgebraicFPP/PrincipalCorrespondence.lean) includes passage to dominant Langlands order for the prescribed module. The [normalized integral hypothesis](../AlgebraicFPP/PrincipalFactors.lean) uses the compact realization, with the rank-one comparison on each crossed wall, the zero-parameter commuting algebra and the Langlands image on a selected summand. These are explicit formulations of the inputs associated with items 2, 5, 13 and 14 in the catalogue. The identification with these references must include the indicated ordering, orientation and normalization.
+
+## Scope after the genuine principal images
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
 
 * In [the integral assertion](../AlgebraicFPP/OrthogonalQuotientImages.lean), for each prescribed module and retained spectrum one must construct the retained Levi, identify its inducing character and compact axes, and realize the sorted family and its factors for each admissible motion. The argument for the projection begins after these identifications.
-* In [the genuine assertion](../AlgebraicFPP/SpinImagesAfterDescent.lean), [the reduction to lines](../AlgebraicFPP/PlaneDescent.lean) leaves precisely the cases in which some content vanishes, subject to the four hypotheses above. These cases require the prescribed principal series and its compatible operators.
+* In [the genuine assertion](../AlgebraicFPP/SpinImagesAfterDescent.lean), [the reduction to lines](../AlgebraicFPP/PlaneDescent.lean) and the preceding proposition cover the two complementary cases.
 
-The resulting implication has hypotheses `PlaneInductionTheorems` and `OrthogonalLineImages`. Its conclusion supplies both components of [OrthogonalImagesByDescent](../AlgebraicFPP/OrthogonalDescent.lean).
+The [resulting implication](../AlgebraicFPP/PrincipalDescent.lean) has hypotheses `PlaneInductionTheorems`, `SplitOrdinaryCorrespondence`, `FinePrincipalIntegrals` and `IntegralProjectionTheorem`. Its conclusion supplies both components of [OrthogonalImagesByDescent](../AlgebraicFPP/OrthogonalDescent.lean).
 
 ## Verification
 
