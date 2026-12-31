@@ -1,3 +1,4 @@
+import AlgebraicFPP.CentralRotationQuotient
 import AlgebraicFPP.SignatureRotationBase
 import AlgebraicFPP.OrthogonalQuotientImages
 import AlgebraicFPP.SpinImagesAfterDescent
@@ -24,17 +25,6 @@ open CompactFactor SectionFour
 
 open WithConv
 
-/-- The compact map to the orthogonal quotient. The pullback is injective,
-its differential is an isomorphism and the kernel consists of the two indicated points.
-The Cartan pair, the defining action and the compact weights will descend along this map. -/
-def HasRotationQuotient {B : Type} [CommRing B] [HopfAlgebra ℝ B]
-    (z : (ℂ ⊗[ℝ] B) →ₐ[ℂ] ℂ) : Prop :=
-  ∃ (A : Type) (_ : CommRing A) (_ : HopfAlgebra ℝ A) (_ : Algebra.FiniteType ℂ (ℂ ⊗[ℝ] A))
-    (p : Inflation A B),
-    toConv (z.comp p.pullℂ.toAlgHom) = 1 ∧
-    ∀ k : WithConv ((ℂ ⊗[ℝ] B) →ₐ[ℂ] ℂ),
-      toConv (k.ofConv.comp p.pullℂ.toAlgHom) = 1 → k = 1 ∨ k = toConv z
-
 /-- The integral input belongs on the orthogonal quotient. On a
 nontrivial double cover the image input concerns only genuine modules. -/
 def OrthogonalImagesByDescent : Prop :=
@@ -54,7 +44,7 @@ def OrthogonalImagesByDescent : Prop :=
         (R.z = Bialgebra.counitAlgHom ℂ (ℂ ⊗[ℝ] A) →
           HasIntegralProjectionImages (ρP := ρ) P hθ D hD) ∧
         (R.z ≠ Bialgebra.counitAlgHom ℂ (ℂ ⊗[ℝ] A) →
-          Nonempty (Fin a ⊕ Fin b) → HasRotationQuotient R.z ∧ HasGenuineProjectionImages (ρP := ρ) P hθ D hD R K)
+          Nonempty (Fin a ⊕ Fin b) → HasGenuineProjectionImages (ρP := ρ) P hθ D hD R K)
 
 /-- The signature case at the fixed compact Cartan, with no product
 decomposition of a nongenuine Levi on the double cover. -/
@@ -85,13 +75,32 @@ theorem firstLevel_by_descent {a b ε δ : ℕ} [Subsingleton (Fin ε)] [Subsing
     exact firstLevel_orthogonal_of_integral_images P hθ D hD K.linearlyReductive order hδ
       hpos R₀ J K hr hk hn hp hu (hkv P K hr hk)
       rfl ((h order hδ P K hr hk hp hθ D hD hpos hn R₀).1 rfl)
-  obtain ⟨⟨A₁,_,_,_,p,hz₀,hker⟩,hg⟩ :=
+  have hg : HasGenuineProjectionImages (ρP := ambientPresentation P K.linearlyReductive)
+      P hθ D hD R K :=
     (h order hδ P K hr hk hp hθ D hD hpos hn R).2 hz hne
   have had : ∀ v, RationalComodule.atPoint R.z P.adjoint v = v := by
     let := ambientPresentation P K.linearlyReductive
     obtain ⟨Z,U,_,⟨C⟩⟩ := D.fundamental_bottom hn hk hr
     let : U.ambientPair.Presentation := leviGroupPresentation U C.levi_isLinearlyReductive
     exact signature_half_turn P hθ D U C hD (order.trans hδ) hδ R hne
+  have hsq : toConv R.z * toConv R.z = 1 := by
+    obtain ⟨j⟩ := hne
+    rw [← R.full_rotation j]
+    let f := pointPullback (F := ℂ) R.restrict
+    exact (map_mul f (toConv (halfTurn j)) (toConv (halfTurn j))).symm.trans
+      ((congrArg f (halfTurn_square j)).trans (map_one f))
+  have hcZ : ∀ q, toConv R.z * q = q * toConv R.z := by
+    let := ambientPresentation P K.linearlyReductive
+    let : FiniteDimensional ℂ (AlgebraicGroupLieAlgebra ℂ (ℂ ⊗[ℝ] A)) :=
+      Module.Finite.of_surjective P.compactTangentEquiv.toLinearMap P.compactTangentEquiv.surjective
+    apply RationalComodule.central_of_tangent K.algebraicPoints hk
+    intro T
+    apply P.injective_inclusion
+    have he := P.pairCoordinates.inclusion_conjugateTangent P.preservesBracket
+      P.adjoint_differential (LieAlgebra.center_eq_bot (R := ℂ) (L := ℂ ⊗[ℝ]
+        SignatureRealLieAlgebra (Fin ε) (Fin a) (Fin δ) (Fin b))) (toConv R.z) T
+    exact he.symm.trans (had _)
+  obtain ⟨A₁,_,_,_,p,hz₀,hker⟩ := rotation_quotient K hk R.z hz hsq hcZ
   obtain ⟨Q,rfl,hQ⟩ :=
     letI := ambientPresentation P K.linearlyReductive
     signature_rotation_base P hθ D hD R hp K had p hker
