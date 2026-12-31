@@ -382,6 +382,26 @@ The two terms have zero products in both orders. Restriction by $Y\mapsto BYA$ r
 
 [PlaneSignatureCentralizers](../AlgebraicFPP/PlaneSignatureCentralizers.lean), [PlaneLeviCoordinates](../AlgebraicFPP/PlaneLeviCoordinates.lean) and [PlaneTangentCircles](../AlgebraicFPP/PlaneTangentCircles.lean) identify these coordinates and rotations for the actual signature in either order. [PlaneExchangeAtWall](../AlgebraicFPP/PlaneExchangeAtWall.lean) and [PlaneEndAtWall](../AlgebraicFPP/PlaneEndAtWall.lean) apply the two comparisons to such a centralizer. These two implications require the relative induction with the stated character, its inducing strings, compact weights of the trial type, and the action on the lowest types. They do not assume a direct-product splitting of the compact stabilizer.
 
+## Adjacent chambers and the two parameters in stages
+
+For a signed index $p$ write $w_p(x)=\pm x_i$, and let $e_p$ be the corresponding signed coordinate vector. Put $H(x)=\sum_i x_iH_i$. Let $B$ be the Killing form, with $B(H_i,H_j)=n\delta_{ij}$ and $n\ne0$. The plane character on the fine parabolic has differential $2B(H(x),-)/n$.
+
+**Proposition.** Suppose two adjacent regular gradings exchange $p$ and $q$, with $p$ preceding $q$ in the first grading. Suppose that the fine flags have a common inducing Levi, the specified plane characters and trivial compact character. Under the hypotheses of [PlaneAtCommonWall](../AlgebraicFPP/PlaneAtCommonWall.lean) both normalized inductions admit a common outer parabolic and a common outer character. In the intermediate Levi the two gradings are opposite.
+
+**Proof.** All reversed pairs give the same oriented linear form by [PlaneSignedWallEquation](../AlgebraicFPP/PlaneSignedWallEquation.lean). A positive linear combination of the gradings at which the reversed pair ties therefore preserves every strict inequality common to the two orders. Let $z$ denote this singular grading. Within the centralizer of $H(z)$ the relative order is given by any $d$ with $w_p(d)<w_q(d)$. This identifies the parabolic, the radical and the compact inclusion in [PlaneWallSubalgebra](../AlgebraicFPP/PlaneWallSubalgebra.lean) and [PlaneWallGrading](../AlgebraicFPP/PlaneWallGrading.lean).
+
+For distinct underlying indices put $d=e_q-e_p$, $u=w_q(x)-w_p(x)$ and $y=x-ud/2$. At an end put $d=e_i$, $u=x_i$ and $y=x-ud$. Then $w_p(y)=w_q(y)$, so $H(y)$ is central in the intermediate Levi and fixed by the compact stabilizer. The quotient of the fine character by the character of $y$ descends through the fine projection. Its pullback to the relative parabolic has differential
+$$
+\frac{2}{n} B(H(x)-H(y),-).
+$$
+The normalized evaluation maps compose by [PlaneWallStages](../AlgebraicFPP/PlaneWallStages.lean) and [PlaneWallCharacters](../AlgebraicFPP/PlaneWallCharacters.lean). The values on $H(d)$ and $-H(d)$ are $2u$ and $-2u$, respectively, by [PlaneWallHeights](../AlgebraicFPP/PlaneWallHeights.lean). $\square$
+
+**Lemma.** Let $S$ be a set of integral rotation weights. Suppose a finite-dimensional compact representation occurs in the intermediate induction, is spanned by simultaneous rotation eigenvectors and has all its integral rotation weights in $S$. If the discrete coefficient has the indicated string decomposition, some weight in $S$ occurs on that coefficient.
+
+**Proof.** A nonzero compact map has nonzero composite with evaluation by compact covariance and separation. Some joint eigenvector has nonzero image. Projection of this image to a nonzero string component identifies the eigenvalues with integral string degrees. See [PlaneCompactSpectrum](../AlgebraicFPP/PlaneCompactSpectrum.lean). $\square$
+
+[PlaneSpectrumMinimum](../AlgebraicFPP/PlaneSpectrumMinimum.lean) applies this lemma to the two compact norm tests. [PlaneWallExchange](../AlgebraicFPP/PlaneWallExchange.lean) and [PlaneWallEnd](../AlgebraicFPP/PlaneWallEnd.lean) give the local kernel conclusions under the lowest-type normalization of [PlaneLeadingActions](../AlgebraicFPP/PlaneLeadingActions.lean) and, at parameter zero, injectivity of the unitary comparison. [PlaneRotationLifts](../AlgebraicFPP/PlaneRotationLifts.lean) and [PlaneRestrictedTrial](../AlgebraicFPP/PlaneRestrictedTrial.lean) use the same ambient compact tensor action at every such wall. Existence of the ambient tensor description and identification of the standard integral with the induced local comparison are separate requirements.
+
 ## Scope of the two remaining hypotheses
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
