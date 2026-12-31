@@ -362,6 +362,26 @@ On a finite-dimensional rotation-stable space with this one-dimensional quotient
 
 [PlaneAngularBottom](../AlgebraicFPP/PlaneAngularBottom.lean) obtains the required character on $D$ from a nonzero trial coefficient. For the two-plane exchange the compact norm includes $(s+2)^2+t^2$ together with the sum of the squares of the unchanged degrees. For the end it includes $q^2$ and the shifted odd norm. If the first odd coordinate is $a+1/2$, the latter exceeds the shifted spin norm by at least $a(4b-1+a)$. [PlaneExchangeRoot](../AlgebraicFPP/PlaneExchangeRoot.lean) and [PlaneEndRoot](../AlgebraicFPP/PlaneEndRoot.lean) now use the lowest-type normalization on the full intermediate Levi. They still require the specified compact and Lie coordinates, the inducing strings, and the action of the normalized operator at the lowest types. The exchange uses a compatible embedding for each orientation.
 
+## The two local comparisons in the original orthogonal coordinates
+
+Write $H_i$ for the split matrix on the two paired axes indexed by $i$, $C_i$ for the sum of their two infinitesimal rotations, and $H(y)=\sum_i y_i H_i$. Say that $i$ is isolated if $y_i\ne0$ and $|y_i|\ne |y_j|$ for $j\ne i$.
+
+**Lemma.** In the centralizer of $H(y)$ the summands belonging to isolated indices are ideals. The full compact stabilizer preserves each of their rotation lines and acts on each by a sign.
+
+**Proof.** The matrix $H_i$ is the spectral function of $H(y)$ given by $x\mapsto x/y_i$ on $|x|=|y_i|$ and zero elsewhere. Thus every element commuting with $H(y)$ commutes with $H_i$. For a set $U$ of isolated indices the idempotent $P=\sum_{i\in U}H_i^2$ commutes with the centralizer. Multiplication by $P$ maps this Lie algebra to the centralizer of every fine grading on the same axes. Its image and kernel commute. This gives the decomposition and the required lifts through the relative parabolic in [PlaneOtherSeparation](../AlgebraicFPP/PlaneOtherSeparation.lean).
+
+In the defining space of a single isolated summand, restriction to one of the two nonzero eigenspaces identifies the compact Lie algebra with the skew matrices of size two. Hence the conjugate of $C_i$ is a scalar multiple of $C_i$. Its square remains $-H_i^2\ne0$, so this scalar is $1$ or $-1$. The argument in [PlaneCircleSigns](../AlgebraicFPP/PlaneCircleSigns.lean) does not require connectedness. $\square$
+
+**Lemma.** Suppose that the level $|t|>0$ contains exactly $i,k$. The corresponding orthogonal summand admits the four-dimensional general linear Lie algebra in either orientation, with the prescribed signed split grading.
+
+**Proof.** Let $Q$ be the matrix of the symmetric form. Let $A$ have as columns the sums of paired basis vectors with the second member multiplied by $y_i/t$ or $y_k/t$ as appropriate. Put $B=A^{\mathsf T}/2$. Then $BA=1$, $A^{\mathsf T}QA=BQB^{\mathsf T}=0$. The required embedding before passage to the circle eigenbasis is
+$$
+X\longmapsto AXB-Q(AXB)^{\mathsf T}Q.
+$$
+The two terms have zero products in both orders. Restriction by $Y\mapsto BYA$ recovers $X$, and the orthogonal relation determines the action on the opposite eigenspace. The separate circle eigenbases give both signs of each rotation in [PlaneExchangeCoordinates](../AlgebraicFPP/PlaneExchangeCoordinates.lean). $\square$
+
+[PlaneSignatureCentralizers](../AlgebraicFPP/PlaneSignatureCentralizers.lean), [PlaneLeviCoordinates](../AlgebraicFPP/PlaneLeviCoordinates.lean) and [PlaneTangentCircles](../AlgebraicFPP/PlaneTangentCircles.lean) identify these coordinates and rotations for the actual signature in either order. [PlaneExchangeAtWall](../AlgebraicFPP/PlaneExchangeAtWall.lean) and [PlaneEndAtWall](../AlgebraicFPP/PlaneEndAtWall.lean) apply the two comparisons to such a centralizer. These two implications require the relative induction with the stated character, its inducing strings, compact weights of the trial type, and the action on the lowest types. They do not assume a direct-product splitting of the compact stabilizer.
+
 ## Scope of the two remaining hypotheses
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
