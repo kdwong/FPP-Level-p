@@ -1,5 +1,8 @@
 import SharedGK.Modules.Basic
 import AlgebraicFPP.PlaneMixedRay
+import AlgebraicFPP.PlaneSimpleAtCollision
+import AlgebraicFPP.PlaneSignedLift
+import AlgebraicFPP.CompactTopology
 
 /-! The genuine exceptional comparison on a retained orthogonal factor. -/
 noncomputable section
@@ -141,7 +144,12 @@ theorem exceptional_on_ray (pr : Parameters C v x)
       (f : V ⟶ (U₀.I.parameterFunctor (Orientation.zeroTwist U₀.I) pL.preservesBracket).obj Z),
       Function.Injective (linearMap f) →
       ∃ p : (U₀.I.parameterFunctor (Orientation.zeroTwist U₀.I) pL.preservesBracket).obj Z ⟶ V, f ≫ p = 𝟙 V)
-    (prod : U₀.PositiveBlocks Z fin split D μ)
+    (S : PairedLines.Signed R₁ Θ 1)
+    (cR : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] A) (J₀ → ℂ))
+    (hcR : ∀ t, PlaneRotation.deriv cR t = F₀.L (P.inclusion t))
+    (hreal : ∀ E i j, PlaneRotation.deriv cR ((CoordinateConjugation.complexification A).tangent E) i j =
+       conj (PlaneRotation.deriv cR E i j))
+    (prod : FullLinearBlocks (F := F₀) S cR a Z C.degree x h)
     (hi₀ : U₀.OrderedIntegrals Z fin split D L)
     (Y : HC.{0} ρ.pair) (hy : Simple Y) (ho : μ.Occurs (obj Y).coaction)
     (hχ : ∃ C : PositiveCartan (ℂ ⊗[ℝ] g), C.HasRealInfinitesimalCharacter (obj Y).action)
@@ -152,9 +160,25 @@ theorem exceptional_on_ray (pr : Parameters C v x)
         (obj Y) μ τ := by
   have pl := pr.planes gap
   have hS := J.inducing_strings Z rot hrot₀
-  obtain ⟨R₂⟩ := ray_operators K hP W₀ hθ (fun i ↦ (1/2:ℂ) • rot i) hcircle
+  have htrot (i) : F₀.L (D.h.incl (pairedPlane C.fit (B₁) i)).val = θ • R₁.circle i := by
+    have e : ((splitLevi P (F₀.H a.val)).inclusion (rot i)).val =
+        (2 : ℂ) • (D.h.incl (pairedPlane C.fit (B₁) i)).val :=
+      (DFunLike.congr_fun ((hG a).tangent (F₀.split a.val)) (rot i)).trans
+        ((hrot₁ i).trans (hrot i))
+    have e' := hcircle i
+    rw [map_smul] at e'
+    change F₀.L ((1/2:ℂ) • ((splitLevi P (F₀.H a.val)).inclusion (rot i)).val) = _ at e'
+    rw [e,smul_smul,show (1 / 2 : ℂ) * 2 = 1 by norm_num,
+      one_smul] at e'
+    exact e'
+  letI : ConnectedSpace K.K := ConnectedSpace.mk (toPreconnectedSpace := inferInstance)
+    (show Nonempty K.K from ⟨(1 : K.K)⟩)
+  have sim : U₀.RelativeSimple Z fin split D μ :=
+    U₀.simple_of_linear Z fin split pl D W₀ S cR hcR K.connected (hG a)
+      (fun b ↦ W₀.signed_lift S cR hcR b K (T₁) hreal C.fit square htrot) prod
+  obtain ⟨R₂⟩ := ray_operators_of_simple K hP W₀ hθ (fun i ↦ (1/2:ℂ) • rot i) hcircle
     trial hZ hS hzero hnz hperp hn G hrank hodd pl hj.toFirstDegree hG hproj
-    hf L root ht D μ U₀ fin split prod hi₀
+    hf L root ht D μ U₀ fin split sim hi₀
   have he (z : (pp).parabolic) : ζ z.val = ξ ((G.split a).projection z) := by
     rw [hproj]
     rfl

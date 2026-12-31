@@ -476,6 +476,24 @@ Let $H$ be the product of the orthogonal groups on the blocks of equal positive 
 
 **Application to Lemma 7.5.** For a simple small coefficient $X$, the image under evaluation of a nonzero invariant subspace of its relative induction is all of $X$. Under the [diagonal inclusions](../AlgebraicFPP/PlaneDiagonalStage.lean) it suffices to embed $X$ into $Z\otimes W$ for the small linear Lie algebra and its determinant-one compact subgroup. [Compact Frobenius reciprocity](../AlgebraicFPP/PlaneDiagonalExtension.lean) extends this embedding to the induced modules. The [half-density identity](../AlgebraicFPP/PlaneDiagonalEvaluation.lean) and [compact differential](../AlgebraicFPP/PlanePositiveDifferential.lean) establish equivariance for the full linear Lie algebra. The proposition then proves irreducibility. In [the discrete series formulation](../AlgebraicFPP/PlaneDiagonalInduction.lean) the positive-block classification and commuting-algebra assumptions concern only the full linear groups. The inclusion and the small coefficient embedding are explicit hypotheses of this formulation.
 
+## Restriction of the original inducing coefficient
+
+Write $x_i(v)=x_i+v\,1_I(i)$ for the deformation parameter and put $P_+=\{i:x_i>0\}$. The moving coordinates are strictly positive at the origin, so $P_+$ is unchanged along the ray. Fix an ordering of the planes. Let $M$ be the fine Levi and let $M_0$ be obtained by grouping the zero coordinates. The grading defining $M_0$ agrees with the fine grading on $P_+$ and vanishes on its complement. Let $Z_0$ be the original coefficient of $M$ and let $Z$ be the tensor of the positive discrete planes on the full linear group.
+
+**Proposition.** Suppose that $Z_0$ embeds in $Z\otimes U$ for the small linear Lie algebra and the [simultaneous compact lift](../AlgebraicFPP/PlaneRestrictedCoefficient.lean) of the determinant-one subgroup. Here $U$ is a complex vector space with trivial action of these groups. Then every simple summand of the zero induction from $M$ to $M_0$ admits the coefficient embedding of the preceding proposition, with a possibly larger multiplicity space.
+
+**Proof.** Write $p$ for the given embedding and $e$ for evaluation at the identity. For a point $c$ of the compact group of $M_0$, choose a point $k(c)$ of the small full linear compact group with the same action on the positive blocks. Such a point exists by [the block projection](../AlgebraicFPP/PlaneRelativeOrbit.lean). Map a vector $v$ of the summand to the function
+$$
+c\longmapsto (k(c)^{-1}\otimes1)p(e(c v)).
+$$
+The translates of $v$ span a finite-dimensional space. The same holds for the linear compact translates of the finitely many coefficients in $Z$. Thus this function belongs to the algebraic tensor product of $Z$ with the vector space of $U$-valued functions. Compact translates of evaluation separate vectors. The simultaneous subgroup acts through the fine Levi, and the [half-density differential vanishes](../AlgebraicFPP/PlaneStationaryTrace.lean) on the positive linear Lie algebra, since this algebra commutes with the nilradical of the zero induction. These facts give [both intertwining identities](../AlgebraicFPP/PlaneStationaryCoefficient.lean). $\square$
+
+**Corollary.** With the orthogonal and torus data of [the simultaneous lift](../AlgebraicFPP/PlaneSignedLift.lean), assume the [full linear data](../AlgebraicFPP/PlaneFullLinearBlocks.lean) at each coincidence of positive exponents. Relative induction from $M_0$ to the centralizer of $x(v)$ is irreducible on each simple summand under consideration for every $v\ge0$.
+
+**Proof.** Apply the proposition and the diagonal induction argument at a positive coincidence. In the absence of a coincidence the earlier evaluation isomorphism applies. This proves [the corollary](../AlgebraicFPP/PlaneSimpleAtCollision.lean). $\square$
+
+In [the resulting deformation theorem](../AlgebraicFPP/PlaneMixedFamily.lean) no separate tensor description of a summand of the zero induction is required. The input on the positive planes is a restriction of the original coefficient and the full linear data, including the classification and commuting-algebra statements. The theorem still requires the initial ordinary subquotient, the compact and discrete-series realizations, and the stated conditions on the normalized integrals.
+
 ## Scope of the two remaining hypotheses
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.

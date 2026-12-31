@@ -76,6 +76,24 @@ local notation "rG" => splitLevi P
 variable (E : CompactWeightData P) (B₁ : AlgebraicKnappSteinFamily (D.member Z ν ξ))
 
 include K hr P₀ in
+theorem restriction_for_simple {μ : CompactType A}
+    (reg : ∀ t d u, Forward (y t) d u → B₁.regular t d u)
+    (hg : T.RelativeSimple Z hf hs E μ)
+    (hi : T.OrderedIntegrals Z hf hs E B₁)
+    (t : Ray) (d : Grade r)
+    (hd : Dominant (y t) d) (ho : Sorts x (I₀) t d a) :
+    ∃ L : (N₀).OtherOrder ((tM) t d), ∀ (V : Representations.{0} (N₀).M)
+        (i : V ⟶ (N₀).Z) (p : (N₀).Z ⟶ V),
+        V.IsIrreducible → i ≫ p = 𝟙 V →
+        E.IsLowest (L.induction.obj V).coaction μ →
+        L.Restricts i p (B₁.operator t d a (reg t d a (hd.forward a))) ∧
+        L.PositiveRestriction i E (B₁.operator t d (opposite d)
+          (reg t _ _ (hd.forward _))) := by
+  let _ := splitLeviPresentation P (F.H (y t)) K hr (F.real (y t))
+  exact T.all_orders Z hf hs K hr P₀ E B₁ reg hg hi t d hd ho
+
+#print axioms restriction_for_simple
+include K hr P₀ in
 theorem restriction_for_ray {μ : CompactType A}
     (reg : ∀ t d u, Forward (y t) d u → B₁.regular t d u)
     (hg : T.PositiveBlocks Z hf hs E μ)
@@ -89,8 +107,9 @@ theorem restriction_for_ray {μ : CompactType A}
         L.Restricts i p (B₁.operator t d a (reg t d a (hd.forward a))) ∧
         L.PositiveRestriction i E (B₁.operator t d (opposite d)
           (reg t _ _ (hd.forward _))) := by
-  let _ := splitLeviPresentation P (F.H (y t)) K hr (F.real (y t))
-  exact T.all_orders Z hf hs K hr P₀ E B₁ reg (T.simple_of_blocks Z hf hs P₀ E hg) hi t d hd ho
+
+  exact T.restriction_for_simple Z hf hs K hr P₀ E B₁ reg
+    (T.simple_of_blocks Z hf hs P₀ E hg) hi t d hd ho
 
 #print axioms restriction_for_ray
 end CommonInner

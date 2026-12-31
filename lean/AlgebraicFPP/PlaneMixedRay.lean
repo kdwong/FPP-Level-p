@@ -87,7 +87,7 @@ local notation "z₀" => face x c
 local notation "l₀" => M (F.H (z₀))
 variable [pL : (splitLevi P (F.H (face x c))).Presentation]
 include hr W hθ hc hir hS hZ hs ho hn in
-theorem ray_operators
+theorem ray_operators_of_simple
     (hrank : Fintype.card J + 1 = 4*r + 2*(m+1)) (hodd : Fintype.card D.I + 1 = 2*r + 2*(m+1))
     (pl : Planes m l x h) (hj : FirstDegree l x h j)
     (hG : ∀ a, IsFlag P (u (F.H c.val)) (F.H a.val) (G₁.flag a))
@@ -106,14 +106,14 @@ theorem ray_operators
       (f : V ⟶ (I.I.parameterFunctor (zeroTwist I.I) pL.preservesBracket).obj Z),
       Function.Injective (linearMap f) →
       ∃ p : (I.I.parameterFunctor (zeroTwist I.I) pL.preservesBracket).obj Z ⟶ V, f ≫ p = 𝟙 V)
-    (hb : I.PositiveBlocks Z fin split E μ)
+    (hb : I.RelativeSimple Z fin split E μ)
     (hi : I.OrderedIntegrals Z fin split E L) :
     Nonempty (G₁.RayOperators (l := l) (x := x) (h := h) Z u₁ u₂ K c j E μ τ hf L) := by
   let root₀ := root.restrict (by norm_num)
   refine ⟨⟨root₀,?_,I.stage Z fin split,I.meets Z fin split,
-    I.restriction_for_ray Z fin split K hr pl E L root₀.forward hb hi⟩⟩
+    I.restriction_for_simple Z fin split K hr pl E L root₀.forward hb hi⟩⟩
   exact motion_comparisons K hr W hθ T hc D hir hS hZ hs ho hn G₁ hrank hodd pl hj hG hproj _ L root ht
 
-#print axioms ray_operators
+#print axioms ray_operators_of_simple
 end SplitMatrices
 end ClassicalFPP.OrdinaryGrading
