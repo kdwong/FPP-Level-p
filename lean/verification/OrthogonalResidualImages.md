@@ -591,6 +591,28 @@ Let $j$ enumerate a subset of the planes. The [map on basis indices](../Algebrai
 
 For the [application to positive collisions](../AlgebraicFPP/PlaneDiscreteBlocks.lean) the subset consists of all indices with positive real exponent. This subset is constant on the ray. The [comparison series](../AlgebraicFPP/PlaneFullLinearSeries.lean) use the full real general linear groups attached to fibres of equal exponent. The classification and commuting algebra inputs in this formulation concern those full groups. [The deduction for the deformation](../AlgebraicFPP/PlaneOrdinaryProduct.lean) requires the discrete tensor realization, occurrence of the given module in the series at the origin and the normalized integral hypotheses.
 
+## Regularity and the two relative images in Lemma 7.4
+
+**Definition.** For a pair of parabolics with the same split Levi, a restricted root is crossed if it is positive for the first parabolic and negative for the second. Write $C(P,P')$ for the set of complex linear forms $\eta$ on the split Cartan such that $\operatorname{Re}\eta(\beta^\vee)\geq 0$ for each crossed root $\beta$.
+
+**Proposition.** Suppose that the normalized associated integrals have the properties of [entries 2, 13 and 14](../../docs/knowledge/paper/admissions.md) in the [specified orthogonal coordinates](../AlgebraicFPP/PlaneAssociatedFacts.lean). Suppose also that the [full linear inductions](../AlgebraicFPP/PlaneFullLinearSeries.lean) are given. For the planes and the moving set $I$ of Lemma 7.3, an [ordinary realization at the initial parameter](../AlgebraicFPP/PlaneOrdinaryStart.lean) suffices for the induction and deformation hypotheses of Lemma 7.4.
+
+**Proof.** On the real ray use the linear form
+$$
+\eta_v=2\sum_i(x_i+v\,1_I(i))e_i^*.
+$$
+For a crossed root $\beta$ its evaluation on $\beta^\vee$ is the real number $4\beta(x+v1_I)/\|\beta\|^2$. Thus equality of the real evaluations gives equality of the complex evaluations. The [restriction to the line](../AlgebraicFPP/PlaneRegularIntegrals.lean) preserves the compact comparison at fixed crossed parameters and the domain includes zero. In particular this argument uses the [closed cone of associated integrals](../AlgebraicFPP/PlaneClosedIntegrals.lean) and does not require an assertion of affine regularity in the radial deformation theorem.
+
+For a plane exchange the compact roots of the active factor are $e_i\pm e_j$. If $p\geq |q|$ is the dominant pair, its contribution to the shifted squared norm is $(p+2)^2+q^2$. In the last factor the contribution from the odd orthogonal group of rank $b$ is $\|\lambda+2\rho_{B_b}\|^2$. The spin representation has all highest coordinates equal to $1/2$. The remaining circles contribute their squared characters. The [exchange](../AlgebraicFPP/PlaneExchangeLength.lean) and [last factor](../AlgebraicFPP/PlaneLastLengths.lean) arguments pass from a compact vector to its projection on a simple compact summand. The [rank-one image comparison](../AlgebraicFPP/PlanePositiveWall.lean) uses invertibility at zero and multiplicity one with survival of the lowest types at positive parameter.
+
+For a split inclusion $i\colon V\to Z$ with retraction $p$, naturality of a comparison $B$ with respect to $ip$ gives
+$$
+B\,F(i)=W(i)\bigl(W(p) B\,F(i)\bigr).
+$$
+This gives [restriction to the summand](../AlgebraicFPP/PlaneIntegralSummand.lean) and [factorization in stages](../AlgebraicFPP/PlaneOrderedNaturality.lean) for the grouped operator. The [initial series theorem](../AlgebraicFPP/PlaneInitialSeries.lean) follows upon applying the restriction of the discrete tensor proved above. $\square$
+
+The existence of the associated integrals and the Langlands image assertions are external hypotheses of this proposition. The identification of the initial series is a separate question.
+
 ## Scope of the two remaining hypotheses
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
