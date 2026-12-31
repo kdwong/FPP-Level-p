@@ -239,6 +239,32 @@ If the family of rotations acts locally finitely, the joint eigenspace in $V^*$ 
 
 The [family theorem from the oriented strings](../AlgebraicFPP/PlaneOrientedFamily.lean) uses this argument, the [common compact differential](../AlgebraicFPP/PlaneRotationDifferential.lean), the [oriented lowest-type calculation](../AlgebraicFPP/PlaneOrientedLowest.lean) and the [multiplicity calculation before selection](../AlgebraicFPP/PlaneSingleMultiplicity.lean). Its hypotheses still include the realization of the strings and compact rows, an initial ordinary subquotient, the compatible Cartan and the restrictions and factorizations of the associated operators. [Passage to the series](../AlgebraicFPP/PlaneFamilySeries.lean) is available both on the whole group and on a retained factor with the prescribed correspondence.
 
+### Restriction of the grouped induction
+
+Let $H$ be the compact group of the product of full general linear blocks, $K$ the compact group of its plane Levi and $j:K\to H$ the inclusion. Write $\psi:H\to\{\pm1\}$ for the product of determinants, $\chi=\psi\circ j$, and $H^+=\ker\psi$. Suppose that $r\in K$ satisfies $r^2=1$ and $\chi(r)=-1$. Let $(V,\rho)$ be the plane coefficient, $(Y,\sigma)$ its normalized induction and $e:Y\to V$ evaluation at the identity. Let $W$ denote the residual representation. The residual compact group $I$ has component character $\theta$.
+
+**Lemma.** Suppose that the angular coefficient has the [discrete plane tensor realization](../ClassicalFPP/OrdinaryDiscretePlaneTensor.lean) with positive circle degrees and that the determinant character restricts to the product of the plane determinants. Then there are involutions $T$ on $V$ and $U$ on $Y$ intertwining the respective determinant twists and satisfying $eU=Te$.
+
+**Proof.** On the tensor of signed discrete strings, $T$ multiplies a vector of signs $(s_i)$ by $\prod_i s_i$. The [compact action on the strings](../AlgebraicFPP/PlaneDiscreteOrientation.lean) gives $T\rho(k)=\chi(k)\rho(k)T$. The infinitesimal action preserves the sign of each string. By the [evaluation adjunction](../AlgebraicFPP/PlaneOrientationInduction.lean), $Te$ lifts uniquely to an intertwiner into the determinant twist. Applying the involution twice induces $T^2e=e$, so uniqueness gives $U^2=1$. The proof for [normalized induction](../AlgebraicFPP/PlaneLinearDeterminant.lean) includes the modular character. $\square$
+
+**Lemma.** Let $(F,\gamma)$ be a finite-dimensional compact test representation of $H$. Suppose evaluation on $Y$ satisfies compact Frobenius reciprocity for $F$. Every $\ker\chi$-map $f:F\to V$ lifts to an $H^+$-map $F\to Y$.
+
+**Proof.** Put $f^r=\rho(r)f\gamma(jr)$. Both $a=f+f^r$ and $b=T(f-f^r)$ are $K$-maps, since $\ker\chi$ is normal and $T$ anticommutes with $\rho(r)$. If $A,B$ are their respective lifts, $(A+UB)/2$ is the desired lift. This is [positive_extension](../AlgebraicFPP/PlaneEvenFrobenius.lean). The [tensor version](../AlgebraicFPP/PlaneTensorExtension.lean) follows by writing the image of a basis of $F$ in finitely many coordinates of $W$. No finiteness of $W$ is needed. $\square$
+
+**Proposition.** Suppose the compact group of the grouped Levi maps onto
+$$
+\{(h,b)\in H\times I:\psi(h)=\theta(b)\},
+$$
+the positive linear subgroup lifts as a closed reductive subgroup, and the small compact action and the parabolic projections agree under this map. Suppose also that the two ordinary parabolics satisfy the compact spanning and intersection conditions. Given a compatible embedding of the small inducing representation into $V\otimes W$, its induction admits an equivariant injection into $Y\otimes W$ respecting evaluation.
+
+**Proof.** Apply the [finite restriction theorem](../AlgebraicFPP/CompactRestrictionQuotient.lean) on the lifted positive linear subgroup and the preceding lemma. The values at translates by $H^+$ determine a vector of $Y$, since any missing component is reached by $jr$. Thus the finite lifts agree on overlaps. The [compact square](../AlgebraicFPP/PlaneCompactSquare.lean) gives equivariance for each pair of equal signs, including pairs of negative signs. The [block projection](../AlgebraicFPP/PlaneBlockDensity.lean) identifies the kernels of the two parabolic projections and intertwines their adjoint actions. Equality of the half-traces follows. The [evaluation identity on the parabolic](../AlgebraicFPP/PlaneTensorStages.lean) therefore agrees with the tensor action. Differentiating on the compact subgroup and using the sum of the two Lie algebras gives [equivariance on the full Lie algebra](../AlgebraicFPP/PlaneEvaluationDifferential.lean). $\square$
+
+**Corollary.** Under these hypotheses, suppose the small representation is simple, the full linear inducing representation is simple and admissible, and the full product has the classification and unitary commutant properties of items 2 and 13. For circle degrees $k_i\geq 2$, normalized induction at zero in the grouped Levi is simple.
+
+**Proof.** The [angular parameter](../AlgebraicFPP/PlaneCartanCover.lean) is regular for the imaginary roots of the full product. The classification gives a unique simple quotient up to isomorphism and a common compact type of multiplicity one. The commuting algebra is finite dimensional and all subrepresentations split. Hence the [full linear induction is simple](../AlgebraicFPP/PlaneTemperedBlock.lean). For the restriction, [evaluation is onto](../AlgebraicFPP/PlaneEvaluationOnto.lean) because the compact restriction of coordinate rings is surjective. The preceding proposition and the [paired actions](../AlgebraicFPP/PlanePairedInduction.lean) give the [comparison of the two coefficients](../AlgebraicFPP/PlaneInducedGrouping.lean). The [transfer of invariant subspaces](../AlgebraicFPP/PlaneGroupedCoefficient.lean) proves the assertion. This is [mixed_parity_induction](../AlgebraicFPP/PlaneMixedInduction.lean). $\square$
+
+This argument permits a nontrivial action of the other component on the residual representation. It does not infer simplicity on a subgroup from simplicity on the full group alone. In the application one must still exhibit the group maps, the block projection and the small tensor embedding in the preceding proposition.
+
 ## Scope of the two remaining hypotheses
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
