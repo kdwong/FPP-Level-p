@@ -1,5 +1,8 @@
 import SharedGK.Modules.Basic
-import AlgebraicFPP.PlaneMixedRay
+import AlgebraicFPP.PlaneFibreAdmissible
+import AlgebraicFPP.PlaneCoefficientGrade
+import AlgebraicFPP.PlaneRotationShifts
+import AlgebraicFPP.CartanTwistedSimple
 import AlgebraicFPP.PlaneSimpleAtCollision
 import AlgebraicFPP.PlaneSignedLift
 import AlgebraicFPP.CompactTopology
@@ -88,52 +91,45 @@ theorem exceptional_on_ray (pr : Parameters C v x)
     (hcoord : PlaneCoordinates D e)
     (hz : ∀ Y, atPoint T.z P.adjoint Y = Y)
     (hμ : D.IsHighestWeight μ (C.initial (o.basis e.dualBasis)))
-    (hZ : Z.IsIrreducible) (hf : FiniteTypeMultiplicities Z.coaction)
+    (hZ : Z.IsIrreducible)
     (hzero : ∀ (Y : SRV.elementCentralizer (F₀.H a.val)) (v : Fin (rank α β) → ℝ),
       Y.val = F₀.H v → Z.action Y = 0)
     (hG : ∀ d, IsFlag P (rationalStabilizerRestriction P.adjoint (F₀.H a.val))
       (F₀.H d.val) (G.flag d))
     (hproj : ∀ d X, (G.split d).projection X = (F₀.dualAxes a hnz hperp).coordinates X.val)
-    (H : PositiveCartan (ℂ ⊗[ℝ] g)) (hH : P.StableCartan H)
-    (hh : H.h ≤ (pp).parabolic) (hpos : positiveRootSubalgebra H.h H.positiveElement ≤ (pp).parabolic)
-    (k : Fin (rank α β) → H.h)
-    (hrot : ∀ i, (k i).val = (2 : ℂ) • (D.h.incl (pairedPlane C.fit (B₁) i)).val)
-    (hor : PlaneRotation.Oriented H (pp).parabolic (Z.action.comp (pp).projection) k)
     {I Γ R H₀ E V X W : Type} [Group Γ] [Group H₀] [Fintype I]
     [AddCommGroup R] [Module ℂ R] [FiniteDimensional ℂ R]
     [AddCommGroup X] [Module ℂ X] [FiniteDimensional ℂ X]
     [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
     [AddCommGroup E] [Module ℂ E]
     (u : V) (row : EvenRow C.degree u) (F : CliffordAlgebra (form I) →ₐ[ℂ] End ℂ X)
-    (pair : PairedAxes (rank α β) I) (θ : ℂ) (square : θ * θ = -1)
+    (pair : PairedAxes (rank α β) I)
     (spin : Representation ℂ Γ R) [IsIrreducible spin]
     (dim : finrank ℂ R * 2 ^ (rank α β) = finrank ℂ X)
     {p : H₀ →* K.K} (σ : Representation ℂ K.K (W ⊗[ℂ] X))
     (A₀ : Contraction p (adjointAt K.complexPoints P.pairCoordinates).dual
       (typeAt K.complexPoints μ).dual σ E (I → ℂ) V X)
-    (hp : PlaneContraction A₀ F pair θ u (I₀) j ζ)
+    (hp : PlaneContraction A₀ F pair Complex.I u (I₀) j ζ)
     (target : σ.Equiv (typeAt K.complexPoints τ).dual)
     (torus : Fin (rank α β) → End ℂ V)
     (eigen : row.HasTorus torus)
     (b₀ : V →ₗ[ℂ] X →ₗ[ℂ] (Fin μ.dim → ℂ))
-    (hb : RowPairing A₀.rows.toLinearEquiv b₀ torus (spinWeightOp F pair θ))
-    (J : PlaneFibre C.degree u F pair θ spin b₀ torus (planeSource (G.flag a) μ) Z.coaction)
-    (hJ : EvenStrings J)
+    (hb : RowPairing A₀.rows.toLinearEquiv b₀ torus (spinWeightOp F pair Complex.I))
+    (J : PlaneFibre C.degree u F pair Complex.I spin b₀ torus (planeSource (G.flag a) μ) Z.coaction)
     (rot : Fin (rank α β) → AlgebraicGroupLieAlgebra ℂ B)
     (hrot₀ : ∀ i, J.rotation i = tangentFunctional B (rot i))
-    (hrot₁ : ∀ i, (pp).ambientPair.inclusion (rot i) = (k i).val)
-    (c : B →ₐ[ℂ] ℂ) (hc : c.comp (pp).compact.coordinate.toAlgHom = (T₁).z)
-    (hneg : ∀ y, atPoint c Z.coaction y = -y)
+    (hgen : ∀ i, ((splitLevi P (F₀.H a.val)).inclusion (rot i)).val =
+      (2:ℂ) • (D.h.incl (pairedPlane C.fit (B₁) i)).val)
     (L : AlgebraicKnappSteinFamily (mod₀))
     {R₁ : PairedLines (Fin (rank α β) × Bool) J₀} {Θ : Matrix J₀ J₀ ℂ}
-    (W₀ : OrthogonalPlanes F₀ R₁ Θ) (hθ : CartanEquivariant P)
-    (hcircle : ∀ i, F₀.L ((splitLevi P (F₀.H a.val)).inclusion
-      ((1/2:ℂ) • rot i)).val = θ • R₁.circle i)
-    (trial : Trial F₀ R₁ τ.action C.degree j θ)
+    (W₀ : OrthogonalPlanes F₀ R₁ Θ)
+    (hL : ∀ X i j, F₀.L (complexificationConjugation g X) i j = conj (F₀.L X i j))
+    (htrot : ∀ i, F₀.L (D.h.incl (pairedPlane C.fit (B₁) i)).val = Complex.I • R₁.circle i)
+    (trial : Trial F₀ R₁ τ.action C.degree j Complex.I)
     (hrank : Fintype.card J₀ + 1 = 4*rank α β + 2*(SectionSeven.multiplicity α β+1))
     (hodd : Fintype.card trial.I + 1 = 2*rank α β + 2*(SectionSeven.multiplicity α β+1))
     (root : F₀.OnCoroots 2 (par) L (ev₀))
-    (ht : RestrictionAtWalls (R := R₁) (θ := θ) (n := n) (l := C.degree)
+    (ht : RestrictionAtWalls (R := R₁) (θ := Complex.I) (n := n) (l := C.degree)
       (x := x) (h := h) (Z := Z) (fun i ↦ (1/2:ℂ) • rot i) G L)
     (U₀ : CommonInner F₀ (rationalStabilizerRestriction P.adjoint (F₀.H (face x a)))
       (2*n⁻¹) G ν ξ (M₀) a x (I₀))
@@ -159,23 +155,30 @@ theorem exceptional_on_ray (pr : Parameters C v x)
       J origin = Y ∧ SectionFive.ResidualSigns (P.pairCoordinatesConjugation F.family.real)
         (obj Y) μ τ := by
   have pl := pr.planes gap
+  have hf := J.finite (fun i ↦ (pl.degrees i).1)
   have hS := J.inducing_strings Z rot hrot₀
-  have htrot (i) : F₀.L (D.h.incl (pairedPlane C.fit (B₁) i)).val = θ • R₁.circle i := by
-    have e : ((splitLevi P (F₀.H a.val)).inclusion (rot i)).val =
-        (2 : ℂ) • (D.h.incl (pairedPlane C.fit (B₁) i)).val :=
-      (DFunLike.congr_fun ((hG a).tangent (F₀.split a.val)) (rot i)).trans
-        ((hrot₁ i).trans (hrot i))
-    have e' := hcircle i
-    rw [map_smul] at e'
-    change F₀.L ((1/2:ℂ) • ((splitLevi P (F₀.H a.val)).inclusion (rot i)).val) = _ at e'
-    rw [e,smul_smul,show (1 / 2 : ℂ) * 2 = 1 by norm_num,
-      one_smul] at e'
-    exact e'
+  obtain ⟨H,hH,hgrade,hh,hpos,k,hrot,hor⟩ :=
+    G.oriented_at_grade C e o Z W₀ hL htrot (hG a) hzero
+  let d := fun i ↦ (splitLevi P (F₀.H a.val)).inclusion (rot i)
+  have hd (i) : (d i).val = (k i).val := (hgen i).trans (hrot i).symm
+  have hrot₁ (i) : (pp).ambientPair.inclusion (rot i) = (k i).val :=
+    (DFunLike.congr_fun ((hG a).tangent (F₀.split a.val)) (rot i)).symm.trans (hd i)
+  have hshift : PlaneRotation.SmallShifts d :=
+    W₀.small_shifts a H hgrade d (fun i ↦ (hd i).symm ▸ (k i).property) Complex.I_mul_I
+      (fun i ↦ by change F₀.L (d i).val = _; rw [hd,hrot,map_smul,htrot])
+  have hcircle (i) : F₀.L ((splitLevi P (F₀.H a.val)).inclusion
+      ((1/2:ℂ) • rot i)).val = Complex.I • R₁.circle i := by
+    rw [map_smul]
+    change F₀.L ((1/2:ℂ) • (d i).val) = _
+    rw [hd,hrot,smul_smul,show (1 / 2 : ℂ) * 2 = 1 by norm_num,one_smul,htrot]
   letI : ConnectedSpace K.K := ConnectedSpace.mk (toPreconnectedSpace := inferInstance)
     (show Nonempty K.K from ⟨(1 : K.K)⟩)
+  have hθ := cartanEquivariant_of_connected (P := P) K.connected
+  obtain ⟨c,hc,hneg⟩ :=
+    G.negative_on_coefficient K C e T o Z K.connected hz hμ hZ (hG a) Y hy ho hs j
   have sim : U₀.RelativeSimple Z fin split D μ :=
     U₀.simple_of_linear Z fin split pl D W₀ S cR hcR K.connected (hG a)
-      (fun b ↦ W₀.signed_lift S cR hcR b K (T₁) hreal C.fit square htrot) prod
+      (fun b ↦ W₀.signed_lift S cR hcR b K (T₁) hreal C.fit Complex.I_mul_I htrot) prod
   obtain ⟨R₂⟩ := ray_operators_of_simple K hP W₀ hθ (fun i ↦ (1/2:ℂ) • rot i) hcircle
     trial hZ hS hzero hnz hperp hn G hrank hodd pl hj.toFirstDegree hG hproj
     hf L root ht D μ U₀ fin split sim hi₀
@@ -184,8 +187,8 @@ theorem exceptional_on_ray (pr : Parameters C v x)
     rfl
   exact G.family_of_strings Z ν ξ K C D₀ e T o pr gap hj orders hP h24 inner hcoord hz hμ
     hZ hf (hG a).surjective ζ (F₀.direction_real a hnz hperp _)
-    (F₀.direction_compact a hnz hperp _) he H hH hh hpos k hrot hor u row F pair θ
-    square spin dim σ A₀ hp target torus eigen b₀ hb J hJ rot hrot₀ hrot₁ c hc hneg
+    (F₀.direction_compact a hnz hperp _) he H hH hh hpos k hrot hor u row F pair Complex.I
+    Complex.I_mul_I spin dim σ A₀ hp target torus eigen b₀ hb J rot hshift hrot₀ hrot₁ c hc hneg
     L R₂.root R₂.wall R₂.N R₂.hn R₂.hstage Y hy ho hχ hs
 
 #print axioms exceptional_on_ray

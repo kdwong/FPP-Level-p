@@ -494,6 +494,28 @@ The translates of $v$ span a finite-dimensional space. The same holds for the li
 
 In [the resulting deformation theorem](../AlgebraicFPP/PlaneMixedFamily.lean) no separate tensor description of a summand of the zero induction is required. The input on the positive planes is a restriction of the original coefficient and the full linear data, including the classification and commuting-algebra statements. The theorem still requires the initial ordinary subquotient, the compact and discrete-series realizations, and the stated conditions on the normalized integrals.
 
+## Orientation and the higher strings
+
+Write $S$ for the split grading element of a regular plane flag and $\mathfrak m=\ker\operatorname{ad}S$. Let $K_i$ be $2\sqrt{-1}$ times the simultaneous infinitesimal rotation of the two signed copies of the $i$th plane.
+
+**Lemma.** There is a Cartan subalgebra stable under the compact adjoint containing $S$ and every $K_i$. The eigenvalues of $\operatorname{ad}K_i$ on $\mathfrak m$ belong to $\{0,4,-4\}$. One can choose the positive roots first by $S$, then by $\sum_i K_i$, so that the positive root spaces contained in the inducing parabolic either act trivially on the coefficient, commute with all the $K_i$, or have weight $4$ for at least one $K_i$.
+
+**Proof.** The [signed frames](../AlgebraicFPP/PlaneMixedFrame.lean) and [rotation identity](../AlgebraicFPP/PlaneMixedMatrix.lean) give commuting elements fixed by the compact adjoint. A maximal commuting real subspace of self-adjoint elements has self-normalizing complex span, by self-adjointness of their adjoint actions. This gives the [Cartan subalgebra](../AlgebraicFPP/PlaneAdjointCartan.lean). For $D_i=K_i/2$, one has $D_i^3=D_i$. The projection $D_i^2$ is the square of the $i$th split block and commutes with $\mathfrak m$ by regularity of the flag. A nonzero weight for $K_i$ thus arises only between the two nonzero eigenspaces of $D_i$. This proves the [eigenvalue assertion](../AlgebraicFPP/PlaneRotationEigen.lean). Choose a [successive refinement](../AlgebraicFPP/PlaneSuccessiveChamber.lean) of the two orderings. A root of positive $S$-degree acts trivially because the split grading acts by zero on the untwisted coefficient. For degree zero the sum of the rotation weights is nonnegative. The [conclusion](../AlgebraicFPP/PlaneOrientedCartan.lean) follows. $\square$
+
+**Proposition.** Let $Z$ be a simple inducing module equipped with the separating signed string projections of [the inducing fibre](../AlgebraicFPP/PlaneFibre.lean). Suppose that the prescribed bottom compact type occurs in the induction and that the compact row and spin identifications hold. Then the compact translates of the all-positive string projections separate $Z$.
+
+**Proof.** The weights on string $(a,n)$ are $2a_i(l_i+2n_i)$, with $a_i=\pm1$ and $n_i\ge0$. Since $l_i\ge2$, changing sign in a coordinate costs at least eight in absolute weight difference. Let $U$ be the common kernel of the positive projections. A joint root vector of $\mathfrak m$ changes each coordinate by at most four. Composing a positive projection with its action and then with a scalar functional therefore gives a joint eigenfunctional which vanishes on $U$. Here one works on each finite-dimensional compact orbit span and uses separation by the projections, as in [the joint kernel argument](../AlgebraicFPP/PlanePositiveKernel.lean). Such root vectors and the zero weight space span the Levi, so $U$ is stable under $\mathfrak m$.
+
+By compact reciprocity and [the extremal coefficient calculation](../AlgebraicFPP/PlaneRotationSpectrum.lean), the projection at $(1,0)$ is nonzero. Hence $U\ne Z$. The intersection of all compact translates of $U$ is stable under both actions by equivariance. Simplicity makes this intersection zero. This proves [the assertion](../AlgebraicFPP/PlanePositiveOrbit.lean), including the case of a disconnected compact stabilizer. $\square$
+
+The [central character](../AlgebraicFPP/PlaneCoefficientGrade.lean) is also determined. The bottom spin coordinate $1/2$ forces the half-turn to act by $-1$. The half-turn lifts to the compact stabilizer and remains central there. A nonzero compact map into $Z$ obtained by evaluation produces a negative eigenvector. Its eigenspace is invariant under both actions, hence is all of $Z$.
+
+These arguments dispense with a separate even-orientation assertion on the higher strings. The compact fibre identities on the extremal row and the identification of the original discrete-series blocks are still required.
+
+**Lemma.** The discrete coefficient described by the string projections has finite compact multiplicities.
+
+**Proof.** Fix a finite-dimensional compact representation $E$. For each string, evaluation on its projection sends a compact morphism from $E$ into $Z$ to a linear map from $E$ to the finite-dimensional residual spin representation. A nonzero such map is a simultaneous eigenvector for precomposition by the rotation operators on $E$. Each of these operators has finite spectrum, and the tuple of signed string weights determines the string. Thus only finitely many of the evaluations are nonzero. They separate the morphisms since the projections separate $Z$. This proves [admissibility](../AlgebraicFPP/PlaneFibreAdmissible.lean). $\square$
+
 ## Scope of the two remaining hypotheses
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.

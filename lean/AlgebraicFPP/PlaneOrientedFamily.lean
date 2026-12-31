@@ -1,10 +1,12 @@
 import SharedGK.Modules.Basic
 import AlgebraicFPP.PlaneOrdinarySigns
+import AlgebraicFPP.PlanePositiveOrbit
+import AlgebraicFPP.PlaneStringsSeparated
 import AlgebraicFPP.PlaneRotationDifferential
 import AlgebraicFPP.PlaneInducingCharacter
 
-/-! The two oriented strings, including the determinant condition, suffice
-for both the compact comparison and the real infinitesimal character. -/
+/-! Simplicity and the rotation spectrum recover the positive strings.
+No extra condition on the higher discrete-series weights is required. -/
 noncomputable section
 open Module LieAlgebra Langlands.RealCoveringGroups
 open scoped Classical TensorProduct ComplexConjugate
@@ -103,8 +105,8 @@ theorem family_of_strings (pr : Parameters C v x)
     (b₀ : V →ₗ[ℂ] X →ₗ[ℂ] (Fin μ.dim → ℂ))
     (hb : RowPairing A₀.rows.toLinearEquiv b₀ torus (spinWeightOp F pair θ))
     (J : PlaneFibre C.degree u F pair θ spin b₀ torus (planeSource (G.flag a) μ) Z.coaction)
-    (hJ : EvenStrings J)
     (rot : Fin (rank α β) → AlgebraicGroupLieAlgebra ℂ B)
+    (hshift : PlaneRotation.SmallShifts (fun i ↦ M.inclusion (rot i)))
     (hrot₀ : ∀ i, J.rotation i = tangentFunctional B (rot i))
     (hrot₁ : ∀ i, (pp).ambientPair.inclusion (rot i) = (k i).val)
     (c : B →ₐ[ℂ] ℂ) (hc : c.comp (pp).compact.coordinate.toAlgHom = (T₁).z)
@@ -136,12 +138,15 @@ theorem family_of_strings (pr : Parameters C v x)
   have R₀ : CompactPlaneRows C.degree (I₀) j (adjointAt K.complexPoints P.pairCoordinates)
       (typeAt K.complexPoints μ) (typeAt K.complexPoints τ) ζ (planeSource (G.flag a) μ) Z.coaction :=
     .mk u row F pair θ square spin dim σ A₀ hp target torus eigen b₀ hb J
-  let S := PlaneFibre.positive C.fit (B₁) (T₁) (pp).compact.coordinate J hJ (fun i ↦ by
+  obtain ⟨d,hd,hY⟩ := hs
+  have pl := pr.planes gap
+  have hp₀ := G.positive_orbit Z ν ξ K a hZ J row eigen hb.spans square
+    (fun i ↦ (pl.degrees i).1) _ (fun i ↦ by rw [hrot₀]; exact (Z.differential _).symm)
+    hshift (G.occurs Z ν ξ K d a origin origin _ hY ho)
+  let S := PlaneFibre.of_separation C.fit (B₁) (T₁) (pp).compact.coordinate J hp₀ (fun i ↦ by
     rw [hrot₀]
     exact plane_tangent (G.flag a) _ _ ((hrot₁ i).trans (hrot i))) c hc hneg
-  obtain ⟨d,hd,hY⟩ := hs
   have hl := G.oriented_lowest Z ν ξ K C D₀ e T o a d _ hY ho hf hcoord hz hμ S
-  have pl := pr.planes gap
   have hm := G.multiplicity Z ν ξ K a origin (fun i ↦ (pl.degrees i).1) ζ R₀ hl.1
   have hy' := (ABPTV.inCoordinates_simple ρ Y).mp hy
   have hsub := subquotient_moving_first K L root.forward pl orders
