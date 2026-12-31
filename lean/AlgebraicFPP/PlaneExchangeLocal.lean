@@ -46,16 +46,22 @@ variable (H : F₀.parabolicData.parabolic)
 /-- Action on lowest compact types, in the two orientations of the
 four-dimensional block. The comparison uses the two compact root
 strings and the norm shifted by twice the compact half-sum. -/
-def OnLowest (l : Fin r → ℕ) (i k : Fin r) (y : ℝ) : Prop :=
+def LowestAt (l : Fin r → ℕ) (i k : Fin r) (y : ℝ)
+    (a : Fin r → ℤˣ) (B₀ : Placement H.val (R₀) a i k) : Prop :=
   (y = 0 → Function.Injective (linearMap R₁)) ∧
-  (0 < y → ∀ (a : Fin r → ℤˣ) (B₀ : Placement H.val (R₀) a i k)
-    (s t : ℤ) (v : (J₀).V), v ≠ 0 →
+  (0 < y → ∀ (s t : ℤ) (v : (J₀).V), v ≠ 0 →
     High ((J₀).action.comp B₀.emb) s t v →
     (∀ A B p q : ℤ, ExchangeWeight A B p q → (l i:ℤ) ≤ |p| →
       (l k:ℤ) ≤ |q| → (s+2)^2+t^2 ≤ (A+2)^2+B^2) → linearMap R₁ v ≠ 0)
 
-theorem OnLowest.avoids (hr : OnLowest F₀ hb χ D T H R₁ l i k y) (hy : 0 ≤ y)
+def OnLowest (l : Fin r → ℕ) (i k : Fin r) (y : ℝ) : Prop :=
+  ∀ a, ∃ B₀ : Placement H.val (R₀) a i k,
+    B₀.emb X ∈ A₀.inclusion.range ∧ B₀.emb U ∈ A₀.inclusion.range ∧
+      LowestAt F₀ hb χ D T H R₁ l i k y a B₀
+
+theorem LowestAt.avoids (hy : 0 ≤ y)
     (a : Fin r → ℤˣ) (B₀ : Placement H.val (R₀) a i k)
+    (hr : LowestAt F₀ hb χ D T H R₁ l i k y a B₀)
     (v : (J₀).V) (hv : v ∈ LinearMap.ker (linearMap R₁))
     (he : High ((J₀).action.comp B₀.emb) (l i) (l k) v) : (ev₀) v = 0 := by
   suffices v = 0 by rw [this,map_zero]
@@ -63,7 +69,7 @@ theorem OnLowest.avoids (hr : OnLowest F₀ hb χ D T H R₁ l i k y) (hy : 0 �
   rcases hy.eq_or_lt with hy|hy
   · exact hr.1 hy.symm (hv.trans (map_zero _).symm)
   by_contra hn
-  apply hr.2 hy a B₀ (l i) (l k) v hn (by exact_mod_cast he) _ hv
+  apply hr.2 hy (l i) (l k) v hn (by exact_mod_cast he) _ hv
   intro A B p q hw hp hq
   exact (exchange_lowest hw (by omega) (by omega) hp hq).1
 
@@ -76,8 +82,6 @@ theorem evaluation_kernel
     (hD : D.action (F₀.parabolicData.projection H) = 0)
     (hχ : χ.differential H = 2*(y:ℂ)) (hχ' : (χ.value:B) = 1)
     (ho : OnLowest F₀ hb χ D T H R₁ l i k y)
-    (hs : ∀ a, ∃ B₀ : Placement H.val (R₀) a i k,
-      B₀.emb X ∈ A₀.inclusion.range ∧ B₀.emb U ∈ A₀.inclusion.range)
     {Y₀ : Type} [AddCommGroup Y₀] [Module ℂ Y₀]
     {T₀ : Fin r → End ℂ Y₀} (hsup : WeightSpan l j T₀)
     (p : Y₀ →ₗ[ℂ] (J₀).V) (hp : ∀ u, linearMap R₁ (p u) = 0)
@@ -88,10 +92,10 @@ theorem evaluation_kernel
   apply kernel hS (fun n ↦ PlaneInduction.rotation F₀ hb χ D hχ' (T n))
     hx J hv hd hk hc hsup (LinearMap.ker (linearMap R₁)) _ ht
   · intro a
-    obtain ⟨B₀,hX,hU⟩ := hs a
+    obtain ⟨B₀,hX,hU,hb₀⟩ := ho a
     refine ⟨_,_,B₀.rotation (J₀),⟨ht,hrg _ hX,hrg _ hU⟩,
       evaluation_placed F₀ hb χ D H hr hq hD y hχ B₀,?_,
-      OnLowest.avoids F₀ hb χ D T H R₁ ho hy a B₀⟩
+      LowestAt.avoids F₀ hb χ D T H R₁ hy a B₀ hb₀⟩
     intro Z w hw
     change linearMap R₁ ((J₀).action (B₀.emb Z) w) = 0
     change linearMap R₁ w = 0 at hw

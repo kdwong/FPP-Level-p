@@ -53,8 +53,6 @@ theorem detects
     (hD : D.action (F₀.parabolicData.projection H) = 0)
     (hχ : χ.differential H = 2*(y:ℂ)) (hχ' : (χ.value:B) = 1)
     (ho : OnLowest F₀ hb χ D T H R₁ l i k y)
-    (hs : ∀ a, ∃ B₀ : Placement H.val (R₀) a i k,
-      B₀.emb X ∈ A₀.inclusion.range ∧ B₀.emb U ∈ A₀.inclusion.range)
     {Y₀ : Type} [AddCommGroup Y₀] [Module ℂ Y₀]
     (c : TauCeti.Comodule ℂ A Y₀) (hF : F₀.MeetsCompact)
     (hsup : WeightSpan l j (fun n ↦ rowAction c (tangentFunctional A
@@ -70,7 +68,7 @@ theorem detects
       DFunLike.congr_fun F₀.parabolicData.compact.inclusion_eq (T n)
     rw [e,(J₀).differential]
     exact differential_natural _ p u
-  have hz := evaluation_kernel F₀ hb χ D T H R₁ hx J hv hd hk hy hc hS hr hq hD hχ hχ' ho hs
+  have hz := evaluation_kernel F₀ hb χ D T H R₁ hx J hv hd hk hy hc hS hr hq hD hχ hχ' ho
     hsup p.toLinearMap hp he (compact_range c (W := (J₀)) p)
   exact fun v ↦ LinearMap.congr_fun hz v
 
