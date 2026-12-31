@@ -1,0 +1,113 @@
+# The integral residual assertion on a spin cover
+
+This note concerns the universal assertion [OrthogonalResidualImages](../AlgebraicFPP/OrthogonalResidualImages.lean) in revision `62a9cc04`. The reference is the [70-page manuscript](../../paper/FPP_Classical.pdf), §§2.2, 6, 7 and 10. The [external results](../../docs/knowledge/paper/admissions.md) include the Hermitian criterion used below as item 1.
+
+## The distinction between the two groups
+
+Section 6 (pp. 38–46) starts with $G=\mathrm{SO}_0(P,Q)$ and $K=\mathrm{SO}(P)\times\mathrm{SO}(Q)$. Lemma 6.3 identifies the retained sites and the residual inducing data. Proposition 6.4 moves a prescribed nonempty set of real exponents. The last sentence of §6 (p. 46) treats nongenuine spin modules by descent, using Lemma 10.1 (pp. 67–68). Section 7 treats the genuine modules separately.
+
+The predicate [HasProjectionImages](../AlgebraicFPP/OrthogonalProjectionImages.lean) imposes its integral conclusion on the given compact group, even when the common full rotation $z$ of [SpinTorus](../ClassicalFPP/SectionSevenSpinTorus.lean) is nontrivial. The relevant implications in the nonzero projection case are
+
+$$
+\begin{aligned}
+&\texttt{IntegralProjectionSigns}\ \Longrightarrow\ \texttt{OrderedSigns}
+   \ \Longrightarrow\ \texttt{OrdinarySigns}\\
+&\hspace{12mm}\Longrightarrow\ \texttt{OrdinarySeries}
+   \ \Longrightarrow\ \texttt{RetainedFactor}.
+\end{aligned}
+$$
+
+The first implication requires a selected parameter. The third requires a matching retained spectrum and a nonempty admissible set of lines. The last implication supplies the map [TailCartan](../ClassicalFPP/SectionSixTailCartan.lean). The proper case of [RetainedFactor](../ClassicalFPP/SectionSixRetainedFactor.lean) requires an **isomorphism of compact Levi groups**, expressed by an isomorphism of complex coordinate Hopf algebras. Its differential must satisfy [ProductCartan.cartan](../ClassicalFPP/SectionSixProductCartan.lean). A tensor factorization of the selected representation after a central covering or quotient does not imply this isomorphism.
+
+## The obstruction
+
+**Lemma.** Let $C$ be a compact Levi group and let $H_i,H_j$ be the normalized infinitesimal generators of two plane rotations in a compact Cartan. Suppose the corresponding doubled circle homomorphisms have the same value $z$ at $-1$, with $z\ne 1$. In the complexified Lie algebra $\mathfrak c$ suppose there are $x,y$ such that
+
+$$
+[H_j,x]=x,\qquad [x,y]=H_j,\qquad
+\ker(\mathrm{ad}(H_j)-1)=\mathbb C x .
+$$
+
+There is no product isomorphism $C\simeq C_1\times C_2$ whose first tangent projection $p$ satisfies $p(H_i)=0$ and $p(H_j)\ne 0$.
+
+**Proof.** Write $q$ for the second tangent projection. Since $p([x,y])=p(H_j)\ne0$, we have $p(x)\ne0$. Let $w$ have projections $(p(x),0)$. Applying both projections shows that $[H_j,w]=w$. Thus $w=ax$ for some $a\in\mathbb C$, and the first projection gives $a=1$. Consequently $q(x)=0$ and $q(H_j)=0$. A circle homomorphism with zero differential is trivial. The $i$th rotation therefore gives first component $1$ at $z$, and the $j$th gives second component $1$. This contradicts $z\ne1$. $\square$
+
+The algebraic proof in [SpinLeviObstruction](../AlgebraicFPP/SpinLeviObstruction.lean) first factors the doubled torus through the actual stabilizer quotient. It proves the assertion about a zero differential by the Laurent weight decomposition. [SpinResidualObstruction](../AlgebraicFPP/SpinResidualObstruction.lean) applies the lemma to the two constructors of the actual retained factor. A deleted axis excludes the identity projection.
+
+## A nongenuine example in signature $(6,3)$
+
+**Proposition.** Under the ordinary mathematical interpretation of the Harish–Chandra pairs in the manuscript, the universal integral conclusion of `OrthogonalResidualImages` fails for the double cover of $\mathrm{SO}_0(6,3)$.
+
+**Proof.** Write $G_0=\mathrm{SO}_0(6,3)$, $K_0=\mathrm{SO}(6)\times\mathrm{SO}(3)$, and take the double cover with compact group
+
+$$
+K=\frac{\operatorname{Spin}(6)\times\operatorname{Spin}(3)}
+        {\langle(-1,-1)\rangle}.
+$$
+
+Use the usual compact real algebraic group, with its action through $K_0$, the standard plane Cartan and the norm from the Killing form. The group and its complexification are connected. The defining representation gives the required signature action. For an oriented coordinate two-plane with orthonormal basis $e,f$, the Clifford element $\cos t+\sin t\,ef$ covers rotation through angle $2t$. At $t=\pi$ this is $-1$ in the corresponding spin factor. The plane lifts commute and are algebraic circle maps. Their common value in $K$ is $z=[(-1,1)]=[(1,-1)]\ne1$. Complexifying the circles gives precisely the doubled cocharacters.
+
+**The module and its lowest type.** Choose three mutually orthogonal split pairs, leaving a positive definite three-space. The compact centralizer $M$ of the split torus in $K_0$ consists of $\mathrm{SO}(3)$ on this remaining space and the simultaneous signs of the three pairs, with product $1$. Indeed each split pair admits one sign, and the determinant in the negative row forces their product to be $1$. The determinant in the positive row then forces determinant $1$ on the complement.
+
+Put $t=10/3$. In the normalized minimal principal series of §2.3 take the vector representation of this compact $\mathrm{SO}(3)$, trivial signs, and split exponent $(t,0,0)$. Write $V$ for the space of $K_0$-finite vectors. In the compact picture evaluation at the identity identifies the multiplicity space of a type $U$ with $\mathrm{Hom}_M(U,\mathbb C^3)$. The inverse sends $F$ to the map $v\mapsto[k\mapsto F(k^{-1}v)]$. In particular all multiplicities are finite. The type
+
+$$
+\mu=(1,0,0\mid 0)
+$$
+
+occurs exactly once, since the vector representation of $\mathrm{SO}(6)$ restricts to one vector representation on the complementary three-space and three lines. Every occurring type has a nontrivial first factor. In a dominant integral highest weight $(m_1,m_2,m_3\mid n)$ this implies $m_1\ge 1$, $m_2\ge |m_3|$, $n\ge0$. The shifted squared norm is proportional to
+
+$$
+(m_1+4)^2+(m_2+2)^2+m_3^2+(n+1)^2.
+$$
+
+It is minimized at $\mu$. Take the submodule generated by this copy of $\mu$ and divide by the sum of its proper submodules. Every proper submodule misses $\mu$ by generation and multiplicity one. The sum still misses $\mu$ by compact semisimplicity. Thus the quotient $X$ is simple, finitely generated and admissible, and contains $\mu$ as a lowest type. Inflate $X$ to $K$. This is a nongenuine module, meaning that $z$ acts as the identity on $X$. The element $z$ remains nontrivial in the compact group.
+
+**Infinitesimal character and Hermiticity.** The dominant $B_4$ parameter is
+
+$$
+\Lambda=(10/3,3/2,0,0).
+$$
+
+Indeed a highest covector of the inducing $\mathrm{SO}(3)$ composed with evaluation at the identity is killed in the dual by the positive nilradical and the positive compact root of $M$. Its split weight is $-\nu-\rho_A$ in the right-equivariant function convention, where $\nu=(t,0,0)$ and $\rho_A$ is the restricted half-sum with multiplicities. Adding the full half-sum cancels $\rho_A$ and adds $1/2$ to the compact highest weight $1$. The Harish–Chandra projection gives the asserted character, since the Weyl group permits all signs and permutations. The translates of these evaluation covectors separate the compact picture, so the central character holds on the entire induction and hence on $X$. The first simple coroot pairs to $11/6>1$. The Cartan involution is implemented by a lift of $(-I_6,I_3)\in K_0$. Theorem 2.4 consequently gives a nondegenerate invariant Hermitian form on $X$.
+
+**Exclusion of proper weakly good induction.** Suppose such a realization exists. Its nonzero compact grading can be put on the compact Cartan, which is a full Cartan since the ranks are equal. Order the four coordinates and choose signs so that the largest grading value is positive and occurs on a set $S$ of the first $k\ge1$ coordinates. Let $\eta=\lambda_L+\rho(\mathfrak u)$ be the shifted inducing parameter. The [infinitesimal-character formula for normalized cohomological induction](../ClassicalFPP/RightCohomologicalSubquotientCharacter.lean) shows that $\eta$ belongs to the signed permutation orbit of $\Lambda$. For $i\in S$ the short root $e_i$ belongs to the radical. For $i\in S$ and $j\notin S$ both $e_i\pm e_j$ belong to it. Weak goodness therefore implies $\eta_i\ge0$ and $\eta_i\ge|\eta_j|$. In particular the entry $10/3$ occurs in $S$, so
+
+$$
+\sum_{i\in S}\eta_i\ \in\ \{10/3,\,29/6\}.
+$$
+
+On the other hand $\sum_{i\in S}H_i$ is central in the Levi algebra, since all Levi roots annihilate it. Twice this element is the differential of an algebraic cocharacter of the compact Levi by the doubled rotation formula. The central weight of the inducing module on this element is consequently half-integral. The Levi half-sum vanishes on this element and the radical half-sum has half-integral value on it. Thus the displayed sum must belong to $\frac12\mathbb Z$. Neither value does. This argument also covers $k=4$.
+
+**Projection and selection.** The shifted sites are $(5,2,0\mid1)$. In decreasing order the coordinates of $\mu+2\rho_c-\rho$ are $(3/2,-1/2,-1/2,-1/2)$. Projection onto the $B_4$ chamber gives $\lambda_a=(3/2,0,0\mid0)$ by Lemma 6.1, or directly by minimizing squared distance. The choice of sign on the zero site makes no difference. For any allowed choice of positive system, dominance of the shifted sites forces the same ordering, up to the sign of the zero coordinate. Every proper grading whose parabolic contains the associated parabolic must vanish on the last three directions, since both signs of each root on these directions pair to zero with $\lambda_a$. It must be positive on the first. Its compact stabilizer has Lie algebra
+
+$$
+\mathfrak{so}(2)\oplus\mathfrak{so}(4)\oplus\mathfrak{so}(3).
+$$
+
+For the projection parabolic $\rho(\mathfrak u)=\tfrac72 e_1$ and $2\rho(\mathfrak u\cap\mathfrak p)=3e_1$. Indeed the seven positive radical roots are $e_1$ and $e_1\pm e_j$ for the three other coordinates, and the noncompact roots among these are $e_1$ and $e_1\pm e_{\mathrm{bottom}}$. By Theorem 2.3 the selected module has lowest weight $(-2,0,0\mid0)$. The exterior coordinate is central on the Levi, so the shifted selected parameter has first coordinate $-2+7/2=3/2$. Since this parameter represents the infinitesimal character of $X$, the remaining absolute coordinates are $10/3,0,0$ in some order. More explicitly, choose the full positive system in the order of the shifted sites and take the intermediate grading to be the projection itself. The identity [selectedAtProjection_of_grading](../AlgebraicFPP/SelectionAtProjection.lean) gives a witness of the selected parameter. This is the selection used in [IntegralProjectionSigns](../AlgebraicFPP/IntegralProjectionSigns.lean), where the bottom-layer input and the selected parameter are constructed by the projection grading.
+
+**The forced product.** In Lemma 6.3 the lengths are $u=2$, $v=s=1$, hence $c=3$, $d=1$. There are three real lines and no planes or odd lines. The exponents $(10/3,0,0)$ satisfy the retained spectrum identity. The first line by itself is admissible in Proposition 6.4 since $10/3>1/2$ and $10/3-0>1$. Thus the universal integral conclusion would supply an ordinary series. Its Cartan map drops the exterior coordinate and retains the bottom coordinate. On the displayed stabilizer algebra the normalized bottom generator has eigenvalue $1$ on a single root line of $\mathfrak{so}(3,\mathbb C)$ and acts trivially on the other two summands. The opposite root vector can be scaled so the bracket is the generator. Equivalently in $\mathfrak{sl}_2$ take $H=\frac12\operatorname{diag}(1,-1)$, $x=E_{12}$ and $y=E_{21}/2$. The lemma now forces $z=1$, a contradiction. $\square$
+
+## Scope of the formal proofs
+
+The proof above uses the Hermitian criterion of Theorem 2.4, item 1 in the catalogue. For the choice of the bottom-layer constituent it uses the existing Theorem 2.3. No assertion about a normalized intertwining operator or about irreducibility of tempered induction is needed for this obstruction.
+
+* [OrthogonalImagesTest](../AlgebraicFPP/OrthogonalImagesTest.lean) proves `incompatible_with_isolated_axis`. Its conclusion is $\neg\,\texttt{OrthogonalResidualImages}$. Its hypotheses include the actual pair and module, the lowest type, absence of a proper weakly good realization, the selected parameter, the spectral identity and admissibility, a nonidentity full rotation, and the rank-one condition on the specified axis for all permitted gradings.
+* [SpinSixThree](../AlgebraicFPP/SpinSixThree.lean) proves the content formula, admissibility, the retained spectrum identity for each possible location of the nonzero exponent, and the resulting failure of `OrderedSigns` given the rotation, rank-one and spectral hypotheses. [SpinSixThreeBlock](../AlgebraicFPP/SpinSixThreeBlock.lean) proves the contradiction between the maximal-block inequalities and half-integrality.
+* The construction of the concrete compact group, principal series and irreducible constituent, the verification of the representation-theoretic and root-theoretic hypotheses for them, and the identification of the selected parameter above are mathematical arguments in this note. A proof of the **unconditional** negation in Lean would also have to realize these data and verify those hypotheses there.
+
+## The reduction in the order of the manuscript
+
+Use the orthogonal quotient for the integral calculation. The compact stabilizer in the example then has the actual product $\mathrm{SO}(2)\times\mathrm{SO}(4)\times\mathrm{SO}(3)$, and the projection onto the last two factors has the requisite differential. For the double cover, first separate the two characters of $\langle z\rangle$ as in Lemma 10.1.
+
+* [OrthogonalQuotientImages](../AlgebraicFPP/OrthogonalQuotientImages.lean) proves `firstLevel_orthogonal_of_integral_images`. When the common full rotation is the identity, the integral image hypothesis suffices under the stated geometric, good-range and unitary hypotheses.
+* [SpinImagesAfterDescent](../AlgebraicFPP/SpinImagesAfterDescent.lean) proves `firstLevel_spin_iff_of_genuine_images`. Under the stated double-cover, geometric, good-range and unitary hypotheses, the genuine image assertion on the cover gives the equivalence of the first-level assertions on the cover and the quotient. This uses the existing [firstLevel_double_cover](../AlgebraicFPP/SpinReduction.lean).
+
+These are conditional reductions. Establishing the respective image assertions on the two groups is a separate problem. In particular, the obstruction concerns the extra product required in the integral case on a cover. It gives no counterexample to the conclusion of Theorem 1.1.
+
+For §7, [PlaneTemperedQuotient](../AlgebraicFPP/PlaneTemperedQuotient.lean) proves an auxiliary version of the orientation argument of Lemma 7.5. If the full module is a sum of simple submodules and a type of multiplicity one occurs in every simple quotient, the full module is irreducible. The lemma does not assert that all the general linear inductions in §7 have this common type.
+
+## Verification
+
+Lean 4.33.0 checked the eight accompanying files at trust level zero. For the eight displayed axiom reports the dependencies are exactly `propext`, `Classical.choice` and `Quot.sound`. This check used the existing local compiled dependencies. The sixteen directly imported pre-existing FPP modules agree with this revision up to line endings and the reorganization of the SharedGK imports. In the verification copy of `PlaneTemperedQuotient` the older import name `SharedGK.Basic` corresponds to `SharedGK.Modules.Basic` in this revision. The check concerns the individual results described above. It does not supply the two residual image hypotheses used by the corrected reductions.
