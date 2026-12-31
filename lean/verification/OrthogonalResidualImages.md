@@ -543,6 +543,16 @@ Here $l_i$ is one half more than the $i$-th entry of the first retained highest 
 
 This gives [the reduction of the genuine image assertion](../AlgebraicFPP/PlaneGenuine.lean) in the branch in which all contents are positive. The last proposition assumes the occurrence at the origin, the identification of the discrete coefficient and its compact strings, and the applicable normalized integral identities. It does not establish those assumptions from the catalogue.
 
+### Lowest types and the odd spin factor in Lemma 7.3
+
+**Proposition.** In the proper mixed case of positive retained contents, take the inducing constituent prescribed by Theorem 2.3 at the cut. The retained factor is genuine, contains the indicated lowest type, and has the signed infinitesimal character prescribed by the retained entries, in the coordinates of any compatible Cartan.
+
+**Proof.** In the comparison of the norms of the shifted highest weights, keep the exterior factor fixed. The [orthogonal coordinate calculation](../AlgebraicFPP/PlaneFactorNorm.lean) cancels its contribution. The two remaining quadratic forms differ by a positive scalar. The [product comparison](../AlgebraicFPP/PlaneFactorComparison.lean) and [minimality in the selected constituent](../AlgebraicFPP/PlaneSelectedMinimum.lean) therefore imply minimality in the retained factor. The [identification of the spin rows](../AlgebraicFPP/PlaneSpinMinimum.lean) and the restriction of the infinitesimal character give the [joint assertion](../AlgebraicFPP/PlaneRetainedParameter.lean). $\square$
+
+**Lemma.** Suppose the odd compact factor has rank $b>0$, and the first coordinate of a highest weight on this factor is $1/2$. On any subspace invariant under the odd rotations, these rotations act by the quadratic products of Clifford generators, with the normalization of §7.
+
+**Proof.** The [negative roots](../AlgebraicFPP/PlaneOddRoots.lean) give first coordinates in $1/2-\mathbb N$. The [short-root reflection](../AlgebraicFPP/PlaneOddAxis.lean) negates this coordinate, leaving only $\pm 1/2$. Hence [twice the infinitesimal rotation has square $-1$](../AlgebraicFPP/PlaneOddHighest.lean). The [rotation brackets](../AlgebraicFPP/PlaneRotationBracket.lean) imply the corresponding square and anticommutation relations at the remaining axes. The [volume element](../AlgebraicFPP/PlaneOddClifford.lean) supplies the last generator in odd dimension. [Restriction to the invariant subspace](../AlgebraicFPP/PlaneOddAction.lean) gives the assertion. $\square$
+
 ## Scope of the two remaining hypotheses
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
