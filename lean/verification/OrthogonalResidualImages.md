@@ -434,6 +434,24 @@ The comparison of the sorted induction with its realization in stages preserves 
 
 Finally [PlaneMixedRay](../AlgebraicFPP/PlaneMixedRay.lean) combines these results with the wall comparisons. The theorem `exceptional_on_ray` in [PlaneMixedFamily](../AlgebraicFPP/PlaneMixedFamily.lean) deduces the family and residual signs for the specified module at the origin. Its assumptions include the compact tensor and string data, an initial dominant ordinary subquotient, the positive-block identifications, the Hermitian criterion and the stated hypotheses on standard integrals. It does not by itself construct the inducing representations of an arbitrary retained factor.
 
+## The linear factor and the double cover
+
+Let $E$ and $T$ be orthonormal frames in the two opposite definite rows. The frame $E+T$ spans the sum of the positive eigenspaces. For a matrix $D$ in this frame, write $\iota(D)$ for its action on this sum and the negative transpose action on the dual sum, extended by zero.
+
+**Proposition.** The relative parabolic for the positive blocks is the direct sum of the linear parabolic and the complementary orthogonal ideal. Its half-density differential is the pullback of the linear half-density differential. A compact matrix stabilizing the positive and negative sums acts by the same orthogonal matrix $M$ on $E$ and $T$. Its simultaneous extension by the identity on the remaining space has determinant $\det M$ in each row.
+
+**Proof.** The positive projector is $(\iota(1)^2+\iota(1))/2$. Restriction to its image splits the centralizer, with section $\iota$. Restricting the positive and nonnegative adjoint eigenspaces to a commuting centralizer preserves their spectral decompositions. The complementary ideal has degree zero, so the two nilradicals have the same adjoint trace. This gives [the relative block projection](../AlgebraicFPP/PlaneCollectedGrading.lean). The signature involution exchanges the positive sum and its dual, up to the row sign. Adding and subtracting the two action identities gives [the common matrix on the two rows](../AlgebraicFPP/PlaneCompactDiagonal.lean). In the first row its extension is $1+E(M-1)E^t$. The identity $\det(1+AB)=\det(1+BA)$ gives the required determinant, and the [second calculation](../AlgebraicFPP/PlaneRowDeterminant.lean) uses $T$ in place of $E$. $\square$
+
+**Lemma.** Let $G$ be a connected linearly reductive complex algebraic group with the real presentation used for compact factors. Let $H$ be a linearly reductive algebraic subgroup with Lie algebra $\mathfrak h$. Suppose that $\mathfrak g=\mathfrak h+[\mathfrak g,D]$ for some $D\in\mathfrak h$. A homomorphism $f$ of $G$ into an affine algebraic group is a closed immersion if its differential is injective and its restriction to $H$ is a closed immersion.
+
+**Proof.** A regular class function vanishing on $H$ vanishes on $G$. Indeed, its derivatives at the identity define a cyclic functional on $U(\mathfrak g)$. In each degree its symmetrization gives an invariant homogeneous polynomial vanishing on $\mathfrak h$. The assumed tangent space equality and [restriction to a regular section](../AlgebraicFPP/RegularSection.lean) imply vanishing on $\mathfrak g$. Induction in the enveloping algebra filtration and connectedness give the [class function assertion](../AlgebraicFPP/PlaneRegularTorus.lean).
+
+Let $p\in\ker f$. Injectivity of the differential implies $\operatorname{Ad}(p)=1$. Thus $p$ acts by a scalar $z$ on each irreducible $G$-module $V$. The closed immersion on $H$ gives a finite-dimensional representation $W$ of the target with a nonzero $H$-map $W\to V$. On $\operatorname{Hom}(W,V)$ the function $\det(1-g)$ vanishes on $H$ and hence on $G$. At $p$ it is $(1-z)^{\dim\operatorname{Hom}(W,V)}$, so $z=1$. The [irreducible modules separate points](../AlgebraicFPP/PlaneDetectKernel.lean).
+
+The kernel remains trivial over every complex algebra by reducedness of the kernel in characteristic zero. Comparing the two maps into the tensor square of the rational function field over the field of pullbacks identifies these fields. A common denominator exists on every finite-dimensional translation module. Translate it so its value at the identity is $1$. The antipode [removes this denominator](../AlgebraicFPP/PlaneRemoveDenominator.lean), proving surjectivity on coordinate rings. This proves [the lemma](../AlgebraicFPP/PlaneRegularImmersion.lean). $\square$
+
+Application to a given spin Levi still requires identification of the diagonal subgroup and its period lattice. The two determinant formulas alone do not determine the action of the kernel of a covering.
+
 ## Scope of the two remaining hypotheses
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
