@@ -192,6 +192,39 @@ For use with items 2 and 13 of the [catalogue](../../docs/knowledge/paper/admiss
 
 The scalar continuation is proved for these branches. Regularity of the ambient normalized standard integrals on the forward region is the separate input of item 14. The factorization avoids requiring the radial limit in Proposition 14.2 of Adams, van Leeuwen, Trapa and Vogan to be an arbitrary affine deformation.
 
+### Lowestness and ordering in the exceptional family
+
+**Proposition.** Write the residual signature as $(2r,2s+1)$, where $r\leq s$, and put $m=s-r$. Let $l_1\geq\cdots\geq l_r$ be integers in $[2,2m+3]$. Set $a_i=l_i-1$. Suppose that the compact type
+$$
+U=V_{(a_1+1/2,\ldots,a_r+1/2)}\boxtimes S
+$$
+occurs in normalized ordinary induction, where $S$ is the spin representation of the odd factor. Use the [specified compact Cartan and norm](../AlgebraicFPP/PlaneCompactCartan.lean). Assume evaluation determines compact maps, the split character is trivial on the compact inducing subgroup, and the full rotation acts trivially in the adjoint representation and by $-1$ on the inducing coefficient. Suppose the coefficient has projections onto the simultaneous positive strings of weights $l_i+2n_i$, $n_i\geq 0$, whose compact translates separate vectors. Then $U$ is a lowest compact type.
+
+**Proof.** Let $(\lambda,\eta)$ be the highest weight of any occurring compact type. The full rotation acts by a scalar on this type. Restriction and evaluation give a nonzero compact Levi map into the inducing coefficient, so the scalar is $-1$. Thus $p_i=|\lambda_i|-1/2$ and $q_j=\eta_j-1/2$ are nonnegative integers. Some positive string projection is nonzero on the image of the compact Levi map, since the image is stable under the compact inducing subgroup. For the even orientation sum the [reversal of an even number of circles](../AlgebraicFPP/PlaneStringParity.lean) gives the required separation from separation by all the strings.
+
+The [sum of the first $d$ paired rotations](../AlgebraicFPP/PlanePrefixDirection.lean) is weakly dominant for each $1\leq d\leq r$. The [highest-weight bound](../AlgebraicFPP/PlanePrefixNorm.lean) gives
+$$
+\sum_{i=1}^d l_i\leq\sum_{i=1}^d(l_i+2n_i)
+\leq\sum_{i=1}^d (p_i+q_i+1).
+$$
+For nonnegative integers $p,q,a$ with $a\leq 2m+2$ we have
+$$
+\begin{aligned}
+p(p+1)+q(q+4m+3)-a(a+1)-2a(p+q-a)
+&=(p-a)(p-a+1)+q(q+4m+3-2a)\\
+&\geq 0.
+\end{aligned}
+$$
+The first product is nonnegative by integrality. If $q\geq1$, the second factor in the second product is at least $q-1$. The [supporting inequality](../AlgebraicFPP/PlaneCost.lean) therefore includes the endpoint $a=2m+2$. Apply it in each paired coordinate. The remaining odd coordinates contribute nonnegatively. After division by the positive common diagonal entry of the weight form, the difference of the squared shifted norms is bounded below by
+$$
+\sum_{i=1}^r \bigl(2a_i+4(r-i)\bigr)(p_i+q_i-a_i).
+$$
+The coefficients decrease and are nonnegative. Summation by parts and the prefix inequalities show that this sum is nonnegative. The [calculation for arbitrary signed highest weights](../AlgebraicFPP/PlaneRowCost.lean) applies since the final even coordinate has zero shift. This proves [lowestness in the induced module](../AlgebraicFPP/PlaneInducedLowest.lean), in particular for [the degrees of the retained cut](../AlgebraicFPP/PlaneCutLowest.lean). $\square$
+
+**Proposition (initial order).** Under the preceding deformation and compact restriction hypotheses, it suffices that the prescribed irreducible module containing $U$ be a subquotient of the induction in one dominant order at the initial parameter.
+
+**Proof.** Compact reciprocity identifies the multiplicity spaces for different orders. Take a simple subquotient carrying $U$ in the order with the moving planes first. The [compact coefficient argument](../AlgebraicFPP/PlaneInitialMultiplicity.lean) proves multiplicity one in that order before any identification with the prescribed module. On the tempered summand carrying $U$, the positive long operator in the dominant order is nonzero on $U$ and factors through the change of order. Its image is therefore a subquotient of the induction with moving planes first. Uniqueness for the compact type of multiplicity one identifies the prescribed constituent with this image. The [argument at the initial parameter](../AlgebraicFPP/PlaneMovingFirst.lean) also permits different dominant refinements of ties. The [resulting family](../AlgebraicFPP/PlaneSortedOrigin.lean) has the prescribed module at the origin. $\square$
+
 ## Scope of the two remaining hypotheses
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
