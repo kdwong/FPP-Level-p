@@ -57,7 +57,7 @@ theorem family_of_grouping (pr : Parameters C v x) (exceptional : Exceptional (c
     (hfin : ∀ d, FiniteTypeMultiplicities (M origin d).coaction)
     (hcross : B.CompactInvariantOfCrossedParameters (fun d ↦ ω d.val)
       (fun t ↦ ω (par t)) ev)
-    (hw : CompactWallRestrictions C.degree j ((R.coordinates (κ := K.complexPoints) (δ := typeAt K.complexPoints τ)
+    (hw : PlaneComparisons C.degree j (I₀) ((R.coordinates (κ := K.complexPoints) (δ := typeAt K.complexPoints τ)
       (fun d ↦ finite_at_compact_points K (M origin d) (hfin d) τ)).operators
         (e := par) B reg))
     (hl : D.IsLowest (M origin a).coaction μ)
@@ -78,7 +78,7 @@ theorem family_of_grouping (pr : Parameters C v x) (exceptional : Exceptional (c
       L.family = F ∧ ResidualSigns (P.pairCoordinatesConjugation F.real) (J origin) μ τ := by
   have pl := pr.planes exceptional
   obtain ⟨L⟩ := grouped_deformation K R B reg pl hj.toFirstDegree H hE hfin hcross
-    (hw.factors pl) hl hj.moves F test N hn hstage
+    hw hl hj.moves F test N hn hstage
   exact ⟨⟨F,hi,test,L⟩,rfl,F.exceptional_deformation pl hj.toFirstDegree hj.moves hi test L⟩
 
 #print axioms family_of_grouping

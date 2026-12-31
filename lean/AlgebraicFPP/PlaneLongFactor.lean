@@ -1,5 +1,5 @@
 import SharedGK.Modules.Basic
-import AlgebraicFPP.PlaneRegularOperators
+import AlgebraicFPP.PlaneMovingWalls
 import AlgebraicFPP.SpinOrderedImage
 
 /-! The projected long operator in §7.3. We use the regular cocycle
@@ -74,7 +74,7 @@ theorem BlockOrders.plane_intertwiners
     (P : Planes m l x h) (J : FirstDegree l x h j)
     (T : Operators (line x (moving l x h)))
     (H : BlockOrders x (moving l x h) a b)
-    (hw : OnPlaneWalls l j T) (hconst : ConstantCrossings T)
+    (hw : PlaneComparisons l j (moving l x h) T) (hconst : ConstantCrossings T)
     (η : ∀ t, Representation ℂ K (Z t)) (p : T.W a →ₗ[ℂ] T.W a)
     (him : ∀ t d, ∀ hd : Dominant (line x (moving l x h) t) d,
       Respects (fun u v ↦ w (slope (moving l x h)) v < w (slope (moving l x h)) u ∧
@@ -95,10 +95,10 @@ theorem BlockOrders.plane_intertwiners
             operator := fun t ↦ Classical.choice ?_ }⟩
   obtain ⟨d,hd,hs,ha⟩ := H.at_parameter t.val
   obtain ⟨hdim,q,hq,⟨E⟩⟩ := him t d hd hs
-  have hr := OnPlaneWalls.sorting (T := T) (d := d) (a := a) hw P J t
+  have hr := PlaneComparisons.sorting (T := T) (d := d) (a := a) hw P J t
     (fun u v e ↦ (hs u v e).1) (hd.forward _) hdim
   exact ⟨E.withSorting hr (BlockOrders.cocycle T H t hd) hq
-    (OnPlaneWalls.complementary (T := T) (b := b) (d := d) hw t ha (hd.opposite_forward _))⟩
+    (PlaneComparisons.complementary (T := T) (b := b) (d := d) hw t ha (hd.opposite_forward _))⟩
 
 #print axioms BlockOrders.plane_intertwiners
 end ClassicalFPP.SectionSeven.SignedOrder

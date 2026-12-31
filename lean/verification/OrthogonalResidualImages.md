@@ -326,6 +326,28 @@ Indeed $Yw$ and $YV^2w$ evaluate to zero by the two lower bounds on absolute wei
 
 `PlaneExchange.evaluation_kernel` proves the resulting vanishing for a compact map into the kernel. The hypotheses specify a four-dimensional placement, compatibility of the rotations, the ordinary character on the grading element and the lowest-type action. The calculation of the nilradical and both signs of the normalized evaluation are internal to the proof.
 
+## The reverse transition at the short end of Lemma 7.4
+
+The proof in [PlaneEndDetection](../AlgebraicFPP/PlaneEndDetection.lean) uses the action on the kernel of a local intertwiner. Write $k=l_i$ and let $2b+1$ be the dimension of the odd row of the local end. Let $E$ be the rotation sending the first even axis to the second and let $K_{ac}$ denote the corresponding rotation on two odd axes. Fix $\theta^2=-1$. Write $M_a,N_a$ for the noncompact elementary matrices joining the two even axes respectively to the odd axis $a$. Set $L_a=M_a-\theta N_a$. The grading element is $H=M_i+N_j$, where $i,j$ here label the two paired odd axes.
+
+**Lemma.** Suppose that evaluation $\varphi$ annihilates the positive root spaces acting on the induced module and that $\varphi(Hw)=(2x+2b)\varphi(w)$. Suppose that $p$ is a map from the spin representation into the kernel, intertwining the odd rotations and having even weight $k+1/2$ in the orientation $\theta$. Write $c_a$ for Clifford multiplication with $c_a^2=-1$. For $s$ satisfying $(c_i-\theta c_j)s=0$, one has
+$$
+\varphi\left(\sum_a L_a p(c_a c_i s)\right)=(k-2x)\varphi(p(s)).
+$$
+
+**Proof.** The element $M_j-N_i+E-K_{ij}$ has degree two. The elements $M_a-K_{ia}$ and $N_a-K_{ja}$ have degree one for $a\ne i,j$. Evaluation therefore gives
+$$
+\begin{aligned}
+\varphi(L_i w)+\theta\varphi(L_j w)&=(2x+2b)\varphi(w)-\theta\varphi(Ew)+\theta\varphi(K_{ij}w),\\
+\varphi(L_a w)&=\varphi(K_{ia}w)-\theta\varphi(K_{ja}w).
+\end{aligned}
+$$
+The calculation in [PlaneEndThreshold](../AlgebraicFPP/PlaneEndThreshold.lean) substitutes $K_{ac}p=p\,c_a c_c/2$ for distinct indices and $Ep=-\theta(k+1/2)p$. The $2b-1$ remaining coordinates contribute equally. Summing gives the formula. $\square$
+
+The contracted map $s\mapsto\sum_a L_a p(c_a s)$ has weight $k-1/2$, intertwines the odd rotations and has image in the same kernel. If $2\le k\le 2b+1$, the shifted norm estimate and retention of the least spin row force this map to vanish. When $x>k/2$ the formula excludes a nonzero adjacent coefficient. The argument applies to both signs of $\theta$. [PlaneEndKernel](../AlgebraicFPP/PlaneEndKernel.lean) selects a nonzero pure tensor if a nonzero evaluation exists, and eliminates both possible weights of its even component.
+
+[PlaneFlagComparisons](../AlgebraicFPP/PlaneFlagComparisons.lean) requires invertibility on the trial compact multiplicity spaces only at changes of order with different slopes. Its hypotheses are injectivity at those exchanges and ends, together with the indicated ordinary induction data. It does not require invertibility of the whole induced operator. The local applications still require the placements of the matrices in the actual Levi groups, their character and compact action formulas, and the lowest-type normalizations.
+
 ## Scope of the two remaining hypotheses
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.

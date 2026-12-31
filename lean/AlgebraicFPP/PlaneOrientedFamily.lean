@@ -112,7 +112,7 @@ theorem family_of_strings (pr : Parameters C v x)
     (L : AlgebraicKnappSteinFamily (mod₀))
     {ι : Type} [DecidableEq ι] [Fintype ι] {basis : ι → Spaces (rank α β)}
     (root : OnRelativeRoots basis (par) L (ev₀))
-    (wall : CompactWallRestrictions C.degree j (((G.compactPictures Z ν ξ hf).coordinates
+    (wall : PlaneComparisons C.degree j (I₀) (((G.compactPictures Z ν ξ hf).coordinates
         (κ := K.complexPoints) (δ := typeAt K.complexPoints τ) (fun d ↦
           finite_at_compact_points K ((mod₀) origin d) (G.finite Z ν ξ hf origin d) τ)).operators
             (e := par) L root.forward))

@@ -55,7 +55,7 @@ theorem grouped_deformation (pl : Planes m l x h) (hj : FirstDegree l x h j)
     (hfin : ∀ d, FiniteTypeMultiplicities (M origin d).coaction)
     (hcross : B.CompactInvariantOfCrossedParameters (fun d ↦ ω d.val)
       (fun t ↦ ω (par t)) ev)
-    (hw : OnPlaneWalls l j ((R.coordinates (κ := K.complexPoints) (δ := typeAt K.complexPoints τ)
+    (hw : PlaneComparisons l j (I₀) ((R.coordinates (κ := K.complexPoints) (δ := typeAt K.complexPoints τ)
       (fun d ↦ finite_at_compact_points K (M origin d) (hfin d) τ)).operators
         (e := par) B reg))
     (hl : D.IsLowest (M origin a).coaction μ)

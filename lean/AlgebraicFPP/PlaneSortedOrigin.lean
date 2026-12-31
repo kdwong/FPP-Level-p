@@ -56,7 +56,7 @@ theorem family_from_standard_order (pr : Parameters C v x) (exceptional : Except
     (H : BlockOrders x (I₀) a b)
     (hE : ∀ t, SectionFive.CompactEvaluationDetermines (M t a) (ev t a))
     (hfin : ∀ d, FiniteTypeMultiplicities (M origin d).coaction)
-    (hw : CompactWallRestrictions C.degree j ((R.coordinates (κ := K.complexPoints) (δ := typeAt K.complexPoints τ)
+    (hw : PlaneComparisons C.degree j (I₀) ((R.coordinates (κ := K.complexPoints) (δ := typeAt K.complexPoints τ)
       (fun d ↦ finite_at_compact_points K (M origin d) (hfin d) τ)).operators
         (e := par) B Hroot.forward))
     (hl : D.IsLowest (M origin a).coaction μ)
