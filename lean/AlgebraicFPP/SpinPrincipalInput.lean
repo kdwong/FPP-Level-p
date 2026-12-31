@@ -53,16 +53,30 @@ theorem regular_split_origin (Z : Representations.{0} (splitLevi P H))
       ((N).parameterFunctor ((S₀).character ν) P.preservesBracket).obj Z := by
   simp only [ordinaryRay,splitLine,origin,Complex.ofReal_zero,zero_smul,add_zero]
 
-/-- The ordinary-series inputs on the particular coefficient at the initial
-parameter. The angular generators in the exchange condition act on the
-given compact types. -/
-def SpinPrincipalImages (X : HC.{0} ρP.pair) (μ : CompactType A)
-    (ε δ : ℕ) (x y : Fin c → ℝ) (allowed : CompactType A → Prop) : Prop :=
+/-- The initial inducing line and the motion of its split character.
+The final condition is imposed on the resulting ordinary ray. -/
+def FineSpinRay (X : HC.{0} ρP.pair)
+    (F : (Ray → Representations.{0} P.pairCoordinates) → Prop) : Prop :=
   ∃ (Z : Representations.{0} (splitLevi P H))
       (ν : Dual ℂ (splitQuotient (splitLevi P H))), finrank ℂ Z.V = 1 ∧
     Representations.IsSubquotient (ABPTV.inCoordinates ρP X)
       (((N).parameterFunctor ((S₀).character ν) P.preservesBracket).obj Z) ∧
     let S := ordinaryRay N Z (splitLine N (S₀) ν (splitFunctional P H ξ₀ hξ))
+    F S
+
+theorem FineSpinRay.mono {F G : (Ray → Representations.{0} P.pairCoordinates) → Prop}
+    (h : FineSpinRay (I := I) H K hP hreal hp J₀ D hD X F)
+    (j : ∀ S, F S → G S) :
+    FineSpinRay (I := I) H K hP hreal hp J₀ D hD X G := by
+  unfold FineSpinRay at h ⊢
+  exact h.imp fun _ hs ↦ hs.imp fun _ ht ↦ ⟨ht.1, ht.2.1, j _ ht.2.2⟩
+
+/-- The ordinary-series inputs on the particular coefficient at the initial
+parameter. The angular generators in the exchange condition act on the
+given compact types. -/
+def SpinPrincipalImages (X : HC.{0} ρP.pair) (μ : CompactType A)
+    (ε δ : ℕ) (x y : Fin c → ℝ) (allowed : CompactType A → Prop) : Prop :=
+  FineSpinRay (I := I) H K hP hreal hp J₀ D hD X fun S ↦
     OddOpposition (P := P) K x I ε δ X μ S ∧
       SpinPositiveSeries (P := P) K U x y I μ allowed S
 

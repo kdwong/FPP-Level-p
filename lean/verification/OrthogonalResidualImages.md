@@ -150,8 +150,43 @@ The result [sorted_of_induction_in_stages](../AlgebraicFPP/IntegralImageInStages
 
 The selected-summand statement differs from the full irreducibility assertion used on p. 54 of the manuscript. That page invokes Vogan [V86, Theorem 17.6]. Complete reducibility by itself does not imply irreducibility. For the alternative argument requiring a type in every simple quotient, see [PlaneTemperedQuotient](../AlgebraicFPP/PlaneTemperedQuotient.lean).
 
+## Repeated exponents in §6.2
+
+**Proposition.** Fix the two compact rows. Suppose two sets of nonnegative line and plane exponents have the same retained spectrum. There are permutations of the lines and of the planes carrying one list of exponents to the other and preserving the degree of each plane.
+
+**Proof.** Test the spectrum identity against functions supported at content zero to recover the nonzero line exponents with multiplicity. At positive content $c=(l-1)/2$ use functions supported at positive difference from $c$. Each plane with positive exponent contributes exactly once, through the positive member of the pair $y,-y$. The number of planes of degree $l$ and the number of lines are fixed by the compact rows. Subtraction therefore restores all zero multiplicities. The two resulting bijections are given by [RetainedSpectrum.relabel](../AlgebraicFPP/IntegralSpectrumOrder.lean). $\square$
+
+The odd subset is pulled back by the permutation of the lines. This preserves its cardinality and all conditions in the definition of an admissible motion. Thus [OrdinarySigns.of_relabelling](../AlgebraicFPP/IntegralSpectrumOrder.lean) requires ordinary series for the relabellings of one inducing character. The spectrum alone does not determine that character.
+
+## Orientation of the standard integral
+
+On a basis of the signed tensor spaces indexed by $(s,j)$ with $s_i\in\{1,-1\}$, the operator $T$ acts by $\prod_i s_i$. If the individual determinant signs of an inducing group element are $t_i$, the image of the $s$-space lies in the $st$-space. Consequently $T$ intertwines the inducing action with its twist by $\prod_i t_i$. For each $\epsilon=\pm1$, the [eigenspace of $T$](../AlgebraicFPP/PlaneParitySpaces.lean) is exactly the sum of the tensor spaces with $\prod_i s_i=\epsilon$. A permutation of the planes preserves $\prod_i s_i$.
+
+The [integral argument](../AlgebraicFPP/PlaneParityIntegral.lean) uses the determinant $+1$ of a plane permutation and the positive determinant of the real vector root group. It proves preservation of the eigenspaces at every regular point, including zero when regular there, from the signed action on the inducing spaces, the integral formula on the positive ray, meromorphic continuation and separation by evaluation. The [continuation argument](../ClassicalFPP/SectionSevenOrientationIntegral.lean) is applied to scalar matrix coefficients.
+
+## The principal series of §7.1
+
+Fix a motion $x(t)=x+t\mathbf 1_I$ and a positive regular grading $y$ refining the order of $x$. The [initial projection](../AlgebraicFPP/SpinInitialProjection.lean) uses only the chosen grading and the restriction of the long operator to a simple tempered summand whose induction contains the prescribed lowest type. Its compact realization is independent of $t$. The [calculation on the lowest circles](../AlgebraicFPP/SelectedSpinCircles.lean) and the [signature specialization](../AlgebraicFPP/SpinImageInStages.lean) give the compact wall identities for all the allowed types.
+
+The [application at a regular grading](../AlgebraicFPP/SpinPrincipalProjection.lean) gives `ProjectedSpinImages` under the fine principal-series realization, the compatible chamber variations and induction in stages, the ordinary standard-operator hypotheses and, in odd–odd signature, opposition on the tempered labels. It does not assume that the unprojected long operator has simple image.
+
+### Odd split signature
+
+**Proposition.** Suppose the standard modules on the fixed face have the stated compact decomposition at the origin and their compact realizations are identified along the face. Suppose their positive images have the Langlands properties of §3, their labels are unique at the origin, and the Cartan twist of a standard module is isomorphic to the standard module with the transformed label whenever opposition fixes the parameter. If the prescribed compact type is lowest at the origin, these data give the opposition condition of §7.1.
+
+**Proof.** On each summand containing the type, transport of compact occurrence to the origin gives lowestness by the split inclusion. The long image contains this type. It is a simple subquotient of the original induction, so multiplicity one identifies it with the prescribed constituent. Transport the twisted quotient map along the given isomorphism of standard modules. The twisted image is simple. Consequently the transported map and the standard projection have the same kernel, giving an isomorphism of their quotients. See [oddOpposition_of_standard_modules](../AlgebraicFPP/SpinOppositionSelection.lean). The [fixed-label argument](../ClassicalFPP/SectionSevenOpposition.lean) then uses uniqueness at the origin. $\square$
+
+## Scope of the two remaining hypotheses
+
+The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
+
+* In [the integral assertion](../AlgebraicFPP/OrthogonalQuotientImages.lean), for each prescribed module and retained spectrum one must construct the retained Levi, identify its inducing character and compact axes, and realize the sorted family and its factors for each admissible motion. The argument for the projection begins after these identifications.
+* In [the genuine assertion](../AlgebraicFPP/SpinImagesAfterDescent.lean), one must construct the initial principal series and the compatible families above, identify the retained factor in the presence of a proper cut, and construct the exceptional mixed-signature plane series. In particular the selected orientation argument requires the determinant intertwiner on the prescribed compact type, its multiplicity one and the parity calculation on an oriented vector. These are additional obligations in the application to the given discrete-series blocks.
+
+Neither universal assertion follows just from the auxiliary propositions proved here. Both remain explicit hypotheses of the implication in [OrthogonalDescent](../AlgebraicFPP/OrthogonalDescent.lean).
+
 ## Verification
 
-Lean 4.33.0 checked the descent proofs, [Theorem 1.1](../AlgebraicFPP/Paper.lean), [Corollary 10.2](../AlgebraicFPP/ClassicalCasesCorollary102.lean) and the [list of applications](../AlgebraicFPP/Applications.lean) at trust level zero. All 74 results in the list, including the two new descent implications, depend only on `propext`, `Classical.choice` and `Quot.sound`. These dependencies refer to the implications with their stated hypotheses.
+Lean 4.33.0 checked the descent proofs, [Theorem 1.1](../AlgebraicFPP/Paper.lean), [Corollary 10.2](../AlgebraicFPP/ClassicalCasesCorollary102.lean) and the [list of applications](../AlgebraicFPP/Applications.lean) at trust level zero. All 88 results in the list depend only on `propext`, `Classical.choice` and `Quot.sound`. These dependencies refer to the implications with their stated hypotheses.
 
-The checks used previously compiled dependencies. The thirty directly imported earlier FPP sources of the four descent files and the two main applications agree with this revision up to line endings and the reorganization of the SharedGK imports. In the verification copies the older name `SharedGK.Basic` corresponds to `SharedGK.Modules.Basic` here. The earlier eight checks of the obstruction and auxiliary results used the same convention.
+The 24 files in the verification of [SpinPrincipalInput](../AlgebraicFPP/SpinPrincipalInput.lean) and its consequences were checked using previously compiled dependencies outside this set. The thirty directly imported earlier FPP sources of the four descent files and the two main applications agree with this revision up to line endings and the reorganization of the SharedGK imports. In the verification copies the older name `SharedGK.Basic` corresponds to `SharedGK.Modules.Basic` here. The earlier eight checks of the obstruction and auxiliary results used the same convention.

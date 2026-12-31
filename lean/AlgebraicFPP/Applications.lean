@@ -1,4 +1,12 @@
 import ClassicalFPP
+import AlgebraicFPP.IntegralImageInStages
+import AlgebraicFPP.TemperedCommutantOrientation
+import AlgebraicFPP.PlaneExchangeOrientation
+import AlgebraicFPP.SpinTemperedRestriction
+import AlgebraicFPP.SpinPrincipalProjection
+import AlgebraicFPP.IntegralSpectrumOrder
+import AlgebraicFPP.PlaneParitySpaces
+import AlgebraicFPP.SpinOppositionSelection
 
 /-! Dependencies of the principal results in Sections 1–10, including the auxiliary
 lemmas for each family. The hypotheses of the conditional results remain explicit. -/
@@ -114,9 +122,16 @@ lemmas for each family. The hypotheses of the conditional results remain explici
 #print axioms ClassicalFPP.SectionSix.lemma63_multiplicity
 
 -- 6.4
+#print axioms ClassicalFPP.SectionSix.RetainedSpectrum.relabel
+#print axioms ClassicalFPP.SectionSix.OrdinarySigns.of_relabelling
+#print axioms ClassicalFPP.SectionSix.IntegralDatum.sorted_of_induction_in_stages
 #print axioms ClassicalFPP.SectionSix.proposition64
 
 -- 7.1
+#print axioms ClassicalFPP.SectionSeven.SelectedSpinImage.of_tempered_restrictions
+#print axioms ClassicalFPP.SectionSeven.twisted_standard_image
+#print axioms ClassicalFPP.SectionSeven.oddOpposition_of_standard_modules
+#print axioms ClassicalFPP.SectionSix.projected_spin_images_of_stages
 #print axioms ClassicalFPP.SectionSeven.lemma71
 
 -- 7.2
@@ -134,7 +149,16 @@ lemmas for each family. The hypotheses of the conditional results remain explici
 #print axioms ClassicalFPP.SectionSeven.end_lowest
 
 -- 7.5
+#print axioms ClassicalFPP.SectionSeven.lemma75_of_commutant
+#print axioms ClassicalFPP.SectionSeven.induced_orientation_selected
+#print axioms ClassicalFPP.SectionSeven.Orientation.exchange_parts
+#print axioms ClassicalFPP.SectionSeven.Orientation.ofPlaneBasis
+#print axioms ClassicalFPP.SectionSeven.Orientation.parityOp_eigenspace
+#print axioms ClassicalFPP.SectionSeven.Orientation.preserves_plane_exchange
 #print axioms ClassicalFPP.SectionSeven.lemma75
+
+-- Descent from the spin cover
+#print axioms ClassicalFPP.SectionSix.rotation_quotient
 #print axioms ClassicalFPP.SectionSix.firstLevel_by_descent
 #print axioms ClassicalFPP.SectionSix.theorem11_signature_by_descent
 
