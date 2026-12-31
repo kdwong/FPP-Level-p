@@ -1,5 +1,6 @@
 import SharedGK.Modules.Basic
-import AlgebraicFPP.PlaneFibre
+import AlgebraicFPP.PlaneFirstCoefficient
+import AlgebraicFPP.PlaneLeadingDetection
 import ClassicalFPP.SectionSevenEvaluation
 
 /-! Compact detection from the restrictions to the stabilizer of the planes. -/
@@ -50,6 +51,20 @@ inductive CompactPlaneRows (l : Fin r → ℕ) (I : Finset (Fin r)) (j : Fin r)
       (hp : RowPairing C.rows.toLinearEquiv basis torus (spinWeightOp F e θ))
       (T : PlaneFibre l u F e θ β basis torus c d) :
       CompactPlaneRows l I j α μ τ ζ c d
+  | leading {D G R V X : Type} [Group G] [Fintype D]
+      [AddCommGroup R] [Module ℂ R] [FiniteDimensional ℂ R]
+      [AddCommGroup X] [Module ℂ X] [FiniteDimensional ℂ X]
+      [AddCommGroup V] [Module ℂ V]
+      (u : V) (U : EvenRow l u) (F : CliffordAlgebra (form D) →ₐ[ℂ] End ℂ X)
+      (e : PairedAxes r D) (β : Representation ℂ G R) [IsIrreducible β]
+      (dim : finrank ℂ R * 2 ^ r = finrank ℂ X)
+      (torus : Fin r → End ℂ V) (eigen : U.HasTorus torus)
+      (basis : V →ₗ[ℂ] X →ₗ[ℂ] M) (span : Function.Surjective (TensorProduct.lift basis))
+      (T : PlaneFibre l u F e Complex.I β basis torus c d)
+      (φ : Dual ℂ M)
+      (weight : ∀ i v, φ (rowAction c (T.rotation i) v) = ((2*(l i:ℤ):ℤ):ℂ) * φ v)
+      (proj : j ∈ I → LeadingTerm.Projected α μ τ ζ φ) :
+      CompactPlaneRows l I j α μ τ ζ c d
 
 variable {Z : Type} [AddCommGroup Z] [Module ℂ Z] {ρ : Representation ℂ K Z}
   {C : Restriction α ρ}
@@ -64,6 +79,29 @@ theorem CompactPlaneRows.test
   let _ := c
   let _ := d
   cases R with
+  | leading u U F e β dim torus eigen basis span T φ weight proj =>
+    refine PlaneTest.leading φ ?_ ?_ ?_
+    · intro hl m hm
+      let : Nontrivial (μ.IntertwiningMap ρ) := ⟨m,0,hm⟩
+      exact (T.on_copies U eigen span p hi).multiplicity_one Complex.I_mul_I hl dim
+    · intro hl m hm
+      obtain ⟨f,hf⟩ := T.first_coefficient U Complex.I_mul_I hl eigen dim span φ weight (p m)
+        (fun h ↦ hm (hi (h.trans p.map_zero.symm)))
+      refine ⟨f.comp ((T.pr 1 0).comp q),fun v ↦ ?_⟩
+      rw [hf,he]
+      rfl
+    · intro hj
+      obtain ⟨z,hz,hn⟩ := proj hj
+      have heq (w : M ⊗[ℂ] A) :
+          TensorProduct.lift (C.ζ.smulRight φ) (TensorProduct.comm ℂ M A w) =
+            C.ζ (LeadingTerm.coefficient φ w) := by
+        induction w using TensorProduct.induction_on with
+        | zero => simp
+        | add x y hx hy => simp only [map_add,hx,hy]
+        | tmul v x =>
+          rw [TensorProduct.comm_tmul,TensorProduct.lift.tmul,LinearMap.smulRight_apply,
+            LinearMap.smul_apply,LeadingTerm.on_pure,map_smul,smul_eq_mul,smul_eq_mul,mul_comm]
+      exact ⟨_,hz,(heq z).symm ▸ hn⟩
   | mk u U F e θ square β dim σ D P target torus eigen basis hp T =>
     exact PlaneTest.of_pairing u U F e θ square β dim (T.on_copies U eigen hp.spans p hi)
       σ D P target torus eigen ((T.pr 1 0).comp q).dualMap basis (by

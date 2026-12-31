@@ -37,6 +37,8 @@ theorem CompactPlaneRows.dimension
   let _ := c
   let _ := d
   cases R with
+  | leading u U F e β dim torus eigen basis span T φ weight proj =>
+    exact (T.on_copies U eigen span p hi).multiplicity_one Complex.I_mul_I hl dim
   | mk u U F e θ square β dim σ D P target torus eigen basis hp T =>
     exact (T.on_copies U eigen hp.spans p hi).multiplicity_one square hl dim
 

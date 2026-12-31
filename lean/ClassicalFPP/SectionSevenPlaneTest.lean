@@ -28,7 +28,8 @@ variable {r : ℕ} {l : Fin r → ℕ} {I : Finset (Fin r)} {j : Fin r}
 /-- Coordinate identifications in the two spin rows. The transpose
 of evaluation on the positive initial string has simultaneous weights
 lᵢ. No purity of this tensor or nonvanishing of its projection is
-specified. The orientations in the two dual copies are chosen so
+specified in the first construction. The second construction uses a
+leading functional that factors through each evaluation. The orientations in the two dual copies are chosen so
 that their simultaneous weights are measured in the same order. -/
 inductive PlaneTest (l : Fin r → ℕ) (I : Finset (Fin r)) (j : Fin r)
     (C : Restriction α ρ) (μ : Representation ℂ K M) (τ : Representation ℂ K Y) : Prop where
@@ -55,12 +56,34 @@ inductive PlaneTest (l : Fin r → ℕ) (I : Finset (Fin r)) (j : Fin r)
         (D.rows (C.fibre m (initial f))) =
           ((2 * (l i : ℤ) : ℤ) : ℂ) • D.rows (C.fibre m (initial f)))
 
+  | leading (φ : Dual ℂ M)
+      (multiplicity : (∀ i, 2 ≤ l i) → ∀ m : μ.IntertwiningMap ρ, m ≠ 0 →
+        finrank ℂ (μ.IntertwiningMap ρ) = 1)
+      (initial : (∀ i, 2 ≤ l i) → ∀ m : μ.IntertwiningMap ρ, m ≠ 0 →
+        ∃ f : Dual ℂ C.F, ∀ v, φ v = f (C.ev (m v)))
+      (support : j ∈ I → ∃ z : A ⊗[ℂ] M, z ∈ isotypic τ (α.tprod μ) ∧
+        TensorProduct.lift (C.ζ.smulRight φ) z ≠ 0)
+
 theorem PlaneTest.detect [FiniteDimensional ℂ A] [FiniteDimensional ℂ M] (T : PlaneTest l I j C μ τ)
     (hl : ∀ i, 2 ≤ l i) (hj : j ∈ I) (m : μ.IntertwiningMap ρ) (hm : m ≠ 0) :
     finrank ℂ (μ.IntertwiningMap ρ) = 1 ∧
       ∃ x : isotypic τ (α.tprod μ),
         C.ev (C.derivativeMap m x) ≠ 0 := by
   cases T with
+  | leading φ multiplicity initial support =>
+    obtain ⟨f,hf⟩ := initial hl m hm
+    obtain ⟨z,hz,hn⟩ := support hj
+    have he (w : A ⊗[ℂ] M) :
+        f (C.ev (C.derivativeMap m w)) = TensorProduct.lift (C.ζ.smulRight φ) w := by
+      induction w using TensorProduct.induction_on with
+      | zero => simp
+      | add u v hu hv => simp only [map_add,hu,hv]
+      | tmul x v =>
+        rw [C.derivativeMap_evaluation,TensorProduct.lift.tmul,LinearMap.smulRight_apply,
+          LinearMap.smul_apply,hf]
+        rfl
+    refine ⟨multiplicity hl _ hm,⟨z,hz⟩,fun h ↦ hn ?_⟩
+    exact (he z).symm.trans ((congrArg f h).trans f.map_zero)
   | mk u U F e θ square β dim T σ D L target torus eigen initial basis evaluation weights =>
     let : Nontrivial (μ.IntertwiningMap ρ) := ⟨m, 0, hm⟩
     refine ⟨T.multiplicity_one square hl dim, ?_⟩

@@ -91,14 +91,14 @@ theorem family {a : Grade (rank α β)}
     unfold SectionSeven.multiplicity
     have := C.fit
     omega
-  cases R with
-  | mk u row F pair spin dim σ A₀ hp target torus eigen b₀ hb J hr =>
-    obtain ⟨J₂,Q₂,hJ,_⟩ := PlaneFlags.exceptional_on_ray K C D₀ e T o Z G M.nz M.perp M.norm
-      pr gap hj orders hP h24 inner hcoord hz hμ hZ hzero hflag hproj
-      u row F pair spin dim σ A₀ hp target torus eigen b₀ hb J rot hr hrot
-      L M.W M.realLie M.turns trial hrank hodd root ht U fin split M.signs M.columns
-      M.tangent M.realColumns prod hi Y hy ho hχ hs
-    exact ⟨_,J₂,Q₂,hJ⟩
+  apply R.apply
+  intro I Γ R' V X _ _ _ _ _ _ _ _ _ _ u row F pair spin _ dim torus eigen b₀ hb J hr R₀
+  obtain ⟨J₂,Q₂,hJ,_⟩ := PlaneFlags.exceptional_on_ray K C D₀ e T o Z G M.nz M.perp M.norm
+    pr gap hj orders hP h24 inner hcoord hz hμ hZ hzero hflag hproj
+    u row F pair spin dim R₀ torus eigen b₀ hb J rot hr hrot
+    L M.W M.realLie M.turns trial hrank hodd root ht U fin split M.signs M.columns
+    M.tangent M.realColumns prod hi Y hy ho hχ hs
+  exact ⟨_,J₂,Q₂,hJ⟩
 
 #print axioms family
 end MixedFrame

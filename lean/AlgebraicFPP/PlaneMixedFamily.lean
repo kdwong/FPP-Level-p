@@ -97,24 +97,20 @@ theorem exceptional_on_ray (pr : Parameters C v x)
     (hG : ∀ d, IsFlag P (rationalStabilizerRestriction P.adjoint (F₀.H a.val))
       (F₀.H d.val) (G.flag d))
     (hproj : ∀ d X, (G.split d).projection X = (F₀.dualAxes a hnz hperp).coordinates X.val)
-    {I Γ R H₀ E V X W : Type} [Group Γ] [Group H₀] [Fintype I]
+    {I Γ R V X : Type} [Group Γ] [Fintype I]
     [AddCommGroup R] [Module ℂ R] [FiniteDimensional ℂ R]
     [AddCommGroup X] [Module ℂ X] [FiniteDimensional ℂ X]
-    [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
-    [AddCommGroup E] [Module ℂ E]
+    [AddCommGroup V] [Module ℂ V]
     (u : V) (row : EvenRow C.degree u) (F : CliffordAlgebra (form I) →ₐ[ℂ] End ℂ X)
     (pair : PairedAxes (rank α β) I)
     (spin : Representation ℂ Γ R) [IsIrreducible spin]
     (dim : finrank ℂ R * 2 ^ (rank α β) = finrank ℂ X)
-    {p : H₀ →* K.K} (σ : Representation ℂ K.K (W ⊗[ℂ] X))
-    (A₀ : Contraction p (adjointAt K.complexPoints P.pairCoordinates).dual
-      (typeAt K.complexPoints μ).dual σ E (I → ℂ) V X)
-    (hp : PlaneContraction A₀ F pair Complex.I u (I₀) j ζ)
-    (target : σ.Equiv (typeAt K.complexPoints τ).dual)
+    (R₀ : CompactPlaneRows C.degree (I₀) j (adjointAt K.complexPoints P.pairCoordinates)
+      (typeAt K.complexPoints μ) (typeAt K.complexPoints τ) ζ (planeSource (G.flag a) μ) Z.coaction)
     (torus : Fin (rank α β) → End ℂ V)
     (eigen : row.HasTorus torus)
     (b₀ : V →ₗ[ℂ] X →ₗ[ℂ] (Fin μ.dim → ℂ))
-    (hb : RowPairing A₀.rows.toLinearEquiv b₀ torus (spinWeightOp F pair Complex.I))
+    (hb : Function.Surjective (TensorProduct.lift b₀))
     (J : PlaneFibre C.degree u F pair Complex.I spin b₀ torus (planeSource (G.flag a) μ) Z.coaction)
     (rot : Fin (rank α β) → AlgebraicGroupLieAlgebra ℂ B)
     (hrot₀ : ∀ i, J.rotation i = tangentFunctional B (rot i))
@@ -188,7 +184,7 @@ theorem exceptional_on_ray (pr : Parameters C v x)
   exact G.family_of_strings Z ν ξ K C D₀ e T o pr gap hj orders hP h24 inner hcoord hz hμ
     hZ hf (hG a).surjective ζ (F₀.direction_real a hnz hperp _)
     (F₀.direction_compact a hnz hperp _) he H hH hh hpos k hrot hor u row F pair Complex.I
-    Complex.I_mul_I spin dim σ A₀ hp target torus eigen b₀ hb J rot hshift hrot₀ hrot₁ c hc hneg
+    Complex.I_mul_I spin dim R₀ torus eigen b₀ hb J rot hshift hrot₀ hrot₁ c hc hneg
     L R₂.root R₂.wall R₂.N R₂.hn R₂.hstage Y hy ho hχ hs
 
 #print axioms exceptional_on_ray

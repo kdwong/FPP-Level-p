@@ -1,5 +1,5 @@
 import SharedGK.Modules.Basic
-import AlgebraicFPP.PlaneFibre
+import AlgebraicFPP.PlaneCompactRows
 import ClassicalFPP.SectionSevenEvaluation
 
 /-! Compact detection from the restrictions to the stabilizer of the planes. -/
@@ -51,5 +51,43 @@ inductive RotatedRows (l : Fin r → ℕ) (I : Finset (Fin r)) (j : Fin r) (rot 
       (T : PlaneFibre l u F e Complex.I β basis torus c d)
       (ht : ∀ i, T.rotation i = rot i) :
       RotatedRows l I j rot α μ τ ζ c d
+  | leading {D G R V X : Type} [Group G] [Fintype D]
+      [AddCommGroup R] [Module ℂ R] [FiniteDimensional ℂ R]
+      [AddCommGroup X] [Module ℂ X] [FiniteDimensional ℂ X]
+      [AddCommGroup V] [Module ℂ V]
+      (u : V) (U : EvenRow l u) (F : CliffordAlgebra (form D) →ₐ[ℂ] End ℂ X)
+      (e : PairedAxes r D) (β : Representation ℂ G R) [IsIrreducible β]
+      (dim : finrank ℂ R * 2 ^ r = finrank ℂ X)
+      (torus : Fin r → End ℂ V) (eigen : U.HasTorus torus)
+      (basis : V →ₗ[ℂ] X →ₗ[ℂ] M) (span : Function.Surjective (TensorProduct.lift basis))
+      (T : PlaneFibre l u F e Complex.I β basis torus c d)
+      (ht : ∀ i, T.rotation i = rot i)
+      (φ : Dual ℂ M)
+      (weight : ∀ i v, φ (rowAction c (T.rotation i) v) = ((2*(l i:ℤ):ℤ):ℂ) * φ v)
+      (proj : j ∈ I → LeadingTerm.Projected α μ τ ζ φ) :
+      RotatedRows l I j rot α μ τ ζ c d
 
+theorem RotatedRows.apply {rot : Fin r → Dual ℂ B} {ζ : Dual ℂ A} {S : Prop}
+    (data : RotatedRows l I j rot α μ τ ζ c d)
+    (h : ∀ {D G R V X : Type} [Group G] [Fintype D]
+      [AddCommGroup R] [Module ℂ R] [FiniteDimensional ℂ R]
+      [AddCommGroup X] [Module ℂ X] [FiniteDimensional ℂ X]
+      [AddCommGroup V] [Module ℂ V]
+      (u : V) (U : EvenRow l u) (F : CliffordAlgebra (form D) →ₐ[ℂ] End ℂ X)
+      (e : PairedAxes r D) (β : Representation ℂ G R) [IsIrreducible β]
+      (dim : finrank ℂ R * 2 ^ r = finrank ℂ X)
+      (torus : Fin r → End ℂ V) (eigen : U.HasTorus torus)
+      (basis : V →ₗ[ℂ] X →ₗ[ℂ] M) (span : Function.Surjective (TensorProduct.lift basis))
+      (T : PlaneFibre l u F e Complex.I β basis torus c d)
+      (ht : ∀ i, T.rotation i = rot i),
+      CompactPlaneRows l I j α μ τ ζ c d → S) : S := by
+  cases data with
+  | mk u U F e β dim σ C P target torus eigen basis hp T ht =>
+    exact h u U F e β dim torus eigen basis hp.spans T ht
+      (.mk u U F e Complex.I Complex.I_mul_I β dim σ C P target torus eigen basis hp T)
+  | leading u U F e β dim torus eigen basis span T ht φ weight proj =>
+    exact h u U F e β dim torus eigen basis span T ht
+      (.leading u U F e β dim torus eigen basis span T φ weight proj)
+
+#print axioms RotatedRows.apply
 end ClassicalFPP.SectionSeven

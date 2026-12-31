@@ -86,24 +86,20 @@ theorem family_of_strings (pr : Parameters C v x)
     (k : Fin (rank α β) → H.h)
     (hrot : ∀ i, (k i).val = (2 : ℂ) • (D.h.incl (pairedPlane C.fit (B₁) i)).val)
     (hor : PlaneRotation.Oriented H (pp).parabolic (Z.action.comp (pp).projection) k)
-    {I Γ R H₀ E V X W : Type} [Group Γ] [Group H₀] [Fintype I]
+    {I Γ R V X : Type} [Group Γ] [Fintype I]
     [AddCommGroup R] [Module ℂ R] [FiniteDimensional ℂ R]
     [AddCommGroup X] [Module ℂ X] [FiniteDimensional ℂ X]
-    [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
-    [AddCommGroup E] [Module ℂ E]
+    [AddCommGroup V] [Module ℂ V]
     (u : V) (row : EvenRow C.degree u) (F : CliffordAlgebra (form I) →ₐ[ℂ] End ℂ X)
     (pair : PairedAxes (rank α β) I) (θ : ℂ) (square : θ * θ = -1)
     (spin : Representation ℂ Γ R) [IsIrreducible spin]
     (dim : finrank ℂ R * 2 ^ (rank α β) = finrank ℂ X)
-    {p : H₀ →* K.K} (σ : Representation ℂ K.K (W ⊗[ℂ] X))
-    (A₀ : Contraction p (adjointAt K.complexPoints P.pairCoordinates).dual
-      (typeAt K.complexPoints μ).dual σ E (I → ℂ) V X)
-    (hp : PlaneContraction A₀ F pair θ u (I₀) j ζ)
-    (target : σ.Equiv (typeAt K.complexPoints τ).dual)
+    (R₀ : CompactPlaneRows C.degree (I₀) j (adjointAt K.complexPoints P.pairCoordinates)
+      (typeAt K.complexPoints μ) (typeAt K.complexPoints τ) ζ (planeSource (G.flag a) μ) Z.coaction)
     (torus : Fin (rank α β) → End ℂ V)
     (eigen : row.HasTorus torus)
     (b₀ : V →ₗ[ℂ] X →ₗ[ℂ] (Fin μ.dim → ℂ))
-    (hb : RowPairing A₀.rows.toLinearEquiv b₀ torus (spinWeightOp F pair θ))
+    (hb : Function.Surjective (TensorProduct.lift b₀))
     (J : PlaneFibre C.degree u F pair θ spin b₀ torus (planeSource (G.flag a) μ) Z.coaction)
     (rot : Fin (rank α β) → AlgebraicGroupLieAlgebra ℂ B)
     (hshift : PlaneRotation.SmallShifts (fun i ↦ M.inclusion (rot i)))
@@ -135,12 +131,9 @@ theorem family_of_strings (pr : Parameters C v x)
       (F : PlaneFamily C x h j P K.complexPoints (fun u ↦ (mod₀) u a) (fun u ↦ obj (J u)) μ τ),
       J origin = Y ∧ SectionFive.ResidualSigns (P.pairCoordinatesConjugation F.family.real)
         (obj Y) μ τ := by
-  have R₀ : CompactPlaneRows C.degree (I₀) j (adjointAt K.complexPoints P.pairCoordinates)
-      (typeAt K.complexPoints μ) (typeAt K.complexPoints τ) ζ (planeSource (G.flag a) μ) Z.coaction :=
-    .mk u row F pair θ square spin dim σ A₀ hp target torus eigen b₀ hb J
   obtain ⟨d,hd,hY⟩ := hs
   have pl := pr.planes gap
-  have hp₀ := G.positive_orbit Z ν ξ K a hZ J row eigen hb.spans square
+  have hp₀ := G.positive_orbit Z ν ξ K a hZ J row eigen hb square
     (fun i ↦ (pl.degrees i).1) _ (fun i ↦ by rw [hrot₀]; exact (Z.differential _).symm)
     hshift (G.occurs Z ν ξ K d a origin origin _ hY ho)
   let S := PlaneFibre.of_separation C.fit (B₁) (T₁) (pp).compact.coordinate J hp₀ (fun i ↦ by
@@ -152,7 +145,7 @@ theorem family_of_strings (pr : Parameters C v x)
   have hsub := subquotient_moving_first K L root.forward pl orders
     (G.determines Z ν ξ hf a origin) hl _ hy' ho ⟨d,hd,hY⟩ hm N hn hstage
   obtain ⟨Wt⟩ := G.inducing_on_strings Z ν ξ K a hZ hproj ζ hr hk hζ H hH hh hpos
-    J row eigen hb.spans square (fun i ↦ (pl.degrees i).1) k (fun i ↦ by
+    J row eigen hb square (fun i ↦ (pl.degrees i).1) k (fun i ↦ by
       rw [hrot₀]
       exact plane_tangent_action Z (G.flag a) H hh (k i) _ (hrot₁ i)) hor hy' hχ hl.1 hsub
   exact G.exceptional_family Z ν ξ K C D₀ e T o pr gap hj orders hP h24 inner hcoord hz hμ
