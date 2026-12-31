@@ -46,6 +46,7 @@ inductive Simultaneous : Prop where
       (H : CompactRealization B) (hc : ∀ x : ℂ ⊗[ℝ] B, x*x=x → x=0 ∨ x=1)
       (π : (A₁) →ₐc[ℂ] (ℂ ⊗[ℝ] B)) (hπ : Function.Surjective π)
       (a : TauCeti.Comodule ℂ (ℂ ⊗[ℝ] B) ((ι) → ℂ)) (ha : Special a)
+      (range : ∀ Y : Matrix (ι) (ι) ℂ, (∃ D, deriv a D = Y) ↔ Yᵀ = -Y)
       (t : ∀ D, deriv c (coordinateTangentMap π D) = P.spread (deriv a D))
       (e : ∀ p, array c (pointPullback π p) = P.along (array a p)) : Simultaneous
 
@@ -71,7 +72,15 @@ theorem of_subgroup {B : Type} [CommRing B] [HopfAlgebra ℝ B] [Algebra.FiniteT
     exact ⟨E,(congrArg (deriv c) hE).trans hD⟩
   obtain ⟨a,ha,t,e⟩ := P.special_factor c π H.algebraicPoints hc
     H.linearlyReductive hi hj hm hL r ht
-  exact .of_group H hc π hπ a ha t e
+  refine .of_group H hc π hπ a ha ?_ t e
+  intro Y
+  constructor
+  · rintro ⟨D,rfl⟩
+    obtain ⟨M,hM,h⟩ := hm D
+    rw [P.spread_faithful ((t D).symm.trans h),hM]
+  intro hY
+  obtain ⟨D,hD⟩ := hL Y hY
+  exact ⟨D,P.spread_faithful ((t D).symm.trans hD)⟩
 
 theorem simultaneous_lift (K : CompactRealization A₀)
     (hi : Function.Injective (deriv c)) (hk : ∀ D, (deriv c D)ᵀ = -deriv c D)
