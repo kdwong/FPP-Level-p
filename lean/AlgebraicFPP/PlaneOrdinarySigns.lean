@@ -96,7 +96,7 @@ theorem exceptional_family (pr : Parameters C v x)
         V.IsIrreducible → i ≫ p = 𝟙 V →
         D.IsLowest (O.induction.obj V).coaction μ →
         O.Restricts i p (L.operator u d a (root.forward u d a (hd.forward a))) ∧
-        O.ByGrouping i D (par u) (L.operator u d (SignedOrder.opposite d)
+        O.PositiveRestriction i D (L.operator u d (SignedOrder.opposite d)
           (root.forward u _ _ (hd.forward _))))
     (Y : HC.{0} ρ.pair) (hy : Simple Y) (ho : μ.Occurs (obj Y).coaction)
     (hs : ∃ d, Dominant (par origin) d ∧ IsSubquotient (obj Y) ((mod₀) origin d)) :

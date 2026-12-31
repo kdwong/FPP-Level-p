@@ -59,8 +59,7 @@ omit [IsKilling ℂ (ℂ ⊗[ℝ] g)] in
 /-- A natural identity on the full coefficient implies the identity
 on each direct summand. An isomorphism is allowed on the target,
 including a comparison on the zero block. -/
-theorem positive_stages (hip : i ≫ p = 𝟙 U)
-    (hχ : χ.value.val = 1)
+theorem restrict_in_stages (hip : i ≫ p = 𝟙 U)
     (he : ∀ X, (evals) X L.data L.χ)
     (W : Representations.{0} Q ⥤ Representations.{0} P.pairCoordinates)
     (b : (outer).obj (c₀) ⟶ W.obj (c₀))
@@ -69,12 +68,8 @@ theorem positive_stages (hip : i ≫ p = 𝟙 U)
     (w : W.obj (c₀) ≅ M t u)
     (f : M t d ⟶ M t u)
     (h : f = L.e.hom ≫ (Classical.choose (he N.Z)).hom ≫ b ≫ w.hom)
-    (G : ParityTensor.Grouping U (c₁))
-    (hs : ParityTensor.Full G.small.T G.small.d)
-    (hl : ParityTensor.Full G.large.T G.large.d)
-    {y : Fin r → ℝ}
-    (hp : StrictAfterGrouping y d → (c₁).IsIrreducible → PositiveImage.Retains D b') :
-    L.ByGrouping i D y f := by
+    : ∃ (e : L.induction.obj U ≅ (outer).obj (c₁)) (inc : W.obj (c₁) ⟶ M t u),
+      Function.Injective (linearMap inc) ∧ L.incl i ≫ f = e.hom ≫ b' ≫ inc := by
   let e := Classical.choose (he U)
   let e₀ := Classical.choose (he N.Z)
   have nat : e.hom ≫ (outer).map ((inner).map i) = L.induction.map i ≫ e₀.hom :=
@@ -94,6 +89,31 @@ theorem positive_stages (hip : i ≫ p = 𝟙 U)
       e.hom ≫ b' ≫ W.map ((inner).map i) ≫ w.hom
     rw [Category.assoc,Iso.inv_hom_id_assoc,← Category.assoc,← nat,Category.assoc,
       ← Category.assoc ((outer).map _),hi,Category.assoc]
+  exact ⟨e,inc,inj,formula⟩
+
+#print axioms restrict_in_stages
+
+omit [IsKilling ℂ (ℂ ⊗[ℝ] g)] in
+/-- A natural identity on the full coefficient implies the identity
+on each direct summand. An isomorphism is allowed on the target,
+including a comparison on the zero block. -/
+theorem positive_stages (hip : i ≫ p = 𝟙 U)
+    (hχ : χ.value.val = 1)
+    (he : ∀ X, (evals) X L.data L.χ)
+    (W : Representations.{0} Q ⥤ Representations.{0} P.pairCoordinates)
+    (b : (outer).obj (c₀) ⟶ W.obj (c₀))
+    (b' : (outer).obj (c₁) ⟶ W.obj (c₁))
+    (hi : (outer).map ((inner).map i) ≫ b = b' ≫ W.map ((inner).map i))
+    (w : W.obj (c₀) ≅ M t u)
+    (f : M t d ⟶ M t u)
+    (h : f = L.e.hom ≫ (Classical.choose (he N.Z)).hom ≫ b ≫ w.hom)
+    (G : ParityTensor.Grouping U (c₁))
+    (hs : ParityTensor.Full G.small.T G.small.d)
+    (hl : ParityTensor.Full G.large.T G.large.d)
+    {y : Fin r → ℝ}
+    (hp : StrictAfterGrouping y d → (c₁).IsIrreducible → PositiveImage.Retains D b') :
+    L.ByGrouping i D y f := by
+  obtain ⟨e,inc,inj,formula⟩ := L.restrict_in_stages i p O I χ hip he W b b' hi w f h
   exact ⟨{ B := B, n := n, Q := Q, Z := (c₁), comparison := G, F := O, χ := χ, trivial := hχ, e := e, W := W.obj (c₁), b := b', inc := inc, injective := inj, formula := formula },hs,hl,hp⟩
 
 #print axioms positive_stages

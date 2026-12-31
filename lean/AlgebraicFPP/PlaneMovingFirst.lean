@@ -82,7 +82,7 @@ theorem subquotient_moving_first (pl : Planes m l x h)
         U.IsIrreducible → i ≫ p = 𝟙 U →
         D.IsLowest (L.induction.obj U).coaction μ →
         L.Restricts i p (B.operator t d a (reg t d a (hd.forward a))) ∧
-        L.ByGrouping i D (par t) (B.operator t d (SignedOrder.opposite d)
+        L.PositiveRestriction i D (B.operator t d (SignedOrder.opposite d)
           (reg t _ _ (hd.forward _)))) :
 
     IsSubquotient Y (M origin a) := by
@@ -91,8 +91,7 @@ theorem subquotient_moving_first (pl : Planes m l x h)
   obtain ⟨L,hL⟩ := hstage origin d hd hsort
   obtain ⟨U,i,p,hU,hip,hμ⟩ := N.select hE hl
   have ho' := dominant_subquotient B reg hd₀ hd hY
-  have hg := (hL U i p hU hip (L.lowest hn hμ)).2
-  have hpos := L.positive_of_grouping i (line_nonneg pl origin) hd hU hg
+  have hpos := (hL U i p hU hip (L.lowest hn hμ)).2
   let z := SignedOrder.opposite d
   exact L.transfer_constituent i K hn hμ hy ho' ho hm _
     (B.operator origin d a (reg origin d a (hd.forward a)))

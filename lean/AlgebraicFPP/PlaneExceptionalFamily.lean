@@ -72,13 +72,14 @@ theorem family_of_grouping (pr : Parameters C v x) (exceptional : Exceptional (c
         U.IsIrreducible → i ≫ p = 𝟙 U →
         D.IsLowest (L.induction.obj U).coaction μ →
         L.Restricts i p (B.operator t d a (reg t d a (hd.forward a))) ∧
-        L.ByGrouping i D (par t) (B.operator t d (SignedOrder.opposite d)
+        L.PositiveRestriction i D (B.operator t d (SignedOrder.opposite d)
           (reg t _ _ (hd.forward _)))) :
     ∃ L : PlaneFamily C x h j P K.complexPoints (fun t ↦ M t a) J μ τ,
       L.family = F ∧ ResidualSigns (P.pairCoordinatesConjugation F.real) (J origin) μ τ := by
   have pl := pr.planes exceptional
-  obtain ⟨L⟩ := grouped_deformation K R B reg pl hj.toFirstDegree H hE hfin hcross
-    hw hl hj.moves F test N hn hstage
+  obtain ⟨L⟩ := deformation_of_stages K R B reg pl hj.toFirstDegree H hE hfin hcross
+    hw hl (fun t ↦ ⟨F.irreducible t,F.subquotient t,F.lowest t⟩)
+    (plane_multiplicity K R pl hj.moves F test) N hn hstage
   exact ⟨⟨F,hi,test,L⟩,rfl,F.exceptional_deformation pl hj.toFirstDegree hj.moves hi test L⟩
 
 #print axioms family_of_grouping

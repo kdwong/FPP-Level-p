@@ -73,7 +73,7 @@ theorem family_from_standard_order (pr : Parameters C v x) (exceptional : Except
         U.IsIrreducible → i ≫ p = 𝟙 U →
         D.IsLowest (L.induction.obj U).coaction μ →
         L.Restricts i p (B.operator t d a (Hroot.forward t d a (hd.forward a))) ∧
-        L.ByGrouping i D (par t) (B.operator t d (SignedOrder.opposite d)
+        L.PositiveRestriction i D (B.operator t d (SignedOrder.opposite d)
           (Hroot.forward t _ _ (hd.forward _)))) :
 
     ∃ (J : Ray → HC.{0} ρ.pair)

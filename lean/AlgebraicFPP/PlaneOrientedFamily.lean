@@ -124,7 +124,7 @@ theorem family_of_strings (pr : Parameters C v x)
         V.IsIrreducible → i ≫ p = 𝟙 V →
         D.IsLowest (O.induction.obj V).coaction μ →
         O.Restricts i p (L.operator u d a (root.forward u d a (hd.forward a))) ∧
-        O.ByGrouping i D (par u) (L.operator u d (SignedOrder.opposite d)
+        O.PositiveRestriction i D (L.operator u d (SignedOrder.opposite d)
           (root.forward u _ _ (hd.forward _))))
     (Y : HC.{0} ρ.pair) (hy : Simple Y) (ho : μ.Occurs (obj Y).coaction)
     (hχ : ∃ C : PositiveCartan (ℂ ⊗[ℝ] g), C.HasRealInfinitesimalCharacter (obj Y).action)

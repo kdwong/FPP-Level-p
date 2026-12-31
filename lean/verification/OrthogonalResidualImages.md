@@ -414,6 +414,26 @@ For positive $u$, let $v_0$ be a nonzero vector in the kernel of the relative op
 
 The occurrences in the Langlands image and the analytic statements in this proposition are explicit hypotheses. Application of the listed external results requires the corresponding identifications of the inducing representations and of the normalized operators.
 
+## The restriction to a tempered summand
+
+Let $x(v)$ be the exceptional deformation and let $d$ be a dominant order at $v$. Separate the zero coordinates of $x(v)$ first and group the equal positive coordinates afterwards. The first induction at relative parameter zero is independent of $v$. The second has as its target Levi the centralizer of $H(x(v))$.
+
+**Lemma.** Suppose that all nonzero entries of $x(v)$ are distinct. Every irreducible summand of the first zero induction remains irreducible under the second induction at zero.
+
+**Proof.** The signed eigenspaces of the grading after the first step are precisely those of $H(x(v))$. Indeed, two signed coordinates are equal only if they have identical indices and signs or if both are zero. The compact stabilizers therefore coincide, including their components, by [PlaneEqualStabilizers](../AlgebraicFPP/PlaneEqualStabilizers.lean). The relative parabolic projection is surjective by the two projection identities in stages. Evaluation is surjective by compact reciprocity. Its kernel is zero since every compact translate of a vector in the kernel has zero evaluation. Under this bijection the Lie action differs from the given one by a scalar functional, which leaves invariant subspaces unchanged. This proves the assertion by [PlaneSameCompact](../AlgebraicFPP/PlaneSameCompact.lean) and [PlaneStationarySimple](../AlgebraicFPP/PlaneStationarySimple.lean). $\square$
+
+**Proposition.** Assume the full linear and residual product identifications of [PlaneCoupledBlocks](../AlgebraicFPP/PlaneCoupledBlocks.lean) for the equal positive blocks, including the stated hypotheses on the full linear induction. Then the second induction is irreducible on the selected simple summands for all $v\geq0$. If a moving coordinate $i$ and a fixed coordinate $j$ coincide, their degrees satisfy $\ell_i+2<\ell_j$.
+
+**Proof.** In the absence of a positive coincidence use the lemma. Otherwise enumerate the positive coordinates, keeping their actual exponents as block labels. Each degree is at least two. The mixed-parity assertion of [PlaneMixedInduction](../AlgebraicFPP/PlaneMixedInduction.lean) applies with the residual action and yields [PlanePositiveBlocks](../AlgebraicFPP/PlanePositiveBlocks.lean). The degree inequality follows from
+$$
+(\ell_i-\ell_j+2)/2 < x_i+v-x_j = 0.
+$$
+See [PlanePositiveCollision](../AlgebraicFPP/PlanePositiveCollision.lean). $\square$
+
+The comparison of the sorted induction with its realization in stages preserves evaluation at the identity by [PlaneSortedEvaluation](../AlgebraicFPP/PlaneSortedEvaluation.lean). Naturality and a split inclusion of a summand give both the commutative square for the partial sort and an injective map on the target of the positive long operator. [PlaneOrderedIntegrals](../AlgebraicFPP/PlaneOrderedIntegrals.lean) and [PlaneRayRestriction](../AlgebraicFPP/PlaneRayRestriction.lean) give the two comparisons simultaneously. The positivity condition concerns precisely the roots outside the grouped Levi.
+
+Finally [PlaneMixedRay](../AlgebraicFPP/PlaneMixedRay.lean) combines these results with the wall comparisons. The theorem `exceptional_on_ray` in [PlaneMixedFamily](../AlgebraicFPP/PlaneMixedFamily.lean) deduces the family and residual signs for the specified module at the origin. Its assumptions include the compact tensor and string data, an initial dominant ordinary subquotient, the positive-block identifications, the Hermitian criterion and the stated hypotheses on standard integrals. It does not by itself construct the inducing representations of an arbitrary retained factor.
+
 ## Scope of the two remaining hypotheses
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
