@@ -299,6 +299,33 @@ Thus the [regularity test](../AlgebraicFPP/PlaneRegularCone.lean) need only be a
 
 **Proof.** Both composites in the naturality square have the same evaluation, by the two counit identities. [Uniqueness in Frobenius reciprocity](../AlgebraicFPP/PlaneStagedNaturality.lean) gives equality. For inclusion $i$ and retraction $p$, commute the comparison with the [projector](../AlgebraicFPP/PlaneNaturalStages.lean) $ip$. Apply the preceding naturality square to $i$ and commute the positive integral past the induced inclusion. The [resulting map on the target](../AlgebraicFPP/PlaneLongStages.lean) has left inverse given by the inverse isomorphism followed by induction of $p$. $\square$
 
+### The four-dimensional exchange in Lemma 7.4
+
+**Proposition.** Suppose $L=l_i\geq k=l_t\geq 2$. Let $\phi$ be evaluation at the identity on the intermediate ordinary induction with real exchange parameter $y\geq0$. Assume the two discrete-series strings have absolute weights $L+2n$ and $k+2m$, where $n,m\geq0$. Retain the other circle weights in (17). Assume the standard operator is injective at zero and does not kill a highest vector of a least compact type for $y>0$. For either order of the two planes, a vector of the tested compact type in the kernel with nonzero evaluation forces
+$$
+L\leq l_j,\qquad 2y=L-k+2 .
+$$
+In particular there is no such vector at a moving crossing in the complementary product or in the sorting product.
+
+**Proof.** Choose oriented isotropic coordinates on the two planes and index the basis by $0,1,2,3$. Write $E_{ij}$ for the matrix units. Put
+$$
+X=E_{03}-E_{21},\quad Y=E_{30}-E_{12},\quad
+U=E_{02}-E_{31},\quad V=E_{20}-E_{13}.
+$$
+Take a simultaneous weight vector $v$ detected by evaluation and orient the circles so that the weights are positive. The compact weight bound and the parity of the two strings give weight $(L,k)$, $Xv=0$ and $U^2v=0$. The same bound gives $L\leq l_j$ if $Uv\ne0$. The norm comparison in `exchange_lowest` gives $w=Uv\ne0$ and $\phi(Vw)=b\phi(v)$, where $a=L+k$ and $b=L-k+2$, since $bv-Vw$ is highest of weight $(L,k)$.
+
+Set $M=\operatorname{diag}(1,1,-1,-1)$, $P=E_{13}+E_{20}$, $N=E_{03}+E_{21}$, $R=E_{02}+E_{31}$, $Q=2E_{23}$ and $Z=2E_{01}$. The grading is $\sigma M$ for $\sigma=\pm1$. Its nilradical is a single $2$-by-$2$ block with eigenvalue $2$, so its half-trace is $4$. The vector
+$$
+b(b-1)(aP+QY)w-(b-1)(aM+2NY)Vw-(aR-ZY)V^2w
+$$
+is highest of weight $(L,k)$ and lies in the kernel. Its evaluation is
+$$
+\sigma a(b-1)(b-2y)\phi(Vw).
+$$
+Indeed $Yw$ and $YV^2w$ evaluate to zero by the two lower bounds on absolute weights. This proves $b=2y$. In a sorting inversion the fixed degree exceeds the moving degree, which is at least $l_j$. At a complementary crossing the strict inequality from (16) excludes $2y=b$ whenever $L\leq l_j$. $\square$
+
+`PlaneExchange.evaluation_kernel` proves the resulting vanishing for a compact map into the kernel. The hypotheses specify a four-dimensional placement, compatibility of the rotations, the ordinary character on the grading element and the lowest-type action. The calculation of the nilradical and both signs of the normalized evaluation are internal to the proof.
+
 ## Scope of the two remaining hypotheses
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
