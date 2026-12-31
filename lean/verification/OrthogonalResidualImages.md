@@ -635,6 +635,20 @@ Select the summand by the initial lowest type. The compact restriction of its pr
 
 The initial correspondence, the lowest-type condition and the ordinary induction results in this proposition must be supplied for the representations in question.
 
+## The fine coefficient and the lowest type in §7.1
+
+**Proposition.** Suppose the signature has row dimensions $c+d,c$, with $c>0$ and $d\in\{0,1\}$. Choose a regular positive split grading and the spin type on the two rows. Under the signature action and connectedness hypotheses of [the stabilizer calculation](../AlgebraicFPP/PrincipalStabilizer.lean), every irreducible compact constituent of its restriction to the centralizer of the grading is one-dimensional.
+
+**Proof.** On the two lines of the $i$th paired axis the orthogonal matrix of a centralizing element has the same eigenvalue $s_i$, where $s_i^2=1$. Consequently the infinitesimal rotations in the $ij$ planes of the two rows both transform by $s_i s_j$. Their product commutes with the stabilizer. On the spin tensor the simultaneous half-turn is four times this product, with the signs of the half-turns fixed by the two row conventions. These half-turns generate the paired even sign changes by [pairing the negative entries](../AlgebraicFPP/PrincipalPairedTurns.lean).
+
+The simultaneous eigenspaces for the paired signs in the dual spin tensor have dimension at most one. They are stable under the stabilizer by [covariance](../AlgebraicFPP/PrincipalSimultaneous.lean). A nonzero map of a simple constituent into the spin type has nonzero pairing with some such eigenvector. The kernel of this functional is invariant and proper, hence zero. This proves [the assertion](../AlgebraicFPP/PrincipalFineType.lean). $\square$
+
+**Corollary.** Suppose that a simple subquotient of this principal series contains the prescribed spin type, under the signature, compact torus and norm hypotheses of [the minimum calculation](../AlgebraicFPP/PrincipalMinimum.lean). The type is lowest in the full principal series.
+
+**Proof.** The nontrivial central half-turn acts by a scalar on the inducing line. Occurrence fixes this scalar to be $-1$, so all compact types of the series have half-integral coordinates. The [norm comparison](../AlgebraicFPP/PrincipalTypeNorm.lean) attains the minimum at the prescribed coordinates of absolute value $1/2$. $\square$
+
+For the irreducible module itself, [the lowest weight calculation](../AlgebraicFPP/PrincipalSpinWeight.lean) and [the projection calculation](../AlgebraicFPP/PrincipalZeroProjection.lean) give the fine weight and its zero projection. The choice of [orientation](../AlgebraicFPP/PrincipalFrameOrder.lean) leaves the short side unchanged.
+
 ## Scope of the two remaining hypotheses
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
