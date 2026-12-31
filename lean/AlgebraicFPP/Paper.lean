@@ -10,7 +10,7 @@ import AlgebraicFPP.ClassicalCases
 import AlgebraicFPP.GoodRangeAllPairs
 import AlgebraicFPP.SymplecticGoodRange
 import AlgebraicFPP.CompactGoodRange
-import AlgebraicFPP.OrthogonalResidualImages
+import AlgebraicFPP.OrthogonalDescent
 import AlgebraicFPP.SplitSymplecticTheorem
 import AlgebraicFPP.QuaternionicSymplecticTheorem
 import AlgebraicFPP.StarOriginalTheorem
@@ -57,7 +57,7 @@ theorem theorem11_of_classical_cases (H : ClassicalLinearRealGroup G)
     (hord : SectionFour.OrdinaryCorrespondenceStatement HasSplitParameter scalarDiscreteParameter)
     (hQuaternionicKS : SectionFive.QuaternionicStandardIntertwinersStatement.{0})
     (hord₅ : SectionFive.OrdinaryCorrespondenceStatement)
-    (hproj : OrthogonalResidualImages)
+    (hproj : OrthogonalImagesByDescent)
     (hR : OrthogonalLabelCharacters) (hQ : QuaternionicAngularCharacters) :
     LeftTheorem11 G H := by
   have hu : UnitaryRealizations := unitary_realizations
@@ -77,7 +77,7 @@ theorem theorem11_of_classical_cases (H : ClassicalLinearRealGroup G)
       exact SectionFive.theorem11_quaternionic H hQuaternionicKS hn e
         hu hord₅ (ClassicalGoodRange.quaternionic hkv.right _ _)
   | orthogonal order hδ e =>
-      exact theorem11_signature_of_images order hδ e hu.summands hkv.all_pairs hproj
+      exact theorem11_signature_by_descent order hδ e hu.summands hkv.all_pairs hproj
   | orthogonalStar M =>
       refine InvariantDifferentials.theorem11_star (H := H) LieEquiv.refl P M ?_ hu.summands
       intro _ B _ _ _ Q K hr hk

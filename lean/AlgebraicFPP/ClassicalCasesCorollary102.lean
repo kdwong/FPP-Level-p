@@ -32,7 +32,7 @@ theorem corollary102_of_classical_cases (F : ClassicalFactor) (L : List Classica
     (hord : SectionFour.OrdinaryCorrespondenceStatement HasSplitParameter scalarDiscreteParameter)
     (hQuaternionicKS : SectionFive.QuaternionicStandardIntertwinersStatement.{0})
     (hord₅ : SectionFive.OrdinaryCorrespondenceStatement)
-    (hproj : OrthogonalResidualImages)
+    (hproj : OrthogonalImagesByDescent)
     (hR : OrthogonalLabelCharacters) (hQ : QuaternionicAngularCharacters)
     {A : Type} [CommRing A] [HopfAlgebra ℝ A] [Algebra.FiniteType ℂ (ℂ ⊗[ℝ] A)] :
     let M := ProductFactor.finiteProduct F.factor (L.map ClassicalFactor.factor)

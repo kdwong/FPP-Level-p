@@ -135,7 +135,8 @@ lemmas for each family. The hypotheses of the conditional results remain explici
 
 -- 7.5
 #print axioms ClassicalFPP.SectionSeven.lemma75
-#print axioms ClassicalFPP.SectionSix.theorem11_signature_of_images
+#print axioms ClassicalFPP.SectionSix.firstLevel_by_descent
+#print axioms ClassicalFPP.SectionSix.theorem11_signature_by_descent
 
 -- 8.1
 #print axioms ClassicalFPP.ABPTV.lemma81
