@@ -279,6 +279,26 @@ The relative character at this step is trivial. The outer character has differen
 
 A strict inequality between weights of $H(y(t))$ remains strict for $H(d^0(y(t)))$. The corresponding [parabolic inclusions and projections](../AlgebraicFPP/PlaneCollectFlags.lean) give the stated relative parabolic. The [relative trace](../AlgebraicFPP/PlaneInnerTrace.lean) is the trace on its positive subspace. The [split projection](../AlgebraicFPP/PlaneStationaryInduction.lean) gives the asserted differential, which extends to the outer parabolic by [Killing orthogonality](../AlgebraicFPP/PlaneCoarseCharacter.lean). Thus the difference of the two differentials on the finer parabolic vanishes. The compact characters are trivial. Applying [induction in stages with evaluation](../AlgebraicFPP/PlaneFlagRefinement.lean) proves the [first comparison](../AlgebraicFPP/PlaneStationaryStage.lean) and the [second comparison](../AlgebraicFPP/PlaneOrderedBlocks.lean). For the decomposition into simple summands the first comparison uses the finite dimensionality of the commuting algebra and the existence of invariant complements. $\square$
 
+### Split axes and crossed coroots
+
+Choose a real orthonormal frame on each compact row. Pair disjoint sets of the same positive size on the two rows. For the $i$th set let $H_i$ be the sum of the symmetric off-diagonal matrices exchanging the matched vectors. Put $H(z)=\sum_i z_iH_i$. A line has one matched pair, a plane has two. Assume the signature action, the signature Cartan involution and connectedness of the compact group.
+
+**Proposition.** These axes satisfy the simultaneous decomposition above. Write $B$ for the Killing form and $n=B(H_i,H_i)$ for the common squared length. Suppose $\beta$ is a nonzero weight of the simultaneous adjoint action. Write $\beta_i=\beta(e_i)$ and $q=\sum_i\beta_i^2$. For any $k>0$, the character with differential $kn^{-1}B(H(z),-)$ takes the value
+$$
+\frac{2k}{q}\,\beta(z)
+$$
+on the coroot. In particular, each forward crossing in the signed order has nonnegative crossed parameter. The parameter vanishes precisely on the corresponding wall.
+
+**Proof.** The [defining representation](../AlgebraicFPP/PlaneSignatureAction.lean) intertwines the compact action with conjugation. For each matched pair the sum and difference of the two vectors give the eigenspaces with opposite eigenvalues. The remaining vectors give eigenvalue zero. The resulting [simultaneous projections](../AlgebraicFPP/PlaneSignatureDecomposition.lean) are independent of the parameter. Flipping a single vector negates the corresponding elementary exchange and fixes the others. Permutations of matched pairs identify their squared lengths. [Invariance of the Killing form](../AlgebraicFPP/PlaneKillingSum.lean) therefore gives orthogonality and equality of the squared lengths.
+
+A nonzero matrix entry of a joint eigenvector identifies $\beta$ with the [difference of two weights](../AlgebraicFPP/PlaneActualRoot.lean) in the defining representation. By orthogonality its [coroot](../AlgebraicFPP/PlaneActualCoroot.lean) is $H(2\beta_i/q)$. The [Killing pairing](../AlgebraicFPP/PlaneKillingCoroot.lean) gives the displayed formula. The [signed order](../AlgebraicFPP/PlaneForwardCharacter.lean) gives $\beta(z)\geq 0$ at a forward crossing, and $2k/q>0$. This proves the assertion. $\square$
+
+Thus the [regularity test](../AlgebraicFPP/PlaneRegularCone.lean) need only be applied to roots which actually occur. Analytic regularity on the closed cone and dependence on the crossed parameters are the external input of item 14.
+
+**Proposition.** The evaluation-preserving isomorphism for the two successive inductions is natural in the coefficient. If the comparison between two orders commutes with all endomorphisms of the common zero-exponent coefficient, it restricts to every direct summand. If the long operator factors on the full coefficient through the positive integral and an isomorphism on the target, and the positive integral commutes with the inclusion of a summand, the restricted long operator factors through the positive integral on that summand followed by an injection.
+
+**Proof.** Both composites in the naturality square have the same evaluation, by the two counit identities. [Uniqueness in Frobenius reciprocity](../AlgebraicFPP/PlaneStagedNaturality.lean) gives equality. For inclusion $i$ and retraction $p$, commute the comparison with the [projector](../AlgebraicFPP/PlaneNaturalStages.lean) $ip$. Apply the preceding naturality square to $i$ and commute the positive integral past the induced inclusion. The [resulting map on the target](../AlgebraicFPP/PlaneLongStages.lean) has left inverse given by the inverse isomorphism followed by induction of $p$. $\square$
+
 ## Scope of the two remaining hypotheses
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
