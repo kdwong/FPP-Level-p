@@ -60,12 +60,13 @@ theorem common_wall (hs : Wall.Point a b p q z) (hd : w d p < w d q)
     ∃ O : NormalizedData P.pairCoordinates (M (F.H z)),
       IsFlag P (u (F.H z)) (F.H z) O ∧
       ∃ χ : PairCharacter O.parabolicData.parabolicPair, χ.value.val = 1 ∧
+        (∀ X, χ.differential X = k * κ (F.H y) X.val) ∧
         Nonempty (RelativeSide F d u₀ Z ht ν χ) ∧
         Nonempty (RelativeSide F (-d) (-u₀) Z ht ν' χ) := by
   obtain ⟨O,S⟩ := F.outer z K hr z (fun _ _ ↦ Iff.rfl)
   obtain ⟨f,hf⟩ := F.restriction c z
   obtain ⟨χ,hχ,hy⟩ := F.outer_character z S k y (hs.central he)
-  refine ⟨O,S,χ,hχ,F.relative_side D S Z ht ν χ hs hd (F.levi_coact z) hf k u₀ x y
+  refine ⟨O,S,χ,hχ,hy,F.relative_side D S Z ht ν χ hs hd (F.levi_coact z) hf k u₀ x y
     (F.fixes c y) hν hχ hx hy hk,F.relative_side E S Z ht ν' χ hs.swap ?_
       (F.levi_coact z) hf k (-u₀) x y (F.fixes c y) hν' hχ hx' hy ?_⟩
   · simpa only [Wall.entry,Pi.neg_apply,mul_neg,neg_lt_neg_iff] using hd

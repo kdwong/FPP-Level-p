@@ -59,6 +59,7 @@ structure RelativeSide (F : SplitMatrices P r J) (d : Fin r → ℝ) (u₀ : ℂ
     (ν : PairCharacter N.parabolicData.parabolicPair)
     (χ : PairCharacter O.parabolicData.parabolicPair) where
   inner : NormalizedData Q M
+  nest : FlagRefinement N O inner
   meets : inner.MeetsCompact
   H : inner.parabolicData.parabolic
   value : H.val.val = F.H d
@@ -71,6 +72,7 @@ structure RelativeSide (F : SplitMatrices P r J) (d : Fin r → ℝ) (u₀ : ℂ
   parameter : PairCharacter inner.parabolicData.parabolicPair
   trivial : parameter.value.val = 1
   height : parameter.differential H = 2*u₀
+  parameter_sum : ∀ X, parameter.differential (nest.down X) + χ.differential (nest.inc X) = ν.differential X
   evaluation : O.StagedEvaluation inner P.preservesBracket ht χ parameter Z N ν
 
 include R S in
@@ -87,9 +89,9 @@ theorem relative_side (hs : Wall.Point a b p q z) (hd : w d p < w d q)
     Nonempty (RelativeSide F d u₀ Z ht ν χ) := by
   obtain ⟨I,hI,⟨L⟩⟩ := F.induce_inside R S hs.left ha e
   obtain ⟨H,hH,hπ,hq,hr⟩ := F.relative_grading R hI S.centralizer hs hd
-  obtain ⟨ξ,hξ,he,hE⟩ := F.relative_evaluation R hI L Z ht k x y hfix ν χ hν hχ hx hy
-  refine ⟨I,L.inner,H,hH,hπ,hq,hr,F.relative_inclusion R hI S,
-    F.relative_lift R hI S.centralizer,ξ,hξ,?_,hE⟩
+  obtain ⟨ξ,hξ,he,hcoh,hE⟩ := F.relative_evaluation R hI L Z ht k x y hfix ν χ hν hχ hx hy
+  refine ⟨I,L,L.inner,H,hH,hπ,hq,hr,F.relative_inclusion R hI S,
+    F.relative_lift R hI S.centralizer,ξ,hξ,?_,hcoh,hE⟩
   rw [he,hH,hk]
 
 #print axioms relative_side

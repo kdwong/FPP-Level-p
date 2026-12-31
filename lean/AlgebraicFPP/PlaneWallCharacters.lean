@@ -59,6 +59,7 @@ theorem relative_evaluation (Z : Representations.{0} M)
     (hy : ∀ X, χ.differential X = k * κ (F.H y) X.val) :
     ∃ ξ : PairCharacter I.parabolicData.parabolicPair, ξ.value.val = 1 ∧
       (∀ X, ξ.differential X = k * κ (F.H x) X.val.val - k * κ (F.H y) X.val.val) ∧
+      (∀ X, ξ.differential (T.down X) + χ.differential (T.inc X) = ν.differential X) ∧
       O.StagedEvaluation I P.preservesBracket ht χ ξ Z N ν := by
   have hz : ∀ X ∈ V, ⁅F.H y,X⁆ = 0 := by
     rw [R.centralizer]
@@ -72,7 +73,11 @@ theorem relative_evaluation (Z : Representations.{0} M)
     fun X ↦ ⟨⟨X.val,hm X.property⟩,Subtype.ext (R.fixed ⟨X.val,hm X.property⟩ X.property)⟩
   have hv : F.H a.val ∈ V := by rw [R.centralizer]; exact lie_self _
   obtain ⟨ξ,hξ,he⟩ := FlagRefinement.relative_character (F := N) I ⟨F.H a.val,hm hv⟩ R.radical hu ν ψ hν hψ
-  refine ⟨ξ,hξ,?_,T.stages P.preservesBracket ht Z ν χ ξ hν hχ hξ ?_⟩
+  have hcoh (X : N.parabolicData.parabolic) :
+      ξ.differential (T.down X) + χ.differential (T.inc X) = ν.differential X := by
+    exact (congrArg (ξ.differential (T.down X) + ·) ((hy (T.inc X)).trans (hg X).symm)).trans
+      (he (T.down X) X (T.factors X (T.down X) rfl).symm)
+  refine ⟨ξ,hξ,?_,hcoh,T.stages P.preservesBracket ht Z ν χ ξ hν hχ hξ hcoh⟩
   · intro X
     have hh : X.val.val ∈ N.parabolicData.parabolic :=
       (congrArg (fun U : LieSubalgebra ℂ W ↦ X.val ∈ U) hI.parabolic).mp X.property
@@ -80,9 +85,6 @@ theorem relative_evaluation (Z : Representations.{0} M)
     apply eq_sub_iff_add_eq.mpr
     exact (congrArg (ξ.differential X + ·) (hg Y).symm).trans
       ((he X Y (hI.projection X Y rfl)).trans (hx Y))
-  intro X
-  exact (congrArg (ξ.differential (T.down X) + ·) ((hy (T.inc X)).trans (hg X).symm)).trans
-    (he (T.down X) X (T.factors X (T.down X) rfl).symm)
 
 #print axioms relative_evaluation
 end SplitMatrices
