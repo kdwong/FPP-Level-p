@@ -265,6 +265,20 @@ the positive linear subgroup lifts as a closed reductive subgroup, and the small
 
 This argument permits a nontrivial action of the other component on the residual representation. It does not infer simplicity on a subgroup from simplicity on the full group alone. In the application one must still exhibit the group maps, the block projection and the small tensor embedding in the preceding proposition.
 
+### The parabolics on the deformation ray
+
+Let $I$ be the set of moving indices of §7.3 and let $y_i(t)=x_i+t\mathbf 1_I(i)$ for $t\geq 0$. For $z\in\mathbb R^r$ let $H(z)$ be real and in the $-1$ eigenspace of the Cartan involution. Suppose a faithful matrix realization intertwines the compact adjoint action with conjugation and has a fixed simultaneous decomposition for $H(z)$ with eigenvalues $0,z_1,-z_1,\ldots,z_r,-z_r$. Suppose the coordinate elements $H(e_i)$ are nonzero, mutually orthogonal and of common Killing length squared $n$. For a regular signed order $a$ write $a^0(x)$ for the element obtained by setting $a_i=0$ whenever $x_i=0$. Write $\mathfrak q(z)$ for the sum of the nonnegative eigenspaces of $\operatorname{ad}H(z)$.
+
+**Proposition.** Choose the fixed order $a$ of the moving and stationary indices, and let $d$ be an order sorting $y(t)$ that preserves $a$ on equal entries. In the normalized induction for $d$ the relative induction on the zero block can be taken independently of $t$ and $d$. On its centralizer one may next group the equal positive entries. The second relative parabolic is
+$$
+\mathfrak q(d^0(y(t)))\cap\mathfrak z_{\mathfrak g}(H(y(t))).
+$$
+The relative character at this step is trivial. The outer character has differential $c\,n^{-1}B(H(y(t)),-)$, where $B$ is the Killing form and $c$ is the normalization in the split coordinates. Both comparisons preserve evaluation. The second comparison holds for every summand of the induction at zero.
+
+**Proof.** An index with zero exponent is stationary. The [partition of the simultaneous eigenspaces](../AlgebraicFPP/PlaneFaceOrder.lean) for $a^0(x)$ therefore equals the corresponding partition for $d^0(y(t))$. On the zero block sorting preserves the original order. Outside this block the only equalities in the first partition are identities. The matrix entries show that the two inner parabolics coincide, including their projections. A matrix commuting with $H(a^0(x))$ preserves each part of the partition. Hence the equality of centralizers holds also for the [compact stabilizers](../AlgebraicFPP/PlaneCoarseFlags.lean), without an assumption of connectedness.
+
+A strict inequality between weights of $H(y(t))$ remains strict for $H(d^0(y(t)))$. The corresponding [parabolic inclusions and projections](../AlgebraicFPP/PlaneCollectFlags.lean) give the stated relative parabolic. The [relative trace](../AlgebraicFPP/PlaneInnerTrace.lean) is the trace on its positive subspace. The [split projection](../AlgebraicFPP/PlaneStationaryInduction.lean) gives the asserted differential, which extends to the outer parabolic by [Killing orthogonality](../AlgebraicFPP/PlaneCoarseCharacter.lean). Thus the difference of the two differentials on the finer parabolic vanishes. The compact characters are trivial. Applying [induction in stages with evaluation](../AlgebraicFPP/PlaneFlagRefinement.lean) proves the [first comparison](../AlgebraicFPP/PlaneStationaryStage.lean) and the [second comparison](../AlgebraicFPP/PlaneOrderedBlocks.lean). For the decomposition into simple summands the first comparison uses the finite dimensionality of the commuting algebra and the existence of invariant complements. $\square$
+
 ## Scope of the two remaining hypotheses
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
