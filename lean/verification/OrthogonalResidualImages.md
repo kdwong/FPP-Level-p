@@ -613,14 +613,26 @@ This gives [restriction to the summand](../AlgebraicFPP/PlaneIntegralSummand.lea
 
 The existence of the associated integrals and the Langlands image assertions are external hypotheses of this proposition. The identification of the initial series is a separate question.
 
+## The mixed case of Lemma 7.3
+
+**Proposition.** Assume the four results on ordinary induction and Hermitian modules specified in [PlaneInductionTheorems](../AlgebraicFPP/PlaneSignatureFromProjection.lean). In the genuine case with no zero content, every exceptional interval of Lemma 7.3 admits the required family of standard modules and the comparison on the exceptional deformation in §7.2 on the prescribed compact types.
+
+The four hypotheses are the Hermitian criterion at real infinitesimal character, the ordinary correspondence in the indicated Cartan coordinates, the full linear discrete series induction, and the properties of the associated normalized integrals. In particular, the [ordinary correspondence](../AlgebraicFPP/PlaneCartanCorrespondence.lean) is a formulation of the input from [Salamanca-Riba and Vogan, Propositions 4.1 and 4.2 and Theorem 4.3](https://math.mit.edu/~dav/unitAMrev.pdf) for the selected pair. It requires occurrence in a dominant standard module with the prescribed discrete tensor. The identification of this formulation with the literature remains an obligation when applying the proposition.
+
+**Proof.** Write the retained group in the form $\mathrm{Spin}_0(2r,2b+1)$ and put $m=b-r$. The compact coordinates on the paired planes have equal centres $\gamma_i$. The [support calculation](../AlgebraicFPP/PlaneSplitSupport.lean) and the [Cartan calculation](../AlgebraicFPP/PlaneCayleyParameter.lean) identify the two entries of the fine parameter on each pair and the compact entries on the unpaired odd axes. Relabelling within an equal centre does not change the compact weight. The discrete degree is determined by $k_i=2\gamma_i+1$. The factor $2$ in the split parameter $2x_i$ corresponds to the determinant on a real plane.
+
+For a proper retained factor, apply [relative induction](../AlgebraicFPP/PlaneRelativeCorrespondent.lean) to the selected module at the projected weight. The selected constituent occurs as a subquotient of the induction from the fine module. Indeed, induction by stages supplies a constituent with the required compact type and infinitesimal character, and uniqueness identifies the inducing module. On the orthogonal ideal the outer half-sum vanishes. The [restriction of the covering product](../AlgebraicFPP/PlaneCoverRestriction.lean) is a direct sum of copies of the prescribed factor. Thus one can retain the representative of the fine parameter on this ideal, without replacing it by an arbitrary Weyl conjugate. If the retained factor is the whole group, the restriction is the identity.
+
+The [ordinary correspondence](../AlgebraicFPP/PlaneCartanCorrespondence.lean) now gives the discrete inducing representation and occurrence in a dominant standard module. By [restriction](../AlgebraicFPP/PlaneRestrictedModule.lean) one obtains the selected constituent. Apply the normalized comparisons at the initial parameter and along the deformation, as above. The constructions for [a proper factor](../AlgebraicFPP/PlaneProjectedCutSeries.lean) and [the whole group](../AlgebraicFPP/PlaneProjectedWholeSeries.lean) give [the asserted family](../AlgebraicFPP/PlaneSeriesFromProjection.lean). $\square$
+
 ## Scope of the two remaining hypotheses
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
 
 * In [the integral assertion](../AlgebraicFPP/OrthogonalQuotientImages.lean), for each prescribed module and retained spectrum one must construct the retained Levi, identify its inducing character and compact axes, and realize the sorted family and its factors for each admissible motion. The argument for the projection begins after these identifications.
-* In [the genuine assertion](../AlgebraicFPP/SpinImagesAfterDescent.lean), the branches with zero contents still require the prescribed principal series and its compatible operators. For strictly positive contents in mixed signature the retained factor and its signed parameter are now identified. It remains to realize the discrete inducing coefficient on the prescribed component, to prove occurrence of the selected module at the origin and the compact branching assertions, and to verify the hypotheses on the normalized integrals for these data.
+* In [the genuine assertion](../AlgebraicFPP/SpinImagesAfterDescent.lean), [the reduction to lines](../AlgebraicFPP/PlaneDescent.lean) leaves precisely the cases in which some content vanishes, subject to the four hypotheses above. These cases require the prescribed principal series and its compatible operators.
 
-Neither universal assertion follows just from the auxiliary propositions proved here. Both remain explicit hypotheses of the implication in [OrthogonalDescent](../AlgebraicFPP/OrthogonalDescent.lean).
+The resulting implication has hypotheses `PlaneInductionTheorems` and `OrthogonalLineImages`. Its conclusion supplies both components of [OrthogonalImagesByDescent](../AlgebraicFPP/OrthogonalDescent.lean).
 
 ## Verification
 
