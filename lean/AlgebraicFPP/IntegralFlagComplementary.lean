@@ -32,7 +32,8 @@ local notation "par" => SignedOrder.line R.exponents (J)
 structure WallActions (T : Operators (par)) : Prop where
   exchange : ∀ t a u (h : Forward (par t) a u), Adjacent a u →
     ∀ p q, Crosses a u p q → ∀ W : R.Wall I, (∀ z, W.root z = Wall.valueAt (R := R) p q z) →
-      ∃ A : ℂ → T.W a →ₗ[ℂ] T.W u,
+      Function.Bijective (T.operator t a u h) ∨
+        ∃ A : ℂ → T.W a →ₗ[ℂ] T.W u,
         T.operator t a u h = A (W.parameter t.val : ℂ) ∧
         Nonempty (Transition W α ρ τ A (W.parameter t.val : ℂ))
   absent : R.d = 0 → ∀ t a u (h : Forward (par t) a u), Adjacent a u →
@@ -55,9 +56,10 @@ theorem WallActions.complementary {T : Operators (par)}
     · obtain ⟨p,q,hpq⟩ := e
       by_cases hd : ax p = ax q → 0 < R.d
       · obtain ⟨W,hW⟩ := Wall.active p q (hact p q hpq) hd
-        obtain ⟨A,hA,⟨L⟩⟩ := hw.exchange t u v h hadj p q hpq W hW
-        rw [hA]
-        exact .factor W A L
+        rcases hw.exchange t u v h hadj p q hpq W hW with hB|⟨A,hA,⟨L⟩⟩
+        · exact .change (LinearEquiv.ofBijective _ hB)
+        · rw [hA]
+          exact .factor W A L
       · push Not at hd
         obtain ⟨L,hL⟩ := hw.absent (Nat.eq_zero_of_le_zero hd.2) t u v h hadj p q hpq hd.1
         rw [hL]

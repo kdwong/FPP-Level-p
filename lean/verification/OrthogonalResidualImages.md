@@ -669,6 +669,18 @@ The [ordinary correspondence](../AlgebraicFPP/PrincipalCorrespondence.lean) incl
 
 The single-wall action and the choice of inducing data for each integral representation remain hypotheses of this proposition.
 
+## Restriction to a single wall in Proposition 6.4
+
+**Proposition.** Suppose that the normalized standard integrals have the [rank-one restrictions](../AlgebraicFPP/IntegralFlagSeparation.lean) in the compact picture. Assume that the reverse operator is regular at a missing short root. For each admissible motion the operators at all complementary crossings are invertible on the multiplicity spaces of the prescribed column types.
+
+**Proof.** Let $u$ denote the oriented parameter at the crossing. A compact constituent of a column embeds in the tensor product of the defining representation of the large row with the column representation of the small row. A nonzero simultaneous weight in the image of a restriction lifts to a [weight in this tensor product](../AlgebraicFPP/IntegralFlagColumnImage.lean). The degrees contributed by the other discrete planes are bounded below by their inducing degrees.
+
+For [two lines](../AlgebraicFPP/IntegralFlagTwoLines.lean) the absolute circle weight is at most two. Its parity is that of the inducing character. The even and odd transition formulas exclude a kernel for $u>1$. For a line and a plane of degree $l$, the [highest circle weight](../AlgebraicFPP/IntegralFlagPlaneRotation.lean) is at most $l+1$. The discrete series requires degree at least $l$. The [three-axis transition](../AlgebraicFPP/IntegralFlagThreeAxes.lean) is nonzero on both degrees for $u>(l+1)/2$, in either orientation. If the restriction of a finite-dimensional image were annihilated, a nonzero image would contain a [simple constituent](../AlgebraicFPP/IntegralFlagPlaneKernel.lean) contradicting this nonvanishing. At a [spherical end](../AlgebraicFPP/IntegralFlagSpherical.lean) only constants and linear functions occur, and $u>d/2$ suffices. The case $d=0$ uses the reverse integral.
+
+The restrictions separate sections. Thus the map on each multiplicity space is injective. The two spaces have the same finite dimension by compact change of order. This proves [the assertion](../AlgebraicFPP/IntegralFlagLocal.lean). $\square$
+
+The hypotheses on restrictions refer to the operator before the compact type and the deformation are chosen. They include the local rotation actions, compatibility of the restrictions with the single-wall integral, and the normalization at the least degree. The assertion proves the requisite ranks from these hypotheses.
+
 ## Scope after the genuine principal images
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
