@@ -222,6 +222,18 @@ Apply [Lemma 9.1](../../../lean/AlgebraicFPP/SphericalLemma91.lean) to a factor 
 
 The formal statements are [Proposition 9.2 over the reals](../../../lean/AlgebraicFPP/GeneralLinearProposition.lean#L34) and [over the quaternions](../../../lean/AlgebraicFPP/GeneralLinearProposition.lean#L113). Their [printed hypotheses](../../../lean/verification/theorem-statements.txt#L142) include the respective compact and Cartan coordinates. The identification of the selected spectrum uses Theorem 2.3 in the [real](../../../lean/AlgebraicFPP/RealSelectedTransfer.lean#L70) and [quaternionic](../../../lean/AlgebraicFPP/QuaternionicSelectedTransfer.lean#L69) proofs. The signature inequality for the full Levi is Vogan’s Proposition 10.2(b).
 
+### The prescribed orthogonal type
+
+**Lemma.** Write $`N=2n+\varepsilon`$ with $`\varepsilon\in\{0,1\}`$ and $`N\ge3`$. Let $`V_\mu`$ be the given lowest $`\mathrm O(N)`$-type. In the preceding proof one may use a partition with first column of length at most $`n`$ in (25) and retain $`V_\mu`$ in the conclusion.
+
+**Proof.** Write $`c_j(\mu)`$ for the length of the $`j`$-th column. If $`c_1(\mu)\le n`$, take $`\nu=\mu`$. Otherwise put $`\chi=\det`$ and let $`\nu`$ label $`\chi\otimes V_\mu`$. Its first column has length $`N-c_1(\mu)\le n`$, and its other columns are unchanged. In particular the number $`N-c_2(\mu)`$ of inducing parameters is unchanged. The two types agree on $`\mathrm{SO}(N)`$, and [the restricted row](../../../lean/ClassicalFPP/SectionNineRestrictionRows.lean) is the same for both.
+
+Write $`Z`$ for the full orthogonal extension and $`B`$ for its invariant Hermitian form. The differential of $`\chi`$ vanishes. On the compact group, $`\chi`$ takes values in $`\{1,-1\}`$ and is unchanged by the real conjugation. Thus [the same form](../../../lean/AlgebraicFPP/DeterminantExtension.lean#L85) is invariant on $`\chi\otimes Z`$. For a restriction with two summands, the map given by the two coset representatives changes by $`(v,w)\mapsto(v,-w)`$ and remains bijective. The original positive vector belongs to the $`\nu`$-isotypic subspace of the twist.
+
+Apply the preceding result to the twist. If $`V_\theta`$ is the resulting negative type, tensor the inclusion $`V_\theta\hookrightarrow V_\nu\otimes W_{\mathbb R}(N)`$ with $`\chi`$. Since $`\chi^2=1`$, the target becomes $`V_\mu\otimes W_{\mathbb R}(N)`$. The [simultaneous transport of the isotypic subspaces](../../../lean/AlgebraicFPP/DeterminantSigns.lean#L42) carries the negative vector to the $`\chi\otimes V_\theta`$-isotypic subspace of $`Z`$, with its value under $`B`$ unchanged. This proves the assertion. $`\square`$
+
+The [formal statement](../../../lean/AlgebraicFPP/RealPrescribedProposition.lean#L31) and its [printed hypotheses](../../../lean/verification/theorem-statements.txt#L445) use $`\nu`$ in the spectrum and $`\mu`$ in both sign assertions.
+
 ## The real group in dimension two
 
 **Notation.** We divide $`\mathrm{GL}(2,\mathbb R)`$ by the positive scalars, which removes the common translate of its infinitesimal character. In an isotropic basis the two components of the complexified compact group consist of $`\operatorname{diag}(z,z^{-1})`$ and its product with the interchange of the two basis vectors, for $`z\in\mathbb C^\times`$. By [Vogan, Proposition 5.17](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=13), the absolute circle degree $`k`$ determines the representation when $`k>0`$. When $`k=0`$ the sign on the interchange distinguishes the two characters. There are no compact roots, so a lowest type minimizes $`k`$.

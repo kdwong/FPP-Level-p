@@ -402,5 +402,9 @@
   "ClassicalFPP.ABPTV.proposition92_real_lines": [
     "lean/AlgebraicFPP/VoganRealLines.lean",
     38
+  ],
+  "ClassicalFPP.ABPTV.proposition92_real_prescribed": [
+    "lean/AlgebraicFPP/RealPrescribedProposition.lean",
+    31
   ]
 }

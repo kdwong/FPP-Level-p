@@ -66,8 +66,8 @@
     }
   ],
   "progress_snapshot": {
-    "recorded_at": "2027-01-01T16:11+08:00",
-    "source_digest": "3f3debd229c404c5cb8305b4d22f4e596d26a42cbe8a1f80cd78682160d19e0e",
+    "recorded_at": "2027-01-01T16:24+08:00",
+    "source_digest": "e8461b1dfcf88e75988931781e06815af99f196b4894d0822a42ac75fc042ea1",
     "scope": "Recorded formalization; admissions and precise scopes are listed with the numbered results",
     "paper_counts": {
       "partial": 27,

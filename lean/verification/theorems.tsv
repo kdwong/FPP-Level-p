@@ -85,3 +85,9 @@ AlgebraicFPP.RealTwoInduction	ClassicalFPP.ABPTV.RealTwo.proper_of_plane		240
 AlgebraicFPP.VoganRealLines	ClassicalFPP.ABPTV.proposition92_real_lines	ClassicalFPP.SectionNine.External.complex_spherical	241
 AlgebraicFPP.RealTwoProposition	ClassicalFPP.ABPTV.RealTwo.no_planes		245
 AlgebraicFPP.RealTwoProposition	ClassicalFPP.ABPTV.proposition92_real_two	ClassicalFPP.ABPTV.External.real_two_correspondence, ClassicalFPP.SectionNine.External.complex_spherical	246
+AlgebraicFPP.DeterminantExtension	ClassicalFPP.SectionNine.Twisted.reverseSign		251
+AlgebraicFPP.DeterminantExtension	ClassicalFPP.SectionNine.Twisted.pull_isotypic		252
+AlgebraicFPP.DeterminantExtension	ClassicalFPP.ABPTV.ReflectionPair.determinant_form		253
+AlgebraicFPP.DeterminantSigns	ClassicalFPP.SectionNine.determinant_preimage		254
+AlgebraicFPP.DeterminantSigns	ClassicalFPP.SectionNine.determinant_signs		255
+AlgebraicFPP.RealPrescribedProposition	ClassicalFPP.ABPTV.proposition92_real_prescribed	ClassicalFPP.ABPTV.External.good_range, ClassicalFPP.SectionNine.External.complex_spherical, ClassicalFPP.SectionNine.External.real_correspondence	256

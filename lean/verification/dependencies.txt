@@ -248,3 +248,14 @@
  Quot.sound,
  ClassicalFPP.ABPTV.External.real_two_correspondence,
  ClassicalFPP.SectionNine.External.complex_spherical]
+'ClassicalFPP.SectionNine.Twisted.reverseSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionNine.Twisted.pull_isotypic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.ReflectionPair.determinant_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionNine.determinant_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionNine.determinant_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.proposition92_real_prescribed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ClassicalFPP.ABPTV.External.good_range,
+ ClassicalFPP.SectionNine.External.complex_spherical,
+ ClassicalFPP.SectionNine.External.real_correspondence]
