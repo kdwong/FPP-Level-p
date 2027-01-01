@@ -29,7 +29,12 @@ The $`\tau`$-isotypic component of $`X`$ is
 ```
 
 Write $`\chi_\xi`$ for the infinitesimal character of parameter $`\xi`$ and $`\chi_X`$ for that of $`X`$ when it exists.
-All parabolic inductions are normalized.
+We use the [notation and parameter hypotheses](https://github.com/kdwong/FPP-Level-p/blob/a5a151a863214109a1f925040b056ae45491365d/docs/knowledge/paper/admissions.md) of the corresponding sections. All inductions are normalized. Write $`J\preceq I`$ or $`J\preccurlyeq I`$ if $`J`$ is an irreducible subquotient of $`I`$. For $`P=MAN`$ put
+
+```math
+I_P^G(Z,\nu)=\mathrm{Ind}_P^G(Z\otimes e^\nu).
+```
+
 For a compact highest weight $`\mu`$ let $`V_\mu`$ be its type and let $`\rho_c`$ be the half-sum of the positive compact roots.
 Put
 
@@ -76,15 +81,18 @@ The [left-induction formulation](../../../lean/AlgebraicFPP/LeftMain.lean#L40) g
 
 ### 1. Classical real forms
 
-**Statement.** Let $`\mathfrak g_0`$ be a finite-dimensional simple real Lie algebra with simple complexification of type $`A,B,C`$ or $`D`$. Then $`\mathfrak g_0`$ is compact or is isomorphic to one of
+**Statement.** Let $`\mathfrak g_0`$ be noncompact and simple, with simple complexification of type $`A,B,C`$ or $`D`$. Up to isomorphism,
 
 ```math
- \mathfrak{sl}(n,\mathbb R),\quad \mathfrak{su}^*(2n),\quad \mathfrak{su}(p,q),\quad
- \mathfrak{so}(p,q),\quad \mathfrak{so}^*(2n),\quad
- \mathfrak{sp}(2n,\mathbb R),\quad \mathfrak{sp}(p,q).
+\mathfrak g_0\in
+\left\{
+\begin{array}{l}
+\mathfrak{sl}(n,\mathbb R),\quad\mathfrak{su}^*(2n),\quad\mathfrak{su}(p,q),\\
+\mathfrak{so}(p,q),\quad\mathfrak{so}^*(2n),\\
+\mathfrak{sp}(2n,\mathbb R),\quad\mathfrak{sp}(p,q)
+\end{array}
+\right\}.
 ```
-
-Here $`2n`$ is the dimension of the defining real representation in the split symplectic case. The alternatives may coincide in small ranks.
 
 **References.**
 
@@ -95,15 +103,13 @@ Here $`2n`$ is the dimension of the defining real representation in the split sy
 
 ### 2. The good range
 
-**Statement.** Suppose $`K_{\mathbb C}`$ is connected and the adjoint action is defined over $`\mathbb R`$.
-Let $`\mathfrak q\subsetneq\mathfrak g`$ be $`\theta`$-stable with linearly reductive compact Levi.
-For every irreducible Levi module $`Z`$ of infinitesimal character $`\xi`$,
+**Statement.** Let $`\mathfrak q=\mathfrak l+\mathfrak u`$ be a proper $`\theta`$-stable parabolic. Assume that $`K_{\mathbb C}`$ is connected, its adjoint action is defined over $`\mathbb R`$ and the compact Levi is linearly reductive. For every simple Levi module $`Z`$ of infinitesimal character $`\xi`$ and $`S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)`$,
 
 ```math
- \left(\forall\alpha\in\Delta(\mathfrak u),\,
-       \mathrm{Re}\,\langle\xi+\rho(\mathfrak u),\alpha^\vee\rangle>0\right)
- \ \Longrightarrow\,
- \mathcal L^{\mathfrak q}_S(Z)\ \text{is nonzero and irreducible}.
+\mathrm{Re}\,\langle\xi+\rho(\mathfrak u),\alpha^\vee\rangle>0
+\quad(\alpha\in\Delta(\mathfrak u))
+\quad\Longrightarrow\quad
+\mathcal L_S^{\mathfrak q}(Z)\ \text{is nonzero and irreducible}.
 ```
 
 **References.**
@@ -116,38 +122,28 @@ For every irreducible Levi module $`Z`$ of infinitesimal character $`\xi`$,
 
 ### 3. The complex classical case and its spherical specialization
 
-**Statement.** (a) Let $`\mathfrak g_0`$ be a complex simple Lie algebra of type $`A,B,C`$ or $`D`$ considered over $`\mathbb R`$,
-with the given maximal compact subgroup $`K`$.
-Let $`X`$ be simple with a nondegenerate invariant Hermitian form $`B`$ and dominant real infinitesimal character $`\Lambda`$.
-Assume that $`X`$ has no proper weakly good realization. Then
+**Statement.** (a) Let $`G`$ be a complex simple classical group regarded as a real group. Let $`(X,B)`$ be simple Hermitian with dominant real parameter $`\Lambda`$ and no proper weakly good realization. Then
 
 ```math
- \bigl(\exists\,\alpha\in\Pi,\ \langle\Lambda,\alpha^\vee\rangle>1\bigr)
- \quad\Longrightarrow\quad
- \mathrm{Indef}(B,X_{\le\mathfrak p}).
+\max_{\alpha\in\Pi}\langle\Lambda,\alpha^\vee\rangle>1
+\quad\Longrightarrow\quad
+B|_{X_{\leq\mathfrak p}}\ \text{is indefinite}.
 ```
 
-(b) Let $`J`$ be a simple spherical Hermitian module for $`\mathrm{GL}(s,\mathbb C)`$.
-Put $`K=U(s)`$ and take a nondegenerate invariant form $`B`$ with $`B(v_0,v_0)>0`$ for some $`v_0\in J^K`$.
-In the [two complex summands](../../../lean/AlgebraicFPP/VoganAdjointCoordinates.lean#L33) let $`\xi`$ be the real infinitesimal parameter of the first.
-Suppose
+(b) Let $`J`$ be simple spherical Hermitian for $`\mathrm{GL}(s,\mathbb C)`$. Let $`\xi`$ be the real parameter of the first of the [two complex summands](../../../lean/AlgebraicFPP/VoganAdjointCoordinates.lean#L33). Normalize $`B`$ and order $`\nu`$ by
 
 ```math
- \xi_1\ge\cdots\ge\xi_s,\qquad
- \xi_{s+1-i}=-\xi_i,\qquad \nu_i=2\xi_i .
+B|_{J^{U(s)}}>0,\qquad \nu=2\xi,\qquad
+\nu_1\ge\cdots\ge\nu_s,\qquad \nu_{s+1-i}=-\nu_i .
 ```
 
-Let $`\tau=\{D\in\mathrm{Mat}_s(\mathbb C):\mathrm{tr}\,D=0\}`$ with $`k\cdot D=kDk^{-1}`$.
-For every $`1\le i < s`$,
+For the conjugation action of $`U(s)`$ on $`\mathfrak{sl}_s(\mathbb C)`$ and every $`1\le i < s`$,
 
 ```math
- \nu_i-\nu_{i+1}>2
- \quad\Longleftrightarrow\quad \xi_i-\xi_{i+1}>1
- \quad\Longrightarrow\quad \exists v\in J(\tau),\quad B(v,v)<0 .
+\nu_i-\nu_{i+1}>2
+\quad\Longrightarrow\quad
+\exists\,v\in J(\mathfrak{sl}_s(\mathbb C)),\qquad B(v,v)<0 .
 ```
-
-Here $`\mathfrak p\simeq\mathbb C I_s\oplus\tau`$ as a $`K`$-module.
-Part (b) specifies the negative type and imposes no hypothesis excluding proper induction.
 
 **References.**
 
@@ -160,44 +156,19 @@ Part (b) specifies the negative type and imposes no hypothesis excluding proper 
 
 ### 4. Unitary groups
 
-**Statement.** Let $`n=p+q>0`$, $`G=U(p,q)`$, $`G_1=SU(p,q)`$ and $`K=U(p)\times U(q)`$.
-The scalar circle and its intersection with $`G_1`$ are
+**Statement.** Let $`G=U(p,q)`$, $`K=U(p)\times U(q)`$ and $`n=p+q>0`$. Fix a simple Hermitian $`(X,B)`$ with dominant real parameter $`\Lambda`$ on the traceless part. Fix the [scalar character](../../../lean/AlgebraicFPP/ScalarCircleFirstLevelRestriction.lean#L48) by
 
 ```math
- Z=\{zI_n:|z|=1\},\quad G=ZG_1,\quad
- Z\cap G_1=\{\zeta I_n:\zeta^n=1\}.
+\pi_X(zI_n)=z^a\,1_X\qquad (|z|=1,\quad a\in\mathbb Z,\quad 0\le a < n).
 ```
 
-For each integer $`0\le a < n`$ let $`Y`$ be simple with nondegenerate invariant Hermitian form $`B`$.
-Assume $`Y(zI_n)=z^a 1_Y`$ and let $`\Lambda`$ be its dominant real infinitesimal character on the traceless part.
-In a [proper weakly good realization](../../../lean/AlgebraicFPP/ScalarCircleProper.lean#L28) of degree $`a`$,
-a proper $`\theta`$-stable parabolic $`\mathfrak q_1=\mathfrak l_1+\mathfrak u`$ of $`\mathfrak{sl}_n(\mathbb C)`$ is extended by
+If $`X`$ has no [proper weakly good realization](../../../lean/AlgebraicFPP/ScalarCircleProper.lean#L28) of this scalar degree, then
 
 ```math
- \mathfrak q=\mathfrak q_1\oplus\mathbb C I_n,\qquad
- K\cap L=Z\cdot(K\cap L_1),\qquad (zI_n)|_{\text{inducing module}}=z^a\,1 .
+\max_{\alpha\in\Pi}\langle\Lambda,\alpha^\vee\rangle>1
+\quad\Longrightarrow\quad
+B|_{X_{\leq\mathfrak p}}\ \text{is indefinite}.
 ```
-
-If $`Y`$ has no such realization, then
-
-```math
- \Lambda\notin\mathcal P\quad\Longrightarrow\quad
- \mathrm{Indef}(B,Y_{\le\mathfrak p}).
-```
-
-**Application to $`G_1`$.** If $`X`$ is simple for $`G_1`$, its central character determines the unique $`0\le a < n`$ with
-$`X(\zeta I_n)=\zeta^a 1_X`$ for all $`\zeta^n=1`$.
-The extension and its differential are
-
-```math
-\begin{aligned}
- Y(zk)&=z^a X(k) &&(|z|=1,\ k\in K\cap G_1),\\
- dY(D+tI_n)&=dX(D)+at\,1_X &&(\mathrm{tr}\,D=0,\ t\in\mathbb C).
-\end{aligned}
-```
-
-Indeed $`(z,k)`$ and $`(z\zeta,\zeta^{-1}k)`$ give the same operator for $`\zeta^n=1`$. Tensoring by $`\det^h`$ replaces $`a`$ by $`a+nh`$.
-[Descent of the first-level assertion](../../../lean/AlgebraicFPP/ScalarCircleFirstLevelRestriction.lean#L48) is proved in Lean.
 
 **References.**
 
@@ -209,22 +180,14 @@ Indeed $`(z,k)`$ and $`(z\zeta,\zeta^{-1}k)`$ give the same operator for $`\zeta
 
 ### 5. The Cartan involution
 
-**Statement.** Let $`\mathfrak g_0=\mathfrak{so}(2a+\epsilon,2b+\delta)`$ be semisimple, with $`\epsilon,\delta\in\{0,1\}`$.
-Take the connected compact pair of [§6](../../../lean/AlgebraicFPP/IntegralInvolutiveCriterion.lean#L20)
-with the usual signature action, the compact Cartan of plane rotations, and the indicated lift of its torus.
-For every simple module $`X`$ with real infinitesimal character, writing $`\pi`$ for the action and $`\theta`$ for the Cartan involution,
+**Statement.** For the [orthogonal pair of §6](../../../lean/AlgebraicFPP/IntegralInvolutiveCriterion.lean#L20), let $`X`$ be simple of real infinitesimal character, with action $`\pi`$ and Cartan involution $`\theta`$. Then
 
 ```math
-\begin{aligned}
- &\exists\,B\ne0\ \text{invariant Hermitian on }X\\
- &\quad\Longleftrightarrow\,
- \exists\,T\in\mathrm{End}_{\mathbb C}(X),\qquad
- \begin{cases}
- T^2=1,\\
- T\pi(k)=\pi(k)T & (k\in K),\\
- T\,d\pi(D)=d\pi(\theta D)T & (D\in\mathfrak g).
- \end{cases}
-\end{aligned}
+X\ \text{is Hermitian}
+\quad\Longleftrightarrow\quad
+\exists\,T\in\mathrm{End}_K(X),\qquad
+T^2=1_X,\qquad
+T\,d\pi(D)=d\pi(\theta D)T\quad(D\in\mathfrak g).
 ```
 
 **References.**
@@ -235,150 +198,40 @@ For every simple module $`X`$ with real infinitesimal character, writing $`\pi`$
 
 ### 6. Fine types and ordinary induction
 
-Write $`I^G_P(Z,\nu)=\mathrm{Ind}_P^G(Z\otimes e^\nu)`$ for normalized induction.
-For $`H=TA`$ a maximally split Cartan, $`T`$ is its compact part and $`A`$ its split part.
-A [fine representation](../../../lean/ClassicalFPP/OrdinaryFineCharacters.lean#L23) at $`\eta`$
-is an irreducible finite-dimensional representation $`\gamma`$ of $`T`$ with
-$`d\gamma(D)=\eta(D)1_\gamma`$ for every $`D\in\mathfrak t`$.
-Write $`D_k`$ for the relative discrete series of $`\mathrm{GL}(2,\mathbb R)`$, $`k\ge2`$,
-trivial on positive scalars and of least absolute circle degree $`k`$.
-All lists below are multisets. Exponents on entries of a weight denote repetition.
-
-**Statement.** (a) Let $`G_n=\mathrm{Sp}(2n,\mathbb R)`$ and $`K_n=U(n)`$.
-For the retained factor of [Lemma 4.4](../../../paper/FPP_Classical.pdf#page=23) take $`s,j,b\ge0`$ and $`r=j+b`$.
-After duality if necessary, the lowest weight and its compact parameter are
+**Statement.** (a) Let $`G=\mathrm{Sp}(2n,\mathbb R)`$ and let $`X`$ be simple with real infinitesimal character. For the [fine data of §4](../../../lean/ClassicalFPP/ExternalSymplecticClassification.lean#L31), let $`L`$ be the Levi subgroup attached to a lowest compact type of highest weight $`\mu`$ and let $`Z`$ be the corresponding module for $`L`$. Write $`\gamma`$ for the [fine representation](../../../lean/ClassicalFPP/OrdinaryFineCharacters.lean#L23) and $`\Delta_\gamma`$ for the corresponding discrete coefficient. For every [dominant exponent](../../../lean/ClassicalFPP/ExternalDiscreteSeriesInduction.lean#L150) $`\nu`$,
 
 ```math
-\begin{aligned}
- n&=2s+r,\qquad \mu_0=(1^{s+j},0^b,(-1)^s),\\
- \alpha=\lambda_a(\mu_0)&=\bigl((\tfrac12)^s,0^r,(-\tfrac12)^s\bigr).
-\end{aligned}
+I_{P\cap L}^L(\gamma,\nu)\twoheadrightarrow Z
+\quad\Longrightarrow\quad
+I_P^G(\Delta_\gamma,\nu)\twoheadrightarrow X .
 ```
 
-On the zero block the lowest $`U(r)`$-type is $`\bigwedge^j\mathbb C^r`$.
-For $`E_r=\{\mathrm{diag}(\epsilon_1,\ldots,\epsilon_r):\epsilon_i=\pm1\}`$ one has
+For the lowest weight of [Lemma 4.4](../../../paper/FPP_Classical.pdf#page=23), after duality if necessary,
 
 ```math
- \left.\bigwedge^j\mathbb C^r\right|_{E_r}
- =\bigoplus_{\substack{S\subseteq\{1,\ldots,r\}\\ |S|=j}}\chi_S,
- \qquad \chi_S(\epsilon)=\prod_{i\in S}\epsilon_i .
-```
-
-The [classification assertion](../../../lean/ClassicalFPP/ExternalSymplecticClassification.lean#L31) has three parts.
-
-1. **[Zero compact parameter](../../../lean/ClassicalFPP/ExternalFineLanglandsQuotient.lean#L133).**
-Let $`Y`$ be irreducible for $`G_r`$ and let $`\delta`$ be any lowest $`U(r)`$-type of $`Y`$ with $`\lambda_a(\delta)=0`$.
-For the split minimal parabolic $`E_r A N`$ there are a character $`\gamma`$ of $`E_r`$ and $`\nu\in\mathbb C^r`$ such that
-
-```math
-\mathrm{Hom}_{E_r}(\gamma,\delta|_{E_r})\ne0,\qquad
- \mathrm{Re}\,\nu_1\ge\cdots\ge\mathrm{Re}\,\nu_r\ge0,
+n=2s+j+b,\qquad \mu=\mu_0=(1^{s+j},0^b,(-1)^s),
 ```
 
 ```math
-I^{G_r}_{E_r A N}(\gamma,\nu)\twoheadrightarrow Y,\qquad \chi_Y=\chi_{(0,\nu)}.
+\Delta_\gamma\simeq D_2^{\boxtimes s}\boxtimes
+\mathrm{sgn}^{\boxtimes j}\boxtimes\mathbf1^{\boxtimes b}
 ```
 
-In the exterior power above this means $`\gamma=\chi_S`$ for some $`|S|=j`$.
+up to permutation of the lines. Here $`D_k`$ denotes the discrete series of $`\mathrm{GL}(2,\mathbb R)`$ modulo the split centre of least absolute circle degree $`k\ge2`$, trivial on positive scalars.
 
-2. **[Real infinitesimal character](../../../lean/ClassicalFPP/ExternalRealFineLanglandsQuotient.lean#L43).**
-Let $`s>0`$ and $`\mathfrak q=\mathfrak l+\mathfrak u`$ be the $`\theta`$-stable parabolic of $`\alpha`$.
-For a simple $`X`$ with real infinitesimal character and lowest weight $`\mu`$ with $`\lambda_a(\mu)=\alpha`$,
-let $`(Z,\delta_L)`$ be the inducing module and lowest $`K_n\cap L`$-type of Theorem 2.3. Thus
+**(b) Split symplectic quotient.** Let $`Y`$ be simple with real infinitesimal character and the [fine data](../../../lean/ClassicalFPP/ExternalSymplecticParameters.lean#L114) of [§4](04.md). Write $`t_i`$ for the plane exponents, $`x_\ell`$ for the line exponents, $`b_\ell`$ for their parities and $`H`$ for the scalar holomorphic discrete series of $`\mathrm{Sp}(2m,\mathbb R)`$ of lowest weight $`((m+1)^m)`$, with $`H=\mathbf1`$ if $`m=0`$. For every flag order $`g`$ refining the weak order of $`(t,x)`$,
 
 ```math
- \mathrm{hw}(\delta_L)=\mu-2\rho(\mathfrak u\cap\mathfrak p).
+\mathrm{Ind}_{P_g}^{\mathrm{Sp}(2n,\mathbb R)}
+\left(
+\Bigl(\mathop{\boxtimes}_{i}D_{k_i}|\det|^{t_i}\Bigr)
+\boxtimes
+\Bigl(\mathop{\boxtimes}_{\ell}\mathrm{sgn}^{b_\ell}|\cdot|^{x_\ell}\Bigr)
+\boxtimes H
+\right)\twoheadrightarrow Y .
 ```
 
-There exist $`TA\subset L`$, $`P=MAN`$ in $`G_n`$ with $`Z_{G_n}(A)=MA`$,
-a fine $`\gamma`$ and a real $`\nu\in\mathfrak a_0^*`$ such that
-
-```math
-\begin{aligned}
- d\gamma&=(\alpha-\rho(\mathfrak u))|_{\mathfrak t}\,1_\gamma,
- &\mathrm{Hom}_T(\gamma,\delta_L|_T)&\ne0,\\
- \nu(\beta^\vee_{\mathfrak a})&\ge0\quad(\beta\in\Delta(\mathfrak n)),
- &I^L_{P\cap L}(\gamma,\nu)&\twoheadrightarrow Z .
-\end{aligned}
-```
-
-Here $`\beta^\vee_{\mathfrak a}`$ is the split projection of the coroot.
-Let $`\rho_M`$ be the compact-Cartan half-sum for $`M`$ and $`\tau`$ the half-root character of Salamanca-Riba–Vogan, Proposition 4.2.
-Then
-
-```math
- d\tau=(\rho(\mathfrak u)-\rho_M)|_{\mathfrak t},\qquad
- d(\tau\otimes\gamma)=(\alpha-\rho_M)|_{\mathfrak t}\,1_\gamma .
-```
-
-For every fine $`\gamma`$ with $`d\gamma=(\alpha-\rho(\mathfrak u))|_{\mathfrak t}\,1_\gamma`$, let $`\Delta_\gamma`$
-be the compact-Cartan induction of $`\tau\otimes\gamma`$ in $`M`$, extended trivially over $`A`$.
-Then $`\Delta_\gamma`$ is irreducible and admissible. For every [dominant exponent](../../../lean/ClassicalFPP/ExternalDiscreteSeriesInduction.lean#L150) $`\nu`$,
-
-```math
- I^L_{P\cap L}(\gamma,\nu)\twoheadrightarrow Z
- \quad\Longrightarrow\quad I^{G_n}_P(\Delta_\gamma,\nu)\twoheadrightarrow X .
-```
-
-3. **[Plane factors](../../../lean/ClassicalFPP/ExternalLinearDiscreteSeriesClassification.lean#L81).**
-In the linear coordinates
-
-```math
- MA\simeq\mathrm{GL}(2,\mathbb R)^s\times\mathrm{GL}(1,\mathbb R)^r,\qquad
- \alpha|_{\text{each plane}}=\rho_M|_{\text{plane}}=(\tfrac12,-\tfrac12),
-```
-
-let $`\chi`$ be a character of the compact Levi, trivial on squares, with
-$`(\tau\otimes\gamma)(t)=\chi(t)1_\gamma`$ for every $`t\in T`$ trivial on all planes.
-Then
-
-```math
- \Delta_\gamma\simeq
- \bigl(D_2^{\boxtimes s}\boxtimes\mathbf1^{\boxtimes r}\bigr)\otimes\chi .
-```
-
-For $`\mu_0`$ the resulting coefficient before real twists is
-$`D_2^{\boxtimes s}\boxtimes\mathrm{sgn}^{\boxtimes j}\boxtimes\mathbf1^{\boxtimes b}`$
-up to permutation of the lines.
-
-**(b) Split symplectic quotient.** Let $`Y`$ be an irreducible $`G_n`$-module with real infinitesimal character and
-[fine data](../../../lean/ClassicalFPP/ExternalSymplecticParameters.lean#L114)
-$`(C,\mathcal P,\mathcal E)`$ at a lowest type. Here $`C`$ lists the unpaired compact entries,
-$`\mathcal P`$ the positive plane centers and their real twists, and $`\mathcal E`$ the line parities and their twists.
-Let $`m,R,j,b,A\ge0`$ and put $`n=m+2R+j+b`$.
-Fix $`k_i\ge2`$ and $`t_i,x_\ell\ge0`$. Set
-
-```math
- b_\ell=\begin{cases}
- A&1\le\ell\le j,\\
- \max(A-1,0)&j<\ell\le j+b .
- \end{cases}
-```
-
-Assume equality of the following multisets of **pairs**, including multiplicities,
-
-```math
-\begin{aligned}
- C&=\{1,\ldots,m\},\\
- \mathcal P&=\{((k_i-1)/2,t_i):1\le i\le R\},\\
- \{((-1)^{m+e},x):(e,x)\in\mathcal E\}
- &=\{((-1)^{b_\ell},x_\ell):1\le\ell\le j+b\}.
-\end{aligned}
-```
-
-Let $`H`$ be the scalar holomorphic discrete series of $`G_m`$ of lowest weight $`((m+1)^m)`$, with $`H=\mathbf1`$ if $`m=0`$.
-For every placement of the blocks and every positive flag order $`g`$ with distinct entries satisfying
-$`g_i < g_h\Rightarrow z_i\le z_h`$, where $`z=(t,x)`$, one has
-
-```math
- \mathrm{Ind}_{P_g}^{G_n}\left(
- \left(\boxtimes_{i=1}^{R}D_{k_i}|\det|^{t_i}\right)
- \boxtimes\left(\boxtimes_{\ell=1}^{j+b}\mathrm{sgn}^{b_\ell}|\cdot|^{x_\ell}\right)
- \boxtimes H\right)\twoheadrightarrow Y .
-```
-
-**(c) Orthogonal quotient.** Let $`G'`$ be the projected integral factor of §6, of signature $`(c+d,c)`$ up to interchange, with trivial common full rotation.
-Let $`Y`$ be simple with lowest compact type $`\mathbf1\boxtimes V_\lambda`$. Let $`r`$, $`f`$ and $`j`$ be the numbers of planes, real lines and sign characters, respectively. Assume
+**(c) Orthogonal quotient.** Let $`Y`$ be simple for the integral factor $`G'`$ of [§6](06.md), of signature $`(c+d,c)`$ up to interchange, with trivial common full rotation. Use the [projected pair](../../../lean/AlgebraicFPP/IntegralProjectedPair.lean#L38) and [common indexing](../../../lean/ClassicalFPP/SectionSixRetainedCoordinates.lean#L82) of [Lemma 6.3](../../../paper/FPP_Classical.pdf#page=40). Let $`r`$, $`f`$ and $`j`$ count the planes, real lines and sign characters, respectively. The lowest compact type is $`\mathbf1\boxtimes V_\lambda`$, where
 
 ```math
 c=2r+f,\qquad f>0,\qquad 0\le 2j\le f,
@@ -396,28 +249,16 @@ c=2r+f,\qquad f>0,\qquad 0\le 2j\le f,
 \ell_a\ge\ell_{a'}\quad(1\le a < a'\le r),\qquad x_i\ge0\quad(1\le i\le f).
 ```
 
-Take the [projected pair](../../../lean/AlgebraicFPP/IntegralProjectedPair.lean#L38) on a nonzero multiple of $`Y`$.
-In the signed coordinates of [Lemma 6.3](../../../paper/FPP_Classical.pdf#page=40),
-suppose that the content and the shifted character have the following [common indexing](../../../lean/ClassicalFPP/SectionSixRetainedCoordinates.lean#L82),
-with $`b_h=h+(d\bmod2)/2`$.
+One can choose an orthogonal frame and a set $`S\subseteq\{1,\ldots,f\}`$ with $`|S|=j`$ such that for **every** flag order $`g`$ refining the weak order of $`(y,x)`$,
 
 ```math
-\begin{aligned}
- \text{line }i &: (0,\epsilon_i x_i),\qquad \epsilon_i=\pm1,\qquad 1\le i\le f,\\
- \text{plane }a &: (h_a,h_a+y_a),\ (h_a,h_a-y_a),\qquad 1\le a\le r,\\
- \text{compact remainder} &: (b_h,b_h),\qquad 0\le h<\lfloor d/2\rfloor .
-\end{aligned}
-```
-
-There are an orthogonal frame and $`S\subseteq\{1,\ldots,f\}`$, $`|S|=j`$, for which every positive flag order
-refining the weak order of these twists gives a quotient
-
-```math
- \mathrm{Ind}_{P}^{G'}\left(
- \left(\boxtimes_{a=1}^{r} D_{\ell_a}|\det|^{y_a}\right)
- \boxtimes\left(\boxtimes_{i=1}^{f}\mathrm{sgn}^{\mathbf1_S(i)}|\cdot|^{x_i}\right)
- \boxtimes\mathbf1_{\mathrm{SO}(d)}
- \right)\twoheadrightarrow Y .
+\mathrm{Ind}_{P_g}^{G'}
+\left(
+\Bigl(\mathop{\boxtimes}_{a=1}^rD_{\ell_a}|\det|^{y_a}\Bigr)
+\boxtimes
+\Bigl(\mathop{\boxtimes}_{i=1}^f\mathrm{sgn}^{\mathbf1_S(i)}|\cdot|^{x_i}\Bigr)
+\boxtimes\mathbf1_{\mathrm{SO}(d)}
+\right)\twoheadrightarrow Y .
 ```
 
 **References.**
@@ -434,46 +275,20 @@ refining the weak order of these twists gives a quotient
 
 ### 7. Quaternionic symplectic parameters
 
-**Statement.** Let $`G=\mathrm{Sp}(s+m,s)`$ and let $`J`$ be simple.
-Take $`k_i\in\mathbb Z_{\ge0}`$, $`x_i\in\mathbb R_{\ge0}`$, and put $`a_i=(k_i+1)/2`$ for $`1\le i\le s`$.
-For a [lowest-type correspondent](../../../lean/ClassicalFPP/ExternalQuaternionicParameters.lean#L44) of $`J`$
-write $`c^+,c^-`$ for the two content rows, $`c=(c^+,c^-)`$ and $`v`$ for the real shifted parameter.
-Suppose
+**Statement.** Let $`J`$ be simple for $`\mathrm{Sp}(s+m,s)`$ with the [lowest-type data](../../../lean/ClassicalFPP/ExternalQuaternionicParameters.lean#L44) of [§5](05.md). Write $`P`$ for the flag parabolic with Levi $`(\mathbb H^\times)^s\times\mathrm{Sp}(m)`$. For $`k\in\mathbb Z_{\ge0}`$ and $`x\in\mathbb R`$, use the two-dimensional complex realization of $`\mathbb H^\times`$ and put
 
 ```math
-\begin{aligned}
- \{c^+_j\}&=\{1,\ldots,m\}\sqcup\{a_i:1\le i\le s\},&
- \{c^-_j\}&=\{a_i:1\le i\le s\},\\
- \{(c_j,v_j-c_j)\}
- &=\{(h,0):1\le h\le m\}
- \sqcup\bigsqcup_{i=1}^s\{(a_i,x_i),(a_i,-x_i)\}.
-\end{aligned}
+\sigma_{k,x}(q)=(q\bar q)^{x-k/2}\,\mathrm{Sym}^k(q)
+\qquad(q\in\mathbb H^\times).
 ```
 
-For $`q\in\mathbb H^\times`$ use the complex two-dimensional realization and define
+For some signed permutation $`a=(\pi,\varepsilon)`$ of the inducing data, with $`k_i^a=k_{\pi^{-1}(i)}`$ and $`x_i^a=\varepsilon_i x_{\pi^{-1}(i)}`$,
 
 ```math
-\begin{aligned}
- \mathrm{Nrd}(q)&=q\bar q,\qquad u(q)=q/\sqrt{\mathrm{Nrd}(q)}\in\mathrm{Sp}(1),\\
- \sigma_{k,x}(q)&=\mathrm{Nrd}(q)^x\,\mathrm{Sym}^k(u(q))
- =\mathrm{Nrd}(q)^{x-k/2}\,\mathrm{Sym}^k(q).
-\end{aligned}
+J\preceq\mathrm{Ind}_P^{\mathrm{Sp}(s+m,s)}
+\left(\Bigl(\mathop{\boxtimes}_{i=1}^{s}\sigma_{k_i^a,x_i^a}\Bigr)
+\boxtimes\mathbf1_{\mathrm{Sp}(m)}\right).
 ```
-
-For a signed permutation $`a=(\pi,\varepsilon)\in S_s\times\{\pm1\}^s`$ put
-$`k_i^a=k_{\pi^{-1}(i)}`$ and $`x_i^a=\varepsilon_i x_{\pi^{-1}(i)}`$.
-For the flag parabolic $`P`$ with Levi $`(\mathbb H^\times)^s\times\mathrm{Sp}(m)`$ one has
-
-```math
- \exists a,\qquad
- J\preccurlyeq
- \mathrm{Ind}_{P}^{G}\left(
-     \left(\boxtimes_{i=1}^s\sigma_{k_i^a,x_i^a}\right)
-     \boxtimes\mathbf1_{\mathrm{Sp}(m)}\right).
-```
-
-Here $`\preccurlyeq`$ denotes occurrence as an irreducible subquotient. The pair $`(k_i+1,2x_i)`$
-is in the convention of Li–Paul–Tan–Zhu, including $`x_i=0`$.
 
 **References.**
 
@@ -485,219 +300,38 @@ is in the convention of Li–Paul–Tan–Zhu, including $`x_i=0`$.
 
 ### 8. Normalized standard intertwining operators
 
-**Statement.** Let $`P=MN_P`$ and $`Q=MN_Q`$ have the same Levi subgroup $`M`$.
-For an inducing module $`Z`$ write $`I_P(\nu)=I_P^G(Z,\nu)`$, and identify inducing spaces in the compact realization.
-Set
+**Statement.** Let $`P,Q,R`$ be associated parabolics with common Levi $`M`$. Use the compatible normalizations for (a) the [split flags](../../../lean/ClassicalFPP/SplitKnappSteinValues.lean#L171) of §4, (b) the quaternionic symplectic flags of §5 and (c) the integral orthogonal flags of §6. Write $`I_P(\nu)=I_P^G(Z,\nu)`$ and $`A_{Q\mid P}(\nu):I_P(\nu)\to I_Q(\nu)`$ for the normalized intertwining operator. Then
 
 ```math
-\begin{aligned}
- \Sigma(P,Q)&=\{\alpha:\mathfrak g_\alpha\subseteq
-               \mathfrak n_P\cap\overline{\mathfrak n}_Q\},\\
- C(P,Q)&=\{\nu:\mathrm{Re}\,\nu(\alpha^\vee)\ge0
-                         \ \text{for all }\alpha\in\Sigma(P,Q)\},\\
- e_{P,\nu}&:I_P(\nu)\longrightarrow Z,\qquad f\longmapsto f(1).
-\end{aligned}
+\mathrm{Re}\,\nu(\alpha^\vee)\ge0
+\quad(\mathfrak g_\alpha\subseteq\mathfrak n_P\cap\overline{\mathfrak n}_Q)
+\quad\Longrightarrow\quad A_{Q\mid P}(\nu)\ \text{is regular}.
 ```
 
-Here $`\overline{\mathfrak n}_Q`$ is the opposite radical.
-In each family below there exist normalized regular values, including on the walls,
+At a common regular parameter, suppressing $`\nu`$,
 
 ```math
-A_{Q\mid P}(\nu):I_P(\nu)\longrightarrow I_Q(\nu)
- \qquad(\nu\in C(P,Q)),
+A_{P\mid P}=1,\qquad A_{R\mid Q}A_{Q\mid P}=A_{R\mid P}.
 ```
 
+For the rank-one restrictions $`R_P,R_Q`$ and the corresponding rank-one operator $`B_u`$ at the restricted parameter $`u`$,
+
 ```math
-A_{P\mid P}(\nu)=1,\qquad
- A_{R\mid Q}(\nu)A_{Q\mid P}(\nu)=A_{R\mid P}(\nu)
+R_Q A_{Q\mid P}=B_u R_P .
 ```
 
-whenever all three values are regular. For $`\nu,\nu'`$ regular for the same ordered pair, suppose
+For induction in stages, let $`U_0,U'_0`$ be the inner inductions at zero, $`u_0:U_0\xrightarrow{\sim}U'_0`$ their identification and $`F,F'`$ the outer induction functors. Write
 
 ```math
- \nu(\alpha^\vee)=\nu'(\alpha^\vee)\quad(\alpha\in\Sigma(P,Q)),\qquad
- e_{P,\nu'}j_P=e_{P,\nu},
+e:I_P(\nu)\xrightarrow{\sim}F(U_0),\qquad
+e':F'(U'_0)\xrightarrow{\sim}I_{\bar P}(\nu).
 ```
 
-where $`j_P:I_P(\nu)\to I_P(\nu')`$ is a $`K`$-map. In (a) the identity is
+For each simple summand $`i:T\hookrightarrow U_0`$, the compatible outer operators $`B_V:F(V)\to F'(V)`$, $`V=U_0,T`$, satisfy the [restriction identities](../../../lean/AlgebraicFPP/IntegralInnerOpposition.lean#L58)
 
 ```math
- e_{Q,\nu'} A_{Q\mid P}(\nu')j_P=e_{Q,\nu} A_{Q\mid P}(\nu).
-```
-
-In (b) and (c), for every $`K`$-map $`j_Q`$ with $`e_{Q,\nu'}j_Q=e_{Q,\nu}`$, it is
-
-```math
- A_{Q\mid P}(\nu')j_P=j_Q A_{Q\mid P}(\nu).
-```
-
-In the formulas in stages, $`U_0`$ denotes induction at exponent zero inside the larger Levi,
-$`F,F'`$ are normalized outer induction for opposite parabolics, and
-$`e:I_P(\nu)\xrightarrow{\sim} F(U_0)`$ preserves evaluation.
-We write $`i:T\to U_0`$ for the inclusion of a simple summand with a retraction $`r`$, so $`ri=1_T`$.
-
-**(a) Split symplectic group.** Let $`G=\mathrm{Sp}(2n,\mathbb R)`$.
-Take real parameters and [split flags](../../../lean/ClassicalFPP/SplitKnappSteinValues.lean#L171)
-with surjective restriction of compact coordinate rings and discrete coefficients modulo the split center.
-For any common outer induction, write $`e_P,e_Q`$ for the two isomorphisms in stages,
-$`E_P,E_Q`$ for outer evaluation and $`\epsilon_P,\epsilon_Q`$ for inner evaluation.
-There exists an intertwiner $`B`$ between the inner inductions such that
-
-```math
- E_Q e_Q A_{Q\mid P}=B E_P e_P,\qquad
- \epsilon_Q Bv=\epsilon_P v\quad(v\in W).
-```
-
-The second equality uses the following spaces $`W`$ in the unreflected compact realization.
-
-- [Circle exchange](../../../lean/ClassicalFPP/SplitFlagCircleNormalization.lean#L112).
-  For each $`a\in\{-1,0,1\}`$ with half-turn acting on $`Z`$ by $`(-1)^a`$,
-  $`W=\ker(d\pi(H)-a)`$, where $`H`$ measures the integral circle weights.
-- [Plane and line exchange](../../../lean/ClassicalFPP/SplitFlagPlaneNormalization.lean#L88).
-  For every finite-dimensional compact module $`U=\bigoplus_{|t|\le2}U_t`$ graded by the plane circle,
-  $`W=f(U)`$ for every compact intertwiner $`f`$ into the inner induction.
-
-For $`Q=\bar P`$ group the equal exponents of $`\nu`$, so that the inner exponent is zero.
-There are an isomorphism $`e':F'(U_0)\to I_{\bar P}(\nu)`$ and a map $`B:F(U_0)\to F'(U_0)`$ with
-
-```math
-\begin{aligned}
- A_{\bar P\mid P}(\nu)&=e' B e,\\
- \forall\,i:T\hookrightarrow U_0,\quad
- &\exists\,0\ne B_T:F(T)\to F'(T),\qquad
- B F(i)=F'(i)B_T .
-\end{aligned}
-```
-
-[Restriction to the summand](../../../lean/ClassicalFPP/SplitLongRestriction.lean#L58)
-is part of (a). The image of $`B_T`$ is described in entry 10.
-
-**(b) Quaternionic symplectic group.** Take $`G=\mathrm{Sp}(s+m,s)`$, any degrees $`k_i\ge0`$,
-and any family of real exponents $`x_i`$. In the chamber $`a=(\pi,\varepsilon)`$ of entry 7 put
-$`c_i=\varepsilon_i x_{\pi^{-1}(i)}`$. Write $`I_a`$ for the resulting module and $`e_a`$ for evaluation in the common coefficient.
-For an adjacent exchange or a change of the first sign ($`s>0`$) let $`\mathfrak h`$ be the complexified Lie algebra
-of $`\mathrm{GL}(2,\mathbb H)`$ on the two lines or of $`\mathrm{Sp}(m+1,1)`$ at the end, respectively.
-For the corresponding chamber $`b`$ define the [restriction](../../../lean/ClassicalFPP/SectionFiveQuaternionicRankOneRestriction.lean#L80) by
-
-```math
- r_{\mathfrak h,a}(v)(D)=e_a(Dv)\qquad(D\in U(\mathfrak h)).
-```
-
-At every regular value one has
-
-```math
- \ker r_{\mathfrak h,a}\subseteq
- \ker\bigl(r_{\mathfrak h,b} A_{b\mid a}\bigr).
-```
-
-If $`0\le c_1\le\cdots\le c_s`$, put $`\bar a=(\pi,-\varepsilon)`$.
-For each decomposition in stages and every simple summand as above, the map
-
-```math
- B_T=A_{\bar a\mid a}\,e^{-1}F(i):F(T)\longrightarrow I_{\bar a}
-```
-
-satisfies the [image, kernel, and lowest-type assertions](../../../lean/AlgebraicFPP/Symplectic/PositiveLanglandsStage.lean#L29)
-of entry 10 with $`X=F(T)`$ and $`J=\mathrm{im}\,B_T`$.
-
-**(c) Integral orthogonal parameters.** Use the flags and coefficient $`Z`$ of 6(c), with $`f>0`$ lines and $`r`$ planes.
-For blocks of dimensions $`m_i=1,2`$ and a joint root $`\beta=\sum_i\beta_i e_i`$ of the split block action, the [coroot](../../../lean/AlgebraicFPP/IntegralFlagCoroot.lean#L43)
-and the determinant parameter are
-
-```math
- (\beta^\vee)_i=\frac{2\beta_i/m_i}{\sum_j\beta_j^2/m_j},
- \qquad \eta_z(h)=\sum_i m_i z_i h_i .
-```
-
-Use all complex linear parameters in $`C(P,Q)`$, with equality of the **complex** values on crossed coroots.
-
-There is a basis $`(w_t)`$ of $`Z`$ indexed by $`t\in(\{+,-\}\times\mathbb Z_{\ge0})^r`$.
-For every real $`z`$ in the chamber, adjacent flags as below, $`k\in K`$ and index $`t`$,
-there are restriction maps $`R_P,R_Q`$ to the two rank-one inductions, an operator $`B_u`$ between them
-and a linear functional $`\ell`$ on the source such that
-
-```math
- R_Q A_{Q\mid P}(\eta_z)=B_u R_P,\qquad
- w_t^*\bigl(e_{P,\eta_z}(kv)\bigr)=\ell(R_P v)\quad(v\in I_P(\eta_z)).
-```
-
-Here $`w_t^*`$ is the coordinate functional. The [wall evaluations](../../../lean/AlgebraicFPP/IntegralWallEvaluation.lean#L28)
-use the following normalizations.
-
-**(i)** [Two lines](../../../lean/AlgebraicFPP/IntegralFlagTwoLines.lean#L30), $`u=z_i\pm z_j`$.
-In circle degree $`a+2h`$, $`a\in\{0,1\}`$, $`h\in\mathbb Z`$, write $`v_h`$ for the basis vector. Then
-
-```math
- E^\pm_u v_h=\tfrac12(1+u\pm(a+2h))v_{h\pm1},\qquad
- B_u v_0=v_0,\qquad B_u E^\pm_u=E^\pm_{-u} B_u .
-```
-
-**(ii)** [Line and plane](../../../lean/AlgebraicFPP/IntegralFlagThreeAxes.lean#L25) $`a`$, $`u=z_i\pm z_a`$.
-For the two opposed actions with exponent difference $`\pm u`$,
-$`B_u\,d\pi(D)=d\pi^{\mathrm{opp}}(D)B_u`$ and $`B_u f=f`$ for every compact intertwiner
-$`f`$ from the $`\mathrm{SO}(3)`$-type of dimension $`2\ell_a+1`$.
-
-**(iii)** [Line and compact remainder](../../../lean/AlgebraicFPP/IntegralFlagSpherical.lean#L24), $`u=z_i`$, $`d>0`$.
-On the spherical induction with fixed vector $`v_0`$ and split generator $`H`$,
-$`B_uv_0=v_0`$, $`B_u\pi(k)=\pi(k)B_u`$ for compact $`k`$, and $`B_u d\pi_u(H)=d\pi_{-u}(H)B_u`$.
-
-For $`x`$ the vector of all block exponents, take the indicator $`s`$ of any subset of line blocks.
-The positive flag order $`a`$ must satisfy, on signed indices $`p,q`$ with $`w_{\pm i}(z)=\pm z_i`$,
-
-```math
- w_p(a) < w_q(a)\quad\Longrightarrow\quad
- w_p(x)\le w_q(x),\quad w_p(s)\le w_q(s).
-```
-
-Put $`y=x+s`$ and group the blocks of equal $`y_i`$. For $`t\ge0`$ take $`z=x+ts`$ on the [same open face](../../../lean/AlgebraicFPP/PrincipalFixedRoots.lean#L18) as $`y`$.
-Equivalently, the vanishing roots among $`e_i\pm e_j`$ ($`i\ne j`$) and, for $`d>0`$, $`e_i`$ are unchanged and the weak order is unchanged.
-
-Assume $`\dim\mathrm{End}(U_0)<\infty`$ and every inclusion of a submodule into $`U_0`$ splits, as follows from entry 11.
-There are isomorphisms $`u_0:U_0\to U'_0`$, $`e':F'(U'_0)\to I_{\bar P}(\eta_z)`$ and an outer integral
-$`B:F(U_0)\to F'(U_0)`$ such that
-
-```math
- A_{\bar P\mid P}(\eta_z)=e'\,F'(u_0)\,B\,e .
-```
-
-For each inclusion $`i:T\hookrightarrow U_0`$ with $`T`$ simple there is a map $`B_T:F(T)\to F'(T)`$
-satisfying the image and kernel assertions of entry 10, including retention of every lowest type.
-
-**Normalization in (c).** Put $`B_{U_0}=B`$. For $`V=U_0,T`$ there are [families](../../../lean/AlgebraicFPP/IntegralPositiveRestriction.lean#L45)
-$`B_V(\zeta):F(V)\to F'(V)`$, $`\zeta\in\mathbb C`$, with $`B_V(0)=B_V`$.
-Write $`P^V_{\zeta,n,k}`$ and $`Q^V_k`$ for the evaluations of source and target sections at $`nk`$ and $`k`$.
-For each compact point $`k`$, each $`v\in F(V)`$ and each test functional $`\ell`$ on $`V`$, set
-
-```math
- b^V_{\ell,k,v}(\zeta)=\ell\bigl(Q^V_k B_V(\zeta)v\bigr).
-```
-
-The $`Q^V_k`$ followed by the tests separate points. Each coefficient $`b^V_{\ell,k,v}`$ is meromorphic on
-$`\mathbb C`$ and continuous at $`0`$. Near a common point $`\zeta_0`$ one has the [integral formula](../../../lean/AlgebraicFPP/WeakIntegralFamily.lean#L27)
-
-```math
- c_V(\zeta)b^V_{\ell,k,v}(\zeta)
- =\int_N\ell\bigl(P^V_{\zeta,n,k}v\bigr)\,dn,\qquad c_V(\zeta)\ne0.
-```
-
-For $`u=i`$ or $`u\in\mathrm{End}(U_0)`$, write $`V`$ for its domain. The tests on $`U_0`$ pull back to tests on $`V`$, and
-
-```math
- P^{U_0}_{\zeta,n,k}F(u)=uP^V_{\zeta,n,k},\qquad
- Q^{U_0}_kF'(u)=uQ^V_k.
-```
-
-Either $`c_T=c_{U_0}`$ or there exist $`v\in F(T)`$, $`w\in F'(T)`$ with [common normalization](../../../lean/AlgebraicFPP/WeakIntegralNormalization.lean#L28)
-
-```math
- B_T(\zeta)v=w,\qquad B_{U_0}(\zeta)F(i)v=F'(i)w\ne0
- \quad(\zeta\text{ near }\zeta_0).
-```
-
-**Consequence.** The [restriction in stages](../../../lean/AlgebraicFPP/IntegralInnerOpposition.lean#L58) at $`\zeta=0`$ is
-
-```math
- A_{\bar P\mid P}(\eta_z)e^{-1}F(i)=e'F'(u_0 i)B_T .
+B_{U_0}F(i)=F'(i)B_T,\qquad
+A_{\bar P\mid P}(\nu)e^{-1}F(i)=e'F'(u_0 i)B_T .
 ```
 
 **References.**
@@ -714,91 +348,42 @@ Either $`c_T=c_{U_0}`$ or there exist $`v\in F(T)`$, $`w\in F'(T)`$ with [common
 
 ### 9. Relative lowest degrees
 
-**Statement.** Let $`G=\mathrm{Sp}(2n,\mathbb R)`$, where $`n=m+2R+j+b>0`$.
-Let $`P_1,P_2`$ be opposite parabolics in a Levi subgroup $`L_y`$ of $`G`$ with common Levi
+**Statement.** For the opposite parabolics $`P_1,P_2`$ of the relative rank-one calculation in $`L_y`$ in [§4](04.md), identify their coefficients by $`j_i:Z_i\xrightarrow{\sim}Z`$. Take a common real exponent $`\nu`$ strictly positive on the radical of $`P_1`$. Put
 
 ```math
- M=\mathrm{GL}(2,\mathbb R)^R\times\mathrm{GL}(1,\mathbb R)^{j+b}
-     \times\mathrm{Sp}(2m,\mathbb R).
+I_i=I_{P_i}^{L_y}(Z_i,\nu),\qquad
+e_i:I_i\longrightarrow Z_i,\quad e_i(f)=f(1).
 ```
 
-Fix $`a,A\in\mathbb Z_{\ge0}`$ with $`A>m`$ and integers $`k_i\ge2`$ for $`1\le i\le R`$.
-Write $`D_{k_i}`$ for the discrete series modulo the split center with least absolute circle degree $`k_i`$.
-Let $`H_A`$ be irreducible unitary for $`\mathrm{Sp}(2m,\mathbb R)`$. Assume that $`0\ne v_A\in H_A`$ satisfies
+Let $`W\subseteq I_1`$ be the sum of the [compact subspaces](../../../lean/ClassicalFPP/SplitRankOneCompactTypes.lean#L87) with the following active types and unrestricted remaining factors. For every nonzero intertwiner,
 
 ```math
- kv_A=(\det k)^A v_A\quad (k\in U(m)),\qquad
- \begin{pmatrix}0&0\\ C&0\end{pmatrix}v_A=0\quad(C=C^{\mathsf t}).
+0\ne T\in\mathrm{Hom}_{L_y}(I_1,I_2)
+\quad\Longrightarrow\quad
+\exists\,c_T\in\mathbb C^\times,\qquad
+j_2e_2T|_W=c_T\,j_1e_1|_W .
 ```
 
-Put
+**Two lines.** For sign exponents $`b_p,b_q`$ the circle degrees are
 
 ```math
-\begin{aligned}
- b_\ell&=\begin{cases}
- a&1\le\ell\le j,\\
- \max(a-1,0)&j<\ell\le j+b,
- \end{cases}\\
- Z&=(D_{k_1}\boxtimes\cdots\boxtimes D_{k_R})
- \boxtimes(\mathrm{sgn}^{b_1}\boxtimes\cdots\boxtimes\mathrm{sgn}^{b_{j+b}})
- \boxtimes H_A .
-\end{aligned}
+\begin{cases}
+0 & b_p+b_q\equiv0\pmod 2,\\
+\pm1 & b_p+b_q\equiv1\pmod 2 .
+\end{cases}
 ```
 
-Identify the two inducing modules by $`M`$-isomorphisms $`j_i:Z_i\to Z`$.
-For a common real exponent $`\nu`$ put $`I_i=I_{P_i}^{L_y}(Z_i,\nu)`$ and $`e_i(f)=f(1)`$.
-Assume $`\langle\nu,\alpha^\vee\rangle>0`$ on the roots of the radical of $`P_1`$.
-
-Label each signed axis of the defining representation by its block $`+p,-p`$ or by $`0`$ on the symplectic factor.
-Let $`d,y`$ be the diagonal gradings defining $`P_1`$ and $`L_y`$. Write $`w_i`$ for the weight of axis $`i`$ and $`b(i)`$ for its label.
-For a set $`D`$ of ordered label pairs put $`\mathcal C(D)=\{(i,j):(b(i),b(j))\in D\}`$.
-For a line $`p`$ and a distinct line or plane $`q`$ set
+**A line and a plane.** For the plane coefficient $`D_{k_i}`$, the active type is
 
 ```math
-\begin{aligned}
- C&=\{(i,j):w_i(d) < w_j(d),\ w_i(y)=w_j(y)\},\\
- C^-_{pq}&=\mathcal C\bigl(\{(-p,-q),(+q,+p)\}\bigr),\\
- C^+_{pq}&=\mathcal C\bigl(\{(-p,+q),(-q,+p)\}\bigr),\\
- C_p&=\mathcal C\bigl(\{(-p,0),(0,+p),(-p,+p)\}\bigr).
-\end{aligned}
+V_{k_i}\in\widehat{\mathrm{SO}(3)},\qquad \dim V_{k_i}=2k_i+1 .
 ```
 
-Let $`W\subseteq I_1`$ be the sum of the following [compact subspaces](../../../lean/ClassicalFPP/SplitRankOneCompactTypes.lean#L87), with all other factors unrestricted.
-
-1. **Two lines, $`C=C^\pm_{pq}`$.** Take the circle weight spaces of degrees
+**Symplectic end.** For a line of parity $`b_p`$ and a symplectic factor of rank $`m`$, the [active type](../../../lean/ClassicalFPP/SplitActiveDegrees.lean#L61) is
 
 ```math
- t\in\begin{cases}
- \{0\}& b_p+b_q\equiv0\pmod 2,\\
- \{-1,1\}& b_p+b_q\equiv1\pmod 2.
- \end{cases}
-```
-
-2. **A line and plane $`i`$, $`C=C^\pm_{pi}`$.** Take the $`\mathrm{SO}(3)`$-type of degree
-
-```math
- t=\min\{\ell\ge0:\exists s\in\mathbb Z_{\ge0},\ k_i+2s\le\ell\}=k_i,
- \qquad \dim V_t=2t+1 .
-```
-
-3. **The symplectic end, $`C=C_p`$.** Take the $`U(m+1)`$-type $`\det^A\otimes(\mathbb C^{m+1})^*`$ of highest weight
-$`\lambda=(A,\ldots,A,A-1)`$ under the [two conditions](../../../lean/ClassicalFPP/SplitActiveDegrees.lean#L61)
-
-```math
-N_m(\eta)=\sum_{i=1}^{m+1}(\eta_i+m+2-2i)^2,
-```
-
-```math
-A-1\equiv b_p\pmod 2,\qquad
- N_m(\lambda)=
- \min_{\substack{\eta\in\mathbb Z^{m+1}\\\eta_i\ge A\ (1\le i\le m)}}N_m(\eta).
-```
-
-For every nonzero intertwiner $`T:I_1\to I_2`$ one has
-
-```math
- \exists c_T\in\mathbb C^\times\quad
- \forall v\in W,\qquad j_2 e_2(Tv)=c_T\,j_1 e_1(v).
+\det^A\otimes(\mathbb C^{m+1})^*,\qquad
+A=m+1,\qquad A-1\equiv b_p\pmod 2 .
 ```
 
 **References.**
@@ -810,37 +395,18 @@ For every nonzero intertwiner $`T:I_1\to I_2`$ one has
 
 ### 10. The positive standard image
 
-**Statement.** Let $`G=\mathrm{Sp}(2n,\mathbb R)`$ and $`P=LN`$.
-Let $`P_0\subseteq P`$ be a finer parabolic with discrete coefficient $`Z`$ modulo the split center.
-Form the normalized induction at exponent zero in $`L`$. Fix a simple summand $`T`$ and a retraction
+**Statement.** Let $`P=LN`$ be the parabolic of entry 8(a), $`T`$ a simple tempered summand of the inner induction at zero, and $`\nu`$ strictly positive on $`N`$. Put
 
 ```math
- U_0=I^{L}_{P_0\cap L}(Z,0),\qquad
- T\xrightarrow{\ i\ }U_0\xrightarrow{\ r\ }T,\qquad ri=1_T .
+X=I_P^G(T,\nu),\qquad
+0\ne B\in\mathrm{Hom}_G\bigl(X,I_{\bar P}^G(T,\nu)\bigr).
 ```
 
-Let $`c`$ define $`P`$ and let $`\nu`$ be a real exponent on the split center of $`L`$. In signed diagonal coordinates assume
+Write $`\widehat K(Y)`$ for the compact types occurring in $`Y`$. For every simple quotient $`q:X\twoheadrightarrow Y`$, the [positive standard image](../../../lean/ClassicalFPP/SectionThreeAlgebraicTemperedSelection.lean#L326) satisfies
 
 ```math
- w_i(c) < w_j(c)\quad\Longleftrightarrow\quad w_i(\nu) < w_j(\nu)
- \qquad\text{for all signed axes }i,j .
-```
-
-Thus $`\langle\nu,\alpha^\vee\rangle>0`$ for $`\alpha\in\Delta(\mathfrak n)`$, with equality allowed inside $`L`$.
-Put $`X=I^G_P(T,\nu)`$ and $`X'=I^G_{\bar P}(T,\nu)`$.
-For every $`0\ne B\in\mathrm{Hom}_{G}(X,X')`$ put $`J=\mathrm{im}\,B`$.
-Write $`\widehat K`$ for the irreducible compact types and $`\mathcal L(X)`$ for the lowest ones in $`X`$.
-Then the [positive image assertion](../../../lean/ClassicalFPP/SectionThreeAlgebraicTemperedSelection.lean#L326) is
-
-```math
-\begin{aligned}
- &J\ \text{irreducible},\qquad
- \dim\mathrm{Hom}_K(\tau,J)<\infty &&(\tau\in\widehat K),\\
- &\ker q=\ker B,\qquad Y\simeq X/\ker B\simeq J
- &&(q:X\twoheadrightarrow Y,\ Y\ \text{irreducible}),\\
- &\mathcal L(X)\ne\varnothing,\qquad
- \mathrm{Hom}_K(\tau,J)\ne0 &&(\tau\in\mathcal L(X)).
-\end{aligned}
+\ker q=\ker B,\qquad Y\simeq\mathrm{im}\,B,\qquad
+\mathcal L(X)\subseteq\widehat K(Y).
 ```
 
 **References.**
@@ -851,42 +417,19 @@ Then the [positive image assertion](../../../lean/ClassicalFPP/SectionThreeAlgeb
 
 ### 11. Unitary induction on a face
 
-**Statement.** Use the orthogonal coefficient $`Z`$, the finer parabolic $`P`$, and the block exponents $`x`$ of 8(c).
-Let $`I`$ be any subset of the real lines and put $`s_i=1`$ on $`I`$, $`s_i=0`$ on the other blocks.
-Suppose the flag order refines both $`x`$ and $`s`$ as in 8(c). For the split element $`H(y)`$ of block coordinates $`y`$, put
+**Statement.** For the unitary coefficient $`Z`$ of [§6](06.md), let $`L_y`$ be the Levi subgroup obtained by grouping the equal exponents on the [face](../../../lean/AlgebraicFPP/PrincipalFixedRoots.lean#L18) of entry 8(c). Put
 
 ```math
- y=x+s,\qquad L_y=Z_G(H(y)),\qquad
- K_y=K\cap L_y,\qquad U_y=I^{L_y}_{P\cap L_y}(Z,0).
+K_y=K\cap L_y,\qquad
+\mathfrak l_y=\mathrm{Lie}(L_y)_{\mathbb C},\qquad
+U_y=I_{P\cap L_y}^{L_y}(Z,0).
 ```
 
-Thus the common twist on each group of equal exponents, including the zero block, is omitted in $`U_y`$.
-Then $`U_y`$ is a Harish–Chandra module. Write $`\mathfrak l_y`$ for the complexified Lie algebra of $`L_y`$.
-There are a conjugate-linear Lie algebra involution of $`\mathfrak l_y`$ and an algebraic real structure on $`K_{y,\mathbb C}`$,
-both denoted by $`\gamma`$, such that
+The induction $`U_y`$ carries a positive definite invariant Hermitian form. With respect to this form, for every $`(\mathfrak l_y,K_y)`$-submodule $`V\subseteq U_y`$, [orthogonal splitting and finite dimensionality](../../../lean/AlgebraicFPP/IntegralUnitaryCommutant.lean#L24) give
 
 ```math
- \gamma(\mathrm{Ad}(k)D)=\mathrm{Ad}(\gamma(k))\gamma(D),\qquad
- \gamma|_{\mathfrak k_y}=d(\gamma|_{K_{y,\mathbb C}}).
-```
-
-For this conjugation there exists a Hermitian form $`h`$ on $`U_y`$ satisfying
-
-```math
-\begin{aligned}
- h(v,v)&>0 &&(v\ne0),\\
- h(Dv,w)+h(v,\gamma(D)w)&=0 &&(D\in\mathfrak l_y),\\
- h(\gamma(k)v,kw)&=h(v,w) &&(k\in K_{y,\mathbb C})
-\end{aligned}
-```
-
-for all $`v,w\in U_y`$.
-
-**Consequence.** [Finite dimensionality and splitting](../../../lean/AlgebraicFPP/IntegralUnitaryCommutant.lean#L24) follow from this assertion. For every inclusion $`i:V\hookrightarrow U_y`$ of submodules,
-
-```math
- \dim_{\mathbb C}\mathrm{End}_{(\mathfrak l_y,K_y)}U_y<\infty,\qquad
- \exists r:U_y\to V\quad ri=1_V .
+U_y=V\oplus V^\perp,\qquad
+\dim_{\mathbb C}\mathrm{End}_{(\mathfrak l_y,K_y)}(U_y)<\infty .
 ```
 
 **References.**
@@ -899,312 +442,33 @@ for all $`v,w\in U_y`$.
 
 ### 12. The full Levi correspondence
 
-**Statement.** Let $`B`$ be a nondegenerate invariant Hermitian form on $`V`$.
-For an irreducible $`K`$-type $`\tau`$ fix an invariant positive definite form $`p_\tau`$.
-Define $`m_\tau`$ and its negative index by
+**Statement.** In the cases (a) $`\mathrm{GL}(N,\mathbb R)`$ with $`N\ge3`$, (b) $`\mathrm{GL}(n,\mathbb H)`$ and (c) $`\mathrm{GL}(2,\mathbb R)/\mathbb R_{>0}`$ of [§9](09.md), let $`(Y,H)`$ be the [full Levi correspondent](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=20) of $`(V,B)`$ at the lowest compact type $`\delta`$. For a degree $`k`$ of multiplicity $`n_k\ge2`$, let $`J_k`$ be the simple spherical factor after removal of its character. Normalize its Hermitian form $`H_k`$ to be positive on the fixed line.
+
+For a compact type $`\tau`$, write $`q_\tau(V,B)`$ for the negative index of the form $`m_\tau`$ on the multiplicity space, defined using an invariant positive definite form $`p_\tau`$ on $`\tau`$ by
 
 ```math
-\begin{aligned}
- M_\tau(V)&=\mathrm{Hom}_K(\tau,V),\\
- B(fv,gw)&=m_\tau(f,g)\,p_\tau(v,w)
- &&(f,g\in M_\tau(V),\ v,w\in\tau),\\
- q_\tau(V,B)&=\max\{\dim E:E\subseteq M_\tau(V),\ m_\tau|_E<0\}.
-\end{aligned}
+B(fv,gw)=m_\tau(f,g)\,p_\tau(v,w)
+\qquad(f,g\in\mathrm{Hom}_K(\tau,V),\quad v,w\in\tau).
 ```
 
-**The comparison in 12(a)–(c).** Let $`V`$ have lowest type $`\delta`$ and let $`(Y,H)`$ be its irreducible Hermitian
-full Levi correspondent in [Vogan, Theorem 6.19](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=20).
-Write $`d_i`$ for the degrees and $`u_i`$ for the real exponents in the relevant case below. Put
+Let $`\sigma_k`$ be the ambient neighbour of $`\delta`$ and $`\omega_k`$ its corresponding Levi type. Then
 
 ```math
- I_k=\{i:d_i=k\},\qquad n_k=|I_k|,\qquad
- \nu^{(k)}=(u_i:i\in I_k)^\downarrow .
+\bigl(\exists\,v\in V(\delta),\ B(v,v)>0\bigr)
+\quad\Longrightarrow\quad
+\boxed{q_{\sigma_k}(V,B)\ge q_{\omega_k}(Y,H)\ge q_{\tau_k}(J_k,H_k)} .
 ```
 
-The arrow denotes weakly decreasing rearrangement with multiplicities. For each $`n_k>0`$, let $`G_k`$ be the factor below and $`K_k`$ its maximal compact subgroup.
-After removal of a character $`\chi_k`$ there is a simple spherical factor $`J_k`$ of exponents $`\nu^{(k)}`$
-with nondegenerate invariant Hermitian form $`H_k`$ and
+The first inequality is the [full Levi comparison](../../../lean/AlgebraicFPP/VoganSphericalBlock.lean#L43). The second is the [tensor product inequality](../../../lean/AlgebraicFPP/VoganSphericalBlock.lean#L71). The compact type $`\tau_k`$ on the spherical factor has highest weight
 
 ```math
- v_k\in J_k^{K_k},\qquad H_k(v_k,v_k)>0.
+\mathrm{hw}(\tau_k)=
+\begin{cases}
+(2,0^{n_k-1})&\mathrm{GL}(n_k,\mathbb R),\\
+(1,0^{n_k-2},-1)&\mathrm{GL}(n_k,\mathbb C),\\
+(1,1,0^{n_k-2})&\mathrm{GL}(n_k,\mathbb H).
+\end{cases}
 ```
-
-The [symmetry of the exponents](../../../lean/AlgebraicFPP/SphericalBlockReversal.lean#L27) gives
-$`\nu^{(k)}_i=-\nu^{(k)}_{n_k+1-i}`$.
-
-If $`n_k\ge2`$, let $`\tau_k`$ be the compact type on this factor with highest weight
-
-```math
- \begin{array}{c|c}
- \text{factor}&\mathrm{hw}(\tau_k)\\ \hline
- \mathrm{GL}(n_k,\mathbb C)&(1,0^{n_k-2},-1)\\
- \mathrm{GL}(n_k,\mathbb R)&(2,0^{n_k-1})\\
- \mathrm{GL}(n_k,\mathbb H)&(1,1,0^{n_k-2}).
- \end{array}
-```
-
-Let $`K_L`$ be the compact subgroup of the full Levi. For $`n_k\ge2`$ there are a projection
-$`p_k:K_L\twoheadrightarrow K_k`$, a $`K_L`$-module $`W_k`$, a sesquilinear form $`D_k`$ on $`W_k`$ and
-a [linear isomorphism](../../../lean/AlgebraicFPP/VoganFullLevi.lean#L74) $`T_k:J_k\otimes W_k\longrightarrow Y`$.
-For some $`w_k\in W_k`$, character $`\psi_k`$ of $`K_L`$, and $`a_k>0`$, one has
-
-```math
-\begin{aligned}
- g w_k&=\psi_k(g)w_k,\qquad \mathrm{Re}\,D_k(w_k,w_k)>0,\\
- g T_k(v\otimes w)&=\chi_k(p_k g)\, T_k((p_k g)v\otimes gw),\\
- H(T_k(v\otimes w),T_k(v\otimes w))&=a_k H_k(v,v)\,\mathrm{Re}\,D_k(w,w),\\
- \omega_k(g)&=\chi_k(p_k g)\psi_k(g)\,\tau_k(p_k g)
-\end{aligned}
-```
-
-for every $`g\in K_L`$, $`v\in J_k`$, $`w\in W_k`$.
-Let $`\sigma_k`$ have the ambient label given below. For every nondegenerate invariant $`B`$ on $`V`$,
-the [full Levi comparison](../../../lean/AlgebraicFPP/VoganSphericalBlock.lean#L43) is
-
-```math
- \bigl(\exists v\in V(\delta),\ B(v,v)>0\bigr)
- \quad\Longrightarrow\quad q_{\sigma_k}(V,B)\ge q_{\omega_k}(Y,H).
-```
-
-**Consequence.** The [tensor product inequality](../../../lean/AlgebraicFPP/VoganSphericalBlock.lean#L71) gives, under the same positivity hypothesis,
-
-```math
- q_{\sigma_k}(V,B)\ge q_{\omega_k}(Y,H)\ge q_{\tau_k}(J_k,H_k).
-```
-
-**Weights and parameters in 12(a)–(b).** Let $`X`$ be a simple Hermitian module for the special linear group
-with dominant real infinitesimal character and no proper weakly good realization.
-Take a lowest weight $`\mu`$ as below. Extend trivially over the positive scalars.
-In each case a single list $`(u_i)`$ gives both the spherical factors above and the shifted character $`\xi`$ below.
-Coordinates of $`\xi`$ are given up to a common translate and permutations within equal grading eigenspaces.
-
-Let $`\mathfrak q=\mathfrak l+\mathfrak u`$ be the parabolic of the grading below and put $`S=\dim(\mathfrak u\cap\mathfrak k)`$.
-For nonzero grading the [inducing assertion](../../../lean/AlgebraicFPP/AngularInducingParameter.lean#L28)
-is the existence of a simple Levi module $`Z`$ with
-
-```math
- \chi_Z=\chi_{\xi-\rho(\mathfrak u)},\qquad
- [Z:V_{\mu-2\rho(\mathfrak u\cap\mathfrak p)}]_{K\cap L}>0,\qquad
- X\preccurlyeq\mathcal R^S_{\mathfrak q}(Z).
-```
-
-Here $`\rho`$ denotes a half-sum of roots and $`\preccurlyeq`$ denotes an irreducible subquotient.
-For zero grading the assertion is $`\chi_X=\chi_\xi`$.
-
-For any partition $`\mu`$ append zeros and put $`c_j=c_j(\mu)=\#\{i:\mu_i\ge j\}`$.
-Let $`e_i`$ denote the $`i`$-th coordinate vector. For a complex factor in either case the ambient label is
-
-```math
- \mathrm{hw}(\sigma_k)=\mu+e_{c_{k+1}+1}-e_{c_k}\qquad(n_k\ge2).
-```
-
-**(a) Real group.** Let $`G=\mathrm{GL}(N,\mathbb R)`$, $`K=\mathrm O(N)`$, $`N\ge3`$,
-and take $`X`$ for $`\mathrm{SL}(N,\mathbb R)`$. Write $`G^+=\{g:\det g>0\}`$.
-For an admissible partition $`\mu`$ let $`E_\mu`$ be its $`K`$-type. The [orthogonal conventions](../../../lean/ClassicalFPP/SectionNineOrthogonal.lean#L47) are
-
-```math
-\begin{aligned}
- c_1+c_2&\le N,\qquad
- c_j(\mu^\ast)=\begin{cases}N-c_1&j=1,\\ c_j&j\ge2,\end{cases}\\
- E_{\mu^\ast}&\simeq E_\mu\otimes\det,\qquad
- \mathrm{Hom}_K(E_\lambda,E_\mu)=0\quad(\lambda\ne\mu),\\
- [E_\mu\otimes\mathrm{Sym}^2(\mathbb C^N):E_\lambda]_K&>0
- \qquad\text{under the two-box condition below.}
-\end{aligned}
-```
-
-For distinct admissible $`\mu,\lambda`$ the [two-box condition](../../../lean/ClassicalFPP/SectionNineRows.lean#L30)
-requires a partition $`\beta`$ such that
-
-```math
-\mu_i\ge\beta_i\ge\mu_{i+1},\qquad \lambda_i\ge\beta_i\ge\lambda_{i+1},\qquad |\mu|+|\lambda|-2|\beta|=2.
-```
-
-If $`c_1+c_2=N`$ and $`(c_1(\lambda),c_2(\lambda))=(c_1,c_2)`$, require in addition
-
-```math
-c_1(\beta)=c_1,\qquad \beta_{c_1}\in\{\mu_{c_1},\lambda_{c_1}\}.
-```
-
-For every admissible $`\mu`$ with $`c_1\le m=\lfloor N/2\rfloor`$, the restriction of $`E_\mu`$ to $`\mathrm{SO}(N)`$
-contains a [highest vector](../../../lean/AlgebraicFPP/OrthogonalDefiningExtension.lean#L62) of weight
-$`\mu^+=(\mu_1,\ldots,\mu_m)`$. In dimension $`2m`$, choose isotropic vectors $`e_i^\pm`$ on the $`m`$ coordinate planes.
-The [last-plane reflection](../../../lean/AlgebraicFPP/OrthogonalDefiningExtension.lean#L49) acts on the defining representation by
-
-```math
- r e_i^\pm=e_i^\pm\quad(i < m),\qquad r e_m^\pm=e_m^\mp .
-```
-
-In odd dimension take $`r`$ to be an orthogonal reflection.
-
-Suppose $`V_{\mu^+}`$ is a lowest $`\mathrm{SO}(N)`$-type of $`X`$.
-Let $`V`$ be simple for $`G`$, with $`[V:E_\mu]_K>0`$ and a nondegenerate invariant Hermitian form.
-Suppose that for some $`G^+`$-intertwiner $`f:V|_{G^+}\to X`$ one of the two maps
-
-```math
-\begin{aligned}
- f&:V|_{G^+}\longrightarrow X,\\
- f_r&:V|_{G^+}\longrightarrow X\oplus X^r,\qquad f_r(v)=\bigl(f(v),f(rv)\bigr)
-\end{aligned}
-```
-
-is bijective. Here $`X^r`$ is obtained by conjugating the action by $`r`$.
-Let $`\mathcal S(\mathcal D)`$ denote the standard modules with parameter multiset $`\mathcal D`$ and trivial positive scalar action.
-There exist $`u_i\in\mathbb R`$ for $`1\le i\le N-c_2`$ such that, with $`d_i=\mu_i`$,
-
-```math
-\begin{aligned}
- \mathcal D&=\{(d_i,u_i):1\le i\le N-c_2\}_{\mathrm{mult}},\\
- &\exists S\in\mathcal S(\mathcal D),\quad S\twoheadrightarrow V,\\
- \xi&\sim\bigsqcup_{d_i\le1}\{u_i\}
- \ \sqcup\!
- \bigsqcup_{d_i\ge2}
- \left\{\frac{u_i+d_i-1}{2},\frac{u_i-d_i+1}{2}\right\}.
-\end{aligned}
-```
-
-The grading on a real line is zero. On plane $`i`$ it is $`\pm(d_i-1)/2`$.
-The factor of degree $`k`$ is real for $`k=0,1`$ and complex for $`k\ge2`$.
-For $`\mu=(\gamma,1^b)`$ with all parts of $`\gamma`$ at least two put $`S(\mu)=(\gamma,2,1^b)`$.
-The two real [ambient labels](../../../lean/AlgebraicFPP/VoganSelectedRow.lean#L30) in the comparison for $`\delta=E_\mu`$ are
-
-```math
- \sigma_0=E_{S(\mu)},\qquad \sigma_1=E_{S(\mu^\ast)^\ast}
- \qquad\text{whenever }n_0\ge2,\ n_1\ge2\text{ respectively}.
-```
-
-**Uniqueness and plane induction.** A line $`(d,u)`$ has character $`\mathrm{sgn}^d|\cdot|^u`$ for $`d=0,1`$.
-Write $`\epsilon(g)=\mathrm{sgn}(\det g)`$ and let $`\iota`$ act entrywise on parameters by
-
-```math
- \iota(d,u)=
- \begin{cases}
- (1-d,u)& d=0,1,\\
- (d,u)& d\ge2 .
- \end{cases}
- \qquad
- \mathcal S^\pm(\mathcal D)=\mathcal S(\mathcal D)\cup
- \{\epsilon\otimes S:S\in\mathcal S(\iota\mathcal D)\}.
-```
-
-For $`S_i\in\mathcal S^\pm(\mathcal D_i)`$ and a simple $`V'`$ the [uniqueness assertion](../../../lean/AlgebraicFPP/RealStandardParameters.lean#L33) is
-
-```math
- \bigl(S_1\twoheadrightarrow V'\ \text{and}\ S_2\twoheadrightarrow V'\bigr)
- \quad\Longrightarrow\quad \mathcal D_1=\mathcal D_2 .
-```
-
-If $`N=2m`$, $`\ell_i\ge1`$ and $`v_i\in\mathbb R`$, put
-
-```math
- \mathcal D(\ell,v)=
- \bigsqcup_{i=1}^{m}\{(\ell_i,v_i)\}
- \ \sqcup\bigsqcup_{\ell_i=1}\{(0,v_i)\}.
-```
-
-For each $`S\in\mathcal S(\mathcal D(\ell,v))`$, one has $`\sum_i v_i=0`$ and there is a
-[full plane realization](../../../lean/AlgebraicFPP/RealPlaneInduction.lean#L75) for a flag $`P`$ with Levi $`\mathrm{GL}(2,\mathbb R)^m`$,
-
-```math
-\begin{aligned}
- S&\simeq I_P^G(D_{\ell_1}\boxtimes\cdots\boxtimes D_{\ell_m},\lambda_v),\\
- d\lambda_v(B_1,\ldots,B_m)&=\sum_i v_i\,\mathrm{tr}\,B_i,\\
- D_\ell|_{\mathrm{SO}(2)}&\simeq
- \bigoplus_{s\ge0}(\mathbb C_{\ell+2s}\oplus\mathbb C_{-\ell-2s}).
-\end{aligned}
-```
-
-Here $`\mathbb C_t`$ is the circle character $`z\mapsto z^t`$. Both limit strings occur at $`\ell=1`$.
-[Restriction](../../../lean/AlgebraicFPP/RealPlaneInduction.lean#L91) to $`G^+`$ is proved separately.
-
-**(b) Quaternionic group.** Let $`X`$ be as above for $`\mathrm{SU}^*(2n)`$, $`n\ge1`$, with lowest $`\mathrm{Sp}(n)`$-type $`\delta`$ of highest weight
-$`\mu_1\ge\cdots\ge\mu_n\ge0`$. Extend $`X`$ trivially on the central factor of $`\mathrm{GL}(n,\mathbb H)`$,
-
-```math
- \mathrm{GL}(n,\mathbb H)=\mathbb R_{>0}I_n\times\mathrm{SU}^*(2n),\qquad
- V|_{\mathrm{Sp}(n)}=X|_{\mathrm{Sp}(n)},\qquad dV(I_n)=0.
-```
-
-There exist $`u_1,\ldots,u_n\in\mathbb R`$ such that $`d_i=\mu_i`$ and the [shifted character and grading](../../../lean/AlgebraicFPP/QuaternionicLists.lean#L13)
-are given by
-
-```math
-\begin{aligned}
- \xi&\sim\bigsqcup_{i=1}^{n}
- \left\{\frac{u_i+\mu_i+1}{2},\frac{u_i-\mu_i-1}{2}\right\},\\
- (h_i^+,h_i^-)&=
- \begin{cases}
- ((\mu_i+1)/2,-(\mu_i+1)/2)&\mu_i>0,\\
- (0,0)&\mu_i=0.
- \end{cases}
-\end{aligned}
-```
-
-In particular the two entries for $`\mu_i=0`$ are $`u_i/2\pm1/2`$.
-For every $`n_k>0`$ the corresponding group and, if $`n_k\ge2`$, the [ambient highest weight](../../../lean/AlgebraicFPP/VoganSelectedRow.lean#L74) are
-
-```math
-\begin{aligned}
- G_k&=\begin{cases}
- \mathrm{GL}(n_0,\mathbb H)&k=0,\\
- \mathrm{GL}(n_k,\mathbb C)&k>0,
- \end{cases}\\
- \mathrm{hw}(\sigma_k)&=\begin{cases}
- \mu+e_{c_1+1}+e_{c_1+2}&k=0,\\
- \mu+e_{c_{k+1}+1}-e_{c_k}&k>0 .
- \end{cases}
-\end{aligned}
-```
-
-The full Levi comparison holds for this $`V,\delta`$ and these $`\sigma_k`$ with the same list $`(u_i)`$ as in $`\xi`$.
-
-**(c) Real dimension two.** Let $`G=\mathrm{GL}(2,\mathbb R)/\mathbb R_{>0}`$ and $`K=\mathrm O(2)`$.
-For admissible $`\mu=(\mu_1,\mu_2)`$ put $`k=\mu_1-\mu_2`$.
-In an isotropic basis write $`t_z=\mathrm{diag}(z,z^{-1})`$ and let $`r`$ interchange the two basis vectors.
-For $`z\in\mathbb C^\times`$ the [character](../../../lean/AlgebraicFPP/RealTwoCoordinates.lean#L81) of $`E_\mu`$ satisfies
-
-```math
- \bigl(\chi_\mu(t_z),\chi_\mu(t_z r)\bigr)=
- \begin{cases}
- (1,(-1)^{\mu_2})&k=0,\\
- (z^k+z^{-k},0)&k>0 .
- \end{cases}
-```
-
-Let $`X`$ be simple with real infinitesimal character and a nondegenerate invariant Hermitian form. Assume
-
-```math
- [X:E_\mu]_K>0,\qquad k=\min_{[X:E_\lambda]_K>0}(\lambda_1-\lambda_2).
-```
-
-The determinant and two-box assertions of 12(a) hold for $`N=2`$. There are two alternatives.
-
-1. **$`k=0,1`$.** There are [two line parameters](../../../lean/AlgebraicFPP/RealTwoData.lean#L41)
-$`(\mu_1,u_1),(\mu_2,u_2)`$ with
-
-```math
- \xi\sim(u_1,u_2),\qquad \chi_X=\chi_\xi,\qquad
- \mu_1=\mu_2=\epsilon\ \Longrightarrow\,
- q_{\sigma_\epsilon}(X,B)\ge q_{\omega_\epsilon}(Y,H)
-```
-
-under the preceding normalization. The full Levi factors have the degrees $`\mu_i`$.
-For $`k=1`$ each parity occurs once.
-
-2. **$`k\ge2`$.** There exist a proper $`\theta`$-stable [parabolic](../../../lean/AlgebraicFPP/RealTwoInduction.lean#L55)
-$`\mathfrak q=\mathfrak l+\mathfrak u`$ and a Levi module $`Z`$ of infinitesimal character $`\lambda`$ with
-
-```math
-\begin{aligned}
- \dim Z&=1,\qquad \dim(\mathfrak u\cap\mathfrak k)=0,\qquad
- \langle\lambda,\alpha^\vee\rangle=k-2
- \quad(\alpha\in\Delta(\mathfrak u)),\\
- X&\preccurlyeq\mathcal L^{\mathfrak q}_0(Z),\qquad
- \mathcal L^{\mathfrak q}_0(Z)\ \text{irreducible}.
-\end{aligned}
-```
-
-Here $`\mathcal L^{\mathfrak q}_0`$ denotes left cohomological induction in degree zero.
 
 **References.**
 
