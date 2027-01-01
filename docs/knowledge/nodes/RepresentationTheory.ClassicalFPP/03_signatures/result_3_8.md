@@ -31,9 +31,9 @@ verification:
 # 3.8 — Circle degrees for two real lines
 
 For $\mathrm{SL}(2,\mathbb R)$ the raising operator has $R_uv_j=(u+j+1)v_{j+2}/2$. Intertwining with the opposite parameter gives
-$$
+```math
 \frac{a_{j+2}(u)}{a_j(u)}=\frac{j+1-u}{j+1+u}.
-$$
+```
 The comparisons $0\to2$ and $-1\to1$ give constants $1$ and $0$ respectively.
 
 ## Lean verification

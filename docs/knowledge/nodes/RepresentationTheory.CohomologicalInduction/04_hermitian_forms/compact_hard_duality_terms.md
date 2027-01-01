@@ -83,14 +83,14 @@ verification:
 # Compact relative homology–cohomology duality
 
 **Statement.** Let $C$ be a commutative complex Hopf algebra with a direct sum decomposition into finite-dimensional subcoalgebras, including $\mathbb C1$. Let $\mathcal H(C)$ be its finite-support convolution algebra and let $\mathcal D:C\to\mathcal H(C)$ be the isomorphism defined by the normalized integral. Let $W$ be a complex vector space of dimension $m=j+k$, let $D=\bigwedge^m W$, and let $U$ be any complex vector space. There is a linear isomorphism
-$$
+```math
 \mathcal H(C)\otimes\left((\bigwedge^jW\otimes D^*)\otimes U\right)
 \xrightarrow{\sim} C\otimes\mathrm{Hom}_{\mathbb C}(\bigwedge^k W,U).
-$$
+```
 For $a\in C$, $x\in\bigwedge^jW$, $\omega\in D^*$ and $v\in U$, contract the coordinate factor of the image of $\mathcal D(a)\otimes((x\otimes\omega)\otimes v)$ by $f\circ\mathscr S$, where $f\in C^*$ and $\mathscr S$ is the antipode. The resulting map is
-$$
+```math
 y\longmapsto f(\mathscr S(a))\,\omega(x\wedge y)\,v.
-$$
+```
 
 Let $(\mathfrak m,M)\subseteq(\mathfrak k,M)$ be compatible algebraic pairs with finite-dimensional Lie algebras and with a surjective tangent map onto $\mathfrak m$. Suppose that the complex points of $M$ separate its coordinate Hopf algebra, and that this Hopf algebra decomposes into finite-dimensional subcoalgebras including $\mathbb C1$. Put $W=\mathfrak k/\mathfrak m$, $m=\dim_{\mathbb C}W$, and $D_W=\bigwedge^m W$. Assume that the action of each element of $\mathfrak m$ on $W$ has trace zero. The rational dual determinant module $D_W^*$ then extends to $(\mathfrak k,M)$ with zero Lie algebra action. For each coefficient module $V$ and $j+k=m$, complementary contraction identifies the compact relative chain term for $D_W^*\otimes V$ in degree $j$ with the relative cochain term for $V$ in degree $k$.
 

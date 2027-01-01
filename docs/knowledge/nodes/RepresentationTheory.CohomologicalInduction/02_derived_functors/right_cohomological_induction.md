@@ -51,9 +51,9 @@ verification:
 **Normalization.** Let $\mathfrak q=\mathfrak l\oplus\mathfrak u$ be a parabolic subalgebra with nilradical $\mathfrak u$, and let $L$ be the compact Levi subgroup. Tensor the Levi module with $\bigwedge^{\dim\mathfrak u}\mathfrak u$, inflate along $\mathfrak q\to\mathfrak l$, apply rational Lie coinduction and take the right derived Zuckerman functor in `Langlands.HarishChandra.GK`. The natural isomorphism `rightInductionIdentity` identifies its value in each degree with the coordinate construction. For the full parabolic, the determinant line is trivial and the degree-zero functor is naturally isomorphic to the identity.
 
 **Statement.** Let $(\mathfrak g,K)$ and $(\mathfrak g,H)$ be algebraic pairs satisfying the hypotheses for rational algebraic Zuckerman induction. Denote the Zuckerman functor by $\Gamma$ and its $j$th right derived functor by $\mathsf R^j\Gamma$. Let $\mathfrak q=\mathfrak l\oplus\mathfrak u$ be a proper $\theta$-stable parabolic with $H=L\cap K$. For an algebraic $(\mathfrak l,H)$-module $Z$, write $C_{\mathfrak q}(Z)$ for the rational coinduction of $Z\otimes\det\mathfrak u$ from $\mathfrak q$, with $\mathfrak u$ acting trivially before coinduction. For every integer $j\ge0$ and algebraic $(\mathfrak g,K)$-module $X$, the relation that $X$ is cohomologically induced from $Z$ in degree $j$ holds if and only if
-$$
+```math
 X\simeq \mathsf R^j\Gamma(C_{\mathfrak q}(Z)).
-$$
+```
 
 The object $C_{\mathfrak q}(Z)$ is the value of an additive functor in $Z$. Composition with $\mathsf R^j\Gamma$ defines the normalized cohomological induction on maps as well as on objects.
 

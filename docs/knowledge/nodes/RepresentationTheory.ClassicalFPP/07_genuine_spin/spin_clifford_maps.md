@@ -41,7 +41,9 @@ verification:
 
 **Statement.** Clifford multiplication satisfies
 
-$$c(v)c(w)+c(w)c(v)=-2\langle v,w\rangle\,1.$$
+```math
+c(v)c(w)+c(w)c(v)=-2\langle v,w\rangle\,1.
+```
 
 For an orthonormal basis $(e_j)_{j=1}^n$, define $\iota(s)=\sum_j e_j\otimes c(e_j)s$ and $m(v\otimes s)=c(v)s$. Then $m\iota=-n\,1$. Both maps intertwine the actual compact spin actions. In positive even dimension multiplication reverses chirality, $m:E_{\mathbb C}\otimes\Delta^\varepsilon\to\Delta^{-\varepsilon}$ is surjective, and $\iota:\Delta^\varepsilon\to E_{\mathbb C}\otimes\Delta^{-\varepsilon}$ is injective.
 

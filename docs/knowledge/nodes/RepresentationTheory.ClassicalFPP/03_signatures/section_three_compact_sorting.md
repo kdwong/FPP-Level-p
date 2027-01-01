@@ -36,16 +36,22 @@ verification:
 
 Let $V$ be a $(\mathfrak g,K)$-module, let $J_1,J_2$ be irreducible $(\mathfrak g,K)$-modules, and let $q_i:V\to J_i$ be homomorphisms. Suppose that $j:\mu\to V$ is a $K$-homomorphism and that $q_i j\ne0$ for $i=1,2$. Let $H_i$ be nondegenerate invariant Hermitian forms on $J_i$. Suppose that
 
-$$H_2(q_2u,q_2v)=H_1(q_1u,q_1v)\qquad(u,v\in V[\mu]).$$
+```math
+H_2(q_2u,q_2v)=H_1(q_1u,q_1v)\qquad(u,v\in V[\mu]).
+```
 
 For $i=1,2$, choose an $H_i$-self-adjoint retraction $p_i:J_i\to J_i[\tau]$. There is an isometry
 
-$$e:J_2[\tau]\xrightarrow{\sim}J_1[\tau]$$
+```math
+e:J_2[\tau]\xrightarrow{\sim}J_1[\tau]
+```
 
 satisfying
 
-$$e\bigl(p_2\pi_2(D)q_2j(u)\bigr)=p_1\pi_1(D)q_1j(u)
-\qquad(D\in\mathcal U,\ u\in\mu).$$
+```math
+e\bigl(p_2\pi_2(D)q_2j(u)\bigr)=p_1\pi_1(D)q_1j(u)
+\qquad(D\in\mathcal U,\ u\in\mu).
+```
 
 In particular, the dimensions and the positive and negative indices of the two restricted forms agree.
 
@@ -53,7 +59,9 @@ In particular, the dimensions and the positive and negative indices of the two r
 
 Choose a compact retraction $P:V\to V[\tau]$. This retraction is self-adjoint for both pullback forms. Applying its self-adjointness to the preceding equality gives equal Gram coefficients on
 
-$$P\pi(D)j(u),\qquad D\in\mathcal U,\ u\in\mu.$$
+```math
+P\pi(D)j(u),\qquad D\in\mathcal U,\ u\in\mu.
+```
 
 Naturality of the isotypic retractions gives $p_iq_i=q_iP$. The images of the displayed vectors span $J_i[\tau]$: the nonzero compact subspace $q_i j(\mu)$ generates the irreducible module $J_i$ under $\mathcal U$, and $p_i$ is surjective. The restricted forms are nondegenerate by compact isotypic orthogonality. Equality of the Gram coefficients on the two spanning families therefore defines the asserted isometry. The dimension and signature equalities follow. $\square$
 
@@ -63,23 +71,31 @@ Naturality of the isotypic retractions gives $p_iq_i=q_iP$. The images of the di
 
 **Theorem.** Let $V$ have a fixed positive definite $K$-invariant Hermitian form. Let $t\in T$ be a parameter and let $r:T\to\mathbb R$. Suppose that the enveloping actions $\pi_t$ are affine on Lie generators:
 
-$$\pi_t(X)=A(X)+r(t)B(X)\qquad(X\in\mathfrak g).$$
+```math
+\pi_t(X)=A(X)+r(t)B(X)\qquad(X\in\mathfrak g).
+```
 
 Let $N_t\subset V$ be stable subrepresentations containing $V[\mu]$, and let $q_t:N_t\to J_t$ intertwine the compact and enveloping actions. Suppose that each $J_t$ is irreducible, that $V[\mu]\ne0$, and that the nondegenerate invariant Hermitian forms $H_t$ satisfy
 
-$$H_t(q_tu,q_tv)=\langle u,v\rangle\qquad(u,v\in V[\mu]).$$
+```math
+H_t(q_tu,q_tv)=\langle u,v\rangle\qquad(u,v\in V[\mu]).
+```
 
 There are $H_t$-self-adjoint retractions $p_t:J_t\to J_t[\tau]$ for which the vectors
 
-$$w_{D,u}(t)=p_t\pi_{J_t}(D)q_tu,
-\qquad D\in\mathcal U,\ u\in V[\mu],$$
+```math
+w_{D,u}(t)=p_t\pi_{J_t}(D)q_tu,
+\qquad D\in\mathcal U,\ u\in V[\mu],
+```
 
 span $J_t[\tau]$ and every Gram coefficient $H_t(w_{D,u}(t),w_{E,v}(t))$ is a complex polynomial in $r(t)$. The subrepresentations $N_t$ may vary with $t$.
 
 **Proof.** Compact isotypic orthogonality supplies fixed projections $P_\mu,P_\tau$ on $V$ that preserve every $N_t$ and commute with the selected maps. Normalization and invariance give
 
-$$H_t(w_{D,u}(t),w_{E,v}(t))
-=\bigl\langle u,P_\mu\pi_t(D^\dagger)P_\tau\pi_t(E)v\bigr\rangle.$$
+```math
+H_t(w_{D,u}(t),w_{E,v}(t))
+=\bigl\langle u,P_\mu\pi_t(D^\dagger)P_\tau\pi_t(E)v\bigr\rangle.
+```
 
 Every fixed enveloping expression acts polynomially in $r(t)$, by the affine identity on Lie generators and multiplication in $\mathcal U$. The displayed coefficient is therefore polynomial. Irreducibility and the nonzero lowest-type image give the spanning assertion. $\square$
 

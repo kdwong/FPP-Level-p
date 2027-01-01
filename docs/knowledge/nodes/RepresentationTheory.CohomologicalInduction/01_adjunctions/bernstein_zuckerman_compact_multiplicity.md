@@ -61,29 +61,29 @@ verification:
 # Middle-degree Bernstein and Zuckerman compact multiplicities
 
 **Theorem.** Fix a proper $\theta$-stable parabolic $\mathfrak q=\mathfrak l\oplus\mathfrak u$. Let $K$ and $M\subset K$ denote the complexified maximal compact group and compact Levi subgroup, with Lie algebras $\mathfrak k$ and $\mathfrak m$. For $H=K,M$ assume that the complex points separate $\mathcal O(H)$ and that
-$$
+```math
 \mathcal O(H)=\bigoplus_{i\in I_H}D_i,\qquad
 \dim_{\mathbb C}D_i<\infty,\qquad D_{i_0}=\mathbb C\,1
-$$
+```
 for subcoalgebras $D_i$. Set $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$, $W=\mathfrak k/\mathfrak m$, $d=\dim_{\mathbb C}W$, and fix a linear isomorphism $\varepsilon:(\bigwedge^d W)^*\xrightarrow{\sim}\mathbb C$. Let $P_M^K$ and $\Gamma_M^K$ be the left and right adjoints of restriction of algebraic pair modules from $(\mathfrak g,K)$ to $(\mathfrak g,M)$. There exists a natural isomorphism of functors from algebraic $(\mathfrak g,M)$-modules to algebraic $(\mathfrak g,K)$-modules
-$$
+```math
 E^\varepsilon:L_S P_M^K\xrightarrow{\ \sim\ }R^S\Gamma_M^K .
-$$
+```
 For each morphism $f:X\to Y$ of $(\mathfrak g,M)$-modules,
-$$
+```math
 (R^S\Gamma_M^K)(f)\circ E_X^\varepsilon
 =E_Y^\varepsilon\circ(L_S P_M^K)(f).
-$$
+```
 The restriction of $E_X^\varepsilon$ to $(\mathfrak k,K)$ is the compact relative duality comparison for $\varepsilon$.
 
 **Proof.** Compact relative duality for $\varepsilon$ identifies degree-$S$ homology and cohomology on $X|_{\mathfrak k}\otimes(T|_M)^*$, hence the Bernstein and Zuckerman multiplicities of $T$. For a finite-dimensional compact module $T$, the morphism $f:T\to X|_{\mathfrak k}$ determines the morphism $T\otimes\mathfrak g\to X|_{\mathfrak k}$ given by $t\otimes x\mapsto x f(t)$. By the tensor comparison for Bernstein and Zuckerman induction, both evaluations pass to the same morphism of relative coefficients. Naturality of the middle-degree relative duality gives commutativity with that morphism. Hence the compact comparison carries the two evaluations into one another. Taking $f$ to be the inclusion of a finite-dimensional compact submodule tests the Lie action on every vector. The resulting ambient isomorphisms are natural by the naturality of the compact comparison. $\square$
 
 **Statement.** Let $\mathfrak q=\mathfrak l\oplus\mathfrak u$ be a $\theta$-stable parabolic with compact Levi group $M$ in $K$. Assume the algebraic point separation and coalgebra decompositions of the compact relative duality. Set $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$ and fix a linear identification of the compact relative dual determinant line with $\mathbb C$. Let $P_K$ and $\Gamma_K$ denote Bernstein induction and Zuckerman induction from $(\mathfrak g,M)$ to $(\mathfrak g,K)$, respectively. For each algebraic $(\mathfrak g,M)$-module $X$ and each finite-dimensional algebraic $(\mathfrak k,K)$-module $T$, there is an isomorphism
-$$
+```math
 \mathrm{Hom}_{(\mathfrak k,K)}(T,(L_S P_K X)|_{\mathfrak k})
-\ \cong\
-\mathrm{Hom}_{(\mathfrak k,K)}(T,(R^S\Gamma_K X)|_{\mathfrak k}).
-$$
+\ \cong
+\ \mathrm{Hom}_{(\mathfrak k,K)}(T,(R^S\Gamma_K X)|_{\mathfrak k}).
+```
 
 The comparison is natural in $T$ and in morphisms of the ambient coefficient module $X$, and is induced by a natural isomorphism of algebraic $(\mathfrak k,K)$-modules
 $

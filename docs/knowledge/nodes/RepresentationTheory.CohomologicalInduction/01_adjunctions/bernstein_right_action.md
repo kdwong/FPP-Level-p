@@ -35,10 +35,10 @@ verification:
 # The right Hecke action under compact restriction
 
 **Statement.** Let $(\mathfrak g,K)$ and $(\mathfrak g,H)$ be algebraic pairs with the same ambient Lie algebra. Suppose the homomorphism $H\to K$ induces a coordinate bialgebra homomorphism $r$ and respects the adjoint coactions and the compact Lie algebra inclusions. Suppose the differentiated map is compatible with pullback of tangent functionals. The compact coordinate coalgebras are given as internal direct sums of finite-dimensional subcoalgebras, and their adjoint coactions preserve the Lie bracket. Then the algebra $\mathcal R(\mathfrak g,K)$ carries a right action of $\mathcal R(\mathfrak g,H)$, characterized on ordered pure tensors by
-$$
+```math
 x\cdot[u\otimes f]=(x\cdot u)\cdot r^*f,
 \qquad r^*f=f\circ r.
-$$
+```
 Here the square brackets denote passage to the differential quotient, the right multiplication by $u$ is the right enveloping operator, and the right multiplication by $r^*f$ is right convolution. The compact Levi restriction of a theta-stable parabolic supplies the required compatibility of the pairs.
 
 **Proof plan.**

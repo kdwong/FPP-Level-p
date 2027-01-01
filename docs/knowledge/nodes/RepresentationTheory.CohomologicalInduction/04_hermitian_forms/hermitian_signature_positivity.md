@@ -33,10 +33,10 @@ verification:
 # Positivity from the signature on each orthogonal summand
 
 **Statement.** Let a complex vector space $V$ be the algebraic direct sum of pairwise orthogonal finite-dimensional subspaces $V_i$ for a Hermitian form $b$. For each $i$, suppose $V_i=V_i^+\oplus V_i^-$ is an orthogonal decomposition into a positive and a negative definite subspace. Write $p_i=\dim_{\mathbb C}V_i^+$ and $q_i=\dim_{\mathbb C}V_i^-$. The signature identity gives
-$$
+```math
 p_i-q_i=\dim_{\mathbb C}V_i=p_i+q_i\quad(i\in I)
 \quad\Longrightarrow\quad q_i=0\quad(i\in I),\qquad b|_V>0 .
-$$
+```
 
 **Proof plan.**
 

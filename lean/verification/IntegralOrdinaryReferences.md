@@ -5,11 +5,11 @@
 **Notation.** The retained group is $G'=\mathrm{SO}_0(c+d,c)$ with the two rows in either order. Write $K'$ for its maximal compact subgroup. On the ambient group the common full rotation is the identity, as required by [IntegralProjectionTheorem](../AlgebraicFPP/PrincipalDescent.lean). The [obstruction on a nontrivial double cover](OrthogonalResidualImages.md) concerns a different assertion. No product decomposition of the compact Levi of that cover is used.
 
 Let $r$ be the number of discrete planes and $f=c-2r>0$ the number of real lines. Write $\lambda=(\ell_1,\ldots,\ell_r,1^j,0^{s-r-j})$, where $s=\lfloor c/2\rfloor$, $d+1\geq\ell_1\geq\cdots\geq\ell_r\geq2$, and $2j\leq f$. Let $D_\ell$ denote the discrete series of $\mathrm{GL}(2,\mathbb R)$ with least absolute circle weight $\ell$, trivial on the positive scalar matrices. For $S\subseteq\{1,\ldots,f\}$ of cardinality $j$, put
-$$
-\sigma_S=\bigboxtimes_{a=1}^r D_{\ell_a}\ \boxtimes\
-\bigboxtimes_{i=1}^f\mathrm{sgn}^{\mathbf 1_S(i)}
+```math
+\sigma_S=\mathop{\boxtimes}\limits_{a=1}^r D_{\ell_a}\ \boxtimes
+\ \mathop{\boxtimes}\limits_{i=1}^f\mathrm{sgn}^{\mathbf 1_S(i)}
 \ \boxtimes\ \mathbf1_{\mathrm{SO}(d)}.
-$$
+```
 This tensor product is restricted to the inducing subgroup. On the compact factors the relation is $\prod_a\det(g_a)\prod_i s_i=1$ for $g_a\in O(2)$, $s_i\in\{\pm1\}$. The real parameters $y_a,x_i$ are nonnegative. Induction is normalized, with plane twist $|\det|^{y_a}$ and line twist $|\cdot|^{x_i}$. Thus a scalar matrix in the plane contributes twice the plane exponent.
 
 ## External statements
@@ -28,9 +28,9 @@ All four names below are in `ClassicalFPP.SectionSix.External`. The declarations
    - For the outer positive comparison use the weak integral in the compact picture and reverse the inner parabolic by the unitary zero-parameter operator. In [the factorization](../AlgebraicFPP/IntegralInnerOpposition.lean) the inner operator is an isomorphism. For a simple tempered coefficient use [Adams–van Leeuwen–Trapa–Vogan, Propositions 6.6(2), 14.2 and (14.3a)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=83) for the positive standard image and retention of its lowest types. This application is made separately on each irreducible summand. The [pointwise condition](../AlgebraicFPP/WeakIntegralFamily.lean) is evaluation of an induced map by applying the inducing map to the values of the section. Use a common scalar or fix the scalar on a common nonzero lowest-type coefficient.
 
 **Convention on compact-finite vectors.** Let $K_M=K'\cap M$ for the inducing Levi $M$. A section $F$ in the compact picture is determined by its restriction to $K'$. For a fixed integration variable $n$ the value $F(nk)$ may belong to a completion of the inducing space. In the weak integral one may use
-$$
+```math
 \int_{K_M} F(m n m^{-1} k)\,dm
-$$
+```
 as the integrand at $n$, with Haar probability measure on $K_M$. Indeed, conjugation by $K_M$ preserves the integration subgroup and its Haar measure. Absolute convergence therefore gives the same integral. With the convention $F(mg)=\sigma(m)F(g)$ the displayed average is an average of $\sigma(m)F(nm^{-1}k)$. Its $K_M$-translates lie in the image, under the same averaging map at $n$, of the finite-dimensional $K'$-span of $F$. It is thus a compact-finite vector in the coefficient. This convention is compatible with inclusion of a summand, since such an inclusion commutes with $\sigma(m)$. The equality is used first in the region of absolute convergence. Continuation is applied only to scalar matrix coefficients.
 
 ## Deduction

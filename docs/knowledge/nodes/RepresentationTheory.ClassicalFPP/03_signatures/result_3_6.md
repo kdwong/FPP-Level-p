@@ -42,11 +42,11 @@ verification:
 
 **Statement.** Let $S=I_P(\sigma,\nu)$, $U$ a finite-dimensional $K$-module and $\phi:U\to\sigma$ a $(K\cap M)$-map. Put $T_\phi(w)(k)=\phi(k^{-1}w)$. Write
 $Y=Y_{\mathfrak m}+Y_{\mathfrak a}+Z-\theta Z$, $W_Y=Z+\theta Z$ for $Y\in\mathfrak p_0$, $Z\in\mathfrak n_0$, and extend complex linearly. Let $\rho_P$ be the nilradical half-sum with multiplicities. Then
-$$
+```math
 \pi_\nu(Y)T_\phi(w)=T_{\Psi_\nu}(Y\otimes w),\qquad
 \Psi_\nu(Y\otimes w)=-\phi(W_Yw)+\sigma(Y_{\mathfrak m})\phi(w)+
 (\nu+\rho_P)(Y_{\mathfrak a})\phi(w).
-$$
+```
 For the full isotypic projection $P_\tau$, one has $P_\tau T_{\Psi_\nu}=T_{\Psi_\nu}P_\tau$, nonzero precisely when $\Psi_\nu P_\tau\ne0$.
 
 **Proof.** Differentiate normalized equivariance at the identity using the displayed decomposition of $Y$. Translation by $k$ gives the formula at every compact point. Equivariance gives the projection identity and evaluation at $1$ detects the map. $\square$

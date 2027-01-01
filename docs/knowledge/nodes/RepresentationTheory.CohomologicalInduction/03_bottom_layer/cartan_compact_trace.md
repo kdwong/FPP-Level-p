@@ -27,10 +27,10 @@ verification:
 # Vanishing of the compact adjoint trace
 
 **Statement.** Let $\mathfrak k_{\mathbb R}$ be the fixed subalgebra of the Cartan involution of an algebraic Cartan pair and let $\mathfrak k$ be its complexification. Then
-$$
+```math
 \mathrm{tr}_{\mathfrak k}(\mathrm{ad}\,x)=0
 \qquad (x\in\mathfrak k).
-$$
+```
 
 **Proof plan.**
 

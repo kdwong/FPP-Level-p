@@ -9,27 +9,27 @@ $j_Z:I(Z)\to D(Z)$ for the
 [ordinary comparison](../Normalization/) of normalized induction and coinduction.
 
 Let $f_Z$ be the composite
-$$
+```math
 U(\mathfrak k)\otimes_{U(\mathfrak r)} Z^\#
 \longrightarrow
 \mathrm{Res}_{\mathfrak k}\bigl(U(\mathfrak g)
   \otimes_{U(\overline{\mathfrak q})} Z^\#\bigr)
 \xrightarrow{\mathrm{Res}_{\mathfrak k}j_Z}
 \,\mathrm{Res}_{\mathfrak k}D(Z).
-$$
+```
 The first arrow is induced by the inclusion of the enveloping algebras. For $\mathfrak a=\mathfrak g,\mathfrak k$, let $\Gamma_{\mathfrak a}$ be the right adjoint to restriction from $K$ to $J$ with Lie algebra $\mathfrak a$.
 
 **Proposition.** In every degree $n\geq 0$ there is a natural isomorphism
-$$
+```math
 \beta_n\colon
 \,\mathrm{Res}_{\mathfrak k} R^n\Gamma_{\mathfrak g}
 \xrightarrow{\;\sim\;}
 R^n\Gamma_{\mathfrak k}\,\mathrm{Res}_{\mathfrak k}.
-$$
+```
 For $s=\dim(\mathfrak u\cap\mathfrak k)$ the bottom-layer morphism is
-$$
+```math
 b_Z=\beta_s(D(Z))^{-1}\circ R^s\Gamma_{\mathfrak k}(f_Z).
-$$
+```
 If $Z$ is presented by its matrix coefficients, the two descriptions give the same subspace of the induced object.
 
 **Proof.** Lie induction from $\mathfrak k$ commutes with compact restriction on the generating vectors and hence on the balanced tensor product. Taking right adjoints gives $\beta_0$. The Poincaré–Birkhoff–Witt theorem gives exactness of Lie induction, so its right adjoint, Lie restriction, preserves injectives. Restricting an injective resolution therefore gives $\beta_n$. Evaluation of the coefficient maps preserves the adjunction counits. By the ordinary comparison lemma the resulting map agrees with $j_Z$, and the map of compact inductions agrees on the generators. Applying the two comparisons of injective resolutions gives the equality of the two bottom-layer maps after the canonical isomorphism of their sources. Precomposition with this isomorphism preserves the range. $\square$
@@ -44,9 +44,9 @@ subquotient. Suppose that a projective compact object $T$ occurs in $X$
 and that postcomposition by $a$ is surjective on the compact Hom spaces
 from $T$. There are a monomorphism $k:N'\to M_1$ and an epimorphism
 $q:N'\to X$ such that for every linear subspace $V\subseteq M_1$,
-$$
+```math
 q\bigl(k^{-1}(V)\bigr)=p\bigl(i^{-1}(a(V))\bigr).
-$$
+```
 
 **Proof.** Form the pullback
 $N'=\{(m,n)\in M_1\oplus N:a(m)=i(n)\}$.

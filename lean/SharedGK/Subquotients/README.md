@@ -16,11 +16,11 @@ finite dimensional for every finite-dimensional rational $T$.
 **Proof.** Induct on $\dim T$. The zero and simple cases follow from the
 definition. For a nonzero proper submodule $T'$ use left exactness in the
 first variable to obtain
-$$
+```math
 0\longrightarrow \mathrm{Hom}_K(T/T',X)
  \longrightarrow \mathrm{Hom}_K(T,X)
  \longrightarrow \mathrm{Hom}_K(T',X).
-$$
+```
 Both outside spaces are finite dimensional by induction. This argument
 also proves [`finite_hom_finite_source`](FiniteSources.lean#L106) for comodules over
 a commutative complex bialgebra. $\square$

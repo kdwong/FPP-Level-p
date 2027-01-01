@@ -7,10 +7,10 @@ $H=(\mathfrak g,K)$ consists of an algebraic character $\chi$ of $K$
 and a $K$-invariant Lie homomorphism $\eta:\mathfrak g\to\mathbb C$
 whose restriction to the embedded compact Lie algebra is $d\chi$.
 The twist $T_\chi$ replaces the actions $(\pi,\sigma)$ by
-$$
+```math
 k\longmapsto\chi(k)\pi(k),\qquad
 X\longmapsto\sigma(X)+\eta(X)\,\mathrm{id}.
-$$
+```
 
 **Proposition.** The twist is an exact equivalence with inverse given by
 $(\chi^{-1},-\eta)$. Let $r:J\to K$ be a
@@ -18,9 +18,9 @@ $(\chi^{-1},-\eta)$. Let $r:J\to K$ be a
 Write $\Gamma$ for the right adjoint of restriction. If the two characters
 satisfy $\psi=\chi\circ r$ and have equal Lie differentials on the whole
 Lie algebra, then for each $n\geq 0$ there is a natural isomorphism
-$$
+```math
 T_\chi R^n\Gamma \simeq R^n\Gamma\, T_\psi .
-$$
+```
 
 **Proof.** Invariance of $\eta$ and the differential condition give the
 [two compatibility identities](TwistEquations.lean#L83).

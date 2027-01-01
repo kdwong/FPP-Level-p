@@ -31,12 +31,12 @@ generality:
 # Compact multiplicity in the image of an intertwiner
 
 **Statement.** Let $K$ be a monoid, let $\tau,V,W$ be representations over a field $k$, and let $q:V\to W$ be an intertwiner. If $V$ is completely reducible, composition with $\mathrm{im}\,q\hookrightarrow W$ gives a $k$-linear isomorphism
-$$
+```math
 \mathrm{Hom}_K(\tau,\mathrm{im}\,q)
-\ \xrightarrow{\ \sim\ }\
-\mathrm{im}\!\left(\mathrm{Hom}_K(\tau,V)
+\ \xrightarrow{\ \sim\ }
+\ \mathrm{im}\!\left(\mathrm{Hom}_K(\tau,V)
 \xrightarrow{\,f\mapsto q\circ f\,}\,\mathrm{Hom}_K(\tau,W)\right).
-$$
+```
 
 **Proof plan.**
 

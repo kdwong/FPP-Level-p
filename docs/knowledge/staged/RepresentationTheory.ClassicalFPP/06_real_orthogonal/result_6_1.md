@@ -23,9 +23,9 @@ lean:
 # 6.1 — Orthogonal contents and strict boundaries
 
 **Statement.** Put
-$$
+```math
 d(B)=B-(\epsilon+\delta)/2-n_<(B)-t(B)/2,\qquad c(B)=\max(0,d(B)).
-$$
+```
 Then $c(B)$ is the content of $B$. The additional real coordinate when both dimensions are odd has content zero. On a positive interval the data agree with unitary data up to a common twist. A difference of contents greater than one gives a strict inequality between adjacent entries of the same compact row.
 
 **Proof.** Average at double sites and impose the last chamber inequality in type D. Restoring the compact shifts gives the common twist. Comparing neighbouring sites gives strictness, including the terminal cases. See pp. 38–39. $\square$

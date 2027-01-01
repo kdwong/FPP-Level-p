@@ -22,11 +22,11 @@ generality:
 # General linear transfer and tempered irreducibility
 
 **Statement.** For a real or quaternionic general linear group, Vogan’s lowest-type correspondence identifies the signs of the Levi form with those on the corresponding ambient bottom-layer image. For the orientation argument, use the following full-group irreducibility result. For real discrete planes $D_{l_j}$ of lowest circle degrees $l_j\ge2$ and the parabolic $P$ of $\mathrm{GL}(2a,\mathbb R)$ with Levi $\mathrm{GL}(2,\mathbb R)^a$,
-$$
+```math
 \mathrm{Ind}_{P}^{\mathrm{GL}(2a,\mathbb R)}
    (D_{l_1}\boxtimes\cdots\boxtimes D_{l_a})
 \quad\text{is irreducible}
-$$
+```
 for normalized induction. [Vogan, Theorem 17.6](https://doi.org/10.1007/BF01394418)
 
 **Proof plan.**

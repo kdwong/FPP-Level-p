@@ -37,10 +37,10 @@ verification:
 # Rational coactions from compact Hecke modules
 
 **Statement.** Let $C=\bigoplus_{i\in I}C_i$ be an internal direct sum of finite-dimensional complex coalgebras. Let $\mathcal R(C)\subset C^*$ be the convolution algebra of linear functionals that vanish on all but finitely many summands. For finite $s\subset I$, let $e_s$ be the functional equal to the counit on the summands in $s$ and zero on the others. Suppose $V$ is a left $\mathcal R(C)$-module and each $v\in V$ is fixed by $e_t$ for all sufficiently large finite $t$. Then $V$ carries a right $C$-coaction $\delta$ such that
-$$
+```math
 (\mathrm{id}_V\otimes f)\delta(v)=fv
 \qquad\text{for every } f\in \mathcal R(C).
-$$
+```
 Every intertwiner of the given left actions is a morphism for the recovered coactions.
 
 **Proof plan.**

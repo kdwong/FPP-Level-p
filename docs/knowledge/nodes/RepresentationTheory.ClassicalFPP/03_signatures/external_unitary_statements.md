@@ -51,7 +51,9 @@ verification:
 
 **Statement.** A block datum specifies the sizes and orientation of each block, a half-integral content, ordered nonnegative paired exponents, and the positions of its coordinates in the two compact rows. Contents are ordered increasingly. The lowest weight is
 
-$$\mu=\gamma-\rho(\mathfrak u)+\varepsilon+2\rho(\mathfrak u\cap\mathfrak p),$$
+```math
+\mu=\gamma-\rho(\mathfrak u)+\varepsilon+2\rho(\mathfrak u\cap\mathfrak p),
+```
 
 where the parallelogram adjustment $\varepsilon$ is $1/2$ on one row and $-1/2$ on the other. A fundamental datum has successive content differences at most one. Its signed spectrum consists of $\gamma\pm x_i$ and the unmatched central coordinates. A gap $(\ell,h)$ has endpoints in this spectrum, width greater than one, and no spectral coordinate in its interior. For a block or subchain, avoidance of an ambient gap does not require either endpoint to belong to the local spectrum.
 
@@ -63,9 +65,11 @@ A compact highest weight is specified by a nonzero vector fixed by both upper un
 
 For a block of size $(r,s)$, put $m=\min(r,s)$ and $\gamma'=\gamma-\rho(\mathfrak u)$. The inducing line has differential
 
-$$\mathrm{diag}\bigl(\gamma'+\nu_1,\ldots,\gamma'+\nu_m,
+```math
+\mathrm{diag}\bigl(\gamma'+\nu_1,\ldots,\gamma'+\nu_m,
 \underbrace{\gamma'}_{\text{if }r\ne s},
-\gamma'-\nu_m,\ldots,\gamma'-\nu_1\bigr)+\rho(\mathfrak b_{\mathfrak l}).$$
+\gamma'-\nu_m,\ldots,\gamma'-\nu_1\bigr)+\rho(\mathfrak b_{\mathfrak l}).
+```
 
 On the compact Cartan, its character has exponent $2\gamma'$ on each paired diagonal coordinate and exponent $\gamma'$ on an unmatched coordinate. The block-Levi principal series is the compact Zuckerman functor applied to coinduction from this line. Inflate the principal series to $\mathfrak q$, twist by $\det\mathfrak u$, coinduce to the ambient Lie algebra, and take the derived Zuckerman functor in degree $\dim(\mathfrak u\cap\mathfrak k)$. All these relations are defined through their adjunctions and the cohomology of injective resolutions. The designated irreducible module must be a subquotient of this actual induction and have the prescribed lowest compact type. Thus each split exponent remains attached to its original block before induction; the ambient central character alone is not used to identify the constituent.
 

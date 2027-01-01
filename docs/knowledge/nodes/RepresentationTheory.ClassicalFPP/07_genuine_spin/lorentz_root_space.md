@@ -38,8 +38,10 @@ verification:
 
 **Statement.** In $\mathfrak{so}(n,1)$ use spatial coordinates $e_0,\ldots,e_{n-1}$ and time coordinate $t$. Put
 
-$$Y_j=e_jt^{\mathsf T}+te_j^{\mathsf T},\qquad
-L_{ij}=e_ie_j^{\mathsf T}-e_je_i^{\mathsf T},\qquad H=Y_0.$$
+```math
+Y_j=e_jt^{\mathsf T}+te_j^{\mathsf T},\qquad
+L_{ij}=e_ie_j^{\mathsf T}-e_je_i^{\mathsf T},\qquad H=Y_0.
+```
 
 For $j\ne0$, $[H,Y_j]=L_{0j}$, $[H,L_{0j}]=Y_j$, and $Z_j=(Y_j+L_{0j})/2$ has adjoint weight one. The adjoint action of $H$ satisfies $(\mathrm{ad}\,H)^3=\mathrm{ad}\,H$. Its eigenvalue-one space is isomorphic to $e_0^\perp\subset\mathbb R^n$ and has dimension $n-1$. Half the sum of positive adjoint eigenvalues, counted with root multiplicity, is $(n-1)/2$.
 

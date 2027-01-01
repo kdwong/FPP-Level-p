@@ -36,11 +36,15 @@ verification:
 
 **Statement.** For distinct orthonormal coordinates $e_i,e_j$, there is a continuous one-parameter subgroup $r_{ij}(t)$ of the actual compact spin group whose real Clifford value is
 
-$$r_{ij}(t)=\cos(t/2)\,1-\sin(t/2)e_ie_j.$$
+```math
+r_{ij}(t)=\cos(t/2)\,1-\sin(t/2)e_ie_j.
+```
 
 Its defining action has derivative $v\mapsto v_je_i-v_ie_j$. On a complex Clifford module its action is
 
-$$\rho(r_{ij}(t))=\cos(t/2)\,1-\sin(t/2)c(e_i)c(e_j),$$
+```math
+\rho(r_{ij}(t))=\cos(t/2)\,1-\sin(t/2)c(e_i)c(e_j),
+```
 
 with derivative $-c(e_i)c(e_j)/2$. The same derivative formula holds on each half-spin space, viewed through its inclusion in the full spin space.
 

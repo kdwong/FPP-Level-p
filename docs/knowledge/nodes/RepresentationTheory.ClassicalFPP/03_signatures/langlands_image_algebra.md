@@ -42,31 +42,43 @@ verification:
 
 **Theorem.** Let $K$ be a group, let $S,S',J$ be complex $K$-modules, and let $A:S\to S'$ intertwine their actions. Suppose that an equivariant isomorphism
 
-$$e:\mathrm{im}\,A\xrightarrow{\sim}J$$
+```math
+e:\mathrm{im}\,A\xrightarrow{\sim}J
+```
 
 is supplied, with $J$ defined independently of $A$. Put $q(v)=e(Av)$. For a compact type $\tau$, write $M_\tau(X)=\mathrm{Hom}_K(\tau,X)$, and let $X[\tau]$ be the sum of the images of all maps in $M_\tau(X)$.
 
 If $S$ is completely reducible as a $K$-module, then
 
-$$M_\tau(J)\simeq\mathrm{im}\,M_\tau(A).$$
+```math
+M_\tau(J)\simeq\mathrm{im}\,M_\tau(A).
+```
 
 Suppose also that $A=CB$, that $M_\tau(S)$ is finite-dimensional, and that $M_\tau(C)$ is injective on the entire image of $M_\tau(B)$. Then
 
-$$[J:\tau]=\mathrm{rank}\,M_\tau(A)=\mathrm{rank}\,M_\tau(B).$$
+```math
+[J:\tau]=\mathrm{rank}\,M_\tau(A)=\mathrm{rank}\,M_\tau(B).
+```
 
 Let $b:S'\times S\to\mathbb C$ be conjugate-linear in the first variable, linear in the second, and separating in the first variable: $b(x,S)=0$ implies $x=0$. Suppose that $H(v,w)=b(Av,w)$ is Hermitian. Then
 
-$$\mathrm{rad}\,H=\ker A,$$
+```math
+\mathrm{rad}\,H=\ker A,
+```
 
 and $H$ descends to a nondegenerate Hermitian form $H_J$ on the original space $J$, satisfying
 
-$$H_J(qv,qw)=H(v,w).$$
+```math
+H_J(qv,qw)=H(v,w).
+```
 
 The map $q$ preserves full compact isotypic spaces. Thus $H(v,v)\ne0$ implies $qv\ne0$, with the same sign of the real diagonal value. If $H$ is invariant under $K$ and a real Lie algebra $\mathfrak g_0$, and $q$ intertwines the original Lie algebra actions, then $H_J$ is invariant under both actions. Invariance of $H$ itself follows from equivariance of $A$ and the corresponding mixed invariance identities for $b$.
 
 Fix a family of compact types $(\tau_i)_{i\in I}$ and a cost function $c:I\to\mathbb R$. Call $\tau_i$ lowest if it occurs and $c(i)\le c(j)$ for every $j\in I$ such that $\tau_j$ occurs. Define the first noncompact level to be the sum of the full isotypic spaces of lowest types and of types occurring in $\tau_i\otimes P$ for a lowest $\tau_i$, where $P$ is the specified noncompact tangent representation. Assume that $S$ is completely reducible over $K$. Let $\tau_i$ be lowest in $S$ and suppose that $\tau_j$ occurs in $\tau_i\otimes P$. If
 
-$$v\in S[\tau_i],\quad w\in S[\tau_j],\qquad \mathrm{Re}\,H(v,v)>0,\quad \mathrm{Re}\,H(w,w)<0,$$
+```math
+v\in S[\tau_i],\quad w\in S[\tau_j],\qquad \mathrm{Re}\,H(v,v)>0,\quad \mathrm{Re}\,H(w,w)<0,
+```
 
 then $\tau_i$ remains lowest in $J$. The form $H_J$ has opposite signs on $qv\in J[\tau_i]$ and $qw\in J[\tau_j]$, hence is indefinite on the full first noncompact level of $J$ for this type family and cost.
 

@@ -26,10 +26,10 @@ $\mathfrak q\supseteq\mathfrak q_{\lambda_a(\mu)}$ with the
 Let $Z$ be the corresponding simple Levi module and let
 $\xi=\mu-2\rho(\mathfrak u\cap\mathfrak p)$, where the subtracted weight
 is that of $\det(\mathfrak u\cap\mathfrak p)$. Fix the selected realization
-$$
+```math
 \mathcal L_{\mathfrak q,s}(Z)\xleftarrow{\ i\ }N\xrightarrow{\ p\ }X,\qquad
 I=p(i^{-1}(\mathrm{im}\, b_Z)),
-$$
+```
 where $i$ is injective, $p$ is surjective and $b_Z$ is the
 [left bottom-layer map](../SharedGK/BottomLayer/LeftBottomLayer.lean#L85).
 
@@ -37,9 +37,9 @@ For a compact type $V$ write $M_X(V)=\mathrm{Hom}_K(V,X)$ and
 $M_I(V)=\{f\in M_X(V): f(V)\subseteq I\}$. For a Levi type $U$ write
 $M_Z(U)=\mathrm{Hom}_J(U,Z)$. Given a nondegenerate invariant
 Hermitian form $h$ on $X$, the multiplicity form $h_V$ satisfies
-$$
+```math
 h(fv,gw)=h_V(f,g)\,a_V(v,w),
-$$
+```
 where $a_V$ is a positive definite invariant form on $V$. Define $b_U$
 in the same manner from a form $b$ on $Z$ and a positive definite
 invariant form $a_U$ on $U$. Write $\mathrm{in}(d;A)$ for the
@@ -52,11 +52,11 @@ form $b$ on $Z$ such that the following holds for every shift $\Delta$.
 If a Levi type $U$ of highest weight $\xi+\Delta$ occurs in $Z$ and
 $\mu+\Delta$ is $K$-dominant, an ambient type $V$ of highest weight
 $\mu+\Delta$ occurs in $X$, and for every such $V$ one has
-$$
+```math
 \mathrm{in}(b_U;M_Z(U))
  \leq\mathrm{in}(h_V;M_I(V))
  \leq\mathrm{in}(h_V;M_X(V)). \tag{1}
-$$
+```
 
 ## Compact multiplicities in the radical quotient
 
@@ -64,34 +64,34 @@ The following two lemmas describe the passage to the selected quotient.
 The letters in the two lemmas and their application are local to this section.
 
 **Lemma 1 (compact evaluation).** Let $T$ be a projective object of the category of algebraic Harish–Chandra pair modules, let $d:A\to B$ be a morphism, and let $\mathrm{ev}_{T,B}:\mathrm{Hom}(T,B)\otimes T\to B$ denote evaluation. Then
-$$
+```math
 \mathrm{im}\,\mathrm{ev}_{T,B}\subseteq\mathrm{im}\,d
 \quad\Longleftrightarrow\quad
 d_*:\mathrm{Hom}(T,A)\to\mathrm{Hom}(T,B)
 \text{ is surjective},
-$$
+```
 where $d_*$ is postcomposition by $d$.
 
 **Proof.** Suppose the inclusion holds. For every morphism $f:T\to B$ and every $t\in T$, the vector $f(t)=\mathrm{ev}_{T,B}(f\otimes t)$ belongs to $\mathrm{im}\,d$. Therefore $f$ factors through the inclusion $\mathrm{im}\,d\hookrightarrow B$. Projectivity lifts the resulting morphism $T\to\mathrm{im}\,d$ through the epimorphism $A\to\mathrm{im}\,d$. Conversely, if every $f$ lifts, then each $f(t)$ belongs to $\mathrm{im}\,d$, and pure tensors span the domain of evaluation. This proves the [equivalence](../ClassicalFPP/ProjectiveCompactEvaluation.lean). $\square$
 
 **Lemma 2 (descent to a quotient).** Let $\mathcal C$ be a preadditive category, let $T$ be projective, and write $u_*$ for postcomposition by a morphism $u$ on morphisms with domain $T$. Suppose that
-$$
+```math
 V_0 \xrightarrow{m} V_1 \xrightarrow{a} X
   \xleftarrow{i} S \xrightarrow{q} N
-$$
+```
 are morphisms of $\mathcal C$, that $q$ is epic, that $m_*$ and $a_*$ are surjective, and that $i_*$ is injective. Let $E$ be a set with a distinguished element $0$ and let $f:E\to\mathrm{Hom}(T,V_0)$ be surjective with $f(0)=0$. Suppose that for every $\ell\in E$ and every $p:T\to S$,
-$$
+```math
 a m f(\ell)=i p \quad\text{and}\quad q p=0
 \quad\Longrightarrow\quad \ell=0.
-$$
+```
 Then $q_*:\mathrm{Hom}(T,S)\to\mathrm{Hom}(T,N)$ is bijective.
 
 **Proof.** Projectivity of $T$ gives surjectivity. If $q p=0$, choose $\ell$ with $a m f(\ell)=i p$ by the three surjectivity assumptions. The implication gives $\ell=0$, whence $i p=0$. Injectivity of $i_*$ gives $p=0$. Since $q_*$ is additive, its kernel being zero proves [injectivity](../ClassicalFPP/ComparisonMultiplicityDescent.lean). $\square$
 
 **Application to the compact layer.** In the [quotient by the radical](../ClassicalFPP/ComparisonRadicalQuotient.lean), restrict the morphisms to the compact pair and take $T$ to be a compact type of the prescribed shifted highest weight. Linear reductivity makes $T$ projective. Here $V_0$ is the compact induced module, $V_1$ and $X$ are the restrictions of the left and right induced modules, and $a$ is the comparison morphism. The map $m:V_0\to V_1$ is induced by inclusion of the compact inducing submodule. Let $i:S\hookrightarrow X$ denote the chosen submodule of the image of $a$, and let $q:S\to N$ be the quotient by the radical of the induced form on $S$. The [compact comparison](../ClassicalFPP/ComparisonBottomLayerMap.lean) makes both $m_*$ and $a_*$ bijective. Write $\mathfrak n$ for the opposite compact nilradical, $D_T=T/\mathfrak n T$ for its coinvariants, and $Z_{\mathrm{norm}}$ for the normalized inducing module. Let $E$ be the space of compact Levi intertwiners from $D_T$ to $\bigwedge^{\dim\mathfrak n}\mathfrak n\otimes Z_{\mathrm{norm}}$. The [compact multiplicity isomorphism](../ClassicalFPP/CompactBottomLayerLeviMultiplicity.lean) gives $f$. Let $s_T:D_T\to T$ be the [orthogonal section](../ClassicalFPP/CompactBottomLayerQuotientInvariant.lean) for a fixed positive invariant Hermitian form on $T$. The [tensor lift](../ClassicalFPP/ComparisonTensorLift.lean) gives a linear map $j:E\otimes D_T\to S$ with $qj$ injective. For $a m f(\ell)=i p$, compatibility of the bottom-layer maps gives
-$$
+```math
 i j(\ell\otimes t)=i p(s_T(t))\qquad(t\in D_T).
-$$
+```
 Here $i$ is injective on vectors. Thus $q p=0$ implies $q j(\ell\otimes t)=0$ for every $t$, and hence $\ell\otimes t=0$. Evaluation gives $\ell(t)=0$ for every $t$. Thus Lemma 2 identifies the two multiplicity spaces before and after passage to the quotient.
 
 ## Proof of the theorem
@@ -127,9 +127,9 @@ and the [simultaneous choice of the quotient form](../AlgebraicFPP/HCComparisonI
 give a single nondegenerate invariant form $h_0$ on $X$.
 For every matched pair there exist a linear map $j:M_Z(U)\to M_I(V)$
 and a positive real number $c$ such that
-$$
+```math
  h_0((jf)(eu),(jg)(ew))=c\,b_0(fu,gw)
-$$
+```
 for all $f,g\in M_Z(U)$ and $u,w\in U$. This is the content of
 [`exists_multiplicity_pairing`](../AlgebraicFPP/HCMultiplicitySignatures.lean#L60).
 
@@ -140,9 +140,9 @@ factor $c$ unchanged. Thus [one normalization](../AlgebraicFPP/HCMultiplicitySig
 works for every shift, including $\Delta=0$.
 
 Fix $0\ne u\in U$ and set $w=u$. The factorization of the two forms gives
-$$
+```math
 h_V(jf,jg)=c\,\frac{a_U(u,u)}{a_V(eu,eu)}\,b_U(f,g).
-$$
+```
 Since $e$ is injective, the coefficient of $b_U(f,g)$ is positive.
 The map $j$ is therefore injective on every positive definite subspace and
 on every negative definite subspace. Their images in $M_I(V)$ have the

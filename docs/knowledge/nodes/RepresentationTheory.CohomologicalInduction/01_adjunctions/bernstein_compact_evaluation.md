@@ -38,15 +38,15 @@ verification:
 # Equivariant maps out of derived Bernstein modules
 
 **Statement.** Let $\Pi$ be algebraic Bernstein induction at fixed Lie algebra. Let $V$ be a module of the smaller pair, $J_\bullet\to V$ a projective resolution, and $T$ an injective module of the larger pair. For each $n\ge 0$ there is a complex linear isomorphism
-$$
+```math
 \mathrm{Hom}\bigl(L_n\Pi(V),T\bigr)
 \cong H^n\bigl(\mathrm{Hom}(\Pi J_\bullet,T)\bigr).
-$$
+```
 Both Hom spaces consist of morphisms of the larger pair, and the cochain differential is precomposition with the chain differential of $\Pi J_\bullet$. If the compact differential of the larger pair is surjective, its complex points separate its coordinate algebra, and its coordinate algebra admits a normalized left integral, the isomorphism holds for every $T$. For finite-dimensional $T$, finite-target reciprocity gives the further isomorphism
-$$
+```math
 \mathrm{Hom}_{(\mathfrak k,K)}(L_n\Pi(V),T)\cong
 \mathrm{Ext}^n_{(\mathfrak k,H)}(V,\mathrm{Res}\,T).
-$$
+```
 
 **Proof plan.**
 

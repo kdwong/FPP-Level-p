@@ -16,9 +16,9 @@ for both pairs. For $G=K,J$ let $U_G$ be restriction from $\mathfrak g$
 to $\mathfrak h$ at fixed group $G$. Write $\Gamma_{\mathfrak a}$ for
 the Zuckerman functor for $r$ with Lie algebra $\mathfrak a$.
 Then for $n\geq 0$ there is a natural isomorphism
-$$
+```math
  U_K R^n\Gamma_{\mathfrak g}\simeq R^n\Gamma_{\mathfrak h}\,U_J .
-$$
+```
 
 **Proof.** The enveloping tensor product defining Lie induction has
 the same generators and relations before and after restriction of the
@@ -54,14 +54,14 @@ and $D(Z)=\mathrm{Coind}^{\mathfrak g}_{\mathfrak q}(Z^\#)_{\mathrm{rat}}$.
 Restrict both to $(\mathfrak k,J)$. For every finite-dimensional $K$-type $T$,
 the following isomorphisms hold, with $T^\vee$ the finite-dimensional dual
 restricted to $J$.
-$$
+```math
 \begin{aligned}
 \,\mathrm{Hom}_K(T,\mathcal L_{\mathfrak q,n}Z)
  &\simeq H_n(\mathfrak k,J; I(Z)\otimes T^\vee),\\
 \mathrm{Hom}_K(T,\mathcal R^n_{\mathfrak q}Z)
  &\simeq H^n(\mathfrak k,J; D(Z)\otimes T^\vee).
 \end{aligned}
-$$
+```
 Here relative chains use $J$-coinvariants and relative cochains use
 $J$-invariants, with exterior powers of $\mathfrak k/\mathfrak j$.
 

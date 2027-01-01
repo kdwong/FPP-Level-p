@@ -34,23 +34,31 @@ verification:
 
 **Theorem.** Let $K$ be a compact Lie group, let $i:C\to K$ be a homomorphism from a compact group, and let $\tau$ be a finite-dimensional smooth representation of $K$. For a representation $E$ of $C$, let $I_C^K(E)$ be the smooth, $K$-finite compact coinduction: its vectors are functions $f:K\to E$ satisfying $f(i(c)k)=c\cdot f(k)$ whose $K$-orbit spans a finite-dimensional space and whose orbit map into that space is smooth. Put
 
-$$\mathcal M_\tau(V)=\mathrm{Hom}_K(\tau,V).$$
+```math
+\mathcal M_\tau(V)=\mathrm{Hom}_K(\tau,V).
+```
 
 Suppose that $j_b:\beta_b\to\tau|_C$ are homomorphisms from finitely many irreducible representations of $C$, with images spanning $\tau|_C$. For a representation $E$ of $C$, write $E[\beta_b]$ for its full $\beta_b$-isotypic space. Let $S\subseteq E$ be a $C$-subrepresentation containing every $E[\beta_b]$, and let $F:S\to E'$ be a $C$-homomorphism injective on every full isotypic space $S[\beta_b]$.
 
 Let
 
-$$T:\mathcal M_\tau(I_C^K(E))\longrightarrow\mathcal M_\tau(I_C^K(E'))$$
+```math
+T:\mathcal M_\tau(I_C^K(E))\longrightarrow\mathcal M_\tau(I_C^K(E'))
+```
 
 be linear. Under compact Frobenius reciprocity,
 
-$$\Phi_E:\mathcal M_\tau(I_C^K(E))\xrightarrow{\sim}
+```math
+\Phi_E:\mathcal M_\tau(I_C^K(E))\xrightarrow{\sim}
 \,\mathrm{Hom}_C(\tau|_C,E),\qquad
-\Phi_E(f)(u)=f(u)(1),$$
+\Phi_E(f)(u)=f(u)(1),
+```
 
 suppose that
 
-$$\Phi_{E'}(Tf)(u)=F\bigl(\Phi_E(f)(u)\bigr).$$
+```math
+\Phi_{E'}(Tf)(u)=F\bigl(\Phi_E(f)(u)\bigr).
+```
 
 The right-hand side is well defined because $\Phi_E(f)$ takes values in $S$. Then $T$ is injective. The same assertion holds under specified compact equivariant realizations of the two induced representations.
 
@@ -60,11 +68,15 @@ Suppose $Tf=0$. Regard $a=\Phi_E(f)$ as a map into $S$. The displayed identity g
 
 **Proposition.** Let $A_0,\ldots,A_m$ be detecting multiplicity spaces and let $T_i:A_{i-1}\to A_i$ be local factor maps satisfying the preceding theorem. Suppose the complementary map is identified with
 
-$$C=\Psi_{\mathrm{out}}\,T_m\cdots T_1\,\Psi_{\mathrm{in}},$$
+```math
+C=\Psi_{\mathrm{out}}\,T_m\cdots T_1\,\Psi_{\mathrm{in}},
+```
 
 where $\Psi_{\mathrm{in}}$ and $\Psi_{\mathrm{out}}$ are the specified linear equivalences of compact multiplicity spaces. Then $C$ is injective. In particular, $C$ is injective on the range of every intermediate map $B_0$, and
 
-$$\mathrm{rank}(CB_0)=\mathrm{rank}\,B_0$$
+```math
+\mathrm{rank}(CB_0)=\mathrm{rank}\,B_0
+```
 
 whenever the domain of $B_0$ is finite dimensional.
 

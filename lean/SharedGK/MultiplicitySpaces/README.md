@@ -5,9 +5,9 @@
 Let $X$ be a Harish–Chandra module for $(\mathfrak g,K)$,
 let $V$ be a simple finite-dimensional rational $K$-module and
 let $M_X(V)=\mathrm{Hom}_K(V,X)$. For $I\subseteq X$ a linear subspace set
-$$
+```math
 M_I(V)=\{f\in M_X(V):f(V)\subseteq I\}.
-$$
+```
 This definition uses the given inclusion $I\subseteq X$. The
 [identification with comodule intertwiners](MultiplicitySpaces.lean#L51)
 preserves evaluation. For the positive and negative indices of a form we use
@@ -23,15 +23,15 @@ on $X$. Invariance of a form $d$ means
 $d(\gamma(k)v,kw)=d(v,w)$ for every $k\in K$ and all $v,w$ in its domain.
 Then there is a nondegenerate Hermitian form
 $m$ on $M_X(V)$ such that
-$$
+```math
 h(fv,gw)=m(f,g)a(v,w).
-$$
+```
 Replacing the positive reference form changes $m$ by a positive scalar.
 If $\mathrm{in}(m;M_X(V))=(p,q)$, then
-$$
+```math
 p+q=\dim M_X(V),\qquad
 \mathrm{in}(h;X[V])=(\dim V)(p,q),
-$$
+```
 where $X[V]$ is the sum of the images of all intertwiners from $V$.
 
 **Proof.** Define $f^*:X\to V$ by $a(v,f^*x)=h(fv,x)$. Invariance
@@ -63,15 +63,15 @@ ambient modules $Z$ and $X$, with positive reference forms $a_U,a_V$.
 Let $b_U,h_V$ be multiplicity forms for $b,h$ on those modules.
 Suppose that there are a linear injection $i:U\to V$, a linear map
 $j:M_Z(U)\to M_I(V)$ and $c>0$ such that
-$$
+```math
 h((jf)(iu),(jg)(iw))=c\,b(fu,gw)
-$$
+```
 for all $u,w\in U$ and $f,g\in M_Z(U)$. Then
-$$
+```math
 \mathrm{in}(b_U;M_Z(U))
  \leq\mathrm{in}(h_V;M_I(V))
  \leq\mathrm{in}(h_V;M_X(V)).
-$$
+```
 
 **Proof.** Fix $u=w\ne0$. The equality gives
 $h_V(jf,jg)=c\,a_U(u,u)b_U(f,g)/a_V(iu,iu)$.

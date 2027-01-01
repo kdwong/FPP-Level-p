@@ -35,15 +35,15 @@ verification:
 # Polynomial and exterior degree in the Koszul homotopy
 
 **Statement.** Let $(w_i)_{i\in I}$ be a finite basis of a complex vector space $W$ and let $(w_i^*)_{i\in I}$ be its dual basis. On $\bigwedge W\otimes_{\mathbb C}\mathbb C[X_i\mid i\in I]$, write $\iota_{w_i^*}$ for contraction by $w_i^*$. Define
-$$
+```math
 d=\sum_{i\in I}\iota_{w_i^*}\otimes X_i,\qquad
 s=\sum_{i\in I}(w_i\wedge-)\otimes\frac{\partial}{\partial X_i}.
-$$
+```
 
 If $v\in\bigwedge^nW$ with $n>0$ and $p$ is homogeneous of polynomial degree $k$, then
-$$
+```math
 (ds+sd)(v\otimes p)=(n+k)(v\otimes p).
-$$
+```
 
 **Proof plan.**
 

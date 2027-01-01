@@ -32,39 +32,39 @@ verification:
 # Full orthogonal tangent coordinates and the two-block compact splitting
 
 **Theorem.** Let $A,D$ be finite ordered sets and fix $j\in A\sqcup D$. Let $G=\mathrm{GL}(\mathbb R^A\oplus\mathbb R^D)$, let $P$ preserve $\mathbb R^A$, and let $K$ be the full orthogonal subgroup. Use the atlas obtained by translating the Cayley parametrization $X\mapsto(1+X)(1-X)^{-1}$ on skew matrices and using the coordinate reflection at $j$ on the other determinant coset. The differential of the original inclusion $K\to G$ induces a Lie algebra isomorphism
-$$
+```math
 \mathrm{Lie}(K)\simeq
 \mathfrak k:=\{X:X^{\mathsf T}=-X\},
-$$
+```
 and $\mathrm{tr}(\mathrm{ad}_{\mathrm{Lie}(K)}X)=0$ for every $X\in\mathrm{Lie}(K)$.
 
 For a finite set $T$, write $\mathfrak{so}(T)=\{M\in\mathrm{Mat}_T(\mathbb R):M^{\mathsf T}=-M\}$. In the matrix Lie algebras, put
-$$
+```math
 \mathfrak g=\mathrm{Mat}_{A\sqcup D}(\mathbb R),\quad
 \mathfrak p=\left\{\begin{pmatrix}a&b\\0&d\end{pmatrix}\right\},\quad
 N=\mathfrak{so}(A)\times\mathfrak{so}(D),\quad
 W=\mathrm{Mat}_{D,A}(\mathbb R),
-$$
+```
 Define $i_N:N\to\mathfrak k$, $i_W:W\to\mathfrak k$, $r_P:\mathfrak g\to\mathfrak p$ and $r_W:\mathfrak g\to W$ by
-$$
+```math
 i_N(a,d)=\begin{pmatrix}a&0\\0&d\end{pmatrix},\qquad
 i_W(C)=\begin{pmatrix}0&-C^{\mathsf T}\\ C&0\end{pmatrix},
-$$
-$$
+```
+```math
 r_P\begin{pmatrix}a&b\\ c&d\end{pmatrix}
 =\begin{pmatrix}a&b+c^{\mathsf T}\\0&d\end{pmatrix},\qquad
 r_W\begin{pmatrix}a&b\\ c&d\end{pmatrix}=c.
-$$
+```
 Define $r_N:\mathfrak k\to N$ and $s_W:\mathfrak k\to W$ by $r_N(X)=(X_{AA},X_{DD})$ and $s_W(X)=X_{DA}$. Let $\iota_P,\iota_K$ be the matrix inclusions. All six maps are linear, and
-$$
+```math
 \iota_Pr_P+\iota_Ki_Wr_W=\mathrm{id}_{\mathfrak g},\qquad
 i_Nr_N+i_Ws_W=\mathrm{id}_{\mathfrak k},
-$$
-$$
+```
+```math
 r_P\iota_P=\mathrm{id}_{\mathfrak p},\qquad
 r_W\iota_K=s_W,\qquad
 r_N\,\mathrm{ad}_{\mathfrak k}(i_WC)i_N=0\quad(C\in W).
-$$
+```
 The matrix splitting permits empty blocks.
 
 **Proof.** Over any field of characteristic zero, the projection $M\mapsto(M-M^{\mathsf T})/2$ retracts the full matrix space onto its skew-symmetric Lie subalgebra. Cyclicity of trace expresses the adjoint trace on this subalgebra as the trace of the ambient commutator followed by that projection. Every diagonal coefficient on the matrix-unit basis is zero, since a skew-symmetric matrix has zero diagonal.

@@ -22,11 +22,11 @@ generality:
 # The complex-group reduction and its detecting compact types
 
 **Statement.** Let $G$ be a complex classical group regarded as a real group, and let $X$ be an irreducible Hermitian module of real infinitesimal character with no proper weakly good cohomological realization. For its dominant real infinitesimal character $\Lambda$ and invariant form $h$, the complex case used from Dong–Wong, §§2–4, is
-$$
+```math
 \exists\alpha\text{ simple}:\langle\Lambda,\alpha^\vee\rangle>1
 \quad\Longrightarrow\quad
 \exists x_+,x_-\in X_{\le\mathfrak p}:\ h(x_+,x_+)>0>h(x_-,x_-).
-$$
+```
 
 **Proof plan.**
 

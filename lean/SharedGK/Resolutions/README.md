@@ -13,9 +13,9 @@ module universes. The projective construction uses the first universe.
 **Proof.** In the [construction with functions on words](../LieInduction/RightAdjoint.lean#L86), omit the two restriction identities and take the target to be a vector space $V$. The resulting object is right adjoint to passage to the underlying vector space. It is injective since linear maps extend across injections of vector spaces. With $V=X$, the coefficient map associated to the identity of $X$ is monic, since evaluation at $1$ is its linear left inverse.
 
 Let $\mathfrak k$ be the image in $\mathfrak g$ of the Lie algebra of $K$. Every object for $(\mathfrak k,K)$ is projective. Indeed, complete reducibility of rational $K$-representations gives an equivariant section of every epimorphism, and differentiating this section shows that it intertwines $\mathfrak k$. The left adjoint to restriction is
-$$
+```math
 Z\longmapsto U(\mathfrak g)\otimes_{U(\mathfrak k)}Z
-$$
+```
 with its diagonal compact action. Its adjunction follows by evaluation at $1\otimes z$ and extension by the enveloping algebra action. Since restriction preserves epimorphisms, the induced object is projective. For $Z=\mathrm{Res}\,X$ the counit is surjective, since $1\otimes x$ maps to $x$. This supplies a projective presentation of $X$. $\square$
 
 The two resolutions are [`injectiveResolution`](Injectives.lean#L71) and [`projectiveResolution`](Projectives.lean#L87). Their terms need not satisfy either Harish–Chandra finiteness condition.

@@ -42,10 +42,10 @@ verification:
 # Hermitian form on opposite parabolic induction
 
 **Statement.** Let $\mathfrak q$ and $\overline{\mathfrak q}$ be the two opposite parabolics with common Levi $\mathfrak l$. Write $\pi:U(\mathfrak g)\to U(\mathfrak l)$ for the relative Poincaré–Birkhoff–Witt projection. Let $\sigma$ be a Levi representation on $V$, and let $b$ be a Hermitian form on $V$ with $b(\sigma(X)v,w)=b(v,-\sigma(\overline X)w)$ for $X\in\mathfrak l$. Set $I=U(\mathfrak g)\otimes_{U(\overline{\mathfrak q})}V$ and $j(v)=1\otimes v$. Here $V$ has the opposite parabolic action through its Levi projection. There is an invariant Hermitian form $H$ on $I$ satisfying
-$$
+```math
 H(j(v),u\,j(w))=b(v,\sigma(\pi(u))w),\qquad
 H(u x,y)=H(x,u^\dagger y).
-$$
+```
 The action $\sigma$ in the first formula denotes its extension to $U(\mathfrak l)$. The enveloping adjoint $u\mapsto u^\dagger$ extends $X\mapsto-\overline X$. The restriction of $H$ to $j(V)\times j(V)$ is $b$, and this restriction determines $H$ among invariant sesquilinear forms. The full conjugate-linear dual of $I$ is Lie-equivariantly isomorphic to enveloping coinduction from $\mathfrak q$ of the conjugate-linear dual of $V$. The isomorphism sends $f$ to the function $u\mapsto[v\mapsto f(u^\dagger j(v))]$, with the dual Levi action inflated along the Levi projection. Under this isomorphism the form $H$ gives the displayed Poincaré–Birkhoff–Witt coefficients on the inducing vectors. [Knapp–Vogan, Proposition 0.43](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf)
 
 **Proof plan.**

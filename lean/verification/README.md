@@ -11,24 +11,24 @@ The [Cartan hypotheses](../ClassicalFPP/CompactBottomCartan.lean) specify the co
 **Definition.** Write $\mathfrak t$ for the compact Cartan subalgebra. Put $\rho_{\mathfrak u}=\frac12\sum_{\alpha\in\Delta(\mathfrak u)}\alpha$ and let $\nu$ be the weight of $\det(\mathfrak u\cap\mathfrak p)$ on $\mathfrak t$. Thus $\nu(T)=\mathrm{tr}(\mathrm{ad}(T)|_{\mathfrak u\cap\mathfrak p})$ for $T\in\mathfrak t$. In the notation of the paper $\nu=2\rho(\mathfrak u\cap\mathfrak p)$. Define $\lambda_a^L$ by the same chamber projection as $\lambda_a$, using the Levi positive systems.
 
 A simple Harish–Chandra module $Z$ for $(\mathfrak l,K\cap L)$ [corresponds](../SharedGK/BottomLayer/LeftSelection.lean) to $(X,\mu,a)$ if there exist a lowest Levi weight $\xi$, an infinitesimal character parameter $\Lambda_Z$ of $Z$ and a subquotient diagram
-$$
+```math
 M=\mathcal L_{\mathfrak q,S}(Z)\ \xleftarrow{\ i\ }\ N\ \xrightarrow{\ p\ }\ X,
 \qquad i\text{ injective},\quad p\text{ surjective},
-$$
+```
 with the following properties.
 
 1. The [weight and character identities](../SharedGK/LowestTypes/LeviWeights.lean) hold. One has $\lambda_a^L(\xi)=a-\rho_{\mathfrak u}|_{\mathfrak t}$ and $\mu=\xi+\nu$, and the infinitesimal character of $X$ is represented by $\Lambda_Z+\rho_{\mathfrak u}$.
 2. Let $b_Z$ denote the [compact bottom-layer morphism](../SharedGK/BottomLayer/LeftBottomLayer.lean) and put $I=p(i^{-1}(\mathrm{im}\, b_Z))$. For each lowest Levi type of highest weight $\eta$ there is a lowest ambient type of highest weight $\eta+\nu$, with a linear injection from the Levi isotypic subspace into the intersection of the ambient isotypic subspace with $I$. Conversely, every highest weight of a lowest ambient type has this form.
 
 **Definition.** For a finite-dimensional simple compact type $V$ and a module $Y$ for the same compact group $H$, put
-$$
+```math
 M_Y(V)=\mathrm{Hom}_H(V,Y),\qquad
 M_{Y,I}(V)=\{f\in M_Y(V):f(V)\subseteq I\}
-$$
+```
 for each subspace $I\subseteq Y$. Fix a positive definite invariant Hermitian form $a_V$ on $V$. The [multiplicity form](../SharedGK/MultiplicitySpaces/MultiplicitySignatures.lean) of an invariant Hermitian form $h$ on $Y$ is the form $h_V$ determined by
-$$
+```math
 h(f(v),g(w))=h_V(f,g)\,a_V(v,w).
-$$
+```
 Schur's lemma gives the factorization. Equivalently, $h_V(f,g)$ is the trace of the operator representing the form on the left relative to $a_V$, divided by $\dim V$. See [the trace formula](../SharedGK/MultiplicitySpaces/HomMultiplicity.lean) and [the identification with compact intertwiners](../SharedGK/MultiplicitySpaces/MultiplicitySpaces.lean).
 
 Write $\mathrm{in}(h_V;D)$ for the ordered pair of maximal dimensions of a positive definite and a negative definite subspace of $D\subseteq M_Y(V)$. The order on these pairs is componentwise. Each index is [independent of the choice of $a_V$](../SharedGK/MultiplicitySpaces/MultiplicityNormalization.lean), since a change of $a_V$ rescales $h_V$ by a positive real number. For a Harish–Chandra module and a nondegenerate invariant form, [the two indices on the full space sum to $\dim M_Y(V)$](../SharedGK/MultiplicitySpaces/MultiplicityDimension.lean). For a type of highest weight $\lambda$, denote these indices by $p_Y(\lambda)$ and $q_Y(\lambda)$.
@@ -36,37 +36,37 @@ Write $\mathrm{in}(h_V;D)$ for the ordered pair of maximal dimensions of a posit
 **Theorem.** Under the preceding hypotheses there exists a corresponding $Z$, unique up to isomorphism. The module $X$ is, up to isomorphism, the unique simple subquotient of $\mathcal L_{\mathfrak q,S}(Z)$ containing $\delta$. In particular $\xi=\mu-2\rho(\mathfrak u\cap\mathfrak p)$ is a lowest type of $Z$. The lowest types correspond as above. The modules $X$ and $Z$ are Hermitian simultaneously.
 
 One may choose the diagram before choosing any Hermitian form. For every nondegenerate invariant Hermitian form $h$ on $X$ there is a nondegenerate invariant Hermitian form $b$ on $Z$ with the following property. Let $U$ be an occurring $K\cap L$-type of highest weight $\xi+\Delta$ such that $\mu+\Delta$ is $K$-dominant. A $K$-type $V$ of highest weight $\mu+\Delta$ occurs in $X$, and for every such $V$,
-$$
+```math
 \mathrm{in}(b_U;M_Z(U))
  \ \leq\ \mathrm{in}(h_V;M_{X,I}(V))
  \ \leq\ \mathrm{in}(h_V;M_X(V)).
-$$
+```
 Thus with a single normalization, including $\Delta=0$, one obtains
-$$
+```math
 p_X(\mu+\Delta)\ge p_Z(\xi+\Delta),\qquad
 q_X(\mu+\Delta)\ge q_Z(\xi+\Delta). \tag{1}
-$$
+```
 
 **Proof.** Apply [the lowest-type correspondence for right induction](../SharedGK/LowestTypes/HCTheorem.lean). The [comparison of the two induction functors](../SharedGK/BottomLayer/LeftCorrespondence.lean) is an isomorphism on the prescribed compact multiplicity spaces. Its restriction to the compact bottom layers identifies their images. The [pullback of the subquotient diagram](../SharedGK/BottomLayer/PrescribedPullback.lean) therefore gives a realization for left induction with precisely the same subspace $I$ of $X$. The [selection argument](../SharedGK/BottomLayer/LeftSelection.lean) gives uniqueness of the constituent. The [left correspondence](../SharedGK/MultiplicitySpaces/LeftMultiplicitySignatures.lean) also gives uniqueness of $Z$, the weight identities and preservation of Hermiticity.
 
 Fix $h$. The [normalization of the comparison pairing](../AlgebraicFPP/HCMultiplicitySignatures.lean) determines one form $b$ before $U$ and $V$ are chosen. For each such pair of types the [bottom-layer pairing](../AlgebraicFPP/HCMultiplicityPairing.lean) gives a linear injection $i_0:U\to V$, a linear map $j:M_Z(U)\to M_{X,I}(V)$ and a scalar $c>0$ satisfying
-$$
+```math
 h((jf)(i_0v),(jg)(i_0w))=c\, b(f(v),g(w)).
-$$
+```
 Indeed, [untwisting the type and the coefficient simultaneously](../AlgebraicFPP/HCLeviMultiplicityTransfer.lean) identifies their evaluation pairing. A section of the compact coinvariant quotient gives $i_0$. A [linear section on the space of intertwiners](../SharedGK/MultiplicitySpaces/MultiplicityLifts.lean) gives $j$. The scalar is the dimension of the compact coinvariant quotient of $V$ divided by $\dim V$.
 
 Choose $v\ne0$ in $U$ and set $w=v$. The factorization of each Hermitian form yields
-$$
+```math
 h_V(jf,jg)=c\,\frac{a_U(v,v)}{a_V(i_0v,i_0v)}\,b_U(f,g).
-$$
+```
 The scalar is positive. On each subspace on which $b_U$ is positive or negative definite, $j$ is consequently injective and preserves the sign. This proves the first inequality. The inclusion $M_{X,I}(V)\subseteq M_X(V)$ proves the second. This argument also applies when the restriction of $h_V$ to $M_{X,I}(V)$ is degenerate. $\square$
 
 The complete statement is `ClassicalFPP.theorem23_left_multiplicities` in [AlgebraicFPP](../AlgebraicFPP.lean). The declaration `ClassicalFPP.theorem23_multiplicity_signature` displays the comparison on intertwiner spaces. The companion `ClassicalFPP.theorem23_left_signature` gives the comparison on isotypic subspaces.
 
 **Corollary.** Let $Y$ carry an invariant Hermitian form $h$ and let $V$ be a simple compact type of finite multiplicity in $Y$. If $h_V$ is nondegenerate, the two indices on the isotypic component $Y[V]$ are
-$$
+```math
 \mathrm{in}(h;Y[V])=(\dim V)\,\mathrm{in}(h_V;M_Y(V)).
-$$
+```
 **Proof.** The evaluation pairing is the tensor product of $a_V$ with $h_V$. An orthonormal basis for $a_V$ gives $\dim V$ mutually orthogonal copies of the latter. The [dimension argument](../SharedGK/MultiplicitySpaces/MultiplicityIsotypic.lean) gives the displayed formula. $\square$
 
 In particular, comparison of the unscaled isotypic indices alone would leave a dimension factor on each side of (1).

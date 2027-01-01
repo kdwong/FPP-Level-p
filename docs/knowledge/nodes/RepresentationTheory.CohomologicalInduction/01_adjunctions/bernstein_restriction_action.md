@@ -47,14 +47,14 @@ verification:
 # Bernstein right multipliers and finite regular evaluation
 
 **Statement.** Let $\mathcal H_K$ and $\mathcal H_H$ be the Hecke algebras of two algebraic pairs with the same Lie algebra and compact restriction from $K$ to $H$. For a module $Y$ of the larger pair, write $\pi_Y$ for its Hecke action and $\pi_{\mathrm{Res}\,Y}$ for the action on its ordinary restriction. If $R_a$ is the right Bernstein multiplier associated with $a\in\mathcal H_H$, then for every $k\in\mathcal H_K$ and every $y\in Y$,
-$$
+```math
 \pi_Y(R_a k)y=\pi_Y(k)\pi_{\mathrm{Res}\,Y}(a)y .
-$$
+```
 
 If $Y$ is finite-dimensional, the map $y\mapsto[k\mapsto\pi_Y(k)y]$ is an isomorphism from $Y$ onto the space of equivariant maps from the regular left Hecke module to $Y$. The displayed multiplier identity makes this isomorphism equivariant for the ordinary restricted action. Consequently, for any algebraic module $X$ for the smaller pair and any finite-dimensional module $Y$ for the larger pair, the Bernstein functor $\Pi$ satisfies
-$$
+```math
 \mathrm{Hom}_{(\mathfrak g,K)}(\Pi X,Y) \cong \mathrm{Hom}_{(\mathfrak g,H)}(X,\mathrm{Res}\,Y),
-$$
+```
 naturally in $X$. If $f\colon\Pi X\to Y$ corresponds to $g$, then $f(k\otimes x)=\pi_Y(k)g(x)$ for every $k\in\mathcal H_K$ and $x\in X$.
 
 If a compact local identity fixes every vector of $Y$, the same identity fixes every vector of $W_{\mathrm{triv}}\otimes Y$ for any complex vector space $W$ with trivial pair action.

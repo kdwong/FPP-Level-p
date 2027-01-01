@@ -40,39 +40,53 @@ verification:
 
 **Theorem.** Let $T$ and $J$ be finite sets. On
 
-$$E=\mathbb R^T\oplus\mathbb R^T\oplus\mathbb R^J$$
+```math
+E=\mathbb R^T\oplus\mathbb R^T\oplus\mathbb R^J
+```
 
 put $Q(x,y,z)=\sum_{a\in T}x_a^2-\sum_{a\in T}y_a^2-\sum_{a\in J}z_a^2$, and let $W=\{(u,u,0):u\in\mathbb R^T\}$. For a finite set $S$, write $\mathrm{SO}(S)$ for the determinant-one real orthogonal matrices on $\mathbb R^S$. The group
 
-$$K=\mathrm{SO}(T)\times\mathrm{SO}(T\sqcup J)$$
+```math
+K=\mathrm{SO}(T)\times\mathrm{SO}(T\sqcup J)
+```
 
 acts on $E$ by its indicated blocks and preserves $Q$. The subspace $W$ is totally isotropic and has dimension $|T|$. For every $(A,B)\in K$,
 
-$$ (A,B)W\subseteq W
+```math
+ (A,B)W\subseteq W
 \quad\Longleftrightarrow\quad
-B=\mathrm{diag}(A,R)\quad\text{for a unique }R\in\mathrm{SO}(J).$$
+B=\mathrm{diag}(A,R)\quad\text{for a unique }R\in\mathrm{SO}(J).
+```
 
 Consequently the compact stabilizer is the image of the injective homomorphism
 
-$$\iota:\mathrm{SO}(T)\times\mathrm{SO}(J)\longrightarrow K,
-\qquad (A,R)\longmapsto(A,\mathrm{diag}(A,R)).$$
+```math
+\iota:\mathrm{SO}(T)\times\mathrm{SO}(J)\longrightarrow K,
+\qquad (A,R)\longmapsto(A,\mathrm{diag}(A,R)).
+```
 
 Now let $T=\{0,1\}$, let $n\ge1$, put $N=\{0,\ldots,n\}$ and $J=\{j\in\mathbb N:j<n-1\}$, and fix an ordered bijection $e:T\sqcup J\simeq N$. Use $e$ to identify the negative coordinates with $\mathbb R^N$. Let $K_0$ and $L$ be topological groups with central double covering homomorphisms
 
-$$p_0:K_0\longrightarrow\mathrm{SO}(T),\qquad
-p_1:L\longrightarrow\mathrm{SO}(N).$$
+```math
+p_0:K_0\longrightarrow\mathrm{SO}(T),\qquad
+p_1:L\longrightarrow\mathrm{SO}(N).
+```
 
 Here a central double covering homomorphism is a surjective group homomorphism which is a covering map and whose kernel consists of the identity and a nonidentity central involution.
 
 Let $M\subseteq K_0\times L$ be the inverse image of the preceding compact stabilizer under $p_0\times p_1$. Define
 
-$$r(t)=\begin{pmatrix}\cos t&\sin t\\-\sin t&\cos t\end{pmatrix}.$$
+```math
+r(t)=\begin{pmatrix}\cos t&\sin t\\-\sin t&\cos t\end{pmatrix}.
+```
 
 Let $\gamma_0$ and $\gamma_1$ be the continuous lifts, based at the identity, of $r(t)$ and of $\mathrm{diag}(r(t),1)$ in the ordered negative coordinates. Then
 
-$$\gamma(t)=(\gamma_0(t),\gamma_1(t))\in M,\qquad
+```math
+\gamma(t)=(\gamma_0(t),\gamma_1(t))\in M,\qquad
 \gamma(s+t)=\gamma(s)\gamma(t),\qquad
-\gamma(0)=\gamma(4\pi)=1.$$
+\gamma(0)=\gamma(4\pi)=1.
+```
 
 The second projection of $\gamma$ is exactly the prescribed lifted negative-plane rotation $\gamma_1$. The whole residual special orthogonal factor remains in $M$; no connectedness assumption on $M$ is imposed.
 

@@ -40,23 +40,31 @@ verification:
 
 **Theorem.** Let $r\ge1$, let $E=\mathbb R^{2r}$ have its ordered standard orthonormal basis, and let $X$ be a finite-dimensional complex vector space. Suppose that
 
-$$c:\mathrm{Cl}(E_{\mathbb C},-\langle\ ,\ \rangle)
-\xrightarrow{\sim}\,\mathrm{End}_{\mathbb C}(X)$$
+```math
+c:\mathrm{Cl}(E_{\mathbb C},-\langle\ ,\ \rangle)
+\xrightarrow{\sim}\,\mathrm{End}_{\mathbb C}(X)
+```
 
 is an algebra isomorphism. Put
 
-$$\Omega=i^{1+\cdots+2r}c(e_1)\cdots c(e_{2r}),\qquad
-X_\varepsilon=\ker(\Omega-\varepsilon),\quad\varepsilon\in\{1,-1\}.$$
+```math
+\Omega=i^{1+\cdots+2r}c(e_1)\cdots c(e_{2r}),\qquad
+X_\varepsilon=\ker(\Omega-\varepsilon),\quad\varepsilon\in\{1,-1\}.
+```
 
 Use the actual compact Spin cover and oriented consecutive coordinate planes. Let $\epsilon_j$ denote the $j$-th rotation-weight coordinate and choose positive roots $\epsilon_i\pm\epsilon_j$ for $i<j$. The original half-spin representation on $X_\varepsilon$ has highest weight
 
-$$\left(\tfrac12,\ldots,\tfrac12,\tfrac\varepsilon2\right).$$
+```math
+\left(\tfrac12,\ldots,\tfrac12,\tfrac\varepsilon2\right).
+```
 
 The same conclusion holds for every nonzero finite-dimensional module with surjective even Clifford action and normalized-volume scalar $\varepsilon$.
 
 Furthermore, let $Y\ne0$ be a finite-dimensional complex module for the Clifford algebra of an ordered negative coordinate space of dimension $2r+1$, with surjective even action. Fix a coordinate $f_j$, put $P=-ic(f_j)$, and let $R$ be the normalized Clifford volume of its ordered orthogonal complement. Let $\kappa\in\{1,-1\}$ be the uniquely determined sign satisfying $R=\kappa P$. For each $\varepsilon\in\{1,-1\}$, the original residual Spin representation on $Y_\varepsilon=\ker(P-\varepsilon)$ has highest weight
 
-$$\left(\tfrac12,\ldots,\tfrac12,\tfrac{\kappa\varepsilon}2\right)$$
+```math
+\left(\tfrac12,\ldots,\tfrac12,\tfrac{\kappa\varepsilon}2\right)
+```
 
 in the induced increasing coordinate order. Every original axis sign has such a highest-weight label.
 

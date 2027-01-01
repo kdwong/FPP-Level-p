@@ -83,12 +83,12 @@ verification:
 # Right multiplication on the Hecke algebra of a pair
 
 **Statement.** Let $(\mathfrak g,K)$ be an algebraic pair satisfying the hypotheses of the ordered Hecke construction. Write $C$ for the compact coordinate Hopf algebra, $\mathcal R(K)$ for its compact convolution algebra, and $\mathcal R(\mathfrak g,K)$ for the quotient imposing the two compact infinitesimal actions. For $\eta\in C^*$ and $v\in U(\mathfrak g)$, the right operators on ordered tensors are
-$$
+```math
 (u\otimes f)\cdot\eta=u\otimes(f*\eta),
 \qquad
 (u\otimes f)\cdot v=\sum_i uv_i\otimes a_i f,
 \quad \delta(v)=\sum_i v_i\otimes a_i.
-$$
+```
 Here $(a_i f)(b)=f(a_i b)$ and $\delta$ is the adjoint coaction. Both operators descend to $\mathcal R(\mathfrak g,K)$, are linear in their parameters, commute with its left multiplication, and satisfy the composition laws for right actions. For $Y\in\mathrm{Lie}(K)$, the right operators satisfy $(x\cdot\iota(Y))\cdot f=x\cdot(\tau_Y*f)$ for all $x$ and $f\in C^*$, where $\tau_Y$ is the tangent functional at the identity and $\iota$ is the inclusion into $U(\mathfrak g)$. On the differential quotient the mixed identity is $(x\cdot f)\cdot v=\sum_i (x\cdot v_i)\cdot(a_i f)$. For a bialgebra homomorphism $r\colon C\to C'$, the pullback $r^*f=f\circ r$ commutes with coefficient multiplication in the sense that $a(r^*f)=r^*((r(a))f)$. The differential identity is compatible with pullback when the tangent functionals agree under $r^*$.
 
 **Proof plan.**
@@ -101,9 +101,9 @@ Here $(a_i f)(b)=f(a_i b)$ and $\delta$ is the adjoint coaction. Both operators 
 **Scope.** To obtain the right action of the Hecke algebra of the smaller pair, the operators must be combined using the adjoint coaction of the smaller pair and its compact differential relations. [Januszewski, §1.4](https://arxiv.org/pdf/1604.04253)
 
 **Lemma.** If $\delta(u)=\sum_i u_i\otimes a_i$, the change from right enveloping multiplication on compact generators to the ordered tensor coordinates is the invertible linear map
-$$
+```math
 u\otimes f\longmapsto\sum_i u_i\otimes a_i f.
-$$
+```
 Its inverse replaces each $a_i$ by its antipode. In particular, the images of compact tensors under right enveloping multiplication span the differential quotient.
 
 **Proof.** Two successive changes of order give the iterated coaction, by the identity $(ab)f=a(bf)$. Inserting the antipode in one of the two coefficient factors reduces the product of those factors to the counit. The two Hopf identities give the inverse in both orders. The formula for right enveloping multiplication identifies the resulting map with the right ordering, which remains surjective after projection to the quotient. The right-ordering equivalence takes $u\otimes f$ to the weak tensor $(1\otimes f)\cdot u$. In these coordinates right multiplication by $v\in U(\mathfrak g)$ sends $u\otimes f$ to $uv\otimes f$. This follows from the composition law for right enveloping operators. $\square$
@@ -111,10 +111,10 @@ Its inverse replaces each $a_i$ by its antipode. In particular, the images of co
 **Lemma.** Suppose the adjoint coaction differentiates to the adjoint Lie action. In the full convolution dual realization, the operator $\iota(Y)\otimes1-1\otimes\tau_Y$ commutes with every $u\otimes1$ for $u\in U(\mathfrak g)$.
 
 **Proof.** The tangent product rule gives $a\tau_Y=\tau_Y(a)1+\varepsilon(a)\tau_Y$, where $1$ in the convolution algebra is the counit $\varepsilon$. The ordered multiplication then gives
-$$
+```math
 (1\otimes\tau_Y)(u\otimes1)
   =[\iota(Y),u]\otimes1+u\otimes\tau_Y.
-$$
+```
 Subtract this identity from $(\iota(Y)\otimes1)(u\otimes1)=\iota(Y)u\otimes1$. $\square$
 
 **Lemma.** Under the same hypotheses, suppose $\mathfrak g$ is finite-dimensional and has zero centre. For a complex point $p$ of $K$, let $e_p=1\otimes p$ denote its evaluation functional in the full realization, and write $D_Y=\iota(Y)\otimes1-1\otimes\tau_Y$. Then $e_pD_Y=D_{\mathrm{Ad}(p)Y}e_p$, where $\mathrm{Ad}(p)Y$ is the algebraic conjugate tangent vector.
@@ -132,10 +132,10 @@ Subtract this identity from $(\iota(Y)\otimes1)(u\otimes1)=\iota(Y)u\otimes1$. $
 For each $a$ choose a compact left identity $1\otimes e$ on $a$. Then $D_Y a=(D_Y(1\otimes e))a$ by associativity. Thus $S$ is the image of the span of the right multiples of the original relations. Injectivity of the embedding gives the assertion. $\square$
 
 **Corollary.** Under the same hypotheses, the compact differential ideal is spanned over $\mathbb C$ by the elements
-$$
+```math
 \bigl(D_Y(1\otimes f)\bigr)(u\otimes 1),
 \qquad Y\in\mathrm{Lie}(K),\ f\in\mathcal R(K),\ u\in U(\mathfrak g).
-$$
+```
 Here right multiplication by $u\otimes1$ is taken in the full convolution realization and preserves the embedded weak Hecke algebra.
 
 **Proof.** By the preceding lemma, the image of the ideal in the full convolution space is spanned by the elements $D_Ya$ for weak Hecke tensors $a$. The invertible change of order expresses every such $a$ as a finite sum of products $(1\otimes f)(u\otimes1)$. Associativity gives the claimed spanning family. Conversely, every displayed generator has the form $D_Ya$ for an embedded weak Hecke tensor $a$. $\square$

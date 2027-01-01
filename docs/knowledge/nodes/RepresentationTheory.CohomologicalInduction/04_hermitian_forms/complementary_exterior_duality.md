@@ -31,16 +31,16 @@ verification:
 # Determinant-twisted duality of complementary exterior powers
 
 **Statement.** Let $W$ be a vector space of dimension $m=j+k$ over a field $F$, and set $D=\bigwedge^m W$. Exterior multiplication defines a canonical isomorphism
-$$
+```math
 \bigwedge^j W\otimes_F D^* \xrightarrow{\sim}
 \left(\bigwedge^k W\right)^*,
 \qquad x\otimes\omega\longmapsto[y\mapsto\omega(x\wedge y)].
-$$
+```
 For arbitrary $F$-vector spaces $C$ and $U$, tensoring this isomorphism and evaluating a dual tensor give
-$$
+```math
  C\otimes_F\left((\bigwedge^j W\otimes_F D^*)\otimes_F U\right)
  \xrightarrow{\sim} C\otimes_F\,\mathrm{Hom}_F(\bigwedge^k W,U).
-$$
+```
 Contracting the first factor by $f\in C^*$ sends the image of $a\otimes((x\otimes\omega)\otimes v)$ to the map $y\mapsto f(a)\omega(x\wedge y)v$.
 
 **Proof plan.**

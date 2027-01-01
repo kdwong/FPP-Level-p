@@ -41,36 +41,50 @@ verification:
 
 Let $(V,\rho,\sigma)$ be a Levi Harish–Chandra module for $k:M\to L$. Here $V$ is an arbitrary complex vector space: no topology or finite-dimensionality is imposed on $V$. Let $\mathfrak a$ be a finite-dimensional real vector space and let $\ell:P\to\mathfrak a$ be a smooth homomorphism to its additive group, vanishing on $P\cap K$. For $\nu\in\mathrm{Hom}_{\mathbb R}(\mathfrak a,\mathbb C)$, set
 
-$$\chi_\nu(p)=\exp(\nu(\ell(p))),\qquad \nu^\vee=-\overline\nu,\qquad \kappa=\Delta_P^{1/2}.$$
+```math
+\chi_\nu(p)=\exp(\nu(\ell(p))),\qquad \nu^\vee=-\overline\nu,\qquad \kappa=\Delta_P^{1/2}.
+```
 
 Here $\Delta_P$ denotes the Haar modular character of $P$.
 
 The original space
 
-$$W=\mathrm{Ind}_{P\cap K}^{K}(\rho\circ i)_{\mathrm{sm},K\text{-fin}}$$
+```math
+W=\mathrm{Ind}_{P\cap K}^{K}(\rho\circ i)_{\mathrm{sm},K\text{-fin}}
+```
 
 is the sum of the finite-dimensional $K$-invariant subspaces of coinduction on which $K$ acts smoothly. Coinduction consists of functions satisfying $f(ck)=\rho(i(c))f(k)$ for $c\in P\cap K$, with $K$ acting by right translation. Every $\nu$ admits a complexified $\mathfrak g$-action $\pi_\nu$ on this same space, covariant under the original $K$-action, with its actual compact differential, and with evaluation along $\mathfrak p$ equal to the normalized inducing action
 
-$$ (\pi_\nu(Y)f)(1)=\delta_\nu(Y)f(1),\qquad
-\delta_\nu(Y)=\sigma(dp(Y))+d(\kappa\chi_\nu)(Y)\,\mathrm{id}_V.$$
+```math
+ (\pi_\nu(Y)f)(1)=\delta_\nu(Y)f(1),\qquad
+\delta_\nu(Y)=\sigma(dp(Y))+d(\kappa\chi_\nu)(Y)\,\mathrm{id}_V.
+```
 
 Suppose further that $\mathfrak g$ has nondegenerate Killing form and a Cartan involution fixing $\mathfrak k$ pointwise, and that the actual half-modular character satisfies
 
-$$2\,\mathrm{Re}\,d\kappa(Y)=\mathrm{tr}(\mathrm{ad}_{\mathfrak p}Y)\qquad(Y\in\mathfrak p).$$
+```math
+2\,\mathrm{Re}\,d\kappa(Y)=\mathrm{tr}(\mathrm{ad}_{\mathfrak p}Y)\qquad(Y\in\mathfrak p).
+```
 
 Let $b$ be a Hermitian form on $V$ invariant under $\rho(M)$ and infinitesimally invariant under the real Lie algebra action $\sigma$. The actions may be chosen for all $\nu$ so that the single form
 
-$$H(f,g)=\int_K b(f(k),g(k))\,dk$$
+```math
+H(f,g)=\int_K b(f(k),g(k))\,dk
+```
 
 is Hermitian, $K$-invariant, independent of $\nu$, and satisfies
 
-$$H(\pi_\nu(X)f,g)+H(f,\pi_{\nu^\vee}(X)g)=0\qquad(X\in\mathfrak g).$$
+```math
+H(\pi_\nu(X)f,g)+H(f,\pi_{\nu^\vee}(X)g)=0\qquad(X\in\mathfrak g).
+```
 
 If $b$ is positive definite, then $H$ is positive definite and separates the first variable.
 
 **Proof.** The exponential characters satisfy $\overline{\chi_\nu}\chi_{\nu^\vee}=1$. Differentiation along actual exponential curves gives
 
-$$\overline{d(\kappa\chi_\nu)(Y)}+d(\kappa\chi_{\nu^\vee})(Y)=2\,\mathrm{Re}\,d\kappa(Y).$$
+```math
+\overline{d(\kappa\chi_\nu)(Y)}+d(\kappa\chi_{\nu^\vee})(Y)=2\,\mathrm{Re}\,d\kappa(Y).
+```
 
 Levi invariance therefore gives the mixed parabolic trace identity for $\delta_\nu$ and $\delta_{\nu^\vee}$. Both characters restrict trivially to $P\cap K$. The existing normalized compact compatibility theorem and the original compact Lie action construction yield $\pi_\nu$ with the stated covariance, differential and evaluation identities. The Cartan involution supplies the compact invariant bilinear form and the vanishing ambient adjoint trace required by the existing mixed Haar theorem. That theorem proves mixed infinitesimal invariance. Its explicit integral formula identifies all resulting forms with the same $H$.
 

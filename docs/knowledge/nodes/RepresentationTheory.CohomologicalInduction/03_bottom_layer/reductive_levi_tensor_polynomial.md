@@ -28,9 +28,9 @@ verification:
 # Central polynomial for a tensor product over the reductive Levi
 
 **Statement.** Let $\mathfrak l$ be the reductive Levi, let $\mathfrak h$ be its Cartan subalgebra, and let $\rho_{\mathfrak l}$ be the half-sum of its positive roots. Let $E$ be a finite-dimensional $\mathfrak l$-module with a Cartan weight basis indexed by $I$, of weights $\mu_i$, and let $V$ be any $\mathfrak l$-module of infinitesimal character at $\lambda$. Write $\chi^{\mathfrak l}_\nu(z)$ for the evaluation of the opposite Cartan representative of a central element $z$ at $\nu+\rho_{\mathfrak l}$. On $E\otimes V$, the diagonal action $z_{E\otimes V}$ of $z$ satisfies
-$$
+```math
 \prod_{i\in I}\bigl(z_{E\otimes V}-\chi^{\mathfrak l}_{\lambda+\mu_i}(z)1\bigr)=0.
-$$
+```
 
 **Proof plan.**
 

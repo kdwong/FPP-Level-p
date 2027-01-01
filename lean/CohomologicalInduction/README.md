@@ -39,10 +39,10 @@ $\mathfrak l\subseteq\mathfrak q\subseteq\mathfrak g$ for $(\mathfrak g,J)$
 and an equivariant Lie retraction $p:\mathfrak q\to\mathfrak l$.
 An **opposed** retraction is such a retraction from another stable subalgebra
 $\overline{\mathfrak q}$ with
-$$
+```math
 \mathfrak q\cap\overline{\mathfrak q}=\mathfrak l,\qquad
 \mathfrak q+\overline{\mathfrak q}=\mathfrak g.
-$$
+```
 Set $\mathfrak u=\ker p$ and $Z^\#=Z\otimes\bigwedge^{\dim\mathfrak u}\mathfrak u$
 for an $(\mathfrak l,J)$-module $Z$. Write $I(Z)$ and $D(Z)$ for
 ordinary induction from $\overline{\mathfrak q}$ and rational coinduction
@@ -132,10 +132,10 @@ Twists compatible under $r$ commute with $R^n\Gamma$. The determinant of
 $\mathfrak u$ contributes $\mathrm{tr}(\mathrm{ad}(Y)|_{\mathfrak u})$
 to the action of $Y\in\mathfrak l$ in both inflations. For every $n\geq 0$
 the normalized functors are
-$$
+```math
 \mathcal L_{\mathfrak q,n}(Z)=L_n\Pi(I(Z)),\qquad
 \mathcal R^n_{\mathfrak q}(Z)=R^n\Gamma(D(Z)).
-$$
+```
 
 [Twist proof](../SharedGK/CharacterTwists/) · [Inflation proof](../SharedGK/Normalization/) · [`leftCohomologicalInduction`](../SharedGK/DerivedFunctors/Derived.lean#L24) · [`rightCohomologicalInduction`](../SharedGK/DerivedFunctors/RightDerived.lean#L23)
 
@@ -184,10 +184,10 @@ acts on every subquotient of $\mathcal R^n_{\mathfrak q}(Z)$.
 
 For a compact type $T$ the multiplicity spaces of $T$ on the left and
 right are respectively
-$$
+```math
 H_n(\mathfrak k,J;I(Z)\otimes T^\vee),\qquad
 H^n(\mathfrak k,J;D(Z)\otimes T^\vee),
-$$
+```
 where $T^\vee$ is the contragredient restricted to $J$.
 Left induction vanishes for $n>S$ and right induction for $n>2S$.
 For admissible $Z$ with the compatible real structure on the pairs,
@@ -222,9 +222,9 @@ from $\mathcal L_{\mathfrak q,S}(Z)$ to $\mathcal R^S_{\mathfrak q}(Z)$.
 Use compatible real structures on the pairs. Write $X^h$ for the rational
 part of the conjugate-linear dual of $X$ with the contragredient actions.
 For each $n\geq 0$ the comparison
-$$
+```math
 (\mathcal L_{\mathfrak q,n}(Z))^h\simeq\mathcal R^n_{\mathfrak q}(Z^h)
-$$
+```
 is obtained from the Hermitian comparison for the compact functors.
 The latter comparison commutes with restriction to $\mathfrak k$.
 
@@ -294,11 +294,11 @@ Let $U$ be an occurring Levi type of highest weight $\xi+\Delta$ with
 $\mu+\Delta$ dominant for $K$. A type $V$ of highest weight $\mu+\Delta$
 occurs in $X$. For every such $V$, writing $\mathrm{in}$ for the
 positive and negative indices in that order, one has componentwise
-$$
+```math
 \mathrm{in}(b_U;M_Z(U))
 \leq\mathrm{in}(h_V;M_I(V))
 \leq\mathrm{in}(h_V;M_X(V)).
-$$
+```
 
 [Proof of equation (1)](Proofs.md) · [`MultiplicityTransfer.indices`](../SharedGK/MultiplicitySpaces/MultiplicitySignatures.lean#L151) · [`theorem23_left_multiplicities`](../AlgebraicFPP.lean#L198) · [`theorem23_multiplicity_signature`](../AlgebraicFPP.lean#L214)
 

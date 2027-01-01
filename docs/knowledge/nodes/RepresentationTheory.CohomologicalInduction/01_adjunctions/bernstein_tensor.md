@@ -83,9 +83,9 @@ verification:
 **Proof.** The invertible right ordering defines the evaluation by linearity on the full weak Hecke space. Right multiplication by $w\in U(\mathfrak g)$ sends the enveloping factor $u$ to $uw$, so evaluation after this multiplication equals evaluation at $A(w)v$. Every element of the differential ideal is a linear combination of right enveloping multiples of the defining compact relations. The hypothesis therefore implies that the evaluation vanishes on the ideal for every coefficient $v$. $\square$
 
 **Lemma.** Let $E(a,v)$ be a bilinear evaluation on $\mathcal R(\mathfrak g,K)\times X$. Suppose $E(a\cdot u,v)=E(a,A_X(u)v)$ for $u\in U(\mathfrak g)$. For $f\in\mathcal R(K)$ let $\theta(f)$ denote the class of $1\otimes f$. It suffices to verify
-$$
+```math
 E(\theta(f)\cdot r^*b,v)=E(\theta(f),B_X(b)v)
-$$
+```
 for $b\in\mathcal R(H)$ and $v\in X$. Under this hypothesis $E$ descends to Bernstein induction.
 
 **Proof.** Fix $f$ and $v$. Compare the linear maps $t\mapsto E(\theta(f)\cdot t,v)$ and $t\mapsto E(\theta(f),t v)$ on the smaller pair Hecke algebra. On a right-ordered tensor $t=(1\otimes b)\cdot u$, the two action formulas and the hypothesis give equality by substituting $A_X(u)v$ for $v$. Such tensors span the smaller Hecke algebra, so the equality holds for every $t$. Apply it to the left-ordered tensor $t=u\otimes b$ and transfer $u$ to the coefficient on the right side. This gives compact balancing on $\theta(f)\cdot u$, and these elements span the larger Hecke algebra. For arbitrary $a$, compact balancing at $A_X(u)v$ gives $E(a\cdot t,v)=E(a,t v)$ on each right-ordered tensor $t$. Linearity then gives the defining Bernstein balance for all $t$. $\square$
@@ -95,9 +95,9 @@ for $b\in\mathcal R(H)$ and $v\in X$. Under this hypothesis $E$ descends to Bern
 **Proof.** On the compact-Lie weak Hecke algebra, evaluate after applying the inclusion into the ambient weak Hecke algebra. For a right-ordered tensor $(1\otimes f)\cdot u$ with $u\in U(\mathfrak h)$, the result is the class of the compact tensor with coefficient $u x$, for $x\in X_{\mathfrak h}$. The class of $(1\otimes f)\cdot u$ tensored with $x$ in compact-Lie Bernstein induction gives the same class, by enveloping balancing. The two evaluations therefore agree by linearity. The inclusion sends each defining compact differential relation for $\mathfrak h$ to the defining ambient relation. Since the former has zero class in the compact-Lie Hecke algebra, the ambient evaluation vanishes on each defining relation. The descent criterion gives the assertion. $\square$
 
 **Lemma.** Let $a\in\mathcal R(\mathfrak g,K)$, $b\in\mathcal R(H)$, and $x\in X$. In ordinary Bernstein induction,
-$$
+```math
 [(a\cdot r^*b)\otimes x]=[a\otimes B_X(b)x],
-$$
+```
 where $B_X(b)$ is the compact action on $X$.
 
 **Proof.** Use the defining balanced tensor relation applied to the class of $1\otimes b$ in the smaller Hecke algebra. Its right action is convolution by $r^*b$, and its action on $X$ is $B_X(b)$. $\square$

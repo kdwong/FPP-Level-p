@@ -34,9 +34,9 @@ verification:
 # Finiteness of algebraic Harish–Chandra subquotients
 
 **Proposition.** Let $H=(\mathfrak g,K)$ be an algebraic Harish–Chandra pair. For every short exact sequence
-$$
+```math
 0\longrightarrow U\longrightarrow V\longrightarrow W\longrightarrow 0
-$$
+```
 of algebraic $(\mathfrak g,K)$-modules, $V$ is a Harish–Chandra module if and only if $U$ and $W$ are Harish–Chandra modules.
 
 **Proof.** Since $K$ is reductive over $\mathbb C$, the functor $\mathrm{Hom}_K(T,-)$ is exact on rational $K$-modules for each irreducible finite-dimensional rational $K$-module $T$. In particular, the multiplicity space of $T$ in $V$ is finite-dimensional if and only if the corresponding spaces for $U$ and $W$ are finite-dimensional.

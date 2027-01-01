@@ -30,9 +30,9 @@ verification:
 # Nondegenerate orthogonal summands and real rescaling
 
 **Statement.** Let $b$ be a nondegenerate Hermitian form on a complex vector space $V$, and suppose $V=\sum_{i\in I}S_i$ with $S_i\perp S_j$ for $i\ne j$. Then
-$$
+```math
 \mathrm{rad}(b|_{\sum_{i\in J}S_i})=0\qquad(J\subseteq I).
-$$
+```
 For any subspace $W$ with nondegenerate restriction, if $b|_W$ takes no pair of opposite signs, then $cb|_W$ is positive definite for some $c\in\mathbb R^\times$.
 
 **Proof plan.**

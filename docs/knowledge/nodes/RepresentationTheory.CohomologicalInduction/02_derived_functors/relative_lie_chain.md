@@ -33,10 +33,10 @@ verification:
 # Relative Chevalley–Eilenberg chains and evaluation
 
 **Statement.** Let $\mathfrak h\subseteq\mathfrak a$ be a complex Lie subalgebra and let $U$ be an $\mathfrak a$-module. Form the quotient $C_n^{\mathrm{rel}}$ of $\bigwedge^n\mathfrak a\otimes U$ by the span of tensors whose first exterior argument lies in $\mathfrak h$ and by the images of the diagonal actions of all $x\in\mathfrak h$. The Chevalley–Eilenberg boundary induces a differential on $C_\bullet^{\mathrm{rel}}$. For every complex vector space $E$, evaluation gives an isomorphism of cochain complexes
-$$
+```math
 \mathrm{Hom}_{\mathbb C}(C_\bullet^{\mathrm{rel}},E)
   \simeq C^\bullet(\mathfrak a,\mathfrak h;\mathrm{Hom}_{\mathbb C}(U,E)),
-$$
+```
 where $\mathfrak a$ acts on $\mathrm{Hom}_{\mathbb C}(U,E)$ by negative precomposition.
 
 **Proof plan.**

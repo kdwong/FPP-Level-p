@@ -34,10 +34,10 @@ verification:
 # The proper weakly good realization predicate
 
 **Definition.** Let $X$ be a Harish–Chandra module. A proper weakly good realization of $X$ consists of a proper $\theta$-stable parabolic $\mathfrak q=\mathfrak l+\mathfrak u$, an irreducible Levi Harish–Chandra module $Z$ with infinitesimal parameter $\lambda_Z$, and an isomorphism $X\simeq R^S_{\mathfrak q}(Z)$, where $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$, such that
-$$
+```math
 \mathrm{Re}\,\langle\lambda_Z+\rho(\mathfrak u),\beta^\vee\rangle\geq 0
 \qquad\text{for every root }\beta\text{ of }\mathfrak u.
-$$
+```
 Here $\rho(\mathfrak u)$ is the half-sum of the roots of $\mathfrak u$. The functor $R^S_{\mathfrak q}$ is the $S$-th right derived Zuckerman functor applied to algebraic coinduction of the inflated Levi module twisted by the determinant of the nilradical. The realization is in the good range if every displayed inequality is strict.
 
 **Lemma.** Every proper good-range realization is a proper weakly good realization.

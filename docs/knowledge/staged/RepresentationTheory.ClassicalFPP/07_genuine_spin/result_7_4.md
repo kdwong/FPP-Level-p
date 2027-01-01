@@ -27,9 +27,9 @@ lean:
 # 7.4 — Plane exchange and the isotropic two-plane end
 
 **Statement.** For $L\geq K\geq2$, the exchange of $D_L|\det|^x$ and $D_K|\det|^y$ has transition
-$$
+```math
 (L,K)\longrightarrow(L+1,K-1),\qquad u=x-y,\qquad\kappa=(L-K+2)/2.
-$$
+```
 Negating the second coordinates gives the other orientation. The two normalized operators are inverse on the lowest local type for every real $u$. For the isotropic two-plane parabolic in $\mathrm{Spin}_0(2,2b+1)$, $2\leq k\leq2b+1$, the transition $(k-1/2,S)\to(k+1/2,S)$ has $u=x$ and $\kappa=k/2$.
 
 **Proof.** Compute the two compact Casimir differences on the fixed circle weights. The projected coefficient is nonzero in the specified spin summands. Apply [Lemma 3.9](../../../paper/03.md#L112) and [Lemma 3.7](../../../paper/03.md#L90). The normalization on the lowest type and the two orientation calculations are on pp. 52–54. $\square$

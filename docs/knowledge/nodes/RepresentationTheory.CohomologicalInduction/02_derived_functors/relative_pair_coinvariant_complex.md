@@ -41,9 +41,9 @@ verification:
 # Coinvariants and differential of the relative projective terms
 
 **Theorem.** Let $(\mathfrak h,M)\subseteq(\mathfrak g,M)$ be compatible algebraic pairs with $\mathfrak g$ finite-dimensional. Assume that the tangent map of $M$ surjects onto $\mathfrak h$ and that its complex points separate its coordinate Hopf algebra. Let $V$ be an algebraic $(\mathfrak g,M)$-module and set $E_n=\bigwedge^n(\mathfrak g/\mathfrak h)$ and $I_n=\mathrm{Ind}_{\mathfrak h}^{\mathfrak g}E_n$. Then
-$$
+```math
 (E_n\otimes V|_{\mathfrak h})_M\simeq (I_n\otimes V)_{(\mathfrak g,M)}.
-$$
+```
 The isomorphism takes the class of $\omega\otimes v$ to the class of $[1\otimes\omega]\otimes v$. The map $S_n$ from absolute chains $\bigwedge^n\mathfrak g\otimes V$ to $(I_n\otimes V)_{(\mathfrak g,M)}$ is given by this formula after projecting the exterior factor to $E_n$. With the boundary induced from the standard relative enveloping complex on $I_\bullet$, the maps $S_n$ commute with the chain differentials.
 
 **Proof.** By the tensor identity for induction, $(I_n\otimes V)_{(\mathfrak g,M)}$ is the coinvariant space of the induced $(\mathfrak h,M)$-module with coefficient $E_n\otimes V|_{\mathfrak h}$. Taking coinvariants after induction gives the simultaneous coinvariants of that coefficient. Surjectivity of the tangent map identifies these with its compact coinvariants. The formula on generators follows from the comparison of the adjunction units.

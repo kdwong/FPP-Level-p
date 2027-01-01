@@ -64,35 +64,35 @@ verification:
 # Original nested parabolics and their full compact intersections
 
 **Theorem.** Let $J,A,D,B,C$ be finite ordered sets, with identifications $J\simeq A\sqcup D$ and $D\simeq B\sqcup C$. Let $P\subset\mathrm{GL}(\mathbb R^J)$ preserve $\mathbb R^A$, and let $P'\subset\mathrm{GL}(\mathbb R^D)$ preserve $\mathbb R^B$. Write the original outer Levi projection as $g\mapsto(a_g,d_g)$, and define
-$$
+```math
 R=\{g\in P:d_g\in P'\},\qquad q(g)=(a_g,d_g).
-$$
+```
 The identity on ambient matrices is an isomorphism of topological groups from $R$ onto the parabolic preserving the flag
-$$
+```math
 0\subset\mathbb R^A\subset\mathbb R^A\oplus\mathbb R^B\subset\mathbb R^J.
-$$
+```
 Equip the flag parabolic with the atlas of the unit group of its finite-dimensional real algebra of block upper triangular matrices, and transport this atlas to $R$. For every smooth real manifold $X$, a map $X\to R$ is smooth if and only if its underlying matrix-valued map is smooth. The original inclusion $R\to P$, projection $q:R\to\mathrm{GL}(\mathbb R^A)\times P'$, and section $(a,h)\mapsto\mathrm{diag}(a,h)$ are smooth.
 
 Let $\mathfrak r$ be the real Lie algebra of matrices upper triangular in the three indicated blocks. There is a Lie algebra isomorphism $E:\mathrm{Lie}(R)\to\mathfrak r$ such that $E(X)$, regarded as an ambient matrix, is the differential of the original ambient inclusion applied to $X$.
 
 Put $K_R=R\cap O(\mathbb R^J)$, with the original matrix inclusions understood. The map
-$$
+```math
 O(\mathbb R^A)\times\bigl(P'\cap O(\mathbb R^D)\bigr)
  \longrightarrow K_R,\qquad (a,h)\longmapsto\mathrm{diag}(a,h)
-$$
+```
 is an isomorphism of topological groups. Its inverse is the original block projection. In particular, $K_R$ is compact and isomorphic to the product of the three full orthogonal groups. Transport the product of their canonical Lie group structures to $K_R$. The displayed isomorphism and both inclusions $K_R\to R$, $K_R\to O(\mathbb R^J)$ are smooth.
 
 Write $b_g,c_g$ for the two diagonal blocks of $d_g$, and put $\ell_R(g)=(\log|\det a_g|,\log|\det b_g|,\log|\det c_g|)$. For $H\in\{R,P,P'\}$, define $\Delta_H$ by $(R_h)_*m_H=\Delta_H(h)m_H$, where $m_H$ is a left Haar measure and $R_h(x)=xh$, and put $\kappa_H=\Delta_H^{1/2}>0$. For every real-linear $\zeta:\mathbb R^3\to\mathbb C$, both $\ell_R$ and $\kappa_Re^{\zeta\circ\ell_R}$ are smooth, and
-$$
+```math
 \ell_R|_{K_R}=0,\qquad
 \left.\kappa_Re^{\zeta\circ\ell_R}\right|_{K_R}=1.
-$$
+```
 Empty blocks and all components of the full orthogonal groups are included.
 
 Let $\ell_P$ and $\ell_{P'}$ be the logarithmic absolute determinants of the two original diagonal blocks in $P$ and $P'$, respectively. For arbitrary real-linear $\nu,\mu:\mathbb R^2\to\mathbb C$, put $\zeta(x,y,z)=\nu(x,y+z)+\mu(y,z)$ and define $\chi_R=\kappa_Re^{\zeta\circ\ell_R}$, $\chi_P=\kappa_Pe^{\nu\circ\ell_P}$ and $\chi_{P'}=\kappa_{P'}e^{\mu\circ\ell_{P'}}$. Identify $\mathrm{Lie}(\mathbb C^\times)$ with $\mathbb C$ in these character differentials. Write $i:R\to P$ for inclusion and $q_D:R\to P'$ for the second component of $q$. Then, for every $X\in\mathrm{Lie}(R)$,
-$$
+```math
 d\chi_R(X)=d\chi_P(di(X))+d\chi_{P'}(dq_D(X)).
-$$
+```
 
 **Proof.** On each diagonal block, the original Levi retraction retains every matrix entry. Thus the second Levi block is the original $D\times D$ submatrix. The three-block flag condition is precisely the outer flag condition together with the inner flag condition on that submatrix. The identity on ambient matrices therefore gives the asserted topological isomorphism.
 

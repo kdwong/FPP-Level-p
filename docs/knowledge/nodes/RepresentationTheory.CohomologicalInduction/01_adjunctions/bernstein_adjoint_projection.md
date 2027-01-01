@@ -78,9 +78,9 @@ verification:
 # Evaluation of the adjoint action under left derived induction
 
 **Statement.** Let $\mathcal C$ and $\mathcal D$ be abelian categories with enough projectives in $\mathcal C$. Let $L:\mathcal C\to\mathcal D$ be additive and let $S$ and $T$ be exact endofunctors of $\mathcal C$ and $\mathcal D$, respectively. Suppose $S$ preserves projectives and let $\eta_X:T(LX)\xrightarrow{\sim}L(SX)$ be natural in $X$. Given natural transformations $\nu:S\to\mathrm{id}_{\mathcal C}$ and $\mu:T\to\mathrm{id}_{\mathcal D}$, assume that $L(\nu_X)\circ\eta_X=\mu_{LX}$ for every $X$. Then, for every $n\ge 0$, the induced isomorphism $\eta_{n,X}:T(L_n X)\xrightarrow{\sim}L_n(SX)$ satisfies
-$$
+```math
 L_n(\nu_X)\circ\eta_{n,X}=\mu_{L_n X}.
-$$
+```
 
 If $L$ has right adjoint $R$, and $T$ and $S$ have right adjoints $T^\vee$ and $S^\vee$, respectively, an isomorphism $R T^\vee\simeq S^\vee R$ induces the projection isomorphism $\eta$. For this $\eta$ the ordinary evaluation identity follows when the right-adjoint isomorphism carries the transpose of $\mu$ under $R$ to the transpose of $\nu$. Here transposition means passage through the respective tensor–Hom adjunctions.
 

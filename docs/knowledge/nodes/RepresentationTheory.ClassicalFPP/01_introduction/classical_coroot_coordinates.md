@@ -35,14 +35,14 @@ verification:
 # Simple-coroot coordinates in types A, B, C and D
 
 **Statement.** Let $\Lambda$ be a dominant real weight in a classical root system and put $b_i=\langle\Lambda,\alpha_i^\vee\rangle$ for the simple roots in the usual order. In classical weight coordinates $x_i$ their list is
-$$
+```math
 \begin{array}{c|l}
  A_{n-1}&(x_i-x_{i+1})_{1\le i<n}\\
  B_n&((x_i-x_{i+1})_{1\le i<n},\,2x_n)\\
  C_n&((x_i-x_{i+1})_{1\le i<n},\,x_n)\\
  D_n&((x_i-x_{i+1})_{1\le i<n},\,x_{n-1}+x_n).
 \end{array}
-$$
+```
 Thus $\Lambda\notin\mathrm{FPP}$ if and only if $b_i>1$ for some $i$.
 
 **Proof plan.**

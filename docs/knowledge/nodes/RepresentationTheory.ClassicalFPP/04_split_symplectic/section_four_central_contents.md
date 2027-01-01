@@ -71,29 +71,29 @@ generality:
 # Signed contents and characters of the central datum
 
 **Notation.** Let $\mu=(\mu_i)_{0\leq i<n}$ be a dominant integral weight of $U(n)$. Put $y_i=\mu_i+n-1-2i$, and let $M$ be the multiset of the absolute values $|y_i|$, counted with multiplicity. For $B\in\mathbb N$, define
-$$
+```math
 g_M(B)=\max\left(0,B-1-\#\{x\in M:x<B\}-\frac{\mathrm{mult}_M(B)-1}{2}\right),
-$$
+```
 where the subtraction in $\mathrm{mult}_M(B)-1$ is truncated at zero when $B\notin M$. Write $c_i=\mathrm{sgn}(y_i)g_M(|y_i|)$.
 
 **Proposition.** Suppose that $n=2s+j+b$ and
-$$
+```math
 \mu=(1^{s+j},0^b,(-1)^s).
-$$
+```
 Then
-$$
+```math
 c_i=\begin{cases}
 \frac12,&0\leq i<s,\\
 0,&s\leq i<n-s,\\
 -\frac12,&n-s\leq i<n.
 \end{cases}
-$$
+```
 For every dominant integral weight, restriction to the central interval of [Lemma 4.4](../../../paper/04.md#L42) preserves its signed contents. Consequently, the displayed formula applies to the central weight after the same choice of duality that gives its compact normal form.
 
 **Proof.** If $i<s$, then $y_i=n-2i$ and $y_{n-1-i}=-y_i$. Precisely the $n-2i-2$ indices strictly between $i$ and $n-1-i$ have smaller absolute sites. Exactly two indices have absolute site $n-2i$. Therefore
-$$
+```math
 g_M(n-2i)=(n-2i)-1-(n-2i-2)-\frac12=\frac12.
-$$
+```
 
 Suppose that an unmatched coordinate exists, and put $m=n-2s$. The largest unmatched absolute site is $B=m$ if $j>0$, and $B=m-1$ if $j=0$. If $j>0$, the $m-1$ subsequent unmatched indices have absolute sites strictly less than $B$. If $j=0$ and $m\geq2$, the $m-2=B-1$ interior unmatched indices have absolute sites strictly less than $B$. For $j=0$ and $m=1$, the unique unmatched site is zero. Thus $g_M(B)=0$ in every case. Monotonicity of the absolute contents on the absolute sites implies that every unmatched content vanishes. The negative paired contents follow from the mirrored-site identity above.
 
@@ -104,36 +104,36 @@ For a general central interval, its shifted sites agree with the original shifte
 **Proof.** Count the three intervals in the signed-content formula. $\square$
 
 **Proposition.** Suppose that the original compact weight has at least one signed content of absolute value greater than $1/2$. Let $P$ and $Q$ denote the numbers of contents greater than $1/2$ and less than $-1/2$, respectively. Apply [Theorem 2.3](../../../paper/02.md#L35) to the original parabolic whose grading is $1$, $0$, or $-1$ according as the signed content belongs to the positive exterior, central, or negative exterior interval. Let $\zeta$ be the lowest compact weight of the resulting selected inducing representation. On the retained original indices,
-$$
+```math
 \zeta_{P+i}=\mu_{P+i}-(P-Q)=\mu_i^0.
-$$
+```
 
 **Proof.** The lowest-weight correspondence gives $\mu=\zeta+2\rho(\mathfrak u\cap\mathfrak p)$. On each central index, the coefficient of $2\rho(\mathfrak u\cap\mathfrak p)$ is the number of positive exterior axes minus the number of negative exterior axes, namely $P-Q$. The common determinant twist has zero differential on these indices. Evaluating the weight correspondence proves the asserted identity. $\square$
 
 **Proposition.** Let $I$ be a finite ordered set, let $D=\{\pm1\}^I$ act diagonally on $\mathbb C^I$, and let $k\in\mathbb N$. For a subset $S\subseteq I$ with $|S|=k$, define
-$$
+```math
 \chi_S(\varepsilon)=\prod_{i\in S}\varepsilon_i.
-$$
+```
 If a character $\chi:D\to\mathbb C^\times$ occurs in $\bigwedge^k\mathbb C^I$, then there is a unique subset $S\subseteq I$ with $|S|=k$ such that $\chi=\chi_S$.
 
 **Proof.** Let $v\ne0$ satisfy $\varepsilon v=\chi(\varepsilon)v$ for every $\varepsilon\in D$. Expand $v$ in the ordered exterior basis $(e_S)_{|S|=k}$ and choose a nonzero coefficient $a_S$. The coefficient of $e_S$ in the eigenvector identity gives
-$$
+```math
 \chi_S(\varepsilon)a_S=\chi(\varepsilon)a_S.
-$$
+```
 Since $a_S\ne0$, the characters agree. If $S\ne T$, a sign change at a coordinate in the symmetric difference of $S$ and $T$ distinguishes $\chi_S$ and $\chi_T$. This proves uniqueness. $\square$
 
 **Proposition.** Let $r=j+b>0$, and let $V_\delta$ be an original irreducible compact type of highest weight $(1^j,0^b)$. There is an injective equivariant map
-$$
+```math
 V_\delta\longrightarrow\bigwedge^j\mathbb C^r.
-$$
+```
 Every coordinate-sign character occurring in $V_\delta$ is therefore a product of exactly $j$ distinct coordinate signs. Moreover the character indexed by the first $j$ coordinates occurs in $V_\delta$.
 
 **Proof.** The ordered exterior basis vector indexed by the first $j$ coordinates is nonzero, has diagonal weight $(1^j,0^b)$, and is annihilated by every strictly upper matrix unit. The highest-weight presentation gives an injective infinitesimal intertwiner carrying a highest vector of $V_\delta$ to this exterior vector. The defining exterior representation is constructed over the original compact coordinate algebra, and its differential is the original general linear matrix action. Infinitesimal equivariance therefore gives equivariance for the original compact representation. The preceding proposition classifies every character in the image. Equivariance and injectivity also show that the chosen highest vector itself has the character indexed by the first $j$ coordinates. $\square$
 
 **Proposition.** Let $r=j+b>0$, and let $\delta$ be the prescribed original compact type of highest weight $(1^j,0^b)$. Let $\pi:\mathbb C[K]\to\mathbb C[T]$ be restriction to the actual diagonal sign subgroup $T=\{\pm1\}^r$, and let $c_i\in\mathbb C[T]$ be its $i$-th coordinate character. If $d_\delta$ denotes the rational coaction of $\delta$, then there exists $v\ne0$ such that
-$$
+```math
 (1\otimes\pi)d_\delta(v)=v\otimes\prod_{i=1}^{j}c_i.
-$$
+```
 
 **Proof.** Restriction sends the native defining compact matrix to $\mathrm{diag}(c_1,\ldots,c_r)$. The coaction on a wedge of character vectors has the product character. Apply this identity to the first $j$ defining basis vectors, and use the injective rational exterior map and its nonzero highest-vector preimage. Injectivity is retained after tensoring over $\mathbb C$, so the resulting coaction identity holds in the original compact type. $\square$
 
@@ -144,32 +144,32 @@ $$
 The minimal-parabolic structural data in this corollary are constructed. The corollary supplies neither the $D_2$ planes nor the full assertion of [Lemma 4.4](../../../paper/04.md#L42).
 
 **Proposition.** In the central normal form, let $H_i$ denote the original compact Cartan direction with coordinate $1$ at $i$, coordinate $-1$ at the mirrored position $n-1-i$, and zero elsewhere. For every $0\leq i<s$,
-$$
+```math
 \mu(H_i)=2,\qquad \lambda_a(\mu)(H_i)=1.
-$$
+```
 
 **Proof.** The two compact coordinates are $1$ and $-1$, and the corresponding signed contents are $1/2$ and $-1/2$. Evaluation on $H_i$ subtracts the mirrored coordinate from the first coordinate. $\square$
 
 **Notation.** Let $B$ be the real permutation matrix exchanging each of the first $s$ axes with its mirrored last axis and fixing the remaining axes. For a real diagonal matrix $D$ constant on each paired set, put
-$$
+```math
 S=\frac1{\sqrt2}\begin{pmatrix}I&-B\\ B&I\end{pmatrix},\qquad
 A_D=\begin{pmatrix}0&DB\\ DB&0\end{pmatrix},\qquad
 J_\Lambda=\begin{pmatrix}0&-\Lambda\\ \Lambda&0\end{pmatrix},
-$$
+```
 where $\Lambda$ is the diagonal matrix of the signed contents.
 
 **Proposition.** The matrix $S$ is a real orthogonal symplectic matrix, and
-$$
+```math
 S\begin{pmatrix}D&0\\0&-D\end{pmatrix}S^{-1}=A_D,\qquad [J_\Lambda,A_D]=0.
-$$
+```
 The matrices $A_D$ form an abelian real Lie subalgebra of dimension $n-s=s+j+b$. Every $A_D$ is symmetric.
 
 **Proof.** The identities $B^t=B$, $B^2=I$, $BD=DB$, and $B\Lambda=-\Lambda B$ give the displayed formulas by block multiplication. The map $D\mapsto A_D$ is linear and injective, since multiplication by $B$ is invertible. Restriction of the diagonal coefficients to the first $n-s$ axes is a linear isomorphism from the space of coefficients constant on each paired set onto $\mathbb R^{n-s}$. This proves the dimension assertion. The same identities show $A_D^t=A_D$ and $[A_D,A_E]=0$ for all such $D,E$. $\square$
 
 **Proposition.** For $0\leq i<s$, let $L_i$ be diagonal with entries $1$ at $i$, $-1$ at its mirror, and zero elsewhere. The original paired compact Cartan direction is exactly $\sqrt{-1}\otimes J_{L_i}$. Moreover
-$$
+```math
 S^{-1}J_{L_i}S=\begin{pmatrix}-L_iB&0\\0&-L_iB\end{pmatrix}.
-$$
+```
 
 **Proof.** The original native compact Cartan coordinates send its two basis directions to the two corresponding diagonal matrix units. Their difference is therefore the native parameter with coefficients $L_i$. The definition of that parameter is $\sqrt{-1}$ times the original real rotation $J_{L_i}$. The conjugation formula follows by block multiplication from $BL_i=-L_iB$. $\square$
 
@@ -180,20 +180,20 @@ The positive and negative normalized compact-Cartan cohomological inductions for
 **Proof.** Order the paired and unpaired sets by their first representative, indexed by $0\leq q<n-s$, and give the $q$-th set coefficient $n-s-q$. These coefficients are positive and distinct. Equality of two signed coefficients therefore forces the same sign and the same paired or unpaired set. The entrywise commutation equation with $\mathrm{diag}(D_0,-D_0)$ forces every matrix entry between distinct signed sets to vanish; this is exactly the condition for commuting with every such $D$. Each of the first $s$ sets consists of a representative and its distinct mirror, and every subsequent set is a singleton. $\square$
 
 **Proposition.** Let $R$ be any commutative real algebra, let $d_i>0$, and put $D=\mathrm{diag}(d_i)$. A matrix $M$ over $R$ is symplectic, orthogonal, and commutes with $\mathrm{diag}(D,-D)$ if and only if
-$$
+```math
 M=\begin{pmatrix}A&0\\0&A\end{pmatrix},\qquad A^tA=I,\qquad AD=DA.
-$$
+```
 
 **Proof.** In either off-diagonal block, commutation gives $(d_i+d_j)M_{ij}=0$. The nonzero real scalar $d_i+d_j$ is invertible on every real algebra, so both off-diagonal blocks vanish. Write the two remaining blocks as $A,E$. Orthogonality gives $A^tA=I$, and the symplectic equation gives $A^tE=I$. Since $AA^t=I$, multiplication by $A$ yields $E=A$. The remaining commutation equation is $AD=DA$. Conversely, these three displayed equations give all the required matrix identities by block multiplication. $\square$
 
 **Proposition.** Let $H_q$ be the actual real split direction with coefficient one on the $q$-th joint positive eigenspace and zero on all the others. For a complex-valued real-linear continuous differential $\nu$, put
-$$
+```math
 x_q=\begin{cases}\nu(H_q)/2,&q<s,\\ \nu(H_q),&q\geq s.\end{cases}
-$$
+```
 For every split diagonal direction $D$, the same differential satisfies
-$$
+```math
 \nu(D)=\sum_q x_q\,\mathrm{tr}(D|_{E_q}),
-$$
+```
 where $E_q$ is the actual $q$-th positive joint eigenspace. No nonvanishing condition on $\nu(H_q)$ is required.
 
 **Proof.** The functions defining the $H_q$ form a basis of the real split subspace. On $E_q$, the diagonal action is scalar and its trace is twice that scalar when $q<s$, and once that scalar otherwise. Expanding $D$ in this basis proves the identity. $\square$

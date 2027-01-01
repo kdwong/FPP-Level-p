@@ -30,9 +30,9 @@ verification:
 # The relative cochain differential in quotient coordinates
 
 **Statement.** Let $W,V$ be complex vector spaces, $H\subseteq W$ a subspace, and $q:W\to W/H$ the quotient. Pullback along $q$ identifies $\mathrm{Alt}^n(W/H,V)$ with the horizontal cochains on $W$, namely the alternating cochains vanishing upon insertion of an element of $H$. Suppose that $W$ carries a skew bilinear bracket $b$ and a coefficient action $\rho$, and choose a linear section $s:W/H\to W$ of $q$. If $f$ is a cochain on $W/H$, evaluating $d(q^*f)$ on lifted arguments $s(x_i)$ gives the same signed formula on $f$ with action $\rho\circ s$ and bracket
-$$
+```math
  b_s(x,y)=q(b(s(x),s(y))).
-$$
+```
 
 **Proof plan.**
 

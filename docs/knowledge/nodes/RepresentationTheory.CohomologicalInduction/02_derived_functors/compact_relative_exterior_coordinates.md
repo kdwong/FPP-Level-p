@@ -40,11 +40,11 @@ verification:
 # Exterior quotient coordinates for compact relative chains
 
 **Statement.** Let $H$ be an algebraic compact group with smaller Lie algebra image $\mathfrak h\subseteq\mathfrak k$. Assume its algebraic points separate its coordinate algebra and its tangent map surjects onto $\mathfrak h$. For a compatible algebraic $(\mathfrak k,H)$-module $U$, let $C_j(\mathfrak k,\mathfrak h;U)$ be the relative chain space, formed by imposing the horizontal and diagonal infinitesimal relations. Write $(\cdot)_H$ for rational coinvariants. For every $j$ the exterior quotient induces a linear isomorphism
-$$
+```math
 C_j(\mathfrak k,\mathfrak h;U)_H
 \cong
 \left(\bigwedge^j(\mathfrak k/\mathfrak h)\otimes U\right)_H.
-$$
+```
 
 If $p$ is the quotient map and $s$ is a linear section, the boundary in these coordinates is the exterior boundary with bracket $[x,y]_s=p[sx,sy]$ and coefficient action $x\mapsto\rho(sx)$, followed by passage to coinvariants. If $s$ is colinear, these projected differentials define a chain complex, and the degreewise isomorphisms give an isomorphism of complexes.
 

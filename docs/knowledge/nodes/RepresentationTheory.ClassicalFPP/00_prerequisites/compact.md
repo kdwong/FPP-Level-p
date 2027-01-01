@@ -44,11 +44,11 @@ verification:
 # Exact compact multiplicities
 
 **Proposition.** Let $K$ be a compact Lie group, possibly disconnected, and let $X$ be a smooth locally finite complex representation of $K$. For each isomorphism class $\tau$ of irreducible finite-dimensional complex $K$-representations, choose a representative $V_\tau$. Put $M_\tau(X)=\mathrm{Hom}_K(V_\tau,X)$, and let $X[\tau]$ be the sum of the subrepresentations of $X$ isomorphic to $V_\tau$. The functor $M_\tau$ preserves short exact sequences. Evaluation and addition give the respective isomorphisms
-$$
+```math
 M_\tau(X)\otimes_{\mathbb C}V_\tau \xrightarrow{\ \sim\ } X[\tau],
 \qquad
 \bigoplus_\tau X[\tau]\xrightarrow{\ \sim\ }X.
-$$
+```
 The same conclusions hold for rational representations over a linearly reductive complexified coordinate Hopf algebra whose complex points separate its elements. In this case $\tau$ ranges over the rational isomorphism classes and the morphisms are rational intertwiners.
 
 **Proof.** Complete reducibility of a smooth locally finite representation of $K$ gives an equivariant section of every quotient map. Composition with the section lifts each intertwiner into the quotient. Composition with the inclusion identifies the intertwiners into its kernel. This proves exactness. By Schur’s lemma, evaluation on a finite sum of copies of $V_\tau$ identifies its multiplicity space tensored with $V_\tau$ with the sum. Every relation in the tensor product uses finitely many intertwiners, whose images lie in a finite-dimensional subrepresentation. Hence evaluation on $X$ is injective, and its image is $X[\tau]$. Complete reducibility gives the sum over all $\tau$. Distinct isotypic components are independent, so the sum is direct.

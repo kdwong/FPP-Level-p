@@ -238,10 +238,10 @@ For algebraic pair complexes this gives the restriction identity for the canonic
 The same transported pairing can be pulled back along the original morphism or along its composite with a change of realization by an isomorphism. Naturality of dual restriction and cancellation of the isomorphism with its inverse give the equality of the two pullbacks.
 
 **Proposition.** Let $K$ be the ambient compact group and $M$ the compact Levi group. Assume the separation and normalized integral hypotheses above for both groups, and fix the direct sum decompositions of their coordinate coalgebras into finite-dimensional subcoalgebras. Denote Lie restriction to $\mathfrak k$ at fixed group $K$ and $M$ by $U$ and $V$, respectively. Write $D$ for restricted Hermitian duality in each category and $u:UD\to DU$, $v:VD\to DV$ for the preceding isomorphisms. For $n\geq 0$, let $B_n$ and $G_n$ be the $n$-th left derived Bernstein functor and the $n$-th right derived Zuckerman functor. A prime indicates their analogues for the smaller Lie algebra. Suppose $U$ and $V$ are exact, $V$ preserves projectives and injectives, and the two inclusions of pairs respect the conjugations and the compact restriction. Write $\alpha_n:UB_n\to B'_nV$ and $\beta_n:UG_n\to G'_nV$ for the canonical restriction isomorphisms. For every $(\mathfrak g,M)$-module $X$, the Hermitian comparison $\delta_{n,X}:DB_nX\to G_nDX$ satisfies
-$$
+```math
 G'_n(v_X)\circ\beta_{n,DX}\circ U(\delta_{n,X})
 =\delta'_{n,VX}\circ D(\alpha_{n,X}^{-1})\circ u_{B_n X}.
-$$
+```
 
 **Proof.** First consider ordinary induction. Under the adjunction between compact restriction and Zuckerman induction it suffices to compare the transposes of the two composites. Let $e_T$ be the local identity associated with a finite set $T$ of summands in the compact coordinate coalgebra. For a functional $\eta$ in the restricted Hermitian dual of the Bernstein module, put $\eta'=D(\alpha_X^{-1})u_{\Pi X}(\eta)$, where $\Pi$ denotes ordinary Bernstein induction and $\alpha$ denotes its restriction isomorphism. By the evaluation formula below, for sufficiently large $T$ the two transposes have values $\eta([e_T\otimes x])$ and $\eta'([e_T\otimes x])$ on each $x\in X$, in the respective Bernstein modules. A single $T$ suffices by taking the union of the two finite sets. These values agree because $\alpha_X^{-1}$ identifies the generators and $u$ preserves evaluation. The morphism $v$ also preserves evaluation. Injectivity of the evaluation map and the adjunction prove the ordinary identity.
 
@@ -250,13 +250,13 @@ Apply this identity to each term of a projective resolution $J_\bullet$ of $X$. 
 **Proposition.** Let $\mathfrak q$ be the prescribed theta-stable parabolic, let $Z$ be an algebraic Levi module, and put $I=I_{\overline{\mathfrak q}}(Z\otimes\det\mathfrak u)$, the normalized opposite-induced coefficient. Let $U_Z\subseteq I|_{\mathfrak k}$ be the compactly generated coefficient defining the bottom-layer map, and put $S=\dim(\mathfrak u\cap\mathfrak k)$. Write $B_P=L_S\Pi_P$, $B_K=L_S\Pi_K$, $Z_P=R^S\Gamma_P$ and $Z_K=R^S\Gamma_K$ for the ambient and compact derived induction functors. Fix the same scalar identification of the compact relative determinant line in the two middle-degree comparisons.
 
 There exist compatible comparisons $E_P:B_P\simeq Z_P$ and $E_K:B_K\simeq Z_K$ such that the following holds. Let $H$ be an invariant Hermitian form on $I$, and let $f_H:I\to I^h$ be its associated morphism to the rational Hermitian dual. Write $\delta_P:(B_PI)^h\simeq Z_P(I^h)$ for the canonical derived Hermitian comparison, and define
-$$
+```math
 \Phi_{P,H}=\delta_P^{-1}\circ Z_P(f_H)\circ E_P.
-$$
+```
 Define $\Phi_{K,H|U_Z}$ in the same way from the restricted Hermitian form. Let $m:B_KU_Z\to(B_PI)|_{\mathfrak k}$ be the derived compact inclusion followed by the inverse Bernstein restriction comparison. Under the evaluation-preserving identification of restricted Hermitian duals,
-$$
+```math
 \Phi_{K,H|U_Z}=m^h\circ(\Phi_{P,H}|_{\mathfrak k})\circ m.
-$$
+```
 
 **Proof.** The canonical derived Hermitian comparison commutes with compact Lie restriction. Naturality of the derived Zuckerman functor and compatibility of $E_P$ and $E_K$ therefore give equality of the induced morphisms after restriction. The coefficient Hermitian morphism on $U_Z$ is the pullback of $f_H$. Naturality of induced pairings gives the displayed identity. The middle-degree comparisons constructed from the same determinant identification satisfy the required compatibility. Uniqueness of the normalized algebraic integral identifies the integrals used in their two constructions. $\square$
 
@@ -265,20 +265,20 @@ $$
 
 
 **Proposition.** Retain the hypotheses of the algebraic Bernstein–Zuckerman comparison. Write $\Pi$ for Bernstein induction, $\Gamma$ for the Zuckerman functor, $D$ for the rational Hermitian dual, and $\eta_X:D(\Pi X)\to\Gamma(DX)$ for the underived comparison. For a pair morphism $F:T\to D(\Pi X)$, let
-$$
+```math
 g_F:\mathrm{Res}\,T\longrightarrow DX
-$$
+```
 be the image of $\eta_X\circ F$ under the adjunction between compact restriction and Zuckerman induction. Let $\mathcal R(K)$ denote the compact Hecke algebra of the Bernstein construction. For $a\in\mathcal R(K)$ and $t\in T$, put
-$$
+```math
 a^\dagger t
  =c_T^{-1}\!\left((\mathrm{id}\otimes S^\ast a)
         \delta_{\overline T}(c_Tt)\right).
-$$
+```
 Here $c_T:T\to\overline T$ is the canonical conjugate-linear identification, $\delta_{\overline T}$ is the compatible rational compact coaction on the conjugate module, and $S^\ast$ is the previously defined convolution antipode. Then, for every $x\in X$,
-$$
+```math
 \mathrm{ev}_X\bigl(g_F(a^\dagger t),x\bigr)
  =\mathrm{ev}_{\Pi X}\bigl(F(t),[a\otimes x]\bigr).
-$$
+```
 Here $[a\otimes x]$ denotes the class of $a\otimes x$ in the balanced tensor product defining $\Pi X$. The identity holds for arbitrary algebraic modules $T$ and $X$.
 
 **Proof.** Transpose $F$ and $g_F$ by the Hermitian adjunction. The counit identity identifies their Bernstein adjoints through the completed restriction isomorphism. Evaluate these two maps on $a\otimes x$. The Bernstein adjunction gives the right-hand side, and the evaluation formula for completed Hermitian restriction gives the left-hand side. Applying the involutivity of Hermitian transposition proves the formula. $\square$
@@ -287,14 +287,14 @@ Here $[a\otimes x]$ denotes the class of $a\otimes x$ in the balanced tensor pro
 
 
 **Theorem.** Put $S=\dim(\mathfrak u\cap\mathfrak k)$. Fix a scalar identification $\varepsilon$ of the dual determinant line of $\mathfrak k/(\mathfrak k\cap\mathfrak l)$. Let $E_0:B_K\to Z_K$ be a compact comparison in degree $S$ which induces the comparison prescribed by $\varepsilon$ on maps from every finite-dimensional compact module. There exists an ambient comparison $E:B_P\to Z_P$ such that, for every ambient coefficient module $Y$,
-$$
+```math
 c^\Gamma_Y\circ\mathrm{Res}(E_Y)
   =(E_0)_{\mathrm{Res}\,Y}\circ c^\Pi_Y.
-$$
+```
 Here $\mathrm{Res}$ denotes restriction to the compact Lie algebra, and $c^\Pi$ and $c^\Gamma$ denote the Bernstein and Zuckerman restriction isomorphisms. For every inducing module $Z$ and every invariant Hermitian form $H$ on the normalized opposite induction of $Z$, the same comparison $E$ satisfies
-$$
+```math
 F_{0,H}=m^\ast F_H.
-$$
+```
 The morphism $m$ is the bottom-layer map defined above. Write $F_H$ for the pairing induced by $E$ and $F_{0,H}$ for the pairing induced by $E_0$ from the restriction of $H$ to $U_Z$. The equality uses the canonical identification of restricted Hermitian duals. Neither positivity of $H$ nor invertibility of the parabolic comparison is required.
 
 **Proof.** Choose the ambient comparison associated with $\varepsilon$. Uniqueness of the normalized left integral on the compact Levi group identifies the integrals in the two restriction maps. The restriction formula on compact coefficients gives the displayed commutative square. The pullback identity for the bottom layer then applies for each $Z$ and $H$. $\square$

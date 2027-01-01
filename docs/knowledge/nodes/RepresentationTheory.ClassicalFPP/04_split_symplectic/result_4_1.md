@@ -28,11 +28,11 @@ verification:
 # 4.1 — Signed contents
 
 **Statement.** Let $N_<(B)$ count the sites $|y_j|<B$ and let $t(B)$ be the multiplicity of $B$ minus one. The coordinates of $\lambda_a(\mu)$ are
-$$
+```math
 \tag{7}
 c_i=\mathrm{sgn}(y_i)\max\{0,g(|y_i|)\},\qquad
 g(B)=B-1-N_<(B)-t(B)/2.
-$$
+```
 
 **Proof.** Sort the absolute sites decreasingly and subtract $(n,\ldots,1)$. The distance between entries two places apart is at least two. Averaging the two entries at each repeated site and truncating below zero therefore gives the chamber projection. Restore the original signs. $\square$
 

@@ -55,11 +55,11 @@ verification:
 # Dimension of the compact relative Lie algebra quotient
 
 **Statement.** Let $\mathfrak q=\mathfrak l\oplus\mathfrak u$ be the parabolic defined by a grading element in the imaginary compact Cartan. Write $\overline{\mathfrak u}$ for its opposite nilradical and $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$. Then
-$$
+```math
 \dim_{\mathbb C}(\overline{\mathfrak u}\cap\mathfrak k)=S,
 \qquad
 \dim_{\mathbb C}\bigl(\mathfrak k/(\mathfrak l\cap\mathfrak k)\bigr)=2S.
-$$
+```
 The differentiated compact Levi subgroup has image $\mathfrak l\cap\mathfrak k$ in $\mathfrak k$. Thus its tangent quotient in $\mathfrak k$ also has dimension $2S$. In particular, the parabolic grading element is the image of a tangent vector of the compact Levi subgroup.
 
 **Proof plan.**

@@ -25,10 +25,10 @@ lean:
 # 3.2 — Parallelograms and admissible boundary changes
 
 **Statement.** On a single parallelogram for $U(r,r)$ put
-$$
+```math
 \delta=((a+1)^r\mid a^r),\qquad
 \tau=((a+1)^{r-1},a\mid a+1,a^{r-1}).
-$$
+```
 Then $\tau$ is a witness if every $x_i>1/2$, or if some nonempty set $H$ satisfies $x_i>1$ and $x_i-x_j>1$ for all $i\in H$, $j\notin H$, with the first inequality imposed even if the complement is empty.
 
 In a fundamental chain avoiding $(\ell,h)$, a centre in that interval gives a witness on its block or an adjacent block with centre there. If all centres are at most $\ell$ and a block reaches $h$, one can raise the first entry of a constant row and lower the last entry of the other row in the terminal block of a semi-spherical interval. At a prescribed block reaching $h$, a row strict at the smaller-content boundary can be chosen for the decrease. The interval lies in the string of equal entries of the other row towards larger contents. Both changed ends satisfy their respective strict boundary inequalities, with no condition at a missing boundary.

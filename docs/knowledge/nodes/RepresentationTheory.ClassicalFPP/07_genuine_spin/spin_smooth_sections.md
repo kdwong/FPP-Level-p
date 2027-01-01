@@ -44,7 +44,9 @@ Fix a unit coordinate vector $e_0$, put $M=\mathrm{Spin}(e_0^\perp)$, let $\mu$ 
 
 In even dimension, let $\mu_\varepsilon$ be the half-spin action on the normalized-volume eigenspace $\Delta^\varepsilon$, where $\varepsilon^2=1$. For every $M$-isomorphism $\phi:\Delta^{-\varepsilon}|_M\simeq\sigma$, the sections
 
-$$T_x(v)(k)=x\phi\bigl(c(e_0)\mu_\varepsilon(k^{-1})v\bigr)$$
+```math
+T_x(v)(k)=x\phi\bigl(c(e_0)\mu_\varepsilon(k^{-1})v\bigr)
+```
 
 also belong to this smooth locally finite part. The multiplicity of $\Delta^\varepsilon$ in that part is one.
 

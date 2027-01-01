@@ -14,10 +14,10 @@ Let $H=(\mathfrak g,K)$ be an algebraic Harish–Chandra pair.
 An object of [the category $\mathrm{GK}(H)$](vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/Category.lean)
 has a complex Lie action $\sigma$ and a rational action $\pi$ of the whole algebraic group $K$.
 They satisfy
-$$
+```math
 \pi(k)\sigma(X)\pi(k)^{-1}=\sigma(\mathrm{Ad}(k)X),
 \qquad d\pi(Y)=\sigma(\iota(Y)),
-$$
+```
 where $\iota:\mathrm{Lie}(K)\hookrightarrow\mathfrak g$ is the embedding of the pair.
 The [Harish–Chandra subcategory](vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/Serre.lean)
 consists of the modules finitely generated over $U(\mathfrak g)$ with finite multiplicity
@@ -30,14 +30,14 @@ $\overline{\mathfrak q}$ with the same Levi factor. For a Levi module $Z$ put
 $Z^\#=Z\otimes\det(\mathfrak u)$, where $\det(\mathfrak u)$ is its top exterior power.
 Inflate this same twist along the two projections. Write $\Pi$ for Bernstein’s functor
 and $\Gamma$ for Zuckerman’s functor. For $n\geq 0$ the normalized functors are
-$$
+```math
 \begin{aligned}
 \mathcal L_{\mathfrak q,n}(Z)
   &= L_n\Pi\left(U(\mathfrak g)\otimes_{U(\overline{\mathfrak q})}Z^\#\right),\\
 \mathcal R^n_{\mathfrak q}(Z)
   &= R^n\Gamma\left(\mathrm{Coind}_{\mathfrak q}^{\mathfrak g}(Z^\#)_{\mathrm{rat}}\right).
 \end{aligned}
-$$
+```
 The subscript denotes the rational part for $J$.
 The [precise data](CohomologicalInduction/README.md#definitions) include the two stability conditions
 and the relations between the projections.

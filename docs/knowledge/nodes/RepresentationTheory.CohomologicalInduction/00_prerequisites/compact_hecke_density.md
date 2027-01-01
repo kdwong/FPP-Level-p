@@ -32,15 +32,15 @@ verification:
 # Identification of algebraic densities with the compact Hecke algebra
 
 **Statement.** Let $C$ be a commutative Hopf algebra over $\mathbb C$, written as an internal direct sum of finite-dimensional subcoalgebras $C_i$ with one summand equal to $\mathbb C1$. Let $\lambda$ be the normalized integral obtained from that summand. Let $\mathcal H(C)\subseteq C^*$ be the convolution algebra of linear functionals vanishing on all but finitely many $C_i$. The map
-$$
+```math
 \mathcal D:C\longrightarrow\mathcal H(C),\qquad
 \mathcal D(a)(x)=\lambda(ax),
-$$
+```
 is a linear isomorphism. If $\mathscr S$ is the antipode and $\Delta(a)=\sum a_{(1)}\otimes a_{(2)}$ denotes the comultiplication, then for every $f\in C^*$,
-$$
+```math
 \mathcal D(a)*f
   =\mathcal D\!\left(\sum f(\mathscr S(a_{(2)}))a_{(1)}\right).
-$$
+```
 
 **Proof plan.**
 

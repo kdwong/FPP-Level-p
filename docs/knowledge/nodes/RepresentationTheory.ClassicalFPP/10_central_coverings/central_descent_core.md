@@ -29,10 +29,10 @@ verification:
 # Descent of representations and intertwining maps through a quotient
 
 **Statement.** Let $\pi:G\to H$ be a surjective homomorphism with kernel $D$, and let $\rho:G\to\mathrm{GL}(V)$ be a representation. Then
-$$
-D\subseteq\ker\rho\ \Longleftrightarrow\
-\exists!\,\bar\rho:H\to\mathrm{GL}(V),\quad \rho=\bar\rho\circ\pi .
-$$
+```math
+D\subseteq\ker\rho\ \Longleftrightarrow
+\ \exists!\,\bar\rho:H\to\mathrm{GL}(V),\quad \rho=\bar\rho\circ\pi .
+```
 For $H$-modules $X,Y$, inflation identifies $\mathrm{Hom}_H(X,Y)$ with $\mathrm{Hom}_G(\pi^*X,\pi^*Y)$. A subspace or a Hermitian form on $X$ is $H$-invariant precisely when it is $G$-invariant on $\pi^*X$.
 
 **Proof plan.**

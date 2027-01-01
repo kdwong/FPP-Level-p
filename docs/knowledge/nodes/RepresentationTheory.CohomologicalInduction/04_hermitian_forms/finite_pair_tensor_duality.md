@@ -62,10 +62,10 @@ verification:
 # Tensor–Hom adjunction for finite-dimensional algebraic pair modules
 
 **Statement.** Let $(\mathfrak a,H)$ be an algebraic pair whose complex points separate the coordinate algebra of $H$. Let $T$ be a finite-dimensional pair module and write $T^\vee$ for its contragredient, with actions
-$$
+```math
 (h\varphi)(t)=\varphi(h^{-1}t),\qquad
 (x\varphi)(t)=-\varphi(xt)
-$$
+```
 for $h\in H(\mathbb C)$, $x\in\mathfrak a$, $\varphi\in T^\vee$, and $t\in T$. If $a\colon T\to T^\prime$ is a morphism between finite-dimensional pair modules, its transpose $a^\vee\colon (T^\prime)^\vee\to T^\vee$ is a morphism of pair modules. Tensoring on the right with $T$ is left adjoint to tensoring on the right with $T^\vee$. In particular, it preserves projective objects in the category of modules for the pair.
 
 Compact restriction commutes with finite-dimensional contragredients under the identity on their underlying dual vector spaces. Reassociation and interchange of tensor factors are isomorphisms of algebraic pair modules. The isomorphism between successive right adjoints and the right adjoint for a tensor product identifies successive tensor–Hom transpositions with transposition after reassociation.

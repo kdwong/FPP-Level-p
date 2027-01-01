@@ -37,10 +37,10 @@ verification:
 # Koszul formula for the leading relative enveloping boundary
 
 **Statement.** Fix an ordered family $(x_i)_{i\in I}$ in $\mathfrak a$, and write $m_\alpha$ for its ordered monomial with exponent vector $\alpha$. In relative chain degree $n+1$, let $z$ be the class represented by $(x_{i_0}\wedge\cdots\wedge x_{i_n})\otimes m_\alpha$. Then
-$$
+```math
 \partial z-\sum_{j=0}^{n}(-1)^j
   [(x_{i_0}\wedge\cdots\wedge\widehat{x_{i_j}}\wedge\cdots\wedge x_{i_n})\otimes m_{\alpha+e_{i_j}}]
-$$
+```
 has coefficient filtration degree at most $|\alpha|$. Here $e_i$ is the exponent vector with coordinate $1$ at $i$ and zero elsewhere. For any degree function on the indices of a direct sum, projection to degree $p+1$ identifies the quotient of the terms of degrees at most $p+1$ by the terms of degrees at most $p$ with the degree-$p+1$ summand.
 
 **Proof plan.**

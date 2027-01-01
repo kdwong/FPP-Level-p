@@ -8,18 +8,18 @@ A [stable subalgebra](Stable.lean#L15) of $\mathfrak g$ is a $K$-invariant
 Lie subalgebra containing $\iota(\mathrm{Lie}\,K)$.
 
 **Lemma (right adjoint to restriction).** Let $J=(\mathfrak h,L)$, and let $a:L\to K$ and $b:\mathfrak h\to\mathfrak g$ be homomorphisms such that precomposition of the two actions defines restriction $\mathrm{Res}:\mathrm{GK}(H)\to\mathrm{GK}(J)$. For $Z\in\mathrm{GK}(J)$ let $M$ be the free monoid on the disjoint union of $K$ and $\mathfrak g$. Denote the corresponding letters by $[k]$ and $[X]$, respectively. The action on functions $M\to Z$ is $(T_m f)(n)=f(nm)$. Let $C(Z)$ be the largest joint subrepresentation for $H$ in the subspace defined by
-$$
+```math
 f([a(l)])=l f(1),\qquad f([b(Y)])=Y f(1)
 \quad(l\in L,\ Y\in\mathfrak h).
-$$
+```
 Then $C$ is right adjoint to $\mathrm{Res}$.
 
 **Proof.** The subspace $C(Z)$ consists of the functions all of whose translates satisfy the two displayed identities and the defining relations of a joint action in `Langlands.HarishChandra.Relations`. The latter include finite-dimensionality of the span of each compact orbit and regularity of its matrix coefficients with prescribed differential. The conditions are linear, and right translation preserves the resulting space. By `exists_joint_iff` the restricted operators give an object of $\mathrm{GK}(H)$. Every joint subrepresentation satisfying the two identities is contained in this space.
 
 For $X\in\mathrm{GK}(H)$ write $\rho_X(m)$ for the action of a word $m$. A morphism $u:\mathrm{Res}\,X\to Z$ determines the map
-$$
+```math
 x\longmapsto \bigl(m\longmapsto u(\rho_X(m)x)\bigr).
-$$
+```
 This map commutes with translation by the multiplication law for $\rho_X$. Its values satisfy the two identities by the equivariance of $u$, and satisfy the joint relations by `Relations.map`. Conversely, evaluation at the empty word takes any morphism $X\to C(Z)$ to a morphism $\mathrm{Res}\,X\to Z$. The two constructions are inverse since $(T_m f)(1)=f(m)$, and they are natural in both variables. $\square$
 
 Taking $a$ to be the identity gives rational Lie coinduction. Taking $b$ to be the identity gives the Zuckerman functor. These adjunctions are `Stable.coinductionAdjunction` and `CompactMap.zuckermanAdjunction`.
@@ -28,9 +28,9 @@ Taking $a$ to be the identity gives rational Lie coinduction. Taking $b$ to be t
 
 **Proposition.** Let $\mathfrak h\subseteq\mathfrak g$ be stable.
 For $Z$ a module for $(\mathfrak h,K)$, the functor
-$$
+```math
 I(Z)=U(\mathfrak g)\otimes_{U(\mathfrak h)}Z
-$$
+```
 with diagonal $K$-action is left adjoint to restriction.
 Both $I$ and restriction are exact, and restriction carries injectives to injectives.
 
@@ -56,10 +56,10 @@ exact. Restriction from $\mathfrak g$ to $\mathfrak h$ preserves projectives.
 
 **Proof.** Write $C$ for rational coinduction. Let $p:X\to Z$ be an
 epimorphism and put $Y=C(Z)$. The counit for induction from $\mathfrak k$,
-$$
+```math
 d:U(\mathfrak g)\otimes_{U(\mathfrak k)}Y\longrightarrow Y,
 \qquad u\otimes y\longmapsto uy,
-$$
+```
 is surjective. By the coinduction adjunction its transpose is an
 $(\mathfrak h,K)$-map to $Z$. Compose the transpose with the quotient
 map from $U(\mathfrak g)\otimes_{\mathbb C}Y$. The latter tensor product,
@@ -73,9 +73,9 @@ are needed, by rationality of both modules. Covariance and stability of
 $\mathfrak h$ preserve $\mathfrak h$-linearity under averaging, and the
 original composite is $K$-equivariant. The resulting lift $G$ thus
 intertwines both actions. For $A\in\mathfrak k$ differentiation gives
-$$
+```math
 G([A,u]\otimes y+u\otimes Ay)=A\,G(u\otimes y)=G(Au\otimes y).
-$$
+```
 Hence $G(uA\otimes y)=G(u\otimes Ay)$ and $G$ factors through the
 balanced tensor product. Its transpose lifts $d$ through $C(p)$.
 Thus $C(p)$ is surjective. As a right adjoint $C$ is already left exact.

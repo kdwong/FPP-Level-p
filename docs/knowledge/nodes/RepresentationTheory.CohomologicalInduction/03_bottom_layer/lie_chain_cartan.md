@@ -30,9 +30,9 @@ verification:
 # The Cartan identity for exterior chains
 
 **Statement.** Let $W$ be a complex vector space with a skew bilinear bracket $b$, and let $U$ be a complex vector space with a linear action $\rho\colon W\to\mathrm{End}_{\mathbb C}(U)$. On $\bigwedge^\bullet W\otimes U$, let $\partial$ be the boundary obtained by transposing the cochain differential for the negative dual action of $\rho$. Let $\epsilon_x$ prepend $x$ to the exterior factor. Let $D_x$ act by $b(x,-)$ on each exterior factor and by $\rho(x)$ on $U$. Then
-$$
+```math
 \partial\epsilon_x+\epsilon_x\partial=-D_x,
-$$
+```
 where $\partial$ is zero on chains of degree zero. Only skew-symmetry of $b$ is required.
 
 **Proof plan.**

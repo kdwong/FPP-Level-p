@@ -42,56 +42,56 @@ verification:
 # The original intermediate normalized Levi action
 
 **Definition.** Fix identifications $J\simeq A\sqcup D$ and $D\simeq B\sqcup C$ of finite ordered sets. Let $P\subseteq\mathrm{GL}(\mathbb R^J)$ preserve $\mathbb R^A$, let $R\subseteq P$ preserve $\mathbb R^A\subseteq\mathbb R^A\oplus\mathbb R^B$, and let $L$ and $L_f$ be the original two-block and three-block diagonal Levi subgroups. Set
-$$
+```math
 K=\mathrm O(\mathbb R^J),\qquad M=L\cap K,\qquad Q=R\cap L,\qquad C_0=Q\cap M.
-$$
+```
 Write $q:Q\to L_f$ for the original fine Levi retraction restricted to $Q$, and $i_Q:Q\to L$, $i_M:M\to L$ and $i_C:C_0\to Q$ for the original inclusions. For a real Lie group $H$, put $\mathfrak h_{\mathbb C}=\mathbb C\otimes_{\mathbb R}\,\mathrm{Lie}(H)$.
 
 Let $\rho$ be a smooth locally finite complex representation of $C_0$ on $V$. Define $W=I_{C_0}^M(\rho)$ to be the smooth locally finite part of the right translation representation on functions $f:M\to V$ satisfying $f(cm)=\rho(c)f(m)$. Smooth local finiteness means that each vector lies in a finite-dimensional invariant subspace with smooth matrix coefficients. Let $\pi$ denote the resulting representation of $M$ on $W$. For a smooth character $\chi:Q\to\mathbb C^\times$ and a Lie algebra representation $\sigma$ of $(\mathrm{Lie}\,L_f)_{\mathbb C}$, put
-$$
+```math
 N(q,\chi,\sigma)(X)=\sigma(dq_{\mathbb C}X)+d\chi_{\mathbb C}(X)\,\mathrm{id}_V.
-$$
+```
 The subscript $\mathbb C$ denotes complex-linear extension; $d\chi$ uses $\mathrm{Lie}(\mathbb C^\times)=\mathbb C$. Differentiation of a smooth locally finite representation is defined on its finite-dimensional smooth invariant subspaces.
 
 **Theorem.** The original inclusion differentials satisfy
-$$
+```math
 di_Q(\mathrm{Lie}\,Q)+di_M(\mathrm{Lie}\,M)=\mathrm{Lie}\,L.
-$$
+```
 The original Levi $L$ is smoothly isomorphic to the units group of its original block-diagonal real matrix algebra, so this homomorphism has injective differential.
 
 Suppose that $(V,\rho,\sigma)$ is a Harish–Chandra module for the pair $((\mathrm{Lie}\,L_f)_{\mathbb C},C_0)$ with compact homomorphism $q\circ i_C$. For every real-linear $\mu:\mathbb R^2\to\mathbb C$, define
-$$
+```math
 \chi_\mu(g)=\kappa_Q(g)\exp\!\left(\mu(\log|\det g_B|,\log|\det g_C|)\right),
-$$
+```
 where $\kappa_Q$ is the intrinsic positive half-modular character of $Q$ and $g_B,g_C$ are the two original inner diagonal blocks. Then there exists a complex Lie algebra representation
-$$
+```math
 \tau:(\mathrm{Lie}\,L)_{\mathbb C}\longrightarrow\mathrm{End}_{\mathbb C}(W)
-$$
+```
 such that, for every $m\in M$, $X\in(\mathrm{Lie}\,L)_{\mathbb C}$, $Z\in\mathrm{Lie}\,M$, $Y\in\mathrm{Lie}\,Q$ and $f\in W$,
-$$
+```math
 \begin{aligned}
 \pi(m)\tau(X)f&=\tau(\mathrm{Ad}_L(m)X)\pi(m)f,\\
 \tau(1\otimes di_M(Z))&=d\pi(Z),\\
 \bigl(\tau(1\otimes di_Q(Y))f\bigr)(1)
 &=N(q,\chi_\mu,\sigma)(1\otimes Y)f(1).
 \end{aligned}
-$$
+```
 All compact components and empty blocks are included. The coefficient space $V$ requires no topology. No finite-generation hypothesis is imposed on $W$.
 
 More generally, the same conclusion holds with any inducing action $\delta:\mathfrak q_{\mathbb C}\to\mathrm{End}_{\mathbb C}(V)$ in place of $N(q,\chi_\mu,\sigma)$, provided $\rho$ is smooth locally finite and
-$$
+```math
 \delta(1\otimes di_C(Z))=d\rho(Z),\qquad
 \delta(1\otimes\mathrm{Ad}_Q(c)Y)\rho(c)v
 =\rho(c)\delta(1\otimes Y)v
-$$
+```
 for every $Z\in\mathrm{Lie}\,C_0$, $c\in C_0$, $Y\in\mathrm{Lie}\,Q$ and $v\in V$.
 
 **Proof.** The original identifications
-$$
+```math
 L\simeq\mathrm{GL}(\mathbb R^A)\times\mathrm{GL}(\mathbb R^D),\qquad
 Q\simeq\mathrm{GL}(\mathbb R^A)\times P_{B,C},\qquad
 M\simeq\mathrm O(\mathbb R^A)\times\mathrm O(\mathbb R^D)
-$$
+```
 are smooth in both directions, including empty factors; $P_{B,C}$ is the original inner parabolic preserving $\mathbb R^B\subseteq\mathbb R^D$. Their diagrams with the original subgroup inclusions commute. The inner weighted parabolic–orthogonal tangent sum spans $\mathrm{Lie}(\mathrm{GL}(\mathbb R^D))$. Adjoin the full first general linear factor and choose the first compact tangent component to be zero. Differentiating the original diagrams proves the tangent sum in $L$.
 
 The original matrix Levi is the units group of its block-diagonal matrix algebra: the forward map regards the original matrix and its inverse as elements of that algebra, and the inverse is the original matrix inclusion. These continuous homomorphisms are smooth. Their differentiated isomorphism supplies the required faithful differential.

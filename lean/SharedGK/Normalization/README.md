@@ -16,9 +16,9 @@ $Z$ tensored with the top exterior power of $\mathfrak u$. On either
 inflation of $Z^\#$, the compact action is multiplied by the determinant of
 the action on $\mathfrak u$. For $X$ in the chosen subalgebra with image
 $Y$ in $\mathfrak l$, the Lie action is
-$$
+```math
 \sigma_Z(Y)+\mathrm{tr}\bigl(\mathrm{ad}(Y)|_{\mathfrak u}\bigr)\,\mathrm{id}_Z .
-$$
+```
 In particular, the kernel of the chosen projection acts trivially.
 
 **Proof.** The [differential of the determinant](../CharacterTwists/Determinant.lean#L32)
@@ -35,10 +35,10 @@ $D(Z)=\mathrm{Coind}^{\mathfrak g}_{\mathfrak q}(Z^\#)_{\mathrm{rat}}$,
 where the rational part is taken for $J$.
 
 **Lemma.** There is a unique $(\mathfrak g,J)$-morphism
-$$
+```math
 j_Z\colon U(\mathfrak g)\otimes_{U(\overline{\mathfrak q})}Z^\#
 \longrightarrow D(Z)
-$$
+```
 whose composite with evaluation at $1$ takes $1\otimes z$ to $z$ for every $z\in Z^\#$.
 
 **Proof.** The Poincaré–Birkhoff–Witt decomposition for the two opposed parabolics yields a $\mathfrak q$-equivariant map from the tensor product to $Z^\#$ with the specified values. The corresponding projection is equivariant under $J$ because $J$ stabilizes the two parabolics and their common Levi subalgebra. By the adjunction for rational coinduction this map determines $j_Z$. The equality $\mathfrak g=\mathfrak q+\overline{\mathfrak q}$ implies that the vectors $1\otimes z$ generate the tensor product over $U(\mathfrak q)$. Hence the evaluation map, and therefore $j_Z$, is unique. $\square$

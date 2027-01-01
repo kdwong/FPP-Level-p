@@ -30,15 +30,15 @@ verification:
 # 5.2 — The residual quaternionic symplectic representation
 
 **Statement.** Interchange the rows so their terminal zero counts satisfy $a\geq b$. Retain both zero tails and the additional second-row sites $X_1<\cdots<X_R\leq2a+1$. Put $s=b+R$ and $m=a-s$. These entries form complete blocks. The residual group is $\mathrm{Sp}(a,s)$ with zero bottom-layer shift and lowest type
-$$
+```math
 U=(0^a\mid\lambda),\qquad \lambda=(k_R,\ldots,k_1,0^b),\qquad 1\leq k_i\leq2m+1.
-$$
+```
 Write $\sigma_k=\mathrm{Sym}^k\mathbb C^2$ on $\mathrm{Sp}(1)$, extended trivially on positive scalars, and $\mathrm{Nrd}(q)=|q|^2$. The residual representation is the constituent containing $U$ of the normalized minimal induction
-$$
+```math
 \tag{12}
 S(x)=\mathrm{Ind}_P^{\mathrm{Sp}(a,s)}
 \left(\boxtimes_{j=1}^{s}\sigma_{\lambda_j}\,\mathrm{Nrd}^{x_j}\boxtimes\mathbf1_{\mathrm{Sp}(m)}\right).
-$$
+```
 Here $x_j$ are the real exponents of the residual datum. The type $U$ is lowest and occurs once.
 
 **Proof.** Write $X_i=2b+2r_i+\epsilon_i$, $\epsilon_i\in\{0,1\}$. Then $i\leq r_i\leq i+m$ and $k_i=2(r_i-i)+\epsilon_i$. The table on p. 33 gives the complete blocks and the cancellation of the shift. Restriction to the compact inducing group determines the lowest occurrence. Uniqueness of tempered cuspidal support recovers the compact factors, with [Lemma 3.10](../../../paper/03.md#L122) selecting the summand at a wall. See pp. 32–34. $\square$

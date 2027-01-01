@@ -7,6 +7,7 @@ import re
 import unittest
 from urllib.parse import unquote, urlsplit
 
+from scripts.mdblueprint_support import display_math_for_blueprint
 from scripts.update_progress import milestone_rows, read_entries
 from scripts.paper_status import read_admissions, read_paper_results
 
@@ -170,6 +171,22 @@ class Paper(unittest.TestCase):
                         self.assertIn(name, read(dest).splitlines()[int(anchor[1:]) - 1], link.group())
         self.assertEqual(locations, set(replay["induction_directory"]))
         self.assertTrue(set(replay["induction_directory"].values()) <= set(replay["replay"]["roots"]))
+
+    def test_display_equations(self):
+        source = r"""Write
+```math
+[X:\tau]_K=\dim_{\mathbb C}\mathrm{Hom}_K(\tau,X).
+```
+"""
+        self.assertEqual(display_math_for_blueprint(source),
+                         source.replace("```math", "$$").replace("```", "$$"))
+        for file in documents():
+            text = read(file)
+            self.assertNotIn("$$", text, file)
+            if "```math" in text:
+                converted = display_math_for_blueprint(text)
+                self.assertNotIn("```math", converted, file)
+                self.assertEqual(converted.count("$$"), 2 * text.count("```math"), file)
 
     def test_local_links(self):
         failures = []

@@ -28,10 +28,10 @@ verification:
 # 2.1 — Lowest types and the first noncompact level
 
 Let $\mathcal L(X)$ consist of the occurring highest weights $\mu$ for which $\|\mu+2\rho_c\|$ is minimal. Put
-$$
+```math
 X_{\leq\mathfrak p}=\sum_{\mu\in\mathcal L(X)}
 \left(X[\mu]+\sum_{V_\tau\subset V_\mu\otimes\mathfrak p}X[\tau]\right).
-$$
+```
 We say that $X$ is non-unitary up to level $\mathfrak p$ if the invariant form is indefinite on this sum. An absent type contributes zero. All copies of an occurring type contribute.
 
 ## Lean verification

@@ -36,9 +36,9 @@ verification:
 # Exactness of tensoring algebraic pair modules
 
 **Statement.** Let $(\mathfrak a,H)$ be an algebraic pair whose complex points separate the coordinate algebra of $H$. For pair modules $V$ and $T$, the tensor product $V\otimes_{\mathbb C}T$ carries the diagonal rational action and the Lie algebra action
-$$
+```math
 x(v\otimes t)=(xv)\otimes t+v\otimes(xt).
-$$
+```
 For every fixed $T$, the functor $V\mapsto V\otimes_{\mathbb C}T$ is exact.
 
 **Proof plan.**

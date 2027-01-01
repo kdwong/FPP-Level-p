@@ -31,9 +31,9 @@ verification:
 # A rationally equivariant section and the projected adjoint trace
 
 **Statement.** Let $H$ be the smaller algebraic compact group in a pair of compact Lie algebras $\mathfrak h\subseteq\mathfrak k$. Assume that its complex points separate its coordinate algebra, that a normalized left Hopf integral exists, and that its tangent map surjects onto $\mathfrak h$. Assume the infinitesimal adjoint action of $H$ on $\mathfrak k$ is the bracket action. Write $q:\mathfrak k\to A=\mathfrak k/\mathfrak h$ for the quotient. Then $q$ admits a rationally equivariant linear section $s$. With the projected bracket $b_A(x,y)=q[sx,sy]$, one has
-$$
+```math
 \mathrm{tr}_A b_A(x,-)=\mathrm{tr}_{\mathfrak k}\,\mathrm{ad}(sx).
-$$
+```
 
 **Proof plan.**
 

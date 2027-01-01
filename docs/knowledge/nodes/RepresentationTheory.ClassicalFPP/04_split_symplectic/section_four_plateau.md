@@ -41,28 +41,28 @@ generality:
 # Plateau normal form
 
 Let $\mu=(\mu_0,\ldots,\mu_{n-1})$ be a dominant integral $U(n)$-weight. Put
-$$
+```math
 y_i=\mu_i+n-1-2i,\qquad
 c_i=\mathrm{sgn}(y_i)g(|y_i|),
-$$
+```
 where $g$ is the absolute-site content function of [Lemma 4.1](../../../paper/04.md#L7). Define
-$$
+```math
 P=\#\{i:c_i>1/2\},\qquad Q=\#\{i:c_i<-1/2\},\qquad
 n_0=n-P-Q,\qquad \kappa=P-Q.
-$$
+```
 A content block means an equivalence class of coordinate positions under the relation $i\sim j$ if $|c_i|=|c_j|$.
 
 The upper plateau has length $p$ if $0\leq p\leq P$, the entries in positions $P-p,\ldots,P-1$ are $\kappa+1$, and every earlier entry is at least $\kappa+2$. This definition permits $p=0$. Put $T=n_0+2p$. Retain the original central interval, this upper plateau, and the negative exterior sites at most $T+1$. Write the latter sites in increasing order as $X_1<\cdots<X_q$.
 
 **Lemma.** The upper plateau exists. For every upper plateau, $q\leq p$ and there are integers
-$$
+```math
 1\leq r_1<\cdots<r_q\leq p,\qquad \epsilon_i\in\{0,1\},
 \qquad X_i=n_0+2r_i+\epsilon_i.
-$$
+```
 The retained positions are unions of entire content blocks. The sites $n_0+2r_i$ and $X_i$ have the common content
-$$
+```math
 \gamma_i=r_i-i+\frac{1+\epsilon_i}{2}.
-$$
+```
 In increasing order of their positions, the unmatched positive plateau sites have contents $1,\ldots,p-q$.
 
 **Proof.** The upper exterior inequality of [Lemma 4.4](../../../paper/04.md#L42) implies that every positive exterior entry is at least $\kappa+1$. Dominance therefore divides the positive exterior interval into an initial segment with entries at least $\kappa+2$ and a final segment with entries $\kappa+1$. This gives the upper plateau, including the empty case.
@@ -70,15 +70,15 @@ In increasing order of their positions, the unmatched positive plateau sites hav
 Its positive absolute sites are $n_0+2u$ for $1\leq u\leq p$. Every negative exterior site is at least $n_0+2$, and successive negative sites differ by at least two. Euclidean division of $X_i-n_0$ by two gives the displayed values of $r_i$ and $\epsilon_i$. The negative-row spacing makes the $r_i$ strictly increasing, and $X_i\leq T+1$ gives $r_i\leq p$. Consequently $q\leq p$.
 
 The original absolute-site multiset is the sum of the central sites, the positive plateau sites, the retained negative sites, and the two excluded exterior intervals. Counting smaller sites in this decomposition, including a possible tie at $\epsilon_i=0$, gives the common value $\gamma_i$. At an unmatched positive position $u$ the same count gives
-$$
+```math
 g(n_0+2u)=u-\#\{i:r_i<u\}.
-$$
+```
 As $u$ runs through the unmatched positions in increasing order, the right hand side runs through $1,\ldots,p-q$.
 
 Every excluded positive site is at least $T+3$. Every excluded negative site is at least $T+2$. If the first excluded site is $T+2$, it belongs only to the negative row, has multiplicity one, and satisfies
-$$
+```math
 X_i+2(q-i+1)\leq T+2\qquad(1\leq i\leq q).
-$$
+```
 At all other first excluded sites the multiplicity is at most two and the site is at least $T+3$. Substitution in the content formula shows that every excluded content is strictly larger than every $\gamma_i$ and than $p-q$. It is also larger than $1/2$: for a nonempty plateau, use a paired content $\gamma_i\geq1/2$ or a positive unmatched content; for an empty plateau, use the original strict exterior cut. Every original central content is at most $1/2$. Thus every retained content is strictly smaller than every excluded content. Equality of absolute contents cannot cross the retention threshold, proving the complete-block assertion. $\square$
 
 **Scope.** This is the content assertion of [Lemma 4.6](../../../paper/04.md#L72) for the original dominant integral weight. The theorem does not assert the subsequent representation-theoretic identification of the enlarged inducing datum or the conclusions of [Lemma 4.7](../../../paper/04.md#L82) and [Proposition 4.10](../../../paper/04.md#L121).

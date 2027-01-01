@@ -72,10 +72,10 @@ verification:
 # Tensor projection formula for the derived Zuckerman functors
 
 **Lemma.** Let $L\to K$ be a compact restriction with fixed complex Lie algebra $\mathfrak g$. Suppose that algebraic points separate both coordinate Hopf algebras and that both adjoint coactions preserve the Lie bracket. Let $\Gamma$ be the Zuckerman functor right adjoint to restriction $\mathrm{Res}$. If $T$ is a finite-dimensional $(\mathfrak g,K)$-module, $Y$ is a $(\mathfrak g,L)$-module and $j\geq 0$, then there is an isomorphism of $(\mathfrak g,K)$-modules
-$$
+```math
  R^j\Gamma(Y)\otimes T^\vee \simeq
  R^j\Gamma\bigl(Y\otimes(\mathrm{Res}\, T)^\vee\bigr),
-$$
+```
 where $T^\vee$ denotes the usual linear dual with the contragredient actions. The isomorphism is natural in $Y$.
 
 **Proof.** The identity on the tensor product identifies restriction of the diagonal actions with the diagonal actions on the restricted tensor factors. Tensoring with $T$ is left adjoint to tensoring with $T^\vee$. Composing this adjunction with the restriction adjunction and identifying the two left adjoints gives the comparison of the ordinary functors. Tensoring with $(\mathrm{Res}\,T)^\vee$ preserves injective objects since its left adjoint preserves monomorphisms. Both tensor functors preserve homology. Apply the ordinary comparison to an injective resolution and take cohomology. A morphism between coefficient modules lifts to a morphism between their injective resolutions. Tensoring the lift gives a lift of the tensor product morphism, and the ordinary comparison commutes with these lifts. Taking cohomology gives the naturality assertion. $\square$
@@ -89,10 +89,10 @@ where $T^\vee$ denotes the usual linear dual with the contragredient actions. Th
 **Proof.** Apply the inverse Hom bijection for the composite of compact restriction and tensoring with $\mathrm{Res}\,T$. The left-hand side becomes the restricted evaluation followed by the Zuckerman counit. The right-hand side becomes the counit tensored with the identity on $\mathrm{Res}\,T$, followed by evaluation at $Y$. These morphisms are equal by naturality of the evaluation. $\square$
 
 **Lemma.** Write $A$ and $B$ for tensoring by $T^\vee$ and $(\mathrm{Res}\,T)^\vee$, respectively, and write $\eta\colon A\Gamma\simeq\Gamma B$ for the ordinary comparison. Suppose that $\mu\colon\mathrm{id}\to A$ and $\nu\colon\mathrm{id}\to B$ are natural transformations with $\eta_Y\circ\mu_{\Gamma(Y)}=\Gamma(\nu_Y)$ for every $Y$. For the derived projection isomorphism $\eta^j$, one then has
-$$
+```math
 \eta^j_Y\circ\mu_{R^j\Gamma(Y)}=R^j\Gamma(\nu_Y)
 \qquad (j\geq 0).
-$$
+```
 
 **Proof.** The components of $\nu$ on an injective resolution of $Y$ form a cochain map lifting $\nu_Y$ to the resolution obtained by applying $B$. After applying $\Gamma$, the hypothesis identifies this cochain map with the composite through $\mu$ and the ordinary comparison in each degree. Since $A$ preserves homology, the cohomology map given by the cochain map induced by $\mu$ is the component of $\mu$ on cohomology under the canonical comparison. This gives the stated identity. $\square$
 

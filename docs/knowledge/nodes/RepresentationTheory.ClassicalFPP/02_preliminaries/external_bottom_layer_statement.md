@@ -33,9 +33,11 @@ verification:
 ---
 
 **Statement.** Let $X$ be irreducible with lowest $K$-type of highest weight $\mu$. For a compatible positive system making $\mu+2\rho_c$ dominant, let
-$$\lambda_a(\mu)=\mathrm{pr}_{C^+}(\mu+2\rho_c-\rho).$$
+```math
+\lambda_a(\mu)=\mathrm{pr}_{C^+}(\mu+2\rho_c-\rho).
+```
 Here $C^+$ is the closed chamber on the real compact weight space, and the sum defining $\rho$ retains the multiplicities of the restricted roots. For $\mathfrak q=\mathfrak l+\mathfrak u\supseteq\mathfrak q_a$ with compact Levi subgroup $K_L$, the proposition selects an irreducible Levi Harish–Chandra module $Z$ with prescribed lowest $K_L$-weight $\xi$. Write $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$ and $R_{\mathfrak q}^S$ for normalized cohomological induction. The proposition asserts
-$$
+```math
 \begin{gathered}
 X\text{ is a subquotient of }R_{\mathfrak q}^S(Z),\qquad
 \xi+2\rho(\mathfrak u\cap\mathfrak p)=\mu,\qquad
@@ -43,11 +45,13 @@ X\text{ is a subquotient of }R_{\mathfrak q}^S(Z),\qquad
 \lambda_a^L(\xi)=\lambda_a(\mu)-\rho(\mathfrak u)|_{\mathfrak t},\qquad
 X\text{ is Hermitian}\iff Z\text{ is Hermitian}.
 \end{gathered}
-$$
+```
 The Levi module is unique up to isomorphism for this correspondence. Conversely, $X$ is the unique irreducible subquotient of $R_{\mathfrak q}^S(Z)$ containing the prescribed lowest type, up to isomorphism. Translation by $2\rho(\mathfrak u\cap\mathfrak p)$ gives a bijection between the sets of highest weights of the lowest $K_L$-types of $Z$ and the lowest $K$-types of $X$.
 
 If $N\subset R_{\mathfrak q}^S(Z)$ and $q_X\colon N\twoheadrightarrow X$ realize the selected constituent, the bottom-layer image in $X$ is $q_X(N\cap\mathrm{im}\,b_{\mathfrak q,Z})$, where $b_{\mathfrak q,Z}$ is the compact bottom-layer map into $R_{\mathfrak q}^S(Z)$. For any occurring $K_L$-type of weight $\xi+\Delta$ with $\mu+\Delta$ dominant, there is an injection $j_\Delta$ from its Levi isotypic space into $X[\mu+\Delta]$ with image in this bottom layer. Given nondegenerate invariant Hermitian forms $h_X,h_Z$, the injections preserve the forms with one common scalar $c\in\mathbb R^\times$,
-$$h_X(j_\Delta v,j_\Delta w)=c\,h_Z(v,w).$$
+```math
+h_X(j_\Delta v,j_\Delta w)=c\,h_Z(v,w).
+```
 The full parabolic has $S=0$, $Z=X$, and identical types and forms.
 
 **Construction.**

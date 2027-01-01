@@ -11,47 +11,47 @@ functionals, with the dual actions defined by conjugation.
 ## Hermitian duality
 
 Let $K$ be the ambient compact group, $J$ the compact Levi group and $\mathfrak q$ the chosen parabolic. Assume the [Cartan hypotheses of Theorem 2.3](../../verification/README.md), and fix compatible conjugations and normalized left integrals for the linearly reductive groups $K$ and $J$. For $\mathfrak a\in\{\mathfrak g,\mathfrak k\}$ let $\mathcal B_{\mathfrak a}$ and $\Gamma_{\mathfrak a}$ denote the Bernstein and Zuckerman functors from $(\mathfrak a,J)$ to $(\mathfrak a,K)$. Let $U$ and $V$ denote restriction of the Lie algebra to $\mathfrak k$ at fixed group $K$ and $J$, respectively. Write $D_{\mathfrak a,G}$ for the restricted Hermitian dual for $G\in\{K,J\}$, namely the rational part of the space of conjugate-linear functionals, with the dual actions defined by the real structure. Restriction gives evaluation-preserving natural isomorphisms
-$$
+```math
 u\colon U D_{\mathfrak g,K}\longrightarrow D_{\mathfrak k,K} U,\qquad
 v\colon V D_{\mathfrak g,J}\longrightarrow D_{\mathfrak k,J} V.
-$$
+```
 Here and below a contravariant functor applied to a morphism reverses its direction.
 
 **Proposition (compatibility with restriction).** For $n\geq 0$ write $B_{\mathfrak a,n}=L_n\mathcal B_{\mathfrak a}$ and $Z_{\mathfrak a,n}=R^n\Gamma_{\mathfrak a}$. Denote the comparison with restriction by $\alpha_n\colon U B_{\mathfrak g,n}\simeq B_{\mathfrak k,n}V$ and $\beta_n\colon U Z_{\mathfrak g,n}\simeq Z_{\mathfrak k,n}V$. The natural Hermitian comparison
-$$
+```math
 \delta_{\mathfrak a,n}\colon D_{\mathfrak a,K} B_{\mathfrak a,n}
   \xrightarrow{\ \sim\ } Z_{\mathfrak a,n}D_{\mathfrak a,J}
-$$
+```
 satisfies, for every $(\mathfrak g,J)$-module $X$,
-$$
+```math
 \begin{aligned}
  Z_{\mathfrak k,n}(v_X)\circ \beta_{n,D_{\mathfrak g,J}X}
    \circ U(\delta_{\mathfrak g,n,X})
  &=\delta_{\mathfrak k,n,VX}\circ D_{\mathfrak k,K}(\alpha_{n,X}^{-1})
    \circ u_{B_{\mathfrak g,n}X}.
 \end{aligned}
-$$
+```
 
 **Proof.** First consider the underived functors, omitting the index $n$. Under the adjunction for $\Gamma_{\mathfrak a}$ let $g_{\mathfrak a,X}$ be the transpose of $\delta_{\mathfrak a,X}$. Fix the decomposition of the compact coordinate coalgebra into finite-dimensional subcoalgebras used for both Bernstein functors. For each finite set $T$ of summands let $e_T$ be the corresponding local identity of the compact Hecke algebra. Write $w_{\mathfrak a,T}(x)$ for the class of $e_T\otimes x$ in the Bernstein module.
 
 For $\eta\in D_{\mathfrak g,K}\mathcal B_{\mathfrak g}X$, put $\eta'=D_{\mathfrak k,K}(\alpha_X^{-1})u_{\mathcal B_{\mathfrak g}X}(\eta)$. By [evaluation on inducing generators](../../ClassicalFPP/HermitianGeneratorEvaluation.lean), there are finite sets $T_1$ and $T_2$ such that for $T\supseteq T_1\cup T_2$ and every $x\in X$,
-$$
+```math
 \begin{aligned}
 g_{\mathfrak g,X}(\eta)(x)
  &=\eta(w_{\mathfrak g,T}(x))\\
  &=\eta'(w_{\mathfrak k,T}(x))
  =g_{\mathfrak k,VX}(\eta')(x).
 \end{aligned}
-$$
+```
 The middle equality follows because $\alpha_X^{-1}$ carries the compact generator to the ambient generator and $u$ preserves evaluation. Since $v$ also preserves evaluation, the two transposes agree. The [adjunction identity](../../ClassicalFPP/HermitianRestrictionSquare.lean) gives the assertion for the underived functors.
 
 Choose a projective resolution $P_\bullet$ of $X$. Its restriction $VP_\bullet$ is a projective resolution of $VX$ by [preservation of projectives](../LieInduction/README.md#restriction-of-projectives). The two restricted Hermitian duals of these resolutions are [injective resolutions of the respective duals](../../ClassicalFPP/PairHermitianDualResolution.lean#L41). The map induced by $v$ in each degree commutes with the coaugmentations by naturality. Apply the [underived identity in every degree](../../ClassicalFPP/HermitianRestrictionComplex.lean). Exactness of restriction and of restricted Hermitian duality identifies the resulting [maps on homology](../../ClassicalFPP/HermitianInductionCompactRestriction.lean) with the displayed maps, by [naturality of the resolution comparisons](../../ClassicalFPP/DerivedHermitianRestriction.lean). This proves the [proposition](../../ClassicalFPP/CohomologicalHermitianLieComparison.lean). $\square$
 
 **Corollary.** Under these hypotheses there is an isomorphism
-$$
+```math
 D_{\mathfrak g,K}\mathcal L_{\mathfrak q,n}(Z)
   \simeq\mathcal R^n_{\mathfrak q}(D_{\mathfrak l,J}Z)
-$$
+```
 for each Levi module $Z$ and each $n\geq 0$.
 
 **Proof.** Apply the Hermitian comparison in the proposition to the

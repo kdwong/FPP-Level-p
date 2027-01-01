@@ -3,6 +3,28 @@
 from __future__ import annotations
 
 import re
+from functools import wraps
+
+
+_DISPLAY = re.compile(r"^```math\n(.+?)\n```$", re.M | re.S)
+
+
+def display_math_for_blueprint(text: str) -> str:
+    """Use the local reader's display delimiters without changing the TeX."""
+    return _DISPLAY.sub(lambda m: "$$\n" + m[1] + "\n$$", text)
+
+
+def install_display_math_support() -> None:
+    """Pass the same formulas to mdblueprint's checker and HTML renderer."""
+    from tools.knowledge import parser
+
+    original = parser.parse_node
+
+    @wraps(original)
+    def parse_node(text, file_path=None):
+        return original(display_math_for_blueprint(text), file_path=file_path)
+
+    parser.parse_node = parse_node
 
 
 _IDENTIFIER = r"(?:[^\W\d]|_)[\w'\u2032]*"

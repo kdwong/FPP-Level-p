@@ -8,11 +8,11 @@ import re
 import markdown
 
 if __package__:
-    from .mdblueprint_support import install_lean_index_compatibility
+    from .mdblueprint_support import display_math_for_blueprint, install_lean_index_compatibility
     from .paper_status import (RESULT, SECTION, STATUS_HELP, admission_links, admissions_list,
                               proved_parts, read_admissions, read_paper_results, status_badge)
 else:
-    from mdblueprint_support import install_lean_index_compatibility
+    from mdblueprint_support import display_math_for_blueprint, install_lean_index_compatibility
     from paper_status import (RESULT, SECTION, STATUS_HELP, admission_links, admissions_list,
                              proved_parts, read_admissions, read_paper_results, status_badge)
 
@@ -91,6 +91,7 @@ def numbered_blueprint(knowledge_root: Path, overview: Path, entries: dict, grap
     md = markdown.Markdown(extensions=["attr_list", "tables"])
 
     def render(text):
+        text = display_math_for_blueprint(text)
         text = re.sub(r"\$\x60([^\n$]+)\x60\$", lambda m: "$" + m[1] + "$", text)
         text = text.replace("](../../../", "](https://github.com/kdwong/FPP-Level-p/blob/main/")
         maths = []

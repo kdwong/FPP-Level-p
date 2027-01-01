@@ -51,40 +51,56 @@ verification:
 
 **Theorem.** Let $I$ be a finite ordered set of cardinality $2r+1$, let $(e_i)_{i\in I}$ be its standard orthonormal coordinate basis, and let $c$ be a complex Clifford action on a complex vector space $X$, with $c(e_i)^2=-1$. Fix $i_0\in I$ and give $J=I\setminus\{i_0\}$ the induced order. All products below are taken in increasing order. Put $\ell_m=1+\cdots+m$ and
 
-$$\Omega=i^{\ell_{2r+1}}\prod_{i\in I}c(e_i),\qquad
-\Omega_J=i^{\ell_{2r}}\prod_{j\in J}c(e_j),\qquad P=-ic(e_{i_0}).$$
+```math
+\Omega=i^{\ell_{2r+1}}\prod_{i\in I}c(e_i),\qquad
+\Omega_J=i^{\ell_{2r}}\prod_{j\in J}c(e_j),\qquad P=-ic(e_{i_0}).
+```
 
 Define $q\in\{\pm1\}$ by
 
-$$e_{i_0}\wedge\bigwedge_{j\in J}e_j=q\bigwedge_{i\in I}e_i.$$
+```math
+e_{i_0}\wedge\bigwedge_{j\in J}e_j=q\bigwedge_{i\in I}e_i.
+```
 
 Then $P^2=\Omega^2=\Omega_J^2=1$ and
 
-$$\Omega_J=(-1)^{r+1}q\,P\Omega.$$
+```math
+\Omega_J=(-1)^{r+1}q\,P\Omega.
+```
 
 Suppose the module is nonzero and the even Clifford action is surjective onto its full endomorphism algebra. There is a unique $\eta\in\{\pm1\}$ such that $\Omega=\eta\,\mathrm{id}$. Set $\kappa=(-1)^{r+1}q\eta$. For every $\varepsilon\in\mathbb C$,
 
-$$\ker(\Omega_J-\kappa\varepsilon)=\ker(P-\varepsilon).$$
+```math
+\ker(\Omega_J-\kappa\varepsilon)=\ker(P-\varepsilon).
+```
 
 These spaces are residual Spin subrepresentations. For $\varepsilon^2=1$, the original axis projection $\pi_\varepsilon=(1+\varepsilon P)/2$ satisfies
 
-$$\pi_\varepsilon\Omega_J=\kappa\varepsilon\pi_\varepsilon.$$
+```math
+\pi_\varepsilon\Omega_J=\kappa\varepsilon\pi_\varepsilon.
+```
 
 There is an actual residual Spin element $g$ with $\Omega_J=i^{\ell_{2r}}c(g)$. On the original fibre $\ker(P-\varepsilon)$, the element $g$ acts by the scalar $i^{-\ell_{2r}}\kappa\varepsilon$. For the prescribed odd spin action and $r\ge1$, the $\pm1$ eigenspaces of $\Omega_J$ are irreducible residual Spin representations.
 
 For every complex vector space $T$, define $c_T(v)=c(v)\otimes\mathrm{id}_T$ on $X\otimes T$. Then $\Omega_{J,T}=\kappa P_T$, and the original axis projection for $c_T$ has the same volume scalar $\kappa\varepsilon$. For a linear map $\phi:X\to Y$ between complex vector spaces and $x\in\mathbb C$, put
 
-$$\mathcal E_x(c,\phi)=(x+r)\phi c(e_{i_0})-
-\sum_{j\in J}\phi\bigl(-\tfrac12c(e_{i_0})c(e_j)\bigr)c(e_j).$$
+```math
+\mathcal E_x(c,\phi)=(x+r)\phi c(e_{i_0})-
+\sum_{j\in J}\phi\bigl(-\tfrac12c(e_{i_0})c(e_j)\bigr)c(e_j).
+```
 
 Then $\mathcal E_x(c,\phi)=x\phi c(e_{i_0})$ and
 
-$$\mathcal E_x(c_T,\phi\otimes\mathrm{id}_T)
-=\mathcal E_x(c,\phi)\otimes\mathrm{id}_T.$$
+```math
+\mathcal E_x(c_T,\phi\otimes\mathrm{id}_T)
+=\mathcal E_x(c,\phi)\otimes\mathrm{id}_T.
+```
 
 **Proof.** The complementary-monomial formula gives
 
-$$c(e_{i_0})\Omega=-i^{\ell_{2r+1}}q\prod_{j\in J}c(e_j).$$
+```math
+c(e_{i_0})\Omega=-i^{\ell_{2r+1}}q\prod_{j\in J}c(e_j).
+```
 
 Since $\ell_{2r+1}-\ell_{2r}=2r+1$, multiplication by $-i$ gives $P\Omega=(-1)^{r+1}q\Omega_J$. The sign has square one, so the displayed volume identity follows. The square assertions follow from the Clifford square formula for an ordered orthonormal monomial.
 

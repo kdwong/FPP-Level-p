@@ -32,13 +32,13 @@ verification:
 # Compact sections and their evaluation isomorphism
 
 **Statement.** Let $i:M\to K$ be a group homomorphism, and let $(\mu,V)$ and $(\sigma,E)$ be complex representations of $K$ and $M$. In the left-section realization of $\mathrm{Coind}_M^K\sigma$, the sections satisfy $s(ki(m))=\sigma(m^{-1})s(k)$ and $(g s)(k)=s(g^{-1}k)$. Evaluation gives mutually inverse maps
-$$
+```math
 \begin{aligned}
 \,\mathrm{Hom}_K(V,\mathrm{Coind}_M^K\sigma)&\ \cong\ \mathrm{Hom}_M(V|_M,E),\\
 (\mathrm{ev}_1 T)(v)&=(Tv)(1),\\
 (\mathrm{ev}_1^{-1}\phi)(v)(k)&=\phi(\mu(k^{-1})v).
 \end{aligned}
-$$
+```
 If $V|_M$ and $E$ are irreducible and $T\ne0$, then $v\mapsto(Tv)(1)$ is an $M$-isomorphism.
 
 **Proof plan.**

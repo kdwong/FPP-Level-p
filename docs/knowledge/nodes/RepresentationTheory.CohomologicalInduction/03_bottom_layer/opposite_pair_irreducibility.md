@@ -38,9 +38,9 @@ verification:
 # Irreducibility of opposite parabolic induction in the weakly good range
 
 **Lemma.** Let $\mathfrak q=\mathfrak l\oplus\mathfrak u$ be an adapted $\theta$-stable parabolic subalgebra with opposite $\overline{\mathfrak q}$. Let $\rho(\mathfrak u)$ be the half-sum of the roots of $\mathfrak u$. Suppose that $\lambda$ is weakly good for $\mathfrak q$ and that $t\geq 0$. If $V$ is an irreducible algebraic Levi pair module of infinitesimal character $\lambda+(t+2)\rho(\mathfrak u)$, the opposite induced pair module
-$$
+```math
 U(\mathfrak g)\otimes_{U(\overline{\mathfrak q})} V
-$$
+```
 is irreducible. Here the opposite nilradical acts by zero on $V$. Twisting an irreducible pair module by a one-dimensional algebraic character also preserves irreducibility. In particular, for an irreducible Levi pair module of infinitesimal character $\lambda$, normalized opposite induction and its deformations by nonnegative integral powers of the nilradical determinant are irreducible.
 
 **Proof.** Let $W$ be a nonzero algebraic pair submodule of the opposite induced module. As a $U(\mathfrak g)$-submodule, $W$ meets the inducing image nontrivially by the submodule intersection theorem. The inverse image of $W$ under $v\mapsto 1\otimes v$ is the kernel of the rational map from $V$ to the quotient by $W$. It is stable under the Levi Lie algebra since the inducing map intertwines the Levi action. Irreducibility of $V$ implies that $W$ contains the entire inducing image. That image generates the induced module over $U(\mathfrak g)$.

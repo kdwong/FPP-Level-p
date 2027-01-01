@@ -41,9 +41,9 @@ verification:
 # Balanced rational induction and the parabolic comparison
 
 **Statement.** Let $Z$ be an algebraic module for the Levi pair and let $\mathfrak q$ and $\overline{\mathfrak q}$ be the two parabolics. The balanced quotient
-$$
+```math
 I=U(\mathfrak g)\otimes_{U(\overline{\mathfrak q})}Z
-$$
+```
 carries the rational compact Levi action, with its differentiated action agreeing with insertion of the compact Levi Lie algebra in $\mathfrak g$. The coefficient map $u\otimes z\mapsto \sigma(\pi(u))z$ descends from the free tensor product to $I$, intertwines the original parabolic action, and recovers $z$ on $1\otimes z$. Here $\pi$ is the relative Poincaré–Birkhoff–Witt projection and $\sigma$ is the enveloping action of the Levi on $Z$. For a supplied algebraic coinduced module with counit, this map determines a unique comparison of algebraic pair modules. Its restriction to the inducing space is injective. [Knapp–Vogan, Proposition 0.43](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf)
 
 **Proof plan.**

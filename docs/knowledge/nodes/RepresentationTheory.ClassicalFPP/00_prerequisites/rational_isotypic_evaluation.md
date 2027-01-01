@@ -36,9 +36,9 @@ verification:
 
 **Statement.** Let $U$ be a finite-dimensional irreducible complex representation of a group $G$, let $X$ be any complex representation, and set $M=\mathrm{Hom}_G(U,X)$. Evaluation identifies $M\otimes_{\mathbb C}U$ with the full $U$-isotypic subspace of $X$, including when $M$ is infinite-dimensional. The same assertion holds for rational representations of a commutative complex Hopf algebra separated by its complex points. For an admissible rational compact representation, every full isotypic space is finite-dimensional and
 
-$$
+```math
 \dim X[\tau]=\dim\,\mathrm{Hom}_K(V_\tau,X)\,\dim V_\tau.
-$$
+```
 
 **Proof plan.**
 

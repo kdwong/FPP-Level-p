@@ -44,11 +44,11 @@ verification:
 **Statement.** Let $(\mathfrak g,K)$ and $(\mathfrak g,H)$ be algebraic pairs satisfying the compact restriction and coalgebra decomposition hypotheses of Bernstein induction, and let $\Pi$ denote the Bernstein functor. For each integer $j\ge0$ let $\mathsf L_j\Pi$ be its $j$th left derived functor. If $V$ is an algebraic module of the smaller pair and $P_\bullet\to V$ is a projective resolution, then $\mathsf L_j\Pi(V)$ is naturally isomorphic to $H_j(\Pi P_\bullet)$.
 
 For a proper $\theta$-stable parabolic $\mathfrak q=\mathfrak l\oplus\mathfrak u$ with $H=L\cap K$, and an algebraic $(\mathfrak l,H)$-module $Z$, put $Z^\#=Z\otimes\det\mathfrak u$. Inflate $Z^\#$ to the opposite parabolic $\overline{\mathfrak q}$ by the Levi projection. The left-derived normalized cohomological induction in degree $j$ is
-$$
+```math
 L_j(Z)=\mathsf L_j\Pi\!\left(
 U(\mathfrak g)\otimes_{U(\overline{\mathfrak q})} Z^\#
 \right).
-$$
+```
 
 **Proof plan.**
 

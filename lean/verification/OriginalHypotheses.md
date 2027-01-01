@@ -27,19 +27,19 @@ The [original $h_R$](https://github.com/kdwong/FPP-Level-p/blob/62a9cc04efa4701e
 **Proposition 2.** The real implication of the original $h_R$ fails already for $\mathrm{SL}_6(\mathbb R)$ with lowest orthogonal partition $(1,1,1)$.
 
 **Proof.** Use the diagonal split Cartan, the upper triangular minimal parabolic, and normalized induction. Write
-$$
+```math
  \nu=\sqrt{2}(3,2,1,-1,-2,-3),\qquad
  \epsilon(\mathrm{diag}(s_1,\ldots,s_6))=s_4s_5s_6
  \quad(s_i=\pm 1).
-$$
+```
 Let $Z$ denote the principal series of $\mathrm{GL}_6(\mathbb R)$ with these sign and continuous parameters, and $X$ its restriction to $\mathrm{SL}_6(\mathbb R)$. Positive scalars act trivially. Restriction gives the corresponding normalized principal series because the minimal parabolic meets both determinant components, and the modular character restricts to the modular character for the special linear group.
 
 **Irreducibility and the form.** Every root is real for this Cartan. Every difference of two distinct entries of $\nu$ is a nonzero integral multiple of $\sqrt2$. Both principal series are irreducible by [Adams–van Leeuwen–Trapa–Vogan, Proposition 6.6(6), pp. 33–34](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=33). The infinitesimal character is real and regular and lies outside the fundamental parallelepiped. Reversing the six entries carries $\nu$ to $-\nu$ and $\epsilon$ to $\epsilon\det$. This permutation is the only one carrying $\nu$ to $-\nu$. On the determinant-one sign subgroup it fixes the character. A representative of the permutation in $\mathrm{SO}(6)$ is obtained by multiplying the permutation matrix by a diagonal sign if necessary. By [the same authors, Proposition 10.4(2)–(4), p. 57](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=57), $X$ admits a nondegenerate invariant Hermitian form, whereas $Z$ does not. For a reflection $r$, Schur's lemma and $r^2=1$ imply that the form on $X$ changes sign under $r$, since otherwise it would extend to $Z$.
 
 **The lowest types.** Put $M=\{\mathrm{diag}(s_i)\in\mathrm{SO}(6)\}$. Compact Frobenius reciprocity tests occurrence by restriction to $M$. Both summands of $\bigwedge^3\mathbb C^6$ contain $\epsilon|_M$. Indeed the volume elements of the first and last coordinate three-spaces have this same character, and the Hodge operator interchanges their lines. Its two eigenspaces have highest weights $(1,1,\pm1)$. Every occurring type has $-I$ acting by $-1$. Write a dominant integral weight as $(d,e,f)$ with $d\ge e\ge |f|$. Its shifted squared norm is proportional to
-$$
+```math
  (d+4)^2+(e+2)^2+f^2.
-$$
+```
 At $(1,1,\pm1)$ the value is $35$. For $d\ge2$ the value is at least $40$. For $d\le1$, the condition $d+e+f$ odd leaves only the two indicated weights and the vector representation. The latter restricts to the six single-coordinate characters, none of which equals the three-coordinate character on $M$. Thus $(1,1,1)$ is a lowest weight.
 
 **Exclusion of proper weakly good induction.** Suppose that $X$ were so induced. The [compact imaginary grading](https://github.com/kdwong/FPP-Level-p/blob/62a9cc04efa4701e92323aa4d15866ca21971b73/lean/ClassicalFPP/WeaklyGoodRealization.lean#L39-L65) has extreme eigenvalues $b,-b$ with $b>0$ and equal multiplicity $k$, where $1\le k\le3$. Let $H$ act by $1$ and $-1$ on the respective extreme eigenspaces and by zero on the others. It is central in the Levi Lie algebra and is the differential of an algebraic cocharacter of the complexified compact Levi. Indeed the extreme eigenspaces are paired by the orthogonal form, and multiplication there by $t,t^{-1}$ preserves that form and centralizes the grading.

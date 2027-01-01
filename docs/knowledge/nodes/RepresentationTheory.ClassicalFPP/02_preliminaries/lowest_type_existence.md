@@ -28,11 +28,11 @@ verification:
 # Existence of a lowest type from finite norm values
 
 **Statement.** Let $S$ be a nonempty set and $c:S\to\mathbb R$. If the set of values below every real bound is finite, then the minimum is attained.
-$$
+```math
 \bigl|\{c(s):s\in S,\ c(s)\le r\}\bigr|<\infty\ (\forall r\in\mathbb R)
 \quad\Longrightarrow\quad
 \exists s_0\in S\ \ \forall s\in S,\quad c(s_0)\le c(s).
-$$
+```
 For occurring compact weights take $c(\mu)=\|\mu+2\rho_c\|^2$.
 
 **Proof plan.**

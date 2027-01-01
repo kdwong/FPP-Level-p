@@ -31,9 +31,9 @@ verification:
 # The exterior Chevalley–Eilenberg boundary and evaluation on cochains
 
 **Statement.** Let $\mathfrak a$ be a complex Lie algebra and $U$ an $\mathfrak a$-module with action $\rho$. Set $C_n=\bigwedge^n\mathfrak a\otimes U$. For any vector space $E$, give $\mathrm{Hom}_{\mathbb C}(U,E)$ the action $(x\cdot g)(u)=-g(\rho(x)u)$. For a linear map $F:C_n\to E$, let $f_F$ be the alternating map given by
-$$
+```math
 f_F(x_1,\ldots,x_n)(u)=F((x_1\wedge\cdots\wedge x_n)\otimes u).
-$$
+```
 The assignment $F\mapsto f_F$ is a linear isomorphism. The Chevalley–Eilenberg boundary $\partial:C_{n+1}\to C_n$ satisfies $f_{F\circ\partial}=d f_F$ and $\partial^2=0$.
 
 **Proof plan.**

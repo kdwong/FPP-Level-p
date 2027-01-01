@@ -34,9 +34,9 @@ verification:
 # Constant rank and Hermitian inertia
 
 **Statement.** Let $A:T\to\mathrm{Herm}_n(\mathbb C)$ be continuous and of constant rank, with $T$ a topological space. For $q_t(v)=\mathrm{Re}(\overline v^{\,t} A(t)v)$ on $\mathbb C^n$ regarded as real, let $n_\pm(q_t)$ be the maximal real dimensions of positive and negative definite subspaces. These indices are locally constant. In particular,
-$$
+```math
 T\text{ connected}\quad\Longrightarrow\quad n_\pm(q_t)=n_\pm(q_s)\quad(s,t\in T).
-$$
+```
 The same holds for continuous families of real quadratic forms with constant radical dimension. For linear maps $U\xrightarrow{B}V\xrightarrow{C}W$, with $U$ finite-dimensional, $\ker C\cap\mathrm{im}\,B=0$ implies $\mathrm{rank}(CB)=\mathrm{rank}\,B$.
 
 **Proof plan.**

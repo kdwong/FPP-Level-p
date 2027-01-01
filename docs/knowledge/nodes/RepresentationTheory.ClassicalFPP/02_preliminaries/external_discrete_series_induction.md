@@ -50,24 +50,24 @@ An inducing representation is called fine of weight $\eta$ if it is finite-dimen
 **Definition.** Choose one root from each nonimaginary $\theta$-pair in $\Delta(\mathfrak u,\mathfrak h)$. Restrict the adjoint action on their direct sum to the full compact Cartan $T$. Let $\tau$ be its determinant character, extended trivially over $A$. Thus $\tau$ retains the actual compact character, including every finite component.
 
 **External assertion (SR–V 4.2, forward form).** The actual character satisfies
-$$
+```math
 d\tau=\rho_U-\rho_M.
-$$
+```
 For every fine $\gamma_q$ of weight $\lambda_a-\rho_U$, put
-$$
+```math
 \gamma=C_M(\gamma_q\otimes\tau).
-$$
+```
 Then this actual cohomologically induced module is an irreducible Harish–Chandra module, extended trivially over the connected split center of $MA$. Moreover $\gamma_q\otimes\tau$ has differential $\lambda_a-\rho_M$. These are the algebraic forward conclusions of the discrete-series correspondence used here; an independent analytic classification of every discrete-series representation is not claimed in Lean.
 
 **External assertion (SR–V 4.3, prescribed-quotient form).** Fix an irreducible $(\mathfrak g,K)$-module $X$ and its actual selected Levi correspondent $Z_a$ under [Theorem 2.3](../../../paper/02.md#L35). Let $\gamma_q$ be fine of weight $\lambda_a-\rho_U$. Choose a real parabolic $P=MAN$ such that $\mathrm{Re}\,\nu$ is dominant for its split positive roots, and put $N_q=N\cap L$. Suppose that the fine principal-series Langlands realization is given by a surjective morphism
-$$
+```math
 \mathrm{Ind}_{TAN_q}^{L}(\gamma_q\otimes\nu)\longrightarrow Z_a.
-$$
+```
 Then there is a surjective morphism
-$$
+```math
 \mathrm{Ind}_{MAN}^{G}(\gamma\otimes\nu)\longrightarrow X,
 \qquad \gamma=C_M(\gamma_q\otimes\tau),
-$$
+```
 with normalized induction throughout. The same $\nu$ and the same prescribed $X$ occur. Zero coordinates of $\nu$ are allowed, and uniqueness of an irreducible quotient at zero is not asserted. This is the quotient conclusion of [SR–V [SV98, Thm. 4.3]](https://emis.de/ft/50746#page=24).
 
 **Proposition.** If $\gamma\simeq D$ is an actual isomorphism of Levi representations, then the same $X$ is a quotient of $\mathrm{Ind}_{MAN}^{G}(D\otimes\nu)$, with the unchanged $\nu$.

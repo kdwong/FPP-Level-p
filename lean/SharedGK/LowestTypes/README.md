@@ -22,23 +22,23 @@ for the inducing object $W$. Write $\rho(\mathfrak u)$ for the half-sum of the
 nilradical roots and $2\rho(\mathfrak u\cap\mathfrak p)$ for the weight on
 $\mathfrak t$ of the determinant of $\mathfrak u\cap\mathfrak p$.
 The relation `ClassicalFPP.ABPTV.Corresponds` on objects $W$ of $\mathrm{HC}(J)$ requires that $W$ be simple and that there exist the highest weight $\xi$ of a lowest type of $W$, an infinitesimal-character parameter $\Lambda$ of $W$, and morphisms
-$$
+```math
 S \xrightarrow{i} \mathcal R^s_{\mathfrak q}(W),\qquad S\xrightarrow{q}Y,
 \qquad s=\dim(\mathfrak u\cap\mathfrak k),
-$$
+```
 with $i$ monic and $q$ epic in the ambient category. The identities on the parameters are
-$$
+```math
 \mu=\xi+2\rho(\mathfrak u\cap\mathfrak p),\qquad
 \lambda_a^L(\xi)=a-\rho(\mathfrak u)|_{\mathfrak t},\qquad
 \chi_Y=\chi_{\Lambda+\rho(\mathfrak u)}.
-$$
+```
 Translation by $2\rho(\mathfrak u\cap\mathfrak p)$ must carry the set of highest weights of lowest types of $W$ onto the analogous set for $Y$. For every lowest type of $W$ there must be an injection of its isotypic space into the corresponding isotypic space of $Y$ with image in $q(i^{-1}(\mathrm{im}\, b))$.
 
 For the inducing object let $\gamma$ denote conjugation on the Levi algebra and $\sigma$ the corresponding conjugation on the algebraic compact Levi group. If the two actions are $\pi$ and $\rho$, an invariant Hermitian form $d$, conjugate-linear in its first argument, satisfies
-$$
+```math
 d(\pi(X)v,w)=-d(v,\pi(\gamma X)w),\qquad
 d(\rho(\sigma k)v,\rho(k)w)=d(v,w).
-$$
+```
 The condition `IsLeviForm` also requires nondegeneracy. Hermiticity and the simultaneous comparison of forms are conclusions of the theorem. Neither is imposed in `Corresponds`.
 
 For the left derived functor, replace $\mathcal R^s_{\mathfrak q}$ by $\mathcal L_{\mathfrak q,s}$ and $b$ by the [left compact bottom-layer morphism](../BottomLayer/LeftBottomLayer.lean) in this definition. This gives [`CorrespondsLeft`](../BottomLayer/LeftSelection.lean). The [comparison of bottom layers](../BottomLayer/LeftCorrespondence.lean) and the [pullback of a selected quotient](../BottomLayer/PrescribedPullback.lean) give a left realization with exactly the same image in $Y$.

@@ -30,12 +30,12 @@ verification:
 # Infinitesimal action on the complementary exterior pairing
 
 **Statement.** Let $W$ be a finite-dimensional complex vector space and let $D\in\mathrm{End}_{\mathbb C}(W)$. Write $D_j$ for the induced infinitesimal action on $\bigwedge^jW$, given on an exterior product by the sum of the terms in which $D$ acts on one entry. If $m+n=\dim W$ and $\omega\in(\bigwedge^{m+n}W)^*$, then
-$$
+```math
 \omega(D_mx\wedge y)+\omega(x\wedge D_ny)
 =\mathrm{tr}(D)\,\omega(x\wedge y)
 \qquad
 (x\in\bigwedge^mW,\ y\in\bigwedge^nW).
-$$
+```
 
 **Proof plan.**
 

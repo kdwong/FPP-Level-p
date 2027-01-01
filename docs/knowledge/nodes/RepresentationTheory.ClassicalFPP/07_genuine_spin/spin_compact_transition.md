@@ -41,7 +41,9 @@ verification:
 
 **Statement.** Let $K=\mathrm{Spin}(E)$ for a positive even-dimensional Euclidean space $E$, fix a unit vector $e_0$, and put $M=\mathrm{Spin}(e_0^\perp)$. Let $\Delta^{\pm\varepsilon}$ be the half-spin spaces for the fixed normalized volume, where $\varepsilon^2=1$, and write $\mu_\varepsilon$ for the $K$-action on $\Delta^\varepsilon$. Let $c(v)$ denote Clifford multiplication, with $c(v)^2=-\langle v,v\rangle$. Fix an $M$-isomorphism $\phi:\Delta^{-\varepsilon}|_M\simeq\sigma$. The calculated Clifford end expression lifts to the complete compact map
 
-$$T_x(v)(k)=x\phi\bigl(c(e_0)\mu_\varepsilon(k^{-1})v\bigr),\qquad T_x=xT_1.$$
+```math
+T_x(v)(k)=x\phi\bigl(c(e_0)\mu_\varepsilon(k^{-1})v\bigr),\qquad T_x=xT_1.
+```
 
 The map $T_x$ is nonzero for $x\ne0$. In finite dimension, $\dim\,\mathrm{Hom}_K(\Delta^\varepsilon,\mathrm{Coind}_M^K\sigma)=1$. Every compact intertwiner with the calculated evaluation at $1$ equals $T_x$. An irreducible $\sigma$ and a nonzero occurrence of $\Delta^{-\varepsilon}$ supply $\phi$ by evaluation. For compact subrepresentations $W,W'$ containing the image of $T_1$, denote the corresponding corestrictions by $T_x^W,T_x^{W'}$. If $J:W\to W'$ satisfies $JT_x^W=T_{-x}^{W'}$ for one $x\ne0$, then $JT_1^W=-T_1^{W'}$.
 

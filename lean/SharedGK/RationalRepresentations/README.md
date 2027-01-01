@@ -7,10 +7,10 @@ $a\in\mathbb C[K]$ let $\mathrm{ev}_k(a)=a(k)$, and write $A$ for
 a specified algebra of coordinates as in [the definition of a presentation](../Modules/).
 
 **Lemma.** Fix an algebraic presentation $R$ of a coefficient system $P$ and write $H$ for the resulting Harish–Chandra pair. Let $X$ be an object of $\mathrm{GK}(H)$ with compact action $\pi_X$. There is a unique $A$-coaction $c_X$ on $X$ such that
-$$
+```math
 (\mathrm{id}_X\otimes\mathrm{ev}_k)c_X(v)=\pi_X(k)v
 \quad(k\in K,\ v\in X),
-$$
+```
 where $\mathrm{ev}_k$ denotes evaluation at $k$ under the identification $A\simeq\mathbb C[K]$. A linear map $f:X\to Y$ between two such objects intertwines the compact actions if and only if $(f\otimes\mathrm{id}_A)c_X=c_Y f$.
 
 **Proof.** The rationality of $\pi_X$ gives the coaction by the equivalence for rational representations of $K$. Transport the coefficient factor along $\mathbb C[K]\simeq A$. For uniqueness, fix $v$ and write the difference of the two proposed values at $v$ as $\sum_i v_i\otimes a_i$ with the $v_i$ linearly independent. Evaluation at each $k$ annihilates this tensor, so $\mathrm{ev}_k(a_i)=0$ for all $i$ and all $k$. Separation by the complex points gives $a_i=0$ for each $i$. The same argument applied to $(f\otimes\mathrm{id}_A)c_X(v)-c_Y(fv)$ proves the assertion about intertwiners. $\square$

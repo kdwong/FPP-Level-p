@@ -31,11 +31,11 @@ verification:
 # The boundary and differential on a complement
 
 **Statement.** Let $p\colon W\to A$ and $s\colon A\to W$ be linear maps of complex vector spaces with $ps=1_A$. Let $b$ be a skew bilinear bracket on $W$ and $\rho$ a linear coefficient action on $U$. Define $b_A(x,y)=p(b(sx,sy))$ and $\rho_A(x)=\rho(sx)$. Write $p^*$ and $s^*$ for pullback of alternating cochains and $p_*$ and $s_*$ for the induced maps on exterior chains, with identity on coefficients. In every degree one has
-$$
+```math
 s^* d_{b,\rho} p^*=d_{b_A,\rho_A},
 \qquad
 p_*\,\partial_{b,\rho}\,s_*=\partial_{b_A,\rho_A}.
-$$
+```
 
 **Proof plan.**
 

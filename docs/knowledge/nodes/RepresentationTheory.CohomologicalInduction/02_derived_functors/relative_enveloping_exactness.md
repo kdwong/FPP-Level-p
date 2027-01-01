@@ -70,9 +70,9 @@ verification:
 **Scope.** This proves exactness of the standard relative enveloping complex. The categorical comparison also requires projectivity of its induced terms and a comparison with the derived functors. [Januszewski, §1.4.4](https://arxiv.org/pdf/1604.04253)
 
 **Lemma.** Let $U=U(\mathfrak g)$ and let $\epsilon\colon U\to\mathbb C$ be the augmentation. There is a unique algebra homomorphism $\Delta\colon U\to U\otimes U$ satisfying
-$$
+```math
 \Delta(\iota(x))=\iota(x)\otimes 1+1\otimes\iota(x)\qquad(x\in\mathfrak g).
-$$
+```
 It is coassociative and cocommutative, is natural for Lie homomorphisms, and has counit $\epsilon$.
 
 **Proof.** The two tensor factors commute, so the displayed formula defines a Lie homomorphism on $\mathfrak g$. The universal property of $U$ gives $\Delta$. Each asserted identity compares algebra homomorphisms out of an enveloping algebra, so it suffices to check it on Lie generators. For coassociativity both sides are the sum of the three terms with $\iota(x)$ in one factor and $1$ in the other two. The remaining identities follow from symmetry of the two summands, compatibility of the Lie inclusions, and $\epsilon(\iota(x))=0$, respectively. $\square$
@@ -82,20 +82,20 @@ It is coassociative and cocommutative, is natural for Lie homomorphisms, and has
 **Proof.** Both identities hold on scalars and on the Lie generators. Write $\Delta(a)=\sum_i a_i\otimes a'_i$ and $\Delta(b)=\sum_j b_j\otimes b'_j$. If the right identity holds for $a$ and $b$, then the contraction of $\Delta(ab)$ on the right is $\sum_i a_i(\sum_j b_jS(b'_j))S(a'_i)=\epsilon(b)\epsilon(a)1$. For the left identity the corresponding expression is $\sum_j S(b_j)(\sum_i S(a_i)a'_i)b'_j=\epsilon(a)\epsilon(b)1$. The two identities follow by linearity and generation. $\square$
 
 **Lemma.** Let $W$ be a left $U$-module. Write $\Delta(u)=\sum u_{(1)}\otimes u_{(2)}$. The linear maps on $U\otimes W$ given by
-$$
+```math
 u\otimes w\longmapsto\sum u_{(1)}\otimes u_{(2)}w,
 \qquad
 u\otimes w\longmapsto\sum u_{(1)}\otimes S(u_{(2)})w
-$$
+```
 are inverse to one another.
 
 **Proof.** Coassociativity writes the two composites as $\sum u_{(1)}\otimes (u_{(2)}S(u_{(3)}))w$ and $\sum u_{(1)}\otimes(S(u_{(2)})u_{(3)})w$. In each case the antipode identity contracts the last two factors to the augmentation, and the right counit identity gives $u\otimes w$. $\square$
 
 **Lemma.** Denote the first map in the preceding lemma by $T$ and let $x\in\mathfrak g$. Let $R_x$ and $L_x$ denote right and left multiplication by $\iota(x)$ on $U$, and let $D_x$ be the action of $\iota(x)$ on $W$. Then
-$$
+```math
 T(R_x\otimes 1)=(R_x\otimes 1)T+T(1\otimes D_x),\qquad
 T(L_x\otimes 1)=(L_x\otimes 1+1\otimes D_x)T.
-$$
+```
 For every $U$-linear endomorphism $E$ of $W$, both $T$ and its inverse commute with $1\otimes E$.
 
 **Proof.** Expand $\Delta(u\iota(x))$ and $\Delta(\iota(x)u)$ using the two terms of $\Delta(\iota(x))$. Substitution into the formula for $T$ gives the two identities on pure tensors. Commutation with $1\otimes E$ follows because $E$ commutes with the action of every element of $U$, including the images under the antipode. $\square$

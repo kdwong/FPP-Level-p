@@ -51,44 +51,44 @@ verification:
 **Theorem.** Let $A,D$ be finite ordered sets and fix $j\in A\sqcup D$. Put $G=\mathrm{GL}(\mathbb R^A\oplus\mathbb R^D)$, let $P$ preserve $\mathbb R^A$, let $L$ be its block-diagonal Levi subgroup, and put $K=\mathrm O(\mathbb R^A\oplus\mathbb R^D)$, $C=P\cap K$, and $M=L\cap K$. Identify $C$ with $M$ by the identity on ambient matrices. Either block may be empty. Write $\mathfrak g,\mathfrak p,\mathfrak l,\mathfrak k$ for the real Lie algebras of these groups and $p:P\to L$ for the Levi retraction.
 
 For a Harish-Chandra $(\mathfrak l_{\mathbb C},M)$-module $(V,\sigma,\rho)$, let $S(V)$ be the sum of the finite-dimensional smooth right-translation invariant subspaces of
-$$
+```math
 \{f:K\to V:f(cx)=\rho(c)f(x)\text{ for all }c\in C,\ x\in K\}.
-$$
+```
 Denote right translation on $S(V)$ by $\pi_V$. For $\nu\in\mathrm{Hom}_{\mathbb R}(\mathbb R^2,\mathbb C)$, put
-$$
+```math
 \ell(g)=(\log|\det g_{AA}|,\log|\det g_{DD}|),\qquad
 \chi_\nu(g)=\Delta_P(g)^{1/2}\exp(\nu(\ell(g))),
-$$
-$$
+```
+```math
 \delta_{V,\nu}(Y)=\sigma(dp(Y))+d\chi_\nu(Y)\,\mathrm{id}_V
 \quad(Y\in\mathfrak p).
-$$
+```
 Here $(R_g)_*\mu_P=\Delta_P(g)\mu_P$ for a left Haar measure $\mu_P$ on $P$, with $R_g(h)=hg$.
 
 There is a unique family of complex Lie algebra actions $\alpha_{V,\nu}:\mathfrak g_{\mathbb C}\to\mathrm{End}_{\mathbb C}S(V)$ satisfying, for every $k\in K$, $X\in\mathfrak g_{\mathbb C}$, $Z\in\mathfrak k$, $Y\in\mathfrak p$, and $f\in S(V)$,
-$$
+```math
 \pi_V(k)\alpha_{V,\nu}(X)f
 =\alpha_{V,\nu}(\mathrm{Ad}(k)X)\pi_V(k)f,
-$$
-$$
+```
+```math
 \alpha_{V,\nu}(d_KZ)=d\pi_V(Z),\qquad
 (\alpha_{V,\nu}(d_PY)f)(1)=\delta_{V,\nu}(Y)f(1).
-$$
+```
 The maps $d_P,d_K$ are the differentials of the original inclusions; real vectors are included in their complexifications. These actions satisfy
-$$
+```math
 \alpha_{V,\nu+z\eta}(X)=\alpha_{V,\nu}(X)
 +z\bigl(\alpha_{V,\nu+\eta}(X)-\alpha_{V,\nu}(X)\bigr)
-$$
+```
 for every $\nu,\eta$, $z\in\mathbb C$, and $X\in\mathfrak g_{\mathbb C}$. Their construction requires no Hermitian form.
 
 Let $(W,\zeta,\tau)$ be another such module. A complex linear map $T:V\to W$ commuting with the $M$-actions induces
-$$
+```math
 I(T):S(V)\longrightarrow S(W),\qquad (I(T)f)(k)=T(f(k)).
-$$
+```
 The assignment $T\mapsto I(T)$ is linear and injective, preserves identities and compositions, and preserves surjectivity. If $T\sigma(X)=\zeta(X)T$ for every $X\in\mathfrak l_{\mathbb C}$, then, for every $\nu$ and $X\in\mathfrak g_{\mathbb C}$,
-$$
+```math
 I(T)\alpha_{V,\nu}(X)=\alpha_{W,\nu}(X)I(T).
-$$
+```
 Thus the same pointwise map intertwines all normalized parameter actions. If sesquilinear forms $b_V,b_W$ satisfy $b_W(Tv,Tw)=b_V(v,w)$, then their integral forms, whenever given by the same measure on $K$, satisfy $H_W(I(T)f,I(T)h)=H_V(f,h)$.
 
 **Proof.** The original parabolic and orthogonal tangent inclusions satisfy $\mathfrak g=d_P\mathfrak p+d_K\mathfrak k$. The existing affine action-existence theorem therefore applies to the actual Levi retraction, compact inclusions, and block logarithm. It supplies the stated family and affine identity without using a Hermitian form.

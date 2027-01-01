@@ -46,7 +46,9 @@ verification:
 
 **Statement.** For restricted roots $\alpha_i\in\mathfrak a^*$ with multiplicities $m_i$, define $\rho=\frac12\sum_i m_i\alpha_i$. For the orthogonal rank-one root space, this gives $\rho(H)=(n-1)/2$ in the fixed normalization. Let $G$ be a finite-dimensional real Lie group with subgroups $P,K$, let $M$ be a group, let $m:P\to M$ and $\log A:P\to\mathfrak a$ be homomorphisms, and let $\delta$ be a finite-dimensional complex representation of $M$. For every complex-valued real linear parameter $\nu$ on $\mathfrak a$, the normalized inducing action is
 
-$$p\longmapsto\exp\bigl((\nu+\rho)(\log A(p))\bigr)\delta(m(p)).$$
+```math
+p\longmapsto\exp\bigl((\nu+\rho)(\log A(p))\bigr)\delta(m(p)).
+```
 
 Its restriction to every subgroup on which $\log A$ vanishes is the original compact inducing action. The existing smooth induced representation, its compact-finite part, and its differentiated complex Lie action apply with this explicit shift. If $G=PK$, every finite-dimensional $K$-representation has finite multiplicity in that compact-finite part.
 
@@ -54,20 +56,26 @@ If $P,M$ are real Lie groups, both projections are smooth, and $\delta$ has smoo
 
 Suppose additionally that $K$ is a real Lie group, $K\hookrightarrow G$ is smooth, $G=PK$ admits smooth factors $g=p(g)k(g)$, and $\log A$ vanishes on $C=P\cap K$. Restriction to $K$ identifies every normalized compact-finite module $I_\nu$ with the same space $Q$ of smooth compact-finite functions in $\mathrm{Coind}_C^K(\delta\circ m|_C)$. Its inverse is
 
-$$F\longmapsto\left[g\longmapsto
-\exp\bigl((\nu+\rho)(\log A(p(g)))\bigr)\delta(m(p(g)))F(k(g))\right].$$
+```math
+F\longmapsto\left[g\longmapsto
+\exp\bigl((\nu+\rho)(\log A(p(g)))\bigr)\delta(m(p(g)))F(k(g))\right].
+```
 
 For every finite-dimensional smooth $K$-representation $U$, evaluation at $1$ gives
 
-$$\mathrm{Hom}_K(U,I_\nu)\simeq
-\mathrm{Hom}_C(U|_C,\delta\circ m|_C).$$
+```math
+\mathrm{Hom}_K(U,I_\nu)\simeq
+\mathrm{Hom}_C(U|_C,\delta\circ m|_C).
+```
 
 Write $\mathfrak g=\mathrm{Lie}(G)$, let $e_\nu:I_\nu\simeq Q$ denote restriction, and define
 $D_\nu(X)=e_\nu dI_\nu(X)e_\nu^{-1}$ for $X\in\mathfrak g_{\mathbb C}$.
 For all complex-valued real linear forms $\nu_0,\eta$ on $\mathfrak a$ and all $z\in\mathbb C$,
 
-$$D_{\nu_0+z\eta}(X)=D_{\nu_0}(X)
-+z\bigl(D_{\nu_0+\eta}(X)-D_{\nu_0}(X)\bigr).$$
+```math
+D_{\nu_0+z\eta}(X)=D_{\nu_0}(X)
++z\bigl(D_{\nu_0+\eta}(X)-D_{\nu_0}(X)\bigr).
+```
 
 **Proof plan.**
 

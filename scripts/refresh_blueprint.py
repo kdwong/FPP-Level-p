@@ -215,7 +215,8 @@ def run_module(paths: RefreshPaths, module: str, *arguments: str) -> None:
 import runpy
 import sys
 sys.path.insert(0, sys.argv[1])
-from scripts.mdblueprint_support import install_lean_index_compatibility
+from scripts.mdblueprint_support import install_display_math_support, install_lean_index_compatibility
+install_display_math_support()
 install_lean_index_compatibility()
 module = sys.argv[2]
 sys.argv = [module, *sys.argv[3:]]

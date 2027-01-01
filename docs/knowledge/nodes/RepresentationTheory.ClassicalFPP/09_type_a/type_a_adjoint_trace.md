@@ -35,20 +35,20 @@ verification:
 # Actual two-block parabolic adjoint trace normalization
 
 **Theorem.** Let $A,D$ be finite ordered sets, with $p=|A|$ and $q=|D|$. Set $G=\mathrm{GL}(\mathbb R^A\oplus\mathbb R^D)$, and let $P\subseteq G$ preserve $\mathbb R^A$. Define the two original Levi projections by $r_A(g)=a$ and $r_D(g)=d$ for $g=\begin{pmatrix}a&b\\0&d\end{pmatrix}\in P$. Identify $\mathfrak g=\mathrm{Lie}(G)$ and $\mathfrak p=\mathrm{Lie}(P)$ with matrix Lie algebras through the differentials of their defining inclusions. For
-$$
+```math
 X=\begin{pmatrix}A_X&B_X\\0&D_X\end{pmatrix}\in\mathfrak p,
-$$
+```
 one has $dr_A(X)=A_X$, $dr_D(X)=D_X$, and
-$$
+```math
 \mathrm{tr}(\mathrm{ad}_{\mathfrak p}X)
 =q\,\mathrm{tr}\,A_X-p\,\mathrm{tr}\,D_X.
-$$
+```
 For a left Haar measure $\mu$ on $P$, define $\Delta_P$ by $(R_g)_*\mu=\Delta_P(g)\mu$, where $R_g(h)=hg$. Let $\kappa=\Delta_P^{1/2}:P\to\mathbb C^\times$ be the positive half-modular character. Then
-$$
+```math
 d\kappa(X)=\frac{q\,\mathrm{tr}\,A_X-p\,\mathrm{tr}\,D_X}{2},
 \qquad
 2\,\mathrm{Re}\,d\kappa(X)=\mathrm{tr}(\mathrm{ad}_{\mathfrak p}X).
-$$
+```
 Moreover, $\mathrm{tr}(\mathrm{ad}_{\mathfrak g}Y)=0$ for every $Y\in\mathfrak g$. Empty blocks are permitted. No nondegenerate Killing form is assumed.
 
 **Proof.** Let $F$ be a field, let $I$ be finite, and let $b:I\to\Gamma$ take values in a linearly ordered set. Project the full matrix space onto the subalgebra defined by $M_{ij}=0$ whenever $b(j)<b(i)$. Cyclicity of the trace identifies its adjoint trace with the trace of the ambient commutator followed by this projection. On a matrix unit $E_{ij}$, the diagonal coefficient is $X_{ii}-X_{jj}$ if $b(i)\leq b(j)$, and is zero otherwise.

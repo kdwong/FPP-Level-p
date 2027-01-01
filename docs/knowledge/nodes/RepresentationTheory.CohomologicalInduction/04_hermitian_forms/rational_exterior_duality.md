@@ -44,11 +44,11 @@ verification:
 # Complementary exterior contraction on rational coinvariants
 
 **Statement.** Let $W$ be a finite-dimensional rational comodule over a commutative complex Hopf algebra whose complex points separate it. For $j+k=\dim_{\mathbb C} W$, the map
-$$
+```math
 \bigwedge^j W\otimes\left(\bigwedge^{j+k}W\right)^\vee
 \longrightarrow \left(\bigwedge^k W\right)^\vee,\qquad
 a\otimes\omega\longmapsto [y\mapsto\omega(a\wedge y)]
-$$
+```
 is an isomorphism of rational comodules. Here the superscript $\vee$ denotes the contragredient. Tensor the displayed map with an arbitrary rational coefficient comodule. When the coordinate algebra has an internal direct-sum decomposition into subcoalgebras with trivial summand $\mathbb C\,1$, this map and normalized averaging identify rational coinvariants of the source with rational invariants of the target. Evaluation of the dual tensor product identifies those invariants with rationally equivariant maps from the complementary exterior power to the coefficient comodule.
 
 With a compatible skew bracket and coefficient action, let $\lambda_j$ denote the resulting map to alternating cochains in degree $m-j$. The boundary on the chain term uses the dual determinant coefficient action. On every rational coinvariant class the maps satisfy $\lambda_{j-1}\partial=(-1)^j d\lambda_j$ for $1\le j\le m$.

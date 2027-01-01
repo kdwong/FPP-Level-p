@@ -23,10 +23,10 @@ generality:
 # The compact classical case
 
 **Statement.** Let $G$ be compact and connected of positive semisimple rank, and let $V_\mu$ be irreducible of dominant highest weight $\mu$. For a Borel $\mathfrak b=\mathfrak t\oplus\mathfrak u$ defining the positive roots, put $\rho=\frac12\sum_{\alpha>0}\alpha$. The Cartan character of weight $\mu$ gives the proper good-range realization
-$$
+```math
 V_\mu\simeq\mathcal R_{\mathfrak b}^{\dim_{\mathbb C}\mathfrak u}(\mathbb C_\mu),\qquad
 \langle\mu+\rho,\alpha^\vee\rangle>0\quad(\alpha>0).
-$$
+```
 
 **Proof plan.**
 

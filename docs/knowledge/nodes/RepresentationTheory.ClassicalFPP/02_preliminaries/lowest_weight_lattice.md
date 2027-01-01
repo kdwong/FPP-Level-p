@@ -30,7 +30,9 @@ verification:
 
 **Statement.** Let $E$ be a finite-dimensional real vector space with basis $b_1,\ldots,b_d$, let $L=\sum_i\mathbb Zb_i$, and let $B$ be a symmetric positive definite bilinear form. For every $a\in E$ and $r\in\mathbb R$, the set
 
-$$\{\lambda\in L:B(\lambda+a,\lambda+a)\le r\}$$
+```math
+\{\lambda\in L:B(\lambda+a,\lambda+a)\le r\}
+```
 
 is finite. Consequently, a nonzero rational compact representation has a lowest occurring type for the cost $B(\mu+2\rho_c,\mu+2\rho_c)$ whenever its occurring highest weights lie in such an integral basis lattice in the real vector space underlying the dual compact Cartan algebra. Here $\rho_c$ is half the sum of the chosen positive compact roots. Compact-type labels need not be unique.
 

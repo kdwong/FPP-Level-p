@@ -27,9 +27,9 @@ lean:
 # 4.5 — A moving sign character
 
 **Statement.** Let $E$ be the set of moving real lines of §4.3, whose nonnegative exponents are at least $h$. If $E$ contains a sign line, then
-$$
+```math
 \tau_-=(1^{s+j-1},0^b,(-1)^{s+1})
-$$
+```
 satisfies (D1)–(D5) and (4) of [Theorem 3.12](../../../paper/03.md#L142).
 
 **Proof.** Increase the exponents on $E$ together. The internal twist is central. In the transpose of (8) the sign lines give linearly independent exterior products and hence a nonzero projection. Equal-parity line exchanges have degrees zero and two, and opposite parities require only degree one. The plane exchange uses its lowest degree. The end and line parameters avoid the zeros listed on p. 25. The outer inequalities of [Lemma 4.4](../../../paper/04.md#L42) give the required dominant change in the dual symmetric square. $\square$

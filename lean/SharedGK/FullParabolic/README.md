@@ -12,9 +12,9 @@ naturally isomorphic to the identity.
 **Proof.** Let $H=(\mathfrak g,K)$ and let both compact groups be $K$.
 
 For the Bernstein functor let $\mathcal H$ be the Hecke algebra of the pair. The map $\mathcal H\otimes_{\mathcal H} V\to V$ given by $a\otimes v\mapsto av$ is surjective because every vector has a local identity. If $\sum_i a_i v_i=0$, choose a local identity $e$ on the corresponding tensor. The balancing relation gives
-$$
+```math
 \sum_i a_i\otimes v_i=\sum_i ea_i\otimes v_i=e\otimes\sum_i a_i v_i=0.
-$$
+```
 Evaluation thus gives a natural isomorphism.
 This is [`regularBernsteinIso`](../CompactFunctors/RegularBernstein.lean#L122). Ordinary restriction is
 the identity up to natural isomorphism, hence so is its right adjoint by

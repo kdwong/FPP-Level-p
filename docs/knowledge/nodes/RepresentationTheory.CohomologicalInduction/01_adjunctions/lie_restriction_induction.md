@@ -78,9 +78,9 @@ verification:
 # Enveloping adjunctions at fixed compact group
 
 **Lemma.** Suppose the complex points of the compact coordinate Hopf algebra separate it. Let $Z$ be a $(\mathfrak h,K)$-module and let $V$ be a $(\mathfrak g,K)$-module. Write $\mathrm{Ind}$ for enveloping induction at fixed $K$. There is a unique pair morphism
-$$
+```math
 \mathrm{Ind}(Z\otimes V|_{\mathfrak h})\longrightarrow (\mathrm{Ind}\,Z)\otimes V
-$$
+```
 sending $[1\otimes(z\otimes v)]$ to $[1\otimes z]\otimes v$ for every $z\in Z$ and $v\in V$.
 
 **Proof.** The inclusion of inducing vectors is equivariant for the smaller pair. Its tensor product with the identity of $V|_{\mathfrak h}$ is equivariant for the diagonal actions. Apply the induction adjunction. $\square$
@@ -88,15 +88,15 @@ sending $[1\otimes(z\otimes v)]$ to $[1\otimes z]\otimes v$ for every $z\in Z$ a
 **Theorem.** Under the hypotheses of the preceding lemma, the displayed morphism is an isomorphism of algebraic pair modules.
 
 **Proof.** Put $U=U(\mathfrak g)$ and $W=Z\otimes V$. Let $U$ act on $W$ through the second factor. For $x\in\mathfrak h$, write $R_x$ for right multiplication by $\iota(x)$ on $U$, and write $A_x$ and $D_x$ for the actions on the first and second factors of $W$, respectively. The coproduct map $T$ on $U\otimes W$ satisfies
-$$
+```math
 T(R_x\otimes 1-1\otimes(A_x+D_x))=(R_x\otimes 1-1\otimes A_x)T.
-$$
+```
 This follows from the right multiplication identity and the commutation of $A_x$ with the action on the second factor. The image of each difference generates the corresponding balancing relations. Thus $T$ and its antipode inverse descend to mutually inverse linear maps. The left multiplication identity shows that the descended forward map is $\mathfrak g$-equivariant. It agrees with the pair morphism on the inducing vectors, which generate over $U$. Hence the original pair morphism is bijective. $\square$
 
 **Lemma.** Let $K$ be an affine algebraic group over $\mathbb C$, and let $(\mathfrak h,K)$ and $(\mathfrak g,K)$ be algebraic pairs with an inclusion $\mathfrak h\subseteq\mathfrak g$ compatible with the rational adjoint actions and the maps from $\mathrm{Lie}(K)$. Suppose that the adjoint coaction on $\mathfrak g$ preserves the Lie bracket and differentiates to the adjoint Lie action. Then the functor
-$$
+```math
 Z\longmapsto U(\mathfrak g)\otimes_{U(\mathfrak h)} Z
-$$
+```
 with its diagonal rational $K$-action is left adjoint to restriction of the Lie action. Lie restriction is exact.
 
 **Proof.** Evaluation on $1\otimes Z$ sends an intertwining map from the induced module to a $(\mathfrak g,K)$-module $Y$ to a $(\mathfrak h,K)$-map $f:Z\to Y$. Conversely, equivariance and the balancing relation extend $f$ uniquely by $u\otimes z\mapsto uf(z)$. The formula commutes with composition in $Y$, and applying it to a morphism of inducing modules proves naturality in $Z$. Thus restriction is a right adjoint and preserves kernels. Restriction preserves epimorphisms because it retains the underlying linear map, so it is exact. $\square$
@@ -110,9 +110,9 @@ with its diagonal rational $K$-action is left adjoint to restriction of the Lie 
 **Proof.** A complex linear section of $X\to Y$ shows that $\mathrm{Hom}_{\mathbb C}(W,X)\to\mathrm{Hom}_{\mathbb C}(W,Y)$ is surjective. This map is $R$-linear for the action on values. The tensor–Hom adjunction and projectivity of $U$ give the lift. $\square$
 
 **Lemma.** For the inclusion of algebraic pairs above, let $V$ be a $(\mathfrak g,K)$-module and $Z$ a $(\mathfrak h,K)$-module. Suppose $F:U(\mathfrak g)\otimes_{\mathbb C}V\to Z$ is $K$-equivariant for the diagonal adjoint action and intertwines left multiplication by the compact tangent image with its action on $Z$. Then
-$$
+```math
 F(ux\otimes v)=F(u\otimes xv)
-$$
+```
 for all $u\in U(\mathfrak g)$, $v\in V$, and $x$ in the image of $\mathrm{Lie}(K)$ in $\mathfrak g$.
 
 **Proof.** Differentiating equivariance gives the same action on $F(u\otimes v)$ as the vector $F([x,u]\otimes v+u\otimes xv)$. Left equivariance gives $F(xu\otimes v)$ for that action. Subtracting this term from both sides gives the balancing relation. $\square$
@@ -130,10 +130,10 @@ for all $u\in U(\mathfrak g)$, $v\in V$, and $x$ in the image of $\mathrm{Lie}(K
 **Proof.** Fix ordered bases of $\mathfrak h$ and of a linear complement in $\mathfrak g$. The relative Poincaré–Birkhoff–Witt isomorphism writes each induced module as a direct sum of copies of its inducing module, indexed by the ordered monomials in the complement. For a morphism $f:Z\to W$, the induced map sends $a(1\otimes z)$ to $a(1\otimes f(z))$ for every complement monomial $a$. Thus it acts by $f$ in each coordinate and is injective if $f$ is injective. The adjunction then shows that Lie restriction preserves injective objects. $\square$
 
 **Lemma.** Suppose there are compatible algebraic pairs for both $\mathfrak h\subseteq\mathfrak g$ and $L\to K$, with the hypotheses of the preceding lemmas for each Lie inclusion. Suppose both compact coordinate algebras are Hopf algebras, the complex points of $L$ separate its coordinate algebra, and the four adjoint coactions preserve brackets. Let $\Gamma_{\mathfrak g}$ and $\Gamma_{\mathfrak h}$ denote the Zuckerman functors for $L\to K$ at the indicated Lie algebras. Write $\mathrm{Res}^{K}_{\mathfrak h}$ and $\mathrm{Res}^{L}_{\mathfrak h}$ for Lie restriction at fixed group. For every $j\geq 0$ there is a natural isomorphism
-$$
+```math
 \mathrm{Res}^{K}_{\mathfrak h}\circ R^j\Gamma_{\mathfrak g}
 \simeq
 R^j\Gamma_{\mathfrak h}\circ\mathrm{Res}^{L}_{\mathfrak h}.
-$$
+```
 
 **Proof.** Enveloping induction commutes with restriction along $L\to K$. The balanced tensor product is the same in both orders. For a point of $L$, the point action on the enveloping algebra and on the inducing module is obtained by evaluating the corresponding $K$-coaction at its image in $K$. Hence the actions on the balanced tensor product agree. Separation by points gives equality of the rational coactions, and functoriality follows from the maps on the inducing vectors. Taking right adjoints gives the ordinary Zuckerman comparison. To derive it, apply the comparison to an injective resolution and use that Lie restriction preserves both injective objects and cohomology. $\square$

@@ -51,11 +51,11 @@ verification:
 # Algebraic completed restriction and its Hecke Hom correspondence
 
 **Statement.** Let $(\mathfrak g,K)$ and $(\mathfrak g,H)$ be algebraic pairs with the same Lie algebra and the compact restriction data of Bernstein induction. Write $A$ and $B$ for their respective Hecke algebras. For a module $Y$ of the larger pair, its completed restriction to the smaller pair is the locally unital part of $\mathrm{Hom}_A(A,Y)$, with the $B$-action given by precomposition with the right action of $B$ on $A$. For every module $X$ of the smaller pair there is a bijection on Hecke intertwiners
-$$
+```math
 \mathrm{Hom}_A(A\otimes_B X,Y)
- \ \simeq\
-\mathrm{Hom}_B\bigl(X,\mathrm{Hom}_A(A,Y)_{\mathrm{lu}}\bigr).
-$$
+ \ \simeq
+\ \mathrm{Hom}_B\bigl(X,\mathrm{Hom}_A(A,Y)_{\mathrm{lu}}\bigr).
+```
 
 Under the correspondence between Hecke intertwiners and algebraic pair homomorphisms, this bijection is natural in both arguments. Thus Bernstein induction is left adjoint to completed restriction on algebraic pair modules.
 

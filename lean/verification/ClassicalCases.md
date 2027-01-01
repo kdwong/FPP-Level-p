@@ -13,18 +13,18 @@ The fourteen propositions below are the hypotheses of the earlier reduction in `
 Let $G$ be a connected affine algebraic group of finite type over $\mathbb R$ whose real Lie algebra $\mathfrak g_0$ is simple. Suppose that each simple ideal of $\mathfrak g=\mathbb C\otimes_{\mathbb R}\mathfrak g_0$ has Dynkin type $A$, $B$, $C$ or $D$. Connectedness here means that the only idempotents in the [coordinate algebra](../ClassicalFPP/ClassicalGroup.lean) are $0$ and $1$. Let $K$ be a maximal compact subgroup of $G(\mathbb R)^\circ$ with the [prescribed inclusion and adjoint action](../AlgebraicFPP/CompactPair.lean). Write $\mathfrak g=\mathfrak k\oplus\mathfrak p$ for the complexified Cartan decomposition.
 
 Fix compatible compact weight data $D$ with the Killing norm up to scale and a positive system for the complex Cartan subalgebra. Let $\Delta$ denote the set of simple roots. The [fundamental parallelepiped](../ClassicalFPP/RationalFirstLevel.lean) in the real dominant chamber is
-$$
+```math
 \mathcal P=\{\Lambda\mid 0\leq\langle\Lambda,\alpha^\vee\rangle\leq 1
           \text{ for every }\alpha\in\Delta\}.
-$$
+```
 
 Let $X$ be a simple Harish–Chandra module for the given pair. Denote its lowest $K$-types with respect to $D$ by $\mathcal L(X)$ and its full $\sigma$-isotypic space by $X[\sigma]$. Define the [first level](../AlgebraicFPP/HCFirstLevel.lean) by
-$$
+```math
 X_{\leq\mathfrak p}
 =\sum_{\tau\in\mathcal L(X)}
 \left(X[\tau]+\sum_{\substack{\sigma\in\widehat K\\
 \mathrm{Hom}_K(\sigma,\tau\otimes\mathfrak p)\ne0}}X[\sigma]\right).
-$$
+```
 
 A [proper weakly good realization](../AlgebraicFPP/LeftRealization.lean) of $X$ consists of a proper $\theta$-stable parabolic $\mathfrak q=\mathfrak l\oplus\mathfrak u$ with the specified Levi pair, a simple Harish–Chandra module $Z$ for that pair with infinitesimal character $\xi$, and an isomorphism $X\simeq\mathcal L_S^{\mathfrak q}(Z)$ in the normalization of the paper. Here $\mathcal L_S^{\mathfrak q}$ denotes left derived induction in degree $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$. The shifted pairings of $\xi+\rho(\mathfrak u)$ with all the coroots of $\mathfrak u$ must be nonnegative, where $\rho(\mathfrak u)$ is the half-sum of the roots in $\mathfrak u$.
 
@@ -52,9 +52,9 @@ The [reduction to the classical cases](../AlgebraicFPP/Paper.lean) takes the fol
 ## Theorem 1.1 under the stated hypotheses
 
 **Theorem.** Assume the fourteen propositions above. Let $X$ carry a nondegenerate invariant Hermitian form $H$ and have dominant real infinitesimal character $\Lambda$. If $X$ has no proper weakly good realization and $\Lambda\notin\mathcal P$, then there exist $v,w\in X_{\leq\mathfrak p}$ such that
-$$
+```math
 H(v,v)>0\qquad\text{and}\qquad H(w,w)<0.
-$$
+```
 
 **Proof.** By the [equivalence of the two normalizations](../AlgebraicFPP/LeftMain.lean), it suffices to establish the first-level assertion in the right derived normalization. The [real-form reduction](../AlgebraicFPP/ClassicalCases.lean) treats the complex case by the second hypothesis and reduces the other cases to the matrix forms of the first hypothesis.
 
@@ -65,9 +65,9 @@ The [special unitary case](../AlgebraicFPP/SpecialUnitaryLinearForm.lean) follow
 ## Corollary 10.2
 
 **Corollary.** Let $G_1,\ldots,G_m$ be a nonempty finite list of [classical factors](../AlgebraicFPP/ClassicalProductFactor.lean). Assume the preceding hypotheses, with the complex first-level hypothesis required for each factor in the list. Let $K_1,\ldots,K_m$ be the compact groups of the factors, and equip the direct sum of their real Lie algebras with the product Cartan involution. Let $K'$ be a compact realization for this involution whose complexified coordinate algebra is of finite type. Suppose that a morphism
-$$
+```math
 \pi\colon K_1\times\cdots\times K_m\longrightarrow K'
-$$
+```
 is surjective on real points and preserves the prescribed adjoint action. More precisely, if $A$ and $B$ are the respective real coordinate algebras of $K'$ and of the product, then $\pi^*\colon A\to B$ is a morphism of Hopf algebras, and every real point $k\colon A\to\mathbb R$ has the form $t\circ\pi^*$ for some real point $t\colon B\to\mathbb R$. Under these [compatibility conditions](../AlgebraicFPP/ClassicalCasesCorollary102.lean), the first-level assertion holds for the resulting pair for all compact weight data of Killing norm and all positive Cartan data.
 
 **Proof.** Apply the theorem to each factor. The [product and covering argument](../AlgebraicFPP/ClassicalCasesCorollary102.lean) then gives the asserted first-level conclusion. $\square$

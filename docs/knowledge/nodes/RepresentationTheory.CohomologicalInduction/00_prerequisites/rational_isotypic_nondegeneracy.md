@@ -34,9 +34,9 @@ verification:
 # Nondegeneracy on full rational isotypic spaces
 
 **Statement.** Let $V$ be a semisimple complex $K$-module, let $F$ be an irreducible finite-dimensional $K$-module admitting a positive definite invariant Hermitian form, and let $V[F]$ be the full $F$-isotypic subspace. For every invariant Hermitian form $b$,
-$$
+```math
 \mathrm{rad}(b)=0\quad\Longrightarrow\quad\mathrm{rad}(b|_{V[F]})=0 .
-$$
+```
 This applies to every rational compact type when compact points separate the coordinate algebra and its coordinate functions are continuous.
 
 **Proof plan.**

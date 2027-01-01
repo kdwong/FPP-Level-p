@@ -36,21 +36,21 @@ verification:
 # 2.3 — Lowest-type correspondence and bottom-layer signatures
 
 **Statement.** Let $X$ be irreducible and $\mu\in\mathcal L(X)$. Extend the compact Cartan to a fundamental Cartan and choose positive roots making $\mu+2\rho_c$ dominant. Write $\rho$ for their half-sum and $C^+$ for the closed dominant chamber. Put
-$$
+```math
 a=\lambda_a(\mu)=\mathrm{pr}_{C^+}(\mu+2\rho_c-\rho).
-$$
+```
 Let $\mathfrak q_a$ be the parabolic defined by $a$. Let $\mathfrak q=\mathfrak l+\mathfrak u\supseteq\mathfrak q_a$ be $\theta$-stable, with Levi subgroup $L$, and put $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$. Write $2\rho(\mathfrak u\cap\mathfrak p)$ for the sum of the weights of $\mathfrak u\cap\mathfrak p$.
 
 For the irreducible Levi module $Z$ corresponding to $X$ by the lowest-type correspondence and induction in stages, $X$ is the lowest-type subquotient of the left derived induction $\mathcal L_{\mathfrak q,S}(Z)$ and
-$$
+```math
 \xi=\mu-2\rho(\mathfrak u\cap\mathfrak p)\in\mathcal L(Z).
-$$
+```
 The correspondence preserves Hermiticity. Normalize the forms compatibly on the lowest types. For every occurring $(L\cap K)$-type $\xi+\Delta$ for which $\mu+\Delta$ is $K$-dominant, the bottom layer gives
-$$
+```math
 \tag{1}
 p_X(\mu+\Delta)\geq p_Z(\xi+\Delta),\qquad
 q_X(\mu+\Delta)\geq q_Z(\xi+\Delta).
-$$
+```
 The lowest inducing types correspond to lowest types of $X$.
 
 **Proof.** Apply the lowest-type correspondence at $\mathfrak q_a$ and induction in stages to the intermediate Levi. The determinant twist on the noncompact summand gives precisely the displayed weight shift. The compact comparison identifies the bottom-layer images in the left and right constructions. The selected irreducible subquotient retains the lowest type. The invariant pairing descends to this subquotient, and compatible normalization identifies its restriction on the bottom layer with the inducing pairing.

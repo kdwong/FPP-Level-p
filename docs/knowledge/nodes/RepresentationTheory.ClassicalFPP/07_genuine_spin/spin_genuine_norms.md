@@ -39,25 +39,33 @@ verification:
 
 Choose oriented consecutive coordinate planes. Let $\gamma_i(t)$ be the lift, based at the identity, of rotation through angle $t$ in the $i$-th plane, and put $J_i=\gamma_i'(0)$ and $H_i=iJ_i$ in the complexified Lie algebra. Every eigenvalue of $i\,d\pi(J_i)$ is an odd half-integer. A highest weight $\mu=(\mu_1,\ldots,\mu_r)\in\mathbb C^r$ means that a nonzero joint eigenvector with these eigenvalues is annihilated by every positive-root operator. Every such highest weight is real and satisfies
 
-$$2\mu_i\in2\mathbb Z+1\qquad(1\le i\le r).$$
+```math
+2\mu_i\in2\mathbb Z+1\qquad(1\le i\le r).
+```
 
 The positive roots are $\epsilon_i\pm\epsilon_j$ for $i<j$, together with $\epsilon_i$ when $N$ is odd. Here $\epsilon_i(H_j)=\delta_{ij}$. The highest-weight vector itself gives
 
-$$\mu_i\ge|\mu_j|\quad(i<j),\qquad
-\mu_i\ge0\quad\text{if }N\text{ is odd}.$$
+```math
+\mu_i\ge|\mu_j|\quad(i<j),\qquad
+\mu_i\ge0\quad\text{if }N\text{ is odd}.
+```
 
 Let $\rho_c$ be half the sum of these positive roots. Thus, with empty vectors understood when $r=0$,
 
-$$2\rho_c=
+```math
+2\rho_c=
 \begin{cases}
 (2r-1,2r-3,\ldots,1),&N\text{ odd},\\
 (2r-2,2r-4,\ldots,0),&N\text{ even}.
-\end{cases}$$
+\end{cases}
+```
 
 For the Euclidean norm on $\mathbb R^r$,
 
-$$\|\mu+2\rho_c\|^2\ge
-\left\|\left(\tfrac12,\ldots,\tfrac12\right)+2\rho_c\right\|^2.$$
+```math
+\|\mu+2\rho_c\|^2\ge
+\left\|\left(\tfrac12,\ldots,\tfrac12\right)+2\rho_c\right\|^2.
+```
 
 **Proof.** The actual lifted coordinate rotation has period $4\pi$ and reaches $-1$ at $2\pi$. For a plane eigenvalue $\lambda$, the one-parameter action on its eigenvector is $e^{-it\lambda}$. Hence $e^{-4\pi i\lambda}=1$ and $e^{-2\pi i\lambda}=-1$, so $\lambda\in\mathbb Z+\tfrac12$. The identified Cartan differential gives the same conclusion for every highest-weight coordinate.
 
@@ -67,8 +75,10 @@ The pair $\epsilon_i-\epsilon_j$, $\epsilon_i+\epsilon_j$ contributes $2\epsilon
 
 Put $\delta_i=(2\rho_c)_i$. Odd half-integrality gives $|\mu_i|\ge\tfrac12$. Every $\delta_i$ is nonnegative. In type $B$ every $\mu_i$ is nonnegative; in type $D$ the only possibly negative coordinate is the last, whose shift is zero. Consequently,
 
-$$(\mu_i+\delta_i)^2=(|\mu_i|+\delta_i)^2
-\ge(\tfrac12+\delta_i)^2.$$
+```math
+(\mu_i+\delta_i)^2=(|\mu_i|+\delta_i)^2
+\ge(\tfrac12+\delta_i)^2.
+```
 
 Summing proves the norm bound. $\square$
 

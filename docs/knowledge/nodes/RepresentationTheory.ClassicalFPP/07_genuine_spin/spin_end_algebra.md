@@ -36,8 +36,10 @@ verification:
 
 **Statement.** Put $n=\dim E>0$, $c_j=c(e_j)$, and $R_{ij}=-c_ic_j/2$. Fix an axis $e_0$ and a linear map $\phi:\Delta^{-\varepsilon}\to Y$. For every $x\in\mathbb C$,
 
-$$\left(x+\frac{n-1}{2}\right)\phi c_0-
-\sum_{j\ne0}\phi R_{0j}c_j=x\phi c_0.$$
+```math
+\left(x+\frac{n-1}{2}\right)\phi c_0-
+\sum_{j\ne0}\phi R_{0j}c_j=x\phi c_0.
+```
 
 This is an equality of linear maps $\Delta^\varepsilon\to Y$. If $\phi\ne0$ and $x\ne0$, the resulting map is nonzero. For $i\ne j$, the commutators are $[R_{ij},c_j]=c_i$ and $[R_{ij},c_i]=-c_j$.
 

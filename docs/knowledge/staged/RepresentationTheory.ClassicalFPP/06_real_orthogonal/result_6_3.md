@@ -29,10 +29,10 @@ lean:
 # 6.3 — The integral residual datum
 
 **Statement.** Let the integral rows have zero tails of lengths $u,v$, ordered so $2u+\epsilon\geq2v+\delta$. Retain the $u$ zeros and the $s$ second-row sites at most $2u+\epsilon-1$. Put $c=2s+\delta$, $d=2u+\epsilon-c$, $\sigma=|\epsilon-\delta|$. The sites form complete blocks with group $\mathrm{SO}_0(c+d,c)$, zero shift and lowest type
-$$
+```math
 U=\mathbf1\boxtimes V_\lambda,\qquad
 \lambda=(l_1,\ldots,l_r,1^j,0^{s-r-j}),\qquad d+1\geq l_1\geq\cdots\geq l_r\geq2.
-$$
+```
 The data are $D_{l_a}|\det|^{y_a}$, $1\leq a\leq r$, and $f=c-2r$ lines of which $j$ are odd, with trivial $\mathrm{SO}(d)$ factor. The fixed compact coordinates are $\sigma/2,\sigma/2+1,\ldots,d/2-1$. If $f>0$, the induced module contains $U$ once.
 
 **Proof.** The site count and the cancellation of the exterior shift give the first assertions. The restriction of the orthogonal tensors to the plane circles and line characters gives the indicated compact support. The multiplicity calculation for $f>0$ is on pp. 41–42. $\square$

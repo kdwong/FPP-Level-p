@@ -38,39 +38,55 @@ verification:
 
 Write $\mathrm{Coind}_{\iota}\sigma$ for the space of functions $F:K\to Y$ satisfying
 
-$$F(\iota(m)k)=\sigma(m)F(k)\qquad(m\in M,\ k\in K),$$
+```math
+F(\iota(m)k)=\sigma(m)F(k)\qquad(m\in M,\ k\in K),
+```
 
 with $K$ acting by right translation. Suppose that $T:V\to\mathrm{Coind}_{\iota}\sigma$ is a nonzero $K$-intertwining map. Define
 
-$$\phi(v)=(Tv)(1).$$
+```math
+\phi(v)=(Tv)(1).
+```
 
 Let $L$ be a Lie group, let $\pi$ be a smooth representation of $L$ on the same space $V$, and let $\gamma:\mathbb R\to M$ and $\eta:\mathbb R\to L$ be smooth curves through the identity. Suppose that $t\in\mathbb R$ and a function $c:\mathbb R\to\mathbb C$ satisfy
 
-$$c(0)=1,\qquad c'(0)=-\mathrm i t,\qquad
-\tau(\iota(\gamma(s)))v=c(s)\pi(\eta(s))v\quad(s\in\mathbb R,\ v\in V).$$
+```math
+c(0)=1,\qquad c'(0)=-\mathrm i t,\qquad
+\tau(\iota(\gamma(s)))v=c(s)\pi(\eta(s))v\quad(s\in\mathbb R,\ v\in V).
+```
 
 Then $\phi\ne0$ and, for
 
-$$D=\mathrm i\,d\sigma(\gamma'(0)),\qquad A=\mathrm i\,d\pi(\eta'(0)),$$
+```math
+D=\mathrm i\,d\sigma(\gamma'(0)),\qquad A=\mathrm i\,d\pi(\eta'(0)),
+```
 
 one has
 
-$$D\phi(v)=\phi(Av)+t\phi(v)\qquad(v\in V).$$
+```math
+D\phi(v)=\phi(Av)+t\phi(v)\qquad(v\in V).
+```
 
 If $K=K_0\times L$ and $\tau(k_0,\ell)=\chi(k_0)\pi(\ell)$ for a character $\chi:K_0\to\mathbb C^\times$, the group-action identity follows from $\mathrm{pr}_2(\iota(\gamma(s)))=\eta(s)$ by taking $c(s)=\chi(\mathrm{pr}_1(\iota(\gamma(s))))$.
 
 In particular, suppose that $L=\mathrm{Spin}(2b+1)$ with $b\ge1$, that $\pi$ is irreducible and satisfies $\pi(-1)=-\mathrm{id}_V$, and that $\eta$ is its first lifted consecutive plane rotation. Let $\lambda$ be a highest weight for the positive roots $\epsilon_i\pm\epsilon_j$ ($i<j$) and $\epsilon_i$, where $\epsilon_i(\mathrm i\eta_j'(0))=\delta_{ij}$ for the lifted consecutive plane rotations $\eta_j$. Put $\mu_j=\mathrm{Re}\,\lambda_j$, $\delta=(2b-1,2b-3,\ldots,1)$, and $N_b=\|(\tfrac12,\ldots,\tfrac12)+\delta\|^2$, using the Euclidean norm. If $k$ is an integer with $2\le k\le2b+1$ and every eigenvalue $u$ of the actual operator $D$ satisfies $|\mathrm{Re}\,u|\ge k$, then
 
-$$N_b+(k-\tfrac12)^2\le\|\mu+\delta\|^2+t^2.$$
+```math
+N_b+(k-\tfrac12)^2\le\|\mu+\delta\|^2+t^2.
+```
 
 **Proof.** Evaluation is the Frobenius reciprocity isomorphism on intertwining maps, so $T\ne0$ implies $\phi\ne0$. Naturality of differentiation gives
 
-$$d\sigma(X)\phi(v)=\phi(d(\tau\circ\iota)(X)v)\qquad(X\in\mathfrak m).$$
+```math
+d\sigma(X)\phi(v)=\phi(d(\tau\circ\iota)(X)v)\qquad(X\in\mathfrak m).
+```
 
 Differentiate the prescribed group-action identity at $s=0$. This yields
 
-$$d(\tau\circ\iota)(\gamma'(0))v
-=d\pi(\eta'(0))v-\mathrm i t v.$$
+```math
+d(\tau\circ\iota)(\gamma'(0))v
+=d\pi(\eta'(0))v-\mathrm i t v.
+```
 
 Multiplication by $\mathrm i$ gives the asserted identity. For the product representation, substitute the two projections in its defining action. Applying the preceding refined compact-norm theorem to this actual nonzero evaluation map and the absolute spectrum of $D$ proves the final assertion. $\square$
 

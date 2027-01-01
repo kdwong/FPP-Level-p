@@ -53,11 +53,11 @@ $\mathfrak b$ in this chain let $S_{\mathfrak b}$ be the dimension of the
 compact part of its nilradical in the corresponding ambient Lie algebra.
 For a Harish–Chandra coefficient $Z$ of the Levi of $\mathfrak q_a$ with
 a specified infinitesimal character there is an isomorphism
-$$
+```math
 \mathcal R^{S_{\mathfrak q_a}}_{\mathfrak q_a}(Z)\simeq
 \mathcal R^{S_{\mathfrak q}}_{\mathfrak q}
   \left(\mathcal R^{S_{\mathfrak r}}_{\mathfrak r}(Z)\right).
-$$
+```
 
 **Proof.** The compact stabilizer of $a$ supplies the intermediate compact
 factor. With normalized left integrals, the

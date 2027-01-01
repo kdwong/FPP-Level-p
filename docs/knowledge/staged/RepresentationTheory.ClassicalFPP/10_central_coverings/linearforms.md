@@ -22,10 +22,10 @@ generality:
 # Passage from maximal linear forms to all connected linear forms
 
 **Statement.** Let $\mathfrak g_0$ be a simple classical real Lie algebra, and let $G_{\max}$ be its maximal connected linear form. For every connected linear group $G$ with Lie algebra $\mathfrak g_0$ there is an exact sequence
-$$
+```math
 1\longrightarrow D\longrightarrow G_{\max}\xrightarrow{\ \pi\ }G\longrightarrow1,
 \qquad D\subseteq Z(G_{\max}),\quad |D|<\infty .
-$$
+```
 
 **Proof plan.**
 

@@ -42,24 +42,24 @@ verification:
 
 For any absolute spectral gap $(\ell,h)$ of $S$ and real $x$, the two implications for a moving quaternionic line are
 
-$$
+```math
 \begin{aligned}
 h\le x+\tfrac12,\quad |x-\tfrac12|\in S
    &\implies x>\ell+\tfrac32,\\
 h\le x+1,\quad |x-1|\in S
    &\implies x>\max(\ell,\tfrac12).
 \end{aligned}
-$$
+```
 
 If $|y|+\gamma\le\ell$ and $x>\ell+c$ for real $y,\gamma,c$, then for every $v\ge0$,
-$$
+```math
 \min(x+v-y,x+v+y)>c+\gamma.
-$$
+```
 
 For a finite multiset $T$ of nonnegative integer sites and an integer $t\ge0$, let $N_{<}(t)$ count its elements below $t$ with multiplicity, and put $d(t)=\max(\mathrm{mult}_T(t)-1,0)$. Define
-$$
+```math
 C_T(t)=\max(0,t-1-N_{<}(t)-d(t)/2).
-$$
+```
 Then $C_T(b)+C_T(e)\le b+e-1$ for all integers $b\ge1$ and $e\ge0$. At a split symplectic junction with signed sites $b,-e$, the right-hand side is the adjacent compact-weight difference plus one.
 
 **Proof.** The type $C$ coroot-coordinate theorem gives the indicated coordinates. Some adjacent difference or the last coordinate exceeds one. In the first case take the interval $(a_{i+1},a_i)$, and in the second take $(0,a_n)$. The ordering excludes all coordinates from the open interval.

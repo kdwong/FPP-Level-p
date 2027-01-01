@@ -51,10 +51,10 @@ and hence [`hasAmbientComparison`](AmbientMiddle.lean#L33). $\square$
 For cohomological induction, write $I(Z)$ and $D(Z)$ for the normalized
 ordinary induced and coinduced modules of [the ordinary comparison](../Normalization/).
 The map from left to right induction is the composite
-$$
+```math
 L_S\Pi I(Z)\ \xrightarrow{\sim}\ R^S\Gamma I(Z)
   \xrightarrow{\,R^S\Gamma(j_Z)\,}\ R^S\Gamma D(Z).
-$$
+```
 Its behavior on a prescribed compact type is the
 [bottom-layer comparison](../BottomLayer/). In general the second arrow
 requires a separate argument.

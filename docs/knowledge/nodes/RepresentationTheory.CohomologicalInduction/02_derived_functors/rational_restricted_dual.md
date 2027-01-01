@@ -44,9 +44,9 @@ verification:
 # The restricted dual of a rational comodule
 
 **Statement.** Let $B$ be a commutative complex Hopf algebra separated by its complex points, and let $V$ be a rational $B$-comodule. Define $V^\vee$ as the subspace of the cofree comodule $V^*\otimes B$ given by the equations
-$$
+```math
 z(p)(v)=z(1)(p^{-1}v)
-$$
+```
 for every algebraic point $p$ and $v\in V$, where $V^*$ is the full algebraic dual and $z(p)$ evaluates the second tensor factor at $p$. This is a subcomodule, and evaluation at the identity embeds it in $V^*$. Any map from a rational comodule to $V^*$ that intertwines the contragredient point action factors uniquely through this embedding by a comodule homomorphism. Precomposition gives the transpose of each comodule homomorphism. The evaluation map is a linear isomorphism in finite dimension. The differentiated action on the embedded subspace is the negative transpose of the differentiated action on $V$. If $V$ is a module for an algebraic pair, $V^\vee$ carries the compatible pair action given by the negative transpose of the Lie algebra action. Together with precomposition this defines a contravariant functor on algebraic pair modules.
 
 **Proof plan.**

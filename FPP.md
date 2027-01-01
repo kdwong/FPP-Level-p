@@ -20,17 +20,17 @@ The [catalogue of assumptions](docs/knowledge/paper/admissions.md) gives the ref
 ### Algebraic arguments for the first-level bound
 
 Write $`\mathfrak g=\mathfrak k\oplus\mathfrak p`$ for the complexified Cartan decomposition. Let $`\Pi`$ be the simple roots of a chosen positive system and take the dominant representative $`\Lambda`$ of a real infinitesimal character. The question in [Theorem 1.1](docs/knowledge/paper/01.md) is whether
-$$
+```math
 \langle\Lambda,\alpha^\vee\rangle>1\quad\text{for some }\alpha\in\Pi
-$$
+```
 forces a change of sign on $`X_{\leq\mathfrak p}`$, provided that $`X`$ has no proper weakly good realization. The subspace in [Definition 2.1](docs/knowledge/paper/02.md) contains every copy of the indicated compact types. Even when the lowest type occurs once, a neighbouring type may be absent or may have multiplicity greater than one.
 
 **The bottom layer.** For a lowest type of highest weight $`\mu`$ and a compatible $`\theta`$-stable parabolic $`\mathfrak q=\mathfrak l+\mathfrak u`$, put $`\xi=\mu-2\rho(\mathfrak u\cap\mathfrak p)`$. Let $`Z`$ denote the corresponding irreducible Levi module. In [Theorem 2.3](docs/knowledge/paper/02.md) the selected subquotient is formed in degree $`\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)`$. For compatible invariant forms the positive and negative indices satisfy
-$$
+```math
 \bigl(p_Z(\xi+\Delta),q_Z(\xi+\Delta)\bigr)
-\ \leq\
-\bigl(p_X(\mu+\Delta),q_X(\mu+\Delta)\bigr)
-$$
+\ \leq
+\ \bigl(p_X(\mu+\Delta),q_X(\mu+\Delta)\bigr)
+```
 in the componentwise order whenever $`\xi+\Delta`$ occurs and $`\mu+\Delta`$ is dominant for $`K`$. The [formal proof](lean/verification/README.md) constructs the corresponding object and the comparison on the compact intertwiner spaces. It covers the full parabolic by natural isomorphisms with the identity.
 
 **Deformation.** Let $`J(v)`$ be the irreducible constituent containing a prescribed lowest type in a real parabolic induction. On the multiplicity space of a type $`\tau`$, the factorization in [Theorem 3.12](docs/knowledge/paper/03.md) has an internal factor $`B_\tau`$ independent of $`v`$ and an injective complementary factor $`C_\tau(v)`$. Thus $`\ker(C_\tau(v)B_\tau)=\ker B_\tau`$. The rank of the image stays constant even when the internal factor is singular. The projected Gram matrices then give constant indices. A negative leading coefficient gives a negative vector for large $`v`$, hence a negative index at zero. Equation (1) transfers the signs once the ambient dominance and tensor condition (4) hold.

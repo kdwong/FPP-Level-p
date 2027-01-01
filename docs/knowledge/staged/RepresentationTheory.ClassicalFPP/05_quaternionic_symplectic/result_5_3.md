@@ -32,13 +32,13 @@ lean:
 # 5.3 — The residual deformation
 
 **Statement.** Keep the data of [Proposition 5.2](../../../paper/05.md#L21). Suppose $x_j\geq0$, $m\leq\ell$, and $\varnothing\ne I\subset\{i:\lambda_i\in\{0,1\}\}$. Assume
-$$
+```math
 \begin{aligned}
 x_j+(\lambda_j+1)/2&\leq\ell &&(j\notin I),\\
 x_i&>\ell+3/2 &&(i\in I,\ \lambda_i=0),\\
 x_i&>\max(\ell,1/2) &&(i\in I,\ \lambda_i=1).
 \end{aligned}
-$$
+```
 The deformation $x_i(v)=x_i+v\mathbf1_I(i)$, $v\geq0$, satisfies [Theorem 3.12](../../../paper/03.md#L142) for a bottom-layer type at level $\mathfrak p$.
 
 **Proof.** Increase the first entry of the zero first row. If a moving entry has degree one, lower the last one in the second row. Otherwise raise the first zero there. These changes are dominant and occur by the two minuscule tensor rules. The primitive exterior tensors on p. 35 detect the projection. The rank-one calculations on pp. 35–37 bound every moving transition by the given strict inequalities. $\square$

@@ -33,10 +33,10 @@ verification:
 # Enveloping actions and compact differentials from pair Hecke modules
 
 **Statement.** Let $(\mathfrak g,K)$ be an algebraic pair satisfying the hypotheses of the ordered Hecke construction. Write $\pi$ for a left action of its Hecke algebra $\mathcal R(\mathfrak g,K)$ on a complex vector space $V$. Suppose that each $v\in V$ is fixed by $\pi([1\otimes e_t])$ for all sufficiently large finite sets $t$, where $e_t$ is the compact local identity with support $t$. Then $V$ carries a unital action $\rho$ of $U(\mathfrak g)$ satisfying
-$$
+```math
 \rho(u)v=\pi([u\otimes e_s])v
 \quad\text{whenever }\pi([1\otimes e_s])v=v.
-$$
+```
 On every ordered pure tensor the original action satisfies $\pi([u\otimes f])=\rho(u)\pi([1\otimes f])$. Every intertwiner of the Hecke actions intertwines the reconstructed enveloping actions. For every compact tangent vector $Y$, the action of its image in $\mathfrak g$ agrees with contraction of the reconstructed compact coaction by the tangent functional of $Y$.
 
 **Proof plan.**

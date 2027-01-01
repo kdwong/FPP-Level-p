@@ -69,9 +69,9 @@ verification:
 # Central polynomials for tensor products
 
 **Statement.** Let $\mathfrak g$ be a complex semisimple Lie algebra with Cartan subalgebra $\mathfrak h$. Let $Z$ be the center of $U(\mathfrak g)$, and write $\chi_\lambda$ for the infinitesimal character at the shifted parameter $\lambda\in\mathfrak h^*$. Suppose a finite-dimensional $\mathfrak g$-module $E$ has a Cartan weight basis indexed by $I$, with weights $\mu_i$. For each $z\in Z$ there exists a polynomial $q_z\in Z[X]$ satisfying
-$$
+```math
 \chi_\lambda(q_z)(X)=\prod_{i\in I}\bigl(X-\chi_{\lambda+\mu_i}(z)\bigr)
-$$
+```
 for all $\lambda$, where $\chi_\lambda$ is applied to the coefficients.
 
 The universal diagonal action is the map $J_E\colon U(\mathfrak g)\to\mathrm{End}_{\mathbb C}(E)\otimes U(\mathfrak g)$ sending $x\in\mathfrak g$ to $d_E(x)\otimes 1+1\otimes x$. Evaluate $q_z$ at $J_E(z)$ with its coefficients acting on the second factor. On $E\otimes V$, for a module $V$ of infinitesimal character $\chi_\lambda$, this element acts as $\chi_\lambda(q_z)$ evaluated at the diagonal action of $z$.

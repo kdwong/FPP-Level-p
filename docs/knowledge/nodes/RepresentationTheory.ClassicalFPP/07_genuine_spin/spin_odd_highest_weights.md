@@ -34,11 +34,15 @@ verification:
 
 Let $V$ be a nonzero finite-dimensional complex vector space and let
 
-$$A:\mathrm{Cl}^{0}(Q_{\mathbb C})\longrightarrow\mathrm{End}_{\mathbb C}(V)$$
+```math
+A:\mathrm{Cl}^{0}(Q_{\mathbb C})\longrightarrow\mathrm{End}_{\mathbb C}(V)
+```
 
 be a surjective unital algebra homomorphism. The restriction of $A$ to the real compact Spin group has a highest vector of weight
 
-$$\left(\tfrac12,\ldots,\tfrac12\right).$$
+```math
+\left(\tfrac12,\ldots,\tfrac12\right).
+```
 
 In particular, this is the highest weight of the original odd spin representation on $\bigwedge^\bullet\mathbb C^b$, with its original action. In dimension one, the Cartan-coordinate set and positive-root set are empty; every nonzero vector in a nonzero smooth representation is a highest vector.
 
