@@ -318,38 +318,53 @@ J\preceq\mathrm{Ind}_P^{\mathrm{Sp}(s+m,s)}
 
 ### 8. Normalized standard intertwining operators
 
-**Statement.** Let $`P,Q,R`$ be associated parabolics with common Levi $`M`$. Use the compatible normalizations for (a) the [split flags](../../../lean/ClassicalFPP/SplitKnappSteinValues.lean#L171) of §4, (b) the quaternionic symplectic flags of §5 and (c) the integral orthogonal flags of §6. Write $`I_P(\nu)=I_P^G(Z,\nu)`$ and $`A_{Q\mid P}(\nu):I_P(\nu)\to I_Q(\nu)`$ for the normalized intertwining operator. Then
+**Statement.** Let $`P,Q,R`$ be associated parabolics with common Levi $`M`$ and coefficient $`Z`$. For (a) [split symplectic flags](../../../lean/ClassicalFPP/SplitKnappSteinValues.lean#L171) (§4), (b) quaternionic symplectic flags (§5) and (c) integral orthogonal flags (§6), use the compatibly normalized operators
+
+```math
+A_{Q\mid P}(\nu):I_P^G(Z,\nu)\longrightarrow I_Q^G(Z,\nu).
+```
+
+**Regularity on the closed chamber.**
 
 ```math
 \mathrm{Re}\,\nu(\alpha^\vee)\ge0
 \quad(\mathfrak g_\alpha\subseteq\mathfrak n_P\cap\overline{\mathfrak n}_Q)
-\quad\Longrightarrow\quad A_{Q\mid P}(\nu)\ \text{is regular}.
+\quad\Longrightarrow\quad A_{Q\mid P}\text{ is regular at }\nu .
 ```
 
-At a common regular parameter, suppressing $`\nu`$,
+In the identities below, take a common regular value of $`\nu`$.
+
+**Composition.**
 
 ```math
 A_{P\mid P}=1,\qquad A_{R\mid Q}A_{Q\mid P}=A_{R\mid P}.
 ```
 
-For the rank-one restrictions $`R_P,R_Q`$ and the corresponding rank-one operator $`B_u`$ at the restricted parameter $`u`$,
+**Rank-one reduction.** Along any shortest chain of adjacent parabolics $`P=P_0,\ldots,P_r=Q`$,
+
+```math
+\boxed{A_{Q\mid P}=A_{P_r\mid P_{r-1}}\cdots A_{P_1\mid P_0}} .
+```
+
+For adjacent $`P,Q`$, let $`R_P,R_Q`$ denote restriction to the rank-one Levi and $`B_u`$ its intertwiner at the restricted parameter $`u`$. Then
 
 ```math
 R_Q A_{Q\mid P}=B_u R_P .
 ```
 
-For induction in stages, let $`U_0,U'_0`$ be the inner inductions at zero, $`u_0:U_0\xrightarrow{\sim}U'_0`$ their identification and $`F,F'`$ the outer induction functors. Write
+**Induction in stages.** Identify the inner inductions at zero by $`u_0:U_0\xrightarrow{\sim}U'_0`$. For the outer induction functors $`F,F'`$ and their standard operators $`B_V:F(V)\to F'(V)`$,
 
 ```math
-e:I_P(\nu)\xrightarrow{\sim}F(U_0),\qquad
-e':F'(U'_0)\xrightarrow{\sim}I_{\bar P}(\nu).
+U_0=\bigoplus_j T_j
+\quad\Longrightarrow\quad
+\boxed{B_{U_0}=\bigoplus_j B_{T_j}} .
 ```
 
-For each simple summand $`i:T\hookrightarrow U_0`$, the compatible outer operators $`B_V:F(V)\to F'(V)`$, $`V=U_0,T`$, satisfy the [restriction identities](../../../lean/AlgebraicFPP/IntegralInnerOpposition.lean#L58)
+Under the stage isomorphisms $`I_P^G(Z,\nu)\simeq F(U_0)`$ and $`I_{\bar P}^G(Z,\nu)\simeq F'(U'_0)`$, [each irreducible summand](../../../lean/AlgebraicFPP/IntegralInnerOpposition.lean#L58) $`i:T\hookrightarrow U_0`$ satisfies
 
 ```math
 B_{U_0}F(i)=F'(i)B_T,\qquad
-A_{\bar P\mid P}(\nu)e^{-1}F(i)=e'F'(u_0 i)B_T .
+A_{\bar P\mid P}F(i)=F'(u_0 i)B_T .
 ```
 
 **References.**
@@ -413,18 +428,26 @@ The degrees $`+1`$ and $`-1`$ have the same scalar $`c_T`$.
 
 ### 10. The positive standard image
 
-**Statement.** Let $`P=LN`$ be the parabolic of entry 8(a), $`T`$ a simple tempered summand of the inner induction at zero, and $`\nu`$ strictly positive on $`N`$. Put
+**Statement.** For the outer parabolic $`P=LN`$ of [entry 8(a)](#8-normalized-standard-intertwining-operators), take an irreducible tempered summand $`T`$ of the inner induction at zero and a real exponent $`\nu`$ strictly positive on $`N`$. Put
 
 ```math
 X=I_P^G(T,\nu),\qquad
 0\ne B\in\mathrm{Hom}_G\bigl(X,I_{\bar P}^G(T,\nu)\bigr).
 ```
 
-Write $`\widehat K(Y)`$ for the compact types occurring in $`Y`$. For every simple quotient $`q:X\twoheadrightarrow Y`$, the [positive standard image](../../../lean/ClassicalFPP/SectionThreeAlgebraicTemperedSelection.lean#L326) satisfies
+The image of $`B`$ is the [Langlands quotient](../../../lean/ClassicalFPP/SectionThreeAlgebraicTemperedSelection.lean#L326) $`J(T,\nu)`$, the unique irreducible quotient of $`X`$. For every irreducible quotient $`q:X\twoheadrightarrow Y`$,
 
 ```math
-\ker q=\ker B,\qquad Y\simeq\mathrm{im}\,B,\qquad
-\mathcal L(X)\subseteq\widehat K(Y).
+\ker q=\ker B,\qquad
+\boxed{Y\simeq J(T,\nu)\simeq X/\ker B\simeq\mathrm{im}\,B}.
+```
+
+Every lowest $`K`$-type of $`X`$ survives.
+
+```math
+\mathcal L(X)\ne\varnothing,\qquad
+\delta\in\mathcal L(X)\quad\Longrightarrow\quad
+0<[J(T,\nu):\delta]_K<\infty .
 ```
 
 **References.**
