@@ -1,12 +1,13 @@
 import SharedGK.Modules.Basic
 import AlgebraicFPP.ClassicalReferences
+import AlgebraicFPP.GeneralLinearProposition
 
 /-! Printed statements and dependencies for the classical cases.
 The explicit hypotheses and the external axioms are recorded separately. -/
 
 set_option Elab.async false
 set_option pp.fullNames true
-set_option pp.proofs false
+set_option pp.proofs true
 set_option maxHeartbeats 800000
 
 #print ClassicalFPP.SectionSix.External.hermitian_involution
@@ -34,6 +35,11 @@ set_option maxHeartbeats 800000
 #check ClassicalFPP.ABPTV.descent_of_genuine_data
 #check ClassicalFPP.ABPTV.theorem11_of_genuine_and_classical_data
 #check ClassicalFPP.ABPTV.corollary102_of_genuine_and_classical_data
+#check ClassicalFPP.SectionNine.lemma91_real
+#check ClassicalFPP.SectionNine.lemma91_quaternionic
+#check ClassicalFPP.SectionNine.lemma91_complex
+#check ClassicalFPP.ABPTV.proposition92_real
+#check ClassicalFPP.ABPTV.proposition92_quaternionic
 #check ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_real_linear_case
 #check ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_quaternionic_linear_case
 #check ClassicalFPP.ABPTV.theorem11_of_genuine_data
@@ -81,6 +87,11 @@ set_option maxHeartbeats 800000
 #print axioms ClassicalFPP.ABPTV.descent_of_genuine_data
 #print axioms ClassicalFPP.ABPTV.theorem11_of_genuine_and_classical_data
 #print axioms ClassicalFPP.ABPTV.corollary102_of_genuine_and_classical_data
+#print axioms ClassicalFPP.SectionNine.lemma91_real
+#print axioms ClassicalFPP.SectionNine.lemma91_quaternionic
+#print axioms ClassicalFPP.SectionNine.lemma91_complex
+#print axioms ClassicalFPP.ABPTV.proposition92_real
+#print axioms ClassicalFPP.ABPTV.proposition92_quaternionic
 #print axioms ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_real_linear_case
 #print axioms ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_quaternionic_linear_case
 #print axioms ClassicalFPP.ABPTV.theorem11_of_genuine_data
