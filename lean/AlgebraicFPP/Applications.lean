@@ -7,6 +7,8 @@ import AlgebraicFPP.SpinPrincipalProjection
 import AlgebraicFPP.IntegralSpectrumOrder
 import AlgebraicFPP.PlaneParitySpaces
 import AlgebraicFPP.SpinOppositionSelection
+import AlgebraicFPP.VoganLeviComparison
+import AlgebraicFPP.VoganSmallTypes
 
 /-! Dependencies of the principal results in Sections 1–10, including the auxiliary
 lemmas for each family. The hypotheses of the conditional results remain explicit. -/
@@ -173,6 +175,10 @@ lemmas for each family. The hypotheses of the conditional results remain explici
 #print axioms ClassicalFPP.SectionNine.lemma91_quaternionic
 
 -- 9.2
+#print axioms ClassicalFPP.SectionNine.Rows.RealChange.vogan_row
+#print axioms ClassicalFPP.SectionNine.TypeC.Change.vogan_row
+#print axioms ClassicalFPP.SectionNine.negativeIndexAtLeast_of_vogan
+#print axioms ClassicalFPP.SectionNine.VoganFactorTransfer.of_levi
 #print axioms ClassicalFPP.SectionNine.TypeBD.Matrices.proposition92_real_of_inducing_spectrum
 #print axioms ClassicalFPP.SectionNine.TypeC.Matrices.proposition92_quaternionic_of_inducing_spectrum
 #print axioms ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_real
