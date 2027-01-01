@@ -1,6 +1,7 @@
 import SharedGK.Modules.Basic
 import AlgebraicFPP.ClassicalReferences
 import AlgebraicFPP.GeneralLinearProposition
+import AlgebraicFPP.RealTwoProposition
 
 /-! Printed statements and dependencies for the classical cases.
 The explicit hypotheses and the external axioms are recorded separately. -/
@@ -30,6 +31,7 @@ set_option maxHeartbeats 800000
 #print ClassicalFPP.ABPTV.External.split_correspondence
 #print ClassicalFPP.ABPTV.External.quaternionic_integrals
 #print ClassicalFPP.ABPTV.External.symplectic_correspondence
+#print ClassicalFPP.ABPTV.External.real_two_correspondence
 
 #check ClassicalFPP.SectionSix.integral_projection
 #check ClassicalFPP.ABPTV.real_orthogonal_labels
@@ -46,6 +48,8 @@ set_option maxHeartbeats 800000
 #check ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_quaternionic_linear_case
 #check ClassicalFPP.ABPTV.theorem11_of_genuine_data
 #check ClassicalFPP.ABPTV.corollary102_of_genuine_data
+#check ClassicalFPP.ABPTV.proposition92_real_lines
+#check ClassicalFPP.ABPTV.proposition92_real_two
 
 #print axioms ClassicalFPP.OrdinaryGrading.BlockAxes.IntegralFormula.factors
 #print axioms ClassicalFPP.OrdinaryGrading.OrthogonalAxes.LineAxes.AssociatedIntegrals.operators
@@ -128,3 +132,8 @@ set_option maxHeartbeats 800000
 #print axioms ClassicalFPP.SectionNine.negativeIndexAtLeast_of_vogan
 #print axioms ClassicalFPP.ABPTV.theorem11_of_genuine_data
 #print axioms ClassicalFPP.ABPTV.corollary102_of_genuine_data
+#print axioms ClassicalFPP.ABPTV.RealTwo.half_sum
+#print axioms ClassicalFPP.ABPTV.RealTwo.proper_of_plane
+#print axioms ClassicalFPP.ABPTV.proposition92_real_lines
+#print axioms ClassicalFPP.ABPTV.RealTwo.no_planes
+#print axioms ClassicalFPP.ABPTV.proposition92_real_two
