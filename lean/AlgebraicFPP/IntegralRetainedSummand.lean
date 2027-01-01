@@ -1,5 +1,6 @@
 import SharedGK.Modules.Basic
 import AlgebraicFPP.IntegralChosenFactor
+import AlgebraicFPP.PlaneOrthogonalFactor
 import AlgebraicFPP.SignatureTailSummand
 import AlgebraicFPP.Symplectic.SelectedParameter
 
@@ -76,7 +77,7 @@ local notation "Ht" => signatureChosenPositiveElement (Fin ε) (Fin δ)
 
 /-- When the vanishing coordinates of the grading form the tails in both rows,
 the corresponding simple factor has the two original tails as its compact weight. -/
-theorem retained_integral_summand
+theorem retained_integral_factor
     (K : ABPTV.CompactRealization A₀) (hp : HasSignatureAction P)
     (R : SpinTorus D (Basis.ofEquivFun (coords)))
     (hpos : D.positiveElement = signatureChosenPositiveElement (Fin ε) (Fin δ) P D hθ hD)
@@ -94,6 +95,8 @@ theorem retained_integral_summand
       Simple Y ∧ τ.Occurs (ABPTV.inCoordinates R₁ Y).coaction ∧
       D₁.IsHighestWeight τ (integralRows f (tailWeight α hr) (tailWeight β ht)) ∧ TailProjection (ec) f p hr ht ∧
       CoveredFactor D X μ (integralRows (ec) α β) h23 D₁ p (integralRows f (tailWeight α hr) (tailWeight β ht))
+        (P₁.pairCoordinatesConjugation hP₁) (ABPTV.inCoordinates R₁ Y) ∧
+      IsOrthogonalFactor P Q hr ht (Z).inducing
         (P₁.pairCoordinatesConjugation hP₁) (ABPTV.inCoordinates R₁ Y) ∧
       ChosenIntegralFactor P Q hr ht α β s (C.fineParameter I h23 - Q.rhoU)
         (P₁.pairCoordinatesConjugation hP₁) (ABPTV.inCoordinates R₁ Y) ∧
@@ -121,11 +124,38 @@ theorem retained_integral_summand
       e hL hM p hp' hpos hpos₁ hN₁ (generated_connected (U₁)) (generated_connected (U₂))
       hi (integralRows f (tailWeight α hr) (tailWeight β ht)) hwt
   refine ⟨P₁,R₁,hP₁,hθ₁,D₁,hD₁,Y,τ,p,hp₁,hN₁,hpos₁,hR,hY,ho,hτ,tail,fac,
-    .of_selected hθ D C hD I h23 hw rfl M hW e hL hM,?_⟩
+    .intro M e hL hM,.of_selected hθ D C hD I h23 hw rfl M hW e hL hM,?_⟩
   apply signature_tail_character P Q hr ht M hW (C.selected_fine_character I h23)
   intro x
   rw [hL]
   exact (congrArg (fun y ↦ ((φ) y).val.submatrix (j₀) (j₀)) (add_zero (e x).val)).trans (hM x)
 
+theorem retained_integral_summand
+    (K : ABPTV.CompactRealization A₀) (hp : HasSignatureAction P)
+    (R : SpinTorus D (Basis.ofEquivFun (coords)))
+    (hpos : D.positiveElement = signatureChosenPositiveElement (Fin ε) (Fin δ) P D hθ hD)
+    (hμ : I.lowestType = μ) (hw : I.weight = integralRows (ec) α β)
+    (hx : ∀ i, (ec) (.inl i) C.compactGrading = 0 ↔ a - r ≤ i.val)
+    (hy : ∀ i, (ec) (.inr i) C.compactGrading = 0 ↔ b - t ≤ i.val) :
+    ∃ (P₁ : CartanPair (A₁) (l₀)) (R₁ : P₁.pairCoordinates.Presentation)
+      (hP₁ : P₁.AdjointDefinedOverReal) (hθ₁ : P₁.theta = (θ₁))
+      (D₁ : CompactWeightData P₁) (hD₁ : D₁.h = (Ct) P₁)
+      (Y : HC.{0} R₁.pair) (τ : CompactType (A₁)) (p : D.h →ₗ[ℂ] D₁.h),
+      let f := (s.tail hr ht).basis ((Yt) P₁ D₁ hθ₁ hD₁)
+      HasSignatureAction P₁ ∧ D₁.HasKillingNorm ∧
+      D₁.positiveElement = (Ht) P₁ D₁ hθ₁ hD₁ ∧
+      Nonempty (SpinTorus D₁ (Basis.ofEquivFun ((Tt) P₁ D₁ hθ₁ hD₁))) ∧
+      Simple Y ∧ τ.Occurs (ABPTV.inCoordinates R₁ Y).coaction ∧
+      D₁.IsHighestWeight τ (integralRows f (tailWeight α hr) (tailWeight β ht)) ∧ TailProjection (ec) f p hr ht ∧
+      CoveredFactor D X μ (integralRows (ec) α β) h23 D₁ p (integralRows f (tailWeight α hr) (tailWeight β ht))
+        (P₁.pairCoordinatesConjugation hP₁) (ABPTV.inCoordinates R₁ Y) ∧
+      ChosenIntegralFactor P Q hr ht α β s (C.fineParameter I h23 - Q.rhoU)
+        (P₁.pairCoordinatesConjugation hP₁) (ABPTV.inCoordinates R₁ Y) ∧
+      HasTailCharacter P Q hr ht (C.fineParameter I h23 - Q.rhoU) (ABPTV.inCoordinates R₁ Y).action := by
+  obtain ⟨P₁,R₁,hP₁,hθ₁,D₁,hD₁,Y,τ,p,hp₁,hN₁,hpos₁,hR,hY,ho,hτ,tail,fac,_,chosen,hχ⟩ :=
+    retained_integral_factor P hθ D Q C hD hr ht s h23 I K hp R hpos hμ hw hx hy
+  exact ⟨P₁,R₁,hP₁,hθ₁,D₁,hD₁,Y,τ,p,hp₁,hN₁,hpos₁,hR,hY,ho,hτ,tail,fac,chosen,hχ⟩
+
+#print axioms retained_integral_factor
 #print axioms retained_integral_summand
 end ClassicalFPP.SectionSix
