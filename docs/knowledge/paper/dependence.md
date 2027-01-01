@@ -46,7 +46,7 @@ The [orthogonal descent](../../../lean/AlgebraicFPP/ClassicalSignatureTransfer.l
 
 ## From the external statements to the conclusions
 
-The [mathematical justifications](Justification.md) specify the changes of coordinates, including the difference between the exponent and the first complex parameter. In §9 the external signature comparison concerns the whole Levi. Tensoring with positive lowest lines gives the single-factor inequality. The compact restriction to the positive component is deduced from the full plane induction, including when the list contains degree-one limit planes.
+For the spherical complex case, [entry 3(b)](admissions.md#3-the-complex-classical-case-and-its-spherical-specialization) uses the parameter $`\xi=\nu/2`$, where $`\nu`$ is the exponent. In §9 the external signature comparison concerns the whole Levi. Tensoring with positive lowest lines gives the single-factor inequality. The compact restriction to the positive component is deduced from the full plane induction, including when the list contains degree-one limit planes.
 
 The [external statements](../../../lean/verification/axiom-statements.txt), [principal theorem statements](../../../lean/verification/theorem-statements.txt) and [axiom dependencies](../../../lean/verification/dependencies.txt) are the outputs of [ExternalChecks](../../../lean/AlgebraicFPP/ExternalChecks.lean). The first file prints the names and types of the nineteen axioms. The catalogue links each type to the definition of its proposition. To display the statements and dependencies in the present source layout, run `lake build +AlgebraicFPP.ExternalChecks` from `lean/`.
 

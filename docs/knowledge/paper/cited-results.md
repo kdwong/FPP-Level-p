@@ -1,6 +1,6 @@
 # Citations by manuscript application
 
-The [catalogue of assumptions](admissions.md) gives the current Lean axioms, with their [justifications](Justification.md) and [dependencies](dependence.md). The numbering below follows the manuscript application index used in the paper blueprint. It is independent of the numbering in the catalogue.
+The [catalogue of assumptions](admissions.md) lists the Lean axioms and their [dependencies](dependence.md). The numbering below follows the manuscript application index used in the paper blueprint. It is independent of the numbering in the catalogue.
 
 <details>
 <summary>Results cited by manuscript application</summary>
