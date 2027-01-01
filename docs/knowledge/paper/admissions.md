@@ -435,23 +435,34 @@ Write $`\widehat K(Y)`$ for the compact types occurring in $`Y`$. For every simp
 
 ### 11. Unitary induction on a face
 
-**Statement.** For the unitary coefficient $`Z`$ of [§6](06.md), let $`L_y`$ be the Levi subgroup obtained by grouping the equal exponents on the [face](../../../lean/AlgebraicFPP/PrincipalFixedRoots.lean#L18) of entry 8(c). Put
+**Statement.** Let $`L_y`$ be the Levi subgroup for equal exponents on a [face](../../../lean/AlgebraicFPP/PrincipalFixedRoots.lean#L18) of [§6](06.md). For the unitary coefficient $`(Z,H)`$ and Haar probability measure on $`K_y=K\cap L_y`$, normalized induction at zero gives
 
 ```math
-K_y=K\cap L_y,\qquad
-\mathfrak l_y=\mathrm{Lie}(L_y)_{\mathbb C},\qquad
-U_y=I_{P\cap L_y}^{L_y}(Z,0).
+U_y=I_{P\cap L_y}^{L_y}(Z,0),\qquad \mathfrak l_y=\mathrm{Lie}(L_y)_{\mathbb C},
 ```
 
-The induction $`U_y`$ carries a positive definite invariant Hermitian form. With respect to this form, for every $`(\mathfrak l_y,K_y)`$-submodule $`V\subseteq U_y`$, [orthogonal splitting and finite dimensionality](../../../lean/AlgebraicFPP/IntegralUnitaryCommutant.lean#L24) give
+```math
+B_y(f,g)=\int_{K_y} H(f(k),g(k))\,dk .
+```
+
+The invariant form $`B_y`$ is positive definite. For some pairwise inequivalent irreducible unitary $`(\mathfrak l_y,K_y)`$-modules $`U_i`$ and integers $`m_i>0`$,
 
 ```math
-U_y=V\oplus V^\perp,\qquad
-\dim_{\mathbb C}\mathrm{End}_{(\mathfrak l_y,K_y)}(U_y)<\infty .
+U_y\simeq\bigoplus_{i=1}^{r}U_i^{\oplus m_i},
+\qquad
+\dim_{\mathbb C}\mathrm{End}_{(\mathfrak l_y,K_y)}(U_y)
+=\sum_{i=1}^{r}m_i^2<\infty .
+```
+
+For [every submodule](../../../lean/AlgebraicFPP/IntegralUnitaryCommutant.lean#L24) $`V\subseteq U_y`$,
+
+```math
+U_y=V\oplus V^\perp .
 ```
 
 **References.**
 
+- D. A. Vogan, Jr., [*The unitary dual of GL(n) over an archimedean field*](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=28), Invent. Math. **83** (1986), 449–505, Proposition 10.5(b), p. 476.
 - A. W. Knapp and E. M. Stein, [*Intertwining operators for semisimple groups, II*](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=66), Invent. Math. **60** (1980), 9–84, §§1 and 13, in particular Theorem 13.4.
 
 **Lean.** [External assumption](../../../lean/AlgebraicFPP/IntegralOrdinaryReferences.lean#L29 "ClassicalFPP.SectionSix.External.unitary_induction") · [Statement](../../../lean/AlgebraicFPP/IntegralDiscreteFlags.lean#L76) · [Printed type](../../../lean/verification/axiom-statements.txt#L3)
@@ -460,24 +471,24 @@ U_y=V\oplus V^\perp,\qquad
 
 ### 12. The full Levi correspondence
 
-**Statement.** In the cases (a) $`\mathrm{GL}(N,\mathbb R)`$ with $`N\ge3`$, (b) $`\mathrm{GL}(n,\mathbb H)`$ and (c) $`\mathrm{GL}(2,\mathbb R)/\mathbb R_{>0}`$ of [§9](09.md), let $`(Y,H)`$ be the [full Levi correspondent](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=20) of $`(V,B)`$ at the lowest compact type $`\delta`$. For a degree $`k`$ of multiplicity $`n_k\ge2`$, let $`J_k`$ be the simple spherical factor after removal of its character. Normalize its Hermitian form $`H_k`$ to be positive on the fixed line.
-
-For a compact type $`\tau`$, write $`q_\tau(V,B)`$ for the negative index of the form $`m_\tau`$ on the multiplicity space, defined using an invariant positive definite form $`p_\tau`$ on $`\tau`$ by
+**Statement.** Let $`(V,B)`$ be an irreducible Hermitian $`G`$-module of real infinitesimal character with lowest $`K`$-type $`\delta`$, where
 
 ```math
-B(fv,gw)=m_\tau(f,g)\,p_\tau(v,w)
-\qquad(f,g\in\mathrm{Hom}_K(\tau,V),\quad v,w\in\tau).
+G=\begin{cases}
+\mathrm{GL}(N,\mathbb R),\ N\ge3 &\text{(a)},\\
+\mathrm{GL}(n,\mathbb H) &\text{(b)},\\
+\mathrm{GL}(2,\mathbb R)/\mathbb R_{>0} &\text{(c)}.
+\end{cases}
 ```
 
-Let $`\sigma_k`$ be the ambient neighbour of $`\delta`$ and $`\omega_k`$ its corresponding Levi type. Then
+Let $`(Y,H)`$ be the [full Levi correspondent](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=20) at $`\delta`$, with lowest type $`\delta_L`$. For each degree $`k`$ of multiplicity $`n_k\ge2`$, let $`(J_k,H_k)`$ be the spherical factor after removing its character twist, and $`K_k`$ its maximal compact subgroup. Normalize by
 
 ```math
-\bigl(\exists\,v\in V(\delta),\ B(v,v)>0\bigr)
-\quad\Longrightarrow\quad
-\boxed{q_{\sigma_k}(V,B)\ge q_{\omega_k}(Y,H)\ge q_{\tau_k}(J_k,H_k)} .
+\bigl(\exists\,v\in V(\delta),\ B(v,v)>0\bigr),\qquad
+H|_{Y(\delta_L)}>0,\qquad H_k|_{J_k^{K_k}}>0 .
 ```
 
-The first inequality is the [full Levi comparison](../../../lean/AlgebraicFPP/VoganSphericalBlock.lean#L43). The second is the [tensor product inequality](../../../lean/AlgebraicFPP/VoganSphericalBlock.lean#L71). The compact type $`\tau_k`$ on the spherical factor has highest weight
+For the compact type $`\tau_k`$ of [Lemma 9.1](09.md#L11),
 
 ```math
 \mathrm{hw}(\tau_k)=
@@ -486,6 +497,20 @@ The first inequality is the [full Levi comparison](../../../lean/AlgebraicFPP/Vo
 (1,0^{n_k-2},-1)&\mathrm{GL}(n_k,\mathbb C),\\
 (1,1,0^{n_k-2})&\mathrm{GL}(n_k,\mathbb H).
 \end{cases}
+```
+
+Write $`q_\tau`$ for the negative index on the multiplicity space of $`\tau`$. For the [real](../../../lean/AlgebraicFPP/VoganSelectedRow.lean#L30) or [quaternionic](../../../lean/AlgebraicFPP/VoganSelectedRow.lean#L74) neighbour $`\sigma_k\subseteq\delta\otimes\mathfrak p`$ and its corresponding Levi type $`\omega_k`$,
+
+```math
+\boxed{q_{\sigma_k}(V,B)\ge q_{\omega_k}(Y,H)\ge q_{\tau_k}(J_k,H_k)} .
+```
+
+The [first inequality](../../../lean/AlgebraicFPP/VoganSphericalBlock.lean#L43) is [Vogan’s Proposition 10.2(b)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=27). The [second](../../../lean/AlgebraicFPP/VoganSphericalBlock.lean#L71) follows by tensoring with positive lowest lines. Thus in [§9](09.md#L21),
+
+```math
+q_{\tau_k}(J_k,H_k)>0
+\quad\Longrightarrow\quad q_{\sigma_k}(V,B)>0
+\quad\Longrightarrow\quad B|_{V_{\le\mathfrak p}}\ \text{is indefinite}.
 ```
 
 **References.**
