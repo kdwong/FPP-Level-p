@@ -659,6 +659,16 @@ Suppose next that some but not all contents vanish. On the selected Levi the [or
 
 The [ordinary correspondence](../AlgebraicFPP/PrincipalCorrespondence.lean) includes passage to dominant Langlands order for the prescribed module. The [normalized integral hypothesis](../AlgebraicFPP/PrincipalFactors.lean) uses the compact realization, with the rank-one comparison on each crossed wall, the zero-parameter commuting algebra and the Langlands image on a selected summand. These are explicit formulations of the inputs associated with items 2, 5, 13 and 14 in the catalogue. The identification with these references must include the indicated ordering, orientation and normalization.
 
+## Ordered operators for the integral case of §6
+
+**Definition.** A block is a real line or one of the two-dimensional real spaces carrying a discrete-series parameter. Write $m_i$ for its dimension. Use the [sum of its split axes](../AlgebraicFPP/IntegralFlagFrame.lean) as the split generator of the block. In these coordinates the determinant character of exponent $z_i$ has differential $m_i z_i$ on that generator.
+
+**Proposition.** Assume the [normalized integrals on the closed cone](../AlgebraicFPP/IntegralFlagIntegrals.lean), their [single-wall action](../AlgebraicFPP/IntegralFlagComplementary.lean) on the compact types of the detecting columns, and the positive-image and tempered decomposition hypotheses of [induction in stages](../AlgebraicFPP/IntegralFlagOnFace.lean). For every admissible deformation the compact identifications give the ordered product on these types.
+
+**Proof.** The [coroot calculation](../AlgebraicFPP/IntegralFlagRegular.lean) shows that the whole ray belongs to the appropriate cones. The [active crossings](../AlgebraicFPP/IntegralFlagActive.lean) are two-line, line-plane or end crossings. In equal dimensions the formal end crossing has [no corresponding restricted root](../AlgebraicFPP/IntegralFlagMissingShort.lean), so the reverse integral is regular and [inverts the forward map](../AlgebraicFPP/IntegralFlagInverse.lean). Crossings with constant parameter give the [fixed part of the operator](../AlgebraicFPP/IntegralFlagFixed.lean). The [positive-image comparison](../AlgebraicFPP/IntegralFlagOnFace.lean) therefore gives the [ordered product](../AlgebraicFPP/IntegralFlagProduct.lean) on every required compact type. $\square$
+
+The single-wall action and the choice of inducing data for each integral representation remain hypotheses of this proposition.
+
 ## Scope after the genuine principal images
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
