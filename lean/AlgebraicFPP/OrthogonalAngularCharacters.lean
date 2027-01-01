@@ -73,6 +73,7 @@ def OrthogonalAngularCharacters : Prop :=
         (Function.Bijective f ∨ Function.Bijective fun v ↦
           (f v,f (Z.obj.compactAction F.cover.cosets.r v))) →
         (T.label μ).Occurs (inCoordinates R Z).coaction →
+        (∃ B : (inCoordinates R Z).InvariantHermitianForm F.conjugation, B.toForm.Nondegenerate) →
         HermitianSpectralTransfer R ha L hE hn hN K hP hk T X hm F Z f
 
 theorem OrthogonalAngularCharacters.angular (h : OrthogonalAngularCharacters) :
@@ -81,8 +82,8 @@ theorem OrthogonalAngularCharacters.angular (h : OrthogonalAngularCharacters) :
   obtain ⟨A₁,l,W,hA,hB,hl,ha,hw,hm,S,R,σ,T,ι,Γ,hdet,hbr,hiso,hk',hΓ,hi,hr,hp,hf⟩ :=
     h hn hN P K hP hk D C d hD ht hs hd
   refine ⟨A₁,l,W,hA,hB,hl,ha,hw,hm,S,R,σ,T,ι,Γ,hdet,hbr,hiso,hk',hΓ,hi,hr,hp,?_⟩
-  intro E L hE F hc hcon hL X hX H hH η hχ hno δ μ hμ hn' hδ hwt Z f hsZ hlZ hb ho
+  intro E L hE F hc hcon hL X hX H hH η hχ hno δ μ hμ hn' hδ hwt Z f hsZ hlZ hb ho hform
   exact spectral_transfer_of_hermitian_factors R K.linearlyReductive L hE hn hN K hP hk T
-    X hμ F Z f (hf L hE F hc hcon hL X hX H hH η hχ hno δ μ hμ hn' hδ hwt Z f hsZ hlZ hb ho)
+    X hμ F Z f (hf L hE F hc hcon hL X hX H hH η hχ hno δ μ hμ hn' hδ hwt Z f hsZ hlZ hb ho hform)
 
 end ClassicalFPP.ABPTV

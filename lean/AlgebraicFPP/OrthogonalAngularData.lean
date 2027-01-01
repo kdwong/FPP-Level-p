@@ -74,6 +74,7 @@ def OrthogonalAngularData : Prop :=
         (Function.Bijective f ∨ Function.Bijective fun v ↦
           (f v,f (Z.obj.compactAction F.cover.cosets.r v))) →
         (T.label μ).Occurs (inCoordinates R Z).coaction →
+        (∃ B : (inCoordinates R Z).InvariantHermitianForm F.conjugation, B.toForm.Nondegenerate) →
         SpectralTransfer R ha L hE hn hN K hP hk T X hm F Z f
 
 end ClassicalFPP.ABPTV

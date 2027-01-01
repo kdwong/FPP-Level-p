@@ -27,7 +27,9 @@ open Matrix SectionSix SectionNine.TypeBD Rows TypeC TypeBD.Matrices
 standard convention for the nonnegative partition weight, the
 two-box Pieri rule, the Hermitian factors of Section 9.2, and
 uniqueness of Langlands data. The negative orientation and the
-identity of real residual lists follow from these assumptions. -/
+identity of real residual lists follow from these assumptions.
+As in Proposition 9.2, the spectral assertion is restricted to full
+modules admitting a nondegenerate invariant Hermitian form. -/
 def OrthogonalLabelCharacters : Prop :=
   ∀ {g : Type} [LieRing g] [LieAlgebra ℝ g] [FiniteDimensional ℝ g]
     [IsSemisimple ℝ g] [IsKilling ℂ (ℂ ⊗[ℝ] g)]
@@ -82,6 +84,7 @@ def OrthogonalLabelCharacters : Prop :=
         (Function.Bijective f ∨ Function.Bijective fun v ↦
           (f v,f (Z.obj.compactAction F.cover.cosets.r v))) →
         (T.label μ).Occurs (inCoordinates R Z).coaction →
+        (∃ B : (inCoordinates R Z).InvariantHermitianForm F.conjugation, B.toForm.Nondegenerate) →
         RealStandardSpectrum R ha L hE hn hN K hP hk T X hm Std F Z
 
 theorem OrthogonalLabelCharacters.characters (h : OrthogonalLabelCharacters) :
@@ -92,11 +95,11 @@ theorem OrthogonalLabelCharacters.characters (h : OrthogonalLabelCharacters) :
   refine ⟨A₁,l,W,hA,hB,hl,ha,hw,hm,S,R,σ,T,ι,Γ,hdet,
     shortBranching_of_labels R K.linearlyReductive ι T C (by omega) hn K hP hk hD d hd he hbr,
     hiso,hk',hΓ,hi,hr,hp,?_⟩
-  intro E L hE F hc hγ hC X hX H hH η hχ hgood δ μ hμ hlen hlo hδ Z f hZ hLie hcover hocc
+  intro E L hE F hc hγ hC X hX H hH η hχ hgood δ μ hμ hlen hlo hδ Z f hZ hLie hcover hocc hform
   obtain ⟨hplane,hchar⟩ := hf L hE F hc hγ hC
   exact RealStandardSpectrum.hermitian R K.linearlyReductive L hE hn hN K hP hk T X hμ F Z f
     hLie hplane hZ
     (by rw [hc]; exact huniq)
-    (hchar X hX H hH η hχ hgood δ μ hμ hlen hlo hδ Z f hZ hLie hcover hocc)
+    (hchar X hX H hH η hχ hgood δ μ hμ hlen hlo hδ Z f hZ hLie hcover hocc hform)
 
 end ClassicalFPP.ABPTV

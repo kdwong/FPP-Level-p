@@ -24,7 +24,7 @@ A [proper weakly good realization](../AlgebraicFPP/LeftRealization.lean) of $X$ 
 
 ## Hypotheses of the reduction
 
-The [reduction to the classical cases](../AlgebraicFPP/Paper.lean) takes the following fourteen propositions as hypotheses. Each link gives the full statement, including the groups, parameters and quantifiers. In particular, the conditions on the projected orthogonal parameters and the ordinary intertwining operators remain hypotheses of the reduction.
+The [reduction to the classical cases](../AlgebraicFPP/Paper.lean) takes the following fourteen propositions as hypotheses. Each link gives the full statement, including the groups, parameters and quantifiers. The [comparison with the cited results](OriginalHypotheses.md) explains why the integral orthogonal case requires descent and why the real linear case requires a test of the reflection before the character comparison. The conditions on the projected orthogonal parameters and the ordinary intertwining operators remain hypotheses of the reduction.
 
 | Case | Hypothesis |
 | --- | --- |
@@ -40,7 +40,7 @@ The [reduction to the classical cases](../AlgebraicFPP/Paper.lean) takes the fol
 | Quaternionic symplectic groups | [Normalized standard intertwining operators on the ordinary modules](../ClassicalFPP/SectionFiveQuaternionicKnappSteinInput.lean#L157) |
 | Quaternionic symplectic groups | [Ordinary correspondence with trivial highest weight on the compact residual factor](../ClassicalFPP/ExternalQuaternionicParameters.lean#L73) |
 | Real orthogonal groups and their compact covers | [Quotient by the full rotation, integral signs on the quotient and genuine images on the cover](../AlgebraicFPP/OrthogonalDescent.lean#L40) |
-| Real linear case | [Character data for the orthogonal labels](../AlgebraicFPP/OrthogonalLabelCharacters.lean#L31) |
+| Real linear case | [Character data for the orthogonal labels when the full module is Hermitian](../AlgebraicFPP/OrthogonalLabelCharacters.lean#L33) |
 | Quaternionic linear case | [Angular characters of the inducing data](../AlgebraicFPP/QuaternionicAngularCharacter.lean#L27) |
 
 ## Theorem 1.1 under the stated hypotheses
@@ -54,7 +54,7 @@ $$
 
 In the compact case one applies the [compact good-range result](../AlgebraicFPP/CompactGoodRange.lean). For the split and quaternionic symplectic cases apply the [split theorem](../AlgebraicFPP/SplitSymplecticTheorem.lean) and the [quaternionic theorem](../AlgebraicFPP/QuaternionicSymplecticTheorem.lean), respectively, with the ordinary correspondences and intertwining hypotheses above. In the real orthogonal case, [separate the two central characters](../AlgebraicFPP/OrthogonalDescent.lean). Apply §7 to genuine modules. By Lemma 10.1, nongenuine modules descend to the orthogonal quotient, where §6 applies. The [proof of this reduction](OrthogonalResidualImages.md#the-reduction-in-the-order-of-the-manuscript) explains why the distinction is necessary. For $\mathrm{SO}^*(2n)$ apply the [quaternionic orthogonal theorem](../AlgebraicFPP/StarOriginalTheorem.lean) with the good-range and unitary summand results.
 
-The [special unitary case](../AlgebraicFPP/SpecialUnitaryLinearForm.lean) follows from the assertion in the prescribed scalar degrees. For the [real](../AlgebraicFPP/RealOriginalTheorem.lean) and [quaternionic](../AlgebraicFPP/QuaternionicOriginalTheorem.lean) linear cases, apply the corresponding character hypotheses and good-range irreducibility. These cases exhaust the alternatives in the real-form reduction. The conclusion is precisely [indefiniteness on the first level](../ClassicalFPP/FirstLevel.lean). $\square$
+The [special unitary case](../AlgebraicFPP/SpecialUnitaryLinearForm.lean) follows from the assertion in the prescribed scalar degrees. In the [real linear case](../AlgebraicFPP/RealOriginalTheorem.lean), apply the [reflection alternative](../AlgebraicFPP/RealFullHermitian.lean#L61). If the connected module already has both signs on the first level, the conclusion follows. Otherwise the full module carries a nondegenerate invariant Hermitian form, so the [spectral comparison](../AlgebraicFPP/RealSpectralTransfer.lean#L65) applies. In the [quaternionic linear case](../AlgebraicFPP/QuaternionicOriginalTheorem.lean) apply the quaternionic character hypothesis and good-range irreducibility. These cases exhaust the alternatives in the real-form reduction. The conclusion is precisely [indefiniteness on the first level](../ClassicalFPP/FirstLevel.lean). $\square$
 
 ## Corollary 10.2
 

@@ -65,6 +65,7 @@ theorem firstLevel_of_spectral_transfer (U : CompactTorusMap D M.axes 1)
         (Function.Bijective f ∨ Function.Bijective fun v ↦
           (f v,f (Z.obj.compactAction F.cover.cosets.r v))) →
         (T.label μ).Occurs (inCoordinates R Z).coaction →
+        (∃ B : (inCoordinates R Z).InvariantHermitianForm F.conjugation, B.toForm.Nondegenerate) →
         SpectralTransfer R ha L hE hn hN K hP hk T X hm F Z f) :
     FirstLevelAssertion ha D M.fullCartan := by
   intro X H Λ hX hH hχ hno hout
