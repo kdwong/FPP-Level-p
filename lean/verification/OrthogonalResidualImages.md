@@ -681,6 +681,18 @@ The restrictions separate sections. Thus the map on each multiplicity space is i
 
 The hypotheses on restrictions refer to the operator before the compact type and the deformation are chosen. They include the local rotation actions, compatibility of the restrictions with the single-wall integral, and the normalization at the least degree. The assertion proves the requisite ranks from these hypotheses.
 
+## The selected quotient and the two compact rows in §6
+
+**Proposition.** Let \(J\) be a simple quotient of the standard module at the initial parameter, and let \(U\) be a lowest compact type of \(J\). Suppose that the zero-parameter commutant, the positive Langlands image property on each simple tempered summand, and the rank restrictions of the preceding calculation hold. Then a fixed summand of the compact picture gives the prescribed image on the ray, with initial member isomorphic to \(J\).
+
+**Proof.** Lift a nonzero map from \(U\) to the standard module along the given quotient. The component maps of the lift have finite support in the [compact multiplicity space](../AlgebraicFPP/IntegralFlagCompactCopy.lean). At least one simple tempered summand has nonzero composite with the quotient, since otherwise the lift would have zero composite. Simplicity makes that composite [surjective](../AlgebraicFPP/IntegralFlagSurjection.lean). The lowest type of the quotient is lowest on the selected summand. The [commutation identity](../AlgebraicFPP/IntegralFlagPositivePieces.lean) identifies the restriction of the operator to this summand. Its compact projector is stationary. The [positive image and rank calculation](../AlgebraicFPP/IntegralFlagSelectedImage.lean) now gives the assertion. \(\square\)
+
+**Lemma.** The two defining representations of the compact rows admit an equivariant projection from the adjoint representation to their tensor product which takes each prescribed split line to its corresponding elementary tensor. Rotations of the free real axes can be chosen to fix the initial isotropic vectors and the other row.
+
+**Proof.** The [two rational row representations](../AlgebraicFPP/IntegralFlagPairedRows.lean) have commuting infinitesimal plane actions. Their invariant bilinear forms follow by connectedness. The [tensor inclusion](../AlgebraicFPP/IntegralFlagInsertion.lean) intertwines each plane generator and hence the whole compact Lie algebra. Reductivity gives a retraction. The action on the [numbered bases](../AlgebraicFPP/IntegralFlagProjection.lean) fixes its normalization on each line. [Real plane rotations](../AlgebraicFPP/IntegralFlagRowRotations.lean) on the complementary axes preserve both vectors of every prescribed pair. \(\square\)
+
+**Remark.** In the case of a central cover, the [position of a shifted type](../AlgebraicFPP/IntegralFlagPositions.lean) is needed only when that type occurs. In [the integral series](../ClassicalFPP/SectionSixOrdinaryData.lean) the direct product construction is retained. The alternative using these positions requires trivial full turns on the original compact planes. This requirement is [independent of orientation](../AlgebraicFPP/IntegralFlagFullTurn.lean), and the [obstruction for a nontrivial full turn](../AlgebraicFPP/SpinResidualObstruction.lean) still holds.
+
 ## Scope after the genuine principal images
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.

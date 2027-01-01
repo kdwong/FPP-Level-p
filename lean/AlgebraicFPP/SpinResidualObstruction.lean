@@ -59,8 +59,18 @@ theorem IntegralDatum.OrdinarySeries.obstruction {M : IntegralDatum}
       (b (.inr (tailIndex (retained_le β (zeroLength α) ε δ) j))))
     (d : M.OrdinarySeries E X μ h23 α β ε δ) : False := by
   cases d with
-  | mk N Z κ S E' hP h24 hsep hc hK hZ hproj hspan hinter D₁ G Y D' e' X₁ X₂ hr
-      left right large small r cartan J₀ F deform =>
+  | positioned N Z κ S E' hP h24 hsep hc hK hZ hproj hspan hinter D₁ G Y D' e' X₁ X₂ hr
+      left right large small r cartan J₀ base _ deform =>
+    rcases base with F | hb
+    case inr =>
+      apply hz
+      apply hb b R (.inl i)
+      · intro k hk
+        rw [PlaneSigns.apply]
+        simp [hk, Ne.symm hk]
+      rw [PlaneSigns.apply]
+      simp only [PlaneSigns.units,Sum.elim_inl,RowSigns.unit]
+      split <;> simp [Units.smul_def]
     apply F.obstruction R hz (.inl i) (.inr (tailIndex (retained_le β (zeroLength α) ε δ) j)) _ _ ha
     · apply (Module.evalEquiv ℂ D'.h).injective
       apply e'.ext

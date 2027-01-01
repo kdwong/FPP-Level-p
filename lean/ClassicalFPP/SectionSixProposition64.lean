@@ -4,6 +4,8 @@ import AlgebraicFPP.HCFirstLevel
 import ClassicalFPP.SectionSixResidualSigns
 import ClassicalFPP.SectionSixFactorTransfer
 import ClassicalFPP.SectionSixTailTransfer
+import ClassicalFPP.SectionSevenCoveredPosition
+import SharedGK.Modules.Basic
 
 /-! Proposition 6.4. From the orthogonal deformation to the first noncompact level. -/
 
@@ -12,6 +14,7 @@ open Langlands.HarishChandra
 open Representation UniversalEnvelopingAlgebra Langlands.RealCoveringGroups
   ClassicalFPP.RationalComodule
 open scoped TensorProduct Classical
+set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 2048
@@ -80,7 +83,7 @@ inductive IntegralDatum.Column.Realization (T : R.Column I)
         (w' : Fin (retainedRank β (zeroLength α) ε δ) → ℤ),
         T.Weights (tailWeight α (SectionFive.zeroLength_le α))
           (smallRow β (zeroLength α) ε δ) ε δ w w' ∧
-        ResidualPosition D₀ X μ (integralRows e α β)
+        SectionSeven.SpinPosition D₀ X μ (integralRows e α β)
           (signedRows e (extendRow α (SectionFive.zeroLength_le α) w)
             (extendRow β (retained_le β (zeroLength α) ε δ) w') - integralRows e α β)
           h23 (P.pairCoordinatesConjugation hP) (J o) U (τ i))
@@ -112,7 +115,14 @@ theorem proposition64
       simp [hy] at hneg
     obtain ⟨w, w', hw, hpos⟩ := loc i hi hocc
     obtain ⟨up, down⟩ := T.extend_neighbors hα hβ hdim hw
-    exact vector_factor_indefinite e hr rule hα hβ hμ hlow H hH up down
-      (hirr o) (hadm o) (.mk κ hsep hc (conjugation_fixes_points hP hK)) hpos signs
+    obtain ⟨θ,hθ,hn⟩ := rule α β μ hα hβ hμ _ _ up down
+    apply hpos.indefinite H hH hlow (hirr o) ((J o).admissible (hadm o))
+      (.mk κ hsep hc (conjugation_fixes_points hP hK)) signs
+    · intro B _ _ Q _ C
+      rw [add_comm, sub_add_cancel]
+      exact compactDominant_of_real_highest C (hr C _ _) hθ
+    rw [add_comm, sub_add_cancel]
+    exact ⟨θ,hθ,hn⟩
 
+#print axioms proposition64
 end ClassicalFPP.SectionSix
