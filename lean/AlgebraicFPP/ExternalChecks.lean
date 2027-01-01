@@ -2,6 +2,7 @@ import SharedGK.Modules.Basic
 import AlgebraicFPP.ClassicalReferences
 import AlgebraicFPP.GeneralLinearProposition
 import AlgebraicFPP.RealTwoProposition
+import AlgebraicFPP.RealPrescribedProposition
 
 /-! Printed statements and dependencies for the classical cases.
 The explicit hypotheses and the external axioms are recorded separately. -/
@@ -50,6 +51,7 @@ set_option maxHeartbeats 800000
 #check ClassicalFPP.ABPTV.corollary102_of_genuine_data
 #check ClassicalFPP.ABPTV.proposition92_real_lines
 #check ClassicalFPP.ABPTV.proposition92_real_two
+#check ClassicalFPP.ABPTV.proposition92_real_prescribed
 
 #print axioms ClassicalFPP.OrdinaryGrading.BlockAxes.IntegralFormula.factors
 #print axioms ClassicalFPP.OrdinaryGrading.OrthogonalAxes.LineAxes.AssociatedIntegrals.operators
@@ -137,3 +139,9 @@ set_option maxHeartbeats 800000
 #print axioms ClassicalFPP.ABPTV.proposition92_real_lines
 #print axioms ClassicalFPP.ABPTV.RealTwo.no_planes
 #print axioms ClassicalFPP.ABPTV.proposition92_real_two
+#print axioms ClassicalFPP.SectionNine.Twisted.reverseSign
+#print axioms ClassicalFPP.SectionNine.Twisted.pull_isotypic
+#print axioms ClassicalFPP.ABPTV.ReflectionPair.determinant_form
+#print axioms ClassicalFPP.SectionNine.determinant_preimage
+#print axioms ClassicalFPP.SectionNine.determinant_signs
+#print axioms ClassicalFPP.ABPTV.proposition92_real_prescribed
