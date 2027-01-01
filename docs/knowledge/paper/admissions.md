@@ -366,43 +366,43 @@ A_{\bar P\mid P}(\nu)e^{-1}F(i)=e'F'(u_0 i)B_T .
 
 ### 9. Relative lowest degrees
 
-**Statement.** For the opposite parabolics $`P_1,P_2`$ of the relative rank-one calculation in $`L_y`$ in [§4](04.md), identify their coefficients by $`j_i:Z_i\xrightarrow{\sim}Z`$. Take a common real exponent $`\nu`$ strictly positive on the radical of $`P_1`$. Put
+**Statement.** For the opposite rank-one parabolics $`P_1,P_2`$ in $`L_y`$ of [§4](04.md), let $`\nu`$ be real and strictly positive on the radical of $`P_1`$. Put
 
 ```math
 I_i=I_{P_i}^{L_y}(Z_i,\nu),\qquad
-e_i:I_i\longrightarrow Z_i,\quad e_i(f)=f(1).
+j_i:Z_i\xrightarrow{\sim}Z,\qquad
+0\ne T\in\mathrm{Hom}_{L_y}(I_1,I_2).
 ```
 
-Let $`W\subseteq I_1`$ be the sum of the [compact subspaces](../../../lean/ClassicalFPP/SplitRankOneCompactTypes.lean#L87) with the following active types and unrestricted remaining factors. For every nonzero intertwiner,
+One normalization fixes all [lowest types](../../../lean/ClassicalFPP/SplitRankOneCompactTypes.lean#L87) below. Write $`W`$ for their sum, with the other factors unrestricted. Before Weyl translation, in the common compact picture,
 
 ```math
-0\ne T\in\mathrm{Hom}_{L_y}(I_1,I_2)
-\quad\Longrightarrow\quad
-\exists\,c_T\in\mathbb C^\times,\qquad
-j_2e_2T|_W=c_T\,j_1e_1|_W .
+\boxed{\exists\,c_T\in\mathbb C^\times,\qquad
+T|_W=c_T\,\mathrm{id}_W,\qquad
+(c_T^{-1}T)|_W=\mathrm{id}_W .}
 ```
 
-**Two lines.** For sign exponents $`b_p,b_q`$ the circle degrees are
+Equivalently,
 
 ```math
+j_2((Tf)(1))=c_T\,j_1(f(1))\qquad(f\in W).
+```
+
+For line parities $`b_p,b_q`$, a plane $`D_k`$ or a [symplectic end](../../../lean/ClassicalFPP/SplitActiveDegrees.lean#L61) of rank $`m`$, the lowest types are
+
+```math
+\begin{aligned}
+\text{Two lines}\quad & \mathrm{SO}(2)\text{ degrees }
 \begin{cases}
-0 & b_p+b_q\equiv0\pmod 2,\\
-\pm1 & b_p+b_q\equiv1\pmod 2 .
-\end{cases}
+0 & b_p+b_q\equiv0\pmod2,\\
+\pm1 & b_p+b_q\equiv1\pmod2.
+\end{cases}\\
+\text{Line and plane}\quad & V_k\in\widehat{\mathrm{SO}(3)},\quad \dim V_k=2k+1.\\
+\text{Symplectic end}\quad & \det^{m+1}\otimes(\mathbb C^{m+1})^*,\quad b_p\equiv m\pmod2.
+\end{aligned}
 ```
 
-**A line and a plane.** For the plane coefficient $`D_{k_i}`$, the active type is
-
-```math
-V_{k_i}\in\widehat{\mathrm{SO}(3)},\qquad \dim V_{k_i}=2k_i+1 .
-```
-
-**Symplectic end.** For a line of parity $`b_p`$ and a symplectic factor of rank $`m`$, the [active type](../../../lean/ClassicalFPP/SplitActiveDegrees.lean#L61) is
-
-```math
-\det^A\otimes(\mathbb C^{m+1})^*,\qquad
-A=m+1,\qquad A-1\equiv b_p\pmod 2 .
-```
+The degrees $`+1`$ and $`-1`$ have the same scalar $`c_T`$.
 
 **References.**
 
@@ -435,29 +435,29 @@ Write $`\widehat K(Y)`$ for the compact types occurring in $`Y`$. For every simp
 
 ### 11. Unitary induction on a face
 
-**Statement.** Let $`L_y`$ be the Levi subgroup for equal exponents on a [face](../../../lean/AlgebraicFPP/PrincipalFixedRoots.lean#L18) of [§6](06.md). For the unitary coefficient $`(Z,H)`$ and Haar probability measure on $`K_y=K\cap L_y`$, normalized induction at zero gives
+**Statement.** Normalized induction of the unitary coefficient $`(Z,H)`$ at zero is a finite orthogonal sum of irreducible unitary representations.
+
+Let $`L_y`$ be the Levi subgroup determined by equal exponents on a [face](../../../lean/AlgebraicFPP/PrincipalFixedRoots.lean#L18) of [§6](06.md). Then
 
 ```math
-U_y=I_{P\cap L_y}^{L_y}(Z,0),\qquad \mathfrak l_y=\mathrm{Lie}(L_y)_{\mathbb C},
+\boxed{U_y=I_{P\cap L_y}^{L_y}(Z,0)
+\simeq \bigoplus_{i=1}^{r}U_i^{\oplus m_i}},
+\qquad U_i\not\simeq U_j\ (i\ne j).
 ```
 
+For Haar probability measure on $`K_y=K\cap L_y`$, the induced invariant form is
+
 ```math
-B_y(f,g)=\int_{K_y} H(f(k),g(k))\,dk .
+B_y(f,g)=\int_{K_y} H(f(k),g(k))\,dk,\qquad
+B_y(f,f)>0\quad(f\ne0).
 ```
 
-The invariant form $`B_y`$ is positive definite. For some pairwise inequivalent irreducible unitary $`(\mathfrak l_y,K_y)`$-modules $`U_i`$ and integers $`m_i>0`$,
+Thus for [every submodule](../../../lean/AlgebraicFPP/IntegralUnitaryCommutant.lean#L24) $`V\subseteq U_y`$, with $`\mathfrak l_y=\mathrm{Lie}(L_y)_{\mathbb C}`$,
 
 ```math
-U_y\simeq\bigoplus_{i=1}^{r}U_i^{\oplus m_i},
-\qquad
+U_y=V\oplus V^\perp,\qquad
 \dim_{\mathbb C}\mathrm{End}_{(\mathfrak l_y,K_y)}(U_y)
 =\sum_{i=1}^{r}m_i^2<\infty .
-```
-
-For [every submodule](../../../lean/AlgebraicFPP/IntegralUnitaryCommutant.lean#L24) $`V\subseteq U_y`$,
-
-```math
-U_y=V\oplus V^\perp .
 ```
 
 **References.**
@@ -471,41 +471,38 @@ U_y=V\oplus V^\perp .
 
 ### 12. The full Levi correspondence
 
-**Statement.** Let $`(V,B)`$ be an irreducible Hermitian $`G`$-module of real infinitesimal character with lowest $`K`$-type $`\delta`$, where
+**Statement.** Negativity transfers from a spherical Levi factor to the first noncompact level.
+
+In [§9](09.md#L21), let $`(V,B)`$ be irreducible Hermitian of real infinitesimal character with lowest $`K`$-type $`\delta`$ for
 
 ```math
-G=\begin{cases}
-\mathrm{GL}(N,\mathbb R),\ N\ge3 &\text{(a)},\\
-\mathrm{GL}(n,\mathbb H) &\text{(b)},\\
-\mathrm{GL}(2,\mathbb R)/\mathbb R_{>0} &\text{(c)}.
-\end{cases}
+\text{(a) }\mathrm{GL}(N,\mathbb R),\ N\ge3,\qquad
+\text{(b) }\mathrm{GL}(n,\mathbb H),\qquad
+\text{(c) }\mathrm{GL}(2,\mathbb R)/\mathbb R_{>0}.
 ```
 
-Let $`(Y,H)`$ be the [full Levi correspondent](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=20) at $`\delta`$, with lowest type $`\delta_L`$. For each degree $`k`$ of multiplicity $`n_k\ge2`$, let $`(J_k,H_k)`$ be the spherical factor after removing its character twist, and $`K_k`$ its maximal compact subgroup. Normalize by
+Let $`(Y,H)`$ be the [full Levi correspondent](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=20) at $`\delta`$, with lowest type $`\delta_L`$. For each degree $`k`$ of multiplicity $`n_k\ge2`$, remove the character twist to obtain the spherical factor $`(J_k,H_k)`$ with maximal compact subgroup $`K_k`$. Normalize by
 
 ```math
 \bigl(\exists\,v\in V(\delta),\ B(v,v)>0\bigr),\qquad
 H|_{Y(\delta_L)}>0,\qquad H_k|_{J_k^{K_k}}>0 .
 ```
 
-For the compact type $`\tau_k`$ of [Lemma 9.1](09.md#L11),
+For $`J_k`$ on $`\mathrm{GL}(n_k,\mathbb F)`$, let $`K_k`$ act by conjugation on the [type of Lemma 9.1](09.md#L11),
 
 ```math
-\mathrm{hw}(\tau_k)=
-\begin{cases}
-(2,0^{n_k-1})&\mathrm{GL}(n_k,\mathbb R),\\
-(1,0^{n_k-2},-1)&\mathrm{GL}(n_k,\mathbb C),\\
-(1,1,0^{n_k-2})&\mathrm{GL}(n_k,\mathbb H).
-\end{cases}
+\tau_k=\{D\in M_{n_k}(\mathbb F):D^*=D,\ \mathrm{tr}\,D=0\}
+\otimes_{\mathbb R}\mathbb C,\qquad \mathbb F\in\{\mathbb R,\mathbb C,\mathbb H\}.
 ```
 
-Write $`q_\tau`$ for the negative index on the multiplicity space of $`\tau`$. For the [real](../../../lean/AlgebraicFPP/VoganSelectedRow.lean#L30) or [quaternionic](../../../lean/AlgebraicFPP/VoganSelectedRow.lean#L74) neighbour $`\sigma_k\subseteq\delta\otimes\mathfrak p`$ and its corresponding Levi type $`\omega_k`$,
+Restore the character and tensor $`\tau_k`$ with the other lowest lines to obtain $`\omega_k`$. Let $`\sigma_k`$ be the corresponding [real](../../../lean/AlgebraicFPP/VoganSelectedRow.lean#L30) or [quaternionic](../../../lean/AlgebraicFPP/VoganSelectedRow.lean#L74) type. Writing $`q_\tau`$ for the negative index on the multiplicity space of $`\tau`$, we have
 
 ```math
+\sigma_k\subseteq\delta\otimes\mathfrak p,\qquad
 \boxed{q_{\sigma_k}(V,B)\ge q_{\omega_k}(Y,H)\ge q_{\tau_k}(J_k,H_k)} .
 ```
 
-The [first inequality](../../../lean/AlgebraicFPP/VoganSphericalBlock.lean#L43) is [Vogan’s Proposition 10.2(b)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=27). The [second](../../../lean/AlgebraicFPP/VoganSphericalBlock.lean#L71) follows by tensoring with positive lowest lines. Thus in [§9](09.md#L21),
+The [first inequality](../../../lean/AlgebraicFPP/VoganSphericalBlock.lean#L43) is [Vogan’s Proposition 10.2(b) for the irreducible subquotient](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=27). The [second](../../../lean/AlgebraicFPP/VoganSphericalBlock.lean#L71) follows from positivity on the other lowest lines. Hence
 
 ```math
 q_{\tau_k}(J_k,H_k)>0

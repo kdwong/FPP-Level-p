@@ -134,8 +134,8 @@
     }
   ],
   "progress_snapshot": {
-    "recorded_at": "2027-01-01T23:34+08:00",
-    "source_digest": "b62545d2d91c3f5df4ea3d7f56895f23562a1e6e36bf9106e7d2631a9b47c948",
+    "recorded_at": "2027-01-01T23:43+08:00",
+    "source_digest": "98804f641b7771bb9939b191e4d7626217c464713a730036f8197954dc9145a0",
     "scope": "Proof of Theorem 1.1 and Corollary 10.2 under the listed external results and three hypotheses of §7. Each numbered entry specifies its own scope.",
     "paper_counts": {
       "proved-conditionally": 2,
