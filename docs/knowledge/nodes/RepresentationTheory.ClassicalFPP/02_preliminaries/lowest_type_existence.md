@@ -39,4 +39,4 @@ For occurring compact weights take $c(\mu)=\|\mu+2\rho_c\|^2$.
 
 1. Choose $s\in S$ and minimize the finite nonempty set of cost values at most $c(s)$. A representative of the minimum minimizes the cost on all of $S$. $\square$
 
-**Scope.** The assertion concerns cost values, so repeated labels for the same representation cause no difficulty. Existence of an occurring rational compact type in every nonzero rational representation is also verified. For the Vogan norm, highest-weight existence and finiteness of bounded weight sets remain to be established for the concrete compact weight lattice.
+**Scope.** The minimum is taken over the values of the norm. Repeated labels for one compact representation therefore cause no ambiguity. The argument uses occurrence of a compact type and finiteness below a fixed bound. The [lattice criterion](lowest_weight_lattice.md) states sufficient conditions for this finiteness.

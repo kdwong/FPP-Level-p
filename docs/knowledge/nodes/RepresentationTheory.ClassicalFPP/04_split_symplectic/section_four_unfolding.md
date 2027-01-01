@@ -30,7 +30,7 @@ verification:
   alignment: aligned
 generality:
   reviewed: true
-  verdict: The full general matrix tensor-occurrence theorem is proved from the actual dual simple-root-power presentation and the highest-vector intertwiner. The original rational compact comparison is proved; the exact OriginalRationalTensorOccurrenceStatement and the original raised, lowered and directional neighbours now follow with no additional multiplicity or equivariance hypothesis. The signature and lowest-type correspondence are Theorem 2.3. Full 4.2 still requires transfer of a witness on the actual unitary factor Y of the selected determinant twist to its full original Levi via the constructed pair product, and the permitted reversal application. A newly assumed isomorphism with an independently selected standard representation cannot replace that actual factor step. Only full numbered 4.1 and 4.6 are complete.
+  verdict: The compact tensor rule gives the raised, lowered and directional neighbours. The comparison at all occupied content levels uses the complete rows, the determinant twist and the bottom-layer correspondence. See the application in Lemma 4.2.
 ---
 
 # Unfolding the two compact rows

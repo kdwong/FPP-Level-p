@@ -1,6 +1,6 @@
 # Formalization blueprint for Vogan’s fundamental parallelepiped conjecture for classical groups
 
-The blueprint follows the [70-page manuscript of 12 December 2026](paper/FPP_Classical.pdf). Each entry gives the statement, its mathematical proof or a reference for the calculation, and the scope of the Lean verification. A reference to a conditional deduction retains its hypotheses. The [statement catalogue](MAIN_THEOREM_PRESERVATION.md) links the numbered entries to the declarations in context. The [supporting results](docs/knowledge/nodes/RepresentationTheory.ClassicalFPP/topics.md) are arranged in the same order as the paper.
+The blueprint follows the [70-page manuscript of 12 December 2026](paper/FPP_Classical.pdf). Lean proves [Theorem 1.1](docs/knowledge/paper/01.md#L12) and [Corollary 10.2](docs/knowledge/paper/10.md) under the [eighteen external results](docs/knowledge/paper/dependence.md#which-assumptions-are-used) and the [three hypotheses of §7](docs/knowledge/paper/admissions.md#the-three-hypotheses-of-section-7). These hypotheses concern induction from genuine plane representations, ordinary correspondence for the split constituent and normalized intertwining operators on fine principal series.
 
 | Section | Numbered results | Pages |
 | --- | --- | --- |
@@ -15,7 +15,9 @@ The blueprint follows the [70-page manuscript of 12 December 2026](paper/FPP_Cla
 | 9 | [The remaining real forms of Type A](docs/knowledge/paper/09.md) | [62–67](paper/FPP_Classical.pdf#page=62) |
 | 10 | [Central coverings and the main theorem](docs/knowledge/paper/10.md) | [67–70](paper/FPP_Classical.pdf#page=67) |
 
-The [catalogue of assumptions](docs/knowledge/paper/admissions.md) gives the references and exact statements. The [dependency table](docs/knowledge/paper/dependence.md) records which results use each assumption. The [progress page](progress.html) follows the manuscript numbering. Definitions and hypotheses, complete proofs, partial results and cited inputs have separate labels. Each of the six arguments concluding §§4–9 is part of the proof of Theorem 1.1. None is assigned an additional theorem number.
+The [statement catalogue](MAIN_THEOREM_PRESERVATION.md) gives the scope of the Lean proof for each of the 44 numbered entries. In thirteen instances the proof establishes the implication used in the argument. The corresponding entry gives the full manuscript statement separately. The [supporting results](docs/knowledge/nodes/RepresentationTheory.ClassicalFPP/topics.md) include the six unnumbered arguments concluding §§4–9.
+
+The [catalogue of assumptions](docs/knowledge/paper/admissions.md) gives the statements and references. The [dependency table](docs/knowledge/paper/dependence.md) records their uses. Entry 12(c) occurs only in the separate real degree-two case of Proposition 9.2. The [seven milestones](README.md#milestones) and the [progress page](progress.html) refer to the proof under the stated assumptions.
 
 ### Algebraic arguments for the first-level bound
 

@@ -4,7 +4,7 @@
 - [Definition 2.1 — Lowest types and the first noncompact level](result_2_1.md)
 - [Hypothesis 2.2 — Positivity on the first noncompact level](result_2_2.md)
 - [Theorem 2.3 — Lowest-type correspondence and bottom-layer signatures](result_2_3.md)
-- [Theorem 2.4 — Hermiticity and the Cartan twist](../../../staged/RepresentationTheory.ClassicalFPP/02_preliminaries/result_2_4.md)
+- [Theorem 2.4 — Hermiticity and the Cartan twist](result_2_4.md)
 - [All lowest types and their first noncompact level](../../../staged/RepresentationTheory.ClassicalFPP/02_preliminaries/level.md)
 - [Bounded weight lattices and existence of lowest types](lowest_weight_lattice.md)
 - [Existence of a lowest type from finite norm values](lowest_type_existence.md)

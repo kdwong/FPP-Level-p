@@ -1,7 +1,7 @@
 # 1. Introduction
 
 [Numbered results](../../../paper/01.md)
-- [Theorem 1.1 — Indefiniteness on the first noncompact level](../../../staged/RepresentationTheory.ClassicalFPP/01_introduction/result_1_1.md)
+- [Theorem 1.1 — Indefiniteness on the first noncompact level](result_1_1.md)
 - [Algebraic Harish–Chandra modules](pair.md)
 - [Classical groups and algebraic Cartan pairs](classical_pair_def.md)
 - [Real infinitesimal character](character.md)

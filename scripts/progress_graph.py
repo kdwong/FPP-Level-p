@@ -13,6 +13,8 @@ GRAPH_CSS = """
 .graph-definition {border-radius:0; background:#b0eca3}
 .graph-proved {background:#1cac78}
 .graph-relative {background:#1cac78; border-color:#174e9e}
+.graph-conditional {background:#e8f2fa; border-color:#174e9e; border-width:2px}
+.graph-application {background:#e8f2fa; border-color:#336d84}
 .graph-admitted {background:#d6e4ff; border-color:#174e9e}
 .graph-supporting {border-radius:2px; background:#e9edf2; border-color:#607488}
 .graph-controls button {font:inherit; background:white; color:var(--ink); border:1px solid #b8c0bd;
@@ -128,6 +130,8 @@ def render_dependency_graph(paper: list[dict], labels: dict[str, str],
         "formalized": 'style=filled, color="#248524", fillcolor="#b0eca3"',
         "proved": 'style=filled, color="#248524", fillcolor="#1cac78"',
         "proved-with-admissions": 'style=filled, color="#174e9e", fillcolor="#1cac78"',
+        "proved-conditionally": 'style=filled, color="#174e9e", penwidth=2, fillcolor="#e8f2fa"',
+        "proved-application": 'style=filled, color="#336d84", fillcolor="#e8f2fa"',
         "paper-input": 'style=filled, color="#174e9e", fillcolor="#d6e4ff"',
         "conjecture": 'style=dashed',
     }
@@ -187,8 +191,10 @@ the paths in the verified proof of Theorem 2.3.</p>
 <ul class="graph-legend">
 <li><span class="graph-swatch graph-definition" aria-hidden="true"></span> Formalized definition</li>
 <li><span class="graph-swatch graph-proved" aria-hidden="true"></span> Proved in Lean</li>
-<li><span class="graph-swatch graph-relative" aria-hidden="true"></span> Proved with an admitted result</li>
-<li><span class="graph-swatch graph-admitted" aria-hidden="true"></span> Admitted paper input</li>
+<li><span class="graph-swatch graph-relative" aria-hidden="true"></span> Proved using external results</li>
+<li><span class="graph-swatch graph-conditional" aria-hidden="true"></span> Proved under the three §7 hypotheses</li>
+<li><span class="graph-swatch graph-application" aria-hidden="true"></span> Proved for the stated application</li>
+<li><span class="graph-swatch graph-admitted" aria-hidden="true"></span> Cited theorem</li>
 <li><span class="graph-swatch" aria-hidden="true"></span> Unfinished result or conjecture</li>
 </ul>
 <p>Definitions and hypotheses appear in boxes. Other numbered entries appear in ellipses.

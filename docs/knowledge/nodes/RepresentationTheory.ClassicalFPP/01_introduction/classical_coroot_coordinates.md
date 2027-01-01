@@ -49,4 +49,4 @@ Thus $\Lambda\notin\mathrm{FPP}$ if and only if $b_i>1$ for some $i$.
 
 1. Order the simple roots by the supplied Cartan type. Recover the coordinates by summing the successive differences backwards from the terminal coordinate. In type $D$, first solve the two terminal linear equations. Transfer the inequality through the resulting equality of pairings.
 
-**Scope.** The Cartan type is supplied as a hypothesis. Lean also verifies the ordering of the coordinates and the absolute-coordinate table used in the paper. Identifications of the Cartans in individual real-form calculations remain to be established.
+**Scope.** The Cartan type is a hypothesis of the coordinate calculation. The [classification of real forms](../../../paper/admissions.md#1-classical-real-forms) supplies the cases for the [classical deduction](../../../paper/10.md).

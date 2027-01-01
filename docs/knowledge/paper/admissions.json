@@ -1,153 +1,154 @@
 [
   {
-    "id": "dm-hermitian",
-    "number": "2.4",
-    "title": "The Hermitian criterion",
-    "statement": "An irreducible module with real infinitesimal character is Hermitian if and only if it is isomorphic to its Cartan twist.",
-    "source": "Davis–Mason-Brown, Lemma 2.4, cited on p. 5."
+    "id": "real_forms",
+    "entry": "1",
+    "title": "Classical real forms",
+    "statement": "The simple real forms with simple classical complexification are exhausted by the listed Lie algebra coordinates.",
+    "declaration": "ClassicalFPP.ABPTV.External.real_forms",
+    "anchor": "1-classical-real-forms"
   },
   {
-    "id": "langlands-image",
-    "title": "Langlands image theorem",
-    "statement": "For the selected irreducible tempered datum in standard order, the image of the normalized long standard intertwiner is isomorphic, as a Harish–Chandra module, to the independently defined irreducible Langlands quotient. Equal real exponents are first grouped into their tempered Levi.",
-    "source": "Adams, van Leeuwen, Trapa and Vogan, Unitary representations of real reductive groups, Theorem 6.1, (6.4), Proposition 6.6(2), Proposition 14.2 and (14.3)."
-  },
-  {
-    "id": "abptv-intertwiner-factorization",
-    "title": "ABPTV normalized intertwiner factorization",
-    "statement": "For a reduced Weyl expression, the normalized standard intertwiner is the ordered composition of the corresponding simple-reflection intertwiners, with the inducing datum and parameter transformed by the preceding reflections, as in ABPTV (13.12). The identity holds meromorphically and specializes when all factors are regular.",
-    "source": "ABPTV, Equation (13.12), p. 739"
-  },
-  {
-    "id": "srv-selected-induction-in-stages",
-    "title": "Selection in stages by Salamanca-Riba and Vogan",
-    "statement": "For the nested theta-stable parabolics of Proposition 4.5, the lowest-type correspondence identifies the fine Levi module selected from the original module with the fine Levi module selected from the intermediate Levi module. The algebraic statement records the ambient and relative bijections and their compatibility as subquotient relations in normalized middle-degree induction.",
-    "source": "Salamanca-Riba–Vogan, Proposition 2.12 and Theorem 2.13(b); Knapp–Vogan, Theorem 11.77"
-  },
-  {
-    "id": "srv-fine-principal-existence",
-    "title": "SR–V Proposition 4.1(c): fine principal-series existence",
-    "statement": "When G(lambda_a)=G, for each prescribed irreducible module X with a lowest compact type delta attached to lambda_a, and each fine representation gamma occurring in delta restricted to the compact part T of a maximally split Cartan TA, there exists a split character nu such that the same X is a Langlands subquotient of normalized induction from gamma tensor nu, with Harish–Chandra parameter (lambda_a,nu).",
-    "source": "Salamanca-Riba–Vogan, Proposition 4.1(c), p. 1088"
-  },
-  {
-    "id": "wong-unitary-block-classification",
-    "title": "Wong: unitary classification with a prescribed lowest compact type",
-    "statement": "An irreducible Hermitian U(p,q) Harish–Chandra module with real infinitesimal character and a prescribed lowest compact type has a valid block datum realizing that same module, with the prescribed lowest weight.",
-    "source": "Wong, Theorem 2.1 and Sections 4.2–4.3"
-  },
-  {
-    "id": "wong-unitary-directional-signatures",
-    "title": "Manuscript Theorem 3.1: directional unitary signatures",
-    "statement": "In the stated spectral-gap cases, a fundamental Hermitian unitary-group module or a specified rectangular or semi-spherical component has a negative vector on the prescribed directional first-level compact type, relative to a positive lowest type. The prescribed parallelogram reversal preserves the selected module exactly when its paired exponents are all nonzero.",
-    "source": "Wong, Theorems 5.2 and 5.8, their directional calculations, and Example 4.9; manuscript Theorem 3.1"
-  },
-  {
-    "id": "wong-unitary-boundary-signatures",
-    "title": "Manuscript Theorem 3.2: parallelogram and boundary signatures",
-    "statement": "For the stated isolated parallelogram exponent alternatives and the interior or exterior spectral-gap boundary cases, the indicated first-level compact type has a negative vector relative to the positive lowest type. The exterior assertion retains the prescribed direction when the smaller-content boundary is strict.",
-    "source": "Wong, Theorems 5.2 and 5.8 and the cited boundary calculations; manuscript Theorem 3.2"
-  },
-  {
-    "id": "srv-discrete-series-correspondence",
-    "title": "SR–V Proposition 4.2: discrete-series correspondence",
-    "statement": "Fine compact-Cartan representations at lambda_a-rho(u) correspond to actual discrete-series representations of M of Harish–Chandra parameter lambda_a. The correspondence tensors with the canonical character formed from nonimaginary theta-pairs of roots, whose differential is rho(u)-rho(m), and then uses compact-Cartan cohomological induction.",
-    "source": "Salamanca-Riba–Vogan, Proposition 4.2, p. 1089"
-  },
-  {
-    "id": "srv-ordinary-induction-compatibility",
-    "title": "SR–V Theorem 4.3: compatibility with ordinary induction",
-    "statement": "Given the fine principal-series Langlands realization of the prescribed module Z_a, normalized middle-degree cohomological induction is isomorphic to normalized ordinary induction from the corresponding actual discrete-series representation. The continuous character nu is unchanged, and the prescribed lowest-type correspondent X is a Langlands quotient, including when continuous coordinates vanish.",
-    "source": "Salamanca-Riba–Vogan, Theorem 4.3, p. 1090"
-  },
-  {
-    "id": "knapp-stein-holomorphic-end",
-    "title": "Holomorphic symplectic series and the Knapp–Stein compact realization",
-    "statement": "For positive symplectic rank, the holomorphic discrete series of Sp(2m,R) with lowest U(m)-type det^(m+1) enters normalized induction to Sp(2m+2,R). Knapp--Stein's compact-picture theorem supplies the meromorphic standard intertwining family and its parabolic-evaluation, compact-differential, compact-covariance, and source-type normalization identities.",
-    "source": "Asgari--Schmidt, Section 3.5; Knapp--Stein, Intertwining Operators for Semisimple Groups, II, Section 1, Theorem 6.6, Proposition 7.1, Lemma 8.3 and Proposition 8.5(v)."
-  },
-  {
-    "id": "knapp-stein-plane-exchange",
-    "title": "Knapp–Stein existence and normalization for the plane exchange",
-    "statement": "For the discrete-series plane of lowest circle weights +/-k, k>=2, and a real line, Knapp--Stein's standard operator on the compact induced module is regular on a nonempty open parameter set. It intertwines the normalized actions of the parabolic and its opposite, fixes the normalized source-type inclusion, and acts on the fixed target-type inclusion by a meromorphic scalar function.",
-    "source": "Knapp--Stein, Intertwining Operators for Semisimple Groups, II, Theorem 6.6, Proposition 7.1, Lemma 8.3 and Proposition 8.5(v)."
-  },
-  {
-    "id": "split-unitary-commutant",
-    "title": "Commuting algebra of unitary parabolic induction",
-    "statement": "Normalized induction inside a split Levi from discrete series modulo the split centre at relative parameter zero has finite-dimensional commuting algebra. Every submodule of the compact-finite representation admits an equivariant retraction.",
-    "source": "Knapp and Stein, Intertwining Operators for Semisimple Groups II, Theorem 13.4(iii,iv). Knapp, Commutativity of intertwining operators for semisimple groups, Main Theorem and Section 1."
-  },
-  {
-    "id": "split-standard-integrals",
-    "title": "Normalized standard integrals for associated parabolics",
-    "statement": "For discrete inducing coefficients and nonnegative real crossed coroots, the regular compact operators satisfy composition and restriction in stages. Only the crossed parameters enter. The unreflected normalization fixes the fine circle weights and the least degree in the three-dimensional exchange. At the opposite flag one can factor off the unitary comparison in the zero Levi and restrict the positive integral to each irreducible summand.",
-    "source": "Knapp and Stein II, Theorem 6.6, Propositions 7.1 and 7.5, Lemma 8.3, Theorem 8.4 and Proposition 8.5. Harish-Chandra's convergence theorem as stated in Wan, Proposition 2.6.1. Arthur, Intertwining operators and residues I, Theorem 2.1 (R2), (R3), (R7). Adams, van Leeuwen, Trapa and Vogan, proof of Proposition 10.7(5) and Proposition 14.2."
-  },
-  {
-    "id": "split-compact-restriction",
-    "title": "Restriction to a compact Levi",
-    "statement": "Every vector of a rational representation of a complexified compact Levi lies in the image of an equivariant map from the restriction of a finite-dimensional representation of the ambient complexified compact group.",
-    "source": "Arzhantsev, Invariant ideals and Matsushima's criterion, Proposition 2.2 and Lemma 2.5(3), applied to the dual of a finite-dimensional subrepresentation."
-  },
-  {
-    "id": "relative-lowest-normalization",
-    "title": "Lowest compact types of positive relative operators",
-    "statement": "For strictly positive opposite relative inductions from the same discrete coefficient, a nonzero intertwiner acts on the indicated least compact types of a line exchange, plane exchange or symplectic end by a common nonzero scalar in the unreflected realization.",
-    "source": "Adams, van Leeuwen, Trapa and Vogan, Proposition 14.2 and the proof of Proposition 10.7(5). Knapp and Stein II, Proposition 7.5. Asgari and Schmidt, Siegel modular forms and representations, Section 3.5. Molev, Gelfand–Tsetlin bases for classical Lie algebras, Theorem 2.1."
-  },
-  {
-    "id": "quaternionic-normalized-intertwiners",
-    "title": "Normalized intertwining operators for quaternionic ordinary induction",
-    "statement": "For the standard modules of Proposition 5.2 and arbitrary real parameters, assume the normalized family of intertwiners, its composition law, regularity on the closed forward cones, and dependence in the compact realization on the crossed parameters. The input includes opposite-parameter duality, reordering for associated parabolics, restriction to rank one, the finite tempered decomposition at zero, and the Langlands image theorem with retention of lowest compact types on each selected tempered summand.",
-    "source": "Knapp–Stein, Intertwining Operators for Semisimple Groups II, (1.6), Theorem 6.6, Proposition 7.5, Lemmas 8.1 and 8.3, Theorem 8.4, Proposition 8.5(v) and Theorem 13.4. Adams–van Leeuwen–Trapa–Vogan, Unitary representations of real reductive groups, Theorem 6.1 and Proposition 6.6(2)."
-  },
-  {
-    "id": "kv-good-range",
+    "id": "good_range",
+    "entry": "2",
     "title": "Irreducibility in the good range",
-    "statement": "For irreducible inducing data in the good range, normalized cohomological induction in the middle degree is irreducible. In the weakly good range it is irreducible or zero.",
-    "source": "Knapp–Vogan, Theorem 0.50, cited on p. 4."
+    "statement": "For a simple inducing module in the strictly good range, normalized left induction in the middle degree is simple.",
+    "declaration": "ClassicalFPP.ABPTV.External.good_range",
+    "anchor": "2-the-good-range"
   },
   {
-    "id": "dong-wong",
-    "title": "The complex classical case",
-    "statement": "For complex classical groups use the first-level bound. In the spherical general linear case use the adjoint type with the first complex parameter equal to half the real exponent.",
-    "source": "Dong–Wong, Conjecture 2.7 and its proof in §4, in particular the spherical case on p. 11 of the preprint."
+    "id": "complex_classical",
+    "entry": "3(a)",
+    "title": "Complex classical groups",
+    "statement": "The first-level assertion holds in the complex classical case.",
+    "declaration": "ClassicalFPP.ABPTV.External.complex_classical",
+    "anchor": "3-the-complex-classical-case-and-its-spherical-specialization"
   },
   {
-    "id": "wong-unitary",
-    "title": "The unitary case",
-    "statement": "The first-level bound for unitary groups is used after extending the central character from the finite intersection to the scalar circle.",
-    "source": "Wong, Theorem 5.2 and §7, cited on p. 68."
+    "id": "complex_spherical",
+    "entry": "3(b)",
+    "title": "Complex spherical factors",
+    "statement": "A gap in the ordered spherical parameter gives a negative vector on the indicated neighboring compact type.",
+    "declaration": "ClassicalFPP.SectionNine.External.complex_spherical",
+    "anchor": "3-the-complex-classical-case-and-its-spherical-specialization"
   },
   {
-    "id": "vogan-correspondence",
-    "title": "Full Levi correspondence and signature comparison",
-    "statement": "Use the same ordinary parameters and compact labels for the full Levi correspondent. For corresponding small types with the two forms positive on the chosen lowest types, the ambient negative index is at least the negative index on the full Levi. In real dimension two a single discrete plane has a basic angular character and the induced representation is simple with the prescribed constituent.",
-    "source": "Vogan, The unitary dual of GL(n) over an archimedean field, Definition 3.7, Proposition 5.17, (5.18)–(5.31), Lemma 6.9, Definition 6.11, Theorems 6.18(b) and 6.19, Lemmas 7.4, 8.8 and 9.1, Corollary 9.4 and Proposition 10.2(b)."
+    "id": "unitary_degrees",
+    "entry": "4",
+    "title": "Unitary groups",
+    "statement": "Use the unitary first-level assertion with the character on the scalar circle fixed.",
+    "declaration": "ClassicalFPP.ABPTV.External.unitary_degrees",
+    "anchor": "4-unitary-groups"
   },
   {
-    "id": "okada-orthogonal",
-    "title": "The orthogonal two-box rule",
-    "statement": "Use the orthogonal Pieri rule with the boundary condition on column lengths and its signed version for the two orientations in even dimension.",
-    "source": "Okada, Pieri rules for classical groups, Theorem 3.2(2), Corollaries 3.3 and 3.4 and Remark 3.5."
+    "id": "hermitian_involution",
+    "entry": "5",
+    "title": "The Cartan involution",
+    "statement": "The Hermitian criterion is used for the integral orthogonal series in the indicated real coordinates.",
+    "declaration": "ClassicalFPP.SectionSix.External.hermitian_involution",
+    "anchor": "5-the-cartan-involution"
   },
   {
-    "id": "integral-ordinary",
-    "title": "The ordinary quotient in the integral orthogonal case",
-    "statement": "For the selected lowest type and its matched continuous parameter use the ordinary quotient with the plane labels and real-line signs in the same order.",
-    "source": "Salamanca-Riba–Vogan, Propositions 4.1(c), 4.2 and Theorem 4.3. Adams–van Leeuwen–Trapa–Vogan, (6.4)."
+    "id": "symplectic_classification",
+    "entry": "6(a)",
+    "title": "Fine and discrete parameters",
+    "statement": "Use the classification of the fine and discrete data for the split symplectic Levi.",
+    "declaration": "ClassicalFPP.ABPTV.External.symplectic_classification",
+    "anchor": "6-fine-types-and-ordinary-induction"
   },
   {
-    "id": "integral-tempered",
-    "title": "Unitarity on the zero face",
-    "statement": "After removal of the common real twists the normalized induction of discrete orthogonal coefficients in the equal-exponent Levi is unitarizable.",
-    "source": "Knapp–Stein II, §§1 and 13."
+    "id": "split_correspondence",
+    "entry": "6(b)",
+    "title": "Split symplectic quotient",
+    "statement": "The specified split parameter and lowest type give the ordinary correspondence in standard order.",
+    "declaration": "ClassicalFPP.ABPTV.External.split_correspondence",
+    "anchor": "6-fine-types-and-ordinary-induction"
   },
   {
-    "id": "integral-operators",
-    "title": "Associated operators for integral orthogonal flags",
-    "statement": "For the same discrete data use a compatible family of normalized integrals, including the factorization through the zero Levi and the positive image on the selected summand.",
-    "source": "Knapp–Stein II, Proposition 7.5, Theorem 8.4 and Proposition 8.5. Arthur, Theorem 2.1. Adams–van Leeuwen–Trapa–Vogan, Theorem 6.1 and Proposition 14.2."
+    "id": "ordinary_quotient",
+    "entry": "6(c)",
+    "title": "Integral orthogonal quotient",
+    "statement": "Use the ordinary quotient on the projected integral factor.",
+    "declaration": "ClassicalFPP.SectionSix.External.ordinary_quotient",
+    "anchor": "6-fine-types-and-ordinary-induction"
+  },
+  {
+    "id": "symplectic_correspondence",
+    "entry": "7",
+    "title": "Quaternionic symplectic parameters",
+    "statement": "Use the ordinary correspondence with the prescribed quaternionic rows and lowest type.",
+    "declaration": "ClassicalFPP.ABPTV.External.symplectic_correspondence",
+    "anchor": "7-quaternionic-symplectic-parameters"
+  },
+  {
+    "id": "split_integrals",
+    "entry": "8(a)",
+    "title": "Split symplectic operators",
+    "statement": "Use the normalized operators for associated split symplectic flags.",
+    "declaration": "ClassicalFPP.ABPTV.External.split_integrals",
+    "anchor": "8-normalized-standard-intertwining-operators"
+  },
+  {
+    "id": "quaternionic_integrals",
+    "entry": "8(b)",
+    "title": "Quaternionic symplectic operators",
+    "statement": "Use the normalized operators on quaternionic symplectic flags with the chosen tempered summand.",
+    "declaration": "ClassicalFPP.ABPTV.External.quaternionic_integrals",
+    "anchor": "8-normalized-standard-intertwining-operators"
+  },
+  {
+    "id": "normalized_integrals",
+    "entry": "8(c)",
+    "title": "Integral orthogonal operators",
+    "statement": "Use the associated operators for the integral line and plane data of 6(c).",
+    "declaration": "ClassicalFPP.SectionSix.External.normalized_integrals",
+    "anchor": "8-normalized-standard-intertwining-operators"
+  },
+  {
+    "id": "relative_scalar",
+    "entry": "9",
+    "title": "Relative lowest degrees",
+    "statement": "The normalized relative operator has a common nonzero scalar on the stated lowest degrees.",
+    "declaration": "ClassicalFPP.ABPTV.External.relative_scalar",
+    "anchor": "9-relative-lowest-degrees"
+  },
+  {
+    "id": "split_image",
+    "entry": "10",
+    "title": "Positive standard image",
+    "statement": "Use the standard image theorem on the chosen irreducible summand of the zero Levi.",
+    "declaration": "ClassicalFPP.ABPTV.External.split_image",
+    "anchor": "10-the-positive-standard-image"
+  },
+  {
+    "id": "unitary_induction",
+    "entry": "11",
+    "title": "Unitarity on a face",
+    "statement": "Use unitary induction on the zero face in the integral orthogonal calculation.",
+    "declaration": "ClassicalFPP.SectionSix.External.unitary_induction",
+    "anchor": "11-unitary-induction-on-a-face"
+  },
+  {
+    "id": "real_correspondence",
+    "entry": "12(a)",
+    "title": "Real general linear groups",
+    "statement": "Use the comparison on the full Levi in real dimension at least three.",
+    "declaration": "ClassicalFPP.SectionNine.External.real_correspondence",
+    "anchor": "12-the-full-levi-correspondence"
+  },
+  {
+    "id": "quaternionic_correspondence",
+    "entry": "12(b)",
+    "title": "Quaternionic general linear groups",
+    "statement": "Use the comparison on the full Levi for the quaternionic realization.",
+    "declaration": "ClassicalFPP.SectionNine.External.quaternionic_correspondence",
+    "anchor": "12-the-full-levi-correspondence"
+  },
+  {
+    "id": "real_two_correspondence",
+    "entry": "12(c)",
+    "title": "The full real group in dimension two",
+    "statement": "This comparison enters the separate degree-two proof of Proposition 9.2 only.",
+    "declaration": "ClassicalFPP.ABPTV.External.real_two_correspondence",
+    "anchor": "12-the-full-levi-correspondence"
   }
 ]

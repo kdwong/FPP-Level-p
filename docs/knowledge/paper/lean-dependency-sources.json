@@ -406,5 +406,293 @@
   "ClassicalFPP.ABPTV.proposition92_real_prescribed": [
     "lean/AlgebraicFPP/RealPrescribedProposition.lean",
     31
+  ],
+  "ClassicalFPP.ABPTV.LeftTheorem11": [
+    "lean/AlgebraicFPP/LeftMain.lean",
+    40
+  ],
+  "ClassicalFPP.ABPTV.LeftFirstLevelAssertion": [
+    "lean/AlgebraicFPP/LeftMain.lean",
+    25
+  ],
+  "ClassicalFPP.ABPTV.theorem11_of_genuine_and_classical_data": [
+    "lean/AlgebraicFPP/ClassicalSignatureTransfer.lean",
+    38
+  ],
+  "ClassicalFPP.standardUnitaryTheorem31_direct": [
+    "lean/AlgebraicFPP/UnitaryStandardTheorems.lean",
+    78
+  ],
+  "ClassicalFPP.unitary_realizations": [
+    "lean/AlgebraicFPP/StandardExistence.lean",
+    23
+  ],
+  "ClassicalFPP.standardUnitaryTheorem32_direct": [
+    "lean/AlgebraicFPP/UnitaryStandardTheorems.lean",
+    82
+  ],
+  "ClassicalFPP.ABPTV.UnitarySignatureContext.lemma33a": [
+    "lean/AlgebraicFPP/Lemma33.lean",
+    36
+  ],
+  "ClassicalFPP.ABPTV.UnitarySignatureContext.lemma33b": [
+    "lean/AlgebraicFPP/ChainTransfer.lean",
+    36
+  ],
+  "ClassicalFPP.ABPTV.ClassicalSelection.lemma34": [
+    "lean/AlgebraicFPP/Lemma34.lean",
+    44
+  ],
+  "ClassicalFPP.ABPTV.ClassicalSelection.lemma35_B": [
+    "lean/AlgebraicFPP/Lemma35.lean",
+    43
+  ],
+  "ClassicalFPP.ABPTV.ClassicalSelection.lemma35_B_of_transfer": [
+    "lean/AlgebraicFPP/LeftTerminalChains.lean",
+    45
+  ],
+  "ClassicalFPP.ABPTV.ClassicalSelection.lemma35_D": [
+    "lean/AlgebraicFPP/Lemma35.lean",
+    67
+  ],
+  "ClassicalFPP.ABPTV.ClassicalSelection.lemma35_D_of_transfer": [
+    "lean/AlgebraicFPP/LeftTerminalChains.lean",
+    93
+  ],
+  "ClassicalFPP.SectionThree.lemma36": [
+    "lean/AlgebraicFPP/Lemma36.lean",
+    51
+  ],
+  "ClassicalFPP.SectionThree.lemma37": [
+    "lean/AlgebraicFPP/Lemma37.lean",
+    21
+  ],
+  "ClassicalFPP.SectionThree.lemma39": [
+    "lean/AlgebraicFPP/Lemma39.lean",
+    14
+  ],
+  "ClassicalFPP.SectionThree.lemma310": [
+    "lean/AlgebraicFPP/Lemma310.lean",
+    65
+  ],
+  "ClassicalFPP.SectionThree.lemma311": [
+    "lean/AlgebraicFPP/Lemma311.lean",
+    41
+  ],
+  "ClassicalFPP.SectionThree.theorem312": [
+    "lean/AlgebraicFPP/Theorem312.lean",
+    67
+  ],
+  "ClassicalFPP.SectionFour.split_unitary_of_realizations": [
+    "lean/AlgebraicFPP/Symplectic/SplitUniformUnitary.lean",
+    47
+  ],
+  "ClassicalFPP.SectionFour.theorem11_split": [
+    "lean/AlgebraicFPP/SplitSymplecticTheorem.lean",
+    31
+  ],
+  "ClassicalFPP.SectionFive.proposition52_retained_constituent": [
+    "lean/AlgebraicFPP/Symplectic/QuaternionicProposition52Member.lean",
+    90
+  ],
+  "ClassicalFPP.SectionFive.proposition52_real_parameter": [
+    "lean/AlgebraicFPP/Symplectic/QuaternionicProposition52Real.lean",
+    51
+  ],
+  "ClassicalFPP.SectionFive.proposition53_real_parameter": [
+    "lean/AlgebraicFPP/Symplectic/QuaternionicProposition53Real.lean",
+    56
+  ],
+  "ClassicalFPP.SectionFive.theorem11_quaternionic": [
+    "lean/AlgebraicFPP/QuaternionicSymplecticTheorem.lean",
+    35
+  ],
+  "ClassicalFPP.SectionSix.proposition62_on_cover": [
+    "lean/AlgebraicFPP/IntegralCoveredTransfer.lean",
+    51
+  ],
+  "ClassicalFPP.SectionSix.firstLevel_by_descent": [
+    "lean/AlgebraicFPP/OrthogonalDescent.lean",
+    51
+  ],
+  "ClassicalFPP.SectionSeven.signature_from_projection": [
+    "lean/AlgebraicFPP/PlaneSignatureFromProjection.lean",
+    76
+  ],
+  "ClassicalFPP.SectionSeven.LocalOperator.Exchange.transition": [
+    "lean/ClassicalFPP/SectionSevenExchangeMap.lean",
+    86
+  ],
+  "ClassicalFPP.SectionSeven.LocalOperator.PlaneEnd.transition": [
+    "lean/ClassicalFPP/SectionSevenComparison.lean",
+    105
+  ],
+  "ClassicalFPP.SectionSeven.Lowest.regular": [
+    "lean/ClassicalFPP/SectionSevenLowest.lean",
+    36
+  ],
+  "ClassicalFPP.SectionSeven.Lowest.inverse": [
+    "lean/ClassicalFPP/SectionSevenLowest.lean",
+    42
+  ],
+  "ClassicalFPP.SectionSeven.PlaneCartan.lemma75_induced": [
+    "lean/AlgebraicFPP/PlaneTemperedOrientation.lean",
+    81
+  ],
+  "ClassicalFPP.SectionSeven.PlaneCartan.lemma75_product": [
+    "lean/AlgebraicFPP/PlaneTemperedOrientation.lean",
+    52
+  ],
+  "ClassicalFPP.SectionSeven.lemma75_selected": [
+    "lean/AlgebraicFPP/SelectedPlaneOrientation.lean",
+    27
+  ],
+  "ClassicalFPP.ABPTV.descent_of_genuine_data": [
+    "lean/AlgebraicFPP/ClassicalSignatureTransfer.lean",
+    32
+  ],
+  "ClassicalFPP.SectionSix.theorem11_signature_by_descent": [
+    "lean/AlgebraicFPP/OrthogonalDescent.lean",
+    131
+  ],
+  "ClassicalFPP.ABPTV.lemma81": [
+    "lean/AlgebraicFPP/StarLemma81.lean",
+    36
+  ],
+  "ClassicalFPP.ABPTV.lemma81_matrix": [
+    "lean/AlgebraicFPP/StarLemma81Matrix.lean",
+    35
+  ],
+  "ClassicalFPP.ABPTV.lemma81_determinant_series": [
+    "lean/AlgebraicFPP/StarLemma81Series.lean",
+    33
+  ],
+  "ClassicalFPP.ABPTV.lemma81_subquotient": [
+    "lean/AlgebraicFPP/StarLemma81Subquotient.lean",
+    32
+  ],
+  "ClassicalFPP.ABPTV.determinant_spectrum_of_character": [
+    "lean/AlgebraicFPP/StarDeterminantSpectrum.lean",
+    28
+  ],
+  "ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_star": [
+    "lean/AlgebraicFPP/StarOriginalTheorem.lean",
+    38
+  ],
+  "ClassicalFPP.ABPTV.Inflation.lemma101_left": [
+    "lean/AlgebraicFPP/LeftCentralCover.lean",
+    34
+  ],
+  "ClassicalFPP.ABPTV.Inflation.lemma101": [
+    "lean/AlgebraicFPP/Lemma101.lean",
+    30
+  ],
+  "ClassicalFPP.ABPTV.Inflation.lemma101_left_connected": [
+    "lean/AlgebraicFPP/FiniteProductDescent.lean",
+    34
+  ],
+  "ClassicalFPP.ABPTV.corollary102_of_genuine_and_classical_data": [
+    "lean/AlgebraicFPP/ClassicalSignatureTransfer.lean",
+    58
+  ],
+  "ClassicalFPP.ABPTV.hermitianCriterion_of_compactRealForm": [
+    "lean/AlgebraicFPP/CartanTwistCriterion.lean",
+    103
+  ],
+  "ClassicalFPP.ABPTV.cartanTwist_iff_hermitian_of_pairing": [
+    "lean/AlgebraicFPP/CartanTwistCriterion.lean",
+    85
+  ],
+  "ClassicalFPP.SectionSix.principal_genuine_lines": [
+    "lean/AlgebraicFPP/PrincipalGenuineLines.lean",
+    51
+  ],
+  "ClassicalFPP.SectionSix.projected_spin_images_of_stages": [
+    "lean/AlgebraicFPP/SpinPrincipalProjection.lean",
+    58
+  ],
+  "ClassicalFPP.SectionSeven.Orientation.preserves_plane_exchange": [
+    "lean/AlgebraicFPP/PlaneParityIntegral.lean",
+    77
+  ],
+  "ClassicalFPP.SectionSeven.Orientation.exchange_parts": [
+    "lean/AlgebraicFPP/PlaneExchangeOrientation.lean",
+    51
+  ],
+  "ClassicalFPP.SectionSix.orthogonal_descent_of_integral": [
+    "lean/AlgebraicFPP/PrincipalDescent.lean",
+    45
+  ],
+  "ClassicalFPP.SectionNine.TypeBD.Matrices.proposition92_real_of_inducing_spectrum": [
+    "lean/AlgebraicFPP/RealSelectedTransfer.lean",
+    41
+  ],
+  "ClassicalFPP.SectionNine.TypeC.Matrices.proposition92_quaternionic_of_inducing_spectrum": [
+    "lean/AlgebraicFPP/QuaternionicSelectedTransfer.lean",
+    39
+  ],
+  "ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_real": [
+    "lean/AlgebraicFPP/RealOriginalTheorem.lean",
+    41
+  ],
+  "ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_quaternionic": [
+    "lean/AlgebraicFPP/QuaternionicOriginalTheorem.lean",
+    48
+  ],
+  "ClassicalFPP.ABPTV.corollary102_of_theorem11": [
+    "lean/AlgebraicFPP/ClassicalProductQuotient.lean",
+    23
+  ],
+  "ClassicalFPP.SectionFour.originalLowest_signedContent_projection": [
+    "lean/ClassicalFPP/SectionFourOriginalContentProjection.lean",
+    123
+  ],
+  "ClassicalFPP.SectionFour.original_lemma42": [
+    "lean/ClassicalFPP/SectionFourLemma42Theorem.lean",
+    252
+  ],
+  "ClassicalFPP.SectionFour.plateau_complete_content_blocks": [
+    "lean/ClassicalFPP/SectionFourPlateauBlocks.lean",
+    85
+  ],
+  "ClassicalFPP.SectionFour.lemma47_original_multiplicity": [
+    "lean/ClassicalFPP/SectionFourLemma47OriginalMultiplicity.lean",
+    71
+  ],
+  "ClassicalFPP.SplitSymplecticEnd.endComponent_transition_constant": [
+    "lean/ClassicalFPP/SplitSymplecticEndCasimir.lean",
+    104
+  ],
+  "ClassicalFPP.SectionFour.RealPlane.real_plane_exchange_transition": [
+    "lean/ClassicalFPP/SectionFourPlaneInducedTransition.lean",
+    280
+  ],
+  "ClassicalFPP.SectionSix.LowerBoundary.interior": [
+    "lean/ClassicalFPP/SectionSixPermittedDirections.lean",
+    74
+  ],
+  "ClassicalFPP.SectionSix.LowerBoundary.lower": [
+    "lean/ClassicalFPP/SectionSixPermittedDirections.lean",
+    84
+  ],
+  "ClassicalFPP.SectionSix.LowerBoundary.no_crossing": [
+    "lean/ClassicalFPP/SectionSixChainSeparation.lean",
+    64
+  ],
+  "ClassicalFPP.SectionSeven.exchange_transition": [
+    "lean/ClassicalFPP/SectionSevenExchange.lean",
+    109
+  ],
+  "ClassicalFPP.SectionSeven.endAction_ne": [
+    "lean/ClassicalFPP/SectionSevenEnd.lean",
+    95
+  ],
+  "ClassicalFPP.SectionSeven.exchange_weights": [
+    "lean/ClassicalFPP/SectionSevenBranching.lean",
+    55
+  ],
+  "ClassicalFPP.SectionSeven.end_lowest": [
+    "lean/ClassicalFPP/SectionSevenBranching.lean",
+    96
   ]
 }

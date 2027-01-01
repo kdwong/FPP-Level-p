@@ -39,4 +39,4 @@ verification:
 
 1. Equality of scalar actions on a nonzero vector gives equality of the characters. Apply the Weyl-orbit comparison and uniqueness in the closed dominant chamber. For algebraic Borel coinduction apply the one-sided Cartan congruence and use evaluation of the enveloping-linear functions.
 
-**Scope.** The real-character predicate and uniqueness apply to the full complex Lie algebra, without a simplicity restriction. The one-sided Borel central-action formula and the identity $\rho_{\mathfrak g}=\rho_{\mathfrak l}+\rho_{\mathfrak u}$ are checked separately. A relative projection to the center of an arbitrary Levi and the parameter comparison for full normalized induction remain to be verified.
+**Scope.** The character and its uniqueness are defined on the full complex Lie algebra. The Borel central action and the identity $`\rho_{\mathfrak g}=\rho_{\mathfrak l}+\rho_{\mathfrak u}`$ are separate calculations. A comparison with normalized induction also requires the identification of the Levi parameter.

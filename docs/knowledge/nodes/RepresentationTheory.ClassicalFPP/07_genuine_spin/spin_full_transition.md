@@ -47,4 +47,4 @@ Its Frobenius lift is $T_x(v)(k)=x\phi(c_0\mu(k^{-1})v)$, with $T_x=xT_1$. Evalu
 
 1. The residual group fixes $e_0$, so Clifford covariance makes $c_0$ an intertwiner; its inverse is $-c_0$. Each summand satisfies $R_{0j}c_j=c_0/2$. Apply Frobenius reciprocity to $x\phi c_0$ and use invertibility to prove nonvanishing. $\square$
 
-**Scope.** The inducing-fibre projection is arbitrary and need not be an isomorphism; the residual restriction may be reducible. This applies to the prescribed odd spin action through its proved Clifford extension. The actual parabolic differential identity, normalized intertwiner relation, and branching multiplicities remain outstanding.
+**Scope.** The map to the inducing fibre may be a projection from a reducible restriction. The Clifford extension gives the action in the odd spin case. For the two transitions and their regularity hypotheses see [the plane calculation](result_7_4.md).

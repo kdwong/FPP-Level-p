@@ -89,8 +89,9 @@ def read_entries(root: Path) -> tuple[list[dict], dict[str, str], str]:
 
 
 def milestone_rows(record: dict, paper: list[dict]) -> list[dict]:
-    """Read shared milestones; mathematical completion follows the numbered results."""
+    """Require a proof for every result in the stated scope of the milestone."""
     by_number = {item["number"]: item for item in paper}
+    granted = set(record.get("milestone_hypotheses", []))
     rows = []
     for milestone in record.get("milestones", []):
         numbers = set(milestone.get("results", []))
@@ -102,11 +103,26 @@ def milestone_rows(record: dict, paper: list[dict]) -> list[dict]:
         missing = numbers - by_number.keys()
         if missing:
             raise ValueError(f"Unknown milestone results: {sorted(missing)}")
-        completed_statuses = {"proved", "proved-with-admissions", "formalized"}
-        if milestone.get("accepts_admitted_results", False):
-            completed_statuses.add("paper-input")
-        complete = (all(by_number[number]["status"] in completed_statuses
-                        for number in numbers) if numbers else milestone.get("complete", False))
+        applications = milestone.get("applications", {})
+        if not set(applications) <= numbers:
+            raise ValueError(f"Application outside milestone {milestone['id']}")
+
+        def established(number: str) -> bool:
+            result = by_number[number]
+            if result["status"] == "proved-conditionally":
+                required = result["hypotheses"]
+                return bool(required) and set(required) <= granted
+            if result["status"] == "proved-application":
+                # Only the named application counts. A partial result or a
+                # related lemma cannot establish a family argument.
+                required = applications.get(number, [])
+                proved = {name for entry in result["nodes"] if entry["status"] == "proved"
+                          for name in entry["declarations"]}
+                return isinstance(required, list) and bool(required) and set(required) <= proved
+            return result["status"] in {"proved", "proved-with-admissions", "formalized"}
+
+        complete = (all(map(established, numbers)) if numbers else milestone.get("complete", False))
+        complete = complete and set(milestone.get("hypotheses", [])) <= granted
         rows.append({**milestone, "complete": complete})
     return rows
 
@@ -206,7 +222,10 @@ def render_page(root: Path, output: Path, record: dict, *, updated: str,
         f'<span><strong>{escape(item["id"])}</strong> {escape(item["title"])}</span></li>'
         for item in milestones)
     milestone_section = (
-        '<details id="milestones"><summary>Project milestones</summary>'
+        '<details id="milestones" open><summary>Milestones for the proof of Theorem 1.1</summary>'
+        f'<p>Assume the <a href="{source_link("docs/knowledge/paper/dependence.md")}#the-three-hypotheses-of-section-7">'
+        'three hypotheses of §7</a> and the external results listed below. '
+        'Each check concerns the application used in the proof. The separate result entries specify its scope.</p>'
         f'<ul class="milestones">{checklist}</ul></details>' if milestones else '')
     verification_record = record.get("verification_record")
     verification_link = (
@@ -279,7 +298,7 @@ summary {{cursor:pointer; padding:11px 0}}
 </section>
 <details id="verification" class="verification"><summary>Dependency and verification notes</summary>
 <p>“Paper prerequisites” records the mathematical dependencies in the paper. “Scope and formal sources” gives the precise coverage and supporting Lean declarations. The arrows below follow the manuscript. The proof record for Theorem 2.3 identifies dependencies of the Lean declarations independently.</p>
-<p>“Proved in Lean (with admitted result)” records a completed proof relative to the listed admissions. “Partially formalized” indicates a remaining mathematical proof obligation.</p>
+<p>Theorem 1.1 and Corollary 10.2 assume the same three propositions of §7. The additional external result 12(c) is used only for the separate degree-two case of Proposition 9.2.</p>
 {verification_link}
 </details>
 {render_dependency_graph(paper, LABELS, dependency_audit, source_link)}
@@ -308,7 +327,7 @@ def main() -> None:
     record["progress_snapshot"] = {
         "recorded_at": updated,
         "source_digest": digest,
-        "scope": "Recorded formalization; admissions and precise scopes are listed with the numbered results",
+        "scope": "Proof of Theorem 1.1 and Corollary 10.2 under the listed external results and three hypotheses of §7. Each numbered entry specifies its own scope.",
         "paper_counts": dict(Counter(item["status"] for item in paper)),
         "paper_total": len(paper),
         "counts": dict(Counter(item["status"] for item in supporting)),

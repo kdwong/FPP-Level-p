@@ -72,4 +72,4 @@ Identify the Lie algebra of $\mathbb C^\times$ with $\mathbb C$ by differentiati
 
 The original compact-action construction supplies $\pi_\nu$ for every parameter. Its compact differential is independent of $\nu$, and its parabolic evaluation is affine by the preceding calculation. The stated affine combination is covariant and has the same evaluations as $\pi_{\nu+z\eta}$. Uniqueness for complex-linear operator families proves the formula. $\square$
 
-**Scope.** This assertion requires neither a Cartan involution nor a positive inducing form. Admissibility, finite generation, identification with rational compact induction and classified standard modules, zero-exponent tempered decomposition, the fixed Weyl comparison and Hermitian normalization of the long intertwiner, regular specialization and restricted injectivity remain outstanding. The two authorized external assumptions are unchanged.
+**Scope.** Affineness requires neither a Cartan involution nor a positive inducing form. The [deformation theorem](../../../paper/03.md#L142) specifies the additional hypotheses on the selected image, the factorization and the regularity of the intertwining operators.

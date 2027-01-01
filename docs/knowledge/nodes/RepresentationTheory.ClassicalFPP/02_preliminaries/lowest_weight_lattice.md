@@ -40,4 +40,4 @@ is finite. Consequently, a nonzero rational compact representation has a lowest 
 
 1. Use $B$ as the inner product and apply the existing finiteness theorem for the intersection of a basis lattice with a bounded ball centred at $-a$. The image under the cost function is finite. Apply the proved minimum theorem and existence of an occurring highest weight. $\square$
 
-**Scope.** Bounded finiteness is proved for every supplied integral basis lattice and every symmetric positive definite weight form. It remains to place the concrete compact highest weights of the manuscript in the specified lattice, including central characters and finite-cover conventions.
+**Scope.** Every symmetric positive definite form has finite bounded sublevel sets on a lattice given by an integral basis. To apply the criterion one specifies the lattice containing the compact highest weights, with the central character and the covering group fixed.

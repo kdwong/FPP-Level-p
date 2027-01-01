@@ -22,19 +22,21 @@ Suppose that $`X`$ is not cohomologically induced in the weakly good range from 
 \exists\,v,w\in X_{\leq\mathfrak p},\qquad B(v,v)>0>B(w,w).
 ```
 
-**Formalization.** The [Lean proof](lean/AlgebraicFPP/ClassicalReferences.lean#L77) uses [eighteen external assumptions](docs/knowledge/paper/dependence.md#which-assumptions-are-used) and remains conditional on [three hypotheses on the genuine series in §7](docs/knowledge/paper/dependence.md#the-three-hypotheses-of-section-7). See [selected proofs and their hypotheses](MAIN_THEOREM_PRESERVATION.md#selected-proofs-and-their-hypotheses).
+**Proof under the stated assumptions.** Lean verifies [Theorem 1.1](lean/AlgebraicFPP/ClassicalReferences.lean#L77) and [Corollary 10.2](lean/AlgebraicFPP/ClassicalReferences.lean#L88) assuming the same [eighteen external results](docs/knowledge/paper/dependence.md#which-assumptions-are-used) and [three hypotheses on the genuine series in §7](docs/knowledge/paper/admissions.md#the-three-hypotheses-of-section-7). The three hypotheses enter through the orthogonal case.
 
 ## Milestones
 
+All seven stages of this proof are complete under the stated assumptions. Each check refers to the deduction needed for Theorem 1.1 or its product corollary. The [statement catalogue](MAIN_THEOREM_PRESERVATION.md) specifies where the proof uses a special case of a numbered result.
+
 <!-- BEGIN FPP MILESTONES -->
 
-- [x] **M0** One Lean project and a blueprint following the ten sections of the paper.
-- [x] **M1** Lowest types, first-level positivity and the bottom layer (§2.1–2.2, Theorem 2.3).
-- [ ] **M2** Unitary witnesses, compact-picture calculations and deformation (§3).
-- [ ] **M3** Split and quaternionic symplectic groups (§§4–5).
-- [ ] **M4** Real orthogonal groups, genuine spin and quaternionic orthogonal groups (§§6–8).
-- [ ] **M5** General linear groups and the remaining real forms of type A (§9).
-- [ ] **M6** Central coverings, Theorem 1.1 and the product case (§10).
+- [x] **M0** One Lean project and a blueprint for all ten sections.
+- [x] **M1** Lowest types, first-level positivity and the bottom-layer signature inequalities (§2, Theorem 2.3).
+- [x] **M2** Unitary witnesses, compact-picture calculations and deformation with transfer (§3).
+- [x] **M3** The split and quaternionic symplectic cases (§§4–5).
+- [x] **M4** The real orthogonal, genuine spin and quaternionic orthogonal cases (§§6–8), assuming the three hypotheses of §7.
+- [x] **M5** General linear groups and the remaining real forms of type A (§9).
+- [x] **M6** Finite central coverings, Theorem 1.1 and Corollary 10.2 (§10), assuming the three hypotheses of §7.
 
 <!-- END FPP MILESTONES -->
 
@@ -57,7 +59,7 @@ The **[directory of results and proofs](lean/CohomologicalInduction.md#results-a
 
 [Theorem 2.3](docs/knowledge/paper/02.md) concerns the selected simple subquotient of **left** derived induction in degree $`S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)`$. The two inequalities in (1) compare the positive and negative indices on compact multiplicity spaces. The [proof record](lean/verification/README.md) specifies the algebraic Cartan data, the hypotheses on the groups and the normalization of the forms.
 
-[Theorem 3.12](docs/knowledge/paper/03.md) uses the hypotheses (D1)–(D5). The family arguments must identify the selected constituent and verify the local intertwining conditions, dominance and tensor occurrence in each case. The [record of assumptions](docs/knowledge/paper/admissions.md) distinguishes cited inputs from the deductions that use them.
+[Theorem 3.12](docs/knowledge/paper/03.md#L142) gives the deformation argument under (D1)–(D5). Equation (4) supplies the dominance and tensor occurrence required for transfer to the first noncompact level. The [family arguments](MAIN_THEOREM_PRESERVATION.md#section-4) specify the quotient and the compact types on which the signs are compared.
 
 ## Build
 

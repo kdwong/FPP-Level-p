@@ -1,6 +1,6 @@
 # Assumptions and references
 
-The twelve entries below give nineteen external assumptions. The [classical reduction](../../../lean/AlgebraicFPP/ClassicalReferences.lean) uses eighteen. Entry 12(c) is used only in the separate proof of Proposition 9.2 in real dimension two. Letters distinguish assumptions with different Lean statements. Each entry links to the Lean declaration and its [printed type](../../../lean/verification/axiom-statements.txt).
+The twelve entries below give nineteen external results. [Theorem 1.1 and Corollary 10.2](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L77-L98) use eighteen of them and assume [three further statements on genuine representations](#the-three-hypotheses-of-section-7). Entry 12(c) is used only in the separate proof of Proposition 9.2 in real dimension two. Letters distinguish assumptions with different Lean statements. Each entry links to the Lean declaration and its [printed type](../../../lean/verification/axiom-statements.txt).
 
 | Result | External assumptions | Additional hypotheses from §7 |
 | --- | ---: | ---: |

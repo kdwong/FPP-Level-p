@@ -1,12 +1,12 @@
 # The first level for classical real groups
 
-[Theorem 1.1](../AlgebraicFPP/Paper.lean#L49) · [Corollary 10.2](../AlgebraicFPP/ClassicalCasesCorollary102.lean#L24) · [Proofs by section](../AlgebraicFPP/Applications.lean) · [Manuscript](../../paper/FPP_Classical.pdf) · [Record of the original 840 sources before the change to the orthogonal argument](ClassicalCases.json)
+[Theorem 1.1](../AlgebraicFPP/ClassicalReferences.lean#L77) · [Corollary 10.2](../AlgebraicFPP/ClassicalReferences.lean#L88) · [Proofs by section](../AlgebraicFPP/Applications.lean) · [Manuscript](../../paper/FPP_Classical.pdf) · [Original verification record](ClassicalCases.json)
 
-## The deduction with three remaining hypotheses
+## The deduction under the three hypotheses of §7
 
 [Theorem 1.1](../AlgebraicFPP/ClassicalReferences.lean#L77) and [Corollary 10.2](../AlgebraicFPP/ClassicalReferences.lean#L88) now use the [external results](../../docs/knowledge/paper/admissions.md) in the stated coordinates. Their [printed types](theorem-statements.txt#L358) retain the three hypotheses on the genuine series of §7. The [two special linear cases](../AlgebraicFPP/GeneralLinearFirstLevel.lean) do not use those hypotheses. See [the logical dependence of the principal results](../../docs/knowledge/paper/dependence.md).
 
-The fourteen propositions below are the hypotheses of the earlier reduction in `Paper.lean`. They explain the intermediate steps of the argument.
+The fourteen propositions below are the hypotheses of the earlier [reduction for simple groups](../AlgebraicFPP/Paper.lean#L49) and its [product corollary](../AlgebraicFPP/ClassicalCasesCorollary102.lean#L24). They describe intermediate steps in the proof.
 
 ## Definitions
 

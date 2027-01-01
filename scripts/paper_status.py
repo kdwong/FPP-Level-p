@@ -14,26 +14,22 @@ RESULT = re.compile(
 )
 LABELS = {
     "proved": "Proved in Lean",
-    "proved-with-admissions": "Proved in Lean (with admitted result)",
+    "proved-with-admissions": "Proved using external results",
+    "proved-conditionally": "Proved under the three §7 hypotheses",
+    "proved-application": "Proved for the stated application",
     "formalized": "Definition or hypothesis formalized",
     "partial": "Partially formalized",
     "not-formalized": "Not formalized",
     "conjecture": "Conjecture",
-    "paper-input": "Accepted paper input (unproved)",
+    "paper-input": "Cited theorem",
 }
 STATUS_HELP = (
-    '<p class="paper-status-help">Labels refer to the <strong>entire numbered statement</strong>. '
-    '<strong>Proved in Lean</strong>: a complete proof is recorded for the assertion in the stated scope. '
-    '<strong>Proved in Lean (with admitted result)</strong>: a complete proof is recorded '
-    'relative to the listed admissions. '
-    '<strong>Definition or hypothesis formalized</strong>: the definition is present; any accompanying existence '
-    'or uniqueness assertion is assessed explicitly in the note. '
-    '<strong>Partially formalized</strong>: a statement, special case, proof step or prerequisite is recorded, '
-    'and the full result remains incomplete. <strong>Not formalized</strong>: no completed '
-    'formalization of this assertion is recorded. <strong>Conjecture</strong>: the paper makes '
-    'no theorem claim. <strong>Accepted paper input (unproved)</strong>: accepted as an assumption, not verified in Lean. '
-    'These labels report the cited records; they do not constitute a fresh verification of the complete project. '
-    'A written proof below does not by itself establish Lean verification.</p>'
+    '<p class="paper-status-help">Theorem 1.1 and Corollary 10.2 use eighteen external results and '
+    'assume the three propositions on genuine representations in §7. '
+    'An <strong>application</strong> specifies the conclusion used in the proof and the data for which '
+    'it is established. The full manuscript statement is given separately. '
+    'A <strong>cited theorem</strong> is used as an input. Definitions and hypotheses are distinguished '
+    'from proved implications.</p>'
 )
 STATUS_CSS = """
 .paper-badge { display:inline-block; font:600 .74rem/1.5 Arial,Helvetica,sans-serif;
@@ -41,6 +37,7 @@ STATUS_CSS = """
     vertical-align:middle; white-space:nowrap; color:#47545e; background:#eef1f3; }
 .paper-status-proved { color:#1d5840; background:#e7f2eb; border-color:#a8cbb6; }
 .paper-status-proved-with-admissions { color:#1d5840; background:#e7f2eb; border-color:#a8cbb6; white-space:normal; }
+.paper-status-proved-conditionally, .paper-status-proved-application { color:#204d68; background:#e8f2fa; border-color:#9bb9cf; white-space:normal; }
 .paper-status-formalized { color:#294e75; background:#eaf0f8; border-color:#afc4df; }
 .paper-status-partial { color:#74500c; background:#fff4da; border-color:#d8bc78; }
 .paper-status-conjecture { color:#65427e; background:#f4eefa; border-color:#cbb6dd; }
@@ -79,7 +76,7 @@ def read_admissions(knowledge_root: Path) -> dict:
         if not isinstance(identity, str) or not identity or identity in admissions:
             raise ValueError(f"Invalid or duplicate admission: {identity}")
         if any(not isinstance(record.get(key), str) or not record[key].strip()
-               for key in ("title", "statement")):
+               for key in ("entry", "title", "statement", "declaration", "anchor")):
             raise ValueError(f"Missing admission statement: {identity}")
         admissions[identity] = record
     return admissions
@@ -120,7 +117,7 @@ def read_paper_results(knowledge_root: Path, entries: dict) -> list[dict]:
             assessment = assessments[number]
             admitted = _admitted_results(assessment, admissions)
             coverage = assessment.get("coverage")
-            if coverage not in {"complete", "partial", "none", "conjecture", "paper-input"}:
+            if coverage not in {"complete", "application", "partial", "none", "conjecture", "paper-input"}:
                 raise ValueError(f"Invalid paper coverage: {number}")
             if not assessment.get("note", "").strip():
                 raise ValueError(f"Missing scope explanation: {number}")
@@ -144,18 +141,30 @@ def read_paper_results(knowledge_root: Path, entries: dict) -> list[dict]:
                 else:
                     has_proof = bool(entry.get("declarations"))
                 verified.append(has_proof and entry["status"] in {"proved", "formalized"})
-            if coverage in {"complete", "partial"} and not linked:
+            if coverage in {"complete", "application", "partial"} and not linked:
                 raise ValueError(f"Missing paper evidence: {number}")
+            hypotheses = assessment.get("hypotheses", [])
+            if hypotheses and (coverage != "complete" or not isinstance(hypotheses, list)
+                               or any(not isinstance(h, str) or not h for h in hypotheses)
+                               or len(hypotheses) != len(set(hypotheses))):
+                raise ValueError(f"Invalid theorem hypotheses: {number}")
             status = "not-formalized"
             note = assessment["note"]
             if coverage == "conjecture":
                 status = "conjecture"
             elif coverage == "paper-input":
                 status = "paper-input"
-            elif coverage == "complete":
+            elif coverage in {"complete", "application"}:
                 allowed = {"proved", "formalized"} if kind in {"Definition", "Hypothesis"} else {"proved"}
                 if all(verified) and all(entry["status"] in allowed for entry in linked):
-                    status = "formalized" if kind in {"Definition", "Hypothesis"} else "proved"
+                    if kind in {"Definition", "Hypothesis"}:
+                        status = "formalized"
+                    elif coverage == "application":
+                        status = "proved-application"
+                    elif hypotheses:
+                        status = "proved-conditionally"
+                    else:
+                        status = "proved"
                 else:
                     status = "partial" if any(verified) else "not-formalized"
                     note = "The linked records do not currently certify completion of this statement."
@@ -183,7 +192,7 @@ def read_paper_results(knowledge_root: Path, entries: dict) -> list[dict]:
                             "dependencies": assessment.get("depends_on", []),
                             "dependencies_reviewed": "depends_on" in assessment,
                             "dependency_note": assessment.get("dependency_note", ""),
-                            "admissions": admitted, "proved_parts": parts})
+                            "admissions": admitted, "hypotheses": hypotheses, "proved_parts": parts})
     unused = set(assessments) - {item["number"] for item in results}
     if unused:
         raise ValueError(f"Paper statuses without a numbered statement: {sorted(unused)}")
@@ -237,11 +246,11 @@ def read_paper_results(knowledge_root: Path, entries: dict) -> list[dict]:
 
 
 def admission_links(item: dict, admissions: dict, href) -> str:
-    links = [f'<a href="{escape(href(identity), quote=True)}">'
-             f'{escape(admissions[identity]["title"])}</a>'
+    links = [f'<a href="{escape(href(identity), quote=True)}" title="{escape(admissions[identity]["title"])}">'
+             f'{escape(admissions[identity]["entry"])}</a>'
              for identity in item.get("admissions", [])]
-    return ('<p class="dependencies"><strong>Admitted results:</strong> ' +
-            '; '.join(links) + '</p>') if links else ''
+    return ('<p class="dependencies"><strong>External results</strong> ' +
+            ' · '.join(links) + '</p>') if links else ''
 
 
 def proved_parts(item: dict, admissions: dict, admission_href) -> str:
@@ -263,15 +272,14 @@ def admissions_list(admissions: dict, results: list[dict], result_href) -> str:
                           if identity in part.get("admissions", []))
             uses.extend(f'<a href="{escape(result_href(item["number"]), quote=True)}">'
                         f'{escape(scope)}</a>' for scope in scopes)
-        title = escape(admission["title"])
-        if admission.get("number"):
-            title = f'<a href="{escape(result_href(admission["number"]), quote=True)}">{title}</a>'
-        target = rows
-        target.append(f'<li id="admission-{escape(identity, quote=True)}"><strong>{title}.</strong> '
-                    f'{escape(admission["statement"])} {escape(admission.get("source", ""))} '
-                    f'<span class="admission-uses"><strong>Direct uses:</strong> {"; ".join(uses)}.</span></li>')
-    return ('<details id="admitted-results"><summary>Admitted results</summary>'
-            '<ol class="admissions">' + ''.join(rows) + '</ol></details>') if rows else ''
+        title = escape(admission["entry"] + " " + admission["title"])
+        url = ("https://github.com/kdwong/FPP-Level-p/blob/main/docs/knowledge/paper/admissions.md#"
+               + escape(admission["anchor"], quote=True))
+        rows.append(f'<li id="admission-{escape(identity, quote=True)}"><strong><a href="{url}">{title}</a>.</strong> '
+                    f'{escape(admission["statement"])} '
+                    f'<span class="admission-uses"><strong>Applications</strong> {" · ".join(uses)}</span></li>')
+    return ('<details id="admitted-results"><summary>External results by catalogue number</summary>'
+            '<ul class="admissions">' + ''.join(rows) + '</ul></details>') if rows else ''
 
 
 def status_badge(item: dict) -> str:

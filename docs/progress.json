@@ -2,7 +2,7 @@
   "title": "FPP progress",
   "source_base_url": "https://github.com/kdwong/FPP-Level-p/blob/main/",
   "verification_record": "lean/verification/README.md",
-  "project_goal": "Formalize Vogan’s fundamental parallelepiped conjecture for classical groups, including the first-level signature bound, the six family arguments and the required foundations.",
+  "project_goal": "Theorem 1.1 and Corollary 10.2 for classical groups, assuming the eighteen external results used in their proofs and the three hypotheses on genuine representations in §7.",
   "manuscript": {
     "path": "paper/FPP_Classical.pdf",
     "date": "2026-12-12",
@@ -12,12 +12,12 @@
   "milestones": [
     {
       "id": "M0",
-      "title": "One Lean project and a blueprint following the ten sections of the paper.",
+      "title": "One Lean project and a blueprint for all ten sections.",
       "complete": true
     },
     {
       "id": "M1",
-      "title": "Lowest types, first-level positivity and the bottom layer (§2.1–2.2, Theorem 2.3).",
+      "title": "Lowest types, first-level positivity and the bottom-layer signature inequalities (§2, Theorem 2.3).",
       "results": [
         "2.1",
         "2.2",
@@ -26,26 +26,86 @@
     },
     {
       "id": "M2",
-      "title": "Unitary witnesses, compact-picture calculations and deformation (§3).",
+      "title": "Unitary witnesses, compact-picture calculations and deformation with transfer (§3).",
       "sections": [
         "3"
-      ]
+      ],
+      "applications": {
+        "3.12": [
+          "ClassicalFPP.SectionThree.normalized_compact_deformation_and_transfer_of_levi_product",
+          "ClassicalFPP.SectionThree.theorem312"
+        ]
+      }
     },
     {
       "id": "M3",
-      "title": "Split and quaternionic symplectic groups (§§4–5).",
+      "title": "The split and quaternionic symplectic cases (§§4–5).",
       "sections": [
         "4",
         "5"
-      ]
+      ],
+      "applications": {
+        "4.5": [
+          "ClassicalFPP.SectionFour.original_proposition45"
+        ],
+        "4.10": [
+          "ClassicalFPP.SectionFour.original_proposition410",
+          "ClassicalFPP.SectionFour.theorem11_split"
+        ],
+        "5.3": [
+          "ClassicalFPP.SectionFive.proposition53_real_parameter",
+          "ClassicalFPP.SectionFive.theorem11_quaternionic"
+        ]
+      }
     },
     {
       "id": "M4",
-      "title": "Real orthogonal groups, genuine spin and quaternionic orthogonal groups (§§6–8).",
+      "title": "The real orthogonal, genuine spin and quaternionic orthogonal cases (§§6–8), assuming the three hypotheses of §7.",
       "sections": [
         "6",
         "7",
         "8"
+      ],
+      "applications": {
+        "6.2": [
+          "ClassicalFPP.SectionSix.proposition62_on_cover"
+        ],
+        "6.3": [
+          "ClassicalFPP.SectionSix.lemma63_coordinates",
+          "ClassicalFPP.SectionSix.lemma63_multiplicity",
+          "ClassicalFPP.OrdinaryGrading.OrthogonalAxes.LineAxes.series_from_parameter"
+        ],
+        "6.4": [
+          "ClassicalFPP.SectionSix.proposition64",
+          "ClassicalFPP.SectionSix.integral_projection",
+          "ClassicalFPP.SectionSix.firstLevel_by_descent"
+        ],
+        "7.1": [
+          "ClassicalFPP.SectionSeven.lemma71",
+          "ClassicalFPP.SectionSix.principal_genuine_lines"
+        ],
+        "7.2": [
+          "ClassicalFPP.SectionSeven.proposition72_signature"
+        ],
+        "7.3": [
+          "ClassicalFPP.SectionSeven.lemma73_ambient",
+          "ClassicalFPP.SectionSeven.signature_from_projection"
+        ],
+        "7.4": [
+          "ClassicalFPP.SectionSeven.LocalOperator.Exchange.transition",
+          "ClassicalFPP.SectionSeven.LocalOperator.PlaneEnd.transition"
+        ],
+        "7.5": [
+          "ClassicalFPP.SectionSeven.lemma75_selected",
+          "ClassicalFPP.SectionSeven.Orientation.preserves_plane_exchange",
+          "ClassicalFPP.ABPTV.descent_of_genuine_data",
+          "ClassicalFPP.SectionSix.theorem11_signature_by_descent"
+        ]
+      },
+      "hypotheses": [
+        "PlaneInductionTheorems",
+        "SplitOrdinaryCorrespondence",
+        "FinePrincipalIntegrals"
       ]
     },
     {
@@ -53,11 +113,19 @@
       "title": "General linear groups and the remaining real forms of type A (§9).",
       "sections": [
         "9"
-      ]
+      ],
+      "applications": {
+        "9.2": [
+          "ClassicalFPP.ABPTV.proposition92_real_prescribed",
+          "ClassicalFPP.ABPTV.proposition92_quaternionic",
+          "ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_real",
+          "ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_quaternionic"
+        ]
+      }
     },
     {
       "id": "M6",
-      "title": "Central coverings, Theorem 1.1 and the product case (§10).",
+      "title": "Finite central coverings, Theorem 1.1 and Corollary 10.2 (§10), assuming the three hypotheses of §7.",
       "results": [
         "10.1",
         "1.1",
@@ -66,22 +134,22 @@
     }
   ],
   "progress_snapshot": {
-    "recorded_at": "2027-01-01T22:32+08:00",
-    "source_digest": "3e28e531be87382853818982c1ebef55b84fe1e54de3b5f8f54b013836edea1a",
-    "scope": "Recorded formalization; admissions and precise scopes are listed with the numbered results",
+    "recorded_at": "2027-01-01T22:59+08:00",
+    "source_digest": "8b6fccd22db4d7c6d35a10ba4fc848617413eacfca550e6464e426850cfef703",
+    "scope": "Proof of Theorem 1.1 and Corollary 10.2 under the listed external results and three hypotheses of §7. Each numbered entry specifies its own scope.",
     "paper_counts": {
-      "partial": 27,
+      "proved-conditionally": 2,
       "formalized": 2,
-      "proved": 12,
+      "proved": 19,
       "paper-input": 1,
-      "not-formalized": 1,
-      "proved-with-admissions": 1
+      "proved-with-admissions": 7,
+      "proved-application": 13
     },
     "paper_total": 44,
     "counts": {
-      "formalized": 219,
-      "staged": 50,
-      "proved": 29
+      "formalized": 220,
+      "proved": 60,
+      "staged": 18
     },
     "excluded_expository_topics": 0,
     "section_counts": {
@@ -90,36 +158,34 @@
       },
       "1": {
         "formalized": 5,
-        "staged": 1
+        "proved": 1
       },
       "2": {
-        "staged": 7,
-        "formalized": 14,
+        "staged": 6,
+        "formalized": 15,
         "proved": 1
       },
       "3": {
         "formalized": 18,
-        "staged": 11,
-        "proved": 6
+        "staged": 5,
+        "proved": 12
       },
       "4": {
-        "proved": 9,
-        "staged": 7
+        "proved": 16
       },
       "5": {
-        "proved": 3,
-        "staged": 2
+        "proved": 5
       },
       "6": {
-        "staged": 5,
-        "proved": 1
+        "proved": 6
       },
       "7": {
         "formalized": 23,
-        "staged": 7
+        "staged": 1,
+        "proved": 6
       },
       "8": {
-        "staged": 2
+        "proved": 2
       },
       "9": {
         "formalized": 6,
@@ -127,7 +193,8 @@
         "proved": 3
       },
       "10": {
-        "staged": 7,
+        "proved": 2,
+        "staged": 5,
         "formalized": 1
       },
       "library": {
@@ -135,5 +202,10 @@
         "proved": 6
       }
     }
-  }
+  },
+  "milestone_hypotheses": [
+    "PlaneInductionTheorems",
+    "SplitOrdinaryCorrespondence",
+    "FinePrincipalIntegrals"
+  ]
 }

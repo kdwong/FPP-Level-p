@@ -1,6 +1,6 @@
 # FPP mathematical sources
 
-The [paper blueprint](../../FPP.md) follows the numbered results of the [70-page manuscript](../../paper/FPP_Classical.pdf). The [statement catalogue](../../MAIN_THEOREM_PRESERVATION.md) identifies the corresponding Lean declarations, including partial results and cited inputs.
+The [paper blueprint](../../FPP.md) follows all 44 numbered entries of the [70-page manuscript](../../paper/FPP_Classical.pdf). The [statement catalogue](../../MAIN_THEOREM_PRESERVATION.md) gives the formal statements, the specific applications used in the proof and the cited results. All [seven milestones](../../README.md#milestones) are complete under the [eighteen external results and the three hypotheses of §7](paper/dependence.md).
 
 ## Paper
 

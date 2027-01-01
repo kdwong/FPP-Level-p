@@ -5,7 +5,7 @@ The [catalogue of assumptions](admissions.md) lists the Lean axioms and their [d
 <details>
 <summary>Results cited by manuscript application</summary>
 
-The following results are used as hypotheses or cited inputs. The lists of applications refer to the indicated mathematical arguments. A result can enter a Lean declaration as a hypothesis even when its only axioms are the three standard Lean axioms. The [statement catalogue](../../../MAIN_THEOREM_PRESERVATION.md) distinguishes these inputs from unfinished deductions.
+The following references are arranged by their use in the manuscript. A theorem may enter an intermediate deduction as a hypothesis and be supplied later in the proof. The [statement catalogue](../../../MAIN_THEOREM_PRESERVATION.md) gives the precise implications established in Lean. The [final statements](../../../lean/verification/theorem-statements.txt#L358-L374) retain three hypotheses on genuine representations in addition to the eighteen external results used in the proofs.
 
 The proof of [Theorem 2.3](02.md) uses the algebraic hypotheses in the [verification record](../../../lean/verification/README.md). It has no dependence on this list. In particular the good-range theorem is used separately to identify the entire induced object in range applications.
 

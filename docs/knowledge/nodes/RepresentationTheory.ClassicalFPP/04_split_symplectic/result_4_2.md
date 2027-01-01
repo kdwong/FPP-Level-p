@@ -21,22 +21,20 @@ lean:
   repository: fpp
   modules:
   - ClassicalFPP.SectionFourCoarseLemma42
+  - ClassicalFPP.SectionFourLemma42Theorem
   declarations:
   - ClassicalFPP.SectionFour.original_lemma42_all_content_levels
-verification:
-  statement: accepted
-  proof: accepted
-  alignment: aligned
+  - ClassicalFPP.SectionFour.original_lemma42
 ---
 
 # 4.2 — Transfer from the complete unitary rows
 
-**Statement.** A change on the positive blocks given by [Theorem 3.1](../../../paper/03.md#L10) or [Theorem 3.2](../../../paper/03.md#L26) which satisfies the compact inequalities in both complete rows of the folded weight gives a bottom-layer type in $V_\mu\otimes\mathfrak p$. Moreover $\mu_i-\mu_{i+1}\geq c_i-c_{i+1}-1$.
+**Statement.** A change on the positive blocks given by [Theorem 3.1](../../../paper/03.md#L10) or [Theorem 3.2](../../../paper/03.md#L26) which satisfies the compact inequalities in both complete rows of the folded weight gives a bottom-layer type in $`V_\mu\otimes\mathfrak p`$. Moreover $`\mu_i-\mu_{i+1}\geq c_i-c_{i+1}-1`$.
 
-**Proof.** Fold the negative sites into the second row. Compare adjacent contents by (7), including the junction of the two rows. Upon unfolding, the two changes constitute a horizontal strip in the symmetric square or its dual. The full-row inequalities ensure dominance. Apply [Theorem 2.3](../../../paper/02.md#L35). The endpoint checks are on pp. 21–22. $\square$
+**Proof.** Fold the negative sites into the second row. Compare adjacent contents by (7), including the junction of the two rows. Upon unfolding, the two changes constitute a horizontal strip in the symmetric square or its dual. The full-row inequalities ensure dominance. Apply [Theorem 2.3](../../../paper/02.md#L35). The endpoint checks are on pp. 21–22. $`\square`$
 
 ## Lean verification
 
 The comparison is for all content levels with the prescribed full-row inequalities.
 
-[`original_lemma42_all_content_levels`](../../../../../lean/ClassicalFPP/SectionFourCoarseLemma42.lean#L199)
+**Lean.** [`original_lemma42_all_content_levels`](../../../../../lean/ClassicalFPP/SectionFourCoarseLemma42.lean#L199) · [`original_lemma42`](../../../../../lean/ClassicalFPP/SectionFourLemma42Theorem.lean#L252)

@@ -81,4 +81,4 @@ The exponential addition formula proves the two character identities. The actual
 
 The original intersection identity $P\cap K=L\cap K$ places every compact element in the Levi subgroup. Both original blocks are orthogonal, so their determinants have absolute value one. Thus $\ell$ vanishes on the entire compact intersection, and the character identity proves compact triviality. $\square$
 
-**Scope.** The formulas concern the actual real general linear parabolic and its actual Levi retraction. The parabolic adjoint trace is identified in the [separate theorem](type_a_adjoint_trace.md). Analogous concrete normalizations for other real classical groups, the fixed Weyl comparison, Hermitian normalization and regular specialization remain outstanding. The two authorized external assumptions are unchanged.
+**Scope.** The formulas concern the actual real general linear parabolic and its actual Levi retraction. The parabolic adjoint trace is identified in the [separate theorem](type_a_adjoint_trace.md). The change of compact group in the real case is given by the [restriction of induction to the positive component](../../../paper/09.md).

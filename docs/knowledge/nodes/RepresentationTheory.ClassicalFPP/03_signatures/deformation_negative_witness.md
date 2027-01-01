@@ -34,4 +34,4 @@ for vectors $w_t\in E_t$ and a real polynomial $p$ of positive degree with negat
 
 **Proof.** For sufficiently large $t$ the polynomial is negative. At such a $t$, the line spanned by $w_t$ is negative definite. The negative index of $Q_t$ is therefore positive, as is the negative index of $Q_0$. Any nonzero vector in a negative definite subspace of $Q_0$ has the required property. $\square$
 
-**Scope.** [Theorem 3.12](../../../paper/03.md#L142) must still construct the projected polynomial diagonal, identify its strictly negative leading coefficient, and establish constancy of the index on the selected Hermitian quotient. The bottom-layer comparison is a further step.
+**Scope.** The polynomial argument supplies the negative value for large parameter. [Theorem 3.12](../../../paper/03.md#L142) uses constancy of the negative index on the selected Hermitian quotient to obtain a negative vector at zero. The ambient assertion also uses equation (4) and the bottom-layer comparison.

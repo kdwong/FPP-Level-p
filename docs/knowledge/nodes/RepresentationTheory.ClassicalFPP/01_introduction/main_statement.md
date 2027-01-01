@@ -30,10 +30,12 @@ verification:
 
 # The proposition in Lean
 
-**Statement.** For the supplied algebraic Cartan and compact weight data, state that an irreducible module with a nondegenerate invariant Hermitian form, real infinitesimal character outside the fundamental parallelepiped, and no proper weakly good realization has both signs on its first noncompact level.
+**Definition.** For the given Cartan and compact weight data, let $`X`$ be an irreducible Hermitian module with real dominant infinitesimal character $`\Lambda`$ and invariant nondegenerate Hermitian form $`B`$. Denote the set of simple roots by $`\Pi`$ and the [first noncompact level](../../../paper/02.md#L12) by $`X_{\leq\mathfrak p}`$. If $`X`$ has no proper weakly good realization, the first-level assertion is the implication
 
-**Proof plan.**
+```math
+\max_{\alpha\in\Pi}\langle\Lambda,\alpha^\vee\rangle>1
+\quad\Longrightarrow\quad
+\exists\,v,w\in X_{\leq\mathfrak p},\qquad B(v,v)>0>B(w,w).
+```
 
-1. Combine the algebraic hypotheses with the rational tested subspace and the existing two-sign predicate in one proposition.
-
-**Scope.** Lean has checked the proposition as a definition. The proof of [[node:classical_fpp.result_1_1|Theorem 1.1]] and the identification of the algebraic data for the manuscript groups remain open.
+**Scope.** The [proof of Theorem 1.1](result_1_1.md) for the classical groups uses the [eighteen external results and three hypotheses of §7](../../../paper/dependence.md). The [statement in terms of left induction](../../../../../lean/AlgebraicFPP/LeftMain.lean#L25) specifies the parabolic exclusion.

@@ -12,6 +12,8 @@ python scripts/update_progress.py
 
 This uses Python, PyYAML and Graphviz with `dot` on the path. The section headings, the [status assessments](knowledge/paper/status.json) and the [assumptions](knowledge/paper/admissions.json) determine the report. The [project record](progress.json) supplies the milestones and identifies the source PDF. The command also synchronizes the milestone checklist in the README.
 
+The milestones concern the proof of Theorem 1.1 and Corollary 10.2 under the [stated assumptions](knowledge/paper/dependence.md). For an application of a numbered result, the project record names the precise Lean declaration required. The checklist requires that declaration among the proofs for the entry. The orthogonal case and the final deduction also require all three hypotheses of §7. The [statement catalogue](../MAIN_THEOREM_PRESERVATION.md) identifies the applications and records the other numbered results separately.
+
 The arrows give the mathematical prerequisites in the paper. The [formal references](knowledge/paper/lean-dependencies.json) record the selected declarations. The paths for Theorem 2.3 use the constants occurring in the Lean statements and proofs. The [verification instructions](../lean/verification/README.md) describe the independent check.
 
 ## Complete blueprint

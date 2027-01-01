@@ -1,5 +1,6 @@
 """Checks on the manuscript, the numbered results and their formal sources."""
 from collections import Counter
+import csv
 from hashlib import sha256
 from pathlib import Path
 import json
@@ -14,6 +15,8 @@ from scripts.paper_status import read_admissions, read_paper_results
 ROOT = Path(__file__).resolve().parents[1]
 KNOWLEDGE = ROOT / "docs/knowledge"
 PAPER = KNOWLEDGE / "paper"
+VERIFICATION = ROOT / "lean/verification"
+GENUINE = ["PlaneInductionTheorems", "SplitOrdinaryCorrespondence", "FinePrincipalIntegrals"]
 
 
 def read(file):
@@ -73,8 +76,79 @@ class Paper(unittest.TestCase):
             if n == "2.3":
                 self.assertEqual(r["status"], "proved")
                 self.assertFalse(r["admissions"])
-            if n == "1.1":
-                self.assertIn(r["status"], ("partial", "not-formalized"))
+            if n == "2.4":
+                self.assertEqual(r["status"], "paper-input")
+            if n in ("1.1", "10.2"):
+                self.assertEqual(r["status"], "proved-conditionally")
+                self.assertEqual(r["hypotheses"], GENUINE)
+                self.assertEqual(set(r["admissions"]), set(admissions) - {"real_two_correspondence"})
+
+    def test_lean_assumptions(self):
+        """Compare the catalogue with the printed Lean types and axiom reports."""
+        catalogue = read_admissions(KNOWLEDGE)
+        printed = re.findall(r"^axiom (\S+)", read(VERIFICATION / "axiom-statements.txt"), re.M)
+        self.assertEqual(len(printed), 19)
+        self.assertCountEqual(printed, [a["declaration"] for a in catalogue.values()])
+        headings = re.findall(r"^#+ (.*)$", read(PAPER / "admissions.md"), re.M)
+        anchors = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
+        self.assertTrue({a["anchor"] for a in catalogue.values()} <= anchors)
+
+        logical = {"propext", "Classical.choice", "Quot.sound"}
+        raw = read(VERIFICATION / "dependencies.txt")
+        report = {name: {a.strip() for a in axioms.split(",")} - logical for name, axioms in
+                  re.findall(r"^'([^']+)' depends on axioms: \[([^\]]*)\]", raw, re.M)}
+        index = csv.DictReader(read(VERIFICATION / "theorems.tsv").splitlines(), delimiter="\t")
+        for row in index:
+            self.assertEqual(report[row["theorem"]], set(filter(None, row["assumptions"].split(", "))))
+            self.assertTrue(report[row["theorem"]] <= set(printed))
+            self.assertTrue(raw.splitlines()[int(row["dependency_line"]) - 1].startswith(
+                "'" + row["theorem"] + "'"))
+        statements = read(VERIFICATION / "theorem-statements.txt")
+        for name in ("theorem11_of_genuine_data", "corollary102_of_genuine_data"):
+            text = statements.split("ClassicalFPP.ABPTV." + name + " ", 1)[1].split("\nClassicalFPP.", 1)[0]
+            self.assertEqual(re.findall(r"ClassicalFPP\.SectionSeven\.(\w+)", text), GENUINE)
+        expected = {
+            "1.1": ["ABPTV.theorem11_of_genuine_data"],
+            "6.4": ["SectionSix.integral_projection"],
+            "9.1": ["SectionNine.lemma91_real", "SectionNine.lemma91_quaternionic", "SectionNine.lemma91_complex"],
+            "9.2": ["ABPTV.proposition92_real_prescribed", "ABPTV.proposition92_quaternionic",
+                    "ABPTV.proposition92_real_two"],
+            "10.2": ["ABPTV.corollary102_of_genuine_data"],
+        }
+        records = {r["number"]: r for r in self.results}
+        for n, names in expected.items():
+            used = set().union(*(report["ClassicalFPP." + name] for name in names))
+            self.assertEqual(used, {catalogue[k]["declaration"] for k in records[n]["admissions"]}, n)
+        checked = set(report) | set(record(VERIFICATION / "ClassicalCases.json")["application_axioms"])
+        cases = {e["id"]: e for e in self.entries if e["id"].endswith("_case")}
+        for section in range(4, 10):
+            entry = cases[f"classical_fpp.result_{section}_case"]
+            self.assertEqual(entry["status"], "proved")
+            self.assertTrue(checked.intersection(entry["declarations"]), section)
+
+    def test_milestone_hypotheses(self):
+        def open_milestones(data, paper):
+            return {m["id"] for m in milestone_rows(data, paper) if not m["complete"]}
+
+        self.assertEqual([m["id"] for m in self.progress["milestones"]], [f"M{i}" for i in range(7)])
+        self.assertEqual(self.progress["milestone_hypotheses"], GENUINE)
+        self.assertFalse(open_milestones(self.progress, self.results))
+        for omitted in GENUINE:
+            granted = [h for h in GENUINE if h != omitted]
+            data = {**self.progress, "milestone_hypotheses": granted}
+            self.assertEqual(open_milestones(data, self.results), {"M4", "M6"})
+        applications = {r["number"] for r in self.results if r["status"] == "proved-application"}
+        self.assertEqual(len(applications), 13)
+        self.assertEqual(applications, {n for m in self.progress["milestones"] for n in m.get("applications", {})})
+        for milestone in self.progress["milestones"]:
+            for n, required in milestone.get("applications", {}).items():
+                for change in ({"nodes": []}, {"status": "partial"}):
+                    paper = [{**r, **change} if r["number"] == n else r for r in self.results]
+                    self.assertIn(milestone["id"], open_milestones(self.progress, paper), n)
+                for missing in required:
+                    evidence = [{"status": "proved", "declarations": [s for s in required if s != missing]}]
+                    paper = [{**r, "nodes": evidence} if r["number"] == n else r for r in self.results]
+                    self.assertIn(milestone["id"], open_milestones(self.progress, paper), missing)
 
     def test_progress(self):
         snapshot = self.progress["progress_snapshot"]
@@ -97,10 +171,18 @@ class Paper(unittest.TestCase):
         for name, (source, line) in locations.items():
             self.assertEqual(self.references["lean_files"][name], source)
             self.assertIn(name.rsplit(".", 1)[-1], read(ROOT / source).splitlines()[line - 1], name)
+        by_target = {f"../../../{path}#L{line}": name for name, (path, line) in locations.items()}
+        by_result = {f'{r["source"].name}#L{r["line"]}': r["name"] for r in self.results}
         for src in PAPER.glob("[0-9][0-9].md"):
             text = read(src)
             self.assertFalse(set(re.findall(r"\[\[lean:([^|\]]+)", text)) - locations.keys())
             self.assertFalse(set(re.findall(r"\[\[result:([^|\]]+)", text)) - self.references["witnesses"].keys())
+            for label, dst in re.findall(r"\[`([^`]+)`\]\((\.\./\.\./\.\./lean/[^)]+\.lean#L\d+)\)", text):
+                self.assertTrue(("." + by_target[dst]).endswith("." + label), (src, label, by_target[dst]))
+            for label, dst in re.findall(r"\[([^\]\n]+)\]\((\d{2}\.md#L\d+)\)", text):
+                self.assertIn(dst, by_result, src)
+                if re.fullmatch(r"\w+ \d+\.\d+", label):
+                    self.assertEqual(label, by_result[dst], src)
         replay = record(ROOT / "lean/verification/Theorem23.json")
         roots = set(replay["statements"] + replay["additional_full_cases"])
         self.assertTrue(set(self.references["witnesses"]["2.3"]) <= roots)
@@ -183,6 +265,8 @@ class Paper(unittest.TestCase):
         for file in documents():
             text = read(file)
             self.assertNotIn("$$", text, file)
+            self.assertNotIn(r"\begin{gathered}", text, file)
+            self.assertNotIn(r"\operatorname", text, file)
             if "```math" in text:
                 converted = display_math_for_blueprint(text)
                 self.assertNotIn("```math", converted, file)
@@ -192,6 +276,13 @@ class Paper(unittest.TestCase):
         failures = []
         for file in documents():
             text = read(file)
+            if "ClassicalFPP" in file.as_posix():
+                for label, target, line in re.findall(r"\[`([^`\]]+)`\]\(([^)\s]+\.lean)#L(\d+)\)", text):
+                    if urlsplit(target).netloc:
+                        continue
+                    source = (file.parent / unquote(target)).resolve()
+                    self.assertIn(label.rsplit(".", 1)[-1], read(source).splitlines()[int(line) - 1],
+                                  f"{file.name} links {label} to {source.name} line {line}")
             for raw in re.findall(r"\]\(([^)\s]+)\)", text):
                 target = urlsplit(unquote(raw))
                 if target.scheme or target.netloc:
@@ -199,8 +290,8 @@ class Paper(unittest.TestCase):
                 dest = (file.parent / target.path).resolve() if target.path else file
                 if not dest.is_relative_to(ROOT) or not dest.exists():
                     failures.append(f"{file.relative_to(ROOT)} -> {raw}")
-                elif re.fullmatch(r"L[0-9]+", target.fragment):
-                    if not 1 <= int(target.fragment[1:]) <= len(read(dest).splitlines()):
+                elif lines := re.fullmatch(r"L(\d+)(?:-L(\d+))?", target.fragment):
+                    if not 1 <= int(lines[1]) <= int(lines[2] or lines[1]) <= len(read(dest).splitlines()):
                         failures.append(f"{file.relative_to(ROOT)} -> {raw}")
                 elif target.fragment.startswith("page="):
                     self.assertEqual(dest.name, "FPP_Classical.pdf")

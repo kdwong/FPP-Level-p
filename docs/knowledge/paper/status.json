@@ -1,11 +1,10 @@
 {
   "1.1": {
-    "coverage": "partial",
+    "coverage": "complete",
     "nodes": [
-      "classical_fpp.result_1_1",
-      "classical_fpp.main_statement"
+      "classical_fpp.result_1_1"
     ],
-    "note": "The combined deduction uses eighteen external assumptions and retains three hypotheses on the genuine series of §7. The integral projection and the special linear cases are independent of these three hypotheses.",
+    "note": "The proof uses eighteen external results. The three further hypotheses of §7 concern genuine plane induction, the split constituent and the normalized operators on fine lines. They enter through orthogonal descent.",
     "depends_on": [
       "2.1",
       "2.2",
@@ -26,10 +25,31 @@
     ],
     "page": 2,
     "admissions": [
-      "dong-wong",
-      "wong-unitary"
+      "real_forms",
+      "good_range",
+      "complex_classical",
+      "complex_spherical",
+      "unitary_degrees",
+      "hermitian_involution",
+      "symplectic_classification",
+      "split_correspondence",
+      "ordinary_quotient",
+      "symplectic_correspondence",
+      "split_integrals",
+      "quaternionic_integrals",
+      "normalized_integrals",
+      "relative_scalar",
+      "split_image",
+      "unitary_induction",
+      "real_correspondence",
+      "quaternionic_correspondence"
     ],
-    "dependency_note": "The six unnumbered family proofs are recorded at the ends of Sections 4–9. The proof of Theorem 1.1 concludes on pp. 68–69."
+    "dependency_note": "The six unnumbered family proofs are recorded at the ends of Sections 4–9. The proof of Theorem 1.1 concludes on pp. 68–69.",
+    "hypotheses": [
+      "PlaneInductionTheorems",
+      "SplitOrdinaryCorrespondence",
+      "FinePrincipalIntegrals"
+    ]
   },
   "2.1": {
     "coverage": "complete",
@@ -68,86 +88,65 @@
     "nodes": [
       "classical_fpp.result_2_4"
     ],
-    "note": "This is a cited input. Its real infinitesimal character hypothesis is not a premise of Theorem 2.3.",
+    "note": "The full statement is cited. The equivalence is proved separately given a nonzero invariant pairing for the compact real form. The proof of Theorem 2.3 is independent of the criterion.",
     "depends_on": [],
-    "page": 5,
-    "admissions": [
-      "dm-hermitian"
-    ]
+    "page": 5
   },
   "3.1": {
-    "coverage": "partial",
+    "coverage": "complete",
     "nodes": [
-      "classical_fpp.result_3_1",
-      "classical_fpp.external_unitary_statements"
+      "classical_fpp.result_3_1"
     ],
-    "note": "The deduction uses lowest-type selection, the unitary classification and orientation criterion, contragredient duality and the local witnesses of Theorem 3.2. The representation-theoretic inputs remain explicit.",
+    "note": "For standard unitary coordinates the directional conclusions follow from the block and interval calculations. A standard realization exists for each pair of signatures of positive total dimension.",
     "depends_on": [
       "2.1",
       "2.3",
       "3.2"
     ],
-    "page": 7,
-    "admissions": [
-      "wong-unitary-block-classification"
-    ]
+    "page": 7
   },
   "3.2": {
-    "coverage": "partial",
+    "coverage": "complete",
     "nodes": [
-      "classical_fpp.result_3_2",
-      "classical_fpp.external_unitary_statements"
+      "classical_fpp.result_3_2"
     ],
-    "note": "The two exponent alternatives and the prescribed exterior direction are deduced with the stated compact highest-weight, induction and rank-one comparison hypotheses.",
+    "note": "The proof in standard unitary coordinates treats the inward change and the prescribed exterior direction. No separate hypothesis giving the directional signs is needed.",
     "depends_on": [
       "2.1",
       "2.3"
     ],
-    "page": 8,
-    "admissions": [
-      "wong-unitary-block-classification"
-    ]
+    "page": 8
   },
   "3.3": {
-    "coverage": "partial",
+    "coverage": "complete",
     "nodes": [
-      "classical_fpp.result_3_3",
-      "classical_fpp.section_three_proofs"
+      "classical_fpp.result_3_3"
     ],
-    "note": "The separation is proved from the indicated witness and transfer assertions. The compact inequalities that ensure transfer depend on the family.",
+    "note": "Both implications assume the transfers in the statement. The chain meeting zero starts at content at most one. The family calculations determine which changes transfer.",
     "depends_on": [
       "2.2",
       "3.1",
       "3.2"
     ],
-    "page": 14,
-    "admissions": [
-      "wong-unitary-directional-signatures",
-      "wong-unitary-boundary-signatures"
-    ]
+    "page": 14
   },
   "3.4": {
-    "coverage": "partial",
+    "coverage": "complete",
     "nodes": [
-      "classical_fpp.result_3_4",
-      "classical_fpp.weakly_good_def"
+      "classical_fpp.result_3_4"
     ],
-    "note": "The inequalities are established in classical coordinates. To identify the selected constituent with the entire induced module one also uses good-range irreducibility.",
+    "note": "The classical and type A calculations prove the strict inequalities. Only the subsequent identification of the selected subquotient with the whole induced module uses good-range irreducibility.",
     "depends_on": [
       "2.3"
     ],
-    "page": 15,
-    "admissions": [
-      "kv-good-range"
-    ]
+    "page": 15
   },
   "3.5": {
-    "coverage": "partial",
+    "coverage": "complete",
     "nodes": [
-      "classical_fpp.result_3_5",
-      "classical_fpp.weak_range_core"
+      "classical_fpp.result_3_5"
     ],
-    "note": "The proof isolates the numerical terminal tests and the transfer hypothesis. Passing from the comparison to a realization uses the indicated range theorem.",
+    "note": "The transfer hypotheses and terminal inequalities give positivity on every nilradical root. Good-range irreducibility identifies the selected simple subquotient with the full induced module.",
     "depends_on": [
       "2.2",
       "2.3",
@@ -155,8 +154,7 @@
     ],
     "page": 15,
     "admissions": [
-      "wong-unitary-directional-signatures",
-      "kv-good-range"
+      "good_range"
     ]
   },
   "3.6": {
@@ -220,12 +218,11 @@
     "page": 17
   },
   "3.12": {
-    "coverage": "partial",
+    "coverage": "application",
     "nodes": [
-      "classical_fpp.result_3_12",
-      "classical_fpp.compact"
+      "classical_fpp.result_3_12"
     ],
-    "note": "The formal deduction uses the specified standard image and factorization results. Local regularity, injectivity and the ambient occurrence in (4) must be supplied in each family.",
+    "note": "For the selected image, the change of order and the factorization on multiplicity spaces are explicit hypotheses. Centrality fixes the internal factor. Regularity and injectivity of the complementary factors give constant rank. Equation (4) is required for the ambient conclusion.",
     "depends_on": [
       "2.1",
       "2.3",
@@ -233,11 +230,7 @@
       "3.10",
       "3.11"
     ],
-    "page": 19,
-    "admissions": [
-      "langlands-image",
-      "abptv-intertwiner-factorization"
-    ]
+    "page": 19
   },
   "4.1": {
     "coverage": "complete",
@@ -262,11 +255,11 @@
     "page": 21
   },
   "4.3": {
-    "coverage": "partial",
+    "coverage": "complete",
     "nodes": [
       "classical_fpp.result_4_3"
     ],
-    "note": "The deduction uses the indicated unitary transfer and the identification of a proper good-range realization. These inputs are recorded separately from the content calculation.",
+    "note": "The proof uses the fine parameter at zero and excludes proper good-range induction. The unitary witnesses on each occupied positive content are obtained from the standard realizations of §3.",
     "depends_on": [
       "2.2",
       "3.3",
@@ -275,17 +268,16 @@
     ],
     "page": 22,
     "admissions": [
-      "wong-unitary-directional-signatures",
-      "wong-unitary-boundary-signatures"
+      "good_range",
+      "symplectic_classification"
     ]
   },
   "4.4": {
-    "coverage": "partial",
+    "coverage": "complete",
     "nodes": [
-      "classical_fpp.result_4_4",
-      "classical_fpp.section_four_proofs"
+      "classical_fpp.result_4_4"
     ],
-    "note": "The central orientation, integer data and selected representation use the stated classification and ordinary induction hypotheses.",
+    "note": "The inequalities on the two exterior rows hold after the indicated duality. The classification of the fine and discrete data identifies the central inducing representation.",
     "depends_on": [
       "2.3",
       "4.1",
@@ -294,17 +286,15 @@
     ],
     "page": 23,
     "admissions": [
-      "srv-fine-principal-existence",
-      "srv-discrete-series-correspondence",
-      "srv-ordinary-induction-compatibility"
+      "symplectic_classification"
     ]
   },
   "4.5": {
-    "coverage": "partial",
+    "coverage": "application",
     "nodes": [
       "classical_fpp.result_4_5"
     ],
-    "note": "The conditional deduction uses the standard integrals, the selected summand and the compact restrictions of the moving sign character. A calculation of a local scalar alone does not identify the selected quotient.",
+    "note": "The two conclusions concern the sign character before and after a proper central cut. The standard image and normalized operators are applied to the selected summand.",
     "depends_on": [
       "3.8",
       "3.10",
@@ -314,12 +304,9 @@
     ],
     "page": 24,
     "admissions": [
-      "langlands-image",
-      "srv-selected-induction-in-stages",
-      "srv-fine-principal-existence",
-      "srv-ordinary-induction-compatibility",
-      "split-unitary-commutant",
-      "split-standard-integrals"
+      "symplectic_classification",
+      "split_integrals",
+      "split_image"
     ]
   },
   "4.6": {
@@ -346,12 +333,11 @@
     "page": 27
   },
   "4.8": {
-    "coverage": "partial",
+    "coverage": "complete",
     "nodes": [
-      "classical_fpp.result_4_8",
-      "classical_fpp.section_four_proofs"
+      "classical_fpp.result_4_8"
     ],
-    "note": "The end calculation retains the specified holomorphic discrete series and normalized intertwining operator.",
+    "note": "The transition is calculated for the normalized end operator on the prescribed degrees. At rank zero the separate calculation gives the weight-two scalar.",
     "depends_on": [
       "3.6",
       "3.7",
@@ -359,32 +345,30 @@
     ],
     "page": 29,
     "admissions": [
-      "knapp-stein-holomorphic-end"
+      "split_integrals"
     ]
   },
   "4.9": {
-    "coverage": "partial",
+    "coverage": "complete",
     "nodes": [
-      "classical_fpp.result_4_9",
-      "classical_fpp.section_four_proofs"
+      "classical_fpp.result_4_9"
     ],
-    "note": "The two orders use the specified Knapp–Stein operator and its normalization on the lowest circle.",
+    "note": "The calculation treats the two orientations with the normalization on the lowest circle. Reflection reverses the plane exponent.",
     "depends_on": [
       "3.6",
       "3.7"
     ],
     "page": 29,
     "admissions": [
-      "knapp-stein-plane-exchange"
+      "split_integrals"
     ]
   },
   "4.10": {
-    "coverage": "partial",
+    "coverage": "application",
     "nodes": [
-      "classical_fpp.result_4_10",
-      "classical_fpp.section_four_proofs"
+      "classical_fpp.result_4_10"
     ],
-    "note": "The proof uses the indicated compact restriction, relative normalization, standard integral and image assumptions. These concern the actual induced family.",
+    "note": "The prescribed-quotient theorem starts with a quotient map. Its existence version constructs such a quotient from the lowest occurrence in the enlarged standard module. The resulting sign is then transferred to the first level.",
     "depends_on": [
       "3.8",
       "3.10",
@@ -397,11 +381,9 @@
     ],
     "page": 30,
     "admissions": [
-      "langlands-image",
-      "split-unitary-commutant",
-      "split-standard-integrals",
-      "split-compact-restriction",
-      "relative-lowest-normalization"
+      "split_integrals",
+      "relative_scalar",
+      "split_image"
     ]
   },
   "5.1": {
@@ -417,11 +399,11 @@
     "page": 31
   },
   "5.2": {
-    "coverage": "partial",
+    "coverage": "complete",
     "nodes": [
       "classical_fpp.result_5_2"
     ],
-    "note": "The complete blocks, residual ranks, vanishing shift and lowest multiplicity one for every parameter are proved. Identifying the initially given residual representation with the selected constituent of (12) is a separate assertion.",
+    "note": "The retained blocks have zero shift. The real-parameter theorem identifies the initial constituent. In each chamber the simple subquotient containing the indicated lowest type is unique up to isomorphism.",
     "depends_on": [
       "2.3",
       "3.10",
@@ -429,18 +411,16 @@
     ],
     "page": 32,
     "admissions": [
-      "srv-fine-principal-existence",
-      "srv-discrete-series-correspondence",
-      "srv-ordinary-induction-compatibility"
+      "symplectic_correspondence",
+      "quaternionic_integrals"
     ]
   },
   "5.3": {
-    "coverage": "partial",
+    "coverage": "application",
     "nodes": [
-      "classical_fpp.result_5_3",
-      "classical_fpp.symplectic_spectral_gap"
+      "classical_fpp.result_5_3"
     ],
-    "note": "The deformation and its transfer use the normalized quaternionic intertwining operators. The estimate on every fixed index is required even if its compact degree is zero or one.",
+    "note": "The deformation uses the strict inequalities on the moving exponents and the bound for every fixed index, including degrees zero and one. The real-parameter theorem applies the transfer to the original representation.",
     "depends_on": [
       "3.6",
       "3.7",
@@ -451,59 +431,57 @@
     ],
     "page": 34,
     "admissions": [
-      "quaternionic-normalized-intertwiners"
+      "symplectic_correspondence",
+      "quaternionic_integrals"
     ]
   },
   "6.1": {
-    "coverage": "partial",
+    "coverage": "complete",
     "nodes": [
-      "classical_fpp.result_6_1",
-      "classical_fpp.section_six_proofs"
+      "classical_fpp.result_6_1"
     ],
-    "note": "Supporting results address the chamber projection, the common twist and the terminal inequalities. The catalogue distinguishes them from the full group assertion.",
+    "note": "The formula for the projected content includes truncation at zero. It gives the common translation at positive sites and the two strict boundary inequalities.",
     "depends_on": [],
     "page": 38
   },
   "6.2": {
-    "coverage": "partial",
+    "coverage": "application",
     "nodes": [
-      "classical_fpp.result_6_2",
-      "classical_fpp.section_six_proofs"
+      "classical_fpp.result_6_2"
     ],
-    "note": "The choice of a permitted witness in every endpoint case is required in addition to the compact inequalities.",
+    "note": "The interior and lower-boundary lemmas choose the direction. The vector tensor rule and the bottom-layer comparison then transfer the signs to the ambient first level.",
     "depends_on": [
       "2.3",
       "3.2",
       "6.1"
     ],
-    "page": 39,
-    "admissions": [
-      "wong-unitary-boundary-signatures"
-    ]
+    "page": 39
   },
   "6.3": {
-    "coverage": "partial",
+    "coverage": "application",
     "nodes": [
-      "classical_fpp.result_6_3",
-      "classical_fpp.section_six_proofs"
+      "classical_fpp.result_6_3"
     ],
-    "note": "The ordinary inducing parameter gives the selected initial quotient and the extremal functional in the integral realization. The multiplicity assertion requires a nonempty set of real lines.",
+    "note": "The retained sites have zero shift. When at least one line occurs, compact reciprocity gives multiplicity one. The ordinary parameter gives the initial quotient and the extremal functional. To construct the series one also uses the Cartan involution criterion and the normalized operators on the flag.",
     "depends_on": [
       "2.3",
+      "2.4",
       "6.1"
     ],
     "page": 40,
     "admissions": [
-      "integral-ordinary"
+      "hermitian_involution",
+      "ordinary_quotient",
+      "normalized_integrals",
+      "unitary_induction"
     ]
   },
   "6.4": {
-    "coverage": "partial",
+    "coverage": "application",
     "nodes": [
-      "classical_fpp.result_6_4",
-      "classical_fpp.section_six_proofs"
+      "classical_fpp.result_6_4"
     ],
-    "note": "The integral projection is proved for trivial common full rotation. Four external inputs supply the Hermitian criterion, ordinary quotient, normalized operators and unitarity of induction at zero.",
+    "note": "The common full rotation acts trivially on the integral quotient. The projection uses four external results. The first-level argument descends through the compact quotient before applying this projection.",
     "depends_on": [
       "2.4",
       "3.8",
@@ -513,19 +491,18 @@
     ],
     "page": 42,
     "admissions": [
-      "dm-hermitian",
-      "integral-ordinary",
-      "integral-tempered",
-      "integral-operators"
+      "hermitian_involution",
+      "ordinary_quotient",
+      "normalized_integrals",
+      "unitary_induction"
     ]
   },
   "7.1": {
-    "coverage": "partial",
+    "coverage": "application",
     "nodes": [
-      "classical_fpp.result_7_1",
-      "classical_fpp.spin_compact_transition"
+      "classical_fpp.result_7_1"
     ],
-    "note": "The compact transition and Clifford calculations are supporting results. The full assertion includes selection of the genuine constituent and the signs on the quotient.",
+    "note": "The deformation starts with the minimal series. In odd split rank an exponent must be zero. The two hypotheses on split fine lines enter the construction of the genuine line images.",
     "depends_on": [
       "2.4",
       "3.8",
@@ -533,17 +510,14 @@
       "3.10",
       "3.12"
     ],
-    "page": 46,
-    "admissions": [
-      "dm-hermitian"
-    ]
+    "page": 46
   },
   "7.2": {
-    "coverage": "partial",
+    "coverage": "application",
     "nodes": [
       "classical_fpp.result_7_2"
     ],
-    "note": "The reduction requires all parity cases and the permitted choice of lowest type at the last coordinate.",
+    "note": "For the selected signed parameter the positive factors, the minimal series and the split zero condition exclude the other signatures when there is no separating cut.",
     "depends_on": [
       "3.2",
       "3.3",
@@ -555,12 +529,11 @@
     "page": 48
   },
   "7.3": {
-    "coverage": "partial",
+    "coverage": "application",
     "nodes": [
-      "classical_fpp.result_7_3",
-      "classical_fpp.spin_first_plane_bounds"
+      "classical_fpp.result_7_3"
     ],
-    "note": "The argument requires nonemptiness of the moving set and dominance in the full ambient rows in addition to the first-plane inequalities.",
+    "note": "Permuting equal-degree planes gives the selected index. The raised weight is dominant in the ambient rows and occurs in the tensor product. The series on the projected factor is obtained under the plane induction hypothesis.",
     "depends_on": [
       "2.3",
       "3.1",
@@ -571,12 +544,11 @@
     "page": 50
   },
   "7.4": {
-    "coverage": "partial",
+    "coverage": "application",
     "nodes": [
-      "classical_fpp.result_7_4",
-      "classical_fpp.spin_genuine_norms"
+      "classical_fpp.result_7_4"
     ],
-    "note": "The transition constants and the inverse identity on the lowest type have distinct roles at an equality of parameters.",
+    "note": "Both transition constants are calculated. Continuation gives inverse identities in the limit. At a wall regularity on the lowest type identifies the limits with the actual values of the operators.",
     "depends_on": [
       "3.6",
       "3.7",
@@ -585,99 +557,95 @@
     "page": 52
   },
   "7.5": {
-    "coverage": "partial",
+    "coverage": "application",
     "nodes": [
       "classical_fpp.result_7_5"
     ],
-    "note": "The assertion includes the two distinct summands on restriction and preservation of the selected summand under interchange.",
+    "note": "The selected multiplicity-one type determines a simple summand. The two parts on the positive component are inequivalent and are indexed by orientation parity. Exchange preserves them at each regular specialization. The plane induction hypothesis supplies the series and the associated comparisons.",
     "depends_on": [
       "7.4"
     ],
     "page": 54
   },
   "8.1": {
-    "coverage": "none",
+    "coverage": "complete",
     "nodes": [
       "classical_fpp.result_8_1"
     ],
-    "note": "The assertion includes every allowed sign. In particular both noncompact directions must be treated for the trivial character.",
+    "note": "The integer in the matrix coordinates is twice the determinant exponent. Both directions occur for the trivial character. On the double cover the two half-determinant characters give opposite directions.",
     "depends_on": [
       "2.4",
       "3.6",
       "3.7",
       "3.12"
     ],
-    "page": 58,
-    "admissions": [
-      "dm-hermitian"
-    ]
+    "page": 58
   },
   "9.1": {
     "coverage": "complete",
     "nodes": [
       "classical_fpp.result_9_1"
     ],
-    "note": "The real and quaternionic proofs require no external axioms. The complex proof uses the spherical assertion of Dong–Wong with first complex parameter equal to half the real exponent.",
+    "note": "Only the complex spherical assertion uses an external result. Its inducing exponent is twice the infinitesimal parameter in the first complex summand.",
     "depends_on": [
       "3.6",
       "3.7"
     ],
     "page": 63,
     "admissions": [
-      "dong-wong"
+      "complex_spherical"
     ]
   },
   "9.2": {
-    "coverage": "partial",
+    "coverage": "application",
     "nodes": [
       "classical_fpp.result_9_2"
     ],
-    "note": "The proof gives a negative vector in a neighbor of the prescribed lowest type. In real dimension two it uses the full orthogonal group. In higher real dimensions it uses the reflection extension or the two conjugate summands. The determinant twist allows every admissible partition while retaining the given lowest type and form. The quaternionic proof uses the trivial extension to positive scalars. All three allow a common real translate of (25).",
+    "note": "The full Levi comparison is applied before tensoring with positive lowest lines on the other factors. The real argument retains the prescribed type under determinant twist. The separate degree-two proof uses entry 12(c).",
     "depends_on": [
       "9.1"
     ],
     "page": 64,
     "admissions": [
-      "kv-good-range",
-      "dong-wong",
-      "vogan-correspondence",
-      "okada-orthogonal"
+      "good_range",
+      "complex_spherical",
+      "real_correspondence",
+      "quaternionic_correspondence",
+      "real_two_correspondence"
     ],
     "proved_parts": [
       {
-        "name": "Proposition 9.2 for the realizations of §9.3",
-        "note": "Real reflection data in dimension at least three and quaternionic matrix data, with the prescribed lowest type and a sorted translate of the inducing spectrum.",
+        "name": "Real dimension at least three and quaternionic representations",
+        "note": "The prescribed lowest type is retained under a determinant twist in the real case and under extension across the positive scalars in the quaternionic case.",
         "nodes": [
           "classical_fpp.result_9_2"
         ],
         "admissions": [
-          "kv-good-range",
-          "dong-wong",
-          "vogan-correspondence",
-          "okada-orthogonal"
+          "good_range",
+          "complex_spherical",
+          "real_correspondence",
+          "quaternionic_correspondence"
         ]
       },
       {
-        "name": "Proposition 9.2 in real dimension two",
-        "note": "For the full orthogonal group, degree at least two gives a proper good-range realization. The other degrees reduce to the two real parity lists.",
+        "name": "The full real group in dimension two",
+        "note": "Degrees at least two give proper good-range induction. Degrees zero and one reduce to the two real parity lists.",
         "nodes": [
           "classical_fpp.result_9_2"
         ],
         "admissions": [
-          "vogan-correspondence",
-          "okada-orthogonal",
-          "dong-wong"
+          "complex_spherical",
+          "real_two_correspondence"
         ]
       }
     ]
   },
   "10.1": {
-    "coverage": "partial",
+    "coverage": "complete",
     "nodes": [
-      "classical_fpp.result_10_1",
-      "classical_fpp.central_descent_core"
+      "classical_fpp.result_10_1"
     ],
-    "note": "The abstract descent argument requires compatibility of the induction complexes with inflation and descent of the simple inducing datum, also on weakly good walls.",
+    "note": "For the algebraic presentation of a connected finite central covering, the identity on vectors preserves the form and the first level. Proper weakly good realizations ascend and descend, including on walls.",
     "depends_on": [
       "2.1",
       "2.3"
@@ -685,16 +653,41 @@
     "page": 67
   },
   "10.2": {
-    "coverage": "partial",
+    "coverage": "complete",
     "nodes": [
       "classical_fpp.result_10_2"
     ],
-    "note": "For a nonempty finite product, the deduction uses the compatible compact covering and the same eighteen external assumptions and three genuine hypotheses as Theorem 1.1.",
+    "note": "The compatible compact covering preserves the form and the first level. The proof applies Theorem 1.1 to a factor outside the bound and uses precisely the same eighteen external results and three hypotheses of §7.",
     "depends_on": [
       "1.1",
       "2.1",
       "10.1"
     ],
-    "page": 69
+    "page": 69,
+    "admissions": [
+      "real_forms",
+      "good_range",
+      "complex_classical",
+      "complex_spherical",
+      "unitary_degrees",
+      "hermitian_involution",
+      "symplectic_classification",
+      "split_correspondence",
+      "ordinary_quotient",
+      "symplectic_correspondence",
+      "split_integrals",
+      "quaternionic_integrals",
+      "normalized_integrals",
+      "relative_scalar",
+      "split_image",
+      "unitary_induction",
+      "real_correspondence",
+      "quaternionic_correspondence"
+    ],
+    "hypotheses": [
+      "PlaneInductionTheorems",
+      "SplitOrdinaryCorrespondence",
+      "FinePrincipalIntegrals"
+    ]
   }
 }

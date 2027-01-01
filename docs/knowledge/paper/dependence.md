@@ -1,6 +1,8 @@
 # Logical dependence of the principal results
 
-[Theorem 1.1](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L77) treats the simple Lie algebra case. [Corollary 10.2](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L88) applies it to a nonempty finite product with the stated covering data. The [printed statements](../../../lean/verification/theorem-statements.txt#L358) retain the **three hypotheses concerning the genuine series in §7** listed below. Neither of the special linear proofs in §9 requires those hypotheses.
+The proofs of [Theorem 1.1](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L77) and [Corollary 10.2](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L88) use the same eighteen external results. Their [statements](../../../lean/verification/theorem-statements.txt#L358-L374) assume the same three hypotheses concerning the genuine series in §7. These hypotheses enter through orthogonal descent. The special linear cases in §9 are independent of them.
+
+All [seven milestones](../../../README.md#milestones) are complete under these assumptions. The [statement catalogue](../../../MAIN_THEOREM_PRESERVATION.md) specifies the scope of each intermediate result.
 
 ## Which assumptions are used
 

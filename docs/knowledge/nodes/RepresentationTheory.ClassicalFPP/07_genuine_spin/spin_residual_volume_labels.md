@@ -112,4 +112,4 @@ The tensor assertions follow by applying $A\mapsto A\otimes\mathrm{id}_T$ to the
 
 **Remark.** Precomposition of $c$ by the Clifford grade involution, defined by $v\mapsto-v$, preserves the Spin representation and $\Omega_J$, while it changes $P$ and $\eta$ to their negatives. Thus the volume label is unchanged when the corresponding axis label is reversed.
 
-**Scope.** The original full Clifford extension is retained through its intrinsic sign $\eta$. The volume and Clifford end-expression identities retain arbitrary tensor multiplicities. Matching the volume labels with the manuscript's signed highest weights and norms, and identifying the end expression with the principal-series differential and fixed Weyl identities, remain open.
+**Scope.** The sign $`\eta`$ labels the two Clifford actions. The identities for the volume element and the end expression hold with arbitrary tensor multiplicities. Their application requires the signed highest weights and an identification of the end expression with the principal-series differential. See [the calculation on the selected types](result_7_4.md).

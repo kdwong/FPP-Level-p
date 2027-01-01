@@ -1,6 +1,7 @@
 """Render the blueprint in the order of the numbered results of FPP."""
 
 from html import escape
+import json
 import os
 from pathlib import Path
 import re
@@ -17,6 +18,8 @@ else:
                              proved_parts, read_admissions, read_paper_results, status_badge)
 
 REFERENCE = re.compile(r"\[\[(node|lean|result):([^|\]]+)(?:\|([^\]]+))?\]\]")
+PAPER_LINK = re.compile(r"\[([^\]\n]+)\]\((\d{2}\.md#L\d+|\.\./\.\./\.\./lean/[^)\s]+\.lean#L\d+)\)")
+GITHUB = "https://github.com/kdwong/FPP-Level-p/blob/main/"
 MATH = re.compile(r"\\\(.*?\\\)|\\\[.*?\\\]|\$\$.*?\$\$|(?<!\$)\$(?!\$)[^\n$]+\$", re.S)
 
 
@@ -27,6 +30,9 @@ def numbered_blueprint(knowledge_root: Path, overview: Path, entries: dict, grap
     site = overview.parents[2]
     lean_root = knowledge_root.parents[1] / "lean"
     section_pages, results, indexed_sources = {}, {}, {}
+    result_links = {}
+    locations = json.loads((knowledge_root / "paper/lean-dependency-sources.json").read_text(encoding="utf-8"))
+    lean_links = {f"../../../{path}#L{line}": name for name, (path, line) in locations.items()}
     for source in sources:
         text = source.read_text(encoding="utf-8-sig")
         heading = SECTION.match(text)
@@ -39,6 +45,8 @@ def numbered_blueprint(knowledge_root: Path, overview: Path, entries: dict, grap
             raise ValueError(f"Numbered results are out of order in {source}")
         for match in matches:
             results[match[2]] = (page, match[1], match[3])
+            line = text.count("\n", 0, match.start()) + 1
+            result_links[f"{source.name}#L{line}"] = match[2]
         section_pages[page] = (heading[0].strip()[2:], text, matches)
 
     nodes = {entry["id"]: entry for entry in entries.values()}
@@ -90,10 +98,21 @@ def numbered_blueprint(knowledge_root: Path, overview: Path, entries: dict, grap
 
     md = markdown.Markdown(extensions=["attr_list", "tables"])
 
+    def local_reference(match):
+        """Use the same source links on GitHub and on the local proof pages."""
+        label, target = match.groups()
+        if target in result_links:
+            return f"[[result:{result_links[target]}|{label}]]"
+        if target in lean_links:
+            return f"[[lean:{lean_links[target]}|{label.strip('`')}]]"
+        raise ValueError(f"Unindexed reference in paper: {target}")
+
     def render(text):
         text = display_math_for_blueprint(text)
         text = re.sub(r"\$\x60([^\n$]+)\x60\$", lambda m: "$" + m[1] + "$", text)
-        text = text.replace("](../../../", "](https://github.com/kdwong/FPP-Level-p/blob/main/")
+        text = PAPER_LINK.sub(local_reference, text)
+        text = text.replace("](../../../", "](" + GITHUB)
+        text = re.sub(r"\]\(([\w.-]+\.md)(?=[#)])", lambda m: "](" + GITHUB + "docs/knowledge/paper/" + m[1], text)
         maths = []
 
         def preserve(match):

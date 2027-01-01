@@ -85,4 +85,4 @@ q^2\le a(4b-1+a)+\max(q-a,0)^2
 
 Combining these inequalities proves the assertion. $\square$
 
-**Scope.** The circle inequality is derived from the stated nonzero map and absolute inducing spectrum. Identifying these objects with the actual isotropic two-plane parabolic and its discrete-series fibre remains outstanding, as do occurrence and multiplicity assertions and the principal-series differential comparison. No uniqueness of the minimizing compact type is asserted at the boundary degree.
+**Scope.** The circle inequality uses a nonzero map and the absolute spectrum on the inducing fibre. At the boundary degree it gives a minimum without asserting uniqueness. The [genuine case](result_7_case.md) specifies the additional data on the plane and line representations.
