@@ -693,6 +693,14 @@ The hypotheses on restrictions refer to the operator before the compact type and
 
 **Remark.** In the case of a central cover, the [position of a shifted type](../AlgebraicFPP/IntegralFlagPositions.lean) is needed only when that type occurs. In [the integral series](../ClassicalFPP/SectionSixOrdinaryData.lean) the direct product construction is retained. The alternative using these positions requires trivial full turns on the original compact planes. This requirement is [independent of orientation](../AlgebraicFPP/IntegralFlagFullTurn.lean), and the [obstruction for a nontrivial full turn](../AlgebraicFPP/SpinResidualObstruction.lean) still holds.
 
+## The selected quotient at the origin in §6
+
+**Proposition.** Fix the retained spectrum and an ordering of the ordinary blocks by distinct positive grading values which respects strict inequalities of their exponents. Suppose the prescribed module is a simple quotient of the standard module in this order. Under the flag, coefficient and factor hypotheses of [selected_all](../AlgebraicFPP/IntegralFlagSelectedAll.lean), every admissible motion has the required selected image on the given lowest type and the designated column types.
+
+**Proof.** [Evaluation at the origin](../AlgebraicFPP/IntegralFlagOrigin.lean) transports the quotient map to the initial member of the moving family. The order refines the order of the moving parameters by admissibility. Apply [selection on that order](../AlgebraicFPP/IntegralFlagSelected.lean). The compact types do not depend on the choice of an ordering of the axes. Indeed [conjugacy on the two rows](../AlgebraicFPP/IntegralFlagRowConjugacy.lean) identifies the matrix entries, and [transport of the positive system](../AlgebraicFPP/IntegralFlagReselection.lean) preserves the shifted norm and its minimizers. $\square$
+
+With the retained factor, the specified inducing weight and the symmetry of the frame, [on_chamber](../AlgebraicFPP/IntegralFlagChamberSeries.lean) gives the ordinary series of §6. The proposition uses the initial quotient. Its existence for the prescribed inducing data is a separate assertion.
+
 ## Scope after the genuine principal images
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
