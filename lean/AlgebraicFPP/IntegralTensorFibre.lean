@@ -32,6 +32,14 @@ local notation "e" => Pi.basisFun ℂ R.Axis
 def circleIndex (R : IntegralDatum) (i : Fin R.r) (s : Bool) :=
   if s then R.plusAxis i else R.minusAxis i
 
+/-- In Euclidean coordinates the two discrete-series eigenvectors
+are $u+iv$ and $u-iv$. In the small row the corresponding basis vectors
+are $u+iv$ and $(u-iv)/2$, so the second column must be doubled. -/
+def circleScale (s : Bool) : ℂ := if s then 1 else 2
+
+theorem circleScale_ne (s : Bool) : circleScale s ≠ 0 := by
+  cases s <;> norm_num [circleScale]
+
 /-- Each orthogonal matrix on a discrete plane is read on that plane
 in the small defining representation. The remaining character is the
 product of the specified line entries. -/
@@ -39,7 +47,7 @@ structure CompactBlocks (R : IntegralDatum) (c : (B →ₐ[ℂ] ℂ) → Module.
     (compact : Fin R.r → planeOrthogonalCoordinateAlgebra →ₐc[ℂ] B)
     (chi : GroupLike ℂ B) : Prop where
   plane_on : ∀ p i t s, planeEntry (compact := compact) p i t s =
-    c p (Pi.basisFun ℂ _ (R.circleIndex i s)) (R.circleIndex i t)
+    (circleScale s / circleScale t) * c p (Pi.basisFun ℂ _ (R.circleIndex i s)) (R.circleIndex i t)
   line_on : ∀ p, p (chi : B) = ∏ j ∈ R.odd,
     c p (Pi.basisFun ℂ _ (R.realAxis j)) (R.realAxis j)
 
@@ -74,10 +82,14 @@ theorem separates_from_reflections (h : R.ReflectionsOn c) (v : X.V)
     rw [map_mul, h₀, mul_zero, map_one] at h₁
     exact zero_ne_one h₁
   have hx := T.component_of_monomial (fun i ↦ lt_of_lt_of_le (by decide) (R.degrees i).1)
-    (fun i ↦ (u i).2) p (fun i ↦ (u i).1) z (fun i s ↦ (M.plane_on p i true s).trans
-      (he i s)) v
-  have hn : (∏ i, z i ^ (R.l i + 2 * (u i).2)) ≠ 0 :=
-    Finset.prod_ne_zero_iff.mpr fun i _ ↦ pow_ne_zero _ (hz i)
+    (fun i ↦ (u i).2) p (fun i ↦ (u i).1)
+    (fun i ↦ circleScale (u i).1 * z i) (fun i s ↦ by
+      rw [M.plane_on,show R.circleIndex i true = R.plusAxis i from rfl, he]
+      by_cases hs : (u i).1 = s
+      · subst s; simp [circleScale]
+      simp [hs]) v
+  have hn : (∏ i, (circleScale (u i).1 * z i) ^ (R.l i + 2 * (u i).2)) ≠ 0 :=
+    Finset.prod_ne_zero_iff.mpr fun i _ ↦ pow_ne_zero _ (mul_ne_zero (circleScale_ne _) (hz i))
   exact (mul_eq_zero.mp (hx.symm.trans (hv (toConv p) _))).resolve_left (mul_ne_zero hc hn)
 
 include T M in
@@ -91,7 +103,7 @@ theorem positive_on_diagonal (p : Pts) (x : R.Axis → ℂ)
       (entry) p i true s = if true = s then x (R.plusAxis i) else 0 := by
     rw [M.plane_on, h]
     have ne : R.plusAxis i ≠ R.minusAxis i := fun h ↦ by cases h
-    cases s <;> simp [circleIndex,Pi.basisFun_apply,Pi.single_apply,ne]
+    cases s <;> simp [circleScale,circleIndex,Pi.basisFun_apply,Pi.single_apply,ne]
   have hc : p (chi : B) = ∏ j ∈ R.odd, x (R.realAxis j) := by
     rw [M.line_on]
     simp only [h]
