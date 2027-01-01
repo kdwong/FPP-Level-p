@@ -20,8 +20,10 @@ lean:
   repository: fpp
   modules:
   - AlgebraicFPP.ClassicalCasesCorollary102
+  - AlgebraicFPP.ClassicalReferences
   declarations:
   - ClassicalFPP.ABPTV.corollary102_of_classical_cases
+  - ClassicalFPP.ABPTV.corollary102_of_genuine_data
 ---
 
 # 10.2 — Finite central quotients of products
@@ -32,6 +34,6 @@ lean:
 
 ## Lean verification
 
-For a nonempty finite product the first-level assertion follows under the hypotheses of the classical cases and the specified compatibility of the compact covering. These conditions remain in the Lean theorem.
+For a nonempty finite product, the deduction uses the compatible compact covering and the same eighteen external assumptions and three genuine hypotheses as Theorem 1.1.
 
-[`corollary102_of_classical_cases`](../../../../../lean/AlgebraicFPP/ClassicalCasesCorollary102.lean#L24) · [Hypotheses and proof](../../../../../lean/verification/ClassicalCases.md)
+[`corollary102_of_classical_cases`](../../../../../lean/AlgebraicFPP/ClassicalCasesCorollary102.lean#L24) · [`corollary102_of_genuine_data`](../../../../../lean/AlgebraicFPP/ClassicalReferences.lean#L88) · [Assumptions and proof](../../../paper/dependence.md)

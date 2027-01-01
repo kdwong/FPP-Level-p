@@ -8,7 +8,7 @@ The [assumptions](docs/knowledge/paper/admissions.md) and the [verification of T
 
 | Paper entry | Lean declarations | Scope |
 | --- | --- | --- |
-| [Theorem 1.1](docs/knowledge/paper/01.md#L12) · Indefiniteness on the first noncompact level · [p. 2](paper/FPP_Classical.pdf#page=2) | [`Theorem11`](lean/AlgebraicFPP/Main.lean#L75) · [`FirstLevelIndefinitenessStatement`](lean/ClassicalFPP/MainStatement.lean#L9) · [`theorem11_of_classical_cases`](lean/AlgebraicFPP/Paper.lean#L49) | [Conditional deduction](lean/verification/ClassicalCases.md) |
+| [Theorem 1.1](docs/knowledge/paper/01.md#L12) · Indefiniteness on the first noncompact level · [p. 2](paper/FPP_Classical.pdf#page=2) | [`theorem11_of_genuine_data`](lean/AlgebraicFPP/ClassicalReferences.lean#L77) | [Conditional on three hypotheses of §7](docs/knowledge/paper/dependence.md#the-three-hypotheses-of-section-7) |
 
 ## Section 2
 
@@ -65,8 +65,8 @@ The [assumptions](docs/knowledge/paper/admissions.md) and the [verification of T
 | --- | --- | --- |
 | [Lemma 6.1](docs/knowledge/paper/06.md#L7) · Orthogonal contents and strict boundaries · [p. 38](paper/FPP_Classical.pdf#page=38) | [`lemma61_contents`](lean/ClassicalFPP/SectionSixLemma61.lean#L35) | Partial |
 | [Proposition 6.2](docs/knowledge/paper/06.md#L21) · Transfer in integral rows · [p. 39](paper/FPP_Classical.pdf#page=39) | [`proposition62`](lean/ClassicalFPP/SectionSixProposition62.lean#L54) | Partial |
-| [Lemma 6.3](docs/knowledge/paper/06.md#L31) · The integral residual datum · [p. 40](paper/FPP_Classical.pdf#page=40) | [`lemma63_coordinates`](lean/ClassicalFPP/SectionSixLemma63.lean#L75) · [`lemma63_multiplicity`](lean/ClassicalFPP/SectionSixCompactReciprocity.lean#L91) | Partial |
-| [Proposition 6.4](docs/knowledge/paper/06.md#L46) · Moving real lines in the orthogonal residual factor · [p. 42](paper/FPP_Classical.pdf#page=42) | [`proposition64`](lean/ClassicalFPP/SectionSixProposition64.lean#L91) | Partial |
+| [Lemma 6.3](docs/knowledge/paper/06.md#L31) · The integral residual datum · [p. 40](paper/FPP_Classical.pdf#page=40) | [`lemma63_coordinates`](lean/ClassicalFPP/SectionSixLemma63.lean#L75) · [`lemma63_multiplicity`](lean/ClassicalFPP/SectionSixCompactReciprocity.lean#L91) · [`series_from_parameter`](lean/AlgebraicFPP/IntegralSeriesFromParameter.lean#L66) | [Integral projection](lean/verification/IntegralOrdinaryReferences.md) |
+| [Proposition 6.4](docs/knowledge/paper/06.md#L46) · Moving real lines in the orthogonal residual factor · [p. 42](paper/FPP_Classical.pdf#page=42) | [`proposition64`](lean/ClassicalFPP/SectionSixProposition64.lean#L94) · [`integral_projection`](lean/AlgebraicFPP/IntegralOrdinaryReferences.lean#L40) | [Integral projection](lean/verification/IntegralOrdinaryReferences.md) |
 
 ## Section 7
 
@@ -88,12 +88,14 @@ The [assumptions](docs/knowledge/paper/admissions.md) and the [verification of T
 
 | Paper entry | Lean declarations | Scope |
 | --- | --- | --- |
-| [Lemma 9.1](docs/knowledge/paper/09.md#L11) · A spherical general linear quotient · [p. 63](paper/FPP_Classical.pdf#page=63) | [`imageMultiplicityEquivOfLift`](lean/ClassicalFPP/Image.lean#L29) | Open |
-| [Proposition 9.2](docs/knowledge/paper/09.md#L21) · Transfer to real and quaternionic general linear groups · [p. 64](paper/FPP_Classical.pdf#page=64) | — | Open |
+| [Lemma 9.1](docs/knowledge/paper/09.md#L11) · A spherical general linear quotient · [p. 63](paper/FPP_Classical.pdf#page=63) | [`lemma91_real`](lean/AlgebraicFPP/SphericalLemma91.lean#L43) · [`lemma91_quaternionic`](lean/AlgebraicFPP/SphericalLemma91.lean#L81) · [`lemma91_complex`](lean/AlgebraicFPP/GeneralLinearProposition.lean#L189) | [Proved. Only the complex case uses an external assumption.](lean/verification/dependencies.txt#L117) |
+| [Proposition 9.2](docs/knowledge/paper/09.md#L21) · Transfer to real and quaternionic general linear groups · [p. 64](paper/FPP_Classical.pdf#page=64) | [`proposition92_real`](lean/AlgebraicFPP/GeneralLinearProposition.lean#L34) · [`proposition92_quaternionic`](lean/AlgebraicFPP/GeneralLinearProposition.lean#L113) | [Proved for the specified realizations](lean/verification/theorem-statements.txt#L142) |
+
+**Connected groups in §9.3.** [Restriction to the positive component](lean/AlgebraicFPP/RealPlaneInduction.lean#L91) · [Real special linear case of rank at least two](lean/AlgebraicFPP/GeneralLinearFirstLevel.lean#L47) · [Quaternionic special linear case](lean/AlgebraicFPP/GeneralLinearFirstLevel.lean#L100) · [Assumptions and proof](docs/knowledge/paper/Justification.md#the-full-real-group)
 
 ## Section 10
 
 | Paper entry | Lean declarations | Scope |
 | --- | --- | --- |
 | [Lemma 10.1](docs/knowledge/paper/10.md#L7) · Finite central coverings · [p. 67](paper/FPP_Classical.pdf#page=67) | [`centralKernel_descent`](lean/ClassicalFPP/CentralDescent.lean#L30) | Partial |
-| [Corollary 10.2](docs/knowledge/paper/10.md#L23) · Finite central quotients of products · [p. 69](paper/FPP_Classical.pdf#page=69) | [`corollary102_of_classical_cases`](lean/AlgebraicFPP/ClassicalCasesCorollary102.lean#L24) | [Conditional deduction](lean/verification/ClassicalCases.md) |
+| [Corollary 10.2](docs/knowledge/paper/10.md#L23) · Finite central quotients of products · [p. 69](paper/FPP_Classical.pdf#page=69) | [`corollary102_of_genuine_data`](lean/AlgebraicFPP/ClassicalReferences.lean#L88) | [Conditional on three hypotheses of §7](docs/knowledge/paper/dependence.md#the-three-hypotheses-of-section-7) |

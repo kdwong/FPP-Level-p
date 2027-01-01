@@ -1,90 +1,267 @@
-# Admitted results
+# Assumptions and references
 
-<details>
-<summary>Admitted results</summary>
+The twelve entries below give the eighteen external assumptions used in the [classical reduction](../../../lean/AlgebraicFPP/ClassicalReferences.lean). Letters distinguish assumptions with different Lean statements. Each entry links to the statement, its [printed type](../../../lean/verification/axiom-statements.txt) and the [deduction from the cited results](Justification.md).
 
-The following results are used as hypotheses or cited inputs. The lists of applications refer to the indicated mathematical arguments. A result can enter a Lean declaration as a hypothesis even when its only axioms are the three standard Lean axioms. The [statement catalogue](../../../MAIN_THEOREM_PRESERVATION.md) distinguishes these inputs from unfinished deductions.
+| Result | External assumptions | Additional hypotheses from §7 |
+| --- | ---: | ---: |
+| [Integral projection, §§6.2–6.3](../../../lean/AlgebraicFPP/IntegralOrdinaryReferences.lean#L40) | 4 | 0 |
+| [Theorem 1.1 for the quaternionic special linear case, §9.2](../../../lean/AlgebraicFPP/GeneralLinearFirstLevel.lean#L100) | 3 | 0 |
+| [Theorem 1.1 for the real special linear case, §9.3](../../../lean/AlgebraicFPP/GeneralLinearFirstLevel.lean#L47) | 3 | 0 |
+| [Theorem 1.1, classical reduction](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L77) | 18 | 3 |
+| [Corollary 10.2, product deduction](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L88) | 18 | 3 |
 
-The proof of [Theorem 2.3](02.md) uses the algebraic hypotheses in the [verification record](../../../lean/verification/README.md). It has no dependence on this list. In particular the good-range theorem is used separately to identify the entire induced object in range applications.
+The [dependency table](dependence.md#which-assumptions-are-used) excludes the three logical axioms of Lean. The last two statements are conditional on the [three genuine hypotheses](#the-three-hypotheses-of-section-7). The [proof of Theorem 2.3](../../../lean/verification/README.md) is independent of all eighteen assumptions. The [index by manuscript application](cited-results.md) also records citations used in intermediate arguments.
 
-**1. The Hermitian criterion.** An irreducible module with real infinitesimal character is Hermitian if and only if it is isomorphic to its Cartan twist.
+**Notation.** Let $`G`$ be a real reductive group with maximal compact subgroup $`K`$ and complexified Cartan decomposition $`\mathfrak g=\mathfrak k\oplus\mathfrak p`$. All modules are Harish–Chandra modules unless specified otherwise. All parabolic inductions are normalized. For a compact type $`\tau`$ and a module $`X`$, write $`X(\tau)`$ for the full $`\tau`$-isotypic subspace. A lowest type minimizes $`\|\mu+2\rho_c\|^2`$ over the occurring dominant highest weights $`\mu`$, where $`\rho_c`$ is half the sum of the positive compact roots. Write
+$$
+ X_{\leq\mathfrak p}=
+ \sum_{\mu\ {\rm lowest}}\left(X(V_\mu)+
+ \sum_{\tau\subset V_\mu\otimes\mathfrak p} X(\tau)\right).
+$$
+The **first-level assertion** is that a nonzero invariant Hermitian form on a simple module takes both signs on $`X_{\leq\mathfrak p}`$ if the dominant real infinitesimal character $`\Lambda`$ has $`\langle\Lambda,\alpha^\vee\rangle>1`$ for some simple root $`\alpha`$ and the module has no realization by weakly good cohomological induction from a proper $`\theta`$-stable parabolic. See the [left-induction formulation](../../../lean/AlgebraicFPP/LeftMain.lean#L40).
 
-**Reference.** Davis–Mason-Brown, Lemma 2.4, cited on p. 5. **Direct applications.** [Theorem 2.4](02.md#L67), [Proposition 6.4](06.md#L46), [Lemma 7.1](07.md#L7), [Lemma 8.1](08.md#L11).
+## I. Real forms and cohomological induction
 
-**2. Langlands image theorem.** For the selected irreducible tempered datum in standard order, the image of the normalized long standard intertwiner is isomorphic, as a Harish–Chandra module, to the independently defined irreducible Langlands quotient. Equal real exponents are first grouped into their tempered Levi.
+### 1. Classical real forms
 
-**Reference.** Adams, van Leeuwen, Trapa and Vogan, Unitary representations of real reductive groups, Theorem 6.1, (6.4), Proposition 6.6(2), Proposition 14.2 and (14.3). **Direct applications.** [Theorem 3.12](03.md#L142), [Proposition 4.5](04.md#L58), [Proposition 4.10](04.md#L121), [Lemma 9.1](09.md#L11).
+**Statement.** Let $`\mathfrak g_0`$ be a finite-dimensional simple real Lie algebra with simple complexification of type $`A,B,C`$ or $`D`$. Then $`\mathfrak g_0`$ is compact or is isomorphic to one of
+$$
+ \mathfrak{sl}(n,\mathbb R),\quad \mathfrak{su}^*(2n),\quad \mathfrak{su}(p,q),\quad
+ \mathfrak{so}(p,q),\quad \mathfrak{so}^*(2n),\quad
+ \mathfrak{sp}(2n,\mathbb R),\quad \mathfrak{sp}(p,q).
+$$
+Here $`2n`$ is the dimension of the defining real representation in the split symplectic case. The alternatives may coincide in small ranks.
 
-**3. ABPTV normalized intertwiner factorization.** For a reduced Weyl expression, the normalized standard intertwiner is the ordered composition of the corresponding simple-reflection intertwiners, with the inducing datum and parameter transformed by the preceding reflections, as in ABPTV (13.12). The identity holds meromorphically and specializes when all factors are regular.
+**References.**
 
-**Reference.** ABPTV, Equation (13.12), p. 739. **Direct applications.** [Theorem 3.12](03.md#L142), [Lemma 9.1](09.md#L11).
+- [Knapp, *Representation Theory of Semisimple Groups*, I.1 and Appendix C, pp. 713–718](https://www.math.stonybrook.edu/~aknapp/books/brown/repthy2-frontmatter.pdf#page=12) for the list and coordinates. For the classification argument see [Knapp, *Lie Groups Beyond an Introduction*, §§VI.9–10, Theorems 6.88 and 6.96 and the enumeration beginning on p. 413](https://www.math.stonybrook.edu/~aknapp/download/Beyond2-clickable.pdf#page=427).
 
-**4. Selection in stages by Salamanca-Riba and Vogan.** For the nested theta-stable parabolics of Proposition 4.5, the lowest-type correspondence identifies the fine Levi module selected from the original module with the fine Levi module selected from the intermediate Levi module. The algebraic statement records the ambient and relative bijections and their compatibility as subquotient relations in normalized middle-degree induction.
+**Lean.** [External assumption](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L35 "ClassicalFPP.ABPTV.External.real_forms") · [Statement](../../../lean/AlgebraicFPP/ClassicalMatrixRealForms.lean#L58) · [Printed type](../../../lean/verification/axiom-statements.txt#L19) · [Justification](Justification.md#real-forms)
 
-**Reference.** Salamanca-Riba–Vogan, Proposition 2.12 and Theorem 2.13(b); Knapp–Vogan, Theorem 11.77. **Direct applications.** [Proposition 4.5](04.md#L58).
+### 2. The good range
 
-**5. SR–V Proposition 4.1(c): fine principal-series existence.** When G(lambda_a)=G, for each prescribed irreducible module X with a lowest compact type delta attached to lambda_a, and each fine representation gamma occurring in delta restricted to the compact part T of a maximally split Cartan TA, there exists a split character nu such that the same X is a Langlands subquotient of normalized induction from gamma tensor nu, with Harish–Chandra parameter (lambda_a,nu).
+**Statement.** Let $`\mathfrak q=\mathfrak l\oplus\mathfrak u`$ be a $`\theta`$-stable parabolic in the connected compact setting of the [statement](../../../lean/AlgebraicFPP/ClassicalLeftInduction.lean#L20). Put $`S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)`$. If $`Z`$ is an irreducible inducing module of infinitesimal character $`\xi`$ and
+$$
+ \operatorname{Re}\langle\xi+\rho(\mathfrak u),\alpha^\vee\rangle>0
+ \qquad(\alpha\in\Delta(\mathfrak u)),
+$$
+then normalized left cohomological induction in degree $`S`$ is nonzero and irreducible. Here $`\rho(\mathfrak u)`$ is half the sum of the roots in the nilradical. The inequalities are strict.
 
-**Reference.** Salamanca-Riba–Vogan, Proposition 4.1(c), p. 1088. **Direct applications.** [Lemma 4.4](04.md#L42), [Proposition 4.5](04.md#L58), [Proposition 5.2](05.md#L21).
+**References.**
 
-**6. Wong: unitary classification with a prescribed lowest compact type.** An irreducible Hermitian U(p,q) Harish–Chandra module with real infinitesimal character and a prescribed lowest compact type has a valid block datum realizing that same module, with the prescribed lowest weight.
+- [Knapp–Vogan, *Cohomological Induction and Unitary Representations*, Theorem 0.50](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf#page=32).
 
-**Reference.** Wong, Theorem 2.1 and Sections 4.2–4.3. **Direct applications.** [Theorem 3.1](03.md#L10), [Theorem 3.2](03.md#L26).
+**Lean.** [External assumption](../../../lean/AlgebraicFPP/GeneralLinearFirstLevel.lean#L13 "ClassicalFPP.ABPTV.External.good_range") · [Statement](../../../lean/AlgebraicFPP/ClassicalLeftInduction.lean#L20) · [Printed type](../../../lean/verification/axiom-statements.txt#L18) · [Justification](Justification.md#good-range)
 
-**7. Manuscript Theorem 3.1: directional unitary signatures.** In the stated spectral-gap cases, a fundamental Hermitian unitary-group module or a specified rectangular or semi-spherical component has a negative vector on the prescribed directional first-level compact type, relative to a positive lowest type. The prescribed parallelogram reversal preserves the selected module exactly when its paired exponents are all nonzero.
+## II. Complex and unitary groups
 
-**Reference.** Wong, Theorems 5.2 and 5.8, their directional calculations, and Example 4.9; manuscript Theorem 3.1. **Direct applications.** [Lemma 3.3](03.md#L43), [Lemma 3.5](03.md#L63), [Proposition 4.3](04.md#L32).
+### 3. The complex classical case and its spherical specialization
 
-**8. Manuscript Theorem 3.2: parallelogram and boundary signatures.** For the stated isolated parallelogram exponent alternatives and the interior or exterior spectral-gap boundary cases, the indicated first-level compact type has a negative vector relative to the positive lowest type. The exterior assertion retains the prescribed direction when the smaller-content boundary is strict.
+**(a) Statement.** The first-level assertion holds when the simple real Lie algebra of $`G`$ is a complex simple classical algebra regarded as real. The compact pair is that of the given group.
 
-**Reference.** Wong, Theorems 5.2 and 5.8 and the cited boundary calculations; manuscript Theorem 3.2. **Direct applications.** [Lemma 3.3](03.md#L43), [Proposition 4.3](04.md#L32), [Proposition 6.2](06.md#L21).
+**References.**
 
-**9. SR–V Proposition 4.2: discrete-series correspondence.** Fine compact-Cartan representations at lambda_a-rho(u) correspond to actual discrete-series representations of M of Harish–Chandra parameter lambda_a. The correspondence tensors with the canonical character formed from nonimaginary theta-pairs of roots, whose differential is rho(u)-rho(m), and then uses compact-Cartan cohomological induction.
+- [Dong–Wong, *Vogan’s FPP conjecture for complex Lie groups*, Conjecture 2.7 and its proof in §4](https://arxiv.org/pdf/2407.16512#page=11).
 
-**Reference.** Salamanca-Riba–Vogan, Proposition 4.2, p. 1089. **Direct applications.** [Lemma 4.4](04.md#L42), [Proposition 5.2](05.md#L21).
+**Lean.** [External assumption](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L38 "ClassicalFPP.ABPTV.External.complex_classical") · [Statement](../../../lean/AlgebraicFPP/ClassicalCases.lean#L27) · [Printed type](../../../lean/verification/axiom-statements.txt#L20) · [Justification](Justification.md#complex-parameters)
 
-**10. SR–V Theorem 4.3: compatibility with ordinary induction.** Given the fine principal-series Langlands realization of the prescribed module Z_a, normalized middle-degree cohomological induction is isomorphic to normalized ordinary induction from the corresponding actual discrete-series representation. The continuous character nu is unchanged, and the prescribed lowest-type correspondent X is a Langlands quotient, including when continuous coordinates vanish.
+**(b) Statement.** Let $`J`$ be an irreducible spherical Hermitian module for $`\mathrm{GL}(s,\mathbb C)`$, with invariant form positive on the fixed line. Write $`\xi_1\geq\cdots\geq\xi_s`$ for the real parameter of the first complex summand, with $`\xi_{s+1-i}=-\xi_i`$. If $`\xi_i-\xi_{i+1}>1`$ for some $`1\leq i<s`$, the form is negative on a nonzero vector of the traceless adjoint isotypic space. The noncompact scalar direction is omitted in this compact type.
 
-**Reference.** Salamanca-Riba–Vogan, Theorem 4.3, p. 1090. **Direct applications.** [Lemma 4.4](04.md#L42), [Proposition 4.5](04.md#L58), [Proposition 5.2](05.md#L21).
+**References.**
 
-**11. Holomorphic symplectic series and the Knapp–Stein compact realization.** For positive symplectic rank, the holomorphic discrete series of Sp(2m,R) with lowest U(m)-type det^(m+1) enters normalized induction to Sp(2m+2,R). Knapp--Stein's compact-picture theorem supplies the meromorphic standard intertwining family and its parabolic-evaluation, compact-differential, compact-covariance, and source-type normalization identities.
+- [Dong–Wong, *Vogan’s FPP conjecture for complex Lie groups*, Conjecture 2.7 and its proof in §4](https://arxiv.org/pdf/2407.16512#page=11).
+- See the spherical case on p. 11 of the preprint, which invokes [BC05, Lemma 3.3] and [BC09, Lemma 3.2].
 
-**Reference.** Asgari--Schmidt, Section 3.5; Knapp--Stein, Intertwining Operators for Semisimple Groups, II, Section 1, Theorem 6.6, Proposition 7.1, Lemma 8.3 and Proposition 8.5(v). **Direct applications.** [Lemma 4.8](04.md#L101).
+**Lean.** [External assumption](../../../lean/AlgebraicFPP/GeneralLinearReferences.lean#L15 "ClassicalFPP.SectionNine.External.complex_spherical") · [Statement](../../../lean/AlgebraicFPP/VoganAdjointCoordinates.lean#L51) · [Printed type](../../../lean/verification/axiom-statements.txt#L15) · [Justification](Justification.md#complex-parameters)
 
-**12. Knapp–Stein existence and normalization for the plane exchange.** For the discrete-series plane of lowest circle weights +/-k, k>=2, and a real line, Knapp--Stein's standard operator on the compact induced module is regular on a nonempty open parameter set. It intertwines the normalized actions of the parabolic and its opposite, fixes the normalized source-type inclusion, and acts on the fixed target-type inclusion by a meromorphic scalar function.
+### 4. Unitary groups
 
-**Reference.** Knapp--Stein, Intertwining Operators for Semisimple Groups, II, Theorem 6.6, Proposition 7.1, Lemma 8.3 and Proposition 8.5(v). **Direct applications.** [Lemma 4.9](04.md#L111).
+**Statement.** For $`p+q>0`$ the first-level assertion for $`U(p,q)`$ holds in each scalar degree occurring over $`SU(p,q)`$ in the [scalar-circle construction](../../../lean/AlgebraicFPP/UnitaryDegrees.lean#L28). The scalar degree is the exponent of the character of the central circle. The hypothesis fixes the degree throughout the comparison.
 
-**13. Commuting algebra of unitary parabolic induction.** Normalized induction inside a split Levi from discrete series modulo the split centre at relative parameter zero has finite-dimensional commuting algebra. Every submodule of the compact-finite representation admits an equivariant retraction.
+**References.**
 
-**Reference.** Knapp and Stein, Intertwining Operators for Semisimple Groups II, Theorem 13.4(iii,iv). Knapp, Commutativity of intertwining operators for semisimple groups, Main Theorem and Section 1. **Direct applications.** [Proposition 4.5](04.md#L58), [Proposition 4.10](04.md#L121).
+- [Wong, *On some conjectures of the unitary dual of $`U(p,q)`$*, §§6–7, Lemma 7.2 and the proof of Conjecture 2.15, pp. 36–37](https://doi.org/10.1016/j.aim.2024.109584).
 
-**14. Normalized standard integrals for associated parabolics.** For discrete inducing coefficients and nonnegative real crossed coroots, the regular compact operators satisfy composition and restriction in stages. Only the crossed parameters enter. The unreflected normalization fixes the fine circle weights and the least degree in the three-dimensional exchange. At the opposite flag one can factor off the unitary comparison in the zero Levi and restrict the positive integral to each irreducible summand.
+**Lean.** [External assumption](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L42 "ClassicalFPP.ABPTV.External.unitary_degrees") · [Statement](../../../lean/AlgebraicFPP/UnitaryDegrees.lean#L28) · [Printed type](../../../lean/verification/axiom-statements.txt#L23) · [Justification](Justification.md#the-scalar-circle)
 
-**Reference.** Knapp and Stein II, Theorem 6.6, Propositions 7.1 and 7.5, Lemma 8.3, Theorem 8.4 and Proposition 8.5. Harish-Chandra's convergence theorem as stated in Wan, Proposition 2.6.1. Arthur, Intertwining operators and residues I, Theorem 2.1 (R2), (R3), (R7). Adams, van Leeuwen, Trapa and Vogan, proof of Proposition 10.7(5) and Proposition 14.2. **Direct applications.** [Proposition 4.5](04.md#L58), [Proposition 4.10](04.md#L121).
+## III. Hermitian forms and ordinary parameters
 
-**15. Restriction to a compact Levi.** Every vector of a rational representation of a complexified compact Levi lies in the image of an equivariant map from the restriction of a finite-dimensional representation of the ambient complexified compact group.
+### 5. The Cartan involution
 
-**Reference.** Arzhantsev, Invariant ideals and Matsushima's criterion, Proposition 2.2 and Lemma 2.5(3), applied to the dual of a finite-dimensional subrepresentation. **Direct applications.** [Proposition 4.10](04.md#L121).
+**Statement.** In the connected signature pairs of §6, a simple module with real infinitesimal character admits a nonzero invariant Hermitian form if and only if there is a complex-linear $`K`$-equivariant involution $`T`$ satisfying $`T(Xv)=\theta(X)T(v)`$ for every $`X\in\mathfrak g`$ and every vector $`v`$. Here $`\theta`$ denotes the Cartan involution.
 
-**16. Lowest compact types of positive relative operators.** For strictly positive opposite relative inductions from the same discrete coefficient, a nonzero intertwiner acts on the indicated least compact types of a line exchange, plane exchange or symplectic end by a common nonzero scalar in the unreflected realization.
+**References.**
 
-**Reference.** Adams, van Leeuwen, Trapa and Vogan, Proposition 14.2 and the proof of Proposition 10.7(5). Knapp and Stein II, Proposition 7.5. Asgari and Schmidt, Siegel modular forms and representations, Section 3.5. Molev, Gelfand–Tsetlin bases for classical Lie algebras, Theorem 2.1. **Direct applications.** [Proposition 4.10](04.md#L121).
+- [Davis–Mason-Brown, *The FPP conjecture for real reductive groups*, Lemma 2.4](https://arxiv.org/pdf/2411.01372#page=7).
 
-**17. Normalized intertwining operators for quaternionic ordinary induction.** For the standard modules of Proposition 5.2 and arbitrary real parameters, assume the normalized family of intertwiners, its composition law, regularity on the closed forward cones, and dependence in the compact realization on the crossed parameters. The input includes opposite-parameter duality, reordering for associated parabolics, restriction to rank one, the finite tempered decomposition at zero, and the Langlands image theorem with retention of lowest compact types on each selected tempered summand.
+**Lean.** [External assumption](../../../lean/AlgebraicFPP/IntegralOrdinaryReferences.lean#L21 "ClassicalFPP.SectionSix.External.hermitian_involution") · [Statement](../../../lean/AlgebraicFPP/IntegralInvolutiveCriterion.lean#L20) · [Printed type](../../../lean/verification/axiom-statements.txt#L1) · [Justification](Justification.md#the-cartan-involution)
 
-**Reference.** Knapp–Stein, Intertwining Operators for Semisimple Groups II, (1.6), Theorem 6.6, Proposition 7.5, Lemmas 8.1 and 8.3, Theorem 8.4, Proposition 8.5(v) and Theorem 13.4. Adams–van Leeuwen–Trapa–Vogan, Unitary representations of real reductive groups, Theorem 6.1 and Proposition 6.6(2). **Direct applications.** [Proposition 5.3](05.md#L41).
+### 6. Fine types and ordinary induction
 
-**18. Irreducibility in the good range.** For irreducible inducing data in the good range, normalized cohomological induction in the middle degree is irreducible. In the weakly good range it is irreducible or zero.
+A fine compact type of the inducing Levi is the type appearing in the fine-parameter correspondence of Salamanca-Riba–Vogan, §4. The correspondence fixes the compact type and the continuous parameter together.
 
-**Reference.** Knapp–Vogan, Theorem 0.50, cited on p. 4. **Direct applications.** [Lemma 3.4](03.md#L53), [Lemma 3.5](03.md#L63), [Proposition 9.2](09.md#L21).
+**(a) Statement.** For the zero and central split symplectic data in §4, the specified lowest type has the fine ordinary Langlands realization of Propositions 4.1–4.2 and Theorem 4.3. The discrete constituents on the real plane factors are classified by their least absolute circle degrees and the prescribed central character. The three specializations are stated separately in the linked definition.
 
-**19. The complex classical case.** For complex classical groups regarded as real, the asserted first-level bound is used in the stated scope of the complex case.
+**References.**
 
-**Reference.** Dong–Wong, §§2–4, cited on pp. 63 and 68. **Direct applications.** [Theorem 1.1](01.md#L12), [Lemma 9.1](09.md#L11).
+- [Salamanca-Riba–Vogan, *On the classification of unitary representations of reductive Lie groups*, Propositions 4.1(c), 4.2 and Theorem 4.3, pp. 1088–1090](https://arxiv.org/pdf/math/9811189#page=22).
+- [Adams–van Leeuwen–Trapa–Vogan, *Unitary representations of real reductive groups*, Theorem 6.1, (6.4) and Proposition 6.6(2)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=31).
+- [Knapp, *Representation Theory of Semisimple Groups*, Chapters VI, XII and XV](https://www.math.stonybrook.edu/~aknapp/books/brown/repthy2-frontmatter.pdf#page=8) for discrete series and lowest compact types.
 
-**20. The unitary case.** The first-level bound for unitary groups is used after extending the central character from the finite intersection to the scalar circle.
+**Lean.** [External assumption](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L59 "ClassicalFPP.ABPTV.External.symplectic_classification") · [Statement](../../../lean/ClassicalFPP/ExternalSymplecticClassification.lean#L31) · [Printed type](../../../lean/verification/axiom-statements.txt#L27) · [Justification](Justification.md#fine-parameters)
 
-**Reference.** Wong, Theorem 5.2 and §7, cited on p. 68. **Direct applications.** [Theorem 1.1](01.md#L12).
+**(b) Statement.** For the corresponding split symplectic module, fix the residual discrete series. Suppose that the plane degrees $`k_i\geq2`$ and their real twists, and the real-line signs and their twists, agree with the fine datum as multisets of pairs. The module is an irreducible quotient of the normalized ordinary standard module in every compatible dominant order.
 
-</details>
+**References.**
+
+- [Salamanca-Riba–Vogan, *On the classification of unitary representations of reductive Lie groups*, Propositions 4.1(c), 4.2 and Theorem 4.3, pp. 1088–1090](https://arxiv.org/pdf/math/9811189#page=22).
+- [Adams–van Leeuwen–Trapa–Vogan, *Unitary representations of real reductive groups*, Theorem 6.1, (6.4) and Proposition 6.6(2)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=31).
+
+**Lean.** [External assumption](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L63 "ClassicalFPP.ABPTV.External.split_correspondence") · [Statement](../../../lean/ClassicalFPP/ExternalSymplecticParameters.lean#L196) · [Printed type](../../../lean/verification/axiom-statements.txt#L28) · [Justification](Justification.md#fine-parameters)
+
+**(c) Statement.** For the projected factor with trivial common full rotation in §6, suppose the lowest type is $`\mathbf1\boxtimes V_\lambda`$ and the matched parameter has the form in [Lemma 6.3](../../../paper/FPP_Classical.pdf#page=40). Write $`\lambda=(\ell_1,\ldots,\ell_r,1^j,0,\ldots,0)`$ with $`\ell_a\geq2`$. There are an inducing frame and a subset $`S`$ of $`j`$ of the $`f>0`$ remaining real lines such that the given module is a quotient of the ordinary induction with coefficient
+$$
+ \bigboxtimes_{a=1}^r D_{\ell_a}|\det|^{y_a}
+ \ \boxtimes\ \bigboxtimes_{i=1}^f\operatorname{sgn}^{\mathbf1_S(i)}|\cdot|^{x_i}
+ \ \boxtimes\ \mathbf1.
+$$
+Here $`D_\ell`$ is the relative discrete series of $`\mathrm{GL}(2,\mathbb R)`$ of least absolute circle degree $`\ell`$ and trivial positive scalar character. The final factor is the trivial representation of the compact orthogonal remainder. Each exponent belongs to its specified plane or line.
+
+**References.**
+
+- [Salamanca-Riba–Vogan, *On the classification of unitary representations of reductive Lie groups*, Propositions 4.1(c), 4.2 and Theorem 4.3, pp. 1088–1090](https://arxiv.org/pdf/math/9811189#page=22).
+- [Adams–van Leeuwen–Trapa–Vogan, *Unitary representations of real reductive groups*, Theorem 6.1, (6.4) and Proposition 6.6(2)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=31).
+
+**Lean.** [External assumption](../../../lean/AlgebraicFPP/IntegralOrdinaryReferences.lean#L25 "ClassicalFPP.SectionSix.External.ordinary_quotient") · [Statement](../../../lean/AlgebraicFPP/IntegralParameterCorrespondence.lean#L52) · [Printed type](../../../lean/verification/axiom-statements.txt#L2) · [Justification](Justification.md#the-retained-orthogonal-factor)
+
+### 7. Quaternionic symplectic parameters
+
+**Statement.** For the fine data of §5 the corresponding irreducible $`\mathrm{Sp}(p,q)`$-module is a subquotient of an ordinary induction in some chamber with the prescribed residual discrete series and multiset of pairs $`(k_i,x_i)`$. The coefficient of a quaternionic line is $`\operatorname{Sym}^{k_i}(\mathbb C^2)\operatorname{Nrd}^{x_i}`$, with $`\operatorname{Nrd}`$ the reduced norm. Zero exponents are allowed in the enlarged discrete datum.
+
+**References.**
+
+- [Li–Paul–Tan–Zhu, *The explicit duality correspondence*, §2.2, (2.9), Definition 2.10 and (2.11), pp. 76–77](https://bpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/3/12136/files/2022/01/Explicity-duality-correspondence-JFA-2003.pdf#page=6).
+- See also [the degree convention in (5.7), pp. 90–91](https://bpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/3/12136/files/2022/01/Explicity-duality-correspondence-JFA-2003.pdf#page=20).
+
+**Lean.** [External assumption](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L72 "ClassicalFPP.ABPTV.External.symplectic_correspondence") · [Statement](../../../lean/ClassicalFPP/ExternalQuaternionicParameters.lean#L73) · [Printed type](../../../lean/verification/axiom-statements.txt#L31) · [Justification](Justification.md#quaternionic-parameters)
+
+## IV. Associated parabolics and tempered summands
+
+### 8. Normalized standard intertwining operators
+
+Let $`P,Q`$ be parabolics with common Levi and let $`\nu`$ denote the continuous parameter. A root crossed from $`P`$ to $`Q`$ is positive for $`P`$ and negative for $`Q`$. The **closed forward cone** consists of parameters satisfying $`\operatorname{Re}\langle\nu,\alpha^\vee\rangle\geq0`$ on the crossed roots. Write $`A_{Q|P}(\nu)`$ for the normalized intertwiner. Use the compact realization with the inducing spaces identified. The common requirements are regular values on the closed forward cone, dependence on the crossed parameters in the compact realization, and the identities
+$$
+ A_{P|P}=1,\qquad A_{R|Q}A_{Q|P}=A_{R|P}
+$$
+at common regular values. The following three statements specify the restrictions needed in the three families.
+
+**(a) Statement.** For a split symplectic flag family with full compact image and discrete coefficients modulo the split center, there are such values. At a common intermediate Levi the operators act on the inducing values. The circle and three-dimensional restrictions use the agreed lowest degrees. For opposite parabolics, first compare in the zero Levi and then restrict the positive operator to the chosen irreducible summand.
+
+**References.**
+
+- [Knapp–Stein, *Intertwining operators for semisimple groups, II*, Theorem 6.6, Proposition 7.5 and (7.10), Theorem 8.4 and Proposition 8.5](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=27).
+- [Arthur, *Intertwining operators and residues I*, Theorem 2.1, (R2)–(R4), (R6)–(R7), pp. 28–29](https://www.claymath.org/library/cw/arthur/pdf/28.pdf#page=10).
+- [Adams–van Leeuwen–Trapa–Vogan, Proposition 14.2 and (14.3)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=83).
+
+**Lean.** [External assumption](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L51 "ClassicalFPP.ABPTV.External.split_integrals") · [Statement](../../../lean/ClassicalFPP/SplitKnappSteinValues.lean#L171) · [Printed type](../../../lean/verification/axiom-statements.txt#L25) · [Justification](Justification.md#associated-parabolics)
+
+**(b) Statement.** For every quaternionic symplectic flag family with given compact degrees and real parameter family, there are such operators. The rank-one maps preserve the kernels of restriction to the active subgroup. The positive standard image assertion holds on the selected irreducible tempered summand.
+
+**References.**
+
+- [Knapp–Stein, *Intertwining operators for semisimple groups, II*, Theorem 6.6, Proposition 7.5 and (7.10), Theorem 8.4 and Proposition 8.5](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=27).
+- [Arthur, *Intertwining operators and residues I*, Theorem 2.1, (R2)–(R4), (R6)–(R7), pp. 28–29](https://www.claymath.org/library/cw/arthur/pdf/28.pdf#page=10).
+- [Adams–van Leeuwen–Trapa–Vogan, *Unitary representations of real reductive groups*, Theorem 6.1, (6.4) and Proposition 6.6(2)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=31).
+- [Adams–van Leeuwen–Trapa–Vogan, Proposition 14.2 and (14.3)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=83).
+
+**Lean.** [External assumption](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L68 "ClassicalFPP.ABPTV.External.quaternionic_integrals") · [Statement](../../../lean/ClassicalFPP/SectionFiveQuaternionicKnappSteinInput.lean#L157) · [Printed type](../../../lean/verification/axiom-statements.txt#L30) · [Justification](Justification.md#associated-parabolics)
+
+**(c) Statement.** For each [discrete orthogonal coefficient](../../../lean/AlgebraicFPP/IntegralDiscreteFlags.lean#L42) of §6 with a remaining line there is a common tensor basis and a compatible family of normalized values. Its elementary restrictions act in the active Levi. For opposite parabolics the zero-parameter comparison and the positive integral agree in stages on each simple tempered summand. See the [precise compact evaluation conditions](../../../lean/AlgebraicFPP/IntegralTemperedFaces.lean).
+
+**References.**
+
+- [Knapp–Stein, *Intertwining operators for semisimple groups, II*, Theorem 6.6, Proposition 7.5 and (7.10), Theorem 8.4 and Proposition 8.5](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=27).
+- [Arthur, *Intertwining operators and residues I*, Theorem 2.1, (R2)–(R4), (R6)–(R7), pp. 28–29](https://www.claymath.org/library/cw/arthur/pdf/28.pdf#page=10).
+- [Adams–van Leeuwen–Trapa–Vogan, *Unitary representations of real reductive groups*, Theorem 6.1, (6.4) and Proposition 6.6(2)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=31).
+- [Adams–van Leeuwen–Trapa–Vogan, Proposition 14.2 and (14.3)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=83).
+
+**Lean.** [External assumption](../../../lean/AlgebraicFPP/IntegralOrdinaryReferences.lean#L35 "ClassicalFPP.SectionSix.External.normalized_integrals") · [Statement](../../../lean/AlgebraicFPP/IntegralDiscreteFlags.lean#L80) · [Printed type](../../../lean/verification/axiom-statements.txt#L9) · [Justification](Justification.md#associated-parabolics)
+
+### 9. Relative lowest degrees
+
+**Statement.** In the strictly opposed relative split inductions of §4, identify both coefficient spaces with the same tensor product of discrete planes, real lines and a scalar holomorphic factor of lowest weight $`(A,\ldots,A)`$ for $`A>m`$, where $`m`$ is the residual symplectic rank. For every nonzero intertwiner $`T`$ there is one scalar $`c\ne0`$ such that
+$$
+  j_2\operatorname{ev}_2(Tv)=c\,j_1\operatorname{ev}_1(v)
+$$
+for all vectors $`v`$ in the specified least active degrees. The maps $`j_i`$ identify the two inducing spaces with the fixed coefficient space. The inactive factors are unrestricted.
+
+**References.**
+
+- [Knapp–Stein, *Intertwining operators for semisimple groups, II*, Theorem 6.6, Proposition 7.5 and (7.10), Theorem 8.4 and Proposition 8.5](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf#page=27).
+- [Adams–van Leeuwen–Trapa–Vogan, Proposition 14.2 and (14.3)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=83).
+- [Adams–van Leeuwen–Trapa–Vogan, the odd circle calculation, pp. 62–63](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=62).
+
+**Lean.** [External assumption](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L47 "ClassicalFPP.ABPTV.External.relative_scalar") · [Statement](../../../lean/ClassicalFPP/SplitLowestScalar.lean#L87) · [Printed type](../../../lean/verification/axiom-statements.txt#L24) · [Justification](Justification.md#the-relative-scalar)
+
+### 10. The positive standard image
+
+**Statement.** Let the zero-exponent induction in the coarse Levi contain a simple tempered summand $`T`$ with a retraction. Suppose that the inducing exponent is strictly positive on the coarse radical. Every nonzero standard comparison from the induction of $`T`$ to its opposite has simple image equal up to isomorphism to the prescribed quotient, with the required lowest compact types. This assertion is made for each such summand separately.
+
+**References.**
+
+- [Adams–van Leeuwen–Trapa–Vogan, *Unitary representations of real reductive groups*, Theorem 6.1, (6.4) and Proposition 6.6(2)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=31).
+- [Adams–van Leeuwen–Trapa–Vogan, Proposition 14.2 and (14.3)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=83).
+
+**Lean.** [External assumption](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L55 "ClassicalFPP.ABPTV.External.split_image") · [Statement](../../../lean/ClassicalFPP/SplitPositiveImage.lean#L69) · [Printed type](../../../lean/verification/axiom-statements.txt#L26) · [Justification](Justification.md#the-positive-image)
+
+### 11. Unitary induction on a face
+
+**Statement.** For the discrete orthogonal data in 8(c), group equal real exponents, including the zero block, and remove the common twists. The induction at zero in the resulting Levi is a unitarizable Harish–Chandra module. The [finite commuting algebra and the splitting of inclusions](../../../lean/AlgebraicFPP/IntegralUnitaryCommutant.lean) are deductions.
+
+**References.**
+
+- [Knapp–Stein II, §§1 and 13, in particular Theorem 13.4](https://www.math.stonybrook.edu/~aknapp/pdf-files/int-ops2-1980.pdf).
+
+**Lean.** [External assumption](../../../lean/AlgebraicFPP/IntegralOrdinaryReferences.lean#L29 "ClassicalFPP.SectionSix.External.unitary_induction") · [Statement](../../../lean/AlgebraicFPP/IntegralDiscreteFlags.lean#L76) · [Printed type](../../../lean/verification/axiom-statements.txt#L3) · [Justification](Justification.md#unitary-induction-on-a-face)
+
+## V. The general linear groups
+
+### 12. The full Levi correspondence
+
+For a Hermitian module $`X`$ and a compact type $`\sigma`$ with fixed invariant positive norm, let $`q_\sigma(X)`$ be the negative index on $`\operatorname{Hom}_K(\sigma,X)`$ of the Hermitian form obtained by taking the trace over $`\sigma`$. Let $`Y`$ be the almost spherical **full Levi** correspondent of $`X`$ in Vogan’s Theorem 6.19. A small type here is one of the types of Definition 7.6 with a change in a single factor and the lowest characters in all other factors. Write $`\omega`$ for that Levi type and $`\sigma`$ for the corresponding ambient type of Definition 9.3 and Corollary 9.4. Both forms are normalized to be positive on the respective lowest types. The comparison assumed in the following two assertions is
+$$
+ q_\omega(Y)\leq q_\sigma(X).
+$$
+The [comparison with a single factor](../../../lean/AlgebraicFPP/VoganSphericalBlock.lean#L71) is proved from this inequality. In both assertions the ordinary exponents, the shifted inducing infinitesimal character and the factors of $`Y`$ are required for the **same** lowest-type correspondent.
+
+**(a) Statement.** In the real special linear coordinates of §9.3, extend the compact pair by one reflection and adjoin the positive scalar direction with trivial character. Use the orthogonal labels, the determinant action, uniqueness of the real standard parameters and the full ordinary inducing representation on a flag of planes when the line parameters pair. The compact representation on a plane of degree one is the sum of the two limit strings. For every simple full-group module in this construction **admitting a nondegenerate invariant Hermitian form**, take the standard quotient and the full Levi correspondent with the parameters of (25), the compact labels of §§7–9 of Vogan, and the preceding comparison. The full flag statement precedes [restriction to the positive component](../../../lean/AlgebraicFPP/RealPlaneInduction.lean). The latter is proved in Lean.
+
+**References.**
+
+- [Vogan, *The unitary dual of GL(n) over an archimedean field*, §§5–6, (5.18)–(5.31) and Theorem 6.19](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=11).
+- [Vogan, Lemma 7.4, Definition 7.6, Lemmas 8.8 and 9.1, Definition 9.3, Corollary 9.4 and Proposition 10.2(a)–(b), pp. 470–475](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=27).
+- [Okada, *Pieri rules for classical groups*, Theorem 3.2(2), Corollaries 3.3 and 3.4 and Remark 3.5](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v23i4p43/pdf#page=10).
+- [Adams–van Leeuwen–Trapa–Vogan, *Unitary representations of real reductive groups*, Theorem 6.1, (6.4) and Proposition 6.6(2)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=31).
+
+**Lean.** [External assumption](../../../lean/AlgebraicFPP/GeneralLinearReferences.lean#L21 "ClassicalFPP.SectionNine.External.real_correspondence") · [Statement](../../../lean/AlgebraicFPP/VoganOrthogonalSpectrum.lean#L32) · [Printed type](../../../lean/verification/axiom-statements.txt#L16) · [Justification](Justification.md#the-full-real-group)
+
+**(b) Statement.** In the quaternionic special linear coordinates of §9.2, extend the simple Hermitian module trivially across the positive scalars. For its prescribed lowest weight the shifted inducing character and the full Levi correspondent have the common quaternionic parameters of (25). For each nonempty fiber of the degree function take the associated factor, with its spherical representation after removal of the angular character. For fibers of size at least two use the preceding full-Levi comparison.
+
+**References.**
+
+- [Vogan, *The unitary dual of GL(n) over an archimedean field*, §§5–6, (5.18)–(5.31) and Theorem 6.19](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=11).
+- [Vogan, Lemma 7.4, Definition 7.6, Lemmas 8.8 and 9.1, Definition 9.3, Corollary 9.4 and Proposition 10.2(a)–(b), pp. 470–475](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=27).
+
+**Lean.** [External assumption](../../../lean/AlgebraicFPP/GeneralLinearReferences.lean#L26 "ClassicalFPP.SectionNine.External.quaternionic_correspondence") · [Statement](../../../lean/AlgebraicFPP/VoganQuaternionicSpectrum.lean#L27) · [Printed type](../../../lean/verification/axiom-statements.txt#L17) · [Justification](Justification.md#the-quaternionic-group)
+
+## The three hypotheses of Section 7
+
+In the [printed statements of Theorem 1.1 and Corollary 10.2](../../../lean/verification/theorem-statements.txt#L358) the following are explicit arguments. They are excluded from the count of eighteen axioms.
+
+| Hypothesis | Content |
+| --- | --- |
+| [PlaneInductionTheorems](../../../lean/AlgebraicFPP/PlaneSignatureFromProjection.lean#L41) | Hermitian criterion, ordinary parameters, full linear series and associated operators for the genuine plane data. |
+| [SplitOrdinaryCorrespondence](../../../lean/AlgebraicFPP/PrincipalCorrespondence.lean#L29) | Occurrence of the prescribed split constituent in the fine ordinary induction at the oriented parameter. |
+| [FinePrincipalIntegrals](../../../lean/AlgebraicFPP/PrincipalCorrespondence.lean#L66) | Normalized comparison, unitary commuting algebra, Langlands image and equivalence assertions for the genuine fine coefficient. |
+
+The [descent theorem](../../../lean/AlgebraicFPP/ClassicalSignatureTransfer.lean#L32) takes these three arguments and uses the integral projection of §6. The two [special linear theorems](../../../lean/AlgebraicFPP/GeneralLinearFirstLevel.lean) use none of them.

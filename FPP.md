@@ -15,7 +15,7 @@ The blueprint follows the [70-page manuscript of 12 December 2026](paper/FPP_Cla
 | 9 | [The remaining real forms of Type A](docs/knowledge/paper/09.md) | [62–67](paper/FPP_Classical.pdf#page=62) |
 | 10 | [Central coverings and the main theorem](docs/knowledge/paper/10.md) | [67–70](paper/FPP_Classical.pdf#page=67) |
 
-The [admitted results](docs/knowledge/paper/admissions.md) and the [progress page](progress.html) record the assumptions of the deductions. Definitions and hypotheses, complete proofs, partial results and cited inputs have separate labels. Each of the six arguments concluding §§4–9 is part of the proof of Theorem 1.1. None is assigned an additional theorem number.
+The [catalogue of assumptions](docs/knowledge/paper/admissions.md) gives the references and exact statements. The [deductions](docs/knowledge/paper/Justification.md) explain the conventions, and the [dependency table](docs/knowledge/paper/dependence.md) records which results use each assumption. The [progress page](progress.html) follows the manuscript numbering. Definitions and hypotheses, complete proofs, partial results and cited inputs have separate labels. Each of the six arguments concluding §§4–9 is part of the proof of Theorem 1.1. None is assigned an additional theorem number.
 
 ### Algebraic arguments for the first-level bound
 

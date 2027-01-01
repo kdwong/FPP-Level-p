@@ -111,13 +111,43 @@
   {
     "id": "dong-wong",
     "title": "The complex classical case",
-    "statement": "For complex classical groups regarded as real, the asserted first-level bound is used in the stated scope of the complex case.",
-    "source": "Dong–Wong, §§2–4, cited on pp. 63 and 68."
+    "statement": "For complex classical groups use the first-level bound. In the spherical general linear case use the adjoint type with the first complex parameter equal to half the real exponent.",
+    "source": "Dong–Wong, Conjecture 2.7 and its proof in §4, in particular the spherical case on p. 11 of the preprint."
   },
   {
     "id": "wong-unitary",
     "title": "The unitary case",
     "statement": "The first-level bound for unitary groups is used after extending the central character from the finite intersection to the scalar circle.",
     "source": "Wong, Theorem 5.2 and §7, cited on p. 68."
+  },
+  {
+    "id": "vogan-correspondence",
+    "title": "Full Levi correspondence and signature comparison",
+    "statement": "Use the same ordinary parameters and compact labels for the full Levi correspondent. For corresponding small types with the two forms positive on the chosen lowest types, the ambient negative index is at least the negative index on the full Levi.",
+    "source": "Vogan, The unitary dual of GL(n) over an archimedean field, (5.18)–(5.31), Theorem 6.19, Lemmas 7.4, 8.8 and 9.1, Corollary 9.4 and Proposition 10.2(b)."
+  },
+  {
+    "id": "okada-orthogonal",
+    "title": "The orthogonal two-box rule",
+    "statement": "Use the orthogonal Pieri rule with the boundary condition on column lengths and its signed version for the two orientations in even dimension.",
+    "source": "Okada, Pieri rules for classical groups, Theorem 3.2(2), Corollaries 3.3 and 3.4 and Remark 3.5."
+  },
+  {
+    "id": "integral-ordinary",
+    "title": "The ordinary quotient in the integral orthogonal case",
+    "statement": "For the selected lowest type and its matched continuous parameter use the ordinary quotient with the plane labels and real-line signs in the same order.",
+    "source": "Salamanca-Riba–Vogan, Propositions 4.1(c), 4.2 and Theorem 4.3. Adams–van Leeuwen–Trapa–Vogan, (6.4)."
+  },
+  {
+    "id": "integral-tempered",
+    "title": "Unitarity on the zero face",
+    "statement": "After removal of the common real twists the normalized induction of discrete orthogonal coefficients in the equal-exponent Levi is unitarizable.",
+    "source": "Knapp–Stein II, §§1 and 13."
+  },
+  {
+    "id": "integral-operators",
+    "title": "Associated operators for integral orthogonal flags",
+    "statement": "For the same discrete data use a compatible family of normalized integrals, including the factorization through the zero Levi and the positive image on the selected summand.",
+    "source": "Knapp–Stein II, Proposition 7.5, Theorem 8.4 and Proposition 8.5. Arthur, Theorem 2.1. Adams–van Leeuwen–Trapa–Vogan, Theorem 6.1 and Proposition 14.2."
   }
 ]

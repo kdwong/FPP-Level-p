@@ -5,7 +5,7 @@
       "classical_fpp.result_1_1",
       "classical_fpp.main_statement"
     ],
-    "note": "The first-level assertion follows from fourteen explicit hypotheses, including the projected orthogonal images and the ordinary intertwining statements. The reduction is proved in Lean. The hypotheses remain explicit.",
+    "note": "The combined deduction uses eighteen external assumptions and retains three hypotheses on the genuine series of §7. The integral projection and the special linear cases are independent of these three hypotheses.",
     "depends_on": [
       "2.1",
       "2.2",
@@ -487,12 +487,15 @@
       "classical_fpp.result_6_3",
       "classical_fpp.section_six_proofs"
     ],
-    "note": "The restriction and weight calculations are supporting results. The multiplicity assertion in the manuscript is restricted to a nonempty set of real lines.",
+    "note": "The ordinary inducing parameter gives the selected initial quotient and the extremal functional in the integral realization. The multiplicity assertion requires a nonempty set of real lines.",
     "depends_on": [
       "2.3",
       "6.1"
     ],
-    "page": 40
+    "page": 40,
+    "admissions": [
+      "integral-ordinary"
+    ]
   },
   "6.4": {
     "coverage": "partial",
@@ -500,7 +503,7 @@
       "classical_fpp.result_6_4",
       "classical_fpp.section_six_proofs"
     ],
-    "note": "The column construction and local inequalities do not by themselves establish the identity of the selected quotient along the full ray.",
+    "note": "The integral projection is proved for trivial common full rotation. Four external inputs supply the Hermitian criterion, ordinary quotient, normalized operators and unitarity of induction at zero.",
     "depends_on": [
       "2.4",
       "3.8",
@@ -510,7 +513,10 @@
     ],
     "page": 42,
     "admissions": [
-      "dm-hermitian"
+      "dm-hermitian",
+      "integral-ordinary",
+      "integral-tempered",
+      "integral-operators"
     ]
   },
   "7.1": {
@@ -607,35 +613,50 @@
     ]
   },
   "9.1": {
-    "coverage": "none",
+    "coverage": "complete",
     "nodes": [
       "classical_fpp.result_9_1"
     ],
-    "note": "The spherical assertion concerns the quotient. It uses the long operator, its image and the radical of the form.",
+    "note": "The real and quaternionic proofs require no external axioms. The complex proof uses the spherical assertion of Dong–Wong with first complex parameter equal to half the real exponent.",
     "depends_on": [
       "3.6",
       "3.7"
     ],
     "page": 63,
     "admissions": [
-      "langlands-image",
-      "abptv-intertwiner-factorization",
       "dong-wong"
     ]
   },
   "9.2": {
-    "coverage": "none",
+    "coverage": "partial",
     "nodes": [
       "classical_fpp.result_9_2"
     ],
-    "note": "The required tensor occurrence concerns the original compact group and the chosen lowest type. Passage to the connected group is a separate argument.",
+    "note": "In the real and quaternionic realizations of §9, the proof gives a negative vector for a neighbor of the chosen lowest type. The real statement uses the reflection extension or the pair of conjugate summands in dimension at least three. The quaternionic statement uses the trivial extension to positive scalars. Both allow a common real translate of (25).",
     "depends_on": [
-      "2.3",
       "9.1"
     ],
     "page": 64,
     "admissions": [
-      "kv-good-range"
+      "kv-good-range",
+      "dong-wong",
+      "vogan-correspondence",
+      "okada-orthogonal"
+    ],
+    "proved_parts": [
+      {
+        "name": "Proposition 9.2 for the realizations of §9.3",
+        "note": "Real reflection data in dimension at least three and quaternionic matrix data, with the prescribed lowest type and a sorted translate of the inducing spectrum.",
+        "nodes": [
+          "classical_fpp.result_9_2"
+        ],
+        "admissions": [
+          "kv-good-range",
+          "dong-wong",
+          "vogan-correspondence",
+          "okada-orthogonal"
+        ]
+      }
     ]
   },
   "10.1": {
@@ -656,7 +677,7 @@
     "nodes": [
       "classical_fpp.result_10_2"
     ],
-    "note": "For a nonempty finite product the first-level assertion follows under the hypotheses of the classical cases and the specified compatibility of the compact covering. These conditions remain in the Lean theorem.",
+    "note": "For a nonempty finite product, the deduction uses the compatible compact covering and the same eighteen external assumptions and three genuine hypotheses as Theorem 1.1.",
     "depends_on": [
       "1.1",
       "2.1",

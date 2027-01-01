@@ -21,8 +21,10 @@ lean:
   repository: fpp
   modules:
   - ClassicalFPP.SectionSixProposition64
+  - AlgebraicFPP.IntegralOrdinaryReferences
   declarations:
   - ClassicalFPP.SectionSix.proposition64
+  - ClassicalFPP.SectionSix.integral_projection
 ---
 
 # 6.4 — Moving real lines in the orthogonal residual factor
@@ -38,6 +40,6 @@ for every fixed line exponent $z$ and every plane $a$. Increasing the $x_i$ on $
 
 ## Lean verification
 
-The column construction and local inequalities do not by themselves establish the identity of the selected quotient along the full ray.
+The integral projection is proved for trivial common full rotation. Four external inputs supply the Hermitian criterion, ordinary quotient, normalized operators and unitarity of induction at zero.
 
-[`proposition64`](../../../../../lean/ClassicalFPP/SectionSixProposition64.lean#L91)
+[`proposition64`](../../../../../lean/ClassicalFPP/SectionSixProposition64.lean#L94) · [`integral_projection`](../../../../../lean/AlgebraicFPP/IntegralOrdinaryReferences.lean#L40) · [Assumptions and proof](../../../paper/dependence.md)

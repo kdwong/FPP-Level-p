@@ -2,6 +2,12 @@
 
 [Theorem 1.1](../AlgebraicFPP/Paper.lean#L49) · [Corollary 10.2](../AlgebraicFPP/ClassicalCasesCorollary102.lean#L24) · [Proofs by section](../AlgebraicFPP/Applications.lean) · [Manuscript](../../paper/FPP_Classical.pdf) · [Record of the original 840 sources before the change to the orthogonal argument](ClassicalCases.json)
 
+## The deduction with three remaining hypotheses
+
+[Theorem 1.1](../AlgebraicFPP/ClassicalReferences.lean#L77) and [Corollary 10.2](../AlgebraicFPP/ClassicalReferences.lean#L88) now use the [external results](../../docs/knowledge/paper/admissions.md) in the stated coordinates. Their [printed types](theorem-statements.txt#L358) retain the three hypotheses on the genuine series of §7. The [two special linear cases](../AlgebraicFPP/GeneralLinearFirstLevel.lean) do not use those hypotheses. See [the logical dependence of the principal results](../../docs/knowledge/paper/dependence.md).
+
+The fourteen propositions below are the hypotheses of the earlier reduction in `Paper.lean`. They explain the intermediate steps of the argument.
+
 ## Definitions
 
 Let $G$ be a connected affine algebraic group of finite type over $\mathbb R$ whose real Lie algebra $\mathfrak g_0$ is simple. Suppose that each simple ideal of $\mathfrak g=\mathbb C\otimes_{\mathbb R}\mathfrak g_0$ has Dynkin type $A$, $B$, $C$ or $D$. Connectedness here means that the only idempotents in the [coordinate algebra](../ClassicalFPP/ClassicalGroup.lean) are $0$ and $1$. Let $K$ be a maximal compact subgroup of $G(\mathbb R)^\circ$ with the [prescribed inclusion and adjoint action](../AlgebraicFPP/CompactPair.lean). Write $\mathfrak g=\mathfrak k\oplus\mathfrak p$ for the complexified Cartan decomposition.

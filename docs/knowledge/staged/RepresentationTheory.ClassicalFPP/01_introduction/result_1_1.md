@@ -40,10 +40,12 @@ lean:
   - AlgebraicFPP.Main
   - ClassicalFPP.MainStatement
   - AlgebraicFPP.Paper
+  - AlgebraicFPP.ClassicalReferences
   declarations:
   - ClassicalFPP.ABPTV.Theorem11
   - ClassicalFPP.FirstLevelIndefinitenessStatement
   - ClassicalFPP.ABPTV.theorem11_of_classical_cases
+  - ClassicalFPP.ABPTV.theorem11_of_genuine_data
 ---
 
 # 1.1 — Indefiniteness on the first noncompact level
@@ -54,6 +56,6 @@ lean:
 
 ## Lean verification
 
-The first-level assertion follows from fourteen explicit hypotheses, including the projected orthogonal images and the ordinary intertwining statements. The reduction is proved in Lean. The hypotheses remain explicit.
+The combined deduction uses eighteen external assumptions and retains three hypotheses on the genuine series of §7. The integral projection and the special linear cases are independent of these three hypotheses.
 
-[`Theorem11`](../../../../../lean/AlgebraicFPP/Main.lean#L75) · [`FirstLevelIndefinitenessStatement`](../../../../../lean/ClassicalFPP/MainStatement.lean#L9) · [`theorem11_of_classical_cases`](../../../../../lean/AlgebraicFPP/Paper.lean#L49) · [Hypotheses and proof](../../../../../lean/verification/ClassicalCases.md)
+[`Theorem11`](../../../../../lean/AlgebraicFPP/Main.lean#L75) · [`FirstLevelIndefinitenessStatement`](../../../../../lean/ClassicalFPP/MainStatement.lean#L9) · [`theorem11_of_classical_cases`](../../../../../lean/AlgebraicFPP/Paper.lean#L49) · [`theorem11_of_genuine_data`](../../../../../lean/AlgebraicFPP/ClassicalReferences.lean#L77) · [Assumptions and proof](../../../paper/dependence.md)

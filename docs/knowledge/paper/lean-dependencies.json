@@ -9,7 +9,11 @@
     "1.1": [
       "ClassicalFPP.ABPTV.Theorem11",
       "ClassicalFPP.FirstLevelIndefinitenessStatement",
-      "ClassicalFPP.ABPTV.theorem11_of_classical_cases"
+      "ClassicalFPP.ABPTV.theorem11_of_classical_cases",
+      "ClassicalFPP.ABPTV.theorem11_of_genuine_data",
+      "ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_real_linear_case",
+      "ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_quaternionic_linear_case",
+      "ClassicalFPP.SectionNine.TypeBD.Matrices.FullPlaneFlag.restriction_iso"
     ],
     "2.1": [
       "ClassicalFPP.ABPTV.firstLevel"
@@ -145,10 +149,12 @@
     ],
     "6.3": [
       "ClassicalFPP.SectionSix.lemma63_coordinates",
-      "ClassicalFPP.SectionSix.lemma63_multiplicity"
+      "ClassicalFPP.SectionSix.lemma63_multiplicity",
+      "ClassicalFPP.OrdinaryGrading.OrthogonalAxes.LineAxes.series_from_parameter"
     ],
     "6.4": [
-      "ClassicalFPP.SectionSix.proposition64"
+      "ClassicalFPP.SectionSix.proposition64",
+      "ClassicalFPP.SectionSix.integral_projection"
     ],
     "7.1": [
       "ClassicalFPP.SectionSeven.lemma71"
@@ -169,14 +175,22 @@
     ],
     "8.1": [],
     "9.1": [
-      "ClassicalFPP.imageMultiplicityEquivOfLift"
+      "ClassicalFPP.imageMultiplicityEquivOfLift",
+      "ClassicalFPP.SectionNine.lemma91_real",
+      "ClassicalFPP.SectionNine.lemma91_quaternionic",
+      "ClassicalFPP.SectionNine.lemma91_complex"
     ],
-    "9.2": [],
+    "9.2": [
+      "ClassicalFPP.ABPTV.proposition92_real",
+      "ClassicalFPP.ABPTV.proposition92_quaternionic",
+      "ClassicalFPP.SectionNine.FullLevi.Block.transfer"
+    ],
     "10.1": [
       "ClassicalFPP.centralKernel_descent"
     ],
     "10.2": [
-      "ClassicalFPP.ABPTV.corollary102_of_classical_cases"
+      "ClassicalFPP.ABPTV.corollary102_of_classical_cases",
+      "ClassicalFPP.ABPTV.corollary102_of_genuine_data"
     ]
   },
   "lean_files": {
@@ -265,7 +279,20 @@
     "ClassicalFPP.imageMultiplicityEquivOfLift": "lean/ClassicalFPP/Image.lean",
     "ClassicalFPP.centralKernel_descent": "lean/ClassicalFPP/CentralDescent.lean",
     "ClassicalFPP.ABPTV.theorem11_of_classical_cases": "lean/AlgebraicFPP/Paper.lean",
-    "ClassicalFPP.ABPTV.corollary102_of_classical_cases": "lean/AlgebraicFPP/ClassicalCasesCorollary102.lean"
+    "ClassicalFPP.ABPTV.corollary102_of_classical_cases": "lean/AlgebraicFPP/ClassicalCasesCorollary102.lean",
+    "ClassicalFPP.ABPTV.theorem11_of_genuine_data": "lean/AlgebraicFPP/ClassicalReferences.lean",
+    "ClassicalFPP.ABPTV.corollary102_of_genuine_data": "lean/AlgebraicFPP/ClassicalReferences.lean",
+    "ClassicalFPP.OrdinaryGrading.OrthogonalAxes.LineAxes.series_from_parameter": "lean/AlgebraicFPP/IntegralSeriesFromParameter.lean",
+    "ClassicalFPP.SectionSix.integral_projection": "lean/AlgebraicFPP/IntegralOrdinaryReferences.lean",
+    "ClassicalFPP.SectionNine.lemma91_real": "lean/AlgebraicFPP/SphericalLemma91.lean",
+    "ClassicalFPP.SectionNine.lemma91_quaternionic": "lean/AlgebraicFPP/SphericalLemma91.lean",
+    "ClassicalFPP.SectionNine.lemma91_complex": "lean/AlgebraicFPP/GeneralLinearProposition.lean",
+    "ClassicalFPP.ABPTV.proposition92_real": "lean/AlgebraicFPP/GeneralLinearProposition.lean",
+    "ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_real_linear_case": "lean/AlgebraicFPP/GeneralLinearFirstLevel.lean",
+    "ClassicalFPP.ABPTV.proposition92_quaternionic": "lean/AlgebraicFPP/GeneralLinearProposition.lean",
+    "ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_quaternionic_linear_case": "lean/AlgebraicFPP/GeneralLinearFirstLevel.lean",
+    "ClassicalFPP.SectionNine.FullLevi.Block.transfer": "lean/AlgebraicFPP/VoganSphericalBlock.lean",
+    "ClassicalFPP.SectionNine.TypeBD.Matrices.FullPlaneFlag.restriction_iso": "lean/AlgebraicFPP/RealPlaneInduction.lean"
   },
   "theorem23": {
     "ClassicalFPP.ABPTV.IsMultiplicityForm": [

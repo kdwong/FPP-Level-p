@@ -1,0 +1,238 @@
+'ClassicalFPP.OrdinaryGrading.BlockAxes.IntegralFormula.factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.OrdinaryGrading.OrthogonalAxes.LineAxes.AssociatedIntegrals.operators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.SectionSix.InvolutiveCriterion.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionSix.integral_analytic_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionSix.integral_projection_of_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionSix.UnitaryInduction.commutant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.OrdinaryGrading.BlockAxes.NormalizedOnFlags.integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.SectionSix.standard_intertwiners_of_discrete_flags' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.SectionSix.integral_projection_of_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionSix.integral_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ClassicalFPP.SectionSix.External.hermitian_involution,
+ ClassicalFPP.SectionSix.External.normalized_integrals,
+ ClassicalFPP.SectionSix.External.ordinary_quotient,
+ ClassicalFPP.SectionSix.External.unitary_induction]
+'ClassicalFPP.SectionNine.Rows.RealChange.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionNine.TypeC.Change.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionNine.SphericalAdjointStatement.exponents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.SectionNine.FullLevi.Block.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionNine.FullLevi.Factors.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionNine.FullLevi.Factors.quaternionic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionNine.TypeBD.Matrices.RealLeviSpectrum.standard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ABPTV.QuaternionicLeviTheorem.angular_characters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ABPTV.ReflectionPair.exists_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.ReflectionCosets.section_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.ReflectionCosets.separates_on_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionNine.TypeBD.PlaneProduct.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionNine.TypeBD.PlaneProduct.determinant_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.OrdinaryInduction.NormalizedData.embedding_of_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ABPTV.ReflectionPair.finite_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.ReflectionPair.onto_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.OrdinaryInduction.NormalizedData.ordinary_restriction_iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.OrdinaryInduction.NormalizedData.halfTrace_inverseRadical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.OrdinaryInduction.NormalizedData.restricted_evaluation_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.OrdinaryInduction.NormalizedData.trivial_scalar_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.SectionNine.TypeBD.PlaneProduct.OnPlanes.at_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.SectionNine.TypeBD.PlaneProduct.IsBlockInclusion.determinant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.SectionNine.TypeBD.PlaneFrame.determinant_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.SectionNine.TypeBD.PlaneFrame.scalar_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionNine.TypeBD.Matrices.FullPlaneFlag.restriction_iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.SectionNine.TypeBD.Matrices.FullPlaneInduction.restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.ABPTV.RealLeviTheorem.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.real_orthogonal_labels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ClassicalFPP.SectionNine.External.complex_spherical,
+ ClassicalFPP.SectionNine.External.real_correspondence]
+'ClassicalFPP.ABPTV.quaternionic_angular_characters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ClassicalFPP.SectionNine.External.complex_spherical,
+ ClassicalFPP.SectionNine.External.quaternionic_correspondence]
+'ClassicalFPP.ABPTV.descent_of_genuine_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ClassicalFPP.SectionSix.External.hermitian_involution,
+ ClassicalFPP.SectionSix.External.normalized_integrals,
+ ClassicalFPP.SectionSix.External.ordinary_quotient,
+ ClassicalFPP.SectionSix.External.unitary_induction]
+'ClassicalFPP.ABPTV.theorem11_of_genuine_and_classical_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ClassicalFPP.SectionNine.External.complex_spherical,
+ ClassicalFPP.SectionNine.External.quaternionic_correspondence,
+ ClassicalFPP.SectionNine.External.real_correspondence,
+ ClassicalFPP.SectionSix.External.hermitian_involution,
+ ClassicalFPP.SectionSix.External.normalized_integrals,
+ ClassicalFPP.SectionSix.External.ordinary_quotient,
+ ClassicalFPP.SectionSix.External.unitary_induction]
+'ClassicalFPP.ABPTV.corollary102_of_genuine_and_classical_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ClassicalFPP.SectionNine.External.complex_spherical,
+ ClassicalFPP.SectionNine.External.quaternionic_correspondence,
+ ClassicalFPP.SectionNine.External.real_correspondence,
+ ClassicalFPP.SectionSix.External.hermitian_involution,
+ ClassicalFPP.SectionSix.External.normalized_integrals,
+ ClassicalFPP.SectionSix.External.ordinary_quotient,
+ ClassicalFPP.SectionSix.External.unitary_induction]
+'ClassicalFPP.SectionNine.lemma91_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionNine.lemma91_quaternionic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionNine.lemma91_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ClassicalFPP.SectionNine.External.complex_spherical]
+'ClassicalFPP.ABPTV.proposition92_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ClassicalFPP.ABPTV.External.good_range,
+ ClassicalFPP.SectionNine.External.complex_spherical,
+ ClassicalFPP.SectionNine.External.real_correspondence]
+'ClassicalFPP.ABPTV.proposition92_quaternionic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ClassicalFPP.ABPTV.External.good_range,
+ ClassicalFPP.SectionNine.External.complex_spherical,
+ ClassicalFPP.SectionNine.External.quaternionic_correspondence]
+'ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_real_linear_case' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ClassicalFPP.ABPTV.External.good_range,
+ ClassicalFPP.SectionNine.External.complex_spherical,
+ ClassicalFPP.SectionNine.External.real_correspondence]
+'ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_quaternionic_linear_case' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ClassicalFPP.ABPTV.External.good_range,
+ ClassicalFPP.SectionNine.External.complex_spherical,
+ ClassicalFPP.SectionNine.External.quaternionic_correspondence]
+'ClassicalFPP.SectionSix.integral_on_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionNine.Rows.two_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.ReflectionPair.action_of_trivial_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.ReflectionPair.compatible_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.ReflectionCosets.parabolic_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.ReflectionCosets.section_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionNine.TypeBD.PlaneProduct.reflection_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionNine.TypeBD.PlaneProduct.diagonal_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.OrdinaryInduction.evaluation_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.finite_evaluated_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.ReflectionPair.lift_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.ReflectionPair.regular_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.ReflectionPair.separates_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.OrdinaryInduction.compact_point_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.OrdinaryInduction.NormalizedData.translates_separate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.OrdinaryInduction.NormalizedData.evaluation_covariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.OrdinaryInduction.NormalizedData.evaluation_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.OrdinaryInduction.NormalizedData.projectRadical_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.OrdinaryInduction.NormalizedData.projectRadical_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.OrdinaryInduction.NormalizedData.degree_two_exponents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.SectionNine.TypeBD.PlaneFrame.equal_scalar_traces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.SectionNine.TypeBD.PlaneFrame.scalar_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionNine.TypeBD.Matrices.FullPlaneFlag.series' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.OrdinaryGrading.OrthogonalAxes.LineAxes.series_of_ordinary_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.SectionSix.ordered_signs_from_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionSix.integral_projection_from_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.OrdinaryGrading.OrthogonalAxes.LineAxes.series_of_discrete_tensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClassicalFPP.SectionNine.VoganFactorTransfer.of_levi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionNine.negativeIndexAtLeast_levi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.SectionNine.negativeIndexAtLeast_of_vogan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.theorem11_of_genuine_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ClassicalFPP.ABPTV.External.complex_classical,
+ ClassicalFPP.ABPTV.External.good_range,
+ ClassicalFPP.ABPTV.External.quaternionic_integrals,
+ ClassicalFPP.ABPTV.External.real_forms,
+ ClassicalFPP.ABPTV.External.relative_scalar,
+ ClassicalFPP.ABPTV.External.split_correspondence,
+ ClassicalFPP.ABPTV.External.split_image,
+ ClassicalFPP.ABPTV.External.split_integrals,
+ ClassicalFPP.ABPTV.External.symplectic_classification,
+ ClassicalFPP.ABPTV.External.symplectic_correspondence,
+ ClassicalFPP.ABPTV.External.unitary_degrees,
+ ClassicalFPP.SectionNine.External.complex_spherical,
+ ClassicalFPP.SectionNine.External.quaternionic_correspondence,
+ ClassicalFPP.SectionNine.External.real_correspondence,
+ ClassicalFPP.SectionSix.External.hermitian_involution,
+ ClassicalFPP.SectionSix.External.normalized_integrals,
+ ClassicalFPP.SectionSix.External.ordinary_quotient,
+ ClassicalFPP.SectionSix.External.unitary_induction]
+'ClassicalFPP.ABPTV.corollary102_of_genuine_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ClassicalFPP.ABPTV.External.complex_classical,
+ ClassicalFPP.ABPTV.External.good_range,
+ ClassicalFPP.ABPTV.External.quaternionic_integrals,
+ ClassicalFPP.ABPTV.External.real_forms,
+ ClassicalFPP.ABPTV.External.relative_scalar,
+ ClassicalFPP.ABPTV.External.split_correspondence,
+ ClassicalFPP.ABPTV.External.split_image,
+ ClassicalFPP.ABPTV.External.split_integrals,
+ ClassicalFPP.ABPTV.External.symplectic_classification,
+ ClassicalFPP.ABPTV.External.symplectic_correspondence,
+ ClassicalFPP.ABPTV.External.unitary_degrees,
+ ClassicalFPP.SectionNine.External.complex_spherical,
+ ClassicalFPP.SectionNine.External.quaternionic_correspondence,
+ ClassicalFPP.SectionNine.External.real_correspondence,
+ ClassicalFPP.SectionSix.External.hermitian_involution,
+ ClassicalFPP.SectionSix.External.normalized_integrals,
+ ClassicalFPP.SectionSix.External.ordinary_quotient,
+ ClassicalFPP.SectionSix.External.unitary_induction]

@@ -1,6 +1,6 @@
 # Ordinary induction in §§6.2–6.3
 
-[Theorem and external statements](../AlgebraicFPP/IntegralOrdinaryReferences.lean) · [Manuscript, pp. 40–46](../../paper/FPP_Classical.pdf) · [Catalogue of external results](../../docs/knowledge/paper/admissions.md)
+[Theorem and external statements](../AlgebraicFPP/IntegralOrdinaryReferences.lean) · [Manuscript, pp. 40–46](../../paper/FPP_Classical.pdf) · [Catalogue of external results](../../docs/knowledge/paper/admissions.md) · [Numbering of the catalogue items cited below](../../docs/knowledge/paper/cited-results.md)
 
 **Notation.** The retained group is $G'=\mathrm{SO}_0(c+d,c)$ with the two rows in either order. Write $K'$ for its maximal compact subgroup. On the ambient group the common full rotation is the identity, as required by [IntegralProjectionTheorem](../AlgebraicFPP/PrincipalDescent.lean). The [obstruction on a nontrivial double cover](OrthogonalResidualImages.md) concerns a different assertion. No product decomposition of the compact Levi of that cover is used.
 

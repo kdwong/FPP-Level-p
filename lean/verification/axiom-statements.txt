@@ -1,0 +1,31 @@
+axiom ClassicalFPP.SectionSix.External.hermitian_involution : ClassicalFPP.SectionSix.InvolutiveCriterion
+axiom ClassicalFPP.SectionSix.External.ordinary_quotient : ClassicalFPP.SectionSix.IntegralOrdinaryCorrespondence
+axiom ClassicalFPP.SectionSix.External.unitary_induction : ClassicalFPP.SectionSix.OnDiscreteFlags
+  fun {A g} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℝ g] [FiniteDimensional ℝ g]
+    [LieAlgebra.IsSemisimple ℝ g] [LieAlgebra.IsKilling ℂ (TensorProduct ℝ ℂ g)]
+    [Algebra.FiniteType ℂ (TensorProduct ℝ ℂ A)] {P} [P.pairCoordinates.Presentation] {J} [Fintype J] [DecidableEq J]
+    {R} =>
+  ClassicalFPP.SectionSix.unitaryOnFaces
+axiom ClassicalFPP.SectionSix.External.normalized_integrals : ClassicalFPP.SectionSix.OnDiscreteFlags
+  fun {A g} [CommRing A] [HopfAlgebra ℝ A] [LieRing g] [LieAlgebra ℝ g] [FiniteDimensional ℝ g]
+    [LieAlgebra.IsSemisimple ℝ g] [LieAlgebra.IsKilling ℂ (TensorProduct ℝ ℂ g)]
+    [Algebra.FiniteType ℂ (TensorProduct ℝ ℂ A)] {P} [P.pairCoordinates.Presentation] {J} [Fintype J] [DecidableEq J]
+    {R} =>
+  ClassicalFPP.SectionSix.ordinaryIntegrals
+axiom ClassicalFPP.SectionNine.External.complex_spherical : ClassicalFPP.SectionNine.SphericalAdjointStatement
+axiom ClassicalFPP.SectionNine.External.real_correspondence : ClassicalFPP.ABPTV.RealLeviTheorem
+axiom ClassicalFPP.SectionNine.External.quaternionic_correspondence : ClassicalFPP.ABPTV.QuaternionicLeviTheorem
+axiom ClassicalFPP.ABPTV.External.good_range : ClassicalFPP.ABPTV.LeftGoodRangeTheorem
+axiom ClassicalFPP.ABPTV.External.real_forms : ClassicalFPP.ABPTV.Complexification.ClassicalLieClassification
+axiom ClassicalFPP.ABPTV.External.complex_classical : ∀ {G : Type} [inst : CommRing G] [inst_1 : HopfAlgebra ℝ G]
+  [inst_2 : FiniteDimensional ℝ ↥(ClassicalFPP.AlgebraicGroupLieAlgebra ℝ G)]
+  (H : ClassicalFPP.ClassicalLinearRealGroup G), ClassicalFPP.ABPTV.ComplexClassicalFirstLevel H
+axiom ClassicalFPP.ABPTV.External.unitary_degrees : ClassicalFPP.ABPTV.ScalarCircle.UnitaryDegrees
+axiom ClassicalFPP.ABPTV.External.relative_scalar : ClassicalFPP.SectionFour.RelativeLowestScalarStatement
+axiom ClassicalFPP.ABPTV.External.split_integrals : ClassicalFPP.SectionFour.SplitFlagSeries.NormalizedStandardIntegralsStatement
+axiom ClassicalFPP.ABPTV.External.split_image : ClassicalFPP.SectionFour.PositiveSplitIntertwinerStatement
+axiom ClassicalFPP.ABPTV.External.symplectic_classification : ClassicalFPP.OrdinaryInduction.SRV.SymplecticClassificationStatements
+axiom ClassicalFPP.ABPTV.External.split_correspondence : ClassicalFPP.SectionFour.OrdinaryCorrespondenceStatement
+  ClassicalFPP.SectionFour.HasSplitParameter ClassicalFPP.SectionFour.scalarDiscreteParameter
+axiom ClassicalFPP.ABPTV.External.quaternionic_integrals : ClassicalFPP.SectionFive.QuaternionicStandardIntertwinersStatement
+axiom ClassicalFPP.ABPTV.External.symplectic_correspondence : ClassicalFPP.SectionFive.OrdinaryCorrespondenceStatement

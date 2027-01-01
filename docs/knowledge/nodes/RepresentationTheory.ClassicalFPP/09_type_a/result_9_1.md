@@ -2,7 +2,7 @@
 id: classical_fpp.result_9_1
 title: Lemma 9.1 — A spherical general linear quotient
 kind: lemma
-status: staged
+status: proved
 primary_topic: RepresentationTheory.ClassicalFPP
 topics:
 - RepresentationTheory.ClassicalFPP
@@ -16,9 +16,12 @@ source:
 lean:
   repository: fpp
   modules:
-  - ClassicalFPP.Image
+  - AlgebraicFPP.SphericalLemma91
+  - AlgebraicFPP.GeneralLinearProposition
   declarations:
-  - ClassicalFPP.imageMultiplicityEquivOfLift
+  - ClassicalFPP.SectionNine.lemma91_real
+  - ClassicalFPP.SectionNine.lemma91_quaternionic
+  - ClassicalFPP.SectionNine.lemma91_complex
 ---
 
 # 9.1 — A spherical general linear quotient
@@ -29,6 +32,6 @@ lean:
 
 ## Lean verification
 
-The spherical assertion concerns the quotient. It uses the long operator, its image and the radical of the form.
+The real and quaternionic proofs require no external axioms. The complex proof uses the spherical assertion of Dong–Wong with first complex parameter equal to half the real exponent.
 
-[`imageMultiplicityEquivOfLift`](../../../../../lean/ClassicalFPP/Image.lean#L29)
+[`lemma91_real`](../../../../../lean/AlgebraicFPP/SphericalLemma91.lean#L43) · [`lemma91_quaternionic`](../../../../../lean/AlgebraicFPP/SphericalLemma91.lean#L81) · [`lemma91_complex`](../../../../../lean/AlgebraicFPP/GeneralLinearProposition.lean#L189) · [Dependencies](../../../paper/dependence.md)

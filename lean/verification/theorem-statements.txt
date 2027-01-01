@@ -1,0 +1,377 @@
+ClassicalFPP.SectionSix.integral_projection : ClassicalFPP.SectionSix.IntegralProjectionTheorem
+ClassicalFPP.ABPTV.real_orthogonal_labels : ClassicalFPP.ABPTV.OrthogonalLabelCharacters
+ClassicalFPP.ABPTV.quaternionic_angular_characters : ClassicalFPP.ABPTV.QuaternionicAngularCharacters
+ClassicalFPP.ABPTV.descent_of_genuine_data (planes : ClassicalFPP.SectionSeven.PlaneInductionTheorems)
+  (lines : ClassicalFPP.SectionSeven.SplitOrdinaryCorrespondence)
+  (integrals : ClassicalFPP.SectionSeven.FinePrincipalIntegrals) : ClassicalFPP.SectionSix.OrthogonalImagesByDescent
+ClassicalFPP.ABPTV.theorem11_of_genuine_and_classical_data {G : Type} [CommRing G] [HopfAlgebra ℝ G]
+  [FiniteDimensional ℝ ↥(ClassicalFPP.AlgebraicGroupLieAlgebra ℝ G)] (H : ClassicalFPP.ClassicalLinearRealGroup G)
+  (hc : ClassicalFPP.ABPTV.Complexification.ClassicalLieClassification)
+  (hdw : ClassicalFPP.ABPTV.ComplexClassicalFirstLevel H) (hkv : ClassicalFPP.ABPTV.LeftGoodRangeTheorem)
+  (hw : ClassicalFPP.ABPTV.ScalarCircle.UnitaryDegrees)
+  (hRelScalar : ClassicalFPP.SectionFour.RelativeLowestScalarStatement)
+  (hIntegrals : ClassicalFPP.SectionFour.SplitFlagSeries.NormalizedStandardIntegralsStatement)
+  (hSplitImage : ClassicalFPP.SectionFour.PositiveSplitIntertwinerStatement)
+  (hSRV : ClassicalFPP.OrdinaryInduction.SRV.SymplecticClassificationStatements)
+  (hord :
+    ClassicalFPP.SectionFour.OrdinaryCorrespondenceStatement ClassicalFPP.SectionFour.HasSplitParameter
+      ClassicalFPP.SectionFour.scalarDiscreteParameter)
+  (hQuaternionicKS : ClassicalFPP.SectionFive.QuaternionicStandardIntertwinersStatement)
+  (hord₅ : ClassicalFPP.SectionFive.OrdinaryCorrespondenceStatement)
+  (planes : ClassicalFPP.SectionSeven.PlaneInductionTheorems)
+  (lines : ClassicalFPP.SectionSeven.SplitOrdinaryCorrespondence)
+  (integrals : ClassicalFPP.SectionSeven.FinePrincipalIntegrals) : ClassicalFPP.ABPTV.LeftTheorem11 G H
+ClassicalFPP.ABPTV.corollary102_of_genuine_and_classical_data (F : ClassicalFPP.ABPTV.ClassicalFactor)
+  (L : List ClassicalFPP.ABPTV.ClassicalFactor) (hc : ClassicalFPP.ABPTV.Complexification.ClassicalLieClassification)
+  (hdw : ∀ N ∈ F :: L, ClassicalFPP.ABPTV.ComplexClassicalFirstLevel N.G)
+  (hkv : ClassicalFPP.ABPTV.LeftGoodRangeTheorem) (hw : ClassicalFPP.ABPTV.ScalarCircle.UnitaryDegrees)
+  (hRelScalar : ClassicalFPP.SectionFour.RelativeLowestScalarStatement)
+  (hIntegrals : ClassicalFPP.SectionFour.SplitFlagSeries.NormalizedStandardIntegralsStatement)
+  (hSplitImage : ClassicalFPP.SectionFour.PositiveSplitIntertwinerStatement)
+  (hSRV : ClassicalFPP.OrdinaryInduction.SRV.SymplecticClassificationStatements)
+  (hord :
+    ClassicalFPP.SectionFour.OrdinaryCorrespondenceStatement ClassicalFPP.SectionFour.HasSplitParameter
+      ClassicalFPP.SectionFour.scalarDiscreteParameter)
+  (hQuaternionicKS : ClassicalFPP.SectionFive.QuaternionicStandardIntertwinersStatement)
+  (hord₅ : ClassicalFPP.SectionFive.OrdinaryCorrespondenceStatement)
+  (planes : ClassicalFPP.SectionSeven.PlaneInductionTheorems)
+  (lines : ClassicalFPP.SectionSeven.SplitOrdinaryCorrespondence)
+  (integrals : ClassicalFPP.SectionSeven.FinePrincipalIntegrals) {A : Type} [CommRing A] [HopfAlgebra ℝ A]
+  [Algebra.FiniteType ℂ (TensorProduct ℝ ℂ A)] :
+  have M := F.factor.finiteProduct (List.map ClassicalFPP.ABPTV.ClassicalFactor.factor L);
+  ∀ (P : ClassicalFPP.CartanPair A M.g) (K : ClassicalFPP.ABPTV.CompactRealization A) (f : A →ₐc[ℝ] M.A),
+    (∀ (k : A →ₐ[ℝ] ℝ), ∃ t, t.comp ↑f = k) →
+      M.P.theta = P.theta →
+        ClassicalFPP.ABPTV.Inflation.PreservesAdjoint P M.P f →
+          ∀ (D : ClassicalFPP.CompactWeightData P),
+            D.HasKillingNorm →
+              ∀ (C : ClassicalFPP.PositiveCartan (TensorProduct ℝ ℂ M.g)),
+                ClassicalFPP.ABPTV.LeftFirstLevelAssertion (ClassicalFPP.ABPTV.CompactRealization.linearlyReductive K) D
+                  C
+ClassicalFPP.SectionNine.lemma91_real {A l : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing l] [LieAlgebra ℂ l]
+  {P : ClassicalFPP.GKCoordinates (TensorProduct ℝ ℂ A) l} [R : P.Presentation] {n : ℕ} {ν : Fin (n + 1) → ℝ}
+  {τ : ClassicalFPP.CompactType A} [FiniteDimensional ℂ l]
+  {J : Langlands.HarishChandra.HC (ClassicalFPP.GKCoordinates.Presentation.pair R)} (Γ : ClassicalFPP.PairConjugation P)
+  [Algebra.FiniteType ℂ (TensorProduct ℝ ℂ A)] (K : ClassicalFPP.ABPTV.CompactRealization A)
+  (hΓ : Γ.coordinate = ClassicalFPP.CoordinateConjugation.complexification A)
+  (L : l ≃ₗ⁅ℂ⁆ Matrix (Fin (n + 1) × Fin 1) (Fin (n + 1) × Fin 1) ℂ) (Y : (Fin τ.dim → ℂ) →ₗ[ℂ] l)
+  (hY :
+    ∀ (k : ClassicalFPP.GKCoordinates.Presentation.K R) (w : Fin τ.dim → ℂ),
+      ((ClassicalFPP.GKCoordinates.Presentation.pair R).adjoint k) (Y w) = Y (((R.action τ.action) k) w))
+  (hW :
+    ∀ (X : Matrix (Fin (n + 1) × Fin 1) (Fin (n + 1) × Fin 1) ℂ),
+      (∃ w, L (Y w) = X) ↔
+        X.trace = 0 ∧
+          ∀ (j k : Fin (n + 1)),
+            (ClassicalFPP.SectionNine.ActiveBlock.entry X j k).transpose =
+              ClassicalFPP.SectionNine.ActiveBlock.entry X k j)
+  (hrot :
+    ∀ (i j : Fin (n + 1)),
+      Γ.lie (L.symm (ClassicalFPP.SectionNine.ActiveBlock.planeRotation (Fin 1) i j)) =
+        L.symm (ClassicalFPP.SectionNine.ActiveBlock.planeRotation (Fin 1) i j))
+  (hK : ∀ (Z : l), Z ∈ P.inclusion.range ↔ ClassicalFPP.SectionNine.ActiveBlock.Skew Matrix.transpose (L Z))
+  (haxis :
+    ∀ (j : Fin (n + 1)),
+      Γ.lie (L.symm (ClassicalFPP.SectionNine.ActiveBlock.axis (Fin 1) j)) =
+        L.symm (ClassicalFPP.SectionNine.ActiveBlock.axis (Fin 1) j))
+  (hinner :
+    ∀ (k : ClassicalFPP.GKCoordinates.Presentation.K R),
+      ∃ g,
+        ∀ (Z : Matrix (Fin (n + 1) × Fin 1) (Fin (n + 1) × Fin 1) ℂ),
+          (ClassicalFPP.SectionNine.CompactInduction.matrixAdjoint R L k) Z = ↑g * Z * ↑g⁻¹)
+  (hJ : CategoryTheory.Simple J)
+  (hχJ :
+    Langlands.RealCoveringGroups.HasInfinitesimalCharacter J.obj.lieAction
+      (ClassicalFPP.SectionNine.CompactInduction.sphericalCharacter L ν))
+  (H : (ClassicalFPP.ABPTV.inCoordinates R J).InvariantHermitianForm Γ) (hH : H.toForm.Nondegenerate)
+  (hs :
+    ∃ v, (∀ (k : ClassicalFPP.GKCoordinates.Presentation.K R), (J.obj.compactAction k) v = v) ∧ 0 < ((H.toForm v) v).re)
+  (hν : Antitone ν) (i : Fin n) (hi : 1 < ν i.castSucc - ν i.succ) :
+  ∃ v ∈ τ.isotypic (ClassicalFPP.ABPTV.inCoordinates R J).coaction, ((H.toForm v) v).re < 0
+ClassicalFPP.SectionNine.lemma91_quaternionic {A l : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing l] [LieAlgebra ℂ l]
+  {P : ClassicalFPP.GKCoordinates (TensorProduct ℝ ℂ A) l} [R : P.Presentation] {n : ℕ} {ν : Fin (n + 1) → ℝ}
+  {τ : ClassicalFPP.CompactType A} [FiniteDimensional ℂ l]
+  {J : Langlands.HarishChandra.HC (ClassicalFPP.GKCoordinates.Presentation.pair R)} (Γ : ClassicalFPP.PairConjugation P)
+  [Algebra.FiniteType ℂ (TensorProduct ℝ ℂ A)] (K : ClassicalFPP.ABPTV.CompactRealization A)
+  (hΓ : Γ.coordinate = ClassicalFPP.CoordinateConjugation.complexification A)
+  (L : l ≃ₗ⁅ℂ⁆ Matrix (Fin (n + 1) × Fin 2) (Fin (n + 1) × Fin 2) ℂ) (Y : (Fin τ.dim → ℂ) →ₗ[ℂ] l)
+  (hY :
+    ∀ (k : ClassicalFPP.GKCoordinates.Presentation.K R) (w : Fin τ.dim → ℂ),
+      ((ClassicalFPP.GKCoordinates.Presentation.pair R).adjoint k) (Y w) = Y (((R.action τ.action) k) w))
+  (hW :
+    ∀ (X : Matrix (Fin (n + 1) × Fin 2) (Fin (n + 1) × Fin 2) ℂ),
+      (∃ w, L (Y w) = X) ↔
+        X.trace = 0 ∧
+          ∀ (j k : Fin (n + 1)),
+            (ClassicalFPP.SectionNine.ActiveBlock.entry X j k).adjugate =
+              ClassicalFPP.SectionNine.ActiveBlock.entry X k j)
+  (hrot :
+    ∀ (i j : Fin (n + 1)),
+      Γ.lie (L.symm (ClassicalFPP.SectionNine.ActiveBlock.planeRotation (Fin 2) i j)) =
+        L.symm (ClassicalFPP.SectionNine.ActiveBlock.planeRotation (Fin 2) i j))
+  (hK : ∀ (Z : l), Z ∈ P.inclusion.range ↔ ClassicalFPP.SectionNine.ActiveBlock.Skew Matrix.adjugate (L Z))
+  (haxis :
+    ∀ (j : Fin (n + 1)),
+      Γ.lie (L.symm (ClassicalFPP.SectionNine.ActiveBlock.axis (Fin 2) j)) =
+        L.symm (ClassicalFPP.SectionNine.ActiveBlock.axis (Fin 2) j))
+  (hinner :
+    ∀ (k : ClassicalFPP.GKCoordinates.Presentation.K R),
+      ∃ g,
+        ∀ (Z : Matrix (Fin (n + 1) × Fin 2) (Fin (n + 1) × Fin 2) ℂ),
+          (ClassicalFPP.SectionNine.CompactInduction.matrixAdjoint R L k) Z = ↑g * Z * ↑g⁻¹)
+  (hJ : CategoryTheory.Simple J)
+  (hχJ :
+    Langlands.RealCoveringGroups.HasInfinitesimalCharacter J.obj.lieAction
+      (ClassicalFPP.SectionNine.CompactInduction.sphericalCharacter L ν))
+  (H : (ClassicalFPP.ABPTV.inCoordinates R J).InvariantHermitianForm Γ) (hH : H.toForm.Nondegenerate)
+  (hs :
+    ∃ v, (∀ (k : ClassicalFPP.GKCoordinates.Presentation.K R), (J.obj.compactAction k) v = v) ∧ 0 < ((H.toForm v) v).re)
+  (hν : Antitone ν) (i : Fin n) (hi : 4 < ν i.castSucc - ν i.succ) :
+  ∃ v ∈ τ.isotypic (ClassicalFPP.ABPTV.inCoordinates R J).coaction, ((H.toForm v) v).re < 0
+ClassicalFPP.SectionNine.lemma91_complex {A l : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing l] [LieAlgebra ℂ l]
+  {P : ClassicalFPP.GKCoordinates (TensorProduct ℝ ℂ A) l} (R : P.Presentation) (Γ : ClassicalFPP.PairConjugation P)
+  (J : Langlands.HarishChandra.HC (ClassicalFPP.GKCoordinates.Presentation.pair R)) (τ : ClassicalFPP.CompactType A)
+  [FiniteDimensional ℂ l] [Algebra.FiniteType ℂ (TensorProduct ℝ ℂ A)] (K : ClassicalFPP.ABPTV.CompactRealization A)
+  (hc : Γ.coordinate = ClassicalFPP.CoordinateConjugation.complexification A)
+  (H : (ClassicalFPP.ABPTV.inCoordinates R J).InvariantHermitianForm Γ) (hs : CategoryTheory.Simple J)
+  (hn : H.toForm.Nondegenerate)
+  (hp :
+    ∃ v, (∀ (k : ClassicalFPP.GKCoordinates.Presentation.K R), (J.obj.compactAction k) v = v) ∧ 0 < ((H.toForm v) v).re)
+  (F : ClassicalFPP.SectionNine.Factor) (e : ClassicalFPP.SectionNine.AdjointCoordinates R Γ J τ fun i => F.ν i / 2) :
+  ClassicalFPP.SectionNine.ComplexAdjointSigns R J H τ F
+ClassicalFPP.ABPTV.proposition92_real {g : Type} [LieRing g] [LieAlgebra ℝ g] [FiniteDimensional ℝ g]
+  [LieAlgebra.IsSemisimple ℝ g] [LieAlgebra.IsKilling ℂ (TensorProduct ℝ ℂ g)] {m : ℕ} {odd : Bool}
+  (hn : 2 ≤ m + 1 ∨ odd = Bool.true) {N : ℕ} (hN : N = 2 * (m + 1) + odd.toNat) {A₂ : Type} [CommRing A₂]
+  [HopfAlgebra ℝ A₂] [Algebra.FiniteType ℂ (TensorProduct ℝ ℂ A₂)] (P : ClassicalFPP.CartanPair A₂ g)
+  (K : ClassicalFPP.ABPTV.CompactRealization A₂) (hP : P.AdjointDefinedOverReal)
+  (hk : ∀ (x : TensorProduct ℝ ℂ A₂), x * x = x → x = 0 ∨ x = 1) (D : ClassicalFPP.CompactWeightData P)
+  (C : ClassicalFPP.SectionNine.TypeBD.Matrices D (m + 1) odd)
+  (d : TauCeti.Comodule ℂ (TensorProduct ℝ ℂ A₂) (Fin odd.toNat ⊕ Fin (m + 1) ⊕ Fin (m + 1) → ℂ)) :
+  D.HasKillingNorm →
+    ∀ (a✝ : ClassicalFPP.CompactTorusMap D C.axes 1),
+      (∀ (X : ↥P.k),
+          C.phi ((Langlands.RealCoveringGroups.complexificationConjugation g) ↑X) = -(C.phi ↑X).conjTranspose) →
+        (∀ (X : ↥(ClassicalFPP.AlgebraicGroupLieAlgebra ℂ (TensorProduct ℝ ℂ A₂))),
+            Matrix.toLin' (C.phi (P.inclusion X)) =
+              (ClassicalFPP.RationalComodule.lieAction (Fin odd.toNat ⊕ Fin (m + 1) ⊕ Fin (m + 1) → ℂ)) X) →
+          have ha := ClassicalFPP.ABPTV.CompactRealization.linearlyReductive K;
+          let E₀ := ClassicalFPP.ABPTV.ambientPresentation P ha;
+          ∃ A₁ l W x x_1 x_2 x_3 x_4 x_5 S R σ T ι Γ,
+            T.det = ι.cosets.det ∧
+              ClassicalFPP.SectionNine.TypeBD.Matrices.LastPlaneExtension R ha ι m odd d ∧
+                ClassicalFPP.SectionNine.TypeBD.Matrices.NonnegativeLabels R ha ι T C
+                    (Decidable.byContradiction fun a => ClassicalFPP.ABPTV.proposition92_real._proof_1 hN a) ∧
+                  Nonempty
+                      (Representation.Equiv (MonoidHom.comp (R.action σ) ι.i)
+                        (ClassicalFPP.ABPTV.isotropyRepresentation E₀ D)) ∧
+                    Nonempty (ClassicalFPP.ABPTV.CompactRealization A₁) ∧
+                      Γ.coordinate = ClassicalFPP.CoordinateConjugation.complexification A₁ ∧
+                        (∀ (k : ClassicalFPP.ABPTV.Points (TensorProduct ℝ ℂ A₂)),
+                            (R.conjugatedPoint Γ) (ι.i k) =
+                              ι.i ((E₀.conjugatedPoint (P.pairCoordinatesConjugation hP)) k)) ∧
+                          (R.conjugatedPoint Γ) ι.cosets.r = ι.cosets.r ∧
+                            (∀ (x_6 : l), (ClassicalFPP.realLieConjugation g) (ι.p x_6) = ι.p (Γ.lie x_6)) ∧
+                              ∀ {E : ClassicalFPP.CompactWeightData P}
+                                (L : ClassicalFPP.SectionNine.TypeBD.Matrices E (m + 1) odd) (hE : E.HasKillingNorm)
+                                (F :
+                                  ClassicalFPP.SectionNine.TypeBD.Matrices.OrthogonalData R ha L hP
+                                    (Decidable.byContradiction fun a =>
+                                      ClassicalFPP.ABPTV.proposition92_real._proof_1 hN a)
+                                    σ T),
+                                F.cover = ι →
+                                  F.conjugation = Γ →
+                                    C.Reindexes L →
+                                      ∀ (X : Langlands.HarishChandra.HC (ClassicalFPP.ABPTV.ambient P ha)),
+                                        CategoryTheory.Simple X →
+                                          ∀ (H : ↑X.obj.V →ₗ⋆[ℂ] ↑X.obj.V →ₗ[ℂ] ℂ),
+                                            ClassicalFPP.ABPTV.HermitianOn E₀ X H →
+                                              ∀ (η : L.fullCartan.DominantRealParameter),
+                                                Langlands.RealCoveringGroups.HasInfinitesimalCharacter X.obj.lieAction
+                                                    η.centralCharacter →
+                                                  ¬ClassicalFPP.ABPTV.HasProperWeaklyGood ha X →
+                                                    ∀ (δ : ClassicalFPP.CompactType A₂) (μ : Fin N → ℕ)
+                                                      (hm : ClassicalFPP.SectionNine.Rows.Admissible N μ),
+                                                      ClassicalFPP.SectionNine.Rows.column μ 1 ≤ m + 1 →
+                                                        E.IsLowest (ClassicalFPP.Representations.coaction X.obj) δ →
+                                                          E.IsHighestWeight δ
+                                                              ((ClassicalFPP.SectionNine.TypeC.weight L.q)
+                                                                (ClassicalFPP.SectionNine.TypeBD.planeRow hN μ)) →
+                                                            ∀
+                                                              (Z :
+                                                                Langlands.HarishChandra.HC
+                                                                  (ClassicalFPP.GKCoordinates.Presentation.pair R))
+                                                              (f :
+                                                                Representation.IntertwiningMap
+                                                                  (MonoidHom.comp Z.obj.compactAction F.cover.i)
+                                                                  X.obj.compactAction),
+                                                              CategoryTheory.Simple Z →
+                                                                (∀ (x_6 : l) (v : ↑Z.obj.V),
+                                                                    f ((Z.obj.lieAction x_6) v) =
+                                                                      (X.obj.lieAction (F.cover.p x_6)) (f v)) →
+                                                                  (Function.Bijective ⇑f ∨
+                                                                      Function.Bijective fun v =>
+                                                                        (f v,
+                                                                          f
+                                                                            ((Z.obj.compactAction F.cover.cosets.r)
+                                                                              v))) →
+                                                                    (T.label μ).Occurs
+                                                                        (ClassicalFPP.ABPTV.inCoordinates R
+                                                                            Z).coaction →
+                                                                      ∀
+                                                                        (B :
+                                                                          (ClassicalFPP.ABPTV.inCoordinates R
+                                                                                Z).InvariantHermitianForm
+                                                                            F.conjugation),
+                                                                        B.toForm.Nondegenerate →
+                                                                          (∃
+                                                                              v ∈
+                                                                                (T.label μ).isotypic
+                                                                                  (ClassicalFPP.ABPTV.inCoordinates R
+                                                                                      Z).coaction,
+                                                                              0 < ((B.toForm v) v).re) →
+                                                                            ∃ u,
+                                                                              L.HasInducingSpectrum hE hn hN hm ha K hP
+                                                                                  hk X u ∧
+                                                                                ∀ {r : ℕ} (Λ : Fin (r + 1) → ℝ)
+                                                                                  (e :
+                                                                                    Fin (r + 1) ≃
+                                                                                      Fin odd.toNat ⊕
+                                                                                        Fin (m + 1) ⊕ Fin (m + 1))
+                                                                                  (c : ℝ),
+                                                                                  (∀ (i : Fin (r + 1)),
+                                                                                      Λ i =
+                                                                                        ClassicalFPP.SectionNine.TypeBD.realSpectrum
+                                                                                            hN hm u (e i) +
+                                                                                          c) →
+                                                                                    Antitone Λ →
+                                                                                      ∀ (i : Fin r),
+                                                                                        1 < Λ i.castSucc - Λ i.succ →
+                                                                                          ∃ θ,
+                                                                                            ClassicalFPP.SectionNine.TensorNeighbor
+                                                                                                σ (T.label μ) θ ∧
+                                                                                              ∃
+                                                                                                v ∈
+                                                                                                  θ.isotypic
+                                                                                                    (ClassicalFPP.ABPTV.inCoordinates
+                                                                                                        R Z).coaction,
+                                                                                                ((B.toForm v) v).re < 0
+ClassicalFPP.ABPTV.proposition92_quaternionic {g : Type} [LieRing g] [LieAlgebra ℝ g] [FiniteDimensional ℝ g]
+  [LieAlgebra.IsSemisimple ℝ g] [LieAlgebra.IsKilling ℂ (TensorProduct ℝ ℂ g)] {n : ℕ} [NeZero n] {B₁ : Type}
+  [CommRing B₁] [HopfAlgebra ℝ B₁] [Algebra.FiniteType ℂ (TensorProduct ℝ ℂ B₁)] (P : ClassicalFPP.CartanPair B₁ g)
+  (K : ClassicalFPP.ABPTV.CompactRealization B₁) (hP : P.AdjointDefinedOverReal)
+  (hk : ∀ (x : TensorProduct ℝ ℂ B₁), x * x = x → x = 0 ∨ x = 1) (D : ClassicalFPP.CompactWeightData P)
+  (C : ClassicalFPP.SectionNine.TypeC.Matrices D n)
+  (c : TauCeti.Comodule ℂ (TensorProduct ℝ ℂ B₁) (Fin n ⊕ Fin n → ℂ)) :
+  (∀ (t : ↥(ClassicalFPP.AlgebraicGroupLieAlgebra ℂ (TensorProduct ℝ ℂ B₁))),
+      Matrix.toLin' (C.phi (P.inclusion t)) = (ClassicalFPP.RationalComodule.lieAction (Fin n ⊕ Fin n → ℂ)) t) →
+    (∀ (y : ↥P.k),
+        C.phi ((Langlands.RealCoveringGroups.complexificationConjugation g) ↑y) = -(C.phi ↑y).conjTranspose) →
+      ∀ (hD : D.HasKillingNorm)
+        (X :
+          Langlands.HarishChandra.HC
+            (ClassicalFPP.ABPTV.ambient P (ClassicalFPP.ABPTV.CompactRealization.linearlyReductive K)))
+        (hX : CategoryTheory.Simple X) (H : ↑X.obj.V →ₗ⋆[ℂ] ↑X.obj.V →ₗ[ℂ] ℂ),
+        ClassicalFPP.ABPTV.HermitianOn
+            (ClassicalFPP.ABPTV.ambientPresentation P (ClassicalFPP.ABPTV.CompactRealization.linearlyReductive K)) X H →
+          ∀ (η : C.fullCartan.DominantRealParameter),
+            Langlands.RealCoveringGroups.HasInfinitesimalCharacter X.obj.lieAction η.centralCharacter →
+              ¬ClassicalFPP.ABPTV.HasProperWeaklyGood (ClassicalFPP.ABPTV.CompactRealization.linearlyReductive K) X →
+                ∀ (δ : ClassicalFPP.CompactType B₁) (μ : Fin n → ℕ) (hm : Antitone μ)
+                  (hδ :
+                    D.IsLowest
+                      (ClassicalFPP.ABPTV.inCoordinates
+                          (ClassicalFPP.ABPTV.ambientPresentation P
+                            (ClassicalFPP.ABPTV.CompactRealization.linearlyReductive K))
+                          X).coaction
+                      δ)
+                  (hμ :
+                    D.IsHighestWeight δ
+                      ((ClassicalFPP.SectionNine.TypeC.weight C.q) (ClassicalFPP.SectionNine.TypeC.row μ))),
+                  ∃ u,
+                    C.HasInducingSpectrum hD hm (ClassicalFPP.ABPTV.CompactRealization.linearlyReductive K) K hP hk X
+                        u ∧
+                      ∀
+                        (B :
+                          (ClassicalFPP.ABPTV.inCoordinates
+                                (ClassicalFPP.ABPTV.ambientPresentation P
+                                  (ClassicalFPP.ABPTV.CompactRealization.linearlyReductive K))
+                                X).InvariantHermitianForm
+                            (P.pairCoordinatesConjugation hP)),
+                        B.toForm.Nondegenerate →
+                          (∃
+                              v ∈
+                                δ.isotypic
+                                  (ClassicalFPP.ABPTV.inCoordinates
+                                      (ClassicalFPP.ABPTV.ambientPresentation P
+                                        (ClassicalFPP.ABPTV.CompactRealization.linearlyReductive K))
+                                      X).coaction,
+                              0 < ((B.toForm v) v).re) →
+                            ∀ {r : ℕ} (Λ : Fin (r + 1) → ℝ) (e : Fin (r + 1) ≃ Fin n ⊕ Fin n) (z : ℝ),
+                              (∀ (i : Fin (r + 1)),
+                                  Λ i = ClassicalFPP.SectionNine.TypeC.quaternionicSpectrum μ u (e i) + z) →
+                                Antitone Λ →
+                                  ∀ (i : Fin r),
+                                    1 < Λ i.castSucc - Λ i.succ →
+                                      ∃ θ,
+                                        D.IsNeighbor δ θ ∧
+                                          ∃
+                                            v ∈
+                                              θ.isotypic
+                                                (ClassicalFPP.ABPTV.inCoordinates
+                                                    (ClassicalFPP.ABPTV.ambientPresentation P
+                                                      (ClassicalFPP.ABPTV.CompactRealization.linearlyReductive K))
+                                                    X).coaction,
+                                            ((B.toForm v) v).re < 0
+ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_real_linear_case {G g : Type} [CommRing G] [HopfAlgebra ℝ G]
+  [FiniteDimensional ℝ ↥(ClassicalFPP.AlgebraicGroupLieAlgebra ℝ G)] {H : ClassicalFPP.ClassicalLinearRealGroup G}
+  [LieRing g] [LieAlgebra ℝ g] [FiniteDimensional ℝ g] [LieAlgebra.IsSemisimple ℝ g]
+  [LieAlgebra.IsKilling ℂ (TensorProduct ℝ ℂ g)] {m : ℕ} {odd : Bool}
+  (e : ↥(ClassicalFPP.AlgebraicGroupLieAlgebra ℝ G) ≃ₗ⁅ℝ⁆ g) (θ : g ≃ₗ⁅ℝ⁆ g)
+  (hθ : Langlands.RealCoveringGroups.IsCartanInvolution θ)
+  (M : ClassicalFPP.SectionNine.MatrixRealization (TensorProduct ℝ ℂ g) (Fin odd.toNat ⊕ Fin (m + 1) ⊕ Fin (m + 1)))
+  (ht :
+    ∀ (X : TensorProduct ℝ ℂ g) (i j : Fin odd.toNat ⊕ Fin (m + 1) ⊕ Fin (m + 1)),
+      M.φ ((Langlands.RealCoveringGroups.complexificationLieEquiv θ) X) i j =
+        -M.φ X (ClassicalFPP.SectionNine.TypeBD.opposite j) (ClassicalFPP.SectionNine.TypeBD.opposite i))
+  (hr :
+    ∀ (X : TensorProduct ℝ ℂ g),
+      (Langlands.RealCoveringGroups.complexificationLieEquiv θ) X = X →
+        M.φ ((Langlands.RealCoveringGroups.complexificationConjugation g) X) = -(M.φ X).conjTranspose)
+  (hn : 2 ≤ m + 1 ∨ odd = Bool.true) : ClassicalFPP.ABPTV.LeftTheorem11 G H
+ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_quaternionic_linear_case {G' : Type} [CommRing G']
+  [HopfAlgebra ℝ G'] [FiniteDimensional ℝ ↥(ClassicalFPP.AlgebraicGroupLieAlgebra ℝ G')] {g : Type} [LieRing g]
+  [LieAlgebra ℝ g] [FiniteDimensional ℝ g] [LieAlgebra.IsSemisimple ℝ g] [LieAlgebra.IsKilling ℂ (TensorProduct ℝ ℂ g)]
+  {n : ℕ} [NeZero n] (H' : ClassicalFPP.ClassicalLinearRealGroup G')
+  (e : ↥(ClassicalFPP.AlgebraicGroupLieAlgebra ℝ G') ≃ₗ⁅ℝ⁆ g) (θ : g ≃ₗ⁅ℝ⁆ g)
+  (hθ : Langlands.RealCoveringGroups.IsCartanInvolution θ)
+  (M : ClassicalFPP.SectionNine.MatrixRealization (TensorProduct ℝ ℂ g) (Fin n ⊕ Fin n))
+  (ht :
+    ∀ (X : TensorProduct ℝ ℂ g) (i j : Fin n ⊕ Fin n),
+      M.φ ((Langlands.RealCoveringGroups.complexificationLieEquiv θ) X) i j =
+        -(ClassicalFPP.SectionNine.TypeC.sign i * ClassicalFPP.SectionNine.TypeC.sign j *
+            M.φ X (ClassicalFPP.SectionEight.opposite j) (ClassicalFPP.SectionEight.opposite i)))
+  (hr :
+    ∀ (X : TensorProduct ℝ ℂ g),
+      (Langlands.RealCoveringGroups.complexificationLieEquiv θ) X = X →
+        M.φ ((Langlands.RealCoveringGroups.complexificationConjugation g) X) = -(M.φ X).conjTranspose) :
+  ClassicalFPP.ABPTV.LeftTheorem11 G' H'
+ClassicalFPP.ABPTV.theorem11_of_genuine_data {G : Type} [CommRing G] [HopfAlgebra ℝ G]
+  [FiniteDimensional ℝ ↥(ClassicalFPP.AlgebraicGroupLieAlgebra ℝ G)] (H : ClassicalFPP.ClassicalLinearRealGroup G)
+  (planes : ClassicalFPP.SectionSeven.PlaneInductionTheorems)
+  (lines : ClassicalFPP.SectionSeven.SplitOrdinaryCorrespondence)
+  (integrals : ClassicalFPP.SectionSeven.FinePrincipalIntegrals) : ClassicalFPP.ABPTV.LeftTheorem11 G H
+ClassicalFPP.ABPTV.corollary102_of_genuine_data (F : ClassicalFPP.ABPTV.ClassicalFactor)
+  (L : List ClassicalFPP.ABPTV.ClassicalFactor) (planes : ClassicalFPP.SectionSeven.PlaneInductionTheorems)
+  (lines : ClassicalFPP.SectionSeven.SplitOrdinaryCorrespondence)
+  (integrals : ClassicalFPP.SectionSeven.FinePrincipalIntegrals) {A : Type} [CommRing A] [HopfAlgebra ℝ A]
+  [Algebra.FiniteType ℂ (TensorProduct ℝ ℂ A)] :
+  have M := F.factor.finiteProduct (List.map ClassicalFPP.ABPTV.ClassicalFactor.factor L);
+  ∀ (P : ClassicalFPP.CartanPair A M.g) (K : ClassicalFPP.ABPTV.CompactRealization A) (f : A →ₐc[ℝ] M.A),
+    (∀ (k : A →ₐ[ℝ] ℝ), ∃ t, t.comp ↑f = k) →
+      M.P.theta = P.theta →
+        ClassicalFPP.ABPTV.Inflation.PreservesAdjoint P M.P f →
+          ∀ (D : ClassicalFPP.CompactWeightData P),
+            D.HasKillingNorm →
+              ∀ (C : ClassicalFPP.PositiveCartan (TensorProduct ℝ ℂ M.g)),
+                ClassicalFPP.ABPTV.LeftFirstLevelAssertion (ClassicalFPP.ABPTV.CompactRealization.linearlyReductive K) D
+                  C

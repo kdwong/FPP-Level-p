@@ -66,21 +66,22 @@
     }
   ],
   "progress_snapshot": {
-    "recorded_at": "2026-12-31T07:37+08:00",
-    "source_digest": "a56078829855b5a0e25d7b99ef0caa0659e1c76b14b0730ce9745129d8520780",
+    "recorded_at": "2027-01-01T15:45+08:00",
+    "source_digest": "113fa82684ede0b8be2d6f023f82d2e42a69649fe4228ddd0ba2fd81ee7c357e",
     "scope": "Recorded formalization; admissions and precise scopes are listed with the numbered results",
     "paper_counts": {
-      "partial": 26,
+      "partial": 27,
       "formalized": 2,
       "proved": 12,
       "paper-input": 1,
-      "not-formalized": 3
+      "not-formalized": 1,
+      "proved-with-admissions": 1
     },
     "paper_total": 44,
     "counts": {
       "formalized": 219,
-      "staged": 53,
-      "proved": 26
+      "staged": 50,
+      "proved": 29
     },
     "excluded_expository_topics": 0,
     "section_counts": {
@@ -122,7 +123,8 @@
       },
       "9": {
         "formalized": 6,
-        "staged": 4
+        "staged": 1,
+        "proved": 3
       },
       "10": {
         "staged": 7,

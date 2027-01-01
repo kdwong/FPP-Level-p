@@ -1,5 +1,7 @@
 # The hypotheses of Theorem 1.1 in revision 62a9cc04
 
+**Scope.** This comparison concerns the original hypotheses. For the revised deductions see the [integral projection](IntegralOrdinaryReferences.md), the [full Levi comparison and restriction to the positive component](../../docs/knowledge/paper/Justification.md#the-comparison-with-one-factor), and the [current theorem statements](theorem-statements.txt#L358).
+
 The [original theorem](https://github.com/kdwong/FPP-Level-p/blob/62a9cc04efa4701e92323aa4d15866ca21971b73/lean/AlgebraicFPP/Paper.lean#L45-L64) is an implication. Its fourteen auxiliary assumptions are explicit arguments. They are distinct from the axioms used by its proof. The [catalogue](https://github.com/kdwong/FPP-Level-p/blob/62a9cc04efa4701e92323aa4d15866ca21971b73/docs/knowledge/paper/admissions.md) lists twenty results used at various points of the argument. These two lists are indexed differently.
 
 **Conclusion.** Two original assumptions impose conditions which fail in the stated generality. The integral part of §6 requires a product on a covering group before descent. In §9.3 the existence of Hermitian factors is required before testing whether the reflection preserves the form. Both difficulties arise in applying a theorem to a group different from the group in its hypotheses. Neither difficulty contradicts [Theorem 1.1 or the order of argument in the manuscript](https://github.com/kdwong/FPP-Level-p/blob/62a9cc04efa4701e92323aa4d15866ca21971b73/paper/FPP_Classical.pdf).

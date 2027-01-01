@@ -19,9 +19,11 @@ lean:
   modules:
   - ClassicalFPP.SectionSixLemma63
   - ClassicalFPP.SectionSixCompactReciprocity
+  - AlgebraicFPP.IntegralSeriesFromParameter
   declarations:
   - ClassicalFPP.SectionSix.lemma63_coordinates
   - ClassicalFPP.SectionSix.lemma63_multiplicity
+  - ClassicalFPP.OrdinaryGrading.OrthogonalAxes.LineAxes.series_from_parameter
 ---
 
 # 6.3 — The integral residual datum
@@ -37,6 +39,6 @@ The data are $D_{l_a}|\det|^{y_a}$, $1\leq a\leq r$, and $f=c-2r$ lines of which
 
 ## Lean verification
 
-The restriction and weight calculations are supporting results. The multiplicity assertion in the manuscript is restricted to a nonempty set of real lines.
+The ordinary inducing parameter gives the selected initial quotient and the extremal functional in the integral realization. The multiplicity assertion requires a nonempty set of real lines.
 
-[`lemma63_coordinates`](../../../../../lean/ClassicalFPP/SectionSixLemma63.lean#L75) · [`lemma63_multiplicity`](../../../../../lean/ClassicalFPP/SectionSixCompactReciprocity.lean#L91)
+[`lemma63_coordinates`](../../../../../lean/ClassicalFPP/SectionSixLemma63.lean#L75) · [`lemma63_multiplicity`](../../../../../lean/ClassicalFPP/SectionSixCompactReciprocity.lean#L91) · [`series_from_parameter`](../../../../../lean/AlgebraicFPP/IntegralSeriesFromParameter.lean#L66) · [Assumptions and proof](../../../paper/dependence.md)

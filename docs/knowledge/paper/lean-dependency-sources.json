@@ -297,7 +297,7 @@
   ],
   "ClassicalFPP.SectionSix.proposition64": [
     "lean/ClassicalFPP/SectionSixProposition64.lean",
-    91
+    94
   ],
   "ClassicalFPP.SectionSeven.lemma71": [
     "lean/ClassicalFPP/SectionSevenDeformation.lean",
@@ -342,5 +342,57 @@
   "ClassicalFPP.ABPTV.corollary102_of_classical_cases": [
     "lean/AlgebraicFPP/ClassicalCasesCorollary102.lean",
     24
+  ],
+  "ClassicalFPP.ABPTV.theorem11_of_genuine_data": [
+    "lean/AlgebraicFPP/ClassicalReferences.lean",
+    77
+  ],
+  "ClassicalFPP.ABPTV.corollary102_of_genuine_data": [
+    "lean/AlgebraicFPP/ClassicalReferences.lean",
+    88
+  ],
+  "ClassicalFPP.OrdinaryGrading.OrthogonalAxes.LineAxes.series_from_parameter": [
+    "lean/AlgebraicFPP/IntegralSeriesFromParameter.lean",
+    66
+  ],
+  "ClassicalFPP.SectionSix.integral_projection": [
+    "lean/AlgebraicFPP/IntegralOrdinaryReferences.lean",
+    40
+  ],
+  "ClassicalFPP.SectionNine.lemma91_real": [
+    "lean/AlgebraicFPP/SphericalLemma91.lean",
+    43
+  ],
+  "ClassicalFPP.SectionNine.lemma91_quaternionic": [
+    "lean/AlgebraicFPP/SphericalLemma91.lean",
+    81
+  ],
+  "ClassicalFPP.SectionNine.lemma91_complex": [
+    "lean/AlgebraicFPP/GeneralLinearProposition.lean",
+    189
+  ],
+  "ClassicalFPP.ABPTV.proposition92_real": [
+    "lean/AlgebraicFPP/GeneralLinearProposition.lean",
+    34
+  ],
+  "ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_real_linear_case": [
+    "lean/AlgebraicFPP/GeneralLinearFirstLevel.lean",
+    47
+  ],
+  "ClassicalFPP.ABPTV.proposition92_quaternionic": [
+    "lean/AlgebraicFPP/GeneralLinearProposition.lean",
+    113
+  ],
+  "ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_quaternionic_linear_case": [
+    "lean/AlgebraicFPP/GeneralLinearFirstLevel.lean",
+    100
+  ],
+  "ClassicalFPP.SectionNine.FullLevi.Block.transfer": [
+    "lean/AlgebraicFPP/VoganSphericalBlock.lean",
+    71
+  ],
+  "ClassicalFPP.SectionNine.TypeBD.Matrices.FullPlaneFlag.restriction_iso": [
+    "lean/AlgebraicFPP/RealPlaneInduction.lean",
+    91
   ]
 }
