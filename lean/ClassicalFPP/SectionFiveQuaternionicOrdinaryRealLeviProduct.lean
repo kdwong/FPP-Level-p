@@ -128,7 +128,7 @@ private theorem realLeviHom_surjective (d : Fin s → ℝ)
   exact congrArg Subtype.val ((Q d hd hinj).apply_symm_apply c)
 
 /-- The complete original ordinary real Levi is the product
-$\operatorname{Sp}(m)\times(\mathbb H^\times)^s$, with the defining
+$\mathrm{Sp}(m)\times(\mathbb H^\times)^s$, with the defining
 homomorphism supplied above. Empty residual and line factors are included. -/
 def quaternionicOrdinaryRealLeviProductEquiv (d : Fin s → ℝ)
     (hd : ∀ i, 0 < d i) (hinj : Function.Injective d) :

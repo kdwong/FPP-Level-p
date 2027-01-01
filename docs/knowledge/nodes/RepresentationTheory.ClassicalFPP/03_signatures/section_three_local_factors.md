@@ -34,7 +34,7 @@ verification:
 
 **Theorem.** Let $K$ be a compact Lie group, let $i:C\to K$ be a homomorphism from a compact group, and let $\tau$ be a finite-dimensional smooth representation of $K$. For a representation $E$ of $C$, let $I_C^K(E)$ be the smooth, $K$-finite compact coinduction: its vectors are functions $f:K\to E$ satisfying $f(i(c)k)=c\cdot f(k)$ whose $K$-orbit spans a finite-dimensional space and whose orbit map into that space is smooth. Put
 
-$$\mathcal M_\tau(V)=\operatorname{Hom}_K(\tau,V).$$
+$$\mathcal M_\tau(V)=\mathrm{Hom}_K(\tau,V).$$
 
 Suppose that $j_b:\beta_b\to\tau|_C$ are homomorphisms from finitely many irreducible representations of $C$, with images spanning $\tau|_C$. For a representation $E$ of $C$, write $E[\beta_b]$ for its full $\beta_b$-isotypic space. Let $S\subseteq E$ be a $C$-subrepresentation containing every $E[\beta_b]$, and let $F:S\to E'$ be a $C$-homomorphism injective on every full isotypic space $S[\beta_b]$.
 
@@ -45,7 +45,7 @@ $$T:\mathcal M_\tau(I_C^K(E))\longrightarrow\mathcal M_\tau(I_C^K(E'))$$
 be linear. Under compact Frobenius reciprocity,
 
 $$\Phi_E:\mathcal M_\tau(I_C^K(E))\xrightarrow{\sim}
-\operatorname{Hom}_C(\tau|_C,E),\qquad
+\,\mathrm{Hom}_C(\tau|_C,E),\qquad
 \Phi_E(f)(u)=f(u)(1),$$
 
 suppose that
@@ -64,12 +64,12 @@ $$C=\Psi_{\mathrm{out}}\,T_m\cdots T_1\,\Psi_{\mathrm{in}},$$
 
 where $\Psi_{\mathrm{in}}$ and $\Psi_{\mathrm{out}}$ are the specified linear equivalences of compact multiplicity spaces. Then $C$ is injective. In particular, $C$ is injective on the range of every intermediate map $B_0$, and
 
-$$\operatorname{rank}(CB_0)=\operatorname{rank}B_0$$
+$$\mathrm{rank}(CB_0)=\mathrm{rank}\,B_0$$
 
 whenever the domain of $B_0$ is finite dimensional.
 
-**Proof.** Every $T_i$ is injective by the theorem. A finite composition of injective maps is injective; the empty composition is the identity. The two equivalences preserve injectivity. Restriction gives injectivity on $\operatorname{im}B_0$, and $C$ identifies $\operatorname{im}B_0$ with $\operatorname{im}(CB_0)$. This proves the rank identity. $\square$
+**Proof.** Every $T_i$ is injective by the theorem. A finite composition of injective maps is injective; the empty composition is the identity. The two equivalences preserve injectivity. Restriction gives injectivity on $\mathrm{im}\,B_0$, and $C$ identifies $\mathrm{im}\,B_0$ with $\mathrm{im}(CB_0)$. This proves the rank identity. $\square$
 
-**Application to [Theorem 3.12](../../../paper/03.md#L142).** The assembled normalized deformation theorem now takes this local factorization as its hypothesis. It derives the injectivity on $\operatorname{im}B_0$ used in the constant-rank argument. Each factor and its local coefficient map are specified only where they act on the contributing types.
+**Application to [Theorem 3.12](../../../paper/03.md#L142).** The assembled normalized deformation theorem now takes this local factorization as its hypothesis. It derives the injectivity on $\mathrm{im}\,B_0$ used in the constant-rank argument. Each factor and its local coefficient map are specified only where they act on the contributing types.
 
 **Scope.** The local maps must be identified with the chosen meromorphic factors at their regular values, and the Frobenius diagrams and branching decompositions must be supplied in each selected parabolic application. Values or regularity on unrelated compact types are not required.

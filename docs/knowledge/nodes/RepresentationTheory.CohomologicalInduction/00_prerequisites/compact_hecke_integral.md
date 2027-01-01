@@ -38,7 +38,7 @@ verification:
 $$
 f\lambda=\lambda f=f(1)\lambda\quad(f\in C^*),\qquad\lambda(1)=1.
 $$
-Every $\mu\in C^*$ satisfying $f\mu=f(1)\mu$ for all $f\in C^*$ equals $\mu(1)\lambda$. For every right $C$-comodule $(V,\delta_V)$, the operator $(\operatorname{id}_V\otimes\lambda)\delta_V$, with $V\otimes\mathbb C$ identified with $V$, is an idempotent projection onto the subspace $\{v\in V\mid\delta_V(v)=v\otimes1\}$. This projection commutes with comodule morphisms. Under a surjective comodule morphism, every invariant vector has an invariant preimage.
+Every $\mu\in C^*$ satisfying $f\mu=f(1)\mu$ for all $f\in C^*$ equals $\mu(1)\lambda$. For every right $C$-comodule $(V,\delta_V)$, the operator $(\mathrm{id}_V\otimes\lambda)\delta_V$, with $V\otimes\mathbb C$ identified with $V$, is an idempotent projection onto the subspace $\{v\in V\mid\delta_V(v)=v\otimes1\}$. This projection commutes with comodule morphisms. Under a surjective comodule morphism, every invariant vector has an invariant preimage.
 
 **Proof plan.**
 

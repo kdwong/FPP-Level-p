@@ -53,9 +53,9 @@ verification:
 
 # Normalized iterated compact Lie actions
 
-**Definition.** Let $J=A\sqcup D$ and $D=B\sqcup C$ be decompositions of finite ordered sets. In $G=\mathrm{GL}(\mathbb R^J)$, let $P$ preserve $\mathbb R^A$, let $R\subseteq P$ preserve $\mathbb R^A\subseteq\mathbb R^A\oplus\mathbb R^B$, and let $L$ and $L_f$ be the corresponding two-block and three-block diagonal Levi subgroups. Put $K=\mathrm O(\mathbb R^J)$, $M=L\cap K$, $Q=R\cap L$ and $C_0=Q\cap M$. Write $p:P\to L$ and $q:Q\to L_f$ for the original Levi projections. For a real Lie group $H$, write $\mathfrak h_{\mathbb C}=\mathbb C\otimes_{\mathbb R}\operatorname{Lie}(H)$.
+**Definition.** Let $J=A\sqcup D$ and $D=B\sqcup C$ be decompositions of finite ordered sets. In $G=\mathrm{GL}(\mathbb R^J)$, let $P$ preserve $\mathbb R^A$, let $R\subseteq P$ preserve $\mathbb R^A\subseteq\mathbb R^A\oplus\mathbb R^B$, and let $L$ and $L_f$ be the corresponding two-block and three-block diagonal Levi subgroups. Put $K=\mathrm O(\mathbb R^J)$, $M=L\cap K$, $Q=R\cap L$ and $C_0=Q\cap M$. Write $p:P\to L$ and $q:Q\to L_f$ for the original Levi projections. For a real Lie group $H$, write $\mathfrak h_{\mathbb C}=\mathbb C\otimes_{\mathbb R}\,\mathrm{Lie}(H)$.
 
-For a homomorphism $i:H\to H'$ and a complex representation $\rho$ of $H$, denote by $I_H^{H'}(\rho)$ the smooth locally finite part of the right translation representation on functions satisfying $f(i(h)x)=\rho(h)f(x)$. A representation is smooth locally finite if every vector belongs to a finite-dimensional invariant subspace with smooth matrix coefficients. For a smooth character $\chi$ and a Levi Lie algebra representation $\eta$, put $N(p,\chi,\eta)(X)=\eta(dp_{\mathbb C}X)+d\chi_{\mathbb C}(X)\operatorname{id}$.
+For a homomorphism $i:H\to H'$ and a complex representation $\rho$ of $H$, denote by $I_H^{H'}(\rho)$ the smooth locally finite part of the right translation representation on functions satisfying $f(i(h)x)=\rho(h)f(x)$. A representation is smooth locally finite if every vector belongs to a finite-dimensional invariant subspace with smooth matrix coefficients. For a smooth character $\chi$ and a Levi Lie algebra representation $\eta$, put $N(p,\chi,\eta)(X)=\eta(dp_{\mathbb C}X)+d\chi_{\mathbb C}(X)\,\mathrm{id}$.
 
 **Theorem.** Let $(V,\rho,\sigma)$ be a Harish–Chandra module for $(\mathfrak l_{f,\mathbb C},C_0)$ with compact homomorphism $q|_{C_0}$. For every real-linear parameter $\mu:\mathbb R^2\to\mathbb C$, there exists a Lie algebra representation $\tau$ of $\mathfrak l_{\mathbb C}$ on $W=I_{C_0}^M(\rho)$ satisfying compact covariance, the actual $M$ differential identity, and the normalized $Q$ evaluation identity with character
 $$
@@ -64,13 +64,13 @@ $$
 Here $\kappa_Q$ is the positive half-modular character of $Q$, and $g_B,g_C$ are the original diagonal blocks. Write $\pi$ for the resulting compact representation on $W$. For every real-linear $\nu:\mathbb R^2\to\mathbb C$, there exists a Lie algebra representation $\Gamma$ of $\mathfrak g_{\mathbb C}$ on $U=I_M^K(\pi)$ such that
 $$
 \begin{aligned}
-\Pi(k)\Gamma(X)u&=\Gamma(\operatorname{Ad}_G(k)X)\Pi(k)u,\\
+\Pi(k)\Gamma(X)u&=\Gamma(\mathrm{Ad}_G(k)X)\Pi(k)u,\\
 \Gamma(1\otimes di_K(Z))&=d\Pi(Z),\\
 \bigl(\Gamma(1\otimes di_P(Y))u\bigr)(1)
 &=N(p,\chi_{P,\nu},\tau)(1\otimes Y)u(1).
 \end{aligned}
 $$
-These identities hold for all $k\in K$, $X\in\mathfrak g_{\mathbb C}$, $Z\in\operatorname{Lie}K$, $Y\in\operatorname{Lie}P$ and $u\in U$. The maps $i_K$ and $i_P$ are the original inclusions, $\Pi$ is right translation, and
+These identities hold for all $k\in K$, $X\in\mathfrak g_{\mathbb C}$, $Z\in\mathrm{Lie}\,K$, $Y\in\mathrm{Lie}\,P$ and $u\in U$. The maps $i_K$ and $i_P$ are the original inclusions, $\Pi$ is right translation, and
 $$
 \chi_{P,\nu}(g)=\kappa_P(g)\exp\!\left(\nu(\log|\det g_A|,\log|\det g_D|)\right).
 $$

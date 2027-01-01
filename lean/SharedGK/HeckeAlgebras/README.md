@@ -8,7 +8,7 @@ into finite-dimensional simple coalgebras. Its finite sums of isotypic
 projections are denoted by $e_F$, where $F$ runs through finite sets of summands.
 Write $\mathcal H(H)$ for the [Hecke algebra of the pair](Hecke.lean#L26).
 It combines convolution on the compact factor and the action of $U(\mathfrak g)$,
-identifying the two infinitesimal actions of $\operatorname{Lie}(K)$.
+identifying the two infinitesimal actions of $\mathrm{Lie}(K)$.
 A module is *locally unital* if for every $v$ there is an $F$ such that
 $e_{F'}v=v$ for all finite $F'\supseteq F$.
 

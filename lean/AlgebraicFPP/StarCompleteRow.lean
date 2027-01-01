@@ -5,7 +5,7 @@ import ClassicalFPP.SectionEightDiagonalBasis
 import ClassicalFPP.SectionEightIntervalGrading
 
 /-! The case where the whole row is retained. The source of the
-comparison is the character of differential $(t/2)\operatorname{tr}$. -/
+comparison is the character of differential $(t/2)\,\mathrm{tr}$. -/
 noncomputable section
 open LieAlgebra LieModule Langlands.RealCoveringGroups Langlands.HarishChandra CategoryTheory
 open scoped Classical TensorProduct

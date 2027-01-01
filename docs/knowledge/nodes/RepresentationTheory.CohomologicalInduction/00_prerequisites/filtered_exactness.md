@@ -27,7 +27,7 @@ verification:
 
 # Exactness from exhaustive filtration quotients
 
-**Statement.** Let $A\xrightarrow{f}B\xrightarrow{g}C$ be a complex of vector spaces with increasing filtrations indexed by $\mathbb N$. Assume that the filtration of $B$ is exhaustive and both maps preserve the filtrations. If the complex on the terms of filtration degree zero and the complexes on every successive filtration quotient are exact at their middle terms, then $\ker g=\operatorname{im}f$.
+**Statement.** Let $A\xrightarrow{f}B\xrightarrow{g}C$ be a complex of vector spaces with increasing filtrations indexed by $\mathbb N$. Assume that the filtration of $B$ is exhaustive and both maps preserve the filtrations. If the complex on the terms of filtration degree zero and the complexes on every successive filtration quotient are exact at their middle terms, then $\ker g=\mathrm{im}\,f$.
 
 **Proof plan.**
 

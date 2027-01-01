@@ -77,7 +77,7 @@ theorem quaternionicResidualRegularFibre_conj_action (X : L) :
 /-- On every actual Levi element, the normalized line coefficient is
 the symmetric differential of its raw positive defining block plus
 $(x-k/2)$ times the trace of that block. This is the degree compensation
-in the literal coefficient $\sigma_k\operatorname{Nrd}^x$. -/
+in the literal coefficient $\sigma_k\,\mathrm{Nrd}^x$. -/
 theorem quaternionicResidualOrdinaryNormalizedSymmetricLineCoordinates_action
     (k : ℕ) (x : ℝ) (X : L)
     (v : (quaternionicResidualOrdinaryNormalizedSymmetricLine s m i k x).V) :

@@ -40,9 +40,9 @@ if $V$ has finite $J$-multiplicities, then $R^n\Gamma(V)$ has finite
 $K$-multiplicities for every $n\geq 0$.
 
 **Proof.** Restrict to the image of the compact Lie algebra
-$\mathfrak k=\operatorname{Lie}(K)$ by the preceding proposition. For a
+$\mathfrak k=\mathrm{Lie}(K)$ by the preceding proposition. For a
 finite-dimensional compact type $T$, the relative cochain complex for
-$\mathfrak k$ and $\mathfrak j=\operatorname{Lie}(J)$ has terms given by
+$\mathfrak k$ and $\mathfrak j=\mathrm{Lie}(J)$ has terms given by
 $J$-intertwiners from $\bigwedge^i(\mathfrak k/\mathfrak j)\otimes T$
 to $V$. These are finite dimensional by
 [`finite_hom_finite_source`](../Subquotients/FiniteSources.lean#L106). The cohomology in degree $n$
@@ -50,15 +50,15 @@ computes the desired space. $\square$
 
 **Proposition.** In the [proper parabolic setting](../ParabolicPairs/), put
 $I(Z)=U(\mathfrak g)\otimes_{U(\overline{\mathfrak q})} Z^\#$
-and $D(Z)=\operatorname{Coind}^{\mathfrak g}_{\mathfrak q}(Z^\#)_{\mathrm{rat}}$.
+and $D(Z)=\mathrm{Coind}^{\mathfrak g}_{\mathfrak q}(Z^\#)_{\mathrm{rat}}$.
 Restrict both to $(\mathfrak k,J)$. For every finite-dimensional $K$-type $T$,
 the following isomorphisms hold, with $T^\vee$ the finite-dimensional dual
 restricted to $J$.
 $$
 \begin{aligned}
-\operatorname{Hom}_K(T,\mathcal L_{\mathfrak q,n}Z)
+\,\mathrm{Hom}_K(T,\mathcal L_{\mathfrak q,n}Z)
  &\simeq H_n(\mathfrak k,J; I(Z)\otimes T^\vee),\\
-\operatorname{Hom}_K(T,\mathcal R^n_{\mathfrak q}Z)
+\mathrm{Hom}_K(T,\mathcal R^n_{\mathfrak q}Z)
  &\simeq H^n(\mathfrak k,J; D(Z)\otimes T^\vee).
 \end{aligned}
 $$

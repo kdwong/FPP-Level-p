@@ -49,11 +49,11 @@ verification:
 $$Q_w(x)=\sum_{i\in I}w_i x_i^2,\qquad
 H=\{x\in R^I:x_{i_0}=0\}.$$
 
-Restriction $H\to R^J$ is a linear isometry for $Q_w|_H$ and $\sum_{j\in J}w_jx_j^2$. Its inverse extends a vector by zero on the fixed axis and sends each standard basis vector $e_j$ to the original ambient vector $e_j$. The complementary coordinates admit the increasing enumeration $\operatorname{Fin}(|I|-1)\xrightarrow{\sim}J$.
+Restriction $H\to R^J$ is a linear isometry for $Q_w|_H$ and $\sum_{j\in J}w_jx_j^2$. Its inverse extends a vector by zero on the fixed axis and sends each standard basis vector $e_j$ to the original ambient vector $e_j$. The complementary coordinates admit the increasing enumeration $\mathrm{Fin}(|I|-1)\xrightarrow{\sim}J$.
 
 For $R=\mathbb R$ and $w_i=-1$, this isometry induces an isomorphism of the actual groups
 
-$$\operatorname{Spin}(\mathbb R^J)\xrightarrow{\sim}\operatorname{Spin}(H).$$
+$$\mathrm{Spin}(\mathbb R^J)\xrightarrow{\sim}\,\mathrm{Spin}(H).$$
 
 The isomorphism is a homeomorphism for the topologies inherited from the canonical vector-space topologies on the Clifford algebras. Write $c_J(v)$ for the canonical Clifford generator associated with $v\in\mathbb C^J$, and similarly for $I$. Over $\mathbb C$, extension by zero induces a Clifford algebra homomorphism satisfying
 
@@ -67,7 +67,7 @@ $$\Omega_J=i^{d(d+1)/2}\prod_{j\in J}^{\mathrm{increasing}}c_J(e_j).$$
 
 The same homomorphism sends $\Omega_J$ to $i^{d(d+1)/2}\prod_{j\in J}^{\mathrm{increasing}}c_I(e_j)$. Thus the normalized volume of the restricted action is exactly the original residual-volume operator.
 
-The increasing enumeration $\operatorname{Fin}(d)\simeq J$ also induces an isomorphism of actual real Spin groups and preserves normalized volume in the full and even Clifford algebras. The real and complex relabellings commute with complexification.
+The increasing enumeration $\mathrm{Fin}(d)\simeq J$ also induces an isomorphism of actual real Spin groups and preserves normalized volume in the full and even Clifford algebras. The real and complex relabellings commute with complexification.
 
 **Proof.** Restriction and extension by zero are inverse linear maps. The omitted summand in $Q_w$ vanishes on $H$, which proves the isometry assertion. The increasing enumeration is the standard order isomorphism for a finite ordered subset.
 

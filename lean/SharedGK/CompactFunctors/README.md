@@ -5,19 +5,19 @@
 **Definition.** Let $H=(\mathfrak g,K)$ and $J=(\mathfrak g,L)$ be algebraic
 Harish–Chandra pairs. A [compatible homomorphism](CompactRestriction.lean#L18)
 $r:L\to K$ is algebraic, satisfies $\iota_J=\iota_H\circ dr$ and intertwines
-the two adjoint actions on $\mathfrak g$. Put $R=\operatorname{Res}_r$.
+the two adjoint actions on $\mathfrak g$. Put $R=\mathrm{Res}_r$.
 The [right adjoint to restriction](../LieInduction/RightAdjoint.lean#L86)
 specialized to the identity on $\mathfrak g$ is the Zuckerman functor
 $\Gamma$. Thus $R\dashv\Gamma$ by [`zuckermanAdjunction`](CompactRestriction.lean#L73).
 
 Use the [locally unital Hecke modules](../HeckeAlgebras/) of the two pairs.
 
-**Lemma (Bernstein adjunction).** Let $A$ and $B$ denote the Hecke algebras of $H$ and $J$. The homomorphism supplies a right $B$-action on $A$ commuting with left multiplication by $A$. The functor $Z\mapsto A\otimes_B Z$ is left adjoint to the functor assigning to $X$ the locally unital part of $\operatorname{Hom}_A(A,X)$.
+**Lemma (Bernstein adjunction).** Let $A$ and $B$ denote the Hecke algebras of $H$ and $J$. The homomorphism supplies a right $B$-action on $A$ commuting with left multiplication by $A$. The functor $Z\mapsto A\otimes_B Z$ is left adjoint to the functor assigning to $X$ the locally unital part of $\mathrm{Hom}_A(A,X)$.
 
-**Proof.** On $\operatorname{Hom}_A(A,X)$ the action is $(b f)(a)=f(ab)$. The locally unital part consists of those vectors fixed by every sufficiently large finite sum of the mutually orthogonal compact isotypic projections for $L$. A morphism $F:A\otimes_B Z\to X$ gives $z\mapsto(a\mapsto F(a\otimes z))$. This map intertwines the $B$-action by the balancing relation. Its range is locally unital since $Z$ is locally unital. Conversely, evaluation of such an intertwiner gives a balanced map, and the two correspondences are inverse. The recovery of the two joint actions from locally unital Hecke actions identifies the Hecke intertwiners with the morphisms in the two categories by `GK.heckeHomEquiv`. This proves `CompactMap.bernsteinAdjunction`. $\square$
+**Proof.** On $\mathrm{Hom}_A(A,X)$ the action is $(b f)(a)=f(ab)$. The locally unital part consists of those vectors fixed by every sufficiently large finite sum of the mutually orthogonal compact isotypic projections for $L$. A morphism $F:A\otimes_B Z\to X$ gives $z\mapsto(a\mapsto F(a\otimes z))$. This map intertwines the $B$-action by the balancing relation. Its range is locally unital since $Z$ is locally unital. Conversely, evaluation of such an intertwiner gives a balanced map, and the two correspondences are inverse. The recovery of the two joint actions from locally unital Hecke actions identifies the Hecke intertwiners with the morphisms in the two categories by `GK.heckeHomEquiv`. This proves `CompactMap.bernsteinAdjunction`. $\square$
 
 In the notation of the lemma, $\Pi(Z)=A\otimes_B Z$ and
-$R^{\mathrm{comp}}(X)=\operatorname{Hom}_A(A,X)_{\mathrm{lu}}$.
+$R^{\mathrm{comp}}(X)=\mathrm{Hom}_A(A,X)_{\mathrm{lu}}$.
 The subscript denotes the locally unital part. The proved adjunction is
 [$\Pi\dashv R^{\mathrm{comp}}$](BernsteinAdjunction.lean#L102).
 The distinction between $R$ and $R^{\mathrm{comp}}$ determines which

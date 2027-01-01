@@ -27,7 +27,7 @@ lean:
 
 # 4.8 — The symplectic end
 
-**Statement.** For induction of $\operatorname{sgn}^{A-1}|\cdot|^x\boxtimes H_m$ to $\mathrm{Sp}(2m+2,\mathbb R)$ the transition $(A^m,A-1)\to(A+1,A^m)$ has constant $\kappa=A=m+1$.
+**Statement.** For induction of $\mathrm{sgn}^{A-1}|\cdot|^x\boxtimes H_m$ to $\mathrm{Sp}(2m+2,\mathbb R)$ the transition $(A^m,A-1)\to(A+1,A^m)$ has constant $\kappa=A=m+1$.
 
 **Proof.** Evaluate the highest-weight component of the compact action at the identity as on p. 29. The constant term is $A$ times the parameter coefficient. Apply [Lemma 3.7](../../../paper/03.md#L90), using [Remark 3.8](../../../paper/03.md#L100) when $m=0$. $\square$
 

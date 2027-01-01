@@ -12,7 +12,7 @@ Cartan involution gives $\mathfrak g=\mathfrak k\oplus\mathfrak p$.
 Let $\mathfrak q=\mathfrak l+\mathfrak u$ be a proper $\theta$-stable parabolic
 with opposite $\overline{\mathfrak q}$, common Levi algebra $\mathfrak l$,
 Levi group $L$ and compact Levi group $J=K\cap L$. Write
-$\mathfrak j=\operatorname{Lie}J$ and $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$.
+$\mathfrak j=\mathrm{Lie}\,J$ and $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$.
 Use the specified compact Cartan, compatible positive systems and real
 adjoint action. The compact factors are linearly reductive, their complex
 points separate regular functions, and the connectedness hypotheses are

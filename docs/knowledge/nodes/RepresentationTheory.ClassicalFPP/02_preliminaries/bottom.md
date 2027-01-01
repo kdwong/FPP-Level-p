@@ -58,21 +58,21 @@ verification:
 
 # Signature on the selected bottom layer
 
-**Definition.** Let $(\mathfrak g,K)$ be an algebraic Harish–Chandra pair. Suppose that $\mathfrak q=\mathfrak l+\mathfrak u$ is a proper $\theta$-stable parabolic subalgebra, with Levi pair $(\mathfrak l,L)$, where $L$ is the compact Levi subgroup. Write $\mathfrak k=\operatorname{Lie}K$, let $\mathfrak p$ be the $(-1)$-eigenspace of $\theta$ in $\mathfrak g$, and put $s=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$. For a Harish–Chandra module $Z$ of the Levi pair put $M=R^s_{\mathfrak q}(Z)$, with the determinant normalization of cohomological induction. Let $\beta_Z$ denote the bottom-layer morphism into the compact restriction of $M$, obtained by applying the derived compact functor to the ordinary bottom-layer map.
+**Definition.** Let $(\mathfrak g,K)$ be an algebraic Harish–Chandra pair. Suppose that $\mathfrak q=\mathfrak l+\mathfrak u$ is a proper $\theta$-stable parabolic subalgebra, with Levi pair $(\mathfrak l,L)$, where $L$ is the compact Levi subgroup. Write $\mathfrak k=\mathrm{Lie}\,K$, let $\mathfrak p$ be the $(-1)$-eigenspace of $\theta$ in $\mathfrak g$, and put $s=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$. For a Harish–Chandra module $Z$ of the Levi pair put $M=R^s_{\mathfrak q}(Z)$, with the determinant normalization of cohomological induction. Let $\beta_Z$ denote the bottom-layer morphism into the compact restriction of $M$, obtained by applying the derived compact functor to the ordinary bottom-layer map.
 
 Suppose that a Harish–Chandra module $X$ is exhibited as a subquotient of $M$ by a monomorphism $i\colon U\to M$ and an epimorphism $q\colon U\to X$ in the ambient category of algebraic $(\mathfrak g,K)$-modules. The bottom-layer image for this presentation of $X$ is
 $$
-I=q\bigl(i^{-1}(\operatorname{im}\beta_Z)\bigr).
+I=q\bigl(i^{-1}(\mathrm{im}\,\beta_Z)\bigr).
 $$
-For a Hermitian form $h$ and a finite-dimensional complex subspace $T$, let $n_+(h,T)$ and $n_-(h,T)$ be the maximal dimensions of subspaces of $T$ on which $h$ is respectively positive definite and negative definite. Put $\operatorname{in}(h,T)=(n_+(h,T),n_-(h,T))$, ordered componentwise.
+For a Hermitian form $h$ and a finite-dimensional complex subspace $T$, let $n_+(h,T)$ and $n_-(h,T)$ be the maximal dimensions of subspaces of $T$ on which $h$ is respectively positive definite and negative definite. Put $\mathrm{in}(h,T)=(n_+(h,T),n_-(h,T))$, ordered componentwise.
 
 **Lemma.** The subspace $I$ is unchanged by the canonical comparisons between algebraic actions and their coordinate presentations.
 
 **Proof.** Write $a$ for the comparison isomorphism on the induced object. It carries the two maps $i$ and $\beta_Z$ to $ai$ and $a\beta_Z$. For every $v\in U$, injectivity of $a$ gives
 $$
-ai(v)\in\operatorname{im}(a\beta_Z)
+ai(v)\in\mathrm{im}(a\beta_Z)
 \quad\Longleftrightarrow\quad
-i(v)\in\operatorname{im}\beta_Z.
+i(v)\in\mathrm{im}\,\beta_Z.
 $$
 An isomorphism of the source of $\beta_Z$ leaves its image unchanged. The canonical comparison on the quotient is the identity on the underlying vectors, so applying $q$ gives the assertion. $\square$
 
@@ -82,9 +82,9 @@ e(S)\subset I,\qquad h(ev,ew)=c\,b(v,w)\quad(v,w\in S).
 $$
 Then for each fixed $h$ there exists one nondegenerate invariant Hermitian form $b'$ on $Z$ for which all these injections are isometric and
 $$
-\operatorname{in}(b',S)
-\leq \operatorname{in}(h,T\cap I)
-\leq \operatorname{in}(h,T)
+\mathrm{in}(b',S)
+\leq \mathrm{in}(h,T\cap I)
+\leq \mathrm{in}(h,T)
 $$
 for every indicated pair.
 

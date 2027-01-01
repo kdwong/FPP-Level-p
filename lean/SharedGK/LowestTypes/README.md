@@ -32,7 +32,7 @@ $$
 \lambda_a^L(\xi)=a-\rho(\mathfrak u)|_{\mathfrak t},\qquad
 \chi_Y=\chi_{\Lambda+\rho(\mathfrak u)}.
 $$
-Translation by $2\rho(\mathfrak u\cap\mathfrak p)$ must carry the set of highest weights of lowest types of $W$ onto the analogous set for $Y$. For every lowest type of $W$ there must be an injection of its isotypic space into the corresponding isotypic space of $Y$ with image in $q(i^{-1}(\operatorname{im} b))$.
+Translation by $2\rho(\mathfrak u\cap\mathfrak p)$ must carry the set of highest weights of lowest types of $W$ onto the analogous set for $Y$. For every lowest type of $W$ there must be an injection of its isotypic space into the corresponding isotypic space of $Y$ with image in $q(i^{-1}(\mathrm{im}\, b))$.
 
 For the inducing object let $\gamma$ denote conjugation on the Levi algebra and $\sigma$ the corresponding conjugation on the algebraic compact Levi group. If the two actions are $\pi$ and $\rho$, an invariant Hermitian form $d$, conjugate-linear in its first argument, satisfies
 $$

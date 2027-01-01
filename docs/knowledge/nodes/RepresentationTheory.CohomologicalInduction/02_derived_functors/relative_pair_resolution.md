@@ -40,7 +40,7 @@ verification:
 
 # The standard relative projective resolution of the trivial pair module
 
-**Statement.** Let $(\mathfrak a,H)$ be an algebraic pair with finite-dimensional complex Lie algebra $\mathfrak a$. Let $\mathfrak h$ be the image of the inclusion of $\operatorname{Lie}(H)$, with the compatible restricted adjoint action. Suppose $H$ is linearly reductive and its complex points separate its coordinate algebra. With the relative Chevalley–Eilenberg differential and the trivial augmentation, the terms
+**Statement.** Let $(\mathfrak a,H)$ be an algebraic pair with finite-dimensional complex Lie algebra $\mathfrak a$. Let $\mathfrak h$ be the image of the inclusion of $\mathrm{Lie}(H)$, with the compatible restricted adjoint action. Suppose $H$ is linearly reductive and its complex points separate its coordinate algebra. With the relative Chevalley–Eilenberg differential and the trivial augmentation, the terms
 $$
 U(\mathfrak a)\otimes_{U(\mathfrak h)}\bigwedge^n(\mathfrak a/\mathfrak h)
 $$

@@ -36,7 +36,7 @@ verification:
 **Statement.** Put $k_1=\cdots=k_s=2$, $k_{s+i}=2\gamma_i+1$ and $N=m+2R+j+b$. For the induction $S(v)$ of (10) on p. 26 put
 $$
 \eta=(A^{m+R+j},(A-1)^b,A-k_1,\ldots,A-k_R),\qquad
-T^+=\{\tau:V_\tau\subset V_\eta\otimes\operatorname{Sym}^2\mathbb C^N,\ \tau_1\leq A+1\}.
+T^+=\{\tau:V_\tau\subset V_\eta\otimes\mathrm{Sym}^2\mathbb C^N,\ \tau_1\leq A+1\}.
 $$
 Then $V_\eta$ is lowest and occurs once. For $\tau\in T^+$ each contributing inducing weight differs from that for $V_\eta$ by one of
 $$

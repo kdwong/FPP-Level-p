@@ -65,11 +65,11 @@ $$
 \kappa\chi_\nu=\chi_{\nu+\rho},\qquad
 \ell|_{P\cap K}=0,\qquad (\kappa\chi_\nu)|_{P\cap K}=1.
 $$
-For $X\in\operatorname{Lie}(P)$, let $A_X,D_X$ be the matrices obtained by differentiating the two original Levi block projections. Then
+For $X\in\mathrm{Lie}(P)$, let $A_X,D_X$ be the matrices obtained by differentiating the two original Levi block projections. Then
 $$
-d\ell(X)=(\operatorname{tr}A_X,\operatorname{tr}D_X),\qquad
+d\ell(X)=(\mathrm{tr}\,A_X,\mathrm{tr}\,D_X),\qquad
 d(\kappa\chi_\nu)(X)
-=(\nu+\rho)(\operatorname{tr}A_X,\operatorname{tr}D_X).
+=(\nu+\rho)(\mathrm{tr}\,A_X,\mathrm{tr}\,D_X).
 $$
 Empty blocks and negative block determinants are permitted.
 

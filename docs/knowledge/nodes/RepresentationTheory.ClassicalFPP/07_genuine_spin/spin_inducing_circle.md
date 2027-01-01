@@ -34,13 +34,13 @@ verification:
 
 # The inducing-circle identity from an original compact occurrence
 
-**Theorem.** Let $M$ and $K$ be compact Lie groups, let $\mathfrak m=\operatorname{Lie}(M)$, let $\iota:M\to K$ be a smooth homomorphism, and let $\tau$ be a smooth representation of $K$ on a finite-dimensional complex vector space $V$. Let $\sigma$ be a representation of $M$ on a complex vector space $Y$ such that every vector of $Y$ belongs to a finite-dimensional smooth invariant subspace. Differentiation on these subspaces defines $d\sigma$ on $Y$.
+**Theorem.** Let $M$ and $K$ be compact Lie groups, let $\mathfrak m=\mathrm{Lie}(M)$, let $\iota:M\to K$ be a smooth homomorphism, and let $\tau$ be a smooth representation of $K$ on a finite-dimensional complex vector space $V$. Let $\sigma$ be a representation of $M$ on a complex vector space $Y$ such that every vector of $Y$ belongs to a finite-dimensional smooth invariant subspace. Differentiation on these subspaces defines $d\sigma$ on $Y$.
 
-Write $\operatorname{Coind}_{\iota}\sigma$ for the space of functions $F:K\to Y$ satisfying
+Write $\mathrm{Coind}_{\iota}\sigma$ for the space of functions $F:K\to Y$ satisfying
 
 $$F(\iota(m)k)=\sigma(m)F(k)\qquad(m\in M,\ k\in K),$$
 
-with $K$ acting by right translation. Suppose that $T:V\to\operatorname{Coind}_{\iota}\sigma$ is a nonzero $K$-intertwining map. Define
+with $K$ acting by right translation. Suppose that $T:V\to\mathrm{Coind}_{\iota}\sigma$ is a nonzero $K$-intertwining map. Define
 
 $$\phi(v)=(Tv)(1).$$
 
@@ -57,9 +57,9 @@ one has
 
 $$D\phi(v)=\phi(Av)+t\phi(v)\qquad(v\in V).$$
 
-If $K=K_0\times L$ and $\tau(k_0,\ell)=\chi(k_0)\pi(\ell)$ for a character $\chi:K_0\to\mathbb C^\times$, the group-action identity follows from $\operatorname{pr}_2(\iota(\gamma(s)))=\eta(s)$ by taking $c(s)=\chi(\operatorname{pr}_1(\iota(\gamma(s))))$.
+If $K=K_0\times L$ and $\tau(k_0,\ell)=\chi(k_0)\pi(\ell)$ for a character $\chi:K_0\to\mathbb C^\times$, the group-action identity follows from $\mathrm{pr}_2(\iota(\gamma(s)))=\eta(s)$ by taking $c(s)=\chi(\mathrm{pr}_1(\iota(\gamma(s))))$.
 
-In particular, suppose that $L=\operatorname{Spin}(2b+1)$ with $b\ge1$, that $\pi$ is irreducible and satisfies $\pi(-1)=-\operatorname{id}_V$, and that $\eta$ is its first lifted consecutive plane rotation. Let $\lambda$ be a highest weight for the positive roots $\epsilon_i\pm\epsilon_j$ ($i<j$) and $\epsilon_i$, where $\epsilon_i(\mathrm i\eta_j'(0))=\delta_{ij}$ for the lifted consecutive plane rotations $\eta_j$. Put $\mu_j=\operatorname{Re}\lambda_j$, $\delta=(2b-1,2b-3,\ldots,1)$, and $N_b=\|(\tfrac12,\ldots,\tfrac12)+\delta\|^2$, using the Euclidean norm. If $k$ is an integer with $2\le k\le2b+1$ and every eigenvalue $u$ of the actual operator $D$ satisfies $|\operatorname{Re}u|\ge k$, then
+In particular, suppose that $L=\mathrm{Spin}(2b+1)$ with $b\ge1$, that $\pi$ is irreducible and satisfies $\pi(-1)=-\mathrm{id}_V$, and that $\eta$ is its first lifted consecutive plane rotation. Let $\lambda$ be a highest weight for the positive roots $\epsilon_i\pm\epsilon_j$ ($i<j$) and $\epsilon_i$, where $\epsilon_i(\mathrm i\eta_j'(0))=\delta_{ij}$ for the lifted consecutive plane rotations $\eta_j$. Put $\mu_j=\mathrm{Re}\,\lambda_j$, $\delta=(2b-1,2b-3,\ldots,1)$, and $N_b=\|(\tfrac12,\ldots,\tfrac12)+\delta\|^2$, using the Euclidean norm. If $k$ is an integer with $2\le k\le2b+1$ and every eigenvalue $u$ of the actual operator $D$ satisfies $|\mathrm{Re}\,u|\ge k$, then
 
 $$N_b+(k-\tfrac12)^2\le\|\mu+\delta\|^2+t^2.$$
 

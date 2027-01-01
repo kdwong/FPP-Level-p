@@ -28,7 +28,7 @@ generality:
 
 # All lowest types and their first noncompact level
 
-**Statement.** Let $L(X)$ be the set of occurring compact types minimizing $\|\mu+2\rho_c\|^2$, where $\rho_c$ is half the sum of the positive compact roots. Set $X_{\leq\mathfrak p}=\sum_{\mu\in L(X)}(X[\mu]+\sum_{\operatorname{Hom}_K(V_\tau,V_\mu\otimes\mathfrak p)\ne0}X[\tau])$. An absent $V_\tau$ contributes zero.
+**Statement.** Let $L(X)$ be the set of occurring compact types minimizing $\|\mu+2\rho_c\|^2$, where $\rho_c$ is half the sum of the positive compact roots. Set $X_{\leq\mathfrak p}=\sum_{\mu\in L(X)}(X[\mu]+\sum_{\mathrm{Hom}_K(V_\tau,V_\mu\otimes\mathfrak p)\ne0}X[\tau])$. An absent $V_\tau$ contributes zero.
 
 **Proof plan.**
 

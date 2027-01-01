@@ -30,7 +30,7 @@ verification:
 
 # Clifford multiplication on the prescribed odd spin module
 
-**Statement.** Let $r\in\mathbb N$, let $E=\mathbb R^{2r+1}$ with its standard Euclidean form, let $\Delta=\bigwedge\mathbb C^r$, and let $\mu$ be its prescribed odd spin representation. There is a complex Clifford action on the same space $\Delta$ whose restriction to the even Clifford algebra equals the prescribed even action. The induced action of the actual real group $\operatorname{Spin}(E)$ equals $\mu$. For every $v,w\in E$ and $g\in\operatorname{Spin}(E)$, its Clifford multiplication satisfies
+**Statement.** Let $r\in\mathbb N$, let $E=\mathbb R^{2r+1}$ with its standard Euclidean form, let $\Delta=\bigwedge\mathbb C^r$, and let $\mu$ be its prescribed odd spin representation. There is a complex Clifford action on the same space $\Delta$ whose restriction to the even Clifford algebra equals the prescribed even action. The induced action of the actual real group $\mathrm{Spin}(E)$ equals $\mu$. For every $v,w\in E$ and $g\in\mathrm{Spin}(E)$, its Clifford multiplication satisfies
 
 $$c(v)c(w)+c(w)c(v)=-2\langle v,w\rangle,\qquad
 c(gv)\mu(g)=\mu(g)c(v).$$

@@ -78,7 +78,7 @@ The standing algebraic compact hypotheses identify the differentiated compact Le
 
 **Proof.** Put $\mathfrak q_c=\mathfrak q\cap\mathfrak k$. In degree $j$, let $F^p$ consist of relative cochains vanishing on every tuple with fewer than $p$ entries outside $\mathfrak q_c$. The coboundary preserves this filtration, $F^0=C^j$, and $F^{j+1}=0$. Mixed restriction identifies the differential of a component of transverse degree $p$ with the ordinary $\mathfrak u_c$-differential on
 $$
-\operatorname{Hom}_{\mathbb C}\!\left(\bigwedge^p(\mathfrak k/\mathfrak q_c),Y\right).
+\mathrm{Hom}_{\mathbb C}\!\left(\bigwedge^p(\mathfrak k/\mathfrak q_c),Y\right).
 $$
 Its kernel on $F^p$ is $F^{p+1}$. The compact nilradical adjoint operators have trace zero. Freeness and the tensor identity give ordinary nilradical cohomology vanishing below $S$. Averaging a primitive with the normalized integral makes the primitive $L_c$-invariant. The complementary projections and averaging then extend it to an invariant horizontal cochain, hence to an actual relative cochain. Subtracting its coboundary carries the original cocycle into $F^{p+1}$. When the nilradical degree is zero, injectivity of the ordinary degree-zero differential gives the same conclusion without subtraction. The finite descending filtration criterion therefore gives exactness in every positive degree below $S$. The degree-zero argument gives injectivity of the first relative differential when $S>0$. This proves the assertion. $\square$
 

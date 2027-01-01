@@ -43,7 +43,7 @@ generality:
 Let $\mu=(\mu_0,\ldots,\mu_{n-1})$ be a dominant integral $U(n)$-weight. Put
 $$
 y_i=\mu_i+n-1-2i,\qquad
-c_i=\operatorname{sgn}(y_i)g(|y_i|),
+c_i=\mathrm{sgn}(y_i)g(|y_i|),
 $$
 where $g$ is the absolute-site content function of [Lemma 4.1](../../../paper/04.md#L7). Define
 $$

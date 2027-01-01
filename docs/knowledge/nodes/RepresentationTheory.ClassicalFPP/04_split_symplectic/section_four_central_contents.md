@@ -72,9 +72,9 @@ generality:
 
 **Notation.** Let $\mu=(\mu_i)_{0\leq i<n}$ be a dominant integral weight of $U(n)$. Put $y_i=\mu_i+n-1-2i$, and let $M$ be the multiset of the absolute values $|y_i|$, counted with multiplicity. For $B\in\mathbb N$, define
 $$
-g_M(B)=\max\left(0,B-1-\#\{x\in M:x<B\}-\frac{\operatorname{mult}_M(B)-1}{2}\right),
+g_M(B)=\max\left(0,B-1-\#\{x\in M:x<B\}-\frac{\mathrm{mult}_M(B)-1}{2}\right),
 $$
-where the subtraction in $\operatorname{mult}_M(B)-1$ is truncated at zero when $B\notin M$. Write $c_i=\operatorname{sgn}(y_i)g_M(|y_i|)$.
+where the subtraction in $\mathrm{mult}_M(B)-1$ is truncated at zero when $B\notin M$. Write $c_i=\mathrm{sgn}(y_i)g_M(|y_i|)$.
 
 **Proposition.** Suppose that $n=2s+j+b$ and
 $$
@@ -135,9 +135,9 @@ $$
 (1\otimes\pi)d_\delta(v)=v\otimes\prod_{i=1}^{j}c_i.
 $$
 
-**Proof.** Restriction sends the native defining compact matrix to $\operatorname{diag}(c_1,\ldots,c_r)$. The coaction on a wedge of character vectors has the product character. Apply this identity to the first $j$ defining basis vectors, and use the injective rational exterior map and its nonzero highest-vector preimage. Injectivity is retained after tensoring over $\mathbb C$, so the resulting coaction identity holds in the original compact type. $\square$
+**Proof.** Restriction sends the native defining compact matrix to $\mathrm{diag}(c_1,\ldots,c_r)$. The coaction on a wedge of character vectors has the product character. Apply this identity to the first $j$ defining basis vectors, and use the injective rational exterior map and its nonzero highest-vector preimage. Injectivity is retained after tensoring over $\mathbb C$, so the resulting coaction identity holds in the original compact type. $\square$
 
-**Corollary.** Suppose that $r=j+b>0$ and that $Y$ is an irreducible original $\operatorname{Sp}(2r,\mathbb R)$ Harish–Chandra module with the prescribed lowest compact type $\delta$ of highest weight $(1^j,0^b)$. Assume the separately stated SR–V [Proposition 4.1(c)](https://arxiv.org/pdf/math/9811189#page=22). Then there is an actual split parameter $\nu$ such that the same $Y$ is a subquotient of normalized ordinary induction from $\prod_{i=1}^{j}c_i\otimes\nu$ along the actual minimal real parabolic, with Harish–Chandra parameter $(0,\nu)$. If the infinitesimal character of $Y$ is real, the split coordinates may be taken real and their absolute multiset equals the absolute multiset of the prescribed infinitesimal parameter.
+**Corollary.** Suppose that $r=j+b>0$ and that $Y$ is an irreducible original $\mathrm{Sp}(2r,\mathbb R)$ Harish–Chandra module with the prescribed lowest compact type $\delta$ of highest weight $(1^j,0^b)$. Assume the separately stated SR–V [Proposition 4.1(c)](https://arxiv.org/pdf/math/9811189#page=22). Then there is an actual split parameter $\nu$ such that the same $Y$ is a subquotient of normalized ordinary induction from $\prod_{i=1}^{j}c_i\otimes\nu$ along the actual minimal real parabolic, with Harish–Chandra parameter $(0,\nu)$. If the infinitesimal character of $Y$ is real, the split coordinates may be taken real and their absolute multiset equals the absolute multiset of the prescribed infinitesimal parameter.
 
 **Proof.** The signed-content formula with $s=0$ gives $\lambda_a(1^j,0^b)=0$. The preceding proposition proves occurrence of the required character. Its square is one, so its infinitesimal differential vanishes. It therefore defines a one-dimensional fine representation of the compact inducing Cartan. The original minimal real parabolic, its finite compact subgroup, the modular half-density, and the split character family are constructed in the zero-factor results. Their compact restriction is the preceding diagonal sign restriction. Apply the supplied principal-series existence assertion to this character and this same $Y$. The real-spectrum conclusion follows from the symplectic central-character comparison. $\square$
 
@@ -173,13 +173,13 @@ $$
 
 **Proof.** The original native compact Cartan coordinates send its two basis directions to the two corresponding diagonal matrix units. Their difference is therefore the native parameter with coefficients $L_i$. The definition of that parameter is $\sqrt{-1}$ times the original real rotation $J_{L_i}$. The conjugation formula follows by block multiplication from $BL_i=-L_iB$. $\square$
 
-The positive and negative normalized compact-Cartan cohomological inductions for $\operatorname{Sp}(2,\mathbb R)$ are defined as actual representations. The separately supplied rank-one specialization of SR–V [Proposition 4.2](https://arxiv.org/pdf/math/9811189#page=23) gives their irreducibility, Harish–Chandra properties, infinitesimal parameters $1$ and $-1$, and lowest circle weights $2$ and $-2$. The full disconnected $\operatorname{GL}(2,\mathbb R)$ plane representation and its prescribed ordinary-induction comparison are established in the complete proof [of Lemma 4.4](https://github.com/kdwong/FPP-Level-p/blob/a154e110e38b134a0390572b1a9e6cd74979d71c/docs/knowledge/lemma44-statement.md), using the explicitly authorized linear discrete-series classification.
+The positive and negative normalized compact-Cartan cohomological inductions for $\mathrm{Sp}(2,\mathbb R)$ are defined as actual representations. The separately supplied rank-one specialization of SR–V [Proposition 4.2](https://arxiv.org/pdf/math/9811189#page=23) gives their irreducibility, Harish–Chandra properties, infinitesimal parameters $1$ and $-1$, and lowest circle weights $2$ and $-2$. The full disconnected $\mathrm{GL}(2,\mathbb R)$ plane representation and its prescribed ordinary-induction comparison are established in the complete proof [of Lemma 4.4](https://github.com/kdwong/FPP-Level-p/blob/a154e110e38b134a0390572b1a9e6cd74979d71c/docs/knowledge/lemma44-statement.md), using the explicitly authorized linear discrete-series classification.
 
-**Proposition.** There is a positive diagonal $D_0$ constant on each paired set whose full real matrix centralizer equals the common centralizer of every $\operatorname{diag}(D,-D)$ with $D$ constant on the paired sets. Its positive joint eigenspaces have dimension two on the $s$ paired sets and dimension one on the remaining $j+b$ axes.
+**Proposition.** There is a positive diagonal $D_0$ constant on each paired set whose full real matrix centralizer equals the common centralizer of every $\mathrm{diag}(D,-D)$ with $D$ constant on the paired sets. Its positive joint eigenspaces have dimension two on the $s$ paired sets and dimension one on the remaining $j+b$ axes.
 
-**Proof.** Order the paired and unpaired sets by their first representative, indexed by $0\leq q<n-s$, and give the $q$-th set coefficient $n-s-q$. These coefficients are positive and distinct. Equality of two signed coefficients therefore forces the same sign and the same paired or unpaired set. The entrywise commutation equation with $\operatorname{diag}(D_0,-D_0)$ forces every matrix entry between distinct signed sets to vanish; this is exactly the condition for commuting with every such $D$. Each of the first $s$ sets consists of a representative and its distinct mirror, and every subsequent set is a singleton. $\square$
+**Proof.** Order the paired and unpaired sets by their first representative, indexed by $0\leq q<n-s$, and give the $q$-th set coefficient $n-s-q$. These coefficients are positive and distinct. Equality of two signed coefficients therefore forces the same sign and the same paired or unpaired set. The entrywise commutation equation with $\mathrm{diag}(D_0,-D_0)$ forces every matrix entry between distinct signed sets to vanish; this is exactly the condition for commuting with every such $D$. Each of the first $s$ sets consists of a representative and its distinct mirror, and every subsequent set is a singleton. $\square$
 
-**Proposition.** Let $R$ be any commutative real algebra, let $d_i>0$, and put $D=\operatorname{diag}(d_i)$. A matrix $M$ over $R$ is symplectic, orthogonal, and commutes with $\operatorname{diag}(D,-D)$ if and only if
+**Proposition.** Let $R$ be any commutative real algebra, let $d_i>0$, and put $D=\mathrm{diag}(d_i)$. A matrix $M$ over $R$ is symplectic, orthogonal, and commutes with $\mathrm{diag}(D,-D)$ if and only if
 $$
 M=\begin{pmatrix}A&0\\0&A\end{pmatrix},\qquad A^tA=I,\qquad AD=DA.
 $$
@@ -192,7 +192,7 @@ x_q=\begin{cases}\nu(H_q)/2,&q<s,\\ \nu(H_q),&q\geq s.\end{cases}
 $$
 For every split diagonal direction $D$, the same differential satisfies
 $$
-\nu(D)=\sum_q x_q\operatorname{tr}(D|_{E_q}),
+\nu(D)=\sum_q x_q\,\mathrm{tr}(D|_{E_q}),
 $$
 where $E_q$ is the actual $q$-th positive joint eigenspace. No nonvanishing condition on $\nu(H_q)$ is required.
 

@@ -22,7 +22,7 @@ lean:
 
 # 2.4 — Hermiticity and the Cartan twist
 
-**Statement.** For an irreducible module $X$ with real infinitesimal character, $X$ is Hermitian if and only if $X\simeq X^\theta$. In particular this holds if $\theta=\operatorname{Ad}(k)$ for some $k\in K$.
+**Statement.** For an irreducible module $X$ with real infinitesimal character, $X$ is Hermitian if and only if $X\simeq X^\theta$. In particular this holds if $\theta=\mathrm{Ad}(k)$ for some $k\in K$.
 
 **Reference.** [DM, Lemma 2.4], cited on p. 5. In the inner case the action of $k$ intertwines the representation and its twist.
 

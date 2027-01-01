@@ -42,16 +42,16 @@ $$
 $$
 with right translation $\pi(k)f(x)=f(xk)$ and its differential $d\pi$. Here smoothness on each finite-dimensional orbit span is understood in its canonical finite-dimensional topology.
 
-For $r=1,2$, let $\alpha_r:\mathfrak g_{\mathbb C}\to\operatorname{End}_{\mathbb C}(S)$ be a complex Lie algebra action, and let $D_r:\mathfrak p\to\operatorname{End}_{\mathbb C}(V)$ be a map. Suppose that, for every $k\in K$, $X\in\mathfrak g_{\mathbb C}$, $Z\in\mathfrak k$, $Y\in\mathfrak p$, $f\in S$, and $v,w\in V$,
+For $r=1,2$, let $\alpha_r:\mathfrak g_{\mathbb C}\to\mathrm{End}_{\mathbb C}(S)$ be a complex Lie algebra action, and let $D_r:\mathfrak p\to\mathrm{End}_{\mathbb C}(V)$ be a map. Suppose that, for every $k\in K$, $X\in\mathfrak g_{\mathbb C}$, $Z\in\mathfrak k$, $Y\in\mathfrak p$, $f\in S$, and $v,w\in V$,
 $$
-\pi(k)\alpha_r(X)f=\alpha_r(\operatorname{Ad}(k)X)\pi(k)f,\qquad
+\pi(k)\alpha_r(X)f=\alpha_r(\mathrm{Ad}(k)X)\pi(k)f,\qquad
 \alpha_r(d_KZ)=d\pi(Z),\qquad
 (\alpha_r(d_PY)f)(1)=D_r(Y)f(1),
 $$
 where real tangent vectors are included in their complexifications, and
 $$
 b(D_1(Y)v,w)+b(v,D_2(Y)w)
-=\operatorname{tr}(\operatorname{ad}_{\mathfrak p}Y)b(v,w).
+=\mathrm{tr}(\mathrm{ad}_{\mathfrak p}Y)b(v,w).
 $$
 Then, for a left Haar measure $\mu$ on $K$, the form
 $$
@@ -69,15 +69,15 @@ $$
 \kappa(g)=\Delta_P(g)^{1/2},\qquad
 \chi_\nu(g)=\kappa(g)\exp(\nu(\ell(g)))
 $$
-for $\nu\in\operatorname{Hom}_{\mathbb R}(\mathbb R^2,\mathbb C)$. The modular convention is $(R_g)_*\mu_P=\Delta_P(g)\mu_P$ for a left Haar measure $\mu_P$ on $P$, where $R_g(h)=hg$. Let $\sigma:\operatorname{Lie}(L)_{\mathbb C}\to\operatorname{End}_{\mathbb C}(V)$ be a Lie algebra representation whose real action preserves $b$. For $Y\in\mathfrak p$, put
+for $\nu\in\mathrm{Hom}_{\mathbb R}(\mathbb R^2,\mathbb C)$. The modular convention is $(R_g)_*\mu_P=\Delta_P(g)\mu_P$ for a left Haar measure $\mu_P$ on $P$, where $R_g(h)=hg$. Let $\sigma:\mathrm{Lie}(L)_{\mathbb C}\to\mathrm{End}_{\mathbb C}(V)$ be a Lie algebra representation whose real action preserves $b$. For $Y\in\mathfrak p$, put
 $$
-D_\nu(Y)=\sigma(dp(Y))+d\chi_\nu(Y)\operatorname{id}_V.
+D_\nu(Y)=\sigma(dp(Y))+d\chi_\nu(Y)\,\mathrm{id}_V.
 $$
 The preceding conclusion holds with $D_1=D_\nu$ and $D_2=D_{-\overline\nu}$. No topology or finite-dimensionality is imposed on $V$.
 
 **Proof.** Transport all six block maps from the preceding splitting theorem through the original general linear, parabolic and full orthogonal tangent equivalences. Each equivalence preserves the differential of the original matrix inclusion. Hence the four splitting identities and the zero compressed bracket hold on the original tangent algebras.
 
-The parabolic differential is injective, since its left inverse is the transported parabolic projection. Identify $\mathfrak p$ with its image in $\mathfrak g$ and transport the projections accordingly. Both the ambient general linear and compact orthogonal adjoint traces vanish. Put $W=\operatorname{Mat}_{D,A}(\mathbb R)$, and write $r_P:\mathfrak g\to\mathfrak p$, $r_W:\mathfrak g\to W$, and $i_W:W\to\mathfrak k$ for the transported maps. For $Y=\operatorname{Ad}(k)X$, compact covariance and the tangent decomposition give
+The parabolic differential is injective, since its left inverse is the transported parabolic projection. Identify $\mathfrak p$ with its image in $\mathfrak g$ and transport the projections accordingly. Both the ambient general linear and compact orthogonal adjoint traces vanish. Put $W=\mathrm{Mat}_{D,A}(\mathbb R)$, and write $r_P:\mathfrak g\to\mathfrak p$, $r_W:\mathfrak g\to W$, and $i_W:W\to\mathfrak k$ for the transported maps. For $Y=\mathrm{Ad}(k)X$, compact covariance and the tangent decomposition give
 $$
 (\alpha_r(X)f)(k)=D_r(r_PY)f(k)
 +\bigl(d\pi(i_Wr_WY)\pi(k)f\bigr)(1).
@@ -86,7 +86,7 @@ Apply the mixed compact Haar theorem with these maps and a basis of $W$. Its con
 
 For the normalized parameters, the verified differential formula gives
 $$
-2\operatorname{Re}d\kappa(Y)=\operatorname{tr}(\operatorname{ad}_{\mathfrak p}Y).
+2\,\mathrm{Re}\,d\kappa(Y)=\mathrm{tr}(\mathrm{ad}_{\mathfrak p}Y).
 $$
 The parameter terms for $\nu$ and $-\overline\nu$ cancel in the sesquilinear sum. The real Levi action preserves $b$, so the required mixed trace identity follows. $\square$
 

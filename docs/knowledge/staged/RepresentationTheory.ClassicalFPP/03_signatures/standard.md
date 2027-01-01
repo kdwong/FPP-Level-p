@@ -22,7 +22,7 @@ generality:
 
 # Normalized induced modules in the compact picture
 
-**Statement.** Let $P=MAN$ be a real parabolic and $\sigma$ tempered. Use the compact-finite module of normalized induction $I_P(\sigma,\nu)$. For a compact type $U$, evaluation at the identity identifies its multiplicity with $\operatorname{Hom}_{K_0\cap M}(U,\sigma)$. Real twists on $A$ leave this compact representation fixed.
+**Statement.** Let $P=MAN$ be a real parabolic and $\sigma$ tempered. Use the compact-finite module of normalized induction $I_P(\sigma,\nu)$. For a compact type $U$, evaluation at the identity identifies its multiplicity with $\mathrm{Hom}_{K_0\cap M}(U,\sigma)$. Real twists on $A$ leave this compact representation fixed.
 
 **Proof plan.**
 

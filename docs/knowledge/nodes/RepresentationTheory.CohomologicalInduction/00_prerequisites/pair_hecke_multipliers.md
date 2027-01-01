@@ -89,7 +89,7 @@ $$
 (u\otimes f)\cdot v=\sum_i uv_i\otimes a_i f,
 \quad \delta(v)=\sum_i v_i\otimes a_i.
 $$
-Here $(a_i f)(b)=f(a_i b)$ and $\delta$ is the adjoint coaction. Both operators descend to $\mathcal R(\mathfrak g,K)$, are linear in their parameters, commute with its left multiplication, and satisfy the composition laws for right actions. For $Y\in\operatorname{Lie}(K)$, the right operators satisfy $(x\cdot\iota(Y))\cdot f=x\cdot(\tau_Y*f)$ for all $x$ and $f\in C^*$, where $\tau_Y$ is the tangent functional at the identity and $\iota$ is the inclusion into $U(\mathfrak g)$. On the differential quotient the mixed identity is $(x\cdot f)\cdot v=\sum_i (x\cdot v_i)\cdot(a_i f)$. For a bialgebra homomorphism $r\colon C\to C'$, the pullback $r^*f=f\circ r$ commutes with coefficient multiplication in the sense that $a(r^*f)=r^*((r(a))f)$. The differential identity is compatible with pullback when the tangent functionals agree under $r^*$.
+Here $(a_i f)(b)=f(a_i b)$ and $\delta$ is the adjoint coaction. Both operators descend to $\mathcal R(\mathfrak g,K)$, are linear in their parameters, commute with its left multiplication, and satisfy the composition laws for right actions. For $Y\in\mathrm{Lie}(K)$, the right operators satisfy $(x\cdot\iota(Y))\cdot f=x\cdot(\tau_Y*f)$ for all $x$ and $f\in C^*$, where $\tau_Y$ is the tangent functional at the identity and $\iota$ is the inclusion into $U(\mathfrak g)$. On the differential quotient the mixed identity is $(x\cdot f)\cdot v=\sum_i (x\cdot v_i)\cdot(a_i f)$. For a bialgebra homomorphism $r\colon C\to C'$, the pullback $r^*f=f\circ r$ commutes with coefficient multiplication in the sense that $a(r^*f)=r^*((r(a))f)$. The differential identity is compatible with pullback when the tangent functionals agree under $r^*$.
 
 **Proof plan.**
 
@@ -117,9 +117,9 @@ $$
 $$
 Subtract this identity from $(\iota(Y)\otimes1)(u\otimes1)=\iota(Y)u\otimes1$. $\square$
 
-**Lemma.** Under the same hypotheses, suppose $\mathfrak g$ is finite-dimensional and has zero centre. For a complex point $p$ of $K$, let $e_p=1\otimes p$ denote its evaluation functional in the full realization, and write $D_Y=\iota(Y)\otimes1-1\otimes\tau_Y$. Then $e_pD_Y=D_{\operatorname{Ad}(p)Y}e_p$, where $\operatorname{Ad}(p)Y$ is the algebraic conjugate tangent vector.
+**Lemma.** Under the same hypotheses, suppose $\mathfrak g$ is finite-dimensional and has zero centre. For a complex point $p$ of $K$, let $e_p=1\otimes p$ denote its evaluation functional in the full realization, and write $D_Y=\iota(Y)\otimes1-1\otimes\tau_Y$. Then $e_pD_Y=D_{\mathrm{Ad}(p)Y}e_p$, where $\mathrm{Ad}(p)Y$ is the algebraic conjugate tangent vector.
 
-**Proof.** Since $a p=p(a)p$ as functionals, the ordered product by $e_p$ on the left applies the evaluated adjoint coaction to the enveloping factor. The identity for the included tangent map sends $\iota(Y)$ to $\iota(\operatorname{Ad}(p)Y)$. For the compact factor, conjugating $\tau_Y$ gives $p*\tau_Y*p^{-1}=\tau_{\operatorname{Ad}(p)Y}$. Subtract the two identities. $\square$
+**Proof.** Since $a p=p(a)p$ as functionals, the ordered product by $e_p$ on the left applies the evaluated adjoint coaction to the enveloping factor. The identity for the included tangent map sends $\iota(Y)$ to $\iota(\mathrm{Ad}(p)Y)$. For the compact factor, conjugating $\tau_Y$ gives $p*\tau_Y*p^{-1}=\tau_{\mathrm{Ad}(p)Y}$. Subtract the two identities. $\square$
 
 **Lemma.** On the weak tensor space $U(\mathfrak g)\otimes\mathcal R(K)$, equip the first factor with the adjoint coaction and the second with the coaction of the left regular compact module. Left multiplication by $1\otimes f$ for $f\in\mathcal R(K)$ is contraction of the tensor coaction by $f$. The inclusion into the full convolution tensor space preserves multiplication and intertwines each algebraic point action with left multiplication by its evaluation functional.
 
@@ -134,7 +134,7 @@ For each $a$ choose a compact left identity $1\otimes e$ on $a$. Then $D_Y a=(D_
 **Corollary.** Under the same hypotheses, the compact differential ideal is spanned over $\mathbb C$ by the elements
 $$
 \bigl(D_Y(1\otimes f)\bigr)(u\otimes 1),
-\qquad Y\in\operatorname{Lie}(K),\ f\in\mathcal R(K),\ u\in U(\mathfrak g).
+\qquad Y\in\mathrm{Lie}(K),\ f\in\mathcal R(K),\ u\in U(\mathfrak g).
 $$
 Here right multiplication by $u\otimes1$ is taken in the full convolution realization and preserves the embedded weak Hecke algebra.
 

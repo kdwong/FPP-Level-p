@@ -34,17 +34,17 @@ verification:
 
 # Normalized parabolic evaluation in stages
 
-**Definition.** For a real Lie group $H$, put $\mathfrak h_{\mathbb C}=\mathbb C\otimes_{\mathbb R}\operatorname{Lie}(H)$. If $p:P\to L$ is a smooth homomorphism, $\chi:P\to\mathbb C^\times$ is a smooth character and $\tau:\mathfrak l_{\mathbb C}\to\operatorname{End}_{\mathbb C}(U)$ is a Lie algebra representation, define the normalized inducing action by
+**Definition.** For a real Lie group $H$, put $\mathfrak h_{\mathbb C}=\mathbb C\otimes_{\mathbb R}\,\mathrm{Lie}(H)$. If $p:P\to L$ is a smooth homomorphism, $\chi:P\to\mathbb C^\times$ is a smooth character and $\tau:\mathfrak l_{\mathbb C}\to\mathrm{End}_{\mathbb C}(U)$ is a Lie algebra representation, define the normalized inducing action by
 $$
-N(p,\chi,\tau)(X)=\tau(dp_{\mathbb C}X)+d\chi_{\mathbb C}(X)\operatorname{id}_U.
+N(p,\chi,\tau)(X)=\tau(dp_{\mathbb C}X)+d\chi_{\mathbb C}(X)\,\mathrm{id}_U.
 $$
-Here $d\chi$ uses the canonical identification $\operatorname{Lie}(\mathbb C^\times)=\mathbb C$, and the subscript $\mathbb C$ denotes complex-linear extension of a differential.
+Here $d\chi$ uses the canonical identification $\mathrm{Lie}(\mathbb C^\times)=\mathbb C$, and the subscript $\mathbb C$ denotes complex-linear extension of a differential.
 
 **Theorem.** Let $R,P,Q,L$ be real Lie groups and let $j:R\to P$, $p:P\to L$, $r:R\to Q$ and $i:Q\to L$ be smooth homomorphisms satisfying $pj=ir$. Let $\chi:P\to\mathbb C^\times$ be a smooth character. Let $U,V$ be complex vector spaces with Lie algebra representations $\tau$ of $\mathfrak l_{\mathbb C}$ and $\eta$ of $\mathfrak q_{\mathbb C}$. Suppose that a complex-linear map $F:U\to V$ satisfies
 $$
 F\bigl(\tau(1\otimes di(Y))u\bigr)
 =\eta(1\otimes Y)F(u)
-\qquad(Y\in\operatorname{Lie}(Q),\ u\in U).
+\qquad(Y\in\mathrm{Lie}(Q),\ u\in U).
 $$
 Then, for every $X\in\mathfrak r_{\mathbb C}$ and $u\in U$,
 $$
@@ -56,7 +56,7 @@ In particular, fix identifications $J\simeq A\sqcup D$ and $D\simeq B\sqcup C$ o
 $$
 \chi_R=(\chi_P\circ j)(\psi_Q\circ r).
 $$
-If $\sigma$ is a representation of $(\operatorname{Lie}L_f)_{\mathbb C}$ and $F$ satisfies the displayed evaluation identity with $\eta=N(q,\psi_Q,\sigma)$, then
+If $\sigma$ is a representation of $(\mathrm{Lie}\,L_f)_{\mathbb C}$ and $F$ satisfies the displayed evaluation identity with $\eta=N(q,\psi_Q,\sigma)$, then
 $$
 F\bigl(N(p,\chi_P,\tau)(dj_{\mathbb C}X)u\bigr)
 =N(qr,\chi_R,\sigma)(X)F(u)
@@ -64,12 +64,12 @@ F\bigl(N(p,\chi_P,\tau)(dj_{\mathbb C}X)u\bigr)
 $$
 For the original inclusions of $R$ and $K=\mathrm O(\mathbb R^J)$, their tangent images span the original ambient Lie algebra:
 $$
-d\iota_R(\operatorname{Lie}R)+d\iota_K(\operatorname{Lie}K)
-=\operatorname{Lie}(\mathrm{GL}(\mathbb R^J)).
+d\iota_R(\mathrm{Lie}\,R)+d\iota_K(\mathrm{Lie}\,K)
+=\mathrm{Lie}(\mathrm{GL}(\mathbb R^J)).
 $$
 Empty blocks and all orthogonal components are included. No topology is required on the coefficient spaces.
 
-**Proof.** The chain rule gives $dp\,dj=di\,dr$ and $d(\chi\circ j)=d\chi\,dj$. For $Y\in\operatorname{Lie}(R)$, the assumed identity and linearity of $F$ therefore give
+**Proof.** The chain rule gives $dp\,dj=di\,dr$ and $d(\chi\circ j)=d\chi\,dj$. For $Y\in\mathrm{Lie}(R)$, the assumed identity and linearity of $F$ therefore give
 $$
 \begin{aligned}
 F\bigl(N(p,\chi,\tau)(1\otimes dj(Y))u\bigr)

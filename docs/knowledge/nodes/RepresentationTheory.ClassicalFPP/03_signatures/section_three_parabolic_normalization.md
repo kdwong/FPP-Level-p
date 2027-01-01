@@ -37,7 +37,7 @@ verification:
   alignment: aligned
 ---
 
-**Theorem.** Let $P$ be a finite-dimensional real Lie group admitting a smooth linear representation with injective differential. Suppose $P=N\rtimes L$, where $N$ is the group of real points of a smooth affine unipotent algebraic group. The specified inclusions of $N$ and $L$ give a homeomorphism $N\times L\to P$ by multiplication, and the conjugation automorphisms of $N$ and their inverses are smooth. Write $\mathfrak r=\operatorname{Lie}(P)$ and $\mathfrak n=\operatorname{Lie}(N)$, identifying $\mathfrak n$ with its image in $\mathfrak r$. Let $\delta_P$ be the Haar modular character and put $\kappa=\delta_P^{1/2}$, using the positive square root.
+**Theorem.** Let $P$ be a finite-dimensional real Lie group admitting a smooth linear representation with injective differential. Suppose $P=N\rtimes L$, where $N$ is the group of real points of a smooth affine unipotent algebraic group. The specified inclusions of $N$ and $L$ give a homeomorphism $N\times L\to P$ by multiplication, and the conjugation automorphisms of $N$ and their inverses are smooth. Write $\mathfrak r=\mathrm{Lie}(P)$ and $\mathfrak n=\mathrm{Lie}(N)$, identifying $\mathfrak n$ with its image in $\mathfrak r$. Let $\delta_P$ be the Haar modular character and put $\kappa=\delta_P^{1/2}$, using the positive square root.
 
 Let $X_a\in\mathfrak r$ satisfy $\exp_P X_a\in Z(L)$. Fix a real basis $(n_i)_{i\in I}$ of $\mathfrak n$ and real numbers $\lambda_i$ such that
 $$[X_a,n_i]=\lambda_i n_i\qquad(i\in I).$$
@@ -45,7 +45,7 @@ Then
 $$d\kappa(X_a)=\frac12\sum_{i\in I}\lambda_i.$$
 
 Suppose, in addition, that $\mathfrak m\subseteq\mathfrak r$ is a Lie subalgebra, that $j:C\to P$ is a smooth homomorphism from a compact Lie group, and that
-$$\mathfrak m\subseteq dj(\operatorname{Lie}C)+[\mathfrak m,\mathfrak m].$$
+$$\mathfrak m\subseteq dj(\mathrm{Lie}\,C)+[\mathfrak m,\mathfrak m].$$
 Suppose there exist $H\in\mathfrak r$ and nonzero real numbers $\gamma_i$ with $[H,n_i]=\gamma_i n_i$. For every $Y_m\in\mathfrak m$ and $Y_n\in\mathfrak n$,
 $$d\kappa(Y_m+X_a+Y_n)=\frac12\sum_{i\in I}\lambda_i.$$
 If the basis consists of restricted-root vectors, then each restricted root occurs in this sum according to the dimension of its root space. Thus the sum is $\rho_P(X_a)$, where $\rho_P$ is the half-sum of the nilradical restricted roots, with multiplicities.
@@ -56,7 +56,7 @@ The half-modular character is positive, so its differential is real. Evaluating 
 
 The scalar Lie algebra character $d\kappa$ vanishes on brackets. Thus
 $$0=d\kappa([H,n_i])=\gamma_i d\kappa(n_i),$$
-and $d\kappa$ vanishes on $\mathfrak n$. The half-modular character is trivial on every compact group image. Consequently its differential vanishes on $dj(\operatorname{Lie}C)$ and on $[\mathfrak m,\mathfrak m]$, hence on $\mathfrak m$. Additivity proves the second equality. $\square$
+and $d\kappa$ vanishes on $\mathfrak n$. The half-modular character is trivial on every compact group image. Consequently its differential vanishes on $dj(\mathrm{Lie}\,C)$ and on $[\mathfrak m,\mathfrak m]$, hence on $\mathfrak m$. Additivity proves the second equality. $\square$
 
 **Theorem.** In normalized parabolic induction, use the actual half-modular character, the specified Levi retraction, and the logarithmic split homomorphism. Let $Y=Y_m+Y_a+Z-\theta Z$ be the prescribed tangent decomposition, put $W_Y=Z+\theta Z$, and write a compact vector as $w(k)=\phi(k^{-1}w)$. With the nilradical weight basis and Levi conditions of the preceding theorem, the inducing differential and the compact action have the formulas
 $$d\delta_\nu(Y_m+Y_a+2Z)=\sigma(Y_m)+(\nu+\rho_P)(Y_a),$$

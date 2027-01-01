@@ -30,7 +30,7 @@ verification:
 
 **Lemma.** Let $(\mathfrak h,H)\subseteq(\mathfrak g,H)$ be compatible algebraic pairs at fixed compact group. For an algebraic $(\mathfrak h,H)$-module $Z$ there is an isomorphism
 $$
-\left(\operatorname{Ind}_{\mathfrak h}^{\mathfrak g}Z\right)_{(\mathfrak g,H)}\simeq Z_{(\mathfrak h,H)}
+\left(\mathrm{Ind}_{\mathfrak h}^{\mathfrak g}Z\right)_{(\mathfrak g,H)}\simeq Z_{(\mathfrak h,H)}
 $$
 natural in $Z$. It sends the class of the inducing vector $[1\otimes z]$ to the coinvariant class of $z$.
 

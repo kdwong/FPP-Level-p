@@ -35,7 +35,7 @@ verification:
 
 # Genuine compact Spin weights and shifted-norm bounds
 
-**Theorem.** Let $N\ge1$, put $r=\lfloor N/2\rfloor$, and let $K=\operatorname{Spin}(N)$ be the compact Spin group for the quadratic form $-\sum_{j=1}^N x_j^2$. Let $V$ be a finite-dimensional complex vector space and let $\pi$ be a smooth representation of $K$ on $V$. Suppose that $\pi$ is genuine, meaning $\pi(-1)=-\operatorname{id}_V$.
+**Theorem.** Let $N\ge1$, put $r=\lfloor N/2\rfloor$, and let $K=\mathrm{Spin}(N)$ be the compact Spin group for the quadratic form $-\sum_{j=1}^N x_j^2$. Let $V$ be a finite-dimensional complex vector space and let $\pi$ be a smooth representation of $K$ on $V$. Suppose that $\pi$ is genuine, meaning $\pi(-1)=-\mathrm{id}_V$.
 
 Choose oriented consecutive coordinate planes. Let $\gamma_i(t)$ be the lift, based at the identity, of rotation through angle $t$ in the $i$-th plane, and put $J_i=\gamma_i'(0)$ and $H_i=iJ_i$ in the complexified Lie algebra. Every eigenvalue of $i\,d\pi(J_i)$ is an odd half-integer. A highest weight $\mu=(\mu_1,\ldots,\mu_r)\in\mathbb C^r$ means that a nonzero joint eigenvector with these eigenvalues is annihilated by every positive-root operator. Every such highest weight is real and satisfies
 

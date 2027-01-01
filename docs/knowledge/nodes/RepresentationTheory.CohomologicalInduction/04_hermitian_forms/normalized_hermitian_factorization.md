@@ -82,7 +82,7 @@ verification:
 **Theorem.** Let $\mathfrak q=\mathfrak l\oplus\mathfrak u$ be a proper $\theta$-stable parabolic, $\overline{\mathfrak q}$ its opposite, and $M\subset K$ the complexified compact Levi and maximal compact groups. Assume that complex points separate the coordinate algebras of $K$ and $M$. For an algebraic $(\mathfrak l,M)$-module $Z$, put $Z^\#=Z\otimes\det\mathfrak u$ and inflate it through the Levi projections. Write
 $$
 I=U(\mathfrak g)\otimes_{U(\overline{\mathfrak q})}Z^\#,\qquad
-C=\operatorname{Coind}_{(\mathfrak q,M)}^{(\mathfrak g,M)}Z^\#,\qquad
+C=\mathrm{Coind}_{(\mathfrak q,M)}^{(\mathfrak g,M)}Z^\#,\qquad
 W=U(\mathfrak k)\otimes_{U(\overline{\mathfrak q}\cap\mathfrak k)}Z^\# .
 $$
 Let $F:I\to C$ be the canonical parabolic comparison to rational coinduction and $i:W\hookrightarrow I|_{\mathfrak k}$ the map $a\otimes z\mapsto a(1\otimes z)$. For $\mathfrak a=\mathfrak g,\mathfrak k$ let $\Gamma_{\mathfrak a,M}^K$ be the right adjoint of restriction from $(\mathfrak a,K)$ to $(\mathfrak a,M)$. Set $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$ and $X=R^S\Gamma_{\mathfrak g,M}^K(C)$. Under the restriction isomorphism for its target, the bottom-layer morphism is
@@ -94,8 +94,8 @@ $$
 Suppose further that the adjoint action is defined over the given real form and that $\mathcal O(K)$ and $\mathcal O(M)$ are direct sums of finite-dimensional subcoalgebras with $\mathbb C\,1$ as a summand. Suppose $Z$ is irreducible of infinitesimal character $\lambda$ and carries a nondegenerate invariant Hermitian form. If
 $$
 \begin{aligned}
-\dim_{\mathbb C}\operatorname{Hom}_M(T,Z)&<\infty&& (T\text{ finite-dimensional rational}),\\
-\operatorname{Re}\langle\lambda+\rho(\mathfrak u),\alpha^\vee\rangle&\ge0&&(\alpha\in\Delta(\mathfrak u)),
+\dim_{\mathbb C}\,\mathrm{Hom}_M(T,Z)&<\infty&& (T\text{ finite-dimensional rational}),\\
+\mathrm{Re}\,\langle\lambda+\rho(\mathfrak u),\alpha^\vee\rangle&\ge0&&(\alpha\in\Delta(\mathfrak u)),
 \end{aligned}
 $$
 where $\rho(\mathfrak u)$ is the half-sum of the nilradical roots, then

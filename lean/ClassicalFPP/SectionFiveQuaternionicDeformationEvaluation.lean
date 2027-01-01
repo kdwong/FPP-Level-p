@@ -50,7 +50,7 @@ private local instance : (quaternionicResidualOrdinaryLeviPair s m d).Presentati
   quaternionicResidualOrdinaryLeviPresentation s m d
 
 /-- The differential includes precisely the degree compensation of the
-original inducing coefficient $\sigma_{\lambda_i}\operatorname{Nrd}^{x_i}$. -/
+original inducing coefficient $\sigma_{\lambda_i}\,\mathrm{Nrd}^{x_i}$. -/
 theorem quaternionicResidualOrdinaryStandardParameters_differential
     (x : Fin s → ℝ) (X : q) :
     (χ x).differential X =

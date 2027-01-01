@@ -35,12 +35,12 @@ verification:
 **Theorem.** Let $(\mathfrak g,K)$ be the algebraic pair of a real semisimple Lie algebra, with $K$ the complexified maximal compact group. Fix a proper $\theta$-stable parabolic $\mathfrak q=\mathfrak l\oplus\mathfrak u$, and let $M$ be its compact Levi subgroup in $K$. Write $\mathcal C(\mathfrak a,H)$ for the category of algebraic $(\mathfrak a,H)$-modules. For $Z\in\mathcal C(\mathfrak l,M)$ set
 $$
 Z^\#=Z\otimes\bigwedge^{\dim\mathfrak u}\mathfrak u,\qquad
-C_{\mathfrak q}(Z)=\operatorname{Coind}_{(\mathfrak q,M)}^{(\mathfrak g,M)}Z^\# .
+C_{\mathfrak q}(Z)=\mathrm{Coind}_{(\mathfrak q,M)}^{(\mathfrak g,M)}Z^\# .
 $$
-Here $\mathfrak u$ acts trivially on $Z^\#$, and $\operatorname{Coind}$ is the right adjoint of restriction along $\mathfrak q\hookrightarrow\mathfrak g$. Let $\Gamma_M^K$ be the right adjoint of restriction from $\mathcal C(\mathfrak g,K)$ to $\mathcal C(\mathfrak g,M)$. There exists an injective resolution $0\to C_{\mathfrak q}(Z)\to I^0\to I^1\to\cdots$ in $\mathcal C(\mathfrak g,M)$. For each $n\ge0$, the normalized cohomologically induced module is realized in $\mathcal C(\mathfrak g,K)$ by
+Here $\mathfrak u$ acts trivially on $Z^\#$, and $\mathrm{Coind}$ is the right adjoint of restriction along $\mathfrak q\hookrightarrow\mathfrak g$. Let $\Gamma_M^K$ be the right adjoint of restriction from $\mathcal C(\mathfrak g,K)$ to $\mathcal C(\mathfrak g,M)$. There exists an injective resolution $0\to C_{\mathfrak q}(Z)\to I^0\to I^1\to\cdots$ in $\mathcal C(\mathfrak g,M)$. For each $n\ge0$, the normalized cohomologically induced module is realized in $\mathcal C(\mathfrak g,K)$ by
 $$
 \mathcal R_{\mathfrak q}^{\,n}(Z)=H^n(\Gamma_M^K I^\bullet)
-=\frac{\ker(\Gamma_M^K d^n)}{\operatorname{im}(\Gamma_M^K d^{n-1})},
+=\frac{\ker(\Gamma_M^K d^n)}{\mathrm{im}(\Gamma_M^K d^{n-1})},
 \qquad I^{-1}=0 .
 $$
 

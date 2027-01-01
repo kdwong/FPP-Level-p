@@ -3,7 +3,7 @@
 [Results and proofs](../../CohomologicalInduction.md#results-and-proofs) · [All subjects](../README.md) · [Catalogue](../../CohomologicalInduction/README.md)
 
 Assume the [proper parabolic hypotheses](../ParabolicPairs/).
-Write $J=K\cap L$, $\mathfrak j=\operatorname{Lie}(J)$,
+Write $J=K\cap L$, $\mathfrak j=\mathrm{Lie}(J)$,
 $S=\dim(\mathfrak u\cap\mathfrak k)$ and $W=\mathfrak k/\mathfrak j$.
 Write $\Pi$ and $\Gamma$ for the
 [two compact functors](../CompactFunctors/) from $(\mathfrak g,J)$ to $(\mathfrak g,K)$.

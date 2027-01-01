@@ -99,10 +99,10 @@ generality:
 
 # The real-plane component
 
-Let $M=\operatorname{Mat}_{3\times3}(\mathbb C)$, with indices $0,1,2$, and let $E_{ab}$ denote the standard matrix units. Put
+Let $M=\mathrm{Mat}_{3\times3}(\mathbb C)$, with indices $0,1,2$, and let $E_{ab}$ denote the standard matrix units. Put
 $$
 \mathfrak g=\mathfrak{so}_3(\mathbb C),\qquad
-S=\{Y\in M:Y^{\mathsf T}=Y,\ \operatorname{tr}(Y)=0\}.
+S=\{Y\in M:Y^{\mathsf T}=Y,\ \mathrm{tr}(Y)=0\}.
 $$
 The action of $\mathfrak g$ on $S$ is $X\cdot Y=XY-YX$. Write
 $$
@@ -178,7 +178,7 @@ Hq=2(k+1)q,\qquad Eq=4k(v_2\otimes v)-4k(v_2\otimes v)=0.
 $$
 The preceding lemma proves irreducibility. The two weights $2k$ and $-2k$ occur at lowering indices $1$ and $2k+1$, respectively; both indices lie between $0$ and $2k+2$. Each therefore has multiplicity one. The remaining two specified weights lie outside the interval $[-2k-2,2k+2]$. Their weight spaces are zero. $\square$
 
-For every $\mathfrak g$-representation $U$, write $\rho_U:\mathfrak g\to\operatorname{End}_{\mathbb C}(U)$ for its action and define its orthogonal Casimir by
+For every $\mathfrak g$-representation $U$, write $\rho_U:\mathfrak g\to\mathrm{End}_{\mathbb C}(U)$ for its action and define its orthogonal Casimir by
 $$
 C_U=-\bigl(\rho_U(A)^2+\rho_U(B)^2+\rho_U(C)^2\bigr).
 $$
@@ -219,17 +219,17 @@ $$
 \mathfrak p=\{X\in M:X_{02}=X_{12}=0\},\qquad
 \mathfrak n=\mathbb C E_{20}+\mathbb C E_{21}.
 $$
-For $X\in\mathfrak p$, let $A_X$ be its upper left $2\times2$ block and put $c_X=X_{22}$. Given a Lie algebra representation $\sigma:\mathfrak{gl}_2(\mathbb C)\to\operatorname{End}_{\mathbb C}(D)$ and $x,t\in\mathbb C$, define the normalized inflated action by
+For $X\in\mathfrak p$, let $A_X$ be its upper left $2\times2$ block and put $c_X=X_{22}$. Given a Lie algebra representation $\sigma:\mathfrak{gl}_2(\mathbb C)\to\mathrm{End}_{\mathbb C}(D)$ and $x,t\in\mathbb C$, define the normalized inflated action by
 $$
 \delta_{x,t}(X)=\sigma(A_X)+
-\left(t\operatorname{tr}(A_X)+xc_X+
-\frac12\operatorname{tr}(\operatorname{ad}(X)|_{\mathfrak n})\right)1_D.
+\left(t\,\mathrm{tr}(A_X)+xc_X+
+\frac12\,\mathrm{tr}(\mathrm{ad}(X)|_{\mathfrak n})\right)1_D.
 $$
 For $Y\in S$, put $W_Y=-Y_{02}B-Y_{12}C$ and $a_Y=Y+W_Y\in\mathfrak p$.
 
 **Lemma.** The map $\delta_{x,t}$ is a Lie algebra representation. For every $Y\in S$,
 $$
-\frac12\operatorname{tr}(\operatorname{ad}(a_Y)|_{\mathfrak n})=\frac32Y_{22},
+\frac12\,\mathrm{tr}(\mathrm{ad}(a_Y)|_{\mathfrak n})=\frac32Y_{22},
 $$
 $$
 \delta_{x,t}(a_Y)=\sigma\!\begin{pmatrix}Y_{00}&Y_{01}\\ Y_{10}&Y_{11}\end{pmatrix}
@@ -237,9 +237,9 @@ $$
 $$
 Replacing $t$ by $-t$ gives the relative parameter $x+t$.
 
-**Proof.** In the ordered basis $E_{20},E_{21}$ of $\mathfrak n$, the adjoint action of $X$ is $c_X1-A_X^{\mathsf T}$. Its trace is $2c_X-\operatorname{tr}(A_X)$. The block projection and this adjoint action preserve brackets. The three scalar functionals in the definition of $\delta_{x,t}$ vanish on commutators; hence $\delta_{x,t}$ preserves brackets.
+**Proof.** In the ordered basis $E_{20},E_{21}$ of $\mathfrak n$, the adjoint action of $X$ is $c_X1-A_X^{\mathsf T}$. Its trace is $2c_X-\mathrm{tr}(A_X)$. The block projection and this adjoint action preserve brackets. The three scalar functionals in the definition of $\delta_{x,t}$ vanish on commutators; hence $\delta_{x,t}$ preserves brackets.
 
-The upper left block of $a_Y$ equals that of $Y$, its last diagonal entry is $Y_{22}$, and tracelessness gives $\operatorname{tr}(A_{a_Y})=-Y_{22}$. Thus the adjoint trace is $3Y_{22}$. Substitution gives the formula. $\square$
+The upper left block of $a_Y$ equals that of $Y$, its last diagonal entry is $Y_{22}$, and tracelessness gives $\mathrm{tr}(A_{a_Y})=-Y_{22}$. Thus the adjoint trace is $3Y_{22}$. Substitution gives the formula. $\square$
 
 Suppose, in addition, that $D$ is a representation $\rho_D$ of $\mathfrak{sl}_2(\mathbb C)$. Define
 $$
@@ -296,7 +296,7 @@ $$
 fe^{n+1}d_+=-(n+1)(k+n)e^n d_+,\qquad
 ef^{n+1}d_-=-(n+1)(k+n)f^n d_-.
 $$
-The generation assumption therefore implies that the two strings span $D$. Since $k>0$, all the displayed eigenvalues are pairwise distinct. An eigenvector of $h$ with eigenvalue $\xi$ satisfying $-k\leq\operatorname{Re}\xi\leq k$ consequently belongs to $\mathbb C d_++\mathbb C d_-$; only the two initial string positions can contribute.
+The generation assumption therefore implies that the two strings span $D$. Since $k>0$, all the displayed eigenvalues are pairwise distinct. An eigenvector of $h$ with eigenvalue $\xi$ satisfying $-k\leq\mathrm{Re}\,\xi\leq k$ consequently belongs to $\mathbb C d_++\mathbb C d_-$; only the two initial string positions can contribute.
 
 The vectors $F^n v$, for $0\leq n\leq2k$, span $W$. The Cartan identity gives
 $$
@@ -325,7 +325,7 @@ Every $H$-weight of $T$ belongs to $[-2k-2,2k+2]$. Thus, for every $H$-weight ve
 
 Extend $\rho_D$ to the plane algebra with zero infinitesimal central character by
 $$
-\sigma(X)=\rho_D\!\left(X-\frac12\operatorname{tr}(X)1_2\right)
+\sigma(X)=\rho_D\!\left(X-\frac12\,\mathrm{tr}(X)1_2\right)
 \qquad\bigl(X\in\mathfrak{gl}_2(\mathbb C)\bigr).
 $$
 Define the full normalized inducing evaluation $\mathcal E_{x,t}:S\otimes W\to D$ by
@@ -358,7 +358,7 @@ $$
 
 **Lemma.** For every $Y\in S$,
 $$
-\frac12\operatorname{tr}(\operatorname{ad}(\overline a_Y)|_{\overline{\mathfrak n}})
+\frac12\,\mathrm{tr}(\mathrm{ad}(\overline a_Y)|_{\overline{\mathfrak n}})
 =-\frac32Y_{22}.
 $$
 Under the preceding generation and Cartan hypotheses,
@@ -367,7 +367,7 @@ $$
 =\left(x-t-\frac{k+1}{2}\right)\Phi_0|_T.
 $$
 
-**Proof.** In the basis $E_{02},E_{12}$, the adjoint action of $X\in\overline{\mathfrak p}$ is $A_X-c_X1_2$. Its trace is $\operatorname{tr}(A_X)-2c_X$. At $\overline a_Y$, the upper block equals that of $Y$, while $c_{\overline a_Y}=Y_{22}$ and $\operatorname{tr}(A_{\overline a_Y})=-Y_{22}$. This proves the half-trace formula. The opposite compact contribution is $-W_Y$, so the same tensor Casimir identity gives
+**Proof.** In the basis $E_{02},E_{12}$, the adjoint action of $X\in\overline{\mathfrak p}$ is $A_X-c_X1_2$. Its trace is $\mathrm{tr}(A_X)-2c_X$. At $\overline a_Y$, the upper block equals that of $Y$, while $c_{\overline a_Y}=Y_{22}$ and $\mathrm{tr}(A_{\overline a_Y})=-Y_{22}$. This proves the half-trace formula. The opposite compact contribution is $-W_Y$, so the same tensor Casimir identity gives
 $$
 \overline{\mathcal E}_{x,t}
 =B+\left(x-t-\frac32\right)\Phi_0+\frac12\Phi_0\Omega.
@@ -399,11 +399,11 @@ Consequently, if $f(Fz)=0$, reflection equivariance gives $a f(F^{2k+1}z)=0$. Al
 
 The $h$-eigenspace in $D$ of weight $k$ is the line $\mathbb C d_+$. Therefore, for every $f\in\mathcal J$, there is a scalar $c$ such that $f(Fz)=c\psi(Fz)$. The map $f-c\psi$ belongs to $\mathcal J$ and vanishes on $Fz$, so the preceding argument gives $f=c\psi$. Since $\psi\ne0$, the dimension is one. $\square$
 
-Let $K$ be a connected finite-dimensional real Lie group, let $\rho$ be a smooth representation of $K$ on a finite-dimensional complex vector space $V$, and identify $\operatorname{Lie}(K)\otimes_{\mathbb R}\mathbb C$ with $\mathfrak g$ by a Lie algebra isomorphism. Regard $V$ as a $\mathfrak g$-representation through the complexified orbit differential of $\rho$.
+Let $K$ be a connected finite-dimensional real Lie group, let $\rho$ be a smooth representation of $K$ on a finite-dimensional complex vector space $V$, and identify $\mathrm{Lie}(K)\otimes_{\mathbb R}\mathbb C$ with $\mathfrak g$ by a Lie algebra isomorphism. Regard $V$ as a $\mathfrak g$-representation through the complexified orbit differential of $\rho$.
 
 **Lemma.** Every $\mathfrak g$-invariant subspace of $V$ is invariant under the original action of $K$, and the restricted representation is smooth. Every complex-linear map between two such representations that intertwines the complexified orbit differentials also intertwines the original group actions.
 
-**Proof.** Let $N\subseteq V$ be $\mathfrak g$-invariant. Then $d\rho(X)N\subseteq N$ for every $X\in\operatorname{Lie}(K)$. Since $N$ is finite-dimensional, $N$ is closed. The exponential series therefore gives
+**Proof.** Let $N\subseteq V$ be $\mathfrak g$-invariant. Then $d\rho(X)N\subseteq N$ for every $X\in\mathrm{Lie}(K)$. Since $N$ is finite-dimensional, $N$ is closed. The exponential series therefore gives
 $$
 \exp(d\rho(X))N\subseteq N.
 $$
@@ -411,20 +411,20 @@ The identity $\rho(\exp X)=\exp(d\rho(X))$ and the fact that a connected Lie gro
 
 For the assertion about a map $f:V\to V'$, its graph is invariant under the orbit differential of the direct-sum representation. The first assertion implies invariance of the graph under $K$, which is precisely $f\rho(k)=\rho'(k)f$ for every $k\in K$. $\square$
 
-Suppose now that $C$ is a Lie group, that $\tau$ is a smooth representation of $C$ on $U$, and that $\rho$ is a representation of $C$ on $D$ for which every vector belongs to a finite-dimensional smooth $C$-invariant subspace. Write $d\tau$ and $d\rho$ for their orbit differentials; the latter is defined on each such finite-dimensional invariant subspace. Suppose that $Z\in\operatorname{Lie}(C)$ and $r\in C$ satisfy
+Suppose now that $C$ is a Lie group, that $\tau$ is a smooth representation of $C$ on $U$, and that $\rho$ is a representation of $C$ on $D$ for which every vector belongs to a finite-dimensional smooth $C$-invariant subspace. Write $d\tau$ and $d\rho$ for their orbit differentials; the latter is defined on each such finite-dimensional invariant subspace. Suppose that $Z\in\mathrm{Lie}(C)$ and $r\in C$ satisfy
 $$
 d\tau(Z)=\frac{i}{2}H,\qquad d\rho(Z)=ih,\qquad
-\operatorname{Ad}(r)Z=-Z.
+\mathrm{Ad}(r)Z=-Z.
 $$
 Here $H$ and $h$ act on $U$ and $D$, respectively, by the representations already fixed.
 
-**Proposition.** If $\operatorname{Hom}_C(U,D)$ contains a nonzero map $\psi$, then
+**Proposition.** If $\mathrm{Hom}_C(U,D)$ contains a nonzero map $\psi$, then
 $$
-\operatorname{Hom}_C(U,D)=\mathbb C\psi,
-\qquad \dim_{\mathbb C}\operatorname{Hom}_C(U,D)=1.
+\mathrm{Hom}_C(U,D)=\mathbb C\psi,
+\qquad \dim_{\mathbb C}\,\mathrm{Hom}_C(U,D)=1.
 $$
 
-**Proof.** Differentiating the equivariance of any $f\in\operatorname{Hom}_C(U,D)$ at $Z$ gives $fH=2hf$. Put $R_U=\tau(r)$ and $R_D=\rho(r)$. The adjoint identity and differentiation of conjugation give $R_UH=-HR_U$, while group equivariance gives $fR_U=R_Df$. Hence every group intertwiner belongs to the joint space $\mathcal J$ of the preceding lemma.
+**Proof.** Differentiating the equivariance of any $f\in\mathrm{Hom}_C(U,D)$ at $Z$ gives $fH=2hf$. Put $R_U=\tau(r)$ and $R_D=\rho(r)$. The adjoint identity and differentiation of conjugation give $R_UH=-HR_U$, while group equivariance gives $fR_U=R_Df$. Hence every group intertwiner belongs to the joint space $\mathcal J$ of the preceding lemma.
 
 The proof of that lemma shows that a member of $\mathcal J$ vanishing on $Fz$ is zero. Thus $\psi\ne0$ implies $\psi(Fz)\ne0$. The lemma now gives $f\in\mathbb C\psi$ for every group intertwiner $f$. Conversely, every scalar multiple of $\psi$ is a group intertwiner. This proves both assertions. $\square$
 
@@ -458,7 +458,7 @@ $$
 $$
 Division by the nonzero scalar $u+\kappa$ proves the conclusion. $\square$
 
-The projected intertwining identity in this proposition follows from the usual normalization whenever the following action identities hold. Suppose that $T_0:W\to\mathcal I$ is complex-linear and that $\Gamma_+,\Gamma_-:S\to\operatorname{End}_{\mathbb C}(\mathcal I)$ are complex-linear maps satisfying
+The projected intertwining identity in this proposition follows from the usual normalization whenever the following action identities hold. Suppose that $T_0:W\to\mathcal I$ is complex-linear and that $\Gamma_+,\Gamma_-:S\to\mathrm{End}_{\mathbb C}(\mathcal I)$ are complex-linear maps satisfying
 $$
 A\Gamma_+(Y)=\Gamma_-(Y)A\quad(Y\in S),\qquad AT_0=T_0.
 $$

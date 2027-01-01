@@ -35,7 +35,7 @@ verification:
 
 # Algebraic pair action on the quotient exterior powers
 
-**Statement.** Let $\mathfrak h\subseteq\mathfrak a$ be an inclusion of finite-dimensional complex Lie algebras and let $H$ be an affine group acting rationally on both by Lie automorphisms. Assume that the inclusion is equivariant and that the differentiated adjoint action is the bracket with the image of $\operatorname{Lie}(H)$. If the complex points separate the coordinate algebra of $H$, then $\bigwedge^n(\mathfrak a/\mathfrak h)$ is an algebraic $(\mathfrak h,H)$-module. Its $\mathfrak h$-action is induced by the bracket on the quotient, and its $H$-action is the exterior power of the quotient coaction.
+**Statement.** Let $\mathfrak h\subseteq\mathfrak a$ be an inclusion of finite-dimensional complex Lie algebras and let $H$ be an affine group acting rationally on both by Lie automorphisms. Assume that the inclusion is equivariant and that the differentiated adjoint action is the bracket with the image of $\mathrm{Lie}(H)$. If the complex points separate the coordinate algebra of $H$, then $\bigwedge^n(\mathfrak a/\mathfrak h)$ is an algebraic $(\mathfrak h,H)$-module. Its $\mathfrak h$-action is induced by the bracket on the quotient, and its $H$-action is the exterior power of the quotient coaction.
 
 **Proof plan.**
 

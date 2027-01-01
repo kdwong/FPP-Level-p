@@ -43,7 +43,7 @@ verification:
 
 # Exact compact multiplicities
 
-**Proposition.** Let $K$ be a compact Lie group, possibly disconnected, and let $X$ be a smooth locally finite complex representation of $K$. For each isomorphism class $\tau$ of irreducible finite-dimensional complex $K$-representations, choose a representative $V_\tau$. Put $M_\tau(X)=\operatorname{Hom}_K(V_\tau,X)$, and let $X[\tau]$ be the sum of the subrepresentations of $X$ isomorphic to $V_\tau$. The functor $M_\tau$ preserves short exact sequences. Evaluation and addition give the respective isomorphisms
+**Proposition.** Let $K$ be a compact Lie group, possibly disconnected, and let $X$ be a smooth locally finite complex representation of $K$. For each isomorphism class $\tau$ of irreducible finite-dimensional complex $K$-representations, choose a representative $V_\tau$. Put $M_\tau(X)=\mathrm{Hom}_K(V_\tau,X)$, and let $X[\tau]$ be the sum of the subrepresentations of $X$ isomorphic to $V_\tau$. The functor $M_\tau$ preserves short exact sequences. Evaluation and addition give the respective isomorphisms
 $$
 M_\tau(X)\otimes_{\mathbb C}V_\tau \xrightarrow{\ \sim\ } X[\tau],
 \qquad

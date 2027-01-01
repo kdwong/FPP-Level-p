@@ -36,14 +36,14 @@ verification:
 $$
 t_{D^p}=p*t_D*p^{-1}.
 $$
-Suppose the Lie algebra $\mathfrak g$ of the pair is finite dimensional and has zero center, and the adjoint coaction preserves brackets and differentiates to the action of the tangent inclusion $\iota$. Then $\operatorname{Ad}(p)\iota(D)=\iota(D^p)$.
+Suppose the Lie algebra $\mathfrak g$ of the pair is finite dimensional and has zero center, and the adjoint coaction preserves brackets and differentiates to the action of the tangent inclusion $\iota$. Then $\mathrm{Ad}(p)\iota(D)=\iota(D^p)$.
 
 **Proof.** Let $c_p:A\to A$ be the convolution product of the scalar-valued point $p$ viewed in $A$, the identity on $A$, and the scalar-valued inverse point. Applying $\epsilon$ gives $p*\epsilon*p^{-1}=\epsilon$. Thus precomposition with $c_p$ preserves derivations at the counit. Applying a linear functional to the scalar factors of the convolution gives $t_D\circ c_p=p*t_D*p^{-1}$. Transporting the resulting derivation at the counit to an invariant derivation gives $D^p$. The action of convolution on the adjoint comodule transforms this identity into
 $$
-\operatorname{ad}(\iota(D^p))
-= \operatorname{Ad}(p)\operatorname{ad}(\iota(D))\operatorname{Ad}(p)^{-1}.
+\mathrm{ad}(\iota(D^p))
+= \mathrm{Ad}(p)\,\mathrm{ad}(\iota(D))\,\mathrm{Ad}(p)^{-1}.
 $$
-Since $\operatorname{Ad}(p)$ preserves the bracket, the right-hand side is $\operatorname{ad}(\operatorname{Ad}(p)\iota(D))$. The zero center makes $\operatorname{ad}$ injective. $\square$
+Since $\mathrm{Ad}(p)$ preserves the bracket, the right-hand side is $\mathrm{ad}(\mathrm{Ad}(p)\iota(D))$. The zero center makes $\mathrm{ad}$ injective. $\square$
 
 **Lemma.** Let $j:\mathfrak h\hookrightarrow\mathfrak g$ be an inclusion of algebraic pairs at fixed compact group, compatible with the adjoint coactions and tangent inclusions. The identity for the differentiated adjoint coaction and point covariance of the tangent inclusion both pass from $\mathfrak g$ to $\mathfrak h$.
 

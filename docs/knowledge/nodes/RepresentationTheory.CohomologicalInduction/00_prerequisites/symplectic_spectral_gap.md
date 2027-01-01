@@ -56,7 +56,7 @@ $$
 \min(x+v-y,x+v+y)>c+\gamma.
 $$
 
-For a finite multiset $T$ of nonnegative integer sites and an integer $t\ge0$, let $N_{<}(t)$ count its elements below $t$ with multiplicity, and put $d(t)=\max(\operatorname{mult}_T(t)-1,0)$. Define
+For a finite multiset $T$ of nonnegative integer sites and an integer $t\ge0$, let $N_{<}(t)$ count its elements below $t$ with multiplicity, and put $d(t)=\max(\mathrm{mult}_T(t)-1,0)$. Define
 $$
 C_T(t)=\max(0,t-1-N_{<}(t)-d(t)/2).
 $$

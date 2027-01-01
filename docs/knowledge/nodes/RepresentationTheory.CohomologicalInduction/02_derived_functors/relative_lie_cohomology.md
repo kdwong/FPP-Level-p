@@ -32,7 +32,7 @@ verification:
 
 # The algebraic relative Chevalley–Eilenberg cochain complex
 
-**Statement.** Let $\mathfrak a$ be a complex Lie algebra, $\mathfrak h\subseteq\mathfrak a$ a Lie subalgebra, and $V$ an $\mathfrak a$-module with action $\rho$. In degree $n$ let $C^n=\operatorname{Alt}^n(\mathfrak a,V)$. The differential on $C^n$ is
+**Statement.** Let $\mathfrak a$ be a complex Lie algebra, $\mathfrak h\subseteq\mathfrak a$ a Lie subalgebra, and $V$ an $\mathfrak a$-module with action $\rho$. In degree $n$ let $C^n=\mathrm{Alt}^n(\mathfrak a,V)$. The differential on $C^n$ is
 $$
 \begin{aligned}
 (df)(x_0,\ldots,x_n)

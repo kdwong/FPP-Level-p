@@ -29,7 +29,7 @@ verification:
 
 # 3.9 — The compact Casimir difference
 
-**Statement.** Suppose the compact Casimir differs from the connection Laplacian by a scalar. Let $c_\eta$ be its eigenvalue on $V_\eta$ and $M_f$ multiplication by $f$. If the projected action from $U$ to $\tau$ is $-b\nabla_{\operatorname{grad} f}+(u+\rho_0)M_f$, with $b\Delta f=2\rho_0 f$ and $P_\tau M_f|_U\ne0$, then $\kappa=b(c_\tau-c_U)/2$.
+**Statement.** Suppose the compact Casimir differs from the connection Laplacian by a scalar. Let $c_\eta$ be its eigenvalue on $V_\eta$ and $M_f$ multiplication by $f$. If the projected action from $U$ to $\tau$ is $-b\nabla_{\mathrm{grad}\, f}+(u+\rho_0)M_f$, with $b\Delta f=2\rho_0 f$ and $P_\tau M_f|_U\ne0$, then $\kappa=b(c_\tau-c_U)/2$.
 
 **Proof.** Apply the product rule for the connection Laplacian to $fw$ and project to $\tau$. The scalar difference cancels in the commutator, while the term involving $\Delta f$ accounts for $\rho_0M_f$. $\square$
 

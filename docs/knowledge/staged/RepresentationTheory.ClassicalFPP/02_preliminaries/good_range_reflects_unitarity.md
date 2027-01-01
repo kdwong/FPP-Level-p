@@ -21,7 +21,7 @@ source:
 
 # Reflection of unitarizability in the good range
 
-**Statement.** Let $\mathfrak q=\mathfrak l\oplus\mathfrak u$ be a $\theta$-stable parabolic subalgebra, let $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$, and let $Z$ be an irreducible $(\mathfrak l,L\cap K)$ Harish–Chandra module with infinitesimal character $\lambda$. Suppose $\operatorname{Re}\langle\lambda+\rho(\mathfrak u),\beta^\vee\rangle>0$ for every root $\beta$ of $\mathfrak u$. If the right cohomologically induced module $\mathcal R^S_{\mathfrak q}(Z)$ is unitarizable, then $Z$ is unitarizable. [Vogan, Theorem 1.3(b)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-unitarizability-annals-1984.pdf)
+**Statement.** Let $\mathfrak q=\mathfrak l\oplus\mathfrak u$ be a $\theta$-stable parabolic subalgebra, let $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$, and let $Z$ be an irreducible $(\mathfrak l,L\cap K)$ Harish–Chandra module with infinitesimal character $\lambda$. Suppose $\mathrm{Re}\,\langle\lambda+\rho(\mathfrak u),\beta^\vee\rangle>0$ for every root $\beta$ of $\mathfrak u$. If the right cohomologically induced module $\mathcal R^S_{\mathfrak q}(Z)$ is unitarizable, then $Z$ is unitarizable. [Vogan, Theorem 1.3(b)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-unitarizability-annals-1984.pdf)
 
 **Contrapositive.** Under the same hypotheses, if $Z$ is nonunitarizable, then $\mathcal R^S_{\mathfrak q}(Z)$ is nonunitarizable.
 

@@ -28,9 +28,9 @@ verification:
 
 # Complete reducibility under compact restriction
 
-**Theorem.** Let $K$ be a compact Hausdorff topological group, let $B$ be a commutative complex Hopf algebra, and let $\varepsilon:K\to\operatorname{Hom}_{\mathbb C\text{-alg}}(B,\mathbb C)$ be a group homomorphism for the convolution multiplication determined by the Hopf structure. Suppose that $k\mapsto\varepsilon(k)(b)$ is continuous for every $b\in B$. For every right $B$-comodule $(V,\delta)$, the representation
+**Theorem.** Let $K$ be a compact Hausdorff topological group, let $B$ be a commutative complex Hopf algebra, and let $\varepsilon:K\to\mathrm{Hom}_{\mathbb C\text{-alg}}(B,\mathbb C)$ be a group homomorphism for the convolution multiplication determined by the Hopf structure. Suppose that $k\mapsto\varepsilon(k)(b)$ is continuous for every $b\in B$. For every right $B$-comodule $(V,\delta)$, the representation
 
-$$\rho(k)v=(\operatorname{id}_V\otimes\varepsilon(k))\delta(v)$$
+$$\rho(k)v=(\mathrm{id}_V\otimes\varepsilon(k))\delta(v)$$
 
 is completely reducible: $V$ is an algebraic direct sum of irreducible $K$-invariant subspaces. This includes representations of infinite dimension and requires no separation hypothesis on $\varepsilon$.
 

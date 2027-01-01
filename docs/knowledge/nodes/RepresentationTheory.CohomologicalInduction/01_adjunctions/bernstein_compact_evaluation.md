@@ -39,18 +39,18 @@ verification:
 
 **Statement.** Let $\Pi$ be algebraic Bernstein induction at fixed Lie algebra. Let $V$ be a module of the smaller pair, $J_\bullet\to V$ a projective resolution, and $T$ an injective module of the larger pair. For each $n\ge 0$ there is a complex linear isomorphism
 $$
-\operatorname{Hom}\bigl(L_n\Pi(V),T\bigr)
-\cong H^n\bigl(\operatorname{Hom}(\Pi J_\bullet,T)\bigr).
+\mathrm{Hom}\bigl(L_n\Pi(V),T\bigr)
+\cong H^n\bigl(\mathrm{Hom}(\Pi J_\bullet,T)\bigr).
 $$
 Both Hom spaces consist of morphisms of the larger pair, and the cochain differential is precomposition with the chain differential of $\Pi J_\bullet$. If the compact differential of the larger pair is surjective, its complex points separate its coordinate algebra, and its coordinate algebra admits a normalized left integral, the isomorphism holds for every $T$. For finite-dimensional $T$, finite-target reciprocity gives the further isomorphism
 $$
-\operatorname{Hom}_{(\mathfrak k,K)}(L_n\Pi(V),T)\cong
-\operatorname{Ext}^n_{(\mathfrak k,H)}(V,\operatorname{Res}T).
+\mathrm{Hom}_{(\mathfrak k,K)}(L_n\Pi(V),T)\cong
+\mathrm{Ext}^n_{(\mathfrak k,H)}(V,\mathrm{Res}\,T).
 $$
 
 **Proof plan.**
 
-1. The functor $\operatorname{Hom}(-,T)$ is contravariant exact by injectivity, so it carries homology of $\Pi J_\bullet$ to the cohomology displayed above.
+1. The functor $\mathrm{Hom}(-,T)$ is contravariant exact by injectivity, so it carries homology of $\Pi J_\bullet$ to the cohomology displayed above.
 
 2. Under the compact hypotheses, normalized averaging splits every cokernel projection by a colinear section. Colinearity implies equivariance for the full Lie algebra by surjectivity of the compact differential. The complement of the resulting section takes values in the kernel of the cokernel projection. Hence every monomorphism has a retraction and every target is injective.
 

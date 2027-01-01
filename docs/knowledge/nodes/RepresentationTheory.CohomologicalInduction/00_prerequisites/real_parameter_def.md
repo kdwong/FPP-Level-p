@@ -31,7 +31,7 @@ verification:
 
 # Dominance, central characters and the FPP inequalities
 
-**Statement.** Choose a positive system for the full complex root system. A dominant real parameter $\Lambda$ defines $\chi_\Lambda=\operatorname{ev}_{\Lambda+\rho}\circ p_{\mathrm{opp}}$ using the opposite Harish–Chandra projection. Equality of two such central characters is equivalent to Weyl conjugacy. The parameter lies outside the fundamental parallelepiped exactly when a simple-coroot pairing exceeds $1$.
+**Statement.** Choose a positive system for the full complex root system. A dominant real parameter $\Lambda$ defines $\chi_\Lambda=\mathrm{ev}_{\Lambda+\rho}\circ p_{\mathrm{opp}}$ using the opposite Harish–Chandra projection. Equality of two such central characters is equivalent to Weyl conjugacy. The parameter lies outside the fundamental parallelepiped exactly when a simple-coroot pairing exceeds $1$.
 
 **Proof plan.**
 

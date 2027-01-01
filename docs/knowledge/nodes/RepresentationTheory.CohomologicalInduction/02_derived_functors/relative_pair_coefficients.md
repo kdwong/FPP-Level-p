@@ -53,28 +53,28 @@ verification:
 
 # The relative cochain computation for compact multiplicities
 
-**Proposition.** Let $(\mathfrak h,H)\subseteq(\mathfrak k,H)$ be compatible algebraic pairs with finite-dimensional $\mathfrak k$. Assume that $\operatorname{Lie}(H)\to\mathfrak h$ is surjective and that the coordinate Hopf algebra of $H$ is separated by complex points and admits a normalized left integral. Let $V$ be any $(\mathfrak k,H)$-module. The standard relative resolution of the trivial module tensored with $V$, with the diagonal actions and augmentation to $V$, is a projective resolution of $V$.
+**Proposition.** Let $(\mathfrak h,H)\subseteq(\mathfrak k,H)$ be compatible algebraic pairs with finite-dimensional $\mathfrak k$. Assume that $\mathrm{Lie}(H)\to\mathfrak h$ is surjective and that the coordinate Hopf algebra of $H$ is separated by complex points and admits a normalized left integral. Let $V$ be any $(\mathfrak k,H)$-module. The standard relative resolution of the trivial module tensored with $V$, with the diagonal actions and augmentation to $V$, is a projective resolution of $V$.
 
 **Proof.** Tensoring with $V$ is exact over $\mathbb C$, and the tensor of the trivial module with $V$ identifies with $V$. In degree $j$, the tensor identity for enveloping induction identifies the tensored term with induction from $(\mathfrak h,H)$ of $\bigwedge^j(\mathfrak k/\mathfrak h)\otimes V|_{\mathfrak h}$. The compact averaging argument makes this inducing coefficient projective, and enveloping induction preserves projectivity. This applies in every degree. For any morphism of coefficient modules, tensoring in each degree gives a map of the resolutions, compatible with their augmentations by naturality of scalar multiplication. $\square$
 
-**Theorem.** Let $(\mathfrak k,H)\to(\mathfrak k,K)$ be a map of algebraic pairs at fixed finite-dimensional compact Lie algebra, where $K$ and $H$ are linearly reductive. Assume that the differential for $K$ maps onto $\mathfrak k$, and write $\mathfrak h$ for the image of the differential for $H$. Assume that the complex points of $H$ separate its coordinate algebra and that the adjoint actions and differentials are compatible with these inclusions. Let $\Gamma$ be the right adjoint to restriction $\operatorname{Res}$. For each $(\mathfrak k,H)$-module $V$, each finite-dimensional $(\mathfrak k,K)$-module $T$, and each $n\ge 0$, there is a complex linear isomorphism
+**Theorem.** Let $(\mathfrak k,H)\to(\mathfrak k,K)$ be a map of algebraic pairs at fixed finite-dimensional compact Lie algebra, where $K$ and $H$ are linearly reductive. Assume that the differential for $K$ maps onto $\mathfrak k$, and write $\mathfrak h$ for the image of the differential for $H$. Assume that the complex points of $H$ separate its coordinate algebra and that the adjoint actions and differentials are compatible with these inclusions. Let $\Gamma$ be the right adjoint to restriction $\mathrm{Res}$. For each $(\mathfrak k,H)$-module $V$, each finite-dimensional $(\mathfrak k,K)$-module $T$, and each $n\ge 0$, there is a complex linear isomorphism
 $$
-\operatorname{Hom}_K\!\left(T,R^n\Gamma(V)\right)
+\mathrm{Hom}_K\!\left(T,R^n\Gamma(V)\right)
 \cong
-H^n\!\left(\mathfrak k,H;V\otimes(\operatorname{Res}T)^\vee\right).
+H^n\!\left(\mathfrak k,H;V\otimes(\mathrm{Res}\,T)^\vee\right).
 $$
 The right-hand side is the cohomology of the relative Chevalley–Eilenberg complex of rational $H$-intertwiners from the exterior powers of $\mathfrak k/\mathfrak h$.
 
 **Proof.**
 
-1. Tensor the standard relative resolution of the trivial module with $\operatorname{Res}T$. Exactness of the tensor functor and preservation of projectivity give a projective resolution of $\operatorname{Res}T$, using the scalar multiplication isomorphism in degree zero of the augmentation. The map obtained by tensoring with a morphism of finite-dimensional factors commutes in degree zero with these augmentations, by naturality of tensoring and scalar multiplication.
-2. The tensor–Hom equivalences commute with precomposition by the resolution differentials. Thus equivariant Hom from the tensored resolution into $V$ is the relative Chevalley–Eilenberg complex for $V\otimes(\operatorname{Res}T)^\vee$. For a morphism $a$ of finite-dimensional tensor factors, the map obtained by precomposing on the equivariant Hom complexes is carried to the map of relative cochains induced by the coefficient morphism $1_V\otimes a^\vee$.
+1. Tensor the standard relative resolution of the trivial module with $\mathrm{Res}\,T$. Exactness of the tensor functor and preservation of projectivity give a projective resolution of $\mathrm{Res}\,T$, using the scalar multiplication isomorphism in degree zero of the augmentation. The map obtained by tensoring with a morphism of finite-dimensional factors commutes in degree zero with these augmentations, by naturality of tensoring and scalar multiplication.
+2. The tensor–Hom equivalences commute with precomposition by the resolution differentials. Thus equivariant Hom from the tensored resolution into $V$ is the relative Chevalley–Eilenberg complex for $V\otimes(\mathrm{Res}\,T)^\vee$. For a morphism $a$ of finite-dimensional tensor factors, the map obtained by precomposing on the equivariant Hom complexes is carried to the map of relative cochains induced by the coefficient morphism $1_V\otimes a^\vee$.
 3. Apply the compact multiplicity formula for the derived Zuckerman functors. The calculation by an injective resolution commutes with precomposition. Both the injective and projective calculations carry this precomposition to the same map of Ext groups. Composing these identities with the relative cochain comparison proves naturality in the compact type. $\square$
 
-**Proposition.** Let $(\mathfrak h,H)\subseteq(\mathfrak k,H)$ be compatible algebraic pairs with finite-dimensional $\mathfrak k$. Assume that the coordinate Hopf algebra of $H$ is linearly reductive and separated by complex points, that $\operatorname{Lie}(H)\to\mathfrak h$ is surjective, and that the inclusions, adjoint coactions, and their differentials are compatible. For all finite-dimensional $(\mathfrak k,H)$-modules $T$ and $U$, every $(\mathfrak k,H)$-module $V$, and every integer $n\geq0$, tensor transposition induces an isomorphism
+**Proposition.** Let $(\mathfrak h,H)\subseteq(\mathfrak k,H)$ be compatible algebraic pairs with finite-dimensional $\mathfrak k$. Assume that the coordinate Hopf algebra of $H$ is linearly reductive and separated by complex points, that $\mathrm{Lie}(H)\to\mathfrak h$ is surjective, and that the inclusions, adjoint coactions, and their differentials are compatible. For all finite-dimensional $(\mathfrak k,H)$-modules $T$ and $U$, every $(\mathfrak k,H)$-module $V$, and every integer $n\geq0$, tensor transposition induces an isomorphism
 $$
-\operatorname{Ext}^n_{(\mathfrak k,H)}(T\otimes U,V)
-\cong \operatorname{Ext}^n_{(\mathfrak k,H)}(T,V\otimes U^\vee).
+\mathrm{Ext}^n_{(\mathfrak k,H)}(T\otimes U,V)
+\cong \mathrm{Ext}^n_{(\mathfrak k,H)}(T,V\otimes U^\vee).
 $$
 This isomorphism agrees with the relative-cohomology comparisons under the canonical identification
 $$

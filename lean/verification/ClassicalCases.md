@@ -23,7 +23,7 @@ $$
 X_{\leq\mathfrak p}
 =\sum_{\tau\in\mathcal L(X)}
 \left(X[\tau]+\sum_{\substack{\sigma\in\widehat K\\
-\operatorname{Hom}_K(\sigma,\tau\otimes\mathfrak p)\ne0}}X[\sigma]\right).
+\mathrm{Hom}_K(\sigma,\tau\otimes\mathfrak p)\ne0}}X[\sigma]\right).
 $$
 
 A [proper weakly good realization](../AlgebraicFPP/LeftRealization.lean) of $X$ consists of a proper $\theta$-stable parabolic $\mathfrak q=\mathfrak l\oplus\mathfrak u$ with the specified Levi pair, a simple Harish–Chandra module $Z$ for that pair with infinitesimal character $\xi$, and an isomorphism $X\simeq\mathcal L_S^{\mathfrak q}(Z)$ in the normalization of the paper. Here $\mathcal L_S^{\mathfrak q}$ denotes left derived induction in degree $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$. The shifted pairings of $\xi+\rho(\mathfrak u)$ with all the coroots of $\mathfrak u$ must be nonnegative, where $\rho(\mathfrak u)$ is the half-sum of the roots in $\mathfrak u$.

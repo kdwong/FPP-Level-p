@@ -40,13 +40,13 @@ verification:
 
 # Rational Harish–Chandra modules and invariant forms
 
-**Definition.** Let $(\mathfrak g,K)$ be an algebraic Harish–Chandra pair over $\mathbb C$. Write $\iota\colon\operatorname{Lie}(K)\hookrightarrow\mathfrak g$ for its Lie algebra embedding. An algebraic $(\mathfrak g,K)$-module is a complex vector space $X$ equipped with a rational representation $\rho$ of $K$ and a Lie algebra representation $\pi$ of $\mathfrak g$ such that
+**Definition.** Let $(\mathfrak g,K)$ be an algebraic Harish–Chandra pair over $\mathbb C$. Write $\iota\colon\,\mathrm{Lie}(K)\hookrightarrow\mathfrak g$ for its Lie algebra embedding. An algebraic $(\mathfrak g,K)$-module is a complex vector space $X$ equipped with a rational representation $\rho$ of $K$ and a Lie algebra representation $\pi$ of $\mathfrak g$ such that
 $$
-\pi(\operatorname{Ad}(k)Y)=\rho(k)\pi(Y)\rho(k)^{-1},
+\pi(\mathrm{Ad}(k)Y)=\rho(k)\pi(Y)\rho(k)^{-1},
 \qquad
 d\rho(A)=\pi(\iota(A))
 $$
-for all $k\in K$, $Y\in\mathfrak g$ and $A\in\operatorname{Lie}(K)$. A Harish–Chandra module is an algebraic $(\mathfrak g,K)$-module which is finitely generated over $U(\mathfrak g)$ and for which $\dim_{\mathbb C}\operatorname{Hom}_K(T,X)<\infty$ for every irreducible finite-dimensional rational $K$-module $T$.
+for all $k\in K$, $Y\in\mathfrak g$ and $A\in\mathrm{Lie}(K)$. A Harish–Chandra module is an algebraic $(\mathfrak g,K)$-module which is finitely generated over $U(\mathfrak g)$ and for which $\dim_{\mathbb C}\,\mathrm{Hom}_K(T,X)<\infty$ for every irreducible finite-dimensional rational $K$-module $T$.
 
 Fix the real form $\mathfrak g_0$ and the real compact group $K_0$ of the Cartan pair. An invariant Hermitian form on $X$ is a Hermitian sesquilinear form $h$, conjugate-linear in its first argument, satisfying
 $$

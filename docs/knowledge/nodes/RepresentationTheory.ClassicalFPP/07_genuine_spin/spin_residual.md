@@ -38,9 +38,9 @@ verification:
 
 # The residual half-spin equivalence
 
-**Statement.** Let $E$ have positive even dimension, let $e_0$ be a unit coordinate, and let $M=\operatorname{Spin}(e_0^\perp)$ act through its natural inclusion in $\operatorname{Spin}(E)$. Multiplication by $e_0$ is an $M$-equivariant isomorphism $\Delta^\varepsilon\simeq\Delta^{-\varepsilon}$; its inverse is minus multiplication by $e_0$.
+**Statement.** Let $E$ have positive even dimension, let $e_0$ be a unit coordinate, and let $M=\mathrm{Spin}(e_0^\perp)$ act through its natural inclusion in $\mathrm{Spin}(E)$. Multiplication by $e_0$ is an $M$-equivariant isomorphism $\Delta^\varepsilon\simeq\Delta^{-\varepsilon}$; its inverse is minus multiplication by $e_0$.
 
-Both restrictions are irreducible. In finite dimension the spaces $\operatorname{End}_M(\Delta^\varepsilon)$ and $\operatorname{Hom}_M(\Delta^\varepsilon,\Delta^{-\varepsilon})$ each have dimension one.
+Both restrictions are irreducible. In finite dimension the spaces $\mathrm{End}_M(\Delta^\varepsilon)$ and $\mathrm{Hom}_M(\Delta^\varepsilon,\Delta^{-\varepsilon})$ each have dimension one.
 
 **Proof plan.**
 

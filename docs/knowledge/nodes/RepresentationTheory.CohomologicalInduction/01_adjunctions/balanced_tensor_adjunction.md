@@ -31,12 +31,12 @@ verification:
 
 # Tensor–Hom adjunction for algebras with local identities
 
-**Statement.** Let $A$ and $B$ be complex algebras that may lack units, let $M$ have commuting left $A$- and right $B$-actions, and let $X$ and $Y$ be left modules over $B$ and $A$, respectively. The action $(b\phi)(m)=\phi(mb)$ makes $\operatorname{Hom}_A(M,Y)$ a left $B$-module. There is a linear bijection
+**Statement.** Let $A$ and $B$ be complex algebras that may lack units, let $M$ have commuting left $A$- and right $B$-actions, and let $X$ and $Y$ be left modules over $B$ and $A$, respectively. The action $(b\phi)(m)=\phi(mb)$ makes $\mathrm{Hom}_A(M,Y)$ a left $B$-module. There is a linear bijection
 $$
-\operatorname{Hom}_A(M\otimes_BX,Y)\ \simeq\
-\operatorname{Hom}_B(X,\operatorname{Hom}_A(M,Y)).
+\mathrm{Hom}_A(M\otimes_BX,Y)\ \simeq\
+\mathrm{Hom}_B(X,\mathrm{Hom}_A(M,Y)).
 $$
-If $B$ has a directed family of left local identities $e_t$, let $Z_{\mathrm{lu}}\subset Z$ denote the vectors of a left $B$-module $Z$ fixed by all sufficiently large $e_t$. Then $Z_{\mathrm{lu}}$ is a $B$-submodule. If $X=X_{\mathrm{lu}}$, the right side of the bijection is unchanged by replacing the target by $\operatorname{Hom}_A(M,Y)_{\mathrm{lu}}$.
+If $B$ has a directed family of left local identities $e_t$, let $Z_{\mathrm{lu}}\subset Z$ denote the vectors of a left $B$-module $Z$ fixed by all sufficiently large $e_t$. Then $Z_{\mathrm{lu}}$ is a $B$-submodule. If $X=X_{\mathrm{lu}}$, the right side of the bijection is unchanged by replacing the target by $\mathrm{Hom}_A(M,Y)_{\mathrm{lu}}$.
 
 **Proof plan.**
 

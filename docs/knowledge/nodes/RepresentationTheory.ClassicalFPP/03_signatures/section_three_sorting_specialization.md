@@ -26,7 +26,7 @@ verification:
   alignment: aligned
 ---
 
-**Theorem.** Let $K$ be a group, let $\mathfrak g_0$ be a real Lie algebra, and set $\mathfrak g=\mathbb C\otimes_{\mathbb R}\mathfrak g_0$. Let $U,\tau$ be finite-dimensional irreducible unitary representations of $K$. A normalized selected compact family over a topological space $T$ consists of the following data. A fixed completely reducible unitary representation $V$ carries actions $\pi_t$ of $\mathcal U(\mathfrak g)$. There are fixed maps $A,B:\mathfrak g\to\operatorname{End}_{\mathbb C}(V)$ and a function $r:T\to\mathbb R$ such that
+**Theorem.** Let $K$ be a group, let $\mathfrak g_0$ be a real Lie algebra, and set $\mathfrak g=\mathbb C\otimes_{\mathbb R}\mathfrak g_0$. Let $U,\tau$ be finite-dimensional irreducible unitary representations of $K$. A normalized selected compact family over a topological space $T$ consists of the following data. A fixed completely reducible unitary representation $V$ carries actions $\pi_t$ of $\mathcal U(\mathfrak g)$. There are fixed maps $A,B:\mathfrak g\to\mathrm{End}_{\mathbb C}(V)$ and a function $r:T\to\mathbb R$ such that
 $$\pi_t(Y)=A(Y)+r(t)B(Y).$$
 For every $t\in T$, a stable compact subrepresentation $N_t\subseteq V$ contains the full $U$-isotypic space, and an equivariant map $q_t:N_t\to J_t$ preserves the enveloping actions. The selected module $J_t$ is irreducible for its compatible compact and Lie actions. Its nondegenerate invariant Hermitian form $H_t$ satisfies
 $$H_t(q_tu,q_tv)=\langle u,v\rangle_V\qquad(u,v\in V[U]),$$

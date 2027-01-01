@@ -68,7 +68,7 @@ R=\{g\in P:d_g\in P'\},\qquad q(g)=(a_g,d_g)\in\mathrm{GL}(\mathbb R^A)\times P'
 $$
 These are the actual subgroups and block projections. The multiplication map
 $$
-\operatorname{Mat}_{A\times D}(\mathbb R)\times
+\mathrm{Mat}_{A\times D}(\mathbb R)\times
   (\mathrm{GL}(\mathbb R^A)\times P')\longrightarrow R,
 \qquad (X,(u,h))\longmapsto
  \begin{pmatrix}1&X\\0&1\end{pmatrix}\begin{pmatrix}u&0\\0&h\end{pmatrix}
@@ -103,7 +103,7 @@ so multiplication by $\kappa_R$ shifts every fine parameter $\zeta$ to $\zeta+\r
 
 **Proof.** Restrict the original two-block split multiplication homeomorphism to the inverse image of $P'$ under the second block projection. Its inverse has second coordinate $q(g)$, so it restricts to the displayed homeomorphism.
 
-The modular character of a product of locally compact second countable groups is the product of their modular characters: use the product of left Haar measures and push each factor forward by right translation. General linear groups are unimodular. In both split extensions, $(u,h)$ acts on the outer rectangular radical by the same linear automorphism $X\mapsto uXh^{-1}$. If its pushforward multiplies additive Haar measure by $t$, the split-extension modular formula gives $\Delta_P(\operatorname{diag}(u,h))=t^{-1}$ and $\Delta_R(\operatorname{diag}(u,h))=t^{-1}\Delta_{P'}(h)$. Conjugation by $\operatorname{diag}(-1,1)$ takes each element of the outer radical to its inverse. Its positive modular character is therefore one, in both groups. The split decomposition proves the modular identity for every $g$; taking positive square roots proves the half-modular identity.
+The modular character of a product of locally compact second countable groups is the product of their modular characters: use the product of left Haar measures and push each factor forward by right translation. General linear groups are unimodular. In both split extensions, $(u,h)$ acts on the outer rectangular radical by the same linear automorphism $X\mapsto uXh^{-1}$. If its pushforward multiplies additive Haar measure by $t$, the split-extension modular formula gives $\Delta_P(\mathrm{diag}(u,h))=t^{-1}$ and $\Delta_R(\mathrm{diag}(u,h))=t^{-1}\Delta_{P'}(h)$. Conjugation by $\mathrm{diag}(-1,1)$ takes each element of the outer radical to its inverse. Its positive modular character is therefore one, in both groups. The split decomposition proves the modular identity for every $g$; taking positive square roots proves the half-modular identity.
 
 The determinant of an upper block triangular matrix is the product of its diagonal-block determinants. Taking logarithmic absolute values gives $\ell_P=(x,y+z)$, and the exponential addition formula proves the normalized-character identity. For an arbitrary $\zeta$, choose $\nu(s,t)=\zeta(s,0,0)$ and $\mu(y,z)=\zeta(0,y,z)$. Finally, the two original half-root functionals add to
 $$

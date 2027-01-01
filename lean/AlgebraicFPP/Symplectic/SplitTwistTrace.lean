@@ -3,7 +3,7 @@ import AlgebraicFPP.Symplectic.TraceOnMatrixUnits
 import ClassicalFPP.SectionFourOriginalRealWeights
 
 /-! On the first native summand the common determinant character
-has differential $(n+1)\operatorname{tr}$. -/
+has differential $(n+1)\,\mathrm{tr}$. -/
 
 noncomputable section
 open Matrix LieAlgebra Langlands.RealCoveringGroups

@@ -16,7 +16,7 @@ Let $\mathfrak k$ be the image in $\mathfrak g$ of the Lie algebra of $K$. Every
 $$
 Z\longmapsto U(\mathfrak g)\otimes_{U(\mathfrak k)}Z
 $$
-with its diagonal compact action. Its adjunction follows by evaluation at $1\otimes z$ and extension by the enveloping algebra action. Since restriction preserves epimorphisms, the induced object is projective. For $Z=\operatorname{Res}X$ the counit is surjective, since $1\otimes x$ maps to $x$. This supplies a projective presentation of $X$. $\square$
+with its diagonal compact action. Its adjunction follows by evaluation at $1\otimes z$ and extension by the enveloping algebra action. Since restriction preserves epimorphisms, the induced object is projective. For $Z=\mathrm{Res}\,X$ the counit is surjective, since $1\otimes x$ maps to $x$. This supplies a projective presentation of $X$. $\square$
 
 The two resolutions are [`injectiveResolution`](Injectives.lean#L71) and [`projectiveResolution`](Projectives.lean#L87). Their terms need not satisfy either Harish–Chandra finiteness condition.
 

@@ -4,7 +4,7 @@
 
 Let $X$ be a Harish–Chandra module for $(\mathfrak g,K)$,
 let $V$ be a simple finite-dimensional rational $K$-module and
-let $M_X(V)=\operatorname{Hom}_K(V,X)$. For $I\subseteq X$ a linear subspace set
+let $M_X(V)=\mathrm{Hom}_K(V,X)$. For $I\subseteq X$ a linear subspace set
 $$
 M_I(V)=\{f\in M_X(V):f(V)\subseteq I\}.
 $$
@@ -27,10 +27,10 @@ $$
 h(fv,gw)=m(f,g)a(v,w).
 $$
 Replacing the positive reference form changes $m$ by a positive scalar.
-If $\operatorname{in}(m;M_X(V))=(p,q)$, then
+If $\mathrm{in}(m;M_X(V))=(p,q)$, then
 $$
 p+q=\dim M_X(V),\qquad
-\operatorname{in}(h;X[V])=(\dim V)(p,q),
+\mathrm{in}(h;X[V])=(\dim V)(p,q),
 $$
 where $X[V]$ is the sum of the images of all intertwiners from $V$.
 
@@ -38,7 +38,7 @@ where $X[V]$ is the sum of the images of all intertwiners from $V$.
 gives $a(\gamma(k)v,f^*(kx))=h(fv,x)=a(\gamma(k)v,k f^*x)$.
 Nondegeneracy of $a$ implies that $f^*g$ commutes with $K$. By Schur’s lemma it is
 scalar, so the [multiplicity form](HomMultiplicity.lean#L31) is
-$m(f,g)=(\dim V)^{-1}\operatorname{tr}(f^*g)$. Interchanging the two
+$m(f,g)=(\dim V)^{-1}\,\mathrm{tr}(f^*g)$. Interchanging the two
 arguments shows that $m$ is Hermitian. A vector in its radical represents
 a copy orthogonal to every copy of $V$. Invariance and complete reducibility
 make this copy orthogonal to the other isotypic components as well.
@@ -68,9 +68,9 @@ h((jf)(iu),(jg)(iw))=c\,b(fu,gw)
 $$
 for all $u,w\in U$ and $f,g\in M_Z(U)$. Then
 $$
-\operatorname{in}(b_U;M_Z(U))
- \leq\operatorname{in}(h_V;M_I(V))
- \leq\operatorname{in}(h_V;M_X(V)).
+\mathrm{in}(b_U;M_Z(U))
+ \leq\mathrm{in}(h_V;M_I(V))
+ \leq\mathrm{in}(h_V;M_X(V)).
 $$
 
 **Proof.** Fix $u=w\ne0$. The equality gives

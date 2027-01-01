@@ -15,10 +15,10 @@ An object of [the category $\mathrm{GK}(H)$](vendor/ABPTV/LanglandsLean/Represen
 has a complex Lie action $\sigma$ and a rational action $\pi$ of the whole algebraic group $K$.
 They satisfy
 $$
-\pi(k)\sigma(X)\pi(k)^{-1}=\sigma(\operatorname{Ad}(k)X),
+\pi(k)\sigma(X)\pi(k)^{-1}=\sigma(\mathrm{Ad}(k)X),
 \qquad d\pi(Y)=\sigma(\iota(Y)),
 $$
-where $\iota:\operatorname{Lie}(K)\hookrightarrow\mathfrak g$ is the embedding of the pair.
+where $\iota:\mathrm{Lie}(K)\hookrightarrow\mathfrak g$ is the embedding of the pair.
 The [Harish–Chandra subcategory](vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/Serre.lean)
 consists of the modules finitely generated over $U(\mathfrak g)$ with finite multiplicity
 for every irreducible rational $K$-type. Resolutions are taken in $\mathrm{GK}(H)$.
@@ -35,7 +35,7 @@ $$
 \mathcal L_{\mathfrak q,n}(Z)
   &= L_n\Pi\left(U(\mathfrak g)\otimes_{U(\overline{\mathfrak q})}Z^\#\right),\\
 \mathcal R^n_{\mathfrak q}(Z)
-  &= R^n\Gamma\left(\operatorname{Coind}_{\mathfrak q}^{\mathfrak g}(Z^\#)_{\mathrm{rat}}\right).
+  &= R^n\Gamma\left(\mathrm{Coind}_{\mathfrak q}^{\mathfrak g}(Z^\#)_{\mathrm{rat}}\right).
 \end{aligned}
 $$
 The subscript denotes the rational part for $J$.
@@ -72,11 +72,11 @@ in the 17 folders. The tables below also link to supporting results in
 ### Parabolic induction
 
 For this table fix the [proper $\theta$-stable parabolic and compatible Cartan data](verification/README.md#the-proper-parabolic)
-of the paper. Write $\mathfrak k=\operatorname{Lie}(K)$, $J=K\cap L$ for the compact
+of the paper. Write $\mathfrak k=\mathrm{Lie}(K)$, $J=K\cap L$ for the compact
 Levi group, $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$ and $\rho(\mathfrak u)$
 for the half-sum of the nilradical roots. Let $\lambda$ denote the inducing
 infinitesimal-character parameter. The weakly good range means that
-$\operatorname{Re}\langle\lambda+\rho(\mathfrak u),\alpha^\vee\rangle\geq 0$
+$\mathrm{Re}\,\langle\lambda+\rho(\mathfrak u),\alpha^\vee\rangle\geq 0$
 for every nilradical root $\alpha$. The good range means that all inequalities are strict.
 
 | Subject | Result | Lean proof |
@@ -95,7 +95,7 @@ for every nilradical root $\alpha$. The good range means that all inequalities a
 In [Theorem 2.3](../paper/FPP_Classical.pdf#page=4) a lowest $K$-type determines the
 parameter $a=\lambda_a(\mu)$, and the parabolic must contain $\mathfrak q_a$.
 For a subquotient $M\xleftarrow{i}N\xrightarrow{p}X$ and compact map $b$
-the bottom-layer image in $X$ is $I=p(i^{-1}(\operatorname{im} b))$.
+the bottom-layer image in $X$ is $I=p(i^{-1}(\mathrm{im}\, b))$.
 
 | Subject | Result | Lean proof |
 | --- | --- | --- |

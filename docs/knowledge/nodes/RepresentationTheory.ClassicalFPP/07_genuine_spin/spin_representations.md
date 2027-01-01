@@ -31,7 +31,7 @@ verification:
 
 # Compact spin and half-spin representations
 
-**Statement.** Let $E=\mathbb R^n$ with Clifford relation $v^2=-\|v\|^2$. The image of $\operatorname{Spin}(E)$ spans the complex even Clifford algebra. In odd dimension its exterior realization is irreducible. In positive even dimension the two normalized-volume eigenspaces are nonzero irreducible representations. The central element $-1$ acts as minus the identity.
+**Statement.** Let $E=\mathbb R^n$ with Clifford relation $v^2=-\|v\|^2$. The image of $\mathrm{Spin}(E)$ spans the complex even Clifford algebra. In odd dimension its exterior realization is irreducible. In positive even dimension the two normalized-volume eigenspaces are nonzero irreducible representations. The central element $-1$ acts as minus the identity.
 
 **Proof plan.**
 

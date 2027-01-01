@@ -3,7 +3,7 @@
 [Results and proofs](../../CohomologicalInduction.md#results-and-proofs) · [All subjects](../README.md) · [Catalogue](../../CohomologicalInduction/README.md)
 
 Use the [proper parabolic hypotheses](../ParabolicPairs/). Let $J=K\cap L$,
-$\mathfrak k=\operatorname{Lie}(K)$, $\mathfrak r=\mathfrak k\cap\overline{\mathfrak q}$
+$\mathfrak k=\mathrm{Lie}(K)$, $\mathfrak r=\mathfrak k\cap\overline{\mathfrak q}$
 and $s=\dim(\mathfrak u\cap\mathfrak k)$. Write $Z^\#=Z\otimes\det(\mathfrak u)$ and
 $j_Z:I(Z)\to D(Z)$ for the
 [ordinary comparison](../Normalization/) of normalized induction and coinduction.
@@ -12,19 +12,19 @@ Let $f_Z$ be the composite
 $$
 U(\mathfrak k)\otimes_{U(\mathfrak r)} Z^\#
 \longrightarrow
-\operatorname{Res}_{\mathfrak k}\bigl(U(\mathfrak g)
+\mathrm{Res}_{\mathfrak k}\bigl(U(\mathfrak g)
   \otimes_{U(\overline{\mathfrak q})} Z^\#\bigr)
-\xrightarrow{\operatorname{Res}_{\mathfrak k}j_Z}
-\operatorname{Res}_{\mathfrak k}D(Z).
+\xrightarrow{\mathrm{Res}_{\mathfrak k}j_Z}
+\,\mathrm{Res}_{\mathfrak k}D(Z).
 $$
 The first arrow is induced by the inclusion of the enveloping algebras. For $\mathfrak a=\mathfrak g,\mathfrak k$, let $\Gamma_{\mathfrak a}$ be the right adjoint to restriction from $K$ to $J$ with Lie algebra $\mathfrak a$.
 
 **Proposition.** In every degree $n\geq 0$ there is a natural isomorphism
 $$
 \beta_n\colon
-\operatorname{Res}_{\mathfrak k} R^n\Gamma_{\mathfrak g}
+\,\mathrm{Res}_{\mathfrak k} R^n\Gamma_{\mathfrak g}
 \xrightarrow{\;\sim\;}
-R^n\Gamma_{\mathfrak k}\operatorname{Res}_{\mathfrak k}.
+R^n\Gamma_{\mathfrak k}\,\mathrm{Res}_{\mathfrak k}.
 $$
 For $s=\dim(\mathfrak u\cap\mathfrak k)$ the bottom-layer morphism is
 $$

@@ -28,15 +28,15 @@ verification:
 
 # Descent of representations and intertwining maps through a quotient
 
-**Statement.** Let $\pi:G\to H$ be a surjective homomorphism with kernel $D$, and let $\rho:G\to\operatorname{GL}(V)$ be a representation. Then
+**Statement.** Let $\pi:G\to H$ be a surjective homomorphism with kernel $D$, and let $\rho:G\to\mathrm{GL}(V)$ be a representation. Then
 $$
 D\subseteq\ker\rho\ \Longleftrightarrow\
-\exists!\,\bar\rho:H\to\operatorname{GL}(V),\quad \rho=\bar\rho\circ\pi .
+\exists!\,\bar\rho:H\to\mathrm{GL}(V),\quad \rho=\bar\rho\circ\pi .
 $$
-For $H$-modules $X,Y$, inflation identifies $\operatorname{Hom}_H(X,Y)$ with $\operatorname{Hom}_G(\pi^*X,\pi^*Y)$. A subspace or a Hermitian form on $X$ is $H$-invariant precisely when it is $G$-invariant on $\pi^*X$.
+For $H$-modules $X,Y$, inflation identifies $\mathrm{Hom}_H(X,Y)$ with $\mathrm{Hom}_G(\pi^*X,\pi^*Y)$. A subspace or a Hermitian form on $X$ is $H$-invariant precisely when it is $G$-invariant on $\pi^*X$.
 
 **Proof plan.**
 
-1. Apply the universal property of the quotient to the homomorphism $G\to\operatorname{End}(V)$. Surjectivity proves uniqueness and identifies the conditions for an intertwining map, an invariant subspace, or an invariant form. $\square$
+1. Apply the universal property of the quotient to the homomorphism $G\to\mathrm{End}(V)$. Surjectivity proves uniqueness and identifies the conditions for an intertwining map, an invariant subspace, or an invariant form. $\square$
 
 **Scope.** The group assertion holds for every normal subgroup. Rational descent for algebraic group representations and compatibility with the infinitesimal action remain separate requirements for algebraic Harish–Chandra pairs.

@@ -46,7 +46,7 @@ verification:
 
 # Odd spin restriction and its two inducing fibres
 
-**Statement.** Let $r\ge1$, let $E=\mathbb R^{2r+1}$ with a distinguished unit coordinate vector $e_0$, put $K=\operatorname{Spin}(E)$ and $M=\operatorname{Spin}(e_0^\perp)$, and let $\mu$ be the prescribed odd spin action on $\Delta=\bigwedge\mathbb C^r$. Use its proved Clifford extension, with $c(v)^2=-\langle v,v\rangle$. Put $P=-i\,c(e_0)$, and for $\varepsilon\in\{1,-1\}$ define
+**Statement.** Let $r\ge1$, let $E=\mathbb R^{2r+1}$ with a distinguished unit coordinate vector $e_0$, put $K=\mathrm{Spin}(E)$ and $M=\mathrm{Spin}(e_0^\perp)$, and let $\mu$ be the prescribed odd spin action on $\Delta=\bigwedge\mathbb C^r$. Use its proved Clifford extension, with $c(v)^2=-\langle v,v\rangle$. Put $P=-i\,c(e_0)$, and for $\varepsilon\in\{1,-1\}$ define
 
 $$\Delta_\varepsilon=\ker(P-\varepsilon),\qquad
 \phi_\varepsilon=\frac{1+\varepsilon P}{2}:\Delta\longrightarrow\Delta_\varepsilon.$$
@@ -55,9 +55,9 @@ Then $\Delta|_M=\Delta_1\oplus\Delta_{-1}$. Both summands are nonzero, irreducib
 
 $$\phi_\varepsilon c(e_0)=i\varepsilon\phi_\varepsilon.$$
 
-Restriction to $\Delta_\varepsilon$ identifies $\operatorname{Hom}_M(\Delta,\Delta_\varepsilon)$ with $\operatorname{End}_M(\Delta_\varepsilon)$. Consequently
+Restriction to $\Delta_\varepsilon$ identifies $\mathrm{Hom}_M(\Delta,\Delta_\varepsilon)$ with $\mathrm{End}_M(\Delta_\varepsilon)$. Consequently
 
-$$\dim\operatorname{Hom}_K\!\left(\Delta,\operatorname{Coind}_M^K\Delta_\varepsilon\right)=1.$$
+$$\dim\,\mathrm{Hom}_K\!\left(\Delta,\mathrm{Coind}_M^K\Delta_\varepsilon\right)=1.$$
 
 The full end section associated with $\phi_\varepsilon$ is nonzero for every nonzero parameter.
 

@@ -25,7 +25,7 @@ generality:
 
 **Assumed input.** The Langlands image theorem below is accepted as an external assumption; see the [assumption register](https://github.com/kdwong/FPP-Level-p/blob/a154e110e38b134a0390572b1a9e6cd74979d71c/docs/knowledge/paper/admissions.md). Its use must retain the independently defined quotient and the selected tempered datum. The compact multiplicity equivalence is a separately proved algebraic result.
 
-**Statement.** Group equal real exponents into their tempered Levi and select an irreducible tempered datum. For parameters strictly positive on the remaining simple directions let $S$ be the corresponding standard module and $A$ its normalized long standard intertwiner to the opposite induced module. There is an isomorphism of $(\mathfrak g,K)$-modules $\operatorname{im}A\simeq J$, the unique irreducible Langlands quotient of $S$. Consequently $[J:\tau]=\operatorname{rank}M_\tau(A)$.
+**Statement.** Group equal real exponents into their tempered Levi and select an irreducible tempered datum. For parameters strictly positive on the remaining simple directions let $S$ be the corresponding standard module and $A$ its normalized long standard intertwiner to the opposite induced module. There is an isomorphism of $(\mathfrak g,K)$-modules $\mathrm{im}\,A\simeq J$, the unique irreducible Langlands quotient of $S$. Consequently $[J:\tau]=\mathrm{rank}\,M_\tau(A)$.
 
 **Proof plan.**
 

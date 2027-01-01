@@ -55,7 +55,7 @@ $$\mu=\gamma-\rho(\mathfrak u)+\varepsilon+2\rho(\mathfrak u\cap\mathfrak p),$$
 
 where the parallelogram adjustment $\varepsilon$ is $1/2$ on one row and $-1/2$ on the other. A fundamental datum has successive content differences at most one. Its signed spectrum consists of $\gamma\pm x_i$ and the unmatched central coordinates. A gap $(\ell,h)$ has endpoints in this spectrum, width greater than one, and no spectral coordinate in its interior. For a block or subchain, avoidance of an ambient gap does not require either endpoint to belong to the local spectrum.
 
-The full propositions specify the matrix interpretation of the real pair. Its compact coordinate algebra is identified with $\mathcal O(GL(p,\mathbb C))\otimes\mathcal O(GL(q,\mathbb C))$, and its complex Lie algebra with $\mathfrak{gl}(p+q,\mathbb C)$. Compact conjugation is $g\mapsto(g^{-1})^*$; Lie conjugation is $Y\mapsto-JY^*J$, where $J=\operatorname{diag}(1_p,-1_q)$. The compact inclusion and adjoint action are required to agree with the actual matrix coordinate functions.
+The full propositions specify the matrix interpretation of the real pair. Its compact coordinate algebra is identified with $\mathcal O(GL(p,\mathbb C))\otimes\mathcal O(GL(q,\mathbb C))$, and its complex Lie algebra with $\mathfrak{gl}(p+q,\mathbb C)$. Compact conjugation is $g\mapsto(g^{-1})^*$; Lie conjugation is $Y\mapsto-JY^*J$, where $J=\mathrm{diag}(1_p,-1_q)$. The compact inclusion and adjoint action are required to agree with the actual matrix coordinate functions.
 
 A compact highest weight is specified by a nonzero vector fixed by both upper unipotent subgroups and transforming by the prescribed integral character of the diagonal torus. These weights exhaust the compact types. The tangent actions are $X\mapsto AXB^{-1}$ and $Y\mapsto BYA^{-1}$. The signed coordinate list retains all multiplicities. The block character is imposed through the actual center of the enveloping algebra and the nonzero highest vector of the Verma module of highest weight $\Lambda-\rho$.
 
@@ -63,7 +63,7 @@ A compact highest weight is specified by a nonzero vector fixed by both upper un
 
 For a block of size $(r,s)$, put $m=\min(r,s)$ and $\gamma'=\gamma-\rho(\mathfrak u)$. The inducing line has differential
 
-$$\operatorname{diag}\bigl(\gamma'+\nu_1,\ldots,\gamma'+\nu_m,
+$$\mathrm{diag}\bigl(\gamma'+\nu_1,\ldots,\gamma'+\nu_m,
 \underbrace{\gamma'}_{\text{if }r\ne s},
 \gamma'-\nu_m,\ldots,\gamma'-\nu_1\bigr)+\rho(\mathfrak b_{\mathfrak l}).$$
 

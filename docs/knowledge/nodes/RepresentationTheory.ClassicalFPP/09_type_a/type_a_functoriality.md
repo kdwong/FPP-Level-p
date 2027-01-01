@@ -54,21 +54,21 @@ For a Harish-Chandra $(\mathfrak l_{\mathbb C},M)$-module $(V,\sigma,\rho)$, let
 $$
 \{f:K\to V:f(cx)=\rho(c)f(x)\text{ for all }c\in C,\ x\in K\}.
 $$
-Denote right translation on $S(V)$ by $\pi_V$. For $\nu\in\operatorname{Hom}_{\mathbb R}(\mathbb R^2,\mathbb C)$, put
+Denote right translation on $S(V)$ by $\pi_V$. For $\nu\in\mathrm{Hom}_{\mathbb R}(\mathbb R^2,\mathbb C)$, put
 $$
 \ell(g)=(\log|\det g_{AA}|,\log|\det g_{DD}|),\qquad
 \chi_\nu(g)=\Delta_P(g)^{1/2}\exp(\nu(\ell(g))),
 $$
 $$
-\delta_{V,\nu}(Y)=\sigma(dp(Y))+d\chi_\nu(Y)\operatorname{id}_V
+\delta_{V,\nu}(Y)=\sigma(dp(Y))+d\chi_\nu(Y)\,\mathrm{id}_V
 \quad(Y\in\mathfrak p).
 $$
 Here $(R_g)_*\mu_P=\Delta_P(g)\mu_P$ for a left Haar measure $\mu_P$ on $P$, with $R_g(h)=hg$.
 
-There is a unique family of complex Lie algebra actions $\alpha_{V,\nu}:\mathfrak g_{\mathbb C}\to\operatorname{End}_{\mathbb C}S(V)$ satisfying, for every $k\in K$, $X\in\mathfrak g_{\mathbb C}$, $Z\in\mathfrak k$, $Y\in\mathfrak p$, and $f\in S(V)$,
+There is a unique family of complex Lie algebra actions $\alpha_{V,\nu}:\mathfrak g_{\mathbb C}\to\mathrm{End}_{\mathbb C}S(V)$ satisfying, for every $k\in K$, $X\in\mathfrak g_{\mathbb C}$, $Z\in\mathfrak k$, $Y\in\mathfrak p$, and $f\in S(V)$,
 $$
 \pi_V(k)\alpha_{V,\nu}(X)f
-=\alpha_{V,\nu}(\operatorname{Ad}(k)X)\pi_V(k)f,
+=\alpha_{V,\nu}(\mathrm{Ad}(k)X)\pi_V(k)f,
 $$
 $$
 \alpha_{V,\nu}(d_KZ)=d\pi_V(Z),\qquad
@@ -95,6 +95,6 @@ Thus the same pointwise map intertwines all normalized parameter actions. If ses
 
 Pointwise application of $T$ preserves equivariance and finite-dimensional smooth translation spaces. The identity, composition, and linearity assertions follow pointwise. Evaluation at $1$ is surjective by the [evaluation theorem](type_a_evaluation.md); equality of two induced maps therefore implies equality of the coefficient maps. Preservation of surjectivity follows from the existing exactness theorem for smooth locally finite compact coinduction.
 
-If $T$ also intertwines the Levi Lie algebra actions, then $T\delta_{V,\nu}(Y)=\delta_{W,\nu}(Y)T$ for every $Y\in\mathfrak p$, since the character contribution is scalar. Naturality of the compact differential and the two parabolic evaluation identities give the desired ambient intertwining identity at $1$ on both tangent images. Their spanning property and compact covariance give the identity at every point of $K$. This argument applies to any two action families satisfying the three defining identities; taking $T=\operatorname{id}_V$ proves uniqueness. Finally, the equality of integral forms follows by integrating the pointwise equality of their integrands. $\square$
+If $T$ also intertwines the Levi Lie algebra actions, then $T\delta_{V,\nu}(Y)=\delta_{W,\nu}(Y)T$ for every $Y\in\mathfrak p$, since the character contribution is scalar. Naturality of the compact differential and the two parabolic evaluation identities give the desired ambient intertwining identity at $1$ on both tangent images. Their spanning property and compact covariance give the identity at every point of $K$. This argument applies to any two action families satisfying the three defining identities; taking $T=\mathrm{id}_V$ proves uniqueness. Finally, the equality of integral forms follows by integrating the pointwise equality of their integrands. $\square$
 
 **Scope.** This theorem concerns the original two-block real general linear parabolic, its full orthogonal compact group, and arbitrary Levi Harish-Chandra modules. The [smooth locally finite coinduction theorem](../../RepresentationTheory.CohomologicalInduction/00_prerequisites/compact_transitivity.md) supplies the isomorphism of the underlying iterated compact realizations. The [normalizing character identities](../../RepresentationTheory.CohomologicalInduction/00_prerequisites/nested_block_characters.md) are proved for actual nested parabolics. The [original nested Lie groups and compact intersections](../../RepresentationTheory.CohomologicalInduction/00_prerequisites/nested_block_lie_groups.md) now have their smooth matrix and block identifications. Finite generation of the induced actions, compatibility of normalized ambient actions with induction in stages, rational compact comparisons, comparisons with classified standard modules, and Weyl-conjugate target identifications remain outstanding. No assertion about survival in the selected irreducible image or its first noncompact level is added. The two authorized external assumptions are unchanged.

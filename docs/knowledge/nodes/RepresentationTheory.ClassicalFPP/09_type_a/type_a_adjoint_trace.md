@@ -34,25 +34,25 @@ verification:
 
 # Actual two-block parabolic adjoint trace normalization
 
-**Theorem.** Let $A,D$ be finite ordered sets, with $p=|A|$ and $q=|D|$. Set $G=\mathrm{GL}(\mathbb R^A\oplus\mathbb R^D)$, and let $P\subseteq G$ preserve $\mathbb R^A$. Define the two original Levi projections by $r_A(g)=a$ and $r_D(g)=d$ for $g=\begin{pmatrix}a&b\\0&d\end{pmatrix}\in P$. Identify $\mathfrak g=\operatorname{Lie}(G)$ and $\mathfrak p=\operatorname{Lie}(P)$ with matrix Lie algebras through the differentials of their defining inclusions. For
+**Theorem.** Let $A,D$ be finite ordered sets, with $p=|A|$ and $q=|D|$. Set $G=\mathrm{GL}(\mathbb R^A\oplus\mathbb R^D)$, and let $P\subseteq G$ preserve $\mathbb R^A$. Define the two original Levi projections by $r_A(g)=a$ and $r_D(g)=d$ for $g=\begin{pmatrix}a&b\\0&d\end{pmatrix}\in P$. Identify $\mathfrak g=\mathrm{Lie}(G)$ and $\mathfrak p=\mathrm{Lie}(P)$ with matrix Lie algebras through the differentials of their defining inclusions. For
 $$
 X=\begin{pmatrix}A_X&B_X\\0&D_X\end{pmatrix}\in\mathfrak p,
 $$
 one has $dr_A(X)=A_X$, $dr_D(X)=D_X$, and
 $$
-\operatorname{tr}(\operatorname{ad}_{\mathfrak p}X)
-=q\,\operatorname{tr}A_X-p\,\operatorname{tr}D_X.
+\mathrm{tr}(\mathrm{ad}_{\mathfrak p}X)
+=q\,\mathrm{tr}\,A_X-p\,\mathrm{tr}\,D_X.
 $$
 For a left Haar measure $\mu$ on $P$, define $\Delta_P$ by $(R_g)_*\mu=\Delta_P(g)\mu$, where $R_g(h)=hg$. Let $\kappa=\Delta_P^{1/2}:P\to\mathbb C^\times$ be the positive half-modular character. Then
 $$
-d\kappa(X)=\frac{q\operatorname{tr}A_X-p\operatorname{tr}D_X}{2},
+d\kappa(X)=\frac{q\,\mathrm{tr}\,A_X-p\,\mathrm{tr}\,D_X}{2},
 \qquad
-2\operatorname{Re}d\kappa(X)=\operatorname{tr}(\operatorname{ad}_{\mathfrak p}X).
+2\,\mathrm{Re}\,d\kappa(X)=\mathrm{tr}(\mathrm{ad}_{\mathfrak p}X).
 $$
-Moreover, $\operatorname{tr}(\operatorname{ad}_{\mathfrak g}Y)=0$ for every $Y\in\mathfrak g$. Empty blocks are permitted. No nondegenerate Killing form is assumed.
+Moreover, $\mathrm{tr}(\mathrm{ad}_{\mathfrak g}Y)=0$ for every $Y\in\mathfrak g$. Empty blocks are permitted. No nondegenerate Killing form is assumed.
 
 **Proof.** Let $F$ be a field, let $I$ be finite, and let $b:I\to\Gamma$ take values in a linearly ordered set. Project the full matrix space onto the subalgebra defined by $M_{ij}=0$ whenever $b(j)<b(i)$. Cyclicity of the trace identifies its adjoint trace with the trace of the ambient commutator followed by this projection. On a matrix unit $E_{ij}$, the diagonal coefficient is $X_{ii}-X_{jj}$ if $b(i)\leq b(j)$, and is zero otherwise.
 
-For the two-block parabolic, the contributions within each diagonal block cancel. The rectangular block contributes $q\operatorname{tr}A_X-p\operatorname{tr}D_X$. On the full matrix algebra all contributions cancel. Transport through the existing equivalence with the original tangent algebra gives the asserted Lie algebra traces. Differentiating the actual Levi retraction identifies its two block differentials with the corresponding matrix subblocks. The previously proved half-modular character differential now gives the remaining identities. $\square$
+For the two-block parabolic, the contributions within each diagonal block cancel. The rectangular block contributes $q\,\mathrm{tr}\,A_X-p\,\mathrm{tr}\,D_X$. On the full matrix algebra all contributions cancel. Transport through the existing equivalence with the original tangent algebra gives the asserted Lie algebra traces. Differentiating the actual Levi retraction identifies its two block differentials with the corresponding matrix subblocks. The previously proved half-modular character differential now gives the remaining identities. $\square$
 
 **Scope.** This proves the actual normalization for the real general linear two-block parabolic, including its centre. The [full orthogonal tangent comparison and compatible block splitting](../../RepresentationTheory.CohomologicalInduction/00_prerequisites/compact_tangent_split.md) are proved separately. Other real classical parabolics and their concrete covering identifications, the remaining hypotheses of the original compact Haar construction, the fixed Weyl comparison, Hermitian normalization, regular specialization and restricted injectivity remain outstanding. The two authorized external assumptions are unchanged.

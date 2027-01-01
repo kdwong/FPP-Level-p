@@ -76,7 +76,7 @@ The role of real infinitesimal character is in [Davis–Mason-Brown, Lemma 2.4](
 
 The fine datum comes from [Salamanca-Riba–Vogan, Propositions 4.1(c), 4.2 and Theorem 4.3](https://arxiv.org/pdf/math/9811189#page=22). The preceding argument uses [Adams–van Leeuwen–Trapa–Vogan, (6.4)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=31). The prescribed constituent is essential. Nothing in the argument asserts that every composition factor of a standard module is a quotient.
 
-For the split symplectic case retain the compact and continuous coordinate of **each** block. A common sign change of the two coordinates leaves $`(|c|,\operatorname{sgn}(c)v)`$ invariant. At an absolute content $`a>0`$, the smaller of the two row multiplicities counts the planes. After subtraction of the content each plane contributes deviations $`t,-t`$ and each unmatched entry contributes zero. Removing just the unmatched zeros, taking absolute values and halving the multiplicities recovers the plane exponents, including zero. Two opposite entries contribute a product of signs equal to one on a line reflection. The unmatched entries account for the remaining parity. See the [recovery of the signed coordinates](../../../lean/AlgebraicFPP/SignedCartanRecovery.lean) and the [calculation of the line characters](../../../lean/AlgebraicFPP/OrdinaryCartanLabels.lean). The [ordinary correspondence](../../../lean/ClassicalFPP/ExternalSymplecticParameters.lean#L196) uses the resulting multiset of pairs.
+For the split symplectic case retain the compact and continuous coordinate of **each** block. A common sign change of the two coordinates leaves $`(|c|,\mathrm{sgn}(c)v)`$ invariant. At an absolute content $`a>0`$, the smaller of the two row multiplicities counts the planes. After subtraction of the content each plane contributes deviations $`t,-t`$ and each unmatched entry contributes zero. Removing just the unmatched zeros, taking absolute values and halving the multiplicities recovers the plane exponents, including zero. Two opposite entries contribute a product of signs equal to one on a line reflection. The unmatched entries account for the remaining parity. See the [recovery of the signed coordinates](../../../lean/AlgebraicFPP/SignedCartanRecovery.lean) and the [calculation of the line characters](../../../lean/AlgebraicFPP/OrdinaryCartanLabels.lean). The [ordinary correspondence](../../../lean/ClassicalFPP/ExternalSymplecticParameters.lean#L196) uses the resulting multiset of pairs.
 
 ## The retained orthogonal factor
 
@@ -99,7 +99,7 @@ The [deduction with all four inputs as hypotheses](../../../lean/AlgebraicFPP/In
 
 ## Quaternionic parameters
 
-**Lemma.** For a quaternionic factor $`\operatorname{Sym}^k(\mathbb C^2)\operatorname{Nrd}^x`$ the parameters of [Li–Paul–Tan–Zhu, (2.9)](https://bpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/3/12136/files/2022/01/Explicity-duality-correspondence-JFA-2003.pdf#page=6) are $`\mu=k+1`$ and $`\nu=2x`$.
+**Lemma.** For a quaternionic factor $`\mathrm{Sym}^k(\mathbb C^2)\,\mathrm{Nrd}^x`$ the parameters of [Li–Paul–Tan–Zhu, (2.9)](https://bpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/3/12136/files/2022/01/Explicity-duality-correspondence-JFA-2003.pdf#page=6) are $`\mu=k+1`$ and $`\nu=2x`$.
 
 **Proof.** The compact degree is $`\mu-1`$. For $`r>0`$ the reduced norm of $`r`$ is $`r^2`$, so the real diagonal character is $`r^{2x}`$. The infinitesimal character on this block is
 $$
@@ -135,7 +135,17 @@ The three parts of entry 8 specify compatible families, including their evaluati
 
 **Proof.** For the trivial circle character the least absolute degree is zero. For the odd character both degrees $`1,-1`$ occur. The integral between opposite parabolics has the same coefficient on these latter two lines. Indeed, before Weyl translation, changing the integration variable to its negative interchanges their integrands and preserves the measure. After Weyl translation one must include the two circle character values of the translating element. See [Adams–van Leeuwen–Trapa–Vogan, pp. 62–63](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=62).
 
-For a plane whose first absolute degree is $`k`$, a three-dimensional rotation type of degree $`j`$ contains a permitted circle weight only if $`j\ge k`$. At $`j=k`$ its two extreme lines form one copy of the prescribed plane representation. At the symplectic end the scalar holomorphic lowest type is $`(A,\ldots,A)`$ of length $`m`$. The remaining compact weights occur in its tensor products with symmetric powers of the symmetric square. In particular every coordinate of each highest weight is at least $`A`$. By [unitary interlacing, Molev, Theorem 2.1](https://arxiv.org/pdf/math/0211289#page=10), the first $`m`$ coordinates of an extending dominant weight satisfy the same lower bounds. The prescribed last coordinate $`A-1`$ has the required parity. The least extension in entry 9 therefore restricts in these bounds only to the scalar row, with multiplicity one.
+For a plane whose first absolute degree is $`k`$, a three-dimensional rotation type of degree $`j`$ contains a permitted circle weight only if $`j\ge k`$. At $`j=k`$ its two extreme lines form one copy of the prescribed plane representation. At the symplectic end the scalar holomorphic lowest type is $`(A,\ldots,A)`$ of length $`m`$. The remaining compact weights occur in its tensor products with symmetric powers of the symmetric square. In particular every coordinate of each highest weight is at least $`A`$. By [unitary interlacing, Molev, Theorem 2.1](https://arxiv.org/pdf/math/0211289#page=10), the first $`m`$ coordinates of an extending dominant weight satisfy the same lower bounds. For $`A>m`$ and $`\eta_i\ge A`$ for $`1\le i\le m`$ one has
+$$
+ N_m(\eta)-N_m(A^m,m)
+ =\sum_{i=1}^m(\eta_i-A)(\eta_i+A+2m+4-4i)+(\eta_{m+1}-m)^2\ge0 .
+$$
+Each second factor in the sum is positive. Thus the unique minimizer is $`(A^m,m)`$.
+For the weight $`\lambda=(A^m,A-1)`$ the difference is $`(A-1-m)^2`$. Hence the two conditions in
+[entry 9](admissions.md#9-relative-lowest-degrees) are equivalent to $`A=m+1`$ and $`b_p\equiv m\pmod2`$.
+If the row $`\beta`$ of length $`m`$ interlaces $`\lambda`$ and $`\beta_i\ge A`$, then
+$`A=\lambda_i\ge\beta_i\ge A`$ for every $`i\le m`$. This leaves exactly $`(A^m)`$,
+with multiplicity one by the branching rule.
 
 The positive comparison is nonzero on the lowest types by [Adams–van Leeuwen–Trapa–Vogan, Proposition 14.2 and (14.3)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=83). On each multiplicity-one type compact equivariance makes the comparison scalar under the fixed identifications. The circle calculation identifies the two scalars when both signs occur. The active integral is tensored with the identity on all inactive factors by (7.10) above. Uniqueness up to scalar of the positive opposite comparison completes the proof. $`\square`$
 
@@ -165,7 +175,7 @@ Let $`X`$ be an irreducible Hermitian module for the identity component, with tr
 
 The [extension of the form](../../../lean/AlgebraicFPP/RealFullHermitian.lean) and the [choice of branch](../../../lean/AlgebraicFPP/RealSpectralTransfer.lean) precede application of the correspondence. There is no assertion of symmetry of each parity list for an arbitrary non-Hermitian extension.
 
-For a full Hermitian module write $`T_k`$ for the list of half real diagonal exponents on the complex factor with plane degree $`k\ge2`$, and $`S_\epsilon`$ for the exponents of the real characters $`\operatorname{sgn}^\epsilon|\cdot|^x`$ of parity $`\epsilon`$. A discrete plane of degree $`k`$ has angular exponent $`k-1`$. The two coordinates in [Vogan, (5.18)–(5.24)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=11) therefore contribute
+For a full Hermitian module write $`T_k`$ for the list of half real diagonal exponents on the complex factor with plane degree $`k\ge2`$, and $`S_\epsilon`$ for the exponents of the real characters $`\mathrm{sgn}^\epsilon|\cdot|^x`$ of parity $`\epsilon`$. A discrete plane of degree $`k`$ has angular exponent $`k-1`$. The two coordinates in [Vogan, (5.18)–(5.24)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=11) therefore contribute
 $$
  \bigl(T_k+(k-1)/2\bigr)\ \sqcup\ \bigl(T_k-(k-1)/2\bigr).
 $$
@@ -173,7 +183,7 @@ The real characters contribute $`S_0\sqcup S_1`$. Here $`L+t`$ denotes translati
 
 ## The quaternionic group
 
-The reduced norm gives $`\mathrm{GL}(n,\mathbb H)=\mathbb R_{>0}\times\mathrm{SU}^*(2n)`$, with scalar component $`\operatorname{Nrd}(g)^{1/(2n)}`$. Extension by the trivial character preserves the form and the pairings with all coroots. For a positive compact entry $`k`$ the angular exponent is $`k+1`$ by [Vogan, (5.29)–(5.31)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=16). If $`T_k`$ and $`S`$ denote half the respective real diagonal exponents on the complex factors and on the quaternionic zero block, the contributions are
+The reduced norm gives $`\mathrm{GL}(n,\mathbb H)=\mathbb R_{>0}\times\mathrm{SU}^*(2n)`$, with scalar component $`\mathrm{Nrd}(g)^{1/(2n)}`$. Extension by the trivial character preserves the form and the pairings with all coroots. For a positive compact entry $`k`$ the angular exponent is $`k+1`$ by [Vogan, (5.29)–(5.31)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=16). If $`T_k`$ and $`S`$ denote half the respective real diagonal exponents on the complex factors and on the quaternionic zero block, the contributions are
 $$
  \bigl(T_k+(k+1)/2\bigr)\sqcup\bigl(T_k-(k+1)/2\bigr),
  \qquad (S+1/2)\sqcup(S-1/2).
@@ -236,7 +246,7 @@ The [formal statement](../../../lean/AlgebraicFPP/RealPrescribedProposition.lean
 
 ## The real group in dimension two
 
-**Notation.** We divide $`\mathrm{GL}(2,\mathbb R)`$ by the positive scalars, which removes the common translate of its infinitesimal character. In an isotropic basis the two components of the complexified compact group consist of $`\operatorname{diag}(z,z^{-1})`$ and its product with the interchange of the two basis vectors, for $`z\in\mathbb C^\times`$. By [Vogan, Proposition 5.17](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=13), the absolute circle degree $`k`$ determines the representation when $`k>0`$. When $`k=0`$ the sign on the interchange distinguishes the two characters. There are no compact roots, so a lowest type minimizes $`k`$.
+**Notation.** We divide $`\mathrm{GL}(2,\mathbb R)`$ by the positive scalars, which removes the common translate of its infinitesimal character. In an isotropic basis the two components of the complexified compact group consist of $`\mathrm{diag}(z,z^{-1})`$ and its product with the interchange of the two basis vectors, for $`z\in\mathbb C^\times`$. By [Vogan, Proposition 5.17](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=13), the absolute circle degree $`k`$ determines the representation when $`k>0`$. When $`k=0`$ the sign on the interchange distinguishes the two characters. There are no compact roots, so a lowest type minimizes $`k`$.
 
 **Lemma.** Suppose $`X`$ satisfies the hypotheses of [entry 12(c)](admissions.md#12-the-full-levi-correspondence). If $`k\ge 2`$, then $`X`$ admits a proper realization in the strictly good range.
 
@@ -258,21 +268,21 @@ For the connected group in §9.3 the manuscript uses $`\mathrm{SL}(2,\mathbb R)\
 
 **Lemma.** Let $`G=\mathrm{GL}(2m,\mathbb R)`$, $`G^+=\{g:\det g>0\}`$, and let $`P`$ be the parabolic of a flag of planes. For a representation $`E`$ of the Levi, inflated to $`P`$, restriction of normalized induction gives
 $$
- \left.\operatorname{Ind}_{P}^{G}(E)\right|_{G^+}
+ \left.\mathrm{Ind}_{P}^{G}(E)\right|_{G^+}
  \simeq
- \operatorname{Ind}_{P\cap G^+}^{G^+}\bigl(E|_{P\cap G^+}\bigr).
+ \mathrm{Ind}_{P\cap G^+}^{G^+}\bigl(E|_{P\cap G^+}\bigr).
 $$
 The identification preserves evaluation at the identity and holds at singular parameters as well.
 
 **Proof.** A reflection in the first plane belongs to $`P`$ and has negative determinant. Hence $`G=P G^+`$. Write $`\sigma`$ for the full covariance action, including the normalizing character, in the convention $`F(pg)=\sigma(p)F(g)`$. For a section $`f`$ on $`G^+`$ set $`F(pg)=\sigma(p)f(g)`$. Two such decompositions differ by an element of $`P\cap G^+`$, so covariance makes this value independent of the choice. Restriction and extension are inverse. Right translation by $`G^+`$ commutes with these maps. The two parabolics have the same radical Lie algebra and the modular characters agree on their intersection.
 
-In the compact picture the same proof uses $`O(2m)=O(2)^m SO(2m)`$. The idempotents $`(1+\det)/2`$ and $`(1-\det)/2`$ separate the components. Extension of a regular function uses the original function on one component and its translate by the fixed reflection, with the prescribed coefficient, on the other. The translates of the extended section span a finite-dimensional space since two translates of a finite-dimensional orbit span suffice. The infinitesimal normalization is unchanged by passage to the scalar quotient. Indeed the central direction acts trivially on the radical, and the equality of the two trace expressions follows from $`\operatorname{tr}(AB)=\operatorname{tr}(BA)`$. On a scalar direction the exponent contribution is a common scalar times $`\sum_i v_i=0`$. This proves the asserted identification on the Harish–Chandra modules. $`\square`$
+In the compact picture the same proof uses $`O(2m)=O(2)^m SO(2m)`$. The idempotents $`(1+\det)/2`$ and $`(1-\det)/2`$ separate the components. Extension of a regular function uses the original function on one component and its translate by the fixed reflection, with the prescribed coefficient, on the other. The translates of the extended section span a finite-dimensional space since two translates of a finite-dimensional orbit span suffice. The infinitesimal normalization is unchanged by passage to the scalar quotient. Indeed the central direction acts trivially on the radical, and the equality of the two trace expressions follows from $`\mathrm{tr}(AB)=\mathrm{tr}(BA)`$. On a scalar direction the exponent contribution is a common scalar times $`\sum_i v_i=0`$. This proves the asserted identification on the Harish–Chandra modules. $`\square`$
 
 The [coset identity and extension](../../../lean/AlgebraicFPP/RealSectionRestriction.lean), [regularity](../../../lean/AlgebraicFPP/RealRegularSections.lean), [trace identity](../../../lean/AlgebraicFPP/RealCentralTrace.lean), [normalized evaluation](../../../lean/AlgebraicFPP/RealFullDifferential.lean) and [restriction isomorphism](../../../lean/AlgebraicFPP/RealPlaneInduction.lean) yield the paired-plane formula from the full compact picture. In particular entry 12(a) need not assert the splitting of this restricted series.
 
 **Orientation.** In the induced index-two case the full module is invariant under determinant twist. Uniqueness of the ordinary parameters gives $`S_0=S_1`$ as multisets. Pair lines of opposite parity with the same exponent, retaining repetitions. Each such pair supplies a plane of degree one. Write the ordered degrees as $`\ell_1,\ldots,\ell_m>0`$. The compact intersection $`S(O(2)^m)`$ permits an even number of reversals. The even part requires a weight Weyl-conjugate in type $`D_m`$ to $`(\ell_i+2b_i)_i`$ with $`b_i\ge0`$. For the lowest partition $`\mu^+`$ and the changed partition $`\tau^+`$ in the complex case the total degree is $`\sum_i\ell_i`$ and the last entry remains positive. On reversing the last coordinate of either, the resulting dominant weight $`\kappa`$ satisfies
 $$
- \max_{\zeta\in\operatorname{wt}(V_\kappa)}\sum_i\zeta_i
+ \max_{\zeta\in\mathrm{wt}(V_\kappa)}\sum_i\zeta_i
  =\sum_i\kappa_i <\sum_i\ell_i ,
 $$
 because $`(1,\ldots,1)`$ is dominant. Hence neither negatively oriented type occurs on the even side. Reflection gives the odd side. The componentwise minimum interlaces the two positive labels and its last part equals one of their last parts. [Okada, Remark 3.5](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v23i4p43/pdf#page=13) gives the signed tensor assertion, and reflection gives its counterpart. For a real change the determinant complement has length $`m-1`$. The restricted type is fixed by reflection, which identifies the two orthogonal summands with their forms. Positivity of the full negative index therefore gives a negative vector on each side.

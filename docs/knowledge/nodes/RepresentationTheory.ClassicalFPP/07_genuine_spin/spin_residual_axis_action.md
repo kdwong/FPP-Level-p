@@ -37,8 +37,8 @@ verification:
 
 **Theorem.** Let $I$ be a finite ordered set of cardinality $2r+1$, let $X\ne0$ be a complex vector space, and let
 
-$$F:\operatorname{Cl}(\mathbb C^I,-\textstyle\sum_i x_i^2)
-\longrightarrow\operatorname{End}_{\mathbb C}(X)$$
+$$F:\mathrm{Cl}(\mathbb C^I,-\textstyle\sum_i x_i^2)
+\longrightarrow\mathrm{End}_{\mathbb C}(X)$$
 
 be a unital algebra homomorphism whose restriction to the even Clifford algebra is surjective. Fix $i_0\in I$, give $J=I\setminus\{i_0\}$ the induced order, and put
 
@@ -48,16 +48,16 @@ All coordinate spaces carry the negative sum-of-squares form, and $c_I$ denotes 
 
 Extension by zero $\mathbb C^J\to\mathbb C^I$ induces a surjective algebra homomorphism
 
-$$A_\varepsilon:\operatorname{Cl}^0(\mathbb C^J)
-\longrightarrow\operatorname{End}_{\mathbb C}(W_\varepsilon),\qquad
-A_\varepsilon(a)v=F(\operatorname{Cl}(\iota)(a))v.$$
+$$A_\varepsilon:\mathrm{Cl}^0(\mathbb C^J)
+\longrightarrow\mathrm{End}_{\mathbb C}(W_\varepsilon),\qquad
+A_\varepsilon(a)v=F(\mathrm{Cl}(\iota)(a))v.$$
 
 The underlying vectors, axis eigenspaces, and ambient Clifford operators are unchanged. Moreover,
 
-$$A_\varepsilon(\Omega_J)=\kappa\varepsilon\,\operatorname{id}_{W_\varepsilon}.$$
+$$A_\varepsilon(\Omega_J)=\kappa\varepsilon\,\mathrm{id}_{W_\varepsilon}.$$
 
 The restriction of $A_\varepsilon$ to the real Spin group is exactly the original residual Spin action, under the quadratic isometry $\mathbb R^J\simeq\{x:x_{i_0}=0\}$ and the canonical complexification homomorphism of Clifford algebras.
 
-**Proof.** The ordered-volume comparison gives $F(\operatorname{Cl}(\iota)(\Omega_J))=\kappa P$. Normalized volume commutes with the even Clifford algebra. Since $\kappa^2=1$, every complementary even Clifford operator commutes with $P$ and therefore preserves $W_\varepsilon$. Restriction defines $A_\varepsilon$ and gives its asserted volume scalar.
+**Proof.** The ordered-volume comparison gives $F(\mathrm{Cl}(\iota)(\Omega_J))=\kappa P$. Normalized volume commutes with the even Clifford algebra. Since $\kappa^2=1$, every complementary even Clifford operator commutes with $P$ and therefore preserves $W_\varepsilon$. Restriction defines $A_\varepsilon$ and gives its asserted volume scalar.
 
-Complexification commutes with the complementary-coordinate embedding: both algebra homomorphisms agree on every generating basis vector. Thus the induced real Spin action is the original residual action. Its operators span $\operatorname{End}_{\mathbb C}(W_\varepsilon)$ by the residual Spin spanning theorem. These operators belong to the linear range of $A_\varepsilon$, which therefore equals the entire endomorphism algebra. $\square$
+Complexification commutes with the complementary-coordinate embedding: both algebra homomorphisms agree on every generating basis vector. Thus the induced real Spin action is the original residual action. Its operators span $\mathrm{End}_{\mathbb C}(W_\varepsilon)$ by the residual Spin spanning theorem. These operators belong to the linear range of $A_\varepsilon$, which therefore equals the entire endomorphism algebra. $\square$

@@ -3,23 +3,23 @@
 [Results and proofs](../../CohomologicalInduction.md#results-and-proofs) · [All subjects](../README.md) · [Catalogue](../../CohomologicalInduction/README.md)
 
 **Definition.** A rational $K$-module $X$ is *admissible* if
-$\operatorname{Hom}_K(T,X)$ is finite dimensional for each irreducible
+$\mathrm{Hom}_K(T,X)$ is finite dimensional for each irreducible
 finite-dimensional rational $K$-module $T$. A subquotient of an object $Y$
 of $\mathrm{GK}(H)$ is an object $X$ for which there are a monomorphism
 $i:N\hookrightarrow Y$ and an epimorphism $p:N\twoheadrightarrow X$.
 The [categorical criterion](SubquotientCriterion.lean#L27) is equivalent to
 the existence of such maps on the underlying spaces intertwining both actions.
 
-**Lemma.** If $X$ is admissible, then $\operatorname{Hom}_K(T,X)$ is
+**Lemma.** If $X$ is admissible, then $\mathrm{Hom}_K(T,X)$ is
 finite dimensional for every finite-dimensional rational $T$.
 
 **Proof.** Induct on $\dim T$. The zero and simple cases follow from the
 definition. For a nonzero proper submodule $T'$ use left exactness in the
 first variable to obtain
 $$
-0\longrightarrow \operatorname{Hom}_K(T/T',X)
- \longrightarrow \operatorname{Hom}_K(T,X)
- \longrightarrow \operatorname{Hom}_K(T',X).
+0\longrightarrow \mathrm{Hom}_K(T/T',X)
+ \longrightarrow \mathrm{Hom}_K(T,X)
+ \longrightarrow \mathrm{Hom}_K(T',X).
 $$
 Both outside spaces are finite dimensional by induction. This argument
 also proves [`finite_hom_finite_source`](FiniteSources.lean#L106) for comodules over
@@ -30,9 +30,9 @@ If $Y$ is admissible, every subquotient $X$ of $Y$ is admissible.
 If $X$ is simple, then $X$ is a Harish–Chandra module.
 
 **Proof.** For any finite-dimensional rational $T$, postcomposition with $i$
-embeds $\operatorname{Hom}_K(T,N)$ in $\operatorname{Hom}_K(T,Y)$.
+embeds $\mathrm{Hom}_K(T,N)$ in $\mathrm{Hom}_K(T,Y)$.
 By linear reductivity, postcomposition with $p$ is
-[surjective](Multiplicities.lean#L147) onto $\operatorname{Hom}_K(T,X)$.
+[surjective](Multiplicities.lean#L147) onto $\mathrm{Hom}_K(T,X)$.
 This proves admissibility. If $X$ is simple, a nonzero vector belongs to a
 finite-dimensional $K$-stable space $W$. By covariance, $U(\mathfrak g)W$
 is $K$-stable. Simplicity implies $U(\mathfrak g)W=X$. Apply

@@ -52,17 +52,17 @@ Its restriction to every subgroup on which $\log A$ vanishes is the original com
 
 If $P,M$ are real Lie groups, both projections are smooth, and $\delta$ has smooth orbit maps, the normalized orbit maps are smooth. For finite-dimensional $\delta$, the normalized action on $P\times Y$ is jointly smooth. This includes positive-dimensional compact inducing groups $M$.
 
-Suppose additionally that $K$ is a real Lie group, $K\hookrightarrow G$ is smooth, $G=PK$ admits smooth factors $g=p(g)k(g)$, and $\log A$ vanishes on $C=P\cap K$. Restriction to $K$ identifies every normalized compact-finite module $I_\nu$ with the same space $Q$ of smooth compact-finite functions in $\operatorname{Coind}_C^K(\delta\circ m|_C)$. Its inverse is
+Suppose additionally that $K$ is a real Lie group, $K\hookrightarrow G$ is smooth, $G=PK$ admits smooth factors $g=p(g)k(g)$, and $\log A$ vanishes on $C=P\cap K$. Restriction to $K$ identifies every normalized compact-finite module $I_\nu$ with the same space $Q$ of smooth compact-finite functions in $\mathrm{Coind}_C^K(\delta\circ m|_C)$. Its inverse is
 
 $$F\longmapsto\left[g\longmapsto
 \exp\bigl((\nu+\rho)(\log A(p(g)))\bigr)\delta(m(p(g)))F(k(g))\right].$$
 
 For every finite-dimensional smooth $K$-representation $U$, evaluation at $1$ gives
 
-$$\operatorname{Hom}_K(U,I_\nu)\simeq
-\operatorname{Hom}_C(U|_C,\delta\circ m|_C).$$
+$$\mathrm{Hom}_K(U,I_\nu)\simeq
+\mathrm{Hom}_C(U|_C,\delta\circ m|_C).$$
 
-Write $\mathfrak g=\operatorname{Lie}(G)$, let $e_\nu:I_\nu\simeq Q$ denote restriction, and define
+Write $\mathfrak g=\mathrm{Lie}(G)$, let $e_\nu:I_\nu\simeq Q$ denote restriction, and define
 $D_\nu(X)=e_\nu dI_\nu(X)e_\nu^{-1}$ for $X\in\mathfrak g_{\mathbb C}$.
 For all complex-valued real linear forms $\nu_0,\eta$ on $\mathfrak a$ and all $z\in\mathbb C$,
 
@@ -71,7 +71,7 @@ $$D_{\nu_0+z\eta}(X)=D_{\nu_0}(X)
 
 **Proof plan.**
 
-1. Products and compositions give smooth normalized orbit maps. Expansion in a finite basis gives joint smoothness. Apply smooth induction and differentiate right translations. Under $G=PK$, evaluation at $1$ determines every intertwiner from a finite-dimensional $K$-representation $U$ into the induced representation, giving an injection into $\operatorname{Hom}_{\mathbb C}(U,Y)$, where $Y$ is the inducing space. This proves finite multiplicity.
+1. Products and compositions give smooth normalized orbit maps. Expansion in a finite basis gives joint smoothness. Apply smooth induction and differentiate right translations. Under $G=PK$, evaluation at $1$ determines every intertwiner from a finite-dimensional $K$-representation $U$ into the induced representation, giving an injection into $\mathrm{Hom}_{\mathbb C}(U,Y)$, where $Y$ is the inducing space. This proves finite multiplicity.
 2. Apply the existing smooth restriction equivalence. The normalized action restricts on $C$ to $\delta\circ m|_C$. Equivariance gives the displayed inverse formula. Frobenius reciprocity restricts to the smooth compact-finite functions because every coefficient of a finite-dimensional smooth orbit is smooth.
 3. Differentiate the inverse formula. The compact inducing factor is smooth and independent of $\nu$, while $(\log A)\circ p$ vanishes on $K$. Apply the existing vector-valued affine exponential derivative identity and complexify. $\square$
 

@@ -43,7 +43,7 @@ $$h_0(f,g)=\int_K b_E(f(k),g(k))\,d\nu_K(k).$$
 Let $\mathfrak g_0$ be a real Lie algebra and put $\mathfrak g=\mathbb C\otimes_{\mathbb R}\mathfrak g_0$. A specified compact deformation consists of enveloping-algebra actions $\rho_v$ on $\mathcal V$, for $v\ge0$, whose Lie actions satisfy
 $$\rho_v(Y)=A(Y)+v\Delta(Y).$$
 The moving action is compact covariant and has real scalar evaluation
-$$\operatorname{ev}_1(\Delta(Y)f)=z(Y)\operatorname{ev}_1(f)\qquad(Y\in\mathfrak g_0),$$
+$$\mathrm{ev}_1(\Delta(Y)f)=z(Y)\,\mathrm{ev}_1(f)\qquad(Y\in\mathfrak g_0),$$
 where $z:\mathfrak g_0\to\mathbb R$. In normalized parabolic induction this identity follows from the actual inducing differential and the real split parameter displacement.
 
 **Theorem.** Fix irreducible compact types $U,\tau$, with $[\mathcal V:U]=1$, and an embedding $j:U\to\mathcal V$. For every $v\ge0$, let $J(v)$ be an independently specified irreducible quotient of a stable submodule $N(v)\subseteq\mathcal V$ containing $\mathcal V[U]$. Let $q_v:N(v)\twoheadrightarrow J(v)$ preserve both actions. Suppose $J(v)$ contains $U$ and has a nondegenerate invariant Hermitian form $h_v$ positive on its lifted lowest isotypic space.
@@ -66,8 +66,8 @@ The comparison may instead be given on $J(0)\otimes Z$. Suppose the spectator fo
 
 Multiplicity one and the selected quotient map give real scalars $r_v\ne0$ such that $\widetilde h_v=r_vh_v$ agrees with $h_0$ on $\mathcal V[U]$. Positivity on this space implies $r_v>0$. Thus normalization preserves both signs.
 
-The central condition makes the displayed integrands independent of $v$. Meromorphic continuation gives $B_v(s_0)=B_0(s_0)$. The local branching theorem and the finite factorization imply that $C_v$ is injective, hence injective on $\operatorname{im}B_0(s_0)$. The actual long-operator image comparison therefore gives
-$$\dim_{\mathbb C}J(v)[\tau]=\dim_{\mathbb C}V_\tau\,\operatorname{rank}B_0(s_0).$$
+The central condition makes the displayed integrands independent of $v$. Meromorphic continuation gives $B_v(s_0)=B_0(s_0)$. The local branching theorem and the finite factorization imply that $C_v$ is injective, hence injective on $\mathrm{im}\,B_0(s_0)$. The actual long-operator image comparison therefore gives
+$$\dim_{\mathbb C}J(v)[\tau]=\dim_{\mathbb C}V_\tau\,\mathrm{rank}\,B_0(s_0).$$
 The polynomial Gram argument therefore keeps the negative index constant on the parameter ray. The nonzero symmetric moving coefficient gives a negative quadratic leading term for large $v$, hence a negative vector at $v=0$. Since $r_0>0$, that vector is also negative for the original form $h_0^{J}$. The lowest-type positivity supplies the other sign. These residual conclusions require no ambient Lie algebra.
 
 A common nonzero real comparison factor either preserves or reverses both signs, so their images make the ambient form indefinite. The definition of the first level contains the indicated lowest and neighboring isotypic spaces. For the tensor comparison, nondegeneracy on $Z_0$ gives $w\in Z_0$ with $s(w,w)\ne0$. Hermiticity makes $s(w,w)$ real. Restricting the bottom-layer map to $x\mapsto x\otimes w$ gives the common nonzero real factor $c\,s(w,w)$, and the preceding argument applies. $\square$

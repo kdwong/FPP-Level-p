@@ -266,18 +266,18 @@ $$
 
 **Proposition.** Retain the hypotheses of the algebraic Bernstein–Zuckerman comparison. Write $\Pi$ for Bernstein induction, $\Gamma$ for the Zuckerman functor, $D$ for the rational Hermitian dual, and $\eta_X:D(\Pi X)\to\Gamma(DX)$ for the underived comparison. For a pair morphism $F:T\to D(\Pi X)$, let
 $$
-g_F:\operatorname{Res}T\longrightarrow DX
+g_F:\mathrm{Res}\,T\longrightarrow DX
 $$
 be the image of $\eta_X\circ F$ under the adjunction between compact restriction and Zuckerman induction. Let $\mathcal R(K)$ denote the compact Hecke algebra of the Bernstein construction. For $a\in\mathcal R(K)$ and $t\in T$, put
 $$
 a^\dagger t
- =c_T^{-1}\!\left((\operatorname{id}\otimes S^\ast a)
+ =c_T^{-1}\!\left((\mathrm{id}\otimes S^\ast a)
         \delta_{\overline T}(c_Tt)\right).
 $$
 Here $c_T:T\to\overline T$ is the canonical conjugate-linear identification, $\delta_{\overline T}$ is the compatible rational compact coaction on the conjugate module, and $S^\ast$ is the previously defined convolution antipode. Then, for every $x\in X$,
 $$
-\operatorname{ev}_X\bigl(g_F(a^\dagger t),x\bigr)
- =\operatorname{ev}_{\Pi X}\bigl(F(t),[a\otimes x]\bigr).
+\mathrm{ev}_X\bigl(g_F(a^\dagger t),x\bigr)
+ =\mathrm{ev}_{\Pi X}\bigl(F(t),[a\otimes x]\bigr).
 $$
 Here $[a\otimes x]$ denotes the class of $a\otimes x$ in the balanced tensor product defining $\Pi X$. The identity holds for arbitrary algebraic modules $T$ and $X$.
 
@@ -288,10 +288,10 @@ Here $[a\otimes x]$ denotes the class of $a\otimes x$ in the balanced tensor pro
 
 **Theorem.** Put $S=\dim(\mathfrak u\cap\mathfrak k)$. Fix a scalar identification $\varepsilon$ of the dual determinant line of $\mathfrak k/(\mathfrak k\cap\mathfrak l)$. Let $E_0:B_K\to Z_K$ be a compact comparison in degree $S$ which induces the comparison prescribed by $\varepsilon$ on maps from every finite-dimensional compact module. There exists an ambient comparison $E:B_P\to Z_P$ such that, for every ambient coefficient module $Y$,
 $$
-c^\Gamma_Y\circ\operatorname{Res}(E_Y)
-  =(E_0)_{\operatorname{Res}Y}\circ c^\Pi_Y.
+c^\Gamma_Y\circ\mathrm{Res}(E_Y)
+  =(E_0)_{\mathrm{Res}\,Y}\circ c^\Pi_Y.
 $$
-Here $\operatorname{Res}$ denotes restriction to the compact Lie algebra, and $c^\Pi$ and $c^\Gamma$ denote the Bernstein and Zuckerman restriction isomorphisms. For every inducing module $Z$ and every invariant Hermitian form $H$ on the normalized opposite induction of $Z$, the same comparison $E$ satisfies
+Here $\mathrm{Res}$ denotes restriction to the compact Lie algebra, and $c^\Pi$ and $c^\Gamma$ denote the Bernstein and Zuckerman restriction isomorphisms. For every inducing module $Z$ and every invariant Hermitian form $H$ on the normalized opposite induction of $Z$, the same comparison $E$ satisfies
 $$
 F_{0,H}=m^\ast F_H.
 $$

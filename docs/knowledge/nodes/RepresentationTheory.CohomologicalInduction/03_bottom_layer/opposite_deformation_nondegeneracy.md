@@ -41,7 +41,7 @@ $$
  I_t=U(\mathfrak g)\otimes_{U(\overline{\mathfrak q})}Z_t,
  \qquad j_t(v)=1\otimes v,
 $$
-where the opposite nilradical acts trivially on $Z_t$. There are invariant Hermitian forms $H_t$ on $I_t$ with $H_t(j_t(v),j_t(w))=b(v,w)$. The forms $H_t$ are nondegenerate for every $t\geq 0$. Given $a,d\in U(\mathfrak g)$ and $v,w\in Z$, the function $t\mapsto\operatorname{Re}H_t(aj_t(v),dj_t(w))$ is polynomial.
+where the opposite nilradical acts trivially on $Z_t$. There are invariant Hermitian forms $H_t$ on $I_t$ with $H_t(j_t(v),j_t(w))=b(v,w)$. The forms $H_t$ are nondegenerate for every $t\geq 0$. Given $a,d\in U(\mathfrak g)$ and $v,w\in Z$, the function $t\mapsto\mathrm{Re}\,H_t(aj_t(v),dj_t(w))$ is polynomial.
 
 **Proof.** The opposite enveloping form has the stated restriction and polynomial dependence. The determinant contributes twice the half-trace. The Levi coefficient therefore has parameter $\lambda+(t+2)\rho(\mathfrak u)$, with $\rho(\mathfrak u)$ the half-sum of the roots of $\mathfrak u$. Translation by the half-trace character transports the Levi Cartan projection witness to this parameter. For $t\geq 0$, every nonzero enveloping submodule of $I_t$ meets $j_t(Z)$ in a nonzero vector. The left radical of $H_t$ is an enveloping submodule by invariance. If the left radical were nonzero, the intersection would give a nonzero $v\in Z$ with $b(v,w)=0$ for every $w\in Z$. This contradicts nondegeneracy of $b$. Hermitian symmetry gives vanishing of the right radical. $\square$
 

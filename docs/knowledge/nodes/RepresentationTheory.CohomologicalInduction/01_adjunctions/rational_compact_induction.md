@@ -30,7 +30,7 @@ verification:
 
 # Algebraic Frobenius reciprocity in the compact picture
 
-**Statement.** Let $A=\mathcal O(K)$ and $B=\mathcal O(C)$, with $C=K\cap M$, and let $r:A\to B$ be restriction. For a rational $C$-module $V$, its algebraically coinduced compact module is the cotensor product $V\square_B A$. For every rational $K$-module $U$, evaluation at the identity gives $\operatorname{Hom}_K(U,V\square_B A)\simeq\operatorname{Hom}_C(U|_C,V)$. The infinitesimal normalization on the inducing Lie algebra adds the scalar character $\nu+\frac12\operatorname{tr}(\operatorname{ad}|_{\mathfrak n})$, where $\mathfrak n$ is the nilradical.
+**Statement.** Let $A=\mathcal O(K)$ and $B=\mathcal O(C)$, with $C=K\cap M$, and let $r:A\to B$ be restriction. For a rational $C$-module $V$, its algebraically coinduced compact module is the cotensor product $V\square_B A$. For every rational $K$-module $U$, evaluation at the identity gives $\mathrm{Hom}_K(U,V\square_B A)\simeq\mathrm{Hom}_C(U|_C,V)$. The infinitesimal normalization on the inducing Lie algebra adds the scalar character $\nu+\frac12\,\mathrm{tr}(\mathrm{ad}|_{\mathfrak n})$, where $\mathfrak n$ is the nilradical.
 
 **Proof plan.**
 

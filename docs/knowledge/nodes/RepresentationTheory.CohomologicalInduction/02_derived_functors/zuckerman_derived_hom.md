@@ -37,10 +37,10 @@ verification:
 
 # Equivariant maps into derived Zuckerman modules
 
-**Statement.** Let $\operatorname{Res}$ be restriction from $(\mathfrak a,K)$ to $(\mathfrak a,H)$ along a homomorphism of algebraic compact groups compatible with the actions on $\mathfrak a$. Let $\Gamma$ be its right adjoint. If $T$ is projective as an $(\mathfrak a,K)$-module and $V\to I^\bullet$ is an injective resolution as an $(\mathfrak a,H)$-module, then there is a complex linear isomorphism
+**Statement.** Let $\mathrm{Res}$ be restriction from $(\mathfrak a,K)$ to $(\mathfrak a,H)$ along a homomorphism of algebraic compact groups compatible with the actions on $\mathfrak a$. Let $\Gamma$ be its right adjoint. If $T$ is projective as an $(\mathfrak a,K)$-module and $V\to I^\bullet$ is an injective resolution as an $(\mathfrak a,H)$-module, then there is a complex linear isomorphism
 $$
-\operatorname{Hom}_{(\mathfrak a,K)}\!\left(T,R^n\Gamma(V)\right)
-\cong H^n\operatorname{Hom}_{(\mathfrak a,H)}\!\left(\operatorname{Res}T,I^\bullet\right).
+\mathrm{Hom}_{(\mathfrak a,K)}\!\left(T,R^n\Gamma(V)\right)
+\cong H^n\,\mathrm{Hom}_{(\mathfrak a,H)}\!\left(\mathrm{Res}\,T,I^\bullet\right).
 $$
 
 **Proof plan.**

@@ -18,15 +18,15 @@ lists the statements of Theorem 2.3 and the checks on their dependencies.
 Let $H=(\mathfrak g,K)$ be an algebraic Harish–Chandra pair. Thus $K$ is a
 complex reductive algebraic group acting algebraically by Lie automorphisms
 on a finite-dimensional complex Lie algebra $\mathfrak g$. Write $\iota$ for
-the equivariant embedding of $\mathfrak k=\operatorname{Lie}(K)$ into
+the equivariant embedding of $\mathfrak k=\mathrm{Lie}(K)$ into
 $\mathfrak g$. The differential of the action at $Y\in\mathfrak k$ is
-$\operatorname{ad}(\iota Y)$. We use
+$\mathrm{ad}(\iota Y)$. We use
 [ABPTV’s category](../vendor/ABPTV/LanglandsLean/RepresentationTheory/HarishChandra/Category.lean)
 $\mathrm{GK}(H)$ of modules satisfying the
 [compatibility identities](../CohomologicalInduction.md#definitions).
 A compact type means a finite-dimensional irreducible rational representation of
 the compact factor $K$. A module $X$ is **admissible** if
-$\dim_{\mathbb C}\operatorname{Hom}_K(T,X)<\infty$ for every compact type $T$.
+$\dim_{\mathbb C}\,\mathrm{Hom}_K(T,X)<\infty$ for every compact type $T$.
 An admissible module finitely generated over $U(\mathfrak g)$ is a
 **Harish–Chandra module**.
 
@@ -74,7 +74,7 @@ the corresponding Harish–Chandra criterion.
 
 ### 3. Finite multiplicities and subquotients
 
-If $X$ is admissible, $\operatorname{Hom}_K(T,X)$ is finite dimensional
+If $X$ is admissible, $\mathrm{Hom}_K(T,X)$ is finite dimensional
 for every finite-dimensional rational $T$. Every subquotient is admissible.
 Every simple subquotient is a Harish–Chandra module.
 
@@ -111,7 +111,7 @@ For a compatible $r:J\to K$, ordinary restriction has right adjoint
 $\Gamma$. Let $A$ and $B$ be the Hecke algebras of $(\mathfrak g,K)$ and
 $(\mathfrak g,J)$. With the right $B$-action on $A$ induced by $r$,
 the Bernstein functor $\Pi=A\otimes_B(-)$ is left adjoint to completed
-restriction, the locally unital part of $\operatorname{Hom}_A(A,-)$.
+restriction, the locally unital part of $\mathrm{Hom}_A(A,-)$.
 
 [Proof](../SharedGK/CompactFunctors/) · [`zuckermanAdjunction`](../SharedGK/CompactFunctors/CompactRestriction.lean#L73) · [`bernsteinAdjunction`](../SharedGK/CompactFunctors/BernsteinAdjunction.lean#L102)
 
@@ -129,7 +129,7 @@ No admissibility assumption is required on the terms of either resolution.
 A character of a pair consists of an algebraic character and an invariant
 Lie character extending its differential. Twisting is an exact equivalence.
 Twists compatible under $r$ commute with $R^n\Gamma$. The determinant of
-$\mathfrak u$ contributes $\operatorname{tr}(\operatorname{ad}(Y)|_{\mathfrak u})$
+$\mathfrak u$ contributes $\mathrm{tr}(\mathrm{ad}(Y)|_{\mathfrak u})$
 to the action of $Y\in\mathfrak l$ in both inflations. For every $n\geq 0$
 the normalized functors are
 $$
@@ -151,7 +151,7 @@ to modules with finite $K$-multiplicities.
 
 ### 10. The identity compact map
 
-For $r=\operatorname{id}_K$ the functors $L_n\Pi$ and $R^n\Gamma$ vanish
+For $r=\mathrm{id}_K$ the functors $L_n\Pi$ and $R^n\Gamma$ vanish
 in every positive degree. If also
 $\mathfrak q=\overline{\mathfrak q}=\mathfrak l=\mathfrak g$,
 both normalized functors in degree zero are naturally isomorphic
@@ -163,7 +163,7 @@ to the identity.
 
 For entries 11–20 assume the [Cartan and parabolic hypotheses](../SharedGK/ParabolicPairs/README.md#hypotheses-for-the-proper-parabolic).
 In particular, $\mathfrak q$ is a proper $\theta$-stable parabolic,
-$J=K\cap L$ is the compact Levi group, $\mathfrak j=\operatorname{Lie}(J)$,
+$J=K\cap L$ is the compact Levi group, $\mathfrak j=\mathrm{Lie}(J)$,
 $\mathfrak p$ is the negative eigenspace of $\theta$, and
 $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$.
 Write $\rho_{\mathfrak u}$ for the half-sum of the nilradical roots and
@@ -232,7 +232,7 @@ The latter comparison commutes with restriction to $\mathfrak k$.
 
 ### 16. The weakly good range
 
-Suppose $\operatorname{Re}\langle\lambda+\rho_{\mathfrak u},\alpha^\vee\rangle\geq 0$
+Suppose $\mathrm{Re}\,\langle\lambda+\rho_{\mathfrak u},\alpha^\vee\rangle\geq 0$
 for every nilradical root $\alpha$ and suppose $Z$ is simple of
 character $\chi_\lambda$. Then $I(Z)$ is irreducible. If in addition $Z$
 is admissible and has a nondegenerate invariant Hermitian form, then $j_Z$
@@ -248,7 +248,7 @@ Hermitian form uses irreducibility of the derived module as a hypothesis.
 
 Let $b$ be the compact bottom-layer map, and let
 $M\xleftarrow{i}N\xrightarrow{p}X$ present a simple subquotient of an
-induced module, with $i$ monic and $p$ epic. Put $I=p(i^{-1}(\operatorname{im}b))$.
+induced module, with $i$ monic and $p$ epic. Put $I=p(i^{-1}(\mathrm{im}\,b))$.
 Under the weight and occurrence hypotheses of the
 [lowest-type correspondence](../verification/README.md#the-proper-parabolic),
 the comparison in entry 14 carries the left compact image onto the right
@@ -275,7 +275,7 @@ The two modules are Hermitian simultaneously.
 
 ### 19. Signature on a space of copies
 
-For a compact type $V$, write $M_X(V)=\operatorname{Hom}_K(V,X)$ and
+For a compact type $V$, write $M_X(V)=\mathrm{Hom}_K(V,X)$ and
 $M_I(V)=\{f\in M_X(V):f(V)\subseteq I\}$. For a nondegenerate invariant
 Hermitian form $h$ on $X$ and a positive definite invariant form $a_V$
 on $V$, there is a nondegenerate Hermitian form $h_V$ determined by
@@ -292,12 +292,12 @@ subquotient before choosing $h$. For each $h$ there is one nondegenerate
 invariant Hermitian form $b$ on $Z$ such that the following holds.
 Let $U$ be an occurring Levi type of highest weight $\xi+\Delta$ with
 $\mu+\Delta$ dominant for $K$. A type $V$ of highest weight $\mu+\Delta$
-occurs in $X$. For every such $V$, writing $\operatorname{in}$ for the
+occurs in $X$. For every such $V$, writing $\mathrm{in}$ for the
 positive and negative indices in that order, one has componentwise
 $$
-\operatorname{in}(b_U;M_Z(U))
-\leq\operatorname{in}(h_V;M_I(V))
-\leq\operatorname{in}(h_V;M_X(V)).
+\mathrm{in}(b_U;M_Z(U))
+\leq\mathrm{in}(h_V;M_I(V))
+\leq\mathrm{in}(h_V;M_X(V)).
 $$
 
 [Proof of equation (1)](Proofs.md) · [`MultiplicityTransfer.indices`](../SharedGK/MultiplicitySpaces/MultiplicitySignatures.lean#L151) · [`theorem23_left_multiplicities`](../AlgebraicFPP.lean#L198) · [`theorem23_multiplicity_signature`](../AlgebraicFPP.lean#L214)

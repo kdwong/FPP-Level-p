@@ -31,8 +31,8 @@ verification:
 ---
 
 **Theorem.** Let $R$ be a complex algebra, $K$ a group and $\kappa:K\to R$ a multiplicative homomorphism. On every left $R$-module, let $K$ act by $k\cdot v=\kappa(k)v$. Let $V,J_1,J_2$ be complex $R$-modules, with $J_1,J_2$ simple. Suppose that $V$ is completely reducible as a $K$-module. Let $U$ be a $K$-module satisfying
-$$\dim_{\mathbb C}\operatorname{Hom}_K(U,V)=1.$$
-For $i=1,2$, let $q_i:V\twoheadrightarrow J_i$ be an $R$-linear surjection and suppose $\operatorname{Hom}_K(U,J_i)\ne0$. Then there exists an $R$-linear isomorphism $e:J_1\to J_2$ such that
+$$\dim_{\mathbb C}\,\mathrm{Hom}_K(U,V)=1.$$
+For $i=1,2$, let $q_i:V\twoheadrightarrow J_i$ be an $R$-linear surjection and suppose $\mathrm{Hom}_K(U,J_i)\ne0$. Then there exists an $R$-linear isomorphism $e:J_1\to J_2$ such that
 $$e(q_1v)=q_2v\qquad(v\in V).$$
 
 **Proof.** The submodule $q_2(\ker q_1)$ of $J_2$ is either zero or $J_2$. In the latter case, $(q_1,q_2):V\to J_1\oplus J_2$ is surjective. Complete reducibility for $K$ permits the two nonzero maps from $U$ into the separate factors to lift to $V$. The lifted maps are linearly independent: a scalar multiple of the lift into the first factor has zero second component after applying $(q_1,q_2)$. This contradicts multiplicity one. Thus $\ker q_1\subseteq\ker q_2$. Interchanging the two quotients gives equality of the kernels, and the quotient isomorphism gives $e$. $\square$

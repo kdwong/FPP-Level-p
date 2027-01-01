@@ -52,14 +52,14 @@ lean:
 4. **(D4)** For some $\tau\subset U\otimes\mathfrak p_{\mathrm{res}}$, the map $\Phi_z(Y\otimes w)=z(Y_{\mathfrak a})\phi(w)$ satisfies $\Phi_zP_\tau\ne0$.
 5. **(D5)** Each rank-one factor of $C(v)$ is regular and injective on every compact type contributing to $\tau$ at that step.
 
-Normalize positively on $U$. Then $q_{J(0)}(\tau)>0$. Extend $\Delta=\operatorname{hw}(\tau)-\operatorname{hw}(U)$ by zero on the other Levi factors. For the corresponding lowest type $\mu$ of $X$, if
+Normalize positively on $U$. Then $q_{J(0)}(\tau)>0$. Extend $\Delta=\mathrm{hw}(\tau)-\mathrm{hw}(U)$ by zero on the other Levi factors. For the corresponding lowest type $\mu$ of $X$, if
 $$
 \tag{4}
 \mu+\Delta\text{ is }K\text{-dominant},\qquad V_{\mu+\Delta}\subset V_\mu\otimes\mathfrak p,
 $$
 then $X$ is non-unitary up to level $\mathfrak p$.
 
-**Proof.** The image theorem and [Lemma 3.10](../../../paper/03.md#L122) identify the selected constituent. On multiplicity spaces the central twist cancels in $B_\tau$. By (D5) the kernel of $C_\tau(v)B_\tau$ equals $\ker B_\tau$. Thus $[J(v):\tau]=\operatorname{rank} B_\tau$, including at the walls by [Lemma 3.11](../../../paper/03.md#L132). The projected Gram matrices of enveloping translates have polynomial entries by [Lemma 3.6](../../../paper/03.md#L73). At each parameter choose a basis with nonsingular Gram matrix. Constancy of dimension makes this a basis nearby, so the inertia is locally constant and hence constant on the ray.
+**Proof.** The image theorem and [Lemma 3.10](../../../paper/03.md#L122) identify the selected constituent. On multiplicity spaces the central twist cancels in $B_\tau$. By (D5) the kernel of $C_\tau(v)B_\tau$ equals $\ker B_\tau$. Thus $[J(v):\tau]=\mathrm{rank}\, B_\tau$, including at the walls by [Lemma 3.11](../../../paper/03.md#L132). The projected Gram matrices of enveloping translates have polynomial entries by [Lemma 3.6](../../../paper/03.md#L73). At each parameter choose a basis with nonsingular Gram matrix. Constancy of dimension makes this a basis nearby, so the inertia is locally constant and hence constant on the ray.
 
 Choose $Y$ real and $u\in U$ with $P_\tau M_z(Y)u\ne0$, where $M_z(Y)$ is multiplication by the real parameter coefficient. For $w(v)=P_\tau\pi_v(Y)u$, invariance gives
 $$

@@ -37,7 +37,7 @@ verification:
 
 **Statement.** Let $X$ be irreducible and $\mu\in\mathcal L(X)$. Extend the compact Cartan to a fundamental Cartan and choose positive roots making $\mu+2\rho_c$ dominant. Write $\rho$ for their half-sum and $C^+$ for the closed dominant chamber. Put
 $$
-a=\lambda_a(\mu)=\operatorname{pr}_{C^+}(\mu+2\rho_c-\rho).
+a=\lambda_a(\mu)=\mathrm{pr}_{C^+}(\mu+2\rho_c-\rho).
 $$
 Let $\mathfrak q_a$ be the parabolic defined by $a$. Let $\mathfrak q=\mathfrak l+\mathfrak u\supseteq\mathfrak q_a$ be $\theta$-stable, with Levi subgroup $L$, and put $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$. Write $2\rho(\mathfrak u\cap\mathfrak p)$ for the sum of the weights of $\mathfrak u\cap\mathfrak p$.
 

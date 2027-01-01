@@ -30,17 +30,17 @@ generality:
 
 # Compact multiplicity in the image of an intertwiner
 
-**Statement.** Let $K$ be a monoid, let $\tau,V,W$ be representations over a field $k$, and let $q:V\to W$ be an intertwiner. If $V$ is completely reducible, composition with $\operatorname{im}q\hookrightarrow W$ gives a $k$-linear isomorphism
+**Statement.** Let $K$ be a monoid, let $\tau,V,W$ be representations over a field $k$, and let $q:V\to W$ be an intertwiner. If $V$ is completely reducible, composition with $\mathrm{im}\,q\hookrightarrow W$ gives a $k$-linear isomorphism
 $$
-\operatorname{Hom}_K(\tau,\operatorname{im}q)
+\mathrm{Hom}_K(\tau,\mathrm{im}\,q)
 \ \xrightarrow{\ \sim\ }\
-\operatorname{im}\!\left(\operatorname{Hom}_K(\tau,V)
-\xrightarrow{\,f\mapsto q\circ f\,}\operatorname{Hom}_K(\tau,W)\right).
+\mathrm{im}\!\left(\mathrm{Hom}_K(\tau,V)
+\xrightarrow{\,f\mapsto q\circ f\,}\,\mathrm{Hom}_K(\tau,W)\right).
 $$
 
 **Proof plan.**
 
-1. Choose a $K$-stable complement of $\ker q$. Its restriction to $\operatorname{im}q$ is an isomorphism, whose inverse gives an equivariant section. Every equivariant map from $\tau$ to $\operatorname{im}q$ therefore lifts; inclusion into $W$ identifies its multiplicity space with the image of postcomposition.
+1. Choose a $K$-stable complement of $\ker q$. Its restriction to $\mathrm{im}\,q$ is an isomorphism, whose inverse gives an equivariant section. Every equivariant map from $\tau$ to $\mathrm{im}\,q$ therefore lifts; inclusion into $W$ identifies its multiplicity space with the image of postcomposition.
 
 **Scope.** Lean proves the equivalence for arbitrary fields and monoids without finiteness hypotheses. Finite multiplicity makes its dimension the numerical rank in equation (2.3).
 

@@ -28,7 +28,7 @@ verification:
 
 **Statement.** Let $\mathfrak k_{\mathbb R}$ be the fixed subalgebra of the Cartan involution of an algebraic Cartan pair and let $\mathfrak k$ be its complexification. Then
 $$
-\operatorname{tr}_{\mathfrak k}(\operatorname{ad}x)=0
+\mathrm{tr}_{\mathfrak k}(\mathrm{ad}\,x)=0
 \qquad (x\in\mathfrak k).
 $$
 

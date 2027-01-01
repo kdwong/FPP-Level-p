@@ -33,7 +33,7 @@ verification:
 
 For a representation $\tau$ of a Lie group $G$, let $\mathscr S_G(\tau)$ be the sum of its finite-dimensional invariant subspaces with smooth orbit maps. Each such subspace has its canonical finite-dimensional vector-space topology. For a group homomorphism $a:H\to G$ and an $H$-representation $\eta$ on $W$, write
 $$
-\operatorname{Coind}_a\eta
+\mathrm{Coind}_a\eta
 =\{f:G\to W:f(a(h)g)=\eta(h)f(g)\text{ for all }h\in H,\ g\in G\},
 $$
 with right translation $(R_xf)(g)=f(gx)$.
@@ -41,10 +41,10 @@ with right translation $(R_xf)(g)=f(gx)$.
 There is a complex linear $K$-equivariant isomorphism
 $$
 E_\rho:
-\mathscr S_K\!\left(\operatorname{Coind}_j
- \mathscr S_D(\operatorname{Coind}_i\rho)\right)
+\mathscr S_K\!\left(\mathrm{Coind}_j
+ \mathscr S_D(\mathrm{Coind}_i\rho)\right)
 \longrightarrow
-\mathscr S_K(\operatorname{Coind}_{j\circ i}\rho),
+\mathscr S_K(\mathrm{Coind}_{j\circ i}\rho),
 $$
 given by
 $$
@@ -58,14 +58,14 @@ $$
 E_\tau\circ I_j(I_i(T))=I_{j\circ i}(T)\circ E_\rho.
 $$
 
-**Proof.** Algebraic coinduction is transitive by the displayed formulas. Inclusion of the intermediate smooth locally finite part into $\operatorname{Coind}_i\rho$, followed by this algebraic isomorphism, gives a $K$-intertwiner. Images of finite-dimensional smooth subrepresentations are finite-dimensional and smooth. Thus $E_\rho$ restricts to the asserted map.
+**Proof.** Algebraic coinduction is transitive by the displayed formulas. Inclusion of the intermediate smooth locally finite part into $\mathrm{Coind}_i\rho$, followed by this algebraic isomorphism, gives a $K$-intertwiner. Images of finite-dimensional smooth subrepresentations are finite-dimensional and smooth. Thus $E_\rho$ restricts to the asserted map.
 
 Finite sums of finite-dimensional smooth subrepresentations are again finite-dimensional and smooth. Thus every $f$ in the right-hand space belongs to a finite-dimensional smooth $K$-subrepresentation $A$. Its restriction along $j$ is a finite-dimensional smooth $D$-representation. Evaluation at $1_K$ and Frobenius reciprocity give the $D$-intertwiner
 $$
-A|_D\longrightarrow\operatorname{Coind}_i\rho,
+A|_D\longrightarrow\mathrm{Coind}_i\rho,
 \qquad v\longmapsto\bigl(d\longmapsto v(j(d))\bigr).
 $$
-Its image lies in $\mathscr S_D(\operatorname{Coind}_i\rho)$. A second application of Frobenius reciprocity gives a $K$-intertwiner from $A$ to the iterated coinduction, with formula $v\mapsto(k\mapsto(d\mapsto v(j(d)k)))$. Its image is finite-dimensional and smooth. Hence the proposed inverse takes $f$ into the left-hand space.
+Its image lies in $\mathscr S_D(\mathrm{Coind}_i\rho)$. A second application of Frobenius reciprocity gives a $K$-intertwiner from $A$ to the iterated coinduction, with formula $v\mapsto(k\mapsto(d\mapsto v(j(d)k)))$. Its image is finite-dimensional and smooth. Hence the proposed inverse takes $f$ into the left-hand space.
 
 Evaluation at $d=1_D$ gives $E_\rho E_\rho^{-1}=1$. The equivariance identity $F(j(d)k)=R_dF(k)$ gives $E_\rho^{-1}E_\rho=1$. Finally, both sides of the naturality identity evaluate to $T(F(k)(1_D))$. $\square$
 

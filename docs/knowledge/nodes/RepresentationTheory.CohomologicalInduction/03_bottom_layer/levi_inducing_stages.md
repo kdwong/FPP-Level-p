@@ -67,14 +67,14 @@ verification:
 
 # Original Levi retractions and normalized inducing Lie actions in stages
 
-**Definition.** For finite-dimensional real Lie groups $H,T$, a smooth homomorphism $f:H\to T$, a smooth character $\chi:H\to\mathbb C^\times$, and a complex Lie algebra action $\sigma:\operatorname{Lie}(T)_{\mathbb C}\to\operatorname{End}_{\mathbb C}(V)$, define $\mathcal N(f,\chi;\sigma)$ by complex-linear extension of
+**Definition.** For finite-dimensional real Lie groups $H,T$, a smooth homomorphism $f:H\to T$, a smooth character $\chi:H\to\mathbb C^\times$, and a complex Lie algebra action $\sigma:\mathrm{Lie}(T)_{\mathbb C}\to\mathrm{End}_{\mathbb C}(V)$, define $\mathcal N(f,\chi;\sigma)$ by complex-linear extension of
 $$
 \mathcal N(f,\chi;\sigma)(1\otimes X)
-=\sigma(1\otimes df(X))+d\chi(X)\operatorname{id}_V.
+=\sigma(1\otimes df(X))+d\chi(X)\,\mathrm{id}_V.
 $$
-Here $\operatorname{Lie}(T)_{\mathbb C}=\mathbb C\otimes_{\mathbb R}\operatorname{Lie}(T)$, and $\operatorname{Lie}(\mathbb C^\times)=\mathbb C$ in the character differential. Since $d\chi$ annihilates brackets, this extension is a Lie algebra action. The complex vector space $V$ is arbitrary.
+Here $\mathrm{Lie}(T)_{\mathbb C}=\mathbb C\otimes_{\mathbb R}\,\mathrm{Lie}(T)$, and $\mathrm{Lie}(\mathbb C^\times)=\mathbb C$ in the character differential. Since $d\chi$ annihilates brackets, this extension is a Lie algebra action. The complex vector space $V$ is arbitrary.
 
-**Theorem.** Let $H,T,S$ be finite-dimensional real Lie groups and $V$ a complex vector space. For smooth homomorphisms $H\xrightarrow{f}T\xrightarrow{g}S$, smooth characters $\chi:H\to\mathbb C^\times$, $\psi:T\to\mathbb C^\times$, and a complex Lie algebra action $\sigma$ of $\operatorname{Lie}(S)_{\mathbb C}$ on $V$,
+**Theorem.** Let $H,T,S$ be finite-dimensional real Lie groups and $V$ a complex vector space. For smooth homomorphisms $H\xrightarrow{f}T\xrightarrow{g}S$, smooth characters $\chi:H\to\mathbb C^\times$, $\psi:T\to\mathbb C^\times$, and a complex Lie algebra action $\sigma$ of $\mathrm{Lie}(S)_{\mathbb C}$ on $V$,
 $$
 \mathcal N(g\circ f,\chi(\psi\circ f);\sigma)
 =\mathcal N(f,\chi;\mathcal N(g,\psi;\sigma)).
@@ -95,7 +95,7 @@ $$
 \chi=\left.\kappa_Pe^{\nu\circ\ell_P}\right|_R,\quad
 \psi=\kappa_{D_0}e^{\mu\circ\ell_{P'}\circ s}.
 $$
-Then, for every complex Lie algebra action $\sigma$ of $\operatorname{Lie}(L_1)_{\mathbb C}$,
+Then, for every complex Lie algebra action $\sigma$ of $\mathrm{Lie}(L_1)_{\mathbb C}$,
 $$
 \mathcal N(r_R,\kappa_Re^{\zeta\circ\ell_R};\sigma)
 =\mathcal N(p,\chi;\mathcal N(q,\psi;\sigma)).

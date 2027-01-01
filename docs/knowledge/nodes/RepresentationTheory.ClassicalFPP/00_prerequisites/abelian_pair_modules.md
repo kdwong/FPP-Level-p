@@ -39,7 +39,7 @@ verification:
 
 # The abelian category of algebraic pair modules
 
-**Definition.** Let $H=(\mathfrak g,K)$ be a Harish–Chandra pair. Write $\mathcal C(H)$ for the category of complex vector spaces with a rational $K$-action and a compatible $\mathfrak g$-action. Compatibility means that the action map $\mathfrak g\otimes V\to V$ is $K$-equivariant and the two infinitesimal actions of $\operatorname{Lie}(K)$ agree. A morphism is a complex-linear map commuting with the two actions. This category is `Langlands.HarishChandra.GK H`.
+**Definition.** Let $H=(\mathfrak g,K)$ be a Harish–Chandra pair. Write $\mathcal C(H)$ for the category of complex vector spaces with a rational $K$-action and a compatible $\mathfrak g$-action. Compatibility means that the action map $\mathfrak g\otimes V\to V$ is $K$-equivariant and the two infinitesimal actions of $\mathrm{Lie}(K)$ agree. A morphism is a complex-linear map commuting with the two actions. This category is `Langlands.HarishChandra.GK H`.
 
 **Proposition.** The category $\mathcal C(H)$ is abelian. For each morphism $f:X\to Y$, its kernel and cokernel have underlying vector spaces $\ker f$ and $Y/f(X)$. A morphism is a monomorphism if and only if it is injective, and an epimorphism if and only if it is surjective.
 

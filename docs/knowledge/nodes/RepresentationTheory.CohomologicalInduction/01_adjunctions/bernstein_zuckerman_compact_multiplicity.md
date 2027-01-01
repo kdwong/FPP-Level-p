@@ -80,9 +80,9 @@ The restriction of $E_X^\varepsilon$ to $(\mathfrak k,K)$ is the compact relativ
 
 **Statement.** Let $\mathfrak q=\mathfrak l\oplus\mathfrak u$ be a $\theta$-stable parabolic with compact Levi group $M$ in $K$. Assume the algebraic point separation and coalgebra decompositions of the compact relative duality. Set $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$ and fix a linear identification of the compact relative dual determinant line with $\mathbb C$. Let $P_K$ and $\Gamma_K$ denote Bernstein induction and Zuckerman induction from $(\mathfrak g,M)$ to $(\mathfrak g,K)$, respectively. For each algebraic $(\mathfrak g,M)$-module $X$ and each finite-dimensional algebraic $(\mathfrak k,K)$-module $T$, there is an isomorphism
 $$
-\operatorname{Hom}_{(\mathfrak k,K)}(T,(L_S P_K X)|_{\mathfrak k})
+\mathrm{Hom}_{(\mathfrak k,K)}(T,(L_S P_K X)|_{\mathfrak k})
 \ \cong\
-\operatorname{Hom}_{(\mathfrak k,K)}(T,(R^S\Gamma_K X)|_{\mathfrak k}).
+\mathrm{Hom}_{(\mathfrak k,K)}(T,(R^S\Gamma_K X)|_{\mathfrak k}).
 $$
 
 The comparison is natural in $T$ and in morphisms of the ambient coefficient module $X$, and is induced by a natural isomorphism of algebraic $(\mathfrak k,K)$-modules

@@ -33,7 +33,7 @@ verification:
 
 # Refined genuine compact norms and the two-plane implication
 
-**Theorem.** Let $b\ge1$, let $V$ be a finite-dimensional complex vector space, let $\pi$ be a smooth representation of $\operatorname{Spin}(2b+1)$ on $V$ with $\pi(-1)=-\operatorname{id}_V$, and let $\lambda=(\lambda_1,\ldots,\lambda_b)$ be a highest weight for the positive roots $\epsilon_i\pm\epsilon_j$ ($i<j$) and $\epsilon_i$, in the coordinates $H_i=i\gamma_i'(0)$ of the lifted consecutive plane rotations, where $\epsilon_i(H_j)=\delta_{ij}$. Put $\mu_i=\operatorname{Re}\lambda_i$ for $1\le i\le b$ and $\mu=(\mu_1,\ldots,\mu_b)\in\mathbb R^b$. Define
+**Theorem.** Let $b\ge1$, let $V$ be a finite-dimensional complex vector space, let $\pi$ be a smooth representation of $\mathrm{Spin}(2b+1)$ on $V$ with $\pi(-1)=-\mathrm{id}_V$, and let $\lambda=(\lambda_1,\ldots,\lambda_b)$ be a highest weight for the positive roots $\epsilon_i\pm\epsilon_j$ ($i<j$) and $\epsilon_i$, in the coordinates $H_i=i\gamma_i'(0)$ of the lifted consecutive plane rotations, where $\epsilon_i(H_j)=\delta_{ij}$. Put $\mu_i=\mathrm{Re}\,\lambda_i$ for $1\le i\le b$ and $\mu=(\mu_1,\ldots,\mu_b)\in\mathbb R^b$. Define
 
 $$\delta=(2b-1,2b-3,\ldots,1),\qquad
 N_b=\left\|\left(\tfrac12,\ldots,\tfrac12\right)+\delta\right\|^2,$$
@@ -43,10 +43,10 @@ where the norm is Euclidean. There exists $a\in\mathbb N$ such that
 $$\mu_1=a+\tfrac12,\qquad
 \|\mu+\delta\|^2\ge N_b+a(4b-1+a).$$
 
-Suppose additionally that $\pi$ is irreducible. Put $T=i\,d\pi(\gamma_1'(0))$ for the actual first lifted plane rotation. Let $2\le k\le2b+1$ be an integer, let $t\in\mathbb R$, let $W$ be a complex vector space, and let $D\in\operatorname{End}_{\mathbb C}(W)$. Suppose that a nonzero complex-linear map $\phi:V\to W$ satisfies
+Suppose additionally that $\pi$ is irreducible. Put $T=i\,d\pi(\gamma_1'(0))$ for the actual first lifted plane rotation. Let $2\le k\le2b+1$ be an integer, let $t\in\mathbb R$, let $W$ be a complex vector space, and let $D\in\mathrm{End}_{\mathbb C}(W)$. Suppose that a nonzero complex-linear map $\phi:V\to W$ satisfies
 
 $$D\phi=\phi T+t\phi,\qquad
-D w=\eta w,\ w\ne0\ \Longrightarrow\ |\operatorname{Re}\eta|\ge k.$$
+D w=\eta w,\ w\ne0\ \Longrightarrow\ |\mathrm{Re}\,\eta|\ge k.$$
 
 Then
 

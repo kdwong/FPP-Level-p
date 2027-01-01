@@ -28,7 +28,7 @@ lean:
 
 # The image of the left bottom layer
 
-Write $b$ for the compact map and $i:W\hookrightarrow \mathcal L_{\mathfrak q,S}(Z)$, $p:W\twoheadrightarrow X$ for the selected subquotient. Its bottom layer is $p(i^{-1}(\operatorname{im} b))$.
+Write $b$ for the compact map and $i:W\hookrightarrow \mathcal L_{\mathfrak q,S}(Z)$, $p:W\twoheadrightarrow X$ for the selected subquotient. Its bottom layer is $p(i^{-1}(\mathrm{im}\, b))$.
 
 **Proof.** Pull the prescribed subquotient back through the comparison. The commutative square for the compact maps identifies the two inverse images after transport. Taking their images under the quotient maps gives equality of the selected bottom layers. $\square$
 

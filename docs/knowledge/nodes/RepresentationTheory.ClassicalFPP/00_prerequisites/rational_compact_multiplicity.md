@@ -31,7 +31,7 @@ verification:
 
 # Exactness and evaluation for rational compact multiplicities
 
-**Statement.** Let $U$ be a right comodule for the compact coordinate algebra. The functor $\operatorname{Hom}_K(U,-)$ preserves kernels. For finite-dimensional $U$, it also preserves a surjection if the restriction of the surjection to each finite-dimensional rational submodule splits over its image. For an irreducible rational compact type, the image of tensor evaluation is the full isotypic space.
+**Statement.** Let $U$ be a right comodule for the compact coordinate algebra. The functor $\mathrm{Hom}_K(U,-)$ preserves kernels. For finite-dimensional $U$, it also preserves a surjection if the restriction of the surjection to each finite-dimensional rational submodule splits over its image. For an irreducible rational compact type, the image of tensor evaluation is the full isotypic space.
 
 **Proof plan.**
 

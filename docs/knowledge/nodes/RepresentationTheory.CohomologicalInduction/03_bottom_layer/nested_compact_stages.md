@@ -52,7 +52,7 @@ verification:
 
 **Definition.** Let $C$ be a group, $K$ a finite-dimensional real Lie group, $i:C\to K$ a homomorphism, and $\rho$ a complex representation of $C$ on $V$. Let $I_C^K(\rho)$ be the smooth locally finite part of the right translation representation on the space of functions $f:K\to V$ satisfying $f(i(c)k)=\rho(c)f(k)$. Here smooth local finiteness means that every vector belongs to a finite-dimensional invariant subspace on which all matrix coefficients are smooth. This definition requires no topology on $V$.
 
-For a smooth locally finite representation $\tau$, write $d\tau$ for differentiation of its orbit maps on finite-dimensional invariant subspaces. Compatibility of an intertwiner $F$ with differentiation means $F\circ d\rho(X)=d\tau(X)\circ F$ for every $X\in\operatorname{Lie}(K)$, with the real action obtained by restriction of complex scalars.
+For a smooth locally finite representation $\tau$, write $d\tau$ for differentiation of its orbit maps on finite-dimensional invariant subspaces. Compatibility of an intertwiner $F$ with differentiation means $F\circ d\rho(X)=d\tau(X)\circ F$ for every $X\in\mathrm{Lie}(K)$, with the real action obtained by restriction of complex scalars.
 
 **Theorem.** Fix identifications $J\simeq A\sqcup D$ and $D\simeq B\sqcup C$ of finite ordered sets. Let $P$ be the original parabolic preserving $\mathbb R^A$, and let $R\subset P$ preserve the finer flag $\mathbb R^A\subset\mathbb R^A\oplus\mathbb R^B$. Let $L$ be the original block-diagonal Levi subgroup of $P$. Put
 $$
@@ -73,8 +73,8 @@ The map $E$ intertwines the original compact differentials. Write $\ell(d)=(\log
 
 Furthermore, for every integer weight function $a:J\to\mathbb Z$, let $P_a$ be the original weighted matrix parabolic, whose Lie algebra consists of matrices $Y$ with $Y_{uv}=0$ whenever $a(u)<a(v)$. The original inclusions satisfy
 $$
-d\iota_{P_a}(\operatorname{Lie}(P_a))+d\iota_K(\operatorname{Lie}(K))
-=\operatorname{Lie}(\mathrm{GL}(\mathbb R^J)).
+d\iota_{P_a}(\mathrm{Lie}(P_a))+d\iota_K(\mathrm{Lie}(K))
+=\mathrm{Lie}(\mathrm{GL}(\mathbb R^J)).
 $$
 No monotonicity of $a$ is required, including when $J$ is empty.
 
@@ -82,7 +82,7 @@ No monotonicity of $a$ is required, including when $J$ is empty.
 
 Apply the established smooth locally finite coinduction transitivity theorem to the original homomorphisms $i$ and $j$. Its evaluation formula and inverse are precisely the displayed formulas. Naturality of differentiation under intertwiners proves the compact differential identity. Under the original block identifications, the canonical normalized character of $D_0$ is the original inner normalized character pulled back through the second block projection. That character is trivial on the original inner compact intersection, proving the restriction assertion.
 
-For $X\in\operatorname{Mat}_J(\mathbb R)$ define
+For $X\in\mathrm{Mat}_J(\mathbb R)$ define
 $$
 Z_{uv}=\begin{cases}
 X_{uv},&a(u)<a(v),\\
@@ -90,6 +90,6 @@ X_{uv},&a(u)<a(v),\\
 0,&a(u)=a(v).
 \end{cases}
 $$
-Then $Z^t=-Z$ and $X-Z\in\operatorname{Lie}(P_a)$. The established Lie algebra identifications retain the differentials of the original inclusions, so this decomposition proves the tangent sum. If $J$ is empty, every matrix is zero. $\square$
+Then $Z^t=-Z$ and $X-Z\in\mathrm{Lie}(P_a)$. The established Lie algebra identifications retain the differentials of the original inclusions, so this decomposition proves the tangent sum. If $J$ is empty, every matrix is zero. $\square$
 
 **Scope.** The normalized parabolic coefficient evaluation identity and intermediate normalized action are now proved in [normalized evaluation in stages](../01_adjunctions/inducing_evaluation.md) and [the intermediate Levi action](nested_levi_action.md). The complete ambient-action comparison remains to be instantiated. Finite generation and the subsequent standard-module comparisons remain open. The two authorized external assumptions are unchanged; cohomological induction remains excluded.

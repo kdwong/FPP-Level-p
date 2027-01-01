@@ -13,7 +13,7 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι]
 local notation "M" => Matrix ι ι ℂ
 
 /-- If $T^3=T$ and
-$(\operatorname{ad} T)^2 X=4X$, then $X$ takes its values in the
+$(\mathrm{ad}\, T)^2 X=4X$, then $X$ takes its values in the
 sum of the two nonzero eigenspaces. -/
 theorem support_of_adjoint_square (T X : M) (ht : T*T*T = T)
     (hx : T * (T*X-X*T) - (T*X-X*T)*T = (4:ℂ) • X) :

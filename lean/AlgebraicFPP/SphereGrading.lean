@@ -59,7 +59,7 @@ theorem positive_mem (h : F.Full) (i : ι) :
     F.positive i ∈ nonnegativeAdjointSubalgebra (F.X none) :=
   graded_mem _ _ 1 zero_le_one (by rw [F.axial_positive h]; simp)
 
-/-- The endomorphism $1+\operatorname{ad}H$ annihilates the opposite
+/-- The endomorphism $1+\mathrm{ad}\,H$ annihilates the opposite
 root space and has image in the span of the indicated generators. -/
 theorem shifted_mem (h : F.Full) (v : g) :
     v + ⁅F.X none,v⁆ ∈ Submodule.span ℂ (sphereGenerators F) := by

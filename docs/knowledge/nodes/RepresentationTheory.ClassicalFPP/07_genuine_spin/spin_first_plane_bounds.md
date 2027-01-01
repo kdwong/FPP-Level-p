@@ -40,24 +40,24 @@ verification:
 
 # The first compact plane spectrum and inducing-fibre detection
 
-**Theorem.** Let $N\ge3$, let $K=\operatorname{Spin}(N)$, and let $\pi$ be a smooth irreducible representation on a finite-dimensional complex vector space $V$. Put $r=\lfloor N/2\rfloor$. Choose lifted consecutive plane rotations $\gamma_i$ and put $H_i=i\gamma_i'(0)$. The positive roots are $\epsilon_i\pm\epsilon_j$ for $i<j$, together with $\epsilon_i$ when $N$ is odd, where $\epsilon_i(H_j)=\delta_{ij}$. Let $\mu$ be a highest weight for this order, let $J_1=\gamma_1'(0)$, and put
+**Theorem.** Let $N\ge3$, let $K=\mathrm{Spin}(N)$, and let $\pi$ be a smooth irreducible representation on a finite-dimensional complex vector space $V$. Put $r=\lfloor N/2\rfloor$. Choose lifted consecutive plane rotations $\gamma_i$ and put $H_i=i\gamma_i'(0)$. The positive roots are $\epsilon_i\pm\epsilon_j$ for $i<j$, together with $\epsilon_i$ when $N$ is odd, where $\epsilon_i(H_j)=\delta_{ij}$. Let $\mu$ be a highest weight for this order, let $J_1=\gamma_1'(0)$, and put
 
-$$T=i\,d\pi(J_1),\qquad M=\operatorname{Re}\mu_1.$$
+$$T=i\,d\pi(J_1),\qquad M=\mathrm{Re}\,\mu_1.$$
 
 The eigenspaces of $T$ span $V$, its spectrum is invariant under negation, and every eigenvalue $\lambda$ satisfies
 
-$$|\operatorname{Re}\lambda|\le M.$$
+$$|\mathrm{Re}\,\lambda|\le M.$$
 
-Let $W$ be any complex vector space, let $D\in\operatorname{End}_{\mathbb C}(W)$, let $0\ne\phi:V\to W$ be complex linear, and let $t,k\in\mathbb R$. Suppose that
+Let $W$ be any complex vector space, let $D\in\mathrm{End}_{\mathbb C}(W)$, let $0\ne\phi:V\to W$ be complex linear, and let $t,k\in\mathbb R$. Suppose that
 
 $$D\phi=\phi T+t\phi,\qquad
-D w=\eta w,\ w\ne0\ \Longrightarrow\ |\operatorname{Re}\eta|\ge k.$$
+D w=\eta w,\ w\ne0\ \Longrightarrow\ |\mathrm{Re}\,\eta|\ge k.$$
 
 Then
 
 $$k\le |t|+M.$$
 
-**Proof.** The first Cartan direction is dominant: every positive root has nonnegative value on it. By the Poincaré–Birkhoff–Witt theorem and irreducibility, negative-root operators generate $V$ from its highest vector. These operators cannot increase the real part of the first Cartan eigenvalue. Thus $\operatorname{Re}\lambda\le M$.
+**Proof.** The first Cartan direction is dominant: every positive root has nonnegative value on it. By the Poincaré–Birkhoff–Witt theorem and irreducibility, negative-root operators generate $V$ from its highest vector. These operators cannot increase the real part of the first Cartan eigenvalue. Thus $\mathrm{Re}\,\lambda\le M$.
 
 Flip one axis of the first plane and one complementary axis. This gives a special orthogonal element reversing the full plane rotation. Lifting conjugation through the identity gives an actual element of the covering group with the same property. Differentiation shows that its action carries a $\lambda$-eigenvector to a $-\lambda$-eigenvector. This proves the absolute bound.
 
@@ -67,8 +67,8 @@ $$D\phi(v)=(\lambda+t)\phi(v).$$
 
 Consequently,
 
-$$k\le|\operatorname{Re}\lambda+t|
-\le|\operatorname{Re}\lambda|+|t|
+$$k\le|\mathrm{Re}\,\lambda+t|
+\le|\mathrm{Re}\,\lambda|+|t|
 \le M+|t|.$$
 
 This completes the proof. $\square$

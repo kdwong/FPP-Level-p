@@ -42,8 +42,8 @@ theorem quaternionicReducedNormPower_degree_compensation (k : ℕ) (x : ℝ) (q 
   rw [Real.rpow_sub (sq_pos_of_pos hn), hp, div_eq_mul_inv, inv_pow]
 
 /-- On every symmetric tensor, the literal quaternionic coefficient
-$\sigma_k\operatorname{Nrd}^x$ is the raw symmetric action multiplied by
-$\operatorname{Nrd}^{x-k/2}$, including degree zero. -/
+$\sigma_k\,\mathrm{Nrd}^x$ is the raw symmetric action multiplied by
+$\mathrm{Nrd}^{x-k/2}$, including degree zero. -/
 theorem quaternionicLineComplexInducing_tprod_degree_compensation
     (k : ℕ) (x : ℝ) (q : ℍˣ) (v : Fin k → ℂ × ℂ) :
     quaternionicLineComplexInducing k x q (SymmetricPower.tprod ℂ v) =

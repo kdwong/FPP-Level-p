@@ -35,7 +35,7 @@ verification:
 
 # Rational determinant twist and normalized inflation
 
-**Statement.** Let $Z$ be an algebraic module for the Levi pair of a $\theta$-stable parabolic $\mathfrak q=\mathfrak l\oplus\mathfrak u$. The twist of $Z$ by $\det(\mathfrak u)$ carries a rational action of the compact Levi. Its action of $X\in\mathfrak l$ is the original action plus $\operatorname{tr}(\operatorname{ad}(X)|_{\mathfrak u})$ times the identity. Inflation along the Levi projection of $\mathfrak q$ realizes the normalized inducing module. Inflation along the opposite Levi projection gives the inducing module for opposite parabolic induction. [Knapp–Vogan, §5 and Proposition 0.43](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf)
+**Statement.** Let $Z$ be an algebraic module for the Levi pair of a $\theta$-stable parabolic $\mathfrak q=\mathfrak l\oplus\mathfrak u$. The twist of $Z$ by $\det(\mathfrak u)$ carries a rational action of the compact Levi. Its action of $X\in\mathfrak l$ is the original action plus $\mathrm{tr}(\mathrm{ad}(X)|_{\mathfrak u})$ times the identity. Inflation along the Levi projection of $\mathfrak q$ realizes the normalized inducing module. Inflation along the opposite Levi projection gives the inducing module for opposite parabolic induction. [Knapp–Vogan, §5 and Proposition 0.43](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf)
 
 **Proof plan.**
 

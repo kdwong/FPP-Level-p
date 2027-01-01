@@ -48,7 +48,7 @@ R_t\pi'_t(a)=\pi_t(a)R_t,\qquad R_tj'=j,\qquad PR_t=P'.
 $$
 The first argument of every sesquilinear form is conjugate linear.
 
-**Proposition.** Suppose $V'=\operatorname{span}_{\mathbb C}\{\pi'_t(a)j'u:a\in A,\ u\in U\}$. Then
+**Proposition.** Suppose $V'=\mathrm{span}_{\mathbb C}\{\pi'_t(a)j'u:a\in A,\ u\in U\}$. Then
 $$h'_t(x,y)=h_t(R_tx,R_ty)\qquad(x,y\in V').$$
 Invertibility of $R_t$ is not required.
 
@@ -61,7 +61,7 @@ G'_{ij}(t)=G_{ij}(t)\quad(t\in\Sigma).
 $$
 Then there exists a complex linear isomorphism $e:J'\to J$ such that
 $$e(f'_i)=f_i,\qquad H'(x,y)=H(ex,ey).$$
-Thus $\dim_{\mathbb C}J'=\dim_{\mathbb C}J$. For Hermitian forms, the real quadratic forms $x\mapsto\operatorname{Re}H'(x,x)$ and $x\mapsto\operatorname{Re}H(x,x)$ have equal positive and negative indices.
+Thus $\dim_{\mathbb C}J'=\dim_{\mathbb C}J$. For Hermitian forms, the real quadratic forms $x\mapsto\mathrm{Re}\,H'(x,x)$ and $x\mapsto\mathrm{Re}\,H(x,x)$ have equal positive and negative indices.
 
 **Proof.** Continuity and $t_0\in\overline\Sigma$ imply equality of the Gram coefficients at $t_0$. Let $F=\mathbb C^{(I)}$ be the vector space of finitely supported families, and define the surjections $q:F\to J$ and $q':F\to J'$ by $q(c)=\sum_i c_if_i$ and $q'(c)=\sum_i c_if'_i$. Equality of Gram coefficients gives $H(qc,qd)=H'(q'c,q'd)$ for all $c,d\in F$. Surjectivity and nondegeneracy imply $\ker q=\ker q'$. The resulting quotient isomorphism has the required values and preserves the forms. The assertions about dimensions and indices follow. $\square$
 

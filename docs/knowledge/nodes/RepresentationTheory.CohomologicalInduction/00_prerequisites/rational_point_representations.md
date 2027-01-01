@@ -31,7 +31,7 @@ verification:
 
 # Rational representations, complex points and Schur's lemma
 
-**Statement.** Let $B$ be a commutative Hopf algebra over $\mathbb C$ whose complex points separate its elements. Write $G=\operatorname{Hom}_{\mathbb C\text{-alg}}(B,\mathbb C)$, with convolution as group multiplication. Evaluation of a right $B$-coaction defines a representation of $G$. A linear map is colinear if and only if it intertwines these representations, and a subspace is a subcomodule if and only if it is $G$-invariant. Every simple subrepresentation of such a $G$-representation is finite-dimensional. Every endomorphism of a finite-dimensional simple $B$-comodule is a complex scalar.
+**Statement.** Let $B$ be a commutative Hopf algebra over $\mathbb C$ whose complex points separate its elements. Write $G=\mathrm{Hom}_{\mathbb C\text{-alg}}(B,\mathbb C)$, with convolution as group multiplication. Evaluation of a right $B$-coaction defines a representation of $G$. A linear map is colinear if and only if it intertwines these representations, and a subspace is a subcomodule if and only if it is $G$-invariant. Every simple subrepresentation of such a $G$-representation is finite-dimensional. Every endomorphism of a finite-dimensional simple $B$-comodule is a complex scalar.
 
 **Proof plan.**
 

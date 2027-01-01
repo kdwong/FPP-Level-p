@@ -40,7 +40,7 @@ verification:
 
 # Coinvariants and differential of the relative projective terms
 
-**Theorem.** Let $(\mathfrak h,M)\subseteq(\mathfrak g,M)$ be compatible algebraic pairs with $\mathfrak g$ finite-dimensional. Assume that the tangent map of $M$ surjects onto $\mathfrak h$ and that its complex points separate its coordinate Hopf algebra. Let $V$ be an algebraic $(\mathfrak g,M)$-module and set $E_n=\bigwedge^n(\mathfrak g/\mathfrak h)$ and $I_n=\operatorname{Ind}_{\mathfrak h}^{\mathfrak g}E_n$. Then
+**Theorem.** Let $(\mathfrak h,M)\subseteq(\mathfrak g,M)$ be compatible algebraic pairs with $\mathfrak g$ finite-dimensional. Assume that the tangent map of $M$ surjects onto $\mathfrak h$ and that its complex points separate its coordinate Hopf algebra. Let $V$ be an algebraic $(\mathfrak g,M)$-module and set $E_n=\bigwedge^n(\mathfrak g/\mathfrak h)$ and $I_n=\mathrm{Ind}_{\mathfrak h}^{\mathfrak g}E_n$. Then
 $$
 (E_n\otimes V|_{\mathfrak h})_M\simeq (I_n\otimes V)_{(\mathfrak g,M)}.
 $$

@@ -29,10 +29,10 @@ verification:
 
 # Compact restriction and the Zuckerman adjunction
 
-**Statement.** Let $(\mathfrak g,K)$ and $(\mathfrak g,H)$ be algebraic pairs with a homomorphism $H\to K$ compatible with the inclusions into $\mathfrak g$ and its adjoint coactions. Denote restriction from $(\mathfrak g,K)$ to $(\mathfrak g,H)$ by $\operatorname{Res}$ and the algebraic Zuckerman functor by $\Gamma$. For each $(\mathfrak g,K)$-module $X$ and each $(\mathfrak g,H)$-module $Y$ there is a natural bijection
+**Statement.** Let $(\mathfrak g,K)$ and $(\mathfrak g,H)$ be algebraic pairs with a homomorphism $H\to K$ compatible with the inclusions into $\mathfrak g$ and its adjoint coactions. Denote restriction from $(\mathfrak g,K)$ to $(\mathfrak g,H)$ by $\mathrm{Res}$ and the algebraic Zuckerman functor by $\Gamma$. For each $(\mathfrak g,K)$-module $X$ and each $(\mathfrak g,H)$-module $Y$ there is a natural bijection
 $$
-\operatorname{Hom}_{(\mathfrak g,H)}(\operatorname{Res}X,Y)
-\simeq \operatorname{Hom}_{(\mathfrak g,K)}(X,\Gamma Y).
+\mathrm{Hom}_{(\mathfrak g,H)}(\mathrm{Res}\,X,Y)
+\simeq \mathrm{Hom}_{(\mathfrak g,K)}(X,\Gamma Y).
 $$
 
 **Proof plan.**

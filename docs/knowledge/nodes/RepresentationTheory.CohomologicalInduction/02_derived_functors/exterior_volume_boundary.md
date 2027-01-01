@@ -37,7 +37,7 @@ verification:
 
 # The complementary-degree boundary and differential identity
 
-**Statement.** Let $W$ be a complex vector space of dimension $m$, let $b$ be a skew bilinear bracket on $W$, and let $\rho\colon W\to\operatorname{End}_{\mathbb C}(U)$ be linear. Write $\sigma(x)=\rho(x)-\operatorname{tr}(b(x,-))\,1_U$. For a linear functional $\omega$ on $\bigwedge^m W$, let $\lambda_j$ be the linear map from $\bigwedge^j W\otimes U$ to the space of $U$-valued alternating cochains of degree $m-j$ given by
+**Statement.** Let $W$ be a complex vector space of dimension $m$, let $b$ be a skew bilinear bracket on $W$, and let $\rho\colon W\to\mathrm{End}_{\mathbb C}(U)$ be linear. Write $\sigma(x)=\rho(x)-\mathrm{tr}(b(x,-))\,1_U$. For a linear functional $\omega$ on $\bigwedge^m W$, let $\lambda_j$ be the linear map from $\bigwedge^j W\otimes U$ to the space of $U$-valued alternating cochains of degree $m-j$ given by
 $$
 \lambda_j(a\otimes u)(y_1,\ldots,y_{m-j})
 =\omega(a\wedge y_1\wedge\cdots\wedge y_{m-j})u .

@@ -29,7 +29,7 @@ verification:
 
 # Normalized integration and linear reductivity from compact points
 
-**Statement.** Let $B$ be a commutative complex Hopf algebra, let $K$ be a compact Hausdorff topological group, and let $\varepsilon:K\to\operatorname{Hom}_{\mathbb C\text{-alg}}(B,\mathbb C)$ be a group homomorphism. Suppose every coordinate function $k\mapsto\varepsilon(k)(b)$ is continuous and these evaluations separate $B$. Integration against normalized Haar measure defines a normalized left Hopf integral on $B$. Consequently $B$ is linearly reductive: every surjective map of finite-dimensional rational representations admits a rational section.
+**Statement.** Let $B$ be a commutative complex Hopf algebra, let $K$ be a compact Hausdorff topological group, and let $\varepsilon:K\to\mathrm{Hom}_{\mathbb C\text{-alg}}(B,\mathbb C)$ be a group homomorphism. Suppose every coordinate function $k\mapsto\varepsilon(k)(b)$ is continuous and these evaluations separate $B$. Integration against normalized Haar measure defines a normalized left Hopf integral on $B$. Consequently $B$ is linearly reductive: every surjective map of finite-dimensional rational representations admits a rational section.
 
 **Proof plan.**
 

@@ -54,30 +54,30 @@ p\circ c_P=k\circ i,\qquad m_K\circ i=c_K.
 $$
 Give $M$ the original product orthogonal atlas, and give $C$ the atlas transported by $i$. These groups are compact Lie groups, and $i$, $k$, and the ambient inclusion $C\to G$ are smooth. The compact Levi is the original product $\mathrm O(\mathbb R^A)\times\mathrm O(\mathbb R^D)$. Either block may be empty; its orthogonal factor then has the unique zero-dimensional atlas.
 
-Let $V$ be a Harish-Chandra $(\operatorname{Lie}(L)_{\mathbb C},M)$-module, with actions $\sigma$ and $\rho$, and let $b$ be an invariant Hermitian form on $V$, conjugate-linear in the first variable. No finite-dimensionality or topology is imposed on $V$. Let $S$ be the smooth $K$-finite part of the functions $f:K\to V$ satisfying $f(c_K(c)x)=\rho(i(c))f(x)$ for every $c\in C$ and $x\in K$, and write $\pi$ for right translation on $S$.
+Let $V$ be a Harish-Chandra $(\mathrm{Lie}(L)_{\mathbb C},M)$-module, with actions $\sigma$ and $\rho$, and let $b$ be an invariant Hermitian form on $V$, conjugate-linear in the first variable. No finite-dimensionality or topology is imposed on $V$. Let $S$ be the smooth $K$-finite part of the functions $f:K\to V$ satisfying $f(c_K(c)x)=\rho(i(c))f(x)$ for every $c\in C$ and $x\in K$, and write $\pi$ for right translation on $S$.
 
 The compact representation $\pi$ is admissible.
 
-For $\nu\in\operatorname{Hom}_{\mathbb R}(\mathbb R^2,\mathbb C)$, define
+For $\nu\in\mathrm{Hom}_{\mathbb R}(\mathbb R^2,\mathbb C)$, define
 $$
 \ell(g)=(\log|\det g_{AA}|,\log|\det g_{DD}|),\qquad
 \chi_\nu(g)=\Delta_P(g)^{1/2}\exp(\nu(\ell(g))),
 $$
 $$
-\delta_\nu(Y)=\sigma(dp(Y))+d\chi_\nu(Y)\operatorname{id}_V
-\quad(Y\in\operatorname{Lie}(P)).
+\delta_\nu(Y)=\sigma(dp(Y))+d\chi_\nu(Y)\,\mathrm{id}_V
+\quad(Y\in\mathrm{Lie}(P)).
 $$
 Use the convention $(R_g)_*\mu_P=\Delta_P(g)\mu_P$ for a left Haar measure $\mu_P$ on $P$, where $R_g(h)=hg$.
 
-There exist complex Lie algebra actions $\alpha_\nu:\operatorname{Lie}(G)_{\mathbb C}\to\operatorname{End}_{\mathbb C}(S)$ for all $\nu$, satisfying
+There exist complex Lie algebra actions $\alpha_\nu:\mathrm{Lie}(G)_{\mathbb C}\to\mathrm{End}_{\mathbb C}(S)$ for all $\nu$, satisfying
 $$
-\pi(k)\alpha_\nu(X)f=\alpha_\nu(\operatorname{Ad}(k)X)\pi(k)f,\qquad
+\pi(k)\alpha_\nu(X)f=\alpha_\nu(\mathrm{Ad}(k)X)\pi(k)f,\qquad
 \alpha_\nu(d_KZ)=d\pi(Z),\qquad
 (\alpha_\nu(d_PY)f)(1)=\delta_\nu(Y)f(1).
 $$
-Here $d_P,d_K$ are the differentials of the original inclusions, real tangent vectors are included in their complexifications, and the identities hold for every $k\in K$, $X\in\operatorname{Lie}(G)_{\mathbb C}$, $Z\in\operatorname{Lie}(K)$, $Y\in\operatorname{Lie}(P)$, and $f\in S$.
+Here $d_P,d_K$ are the differentials of the original inclusions, real tangent vectors are included in their complexifications, and the identities hold for every $k\in K$, $X\in\mathrm{Lie}(G)_{\mathbb C}$, $Z\in\mathrm{Lie}(K)$, $Y\in\mathrm{Lie}(P)$, and $f\in S$.
 
-The actions depend affinely on every complex parameter line: for all $\nu,\eta$, $z\in\mathbb C$, and $X\in\operatorname{Lie}(G)_{\mathbb C}$,
+The actions depend affinely on every complex parameter line: for all $\nu,\eta$, $z\in\mathbb C$, and $X\in\mathrm{Lie}(G)_{\mathbb C}$,
 $$
 \alpha_{\nu+z\eta}(X)=\alpha_\nu(X)+z\bigl(\alpha_{\nu+\eta}(X)-\alpha_\nu(X)\bigr).
 $$
@@ -89,7 +89,7 @@ $$
 where $\mu$ is the fixed left Haar measure on $K$. This form is $K$-invariant and satisfies
 $$
 H(\alpha_\nu(X)f,h)+H(f,\alpha_{-\overline\nu}(X)h)=0
-\quad(X\in\operatorname{Lie}(G),\ f,h\in S).
+\quad(X\in\mathrm{Lie}(G),\ f,h\in S).
 $$
 If $b$ is positive definite, then $H$ is positive definite. Consequently, if $b$ is positive definite and $\nu=-\overline\nu$, the compact action and the real infinitesimal action preserve the positive definite Hermitian form $H$.
 
@@ -99,11 +99,11 @@ The two-block weights are antitone in the ordered sum, so the existing original 
 
 For every smooth finite-dimensional $K$-representation $\tau$, Frobenius reciprocity and the compact inclusion diagram give an injection
 $$
-\operatorname{Hom}_K(\tau,S)\longrightarrow
-\operatorname{Hom}_M(\tau|_M,V).
+\mathrm{Hom}_K(\tau,S)\longrightarrow
+\mathrm{Hom}_M(\tau|_M,V).
 $$
 Restriction to $M$ is smooth. The finite-multiplicity theorem for finite-dimensional smooth sources makes the right-hand space finite dimensional, since $\rho$ is admissible. Hence $\pi$ is admissible.
 
-Form $H$ using the Haar integral. For each $\nu$, the verified opposite-parameter Haar theorem applies to the two constructed actions. Its form equals $H$, since both forms are given by the same integral. This proves mixed infinitesimal invariance for all parameters. If $b$ is positive definite, every nonzero section has a nonzero value; continuity of its scalar self-pairing and positivity of Haar measure on nonempty open sets imply $\operatorname{Re}H(f,f)>0$ for $f\ne0$. The final assertion follows by substituting $\nu=-\overline\nu$. $\square$
+Form $H$ using the Haar integral. For each $\nu$, the verified opposite-parameter Haar theorem applies to the two constructed actions. Its form equals $H$, since both forms are given by the same integral. This proves mixed infinitesimal invariance for all parameters. If $b$ is positive definite, every nonzero section has a nonzero value; continuity of its scalar self-pairing and positivity of Haar measure on nonempty open sets imply $\mathrm{Re}\,H(f,f)>0$ for $f\ne0$. The final assertion follows by substituting $\nu=-\overline\nu$. $\square$
 
 **Scope.** The actions are constructed from the original Levi Harish-Chandra module and the actual compact Levi inclusion; their covariance and evaluation identities are conclusions. Admissibility is proved for this same original compact carrier. The [evaluation and sign theorem](type_a_evaluation.md) now proves surjective evaluation, nonvanishing for nonzero coefficients, and detection of both inducing signs on this same compact space. Finite generation of the induced actions and their identification with every classified standard module remain outstanding, as do the other real classical groups and the long-intertwiner comparisons. The [functoriality theorem](type_a_functoriality.md) proves uniqueness of the action family, pointwise functoriality for all parameters, faithfulness and preservation of surjections. The two authorized external assumptions are unchanged.

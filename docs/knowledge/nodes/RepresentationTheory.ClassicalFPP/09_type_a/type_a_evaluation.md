@@ -44,7 +44,7 @@ $$
 $$
 that are stable under right translation and on which right translation has smooth orbit maps. Then evaluation
 $$
-\operatorname{ev}_1:S\longrightarrow V,\qquad f\longmapsto f(1)
+\mathrm{ev}_1:S\longrightarrow V,\qquad f\longmapsto f(1)
 $$
 is surjective. In particular, $V\ne0$ implies $S\ne0$.
 
@@ -54,16 +54,16 @@ H(f,h)=\int_K b(f(k),h(k))\,d\mu(k).
 $$
 Here $\mu$ is a fixed left Haar measure on $K$. For every $v\in V$,
 $$
-\operatorname{Re}b(v,v)<0\ \Longrightarrow\ \exists f\in S,\ \operatorname{Re}H(f,f)<0,
+\mathrm{Re}\,b(v,v)<0\ \Longrightarrow\ \exists f\in S,\ \mathrm{Re}\,H(f,f)<0,
 $$
 $$
-0<\operatorname{Re}b(v,v)\ \Longrightarrow\ \exists f\in S,\ 0<\operatorname{Re}H(f,f).
+0<\mathrm{Re}\,b(v,v)\ \Longrightarrow\ \exists f\in S,\ 0<\mathrm{Re}\,H(f,f).
 $$
 Consequently, if $b$ has both signs, then $H$ has both signs. For a Levi Harish-Chandra module with an invariant Hermitian form, these conclusions apply to the common space and Haar form of the [normalized parameter family](type_a_common_haar.md).
 
 **Proof.** The complex defining representation $\tau$ of $K$ on $W=\mathbb C^{A\sqcup D}$ is faithful and smooth. Averaging an auxiliary Hermitian inner product makes $\tau$ unitary. Put $d=\dim_{\mathbb C}W>0$ and
 $$
-q(k)=\frac12+\frac{\operatorname{Re}\operatorname{tr}\tau(k)}{2d}.
+q(k)=\frac12+\frac{\mathrm{Re}\,\mathrm{tr}\,\tau(k)}{2d}.
 $$
 Unitarity gives $0\le q(k)\le1$. Equality $q(k)=1$ forces every orthonormal basis vector to be fixed; faithfulness then gives $k=1$. Matrix coefficients of $\tau$ and its dual show that $q$ has finite-dimensional smooth translation span.
 

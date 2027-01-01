@@ -106,28 +106,28 @@ is a linear isomorphism and intertwines the comultiplication coaction with the l
 
 **Proposition.** If $U$ is a finite-dimensional right $C$-comodule and $Y$ is any right $C$-comodule, there is a complex linear isomorphism
 $$
-\operatorname{Hom}_C(C,Y\otimes U^*)\cong
-\operatorname{Hom}_C(C,Y)\otimes U^*.
+\mathrm{Hom}_C(C,Y\otimes U^*)\cong
+\mathrm{Hom}_C(C,Y)\otimes U^*.
 $$
-Here $\operatorname{Hom}_C$ denotes maps of right $C$-comodules. If $\mathcal H$ is the Hecke algebra of an algebraic pair and $X$ is a module for that pair, define its full regular completion by
+Here $\mathrm{Hom}_C$ denotes maps of right $C$-comodules. If $\mathcal H$ is the Hecke algebra of an algebraic pair and $X$ is a module for that pair, define its full regular completion by
 $$
-\widehat X=\operatorname{Hom}_{\mathcal H}(\mathcal H,X).
+\widehat X=\mathrm{Hom}_{\mathcal H}(\mathcal H,X).
 $$
 For every finite-dimensional module $T$ for the same pair, the regular completion satisfies a complex linear isomorphism
 $$
 \widehat{X\otimes T^*}\cong\widehat X\otimes T^*.
 $$
 
-**Proof.** The rational tensor–Hom adjunction identifies maps $C\to Y\otimes U^*$ with maps $C\otimes U\to Y$. Interchanging factors and applying the cofree tensor comparison identifies the latter with maps from the cofree comodule on $U$ to $Y$. Such maps are precisely complex linear families, parametrized by $U$, of equivariant maps $C\to Y$. Since $U$ is finite-dimensional, this family space is $\operatorname{Hom}_C(C,Y)\otimes U^*$. For the Hecke assertion, restriction from the regular pair Hecke module to its compact Hecke algebra is an isomorphism on equivariant Hom spaces. The recovered compact coaction identifies compact Hecke intertwiners with comodule maps. Precomposing with the density identification gives the stated coordinate-comodule description of the full regular completion, to which the first assertion applies. $\square$
+**Proof.** The rational tensor–Hom adjunction identifies maps $C\to Y\otimes U^*$ with maps $C\otimes U\to Y$. Interchanging factors and applying the cofree tensor comparison identifies the latter with maps from the cofree comodule on $U$ to $Y$. Such maps are precisely complex linear families, parametrized by $U$, of equivariant maps $C\to Y$. Since $U$ is finite-dimensional, this family space is $\mathrm{Hom}_C(C,Y)\otimes U^*$. For the Hecke assertion, restriction from the regular pair Hecke module to its compact Hecke algebra is an isomorphism on equivariant Hom spaces. The recovered compact coaction identifies compact Hecke intertwiners with comodule maps. Precomposing with the density identification gives the stated coordinate-comodule description of the full regular completion, to which the first assertion applies. $\square$
 
-The inverse of the first isomorphism has an explicit matrix-coefficient formula. For $F\in\operatorname{Hom}_C(C,Y)$, $\varphi\in U^*$, $a\in C$ and $u\in U$, it satisfies
+The inverse of the first isomorphism has an explicit matrix-coefficient formula. For $F\in\mathrm{Hom}_C(C,Y)$, $\varphi\in U^*$, $a\in C$ and $u\in U$, it satisfies
 $$
 \langle\Psi(F\otimes\varphi)(a),u\rangle=F(a\,c_{\varphi,u}),
 \qquad
 c_{\varphi,u}=(\varphi\otimes\mathrm{id})\delta_U(u).
 $$
 Here $\Psi$ denotes the inverse comparison, $\delta_U$ is the coaction, and $\langle y\otimes\psi,u\rangle=\psi(u)y$. Lean verifies this identity by contracting the cofree tensor comparison.
-**Proposition.** Write $K(\mathbb C)=\operatorname{Hom}_{\mathbb C\text{-alg}}(C,\mathbb C)$. For $p\in K(\mathbb C)$, define left translation by $(L_pa)(q)=a(pq)$ and let $A_pF=F\circ L_p$ on the coordinate Hom spaces. The density identification $E(a)(b)=\lambda(\mathscr S(a)b)$ satisfies
+**Proposition.** Write $K(\mathbb C)=\mathrm{Hom}_{\mathbb C\text{-alg}}(C,\mathbb C)$. For $p\in K(\mathbb C)$, define left translation by $(L_pa)(q)=a(pq)$ and let $A_pF=F\circ L_p$ on the coordinate Hom spaces. The density identification $E(a)(b)=\lambda(\mathscr S(a)b)$ satisfies
 $$
 E(L_pa)=E(a)*\delta_p,
 \qquad \delta_p(a)=a(p),
@@ -138,7 +138,7 @@ $$
 \qquad
 \widehat\Psi(A_pG\otimes p\varphi)=A_p\widehat\Psi(G\otimes\varphi),
 $$
-for $F\in\operatorname{Hom}_C(C,Y)$, $G\in\widehat X$, and $\varphi$ in the corresponding finite-dimensional dual module. Here $\widehat\Psi$ is the inverse comparison for full regular completions, and $(p\varphi)(u)=\varphi(p^{-1}u)$ is the contragredient action.
+for $F\in\mathrm{Hom}_C(C,Y)$, $G\in\widehat X$, and $\varphi$ in the corresponding finite-dimensional dual module. Here $\widehat\Psi$ is the inverse comparison for full regular completions, and $(p\varphi)(u)=\varphi(p^{-1}u)$ is the contragredient action.
 
 **Proof.** The convolution identity for the normalized integral, together with the antipode identity, gives the displayed formula for $E$. Left and right translations commute, so precomposition with $L_p$ preserves comodule homomorphisms. The contragredient identity implies
 $$
@@ -146,7 +146,7 @@ L_p(c_{p\varphi,u})=c_{\varphi,u}.
 $$
 Apply the matrix-coefficient formula for $\Psi$ and the multiplicativity of $L_p$ to obtain the first equivariance identity. The coordinate description of the full regular completion intertwines $A_p$ with right convolution, so the first identity gives the second. $\square$
 
-**Proposition.** For a rational comodule $Y$, a finite-dimensional rational comodule $U$, and $f\in\operatorname{Hom}_{\mathbb C}(C,\mathbb C)$, let $f$ act by contraction with the coaction. Write $f_b(c)=f(bc)$. For every $y\in Y$, $\varphi\in U^*$ and $u\in U$,
+**Proposition.** For a rational comodule $Y$, a finite-dimensional rational comodule $U$, and $f\in\mathrm{Hom}_{\mathbb C}(C,\mathbb C)$, let $f$ act by contraction with the coaction. Write $f_b(c)=f(bc)$. For every $y\in Y$, $\varphi\in U^*$ and $u\in U$,
 $$
 \langle f\cdot(y\otimes\varphi),u\rangle
 =f_{\mathscr S(c_{\varphi,u})}\cdot y.
@@ -165,9 +165,9 @@ $$
 $$
 where $i:R\to\mathcal H$ is the compact Hecke inclusion.
 
-**Proof.** Let $\operatorname{ev}_u(\varphi)=\varphi(u)$. The matrix coefficient of the contragredient satisfies
+**Proof.** Let $\mathrm{ev}_u(\varphi)=\varphi(u)$. The matrix coefficient of the contragredient satisfies
 $$
-c^{U^*}_{\operatorname{ev}_u,\varphi}
+c^{U^*}_{\mathrm{ev}_u,\varphi}
 =\mathscr S(c^U_{\varphi,u}).
 $$
 Contracting the tensor coaction gives the first identity. For the density $E(a)$, multiplication of its argument by $\mathscr S(b)$ gives $E(ab)$, by the multiplicativity of the antipode. The coordinate description of regular completion and the preceding matrix-coefficient formula give the displayed evaluation identity. Applying the tensor-action identity to $f=E(a)$ shows that the two regular-module homomorphisms in the assertion for the regular maps agree on every compact density. Restriction to the compact Hecke algebra is injective, so the homomorphisms agree on all of $\mathcal H$. $\square$
@@ -190,7 +190,7 @@ $$
 
 **Proof.** For any fixed Hecke element, evaluation of $\widehat\Psi(F\otimes\varphi)$ depends on finitely many values of $F$: choose a right compact local identity and a basis of $T$, and use the preceding density evaluation formula. Every regular-module homomorphism agrees on any prescribed finite set with the regular map of a single vector. Apply this finite agreement to both sides of the asserted identity. On ordinary vectors the identity follows from the right-multiplier formula and the diagonal tensor action. Linearity extends the identity from elementary tensors to all tensors. Finite-dimensional tensor–Hom duality defines $\beta_X$, and evaluation on the basis vectors proves its finite-sum formula. $\square$
 
-**Proposition.** Let $B$ be a complex coordinate Hopf algebra whose algebraic points separate $B$, let $r:C\to B$ be a coalgebra homomorphism, and let $V$ be a rational right $B$-comodule. If a complex linear map $L:V\to\widehat X$ intertwines the actions of all algebraic points with the pulled-back compact actions on $\widehat X$, then $L$ intertwines every convolution functional in $B^*=\operatorname{Hom}_{\mathbb C}(B,\mathbb C)$.
+**Proposition.** Let $B$ be a complex coordinate Hopf algebra whose algebraic points separate $B$, let $r:C\to B$ be a coalgebra homomorphism, and let $V$ be a rational right $B$-comodule. If a complex linear map $L:V\to\widehat X$ intertwines the actions of all algebraic points with the pulled-back compact actions on $\widehat X$, then $L$ intertwines every convolution functional in $B^*=\mathrm{Hom}_{\mathbb C}(B,\mathbb C)$.
 
 **Proof.** For every fixed $h\in\mathcal H$, there exists $z_h\in\mathcal H\otimes C$ such that right compact multiplication satisfies
 $$

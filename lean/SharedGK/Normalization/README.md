@@ -17,7 +17,7 @@ inflation of $Z^\#$, the compact action is multiplied by the determinant of
 the action on $\mathfrak u$. For $X$ in the chosen subalgebra with image
 $Y$ in $\mathfrak l$, the Lie action is
 $$
-\sigma_Z(Y)+\operatorname{tr}\bigl(\operatorname{ad}(Y)|_{\mathfrak u}\bigr)\operatorname{id}_Z .
+\sigma_Z(Y)+\mathrm{tr}\bigl(\mathrm{ad}(Y)|_{\mathfrak u}\bigr)\,\mathrm{id}_Z .
 $$
 In particular, the kernel of the chosen projection acts trivially.
 
@@ -31,7 +31,7 @@ inflations use the determinant of $\ker p$. If $Y=0$ both terms vanish. $\square
 ## The ordinary comparison for a parabolic
 
 Assume the [proper parabolic hypotheses](../ParabolicPairs/). Write
-$D(Z)=\operatorname{Coind}^{\mathfrak g}_{\mathfrak q}(Z^\#)_{\mathrm{rat}}$,
+$D(Z)=\mathrm{Coind}^{\mathfrak g}_{\mathfrak q}(Z^\#)_{\mathrm{rat}}$,
 where the rational part is taken for $J$.
 
 **Lemma.** There is a unique $(\mathfrak g,J)$-morphism

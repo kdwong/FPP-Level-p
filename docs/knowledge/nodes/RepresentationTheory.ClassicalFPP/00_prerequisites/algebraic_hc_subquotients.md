@@ -39,7 +39,7 @@ $$
 $$
 of algebraic $(\mathfrak g,K)$-modules, $V$ is a Harish–Chandra module if and only if $U$ and $W$ are Harish–Chandra modules.
 
-**Proof.** Since $K$ is reductive over $\mathbb C$, the functor $\operatorname{Hom}_K(T,-)$ is exact on rational $K$-modules for each irreducible finite-dimensional rational $K$-module $T$. In particular, the multiplicity space of $T$ in $V$ is finite-dimensional if and only if the corresponding spaces for $U$ and $W$ are finite-dimensional.
+**Proof.** Since $K$ is reductive over $\mathbb C$, the functor $\mathrm{Hom}_K(T,-)$ is exact on rational $K$-modules for each irreducible finite-dimensional rational $K$-module $T$. In particular, the multiplicity space of $T$ in $V$ is finite-dimensional if and only if the corresponding spaces for $U$ and $W$ are finite-dimensional.
 
 The universal enveloping algebra $U(\mathfrak g)$ is left Noetherian by the Poincaré–Birkhoff–Witt theorem and the finite dimensionality of $\mathfrak g$. If $V$ is finitely generated, so are its submodule $U$ and its quotient $W$. Conversely, a finite generating set of $U$, together with lifts to $V$ of a finite generating set of $W$, generates $V$. Applying both assertions gives the claimed equivalence. $\square$
 

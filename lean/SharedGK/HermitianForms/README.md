@@ -65,14 +65,14 @@ $D_{\mathfrak l,J}Z$. Applying the right derived functor gives
 ## Inertia on a subspace
 
 **Definition.** For a Hermitian form $h$ and a finite-dimensional subspace $A$
-write $\operatorname{in}(h;A)=(p_A,q_A)$, where $p_A$ and $q_A$ are the
+write $\mathrm{in}(h;A)=(p_A,q_A)$, where $p_A$ and $q_A$ are the
 largest dimensions of subspaces of $A$ on which $h$ is positive definite
 and negative definite, respectively. Compare such pairs componentwise.
 
 **Lemma.** One has $p_A+q_A\leq\dim A$, with equality if $h|_A$ is
 nondegenerate. If $f:A\to B$ is a linear map satisfying
 $h'(fx,fy)=c\,h(x,y)$ with $c>0$, then
-$\operatorname{in}(h;A)\leq\operatorname{in}(h';B)$.
+$\mathrm{in}(h;A)\leq\mathrm{in}(h';B)$.
 
 **Proof.** A positive definite subspace meets a negative definite subspace
 trivially. Taking the two maximal dimensions gives the

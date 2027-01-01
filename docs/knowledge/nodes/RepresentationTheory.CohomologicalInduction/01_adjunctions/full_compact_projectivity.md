@@ -28,6 +28,6 @@ verification:
 
 # Projectivity for modules of a full compact pair
 
-**Lemma.** Let $(\mathfrak m,M)$ be an algebraic pair whose tangent map $\operatorname{Lie}(M)\to\mathfrak m$ is surjective. Suppose that the coordinate Hopf algebra of $M$ is separated by complex points and admits a normalized left integral. Every algebraic $(\mathfrak m,M)$-module is projective. For a compatible inclusion $(\mathfrak m,M)\subseteq(\mathfrak a,M)$ satisfying the differentiated adjoint action identity, enveloping induction carries every algebraic $(\mathfrak m,M)$-module to a projective $(\mathfrak a,M)$-module.
+**Lemma.** Let $(\mathfrak m,M)$ be an algebraic pair whose tangent map $\mathrm{Lie}(M)\to\mathfrak m$ is surjective. Suppose that the coordinate Hopf algebra of $M$ is separated by complex points and admits a normalized left integral. Every algebraic $(\mathfrak m,M)$-module is projective. For a compatible inclusion $(\mathfrak m,M)\subseteq(\mathfrak a,M)$ satisfying the differentiated adjoint action identity, enveloping induction carries every algebraic $(\mathfrak m,M)$-module to a projective $(\mathfrak a,M)$-module.
 
 **Proof.** An epimorphism of algebraic pair modules is surjective on the underlying vector spaces. Averaging gives a colinear section. Surjectivity of the tangent map makes this section $\mathfrak m$-equivariant. Thus every epimorphism splits and every object is projective. Lie restriction preserves epimorphisms, so its left adjoint, enveloping induction, preserves projective objects. $\square$

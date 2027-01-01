@@ -67,11 +67,11 @@ verification:
 
 # Relative cohomology with algebraic pair coefficients
 
-**Statement.** Let $(\mathfrak a,H)$ be an algebraic pair with finite-dimensional Lie algebra and with complex points separating the coordinate algebra of $H$. Write $\mathfrak h$ for the image of $\operatorname{Lie}(H)$ in $\mathfrak a$, and assume the restricted adjoint action is compatible with this inclusion. For every $(\mathfrak a,H)$-module $V$, the cochain complex obtained by applying $\operatorname{Hom}_{(\mathfrak a,H)}(-,V)$ to the standard relative complex is isomorphic to the Chevalley–Eilenberg cochain complex
+**Statement.** Let $(\mathfrak a,H)$ be an algebraic pair with finite-dimensional Lie algebra and with complex points separating the coordinate algebra of $H$. Write $\mathfrak h$ for the image of $\mathrm{Lie}(H)$ in $\mathfrak a$, and assume the restricted adjoint action is compatible with this inclusion. For every $(\mathfrak a,H)$-module $V$, the cochain complex obtained by applying $\mathrm{Hom}_{(\mathfrak a,H)}(-,V)$ to the standard relative complex is isomorphic to the Chevalley–Eilenberg cochain complex
 $$
-C^n(\mathfrak a,H;V)=\operatorname{Hom}_{H}\!\left(\bigwedge^n(\mathfrak a/\mathfrak h),V\right).
+C^n(\mathfrak a,H;V)=\mathrm{Hom}_{H}\!\left(\bigwedge^n(\mathfrak a/\mathfrak h),V\right).
 $$
-Here $\operatorname{Hom}_H$ denotes the linear maps commuting with the rational $H$-actions. For any linear section $s$ of the quotient map $p$, the differential on arguments lifted along $s$ is computed with bracket $[x,y]_s=p[sx,sy]$ and coefficient action $x\mapsto\rho(sx)$. If $H$ is linearly reductive and the category of algebraic pair modules has enough projectives, the resulting cohomology is $\operatorname{Ext}^n_{(\mathfrak a,H)}(\mathbb C,V)$.
+Here $\mathrm{Hom}_H$ denotes the linear maps commuting with the rational $H$-actions. For any linear section $s$ of the quotient map $p$, the differential on arguments lifted along $s$ is computed with bracket $[x,y]_s=p[sx,sy]$ and coefficient action $x\mapsto\rho(sx)$. If $H$ is linearly reductive and the category of algebraic pair modules has enough projectives, the resulting cohomology is $\mathrm{Ext}^n_{(\mathfrak a,H)}(\mathbb C,V)$.
 
 **Proof plan.**
 

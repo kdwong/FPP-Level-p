@@ -29,7 +29,7 @@ lean:
 
 # The Hermitian form on compact multiplicities
 
-For a finite-dimensional irreducible compact type $U$, a positive invariant form on $U$ gives the factor on $\operatorname{Hom}_K(U,X)$ by evaluation. For a nondegenerate invariant form on an admissible module the sum of the two indices is the dimension of this Hom space. The comparisons for a selected layer are made on the compact copies lying in that layer.
+For a finite-dimensional irreducible compact type $U$, a positive invariant form on $U$ gives the factor on $\mathrm{Hom}_K(U,X)$ by evaluation. For a nondegenerate invariant form on an admissible module the sum of the two indices is the dimension of this Hom space. The comparisons for a selected layer are made on the compact copies lying in that layer.
 
 **Proof.** Compact evaluation identifies the isotypic component with the tensor product of $U$ and its space of copies. Restrict the comparison to a definite subspace of the latter. Preservation of the form implies injectivity on that subspace. Taking maximal definite subspaces gives the two index inequalities. $\square$
 

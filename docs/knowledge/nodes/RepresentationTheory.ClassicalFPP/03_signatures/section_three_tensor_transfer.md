@@ -30,12 +30,12 @@ verification:
 
 **Theorem.** Let $J,Z,X$ be complex vector spaces, let $b$ be a sesquilinear form on $J$, and let $s$ be a Hermitian form on $Z$. Let $Z_0\subseteq Z$ be a nonzero subspace such that $s|_{Z_0}$ is nondegenerate. Fix subspaces $U,T\subseteq J$ and $S\subseteq X$, a sesquilinear form $H$ on $X$, a linear map $\beta:J\otimes_{\mathbb C}Z\to X$, and $c\in\mathbb R\setminus\{0\}$. Suppose that, for every $x\in U\cup T$ and $w\in Z_0$,
 $$\beta(x\otimes w)\in S,\qquad
-\operatorname{Re}H(\beta(x\otimes w),\beta(x\otimes w))
-=c\operatorname{Re}\bigl(b(x,x)s(w,w)\bigr).$$
+\mathrm{Re}\,H(\beta(x\otimes w),\beta(x\otimes w))
+=c\,\mathrm{Re}\bigl(b(x,x)s(w,w)\bigr).$$
 Then there exist $w\in Z_0$ with $s(w,w)\ne0$, a linear map $f:J\to X$, and $r\in\mathbb R\setminus\{0\}$ such that
 $$f(x)=\beta(x\otimes w),\qquad
 f(U\cup T)\subseteq S,\qquad
-\operatorname{Re}H(f(x),f(x))=r\operatorname{Re}b(x,x)
+\mathrm{Re}\,H(f(x),f(x))=r\,\mathrm{Re}\,b(x,x)
 \quad(x\in U\cup T).$$
 Consequently, if $b(u,u)$ has positive real part for some $u\in U$ and $b(v,v)$ has negative real part for some $v\in T$, then $H|_S$ has both signs.
 

@@ -35,7 +35,7 @@ verification:
 
 # Full-spin transitions with inducing-fibre projections
 
-**Statement.** Let $E=\mathbb R^n$ with $n>0$, fix a unit coordinate vector $e_0$, put $K=\operatorname{Spin}(E)$ and $M=\operatorname{Spin}(e_0^\perp)$, and let $X$ be a complex Clifford module with $c(v)^2=-\langle v,v\rangle$ and compact action $\mu$. Let $\sigma$ be an $M$-representation on $Y$ and let $\phi\in\operatorname{Hom}_M(X|_M,Y)$. Multiplication by $e_0$ is an invertible $M$-endomorphism of $X$. With $c_j=c(e_j)$ and $R_{ij}=-c_ic_j/2$, the complete end expression for every $x\in\mathbb C$ is
+**Statement.** Let $E=\mathbb R^n$ with $n>0$, fix a unit coordinate vector $e_0$, put $K=\mathrm{Spin}(E)$ and $M=\mathrm{Spin}(e_0^\perp)$, and let $X$ be a complex Clifford module with $c(v)^2=-\langle v,v\rangle$ and compact action $\mu$. Let $\sigma$ be an $M$-representation on $Y$ and let $\phi\in\mathrm{Hom}_M(X|_M,Y)$. Multiplication by $e_0$ is an invertible $M$-endomorphism of $X$. With $c_j=c(e_j)$ and $R_{ij}=-c_ic_j/2$, the complete end expression for every $x\in\mathbb C$ is
 
 $$\left(x+\frac{n-1}{2}\right)\phi c_0-\sum_{j\ne0}\phi R_{0j}c_j=x\phi c_0.$$
 

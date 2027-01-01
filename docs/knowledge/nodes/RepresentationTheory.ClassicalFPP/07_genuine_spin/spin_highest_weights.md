@@ -40,8 +40,8 @@ verification:
 
 **Theorem.** Let $r\ge1$, let $E=\mathbb R^{2r}$ have its ordered standard orthonormal basis, and let $X$ be a finite-dimensional complex vector space. Suppose that
 
-$$c:\operatorname{Cl}(E_{\mathbb C},-\langle\ ,\ \rangle)
-\xrightarrow{\sim}\operatorname{End}_{\mathbb C}(X)$$
+$$c:\mathrm{Cl}(E_{\mathbb C},-\langle\ ,\ \rangle)
+\xrightarrow{\sim}\,\mathrm{End}_{\mathbb C}(X)$$
 
 is an algebra isomorphism. Put
 

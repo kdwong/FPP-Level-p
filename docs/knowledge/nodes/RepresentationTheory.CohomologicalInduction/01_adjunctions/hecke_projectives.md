@@ -35,7 +35,7 @@ verification:
 
 # Projective presentations from local Hecke idempotents
 
-**Statement.** Let $A$ be a complex algebra, possibly without a unit. For each idempotent $e\in A$ and each left $A$-module $V$, evaluation at $e$ gives an isomorphism $\operatorname{Hom}_A(Ae,V)\simeq eV$. Each direct sum of such left ideals has the lifting property for surjective equivariant maps. If each vector of $V$ is fixed by some idempotent of $A$, there is a surjective equivariant map from a direct sum of these ideals onto $V$. If $A$ has a directed family of left local identities, the direct sum of ideals is locally unital. Consequently the category of algebraic pair modules has enough projectives under the coalgebra decomposition hypotheses for the pair Hecke construction.
+**Statement.** Let $A$ be a complex algebra, possibly without a unit. For each idempotent $e\in A$ and each left $A$-module $V$, evaluation at $e$ gives an isomorphism $\mathrm{Hom}_A(Ae,V)\simeq eV$. Each direct sum of such left ideals has the lifting property for surjective equivariant maps. If each vector of $V$ is fixed by some idempotent of $A$, there is a surjective equivariant map from a direct sum of these ideals onto $V$. If $A$ has a directed family of left local identities, the direct sum of ideals is locally unital. Consequently the category of algebraic pair modules has enough projectives under the coalgebra decomposition hypotheses for the pair Hecke construction.
 
 **Proof plan.**
 

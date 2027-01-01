@@ -9,7 +9,7 @@ whose restriction to the embedded compact Lie algebra is $d\chi$.
 The twist $T_\chi$ replaces the actions $(\pi,\sigma)$ by
 $$
 k\longmapsto\chi(k)\pi(k),\qquad
-X\longmapsto\sigma(X)+\eta(X)\operatorname{id}.
+X\longmapsto\sigma(X)+\eta(X)\,\mathrm{id}.
 $$
 
 **Proposition.** The twist is an exact equivalence with inverse given by

@@ -30,7 +30,7 @@ generality:
 
 # Normalized cohomological induction and weakly good realizations
 
-**Statement.** For a $\theta$-stable parabolic $\mathfrak q=\mathfrak l+\mathfrak u$, put $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$. A proper weakly good realization of $X$ consists of $\mathfrak q\ne\mathfrak g$, an irreducible Levi module $Z$ of infinitesimal character $\lambda_Z$, and an isomorphism $X\simeq R^S_{\mathfrak q}(Z)$ such that $\operatorname{Re}\langle\lambda_Z+\rho(\mathfrak u),\beta^\vee\rangle\ge0$ for every root $\beta$ in $\mathfrak u$. Here $\rho(\mathfrak u)$ is the half-sum of those roots. Strict positivity for every such root is the good-range condition.
+**Statement.** For a $\theta$-stable parabolic $\mathfrak q=\mathfrak l+\mathfrak u$, put $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$. A proper weakly good realization of $X$ consists of $\mathfrak q\ne\mathfrak g$, an irreducible Levi module $Z$ of infinitesimal character $\lambda_Z$, and an isomorphism $X\simeq R^S_{\mathfrak q}(Z)$ such that $\mathrm{Re}\,\langle\lambda_Z+\rho(\mathfrak u),\beta^\vee\rangle\ge0$ for every root $\beta$ in $\mathfrak u$. Here $\rho(\mathfrak u)$ is the half-sum of those roots. Strict positivity for every such root is the good-range condition.
 
 **Proof plan.**
 

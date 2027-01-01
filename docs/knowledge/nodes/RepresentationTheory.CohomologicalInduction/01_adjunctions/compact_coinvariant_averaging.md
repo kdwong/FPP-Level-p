@@ -35,7 +35,7 @@ verification:
 
 # Algebraic averaging identifies rational coinvariants and invariants
 
-**Statement.** Let $C$ be a commutative Hopf algebra over $\mathbb C$ with a direct sum decomposition into subcoalgebras whose trivial summand is $\mathbb C\,1$. Let $V$ be a right $C$-comodule with coaction $\delta$. For $f\in C^*=\operatorname{Hom}_{\mathbb C}(C,\mathbb C)$, set $T_f=(1_V\otimes f)\delta$, using $V\otimes_{\mathbb C}\mathbb C\simeq V$. The coinvariant quotient is the quotient of $V$ by the span of all $T_fv-f(1)v$. Averaging by the normalized integral $\lambda_0$ induces a natural isomorphism from this quotient onto $\{v\in V:\delta(v)=v\otimes 1\}$.
+**Statement.** Let $C$ be a commutative Hopf algebra over $\mathbb C$ with a direct sum decomposition into subcoalgebras whose trivial summand is $\mathbb C\,1$. Let $V$ be a right $C$-comodule with coaction $\delta$. For $f\in C^*=\mathrm{Hom}_{\mathbb C}(C,\mathbb C)$, set $T_f=(1_V\otimes f)\delta$, using $V\otimes_{\mathbb C}\mathbb C\simeq V$. The coinvariant quotient is the quotient of $V$ by the span of all $T_fv-f(1)v$. Averaging by the normalized integral $\lambda_0$ induces a natural isomorphism from this quotient onto $\{v\in V:\delta(v)=v\otimes 1\}$.
 
 **Proof plan.**
 

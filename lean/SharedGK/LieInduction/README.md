@@ -5,22 +5,22 @@
 Let $H=(\mathfrak g,K)$ be an algebraic Harish–Chandra pair. Write
 $\mathrm{GK}(H)$ for the [ambient category](../Modules/README.md).
 A [stable subalgebra](Stable.lean#L15) of $\mathfrak g$ is a $K$-invariant
-Lie subalgebra containing $\iota(\operatorname{Lie}K)$.
+Lie subalgebra containing $\iota(\mathrm{Lie}\,K)$.
 
-**Lemma (right adjoint to restriction).** Let $J=(\mathfrak h,L)$, and let $a:L\to K$ and $b:\mathfrak h\to\mathfrak g$ be homomorphisms such that precomposition of the two actions defines restriction $\operatorname{Res}:\mathrm{GK}(H)\to\mathrm{GK}(J)$. For $Z\in\mathrm{GK}(J)$ let $M$ be the free monoid on the disjoint union of $K$ and $\mathfrak g$. Denote the corresponding letters by $[k]$ and $[X]$, respectively. The action on functions $M\to Z$ is $(T_m f)(n)=f(nm)$. Let $C(Z)$ be the largest joint subrepresentation for $H$ in the subspace defined by
+**Lemma (right adjoint to restriction).** Let $J=(\mathfrak h,L)$, and let $a:L\to K$ and $b:\mathfrak h\to\mathfrak g$ be homomorphisms such that precomposition of the two actions defines restriction $\mathrm{Res}:\mathrm{GK}(H)\to\mathrm{GK}(J)$. For $Z\in\mathrm{GK}(J)$ let $M$ be the free monoid on the disjoint union of $K$ and $\mathfrak g$. Denote the corresponding letters by $[k]$ and $[X]$, respectively. The action on functions $M\to Z$ is $(T_m f)(n)=f(nm)$. Let $C(Z)$ be the largest joint subrepresentation for $H$ in the subspace defined by
 $$
 f([a(l)])=l f(1),\qquad f([b(Y)])=Y f(1)
 \quad(l\in L,\ Y\in\mathfrak h).
 $$
-Then $C$ is right adjoint to $\operatorname{Res}$.
+Then $C$ is right adjoint to $\mathrm{Res}$.
 
 **Proof.** The subspace $C(Z)$ consists of the functions all of whose translates satisfy the two displayed identities and the defining relations of a joint action in `Langlands.HarishChandra.Relations`. The latter include finite-dimensionality of the span of each compact orbit and regularity of its matrix coefficients with prescribed differential. The conditions are linear, and right translation preserves the resulting space. By `exists_joint_iff` the restricted operators give an object of $\mathrm{GK}(H)$. Every joint subrepresentation satisfying the two identities is contained in this space.
 
-For $X\in\mathrm{GK}(H)$ write $\rho_X(m)$ for the action of a word $m$. A morphism $u:\operatorname{Res}X\to Z$ determines the map
+For $X\in\mathrm{GK}(H)$ write $\rho_X(m)$ for the action of a word $m$. A morphism $u:\mathrm{Res}\,X\to Z$ determines the map
 $$
 x\longmapsto \bigl(m\longmapsto u(\rho_X(m)x)\bigr).
 $$
-This map commutes with translation by the multiplication law for $\rho_X$. Its values satisfy the two identities by the equivariance of $u$, and satisfy the joint relations by `Relations.map`. Conversely, evaluation at the empty word takes any morphism $X\to C(Z)$ to a morphism $\operatorname{Res}X\to Z$. The two constructions are inverse since $(T_m f)(1)=f(m)$, and they are natural in both variables. $\square$
+This map commutes with translation by the multiplication law for $\rho_X$. Its values satisfy the two identities by the equivariance of $u$, and satisfy the joint relations by `Relations.map`. Conversely, evaluation at the empty word takes any morphism $X\to C(Z)$ to a morphism $\mathrm{Res}\,X\to Z$. The two constructions are inverse since $(T_m f)(1)=f(m)$, and they are natural in both variables. $\square$
 
 Taking $a$ to be the identity gives rational Lie coinduction. Taking $b$ to be the identity gives the Zuckerman functor. These adjunctions are `Stable.coinductionAdjunction` and `CompactMap.zuckermanAdjunction`.
 
@@ -35,7 +35,7 @@ with diagonal $K$-action is left adjoint to restriction.
 Both $I$ and restriction are exact, and restriction carries injectives to injectives.
 
 **Proof.** Evaluation at $1\otimes z$ sends a morphism $I(Z)\to X$ to
-a morphism $Z\to\operatorname{Res}X$. The inverse sends $f$ to
+a morphism $Z\to\mathrm{Res}\,X$. The inverse sends $f$ to
 $u\otimes z\mapsto u f(z)$. Equivariance of $f$ for $\mathfrak h$ makes
 this map balanced. Equivariance for $K$ and covariance of the two actions
 make it $K$-equivariant. This proves [`inductionAdjunction`](Lie.lean#L205).
@@ -43,13 +43,13 @@ The two adjunctions imply [exactness of restriction](Lie.lean#L210).
 By the Poincaré–Birkhoff–Witt theorem, $U(\mathfrak g)$ is free as a
 right $U(\mathfrak h)$-module. Hence $I$ [preserves monomorphisms](LieExact.lean#L58).
 It is right exact by adjunction. For injective $E$ the functor
-$\operatorname{Hom}(-,\operatorname{Res}E)$ is therefore exact, by the
+$\mathrm{Hom}(-,\mathrm{Res}\,E)$ is therefore exact, by the
 same adjunction. This gives [`restriction_preservesInjectives`](LieExact.lean#L105). $\square$
 
 ## Restriction of projectives
 
 **Proposition.** Suppose that the coordinate presentation admits the
-compact subpair on $\mathfrak k=\iota(\operatorname{Lie}K)$, that complex
+compact subpair on $\mathfrak k=\iota(\mathrm{Lie}\,K)$, that complex
 points separate regular functions, and that $\mathbb C[K]$ has a normalized
 left integral. Then rational coinduction from a stable $\mathfrak h$ is
 exact. Restriction from $\mathfrak g$ to $\mathfrak h$ preserves projectives.

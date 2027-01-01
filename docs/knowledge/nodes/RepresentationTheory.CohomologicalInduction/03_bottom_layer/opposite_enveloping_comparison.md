@@ -38,7 +38,7 @@ verification:
 $$
 U(\mathfrak g)\otimes_{U(\overline{\mathfrak q})}V
 \longrightarrow
-\operatorname{Hom}_{U(\mathfrak q)}(U(\mathfrak g),V)
+\mathrm{Hom}_{U(\mathfrak q)}(U(\mathfrak g),V)
 $$
 whose value on $1\otimes v$, evaluated at $u\in U(\mathfrak g)$, is $\pi(u)v$. Here $\pi$ is the projection onto $U(\mathfrak l)$ obtained from the multiplication isomorphism $U(\mathfrak q)\otimes U(\overline{\mathfrak u})\simeq U(\mathfrak g)$, the Levi quotient on the first factor, and the augmentation on the second. [Knapp–Vogan, Proposition 0.43](https://www.math.stonybrook.edu/~aknapp/books/brown/KV-Intro.pdf)
 

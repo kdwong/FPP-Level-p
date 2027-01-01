@@ -30,7 +30,7 @@ verification:
 **Statement.** Let $N_<(B)$ count the sites $|y_j|<B$ and let $t(B)$ be the multiplicity of $B$ minus one. The coordinates of $\lambda_a(\mu)$ are
 $$
 \tag{7}
-c_i=\operatorname{sgn}(y_i)\max\{0,g(|y_i|)\},\qquad
+c_i=\mathrm{sgn}(y_i)\max\{0,g(|y_i|)\},\qquad
 g(B)=B-1-N_<(B)-t(B)/2.
 $$
 

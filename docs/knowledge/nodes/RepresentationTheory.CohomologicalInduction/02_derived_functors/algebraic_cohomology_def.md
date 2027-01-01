@@ -36,7 +36,7 @@ verification:
 
 # Algebraic coinduction and the derived Zuckerman relation
 
-**Definition.** For the algebraic pair $H=(\mathfrak g,K)$, the ambient category is `Langlands.HarishChandra.GK H`. A coordinate description consists of the underlying space, the Lie action, the coaction of $\mathbb C[K]$ and the compatibility of the two actions. The cohomology in degree $j$ is $\ker d^j/\operatorname{im}d^{j-1}$, with zero boundaries in degree zero. Both actions descend to this quotient.
+**Definition.** For the algebraic pair $H=(\mathfrak g,K)$, the ambient category is `Langlands.HarishChandra.GK H`. A coordinate description consists of the underlying space, the Lie action, the coaction of $\mathbb C[K]$ and the compatibility of the two actions. The cohomology in degree $j$ is $\ker d^j/\mathrm{im}\,d^{j-1}$, with zero boundaries in degree zero. Both actions descend to this quotient.
 
 **Statement.** Define parabolic coinduction and the Zuckerman functor by their right adjunctions on algebraic pair modules. Define the relation giving the derived value in degree $j$ by applying the Zuckerman adjunction termwise to an injective resolution and taking cycles modulo boundaries.
 
