@@ -8,6 +8,8 @@ The explicit hypotheses and the external axioms are recorded separately. -/
 set_option Elab.async false
 set_option pp.fullNames true
 set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 100000
 set_option maxHeartbeats 800000
 
 #print ClassicalFPP.SectionSix.External.hermitian_involution
@@ -94,5 +96,35 @@ set_option maxHeartbeats 800000
 #print axioms ClassicalFPP.ABPTV.proposition92_quaternionic
 #print axioms ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_real_linear_case
 #print axioms ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_quaternionic_linear_case
+#print axioms ClassicalFPP.SectionSix.integral_on_flags
+#print axioms ClassicalFPP.SectionNine.Rows.two_copies
+#print axioms ClassicalFPP.ABPTV.ReflectionPair.action_of_trivial_kernel
+#print axioms ClassicalFPP.ABPTV.ReflectionPair.compatible_restriction
+#print axioms ClassicalFPP.ABPTV.ReflectionCosets.parabolic_product
+#print axioms ClassicalFPP.ABPTV.ReflectionCosets.section_determined
+#print axioms ClassicalFPP.SectionNine.TypeBD.PlaneProduct.reflection_det
+#print axioms ClassicalFPP.SectionNine.TypeBD.PlaneProduct.diagonal_det
+#print axioms ClassicalFPP.OrdinaryInduction.evaluation_embedding
+#print axioms ClassicalFPP.ABPTV.finite_evaluated_orbit
+#print axioms ClassicalFPP.ABPTV.ReflectionPair.lift_regular
+#print axioms ClassicalFPP.ABPTV.ReflectionPair.regular_section
+#print axioms ClassicalFPP.ABPTV.ReflectionPair.separates_restriction
+#print axioms ClassicalFPP.OrdinaryInduction.compact_point_formula
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.translates_separate
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.evaluation_covariant
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.evaluation_pullback
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.projectRadical_eq
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.projectRadical_surjective
+#print axioms ClassicalFPP.OrdinaryInduction.NormalizedData.degree_two_exponents
+#print axioms ClassicalFPP.SectionNine.TypeBD.PlaneFrame.equal_scalar_traces
+#print axioms ClassicalFPP.SectionNine.TypeBD.PlaneFrame.scalar_stable
+#print axioms ClassicalFPP.SectionNine.TypeBD.Matrices.FullPlaneFlag.series
+#print axioms ClassicalFPP.OrdinaryGrading.OrthogonalAxes.LineAxes.series_of_ordinary_coefficient
+#print axioms ClassicalFPP.SectionSix.ordered_signs_from_sources
+#print axioms ClassicalFPP.SectionSix.integral_projection_from_ordinary
+#print axioms ClassicalFPP.OrdinaryGrading.OrthogonalAxes.LineAxes.series_of_discrete_tensor
+#print axioms ClassicalFPP.SectionNine.VoganFactorTransfer.of_levi
+#print axioms ClassicalFPP.SectionNine.negativeIndexAtLeast_levi
+#print axioms ClassicalFPP.SectionNine.negativeIndexAtLeast_of_vogan
 #print axioms ClassicalFPP.ABPTV.theorem11_of_genuine_data
 #print axioms ClassicalFPP.ABPTV.corollary102_of_genuine_data
