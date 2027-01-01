@@ -66,6 +66,8 @@ def IntegralOrdinaryCorrespondence : Prop :=
     (∀ z : ℂ ⊗[ℝ] A, z*z=z → z=0 ∨ z=1) →
     D.positiveElement = signatureChosenPositiveElement (Fin ε) (Fin δ) P D hθ hD →
     D.HasKillingNorm →
+    Nonempty (SpinTorus D (Basis.ofEquivFun
+      (signatureChosenCompactCartanEquiv (Fin ε) (Fin a) (Fin δ) (Fin b) P D hθ hD))) →
     ∀ (S : PlaneSigns a b ε δ)
       {u s η ζ : ℕ} (e : Basis (Fin u ⊕ Fin s) ℂ (Dual ℂ D.h))
       (z : Placements a b ε δ u s η ζ), SignatureOrder P hθ D hD S e z →

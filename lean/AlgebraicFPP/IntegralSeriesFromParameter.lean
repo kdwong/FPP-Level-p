@@ -96,7 +96,7 @@ theorem series_from_parameter [PreconnectedSpace K.K]
   have zα : tailWeight α (SectionFive.zeroLength_le α) = 0 := SectionFive.zero_tailWeight hα
   rw [zα] at hτ
   have shape := retainedDatum_shape hβ hdim ν
-  obtain ⟨o,ho,p,T,q⟩ := laws hε hδ P hθ E hE K hp hr hc hpos hn S e' z ord Y τ (R₁)
+  obtain ⟨o,ho,p,T,q⟩ := laws hε hδ P hθ E hE K hp hr hc hpos hn ⟨t⟩ S e' z ord Y τ (R₁)
     _ hY hmin hτ hf shape V x y hm hpair mat
   obtain ⟨p₁,left,right⟩ := positioned_chamber P hθ E hE S ord hpos
   have rows := positioned_rows (R := (R₁).withParity o ho) P hθ E hE K hr hc S ord p T

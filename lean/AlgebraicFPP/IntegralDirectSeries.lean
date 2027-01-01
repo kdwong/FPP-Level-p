@@ -69,7 +69,7 @@ theorem signs_from_direct_source
   obtain ⟨A,_,_,_,K₁,hK₁,P₁,R₁,hP₁,hθ₁,D₁,hD₁,Y,τ,p,o,hp₁,hN₁,hpos₁,
     ⟨T₁⟩,hc₁,hY,hmin,hτ,tail,pos,hχ,V,hm,hpair⟩ :=
     H (SectionFive.zeroLength_le α) (retained_le β (zeroLength α) ε δ) hs
-  have H₁ := laws.standard hε hδ P₁ hθ₁ D₁ hD₁ K₁ hp₁ hP₁ hc₁ hpos₁ hN₁
+  have H₁ := laws.standard hε hδ P₁ hθ₁ D₁ hD₁ K₁ hp₁ hP₁ hc₁ hpos₁ hN₁ ⟨T₁⟩
   let e₁ := o.basis (signatureChosenCompactDualBasis (Fin ε) (Fin (r₀)) (Fin δ) (Fin (t₀))
     P₁ D₁ hθ₁ hD₁)
   exact series_from_parameter (hθ := hθ₁) (X := X) (μ := μ) (h23 := h23) hp₁ hc₁ K₁ hP₁ D₁

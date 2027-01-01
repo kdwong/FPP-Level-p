@@ -40,6 +40,8 @@ def IntegralAnalyticLaws : Prop :=
     (∀ z : ℂ ⊗[ℝ] A, z*z=z → z=0 ∨ z=1) →
     D.positiveElement = signatureChosenPositiveElement (Fin ε) (Fin δ) P D hθ hD →
     D.HasKillingNorm →
+    Nonempty (SpinTorus D (Basis.ofEquivFun
+      (signatureChosenCompactCartanEquiv (Fin ε) (Fin a) (Fin δ) (Fin b) P D hθ hD))) →
     ABPTV.HermitianCriterionStatement.{0,0,0} P ∧ IntegralOperators P hθ K D
 
 structure IntegralInductionTheorems : Prop where
