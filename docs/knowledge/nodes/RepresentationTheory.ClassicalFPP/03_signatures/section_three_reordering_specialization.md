@@ -38,13 +38,20 @@ verification:
 
 A normalized comparison consists of sesquilinear forms $h_t,h'_t$ and a complex linear map $R_t:V'\to V$ satisfying
 ```math
-\begin{gathered}
 h_t(\pi_t(a)x,y)=h_t(x,\pi_t(a^\dagger)y),\qquad
-h'_t(\pi'_t(a)x,y)=h'_t(x,\pi'_t(a^\dagger)y),\\
-h_t(jPx,y)=h_t(x,jPy),\qquad h'_t(j'P'x,y)=h'_t(x,j'P'y),\\
-h_t(ju,jv)=h'_t(j'u,j'v)=b(u,v),\\
+h'_t(\pi'_t(a)x,y)=h'_t(x,\pi'_t(a^\dagger)y),
+```
+
+```math
+h_t(jPx,y)=h_t(x,jPy),\qquad h'_t(j'P'x,y)=h'_t(x,j'P'y),
+```
+
+```math
+h_t(ju,jv)=h'_t(j'u,j'v)=b(u,v),
+```
+
+```math
 R_t\pi'_t(a)=\pi_t(a)R_t,\qquad R_tj'=j,\qquad PR_t=P'.
-\end{gathered}
 ```
 The first argument of every sesquilinear form is conjugate linear.
 

@@ -38,13 +38,14 @@ verification:
 ```
 Here $C^+$ is the closed chamber on the real compact weight space, and the sum defining $\rho$ retains the multiplicities of the restricted roots. For $\mathfrak q=\mathfrak l+\mathfrak u\supseteq\mathfrak q_a$ with compact Levi subgroup $K_L$, the proposition selects an irreducible Levi Harish–Chandra module $Z$ with prescribed lowest $K_L$-weight $\xi$. Write $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$ and $R_{\mathfrak q}^S$ for normalized cohomological induction. The proposition asserts
 ```math
-\begin{gathered}
 X\text{ is a subquotient of }R_{\mathfrak q}^S(Z),\qquad
 \xi+2\rho(\mathfrak u\cap\mathfrak p)=\mu,\qquad
-\Lambda_X=\Lambda_Z+\rho(\mathfrak u)\text{ as representatives},\\
+\Lambda_X=\Lambda_Z+\rho(\mathfrak u)\text{ as representatives},
+```
+
+```math
 \lambda_a^L(\xi)=\lambda_a(\mu)-\rho(\mathfrak u)|_{\mathfrak t},\qquad
 X\text{ is Hermitian}\iff Z\text{ is Hermitian}.
-\end{gathered}
 ```
 The Levi module is unique up to isomorphism for this correspondence. Conversely, $X$ is the unique irreducible subquotient of $R_{\mathfrak q}^S(Z)$ containing the prescribed lowest type, up to isomorphism. Translation by $2\rho(\mathfrak u\cap\mathfrak p)$ gives a bijection between the sets of highest weights of the lowest $K_L$-types of $Z$ and the lowest $K$-types of $X$.
 

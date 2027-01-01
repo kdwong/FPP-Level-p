@@ -138,7 +138,7 @@ Suppose
 ```
 
 Let $`\tau=\{D\in\mathrm{Mat}_s(\mathbb C):\mathrm{tr}\,D=0\}`$ with $`k\cdot D=kDk^{-1}`$.
-For every $`1\le i<s`$,
+For every $`1\le i < s`$,
 
 ```math
  \nu_i-\nu_{i+1}>2
@@ -168,7 +168,7 @@ The scalar circle and its intersection with $`G_1`$ are
  Z\cap G_1=\{\zeta I_n:\zeta^n=1\}.
 ```
 
-For each integer $`0\le a<n`$ let $`Y`$ be simple with nondegenerate invariant Hermitian form $`B`$.
+For each integer $`0\le a < n`$ let $`Y`$ be simple with nondegenerate invariant Hermitian form $`B`$.
 Assume $`Y(zI_n)=z^a 1_Y`$ and let $`\Lambda`$ be its dominant real infinitesimal character on the traceless part.
 In a [proper weakly good realization](../../../lean/AlgebraicFPP/ScalarCircleProper.lean#L28) of degree $`a`$,
 a proper $`\theta`$-stable parabolic $`\mathfrak q_1=\mathfrak l_1+\mathfrak u`$ of $`\mathfrak{sl}_n(\mathbb C)`$ is extended by
@@ -185,7 +185,7 @@ If $`Y`$ has no such realization, then
  \mathrm{Indef}(B,Y_{\le\mathfrak p}).
 ```
 
-**Application to $`G_1`$.** If $`X`$ is simple for $`G_1`$, its central character determines the unique $`0\le a<n`$ with
+**Application to $`G_1`$.** If $`X`$ is simple for $`G_1`$, its central character determines the unique $`0\le a < n`$ with
 $`X(\zeta I_n)=\zeta^a 1_X`$ for all $`\zeta^n=1`$.
 The extension and its differential are
 
@@ -271,11 +271,12 @@ Let $`Y`$ be irreducible for $`G_r`$ and let $`\delta`$ be any lowest $`U(r)`$-t
 For the split minimal parabolic $`E_r A N`$ there are a character $`\gamma`$ of $`E_r`$ and $`\nu\in\mathbb C^r`$ such that
 
 ```math
-\begin{gathered}
- \mathrm{Hom}_{E_r}(\gamma,\delta|_{E_r})\ne0,\qquad
- \mathrm{Re}\,\nu_1\ge\cdots\ge\mathrm{Re}\,\nu_r\ge0,\\
- I^{G_r}_{E_r A N}(\gamma,\nu)\twoheadrightarrow Y,\qquad \chi_Y=\chi_{(0,\nu)}.
-\end{gathered}
+\mathrm{Hom}_{E_r}(\gamma,\delta|_{E_r})\ne0,\qquad
+ \mathrm{Re}\,\nu_1\ge\cdots\ge\mathrm{Re}\,\nu_r\ge0,
+```
+
+```math
+I^{G_r}_{E_r A N}(\gamma,\nu)\twoheadrightarrow Y,\qquad \chi_Y=\chi_{(0,\nu)}.
 ```
 
 In the exterior power above this means $`\gamma=\chi_S`$ for some $`|S|=j`$.
@@ -367,7 +368,7 @@ Assume equality of the following multisets of **pairs**, including multiplicitie
 
 Let $`H`$ be the scalar holomorphic discrete series of $`G_m`$ of lowest weight $`((m+1)^m)`$, with $`H=\mathbf1`$ if $`m=0`$.
 For every placement of the blocks and every positive flag order $`g`$ with distinct entries satisfying
-$`g_i<g_h\Rightarrow z_i\le z_h`$, where $`z=(t,x)`$, one has
+$`g_i < g_h\Rightarrow z_i\le z_h`$, where $`z=(t,x)`$, one has
 
 ```math
  \mathrm{Ind}_{P_g}^{G_n}\left(
@@ -377,15 +378,22 @@ $`g_i<g_h\Rightarrow z_i\le z_h`$, where $`z=(t,x)`$, one has
 ```
 
 **(c) Orthogonal quotient.** Let $`G'`$ be the projected integral factor of §6, of signature $`(c+d,c)`$ up to interchange, with trivial common full rotation.
-Let $`Y`$ be simple with lowest compact type $`\mathbf1\boxtimes V_\lambda`$. Suppose
+Let $`Y`$ be simple with lowest compact type $`\mathbf1\boxtimes V_\lambda`$. Let $`r`$, $`f`$ and $`j`$ be the numbers of planes, real lines and sign characters, respectively. Assume
 
 ```math
-\begin{gathered}
- c=2r+f,\quad f>0,\quad 0\le2j\le f,\qquad
- \lambda=(\ell_1,\ldots,\ell_r,1^j,0^{\lfloor c/2\rfloor-r-j}),\\
- 2\le\ell_a\le d+1,\qquad \ell_a\ge\ell_{a'}\quad(1\le a<a'\le r),\\
- h_a=(\ell_a-1)/2,\quad y_a\ge0\ (1\le a\le r),\quad x_i\ge0\ (1\le i\le f).
-\end{gathered}
+c=2r+f,\qquad f>0,\qquad 0\le 2j\le f,
+```
+
+```math
+\lambda=(\ell_1,\ldots,\ell_r,1^j,0^{\lfloor c/2\rfloor-r-j}),
+```
+
+```math
+2\le \ell_a\le d+1,\qquad h_a=\frac{\ell_a-1}{2},\qquad y_a\ge0\quad(1\le a\le r),
+```
+
+```math
+\ell_a\ge\ell_{a'}\quad(1\le a < a'\le r),\qquad x_i\ge0\quad(1\le i\le f).
 ```
 
 Take the [projected pair](../../../lean/AlgebraicFPP/IntegralProjectedPair.lean#L38) on a nonzero multiple of $`Y`$.
@@ -495,12 +503,13 @@ Here $`\overline{\mathfrak n}_Q`$ is the opposite radical.
 In each family below there exist normalized regular values, including on the walls,
 
 ```math
-\begin{gathered}
- A_{Q\mid P}(\nu):I_P(\nu)\longrightarrow I_Q(\nu)
- \qquad(\nu\in C(P,Q)),\\
- A_{P\mid P}(\nu)=1,\qquad
+A_{Q\mid P}(\nu):I_P(\nu)\longrightarrow I_Q(\nu)
+ \qquad(\nu\in C(P,Q)),
+```
+
+```math
+A_{P\mid P}(\nu)=1,\qquad
  A_{R\mid Q}(\nu)A_{Q\mid P}(\nu)=A_{R\mid P}(\nu)
-\end{gathered}
 ```
 
 whenever all three values are regular. For $`\nu,\nu'`$ regular for the same ordered pair, suppose
@@ -636,7 +645,7 @@ For $`x`$ the vector of all block exponents, take the indicator $`s`$ of any sub
 The positive flag order $`a`$ must satisfy, on signed indices $`p,q`$ with $`w_{\pm i}(z)=\pm z_i`$,
 
 ```math
- w_p(a)<w_q(a)\quad\Longrightarrow\quad
+ w_p(a) < w_q(a)\quad\Longrightarrow\quad
  w_p(x)\le w_q(x),\quad w_p(s)\le w_q(s).
 ```
 
@@ -747,7 +756,7 @@ For a line $`p`$ and a distinct line or plane $`q`$ set
 
 ```math
 \begin{aligned}
- C&=\{(i,j):w_i(d)<w_j(d),\ w_i(y)=w_j(y)\},\\
+ C&=\{(i,j):w_i(d) < w_j(d),\ w_i(y)=w_j(y)\},\\
  C^-_{pq}&=\mathcal C\bigl(\{(-p,-q),(+q,+p)\}\bigr),\\
  C^+_{pq}&=\mathcal C\bigl(\{(-p,+q),(-q,+p)\}\bigr),\\
  C_p&=\mathcal C\bigl(\{(-p,0),(0,+p),(-p,+p)\}\bigr).
@@ -776,12 +785,13 @@ Let $`W\subseteq I_1`$ be the sum of the following [compact subspaces](../../../
 $`\lambda=(A,\ldots,A,A-1)`$ under the [two conditions](../../../lean/ClassicalFPP/SplitActiveDegrees.lean#L61)
 
 ```math
-\begin{gathered}
- N_m(\eta)=\sum_{i=1}^{m+1}(\eta_i+m+2-2i)^2,\\
- A-1\equiv b_p\pmod 2,\qquad
+N_m(\eta)=\sum_{i=1}^{m+1}(\eta_i+m+2-2i)^2,
+```
+
+```math
+A-1\equiv b_p\pmod 2,\qquad
  N_m(\lambda)=
  \min_{\substack{\eta\in\mathbb Z^{m+1}\\\eta_i\ge A\ (1\le i\le m)}}N_m(\eta).
-\end{gathered}
 ```
 
 For every nonzero intertwiner $`T:I_1\to I_2`$ one has
@@ -812,7 +822,7 @@ Form the normalized induction at exponent zero in $`L`$. Fix a simple summand $`
 Let $`c`$ define $`P`$ and let $`\nu`$ be a real exponent on the split center of $`L`$. In signed diagonal coordinates assume
 
 ```math
- w_i(c)<w_j(c)\quad\Longleftrightarrow\quad w_i(\nu)<w_j(\nu)
+ w_i(c) < w_j(c)\quad\Longleftrightarrow\quad w_i(\nu) < w_j(\nu)
  \qquad\text{for all signed axes }i,j .
 ```
 
@@ -1007,13 +1017,13 @@ For distinct admissible $`\mu,\lambda`$ the [two-box condition](../../../lean/Cl
 requires a partition $`\beta`$ such that
 
 ```math
-\begin{gathered}
- \mu_i\ge\beta_i\ge\mu_{i+1},\quad
- \lambda_i\ge\beta_i\ge\lambda_{i+1},\quad
- |\mu|+|\lambda|-2|\beta|=2,\\
- c_1+c_2=N,\quad (c_1(\lambda),c_2(\lambda))=(c_1,c_2)\\
- \Longrightarrow\quad c_1(\beta)=c_1,\quad \beta_{c_1}\in\{\mu_{c_1},\lambda_{c_1}\}.
-\end{gathered}
+\mu_i\ge\beta_i\ge\mu_{i+1},\qquad \lambda_i\ge\beta_i\ge\lambda_{i+1},\qquad |\mu|+|\lambda|-2|\beta|=2.
+```
+
+If $`c_1+c_2=N`$ and $`(c_1(\lambda),c_2(\lambda))=(c_1,c_2)`$, require in addition
+
+```math
+c_1(\beta)=c_1,\qquad \beta_{c_1}\in\{\mu_{c_1},\lambda_{c_1}\}.
 ```
 
 For every admissible $`\mu`$ with $`c_1\le m=\lfloor N/2\rfloor`$, the restriction of $`E_\mu`$ to $`\mathrm{SO}(N)`$
@@ -1022,7 +1032,7 @@ $`\mu^+=(\mu_1,\ldots,\mu_m)`$. In dimension $`2m`$, choose isotropic vectors $`
 The [last-plane reflection](../../../lean/AlgebraicFPP/OrthogonalDefiningExtension.lean#L49) acts on the defining representation by
 
 ```math
- r e_i^\pm=e_i^\pm\quad(i<m),\qquad r e_m^\pm=e_m^\mp .
+ r e_i^\pm=e_i^\pm\quad(i < m),\qquad r e_m^\pm=e_m^\mp .
 ```
 
 In odd dimension take $`r`$ to be an orthogonal reflection.
@@ -1223,7 +1233,7 @@ for the mixed signature of §7.
 
 **Split lines.** In the split case $`(c+d,c)`$ with $`c>0`$ and $`d=0,1`$, fix the frame of §7,
 a lowest compact type $`\mu`$ of zero compact parameter and the oriented spectrum $`x\in\mathbb R_{\ge0}^c`$ of a simple module $`X`$.
-For each positive flag $`y`$ with distinct entries and $`x_i<x_j\Rightarrow y_i<y_j`$, write $`P_y=M A N_y`$.
+For each positive flag $`y`$ with distinct entries and $`x_i < x_j\Rightarrow y_i < y_j`$, write $`P_y=M A N_y`$.
 [SplitOrdinaryCorrespondence](../../../lean/AlgebraicFPP/PrincipalCorrespondence.lean#L29) requires an irreducible $`Z`$ with
 
 ```math
