@@ -4,7 +4,6 @@ A Lean formalization of [*Vogan’s fundamental parallelepiped conjecture for cl
 
 [Paper blueprint](FPP.md) · [Progress](progress.html) ·
 [Assumptions and references](docs/knowledge/paper/admissions.md) ·
-[Deductions from the external theorems](docs/knowledge/paper/Justification.md) ·
 [Logical dependence](docs/knowledge/paper/dependence.md) ·
 [Statement catalogue](MAIN_THEOREM_PRESERVATION.md) ·
 [Local reading and build instructions](docs/publishing.md)
