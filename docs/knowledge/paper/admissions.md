@@ -27,7 +27,7 @@ For a compact highest weight $`\mu`$ let $`V_\mu`$ be its type and let $`\rho_c`
 Put
 $$
 \begin{aligned}
- \mathcal L(X)&=\left\{V_\mu:X(V_\mu)\ne0,\
+ \mathcal L(X)&=\left\{V_\mu:X(V_\mu)\ne0,\,
  \|\mu+2\rho_c\|^2=\min_{X(V_\eta)\ne0}\|\eta+2\rho_c\|^2\right\},\\
  X_{\le\mathfrak p}
  &=\sum_{\delta\in\mathcal L(X)}
@@ -82,9 +82,9 @@ Here $`2n`$ is the dimension of the defining real representation in the split sy
 Let $`\mathfrak q\subsetneq\mathfrak g`$ be $`\theta`$-stable with linearly reductive compact Levi.
 For every irreducible Levi module $`Z`$ of infinitesimal character $`\xi`$,
 $$
- \left(\forall\alpha\in\Delta(\mathfrak u),\
+ \left(\forall\alpha\in\Delta(\mathfrak u),\,
        \mathrm{Re}\,\langle\xi+\rho(\mathfrak u),\alpha^\vee\rangle>0\right)
- \ \Longrightarrow\
+ \ \Longrightarrow\,
  \mathcal L^{\mathfrak q}_S(Z)\ \text{is nonzero and irreducible}.
 $$
 
@@ -145,7 +145,13 @@ $$
 $$
 For each integer $`0\le a<n`$ let $`Y`$ be simple with nondegenerate invariant Hermitian form $`B`$.
 Assume $`Y(zI_n)=z^a 1_Y`$ and let $`\Lambda`$ be its dominant real infinitesimal character on the traceless part.
-If $`Y`$ has no [proper weakly good realization of degree $`a`$](../../../lean/AlgebraicFPP/ScalarCircleProper.lean#L28), then
+In a [proper weakly good realization of degree $`a`$](../../../lean/AlgebraicFPP/ScalarCircleProper.lean#L28),
+a proper $`\theta`$-stable parabolic $`\mathfrak q_1=\mathfrak l_1+\mathfrak u`$ of $`\mathfrak{sl}_n(\mathbb C)`$ is extended by
+$$
+ \mathfrak q=\mathfrak q_1\oplus\mathbb C I_n,\qquad
+ K\cap L=Z\cdot(K\cap L_1),\qquad (zI_n)|_{\text{inducing module}}=z^a\,1 .
+$$
+If $`Y`$ has no such realization, then
 $$
  \Lambda\notin\mathcal P\quad\Longrightarrow\quad
  \mathrm{Indef}(B,Y_{\le\mathfrak p}).
@@ -180,7 +186,7 @@ For every simple module $`X`$ with real infinitesimal character, writing $`\pi`$
 $$
 \begin{aligned}
  &\exists\,B\ne0\ \text{invariant Hermitian on }X\\
- &\quad\Longleftrightarrow\
+ &\quad\Longleftrightarrow\,
  \exists\,T\in\mathrm{End}_{\mathbb C}(X),\qquad
  \begin{cases}
  T^2=1,\\
@@ -865,19 +871,31 @@ $$
 \end{gathered}
 $$
 
-Suppose $`c_1\le\lfloor N/2\rfloor`$. Take $`\mu`$ to give the nonnegative highest weight of $`E_\mu|_{\mathrm{SO}(N)}`$
-occurring as a lowest type in $`X`$.
-Let $`r`$ be a reflection. For every simple full-group extension or induced module $`V`$ satisfying
+For every admissible $`\mu`$ with $`c_1\le m=\lfloor N/2\rfloor`$, the restriction of $`E_\mu`$ to $`\mathrm{SO}(N)`$
+contains a [highest vector](../../../lean/AlgebraicFPP/OrthogonalDefiningExtension.lean#L62) of weight
+$`\mu^+=(\mu_1,\ldots,\mu_m)`$. In dimension $`2m`$, choose isotropic vectors $`e_i^\pm`$ on the $`m`$ coordinate planes.
+The [last-plane reflection](../../../lean/AlgebraicFPP/OrthogonalDefiningExtension.lean#L49) acts on the defining representation by
 $$
- V|_{G^+}\simeq X\quad\text{or}\quad V|_{G^+}\simeq X\oplus X^r,\qquad
- [V:E_\mu]_K>0 ,
+ r e_i^\pm=e_i^\pm\quad(i<m),\qquad r e_m^\pm=e_m^\mp .
 $$
-assume that $`V`$ admits a **nondegenerate invariant Hermitian form**. Here $`X^r(g)=X(rgr^{-1})`$.
+In odd dimension take $`r`$ to be an orthogonal reflection.
+
+Suppose $`V_{\mu^+}`$ is a lowest $`\mathrm{SO}(N)`$-type of $`X`$.
+Let $`V`$ be simple for $`G`$, with $`[V:E_\mu]_K>0`$ and a nondegenerate invariant Hermitian form.
+Suppose that for some $`G^+`$-intertwiner $`f:V|_{G^+}\to X`$ one of the two maps
+$$
+\begin{aligned}
+ f&:V|_{G^+}\longrightarrow X,\\
+ f_r&:V|_{G^+}\longrightarrow X\oplus X^r,\qquad f_r(v)=\bigl(f(v),f(rv)\bigr)
+\end{aligned}
+$$
+is bijective. Here $`X^r`$ is obtained by conjugating the action by $`r`$.
+Let $`\mathcal S(\mathcal D)`$ denote the standard modules with parameter multiset $`\mathcal D`$ and trivial positive scalar action.
 There exist $`u_i\in\mathbb R`$ for $`1\le i\le N-c_2`$ such that, with $`d_i=\mu_i`$,
 $$
 \begin{aligned}
- \mathcal D&=\{(d_i,u_i):1\le i\le N-c_2\}_{\mathrm{mult}},&
- \mathrm{Std}(\mathcal D)&\twoheadrightarrow V,\\
+ \mathcal D&=\{(d_i,u_i):1\le i\le N-c_2\}_{\mathrm{mult}},\\
+ &\exists S\in\mathcal S(\mathcal D),\quad S\twoheadrightarrow V,\\
  \xi&\sim\bigsqcup_{d_i\le1}\{u_i\}
  \ \sqcup\!
  \bigsqcup_{d_i\ge2}
@@ -893,13 +911,21 @@ $$
  \qquad\text{whenever }n_0\ge2,\ n_1\ge2\text{ respectively}.
 $$
 
-**Uniqueness and plane induction.** Here $`\mathrm{Std}(\mathcal D)`$ denotes a standard module of parameter multiset $`\mathcal D`$.
-A line $`(d,u)`$ has character $`\mathrm{sgn}^d|\cdot|^u`$ for $`d=0,1`$.
-[Uniqueness](../../../lean/AlgebraicFPP/RealStandardParameters.lean#L33) includes twists by $`\mathrm{sgn}\det`$,
-which replace $`(d,u)`$ by $`(1-d,u)`$ for $`d\le1`$ and fix each plane.
-For any simple $`V'`$,
+**Uniqueness and plane induction.** A line $`(d,u)`$ has character $`\mathrm{sgn}^d|\cdot|^u`$ for $`d=0,1`$.
+Write $`\epsilon(g)=\mathrm{sgn}(\det g)`$ and let $`\iota`$ act entrywise on parameters by
 $$
- \left(\forall i\in\{1,2\},\ \exists q_i:\mathrm{Std}(\mathcal D_i)\twoheadrightarrow V'\right)
+ \iota(d,u)=
+ \begin{cases}
+ (1-d,u)& d=0,1,\\
+ (d,u)& d\ge2 .
+ \end{cases}
+ \qquad
+ \mathcal S^\pm(\mathcal D)=\mathcal S(\mathcal D)\cup
+ \{\epsilon\otimes S:S\in\mathcal S(\iota\mathcal D)\}.
+$$
+For $`S_i\in\mathcal S^\pm(\mathcal D_i)`$ and a simple $`V'`$ the [uniqueness assertion](../../../lean/AlgebraicFPP/RealStandardParameters.lean#L33) is
+$$
+ \bigl(S_1\twoheadrightarrow V'\ \text{and}\ S_2\twoheadrightarrow V'\bigr)
  \quad\Longrightarrow\quad \mathcal D_1=\mathcal D_2 .
 $$
 If $`N=2m`$, $`\ell_i\ge1`$ and $`v_i\in\mathbb R`$, put
@@ -908,11 +934,11 @@ $$
  \bigsqcup_{i=1}^{m}\{(\ell_i,v_i)\}
  \ \sqcup\bigsqcup_{\ell_i=1}\{(0,v_i)\}.
 $$
-For any standard module with this parameter the [full plane realization](../../../lean/AlgebraicFPP/RealPlaneInduction.lean#L75)
-has $`\sum_i v_i=0`$. For the plane flag $`P`$ with Levi $`\mathrm{GL}(2,\mathbb R)^m`$ it is given by
+For each $`S\in\mathcal S(\mathcal D(\ell,v))`$, one has $`\sum_i v_i=0`$ and there is a
+[full plane realization](../../../lean/AlgebraicFPP/RealPlaneInduction.lean#L75) for a flag $`P`$ with Levi $`\mathrm{GL}(2,\mathbb R)^m`$,
 $$
 \begin{aligned}
- \mathrm{Std}(\mathcal D(\ell,v))&\simeq I_P^G(D_{\ell_1}\boxtimes\cdots\boxtimes D_{\ell_m},\lambda_v),\\
+ S&\simeq I_P^G(D_{\ell_1}\boxtimes\cdots\boxtimes D_{\ell_m},\lambda_v),\\
  d\lambda_v(B_1,\ldots,B_m)&=\sum_i v_i\,\mathrm{tr}\,B_i,\\
  D_\ell|_{\mathrm{SO}(2)}&\simeq
  \bigoplus_{s\ge0}(\mathbb C_{\ell+2s}\oplus\mathbb C_{-\ell-2s}).
@@ -977,7 +1003,7 @@ The determinant and two-box assertions of 12(a) hold for $`N=2`$. There are two 
 $`(\mu_1,u_1),(\mu_2,u_2)`$ with
 $$
  \xi\sim(u_1,u_2),\qquad \chi_X=\chi_\xi,\qquad
- \mu_1=\mu_2=\epsilon\ \Longrightarrow\
+ \mu_1=\mu_2=\epsilon\ \Longrightarrow\,
  q_{\sigma_\epsilon}(X,B)\ge q_{\omega_\epsilon}(Y,H)
 $$
 under the preceding normalization. The full Levi factors have the degrees $`\mu_i`$.
