@@ -721,10 +721,12 @@ In each case the [projection to the Levi](../AlgebraicFPP/IntegralTerminalMap.le
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
 
-* In [the integral assertion](../AlgebraicFPP/OrthogonalQuotientImages.lean), for each prescribed module and retained spectrum one must construct the retained Levi, identify its inducing character and compact axes, and realize the sorted family and its factors for each admissible motion. The argument for the projection begins after these identifications.
+* For [the integral assertion](../AlgebraicFPP/OrthogonalQuotientImages.lean), [the proof on the retained factor](../AlgebraicFPP/IntegralOrdinaryDescent.lean) identifies the inducing character and compact axes and constructs the sorted family for each admissible motion. The [four ordinary induction statements and their references](IntegralOrdinaryReferences.md) are recorded separately.
 * In [the genuine assertion](../AlgebraicFPP/SpinImagesAfterDescent.lean), [the reduction to lines](../AlgebraicFPP/PlaneDescent.lean) and the preceding proposition cover the two complementary cases.
 
 The [resulting implication](../AlgebraicFPP/PrincipalDescent.lean) has hypotheses `PlaneInductionTheorems`, `SplitOrdinaryCorrespondence`, `FinePrincipalIntegrals` and `IntegralProjectionTheorem`. Its conclusion supplies both components of [OrthogonalImagesByDescent](../AlgebraicFPP/OrthogonalDescent.lean).
+
+The last hypothesis is supplied by [`SectionSix.integral_projection`](../AlgebraicFPP/IntegralOrdinaryReferences.lean) on the group with trivial common full rotation. The three hypotheses for the genuine case remain separate.
 
 ## Verification
 
