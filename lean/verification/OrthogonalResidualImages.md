@@ -712,6 +712,6 @@ The [resulting implication](../AlgebraicFPP/PrincipalDescent.lean) has hypothese
 
 ## Verification
 
-Lean 4.33.0 checked the descent proofs, [Theorem 1.1](../AlgebraicFPP/Paper.lean), [Corollary 10.2](../AlgebraicFPP/ClassicalCasesCorollary102.lean) and the [list of applications](../AlgebraicFPP/Applications.lean) at trust level zero. All 88 results in the list depend only on `propext`, `Classical.choice` and `Quot.sound`. These dependencies refer to the implications with their stated hypotheses.
+Lean 4.33.0 checked the descent proofs, [Theorem 1.1](../AlgebraicFPP/Paper.lean), [Corollary 10.2](../AlgebraicFPP/ClassicalCasesCorollary102.lean) and the [list of applications](../AlgebraicFPP/Applications.lean) at trust level zero. All 92 results in the list depend only on `propext`, `Classical.choice` and `Quot.sound`. These dependencies refer to the implications with their stated hypotheses.
 
 The 24 files in the verification of [SpinPrincipalInput](../AlgebraicFPP/SpinPrincipalInput.lean) and its consequences were checked using previously compiled dependencies outside this set. The thirty directly imported earlier FPP sources of the four descent files and the two main applications agree with this revision up to line endings and the reorganization of the SharedGK imports. In the verification copies the older name `SharedGK.Basic` corresponds to `SharedGK.Modules.Basic` here. The earlier eight checks of the obstruction and auxiliary results used the same convention.
