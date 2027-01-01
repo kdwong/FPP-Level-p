@@ -18,6 +18,7 @@ The numbers refer to the [catalogue of assumptions](admissions.md). An external 
 | 11 | [Unitary induction on a face](#unitary-induction-on-a-face) |
 | 12(a) | [The full real group](#the-full-real-group) and [restriction to the positive component](#restriction-to-the-positive-component) |
 | 12(b) | [The quaternionic group](#the-quaternionic-group) |
+| 12(c) | [The real group in dimension two](#the-real-group-in-dimension-two) |
 | 12(a)–(b) | [The comparison with one factor](#the-comparison-with-one-factor) and [the sign in Proposition 9.2](#the-sign-in-proposition-92) |
 
 ## Real forms
@@ -219,7 +220,27 @@ By Hermiticity the spectrum is invariant under negation. Choose a gap of width g
 
 Apply [Lemma 9.1](../../../lean/AlgebraicFPP/SphericalLemma91.lean) to a factor violating its bound, using [the complex case](../../../lean/AlgebraicFPP/GeneralLinearProposition.lean#L189) when required. The preceding comparison gives $`q_\sigma(X)>0`$. For the quaternionic group the two changes in the table are extremal weights of the primitive second exterior power. For the orthogonal group take the componentwise minimum of the two partitions in the complex case and the source itself in the real case. The two horizontal strips have total size two. In the complex case equality of the source column bound forces both residual multiplicities to vanish, and the final part of the minimum is one of the two final parts. In the real case the target column sum is $`N-q_0+2\le N`$ since $`q_0\ge2`$ after the possible determinant twist. Thus [Okada, Corollary 3.3](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v23i4p43/pdf#page=12) applies. The changed partition differs from the source, so the constituent is in the traceless symmetric square. This proves the assertion. $`\square`$
 
-The formal statements are [Proposition 9.2 over the reals](../../../lean/AlgebraicFPP/GeneralLinearProposition.lean#L34) and [over the quaternions](../../../lean/AlgebraicFPP/GeneralLinearProposition.lean#L113). Their [printed hypotheses](../../../lean/verification/theorem-statements.txt#L142) include the respective compact and Cartan coordinates.
+The formal statements are [Proposition 9.2 over the reals](../../../lean/AlgebraicFPP/GeneralLinearProposition.lean#L34) and [over the quaternions](../../../lean/AlgebraicFPP/GeneralLinearProposition.lean#L113). Their [printed hypotheses](../../../lean/verification/theorem-statements.txt#L142) include the respective compact and Cartan coordinates. The identification of the selected spectrum uses Theorem 2.3 in the [real](../../../lean/AlgebraicFPP/RealSelectedTransfer.lean#L70) and [quaternionic](../../../lean/AlgebraicFPP/QuaternionicSelectedTransfer.lean#L69) proofs. The signature inequality for the full Levi is Vogan’s Proposition 10.2(b).
+
+## The real group in dimension two
+
+**Notation.** We divide $`\mathrm{GL}(2,\mathbb R)`$ by the positive scalars, which removes the common translate of its infinitesimal character. In an isotropic basis the two components of the complexified compact group consist of $`\operatorname{diag}(z,z^{-1})`$ and its product with the interchange of the two basis vectors, for $`z\in\mathbb C^\times`$. By [Vogan, Proposition 5.17](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=13), the absolute circle degree $`k`$ determines the representation when $`k>0`$. When $`k=0`$ the sign on the interchange distinguishes the two characters. There are no compact roots, so a lowest type minimizes $`k`$.
+
+**Lemma.** Suppose $`X`$ satisfies the hypotheses of [entry 12(c)](admissions.md#12-the-full-levi-correspondence). If $`k\ge 2`$, then $`X`$ admits a proper realization in the strictly good range.
+
+**Proof.** In [Vogan, (5.18)–(5.23)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=13) the two real coordinates form one plane. Its Levi subgroup before dividing out the positive scalars is $`\mathbb C^\times`$. Its character is $`(z/|z|)^{k-1}`$, since the positive scalars act trivially. This unitary character is basic by [Definition 3.7](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=6). The real parabolic step of Definition 6.15 is the identity. [Theorem 6.18(b)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=20) therefore gives simplicity of the induced module. [Theorem 6.19(b)](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=21) gives $`X`$ as a subquotient of that same module. This application uses unitarity of the inducing character.
+
+By [Lemma 6.9 and Definition 6.11](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=18), Vogan includes the half-sum shift in the angular parameter. The sole radical root $`\beta`$ is noncompact. In our convention the inducing character has value $`k-2`$ on $`\beta^\vee`$. Since $`\beta(\beta^\vee)=2`$, the [half-sum has value one](../../../lean/AlgebraicFPP/RealTwoInduction.lean#L38), and
+$$
+ \langle\xi+\rho(\mathfrak u),\beta^\vee\rangle=(k-2)+1=k-1>0 .
+$$
+A simple subquotient of a simple module is isomorphic to the module. This proves [the asserted realization](../../../lean/AlgebraicFPP/RealTwoInduction.lean#L68). $`\square`$
+
+**Corollary.** [Proposition 9.2 holds in real dimension two](../../../lean/verification/theorem-statements.txt#L397) in the preceding coordinates.
+
+**Proof.** By the lemma, the hypothesis excluding proper weakly good realizations implies $`k<2`$. If the second column of $`\mu`$ were nonempty, the orthogonal bound $`\mu'_1+\mu'_2\le2`$ would force $`\mu_2=0`$ and $`\mu_1\ge2`$. This contradicts $`k<2`$. Thus [the second column is empty](../../../lean/AlgebraicFPP/RealTwoProposition.lean#L30), and both entries of (25) come from real characters. If every parity block satisfied the spherical bound, the separating function in the proof of Proposition 9.2 would vanish on every entry. A separating function for a strict gap assumes two distinct values, a contradiction. The [real-character argument](../../../lean/AlgebraicFPP/VoganRealLines.lean#L38) now applies the signature inequality and the orthogonal two-box rule. $`\square`$
+
+For the connected group in §9.3 the manuscript uses $`\mathrm{SL}(2,\mathbb R)\simeq\mathrm{SU}(1,1)`$. Entry 12(c) is specific to the separate assertion for the full group. It is absent from [Theorem 1.1 and Corollary 10.2](../../../lean/verification/dependencies.txt#L197).
 
 ## Restriction to the positive component
 

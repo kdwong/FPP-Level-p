@@ -236,3 +236,15 @@
  ClassicalFPP.SectionSix.External.normalized_integrals,
  ClassicalFPP.SectionSix.External.ordinary_quotient,
  ClassicalFPP.SectionSix.External.unitary_induction]
+'ClassicalFPP.ABPTV.RealTwo.half_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.RealTwo.proper_of_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.proposition92_real_lines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ClassicalFPP.SectionNine.External.complex_spherical]
+'ClassicalFPP.ABPTV.RealTwo.no_planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalFPP.ABPTV.proposition92_real_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ClassicalFPP.ABPTV.External.real_two_correspondence,
+ ClassicalFPP.SectionNine.External.complex_spherical]

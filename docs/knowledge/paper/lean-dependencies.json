@@ -183,7 +183,9 @@
     "9.2": [
       "ClassicalFPP.ABPTV.proposition92_real",
       "ClassicalFPP.ABPTV.proposition92_quaternionic",
-      "ClassicalFPP.SectionNine.FullLevi.Block.transfer"
+      "ClassicalFPP.SectionNine.FullLevi.Block.transfer",
+      "ClassicalFPP.ABPTV.proposition92_real_two",
+      "ClassicalFPP.ABPTV.proposition92_real_lines"
     ],
     "10.1": [
       "ClassicalFPP.centralKernel_descent"
@@ -292,7 +294,9 @@
     "ClassicalFPP.ABPTV.proposition92_quaternionic": "lean/AlgebraicFPP/GeneralLinearProposition.lean",
     "ClassicalFPP.ABPTV.InvariantDifferentials.theorem11_quaternionic_linear_case": "lean/AlgebraicFPP/GeneralLinearFirstLevel.lean",
     "ClassicalFPP.SectionNine.FullLevi.Block.transfer": "lean/AlgebraicFPP/VoganSphericalBlock.lean",
-    "ClassicalFPP.SectionNine.TypeBD.Matrices.FullPlaneFlag.restriction_iso": "lean/AlgebraicFPP/RealPlaneInduction.lean"
+    "ClassicalFPP.SectionNine.TypeBD.Matrices.FullPlaneFlag.restriction_iso": "lean/AlgebraicFPP/RealPlaneInduction.lean",
+    "ClassicalFPP.ABPTV.proposition92_real_two": "lean/AlgebraicFPP/RealTwoProposition.lean",
+    "ClassicalFPP.ABPTV.proposition92_real_lines": "lean/AlgebraicFPP/VoganRealLines.lean"
   },
   "theorem23": {
     "ClassicalFPP.ABPTV.IsMultiplicityForm": [

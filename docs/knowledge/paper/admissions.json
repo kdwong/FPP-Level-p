@@ -123,8 +123,8 @@
   {
     "id": "vogan-correspondence",
     "title": "Full Levi correspondence and signature comparison",
-    "statement": "Use the same ordinary parameters and compact labels for the full Levi correspondent. For corresponding small types with the two forms positive on the chosen lowest types, the ambient negative index is at least the negative index on the full Levi.",
-    "source": "Vogan, The unitary dual of GL(n) over an archimedean field, (5.18)–(5.31), Theorem 6.19, Lemmas 7.4, 8.8 and 9.1, Corollary 9.4 and Proposition 10.2(b)."
+    "statement": "Use the same ordinary parameters and compact labels for the full Levi correspondent. For corresponding small types with the two forms positive on the chosen lowest types, the ambient negative index is at least the negative index on the full Levi. In real dimension two a single discrete plane has a basic angular character and the induced representation is simple with the prescribed constituent.",
+    "source": "Vogan, The unitary dual of GL(n) over an archimedean field, Definition 3.7, Proposition 5.17, (5.18)–(5.31), Lemma 6.9, Definition 6.11, Theorems 6.18(b) and 6.19, Lemmas 7.4, 8.8 and 9.1, Corollary 9.4 and Proposition 10.2(b)."
   },
   {
     "id": "okada-orthogonal",

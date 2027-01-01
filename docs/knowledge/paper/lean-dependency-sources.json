@@ -394,5 +394,13 @@
   "ClassicalFPP.SectionNine.TypeBD.Matrices.FullPlaneFlag.restriction_iso": [
     "lean/AlgebraicFPP/RealPlaneInduction.lean",
     91
+  ],
+  "ClassicalFPP.ABPTV.proposition92_real_two": [
+    "lean/AlgebraicFPP/RealTwoProposition.lean",
+    55
+  ],
+  "ClassicalFPP.ABPTV.proposition92_real_lines": [
+    "lean/AlgebraicFPP/VoganRealLines.lean",
+    38
   ]
 }

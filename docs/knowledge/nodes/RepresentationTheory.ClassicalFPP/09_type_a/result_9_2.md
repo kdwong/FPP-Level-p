@@ -31,6 +31,6 @@ lean:
 
 ## Lean verification
 
-In the real and quaternionic realizations of §9, the proof gives a negative vector for a neighbor of the chosen lowest type. The real statement uses the reflection extension or the pair of conjugate summands in dimension at least three. The quaternionic statement uses the trivial extension to positive scalars. Both allow a common real translate of (25).
+The proof gives a negative vector in a neighbor of the prescribed lowest type. In real dimension two it uses the full orthogonal group. In higher real dimensions it uses the reflection extension or the two conjugate summands, with the indicated choice of partition. The quaternionic proof uses the trivial extension to positive scalars. All three allow a common real translate of (25). See [the degree-two argument](../../../paper/Justification.md#the-real-group-in-dimension-two).
 
-[`proposition92_real`](../../../../../lean/AlgebraicFPP/GeneralLinearProposition.lean#L34) · [`proposition92_quaternionic`](../../../../../lean/AlgebraicFPP/GeneralLinearProposition.lean#L113) · [`transfer`](../../../../../lean/AlgebraicFPP/VoganSphericalBlock.lean#L71) · [Dependencies](../../../paper/dependence.md)
+[`proposition92_real`](../../../../../lean/AlgebraicFPP/GeneralLinearProposition.lean#L34) · [`proposition92_quaternionic`](../../../../../lean/AlgebraicFPP/GeneralLinearProposition.lean#L113) · [`transfer`](../../../../../lean/AlgebraicFPP/VoganSphericalBlock.lean#L71) · [`proposition92_real_two`](../../../../../lean/AlgebraicFPP/RealTwoProposition.lean#L55) · [`proposition92_real_lines`](../../../../../lean/AlgebraicFPP/VoganRealLines.lean#L38) · [Dependencies](../../../paper/dependence.md)

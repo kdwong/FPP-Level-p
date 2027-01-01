@@ -632,7 +632,7 @@
     "nodes": [
       "classical_fpp.result_9_2"
     ],
-    "note": "In the real and quaternionic realizations of §9, the proof gives a negative vector for a neighbor of the chosen lowest type. The real statement uses the reflection extension or the pair of conjugate summands in dimension at least three. The quaternionic statement uses the trivial extension to positive scalars. Both allow a common real translate of (25).",
+    "note": "The proof gives a negative vector in a neighbor of the prescribed lowest type. In real dimension two it uses the full orthogonal group. In higher real dimensions it uses the reflection extension or the two conjugate summands, with the indicated choice of partition. The quaternionic proof uses the trivial extension to positive scalars. All three allow a common real translate of (25).",
     "depends_on": [
       "9.1"
     ],
@@ -655,6 +655,18 @@
           "dong-wong",
           "vogan-correspondence",
           "okada-orthogonal"
+        ]
+      },
+      {
+        "name": "Proposition 9.2 in real dimension two",
+        "note": "For the full orthogonal group, degree at least two gives a proper good-range realization. The other degrees reduce to the two real parity lists.",
+        "nodes": [
+          "classical_fpp.result_9_2"
+        ],
+        "admissions": [
+          "vogan-correspondence",
+          "okada-orthogonal",
+          "dong-wong"
         ]
       }
     ]

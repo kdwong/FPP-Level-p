@@ -89,9 +89,9 @@ The proof of [Theorem 2.3](02.md) uses the algebraic hypotheses in the [verifica
 
 **Reference.** Wong, Theorem 5.2 and §7, cited on p. 68. **Direct applications.** [Theorem 1.1](01.md#L12).
 
-**21. Full Levi correspondence and signature comparison.** Use the same ordinary parameters and compact labels for the full Levi correspondent. For corresponding small types with the two forms positive on the chosen lowest types, the ambient negative index is at least the negative index on the full Levi.
+**21. Full Levi correspondence and signature comparison.** Use the same ordinary parameters and compact labels for the full Levi correspondent. For corresponding small types with the two forms positive on the chosen lowest types, the ambient negative index is at least the negative index on the full Levi. In real dimension two a single discrete plane has a basic angular character and the induced representation is simple with the prescribed constituent.
 
-**Reference.** Vogan, The unitary dual of GL(n) over an archimedean field, (5.18)–(5.31), Theorem 6.19, Lemmas 7.4, 8.8 and 9.1, Corollary 9.4 and Proposition 10.2(b). See [entry 12](admissions.md). **Direct applications.** [Proposition 9.2](09.md#L21).
+**Reference.** Vogan, The unitary dual of GL(n) over an archimedean field, Definition 3.7, Proposition 5.17, (5.18)–(5.31), Lemma 6.9, Definition 6.11, Theorems 6.18(b) and 6.19, Lemmas 7.4, 8.8 and 9.1, Corollary 9.4 and Proposition 10.2(b). See [entry 12](admissions.md). **Direct applications.** [Proposition 9.2](09.md#L21).
 
 **22. The orthogonal two-box rule.** Use the orthogonal Pieri rule with the boundary condition on column lengths and its signed version for the two orientations in even dimension.
 

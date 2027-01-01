@@ -29,3 +29,4 @@ axiom ClassicalFPP.ABPTV.External.split_correspondence : ClassicalFPP.SectionFou
   ClassicalFPP.SectionFour.HasSplitParameter ClassicalFPP.SectionFour.scalarDiscreteParameter
 axiom ClassicalFPP.ABPTV.External.quaternionic_integrals : ClassicalFPP.SectionFive.QuaternionicStandardIntertwinersStatement
 axiom ClassicalFPP.ABPTV.External.symplectic_correspondence : ClassicalFPP.SectionFive.OrdinaryCorrespondenceStatement
+axiom ClassicalFPP.ABPTV.External.real_two_correspondence : ClassicalFPP.ABPTV.RealTwo.Correspondence

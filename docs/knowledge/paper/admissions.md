@@ -1,16 +1,17 @@
 # Assumptions and references
 
-The twelve entries below give the eighteen external assumptions used in the [classical reduction](../../../lean/AlgebraicFPP/ClassicalReferences.lean). Letters distinguish assumptions with different Lean statements. Each entry links to the statement, its [printed type](../../../lean/verification/axiom-statements.txt) and the [deduction from the cited results](Justification.md).
+The twelve entries below give nineteen external assumptions. The [classical reduction](../../../lean/AlgebraicFPP/ClassicalReferences.lean) uses eighteen. Entry 12(c) is used only in the separate proof of Proposition 9.2 in real dimension two. Letters distinguish assumptions with different Lean statements. Each entry links to the statement, its [printed type](../../../lean/verification/axiom-statements.txt) and the [deduction from the cited results](Justification.md).
 
 | Result | External assumptions | Additional hypotheses from §7 |
 | --- | ---: | ---: |
 | [Integral projection, §§6.2–6.3](../../../lean/AlgebraicFPP/IntegralOrdinaryReferences.lean#L40) | 4 | 0 |
 | [Theorem 1.1 for the quaternionic special linear case, §9.2](../../../lean/AlgebraicFPP/GeneralLinearFirstLevel.lean#L100) | 3 | 0 |
+| [Proposition 9.2 for the full real group in dimension two](../../../lean/AlgebraicFPP/RealTwoProposition.lean#L55) | 2 | 0 |
 | [Theorem 1.1 for the real special linear case, §9.3](../../../lean/AlgebraicFPP/GeneralLinearFirstLevel.lean#L47) | 3 | 0 |
 | [Theorem 1.1, classical reduction](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L77) | 18 | 3 |
 | [Corollary 10.2, product deduction](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L88) | 18 | 3 |
 
-The [dependency table](dependence.md#which-assumptions-are-used) excludes the three logical axioms of Lean. The last two statements are conditional on the [three genuine hypotheses](#the-three-hypotheses-of-section-7). The [proof of Theorem 2.3](../../../lean/verification/README.md) is independent of all eighteen assumptions. The [index by manuscript application](cited-results.md) also records citations used in intermediate arguments.
+The [dependency table](dependence.md#which-assumptions-are-used) excludes the three logical axioms of Lean. The last two statements are conditional on the [three genuine hypotheses](#the-three-hypotheses-of-section-7). The [proof of Theorem 2.3](../../../lean/verification/README.md) is independent of all nineteen assumptions. The [index by manuscript application](cited-results.md) also records citations used in intermediate arguments.
 
 **Notation.** Let $`G`$ be a real reductive group with maximal compact subgroup $`K`$ and complexified Cartan decomposition $`\mathfrak g=\mathfrak k\oplus\mathfrak p`$. All modules are Harish–Chandra modules unless specified otherwise. All parabolic inductions are normalized. For a compact type $`\tau`$ and a module $`X`$, write $`X(\tau)`$ for the full $`\tau`$-isotypic subspace. A lowest type minimizes $`\|\mu+2\rho_c\|^2`$ over the occurring dominant highest weights $`\mu`$, where $`\rho_c`$ is half the sum of the positive compact roots. Write
 $$
@@ -253,6 +254,19 @@ The [comparison with a single factor](../../../lean/AlgebraicFPP/VoganSphericalB
 - [Vogan, Lemma 7.4, Definition 7.6, Lemmas 8.8 and 9.1, Definition 9.3, Corollary 9.4 and Proposition 10.2(a)–(b), pp. 470–475](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=27).
 
 **Lean.** [External assumption](../../../lean/AlgebraicFPP/GeneralLinearReferences.lean#L26 "ClassicalFPP.SectionNine.External.quaternionic_correspondence") · [Statement](../../../lean/AlgebraicFPP/VoganQuaternionicSpectrum.lean#L27) · [Printed type](../../../lean/verification/axiom-statements.txt#L17) · [Justification](Justification.md#the-quaternionic-group)
+
+**(c) Statement.** For $`\mathrm{GL}(2,\mathbb R)`$ divide out the positive scalar subgroup and use the [full orthogonal coordinates](../../../lean/AlgebraicFPP/RealTwoCoordinates.lean#L58). For an admissible partition $`\mu=(\mu_1,\mu_2)`$ put $`k=\mu_1-\mu_2`$. The two degree-zero extensions are the trivial and determinant characters. For $`k>0`$ the restriction to the circle has weights $`k,-k`$. Use these [compact labels](../../../lean/AlgebraicFPP/RealTwoCoordinates.lean#L81) with the orthogonal two-box rule. Let $`X`$ be simple with nondegenerate invariant Hermitian form, real infinitesimal character and a lowest type of degree $`k`$.
+
+- If $`k<2`$, the [two real character parameters](../../../lean/AlgebraicFPP/RealTwoData.lean#L41) give the infinitesimal character in (25) and the full Levi data of 12(a), including the comparison for a small type in a parity factor of size two.
+- If $`k\ge 2`$, the [inducing module](../../../lean/AlgebraicFPP/RealTwoInduction.lean#L55) for the compact Cartan is one-dimensional. Its unshifted parameter on the positive coroot is $`k-2`$. The degree-zero induced module is simple and contains $`X`$ as a subquotient.
+
+**References.**
+
+- [Vogan, Proposition 5.17 and (5.18)–(5.23), pp. 461–462](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=13), and [Lemma 6.9, Definition 6.11 and (6.12), pp. 465–466](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=17).
+- [Vogan, Definition 3.7, p. 454](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=6), [Theorems 6.18(b) and 6.19(a)–(b), pp. 468–469](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=20), and [Corollary 9.4 and Proposition 10.2(a)–(b), pp. 474–475](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf#page=26).
+- [Okada, Theorem 3.2(2) and Corollary 3.3](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v23i4p43/pdf#page=10).
+
+**Lean.** [External assumption](../../../lean/AlgebraicFPP/RealTwoProposition.lean#L50 "ClassicalFPP.ABPTV.External.real_two_correspondence") · [Statement](../../../lean/AlgebraicFPP/RealTwoData.lean#L54) · [Printed type](../../../lean/verification/axiom-statements.txt#L32) · [Justification](Justification.md#the-real-group-in-dimension-two)
 
 ## The three hypotheses of Section 7
 

@@ -16,7 +16,7 @@ A Lean formalization of [*Vogan’s fundamental parallelepiped conjecture for cl
 | [Theorem 2.3](lean/verification/README.md) | Verified independently, including both signs on multiplicity spaces. |
 | [Integral orthogonal projection, §§6.2–6.3](lean/AlgebraicFPP/IntegralOrdinaryReferences.lean#L40) | Trivial common full rotation, with [four external assumptions](lean/verification/dependencies.txt#L18). |
 | [Lemma 9.1](docs/knowledge/paper/09.md#L11) | The real and quaternionic cases use no external axioms. The complex case uses the spherical result of Dong–Wong. |
-| [Proposition 9.2](docs/knowledge/paper/09.md#L21) | A negative vector in a neighboring type for the prescribed lowest type in the [real](lean/verification/theorem-statements.txt#L142) and [quaternionic](lean/verification/theorem-statements.txt#L258) realizations. |
+| [Proposition 9.2](docs/knowledge/paper/09.md#L21) | A negative vector in a neighboring type for the prescribed lowest type in the [full real group of degree two](lean/verification/theorem-statements.txt#L397), the [higher real degrees](lean/verification/theorem-statements.txt#L142) and the [quaternionic](lean/verification/theorem-statements.txt#L258) realizations. |
 | [Theorem 1.1 in §9](lean/AlgebraicFPP/GeneralLinearFirstLevel.lean) | The real case of rank at least two and the quaternionic case each use [three external assumptions](lean/verification/dependencies.txt#L135). |
 | [Theorem 1.1 and Corollary 10.2](lean/AlgebraicFPP/ClassicalReferences.lean#L77) | The deductions use eighteen external assumptions and retain [three hypotheses on the genuine series in §7](docs/knowledge/paper/dependence.md#the-three-hypotheses-of-section-7). |
 

@@ -375,3 +375,70 @@ ClassicalFPP.ABPTV.corollary102_of_genuine_data (F : ClassicalFPP.ABPTV.Classica
               ∀ (C : ClassicalFPP.PositiveCartan (TensorProduct ℝ ℂ M.g)),
                 ClassicalFPP.ABPTV.LeftFirstLevelAssertion (ClassicalFPP.ABPTV.CompactRealization.linearlyReductive K) D
                   C
+ClassicalFPP.ABPTV.proposition92_real_lines {A l W : Type} [CommRing A] [HopfAlgebra ℝ A] [LieRing l] [LieAlgebra ℂ l]
+  {S : ClassicalFPP.GKCoordinates (TensorProduct ℝ ℂ A) l} (R : S.Presentation) [AddCommGroup W] [Module ℂ W]
+  {σ : ClassicalFPP.RationalRepresentation A W} {γ : ClassicalFPP.PairConjugation S} {N n m : ℕ} {odd : Bool}
+  (hN : N = 2 * n + odd.toNat) {μ : Fin N → ℕ} (hm : ClassicalFPP.SectionNine.Rows.Admissible N μ)
+  (hz : ClassicalFPP.SectionNine.Rows.column μ 2 = 0) (T : ClassicalFPP.SectionNine.OrthogonalTypes R σ N)
+  (Z : Langlands.HarishChandra.HC (ClassicalFPP.GKCoordinates.Presentation.pair R))
+  (B : (ClassicalFPP.ABPTV.inCoordinates R Z).InvariantHermitianForm γ) (hB : B.toForm.Nondegenerate)
+  (hp : ∃ v ∈ (T.label μ).isotypic (ClassicalFPP.ABPTV.inCoordinates R Z).coaction, 0 < ((B.toForm v) v).re)
+  {u : Fin (N - ClassicalFPP.SectionNine.Rows.column μ 2) → ℝ} {Y : ClassicalFPP.SectionNine.FullLevi}
+  (hY :
+    ClassicalFPP.SectionNine.FullLevi.Factors R Y Z (T.label μ) γ (ClassicalFPP.SectionNine.Rows.realDegrees μ)
+      ClassicalFPP.SectionNine.Rows.realKind u fun k θ =>
+      θ = T.label (ClassicalFPP.SectionNine.Rows.orthogonalSmall μ k))
+  (Λ : Fin (m + 1) → ℝ) (e : Fin (m + 1) ≃ Fin odd.toNat ⊕ Fin n ⊕ Fin n) (c : ℝ)
+  (he : ∀ (i : Fin (m + 1)), Λ i = ClassicalFPP.SectionNine.TypeBD.realSpectrum hN hm u (e i) + c) (hΛ : Antitone Λ)
+  (i : Fin m) (hgap : 1 < Λ i.castSucc - Λ i.succ) :
+  ∃ θ,
+    ClassicalFPP.SectionNine.TensorNeighbor σ (T.label μ) θ ∧
+      ∃ v ∈ θ.isotypic (ClassicalFPP.ABPTV.inCoordinates R Z).coaction, ((B.toForm v) v).re < 0
+ClassicalFPP.ABPTV.proposition92_real_two {g A : Type} [LieRing g] [LieAlgebra ℝ g] [FiniteDimensional ℝ g]
+  [LieAlgebra.IsSemisimple ℝ g] [LieAlgebra.IsKilling ℂ (TensorProduct ℝ ℂ g)] [CommRing A] [HopfAlgebra ℝ A]
+  [Algebra.FiniteType ℂ (TensorProduct ℝ ℂ A)] (P : ClassicalFPP.CartanPair A g)
+  (K : ClassicalFPP.ABPTV.CompactRealization A) (hr : P.AdjointDefinedOverReal) (D : ClassicalFPP.CompactWeightData P)
+  (C : ClassicalFPP.SectionNine.TypeBD.Matrices D 1 Bool.false) (d : ClassicalFPP.ABPTV.RealTwo.Defining A)
+  (hd : ClassicalFPP.ABPTV.RealTwo.Coordinates (ClassicalFPP.ABPTV.CompactRealization.linearlyReductive K) C d hr) :
+  have ha := ClassicalFPP.ABPTV.CompactRealization.linearlyReductive K;
+  ∃ T,
+    ClassicalFPP.ABPTV.RealTwo.Labels ha d T ∧
+      ∀ (X : Langlands.HarishChandra.HC (ClassicalFPP.ABPTV.ambient P ha)),
+        CategoryTheory.Simple X →
+          ∀
+            (B :
+              (ClassicalFPP.ABPTV.inCoordinates (ClassicalFPP.ABPTV.ambientPresentation P ha) X).InvariantHermitianForm
+                (P.pairCoordinatesConjugation hr)),
+            B.toForm.Nondegenerate →
+              ∀ (η : C.fullCartan.DominantRealParameter),
+                Langlands.RealCoveringGroups.HasInfinitesimalCharacter X.obj.lieAction η.centralCharacter →
+                  ¬ClassicalFPP.ABPTV.HasProperLeftWeaklyGood ha X →
+                    ∀ (μ : Fin 2 → ℕ) (hm : ClassicalFPP.SectionNine.Rows.Admissible 2 μ),
+                      ClassicalFPP.ABPTV.RealTwo.Lowest ha T X μ →
+                        (∃
+                            v ∈
+                              (T.label μ).isotypic
+                                (ClassicalFPP.ABPTV.inCoordinates (ClassicalFPP.ABPTV.ambientPresentation P ha)
+                                    X).coaction,
+                            0 < ((B.toForm v) v).re) →
+                          ∃ u ξ,
+                            Langlands.RealCoveringGroups.HasInfinitesimalCharacter X.obj.lieAction
+                                (C.fullCartan.centralCharacter ξ) ∧
+                              C.HasSpectrum (of_decide_eq_true (id (Eq.refl Bool.true))) hm u ξ ∧
+                                ∀ (Λ : Fin 2 → ℝ) (e : Fin 2 ≃ ClassicalFPP.ABPTV.RealTwo.Axis) (c : ℝ),
+                                  (∀ (i : Fin 2),
+                                      Λ i =
+                                        ClassicalFPP.SectionNine.TypeBD.realSpectrum
+                                            (of_decide_eq_true (id (Eq.refl Bool.true))) hm u (e i) +
+                                          c) →
+                                    Antitone Λ →
+                                      1 < Λ 0 - Λ 1 →
+                                        ∃ θ,
+                                          ClassicalFPP.SectionNine.TensorNeighbor (ClassicalFPP.ABPTV.RealTwo.tangent D)
+                                              (T.label μ) θ ∧
+                                            ∃
+                                              v ∈
+                                                θ.isotypic
+                                                  (ClassicalFPP.ABPTV.inCoordinates
+                                                      (ClassicalFPP.ABPTV.ambientPresentation P ha) X).coaction,
+                                              ((B.toForm v) v).re < 0
