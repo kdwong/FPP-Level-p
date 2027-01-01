@@ -41,6 +41,6 @@ The data are $`D_{l_a}|\det|^{y_a}`$, $`1\leq a\leq r`$, and $`f=c-2r`$ lines of
 
 The retained sites have zero shift. When at least one line occurs, compact reciprocity gives multiplicity one. The ordinary parameter gives the initial quotient and the extremal functional. To construct the series one also uses the Cartan involution criterion and the normalized operators on the flag.
 
-**Assumptions.** [5](../../../paper/admissions.md#5-the-cartan-involution) · [6(c)](../../../paper/admissions.md#6-fine-types-and-ordinary-induction) · [8(c)](../../../paper/admissions.md#8-normalized-standard-intertwining-operators) · [11](../../../paper/admissions.md#11-unitary-induction-on-a-face)
+**Assumptions.** [5](../../../paper/admissions.md#5-the-cartan-involution) · [7(a)](../../../paper/admissions.md#7-orthogonal-and-quaternionic-symplectic-groups) · [8(c)](../../../paper/admissions.md#8-normalized-standard-intertwining-operators) · [11](../../../paper/admissions.md#11-unitary-induction-on-a-face)
 
 **Lean.** [`lemma63_coordinates`](../../../../../lean/ClassicalFPP/SectionSixLemma63.lean#L75) · [`lemma63_multiplicity`](../../../../../lean/ClassicalFPP/SectionSixCompactReciprocity.lean#L91) · [`series_from_parameter`](../../../../../lean/AlgebraicFPP/IntegralSeriesFromParameter.lean#L66)

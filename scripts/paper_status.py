@@ -246,9 +246,15 @@ def read_paper_results(knowledge_root: Path, entries: dict) -> list[dict]:
 
 
 def admission_links(item: dict, admissions: dict, href) -> str:
-    links = [f'<a href="{escape(href(identity), quote=True)}" title="{escape(admissions[identity]["title"])}">'
-             f'{escape(admissions[identity]["entry"])}</a>'
-             for identity in item.get("admissions", [])]
+    # The fine classification and its quotient have one catalogue number.
+    groups = {}
+    for identity in item.get("admissions", []):
+        groups.setdefault(admissions[identity]["entry"], []).append(identity)
+    links = []
+    for entry, identities in groups.items():
+        title = " · ".join(admissions[key]["title"] for key in identities)
+        links.append(f'<a href="{escape(href(identities[0]), quote=True)}" '
+                     f'title="{escape(title, quote=True)}">{escape(entry)}</a>')
     return ('<p class="dependencies"><strong>External results</strong> ' +
             ' · '.join(links) + '</p>') if links else ''
 

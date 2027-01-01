@@ -49,35 +49,35 @@
   },
   {
     "id": "symplectic_classification",
-    "entry": "6(a)",
+    "entry": "6",
     "title": "Fine and discrete parameters",
     "statement": "Use the classification of the fine and discrete data for the split symplectic Levi.",
     "declaration": "ClassicalFPP.ABPTV.External.symplectic_classification",
-    "anchor": "6-fine-types-and-ordinary-induction"
+    "anchor": "6-split-symplectic-groups"
   },
   {
     "id": "split_correspondence",
-    "entry": "6(b)",
+    "entry": "6",
     "title": "Split symplectic quotient",
     "statement": "The specified split parameter and lowest type give the ordinary correspondence in standard order.",
     "declaration": "ClassicalFPP.ABPTV.External.split_correspondence",
-    "anchor": "6-fine-types-and-ordinary-induction"
+    "anchor": "6-split-symplectic-groups"
   },
   {
     "id": "ordinary_quotient",
-    "entry": "6(c)",
+    "entry": "7(a)",
     "title": "Integral orthogonal quotient",
     "statement": "Use the ordinary quotient on the projected integral factor.",
     "declaration": "ClassicalFPP.SectionSix.External.ordinary_quotient",
-    "anchor": "6-fine-types-and-ordinary-induction"
+    "anchor": "7-orthogonal-and-quaternionic-symplectic-groups"
   },
   {
     "id": "symplectic_correspondence",
-    "entry": "7",
+    "entry": "7(b)",
     "title": "Quaternionic symplectic parameters",
     "statement": "Use the ordinary correspondence with the prescribed quaternionic rows and lowest type.",
     "declaration": "ClassicalFPP.ABPTV.External.symplectic_correspondence",
-    "anchor": "7-quaternionic-symplectic-parameters"
+    "anchor": "7-orthogonal-and-quaternionic-symplectic-groups"
   },
   {
     "id": "split_integrals",
@@ -99,7 +99,7 @@
     "id": "normalized_integrals",
     "entry": "8(c)",
     "title": "Integral orthogonal operators",
-    "statement": "Use the associated operators for the integral line and plane data of 6(c).",
+    "statement": "Use the associated operators for the integral line and plane data of 7(a).",
     "declaration": "ClassicalFPP.SectionSix.External.normalized_integrals",
     "anchor": "8-normalized-standard-intertwining-operators"
   },

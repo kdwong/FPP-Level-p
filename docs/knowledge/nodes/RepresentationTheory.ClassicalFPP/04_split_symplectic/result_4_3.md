@@ -35,6 +35,6 @@ lean:
 
 The proof uses the fine parameter at zero and excludes proper good-range induction. The unitary witnesses on each occupied positive content are obtained from the standard realizations of §3.
 
-**Assumptions.** [2](../../../paper/admissions.md#2-the-good-range) · [6(a)](../../../paper/admissions.md#6-fine-types-and-ordinary-induction)
+**Assumptions.** [2](../../../paper/admissions.md#2-the-good-range) · [6](../../../paper/admissions.md#6-split-symplectic-groups)
 
 **Lean.** [`original_proposition43`](../../../../../lean/ClassicalFPP/SectionFourProposition43Theorem.lean#L256) · [`split_unitary_of_realizations`](../../../../../lean/AlgebraicFPP/Symplectic/SplitUniformUnitary.lean#L47)

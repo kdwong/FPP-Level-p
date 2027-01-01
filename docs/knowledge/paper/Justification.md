@@ -9,9 +9,9 @@ The numbers refer to the [catalogue of assumptions](admissions.md). An external 
 | 3(a)–(b) | [Complex parameters](#complex-parameters) |
 | 4 | [The scalar circle](#the-scalar-circle) |
 | 5 | [The Cartan involution](#the-cartan-involution) |
-| 6(a)–(b) | [Fine parameters](#fine-parameters) |
-| 6(c) | [The retained orthogonal factor](#the-retained-orthogonal-factor) |
-| 7 | [Quaternionic parameters](#quaternionic-parameters) |
+| 6 | [Fine parameters](#fine-parameters) |
+| 7(a) | [The retained orthogonal factor](#the-retained-orthogonal-factor) |
+| 7(b) | [Quaternionic parameters](#quaternionic-parameters) |
 | 8(a)–(c) | [Associated parabolics](#associated-parabolics) |
 | 9 | [The relative scalar](#the-relative-scalar) |
 | 10 | [The positive image](#the-positive-image) |
@@ -80,13 +80,13 @@ For the split symplectic case retain the compact and continuous coordinate of **
 
 ## The retained orthogonal factor
 
-Write $`G'=\mathrm{SO}_0(c+d,c)`$ up to interchange of the rows. Retain $`r`$ discrete planes and $`f=c-2r>0`$ real lines. The plane of least absolute degree $`\ell_a`$ contributes $`(\ell_a-1)/2\pm y_a`$ in the compact orientation. The other entries are the signed line parameters and the compact string for the trivial $`\mathrm{SO}(d)`$-module. The [matched indexing](../../../lean/AlgebraicFPP/IntegralMatchedLabels.lean) keeps these parameters attached to their own blocks. Entry 6(c) supplies the initial quotient with this indexing and a choice of inducing frame.
+Write $`G'=\mathrm{SO}_0(c+d,c)`$ up to interchange of the rows. Retain $`r`$ discrete planes and $`f=c-2r>0`$ real lines. The plane of least absolute degree $`\ell_a`$ contributes $`(\ell_a-1)/2\pm y_a`$ in the compact orientation. The other entries are the signed line parameters and the compact string for the trivial $`\mathrm{SO}(d)`$-module. The [matched indexing](../../../lean/AlgebraicFPP/IntegralMatchedLabels.lean) keeps these parameters attached to their own blocks. Entry 7(a) supplies the initial quotient with this indexing and a choice of inducing frame.
 
-**Proposition.** With entries 5, 6(c), 8(c) and 11, the integral projection of §§6.2–6.3 holds when the common full rotation acts trivially.
+**Proposition.** With entries 5, 7(a), 8(c) and 11, the integral projection of §§6.2–6.3 holds when the common full rotation acts trivially.
 
 **Proof.** The triviality of the common full rotation is the condition for the projected integral calculation. Applying the integral assertion to a double cover before taking that quotient would require a compact product decomposition which need not exist. The [descent formulation](../../../lean/AlgebraicFPP/PrincipalDescent.lean#L28) keeps the condition explicit.
 
-In the coefficient of entry 6(c) the compact variables satisfy
+In the coefficient of entry 7(a) the compact variables satisfy
 ```math
   \prod_{a=1}^r\det(g_a)\prod_{i=1}^f s_i=1,\qquad
   g_a\in O(2),\quad s_i\in\{1,-1\}.

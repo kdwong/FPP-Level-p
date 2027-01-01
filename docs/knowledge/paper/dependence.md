@@ -6,15 +6,15 @@ All [seven milestones](../../../README.md#milestones) are complete under these a
 
 ## Which assumptions are used
 
-The numbers refer to the [catalogue of assumptions](admissions.md). The list for each declaration includes all uses through intermediate results. Letters distinguish separate axioms under one heading.
+The numbers refer to the [catalogue of assumptions](admissions.md). The list for each declaration includes all uses through intermediate results. Entry 6 combines two Lean assumptions, the fine classification and the split symplectic quotient.
 
 | Scope | Entries | Number of assumptions |
 | --- | --- | ---: |
-| Integral projection in §6 | 5, 6(c), 8(c), 11 | 4 |
+| Integral projection in §6 | 5, 7(a), 8(c), 11 | 4 |
 | Both general linear cases of §9 | 2, 3(b) | 2 |
 | Real general linear case only | 12(a) | 1 |
 | Quaternionic general linear case only | 12(b) | 1 |
-| Remaining entries in the combined deduction | 1, 3(a), 4, 6(a), 6(b), 7, 8(a), 8(b), 9, 10 | 10 |
+| Remaining entries in the combined deduction | 1, 3(a), 4, 6 (two assumptions), 7(b), 8(a), 8(b), 9, 10 | 10 |
 
 The two combined results have the same eighteen external assumptions. The [theorem table](../../../lean/verification/theorems.tsv) records all 92 declarations examined here. The last column gives the first line of each declaration in the [dependency list](../../../lean/verification/dependencies.txt). An empty third column means that the declaration uses no axioms beyond Lean’s propositional extensionality, classical choice and quotient soundness. Hypotheses quantified in the statement are separate. The [complete lists](../../../lean/verification/dependencies.txt) retain the logical axioms.
 
@@ -22,7 +22,7 @@ The two combined results have the same eighteen external assumptions. The [theor
 | --- | --- |
 | [Theorem 2.3, both signs on multiplicity spaces](../../../lean/verification/README.md) | None. See the separate verification of this theorem. |
 | [The integral projection given its four standard inputs](../../../lean/AlgebraicFPP/IntegralOrdinaryReferences.lean#L12) | None. The inputs are hypotheses here. |
-| [Integral projection for trivial common full rotation](../../../lean/verification/dependencies.txt#L18) | 5, 6(c), 8(c), 11 |
+| [Integral projection for trivial common full rotation](../../../lean/verification/dependencies.txt#L18) | 5, 7(a), 8(c), 11 |
 | [Lemma 9.1 over the reals and the quaternions](../../../lean/verification/dependencies.txt#L117) | None |
 | [Lemma 9.1 over the complex numbers](../../../lean/verification/dependencies.txt#L119) | 3(b) |
 | [The trace comparison for one factor](../../../lean/AlgebraicFPP/VoganLeviComparison.lean) | None. The comparison with the entire Levi is a hypothesis. |
@@ -31,7 +31,7 @@ The two combined results have the same eighteen external assumptions. The [theor
 | [Proposition 9.2, full real group in dimension two](../../../lean/verification/dependencies.txt#L246) | 3(b), 12(c) |
 | [Proposition 9.2, real dimension at least three](../../../lean/verification/dependencies.txt#L123), [the prescribed orthogonal type](../../../lean/verification/dependencies.txt#L256) and [Theorem 1.1, real special linear case of rank at least two](../../../lean/verification/dependencies.txt#L135) | 2, 3(b), 12(a) |
 | [Proposition 9.2, quaternionic](../../../lean/verification/dependencies.txt#L129) and [Theorem 1.1, quaternionic special linear case](../../../lean/verification/dependencies.txt#L141) | 2, 3(b), 12(b) |
-| [Reduction with the other classical hypotheses explicit](../../../lean/verification/dependencies.txt#L97) | 3(b), 5, 6(c), 8(c), 11, 12(a), 12(b) |
+| [Reduction with the other classical hypotheses explicit](../../../lean/verification/dependencies.txt#L97) | 3(b), 5, 7(a), 8(c), 11, 12(a), 12(b) |
 | [Theorem 1.1](../../../lean/verification/dependencies.txt#L197) and [Corollary 10.2](../../../lean/verification/dependencies.txt#L218) under the three hypotheses below | All eighteen |
 
 The [real group in dimension two](Justification.md#the-real-group-in-dimension-two) is separate from the two combined deductions. Its proof uses the general [factor comparison](../../../lean/AlgebraicFPP/VoganAngularTransfer.lean) with entry 3(b) as an argument. This accounts for 3(b) in the [printed dependencies](../../../lean/verification/dependencies.txt#L241) even though only real character factors occur in that case.

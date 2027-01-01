@@ -47,6 +47,6 @@ Here $`x_j`$ are the real exponents of the residual datum. The type $`U`$ is low
 
 The retained blocks have zero shift. The real-parameter theorem identifies the initial constituent. In each chamber the simple subquotient containing the indicated lowest type is unique up to isomorphism.
 
-**Assumptions.** [7](../../../paper/admissions.md#7-quaternionic-symplectic-parameters) · [8(b)](../../../paper/admissions.md#8-normalized-standard-intertwining-operators)
+**Assumptions.** [7(b)](../../../paper/admissions.md#7-orthogonal-and-quaternionic-symplectic-groups) · [8(b)](../../../paper/admissions.md#8-normalized-standard-intertwining-operators)
 
 **Lean.** [`original_proposition52`](../../../../../lean/ClassicalFPP/SectionFiveQuaternionicProposition52.lean#L66) · [`proposition52_retained_constituent`](../../../../../lean/AlgebraicFPP/Symplectic/QuaternionicProposition52Member.lean#L90) · [`proposition52_real_parameter`](../../../../../lean/AlgebraicFPP/Symplectic/QuaternionicProposition52Real.lean#L51)

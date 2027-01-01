@@ -35,6 +35,6 @@ Use [Proposition 6.2](../../../paper/06.md#L21) for positive blocks. For an ordi
 
 ## Lean verification
 
-For integral rows the common full rotation acts trivially after passage to the quotient. The projection uses entries 5, 6(c), 8(c) and 11. It is independent of the three hypotheses for genuine representations.
+For integral rows the common full rotation acts trivially after passage to the quotient. The projection uses entries 5, 7(a), 8(c) and 11. It is independent of the three hypotheses for genuine representations.
 
 **Lean.** [`integral_projection`](../../../../../lean/AlgebraicFPP/IntegralOrdinaryReferences.lean#L40) · [`firstLevel_by_descent`](../../../../../lean/AlgebraicFPP/OrthogonalDescent.lean#L51) · [Proof by cases](../../../../../lean/AlgebraicFPP/Paper.lean#L49) · [Assumptions](../../../paper/dependence.md)

@@ -44,6 +44,6 @@ for every fixed line exponent $`z`$ and every plane $`a`$. Increasing the $`x_i`
 
 The common full rotation acts trivially on the integral quotient. The projection uses four external results. The first-level argument descends through the compact quotient before applying this projection.
 
-**Assumptions.** [5](../../../paper/admissions.md#5-the-cartan-involution) · [6(c)](../../../paper/admissions.md#6-fine-types-and-ordinary-induction) · [8(c)](../../../paper/admissions.md#8-normalized-standard-intertwining-operators) · [11](../../../paper/admissions.md#11-unitary-induction-on-a-face)
+**Assumptions.** [5](../../../paper/admissions.md#5-the-cartan-involution) · [7(a)](../../../paper/admissions.md#7-orthogonal-and-quaternionic-symplectic-groups) · [8(c)](../../../paper/admissions.md#8-normalized-standard-intertwining-operators) · [11](../../../paper/admissions.md#11-unitary-induction-on-a-face)
 
 **Lean.** [`integral_projection`](../../../../../lean/AlgebraicFPP/IntegralOrdinaryReferences.lean#L40) · [`proposition64`](../../../../../lean/ClassicalFPP/SectionSixProposition64.lean#L94) · [`firstLevel_by_descent`](../../../../../lean/AlgebraicFPP/OrthogonalDescent.lean#L51)

@@ -99,7 +99,7 @@ The proof of [Theorem 2.3](02.md) uses the algebraic hypotheses in the [verifica
 
 **23. The ordinary quotient in the integral orthogonal case.** For the selected lowest type and its matched continuous parameter use the ordinary quotient with the plane labels and real-line signs in the same order.
 
-**Reference.** Salamanca-Riba–Vogan, Propositions 4.1(c), 4.2 and Theorem 4.3. Adams–van Leeuwen–Trapa–Vogan, (6.4). See [entry 6(c)](admissions.md). **Direct applications.** [Lemma 6.3](06.md#L31), [Proposition 6.4](06.md#L46).
+**Reference.** Salamanca-Riba–Vogan, Propositions 4.1(c), 4.2 and Theorem 4.3. Adams–van Leeuwen–Trapa–Vogan, (6.4). See [entry 7(a)](admissions.md#7-orthogonal-and-quaternionic-symplectic-groups). **Direct applications.** [Lemma 6.3](06.md#L31), [Proposition 6.4](06.md#L46).
 
 **24. Unitarity on the zero face.** After removal of the common real twists the normalized induction of discrete orthogonal coefficients in the equal-exponent Levi is unitarizable.
 

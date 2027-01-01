@@ -42,6 +42,6 @@ Before real twists the data are $`s`$ copies of the real general linear discrete
 
 The inequalities on the two exterior rows hold after the indicated duality. The classification of the fine and discrete data identifies the central inducing representation.
 
-**Assumptions.** [6(a)](../../../paper/admissions.md#6-fine-types-and-ordinary-induction)
+**Assumptions.** [6](../../../paper/admissions.md#6-split-symplectic-groups)
 
 **Lean.** [`original_lemma44`](../../../../../lean/ClassicalFPP/SectionFourLemma44Theorem.lean#L54)

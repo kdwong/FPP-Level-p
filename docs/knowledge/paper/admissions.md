@@ -1,6 +1,6 @@
 # Assumptions and references
 
-The twelve entries below give nineteen external results. [Theorem 1.1 and Corollary 10.2](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L77-L98) use eighteen of them and assume [three further statements on genuine representations](#the-three-hypotheses-of-section-7). Entry 12(c) is used only in the separate proof of Proposition 9.2 in real dimension two. Letters distinguish assumptions with different Lean statements. Each entry links to the Lean declaration and its [printed type](../../../lean/verification/axiom-statements.txt).
+The twelve entries below give nineteen external results. [Theorem 1.1 and Corollary 10.2](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L77-L98) use eighteen of them and assume [three further statements on genuine representations](#the-three-hypotheses-of-section-7). Entry 12(c) is used only in the separate proof of Proposition 9.2 in real dimension two. Each assumption links to its Lean declaration and [printed type](../../../lean/verification/axiom-statements.txt).
 
 | Result | External assumptions | Additional hypotheses from §7 |
 | --- | ---: | ---: |
@@ -196,9 +196,9 @@ T\,d\pi(D)=d\pi(\theta D)T\quad(D\in\mathfrak g).
 
 **Lean.** [External assumption](../../../lean/AlgebraicFPP/IntegralOrdinaryReferences.lean#L21 "ClassicalFPP.SectionSix.External.hermitian_involution") · [Statement](../../../lean/AlgebraicFPP/IntegralInvolutiveCriterion.lean#L20) · [Printed type](../../../lean/verification/axiom-statements.txt#L1)
 
-### 6. Fine types and ordinary induction
+### 6. Split symplectic groups
 
-**Statement.** (a) Let $`G=\mathrm{Sp}(2n,\mathbb R)`$ and let $`X`$ be simple with real infinitesimal character. For the [fine data of §4](../../../lean/ClassicalFPP/ExternalSymplecticClassification.lean#L31), let $`L`$ be the Levi subgroup attached to a lowest compact type of highest weight $`\mu`$ and let $`Z`$ be the corresponding module for $`L`$. Write $`\gamma`$ for the [fine representation](../../../lean/ClassicalFPP/OrdinaryFineCharacters.lean#L23) and $`\Delta_\gamma`$ for the corresponding discrete coefficient. For every [dominant exponent](../../../lean/ClassicalFPP/ExternalDiscreteSeriesInduction.lean#L150) $`\nu`$,
+**Statement.** Let $`G=\mathrm{Sp}(2n,\mathbb R)`$ and let $`X`$ be simple with real infinitesimal character. Fix a lowest $`U(n)`$-type of highest weight $`\mu`$. Let $`L`$ be the Levi subgroup attached to $`\mu`$ and $`Z`$ the corresponding module for $`L`$. In the [fine classification of §4](../../../lean/ClassicalFPP/ExternalSymplecticClassification.lean#L31), choose an ordinary parabolic $`P`$, a [fine representation](../../../lean/ClassicalFPP/OrdinaryFineCharacters.lean#L23) $`\gamma`$ and a [dominant real exponent](../../../lean/ClassicalFPP/ExternalDiscreteSeriesInduction.lean#L150) $`\nu`$ realizing $`Z`$. For each such realization the corresponding discrete coefficient $`\Delta_\gamma`$ gives
 
 ```math
 I_{P\cap L}^L(\gamma,\nu)\twoheadrightarrow Z
@@ -206,32 +206,60 @@ I_{P\cap L}^L(\gamma,\nu)\twoheadrightarrow Z
 I_P^G(\Delta_\gamma,\nu)\twoheadrightarrow X .
 ```
 
-For the lowest weight of [Lemma 4.4](../../../paper/FPP_Classical.pdf#page=23), after duality if necessary,
+Explicitly, for the [fine parameters](../../../lean/ClassicalFPP/ExternalSymplecticParameters.lean#L114) of [equations (9)–(10)](../../../paper/FPP_Classical.pdf#page=26), put
 
 ```math
-n=2s+j+b,\qquad \mu=\mu_0=(1^{s+j},0^b,(-1)^s),
+n=m+2R+j+b,\qquad A=m+1,\qquad 2\le k_1\le\cdots\le k_R\quad(R>0),
+```
+
+```math
+\mu=(A^{m+R+j},(A-1)^b,A-k_1,\ldots,A-k_R).
+```
+
+Write $`D_k`$ for the discrete series of $`\mathrm{GL}(2,\mathbb R)`$ with lowest circle weights $`\pm k`$, $`k\ge2`$, and trivial positive scalar character. Let $`H_m`$ be the scalar holomorphic discrete series of $`\mathrm{Sp}(2m,\mathbb R)`$ of lowest type $`\det^A`$, with $`H_0=\mathbf1`$. Let $`t_i`$ be the exponents of the planes and $`y_\alpha,x_\iota`$ those of the original sign and trivial lines, respectively. For $`\nu=(t,y,x)`$ the inducing representation is
+
+```math
+\begin{aligned}
+\Delta_\gamma\otimes e^\nu
+&=\Bigl(\mathop{\boxtimes}_{i=1}^{R}D_{k_i}|\det|^{t_i}\Bigr)
+  \boxtimes\Bigl(\mathop{\boxtimes}_{\alpha=1}^{j}\mathrm{sgn}^{A}|\cdot|^{y_\alpha}\Bigr)\\
+&\qquad\boxtimes\Bigl(\mathop{\boxtimes}_{\iota=1}^{b}\mathrm{sgn}^{A-1}|\cdot|^{x_\iota}\Bigr)
+  \boxtimes H_m .
+\end{aligned}
+```
+
+For every flag order $`g`$ refining the weak order of $`(t,y,x)`$,
+
+```math
+\mathrm{Ind}_{P_g}^{G}\bigl(\Delta_\gamma\otimes e^\nu\bigr)\twoheadrightarrow X .
+```
+
+For the central block of rank $`n_0`$ in [Lemma 4.4](../../../paper/FPP_Classical.pdf#page=23), after duality if necessary, take $`m=0`$, $`R=s`$ and $`k_i=2`$ for every $`i`$. Thus $`A=1`$ and, up to permutation of the lines,
+
+```math
+n_0=2s+j+b,\qquad \mu^0=(1^{s+j},0^b,(-1)^s),
 ```
 
 ```math
 \Delta_\gamma\simeq D_2^{\boxtimes s}\boxtimes
-\mathrm{sgn}^{\boxtimes j}\boxtimes\mathbf1^{\boxtimes b}
+\mathrm{sgn}^{\boxtimes j}\boxtimes\mathbf1^{\boxtimes b}.
 ```
 
-up to permutation of the lines. Here $`D_k`$ denotes the discrete series of $`\mathrm{GL}(2,\mathbb R)`$ modulo the split centre of least absolute circle degree $`k\ge2`$, trivial on positive scalars.
+**References.**
 
-**(b) Split symplectic quotient.** Let $`Y`$ be simple with real infinitesimal character and the [fine data](../../../lean/ClassicalFPP/ExternalSymplecticParameters.lean#L114) of [§4](04.md). Write $`t_i`$ for the plane exponents, $`x_\ell`$ for the line exponents, $`b_\ell`$ for their parities and $`H`$ for the scalar holomorphic discrete series of $`\mathrm{Sp}(2m,\mathbb R)`$ of lowest weight $`((m+1)^m)`$, with $`H=\mathbf1`$ if $`m=0`$. For every flag order $`g`$ refining the weak order of $`(t,x)`$,
+- S. Salamanca-Riba and D. A. Vogan, Jr., [*On the classification of unitary representations of reductive Lie groups*](https://arxiv.org/pdf/math/9811189#page=22), Ann. of Math. **148** (1998), 1067–1133, Propositions 4.1(c), 4.2 and Theorem 4.3, pp. 1088–1090.
+- J. D. Adams, M. van Leeuwen, P. E. Trapa and D. A. Vogan, Jr., [*Unitary representations of real reductive groups*](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=29), [Astérisque **417** (2020)](https://smf.emath.fr/sites/default/files/2020-09/smf_ast_417__sample.pdf), [Theorem 6.1](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=29), [(6.4)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=31) and [Proposition 6.6(2)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=33).
+- A. W. Knapp, [*Representation Theory of Semisimple Groups*](https://www.math.stonybrook.edu/~aknapp/books/brown/repthy2-frontmatter.pdf#page=12), Princeton University Press (1986, repr. 2001), Chapters VI, XII and XV.
 
-```math
-\mathrm{Ind}_{P_g}^{\mathrm{Sp}(2n,\mathbb R)}
-\left(
-\Bigl(\mathop{\boxtimes}_{i}D_{k_i}|\det|^{t_i}\Bigr)
-\boxtimes
-\Bigl(\mathop{\boxtimes}_{\ell}\mathrm{sgn}^{b_\ell}|\cdot|^{x_\ell}\Bigr)
-\boxtimes H
-\right)\twoheadrightarrow Y .
-```
+**Lean.** [Fine and discrete data](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L59 "ClassicalFPP.ABPTV.External.symplectic_classification") · [Statement](../../../lean/ClassicalFPP/ExternalSymplecticClassification.lean#L31) · [Printed type](../../../lean/verification/axiom-statements.txt#L27)
 
-**(c) Orthogonal quotient.** Let $`Y`$ be simple for the integral factor $`G'`$ of [§6](06.md), of signature $`(c+d,c)`$ up to interchange, with trivial common full rotation. Use the [projected pair](../../../lean/AlgebraicFPP/IntegralProjectedPair.lean#L38) and [common indexing](../../../lean/ClassicalFPP/SectionSixRetainedCoordinates.lean#L82) of [Lemma 6.3](../../../paper/FPP_Classical.pdf#page=40). Let $`r`$, $`f`$ and $`j`$ count the planes, real lines and sign characters, respectively. The lowest compact type is $`\mathbf1\boxtimes V_\lambda`$, where
+[Split symplectic quotient](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L63 "ClassicalFPP.ABPTV.External.split_correspondence") · [Statement](../../../lean/ClassicalFPP/ExternalSymplecticParameters.lean#L196) · [Printed type](../../../lean/verification/axiom-statements.txt#L28)
+
+### 7. Orthogonal and quaternionic symplectic groups
+
+**Statement.**
+
+**(a) Integral orthogonal quotient.** Let $`Y`$ be simple for the integral factor $`G'`$ of [§6](06.md), of signature $`(c+d,c)`$ up to interchange, with trivial common full rotation. Use the [projected pair](../../../lean/AlgebraicFPP/IntegralProjectedPair.lean#L38) and [common indexing](../../../lean/ClassicalFPP/SectionSixRetainedCoordinates.lean#L82) of [Lemma 6.3](../../../paper/FPP_Classical.pdf#page=40). Let $`r`$, $`f`$ and $`j`$ count the planes, real lines and sign characters, respectively. The lowest compact type is $`\mathbf1\boxtimes V_\lambda`$, where
 
 ```math
 c=2r+f,\qquad f>0,\qquad 0\le 2j\le f,
@@ -261,21 +289,7 @@ One can choose an orthogonal frame and a set $`S\subseteq\{1,\ldots,f\}`$ with $
 \right)\twoheadrightarrow Y .
 ```
 
-**References.**
-
-- S. Salamanca-Riba and D. A. Vogan, Jr., [*On the classification of unitary representations of reductive Lie groups*](https://arxiv.org/pdf/math/9811189#page=22), Ann. of Math. **148** (1998), 1067–1133, Propositions 4.1(c), 4.2 and Theorem 4.3, pp. 1088–1090.
-- J. D. Adams, M. van Leeuwen, P. E. Trapa and D. A. Vogan, Jr., [*Unitary representations of real reductive groups*](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=29), [Astérisque **417** (2020)](https://smf.emath.fr/sites/default/files/2020-09/smf_ast_417__sample.pdf), [Theorem 6.1](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=29), [(6.4)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=31) and [Proposition 6.6(2)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=33).
-- (a) A. W. Knapp, [*Representation Theory of Semisimple Groups*](https://www.math.stonybrook.edu/~aknapp/books/brown/repthy2-frontmatter.pdf#page=12), Princeton University Press (1986, repr. 2001), Chapters VI, XII and XV.
-
-**Lean.** [Assumption (a) – Fine and discrete data](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L59 "ClassicalFPP.ABPTV.External.symplectic_classification") · [Statement](../../../lean/ClassicalFPP/ExternalSymplecticClassification.lean#L31) · [Printed type](../../../lean/verification/axiom-statements.txt#L27)
-
-[Assumption (b) – Split symplectic quotient](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L63 "ClassicalFPP.ABPTV.External.split_correspondence") · [Statement](../../../lean/ClassicalFPP/ExternalSymplecticParameters.lean#L196) · [Printed type](../../../lean/verification/axiom-statements.txt#L28)
-
-[Assumption (c) – Orthogonal quotient](../../../lean/AlgebraicFPP/IntegralOrdinaryReferences.lean#L25 "ClassicalFPP.SectionSix.External.ordinary_quotient") · [Statement](../../../lean/AlgebraicFPP/IntegralParameterCorrespondence.lean#L52) · [Printed type](../../../lean/verification/axiom-statements.txt#L2)
-
-### 7. Quaternionic symplectic parameters
-
-**Statement.** Let $`J`$ be simple for $`\mathrm{Sp}(s+m,s)`$ with the [lowest-type data](../../../lean/ClassicalFPP/ExternalQuaternionicParameters.lean#L44) of [§5](05.md). Write $`P`$ for the flag parabolic with Levi $`(\mathbb H^\times)^s\times\mathrm{Sp}(m)`$. For $`k\in\mathbb Z_{\ge0}`$ and $`x\in\mathbb R`$, use the two-dimensional complex realization of $`\mathbb H^\times`$ and put
+**(b) Quaternionic symplectic subquotient.** Let $`J`$ be simple for $`\mathrm{Sp}(s+m,s)`$ with the [lowest-type data](../../../lean/ClassicalFPP/ExternalQuaternionicParameters.lean#L44) of [§5](05.md). Write $`P`$ for the flag parabolic with Levi $`(\mathbb H^\times)^s\times\mathrm{Sp}(m)`$. For $`k\in\mathbb Z_{\ge0}`$ and $`x\in\mathbb R`$, use the two-dimensional complex realization of $`\mathbb H^\times`$ and put
 
 ```math
 \sigma_{k,x}(q)=(q\bar q)^{x-k/2}\,\mathrm{Sym}^k(q)
@@ -292,9 +306,13 @@ J\preceq\mathrm{Ind}_P^{\mathrm{Sp}(s+m,s)}
 
 **References.**
 
-- J.-S. Li, A. Paul, E.-C. Tan and C.-B. Zhu, *The explicit duality correspondence of* $`(\mathrm{Sp}(p,q),\mathrm O^*(2n))`$, [J. Funct. Anal. **200** (2003), 71–100](https://bpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/3/12136/files/2022/01/Explicity-duality-correspondence-JFA-2003.pdf#page=6), §2.2, (2.9), Definition 2.10 and (2.11), pp. 76–77. See also [(5.7), pp. 90–91](https://bpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/3/12136/files/2022/01/Explicity-duality-correspondence-JFA-2003.pdf#page=20).
+- (a) S. Salamanca-Riba and D. A. Vogan, Jr., [*On the classification of unitary representations of reductive Lie groups*](https://arxiv.org/pdf/math/9811189#page=22), Ann. of Math. **148** (1998), 1067–1133, Propositions 4.1(c), 4.2 and Theorem 4.3, pp. 1088–1090.
+- (a) J. D. Adams, M. van Leeuwen, P. E. Trapa and D. A. Vogan, Jr., [*Unitary representations of real reductive groups*](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=29), [Astérisque **417** (2020)](https://smf.emath.fr/sites/default/files/2020-09/smf_ast_417__sample.pdf), [Theorem 6.1](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=29), [(6.4)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=31) and [Proposition 6.6(2)](https://math.mit.edu/~dav/hermitianFormsSMFfinalC.pdf#page=33).
+- (b) J.-S. Li, A. Paul, E.-C. Tan and C.-B. Zhu, *The explicit duality correspondence of* $`(\mathrm{Sp}(p,q),\mathrm O^*(2n))`$, [J. Funct. Anal. **200** (2003), 71–100](https://bpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/3/12136/files/2022/01/Explicity-duality-correspondence-JFA-2003.pdf#page=6), §2.2, (2.9), Definition 2.10 and (2.11), pp. 76–77. See also [(5.7), pp. 90–91](https://bpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/3/12136/files/2022/01/Explicity-duality-correspondence-JFA-2003.pdf#page=20).
 
-**Lean.** [External assumption](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L72 "ClassicalFPP.ABPTV.External.symplectic_correspondence") · [Statement](../../../lean/ClassicalFPP/ExternalQuaternionicParameters.lean#L73) · [Printed type](../../../lean/verification/axiom-statements.txt#L31)
+**Lean.** [Assumption (a) – Integral orthogonal quotient](../../../lean/AlgebraicFPP/IntegralOrdinaryReferences.lean#L25 "ClassicalFPP.SectionSix.External.ordinary_quotient") · [Statement](../../../lean/AlgebraicFPP/IntegralParameterCorrespondence.lean#L52) · [Printed type](../../../lean/verification/axiom-statements.txt#L2)
+
+[Assumption (b) – Quaternionic symplectic subquotient](../../../lean/AlgebraicFPP/ClassicalReferences.lean#L72 "ClassicalFPP.ABPTV.External.symplectic_correspondence") · [Statement](../../../lean/ClassicalFPP/ExternalQuaternionicParameters.lean#L73) · [Printed type](../../../lean/verification/axiom-statements.txt#L31)
 
 ## IV. Associated parabolics and tempered summands
 

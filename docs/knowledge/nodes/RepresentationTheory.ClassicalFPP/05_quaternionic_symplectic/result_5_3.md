@@ -51,6 +51,6 @@ The deformation $`x_i(v)=x_i+v\mathbf1_I(i)`$, $`v\geq0`$, satisfies [Theorem 3.
 
 The deformation uses the strict inequalities on the moving exponents and the bound for every fixed index, including degrees zero and one. The real-parameter theorem applies the transfer to the original representation.
 
-**Assumptions.** [7](../../../paper/admissions.md#7-quaternionic-symplectic-parameters) · [8(b)](../../../paper/admissions.md#8-normalized-standard-intertwining-operators)
+**Assumptions.** [7(b)](../../../paper/admissions.md#7-orthogonal-and-quaternionic-symplectic-groups) · [8(b)](../../../paper/admissions.md#8-normalized-standard-intertwining-operators)
 
 **Lean.** [`quaternionic_proposition53_deformation`](../../../../../lean/ClassicalFPP/SectionFiveQuaternionicProposition53.lean#L44) · [`proposition53_real_parameter`](../../../../../lean/AlgebraicFPP/Symplectic/QuaternionicProposition53Real.lean#L56) · [`quaternionic_proposition53_first_level`](../../../../../lean/ClassicalFPP/SectionFiveQuaternionicProposition53Transfer.lean#L41) · [`theorem11_quaternionic`](../../../../../lean/AlgebraicFPP/QuaternionicSymplecticTheorem.lean#L35)

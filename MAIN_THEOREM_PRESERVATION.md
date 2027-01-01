@@ -144,19 +144,19 @@ Dominance and tensor occurrence for changes on complete rows.
 
 A moving real line in the zero block.
 
-[`original_proposition43`](lean/ClassicalFPP/SectionFourProposition43Theorem.lean#L256) · [`split_unitary_of_realizations`](lean/AlgebraicFPP/Symplectic/SplitUniformUnitary.lean#L47) · External results [2](docs/knowledge/paper/admissions.md#2-the-good-range) · [6(a)](docs/knowledge/paper/admissions.md#6-fine-types-and-ordinary-induction)
+[`original_proposition43`](lean/ClassicalFPP/SectionFourProposition43Theorem.lean#L256) · [`split_unitary_of_realizations`](lean/AlgebraicFPP/Symplectic/SplitUniformUnitary.lean#L47) · External results [2](docs/knowledge/paper/admissions.md#2-the-good-range) · [6](docs/knowledge/paper/admissions.md#6-split-symplectic-groups)
 
 **[Lemma 4.4](docs/knowledge/paper/04.md#L42)** · [p. 23](paper/FPP_Classical.pdf#page=23) · [With external results](docs/knowledge/nodes/RepresentationTheory.ClassicalFPP/04_split_symplectic/result_4_4.md)
 
 The central lowest weight, its orientation and the untwisted inducing data.
 
-[`original_lemma44`](lean/ClassicalFPP/SectionFourLemma44Theorem.lean#L54) · External results [6(a)](docs/knowledge/paper/admissions.md#6-fine-types-and-ordinary-induction)
+[`original_lemma44`](lean/ClassicalFPP/SectionFourLemma44Theorem.lean#L54) · External results [6](docs/knowledge/paper/admissions.md#6-split-symplectic-groups)
 
 **[Proposition 4.5](docs/knowledge/paper/04.md#L58)** · [p. 24](paper/FPP_Classical.pdf#page=24) · [Application](docs/knowledge/nodes/RepresentationTheory.ClassicalFPP/04_split_symplectic/result_4_5.md)
 
 The moving sign character in the whole group and after the central cut.
 
-[`original_proposition45`](lean/ClassicalFPP/SectionFourProposition45Proof.lean#L531) · External results [6(a)](docs/knowledge/paper/admissions.md#6-fine-types-and-ordinary-induction) · [8(a)](docs/knowledge/paper/admissions.md#8-normalized-standard-intertwining-operators) · [10](docs/knowledge/paper/admissions.md#10-the-positive-standard-image)
+[`original_proposition45`](lean/ClassicalFPP/SectionFourProposition45Proof.lean#L531) · External results [6](docs/knowledge/paper/admissions.md#6-split-symplectic-groups) · [8(a)](docs/knowledge/paper/admissions.md#8-normalized-standard-intertwining-operators) · [10](docs/knowledge/paper/admissions.md#10-the-positive-standard-image)
 
 **[Lemma 4.6](docs/knowledge/paper/04.md#L72)** · [p. 25](paper/FPP_Classical.pdf#page=25) · [Proved](docs/knowledge/nodes/RepresentationTheory.ClassicalFPP/04_split_symplectic/result_4_6.md)
 
@@ -206,13 +206,13 @@ Quaternionic contents and the permitted bottom-layer changes.
 
 The retained constituent of (12) and its multiplicity-one lowest type.
 
-[`original_proposition52`](lean/ClassicalFPP/SectionFiveQuaternionicProposition52.lean#L66) · [`proposition52_retained_constituent`](lean/AlgebraicFPP/Symplectic/QuaternionicProposition52Member.lean#L90) · [`proposition52_real_parameter`](lean/AlgebraicFPP/Symplectic/QuaternionicProposition52Real.lean#L51) · External results [7](docs/knowledge/paper/admissions.md#7-quaternionic-symplectic-parameters) · [8(b)](docs/knowledge/paper/admissions.md#8-normalized-standard-intertwining-operators)
+[`original_proposition52`](lean/ClassicalFPP/SectionFiveQuaternionicProposition52.lean#L66) · [`proposition52_retained_constituent`](lean/AlgebraicFPP/Symplectic/QuaternionicProposition52Member.lean#L90) · [`proposition52_real_parameter`](lean/AlgebraicFPP/Symplectic/QuaternionicProposition52Real.lean#L51) · External results [7(b)](docs/knowledge/paper/admissions.md#7-orthogonal-and-quaternionic-symplectic-groups) · [8(b)](docs/knowledge/paper/admissions.md#8-normalized-standard-intertwining-operators)
 
 **[Proposition 5.3](docs/knowledge/paper/05.md#L41)** · [p. 34](paper/FPP_Classical.pdf#page=34) · [Application](docs/knowledge/nodes/RepresentationTheory.ClassicalFPP/05_quaternionic_symplectic/result_5_3.md)
 
 The first-level sign change for the retained quaternionic factor.
 
-[`quaternionic_proposition53_deformation`](lean/ClassicalFPP/SectionFiveQuaternionicProposition53.lean#L44) · [`proposition53_real_parameter`](lean/AlgebraicFPP/Symplectic/QuaternionicProposition53Real.lean#L56) · External results [7](docs/knowledge/paper/admissions.md#7-quaternionic-symplectic-parameters) · [8(b)](docs/knowledge/paper/admissions.md#8-normalized-standard-intertwining-operators)
+[`quaternionic_proposition53_deformation`](lean/ClassicalFPP/SectionFiveQuaternionicProposition53.lean#L44) · [`proposition53_real_parameter`](lean/AlgebraicFPP/Symplectic/QuaternionicProposition53Real.lean#L56) · External results [7(b)](docs/knowledge/paper/admissions.md#7-orthogonal-and-quaternionic-symplectic-groups) · [8(b)](docs/knowledge/paper/admissions.md#8-normalized-standard-intertwining-operators)
 
 **Theorem 1.1 in §5.** The real-parameter theorem identifies the selected constituent of (12). The moving degree is zero or one, and the residual sign change transfers to the original symplectic group.
 
@@ -238,15 +238,15 @@ Choice of a permitted direction and transfer on the covering pair.
 
 The retained coordinates have zero shift. When there is a real line, compact reciprocity gives multiplicity one. The initial quotient and the four inputs below give the ordinary series.
 
-[`lemma63_coordinates`](lean/ClassicalFPP/SectionSixLemma63.lean#L75) · [`lemma63_multiplicity`](lean/ClassicalFPP/SectionSixCompactReciprocity.lean#L91) · [`series_from_parameter`](lean/AlgebraicFPP/IntegralSeriesFromParameter.lean#L66) · External results [5](docs/knowledge/paper/admissions.md#5-the-cartan-involution) · [6(c)](docs/knowledge/paper/admissions.md#6-fine-types-and-ordinary-induction) · [8(c)](docs/knowledge/paper/admissions.md#8-normalized-standard-intertwining-operators) · [11](docs/knowledge/paper/admissions.md#11-unitary-induction-on-a-face)
+[`lemma63_coordinates`](lean/ClassicalFPP/SectionSixLemma63.lean#L75) · [`lemma63_multiplicity`](lean/ClassicalFPP/SectionSixCompactReciprocity.lean#L91) · [`series_from_parameter`](lean/AlgebraicFPP/IntegralSeriesFromParameter.lean#L66) · External results [5](docs/knowledge/paper/admissions.md#5-the-cartan-involution) · [7(a)](docs/knowledge/paper/admissions.md#7-orthogonal-and-quaternionic-symplectic-groups) · [8(c)](docs/knowledge/paper/admissions.md#8-normalized-standard-intertwining-operators) · [11](docs/knowledge/paper/admissions.md#11-unitary-induction-on-a-face)
 
 **[Proposition 6.4](docs/knowledge/paper/06.md#L46)** · [p. 42](paper/FPP_Classical.pdf#page=42) · [Application](docs/knowledge/nodes/RepresentationTheory.ClassicalFPP/06_real_orthogonal/result_6_4.md)
 
 Deformation on the integral quotient and transfer to the ambient representation.
 
-[`integral_projection`](lean/AlgebraicFPP/IntegralOrdinaryReferences.lean#L40) · [`proposition64`](lean/ClassicalFPP/SectionSixProposition64.lean#L94) · [`firstLevel_by_descent`](lean/AlgebraicFPP/OrthogonalDescent.lean#L51) · External results [5](docs/knowledge/paper/admissions.md#5-the-cartan-involution) · [6(c)](docs/knowledge/paper/admissions.md#6-fine-types-and-ordinary-induction) · [8(c)](docs/knowledge/paper/admissions.md#8-normalized-standard-intertwining-operators) · [11](docs/knowledge/paper/admissions.md#11-unitary-induction-on-a-face)
+[`integral_projection`](lean/AlgebraicFPP/IntegralOrdinaryReferences.lean#L40) · [`proposition64`](lean/ClassicalFPP/SectionSixProposition64.lean#L94) · [`firstLevel_by_descent`](lean/AlgebraicFPP/OrthogonalDescent.lean#L51) · External results [5](docs/knowledge/paper/admissions.md#5-the-cartan-involution) · [7(a)](docs/knowledge/paper/admissions.md#7-orthogonal-and-quaternionic-symplectic-groups) · [8(c)](docs/knowledge/paper/admissions.md#8-normalized-standard-intertwining-operators) · [11](docs/knowledge/paper/admissions.md#11-unitary-induction-on-a-face)
 
-**Theorem 1.1 in §6.** For integral rows the common full rotation acts trivially after passage to the quotient. The projection uses entries 5, 6(c), 8(c) and 11. It is independent of the three hypotheses for genuine representations.
+**Theorem 1.1 in §6.** For integral rows the common full rotation acts trivially after passage to the quotient. The projection uses entries 5, 7(a), 8(c) and 11. It is independent of the three hypotheses for genuine representations.
 
 [`integral_projection`](lean/AlgebraicFPP/IntegralOrdinaryReferences.lean#L40) · [`firstLevel_by_descent`](lean/AlgebraicFPP/OrthogonalDescent.lean#L51)
 

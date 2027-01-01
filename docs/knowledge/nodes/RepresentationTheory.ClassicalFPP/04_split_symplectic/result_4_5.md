@@ -38,6 +38,6 @@ satisfies (D1)–(D5) and (4) of [Theorem 3.12](../../../paper/03.md#L142).
 
 The two conclusions concern the sign character before and after a proper central cut. The standard image and normalized operators are applied to the selected summand.
 
-**Assumptions.** [6(a)](../../../paper/admissions.md#6-fine-types-and-ordinary-induction) · [8(a)](../../../paper/admissions.md#8-normalized-standard-intertwining-operators) · [10](../../../paper/admissions.md#10-the-positive-standard-image)
+**Assumptions.** [6](../../../paper/admissions.md#6-split-symplectic-groups) · [8(a)](../../../paper/admissions.md#8-normalized-standard-intertwining-operators) · [10](../../../paper/admissions.md#10-the-positive-standard-image)
 
 **Lean.** [`original_proposition45`](../../../../../lean/ClassicalFPP/SectionFourProposition45Proof.lean#L531)
