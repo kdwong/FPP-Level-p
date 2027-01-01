@@ -701,6 +701,22 @@ The hypotheses on restrictions refer to the operator before the compact type and
 
 With the retained factor, the specified inducing weight and the symmetry of the frame, [on_chamber](../AlgebraicFPP/IntegralFlagChamberSeries.lean) gives the ordinary series of §6. The proposition uses the initial quotient. Its existence for the prescribed inducing data is a separate assertion.
 
+## The terminal line in the integral family
+
+Let $c+d$ and $c$ be the dimensions of the two defining orthogonal spaces in the retained factor, with $d\geq 0$. Order the inducing blocks by distinct positive grading values refining the weak order of the initial exponents. A terminal block is the block of least grading value. Let $\theta$ denote the Cartan involution. The unshifted coefficient is the representation of the Levi before insertion of the real characters.
+
+**Proposition.** Suppose that a real line is present and that an admissible motion exists. Assume the connected compact realization and the defining row actions of [§6](../AlgebraicFPP/IntegralTerminalSymmetry.lean). Suppose that the differential of the unshifted coefficient depends only on the restrictions of the matrices to the discrete planes, and that its compact action factors through the second row. There is a single compact element $k$ for which $\operatorname{Ad}(k)\theta$ preserves the initial parabolic, the unshifted coefficient, the normalizing character, the initial real character and every admissible deformation direction.
+
+**Proof.** If $c+d$ is even, take $-1$ on the first row and $1$ on the second. If $c+d$ is odd and $d>0$, omit one unused axis of the first row from the reversal. Both transformations are [products of rotations](../AlgebraicFPP/IntegralTerminalChoice.lean). Composing with $\theta$ fixes all split axes and [all matrix entries on each discrete plane](../AlgebraicFPP/IntegralTerminalPlanes.lean).
+
+Suppose that $d=0$ and $c$ is odd. Then there are no discrete planes. Admissibility provides a stationary zero exponent. Since the exponents are nonnegative, the terminal exponent is zero. The strict separation in the definition of an admissible set excludes the [terminal line](../AlgebraicFPP/IntegralTerminalZero.lean) from every such set. Reverse all first-row axes except the one belonging to this line. After composition with $\theta$ only the terminal grading coordinate changes sign. The only [interchange in the signed order](../AlgebraicFPP/IntegralTerminalGrade.lean) is between the two signs of that coordinate. There is no restricted root supported on it alone. Hence the [parabolic is unchanged](../AlgebraicFPP/IntegralTerminalParabolic.lean).
+
+In each case the [projection to the Levi](../AlgebraicFPP/IntegralTerminalMap.lean) is equivariant and the trace on the nilradical is preserved. Conjugation permutes the [entire compact stabilizer](../AlgebraicFPP/IntegralTerminalStabilizer.lean) and fixes its second-row image. The hypotheses on the coefficient therefore give the required intertwining identities. The split coordinates on which the initial character or a moving direction is supported are fixed by the [same transformation](../AlgebraicFPP/IntegralTerminalOdd.lean). This proves the proposition. $\square$
+
+**Corollary.** Under the remaining hypotheses of [the chamber theorem](../AlgebraicFPP/IntegralFlagChamberSeries.lean), the ordinary family follows from the preceding coefficient conditions and a single nonzero extremal functional for a positive Cartan in the parabolic containing the real split lines, with real infinitesimal character of the initial quotient.
+
+**Proof.** Apply the [initial functional lemma](../AlgebraicFPP/OrientedWeightFamily.lean) to the given quotient. It supplies the weights in every moving direction. The proposition supplies the symmetry, and [the chamber theorem applies](../AlgebraicFPP/IntegralTerminalSeries.lean). $\square$
+
 ## Scope after the genuine principal images
 
 The [catalogue](../../docs/knowledge/paper/admissions.md) states general results on the Langlands image, normalized operators, fine inducing data and the commuting algebra. Their specialization requires additional identifications.
